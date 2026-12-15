@@ -67,6 +67,8 @@
   --material-control-wash: linear-gradient(#f2efe9b3, #d8d4cec7);
   --material-body-wash: linear-gradient(#e9e7e3ad, #dbd8d3b8);
   --material-scrim: linear-gradient(#ebe8e380, #ebe8e31f 45%, #ebe8e399);
+  /* Half the usual tint: at full strength the red turns the white ash pink. */
+  --appearance-wash: color-mix(in srgb, var(--color-amber-500) 5%, transparent);
 }
 
 /* Materials that hold in both brightness modes: black iron fittings, oxblood
