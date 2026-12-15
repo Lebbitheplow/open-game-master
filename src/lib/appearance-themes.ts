@@ -8,6 +8,9 @@ export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
   frame: "--theme-art-frame",
   corner: "--theme-art-corner",
+  // Optional: the bottom-left corner as painted, for a piece with an up in
+  // it. Without it the lower corners are `corner` flipped top to bottom.
+  cornerLower: "--theme-art-corner-lower",
   backdrop: "--theme-art-backdrop",
 } as const;
 export type ThemeArt = Partial<Record<keyof typeof THEME_ART_SLOTS, string>>;
@@ -193,24 +196,28 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "gaslight", name: "Gaslight", description: "Dark walnut, polished brass, and green baize by gaslight.", icon: "lamp", suits: ["mystery"],
-    // The rail is one plain walnut bead with a brass line, painted in the
-    // outer 8% of the frame; a wider slice would leave it a thread.
+    id: "gaslight", name: "Gaslight", description: "Black iron railings, wet slate, and gas lamps burning gold in the fog.", icon: "lamp", suits: ["mystery"],
+    // The rail is one plain bar of black railing iron with a gilt line, painted
+    // in the outer 6% of the frame with a collar block at each corner that ends
+    // at 6.5%; the slice sits just past the block.
     frameSlice: 8,
-    // Night is the room itself: walnut for the page, with baize kept for the
-    // panels by the palette.
+    // Night is the street itself: wet slate for the page and the lamps burning
+    // in the fog. A street lantern has an up, so the theme paints two corner
+    // pieces: one hanging from the top rail, one standing on the bottom rail.
     art: {
-      texture: "/assets/themes/gaslight/walnut-panel-v1.webp",
-      frame: "/assets/themes/gaslight/walnut-brass-frame-v1.webp",
-      corner: "/assets/themes/gaslight/gas-bracket-lamp-lit-v1.webp",
-      backdrop: "/assets/themes/gaslight/reading-room-walnut-v1.webp",
+      texture: "/assets/themes/gaslight/wet-slate-v1.webp",
+      frame: "/assets/themes/gaslight/iron-rail-frame-v1.webp",
+      corner: "/assets/themes/gaslight/street-lantern-lit-v4.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-lit-v2.webp",
+      backdrop: "/assets/themes/gaslight/lamplit-street-v1.webp",
     },
-    // The same room on a grey morning with the gas turned off: the green
-    // cloth under pale paper, the bracket lamp unlit, cream walls behind.
+    // The same street on a grey morning with the gas turned off: pale stone
+    // for the page, the lanterns unlit, the terraces fading into white fog.
     artDay: {
-      texture: "/assets/themes/gaslight/green-baize-v1.webp",
-      corner: "/assets/themes/gaslight/gas-bracket-lamp-unlit-v1.webp",
-      backdrop: "/assets/themes/gaslight/reading-room-morning-v1.webp",
+      texture: "/assets/themes/gaslight/fog-stone-v1.webp",
+      corner: "/assets/themes/gaslight/street-lantern-unlit-v4.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-unlit-v2.webp",
+      backdrop: "/assets/themes/gaslight/fog-morning-street-v1.webp",
     },
   },
   {
@@ -369,11 +376,26 @@ export function modeArt({ art, artDay }: Pick<AppearanceDefinition, "art" | "art
 // a picker thumbnail is nested inside a different theme. Safe during SSR too.
 export function themeArtStyle(id: AppearanceTheme, mode: ThemeBrightness = "dark"): Record<`--theme-${string}`, string> {
   const definition = appearanceDefinition(id);
+  const art = themeArt(id, mode);
   return {
-    ...artSlotStyle(themeArt(id, mode)),
+    ...artSlotStyle(art),
     "--theme-frame-slice": `${definition.frameSlice ?? 22}%`,
     "--theme-corner-background-size": definition.cornerScale ? `${definition.cornerScale * 100}%` : "contain",
     ...cornerStyle(definition),
+    ...lowerCornerStyle(definition, art),
+  };
+}
+
+// The two lower corners. A theme with a lower piece shows it the right way
+// up, mirrored only left to right; any other theme shows its corner there,
+// a separate piece flipped top to bottom and a crop as painted. Both values
+// are written in full on every change, so a picker preview never takes the
+// page's lower piece.
+function lowerCornerStyle(definition: AppearanceDefinition, art?: ThemeArt): Record<`--theme-${string}`, string> {
+  const slots = artSlotStyle(art);
+  return {
+    "--theme-corner-lower-image": slots[art?.cornerLower ? THEME_ART_SLOTS.cornerLower : THEME_ART_SLOTS.corner],
+    "--theme-corner-lower-flip": art?.cornerLower || definition.cornerScale ? "1" : "-1",
   };
 }
 

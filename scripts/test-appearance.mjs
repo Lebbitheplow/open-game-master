@@ -113,6 +113,14 @@ test("day artwork replaces only the slots it names, and only in light mode", () 
   assert.deepEqual(modeArt({ artDay: { corner: "/d/corner.webp" } }, "dark"), undefined, "A day-only theme paints nothing at night");
   assert.deepEqual(artSlotStyle(modeArt({ artDay: { corner: "/d/corner.webp" } }, "light")), { ...artSlotStyle(), [THEME_ART_SLOTS.corner]: 'url("/d/corner.webp")' });
   assert.deepEqual(modeArt({ art: night }, "light"), night, "A theme with one set shows it in both modes");
+  // The lower corners: a theme's own lower piece the right way up, or else
+  // its corner piece flipped. Both variables are written for every theme.
+  for (const theme of APPEARANCE_THEME_IDS) for (const mode of ["dark", "light"]) {
+    const style = themeArtStyle(theme, mode), lower = themeArt(theme, mode)?.cornerLower;
+    assert.equal(style["--theme-corner-lower-image"], style[lower ? THEME_ART_SLOTS.cornerLower : THEME_ART_SLOTS.corner], `${theme} ${mode}: lower corner image`);
+    assert.equal(style["--theme-corner-lower-flip"], lower ? "1" : style["--theme-corner-flip"], `${theme} ${mode}: lower corner flip`);
+    assert.equal(style[THEME_ART_SLOTS.cornerLower], lower ? `url(${JSON.stringify(lower)})` : "none", `${theme} ${mode}: lower corner slot`);
+  }
   // The checks that read files walk both sets.
   assert.deepEqual(themeArtAssets(probe).map(entry => entry.asset), [...Object.values(night), "/d/frame.webp", "/d/backdrop.webp"]);
   for (const theme of APPEARANCE_THEME_IDS) {
