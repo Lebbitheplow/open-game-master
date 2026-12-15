@@ -38,6 +38,9 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/portrait-prompt.ts#str-key": [["key",1,"a species' size as stored, for its stature words (issue 1375)"]],
+    "lib/db/species-picture-travel.ts#str-eq": [["key",3,"homebrew kinds as stored (issue 1375)"]],
+    "app/workshop/homebrew/SpeciesPictures.tsx#str-eq": [["key",5,"UI: a painting's state names and the fixed look keys (issue 1375)"]],
     "app/campaigns/[campaignId]/GmQuickActions.tsx#str-eq": [["key",1,"adjudication tool names (catalog ids): which console form is open"]],
     "app/campaigns/[campaignId]/GmTableBar.tsx#str-eq": [["key",1,"the timer kind this device stored for its last pick (engine vocabulary)"]],
     "app/campaigns/[campaignId]/TvInitiative.tsx#str-key": [["key",1,"health states as the engine names them (engine vocabulary)"]],
@@ -780,9 +783,9 @@
       ]
     ],
     "app/workshop/homebrew/HomebrewEditor.tsx#toLowerCase": [["key",1,"class slug"]],
-    "app/workshop/homebrew/HomebrewIcon.tsx#str-eq": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/workshop/homebrew/HomebrewIcon.tsx#str-eq": [["key",7,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HomebrewIcon.tsx#str-key": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/workshop/homebrew/HomebrewPanel.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/workshop/homebrew/HomebrewPanel.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HomebrewPanel.tsx#toLowerCase": [["display",2,"label in a placeholder"]],
     "app/workshop/homebrew/ItemEffectFields.tsx#toUpperCase": [
       [
@@ -1349,7 +1352,7 @@
     "lib/content/mechanics.ts#toLowerCase": [["key",3,"slugs"],["english-source",13,"content-pack race, class and background prose (Open5e rows); workshop entries carry their picks written out and skip the parse"]],
     "lib/content/mechanics.ts#toUpperCase": [["key",2,"pack trait type codes"]],
     "lib/content/race-options.ts#re-word": [["english-source",4,"content-pack race rows and ODM's bundled SRD data"]],
-    "lib/content/race-options.ts#str-eq": [["key",3,"document slugs"],["key",3,"a copied species' stored source and slug"]],
+    "lib/content/race-options.ts#str-eq": [["key",4,"document slugs (a workshop species' faces read only from a row the workshop wrote, issue 1375)"],["key",3,"a copied species' stored source and slug"]],
     "lib/content/race-options.ts#str-list": [["key",4,"document slugs and grant keys"]],
     "lib/content/race-options.ts#toLowerCase": [["english-source",2,"content-pack race rows' trait names (\"Acid Cap Resistance\") read for the damage type their resistance names"]],
     "lib/content/race-options.ts#\\w": [["english-source",1,"content-pack race rows' trait names (\"Acid Cap Resistance\") read for the damage type their resistance names"]],
@@ -3245,7 +3248,7 @@
     "lib/pdf-import/draft-logic.ts#re-word": [["english-source",22,"a published adventure's printed English read by the import's layout pass (stat-block labels and lines, headings, room keys, captions, read-aloud cues); a book in another language still lands as the GM's lore, with fewer records"]],
     "lib/pdf-import/draft-logic.ts#re-affix": [["english-source",2,"a published adventure's printed English read by the import's layout pass (stat-block labels and lines, headings, room keys, captions, read-aloud cues); a book in another language still lands as the GM's lore, with fewer records"]],
     "lib/pdf-import/ai-logic.ts#re-word": [["english-source",3,"the import's own prompts and the model's JSON keys and fixed answers"]],
-    "lib/pdf-import/ai-logic.ts#str-list": [["english-source",1,"the import's own prompts and the model's JSON keys and fixed answers"]],
+    "lib/pdf-import/ai-logic.ts#str-list": [["english-source",2,"the import's own prompts and the model's JSON keys and fixed answers"]],
     "lib/pdf-import/ai-logic.ts#str-eq": [["key",1,"the import's own prompts and the model's JSON keys and fixed answers"]],
     "lib/pdf-import/bundle-logic.ts#str-list": [["key",2,"record kinds and the bundle's fixed field values"]],
     "lib/pdf-import/bundle-logic.ts#str-eq": [["key",3,"record kinds and fixed field values"]],
@@ -3262,7 +3265,7 @@
     "lib/pdf-import/statblock-text-logic.ts#str-key": [["english-source",2,"a 5e stat block's printed English labels and lines (the 2014 and 2024 printings), read into SRD 5.1 numbers"]],
     "lib/pdf-import/draft-logic.ts#str-key": [["key",1,"a record's kind as a lookup key"]],
     "lib/db/pdf-imports.ts#str-key": [["key",1,"an import's state as a lookup key"]],
-    "lib/pdf-import/bundle-logic.ts#str-key": [["key",1,"a record's kind as a lookup key"]],
+    "lib/pdf-import/bundle-logic.ts#str-key": [["key",2,"a record's kind and a species' size word as lookup keys"]],
     "app/workshop/pdf-import/PdfMatches.tsx#str-eq": [["key",1,"the select's own value for keeping the book's numbers"]],
     "lib/srd/scrolls.ts#toLowerCase": [["key",1,"class id"]],
     "lib/srd/item-charge-rules.ts#str-eq": [["key",1,"a charge count, by its field and type, and what it regains"]],

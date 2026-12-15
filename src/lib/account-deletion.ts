@@ -1,4 +1,5 @@
 import { deleteAccountImports } from "@/lib/db/pdf-imports";
+import { readSpeciesPictures } from "@/lib/homebrew/species-pictures-logic";
 import { getGlobalConfig } from "@/lib/db/app-settings";
 import { forgetUsageFor } from "@/lib/usage/ledger";
 import { forgetCorrectionsBy } from "@/lib/db/turn-ledger";
@@ -105,6 +106,13 @@ function uploadsOwnedBy(userId: string): string[] {
   for (const row of rows) {
     const url = parseJson<ImageRef>(row.json, null)?.url;
     if (isUploadedImagePath(url)) {
+      urls.add(url);
+    }
+  }
+  // Their species' faces (issue 1375), which leave with the shelf.
+  const species = db.prepare(`SELECT data_json AS json FROM homebrew_entries WHERE user_id = ? AND kind = 'race'`).all(userId) as Array<{ json: string | null }>;
+  for (const row of species) {
+    for (const url of Object.values(readSpeciesPictures(parseJson<Record<string, unknown>>(row.json, {}).pictures))) {
       urls.add(url);
     }
   }

@@ -35,6 +35,10 @@ export type CharacterLook = {
   // companion the GM wrote has none and is painted from their personality.
   appearance: string;
   backstory: string;
+  // What their people look like, from a workshop species' own words (issue
+  // 1375): "Vhal'Thir" tells the painter nothing, its grey skin and hollow
+  // eyes do. After their own appearance, which is theirs to differ by.
+  speciesLooks?: string;
 };
 
 // Deterministic, and genre-neutral unless the caller passes the campaign's
@@ -48,6 +52,7 @@ export function characterPortraitPrompt(look: CharacterLook, style = "", { picke
     identity,
     look.background ? `${look.background} background` : "",
     look.appearance,
+    look.speciesLooks ?? "",
     look.backstory.slice(0, 200),
     picked ? PICKED_FINISH : FINISH,
   ]
@@ -77,6 +82,39 @@ export type NpcLook = {
 
 export function npcPortraitPrompt(npc: NpcLook, style = "", { picked = false }: StyleOptions = {}): string {
   return [style.trim(), FRAME, npcIdentity(npc), npc.trait, npc.personality, picked ? PICKED_FINISH : FINISH]
+    .filter(Boolean)
+    .join(". ");
+}
+
+// A workshop species' face in one of its three looks (issue 1375), painted
+// so a token reads it: head and shoulders on a plain background, as every
+// face here is (docs/art/token-readability.md).
+export type SpeciesSubject = {
+  look: "feminine" | "masculine" | "neutral";
+  // Its name, which names a people of the author's world.
+  name: string;
+  // The published people it was copied from, in words ("hill dwarf"), or "".
+  kin: string;
+  size: string;
+  // What they look like: the author's words for the painter, or the start of
+  // the species' description when they wrote none.
+  appearance: string;
+};
+
+const LOOK_WORDS: Record<SpeciesSubject["look"], string> = { feminine: "Female", masculine: "Male", neutral: "Androgynous" };
+
+const STATURE: Record<string, string> = { Tiny: "tiny of stature", Small: "small of stature", Large: "large and imposing" };
+
+export function speciesPortraitPrompt(subject: SpeciesSubject, style = "", { picked = false }: StyleOptions = {}): string {
+  const people = [subject.name.trim(), subject.kin ? `a kind of ${subject.kin}` : ""].filter(Boolean).join(", ");
+  return [
+    style.trim(),
+    FRAME,
+    `${LOOK_WORDS[subject.look]} ${people || "humanoid"}`,
+    STATURE[subject.size] ?? "",
+    subject.appearance.trim(),
+    picked ? PICKED_FINISH : FINISH,
+  ]
     .filter(Boolean)
     .join(". ");
 }

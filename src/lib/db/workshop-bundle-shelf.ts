@@ -264,6 +264,9 @@ const comparable = (kind: HomebrewEntry["kind"], name: string, data: Record<stri
   const normalized = normalizeHomebrewData(kind, data, name);
   const rest = { ...("error" in normalized ? data : normalized.data) };
   delete rest.copiedFrom;
+  // A species' faces are pictures, not rules, and land as new files with new
+  // paths: the same species arriving again is the importer's own.
+  delete rest.pictures;
   return stable(rest);
 };
 
@@ -361,6 +364,10 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
     if (held && comparable(entry.kind, held.name, held.data) === comparable(entry.kind, entry.name, normalized.data)) {
       reused.push(label(entry.kind, entry.name));
       ids.set(key, held.id);
+      // The importer's own species with no faces takes the ones that came.
+      if (entry.kind === "race" && !held.data.pictures && normalized.data.pictures) {
+        updateHomebrew(userId, held.id, { data: { ...held.data, pictures: normalized.data.pictures } });
+      }
       continue;
     }
     const taken = names.get(entry.kind) ?? new Set<string>();
