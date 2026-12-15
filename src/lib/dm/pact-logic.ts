@@ -251,7 +251,9 @@ export function approachArgs(argsJson: string): ApproachArgs | null {
       pactId: parsed.pactId,
       recruiter: str(parsed.recruiter, 80),
       portraitUrl: str(parsed.portraitUrl, 400),
-      look: { gender: str(look.gender, 40), race: str(look.race, 40), class: str(look.class, 40) },
+      // A workshop species is "homebrew:<uuid>", 45 characters: cut at 40 it
+      // named no species, and the recruiter's face fell to a stranger's.
+      look: { gender: str(look.gender, 40), race: str(look.race, 80), class: str(look.class, 40) },
     };
   } catch {
     return null;

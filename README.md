@@ -20,11 +20,6 @@
 
 </div>
 
-> [!NOTE]
-> Open Game Master was called Open Dungeon Master until October 2026. The apps,
-> worlds and accounts carry over unchanged; only the name and the website
-> (now [opengamemaster.com](https://opengamemaster.com)) moved.
-
 **Open Game Master** runs multiplayer (and solo) 5e
 campaigns with an AI Game Master, on your own machine. The narrator is whichever
 AI you already have: **a local model** (llama.cpp, Ollama, LM Studio, vLLM), **an
@@ -54,7 +49,7 @@ and companions, following a secret story arc it regenerates as the campaign move
 
 ### Your turn, in cards
 
-<img src="docs/screenshot-table.png" alt="A fight in progress: the hand of action cards fanned out under the battle map, from Longsword, Longbow, Cure Wounds and Hunter's Mark to Dodge, Dash, Help and End turn, with the chronicle on the left and the party on the right" width="960">
+<img src="docs/screenshot-table.webp" alt="A fight in progress: the hand of action cards fanned out over the battle map's lower edge, from Longsword, Longbow, Unarmed and Cure Wounds to Hunter's Mark, Actions, Items and End turn, with the initiative portraits across the top, the chronicle on the left and the quest, combat tracker and party on the right" width="960">
 
 <sub><i>A live session of <b>Embers of the Saltglass Coast</b>. Your hand holds every action the sheet allows, each card says what it rolls and what it costs, and the server does the rolling. The battle map, the turn order and the party sit around it.</i></sub>
 

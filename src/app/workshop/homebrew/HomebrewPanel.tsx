@@ -93,6 +93,13 @@ export function HomebrewPanel({
   // ("open-homebrew-editor:spell").
   useTourPrepare((name) => {
     const [asked, askedKind] = name.split(":");
+    // The Create chooser's "A species' faces": the shelf of that kind, to
+    // open one (src/lib/workshop/create-choices.ts).
+    if (asked === "show-homebrew-kind" && HOMEBREW_EDITOR_KINDS.includes(askedKind as EditorKind)) {
+      setKind(askedKind as EditorKind);
+      setEditing(null);
+      return true;
+    }
     if (asked !== "open-homebrew-editor") return;
     if (editing) return true;
     const editorKind = HOMEBREW_EDITOR_KINDS.includes(askedKind as EditorKind) ? (askedKind as EditorKind) : kind;
@@ -218,9 +225,11 @@ export function HomebrewPanel({
     setEditing({ id: entry.id, draft: { kind: entry.kind as EditorKind, name: entry.name, data: entry.data }, savedName: entry.name });
   }
 
-  async function save() {
+  // Answers with the stored entry's id, or null when nothing was kept: a
+  // species' Paint keeps the form first (SpeciesPictures.tsx).
+  async function save(): Promise<string | null> {
     if (!editing) {
-      return;
+      return null;
     }
     setBusy(true);
     setError("");
@@ -237,7 +246,7 @@ export function HomebrewPanel({
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
         setError((payload as { error?: string }).error ?? t("That was refused."));
-        return;
+        return null;
       }
       await load();
       onChanged?.();
@@ -258,8 +267,10 @@ export function HomebrewPanel({
             ? { id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name }
             : null,
       );
+      return saved?.id ?? null;
     } catch {
       setError(t("Could not reach the server. Nothing was saved; try again."));
+      return null;
     } finally {
       setBusy(false);
     }
@@ -514,10 +525,14 @@ export function HomebrewPanel({
               error={error}
               notice={notice}
               variantRules={variantRules}
-              onDraft={(draft) => setEditing({ ...editing, draft })}
+              onDraft={(draft) => setEditing((current) => (current ? { ...current, draft } : current))}
               onSave={() => void save()}
               onDuplicate={() => void duplicate()}
               onDelete={() => void remove()}
+              entryId={editing.id}
+              campaignId={campaignId}
+              ensureSaved={save}
+              onPicturesStored={() => void load()}
               workshopClasses={entries
                 .filter((entry) => entry.kind === "class")
                 .map((entry) => ({ id: workshopClassId(entry.id), name: entry.name, subclassLevel: Number(entry.data.subclassLevel) || 3 }))}

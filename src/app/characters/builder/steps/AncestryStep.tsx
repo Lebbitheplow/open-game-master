@@ -376,7 +376,7 @@ export function lineageSlidesFor(
         // The name as the picker shows it, in the reader's language; the art
         // and the heritage reads keep the English entry name.
         name: option.name,
-        art: lineageArt(entry.id, `${option.meta ?? ""} ${entry.name}`, gender),
+        art: lineageArt(entry.id, `${option.meta ?? ""} ${entry.name}`, gender, entry.pictures),
         canonical: option.meta,
         // Named on the card only where the group heading is not the book.
         sourceOnCard: option.source,

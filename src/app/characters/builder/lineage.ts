@@ -7,6 +7,7 @@
 import { asiPickWords } from "@/lib/srd/race-asi";
 import { GENDERS } from "@/lib/gender";
 import { characterPlaceholder, normalizeGender, raceFamily } from "@/lib/placeholders";
+import { speciesPictureFor, type SpeciesPictures } from "@/lib/homebrew/species-pictures-logic";
 import type { Ability } from "@/lib/schemas/sheet";
 import { canonicalRaceId, srdRaceFor } from "@/lib/content/race-options";
 import { nameSearch, textKey } from "@/lib/language/text-logic";
@@ -158,9 +159,15 @@ export function lineageFamily(raceId: string, name = ""): string | null {
 }
 
 // The plate a lineage card shows, in the gender the player chose on the
-// class step, or a preview look while they have not (previewGender).
-export function lineageArt(raceId: string, name = "", gender?: string | null): string {
+// class step, or a preview look while they have not (previewGender). A
+// workshop species with faces of its own shows its own (issue 1375): an
+// undead elf named for the elves drew the living elf's plate.
+export function lineageArt(raceId: string, name = "", gender?: string | null, pictures?: SpeciesPictures): string {
   const look = previewGender(raceId, gender);
+  const own = pictures ? speciesPictureFor(pictures, look) : null;
+  if (own) {
+    return own;
+  }
   const family = lineageFamily(raceId, name);
   if (!family) {
     return characterPlaceholder({ gender: look });

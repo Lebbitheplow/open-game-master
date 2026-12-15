@@ -155,10 +155,10 @@ function keysFor(table: FrNamesTable, row: NamedRow): string[] {
 }
 
 // A language a lineage or background teaches, in the reader's words. Only
-// Chinese reads it through the catalog: French, Spanish and German showed
+// Chinese, Turkish and Russian read it through the catalog: French, Spanish and German showed
 // these English names here before Chinese came, and still do.
 export function trainingLanguageLabel(language: string, locale: Locale): string {
-  if (locale !== "zh" && locale !== "tr") {
+  if (locale !== "zh" && locale !== "tr" && locale !== "ru") {
     return language;
   }
   const canonical = language.trim().replace(/(^|\s)([a-z])/g, (_, prefix: string, letter: string) => prefix + letter.toUpperCase());
@@ -237,7 +237,7 @@ export function speciesTraitName(raceId: string, traitLine: string, locale: Loca
   // English line they had (their catalogs carry a few of these keys for
   // other screens, which would translate a handful of traits and not the rest).
   if (locale !== "fr" || !traitLine) {
-    return (locale === "zh" || locale === "tr") && traitLine ? translate(locale, traitLine, { context: "builder.lineage.trait" }) : traitLine;
+    return (locale === "zh" || locale === "tr" || locale === "ru") && traitLine ? translate(locale, traitLine, { context: "builder.lineage.trait" }) : traitLine;
   }
   const traits = (frNames().speciesTraits ?? {});
   const extraTraits = frTranslated().speciesTraits ?? {};

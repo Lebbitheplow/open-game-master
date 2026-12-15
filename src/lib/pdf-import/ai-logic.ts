@@ -72,6 +72,7 @@ const SYSTEM = [
   '"factions": [{"name", "goal", "description", "attitude" ("hostile", "wary", "neutral", "friendly" or "allied" toward the heroes), "members" (names of people in it)}] only organized groups with a shared aim (a cult, a guild, a gang, a noble house, a tribe with a leader). Not a kind of creature ("kobolds") or a set of objects',
   '"items": [{"name", "kind" ("magic_item" or "gear"), "rarity", "attunement" (true or false), "description" (what it does, in the book\'s words)}] only things with an effect in play: magic items, potions, scrolls, and gear the story turns on (a key, a map, a relic). Not coins, gems, art objects or ordinary weapons and armor',
   '"spells": [{"name", "level" (0 for a cantrip to 9), "school", "description" (what it does)}] only spells the pages describe in full, not ones they only name',
+  '"species": [{"name", "size" ("Tiny", "Small", "Medium" or "Large"), "speed" (walking speed in feet), "abilityIncreases" ({"str": 2, "con": 1}), "languages" (names), "traits": [{"name", "description"}], "appearance" (what they look like), "description" (who they are)}] only peoples a player character can be, with the traits the pages give them; not monsters',
   '"encounters": [{"name", "place", "creatures": [{"name", "count"}], "notes" (tactics, what sets it off, the treasure)}]',
   '"scenes": [{"title", "kind" ("hook", "event", "encounter", "setting", "secret", "npc_moment" or "backstory"), "summary" (what happens and what the heroes can do), "place", "npc"}]',
   '"secrets": [{"title", "about" (the person, place or faction it is about), "notes", "knownBy" (names of people who know it)}]',
@@ -120,6 +121,9 @@ const oneOf = <T extends string>(value: unknown, allowed: readonly T[], fallback
 
 export type ChunkFindings = {
   spells?: Array<Record<string, unknown>>;
+  // The playable peoples the pages describe (issue 1375); absent from a
+  // reply read before species were asked for.
+  species?: Array<Record<string, unknown>>;
   npcs: Array<Record<string, unknown>>;
   places: Array<Record<string, unknown>>;
   factions: Array<Record<string, unknown>>;
@@ -184,6 +188,21 @@ export function readChunkReply(raw: string): ChunkFindings | null {
     spells: list(parsed.spells)
       .map((item) => ({ name: nameOf(item.name, 80), level: Math.max(0, Math.min(9, Math.round(Number(item.level) || 0))), school: str(item.school, 20).toLowerCase(), description: str(item.description, 6_000) }))
       .filter((item) => item.name && item.description),
+    species: list(parsed.species)
+      .map((item) => ({
+        // "A ghoul" is a creature met, not a people to play.
+        name: named(item).slice(0, 80),
+        size: oneOf(item.size, ["tiny", "small", "medium", "large"] as const, "medium"),
+        speed: Math.max(5, Math.min(120, Math.round(Number(item.speed) || 30))),
+        asi: abilityIncreases(item.abilityIncreases ?? item.asi),
+        languages: names(item.languages, 8),
+        traits: list(item.traits, 12)
+          .map((trait) => ({ name: nameOf(trait.name, 80), description: str(trait.description, 1_200) }))
+          .filter((trait) => trait.name && trait.description),
+        appearance: str(item.appearance, 400),
+        description: str(item.description, 4_000),
+      }))
+      .filter((item) => item.name && (item.traits.length || item.description)),
     encounters: list(parsed.encounters)
       .map((item) => ({
         name: nameOf(item.name, 120),
@@ -210,6 +229,19 @@ export function readChunkReply(raw: string): ChunkFindings | null {
       .map((item) => ({ from: str(item.from, 120), to: str(item.to, 120), label: str(item.label, 40) || "linked to" }))
       .filter((item) => item.from && item.to && textKey(item.from) !== textKey(item.to)),
   };
+}
+
+// A species' ability increases as the model wrote them: a map of the six
+// short names to +1 to +3, anything else dropped.
+function abilityIncreases(value: unknown): Record<string, number> {
+  const out: Record<string, number> = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, amount] of Object.entries(value as Record<string, unknown>)) {
+    const ability = textKey(key).slice(0, 3);
+    const bonus = Math.round(Number(amount) || 0);
+    if (["str", "dex", "con", "int", "wis", "cha"].includes(ability) && bonus >= 1 && bonus <= 3) out[ability] = bonus;
+  }
+  return out;
 }
 
 // ---- merging into the draft ----
@@ -293,6 +325,17 @@ export function mergeFindings(draft: Draft, findings: Array<{ chunk: Chunk; foun
     for (const spell of found.spells ?? []) {
       upsert("spell", String(spell.name), pages, source, { ...spell }, (record) => {
         record.data.description = join(record.data.description, spell.description, 6_000);
+      });
+    }
+    for (const species of found.species ?? []) {
+      upsert("species", String(species.name), pages, source, { ...species }, (record) => {
+        record.data.description = join(record.data.description, species.description, 4_000);
+        record.data.appearance = join(record.data.appearance, species.appearance, 400);
+        const known = new Set(((record.data.traits as Array<{ name: string }> | undefined) ?? []).map((trait) => matchKey(trait.name)));
+        const more = ((species.traits as Array<{ name: string; description: string }>) ?? []).filter((trait) => !known.has(matchKey(trait.name)));
+        record.data.traits = [...((record.data.traits as unknown[]) ?? []), ...more].slice(0, 12);
+        if (!Object.keys((record.data.asi as object) ?? {}).length) record.data.asi = species.asi;
+        if (!(record.data.languages as unknown[] | undefined)?.length) record.data.languages = species.languages;
       });
     }
     for (const encounter of found.encounters) {

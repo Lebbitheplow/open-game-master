@@ -1,7 +1,7 @@
 // The interface's languages. English is the source every string is written
 // in; the others are catalogs keyed by the English (fr.json, es.json,
-// de.json, zh.json).
-const LOCALES = ["en", "fr", "es", "de", "zh", "tr"] as const;
+// de.json, zh.json, tr.json, ru.json).
+const LOCALES = ["en", "fr", "es", "de", "zh", "tr", "ru"] as const;
 export type Locale = (typeof LOCALES)[number];
 
 export function isLocale(raw: unknown): raw is Locale {
@@ -15,17 +15,21 @@ export function isLocale(raw: unknown): raw is Locale {
 // juega como Wizard", a German label before an English sum); it keeps its
 // English until their catalogs carry these lines too.
 export function builderSpeaks(locale: Locale): boolean {
-  return locale === "fr" || locale === "zh" || locale === "tr";
+  return locale === "fr" || locale === "zh" || locale === "tr" || locale === "ru";
 }
 
 export type TranslateVars = Record<string, string | number> & {
   context?: string;
 };
 
+// A plural is a pair, [one, other], or for a language with more forms (Russian
+// counts 1, 2-4 and 5-20 differently) its CLDR categories by name.
+type PluralForms = [string, string] | Partial<Record<Intl.LDMLPluralRule, string>> & { other: string };
+
 type Catalog = {
   messages: Record<string, string>;
   contexts: Record<string, Record<string, string>>;
-  plurals: Record<string, [string, string]>;
+  plurals: Record<string, PluralForms>;
 };
 
 // A catalog is about 1 MB of JSON (340 KiB gzip). Imported here it
@@ -94,9 +98,12 @@ export function translatePlural(
   const one = isOne(locale, vars.count);
   const catalog = locale === "en" ? undefined : catalogs()[locale];
   if (catalog) {
-    const pair = catalog.plurals[`${englishOne}\0${englishOther}`];
-    if (pair) {
-      return interpolate(one ? pair[0] : pair[1], vars);
+    const forms = catalog.plurals[`${englishOne}\0${englishOther}`];
+    if (Array.isArray(forms)) {
+      return interpolate(one ? forms[0] : forms[1], vars);
+    }
+    if (forms) {
+      return interpolate(forms[new Intl.PluralRules(locale).select(vars.count)] ?? forms.other, vars);
     }
   }
   return interpolate(one ? englishOne : englishOther, vars);

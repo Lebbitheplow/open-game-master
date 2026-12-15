@@ -1,6 +1,8 @@
 import { currentUser, unauthorized } from "@/lib/auth";
 import { withBestEffort } from "@/lib/content/entry-labels";
 import { localizeItemEntryFr } from "@/lib/content/item-descriptions-fr";
+import { russianEntries } from "@/lib/content/russian-text";
+import { bookLocaleOf as readerLocaleOf } from "@/lib/request-locale";
 import { catalogPrices } from "@/lib/characters/catalog";
 import { contentPackInstalled } from "@/lib/content/db";
 import { contentScopeFor, unadmittedNames } from "@/lib/content/scope";
@@ -261,6 +263,12 @@ export async function GET(
     if (kind === "classes") {
       results = asOneList([...results, ...bundledClassRows(q, results as Array<{ name: string }>)]);
     }
+  }
+  // A Russian reader browsing monsters reads their descriptions in Russian
+  // (russian-text.ts), by the language they picked (the odm_locale cookie)
+  // as well as by the header; a "start from" copy keeps the pack's English.
+  if (!mechanics && readerLocaleOf(request) === "ru") {
+    results = await russianEntries(kind, results);
   }
   // A row the engine plays from mechanics it read and nobody checked says
   // so (issue #570).

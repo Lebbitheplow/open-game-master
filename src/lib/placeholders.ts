@@ -13,6 +13,7 @@
 // lost a race is worse than a table of thirty constants.
 
 import { normalizeCreatureType } from "@/lib/bestiary/creature-type";
+import { homebrewSpeciesId, speciesFaceUrl } from "@/lib/homebrew/species-pictures-logic";
 
 const BASE = "/assets/placeholders";
 
@@ -302,6 +303,13 @@ export function raceShowsOwnFace(raceId: string | null | undefined): boolean {
 // (OWN_FACE_FAMILIES) is the exception: a minotaur reads as a minotaur at any
 // size, and as a human in the class plate.
 export function characterPlaceholder(look: CharacterLook): string {
+  // A workshop species may carry pictures of its own (issue 1375), which only
+  // the server can read and only to those who share a table with its author:
+  // its face route answers with one, or with the plate below.
+  const brewed = homebrewSpeciesId(look.race);
+  if (brewed) {
+    return speciesFaceUrl(brewed, look);
+  }
   const gender = normalizeGender(look.gender);
   const family = raceFamily(look.race);
 
