@@ -46,7 +46,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { enemyContestTag, rollEnemyContest } from "@/lib/dm/action-common";
 import { canEnemyAct } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
-import { instancesOf, removeConditionInstances, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { contestShift, rollCharacterCheck } from "@/lib/dm/contest-roll";
 import { checkSaid, foeTarget } from "@/lib/roll-parts";
 import { publishEncounter, resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
@@ -54,40 +54,34 @@ import { enemyAttackProfile } from "@/lib/dm/enemy-profile";
 import { characterSpellEscape, characterSpellHold, enemySpellEscape, enemySpellHold } from "@/lib/dm/spell-escape";
 import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { releaseLostPins } from "@/lib/dm/grappler-pin";
+import { grapplesOf, strandedSources, withoutGrapple, withoutStranded } from "@/lib/dm/grapple-logic";
+import { isCreatureId } from "@/lib/dm/stranded-restraint";
 
-const GRAPPLED = "grappled";
+// Other doors end a grapple through this one (set-condition.ts, ar-ws-squeeze.ts).
+export { withoutGrapple };
 
-type GrappleHold = { name: string; source: string | null; escapeDc: number | null };
-
-// Every grapple on a creature, one for each grappler: two crabs that both
-// hold a hero are two instances of the condition (condition-logic.ts
-// addConditionInstance), and "each instance of the condition has its own
-// duration" (SRD 5.1, Conditions). Only the first was read, so the second
-// crab falling, or one escape, freed the hero from both.
-function grapplesOf(conditions: string[], meta: ConditionMetaMap | undefined): GrappleHold[] {
-  const name = conditions.find((entry) => entry.toLowerCase() === GRAPPLED);
-  return name
-    ? instancesOf(meta?.[name]).map((entry) => ({ name, source: entry.source ?? null, escapeDc: typeof entry.escapeDc === "number" ? entry.escapeDc : null }))
-    : [];
-}
-
-// The grapple's end: that grappler's grip goes, and so does a restraint the
-// same grappler holds, which a constrictor's grapple brings and which lasts
-// only "until this grapple ends". Another grappler's grip stays. A grapple
-// that names nobody (written before sources were kept) goes whole.
-export function withoutGrapple(
-  conditions: string[],
-  meta: ConditionMetaMap | undefined,
-  held: { name: string; source: string | null },
-): { conditions: string[]; meta: ConditionMetaMap } {
-  if (!held.source) {
-    return removeConditions(conditions, meta, [held.name]);
+// A restraint whose grappler has already let go (grapple-logic.ts
+// strandedSources): nothing holds the creature, so the escape costs no action
+// and rolls nothing. Without this a hero bitten by a crocodile killed before
+// its restraint ended with the grapple was told there was nothing to escape,
+// and stayed restrained.
+function strandedEscape(campaign: Campaign, held: CharacterSheet | EncounterEnemy): ToolResult | null {
+  const meta = held.conditionMeta as ConditionMetaMap;
+  const freed = withoutStranded(held.conditions, meta, strandedSources(held.conditions, meta, isCreatureId));
+  if (!freed.removed) {
+    return null;
   }
-  const theirs = (entry: { source?: string }) => entry.source === held.source;
-  const loosed = removeConditionInstances(conditions, meta, held.name, theirs);
-  const restrained = loosed.conditions.find((entry) => entry.toLowerCase() === "restrained");
-  const unbound = restrained ? removeConditionInstances(loosed.conditions, loosed.meta, restrained, theirs) : loosed;
-  return { conditions: unbound.conditions, meta: unbound.meta };
+  const name = "displayName" in held ? held.displayName : held.name;
+  if ("displayName" in held) {
+    patchEnemyConditions(held.id, freed.conditions, freed.meta);
+    publishEncounter(campaign.id);
+  } else {
+    const updated = patchSheet(held.id, { conditions: freed.conditions, conditionMeta: freed.meta });
+    if (updated) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
+    }
+  }
+  return { ok: true, action: "escape", success: true, note: `Nothing holds ${name} any more: the creature that restrained them let go. The restraint is gone; no action was spent.` };
 }
 
 // The skill a character escapes with: the better of their Athletics and
@@ -126,7 +120,7 @@ export function characterEscape(
         // Alchemist's fire: the action's DC 10 Dexterity check puts it out.
         : sheetBurning(sheet)
           ? characterExtinguish(campaign, turn, sheet, spend)
-          : { error: `${sheet.name} is not grappled; there is nothing to escape.`, refused: "rules" };
+          : strandedEscape(campaign, sheet) ?? { error: `${sheet.name} is not grappled; there is nothing to escape.`, refused: "rules" };
   }
   const encounter = getActiveEncounter(campaign.id);
   const enemyHolder = held.source && encounter ? resolveEnemyRef(encounter.id, held.source) : null;
@@ -238,7 +232,7 @@ export function enemyEscape(
         ? enemyManaclesEscape(campaign, turn, enemy, ability)
         : trapHoldOn(campaign, enemy)
           ? enemyTrapEscape(campaign, turn, enemy)
-          : { error: `${enemy.displayName} is not grappled; there is nothing to escape.`, retry: true };
+          : strandedEscape(campaign, enemy) ?? { error: `${enemy.displayName} is not grappled; there is nothing to escape.`, retry: true };
   }
   const allowed = canEnemyAct({ enemy, encounter, kind: "action" });
   if (!allowed.ok) {
@@ -308,10 +302,15 @@ export function releaseGrapplesHeldByAny(campaign: Campaign, grapplers: Iterable
   const released: string[] = [];
   for (const sheet of listSheets(campaign.id)) {
     const loosed = grapplesOf(sheet.conditions, sheet.conditionMeta as ConditionMetaMap).filter((held) => held.source && ids.has(held.source));
-    if (!loosed.length) {
+    const grips = loosed.reduce((state, held) => withoutGrapple(state.conditions, state.meta, held), { conditions: sheet.conditions, meta: sheet.conditionMeta as ConditionMetaMap });
+    // A restraint one of these creatures left behind when its grapple went
+    // by another door (grapple-logic.ts strandedSources) ends with the fight
+    // too, where it used to outlast it with nothing left to end it.
+    const stranded = new Set([...strandedSources(grips.conditions, grips.meta, isCreatureId)].filter((source) => ids.has(source)));
+    const cleared = withoutStranded(grips.conditions, grips.meta, stranded);
+    if (!loosed.length && !cleared.removed) {
       continue;
     }
-    const cleared = loosed.reduce((state, held) => withoutGrapple(state.conditions, state.meta, held), { conditions: sheet.conditions, meta: sheet.conditionMeta as ConditionMetaMap });
     const updated = patchSheet(sheet.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
     if (updated) {
       publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
