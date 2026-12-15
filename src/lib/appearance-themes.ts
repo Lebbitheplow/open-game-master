@@ -93,7 +93,7 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "tide", name: "Sunken Tide", description: "Sea-glass teal, pale driftwood, and verdigris bronze.", icon: "waves", suits: ["high_fantasy"],
+    id: "tide", name: "Sunken Tide", description: "Sea-glass teal and pale driftwood by day; soaked timber and a moonlit shrine at night.", icon: "waves", suits: ["high_fantasy"],
     art: {
       texture: "/assets/themes/tide/soaked-driftwood-v1.webp",
       frame: "/assets/themes/tide/kelp-soaked-timber-frame-v1.webp",
@@ -144,7 +144,7 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "inferno", name: "Inferno", description: "Obsidian, black iron chain, and a crimson glow.", icon: "chain", suits: ["high_fantasy", "dark_fantasy"],
+    id: "inferno", name: "Inferno", description: "Obsidian, black iron chain, and a crimson glow at night; an ash-white waste under a red sun by day.", icon: "chain", suits: ["high_fantasy", "dark_fantasy"],
     art: {
       texture: "/assets/themes/inferno/obsidian-v1.webp",
       frame: "/assets/themes/inferno/iron-chain-frame-v1.webp",
