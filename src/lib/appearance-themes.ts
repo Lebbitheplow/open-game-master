@@ -137,8 +137,8 @@ export const APPEARANCE_THEMES = [
     // The same ground the morning after: white ash over the black glass, a
     // dull red sun, and crimson left only in the cracks. The iron holds.
     artDay: {
-      texture: "/assets/themes/inferno/cracked-ash-v1.webp",
-      backdrop: "/assets/themes/inferno/ash-waste-v1.webp",
+      texture: "/assets/themes/inferno/cracked-ash-v2.webp",
+      backdrop: "/assets/themes/inferno/ash-waste-v2.webp",
     },
   },
   {
