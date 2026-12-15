@@ -174,6 +174,7 @@ lighter washes by day does not need a second set.
 | `frame` | `--theme-art-frame` | Square border with a transparent center, suitable for nine-slice rendering; default slice is 22% |
 | `corner` | `--theme-art-corner` | Transparent top-left L-shaped fitting; lower-right interior empty; mirrored for the other three corners, so the two lower corners show it upside down: keep its joint the same across the diagonal |
 | `cornerLower` | `--theme-art-corner-lower` | Optional. Transparent bottom-left L-shaped fitting, along the bottom and left; upper-right interior empty. Shown the right way up in the two lower corners, mirrored left to right, in place of the flipped `corner` |
+| `cornerLowerLobby` | `--theme-art-corner-lower-lobby` | Optional, beside a `cornerLower`. Another lower piece for the lobby, same contract. The theme's stylesheet shows it by setting `--theme-corner-lower-image` to this variable on the lobby's ornaments. Register it here, never as a `url()` in the stylesheet: the apps only find pictures the catalog names |
 | `backdrop` | `--theme-art-backdrop` | Wide opaque scene that remains readable when cropped for a shallow banner |
 
 The shared renderer automatically uses the frame and corner slots. Registering

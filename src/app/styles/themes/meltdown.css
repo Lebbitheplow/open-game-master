@@ -190,7 +190,7 @@ html[data-appearance="meltdown"] :focus-visible { outline-color: var(--meltdown-
 /* Where the page leaves room beside the lobby card, its downspouts turn
    outward and pour past the frame. A table's frame has no outside. */
 @media (min-width: 1280px) {
-  [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] { --theme-corner-lower-image: url("/assets/themes/meltdown/downspout-outfall-v1.webp"); }
+  [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] { --theme-corner-lower-image: var(--theme-art-corner-lower-lobby); }
   [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] > :is(:nth-child(3), :nth-child(4)) { width: 274px; height: 274px; margin: 0 -61px -75px; }
   html[data-appearance="meltdown"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 20px; margin-bottom: 110px; }
 }

@@ -33,7 +33,7 @@
     {
       "file": "downspout-outfall-v1.webp",
       "date": "2026-12-15",
-      "slot": "the desktop lobby's lower pair (meltdown.css)",
+      "slot": "the desktop lobby's lower pair (catalog slot cornerLowerLobby, shown by meltdown.css)",
       "transparent": true,
       "encoding": "WebP quality 86 with lossless alpha, 640px. Painted on flat magenta #FF00FF, which a small sharp script (not shipped) keyed to alpha, removing the magenta cast from the edges.",
       "edits": "None beyond the key. Reference image for each step: this theme's own earlier trial, painted with the same tool for this change and not shipped.",

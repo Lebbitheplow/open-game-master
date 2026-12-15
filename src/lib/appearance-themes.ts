@@ -11,6 +11,9 @@ export const THEME_ART_SLOTS = {
   // Optional: the bottom-left corner as painted, for a piece with an up in
   // it. Without it the lower corners are `corner` flipped top to bottom.
   cornerLower: "--theme-art-corner-lower",
+  // Optional: another lower piece for the lobby, where the page leaves room
+  // outside the frame. The theme's stylesheet says when it is shown.
+  cornerLowerLobby: "--theme-art-corner-lower-lobby",
   backdrop: "--theme-art-backdrop",
 } as const;
 export type ThemeArt = Partial<Record<keyof typeof THEME_ART_SLOTS, string>>;
@@ -344,6 +347,7 @@ export const APPEARANCE_THEMES = [
       frame: "/assets/themes/meltdown/hazard-pipe-frame-v2.webp",
       corner: "/assets/themes/meltdown/burst-joint-corner-v1.webp",
       cornerLower: "/assets/themes/meltdown/downspout-corner-v1.webp",
+      cornerLowerLobby: "/assets/themes/meltdown/downspout-outfall-v1.webp",
       backdrop: "/assets/themes/meltdown/reactor-corridor-dark-v1.webp",
     },
     // The same corridor with the strip lights on: pale enamel walls, and the
