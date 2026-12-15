@@ -131,6 +131,8 @@
   --theme-lobby-frame-width: 32px;
   --theme-lobby-frame-width-small: 15px;
   --theme-lobby-corner-size-small: 96px;
+  --theme-preview-frame-width: 11px;
+  --theme-preview-corner-size: 44px;
 }
 /* A flat panel keeps the app's own brackets, eased into a petal curve. */
 /* On blossom-pale panels the bar's pale end needs more body to show. */

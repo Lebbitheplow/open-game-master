@@ -161,7 +161,7 @@ html[data-theme-ornaments="true"][data-theme] :is(.section-head-rule, .lobby-hea
 }
 .appearance-preview[data-theme-ornaments="true"][data-theme] > .appearance-preview-frame {
   border: 12px solid transparent;
-  border-image: var(--material-frame) var(--theme-frame-slice, 22%) / 26px / 3px stretch;
+  border-image: var(--material-frame) var(--theme-frame-slice, 22%) / var(--theme-preview-frame-width, 26px) / 3px stretch;
   border-radius: 0;
   background-image: var(--material-panel-wash), var(--material-grain);
   background-size: auto, 360px;
@@ -177,10 +177,26 @@ html[data-theme-ornaments="true"][data-theme] :is(.section-head-rule, .lobby-hea
   }
   .appearance-preview[data-theme-ornaments="true"][data-theme] > .appearance-preview-frame {
     border-width: 8px;
-    border-image-width: 18px;
+    border-image-width: calc(var(--theme-preview-frame-width, 26px) * 0.7);
     padding: 0.2rem;
   }
 }
+/* A theme whose corners are separate pieces can show them on its card too:
+   it sets --theme-preview-corner-size, and the frame's two pseudo-elements
+   and the card's two hold the four. */
+.appearance-preview, .appearance-preview-frame { position: relative; }
+.appearance-preview::before, .appearance-preview::after,
+.appearance-preview-frame::before, .appearance-preview-frame::after {
+  content: "";
+  position: absolute;
+  width: var(--theme-preview-corner-size, 0);
+  aspect-ratio: 1;
+  background: var(--theme-art-corner, none) center / contain no-repeat;
+}
+.appearance-preview::before { z-index: 1; top: 3px; left: 5px; }
+.appearance-preview::after { top: 3px; right: 5px; transform: scaleX(-1); }
+.appearance-preview-frame::before, .appearance-preview-frame::after { bottom: -15px; left: -17px; background-image: var(--theme-corner-lower-image, none); transform: scaleY(var(--theme-corner-lower-flip, -1)); }
+.appearance-preview-frame::after { left: auto; right: -17px; transform: scale(-1, var(--theme-corner-lower-flip, -1)); }
 
 /* The campaign lobby is one piece of furniture. The banner spans the
    enclosure; the desktop's secondary column remains one continuous stack.
