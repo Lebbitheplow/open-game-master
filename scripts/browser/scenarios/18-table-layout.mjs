@@ -285,6 +285,14 @@ export default {
       return Math.abs(notes.width - rowNow.width) <= 2 && Math.abs(notes.height - rowNow.height) <= 2;
     }, { label: "Notes filling the row" });
     check(await slot("table").evaluate((node) => node.hidden), "the table is out of sight, not gone");
+    // The tap leaves the Restore button hovered and focused, and where
+    // tooltips show (a desk, the desktop app) its tooltip opens after a
+    // moment. An open tooltip takes the first Escape, as every open layer
+    // does before the arrangement's own handler, so it is put away first and
+    // this Escape is the arrangement's.
+    await page.mouse.move(1, 1);
+    await page.evaluate(() => (document.activeElement instanceof HTMLElement ? document.activeElement.blur() : undefined));
+    await eventually(async () => (await page.locator('[role="tooltip"]').count()) === 0, { label: "the Restore tooltip closing" });
     await page.keyboard.press("Escape");
     await eventually(() => slot("table").evaluate((node) => !node.hidden), { label: "Escape restoring the arrangement" });
     check((await composer.inputValue()) === "Still here after a maximize", "the draft survives a maximize");
