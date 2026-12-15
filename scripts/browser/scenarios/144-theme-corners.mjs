@@ -7,7 +7,9 @@
 //   corners are. A corner cropped from the frame (cornerScale; no shipped
 //   theme since Arcane, Gothic, Hearth and High Kingdoms got their own
 //   pieces) shows that corner of the frame as painted and is neither turned
-//   nor mirrored.
+//   nor mirrored. A theme with a lower piece of its own (cornerLower, the
+//   bottom left as painted, such as Gaslight's standing lantern) shows it the
+//   right way up: the lower two are mirrored across only.
 // - The flat corner brackets (.ornate) of a panel: Forge drew closed boxes
 //   (its 2px reached all four sides), Gothic and Hearth asked for a double
 //   line at 1px (one stroke), and on a card that is also .texture-noise the
@@ -25,11 +27,14 @@ const THEMES = entries.split(/\n  \{\n/).slice(1).map((block) => ({
   id: block.match(/\bid: "(\w+)"/)[1],
   cropped: /cornerScale: \d/.test(block),
   painted: /\bcorner: "/.test(block),
+  lower: /\bcornerLower: "/.test(block),
 }));
 
 // Top-left as painted, then flipped across, down, and both.
 const MIRRORS = [[1, 0, 0, 1], [-1, 0, 0, 1], [-1, 0, 0, -1], [1, 0, 0, -1]];
 const UPRIGHT = [[1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1], [1, 0, 0, 1]];
+// A lower piece painted the right way up: flipped across only.
+const LOWER_UPRIGHT = [[1, 0, 0, 1], [-1, 0, 0, 1], [-1, 0, 0, 1], [1, 0, 0, 1]];
 
 export default {
   name: "theme-corners",
@@ -62,10 +67,10 @@ export default {
               return { matrix: [m.a, m.b, m.c, m.d].map((n) => Math.round(n)), shadow: Math.sign(y * m.d), width: span.getBoundingClientRect().width };
             }));
             const rail = await shell.evaluate((node) => parseFloat(getComputedStyle(node.querySelector(":scope > .theme-ornaments"), "::before").borderImageWidth));
-            const want = theme.cropped ? UPRIGHT : MIRRORS;
+            const want = theme.cropped ? UPRIGHT : theme.lower ? LOWER_UPRIGHT : MIRRORS;
             const got = corners.map((c) => c.matrix);
             if (got.length !== 4 || got.some((m, i) => m.join() !== want[i].join())) {
-              faults.push(`${label}: the corners should be ${theme.cropped ? "upright crops of the frame" : "mirrored, not turned"} (${JSON.stringify(got)})`);
+              faults.push(`${label}: the corners should be ${theme.cropped ? "upright crops of the frame" : theme.lower ? "mirrored across, the lower piece upright" : "mirrored, not turned"} (${JSON.stringify(got)})`);
             }
             // A corner drawn at the rail's own scale (30px on a 26px rail) read as
             // no corner at all, so every lobby corner is a piece several rails wide.
