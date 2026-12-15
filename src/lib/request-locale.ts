@@ -12,6 +12,7 @@ import "@/lib/i18n/es-catalog";
 import "@/lib/i18n/de-catalog";
 import "@/lib/i18n/zh-catalog";
 import "@/lib/i18n/tr-catalog";
+import "@/lib/i18n/ru-catalog";
 
 export type BookLocale = Locale;
 
