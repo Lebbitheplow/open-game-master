@@ -140,10 +140,14 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "fey", name: "Twilight Court", description: "Dusk rose, gossamer thread, and pearl silverwork.", icon: "flower", suits: ["high_fantasy"],
+    // A plain rail of pearl silver round a channel of wine enamel; the moth
+    // and blossom sit only at the corners. The slice is the rail's own width,
+    // so no strip of bare texture is left between the rail and the panel.
+    frameSlice: 14.45,
     art: {
       texture: "/assets/themes/fey/gossamer-silk-v1.webp",
-      frame: "/assets/themes/fey/silver-stem-blossom-frame-v1.webp",
-      corner: "/assets/themes/fey/bloom-rosette-corner-v1.webp",
+      frame: "/assets/themes/fey/pearl-enamel-frame-v2.webp",
+      corner: "/assets/themes/fey/luna-moth-corner-v2.webp",
       backdrop: "/assets/themes/fey/dusk-glade-v1.webp",
     },
   },
