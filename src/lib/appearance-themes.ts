@@ -88,6 +88,12 @@ export const APPEARANCE_THEMES = [
   {
     id: "tide", name: "Sunken Tide", description: "Sea-glass teal, pale driftwood, and verdigris bronze.", icon: "waves", suits: ["high_fantasy"],
     art: {
+      texture: "/assets/themes/tide/soaked-driftwood-v1.webp",
+      frame: "/assets/themes/tide/kelp-soaked-timber-frame-v1.webp",
+      corner: "/assets/themes/tide/shell-moonlit-clasp-v1.webp",
+      backdrop: "/assets/themes/tide/moonlit-shrine-v1.webp",
+    },
+    artDay: {
       texture: "/assets/themes/tide/driftwood-v1.webp",
       frame: "/assets/themes/tide/kelp-driftwood-frame-v1.webp",
       corner: "/assets/themes/tide/shell-bronze-clasp-v1.webp",
