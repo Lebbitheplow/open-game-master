@@ -7,6 +7,8 @@
 // it (a moment after the switch) and flashes it, so "change this" lands on
 // the one control meant rather than the top of a long panel. A row inside a
 // closed group is mounted but hidden, so its group is opened first.
+
+import { prefersReducedMotion } from "@/lib/effects-mode";
 export function revealSettingsRow(row: string, tries = 40) {
   const element = document.querySelector<HTMLElement>(`[data-settings-row="${row}"]`);
   if (!element) {
@@ -19,7 +21,7 @@ export function revealSettingsRow(row: string, tries = 40) {
     if (tries > 0) window.setTimeout(() => revealSettingsRow(row, tries - 1), 50);
     return;
   }
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = prefersReducedMotion();
   element.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
   element.removeAttribute("data-flash");
   void element.offsetWidth;

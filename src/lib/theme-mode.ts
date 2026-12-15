@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { appearanceDefinition, campaignAppearance, isAppearanceTheme, resolveAppearance, themeArtStyle, type AppearanceChoice, type AppearanceTheme, type CampaignAppearance } from "@/lib/appearance-themes";
+import { layMotionRoot } from "@/lib/effects-mode";
 
-// Brightness, visual identity and scale belong to this reader and device.
-// Brightness follows the OS by default; identity follows the current campaign.
-// Canvases size themselves in pixels and intentionally ignore interface scale.
+// Brightness, visual identity, text size and reading font belong to this
+// reader and device. Brightness follows the OS by default; identity follows
+// the current campaign. Canvases size themselves in pixels and intentionally
+// ignore text size.
 
 export type ThemeChoice = "auto" | "dark" | "light";
 export type ThemeMode = "dark" | "light";
@@ -13,8 +15,17 @@ export type ThemeMode = "dark" | "light";
 const THEME_KEY = "odm.theme";
 const APPEARANCE_KEY = "odm.appearance";
 const SCALE_KEY = "odm.ui-scale";
+const LETTERING_KEY = "odm.lettering";
+// Text size (Settings > Appearance). 150% is as far as the table, the sheet
+// and the Hand still lay out on a 360px phone and a 1024px laptop
+// (scripts/browser/scenarios/166-display-options.mjs); a reader who needs more still
+// has the browser's zoom or the phone's own text size, which stack on this.
 export const UI_SCALE_MIN = 0.9;
-export const UI_SCALE_MAX = 1.25;
+export const UI_SCALE_MAX = 1.5;
+// Book: Cinzel's engraved capitals on titles and the book serif in the
+// story. Plain: the interface's own face everywhere, for a reader who finds
+// capitals-only titles or a long serif page hard going.
+export type Lettering = "book" | "plain";
 
 const listeners = new Set<() => void>();
 let currentCampaignTheme: AppearanceTheme = "arcane";
@@ -39,7 +50,7 @@ function writePreference(key: string, value: string | null) {
     else window.localStorage.setItem(key, value);
   } catch { /* Keep the in-memory preference when storage is unavailable. */ }
   // A theme or brightness the reader picks arrives the theme's own way.
-  settle(key !== SCALE_KEY);
+  settle(key !== SCALE_KEY && key !== LETTERING_KEY);
   emit();
 }
 function emit() {
@@ -55,6 +66,14 @@ function subscribe(listener: () => void) {
     listeners.delete(listener);
     media?.removeEventListener("change", listener);
   };
+}
+
+export function readLettering(): Lettering {
+  return readPreference(LETTERING_KEY) === "plain" ? "plain" : "book";
+}
+
+export function writeLettering(lettering: Lettering) {
+  writePreference(LETTERING_KEY, lettering === "book" ? null : lettering);
 }
 
 export function readThemeChoice(): ThemeChoice {
@@ -173,10 +192,14 @@ export function writeUiScale(scale: number) {
   writePreference(SCALE_KEY, clamped === 1 ? null : String(clamped));
 }
 
-// Writes the choice onto <html>: data-theme for the token set, the scale
-// as a root variable and as the root font size so every rem follows it.
+// Writes the choice onto <html>: data-theme for the token set, the text
+// size as a root variable and as the root font size so every rem follows it
+// (pixel font sizes are turned to rem at build: scripts/lib/font-rem.mjs),
+// data-lettering for the reading font, and Motion's marks (effects-mode.ts
+// layMotionRoot, which also follows its own changes).
 export function applyTheme() {
   settle(false);
+  layMotionRoot();
 }
 
 interface Look { appearance: AppearanceTheme; mode: ThemeMode }
@@ -235,6 +258,9 @@ function settle(play: boolean) {
   const scale = readUiScale();
   root.style.setProperty("--ui-scale", String(scale));
   root.style.fontSize = scale === 1 ? "" : `${scale * 100}%`;
+  if (readLettering() === "plain") {
+    if (root.dataset.lettering !== "plain") root.dataset.lettering = "plain";
+  } else if (root.dataset.lettering !== undefined) delete root.dataset.lettering;
   const look: Look = { appearance: readAppearance(), mode: resolveTheme(readThemeChoice()) };
   if (arriving) {
     // Every listener's applyTheme lands here while an arrival plays; laying
@@ -247,7 +273,7 @@ function settle(play: boolean) {
   else layLook(look);
 }
 
-const SERVER_SNAPSHOT = { choice: "auto" as ThemeChoice, mode: "dark" as ThemeMode, scale: 1 };
+const SERVER_SNAPSHOT = { choice: "auto" as ThemeChoice, mode: "dark" as ThemeMode, scale: 1, lettering: "book" as Lettering };
 
 export function useThemePrefs() {
   const choice = useSyncExternalStore(subscribe, readThemeChoice, () => SERVER_SNAPSHOT.choice);
@@ -255,7 +281,8 @@ export function useThemePrefs() {
   const mode = useSyncExternalStore(subscribe, () => resolveTheme(readThemeChoice()), () => SERVER_SNAPSHOT.mode);
   const appearanceChoice = useSyncExternalStore(subscribe, readAppearanceChoice, (): AppearanceChoice => "campaign");
   const appearance = useSyncExternalStore(subscribe, readAppearance, (): AppearanceTheme => "arcane");
-  return { choice, mode, scale, appearanceChoice, appearance };
+  const lettering = useSyncExternalStore(subscribe, readLettering, () => SERVER_SNAPSHOT.lettering);
+  return { choice, mode, scale, appearanceChoice, appearance, lettering };
 }
 
 // Mounted once in the root layout: applies preferences on hydration, then
@@ -265,7 +292,7 @@ export function ThemeApplier() {
     applyTheme();
     const unsubscribe = subscribe(applyTheme);
     const onStorage = (event: StorageEvent) => {
-      if (event.key !== null && ![THEME_KEY, APPEARANCE_KEY, SCALE_KEY].includes(event.key)) return;
+      if (event.key !== null && ![THEME_KEY, APPEARANCE_KEY, SCALE_KEY, LETTERING_KEY].includes(event.key)) return;
       if (event.key === null) memoryPrefs.clear();
       else memoryPrefs.delete(event.key);
       applyTheme();

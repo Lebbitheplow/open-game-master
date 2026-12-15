@@ -12146,7 +12146,20 @@
     "Invalid message.": "Invalid message.",
     "That is not one of your characters at this table.": "That is not one of your characters at this table.",
     "You need a character to whisper to the GM.": "You need a character to whisper to the GM.",
-    "The GM has not answered your last private messages yet.": "The GM has not answered your last private messages yet."
+    "The GM has not answered your last private messages yet.": "The GM has not answered your last private messages yet.",
+    "Kept on this device: the theme, text size, motion and reading font.": "保存在此设备上：主题、文字大小、动效和阅读字体。",
+    "Text size": "文字大小",
+    "The page grows with the text. Maps and the board keep their own size.": "页面随文字一起放大。地图和棋盘保持各自的大小。",
+    "Motion": "动效",
+    "Reading font": "阅读字体",
+    "Your device asks for less motion, so the app stays still until that setting is off. Hits, numbers and turns still show.": "你的设备要求减少动效，因此在该设置关闭之前，应用保持静止。命中、数字和回合仍会显示。",
+    "Nothing slides, spins or flies: changes appear at once or with a short fade, and dice show their result without the throw. Hits, numbers and turns still show.": "没有滑动、旋转或飞入：变化立即出现或以短暂淡入呈现，骰子直接显示结果而不投掷。命中、数字和回合仍会显示。",
+    "Lighter on this device, which reports little memory: the board's particles, weather and breathing auras are off. Hits, numbers and rings still play.": "此设备内存较少，已自动减轻：棋盘上的粒子、天气和呼吸光环已关闭。命中、数字和光圈仍会播放。",
+    "The board's particles, weather and breathing auras are off, which is easier on an old phone. Hits, numbers and rings still play.": "棋盘上的粒子、天气和呼吸光环已关闭，对旧手机更友好。命中、数字和光圈仍会播放。",
+    "Full on this device: the board's weather and auras, and the page's own movement.": "此设备使用完整动效：棋盘的天气和光环，以及页面自身的动画。",
+    "Everything moves: the board's weather and auras, and the page's own movement.": "一切都会动：棋盘的天气和光环，以及页面自身的动画。",
+    "Titles and the story use the plain letters of the rest of the app.": "标题和故事使用应用其他部分的简洁字体。",
+    "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "标题使用雕刻大写字母，故事使用书籍字体。简洁则在所有地方使用更简单的字体。"
   },
   "contexts": {
     "autumn": {
@@ -14741,6 +14754,21 @@
     },
     "Greed gets the better of me when there is treasure in sight.": {
       "builder.persona.suggestion": "一看到财宝，贪婪就会占上风。"
+    },
+    "Full": {
+      "display.motion.full": "完整"
+    },
+    "Lighter": {
+      "display.motion.lighter": "减轻"
+    },
+    "Still": {
+      "display.motion.still": "静止"
+    },
+    "Book": {
+      "display.lettering.book": "书籍"
+    },
+    "Plain": {
+      "display.lettering.plain": "简洁"
     }
   },
   "plurals": {

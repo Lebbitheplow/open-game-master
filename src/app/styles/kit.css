@@ -11,7 +11,9 @@
 }
 
 /* ---- section heading ---- */
-.section-head { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem; min-width: 0; }
+/* Wraps: at a large Text size on a phone the aside (Add entry and the like)
+   ran past the screen's edge beside the title. */
+.section-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.55rem; margin-bottom: 0.6rem; min-width: 0; }
 .section-head-title {
   font-family: var(--font-display, serif);
   font-size: 0.72rem;

@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/motion-still.ts#partial": [["pattern",1,"a stylesheet's media condition, tested for the reduced-motion feature it names (Motion: Still), never a record's name"]],
     "lib/db/species-picture-travel.ts#keyed": [["key",1,"a bundle's species faces by their fixed look key (issue 1375)"]],
     "app/campaigns/[campaignId]/mapToolState.ts#keyed": [["key",2,"a key pressed, read in BRUSH_KEYS: a digit or one of three letters"]],
     "app/campaigns/[campaignId]/mapToolState.ts#fallback": [["key",1,"the same key in the other case: a brush letter picks its brush with or without Shift"]],

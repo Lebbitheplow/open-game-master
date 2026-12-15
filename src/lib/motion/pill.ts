@@ -20,6 +20,8 @@
 
 // Opted-in rows, plus every tab strip: a tablist already says which tab is
 // chosen (aria-selected), so it needs no marking at all.
+
+import { prefersReducedMotion } from "@/lib/effects-mode";
 const GROUP = '[data-pill-group], [role="tablist"]';
 const CHOSEN = '[data-on], [role="tab"][aria-selected="true"]';
 // Rows that already carry their own travelling indicator.
@@ -115,7 +117,7 @@ let installed = false;
 
 export function installPills(): void {
   if (installed || typeof window === "undefined" || typeof document === "undefined") return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (prefersReducedMotion()) return;
   installed = true;
 
   const sweep = (root: ParentNode) => {

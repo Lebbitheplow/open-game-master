@@ -12,7 +12,7 @@ import { ThemeOrnaments } from "@/components/ThemeOrnaments";
 import { LevelUpMoment, LootMoment, MomentVeil, RestMoment, TravelBanner } from "@/app/campaigns/[campaignId]/Moments";
 import { CoordinationPanel } from "@/app/campaigns/[campaignId]/CoordinationPanel";
 import { CorrectionReasonChips } from "@/components/CorrectionReasonChips";
-import { haptic, useEffectsRoot, useTurnChime } from "@/lib/effects-mode";
+import { haptic, useEffectsRoot, useTurnChime, prefersReducedMotion } from "@/lib/effects-mode";
 import { levelForXp } from "@/lib/srd";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { fallenHero, heroJoinLevel } from "@/lib/characters/fallen-logic";
@@ -276,7 +276,7 @@ export function SessionView({
   const [prepWasOpen, setPrepWasOpen] = useState(prepOpen);
   if (prepWasOpen !== prepOpen) {
     setPrepWasOpen(prepOpen);
-    setPrepLeaving(!prepOpen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setPrepLeaving(!prepOpen && !prefersReducedMotion());
   }
   useEffect(() => {
     if (!prepLeaving) return;
