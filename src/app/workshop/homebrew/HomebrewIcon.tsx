@@ -4,6 +4,8 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import type { IconRef } from "@/lib/icons";
 import { spellGlyphIcon } from "@/lib/battlemap/spell-glyph-table";
 import type { EditorKind } from "@/app/workshop/homebrew/types";
+import { readSpeciesPictures, speciesPictureFor } from "@/lib/homebrew/species-pictures-logic";
+import { variantUrl } from "@/lib/image-variant-url";
 
 // The painted face of a piece of homebrew. A spell wears the glyph of the
 // spell it is named after or runs as, as its card does (issue 845), else the
@@ -52,6 +54,14 @@ export function homebrewIcon(kind: string, name: string, data: Record<string, un
 }
 
 export function HomebrewPlate({ kind, name, data }: { kind: string; name: string; data: Record<string, unknown> }) {
+  // A species with a face of its own shows it (issue 1375).
+  const face = kind === "race" ? speciesPictureFor(readSpeciesPictures(data.pictures), "") : null;
+  if (face) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={variantUrl(face, 256)} alt="" className="live-in size-12 shrink-0 rounded-lg border border-amber-500/25 bg-stone-950/70 object-cover" />
+    );
+  }
   const icon = homebrewIcon(kind, name, data);
   return (
     <span className="relative grid size-12 shrink-0 place-items-center rounded-lg border border-amber-500/25 bg-stone-950/70">

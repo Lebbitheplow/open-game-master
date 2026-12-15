@@ -8,6 +8,8 @@ import { SYSTEM_LABELS, type BookSystem } from "@/lib/pdf-import/foreign-statblo
 import type { PrintedMonster } from "@/lib/pdf-import/statblock-text-logic";
 import { matchCreature, matchItem, matchSpell, srdAvailable } from "@/lib/pdf-import/srd-match";
 import { oneOf, withoutCount } from "@/lib/pdf-import/srd-names-logic";
+import { SRD_RACES } from "@/lib/srd";
+import { textKey } from "@/lib/language/text-logic";
 
 // Every creature, item and spell of a book set beside its SRD 5.1
 // equivalent, whatever system the book was written for.
@@ -177,6 +179,14 @@ export function settleItemsAndSpells(draft: Draft): void {
       if (hit && hit.via !== "within") {
         record.data.srd = hit.entry.name;
         record.check.push(`This is the SRD 5.1 spell ${hit.entry.name}; the workshop uses the SRD's.`);
+      }
+    } else if (record.kind === "species") {
+      // A people the SRD already has by this name (a "Hill Dwarf" the book
+      // reprints) is the SRD's: the builder offers it already.
+      const race = SRD_RACES.find((entry) => textKey(entry.name) === textKey(record.name));
+      if (race) {
+        record.data.srd = race.name;
+        record.check.push(`This is the SRD 5.1 ${race.name}; the builder already offers it, so nothing new is made.`);
       }
     }
   }

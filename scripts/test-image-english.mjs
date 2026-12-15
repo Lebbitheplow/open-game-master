@@ -239,7 +239,9 @@ const IMAGE_CALLS = {
   // campaign, so no table language.
   // A library hero is story text too: rewritten when painted for a table
   // (issue 1237), which is the one place a table language is known.
-  "src/lib/portrait.ts": { story: 3, fixed: 0 },
+  // A workshop species' face (issue 1375) is the author's words too:
+  // rewritten when painted from a workshop, which knows its language.
+  "src/lib/portrait.ts": { story: 4, fixed: 0 },
   // The agent program's test picture: a fixed English prompt.
   "src/lib/harness/picture-test.ts": { story: 0, fixed: 1 },
 };

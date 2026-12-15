@@ -3,6 +3,7 @@ import type { Draft, DraftRecord, RecordKind } from "@/lib/pdf-import/draft-logi
 import { matchKey } from "@/lib/pdf-import/ai-logic";
 import { SYSTEM_LABELS } from "@/lib/pdf-import/foreign-statblock-logic";
 import type { MatchOption } from "@/lib/pdf-import/match-logic";
+import { speciesPortraits, takenRecords } from "@/lib/pdf-import/bundle-logic";
 
 // What the import screens are told: the row's progress, and in review the
 // records to look over. A record's working data stays on the server; the
@@ -139,6 +140,12 @@ export function recordSummary(record: DraftRecord): string {
       return short(str(data.body));
     case "lore":
       return short(str(data.body));
+    case "species": {
+      const traits = (data.traits as Array<{ name: string }> | undefined) ?? [];
+      if (str(data.srd)) return `SRD 5.1: ${str(data.srd)}`;
+      const size = ({ tiny: "Tiny", small: "Small", medium: "Medium", large: "Large" } as Record<string, string>)[str(data.size)] ?? "Medium";
+      return short([`${size}, ${Number(data.speed) || 30} ft`, traits.map((trait) => trait.name).join(", "), str(data.appearance) || str(data.description)].filter(Boolean).join(" · "));
+    }
     case "art":
       return "A picture from the book";
     default:
@@ -147,6 +154,8 @@ export function recordSummary(record: DraftRecord): string {
 }
 
 export function reviewView(draft: Draft): ReviewView {
+  // The picture each kept species would wear as its face (issue 1375).
+  const faces = speciesPortraits(takenRecords(draft));
   return {
     title: draft.title,
     system: draft.system && draft.system !== "5e" ? SYSTEM_LABELS[draft.system] : "",
@@ -165,7 +174,7 @@ export function reviewView(draft: Draft): ReviewView {
       include: record.include,
       from: record.from,
       summary: recordSummary(record),
-      picture: record.kind === "map" || record.kind === "art" ? str(record.data.picture) : "",
+      picture: record.kind === "map" || record.kind === "art" ? str(record.data.picture) : record.kind === "species" ? str(faces.get(record.key)?.data.picture) : "",
     })),
     links: draft.links?.length ?? 0,
     secrets: draft.secrets?.length ?? 0,

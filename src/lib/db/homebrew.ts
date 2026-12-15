@@ -12,6 +12,7 @@ import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import type { CreateHomebrewInput, HomebrewKind } from "@/lib/schemas/homebrew";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { slugOf, textKey } from "@/lib/language/text-logic";
+import { readSpeciesPictures, type SpeciesLook } from "@/lib/homebrew/species-pictures-logic";
 
 export type HomebrewEntry = {
   id: string;
@@ -122,6 +123,37 @@ export function findHomebrewBySlug(userIds: string[], kind: HomebrewKind, slug: 
     }
   }
   return null;
+}
+
+// An entry by id whoever wrote it: for the readers that check who may see
+// it themselves (a species' face route, src/lib/db/species-faces.ts).
+export function getHomebrewById(id: string): HomebrewEntry | null {
+  const row = getDatabase().prepare(`SELECT * FROM homebrew_entries WHERE id = ?`).get(id) as HomebrewRow | undefined;
+  return row ? mapEntry(row) : null;
+}
+
+// One of a species' pictures set or taken away (issue 1375), written beside
+// whatever else the entry holds: a picture painted while its author kept
+// editing lands without undoing their edits, and their save does not undo
+// the picture (the PATCH route keeps the stored pictures).
+export function setSpeciesPicture(userId: string, id: string, look: SpeciesLook, url: string | null): HomebrewEntry | null {
+  const existing = getHomebrew(userId, id);
+  if (!existing || existing.kind !== "race") {
+    return null;
+  }
+  const pictures = { ...readSpeciesPictures(existing.data.pictures) };
+  if (url) {
+    pictures[look] = url;
+  } else {
+    delete pictures[look];
+  }
+  const data = { ...existing.data };
+  if (Object.keys(pictures).length) {
+    data.pictures = pictures;
+  } else {
+    delete data.pictures;
+  }
+  return updateHomebrew(userId, id, { data });
 }
 
 // An entry by id when it belongs to one of these authors.

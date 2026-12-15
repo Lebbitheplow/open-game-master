@@ -59,6 +59,16 @@ export async function PATCH(
     return Response.json({ error: published }, { status: 400 });
   }
   let data = parsed.data.data;
+  if (data !== undefined && existing.kind === "race") {
+    // A species' pictures are set through their own route the moment they
+    // are added (pictures/route.ts), and a painting lands while the form is
+    // open: a save carries the form's other fields and keeps the stored
+    // pictures, or a save made mid-paint would take the new picture away.
+    const kept = { ...data };
+    delete kept.pictures;
+    if (existing.data.pictures) kept.pictures = existing.data.pictures;
+    data = kept;
+  }
   if (data !== undefined) {
     // A list longer than its kind keeps is refused by name, not cut short.
     const over = homebrewLimitProblems(existing.kind, data)[0];

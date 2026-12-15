@@ -373,6 +373,11 @@ export const SERVER_FEATURES = {
   // (issue #833): the species editor's spell rows, which an older host
   // drops unread on save.
   speciesSpells: true,
+  // A workshop species' own faces (issue 1375): its `pictures` and
+  // `appearance`, /api/homebrew/[id]/pictures and the face route a hero of
+  // the species is drawn by. An older host drops the fields unread on save,
+  // so the species editor offers its Pictures section only here.
+  speciesPictures: true,
   // A workshop class's list of its own and a workshop subclass's additions
   // to its class's list (issue #833): the class's `spellList`/`spellStyle`,
   // the subclass's `expanded` and a homebrew spell tagged with a workshop

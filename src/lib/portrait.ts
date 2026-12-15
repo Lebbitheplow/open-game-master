@@ -16,12 +16,13 @@ import { presetFor } from "@/lib/worlds/preset";
 import { configuredDefaultStorySettings } from "@/lib/runtime-defaults";
 import type { CharacterSheet, SheetAttachment } from "@/lib/schemas/sheet";
 import { recordMediaFile } from "@/lib/media-access";
-import { homebrewLabel } from "@/lib/db/homebrew";
+import { getAuthorsHomebrew, getHomebrew, homebrewLabel, setSpeciesPicture, tableAuthors } from "@/lib/db/homebrew";
+import { homebrewSpeciesId, type SpeciesLook } from "@/lib/homebrew/species-pictures-logic";
 import { serverSpeciesName } from "@/lib/characters/species-rules";
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { ancestryOf, findDraconicAncestry } from "@/lib/srd/racial-grants";
 import { npcRoleLabel } from "@/lib/placeholders";
-import { characterPortraitPrompt, idWords, npcPortraitPrompt, type CharacterLook } from "@/lib/portrait-prompt";
+import { characterPortraitPrompt, idWords, npcPortraitPrompt, speciesPortraitPrompt, type CharacterLook, type SpeciesSubject } from "@/lib/portrait-prompt";
 import { portraitDirection, type PortraitDirection } from "@/lib/art-direction";
 import { raceWords } from "@/lib/npc-race";
 
@@ -70,15 +71,28 @@ function dragonOf(choice: string | undefined, features: ReadonlyArray<{ name: st
   return (findDraconicAncestry(choice) ?? ancestryOf([...features]))?.id;
 }
 
+// What a workshop species' people look like, in its author's words (issue
+// 1375), when one of these authors keeps it; "" for any other race.
+function speciesLooksOf(race: string, authors: () => string[]): string {
+  const id = homebrewSpeciesId(race);
+  const entry = id ? getAuthorsHomebrew(authors(), id) : null;
+  return entry?.kind === "race" && typeof entry.data.appearance === "string" ? entry.data.appearance.trim() : "";
+}
+
 // A library character as a face: the names its homebrew race, background and
 // workshop class were given, never their ids (src/lib/portrait-prompt.ts). A
 // content-pack species is painted from the builder's name for it: "bhain
 // kwai" tells the painter nothing, "Minotaur (Bhain Kwai)" draws a minotaur.
-export function libraryLook(character: LibraryCharacter): CharacterLook {
+// A hero built at a table on its GM's species finds the species on the GM's
+// shelf: without the table, a player's hero of the GM's people was painted
+// with no people at all.
+export function libraryLook(character: LibraryCharacter, campaignId?: string): CharacterLook {
   const sheet = character.sheet;
+  const authors = () => [...(campaignId ? tableAuthors(campaignId) : []), character.userId];
   return {
     gender: sheet.gender ?? "",
-    race: homebrewLabel(character.userId, sheet.race, "race") ?? serverSpeciesName(sheet.race) ?? idWords(sheet.race),
+    race: homebrewLabel(character.userId, sheet.race, "race", campaignId) ?? serverSpeciesName(sheet.race) ?? idWords(sheet.race),
+    speciesLooks: speciesLooksOf(sheet.race, authors),
     ancestry: dragonOf(sheet.racialChoices?.ancestry),
     className: workshopClassName(sheet.class) ?? idWords(sheet.class),
     background: homebrewLabel(character.userId, sheet.background, "background") ?? idWords(sheet.background),
@@ -112,6 +126,7 @@ export function companionLook(sheet: CharacterSheet, source: CompanionPortraitSo
   return {
     gender: sheet.gender ?? "",
     race: sheet.raceLabel ?? idWords(sheet.race),
+    speciesLooks: speciesLooksOf(sheet.race, () => (sheet.campaignId ? tableAuthors(sheet.campaignId) : [])),
     ancestry: dragonOf(source.ancestry, sheet.features),
     className: workshopClassName(sheet.class) ?? idWords(sheet.class),
     background: sheet.backgroundLabel ?? idWords(sheet.background),
@@ -177,8 +192,8 @@ export function queueCompanionPortrait(
     map.set(sheet.id, "generating");
     try {
       const direction = faceDirection(campaign);
-      const words = await toEnglishForImage(campaign, { appearance: look.appearance, backstory: look.backstory, look: lookToRewrite(direction) });
-      const prompt = characterPortraitPrompt({ ...look, appearance: words.appearance, backstory: words.backstory }, lookFrom(direction, words.look), direction);
+      const words = await toEnglishForImage(campaign, { appearance: look.appearance, speciesLooks: look.speciesLooks ?? "", backstory: look.backstory, look: lookToRewrite(direction) });
+      const prompt = characterPortraitPrompt({ ...look, appearance: words.appearance, speciesLooks: words.speciesLooks, backstory: words.backstory }, lookFrom(direction, words.look), direction);
       const settings = configuredDefaultStorySettings();
       const image = await generateStoryImage(settings, {
         prompt,
@@ -276,7 +291,7 @@ export function queueLibraryPortrait(character: LibraryCharacter, campaign?: Por
     return;
   }
   const map = statusMap();
-  const look = libraryLook(character);
+  const look = libraryLook(character, campaign?.id);
   void whenImagesAvailable(() => {
     map.set(character.id, "queued");
     return enqueueMediaJob(`portrait ${character.id}`, async () => {
@@ -315,10 +330,82 @@ async function tablePortraitPrompt(look: CharacterLook, campaign: PortraitTable)
   const direction = faceDirection(campaign);
   const words = await toEnglishForImage(campaign, {
     appearance: look.appearance,
+    speciesLooks: look.speciesLooks ?? "",
     backstory: look.backstory.slice(0, 200),
     look: lookToRewrite(direction),
   });
-  return characterPortraitPrompt({ ...look, appearance: words.appearance, backstory: words.backstory }, lookFrom(direction, words.look), direction);
+  return characterPortraitPrompt({ ...look, appearance: words.appearance, speciesLooks: words.speciesLooks, backstory: words.backstory }, lookFrom(direction, words.look), direction);
+}
+
+// ---- a workshop species' faces (issue 1375) ----
+
+declare global {
+  var __odmSpeciesPortraitStatus: Map<string, PortraitState> | undefined;
+}
+
+function speciesStatusMap(): Map<string, PortraitState> {
+  globalThis.__odmSpeciesPortraitStatus ??= new Map();
+  return globalThis.__odmSpeciesPortraitStatus;
+}
+
+// Where one look's painting is, or null when none is under way (finished,
+// or dropped by a restart: the picture on the entry is the durable truth).
+export function speciesPortraitStatus(entryId: string, look: SpeciesLook): PortraitState | null {
+  return speciesStatusMap().get(`${entryId}:${look}`) ?? null;
+}
+
+// What a species' face is painted from: its name, the published people it
+// was copied from, its size, and its author's words for its looks, or the
+// start of its description when they wrote none.
+export function speciesSubject(entry: { name: string; data: Record<string, unknown> }, look: SpeciesLook): SpeciesSubject {
+  const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
+  // The description stands in only when no looks were written, and only its
+  // start: it is lore as often as looks, and a CLIP encoder drops the rest.
+  const described = text(entry.data.desc).slice(0, 300);
+  return {
+    look,
+    name: entry.name,
+    kin: idWords(text(entry.data.parentRace)),
+    size: text(entry.data.size),
+    appearance: text(entry.data.appearance) || described,
+  };
+}
+
+// One look of a workshop species painted on the serial media queue and set
+// on the entry when it lands, beside whatever its author changed meanwhile.
+// Painted from the workshop it was asked from, in that workshop's look and
+// from its language; asked from no workshop, in the plain portrait look a
+// library hero gets.
+export function queueSpeciesPortrait(userId: string, entryId: string, look: SpeciesLook, campaign?: PortraitTable): void {
+  const map = speciesStatusMap();
+  const key = `${entryId}:${look}`;
+  void whenImagesAvailable(() => {
+    map.set(key, "queued");
+    return enqueueMediaJob(`species portrait ${key}`, async () => {
+      map.set(key, "generating");
+      try {
+        const entry = getHomebrew(userId, entryId);
+        if (!entry || entry.kind !== "race") {
+          map.delete(key);
+          return;
+        }
+        const subject = speciesSubject(entry, look);
+        let prompt = speciesPortraitPrompt(subject);
+        if (campaign) {
+          const direction = faceDirection(campaign);
+          const words = await toEnglishForImage(campaign, { appearance: subject.appearance, look: lookToRewrite(direction) });
+          prompt = speciesPortraitPrompt({ ...subject, appearance: words.appearance }, lookFrom(direction, words.look), direction);
+        }
+        const image = await generateStoryImage(configuredDefaultStorySettings(), { prompt, mode: "fast", aspect: "square" });
+        const copied = copyIntoUploads(image.url);
+        setSpeciesPicture(userId, entryId, look, copied.url);
+        map.delete(key);
+      } catch (error) {
+        map.set(key, "failed");
+        console.error(`[portrait] species generation failed for ${key}:`, error);
+      }
+    });
+  });
 }
 
 // Every render above is a promise the UI makes on the creator's behalf ("a

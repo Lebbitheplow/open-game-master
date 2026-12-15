@@ -1,5 +1,6 @@
 import { CLASS_LIST_LIMITS, CUSTOM_LIST_MAX, CUSTOM_SPELL_LIST, FEATURE_LIMITS, SUBCLASS_SPELLS_PER_LEVEL, distinctSpellNames, levelOfKey } from "@/lib/homebrew/class-data";
 import { RACE_LIMITS } from "@/lib/homebrew/race-data";
+import { SPECIES_APPEARANCE_MAX } from "@/lib/homebrew/species-pictures-logic";
 import { BACKGROUND_LIMITS } from "@/lib/homebrew/background-data";
 import { GEAR_LIMITS } from "@/lib/homebrew/item-data";
 import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
@@ -138,6 +139,10 @@ export function homebrewLimitProblems(kind: HomebrewKind, raw: unknown): LimitPr
     const traits = typeof data.traits === "string" ? data.traits.trim().length : 0;
     if (traits > RACE_LIMITS.traits) {
       out.push({ field: "traits", text: `The traits run to ${count(traits)} characters, and a species keeps ${count(RACE_LIMITS.traits)} at most. Shorten them.` });
+    }
+    const appearance = typeof data.appearance === "string" ? data.appearance.trim().length : 0;
+    if (appearance > SPECIES_APPEARANCE_MAX) {
+      out.push({ field: "appearance", text: `What they look like runs to ${count(appearance)} characters, and a species keeps ${count(SPECIES_APPEARANCE_MAX)} at most. Shorten it.` });
     }
   }
   if (kind === "background") {

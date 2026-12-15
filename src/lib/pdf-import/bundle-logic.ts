@@ -71,6 +71,63 @@ export function takenRecords(draft: Draft): DraftRecord[] {
   return draft.records.filter((record) => record.include || (record.kind === "monster" && (used.has(matchKey(record.name)) || used.has(matchKey(record.key)))));
 }
 
+// Each species' face from the book's own art (issue 1375): a picture within
+// the pages it was read from whose caption names it, or else the one
+// picture on one of its pages where no other species and no person is
+// printed. Claimed before the people's portraits and the handouts, so the
+// picture is used once. By species record key.
+export function speciesPortraits(records: DraftRecord[]): Map<string, DraftRecord> {
+  const art = records.filter((record) => record.kind === "art");
+  // A species that is the SRD's own wears the SRD's plate, not a picture.
+  const species = records.filter((record) => record.kind === "species" && !record.data.srd);
+  const people = records.filter((record) => record.kind === "npc");
+  const used = new Set<string>();
+  const out = new Map<string, DraftRecord>();
+  const within = (record: DraftRecord, page: number) => page >= Math.min(...record.pages) && page <= Math.max(...record.pages);
+  for (const record of species) {
+    if (!record.pages.length) continue;
+    const near = art.filter((picture) => !used.has(picture.key) && picture.pages.some((page) => within(record, page)));
+    const named = near.find((picture) => matchKey(picture.name).includes(matchKey(record.name)));
+    const onPage = near.filter((picture) => picture.pages.some((page) => record.pages.includes(page)));
+    const alone = (picture: DraftRecord) =>
+      ![...species.filter((other) => other !== record), ...people].some((other) => other.pages.some((page) => picture.pages.includes(page)));
+    const chosen = named ?? (onPage.length === 1 && alone(onPage[0]) ? onPage[0] : undefined);
+    if (chosen) {
+      used.add(chosen.key);
+      out.set(record.key, chosen);
+    }
+  }
+  return out;
+}
+
+const SIZE_WORDS: Record<string, string> = { tiny: "Tiny", small: "Small", medium: "Medium", large: "Large" };
+
+// A species as the workshop keeps one: its traits as the editor writes them
+// (a bold name and a full stop, one to a paragraph), and its face from the
+// book as its neutral look, which every hero of it wears until the GM adds
+// the others.
+function speciesEntry(record: DraftRecord, face: string): Record<string, unknown> {
+  const traits = ((record.data.traits as Array<{ name: string; description: string }> | undefined) ?? [])
+    .map((trait) => `**${trait.name}.** ${trait.description}`)
+    .join("\n\n");
+  const asi = (record.data.asi as Record<string, number> | undefined) ?? {};
+  return {
+    kind: "race",
+    name: cut(record.name, 80),
+    data: {
+      desc: cut(str(record.data.description), 20_000),
+      traits: cut(traits, 6_000),
+      // Read lower-case already (ai-logic.ts readChunkReply).
+      size: SIZE_WORDS[str(record.data.size)] ?? "Medium",
+      speed: { walk: Number(record.data.speed) || 30 },
+      languages: strings(record.data.languages).slice(0, 12),
+      asi,
+      appearance: cut(str(record.data.appearance), 400),
+      ...(face ? { pictures: { neutral: face } } : {}),
+    },
+  };
+}
+
 export function draftToBundle(draft: Draft, fileName: string, picture: PictureLookup): Bundleish {
   const included = takenRecords(draft);
   const of = (kind: DraftRecord["kind"]) => included.filter((record) => record.kind === kind);
@@ -128,7 +185,10 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
   // Portraits: a picture printed on a person's page, named in its caption
   // or the only person on that page.
   const art = of("art");
-  const usedArt = new Set<string>();
+  // The species' faces first (speciesPortraits), then the people's.
+  const faces = speciesPortraits(included);
+  const usedArt = new Set<string>([...faces.values()].map((record) => record.key));
+  const species = of("species").filter((record) => !str(record.data.srd)).map((record) => speciesEntry(record, picture(str(faces.get(record.key)?.data.picture))));
   const npcRecords = of("npc");
   const portraitFor = (record: DraftRecord) => {
     const onPage = art.filter((picture) => !usedArt.has(picture.key) && picture.pages.some((page) => record.pages.includes(page)));
@@ -342,7 +402,7 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
     maps,
     storyboard,
     monsters,
-    homebrew: [...homebrew, ...spells],
+    homebrew: [...homebrew, ...spells, ...species],
     pregens: [],
     shops: [],
     plugin: null,
@@ -407,6 +467,9 @@ function worldDoc(draft: Draft, shelves: { npcs: DraftRecord[]; locations: Draft
 // prepared fights, roll tables) stays with the new-workshop import.
 export function draftToWorldForge(draft: Draft, fileName: string, picture: PictureLookup): Record<string, unknown> {
   const included = draft.records.filter((record) => record.include);
+  // A picture that is a species' face lands on the species, not as a loose
+  // illustration as well.
+  const faces = new Set([...speciesPortraits(takenRecords(draft)).values()].map((record) => record.key));
   const entities: Array<Record<string, unknown>> = [];
   const entityImages: Record<string, string> = {};
   const idOf = new Map<string, string>();
@@ -422,7 +485,7 @@ export function draftToWorldForge(draft: Draft, fileName: string, picture: Pictu
     } else if (record.kind === "location") push(record, "Location", str(record.data.layoutDescription));
     else if (record.kind === "faction") push(record, "Faction", [str(record.data.description), str(record.data.goal) && `Goal: ${str(record.data.goal)}`].filter(Boolean).join("\n\n"));
     else if (record.kind === "lore") push(record, loreType(str(record.data.category)), str(record.data.body), { odmVisibility: "dm" });
-    else if (record.kind === "art") {
+    else if (record.kind === "art" && !faces.has(record.key)) {
       push(record, "Illustration", `From page ${record.pages.join(", ")} of ${fileName}.`, { odmVisibility: "dm" });
       const image = picture(str(record.data.picture));
       if (image) entityImages[String(entities[entities.length - 1].id)] = image;
