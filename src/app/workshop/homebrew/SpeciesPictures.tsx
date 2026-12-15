@@ -226,7 +226,7 @@ export function SpeciesPictures({
                   onClick={() => setCropping(look)}
                   aria-label={t("Upload a {look} face", { look: WORDS[look] })}
                   title={t("Upload")}
-                  className={cn(ui.btnSmall, "px-2 max-sm:min-h-10")}
+                  className={cn(ui.btnSmall, "px-2 max-sm:min-h-10 max-sm:min-w-10 max-sm:justify-center")}
                 >
                   <Upload className="size-3.5" aria-hidden="true" />
                 </button>
@@ -237,7 +237,7 @@ export function SpeciesPictures({
                     onClick={() => void paint(look)}
                     aria-label={t("Paint a {look} face", { look: WORDS[look] })}
                     title={t("Paint")}
-                    className={cn(ui.btnSmall, "px-2 max-sm:min-h-10")}
+                    className={cn(ui.btnSmall, "px-2 max-sm:min-h-10 max-sm:min-w-10 max-sm:justify-center")}
                   >
                     <Paintbrush className="size-3.5" aria-hidden="true" />
                   </button>
@@ -249,7 +249,7 @@ export function SpeciesPictures({
                     onClick={() => void store(look, null)}
                     aria-label={t("Take away the {look} face", { look: WORDS[look] })}
                     title={t("Take it away")}
-                    className={cn(ui.btnSmall, "px-2 hover:border-red-500/50 hover:text-red-300 max-sm:min-h-10")}
+                    className={cn(ui.btnSmall, "px-2 hover:border-red-500/50 hover:text-red-300 max-sm:min-h-10 max-sm:min-w-10 max-sm:justify-center")}
                   >
                     <Trash2 className="size-3.5" aria-hidden="true" />
                   </button>

@@ -117,9 +117,11 @@ export function AvatarCropDialog({
   return (
     <Dialog.Root open onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="dialog-overlay fixed inset-0 z-50 bg-[#05030d]/70 backdrop-blur-sm" />
+        {/* Above a Sheet (z-60): a species' Faces open it over the workshop's
+            editor, where under the sheet's overlay its Save took no tap. */}
+        <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[70] bg-[#05030d]/70 backdrop-blur-sm" />
         <Dialog.Content {...returnFocus}
-          className={cn(ui.dialog, "fixed left-1/2 top-1/2 z-50 max-h-[85vh] w-[min(92vw,22rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto")}
+          className={cn(ui.dialog, "fixed left-1/2 top-1/2 z-[70] max-h-[85vh] w-[min(92vw,22rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto")}
         >
           <div className="mb-3 flex items-center justify-between">
             <Dialog.Title className="gold-title font-display text-lg tracking-wide">{title}</Dialog.Title>
