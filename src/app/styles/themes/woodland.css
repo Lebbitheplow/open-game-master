@@ -92,6 +92,16 @@ html[data-appearance="woodland"] .ornate::after { border-radius: 80% 0; width: 2
   --material-panel-wash: linear-gradient(#131d168c, #101b14b3);
   --material-control-wash: linear-gradient(#343c29ba, #202b1cdb);
   --material-frame-width: 64px;
+  --theme-table-corner-size: 118px;
+  --theme-table-corner-size-small: 28px;
+  --theme-lobby-frame-width: 32px;
+  --theme-lobby-frame-width-small: 15px;
+  --theme-lobby-corner-size: 290px;
+  --theme-lobby-corner-size-small: 138px;
+  --theme-lobby-ornament-inset: -48px;
+  --theme-lobby-ornament-inset-small: -20px;
+  --theme-preview-frame-width: 11px;
+  --theme-preview-corner-size: 56px;
   --material-inset: #14241c;
   --material-paper: #1b2c21;
   --material-metal: #c4cebc;
@@ -118,4 +128,15 @@ html[data-appearance="woodland"] .ornate::after { border-radius: 80% 0; width: 2
   --material-body-wash: linear-gradient(#e4e7d4eb, #d3d8bfeb);
   --material-primary-wash: linear-gradient(#456332e8, #233b1df0);
   --material-scrim: linear-gradient(#dbe5cd99, #dbe5cd40 45%, #dbe5cdbb);
+}
+/* The table's title starts past the flowers. */
+@media (min-width: 1024px) {
+  html[data-appearance="woodland"][data-theme-ornaments][data-theme] .theme-table header.cine-header { padding-inline: 4.1rem; }
+}
+/* The lobby's lower flowers are smaller and grow below the card's last words. */
+html[data-appearance="woodland"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 92px; }
+[data-appearance="woodland"] .theme-ornaments[data-surface="lobby"] > :is(:nth-child(3), :nth-child(4)) { width: 200px; height: 200px; }
+@media (max-width: 540px) {
+  html[data-appearance="woodland"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 60px; }
+  [data-appearance="woodland"] .theme-ornaments[data-surface="lobby"] > :is(:nth-child(3), :nth-child(4)) { width: 108px; height: 108px; }
 }

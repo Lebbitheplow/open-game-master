@@ -48,11 +48,13 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and silver leaf fittings.", icon: "leaf", suits: ["high_fantasy"],
+    id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and moonflowers among autumn leaves.", icon: "leaf", suits: ["high_fantasy"],
+    // The slice is the rail's own painted width, so the oak fills its strip.
+    frameSlice: 11.22,
     art: {
       texture: "/assets/themes/woodland/oak-grain-v1.webp",
-      frame: "/assets/themes/woodland/ivy-oak-frame-v1.webp",
-      corner: "/assets/themes/woodland/root-silver-joint-v1.webp",
+      frame: "/assets/themes/woodland/ivy-oak-frame-v2.webp",
+      corner: "/assets/themes/woodland/autumn-moonflower-corner-v2.webp",
       backdrop: "/assets/themes/woodland/elderwood-canopy-v1.webp",
     },
   },
