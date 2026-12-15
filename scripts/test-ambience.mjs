@@ -2,6 +2,7 @@
 // what the table is hearing.
 import assert from "node:assert/strict";
 import { register } from "node:module";
+import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
@@ -54,6 +55,12 @@ test("the old roar stays eldritch and the natural calls have distinct ids", () =
   }
   assert.equal(underSky("harbour", "storm"), "storm");
   assert.equal(underSky("tavern_quiet", "storm"), "tavern_quiet");
+});
+
+test("the offline generator has a prompt for each room and mood, and no stings", () => {
+  const loops = [...BED_CUES, ...MUSIC_CUES].map((cue) => cue.id);
+  assert.deepEqual(Object.keys(AMBIENCE_PROMPTS).sort(), loops.sort());
+  for (const id of loops) assert.ok(AMBIENCE_PROMPTS[id].trim(), id);
 });
 
 test("lookup respects the layer", () => {
