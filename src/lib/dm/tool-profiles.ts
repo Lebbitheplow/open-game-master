@@ -26,6 +26,29 @@ export type ToolDefLike = {
   function: { name: string; description?: string; parameters?: unknown };
 };
 
+// The scene list is long enough to crowd other tools out of a small
+// window. Offer it once per call, keeping the choices unique to ambience.
+// A tool offered without move_party keeps its own complete list. Leave
+// the original schemas intact for the server's argument checks.
+export function shareSceneChoices(tools: ToolDefLike[]): ToolDefLike[] {
+  type Schema = { properties?: Record<string, { enum?: string[] }> };
+  const move = tools.find((tool) => tool.function.name === "move_party");
+  const scenes = (move?.function.parameters as Schema)?.properties?.scene?.enum;
+  if (!scenes?.length) return tools;
+  return tools.map((tool) => {
+    const { name, parameters } = tool.function;
+    if (name !== "update_location" && name !== "set_ambience") return tool;
+    const key = name === "set_ambience" ? "bed" : "scene";
+    const schema = parameters as Schema;
+    const choices = schema.properties?.[key]?.enum;
+    if (!choices || !scenes.every((scene) => choices.includes(scene))) return tool;
+    const extra = choices.filter((id) => !scenes.includes(id));
+    const description = ["A move_party scene", ...extra].join(", ") + ".";
+    const properties = { ...schema.properties, [key]: { type: "string", description } };
+    return { ...tool, function: { ...tool.function, parameters: { ...schema, properties } } };
+  });
+}
+
 // Offered in every compact call.
 const CORE_ALWAYS = [
   "request_roll",

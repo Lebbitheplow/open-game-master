@@ -50,7 +50,7 @@ export const ambienceTools: ToolDef[] = [
     function: {
       name: "set_ambience",
       description:
-        "Change what the table is hearing. Call it when the party arrives somewhere that sounds different or the mood of the scene turns, not every reply. Leave a layer out to keep it as it is, or send \"none\" to silence it.",
+        "Change background sound or music as the scene turns. Omit to keep, 'none' to silence.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -58,17 +58,16 @@ export const ambienceTools: ToolDef[] = [
           bed: {
             type: "string",
             enum: [...cueIds("bed"), SILENCE],
-            description: "Where they are. Use tavern for busy chatter, tavern_quiet for a fireside conversation, battlefield for fighting and battlefield_aftermath for crows and embers.",
+            description: "Place or weather.",
           },
           music: {
             type: "string",
             enum: [...cueIds("music"), SILENCE],
-            description: "What the scene is doing to them.",
           },
           hold: {
             type: "boolean",
             description:
-              "Keep this playing until you change it again: the engine stops following the scene on its own. Use it when the sound is the point (a ritual, a siege), not for ordinary travel.",
+              "Stop automatic changes until you change this layer.",
           },
         },
       },
@@ -79,7 +78,7 @@ export const ambienceTools: ToolDef[] = [
     function: {
       name: "play_sting",
       description:
-        "Play one sound, once, over whatever is already playing: a thunderclap, a door slamming, a roar out of the dark. For a single beat the table should flinch at. The ambience stays as it is.",
+        "Play one sound over the scene. Combat already plays hits and spells.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -88,7 +87,7 @@ export const ambienceTools: ToolDef[] = [
             type: "string",
             enum: cueIds("sting"),
             description:
-              "Use beast_roar for lions and other beasts, dragon_roar for dragons, and roar only for an eldritch creature’s alien moan. group_battle_cry is a few voices. Combat already plays hits, spells and healing.",
+              "Use beast_roar for animals, dragon_roar for dragons and roar only for an eldritch moan.",
           },
         },
         required: ["cue"],

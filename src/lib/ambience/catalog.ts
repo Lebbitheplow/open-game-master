@@ -55,11 +55,10 @@ export type AmbienceCue = {
 // The label also supplies a plain search term if an operator wants
 // another take. Each effect has its own id even when the artwork is shared.
 function sound(layer: "bed" | "sting", id: string, label: string, glyph: string, blurb: string, gain: number, startle = false): AmbienceCue {
-  const words = label.toLowerCase();
   return {
     id, layer, label, glyph, blurb, gain,
-    keywords: words.split(" "),
-    search: [words + (layer === "bed" ? " ambience" : " sound effect")],
+    keywords: [label],
+    search: [label + (layer === "bed" ? " ambience" : " sound effect")],
     ...(startle ? { startle } : {}),
   };
 }
