@@ -35,14 +35,21 @@ export type ThemeBrightness = "dark" | "light";
 // See docs/appearance-themes.md for palette, artwork and preview requirements.
 export const APPEARANCE_THEMES = [
   {
-    id: "arcane", name: "Arcane", description: "Indigo stone, celestial brass, and amethyst fittings.", icon: "sparkles", suits: ["high_fantasy", "dark_fantasy"],
+    id: "arcane", name: "Arcane", description: "Observatory stone, celestial brass, and amethyst fittings.", icon: "sparkles", suits: ["high_fantasy", "dark_fantasy"],
     baseStyle: "celestial",
     art: {
       texture: "/assets/themes/arcane/indigo-stone-v1.webp",
-      frame: "/assets/themes/arcane/celestial-brass-frame-v1.webp",
+      frame: "/assets/themes/arcane/celestial-brass-frame-v2.webp",
       corner: "/assets/themes/arcane/astral-brass-clasp-v1.webp",
       backdrop: "/assets/themes/arcane/astral-observatory-v1.webp",
     },
+    artDay: {
+      texture: "/assets/themes/arcane/lavender-marble-v1.webp",
+      frame: "/assets/themes/arcane/sunlit-brass-frame-v2.webp",
+      corner: "/assets/themes/arcane/sunlit-brass-clasp-v1.webp",
+      backdrop: "/assets/themes/arcane/morning-observatory-v1.webp",
+    },
+    frameSlice: 12.77,
   },
   {
     id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and silver leaf fittings.", icon: "leaf", suits: ["high_fantasy"],
