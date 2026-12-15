@@ -24,13 +24,6 @@ export type AmbienceCue = {
   // One line describing what a player hears. Written for a person choosing
   // from a list, including the distinctions behind similar cue names.
   blurb: string;
-  // Plain words for the sound, which scripts/fetch-ambience.mjs adds to its
-  // search of the sound archives after `search`. Nothing reads a place or a
-  // narration with them: a place's bed is its kind, set by the tools.
-  keywords: string[];
-  // What scripts/fetch-ambience.mjs searches the archives for. Ordered best
-  // first; the script takes the first query that returns a usable file.
-  search: string[];
   // Per-cue trim, 0..1, applied on top of the listener's own volume. Beds
   // sit under music, which sits under a sting, because a room tone that
   // competes with narration is a room tone nobody keeps switched on.
@@ -52,13 +45,10 @@ export type AmbienceCue = {
 
 // ---- beds: where the party is ----
 
-// The label also supplies a plain search term if an operator wants
-// another take. Each effect has its own id even when the artwork is shared.
+// Each effect has its own id even when the artwork is shared.
 function sound(layer: "bed" | "sting", id: string, label: string, glyph: string, blurb: string, gain: number, startle = false): AmbienceCue {
   return {
     id, layer, label, glyph, blurb, gain,
-    keywords: [label],
-    search: [label + (layer === "bed" ? " ambience" : " sound effect")],
     ...(startle ? { startle } : {}),
   };
 }
@@ -69,8 +59,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Dungeon",
     blurb: "Cold stone corridors, a far-off drip, the room breathing.",
-    keywords: ["dungeon", "corridor", "vault", "oubliette", "catacomb", "undercroft", "cell block"],
-    search: ["dungeon ambience loop", "stone corridor drip ambience"],
     gain: 0.5,
   },
   {
@@ -78,8 +66,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Cave",
     blurb: "Dripping water in a wide dark space, air moving through rock.",
-    keywords: ["cave", "cavern", "grotto", "hollow", "chasm", "fissure"],
-    search: ["cave ambience water drips", "cavern ambience loop"],
     gain: 0.5,
   },
   {
@@ -87,8 +73,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Crypt",
     blurb: "Tomb silence with something shifting in it.",
-    keywords: ["crypt", "tomb", "mausoleum", "ossuary", "sepulchre", "barrow"],
-    search: ["crypt ambience", "tomb ambience dark"],
     gain: 0.45,
   },
   {
@@ -96,8 +80,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Sewer",
     blurb: "Running filth, echoing brick, rats where you cannot see them.",
-    keywords: ["sewer", "drain", "culvert", "cistern", "aqueduct"],
-    search: ["sewer ambience water echo", "underground drain ambience"],
     gain: 0.45,
   },
   {
@@ -105,8 +87,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Mine",
     blurb: "Spaced metal blows and bright distant water drips.",
-    keywords: ["mine", "mineshaft", "shaft", "quarry", "excavation", "seam"],
-    search: ["mine ambience pickaxe", "underground mine ambience"],
     gain: 0.45,
   },
   {
@@ -114,8 +94,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Ruins",
     blurb: "Crows call over rising gusts of wind.",
-    keywords: ["ruin", "ruins", "ruined", "rubble", "derelict", "abandoned", "overgrown"],
-    search: ["ruins ambience wind", "abandoned stone ruins ambience"],
     gain: 0.45,
   },
   {
@@ -123,8 +101,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Temple",
     blurb: "A high vaulted hush, distant voices at prayer.",
-    keywords: ["temple", "shrine", "cathedral", "chapel", "sanctum", "monastery", "altar"],
-    search: ["cathedral ambience chant", "temple ambience reverb"],
     gain: 0.4,
   },
   {
@@ -132,8 +108,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Forest",
     blurb: "Birdsong, leaves moving, a wood going about its day.",
-    keywords: ["forest", "wood", "woods", "woodland", "grove", "thicket", "copse", "glade"],
-    search: ["forest ambience birds", "woodland ambience daytime"],
     gain: 0.5,
   },
   {
@@ -141,8 +115,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Night forest",
     blurb: "Crickets, owl and distant eerie cackling over a windy wash.",
-    keywords: ["dark forest", "deep wood", "old forest", "night forest", "blackwood"],
-    search: ["night forest ambience owls", "forest at night ambience insects"],
     gain: 0.5,
   },
   {
@@ -150,8 +122,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Jungle",
     blurb: "Wet heat, insects in layers, birds that sound like screams.",
-    keywords: ["jungle", "rainforest", "canopy", "tropical"],
-    search: ["jungle ambience birds insects", "rainforest ambience loop"],
     gain: 0.5,
   },
   {
@@ -159,8 +129,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Swamp",
     blurb: "Frogs, flies, and water that will not hold your weight.",
-    keywords: ["swamp", "marsh", "bog", "fen", "mire", "moor", "wetland"],
-    search: ["swamp ambience frogs", "marsh ambience night"],
     gain: 0.5,
   },
   {
@@ -168,8 +136,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Desert",
     blurb: "Dry wind over sand and nothing else at all.",
-    keywords: ["desert", "dune", "dunes", "sand", "wasteland", "badlands", "oasis", "arid"],
-    search: ["desert wind ambience", "sand dunes wind ambience"],
     gain: 0.5,
   },
   {
@@ -177,8 +143,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Mountains",
     blurb: "Strong gusts sweep past on an exposed ridge.",
-    keywords: ["mountain", "peak", "summit", "ridge", "cliff", "crag", "pass", "highland"],
-    search: ["mountain wind ambience", "high altitude wind ambience"],
     gain: 0.5,
   },
   {
@@ -186,8 +150,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Frozen waste",
     blurb: "Driving snow and cold that has weight to it.",
-    keywords: ["tundra", "glacier", "frozen", "ice", "snow", "arctic", "blizzard", "frostbite"],
-    search: ["blizzard ambience wind snow", "arctic wind ambience"],
     gain: 0.5,
   },
   {
@@ -195,8 +157,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Open country",
     blurb: "Grass moving, larks overhead, a long way to anywhere.",
-    keywords: ["plain", "plains", "meadow", "field", "fields", "steppe", "grassland", "moorland", "heath"],
-    search: ["meadow ambience wind grass birds", "open field ambience"],
     gain: 0.5,
   },
   {
@@ -204,8 +164,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "River",
     blurb: "Steady close clear stream with bright bubbling.",
-    keywords: ["river", "stream", "brook", "creek", "ford", "riverbank", "rapids"],
-    search: ["river ambience flowing water", "stream ambience loop"],
     gain: 0.5,
   },
   {
@@ -213,8 +171,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Waterfall",
     blurb: "Falling water loud enough to talk under.",
-    keywords: ["waterfall", "cascade", "falls", "cataract"],
-    search: ["waterfall ambience", "cascade water ambience"],
     gain: 0.45,
   },
   {
@@ -222,8 +178,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Coast",
     blurb: "Surf on shingle and gulls arguing about it.",
-    keywords: ["coast", "shore", "beach", "sea", "ocean", "cliffs", "harbour", "harbor", "cove", "tide"],
-    search: ["ocean waves ambience gulls", "sea shore ambience loop"],
     gain: 0.5,
   },
   {
@@ -231,8 +185,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Aboard ship",
     blurb: "Timbers working, rigging, and the sea under everything.",
-    keywords: ["ship", "deck", "galleon", "schooner", "sail", "vessel", "boat", "caravel"],
-    search: ["sailing ship ambience creaking", "wooden ship deck ambience sea"],
     gain: 0.5,
   },
   {
@@ -240,8 +192,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Underwater",
     blurb: "Everything muffled, everything slow, bubbles going up.",
-    keywords: ["underwater", "submerged", "flooded", "sunken", "depths", "drowned"],
-    search: ["underwater ambience bubbles", "submerged ambience loop"],
     gain: 0.45,
   },
   {
@@ -249,8 +199,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Village",
     blurb: "Carts, chickens, hammering, a dog making its case.",
-    keywords: ["village", "hamlet", "town", "settlement", "outpost", "farmstead", "commons"],
-    search: ["medieval village ambience", "small town ambience carts"],
     gain: 0.45,
   },
   {
@@ -258,8 +206,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "City street",
     blurb: "A street with too many people on it and traffic of some kind.",
-    keywords: ["city", "street", "district", "quarter", "boulevard", "metropolis", "slum", "alley"],
-    search: ["medieval city street ambience", "busy street ambience crowd"],
     gain: 0.45,
   },
   {
@@ -267,8 +213,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Market",
     blurb: "Hawkers, haggling, livestock, someone dropping something.",
-    keywords: ["market", "bazaar", "fair", "souk", "stalls", "marketplace", "trading post"],
-    search: ["medieval market ambience crowd", "bazaar ambience vendors"],
     gain: 0.45,
   },
   {
@@ -276,8 +220,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Crowd",
     blurb: "A press of people close enough to touch you.",
-    keywords: ["crowd", "mob", "throng", "gathering", "audience", "assembly", "riot", "procession"],
-    search: ["large crowd murmur ambience", "crowd walla ambience"],
     gain: 0.45,
   },
   {
@@ -285,8 +227,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Busy tavern",
     blurb: "Close conversations and clinking dishes over a hearth.",
-    keywords: ["tavern", "inn", "alehouse", "pub", "bar", "common room", "taproom", "hearth"],
-    search: ["medieval tavern ambience", "inn ambience fire crowd"],
     gain: 0.45,
     tune: true,
   },
@@ -295,8 +235,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Camp",
     blurb: "A fire going, night around it, watch being kept.",
-    keywords: ["camp", "campfire", "bivouac", "encampment", "bedroll", "watch fire"],
-    search: ["campfire ambience night crickets", "camp fire crackling ambience"],
     gain: 0.5,
   },
   {
@@ -304,8 +242,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Keep hearth",
     blurb: "A fire crackles close by in the draught.",
-    keywords: ["keep", "castle", "hall", "fortress", "citadel", "throne", "manor", "stronghold", "palace"],
-    search: ["great hall ambience fire", "castle hall ambience"],
     gain: 0.4,
   },
   {
@@ -313,8 +249,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Library",
     blurb: "Pages, a distant cough, and the sound of being told to be quiet.",
-    keywords: ["library", "archive", "scriptorium", "study", "records", "athenaeum"],
-    search: ["library ambience quiet pages", "old library ambience"],
     gain: 0.35,
   },
   {
@@ -322,8 +256,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Forge",
     blurb: "Bellows, hammer on anvil, metal complaining.",
-    keywords: ["forge", "smithy", "smith", "anvil", "foundry", "furnace", "bellows"],
-    search: ["blacksmith forge ambience hammer", "smithy ambience anvil"],
     gain: 0.4,
   },
   {
@@ -331,8 +263,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Graveyard",
     blurb: "Wind, crows, and wet grass between the stones.",
-    keywords: ["graveyard", "cemetery", "boneyard", "necropolis", "burial ground", "headstones"],
-    search: ["graveyard ambience wind crows", "cemetery night ambience"],
     gain: 0.45,
   },
   {
@@ -340,8 +270,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Arcane",
     blurb: "A hum with no source, and air that feels used.",
-    keywords: ["arcane", "magical", "portal", "rift", "ley", "laboratory", "planar", "eldritch"],
-    search: ["magic hum ambience drone", "arcane drone ambience"],
     gain: 0.4,
   },
   {
@@ -349,8 +277,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Bare wind",
     blurb: "Wind with nothing to say about where you are.",
-    keywords: ["wind", "windswept", "gale", "gusts", "howling wind", "exposed"],
-    search: ["wind ambience loop", "howling wind ambience"],
     gain: 0.45,
   },
   {
@@ -358,8 +284,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Rain",
     blurb: "Steady rain on whatever is over your head.",
-    keywords: ["rain", "raining", "drizzle", "downpour", "rainfall", "rainstorm"],
-    search: ["rain ambience loop", "steady rain ambience"],
     gain: 0.5,
   },
   {
@@ -367,8 +291,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Storm",
     blurb: "Wind, rain and thunder taking turns.",
-    keywords: ["storm", "tempest", "thunderstorm", "squall", "hurricane", "lightning"],
-    search: ["thunderstorm ambience rain thunder", "storm ambience loop"],
     gain: 0.5,
   },
   {
@@ -376,8 +298,6 @@ const BEDS: AmbienceCue[] = [
     layer: "bed",
     label: "Night",
     blurb: "Crickets, an owl, the world with the lights off.",
-    keywords: ["night", "midnight", "nightfall", "dusk", "after dark", "moonlit"],
-    search: ["night ambience crickets", "summer night ambience loop"],
     gain: 0.5,
   },
   sound("bed", "tavern_quiet", "Quiet tavern", "tavern", "A crackling hearth with a few voices in the background.", 0.4),
@@ -404,8 +324,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Calm",
     blurb: "Nothing is wrong yet. Rest, shopping, talking it over.",
-    keywords: ["rest", "peaceful", "quiet", "safe", "respite", "recover"],
-    search: ["calm medieval music public domain", "peaceful fantasy music instrumental"],
     gain: 0.35,
   },
   {
@@ -413,8 +331,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Wonder",
     blurb: "They have just seen something worth the trip.",
-    keywords: ["wonder", "awe", "vista", "majestic", "beautiful", "revealed", "breathtaking"],
-    search: ["orchestral wonder public domain", "majestic classical music public domain"],
     gain: 0.35,
   },
   {
@@ -422,8 +338,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Mystery",
     blurb: "Something does not add up and they have noticed.",
-    keywords: ["mystery", "puzzle", "riddle", "strange", "unexplained", "clue", "investigate"],
-    search: ["mysterious ambient music public domain", "eerie classical music public domain"],
     gain: 0.35,
   },
   {
@@ -431,8 +345,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Tension",
     blurb: "It has not gone wrong yet, and it is going to.",
-    keywords: ["tense", "tension", "stalking", "cornered", "standoff", "creeping", "sneaking"],
-    search: ["tense suspense music public domain", "suspense strings public domain"],
     gain: 0.35,
   },
   {
@@ -440,8 +352,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Dread",
     blurb: "The scene where they should have run.",
-    keywords: ["dread", "horror", "terror", "nightmare", "wrong", "unholy", "abomination"],
-    search: ["dark ambient drone public domain", "horror ambient music public domain"],
     gain: 0.35,
   },
   {
@@ -449,8 +359,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Battle",
     blurb: "A fight worth rolling initiative for.",
-    keywords: ["battle", "fight", "combat", "ambush", "attack", "skirmish", "melee"],
-    search: ["battle music public domain orchestral", "epic march public domain"],
     gain: 0.35,
     bedUnder: 0.35,
   },
@@ -459,8 +367,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "The big one",
     blurb: "The fight the campaign has been walking towards.",
-    keywords: ["boss", "dragon", "archdemon", "final", "champion", "warlord", "lich", "titan"],
-    search: ["dramatic orchestral finale public domain", "epic orchestral music public domain"],
     gain: 0.35,
     bedUnder: 0.35,
   },
@@ -469,8 +375,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Chase",
     blurb: "Someone is running and someone else is closing.",
-    keywords: ["chase", "pursuit", "flee", "escape", "running", "hunted", "pursued"],
-    search: ["fast orchestral chase public domain", "galop orchestral public domain"],
     gain: 0.35,
   },
   {
@@ -478,8 +382,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Triumph",
     blurb: "They won and everyone should hear about it.",
-    keywords: ["victory", "triumph", "won", "celebration", "hailed", "crowned", "feast"],
-    search: ["triumphal march public domain", "victory fanfare public domain"],
     gain: 0.35,
   },
   {
@@ -487,8 +389,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Sorrow",
     blurb: "A death, a betrayal, or the cost coming due.",
-    keywords: ["grief", "mourning", "funeral", "loss", "died", "farewell", "buried", "lament"],
-    search: ["funeral march public domain", "adagio strings public domain"],
     gain: 0.35,
   },
   {
@@ -496,8 +396,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "On the road",
     blurb: "Miles passing under them without incident.",
-    keywords: ["travel", "journey", "road", "march", "trek", "voyage", "caravan", "riding"],
-    search: ["folk travel music public domain", "medieval folk instrumental public domain"],
     gain: 0.35,
   },
   {
@@ -505,8 +403,6 @@ const MUSIC: AmbienceCue[] = [
     layer: "music",
     label: "Festival",
     blurb: "A feast, a fair, a wedding, a coronation.",
-    keywords: ["festival", "feast", "fair", "wedding", "revel", "dance", "holiday", "carnival"],
-    search: ["medieval dance music public domain", "renaissance festive music public domain"],
     gain: 0.35,
   },
 ];
@@ -519,8 +415,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Thunderclap",
     blurb: "Close enough to feel.",
-    keywords: ["thunder", "thunderclap", "lightning strike"],
-    search: ["thunder clap sound effect", "thunder crack sound"],
     gain: 0.7,
   },
   {
@@ -528,8 +422,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Door slams",
     blurb: "The way out just stopped being one.",
-    keywords: ["slam", "slammed shut", "sealed"],
-    search: ["heavy door slam sound effect", "dungeon door slam sound"],
     gain: 0.7,
   },
   {
@@ -537,8 +429,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Door creaks open",
     blurb: "Low wooden groan in two parts.",
-    keywords: ["creak", "creaking door", "swings open"],
-    search: ["creaking door sound effect", "old wooden door creak"],
     gain: 0.7,
   },
   {
@@ -546,8 +436,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Eldritch moan",
     blurb: "An alien, otherworldly call from something in the dark.",
-    keywords: ["eldritch", "otherworldly", "alien"],
-    search: ["eldritch creature moan", "alien creature call"],
     gain: 0.7,
     startle: true,
   },
@@ -556,8 +444,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Wolves",
     blurb: "A howl, then answers from three directions.",
-    keywords: ["howl", "wolves", "wolf", "pack"],
-    search: ["wolf howl sound effect", "wolves howling night"],
     gain: 0.7,
   },
   {
@@ -565,8 +451,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "War horn",
     blurb: "Someone has called for help, or for blood.",
-    keywords: ["horn", "warhorn", "signal", "call to arms", "rally"],
-    search: ["war horn sound effect", "battle horn blast"],
     gain: 0.7,
   },
   {
@@ -574,8 +458,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Bell",
     blurb: "A single toll, and everyone stops talking.",
-    keywords: ["bell", "toll", "chime", "alarm bell"],
-    search: ["church bell toll sound effect", "single bell toll"],
     gain: 0.7,
   },
   {
@@ -583,8 +465,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Gong",
     blurb: "One deep metal strike rings out for several seconds.",
-    keywords: ["gong", "struck", "resounds"],
-    search: ["gong sound effect", "large gong strike"],
     gain: 0.7,
   },
   {
@@ -592,8 +472,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Scream",
     blurb: "From somewhere they have not been yet.",
-    keywords: ["scream", "screamed", "cry out", "shriek"],
-    search: ["distant scream sound effect", "human scream sound"],
     gain: 0.6,
     startle: true,
   },
@@ -605,8 +483,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Scream, close",
     blurb: "Right here, with no warning.",
-    keywords: ["scream", "shriek", "in their face", "jump"],
-    search: ["sudden scream sound effect", "jump scare scream"],
     gain: 0.7,
     startle: true,
   },
@@ -615,8 +491,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Steel on steel",
     blurb: "The moment a talk became a fight.",
-    keywords: ["clash", "parry", "drawn steel", "blades meet"],
-    search: ["sword clash sound effect", "metal sword hit sound"],
     gain: 0.7,
   },
   {
@@ -624,8 +498,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "A spell lands",
     blurb: "Whatever that was, it worked.",
-    keywords: ["incantation", "spell fires", "arcane blast", "detonates"],
-    search: ["magic spell sound effect", "magical whoosh sound"],
     gain: 0.7,
   },
   {
@@ -633,8 +505,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Coin",
     blurb: "Payment, bribe, or a purse hitting a table.",
-    keywords: ["coins", "purse", "gold spills", "paid"],
-    search: ["coins drop sound effect", "coin purse sound"],
     gain: 0.7,
   },
   {
@@ -642,8 +512,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Crows",
     blurb: "They lift off all at once, which is never nothing.",
-    keywords: ["crows", "ravens", "carrion birds"],
-    search: ["crows cawing sound effect", "ravens flock sound"],
     gain: 0.7,
   },
   {
@@ -651,8 +519,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Heartbeat",
     blurb: "For the pause before a death save.",
-    keywords: ["heartbeat", "pulse", "dying"],
-    search: ["heartbeat sound effect", "slow heartbeat sound"],
     gain: 0.7,
   },
   {
@@ -660,8 +526,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Chains",
     blurb: "A chain rattles fast and stops with a sharp clink.",
-    keywords: ["chains", "shackles", "manacles", "dragged chain"],
-    search: ["chains rattling sound effect", "heavy chain drag sound"],
     gain: 0.7,
   },
   {
@@ -669,21 +533,17 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Splash",
     blurb: "Someone or something went in.",
-    keywords: ["splash", "fell in", "plunged", "overboard"],
-    search: ["water splash sound effect", "body falls in water sound"],
     gain: 0.7,
   },
   // ---- effect stings: played by the board from a resolved outcome ----
-  // These are never inferred from narration (no keywords worth matching);
-  // the FX planner names them (src/lib/battlemap/fx-plan.ts) and the human
+  // These are never inferred from narration.
+  // The FX planner names them (src/lib/battlemap/fx-plan.ts) and the human
   // DM may fire any of them by hand like the rest.
   {
     id: "hit_melee",
     layer: "sting",
     label: "Blade lands",
     blurb: "A weapon connects.",
-    keywords: ["blade lands", "blow lands"],
-    search: ["sword hit flesh sound effect short", "melee hit impact sound"],
     gain: 0.55,
   },
   {
@@ -691,8 +551,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Arrow strikes",
     blurb: "Small rush of air into a woody strike.",
-    keywords: ["arrow strikes", "bolt strikes"],
-    search: ["arrow impact sound effect", "arrow hit sound"],
     gain: 0.55,
   },
   {
@@ -700,8 +558,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Critical hit",
     blurb: "Very short deep thump with a metallic edge.",
-    keywords: ["critical hit", "devastating blow"],
-    search: ["heavy impact hit sound effect", "big sword impact sound"],
     gain: 0.7,
   },
   {
@@ -709,8 +565,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Swing and a miss",
     blurb: "Air, and nothing else.",
-    keywords: ["swing misses", "whiff"],
-    search: ["sword whoosh sound effect", "weapon swing miss sound"],
     gain: 0.45,
   },
   {
@@ -718,8 +572,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Fire spell",
     blurb: "A rush of flame.",
-    keywords: ["burst of flame", "fireball detonates"],
-    search: ["fireball whoosh sound effect", "fire burst sound"],
     gain: 0.6,
   },
   {
@@ -727,8 +579,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Cold spell",
     blurb: "Frost crackling over everything.",
-    keywords: ["frost crackles", "ice forms"],
-    search: ["ice freeze sound effect", "frost magic sound"],
     gain: 0.6,
   },
   {
@@ -736,8 +586,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Lightning spell",
     blurb: "A crack that rattles teeth.",
-    keywords: ["lightning crackles", "thunderwave"],
-    search: ["lightning zap sound effect", "electric crack sound"],
     gain: 0.6,
   },
   {
@@ -745,8 +593,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Radiant spell",
     blurb: "A chord of light.",
-    keywords: ["radiant light", "holy light"],
-    search: ["holy light chime sound effect", "magic shimmer chime"],
     gain: 0.6,
   },
   {
@@ -754,8 +600,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Dark spell",
     blurb: "Supernatural hissing moan trailing into cavernous echo.",
-    keywords: ["necrotic", "withering"],
-    search: ["dark magic whisper sound effect", "necrotic magic sound"],
     gain: 0.6,
   },
   {
@@ -763,8 +607,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Healing",
     blurb: "Warm airy choir and bright rising chime.",
-    keywords: ["wounds close", "healed"],
-    search: ["healing magic chime sound effect", "soft magic heal sound"],
     gain: 0.55,
   },
   {
@@ -772,8 +614,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "A death",
     blurb: "Low and final.",
-    keywords: ["falls dead", "slain"],
-    search: ["low drum hit sound effect", "dark impact boom sound"],
     gain: 0.6,
   },
   {
@@ -781,8 +621,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Locked door",
     blurb: "Clean two-part metallic catch.",
-    keywords: ["locked door", "rattles the handle"],
-    search: ["locked door handle rattle sound effect", "door locked sound"],
     gain: 0.6,
   },
   {
@@ -790,8 +628,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Secret door",
     blurb: "Stone grinding where there was no door.",
-    keywords: ["secret door", "hidden door"],
-    search: ["stone door grinding sound effect", "stone slab slide sound"],
     gain: 0.6,
   },
   {
@@ -799,8 +635,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Thud",
     blurb: "Something heavy meets the ground.",
-    keywords: ["thud", "hits the ground"],
-    search: ["body fall thud sound effect", "heavy thud sound"],
     gain: 0.6,
   },
   {
@@ -808,8 +642,6 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Your turn",
     blurb: "A short chime for the person whose turn it is.",
-    keywords: ["your turn"],
-    search: ["soft notification chime sound effect", "short bell chime"],
     gain: 0.4,
   },
   sound("sting", "beast_roar", "Beast roar", "roar", "A low grunt swells into a full, throaty animal roar.", 0.65, true),

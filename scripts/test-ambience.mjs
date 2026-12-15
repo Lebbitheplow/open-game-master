@@ -2,6 +2,7 @@
 // what the table is hearing.
 import assert from "node:assert/strict";
 import { register } from "node:module";
+import { withSearchTerms } from "./lib/ambience-search.mjs";
 import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
@@ -38,13 +39,14 @@ test("every cue is complete and uniquely named", () => {
     assert.match(cue.id, /^[a-z][a-z_]*$/, `${cue.id} is not a usable tool enum value`);
     assert.ok(cue.label, `${cue.id} has no label`);
     assert.ok(cue.blurb, `${cue.id} has no blurb`);
-    assert.ok(cue.search.length > 0, `${cue.id} tells the fetch script nothing to look for`);
     assert.ok(cue.gain > 0 && cue.gain <= 1, `${cue.id} has a nonsense gain`);
-    // A bed or a music cue with no keywords can never be inferred, which is
-    // half the point of the layer. Stings are only ever asked for by name.
-    if (cue.layer !== "sting") {
-      assert.ok(cue.keywords.length > 0, `${cue.id} can never be inferred`);
-    }
+  }
+});
+
+test("the fetcher has archive queries and keywords for every cue", () => {
+  for (const cue of AMBIENCE_CUES.map(withSearchTerms)) {
+    assert.ok(cue.search.length > 0 && cue.search.every((term) => term.trim()), cue.id);
+    assert.ok(cue.keywords.length > 0 && cue.keywords.every((term) => term.trim()), cue.id);
   }
 });
 
