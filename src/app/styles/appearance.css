@@ -75,7 +75,9 @@ html[data-appearance][data-theme-base="plain"] .medallion {
 .appearance-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0.75rem; }
 /* Four choices form two balanced rows rather than one orphaned card. */
 .appearance-grid:has(> :nth-child(4)):not(:has(> :nth-child(5))) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.appearance-option { min-width: 0; overflow: hidden; text-align: left; border: 1px solid var(--color-stone-700); border-radius: 0.75rem; background: var(--color-stone-950); cursor: pointer; }
+/* A column, so the picture keeps to the top: a button centres its contents,
+   and a card stretched to a taller neighbour had a bare strip above it. */
+.appearance-option { display: flex; flex-direction: column; min-width: 0; overflow: hidden; text-align: left; border: 1px solid var(--color-stone-700); border-radius: 0.75rem; background: var(--color-stone-950); cursor: pointer; }
 .appearance-option:hover { border-color: var(--color-amber-500); }
 .appearance-option[aria-pressed="true"] { border-color: var(--color-amber-400); box-shadow: 0 0 0 1px var(--color-amber-400); }
 .appearance-preview { display: flex; align-items: center; justify-content: center; height: 9.5rem; padding: 1rem; color: var(--color-amber-300); background: var(--appearance-motif) center / var(--appearance-motif-size), var(--background); }
