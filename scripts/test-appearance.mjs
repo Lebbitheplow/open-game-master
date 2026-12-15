@@ -25,7 +25,7 @@ test("old campaigns acquire a safe genre default without losing their rules", ()
   assert.equal(settings.mapsEnabled, false);
   assert.equal(campaignAppearance(settings), "gothic");
   assert.equal(campaignAppearance(), "arcane");
-  assert.equal(campaignAppearance({ genre: "horror" }), "gothic");
+  assert.equal(campaignAppearance({ genre: "horror" }), "manor");
 });
 test("campaign identity overrides the genre suggestion; a personal choice overrides both", () => {
   const saved = gameSettingsSchema.parse({ genre: "horror", appearanceTheme: "woodland" });

@@ -54,8 +54,8 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "gothic", name: "Gothic", description: "Cathedral stone, silver tracery, and garnet glass.", icon: "church", suits: ["dark_fantasy", "horror"],
-    genres: ["dark_fantasy", "horror"],
+    id: "gothic", name: "Gothic", description: "Cathedral stone, silver tracery, and garnet glass.", icon: "church", suits: ["dark_fantasy"],
+    genres: ["dark_fantasy"],
     art: {
       texture: "/assets/themes/gothic/cathedral-slate-v1.webp",
       frame: "/assets/themes/gothic/cathedral-iron-frame-v1.webp",
@@ -256,6 +256,7 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "manor", name: "Haunted Manor", description: "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.", icon: "ghost", suits: ["horror"],
+    genres: ["horror"],
     // The rail is house timber with eyes opening in it, each rail stitched
     // from two painted lengths so no eye comes round again for about twelve
     // rail widths. Each corner is a block of nailed black cloth with a face

@@ -97,8 +97,8 @@ Next must see each CSS import when building the app.
 
 Changing genre defaults is a separate choice. Add an optional `genres` list to
 the catalog entry to claim supported genre keys, such as `genres: ["steampunk"]`.
-The checks reject unknown keys and duplicate claims. Gothic claims horror and
-dark fantasy; unclaimed genres and unknown saved genres fall back to Arcane. An
+The checks reject unknown keys and duplicate claims. Gothic claims dark
+fantasy and Haunted Manor claims horror; unclaimed genres and unknown saved genres fall back to Arcane. An
 explicit campaign selection takes precedence, and a personal selection takes
 precedence over the campaign. Leaving a campaign restores Arcane when following
 the campaign. Brightness and size remain the player's choices.
