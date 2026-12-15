@@ -64,7 +64,7 @@ Next must see each CSS import when building the app.
 
    The pickers and schema now include it. Existing symbols are `sparkles`, `leaf`,
    `church`, `flame`, `shield`, `waves`, `anvil`, `eye`, `snowflake`, `chain`,
-   `flower`, `cog`, `circuit`, `wrench`, `lamp`, `zap`, `blinds`, `ghost` and `bone`. To introduce another symbol, add its key to `APPEARANCE_ICONS`
+   `flower`, `cog`, `circuit`, `wrench`, `lamp`, `zap`, `blinds`, `ghost`, `bone`, `bot` and `radiation`. To introduce another symbol, add its key to `APPEARANCE_ICONS`
    and its component to the single map in `ThemeIcon.tsx`. Type checking catches
    a missing mapping.
 
@@ -97,8 +97,8 @@ Next must see each CSS import when building the app.
 
 Changing genre defaults is a separate choice. Add an optional `genres` list to
 the catalog entry to claim supported genre keys, such as `genres: ["steampunk"]`.
-The checks reject unknown keys and duplicate claims. Gothic claims horror and
-dark fantasy; unclaimed genres and unknown saved genres fall back to Arcane. An
+The checks reject unknown keys and duplicate claims. Gothic claims dark
+fantasy and Haunted Manor claims horror; unclaimed genres and unknown saved genres fall back to Arcane. An
 explicit campaign selection takes precedence, and a personal selection takes
 precedence over the campaign. Leaving a campaign restores Arcane when following
 the campaign. Brightness and size remain the player's choices.
@@ -173,6 +173,7 @@ lighter washes by day does not need a second set.
 | `texture` | `--theme-art-texture` | Repeating, evenly lit material with restrained contrast; no baked-in borders |
 | `frame` | `--theme-art-frame` | Square border with a transparent center, suitable for nine-slice rendering; default slice is 22% |
 | `corner` | `--theme-art-corner` | Transparent top-left L-shaped fitting; lower-right interior empty; mirrored for the other three corners, so the two lower corners show it upside down: keep its joint the same across the diagonal |
+| `cornerLower` | `--theme-art-corner-lower` | Optional. Transparent bottom-left L-shaped fitting, along the bottom and left; upper-right interior empty. Shown the right way up in the two lower corners, mirrored left to right, in place of the flipped `corner` |
 | `backdrop` | `--theme-art-backdrop` | Wide opaque scene that remains readable when cropped for a shallow banner |
 
 The shared renderer automatically uses the frame and corner slots. Registering
@@ -221,6 +222,18 @@ The lower two are it flipped top to bottom, so anything with an up in it
 (a spire, a window, a shield) hangs upside down there. Keep the joint the
 same across the diagonal, as High Kingdoms' round medallion and Hearth's
 rosette are, and look at the lower corners before shipping.
+
+A piece that cannot read upside down can register a second painting as
+`cornerLower`: the bottom-left corner as painted, with its arms along the
+bottom and left. The two lower corners then show that piece the right way up,
+the right-hand one mirrored left to right, and `corner` serves the top two
+only. Gaslight does this: its street lantern hangs from the top rail and
+stands on the bottom one. `artDay` may replace it like any other slot. It
+needs a `corner` beside it and cannot be combined with `cornerScale`; the
+contract check holds it to the same size, emptiness and transparency rules
+as a corner, with the clear interior at the upper right. Paint both pieces
+to the same scale, with the arms' outer edges the same distance from the
+image's edges, so the two pairs sit on the rail alike.
 
 A flat panel's corner brackets are `.ornate::before` (top left) and
 `::after` (bottom right). A theme that thickens them gives each its own two
@@ -323,10 +336,10 @@ over the old in that theme's own way. There is no setting for it.
 | `burn` | Hearth & Haven, Deep Forge, Inferno, Ossuary | The old page burns away from the press, with an ember edge |
 | `page` | High Kingdoms | The old page turns over from the bottom corner |
 | `tide` | Sunken Tide | A wave rolls up the screen |
-| `ink` | Unquiet Depths | Drops of ink land, spread and run together |
+| `ink` | Unquiet Depths, Meltdown | Drops of ink land, spread and run together |
 | `drop` | Gaslight | One drop of ink from the press |
 | `frost` | Frostbound | Ice grows in from the edges |
-| `hex` | Brassworks | Hex tiles fill in as a wave from the press |
+| `hex` | Brassworks, Mecha | Hex tiles fill in as a wave from the press |
 | `glitch` | Neon District, Galvanic | Bands of the screen cut over with a flicker |
 | `brush` | Wasteland | A broad brush in overlapping passes |
 

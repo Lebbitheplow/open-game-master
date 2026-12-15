@@ -17,7 +17,7 @@ import type { GridGuess, PictureKind } from "./picture-logic.ts";
 // pass (ai-logic.ts) adds the people, factions, treasure, fights and story
 // on top. The records become a workshop bundle in bundle-logic.ts. Pure.
 
-export const RECORD_KINDS = ["lore", "location", "npc", "faction", "monster", "item", "spell", "table", "map", "encounter", "beat", "art"] as const;
+export const RECORD_KINDS = ["lore", "location", "npc", "faction", "monster", "item", "spell", "species", "table", "map", "encounter", "beat", "art"] as const;
 export type RecordKind = (typeof RECORD_KINDS)[number];
 
 export type DraftRecord = {

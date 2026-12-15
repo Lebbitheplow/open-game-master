@@ -13,7 +13,11 @@ import { containsPhrase, textKey } from "../language/text-logic.ts";
 
 export const NPC_PROMPT_MAX = 20;
 
-export type RankableNpc = { name: string; location: string; aliases?: string[]; inView?: boolean };
+// `away`: their place lies in another realm than the party's (issue 1352).
+// On a table of several realms they fill the last slots, after everyone of
+// the party's own realm, so the innkeeper an ocean away does not push out
+// the harbourmaster next door. A table of one realm never sets it.
+export type RankableNpc = { name: string; location: string; aliases?: string[]; inView?: boolean; away?: boolean };
 
 export function rankNpcsForPrompt<T extends RankableNpc>(npcs: readonly T[], moment: { location: string; text: string }): T[] {
   const here = textKey(moment.location);
@@ -25,7 +29,7 @@ export function rankNpcsForPrompt<T extends RankableNpc>(npcs: readonly T[], mom
     if (moment.text && [npc.name, ...(npc.aliases ?? [])].some((name) => name && containsPhrase(moment.text, name))) {
       return 1;
     }
-    return 2;
+    return npc.away ? 3 : 2;
   };
   return npcs
     .map((npc, index) => ({ npc, index, tier: tier(npc) }))

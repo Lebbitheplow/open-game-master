@@ -69,8 +69,18 @@ const TOOL_NAME = new RegExp(`\\b(?:${DM_TOOL_NAME_PATTERN.split("|").filter((na
 // story. So is one holding the story arc's markers ("The [NOW] beat is
 // complete.", "[waypoint=3]": tool-text.ts ARC_MARKER, issue 941), cut here
 // too for the passages no reply read covered (a reroll, a continued scene).
+// The narrator planning its own reply, written into it: "We have the
+// end_turn result. Now we should narrate Sera's turn.Sera's turn begins."
+// (gpt-oss-20b, live table of 2026-12-12). The sentence naming the tool went
+// and the one after it stayed, so the table read "Now we should narrate
+// Sera's turn." above the story. English whatever the table's language: it
+// is the model's own thought, which it thinks in English. Only words no
+// story says of itself: nobody in a scene "narrates" it or "has the result".
+const SELF_TALK =
+  /\b(?:we|i)\s+(?:now\s+)?(?:should|need\s+to|must|have\s+to|will|can|could)\s+(?:now\s+|then\s+|just\s+)?narrate\b|\b(?:now|next|let'?s|let\s+us|time\s+to)\s+narrate\b|\bwe\s+have\s+the\s+[a-z_ ]{0,30}\bresult\b|\bthe\s+tool\s+(?:call|result)s?\b/i;
+
 export function withoutToolTalk(text: string): string {
-  const talk = (piece: string) => TOOL_NAME.test(piece) || ARC_MARKER.test(piece);
+  const talk = (piece: string) => TOOL_NAME.test(piece) || ARC_MARKER.test(piece) || SELF_TALK.test(piece);
   if (!talk(text)) {
     return text;
   }
@@ -198,6 +208,37 @@ export function withoutLineLabels(text: string, party: readonly string[]): strin
   const named = namesPattern(names, "u").source;
   const out = text.replace(new RegExp(`^[ \\t]*\\[[ \\t]*${named}[ \\t]*(?:\\|[^\\]\\n]{0,24})?\\][ \\t]*`, "gmu"), "");
   return out === text ? text : tidyBlankLines(out);
+}
+
+// A line shorter than this said back is a cry taken up or a name repeated,
+// not the player's post copied out.
+const MIN_ECHO_WORDS = 4;
+
+// What the table reads of a turn's parts with the players' own lines of the
+// beat taken out where the reply copied one out as a paragraph of its own.
+// Three players posted in one beat and gpt-oss-20b opened its reply on all
+// three lines, each under its transcript label ("[Kara] “We'll take the job,
+// Elder. ...”"); the labels went (withoutLineLabels) and the table read its
+// own words back as the GM's first three paragraphs (live table of
+// 2026-12-12). Only a whole paragraph that is one whole line, word for word:
+// a sentence quoted inside the story, or a line retold in other words, is
+// the story's. The turn is never emptied: a reply that is nothing but the
+// players' lines stays as it is, for the empty-reply checks to judge.
+export function withoutPlayerEchoes(parts: readonly string[], lines: readonly string[]): string[] {
+  const said = new Set(lines.map((line) => textKey(line)).filter((key) => (key.match(WORD)?.length ?? 0) >= MIN_ECHO_WORDS));
+  if (!said.size) {
+    return [...parts];
+  }
+  const kept = parts
+    .map((part) =>
+      part
+        .split(/\n{2,}/)
+        .filter((paragraph) => !said.has(textKey(paragraph)))
+        .join("\n\n")
+        .trim(),
+    )
+    .filter(Boolean);
+  return kept.length ? kept : [...parts];
 }
 
 // Whether a reply is mostly the last turn's narration said again: a player

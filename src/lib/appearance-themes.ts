@@ -2,12 +2,15 @@
 // This catalog is safe to import in both client components and server schemas.
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
-export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone"] as const;
+export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone", "bot", "radiation"] as const;
 export type AppearanceIcon = (typeof APPEARANCE_ICONS)[number];
 export const THEME_ART_SLOTS = {
   texture: "--theme-art-texture",
   frame: "--theme-art-frame",
   corner: "--theme-art-corner",
+  // Optional: the bottom-left corner as painted, for a piece with an up in
+  // it. Without it the lower corners are `corner` flipped top to bottom.
+  cornerLower: "--theme-art-corner-lower",
   backdrop: "--theme-art-backdrop",
 } as const;
 export type ThemeArt = Partial<Record<keyof typeof THEME_ART_SLOTS, string>>;
@@ -54,8 +57,8 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "gothic", name: "Gothic", description: "Cathedral stone, silver tracery, and garnet glass.", icon: "church", suits: ["dark_fantasy", "horror"],
-    genres: ["dark_fantasy", "horror"],
+    id: "gothic", name: "Gothic", description: "Cathedral stone, silver tracery, and garnet glass.", icon: "church", suits: ["dark_fantasy"],
+    genres: ["dark_fantasy"],
     art: {
       texture: "/assets/themes/gothic/cathedral-slate-v1.webp",
       frame: "/assets/themes/gothic/cathedral-iron-frame-v1.webp",
@@ -193,24 +196,28 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "gaslight", name: "Gaslight", description: "Dark walnut, polished brass, and green baize by gaslight.", icon: "lamp", suits: ["mystery"],
-    // The rail is one plain walnut bead with a brass line, painted in the
-    // outer 8% of the frame; a wider slice would leave it a thread.
+    id: "gaslight", name: "Gaslight", description: "Black iron railings, wet slate, and gas lamps burning gold in the fog.", icon: "lamp", suits: ["mystery"],
+    // The rail is one plain bar of black railing iron with a gilt line, painted
+    // in the outer 6% of the frame with a collar block at each corner that ends
+    // at 6.5%; the slice sits just past the block.
     frameSlice: 8,
-    // Night is the room itself: walnut for the page, with baize kept for the
-    // panels by the palette.
+    // Night is the street itself: wet slate for the page and the lamps burning
+    // in the fog. A street lantern has an up, so the theme paints two corner
+    // pieces: one hanging from the top rail, one standing on the bottom rail.
     art: {
-      texture: "/assets/themes/gaslight/walnut-panel-v1.webp",
-      frame: "/assets/themes/gaslight/walnut-brass-frame-v1.webp",
-      corner: "/assets/themes/gaslight/gas-bracket-lamp-lit-v1.webp",
-      backdrop: "/assets/themes/gaslight/reading-room-walnut-v1.webp",
+      texture: "/assets/themes/gaslight/wet-slate-v1.webp",
+      frame: "/assets/themes/gaslight/iron-rail-frame-v1.webp",
+      corner: "/assets/themes/gaslight/street-lantern-lit-v4.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-lit-v2.webp",
+      backdrop: "/assets/themes/gaslight/lamplit-street-v1.webp",
     },
-    // The same room on a grey morning with the gas turned off: the green
-    // cloth under pale paper, the bracket lamp unlit, cream walls behind.
+    // The same street on a grey morning with the gas turned off: pale stone
+    // for the page, the lanterns unlit, the terraces fading into white fog.
     artDay: {
-      texture: "/assets/themes/gaslight/green-baize-v1.webp",
-      corner: "/assets/themes/gaslight/gas-bracket-lamp-unlit-v1.webp",
-      backdrop: "/assets/themes/gaslight/reading-room-morning-v1.webp",
+      texture: "/assets/themes/gaslight/fog-stone-v1.webp",
+      corner: "/assets/themes/gaslight/street-lantern-unlit-v4.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-unlit-v2.webp",
+      backdrop: "/assets/themes/gaslight/fog-morning-street-v1.webp",
     },
   },
   {
@@ -256,6 +263,7 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "manor", name: "Haunted Manor", description: "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.", icon: "ghost", suits: ["horror"],
+    genres: ["horror"],
     // The rail is house timber with eyes opening in it, each rail stitched
     // from two painted lengths so no eye comes round again for about twelve
     // rail widths. Each corner is a block of nailed black cloth with a face
@@ -297,6 +305,48 @@ export const APPEARANCE_THEMES = [
       backdrop: "/assets/themes/ossuary/ossuary-by-daylight-v1.webp",
     },
   },
+  {
+    id: "mecha", name: "Mecha", description: "Gunmetal pistons with chrome rods, a line of orange light along each, and a visor burning at every corner.", icon: "bot", suits: ["cyberpunk"],
+    // Each rail is one hydraulic piston: a gunmetal cylinder with a channel of
+    // orange light along it and a chrome rod out of each end. Each corner is
+    // an armor block with a lit visor slit, painted in the frame, so the
+    // theme has no corner piece. The rail is as thick as the block, which
+    // ends at 11.03% of the side: the build repeats one length of each
+    // cylinder three times over, so a rail shows a few long pistons.
+    frameSlice: 11.03,
+    art: {
+      texture: "/assets/themes/mecha/deck-plate-v1.webp",
+      frame: "/assets/themes/mecha/piston-rail-frame-v1.webp",
+      backdrop: "/assets/themes/mecha/night-hangar-v1.webp",
+    },
+    // The same hangar with the bay doors open: pale ceramic plate and flat
+    // daylight. The suit's frame does not change.
+    artDay: {
+      texture: "/assets/themes/mecha/ceramic-plate-v1.webp",
+      backdrop: "/assets/themes/mecha/open-bay-v1.webp",
+    },
+  },
+  {
+    id: "meltdown", name: "Meltdown", description: "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.", icon: "radiation", suits: ["post_apocalyptic"],
+    // Each rail is one fat shelter pipe, its grey-blue enamel peeling to
+    // rust, split in long cracks that glow green and drip. Each corner is the
+    // pipe's own elbow, painted in the frame, so the theme has no corner
+    // piece. The slice falls through the middle of the clamp beside each
+    // elbow, at 17.5% of the side, so two half clamps meet as one where the
+    // rail repeats.
+    frameSlice: 17.5,
+    art: {
+      texture: "/assets/themes/meltdown/dark-concrete-v1.webp",
+      frame: "/assets/themes/meltdown/leaking-pipe-frame-v1.webp",
+      backdrop: "/assets/themes/meltdown/reactor-corridor-dark-v1.webp",
+    },
+    // The same corridor with the strip lights on: pale enamel walls, and the
+    // leak faint in the white light. The pipe does not change.
+    artDay: {
+      texture: "/assets/themes/meltdown/shelter-enamel-v1.webp",
+      backdrop: "/assets/themes/meltdown/reactor-corridor-lit-v1.webp",
+    },
+  },
 ] as const satisfies readonly AppearanceDefinition[];
 export type AppearanceTheme = (typeof APPEARANCE_THEMES)[number]["id"];
 
@@ -326,11 +376,26 @@ export function modeArt({ art, artDay }: Pick<AppearanceDefinition, "art" | "art
 // a picker thumbnail is nested inside a different theme. Safe during SSR too.
 export function themeArtStyle(id: AppearanceTheme, mode: ThemeBrightness = "dark"): Record<`--theme-${string}`, string> {
   const definition = appearanceDefinition(id);
+  const art = themeArt(id, mode);
   return {
-    ...artSlotStyle(themeArt(id, mode)),
+    ...artSlotStyle(art),
     "--theme-frame-slice": `${definition.frameSlice ?? 22}%`,
     "--theme-corner-background-size": definition.cornerScale ? `${definition.cornerScale * 100}%` : "contain",
     ...cornerStyle(definition),
+    ...lowerCornerStyle(definition, art),
+  };
+}
+
+// The two lower corners. A theme with a lower piece shows it the right way
+// up, mirrored only left to right; any other theme shows its corner there,
+// a separate piece flipped top to bottom and a crop as painted. Both values
+// are written in full on every change, so a picker preview never takes the
+// page's lower piece.
+function lowerCornerStyle(definition: AppearanceDefinition, art?: ThemeArt): Record<`--theme-${string}`, string> {
+  const slots = artSlotStyle(art);
+  return {
+    "--theme-corner-lower-image": slots[art?.cornerLower ? THEME_ART_SLOTS.cornerLower : THEME_ART_SLOTS.corner],
+    "--theme-corner-lower-flip": art?.cornerLower || definition.cornerScale ? "1" : "-1",
   };
 }
 

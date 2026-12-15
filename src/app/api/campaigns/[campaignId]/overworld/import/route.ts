@@ -5,6 +5,8 @@ import { overworldView, replaceOverworldTerrain, setOverworldAnchor, setOverworl
 import { isWatabouCity, parseWatabouCity } from "@/lib/battlemap/watabou";
 import { AZGAAR_LIMITS, importAzgaar } from "@/lib/overworld/azgaar";
 import { getOverworld } from "@/lib/db/overworld";
+import { getRealm, partyRealm } from "@/lib/db/realms";
+import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
 
 export const runtime = "nodejs";
@@ -16,11 +18,17 @@ export const dynamic = "force-dynamic";
 // lines over it, and each burg becomes a known place anchored where the
 // file put it. Pins, labels, notes and the backdrop are carried the way a
 // reroll carries them (src/lib/db/overworld.ts).
+//
+// `realmId` names whose Region map (issue 1352): absent, the realm the
+// party stands in, as GET /overworld reads. Only that realm's map changes,
+// and the places made lie in that realm. A place of that name already in
+// another realm stays where it is and is not counted.
 
 const bodySchema = z.object({
   files: z.array(z.string().max(AZGAAR_LIMITS.maxChars)).min(1).max(AZGAAR_LIMITS.maxFiles),
   width: z.number().int().optional(),
   height: z.number().int().optional(),
+  realmId: z.string().max(40).optional(),
 });
 
 export async function POST(
@@ -36,7 +44,24 @@ export async function POST(
   if (!parsed.success) {
     return Response.json({ error: "Hand over one or more GeoJSON files." }, { status: 400 });
   }
-  const current = getOverworld(campaignId);
+  if (parsed.data.realmId !== undefined && !getRealm(campaignId, parsed.data.realmId)) {
+    return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
+  }
+  const realmId = parsed.data.realmId ?? partyRealm(campaignId);
+  const current = getOverworld(campaignId, realmId);
+  // A place this import made or found in this realm, anchored where the
+  // file put it.
+  const land = (name: string, blurb: string, at: { x: number; y: number }) => {
+    const location = insertKnownLocation({ campaignId, name, layoutDescription: blurb, realmId });
+    if (!location || (location.realmId ?? "") !== realmId) return false;
+    setOverworldAnchor(campaignId, location.id, at, realmId);
+    return true;
+  };
+  const done = (summary: Record<string, number>) => {
+    recordsChanged(campaignId, "location", "world");
+    publishEphemeral(campaignId, "region_updated", { realmId });
+    return Response.json({ ...overworldView(campaignId, true, realmId), summary });
+  };
   // A Watabou city (docs/vtt-parity-implementation-plan.md 12.2) is not a
   // region: it lands as roads and district names around the party's spot
   // (or the map's centre) and becomes a known place there.
@@ -53,21 +78,10 @@ export async function POST(
     if ("error" in city) {
       return Response.json({ error: city.error }, { status: 400 });
     }
-    setOverworldPaths(campaignId, [...current.paths, ...city.city.paths]);
-    setOverworldLabels(campaignId, [...current.labels, ...city.city.labels]);
-    let places = 0;
-    if (city.city.name) {
-      const location = insertKnownLocation({ campaignId, name: city.city.name, layoutDescription: city.city.blurb });
-      if (location) {
-        setOverworldAnchor(campaignId, location.id, at);
-        places = 1;
-      }
-    }
-    recordsChanged(campaignId, "location", "world");
-    return Response.json({
-      ...overworldView(campaignId, true),
-      summary: { cells: 0, places, rivers: city.city.paths.filter((path) => path.kind === "river").length, routes: city.city.paths.filter((path) => path.kind === "road").length },
-    });
+    setOverworldPaths(campaignId, [...current.paths, ...city.city.paths], realmId);
+    setOverworldLabels(campaignId, [...current.labels, ...city.city.labels], realmId);
+    const places = city.city.name && land(city.city.name, city.city.blurb, at) ? 1 : 0;
+    return done({ cells: 0, places, rivers: city.city.paths.filter((path) => path.kind === "river").length, routes: city.city.paths.filter((path) => path.kind === "road").length });
   }
   const read = importAzgaar(
     parsed.data.files,
@@ -77,7 +91,7 @@ export async function POST(
   if ("error" in read) {
     return Response.json({ error: read.error }, { status: 400 });
   }
-  const replaced = replaceOverworldTerrain(campaignId, read);
+  const replaced = replaceOverworldTerrain(campaignId, read, realmId);
   if ("error" in replaced) {
     return Response.json({ error: replaced.error }, { status: 400 });
   }
@@ -86,19 +100,7 @@ export async function POST(
   // rather than doubling the place.
   let places = 0;
   for (const place of read.places) {
-    const location = insertKnownLocation({
-      campaignId,
-      name: place.name,
-      layoutDescription: place.blurb,
-    });
-    if (location) {
-      setOverworldAnchor(campaignId, location.id, place.at);
-      places += 1;
-    }
+    if (land(place.name, place.blurb, place.at)) places += 1;
   }
-  recordsChanged(campaignId, "location", "world");
-  return Response.json({
-    ...overworldView(campaignId, true),
-    summary: { ...read.summary, places },
-  });
+  return done({ ...read.summary, places });
 }

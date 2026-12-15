@@ -29,7 +29,7 @@
 // the readings the server kept (src/lib/dm/claims.ts answers a passage it has
 // read before from memory), so every passage a script holds is read.
 import http from "node:http";
-import { answerReader, isItemRead, isReaderRequest } from "./claims-reader.mjs";
+import { answerItemLook, answerReader, isItemLook, isItemRead, isReaderRequest } from "./claims-reader.mjs";
 
 // The first words of the read that asks the players' words whether the party
 // parts (party-split-logic.ts PARTING_PROMPT_START), spelled here so this
@@ -102,8 +102,17 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // restores slots by file name, and keeps what was asked of it, in order with
 // the chat requests, in model.slotLog. model.slots says what the test wants
 // of it next: restart() empties the slots as a restarted server's are,
-// loseFiles() forgets the files, and cached is what each reply reports reused.
-export async function fakeModel({ slots = 0 } = {}) {
+// loseFiles() forgets the files, restoreAfter(ms) keeps a restore waiting on
+// its slot, and cached is what each reply reports reused.
+//
+// fakeModel({ counts: { share: 0.7 } }) is a llama-server that renders a
+// request by its template and counts it (src/lib/dm/tool-cost.ts): it answers
+// /props, /apply-template and /tokenize. Its template writes the tools at
+// `share` of their JSON, each by name (not at all with ignoreTools), and it
+// counts four characters a token. model.counted lists the counting paths it
+// was asked; model.counts is the same object, for a test to change.
+export async function fakeModel({ slots = 0, counts = null } = {}) {
+  const counted = [];
   let script = [];
   const slotLog = [];
   const slotState = { files: new Set(), restarted: false, cached: 20_000 };
@@ -113,6 +122,8 @@ export async function fakeModel({ slots = 0 } = {}) {
   const readerRequests = [];
   let itemScript = [];
   const itemRequests = [];
+  let lookScript = [];
+  const lookRequests = [];
   let partingScript = [];
   const partingRequests = [];
   let wordScript = [];
@@ -184,9 +195,37 @@ export async function fakeModel({ slots = 0 } = {}) {
       }
       slotState.files.add(file);
       slotState.restarted = false;
-      return json(200, { id_slot: Number(action[1]), filename: file, [kind === "save" ? "n_saved" : "n_restored"]: 30_000 });
+      const answer = () => json(200, { id_slot: Number(action[1]), filename: file, [kind === "save" ? "n_saved" : "n_restored"]: 30_000 });
+      // A restore waits for the slot to finish what it is doing.
+      return kind === "restore" && slotState.restoreAfterMs ? void setTimeout(answer, slotState.restoreAfterMs) : answer();
     }
     res.writeHead(404).end();
+  }
+
+  // The counting endpoints of a llama-server. True when the request was one.
+  function countEndpoints(req, res, body) {
+    const url = new URL(req.url, "http://fake");
+    const json = (value) => {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(value));
+      return true;
+    };
+    if (req.method === "GET" && url.pathname === "/props" && !slots) {
+      return json({ n_ctx: 65536 });
+    }
+    if (req.method === "POST" && url.pathname === "/apply-template") {
+      counted.push("/apply-template");
+      const said = (body?.messages ?? []).map((message) => String(message.content ?? "")).join("\n");
+      const tools = Array.isArray(body?.tools) && !counts.ignoreTools ? body.tools : [];
+      const names = tools.map((tool) => tool.function.name).join(" ");
+      const size = Math.round(JSON.stringify(tools).length * counts.share);
+      return json({ prompt: tools.length ? `${said}\n${names}${"x".repeat(Math.max(0, size - names.length))}` : said });
+    }
+    if (req.method === "POST" && url.pathname === "/tokenize") {
+      counted.push("/tokenize");
+      return json({ tokens: Array.from({ length: Math.ceil(String(body?.content ?? "").length / 4) }, () => 1) });
+    }
+    return false;
   }
 
   // A call made without streaming (the guard's rewrite, the whisper
@@ -227,8 +266,11 @@ export async function fakeModel({ slots = 0 } = {}) {
     req.on("data", (chunk) => chunks.push(chunk));
     req.on("end", () => {
       if (!req.url.endsWith("/chat/completions")) {
+        const text = Buffer.concat(chunks).toString("utf8");
+        if (counts && countEndpoints(req, res, text ? JSON.parse(text) : null)) {
+          return;
+        }
         if (slots) {
-          const text = Buffer.concat(chunks).toString("utf8");
           slotEndpoints(req, res, text ? JSON.parse(text) : null);
           return;
         }
@@ -242,6 +284,13 @@ export async function fakeModel({ slots = 0 } = {}) {
       if (isItemRead(body)) {
         itemRequests.push(body);
         answerReader(res, itemScript.shift() ?? []);
+        return;
+      }
+      // The second look at a gain or a payment that read found: it stands,
+      // unless the test says otherwise with model.looks([false, ...]).
+      if (isItemLook(body)) {
+        lookRequests.push(body);
+        answerItemLook(res, lookScript.shift() ?? true);
         return;
       }
       // The read of a player's own words (player-word-read.ts) takes the
@@ -290,7 +339,7 @@ export async function fakeModel({ slots = 0 } = {}) {
         gate?.reached();
         Promise.resolve(gate?.released).then(() => {
           res.writeHead(200, { "Content-Type": "application/json" });
-          res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(partingScript.shift() ?? { stays: [], to: "" }) } }] }));
+          res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(partingScript.shift() ?? { who: [], done: false }) } }] }));
         });
         return;
       }
@@ -328,6 +377,8 @@ export async function fakeModel({ slots = 0 } = {}) {
 
   return {
     requests,
+    counted,
+    counts,
     readerRequests,
     // What the read for hand-offs answers, one list of item claims per read
     // (none once they run out), and the reads it was sent.
@@ -336,6 +387,16 @@ export async function fakeModel({ slots = 0 } = {}) {
       itemScript = [...entries];
       itemRequests.length = 0;
       globalThis.__odmItemReadings?.clear();
+      globalThis.__odmItemLooks?.clear();
+    },
+    // What the second look at a gain or a payment answers, one per look:
+    // true when the hand-off stands (the default), false when the thing was
+    // not taken or the money not paid; and the looks it was sent.
+    lookRequests,
+    looks: (entries) => {
+      lookScript = [...entries];
+      lookRequests.length = 0;
+      globalThis.__odmItemLooks?.clear();
     },
     // What the read of a player's words answers, one per read:
     // { acts, holds, declines, ends } (player-word-read.ts), and the reads
@@ -353,7 +414,7 @@ export async function fakeModel({ slots = 0 } = {}) {
       wordRequests.length = 0;
     },
     // What the parting read answers, one per read:
-    // { stays: [{ name, quote }], to }.
+    // { who: [{ name, way, to, near, quote }], done }.
     partingRequests,
     parting: (entries) => {
       partingScript = [...entries];
@@ -375,6 +436,10 @@ export async function fakeModel({ slots = 0 } = {}) {
         slotState.restarted = true;
       },
       loseFiles: () => slotState.files.clear(),
+      // How long a restore waits on the slot before it answers (0: at once).
+      restoreAfter: (ms) => {
+        slotState.restoreAfterMs = ms;
+      },
       files: () => [...slotState.files],
       set cached(tokens) {
         slotState.cached = tokens;

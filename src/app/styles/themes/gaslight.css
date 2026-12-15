@@ -1,27 +1,28 @@
 /* gaslight: both brightness palettes, then its materials. See docs/appearance-themes.md.
-   A club reading room that is also a detective's office. Green baize is the
-   table: every surface that is read or played on. The accent ramp is
-   polished brass (hue about 49). Walnut is the room: the painted rails and,
-   at night, the page itself, the table's header and the plain keys.
-   Night is the room by gas: dark walnut under amber lamplight, with lit
-   baize (hue about 140) as the panels. Unquiet Depths, the other theme that
-   suits mystery, is cold green-black from edge to edge at night; here green
-   is only the cloth. Day is the same room on a grey morning with the gas
-   off: fog-pale paper on a cool green table. */
+   A Victorian city street in fog. Slate is the street: every surface that is
+   read or played on (hue about 250, low in chroma). The accent ramp is the
+   gas flame's gold (hue about 49), which is also the gilt line on the
+   ironwork. Black wrought iron is the railing: the painted rails, the
+   table's header and the plain keys.
+   Night is the street by gas: soot-black wet slate under one pool of amber
+   lamplight, with fog-blue slate as the panels. Unquiet Depths and Noir also
+   suit mystery: those are green-black drowned stone and a black and white
+   office. This one is outdoors, blue-grey, and lit warm. Day is the same
+   street on a grey morning with the lamps out: fog-pale stone and dark ink. */
 [data-appearance="gaslight"][data-theme="dark"] {
-  --background: #1a100a;
+  --background: #0e1318;
   --foreground: #efe9d6;
-  --color-stone-950: #11301e;
-  --color-stone-900: #173d26;
-  --color-stone-800: #205033;
-  --color-stone-700: #346a47;
-  --color-stone-600: #63906f;
-  --color-stone-500: #afc4a8;
-  --color-stone-400: #c4c8b0;
-  --color-stone-300: #d8d8c3;
-  --color-stone-200: #e8e5d3;
-  --color-stone-100: #f2f0e2;
-  --color-stone-50: #faf8ef;
+  --color-stone-950: #1d2a37;
+  --color-stone-900: #263646;
+  --color-stone-800: #33475b;
+  --color-stone-700: #495f76;
+  --color-stone-600: #71869c;
+  --color-stone-500: #b0bece;
+  --color-stone-400: #bcc6d2;
+  --color-stone-300: #ced7e1;
+  --color-stone-200: #dde5ee;
+  --color-stone-100: #eaf0f7;
+  --color-stone-50: #f4f8fd;
   --color-amber-950: #292107;
   --color-amber-900: #3d320f;
   --color-amber-800: #594a17;
@@ -33,39 +34,39 @@
   --color-amber-200: #f0e2aa;
   --color-amber-100: #f7eecc;
   --color-amber-50: #fcf8e8;
-  --material-inset: #0f2c1b;
-  --material-paper: #153823;
+  --material-inset: #1b2633;
+  --material-paper: #233140;
   --material-metal: #f0e2aa;
   --material-edge: #9e8831;
-  /* The night grain is walnut. Panels lay baize over it, close to opaque,
-     so the wood does not show through the cloth. */
-  --material-panel-wash: linear-gradient(#173d26f5, #11301ef7);
-  /* The header and the plain keys are the room's own walnut. */
-  --material-control-wash: linear-gradient(#55361fb8, #321e11d6);
-  /* The page: walnut in shadow, with one pool of lamplight falling from the top. */
-  --material-body-wash: radial-gradient(ellipse 85% 55% at 50% 0%, #e0a03c33, transparent 72%), linear-gradient(#1a100a8c, #0f0805c4);
-  --material-rail-wash: linear-gradient(#3a241566, #1f120a8c);
+  /* The night grain is wet slate. Panels lay fog-blue slate over it, close
+     to opaque, so the paving's sheen does not show through what is read. */
+  --material-panel-wash: linear-gradient(#263646f5, #1d2a37f7);
+  /* The header and the plain keys are the railing's own black iron. */
+  --material-control-wash: linear-gradient(#3a424cb8, #1a1f25d6);
+  /* The page: the street in shadow, with one pool of lamplight falling from the top. */
+  --material-body-wash: radial-gradient(ellipse 85% 55% at 50% 0%, #e0a03c33, transparent 72%), linear-gradient(#0e13188c, #080b0ec4);
+  --material-rail-wash: linear-gradient(#1f262e66, #0e13188c);
   --material-send-edge: #dac365;
-  /* Gas light: a warm amber lift at the top of a scene, walnut shadow below. */
-  --material-scrim: linear-gradient(#4a2e0c9c, #1a100a52 45%, #1a100acc);
-  /* What is chosen is lit brass: lighter and yellower than a walnut key. */
+  /* Gas light: a warm amber lift at the top of a scene, night fog below. */
+  --material-scrim: linear-gradient(#4a2e0c9c, #0e131852 45%, #0e1318cc);
+  /* What is chosen is lit gold: lighter and yellower than an iron key. */
   --material-chosen-wash: linear-gradient(#7d6820, #55450f);
   --gaslight-flame: #bfe3f2;
 }
 [data-appearance="gaslight"][data-theme="light"] {
-  --background: #d2e2d6;
-  --foreground: #14251e;
-  --color-stone-950: #f3f5e9;
-  --color-stone-900: #dfeade;
-  --color-stone-800: #c9dccd;
-  --color-stone-700: #9fbca8;
-  --color-stone-600: #5f8470;
-  --color-stone-500: #3c574a;
-  --color-stone-400: #344d41;
-  --color-stone-300: #273d33;
-  --color-stone-200: #1b2e26;
-  --color-stone-100: #12211a;
-  --color-stone-50: #0a1611;
+  --background: #d6dee6;
+  --foreground: #1b2228;
+  --color-stone-950: #eff4fa;
+  --color-stone-900: #e1e7ee;
+  --color-stone-800: #ced7e1;
+  --color-stone-700: #a8b5c4;
+  --color-stone-600: #6d7c8c;
+  --color-stone-500: #47515d;
+  --color-stone-400: #3e4852;
+  --color-stone-300: #303842;
+  --color-stone-200: #232a32;
+  --color-stone-100: #181e24;
+  --color-stone-50: #0f1418;
   --color-amber-950: #f6f0d5;
   --color-amber-900: #ebe0b2;
   --color-amber-800: #dbc983;
@@ -77,40 +78,40 @@
   --color-amber-200: #3b2e09;
   --color-amber-100: #2c2206;
   --color-amber-50: #1e1704;
-  --material-inset: #f6f6ec;
-  --material-paper: #e2ecdf;
+  --material-inset: #f1f6fb;
+  --material-paper: #e3e9f1;
   --material-metal: #4b3b0c;
   --material-edge: #8c7424;
-  /* Cream paper laid on the table: the panels are nearly opaque, the page
-     between them lets the green cloth through. */
-  --material-panel-wash: linear-gradient(#f1f5e8e6, #dce9dbea);
-  --material-control-wash: linear-gradient(#e6efdfdb, #bed5c3e6);
-  --material-body-wash: linear-gradient(#d2e2d6b8, #c0d6c6c2);
-  --material-rail-wash: linear-gradient(#4a352766, #4a352766);
+  /* Fog-white stone: the panels are nearly opaque, the page between them
+     lets the grey morning through. */
+  --material-panel-wash: linear-gradient(#eff4fae6, #dde5eeea);
+  --material-control-wash: linear-gradient(#e3e9f1db, #c3ced9e6);
+  --material-body-wash: linear-gradient(#d6dee6b8, #c5d0dbc2);
+  --material-rail-wash: linear-gradient(#2a313966, #2a313966);
   --material-send-edge: #bca44e;
-  --material-scrim: linear-gradient(#dfe9e399, #dfe9e340 45%, #d2e2d6bb);
+  --material-scrim: linear-gradient(#e1e7ee99, #e1e7ee40 45%, #d6dee6bb);
   --gaslight-flame: #2f6f8c;
 }
 
-/* Materials that hold in both brightness modes: polished brass fittings,
-   keys in the lamp shade's bottle green, and plain square joinery. */
+/* Materials that hold in both brightness modes: gilt fittings, keys in the
+   blue glass of a police lamp, and plain square ironwork. */
 [data-appearance="gaslight"] {
   /* The night palette again, in either brightness: what a painting carries
      (the title screen's top fold) stays night in the day theme too.
      scripts/test-appearance.mjs holds it equal to the dark block. */
-  --theme-night-background: #1a100a;
+  --theme-night-background: #0e1318;
   --theme-night-foreground: #efe9d6;
-  --theme-night-stone-950: #11301e;
-  --theme-night-stone-900: #173d26;
-  --theme-night-stone-800: #205033;
-  --theme-night-stone-700: #346a47;
-  --theme-night-stone-600: #63906f;
-  --theme-night-stone-500: #afc4a8;
-  --theme-night-stone-400: #c4c8b0;
-  --theme-night-stone-300: #d8d8c3;
-  --theme-night-stone-200: #e8e5d3;
-  --theme-night-stone-100: #f2f0e2;
-  --theme-night-stone-50: #faf8ef;
+  --theme-night-stone-950: #1d2a37;
+  --theme-night-stone-900: #263646;
+  --theme-night-stone-800: #33475b;
+  --theme-night-stone-700: #495f76;
+  --theme-night-stone-600: #71869c;
+  --theme-night-stone-500: #b0bece;
+  --theme-night-stone-400: #bcc6d2;
+  --theme-night-stone-300: #ced7e1;
+  --theme-night-stone-200: #dde5ee;
+  --theme-night-stone-100: #eaf0f7;
+  --theme-night-stone-50: #f4f8fd;
   --theme-night-amber-950: #292107;
   --theme-night-amber-900: #3d320f;
   --theme-night-amber-800: #594a17;
@@ -124,10 +125,11 @@
   --theme-night-amber-50: #fcf8e8;
   --material-metal-finish: linear-gradient(135deg, #f8ecb0, #a98b2f 46%, #e4cf78 52%, #776020);
   --material-metal-ink: #241d06;
-  /* Bottle-green glass under light labels, the same in day and night. */
-  --material-primary-wash: linear-gradient(#1c7350f0, #0e4a33f5);
-  --material-send-wash: linear-gradient(#1c7350, #0e4a33);
-  /* What is chosen is brass in shadow, so it never reads as one more green key. */
+  /* Police-lamp blue glass under light labels, the same in day and night:
+     deeper and far more saturated than the slate it sits on. */
+  --material-primary-wash: linear-gradient(#2a74b6f0, #164b82f5);
+  --material-send-wash: linear-gradient(#2a74b6, #164b82);
+  /* What is chosen is gold in shadow, so it never reads as one more blue key. */
   --material-chosen-wash: linear-gradient(#6d5a1c, #473a10);
   --material-vital-fill: linear-gradient(90deg, #2f9a6b, #9be3c0);
   --material-fitting-radius: 50%;
@@ -139,29 +141,39 @@
   --material-sigil-radius: 3px;
   --appearance-corner: 0.2rem;
 }
-/* Brass corner brackets where a flat panel keeps the app's own. Each
+/* Gilt corner brackets where a flat panel keeps the app's own. Each
    bracket thickens its own two sides, so neither closes into a box. */
 html[data-appearance="gaslight"] .ornate::before,
 html[data-appearance="gaslight"] .ornate::after { width: 14px; height: 14px; }
 html[data-appearance="gaslight"] .ornate::before { border-width: 2px 0 0 2px; }
 html[data-appearance="gaslight"] .ornate::after { border-width: 0 2px 2px 0; }
-/* The bracket lamp lies on the diagonal and its globe reaches 54% of the
-   piece's side into the page, further than a boss on the joint would. On
-   the table that reach has to stop short of the session title's first
+/* The street lantern hangs upright from the top rail (and stands on the
+   bottom one) and is about half the piece's side wide and two thirds tall,
+   so it reaches further into the page than a boss on the joint would.
+   On the table that reach has to stop short of the session title's first
    letter, so the piece is smaller there than the default; the lobby, where
    it hangs over the cover painting, takes it large. */
 [data-appearance="gaslight"] {
   --theme-table-corner-size: 72px;
-  /* A phone's bottom bar starts 13px from the edge: 32px keeps the globe off its first icon and label. */
+  /* A phone's bottom bar starts 13px from the edge: 32px keeps the lantern off its first icon and label. */
   --theme-table-corner-size-small: 32px;
   --theme-lobby-corner-size: 232px;
   --theme-lobby-corner-size-small: 100px;
 }
-/* Dark walnut on a dark walnut page: a warm rim of lamplight lifts the joinery. */
+/* Black iron on a soot-black page: a warm rim of lamplight lifts the ironwork. */
 [data-appearance="gaslight"][data-theme="dark"] .theme-ornaments::before,
 [data-appearance="gaslight"][data-theme="dark"] .theme-ornaments > span {
   filter: drop-shadow(0 0 5px #f3d98a47) drop-shadow(0 2px 3px #000a);
 }
-/* Focus is the blue heart of a gas flame: the one cold light in a green and
-   brass room, so it is never taken for one more brass edge. */
+/* Focus is the blue heart of a gas flame: paler and colder than any slate
+   at night, so it is never taken for one more gilt edge. */
 html[data-appearance="gaslight"] :focus-visible { outline-color: var(--gaslight-flame) !important; }
+/* The top lanterns hang over the lobby's cover painting, so they can be
+   large. The standing pair at the foot rise beside the last panel's words,
+   so they are smaller there and stop below its text. */
+[data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(3),
+[data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(4) { width: 104px; height: 104px; }
+@media (max-width: 540px) {
+  [data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(3),
+  [data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(4) { width: 64px; height: 64px; }
+}

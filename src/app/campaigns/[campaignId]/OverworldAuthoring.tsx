@@ -13,7 +13,8 @@ import {
 } from "@/lib/overworld/logic";
 import { OVERWORLD_SIZES, sizeLabel, sizeName, type OverworldSize } from "@/lib/overworld/features";
 import type { OverworldData } from "@/app/campaigns/[campaignId]/overworldDraw";
-import { offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { NewRealm } from "@/app/campaigns/[campaignId]/RealmSettings";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 
@@ -39,10 +40,17 @@ export function OverworldAuthoring({
   campaignId,
   data,
   onData,
+  realmId,
+  onRealmMade,
 }: {
   campaignId: string;
   data: OverworldData;
   onData: (next: OverworldData) => void;
+  // The realm whose map this shapes (issue 1352); undefined on a host from
+  // before realms, which takes the change as the party's.
+  realmId?: string;
+  // A realm was made here: the map turns to it.
+  onRealmMade?: (realmId: string) => void;
 }) {
   const t = useT();
   const [open, setOpen] = useState(false);
@@ -63,7 +71,9 @@ export function OverworldAuthoring({
   const [placeBlurb, setPlaceBlurb] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const canDescribe = offersStoryModel(useCapabilities());
+  const capabilities = useCapabilities();
+  const canDescribe = offersStoryModel(capabilities);
+  const offersRealms = hostOffers(capabilities, "realms");
 
   // Returns whether the change landed, so the add-a-place form below can
   // clear itself only on success. Existing callers ignore the result.
@@ -74,7 +84,7 @@ export function OverworldAuthoring({
       const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
+        body: JSON.stringify(realmId === undefined ? body : { realmId, ...body }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -295,6 +305,8 @@ export function OverworldAuthoring({
             </DictateField>
             <span className="text-[10px] text-stone-600">Yours alone; players never see this.</span>
           </div>
+
+          {offersRealms && onRealmMade ? <NewRealm campaignId={campaignId} onMade={onRealmMade} /> : null}
 
           {error ? <p className="motion-shake text-[11px] text-red-400">{error}</p> : null}
         </div>

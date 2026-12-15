@@ -334,8 +334,8 @@ export function EntityPage({
       ) : null}
 
       {secrets.length ? (
-        <section className="flex flex-col gap-1" aria-label={t("New secret")}>
-          <h4 className="eyebrow text-[10px] text-amber-400/80">{t("New secret")}</h4>
+        <section className="flex flex-col gap-1" aria-label={t("Secrets")}>
+          <h4 className="eyebrow text-[10px] text-amber-400/80">{t("Secrets")}</h4>
           {secrets.map((secret) => (
             <p key={secret.id} className="text-sm text-stone-300">
               <Lock className="mr-1 inline size-3.5 text-red-400" />

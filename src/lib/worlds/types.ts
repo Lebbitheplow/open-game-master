@@ -30,6 +30,7 @@ import {
   PACK_ART_DATA_URL,
   PACK_ART_KEY,
 } from "@/lib/worlds/art";
+import { PACK_REALMS_MAX, packClimateSchema, packRealmSchema } from "@/lib/worlds/pack-realms";
 
 // A manifest is prose, tables and a few hundred thumbnails at most. Anything
 // larger than this is not a world pack, and the cap is what stops a hostile
@@ -135,11 +136,19 @@ export const worldPackSchema = z.object({
       places: z.array(z.string().max(40)).default([]),
     })
     .default({ people: [], places: [] }),
+  // The sky the world mostly lives under (src/lib/srd/weather.ts CLIMATES).
+  // Absent means the base genre's.
+  climate: packClimateSchema.optional(),
+  // The lands of a world of more than one (issue 1352,
+  // src/lib/worlds/pack-realms.ts): the first is where a campaign starts,
+  // the rest wait undiscovered. Empty for a world of one land.
+  realms: z.array(packRealmSchema).max(PACK_REALMS_MAX).default([]),
+  // A faction and a place may name the realm they belong to.
   factions: z
-    .array(z.object({ name: z.string().max(60), blurb: z.string().max(200) }))
+    .array(z.object({ name: z.string().max(60), blurb: z.string().max(200), realm: z.string().max(60).optional() }))
     .default([]),
   locations: z
-    .array(z.object({ name: z.string().max(60), blurb: z.string().max(200) }))
+    .array(z.object({ name: z.string().max(60), blurb: z.string().max(200), realm: z.string().max(60).optional() }))
     .default([]),
   hooks: z.array(z.string().max(240)).default([]),
   glossary: z

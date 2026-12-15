@@ -144,6 +144,11 @@ export const WORLD_ADJUDICATIONS: CatalogEntry[] = [
       // Riders aboard are carried, not marching (world-tools.ts travel
       // `aboard`): an older host drops it unread and counts a forced march.
       { name: "aboard", label: "Riding in", kind: "select", options: CONVEYANCES.map((value) => ({ value, label: CONVEYANCE_LABELS[value] })), help: "Leave blank on foot or horseback. Riders aboard a vehicle make no forced-march saves; a boat or ship goes at its own speed.", host: { feature: "carriedTravel" } },
+      // A crossing to another realm (issue 1352, src/lib/dm/realm-travel.ts):
+      // a place across the sea or through a known portal. The server charts
+      // the route, charges passage and lands the party at its end.
+      { name: "to", label: "To another land", kind: "text", placeholder: "Port Vey", help: "A place in another realm. The server charts the route, charges passage and lands the party when the miles are travelled. Leave blank for a journey in this land.", host: { feature: "realms" } },
+      { name: "realm", label: "In the realm", kind: "text", placeholder: "Isle of Vey", help: "The realm a new place lies in. A realm not on the map yet is made.", host: { feature: "realms" } },
       { name: "characterIds", label: "Who travels", kind: "characters", help: "Leave empty for the whole party." },
       { name: "water", label: "Water to be found", kind: "select", options: [{ value: "plenty", label: "Plenty" }, { value: "half", label: "Half (DC 15 CON a day)" }, { value: "none", label: "None" }], help: "Holds until set to plenty.", variant: "supplies" },
       MEAL_FIELD,

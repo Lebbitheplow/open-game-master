@@ -44,6 +44,17 @@ function test(name, run) {
 
 const host = createUser("Host", "x");
 
+test("the Turkish one-shot has a Turkish table and the ready-made heroes keep their rules names", () => {
+  const table = getCampaignById(createStarterCampaign(host.id, { solo: true, locale: "tr" }).id);
+  assert.equal(table.title, "Marrow Geçidi’nin Sessiz Çanı");
+  assert.equal(table.gameSettings.tableLanguage, "turkish");
+  assert.match(table.description, /köyü/);
+  assert.match(table.dmOutline, /Aldo Merrin/);
+  assert.equal(pregenSummaries("tr").find((hero) => hero.id === "kara").tagline, "Kara, insan savaşçı");
+  assert.equal(pregenById("kara", "tr").sheet.class, "fighter");
+  assert.match(pregenById("kara", "tr").sheet.backstory, /muhafızlığını/);
+});
+
 test("the one-shot campaign carries its premise, its secret outline and a short length; solo is one seat", () => {
   const table = createStarterCampaign(host.id, { solo: false });
   assert.equal(table.title, STARTER_ONE_SHOT.title);

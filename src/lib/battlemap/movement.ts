@@ -2,6 +2,7 @@ import { footprintTiles, type Footprint } from "@/lib/battlemap/footprint";
 import {
   blocksMoveFor,
   crawlExtra,
+  isDrop,
   moveCost,
   passableOf,
   tileAt,
@@ -57,12 +58,17 @@ function stepOnto(
   flying: boolean,
   traits: MoveTraits,
   fromIdx = -1,
-): { cost: number; stop: boolean } | null {
+): { cost: number; stop: boolean; brink?: true } | null {
   const passable = passableOf(traits);
   const squeeze = typeof traits === "object" && traits.squeeze === true;
   const idx = tileIndex(width, nx, ny);
   const ch = tileAt(terrain, width, nx, ny);
   const base = spaceStepCost(terrain, width, height, { x: nx, y: ny }, footprint, traits, fromIdx);
+  // One step off the edge, for a character's own walk: it ends there (the
+  // drop is no ground to walk on from), and nobody stands in the way.
+  if (footprint === 1 && !flying && isDrop(ch) && typeof traits === "object" && traits.brink) {
+    return occupied.has(idx) ? null : { cost: 1, stop: true, brink: true };
+  }
   if (footprint === 1) {
     // A wall the mover passes through (a door or a window to a Ghost Walk,
     // passage.ts objectTiles) is crossed as a creature's space is.
@@ -198,7 +204,10 @@ export function reachableTiles(
       } else {
         passOnly.add(idx);
       }
-      frontier.push({ x: nx, y: ny, cost });
+      // A step off the edge ends the walk: nothing is reached from it.
+      if (!step.brink) {
+        frontier.push({ x: nx, y: ny, cost });
+      }
     }
   }
   best.delete(startIdx);
@@ -251,8 +260,9 @@ export function findPath(
       }
       const idx = tileIndex(width, nx, ny);
       const step = stepOnto(terrain, width, height, occupied, nx, ny, footprint, goalIdx, flying, swims, currentIdx);
-      // The goal must be somewhere the mover may stop.
-      if (!step || (idx === goalIdx && !step.stop)) {
+      // The goal must be somewhere the mover may stop, and a step off the
+      // edge can only be the last one.
+      if (!step || (idx === goalIdx && !step.stop) || (step.brink && idx !== goalIdx)) {
         continue;
       }
       const cost = current.cost + step.cost + crawlExtra(swims);

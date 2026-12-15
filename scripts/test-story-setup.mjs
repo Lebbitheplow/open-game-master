@@ -175,5 +175,91 @@ await test("The setup pass keeps the start and the first job a premise names.", 
   blank.close();
 });
 
+// Live table of 2026-12-12: a premise set "in autumn" with an opening scene
+// "as the moon rises" met a clock that read spring, eight in the morning, and
+// no place on the map. The narrator told a moonlit autumn night under GAME
+// STATE's "It is daylight", and with nowhere to stand no arrival was checked.
+await test("The opening scene's season, time of day and spot are laid on the clock and the map before the first narration.", async () => {
+  const { runStorySetup } = await import("../src/lib/dm/setup.ts");
+  const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
+  const { breakDown, seasonOf, defaultClock } = await import("../src/lib/dm/calendar.ts");
+  const { skyMomentOf, sunLight } = await import("../src/lib/dm/sun-logic.ts");
+  const { getCurrentLocation, listLocations } = await import("../src/lib/db/locations.ts");
+  const setup = (fields) =>
+    reply({ text: JSON.stringify({ premise: "The miller is missing.", openingScene: "The edge of the village, beside the old mill, as the moon rises.", secretOutline: "1. The wheel turns at night.", ...fields }) });
+  const table = await openWorld({ status: "lobby", campaign: { description: "The miller of Harrow Ford has not been seen in three days.", theme: "a river village in autumn" } });
+  const model = await fakeModel();
+  model.pointAt(table);
+  model.script([setup({ startPlace: "The Old Mill Gate", season: "Autumn", timeOfDay: "night" })]);
+  await runStorySetup(table.campaignId);
+  assert.match(model.requests[0].messages[0].content, /"startPlace": string, "season": .*"timeOfDay": /, "the pass is asked when and where it opens");
+  const clock = getClock(table.campaignId);
+  const date = breakDown(clock.calendar, clock.instant);
+  assert.equal(seasonOf(clock.calendar, date.month), "autumn");
+  assert.equal(date.day, 1);
+  assert.equal(sunLight(skyMomentOf(clock)), "dark", "the moon is up");
+  assert.equal(getCurrentLocation(table.campaignId)?.name, "The Old Mill Gate");
+  assert.equal(campaigns.getCampaignById(table.campaignId).scene, "The edge of the village, beside the old mill, as the moon rises.", "the scene's sentence is still the current scene");
+  model.close();
+  table.close();
+
+  // A reply that says neither, or says them in words that are not on the
+  // list, leaves the clock where it was; a sentence is no place name.
+  const plain = await openWorld({ status: "lobby" });
+  const second = await fakeModel();
+  second.pointAt(plain);
+  second.script([setup({ startPlace: "The party stands at the edge of the village. They look at the mill.", season: "the rainy months", timeOfDay: "" })]);
+  await runStorySetup(plain.campaignId);
+  assert.equal(getClock(plain.campaignId).instant, defaultClock().instant);
+  assert.equal(listLocations(plain.campaignId).length, 0);
+  second.close();
+  plain.close();
+
+  // A table that set its own date before the start keeps it.
+  const dated = await openWorld({ status: "lobby" });
+  const own = setClockInstant(dated.campaignId, defaultClock().instant + 3 * 24 * 60).instant;
+  const third = await fakeModel();
+  third.pointAt(dated);
+  third.script([setup({ startPlace: "Harrow Ford", season: "winter", timeOfDay: "dusk" })]);
+  await runStorySetup(dated.campaignId);
+  assert.equal(getClock(dated.campaignId).instant, own, "a clock somebody set is not moved");
+  assert.equal(getCurrentLocation(dated.campaignId)?.name, "Harrow Ford");
+  third.close();
+  dated.close();
+});
+
+await test("The opening's words are read loosely and its hours fall in the part of the day they name.", async () => {
+  const { openingInstant, openingPlace, openingSeason, openingTime } = await import("../src/lib/dm/opening-logic.ts");
+  const { SEASONS_CALENDAR, DAYCOUNT_CALENDAR, breakDown, dayPart, seasonOf, defaultClock } = await import("../src/lib/dm/calendar.ts");
+  const { skyMomentAt, sunLight } = await import("../src/lib/dm/sun-logic.ts");
+  assert.equal(openingSeason(" Fall "), "autumn");
+  assert.equal(openingSeason("monsoon"), null);
+  assert.equal(openingSeason(3), null);
+  assert.equal(openingTime("Midnight"), "night");
+  assert.equal(openingTime("sunset"), "dusk");
+  assert.equal(openingTime(""), null);
+  assert.equal(openingPlace("  The Old   Mill Gate. "), "The Old Mill Gate");
+  assert.equal(openingPlace("x"), null);
+  assert.equal(openingPlace("a".repeat(61)), null);
+  const start = defaultClock().instant;
+  // The table's clock is in spring: up at six, down at seven. The hour is the
+  // one the sun gives the word (dawn and dusk are its twilights), and the
+  // clock's own word for that hour is the one people keep.
+  for (const [time, light, part] of [["dawn", "dim", "before dawn"], ["morning", "bright", "morning"], ["midday", "bright", "midday"], ["afternoon", "bright", "afternoon"], ["dusk", "dim", "evening"], ["evening", "dark", "evening"], ["night", "dark", "night"]]) {
+    const opened = openingInstant(SEASONS_CALENDAR, start, { season: null, time });
+    assert.equal(sunLight(skyMomentAt(SEASONS_CALENDAR, opened)), light, time);
+    assert.equal(dayPart(breakDown(SEASONS_CALENDAR, opened).hour), part, time);
+  }
+  for (const season of ["winter", "spring", "summer", "autumn"]) {
+    const date = breakDown(SEASONS_CALENDAR, openingInstant(SEASONS_CALENDAR, start, { season, time: null }));
+    assert.equal(seasonOf(SEASONS_CALENDAR, date.month), season);
+    assert.equal(date.hour, 8, "the hour stands when no time is named");
+    assert.equal(date.year, 1);
+  }
+  // The season it already is moves nothing, and a calendar with no seasons keeps its day.
+  assert.equal(openingInstant(SEASONS_CALENDAR, start, { season: "spring", time: null }), start);
+  assert.equal(openingInstant(DAYCOUNT_CALENDAR, 5 * 24 * 60, { season: "winter", time: null }), 5 * 24 * 60);
+});
+
 world.close();
 finish();

@@ -104,6 +104,7 @@ export const TABLE_LANGUAGES = [
   "russian",
   "spanish",
   "swedish",
+  "turkish",
 ] as const;
 export type TableLanguage = (typeof TABLE_LANGUAGES)[number];
 
@@ -125,6 +126,7 @@ export const TABLE_LANGUAGE_NAMES: Record<TableLanguage, { english: string; nati
   russian: { english: "Russian", native: "Русский" },
   spanish: { english: "Spanish", native: "Español" },
   swedish: { english: "Swedish", native: "Svenska" },
+  turkish: { english: "Turkish", native: "Türkçe" },
 };
 
 export const TABLE_LANGUAGE_LABELS: Record<TableLanguage, string> = Object.fromEntries(

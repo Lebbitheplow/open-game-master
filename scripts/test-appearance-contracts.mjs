@@ -80,6 +80,16 @@ await test('day artwork meets the same contracts as the set it replaces', async 
   // uncropped is refused under the theme's scale.
   await assertThemeArt({id:'probe',art:{corner:'thick'},artDay:{corner:'thick'}},open);
   await assert.rejects(()=>assertThemeArt({id:'probe',cornerScale:4,art:{corner:'corner'},artDay:{corner:'thick'}},open),/probe\/artDay\.corner: .*transparent interior/);
+  // A lower corner piece is the bottom left as painted: an L along the
+  // bottom and left. The top-left piece put there covers its upper right.
+  const low=Buffer.alloc(100*100*4);
+  for(let y=0;y<100;y++)for(let x=0;x<100;x++) if(x<10||y>=90) low[(y*100+x)*4+3]=255;
+  images.low=await sharp(low,{raw:{width:100,height:100,channels:4}}).png().toBuffer();
+  await assertThemeArt({id:'probe',art:{...night,cornerLower:'low'},artDay:{cornerLower:'low'}},open);
+  await assert.rejects(()=>assertThemeArt({id:'probe',art:{...night,cornerLower:'corner'}},open),/probe\/art\.cornerLower: .*transparent interior/);
+  await assert.rejects(()=>assertThemeArt({id:'probe',art:night,artDay:{cornerLower:'clear'}},open),/probe\/artDay\.cornerLower: .*empty/);
+  await assert.rejects(()=>assertThemeArt({id:'probe',cornerScale:4,art:{...night,cornerLower:'low'}},open),/probe\/art\.cornerLower: .*cornerScale/);
+  await assert.rejects(()=>assertThemeArt({id:'probe',art:{frame:'frame',cornerLower:'low'}},open),/probe\/art\.cornerLower: .*top corners/);
 });
 await test('art guard rejects opaque and empty borders, and translucent surfaces', async () => {
   const solid=await sharp({create:{width:100,height:100,channels:4,background:'#ffffffff'}}).png().toBuffer();

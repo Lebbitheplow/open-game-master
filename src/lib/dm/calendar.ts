@@ -239,12 +239,8 @@ export function dayPart(hour: number): DayPart {
   return "night";
 }
 
-// True when the sun is down, which is what darkvision, stealth and half the
-// wandering-monster tables actually want to know.
-export function isDark(hour: number): boolean {
-  const part = dayPart(hour);
-  return part === "deep night" || part === "before dawn" || part === "night";
-}
+// Whether it is light is not this table's to say: these are the hours people
+// keep, and the sun keeps the season's (src/lib/dm/sun-logic.ts).
 
 export const SEASONS = ["winter", "spring", "summer", "autumn"] as const;
 export type Season = (typeof SEASONS)[number];

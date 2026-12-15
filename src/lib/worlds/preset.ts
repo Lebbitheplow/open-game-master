@@ -12,13 +12,54 @@ import type { WorldPack } from "@/lib/worlds/types";
 // Structurally satisfied by GameSettings, so callers pass campaign.gameSettings
 // straight in. `worldPack` is optional for the few call sites (portraits) that
 // carry a genre on a record older than the field.
-export type SettingRef = { genre: string; worldPack?: string };
+// `realmFlavor` is the line a realm of several carries (issue 1352): what
+// the land the party stands in looks and feels like, set only while they are
+// there (settingInRealm below).
+export type SettingRef = { genre: string; worldPack?: string; realmFlavor?: string };
+
+// The setting of the realm the party stands in (issue 1352): a realm that
+// carries a world pack of its own plays in that pack, on the pack's own base
+// genre, and a realm's flavor joins the narrator's brief and the pictures'
+// scene. A realm with neither is the campaign's setting, unchanged; so is a
+// pack id that no longer exists on disk.
+export function settingInRealm(setting: SettingRef, realm: { packId?: string; flavor?: string } | null): SettingRef {
+  if (!realm) {
+    return setting;
+  }
+  const pack = realm.packId ? worldPack(realm.packId) : null;
+  const flavor = realm.flavor?.trim() ?? "";
+  if (!pack && !flavor) {
+    return setting;
+  }
+  return {
+    genre: pack ? pack.baseGenre : setting.genre,
+    worldPack: pack ? pack.id : setting.worldPack,
+    ...(flavor ? { realmFlavor: flavor } : {}),
+  };
+}
+
+// A realm's flavor after what came before it, or what came before alone.
+function withFlavor(text: string, flavor: string | undefined): string {
+  return flavor ? (text ? `${text}\n\n${flavor}` : flavor) : text;
+}
 
 export function packFor(setting: SettingRef): WorldPack | null {
   return worldPack(setting.worldPack ?? "");
 }
 
 export function presetFor(setting: SettingRef): GenrePreset {
+  const preset = packPreset(setting);
+  if (!setting.realmFlavor) {
+    return preset;
+  }
+  return {
+    ...preset,
+    dmFlavor: withFlavor(preset.dmFlavor, `In this realm: ${setting.realmFlavor}`),
+    sceneStyle: preset.sceneStyle ? `${preset.sceneStyle}, ${setting.realmFlavor}` : setting.realmFlavor,
+  };
+}
+
+function packPreset(setting: SettingRef): GenrePreset {
   const base = genrePreset(setting.genre);
   const pack = packFor(setting);
   if (!pack) {

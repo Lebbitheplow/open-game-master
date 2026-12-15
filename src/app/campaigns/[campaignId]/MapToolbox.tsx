@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { BRUSH_KEYS, MODES, type MapTools, type SurfaceCaps } from "@/app/campaigns/[campaignId]/mapToolState";
+import { MODES, brushForKey, type MapTools, type SurfaceCaps } from "@/app/campaigns/[campaignId]/mapToolState";
 
 // The toolbox's keys, while an editor is on screen. Everything else about the
 // toolbox (its state, the fifteen modes and Roll, what each means to the
@@ -85,7 +85,7 @@ export function useMapHotkeys({
         onTools({ ...tools, mode: "" });
         return;
       }
-      const brush = BRUSH_KEYS[event.key];
+      const brush = brushForKey(event.key);
       if (brush) {
         const painting = ["brush", "line", "rect", "box", "fill"].includes(tools.mode);
         onTools({ ...tools, brush, mode: painting ? tools.mode : "brush" });

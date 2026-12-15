@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const { asSentence, clipText, compareNames, words, textKey, containsPhrase, unquoted } = await import("../src/lib/language/text-logic.ts");
+const { asSentence, clipText, compareNames, words, textKey, containsPhrase, unquoted, directQuestionTextRules, mostlyEnglishNarration } = await import("../src/lib/language/text-logic.ts");
 const { stems, stopWordsFor, stemWord } = await import("../src/lib/language/language.ts");
 const { TABLE_LANGUAGES } = await import("../src/lib/schemas/game-settings-options.ts");
 
@@ -62,10 +62,30 @@ test("singular and regular plural share a stem in each language", () => {
     french: ["araignée", "araignées"],
     spanish: ["ratón", "ratones"],
     german: ["Spinne", "Spinnen"],
+    turkish: ["kılıç", "kılıçlar"],
+    russian: ["меч", "мечи"],
   };
   for (const [language, [one, many]] of Object.entries(pairs)) {
     assert.deepEqual(stems(one, language), stems(many, language), language);
   }
+});
+
+test("Russian narration is told from English narration at a Russian table", () => {
+  const english = "The guard looks through the window and asks what you are doing there. He has the key with him and he looks toward the gate before you leave.";
+  assert.ok(mostlyEnglishNarration(english, "russian"));
+  assert.ok(!mostlyEnglishNarration("Стражник остановился у окна и подошёл к вам. Он поднял ключ и посмотрел на ворота. Перед тем как вы перейдёте мост, он попросил подготовить лошадей и сказал, что дорога назад открыта.", "russian"));
+});
+
+test("Turkish words retain dotted and dotless I, and questions stay distinct from requests", () => {
+  assert.deepEqual(stems("IŞIK ve İZ", "turkish"), stems("ışık iz", "turkish"));
+  assert.notEqual(stemWord("KIR", "turkish"), stemWord("KİR", "turkish"));
+  const questions = directQuestionTextRules("turkish");
+  assert.ok(questions.isInformationQuestion("Köprü nerede?"));
+  assert.ok(questions.requestsAction("Kapıyı açabilir misin?"));
+  assert.ok(questions.isPartyOpinion("Sizce ne yapmalıyız?"));
+  const english = "The guard looks through the window and asks what you are doing there. He has the key with him and he looks toward the gate before you leave.";
+  assert.ok(mostlyEnglishNarration(english, "turkish"));
+  assert.ok(!mostlyEnglishNarration("Muhafız pencerenin önünde durdu ve size yaklaştı. Elindeki anahtarı kaldırıp kapıya baktı. Köprüyü geçmeden önce atları hazırlamanızı istedi ve dönüş yolunun açık olduğunu söyledi.", "turkish"));
 });
 
 test("elisions and possessives reach the same stem as the bare word", () => {

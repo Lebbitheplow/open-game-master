@@ -28,7 +28,7 @@ export function genderLabel(gender: Gender, locale: Locale): string {
   if (locale === "fr") {
     return GENDER_LABELS_FR[gender] ?? gender;
   }
-  return locale === "zh" ? translate(locale, gender) : gender;
+  return locale === "zh" || locale === "tr" || locale === "ru" ? translate(locale, gender) : gender;
 }
 
 // A stored value as a choice. Sheets written through the API before the

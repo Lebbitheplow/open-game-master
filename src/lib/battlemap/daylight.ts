@@ -1,12 +1,14 @@
 // The hour lights the map (docs/vtt-parity-implementation-plan.md section
 // 2.2). An outdoor board's ambient light is derived from the campaign clock
 // and the sky rather than authored: night is dark, dawn and dusk dim, day
-// bright, an overcast or a storm caps it at dim. Indoor maps keep what the
-// author set. Pure so scripts/test-ambient-by-hour.mjs drives it directly.
+// bright, by the sun of the season (src/lib/dm/sun-logic.ts); an overcast or
+// a storm caps it at dim. Indoor maps keep what the author set. Pure so
+// scripts/test-ambient-by-hour.mjs drives it directly.
 
 import type { AmbientLight } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
-import { dayPartOf, type Weather } from "@/lib/scene/state";
+import type { Weather } from "@/lib/scene/state";
+import { sunLight, type SkyMoment } from "@/lib/dm/sun-logic";
 
 // Caves and interiors are under a roof; every other theme is under the sky.
 export function outdoorsForTheme(theme: MapTheme | string | undefined | null): boolean {
@@ -31,10 +33,8 @@ function dimmer(a: AmbientLight, b: AmbientLight): AmbientLight {
   return BY_LEVEL[Math.min(LEVEL[a], LEVEL[b])];
 }
 
-export function skyLight(hour: number, weather: Weather | null): AmbientLight {
-  const part = dayPartOf(hour);
-  const base: AmbientLight =
-    part === "night" ? "dark" : part === "dawn" || part === "dusk" || part === "evening" ? "dim" : "bright";
+export function skyLight(sky: SkyMoment, weather: Weather | null): AmbientLight {
+  const base: AmbientLight = sunLight(sky);
   if (!weather) {
     return base;
   }
@@ -51,8 +51,8 @@ export function skyLight(hour: number, weather: Weather | null): AmbientLight {
 export function effectiveAmbient(
   authored: AmbientLight,
   outdoors: boolean,
-  hour: number,
+  sky: SkyMoment,
   weather: Weather | null,
 ): AmbientLight {
-  return outdoors ? skyLight(hour, weather) : authored;
+  return outdoors ? skyLight(sky, weather) : authored;
 }

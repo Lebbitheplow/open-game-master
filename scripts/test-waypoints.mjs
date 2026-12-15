@@ -12,6 +12,7 @@ import {
   parseSagaJson,
   parseWaypointFillJson,
   renderArcForPrompt,
+  withoutScriptedSteps,
 } from "../src/lib/dm/arc-logic.ts";
 import {
   activeBeat,
@@ -357,6 +358,38 @@ test("a tool call's waypoint tag names an open step of the kind the tool can sat
   }
   assert.equal(taggedWaypoint(beat, "move_party", "not json"), null);
   assert.equal(tag("apply_damage", { waypoint: 1 }), null);
+});
+
+// Live table of 2026-12-12: the planner wrote "Kara salutes the elder's
+// request" as a step of the opening beat. A beat cannot land until every
+// step is ticked, and nothing ticks one hero's own act unless their player
+// happens to play it.
+test("a step that scripts what one hero does is dropped from the plan, and the beat lands on its other steps", () => {
+  const planned = normalizeStoryArc({
+    premise: "The miller is missing.",
+    beats: [
+      {
+        text: "The elder hires the party.",
+        status: "active",
+        act: 1,
+        waypoints: [
+          { kind: "npc", text: "Elder Marlowe gives the quest" },
+          { kind: "objective", text: "Collect the miller's guard logs" },
+          { kind: "narrative", text: "Kara salutes the elder's request" },
+        ],
+      },
+      { text: "The party visits the mill.", status: "pending", act: 1, waypoints: [{ kind: "narrative", text: "Vex   picks the office lock" }] },
+      { text: "The guard captain talks.", status: "pending", act: 1, waypoints: [{ kind: "npc", text: "Kara's old captain is found" }, { kind: "narrative", text: "Karatha the ferrywoman tells what she saw" }] },
+    ],
+  });
+  const read = withoutScriptedSteps(planned, ["Kara", "Vex", "Sera"]);
+  assert.deepEqual(read.beats[0].waypoints.map((waypoint) => waypoint.text), ["Elder Marlowe gives the quest", "Collect the miller's guard logs"]);
+  assert.equal(read.beats[1].waypoints, undefined, "a beat left with no steps is gated by none");
+  // A person named for a hero, and someone whose name only opens the same way, stay.
+  assert.deepEqual(read.beats[2].waypoints.map((waypoint) => waypoint.text), ["Kara's old captain is found", "Karatha the ferrywoman tells what she saw"]);
+  // Nothing scripted, or nobody at the table: the plan as it was.
+  assert.equal(withoutScriptedSteps(read, ["Kara", "Vex", "Sera"]), read);
+  assert.equal(withoutScriptedSteps(planned, []), planned);
 });
 
 console.log(`test-waypoints: ${passed} tests passed`);

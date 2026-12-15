@@ -1,6 +1,8 @@
 import { generateStoryImage } from "@/lib/image-generate";
 import { getLocation, setLocationMap, setLocationMapFailed, setLocationMapPending } from "@/lib/db/locations";
 import { presetFor } from "@/lib/worlds/preset";
+// The realm the party is in may carry its own world pack and look (issue 1352).
+import { settingHere } from "@/lib/realms/realm-here";
 import { publishPersisted } from "@/lib/events";
 import { pictureFailureReason, publishMediaStatus } from "@/lib/dm/images";
 import { enqueueMediaJob } from "@/lib/media-queue";
@@ -40,7 +42,7 @@ export function enqueueLocationMap(campaign: Campaign, locationId: string) {
       // The campaign as it is now: a style picked since the map was queued
       // is the one a redraw asked for.
       const current = getCampaignById(campaign.id) ?? campaign;
-      const look = artDirection(current.settings, presetFor(current.gameSettings));
+      const look = artDirection(current.settings, presetFor(settingHere(current)));
       const typed = typedStyle(current.settings, "map");
       const place = await toEnglishForImage(campaign, {
         name: location.name,

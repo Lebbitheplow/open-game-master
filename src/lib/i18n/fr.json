@@ -2422,7 +2422,8 @@
     "In full (the wiki's article)": "En entier (l’article du wiki)",
     "Article": "Article",
     "The wiki's full account, shown above the arrival text. Leave it empty and the wiki shows the arrival text alone.": "Le texte complet du wiki, affiché au-dessus du texte d’arrivée. Si tu le laisses vide, le wiki affichera uniquement le texte d’arrivée.",
-    "The wiki's full account. Names of other entries link themselves.": "Le texte complet du wiki. Les noms d’autres fiches créent automatiquement des liens.",
+    "Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.": "Qui il est aujourd’hui, son apparence et le passé que l’on connaît de lui. Le MJ lit les premières lignes tant qu’il est en jeu : placez l’essentiel en premier. Les secrets vont dans Vérité cachée, plus bas. Nommez une autre fiche, par exemple une fiche Histoire pour son passé, et elle se lie d’elle-même.",
+    "What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves.": "Ce qu’est le groupe, ce qu’il veut aujourd’hui et le passé que l’on connaît de lui. Le MJ lit les premières lignes tant qu’il est en jeu : placez l’essentiel en premier. Les secrets vont dans Vérité cachée, plus bas. Les noms d’autres fiches créent automatiquement des liens.",
     "An older text from an import": "Un texte plus ancien venu d’un import",
     "Use this one instead": "Utiliser celui-ci plutôt",
     "Remove it": "L’enlever",
@@ -10778,11 +10779,13 @@
     "Brass pipework and meshed gears, oxblood leather, and green gauge glass.": "Tuyauterie de laiton et engrenages en prise, cuir sang-de-bœuf et verre de jauge vert.",
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Verre noir, enseignes au néon magenta et cyan, et acier brossé.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Arceau d’acier, pneus crantés et chaînes : la route du désert le jour, les feux du convoi la nuit.",
-    "Dark walnut, polished brass, and green baize by gaslight.": "Noyer sombre, laiton poli et feutre vert à la lueur du gaz.",
+    "Black iron railings, wet slate, and gas lamps burning gold in the fog.": "Grilles de fer noir, ardoise mouillée et becs de gaz dorés dans le brouillard.",
     "Lightning bottled in glass, between coils of copper wire.": "La foudre mise en bouteille, entre des bobines de fil de cuivre.",
     "Black lacquer and nickel, light through the blinds, and one red rose.": "Laque noire et nickel, la lumière à travers les stores, et une seule rose rouge.",
     "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Boiseries sombres couvertes d’yeux injectés de sang, visages qui hurlent sous un drap noir cloué, et papier peint aux roses fanées.",
     "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "Drap noir, chandelles de suif et une corde de bras morts agrippés à des crânes hurlants, un feu vert et blafard dans les orbites.",
+    "Gunmetal pistons with chrome rods, a line of orange light along each, and a visor burning at every corner.": "Pistons d’acier sombre aux tiges chromées, parcourus d’un trait de lumière orange, et une visière ardente à chaque angle.",
+    "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.": "Des tuyaux d’abri qui se fendent sous la peinture écaillée, et la lueur verte du réacteur dans chaque fissure.",
     "Rolls {expression}": "Jet de {expression}",
     "{duration} passes:": "{duration} s’écoule :",
     "{duration} passes.": "{duration} s’écoule.",
@@ -12196,6 +12199,12 @@
     },
     "Ossuary": {
       "appearance.theme.ossuary": "Ossuaire"
+    },
+    "Mecha": {
+      "appearance.theme.mecha": "Mécha"
+    },
+    "Meltdown": {
+      "appearance.theme.meltdown": "Fusion du cœur"
     },
     "Light": {
       "appearance.brightness.light": "Clair"

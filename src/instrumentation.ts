@@ -16,6 +16,8 @@ export async function register() {
     await import("@/lib/i18n/es-catalog");
     await import("@/lib/i18n/de-catalog");
     await import("@/lib/i18n/zh-catalog");
+    await import("@/lib/i18n/tr-catalog");
+    await import("@/lib/i18n/ru-catalog");
 
     const { startJobRunner } = await import("@/lib/jobs");
     startJobRunner();

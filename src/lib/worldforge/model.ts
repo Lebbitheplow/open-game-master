@@ -198,10 +198,13 @@ export type Region = { id: string; name: string; points: XY[]; color: string; re
 // What an Atlas map is to the table (audit finding WF-09). Every Atlas map
 // is an illustrated, navigational picture; "region" says this one is laid
 // over the campaign's playable Region map edge to edge, so its pins can
-// place their places there (src/lib/worldforge/atlas-frame.ts). A world
-// has at most one. A prepared battle map is another thing again, with
-// combat geometry of its own: no picture here ever supplies walls, terrain
-// or light.
+// place their places there (src/lib/worldforge/atlas-frame.ts). A campaign
+// of several realms (issue 1352) has a Region map per realm, so a world
+// has at most one such map per realm; `regionRealm` names which, and is
+// absent for the home realm, which is what every map made before realms
+// stood over. A prepared battle map is another thing again, with combat
+// geometry of its own: no picture here ever supplies walls, terrain or
+// light.
 export const MAP_ROLES = ["atlas", "region"] as const;
 export type MapRole = (typeof MAP_ROLES)[number];
 
@@ -226,13 +229,33 @@ export const ASPECT_RANGE = { min: 0.1, max: 10 } as const;
 // projection, src/lib/worldforge/party-atlas.ts). Absent, it is the DM's
 // alone: a map is shown only by the reviewed step (src/lib/db/party-atlas.ts),
 // and the editor's saves may hide one but never show it.
-export type AtlasMap = { id: string; name: string; image: string; parentPinId: string; regions: Region[]; role?: MapRole; frame?: MapFrame; party?: "shown" };
+export type AtlasMap = { id: string; name: string; image: string; parentPinId: string; regions: Region[]; role?: MapRole; regionRealm?: string; frame?: MapFrame; party?: "shown" };
 // `regionLink` is the place ref this pin was bound for with "Place this
 // location in the Region": while the pin still names that place and stands
 // on the Region's map, the two move together. A binding is only ever made
 // by that explicit step (src/lib/db/atlas-region.ts), never inferred.
 // `hidden` keeps the pin off the party's Atlas, as for a region.
-export type Pin = { id: string; mapId: string; x: number; y: number; name: string; ref: string; linkedMapId: string; notes: string; regionLink?: string; hidden?: true };
+// `opensRealm` makes the pin a door to a realm's playable Region map (issue
+// 1352): a realm id, or PIN_HOME_REALM for the home realm, whose own id is
+// empty. The party's Atlas offers it only for a realm the table knows of
+// (src/lib/worldforge/party-atlas.ts).
+export type Pin = { id: string; mapId: string; x: number; y: number; name: string; ref: string; linkedMapId: string; notes: string; regionLink?: string; opensRealm?: string; hidden?: true };
+
+// The home realm as a pin names it: its own id is "" (HOME_REALM,
+// src/lib/realms/realm-logic.ts), which a field cannot hold and still be
+// there.
+export const PIN_HOME_REALM = "home";
+
+// The realm whose Region map a pin opens, or null for none.
+export function pinOpensRealm(pin: Pick<Pin, "opensRealm">): string | null {
+  if (!pin.opensRealm) return null;
+  return pin.opensRealm === PIN_HOME_REALM ? "" : pin.opensRealm;
+}
+
+// The value a pin keeps to open a realm's Region map.
+export function opensRealmValue(realmId: string): string {
+  return realmId || PIN_HOME_REALM;
+}
 
 // Where an imported row or entry came from ("<source>|<slice>|<id there>")
 // and how each of its values read: "<source reading>.<local reading>" as of
@@ -593,7 +616,9 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
       name,
       image: uploadedPath(raw.image),
       parentPinId: idOf(raw.parentPinId),
-      ...(raw.role === "region" ? { role: "region" as const } : {}),
+      // The realm is read only beside the role: a map over no Region is
+      // over no realm's either.
+      ...(raw.role === "region" ? { role: "region" as const, ...(idOf(raw.regionRealm) ? { regionRealm: idOf(raw.regionRealm) } : {}) } : {}),
       ...(frame ? { frame } : {}),
       ...(raw.party === "shown" ? { party: "shown" as const } : {}),
       regions: uniqueById(
@@ -613,7 +638,8 @@ const readers: { [K in Exclude<Slice, "entries" | "types">]: (value: unknown) =>
     const id = idOf(raw.id);
     const mapId = idOf(raw.mapId);
     if (!id || !mapId) return null;
-    const pin: Pin = { id, mapId, x: unit(raw.x), y: unit(raw.y), name: str(raw.name, 80), ref: ref(raw.ref), linkedMapId: idOf(raw.linkedMapId), notes: str(raw.notes, 400), ...(raw.hidden === true ? { hidden: true as const } : {}) };
+    const opensRealm = idOf(raw.opensRealm).slice(0, 40);
+    const pin: Pin = { id, mapId, x: unit(raw.x), y: unit(raw.y), name: str(raw.name, 80), ref: ref(raw.ref), linkedMapId: idOf(raw.linkedMapId), notes: str(raw.notes, 400), ...(opensRealm ? { opensRealm } : {}), ...(raw.hidden === true ? { hidden: true as const } : {}) };
     // Bound for a place, and only for the place the pin still names.
     const link = ref(raw.regionLink);
     return link && link === pin.ref && parseRef(link)?.shelf === "location" ? { ...pin, regionLink: link } : pin;
@@ -636,19 +662,27 @@ export function readSlice<K extends Slice>(slice: K, value: unknown): WorldDoc[K
   const read = readers[slice as Exclude<Slice, "entries" | "types">] as (value: unknown) => { id: string } | null;
   const rows = uniqueById(list(value, LIMITS[slice as Exclude<Slice, "entries" | "types">]).map((item) => read(item)).filter((row): row is { id: string } => row !== null));
   if (slice === "maps") {
-    // One map stands over the Region at a time: the first that says so.
-    const first = (rows as AtlasMap[]).find((atlas) => atlas.role === "region");
-    return (rows as AtlasMap[]).map((atlas) => (atlas.role === "region" && atlas !== first ? withoutRole(atlas) : atlas)) as unknown as WorldDoc[K];
+    // One map stands over each realm's Region at a time: the first that
+    // says so. A map with no realm stands over the home realm's.
+    const taken = new Set<string>();
+    return (rows as AtlasMap[]).map((atlas) => {
+      if (atlas.role !== "region") return atlas;
+      const realm = atlas.regionRealm ?? "";
+      if (taken.has(realm)) return withoutRole(atlas);
+      taken.add(realm);
+      return atlas;
+    }) as unknown as WorldDoc[K];
   }
   return rows as unknown as WorldDoc[K];
 }
 
 function withoutRole(atlas: AtlasMap): AtlasMap {
-  return without(atlas, "role");
+  return without(atlas, "role", "regionRealm");
 }
 
-// A map or pin with its Region fields taken off (role, frame, regionLink).
-export function without<T extends AtlasMap | Pin>(row: T, ...keys: Array<"role" | "frame" | "regionLink">): T {
+// A map or pin with its Region fields taken off (role and the realm it
+// stood over, frame, regionLink).
+export function without<T extends AtlasMap | Pin>(row: T, ...keys: Array<"role" | "regionRealm" | "frame" | "regionLink">): T {
   const copy: Record<string, unknown> = { ...row };
   for (const key of keys) delete copy[key];
   return copy as T;

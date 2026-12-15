@@ -12,6 +12,7 @@ import { getActiveBoard, listEnemies } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import {
   getBattleMapForEncounter,
+  addFound,
   getTokenByRef,
   listTokens,
   moveToken,
@@ -19,9 +20,11 @@ import {
 import { buildPlayerMapView, footprintLookup, occupiedTiles, pcMoveBudget, type PlayerMapView } from "@/lib/battlemap/view";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 import { boardState, forgetMoves, keepMove, revealedSince, sightOf, stepFeet, type MoveStep } from "@/lib/battlemap/move-undo";
-import { findPath, reachableTiles, speedToTiles } from "@/lib/battlemap/movement";
+import { findPath, reachableTiles, speedToTiles, walkPathWithBudget } from "@/lib/battlemap/movement";
+import { hasUnseen, knownTerrain, walkTrueGround } from "@/lib/battlemap/unseen";
+import { settleDrops } from "@/lib/dm/drops";
 import { pcMoveTraits } from "@/lib/battlemap/passage";
-import { crawlingTraits, tileIndex } from "@/lib/battlemap/types";
+import { crawlingTraits, tileIndex, withBrink } from "@/lib/battlemap/types";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { carriedRefusal } from "@/lib/dm/token-rules";
 import { publishFx } from "@/lib/dm/fx";
@@ -204,7 +207,8 @@ export async function POST(
   if (!parsed.success || parsed.data.x >= map.width || parsed.data.y >= map.height) {
     return Response.json({ error: "Invalid destination." }, { status: 400 });
   }
-  const { x, y } = parsed.data;
+  // Where the walk is headed; an unseen wall on the way stops it short.
+  let { x, y } = parsed.data;
   // An answer still waiting on the reaction to a hit lands before the walk
   // (retort-wait.ts): the move is the next thing done, so that reaction's
   // moment has passed. Left waiting, a goblin it slays struck the walker's
@@ -314,6 +318,9 @@ export async function POST(
       ...(leap.zoneEffects.length ? { zoneEffects: leap.zoneEffects } : {}),
     });
   }
+  // The ground the party knows (src/lib/battlemap/unseen.ts): the walk is
+  // planned on it and taken on the true ground below.
+  const knownGround = knownTerrain({ engine: map.terrain, drawn: map.drawnTerrain, width: map.width, height: map.height, found: new Set(map.found) });
   // Large enemies hold every square of their footprint, as the board shows.
   const enemiesById = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
   const tokens = listTokens(map.id);
@@ -335,8 +342,9 @@ export async function POST(
   // A rider walks as the mount's space walks: every square of it fits where
   // they stop, as the board's lit squares were worked out (issue 1055).
   const riding = tokenFootprint(token);
+  // A character's own walk may end one step off the edge (types.ts brink).
   const reach = reachableTiles(
-    map.terrain,
+    knownGround,
     map.width,
     map.height,
     occupied,
@@ -344,7 +352,7 @@ export async function POST(
     budget,
     riding,
     token.movement === "fly",
-    traits,
+    withBrink(traits),
   );
   const stepCost = reach.get(tileIndex(map.width, x, y));
   // Moving carefully at half speed (caltrops, ball bearings): each square
@@ -360,7 +368,7 @@ export async function POST(
   const standCost = standUpTiles(sheet, speedToTiles(speed));
   const crawlTraits = crawlingTraits(traits);
   const crawlCost = prone
-    ? reachableTiles(map.terrain, map.width, map.height, occupied, token, fullTiles, riding, token.movement === "fly", crawlTraits).get(tileIndex(map.width, x, y))
+    ? reachableTiles(knownGround, map.width, map.height, occupied, token, fullTiles, riding, token.movement === "fly", withBrink(crawlTraits)).get(tileIndex(map.width, x, y))
     : undefined;
   // The board's lit squares price a prone walk with the same function; a
   // careful one pays double for the walk after standing and for the crawl.
@@ -397,10 +405,11 @@ export async function POST(
   const from = { x: token.x, y: token.y };
   // The walk itself, square by square, so an enemy passed on the way gets
   // its opportunity attack (src/lib/dm/opportunity.ts).
-  const path = scene
+  const walkTraits = withBrink(charged && !charged.stands ? crawlTraits : traits);
+  const planned = scene && !hasUnseen(map.drawnTerrain)
     ? null
     : findPath(
-        map.terrain,
+        knownGround,
         map.width,
         map.height,
         occupied,
@@ -409,8 +418,30 @@ export async function POST(
         riding,
         token.movement === "fly",
         // A crawl takes the way that is cheapest to crawl, which it was charged for.
-        charged && !charged.stands ? crawlTraits : traits,
+        walkTraits,
       );
+  // Taken on the true ground: an unseen wall walked or flown into stops the
+  // walk on the square before it, and is found; an unseen platform stood on
+  // is found (unseen.ts walkTrueGround).
+  const truth = planned && hasUnseen(map.drawnTerrain)
+    ? walkTrueGround({ engine: map.terrain, drawn: map.drawnTerrain, width: map.width, path: planned, flying: token.movement === "fly" })
+    : null;
+  let bumpCost: number | null = null;
+  if (truth?.bumped) {
+    const stop = truth.walked[truth.walked.length - 1] ?? null;
+    addFound(map.id, truth.felt);
+    publishBattleMapUpdate(campaignId);
+    if (!stop) {
+      return Response.json({
+        view: buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers }),
+        zoneEffects: [`${sheet.name} walks into something unseen at (${truth.bumped.x},${truth.bumped.y}) and cannot go that way.`],
+      });
+    }
+    x = stop.x;
+    y = stop.y;
+    bumpCost = walkPathWithBudget(knownGround, map.width, truth.walked, Number.MAX_SAFE_INTEGER, walkTraits, from).spent * walkCostFactor(1, careful) + (stands ? standCost : 0);
+  }
+  const path = scene ? null : (truth ? truth.walked : planned);
   // Frightened: no square of the walk may be closer to the source of the
   // fear than where it began (SRD 5.1, Frightened).
   if (path && awayFromFear(token, path, feared).length < path.length) {
@@ -434,7 +465,7 @@ export async function POST(
   if (refusedOrder) {
     return Response.json({ error: refusedOrder }, { status: 409 });
   }
-  let spend = cost;
+  let spend = bumpCost ?? cost;
   let carried: Array<{ token: (typeof tokens)[number]; at: { x: number; y: number } }> = [];
   if (parsed.data.drag && !scene) {
     const held = [...enemiesById.values()].filter((enemy) => enemy.status === "alive" && grappledBy(enemy, sheet.id));
@@ -523,9 +554,20 @@ export async function POST(
     publishBattleMapUpdate(campaignId);
   }
 
+  // What the true ground answered: an unseen wall bumped, an unseen platform
+  // stood on, and a step off the edge onto open air, which drops the walker
+  // (src/lib/dm/drops.ts).
+  if (truth) {
+    addFound(map.id, truth.felt);
+    if (truth.bumped) {
+      zoneEffects.push(`${sheet.name} walks into something unseen at (${truth.bumped.x},${truth.bumped.y}) and stops.`);
+    }
+  }
+  const fell = campaign ? settleDrops(campaign) : [];
+  zoneEffects.push(...fell);
   // Fresh self view in the response saves the mover a follow-up fetch.
   const view = buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers });
-  settle(view, unsaddled || opportunity.notes.length > 0 || zoneEffects.length > 0 || letGo.length > 0 || Boolean(opportunity.downedAt), {
+  settle(view, unsaddled || opportunity.notes.length > 0 || zoneEffects.length > 0 || letGo.length > 0 || Boolean(opportunity.downedAt) || Boolean(truth?.felt.length), {
     from,
     movedBefore: token.movedThisRound,
     carried: carried.map((entry) => ({ tokenId: entry.token.id, from: { x: entry.token.x, y: entry.token.y }, movedThisRound: entry.token.movedThisRound })),

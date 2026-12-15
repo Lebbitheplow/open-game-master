@@ -10,7 +10,8 @@
 //     tool that gave it set) and that worth covers the component; a name
 //     alone proves nothing, and a worth written into one is only a name.
 //   - What the caster does not carry may be bought from the purse outside a
-//     fight. In a fight there is no merchant: it must be carried.
+//     fight, where there is a market (src/lib/dm/market-here.ts). In a fight
+//     there is no merchant, nor in a crypt or at sea: it must be carried.
 //   - A material with no price is replaced by a component pouch or the
 //     caster's spellcasting focus, which they must have.
 //
@@ -120,6 +121,9 @@ export type MaterialPlan =
 export type MaterialContext = {
   // A fight leaves no time to buy anything.
   inFight?: boolean;
+  // The place the party stands at when nothing is sold there (no shop, no
+  // settlement): nothing is bought out of thin air.
+  noMarket?: string | null;
   // Creatures affected, corpses raised, the target's Hit Dice.
   units?: number;
   slotLevel?: number | null;
@@ -203,15 +207,26 @@ export function materialPlan(sheet: Holder, facts: SpellFacts | null, ctx: Mater
     // gp" read as if a word had fallen out.
     const what = component.what.replace(/\.$/, "") || "a material component";
     const printed = `${pieces > 1 ? `${pieces} × ` : ""}${what}${stated ? "" : ` worth ${component.gp} gp${pieces > 1 ? " each" : ""}`}${component.consumed && !/consum/i.test(component.what) ? ", which the spell consumes" : ""}`;
+    // A component the story handed over with no worth on its line (a live
+    // table's GM granted "Forked Brass Rod" as a temple's gift for Plane
+    // Shift) is put right by granting it again with its worth: said, since
+    // a model told only "carries none" narrated the spell failing.
+    const given = ` If the story already gave ${sheet.name} this, grant_item it again with worth ${missing.gp} so its line counts.`;
     if (ctx.inFight) {
       return {
-        error: `${facts.name} needs ${printed}, and ${sheet.name} does not carry it (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}). There is no buying one in the middle of a fight. Nothing was spent.`,
+        error: `${facts.name} needs ${printed}, and ${sheet.name} does not carry it (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}). There is no buying one in the middle of a fight.${given} Nothing was spent.`,
+        refused: "rules",
+      };
+    }
+    if (ctx.noMarket) {
+      return {
+        error: `${facts.name} needs ${printed}, and ${sheet.name} does not carry it (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}). Nobody sells one at ${ctx.noMarket}: it has no shop and is no settlement. Carry it here, or buy it where it is sold.${given} Nothing was spent.`,
         refused: "rules",
       };
     }
     if (purse < copper) {
       return {
-        error: `${facts.name} needs ${printed}. ${sheet.name} carries none (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}) and has not the gold to buy it. Nothing was spent.`,
+        error: `${facts.name} needs ${printed}. ${sheet.name} carries none (a line on the sheet with its worth, like "${name}" with worth ${missing.gp}) and has not the gold to buy it.${given} Nothing was spent.`,
         refused: "rules",
       };
     }

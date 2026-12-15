@@ -10,7 +10,9 @@
 // On the board a long jump is a straight line of squares: the ones under it
 // are flown over (their ground costs nothing extra), walls stop it, and a
 // low wall or chasm edge ("|") is taken as a 3-foot obstacle, cleared by a
-// jump of 15 feet or more.
+// jump of 15 feet or more. The drop ("_") is flown over like any ground, and
+// a jump may come down on it: the jumper either finds an unseen platform
+// there or falls (src/lib/dm/jump-move.ts, src/lib/dm/drops.ts).
 // A jump die (a satyr's Mirthful Leaps: "roll a d8 and add that many feet to
 // each long or high jump") is rolled as the jump is made and its feet are
 // added after the reach, never halved for a standing start: `dieFeet`. A

@@ -147,8 +147,18 @@ export const ADVENTURE_BEGINS_NOTE = "The party is assembled and the adventure b
 // arc's planner left it off (issue 1318). Said as a job the premise already
 // gives, so it does not undo "taking the job is theirs to choose" for one
 // offered in the scene.
-export const OPENING_SCENE_CUE =
-  "Introduce the opening scene, set the premise, and give the party their first decision. Open where the premise puts the party, or the current scene where the premise does not say, and take no step for them: going in, taking the job or following someone is theirs to choose. A place you file now is the spot where they stand: before a building is outside it, not inside. A job the premise already gives them goes on the quest log: add it with set_quest unless the quest log already holds it.";
+export const OPENING_SCENE_BASE_CUE =
+  "Introduce the opening scene, set the premise, and give the party their first decision. Open where the premise puts the party, or the current scene where the premise does not say, and take no step for them: going in, taking the job or following someone is theirs to choose. A place you file now is the spot where they stand: before a building is outside it, not inside.";
+export const OPENING_JOB_CUE = "A job the premise already gives them goes on the quest log: add it with set_quest unless the quest log already holds it.";
+export const OPENING_SCENE_CUE = `${OPENING_SCENE_BASE_CUE} ${OPENING_JOB_CUE}`;
+// The cue as the opening turn reads it. A log that already holds an open
+// quest (the arc's planner wrote the premise's job as its first thread) is
+// not asked about one: asked, gpt-oss-20b restated the planner's quest with
+// set_quest all the same and replaced its objective with lines of dots (live
+// table of 2026-12-12), and the call cost the opening a model round.
+export function openingSceneCue(logHoldsQuest: boolean): string {
+  return logHoldsQuest ? OPENING_SCENE_BASE_CUE : OPENING_SCENE_CUE;
+}
 
 // Marks the system message a halted DM turn writes. The client pairs it with
 // the message's dmTurnId to offer the lead a retry of that exact turn.

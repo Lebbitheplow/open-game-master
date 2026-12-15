@@ -17,7 +17,7 @@ import { campaignLanguage } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
-import { breakDown } from "@/lib/dm/calendar";
+import { skyMomentAt, skyMomentOf } from "@/lib/dm/sun-logic";
 import { shedLight } from "@/lib/dm/light-timers";
 import { lightSeenBy, offBoardLight, type Light } from "@/lib/dm/notice-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -35,7 +35,7 @@ export function offBoardAmbient(campaignId: string, named: Light | null = null, 
   const clock = getClock(campaignId);
   const place = getCurrentLocation(campaignId);
   return offBoardLight({
-    hour: breakDown(clock.calendar, hourAt ?? clock.instant).hour,
+    sky: skyMomentAt(clock.calendar, hourAt ?? clock.instant),
     named,
     place: place
       ? {
@@ -77,7 +77,7 @@ export function boardLightFor(campaignId: string, sheet: CharacterSheet): Light 
     return senses.truesight > 0 || senses.devilsSight > 0 ? "bright" : "dark";
   }
   const clock = getClock(campaignId);
-  const base = effectiveAmbient(map.ambient, map.outdoors, breakDown(clock.calendar, clock.instant).hour, clock.weather);
+  const base = effectiveAmbient(map.ambient, map.outdoors, skyMomentOf(clock), clock.weather);
   let light: Light = zones.length ? ambientAt(zones, at.x, at.y, base) : base;
   const sources = [
     ...lightSourcesWithZones(map),

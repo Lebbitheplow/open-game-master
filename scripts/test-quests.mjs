@@ -23,9 +23,12 @@ const { copyQuests, listQuests, retireArcQuests, syncArcQuests, insertQuest } = 
 const { editQuest } = await import("../src/lib/db/quest-arc.ts");
 const { handleSetQuest, handleTickObjective } = await import("../src/lib/dm/binder-tools.ts");
 const { subscribe } = await import("../src/lib/events.ts");
-const { normalizeStoryArc } = await import("../src/lib/dm/arc-logic.ts");
+const { holdSpoilerThreads, normalizeStoryArc, spoilerTerms } = await import("../src/lib/dm/arc-logic.ts");
+const { releaseHeldThreads } = await import("../src/lib/dm/held-threads.ts");
+const { ADVENTURE_BEGINS_NOTE, OPENING_SCENE_CUE, openingSceneCue } = await import("../src/lib/campaign-types.ts");
 const {
   arcQuestStatus,
+  fillerLine,
   normalizeObjectives,
   questGlanceOf,
   questLogForExport,
@@ -358,7 +361,7 @@ test("a copied campaign keeps its quest log, ticks and all", () => {
 // left out every unticked arc quest as "in the arc render", so a fifth open
 // thread was on the party's log while the GM saw it nowhere and could never
 // settle it.
-const { buildGameStateBlock } = await import("../src/lib/dm/prompt.ts");
+const { buildDmMessages, buildGameStateBlock } = await import("../src/lib/dm/prompt.ts");
 test("an open arc quest past the arc render's four is listed in the quest block", () => {
   const table = createCampaign(dm.id, { title: "Five threads", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
   const threads = ["Find the bell", "Calm the miller", "Map the weir", "Burn the nest", "Ask Tom the time"];
@@ -372,6 +375,125 @@ test("an open arc quest past the arc render's four is listed in the quest block"
   for (const name of threads.slice(0, 4)) {
     assert.ok(!questBlock.includes(`- ${name} (`), `${name} is listed twice`);
   }
+});
+
+// Live table of 2026-12-12: before the opening narration the party's log
+// read "The Hidden Tower: Descend into the underground tower and collect
+// moonstone fragments" and "The River Spirit: Stop Malin and the summoned
+// river spirit before the flood": the last act's place and the villain's
+// name, from a planner asked for opening threads.
+test("a thread that names what the plan is keeping stays off the party's log until the story says the name", () => {
+  const mill = createCampaign(dm.id, { title: "The Drowned Mill", description: "The miller of Harrow Ford has not been seen in three days.", theme: "a river village in autumn", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
+  const planned = normalizeStoryArc({
+    premise: "The miller of Harrow Ford has vanished.",
+    stakes: "The river will flood.",
+    antagonist: "Malin Thorne, a disgraced wizard trapped beneath the mill",
+    beats: [{ text: "The elder hires the party", status: "active", act: 1 }, { text: "The party visits the mill", act: 1 }],
+    saga: {
+      title: "Whispers on Harrow Ford",
+      plannedActs: 3,
+      sagaIndex: 1,
+      priorSagas: [],
+      finaleBoss: { name: "Malin Thorne", detail: "Bound to the moonstone." },
+      sketches: [
+        { act: 1, status: "detailed", title: "The Silent Wheel", place: "Harrow Ford", milestone: "The party takes the job.", boss: null },
+        { act: 2, status: "sketch", title: "Under the Wheel", place: "Hidden Tower Beneath the Mill", milestone: "The party descends.", boss: { name: "The Sprite Wardens", detail: "Corrupted sprites." } },
+        { act: 3, status: "sketch", title: "The Flood", place: "The Moonstone Vault", milestone: "The spirit is freed.", boss: { name: "Malin Thorne", detail: "At last." } },
+      ],
+    },
+    subArcs: [
+      { id: "sa1", name: "The Missing Miller", goal: "Investigate the miller's disappearance.", hook: "", beats: [], status: "active" },
+      { id: "sa2", name: "The Crystal Mystery", goal: "Determine the source of the crystalline shells on the sheep.", hook: "", beats: [], status: "active" },
+      { id: "sa3", name: "The Hidden Tower", goal: "Descend into the underground tower and collect moonstone fragments.", hook: "", beats: [], status: "active" },
+      { id: "sa4", name: "The River Spirit", goal: "Stop Malin and the summoned river spirit before the flood.", hook: "", beats: [], status: "active" },
+    ],
+  });
+  assert.ok(planned.saga, "the saga did not parse");
+  const open = [mill.title, "The miller of Harrow Ford has not been seen in three days.", "a river village in autumn"].join("\n");
+  assert.deepEqual(spoilerTerms({ antagonist: planned.antagonist, sketches: planned.saga.sketches, finaleBoss: planned.saga.finaleBoss }, open).sort(), ["hidden tower beneath the mill", "malin", "malin thorne", "moonstone vault", "sprite", "sprite wardens", "thorne", "wardens"]);
+  const held = holdSpoilerThreads(planned, open);
+  assert.deepEqual(held.subArcs.map((subArc) => [subArc.id, subArc.status, subArc.heldFor ?? []]), [
+    ["sa1", "active", []],
+    ["sa2", "active", []],
+    ["sa3", "pending", ["hidden tower"]],
+    ["sa4", "pending", ["malin"]],
+  ]);
+  // A word the table's own premise says is no secret, and the first thread is
+  // the job the story opens on, whatever it names.
+  const told = holdSpoilerThreads(planned, `${open}\nThey say Malin Thorne sleeps under the wheel, in the hidden tower.`);
+  assert.ok(told.subArcs.every((subArc) => subArc.status === "active"));
+  const first = holdSpoilerThreads({ ...planned, subArcs: [planned.subArcs[3], planned.subArcs[0]] }, open);
+  assert.equal(first.subArcs[0].status, "active");
+
+  setStoryArc(mill.id, held);
+  const log = () => questLogLines(listQuests(mill.id));
+  assert.deepEqual(log(), ["The Missing Miller: Investigate the miller's disappearance.", "The Crystal Mystery: Determine the source of the crystalline shells on the sheep."]);
+  assert.deepEqual(getCampaignById(mill.id).storyArc.subArcs.map((subArc) => subArc.heldFor ?? []), [[], [], ["hidden tower"], ["malin"]], "the held words are kept with the arc");
+  // A narration that names neither opens nothing.
+  assert.equal(releaseHeldThreads(mill.id, "The wheel turns in the dark, and the runes on its rim glow faintly."), false);
+  assert.equal(log().length, 2);
+  // The elder speaks the wizard's name: that thread opens, the other stays.
+  assert.equal(releaseHeldThreads(mill.id, "“It was Malin who cut those runes,” the elder says at last."), true);
+  assert.deepEqual(log().map((line) => line.split(":")[0]), ["The Missing Miller", "The Crystal Mystery", "The River Spirit"]);
+  assert.equal(getCampaignById(mill.id).storyArc.subArcs.find((subArc) => subArc.id === "sa4").status, "active");
+  assert.equal(releaseHeldThreads(mill.id, "Malin again."), false, "an open thread is not opened twice");
+  // The party finds the hatch: the hidden tower is said, and its quest is on the log.
+  assert.equal(releaseHeldThreads(mill.id, "Beneath the hatch a stair winds down into a hidden tower."), true);
+  assert.equal(log().length, 4);
+  // The arc's own refresh opening a held thread puts it on the log too.
+  const again = createCampaign(dm.id, { title: "The Drowned Mill II", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
+  setStoryArc(again.id, held);
+  assert.equal(questLogLines(listQuests(again.id)).length, 2);
+  const refreshed = getCampaignById(again.id).storyArc;
+  setStoryArc(again.id, { ...refreshed, subArcs: refreshed.subArcs.map((subArc) => (subArc.id === "sa3" ? { ...subArc, status: "active" } : subArc)) }, refreshed);
+  assert.equal(questLogLines(listQuests(again.id)).length, 3);
+});
+
+test("a list of filler lines never replaces a quest's steps, and a new quest keeps only its real lines", () => {
+  // A live table's opening turn (2026-12-12): gpt-oss-20b restated the arc's
+  // quest with {"objectives":["Accept the job … … ……","We ... ....?",".. …..?"]},
+  // and the party's log showed those three lines in place of its goal.
+  const made = handleSetQuest(live(), JSON.stringify({ title: "The Missing Miller", objectives: ["Find out what took the miller"] }));
+  const garbled = handleSetQuest(live(), JSON.stringify({ title: "The Missing Miller", objectives: ["Accept the job … … ……", "We ... ....?", ".. …..?"] }));
+  assert.equal(garbled.ok, true);
+  assert.deepEqual(garbled.quest.objectives.map((objective) => objective.text), ["Find out what took the miller"], "the steps it had stand");
+  assert.match(garbled.note, /keeps the steps it had/);
+  assert.equal(garbled.quest.id, made.quest.id);
+  // Named by quest, the same.
+  const named = handleSetQuest(live(), JSON.stringify({ quest: "The Missing Miller", objectives: ["...", "…"] }));
+  assert.deepEqual(named.quest.objectives.map((objective) => objective.text), ["Find out what took the miller"]);
+  assert.match(named.note, /keeps the steps it had/);
+  // A new quest has no steps to keep: the real lines are its steps, each
+  // without the dots it trailed off into.
+  const fresh = handleSetQuest(live(), JSON.stringify({ title: "The Crystal Sheep", objectives: ["Look at a carcass … ……", ".. …..?", "Ask the shepherd"] }));
+  assert.deepEqual(fresh.quest.objectives.map((objective) => objective.text), ["Look at a carcass", "Ask the shepherd"]);
+  // A line that only pauses, or ends on an ellipsis after real words, is a line.
+  assert.equal(fillerLine("Find out who... or what took the sheep"), false);
+  assert.equal(fillerLine("Wait..."), false);
+  assert.equal(fillerLine("We ... ....?"), true);
+  assert.equal(fillerLine(".. …..?"), true);
+  assert.equal(fillerLine("Search the mill."), false);
+  const whole = handleSetQuest(live(), JSON.stringify({ quest: "The Crystal Sheep", objectives: ["Look at a carcass", "Find out who... or what took the sheep"] }));
+  assert.deepEqual(whole.quest.objectives.map((objective) => objective.text), ["Look at a carcass", "Find out who... or what took the sheep"]);
+  assert.equal(whole.note, undefined);
+});
+
+test("the opening cue asks for the premise's job on the log only while the log holds no open quest", () => {
+  assert.equal(openingSceneCue(false), OPENING_SCENE_CUE);
+  assert.match(openingSceneCue(false), /add it with set_quest/);
+  assert.ok(!openingSceneCue(true).includes("set_quest"), "a log that holds the job is not asked about one");
+  assert.ok(OPENING_SCENE_CUE.startsWith(openingSceneCue(true)), "the rest of the cue is the same either way");
+  // As the opening turn reads it: the note the adventure begins on carries
+  // the cue, with the quest sentence only at a table whose log is empty.
+  const noteOf = (campaignId) => {
+    const begins = { id: "m1", seq: 1, authorType: "system", content: ADVENTURE_BEGINS_NOTE, characterId: null, userId: null, createdAt: new Date().toISOString() };
+    const rendered = buildDmMessages({ campaign: getCampaignById(campaignId), members: [], sheets: [], recentRolls: [], storySummary: "" }, [begins]);
+    return rendered.findLast((message) => message.role === "user" && message.content.includes(ADVENTURE_BEGINS_NOTE)).content;
+  };
+  const empty = createCampaign(dm.id, { title: "No plan yet", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal", gameSettings: {} });
+  assert.match(noteOf(empty.id), /add it with set_quest/);
+  insertQuest({ campaignId: empty.id, title: "The job", objectives: [], status: "active", visibility: "party", source: "dm" });
+  assert.ok(!noteOf(empty.id).includes("set_quest"));
 });
 
 stopHearing();

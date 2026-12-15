@@ -196,4 +196,96 @@ await test("Three rounds against two goblins: hits stay on the sheet, the dead s
   world.close();
 });
 
+// The live table of 2026-12-12 (a 16 GB local narrator): each End Turn that
+// handed the fight from one player's hero to the next woke a GM turn that read
+// the whole fight to write "Sera, you are up", 43 to 70 seconds before that
+// player could act. Nothing was owed: the swing was told when it was made, and
+// the table's note names whose turn it is.
+await test("End Turn that hands the fight straight to another player's hero leaves the GM asleep; one that hands it to the enemies wakes the GM", async () => {
+  const world = await openWorld({ campaign: { maxPlayers: 8 }, gameSettings: { ttsEnabled: false } });
+  const kit = await combatKit(world);
+  const model = await fakeModel();
+  model.pointAt(world);
+  const { getDmStatus } = await import("../src/lib/dm/status.ts");
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const kara = world.addHero({ name: "Kara", class: "fighter", level: 3, abilities: { str: 16 }, proficiencies: TRAINED, equipment: [{ name: "Longsword", qty: 1, equipped: true }] });
+  const vex = world.addHero({ name: "Vex", class: "rogue", level: 3, abilities: { dex: 16 }, proficiencies: TRAINED, equipment: [{ name: "Shortsword", qty: 1, equipped: true }] });
+  await world.beginFight([{ monster: "goblin", count: 1 }], { heroFaces: { [kara.id]: 19, [vex.id]: 15 }, enemyFace: 1 });
+  const [goblin] = world.enemies();
+  kit.setEnemy(goblin.id, { ac: 15, maxHp: 40, currentHp: 40, stats: GOBLIN });
+  kit.place(kara.id, 5, 5);
+  kit.place(vex.id, 5, 7);
+  kit.place(goblin.id, 5, 6);
+  const endTurnRoute = await world.route("campaigns/[campaignId]/encounter/end-turn");
+  async function press(sheet) {
+    world.signIn({ id: world.sheet(sheet.id).userId });
+    const response = await endTurnRoute.POST(
+      new Request(`http://odm.test/api/campaigns/${world.campaignId}/encounter/end-turn`, { method: "POST" }),
+      { params: Promise.resolve({ campaignId: world.campaignId }) },
+    );
+    assert.equal(response.status, 200, JSON.stringify(await response.json().catch(() => ({}))));
+    await settleQueue(world.campaignId);
+  }
+  const up = () => world.encounter().order[world.encounter().turnIndex].name;
+
+  // Kara's swing, told by the GM as she makes it.
+  world.dice(18, 4);
+  model.script([reply({ calls: [call("pc_attack", { characterId: kara.id, targetEnemyId: goblin.id, weapon: "Longsword" })] }), reply({ text: "Kara's longsword bites." })]);
+  await model.turn(world, "I attack the goblin with my Longsword.", kara.id, world.sheet(kara.id).userId);
+  world.clearDice();
+  assert.equal(up(), "Kara");
+
+  // Her End Turn hands the fight to Vex: no call to the model, and the table
+  // is not left on "GM at work".
+  model.script([reply({ text: "Vex, the goblin is yours." })]);
+  await press(kara);
+  assert.equal(up(), "Vex");
+  assert.equal(model.requests.length, 0, "the GM was woken to hand a turn from one player to the next");
+  assert.equal(getDmStatus(world.campaignId), "idle");
+  const log = listRecentMessages(world.campaignId, 5);
+  assert.equal(log[log.length - 1].authorType, "system", "the table's note of whose turn it is closes the log");
+
+  // Vex's End Turn hands it to the goblin: the GM plays it.
+  world.dice(1);
+  model.script([reply({ calls: [call("enemy_attack", { enemyId: goblin.id, targetCharacterId: vex.id })] }), reply({ text: "The goblin lunges and misses." })]);
+  await press(vex);
+  world.clearDice();
+  assert.ok(model.requests.length > 0, "End Turn before the enemies' turn did not wake the GM");
+  assert.equal(world.encounter().round, 2);
+  assert.equal(up(), "Kara");
+
+  // Round 2, and Kara ends her turn having said something the GM has not
+  // answered: the line is owed a reply, so the GM wakes.
+  const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+  const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
+  insertCampaignMessage({ campaignId: world.campaignId, seq: allocateSeq(world.campaignId), authorType: "player", userId: world.sheet(kara.id).userId, characterId: kara.id, content: "I shout for the goblin to yield." });
+  model.script([reply({ text: "The goblin spits at Kara's feet." })]);
+  await press(kara);
+  assert.equal(up(), "Vex");
+  assert.ok(model.requests.length > 0, "a player's unanswered line went untold when their turn ended");
+
+  model.close();
+  world.close();
+});
+
+await test("What makes a hand-off quiet: the same round, a player's own hero up, nothing owed to the foes, nobody down, and only the pass note since the GM spoke", async () => {
+  const { handOffNeedsNoTelling } = await import("../src/lib/dm/quiet-handoff-logic.ts");
+  const quiet = { roundBefore: 2, round: 2, playerUp: true, foesOwed: false, foeStanding: true, heroDown: false, eventsArmed: false, linesSince: 1, playerSpoke: false, whisperWaits: false };
+  assert.equal(handOffNeedsNoTelling(quiet), true);
+  for (const [why, change] of [
+    ["the round turned over", { round: 3 }],
+    ["a companion the GM plays, or a dominated hero, is up", { playerUp: false }],
+    ["an enemy or a legendary action is owed first", { foesOwed: true }],
+    ["the last foe fell: the fight's end is told", { foeStanding: false }],
+    ["a hero is down", { heroDown: true }],
+    ["the fight's plan holds an event", { eventsArmed: true }],
+    ["the pass brought a second note", { linesSince: 2 }],
+    ["the GM has told nothing in reach", { linesSince: 30 }],
+    ["a player spoke", { playerSpoke: true }],
+    ["a whisper waits", { whisperWaits: true }],
+  ]) {
+    assert.equal(handOffNeedsNoTelling({ ...quiet, ...change }), false, why);
+  }
+});
+
 finish();

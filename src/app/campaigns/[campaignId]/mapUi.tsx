@@ -113,6 +113,29 @@ export const FLAT_TONES: Record<string, string> = {
   [TERRAIN.door]: "#c99a3c",
   [TERRAIN.lowwall]: "#5a5147",
   [TERRAIN.climb]: "#5b4a33",
+  // The canyon's kinds: the dark of the drop, a slab's stone, a pane's cold
+  // white, silver for the two mirrors. Their swatches draw more (below).
+  [TERRAIN.chasm]: "#070a11",
+  [TERRAIN.platform]: "#8a8173",
+  [TERRAIN.unseenwall]: "#cfeefb",
+  [TERRAIN.mirrorwall]: "#a9bbcf",
+  [TERRAIN.mirrorpool]: "#0b1626",
+};
+
+// The canyon's brushes have no painted material, and one flat tone could not
+// tell a gorge from a lake or a slab from a pane, so their swatches sketch
+// them in the canvas's own look (canyonDraw.ts): a cliff falling into the
+// dark, a stone slab over it, a glowing line of force, framed silver glass,
+// dark water with a band of sky.
+const CANYON_SWATCHES: Record<string, string> = {
+  [TERRAIN.chasm]: "linear-gradient(180deg, #4a5a3a 0 22%, #e4d7bd 22% 27%, #8f816b 27%, #2b261f 60%, #07090f 100%)",
+  [TERRAIN.platform]:
+    "linear-gradient(135deg, #a29886, #6b6356) 50% 40% / 68% 56% no-repeat, radial-gradient(closest-side, rgba(0,0,0,0.7), transparent) 62% 78% / 70% 50% no-repeat, #070a11",
+  [TERRAIN.unseenwall]:
+    "linear-gradient(180deg, transparent 38%, rgba(186,230,253,0.45) 44%, #f0fdff 48% 52%, rgba(186,230,253,0.45) 56%, transparent 62%), #3f3a33",
+  [TERRAIN.mirrorwall]:
+    "linear-gradient(135deg, #eef4fa 0 20%, #ffffff 22%, #a9bdd2 26% 48%, #ffffff 50%, #6a83a0 53% 78%, #c3d2e2 100%) 50% 70% / 100% 50% no-repeat, #1b1815",
+  [TERRAIN.mirrorpool]: "linear-gradient(135deg, #15263d 0 30%, #eef5fc 40%, #0f1d30 52%, #050a12 100%)",
 };
 
 // The picture of the material a skin paints each terrain character with.
@@ -136,7 +159,13 @@ export function Swatch({ char, src, className }: { char: string; src?: string; c
     <span
       aria-hidden="true"
       className={cn("inline-block size-[18px] shrink-0 rounded-[4px] border border-black/40 bg-cover bg-center shadow-[0_0_0_1px_rgba(233,230,244,0.06)]", className)}
-      style={src ? { backgroundImage: `url("${src}")`, backgroundColor: FLAT_TONES[char] } : { backgroundColor: FLAT_TONES[char] ?? "#2a2724" }}
+      style={
+        src
+          ? { backgroundImage: `url("${src}")`, backgroundColor: FLAT_TONES[char] }
+          : CANYON_SWATCHES[char]
+            ? { background: CANYON_SWATCHES[char] }
+            : { backgroundColor: FLAT_TONES[char] ?? "#2a2724" }
+      }
     />
   );
 }

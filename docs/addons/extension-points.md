@@ -93,6 +93,7 @@ the file. What a rulebook importer typically fills:
 | `lore` | `{ category, title, body, visibility: "party" \| "dm" }`: setting text, the book's chapters as reference |
 | `npcs`, `locations`, `encounters`, `tables`, `maps` | When the book has them. An adventure's battle maps go in `maps`, with the picture as `backdrop` and the walls, doors and water as `terrain` (the [map generator](#map-generators) table explains the alphabet) |
 | `manifest` | `name`, `blurb`, `inspiredBy`, `rightsHolder`. Missing ones are filled from the file name, but set them: `inspiredBy` is the book's title and `rightsHolder` its publisher, which the preview shows in its notice |
+| `overworld`, `realms`, `crossings` | A setting of several lands: the home region map as `overworld`, every other continent, island or plane as a `realms` entry with its own `map`, and the ways between them as `crossings`. A place or lore entry names its land with `realm`, a faction with `realms`. There is no extension point of its own for lands: an importer gets them through the bundle ([docs/workshop-portability.md](../workshop-portability.md#lands-realms-crossings-and-one-workshop-per-land-issue-1352)) |
 
 The server fills in `kind` and `version`, then reads the bundle with the same
 reader a bundle file goes through (every field, length and array size), and
@@ -169,6 +170,11 @@ Result:
   | `+` | door | a door the GM can open, lock or hide |
   | `\|` | low wall | blocks movement, not sight; half cover behind it |
   | `^` | climb | climbing (doubled cost without a climb speed) |
+  | `_` | chasm | a drop: flyers cross it, anyone else who ends up there falls the map's drop depth and leaves the board |
+  | `=` | unseen platform | open ground over the drop; players see the drop until the party finds it |
+  | `*` | unseen wall | blocks movement, flying and attacks, not sight; players see the ground around it until found |
+  | `%` | mirror wall | a wall that shows players every unseen square in its line of sight |
+  | `:` | mirror pool | water that shows players every unseen square in its line of sight |
 
   Movement, sight, cover and fog read nothing else. A wall in your model that
   is not a `#` in the terrain is decoration a creature walks through; make

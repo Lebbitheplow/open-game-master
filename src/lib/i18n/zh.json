@@ -2457,7 +2457,8 @@
     "In full (the wiki's article)": "完整内容（百科文章）",
     "Article": "文章",
     "The wiki's full account, shown above the arrival text. Leave it empty and the wiki shows the arrival text alone.": "百科中的完整记述，显示在抵达文本上方。留空则百科只显示抵达文本。",
-    "The wiki's full account. Names of other entries link themselves.": "百科中的完整记述。其他条目的名称会自动成为链接。",
+    "Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.": "此人现在是谁、长什么样，以及人们所知的过去。此人在场时，GM 会读取开头几行，所以请把要点放在最前面。秘密写在下方的“隐藏真相”中。写出另一个条目的名称（例如记录其背景故事的历史条目），它会自动成为链接。",
+    "What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves.": "这个团体是什么、现在想要什么，以及人们所知的过去。它在场时，GM 会读取开头几行，所以请把要点放在最前面。秘密写在下方的“隐藏真相”中。其他条目的名称会自动成为链接。",
     "An older text from an import": "导入的较旧文本",
     "Use this one instead": "改用这一版",
     "Remove it": "移除",
@@ -10807,11 +10808,13 @@
     "Brass pipework and meshed gears, oxblood leather, and green gauge glass.": "黄铜管道与咬合的齿轮、牛血红皮革和绿色仪表玻璃。",
     "Black glass, magenta and cyan tube signs, and brushed steel.": "黑色玻璃、品红与青色的灯管招牌和拉丝钢。",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "防滚架钢管、轮胎纹路和锁链：白天是沙漠公路，夜晚是车队的篝火。",
-    "Dark walnut, polished brass, and green baize by gaslight.": "深色胡桃木、抛光黄铜和煤气灯下的绿色台呢。",
+    "Black iron railings, wet slate, and gas lamps burning gold in the fog.": "黑铁栏杆、湿润的石板路，以及雾中泛着金光的煤气灯。",
     "Lightning bottled in glass, between coils of copper wire.": "装在玻璃管里的闪电，夹在一圈圈铜线之间。",
     "Black lacquer and nickel, light through the blinds, and one red rose.": "黑漆与镍、透过百叶窗的光，还有一朵红玫瑰。",
     "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "布满充血眼睛的深色宅邸木料、隔着钉住的黑布尖叫的面孔，以及褪色的玫瑰墙纸。",
     "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "黑布、牛油蜡烛，以及一条死人手臂拧成的绳索，紧抓着眼中燃着惨绿火焰的尖叫头骨。",
+    "Gunmetal pistons with chrome rods, a line of orange light along each, and a visor burning at every corner.": "炮铜色的活塞配着镀铬连杆，每根上有一道橙色的光，每个角上都亮着一道面罩。",
+    "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.": "避难所的管道在剥落的油漆下开裂，每道裂缝里都透出反应堆的绿光。",
     "Rolls {expression}": "掷 {expression}",
     "{duration} passes:": "{duration}过去了：",
     "{duration} passes.": "{duration}过去了。",
@@ -12235,6 +12238,12 @@
     },
     "Ossuary": {
       "appearance.theme.ossuary": "藏骨堂"
+    },
+    "Mecha": {
+      "appearance.theme.mecha": "机甲"
+    },
+    "Meltdown": {
+      "appearance.theme.meltdown": "堆芯熔毁"
     },
     "Light": {
       "appearance.brightness.light": "浅色"

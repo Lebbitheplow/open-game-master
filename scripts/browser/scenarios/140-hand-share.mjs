@@ -25,6 +25,15 @@ export default {
   viewports: ["desktop", "laptop"],
   async run(t) {
     const { page, root, ids, viewport, api, base } = t;
+    // The offer the seed leaves waiting on Tavi stands under the board while
+    // it waits and makes the board shorter. A full run settles it first
+    // (11-offer-settled), and only on the taller board did the row stand at
+    // the height of the order's faces and lay over them after a walk; this
+    // scenario alone had it waiting and passed. It is settled here, so the
+    // board is the same height however the scenarios are picked.
+    await api.post(`${base}/api/campaigns/${ids.campaignId}/item-proposals/${ids.offerId}`, { data: { action: "approve" } });
+    const table = await (await api.get(`${base}/api/campaigns/${ids.campaignId}`)).json();
+    check((table.itemProposals ?? []).length === 0, `no offer is left waiting under the board (${(table.itemProposals ?? []).length})`);
     await t.open(`/campaigns/${ids.campaignId}`);
     const cards = page.locator(`${root}.cine-fight-hand .hand-fan .hand-card`).locator("visible=true");
     await eventually(() => cards.count(), { timeoutMs: 30_000, label: "the Hand's cards on the board" });
@@ -191,7 +200,7 @@ export default {
       for (const part of parts.row) {
         check(whole(part), `${when} the camera's row is whole in the strip (${part.name} at ${said(part)}, the board from ${px(low.top)}, the Hand from ${px(top)})`);
         for (const [name, other] of [["the turn's heading", parts.heading], ["the turn's plate", parts.plate], ["the round's line", parts.round]]) {
-          check(apart(part, other), `${when} the camera's row keeps off ${name} (${part.name} at ${said(part)}, ${name} at ${said(other)})`);
+          check(apart(part, other), `${when} the camera's row keeps off ${name} (${part.name} at ${said(part)}, ${name} at ${said(other)}, band ${parts.band})`);
         }
       }
     };

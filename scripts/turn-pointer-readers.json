@@ -30,8 +30,8 @@
       "why": "client screen: shows whose place the pointer is at (a screen, a name in a sentence), asking nothing of the turn"
     },
     "app/campaigns/[campaignId]/DmInitiativePanel.tsx": {
-      "count": 1,
-      "why": "client screen: shows whose place the pointer is at (a screen, a name in a sentence), asking nothing of the turn"
+      "count": 2,
+      "why": "client screen: shows whose place the pointer is at (a screen, a name in a sentence), and keys the tracker row a GM opened to the turn it was opened in (UI state), asking nothing of the turn"
     },
     "app/campaigns/[campaignId]/MonsterHand.tsx": {
       "count": 1,
@@ -148,6 +148,10 @@
     "lib/dm/player-word.ts": {
       "count": 3,
       "why": "the character whose player's word the AI's call waits on: the floor's slot (the GM is shown the enemies due beside it)"
+    },
+    "lib/dm/quiet-handoff.ts": {
+      "count": 1,
+      "why": "names who the pointer landed on after a player's End Turn, to ask whether that seat is a player's own hero; the held turn is asked beside it (enemiesAheadOf, enemiesOwedTurn), so a hero waiting on enemies is never read as up"
     },
     "lib/dm/reaction-counters.ts": {
       "count": 1,

@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { hasPrepAuthority, isErrorResponse, requireMember, requirePrepAuthority, steersStory } from "@/lib/campaign-api";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
-import { getNpcById, listNpcs } from "@/lib/db/npcs";
+import { listNpcs } from "@/lib/db/npcs";
 import { insertShop, listShops, normalizeStock, shopRefProblem, shopStandsAt, stockLineSchema } from "@/lib/db/shops";
-import { askingPriceCp, dealFor, dealInWords, haggleDc, markupFor, SIZE_MARKUP, type Shop } from "@/lib/dm/shop-logic";
+import { SIZE_MARKUP, stockFromPool } from "@/lib/dm/shop-logic";
+import { shopView } from "@/lib/db/shop-view";
 import { getSheetForUser } from "@/lib/db/sheets";
 import { announceShop, stockPool } from "@/lib/dm/shop-tools";
-import { stockFromPool } from "@/lib/dm/shop-logic";
 import { getClock } from "@/lib/db/clock";
 import { publishEphemeral } from "@/lib/events";
 
@@ -18,27 +18,6 @@ export const dynamic = "force-dynamic";
 // the story reads all of them. Whoever holds the prep (the DM seat, or the
 // lead of an AI-narrated table, #171) opens, stocks and closes them, and
 // reads the places and cast a shop can stand at and be kept by.
-
-// The prepared shelf is prep: the people at the counter see what is on the
-// shelf now, not what the keeper restocks to. Prices are the viewer's own:
-// a haggle they were at the counter for moves them, and only for them.
-export function shopView(shop: Shop, prep = true, viewerId: string | null = null) {
-  const markup = markupFor(shop, viewerId);
-  const deal = dealFor(shop, viewerId);
-  return {
-    ...shop,
-    preparedStock: prep ? shop.preparedStock : null,
-    keeperName: shop.keeperNpcId ? getNpcById(shop.keeperNpcId)?.name ?? "" : "",
-    keeperPortrait: shop.keeperNpcId ? getNpcById(shop.keeperNpcId)?.portraitUrl ?? "" : "",
-    stock: shop.stock.map((line) => ({ ...line, askingCp: askingPriceCp(line.priceCp, markup) })),
-    yourMarkup: markup,
-    yourHaggle: deal?.steps ?? null,
-    // Where that haggle left the viewer's prices, in words: at an end of the
-    // ladder a step had nowhere to go, and this says so.
-    yourPrices: deal ? dealInWords(shop.markup, deal.steps) : null,
-    haggleDc: haggleDc(shop.size),
-  };
-}
 
 export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;

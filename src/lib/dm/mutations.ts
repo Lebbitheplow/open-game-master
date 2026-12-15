@@ -1,4 +1,5 @@
 import { studiedRecords } from "@/lib/srd/studied-books";
+import { componentWorthFor } from "@/lib/dm/component-worth";
 import { ABILITIES } from "@/lib/schemas/abilities";
 import { markPaidOption } from "@/lib/dm/mt-srd-metamagic";
 import { healerKitStabilize, healerKitUse } from "@/lib/dm/stabilize";
@@ -95,7 +96,7 @@ import {
   effectiveMaxHp,
   pruneMeta,
 } from "@/lib/dm/condition-logic";
-import { normalizeAbility } from "@/lib/dm/arg-coerce";
+import { normalizeAbility, unsetWhenNothing } from "@/lib/dm/arg-coerce";
 import { breakConcentration } from "@/lib/dm/concentration";
 import { CASTING, castingHeldBy } from "@/lib/dm/long-casting-logic";
 import {
@@ -113,6 +114,8 @@ import { resourceTools } from "@/lib/dm/resource-tool-defs";
 import { applyDamageTool, clearConditionTool, setConditionTool } from "@/lib/dm/merged-tool-defs";
 import { searchSpells, spellFactsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { featFactsFor } from "@/lib/characters/catalog";
+import { heldFeatSpellNames } from "@/lib/srd/feat-spells";
 import { suggestedSpellCount } from "@/lib/content/mechanics";
 import { abilityMod } from "@/lib/srd";
 import { spellRulesClassFor } from "@/lib/classes";
@@ -525,8 +528,11 @@ const argsSchema = z.object({
   srdName: z.string().max(80).optional(),
   // grant_item, reveal_item: what the item is (src/lib/srd/item-tags.ts).
   tags: z.array(z.enum(ITEM_TAGS)).max(12).optional(),
-  // grant_item, reveal_item: what one is worth, in gold pieces.
-  worth: z.coerce.number().positive().max(100000).optional(),
+  // grant_item, reveal_item: what one is worth, in gold pieces. A worth of
+  // nothing is no worth sent: a small model writes "worth":0 for a thing of
+  // no value (a rusted key, live table of 2026-12-12), and refused for it the
+  // item never reached the sheet.
+  worth: z.preprocess(unsetWhenNothing, z.coerce.number().positive().max(100000).optional()),
   qty: z.coerce.number().int().optional(),
   // use_item / purchase / use_resource.
   item: z.string().optional(),
@@ -660,7 +666,7 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
   }
-  const listed = srdNameFor(args.srdName, toolName);
+  const listed = srdNameFor(args.srdName, toolName, name);
   if ("error" in listed) {
     return listed;
   }
@@ -1244,7 +1250,7 @@ function dmMutation(
       if (badQty) {
         return { result: badQty };
       }
-      const listed = srdNameFor(args.srdName, "grant_item");
+      const listed = srdNameFor(args.srdName, "grant_item", name);
       if ("error" in listed) {
         return { result: listed };
       }
@@ -1257,13 +1263,20 @@ function dmMutation(
       if ("error" in scroll) {
         return { result: scroll };
       }
-      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth: args.worth, ...scroll });
+      // A spell component granted with no worth takes the SRD price printed
+      // for it (src/lib/srd/component-worth-logic.ts), and the audit line says
+      // whose: a live table's GM gave "Forked Brass Rod" for Plane Shift with
+      // no worth, and the spell the story set up was refused at cast time.
+      const component = args.worth === undefined && !listed.srdName ? componentWorthFor(name) : null;
+      const worth = args.worth ?? component?.gp;
+      const componentNote = component ? `worth ${component.gp} gp: the SRD price of the component of ${component.spells.join(", ")}` : "";
+      const math = grantItemMath(sheet.equipment, name, args.qty ?? 1, { identified: known, ...listed, tags, worth, ...scroll });
       const noRoom = grantProblem(sheet.name, sheet.equipment, math.equipment, name) ?? capacityProblem(sheet, math.equipment, name);
       if (noRoom) {
         return { result: noRoom };
       }
       patchSheet(sheet.id, { equipment: math.equipment });
-      audit(campaign, turnId, sheet, "grant_item", { name, qty: args.qty ?? 1 }, reason, {
+      audit(campaign, turnId, sheet, "grant_item", { name, qty: args.qty ?? 1, ...(component ? { worth: component.gp } : {}) }, componentNote ? `${reason ? `${reason} ` : ""}(${componentNote})` : reason, {
         equipment: math.equipment,
       });
       publishSheet(campaign, sheet.id);
@@ -1275,7 +1288,7 @@ function dmMutation(
         kind: "item",
         summary: `Acquired ${name}${(args.qty ?? 1) > 1 ? ` x${args.qty}` : ""}.`,
       });
-      return { result: { ok: true, granted: name } };
+      return { result: { ok: true, granted: name, ...(component ? { worth: component.gp, note: `${name} is ${componentNote}.` } : {}) } };
     }
     case "reveal_item": {
       const name = (args.item ?? "").trim();
@@ -1283,7 +1296,7 @@ function dmMutation(
         return { result: { error: "reveal_item needs the description the sheet carries now.", retry: true } };
       }
       const revealed = args.revealedName?.trim() || name;
-      const listed = srdNameFor(args.srdName, "reveal_item");
+      const listed = srdNameFor(args.srdName, "reveal_item", revealed);
       if ("error" in listed) {
         return { result: listed };
       }
@@ -1460,7 +1473,7 @@ function dmMutation(
       }
       // The row a bought item is, as grant_item takes it; a sold one is the
       // carried line.
-      const listed = action === "buy" ? srdNameFor(args.srdName, "purchase") : {};
+      const listed = action === "buy" ? srdNameFor(args.srdName, "purchase", (args.item ?? "").trim()) : {};
       if ("error" in listed) {
         return { result: listed };
       }
@@ -1979,6 +1992,7 @@ function dmMutation(
             ...(args.units ? { units: args.units } : {}),
             ...(args.swapType ? { swapType: args.swapType } : {}),
             ...(args.revives ? { revives: args.revives } : {}),
+            ...(reason ? { reason } : {}),
             ...zonePlacement(args),
           },
           {
@@ -2191,6 +2205,14 @@ function dmMutation(
         // no second, and the arcana held are left out of the count
         // (src/lib/srd/spell-prep.ts arcanumSplit).
         const learnLevelOf = (name: string) => spellFactsFor(name, spellAuthorsFor(campaign))?.level ?? null;
+        // The spells the feats teach (Fey Touched's misty step and its pick)
+        // are known on top of the class's own and are left out of the count,
+        // as the creation check and a level-up count them.
+        const featTaught = heldFeatSpellNames(
+          sheet,
+          (feat) => featFactsFor(feat, spellAuthorsFor(campaign))?.desc ?? "",
+          (name) => spellFactsFor(name, spellAuthorsFor(campaign)),
+        );
         const arcanumFor = (classId: string, level: number, list: string[]) => {
           const split = arcanumSplit({ classId, level }, list, learnLevelOf);
           const levels = mysticArcanumLevels({ classId, level });
@@ -2224,7 +2246,7 @@ function dmMutation(
             }
             const held = spellsAgainstLimit(
               caster.known.length ? caster.known : caster.prepared,
-              [...subclassSpellsFor(caster.classId, classEntry?.subclass ?? "", level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held],
+              [...subclassSpellsFor(caster.classId, classEntry?.subclass ?? "", level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held, ...featTaught],
             );
             if (!cap || arcana.asArcanum || held < cap.count) {
               targetCaster = caster;
@@ -2249,7 +2271,7 @@ function dmMutation(
           }
           const current = spellsAgainstLimit(
             intoKnown ? known : prepared,
-            [...subclassSpellsFor(sheet.class, sheet.subclass, sheet.level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held],
+            [...subclassSpellsFor(sheet.class, sheet.subclass, sheet.level, subclassExtrasForTable(campaign.id, sheet.userId), sheet.features), ...arcana.held, ...featTaught],
           );
           if (ceiling && !arcana.asArcanum && current >= ceiling.count) {
             return {

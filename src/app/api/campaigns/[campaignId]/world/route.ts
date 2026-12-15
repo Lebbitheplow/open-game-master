@@ -1,6 +1,7 @@
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { compressedJson } from "@/lib/compressed-json";
 import { followPins } from "@/lib/db/atlas-region";
+import { getLocation } from "@/lib/db/locations";
 import { partyAtlasChanged } from "@/lib/db/party-atlas";
 import { patchWorldDoc, worldAnswerFor, worldCounts } from "@/lib/db/world-forge";
 import { publishEphemeral } from "@/lib/events";
@@ -57,6 +58,11 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   const region = followPins(campaignId, before, doc);
   partyAtlasChanged(campaignId, before);
   publishEphemeral(campaignId, "world_updated", { at: Date.now() });
+  // Each realm whose Region map a bound pin moved a place on is drawn again
+  // at every seat (issue 1352).
+  for (const realmId of new Set(region.map((move) => getLocation(move.locationId)?.realmId ?? ""))) {
+    publishEphemeral(campaignId, "region_updated", { realmId });
+  }
   recordsChanged(campaignId, "world");
   return compressedJson(request, { ...worldAnswerFor(request, campaignId), ...(conflicts.length ? { conflicts } : {}), ...(region.length ? { region } : {}) });
 }

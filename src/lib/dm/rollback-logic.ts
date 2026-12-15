@@ -31,6 +31,10 @@ export const SNAPSHOT_TABLES = [
   "battle_tokens",
   "battle_explored",
   "overworld_maps",
+  // The realms and their routes (issue 1352): a realm reached or a route
+  // charted in the chapter being unwound goes with it, as a place does.
+  "realms",
+  "crossings",
   // Lasting effects sit on the sheets and enemies above; an effect laid in
   // the chapter being unwound must not outlive it.
   "active_effects",

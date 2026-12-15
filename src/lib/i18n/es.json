@@ -2422,7 +2422,8 @@
     "In full (the wiki's article)": "Completo (el artículo de la wiki)",
     "Article": "Artículo",
     "The wiki's full account, shown above the arrival text. Leave it empty and the wiki shows the arrival text alone.": "El relato completo de la wiki, que se muestra sobre el texto de llegada. Déjalo vacío y la wiki muestra solo el texto de llegada.",
-    "The wiki's full account. Names of other entries link themselves.": "El relato completo de la wiki. Los nombres de otras entradas se enlazan solos.",
+    "Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.": "Quién es ahora, cómo es su aspecto y el pasado que la gente conoce. El GM lee las primeras líneas mientras está en juego, así que pon lo esencial primero. Los secretos van en Verdad oculta, más abajo. Nombra otra entrada, como una entrada de Historia para su trasfondo, y se enlaza sola.",
+    "What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves.": "Qué es el grupo, qué quiere ahora y el pasado que la gente conoce. El GM lee las primeras líneas mientras está en juego, así que pon lo esencial primero. Los secretos van en Verdad oculta, más abajo. Los nombres de otras entradas se enlazan solos.",
     "An older text from an import": "Un texto anterior de una importación",
     "Use this one instead": "Usar este en su lugar",
     "Remove it": "Quitarlo",
@@ -10778,11 +10779,13 @@
     "Brass pipework and meshed gears, oxblood leather, and green gauge glass.": "Tuberías de latón y engranajes acoplados, cuero color sangre de buey y vidrio de manómetro verde.",
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Vidrio negro, rótulos de tubo magenta y cian, y acero cepillado.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Tubos de jaula antivuelco, huellas de neumático y cadenas: la carretera del desierto de día, las hogueras del convoy de noche.",
-    "Dark walnut, polished brass, and green baize by gaslight.": "Nogal oscuro, latón pulido y paño verde a la luz de gas.",
+    "Black iron railings, wet slate, and gas lamps burning gold in the fog.": "Rejas de hierro negro, pizarra mojada y farolas de gas doradas en la niebla.",
     "Lightning bottled in glass, between coils of copper wire.": "El rayo embotellado en vidrio, entre bobinas de hilo de cobre.",
     "Black lacquer and nickel, light through the blinds, and one red rose.": "Laca negra y níquel, la luz a través de las persianas y una sola rosa roja.",
     "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Madera oscura cubierta de ojos inyectados en sangre, rostros que gritan tras una tela negra clavada y papel pintado de rosas desvaídas.",
     "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "Paño negro, velas de sebo y una soga de brazos muertos que aferran calaveras que gritan, con un fuego verde enfermizo en los ojos.",
+    "Gunmetal pistons with chrome rods, a line of orange light along each, and a visor burning at every corner.": "Pistones de acero oscuro con vástagos cromados, una línea de luz naranja en cada uno y un visor encendido en cada esquina.",
+    "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.": "Tuberías del refugio que se agrietan bajo la pintura desconchada, con el resplandor verde del reactor en cada grieta.",
     "Rolls {expression}": "Tira {expression}",
     "{duration} passes:": "{duration} pasa:",
     "{duration} passes.": "{duration} pasa.",
@@ -12196,6 +12199,12 @@
     },
     "Ossuary": {
       "appearance.theme.ossuary": "Osario"
+    },
+    "Mecha": {
+      "appearance.theme.mecha": "Mecha"
+    },
+    "Meltdown": {
+      "appearance.theme.meltdown": "Fusión del núcleo"
     },
     "Light": {
       "appearance.brightness.light": "Claro"

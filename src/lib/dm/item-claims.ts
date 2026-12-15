@@ -29,7 +29,7 @@ import {
   type EngineItemCall,
   type ItemCall,
 } from "@/lib/dm/item-claims-logic";
-import { checkItemMoves, itemRequest, type ItemClaim } from "@/lib/dm/item-read-logic";
+import { checkItemMoves, itemRequest, needsSecondLook, secondLookAnswer, secondLookRequest, type ItemClaim } from "@/lib/dm/item-read-logic";
 import { exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { publishEphemeral } from "@/lib/events";
@@ -46,7 +46,11 @@ import { stripReasoningArtifacts } from "@/lib/story-prompt";
 // the turn's calls and the sheets as they stand, and what the end of a turn
 // does about them. Runs where the claims reader runs: the storyteller's turn
 // (src/lib/dm/turn.ts) and a connected agent program's narration
-// (src/lib/dm/agent-turn.ts), which gets the notes alone.
+// (src/lib/dm/agent-turn.ts), which gets the notes alone. The second look at
+// a gain or a payment (standingClaims) is the storyteller's turn's only:
+// with no helper model set, a call at an agent program's table starts the
+// program once more, and all an untaken thing costs there is a note that
+// says to leave it if it did not happen.
 //
 // A read that fails or answers something unreadable fails open, as the
 // claims reader does (src/lib/dm/claims.ts): the passage counts as moving
@@ -194,6 +198,72 @@ export async function readItemMoves(
   return claims;
 }
 
+// How many open claims one exchange is asked about again; any past them
+// stand as they were read.
+const SECOND_LOOKS = 4;
+
+declare global {
+  var __odmItemLooks: Map<string, { at: number; stands: boolean }> | undefined;
+}
+
+function looks() {
+  return (globalThis.__odmItemLooks ??= new Map());
+}
+
+// The second look (item-read-logic.ts): of the claims that are the
+// narrator's to settle, each gain and each amount of money is asked about
+// once more on its own, and one the reader then says was not taken or not
+// paid is dropped, so a lantern only held out sends nobody back and leaves
+// no note. `text` is the narration the claims were read in and `words` what
+// the players wrote. A look that fails or answers neither way leaves the
+// claim standing, as it stood before there was a second look. An answer is
+// kept by the claim and the words it quoted, so the end of the turn asks
+// nothing the turn already asked.
+export async function standingClaims(
+  campaign: Campaign,
+  input: { label: string; text: string; words: readonly ExchangeWords[]; claims: readonly ItemClaim[] },
+): Promise<ItemClaim[]> {
+  const said = input.words.map((entry) => `${entry.name}: ${entry.text}`).join("\n");
+  const route = campaign.settings;
+  const stands: ItemClaim[] = [];
+  let asked = 0;
+  for (const claim of input.claims) {
+    if (!needsSecondLook(claim) || !input.text.trim()) {
+      stands.push(claim);
+      continue;
+    }
+    const key = createHash("sha1")
+      .update(JSON.stringify([campaign.id, route.textProvider, route.customBaseUrl, route.customModel, route.localTextModel, route.utilityProvider, route.utilityBaseUrl, route.utilityModel, claim.character, claim.change, claim.item, claim.qty ?? 1, claim.quote]))
+      .digest("hex");
+    const known = looks().get(key);
+    let answer = known && Date.now() - known.at < READING_TTL_MS ? known.stands : null;
+    if (answer === null && asked < SECOND_LOOKS) {
+      asked += 1;
+      const messages = [
+        { role: "system" as const, content: readerSystem(SKILL_IDS, false) },
+        { role: "user" as const, content: secondLookRequest(claim, said, input.text) },
+      ];
+      const reply = await askReader(campaign.settings, messages, { task: "item_look" }, (text) => secondLookAnswer(stripReasoningArtifacts(text)) !== null);
+      answer = reply === null ? null : secondLookAnswer(stripReasoningArtifacts(reply));
+      if (answer === null) {
+        console.error(`[items] ${input.label}: the second look could not be read; the claim stands as it was read`);
+      } else {
+        const kept = looks();
+        kept.set(key, { at: Date.now(), stands: answer });
+        if (kept.size > READINGS_KEPT) {
+          kept.delete(kept.keys().next().value as string);
+        }
+      }
+    }
+    if (answer !== false) {
+      stands.push(claim);
+    } else if (process.env.DM_DEBUG) {
+      console.log(`[dm-debug] items ${input.label}: not ${claim.change === "gains" ? "taken" : "paid"}: ${claim.name} ${claim.change} ${claim.item}`);
+    }
+  }
+  return stands;
+}
+
 // The turn's calls as the rulings read them: under the names the engine
 // reads now, so a call sent by a retired name still counts.
 function callsOf(conversation: readonly GuardMessage[]): ItemCall[] {
@@ -313,11 +383,14 @@ export async function settleItemClaims(
     sheets: readonly CharacterSheet[];
     claims: readonly ItemClaim[];
     run?: (call: EngineItemCall) => Promise<Record<string, unknown>>;
+    // The second look at what is the narrator's to settle (standingClaims),
+    // where the turn has the narration to ask it of.
+    look?: (owed: readonly ItemClaim[]) => Promise<ItemClaim[]>;
   },
 ): Promise<{ applied: number; noted: number; unresolved: readonly ItemClaim[]; pendingTransfers: readonly ItemClaim[] }> {
   let changed = expireItemNotes(campaign.id);
   const open = openItems(campaign, input);
-  const left = [...open.owed];
+  const left = input.look ? await input.look(open.owed) : [...open.owed];
   let applied = 0;
   for (const { claim, call } of open.settled) {
     const result = input.run ? await input.run(call) : null;

@@ -23,6 +23,8 @@ import { CopySource } from "@/app/workshop/homebrew/CopySource";
 import dynamic from "next/dynamic";
 import { HOMEBREW_DESC_MAX } from "@/lib/schemas/homebrew";
 import { useT } from "@/lib/locale";
+import { SpeciesPictures } from "@/app/workshop/homebrew/SpeciesPictures";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The class form and the catalog it borrows from load when a class is
 // opened, not with the workshop (scripts/bundle-budget.json).
@@ -73,6 +75,10 @@ export function HomebrewEditor({
   onDuplicate,
   onDelete,
   workshopClasses = [],
+  entryId = null,
+  campaignId,
+  ensureSaved,
+  onPicturesStored,
 }: {
   draft: HomebrewDraft;
   isNew: boolean;
@@ -89,8 +95,16 @@ export function HomebrewEditor({
   onDelete: () => void;
   // The author's own classes, for a subclass to sit under.
   workshopClasses?: Array<{ id: string; name: string; subclassLevel?: number }>;
+  // A species' faces (issue 1375): the stored entry, the workshop it is
+  // open in, a Keep that answers with the stored id, and word that a face
+  // was stored.
+  entryId?: string | null;
+  campaignId?: string;
+  ensureSaved?: () => Promise<string | null>;
+  onPicturesStored?: () => void;
 }) {
   const t = useT();
+  const pictures = hostOffers(useCapabilities(), "speciesPictures");
   const findings = draftFindings(draft, variantRules, isNew ? undefined : savedName);
   const refused = findings.some((finding) => finding.level === "error");
   const setData = (data: HomebrewDraft["data"]) => onDraft({ ...draft, data });
@@ -118,6 +132,17 @@ export function HomebrewEditor({
         placeholder={t("What this {kind} is called", { kind: ({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard") } as Record<string, string>)[draft.kind] ?? String(KIND_SINGULAR[draft.kind]) })}
         maxLength={80}
       />
+
+      {draft.kind === "race" && pictures && ensureSaved ? (
+        <SpeciesPictures
+          entryId={entryId}
+          data={draft.data}
+          campaignId={campaignId}
+          onData={setData}
+          ensureSaved={ensureSaved}
+          onStored={() => onPicturesStored?.()}
+        />
+      ) : null}
 
       {draft.kind === "item" ? <ItemFields data={draft.data} onChange={setData} /> : null}
       {draft.kind === "spell" ? <SpellFields data={draft.data} onChange={setData} workshopClasses={workshopClasses} /> : null}

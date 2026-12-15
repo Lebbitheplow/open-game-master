@@ -7,13 +7,13 @@ import {
   getCampaignSummaryState,
 } from "@/lib/db/campaigns";
 import { listChapters } from "@/lib/db/chapters";
-import { listRecentEventsForCampaign } from "@/lib/db/character-events";
+import { eventsForPrompt } from "@/lib/db/character-events";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { insertCampaignMessage, listMessagesInSeqRange, listRecentMessages, type CampaignMessage } from "@/lib/db/messages";
 import { campaignSeats } from "@/lib/db/campaigns";
 import { insertWhisper } from "@/lib/db/dm-whispers";
 import { listActiveFacts } from "@/lib/db/facts";
-import { sheetNamesById } from "@/lib/db/sheets";
+import { listSheets, sheetNamesById } from "@/lib/db/sheets";
 import { transcriptSpeaker } from "@/lib/dm/scene-logic";
 import { listQuests } from "@/lib/db/quests";
 import { recapMaterial, renderRecapMaterial, sessionTranscript } from "@/lib/dm/recap-logic";
@@ -77,10 +77,9 @@ export async function runResumeRecap(campaignId: string, session?: RecapSession)
         .map((line) => `${line.speaker}: ${line.text}`)
         .join("\n")
         .slice(-6_000);
-  const events = [...listRecentEventsForCampaign(campaignId, 2).values()]
-    .flat()
-    .map((event) => event.summary)
-    .slice(0, 8);
+  // The heroes' events here, topped up with their earlier deeds while they
+  // have few (a sequel's first recap, issue 1352).
+  const events = [...eventsForPrompt(campaignId, listSheets(campaignId), 2).values()].flat().slice(0, 8);
 
   const { message, error } = await requestDmMessage(
     campaign.settings,

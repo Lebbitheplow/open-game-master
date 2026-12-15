@@ -114,12 +114,15 @@ export function takeBack(campaignId: string, encounterId: string, step: MoveStep
 // What the mover's projection shows before a walk: the figures it shows only
 // when they are seen (view.ts: enemies, bystanders, props) and how many
 // squares the character has explored.
-export type Sight = { ids: Set<string>; explored: number };
+export type Sight = { ids: Set<string>; explored: number; found: number };
 
-export function sightOf(view: Pick<PlayerMapView, "tokens" | "explored"> | null): Sight {
+export function sightOf(view: (Pick<PlayerMapView, "tokens" | "explored"> & Partial<Pick<PlayerMapView, "terrain">>) | null): Sight {
   return {
     ids: new Set((view?.tokens ?? []).filter((token) => token.kind === "enemy" || token.kind === "npc" || token.kind === "prop").map((token) => token.id)),
     explored: view?.explored.length ?? 0,
+    // The unseen platforms and walls the board shows: found ones are drawn as
+    // themselves (src/lib/battlemap/unseen.ts shownTerrain).
+    found: (view?.terrain?.match(/[=*]/g) ?? []).length,
   };
 }
 
@@ -128,9 +131,9 @@ export function sightOf(view: Pick<PlayerMapView, "tokens" | "explored"> | null)
 // has told the player something, and cannot be taken back: a step back
 // would make scouting free. Explored squares are kept per character as soon
 // as a view is built (mergeExplored), so they are counted, never hidden again.
-export function revealedSince(before: Sight, view: Pick<PlayerMapView, "tokens" | "explored"> | null): boolean {
+export function revealedSince(before: Sight, view: (Pick<PlayerMapView, "tokens" | "explored"> & Partial<Pick<PlayerMapView, "terrain">>) | null): boolean {
   const after = sightOf(view);
-  return after.explored > before.explored || [...after.ids].some((id) => !before.ids.has(id));
+  return after.explored > before.explored || after.found > before.found || [...after.ids].some((id) => !before.ids.has(id));
 }
 
 // What the board offers: how far the walk taken back went.

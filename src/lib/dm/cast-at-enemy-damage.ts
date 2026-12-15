@@ -81,6 +81,16 @@ export function landSpellDamage(input: {
   // resistance, and any 1 rolled on their damage dice counts as a 2". So a
   // spell that deals the type at all has every die floored, Ice Storm's hail
   // with its cold, while resistance is set aside for the chosen type alone.
+  // A save that stops all of it throws no dice, as at a table: the caster
+  // rolls damage for a creature that failed. The card used to show a 6 for a
+  // Sacred Flame the target took nothing from, and a Destructive Wrath, an
+  // Empowered Spell or a once-a-turn rider was spent on dice that never
+  // landed (live table of 2026-12-12). A roll the casting already made for
+  // an earlier creature stays as it is.
+  if (saved && !halfOnSave && !riders.potentCantrip && !mech?.riders?.damageIgnoresSave && sharedRoll === undefined) {
+    base.damage = 0;
+    return { dealt: 0, rolled: null, rolledSecond: null };
+  }
   const adept = elementalAdeptApplies(sheet, damageType);
   // A spell of two types (Blazing Chariot's fire and radiant): its last dice
   // deal the second type and meet that type's resistance. Each type is a part

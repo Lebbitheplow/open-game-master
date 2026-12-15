@@ -10,10 +10,8 @@ import { useT } from "@/lib/locale";
 import { DmInitiativePanel } from "@/app/campaigns/[campaignId]/DmInitiativePanel";
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
-import { familyIconPath } from "@/lib/icons";
-import { characterPlaceholder, npcPlaceholder } from "@/lib/placeholders";
 import { enemyFace } from "@/lib/enemy-face-logic";
-import { sheetFormFace } from "@/lib/form-face-logic";
+import { orderFaceLookup } from "@/app/campaigns/[campaignId]/order-faces";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { regeneratingNote } from "@/lib/battlemap/regeneration-notes";
@@ -66,28 +64,8 @@ export function EncounterPanel({
     return [...byKey.entries()].map(([key, members]) => ({ key, members }));
   }, [encounter.enemies]);
 
-  // Faces for the order, by the same rule the board uses: the form a
-  // character is in (Wild Shape, Polymorph), else own portrait, then the
-  // plate, then the class emblem (docs/visual-overhaul-plan.md 5.1).
-  const faceOf = useMemo<FaceLookup>(() => {
-    const sheetsById = new Map((sheets ?? []).map((sheet) => [sheet.id, sheet]));
-    const enemiesById = new Map(encounter.enemies.map((enemy) => [enemy.id, enemy]));
-    return (entry) => {
-      const sheet = sheetsById.get(entry.id);
-      if (sheet) {
-        return [
-          sheetFormFace(sheet, genre) ?? sheet.portrait?.url,
-          characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }),
-          familyIconPath(`class-${sheet.class}`),
-        ];
-      }
-      const enemy = enemiesById.get(entry.id);
-      if (enemy) {
-        return [enemyFace(enemy, genre)];
-      }
-      return entry.kind === "npc" ? [entry.face, npcPlaceholder(null, entry.name)] : [];
-    };
-  }, [sheets, encounter.enemies, genre]);
+  // Faces for the order (order-faces.ts), shared with the TV's ribbon.
+  const faceOf = useMemo<FaceLookup>(() => orderFaceLookup(sheets, encounter.enemies, genre), [sheets, encounter.enemies, genre]);
 
   async function forceEnd() {
     if (!await appConfirm(t("End this encounter without a resolution? No XP is awarded."))) {

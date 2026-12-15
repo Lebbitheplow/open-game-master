@@ -32,6 +32,8 @@ import {
 } from "@/lib/battlemap/scene";
 import { isEmptyMapSkin, normalizeMapSkin, type MapSkin } from "@/lib/battlemap/skins";
 import { normalizeSpellZones, withZoneWalls, type SpellZone } from "@/lib/battlemap/zones";
+import { normalizeFound } from "@/lib/battlemap/unseen";
+import { normalizeDropFeet } from "@/lib/battlemap/drop-logic";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { parseMapAddonView, type MapAddonView } from "@/lib/addons/map-view";
 import { writeMapAddonView } from "@/lib/db/map-addon-view";
@@ -79,6 +81,12 @@ export type BattleMap = {
   spellZones: SpellZone[];
   // What a map addon left for its board view (src/lib/addons/map-view.ts).
   addonView: MapAddonView | null;
+  // How deep the chasm is, in feet, or null for the default depth
+  // (src/lib/dm/drops.ts dropFeetOf).
+  dropFeet: number | null;
+  // The unseen platforms and walls the party has found, as square indexes
+  // (src/lib/battlemap/unseen.ts), still unseen ones on the drawing.
+  found: number[];
 };
 
 type MapRow = {
@@ -104,6 +112,8 @@ type MapRow = {
   skin_json: string | null;
   spell_zones_json?: string | null;
   addon_view_json?: string | null;
+  drop_feet?: number | null;
+  found_json?: string | null;
 };
 
 export type SceneExtras = {
@@ -167,6 +177,8 @@ function mapRow(row: MapRow): BattleMap {
     skin: normalizeMapSkin(parseJson<unknown>(row.skin_json ?? "{}", {})),
     spellZones,
     addonView: parseMapAddonView(row.addon_view_json),
+    dropFeet: normalizeDropFeet(row.drop_feet),
+    found: normalizeFound(parseJson<unknown>(row.found_json ?? "[]", []), row.terrain),
   };
 }
 
@@ -220,6 +232,8 @@ export function createBattleMap(input: {
   skin?: MapSkin | null;
   // And what a map addon left for its board view.
   addonView?: MapAddonView | null;
+  // How deep its chasm is (a prepared map's own); absent is the default.
+  dropFeet?: number | null;
 }): BattleMap {
   const id = crypto.randomUUID();
   const now = nowIso();
@@ -264,7 +278,40 @@ export function createBattleMap(input: {
   if (input.addonView) {
     writeMapAddonView("battle_maps", id, input.addonView);
   }
+  if (input.dropFeet !== undefined && input.dropFeet !== null) {
+    setBattleMapDropFeet(id, input.dropFeet);
+  }
   return getBattleMap(id) as BattleMap;
+}
+
+// How deep a board's chasm is; null goes back to the default.
+export function setBattleMapDropFeet(mapId: string, feet: number | null) {
+  keepRow("battle_maps", mapId);
+  getDatabase()
+    .prepare(`UPDATE battle_maps SET drop_feet = ?, updated_at = ? WHERE id = ?`)
+    .run(normalizeDropFeet(feet), nowIso(), mapId);
+}
+
+// Adds squares to what the party has found on a board, and answers with the
+// ones that are new: the caller tells the table only about those.
+export function addFound(mapId: string, squares: readonly number[]): number[] {
+  if (!squares.length) {
+    return [];
+  }
+  const map = getBattleMap(mapId);
+  if (!map) {
+    return [];
+  }
+  const known = new Set(map.found);
+  const fresh = normalizeFound(squares, map.drawnTerrain).filter((index) => !known.has(index));
+  if (!fresh.length) {
+    return [];
+  }
+  keepRow("battle_maps", mapId);
+  getDatabase()
+    .prepare(`UPDATE battle_maps SET found_json = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify([...known, ...fresh].sort((a, b) => a - b)), nowIso(), mapId);
+  return fresh;
 }
 
 // The scene layer on a live board: whichever parts are handed over are
@@ -333,6 +380,9 @@ export function replaceBattleMapTerrain(
     skin?: MapSkin | null;
     // Likewise: a model built for the old ground does not fit the new.
     addonView?: MapAddonView | null;
+    // The new ground's drop; absent keeps the board's. What the party found
+    // on the old ground is forgotten with it.
+    dropFeet?: number | null;
   },
 ) {
   keepRow("battle_maps", mapId);
@@ -341,7 +391,7 @@ export function replaceBattleMapTerrain(
     .prepare(
       `UPDATE battle_maps SET width = ?, height = ?, terrain = ?, ambient = ?, theme = ?,
          lights_json = ?, seed = ?, labels_json = ?, doors_json = ?, zones_json = ?, overlay_path = ?,
-         updated_at = ? WHERE id = ?`,
+         found_json = '[]', updated_at = ? WHERE id = ?`,
     )
     .run(
       input.width,
@@ -358,6 +408,9 @@ export function replaceBattleMapTerrain(
       nowIso(),
       mapId,
     );
+  if (input.dropFeet !== undefined) {
+    setBattleMapDropFeet(mapId, input.dropFeet);
+  }
   setBattleMapSkin(mapId, input.skin ?? null);
   writeMapAddonView("battle_maps", mapId, input.addonView ?? null);
 }

@@ -305,9 +305,15 @@ export function EntityEditor({
         ? field(
             entity.shelf === "location" ? t("In full (the wiki's article)") : t("Article"),
             <textarea className={cn(ui.input, "min-h-32")} maxLength={LIMITS.article} value={draft.article} onChange={(event) => set("article", event.target.value)} />,
+            // What goes here and who reads it: the GM is given this entry's
+            // opening (ARTICLE_MAX in src/lib/dm/world-prompt.ts) as what the
+            // world knows, so the essentials go first and secrets go to the
+            // hidden truth below.
             entity.shelf === "location"
               ? t("The wiki's full account, shown above the arrival text. Leave it empty and the wiki shows the arrival text alone.")
-              : t("The wiki's full account. Names of other entries link themselves."),
+              : entity.shelf === "npc"
+                ? t("Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.")
+                : t("What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves."),
           )
         : null}
       {older ? (

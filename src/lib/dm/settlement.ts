@@ -1,4 +1,5 @@
 import type { Campaign } from "@/lib/db/campaigns";
+import { realmTagFor } from "@/lib/realms/realm-here";
 import { getClock } from "@/lib/db/clock";
 import { setLocationLayout, type CampaignLocation } from "@/lib/db/locations";
 import { insertLoreEntry } from "@/lib/db/lore";
@@ -73,6 +74,9 @@ export function populateSettlement(campaign: Campaign, location: CampaignLocatio
     body: settlement.hook.body,
     tags: ["hook", settlement.name],
     visibility: "dm",
+    // A town founded in a realm away from home keeps its hook there (issue
+    // 1352): the GM reads it while the party is in that realm.
+    realmId: realmTagFor(campaign.id, location.name),
   });
   if (!location.layoutDescription.trim()) {
     setLocationLayout(location.id, settlement.layoutDescription);

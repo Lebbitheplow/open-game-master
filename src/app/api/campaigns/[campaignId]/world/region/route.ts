@@ -1,5 +1,5 @@
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
-import { regionBridge } from "@/lib/db/atlas-region";
+import { askedRealm, regionBridge } from "@/lib/db/atlas-region";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,11 +8,17 @@ export const dynamic = "force-dynamic";
 // WF-09, src/lib/db/atlas-region.ts): which Atlas map stands over the
 // Region, whether the Region still shows its picture, and each bound pin
 // with its place's marker beside the cell the pin stands on.
-export async function GET(_request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
+// `?realm=` names whose Region (issue 1352); without it, the home realm's,
+// which is the only one a client from before realms knows.
+export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
-  return Response.json(regionBridge(campaignId));
+  const realm = askedRealm(campaignId, new URL(request.url).searchParams.get("realm"));
+  if ("error" in realm) {
+    return Response.json({ error: realm.error }, { status: realm.status });
+  }
+  return Response.json(regionBridge(campaignId, realm.realmId));
 }

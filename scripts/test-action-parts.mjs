@@ -308,14 +308,25 @@ await test("The call says once what the turn still holds, even when its last par
   assert.ok(unreached[0].result.turnEnded, `the declared end of turn: ${JSON.stringify(unreached[0].result).slice(0, 300)}`);
 });
 
-await test("A part's feature: Extra Attack is a swing of the Attack action; a held feature that makes no attack is sent back with the names a part takes", async () => {
+// Live table of 2026-12-12: a fighter's charge was sent as a swing with
+// feature "Fighting Style: Defense". The part was sent back for the feature to
+// be left out, came again unchanged, and the table was told a swing with "no
+// impact" that no die had been rolled for.
+await test("A part's feature: Extra Attack is a swing of the Attack action, and so is a part naming a held feature that makes no attack, which says the feature added nothing", async () => {
   const enemies = await stage(fighter, 1);
   withFeature(fighter, "Sneak Attack");
-  const ran = await agentTurn(fighter, "Brann swings twice.", [["pc_attack", { characterId: fighter.id, attacks: [part(enemies[0], { feature: "Extra Attack" }), part(enemies[0], { feature: "Sneak Attack" })] }]]);
-  const [swing, sneak] = ran[0].result.attacks;
+  // A 20th-level fighter's Attack action is four swings.
+  const ran = await agentTurn(fighter, "Brann swings four times, and tries a fifth.", [
+    ["pc_attack", { characterId: fighter.id, attacks: [part(enemies[0], { feature: "Extra Attack" }), ...[0, 1, 2, 3].map(() => part(enemies[0], { feature: "Sneak Attack" }))] }],
+  ]);
+  const [swing, sneak, , , fifth] = ran[0].result.attacks;
   assert.equal(swing.error, undefined, JSON.stringify(swing).slice(0, 300));
-  assert.equal(sneak.retry, true, JSON.stringify(sneak).slice(0, 300));
-  assert.match(sneak.error, /Sneak Attack makes no attack of its own.*Action Surge/);
+  assert.equal(sneak.error, undefined, JSON.stringify(sneak).slice(0, 300));
+  assert.equal(typeof sneak.hit, "boolean", "the second swing was rolled");
+  assert.match(JSON.stringify(ran[0].result), /Sneak Attack makes no attack of its own: this swing is one of the Attack action's/);
+  // With the action's swings made, one more naming it is refused as any swing past them is.
+  assert.equal(typeof fifth.error, "string", JSON.stringify(fifth).slice(0, 300));
+  assert.equal(world.encounter().turnBudget.attacksMade, 4, "four swings, all the Attack action's");
   world.patch(fighter.id, { features: world.sheet(fighter.id).features.filter((feature) => feature.name !== "Sneak Attack") });
 });
 

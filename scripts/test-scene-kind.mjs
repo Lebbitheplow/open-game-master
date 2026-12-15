@@ -233,6 +233,51 @@ await test("A new place of a wild or underground kind is not peopled as a town; 
   assert.ok(people("Stonebridge") > 0, "a place whose kind was off the list is no longer peopled");
 });
 
+// Live table of 2026-12-12: a rogue went through the mill's office door while
+// the others read a ledger, the server recorded the parting from the players'
+// words, and "Office" was written up as "a village of a hundred roofs" with
+// six people and two shops. The stand-in place the others were left at (the
+// table had no place on its map yet) was given a village of its own when the
+// party came back together there.
+await test("Where some of the party go while the others stay is a spot in the scene, never peopled as a settlement, and nor is the stand-in for a place with no name.", async () => {
+  const { listNpcs } = await import("../src/lib/db/npcs.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { handleLocationCall } = await import("../src/lib/dm/turn.ts");
+  const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  const table = await openWorld({ gameSettings: { worldSimulation: true } });
+  const kara = table.addHero({ name: "Kara", class: "fighter", level: 1 });
+  const vex = table.addHero({ user: table.addUser("ben"), name: "Vex", class: "rogue", level: 1 });
+  const people = (place) => listNpcs(table.campaignId).filter((npc) => npc.location === place).length;
+  const shops = (place) => getDatabase().prepare("SELECT COUNT(*) AS n FROM shops WHERE campaign_id = ? AND location_name = ?").get(table.campaignId, place).n;
+  const move = (args, byPerson = false) => handleLocationCall(getCampaignById(table.campaignId), "move_party", JSON.stringify(args), false, byPerson);
+
+  // The server's own move for a parting the players' words named, at a table
+  // with no place on its map yet: the one who goes is at the spot, the rest
+  // at the stand-in.
+  const parted = move({ name: "Office", characterIds: [vex.id] }, true);
+  assert.equal(parted.error, undefined, String(parted.error));
+  assert.deepEqual([people("Office"), shops("Office")], [0, 0], "the spot one of them slipped off to was peopled as a settlement");
+  assert.doesNotMatch(JSON.stringify(parted), /peopled/);
+  // The scene cuts back to the others, and then everyone is together again
+  // at the stand-in: nothing is written up there either.
+  const back = move({ name: "The Starting Point", characterIds: [vex.id] });
+  assert.equal(back.error, undefined, String(back.error));
+  assert.match(String(back.note), /back together/);
+  assert.deepEqual([people("The Starting Point"), shops("The Starting Point")], [0, 0], "the stand-in place was peopled as a settlement");
+
+  // The whole party walking into a village is still an arrival there.
+  const village = move({ name: "Harrow Ford", scene: "town" });
+  assert.equal(village.error, undefined, String(village.error));
+  assert.ok(people("Harrow Ford") > 0 && shops("Harrow Ford") > 0, "a village the whole party reached was left empty");
+  // And a scout going ahead to the next one finds the road, not a census:
+  // it is peopled when the party arrives.
+  const ahead = move({ name: "Thornwick", characterIds: [vex.id] });
+  assert.equal(ahead.error, undefined, String(ahead.error));
+  assert.equal(people("Thornwick"), 0);
+  assert.ok(kara.id);
+  table.close();
+});
+
 await test("Every kind that rules a settlement out is one of the game's kinds of place, and the kinds a settlement may have are the rest.", async () => {
   const { sceneIds } = await import("../src/lib/ambience/catalog.ts");
   const { UNSETTLED_SCENES, sceneHoldsSettlement } = await import("../src/lib/overworld/settlement.ts");

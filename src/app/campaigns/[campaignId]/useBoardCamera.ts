@@ -104,7 +104,7 @@ function nameLine(fan: HTMLElement): number {
 }
 
 function clearHandMarks(stage: HTMLElement): void {
-  for (const mark of ["data-foot-band", "data-hand-share", "data-hand-tuck"]) stage.removeAttribute(mark);
+  for (const mark of ["data-foot-band", "data-hand-share", "data-hand-tuck", YIELD_MARK]) stage.removeAttribute(mark);
   for (const value of ["--hand-share", "--hand-tuck", "--turn-hud-room"]) stage.style.removeProperty(value);
 }
 
@@ -135,6 +135,9 @@ function markFootBand(frame: HTMLElement): void {
   const band = foot.getBoundingClientRect().bottom - frame.getBoundingClientRect().top - (whole - tuck);
   if (band < BAND_CLOSE) stage.setAttribute("data-foot-band", band < BAND_TIGHT ? "tight" : "close");
   else stage.removeAttribute("data-foot-band");
+  const yields = band < BAND_CLOSE && band >= BAND_TIGHT ? rowYields(frame, stage) : null;
+  if (yields) stage.setAttribute(YIELD_MARK, yields);
+  else stage.removeAttribute(YIELD_MARK);
   const room = band < BAND_TIGHT ? roomBesideTurnHud(frame) : null;
   if (room === null) stage.style.removeProperty("--turn-hud-room");
   else stage.style.setProperty("--turn-hud-room", `${room}px`);
@@ -150,6 +153,46 @@ function markFootBand(frame: HTMLElement): void {
 // in that band (world.css), so the row has only the plate to clear.
 const TURN_HUD_SELECTOR = ".board-turn-hud";
 const ROW_GAP = 8;
+
+// Between BAND_TIGHT and BAND_CLOSE the row stands right-aligned along the
+// strip's foot, at the height of the order's faces at its left (56px tall):
+// at 1280x720 Undo move made the row 228px wide after a walk and it lay over
+// the faces, and a longer order reaches the row with no walk at all. Where it
+// would, Undo move keeps its arrow (its name and title say the rest), and
+// where that is not enough the faces give way and the round's line keeps its
+// button, as under BAND_TIGHT (world.css). Measured with both in full, so a
+// row that has already given way does not count as clear.
+const YIELD_MARK = "data-row-yields";
+const ORDER_SELECTOR = "[data-tour='battle-initiative']";
+// The corner eases to the Hand's new top edge, and a row measured on its way
+// there is measured again where it stops.
+const settling = new WeakSet<Animation>();
+
+function rowYields(frame: HTMLElement, stage: HTMLElement): "word" | "order" | null {
+  stage.removeAttribute(YIELD_MARK);
+  const order = frame.querySelector<HTMLElement>(ORDER_SELECTOR);
+  const row = frame.querySelector<HTMLElement>(".board-corner");
+  if (!order?.offsetWidth || !row) return null;
+  for (const move of row.getAnimations()) {
+    if (settling.has(move)) continue;
+    settling.add(move);
+    move.finished.then(() => {
+      if (stage.hasAttribute("data-foot-band")) markFootBand(frame);
+    }, () => {});
+  }
+  const boxes = [...row.children]
+    .filter((child): child is HTMLElement => child instanceof HTMLElement && child.offsetWidth > 0)
+    .map((part) => part.getBoundingClientRect());
+  if (!boxes.length) return null;
+  const line = order.getBoundingClientRect();
+  const clear = line.right + ROW_GAP;
+  const left = Math.min(...boxes.map((box) => box.left));
+  const shared = Math.max(...boxes.map((box) => box.bottom)) > line.top && Math.min(...boxes.map((box) => box.top)) < line.bottom;
+  if (!shared || left >= clear) return null;
+  const word = row.querySelector<HTMLElement>(".board-undo-word");
+  const gap = word?.parentElement ? parseFloat(getComputedStyle(word.parentElement).columnGap) || 0 : 0;
+  return word?.offsetWidth && left + word.offsetWidth + gap >= clear ? "word" : "order";
+}
 
 function roomBesideTurnHud(frame: HTMLElement): number | null {
   const hud = frame.querySelector<HTMLElement>(TURN_HUD_SELECTOR);

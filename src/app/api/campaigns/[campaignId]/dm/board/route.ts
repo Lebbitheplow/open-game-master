@@ -5,6 +5,7 @@ import {
   moveTokenFreely,
   readTemplate,
   removeAdhocToken,
+  setCombatantVisibility,
   setTokenVisibility,
 } from "@/lib/dm/board";
 import { ADHOC_NAME_MAX } from "@/lib/dm/board-logic";
@@ -38,9 +39,12 @@ const bodySchema = z.discriminatedUnion("do", [
     y: coord,
   }),
   z.object({ do: z.literal("remove"), tokenId: z.string().min(1) }),
+  // By the token, or by the combatant it stands for (the fight tracker's
+  // eye, which knows the combatant and not its token).
   z.object({
     do: z.literal("visibility"),
-    tokenId: z.string().min(1),
+    tokenId: z.string().min(1).optional(),
+    refId: z.string().min(1).optional(),
     hidden: z.boolean(),
   }),
   // The DM steering everyone's view: pull once, lock until freed, or free.
@@ -112,7 +116,11 @@ export async function POST(
           })
         : body.do === "remove"
           ? removeAdhocToken(campaign, body.tokenId)
-          : setTokenVisibility(campaign, body.tokenId, body.hidden);
+          : body.tokenId
+            ? setTokenVisibility(campaign, body.tokenId, body.hidden)
+            : body.refId
+              ? setCombatantVisibility(campaign, body.refId, body.hidden)
+              : { error: "Name the token or the combatant to hide." };
 
   return "error" in outcome
     ? Response.json({ error: outcome.error }, { status: 409 })

@@ -1,4 +1,5 @@
 import { normalizeHandLayout, type HandLayout } from "@/lib/battlemap/hand-layout";
+import { bindSequelRelationships } from "@/lib/db/sequel";
 import { withStartingCharges } from "@/lib/srd/item-charge-rules";
 import { rollExpression } from "@/lib/dice";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
@@ -694,6 +695,11 @@ export function createSheet(
   const sheet = getSheetById(id);
   if (!sheet) {
     throw new Error("Failed to create character sheet.");
+  }
+  // A hero taking its seat in a sequel takes the standing with the cast its
+  // library character carried in (issue 1352, src/lib/db/sequel.ts).
+  if (libraryCharacterId) {
+    bindSequelRelationships(campaignId, sheet);
   }
   return sheet;
 }

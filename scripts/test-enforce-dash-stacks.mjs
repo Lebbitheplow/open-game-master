@@ -190,6 +190,38 @@ await test("A destination the call cannot use is refused with nothing spent; a D
   assert.match(String(plain.result.moveOwed), /their player moves their own token/);
 });
 
+// Live table of 2026-12-12: "I take the Dash action and run straight at Sprite
+// 2" was answered with move_token alone. The walk stopped at 30 of the 55
+// feet, the Dash was never taken, and the story put the fighter beside a foe
+// still 25 feet off.
+await test("A walk that runs out of speed with the action unspent says a declared Dash is still to take, and stops saying so once the action is gone", async () => {
+  await stage();
+  kit.place(vesper.id, 20, 1);
+  declares("I take the Dash action and run straight at Vesper.");
+  const aiMove = (args) =>
+    invokeEngine(world.campaign(), { kind: "ai", turnId: createDmTurn(world.campaignId, [], "ai").id }, { name: "move_token", args: { token: "Krag", ...args } });
+  const walk = await aiMove({ x: 19, y: 1 });
+  assert.equal(walk.ok, true, walk.error);
+  assert.match(String(walk.result.note), /Speed limited the move: Krag stopped at \(7,1\)\./);
+  assert.match(String(walk.result.note), /Their action is unspent: if their player declared a Dash, call take_action with action "dash" and toward/);
+  // The Dash it names walks the rest, and a walk short again after it says
+  // nothing more of a Dash.
+  const dash = await aiAct("dash", { toward: "Vesper" });
+  assert.equal(dash.ok, true, dash.error);
+  assert.equal(kit.token(krag.id).x, 13, "the Dash's thirty feet more");
+  assert.doesNotMatch(String(dash.result.walked?.note), /action is unspent/);
+  // Another action spends it as surely: no Dash is offered after it.
+  await stage();
+  kit.place(vesper.id, 20, 1);
+  declares("I walk toward Vesper.");
+  const dodge = await aiAct("dodge");
+  assert.equal(dodge.ok, true, dodge.error);
+  const spent = await aiMove({ x: 19, y: 1 });
+  assert.equal(spent.ok, true, spent.error);
+  assert.match(String(spent.result.note), /Speed limited the move/);
+  assert.doesNotMatch(String(spent.result.note), /action is unspent/);
+});
+
 // The console's Move beside field shows for every actor (a field cannot hide
 // itself by the actor's kind): for a player character it is refused before
 // the Dash is spent, in words that say why, instead of the walk failing

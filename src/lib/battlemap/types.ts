@@ -18,7 +18,54 @@ export const TERRAIN = {
   // wall): every foot costs two unless the mover has a climbing speed or
   // Second-Story Work (SRD 5.1, Climbing, Swimming, and Crawling).
   climb: "^",
+  // A drop too deep to climb out of in a fight (a canyon, an abyss, the gap
+  // a bridge spanned). Nothing blocks sight or gives cover over it; a flyer
+  // crosses it, and a creature that is not flying when it ends up over it
+  // falls the map's drop depth and leaves the board (src/lib/dm/drops.ts).
+  chasm: "_",
+  // The three below are what a GM paints and players do not see. The
+  // engine never meets them: effectiveTerrain (scene.ts) hands it the ground
+  // each one is, as it hands it a wall for a locked door, and the players'
+  // projection draws them as what they look like until the party finds them
+  // (src/lib/battlemap/unseen.ts).
+  //
+  // Solid footing over the drop that nobody can see: clear ground to the
+  // engine, the drop to a party that has not found it.
+  platform: "=",
+  // A wall nobody can see: a wall to movement, attacks and spells, nothing
+  // to sight (as a wall of force is), and the ground around it to a party
+  // that has not found it. A flyer bumps into it.
+  unseenwall: "*",
+  // Polished stone or still liquid that shows the unseen: a mirror wall is a
+  // wall and a mirror pool is water to the engine, and every unseen square
+  // in a mirror's own line of sight is shown to whoever sees the mirror.
+  mirrorwall: "%",
+  mirrorpool: ":",
 } as const;
+
+// What the engine runs each painted character as (scene.ts effectiveTerrain).
+// A character absent here is already the engine's own.
+export const ENGINE_GROUND: Readonly<Record<string, string>> = {
+  [TERRAIN.platform]: TERRAIN.floor,
+  [TERRAIN.unseenwall]: TERRAIN.wall,
+  [TERRAIN.mirrorwall]: TERRAIN.wall,
+  [TERRAIN.mirrorpool]: TERRAIN.water,
+};
+
+// The painted characters a party may not have found yet.
+export function isUnseen(ch: string): boolean {
+  return ch === TERRAIN.platform || ch === TERRAIN.unseenwall;
+}
+
+export function isMirror(ch: string): boolean {
+  return ch === TERRAIN.mirrorwall || ch === TERRAIN.mirrorpool;
+}
+
+// The drop, as painted or as the engine runs it: an unseen platform is no
+// drop (it holds whoever steps on it), whatever it looks like.
+export function isDrop(ch: string): boolean {
+  return ch === TERRAIN.chasm;
+}
 
 export type AmbientLight = "bright" | "dim" | "dark";
 
@@ -112,17 +159,42 @@ export function tileAt(terrain: string, width: number, x: number, y: number): st
   return terrain[tileIndex(width, x, y)] ?? TERRAIN.wall;
 }
 
+// Whether nothing on foot may stand on or walk through the square: what every
+// placement asks (a spawn, a deploy, a teleport, a summon, a shove's
+// landing). The drop is in it: a creature put there would only fall. A
+// painted unseen wall or mirror wall is a wall here too, so the painter's
+// checks read the GM's own drawing the way the engine reads its terrain.
 export function blocksMove(ch: string): boolean {
-  return ch === TERRAIN.wall || ch === TERRAIN.lowwall;
+  return (
+    ch === TERRAIN.wall ||
+    ch === TERRAIN.lowwall ||
+    ch === TERRAIN.chasm ||
+    ch === TERRAIN.unseenwall ||
+    ch === TERRAIN.mirrorwall
+  );
 }
 
-// The same question for a creature in the air: a fence is nothing to it.
+// The same question for a creature in the air: a fence and a drop are
+// nothing to it.
 export function blocksMoveFor(ch: string, flying: boolean): boolean {
-  return ch === TERRAIN.wall || (!flying && ch === TERRAIN.lowwall);
+  return (
+    ch === TERRAIN.wall ||
+    ch === TERRAIN.unseenwall ||
+    ch === TERRAIN.mirrorwall ||
+    (!flying && (ch === TERRAIN.lowwall || ch === TERRAIN.chasm))
+  );
+}
+
+// What keeps two parts of a map apart for the painter's "nobody walled off"
+// checks: a wall or a fence. A drop is crossed by a jump, a flight or the
+// platforms over it, so a canyon between the party and the foe is a map the
+// GM meant to draw (paint.ts, template.ts, rulesets/validate.ts).
+export function sealsPassage(ch: string): boolean {
+  return blocksMove(ch) && ch !== TERRAIN.chasm;
 }
 
 export function blocksSight(ch: string): boolean {
-  return ch === TERRAIN.wall;
+  return ch === TERRAIN.wall || ch === TERRAIN.mirrorwall;
 }
 
 // Cost in budget units to STEP ONTO a tile. Walls are handled by
@@ -160,11 +232,23 @@ export type MoveTraits =
       // what it costs on foot, so rough ground crawled costs 3 (SRD 5.1,
       // Being Prone).
       crawl?: boolean;
+      // A character's own walk may end one step past the edge, onto what
+      // looks like the drop: a platform nobody has found holds them, and
+      // open air drops them (src/lib/dm/drops.ts). Never through the drop,
+      // never for a creature the engine walks (an enemy keeps to the ground
+      // it knows), and only a mover of one square.
+      brink?: boolean;
     };
 
 // The same traits for a prone creature crawling (SRD 5.1, Being Prone).
 export function crawlingTraits(traits: MoveTraits): MoveTraits {
   return typeof traits === "object" ? { ...traits, crawl: true } : { swims: traits, crawl: true };
+}
+
+// The same traits for a character's own walk, which may end one step off the
+// edge (MoveTraits.brink).
+export function withBrink(traits: MoveTraits): MoveTraits {
+  return typeof traits === "object" ? { ...traits, brink: true } : { swims: traits, brink: true };
 }
 
 // What crawling adds to each square of a walk: one, or nothing on foot.
@@ -174,7 +258,7 @@ export function crawlExtra(traits: MoveTraits): number {
 
 export function moveCost(ch: string, traits: MoveTraits = false): number {
   const swims = typeof traits === "boolean" ? traits : Boolean(traits.swims);
-  if (ch === TERRAIN.water) {
+  if (ch === TERRAIN.water || ch === TERRAIN.mirrorpool) {
     return swims ? 1 : 2;
   }
   if (ch === TERRAIN.climb) {

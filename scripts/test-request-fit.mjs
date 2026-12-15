@@ -433,4 +433,34 @@ check("the lower mark is room to spare, never a reason to refuse or to drop the 
   assert.match(over.messages.at(-1).content, /^NEW /);
 });
 
+check("tools the backend itself counted are charged at that count, unscaled, and the estimate otherwise", () => {
+  const messages = [
+    { role: "system", content: words(100) },
+    { role: "user", content: words(50) },
+  ];
+  const tools = [tool("a", 400)];
+  const estimate = toolDefinitionTokens(tools);
+  const text = requestTokens(messages);
+  assert.equal(requestTokens(messages, tools), text + estimate);
+  assert.equal(requestTokens(messages, tools, 120), text + 120, "the count stands in for the estimate");
+  // Counted lower: the request costs less, and the reply gets the difference.
+  const byEstimate = fitRequest(messages, { windowTokens: 4_000, tools, minOutputTokens: 256, maxOutputTokens: 8_000 });
+  const byCount = fitRequest(messages, { windowTokens: 4_000, tools, minOutputTokens: 256, maxOutputTokens: 8_000, toolTokens: 120 });
+  assert.equal(byEstimate.promptTokens, text + estimate);
+  assert.equal(byCount.promptTokens, text + 120);
+  assert.equal(byCount.outputTokens - byEstimate.outputTokens, estimate - 120);
+  // The calibration scales what is estimated, the messages, and never the count.
+  const scaled = fitRequest(messages, { windowTokens: 4_000, tools, minOutputTokens: 256, maxOutputTokens: 8_000, toolTokens: 120, calibration: 1.5 });
+  assert.equal(scaled.promptTokens, Math.ceil(text * 1.5) + 120);
+  assert.equal(fitRequest(messages, { windowTokens: 4_000, tools, minOutputTokens: 256, maxOutputTokens: 8_000, calibration: 1.5 }).promptTokens, Math.ceil((text + estimate) * 1.5), "uncounted, the whole estimate is scaled as before");
+  // Counted higher than the estimate, a request the estimate let through is refused, with the count in the reason.
+  const tight = { windowTokens: text + estimate + 300, tools, minOutputTokens: 256, maxOutputTokens: 8_000 };
+  assert.equal(fitRequest(messages, tight).ok, true);
+  const refused = fitRequest(messages, { ...tight, toolTokens: estimate + 400 });
+  assert.equal(refused.ok, false);
+  assert.match(refused.reason, new RegExp(`${(estimate + 400).toLocaleString("en-US")} of tool definitions`));
+  // A count with no tools to charge it for is nothing.
+  assert.equal(fitRequest(messages, { windowTokens: 4_000, minOutputTokens: 256, maxOutputTokens: 8_000, toolTokens: 500 }).promptTokens, text);
+});
+
 console.log(`request-fit: ${passed} tests passed`);

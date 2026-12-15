@@ -68,10 +68,13 @@ export function PlacePartOfDialog({
   }
 
   const inside = new Set(tree.descendantsOf(place.id));
+  // Only places in the same realm (issue 1352): a room cannot be part of a
+  // town across the sea, and the server refuses it.
+  const realm = place.realmId ?? "";
   const choices = [
     { id: "", label: "Its own place on the region map", depth: 0, name: "" },
     ...rows
-      .filter(({ location }) => location.id !== place.id && !inside.has(location.id))
+      .filter(({ location }) => location.id !== place.id && !inside.has(location.id) && (location.realmId ?? "") === realm)
       .map(({ location, depth, label }) => ({ id: location.id, label, depth, name: location.name })),
   ];
 

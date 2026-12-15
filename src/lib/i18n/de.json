@@ -2457,7 +2457,8 @@
     "In full (the wiki's article)": "Vollständig (der Artikel des Wikis)",
     "Article": "Artikel",
     "The wiki's full account, shown above the arrival text. Leave it empty and the wiki shows the arrival text alone.": "Der vollständige Bericht des Wikis, über dem Ankunftstext angezeigt. Lass ihn leer, und das Wiki zeigt nur den Ankunftstext.",
-    "The wiki's full account. Names of other entries link themselves.": "Der vollständige Bericht des Wikis. Namen anderer Einträge verlinken sich selbst.",
+    "Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.": "Wer die Figur jetzt ist, wie sie aussieht und welche Vergangenheit man von ihr kennt. Der Spielleiter liest die ersten Zeilen, solange die Figur im Spiel ist, also stell das Wichtigste an den Anfang. Geheimnisse gehören unten in Verborgene Wahrheit. Nenne einen anderen Eintrag, etwa einen Geschichte-Eintrag für die Vorgeschichte, und er verlinkt sich selbst.",
+    "What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves.": "Was die Gruppe ist, was sie jetzt will und welche Vergangenheit man von ihr kennt. Der Spielleiter liest die ersten Zeilen, solange die Gruppe im Spiel ist, also stell das Wichtigste an den Anfang. Geheimnisse gehören unten in Verborgene Wahrheit. Namen anderer Einträge verlinken sich selbst.",
     "An older text from an import": "Ein älterer Text aus einem Import",
     "Use this one instead": "Stattdessen diesen verwenden",
     "Remove it": "Entfernen",
@@ -10806,11 +10807,13 @@
     "Brass pipework and meshed gears, oxblood leather, and green gauge glass.": "Messingrohre und ineinandergreifende Zahnräder, ochsenblutfarbenes Leder und grünes Messglas.",
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Schwarzes Glas, magentafarbene und cyanfarbene Leuchtröhrenschilder und gebürsteter Stahl.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Überrollkäfig-Rohre, Reifenprofil und Kette: die Wüstenstraße bei Tag, die Feuer des Konvois bei Nacht.",
-    "Dark walnut, polished brass, and green baize by gaslight.": "Dunkles Nussbaumholz, polierte Messingteile und grünes Tuch bei Gaslicht.",
+    "Black iron railings, wet slate, and gas lamps burning gold in the fog.": "Schwarze Eisengitter, nasser Schiefer und goldene Gaslaternen im Nebel.",
     "Lightning bottled in glass, between coils of copper wire.": "Blitze in Glas gefangen, zwischen Spulen aus Kupferdraht.",
     "Black lacquer and nickel, light through the blinds, and one red rose.": "Schwarzer Lack und Nickel, Licht durch die Jalousien und eine einzige rote Rose.",
     "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Dunkles Holz voller blutunterlaufener Augen, Gesichter, die durch angenageltes schwarzes Tuch schreien, und verblichene Rosentapete.",
     "Black cloth, tallow candles, and a rope of dead arms clutching screaming skulls with sickly green fire in their eyes.": "Schwarzes Tuch, Talgkerzen und ein Strang toter Arme, die schreiende Schädel umklammern, in deren Augen fahlgrünes Feuer brennt.",
+    "Gunmetal pistons with chrome rods, a line of orange light along each, and a visor burning at every corner.": "Stahlgraue Kolben mit Chromstangen, auf jedem eine Linie aus orangefarbenem Licht, und an jeder Ecke ein glühendes Visier.",
+    "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.": "Schutzraumrohre, die unter abblätterndem Lack aufreißen, und in jedem Riss das grüne Leuchten des Reaktors.",
     "Rolls {expression}": "Würfelt {expression}",
     "{duration} passes:": "{duration} vergehen:",
     "{duration} passes.": "{duration} vergeht.",
@@ -12229,6 +12232,12 @@
     },
     "Ossuary": {
       "appearance.theme.ossuary": "Beinhaus"
+    },
+    "Mecha": {
+      "appearance.theme.mecha": "Mecha"
+    },
+    "Meltdown": {
+      "appearance.theme.meltdown": "Kernschmelze"
     },
     "Light": {
       "appearance.brightness.light": "Hell"

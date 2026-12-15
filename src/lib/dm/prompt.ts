@@ -10,7 +10,7 @@ import { sceneIds } from "@/lib/ambience/catalog";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { StoredRoll } from "@/lib/db/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, OPENING_SCENE_CUE, type CampaignMember } from "@/lib/campaign-types";
+import { ADVENTURE_BEGINS_NOTE, haltedTurnPrefix, LEAD_NOTE_PREFIX, openingSceneCue, type CampaignMember } from "@/lib/campaign-types";
 import { heldHandsOf } from "@/lib/dice/held-rolls";
 import { computeSheetDerived, findClass, findSkill, formatModifier, sheetSize, spellAbilityFor, spellSaveDcFor, speedFor, SRD_SKILLS } from "@/lib/srd";
 import { innateSpellsFor } from "@/lib/srd/racial-grants";
@@ -40,7 +40,7 @@ import { describeConditionDuration, describeExhaustion, effectiveMaxHp } from "@
 import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { acWithEffects } from "@/lib/dm/ac-effects";
 import { describeConditionEffects } from "@/lib/srd/condition-effects";
-import { presetFor, packFor } from "@/lib/worlds/preset";
+import { presetFor, packFor, type SettingRef } from "@/lib/worlds/preset";
 import { nameRegisterHint } from "@/lib/genres";
 import { renderWorldPrimer } from "@/lib/worlds/primer-logic";
 import { packIds } from "@/lib/worlds/reskin-logic";
@@ -61,7 +61,8 @@ import type { SouredLeaving } from "@/lib/dm/relationship-logic";
 import { conscienceRules } from "@/lib/dm/conscience-logic";
 import { DEED_KINDS } from "@/lib/dm/companion-values-logic";
 import { commanderOf } from "@/lib/dm/companion-command";
-import { breakDown, describeInstant, isDark, normalizeClock } from "@/lib/dm/calendar";
+import { describeInstant, normalizeClock } from "@/lib/dm/calendar";
+import { skyMomentOf, sunLight } from "@/lib/dm/sun-logic";
 import { describeWeather } from "@/lib/srd/weather";
 import { describeParty, normalizeParty } from "@/lib/dm/party-logic";
 import { heldDiceBlock } from "@/lib/dm/held-dice-logic";
@@ -142,8 +143,11 @@ export function buildDmSystem(
   // A compact call's rules: only the lines its tools and party need
   // (src/lib/dm/prompt-rules.ts). Absent: every rule, as always.
   ruleContext: RuleContext | null = null,
+  // The realm's own setting while the party is in one that has it (issue
+  // 1352); the campaign's otherwise.
+  setting: SettingRef = campaign.gameSettings,
 ): string {
-  const preset = presetFor(campaign.gameSettings);
+  const preset = presetFor(setting);
   // The engine-boundary contract leads: one labelled statement of which facts
   // the runtime owns, which the numbered rules below it then apply tool by
   // tool (src/lib/dm/engine-boundary.ts).
@@ -309,7 +313,14 @@ export type DmGameState = {
     connections: string[];
     // The bigger place it is part of, "" for a place of its own (issue 548).
     partOf?: string;
+    // On a table of several realms only (issue 1352): the realm the party
+    // is in and the ways out of it (src/lib/realms/realm-scope-logic.ts).
+    realmLine?: string;
   } | null;
+  // The setting the party plays in now, when a realm of several gives it one
+  // of its own (src/lib/realms/realm-here.ts settingHere); else the
+  // campaign's.
+  setting?: SettingRef;
   visitedLocationNames?: string[];
   // Recent lasting milestones per campaign character id.
   recentEventsByCharacter?: Map<string, string[]>;
@@ -365,6 +376,9 @@ export type DmGameState = {
     state?: string;
     // Kept near the roster's head wherever the record puts them (a prisoner).
     inView?: boolean;
+    // Their place lies in another realm than the party's (issue 1352): ranked
+    // after everyone of this realm.
+    away?: boolean;
   }>;
   // Server-tracked standing between each character and each NPC/companion,
   // one bounded line each (src/lib/dm/relationship-logic.ts).
@@ -1103,16 +1117,22 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // Normalized rather than read straight off the campaign: this block is
   // built from fixtures in several tests as well as from a real row, and a
   // missing clock should cost the prompt a line, not throw.
+  // The light is the one the engine rolls in, by the sun of the season
+  // (sun-logic.ts): a winter evening is dark from five, and the twilight
+  // hour is said as the dim light it is checked in.
   const clock = normalizeClock(campaign.clock);
+  const sun = sunLight(skyMomentOf(clock));
   state.skyLine = `Date and time: ${describeInstant(clock.calendar, clock.instant)}. ${
-    isDark(breakDown(clock.calendar, clock.instant).hour)
+    sun === "dark"
       ? "It is dark; light sources, darkvision and stealth apply."
-      : "It is daylight."
+      : sun === "dim"
+        ? "It is twilight: dim light under the open sky."
+        : "It is daylight."
   }${clock.weather ? ` ${describeWeather(clock.weather)} The server enforces it: Perception, sight, ranged attacks and travel already account for the sky; narrate it, never restate the numbers.` : ""}`;
   sections.push(state.skyLine);
   // The selected world's own nouns, and the alias table that lets the DM
   // narrate "Curaga" while still calling use_spell_slot with "Cure Wounds".
-  const worldPrimer = renderWorldPrimer(packFor(campaign.gameSettings));
+  const worldPrimer = renderWorldPrimer(packFor(state.setting ?? campaign.gameSettings));
   if (worldPrimer) {
     sections.push(worldPrimer);
   }
@@ -1222,6 +1242,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   if (state.currentLocation) {
     const location = state.currentLocation;
     const lines = [`Current location: ${location.name}${location.partOf ? ` (part of ${location.partOf})` : ""}`];
+    if (location.realmLine) {
+      lines.push(location.realmLine);
+    }
     if (location.layoutDescription) {
       lines.push(`Layout: ${location.layoutDescription}`);
     }
@@ -2068,7 +2091,7 @@ export const updateLocationTool = {
 // sent and what got cut.
 // What a turn's rules are made of: the DM's rules with this table's settings
 // rules, and the fight's own while one runs.
-type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter">;
+type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter" | "setting">;
 
 function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: string } {
   // The settings-only rules: what the table's owner set, which a player
@@ -2093,7 +2116,7 @@ function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: st
       tableConscienceRules(state.campaign, state.sheets),
     );
   }
-  const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null);
+  const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null, state.setting);
   const fightRules = state.encounter
     ? `${encounterRulesText(tracksAmmunition(state.campaign), state.ruleContext ?? null)}\n${fightNarrationRule(state.campaign.gameSettings?.narrationLength)}`
     : "";
@@ -2143,6 +2166,11 @@ export function buildDmMessages(
   // table, not the story: a turn started over by Retry read it as a table
   // note and could narrate the server's trouble into the scene.
   const told = history.filter((message) => !(message.authorType === "system" && (haltedTurnPrefix(message.content) || isOocAnswer(message.content))));
+  // Whether the party's log already holds an open quest, for the opening
+  // cue (campaign-types.ts openingSceneCue). Read only where the cue is.
+  const logHoldsQuest =
+    told.some((message) => message.authorType === "system" && message.content === ADVENTURE_BEGINS_NOTE) &&
+    listQuests(state.campaign.id).some((quest) => quest.status === "active" && quest.visibility === "party");
   const rendered = told.map((message) => {
     const name = message.characterId
       ? sheetsById.get(message.characterId)?.name ?? "Unknown"
@@ -2159,7 +2187,7 @@ export function buildDmMessages(
             : message.content.startsWith(OFFER_NOTE_PREFIX)
               ? `[An offer was settled by the player's own answer; authoritative, and never to be offered or asked again] ${message.content.slice(OFFER_NOTE_PREFIX.length)}`
               : message.content === ADVENTURE_BEGINS_NOTE
-                ? `[Table note] ${ADVENTURE_BEGINS_NOTE} ${OPENING_SCENE_CUE}`
+                ? `[Table note] ${ADVENTURE_BEGINS_NOTE} ${openingSceneCue(logHoldsQuest)}`
                 : `[Table note] ${message.content}`
           : saidAloud(message.content) || message.content.startsWith("(ooc)")
             ? `[${name}] ${message.content}`

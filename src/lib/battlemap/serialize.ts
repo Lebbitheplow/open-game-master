@@ -1,4 +1,6 @@
-import { tileIndex, type AmbientLight, type BattleToken, type MapLight, type TokenKind } from "@/lib/battlemap/types";
+import { TERRAIN, tileIndex, type AmbientLight, type BattleToken, type MapLight, type TokenKind } from "@/lib/battlemap/types";
+import { dropFeetOf } from "@/lib/battlemap/drop-logic";
+import { fallingDamageDice } from "@/lib/srd/hazards";
 import { footprintDistance, footprintTiles, type Footprint } from "@/lib/battlemap/footprint";
 import { describeScene, type DoorStates, type MapLabel } from "@/lib/battlemap/scene";
 import { withAnchors, type SpellZone } from "@/lib/battlemap/zones";
@@ -20,7 +22,37 @@ export type SerializableMap = {
   labels?: MapLabel[];
   // Spell areas on the board (src/lib/battlemap/zones.ts), one line each.
   spellZones?: SpellZone[];
+  // The chasm's depth and the unseen squares the party has found
+  // (src/lib/dm/drops.ts, src/lib/battlemap/unseen.ts).
+  dropFeet?: number | null;
+  found?: number[];
 };
+
+// The legend for the mirror canyon's ground, said only on a map that has it:
+// an ordinary board's prompt costs nothing more (a 16 GB model's table
+// keeps its room).
+export function describeDrop(map: Pick<SerializableMap, "terrain" | "width" | "dropFeet" | "found">): string[] {
+  const has = (ch: string) => map.terrain.includes(ch);
+  const lines: string[] = [];
+  if (has(TERRAIN.chasm) || has(TERRAIN.platform)) {
+    const feet = dropFeetOf(map);
+    lines.push(`_ chasm: a drop ${feet} ft deep (${fallingDamageDice(feet)}). Flyers cross it; anyone else who steps, is pushed or lands there falls and leaves the fight. The server drops them; do not roll the fall.`);
+  }
+  if (has(TERRAIN.platform)) {
+    lines.push("= unseen platform: footing over the chasm the party sees as the drop until a mirror shows it or someone stands on or searches it.");
+  }
+  if (has(TERRAIN.unseenwall)) {
+    lines.push("* unseen wall: blocks movement, flying and attacks, not sight; the party walks into it until found.");
+  }
+  if (has(TERRAIN.mirrorwall) || has(TERRAIN.mirrorpool)) {
+    lines.push("% mirror wall (a wall), : mirror pool (water): a mirror shows whoever sees it every unseen square it faces.");
+  }
+  if (has(TERRAIN.platform) || has(TERRAIN.unseenwall)) {
+    const found = (map.found ?? []).slice(0, 40).map((index) => `(${index % map.width},${Math.floor(index / map.width)})`);
+    lines.push(`${found.length ? `Unseen squares the party has found: ${found.join(", ")}. ` : ""}Never describe an unseen square the party has not found.`);
+  }
+  return lines;
+}
 
 // PCs get A-Z in party order; enemies get digits then lowercase letters.
 // A mount and the rider on it are one piece on the board (the two entries
@@ -107,6 +139,7 @@ export function serializeMapForPrompt(
   lines.push(
     "Legend: . floor | # wall (blocks movement and sight) | ~ water (difficult) | , difficult ground | + door | | low wall or fence (blocks walking, not sight or flying; half cover behind it). Letters and digits are combatants.",
   );
+  lines.push(...describeDrop(map));
   lines.push(...describeScene({ doors: map.doors ?? {}, labels: map.labels ?? [] }));
   lines.push(...describeZones(withAnchors(map.spellZones ?? [], tokens, map), map.width));
   // Column header uses last-digit ruler so wide maps stay aligned.

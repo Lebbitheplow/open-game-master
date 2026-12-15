@@ -21,6 +21,7 @@ import { askConcentrationSwap, isConcentrationQuestion } from "@/components/conc
 import { HandoutStage } from "@/components/HandoutStage";
 import { SafetyPause } from "@/app/campaigns/[campaignId]/SafetyPause";
 import { TableBreakBanner, type TableBreakControl } from "@/app/campaigns/[campaignId]/TableBreakBanner";
+import { RealmArrival } from "@/app/campaigns/[campaignId]/RealmArrival";
 import { SessionHoldBanner, type SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBanner";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -95,6 +96,8 @@ import { useTableAudio } from "@/app/campaigns/[campaignId]/useTableAudio";
 import { ScareFlash } from "@/components/ScareFlash";
 import type { SoundSteering } from "@/app/campaigns/[campaignId]/SoundPanel";
 import type { CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
+import { GmDeskProvider, type GmDesk } from "@/app/campaigns/[campaignId]/GmDesk";
+import { scaresOn } from "@/lib/dm/scare-logic";
 import { InitiativeRibbon, PartyRail, QuestGlance, RollToast, SceneBackdrop, TabletopChronicle } from "@/app/campaigns/[campaignId]/CinematicParts";
 import { sceneWithWords } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
 import {
@@ -671,6 +674,26 @@ export function SessionView({
   const floor = useMemo(() => campaign?.floor ?? { mode: "open" as const }, [campaign?.floor]);
   const isDm = caps.role === "dm";
   const steersStory = caps.steersStory;
+  // The fight tracker's view of the table (GmDesk.tsx), for the seat that
+  // runs the fight only.
+  const boardTokens = state.battleMap?.tokens;
+  const gmDesk = useMemo<GmDesk | null>(
+    () =>
+      caps.adjudicates
+        ? {
+            sheets,
+            variantRules: {
+              supplies: campaign?.gameSettings?.variantRules?.supplies ?? false,
+              popScares: campaign?.settings ? scaresOn(campaign.settings, campaign.gameSettings?.safety?.boundaries) : false,
+            },
+            tableTimer: state.tableTimer,
+            curtain: state.curtain,
+            onBoard: new Set((boardTokens ?? []).map((token) => token.refId)),
+            genre: campaign?.gameSettings?.genre ?? null,
+          }
+        : null,
+    [caps.adjudicates, sheets, campaign, state.tableTimer, state.curtain, boardTokens],
+  );
   useTableThemeControl(campaign?.id ?? "", steersStory);
   // Who may change what the table hears, for the header's sound panel.
   const sound = useMemo<SoundSteering>(
@@ -1382,6 +1405,8 @@ export function SessionView({
     factionsVersion: state.factionsVersion,
     worldVersion: state.worldVersion,
     loreVersion: state.loreVersion,
+    realmsVersion: state.realmsVersion,
+    regionVersions: state.regionVersions,
     shopsVersion: state.shopsVersion,
     marketRequest,
     questsRequest,
@@ -1393,10 +1418,13 @@ export function SessionView({
     beats: state.beats,
     tabletopChronicle: chronicleDesk ?? undefined,
     stageBoard: fightStaged && !battlePane && !boardInPanel,
+    tableTimer: state.tableTimer,
+    curtain: Boolean(state.curtain),
   } satisfies Omit<SidePanelRouterProps, "tab" | "visible" | "onOpenTab">;
 
   return (
     <EquipmentArtProvider genre={campaign.genre}>
+    <GmDeskProvider value={gmDesk}>
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
       data-prep={prepOpen ? "" : undefined}
       data-addon-theme={sessionTheme ? "" : undefined}
@@ -1493,6 +1521,8 @@ export function SessionView({
                           turnBudget={stageTurnBudget}
                           canDirect={caps.adjudicates}
                           canFocusPing={steersStory}
+                          tableTimer={state.tableTimer}
+                          curtain={Boolean(state.curtain)}
                           ping={state.mapPing ?? null}
                           fx={state.fx}
                           onFxPlayed={markFxPlayed}
@@ -1700,6 +1730,7 @@ export function SessionView({
 
       <DiceOverlay rolls={state.recentRolls} enabled={dice3d} onStage={setStagedRoll} />
       <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
+      <RealmArrival campaignId={campaign.id} locations={state.locations} realmsVersion={state.realmsVersion} />
       <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />
       <TableBreakBanner tableBreak={tableBreak} meUserId={me.id} mayResume={mayResumeTable} onResume={resumeTable} />
       <SessionHoldBanner
@@ -1838,6 +1869,7 @@ export function SessionView({
         )
       ) : null}
     </main>
+    </GmDeskProvider>
     </EquipmentArtProvider>
   );
 }

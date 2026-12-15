@@ -32,6 +32,7 @@ export const KIND_KEYS: Record<RecordKind, string> = {
   encounter: "Prepared fights",
   item: "Items",
   spell: "Spells",
+  species: "Species",
   table: "Roll tables",
   map: "Maps",
   art: "Pictures",
@@ -48,13 +49,14 @@ const ONE_KEYS: Record<RecordKind, string> = {
   encounter: "Prepared fight",
   item: "Item",
   spell: "Spell",
+  species: "Species",
   table: "Roll table",
   map: "Map",
   art: "Picture",
   lore: "Part of the book's text (GM lore)",
 };
 
-const ORDER: RecordKind[] = ["beat", "location", "npc", "faction", "monster", "encounter", "item", "spell", "table", "map", "art", "lore"];
+const ORDER: RecordKind[] = ["beat", "location", "npc", "faction", "monster", "encounter", "item", "spell", "species", "table", "map", "art", "lore"];
 // What a WorldForge file cannot carry: these come only with a new workshop.
 export const WORKSHOP_ONLY: RecordKind[] = ["map", "encounter", "table"];
 const PAGE_ROWS = 40;

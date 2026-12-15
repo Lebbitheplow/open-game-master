@@ -20,11 +20,15 @@ html[data-theme-ornaments="true"] .theme-ornaments { display: block; }
    maker cuts them: turned by 90 degrees instead, Forge's ember gem lay on
    its side at the top right. --theme-corner-flip is -1 for a separate piece
    and 1 for a crop (themeArtStyle sets it). The bottom pair are flipped top
-   to bottom, so their shadow's offset flips with them and still falls down. */
+   to bottom, so their shadow's offset flips with them and still falls down.
+   A theme with a lower corner piece (cornerLower, the bottom left as
+   painted) shows that in the bottom pair the right way up instead:
+   themeArtStyle then sets --theme-corner-lower-flip to 1 and gives
+   --theme-corner-lower-image that piece; otherwise both repeat the corner. */
 .theme-ornaments > :nth-child(1) { top: 0; left: 0; }
 .theme-ornaments > :nth-child(2) { top: 0; right: 0; transform: scale(var(--theme-corner-flip, -1), 1); background-position: var(--theme-corner-2-position, center); }
-.theme-ornaments > :nth-child(3) { bottom: 0; right: 0; transform: scale(var(--theme-corner-flip, -1)); background-position: var(--theme-corner-3-position, center); --ornament-shadow-flip: var(--theme-corner-flip, -1); }
-.theme-ornaments > :nth-child(4) { bottom: 0; left: 0; transform: scale(1, var(--theme-corner-flip, -1)); background-position: var(--theme-corner-4-position, center); --ornament-shadow-flip: var(--theme-corner-flip, -1); }
+.theme-ornaments > :nth-child(3) { bottom: 0; right: 0; transform: scale(var(--theme-corner-flip, -1), var(--theme-corner-lower-flip, var(--theme-corner-flip, -1))); background-image: var(--theme-corner-lower-image, var(--theme-art-corner, none)); background-position: var(--theme-corner-3-position, center); --ornament-shadow-flip: var(--theme-corner-lower-flip, var(--theme-corner-flip, -1)); }
+.theme-ornaments > :nth-child(4) { bottom: 0; left: 0; transform: scale(1, var(--theme-corner-lower-flip, var(--theme-corner-flip, -1))); background-image: var(--theme-corner-lower-image, var(--theme-art-corner, none)); background-position: var(--theme-corner-4-position, center); --ornament-shadow-flip: var(--theme-corner-lower-flip, var(--theme-corner-flip, -1)); }
 .theme-ornaments[data-surface="lobby"] {
   inset: var(--theme-lobby-ornament-inset, -34px);
   z-index: 2;

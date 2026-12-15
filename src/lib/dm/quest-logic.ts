@@ -34,6 +34,30 @@ export function normalizeQuestStatus(raw: unknown): QuestStatus {
   return QUEST_STATUSES.includes(raw as QuestStatus) ? (raw as QuestStatus) : "active";
 }
 
+// A line that is filler, not a step: more dots than letters ("We ... ....?",
+// ".. …..?"). A small model wrote a quest's steps that way when its thought
+// was cut short, and they replaced the quest's real objective on the party's
+// log (live table of 2026-12-12).
+const FILLER = /\.{2,}|…/;
+
+export function fillerLine(text: string): boolean {
+  const dots = (text.match(/[.…]/g) ?? []).length;
+  const letters = (text.match(/[\p{L}\p{N}]/gu) ?? []).length;
+  return FILLER.test(text) && dots >= letters;
+}
+
+// A step as the log shows it: the filler a line trails off into is no part
+// of it ("Accept the job … … ……" is "Accept the job").
+function withoutTrailingFiller(text: string): string {
+  return text.replace(/(?:\s*(?:\.{2,}|…))+\s*[?!]?\s*$/u, "").trim() || text;
+}
+
+// Whether a list sent as a quest's objectives holds any such line: the list
+// was not written whole, and the quest's steps are not replaced by it.
+export function garbledObjectives(raw: unknown): boolean {
+  return Array.isArray(raw) && raw.some((item) => typeof item === "string" && fillerLine(item));
+}
+
 // Objectives from the wire: objects keep their id and tick, and a string is
 // a line of the list. Against the list a quest already has (`previous`), a
 // line whose text is one of its objectives is that objective, its id and
@@ -64,8 +88,8 @@ export function normalizeObjectives(raw: unknown, previous: QuestObjective[] = [
   const out: QuestObjective[] = [];
   for (const item of items) {
     if (typeof item === "string") {
-      const text = item.trim().slice(0, QUEST_OBJECTIVE_MAX);
-      if (!text) {
+      const text = withoutTrailingFiller(item.trim()).slice(0, QUEST_OBJECTIVE_MAX);
+      if (!text || fillerLine(item)) {
         continue;
       }
       const same = previous.find((objective) => !kept.has(objective.id) && textKey(objective.text) === textKey(text));
