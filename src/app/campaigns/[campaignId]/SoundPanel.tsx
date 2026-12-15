@@ -93,7 +93,7 @@ function LayerRow({ layer, ambience }: { layer: AmbienceLayerName; ambience: Amb
       <div className="flex items-center gap-3">
         <span className="sound-layer-art">
           {cue ? (
-            <GameIcon icon={{ kind: "glyph", key: `cue-${cue.id}` }} size="size-11" />
+            <GameIcon icon={{ kind: "glyph", key: `cue-${cue.glyph ?? cue.id}` }} size="size-11" />
           ) : (
             <GameIcon icon={{ kind: "glyph", key: "tab-ambience" }} size="size-11" className="opacity-40" />
           )}
@@ -274,7 +274,7 @@ function Pickers({ ambience, steering }: { ambience: AmbienceAudio; steering: So
         {cues.map((cue) => (
           <CueTile
             key={cue.id}
-            glyph={`cue-${cue.id}`}
+            glyph={`cue-${cue.glyph ?? cue.id}`}
             label={t(cue.label)}
             on={tab !== "sting" && current === cue.id}
             available={Boolean(ambience.tracks[cue.id]?.length)}

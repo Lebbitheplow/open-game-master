@@ -54,7 +54,7 @@ await test("The model's move_party with a scene off the list still moves the par
 
 await test("The sky and the clock are not kinds of place: they stay sounds, the weather's own.", async () => {
   const { cueIds, sceneIds } = await import("../src/lib/ambience/catalog.ts");
-  for (const bed of ["rain", "storm", "wind", "night"]) {
+  for (const bed of ["rain", "storm", "wind", "snowstorm", "night"]) {
     assert.ok(cueIds("bed").includes(bed), `${bed} is still a bed`);
     assert.ok(!sceneIds().includes(bed), `${bed} is not a scene`);
   }
@@ -285,7 +285,10 @@ await test("Every kind that rules a settlement out is one of the game's kinds of
   assert.deepEqual(UNSETTLED_SCENES.filter((id) => !kinds.includes(id)), [], "a kind listed as wild or underground is no longer a kind of place");
   assert.deepEqual(
     kinds.filter((id) => sceneHoldsSettlement(id)).sort(),
-    ["arcane", "city", "crowd", "forge", "keep", "library", "market", "tavern", "temple", "town"],
+    [
+      "arcane", "castle_hall", "city", "crowd", "forge", "harbour", "keep", "library", "market", "prison",
+      "tavern", "tavern_quiet", "temple", "town",
+    ],
     "a new kind of place has to be put on one side: wild or underground (UNSETTLED_SCENES), or somewhere a settlement may stand",
   );
   for (const none of [null, undefined, ""]) {

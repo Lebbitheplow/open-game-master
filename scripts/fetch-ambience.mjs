@@ -73,7 +73,7 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { register } from "node:module";
-import { acceptLicense, admit, cutArgs, cutOf, durationOk, pieceKey, redistributable } from "./lib/ambience-gate.mjs";
+import { acceptLicense, admit, cutArgs, cutOf, durationOk, pieceKey, redistributable, verifiedRecording } from "./lib/ambience-gate.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
@@ -626,7 +626,7 @@ async function download(url, destination) {
     throw new Error(`download answered ${response.status}`);
   }
   const buffer = Buffer.from(await response.arrayBuffer());
-  if (buffer.length < MIN_BYTES) {
+  if (!verifiedRecording(url, buffer) && buffer.length < MIN_BYTES) {
     throw new Error(`file is only ${buffer.length} bytes`);
   }
   writeFileSync(destination, buffer);

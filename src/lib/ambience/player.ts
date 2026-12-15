@@ -212,6 +212,15 @@ export class AmbiencePlayer {
   // reused rather than one made per sound, because each stays registered
   // with the output router for as long as it exists.
   sting(cueId: string) {
+    // An older pack can still play the cue this event used before the
+    // specialised effects shipped. A missing manual effect stays silent.
+    if (!this.tracks[cueId]?.length) {
+      if (cueId === "spell_acid" || cueId === "spell_poison") {
+        cueId = "spell_dark";
+      } else if (cueId === "spell_psychic" || cueId === "teleport") {
+        cueId = "magic_cast";
+      }
+    }
     const url = this.tracks[cueId]?.[0];
     if (!url || !this.unlocked || this.levels.muted) {
       return;
@@ -356,6 +365,10 @@ export class AmbiencePlayer {
 
   private setLayer(name: AmbienceLayerName, cueId: string | null) {
     const layer = this.layers[name];
+    // Snow in a gale used to play wind. Keep that for pre-snowstorm packs.
+    if (cueId === "snowstorm" && !this.tracks.snowstorm?.length) {
+      cueId = "wind";
+    }
     const urls = cueId ? this.tracks[cueId] ?? [] : [];
     const resolved = urls.length ? cueId : null;
     if (resolved === layer.cueId) {

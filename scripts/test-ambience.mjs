@@ -47,6 +47,15 @@ test("every cue is complete and uniquely named", () => {
   }
 });
 
+test("the old roar stays eldritch and the natural calls have distinct ids", () => {
+  assert.match(cueById("roar").label, /eldritch/i);
+  for (const id of ["beast_roar", "dragon_roar", "group_battle_cry", "evil_laugh"]) {
+    assert.equal(cueById(id)?.layer, "sting");
+  }
+  assert.equal(underSky("harbour", "storm"), "storm");
+  assert.equal(underSky("tavern_quiet", "storm"), "tavern_quiet");
+});
+
 test("lookup respects the layer", () => {
   assert.equal(cueById("tavern")?.layer, "bed");
   assert.equal(cueById("battle")?.layer, "music");
@@ -138,8 +147,16 @@ console.log(`ambience: ${passed} tests passed`);
 const { nextTrackFile, parseManifest, parseTrackFile } = await import("../src/lib/ambience/library.ts");
 const { buildPack, installPack, readPack } = await import("../src/lib/ambience/pack.ts");
 const { AmbiencePlayer, CROSSFADE_MS, DUCK } = await import("../src/lib/ambience/player.ts");
-const { acceptLicense, admit, durationOk, redistributable, relevant, spokenWord } = await import("./lib/ambience-gate.mjs");
+const { acceptLicense, admit, durationOk, redistributable, relevant, spokenWord, verifiedRecording } = await import("./lib/ambience-gate.mjs");
 const { packable } = await import("../src/lib/ambience/pack.ts");
+
+test("a short edited clip must match its pin before it can bypass the download size check", () => {
+  const url = "https://example.org/clip.opus";
+  const pin = url + "#sha256=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+  assert.equal(verifiedRecording(url, Buffer.from("abc")), false);
+  assert.equal(verifiedRecording(pin, Buffer.from("abc")), true);
+  assert.throws(() => verifiedRecording(pin, Buffer.from("xyz")), /differs/);
+});
 
 test("a track file names its cue and its take", () => {
   assert.deepEqual(parseTrackFile("tavern.mp3"), { cueId: "tavern", variant: 1, extension: ".mp3" });
@@ -389,6 +406,20 @@ function makePlayer(options = {}) {
 }
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+test("older packs retain their spell sounds until a specific take is available", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  const tracks = { magic_cast: ["cast.opus"], spell_dark: ["dark.opus"] };
+  player.setTracks(tracks);
+  player.sting("spell_acid");
+  player.sting("teleport");
+  assert.deepEqual(fake.made.map((audio) => audio.src), ["dark.opus", "cast.opus"]);
+  player.setTracks({ ...tracks, spell_acid: ["acid.opus"] });
+  player.sting("spell_acid");
+  assert.equal(fake.made.at(-1).src, "acid.opus");
+});
 
 await (async () => {
   const { player, fake, advance } = makePlayer();

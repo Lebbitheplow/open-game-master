@@ -3,7 +3,7 @@
 //
 // A cue is a thing that happens in the fiction ("a tavern", "a fight", "a
 // thunderclap"). What plays for it is a file under public/ambience, fetched
-// by scripts/fetch-ambience.mjs from public-domain and CC0 sources. Naming
+// by scripts/fetch-ambience.mjs from credited sources. Naming
 // the cue rather than the file is what makes the rest of the system
 // possible: the AI DM picks a cue, a person picks a cue, the engine infers
 // a cue from a place description, and none of the three has to know what is
@@ -16,11 +16,13 @@ export type AmbienceLayer = "bed" | "music" | "sting";
 
 export type AmbienceCue = {
   id: string;
+  // Related cues share the painted glyph of an existing cue.
+  glyph?: string;
   layer: AmbienceLayer;
   // What the DM console and the volume tooltip call it.
   label: string;
   // One line describing what a player hears. Written for a person choosing
-  // from a list, and handed to the model as the tool argument's description.
+  // from a list, including the distinctions behind similar cue names.
   blurb: string;
   // Plain words for the sound, which scripts/fetch-ambience.mjs adds to its
   // search of the sound archives after `search`. Nothing reads a place or a
@@ -40,7 +42,7 @@ export type AmbienceCue = {
   // Music only: how loud the bed sits under this cue, 0..1. A fight's music
   // leads and the room stays behind it; unset is the bed at its own level.
   bedUnder?: number;
-  // Beds only: the recording carries a tune of its own (the tavern's lute
+  // Beds only: a pack can carry a tune of its own (the old tavern's lute
   // and singing). Under a fight's music it falls silent, because two tunes
   // at once is what #929 heard: the tavern still playing under the battle.
   tune?: boolean;
@@ -53,6 +55,18 @@ export type AmbienceCue = {
 };
 
 // ---- beds: where the party is ----
+
+// The label also supplies a plain search term if an operator wants
+// another take. Each effect has its own id even when the artwork is shared.
+function sound(layer: "bed" | "sting", id: string, label: string, glyph: string, blurb: string, gain: number, startle = false): AmbienceCue {
+  const words = label.toLowerCase();
+  return {
+    id, layer, label, glyph, blurb, gain,
+    keywords: words.split(" "),
+    search: [words + (layer === "bed" ? " ambience" : " sound effect")],
+    ...(startle ? { startle } : {}),
+  };
+}
 
 const BEDS: AmbienceCue[] = [
   {
@@ -99,7 +113,7 @@ const BEDS: AmbienceCue[] = [
     id: "mine",
     layer: "bed",
     label: "Mine",
-    blurb: "Timbers under strain, a pick working somewhere below.",
+    blurb: "Spaced metal blows and bright distant water drips.",
     keywords: ["mine", "mineshaft", "shaft", "quarry", "excavation", "seam"],
     search: ["mine ambience pickaxe", "underground mine ambience"],
     gain: 0.45,
@@ -109,7 +123,7 @@ const BEDS: AmbienceCue[] = [
     id: "ruins",
     layer: "bed",
     label: "Ruins",
-    blurb: "Wind through broken walls and whatever nests in them.",
+    blurb: "Crows call over rising gusts of wind.",
     keywords: ["ruin", "ruins", "ruined", "rubble", "derelict", "abandoned", "overgrown"],
     search: ["ruins ambience wind", "abandoned stone ruins ambience"],
     gain: 0.45,
@@ -139,7 +153,7 @@ const BEDS: AmbienceCue[] = [
     id: "deep_forest",
     layer: "bed",
     label: "Night forest",
-    blurb: "Owls, insects, and branches that are probably the wind.",
+    blurb: "Crickets, owl and distant eerie cackling over a windy wash.",
     keywords: ["dark forest", "deep wood", "old forest", "night forest", "blackwood"],
     search: ["night forest ambience owls", "forest at night ambience insects"],
     gain: 0.5,
@@ -179,7 +193,7 @@ const BEDS: AmbienceCue[] = [
     id: "mountain",
     layer: "bed",
     label: "Mountains",
-    blurb: "Thin high wind over bare rock.",
+    blurb: "Strong gusts sweep past on an exposed ridge.",
     keywords: ["mountain", "peak", "summit", "ridge", "cliff", "crag", "pass", "highland"],
     search: ["mountain wind ambience", "high altitude wind ambience"],
     gain: 0.5,
@@ -209,7 +223,7 @@ const BEDS: AmbienceCue[] = [
     id: "river",
     layer: "bed",
     label: "River",
-    blurb: "Water moving steadily past a bank.",
+    blurb: "Steady close clear stream with bright bubbling.",
     keywords: ["river", "stream", "brook", "creek", "ford", "riverbank", "rapids"],
     search: ["river ambience flowing water", "stream ambience loop"],
     gain: 0.5,
@@ -298,13 +312,13 @@ const BEDS: AmbienceCue[] = [
   {
     id: "tavern",
     layer: "bed",
-    label: "Tavern",
-    blurb: "Fire, mugs, low talk, and someone murdering a lute.",
+    label: "Busy tavern",
+    blurb: "Close conversations and clinking dishes over a hearth.",
     keywords: ["tavern", "inn", "alehouse", "pub", "bar", "common room", "taproom", "hearth"],
     search: ["medieval tavern ambience", "inn ambience fire crowd"],
     gain: 0.45,
     tune: true,
-    prompt: "medieval tavern ambience, crackling fireplace, clinking mugs, low chatter and laughter, a distant lute, no song, field recording texture, seamless loop",
+    prompt: "medieval tavern ambience, crackling fireplace, clinking mugs, low chatter and laughter, busy voices, no music, field recording texture, seamless loop",
   },
   {
     id: "camp",
@@ -319,8 +333,8 @@ const BEDS: AmbienceCue[] = [
   {
     id: "keep",
     layer: "bed",
-    label: "Great hall",
-    blurb: "A big fire in a bigger room, banners moving in the draught.",
+    label: "Keep hearth",
+    blurb: "A fire crackles close by in the draught.",
     keywords: ["keep", "castle", "hall", "fortress", "citadel", "throne", "manor", "stronghold", "palace"],
     search: ["great hall ambience fire", "castle hall ambience"],
     gain: 0.4,
@@ -406,6 +420,20 @@ const BEDS: AmbienceCue[] = [
     gain: 0.5,
     prompt: "summer night ambience, crickets, an owl, light breeze, distant frogs, no music, no melody, field recording texture, seamless loop",
   },
+  sound("bed", "tavern_quiet", "Quiet tavern", "tavern", "A crackling hearth with a few voices in the background.", 0.4),
+  sound("bed", "castle_hall", "Castle hall", "keep", "Hearth and footsteps echoing around a large room.", 0.4),
+  sound("bed", "battlefield", "Battlefield", "battle", "Echoing shouts, occasional clanging blows and distant steps.", 0.4),
+  sound("bed", "battlefield_aftermath", "Battlefield aftermath", "crow", "Cawing birds over wind and fire.", 0.4),
+  sound("bed", "harbour", "Harbour", "ship", "Water sloshing and gulls calling over distant movement.", 0.4),
+  sound("bed", "prison", "Prison", "chain", "Rumble, short chain shake, metal gate, echoing steps.", 0.4),
+  sound("bed", "seaside_cave", "Seaside cave", "cave", "Heavy surf-like rush and individual bright splashes with a low hollow rumble.", 0.4),
+  sound("bed", "volcano", "Volcano", "spell_fire", "Deep liquid glugs over bass rumble.", 0.4),
+  sound("bed", "infernal", "Infernal realm", "dread", "Dark rattling otherworldly drone with distant cries and skittering.", 0.4),
+  sound("bed", "enchanted_forest", "Enchanted forest", "forest", "Clear babbling brook with high chirps.", 0.4),
+  sound("bed", "eldritch", "Eldritch depths", "arcane", "A submerged growl swirls beneath an unearthly drone.", 0.4),
+  sound("bed", "haunted_house", "Haunted house", "graveyard", "Slow creaks and approaching footsteps on the wind.", 0.4),
+  sound("bed", "carriage", "Carriage", "travel", "Hoofbeats and the clatter of wheels with a voice in the distance.", 0.4),
+  sound("bed", "snowstorm", "Snowstorm", "tundra", "Gusts rise in waves with a high, icy whistle.", 0.4),
 ];
 
 // ---- music: what the scene is doing to them ----
@@ -560,7 +588,7 @@ const STINGS: AmbienceCue[] = [
     id: "door_creak",
     layer: "sting",
     label: "Door creaks open",
-    blurb: "Slowly, and not by anyone's hand.",
+    blurb: "Low wooden groan in two parts.",
     keywords: ["creak", "creaking door", "swings open"],
     search: ["creaking door sound effect", "old wooden door creak"],
     gain: 0.7,
@@ -568,10 +596,10 @@ const STINGS: AmbienceCue[] = [
   {
     id: "roar",
     layer: "sting",
-    label: "Monster roar",
-    blurb: "Something large announcing itself.",
-    keywords: ["roar", "bellow", "shriek", "screech"],
-    search: ["monster roar sound effect", "beast roar sound"],
+    label: "Eldritch moan",
+    blurb: "An alien, otherworldly call from something in the dark.",
+    keywords: ["eldritch", "otherworldly", "alien"],
+    search: ["eldritch creature moan", "alien creature call"],
     gain: 0.7,
     startle: true,
   },
@@ -606,7 +634,7 @@ const STINGS: AmbienceCue[] = [
     id: "gong",
     layer: "sting",
     label: "Gong",
-    blurb: "For arrivals nobody wanted.",
+    blurb: "One deep metal strike rings out for several seconds.",
     keywords: ["gong", "struck", "resounds"],
     search: ["gong sound effect", "large gong strike"],
     gain: 0.7,
@@ -683,7 +711,7 @@ const STINGS: AmbienceCue[] = [
     id: "chain",
     layer: "sting",
     label: "Chains",
-    blurb: "Something is being let off a chain, or put back on one.",
+    blurb: "A chain rattles fast and stops with a sharp clink.",
     keywords: ["chains", "shackles", "manacles", "dragged chain"],
     search: ["chains rattling sound effect", "heavy chain drag sound"],
     gain: 0.7,
@@ -714,7 +742,7 @@ const STINGS: AmbienceCue[] = [
     id: "hit_ranged",
     layer: "sting",
     label: "Arrow strikes",
-    blurb: "A shot finds its mark.",
+    blurb: "Small rush of air into a woody strike.",
     keywords: ["arrow strikes", "bolt strikes"],
     search: ["arrow impact sound effect", "arrow hit sound"],
     gain: 0.55,
@@ -723,7 +751,7 @@ const STINGS: AmbienceCue[] = [
     id: "hit_crit",
     layer: "sting",
     label: "Critical hit",
-    blurb: "A blow that changes the fight.",
+    blurb: "Very short deep thump with a metallic edge.",
     keywords: ["critical hit", "devastating blow"],
     search: ["heavy impact hit sound effect", "big sword impact sound"],
     gain: 0.7,
@@ -777,7 +805,7 @@ const STINGS: AmbienceCue[] = [
     id: "spell_dark",
     layer: "sting",
     label: "Dark spell",
-    blurb: "Something cold drawn out of someone.",
+    blurb: "Supernatural hissing moan trailing into cavernous echo.",
     keywords: ["necrotic", "withering"],
     search: ["dark magic whisper sound effect", "necrotic magic sound"],
     gain: 0.6,
@@ -786,7 +814,7 @@ const STINGS: AmbienceCue[] = [
     id: "heal",
     layer: "sting",
     label: "Healing",
-    blurb: "Warmth returning.",
+    blurb: "Warm airy choir and bright rising chime.",
     keywords: ["wounds close", "healed"],
     search: ["healing magic chime sound effect", "soft magic heal sound"],
     gain: 0.55,
@@ -804,7 +832,7 @@ const STINGS: AmbienceCue[] = [
     id: "door_locked",
     layer: "sting",
     label: "Locked door",
-    blurb: "A handle that will not turn.",
+    blurb: "Clean two-part metallic catch.",
     keywords: ["locked door", "rattles the handle"],
     search: ["locked door handle rattle sound effect", "door locked sound"],
     gain: 0.6,
@@ -836,6 +864,69 @@ const STINGS: AmbienceCue[] = [
     search: ["soft notification chime sound effect", "short bell chime"],
     gain: 0.4,
   },
+  sound("sting", "beast_roar", "Beast roar", "roar", "A low grunt swells into a full, throaty animal roar.", 0.65, true),
+  sound("sting", "dragon_roar", "Dragon roar", "roar", "A hiss gives way to a short, rasping reptilian roar.", 0.65, true),
+  sound("sting", "beast_growl", "Beast growl", "wolf_howl", "A dog growls and pants, then sneezes.", 0.65),
+  sound("sting", "monster_snarl", "Monster snarl", "roar", "A wet snarl ends in a rasp.", 0.65, true),
+  sound("sting", "undead_groan", "Undead groan", "death", "A pained moaning bellow.", 0.65),
+  sound("sting", "wings_large", "Large wings", "wind", "Three deep, regular air beats.", 0.65),
+  sound("sting", "horse_neigh", "Horse neigh", "travel", "A loud rising clear horse neigh and snort.", 0.65),
+  sound("sting", "serpent_hiss", "Serpent hiss", "swamp", "Sharp rhythmic snake-like hiss.", 0.65),
+  sound("sting", "insect_swarm", "Insect swarm", "jungle", "Dense swarm buzz with close flybys.", 0.65),
+  sound("sting", "monster_screech", "Monster screech", "roar", "A fierce, raspy shriek dies away into a rumble.", 0.5, true),
+  sound("sting", "giant_footsteps", "Giant footsteps", "thud", "Two distant booms leave a long rumbling echo.", 0.65),
+  sound("sting", "bones_rattle", "Bones rattle", "crypt", "Dry clattering heap of hard objects scraping and tumbling.", 0.65),
+  sound("sting", "evil_laugh", "Evil laugh", "dread", "A low, wheezing chuckle.", 0.65),
+  sound("sting", "footsteps_approaching", "Approaching footsteps", "dungeon", "Slow weighty steps with a cavernous echo, growing louder.", 0.65),
+  sound("sting", "footsteps_running", "Running footsteps", "chase", "Quick crunchy footfalls.", 0.65),
+  sound("sting", "door_knock", "Door knock", "door_slam", "Three hollow evenly spaced knocks.", 0.65),
+  sound("sting", "lock_unlock", "Lock opens", "door_locked", "Latch turns, rattles and engages.", 0.65),
+  sound("sting", "chest_open", "Chest open", "coin", "Heavy mechanism clicks in two stages.", 0.65),
+  sound("sting", "trap_trigger", "Trap trigger", "door_secret", "Short mechanical clack.", 0.65),
+  sound("sting", "stone_collapse", "Stone collapse", "ruins", "Bass rumble, then tumbling stone-like impacts.", 0.65),
+  sound("sting", "glass_break", "Glass break", "hit_crit", "Dramatic sheet of glass shattering and scattering.", 0.65),
+  sound("sting", "wood_break", "Wood break", "door_slam", "A sharp crack followed by little hard fragments.", 0.65),
+  sound("sting", "branch_snap", "Branch snap", "forest", "One crisp woody snap with a tiny rattle.", 0.65),
+  sound("sting", "bush_rustle", "Bush rustle", "deep_forest", "Leaves rustle suddenly nearby.", 0.65),
+  sound("sting", "portcullis", "Portcullis", "keep", "Gate-like rattle then a separate final slam.", 0.65),
+  sound("sting", "earth_rumble", "Earth rumble", "mountain", "A thin whine over a distant rumble.", 0.65),
+  sound("sting", "bridge_creak", "Bridge creak", "door_creak", "Low wood strains and knocks in several rough creaks.", 0.65),
+  sound("sting", "water_drip", "Water drip", "splash", "Two plinks hanging in a very long high echo.", 0.65),
+  sound("sting", "parchment_unroll", "Parchment unroll", "library", "Paper-like shuffle and a light tap.", 0.65),
+  sound("sting", "arrow_release", "Arrow released", "hit_ranged", "A short tight swish and tick.", 0.65),
+  sound("sting", "shield_block", "Shield block", "sword_clash", "One very clear metal blow with bright ring.", 0.65),
+  sound("sting", "blade_draw", "Blade draw", "sword_clash", "Bright metal scrape into a sharp ring.", 0.65),
+  sound("sting", "armor_clatter", "Armor clatter", "chain", "Several clangs as metal hits the ground.", 0.65),
+  sound("sting", "body_fall", "Body fall", "thud", "A heavy thump and a shuffle.", 0.65),
+  sound("sting", "heavy_impact", "Heavy impact", "hit_melee", "Single meaty hard hit.", 0.65),
+  sound("sting", "whip_crack", "Whip crack", "swing_miss", "Brief airy sweep and loud snapping report.", 0.65),
+  sound("sting", "explosion", "Explosion", "spell_fire", "Very forceful burst with low rumble and trailing debris.", 0.5),
+  sound("sting", "battle_cry", "Battle cry", "battle", "A brief, distant shout from a few fighters.", 0.65),
+  sound("sting", "group_battle_cry", "Group battle cry", "battle", "A handful of low voices shout together.", 0.65),
+  sound("sting", "portal_open", "Portal open", "arcane", "Shimmering synth chord swells and sweeps upward.", 0.65),
+  sound("sting", "teleport", "Teleport", "magic_cast", "Sharp rising rushing shriek then dispersing air.", 0.5),
+  sound("sting", "spell_shield", "Magic shield", "spell_radiant", "A low musical hum under a rising, ghostly moan.", 0.65),
+  sound("sting", "spell_dispel", "Dispel magic", "magic_cast", "A reversed shimmer dissolving into a puff of air.", 0.65),
+  sound("sting", "spell_psychic", "Psychic spell", "dread", "Indistinct whispers under a high, eerie whine.", 0.5),
+  sound("sting", "spell_acid", "Acid spell", "splash", "A hot sizzle with little pops.", 0.5),
+  sound("sting", "spell_poison", "Poison spell", "swamp", "A pressurised hiss escapes in pulses.", 0.5),
+  sound("sting", "spell_summon", "Summoning", "magic_cast", "Shimmer and whoosh resolving to deep bass.", 0.65),
+  sound("sting", "spell_transform", "Transformation", "arcane", "Wet bubbling passes into a throaty growl.", 0.65),
+  sound("sting", "curse", "Curse", "spell_dark", "Distant chanting and breathy whispers over a throbbing bass.", 0.65),
+  sound("sting", "divine_presence", "Divine presence", "temple", "A rising choir over a shining chime.", 0.65),
+  sound("sting", "magic_pulse", "Magic pulse", "magic_cast", "One breathy ringing shimmer.", 0.65),
+  sound("sting", "whisper_distant", "Distant whispers", "mystery", "Several distant unsettling childlike voices and squeals.", 0.65),
+  sound("sting", "breathing_close", "Close breathing", "heartbeat", "Several close human pants with audible air noise.", 0.65),
+  sound("sting", "laughter_creepy", "Echoing laugh", "dread", "Man inhales sharply then laughs with a long echo.", 0.65),
+  sound("sting", "horror_sting", "Horror sting", "scream_close", "A mass of spectral screaming voices rises and dies away.", 0.5, true),
+  sound("sting", "ominous_boom", "Ominous boom", "thunder", "Descending bass pulse with a tremulous deep tail.", 0.65),
+  sound("sting", "crying_distant", "Distant crying", "sorrow", "Two wavering sobs from far away.", 0.65),
+  sound("sting", "banshee_wail", "Banshee wail", "scream", "Shrill scream spirals down in echoes.", 0.5, true),
+  sound("sting", "scratching", "Scratching", "crypt", "Three scraping, almost rattling strokes.", 0.65),
+  sound("sting", "crowd_gasp", "Crowd gasp", "crowd", "Several voices gasp at once.", 0.65),
+  sound("sting", "crowd_cheer", "Crowd cheer", "festive", "Clear audience applause with loud cheers and whistles.", 0.65),
+  sound("sting", "crowd_panic", "Crowd panic", "crowd", "Distant shrieks in a wash of raised voices.", 0.65),
+  sound("sting", "human_gasp", "Human gasp", "scream", "One long, breathy gasp.", 0.65),
 ];
 
 export const AMBIENCE_CUES: AmbienceCue[] = [...BEDS, ...MUSIC, ...STINGS];
@@ -867,10 +958,10 @@ export function cueOptions(layer: AmbienceLayer): Array<{ value: string; label: 
 
 // The beds that name a kind of place: what move_party, update_location and
 // the map tools offer as a place's scene. The sky and the clock are left
-// out: rain, storm and wind follow the campaign's weather by themselves
+// out: rain, storms and wind follow the campaign's weather by themselves
 // (followWeatherAmbience), and a place stored as one would replay it after
 // the sky cleared.
-const NOT_PLACES = new Set(["wind", "rain", "storm", "night"]);
+const NOT_PLACES = new Set(["snowstorm", "wind", "rain", "storm", "night"]);
 
 // How loud a bed plays under the music on top of it, 0..1. Music that sets
 // bedUnder (a fight's) leads: an ordinary bed drops to that, and a bed with

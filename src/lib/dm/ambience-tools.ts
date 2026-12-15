@@ -58,7 +58,7 @@ export const ambienceTools: ToolDef[] = [
           bed: {
             type: "string",
             enum: [...cueIds("bed"), SILENCE],
-            description: "Where they are.",
+            description: "Where they are. Use tavern for busy chatter, tavern_quiet for a fireside conversation, battlefield for fighting and battlefield_aftermath for crows and embers.",
           },
           music: {
             type: "string",
@@ -84,7 +84,12 @@ export const ambienceTools: ToolDef[] = [
         type: "object",
         additionalProperties: false,
         properties: {
-          cue: { type: "string", enum: cueIds("sting") },
+          cue: {
+            type: "string",
+            enum: cueIds("sting"),
+            description:
+              "Use beast_roar for lions and other beasts, dragon_roar for dragons, and roar only for an eldritch creature’s alien moan. group_battle_cry is a few voices. Combat already plays hits, spells and healing.",
+          },
         },
         required: ["cue"],
       },
