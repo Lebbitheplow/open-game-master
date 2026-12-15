@@ -127,9 +127,6 @@ export function themePalette(colors: ThemeColors, mode: Mode): Palette {
   return Object.fromEntries(Object.entries(shades).map(([name, shade]) => [name, hexOf(shade)]));
 }
 
-// The label every painted key carries (theme-materials.css, theme-session.css).
-export const KEY_LABEL = "#f4f4da";
-
 // The painted surfaces that have a fixed colour in the shared stylesheets or
 // in a built-in theme's own: the send key's green, the main key's brown, the
 // gold fittings. A recoloured theme sets every one from its own two colours.

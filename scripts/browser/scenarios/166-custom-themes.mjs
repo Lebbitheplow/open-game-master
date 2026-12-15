@@ -168,7 +168,7 @@ export default {
       }
       await page.evaluate(() => { document.documentElement.dataset.theme = "dark"; });
       if (t.touch) {
-        const small = await editor.evaluate((node, min) => [...node.querySelectorAll("button, input:not([type=file]), summary")]
+        const small = await editor.evaluate((node, min) => [...node.querySelectorAll("a, button, input:not([type=file]), summary")]
           .filter((control) => control.offsetHeight && control.offsetHeight < min)
           .map((control) => `${control.getAttribute("aria-label") ?? control.textContent?.trim().slice(0, 30)} ${control.offsetHeight}px`), MIN);
         check(small.length === 0, `controls under 40px: ${small.join("; ")}`);

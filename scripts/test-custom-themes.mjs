@@ -370,6 +370,13 @@ try {
 
 // ---- the guide ----
 
+test("the editor links to the player guide, where the guide is", () => {
+  const editor = readFileSync(new URL("../src/app/workshop/themes/ThemeEditor.tsx", import.meta.url), "utf8");
+  const linked = /open-game-master\/blob\/main\/(docs\/[^"]+)"/.exec(editor)?.[1];
+  assert.ok(linked, "the theme editor has no link to the guide");
+  assert.match(readFileSync(new URL(`../${linked}`, import.meta.url), "utf8"), /^# Make art for your own theme/);
+});
+
 test("the player guide carries the same prompts the editor copies", () => {
   const guide = readFileSync(new URL("../docs/custom-themes.md", import.meta.url), "utf8").replaceAll("\r\n", "\n");
   for (const [slot, prompt] of Object.entries(THEME_PROMPTS)) assert.ok(guide.includes(prompt), `docs/custom-themes.md has another prompt for ${slot}`);

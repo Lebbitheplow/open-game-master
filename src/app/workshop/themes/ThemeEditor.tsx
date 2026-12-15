@@ -22,6 +22,8 @@ import { useT } from "@/lib/locale";
 import { readAppearanceChoice, setThemePanelOpen, useThemePrefs, wearCustomTheme } from "@/lib/theme-mode";
 import { ui } from "@/lib/ui";
 
+const ART_GUIDE = "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/custom-themes.md";
+
 // One theme, open: its name, its two colours and its pictures, beside a
 // sample that follows every change. Each part can go back to the original by
 // itself, and nothing reaches a table until Save.
@@ -171,7 +173,12 @@ export function ThemeEditor({ workshopId, theme, onBack, onSaved }: { workshopId
           </div>
 
           <div className="space-y-2" data-tour="themes-pictures">
-            <FieldLabel>{t("Pictures")}</FieldLabel>
+            <div className="flex flex-wrap items-center justify-between gap-x-3">
+              <FieldLabel>{t("Pictures")}</FieldLabel>
+              <a href={ART_GUIDE} target="_blank" rel="noreferrer" className="inline-flex items-center text-xs text-amber-200 underline pointer-coarse:min-h-10">
+                {t("How to make the art")}
+              </a>
+            </div>
             {SLOTS.map(slotFor)}
             <details className="rounded-lg border border-stone-700/60 px-3">
               <summary className="flex min-h-11 cursor-pointer items-center text-sm text-stone-300">{t("More pictures: corners and daytime")}</summary>
