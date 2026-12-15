@@ -407,6 +407,15 @@ function makePlayer(options = {}) {
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
+test("a gale in snow falls back to wind on an older pack", () => {
+  const { player, fake } = makePlayer();
+  player.setTracks({ wind: ["wind.opus"] });
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.setUnlocked(true);
+  player.setScene("snowstorm", null);
+  assert.equal(fake.made[0]?.src, "wind.opus");
+});
+
 test("older packs retain their spell sounds until a specific take is available", () => {
   const { player, fake } = makePlayer();
   player.setUnlocked(true);

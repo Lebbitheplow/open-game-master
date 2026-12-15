@@ -138,7 +138,7 @@ await test("The rain stops when the sky clears, and the place's own sound comes 
   await world.invoke("set_weather", { sky: "storm" });
   assert.equal(getAmbience(world.campaignId).bed, "storm");
   await world.invoke("set_weather", { sky: "snow" });
-  assert.equal(getAmbience(world.campaignId).bed, "wind", "the storm's gale blows on through the snow");
+  assert.equal(getAmbience(world.campaignId).bed, "snowstorm", "the storm's gale now drives the snow");
   await world.invoke("set_weather", { sky: "snow", wind: "calm" });
   assert.equal(getAmbience(world.campaignId).bed, "forest", "snow falls quietly: the storm does not play on");
   await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
