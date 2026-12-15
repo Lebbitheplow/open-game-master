@@ -39,16 +39,17 @@ export const APPEARANCE_THEMES = [
     baseStyle: "celestial",
     art: {
       texture: "/assets/themes/arcane/indigo-stone-v1.webp",
-      frame: "/assets/themes/arcane/celestial-brass-frame-v1.webp",
+      frame: "/assets/themes/arcane/celestial-brass-frame-v2.webp",
       corner: "/assets/themes/arcane/astral-brass-clasp-v1.webp",
       backdrop: "/assets/themes/arcane/astral-observatory-v1.webp",
     },
     artDay: {
       texture: "/assets/themes/arcane/lavender-marble-v1.webp",
-      frame: "/assets/themes/arcane/sunlit-brass-frame-v1.webp",
+      frame: "/assets/themes/arcane/sunlit-brass-frame-v2.webp",
       corner: "/assets/themes/arcane/sunlit-brass-clasp-v1.webp",
       backdrop: "/assets/themes/arcane/morning-observatory-v1.webp",
     },
+    frameSlice: 12.77,
   },
   {
     id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and silver leaf fittings.", icon: "leaf", suits: ["high_fantasy"],
