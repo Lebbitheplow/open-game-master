@@ -139,3 +139,8 @@
 [data-appearance="fey"][data-theme="light"] { --material-vital-fill: linear-gradient(90deg, #3f8f66, #a6c56a); }
 html[data-appearance="fey"] .ornate::before { border-radius: 10px 0 0 0; }
 html[data-appearance="fey"] .ornate::after { border-radius: 0 0 10px 0; }
+/* The lobby's lower moths sit below the card's last words. */
+html[data-appearance="fey"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 86px; }
+@media (max-width: 540px) {
+  html[data-appearance="fey"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 36px; }
+}
