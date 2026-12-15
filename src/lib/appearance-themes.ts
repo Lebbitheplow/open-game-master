@@ -140,6 +140,9 @@ export const APPEARANCE_THEMES = [
       texture: "/assets/themes/inferno/cracked-ash-v2.webp",
       backdrop: "/assets/themes/inferno/ash-waste-v2.webp",
     },
+    // The frame's rail with its spikes is 13% of its side and the corner gems
+    // reach 16%: at the default 22% the rail showed at a third of its band.
+    frameSlice: 16,
   },
   {
     id: "fey", name: "Twilight Court", description: "Dusk rose, gossamer thread, and pearl silverwork.", icon: "flower", suits: ["high_fantasy"],
