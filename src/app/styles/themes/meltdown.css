@@ -166,6 +166,8 @@ html[data-appearance="meltdown"] :focus-visible { outline-color: var(--meltdown-
    past it. So the painting is drawn wider than the room the layout keeps
    for it, and the pipe itself comes out near that room's width. */
 [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 48px; }
+/* The same widths in the workshop's theme editor (custom-themes.css). */
+[data-appearance="meltdown"] { --theme-fixed-rail: 48px; --theme-fixed-rail-small: 14px; }
 [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 56px; }
 /* On a phone: 22px on the table let the drips cover the first line of a
    long title in large text. */

@@ -51,6 +51,7 @@ import { landLabels } from "@/lib/db/workshop-bundle-refs";
 import { dedupeName } from "@/lib/workshop/import";
 import { insertBundleOverworld, writeBundleCrossings, writeBundleRealmMaps, writeBundleRealms } from "@/lib/db/workshop-bundle-realms";
 import type { MapAddonView } from "@/lib/addons/map-view";
+import { decodeBundleThemes, decodedThemeImages, saveThemePictures, writeBundleThemes, type ThemePaths } from "@/lib/db/workshop-bundle-themes";
 
 export { exportWorkshopBundle } from "@/lib/db/workshop-bundle-export";
 
@@ -122,6 +123,7 @@ type BundleArtPaths = {
   realmBackdrops: string[];
   // What a map addon left on each map, its files already written.
   mapAddonViews: Array<MapAddonView | null>;
+  themePictures: ThemePaths;
   // Writes one of the world's pictures, sharing files with the art above.
   saveWorldImage: (dataUrl: string | undefined) => string;
 };
@@ -146,6 +148,8 @@ export function importWorkshopBundle(
   // importer's upload budget (src/lib/upload-budget.ts), so an import that
   // is refused writes nothing.
   const speciesFaces = arrivingSpeciesPictures(bundle.homebrew);
+  // A bundle an addon built by hand may leave the newer lists out.
+  const themes = decodeBundleThemes(bundle.themes ?? []);
   const art = {
     npcs: bundle.npcs.map((npc) => decodeBundleImage(npc.portrait)),
     maps: bundle.maps.map((map) => decodeBundleImage(map.backdrop)),
@@ -157,6 +161,7 @@ export function importWorkshopBundle(
     world: [...Object.values(bundle.world?.images ?? {}), ...Object.values(bundle.world?.entryImages ?? {})].map((image) => decodeBundleImage(image)),
     // A workshop species' faces (issue 1375), written with the rest.
     species: speciesFaces.flatMap((byLook) => Object.values(byLook)),
+    themes: decodedThemeImages(themes),
   };
   // Each distinct picture once: that is what lands on disk.
   const distinct = new Map<string, BundleImage>();
@@ -195,6 +200,7 @@ export function importWorkshopBundle(
       regionBackdrop: save(art.region[0]),
       realmBackdrops: art.realms.map(save),
       mapAddonViews: addonViews.map((view) => landAddonView(view, uploadDir, written)),
+      themePictures: saveThemePictures(themes, save),
       saveWorldImage: (dataUrl) => save(decodeBundleImage(dataUrl ?? "")),
     };
     // The species land on the shelf naming the faces as written here.
@@ -211,7 +217,7 @@ const AMBIENTS = ["bright", "dim", "dark"];
 function writeBundleRows(
   userId: string,
   bundle: WorkshopBundle,
-  { npcPortraits, mapBackdrops, mapOverlays, loreImages, factionPortraits, regionBackdrop, realmBackdrops, mapAddonViews, saveWorldImage }: BundleArtPaths,
+  { npcPortraits, mapBackdrops, mapOverlays, loreImages, factionPortraits, regionBackdrop, realmBackdrops, mapAddonViews, themePictures, saveWorldImage }: BundleArtPaths,
   sharedWorkshopId: string,
 ): BundleImportResult {
   const workshop = createCampaign(userId, {
@@ -553,6 +559,8 @@ function writeBundleRows(
       );
       copied += 1;
     }
+
+    copied += writeBundleThemes(workshop.id, bundle.themes ?? [], themePictures);
 
     // The board in two passes: every card first, so an arrow drawn from the
     // first card to the last has something to point at. What each card

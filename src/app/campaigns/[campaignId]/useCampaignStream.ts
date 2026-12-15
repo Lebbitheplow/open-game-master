@@ -1497,7 +1497,7 @@ export function reloadsSnapshot(eventType: string, payload: unknown): boolean {
 
 export function useCampaignStream(campaignId: string) {
   const [state, dispatch] = useReducer(campaignReducer, initialState);
-  useCampaignAppearance(state.error ? null : state.campaign?.gameSettings);
+  useCampaignAppearance(state.error ? null : state.campaign?.gameSettings, state.campaign?.customTheme);
   // The SSE handlers are registered once, so they cannot close over `state`.
   // Caps are set by the snapshot and never change for a mounted session, but
   // the handlers still need to read them after that first load.

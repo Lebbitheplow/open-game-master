@@ -37,6 +37,7 @@ import {
 import { alliesShown, conscienceShown } from "@/app/campaigns/[campaignId]/table-settings-groups";
 import { NarrationStyleRows } from "@/app/campaigns/[campaignId]/NarrationStyleRows";
 import { useT, useTp } from "@/lib/locale";
+import { useThemePanel } from "@/lib/theme-mode";
 
 // The bodies of the table settings' named groups (table-settings-groups.ts
 // names them and says what each holds on its closed face). Every control is
@@ -302,12 +303,13 @@ export function AtmosphereGroup({
   const capabilities = useCapabilities();
   const t = useT();
   const tableThemeName = APPEARANCE_THEMES.find((theme) => theme.id === settings.appearanceTheme);
+  const { tableLook } = useThemePanel();
   return (
     <>
       {hostOffers(capabilities, "appearanceThemes") ? (
         <div className="flex flex-wrap items-center gap-2">
           <span className="pk-rowlabel">{t("Visual theme")}</span>
-          <span className="text-stone-200" data-table-theme="">{tableThemeName ? themeName(t, tableThemeName) : t("Matches the genre")}</span>
+          <span className="text-stone-200" data-table-theme="">{tableLook?.name ?? (tableThemeName ? themeName(t, tableThemeName) : t("Matches the genre"))}</span>
           <ThemeButton />
           <span className="text-stone-500">{t("Opens the theme panel: choose Whole table there. Each player keeps their own brightness and can choose a personal theme.")}</span>
         </div>

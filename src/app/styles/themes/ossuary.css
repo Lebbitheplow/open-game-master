@@ -156,6 +156,8 @@
    block. So the painting is drawn wider than the room the layout keeps for
    it, and the rope itself is nearly as wide as another theme's rail. */
 [data-appearance="ossuary"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 44px; }
+/* The same widths in the workshop's theme editor (custom-themes.css). */
+[data-appearance="ossuary"] { --theme-fixed-rail: 44px; --theme-fixed-rail-small: 20px; }
 [data-appearance="ossuary"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 50px; }
 @media (max-width: 1023px) {
   [data-appearance="ossuary"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 20px; }

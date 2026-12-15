@@ -118,6 +118,7 @@ export function readImportSource(sourceId: string): ImportSource {
   source.npcs = (allRows(`SELECT id, name FROM npcs WHERE campaign_id = ?`, sourceId) as ImportSource["npcs"]).sort(byName);
   source.factions = (allRows(`SELECT id, name FROM factions WHERE campaign_id = ?`, sourceId) as ImportSource["factions"]).sort(byName);
   source.maps = (allRows(`SELECT id, name FROM prepared_maps WHERE campaign_id = ?`, sourceId) as ImportSource["maps"]).sort(byName);
+  source.themes = (allRows(`SELECT id, name FROM campaign_themes WHERE campaign_id = ?`, sourceId) as ImportSource["themes"]).sort(byName);
   // A shop's place and keeper ride along so the planner can say which
   // shops would arrive unplaced or unkept, and its shelf's size for the
   // preview (#171). The shelf counted is the one a copy starts with.
@@ -172,6 +173,7 @@ export function readTargetExisting(campaignId: string): ImportExisting {
   existing.factions = names(`SELECT name FROM factions WHERE campaign_id = ?`);
   existing.maps = names(`SELECT name FROM prepared_maps WHERE campaign_id = ?`);
   existing.shops = names(`SELECT name FROM shops WHERE campaign_id = ?`);
+  existing.themes = names(`SELECT name FROM campaign_themes WHERE campaign_id = ?`);
   // A board is compiled rather than copied, so there is no name to collide
   // on. What matters at the target is whether an arc already exists, which
   // planImport is told separately.
@@ -188,7 +190,7 @@ export function readTargetExisting(campaignId: string): ImportExisting {
   return existing;
 }
 
-const ROW_KIND_SET = new Set<string>(["maps", "locations", "lore", "tables", "encounters", "npcs", "factions", "shops"]);
+const ROW_KIND_SET = new Set<string>(["maps", "locations", "lore", "tables", "encounters", "npcs", "factions", "shops", "themes"]);
 
 // Live copies at the target of the source's rows, per import kind, for the
 // planner's "already here" (src/lib/db/content-origins.ts).
@@ -467,7 +469,7 @@ export function runContentImport(input: {
   const taken = new Map<RowKind, Set<string>>();
   const takenFor = (kind: RowKind) => {
     const label = kind === "lore" ? "title" : "name";
-    const table = { maps: "prepared_maps", locations: "locations", lore: "lore_entries", tables: "roll_tables", encounters: "encounter_templates", npcs: "npcs", shops: "shops" }[kind];
+    const table = { maps: "prepared_maps", locations: "locations", lore: "lore_entries", tables: "roll_tables", encounters: "encounter_templates", npcs: "npcs", shops: "shops", themes: "campaign_themes" }[kind];
     let set = taken.get(kind);
     if (!set) {
       set = new Set(allRows(`SELECT ${label} AS name FROM ${table} WHERE campaign_id = ?`, campaignId).map((row) => textKey(String(row.name))));
@@ -568,6 +570,9 @@ export function runContentImport(input: {
     // when they travel with it (#171).
     if (selected.has("shops")) {
       copyKind(main, "shops");
+    }
+    if (selected.has("themes")) {
+      copyKind(main, "themes");
     }
     // The storyboard is the one kind that is COMPILED rather than copied:
     // one board becomes lore entries, quests, prepared encounters, DM-only

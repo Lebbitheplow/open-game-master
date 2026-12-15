@@ -61,7 +61,7 @@ function fbm(x: number, y: number, z: number): number {
 
 export default function TopoBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { appearance, mode } = useThemePrefs();
+  const { appearance, mode, custom } = useThemePrefs();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -217,7 +217,7 @@ export default function TopoBackground() {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
     };
-  }, [appearance, mode]);
+  }, [appearance, mode, custom]);
 
   return (
     <canvas

@@ -1,5 +1,6 @@
 // Visual identity is independent of brightness and the campaign's story theme.
 // This catalog is safe to import in both client components and server schemas.
+import type { CustomThemeChoice } from "@/lib/custom-themes/client";
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
 export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone", "bot", "radiation"] as const;
@@ -355,8 +356,8 @@ export type AppearanceTheme = (typeof APPEARANCE_THEMES)[number]["id"];
 // ships (the campaign page's script budget had no room for fourteen paths).
 export const themeStylesheet = (id: string) => `src/app/styles/themes/${id}.css`;
 export const themeProvenance = (id: string) => `public/assets/themes/${id}/art-provenance.json`;
-export type AppearanceChoice = "campaign" | AppearanceTheme;
-export type CampaignAppearance = "genre" | AppearanceTheme;
+export type AppearanceChoice = "campaign" | AppearanceTheme | CustomThemeChoice;
+export type CampaignAppearance = "genre" | AppearanceTheme | CustomThemeChoice;
 export const APPEARANCE_THEME_IDS = APPEARANCE_THEMES.map((theme) => theme.id);
 
 export function appearanceDefinition(id: AppearanceTheme): AppearanceDefinition {
@@ -375,8 +376,10 @@ export function modeArt({ art, artDay }: Pick<AppearanceDefinition, "art" | "art
 // Explicit none values prevent artwork leaking when switching themes or when
 // a picker thumbnail is nested inside a different theme. Safe during SSR too.
 export function themeArtStyle(id: AppearanceTheme, mode: ThemeBrightness = "dark"): Record<`--theme-${string}`, string> {
-  const definition = appearanceDefinition(id);
-  const art = themeArt(id, mode);
+  return definitionArtStyle(appearanceDefinition(id), themeArt(id, mode));
+}
+// The same for a theme that is not in the catalog (src/lib/custom-themes).
+export function definitionArtStyle(definition: Pick<AppearanceDefinition, "cornerScale" | "frameSlice">, art?: ThemeArt): Record<`--theme-${string}`, string> {
   return {
     ...artSlotStyle(art),
     "--theme-frame-slice": `${definition.frameSlice ?? 22}%`,
@@ -391,7 +394,7 @@ export function themeArtStyle(id: AppearanceTheme, mode: ThemeBrightness = "dark
 // a separate piece flipped top to bottom and a crop as painted. Both values
 // are written in full on every change, so a picker preview never takes the
 // page's lower piece.
-function lowerCornerStyle(definition: AppearanceDefinition, art?: ThemeArt): Record<`--theme-${string}`, string> {
+function lowerCornerStyle(definition: Pick<AppearanceDefinition, "cornerScale">, art?: ThemeArt): Record<`--theme-${string}`, string> {
   const slots = artSlotStyle(art);
   return {
     "--theme-corner-lower-image": slots[art?.cornerLower ? THEME_ART_SLOTS.cornerLower : THEME_ART_SLOTS.corner],
@@ -404,7 +407,7 @@ function lowerCornerStyle(definition: AppearanceDefinition, art?: ThemeArt): Rec
 // High Kingdoms' shields on their sides and upside down. It is sized from
 // the rail so the crop meets the border at the border's own scale. A
 // separate corner piece is one painting mirrored into each corner.
-function cornerStyle(definition: AppearanceDefinition): Record<`--theme-${string}`, string> {
+function cornerStyle(definition: Pick<AppearanceDefinition, "cornerScale" | "frameSlice">): Record<`--theme-${string}`, string> {
   if (!definition.cornerScale) {
     return {
       "--theme-corner-flip": "-1",
@@ -457,7 +460,7 @@ export function genreAppearance<T extends { id: string; genres?: readonly string
 }
 
 export function resolveAppearance(choice: AppearanceChoice, campaignTheme: AppearanceTheme): AppearanceTheme {
-  return choice === "campaign" ? campaignTheme : choice;
+  return isAppearanceTheme(choice) ? choice : campaignTheme;
 }
 
 // The themes a picker offers first at a table of this genre: those that suit

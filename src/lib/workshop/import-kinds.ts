@@ -21,6 +21,9 @@ export const IMPORT_KINDS = [
   "shops",
   "maps",
   "storyboard",
+  // The visual themes made there (docs/custom-themes.md). Bringing one only
+  // puts it on the table's list; the theme panel is where it is worn.
+  "themes",
   // The workshop's WorldForge (src/lib/worldforge/model.ts): the links,
   // calendars, timeline, secrets, folders and atlas laid over the records
   // above. One document, so singular.
@@ -54,6 +57,7 @@ export const IMPORT_KIND_LABELS: Record<ImportKind, string> = {
   shops: "Market",
   maps: "Battle maps",
   storyboard: "The storyboard",
+  themes: "Visual themes",
   world: "WorldForge: links, timeline, secrets and atlas",
   houseRules: "House rules and variant rules",
   story: "Continue the story: the cast as you met them, what the party knows, and the story so far",

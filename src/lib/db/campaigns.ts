@@ -27,6 +27,7 @@ import { dropDmQueue } from "@/lib/dm/queue";
 import { forgetDiceTable } from "@/lib/db/dice-scripts";
 import type { PartyState } from "@/lib/dm/party-logic";
 import { partyFromJson } from "@/lib/db/party";
+import type { CustomThemeLook } from "@/lib/custom-themes/look";
 import {
   partySlotCount,
   viewerCaps,
@@ -72,6 +73,10 @@ export type Campaign = CampaignSummary & {
   questLog: string[];
   settings: StorySettings;
   gameSettings: GameSettings;
+  // The look of the player-made theme the table wears, worked out for the
+  // page (src/lib/db/custom-themes.ts). Only the table's own snapshot and the
+  // event that changes the theme carry it.
+  customTheme?: CustomThemeLook | null;
   dmOutline: string;
   storyArc: StoryArc | null;
   floor: Floor;

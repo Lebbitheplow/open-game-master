@@ -434,6 +434,37 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     ],
   },
   {
+    id: "themes",
+    title: "Themes",
+    titleFr: "Thèmes",
+    purpose: "Your own look for the app: two colours, a surface, a frame and a scene.",
+    purposeFr: "Ta propre apparence pour l’application : deux couleurs, une surface, un cadre et une scène.",
+    steps: [
+      "Press New theme and pick the built-in theme to start from.",
+      "Choose a surface colour and an accent. Every other shade is worked out and kept readable.",
+      "Upload pictures, or press Copy a prompt and paste it into an image generator. A flat green background is removed for you.",
+      "Check the sample by night and by day, on a desktop and a phone, then Save theme.",
+      "Open the theme panel and wear it on your screen, or on the whole table if you run one.",
+    ],
+    stepsFr: [
+      "Appuie sur « Nouveau thème » et choisis le thème intégré de départ.",
+      "Choisis une couleur de surface et un accent. Toutes les autres nuances sont calculées et restent lisibles.",
+      "Téléverse des images, ou appuie sur « Copier un prompt » et colle-le dans un générateur d’images. Un fond vert uni est retiré pour toi.",
+      "Vérifie l’aperçu de nuit et de jour, sur ordinateur et sur téléphone, puis « Enregistrer le thème ».",
+      "Ouvre le panneau des thèmes et porte-le sur ton écran, ou sur toute la table si tu en mènes une.",
+    ],
+    atTable: "The table takes its own copy, so it keeps its look if you edit or delete the theme here. Pick the theme again to bring the copy up to date.",
+    atTableFr: "La table prend sa propre copie et garde donc son apparence si tu modifies ou supprimes le thème ici. Choisis-le à nouveau pour mettre la copie à jour.",
+    tips: [
+      "Anything you leave alone keeps the original’s picture or colours, and Back to the original undoes one part at a time.",
+      "Make the frame first, then attach it when you ask for the other pictures. They will match better.",
+    ],
+    tipsFr: [
+      "Ce que tu ne touches pas garde l’image ou les couleurs d’origine, et « Revenir à l’original » annule une partie à la fois.",
+      "Fais le cadre d’abord, puis joins-le quand tu demandes les autres images. Elles iront mieux ensemble.",
+    ],
+  },
+  {
     id: "rules",
     title: "Rules",
     titleFr: "Règles",

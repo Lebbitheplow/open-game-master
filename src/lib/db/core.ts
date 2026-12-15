@@ -1305,6 +1305,23 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_roll_tables_campaign
       ON roll_tables(campaign_id, name);
 
+    -- Visual themes a player made (docs/custom-themes.md): a workshop's own,
+    -- or the copy a campaign took when its table put one on. The definition
+    -- names a built-in theme and what was changed from it: two colours and
+    -- the pictures, by their /uploads path, so the members of a campaign may
+    -- open what its rows name (src/lib/media-access.ts).
+    CREATE TABLE IF NOT EXISTS campaign_themes (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      definition_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_campaign_themes
+      ON campaign_themes(campaign_id, name);
+
     -- Prepared encounters: a roster a DM writes down before the session and
     -- deploys in one action. Deliberately NOT a live encounter: this table
     -- holds text, and deploying it calls the same start_encounter path a
