@@ -50,6 +50,18 @@ test("the fetcher has archive queries and keywords for every cue", () => {
   }
 });
 
+test("archive searches keep the eldritch moan distinct from beast and dragon calls", () => {
+  for (const [id, subject] of [
+    ["roar", /eldritch|otherworldly|alien/i],
+    ["beast_roar", /beast|animal/i],
+    ["dragon_roar", /dragon/i],
+  ]) {
+    const { search, keywords } = withSearchTerms(cueById(id));
+    assert.match(search[0], subject, id);
+    assert.match(keywords.join(" "), subject, id);
+  }
+});
+
 test("the old roar stays eldritch and the natural calls have distinct ids", () => {
   assert.match(cueById("roar").label, /eldritch/i);
   for (const id of ["beast_roar", "dragon_roar", "group_battle_cry", "evil_laugh"]) {
