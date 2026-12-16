@@ -5,7 +5,7 @@
 // share files, a saved file, the picture on the clipboard, the caption on
 // the clipboard, and the campaign's Discord channel (docs/sharing.md).
 
-import { copyText } from "@/lib/clipboard";
+import { canCopyImage, copyImage, copyText } from "@/lib/clipboard";
 import { downloadBlob } from "@/lib/download";
 import { shellHost } from "@/lib/shell-host";
 
@@ -56,32 +56,12 @@ export function saveFile(file: ShareFile): void {
   downloadBlob(file.name, file.blob);
 }
 
-// Whether this page can put a picture on the clipboard (a secure page in a
-// browser that has ClipboardItem).
-export function canCopyPicture(): boolean {
-  return (
-    typeof window !== "undefined" &&
-    window.isSecureContext &&
-    typeof ClipboardItem !== "undefined" &&
-    typeof navigator.clipboard?.write === "function"
-  );
-}
+// The picture on the clipboard (with the caption beside it when given):
+// src/lib/clipboard.ts holds every clipboard write.
+export const canCopyPicture = canCopyImage;
 
-// The picture on the clipboard, and with it the caption as text when given,
-// so a composer that takes no text of its own (Facebook, Discord) still gets
-// the credit line pasted in. A browser that takes one kind per copy gets the
-// picture alone.
-export async function copyPicture(blob: Blob, caption?: string): Promise<boolean> {
-  if (!canCopyPicture() || blob.type !== "image/png") return false;
-  try {
-    const kinds: Record<string, Blob> = { "image/png": blob };
-    if (caption) kinds["text/plain"] = new Blob([caption], { type: "text/plain" });
-    await navigator.clipboard.write([new ClipboardItem(kinds)]);
-    return true;
-  } catch {
-    if (!caption) return false;
-    return copyPicture(blob);
-  }
+export function copyPicture(blob: Blob, caption?: string): Promise<boolean> {
+  return copyImage(blob, caption);
 }
 
 export function copyCaption(caption: string): Promise<boolean> {

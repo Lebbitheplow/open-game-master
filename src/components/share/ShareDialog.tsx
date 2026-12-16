@@ -16,6 +16,7 @@ import { canCopyPicture, copyCaption, copyPicture, fileSharer, postToSocial, sav
 import { mastodonHref, socialTargets, type SocialTarget } from "@/lib/share/social-logic";
 import { SocialMark } from "@/components/share/SocialMark";
 import { shellHost } from "@/lib/shell-host";
+import { readStored, writeStored } from "@/lib/safe-storage";
 import { useDiscordConnected } from "@/components/share/useDiscordConnected";
 
 // What a Share button hands the dialog (docs/sharing.md): a card drawn from
@@ -55,7 +56,7 @@ export function ShareDialog({ source, open: shown, onClose }: { source: ShareSou
   const [status, setStatus] = useState<Status>(null);
   // Mastodon has no one address: the player's own server, asked once and kept.
   const [mastodonAsk, setMastodonAsk] = useState(false);
-  const [mastodonServer, setMastodonServer] = useState(() => (typeof localStorage === "undefined" ? "" : localStorage.getItem("odm.share.mastodon") ?? ""));
+  const [mastodonServer, setMastodonServer] = useState(() => readStored("odm.share.mastodon") ?? "");
   const displayProbe = useRef<HTMLSpanElement>(null);
   const serifProbe = useRef<HTMLSpanElement>(null);
   const uiProbe = useRef<HTMLSpanElement>(null);
@@ -141,7 +142,7 @@ export function ShareDialog({ source, open: shown, onClose }: { source: ShareSou
       setStatus({ tone: "error", text: t("Type your Mastodon server, like mastodon.social.") });
       return;
     }
-    localStorage.setItem("odm.share.mastodon", mastodonServer.trim());
+    writeStored("odm.share.mastodon", mastodonServer.trim());
     setMastodonAsk(false);
     postTo(target, href);
   };
