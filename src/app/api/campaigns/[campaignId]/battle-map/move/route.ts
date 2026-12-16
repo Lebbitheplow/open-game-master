@@ -196,7 +196,7 @@ export async function POST(
       );
     }
   } else if (floor.mode !== "open") {
-    return Response.json({ error: "You cannot move right now." }, { status: 409 });
+    return Response.json({ error: t("You cannot move right now.") }, { status: 409 });
   }
   if (!readied) {
     beginHeldTurnOf(encounter, sheet.id);
@@ -293,7 +293,7 @@ export async function POST(
   const feared = scene ? [] : fearSourcesAt(map.id, sheet.conditions, sheet.conditionMeta as Record<string, ConditionMeta>);
   if (parsed.data.jump && campaign) {
     if (readied) {
-      return Response.json({ error: "A readied move is a walk up to your speed; jump on your own turn." }, { status: 409 });
+      return Response.json({ error: t("A readied move is a walk up to your speed; jump on your own turn.") }, { status: 409 });
     }
     const line = jumpLine(token, { x, y });
     if (awayFromFear(token, line, feared).length < line.length) {

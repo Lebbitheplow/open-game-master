@@ -33,21 +33,22 @@ function painting(entryId: string): Record<SpeciesLook, string | null> {
   return Object.fromEntries(SPECIES_LOOKS.map((look) => [look, speciesPortraitStatus(entryId, look)])) as Record<SpeciesLook, string | null>;
 }
 
-async function ownSpecies(id: string) {
+async function ownSpecies(request: Request, id: string) {
   const user = await currentUser();
   if (!user) {
     return { response: unauthorized() } as const;
   }
   const entry = getHomebrew(user.id, id);
   if (!entry || entry.kind !== "race") {
-    return { response: Response.json({ error: "That is not one of your species." }, { status: 404 }) } as const;
+    const t = requestT(request);
+    return { response: Response.json({ error: t("That is not one of your species.") }, { status: 404 }) } as const;
   }
   return { user, entry } as const;
 }
 
 // The pictures it has and where each look's painting is.
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const own = await ownSpecies((await params).id);
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const own = await ownSpecies(request, (await params).id);
   if ("response" in own) {
     return own.response;
   }
@@ -55,7 +56,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 }
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const own = await ownSpecies((await params).id);
+  const own = await ownSpecies(request, (await params).id);
   if ("response" in own) {
     return own.response;
   }
@@ -72,7 +73,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   }
   const updated = setSpeciesPicture(own.user.id, own.entry.id, look, url);
   if (!updated) {
-    return Response.json({ error: "That is not one of your species." }, { status: 404 });
+    return Response.json({ error: t("That is not one of your species.") }, { status: 404 });
   }
   return Response.json({ entry: updated, pictures: readSpeciesPictures(updated.data.pictures) });
 }
@@ -80,7 +81,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 // Paints one look from what the species says of itself; the picture is set
 // on the species when it lands.
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const own = await ownSpecies((await params).id);
+  const own = await ownSpecies(request, (await params).id);
   if ("response" in own) {
     return own.response;
   }

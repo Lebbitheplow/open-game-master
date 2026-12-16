@@ -175,9 +175,9 @@ export function AtlasView({
     making ? (
       <form className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" onSubmit={(event) => { event.preventDefault(); void makeMap(parentPin); }}>
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked for a new map */}
-        <input className={ui.input} placeholder={parentPin ? `Inside ${parentPin.name || "this pin"}` : "The Saltmarch"} aria-label={t("Map name")} maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
+        <input className={ui.input} placeholder={parentPin ? t("Inside {name}", { name: parentPin.name || t("this pin") }) : t("The Saltmarch")} aria-label={t("Map name")} maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
         <LoreImageField imagePath={making.image} onChange={(image) => setMaking({ ...making, image })} />
-        {makeFailed ? <NotSaved onRetry={() => void makeMap(parentPin)} what="The name and picture" /> : null}
+        {makeFailed ? <NotSaved onRetry={() => void makeMap(parentPin)} what={t("The name and picture")} /> : null}
         <div className="flex justify-end gap-1.5">
           <KitButton tone="small" onClick={() => { setMaking(null); setMakeFailed(false); }}><X className="size-3.5" /> {t("Cancel")}</KitButton>
           <KitButton tone="primary" type="submit" disabled={!making.name.trim()}>{t("Make the map")}</KitButton>
@@ -413,7 +413,7 @@ function InsidePlace({ place, onOpen, onOpenPrep }: { place: WorldEntity; onOpen
   return (
     <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-stone-700/60 px-2 py-1.5 text-xs text-stone-300" data-testid="atlas-inside-place">
       <span>
-        Inside{" "}
+        {t("Inside")}{" "}
         <button type="button" onClick={() => onOpen(place.ref)} className="text-amber-200 underline underline-offset-2">
           {place.name}
         </button>
@@ -426,7 +426,7 @@ function InsidePlace({ place, onOpen, onOpenPrep }: { place: WorldEntity; onOpen
       ))}
       {records.length ? null : (
         <KitButton tone="small" onClick={() => onOpen(place.ref)}>
-          <BookOpenText className="size-3.5" /> Give {place.name} a battle map
+          <BookOpenText className="size-3.5" /> {t("Give {name} a battle map", { name: place.name })}
         </KitButton>
       )}
       <span className="w-full text-[11px] text-stone-500">{t("This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.")}</span>
