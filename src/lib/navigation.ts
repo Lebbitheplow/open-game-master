@@ -59,6 +59,14 @@ export function replaceAddress(url: string): void {
   else window.history.replaceState(window.history.state, "", url);
 }
 
+// Takes consumed parameters (?start=, ?item=, ?copy=) out of the address, so
+// a reload does not open the same thing again.
+export function dropQuery(...names: string[]): void {
+  const query = currentQuery();
+  for (const name of names) query.delete(name);
+  replaceAddress(`${currentPathname()}${query.size ? `?${query}` : ""}`);
+}
+
 export function reloadPage(): void {
   const app = nav();
   if (app) app.reload();

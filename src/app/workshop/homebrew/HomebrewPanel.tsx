@@ -35,17 +35,9 @@ import { nameSearch, textKey } from "@/lib/language/text-logic";
 import { workshopClassId } from "@/lib/homebrew/class-data";
 import { useT } from "@/lib/locale";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
-import { currentPathname, currentQuery, replaceAddress } from "@/lib/navigation";
+import { dropQuery } from "@/lib/navigation";
+import { homebrewCopyFrom } from "@/lib/workshop/copy-link-logic";
 import { pluralOf } from "@/lib/messages-logic";
-
-// A consumed ?start= or ?item= leaves the address, so a reload does not open
-// it again. Through src/lib/navigation.ts: inside the apps the address is
-// the app's, and window.location is the app's own page, never touched.
-function dropQuery(name: string): void {
-  const query = currentQuery();
-  query.delete(name);
-  replaceAddress(`${currentPathname()}${query.size ? `?${query}` : ""}`);
-}
 
 // The Homebrew system: the user's items, spells and character options, one
 // kind at a time, with the editor in a sheet. User-scoped like the bestiary,
@@ -162,33 +154,61 @@ export function HomebrewPanel({
         return;
       }
       const wanted = page.crosswalk?.catalogName ?? page.page.title;
-      const query = new URLSearchParams({ q: wanted, mechanics: "1", limit: "20", book: "1" });
-      const answer = await fetch(`/api/content/${CONTENT_KIND[editorKind]}?${query}`).catch(() => null);
+      const rows = await catalogRows(editorKind, wanted, { book: "1" });
       if (!live) return;
-      if (!answer?.ok) {
-        // Not reached is not "not in the catalog".
-        setError(t("Could not reach the catalog for {title}. Open it from the rulebook again to retry.", { title: page.page.title }));
-        done();
-        return;
-      }
-      const body = (await answer.json().catch(() => null)) as { results?: PickerEntry[] } | null;
-      const rows = body?.results ?? [];
       const row =
-        rows.find((entry) => entry.rulebook === pageId) ??
-        rows.find((entry) => textKey(entry.name) === textKey(wanted) && (entry.documentSlug === "wotc-srd" || entry.source === "srd")) ??
-        rows.find((entry) => textKey(entry.name) === textKey(wanted));
-      if (!live) return;
+        rows?.find((entry) => entry.rulebook === pageId) ??
+        rows?.find((entry) => textKey(entry.name) === textKey(wanted) && (entry.documentSlug === "wotc-srd" || entry.source === "srd")) ??
+        rows?.find((entry) => textKey(entry.name) === textKey(wanted));
       if (row) {
         setEditing({ id: null, draft: draftFromCatalog(editorKind, { ...row, rulebook: row.rulebook ?? pageId }) });
       } else {
-        setError(t("{title} is not in the catalog on this server.", { title: page.page.title }));
+        // Not reached is not "not in the catalog".
+        setError(
+          rows
+            ? t("{title} is not in the catalog on this server.", { title: page.page.title })
+            : t("Could not reach the catalog for {title}. Open it from the rulebook again to retry.", { title: page.page.title }),
+        );
       }
       done();
     })();
     return () => {
       live = false;
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [start]);
+
+  // "Make it yours" from an entry read anywhere else
+  // (src/components/MakeItYours.tsx): ?copy=<kind>&slug=<slug>&name=<name>.
+  // The row itself where its slug is found, else the one of that name.
+  const asked = homebrewCopyFrom(params);
+  const askedCopy = asked ? `${asked.kind}|${asked.slug}|${asked.name}` : "";
+  useEffect(() => {
+    if (!asked) return;
+    let live = true;
+    void (async () => {
+      const rows = await catalogRows(asked.kind, asked.name || asked.slug, {});
+      if (!live) return;
+      const row = rows?.find((entry) => entry.slug === asked.slug) ?? rows?.find((entry) => textKey(entry.name) === textKey(asked.name));
+      setKind(asked.kind);
+      setError("");
+      if (row) {
+        setEditing({ id: null, draft: draftFromCatalog(asked.kind, row, { classSlug: row.classSlug }) });
+      } else {
+        setListError(
+          rows
+            ? t("{title} is not in the catalog on this server.", { title: asked.name })
+            : t("Could not reach the catalog for {title}. Try again from where you read it.", { title: asked.name }),
+        );
+      }
+      dropQuery("copy", "slug", "name");
+    })();
+    return () => {
+      live = false;
+    };
+    // Keyed on what is asked: the object is read afresh on every render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [askedCopy]);
 
   // "Give it stats" from the lead's Adjust dialog (src/app/campaigns/
   // [campaignId]/GiveStats.tsx): ?item=<name> opens a new item of that
@@ -542,6 +562,16 @@ export function HomebrewPanel({
       </Sheet>
     </div>
   );
+}
+
+// The catalog's rows under a name, with what the engine runs for each, or
+// null when the server could not be asked.
+async function catalogRows(kind: EditorKind, wanted: string, extra: Record<string, string>): Promise<PickerEntry[] | null> {
+  const query = new URLSearchParams({ q: wanted, mechanics: "1", limit: "20", ...(kind === "archetype" ? { anyClass: "1" } : {}), ...extra });
+  const answer = await fetch(`/api/content/${CONTENT_KIND[kind]}?${query}`).catch(() => null);
+  if (!answer?.ok) return null;
+  const body = (await answer.json().catch(() => null)) as { results?: PickerEntry[] } | null;
+  return body?.results ?? [];
 }
 
 type Carried = { characters: number; entries: number; prep: number };

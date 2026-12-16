@@ -18,6 +18,7 @@ import { contentName } from "@/lib/content/names";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { CharacterPortrait, ui } from "@/lib/ui";
 import { offersImages, useCapabilities } from "@/lib/use-capabilities";
+import { OfferCopies } from "@/components/MakeItYours";
 import { SheetSections, StorySoFar, type CharacterEvent } from "./SheetSections";
 import { currentQuery, navigateTo, workshopReturnPath } from "@/lib/navigation";
 import { UseInCampaignDialog } from "./UseInCampaignDialog";
@@ -513,7 +514,9 @@ export default function CharacterDetailPage({
         {portraitError ? <p role="alert" className="motion-shake mt-2 text-sm text-red-400">{portraitError}</p> : null}
       </ContextMenu>
 
-      <SheetSections sheet={sheet} level={character.level} />
+      <OfferCopies>
+        <SheetSections sheet={sheet} level={character.level} />
+      </OfferCopies>
       <div className="mt-4">
         <StorySoFar events={events} />
       </div>

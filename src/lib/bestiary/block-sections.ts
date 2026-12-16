@@ -189,3 +189,10 @@ export function senseTiles(stats: Pick<EnemyStats, "senses">, tileFeet = 5): num
   }
   return Math.floor(Math.max(0, ...SENSE_NAMES.map((sense) => senses[sense] ?? 0)) / tileFeet);
 }
+
+// The name a trait line goes by: "Fire Breath" of "Fire Breath (Recharge
+// 5-6): The dragon...", and of "Legendary action: Claw Attack. The...".
+export function lineName(line: string): string {
+  const bare = line.replace(/^(?:legendary|lair|reaction|bonus)(?: action)?\s*:\s*/i, "");
+  return (/^([^:.]{1,80})/.exec(bare)?.[1] ?? bare).trim();
+}
