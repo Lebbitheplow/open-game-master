@@ -37,6 +37,7 @@ import { weaponAttackProfile, weaponOf } from "@/lib/dm/attack-logic";
 import { matchWeapon } from "@/lib/srd/weapons";
 import { formatPrice, purseCopper } from "@/lib/srd/currency";
 import { personaLine } from "@/lib/backgrounds/persona-logic";
+import { addPdfCredit } from "@/lib/pdf/credit";
 
 // The subset of a character the sheet renders. The runtime CharacterSheet is
 // structurally assignable to this, so the in-session dialog passes its `sheet`
@@ -613,5 +614,6 @@ export async function buildCharacterSheetPdf(
   }
 
   form.updateFieldAppearances(font);
+  addPdfCredit(doc, font);
   return doc.save();
 }

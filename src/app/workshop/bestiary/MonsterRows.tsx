@@ -13,6 +13,8 @@ import { useT, useTp } from "@/lib/locale";
 import { VariantTag, VariantTitle } from "@/app/workshop/VariantTitle";
 import { groupVariants } from "@/lib/workshop/variants-logic";
 import type { Monster } from "@/app/workshop/bestiary/types";
+import { useShare } from "@/components/share/useShare";
+import { monsterCard } from "@/lib/share/specs-logic";
 
 // The workshop's bestiary list: one full-width row per built monster with
 // the numbers a DM scans a stat block for (rating, armour, hit points, how
@@ -56,6 +58,33 @@ export function MonsterRows({
   const groups = groupVariants(head.shown, (monster) => ({ slug: monster.slug, base: monster.origin && !monster.origin.own ? { slug: monster.origin.slug, name: monster.origin.name } : null }));
   const t = useT();
   const tp = useTp();
+  const { share, dialog: shareDialog } = useShare();
+  // A homebrew creature as a stat block on parchment: what it is, its
+  // numbers, and its first traits and attacks.
+  const shareMonster = (monster: Monster) => {
+    const { stats } = monster.draft;
+    share({
+      kind: "card",
+      label: monster.draft.name,
+      spec: monsterCard({
+        t,
+        monster: {
+          name: monster.draft.name,
+          size: stats.size,
+          type: stats.type,
+          alignment: stats.alignment,
+          ac: stats.ac,
+          maxHp: stats.maxHp,
+          speed: stats.speed,
+          cr: crLabel(stats.cr),
+          abilities: stats.abilities,
+          traits: stats.traits,
+          attacks: stats.attacks.map((attack) => `${attack.name}. ${signed(attack.toHit)} to hit, ${attack.damage} ${attack.type.split("/").join(" and ")} damage.`),
+        },
+      }),
+      sources: {},
+    });
+  };
   if (!monsters.length) {
     return (
       <EmptyState
@@ -68,6 +97,7 @@ export function MonsterRows({
   }
   return (
     <>
+    {shareDialog}
     <ListHead head={head} noun={[t("monster"), t("monsters")]} placeholder={t("Find a monster")} />
     <ul className="stagger space-y-2">
       {groups.flatMap((group) => [
@@ -80,6 +110,7 @@ export function MonsterRows({
         const items: ContextMenuItem[] = [
           { id: "open", label: t("Open", { context: "action.open" }), glyph: "system-bestiary", onSelect: () => onOpen(monster) },
           ...(onTest ? [{ id: "test", label: t("Test fight"), glyph: "tab-battle", onSelect: () => onTest(monster) } satisfies ContextMenuItem] : []),
+          { id: "share", label: t("Share"), glyph: "system-share", onSelect: () => shareMonster(monster) },
           { id: "duplicate", label: t("Make a variant"), glyph: "ui-duplicate", disabled: busy, onSelect: () => onDuplicate(monster) },
           { id: "delete", label: t("Delete"), glyph: "ui-delete", tone: "danger", separated: true, onSelect: () => onDelete(monster) },
         ];

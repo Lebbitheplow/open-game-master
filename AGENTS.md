@@ -50,6 +50,16 @@ the steps for a new manifest field, bridge message or extension point.
 Regenerate `docs/addons/addon.schema.json` with
 `node scripts/build-addon-schema.mjs` whenever the manifest schema changes.
 
+## Sharing
+
+Players share what happens at their table as pictures and files (share
+cards, PDFs, Discord recaps). Before changing anything under
+`src/lib/share/`, `src/components/share/` or the Discord routes, and when a
+new feature makes something players would want to show off (a moment, a
+creation, a place, an export), read [docs/sharing.md](docs/sharing.md):
+give it a Share button in the same change, built from what the viewer can
+already see, with the quiet credit every share carries.
+
 ## Settings, options and toggles
 
 Every control is paid for by everyone who meets it: a setting by every

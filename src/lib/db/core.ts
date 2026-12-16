@@ -2670,6 +2670,14 @@ function ensureSchema(db: SqliteDatabase) {
     ["scene_since_seq", `INTEGER NOT NULL DEFAULT 0`],
   ]);
 
+  addColumns("campaigns", [
+    // The campaign's Discord channel (src/lib/db/discord.ts): its webhook
+    // address and how the last post went. The address is a password to the
+    // channel, so it lives apart from settings_json and game_settings_json,
+    // which reach the table, and CAMPAIGN_SELECT never reads it.
+    ["discord_json", `TEXT NOT NULL DEFAULT ''`],
+  ]);
+
   addColumns("library_characters", [
     // The workshop this sheet is a pregen for, or empty for a character of
     // the library's own. A pregen is an ordinary library character that a

@@ -12,7 +12,10 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { cn } from "@/lib/cn";
 import { downloadBlob } from "@/lib/download";
-import { downloadCharacterSheetPdf } from "@/lib/pdf/download";
+import { characterSheetPdfBlob, downloadCharacterSheetPdf } from "@/lib/pdf/download";
+import { useShare } from "@/components/share/useShare";
+import { characterCard } from "@/lib/share/specs-logic";
+import { characterPlaceholder } from "@/lib/placeholders";
 import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
@@ -102,6 +105,7 @@ export default function CharacterDetailPage({
   // "Paint one" only where the server has an image model to paint with.
   const canPaint = offersImages(useCapabilities());
   const pollCount = useRef(0);
+  const { share, dialog: shareDialog } = useShare();
 
   async function handleDownloadPdf() {
     if (!character) {
@@ -301,7 +305,57 @@ export default function CharacterDetailPage({
   // Everything but the primary action, once, for the kebab and for the
   // right-click or long press on the header. Each hint is the sentence the
   // old button carried as its tooltip.
+  const shareCard = () => {
+    // A character with no portrait shows the plate the page shows for them.
+    const portraitUrl = sheet.portrait?.url || characterPlaceholder({ race: character.race, class: character.class, gender: sheet.gender });
+    share({
+      kind: "card",
+      label: character.name,
+      spec: characterCard({
+        t,
+        character: {
+          name: character.name,
+          level: character.level,
+          species: contentName("species", character.raceLabel ?? titleCase(character.race), locale),
+          className: `${classWordsAfterLevel({ ...character, classes: character.sheet?.classes }, (id) =>
+            workshopClassName(id) ?? contentName("classes", titleCase(id), locale),
+          )}${character.subclass ? ` (${character.subclass})` : ""}`,
+          background: character.background ? contentName("backgrounds", character.backgroundLabel ?? titleCase(character.background), locale) : undefined,
+          portraitUrl,
+          hook: sheet.persona?.trait || sheet.backstory || "",
+          ac: sheet.ac,
+          maxHp: sheet.maxHp,
+          abilities: sheet.abilities,
+        },
+      }),
+      sources: portraitUrl ? { portrait: portraitUrl } : {},
+    });
+  };
   const actions: KebabItem[] = [
+    {
+      id: "share",
+      label: t("Share"),
+      hint: t("Make a picture of this character to post or send"),
+      glyph: "system-share",
+      onSelect: shareCard,
+    },
+    {
+      id: "share-pdf",
+      label: t("Share PDF"),
+      hint: t("Send this character sheet's PDF to another app"),
+      glyph: "system-share",
+      onSelect: () => {
+        share({
+          kind: "file",
+          label: character.name,
+          extension: "pdf",
+          make: async () => {
+            const { libraryToPdfCharacter } = await import("@/lib/pdf/character-sheet-pdf");
+            return characterSheetPdfBlob(libraryToPdfCharacter(character));
+          },
+        });
+      },
+    },
     {
       id: "pdf",
       label: pdfBusy ? t("Preparing...") : t("Download PDF", { context: "characters.action.pdf" }),
@@ -380,6 +434,7 @@ export default function CharacterDetailPage({
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 p-4 sm:p-6">
       <AppHeader />
+      {shareDialog}
       <ContextMenu items={actions} label={character.name} className={cn(ui.card, "ornate texture-noise mb-4 p-4 sm:p-5")}>
         <Link href={backTo ?? "/characters"} className="-my-1 inline-flex min-h-10 items-center gap-1.5 text-sm text-stone-400 hover:text-amber-200">
           <ArrowLeft className="size-4" /> {backTo ? t("Back to the workshop") : t("Back to your characters")}

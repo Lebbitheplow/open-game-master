@@ -106,8 +106,9 @@ export function startSession(campaignId: string, by: { id: string; username: str
 
 // Where the session that just ended began and stopped, in the table's own
 // sequence: from the start that opened it (the campaign's first line, for
-// the first session) to the end that closed it.
-function lastSessionSpan(campaignId: string, number: number): RecapSession | null {
+// the first session) to the end that closed it. The Discord recap reads the
+// same span the moment a session ends (src/lib/discord/session-recap.ts).
+export function lastSessionSpan(campaignId: string, number: number): RecapSession | null {
   const ended = latestEventOfType(campaignId, ["session_ended"]);
   if (!ended) {
     return null;

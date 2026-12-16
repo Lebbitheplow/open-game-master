@@ -218,6 +218,10 @@ function scrubCopy(file: string, encrypted: boolean): WorldCounts {
       scrubJsonColumn(db, "users", "id", "settings_json");
       scrubJsonColumn(db, "campaigns", "id", "settings_json");
       scrubJsonColumn(db, "campaigns", "id", "game_settings_json");
+      // A campaign's Discord webhook is a password to its channel
+      // (src/lib/db/discord.ts): a world handed on does not post there. The
+      // copy is of this server's own database, so the column is there.
+      db.prepare(`UPDATE campaigns SET discord_json = ''`).run();
     })();
     if (db.encrypted && encrypted) db.pragma("rekey=''");
     if (!integrityOk(db)) throw new WorldArchiveError("The database copy failed its integrity check.", 500);

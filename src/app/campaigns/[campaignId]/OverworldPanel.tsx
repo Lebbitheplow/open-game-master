@@ -1,6 +1,9 @@
 "use client";
 
-import { Loader2, Minus, Plus } from "lucide-react";
+import { Loader2, Minus, Plus, Share2 } from "lucide-react";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { mapCard } from "@/lib/share/specs-logic";
 import { OPEN_REALM_MAP_EVENT } from "@/lib/worldforge/party-atlas";
 import { useUndoRing } from "@/lib/use-undo-ring";
 import { terrainDiffStrokes } from "@/lib/overworld/undo";
@@ -108,6 +111,8 @@ export function OverworldPanel({
 }) {
   const t = useT();
   const tp = useTp();
+  const { share, dialog: shareDialog } = useShare();
+  const shareWhere = useShareCampaign();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<OverworldData | null>(null);
@@ -772,6 +777,34 @@ export function OverworldPanel({
             <KitButton tone="secondary" onClick={() => zoomBy(0.8)} aria-label={t("Zoom out")} className="size-10 bg-stone-950/85 px-0">
               <Minus className="size-4" />
             </KitButton>
+            {/* The region as this seat sees it, a still of the canvas. Not
+                offered over an imported picture (backdropPath): that art may
+                be someone else's (docs/sharing.md). */}
+            {!backdropPath && !workshop ? (
+              <KitButton
+                tone="secondary"
+                onClick={() => {
+                  const live = canvasRef.current;
+                  if (!live) return;
+                  const still = document.createElement("canvas");
+                  still.width = live.width;
+                  still.height = live.height;
+                  still.getContext("2d")?.drawImage(live, 0, 0);
+                  share({
+                    kind: "card",
+                    label: shareWhere?.campaignName ?? t("Our world so far"),
+                    spec: mapCard({ t, name: shareWhere?.campaignName ?? t("Our world so far"), overworld: true }),
+                    sources: { map: still },
+                    campaignId: shareWhere?.campaignId,
+                  });
+                }}
+                aria-label={t("Share the map as a picture")}
+                title={t("Share the map as a picture")}
+                className="size-10 bg-stone-950/85 px-0"
+              >
+                <Share2 className="size-4" />
+              </KitButton>
+            ) : null}
           </div>
         ) : null}
         {strokeCount ? (
@@ -780,6 +813,7 @@ export function OverworldPanel({
           </span>
         ) : null}
       </div>
+      {shareDialog}
       {skin && !backdropImage ? <TileLegend skin={skin} /> : null}
       {exits.length && data?.exits ? (
         <RealmExits exits={data.exits} realms={data.realms ?? []} chosen={chosenExit} onChoose={setChosenExit} onView={(id) => viewRealm(id === data.partyRealm && !workshop ? null : id)} />

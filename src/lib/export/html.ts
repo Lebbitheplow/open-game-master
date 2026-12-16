@@ -1,3 +1,4 @@
+import { OGM_SITE } from "@/lib/share/caption-logic";
 import { escapeXml, type StoryDocument } from "@/lib/export/story-document";
 
 // Renders a StoryDocument as a self-contained, stylized HTML page: an indexed
@@ -128,7 +129,7 @@ ${toc}
   </nav>
   ${questLog}
   ${chapters}
-  <p class="footer">Exported from Open Game Master on ${escapeXml(exportedDate)}.</p>
+  <p class="footer">Exported on ${escapeXml(exportedDate)}. Made with <a href="${OGM_SITE}">Open Game Master</a>.</p>
 </div>
 </body>
 </html>`;

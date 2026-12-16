@@ -1,5 +1,10 @@
 "use client";
 
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { capitalized, levelUpCard } from "@/lib/share/specs-logic";
+import { classLabelOf } from "@/lib/classes/class-spell-list";
+import { characterPlaceholder } from "@/lib/placeholders";
 import { splitToolGrants } from "@/lib/srd/tool-choices";
 import {
   classFeaturesFor,
@@ -9,7 +14,7 @@ import {
 } from "@/lib/srd/features";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
-import { ChevronDown, Dices, Loader2, Search, Sparkles, X } from "lucide-react";
+import { ChevronDown, Dices, Loader2, Search, Share2, Sparkles, X } from "lucide-react";
 import { useEffect, useId, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { InfoButton, InfoChipList } from "@/components/ui/InfoDialog";
@@ -143,6 +148,8 @@ export function LevelUpDialog({
   const t = useT();
   const tp = useTp();
   const locale = useLocale();
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
   // Held from the moment the dialog opens: the sheet the server sends back
   // after the level is already at it.
   const [startLevel] = useState(sheet.level);
@@ -1105,13 +1112,39 @@ export function LevelUpDialog({
               {reachedLevel > targetLevel && targetLevel < 20 ? (
                 <p className="text-xs text-stone-400">{t("The experience already earns level {level} too; take it next, one level at a time.", { level: targetLevel + 1 })}</p>
               ) : null}
-              <button
-                type="button"
-                onClick={onDone}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-amber-200 px-4 py-2.5 text-sm font-medium text-stone-950 hover:bg-amber-100"
-              >
-                {t("Done", { context: "action.done" })}
-              </button>
+              <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    share({
+                      kind: "card",
+                      label: t("{name} is level {level}", { name: sheet.name, level: targetLevel }),
+                      spec: levelUpCard({
+                        t,
+                        name: sheet.name,
+                        level: targetLevel,
+                        className: capitalized(classLabelOf(sheet.class)),
+                        portraitUrl: sheet.portrait?.url || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }),
+                        campaignName: where?.campaignName,
+                      }),
+                      sources: { portrait: sheet.portrait?.url || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender }) },
+                      campaignId: where?.campaignId ?? campaignId,
+                    })
+                  }
+                  className="motion-press flex items-center justify-center gap-2 rounded-lg border border-amber-500/30 px-4 py-2.5 text-sm text-amber-100 hover:bg-stone-900"
+                >
+                  <Share2 className="size-4" />
+                  {t("Share")}
+                </button>
+                <button
+                  type="button"
+                  onClick={onDone}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg bg-amber-200 px-4 py-2.5 text-sm font-medium text-stone-950 hover:bg-amber-100"
+                >
+                  {t("Done", { context: "action.done" })}
+                </button>
+              </div>
+              {shareDialog}
             </div>
           ) : blocked ? (
             <div className="reveal space-y-4 text-sm">

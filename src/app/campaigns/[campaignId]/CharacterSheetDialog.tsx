@@ -5,12 +5,16 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
 import { GameIcon } from "@/components/ui/GameIcon";
-import { FileDown, Minus, Plus, PawPrint, Wrench, X } from "lucide-react";
+import { FileDown, Minus, Plus, PawPrint, Share2, Wrench, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { localizeAcParts } from "@/app/characters/builder/derivedReasons";
 import { useT, useTp } from "@/lib/locale";
 import { CharacterPortrait, ui } from "@/lib/ui";
-import { downloadCharacterSheetPdf } from "@/lib/pdf/download";
+import { characterSheetPdfBlob, downloadCharacterSheetPdf } from "@/lib/pdf/download";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { characterCard, deathCard } from "@/lib/share/specs-logic";
+import { characterPlaceholder } from "@/lib/placeholders";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import {
@@ -190,6 +194,8 @@ export function CharacterSheetDialog({
   const speedNote = speedState.notes.length ? speedState.notes.join(" ") : t("Their walking speed.", { context: "table.sheet.walkingSpeed" });
   const [busy, setBusy] = useState(false);
   const [pdfBusy, setPdfBusy] = useState(false);
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
   // The Carried tile's breakdown (issue #206), drawn from the same sheet and
   // load as the tile, so a change to either redraws both.
   const [loadOpen, setLoadOpen] = useState(false);
@@ -207,6 +213,36 @@ export function CharacterSheetDialog({
   const spends = mine || corrects;
   // The usage route's own refusal for a dead character's spend.
   const deadNote = dead && !corrects ? t("{name} is dead and spends nothing.", { name: sheet.name }) : null;
+
+  // What the sheet looks like to everyone at the table: the private notes and
+  // hopes never reach a card.
+  function shareCharacter() {
+    const className = isSplit(sheet)
+      ? classWordsAfterLevel(sheet, classShown)
+      : `${classShown(sheet.class)}${subclassShown ? ` (${subclassShown === sheet.subclass ? titleCase(sheet.subclass) : subclassShown})` : ""}`;
+    const hook = sheet.persona?.trait || sheet.backstory || "";
+    // A character with no portrait shows the plate the sheet shows for them.
+    const portraitUrl = sheet.portrait?.url || portraitFallback || characterPlaceholder({ race: sheet.race, class: sheet.class, gender: sheet.gender });
+    const spec = sheet.deathSaves?.dead
+      ? deathCard({ t, name: sheet.name, level: sheet.level, epitaph: hook, portraitUrl, campaignName: where?.campaignName })
+      : characterCard({
+          t,
+          character: {
+            name: sheet.name,
+            level: sheet.level,
+            species: speciesShown,
+            className,
+            background: backgroundShown || undefined,
+            portraitUrl,
+            hook,
+            ac: sheet.ac,
+            maxHp: sheet.maxHp,
+            abilities: sheet.abilities,
+          },
+          campaignName: where?.campaignName,
+        });
+    share({ kind: "card", label: sheet.name, spec, sources: portraitUrl ? { portrait: portraitUrl } : {}, campaignId: where?.campaignId });
+  }
 
   async function handleDownloadPdf() {
     setPdfBusy(true);
@@ -760,7 +796,26 @@ export function CharacterSheetDialog({
             </SheetBlock>
           ) : null}
 
-          <div className="mt-4 flex justify-end gap-2">
+          <div className="mt-4 flex flex-wrap justify-end gap-2">
+            <button type="button" onClick={shareCharacter} className={ui.btnSmall} title={t("Make a picture of this character to post or send")}>
+              <Share2 className="size-3.5" /> {t("Share")}
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                share({
+                  kind: "file",
+                  label: sheet.name,
+                  extension: "pdf",
+                  make: () => characterSheetPdfBlob(sheet),
+                  campaignId: where?.campaignId,
+                })
+              }
+              className={ui.btnSmall}
+              title={t("Send this character sheet's PDF to another app or your Discord")}
+            >
+              <Share2 className="size-3.5" /> {t("Share PDF")}
+            </button>
             <button
               type="button"
               onClick={handleDownloadPdf}
@@ -781,6 +836,7 @@ export function CharacterSheetDialog({
               </button>
             ) : null}
           </div>
+          {shareDialog}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

@@ -1,11 +1,15 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { Download, X } from "lucide-react";
+import { Download, Share2, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { variantUrl } from "@/lib/image-variant-url";
 import { slugOf } from "@/lib/language/text-logic";
+import { useT } from "@/lib/locale";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { pictureCard } from "@/lib/share/specs-logic";
 
 // Build a friendly download filename: slugified caption/alt plus the file
 // extension parsed from the URL, so saved portraits read "my-hero.png" rather
@@ -35,7 +39,10 @@ export function ImageLightbox({
   // picture (.ken-burns) stay inside its corners.
   frameClassName?: string;
 }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
   const label = caption || alt;
 
   return (
@@ -66,6 +73,26 @@ export function ImageLightbox({
             <p className="reveal max-w-2xl text-center text-sm text-stone-400">{caption}</p>
           ) : null}
           <div className="absolute right-3 top-[max(0.75rem,env(safe-area-inset-top))] flex items-center gap-2 sm:right-6 sm:top-6">
+            <button
+              type="button"
+              aria-label={t("Share this picture")}
+              title={t("Share this picture")}
+              onClick={() =>
+                share({
+                  kind: "card",
+                  label: caption || where?.campaignName || t("A scene"),
+                  spec: pictureCard({ t, url: src, caption, campaignName: where?.campaignName, heading: caption ? undefined : where?.campaignName }),
+                  sources: { picture: src },
+                  campaignId: where?.campaignId,
+                })
+              }
+              className={cn(
+                "rounded-md border border-stone-700 bg-stone-950/80 p-2",
+                "text-stone-400 hover:text-stone-100",
+              )}
+            >
+              <Share2 className="size-4" />
+            </button>
             <a
               href={src}
               download={downloadName(src, label)}
@@ -89,6 +116,7 @@ export function ImageLightbox({
           </div>
         </Dialog.Content>
       </Dialog.Portal>
+      {shareDialog}
     </Dialog.Root>
   );
 }

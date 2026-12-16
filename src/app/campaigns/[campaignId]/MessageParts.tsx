@@ -1,4 +1,8 @@
 "use client";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { shareAction } from "@/components/share/share-action";
+import { passageCard } from "@/lib/share/specs-logic";
 import type { Locale } from "../../../lib/i18n/translate.ts";
 
 import { isOocAnswer } from "@/lib/dm/ooc-question";
@@ -642,6 +646,8 @@ export function PlayerMessage({
   // speaker line: "Player" is the stand-in, read in the interface's language.
   const t = useT();
   const locale = useLocale();
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
   const fallbackName = t("Player");
   const sheet: TranscriptSheet | undefined = message.characterId
     ? sheetsById.get(message.characterId)
@@ -653,7 +659,19 @@ export function PlayerMessage({
   const [portraitUrl, onFaceError] = useFaceChain(
     playerFaces({ sheet, avatarUrl: message.userId ? membersById.get(message.userId)?.avatar?.url : undefined, userId: message.userId }),
   );
-  const actions: MessageAction[] = [copyAction(t, message)];
+  const actions: MessageAction[] = [
+    shareAction(t, () => {
+      const name = sheet?.name ?? fallbackName;
+      share({
+        kind: "card",
+        label: name,
+        spec: passageCard({ t, text: ooc ? body.slice(5).trim() : body, speaker: name, portraitUrl, campaignName: where?.campaignName }),
+        sources: portraitUrl ? { portrait: portraitUrl } : {},
+        campaignId: where?.campaignId,
+      });
+    }),
+    copyAction(t, message),
+  ];
   if (onReport && !mine && message.userId) {
     actions.push(reportAction(t, message, onReport, false));
   }
@@ -696,6 +714,7 @@ export function PlayerMessage({
         )
       ) : null}
       <div ref={textColumn} className="min-w-0">
+        {shareDialog}
         <p className="mb-1 flex items-center justify-end gap-1.5 text-right">
           <MessageActions actions={actions} menuLabel={t("{name}: message actions", { name: sheet?.name ?? fallbackName })} quiet />
           <span className="session-speaker truncate">{sheet?.name ?? fallbackName}</span>

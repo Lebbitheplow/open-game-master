@@ -1,5 +1,6 @@
 import {
   Document,
+  ExternalHyperlink,
   HeadingLevel,
   Packer,
   Paragraph,
@@ -7,6 +8,7 @@ import {
   TextRun,
 } from "docx";
 import type { StoryDocument } from "@/lib/export/story-document";
+import { OGM_SITE } from "@/lib/share/caption-logic";
 
 // Renders a StoryDocument as a .docx (OOXML). Chapter headings use the
 // Heading 1 style, which docx turns into bookmarks that the TableOfContents
@@ -114,6 +116,16 @@ export async function renderStoryDocx(doc: StoryDocument): Promise<Uint8Array> {
       }
     }
   }
+
+  // The quiet credit every export carries (docs/sharing.md), a real link.
+  children.push(
+    new Paragraph({
+      children: [
+        new TextRun("Made with "),
+        new ExternalHyperlink({ link: OGM_SITE, children: [new TextRun({ text: "Open Game Master", style: "Hyperlink" })] }),
+      ],
+    }),
+  );
 
   const document = new Document({
     creator: "Open Game Master",
