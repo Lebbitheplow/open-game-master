@@ -63,6 +63,8 @@ export function writeCover(w: Writer, book: AdventureBook): void {
     foot += 22;
   }
   centered(w, partyLine(w, book), "display", 11.5, foot + 18, CREAM, 2);
+  // The maker's mark, small at the foot of the cover, inside the frame.
+  centered(w, w.t("Made with Open Game Master"), "display", 9, 56, [0.93, 0.83, 0.58], 1);
 }
 
 // Opens a chapter at the top of a page: its kicker, its title, a picture

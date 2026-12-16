@@ -257,6 +257,8 @@ await test("the PDF importer reads the book back: scenes, creatures and the page
   const text = read.pages.map((page) => page.runs.map((run) => run.s).join(" ")).join("\n");
   assert.ok(read.pages.some((page) => page.boxes.length), "the shaded boxes read as boxes, as a published book's sidebars do");
   assert.ok(read.pages.some((page) => page.pictures.length), "the pictures read as pictures");
+  const cover = read.pages[0].runs.map((run) => run.s).join(" ");
+  assert.match(cover, /Made with Open Game Master/, "the cover carries the maker's mark");
   for (const words of ["The Lantern Under Saltmere", "Contents", "Introduction", "Up the sea wall", "The drowned stair", "Drowned One", "Armor Class", "Wenna Hale", "Keeper's Lamp", "Tamsin", "System Reference Document 5.1", "What washes up"]) {
     assert.ok(text.includes(words), `the book says "${words}"`);
   }
