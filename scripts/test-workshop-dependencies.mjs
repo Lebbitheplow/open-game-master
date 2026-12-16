@@ -96,6 +96,7 @@ const copyOf = (campaignId, kind, originRowId) =>
     npcs: fill("npcs", { id: ids.npc, campaign_id: source.id, attitude: "friendly", faction_id: ids.faction }),
     lore_entries: fill("lore_entries", { id: crypto.randomUUID(), campaign_id: source.id, category: "magic" }),
     roll_tables: fill("roll_tables", { id: crypto.randomUUID(), campaign_id: source.id, created_by_user_id: userId }),
+    campaign_themes: fill("campaign_themes", { id: crypto.randomUUID(), campaign_id: source.id }),
     encounter_templates: fill("encounter_templates", {
       id: crypto.randomUUID(),
       campaign_id: source.id,
@@ -115,10 +116,10 @@ const copyOf = (campaignId, kind, originRowId) =>
   runContentImport({
     sourceId: source.id,
     campaignId: target.id,
-    selection: ["maps", "locations", "npcs", "lore", "tables", "encounters", "overworld", "shops"],
+    selection: ["maps", "locations", "npcs", "lore", "tables", "themes", "encounters", "overworld", "shops"],
     houseRulesMode: "replace",
   });
-  const kindOf = { prepared_maps: "maps", locations: "locations", factions: "factions", npcs: "npcs", lore_entries: "lore", roll_tables: "tables", encounter_templates: "encounters", shops: "shops", realms: "realms", crossings: "crossings" };
+  const kindOf = { prepared_maps: "maps", locations: "locations", factions: "factions", npcs: "npcs", lore_entries: "lore", roll_tables: "tables", campaign_themes: "themes", encounter_templates: "encounters", shops: "shops", realms: "realms", crossings: "crossings" };
 
   test("every column of every copied table travels, or is a named override", () => {
     for (const [tableName, source_] of Object.entries(filled)) {

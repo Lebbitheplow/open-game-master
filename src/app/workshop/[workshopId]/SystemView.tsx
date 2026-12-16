@@ -27,6 +27,7 @@ const MarketPanel = lazy(() => import("@/app/campaigns/[campaignId]/MarketPanel"
 const RulesetLibrary = lazy(() => import("@/app/workshop/RulesetLibrary").then((module) => ({ default: module.RulesetLibrary })));
 const HomebrewPanel = lazy(() => import("@/app/workshop/homebrew/HomebrewPanel").then((module) => ({ default: module.HomebrewPanel })));
 const PartyPanel = lazy(() => import("@/app/workshop/party/PartyPanel").then((module) => ({ default: module.PartyPanel })));
+const ThemesPanel = lazy(() => import("@/app/workshop/themes/ThemesPanel").then((module) => ({ default: module.ThemesPanel })));
 const PluginPanel = lazy(() => import("@/app/workshop/plugin/PluginPanel").then((module) => ({ default: module.PluginPanel })));
 const WorldForgePanel = lazy(() => import("@/app/workshop/world/WorldForgePanel").then((module) => ({ default: module.WorldForgePanel })));
 import {
@@ -69,6 +70,7 @@ export function SystemView({
   onRulesApplied,
   onHomebrewChanged,
   onPregensChanged,
+  onThemesChanged,
   onPluginChanged,
   openId = null,
   from = null,
@@ -92,6 +94,7 @@ export function SystemView({
   onRulesApplied: () => void;
   onHomebrewChanged: () => void;
   onPregensChanged: () => void;
+  onThemesChanged: () => void;
   onPluginChanged: (count: number) => void;
   // From the URL (src/lib/workshop/links.ts): the record this tool opens on
   // arrival, and the World entry the author came from.
@@ -218,6 +221,7 @@ export function SystemView({
         ) : null}
         {system === "factions" ? <FactionsPanel campaignId={workshop.id} steersStory workshop refreshKey={versions.faction} openId={openId} onWorldEntry={(id) => onWorldEntry(refOf("faction", id))} /> : null}
         {system === "tables" ? <DmTablesPanel campaignId={workshop.id} layout="rows" /> : null}
+        {system === "themes" ? <ThemesPanel workshopId={workshop.id} onChanged={onThemesChanged} /> : null}
         {system === "plugin" ? (
           <PluginPanel workshopId={workshop.id} onChanged={onPluginChanged} />
         ) : null}

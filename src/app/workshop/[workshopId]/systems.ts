@@ -15,6 +15,7 @@ import {
   Users,
   Flag,
   Orbit,
+  Palette,
 } from "lucide-react";
 import type { WorkshopSummary } from "@/app/workshop/types";
 import type { IconRef } from "@/lib/icons";
@@ -42,7 +43,7 @@ export type WorldCount = { entries: number; links: number; events: number; secre
 
 // Each system's painted glyph (scripts/icon-set.mjs paints them).
 export function systemGlyph(id: SystemId): IconRef {
-  return { kind: "glyph", key: `system-${id}` };
+  return { kind: "glyph", key: id === "themes" ? "ui-paint" : `system-${id}` };
 }
 
 export const WORKSHOP_SYSTEMS = [
@@ -58,6 +59,7 @@ export const WORKSHOP_SYSTEMS = [
   { id: "homebrew", icon: FlaskConical },
   { id: "lore", icon: BookOpen },
   { id: "tables", icon: Dices },
+  { id: "themes", icon: Palette },
   { id: "rules", icon: Scale },
   { id: "plugin", icon: Puzzle },
   { id: "share", icon: Share2 },
@@ -76,11 +78,11 @@ export function isSystemId(value: string | null): value is SystemId {
 type Translator = (key: string, vars?: Record<string, string | number>) => string;
 
 export function systemLabel(t: Translator, id: SystemId): string {
-  return ({ "world": t("WorldForge"), "storyboard": t("Storyboard"), "party": t("Party"), "maps": t("Battle maps"), "region": t("Region"), "encounters": t("Encounters"), "cast": t("Cast", { context: "workshop.system.cast.label" }), "factions": t("Factions"), "bestiary": t("Bestiary"), "homebrew": t("Homebrew"), "lore": t("Lore", { context: "workshop.system.lore.label" }), "tables": t("Tables"), "rules": t("Rules"), "plugin": t("Plugin"), "share": t("Share", { context: "workshop.system.share.label" }) } as Record<string, string>)[id] ?? String(id);
+  return ({ "world": t("WorldForge"), "storyboard": t("Storyboard"), "party": t("Party"), "maps": t("Battle maps"), "region": t("Region"), "encounters": t("Encounters"), "cast": t("Cast", { context: "workshop.system.cast.label" }), "factions": t("Factions"), "bestiary": t("Bestiary"), "homebrew": t("Homebrew"), "lore": t("Lore", { context: "workshop.system.lore.label" }), "tables": t("Tables"), "themes": t("Themes"), "rules": t("Rules"), "plugin": t("Plugin"), "share": t("Share", { context: "workshop.system.share.label" }) } as Record<string, string>)[id] ?? String(id);
 }
 
 export function systemBlurb(t: Translator, id: SystemId): string {
-  return ({ "world": t("Build the world"), "storyboard": t("Plan the arc"), "party": t("Who it is built for"), "maps": t("Rooms to fight in"), "region": t("The overworld & its places"), "encounters": t("Fights, budgeted"), "cast": t("NPCs & agendas"), "factions": t("Powers & standing"), "bestiary": t("Homebrew monsters"), "homebrew": t("Items, spells & options"), "lore": t("Facts, handouts & shops"), "tables": t("Roll tables"), "rules": t("House & variant"), "plugin": t("Build a world pack"), "share": t("Export a bundle") } as Record<string, string>)[id] ?? String(id);
+  return ({ "world": t("Build the world"), "storyboard": t("Plan the arc"), "party": t("Who it is built for"), "maps": t("Rooms to fight in"), "region": t("The overworld & its places"), "encounters": t("Fights, budgeted"), "cast": t("NPCs & agendas"), "factions": t("Powers & standing"), "bestiary": t("Homebrew monsters"), "homebrew": t("Items, spells & options"), "lore": t("Facts, handouts & shops"), "tables": t("Roll tables"), "themes": t("Colours & pictures"), "rules": t("House & variant"), "plugin": t("Build a world pack"), "share": t("Export a bundle") } as Record<string, string>)[id] ?? String(id);
 }
 
 // What a card shows big and what the system title says after its name.
@@ -213,6 +215,11 @@ export function systemCount(
         phrase: countWord(t, "{count} table", "{count} tables", contents.tables),
         total: contents.tables,
       };
+    case "themes": {
+      // Absent from an older server's counts.
+      const count = contents.themes ?? 0;
+      return { figure: String(count), phrase: countWord(t, "{count} theme", "{count} themes", count), total: count };
+    }
     case "rules":
       return {
         figure: contents.houseRules ? t("set") : t("none", { context: "workshop.system.rules.figureNone" }),

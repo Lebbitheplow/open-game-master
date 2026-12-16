@@ -15,6 +15,9 @@ import { brightness, clamp, hueShift, seeded, type Tones } from "./shapes";
 
 export interface ArrivalRequest {
   theme: AppearanceTheme;
+  // A theme a player made arrives as one drop of its own accent, whatever it
+  // was copied from: the original's arrival belongs to the original's look.
+  custom?: boolean;
   // Writes the new theme onto the page. Called once, as the old page's
   // picture is taken, or at once where nothing can be played.
   lay: () => void;
@@ -110,7 +113,7 @@ export function runThemeArrival(request: ArrivalRequest): { skip: () => void } {
     request.lay();
   };
   const calm = prefersReducedMotion() || readEffectsMode() === "low";
-  const id = THEME_ARRIVALS[request.theme], from = origin();
+  const id = request.custom ? "drop" : THEME_ARRIVALS[request.theme], from = origin();
   // The old page's panel colour, before it changes: the back of a turned page.
   const paper = token(getComputedStyle(overlayRoot()), "--color-stone-800", "#211b3a");
   const canvas = calm ? null : document.createElement("canvas");

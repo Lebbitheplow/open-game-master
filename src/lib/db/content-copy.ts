@@ -43,6 +43,7 @@ export const COPY_OVERRIDES: Record<string, readonly string[]> = {
   factions: ["id", "campaign_id", "realm_ids_json", "created_at", "updated_at"],
   lore_entries: ["id", "campaign_id", "title", "realm_id", "created_at", "updated_at", ...NEVER_COPIED.lore_entries],
   roll_tables: ["id", "campaign_id", "name", "drawn_json", "created_at", "updated_at"],
+  campaign_themes: ["id", "campaign_id", "name", "created_at", "updated_at"],
   overworld_maps: ["campaign_id", "anchors_json", "party_xy_json", "created_at", "updated_at"],
   // The lands (src/lib/db/content-copy-realms.ts): a realm keeps its id
   // where it is free, takes a free name, its parent as copied, its anchors
@@ -316,6 +317,20 @@ function copyShopRow(context: CopyContext, row: Row, name: string): string {
   return id;
 }
 
+// A visual theme a player made. Its pictures are files both campaigns can
+// read, the same way a prepared map's backdrop travels.
+function copyThemeRow(context: CopyContext, row: Row, name: string): string {
+  const id = context.track("themes", String(row.id));
+  insertCopy("campaign_themes", row, {
+    id,
+    campaign_id: context.campaignId,
+    name,
+    created_at: context.now,
+    updated_at: context.now,
+  });
+  return id;
+}
+
 // The import kinds that copy row by row, the table each reads, the column
 // its name is in, and how one row is copied.
 const ROW_KINDS = {
@@ -326,6 +341,7 @@ const ROW_KINDS = {
   encounters: { table: "encounter_templates", label: "name", copy: copyEncounterRow },
   npcs: { table: "npcs", label: "name", copy: copyNpcRow },
   shops: { table: "shops", label: "name", copy: copyShopRow },
+  themes: { table: "campaign_themes", label: "name", copy: copyThemeRow },
 } as const;
 
 export type RowKind = keyof typeof ROW_KINDS;

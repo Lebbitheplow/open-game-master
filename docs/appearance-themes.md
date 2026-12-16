@@ -40,6 +40,34 @@ and `themeProvenance()`); the catalog every page ships does not repeat them. The
 checks hold the stylesheet against `globals.css`; nothing loads CSS dynamically.
 Next must see each CSS import when building the app.
 
+## Themes players make
+
+A workshop's **Themes** tool lets a player copy a built-in theme and change its
+two colours, its pictures, or both. [custom-themes.md](custom-themes.md) is the
+guide players read. The rules a change here has to keep:
+
+- **A copy wears its original underneath.** `data-appearance` stays the base
+  theme's ID, so every rule written for that theme still applies. Three more
+  attributes say what is the player's: `data-theme-custom` (which one),
+  `data-theme-recolored`, and `data-theme-own` (which pictures). A new rule that
+  paints with a fixed colour belongs in a variable, or a recoloured copy keeps
+  the old colour there.
+- **The server works out the look** (`src/lib/custom-themes/look.ts`) and sends
+  variables for night and day. Only two six-digit hex colours and this server's
+  own uploads are ever accepted (`definition.ts`); no CSS is.
+- **Every shade comes from the two colours** (`palette.ts`), and
+  `scripts/test-custom-themes.mjs` holds text to a readable contrast on every
+  ground, by night and by day.
+- **A table takes a copy** (`campaign_themes`, `src/lib/db/custom-themes.ts`), so
+  every seat may see its pictures and nothing in the workshop can take it away.
+  The setting is `custom:<id>` and is only ever looked up in its own campaign.
+- **Pictures are cut out in the browser** (`picture.ts`): the flat green or
+  magenta is removed, the edges trimmed and the frame's cut measured.
+- The prompts in `src/app/workshop/themes/prompts.ts` and in the guide are the
+  same text, and the test compares them.
+
+`node scripts/browser/run.mjs --only custom-themes` walks the whole path.
+
 ## Add a theme
 
 1. Choose a permanent lowercase ID such as `moonlit`. IDs are saved in campaigns

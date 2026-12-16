@@ -536,6 +536,16 @@ export const SYSTEM_TOURS: Record<string, TourStep[]> = {
       anchors: ["market-open"],
     },
   ]),
+  themes: tool([
+    {
+      id: "new",
+      title: "A new theme",
+      titleFr: "Un nouveau thème",
+      body: "Start from any built-in theme. Yours begins as a copy of it, and you change only what you like.",
+      bodyFr: "Pars de n’importe quel thème intégré. Le tien commence comme une copie, et tu ne changes que ce que tu veux.",
+      anchors: ["themes-new"],
+    },
+  ]),
   tables: tool([
     {
       id: "search",

@@ -49,6 +49,7 @@
 @import "./styles/themes/ossuary.css";
 @import "./styles/themes/mecha.css";
 @import "./styles/themes/meltdown.css";
+@import "./styles/custom-themes.css";
 
 /*
   Arcane night theme. The neutral ramp (stone-*) is redefined as deep

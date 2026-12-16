@@ -1,8 +1,10 @@
+import { keepThemeOrigins } from "@/lib/db/custom-themes";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { copyPrivateSource } from "@/lib/db/private-sources";
 import { copyPrepCards } from "@/lib/db/prep-cards";
 import { copyQuests } from "@/lib/db/quests";
-import { createCampaign, listCampaignsForUser, type Campaign } from "@/lib/db/campaigns";
+import { createCampaign, listCampaignsForUser, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
+import { customThemeChoice, customThemeIdOf, isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { createWorkshop, listWorkshopsForUser } from "@/lib/db/workshops";
 import { getImportSourceForUser } from "@/lib/db/import-sources";
 import { runContentImport } from "@/lib/db/content-import";
@@ -125,6 +127,15 @@ export function cloneCampaign(
         link.run(cast, copyId, created.id);
       }
     }
+  }
+
+  // A table wearing a theme a player made wears its own copy of it, not the
+  // source's row.
+  if (source.kind !== "workshop") keepThemeOrigins(source.id, created.id, result.idMap);
+  const worn = source.gameSettings.appearanceTheme;
+  if (source.kind !== "workshop" && isCustomThemeChoice(worn)) {
+    const copy = result.idMap.get(`themes:${customThemeIdOf(worn)}`);
+    updateGameSettings(created.id, { appearanceTheme: copy ? customThemeChoice(copy) : "genre" });
   }
 
   // A chapter's copy draws on the same shared workshop the chapter did, so
