@@ -1,4 +1,5 @@
 import { closeSync, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readSync, readdirSync, statSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import shippedSources from "./sources.json";
 import { cueById, cuesForLayer, type AmbienceLayer } from "@/lib/ambience/catalog";
@@ -110,15 +111,51 @@ function shippedCredits(): AmbienceLock {
     // Imported, not read from the tree: the client apps prune src/ from the
     // bundled server, so a file read here would credit nobody in the apps.
     const credits: AmbienceLock = {};
-    for (const [file, value] of Object.entries(shippedSources as Record<string, TrackCredit>)) {
+    for (const [file, value] of Object.entries(shippedPins())) {
       if (parseTrackFile(file) && value && typeof value === "object") {
-        credits[file] = { ...value, origin: "fetched" };
+        const { sha256: _bytes, ...credit } = value;
+        credits[file] = { ...credit, origin: "fetched" };
       }
     }
     return credits;
   } catch {
     return {};
   }
+}
+
+function shippedPins(): Record<string, TrackCredit & { sha256?: string }> {
+  return shippedSources as Record<string, TrackCredit & { sha256?: string }>;
+}
+
+// A file's bytes, hashed once per size and time it was written: readLock
+// asks only of files whose lock credit and shipped pin disagree.
+const hashes = new Map<string, { stamp: string; sha256: string }>();
+function fileSha256(file: string): string | null {
+  const full = path.join(libraryRoot(), file);
+  try {
+    const stat = statSync(full);
+    const stamp = `${stat.size}:${stat.mtimeMs}`;
+    const known = hashes.get(full);
+    if (known?.stamp === stamp) return known.sha256;
+    const sha256 = createHash("sha256").update(readFileSync(full)).digest("hex");
+    hashes.set(full, { stamp, sha256 });
+    return sha256;
+  } catch {
+    return null;
+  }
+}
+
+// The lock is written whole, so it keeps a copy of every shipped credit it
+// was ever written with. A release that replaces a shipped recording changes
+// that file's pin, and the old copy would credit the old recording's author
+// for the new bytes. The pin carries the shipped file's hash: while the file
+// here is that file, its pin is its credit; an operator's own take, or an
+// old file an app kept, still has the lock's.
+function shippedFileHere(file: string, entry: TrackCredit): boolean {
+  const pin = shippedPins()[file];
+  if (!pin?.sha256) return false;
+  if (pin.url === entry.url && pin.author === entry.author && pin.license === entry.license && pin.title === entry.title) return false;
+  return fileSha256(file) === pin.sha256;
 }
 
 export function readLock(): AmbienceLock {
@@ -140,7 +177,7 @@ export function readLock(): AmbienceLock {
     // The first lock was keyed by cue id with the file inside the entry;
     // one file per cue, so that key and this one name the same thing.
     const file = parseTrackFile(key) ? key : text(entry.file);
-    if (!file || !parseTrackFile(file)) {
+    if (!file || !parseTrackFile(file) || shippedFileHere(file, entry)) {
       continue;
     }
     lock[file] = {

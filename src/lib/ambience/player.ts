@@ -106,6 +106,23 @@ function clamp(value: number): number {
   return Math.max(0, Math.min(1, value));
 }
 
+// The sting an event played before its own recording shipped. A library
+// installed earlier keeps its files and gains no new ones on an upgrade, and
+// the scare reader and the GM are steered to the new creature calls, so a
+// scare on such a table would play nothing at all.
+const OLDER_PACK_STING: Record<string, string> = {
+  spell_acid: "spell_dark",
+  spell_poison: "spell_dark",
+  spell_psychic: "magic_cast",
+  teleport: "magic_cast",
+  beast_roar: "roar",
+  dragon_roar: "roar",
+  monster_snarl: "roar",
+  monster_screech: "roar",
+  horror_sting: "scream_close",
+  banshee_wail: "scream",
+};
+
 export class AmbiencePlayer {
   private deps: PlayerDeps;
   private layers: Record<AmbienceLayerName, Layer>;
@@ -215,11 +232,7 @@ export class AmbiencePlayer {
     // An older pack can still play the cue this event used before the
     // specialised effects shipped. A missing manual effect stays silent.
     if (!this.tracks[cueId]?.length) {
-      if (cueId === "spell_acid" || cueId === "spell_poison") {
-        cueId = "spell_dark";
-      } else if (cueId === "spell_psychic" || cueId === "teleport") {
-        cueId = "magic_cast";
-      }
+      cueId = OLDER_PACK_STING[cueId] ?? cueId;
     }
     const url = this.tracks[cueId]?.[0];
     if (!url || !this.unlocked || this.levels.muted) {

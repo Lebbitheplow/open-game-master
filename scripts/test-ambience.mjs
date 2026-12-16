@@ -1,6 +1,8 @@
 // The sound library: the cue catalog's shape, and the rules for changing
 // what the table is hearing.
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { register } from "node:module";
 import { withSearchTerms } from "./lib/ambience-search.mjs";
 import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
@@ -187,6 +189,16 @@ test("a track file names its cue and its take", () => {
   assert.equal(parseTrackFile("../tavern.mp3"), null, "a path is not a track name");
   assert.equal(parseTrackFile("deep_forest-2.m4a").cueId, "deep_forest");
   assert.equal(parseTrackFile("scream_close.opus").cueId, "scream_close", "not a take of the scream");
+});
+
+// readLock tells a shipped file from an older one by its hash, so a pin's
+// hash has to be its file's: a replaced recording needs its pin redone.
+test("every shipped pin carries its file's hash", () => {
+  const shipped = JSON.parse(readFileSync(new URL("../src/lib/ambience/sources.json", import.meta.url), "utf8"));
+  for (const [file, pin] of Object.entries(shipped)) {
+    const bytes = readFileSync(new URL(`../public/ambience/${file}`, import.meta.url));
+    assert.equal(pin.sha256, createHash("sha256").update(bytes).digest("hex"), `${file}: pin hash`);
+  }
 });
 
 // One recording can serve two cues that want different moments of it.
@@ -449,6 +461,18 @@ test("older packs retain their spell sounds until a specific take is available",
   player.setTracks({ ...tracks, spell_acid: ["acid.opus"] });
   player.sting("spell_acid");
   assert.equal(fake.made.at(-1).src, "acid.opus");
+});
+
+test("a library installed before the creature calls still answers a scare", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.setTracks({ roar: ["roar.opus"], scream_close: ["close.opus"], scream: ["scream.opus"] });
+  for (const cue of ["beast_roar", "dragon_roar", "monster_snarl", "monster_screech", "horror_sting", "banshee_wail"]) {
+    assert.equal(cueById(cue)?.startle, true, `${cue} is offered to the scare reader`);
+    player.sting(cue);
+  }
+  assert.deepEqual(fake.made.map((audio) => audio.src).sort(), ["close.opus", "roar.opus", "scream.opus"]);
 });
 
 await (async () => {
