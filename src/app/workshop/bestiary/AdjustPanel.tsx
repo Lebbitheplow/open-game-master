@@ -5,6 +5,8 @@ import { useMemo, useState } from "react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { Select } from "@/components/ui/Select";
+import { AdjustFigure } from "@/app/workshop/AdjustFigure";
+import { DescribeChange } from "@/app/workshop/DescribeChange";
 import { Field, addChip } from "@/app/workshop/kit";
 import { CR_CHOICES } from "@/app/workshop/bestiary/types";
 import { glanceOf, isPlainRecipe, type AdjustRecipe, type RoleId } from "@/lib/bestiary/adjust-logic";
@@ -20,6 +22,7 @@ import { legendaryProfile } from "@/lib/dm/legendary-logic";
 import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
 import { ui } from "@/lib/ui";
+import { applyToMonster, describedLook, pickedRecipe, type Suggestion } from "@/lib/workshop/describe-change-logic";
 
 // The quick changes: how tough it is, its part in the fight, what its damage
 // is made of, and a theme over it. Each is a pick, the numbers it makes show
@@ -64,22 +67,12 @@ const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1
 const colorWord = (color: DragonColor, locale: Locale) => capital(locale === "fr" ? DRAGON_COLOR_WORDS_FR[color] : color);
 const signed = (value: number | null) => (value === null ? "0" : value >= 0 ? `+${value}` : String(value));
 
-function Figure({ label, from, to }: { label: string; from: string; to: string }) {
-  const moved = from !== to;
-  return (
-    <div className="flex min-w-20 flex-col gap-0.5 rounded-md border border-stone-800 bg-stone-900/60 px-2.5 py-1.5">
-      <dt className="text-[10px] uppercase tracking-wider text-stone-500">{label}</dt>
-      <dd className="flex items-center gap-1 font-display text-sm text-stone-300">
-        {moved ? (
-          <>
-            <span className="text-stone-500">{from}</span>
-            <ArrowRight className="size-3 text-stone-600" aria-hidden="true" />
-          </>
-        ) : null}
-        <span key={to} className={cn("count-pop", moved && "text-amber-100")}>{to}</span>
-      </dd>
-    </div>
-  );
+function pickWords(t: T, locale: Locale, recipe: AdjustRecipe): string {
+  if (recipe.cr !== undefined) return t("CR {cr}", { cr: crLabel(recipe.cr) });
+  if (recipe.role) return { minion: t("Minion"), elite: t("Elite"), boss: t("Boss") }[recipe.role];
+  if (recipe.damage) return t("{from} damage becomes {to}", { from: t(recipe.damage.from), to: t(recipe.damage.to) });
+  if (recipe.theme) return [THEME_LABELS[recipe.theme.id](t).label, recipe.theme.color ? colorWord(recipe.theme.color, locale) : ""].filter(Boolean).join(", ");
+  return "";
 }
 
 export function AdjustPanel({
@@ -88,20 +81,25 @@ export function AdjustPanel({
   adjust,
   onApply,
   onClose,
+  campaignId,
 }: {
   draft: MonsterDraft;
   // Null for a monster that is nobody's copy and was never adjusted: how it
   // stands now becomes what the adjustments are laid over.
   origin: MonsterOrigin | null;
   adjust: AdjustRecipe;
-  onApply: (draft: MonsterDraft, origin: MonsterOrigin, adjust: AdjustRecipe) => void;
+  // `look`: words for the creature's description, where some were asked for.
+  onApply: (draft: MonsterDraft, origin: MonsterOrigin, adjust: AdjustRecipe, look: string | null) => void;
+  campaignId?: string;
   onClose: () => void;
 }) {
   const t = useT();
   const locale = useLocale();
   const [recipe, setRecipe] = useState<AdjustRecipe>(adjust);
   const base = useMemo(() => origin ?? originOf(draft, { name: draft.name, own: true }), [origin, draft]);
-  const next = useMemo(() => adjustDraft(draft, base, adjust, recipe), [draft, base, adjust, recipe]);
+  const [ticked, setTicked] = useState<Suggestion[]>([]);
+  const picks = useMemo(() => pickedRecipe(recipe, ticked), [recipe, ticked]);
+  const next = useMemo(() => applyToMonster(adjustDraft(draft, base, adjust, picks), ticked), [draft, base, adjust, picks, ticked]);
   const before = glanceOf(draft);
   const after = glanceOf(next);
   const original = originDraft(base, draft.name).stats;
@@ -116,7 +114,7 @@ export function AdjustPanel({
   const role = recipe.role ?? "normal";
   const had = new Set(draft.stats.traits.map(lineName));
   const gains = next.stats.traits.map(lineName).filter((name) => !had.has(name));
-  const casts = Boolean(original.spellcasting?.spells.length) && (recipe.role !== undefined || recipe.cr !== undefined);
+  const casts = Boolean(original.spellcasting?.spells.length) && (picks.role !== undefined || picks.cr !== undefined);
 
   return (
     <section aria-label={t("Adjust")} className="reveal flex flex-col gap-4 rounded-lg border border-amber-500/30 bg-stone-950/60 p-3" data-testid="adjust-panel">
@@ -216,13 +214,22 @@ export function AdjustPanel({
         </Field>
       </div>
 
+      <DescribeChange
+        campaignId={campaignId}
+        body={() => ({ kind: "monster", draft: { name: draft.name, ...draft.stats, extraDamagePerRound: draft.extraDamagePerRound } })}
+        placeholder={t("Make this a swamp version")}
+        labelOf={(entry) => pickWords(t, locale, entry.recipe as AdjustRecipe)}
+        ticked={ticked}
+        onTicked={setTicked}
+      />
+
       <div className="flex flex-col gap-2">
         <dl className="flex flex-wrap gap-1.5" aria-live="polite" data-testid="adjust-preview">
-          <Figure label={t("Challenge")} from={crLabel(before.cr)} to={crLabel(after.cr)} />
-          <Figure label={t("AC")} from={String(before.ac)} to={String(after.ac)} />
-          <Figure label={t("Hit points")} from={String(before.maxHp)} to={String(after.maxHp)} />
-          <Figure label={t("to hit")} from={signed(before.toHit)} to={signed(after.toHit)} />
-          <Figure label={t("Damage a round")} from={String(before.perRound)} to={String(after.perRound)} />
+          <AdjustFigure label={t("Challenge")} from={crLabel(before.cr)} to={crLabel(after.cr)} />
+          <AdjustFigure label={t("AC")} from={String(before.ac)} to={String(after.ac)} />
+          <AdjustFigure label={t("Hit points")} from={String(before.maxHp)} to={String(after.maxHp)} />
+          <AdjustFigure label={t("to hit")} from={signed(before.toHit)} to={signed(after.toHit)} />
+          <AdjustFigure label={t("Damage a round")} from={String(before.perRound)} to={String(after.perRound)} />
         </dl>
         {gains.length ? <p className="live-in text-xs text-stone-400">{t("Gains: {list}.", { list: gains.join(", ") })}</p> : null}
         {casts ? <p className="live-in text-xs text-stone-500">{t("Its spells keep their own damage; their save DC and attack bonus move.")}</p> : null}
@@ -231,8 +238,8 @@ export function AdjustPanel({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => onApply(next, base, recipe)}
-          disabled={sameValue(recipe, adjust)}
+          onClick={() => onApply(next, base, picks, describedLook(ticked))}
+          disabled={sameValue(picks, adjust) && !ticked.length}
           className={ui.btnPrimary}
           data-testid="adjust-apply"
         >
@@ -241,8 +248,14 @@ export function AdjustPanel({
         <button type="button" onClick={onClose} className={ui.btnSecondary}>
           {t("Cancel")}
         </button>
-        {isPlainRecipe(recipe) ? null : (
-          <button type="button" onClick={() => setRecipe({})} className={cn(ui.btnSmall, addChip)}>
+        {isPlainRecipe(picks) ? null : (
+          <button
+            type="button"
+            onClick={() => {
+              setRecipe({});
+              setTicked([]);
+            }}
+            className={cn(ui.btnSmall, addChip)}>
             {t("Clear these")}
           </button>
         )}

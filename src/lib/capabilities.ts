@@ -504,6 +504,16 @@ export const SERVER_FEATURES = {
   // brush at all, and a map's drop depth it drops unread, so neither is
   // drawn there.
   chasmTerrain: true,
+  // The creators' tools: Adjust on an item or a spell (its data's `adjust`
+  // and `adjustBase`, which an older host's save drops unread, so the picks
+  // could not be taken off again), an entry's earlier versions
+  // (/api/homebrew/[id]/versions), a prepared fight fitted to a party
+  // (/dm/encounter-templates/[id]/fit) and a change described in words
+  // (/dm/describe-change). An older host answers those with a 404.
+  homebrewAdjust: true,
+  homebrewVersions: true,
+  fitEncounter: true,
+  describeChange: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

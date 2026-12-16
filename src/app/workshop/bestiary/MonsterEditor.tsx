@@ -73,6 +73,8 @@ export function MonsterEditor({
   onPast,
   fresh = false,
   onDiscard,
+  campaignId,
+  versions,
 }: {
   draft: MonsterDraft;
   desc: string;
@@ -89,6 +91,10 @@ export function MonsterEditor({
   // A copy not kept yet: Save puts it on the shelf.
   fresh?: boolean;
   onDiscard?: () => void;
+  // The workshop or table it is edited in, whose text model may be asked.
+  campaignId?: string;
+  // The way back to what it was before a save.
+  versions?: ReactNode;
 }) {
   const sheet = layout === "sheet";
   const t = useT();
@@ -105,6 +111,8 @@ export function MonsterEditor({
         onDraft(next);
         if (nextPast) onPast(nextPast);
       }}
+      onLook={onDesc}
+      campaignId={campaignId}
     />
   );
   const printedBlock = <PrintedBlockView draft={draft} sourced={past.origin !== null} adjusted={past.origin !== null && !isPlainRecipe(past.adjust)} />;
@@ -282,6 +290,7 @@ export function MonsterEditor({
         <span className="text-[11px] text-stone-500">
           {fresh ? t("Not in your bestiary until you keep it.") : t("Saving recalculates the rating from what is on screen.")}
         </span>
+        {versions}
       </div>
     </>
   );

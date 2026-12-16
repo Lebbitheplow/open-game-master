@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AlertTriangle, BookOpen, Copy, Info, Loader2, OctagonX, Trash2 } from "lucide-react";
 import { RulebookDialog } from "@/components/rulebook/RulebookDialog";
 import { ui } from "@/lib/ui";
@@ -79,6 +79,7 @@ export function HomebrewEditor({
   campaignId,
   ensureSaved,
   onPicturesStored,
+  versions,
 }: {
   draft: HomebrewDraft;
   isNew: boolean;
@@ -102,6 +103,8 @@ export function HomebrewEditor({
   campaignId?: string;
   ensureSaved?: () => Promise<string | null>;
   onPicturesStored?: () => void;
+  // The way back to what it was before a save.
+  versions?: ReactNode;
 }) {
   const t = useT();
   const pictures = hostOffers(useCapabilities(), "speciesPictures");
@@ -122,7 +125,7 @@ export function HomebrewEditor({
         />
       </div>
 
-      <CopySource kind={draft.kind} draft={draft} />
+      <CopySource kind={draft.kind} draft={draft} campaignId={campaignId} onDraft={onDraft} />
 
       <SectionHead title={({ "item": t("The item"), "spell": t("The spell"), "feat": t("The feat"), "background": t("The background"), "race": t("The species"), "class": t("The class"), "archetype": t("The subclass"), "hazard": t("The hazard") } as Record<string, string>)[draft.kind] ?? String(KIND_SINGULAR[draft.kind])} glyph={KIND_GLYPHS[draft.kind]} className="mb-0" />
       <TextField
@@ -235,6 +238,7 @@ export function HomebrewEditor({
             >
               <Trash2 className="size-3.5" /> {t("Forget it")}
             </button>
+            {versions}
           </>
         ) : null}
       </div>

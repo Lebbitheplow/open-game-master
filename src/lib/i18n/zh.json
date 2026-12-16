@@ -5084,7 +5084,6 @@
     "Someone the party can meet, with a voice, wants and secrets.": "队伍可以遇到的人，有声音、欲望和秘密。",
     "Cast, with a World entry of their own": "人物名册，并带有自己的世界条目",
     "Open the NPC editor": "打开 NPC 编辑器",
-    "A new person in the Cast. Generate in the editor drafts one from a line.": "人物名册中的新人物。在编辑器中点击生成，可根据一行描述起草一个。",
     "A town, a ruin or a room the party can go to.": "队伍可以前往的城镇、废墟或房间。",
     "Region's places, with a World entry": "地区中的地点，并带有世界条目",
     "Name a new place": "为新地点命名",
@@ -5107,7 +5106,6 @@
     "A merchant with a shelf, prices and a keeper the party can trade with.": "一位有货架、价格和店主的商人，队伍可以与之交易。",
     "Lore, in the Market below its entries": "设定，位于其条目下方的市场中",
     "Open a shop": "开一家店铺",
-    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line.": "给店铺命名，写明它的所在地和店主，然后从内容包或逐行为它的货架进货。",
     "A spell with its level, school, range and effect.": "一个法术，含环阶、学派、射程和效果。",
     "Open the spell editor": "打开法术编辑器",
     "A new spell on your Homebrew shelf, or a copy of a rulebook one.": "你的自制内容架上的新法术，或规则书法术的副本。",
@@ -5123,11 +5121,9 @@
     "Roll one, start blank, or bring in a drawing.": "随机生成一张、从空白开始，或导入一幅图画。",
     "A fight of real monsters, budgeted against the party.": "一场由真实怪物组成的战斗，按队伍的强度计算预算。",
     "Open the encounter editor": "打开遭遇编辑器",
-    "Pick monsters from your Bestiary or the rulebook, and a map to fight on.": "从你的生物图鉴或规则书中挑选怪物，再选一张地图来战斗。",
     "Roll table": "随机表",
     "Rumours, loot or wandering monsters to roll on.": "可供掷骰的传闻、战利品或游荡怪物。",
     "Open the table editor": "打开表格编辑器",
-    "Write the rows, or have them drafted from a line.": "写下各行，或从一行文字生成草稿。",
     "Illustration": "插图",
     "A picture belongs to what it shows: there is no shelf of loose pictures.": "图片属于它所展示的内容：没有零散图片的货架。",
     "On the record it shows": "在它所展示的记录上",
@@ -12083,11 +12079,11 @@
     "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.": "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.",
     "Area shape": "Area shape",
     "from the description": "from the description",
-    "sphere": "sphere",
-    "cube": "cube",
+    "sphere": "球形",
+    "cube": "立方体",
     "cone, from the caster": "cone, from the caster",
     "line, from the caster": "line, from the caster",
-    "cylinder": "cylinder",
+    "cylinder": "圆柱形",
     "With the size, lays the area on the board and on the card.": "With the size, lays the area on the board and on the card.",
     "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.": "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.",
     "Temp HP per slot level": "Temp HP per slot level",
@@ -12206,7 +12202,96 @@
     "Make a workshop first": "请先创建一个剧本工作坊",
     "Opens a copy in your workshop to change as you like. The original stays as it is.": "在你的剧本工作坊中打开一份副本，可随意修改。原版保持不变。",
     "Your own versions of things live in a workshop.": "你自己的版本都保存在剧本工作坊中。",
-    "Could not reach the catalog for {title}. Try again from where you read it.": "无法从目录获取{title}。请回到你阅读它的地方重试。"
+    "Could not reach the catalog for {title}. Try again from where you read it.": "无法从目录获取{title}。请回到你阅读它的地方重试。",
+    "{name} is kept beside the first.": "已将{name}保存在原战斗旁。",
+    "A personality, wants and a way of talking. The name and the place are yours to give.": "包含性格、愿望和说话方式。名字和所在地由你来定。",
+    "Eight rows each, written to fit any world. Change, add or cut rows before you save.": "每张表八行，适合任何世界。保存前可以修改、增加或删减。",
+    "A name and a shelf with prices. Say where it stands and who keeps it.": "包含店名和标好价格的货架。请写明它的所在地和店主。",
+    "On its shelf: {items}.": "货架上有：{items}。",
+    "Make a variant": "创建变体",
+    "Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.": "每场战斗都适合四名对应等级的英雄。准备之前可以随意修改。",
+    "Level {level}: {who}": "{level}级：{who}",
+    "Fit to a party": "适配队伍",
+    "Change its damage type, its level or its shape.": "更改伤害类型、环阶或形状。",
+    "changed": "已修改",
+    "A species' faces": "物种的面孔",
+    "Open the species on the Homebrew shelf, then Faces: upload or paint one for each look.": "在自制内容中打开该物种，然后进入面孔：为每种外貌上传或绘制一张。",
+    "A new person in the Cast, or a ready-made one to name and change.": "人物名册中的新人物，或一个现成的人物供你命名和修改。",
+    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one.": "给店铺命名，写明它的所在地和店主，然后从内容包或逐行为它的货架进货，也可以直接开一家现成的。",
+    "Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight.": "从你的生物图鉴或规则书中挑选怪物和战斗地图，或从一场现成的战斗开始。",
+    "Write the rows, have them drafted from a line, or start from a ready-made table.": "写下各行，从一行文字生成草稿，或从一张现成的表开始。",
+    "That could not be suggested. Try again.": "未能给出建议。请重试。",
+    "Could not reach the server. Try again.": "无法连接服务器。请重试。",
+    "{from} to {to}": "{from}改为{to}",
+    "New trait": "新特性",
+    "Or say it in your own words": "或用你自己的话来描述",
+    "Suggested changes": "建议的修改",
+    "The earlier versions could not be read.": "无法读取早先的版本。",
+    "Earlier versions": "早先的版本",
+    "Opening one fills in the form. Nothing is saved until you save.": "打开一个版本会填入表单。在你保存之前不会有任何更改。",
+    "Open {name} as it was on {date}": "打开{name}在{date}时的版本",
+    "None yet. Each save from now on keeps what it replaced.": "暂无。从现在起，每次保存都会留下被替换的版本。",
+    "Start from a ready-made one": "从现成的开始",
+    "Filled in from {name}.": "已按{name}填写。",
+    "The ready-made ones could not be opened. Try again.": "无法打开现成的内容。请重试。",
+    "Variants of {name}": "{name}的变体",
+    "variant of {name}": "{name}的变体",
+    "{from} damage becomes {to}": "{from}伤害变为{to}",
+    "Make this a swamp version": "改成沼泽版本",
+    "Fit {name} to a party": "让{name}适配队伍",
+    "That fight could not be fitted.": "无法适配这场战斗。",
+    "{name}, level {level}": "{name}，{level}级",
+    "That copy could not be made.": "无法创建副本。",
+    "Their level": "他们的等级",
+    "How hard": "难度",
+    "{xp} adjusted XP for {size} heroes at level {level}.": "{size}名{level}级英雄，调整后经验值{xp}。",
+    "This is the closest these creatures come: {xp} adjusted XP.": "用这些生物最接近的结果是：调整后经验值{xp}。",
+    "Creatures whose rating changes are added to your bestiary. The originals stay as they are.": "挑战等级有变化的生物会加入你的生物图鉴。原版保持不变。",
+    "Working out the roster...": "正在计算阵容...",
+    "It already fits that party as it is.": "它原样就适合这支队伍。",
+    "Keep as a copy": "保存为副本",
+    "1d6 more on every hit, of a type you pick.": "每次命中额外造成1d6，类型由你选择。",
+    "Bane of a creature": "生物克星",
+    "2d6 more against one kind of creature.": "对一类生物额外造成2d6。",
+    "Halves one type of damage while it is worn.": "穿戴时使一种伤害减半。",
+    "Turns critical hits": "化解重击",
+    "A critical hit against the wearer becomes a normal one.": "对穿戴者的重击变为普通命中。",
+    "Light and quiet": "轻便安静",
+    "No Strength needed, and no disadvantage on Stealth.": "没有力量要求，隐匿也没有劣势。",
+    "cone": "锥形",
+    "line": "直线",
+    "Magic bonus +{bonus}": "魔法加值 +{bonus}",
+    "{feet}-foot {shape}": "{feet}尺{shape}",
+    "Magic bonus": "魔法加值",
+    "Added to its attack and damage rolls.": "加到攻击检定和伤害掷骰上。",
+    "Added to its AC.": "加到它的护甲等级上。",
+    "Added to AC and every saving throw while it is worn.": "穿戴时加到护甲等级和所有豁免检定上。",
+    "Property": "特性",
+    "Of which kind": "哪一种",
+    "The spell deals the new type, and its words say so.": "法术造成新类型的伤害，描述也会随之更新。",
+    "Its dice move by what a higher slot gives it.": "骰子按升环施法的增幅变化。",
+    "One level lower": "降低一环",
+    "One level higher": "提高一环",
+    "A new shape starts at a size that covers about the same ground.": "新形状的初始大小覆盖大致相同的范围。",
+    "ft": "尺",
+    "A blade the marsh folk would carry": "沼泽居民会佩带的刀剑",
+    "The same spell, as a druid of the ice would cast it": "同一个法术，由冰之德鲁伊施放的样子",
+    "Attunement": "同调",
+    "{word} {item}": "{word}{item}",
+    "{creature}bane {item}": "{creature}克星{item}",
+    "{item} of {damage} Warding": "{damage}防护{item}",
+    "Unyielding {item}": "不屈{item}",
+    "Featherlight {item}": "轻羽{item}",
+    "You have a +{bonus} bonus to attack and damage rolls made with this weapon.": "使用此武器时，攻击检定和伤害掷骰获得+{bonus}加值。",
+    "It deals an extra 1d6 {type} damage on a hit.": "命中时额外造成1d6点{type}伤害。",
+    "Against a creature of this type, it deals an extra 2d6 damage on a hit: {type}.": "命中以下类型的生物时额外造成2d6点伤害：{type}。",
+    "You have a +{bonus} bonus to AC while wearing or holding it.": "穿戴或持握时，护甲等级获得+{bonus}加值。",
+    "While you wear it, any critical hit against you becomes a normal hit.": "穿着时，任何对你的重击都变为普通命中。",
+    "It asks for no Strength score and gives no disadvantage on Stealth checks.": "没有力量值要求，也不会使隐匿检定具有劣势。",
+    "You have a +{bonus} bonus to AC and saving throws while you wear it.": "穿戴时，护甲等级和豁免检定获得+{bonus}加值。",
+    "You have resistance to {type} damage while you wear it.": "穿戴时，你对{type}伤害具有抗性。",
+    "Add a magic bonus or a property, and the rules and the rarity follow.": "添加魔法加值或特性，规则和稀有度会随之更新。",
+    "One thing it does besides. Fills in the rules and the rarity.": "它额外具有的一种效果。会填写规则和稀有度。"
   },
   "contexts": {
     "autumn": {
@@ -12243,7 +12328,8 @@
       "calendar.dayPart": "深夜"
     },
     "Arcane": {
-      "appearance.theme.arcane": "奥术"
+      "appearance.theme.arcane": "奥术",
+      "workshop.adjust.element": "奥术"
     },
     "Ancient Woodland": {
       "appearance.theme.woodland": "古老林地"
@@ -13381,7 +13467,8 @@
       "sheet.training.language": "精灵语"
     },
     "Giant": {
-      "sheet.training.language": "巨人语"
+      "sheet.training.language": "巨人语",
+      "workshop.adjust.creature": "巨人"
     },
     "Gnomish": {
       "sheet.training.language": "侏儒语"
@@ -13399,7 +13486,8 @@
       "sheet.training.language": "深渊语"
     },
     "Celestial": {
-      "sheet.training.language": "天界语"
+      "sheet.training.language": "天界语",
+      "workshop.adjust.creature": "天界生物"
     },
     "Draconic": {
       "sheet.training.language": "龙语"
@@ -14062,7 +14150,8 @@
       "builder.lineage.trait": "保全面子"
     },
     "Fey": {
-      "builder.lineage.trait": "精类"
+      "builder.lineage.trait": "精类",
+      "workshop.adjust.creature": "妖精"
     },
     "Ram": {
       "builder.lineage.trait": "冲撞"
@@ -14804,6 +14893,66 @@
     },
     "Theme": {
       "workshop.bestiary.adjust.theme": "主题"
+    },
+    "Corrosive": {
+      "workshop.adjust.element": "腐蚀"
+    },
+    "Frost": {
+      "workshop.adjust.element": "寒霜"
+    },
+    "Flaming": {
+      "workshop.adjust.element": "烈焰"
+    },
+    "Storm": {
+      "workshop.adjust.element": "风暴"
+    },
+    "Withering": {
+      "workshop.adjust.element": "凋零"
+    },
+    "Venomous": {
+      "workshop.adjust.element": "剧毒"
+    },
+    "Maddening": {
+      "workshop.adjust.element": "癫狂"
+    },
+    "Radiant": {
+      "workshop.adjust.element": "光耀"
+    },
+    "Thundering": {
+      "workshop.adjust.element": "雷鸣"
+    },
+    "Aberration": {
+      "workshop.adjust.creature": "异怪"
+    },
+    "Beast": {
+      "workshop.adjust.creature": "野兽"
+    },
+    "Construct": {
+      "workshop.adjust.creature": "构装体"
+    },
+    "Dragon": {
+      "workshop.adjust.creature": "龙"
+    },
+    "Elemental": {
+      "workshop.adjust.creature": "元素"
+    },
+    "Fiend": {
+      "workshop.adjust.creature": "邪魔"
+    },
+    "Humanoid": {
+      "workshop.adjust.creature": "类人生物"
+    },
+    "Monstrosity": {
+      "workshop.adjust.creature": "怪兽"
+    },
+    "Ooze": {
+      "workshop.adjust.creature": "泥怪"
+    },
+    "Plant": {
+      "workshop.adjust.creature": "植物"
+    },
+    "Undead": {
+      "workshop.adjust.creature": "亡灵"
     }
   },
   "plurals": {

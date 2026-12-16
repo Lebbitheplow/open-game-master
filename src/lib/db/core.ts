@@ -2097,6 +2097,15 @@ function ensureSchema(db: SqliteDatabase) {
       source TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+    -- An entry as it was before each save (src/lib/db/homebrew-versions.ts).
+    CREATE TABLE IF NOT EXISTS homebrew_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      entry_id TEXT NOT NULL REFERENCES homebrew_entries(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      data_json TEXT NOT NULL,
+      saved_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_homebrew_versions_entry ON homebrew_versions (entry_id, id);
     CREATE TABLE IF NOT EXISTS private_homebrew (
       entry_id TEXT PRIMARY KEY REFERENCES homebrew_entries(id) ON DELETE CASCADE,
       source TEXT NOT NULL,

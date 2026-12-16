@@ -182,7 +182,7 @@ export async function POST(
     const own = body.preview && body.slug.startsWith("homebrew:") ? getHomebrewMonster(context.user.id, body.slug.slice("homebrew:".length)) : null;
     if (own) {
       const copy = { ...own.draft, name: body.name ?? own.draft.name };
-      return Response.json({ preview: { draft: copy, desc: own.desc, readout: readMonster(copy), origin: originOf(own.draft, { name: own.draft.name }) } });
+      return Response.json({ preview: { draft: copy, desc: own.desc, readout: readMonster(copy), origin: originOf(own.draft, { name: own.draft.name, slug: own.slug }) } });
     }
     const entry = getEntryDetail("monsters", body.slug);
     if (!entry) {
@@ -206,7 +206,7 @@ export async function POST(
       return Response.json({ error: checked.error }, { status: 400 });
     }
     const draft = checked.draft;
-    const origin = originOf(draft, { name: entry.name, document: documentTitle(entry.documentSlug), ...(page ? { rulebook: page } : {}) });
+    const origin = originOf(draft, { name: entry.name, document: documentTitle(entry.documentSlug), slug: entry.slug, ...(page ? { rulebook: page } : {}) });
     if (body.preview) {
       return Response.json({ preview: { draft, desc: "", readout: readMonster(draft), origin } });
     }

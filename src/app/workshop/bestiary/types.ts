@@ -15,6 +15,7 @@ export type Monster = {
   desc: string;
   readout: MonsterReadout;
   summary: string;
+  updatedAt?: string;
   // What it was copied from and the adjustments on it; a host from before
   // them sends neither.
   origin?: MonsterOrigin;

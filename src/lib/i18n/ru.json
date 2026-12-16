@@ -634,7 +634,6 @@
     "A new item on your Homebrew shelf, or a copy of a rulebook one. Shops and inventories can offer it.": "Новый предмет на полке «Авторские материалы» или копия предмета из книги правил. Он может появляться в магазинах и инвентарях.",
     "A new map": "Новая карта",
     "A new map inside it": "Новая карта внутри",
-    "A new person in the Cast. Generate in the editor drafts one from a line.": "Новый персонаж мира. Функция «Сгенерировать» в редакторе создаст черновик по одной строке.",
     "A new spell on your Homebrew shelf, or a copy of a rulebook one.": "Новое заклинание на полке «Авторские материалы» или копия заклинания из книги правил.",
     "A new table": "Новая таблица",
     "A note for the GM, who asks for the check: the table rolls no disarm by itself.": "Заметка для Мастера, назначающего проверку: движок не выполняет проверку обезвреживания автоматически.",
@@ -5199,7 +5198,6 @@
     "Name the place": "Назвать место",
     "Name the place, then roll it. It draws itself in here.": "Назовите место, затем запустите генерацию. Карта появится здесь.",
     "Name the region": "Назвать область",
-    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line.": "Укажите название магазина, местоположение и владельца, затем наполните ассортимент из набора контента или построчно.",
     "Name the slot first.": "Сначала укажите название места.",
     "Name the trigger first.": "Сначала укажите условие срабатывания.",
     "Name the waiting action to resolve.": "Укажите ожидающее действие, которое нужно разрешить.",
@@ -6462,7 +6460,6 @@
     "Pick from the suggestions or write your own.": "Выберите предложенные варианты или напишите свои.",
     "Pick from the {background}'s suggestions or write your own.": "Выберите предложенные предысторией «{background}» варианты или напишите свои.",
     "Pick monsters from the Bestiary or the rulebook and a map to fight on; the difficulty is measured against the party.": "Выберите чудовищ из Бестиария или книги правил и карту для боя; сложность рассчитывается относительно отряда.",
-    "Pick monsters from your Bestiary or the rulebook, and a map to fight on.": "Выберите чудовищ из своего бестиария или книги правил и карту для боя.",
     "Pick one": "Выберите вариант",
     "Pick one and it takes a seat in your hand, ready to aim.": "Выберите карту: она займёт место в руке и будет готова к выбору цели.",
     "Pick one from its list": "Выберите одно из списка",
@@ -10590,7 +10587,6 @@
     "Write something to narrate.": "Введите текст повествования.",
     "Write the recurring cast, places, maps and fights once in one workshop, and let each chapter's cards pick from it. Picks follow the shared rows as they change. A campaign that imports this chapter brings what its cards pick, once, and later chapters reuse it.": "Один раз создайте повторяющихся действующих лиц, места, карты и бои в общей мастерской, а затем выбирайте их из карточек каждой главы. Выбранные объекты будут отражать изменения общих записей. При импорте главы в кампанию её карточки один раз перенесут выбранные объекты, а следующие главы смогут использовать их повторно.",
     "Write the roster above and each creature gets a line here.": "Заполните список участников выше, и здесь для каждого существа появится строка.",
-    "Write the rows, or have them drafted from a line.": "Заполните строки или сгенерируйте их черновик по одной фразе.",
     "Write the story": "Написать продолжение истории",
     "Write two people who know each other and the map draws itself.": "Укажите двух знакомых друг с другом персонажей — схема связей построится сама.",
     "Write your hopes": "Написать пожелания",
@@ -13485,7 +13481,95 @@
     "Make a workshop first": "Сначала создайте мастерскую",
     "Opens a copy in your workshop to change as you like. The original stays as it is.": "Открывает копию в вашей мастерской: меняйте что угодно. Оригинал останется прежним.",
     "Your own versions of things live in a workshop.": "Ваши собственные версии хранятся в мастерской.",
-    "Could not reach the catalog for {title}. Try again from where you read it.": "Не удалось обратиться к каталогу за {title}. Попробуйте ещё раз оттуда, где вы это читали."
+    "Could not reach the catalog for {title}. Try again from where you read it.": "Не удалось обратиться к каталогу за {title}. Попробуйте ещё раз оттуда, где вы это читали.",
+    "{name} is kept beside the first.": "{name}: сохранено рядом с первым.",
+    "A personality, wants and a way of talking. The name and the place are yours to give.": "Характер, желания и манера речи. Имя и место остаются за вами.",
+    "Eight rows each, written to fit any world. Change, add or cut rows before you save.": "По восемь строк, подходящих любому миру. Меняйте, добавляйте и убирайте строки, прежде чем сохранить.",
+    "A name and a shelf with prices. Say where it stands and who keeps it.": "Название и ассортимент с ценами. Укажите, где находится магазин и кто его держит.",
+    "On its shelf: {items}.": "В продаже: {items}.",
+    "Make a variant": "Создать вариант",
+    "Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.": "Каждый бой честен для четырёх героев указанного уровня. Меняйте что угодно, прежде чем подготовить его.",
+    "Level {level}: {who}": "Уровень {level}: {who}",
+    "Fit to a party": "Подогнать под отряд",
+    "Change its damage type, its level or its shape.": "Измените вид урона, уровень или форму области.",
+    "changed": "изменено",
+    "A species' faces": "Лица вида",
+    "Open the species on the Homebrew shelf, then Faces: upload or paint one for each look.": "Откройте вид в авторских материалах, затем «Лица»: загрузите или нарисуйте лицо для каждого облика.",
+    "A new person in the Cast, or a ready-made one to name and change.": "Новый персонаж мира или готовый, которому остаётся дать имя и изменить его.",
+    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one.": "Укажите название магазина, местоположение и владельца, затем наполните ассортимент из набора контента или построчно либо откройте готовый.",
+    "Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight.": "Выберите чудовищ из своего бестиария или книги правил и карту для боя либо начните с готового боя.",
+    "Write the rows, have them drafted from a line, or start from a ready-made table.": "Заполните строки, сгенерируйте их черновик по одной фразе или начните с готовой таблицы.",
+    "That could not be suggested. Try again.": "Не удалось ничего предложить. Попробуйте ещё раз.",
+    "Could not reach the server. Try again.": "Не удалось связаться с сервером. Попробуйте ещё раз.",
+    "{from} to {to}": "{from} → {to}",
+    "New trait": "Новая особенность",
+    "Or say it in your own words": "Или опишите своими словами",
+    "Suggested changes": "Предложенные изменения",
+    "The earlier versions could not be read.": "Не удалось прочитать предыдущие версии.",
+    "Earlier versions": "Предыдущие версии",
+    "Opening one fills in the form. Nothing is saved until you save.": "Открытая версия заполнит форму. Ничего не сохранится, пока вы не сохраните.",
+    "Open {name} as it was on {date}": "Открыть «{name}» в версии от {date}",
+    "None yet. Each save from now on keeps what it replaced.": "Пока нет. Теперь каждое сохранение оставит то, что оно заменило.",
+    "Start from a ready-made one": "Начать с готового",
+    "Filled in from {name}.": "Заполнено по образцу «{name}».",
+    "The ready-made ones could not be opened. Try again.": "Не удалось открыть готовые образцы. Попробуйте ещё раз.",
+    "Variants of {name}": "Варианты: {name}",
+    "variant of {name}": "вариант: {name}",
+    "{from} damage becomes {to}": "Урон: {from} → {to}",
+    "Make this a swamp version": "Сделай болотную версию",
+    "Fit {name} to a party": "Подогнать «{name}» под отряд",
+    "That fight could not be fitted.": "Не удалось подогнать этот бой.",
+    "{name}, level {level}": "{name}, уровень {level}",
+    "That copy could not be made.": "Не удалось создать копию.",
+    "Their level": "Их уровень",
+    "How hard": "Сложность",
+    "{xp} adjusted XP for {size} heroes at level {level}.": "Скорректированный опыт: {xp}; героев: {size}, уровень {level}.",
+    "This is the closest these creatures come: {xp} adjusted XP.": "Ближе с этими существами не подобрать: скорректированный опыт {xp}.",
+    "Creatures whose rating changes are added to your bestiary. The originals stay as they are.": "Существа с изменённой опасностью добавятся в ваш бестиарий. Оригиналы останутся прежними.",
+    "Working out the roster...": "Подбираем состав...",
+    "It already fits that party as it is.": "Бой и так подходит этому отряду.",
+    "Keep as a copy": "Сохранить копию",
+    "1d6 more on every hit, of a type you pick.": "Ещё 1к6 при каждом попадании, вид на ваш выбор.",
+    "Bane of a creature": "Погибель существ",
+    "2d6 more against one kind of creature.": "Ещё 2к6 против существ одного вида.",
+    "Halves one type of damage while it is worn.": "Вдвое уменьшает урон одного вида, пока предмет надет.",
+    "Turns critical hits": "Отводит критические попадания",
+    "A critical hit against the wearer becomes a normal one.": "Критическое попадание по владельцу становится обычным.",
+    "Light and quiet": "Лёгкий и тихий",
+    "No Strength needed, and no disadvantage on Stealth.": "Не требует Силы и не даёт помехи на Скрытность.",
+    "cone": "конус",
+    "line": "линия",
+    "Magic bonus +{bonus}": "Магический бонус +{bonus}",
+    "{feet}-foot {shape}": "{shape}, {feet} футов",
+    "Magic bonus": "Магический бонус",
+    "Added to its attack and damage rolls.": "Добавляется к броскам атаки и урона.",
+    "Added to its AC.": "Добавляется к её КД.",
+    "Added to AC and every saving throw while it is worn.": "Добавляется к КД и всем спасброскам, пока предмет надет.",
+    "Property": "Свойство",
+    "Of which kind": "Какого вида",
+    "The spell deals the new type, and its words say so.": "Заклинание наносит урон нового вида, и текст это отражает.",
+    "Its dice move by what a higher slot gives it.": "Кости меняются на столько, сколько даёт ячейка выше.",
+    "One level lower": "На уровень ниже",
+    "One level higher": "На уровень выше",
+    "A new shape starts at a size that covers about the same ground.": "Новая форма начинается с размера, который покрывает примерно ту же площадь.",
+    "A blade the marsh folk would carry": "Клинок, какой носили бы болотные жители",
+    "The same spell, as a druid of the ice would cast it": "То же заклинание, как его сотворил бы ледяной друид",
+    "Attunement": "Настройка",
+    "{word} {item}": "{item} {word}",
+    "{creature}bane {item}": "{item}, погибель ({creature})",
+    "{item} of {damage} Warding": "{item} защиты ({damage})",
+    "Unyielding {item}": "{item} из адамантина",
+    "Featherlight {item}": "{item} лёгкого пера",
+    "You have a +{bonus} bonus to attack and damage rolls made with this weapon.": "Вы получаете бонус +{bonus} к броскам атаки и урона этим оружием.",
+    "It deals an extra 1d6 {type} damage on a hit.": "При попадании наносит дополнительно 1к6 урона ({type}).",
+    "Against a creature of this type, it deals an extra 2d6 damage on a hit: {type}.": "Против существ этого вида наносит при попадании дополнительно 2к6 урона: {type}.",
+    "You have a +{bonus} bonus to AC while wearing or holding it.": "Вы получаете бонус +{bonus} к КД, пока носите или держите этот предмет.",
+    "While you wear it, any critical hit against you becomes a normal hit.": "Пока вы носите этот доспех, любое критическое попадание по вам становится обычным.",
+    "It asks for no Strength score and gives no disadvantage on Stealth checks.": "Не требует значения Силы и не даёт помехи на проверки Скрытности.",
+    "You have a +{bonus} bonus to AC and saving throws while you wear it.": "Вы получаете бонус +{bonus} к КД и спасброскам, пока носите этот предмет.",
+    "You have resistance to {type} damage while you wear it.": "Пока вы носите этот предмет, у вас есть сопротивление урону этого вида: {type}.",
+    "Add a magic bonus or a property, and the rules and the rarity follow.": "Добавьте магический бонус или свойство, а правила и редкость подстроятся.",
+    "One thing it does besides. Fills in the rules and the rarity.": "Ещё одно действие предмета. Заполняет правила и редкость."
   },
   "contexts": {
     " and ": {
@@ -13630,7 +13714,8 @@
       "sheet.training.language": "Акван"
     },
     "Arcane": {
-      "appearance.theme.arcane": "Магия"
+      "appearance.theme.arcane": "Магия",
+      "workshop.adjust.element": "чар"
     },
     "Archery": {
       "builder.fightingStyle.name": "Стрельба"
@@ -13750,7 +13835,8 @@
       "builder.lineage.trait": "Кошачьи когти (скорость лазания 20 фт., безоружный удар 1d4 рубящего урона)"
     },
     "Celestial": {
-      "sheet.training.language": "Небесный"
+      "sheet.training.language": "Небесный",
+      "workshop.adjust.creature": "Небожитель"
     },
     "Celestial Resistance": {
       "builder.lineage.trait": "Небесное сопротивление"
@@ -14114,7 +14200,8 @@
       "calendar.add": "Праздник"
     },
     "Fey": {
-      "builder.lineage.trait": "Фея"
+      "builder.lineage.trait": "Фея",
+      "workshop.adjust.creature": "Фея"
     },
     "Fey (your creature type is fey, not humanoid)": {
       "builder.lineage.trait": "Фея (ваш тип существа: фея, а не гуманоид)"
@@ -14208,7 +14295,8 @@
       "help.started.heading": "Начало работы"
     },
     "Giant": {
-      "sheet.training.language": "Великаний"
+      "sheet.training.language": "Великаний",
+      "workshop.adjust.creature": "Великан"
     },
     "Glory. A soldier's name should be remembered. (Any)": {
       "builder.persona.suggestion": "Слава. Имя солдата должно остаться в памяти. (Любое)"
@@ -16095,6 +16183,66 @@
     },
     "Theme": {
       "workshop.bestiary.adjust.theme": "Тема"
+    },
+    "Corrosive": {
+      "workshop.adjust.element": "кислоты"
+    },
+    "Frost": {
+      "workshop.adjust.element": "мороза"
+    },
+    "Flaming": {
+      "workshop.adjust.element": "пламени"
+    },
+    "Storm": {
+      "workshop.adjust.element": "бури"
+    },
+    "Withering": {
+      "workshop.adjust.element": "увядания"
+    },
+    "Venomous": {
+      "workshop.adjust.element": "яда"
+    },
+    "Maddening": {
+      "workshop.adjust.element": "безумия"
+    },
+    "Radiant": {
+      "workshop.adjust.element": "сияния"
+    },
+    "Thundering": {
+      "workshop.adjust.element": "грома"
+    },
+    "Aberration": {
+      "workshop.adjust.creature": "Аберрация"
+    },
+    "Beast": {
+      "workshop.adjust.creature": "Зверь"
+    },
+    "Construct": {
+      "workshop.adjust.creature": "Конструкт"
+    },
+    "Dragon": {
+      "workshop.adjust.creature": "Дракон"
+    },
+    "Elemental": {
+      "workshop.adjust.creature": "Элементаль"
+    },
+    "Fiend": {
+      "workshop.adjust.creature": "Исчадие"
+    },
+    "Humanoid": {
+      "workshop.adjust.creature": "Гуманоид"
+    },
+    "Monstrosity": {
+      "workshop.adjust.creature": "Чудовище"
+    },
+    "Ooze": {
+      "workshop.adjust.creature": "Слизь"
+    },
+    "Plant": {
+      "workshop.adjust.creature": "Растение"
+    },
+    "Undead": {
+      "workshop.adjust.creature": "Нежить"
     }
   },
   "plurals": {
