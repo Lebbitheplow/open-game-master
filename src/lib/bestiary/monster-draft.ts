@@ -442,6 +442,10 @@ export type MonsterData = {
   desc: string;
   stats: EnemyStats;
   extraDamagePerRound: number;
+  // The creature a copy was started from and the adjustments laid over it
+  // (origin-logic.ts). Read by the editor alone: a fight takes the stats.
+  origin?: unknown;
+  adjust?: unknown;
 };
 
 export function draftToData(draft: MonsterDraft, desc: string): MonsterData {

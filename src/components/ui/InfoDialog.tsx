@@ -1,6 +1,7 @@
 "use client";
 
 import { scopeQuery, useContentCampaign } from "@/lib/content-scope";
+import { MakeItYours, useCopyOffer } from "@/components/MakeItYours";
 import { Info, Loader2 } from "lucide-react";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -559,10 +560,14 @@ export function InfoDialog({
   icon?: IconRef;
   children?: ReactNode;
 }) {
+  // A catalog entry read where a copy of it is worth offering
+  // (src/components/MakeItYours.tsx).
+  const offersCopy = useCopyOffer() && reference !== undefined;
   return (
     <Dialog open={open} onOpenChange={onOpenChange} title={title} width="w-[min(92vw,32rem)]">
       <InfoBody meta={meta} note={note} text={text} reference={reference} icon={icon}>
         {children}
+        {offersCopy ? <MakeItYours entry={{ kind: reference.kind, slug: reference.slug, name: reference.name ?? title }} newTab /> : null}
       </InfoBody>
     </Dialog>
   );

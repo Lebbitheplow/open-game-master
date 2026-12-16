@@ -27,6 +27,7 @@ import { CountPop } from "@/components/ui/Reveal";
 import { CharacterPortrait } from "@/lib/ui";
 import { CharacterMenu } from "@/app/campaigns/[campaignId]/CharacterMenu";
 import { CharacterNotesDialog } from "@/app/campaigns/[campaignId]/CharacterNotesDialog";
+import { OfferCopies } from "@/components/MakeItYours";
 import { CharacterSheetDialog } from "@/app/campaigns/[campaignId]/CharacterSheetDialog";
 import { TradeDialog } from "@/app/campaigns/[campaignId]/TradeDialog";
 import { CompanionBuilderDialog } from "@/app/campaigns/[campaignId]/CompanionBuilderDialog";
@@ -1063,6 +1064,9 @@ export function PartyPanel({
       ) : null}
 
       {viewingSheet ? (
+        // A copy counts at the tables its author runs, so only they are
+        // offered one from a sheet here.
+        <OfferCopies when={Boolean(steersStory)}>
         <CharacterSheetDialog
           sheet={viewingSheet}
           mine={viewingSheet.userId === meUserId}
@@ -1085,6 +1089,7 @@ export function PartyPanel({
           }}
           onClose={() => setViewingSheetId("")}
         />
+        </OfferCopies>
       ) : null}
 
       {croppingSheet ? (

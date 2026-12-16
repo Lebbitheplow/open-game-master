@@ -305,7 +305,8 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     purposeFr: "Tes propres monstres en statblocks complets que le moteur peut faire tourner.",
     steps: [
       "Open Build a monster. Name it and pick a challenge rating, or find a catalogue monster to start from.",
-      "Open the block. Set abilities, attacks and traits; Saves from scores fills the saves for you.",
+      "Open the block. Adjust makes it tougher or weaker, a minion or a boss, swaps its damage type or gives it a theme; the numbers show before and after.",
+      "Set abilities, attacks and traits by hand; Saves from scores fills the saves for you. What changed lists what differs from the original and puts any of it back.",
       "Use Build it out of the catalogue to take size, hit points, armour and attacks from an ancestry, class and gear.",
       "Add spells known from the catalogue search, languages from the dropdown, and where it is found.",
       "Save the block. The rating is derived and shows its working.",
@@ -313,7 +314,8 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     ],
     stepsFr: [
       "Ouvre « Bâtir un monstre ». Nomme-le et choisis un degré de défi, ou trouve un monstre du catalogue comme point de départ.",
-      "Ouvre le bloc. Règle caractéristiques, attaques et traits ; le bouton « Jets d’après les valeurs » remplit les jets de sauvegarde pour toi.",
+      "Ouvre le bloc. « Ajuster » le rend plus fort ou plus faible, en fait un sbire ou un boss, change son type de dégâts ou lui donne un thème ; les valeurs s’affichent avant et après.",
+      "Règle à la main caractéristiques, attaques et traits ; le bouton « Jets d’après les valeurs » remplit les jets de sauvegarde pour toi. « Ce qui a changé » liste les écarts avec l’original et remet ce que tu veux.",
       "Sers-toi de « Construis-le avec le catalogue » pour prendre taille, points de vie, armure et attaques d’une lignée, d’une classe et d’un équipement.",
       "Ajoute les sorts connus depuis la recherche du catalogue, les langues depuis le menu déroulant, et où on le trouve.",
       "Enregistre le bloc. Le degré est calculé et montre son raisonnement.",
