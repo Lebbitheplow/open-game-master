@@ -25,7 +25,6 @@ import { useTestFight } from "@/app/workshop/encounters/OpenTestFight";
 import { TestFightSheet } from "@/app/workshop/encounters/TestFightSheet";
 import { mayLeaveDrafts, useUnsavedDraft } from "@/app/workshop/unsaved";
 import { originOf, variantName } from "@/lib/bestiary/origin-logic";
-import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { dropQuery } from "@/lib/navigation";
