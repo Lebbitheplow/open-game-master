@@ -8,7 +8,7 @@ import { MONSTER_NAME_MAX, TRAIT_MAX, type MonsterDraft } from "@/lib/bestiary/m
 import { PHYSICAL_TYPES } from "@/lib/dm/damage-logic";
 import { containsPhrase, namesPattern, textKey } from "@/lib/language/text-logic";
 import { replyJsonObject } from "@/lib/reply-json-logic";
-import { propertiesFor } from "@/lib/workshop/adjust-item-logic";
+import { adjustableItem, propertiesFor } from "@/lib/workshop/adjust-item-logic";
 import { AREA_SHAPES, normalizeItemRecipe, normalizeSpellRecipe, propertyTypes, type ItemPropertyId, type ItemRecipe, type SpellRecipe } from "@/lib/workshop/adjust-recipe-logic";
 import { spellArea, spellDamageTypes } from "@/lib/workshop/adjust-spell-logic";
 
@@ -95,9 +95,9 @@ function itemAsk(name: string, data: Data): string[] {
     `The item: ${name}. ${words(data.desc, 400)}`,
     "Keys:",
     ASKED,
-    `"property", what it does besides: ${oneOf(offered.map((id) => PROPERTY_MEANS[id]))}`,
+    ...(offered.length ? [`"property", what it does besides: ${oneOf(offered.map((id) => PROPERTY_MEANS[id]))}`] : []),
     ...offered.filter((id) => propertyTypes(id).length).map((id) => `"${id}_type", for ${id}: ${oneOf(propertyTypes(id))}`),
-    `"bonus", its magic bonus, only when the request speaks of how strong it is: ${oneOf(["1", "2", "3"])}`,
+    ...(adjustableItem(data) ? [`"bonus", its magic bonus, only when the request speaks of how strong it is: ${oneOf(["1", "2", "3"])}`] : []),
     `"name": a new name that fits`,
     `"look": one or two sentences on how it looks`,
   ];
@@ -166,7 +166,7 @@ function itemSuggestions(data: Data, reply: Data): Suggestion[] {
   const id = choice(reply.property);
   const recipe = normalizeItemRecipe({ bonus: Number(choice(reply.bonus)), property: { id, type: choice(reply[`${id}_type`]) } });
   return [
-    ...(recipe.bonus ? [{ id: "bonus", kind: "pick" as const, part: "bonus", recipe: { bonus: recipe.bonus } }] : []),
+    ...(recipe.bonus && adjustableItem(data) ? [{ id: "bonus", kind: "pick" as const, part: "bonus", recipe: { bonus: recipe.bonus } }] : []),
     ...(recipe.property && propertiesFor(data).includes(recipe.property.id) ? [{ id: "property", kind: "pick" as const, part: "property", recipe: { property: recipe.property } }] : []),
   ];
 }

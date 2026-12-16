@@ -3,6 +3,7 @@ import { deriveHand, FRESH_TURN } from "@/lib/battlemap/hand";
 import { attacksAllowed } from "@/lib/battlemap/hand-core";
 import { bakedSpellDamage, bakedSpellMech } from "@/lib/content/baked-spells";
 import { castingAbilityMod } from "@/lib/dm/heal-bonus";
+import { legendaryProfile, legendaryPurchase } from "@/lib/dm/legendary-logic";
 import { computeSheetDerived } from "@/lib/srd";
 import { combatRiders } from "@/lib/srd/feature-effects";
 import { rageDamageBonus } from "@/lib/srd/class-resources";
@@ -211,12 +212,30 @@ export type FoeKit = {
   stats: EnemyStats;
   specials: FoeSpecial[];
   legendary: EnemyAttack | null;
+  // How many legendary actions it takes a round, as the table reads them.
+  legendaryUses: number;
   regeneration: number;
   // The engine's words for what it shrugs off (damage-logic.ts damageAdjust).
   resist: string;
   immune: string;
   vulnerable: string;
 };
+
+// The swing its legendary actions buy, as the table reads them: a
+// published block's own legendary attack, else the attack a one-action
+// "Legendary action:" line buys (a workshop boss names its best attack so,
+// src/lib/bestiary/adjust-logic.ts).
+function legendaryOf(stats: EnemyStats): Pick<FoeKit, "legendary" | "legendaryUses"> {
+  const profile = legendaryProfile(stats);
+  const uses = profile?.actionsPerRound ?? 3;
+  if (stats.legendaryAttacks?.[0]) return { legendary: stats.legendaryAttacks[0], legendaryUses: uses };
+  for (const action of profile?.actions ?? []) {
+    if (action.cost !== 1) continue;
+    const bought = legendaryPurchase(stats, action);
+    if (bought.kind === "attack") return { legendary: bought.attack, legendaryUses: uses };
+  }
+  return { legendary: null, legendaryUses: 0 };
+}
 
 export function foeKit(id: string, name: string, stats: EnemyStats): FoeKit {
   const saves = Object.fromEntries(
@@ -254,7 +273,7 @@ export function foeKit(id: string, name: string, stats: EnemyStats): FoeKit {
     saves,
     stats,
     specials,
-    legendary: stats.legendaryAttacks?.[0] ?? null,
+    ...legendaryOf(stats),
     regeneration: stats.regeneration?.amount ?? 0,
     resist: stats.resist ?? "",
     immune: stats.immune ?? "",

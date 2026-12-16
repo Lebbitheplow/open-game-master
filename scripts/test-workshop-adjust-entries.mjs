@@ -90,9 +90,18 @@ await test("What the author changed by hand after adjusting stays through anothe
 
 await test("Only what means something is offered: no extra damage on a ring, no adamantine leather.", () => {
   assert.deepEqual(propertiesFor(sword), ["elemental", "bane"]);
-  assert.deepEqual(propertiesFor({}), ["resistance"]);
+  assert.deepEqual(propertiesFor({ wornOn: "ring" }), ["resistance"]);
   assert.deepEqual(propertiesFor({ armor: { category: "light" } }), ["resistance"]);
   assert.ok(propertiesFor({ armor: { category: "heavy" } }).includes("adamantine"));
+});
+
+await test("A potion or an arrow worn nowhere takes no bonus to AC and saves, and armour is a step rarer than a sword (SRD Armor, +1: rare).", () => {
+  const potion = { itemKind: "gear", desc: "A red draught." };
+  assert.deepEqual(propertiesFor(potion), []);
+  assert.deepEqual(adjustEntry("item", potion, { bonus: 1 }, t).effects, undefined);
+  assert.equal(adjustEntry("item", { armor: { category: "heavy", ac: 18 } }, { bonus: 1 }, t).rarity, "rare");
+  assert.equal(adjustEntry("item", { armor: { category: "heavy", ac: 18 } }, { bonus: 3 }, t).rarity, "legendary");
+  assert.equal(adjustEntry("item", { armor: { category: "shield", ac: 2 } }, { bonus: 1 }, t).rarity, "uncommon");
 });
 
 await test("A fireball turned to cold, a level up and into a cone says what it does, and the engine casts that.", () => {

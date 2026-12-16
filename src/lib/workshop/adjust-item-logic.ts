@@ -1,3 +1,4 @@
+import { isWornPlace } from "@/lib/srd/worn-places";
 import type { ItemBase, ItemPropertyId, ItemRecipe } from "@/lib/workshop/adjust-recipe-logic";
 
 // A magic property laid on an item in one pick: "+1", "deals extra fire
@@ -15,9 +16,17 @@ export function itemBase(data: Data): ItemBase {
   return data.weapon ? "weapon" : data.armor ? "armor" : "worn";
 }
 
+// What a bonus or a property can go on: a weapon, armour, or a thing worn
+// (a ring, a cloak). A potion, an arrow or a rope worn nowhere would take
+// "+1 to AC and saves while worn" and an attunement it can never meet.
+export function adjustableItem(data: Data): boolean {
+  return Boolean(data.weapon || data.armor || isWornPlace(data.wornOn));
+}
+
 // The properties that mean something on it: a ring deals no damage, and only
 // metal is cast of adamantine.
 export function propertiesFor(data: Data): ItemPropertyId[] {
+  if (!adjustableItem(data)) return [];
   switch (itemBase(data)) {
     case "weapon":
       return ["elemental", "bane"];
@@ -97,11 +106,12 @@ export function suggestedItemName(plain: string, recipe: ItemRecipe, t: T): stri
 const RARITY_ORDER = ["", "common", "uncommon", "rare", "very rare", "legendary", "artifact"];
 const PROPERTY_RARITY: Record<ItemPropertyId, string> = { elemental: "rare", bane: "rare", resistance: "rare", adamantine: "uncommon", silent: "uncommon" };
 
-// The rarity the SRD gives a thing this strong: +1 is uncommon, +2 rare, +3
-// very rare; a property beside a bonus is worth a step more than either.
-function rarityFor(base: string, recipe: ItemRecipe): string {
+// The rarity the SRD gives a thing this strong: a weapon or shield at +1 is
+// uncommon, +2 rare, +3 very rare, and armour a step more (Armor, +1: rare;
+// +3: legendary); a property beside a bonus is worth a step more than either.
+function rarityFor(base: string, recipe: ItemRecipe, suit: boolean): string {
   const rank = (rarity: string) => Math.max(0, RARITY_ORDER.indexOf(rarity.toLowerCase()));
-  const bonus = recipe.bonus ? rank("uncommon") + recipe.bonus - 1 : 0;
+  const bonus = recipe.bonus ? rank(suit ? "rare" : "uncommon") + recipe.bonus - 1 : 0;
   const property = recipe.property ? rank(PROPERTY_RARITY[recipe.property.id]) : 0;
   const both = bonus && property ? Math.max(bonus, property) + 1 : Math.max(bonus, property);
   return RARITY_ORDER[Math.max(rank(base), Math.min(rank("legendary"), both))];
@@ -110,12 +120,13 @@ function rarityFor(base: string, recipe: ItemRecipe): string {
 const list = (value: unknown): Data[] => (Array.isArray(value) ? (value as Data[]) : []);
 
 export function applyItemRecipe(data: Data, recipe: ItemRecipe, t: T): Data {
-  if (!recipe.bonus && !recipe.property) return data;
+  if ((!recipe.bonus && !recipe.property) || !adjustableItem(data)) return data;
   const base = itemBase(data);
+  const suit = base === "armor" && (data.armor as { category?: string }).category !== "shield";
   const bonus = recipe.bonus ?? 0;
   const property = recipe.property;
   const type = property?.type ?? "";
-  const out: Data = { ...data, itemKind: "magic_item", rarity: rarityFor(String(data.rarity ?? ""), recipe), effects: list(data.effects) };
+  const out: Data = { ...data, itemKind: "magic_item", rarity: rarityFor(String(data.rarity ?? ""), recipe, suit), effects: list(data.effects) };
   const says: string[] = [];
   let attune = false;
 

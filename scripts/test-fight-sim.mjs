@@ -265,4 +265,18 @@ await test("the sheet's controls are offered only by a host that has them", () =
   assert.equal(testFightBodySchema.safeParse({ creature: { monster: "goblin", count: 13 } }).success, false);
 });
 
+await test("a boss made in Adjust swings its legendary actions in the simulator, as many as the table gives it", () => {
+  const stats = synthesizeStats(6);
+  const swing = stats.attacks[0];
+  const bare = swing.name.replace(/\s*\([^)]*\)/g, "").trim();
+  // The lines adjust-logic.ts writes for the boss role.
+  const boss = { ...stats, traits: [...stats.traits, "Legendary actions: The creature can take 2 legendary actions a round.", `Legendary action: ${bare} Attack. The creature makes one ${bare.toLowerCase()} attack.`] };
+  const kit = foeKit("f0", "Boss", boss);
+  assert.equal(kit.legendary?.name, swing.name);
+  assert.equal(kit.legendaryUses, 2);
+  const plain = foeKit("f1", "Plain", stats);
+  assert.equal(plain.legendary, null);
+  assert.equal(plain.legendaryUses, 0);
+});
+
 finish();

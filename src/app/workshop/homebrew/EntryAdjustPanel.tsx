@@ -15,7 +15,7 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
 import { adjustEntry, baseOf, recipeOf } from "@/lib/workshop/adjust-entry-logic";
-import { itemBase, propertiesFor, propertyTypeWord, suggestedItemName, type T } from "@/lib/workshop/adjust-item-logic";
+import { adjustableItem, itemBase, propertiesFor, propertyTypeWord, suggestedItemName, type T } from "@/lib/workshop/adjust-item-logic";
 import { AREA_SHAPES, propertyTypes, type AdjustKind, type AreaShapeId, type EntryRecipe, type ItemPropertyId, type ItemRecipe, type SpellRecipe } from "@/lib/workshop/adjust-recipe-logic";
 import { sizeForShape, spellArea, spellDamageTypes } from "@/lib/workshop/adjust-spell-logic";
 import { describedLook, pickedRecipe, type Suggestion } from "@/lib/workshop/describe-change-logic";
@@ -119,7 +119,7 @@ export function EntryAdjustPanel({
       <SectionHead title={t("Adjust")} glyph={kind === "item" ? "tab-loot" : "cue-arcane"} className="mb-0" />
 
       <div className="grid gap-4 sm:grid-cols-2">
-        {kind === "item" ? (
+        {kind === "item" && adjustableItem(base) ? (
           <>
             <Field
               label={t("Magic bonus")}

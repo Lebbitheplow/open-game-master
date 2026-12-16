@@ -393,11 +393,11 @@ export function runFight(heroKits: HeroKit[], foeKits: FoeKit[], die: DieRng): F
         break outer;
       }
     }
-    // Legendary actions, spent at the round's end: three swings of the
-    // creature's first legendary attack.
+    // Legendary actions, spent at the round's end: as many swings of its
+    // legendary attack as it takes legendary actions a round.
     for (const foe of foes) {
       if (foe.hp <= 0 || !foe.legendary) continue;
-      for (let use = 0; use < 3; use += 1) {
+      for (let use = 0; use < foe.legendaryUses; use += 1) {
         const target = pickTarget(foe, heroes, die);
         if (target) strike(foe.legendary, target, die);
       }
