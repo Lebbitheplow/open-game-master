@@ -2,6 +2,8 @@
 // what the table is hearing.
 import assert from "node:assert/strict";
 import { register } from "node:module";
+import { withSearchTerms } from "./lib/ambience-search.mjs";
+import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
@@ -37,14 +39,42 @@ test("every cue is complete and uniquely named", () => {
     assert.match(cue.id, /^[a-z][a-z_]*$/, `${cue.id} is not a usable tool enum value`);
     assert.ok(cue.label, `${cue.id} has no label`);
     assert.ok(cue.blurb, `${cue.id} has no blurb`);
-    assert.ok(cue.search.length > 0, `${cue.id} tells the fetch script nothing to look for`);
     assert.ok(cue.gain > 0 && cue.gain <= 1, `${cue.id} has a nonsense gain`);
-    // A bed or a music cue with no keywords can never be inferred, which is
-    // half the point of the layer. Stings are only ever asked for by name.
-    if (cue.layer !== "sting") {
-      assert.ok(cue.keywords.length > 0, `${cue.id} can never be inferred`);
-    }
   }
+});
+
+test("the fetcher has archive queries and keywords for every cue", () => {
+  for (const cue of AMBIENCE_CUES.map(withSearchTerms)) {
+    assert.ok(cue.search.length > 0 && cue.search.every((term) => term.trim()), cue.id);
+    assert.ok(cue.keywords.length > 0 && cue.keywords.every((term) => term.trim()), cue.id);
+  }
+});
+
+test("archive searches keep the eldritch moan distinct from beast and dragon calls", () => {
+  for (const [id, subject] of [
+    ["roar", /eldritch|otherworldly|alien/i],
+    ["beast_roar", /beast|animal/i],
+    ["dragon_roar", /dragon/i],
+  ]) {
+    const { search, keywords } = withSearchTerms(cueById(id));
+    assert.match(search[0], subject, id);
+    assert.match(keywords.join(" "), subject, id);
+  }
+});
+
+test("the old roar stays eldritch and the natural calls have distinct ids", () => {
+  assert.match(cueById("roar").label, /eldritch/i);
+  for (const id of ["beast_roar", "dragon_roar", "group_battle_cry", "evil_laugh"]) {
+    assert.equal(cueById(id)?.layer, "sting");
+  }
+  assert.equal(underSky("harbour", "storm"), "storm");
+  assert.equal(underSky("tavern_quiet", "storm"), "tavern_quiet");
+});
+
+test("the offline generator has a prompt for each room and mood, and no stings", () => {
+  const loops = [...BED_CUES, ...MUSIC_CUES].map((cue) => cue.id);
+  assert.deepEqual(Object.keys(AMBIENCE_PROMPTS).sort(), loops.sort());
+  for (const id of loops) assert.ok(AMBIENCE_PROMPTS[id].trim(), id);
 });
 
 test("lookup respects the layer", () => {
@@ -138,8 +168,16 @@ console.log(`ambience: ${passed} tests passed`);
 const { nextTrackFile, parseManifest, parseTrackFile } = await import("../src/lib/ambience/library.ts");
 const { buildPack, installPack, readPack } = await import("../src/lib/ambience/pack.ts");
 const { AmbiencePlayer, CROSSFADE_MS, DUCK } = await import("../src/lib/ambience/player.ts");
-const { acceptLicense, admit, durationOk, redistributable, relevant, spokenWord } = await import("./lib/ambience-gate.mjs");
+const { acceptLicense, admit, durationOk, redistributable, relevant, spokenWord, verifiedRecording } = await import("./lib/ambience-gate.mjs");
 const { packable } = await import("../src/lib/ambience/pack.ts");
+
+test("a short edited clip must match its pin before it can bypass the download size check", () => {
+  const url = "https://example.org/clip.opus";
+  const pin = url + "#sha256=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+  assert.equal(verifiedRecording(url, Buffer.from("abc")), false);
+  assert.equal(verifiedRecording(pin, Buffer.from("abc")), true);
+  assert.throws(() => verifiedRecording(pin, Buffer.from("xyz")), /differs/);
+});
 
 test("a track file names its cue and its take", () => {
   assert.deepEqual(parseTrackFile("tavern.mp3"), { cueId: "tavern", variant: 1, extension: ".mp3" });
@@ -389,6 +427,29 @@ function makePlayer(options = {}) {
 }
 
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+test("a gale in snow falls back to wind on an older pack", () => {
+  const { player, fake } = makePlayer();
+  player.setTracks({ wind: ["wind.opus"] });
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  player.setUnlocked(true);
+  player.setScene("snowstorm", null);
+  assert.equal(fake.made[0]?.src, "wind.opus");
+});
+
+test("older packs retain their spell sounds until a specific take is available", () => {
+  const { player, fake } = makePlayer();
+  player.setUnlocked(true);
+  player.setLevels({ master: 1, bed: 1, music: 1, muted: false, ducked: false });
+  const tracks = { magic_cast: ["cast.opus"], spell_dark: ["dark.opus"] };
+  player.setTracks(tracks);
+  player.sting("spell_acid");
+  player.sting("teleport");
+  assert.deepEqual(fake.made.map((audio) => audio.src), ["dark.opus", "cast.opus"]);
+  player.setTracks({ ...tracks, spell_acid: ["acid.opus"] });
+  player.sting("spell_acid");
+  assert.equal(fake.made.at(-1).src, "acid.opus");
+});
 
 await (async () => {
   const { player, fake, advance } = makePlayer();

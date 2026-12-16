@@ -22,7 +22,7 @@ import {
 
 export const PACK_FILE = "ambience-pack.zip";
 const CREDITS_FILE = "credits.json";
-// A pack is some ninety Opus tracks, 76 MB; anything past this is not one.
+// Leave room for additional takes, but bound the size of an imported pack.
 export const PACK_MAX_BYTES = 400 * 1024 * 1024;
 const TRACK_MAX_BYTES = 40 * 1024 * 1024;
 

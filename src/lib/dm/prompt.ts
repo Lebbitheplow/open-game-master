@@ -1888,7 +1888,7 @@ export const requestPlayerInputTool = {
 const sceneProperty = {
   type: "string",
   enum: sceneIds(),
-  description: "What kind of place this is, for its sound, battle map, picture and light. Set it when the party arrives somewhere new.",
+  description: "Place kind on arrival for sound, map, picture and light.",
 } as const;
 
 // What both location tools write about a place, worded once.
@@ -1896,17 +1896,17 @@ const layoutProperties = {
   layoutDescription: {
     type: "string",
     description:
-      "Floor plan from above: rooms, exits, landmarks, where each lies. 2-5 sentences.",
+      "Map rooms, exits and landmarks from above in 2-5 sentences.",
   },
   connections: {
     type: "array",
     items: { type: "string" },
-    description: "Names of adjacent or reachable locations.",
+    description: "Reachable place names.",
   },
   visionClear: {
     type: "boolean",
     description:
-      "True when the party can see the area well enough to map it (not darkness, fog, or blindness).",
+      "Can the party see enough to map it?",
   },
 } as const;
 
@@ -1915,13 +1915,13 @@ export const movePartyTool = {
   function: {
     name: "move_party",
     description:
-      "Move the party to a location (creates it if new). Call it whenever the party's whereabouts change, including the opening scene.",
+      "Move the party on every arrival, including the opening scene.",
     parameters: {
       type: "object",
       additionalProperties: false,
       properties: {
         ...waypointProperty,
-        name: { type: "string", description: "Short place name (The Rusted Flagon)." },
+        name: { type: "string", description: "Short place name." },
         ...layoutProperties,
         scene: sceneProperty,
         partOf: {
@@ -2066,7 +2066,7 @@ export const updateLocationTool = {
   function: {
     name: "update_location",
     description:
-      "Revise the current location's layout or connections after the party learns more about it.",
+      "Update the current map as the party learns more.",
     parameters: {
       type: "object",
       additionalProperties: false,

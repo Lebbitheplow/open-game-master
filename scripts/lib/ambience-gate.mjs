@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+
 // The gates scripts/fetch-ambience.mjs puts every archive candidate through,
 // kept apart from the script so scripts/test-ambience.mjs can try them.
 //
@@ -208,4 +210,18 @@ export function cutArgs(cut) {
 export function pieceKey(entry) {
   const cut = cutOf(entry);
   return cut ? `${entry.url}#${cut.from}+${cut.seconds}` : entry.url;
+}
+
+// A rendered mix cannot be recreated by downloading one of its ingredients.
+// A pin can name the exact bytes in the URL fragment (never sent over HTTP).
+// This also lets a short, verified effect pass the archive's size heuristic.
+export function verifiedRecording(url, buffer) {
+  const fragment = new URL(url).hash;
+  if (!fragment.startsWith("#sha256=")) {
+    return false;
+  }
+  if (createHash("sha256").update(buffer).digest("hex") !== fragment.slice(8)) {
+    throw new Error("the recording differs from the credited version");
+  }
+  return true;
 }
