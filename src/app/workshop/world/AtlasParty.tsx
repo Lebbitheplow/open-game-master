@@ -81,14 +81,17 @@ export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMa
             </KitButton>
           </div>
           <p>
-            Players will see {plan.seen.pins.length === 1 ? "one pin" : `${plan.seen.pins.length} pins`} and {plan.seen.regions.length === 1 ? "one region" : `${plan.seen.regions.length} regions`}:
+            {t("Players will see {pins} and {regions}:", {
+              pins: plan.seen.pins.length === 1 ? t("one pin") : t("{count} pins", { count: plan.seen.pins.length }),
+              regions: plan.seen.regions.length === 1 ? t("one region") : t("{count} regions", { count: plan.seen.regions.length }),
+            })}
           </p>
           {plan.seen.pins.length || plan.seen.regions.length ? (
             <ul className="flex flex-col gap-0.5" data-testid="atlas-party-seen">
               {plan.seen.pins.map((pin) => (
                 <li key={pin.id}>
                   <MapPin className="mr-1 inline size-3 text-red-300" />
-                  {pin.label || <span className="text-stone-500">a pin with no name</span>}
+                  {pin.label || <span className="text-stone-500">{t("a pin with no name")}</span>}
                 </li>
               ))}
               {plan.seen.regions.map((entry) => (
@@ -101,10 +104,21 @@ export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMa
           ) : null}
           {plan.hiddenPins || plan.hiddenRegions ? (
             <p>
-              Staying hidden: {[plan.hiddenPins ? `${plan.hiddenPins} ${plan.hiddenPins === 1 ? "pin" : "pins"}` : "", plan.hiddenRegions ? `${plan.hiddenRegions} ${plan.hiddenRegions === 1 ? "region" : "regions"}` : ""].filter(Boolean).join(" and ")}.
+              {plan.hiddenPins && plan.hiddenRegions
+                ? t("Staying hidden: {pins} and {regions}.", {
+                    pins: plan.hiddenPins === 1 ? t("1 pin") : t("{count} pins", { count: plan.hiddenPins }),
+                    regions: plan.hiddenRegions === 1 ? t("1 region") : t("{count} regions", { count: plan.hiddenRegions }),
+                  })
+                : plan.hiddenPins
+                  ? t("Staying hidden: {what}.", {
+                      what: plan.hiddenPins === 1 ? t("1 pin") : t("{count} pins", { count: plan.hiddenPins }),
+                    })
+                  : t("Staying hidden: {what}.", {
+                      what: plan.hiddenRegions === 1 ? t("1 region") : t("{count} regions", { count: plan.hiddenRegions }),
+                    })}
             </p>
           ) : null}
-          <p className="text-stone-400">To hide one first, cancel, open the pin or region, and tick Hidden from the party.</p>
+          <p className="text-stone-400">{t("To hide one first, cancel, open the pin or region, and tick Hidden from the party.")}</p>
           {plan.notes.map((note) => (
             <p key={note} className="text-stone-400">{note}</p>
           ))}
