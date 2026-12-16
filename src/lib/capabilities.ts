@@ -281,6 +281,11 @@ export const SERVER_FEATURES = {
   // simulator with a 404 and starts every test fresh, from a prepared fight
   // only, so the sheet shows none of the three there.
   fightSimulator: true,
+  // The workshop as an adventure book: POST
+  // /api/campaigns/[id]/dm/bundle/book and the book's typefaces under
+  // /assets/fonts/book. An older host has neither, so the Share panel
+  // offers no PDF there.
+  adventureBook: true,
   // "Resolve as played" on a waiting row of the GM console (issue 685):
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.

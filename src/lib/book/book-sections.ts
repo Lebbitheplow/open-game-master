@@ -1,0 +1,269 @@
+import { BEAT_LABELS, type BeatKind } from "../workshop/board.ts";
+import { textKey } from "../language/text-logic.ts";
+import { breakLines, type RGB } from "./book-type.ts";
+import type { AdventureBook, BookFight, BookLead, BookPlace, BookScene } from "./book-model.ts";
+import { BODY, GOLD, heading, INK, labelled, LEADING, MUTED, pageOf, PARCHMENT, picture, prose, RED, sidebar, span, type Writer } from "./book-style.ts";
+
+// The front of the adventure book and its story: the cover, the contents,
+// the introduction and the numbered scenes. The appendices are in
+// book-appendix.ts.
+
+const CREAM: RGB = [0.98, 0.95, 0.86];
+
+// Centered lines drawn straight onto the page, for the cover.
+function centered(w: Writer, text: string, font: "display" | "displayBold" | "italic" | "serif", size: number, top: number, color: RGB, maxLines = 4): number {
+  const g = w.flow.geometry;
+  const width = g.width - 2 * 64;
+  const lines = breakLines(w.flow.faces, [span(text, font, size, color)], { width, align: "center" }).slice(0, maxLines);
+  let y = top;
+  for (const line of lines) {
+    y -= size * 1.18;
+    for (const piece of line.pieces) {
+      // A soft shadow first, so the words hold on a bright painting.
+      w.flow.op({ k: "text", x: 64 + piece.x + size * 0.04, y: y - size * 0.04, text: piece.text, font: piece.font, size: piece.size, color: [0, 0, 0], opacity: 0.6 });
+      w.flow.op({ k: "text", x: 64 + piece.x, y, text: piece.text, font: piece.font, size: piece.size, color: piece.color });
+    }
+  }
+  return y;
+}
+
+export function partyLine(w: Writer, book: AdventureBook): string {
+  return book.party.size === 1
+    ? w.t("An adventure for one character of level {level}", { level: book.party.level })
+    : w.t("An adventure for {size} characters of level {level}", { size: book.party.size, level: book.party.level });
+}
+
+export function writeCover(w: Writer, book: AdventureBook): void {
+  const flow = w.flow;
+  const g = flow.geometry;
+  flow.newPage("cover");
+  if (book.cover && flow.imageSize(book.cover)) {
+    flow.op({ k: "image", src: book.cover, x: 0, y: 0, w: g.width, h: g.height, fit: "cover" });
+    // Shade at the top and the foot, so the title reads on any picture.
+    for (let step = 0; step < 28; step += 1) {
+      const band = g.height * 0.017;
+      const opacity = 0.78 * Math.pow(1 - step / 28, 0.8);
+      flow.op({ k: "rect", x: 0, y: g.height - band * (step + 1), w: g.width, h: band, fill: [0.06, 0.04, 0.03], opacity });
+      flow.op({ k: "rect", x: 0, y: band * step, w: g.width, h: band, fill: [0.06, 0.04, 0.03], opacity });
+    }
+  } else {
+    flow.op({ k: "rect", x: 0, y: 0, w: g.width, h: g.height, fill: [0.22, 0.07, 0.05] });
+  }
+  // A thin gold frame inside the trim.
+  flow.op({ k: "rect", x: 22, y: 22, w: g.width - 44, h: g.height - 44, stroke: GOLD, width: 1.2 });
+  flow.op({ k: "rect", x: 27, y: 27, w: g.width - 54, h: g.height - 54, stroke: GOLD, width: 0.5 });
+  let size = 46;
+  while (size > 24 && breakLines(flow.faces, [span(book.title, "displayBold", size, CREAM)], { width: g.width - 128 }).length > 3) size -= 2;
+  let y = centered(w, book.title, "displayBold", size, g.height - 96, CREAM, 3);
+  flow.op({ k: "line", x1: g.width / 2 - 70, y1: y - 12, x2: g.width / 2 + 70, y2: y - 12, color: GOLD, width: 1 });
+  if (book.blurb) y = centered(w, book.blurb, "italic", 13, y - 22, CREAM, 3);
+  let foot = 92;
+  if (book.author) {
+    centered(w, w.t("by {author}", { author: book.author }), "italic", 12, foot, CREAM, 1);
+    foot += 22;
+  }
+  centered(w, partyLine(w, book), "display", 11.5, foot + 18, CREAM, 2);
+}
+
+// Opens a chapter at the top of a page: its kicker, its title, a picture
+// across both columns when it has one, and its place in the contents.
+export function chapter(w: Writer, id: string, title: string, options: { kicker?: string; art?: string } = {}): void {
+  const flow = w.flow;
+  const fresh = flow.page && flow.page.kind === "body" && !flow.page.ops.length && flow.col === 0;
+  flow.head = title;
+  if (!fresh) flow.newPage();
+  flow.page.head = title;
+  flow.anchor(id);
+  w.contents.push({ id, title, level: 1 });
+  const art = options.art && flow.imageSize(options.art) ? options.art : "";
+  const artHeight = art ? Math.min(210, flow.fullWidth() * 0.42) : 0;
+  const titleLines = breakLines(flow.faces, [span(title, "displayBold", 26, RED)], { width: flow.fullWidth() });
+  const height = artHeight + (artHeight ? 14 : 0) + (options.kicker ? 16 : 0) + titleLines.length * 30 + 22;
+  const at = flow.wide(height);
+  let y = at.y;
+  if (art) {
+    flow.op({ k: "image", src: art, x: at.x, y: y - artHeight, w: at.w, h: artHeight, fit: "cover" });
+    flow.op({ k: "rect", x: at.x, y: y - artHeight, w: at.w, h: artHeight, stroke: GOLD, width: 0.8 });
+    y -= artHeight + 14;
+  }
+  if (options.kicker) {
+    y -= 11;
+    flow.op({ k: "text", x: at.x, y, text: options.kicker.toUpperCase(), font: "display", size: 9, color: GOLD });
+    y -= 5;
+  }
+  for (const line of titleLines) {
+    y -= 28;
+    for (const piece of line.pieces) flow.op({ k: "text", x: at.x + piece.x, y, text: piece.text, font: piece.font, size: piece.size, color: piece.color });
+    y -= 2;
+  }
+  flow.op({ k: "line", x1: at.x, y1: y - 8, x2: at.x + at.w, y2: y - 8, color: GOLD, width: 1.1 });
+  flow.op({ k: "line", x1: at.x, y1: y - 11, x2: at.x + at.w, y2: y - 11, color: GOLD, width: 0.4 });
+}
+
+// The contents, from where the last pass put each chapter and scene.
+export function writeContents(w: Writer, previous: Writer["contents"]): void {
+  chapter(w, "contents", w.t("Contents"));
+  w.contents.pop();
+  for (const entry of previous) {
+    const page = w.refs.get(entry.id);
+    const main = entry.level === 1;
+    const size = main ? 11 : BODY;
+    const leading = main ? 17 : LEADING;
+    const number = page === undefined ? "" : String(page + 1);
+    const indent = main ? 0 : 12;
+    const numberWidth = w.flow.faces.serif.widthOf(number, size);
+    const lines = w.flow.text([span(entry.title, main ? "displayBold" : "serif", size, main ? RED : INK)], leading, {
+      indent,
+      align: "left",
+      narrow: { count: 99, width: w.flow.width - indent - numberWidth - 14 },
+      keep: 1,
+    });
+    // The page number at the column's right edge, on the entry's last line,
+    // with dots leading to it.
+    const last = w.flow.page.ops.filter((op) => op.k === "text").at(-1);
+    if (last && last.k === "text" && lines.length) {
+      const end = last.x + w.flow.faces[last.font]!.widthOf(last.text, last.size) + 4;
+      const right = w.flow.x + w.flow.width;
+      const dotWidth = w.flow.faces.serif.widthOf(". ", size);
+      const dots = Math.max(0, Math.floor((right - numberWidth - 4 - end) / dotWidth));
+      if (dots > 1) w.flow.op({ k: "text", x: right - numberWidth - 4 - dots * dotWidth, y: last.y, text: ". ".repeat(dots), font: "serif", size, color: MUTED });
+      w.flow.op({ k: "text", x: right - numberWidth, y: last.y, text: number, font: "serif", size, color: INK });
+    }
+    if (main) w.flow.advance(2);
+  }
+}
+
+function leadText(w: Writer, lead: BookLead): string {
+  const scene = `${lead.to}. ${lead.title}`;
+  const page = pageOf(w, `scene:${lead.to}`);
+  const target = page ? `${scene} (${page})` : scene;
+  if (lead.kind === "choice") return lead.label ? w.t("If {condition}: {scene}", { condition: lead.label, scene: target }) : w.t("Or: {scene}", { scene: target });
+  if (lead.kind === "optional") return lead.label ? w.t("Only if {condition}: {scene}", { condition: lead.label, scene: target }) : w.t("Perhaps: {scene}", { scene: target });
+  return w.t("Then: {scene}", { scene: target });
+}
+
+function leads(w: Writer, list: BookLead[]): void {
+  if (!list.length) return;
+  w.flow.advance(2);
+  for (const lead of list) {
+    w.flow.text([span("→ ", "bold", BODY, RED), span(leadText(w, lead), "italic", BODY, INK)], LEADING, { align: "left", keep: 1 });
+  }
+  w.flow.advance(4);
+}
+
+const DIFFICULTY: Record<string, string> = {
+  trivial: "Trivial",
+  easy: "Easy",
+  medium: "Medium",
+  hard: "Hard",
+  deadly: "Deadly",
+  beyond_deadly: "Beyond deadly",
+};
+
+export function fightBox(w: Writer, fight: BookFight, book: AdventureBook): void {
+  sidebar(w, fight.name || w.t("The fight"), () => {
+    const roster = fight.roster
+      .map((row) => {
+        const page = pageOf(w, `creature:${textKey(row.name)}`);
+        return `${row.count > 1 ? `${row.count} × ` : ""}${row.name}${page ? ` (${page})` : ""}`;
+      })
+      .join(", ");
+    labelled(w, w.t("Creatures:"), roster);
+    if (fight.difficulty) {
+      labelled(
+        w,
+        w.t("Difficulty:"),
+        w.t("{difficulty} for {party} ({xp} XP)", {
+          difficulty: w.t(DIFFICULTY[fight.difficulty] ?? fight.difficulty),
+          party: book.party.size === 1 ? w.t("one character of level {level}", { level: book.party.level }) : w.t("{size} characters of level {level}", { size: book.party.size, level: book.party.level }),
+          xp: fight.xp.toLocaleString(w.locale),
+        }),
+      );
+    }
+    labelled(w, w.t("Battlefield:"), fight.battlefield);
+    if (fight.notes.trim()) {
+      w.flow.advance(1);
+      prose(w, fight.notes, { after: 2 });
+    }
+    picture(w, fight.map, { maxHeight: 200, caption: fight.name });
+  });
+}
+
+export function placeBlock(w: Writer, place: BookPlace, level: 2 | 3 = 3): void {
+  heading(w, place.name, { level });
+  if (place.partOf) w.flow.text([span(w.t("Part of {place}", { place: place.partOf }), "italic", 8.5, MUTED)], 11, { align: "left", keep: 1 });
+  picture(w, place.map, { maxHeight: 210, caption: place.name });
+  prose(w, place.description);
+  if (place.connections.length) labelled(w, w.t("Leads to:"), place.connections.join(", "));
+}
+
+function sceneBody(w: Writer, scene: BookScene, book: AdventureBook): void {
+  labelled(w, w.t("Where:"), scene.place ? "" : scene.where);
+  labelled(w, w.t("Who:"), scene.who);
+  picture(w, scene.map, { maxHeight: 220, caption: scene.title });
+  prose(w, scene.body);
+  if (scene.place) placeBlock(w, scene.place);
+  if (scene.fight) fightBox(w, scene.fight, book);
+  leads(w, scene.leads);
+}
+
+export function writeScene(w: Writer, scene: BookScene, book: AdventureBook): void {
+  const id = `scene:${scene.number}`;
+  heading(w, `${scene.number}. ${scene.title}`, { anchor: id, contents: true });
+  const label = BEAT_LABELS[scene.kind as BeatKind];
+  if (label) {
+    w.flow.text([span(w.t(label).toUpperCase(), "display", 8, GOLD)], 11, { align: "left", keep: 1 });
+    w.flow.advance(2);
+  }
+  if (scene.kind === "secret") {
+    sidebar(w, w.t("For the GM only"), () => sceneBody(w, scene, book), PARCHMENT);
+    return;
+  }
+  sceneBody(w, scene, book);
+}
+
+export function writeIntroduction(w: Writer, book: AdventureBook): void {
+  chapter(w, "introduction", w.t("Introduction"), { kicker: book.title });
+  if (book.premise.trim()) {
+    prose(w, book.premise, { size: 10.6, italic: true, after: 6 });
+  }
+  sidebar(w, w.t("Running this adventure"), () => {
+    prose(w, `${partyLine(w, book)}.`, { after: 2 });
+    prose(w, w.t("The scenes are numbered. Each one ends with where the story can go next, and every creature's statistics are in the appendix."), { after: 2 });
+    if (book.pregens.length) prose(w, w.t("Ready-made characters are at the back of the book for players who want to start at once."), { after: 0 });
+  });
+  if (book.background.length) {
+    heading(w, w.t("Background"));
+    for (const card of book.background) {
+      if (card.title) heading(w, card.title, { level: 3 });
+      prose(w, card.body);
+    }
+  }
+  if (book.hooks.length) {
+    heading(w, w.t("Adventure Hooks"));
+    for (const hook of book.hooks) {
+      if (hook.title) heading(w, hook.title, { level: 3 });
+      labelled(w, w.t("Who:"), hook.who);
+      prose(w, hook.body);
+      leads(w, hook.leads);
+    }
+  }
+  if (book.houseRules.trim()) {
+    heading(w, w.t("House Rules"));
+    prose(w, book.houseRules);
+  }
+}
+
+export function writeAdventure(w: Writer, book: AdventureBook): void {
+  if (!book.scenes.length && !book.places.length && !book.fights.length) return;
+  chapter(w, "adventure", w.t("The Adventure"), { kicker: book.title });
+  for (const scene of book.scenes) writeScene(w, scene, book);
+  if (book.places.length) {
+    heading(w, w.t("More Places"), { anchor: "places", contents: true });
+    for (const place of book.places) placeBlock(w, place);
+  }
+  if (book.fights.length) {
+    heading(w, w.t("More Encounters"), { anchor: "fights", contents: true });
+    for (const fight of book.fights) fightBox(w, fight, book);
+  }
+}
