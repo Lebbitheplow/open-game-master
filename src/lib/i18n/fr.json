@@ -5056,7 +5056,6 @@
     "Someone the party can meet, with a voice, wants and secrets.": "Quelqu’un que le groupe peut croiser, avec une voix, des envies et des secrets.",
     "Cast, with a World entry of their own": "La distribution, avec sa fiche de Monde",
     "Open the NPC editor": "Ouvrir l’éditeur de PNJ",
-    "A new person in the Cast. Generate in the editor drafts one from a line.": "Une nouvelle personne dans la distribution. Générer, dans l’éditeur, en ébauche une à partir d’une ligne.",
     "A town, a ruin or a room the party can go to.": "Une ville, une ruine ou une salle où le groupe peut aller.",
     "Region's places, with a World entry": "Les lieux de la Région, avec une fiche de Monde",
     "Name a new place": "Nommer un nouveau lieu",
@@ -5079,7 +5078,6 @@
     "A merchant with a shelf, prices and a keeper the party can trade with.": "Un marchand avec son étagère, ses prix et un tenancier avec qui le groupe peut commercer.",
     "Lore, in the Market below its entries": "Lore, dans le Marché sous ses fiches",
     "Open a shop": "Ouvrir une boutique",
-    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line.": "Nomme la boutique, indique où elle se trouve et qui la tient, puis remplis ses rayons depuis le pack de contenu ou ligne par ligne.",
     "A spell with its level, school, range and effect.": "Un sort avec son niveau, son école, sa portée et son effet.",
     "Open the spell editor": "Ouvrir l’éditeur de sort",
     "A new spell on your Homebrew shelf, or a copy of a rulebook one.": "Un nouveau sort sur ton étagère Homebrew, ou la copie d’un sort du livre de règles.",
@@ -5095,11 +5093,9 @@
     "Roll one, start blank, or bring in a drawing.": "Tire-en une, pars de zéro, ou importe un dessin.",
     "A fight of real monsters, budgeted against the party.": "Un combat de vrais monstres, calibré sur le groupe.",
     "Open the encounter editor": "Ouvrir l’éditeur de rencontre",
-    "Pick monsters from your Bestiary or the rulebook, and a map to fight on.": "Choisis des monstres dans ton Bestiaire ou le livre de règles, et une carte où se battre.",
     "Roll table": "Table de jets",
     "Rumours, loot or wandering monsters to roll on.": "Des rumeurs, du butin ou des monstres errants à tirer.",
     "Open the table editor": "Ouvrir l’éditeur de table",
-    "Write the rows, or have them drafted from a line.": "Écris les lignes, ou fais-les ébaucher à partir d’une phrase.",
     "Illustration": "Illustration",
     "A picture belongs to what it shows: there is no shelf of loose pictures.": "Une image appartient à ce qu’elle montre : il n’y a pas d’étagère d’images en vrac.",
     "On the record it shows": "Sur la fiche qu’elle montre",
@@ -12213,11 +12209,101 @@
     "Make a workshop first": "Crée d’abord un atelier",
     "Opens a copy in your workshop to change as you like. The original stays as it is.": "Ouvre une copie dans ton atelier, à changer comme tu veux. L’original reste tel quel.",
     "Your own versions of things live in a workshop.": "Tes propres versions vivent dans un atelier.",
-    "Could not reach the catalog for {title}. Try again from where you read it.": "Impossible d’atteindre le catalogue pour {title}. Réessaie depuis l’endroit où tu l’as lu."
+    "Could not reach the catalog for {title}. Try again from where you read it.": "Impossible d’atteindre le catalogue pour {title}. Réessaie depuis l’endroit où tu l’as lu.",
+    "{name} is kept beside the first.": "{name} est gardé à côté du premier.",
+    "A personality, wants and a way of talking. The name and the place are yours to give.": "Une personnalité, des envies et une façon de parler. Le nom et le lieu sont à toi de donner.",
+    "Eight rows each, written to fit any world. Change, add or cut rows before you save.": "Huit lignes chacune, écrites pour tous les mondes. Change, ajoute ou retire des lignes avant d’enregistrer.",
+    "A name and a shelf with prices. Say where it stands and who keeps it.": "Un nom et des rayons avec leurs prix. Indique où elle se trouve et qui la tient.",
+    "On its shelf: {items}.": "En rayon : {items}.",
+    "Make a variant": "Créer une variante",
+    "Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.": "Chacun est un combat équilibré pour quatre héros du niveau indiqué. Change ce que tu veux avant de le préparer.",
+    "Level {level}: {who}": "Niveau {level} : {who}",
+    "Fit to a party": "Adapter à un groupe",
+    "Change its damage type, its level or its shape.": "Change son type de dégâts, son niveau ou sa forme.",
+    "changed": "modifié",
+    "A species' faces": "Les visages d’une espèce",
+    "Open the species on the Homebrew shelf, then Faces: upload or paint one for each look.": "Ouvre l’espèce dans le Homebrew, puis Visages : importe ou peins-en un pour chaque apparence.",
+    "A new person in the Cast, or a ready-made one to name and change.": "Une nouvelle personne dans la distribution, ou une déjà prête à nommer et à changer.",
+    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one.": "Nomme la boutique, indique où elle se trouve et qui la tient, puis remplis ses rayons depuis le pack de contenu ou ligne par ligne, ou ouvres-en une déjà prête.",
+    "Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight.": "Choisis des monstres dans ton Bestiaire ou le livre de règles et une carte où se battre, ou pars d’un combat déjà prêt.",
+    "Write the rows, have them drafted from a line, or start from a ready-made table.": "Écris les lignes, fais-les ébaucher à partir d’une phrase, ou pars d’une table déjà prête.",
+    "That could not be suggested. Try again.": "Aucune suggestion n’a pu être faite. Réessaie.",
+    "Could not reach the server. Try again.": "Impossible de joindre le serveur. Réessaie.",
+    "{from} to {to}": "{from} devient {to}",
+    "New trait": "Nouveau trait",
+    "Or say it in your own words": "Ou dis-le avec tes mots",
+    "Suggested changes": "Changements proposés",
+    "The earlier versions could not be read.": "Les versions précédentes n’ont pas pu être lues.",
+    "Earlier versions": "Versions précédentes",
+    "Opening one fills in the form. Nothing is saved until you save.": "En ouvrir une remplit le formulaire. Rien n’est enregistré tant que tu n’enregistres pas.",
+    "Open {name} as it was on {date}": "Ouvrir {name} tel que le {date}",
+    "None yet. Each save from now on keeps what it replaced.": "Aucune pour l’instant. Chaque enregistrement gardera désormais ce qu’il remplace.",
+    "Start from a ready-made one": "Partir d’un modèle prêt",
+    "Filled in from {name}.": "Rempli à partir de {name}.",
+    "The ready-made ones could not be opened. Try again.": "Les modèles prêts n’ont pas pu être ouverts. Réessaie.",
+    "Variants of {name}": "Variantes de {name}",
+    "variant of {name}": "variante de {name}",
+    "{from} damage becomes {to}": "Dégâts : {from} devient {to}",
+    "Make this a swamp version": "Fais-en une version des marais",
+    "Fit {name} to a party": "Adapter {name} à un groupe",
+    "That fight could not be fitted.": "Ce combat n’a pas pu être adapté.",
+    "{name}, level {level}": "{name}, niveau {level}",
+    "That copy could not be made.": "Cette copie n’a pas pu être créée.",
+    "Their level": "Leur niveau",
+    "How hard": "Difficulté",
+    "{xp} adjusted XP for {size} heroes at level {level}.": "{xp} PX ajustés pour {size} héros de niveau {level}.",
+    "This is the closest these creatures come: {xp} adjusted XP.": "C’est le plus proche possible avec ces créatures : {xp} PX ajustés.",
+    "Creatures whose rating changes are added to your bestiary. The originals stay as they are.": "Les créatures dont l’indice change sont ajoutées à ton bestiaire. Les originales restent telles quelles.",
+    "Working out the roster...": "Calcul de la liste...",
+    "It already fits that party as it is.": "Il convient déjà à ce groupe tel quel.",
+    "Keep as a copy": "Garder comme copie",
+    "1d6 more on every hit, of a type you pick.": "1d6 de plus à chaque coup, du type que tu choisis.",
+    "Bane of a creature": "Fléau d’une créature",
+    "2d6 more against one kind of creature.": "2d6 de plus contre un type de créature.",
+    "Halves one type of damage while it is worn.": "Réduit de moitié un type de dégâts tant qu’il est porté.",
+    "Turns critical hits": "Détourne les coups critiques",
+    "A critical hit against the wearer becomes a normal one.": "Un coup critique contre le porteur devient un coup normal.",
+    "Light and quiet": "Légère et silencieuse",
+    "No Strength needed, and no disadvantage on Stealth.": "Aucune Force requise, et pas de désavantage en Discrétion.",
+    "cone": "cône",
+    "line": "ligne",
+    "Magic bonus +{bonus}": "Bonus magique +{bonus}",
+    "{feet}-foot {shape}": "{shape} de {feet} pieds",
+    "Magic bonus": "Bonus magique",
+    "Added to its attack and damage rolls.": "Ajouté à ses jets d’attaque et de dégâts.",
+    "Added to its AC.": "Ajouté à sa CA.",
+    "Added to AC and every saving throw while it is worn.": "Ajouté à la CA et à tous les jets de sauvegarde tant qu’il est porté.",
+    "Property": "Propriété",
+    "Of which kind": "De quel type",
+    "The spell deals the new type, and its words say so.": "Le sort inflige le nouveau type, et son texte le dit.",
+    "Its dice move by what a higher slot gives it.": "Ses dés changent selon ce qu’un emplacement supérieur lui donne.",
+    "One level lower": "Un niveau de moins",
+    "One level higher": "Un niveau de plus",
+    "A new shape starts at a size that covers about the same ground.": "Une nouvelle forme part d’une taille qui couvre à peu près la même surface.",
+    "ft": "pi",
+    "A blade the marsh folk would carry": "Une lame que porterait le peuple des marais",
+    "The same spell, as a druid of the ice would cast it": "Le même sort, comme le lancerait un druide des glaces",
+    "Attunement": "Harmonisation",
+    "{word} {item}": "{item} {word}",
+    "{creature}bane {item}": "{item}, fléau ({creature})",
+    "{item} of {damage} Warding": "{item} de protection ({damage})",
+    "Unyielding {item}": "{item} d’adamantium",
+    "Featherlight {item}": "{item} de plume",
+    "You have a +{bonus} bonus to attack and damage rolls made with this weapon.": "Tu as un bonus de +{bonus} aux jets d’attaque et de dégâts effectués avec cette arme.",
+    "It deals an extra 1d6 {type} damage on a hit.": "Au toucher, elle inflige 1d6 dégâts supplémentaires ({type}).",
+    "Against a creature of this type, it deals an extra 2d6 damage on a hit: {type}.": "Contre une créature de ce type, elle inflige 2d6 dégâts supplémentaires au toucher : {type}.",
+    "You have a +{bonus} bonus to AC while wearing or holding it.": "Tu as un bonus de +{bonus} à la CA tant que tu la portes ou la tiens.",
+    "While you wear it, any critical hit against you becomes a normal hit.": "Tant que tu la portes, tout coup critique contre toi devient un coup normal.",
+    "It asks for no Strength score and gives no disadvantage on Stealth checks.": "Elle n’exige aucune valeur de Force et n’impose pas de désavantage aux tests de Discrétion.",
+    "You have a +{bonus} bonus to AC and saving throws while you wear it.": "Tu as un bonus de +{bonus} à la CA et aux jets de sauvegarde tant que tu le portes.",
+    "You have resistance to {type} damage while you wear it.": "Tu as la résistance à ce type de dégâts tant que tu le portes : {type}.",
+    "Add a magic bonus or a property, and the rules and the rarity follow.": "Ajoute un bonus magique ou une propriété : les règles et la rareté suivent.",
+    "One thing it does besides. Fills in the rules and the rarity.": "Une chose qu’il fait en plus. Remplit les règles et la rareté."
   },
   "contexts": {
     "Arcane": {
-      "appearance.theme.arcane": "Arcanes"
+      "appearance.theme.arcane": "Arcanes",
+      "workshop.adjust.element": "d’arcanes"
     },
     "Ancient Woodland": {
       "appearance.theme.woodland": "Forêt ancestrale"
@@ -14097,6 +14183,75 @@
     },
     "Theme": {
       "workshop.bestiary.adjust.theme": "Thème"
+    },
+    "Corrosive": {
+      "workshop.adjust.element": "d’acide"
+    },
+    "Frost": {
+      "workshop.adjust.element": "de givre"
+    },
+    "Flaming": {
+      "workshop.adjust.element": "de feu"
+    },
+    "Storm": {
+      "workshop.adjust.element": "de tempête"
+    },
+    "Withering": {
+      "workshop.adjust.element": "de flétrissure"
+    },
+    "Venomous": {
+      "workshop.adjust.element": "de venin"
+    },
+    "Maddening": {
+      "workshop.adjust.element": "de démence"
+    },
+    "Radiant": {
+      "workshop.adjust.element": "de lumière"
+    },
+    "Thundering": {
+      "workshop.adjust.element": "de tonnerre"
+    },
+    "Aberration": {
+      "workshop.adjust.creature": "Aberration"
+    },
+    "Beast": {
+      "workshop.adjust.creature": "Bête"
+    },
+    "Celestial": {
+      "workshop.adjust.creature": "Céleste"
+    },
+    "Construct": {
+      "workshop.adjust.creature": "Créature artificielle"
+    },
+    "Dragon": {
+      "workshop.adjust.creature": "Dragon"
+    },
+    "Elemental": {
+      "workshop.adjust.creature": "Élémentaire"
+    },
+    "Fey": {
+      "workshop.adjust.creature": "Fée"
+    },
+    "Fiend": {
+      "workshop.adjust.creature": "Fiélon"
+    },
+    "Giant": {
+      "workshop.adjust.creature": "Géant"
+    },
+    "Humanoid": {
+      "workshop.adjust.creature": "Humanoïde"
+    },
+    "Monstrosity": {
+      "workshop.adjust.creature": "Monstruosité"
+    },
+    "Ooze": {
+      "workshop.adjust.creature": "Vase"
+    },
+    "Plant": {
+      "workshop.adjust.creature": "Plante"
+    },
+    "Undead": {
+      "workshop.adjust.creature": "Mort-vivant"
     }
   },
   "plurals": {

@@ -2,10 +2,10 @@ import { applyRecipe, normalizeRecipe, type AdjustRecipe } from "@/lib/bestiary/
 import { abilityLabel, attackLabel } from "@/lib/bestiary/borrow";
 import { lineName } from "@/lib/bestiary/block-sections";
 import { crLabel } from "@/lib/bestiary/derive-cr";
-import { formatTerms, parseTerms } from "@/lib/bestiary/kit";
 import { checkMonsterDraft, MONSTER_NAME_MAX, type MonsterDraft } from "@/lib/bestiary/monster-draft";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { abilityKey, type MonsterAbility } from "@/lib/dm/monster-abilities";
+import { isObject, mergeEdits, pairRows, sameValue } from "@/lib/workshop/merge-logic";
 import { xpForCr } from "@/lib/srd/encounter-math";
 import { textKey } from "@/lib/language/text-logic";
 
@@ -19,6 +19,9 @@ export type MonsterOrigin = {
   name: string;
   document?: string;
   rulebook?: string;
+  // The row it was: a published one's, or "homebrew:<id>". Variants of one
+  // creature are kept together by it (src/lib/workshop/variants-logic.ts).
+  slug?: string;
   // True for a monster that is nobody's copy, kept from just before its
   // first adjustment.
   own?: true;
@@ -28,7 +31,7 @@ export type MonsterOrigin = {
 
 const words = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
-export function originOf(draft: MonsterDraft, from: { name: string; document?: string; rulebook?: string; own?: true }): MonsterOrigin {
+export function originOf(draft: MonsterDraft, from: { name: string; document?: string; rulebook?: string; slug?: string; own?: true }): MonsterOrigin {
   return { ...from, stats: draft.stats, extraDamagePerRound: draft.extraDamagePerRound };
 }
 
@@ -49,10 +52,12 @@ export function normalizeOrigin(raw: unknown): MonsterOrigin | null {
   }
   const document = words(source.document, 120);
   const rulebook = words(source.rulebook, 120);
+  const slug = words(source.slug, 120);
   return {
     name,
     ...(document ? { document } : {}),
     ...(rulebook ? { rulebook } : {}),
+    ...(slug ? { slug } : {}),
     ...(source.own === true ? { own: true as const } : {}),
     stats: checked.draft.stats,
     extraDamagePerRound: checked.draft.extraDamagePerRound,
@@ -76,88 +81,6 @@ export function variantName(name: string, taken: readonly string[]): string {
 
 // ---- laying a recipe over a creature someone has edited ----
 
-const isObject = (value: unknown): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value);
-
-// Equal whatever order the fields were written in, and with a field left out
-// the same as one set to undefined.
-export function sameValue(a: unknown, b: unknown): boolean {
-  if (a === b) return true;
-  if (Array.isArray(a) && Array.isArray(b)) return a.length === b.length && a.every((entry, index) => sameValue(entry, b[index]));
-  if (isObject(a) && isObject(b)) return [...new Set([...Object.keys(a), ...Object.keys(b)])].every((key) => sameValue(a[key], b[key]));
-  return false;
-}
-
-// Rows of two lists, each with its counterpart: the same name first, then
-// what is left over in order, which is where a renamed breath finds its own.
-function pairRows<T>(before: readonly T[], now: readonly T[], keyOf: (row: T) => string): Array<{ before?: T; now?: T }> {
-  const left = [...now];
-  const pairs: Array<{ before?: T; now?: T }> = before.map((row) => {
-    const at = left.findIndex((entry) => keyOf(entry) === keyOf(row));
-    return { before: row, now: at >= 0 ? left.splice(at, 1)[0] : undefined };
-  });
-  for (const pair of pairs) {
-    if (!pair.now && left.length) pair.now = left.shift();
-  }
-  return [...pairs, ...left.map((row) => ({ now: row }))];
-}
-
-const lineKey = (line: string) => abilityKey(lineName(line));
-
-const TERM_FIELDS = new Set(["resist", "immune", "vulnerable", "conditionImmune", "conditionResist", "conditionVulnerable"]);
-
-function mergeTerms(before: string, after: string, mine: string): string {
-  const had = parseTerms(before).map(textKey);
-  const has = parseTerms(after).map(textKey);
-  return formatTerms([
-    ...parseTerms(mine).filter((term) => !had.includes(textKey(term)) || has.includes(textKey(term))),
-    ...parseTerms(after).filter((term) => !had.includes(textKey(term))),
-  ]);
-}
-
-// What a row of a list is told apart by: an attack's or an ability's name,
-// the name a trait line opens with. Null for a row that has none.
-const rowKey = (row: unknown): string | null => (typeof row === "string" ? lineKey(row) : isObject(row) && typeof row.name === "string" ? textKey(row.name) : null);
-
-// `before` is the block the last recipe made, `after` the one the new recipe
-// makes, and `mine` is `before` with whatever its author did since. Anything
-// they left alone takes the new value; anything they changed stays theirs.
-function merge(before: unknown, after: unknown, mine: unknown, field = ""): unknown {
-  if (sameValue(before, after)) return mine;
-  if (sameValue(before, mine)) return after;
-  if (TERM_FIELDS.has(field)) return mergeTerms(String(before ?? ""), String(after ?? ""), String(mine ?? ""));
-  if (isObject(before) && isObject(after) && isObject(mine)) {
-    const out: Record<string, unknown> = {};
-    for (const key of new Set([...Object.keys(mine), ...Object.keys(after), ...Object.keys(before)])) {
-      const value = merge(before[key], after[key], mine[key], key);
-      if (value !== undefined) out[key] = value;
-    }
-    return out;
-  }
-  if (Array.isArray(before) && Array.isArray(after) && Array.isArray(mine)) {
-    // A routine names attacks by place and has no name of its own, so one
-    // its author edited stays as edited.
-    if (![...before, ...after, ...mine].every((row) => rowKey(row) !== null)) return mine;
-    const slots = mine.map((row) => ({ row, taken: false, gone: false }));
-    const added: unknown[] = [];
-    for (const pair of pairRows<unknown>(before, after, (row) => rowKey(row) ?? "")) {
-      if (pair.before === undefined) {
-        added.push(pair.now);
-        continue;
-      }
-      const slot =
-        slots.find((entry) => !entry.taken && sameValue(entry.row, pair.before)) ?? slots.find((entry) => !entry.taken && rowKey(entry.row) === rowKey(pair.before));
-      // Gone already: its author took it off, so nothing of it comes back.
-      if (!slot) continue;
-      slot.taken = true;
-      if (pair.now !== undefined) slot.row = merge(pair.before, pair.now, slot.row);
-      else slot.gone = sameValue(slot.row, pair.before);
-    }
-    const kept = slots.filter((slot) => !slot.gone).map((slot) => slot.row);
-    return [...kept, ...added.filter((row) => !kept.some((entry) => rowKey(entry) === rowKey(row)))];
-  }
-  return mine;
-}
-
 // As a save would keep it: a saved draft went through this check, so what it
 // is compared with has to have been through it too, or a line the check cut
 // to length would read as its author's own edit.
@@ -170,7 +93,7 @@ export function adjustDraft(draft: MonsterDraft, origin: MonsterOrigin, was: Adj
   const base = originDraft(origin, draft.name);
   const before = settled(applyRecipe(base, was));
   const after = settled(applyRecipe(base, recipe));
-  const stats = merge(before.stats, after.stats, draft.stats) as EnemyStats;
+  const stats = mergeEdits(before.stats, after.stats, draft.stats) as EnemyStats;
   // Experience is the rating's, never a number of its own.
   const xp = stats.cr === origin.stats.cr ? origin.stats.xp : xpForCr(stats.cr);
   return {
@@ -180,7 +103,7 @@ export function adjustDraft(draft: MonsterDraft, origin: MonsterOrigin, was: Adj
   };
 }
 
-export { normalizeRecipe };
+export { normalizeRecipe, sameValue };
 
 // ---- what changed ----
 
@@ -195,6 +118,8 @@ export type MonsterChange = {
   to: string;
   reset: (draft: MonsterDraft) => MonsterDraft;
 };
+
+const lineKey = (line: string) => abilityKey(lineName(line));
 
 const signed = (value: number) => (value >= 0 ? `+${value}` : String(value));
 

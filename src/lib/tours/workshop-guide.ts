@@ -210,7 +210,7 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     purposeFr: "Des combats préparés à l’avance et budgétés face au groupe fictif.",
     steps: [
       "Open How hard is this? to weigh a roster before saving it: pick monsters from the search, then Work it out.",
-      "Press New encounter. Name it and pick monsters into the roster; edit the counts in the box below.",
+      "Press New encounter. Start from a ready-made one, or name it and pick monsters into the roster; edit the counts in the box below.",
       "Choose the map it opens on, then place each creature and the party's entrance on it.",
       "Write the plan: what the fight is worth, and what happens when.",
       "Prepare it. At the table the fight is one press of Deploy.",
@@ -218,7 +218,7 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     ],
     stepsFr: [
       "Ouvre « Quelle difficulté ? » pour peser une liste avant de l’enregistrer : choisis des monstres dans la recherche, puis « Faire le calcul ».",
-      "Appuie sur « Nouvelle rencontre ». Nomme-la et choisis des monstres dans la liste ; corrige les nombres dans la zone en dessous.",
+      "Appuie sur « Nouvelle rencontre ». Pars d’un modèle prêt, ou nomme-la et choisis des monstres dans la liste ; corrige les nombres dans la zone en dessous.",
       "Choisis la carte sur laquelle il s’ouvre, puis place chaque créature et l’entrée du groupe dessus.",
       "Écris le plan : ce que vaut le combat, et ce qui arrive, et quand.",
       "Prépare-le. À la table, le combat est une seule pression sur « Déployer ».",
@@ -227,11 +227,13 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     atTable: "Deploy lays the fight down on its map with its plan. A hand-built monster in its roster is copied into the campaign that brings the fight in.",
     atTableFr: "« Déployer » pose le combat sur sa carte avec son plan. Un monstre façonné à la main dans sa liste est copié dans la campagne qui importe le combat.",
     tips: [
+      "Fit to a party, in a fight's menu, keeps a copy made right for another number of heroes, another level or another difficulty. The first stays as it is.",
       "The difficulty pill is the same maths the engine enforces; every number in the workbench shows its parts.",
       "End a test from its table, or from Encounters; starting the next one ends it too. Nothing a test does reaches your characters.",
       "A monster the world does not know is flagged on the card rather than failing at the table.",
     ],
     tipsFr: [
+      "« Adapter à un groupe », dans le menu d’un combat, garde une copie ajustée à un autre nombre de héros, un autre niveau ou une autre difficulté. Le premier reste tel quel.",
       "La pastille de difficulté est le même calcul que celui que le moteur fait respecter ; chaque nombre dans l’établi montre ses composantes.",
       "Termine un test depuis sa table, ou depuis Rencontres ; commencer le suivant le termine aussi. Rien de ce que fait un test n’atteint tes personnages.",
       "Un monstre que le monde ne connaît pas est signalé sur la carte au lieu de faire échouer le combat à la table.",
@@ -244,13 +246,13 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     purpose: "The people of the world, with personalities, goals and relationships.",
     purposeFr: "Les gens du monde, avec personnalités, buts et relations.",
     steps: [
-      "Press Someone new. Give them a name, a role and an attitude to the party.",
+      "Press Someone new. Start from a ready-made one, or give them a name, a role and an attitude to the party yourself.",
       "Pick where they are found from the places the world has, or type a new one.",
       "Fill in who they are underneath, what they want, and how they feel about the others.",
       "Save them, then add a face: upload one or have one painted.",
     ],
     stepsFr: [
-      "Appuie sur « Quelqu’un de nouveau ». Donne un nom, un rôle et une attitude envers le groupe.",
+      "Appuie sur « Quelqu’un de nouveau ». Pars d’un modèle prêt, ou donne toi-même un nom, un rôle et une attitude envers le groupe.",
       "Choisis où on le trouve parmi les lieux du monde, ou écris-en un nouveau.",
       "Remplis en dessous qui il est, ce qu’il veut, et ce qu’il pense des autres.",
       "Enregistre-le, puis ajoute un visage : en envoie un ou en fais peindre un.",
@@ -341,6 +343,7 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     steps: [
       "Pick the kind at the top, then press New.",
       "Start from something in the books: search the content pack and copy a row in.",
+      "On an item or a spell, Adjust gives it a magic bonus, another damage type, another level or another shape, and the rules and the words follow.",
       "Change what you like. Skills, languages, conditions and damage types are dropdowns you can also type into.",
       "Read the findings under the description; an error blocks saving.",
       "Keep it. The character builder and the engine read it like the books' own; the editor then says where it is offered.",
@@ -349,6 +352,7 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     stepsFr: [
       "Choisis le genre en haut, puis appuie sur « Nouveau ».",
       "Pars de quelque chose des livres : cherche dans le pack de contenu et copie une ligne dedans.",
+      "Sur un objet ou un sort, « Ajuster » lui donne un bonus magique, un autre type de dégâts, un autre niveau ou une autre forme, et les règles comme le texte suivent.",
       "Change ce que tu veux. Compétences, langues, états et types de dégâts sont des menus déroulants dans lesquels tu peux aussi écrire.",
       "Lis les constats sous la description ; une erreur bloque l’enregistrement.",
       "Garde-le. Le créateur de personnage et le moteur le lisent comme ceux des livres ; l’éditeur dit ensuite où il est proposé.",
@@ -360,6 +364,7 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
       "An item a World entry links to is copied into a campaign that brings that world in, and the workshop's bundle can carry your whole shelf or only what the workshop uses.",
       "A class of your own is a class to every engine: the builder offers it under From Homebrew, and its subclasses are made under it here.",
       "A subclass is offered under its class from the level that class picks a subclass (level 3 for a fighter), and at that level-up.",
+      "Earlier versions, in the editor, opens an entry as it was before a save.",
       "Rename freely: the characters, entries and tables that use the old name follow the new one.",
       "A spell's damage, save and damage type are read out of its description, the way the SRD's are.",
       "Everything is checked against the ruleset as you type.",
@@ -368,6 +373,7 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
       "Un objet vers lequel une fiche de Monde pointe est copié dans une campagne qui importe ce monde, et le paquet de l’atelier peut emporter toute ton étagère ou seulement ce que l’atelier utilise.",
       "Une classe à toi est une classe pour chaque moteur : le créateur la propose sous « Du Homebrew », et ses sous-classes se fabriquent sous elle ici.",
       "Une sous-classe est proposée sous sa classe à partir du niveau où cette classe choisit une sous-classe (niveau 3 pour un guerrier), et à cette montée de niveau.",
+      "« Versions précédentes », dans l’éditeur, ouvre une fiche telle qu’elle était avant un enregistrement.",
       "Renomme librement : les personnages, entrées et tables qui portent l’ancien nom suivent le nouveau.",
       "Les dégâts, le jet de sauvegarde et le type de dégâts d’un sort sont lus dans sa description, comme ceux du SRD.",
       "Tout est vérifié contre le jeu de règles pendant que tu écris.",
@@ -411,14 +417,14 @@ export const WORKSHOP_GUIDES: ToolGuide[] = [
     purpose: "Random tables: rumours, treasure, weather, encounters, anything rolled.",
     purposeFr: "Des tables aléatoires : rumeurs, trésors, météo, rencontres, tout ce qui se lance.",
     steps: [
-      "Press New table and name it.",
+      "Press New table and name it, or start from a ready-made one.",
       "Write one row per line, with a range (1-3) or a weight (x3), or paste a table from a book.",
       "Use the picker under the box to add a row that is a thing: another table, a monster, an item, a person or a lore entry.",
       "Watch the coverage line for gaps and overlaps.",
       "Save table. Roll from the card; Draw without replacement makes it a deck.",
     ],
     stepsFr: [
-      "Appuie sur « Nouvelle table » et nomme-la.",
+      "Appuie sur « Nouvelle table » et nomme-la, ou pars d’un modèle prêt.",
       "Écris une rangée par ligne, avec une plage (1-3) ou un poids (x3), ou colle une table sortie d’un livre.",
       "Sers-toi du sélecteur sous la zone pour ajouter une rangée qui est une chose : une autre table, un monstre, un objet, une personne ou une entrée de lore.",
       "Surveille la ligne de couverture pour les trous et les chevauchements.",

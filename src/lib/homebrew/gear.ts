@@ -1,3 +1,4 @@
+import { isAdjustKind, normalizeEntryRecipe, withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
 import type { SrdArmor } from "@/lib/srd/armor";
 import { FEATURE_LIMITS, SUBCLASS_SPELLS_PER_LEVEL, levelOfKey, normalizeClassData } from "@/lib/homebrew/class-data";
 import type { SrdWeapon } from "@/lib/srd/weapons";
@@ -305,7 +306,23 @@ export function normalizeHomebrewData(
 ): Outcome<HomebrewData> {
   const outcome = normalizeHomebrewKind(kind, raw, name);
   const copiedFrom = normalizeCopiedFrom(((raw ?? {}) as Raw).copiedFrom);
-  return "data" in outcome && copiedFrom ? { data: { ...outcome.data, copiedFrom } } : outcome;
+  if (!("data" in outcome)) {
+    return outcome;
+  }
+  return { data: { ...outcome.data, ...(copiedFrom ? { copiedFrom } : {}), ...adjustmentsOf(kind, (raw ?? {}) as Raw, name) } };
+}
+
+// An item's or a spell's adjustments, and the entry as it was before them
+// (src/lib/workshop/adjust-entry-logic.ts): kept through a save beside the
+// entry itself, the older one held to the same rules. The engines read
+// neither. An entry that does not hold together has no adjustments.
+function adjustmentsOf(kind: HomebrewKind, raw: Raw, name: string): { adjust?: Raw; adjustBase?: Raw } {
+  if (!isAdjustKind(kind) || !raw.adjustBase || typeof raw.adjustBase !== "object") {
+    return {};
+  }
+  const adjust = normalizeEntryRecipe(kind, raw.adjust);
+  const base = normalizeHomebrewKind(kind, withoutAdjust(raw.adjustBase as Raw), name);
+  return "data" in base && Object.keys(adjust).length ? { adjust: adjust as Raw, adjustBase: base.data } : {};
 }
 
 function normalizeHomebrewKind(

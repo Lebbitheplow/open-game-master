@@ -20,6 +20,7 @@ import { MonsterEditor } from "@/app/workshop/bestiary/MonsterEditor";
 import { MonsterRows } from "@/app/workshop/bestiary/MonsterRows";
 import type { MonsterPast } from "@/app/workshop/bestiary/OriginBar";
 import type { Found, Monster, MonsterPreview } from "@/app/workshop/bestiary/types";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 import { useTestFight } from "@/app/workshop/encounters/OpenTestFight";
 import { TestFightSheet } from "@/app/workshop/encounters/TestFightSheet";
 import { mayLeaveDrafts, useUnsavedDraft } from "@/app/workshop/unsaved";
@@ -28,6 +29,7 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { dropQuery } from "@/lib/navigation";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The bestiary forge: build a monster, and see what it is actually worth.
 //
@@ -96,6 +98,8 @@ export function DmBestiaryPanel({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const rows = layout === "rows";
+  // A host from before previews copies only what the books hold that way.
+  const previews = hostOffers(useCapabilities(), "homebrewAdjust");
   const dirty = draft !== null && opened !== null && (draft !== opened.draft || desc !== opened.desc);
   useUnsavedDraft(rows && editorOpen && dirty);
 
@@ -261,6 +265,11 @@ export function DmBestiaryPanel({
   // at: copying the DM's own monster goes back through from:"draft" with the
   // block it already has.
   function duplicate(monster: Monster) {
+    // In the workshop a variant opens unsaved under the creature it is of,
+    // as a copy of one in the books does.
+    if (rows && previews) {
+      return create({ from: "monster", slug: monster.slug, source: monster.draft.name });
+    }
     return create({
       from: "draft",
       draft: {
@@ -269,7 +278,7 @@ export function DmBestiaryPanel({
         extraDamagePerRound: monster.draft.extraDamagePerRound,
       },
       desc: monster.desc,
-      origin: originOf(monster.draft, { name: monster.draft.name }),
+      origin: originOf(monster.draft, { name: monster.draft.name, slug: monster.slug }),
     });
   }
 
@@ -363,6 +372,21 @@ export function DmBestiaryPanel({
         onPast={setPast}
         fresh={fresh}
         onDiscard={close}
+        campaignId={campaignId}
+        versions={
+          openId && !fresh ? (
+            <EarlierVersions
+              entryId={openId}
+              savedAt={monsters.find((monster) => monster.id === openId)?.updatedAt}
+              onOpen={(version) => {
+                if (!version.monster) return;
+                setDraft(version.monster.draft);
+                setDesc(version.monster.desc);
+                setPast({ origin: version.monster.origin ?? null, adjust: version.monster.adjust ?? {} });
+              }}
+            />
+          ) : null
+        }
         layout={rows ? "sheet" : "inline"}
       />
     ) : null;

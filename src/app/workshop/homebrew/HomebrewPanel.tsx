@@ -36,8 +36,12 @@ import { workshopClassId } from "@/lib/homebrew/class-data";
 import { useT } from "@/lib/locale";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
 import { dropQuery } from "@/lib/navigation";
+import { withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
 import { homebrewCopyFrom } from "@/lib/workshop/copy-link-logic";
 import { pluralOf } from "@/lib/messages-logic";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
+import { VariantTag, VariantTitle } from "@/app/workshop/VariantTitle";
+import { groupVariants } from "@/lib/workshop/variants-logic";
 
 // The Homebrew system: the user's items, spells and character options, one
 // kind at a time, with the editor in a sheet. User-scoped like the bestiary,
@@ -234,6 +238,11 @@ export function HomebrewPanel({
     (entry) => entry.name,
   );
 
+  const groups = groupVariants(shown, (entry) => {
+    const from = entry.data.copiedFrom as { name?: string; slug?: string } | undefined;
+    return { slug: `homebrew:${entry.id}`, base: from?.name ? { slug: from.slug, name: from.name } : null };
+  });
+
   useOpenOnArrival(openOnArrival, loaded ? entries : null, (entry) => {
     setKind(entry.kind as EditorKind);
     open(entry);
@@ -307,7 +316,7 @@ export function HomebrewPanel({
       const response = await fetch("/api/homebrew", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: draft.kind, name: copyName(draft.name), data: { ...draft.data, copiedFrom: { name: draft.name, source: "homebrew", slug: `homebrew:${editing.id}` } } }),
+        body: JSON.stringify({ kind: draft.kind, name: copyName(draft.name), data: { ...withoutAdjust(draft.data), copiedFrom: { name: draft.name, source: "homebrew", slug: `homebrew:${editing.id}` } } }),
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
@@ -427,7 +436,9 @@ export function HomebrewPanel({
       <ListTally shown={shown.length} total={ofKind.length} noun={[t("piece"), t("pieces")]} sort={sort} onSort={setSort} />
 
       <ul className="stagger-up grid gap-2 lg:grid-cols-2">
-        {shown.map((entry) => (
+        {groups.flatMap((group) => [
+          ...(group.title ? [<li key={`of:${group.key}`} className="lg:col-span-2"><VariantTitle name={group.title} glyph="system-homebrew" className="mb-0" /></li>] : []),
+          ...group.rows.map(({ row: entry, under }) => (
           <li key={entry.id} className="min-w-0">
             <button
               type="button"
@@ -440,6 +451,7 @@ export function HomebrewPanel({
               <HomebrewPlate kind={entry.kind} name={entry.name} data={entry.data} />
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="font-display tracking-wide text-amber-50">{entry.name}</span>
+                {under && !group.title ? <VariantTag of={under} /> : null}
                 <span className="line-clamp-1 text-[11px] text-stone-400">{describeHomebrew(entry.kind, entry.data)}</span>
                 {entry.data.desc ? (
                   <span className="line-clamp-1 text-sm text-stone-300">{String(entry.data.desc)}</span>
@@ -447,7 +459,8 @@ export function HomebrewPanel({
               </span>
             </button>
           </li>
-        ))}
+        )),
+        ])}
         <li>
           <button
             type="button"
@@ -553,6 +566,15 @@ export function HomebrewPanel({
               campaignId={campaignId}
               ensureSaved={save}
               onPicturesStored={() => void load()}
+              versions={
+                editing.id ? (
+                  <EarlierVersions
+                    entryId={editing.id}
+                    savedAt={entries.find((entry) => entry.id === editing.id)?.updatedAt}
+                    onOpen={(version) => setEditing((current) => (current && version.data ? { ...current, draft: { ...current.draft, name: version.name, data: version.data } } : current))}
+                  />
+                ) : null
+              }
               workshopClasses={entries
                 .filter((entry) => entry.kind === "class")
                 .map((entry) => ({ id: workshopClassId(entry.id), name: entry.name, subclassLevel: Number(entry.data.subclassLevel) || 3 }))}

@@ -5785,7 +5785,6 @@
     "Someone the party can meet, with a voice, wants and secrets.": "Grubun tanışabileceği, sesi, istekleri ve sırları olan biri.",
     "Cast, with a World entry of their own": "Karakterler, kendi Dünya kaydıyla",
     "Open the NPC editor": "NPC düzenleyicisini aç",
-    "A new person in the Cast. Generate in the editor drafts one from a line.": "Karakterlere yeni bir kişi. Düzenleyicide Oluştur bir satırdan taslak hazırlar.",
     "A town, a ruin or a room the party can go to.": "Grubun gidebileceği bir kasaba, harabe veya oda.",
     "Region's places, with a World entry": "Bölgenin yerleri, bir Dünya kaydıyla",
     "Name a new place": "Yeni bir yere ad verin",
@@ -5807,7 +5806,6 @@
     "A merchant with a shelf, prices and a keeper the party can trade with.": "Rafı, fiyatları ve grubun alışveriş yapabileceği bir tezgâhtarı olan bir tüccar.",
     "Lore, in the Market below its entries": "Dünya bilgisi, kayıtlarının altındaki Pazar'da",
     "Open a shop": "Dükkân aç",
-    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line.": "Dükkâna ad verin, nerede durduğunu ve kimin işlettiğini yazın; sonra rafını içerik paketinden veya satır satır doldurun.",
     "A spell with its level, school, range and effect.": "Seviyesi, ekolü, menzili ve etkisi olan bir büyü.",
     "Open the spell editor": "Büyü düzenleyicisini aç",
     "A new spell on your Homebrew shelf, or a copy of a rulebook one.": "Özel içerik rafınızda yeni bir büyü veya kural kitabındaki bir büyünün kopyası.",
@@ -5823,11 +5821,9 @@
     "Roll one, start blank, or bring in a drawing.": "Zarla oluşturun, boş başlayın veya bir çizim getirin.",
     "A fight of real monsters, budgeted against the party.": "Grubun karşısında bütçelenmiş, gerçek canavarlardan oluşan bir çatışma.",
     "Open the encounter editor": "Karşılaşma düzenleyicisini aç",
-    "Pick monsters from your Bestiary or the rulebook, and a map to fight on.": "Bestiyerinizden veya kural kitabından canavarlar ve savaşılacak bir harita seçin.",
     "Roll table": "Atış tablosu",
     "Rumours, loot or wandering monsters to roll on.": "Atılacak söylentiler, ganimet veya gezgin canavarlar.",
     "Open the table editor": "Tablo düzenleyicisini aç",
-    "Write the rows, or have them drafted from a line.": "Satırları yazın veya bir satırdan taslak hazırlatın.",
     "Illustration": "Çizim",
     "A picture belongs to what it shows: there is no shelf of loose pictures.": "Bir görsel gösterdiği şeye aittir: başıboş görsellerden oluşan bir raf yoktur.",
     "On the record it shows": "Gösterdiği kayıt",
@@ -12496,7 +12492,96 @@
     "Make a workshop first": "Önce bir atölye oluşturun",
     "Opens a copy in your workshop to change as you like. The original stays as it is.": "Atölyenizde dilediğiniz gibi değiştirebileceğiniz bir kopya açar. Özgün hali olduğu gibi kalır.",
     "Your own versions of things live in a workshop.": "Kendi uyarlamalarınız bir atölyede durur.",
-    "Could not reach the catalog for {title}. Try again from where you read it.": "{title} için kataloğa ulaşılamadı. Okuduğunuz yerden yeniden deneyin."
+    "Could not reach the catalog for {title}. Try again from where you read it.": "{title} için kataloğa ulaşılamadı. Okuduğunuz yerden yeniden deneyin.",
+    "{name} is kept beside the first.": "{name}, ilkinin yanında saklandı.",
+    "A personality, wants and a way of talking. The name and the place are yours to give.": "Bir kişilik, istekler ve bir konuşma tarzı. Adı ve yeri siz verin.",
+    "Eight rows each, written to fit any world. Change, add or cut rows before you save.": "Her birinde, her dünyaya uyan sekiz satır var. Kaydetmeden önce satırları değiştirin, ekleyin veya çıkarın.",
+    "A name and a shelf with prices. Say where it stands and who keeps it.": "Bir ad ve fiyatlı bir raf. Nerede durduğunu ve kimin işlettiğini belirtin.",
+    "On its shelf: {items}.": "Rafında: {items}.",
+    "Make a variant": "Türevini oluştur",
+    "Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.": "Her biri, belirtilen seviyedeki dört kahraman için dengeli bir dövüştür. Hazırlamadan önce dilediğinizi değiştirin.",
+    "Level {level}: {who}": "Seviye {level}: {who}",
+    "Fit to a party": "Bir gruba uyarla",
+    "Change its damage type, its level or its shape.": "Hasar türünü, seviyesini veya şeklini değiştirin.",
+    "changed": "değişti",
+    "A species' faces": "Bir türün yüzleri",
+    "Open the species on the Homebrew shelf, then Faces: upload or paint one for each look.": "Özel içerik rafında türü açın, sonra Yüzler: her görünüm için bir tane yükleyin veya çizdirin.",
+    "A new person in the Cast, or a ready-made one to name and change.": "Karakterlere yeni bir kişi ya da ad verip değiştireceğiniz hazır biri.",
+    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one.": "Dükkâna ad verin, nerede durduğunu ve kimin işlettiğini yazın; sonra rafını içerik paketinden veya satır satır doldurun ya da hazır bir dükkân açın.",
+    "Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight.": "Bestiyerinizden veya kural kitabından canavarlar ve savaşılacak bir harita seçin ya da hazır bir dövüşten başlayın.",
+    "Write the rows, have them drafted from a line, or start from a ready-made table.": "Satırları yazın, bir satırdan taslak hazırlatın ya da hazır bir tablodan başlayın.",
+    "That could not be suggested. Try again.": "Öneri alınamadı. Yeniden deneyin.",
+    "Could not reach the server. Try again.": "Sunucuya ulaşılamadı. Yeniden deneyin.",
+    "{from} to {to}": "{from} yerine {to}",
+    "New trait": "Yeni özellik",
+    "Or say it in your own words": "Ya da kendi sözlerinizle anlatın",
+    "Suggested changes": "Önerilen değişiklikler",
+    "The earlier versions could not be read.": "Önceki sürümler okunamadı.",
+    "Earlier versions": "Önceki sürümler",
+    "Opening one fills in the form. Nothing is saved until you save.": "Birini açmak formu doldurur. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+    "Open {name} as it was on {date}": "{name} kaydını {date} tarihindeki haliyle aç",
+    "None yet. Each save from now on keeps what it replaced.": "Henüz yok. Bundan sonra her kayıt, yerini aldığı sürümü saklar.",
+    "Start from a ready-made one": "Hazır bir örnekten başla",
+    "Filled in from {name}.": "{name} ile dolduruldu.",
+    "The ready-made ones could not be opened. Try again.": "Hazır örnekler açılamadı. Yeniden deneyin.",
+    "Variants of {name}": "{name} türevleri",
+    "variant of {name}": "{name} türevi",
+    "{from} damage becomes {to}": "Hasar: {from} yerine {to}",
+    "Make this a swamp version": "Bunu bir bataklık sürümü yap",
+    "Fit {name} to a party": "{name} dövüşünü bir gruba uyarla",
+    "That fight could not be fitted.": "Bu dövüş uyarlanamadı.",
+    "{name}, level {level}": "{name}, seviye {level}",
+    "That copy could not be made.": "Bu kopya oluşturulamadı.",
+    "Their level": "Seviyeleri",
+    "How hard": "Zorluk",
+    "{xp} adjusted XP for {size} heroes at level {level}.": "{level}. seviyeden {size} kahraman için {xp} ayarlanmış TP.",
+    "This is the closest these creatures come: {xp} adjusted XP.": "Bu yaratıklarla en fazla bu kadar yaklaşılabiliyor: {xp} ayarlanmış TP.",
+    "Creatures whose rating changes are added to your bestiary. The originals stay as they are.": "Derecesi değişen yaratıklar bestiyerinize eklenir. Özgün halleri olduğu gibi kalır.",
+    "Working out the roster...": "Kadro hesaplanıyor...",
+    "It already fits that party as it is.": "Bu gruba zaten olduğu gibi uyuyor.",
+    "Keep as a copy": "Kopya olarak sakla",
+    "1d6 more on every hit, of a type you pick.": "Her isabette, seçtiğiniz türden 1d6 daha fazla.",
+    "Bane of a creature": "Bir yaratığın belası",
+    "2d6 more against one kind of creature.": "Tek bir yaratık türüne karşı 2d6 daha fazla.",
+    "Halves one type of damage while it is worn.": "Giyildiği sürece bir hasar türünü yarıya indirir.",
+    "Turns critical hits": "Kritik vuruşları savar",
+    "A critical hit against the wearer becomes a normal one.": "Giyene yapılan kritik vuruş normal isabete döner.",
+    "Light and quiet": "Hafif ve sessiz",
+    "No Strength needed, and no disadvantage on Stealth.": "Kuvvet gerekmez, Gizlilik'te dezavantaj vermez.",
+    "cone": "koni",
+    "line": "çizgi",
+    "Magic bonus +{bonus}": "Büyü bonusu +{bonus}",
+    "{feet}-foot {shape}": "{feet} fitlik {shape}",
+    "Magic bonus": "Büyü bonusu",
+    "Added to its attack and damage rolls.": "Saldırı ve hasar zarlarına eklenir.",
+    "Added to its AC.": "ZS'sine eklenir.",
+    "Added to AC and every saving throw while it is worn.": "Giyildiği sürece ZS'ye ve her kurtarış zarına eklenir.",
+    "Property": "Özellik",
+    "Of which kind": "Hangi türden",
+    "The spell deals the new type, and its words say so.": "Büyü yeni türde hasar verir ve metni de bunu söyler.",
+    "Its dice move by what a higher slot gives it.": "Zarları, daha yüksek bir yuvanın kattığı kadar değişir.",
+    "One level lower": "Bir seviye düşür",
+    "One level higher": "Bir seviye yükselt",
+    "A new shape starts at a size that covers about the same ground.": "Yeni şekil, yaklaşık aynı alanı kaplayan bir boyutla başlar.",
+    "ft": "ft",
+    "A blade the marsh folk would carry": "Bataklık halkının taşıyacağı bir kılıç",
+    "The same spell, as a druid of the ice would cast it": "Aynı büyü, bir buz druidinin yapacağı gibi",
+    "Attunement": "Uyumlanma",
+    "{word} {item}": "{word} {item}",
+    "{creature}bane {item}": "{item}, bela ({creature})",
+    "{item} of {damage} Warding": "{item}, koruma ({damage})",
+    "Unyielding {item}": "Adamantin {item}",
+    "Featherlight {item}": "Tüy Hafifliğinde {item}",
+    "You have a +{bonus} bonus to attack and damage rolls made with this weapon.": "Bu silahla yapılan saldırı ve hasar zarlarına +{bonus} bonus alırsınız.",
+    "It deals an extra 1d6 {type} damage on a hit.": "İsabette fazladan 1d6 hasar verir ({type}).",
+    "Against a creature of this type, it deals an extra 2d6 damage on a hit: {type}.": "Bu türden bir yaratığa isabette fazladan 2d6 hasar verir: {type}.",
+    "You have a +{bonus} bonus to AC while wearing or holding it.": "Giydiğiniz veya tuttuğunuz sürece ZS'ye +{bonus} bonus alırsınız.",
+    "While you wear it, any critical hit against you becomes a normal hit.": "Giydiğiniz sürece size yapılan her kritik vuruş normal isabete döner.",
+    "It asks for no Strength score and gives no disadvantage on Stealth checks.": "Kuvvet değeri istemez ve Gizlilik kontrollerinde dezavantaj vermez.",
+    "You have a +{bonus} bonus to AC and saving throws while you wear it.": "Giydiğiniz sürece ZS'ye ve kurtarış zarlarına +{bonus} bonus alırsınız.",
+    "You have resistance to {type} damage while you wear it.": "Giydiğiniz sürece bu hasar türüne direnciniz olur: {type}.",
+    "Add a magic bonus or a property, and the rules and the rarity follow.": "Bir büyü bonusu veya özellik ekleyin; kurallar ve nadirlik buna göre değişir.",
+    "One thing it does besides. Fills in the rules and the rarity.": "Ek olarak yaptığı tek şey. Kuralları ve nadirliği doldurur."
   },
   "contexts": {
     "Cover": {
@@ -12521,7 +12606,8 @@
       "sheet.training.language": "Ejderha Dili"
     },
     "Giant": {
-      "sheet.training.language": "Dev Dili"
+      "sheet.training.language": "Dev Dili",
+      "workshop.adjust.creature": "Dev"
     },
     "Halfling": {
       "sheet.training.language": "Buçukluk Dili"
@@ -12542,7 +12628,8 @@
       "sheet.training.language": "Uçurum Dili"
     },
     "Celestial": {
-      "sheet.training.language": "Göksel Dil"
+      "sheet.training.language": "Göksel Dil",
+      "workshop.adjust.creature": "Göksel"
     },
     "Deep Speech": {
       "sheet.training.language": "Derin Dil"
@@ -12571,7 +12658,8 @@
       "builder.math.panel.hideWord": "Gizlen"
     },
     "Arcane": {
-      "appearance.theme.arcane": "Gizemli"
+      "appearance.theme.arcane": "Gizemli",
+      "workshop.adjust.element": "Gizemli"
     },
     "Ancient Woodland": {
       "appearance.theme.woodland": "Kadim Orman"
@@ -15054,7 +15142,8 @@
       "builder.lineage.trait": "Yüz Kurtarma"
     },
     "Fey": {
-      "builder.lineage.trait": "Peri"
+      "builder.lineage.trait": "Peri",
+      "workshop.adjust.creature": "Peri"
     },
     "Ram": {
       "builder.lineage.trait": "Toslama"
@@ -15109,6 +15198,66 @@
     },
     "Theme": {
       "workshop.bestiary.adjust.theme": "Tema"
+    },
+    "Corrosive": {
+      "workshop.adjust.element": "Aşındırıcı"
+    },
+    "Frost": {
+      "workshop.adjust.element": "Ayaz"
+    },
+    "Flaming": {
+      "workshop.adjust.element": "Alevli"
+    },
+    "Storm": {
+      "workshop.adjust.element": "Fırtına"
+    },
+    "Withering": {
+      "workshop.adjust.element": "Solduran"
+    },
+    "Venomous": {
+      "workshop.adjust.element": "Zehirli"
+    },
+    "Maddening": {
+      "workshop.adjust.element": "Çıldırtan"
+    },
+    "Radiant": {
+      "workshop.adjust.element": "Işıltılı"
+    },
+    "Thundering": {
+      "workshop.adjust.element": "Gürleyen"
+    },
+    "Aberration": {
+      "workshop.adjust.creature": "Aberasyon"
+    },
+    "Beast": {
+      "workshop.adjust.creature": "Hayvan"
+    },
+    "Construct": {
+      "workshop.adjust.creature": "Yapı"
+    },
+    "Dragon": {
+      "workshop.adjust.creature": "Ejderha"
+    },
+    "Elemental": {
+      "workshop.adjust.creature": "Elemental"
+    },
+    "Fiend": {
+      "workshop.adjust.creature": "İblis"
+    },
+    "Humanoid": {
+      "workshop.adjust.creature": "İnsansı"
+    },
+    "Monstrosity": {
+      "workshop.adjust.creature": "Ucube"
+    },
+    "Ooze": {
+      "workshop.adjust.creature": "Balçık"
+    },
+    "Plant": {
+      "workshop.adjust.creature": "Bitki"
+    },
+    "Undead": {
+      "workshop.adjust.creature": "Yaşayan ölü"
     }
   },
   "plurals": {
