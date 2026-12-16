@@ -155,7 +155,9 @@ export function handleSetAmbience(
     ["music", music],
   ] as const) {
     if (typeof value === "string" && cueById(value)?.layer !== layer) {
-      return { error: `"${value}" is not a ${layer} cue. Use one from the list.`, retry: true };
+      // A compact call names the beds only as "a move_party scene" (tool-profiles.ts shareSceneChoices).
+      const where = layer === "bed" ? "Use one of move_party's scenes or a bed this tool names." : "Use one from the list.";
+      return { error: `"${value}" is not a ${layer} cue. ${where}`, retry: true };
     }
   }
 
