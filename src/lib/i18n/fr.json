@@ -137,6 +137,8 @@
     "Terms of service": "Conditions d’utilisation",
     "Privacy policy": "Politique de confidentialité",
     "Star on GitHub": "Mettre une étoile sur GitHub",
+    "Join us on Discord": "Rejoins-nous sur Discord",
+    "Open Game Master on GitHub": "Open Game Master sur GitHub",
     "Licenses and attribution": "Licences et attributions",
     "Kept on this device. The board and its canvases draw at their own size whatever the scale.": "Conservé sur cet appareil. Le plateau et ses canevas se dessinent à leur propre taille, quelle que soit l’échelle.",
     "Theme": "Thème",
@@ -5056,7 +5058,6 @@
     "Someone the party can meet, with a voice, wants and secrets.": "Quelqu’un que le groupe peut croiser, avec une voix, des envies et des secrets.",
     "Cast, with a World entry of their own": "La distribution, avec sa fiche de Monde",
     "Open the NPC editor": "Ouvrir l’éditeur de PNJ",
-    "A new person in the Cast. Generate in the editor drafts one from a line.": "Une nouvelle personne dans la distribution. Générer, dans l’éditeur, en ébauche une à partir d’une ligne.",
     "A town, a ruin or a room the party can go to.": "Une ville, une ruine ou une salle où le groupe peut aller.",
     "Region's places, with a World entry": "Les lieux de la Région, avec une fiche de Monde",
     "Name a new place": "Nommer un nouveau lieu",
@@ -5079,7 +5080,6 @@
     "A merchant with a shelf, prices and a keeper the party can trade with.": "Un marchand avec son étagère, ses prix et un tenancier avec qui le groupe peut commercer.",
     "Lore, in the Market below its entries": "Lore, dans le Marché sous ses fiches",
     "Open a shop": "Ouvrir une boutique",
-    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line.": "Nomme la boutique, indique où elle se trouve et qui la tient, puis remplis ses rayons depuis le pack de contenu ou ligne par ligne.",
     "A spell with its level, school, range and effect.": "Un sort avec son niveau, son école, sa portée et son effet.",
     "Open the spell editor": "Ouvrir l’éditeur de sort",
     "A new spell on your Homebrew shelf, or a copy of a rulebook one.": "Un nouveau sort sur ton étagère Homebrew, ou la copie d’un sort du livre de règles.",
@@ -5095,11 +5095,9 @@
     "Roll one, start blank, or bring in a drawing.": "Tire-en une, pars de zéro, ou importe un dessin.",
     "A fight of real monsters, budgeted against the party.": "Un combat de vrais monstres, calibré sur le groupe.",
     "Open the encounter editor": "Ouvrir l’éditeur de rencontre",
-    "Pick monsters from your Bestiary or the rulebook, and a map to fight on.": "Choisis des monstres dans ton Bestiaire ou le livre de règles, et une carte où se battre.",
     "Roll table": "Table de jets",
     "Rumours, loot or wandering monsters to roll on.": "Des rumeurs, du butin ou des monstres errants à tirer.",
     "Open the table editor": "Ouvrir l’éditeur de table",
-    "Write the rows, or have them drafted from a line.": "Écris les lignes, ou fais-les ébaucher à partir d’une phrase.",
     "Illustration": "Illustration",
     "A picture belongs to what it shows: there is no shelf of loose pictures.": "Une image appartient à ce qu’elle montre : il n’y a pas d’étagère d’images en vrac.",
     "On the record it shows": "Sur la fiche qu’elle montre",
@@ -5125,6 +5123,86 @@
     "New lore entry": "Nouvelle fiche de lore",
     "New shop": "Nouvelle boutique",
     "New roll table": "Nouvelle table de jets",
+    "The frame is missing a side. All four sides have to be painted, around an empty middle.": "Il manque un côté au cadre. Les quatre côtés doivent être peints, autour d’un milieu vide.",
+    "That file could not be read as a picture. Use a PNG, JPEG or WebP.": "Ce fichier n’a pas pu être lu comme une image. Utilise un PNG, un JPEG ou un WebP.",
+    "This picture has see-through parts. A surface or scene has to fill its whole square or banner.": "Cette image a des parties transparentes. Une surface ou une scène doit remplir tout son carré ou toute sa bannière.",
+    "The background could not be removed. Ask for one flat, pure green or magenta background with no shadow, or upload a see-through PNG.": "L’arrière-plan n’a pas pu être retiré. Demande un fond uni, vert ou magenta pur, sans ombre, ou téléverse un PNG transparent.",
+    "There is not enough painted here to use. Check that the art is not the same colour as its background.": "Il n’y a pas assez de peinture ici. Vérifie que le dessin n’a pas la même couleur que son fond.",
+    "The frame has to be close to square. Ask for a square picture with the frame nearly filling it.": "Le cadre doit être presque carré. Demande une image carrée que le cadre remplit presque entièrement.",
+    "The frame reaches too far into the middle, which has to stay empty. Ask for narrower rails and smaller corners.": "Le cadre avance trop vers le milieu, qui doit rester vide. Demande des bords plus fins et des coins plus petits.",
+    "The corner piece covers the lower right, which has to stay empty. Ask for only the top left corner, as an L.": "Le coin couvre le bas à droite, qui doit rester vide. Demande seulement le coin supérieur gauche, en forme de L.",
+    "Could not reach the server. The picture was not kept; try again.": "Impossible de joindre le serveur. L’image n’a pas été gardée ; réessaie.",
+    "Upload a picture: {name}": "Téléverser une image : {name}",
+    "Copy a prompt: {name}": "Copier un prompt : {name}",
+    "Copied. Paste it into any image generator and fill in the [brackets].": "Copié. Colle-le dans n’importe quel générateur d’images et remplis les [crochets].",
+    "Copy a prompt": "Copier un prompt",
+    "No picture: {name}": "Pas d’image : {name}",
+    "No picture": "Pas d’image",
+    "Back to the original: {name}": "Revenir à l’original : {name}",
+    "Back to the original": "Revenir à l’original",
+    "Picture file: {name}": "Fichier image : {name}",
+    "The original’s corner pieces came off, because they were made for its own frame. Your frame’s painted corners show instead.": "Les coins de l’original ont été retirés, car ils étaient faits pour son propre cadre. Les coins peints de ton cadre s’affichent à la place.",
+    "The theme was not saved.": "Le thème n’a pas été enregistré.",
+    "Saved. Put it on from the theme panel.": "Enregistré. Applique-le depuis le panneau des thèmes.",
+    "Your changes to this theme are not saved yet.": "Tes changements à ce thème ne sont pas encore enregistrés.",
+    "Leave without saving?": "Quitter sans enregistrer ?",
+    "Sits under text, behind panels, buttons and the page. A calm, even, square pattern.": "Se place sous le texte, derrière les panneaux, les boutons et la page. Un motif carré, calme et régulier.",
+    "Runs around the table. A square frame with an empty middle, on flat green or see-through.": "Fait le tour de la table. Un cadre carré au milieu vide, sur fond vert uni ou transparent.",
+    "Behind the lobby and the table when a campaign has no art of its own. A wide picture, calm on the left.": "Derrière le salon et la table quand une campagne n’a pas d’image à elle. Une image large, calme à gauche.",
+    "Copied from {theme}. Anything you do not change stays as it is there.": "Copié de {theme}. Ce que tu ne changes pas reste comme dans l’original.",
+    "Surface colour": "Couleur de surface",
+    "Panels, page and text take their tint from it.": "Les panneaux, la page et le texte en prennent la teinte.",
+    "Accent colour": "Couleur d’accent",
+    "Buttons, titles and edges.": "Boutons, titres et bordures.",
+    "Every other shade is worked out from these two, for day and night, and kept readable.": "Toutes les autres nuances sont calculées à partir de ces deux-là, de jour comme de nuit, et restent lisibles.",
+    "This accent is close to the app’s danger red. Main buttons may look like warnings.": "Cet accent est proche du rouge de danger de l’application. Les boutons principaux peuvent ressembler à des avertissements.",
+    "This accent is close to the app’s green for health and success. Main buttons may look like a good result.": "Cet accent est proche du vert de santé et de réussite de l’application. Les boutons principaux peuvent ressembler à un bon résultat.",
+    "Use the colours of your last picture": "Utiliser les couleurs de ta dernière image",
+    "Back to the original colours": "Revenir aux couleurs d’origine",
+    "How to make the art": "Comment créer les images",
+    "More pictures: corners and daytime": "Plus d’images : coins et version de jour",
+    "Corner piece": "Coin",
+    "The top left corner only, as an L. It is mirrored into the other three. Skip it if your frame has corners you like.": "Seulement le coin supérieur gauche, en forme de L. Il est reflété dans les trois autres. Ignore-le si les coins de ton cadre te plaisent.",
+    "Daytime surface": "Surface de jour",
+    "Daytime scene": "Scène de jour",
+    "Shown instead of “{name}” while the app is in its light mode.": "Affichée à la place de « {name} » quand l’application est en mode clair.",
+    "Day": "Jour",
+    "Themes": "Thèmes",
+    "Screen size": "Taille d’écran",
+    "Desktop": "Ordinateur",
+    "Phone": "Téléphone",
+    "Save theme": "Enregistrer le thème",
+    "Theme panel": "Panneau des thèmes",
+    "A sample table wearing {name}": "Un exemple de table avec {name}",
+    "The door gives way. Cold air rolls up the stairs, and something below stops moving.": "La porte cède. Un air froid remonte l’escalier et, en bas, quelque chose cesse de bouger.",
+    "What do you do?": "Que fais-tu ?",
+    "The themes": "Les thèmes",
+    "The theme was not made.": "Le thème n’a pas été créé.",
+    "My {theme}": "Mon {theme}",
+    "A table already wearing it keeps its own copy.": "Une table qui le porte déjà garde sa propre copie.",
+    "The theme was not deleted.": "Le thème n’a pas été supprimé.",
+    "This server does not have custom themes yet. They arrive when it is updated.": "Ce serveur n’a pas encore les thèmes personnalisés. Ils arriveront avec sa mise à jour.",
+    "Loading the themes": "Chargement des thèmes",
+    "New theme": "Nouveau thème",
+    "Make the app look like your world. Start from any theme, then change its colours, its pictures, or both.": "Donne à l’application l’apparence de ton monde. Pars de n’importe quel thème, puis change ses couleurs, ses images ou les deux.",
+    "From {theme}": "D’après {theme}",
+    "No themes of your own yet.": "Pas encore de thèmes à toi.",
+    "Two colours are enough for a first one.": "Deux couleurs suffisent pour un premier.",
+    "Start from which theme?": "Partir de quel thème ?",
+    "Your own themes. Pick one again after editing it to bring the table up to date.": "Tes propres thèmes. Choisis-en un à nouveau après l’avoir modifié pour mettre la table à jour.",
+    "Your own themes.": "Tes propres thèmes.",
+    "Your own themes": "Tes propres thèmes",
+    "From your workshop {title}": "De ton atelier {title}",
+    "Kept by this table. From {theme}.": "Gardé par cette table. D’après {theme}.",
+    "Make a theme of your own in any workshop, under Themes.": "Crée ton propre thème dans n’importe quel atelier, sous Thèmes.",
+    "Open your workshops": "Ouvrir tes ateliers",
+    "Colours & pictures": "Couleurs et images",
+    "New visual theme": "Nouveau thème visuel",
+    "Visual themes": "Thèmes visuels",
+    "Give the theme a name and a built-in theme to start from.": "Donne au thème un nom et un thème intégré de départ.",
+    "A workshop holds {count} themes at most. Delete one first.": "Un atelier contient au plus {count} thèmes. Supprimes-en un d’abord.",
+    "That picture was not uploaded here. Upload it again.": "Cette image n’a pas été téléversée ici. Téléverse-la à nouveau.",
+    "That theme is no longer here. Open the theme panel again.": "Ce thème n’est plus là. Rouvre le panneau des thèmes.",
     "Open the world pack wizard": "Ouvrir l’assistant de pack de monde",
     "Kind": "Type",
     "Unstated": "Non précisé",
@@ -5219,13 +5297,11 @@
     "d{die} hit die: at least {hp} hit points, {saves} saves at +{pb} or better.": "dé de vie d{die} : au moins {hp} points de vie, {saves} jets de sauvegarde à +{pb} ou mieux.",
     "CON": "CON",
     "Dragon half": "Demi-dragon",
-    "Half-dragon template": "Archétype demi-dragon",
     "(click to add)": "(clique pour ajouter)",
     "(trait list full)": "(liste de traits pleine)",
     "Its abilities at that level": "Ses capacités à ce niveau",
     "Gained at level {n}": "Gagné au niveau {n}",
     "Everything these add is an ordinary line on the block below: rename it, retune the numbers, or delete it. Mix as many classes as you like.": "Tout ce qu’ils ajoutent est une ligne ordinaire du bloc ci-dessous : renomme-la, réajuste les nombres, ou supprime-la. Mélange autant de classes que tu veux.",
-    "Make it a half-dragon": "Rends-le demi-dragon",
     "None available": "Aucune disponible",
     "Pick one": "Choix unique",
     "Set the armour class": "Règle la classe d’armure",
@@ -10765,16 +10841,16 @@
     "Pick a theme to use it everywhere on this device. Brightness always stays your choice.": "Choisis un thème pour l’utiliser partout sur cet appareil. La luminosité reste toujours ton choix.",
     "Matches the genre": "Selon le genre",
     "Opens the theme panel: choose Whole table there. Each player keeps their own brightness and can choose a personal theme.": "Ouvre le panneau des thèmes : choisis-y Toute la table. Chaque joueur garde sa propre luminosité et peut choisir un thème personnel.",
-    "Indigo stone, celestial brass, and amethyst fittings.": "Pierre indigo, laiton céleste et garnitures d’améthyste.",
+    "Observatory stone, celestial brass, and amethyst fittings.": "Pierre d’observatoire, laiton céleste et garnitures d’améthyste.",
     "Carved oak, living ivy, and silver leaf fittings.": "Chêne sculpté, lierre vivant et garnitures de feuilles d’argent.",
     "Cathedral stone, silver tracery, and garnet glass.": "Pierre de cathédrale, remplages d’argent et vitraux grenat.",
     "Warm parchment, crafted oak, and welcoming amber lamplight.": "Parchemin chaud, chêne ouvragé et accueillante lueur ambrée.",
-    "Ivory vellum, royal blue, and illuminated heraldry.": "Vélin ivoire, bleu roi et héraldique enluminée.",
-    "Sea-glass teal, pale driftwood, and verdigris bronze.": "Verre de mer sarcelle, bois flotté pâle et bronze vert-de-gris.",
+    "Ivory vellum and gilt heraldry by day; royal blue damask by candlelight at night.": "Vélin ivoire et héraldique dorée le jour ; damas bleu roi à la lueur des bougies la nuit.",
+    "Sea-glass teal and pale driftwood by day; soaked timber and a moonlit shrine at night.": "Verre de mer sarcelle et bois flotté pâle le jour ; bois détrempé et sanctuaire au clair de lune la nuit.",
     "Dark basalt, hammered bronze, and ember light.": "Basalte sombre, bronze martelé et lueur de braise.",
     "A case file gone wrong by day; what it found, coiled in drowned stone, by night.": "Le jour, un dossier qui a mal tourné ; la nuit, ce qu’il a trouvé, lové dans la pierre noyée.",
     "Blue-white ice, pale steel, and aurora light.": "Glace bleu-blanc, acier pâle et lueur d’aurore.",
-    "Obsidian, black iron chain, and a crimson glow.": "Obsidienne, chaînes de fer noir et lueur cramoisie.",
+    "Obsidian, black iron chain, and a crimson glow at night; an ash-white waste under a red sun by day.": "Obsidienne, chaînes de fer noir et lueur cramoisie la nuit ; une désolation blanc cendre sous un soleil rouge le jour.",
     "Dusk rose, gossamer thread, and pearl silverwork.": "Rose du crépuscule, fil arachnéen et orfèvrerie nacrée.",
     "Brass pipework and meshed gears, oxblood leather, and green gauge glass.": "Tuyauterie de laiton et engrenages en prise, cuir sang-de-bœuf et verre de jauge vert.",
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Verre noir, enseignes au néon magenta et cyan, et acier brossé.",
@@ -12140,11 +12216,185 @@
     "Great Weapon Fighting": "Arme à deux mains",
     "Artificer": "Artificier",
     "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.": "Tu prépares une petite liste et lances tes sorts avec l’Intelligence, en utilisant tes outils comme focaliseur. Tes infusions comptent autant que tes sorts.",
-    "Magical Tinkering": "Bricolage magique"
+    "Magical Tinkering": "Bricolage magique",
+    "Kept on this device: the theme, text size, motion and reading font.": "Conservé sur cet appareil : le thème, la taille du texte, les animations et la police de lecture.",
+    "Text size": "Taille du texte",
+    "The page grows with the text. Maps and the board keep their own size.": "La page grandit avec le texte. Les cartes et le plateau gardent leur propre taille.",
+    "Motion": "Animations",
+    "Reading font": "Police de lecture",
+    "Your device asks for less motion, so the app stays still until that setting is off. Hits, numbers and turns still show.": "Votre appareil demande moins d’animations : l’application reste immobile tant que ce réglage est actif. Les coups, les nombres et les tours s’affichent toujours.",
+    "Nothing slides, spins or flies: changes appear at once or with a short fade, and dice show their result without the throw. Hits, numbers and turns still show.": "Rien ne glisse, ne tourne ni ne vole : les changements apparaissent aussitôt ou en un court fondu, et les dés montrent leur résultat sans être lancés. Les coups, les nombres et les tours s’affichent toujours.",
+    "Lighter on this device, which reports little memory: the board's particles, weather and breathing auras are off. Hits, numbers and rings still play.": "Allégé sur cet appareil, qui signale peu de mémoire : les particules, la météo et les auras qui respirent du plateau sont coupées. Les coups, les nombres et les anneaux s’affichent toujours.",
+    "The board's particles, weather and breathing auras are off, which is easier on an old phone. Hits, numbers and rings still play.": "Les particules, la météo et les auras qui respirent du plateau sont coupées, ce qui ménage un vieux téléphone. Les coups, les nombres et les anneaux s’affichent toujours.",
+    "Full on this device: the board's weather and auras, and the page's own movement.": "Complet sur cet appareil : la météo et les auras du plateau, et les mouvements de la page.",
+    "Everything moves: the board's weather and auras, and the page's own movement.": "Tout bouge : la météo et les auras du plateau, et les mouvements de la page.",
+    "Titles and the story use the plain letters of the rest of the app.": "Les titres et le récit utilisent les lettres simples du reste de l’application.",
+    "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Capitales gravées pour les titres et police de livre pour le récit. Simple utilise des lettres plus sobres partout.",
+    "Undead": "Mort-vivant",
+    "Immune to poison, sees in the dark, and can get back up at 1 hit point.": "Immunisé au poison, voit dans le noir et peut se relever avec 1 point de vie.",
+    "Fiendish": "Fiélon",
+    "Resists cold, fire and lightning, and saves better against magic.": "Résiste au froid, au feu et à la foudre, et résiste mieux à la magie.",
+    "Resists radiant damage, cannot be charmed or frightened, and saves better against magic.": "Résiste aux dégâts radiants, ne peut être ni charmé ni effrayé, et résiste mieux à la magie.",
+    "Construct": "Créature artificielle",
+    "Immune to poison, psychic damage and most conditions.": "Immunisé au poison, aux dégâts psychiques et à la plupart des états.",
+    "Swarm": "Nuée",
+    "Many small bodies: resists weapons, is hard to pin down, and hits half as hard once bloodied.": "Une multitude de petits corps : résiste aux armes, difficile à immobiliser, et frappe deux fois moins fort à la moitié de ses points de vie.",
+    "Half-dragon": "Demi-dragon",
+    "A dragon's breath weapon, senses and resistance.": "Le souffle, les sens et la résistance d’un dragon.",
+    "A quarter of the hit points, a bit less damage, and 1 less to hit and to its AC. For a crowd.": "Un quart des points de vie, un peu moins de dégâts, et 1 de moins pour toucher et à la CA. Pour faire nombre.",
+    "Twice the hit points, a bit more damage, and 1 more to hit. For one that stands out.": "Deux fois plus de points de vie, un peu plus de dégâts, et 1 de plus pour toucher. Pour celui qui sort du lot.",
+    "Two and a half times the hit points, a bit more damage, and 1 more to hit and to its AC. It keeps its own legendary actions.": "Deux fois et demie les points de vie, un peu plus de dégâts, et 1 de plus pour toucher et à la CA. Il garde ses propres actions légendaires.",
+    "Two and a half times the hit points, a bit more damage, 1 more to hit and to its AC, Legendary Resistance, and two extra attacks a round outside its turn. For a fight on its own.": "Deux fois et demie les points de vie, un peu plus de dégâts, 1 de plus pour toucher et à la CA, la Résistance légendaire et deux attaques de plus par round hors de son tour. Pour un combat à lui seul.",
+    "As it stands.": "Tel quel.",
+    "How tough": "Puissance",
+    "Moves its hit points, damage, AC, attack bonus and save DCs together.": "Fait varier ensemble ses points de vie, ses dégâts, sa CA, son bonus d’attaque et ses DD de sauvegarde.",
+    "Weaker": "Plus faible",
+    "Follows the other changes": "Suit les autres changements",
+    "Tougher": "Plus fort",
+    "Its part in the fight": "Son rôle dans le combat",
+    "Minion": "Sbire",
+    "Elite": "Élite",
+    "Boss": "Boss",
+    "Its attacks and abilities deal the new type, and take its name where they had the old one.": "Ses attaques et capacités infligent le nouveau type, et en prennent le nom là où figurait l’ancien.",
+    "Damage it deals now": "Dégâts infligés actuellement",
+    "Damage it should deal": "Dégâts à infliger",
+    "Unchanged": "Inchangé",
+    "Lays another kind of creature over this one.": "Superpose un autre genre de créature à celle-ci.",
+    "Only for a beast, humanoid, giant or monstrosity.": "Seulement pour une bête, un humanoïde, un géant ou une monstruosité.",
+    "Damage a round": "Dégâts par round",
+    "Gains: {list}.": "Gagne : {list}.",
+    "Its spells keep their own damage; their save DC and attack bonus move.": "Ses sorts gardent leurs propres dégâts ; leur DD de sauvegarde et leur bonus d’attaque changent.",
+    "Clear these": "Effacer ces choix",
+    "Immune to conditions": "Immunisé aux états",
+    "Multiattack": "Attaques multiples",
+    "Legendary attacks": "Attaques légendaires",
+    "Lair actions": "Actions d’antre",
+    "Habitat": "Habitat",
+    "{name} was {value}. Put it back.": "{name} : {value} à l’origine. Remettre.",
+    "was {value}": "avant : {value}",
+    "Every number, attack and line goes back to how it was. The name stays, and nothing is saved until you save.": "Chaque valeur, attaque et ligne redevient comme avant. Le nom reste, et rien n’est enregistré avant que tu enregistres.",
+    "Put everything back?": "Tout remettre ?",
+    "Put everything back": "Tout remettre",
+    "Adjusted from how you built it.": "Ajusté à partir de ta version.",
+    "Copied from your own {name}.": "Copié de ton propre {name}.",
+    "Make it tougher, turn it into a boss, or give it a new theme.": "Rends-le plus fort, fais-en un boss ou donne-lui un nouveau thème.",
+    "What changed ({count})": "Ce qui a changé ({count})",
+    "What changed": "Ce qui a changé",
+    "added": "ajouté",
+    "removed": "retiré",
+    "now": "maintenant",
+    "Put {name} back": "Remettre {name}",
+    "Put back": "Remettre",
+    "Not in your bestiary until you keep it.": "Pas dans ton bestiaire tant que tu ne le gardes pas.",
+    "The book's lines, with the numbers your adjustments gave them.": "Les lignes du livre, avec les valeurs issues de tes ajustements.",
+    "Make it yours": "Fais-en ta version",
+    "Make a workshop first": "Crée d’abord un atelier",
+    "Opens a copy in your workshop to change as you like. The original stays as it is.": "Ouvre une copie dans ton atelier, à changer comme tu veux. L’original reste tel quel.",
+    "Your own versions of things live in a workshop.": "Tes propres versions vivent dans un atelier.",
+    "Could not reach the catalog for {title}. Try again from where you read it.": "Impossible d’atteindre le catalogue pour {title}. Réessaie depuis l’endroit où tu l’as lu.",
+    "{name} is kept beside the first.": "{name} est gardé à côté du premier.",
+    "A personality, wants and a way of talking. The name and the place are yours to give.": "Une personnalité, des envies et une façon de parler. Le nom et le lieu sont à toi de donner.",
+    "Eight rows each, written to fit any world. Change, add or cut rows before you save.": "Huit lignes chacune, écrites pour tous les mondes. Change, ajoute ou retire des lignes avant d’enregistrer.",
+    "A name and a shelf with prices. Say where it stands and who keeps it.": "Un nom et des rayons avec leurs prix. Indique où elle se trouve et qui la tient.",
+    "On its shelf: {items}.": "En rayon : {items}.",
+    "Make a variant": "Créer une variante",
+    "Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.": "Chacun est un combat équilibré pour quatre héros du niveau indiqué. Change ce que tu veux avant de le préparer.",
+    "Level {level}: {who}": "Niveau {level} : {who}",
+    "Fit to a party": "Adapter à un groupe",
+    "Change its damage type, its level or its shape.": "Change son type de dégâts, son niveau ou sa forme.",
+    "changed": "modifié",
+    "A species' faces": "Les visages d’une espèce",
+    "Open the species on the Homebrew shelf, then Faces: upload or paint one for each look.": "Ouvre l’espèce dans le Homebrew, puis Visages : importe ou peins-en un pour chaque apparence.",
+    "A new person in the Cast, or a ready-made one to name and change.": "Une nouvelle personne dans la distribution, ou une déjà prête à nommer et à changer.",
+    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one.": "Nomme la boutique, indique où elle se trouve et qui la tient, puis remplis ses rayons depuis le pack de contenu ou ligne par ligne, ou ouvres-en une déjà prête.",
+    "Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight.": "Choisis des monstres dans ton Bestiaire ou le livre de règles et une carte où se battre, ou pars d’un combat déjà prêt.",
+    "Write the rows, have them drafted from a line, or start from a ready-made table.": "Écris les lignes, fais-les ébaucher à partir d’une phrase, ou pars d’une table déjà prête.",
+    "That could not be suggested. Try again.": "Aucune suggestion n’a pu être faite. Réessaie.",
+    "Could not reach the server. Try again.": "Impossible de joindre le serveur. Réessaie.",
+    "{from} to {to}": "{from} devient {to}",
+    "New trait": "Nouveau trait",
+    "Or say it in your own words": "Ou dis-le avec tes mots",
+    "Suggested changes": "Changements proposés",
+    "The earlier versions could not be read.": "Les versions précédentes n’ont pas pu être lues.",
+    "Earlier versions": "Versions précédentes",
+    "Opening one fills in the form. Nothing is saved until you save.": "En ouvrir une remplit le formulaire. Rien n’est enregistré tant que tu n’enregistres pas.",
+    "Open {name} as it was on {date}": "Ouvrir {name} tel que le {date}",
+    "None yet. Each save from now on keeps what it replaced.": "Aucune pour l’instant. Chaque enregistrement gardera désormais ce qu’il remplace.",
+    "Start from a ready-made one": "Partir d’un modèle prêt",
+    "Filled in from {name}.": "Rempli à partir de {name}.",
+    "The ready-made ones could not be opened. Try again.": "Les modèles prêts n’ont pas pu être ouverts. Réessaie.",
+    "Variants of {name}": "Variantes de {name}",
+    "variant of {name}": "variante de {name}",
+    "{from} damage becomes {to}": "Dégâts : {from} devient {to}",
+    "Make this a swamp version": "Fais-en une version des marais",
+    "Fit {name} to a party": "Adapter {name} à un groupe",
+    "That fight could not be fitted.": "Ce combat n’a pas pu être adapté.",
+    "{name}, level {level}": "{name}, niveau {level}",
+    "That copy could not be made.": "Cette copie n’a pas pu être créée.",
+    "Their level": "Leur niveau",
+    "How hard": "Difficulté",
+    "{xp} adjusted XP for {size} heroes at level {level}.": "{xp} PX ajustés pour {size} héros de niveau {level}.",
+    "This is the closest these creatures come: {xp} adjusted XP.": "C’est le plus proche possible avec ces créatures : {xp} PX ajustés.",
+    "Creatures whose rating changes are added to your bestiary. The originals stay as they are.": "Les créatures dont l’indice change sont ajoutées à ton bestiaire. Les originales restent telles quelles.",
+    "Working out the roster...": "Calcul de la liste...",
+    "It already fits that party as it is.": "Il convient déjà à ce groupe tel quel.",
+    "Keep as a copy": "Garder comme copie",
+    "1d6 more on every hit, of a type you pick.": "1d6 de plus à chaque coup, du type que tu choisis.",
+    "Bane of a creature": "Fléau d’une créature",
+    "2d6 more against one kind of creature.": "2d6 de plus contre un type de créature.",
+    "Halves one type of damage while it is worn.": "Réduit de moitié un type de dégâts tant qu’il est porté.",
+    "Turns critical hits": "Détourne les coups critiques",
+    "A critical hit against the wearer becomes a normal one.": "Un coup critique contre le porteur devient un coup normal.",
+    "Light and quiet": "Légère et silencieuse",
+    "No Strength needed, and no disadvantage on Stealth.": "Aucune Force requise, et pas de désavantage en Discrétion.",
+    "cone": "cône",
+    "line": "ligne",
+    "Magic bonus +{bonus}": "Bonus magique +{bonus}",
+    "{feet}-foot {shape}": "{shape} de {feet} pieds",
+    "Magic bonus": "Bonus magique",
+    "Added to its attack and damage rolls.": "Ajouté à ses jets d’attaque et de dégâts.",
+    "Added to its AC.": "Ajouté à sa CA.",
+    "Added to AC and every saving throw while it is worn.": "Ajouté à la CA et à tous les jets de sauvegarde tant qu’il est porté.",
+    "Property": "Propriété",
+    "Of which kind": "De quel type",
+    "The spell deals the new type, and its words say so.": "Le sort inflige le nouveau type, et son texte le dit.",
+    "Its dice move by what a higher slot gives it.": "Ses dés changent selon ce qu’un emplacement supérieur lui donne.",
+    "One level lower": "Un niveau de moins",
+    "One level higher": "Un niveau de plus",
+    "A new shape starts at a size that covers about the same ground.": "Une nouvelle forme part d’une taille qui couvre à peu près la même surface.",
+    "ft": "pi",
+    "A blade the marsh folk would carry": "Une lame que porterait le peuple des marais",
+    "The same spell, as a druid of the ice would cast it": "Le même sort, comme le lancerait un druide des glaces",
+    "Attunement": "Harmonisation",
+    "{word} {item}": "{item} {word}",
+    "{creature}bane {item}": "{item}, fléau ({creature})",
+    "{item} of {damage} Warding": "{item} de protection ({damage})",
+    "Unyielding {item}": "{item} d’adamantium",
+    "Featherlight {item}": "{item} de plume",
+    "You have a +{bonus} bonus to attack and damage rolls made with this weapon.": "Tu as un bonus de +{bonus} aux jets d’attaque et de dégâts effectués avec cette arme.",
+    "It deals an extra 1d6 {type} damage on a hit.": "Au toucher, elle inflige 1d6 dégâts supplémentaires ({type}).",
+    "Against a creature of this type, it deals an extra 2d6 damage on a hit: {type}.": "Contre une créature de ce type, elle inflige 2d6 dégâts supplémentaires au toucher : {type}.",
+    "You have a +{bonus} bonus to AC while wearing or holding it.": "Tu as un bonus de +{bonus} à la CA tant que tu la portes ou la tiens.",
+    "While you wear it, any critical hit against you becomes a normal hit.": "Tant que tu la portes, tout coup critique contre toi devient un coup normal.",
+    "It asks for no Strength score and gives no disadvantage on Stealth checks.": "Elle n’exige aucune valeur de Force et n’impose pas de désavantage aux tests de Discrétion.",
+    "You have a +{bonus} bonus to AC and saving throws while you wear it.": "Tu as un bonus de +{bonus} à la CA et aux jets de sauvegarde tant que tu le portes.",
+    "You have resistance to {type} damage while you wear it.": "Tu as la résistance à ce type de dégâts tant que tu le portes : {type}.",
+    "Add a magic bonus or a property, and the rules and the rarity follow.": "Ajoute un bonus magique ou une propriété : les règles et la rareté suivent.",
+    "One thing it does besides. Fills in the rules and the rarity.": "Une chose qu’il fait en plus. Remplit les règles et la rareté."
   },
   "contexts": {
+    "Surface": {
+      "workshop.themes.slot": "Surface"
+    },
+    "Frame": {
+      "workshop.themes.slot": "Cadre"
+    },
+    "All themes": {
+      "workshop.themes.back": "Tous les thèmes"
+    },
     "Arcane": {
-      "appearance.theme.arcane": "Arcanes"
+      "appearance.theme.arcane": "Arcanes",
+      "workshop.adjust.element": "d’arcanes"
     },
     "Ancient Woodland": {
       "appearance.theme.woodland": "Forêt ancestrale"
@@ -14006,9 +14256,100 @@
     },
     "Greed gets the better of me when there is treasure in sight.": {
       "builder.persona.suggestion": "La cupidité prend le dessus dès qu’un trésor est en vue."
+    },
+    "Full": {
+      "display.motion.full": "Complet"
+    },
+    "Lighter": {
+      "display.motion.lighter": "Allégé"
+    },
+    "Still": {
+      "display.motion.still": "Immobile"
+    },
+    "Book": {
+      "display.lettering.book": "Livre"
+    },
+    "Plain": {
+      "display.lettering.plain": "Simple"
+    },
+    "Theme": {
+      "workshop.bestiary.adjust.theme": "Thème"
+    },
+    "Corrosive": {
+      "workshop.adjust.element": "d’acide"
+    },
+    "Frost": {
+      "workshop.adjust.element": "de givre"
+    },
+    "Flaming": {
+      "workshop.adjust.element": "de feu"
+    },
+    "Storm": {
+      "workshop.adjust.element": "de tempête"
+    },
+    "Withering": {
+      "workshop.adjust.element": "de flétrissure"
+    },
+    "Venomous": {
+      "workshop.adjust.element": "de venin"
+    },
+    "Maddening": {
+      "workshop.adjust.element": "de démence"
+    },
+    "Radiant": {
+      "workshop.adjust.element": "de lumière"
+    },
+    "Thundering": {
+      "workshop.adjust.element": "de tonnerre"
+    },
+    "Aberration": {
+      "workshop.adjust.creature": "Aberration"
+    },
+    "Beast": {
+      "workshop.adjust.creature": "Bête"
+    },
+    "Celestial": {
+      "workshop.adjust.creature": "Céleste"
+    },
+    "Construct": {
+      "workshop.adjust.creature": "Créature artificielle"
+    },
+    "Dragon": {
+      "workshop.adjust.creature": "Dragon"
+    },
+    "Elemental": {
+      "workshop.adjust.creature": "Élémentaire"
+    },
+    "Fey": {
+      "workshop.adjust.creature": "Fée"
+    },
+    "Fiend": {
+      "workshop.adjust.creature": "Fiélon"
+    },
+    "Giant": {
+      "workshop.adjust.creature": "Géant"
+    },
+    "Humanoid": {
+      "workshop.adjust.creature": "Humanoïde"
+    },
+    "Monstrosity": {
+      "workshop.adjust.creature": "Monstruosité"
+    },
+    "Ooze": {
+      "workshop.adjust.creature": "Vase"
+    },
+    "Plant": {
+      "workshop.adjust.creature": "Plante"
+    },
+    "Undead": {
+      "workshop.adjust.creature": "Mort-vivant"
     }
   },
   "plurals": {
+    "{count} theme\u0000{count} themes": [
+      "{count} thème",
+      "{count} thèmes"
+    ],
     "{count} place\u0000{count} places": [
       "{count} lieu",
       "{count} lieux"

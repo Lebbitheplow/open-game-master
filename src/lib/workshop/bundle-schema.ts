@@ -41,6 +41,8 @@ export const BUNDLE_LIMITS = {
   homebrew: 400,
   pregens: 12,
   shops: 200,
+  // Well past the 40 a workshop's own tool stops at: an import brings more.
+  themes: 200,
 } as const;
 
 export const BUNDLE_KINDS = Object.keys(BUNDLE_LIMITS) as Array<keyof typeof BUNDLE_LIMITS>;
@@ -336,6 +338,21 @@ const shopSchema = z.object({
   restockDays: z.number().int().min(0).max(365).default(7),
 });
 
+// A visual theme (src/lib/db/workshop-bundle-themes.ts). Its base travels as
+// a plain word, so a bundle naming a built-in theme this server does not have
+// still opens.
+const themePicture = z.union([z.literal("none"), bundleImageSchema]);
+const themePictures = z.object({ texture: themePicture, frame: themePicture, backdrop: themePicture, corner: themePicture }).partial().default({});
+const themeColor = z.string().regex(/^#[0-9a-f]{6}$/);
+const themeSchema = z.object({
+  name: z.string().trim().min(1).max(60),
+  base: z.string().max(40).default("arcane"),
+  colors: z.object({ surface: themeColor, accent: themeColor }).nullable().default(null),
+  frameSlice: z.number().min(5).max(35).nullable().default(null),
+  art: themePictures,
+  artDay: themePictures,
+});
+
 const monsterSchema = z.object({
   name: z.string().trim().min(1).max(120),
   desc: z.string().max(8_000).default(""),
@@ -392,6 +409,8 @@ export const workshopBundleSchema = z.object({
   pregens: z.array(pregenSchema).max(BUNDLE_LIMITS.pregens).default([]),
   // The Market (#171). Absent in bundles from builds before it travelled.
   shops: z.array(shopSchema).max(BUNDLE_LIMITS.shops).default([]),
+  // Absent in bundles from builds before custom themes.
+  themes: z.array(themeSchema).max(BUNDLE_LIMITS.themes).default([]),
   // The world pack the workshop is writing (src/lib/worlds/draft.ts), art
   // inline, so a shared workshop arrives with its plugin half-built rather
   // than as a folder of lore somebody has to re-key. Null in bundles from

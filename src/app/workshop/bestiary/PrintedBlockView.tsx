@@ -45,7 +45,10 @@ function AbilityRow({ ability }: { ability: PrintedAbility }) {
   );
 }
 
-export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
+// `sourced`: the editor's own line says where the copy came from
+// (OriginBar.tsx), so this one does not say it twice. `adjusted`: the block's
+// numbers follow the adjustments on it, and are no longer the book's.
+export function PrintedBlockView({ draft, sourced = false, adjusted = false }: { draft: MonsterDraft; sourced?: boolean; adjusted?: boolean }) {
   const t = useT();
   const tp = useTp();
   const printed = draft.stats.printed;
@@ -72,7 +75,7 @@ export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
         </span>
         <ChevronDown className={cn("ml-auto size-3.5 text-stone-500 transition-transform duration-200", open && "rotate-180")} />
       </button>
-      {printed.source ? (
+      {printed.source && !sourced ? (
         <div className="flex flex-wrap items-center gap-2 border-t border-stone-800 px-3 py-1.5 text-stone-400" data-testid="printed-source">
           <span>
             {t("Copied from {name} ({document}).", {
@@ -90,6 +93,7 @@ export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
       ) : null}
       {open ? (
         <div className="reveal space-y-3 border-t border-stone-800 px-3 py-2">
+          {adjusted ? <p className="text-stone-500">{t("The book's lines, with the numbers your adjustments gave them.")}</p> : null}
           {SECTIONS.filter((section) => entries(section.key).length).map((section) => (
             <section key={section.key} className="space-y-1.5">
               <h4 className="text-[11px] uppercase tracking-wider text-stone-500">{t(section.titleKey)}</h4>

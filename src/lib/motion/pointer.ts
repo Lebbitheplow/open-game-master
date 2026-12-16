@@ -11,6 +11,7 @@
 // pointer that can hover and are skipped under low effects; the ripple is a
 // press response, so it stays for touch.
 
+import { prefersReducedMotion } from "@/lib/effects-mode";
 const PHYSICS = ".motion-magnet, .motion-card";
 const PRESSABLE = ".motion-magnet, .motion-press";
 
@@ -28,7 +29,7 @@ function rest(el: HTMLElement): void {
 
 export function installPointerMotion(): void {
   if (installed || typeof window === "undefined" || typeof document === "undefined") return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (prefersReducedMotion()) return;
   installed = true;
 
   const hovering = window.matchMedia("(hover: hover) and (pointer: fine)");

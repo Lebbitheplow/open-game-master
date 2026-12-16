@@ -48,6 +48,7 @@ import {
   type MaskedConfig,
   inheritedHint,
 } from "@/app/admin/AdminSettingsFields";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The sticky contents rail: one stop per section, left out where a device
 // world hides the section itself.
@@ -69,7 +70,7 @@ const STOPS: Array<{ id: string; label: string; glyph: string; server?: boolean 
 ];
 
 function jumpTo(id: string) {
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = prefersReducedMotion();
   document.getElementById(id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
 }
 

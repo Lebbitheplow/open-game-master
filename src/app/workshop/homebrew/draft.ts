@@ -18,6 +18,7 @@ import { readWeightLb } from "@/lib/content/weight";
 import { textKey } from "@/lib/language/text-logic";
 import { blankClassData } from "@/lib/homebrew/class-data";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
+import { withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
 
 // The editor's working copy of an entry and what can be said about it
 // before it is saved. Pure so the panel's findings run client-side on
@@ -302,7 +303,8 @@ export function draftFromCatalog(
   const base = blankDraft(kind);
   const copiedFrom = copiedFromOf(entry);
   if (entry.source === "homebrew") {
-    const stored = JSON.parse(JSON.stringify(data ?? {})) as Data;
+    // A copy starts clean: what was adjusted on the first is part of it now.
+    const stored = withoutAdjust(JSON.parse(JSON.stringify(data ?? {})) as Data);
     // A copy of a copy still reads the book page the first one came from.
     const page = (stored.copiedFrom as CopiedFrom | undefined)?.rulebook;
     delete stored.copiedFrom;

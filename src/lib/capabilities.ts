@@ -63,6 +63,8 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // Themes players make in a workshop (src/lib/db/custom-themes.ts).
+  customThemes: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
   // `?realm=` and `realmId` on /overworld, and the realm fields of its
   // answer. An older host has one region map, so the realm switcher and the
@@ -272,6 +274,13 @@ export const SERVER_FEATURES = {
   // which an older host drops unread and starts the test without them, so
   // the Test fight sheet offers no allies there.
   testFightAllies: true,
+  // The workshop's fight simulator: POST /api/workshops/[id]/fight-sim, a
+  // fight played out a few hundred times for the Test fight sheet, and the
+  // test-fight route's `creature` (a bestiary creature tested alone) and
+  // `condition` (how the party starts). An older host answers the
+  // simulator with a 404 and starts every test fresh, from a prepared fight
+  // only, so the sheet shows none of the three there.
+  fightSimulator: true,
   // "Resolve as played" on a waiting row of the GM console (issue 685):
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.
@@ -504,6 +513,16 @@ export const SERVER_FEATURES = {
   // brush at all, and a map's drop depth it drops unread, so neither is
   // drawn there.
   chasmTerrain: true,
+  // The creators' tools: Adjust on an item or a spell (its data's `adjust`
+  // and `adjustBase`, which an older host's save drops unread, so the picks
+  // could not be taken off again), an entry's earlier versions
+  // (/api/homebrew/[id]/versions), a prepared fight fitted to a party
+  // (/dm/encounter-templates/[id]/fit) and a change described in words
+  // (/dm/describe-change). An older host answers those with a 404.
+  homebrewAdjust: true,
+  homebrewVersions: true,
+  fitEncounter: true,
+  describeChange: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

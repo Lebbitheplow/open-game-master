@@ -254,6 +254,24 @@ try {
     assert.equal(prefs.readAppearanceChoice(), "campaign");
     assert.equal(document.documentElement.dataset.appearance, "arcane");
   });
+  test("a theme a player made on one server is kept for it, and not worn on another", () => {
+    // The apps keep one storage for every server they enter.
+    const look = { id: "t1", name: "Mine", base: "woodland", recolored: false, own: "", version: "1", dark: {}, light: {}, server: "server-a" };
+    prefs.noteThemeServer("server-a");
+    prefs.wearCustomTheme(look);
+    assert.equal(prefs.readAppearanceChoice(), "custom:t1");
+    assert.equal(document.documentElement.dataset.appearance, "woodland");
+    prefs.noteThemeServer("server-b");
+    assert.equal(prefs.readAppearanceChoice(), "campaign", "another server follows its campaign");
+    assert.equal(document.documentElement.dataset.appearance, "arcane");
+    assert.equal(storage.get("odm.appearance"), "custom:t1", "and the theme stays kept for its own server");
+    prefs.noteThemeServer("server-a");
+    assert.equal(prefs.readAppearanceChoice(), "custom:t1");
+    const { server: _made, ...saved } = look;
+    prefs.wearCustomTheme({ ...saved, version: "2" });
+    assert.equal(JSON.parse(storage.get("odm.appearance-look")).server, "server-a", "a look the editor saved keeps its server");
+    prefs.writeAppearanceChoice("campaign");
+  });
   test("blocked storage still permits changing theme, brightness and scale", () => {
     window.localStorage.setItem = () => { throw new Error("Storage blocked"); };
     prefs.writeAppearanceChoice("gothic");

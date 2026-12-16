@@ -323,6 +323,13 @@ html[data-effects="low"] .board-view:focus > .board-keys-strip { animation-name:
    tall the board is: a column of camera buttons taller than the board lies
    down along the bottom edge, and End turn steps up out of its way. */
 .board-corner { position: absolute; inset: 0; z-index: 10; pointer-events: none; container: board-corner / size; }
+/* The board keeps its own size whatever the reader's Text size (Settings >
+   Appearance): its squares are drawn in pixels, so what stands on it (the
+   turn's labels, the camera buttons, End turn) is drawn at the default size
+   too. Grown with the text, at 150% they outgrew a phone's board and stood
+   on one another. */
+.board-view .board-turn-hud,
+.board-view .board-corner { zoom: calc(1 / var(--ui-scale, 1)); }
 .board-corner > * { pointer-events: auto; }
 @container board-corner (max-height: 11.5rem) {
   .board-cam { flex-direction: row-reverse; }

@@ -215,6 +215,13 @@ export function packOmissions(bundle: WorkshopBundle, world: BundleWorld, carrie
     assets: bundle.tables.map((table) => table.name),
   });
   add({
+    key: "themes",
+    group: "scenario",
+    label: "Visual themes",
+    reason: "A pack carries no colours or pictures for the app. Themes stay in the workshop bundle.",
+    assets: bundle.themes.map((theme) => theme.name),
+  });
+  add({
     key: "shops",
     group: "scenario",
     label: "Shops",

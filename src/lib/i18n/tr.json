@@ -1440,6 +1440,8 @@
     "Your account is scheduled for deletion on {date}. You have been signed out everywhere. To keep it, sign in again before then and choose \"Keep my account\". ": "Hesabınızın silinmesi {date} tarihine planlandı. Her yerdeki oturumunuz kapatıldı. Hesabı korumak için o tarihten önce yeniden giriş yapın ve \"Hesabımı koru\"yu seçin. ",
     "Your session at this server ended. Sign in again from ": "Bu sunucudaki oturumunuz sona erdi. Yeniden giriş yapın: ",
     "Star on GitHub": "GitHub'da yıldızla",
+    "Join us on Discord": "Discord'da bize katıl",
+    "Open Game Master on GitHub": "GitHub'da Open Game Master",
     "Follow the system": "Sistemi izle",
     "Arcane night": "Büyülü gece",
     "Parchment day": "Parşömen günü",
@@ -5785,7 +5787,6 @@
     "Someone the party can meet, with a voice, wants and secrets.": "Grubun tanışabileceği, sesi, istekleri ve sırları olan biri.",
     "Cast, with a World entry of their own": "Karakterler, kendi Dünya kaydıyla",
     "Open the NPC editor": "NPC düzenleyicisini aç",
-    "A new person in the Cast. Generate in the editor drafts one from a line.": "Karakterlere yeni bir kişi. Düzenleyicide Oluştur bir satırdan taslak hazırlar.",
     "A town, a ruin or a room the party can go to.": "Grubun gidebileceği bir kasaba, harabe veya oda.",
     "Region's places, with a World entry": "Bölgenin yerleri, bir Dünya kaydıyla",
     "Name a new place": "Yeni bir yere ad verin",
@@ -5807,7 +5808,6 @@
     "A merchant with a shelf, prices and a keeper the party can trade with.": "Rafı, fiyatları ve grubun alışveriş yapabileceği bir tezgâhtarı olan bir tüccar.",
     "Lore, in the Market below its entries": "Dünya bilgisi, kayıtlarının altındaki Pazar'da",
     "Open a shop": "Dükkân aç",
-    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line.": "Dükkâna ad verin, nerede durduğunu ve kimin işlettiğini yazın; sonra rafını içerik paketinden veya satır satır doldurun.",
     "A spell with its level, school, range and effect.": "Seviyesi, ekolü, menzili ve etkisi olan bir büyü.",
     "Open the spell editor": "Büyü düzenleyicisini aç",
     "A new spell on your Homebrew shelf, or a copy of a rulebook one.": "Özel içerik rafınızda yeni bir büyü veya kural kitabındaki bir büyünün kopyası.",
@@ -5823,11 +5823,9 @@
     "Roll one, start blank, or bring in a drawing.": "Zarla oluşturun, boş başlayın veya bir çizim getirin.",
     "A fight of real monsters, budgeted against the party.": "Grubun karşısında bütçelenmiş, gerçek canavarlardan oluşan bir çatışma.",
     "Open the encounter editor": "Karşılaşma düzenleyicisini aç",
-    "Pick monsters from your Bestiary or the rulebook, and a map to fight on.": "Bestiyerinizden veya kural kitabından canavarlar ve savaşılacak bir harita seçin.",
     "Roll table": "Atış tablosu",
     "Rumours, loot or wandering monsters to roll on.": "Atılacak söylentiler, ganimet veya gezgin canavarlar.",
     "Open the table editor": "Tablo düzenleyicisini aç",
-    "Write the rows, or have them drafted from a line.": "Satırları yazın veya bir satırdan taslak hazırlatın.",
     "Illustration": "Çizim",
     "A picture belongs to what it shows: there is no shelf of loose pictures.": "Bir görsel gösterdiği şeye aittir: başıboş görsellerden oluşan bir raf yoktur.",
     "On the record it shows": "Gösterdiği kayıt",
@@ -5853,6 +5851,84 @@
     "New lore entry": "Yeni dünya bilgisi kaydı",
     "New shop": "Yeni dükkân",
     "New roll table": "Yeni atış tablosu",
+    "The frame is missing a side. All four sides have to be painted, around an empty middle.": "Çerçevenin bir kenarı eksik. Boş bir ortanın çevresinde dört kenarın da çizilmiş olması gerekir.",
+    "That file could not be read as a picture. Use a PNG, JPEG or WebP.": "Bu dosya görsel olarak okunamadı. PNG, JPEG veya WebP kullanın.",
+    "This picture has see-through parts. A surface or scene has to fill its whole square or banner.": "Bu görselde saydam bölümler var. Bir yüzey veya sahne, karesinin ya da afişinin tamamını doldurmalıdır.",
+    "The background could not be removed. Ask for one flat, pure green or magenta background with no shadow, or upload a see-through PNG.": "Arka plan kaldırılamadı. Gölgesiz, tek renk, saf yeşil veya macenta bir arka plan isteyin ya da saydam bir PNG yükleyin.",
+    "There is not enough painted here to use. Check that the art is not the same colour as its background.": "Burada kullanılacak kadar çizim yok. Çizimin arka planıyla aynı renkte olmadığını kontrol edin.",
+    "The frame has to be close to square. Ask for a square picture with the frame nearly filling it.": "Çerçeve kareye yakın olmalıdır. Çerçevenin neredeyse tamamını doldurduğu kare bir görsel isteyin.",
+    "The frame reaches too far into the middle, which has to stay empty. Ask for narrower rails and smaller corners.": "Çerçeve, boş kalması gereken ortaya fazla giriyor. Daha ince kenarlar ve daha küçük köşeler isteyin.",
+    "The corner piece covers the lower right, which has to stay empty. Ask for only the top left corner, as an L.": "Köşe parçası, boş kalması gereken sağ altı kaplıyor. Yalnızca sol üst köşeyi, L biçiminde isteyin.",
+    "Could not reach the server. The picture was not kept; try again.": "Sunucuya ulaşılamadı. Görsel saklanmadı; tekrar deneyin.",
+    "Upload a picture: {name}": "Görsel yükle: {name}",
+    "Copy a prompt: {name}": "İstem kopyala: {name}",
+    "Copied. Paste it into any image generator and fill in the [brackets].": "Kopyalandı. Herhangi bir görsel üreticisine yapıştırın ve [köşeli parantezleri] doldurun.",
+    "Copy a prompt": "İstem kopyala",
+    "No picture: {name}": "Görsel yok: {name}",
+    "No picture": "Görsel yok",
+    "Back to the original: {name}": "Orijinale dön: {name}",
+    "Back to the original": "Orijinale dön",
+    "Picture file: {name}": "Görsel dosyası: {name}",
+    "The original’s corner pieces came off, because they were made for its own frame. Your frame’s painted corners show instead.": "Orijinalin köşe parçaları kaldırıldı, çünkü kendi çerçevesi için yapılmışlardı. Yerlerine çerçevenizin çizili köşeleri görünüyor.",
+    "The theme was not saved.": "Tema kaydedilmedi.",
+    "Saved. Put it on from the theme panel.": "Kaydedildi. Tema panelinden uygulayın.",
+    "Your changes to this theme are not saved yet.": "Bu temadaki değişiklikleriniz henüz kaydedilmedi.",
+    "Leave without saving?": "Kaydetmeden çıkılsın mı?",
+    "Sits under text, behind panels, buttons and the page. A calm, even, square pattern.": "Metnin altında; panellerin, düğmelerin ve sayfanın arkasında durur. Sakin, düzgün, kare bir desen.",
+    "Runs around the table. A square frame with an empty middle, on flat green or see-through.": "Masanın çevresini dolaşır. Düz yeşil üzerinde veya saydam, ortası boş, kare bir çerçeve.",
+    "Behind the lobby and the table when a campaign has no art of its own. A wide picture, calm on the left.": "Kampanyanın kendi görseli yoksa lobinin ve masanın arkasında görünür. Solu sakin, geniş bir görsel.",
+    "Copied from {theme}. Anything you do not change stays as it is there.": "{theme} temasından kopyalandı. Değiştirmediğiniz her şey oradaki gibi kalır.",
+    "Surface colour": "Yüzey rengi",
+    "Panels, page and text take their tint from it.": "Paneller, sayfa ve metin tonunu bundan alır.",
+    "Accent colour": "Vurgu rengi",
+    "Buttons, titles and edges.": "Düğmeler, başlıklar ve kenarlar.",
+    "Every other shade is worked out from these two, for day and night, and kept readable.": "Diğer tüm tonlar, gündüz ve gece için bu ikisinden hesaplanır ve okunaklı tutulur.",
+    "This accent is close to the app’s danger red. Main buttons may look like warnings.": "Bu vurgu, uygulamanın tehlike kırmızısına yakın. Ana düğmeler uyarı gibi görünebilir.",
+    "This accent is close to the app’s green for health and success. Main buttons may look like a good result.": "Bu vurgu, uygulamanın sağlık ve başarı yeşiline yakın. Ana düğmeler iyi bir sonuç gibi görünebilir.",
+    "Use the colours of your last picture": "Son görselinizin renklerini kullan",
+    "Back to the original colours": "Orijinal renklere dön",
+    "How to make the art": "Görseller nasıl hazırlanır",
+    "More pictures: corners and daytime": "Daha fazla görsel: köşeler ve gündüz",
+    "Corner piece": "Köşe parçası",
+    "The top left corner only, as an L. It is mirrored into the other three. Skip it if your frame has corners you like.": "Yalnızca sol üst köşe, L biçiminde. Diğer üçüne yansıtılır. Çerçevenizin köşelerini beğeniyorsanız atlayın.",
+    "Daytime surface": "Gündüz yüzeyi",
+    "Daytime scene": "Gündüz sahnesi",
+    "Shown instead of “{name}” while the app is in its light mode.": "Uygulama açık moddayken “{name}” yerine gösterilir.",
+    "Screen size": "Ekran boyutu",
+    "Desktop": "Masaüstü",
+    "Phone": "Telefon",
+    "Save theme": "Temayı kaydet",
+    "Theme panel": "Tema paneli",
+    "A sample table wearing {name}": "{name} temalı örnek masa",
+    "The door gives way. Cold air rolls up the stairs, and something below stops moving.": "Kapı açılıyor. Merdivenlerden soğuk hava yükseliyor ve aşağıda bir şey kıpırdamayı kesiyor.",
+    "What do you do?": "Ne yapıyorsunuz?",
+    "The themes": "Temalar",
+    "The theme was not made.": "Tema oluşturulmadı.",
+    "My {theme}": "Benim {theme} temam",
+    "A table already wearing it keeps its own copy.": "Onu zaten kullanan bir masa kendi kopyasını korur.",
+    "The theme was not deleted.": "Tema silinmedi.",
+    "This server does not have custom themes yet. They arrive when it is updated.": "Bu sunucuda henüz özel temalar yok. Güncellendiğinde gelecekler.",
+    "Loading the themes": "Temalar yükleniyor",
+    "New theme": "Yeni tema",
+    "Make the app look like your world. Start from any theme, then change its colours, its pictures, or both.": "Uygulamayı dünyanıza benzetin. Herhangi bir temadan başlayın; renklerini, görsellerini veya ikisini birden değiştirin.",
+    "From {theme}": "{theme} temasından",
+    "No themes of your own yet.": "Henüz kendi temanız yok.",
+    "Two colours are enough for a first one.": "İlki için iki renk yeter.",
+    "Start from which theme?": "Hangi temadan başlanacak?",
+    "Your own themes. Pick one again after editing it to bring the table up to date.": "Kendi temalarınız. Düzenledikten sonra masayı güncellemek için temayı yeniden seçin.",
+    "Your own themes.": "Kendi temalarınız.",
+    "Your own themes": "Kendi temalarınız",
+    "From your workshop {title}": "{title} atölyenizden",
+    "Kept by this table. From {theme}.": "Bu masa saklıyor. {theme} temasından.",
+    "Make a theme of your own in any workshop, under Themes.": "Herhangi bir atölyede, Temalar altında kendi temanızı yapın.",
+    "Open your workshops": "Atölyelerinizi açın",
+    "Colours & pictures": "Renkler ve görseller",
+    "New visual theme": "Yeni görsel tema",
+    "Visual themes": "Görsel temalar",
+    "Give the theme a name and a built-in theme to start from.": "Temaya bir ad ve başlanacak yerleşik bir tema verin.",
+    "A workshop holds {count} themes at most. Delete one first.": "Bir atölyede en fazla {count} tema bulunur. Önce birini silin.",
+    "That picture was not uploaded here. Upload it again.": "Bu görsel buraya yüklenmedi. Yeniden yükleyin.",
+    "That theme is no longer here. Open the theme panel again.": "Bu tema artık burada değil. Tema panelini yeniden açın.",
     "Open the world pack wizard": "Dünya paketi sihirbazını aç",
     "Kind": "Tür",
     "Unstated": "Belirtilmemiş",
@@ -5943,13 +6019,11 @@
     "Attack list full": "Saldırı listesi dolu",
     "d{die} hit die: at least {hp} hit points, {saves} saves at +{pb} or better.": "d{die} can zarı: en az {hp} can puanı, {saves} kurtarışı +{pb} veya daha iyi.",
     "Dragon half": "Ejderha yarısı",
-    "Half-dragon template": "Yarı ejderha şablonu",
     "(click to add)": "(eklemek için tıklayın)",
     "(trait list full)": "(özellik listesi dolu)",
     "Its abilities at that level": "O seviyedeki yetenekleri",
     "Gained at level {n}": "{n}. seviyede kazanılır",
     "Everything these add is an ordinary line on the block below: rename it, retune the numbers, or delete it. Mix as many classes as you like.": "Bunların eklediği her şey aşağıdaki blokta sıradan bir satırdır: adını değiştirin, sayıları ayarlayın veya silin. İstediğiniz kadar sınıfı karıştırabilirsiniz.",
-    "Make it a half-dragon": "Yarı ejderha yap",
     "None available": "Uygun olan yok",
     "Pick one": "Birini seçin",
     "Set the armour class": "Zırh sınıfını ayarla",
@@ -11122,16 +11196,16 @@
     "Pick a theme to use it everywhere on this device. Brightness always stays your choice.": "Bir temayı bu cihazın her yerinde kullanmak için seçin. Parlaklık her zaman sizin seçiminiz olarak kalır.",
     "Matches the genre": "Türe uyar",
     "Opens the theme panel: choose Whole table there. Each player keeps their own brightness and can choose a personal theme.": "Tema panelini açar: orada Tüm masa seçeneğini seçin. Her oyuncu kendi parlaklığını korur ve kişisel bir tema seçebilir.",
-    "Indigo stone, celestial brass, and amethyst fittings.": "Çivit taşı, göksel pirinç ve ametist aksesuarlar.",
+    "Observatory stone, celestial brass, and amethyst fittings.": "Gözlemevi taşı, göksel pirinç ve ametist aksesuarlar.",
     "Carved oak, living ivy, and silver leaf fittings.": "Oyma meşe, canlı sarmaşık ve gümüş yaprak aksesuarlar.",
     "Cathedral stone, silver tracery, and garnet glass.": "Katedral taşı, gümüş kafes işi ve nar renkli cam.",
     "Warm parchment, crafted oak, and welcoming amber lamplight.": "Sıcak parşömen, işlenmiş meşe ve davetkâr kehribar lamba ışığı.",
-    "Ivory vellum, royal blue, and illuminated heraldry.": "Fildişi parşömen, kraliyet mavisi ve süslemeli armalar.",
-    "Sea-glass teal, pale driftwood, and verdigris bronze.": "Deniz camı turkuazı, soluk sürüntü ağacı ve bakır yeşili tunç.",
+    "Ivory vellum and gilt heraldry by day; royal blue damask by candlelight at night.": "Gündüz fildişi parşömen ve yaldızlı armalar; gece mum ışığında kraliyet mavisi damasko.",
+    "Sea-glass teal and pale driftwood by day; soaked timber and a moonlit shrine at night.": "Gündüz deniz camı turkuazı ve soluk sürüntü ağacı; gece ıslak kereste ve ay ışığında bir tapınak.",
     "Dark basalt, hammered bronze, and ember light.": "Koyu bazalt, dövme tunç ve kor ışığı.",
     "A case file gone wrong by day; what it found, coiled in drowned stone, by night.": "Gündüz ters giden bir dava dosyası; gecesi ise bulduğu şey, batık taşların arasında kıvrılmış hâlde.",
     "Blue-white ice, pale steel, and aurora light.": "Mavimsi beyaz buz, soluk çelik ve aurora ışığı.",
-    "Obsidian, black iron chain, and a crimson glow.": "Obsidyen, siyah demir zincir ve kızıl bir parıltı.",
+    "Obsidian, black iron chain, and a crimson glow at night; an ash-white waste under a red sun by day.": "Gece obsidyen, siyah demir zincir ve kızıl bir parıltı; gündüz kızıl güneşin altında kül beyazı bir çorak arazi.",
     "Dusk rose, gossamer thread, and pearl silverwork.": "Alacakaranlık gülü, ince tül iplik ve inci gümüş işi.",
     "Brass pipework and meshed gears, oxblood leather, and green gauge glass.": "Pirinç borular ve birbirine geçmiş dişliler, öküz kanı rengi deri ve yeşil gösterge camı.",
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Siyah cam, macenta ve camgöbeği tüp tabelalar ve fırçalanmış çelik.",
@@ -12423,9 +12497,182 @@
     "Magical Tinkering": "Büyüsel Tamircilik",
     ", ": ", ",
     "{count} at level 1": "1. seviyede {count}",
-    "6 at level 1 + 2 a level after = {count}": "1. seviyede 6 + sonraki her seviyede 2 = {count}"
+    "6 at level 1 + 2 a level after = {count}": "1. seviyede 6 + sonraki her seviyede 2 = {count}",
+    "Kept on this device: the theme, text size, motion and reading font.": "Bu cihazda saklanır: tema, metin boyutu, hareket ve okuma yazı tipi.",
+    "Text size": "Metin boyutu",
+    "The page grows with the text. Maps and the board keep their own size.": "Sayfa metinle birlikte büyür. Haritalar ve oyun tahtası kendi boyutlarını korur.",
+    "Motion": "Hareket",
+    "Reading font": "Okuma yazı tipi",
+    "Your device asks for less motion, so the app stays still until that setting is off. Hits, numbers and turns still show.": "Cihazınız daha az hareket istiyor, bu yüzden bu ayar kapanana kadar uygulama durgun kalır. İsabetler, sayılar ve sıralar yine gösterilir.",
+    "Nothing slides, spins or flies: changes appear at once or with a short fade, and dice show their result without the throw. Hits, numbers and turns still show.": "Hiçbir şey kaymaz, dönmez ya da uçmaz: değişiklikler hemen ya da kısa bir geçişle belirir ve zarlar atılmadan sonucu gösterir. İsabetler, sayılar ve sıralar yine gösterilir.",
+    "Lighter on this device, which reports little memory: the board's particles, weather and breathing auras are off. Hits, numbers and rings still play.": "Az bellek bildiren bu cihazda daha hafif: tahtanın parçacıkları, havası ve nefes alan auraları kapalı. İsabetler, sayılar ve halkalar yine oynar.",
+    "The board's particles, weather and breathing auras are off, which is easier on an old phone. Hits, numbers and rings still play.": "Tahtanın parçacıkları, havası ve nefes alan auraları kapalı; bu eski bir telefonu rahatlatır. İsabetler, sayılar ve halkalar yine oynar.",
+    "Full on this device: the board's weather and auras, and the page's own movement.": "Bu cihazda tam: tahtanın havası ve auraları, sayfanın kendi hareketi.",
+    "Everything moves: the board's weather and auras, and the page's own movement.": "Her şey hareket eder: tahtanın havası ve auraları, sayfanın kendi hareketi.",
+    "Titles and the story use the plain letters of the rest of the app.": "Başlıklar ve hikâye, uygulamanın geri kalanındaki sade harfleri kullanır.",
+    "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Başlıklar için oyma büyük harfler, hikâye için kitap yazı tipi. Sade her yerde daha basit harfler kullanır.",
+    "Undead": "Yaşayan ölü",
+    "Immune to poison, sees in the dark, and can get back up at 1 hit point.": "Zehre bağışıktır, karanlıkta görür ve 1 can puanıyla yeniden kalkabilir.",
+    "Fiendish": "İblisvari",
+    "Resists cold, fire and lightning, and saves better against magic.": "Soğuğa, ateşe ve yıldırıma dirençlidir; büyüye karşı daha iyi kurtulma zarı atar.",
+    "Resists radiant damage, cannot be charmed or frightened, and saves better against magic.": "Işıltı hasarına dirençlidir, büyülenemez veya korkutulamaz; büyüye karşı daha iyi kurtulma zarı atar.",
+    "Construct": "Yapı",
+    "Immune to poison, psychic damage and most conditions.": "Zehre, psişik hasara ve çoğu duruma bağışıktır.",
+    "Swarm": "Sürü",
+    "Many small bodies: resists weapons, is hard to pin down, and hits half as hard once bloodied.": "Çok sayıda küçük beden: silahlara dirençlidir, yakalaması zordur ve canının yarısına inince yarı güçte vurur.",
+    "Half-dragon": "Yarı ejderha",
+    "A dragon's breath weapon, senses and resistance.": "Bir ejderhanın nefes silahı, duyuları ve direnci.",
+    "A quarter of the hit points, a bit less damage, and 1 less to hit and to its AC. For a crowd.": "Can puanının dörtte biri, biraz daha az hasar, isabet ve ZS'de 1 eksik. Kalabalıklar için.",
+    "Twice the hit points, a bit more damage, and 1 more to hit. For one that stands out.": "İki kat can puanı, biraz daha fazla hasar ve isabette 1 fazla. Öne çıkan biri için.",
+    "Two and a half times the hit points, a bit more damage, and 1 more to hit and to its AC. It keeps its own legendary actions.": "İki buçuk kat can puanı, biraz daha fazla hasar, isabet ve ZS'de 1 fazla. Kendi efsanevi eylemlerini korur.",
+    "Two and a half times the hit points, a bit more damage, 1 more to hit and to its AC, Legendary Resistance, and two extra attacks a round outside its turn. For a fight on its own.": "İki buçuk kat can puanı, biraz daha fazla hasar, isabet ve ZS'de 1 fazla, Efsanevi Direnç ve her raunt kendi sırası dışında iki ek saldırı. Tek başına bir dövüş için.",
+    "As it stands.": "Olduğu gibi.",
+    "How tough": "Ne kadar güçlü",
+    "Moves its hit points, damage, AC, attack bonus and save DCs together.": "Can puanını, hasarını, ZS'sini, saldırı bonusunu ve kurtulma ZD'lerini birlikte değiştirir.",
+    "Weaker": "Daha zayıf",
+    "Follows the other changes": "Diğer değişiklikleri izler",
+    "Tougher": "Daha güçlü",
+    "Its part in the fight": "Dövüşteki rolü",
+    "Minion": "Yardakçı",
+    "Elite": "Seçkin",
+    "Boss": "Boss",
+    "Its attacks and abilities deal the new type, and take its name where they had the old one.": "Saldırıları ve yetenekleri yeni türde hasar verir; eski türün adı geçen yerlerde yeni ad kullanılır.",
+    "Damage it deals now": "Şu an verdiği hasar",
+    "Damage it should deal": "Vermesi gereken hasar",
+    "Unchanged": "Değişmesin",
+    "Lays another kind of creature over this one.": "Bu yaratığın üzerine başka bir yaratık türü ekler.",
+    "Only for a beast, humanoid, giant or monstrosity.": "Yalnızca hayvan, insansı, dev veya ucube için.",
+    "Damage a round": "Raunt başına hasar",
+    "Gains: {list}.": "Kazanır: {list}.",
+    "Its spells keep their own damage; their save DC and attack bonus move.": "Büyüleri kendi hasarlarını korur; kurtulma ZD'si ve saldırı bonusu değişir.",
+    "Clear these": "Bunları temizle",
+    "Immune to conditions": "Durumlara bağışık",
+    "Multiattack": "Çoklu Saldırı",
+    "Legendary attacks": "Efsanevi saldırılar",
+    "Lair actions": "İn eylemleri",
+    "Habitat": "Yaşam alanı",
+    "{name} was {value}. Put it back.": "{name} {value} idi. Geri al.",
+    "was {value}": "önceki: {value}",
+    "Every number, attack and line goes back to how it was. The name stays, and nothing is saved until you save.": "Her sayı, saldırı ve satır eski haline döner. Ad kalır ve siz kaydetmeden hiçbir şey kaydedilmez.",
+    "Put everything back?": "Her şey geri alınsın mı?",
+    "Put everything back": "Her şeyi geri al",
+    "Adjusted from how you built it.": "Sizin oluşturduğunuz halinden uyarlandı.",
+    "Copied from your own {name}.": "Kendi {name} kaydınızdan kopyalandı.",
+    "Make it tougher, turn it into a boss, or give it a new theme.": "Daha güçlü yapın, bir boss'a dönüştürün ya da ona yeni bir tema verin.",
+    "What changed ({count})": "Neler değişti ({count})",
+    "What changed": "Neler değişti",
+    "added": "eklendi",
+    "removed": "kaldırıldı",
+    "now": "şimdi",
+    "Put {name} back": "{name} geri al",
+    "Put back": "Geri al",
+    "Not in your bestiary until you keep it.": "Saklayana kadar bestiyerinize eklenmez.",
+    "The book's lines, with the numbers your adjustments gave them.": "Kitabın satırları, sizin ayarlamalarınızdan gelen sayılarla.",
+    "Make it yours": "Kendinize uyarlayın",
+    "Make a workshop first": "Önce bir atölye oluşturun",
+    "Opens a copy in your workshop to change as you like. The original stays as it is.": "Atölyenizde dilediğiniz gibi değiştirebileceğiniz bir kopya açar. Özgün hali olduğu gibi kalır.",
+    "Your own versions of things live in a workshop.": "Kendi uyarlamalarınız bir atölyede durur.",
+    "Could not reach the catalog for {title}. Try again from where you read it.": "{title} için kataloğa ulaşılamadı. Okuduğunuz yerden yeniden deneyin.",
+    "{name} is kept beside the first.": "{name}, ilkinin yanında saklandı.",
+    "A personality, wants and a way of talking. The name and the place are yours to give.": "Bir kişilik, istekler ve bir konuşma tarzı. Adı ve yeri siz verin.",
+    "Eight rows each, written to fit any world. Change, add or cut rows before you save.": "Her birinde, her dünyaya uyan sekiz satır var. Kaydetmeden önce satırları değiştirin, ekleyin veya çıkarın.",
+    "A name and a shelf with prices. Say where it stands and who keeps it.": "Bir ad ve fiyatlı bir raf. Nerede durduğunu ve kimin işlettiğini belirtin.",
+    "On its shelf: {items}.": "Rafında: {items}.",
+    "Make a variant": "Türevini oluştur",
+    "Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.": "Her biri, belirtilen seviyedeki dört kahraman için dengeli bir dövüştür. Hazırlamadan önce dilediğinizi değiştirin.",
+    "Level {level}: {who}": "Seviye {level}: {who}",
+    "Fit to a party": "Bir gruba uyarla",
+    "Change its damage type, its level or its shape.": "Hasar türünü, seviyesini veya şeklini değiştirin.",
+    "changed": "değişti",
+    "A species' faces": "Bir türün yüzleri",
+    "Open the species on the Homebrew shelf, then Faces: upload or paint one for each look.": "Özel içerik rafında türü açın, sonra Yüzler: her görünüm için bir tane yükleyin veya çizdirin.",
+    "A new person in the Cast, or a ready-made one to name and change.": "Karakterlere yeni bir kişi ya da ad verip değiştireceğiniz hazır biri.",
+    "Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one.": "Dükkâna ad verin, nerede durduğunu ve kimin işlettiğini yazın; sonra rafını içerik paketinden veya satır satır doldurun ya da hazır bir dükkân açın.",
+    "Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight.": "Bestiyerinizden veya kural kitabından canavarlar ve savaşılacak bir harita seçin ya da hazır bir dövüşten başlayın.",
+    "Write the rows, have them drafted from a line, or start from a ready-made table.": "Satırları yazın, bir satırdan taslak hazırlatın ya da hazır bir tablodan başlayın.",
+    "That could not be suggested. Try again.": "Öneri alınamadı. Yeniden deneyin.",
+    "Could not reach the server. Try again.": "Sunucuya ulaşılamadı. Yeniden deneyin.",
+    "{from} to {to}": "{from} yerine {to}",
+    "New trait": "Yeni özellik",
+    "Or say it in your own words": "Ya da kendi sözlerinizle anlatın",
+    "Suggested changes": "Önerilen değişiklikler",
+    "The earlier versions could not be read.": "Önceki sürümler okunamadı.",
+    "Earlier versions": "Önceki sürümler",
+    "Opening one fills in the form. Nothing is saved until you save.": "Birini açmak formu doldurur. Siz kaydedene kadar hiçbir şey kaydedilmez.",
+    "Open {name} as it was on {date}": "{name} kaydını {date} tarihindeki haliyle aç",
+    "None yet. Each save from now on keeps what it replaced.": "Henüz yok. Bundan sonra her kayıt, yerini aldığı sürümü saklar.",
+    "Start from a ready-made one": "Hazır bir örnekten başla",
+    "Filled in from {name}.": "{name} ile dolduruldu.",
+    "The ready-made ones could not be opened. Try again.": "Hazır örnekler açılamadı. Yeniden deneyin.",
+    "Variants of {name}": "{name} türevleri",
+    "variant of {name}": "{name} türevi",
+    "{from} damage becomes {to}": "Hasar: {from} yerine {to}",
+    "Make this a swamp version": "Bunu bir bataklık sürümü yap",
+    "Fit {name} to a party": "{name} dövüşünü bir gruba uyarla",
+    "That fight could not be fitted.": "Bu dövüş uyarlanamadı.",
+    "{name}, level {level}": "{name}, seviye {level}",
+    "That copy could not be made.": "Bu kopya oluşturulamadı.",
+    "Their level": "Seviyeleri",
+    "How hard": "Zorluk",
+    "{xp} adjusted XP for {size} heroes at level {level}.": "{level}. seviyeden {size} kahraman için {xp} ayarlanmış TP.",
+    "This is the closest these creatures come: {xp} adjusted XP.": "Bu yaratıklarla en fazla bu kadar yaklaşılabiliyor: {xp} ayarlanmış TP.",
+    "Creatures whose rating changes are added to your bestiary. The originals stay as they are.": "Derecesi değişen yaratıklar bestiyerinize eklenir. Özgün halleri olduğu gibi kalır.",
+    "Working out the roster...": "Kadro hesaplanıyor...",
+    "It already fits that party as it is.": "Bu gruba zaten olduğu gibi uyuyor.",
+    "Keep as a copy": "Kopya olarak sakla",
+    "1d6 more on every hit, of a type you pick.": "Her isabette, seçtiğiniz türden 1d6 daha fazla.",
+    "Bane of a creature": "Bir yaratığın belası",
+    "2d6 more against one kind of creature.": "Tek bir yaratık türüne karşı 2d6 daha fazla.",
+    "Halves one type of damage while it is worn.": "Giyildiği sürece bir hasar türünü yarıya indirir.",
+    "Turns critical hits": "Kritik vuruşları savar",
+    "A critical hit against the wearer becomes a normal one.": "Giyene yapılan kritik vuruş normal isabete döner.",
+    "Light and quiet": "Hafif ve sessiz",
+    "No Strength needed, and no disadvantage on Stealth.": "Kuvvet gerekmez, Gizlilik'te dezavantaj vermez.",
+    "cone": "koni",
+    "line": "çizgi",
+    "Magic bonus +{bonus}": "Büyü bonusu +{bonus}",
+    "{feet}-foot {shape}": "{feet} fitlik {shape}",
+    "Magic bonus": "Büyü bonusu",
+    "Added to its attack and damage rolls.": "Saldırı ve hasar zarlarına eklenir.",
+    "Added to its AC.": "ZS'sine eklenir.",
+    "Added to AC and every saving throw while it is worn.": "Giyildiği sürece ZS'ye ve her kurtarış zarına eklenir.",
+    "Property": "Özellik",
+    "Of which kind": "Hangi türden",
+    "The spell deals the new type, and its words say so.": "Büyü yeni türde hasar verir ve metni de bunu söyler.",
+    "Its dice move by what a higher slot gives it.": "Zarları, daha yüksek bir yuvanın kattığı kadar değişir.",
+    "One level lower": "Bir seviye düşür",
+    "One level higher": "Bir seviye yükselt",
+    "A new shape starts at a size that covers about the same ground.": "Yeni şekil, yaklaşık aynı alanı kaplayan bir boyutla başlar.",
+    "ft": "ft",
+    "A blade the marsh folk would carry": "Bataklık halkının taşıyacağı bir kılıç",
+    "The same spell, as a druid of the ice would cast it": "Aynı büyü, bir buz druidinin yapacağı gibi",
+    "Attunement": "Uyumlanma",
+    "{word} {item}": "{word} {item}",
+    "{creature}bane {item}": "{item}, bela ({creature})",
+    "{item} of {damage} Warding": "{item}, koruma ({damage})",
+    "Unyielding {item}": "Adamantin {item}",
+    "Featherlight {item}": "Tüy Hafifliğinde {item}",
+    "You have a +{bonus} bonus to attack and damage rolls made with this weapon.": "Bu silahla yapılan saldırı ve hasar zarlarına +{bonus} bonus alırsınız.",
+    "It deals an extra 1d6 {type} damage on a hit.": "İsabette fazladan 1d6 hasar verir ({type}).",
+    "Against a creature of this type, it deals an extra 2d6 damage on a hit: {type}.": "Bu türden bir yaratığa isabette fazladan 2d6 hasar verir: {type}.",
+    "You have a +{bonus} bonus to AC while wearing or holding it.": "Giydiğiniz veya tuttuğunuz sürece ZS'ye +{bonus} bonus alırsınız.",
+    "While you wear it, any critical hit against you becomes a normal hit.": "Giydiğiniz sürece size yapılan her kritik vuruş normal isabete döner.",
+    "It asks for no Strength score and gives no disadvantage on Stealth checks.": "Kuvvet değeri istemez ve Gizlilik kontrollerinde dezavantaj vermez.",
+    "You have a +{bonus} bonus to AC and saving throws while you wear it.": "Giydiğiniz sürece ZS'ye ve kurtarış zarlarına +{bonus} bonus alırsınız.",
+    "You have resistance to {type} damage while you wear it.": "Giydiğiniz sürece bu hasar türüne direnciniz olur: {type}.",
+    "Add a magic bonus or a property, and the rules and the rarity follow.": "Bir büyü bonusu veya özellik ekleyin; kurallar ve nadirlik buna göre değişir.",
+    "One thing it does besides. Fills in the rules and the rarity.": "Ek olarak yaptığı tek şey. Kuralları ve nadirliği doldurur."
   },
   "contexts": {
+    "Surface": {
+      "workshop.themes.slot": "Yüzey"
+    },
+    "Frame": {
+      "workshop.themes.slot": "Çerçeve"
+    },
+    "All themes": {
+      "workshop.themes.back": "Tüm temalar"
+    },
     "Cover": {
       "rulebook.quick": "Siper",
       "table.hand.preview.cover": "Siper",
@@ -12448,7 +12695,8 @@
       "sheet.training.language": "Ejderha Dili"
     },
     "Giant": {
-      "sheet.training.language": "Dev Dili"
+      "sheet.training.language": "Dev Dili",
+      "workshop.adjust.creature": "Dev"
     },
     "Halfling": {
       "sheet.training.language": "Buçukluk Dili"
@@ -12469,7 +12717,8 @@
       "sheet.training.language": "Uçurum Dili"
     },
     "Celestial": {
-      "sheet.training.language": "Göksel Dil"
+      "sheet.training.language": "Göksel Dil",
+      "workshop.adjust.creature": "Göksel"
     },
     "Deep Speech": {
       "sheet.training.language": "Derin Dil"
@@ -12498,7 +12747,8 @@
       "builder.math.panel.hideWord": "Gizlen"
     },
     "Arcane": {
-      "appearance.theme.arcane": "Gizemli"
+      "appearance.theme.arcane": "Gizemli",
+      "workshop.adjust.element": "Gizemli"
     },
     "Ancient Woodland": {
       "appearance.theme.woodland": "Kadim Orman"
@@ -14981,7 +15231,8 @@
       "builder.lineage.trait": "Yüz Kurtarma"
     },
     "Fey": {
-      "builder.lineage.trait": "Peri"
+      "builder.lineage.trait": "Peri",
+      "workshop.adjust.creature": "Peri"
     },
     "Ram": {
       "builder.lineage.trait": "Toslama"
@@ -15018,9 +15269,91 @@
     },
     "Shifting": {
       "builder.lineage.trait": "Biçim Kayması"
+    },
+    "Full": {
+      "display.motion.full": "Tam"
+    },
+    "Lighter": {
+      "display.motion.lighter": "Hafif"
+    },
+    "Still": {
+      "display.motion.still": "Durgun"
+    },
+    "Book": {
+      "display.lettering.book": "Kitap"
+    },
+    "Plain": {
+      "display.lettering.plain": "Sade"
+    },
+    "Theme": {
+      "workshop.bestiary.adjust.theme": "Tema"
+    },
+    "Corrosive": {
+      "workshop.adjust.element": "Aşındırıcı"
+    },
+    "Frost": {
+      "workshop.adjust.element": "Ayaz"
+    },
+    "Flaming": {
+      "workshop.adjust.element": "Alevli"
+    },
+    "Storm": {
+      "workshop.adjust.element": "Fırtına"
+    },
+    "Withering": {
+      "workshop.adjust.element": "Solduran"
+    },
+    "Venomous": {
+      "workshop.adjust.element": "Zehirli"
+    },
+    "Maddening": {
+      "workshop.adjust.element": "Çıldırtan"
+    },
+    "Radiant": {
+      "workshop.adjust.element": "Işıltılı"
+    },
+    "Thundering": {
+      "workshop.adjust.element": "Gürleyen"
+    },
+    "Aberration": {
+      "workshop.adjust.creature": "Aberasyon"
+    },
+    "Beast": {
+      "workshop.adjust.creature": "Hayvan"
+    },
+    "Construct": {
+      "workshop.adjust.creature": "Yapı"
+    },
+    "Dragon": {
+      "workshop.adjust.creature": "Ejderha"
+    },
+    "Elemental": {
+      "workshop.adjust.creature": "Elemental"
+    },
+    "Fiend": {
+      "workshop.adjust.creature": "İblis"
+    },
+    "Humanoid": {
+      "workshop.adjust.creature": "İnsansı"
+    },
+    "Monstrosity": {
+      "workshop.adjust.creature": "Ucube"
+    },
+    "Ooze": {
+      "workshop.adjust.creature": "Balçık"
+    },
+    "Plant": {
+      "workshop.adjust.creature": "Bitki"
+    },
+    "Undead": {
+      "workshop.adjust.creature": "Yaşayan ölü"
     }
   },
   "plurals": {
+    "{count} theme\u0000{count} themes": [
+      "{count} tema",
+      "{count} tema"
+    ],
     "{count} item\u0000{count} items": [
       "{count} eşya",
       "{count} eşya"

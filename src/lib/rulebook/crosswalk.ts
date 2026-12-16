@@ -55,7 +55,7 @@ const TEMPLATES: Record<string, Omit<Crosswalk, "page" | "kind">> = {
     editor: "monster",
     template: "half-dragon",
     support: "structured",
-    where: "Bestiary: Build it out of the catalogue, Half-dragon template (senses, resistance, Draconic, its dragon half's breath)",
+    where: "Bestiary: Adjust, Theme, Half-dragon (senses, resistance, Draconic, its dragon half's breath)",
   },
   "customizing-npcs": {
     editor: "monster",
@@ -211,7 +211,7 @@ const WHERE_FR: Record<string, { where: string; template?: string }> = {
   "gods-of-the-multiverse": { where: "Entrées Lore et WorldForge pour les dieux propres à un monde" },
   "the-planes-of-existence": { where: "Lore ; les sorts de passage entre plans sont narrés" },
   "legal-information": { where: "La licence sous laquelle le livre est publié" },
-  "half-dragon-template": { where: "Bestiaire : créer depuis le catalogue avec le modèle demi-dragon (sens, résistance, langue draconique et souffle hérité)" },
+  "half-dragon-template": { where: "Bestiaire : Ajuster, Thème, Demi-dragon (sens, résistance, langue draconique et souffle hérité)" },
   "customizing-npcs": { where: "Bestiaire : créer depuis le catalogue (base d’ascendance et de classe) ; la Distribution pour leur identité" },
   "ammunition-1-2-or-3": {
     where: "Atelier : Objets ; l’harmonisation et le poids sont gérés, le fonctionnement est laissé à l’appréciation du MJ",

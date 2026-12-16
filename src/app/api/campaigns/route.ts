@@ -4,6 +4,7 @@ import { currentUser, unauthorized } from "@/lib/auth";
 import { createCampaign, listCampaignsForUser, publicCampaign, type Campaign } from "@/lib/db/campaigns";
 import { playingAsByCampaign } from "@/lib/db/sheets";
 import { homeGlanceFor, partyFacesByCampaign, sessionGlances } from "@/lib/db/home-glance";
+import { isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { gameSettingsSchema } from "@/lib/schemas/game-settings";
 import { ttsBackend } from "@/lib/tts-backend";
 import { narratorVoiceFor } from "@/lib/tts-voices";
@@ -119,6 +120,9 @@ export async function POST(request: Request) {
       gameSettings.ttsVoice = voice;
     }
   }
+  // A player-made theme belongs to the one campaign that took a copy of it,
+  // so settings carried over from another table start on the genre's look.
+  if (isCustomThemeChoice(gameSettings.appearanceTheme)) gameSettings.appearanceTheme = "genre";
   // No storyteller, no AI seat: the creator hides the AI seats when the
   // server says so, and this holds the same line for every other caller (a
   // shell, a script, a creator whose capability check never answered). A

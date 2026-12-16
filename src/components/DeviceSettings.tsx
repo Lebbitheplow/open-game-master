@@ -35,13 +35,7 @@ import {
   useShakeToRoll,
   writeShakeToRoll,
 } from "@/lib/dice/shake-to-roll";
-import {
-  isEffectsAuto,
-  useEffectsMode,
-  useTurnChime,
-  writeEffectsMode,
-  writeTurnChime,
-} from "@/lib/effects-mode";
+import { useTurnChime, writeTurnChime } from "@/lib/effects-mode";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { Slider as KitSlider } from "@/components/ui/Slider";
@@ -554,47 +548,17 @@ function DiceSection() {
   );
 }
 
-// The decorative half of the board (particles, breathing auras, weather,
-// the drift on scene art). Facts always play; this is what a slow phone
-// turns off. "Auto" follows the device's reported memory and the app
-// shell's device class (src/lib/effects-mode.ts).
+// The board's own extras on this device. How much of it moves (Full,
+// Lighter, Still) is Motion, beside the theme and text size
+// (DisplayOptions.tsx), so it has one home on the website and in the apps.
 function EffectsSection() {
   const t = useT();
-  const mode = useEffectsMode();
   const chime = useTurnChime();
-  const [auto, setAuto] = useState(() => isEffectsAuto());
   const [painted, setPainted] = useState(() => paintedMapsOn());
   return (
     <section>
       <SectionHead title={t("Effects")} glyph="cue-arcane" />
       <div className="space-y-3">
-        <Switch
-          label={t("Full effects on the board and scene")}
-          on={mode === "full"}
-          onChange={(on) => {
-            writeEffectsMode(on ? "full" : "low");
-            setAuto(false);
-          }}
-        />
-        <p className="text-xs text-stone-500">
-          {auto
-            ? mode === "low"
-              ? t("Set to low automatically for this device. Hits, numbers and rings still play.")
-              : t("Chosen automatically for this device.")
-            : t("Chosen by you.")}
-          {!auto ? (
-            <button
-              type="button"
-              onClick={() => {
-                writeEffectsMode("auto");
-                setAuto(true);
-              }}
-              className={cn(ui.btnSmall, "ml-2 px-2 py-0.5 text-[11px]")}
-            >
-              {t("Let the device decide")}
-            </button>
-          ) : null}
-        </p>
         <Switch
           label={t("Painted battle maps")}
           on={painted}

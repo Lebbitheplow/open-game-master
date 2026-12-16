@@ -225,7 +225,8 @@ export type CampaignState = {
   prepArc: boolean;
   // A test fight's workshop (issue 553, src/lib/workshop/test-fight.ts), for
   // the table's way back; null at every other table.
-  testFight: { workshopId: string; title: string } | null;
+  // `creature`: a test of one bestiary creature (src/lib/db/test-fights.ts).
+  testFight: { workshopId: string; title: string; creature?: boolean } | null;
   // What this seat may see and do, decided by the server
   // (src/lib/dm/viewer.ts). The client never re-derives it from ids, so a
   // control the server would refuse is never rendered in the first place.
@@ -1497,7 +1498,7 @@ export function reloadsSnapshot(eventType: string, payload: unknown): boolean {
 
 export function useCampaignStream(campaignId: string) {
   const [state, dispatch] = useReducer(campaignReducer, initialState);
-  useCampaignAppearance(state.error ? null : state.campaign?.gameSettings);
+  useCampaignAppearance(state.error ? null : state.campaign?.gameSettings, state.campaign?.customTheme);
   // The SSE handlers are registered once, so they cannot close over `state`.
   // Caps are set by the snapshot and never change for a mounted session, but
   // the handlers still need to read them after that first load.

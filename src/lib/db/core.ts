@@ -1305,6 +1305,23 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_roll_tables_campaign
       ON roll_tables(campaign_id, name);
 
+    -- Visual themes a player made (docs/custom-themes.md): a workshop's own,
+    -- or the copy a campaign took when its table put one on. The definition
+    -- names a built-in theme and what was changed from it: two colours and
+    -- the pictures, by their /uploads path, so the members of a campaign may
+    -- open what its rows name (src/lib/media-access.ts).
+    CREATE TABLE IF NOT EXISTS campaign_themes (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      definition_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_campaign_themes
+      ON campaign_themes(campaign_id, name);
+
     -- Prepared encounters: a roster a DM writes down before the session and
     -- deploys in one action. Deliberately NOT a live encounter: this table
     -- holds text, and deploying it calls the same start_encounter path a
@@ -2097,6 +2114,15 @@ function ensureSchema(db: SqliteDatabase) {
       source TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+    -- An entry as it was before each save (src/lib/db/homebrew-versions.ts).
+    CREATE TABLE IF NOT EXISTS homebrew_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      entry_id TEXT NOT NULL REFERENCES homebrew_entries(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      data_json TEXT NOT NULL,
+      saved_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_homebrew_versions_entry ON homebrew_versions (entry_id, id);
     CREATE TABLE IF NOT EXISTS private_homebrew (
       entry_id TEXT PRIMARY KEY REFERENCES homebrew_entries(id) ON DELETE CASCADE,
       source TEXT NOT NULL,

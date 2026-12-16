@@ -147,6 +147,7 @@ test("the room follows the sky: storm, rain and gale beds", () => {
   assert.equal(weatherBedCue({ sky: "rain", temperature: "mild", wind: "calm", precipitation: 0 }), "rain");
   assert.equal(weatherBedCue({ sky: "wind", temperature: "mild", wind: "breeze", precipitation: 0 }), "wind");
   assert.equal(weatherBedCue({ sky: "snow", temperature: "cold", wind: "calm", precipitation: 2 }), null);
+  assert.equal(weatherBedCue({ sky: "snow", temperature: "cold", wind: "gale", precipitation: 2 }), "snowstorm");
 });
 
 test("the sentence the prompt and the client share", () => {

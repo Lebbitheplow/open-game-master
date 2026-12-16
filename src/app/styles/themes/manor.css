@@ -147,6 +147,8 @@
   --theme-lobby-frame-width-small: 18px;
 }
 [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 52px; }
+/* The same widths in the workshop's theme editor (custom-themes.css). */
+[data-appearance="manor"] { --theme-fixed-rail: 52px; --theme-fixed-rail-small: 16px; }
 [data-appearance="manor"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 62px; }
 @media (max-width: 1023px) {
   [data-appearance="manor"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 16px; }

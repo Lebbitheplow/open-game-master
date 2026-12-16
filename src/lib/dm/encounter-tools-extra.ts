@@ -15,6 +15,8 @@ import { handleRevealEnemy } from "@/lib/dm/reveal-tools";
 import { canonicalCondition } from "@/lib/dm/mutations";
 import { conditionNameRefusal } from "@/lib/dm/set-condition";
 import { instancesOf, pruneMeta, wakesOnDamage, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { isStranded, strandedSources, withoutGrapples } from "@/lib/dm/grapple-logic";
+import { isCreatureId } from "@/lib/dm/stranded-restraint";
 import { petrifiedRefusal } from "@/lib/dm/damage-logic";
 import { AI_BIND_REFUSAL, AI_CLEAR_REFUSAL, bindsCreature, engineKept } from "@/lib/dm/ai-boundary";
 import { rollEnemySave } from "@/lib/dm/forced-save";
@@ -441,13 +443,22 @@ function handleEnemyCondition(
   // The model does not lift what the engine keeps: a save, a duration or a
   // spell decides when it ends (src/lib/dm/ai-boundary.ts).
   if (ctx.turn.actor === "ai") {
-    const kept = removed.find((name) => bindsCreature(canonicalCondition(name)) && instancesOf((enemy.conditionMeta as ConditionMetaMap)[name]).some(engineKept));
+    // A restraint whose grappler has let go is no longer kept by anything
+    // (grapple-logic.ts strandedRestraints), so the AI may lift it.
+    const stranded = strandedSources(enemy.conditions, enemy.conditionMeta as ConditionMetaMap, isCreatureId);
+    const kept = removed.find((name) => bindsCreature(canonicalCondition(name)) && instancesOf((enemy.conditionMeta as ConditionMetaMap)[name]).some((instance) => engineKept(instance) && !isStranded(name, instance, stranded)));
     if (kept) {
       return AI_CLEAR_REFUSAL(enemy.displayName, kept);
     }
   }
-  const remaining = enemy.conditions.filter((entry) => !matches(entry));
-  patchEnemyConditions(enemy.id, remaining, pruneMeta(remaining, enemy.conditionMeta));
+  // A grapple lifted by hand takes the restraint it brought with it, as an
+  // escape does (grapple-logic.ts withoutGrapples).
+  const loosed = isConditionNamed(wanted, "grappled") ? withoutGrapples(enemy.conditions, enemy.conditionMeta as ConditionMetaMap, () => true) : null;
+  if (loosed) {
+    removed.splice(0, removed.length, ...loosed.ended);
+  }
+  const remaining = (loosed ? loosed.conditions : enemy.conditions).filter((entry) => !matches(entry));
+  patchEnemyConditions(enemy.id, remaining, pruneMeta(remaining, loosed ? loosed.meta : enemy.conditionMeta));
   // A grapple let go ends the Grappler's own pin restraint (grappler-pin.ts).
   releaseLostPins(campaign);
   publishEncounter(campaign.id);

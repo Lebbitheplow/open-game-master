@@ -5,6 +5,7 @@ import { returnFocus } from "@/components/ui/return-focus";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // A painted book with turning pages, for reading something that has chapters
 // (the story archive; docs/visual-overhaul-plan.md 8b.4). Each entry is a
@@ -59,7 +60,7 @@ export function Book({
       if (turning) return;
       const next = direction === "forward" ? at + 1 : at - 1;
       if (next < 0 || next > last) return;
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const still = prefersReducedMotion();
       if (still) {
         setIndex(next);
         return;
