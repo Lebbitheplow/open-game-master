@@ -1529,6 +1529,7 @@ export function BattleMapPanel({
           <div className={cn("absolute inset-0 z-[15] rounded-lg bg-[#0d0b1c]", enlarged && !expanded && "hidden")}>
             <AddonBoardView
               key={boardViewKey(addonView)}
+              campaignId={campaignId}
               genre={genre}
               view={gridView}
               boardView={addonView}
@@ -1563,7 +1564,7 @@ export function BattleMapPanel({
               onAnchors={nativeHudActive ? undefined : (expanded ? anchorStores.enlarged : anchorStores.inline).set}
               onCameraState={(state, frame) => addonCameras.current.set(frame, state)}
               viewOptions={viewOptions[boardViewKey(addonView)]}
-              onFailure={addonView.sessionLayout ? () => setViewChoice("") : undefined}
+              onFailure={() => setViewChoice("")}
             />
           </div>
         ) : null}

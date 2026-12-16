@@ -1,3 +1,4 @@
+import { boardPcStyles } from "@/lib/addons/pc-styles";
 import { formSenses } from "@/lib/srd/mt-srd-form-senses";
 import { visibleWalk } from "@/lib/battlemap/confirmed-walk";
 import { speedCannotBeReduced } from "@/lib/srd/genre-b-post-apocalyptic";
@@ -304,7 +305,7 @@ export function buildPlayerMapView(
   userId: string,
   // `enemyNumbers` is the seat's capsFor().enemyNumbers: whether an intent
   // may carry its expected damage.
-  options: { fullVision?: boolean; enemyNumbers?: boolean } = {},
+  options: { fullVision?: boolean; enemyNumbers?: boolean; readOnly?: boolean } = {},
 ): PlayerMapView | null {
   // The DM sees the whole board. Everything below that reads `visible` or
   // `explored` then falls through to the full tile set, so there is one
@@ -368,7 +369,11 @@ export function buildPlayerMapView(
     };
     // A darkness this character sees through is not there for them (zones.ts zoneLights).
     visible = visibleTiles({ ...vision, zones: lightsWithZones(map, sheet.id) }, viewer, tokens, sources, lit);
-    explored = mergeExplored(map.id, sheet.id, visible, tileCount);
+    // Rechecking an offer is not a visit to the board. It must not add to
+    // anyone's fog memory or discover unseen terrain for the party.
+    explored = options.readOnly
+      ? new Set([...getExplored(map.id, sheet.id, tileCount), ...visible])
+      : mergeExplored(map.id, sheet.id, visible, tileCount);
   } else if (sheet) {
     explored = getExplored(map.id, sheet.id, tileCount);
   }
@@ -378,7 +383,7 @@ export function buildPlayerMapView(
   // What the party has found of the unseen platforms and walls, this look
   // included (view-unseen.ts), and the ground it plans its walks on: an
   // unseen square not found is what it looks like (unseen.ts).
-  const found = partyFinds({ campaignId, map, tokens, sheetsById, vision, sources, lit, sensesOf: sheetSenses, footprintOf: footprintLookup(enemiesById) });
+  const found = options.readOnly ? new Set(map.found) : partyFinds({ campaignId, map, tokens, sheetsById, vision, sources, lit, sensesOf: sheetSenses, footprintOf: footprintLookup(enemiesById) });
   const ground = { engine: map.terrain, drawn: map.drawnTerrain, width: map.width, height: map.height, found };
   const knownGround = knownTerrain(ground);
 
@@ -676,7 +681,7 @@ export function buildPlayerMapView(
   // The viewer's last walk, while it can still be taken back.
   const undoMove = sheet && myToken && encounter.kind !== "scene" ? undoOffer(undoableMove(encounter, map.id, sheet.id)) : undefined;
 
-  return {
+  const view: PlayerMapView = {
     mapId: map.id,
     width: map.width,
     height: map.height,
@@ -784,6 +789,9 @@ export function buildPlayerMapView(
         }
       : {}),
   };
+  const styles = boardPcStyles(campaignId, userId, view, sheetsById);
+  if (styles.length) view.pcStyles = styles;
+  return view;
 }
 
 // Tiles no one may move through or onto: every living token except the

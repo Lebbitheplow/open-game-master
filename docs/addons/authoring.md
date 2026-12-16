@@ -88,6 +88,12 @@ only during an active encounter. Outside combat, ODM restores the native view
 and session layout while remembering the device's choice for the next fight.
 Omitting this field keeps the existing behavior on combat and scene boards.
 
+A board view can declare `pcStyles` to let the owner choose a visible PC's
+look during combat. The table keeps the choice with that campaign character
+and tells viewers who can see the PC. Keep the artwork and picker in the
+view. Omit the declaration to keep ordinary rendering. See
+[Shared PC styles](extension-points.md#shared-pc-styles).
+
 Stage views may also supply `sessionTheme: { "surface": "#17212b", "accent": "#7dd3fc" }`.
 These are opaque six-digit hex colors, not CSS. Surface channels must each be
 0–63 (a dark background for native light text). The accent colors decorative

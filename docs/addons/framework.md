@@ -68,6 +68,8 @@ I/O, so the browser, the tests and `scripts/check-addon.mjs` share them.
 | `parts.ts` | An addon's parts on this server: where a repository folder comes from for this copy (`fetchedFrom`, the working copy of a development folder), which parts can be fetched here and why not, `installableParts`, fetching a folder for setup |
 | `credits.ts` | Who made an addon and where their work lives (client-safe): `creditFor`, `catalogCredit`, the README's creators table (`creditsMarkdown`, `withCredits`) |
 | `contracts.ts` | Each extension point's arguments and result schema (client-safe), `toolPayload`, `normalizeOptionValues` |
+| `pc-style-logic.ts` | Optional board style keys, their fit and the current offer (client-safe) |
+| `pc-styles.ts` | Projects visible PC styles and checks the matching owner's choice under the battle-map route's transaction |
 | `board-bridge.ts` | The board view contract (client-safe): the snapshot, the messages both ways, `BOARD_BRIDGE_VERSION`, and the anchor store the plate and the action ring read |
 | `native-board-client.ts` | Optional trusted desktop transport: native ownership, bounded picture transfers, layout/occlusions and iframe fallback; executable registration stays in the desktop app |
 | `registry-index.ts` | The downloader list's entry schema (client-safe): source pinned by repository, folder and commit, content hash; `sourceFacts` |
