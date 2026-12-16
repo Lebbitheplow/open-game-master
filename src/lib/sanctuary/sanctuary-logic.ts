@@ -89,7 +89,7 @@ export const ZONE_BOXES: Readonly<Record<Zone, { x0: number; x1: number; y0: num
   // The near grass before the paddock fence, under the stable.
   meadow: { x0: 5, x1: 33, y0: 77, y1: 92 },
   // The open grass below the stone ring, toward the birches.
-  woods: { x0: 62, x1: 92, y0: 80, y1: 94 },
+  woods: { x0: 70, x1: 94, y0: 80, y1: 94 },
   // The great oak's roots.
   tree: { x0: 54, x1: 63, y0: 61, y1: 68 },
   // Up in the oak.
