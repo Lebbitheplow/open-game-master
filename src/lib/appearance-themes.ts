@@ -38,14 +38,21 @@ export type ThemeBrightness = "dark" | "light";
 // See docs/appearance-themes.md for palette, artwork and preview requirements.
 export const APPEARANCE_THEMES = [
   {
-    id: "arcane", name: "Arcane", description: "Indigo stone, celestial brass, and amethyst fittings.", icon: "sparkles", suits: ["high_fantasy", "dark_fantasy"],
+    id: "arcane", name: "Arcane", description: "Observatory stone, celestial brass, and amethyst fittings.", icon: "sparkles", suits: ["high_fantasy", "dark_fantasy"],
     baseStyle: "celestial",
     art: {
       texture: "/assets/themes/arcane/indigo-stone-v1.webp",
-      frame: "/assets/themes/arcane/celestial-brass-frame-v1.webp",
+      frame: "/assets/themes/arcane/celestial-brass-frame-v2.webp",
       corner: "/assets/themes/arcane/astral-brass-clasp-v1.webp",
       backdrop: "/assets/themes/arcane/astral-observatory-v1.webp",
     },
+    artDay: {
+      texture: "/assets/themes/arcane/lavender-marble-v1.webp",
+      frame: "/assets/themes/arcane/sunlit-brass-frame-v2.webp",
+      corner: "/assets/themes/arcane/sunlit-brass-clasp-v1.webp",
+      backdrop: "/assets/themes/arcane/morning-observatory-v1.webp",
+    },
+    frameSlice: 12.77,
   },
   {
     id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and silver leaf fittings.", icon: "leaf", suits: ["high_fantasy"],
@@ -76,17 +83,27 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "kingdoms", name: "High Kingdoms", description: "Ivory vellum, royal blue, and illuminated heraldry.", icon: "shield", suits: ["high_fantasy"],
+    id: "kingdoms", name: "High Kingdoms", description: "Ivory vellum and gilt heraldry by day; royal blue damask by candlelight at night.", icon: "shield", suits: ["high_fantasy"],
     art: {
-      texture: "/assets/themes/kingdoms/ivory-vellum-v1.webp",
+      texture: "/assets/themes/kingdoms/royal-blue-damask-v1.webp",
       frame: "/assets/themes/kingdoms/illuminated-heraldry-frame-v1.webp",
       corner: "/assets/themes/kingdoms/wheat-rosette-gilt-scroll-v1.webp",
+      backdrop: "/assets/themes/kingdoms/candlelit-council-hall-v2.webp",
+    },
+    artDay: {
+      texture: "/assets/themes/kingdoms/ivory-vellum-v1.webp",
       backdrop: "/assets/themes/kingdoms/royal-council-hall-v1.webp",
     },
   },
   {
-    id: "tide", name: "Sunken Tide", description: "Sea-glass teal, pale driftwood, and verdigris bronze.", icon: "waves", suits: ["high_fantasy"],
+    id: "tide", name: "Sunken Tide", description: "Sea-glass teal and pale driftwood by day; soaked timber and a moonlit shrine at night.", icon: "waves", suits: ["high_fantasy"],
     art: {
+      texture: "/assets/themes/tide/soaked-driftwood-v1.webp",
+      frame: "/assets/themes/tide/kelp-soaked-timber-frame-v1.webp",
+      corner: "/assets/themes/tide/shell-moonlit-clasp-v1.webp",
+      backdrop: "/assets/themes/tide/moonlit-shrine-v1.webp",
+    },
+    artDay: {
       texture: "/assets/themes/tide/driftwood-v1.webp",
       frame: "/assets/themes/tide/kelp-driftwood-frame-v1.webp",
       corner: "/assets/themes/tide/shell-bronze-clasp-v1.webp",
@@ -130,13 +147,22 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "inferno", name: "Inferno", description: "Obsidian, black iron chain, and a crimson glow.", icon: "chain", suits: ["high_fantasy", "dark_fantasy"],
+    id: "inferno", name: "Inferno", description: "Obsidian, black iron chain, and a crimson glow at night; an ash-white waste under a red sun by day.", icon: "chain", suits: ["high_fantasy", "dark_fantasy"],
     art: {
       texture: "/assets/themes/inferno/obsidian-v1.webp",
       frame: "/assets/themes/inferno/iron-chain-frame-v1.webp",
       corner: "/assets/themes/inferno/gem-ring-corner-v1.webp",
       backdrop: "/assets/themes/inferno/brimstone-cavern-v1.webp",
     },
+    // The same ground the morning after: white ash over the black glass, a
+    // dull red sun, and crimson left only in the cracks. The iron holds.
+    artDay: {
+      texture: "/assets/themes/inferno/cracked-ash-v2.webp",
+      backdrop: "/assets/themes/inferno/ash-waste-v2.webp",
+    },
+    // The frame's rail with its spikes is 13% of its side and the corner gems
+    // reach 16%: at the default 22% the rail showed at a third of its band.
+    frameSlice: 16,
   },
   {
     id: "fey", name: "Twilight Court", description: "Dusk rose, gossamer thread, and pearl silverwork.", icon: "flower", suits: ["high_fantasy"],
