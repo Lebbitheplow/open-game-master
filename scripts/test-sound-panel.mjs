@@ -220,6 +220,23 @@ await test("the admin installs a pack from a URL and the library grows", async (
   }
 });
 
+// A release that replaces a shipped recording changes its pin; a lock written
+// before still holds the old credit. The file's bytes decide which is true.
+await test("a shipped file's pin outweighs an older lock credit, and only for that file", async () => {
+  const { default: shipped } = await import("../src/lib/ambience/sources.json", { with: { type: "json" } });
+  const repoLibrary = new URL("../public/ambience/", import.meta.url);
+  const name = "mine.opus";
+  assert.ok(shipped[name]?.sha256, "every pin carries its file's hash");
+  const target = path.join(dir, "public", "ambience", name);
+  fs.copyFileSync(new URL(name, repoLibrary), target);
+  const old = { title: "Mine ambience", author: "Someone earlier", license: "CC BY-SA", source: "https://example.org/old", url: "https://example.org/old.ogg", origin: "fetched" };
+  writeLock({ ...readLock(), [name]: old });
+  assert.equal(readLock()[name].author, shipped[name].author, "the shipped bytes take the shipped credit");
+  fs.writeFileSync(target, "an older take an app kept");
+  assert.equal(readLock()[name].author, "Someone earlier", "other bytes keep the lock's credit");
+  fs.rmSync(target);
+});
+
 console.log(`sound panel: ${passed} tests passed`);
 process.chdir(os.tmpdir());
 removeTempDir(dir);

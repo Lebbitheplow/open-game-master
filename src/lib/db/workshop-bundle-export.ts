@@ -39,6 +39,7 @@ import { exportMapAddonView } from "@/lib/db/map-addon-view-bundle";
 import { travellingEntryData } from "@/lib/db/species-picture-travel";
 import { portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
 import { realmsForBundle, regionForBundle } from "@/lib/db/workshop-bundle-realms";
+import { themesForBundle } from "@/lib/db/workshop-bundle-themes";
 
 // Reading a workshop out to a bundle. Split from src/lib/db/workshop-bundle.ts
 // (the import half, which re-exports this) to keep both under the project's
@@ -187,6 +188,10 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
   factions: {
     carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json"],
+    left: { ...IDENTITY },
+  },
+  campaign_themes: {
+    carried: ["name", "definition_json"],
     left: { ...IDENTITY },
   },
   workshop_beats: {
@@ -433,6 +438,7 @@ export function exportWorkshopBundle(
       ref: refFor(row.home, "npcs", str(row.id)),
       shared: row.home !== workshopId,
     })),
+    themes: themesForBundle(workshopId, (picture) => loadImage(picture, budget)),
     factions: factionRows.map((row) => ({
       name: str(row.name),
       blurb: str(row.blurb),

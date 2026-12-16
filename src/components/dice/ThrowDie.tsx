@@ -19,6 +19,7 @@ import { cn } from "@/lib/cn";
 import { judgeRelease, throwFlight, THROW_SLOP, type ThrowSample } from "@/lib/dice/throw-logic";
 import { useT } from "@/lib/locale";
 import { overlayRoot } from "@/lib/overlay-root";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The card's own colours, which the copy needs once it leaves the card.
 const CARRIED = ["--check-well", "--check-die", "--check-die-edge", "--check-face"];
@@ -27,7 +28,7 @@ const SNAP = "cubic-bezier(0.2, 0.9, 0.3, 1.2)";
 const FLIGHT = "cubic-bezier(0.15, 0.6, 0.3, 1)";
 
 function reducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return typeof window !== "undefined" && prefersReducedMotion();
 }
 
 type Carry = {

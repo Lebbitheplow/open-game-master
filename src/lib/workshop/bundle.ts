@@ -264,6 +264,7 @@ export const BUNDLE_KIND_LABELS: Record<string, string> = {
   homebrew: "Homebrew items, spells and options",
   pregens: "Pregenerated characters",
   shops: "Market shops",
+  themes: "Visual themes",
   rules: "House rules",
   plugin: "World pack draft",
   overworld: "Region map",
@@ -284,6 +285,7 @@ export function bundleCounts(bundle: WorkshopBundle): BundleCounts {
     homebrew: bundle.homebrew.length,
     pregens: bundle.pregens.length,
     shops: bundle.shops.length,
+    themes: bundle.themes.length,
   };
 }
 
@@ -299,7 +301,8 @@ export function bundleImageCount(bundle: WorkshopBundle): number {
     Object.keys(bundle.world?.images ?? {}).length +
     Object.keys(bundle.world?.entryImages ?? {}).length +
     (bundle.overworld?.backdrop ? 1 : 0) +
-    (bundle.realms ?? []).filter((realm) => realm.map?.backdrop).length
+    (bundle.realms ?? []).filter((realm) => realm.map?.backdrop).length +
+    (bundle.themes ?? []).flatMap((theme) => [...Object.values(theme.art), ...Object.values(theme.artDay)]).filter((picture) => picture && picture !== "none").length
   );
 }
 
@@ -316,7 +319,7 @@ export function bundleWarnings(bundle: WorkshopBundle): string[] {
   const images = bundleImageCount(bundle);
   if (images > 0) {
     warnings.push(
-      `Carries ${images} image${images === 1 ? "" : "s"} (map backdrops and portraits). Only pass on art you made or have the right to share.`,
+      `Carries ${images} image${images === 1 ? "" : "s"} (map backdrops${bundle.themes?.length ? ", theme art" : ""} and portraits). Only pass on art you made or have the right to share.`,
     );
   } else if (bundle.maps.length || bundle.npcs.length) {
     warnings.push(

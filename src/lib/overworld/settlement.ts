@@ -47,6 +47,16 @@ export const UNSETTLED_SCENES: readonly string[] = [
   "crypt",
   "sewer",
   "mine",
+  "seaside_cave",
+  // Remote, abandoned or on the move.
+  "battlefield",
+  "battlefield_aftermath",
+  "haunted_house",
+  "carriage",
+  "enchanted_forest",
+  "volcano",
+  "infernal",
+  "eldritch",
   // Fallen or given to the dead.
   "ruins",
   "graveyard",

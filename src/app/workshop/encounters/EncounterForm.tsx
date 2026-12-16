@@ -7,13 +7,14 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import { Field } from "@/app/workshop/kit";
 import { sceneOptions } from "@/lib/ambience/catalog";
-import { TEMPLATE_HINT_MAX, TEMPLATE_NAME_MAX, TEMPLATE_NOTES_MAX } from "@/lib/dm/encounter-template-logic";
+import { formatRoster, rosterSummary, TEMPLATE_HINT_MAX, TEMPLATE_NAME_MAX, TEMPLATE_NOTES_MAX } from "@/lib/dm/encounter-template-logic";
 import { MonsterRosterPicker } from "@/app/campaigns/[campaignId]/MonsterRosterPicker";
 import { EncounterExtras } from "@/app/workshop/encounters/EncounterExtras";
 import type { EncounterDraft, MapOption } from "@/app/workshop/encounters/types";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
+import { StarterPicker } from "@/app/workshop/StarterPicker";
 
 // The prepared-encounter form: a name, the roster (picked or typed), where it
 // happens, which map, and the notes. Split out of DmEncounterPrepPanel so
@@ -33,6 +34,7 @@ export function EncounterForm({
   submitLabel,
   onSubmit,
   variant = "card",
+  fresh = false,
 }: {
   campaignId: string;
   value: EncounterDraft;
@@ -42,6 +44,8 @@ export function EncounterForm({
   submitLabel: string;
   onSubmit: () => void;
   variant?: "card" | "sheet";
+  // A fight not prepared yet, which can start from a ready-made one.
+  fresh?: boolean;
 }) {
   const t = useT();
   const set = (patch: Partial<EncounterDraft>) => onChange({ ...value, ...patch });
@@ -54,6 +58,16 @@ export function EncounterForm({
       )}
     >
       <SectionHead title={t("The fight")} glyph="system-encounters" className="mb-1" />
+      {fresh ? (
+        <StarterPicker
+          kind="fight"
+          hint={t("Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.")}
+          draft={value}
+          onChange={onChange}
+          describe={(starter) => ({ name: starter.name, line: t("Level {level}: {who}", { level: starter.level, who: rosterSummary(starter.enemies) }) })}
+          fill={(starter) => ({ ...value, name: starter.name, enemies: formatRoster(starter.enemies), battlefield: starter.battlefield, scene: starter.scene, notes: starter.notes })}
+        />
+      ) : null}
       <input
         value={value.name}
         maxLength={TEMPLATE_NAME_MAX}

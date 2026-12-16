@@ -37,6 +37,7 @@ export const ORIGIN_TABLES = {
   lore: "lore_entries",
   tables: "roll_tables",
   shops: "shops",
+  themes: "campaign_themes",
   // A realm and a crossing an import brought (issue 1352). The source's home
   // realm is origin row "": copied into a campaign's own home it is the
   // target's home row (realm id ""), and copied beside a map the campaign

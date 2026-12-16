@@ -104,8 +104,8 @@ await test("Extracting from notes is its own way in, and drafting is offered onl
   assert.equal(stepUnavailable(forge, none), true, "Forge is offered with no model to read the notes");
   assert.equal(stepUnavailable(forge, all), false);
   const npc = choice("npc").steps[0];
-  assert.deepEqual(offeredWays(npc, none), ["blank"]);
-  assert.deepEqual(offeredWays(npc, all), ["blank", "draft"]);
+  assert.deepEqual(offeredWays(npc, none), ["blank", "copy"]);
+  assert.deepEqual(offeredWays(npc, all), ["blank", "copy", "draft"]);
   const portrait = choice("illustration").steps.find((step) => step.drafts === "images");
   assert.deepEqual(offeredWays(portrait, { story: true, images: false }), ["upload"]);
 });

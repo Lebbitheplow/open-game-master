@@ -36,6 +36,7 @@ import { useUnsavedDraft } from "@/app/workshop/unsaved";
 import { NpcEditorFields } from "@/app/workshop/cast/NpcEditorFields";
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
+import { StarterPicker } from "@/app/workshop/StarterPicker";
 
 // The NPC forge.
 //
@@ -385,6 +386,25 @@ export function DmNpcForgePanel({
 
   const editor = (
     <div className="space-y-3">
+      {selected ? null : (
+        <StarterPicker
+          key={npcs.length}
+          kind="person"
+          hint={t("A personality, wants and a way of talking. The name and the place are yours to give.")}
+          draft={draft}
+          onChange={setDraft}
+          describe={(starter) => ({ name: starter.label, line: starter.trait })}
+          fill={(starter) => ({
+            ...draft,
+            role: starter.role,
+            attitude: starter.attitude,
+            trait: starter.trait,
+            personality: { ...starter.personality },
+            goals: { scene: starter.scene, session: { text: starter.session, progress: 0, target: 3 }, ambition: starter.ambition },
+            statBlock: starter.statBlock ?? "",
+          })}
+        />
+      )}
       <NpcEditorFields
         draft={draft}
         onChange={setDraft}

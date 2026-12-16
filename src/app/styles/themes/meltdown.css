@@ -175,13 +175,17 @@ html[data-appearance="meltdown"] :focus-visible { outline-color: var(--meltdown-
 /* Each corner is set so that its flange meets the rail: the burst joint's
    petals reach past the pipe above, the pouring pipe is the lowest thing. */
 [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] > span { margin: -6px 7px 14px; }
+[data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 18px; }
+/* The same widths in the workshop's theme editor (custom-themes.css). */
+[data-appearance="meltdown"] { --theme-fixed-rail: 18px; --theme-fixed-rail-small: 8px; }
 @media (min-width: 1024px) {
-  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { inset: 5px; border-image-width: 18px; }
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { inset: 5px; }
   [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"]) > span { margin: -4px 2px 5px; }
   /* The header's two ends keep clear of the petals. */
   html[data-appearance="meltdown"][data-theme-ornaments][data-theme] .theme-table header.cine-header { padding-inline: 4.2rem; }
 }
 @media (max-width: 1023px) {
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 8px; }
   [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"]) > span { margin: -3px 0 1px; }
 }
 @media (max-width: 540px) {

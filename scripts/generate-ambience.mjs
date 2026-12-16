@@ -3,7 +3,7 @@
 // credited in the lock as generated and kept out of the sound pack unless
 // asked for (scripts/pack-ambience.mjs --include-generated). The library
 // proper is the open-licensed recordings scripts/fetch-ambience.mjs
-// resolves. Each cue in src/lib/ambience/catalog.ts with a `prompt` can be
+// resolves. Each cue listed in scripts/lib/ambience-prompts.mjs can be
 // generated; stings cannot, because the model's shortest piece is ten
 // seconds and a sting is one.
 //
@@ -27,6 +27,8 @@ import https from "node:https";
 import os from "node:os";
 import path from "node:path";
 import { register } from "node:module";
+
+import { AMBIENCE_PROMPTS } from "./lib/ambience-prompts.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
@@ -78,7 +80,7 @@ function post(pathname, body) {
 
 async function generate(cue, seed) {
   const { status, text } = await post("/v1/chat/completions", {
-    messages: [{ role: "user", content: cue.prompt }],
+    messages: [{ role: "user", content: AMBIENCE_PROMPTS[cue.id] }],
     lyrics: "[Instrumental]",
     // WAV from the server, mp3 from ffmpeg here: the server's own mp3 export
     // needs torchcodec, which the ROCm build does without.
@@ -131,7 +133,7 @@ if (!health && !dryRun) {
 }
 
 const cues = AMBIENCE_CUES.filter(
-  (cue) => cue.prompt && (!onlyCue || cue.id === onlyCue) && (!onlyLayer || cue.layer === onlyLayer),
+  (cue) => AMBIENCE_PROMPTS[cue.id] && (!onlyCue || cue.id === onlyCue) && (!onlyLayer || cue.layer === onlyLayer),
 );
 if (!cues.length) {
   console.error("[ambience] nothing to make: no cue matches, or none of them has a prompt.");

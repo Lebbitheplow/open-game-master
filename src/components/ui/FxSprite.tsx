@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { FlipbookSheet } from "@/lib/battlemap/flipbooks";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // A painted effect sheet (public/fx) played in ordinary HTML: the campfire in
 // the rest moment, the radiant burst behind a level-up. The board plays the
@@ -64,7 +65,7 @@ export function FxSprite({
       element.style.transform = `translate(${(-column / sheet.columns) * 100}%, ${(-row / rows) * 100}%)`;
       element.style.opacity = "1";
     };
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedMotion()) {
       if (loop) show(Math.floor(sheet.frames / 2));
       else done.current?.();
       return;

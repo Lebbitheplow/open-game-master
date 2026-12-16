@@ -41,6 +41,8 @@ import { rollCharacterSave } from "@/lib/dm/forced-save";
 import { canonicalCondition } from "@/lib/dm/set-condition";
 import { trapHoldOn } from "@/lib/dm/trap-escape";
 import { instancesOf, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { isStranded, strandedSources } from "@/lib/dm/grapple-logic";
+import { isCreatureId } from "@/lib/dm/stranded-restraint";
 import { AI_BIND_REFUSAL, AI_CLEAR_REFUSAL, AI_NUMBER_REFUSAL, bindsCreature, engineKept } from "@/lib/dm/ai-boundary";
 import type { SaveAbility } from "@/lib/bestiary/statblock";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -467,7 +469,10 @@ function lift(ctx: GateContext, args: Record<string, unknown>, rawArguments: str
     return { args: rawArguments };
   }
   const held = sheet.conditions.find((entry) => canonicalCondition(entry) === wanted);
-  const kept = held && instancesOf((sheet.conditionMeta as ConditionMetaMap)[held]).some(engineKept);
+  // A restraint whose grappler has let go (a crocodile killed before its
+  // restraint went with the grapple) is kept by nothing: the AI may lift it.
+  const stranded = strandedSources(sheet.conditions, sheet.conditionMeta as ConditionMetaMap, isCreatureId);
+  const kept = held && instancesOf((sheet.conditionMeta as ConditionMetaMap)[held]).some((instance) => engineKept(instance) && !isStranded(held, instance, stranded));
   if (kept && escapeRolled(ctx, sheet, wanted)) {
     return { args: rawArguments };
   }

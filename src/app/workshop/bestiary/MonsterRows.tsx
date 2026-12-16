@@ -10,14 +10,17 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { RowMenu } from "@/app/workshop/kit";
 import { ListHead, useListHead } from "@/app/workshop/ListHead";
 import { useT, useTp } from "@/lib/locale";
+import { VariantTag, VariantTitle } from "@/app/workshop/VariantTitle";
+import { groupVariants } from "@/lib/workshop/variants-logic";
 import type { Monster } from "@/app/workshop/bestiary/types";
 
 // The workshop's bestiary list: one full-width row per built monster with
 // the numbers a DM scans a stat block for (rating, armour, hit points, how
 // many swings, how quick) and whether the rating the block claims is the
 // rating the numbers support. Tapping a row hands it to the caller, which
-// opens the editor. Duplicate and delete stay on the row so a roster of
-// thirty can be pruned without opening any of them.
+// opens the editor. A variant and delete stay on the row so a roster of
+// thirty can be pruned without opening any of them, and in the workshop so
+// does Test fight, which plays the creature against a party.
 //
 // The rating marker is the panel's own RatingLine, fed the readout the
 // server derived; nothing here recomputes a challenge rating.
@@ -35,6 +38,7 @@ export function MonsterRows({
   onOpen,
   onDuplicate,
   onDelete,
+  onTest,
 }: {
   monsters: Monster[];
   busy: boolean;
@@ -43,8 +47,13 @@ export function MonsterRows({
   onOpen: (monster: Monster) => void;
   onDuplicate: (monster: Monster) => void;
   onDelete: (monster: Monster) => void;
+  // In the workshop, on a host with the fight simulator: test this creature
+  // against a party with no prepared fight written for it
+  // (src/app/workshop/encounters/TestFightSheet.tsx).
+  onTest?: (monster: Monster) => void;
 }) {
   const head = useListHead(monsters, readMonster);
+  const groups = groupVariants(head.shown, (monster) => ({ slug: monster.slug, base: monster.origin && !monster.origin.own ? { slug: monster.origin.slug, name: monster.origin.name } : null }));
   const t = useT();
   const tp = useTp();
   if (!monsters.length) {
@@ -61,21 +70,24 @@ export function MonsterRows({
     <>
     <ListHead head={head} noun={[t("monster"), t("monsters")]} placeholder={t("Find a monster")} />
     <ul className="stagger space-y-2">
-      {head.shown.map((monster) => {
+      {groups.flatMap((group) => [
+        ...(group.title ? [<li key={`of:${group.key}`} className="pt-1"><VariantTitle name={group.title} glyph="system-bestiary" className="mb-0" /></li>] : []),
+        ...group.rows.map(({ row: monster, under }) => {
         const { stats } = monster.draft;
         const swings = stats.attacksPerTurn ?? 1;
         // One list for both doors: the kebab on the row and the right-click
         // or long-press menu. Opening stays the row itself.
         const items: ContextMenuItem[] = [
           { id: "open", label: t("Open", { context: "action.open" }), glyph: "system-bestiary", onSelect: () => onOpen(monster) },
-          { id: "duplicate", label: t("Duplicate"), glyph: "ui-duplicate", disabled: busy, onSelect: () => onDuplicate(monster) },
+          ...(onTest ? [{ id: "test", label: t("Test fight"), glyph: "tab-battle", onSelect: () => onTest(monster) } satisfies ContextMenuItem] : []),
+          { id: "duplicate", label: t("Make a variant"), glyph: "ui-duplicate", disabled: busy, onSelect: () => onDuplicate(monster) },
           { id: "delete", label: t("Delete"), glyph: "ui-delete", tone: "danger", separated: true, onSelect: () => onDelete(monster) },
         ];
         return (
           <ContextMenu
             as="li"
             key={monster.id}
-            className={cn(ui.cardHover, "flex items-start gap-3 p-3")}
+            className={cn(ui.cardHover, "flex items-start gap-3 p-3", (under || group.title) && "ml-4 sm:ml-8")}
             label={monster.draft.name}
             items={items}
           >
@@ -100,6 +112,7 @@ export function MonsterRows({
                 <span className="rounded-sm border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-amber-300">
                   {t("CR {cr}", { cr: crLabel(stats.cr) })}
                 </span>
+                {under && !group.title ? <VariantTag of={under} /> : null}
               </div>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-300">
                 <span className="inline-flex items-center gap-1">
@@ -119,7 +132,8 @@ export function MonsterRows({
             <RowMenu items={items} label={monster.draft.name} />
           </ContextMenu>
         );
-      })}
+      }),
+      ])}
     </ul>
     </>
   );

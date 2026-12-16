@@ -1,11 +1,9 @@
-import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { testFightsOf } from "@/lib/db/test-fights";
 import { getWorkshopForUser } from "@/lib/db/workshops";
 import { canCreateCampaigns, TEST_FIGHT_REFUSED } from "@/lib/shared-host";
-import { TARGET_PARTY_LIMITS } from "@/lib/workshop/kind";
 import { standInClasses } from "@/lib/workshop/stand-ins";
-import { TEST_ALLY_LIMIT } from "@/lib/workshop/test-seats-logic";
+import { testFightBodySchema } from "@/lib/workshop/test-fight-schema";
 import { endTestFights, openTestFight, testFightReadiness } from "@/lib/workshop/test-fight";
 
 export const runtime = "nodejs";
@@ -14,29 +12,9 @@ export const dynamic = "force-dynamic";
 // A workshop's test fight (issue 553, src/lib/workshop/test-fight.ts): what
 // the Test fight sheet reads before it offers the button (whether an AI DM
 // is there to run one, the stand-in party, the test already open), starting
-// one, by the AI DM or by its author, and ending it.
-
-// Library companions who fight beside either party (issue 685); they count
-// against their own cap, not the party's.
-const allyIds = z.array(z.string().trim().min(1).max(80)).max(TEST_ALLY_LIMIT).optional();
-
-const startSchema = z.object({
-  templateId: z.string().trim().min(1).max(80),
-  // Left out: the party the fight's saved set-up was seated with, else the
-  // stand-ins (issue 685).
-  party: z
-    .discriminatedUnion("kind", [
-      z.object({ kind: z.literal("stand-ins"), allyIds }),
-      z.object({
-        kind: z.literal("characters"),
-        characterIds: z.array(z.string().trim().min(1).max(80)).min(1).max(TARGET_PARTY_LIMITS.size.max),
-        allyIds,
-      }),
-    ])
-    .optional(),
-  // Who runs it. Left out: the AI DM where one is set up, else the author.
-  runner: z.enum(["ai", "person"]).optional(),
-});
+// one, by the AI DM or by its author, and ending it. The body
+// (test-fight-schema.ts) names a prepared fight or one bestiary creature,
+// and the moment the party starts at.
 
 async function resolve(workshopId: string) {
   const user = await currentUser();
@@ -84,7 +62,7 @@ export async function POST(
   if (!canCreateCampaigns(resolved.user)) {
     return Response.json({ error: TEST_FIGHT_REFUSED }, { status: 403 });
   }
-  const parsed = startSchema.safeParse(await request.json().catch(() => ({})));
+  const parsed = testFightBodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
     return Response.json({ error: "Pick a fight and who fights it." }, { status: 400 });
   }
@@ -92,8 +70,9 @@ export async function POST(
   const outcome = await openTestFight({
     workshop: resolved.workshop,
     userId: resolved.user.id,
-    templateId: parsed.data.templateId,
+    fight: parsed.data.creature ? { creature: parsed.data.creature } : { templateId: parsed.data.templateId ?? "" },
     party: parsed.data.party,
+    condition: parsed.data.condition ?? "fresh",
     runner,
   });
   if (!outcome.ok) {

@@ -95,7 +95,9 @@ import {
   describeExhaustion,
   effectiveMaxHp,
   pruneMeta,
+  type ConditionMetaMap,
 } from "@/lib/dm/condition-logic";
+import { withoutGrapples } from "@/lib/dm/grapple-logic";
 import { normalizeAbility, unsetWhenNothing } from "@/lib/dm/arg-coerce";
 import { breakConcentration } from "@/lib/dm/concentration";
 import { CASTING, castingHeldBy } from "@/lib/dm/long-casting-logic";
@@ -1846,8 +1848,15 @@ function dmMutation(
           return { result: refusal };
         }
       }
-      const withoutCondition = sheet.conditions.filter((entry) => !matches(entry));
-      const prunedMeta = pruneMeta(withoutCondition, sheet.conditionMeta);
+      // A grapple lifted by hand takes the restraint it brought (a
+      // crocodile's bite) with it, as an escape does: lifted alone, the
+      // restraint stayed with nothing left to end it.
+      const loosed = isConditionNamed(wanted, "grappled") ? withoutGrapples(sheet.conditions, sheet.conditionMeta as ConditionMetaMap, () => true) : null;
+      if (loosed) {
+        removed.splice(0, removed.length, ...loosed.ended);
+      }
+      const withoutCondition = loosed ? loosed.conditions.filter((entry) => !matches(entry)) : sheet.conditions.filter((entry) => !matches(entry));
+      const prunedMeta = pruneMeta(withoutCondition, loosed ? loosed.meta : sheet.conditionMeta);
       patchSheet(sheet.id, { conditions: withoutCondition, conditionMeta: prunedMeta });
       audit(campaign, turnId, sheet, "clear_condition", { condition: removed.join(", ") }, reason, {
         conditions: withoutCondition,

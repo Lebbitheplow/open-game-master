@@ -25,6 +25,7 @@ import { shellHost, type ShellHost } from "@/lib/shell-host";
 import { MeLoadProblem } from "@/components/MeLoadProblem";
 import { StarOnGitHub } from "@/components/StarOnGitHub";
 import { useMe } from "@/lib/use-me";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // window.odmShell is set once before any page script runs and never changes.
 const subscribeNever = () => () => {};
@@ -274,7 +275,7 @@ export default function SettingsPage() {
             key={stop.id}
             type="button"
             onClick={() => {
-              const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              const calm = prefersReducedMotion();
               document.getElementById(stop.id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
             }}
             className="motion-press"
@@ -285,7 +286,9 @@ export default function SettingsPage() {
       </nav>
 
       <PageSection id="settings-profile" heading={t("Profile picture")} glyph="tab-characters">
-        <div className="flex items-center gap-5">
+        {/* Wraps under the picture on a phone at a large Text size, where
+            the button beside it ran off the screen. */}
+        <div className="flex flex-wrap items-center gap-5">
           <span className="medallion">
             {me.avatar ? (
               <ImageLightbox

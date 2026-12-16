@@ -12,11 +12,15 @@ import {
   draftFromCr,
   draftFromStats,
   MONSTER_NAME_MAX,
+  readMonster,
 } from "@/lib/bestiary/monster-draft";
 import {
   createHomebrewMonster,
+  getHomebrewMonster,
+  historyFrom,
   listHomebrewMonsters,
 } from "@/lib/bestiary/homebrew-monsters";
+import { originOf } from "@/lib/bestiary/origin-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -132,11 +136,17 @@ const bodySchema = z.union([
     from: z.literal("monster"),
     name: z.string().trim().min(1).max(MONSTER_NAME_MAX).optional(),
     slug: z.string().trim().min(1).max(120),
+    // Answers with the copy instead of keeping it, so it opens unsaved and
+    // nothing lands on the shelf until its author says so. A host from
+    // before this keeps it at once and answers as it always did.
+    preview: z.boolean().optional(),
   }),
   z.object({
     from: z.literal("draft"),
     draft: z.unknown(),
     desc: z.string().trim().max(8_000).default(""),
+    origin: z.unknown().optional(),
+    adjust: z.unknown().optional(),
   }),
 ]);
 
@@ -167,6 +177,13 @@ export async function POST(
     // "homebrew:" slug outright (src/lib/content/index.ts), which is the
     // behaviour wanted here: this path exists to get an owlbear onto the
     // screen, and copying one of the DM's own monsters is a different button.
+    // A preview may start from one of the DM's own too ("Make it yours" in
+    // the reference, where their monsters are listed beside the books').
+    const own = body.preview && body.slug.startsWith("homebrew:") ? getHomebrewMonster(context.user.id, body.slug.slice("homebrew:".length)) : null;
+    if (own) {
+      const copy = { ...own.draft, name: body.name ?? own.draft.name };
+      return Response.json({ preview: { draft: copy, desc: own.desc, readout: readMonster(copy), origin: originOf(own.draft, { name: own.draft.name, slug: own.slug }) } });
+    }
     const entry = getEntryDetail("monsters", body.slug);
     if (!entry) {
       return Response.json(
@@ -182,9 +199,19 @@ export async function POST(
     if (stats.printed) {
       stats.printed.source = { name: entry.name, document: documentTitle(entry.documentSlug), ...(page ? { rulebook: page } : {}) };
     }
-    const draft = draftFromStats(body.name ?? entry.name, stats);
+    // Through the same check a save goes through, so a field the check
+    // rounds or clips is not called a change the author made.
+    const checked = checkMonsterDraft({ name: body.name ?? entry.name, ...draftFromStats(entry.name, stats).stats });
+    if ("error" in checked) {
+      return Response.json({ error: checked.error }, { status: 400 });
+    }
+    const draft = checked.draft;
+    const origin = originOf(draft, { name: entry.name, document: documentTitle(entry.documentSlug), slug: entry.slug, ...(page ? { rulebook: page } : {}) });
+    if (body.preview) {
+      return Response.json({ preview: { draft, desc: "", readout: readMonster(draft), origin } });
+    }
     return Response.json(
-      { monster: createHomebrewMonster(context.user.id, draft, "") },
+      { monster: createHomebrewMonster(context.user.id, draft, "", { origin }) },
       { status: 201 },
     );
   }
@@ -194,7 +221,7 @@ export async function POST(
     return Response.json({ error: checked.error }, { status: 400 });
   }
   return Response.json(
-    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc) },
+    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body)) },
     { status: 201 },
   );
 }

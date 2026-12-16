@@ -275,7 +275,7 @@ test("a lazy step survives an absent anchor; a plain one does not", () => {
 // The tools of a workshop, as the shell lists them.
 const SYSTEMS = [
   "world", "storyboard", "party", "maps", "region", "encounters", "cast",
-  "factions", "bestiary", "homebrew", "lore", "tables", "rules", "plugin", "share",
+  "factions", "bestiary", "homebrew", "lore", "tables", "themes", "rules", "plugin", "share",
 ];
 
 test("every workshop tool has a tour that opens on the rail and ends on help, and a guide", () => {

@@ -104,9 +104,13 @@ function spellSting(damageType: string | undefined): string {
     case "radiant":
       return "spell_radiant";
     case "necrotic":
-    case "poison":
-    case "acid":
       return "spell_dark";
+    case "poison":
+      return "spell_poison";
+    case "acid":
+      return "spell_acid";
+    case "psychic":
+      return "spell_psychic";
     default:
       return "magic_cast";
   }
@@ -349,7 +353,7 @@ export function planTeleportFx(input: { from: XY; to: XY; tokenId?: string }): F
     to: input.to,
     ...(input.tokenId ? { fromTokenId: input.tokenId, toTokenId: input.tokenId } : {}),
     outcome: "hit",
-    sting: "magic_cast",
+    sting: "teleport",
     numbers: "all",
     at: Date.now(),
   };

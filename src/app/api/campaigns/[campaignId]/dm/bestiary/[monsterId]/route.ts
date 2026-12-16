@@ -4,6 +4,7 @@ import { checkMonsterDraft } from "@/lib/bestiary/monster-draft";
 import {
   deleteHomebrewMonster,
   getHomebrewMonster,
+  historyFrom,
   updateHomebrewMonster,
 } from "@/lib/bestiary/homebrew-monsters";
 
@@ -19,6 +20,10 @@ export const dynamic = "force-dynamic";
 const patchSchema = z.object({
   draft: z.unknown(),
   desc: z.string().trim().max(8_000).default(""),
+  // Where a copy came from and what was adjusted (origin-logic.ts), checked
+  // there. Left out, the stored ones stay.
+  origin: z.unknown().optional(),
+  adjust: z.unknown().optional(),
 });
 
 export async function GET(
@@ -58,6 +63,7 @@ export async function PATCH(
     monsterId,
     checked.draft,
     parsed.data.desc,
+    historyFrom(parsed.data),
   );
   return monster
     ? Response.json({ monster })

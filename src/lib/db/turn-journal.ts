@@ -70,6 +70,7 @@ export const OUTSIDE_TABLES: Readonly<Record<string, string>> = {
   friends: "accounts",
   user_blocks: "accounts",
   homebrew_entries: "the homebrew library",
+  homebrew_versions: "the homebrew library",
   private_homebrew: "the homebrew library",
   library_characters: "a player's library",
   library_personalities: "a player's library",

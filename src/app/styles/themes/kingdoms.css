@@ -3,12 +3,12 @@
   /* The night palette again, in either brightness: what a painting carries
      (the title screen's top fold) stays night in the day theme too.
      scripts/test-appearance.mjs holds it equal to the dark block. */
-  --theme-night-background: #0b1428;
+  --theme-night-background: #0a1536;
   --theme-night-foreground: #f1ebdb;
-  --theme-night-stone-950: #101b30;
-  --theme-night-stone-900: #18263d;
-  --theme-night-stone-800: #26354c;
-  --theme-night-stone-700: #3a4a61;
+  --theme-night-stone-950: #0e1c40;
+  --theme-night-stone-900: #152752;
+  --theme-night-stone-800: #223664;
+  --theme-night-stone-700: #364a78;
   --theme-night-stone-600: #738096;
   --theme-night-stone-500: #a1aabb;
   --theme-night-stone-400: #bac1cc;
@@ -42,12 +42,12 @@
   --appearance-corner: 0.25rem;
 }
 [data-appearance="kingdoms"][data-theme="dark"] {
-  --background: #0b1428;
+  --background: #0a1536;
   --foreground: #f1ebdb;
-  --color-stone-950: #101b30;
-  --color-stone-900: #18263d;
-  --color-stone-800: #26354c;
-  --color-stone-700: #3a4a61;
+  --color-stone-950: #0e1c40;
+  --color-stone-900: #152752;
+  --color-stone-800: #223664;
+  --color-stone-700: #364a78;
   --color-stone-600: #738096;
   --color-stone-500: #a1aabb;
   --color-stone-400: #bac1cc;
@@ -67,9 +67,11 @@
   --color-amber-100: #e7efff;
   --color-amber-50: #f5f8ff;
   --material-metal: #ebd49b;
-  --material-panel-wash: linear-gradient(#192942ed, #101d33f5);
-  --material-control-wash: linear-gradient(#263b5de8, #162a48f2);
-  --material-body-wash: linear-gradient(#0b1428f2, #0b1428f2);
+  --material-panel-wash: linear-gradient(#142a62c2, #0c1c48d1);
+  --material-control-wash: linear-gradient(#1f3c7fd9, #132c63e6);
+  --material-body-wash: linear-gradient(#0a1536db, #081230e6);
+  /* Reading panels keep a whisper of the cloth; the colour holds if the image fails. */
+  --material-inset: linear-gradient(#0e1c40c7, #0c1838d1), var(--theme-art-texture) center / 620px #0e1c40;
 }
 [data-appearance="kingdoms"][data-theme="light"] {
   --background: #f3eddd;
@@ -122,6 +124,11 @@ html[data-appearance="kingdoms"] .theme-table .cine-fight-hand .hand-label {
 }
 html[data-appearance="kingdoms"] .theme-table .cine-fight-hand .hand-hint {
   color: #f1e6d3;
+}
+/* By candlelight the titles and small labels are gilt, as the frame is; the
+   accent stays blue, since its dark shades turn chosen pills olive on blue. */
+html[data-appearance="kingdoms"][data-theme="dark"][data-theme-base] :is(.gold-title, .eyebrow) {
+  color: #f0d594;
 }
 /* Ambient motes and moving contours compete with the manuscript materials.
    Only the decorative canvas directly under body is the app backdrop. */
