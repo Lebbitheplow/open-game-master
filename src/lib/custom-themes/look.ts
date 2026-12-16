@@ -39,7 +39,7 @@ export type CustomThemeLook = {
 
 // The picture each slot ends up with. The player's own picture also takes the
 // place of the original's daytime one, which was painted to match what it
-// replaced; and the original's separate lower corner goes with its corner.
+// replaced; and the original's separate lower corners go with its corner.
 export function customThemeArt(definition: CustomThemeDefinition): Pick<AppearanceDefinition, "art" | "artDay" | "cornerScale" | "frameSlice"> {
   const original: AppearanceDefinition = appearanceDefinition(definition.base);
   const art: ThemeArt = { ...original.art };
@@ -58,8 +58,10 @@ export function customThemeArt(definition: CustomThemeDefinition): Pick<Appearan
   }
   const ownCorner = Boolean(definition.art.corner || definition.artDay.corner);
   if (ownCorner) {
-    delete art.cornerLower;
-    delete artDay.cornerLower;
+    for (const set of [art, artDay]) {
+      delete set.cornerLower;
+      delete set.cornerLowerLobby;
+    }
   }
   return {
     art,

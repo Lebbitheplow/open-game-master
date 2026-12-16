@@ -116,14 +116,17 @@ html[data-theme-recolored="true"][data-appearance][data-theme] .theme-table .cin
    original's painting. */
 [data-theme-own~="frame"][data-appearance][data-theme] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 24px; }
 [data-theme-own~="frame"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 26px; }
-/* Its own corner: the shared sizes, for the same reason. */
+/* Its own corner: the shared sizes, for the same reason, and in all four
+   places: Meltdown gives the lobby's lower two another piece. */
 [data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface] {
+  --theme-corner-lower-image: inherit;
   --theme-table-corner-size: 80px;
   --theme-table-corner-size-small: 36px;
   --theme-lobby-corner-size: 196px;
   --theme-lobby-corner-size-small: 112px;
 }
-[data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"] > span { width: var(--theme-lobby-corner-size); height: var(--theme-lobby-corner-size); }
+[data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface] > span { margin: 2px; }
+[data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"] > span { margin: 0; width: var(--theme-lobby-corner-size); height: var(--theme-lobby-corner-size); }
 @media (max-width: 540px) {
   [data-theme-own~="frame"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 12px; }
   [data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"] > span { width: var(--theme-lobby-corner-size-small); height: var(--theme-lobby-corner-size-small); }
