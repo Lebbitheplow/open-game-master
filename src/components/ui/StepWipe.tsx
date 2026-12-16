@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useLowEffects } from "@/lib/effects-mode";
+import { useLowEffects, prefersReducedMotion } from "@/lib/effects-mode";
 
 // The wipe between two steps of a paced flow: the pane dims, a gold beam
 // streaks through a ring, and the step changes underneath while it is dark.
@@ -24,10 +24,6 @@ export function StepWipe({ active }: { active: boolean }) {
       <div className="step-wipe-ring" />
     </div>
   );
-}
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 // Drives a StepWipe: `run(swap)` starts the wipe and calls `swap` once the

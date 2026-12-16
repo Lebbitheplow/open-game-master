@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { LucideIcon } from "lucide-react";
 import type { XY } from "@/lib/battlemap/types";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The small parts of TerrainCanvas that are not its pointer logic: the zoom
 // limits and their clamp, the corner buttons, and the image loader. Apart only
@@ -63,7 +64,7 @@ export function useImage(path: string) {
 // ---- motion laid over the canvas ----
 
 export function calmMotion(): boolean {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.effects === "low";
+  return prefersReducedMotion() || document.documentElement.dataset.effects === "low";
 }
 
 // Marching ants round the selection. An SVG in tile units stretched over the

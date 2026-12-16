@@ -13425,7 +13425,20 @@
     "” or open the invite link they send you.": "» или откройте присланную вам ссылку-приглашение.",
     "•••••••• (saved, leave blank to keep it)": "•••••••• (сохранён, оставьте пустым, чтобы сохранить его)",
     "•••••••• (set)": "•••••••• (задано)",
-    "✓ Selected": "✓ Выбрано"
+    "✓ Selected": "✓ Выбрано",
+    "Kept on this device: the theme, text size, motion and reading font.": "Хранится на этом устройстве: тема, размер текста, анимация и шрифт для чтения.",
+    "Text size": "Размер текста",
+    "The page grows with the text. Maps and the board keep their own size.": "Страница растёт вместе с текстом. Карты и поле сохраняют свой размер.",
+    "Motion": "Анимация",
+    "Reading font": "Шрифт для чтения",
+    "Your device asks for less motion, so the app stays still until that setting is off. Hits, numbers and turns still show.": "Ваше устройство просит меньше анимации, поэтому приложение остаётся неподвижным, пока эта настройка включена. Попадания, числа и ходы по-прежнему показываются.",
+    "Nothing slides, spins or flies: changes appear at once or with a short fade, and dice show their result without the throw. Hits, numbers and turns still show.": "Ничего не скользит, не вращается и не летает: изменения появляются сразу или с коротким затуханием, а кубики показывают результат без броска. Попадания, числа и ходы по-прежнему показываются.",
+    "Lighter on this device, which reports little memory: the board's particles, weather and breathing auras are off. Hits, numbers and rings still play.": "Облегчено на этом устройстве, у которого мало памяти: частицы, погода и дышащие ауры на поле выключены. Попадания, числа и кольца по-прежнему видны.",
+    "The board's particles, weather and breathing auras are off, which is easier on an old phone. Hits, numbers and rings still play.": "Частицы, погода и дышащие ауры на поле выключены, так легче старому телефону. Попадания, числа и кольца по-прежнему видны.",
+    "Full on this device: the board's weather and auras, and the page's own movement.": "Полная анимация на этом устройстве: погода и ауры на поле и собственное движение страницы.",
+    "Everything moves: the board's weather and auras, and the page's own movement.": "Всё движется: погода и ауры на поле и собственное движение страницы.",
+    "Titles and the story use the plain letters of the rest of the app.": "Заголовки и история набраны простыми буквами, как остальное приложение.",
+    "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Гравированные заглавные для заголовков и книжный шрифт для истории. «Простой» использует более простые буквы везде."
   },
   "contexts": {
     " and ": {
@@ -16032,6 +16045,21 @@
     },
     "•••••••• (set)": {
       "ai.keySet": "•••••••• (задан)"
+    },
+    "Full": {
+      "display.motion.full": "Полная"
+    },
+    "Lighter": {
+      "display.motion.lighter": "Облегчённая"
+    },
+    "Still": {
+      "display.motion.still": "Без движения"
+    },
+    "Book": {
+      "display.lettering.book": "Книжный"
+    },
+    "Plain": {
+      "display.lettering.plain": "Простой"
     }
   },
   "plurals": {

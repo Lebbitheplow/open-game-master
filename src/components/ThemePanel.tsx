@@ -3,6 +3,7 @@
 import * as RadixDialog from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { AppearancePicker } from "@/components/AppearancePicker";
+import { DisplayOptions } from "@/components/DisplayOptions";
 import { returnFocus } from "@/components/ui/return-focus";
 import { useT } from "@/lib/locale";
 import { setThemePanelOpen, useThemePanel } from "@/lib/theme-mode";
@@ -12,7 +13,9 @@ import { setThemePanelOpen, useThemePanel } from "@/lib/theme-mode";
 // hid the very thing it changed, so comparing two themes meant closing and
 // reopening it. It is not modal: the page behind stays in view and scrolls,
 // and only Escape or its own close button dismisses it. Mounted once in the
-// root layout; the account menu and the lobby open it.
+// root layout; the account menu and the lobby open it. Text size, motion and
+// the reading font sit under the themes, so a reader who cannot read the
+// table fixes it there, watching the table change.
 export function ThemePanel() {
   const t = useT();
   const { open } = useThemePanel();
@@ -37,6 +40,7 @@ export function ThemePanel() {
             </RadixDialog.Close>
           </div>
           <AppearancePicker layout="panel" />
+          <DisplayOptions />
         </RadixDialog.Content>
       </RadixDialog.Portal>
     </RadixDialog.Root>

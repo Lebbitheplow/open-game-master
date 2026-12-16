@@ -8,6 +8,7 @@ import { useLocale, useT, odmLocaleHeaders } from "@/lib/locale";
 import type { RulebookContents as Contents, RulebookPageResponse } from "@/lib/rulebook/types";
 import { RulebookContents, type OpenFromContents } from "./RulebookContents";
 import { RulebookPage } from "./RulebookPage";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The rulebook as a book: a leather binding with gold tooling, the contents
 // on the left-hand page and the text on the right, and a leaf that turns
@@ -28,7 +29,7 @@ type Turn = "forward" | "back";
 
 function still(): boolean {
   return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.effects === "low"
+    prefersReducedMotion() || document.documentElement.dataset.effects === "low"
   );
 }
 

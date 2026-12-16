@@ -12423,7 +12423,20 @@
     "Magical Tinkering": "Büyüsel Tamircilik",
     ", ": ", ",
     "{count} at level 1": "1. seviyede {count}",
-    "6 at level 1 + 2 a level after = {count}": "1. seviyede 6 + sonraki her seviyede 2 = {count}"
+    "6 at level 1 + 2 a level after = {count}": "1. seviyede 6 + sonraki her seviyede 2 = {count}",
+    "Kept on this device: the theme, text size, motion and reading font.": "Bu cihazda saklanır: tema, metin boyutu, hareket ve okuma yazı tipi.",
+    "Text size": "Metin boyutu",
+    "The page grows with the text. Maps and the board keep their own size.": "Sayfa metinle birlikte büyür. Haritalar ve oyun tahtası kendi boyutlarını korur.",
+    "Motion": "Hareket",
+    "Reading font": "Okuma yazı tipi",
+    "Your device asks for less motion, so the app stays still until that setting is off. Hits, numbers and turns still show.": "Cihazınız daha az hareket istiyor, bu yüzden bu ayar kapanana kadar uygulama durgun kalır. İsabetler, sayılar ve sıralar yine gösterilir.",
+    "Nothing slides, spins or flies: changes appear at once or with a short fade, and dice show their result without the throw. Hits, numbers and turns still show.": "Hiçbir şey kaymaz, dönmez ya da uçmaz: değişiklikler hemen ya da kısa bir geçişle belirir ve zarlar atılmadan sonucu gösterir. İsabetler, sayılar ve sıralar yine gösterilir.",
+    "Lighter on this device, which reports little memory: the board's particles, weather and breathing auras are off. Hits, numbers and rings still play.": "Az bellek bildiren bu cihazda daha hafif: tahtanın parçacıkları, havası ve nefes alan auraları kapalı. İsabetler, sayılar ve halkalar yine oynar.",
+    "The board's particles, weather and breathing auras are off, which is easier on an old phone. Hits, numbers and rings still play.": "Tahtanın parçacıkları, havası ve nefes alan auraları kapalı; bu eski bir telefonu rahatlatır. İsabetler, sayılar ve halkalar yine oynar.",
+    "Full on this device: the board's weather and auras, and the page's own movement.": "Bu cihazda tam: tahtanın havası ve auraları, sayfanın kendi hareketi.",
+    "Everything moves: the board's weather and auras, and the page's own movement.": "Her şey hareket eder: tahtanın havası ve auraları, sayfanın kendi hareketi.",
+    "Titles and the story use the plain letters of the rest of the app.": "Başlıklar ve hikâye, uygulamanın geri kalanındaki sade harfleri kullanır.",
+    "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Başlıklar için oyma büyük harfler, hikâye için kitap yazı tipi. Sade her yerde daha basit harfler kullanır."
   },
   "contexts": {
     "Cover": {
@@ -15018,6 +15031,21 @@
     },
     "Shifting": {
       "builder.lineage.trait": "Biçim Kayması"
+    },
+    "Full": {
+      "display.motion.full": "Tam"
+    },
+    "Lighter": {
+      "display.motion.lighter": "Hafif"
+    },
+    "Still": {
+      "display.motion.still": "Durgun"
+    },
+    "Book": {
+      "display.lettering.book": "Kitap"
+    },
+    "Plain": {
+      "display.lettering.plain": "Sade"
     }
   },
   "plurals": {

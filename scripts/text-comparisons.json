@@ -38,6 +38,8 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/motion-still.ts#str-eq": [["key",1,"the rule type, compared to the media rule's own type so only media conditions are rewritten (Motion: Still)"]],
+    "lib/motion-still.ts#re-word": [["key",3,"a stylesheet's media condition: the CSS feature prefers-reduced-motion and its values, matched as CSS writes them (Motion: Still)"]],
     "lib/portrait-prompt.ts#str-key": [["key",1,"a species' size as stored, for its stature words (issue 1375)"]],
     "lib/db/species-picture-travel.ts#str-eq": [["key",3,"homebrew kinds as stored (issue 1375)"]],
     "app/workshop/homebrew/SpeciesPictures.tsx#str-eq": [["key",5,"UI: a painting's state names and the fixed look keys (issue 1375)"]],
@@ -2318,7 +2320,7 @@
     "lib/dm/zone-triggers.ts#toLowerCase": [["key",4,"condition labels (engine vocabulary); a zone's spell name against the engine's held-spell names"]],
     "lib/dm/zone-triggers.ts#toUpperCase": [["display",2,"ability abbreviation shown"]],
     "lib/dm/zone-walls.ts#toUpperCase": [["display",1,"an SRD spell name title-cased"]],
-    "lib/effects-mode.ts#str-eq": [["key",3,"stored setting values"]],
+    "lib/effects-mode.ts#str-eq": [["key",5,"stored setting values, and the marks Motion lays on <html> as written"]],
     "lib/embeddings.ts#re-word": [["english-source",1,"the embedding library's own English error message"]],
     "lib/embeddings.ts#toLowerCase": [["key",1,"setting value"]],
     "lib/event-audience.ts#str-key": [["key",1,"event type ids"]],
@@ -2983,7 +2985,7 @@
     "lib/text-models.ts#toLowerCase": [["key",4,"model ids"]],
     "lib/theme-arrival/arrivals.ts#str-key": [["key",1,"arrival ids, read by the id each theme names (fixed choice)"]],
     "lib/theme-arrival/run.ts#str-eq": [["key",1,"the CSS transform none sentinel in a computed style"]],
-    "lib/theme-mode.ts#str-eq": [["key",4,"stored theme values and CSS artwork none sentinels; these are fixed display tokens, never human-written text"]],
+    "lib/theme-mode.ts#str-eq": [["key",6,"stored theme and reading-font values and CSS artwork none sentinels; these are fixed display tokens, never human-written text"]],
     "lib/tours/logic.ts#str-eq": [["key",1,"the fixed interface locale id that selects the French tour fields; never displayed or player-written text"]],
     "lib/tours/account-logic.ts#str-eq": [["key",1,"stored tour state"]],
     "lib/tours/registry.ts#str-key": [["key",2,"tour ids, for the version and the edition each tour is at"]],

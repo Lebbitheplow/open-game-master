@@ -432,6 +432,20 @@ html[data-theme="light"] {
   color-scheme: light;
 }
 
+/* Reading font: Plain (Settings > Appearance, src/lib/theme-mode.ts). The
+   engraved display face and the story's book serif give way to the
+   interface's own face, everywhere either is used. Set on <body>, below the
+   font classes on <html>, so <html> still holds the book faces for the
+   picker's sample of them (--font-book-display). Portals render into <body>
+   and follow. */
+html {
+  --font-book-display: var(--font-display);
+}
+html[data-lettering="plain"] body {
+  --font-display: var(--font-ui);
+  --font-source-serif: var(--font-ui);
+}
+
 body {
   background:
     radial-gradient(ellipse 80% 50% at 50% -10%, rgba(76, 60, 130, 0.28), transparent 65%),

@@ -12140,7 +12140,20 @@
     "Great Weapon Fighting": "Great Weapon Fighting",
     "Artificer": "Artificer",
     "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.": "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.",
-    "Magical Tinkering": "Magical Tinkering"
+    "Magical Tinkering": "Magical Tinkering",
+    "Kept on this device: the theme, text size, motion and reading font.": "Se guarda en este dispositivo: el tema, el tamaño del texto, el movimiento y la fuente de lectura.",
+    "Text size": "Tamaño del texto",
+    "The page grows with the text. Maps and the board keep their own size.": "La página crece con el texto. Los mapas y el tablero mantienen su propio tamaño.",
+    "Motion": "Movimiento",
+    "Reading font": "Fuente de lectura",
+    "Your device asks for less motion, so the app stays still until that setting is off. Hits, numbers and turns still show.": "Tu dispositivo pide menos movimiento, así que la aplicación se queda quieta mientras ese ajuste esté activo. Los golpes, los números y los turnos se siguen mostrando.",
+    "Nothing slides, spins or flies: changes appear at once or with a short fade, and dice show their result without the throw. Hits, numbers and turns still show.": "Nada se desliza, gira ni vuela: los cambios aparecen al instante o con un fundido breve, y los dados muestran su resultado sin la tirada. Los golpes, los números y los turnos se siguen mostrando.",
+    "Lighter on this device, which reports little memory: the board's particles, weather and breathing auras are off. Hits, numbers and rings still play.": "Más ligero en este dispositivo, que indica poca memoria: las partículas, el clima y las auras que respiran del tablero están desactivados. Los golpes, los números y los anillos se siguen mostrando.",
+    "The board's particles, weather and breathing auras are off, which is easier on an old phone. Hits, numbers and rings still play.": "Las partículas, el clima y las auras que respiran del tablero están desactivados, lo que alivia a un teléfono antiguo. Los golpes, los números y los anillos se siguen mostrando.",
+    "Full on this device: the board's weather and auras, and the page's own movement.": "Completo en este dispositivo: el clima y las auras del tablero, y el movimiento propio de la página.",
+    "Everything moves: the board's weather and auras, and the page's own movement.": "Todo se mueve: el clima y las auras del tablero, y el movimiento propio de la página.",
+    "Titles and the story use the plain letters of the rest of the app.": "Los títulos y la historia usan las letras sencillas del resto de la aplicación.",
+    "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Mayúsculas grabadas para los títulos y una letra de libro para la historia. Sencilla usa letras más simples en todas partes."
   },
   "contexts": {
     "Arcane": {
@@ -14005,6 +14018,21 @@
     },
     "Greed gets the better of me when there is treasure in sight.": {
       "builder.persona.suggestion": "Greed gets the better of me when there is treasure in sight."
+    },
+    "Full": {
+      "display.motion.full": "Completo"
+    },
+    "Lighter": {
+      "display.motion.lighter": "Ligero"
+    },
+    "Still": {
+      "display.motion.still": "Quieto"
+    },
+    "Book": {
+      "display.lettering.book": "Libro"
+    },
+    "Plain": {
+      "display.lettering.plain": "Sencilla"
     }
   },
   "plurals": {

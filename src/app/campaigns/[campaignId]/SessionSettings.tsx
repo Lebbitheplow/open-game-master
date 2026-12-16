@@ -20,6 +20,7 @@ import { EditCampaignDialog } from "@/app/campaigns/[campaignId]/EditCampaignDia
 import { GameSettingsPanel } from "@/app/campaigns/[campaignId]/GameSettingsPanel";
 import { RulesPanel } from "@/app/campaigns/[campaignId]/RulesPanel";
 import { StoryAiPanel } from "@/app/campaigns/[campaignId]/StoryAiPanel";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // Settings tab of the session side panel. Two authorities meet here: campaign
 // details belong to the lead (the PATCH /api/campaigns/[id] gate), while game
@@ -85,7 +86,7 @@ export function SessionSettings({
             key={stop.id}
             type="button"
             onClick={() => {
-              const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              const calm = prefersReducedMotion();
               document.getElementById(stop.id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
             }}
             className="motion-press inline-flex min-h-8 items-center gap-1.5 rounded-full border border-stone-700/70 py-0.5 pl-1 pr-2.5 text-xs text-stone-300 hover:border-amber-500/40 hover:text-amber-100"

@@ -12140,7 +12140,20 @@
     "Great Weapon Fighting": "Great Weapon Fighting",
     "Artificer": "Artificer",
     "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.": "You prepare a small list and cast with Intelligence, using your tools as a focus. Your infusions matter as much as your spells.",
-    "Magical Tinkering": "Magical Tinkering"
+    "Magical Tinkering": "Magical Tinkering",
+    "Kept on this device: the theme, text size, motion and reading font.": "Auf diesem Gerät gespeichert: Design, Textgröße, Bewegung und Leseschrift.",
+    "Text size": "Textgröße",
+    "The page grows with the text. Maps and the board keep their own size.": "Die Seite wächst mit dem Text. Karten und das Spielbrett behalten ihre eigene Größe.",
+    "Motion": "Bewegung",
+    "Reading font": "Leseschrift",
+    "Your device asks for less motion, so the app stays still until that setting is off. Hits, numbers and turns still show.": "Dein Gerät verlangt weniger Bewegung, daher bleibt die App ruhig, bis diese Einstellung aus ist. Treffer, Zahlen und Züge werden weiterhin angezeigt.",
+    "Nothing slides, spins or flies: changes appear at once or with a short fade, and dice show their result without the throw. Hits, numbers and turns still show.": "Nichts gleitet, dreht sich oder fliegt: Änderungen erscheinen sofort oder mit kurzer Überblendung, und Würfel zeigen ihr Ergebnis ohne Wurf. Treffer, Zahlen und Züge werden weiterhin angezeigt.",
+    "Lighter on this device, which reports little memory: the board's particles, weather and breathing auras are off. Hits, numbers and rings still play.": "Leichter auf diesem Gerät, das wenig Speicher meldet: Partikel, Wetter und atmende Auren auf dem Spielbrett sind aus. Treffer, Zahlen und Ringe werden weiterhin gezeigt.",
+    "The board's particles, weather and breathing auras are off, which is easier on an old phone. Hits, numbers and rings still play.": "Partikel, Wetter und atmende Auren auf dem Spielbrett sind aus, was ein altes Telefon schont. Treffer, Zahlen und Ringe werden weiterhin gezeigt.",
+    "Full on this device: the board's weather and auras, and the page's own movement.": "Voll auf diesem Gerät: Wetter und Auren auf dem Spielbrett und die Bewegung der Seite selbst.",
+    "Everything moves: the board's weather and auras, and the page's own movement.": "Alles bewegt sich: Wetter und Auren auf dem Spielbrett und die Bewegung der Seite selbst.",
+    "Titles and the story use the plain letters of the rest of the app.": "Titel und Geschichte nutzen die schlichten Buchstaben der übrigen App.",
+    "Engraved capitals for titles and a book face for the story. Plain uses simpler letters everywhere.": "Gravierte Großbuchstaben für Titel und eine Buchschrift für die Geschichte. Schlicht nutzt überall einfachere Buchstaben."
   },
   "contexts": {
     "autumn": {
@@ -14005,6 +14018,21 @@
     },
     "Greed gets the better of me when there is treasure in sight.": {
       "builder.persona.suggestion": "Greed gets the better of me when there is treasure in sight."
+    },
+    "Full": {
+      "display.motion.full": "Voll"
+    },
+    "Lighter": {
+      "display.motion.lighter": "Leichter"
+    },
+    "Still": {
+      "display.motion.still": "Ruhig"
+    },
+    "Book": {
+      "display.lettering.book": "Buch"
+    },
+    "Plain": {
+      "display.lettering.plain": "Schlicht"
     }
   },
   "plurals": {

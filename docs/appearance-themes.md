@@ -19,7 +19,8 @@ written story theme. A player can use Woodland in either day or night mode.
 | Piece | Location | Responsibility |
 | --- | --- | --- |
 | Catalog | `src/lib/appearance-themes.ts` | IDs, names, symbols, genre associations, base style, corner crop and artwork slots, with optional day artwork |
-| Preferences | `src/lib/theme-mode.ts` | Campaign choice, personal override, brightness, scale and root artwork variables |
+| Preferences | `src/lib/theme-mode.ts` | Campaign choice, personal override, brightness, text size, reading font and root artwork variables |
+| Display options | `src/components/DisplayOptions.tsx`, `src/lib/effects-mode.ts`, `src/lib/motion-still.ts` | Text size, Motion and Reading font under the picker in Settings, the theme panel and the apps' Settings. Pixel font sizes become rem at build (`scripts/postcss-font-rem.mjs`), so Text size reaches them; Still opens the sheets' reduced-motion blocks as the device's own setting would |
 | Picker | `src/components/AppearancePicker.tsx` | One picker for both choices: the reader's own screen and, for whoever steers the story, the whole table (saved through the existing settings schema). Catalog-driven cards with independent day/night previews, and a shortlist of the themes that suit the table's genre (`genreShortlist()`, from each entry's `suits` and `genres`) |
 | Theme panel | `src/components/ThemePanel.tsx`, `ThemePanelHost.tsx` | The picker as a panel beside the page (a sheet on a phone), not a dialog over it: a pick restyles the page in view. Not modal; Escape or its close button dismisses it. Opened by the account menu's Appearance, the lobby's Theme button and the Atmosphere row in table settings; loaded on first open |
 | Base palettes | `src/app/styles/themes/<id>.css` | Complete light and dark color sets |
@@ -355,8 +356,9 @@ What plays and what does not:
 - It does not play when a page loads, when a table is opened or left, when
   the system turns to night on "Match device", or for a change made in
   another tab. Those lay the look at once, as before.
-- A reader who asks their device for less motion, and a device on the low
-  effects mode (`src/lib/effects-mode.ts`), gets a plain 280 ms fade.
+- A reader who asks their device for less motion, or picks Motion: Still
+  or Lighter in Settings (`src/lib/effects-mode.ts`), gets a plain 280 ms
+  fade.
 - A browser without View Transitions gets the plain swap.
 - A press during an arrival ends it at once and reaches what was under it, so
   trying one theme after another never waits on the last one.
