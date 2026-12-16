@@ -40,6 +40,9 @@
   "sites": {
     "lib/motion-still.ts#str-eq": [["key",1,"the rule type, compared to the media rule's own type so only media conditions are rewritten (Motion: Still)"]],
     "lib/motion-still.ts#re-word": [["key",3,"a stylesheet's media condition: the CSS feature prefers-reduced-motion and its values, matched as CSS writes them (Motion: Still)"]],
+    "lib/workshop/fight-sim-kit-logic.ts#str-key": [["key",1,"a save's ability by its six fixed codes, as a Hand card or a stat block holds it"]],
+    "lib/workshop/fight-sim-logic.ts#str-eq": [["key",1,"the simulator's own fixed choices: a turn's kind, a fight's result, a card's cost"]],
+    "lib/workshop/fight-condition-logic.ts#str-list": [["key",1,"the three moments a test party starts at, a fixed choice"]],
     "lib/portrait-prompt.ts#str-key": [["key",1,"a species' size as stored, for its stature words (issue 1375)"]],
     "lib/db/species-picture-travel.ts#str-eq": [["key",3,"homebrew kinds as stored (issue 1375)"]],
     "app/workshop/homebrew/SpeciesPictures.tsx#str-eq": [["key",5,"UI: a painting's state names and the fixed look keys (issue 1375)"]],

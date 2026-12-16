@@ -528,23 +528,20 @@ export function settleHeldGear(campaignId: string): CharacterSheet[] {
   return changed;
 }
 
-export function createSheet(
+// What a sheet holds once it sits at a table, beyond what it was built
+// with: its class features and racial traits for the level, the counters
+// they size, the gear in hand and the armor class that gear gives.
+// createSheet stores these; the workshop's fight simulator
+// (src/lib/workshop/fight-sim.ts) reads them for heroes it never seats, so
+// a simulated Fighter swings with the Extra Attack and Second Wind a test
+// table's would have. Reads the table's homebrew, writes nothing.
+export function seatedSheetParts(
   campaignId: string,
   userId: string,
   level: number,
   input: CreateSheetInput,
-  libraryCharacterId?: string | null,
-  // `companion`: a companion the storyteller plays, which keeps the old
-  // reading of its gear (src/lib/dm/held-default.ts).
-  options: { xp?: number; companion?: boolean } = {},
-): CharacterSheet {
-  const db = getDatabase();
-  const id = crypto.randomUUID();
-  const now = nowIso();
-  // A character of a level holds at least the experience that level takes
-  // (SRD 5.1, Character Advancement), so the next level costs what the table
-  // says and not the whole climb from nothing.
-  const xp = Math.max(XP_THRESHOLDS[Math.max(1, Math.min(20, level)) - 1] ?? 0, options.xp ?? 0);
+  options: { companion?: boolean } = {},
+) {
   // Every creation path lands here, so the SRD class features and racial
   // traits are always granted for the level the sheet actually starts at.
   // A multiclassed library character re-entering play grants per class.
@@ -621,6 +618,28 @@ export function createSheet(
         subclass: input.subclass,
         background: input.background,
       });
+
+  return { classList, features, resources, acOverride, equipment, ac };
+}
+
+export function createSheet(
+  campaignId: string,
+  userId: string,
+  level: number,
+  input: CreateSheetInput,
+  libraryCharacterId?: string | null,
+  // `companion`: a companion the storyteller plays, which keeps the old
+  // reading of its gear (src/lib/dm/held-default.ts).
+  options: { xp?: number; companion?: boolean } = {},
+): CharacterSheet {
+  const db = getDatabase();
+  const id = crypto.randomUUID();
+  const now = nowIso();
+  // A character of a level holds at least the experience that level takes
+  // (SRD 5.1, Character Advancement), so the next level costs what the table
+  // says and not the whole climb from nothing.
+  const xp = Math.max(XP_THRESHOLDS[Math.max(1, Math.min(20, level)) - 1] ?? 0, options.xp ?? 0);
+  const { classList, features, resources, acOverride, equipment, ac } = seatedSheetParts(campaignId, userId, level, input, options);
 
   db.prepare(
     `

@@ -17,7 +17,8 @@ import type { Monster } from "@/app/workshop/bestiary/types";
 // many swings, how quick) and whether the rating the block claims is the
 // rating the numbers support. Tapping a row hands it to the caller, which
 // opens the editor. Duplicate and delete stay on the row so a roster of
-// thirty can be pruned without opening any of them.
+// thirty can be pruned without opening any of them, and in the workshop so
+// does Test fight, which plays the creature against a party.
 //
 // The rating marker is the panel's own RatingLine, fed the readout the
 // server derived; nothing here recomputes a challenge rating.
@@ -35,6 +36,7 @@ export function MonsterRows({
   onOpen,
   onDuplicate,
   onDelete,
+  onTest,
 }: {
   monsters: Monster[];
   busy: boolean;
@@ -43,6 +45,10 @@ export function MonsterRows({
   onOpen: (monster: Monster) => void;
   onDuplicate: (monster: Monster) => void;
   onDelete: (monster: Monster) => void;
+  // In the workshop, on a host with the fight simulator: test this creature
+  // against a party with no prepared fight written for it
+  // (src/app/workshop/encounters/TestFightSheet.tsx).
+  onTest?: (monster: Monster) => void;
 }) {
   const head = useListHead(monsters, readMonster);
   const t = useT();
@@ -68,6 +74,7 @@ export function MonsterRows({
         // or long-press menu. Opening stays the row itself.
         const items: ContextMenuItem[] = [
           { id: "open", label: t("Open", { context: "action.open" }), glyph: "system-bestiary", onSelect: () => onOpen(monster) },
+          ...(onTest ? [{ id: "test", label: t("Test fight"), glyph: "tab-battle", onSelect: () => onTest(monster) } satisfies ContextMenuItem] : []),
           { id: "duplicate", label: t("Duplicate"), glyph: "ui-duplicate", disabled: busy, onSelect: () => onDuplicate(monster) },
           { id: "delete", label: t("Delete"), glyph: "ui-delete", tone: "danger", separated: true, onSelect: () => onDelete(monster) },
         ];

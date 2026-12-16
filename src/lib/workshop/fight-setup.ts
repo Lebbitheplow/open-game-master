@@ -171,6 +171,9 @@ export function saveTestAsSetup(test: Campaign, userId: string): Outcome<{ setup
   }
   const run = testFightRun(test.id);
   const source = run ? getEncounterTemplate(run.templateId) : null;
+  if (source?.campaignId === test.id) {
+    return { ok: false, error: "This test is of one creature from the bestiary, with no prepared fight to keep a set-up in. Put the creature in a prepared fight to save one." };
+  }
   const workshop = source ? getCampaignById(source.campaignId) : null;
   if (!run || !source || !workshop || workshop.kind !== "workshop") {
     return { ok: false, error: "The prepared fight this test was made from is gone from the workshop." };
