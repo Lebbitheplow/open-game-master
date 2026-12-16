@@ -224,11 +224,13 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "gaslight", name: "Gaslight", description: "Black iron railings, wet slate, and gas lamps burning gold in the fog.", icon: "lamp", suits: ["mystery"],
-    // The rail is a moulded bar of black cast iron with a gilt line and a riveted
-    // collar three times a side, which repeats along the page. It fills the outer
-    // 3.5% of the frame edge to edge, and so does the slice: a margin beside the
-    // iron shows as a grey strip along the rail.
-    frameSlice: 3.5,
+    // The rail is a moulded bar of black cast iron with a gilt line, filling the
+    // outer 5% of the frame edge to edge: a margin beside the iron shows as a
+    // grey strip. Each side holds one riveted collar and repeats along the page.
+    // A longer side with more collars repeats too few times to fit, and the
+    // browser stretches its rivets to ovals; closer collars would show from
+    // behind the lanterns' brackets.
+    frameSlice: 5,
     // Night is the street itself: wet slate for the page and the lamps burning
     // in the fog. A street lantern has an up, so the theme paints two corner
     // pieces: one hanging from the top rail, one standing on the bottom rail.
