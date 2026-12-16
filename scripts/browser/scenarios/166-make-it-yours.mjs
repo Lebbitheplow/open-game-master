@@ -22,7 +22,14 @@ export default {
     const kept = async () => (await monsters()).filter((monster) => !before.has(monster.id));
     const part = (testid) => page.locator(`${root}[data-testid="${testid}"], [role="dialog"] [data-testid="${testid}"]`).locator("visible=true").first();
     const button = (name) => page.getByRole("button", { name }).locator("visible=true").first();
-    const hasPack = ((await (await api.get(`${base}/api/content/monsters?q=owlbear&limit=5`)).json()).results ?? []).some((row) => row.name === "Owlbear");
+    const hasPack = ((await (await api.get(`${base}/api/content/monsters?q=owlbear&limit=5`)).json()).results ?? []).some((row) => row.name === "Owlbear" && !String(row.slug).startsWith("homebrew:"));
+    // A Make it yours link followed from a page already open, as a tap on
+    // one is: t.open settles a page by pressing Escape at what greets it,
+    // and that Escape closed the copy the link had just opened.
+    const follow = async (route) => {
+      await t.open(`/workshop/${id}?system=bestiary`);
+      await page.evaluate(({ to, app }) => (app ? window.odmShell.navigation.push(to) : window.history.pushState(null, "", to)), { to: route, app: t.app });
+    };
     const read = async (tab, query, name) => {
       await t.open("/reference");
       await t.tap(page.getByRole("button", { name: tab, exact: true }).or(page.getByRole("tab", { name: tab, exact: true })).or(page.getByRole("radio", { name: tab, exact: true })).locator("visible=true").first());
@@ -44,7 +51,7 @@ export default {
         const own = await api.post(bestiary, { data: { from: "cr", name: "Owlbear", cr: 3 } });
         const monster = (await own.json()).monster;
         before.add(monster.id);
-        await t.open(`/workshop/${id}?system=bestiary&copy=monster&slug=${encodeURIComponent(monster.slug)}&name=Owlbear`);
+        await follow(`/workshop/${id}?system=bestiary&copy=monster&slug=${encodeURIComponent(monster.slug)}&name=Owlbear`);
       }
       const bar = part("origin-bar");
       await eventually(() => bar.isVisible(), { timeoutMs: 30_000, label: "the copy open in the Bestiary" });
@@ -134,7 +141,11 @@ export default {
       }
 
       // ---- an item, the same way ----
-      await read("Items", "longsword", "Longsword");
+      // Without the pack the Reference lists no items; the workshop's
+      // catalog still has the bundled book's, so the link is opened as the
+      // Reference would write it.
+      if (hasPack) await read("Items", "longsword", "Longsword");
+      else await follow(`/workshop/${id}?system=homebrew&copy=item&slug=longsword&name=Longsword`);
       const item = page.getByRole("dialog").getByRole("textbox", { name: "Name", exact: true }).locator("visible=true").first();
       await eventually(async () => (await item.inputValue().catch(() => "")) === "Longsword Variant", { timeoutMs: 30_000, label: "the item's copy in its editor" });
       check((await page.getByTestId("copy-source").locator("visible=true").first().innerText()).includes("Longsword"), "and it says what it was copied from");

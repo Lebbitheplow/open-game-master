@@ -173,10 +173,19 @@ export function DmBestiaryPanel({
   useEffect(() => {
     // The shelf first: the copy's name must not be one already on it.
     if (!copySlug || !loaded) return;
-    dropQuery("copy", "slug", "name");
+    let live = true;
     void (async () => {
-      if (!(await create({ from: "monster", slug: copySlug, source: copyName }))) setBuilding(true);
+      const made = await create({ from: "monster", slug: copySlug, source: copyName });
+      // A page opened at this address mounts the panel again once its
+      // words arrive; dropped before the copy came back, the address was
+      // gone when the panel that stays read it, and nothing opened.
+      if (!live) return;
+      dropQuery("copy", "slug", "name");
+      if (!made) setBuilding(true);
     })();
+    return () => {
+      live = false;
+    };
     // The address is read once, then dropped.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [copySlug, loaded]);
