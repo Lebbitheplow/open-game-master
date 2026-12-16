@@ -109,3 +109,12 @@ promote a release, or set that variable, unless the maintainer asks for it.
 Before changing app themes, read [docs/appearance-themes.md](docs/appearance-themes.md).
 Use the central catalog, neutral theme hooks and shared ThemeOrnaments renderer.
 Run npm run test:appearance and the documented disposable browser preview.
+
+## Translations
+
+Before changing a catalog (`src/lib/i18n/*.json`), a translated rulebook, a
+name table, or adding a language, read [docs/translation.md](docs/translation.md).
+English is the key and the fallback; a machine translation with a glossary of
+the SRD's terms comes first and a person's line always wins over it; a
+translation changes words, not code; and no release waits on one. Run
+`npx vitest run scripts/test-i18n-gettext.mjs` after any catalog change.

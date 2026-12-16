@@ -135,6 +135,16 @@ artwork, the addon framework, settings and controls, releases.
    says the host has it. An older server then hides the control instead of
    breaking it.
 
+### A translation
+
+[docs/translation.md](../docs/translation.md) covers correcting a line,
+filling a language with a model, the SRD rulebook in another language and
+adding a new language. In short: English is the key and the fallback, a
+machine translation comes first and people correct it, a translation
+changes words and not code, and releases never wait on one. A new line of
+English you write goes through `t()` as a whole sentence (see
+[When you write new English](../docs/translation.md#when-you-write-new-english)).
+
 ### A new test suite
 
 - `scripts/test-<area>.mjs`. It passes when it finishes without throwing.
