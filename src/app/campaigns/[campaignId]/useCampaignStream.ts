@@ -225,7 +225,8 @@ export type CampaignState = {
   prepArc: boolean;
   // A test fight's workshop (issue 553, src/lib/workshop/test-fight.ts), for
   // the table's way back; null at every other table.
-  testFight: { workshopId: string; title: string } | null;
+  // `creature`: a test of one bestiary creature (src/lib/db/test-fights.ts).
+  testFight: { workshopId: string; title: string; creature?: boolean } | null;
   // What this seat may see and do, decided by the server
   // (src/lib/dm/viewer.ts). The client never re-derives it from ids, so a
   // control the server would refuse is never rendered in the first place.

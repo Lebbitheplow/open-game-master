@@ -19,6 +19,9 @@ import { MonsterBuildControls } from "@/app/workshop/bestiary/MonsterBuildContro
 import { MonsterEditor } from "@/app/workshop/bestiary/MonsterEditor";
 import { MonsterRows } from "@/app/workshop/bestiary/MonsterRows";
 import type { Found, Monster } from "@/app/workshop/bestiary/types";
+import { useTestFight } from "@/app/workshop/encounters/OpenTestFight";
+import { TestFightSheet } from "@/app/workshop/encounters/TestFightSheet";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 
@@ -45,15 +48,22 @@ export function DmBestiaryPanel({
   layout = "list",
   openOnArrival,
   onWorldEntry,
+  testFight,
 }: {
   campaignId: string;
   layout?: "list" | "rows";
+  // In the workshop: a creature's Test fight, which plays it against a
+  // party with no prepared fight written for it (the fight simulator).
+  testFight?: { workshopId: string };
   // In the workshop only: the monster to open on arrival, by id, and the way
   // to a World entry that links to it (src/app/workshop/world/WorldEntryLink.tsx).
   openOnArrival?: string | null;
   onWorldEntry?: (ref: string) => void;
 }) {
   const t = useT();
+  const simOffer = hostOffers(useCapabilities(), "fightSimulator");
+  const test = useTestFight(testFight && simOffer ? testFight.workshopId : null);
+  const [testing, setTesting] = useState<Monster | null>(null);
   const [monsters, setMonsters] = useState<Monster[]>([]);
   const [found, setFound] = useState<Found[]>([]);
   // The table's setting, for the boss plate on high-rating thumbnails.
@@ -310,9 +320,26 @@ export function DmBestiaryPanel({
               onOpen={open}
               onDuplicate={(monster) => void duplicate(monster)}
               onDelete={(monster) => void remove(monster)}
+              onTest={
+                testFight && simOffer
+                  ? (monster) => {
+                      test.reload();
+                      setTesting(monster);
+                    }
+                  : undefined
+              }
             />
           </Listed>
         </div>
+        {testFight && simOffer ? (
+          <TestFightSheet
+            workshopId={testFight.workshopId}
+            encounter={null}
+            creature={testing ? { ref: testing.slug, name: testing.draft.name } : null}
+            info={test.info}
+            onClose={() => setTesting(null)}
+          />
+        ) : null}
 
         <Sheet
           open={editorOpen && editor !== null}

@@ -23,7 +23,9 @@ export function TestFightBanner({
   runsIt,
 }: {
   campaignId: string;
-  source: { workshopId: string; title: string };
+  // `creature`: a test of one bestiary creature, which has no prepared
+  // fight to save a set-up to.
+  source: { workshopId: string; title: string; creature?: boolean };
   // Who runs the enemies: the AI DM, with the author steering from the GM
   // seat (issue 685), or the author from the DM seat.
   runsIt: "ai" | "person";
@@ -64,7 +66,7 @@ export function TestFightBanner({
           <Link href={back} className={bannerButtonClass()}>
             {t("Back to the workshop")}
           </Link>
-          <SaveSetupButton campaignId={campaignId} />
+          {source.creature ? null : <SaveSetupButton campaignId={campaignId} />}
           <TurnTraceButton campaignId={campaignId} />
           <TestDiceScript campaignId={campaignId} />
           <button type="button" disabled={busy} aria-busy={busy} onClick={() => void end()} className={bannerButtonClass(true)}>

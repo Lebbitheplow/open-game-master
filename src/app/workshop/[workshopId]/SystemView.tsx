@@ -200,7 +200,7 @@ export function SystemView({
             testFight={{ workshopId: workshop.id }}
           />
         ) : null}
-        {system === "bestiary" ? <DmBestiaryPanel campaignId={workshop.id} layout="rows" openOnArrival={openId} onWorldEntry={onWorldEntry} /> : null}
+        {system === "bestiary" ? <DmBestiaryPanel campaignId={workshop.id} layout="rows" openOnArrival={openId} onWorldEntry={onWorldEntry} testFight={{ workshopId: workshop.id }} /> : null}
         {system === "homebrew" ? (
           <HomebrewPanel
             campaignId={workshop.id}

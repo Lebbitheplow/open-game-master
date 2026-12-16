@@ -38,6 +38,9 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/workshop/fight-sim-kit-logic.ts#str-key": [["key",1,"a save's ability by its six fixed codes, as a Hand card or a stat block holds it"]],
+    "lib/workshop/fight-sim-logic.ts#str-eq": [["key",1,"the simulator's own fixed choices: a turn's kind, a fight's result, a card's cost"]],
+    "lib/workshop/fight-condition-logic.ts#str-list": [["key",1,"the three moments a test party starts at, a fixed choice"]],
     "lib/portrait-prompt.ts#str-key": [["key",1,"a species' size as stored, for its stature words (issue 1375)"]],
     "lib/db/species-picture-travel.ts#str-eq": [["key",3,"homebrew kinds as stored (issue 1375)"]],
     "app/workshop/homebrew/SpeciesPictures.tsx#str-eq": [["key",5,"UI: a painting's state names and the fixed look keys (issue 1375)"]],

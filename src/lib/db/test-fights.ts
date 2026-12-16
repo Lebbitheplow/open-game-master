@@ -58,17 +58,23 @@ export function allTestFightsOf(workshopId: string): string[] {
 }
 
 // The workshop a test table tests, for the table's own way back.
-export function testFightSource(campaignId: string): { workshopId: string; title: string } | null {
+// `creature`: the test is of one bestiary creature, whose fight was written
+// on the test table itself (test-fight.ts), so there is no prepared fight
+// to save the moment to and the banner offers no "Save as set-up".
+export function testFightSource(campaignId: string): { workshopId: string; title: string; creature?: true } | null {
   const row = getDatabase()
     .prepare(
-      `SELECT w.id, w.title FROM campaign_workshops cw
+      `SELECT w.id, w.title,
+              EXISTS (SELECT 1 FROM test_fight_runs r JOIN encounter_templates t ON t.id = r.template_id
+                       WHERE r.campaign_id = cw.campaign_id AND t.campaign_id = cw.campaign_id) AS creature
+         FROM campaign_workshops cw
          JOIN campaigns w ON w.id = cw.workshop_id AND w.kind = 'workshop'
          JOIN campaigns c ON c.id = cw.campaign_id AND c.kind = 'playtest'
         WHERE cw.campaign_id = ?
         LIMIT 1`,
     )
-    .get(campaignId) as { id: string; title: string } | undefined;
-  return row ? { workshopId: row.id, title: row.title } : null;
+    .get(campaignId) as { id: string; title: string; creature: number } | undefined;
+  return row ? { workshopId: row.id, title: row.title, ...(row.creature ? { creature: true as const } : {}) } : null;
 }
 
 // What a test table was opened from (issue 685): the workshop's own fight

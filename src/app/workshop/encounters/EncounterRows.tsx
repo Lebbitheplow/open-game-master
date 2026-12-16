@@ -53,7 +53,9 @@ const TONES: Array<{ match: RegExp; pill: string; bar: string }> = [
   },
 ];
 
-function toneFor(verdict: string) {
+// Also the fight simulator's played-out band (FightSimReadout.tsx), so the
+// two readouts wear the same colours.
+export function toneFor(verdict: string) {
   return (
     TONES.find((tone) => tone.match.test(verdict)) ?? {
       pill: "border-stone-600/60 bg-stone-800/60 text-stone-400",
