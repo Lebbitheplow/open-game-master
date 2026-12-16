@@ -168,11 +168,13 @@ await test("a drafted hero keeps the gender the GM gave them, and none when it n
 await test("every painter reads the shared prompt and the fields it needs", () => {
   const portrait = read("src/lib/portrait.ts");
   assert.doesNotMatch(portrait, /gender: ""/, "no painter blanks the gender");
-  assert.match(portrait, /const look = libraryLook\(character\);/);
+  // At a table the hero is painted from its authors' shelf too (issue 1375).
+  assert.match(portrait, /const look = libraryLook\(character, campaign\?\.id\);/);
   assert.match(portrait, /campaign \? await tablePortraitPrompt\(look, campaign\) : characterPortraitPrompt\(look\)/);
   // Every face at a table is painted in its look (issue 1237): companions,
-  // NPCs, and a hero made or seated there.
-  assert.equal(portrait.match(/faceDirection\(campaign\)/g)?.length, 3, "companion, NPC and seated hero");
+  // NPCs, a hero made or seated there, and a workshop species' face painted
+  // from its workshop (issue 1375).
+  assert.equal(portrait.match(/faceDirection\(campaign\)/g)?.length, 4, "companion, NPC, seated hero and species");
   assert.doesNotMatch(portrait, /presetFor\(campaign\.gameSettings\)\.portraitStyle/);
   for (const route of [
     "src/app/api/campaigns/[campaignId]/sheet/route.ts",

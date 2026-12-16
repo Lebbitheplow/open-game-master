@@ -36,6 +36,7 @@ import {
 import { isWorkshop, normalizeTargetParty } from "@/lib/workshop/kind";
 import { portableEntryData, portableSheet, portableStatBlock, shelfForBundle, type ShelfReport } from "@/lib/db/workshop-bundle-shelf";
 import { exportMapAddonView } from "@/lib/db/map-addon-view-bundle";
+import { travellingEntryData } from "@/lib/db/species-picture-travel";
 import { portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
 import { realmsForBundle, regionForBundle } from "@/lib/db/workshop-bundle-realms";
 
@@ -534,8 +535,8 @@ export function exportWorkshopBundle(
       name: entry.name,
       // A subclass of a workshop class, and a spell tagged with one, name
       // the class as another server can find it (workshop-bundle-shelf.ts
-      // portableEntryData).
-      data: portableEntryData(entry, shelfById),
+      // portableEntryData), and a species carries its faces (issue 1375).
+      data: travellingEntryData(entry.kind, portableEntryData(entry, shelfById), budget),
     })),
     // The owner's library characters filed under this workshop, their
     // homebrew written by kind and name rather than by this server's ids.

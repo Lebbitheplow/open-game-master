@@ -159,6 +159,7 @@ export function packOmissions(bundle: WorkshopBundle, world: BundleWorld, carrie
       ...Object.keys(bundle.world?.entryImages ?? {}).map((ref) => `${nameOf(ref)}: its picture`),
       ...bundle.npcs.filter((npc) => npc.portrait).map((npc) => `${npc.name}: their portrait`),
       ...bundle.lore.filter((lore) => lore.image).map((lore) => `${lore.title}: its picture`),
+      ...bundle.homebrew.filter((entry) => entry.kind === "race" && entry.data.pictures).map((entry) => `${entry.name}: its faces`),
     ],
   });
   add({

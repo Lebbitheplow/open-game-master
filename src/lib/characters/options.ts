@@ -4,6 +4,7 @@
 // check what a request claims (src/lib/characters/catalog.ts), so the screen
 // and the rule cannot drift apart. Pure functions on plain data: no React,
 // no database.
+import type { SpeciesPictures } from "@/lib/homebrew/species-pictures-logic";
 import {
   backgroundFeatureOf,
   backgroundMechanics,
@@ -31,6 +32,8 @@ export type RaceOption = {
   slug?: string;
   documentSlug?: string;
   source?: string;
+  // A workshop species' own faces (issue 1375), by look.
+  pictures?: SpeciesPictures;
 } & RaceMechanics;
 export type ClassOption = { id: string; name: string } & ClassMechanics & {
     documentSlug?: string;

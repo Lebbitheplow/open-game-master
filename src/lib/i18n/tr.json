@@ -11136,7 +11136,7 @@
     "Brass pipework and meshed gears, oxblood leather, and green gauge glass.": "Pirinç borular ve birbirine geçmiş dişliler, öküz kanı rengi deri ve yeşil gösterge camı.",
     "Black glass, magenta and cyan tube signs, and brushed steel.": "Siyah cam, macenta ve camgöbeği tüp tabelalar ve fırçalanmış çelik.",
     "Roll-cage tube, tyre tread and chain: the desert road by day, the convoy's fires by night.": "Takla kafesi tüpü, lastik izi ve zincir: gündüz çöl yolu, gece konvoyun ateşleri.",
-    "Dark walnut, polished brass, and green baize by gaslight.": "Koyu ceviz, parlatılmış pirinç ve gaz lambası ışığında yeşil çuha.",
+    "Black iron railings, wet slate, and gas lamps burning gold in the fog.": "Siyah demir parmaklıklar, ıslak arduvaz ve siste altın gibi yanan gaz lambaları.",
     "Lightning bottled in glass, between coils of copper wire.": "Camın içine hapsedilmiş şimşek, bakır tel bobinlerin arasında.",
     "Black lacquer and nickel, light through the blinds, and one red rose.": "Siyah lake ve nikel, jaluzilerden süzülen ışık ve tek bir kırmızı gül.",
     "Dark house timber crowded with bloodshot eyes, faces screaming through nailed black cloth, and faded rose wallpaper.": "Kanlı gözlerle dolu koyu ev kerestesi, çivilenmiş siyah bezin ardından çığlık atan yüzler ve solmuş gül desenli duvar kâğıdı.",
@@ -12426,7 +12426,6 @@
     "6 at level 1 + 2 a level after = {count}": "1. seviyede 6 + sonraki her seviyede 2 = {count}",
     "Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.": "Who they are now, what they look like and the past people know. The GM reads the opening lines while they are in play, so put the essentials first. Secrets go in Hidden truth below. Name another entry, such as a History entry for their backstory, and it links itself.",
     "What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves.": "What the group is, what it wants now and the past people know. The GM reads the opening lines while it is in play, so put the essentials first. Secrets go in Hidden truth below. Names of other entries link themselves.",
-    "": "",
     "Step off the edge? If nothing unseen holds you, you fall.": "Step off the edge? If nothing unseen holds you, you fall.",
     "Step off the edge": "Step off the edge",
     "Step off": "Step off",
@@ -12642,7 +12641,8 @@
     "Could not file it there.": "Could not file it there.",
     "This server is too old to file places. Updating it adds this.": "This server is too old to file places. Updating it adds this.",
     "Invalid destination.": "Invalid destination.",
-    "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.": "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground."
+    "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.": "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.",
+    "": ""
   },
   "contexts": {
     "Cover": {

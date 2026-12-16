@@ -63,10 +63,17 @@ test("singular and regular plural share a stem in each language", () => {
     spanish: ["ratón", "ratones"],
     german: ["Spinne", "Spinnen"],
     turkish: ["kılıç", "kılıçlar"],
+    russian: ["меч", "мечи"],
   };
   for (const [language, [one, many]] of Object.entries(pairs)) {
     assert.deepEqual(stems(one, language), stems(many, language), language);
   }
+});
+
+test("Russian narration is told from English narration at a Russian table", () => {
+  const english = "The guard looks through the window and asks what you are doing there. He has the key with him and he looks toward the gate before you leave.";
+  assert.ok(mostlyEnglishNarration(english, "russian"));
+  assert.ok(!mostlyEnglishNarration("Стражник остановился у окна и подошёл к вам. Он поднял ключ и посмотрел на ворота. Перед тем как вы перейдёте мост, он попросил подготовить лошадей и сказал, что дорога назад открыта.", "russian"));
 });
 
 test("Turkish words retain dotted and dotless I, and questions stay distinct from requests", () => {

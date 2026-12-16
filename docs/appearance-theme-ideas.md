@@ -39,6 +39,7 @@ or session to coordinate with; it does not mean that session is still running.
 | Gaslight | Fable, theme-gaslight session | `feat/appearance-theme-gaslight`, local worktree, from `integrate/themes-batch3` (pull request 1071's head `79a9c0a8d`) | Built 2026-11-22 and merged into `integrate/themes-batch3` for one pull request: suits its genre, claims no default. Checks and limits are in that pull request. | 2026-11-22 |
 | Batch 3 integration | Fable, coordinating session | `integrate/themes-batch3`, worktree `ogm-themes-batch3` | Built 2026-11-22: the four genre themes above merged, the stylesheet budgets set once from the measured build, the shortlist test made independent of catalog size. One pull request. | 2026-11-22 |
 | Galvanic and Noir (batch 4) | Fable, coordinating session | `feat/appearance-themes-galvanic-noir`, from main 0.44.0 | Built 2026-11-24 and rebased 2026-12-07 for one pull request: each suits its genre and claims no default. Atomic Age was built in the same batch and is set aside while its look is reconsidered; Ossuary and Haunted Manor are next. Checks and limits are in that pull request. | 2026-12-07 |
+| Gaslight, street rework | Fable, gaslight-street session (Albert) | `feat/gaslight-victorian-street`, local worktree `ogm-gaslight-street`, from main 0.45.1 (`ebe8fb0c9`) | Rebuilt 2026-12-10: the same theme and ID, moved from the club reading room to the street outside. New palette and all nine paintings; the arrival and the genre it suits are unchanged. It adds one shared piece: an optional lower corner slot (`cornerLower`), so a corner with an up in it is not hung upside down at the bottom. No other theme uses it. Appearance checks and the browser check pass, and it was looked at in a running table by day and by night. No pull request is open yet. | 2026-12-10 |
 
 ### Starting, coordinating and handing off
 
@@ -75,7 +76,7 @@ silently treating its status as verified.
 | --- | --- | --- | --- | --- |
 | `arcane` | Arcane | Indigo stone, celestial brass, amethyst | Every genre no other theme claims | PR 962, draft |
 | `woodland` | Ancient Woodland | Carved oak, living ivy, silver leaf | None; selected explicitly | PR 962, draft |
-| `gothic` | Gothic | Cathedral stone, silver tracery, garnet glass | Dark fantasy, horror | PR 962, draft |
+| `gothic` | Gothic | Cathedral stone, silver tracery, garnet glass | Dark fantasy (horror too until 2026-12-10) | PR 962, draft |
 
 All three have painted textures, borders, corners and fallback scenery. Their
 artwork reaches the lobby, active session and enlarged battle-map dialog, in
@@ -126,13 +127,13 @@ identities. Proposed claims are not active defaults.
 | `neon` | Neon District | Black glass, magenta and cyan tube signs, brushed steel. By night a rain street; by day the same street under an overcast sky, signs still lit | None; suits cyberpunk | **built** | The frame is a vector drawing, one lit tube per rail; the corner is a painted junction box. The corporate tower tried for its day half was set aside as a later theme for the wealthy district. |
 | `brassworks` | Brassworks | Brass pipework, a meshed gear train behind porthole glass, oxblood leather by night and drawing linen by day | None; suits steampunk | **built** | Gears were added on the second pass (Albert, 2026-11-22): a steampunk theme should carry them. The corner shows several meshed gears cut off by its ring, so it never reads as a settings button. |
 | `wasteland` | Wasteland | The desert road war: roll-cage tube, tyre tread and chain. By day a burnt orange storm road under a teal sky; by night the convoy's fires under a blue desert sky | None; suits post-apocalyptic | **built** | First built as rusted scrap and bleached canvas, which read as correct but generic; rebuilt as the road war (Albert, 2026-11-22). No hazard stripes remain. Nothing from a published film: no specific vehicle, emblem or figure. The shelter look is Atomic Age, below. |
-| `gaslight` | Gaslight | Dark walnut, polished brass and green baize by gaslight; gas bracket lamps at the corners, lit by night and unlit by day | None; suits mystery | **built** | By night the page is a walnut room and the baize is the surface read and played on, which keeps it apart from Unquiet Depths, the other mystery theme and also green at night. The least reviewed theme of its batch: Albert left its art direction to the coordinating session and may revisit it. |
+| `gaslight` | Gaslight | A Victorian city street in fog: black railing iron with a gilt line, wet slate by night and pale stone by day; a boxy street lantern upright in each corner, hanging from the top rail and standing on the bottom one, lit by night and out by day | None; suits mystery | **built** | Reworked 2026-12-10 (Albert): first built as a club reading room in walnut, brass and green baize, which read as a card room before it read as a mystery. It is now the one mystery theme set outdoors, blue-grey and lit warm, apart from Unquiet Depths (green-black drowned stone) and Noir (a black and white office). The keys are police-lamp blue glass. Still to look at in a running table: the blue keys on slate panels. |
 | `depths` | Unquiet Depths | By day the investigator's desk: manila case files, typewriter ink, sepia photographs, red string. By night what the case uncovers: green-black deep water, wet stone, watching eyes, angles that do not quite meet | None; suits horror and mystery | **built** | Proposed 2026-11-16 (Albert and Fable) as the cosmic horror look. The two brightness modes are two halves of one story. Use no named beings or places from published stories or games, and no tentacle-faced figures. The display name is a placeholder. |
 | `galvanic` | Galvanic | Lightning bottled in glass: each rail is a glass tube of white-hot lightning between coils of copper wire, on dark bakelite by night and pale beech by day; the scenery is a workshop of coils | None; suits steampunk | **built** | Proposed 2026-11-16 (Albert and Fable) as the electrical laboratory. First built as a bakelite moulding with a discharge tube at each corner and a violet accent; rebuilt around the lightning (Albert, 2026-11-24), and the lightning made white in dark glass where the rail had read as a blue ribbon. It has no corner piece. Kept apart from Brassworks: glass, wire and arc light, not cogs and rivets. |
 | `skyfarer` | Skyfarer | Canvas envelopes, rope rigging, teak decks, brass instruments, open sky | None; suits steampunk and high fantasy | **idea** | Proposed 2026-11-16 (Albert and Fable) for airships and sky islands. Shares sky blue with Radiant Heights; rigging and canvas against marble and halos keep them apart. The display name is a placeholder. |
 | `noir` | Noir | Black lacquer between nickel beads, light through the blinds, and one red rose in the scenery. By night the office by streetlamp on black blotter; by day the same office on an overcast morning, on white bond paper | None; suits mystery and cyberpunk | **built** | Proposed 2026-11-16 (Albert and Fable). Nearly colourless, so selected, warning and disabled states were planned before any ornament. First built with deco corner blocks and a red crest; both were removed (Albert, 2026-11-24): the rail meets in a plain mitre and the rose is the theme's only red. One corner of the painted frame is mirrored into all four, so the light matches. |
 | `atomic` | Atomic Age | The cheerful 1950s future after it ended. By day pastel enamel steel, rounded chrome, cream and mint panels, faded poster colour; by night the shelter underneath: steel bulkheads, bakelite dials, green screen glow | None; suits post-apocalyptic | **idea** | Proposed 2026-11-22 (Albert and Fable) as the second post-apocalyptic theme, held for the batch after Wasteland. Wasteland carries the desert road war by day and by night; this carries the shelter. Mid-century atomic-age design is a general style, but use nothing owned by a published game: no mascot figures, wrist computers, branded drinks, numbered shelter doors, or a blue and yellow suit pairing. Painted dials and switches must not look like controls. The display name is a placeholder. |
-| `manor` | Haunted Manor | The house nobody lives in: peeling floral wallpaper, dust sheets over furniture, cobwebbed banisters, tarnished candlesticks, tall windows. By day grey light through dirty glass on faded paper; by night cold moonlight and one candle | None; suits horror | **built** | Built 2026-12-08 (pull request 1312): the rail is dark house timber with bloodshot eyes in it and a face screaming through nailed black cloth at each corner, on dark rose wallpaper by night and faded cream by day. Proposed 2026-11-23 (Albert) as a haunted house for horror; the look in this row was the first sketch (Fable). Its horror neighbours are Gothic (cathedral stone), Unquiet Depths (drowned stone) and Ossuary (bone and cloth): this one is domestic, a home gone wrong, wood, paper and cloth with no stone or bone. Gaslight is also a period room but suits mystery, a different genre. Use no named house, family or ghost from a published story, film or game. Wear and cobwebs stay on the frame, off reading surfaces. The display name is a placeholder. |
+| `manor` | Haunted Manor | The house nobody lives in: peeling floral wallpaper, dust sheets over furniture, cobwebbed banisters, tarnished candlesticks, tall windows. By day grey light through dirty glass on faded paper; by night cold moonlight and one candle | Horror, since 2026-12-10 | **built** | Built 2026-12-08 (pull request 1312): the rail is dark house timber with bloodshot eyes in it and a face screaming through nailed black cloth at each corner, on dark rose wallpaper by night and faded cream by day. Proposed 2026-11-23 (Albert) as a haunted house for horror; the look in this row was the first sketch (Fable). Its horror neighbours are Gothic (cathedral stone), Unquiet Depths (drowned stone) and Ossuary (bone and cloth): this one is domestic, a home gone wrong, wood, paper and cloth with no stone or bone. Gaslight is also a period room but suits mystery, a different genre. Use no named house, family or ghost from a published story, film or game. Wear and cobwebs stay on the frame, off reading surfaces. The display name is a placeholder. |
 
 A genre may have more than one theme. A look earns a place when it reads as
 different from every other theme, or when it fits a genre better than anything
@@ -146,17 +147,19 @@ different genre is not a big deal." A table's shortlist shows the themes that
 suit its genre, so those are the ones a player chooses between. A brief names
 only same-genre neighbours as looks to stay apart from (Gaslight against
 Unquiet Depths, both mystery), and a theme does not thin out its own idea to
-avoid one made for another genre (Gaslight's walnut and lamplight beside
-Hearth & Haven, Brassworks' metal beside Deep Forge). A theme that suits two
-genres has neighbours in both. Rules about function are separate and stay:
+avoid one made for another genre (Gaslight's black iron beside Gothic,
+Brassworks' metal beside Deep Forge). A theme that suits two genres has
+neighbours in both. Rules about function are separate and stay:
 ornament that could pass for a control, wear on reading surfaces, colours
 that compete with warnings.
 
 Second themes noted for later, once the first for their genre exists: a
 corporate tower for cyberpunk (white panels, chrome, one cold accent) and an
 overgrown ruin for post-apocalyptic (cracked concrete, moss, faded road signs).
-Horror shares Gothic with dark fantasy today. Unquiet Depths, Ossuary and
-Haunted Manor are built for it.
+Horror shared Gothic with dark fantasy until 2026-12-10, when it was the
+closest look the catalog had. Haunted Manor is horror's default now (Albert,
+2026-12-10), Unquiet Depths and Ossuary also suit it, and Gothic keeps dark
+fantasy and no longer suits horror.
 
 **Science fiction** was also mentioned as a later direction in the original
 discussion, but has no named theme or visual brief yet. Define that brief before
@@ -186,7 +189,7 @@ suit the genre and it would leave out at least three.
 | --- | --- |
 | High fantasy | Arcane, Ancient Woodland, High Kingdoms, Hearth & Haven, Deep Forge, Sunken Tide, Frostbound, Sunscorched, Radiant Heights, Twilight Court, Inferno, Skyfarer |
 | Dark fantasy | Gothic, Ossuary, Inferno, Deep Forge, Arcane |
-| Horror | Ossuary, Haunted Manor, Unquiet Depths, Gothic |
+| Horror | Haunted Manor (default), Ossuary, Unquiet Depths |
 | Mystery | Gaslight, Unquiet Depths, Noir |
 | Steampunk | Brassworks, Galvanic, Skyfarer |
 | Cyberpunk | Neon District, Noir |

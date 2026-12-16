@@ -7,6 +7,8 @@ import { serverPublishedNameProblem } from "@/lib/homebrew/published-names-serve
 import { forgetTableFeats } from "@/lib/db/table-feats";
 import { forgetTableHazards } from "@/lib/db/table-hazards";
 import { createHomebrewSchema, HOMEBREW_KINDS, type HomebrewKind } from "@/lib/schemas/homebrew";
+import { readSpeciesPictures } from "@/lib/homebrew/species-pictures-logic";
+import { mayReadMedia } from "@/lib/media-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -54,6 +56,13 @@ export async function POST(request: Request) {
   const over = homebrewLimitProblems(parsed.data.kind, parsed.data.data)[0];
   if (over) {
     return Response.json({ error: over.text, field: over.field }, { status: 400 });
+  }
+  // A new species' faces (issue 1375) are its author's own uploads: an
+  // address of a picture they may not open is dropped, so a species cannot
+  // lend itself another table's art.
+  if (parsed.data.kind === "race" && parsed.data.data.pictures !== undefined) {
+    const own = Object.entries(readSpeciesPictures(parsed.data.data.pictures)).filter(([, url]) => mayReadMedia(user, url));
+    parsed.data.data.pictures = own.length ? Object.fromEntries(own) : undefined;
   }
   const normalized = normalizeHomebrewForSave(parsed.data.kind, parsed.data.data, parsed.data.name, (spell) => spellFactsFor(spell, user.id));
   if ("error" in normalized) {

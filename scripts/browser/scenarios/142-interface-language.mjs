@@ -63,8 +63,8 @@ export default {
     // Layout sizes, not the drawn box: the button just tapped can still be
     // pressed in (motion-press scales it to 0.97) on a busy machine.
     await spanish.scrollIntoViewIfNeeded();
-    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español|Deutsch|简体中文|Türkçe/ }).evaluateAll((buttons) => buttons.map((button) => ({ width: button.offsetWidth, height: button.offsetHeight })));
-    check(boxes.length === 7 && boxes.every((box) => Math.abs(box.width - boxes[0].width) <= 1 && box.height >= 40), `seven language buttons of one size, finger-high: ${JSON.stringify(boxes)}`);
+    const boxes = await page.locator(`${root}[role="group"] button[aria-pressed]`).filter({ hasText: /Automático|English|Français|Español|Deutsch|简体中文|Türkçe|Русский/ }).evaluateAll((buttons) => buttons.map((button) => ({ width: button.offsetWidth, height: button.offsetHeight })));
+    check(boxes.length === 8 && boxes.every((box) => Math.abs(box.width - boxes[0].width) <= 1 && box.height >= 40), `eight language buttons of one size, finger-high: ${JSON.stringify(boxes)}`);
     await t.shot("spanish-live");
     if (!t.app) {
       await page.reload();
@@ -126,6 +126,18 @@ export default {
       await eventually(async () => (await page.getByRole("group", { name: "Dil", exact: true }).count()) > 0, { timeoutMs: 20_000, label: "Turkish stays selected after reload" });
       const ssr = await (await page.request.get(page.url())).text();
       check(/lang="tr-TR"/.test(ssr), "server-rendered Turkish from the locale cookie");
+    }
+
+    const russian = page.locator(`${root}button[aria-pressed]`).filter({ hasText: "Русский" }).first();
+    await t.tap(russian);
+    await eventually(async () => (await page.evaluate(() => document.documentElement.lang)) === "ru-RU", { timeoutMs: 20_000, label: "the Russian catalog sets the document language" });
+    await eventually(async () => (await page.getByRole("group", { name: "Язык", exact: true }).count()) > 0, { timeoutMs: 20_000, label: "the settings language group reads Язык" });
+    await t.shot("russian-live");
+    if (!t.app) {
+      await page.reload();
+      await eventually(async () => (await page.getByRole("group", { name: "Язык", exact: true }).count()) > 0, { timeoutMs: 20_000, label: "Russian stays selected after reload" });
+      const ssr = await (await page.request.get(page.url())).text();
+      check(/lang="ru-RU"/.test(ssr), "server-rendered Russian from the locale cookie");
     }
   },
 };

@@ -1,4 +1,6 @@
 import { isPublishedGearName, listHomebrew, syncWorkshopClasses, type HomebrewEntry } from "@/lib/db/homebrew";
+import { landSpeciesPictures, travellingEntryData, type PictureBudget } from "@/lib/db/species-picture-travel";
+
 import { featFactsFor, spellFactsFor, subclassIsOffered } from "@/lib/characters/catalog";
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { isWorkshopClassId, workshopClassId } from "@/lib/homebrew/class-data";
@@ -8,6 +10,11 @@ import type { CharacterBundle } from "@/lib/character-bundle";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
 import { textKey } from "@/lib/language/text-logic";
+
+// What a file's species faces may take of it: the file holds 12 MB, a
+// portrait up to 8 of them as base64 (src/lib/character-bundle.ts), and
+// three faces at their 1024-pixel copies come to about half a megabyte.
+const SPECIES_FACES_CHARS = 1.5 * 1024 * 1024;
 
 // A character file and the Homebrew it stands on (workshop import audit F07).
 //
@@ -77,6 +84,9 @@ export function characterFileShelf(userId: string, sheet: CreateSheetInput): { s
       for (const spell of spellsTaggedWith(shelf, entry)) keep(spell);
     }
   }
+  // A species' faces ride along (issue 1375), within what the file has
+  // room for beside its portrait.
+  const faces: PictureBudget = { remaining: SPECIES_FACES_CHARS, skipped: 0 };
   return {
     sheet: portableSheet(sheet, byId),
     homebrew: shelf
@@ -84,7 +94,7 @@ export function characterFileShelf(userId: string, sheet: CreateSheetInput): { s
       .map((entry) => ({
         kind: entry.kind as FileEntry["kind"],
         name: entry.name,
-        data: portableEntryData(entry, byId),
+        data: travellingEntryData(entry.kind, portableEntryData(entry, byId), faces),
       })),
   };
 }
@@ -102,7 +112,7 @@ export function landCharacterFile(userId: string, file: Pick<CharacterBundle, "n
   }
   const landing = writeShelfArrivals(userId, "", {
     manifest: { name: file.name },
-    homebrew: file.homebrew ?? [],
+    homebrew: landSpeciesPictures({ id: userId }, file.homebrew ?? []).homebrew,
     monsters: [],
   } as unknown as WorkshopBundle);
   return {

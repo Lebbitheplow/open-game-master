@@ -3,6 +3,7 @@ import path from "node:path";
 import { importDir, readDraft, releaseImportFiles, setImportState, type PdfImport } from "@/lib/db/pdf-imports";
 import { importWorkshopBundle } from "@/lib/db/workshop-bundle";
 import { writeShelfArrivals } from "@/lib/db/workshop-bundle-shelf";
+import { landSpeciesPictures } from "@/lib/db/species-picture-travel";
 import { importWorldForge } from "@/lib/db/world-forge-io";
 import { markPrivateSource, markShelfArrivals } from "@/lib/db/private-sources";
 import { readBundle, workshopBundleSchema } from "@/lib/workshop/bundle";
@@ -60,7 +61,10 @@ export function landImport(item: PdfImport, account: { id: string; isAdmin: bool
     const shelfOnly = workshopBundleSchema.safeParse({ ...full, lore: [], locations: [], npcs: [], factions: [], encounters: [], tables: [], maps: [], storyboard: [], world: null });
     let shelf: { renamed: string[]; refused: string[] } | undefined;
     if (shelfOnly.success && (shelfOnly.data.monsters.length || shelfOnly.data.homebrew.length)) {
-      const landed = writeShelfArrivals(account.id, item.campaignId, shelfOnly.data);
+      // A species' portrait from the book (issue 1375) is written as the
+      // GM's own upload before the shelf names it.
+      const arrivals = { ...shelfOnly.data, homebrew: landSpeciesPictures(account, shelfOnly.data.homebrew).homebrew };
+      const landed = writeShelfArrivals(account.id, item.campaignId, arrivals);
       markShelfArrivals(shelfOnly.data, landed.entryFor, source);
       shelf = { renamed: landed.renamed, refused: landed.refused };
     }

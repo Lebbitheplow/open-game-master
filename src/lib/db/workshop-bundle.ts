@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { arrivingSpeciesPictures, withLandedPictures } from "@/lib/db/species-picture-travel";
 import { markPrivateSource, markShelfArrivals } from "@/lib/db/private-sources";
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -144,6 +145,7 @@ export function importWorkshopBundle(
   // Every picture is decoded first and the lot weighed against the
   // importer's upload budget (src/lib/upload-budget.ts), so an import that
   // is refused writes nothing.
+  const speciesFaces = arrivingSpeciesPictures(bundle.homebrew);
   const art = {
     npcs: bundle.npcs.map((npc) => decodeBundleImage(npc.portrait)),
     maps: bundle.maps.map((map) => decodeBundleImage(map.backdrop)),
@@ -153,6 +155,8 @@ export function importWorkshopBundle(
     region: [bundle.overworld ? decodeBundleImage(bundle.overworld.backdrop) : null],
     realms: (bundle.realms ?? []).map((realm) => (realm.map ? decodeBundleImage(realm.map.backdrop) : null)),
     world: [...Object.values(bundle.world?.images ?? {}), ...Object.values(bundle.world?.entryImages ?? {})].map((image) => decodeBundleImage(image)),
+    // A workshop species' faces (issue 1375), written with the rest.
+    species: speciesFaces.flatMap((byLook) => Object.values(byLook)),
   };
   // Each distinct picture once: that is what lands on disk.
   const distinct = new Map<string, BundleImage>();
@@ -193,7 +197,9 @@ export function importWorkshopBundle(
       mapAddonViews: addonViews.map((view) => landAddonView(view, uploadDir, written)),
       saveWorldImage: (dataUrl) => save(decodeBundleImage(dataUrl ?? "")),
     };
-    return writeBundleRows(userId, bundle, paths, options.sharedWorkshopId ?? "");
+    // The species land on the shelf naming the faces as written here.
+    const landed = { ...bundle, homebrew: withLandedPictures(bundle.homebrew, speciesFaces, save) };
+    return writeBundleRows(userId, landed, paths, options.sharedWorkshopId ?? "");
   } catch (error) {
     removeUnreferencedFiles(written);
     throw error;

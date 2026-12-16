@@ -141,6 +141,16 @@ links to the source and license. The Turkish interface catalog
 (`src/lib/i18n/tr.json`) began as the same contributor's translation, was
 completed by a machine pass, and follows this project's license.
 
+The Russian edition (`src/lib/rulebook/srd-5.1-ru.json`) translates the
+bundled English SRD 5.1 (Wizards of the Coast publishes no Russian SRD 5.1).
+A Russian-speaking contributor supplied the whole book, and corrections come
+from Russian speakers. The translated rules and SRD names
+(`src/lib/content/names-ru.json`) are distributed under the same CC-BY-4.0
+license, and the book's legal page keeps Wizards' attribution statement. The
+Russian interface catalog (`src/lib/i18n/ru.json`) began as the same
+contributor's translation, was completed by a machine pass, and follows this
+project's license.
+
 ### The SRD 5.1 goods in the content pack
 
 The seven equipment packs, ammunition bundles, mounts and tack the Open5e v1

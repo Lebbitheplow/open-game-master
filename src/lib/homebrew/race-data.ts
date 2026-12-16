@@ -5,6 +5,7 @@ import { checkSpeciesSpells } from "@/lib/content/species-spells";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
 import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
 import { textKey } from "@/lib/language/text-logic";
+import { hasSpeciesPictures, readSpeciesPictures, SPECIES_APPEARANCE_MAX } from "@/lib/homebrew/species-pictures-logic";
 
 // A workshop species in the fields the builder and the creation check read
 // a race by (src/lib/content/mechanics.ts raceMechanics): its scores, speed,
@@ -143,6 +144,12 @@ export function normalizeRaceData(source: Raw, data: Raw & { desc: string }): { 
   // (src/lib/srd/race-id.ts speciesLineage). A slug, never prose.
   const parentRace = text(source.parentRace, 80).trim();
   if (/^[a-z0-9][a-z0-9_-]*$/i.test(parentRace)) data.parentRace = parentRace;
+  // Its own faces (issue 1375), each a picture the server stored, and the
+  // words its faces are painted from.
+  const pictures = readSpeciesPictures(source.pictures);
+  if (hasSpeciesPictures(pictures)) data.pictures = pictures;
+  const appearance = text(source.appearance, SPECIES_APPEARANCE_MAX).trim();
+  if (appearance) data.appearance = appearance;
   const variants = checkSpeciesVariants(source.variants);
   if ("error" in variants) {
     return variants;
