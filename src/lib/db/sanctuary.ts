@@ -1,8 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
+import { textKey } from "@/lib/language/text-logic";
 import type { SheetPet } from "@/lib/schemas/sheet";
 import { mountProfile, type MountState } from "@/lib/srd/mounts";
-import { dayOf, residentKey, wordKey, type MomentKind, type ResidentKind } from "@/lib/sanctuary/sanctuary-logic";
+import { dayOf, residentKey, type MomentKind, type ResidentKind } from "@/lib/sanctuary/sanctuary-logic";
 
 // How creatures reach a player's sanctuary: the table writes them, and these
 // notes keep a copy for the player. A pet lives on one campaign's sheet and a
@@ -132,7 +133,7 @@ export function noteSheetPets(sheet: { id: string; campaignId: string; userId: s
   guarded("a pet", () => {
     const owner: Owner = { sheetId: sheet.id, campaignId: sheet.campaignId, userId: sheet.userId, characterName: sheet.name, pets: [...after] };
     for (const pet of after) {
-      const prior = before.find((entry) => wordKey(entry.name) === wordKey(pet.name));
+      const prior = before.find((entry) => textKey(entry.name) === textKey(pet.name));
       const fell = Boolean(prior && prior.hp > 0 && pet.hp <= 0);
       if (prior && !fell && prior.form === pet.form && prior.kind === pet.kind) {
         continue;
@@ -158,7 +159,7 @@ export function noteMount(campaignId: string, characterId: string, mount: MountS
     if (!owner) {
       return;
     }
-    const pet = owner.pets.find((entry) => wordKey(entry.name) === wordKey(mount.name));
+    const pet = owner.pets.find((entry) => textKey(entry.name) === textKey(mount.name));
     const id = pet
       ? settleResident(petArrival(owner, pet))
       : settleResident({
@@ -218,7 +219,7 @@ export function adoptCurrentCreatures(userId: string): void {
           if (pet?.name && pet.form) settleResident(petArrival(owner, pet));
         }
         const mount = mountsOf(sheet.campaign_id)[sheet.id];
-        if (mount?.name && !owner.pets.some((pet) => wordKey(pet.name) === wordKey(mount.name))) {
+        if (mount?.name && !owner.pets.some((pet) => textKey(pet.name) === textKey(mount.name))) {
           settleResident({ userId, campaignId: sheet.campaign_id, characterId: sheet.id, characterName: sheet.name, source: "mount", kind: "mount", name: mount.name, form: mountForm(mount) });
         }
       }

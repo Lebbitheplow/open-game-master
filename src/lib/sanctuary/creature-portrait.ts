@@ -1,3 +1,5 @@
+import { getCampaignById } from "@/lib/db/campaigns";
+import { toEnglishForImage } from "@/lib/image-english";
 import { generateStoryImage } from "@/lib/image-generate";
 import { enqueueMediaJob } from "@/lib/media-queue";
 import { recordMediaFile } from "@/lib/media-access";
@@ -25,7 +27,7 @@ export function isPainting(residentId: string): boolean {
   return painting().has(residentId);
 }
 
-export function queueCreaturePortrait(resident: { id: string; ownerId: string; form: string; name: string; family: Family; creatureType: string | null }): void {
+export function queueCreaturePortrait(resident: { id: string; ownerId: string; campaignId: string | null; form: string; name: string; family: Family; creatureType: string | null }): void {
   const set = painting();
   if (set.has(resident.id)) {
     return;
@@ -36,7 +38,14 @@ export function queueCreaturePortrait(resident: { id: string; ownerId: string; f
     queued = true;
     return enqueueMediaJob(`sanctuary portrait ${resident.id}`, async () => {
       try {
-        const prompt = creaturePortraitPrompt({ form: resident.form || resident.name, family: resident.family, creatureType: resident.creatureType });
+        // A story pet's form is the GM's word for it, in the table's
+        // language; it reaches the painter in English, as every table's
+        // story text does (src/lib/image-english.ts). A resident whose
+        // campaign is gone keeps its words as they were.
+        const table = resident.campaignId ? getCampaignById(resident.campaignId) : null;
+        const said = resident.form || resident.name;
+        const { form } = table ? await toEnglishForImage(table, { form: said }) : { form: said };
+        const prompt = creaturePortraitPrompt({ form, family: resident.family, creatureType: resident.creatureType });
         const image = await generateStoryImage(configuredDefaultStorySettings(), { prompt, mode: "fast", aspect: "square" });
         const copied = copyIntoUploads(image.url);
         // The job runs outside the request: the file is its owner's.

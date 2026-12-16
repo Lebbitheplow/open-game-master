@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
+import { textKey } from "@/lib/language/text-logic";
 import type { SheetPet } from "@/lib/schemas/sheet";
 import type { MountState } from "@/lib/srd/mounts";
 import { formPlaceholder } from "@/lib/placeholders";
@@ -11,9 +12,9 @@ import {
   hasOwnName,
   storyLinesAbout,
   storyPoints,
-  wordKey,
   ZONE_OF,
   type Bond,
+  type CareAction,
   type Family,
   type MomentKind,
   type ResidentKind,
@@ -115,9 +116,9 @@ function adventuringIds(rows: ResidentRow[]): Set<string> {
   for (const row of rows) {
     const sheet = row.character_id ? bySheet.get(row.character_id) : undefined;
     if (!sheet) continue;
-    const key = wordKey(row.name);
-    const onSheet = parseJson<SheetPet[]>(sheet.pets_json, []).some((pet) => wordKey(pet?.name) === key);
-    const riding = wordKey(mounts.get(sheet.campaign_id)?.[sheet.id]?.name) === key;
+    const key = textKey(row.name);
+    const onSheet = parseJson<SheetPet[]>(sheet.pets_json, []).some((pet) => textKey(pet?.name ?? "") === key);
+    const riding = textKey(mounts.get(sheet.campaign_id)?.[sheet.id]?.name ?? "") === key;
     if (onSheet || riding) out.add(row.id);
   }
   return out;
@@ -172,7 +173,7 @@ export function listResidents(ownerId: string, options: { self: boolean }): Resi
     .prepare(`${SELECT_RESIDENT} WHERE r.user_id = ? AND COALESCE(c.released, 0) = 0 ORDER BY r.created_at`)
     .all(ownerId) as ResidentRow[];
   return viewsOf(rows, options.self).sort(
-    (a, b) => Number(b.favorite) - Number(a.favorite) || b.bond.points - a.bond.points || b.metAt.localeCompare(a.metAt),
+    (a, b) => Number(b.favorite) - Number(a.favorite) || b.bond.points - a.bond.points || (a.metAt < b.metAt ? 1 : a.metAt > b.metAt ? -1 : 0),
   );
 }
 
@@ -218,8 +219,8 @@ export function residentMemories(residentId: string, options: { self: boolean })
   if (resident.origin_campaign_id && hasOwnName(resident.name, resident.form)) {
     const texts = (
       db
-        .prepare(`SELECT content FROM campaign_messages WHERE campaign_id = ? AND author_type = 'dm' AND content LIKE ? ORDER BY seq DESC LIMIT 60`)
-        .all(resident.origin_campaign_id, `%${resident.name.replace(/[%_]/g, "")}%`) as Array<{ content: string }>
+        .prepare(`SELECT content FROM campaign_messages WHERE campaign_id = ? AND author_type = 'dm' AND instr(content, ?) > 0 ORDER BY seq DESC LIMIT 60`)
+        .all(resident.origin_campaign_id, resident.name) as Array<{ content: string }>
     ).map((row) => row.content);
     story = storyLinesAbout(resident.name, texts, 4).map((text) => ({ text, campaignTitle: title }));
   }

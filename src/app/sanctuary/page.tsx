@@ -111,8 +111,9 @@ function Sanctuary() {
             {t("Your sanctuary")}
           </Link>
         ) : residents.length ? (
-          <span className="sanc-count" aria-label={t("Residents")}>
+          <span className="sanc-count">
             <Heart className="size-3.5 fill-rose-400 text-rose-400" aria-hidden="true" />
+            <span className="sr-only">{t("Residents")}</span>
             <span className="count-pop tabular-nums">{residents.length}</span>
           </span>
         ) : undefined

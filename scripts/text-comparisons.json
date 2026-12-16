@@ -38,6 +38,12 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "app/sanctuary/postcard.ts#str-eq": [["key", 1, "the share sheet's AbortError, a DOM error name, when the reader closed it"]],
+    "app/sanctuary/ResidentMemories.tsx#str-key": [["key", 1, "a friend's visit line by the care action stored with it (pet, treat, groom, play)"]],
+    "app/sanctuary/ResidentStage.tsx#str-key": [["key", 1, "the treat's lucide icon by the icon key its family's treat names"]],
+    "lib/db/sanctuary-read.ts#str-eq": [["key", 1, "the creature type summon_pet stores; a plain beast draws the form's plate by its type"]],
+    "lib/sanctuary/sanctuary-logic.ts#str-eq": [["key", 6, "the creature type summon_pet stores for a familiar (celestial, fey, fiend): the spirit family, and the glow its portrait is painted with"]],
+    "lib/sanctuary/sanctuary-logic.ts#str-list": [["english-source", 15, "the words of the SRD's creature names by the family each reads as (a pet's form is its stat block's name, a mount's its profile's): they choose a resident's corner of the vale and the words it answers with; a form in another language reads as a plain beast, which loses only those"]],
     "lib/motion-still.ts#str-eq": [["key",1,"the rule type, compared to the media rule's own type so only media conditions are rewritten (Motion: Still)"]],
     "lib/motion-still.ts#re-word": [["key",3,"a stylesheet's media condition: the CSS feature prefers-reduced-motion and its values, matched as CSS writes them (Motion: Still)"]],
     "lib/workshop/fight-sim-kit-logic.ts#str-key": [["key",1,"a save's ability by its six fixed codes, as a Hand card or a stat block holds it"]],

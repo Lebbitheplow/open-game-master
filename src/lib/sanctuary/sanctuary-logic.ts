@@ -23,6 +23,8 @@ export type Family = (typeof FAMILIES)[number];
 export const ZONES = ["meadow", "woods", "tree", "branches", "pond", "hollow", "glade"] as const;
 export type Zone = (typeof ZONES)[number];
 
+import { namesPattern, textKey } from "@/lib/language/text-logic";
+
 export const CARE_ACTIONS = ["pet", "treat", "groom", "play"] as const;
 export type CareAction = (typeof CARE_ACTIONS)[number];
 
@@ -32,40 +34,36 @@ export type Tone = "calm" | "brisk";
 export const MOMENT_KINDS = ["met", "fought", "felled", "fell", "rode"] as const;
 export type MomentKind = (typeof MOMENT_KINDS)[number];
 
-export function wordKey(text: string | null | undefined): string {
-  return (text ?? "")
-    .normalize("NFKD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ")
-    .trim();
-}
-
-// Order matters: a giant owl is a bird before it is anything giant, an
-// owlbear is a bear (the word boundary keeps "owl" from matching it), a
-// pseudodragon is a drake.
-const FAMILY_WORDS: ReadonlyArray<readonly [Family, RegExp]> = [
-  ["drake", /\b(drake|drakes|pseudodragon|dragon|dragonet|wyvern|wyrmling)\b/],
-  ["spirit", /\b(imp|quasit|sprite|pixie|wisp|homunculus|mephit|spirit|faerie)\b/],
-  ["bear", /\b(bear|owlbear|badger|boar|wolverine)\b/],
-  ["steed", /\b(horse|horses|pony|mule|donkey|warhorse|camel|elk|deer|stag|steed|unicorn|pegasus|ox|mastodon|elephant|rhinoceros|goat|ram)\b/],
-  ["bird", /\b(owl|hawk|falcon|eagle|raven|crow|vulture|parrot|bird|griffon|gryphon|hippogriff|bat|roc|beak)\b/],
-  ["cat", /\b(cat|kitten|panther|lion|tiger|leopard|lynx|cougar|jaguar|sabre|saber|tooth)\b/],
-  ["hound", /\b(dog|hound|wolf|wolves|mastiff|jackal|hyena|fox|coyote|worg|warg|pup|puppy)\b/],
-  ["water", /\b(frog|toad|fish|octopus|crab|seahorse|otter|eel|shark|quipper|newt|salamander)\b/],
-  ["reptile", /\b(lizard|snake|serpent|viper|python|crocodile|tortoise|turtle|iguana|gecko|basilisk)\b/],
-  ["critter", /\b(rat|mouse|mice|weasel|ferret|spider|scorpion|beetle|centipede|rabbit|hare|squirrel|hedgehog|monkey|ape|baboon|stirge)\b/],
-];
+// The words of the SRD's creature names (a pet's form is its stat block's
+// name, a mount's its profile's), by the family each reads as. Order
+// matters: a giant owl is a bird before it is anything giant, an owlbear is
+// a bear (whole words: "owl" is not in it), a pseudodragon is a drake. A
+// form named in another language matches none and is a plain beast, which
+// only chooses its corner and its words.
+const FAMILY_WORDS: ReadonlyArray<readonly [Family, ReadonlySet<string>]> = (
+  [
+    ["drake", "drake drakes pseudodragon dragon dragonet wyvern wyrmling"],
+    ["spirit", "imp quasit sprite pixie wisp homunculus mephit spirit faerie"],
+    ["bear", "bear owlbear badger boar wolverine"],
+    ["steed", "horse horses pony mule donkey warhorse camel elk deer stag steed unicorn pegasus ox mastodon elephant rhinoceros goat ram"],
+    ["bird", "owl hawk falcon eagle raven crow vulture parrot bird griffon gryphon hippogriff bat roc beak"],
+    ["cat", "cat kitten panther lion tiger leopard lynx cougar jaguar sabre saber tooth"],
+    ["hound", "dog hound wolf wolves mastiff jackal hyena fox coyote worg warg pup puppy"],
+    ["water", "frog toad fish octopus crab seahorse otter eel shark quipper newt salamander"],
+    ["reptile", "lizard snake serpent viper python crocodile tortoise turtle iguana gecko basilisk"],
+    ["critter", "rat mouse mice weasel ferret spider scorpion beetle centipede rabbit hare squirrel hedgehog monkey ape baboon stirge"],
+  ] as const
+).map(([family, list]) => [family, new Set(list.split(" "))] as const);
 
 export function familyOf(input: { form?: string | null; name?: string | null; kind?: ResidentKind | null; creatureType?: string | null }): Family {
-  const words = `${wordKey(input.form)} ${wordKey(input.name)}`;
-  for (const [family, pattern] of FAMILY_WORDS) {
-    if (pattern.test(words)) {
+  const said = new Set(`${textKey(input.form ?? "")} ${textKey(input.name ?? "")}`.split(" "));
+  for (const [family, names] of FAMILY_WORDS) {
+    if ([...names].some((word) => said.has(word))) {
       return family;
     }
   }
   if (input.kind === "drake") return "drake";
-  if (input.creatureType && /^(celestial|fey|fiend)$/i.test(input.creatureType)) return "spirit";
+  if (input.creatureType === "celestial" || input.creatureType === "fey" || input.creatureType === "fiend") return "spirit";
   if (input.kind === "mount") return "steed";
   return "beast";
 }
@@ -392,12 +390,8 @@ export function strokeTone(distancePx: number, elapsedMs: number): Tone | null {
 // A name worth looking for in the story: a creature called "Wolf" would
 // match every wolf the story ever mentioned, so only a given name is read.
 export function hasOwnName(name: string, form: string): boolean {
-  const key = wordKey(name);
-  return key.length >= 3 && key !== wordKey(form) && !/^(the |a |an )/.test(key);
-}
-
-function escapeRegExp(text: string): string {
-  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const key = textKey(name);
+  return key.length >= 3 && key !== textKey(form);
 }
 
 const MAX_LINE = 240;
@@ -407,7 +401,7 @@ const MAX_LINE = 240;
 export function storyLinesAbout(name: string, texts: readonly string[], max = 4): string[] {
   const wanted = name.trim();
   if (wanted.length < 3) return [];
-  const pattern = new RegExp(`(^|[^\\p{L}\\p{N}])${escapeRegExp(wanted)}(?=$|[^\\p{L}\\p{N}])`, "iu");
+  const pattern = namesPattern([wanted], "u");
   const found: string[] = [];
   const seen = new Set<string>();
   for (const text of texts) {
@@ -419,7 +413,7 @@ export function storyLinesAbout(name: string, texts: readonly string[], max = 4)
       const sentence = raw.trim();
       if (sentence.length < 12 || !pattern.test(sentence)) continue;
       const cut = sentence.length > MAX_LINE ? `${sentence.slice(0, MAX_LINE - 1).replace(/\s+\S*$/, "")}…` : sentence;
-      const key = wordKey(cut);
+      const key = textKey(cut);
       if (seen.has(key)) continue;
       seen.add(key);
       found.push(cut);
@@ -435,7 +429,7 @@ export function storyLinesAbout(name: string, texts: readonly string[], max = 4)
 // character, campaign and name, so a familiar dismissed and called back is
 // the same friend, and a second character's owl is another.
 export function residentKey(input: { campaignId: string; characterId: string; source: "pet" | "mount"; name: string }): string {
-  return `${input.campaignId}:${input.characterId}:${input.source}:${wordKey(input.name)}`;
+  return `${input.campaignId}:${input.characterId}:${input.source}:${textKey(input.name)}`;
 }
 
 export const KIND_LABELS: Readonly<Record<ResidentKind, string>> = {
@@ -451,7 +445,7 @@ export const KIND_LABELS: Readonly<Record<ResidentKind, string>> = {
 // the board's tokens are framed so the portrait also reads as a small circle
 // (docs/art/token-readability.md).
 export function creaturePortraitPrompt(input: { form: string; family: Family; creatureType?: string | null }): string {
-  const subject = input.family === "drake" && !/drake|dragon/i.test(input.form) ? `${input.form}, a small dragon-like drake` : input.form;
+  const subject = input.family === "drake" ? `${input.form}, a small dragon-like creature` : input.form;
   const aura =
     input.creatureType === "celestial"
       ? " A soft golden glow about it."

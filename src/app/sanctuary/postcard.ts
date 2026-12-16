@@ -1,4 +1,5 @@
 import { downloadBlob } from "@/lib/download";
+import { slugOf } from "@/lib/language/text-logic";
 import { ZONE_BOXES } from "@/lib/sanctuary/sanctuary-logic";
 import { VALE_ART } from "./SanctuaryVale";
 import { KIND_WORDS, type Resident } from "./resident";
@@ -148,7 +149,7 @@ export async function sendPostcard(resident: Resident, options: { t: Translate; 
 
   const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob) return;
-  const fileName = `${resident.name.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "").toLowerCase() || "sanctuary"}-postcard.png`;
+  const fileName = `${slugOf(resident.name) || "sanctuary"}-postcard.png`;
   const file = typeof File === "function" ? new File([blob], fileName, { type: "image/png" }) : null;
   if (file && navigator.canShare?.({ files: [file] })) {
     try {

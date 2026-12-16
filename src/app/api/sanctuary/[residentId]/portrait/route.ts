@@ -21,6 +21,6 @@ export async function POST(_request: Request, { params }: { params: Promise<{ re
   if (!(await imagesAvailable())) {
     return Response.json({ error: "This server has no image model to paint with. Upload a picture instead." }, { status: 409 });
   }
-  queueCreaturePortrait({ id: resident.id, ownerId: user.id, form: resident.form, name: resident.name, family: resident.family, creatureType: resident.creatureType });
+  queueCreaturePortrait({ id: resident.id, ownerId: user.id, campaignId: resident.campaignId, form: resident.form, name: resident.name, family: resident.family, creatureType: resident.creatureType });
   return Response.json({ ok: true }, { status: 202 });
 }

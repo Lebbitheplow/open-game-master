@@ -9,6 +9,13 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/sanctuary/sanctuary-logic.ts#partial": [["search", 3, "a sanctuary creature's family from the words of its stat block name (a giant owl is a bird, an owlbear a bear): it picks its corner of the vale and the words it answers with and chooses no record; a miss is a plain beast"], ["search", 3, "the story's sentences that name a resident: the GM's narration cut into sentences and searched for its given name as whole words (namesPattern), for its memories; a miss quotes nothing"]],
+    "lib/sanctuary/sanctuary-logic.ts#whole-single": [["search", 1, "a story sentence already quoted, by its key, so a repeat is quoted once; no record is chosen"]],
+    "lib/db/sanctuary.ts#whole-single": [["identity", 3, "a character's pet by its whole name through textKey on both sides: the pet a sheet write kept, and the pet a rider's mount is"]],
+    "lib/db/sanctuary.ts#whole": [["key", 4, "a resident's stored kind, name, form and character name compared as stored, to write only what changed"], ["key", 1, "the pet a pet_attack named, by the exact name the engine resolved it under on the same sheet"]],
+    "lib/db/sanctuary-read.ts#whole": [["identity", 2, "whether a resident is still on its character's sheet or under its rider, by its whole name through textKey on both sides"]],
+    "lib/db/sanctuary-read.ts#partial": [["search", 1, "the GM's narration that holds a resident's given name, fetched for its memories; the sentences are then matched as whole words, and a miss quotes nothing"]],
+    "app/sanctuary/ResidentMemories.tsx#fallback": [["key", 1, "a visit's line by its stored care action, the pat's line for an action from a newer server"]],
     "lib/motion-still.ts#partial": [["pattern",1,"a stylesheet's media condition, tested for the reduced-motion feature it names (Motion: Still), never a record's name"]],
     "app/workshop/encounters/FightSimReadout.tsx#fallback": [["key",1,"the readout's row for the party picked, else its first: rows chosen by a flag, no text names them"]],
     "app/workshop/encounters/FightSimReadout.tsx#whole-single": [["key",1,"the readout's row for the party picked, by its flag"]],
@@ -1554,7 +1561,7 @@
     "lib/db/content-import.ts#partial": [["key",4,"row kinds and id maps"],["key",1,"a copied attachment told as a rules PDF by its path"]],
     "lib/db/core.ts#first": [["key",1,"a pragma's one row"],["key",1,"a one-player table's only player id (companion command backfill)"]],
     "lib/db/core.ts#helper": [["authoring",1,"WorldForge lore authoring"]],
-    "lib/db/core.ts#partial": [["key",32,"schema SQL"],["pattern",5,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/db/core.ts#partial": [["key",33,"schema SQL"],["pattern",5,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/db/core.ts#sql": [["key",7,"slug and id lookups, sqlite_master probes, rules prose (\"CR 4 or lower\"); the schema's name COLLATE NOCASE uniques (locations, battle maps) are weaker than textKey, never stricter, and the app checks by textKey first"],["search",1,"the met-mark backfill (backfillNpcMet): a roll or a meter written under an NPC's stored name, compared exactly, so a miss leaves the NPC a stranger as before and never marks another"]],
     "lib/db/core.ts#whole": [["key",1,"schema SQL"]],
     "lib/db/creation-rolls.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
