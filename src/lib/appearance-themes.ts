@@ -197,16 +197,16 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "gaslight", name: "Gaslight", description: "Black iron railings, wet slate, and gas lamps burning gold in the fog.", icon: "lamp", suits: ["mystery"],
-    // The rail is one plain bar of black railing iron with a gilt line, painted
-    // in the outer 6% of the frame with a collar block at each corner that ends
-    // at 6.5%; the slice sits just past the block.
-    frameSlice: 8,
+    // The rail is one plain bar of black railing iron with a gilt line. It
+    // fills the outer 3.5% of the frame edge to edge, and so does the slice:
+    // a margin beside the iron shows as a grey strip along the rail.
+    frameSlice: 3.5,
     // Night is the street itself: wet slate for the page and the lamps burning
     // in the fog. A street lantern has an up, so the theme paints two corner
     // pieces: one hanging from the top rail, one standing on the bottom rail.
     art: {
       texture: "/assets/themes/gaslight/wet-slate-v1.webp",
-      frame: "/assets/themes/gaslight/iron-rail-frame-v1.webp",
+      frame: "/assets/themes/gaslight/iron-rail-frame-v2.webp",
       corner: "/assets/themes/gaslight/street-lantern-lit-v4.webp",
       cornerLower: "/assets/themes/gaslight/standing-lantern-lit-v2.webp",
       backdrop: "/assets/themes/gaslight/lamplit-street-v1.webp",
@@ -215,8 +215,8 @@ export const APPEARANCE_THEMES = [
     // for the page, the lanterns unlit, the terraces fading into white fog.
     artDay: {
       texture: "/assets/themes/gaslight/fog-stone-v1.webp",
-      corner: "/assets/themes/gaslight/street-lantern-unlit-v4.webp",
-      cornerLower: "/assets/themes/gaslight/standing-lantern-unlit-v2.webp",
+      corner: "/assets/themes/gaslight/street-lantern-unlit-v5.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-unlit-v3.webp",
       backdrop: "/assets/themes/gaslight/fog-morning-street-v1.webp",
     },
   },

@@ -159,6 +159,19 @@ html[data-appearance="gaslight"] .ornate::after { border-width: 0 2px 2px 0; }
   --theme-table-corner-size-small: 32px;
   --theme-lobby-corner-size: 232px;
   --theme-lobby-corner-size-small: 100px;
+  /* Iron fills the whole rail, so the lobby's is slimmer than the default 26px.
+     The bracket's arms lie along the middle of it, not outside it. */
+  --theme-lobby-frame-width: 18px;
+  --theme-lobby-ornament-inset: -18px;
+  --theme-lobby-ornament-inset-small: -10px;
+}
+/* What shows beside the story is the left edge of the street, which is a door
+   and no lamp. There the painting is drawn larger and slid until its second
+   lamp burns below the party; the plain cover fills any width left over. */
+@media (min-width: 1024px) {
+  html[data-appearance="gaslight"][data-theme-ornaments="true"][data-theme] .theme-table .cine-backdrop[data-placeholder] {
+    background: var(--theme-art-backdrop) calc(155px - 98.8vh) 15% / auto 180% no-repeat, var(--theme-art-backdrop) center / cover;
+  }
 }
 /* Black iron on a soot-black page: a warm rim of lamplight lifts the ironwork. */
 [data-appearance="gaslight"][data-theme="dark"] .theme-ornaments::before,
@@ -172,8 +185,8 @@ html[data-appearance="gaslight"] :focus-visible { outline-color: var(--gaslight-
    large. The standing pair at the foot rise beside the last panel's words,
    so they are smaller there and stop below its text. */
 [data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(3),
-[data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(4) { width: 104px; height: 104px; }
+[data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(4) { width: 88px; height: 88px; margin: 5px; }
 @media (max-width: 540px) {
   [data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(3),
-  [data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(4) { width: 64px; height: 64px; }
+  [data-appearance="gaslight"] .theme-ornaments[data-surface="lobby"] > :nth-child(4) { width: 56px; height: 56px; margin: 1.5px; }
 }
