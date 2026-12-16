@@ -159,8 +159,10 @@ html[data-appearance="gaslight"] .ornate::after { border-width: 0 2px 2px 0; }
   --theme-table-corner-size-small: 32px;
   --theme-lobby-corner-size: 232px;
   --theme-lobby-corner-size-small: 100px;
-  /* Iron fills the whole rail, so the lobby's is slimmer than the default 26px.
+  /* Iron fills the whole rail, so both are slimmer than the defaults. The table's
+     stops at 22px: any less and the session title meets the corner lantern.
      The bracket's arms lie along the middle of it, not outside it. */
+  --theme-table-frame-width: 22px;
   --theme-lobby-frame-width: 18px;
   --theme-lobby-ornament-inset: -18px;
   --theme-lobby-ornament-inset-small: -10px;
