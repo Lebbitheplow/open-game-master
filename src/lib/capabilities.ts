@@ -523,6 +523,12 @@ export const SERVER_FEATURES = {
   homebrewVersions: true,
   fitEncounter: true,
   describeChange: true,
+  // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
+  // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
+  // hidden pins on the region map. An older host reads "hidden" as part of
+  // the monster's name and drops the props' and pins' flags unread, so the
+  // controls and the help that names them stay hidden there.
+  mapSecrets: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

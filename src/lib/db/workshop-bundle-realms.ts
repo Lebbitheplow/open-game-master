@@ -84,7 +84,7 @@ export function insertBundleOverworld(
     }
   }
   const pins = region.pins.slice(0, 40).flatMap((raw) => {
-    const pin = (raw ?? {}) as { id?: unknown; x?: unknown; y?: unknown; label?: unknown };
+    const pin = (raw ?? {}) as { id?: unknown; x?: unknown; y?: unknown; label?: unknown; hidden?: unknown };
     const x = Math.round(Number(pin.x));
     const y = Math.round(Number(pin.y));
     if (!Number.isFinite(x) || !Number.isFinite(y)) {
@@ -95,6 +95,8 @@ export function insertBundleOverworld(
       x: Math.min(size.width - 1, Math.max(0, x)),
       y: Math.min(size.height - 1, Math.max(0, y)),
       label: String(pin.label ?? "").slice(0, 60),
+      // A pin the author kept from the players stays kept (overworld.ts).
+      ...(pin.hidden === true ? { hidden: true as const } : {}),
     }];
   });
   const values = [

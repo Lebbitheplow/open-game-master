@@ -4,6 +4,7 @@ import { Box, Hand, MapPin, Pencil, Ruler } from "lucide-react";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
 import { Slider } from "@/components/ui/Slider";
+import { Switch } from "@/components/ui/Switch";
 import { ADHOC_LABEL_KEYS, ADHOC_NAME_MAX } from "@/lib/dm/board-logic";
 import { SHAPE_MEASURE_KEYS, TEMPLATE_SHAPES, shapeLabel } from "@/lib/battlemap/template";
 import type { TemplateShape } from "@/lib/battlemap/template";
@@ -72,20 +73,27 @@ export function BoardToolRail({
   );
 }
 
+// `hidden`: the piece goes down kept from the players, until the GM shows it
+// from its token. Hiding it after it was down was too late: every player's
+// board had already drawn it (board-secrets.ts).
 export function PlaceTokenForm({
   kind,
   name,
+  hidden,
   onKind,
   onName,
+  onHidden,
 }: {
   kind: AdhocTokenKind;
   name: string;
+  hidden: boolean;
   onKind: (kind: AdhocTokenKind) => void;
   onName: (name: string) => void;
+  onHidden: (hidden: boolean) => void;
 }) {
   const t = useT();
   return (
-    <div className="space-y-1.5 rounded-lg border border-stone-800 bg-stone-950/60 px-2.5 py-2">
+    <div data-place-form="" className="space-y-1.5 rounded-lg border border-stone-800 bg-stone-950/60 px-2.5 py-2">
       <div data-pill-group="" className="flex gap-1">
         {(Object.keys(ADHOC_LABEL_KEYS) as AdhocTokenKind[]).map((option) => (
           <button data-on={kind === option ? "" : undefined}
@@ -111,9 +119,15 @@ export function PlaceTokenForm({
         placeholder={kind === "npc" ? t("Marla the smith") : t("Overturned cart")}
         className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-xs text-stone-200 placeholder:text-stone-600"
       />
+      <label className="flex min-h-10 items-center gap-1.5 text-[11px] text-stone-300">
+        <Switch on={hidden} onChange={onHidden} label={t("Hidden from players")} />
+        {t("Hidden from players")}
+      </label>
       <p className="text-[11px] text-stone-500">
         {name.trim()
-          ? t("Now tap the tile it stands on.")
+          ? hidden
+            ? t("Now tap the tile it stands on. Only you see it until you reveal it from its token.")
+            : t("Now tap the tile it stands on.")
           : t("Name it first. An unlabelled circle is a puzzle for the whole table.")}
       </p>
     </div>

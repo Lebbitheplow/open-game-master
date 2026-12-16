@@ -304,12 +304,20 @@ export function buildPlayerMapView(
   userId: string,
   // `enemyNumbers` is the seat's capsFor().enemyNumbers: whether an intent
   // may carry its expected damage.
-  options: { fullVision?: boolean; enemyNumbers?: boolean } = {},
+  // `table`: the TV's view from a seat that sees the whole map (the GM's,
+  // table/page.tsx): the whole board with no fog, but none of what only the
+  // GM sees. The TV used to strip only the hidden tokens in the browser, so
+  // a GM's TV showed every GM-only marker, secret door, unfound trap and
+  // hidden aura to the room.
+  options: { fullVision?: boolean; enemyNumbers?: boolean; table?: boolean } = {},
 ): PlayerMapView | null {
   // The DM sees the whole board. Everything below that reads `visible` or
   // `explored` then falls through to the full tile set, so there is one
   // branch rather than a fog exception per feature.
   const fullVision = options.fullVision === true;
+  // And what only the GM may see of it: hidden creatures, GM-only markers
+  // and drawings, door states, unfound traps, the GM's numbers.
+  const gmSees = fullVision && options.table !== true;
   const encounter = getActiveBoard(campaignId);
   if (!encounter) {
     return null;
@@ -387,7 +395,7 @@ export function buildPlayerMapView(
   // states beside it; a player's is the engine's, where a locked or secret
   // door is the wall it currently is, and an unseen square the party has
   // not found is what it looks like.
-  const terrainChars = (fullVision ? map.drawnTerrain : shownTerrain(ground)).split("");
+  const terrainChars = (gmSees ? map.drawnTerrain : shownTerrain(ground)).split("");
   for (let i = 0; i < tileCount; i += 1) {
     if (!explored.has(i)) {
       terrainChars[i] = " ";
@@ -422,7 +430,7 @@ export function buildPlayerMapView(
       // The DM hid it, so for everyone but the DM it is not on the board at
       // all. Withholding rather than dimming is the point: a shape the
       // players can see but not identify is still a warning.
-      if (token.hidden && !fullVision) {
+      if (token.hidden && !gmSees) {
         return false;
       }
       if (token.kind === "enemy") {
@@ -546,7 +554,7 @@ export function buildPlayerMapView(
   const effectAuras = new Map<string, Array<{ id: string; radiusFeet: number; tone: AuraTone }>>();
   for (const effect of listEffects(campaignId)) {
     // An effect the party cannot tell is there draws no ring on their board.
-    if (!effect.aura || (!effect.visible && !fullVision)) {
+    if (!effect.aura || (!effect.visible && !gmSees)) {
       continue;
     }
     const list = effectAuras.get(effect.targetId) ?? [];
@@ -618,7 +626,7 @@ export function buildPlayerMapView(
     }
   }
   // A creature standing in Silence is deafened by it (view-moves.ts).
-  const spellZones = viewZones(map, encounter, explored, fullVision ? null : { characterId: sheet?.id ?? null, cell: myToken ? tileIndex(map.width, myToken.x, myToken.y) : null });
+  const spellZones = viewZones(map, encounter, explored, fullVision ? null : { characterId: sheet?.id ?? null, cell: myToken ? tileIndex(map.width, myToken.x, myToken.y) : null }, gmSees);
   addSilenceChips(spellZones, shownTokens, tokenConditions, map.width);
   const shownIds = new Set(shownTokens.map((token) => token.id));
   const turnToken =
@@ -670,7 +678,7 @@ export function buildPlayerMapView(
             down: (sheetsById.get(token.refId)?.currentHp ?? 1) <= 0,
           })),
         shownTokenIds: shownIds,
-        enemyNumbers: fullVision || options.enemyNumbers === true,
+        enemyNumbers: gmSees || options.enemyNumbers === true,
       })
     : [];
   // The viewer's last walk, while it can still be taken back.
@@ -705,11 +713,11 @@ export function buildPlayerMapView(
     currentTurnName: enemiesFirst ? ENEMY_TURN_NAME : (currentEntry?.name ?? ""),
     board: encounter.kind,
     fullVision,
-    labels: labelsFor(map.labels, map.width, { dm: fullVision, explored }),
+    labels: labelsFor(map.labels, map.width, { dm: gmSees, explored }),
     drops: dropsOn(campaignId, map.id, map.width, explored, myToken),
     mounts: Object.fromEntries(Object.entries(riddenBy).map(([characterId, mount]) => [characterId, mount.name])),
     spellZones,
-    drawings: drawingsFor(map.drawings, { dm: fullVision, round: encounter.round }),
+    drawings: drawingsFor(map.drawings, { dm: gmSees, round: encounter.round }),
     tokenConditions,
     tokenHealth,
     tokenMounts,
@@ -763,7 +771,7 @@ export function buildPlayerMapView(
           };
         })()
       : {}),
-    ...(fullVision
+    ...(gmSees
       ? {
           doors: map.doors,
           zones: map.zones,

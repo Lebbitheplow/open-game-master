@@ -1496,7 +1496,10 @@ export function reloadsSnapshot(eventType: string, payload: unknown): boolean {
   return eventType === "campaign_updated" && typeof (payload as { leadUserId?: unknown } | null)?.leadUserId === "string";
 }
 
-export function useCampaignStream(campaignId: string) {
+// `tableView`: the TV's board (table/page.tsx), the table's view whoever's
+// seat opened it (battle-map/route.ts `?table=1`).
+export function useCampaignStream(campaignId: string, options: { tableView?: boolean } = {}) {
+  const boardQuery = options.tableView ? "?table=1" : "";
   const [state, dispatch] = useReducer(campaignReducer, initialState);
   useCampaignAppearance(state.error ? null : state.campaign?.gameSettings, state.campaign?.customTheme);
   // The SSE handlers are registered once, so they cannot close over `state`.
@@ -1667,10 +1670,10 @@ export function useCampaignStream(campaignId: string) {
   const refreshBattleMap = useMemo(
     () =>
       coalesceRefresh(
-        () => fetchBody(`/api/campaigns/${campaignId}/battle-map`),
+        () => fetchBody(`/api/campaigns/${campaignId}/battle-map${boardQuery}`),
         (body) => dispatch({ type: "battleMap", view: JSON.parse(body).view ?? null }),
       ),
-    [campaignId],
+    [campaignId, boardQuery],
   );
 
   // Same pattern for the DM's encounter view: the shared stream is

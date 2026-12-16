@@ -67,7 +67,7 @@ export type MapTools = {
   light: { brightRadius: number; dimRadius: number };
   label: { text: string; dmOnly: boolean };
   // `stamp` is the painted object the next prop is drawn as, if one was picked.
-  prop: { name: string; kind: "prop" | "npc"; stamp?: string };
+  prop: { name: string; kind: "prop" | "npc"; stamp?: string; hidden?: boolean };
   zone: AmbientLight;
   // Ordinary light, plain darkness, or magical darkness nothing pierces.
   zoneKind: ZoneKind;

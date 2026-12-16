@@ -6,6 +6,31 @@ import { CHARGED_RUN, type CatalogEntry } from "@/lib/dm/catalog-types";
 import { REASON_FIELD as REASON } from "@/lib/dm/catalog-vocab";
 
 export const BOARD_ADJUDICATIONS: CatalogEntry[] = [
+  // The AI GM's hand on what the players see of the board (board-secrets.ts).
+  // A person has the token HUD, the fight tracker and the map studio for the
+  // same flags; this is the one call that does all three, by name.
+  {
+    name: "hide_or_reveal",
+    label: "Hide or reveal on the map",
+    category: "combat",
+    summary: "Keeps a creature, a marker or a secret door off the players' map, or shows it to them.",
+    // The console's fight is its board; out of one, the map studio and the
+    // token's own Hide and Reveal hold the same flags.
+    needsEncounter: true,
+    fields: [
+      {
+        name: "target",
+        label: "What",
+        kind: "text",
+        required: true,
+        placeholder: "Goblin 2",
+        help: "A creature's name as the board shows it, a marker's words, or door. New words with a square below put a new marker there.",
+      },
+      { name: "hidden", label: "Hide it", kind: "boolean", help: "Off: show it to the players. On: keep it from them." },
+      { name: "x", label: "Column", kind: "number", min: 0, max: 200, help: "A door's square, or where a new marker goes, counted from 0 at the left." },
+      { name: "y", label: "Row", kind: "number", min: 0, max: 200, help: "Counted from 0 at the top." },
+    ],
+  },
   {
     name: "summon_pet",
     label: "Summon a pet",

@@ -63,7 +63,11 @@ export type PropKind = (typeof PROP_KINDS)[number];
 // public/assets/props/manifest.json); absent, it is the plain marker. The id
 // is only ever a lookup key, never a path, and one the catalogue does not
 // have simply draws the marker.
-export type MapProp = { x: number; y: number; name: string; kind: PropKind; stamp?: string };
+//
+// `hidden`: it goes down kept from the players when the map is deployed (a
+// chest under the floor, an ambusher behind the curtain), until the GM shows
+// it from its token or the AI GM with hide_or_reveal (board-secrets.ts).
+export type MapProp = { x: number; y: number; name: string; kind: PropKind; stamp?: string; hidden?: true };
 
 const STAMP_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function isStampId(value: unknown): value is string {
@@ -301,6 +305,7 @@ export function normalizeProps(raw: unknown, terrain: string, width: number, hei
       name,
       kind: source.kind === "npc" ? "npc" : "prop",
       ...(isStampId(source.stamp) ? { stamp: source.stamp } : {}),
+      ...(source.hidden === true ? { hidden: true as const } : {}),
     });
     if (out.length >= SCENE_LIMITS.props) {
       break;

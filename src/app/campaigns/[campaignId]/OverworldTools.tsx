@@ -49,7 +49,9 @@ import { useT, useTp } from "@/lib/locale";
 
 // What the panel's own dialog asks for, by what a tap meant.
 export type OverworldAsk =
-  | { kind: "pin"; at: { x: number; y: number } }
+  // `pinId`: a pin already there, tapped again to relabel it or to show or
+  // hide it (overworld.ts OverworldPin hidden).
+  | { kind: "pin"; at: { x: number; y: number }; pinId?: string; label?: string }
   | { kind: "rename"; locationId: string }
   | { kind: "label"; at: { x: number; y: number } };
 
@@ -77,6 +79,16 @@ export function askCopy(
       maxLength: FEATURE_LIMITS.labelLength,
       allowEmpty: false,
       submitLabel: t("Write it"),
+    };
+  }
+  if (ask?.kind === "pin" && ask.pinId) {
+    return {
+      title: t("Change the pin"),
+      label: t("Leave it empty for a plain marker."),
+      defaultValue: ask.label ?? "",
+      maxLength: 60,
+      allowEmpty: true,
+      submitLabel: t("Save the pin"),
     };
   }
   return {

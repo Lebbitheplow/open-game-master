@@ -50,6 +50,7 @@ export const startEncounterTool: ToolDef = {
               gender: { type: "string", enum: [...GENDERS] },
               mount: { type: "string", description: "The monster each rides." },
               controlled: { type: "boolean" },
+              hidden: { type: "boolean" },
             },
             required: ["monster"],
           },

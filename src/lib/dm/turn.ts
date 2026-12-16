@@ -389,6 +389,7 @@ import { SCENE_TOOL_NAMES, sceneTools } from "@/lib/dm/scene-tools";
 import { AMBIENCE_TOOL_NAMES, ambienceTools, followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { MOUNT_TOOL_NAMES, mountTools } from "@/lib/dm/mount-tools";
 import { describeGround, GEAR_TOOL_NAMES, handleItemTool } from "@/lib/dm/gear-tool";
+import { BOARD_SECRET_TOOL_NAMES, boardSecretsNow, hideOrRevealTool, sceneSecretsLine } from "@/lib/dm/board-secrets";
 import { effectTools, EFFECT_TOOL_NAMES } from "@/lib/dm/effect-tools";
 import { worldTools, WORLD_TOOL_NAMES } from "@/lib/dm/world-tools";
 import { exploreTools, EXPLORE_TOOL_NAMES } from "@/lib/dm/explore-tools";
@@ -411,11 +412,11 @@ import {
   companionTools,
 } from "@/lib/dm/companion-tools";
 import { dismissCompanion } from "@/lib/dm/companion-dismissal";
-import { fightNames, getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { fightNames, getActiveBoard, getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { takesOwnTurn } from "@/lib/dm/mount-link";
 import { enemyMoveBudget, enemyMovementNote } from "@/lib/dm/enemy-speed";
-import { getBattleMapForEncounter, getTokenByRef, listStandings, type BattleMap } from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, type BattleMap } from "@/lib/db/battle-maps";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
@@ -437,6 +438,7 @@ const WORLD_RUN_NAMES = new Set<string>([
   ...SCENE_TOOL_NAMES,
   ...MOUNT_TOOL_NAMES,
   ...GEAR_TOOL_NAMES,
+  ...BOARD_SECRET_TOOL_NAMES,
   ...AMBIENCE_TOOL_NAMES,
   ...BINDER_TOOL_NAMES,
   ...FACTION_TOOL_NAMES,
@@ -801,6 +803,13 @@ function buildMapText(encounterId: string, sheets: CharacterSheet[]): string | n
     if (enemy.status === "alive" && enemy.conditions.length) {
       statuses.set(enemy.id, enemy.conditions.join(", "));
     }
+  }
+  // Who the players cannot see (board-secrets.ts): the model sees the whole
+  // board, and without the mark it narrated a lurker the table was never
+  // shown, or never knew there was one left to reveal.
+  for (const refId of listHiddenRefIds(map.id)) {
+    const known = statuses.get(refId);
+    statuses.set(refId, known ? `${known}; off the players' board` : "off the players' board");
   }
   // The drawn board, so the model sees the doors, with the shut ones named.
   // A mount under a rider has a line of its own, with its conditions and
@@ -1196,6 +1205,7 @@ async function openTurn(
       // they were rather than fresh (issue #667).
       // And who fell in it, so the aftermath counts no one twice (issue #1094).
       foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow))].filter(Boolean).join("\n"),
+      boardSecrets: encounterNow ? "" : sceneSecretsLine(campaignId),
       // A storyteller-secret roll (a pact's, issue 503) stays out of the
       // part of the prompt the lead of an AI table reads in the Context tab.
       recentRolls: recentRollsShown(campaignId),
@@ -2189,6 +2199,9 @@ export function profileSignals(campaign: Campaign, sheets: readonly CharacterShe
     // chapter asks for its standing to be settled (issue 870): left to the
     // English word "faction", the tools were never offered.
     factions: factionsInPlay(campaign.id),
+    // The board keeps a creature, a marker or a door from the players: the
+    // tool that shows it is offered, so the GM can (board-secrets.ts).
+    boardSecrets: boardSecretsNow(campaign.id),
   };
 }
 
@@ -2206,7 +2219,12 @@ export function compactTurnTools(
   // room to spare for them, and a compact call's tools follow the moment
   // anyway, so nothing is read again for the change.
   const placed = Boolean(getCurrentLocation(campaign.id));
-  const full = turnToolDefinitions(campaign, inEncounter, imageEnabled, false).map((tool) =>
+  // Hiding and showing what is on the board, while one is up, in a group
+  // that opens while it keeps something (board-secrets.ts). Only here: the
+  // compact set has the room, and a larger window shows what is found
+  // through the calls it already makes, its trimmed set having none to give.
+  const boardTools = getActiveBoard(campaign.id) ? [hideOrRevealTool as ToolDefLike] : [];
+  const full = [...turnToolDefinitions(campaign, inEncounter, imageEnabled, false), ...boardTools].map((tool) =>
     !placed && tool.function.name === "move_party" ? (firstMovePartyTool as unknown as ToolDefLike) : tool,
   );
   const names = full.map((tool) => tool.function.name);
