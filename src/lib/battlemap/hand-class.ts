@@ -44,6 +44,8 @@ import { textKey } from "@/lib/language/text-logic";
 import { subclassNamed } from "@/lib/srd/subclass-name";
 import { attackDamageLine, attackReach, attackRollLine } from "@/lib/battlemap/hand-attack-lines";
 import { magicItemRiders } from "@/lib/srd/magic-items";
+import { FEAT_BONUS_ATTACK_RULES } from "@/lib/srd/feat-combat";
+import { featAttackOptions, featBonusStrikes } from "@/lib/battlemap/hand-feats";
 
 const holds = (sheet: CharacterSheet, name: string) =>
   sheet.features.some((feature) => [feature.name, feature.name.replace(/\s*\(.*$/, "")].some((held) => textKey(held) === name));
@@ -201,6 +203,8 @@ export function attackOptionsFor(
       disabled: optionRefusal(sheet, turn, profile, derived, { nonlethal: true }),
     });
   }
+  // The feats' chips: the power attack, Lucky's point, Stunning Sniper.
+  options.push(...featAttackOptions(sheet, profile, derived, t));
   return options;
 }
 
@@ -241,14 +245,19 @@ export function bonusStrikeCards(
     name: string,
     rules: string,
     key = "",
+    // A feat's strike: the swing as pc_attack shapes it, and the feat's own
+    // sentence for what earns it in place of the engine's general refusal.
+    feat: { shape?: (profile: AttackProfile) => AttackProfile; refusal: string } | null = null,
   ): HandCard => {
-    const profile = weaponAttackProfile(
+    const made = weaponAttackProfile(
       derived,
       profs,
       { displayName: weapon, srd, unarmed: srd === null },
       { riders, martialArts: martialArtsApplies(sheet), worn: magicItemRiders(sheet.equipment, sheet).weaponRiders },
     );
-    const refused = optionRefusal(sheet, turn, profile, derived, { bonusAttack });
+    const profile = feat?.shape ? feat.shape(made) : made;
+    const verdict = optionRefusal(sheet, turn, profile, derived, { bonusAttack });
+    const refused = verdict && feat ? feat.refusal : verdict;
     // Rage, the riders and the roll as pc_attack makes them, as the Attack
     // action's cards read them (hand-attack-lines.ts): a raging Frenzy card
     // left the Rage bonus out.
@@ -356,6 +365,19 @@ export function bonusStrikeCards(
   for (const entry of own) {
     cards.push(
       strike("feature", entry.weapon?.name ?? "Unarmed strike", entry.weapon?.srd ?? null, t("{feature} attack", { feature: entry.label }), entry.rules, textKey(entry.feature).replace(/\s+/g, "-")),
+    );
+  }
+  // The feats' bonus attacks (Polearm Master's butt end, Crossbow Expert's
+  // hand crossbow, Charger after a Dash, Great Weapon Master after a crit or
+  // a kill: hand-feats.ts), shut in the feat's own words until the turn
+  // opens them.
+  for (const entry of featBonusStrikes(sheet, pick)) {
+    const feature = t(entry.feat);
+    cards.push(
+      strike("feature", entry.weapon?.name ?? "Unarmed strike", entry.weapon?.srd ?? null, t("{feature} attack", { feature }), t(entry.rules), textKey(entry.feat).replace(/\s+/g, "-"), {
+        shape: entry.shape,
+        refusal: t(FEAT_BONUS_ATTACK_RULES[entry.feat]),
+      }),
     );
   }
   return cards;

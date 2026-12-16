@@ -21,6 +21,7 @@ import { bonusRouteFor, kiLeft, usesLeft, type BonusRoute, type MoveAction } fro
 import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
 import { attackOptionsFor, bonusStrikeCards, fastHandsCards, kiCards } from "@/lib/battlemap/hand-class";
+import { featContestRoute } from "@/lib/battlemap/hand-feats";
 import { beastAttackIcon } from "@/lib/battlemap/attack-art";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { acBreakdownFor, computeSheetDerived } from "@/lib/srd";
@@ -320,7 +321,8 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     }
   }
   cards.push(build("Unarmed strike", null, false));
-  // The bonus-action strikes a feature grants (Martial Arts, Frenzy).
+  // The bonus-action strikes a feature or a feat grants (Martial Arts,
+  // Frenzy, Polearm Master's butt end).
   cards.push(...bonusStrikeCards(sheet, turn, riders, carried.map((weapon) => ({ name: weapon.name, srd: weapon.srd })), options.board?.attackAura, t));
   // The attacks a held condition grants (Spiritual Weapon's weapon).
   cards.push(...grantedAttackCards(sheet, turn, allowed, t));
@@ -688,6 +690,15 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
           : null;
       cards.push(
         gated(make(basic, route), standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, `${route.feature} (${basic.name})`, t), kiGate, usesGate, still, ruled(basic.id)),
+      );
+    }
+    // A feat's grapple or shove as the bonus action (Tavern Brawler after an
+    // unarmed hit, Shield Master after the Attack action, Charger after a
+    // Dash: hand-feats.ts), shut in the feat's words until the turn opens it.
+    const feat = basic.id === "grapple" || basic.id === "shove" ? featContestRoute(sheet, turn, basic.id, t) : null;
+    if (feat) {
+      cards.push(
+        gated(make(basic, feat.route), standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, `${feat.route.feature} (${basic.name})`, t), feat.gate, ruled(basic.id)),
       );
     }
   }

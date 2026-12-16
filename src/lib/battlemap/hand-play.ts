@@ -10,7 +10,7 @@ import type { PastSight } from "@/lib/dm/condition-logic";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { asPercent, averageDetail } from "@/lib/srd/odds";
 import type { TargetSight } from "@/lib/battlemap/view-tactics";
-import { attackOddsWithDice, previewAdvantage, shotRange } from "@/lib/battlemap/hand-odds";
+import { attackOddsWithDice, chosenTrade, previewAdvantage, shotRange } from "@/lib/battlemap/hand-odds";
 import { weaponNamed } from "@/lib/srd/weapons";
 import {
   budgetOf,
@@ -254,10 +254,13 @@ export function previewRows(
   // bonuses (hand.ts thrownDamage), so the preview reads that sum.
   const feet = aim && aim.kind === "enemy" ? aim.edge?.feet : undefined;
   const thrownNow = card.thrownDamage && card.shot && feet !== undefined && shotRange(card.shot, feet) !== "reach";
-  const damage = thrownNow ? card.thrownDamage! : card.damage;
+  // The power attack chosen on the card moves the bonus and the damage.
+  const trade = chosenTrade(card, choices);
+  const rolled = thrownNow ? card.thrownDamage! : card.damage;
+  const damage = rolled && trade ? `${rolled}+${trade.damage}` : rolled;
   if (card.dice) {
     const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : card.dice;
-    rows.push({ key: card.heals ? t("Restores") : card.damage ? t("Damage", { context: "table.hand.preview.damage" }) : t("Effect"), value: dice, tone: card.heals ? "heal" : card.damage ? "damage" : "plain" });
+    rows.push({ key: card.heals ? t("Restores") : card.damage ? t("Damage", { context: "table.hand.preview.damage" }) : t("Effect"), value: trade ? `${dice} +${trade.damage}` : dice, tone: card.heals ? "heal" : card.damage ? "damage" : "plain" });
   }
   if (damage) {
     const expected = mean(damage);
@@ -267,7 +270,8 @@ export function previewRows(
     const ability = saveAbbr(card.save.ability, t);
     rows.push({ key: t("Save", { context: "table.hand.preview.save" }), value: card.save.dc ? t("{ability} save vs DC {dc}", { ability, dc: card.save.dc }) : t("{ability} save", { ability, context: "table.hand.preview.saveOnly" }), tone: "save" });
   } else if (card.toHit !== null) {
-    const bonus = `${card.toHit >= 0 ? `+${card.toHit}` : `${card.toHit}`}${card.toHitDice ?? ""}`;
+    const toHit = card.toHit + (trade?.toHit ?? 0);
+    const bonus = `${toHit >= 0 ? `+${toHit}` : `${toHit}`}${card.toHitDice ?? ""}`;
     const enemy = aim && aim.kind === "enemy" ? aim : null;
     const known = enemy?.ac;
     const base = known ?? (enemy?.cr !== undefined ? typicalAcForCr(enemy.cr) : null);
@@ -278,7 +282,7 @@ export function previewRows(
       const { advantage, melee, range } = previewAdvantage(card, enemy, attackerConditions, choices);
       const cover = edge?.cover ?? 0;
       const ac = base + cover;
-      const odds = attackOddsWithDice({ attackBonus: card.toHit, dice: card.toHitDice ?? "", ac, advantage });
+      const odds = attackOddsWithDice({ attackBonus: toHit, dice: card.toHitDice ?? "", ac, advantage });
       // The mark rides its own separator, so a straight roll's frame is
       // exactly the odds and nothing more.
       const mark =
@@ -347,6 +351,9 @@ const OPTION_CLAUSE: Record<HandAttackOptionId, string> = {
   strokeOfLuck: " If it misses, I use Stroke of Luck.",
   hurlThroughHell: " If it hits, I use Hurl Through Hell.",
   rapidStrike: " I trade its advantage for Rapid Strike.",
+  powerAttack: " I trade accuracy for damage on it.",
+  luck: " I spend a luck point on it.",
+  stunShot: " If it is a critical hit, I stun them instead of doubling the damage.",
   "openHand:prone": " If it hits, Open Hand Technique knocks them prone.",
   "openHand:push": " If it hits, Open Hand Technique pushes them away.",
   "openHand:no reactions": " If it hits, Open Hand Technique takes their reactions.",
@@ -460,9 +467,9 @@ export function composeSentence(
       return trigger ? `I ready ${held} for when ${trigger}.` : "I ready an action: ";
     }
     case "grapple":
-      return `I try to grapple ${who || "the nearest enemy"}.`;
+      return `I try to grapple ${who || "the nearest enemy"}${bonus}.`;
     case "shove":
-      return `I shove ${who || "the nearest enemy"}.`;
+      return `I shove ${who || "the nearest enemy"}${bonus}.`;
     case "use-object":
       return `I use an object${bonus}: `;
     case "end-turn":
@@ -608,9 +615,13 @@ export function composeDisplaySentence(
       return trigger ? t("I ready {held} for when {trigger}.", { held, trigger }) : t("I ready an action: ");
     }
     case "grapple":
-      return t("I try to grapple {who}.", { who: who || t("the nearest enemy") });
+      return bonus
+        ? t("I try to grapple {who}{bonus}.", { who: who || t("the nearest enemy"), bonus })
+        : t("I try to grapple {who}.", { who: who || t("the nearest enemy") });
     case "shove":
-      return t("I shove {who}.", { who: who || t("the nearest enemy") });
+      return bonus
+        ? t("I shove {who}{bonus}.", { who: who || t("the nearest enemy"), bonus })
+        : t("I shove {who}.", { who: who || t("the nearest enemy") });
     case "use-object":
       return t("I use an object{bonus}: ", { bonus });
     case "end-turn":
