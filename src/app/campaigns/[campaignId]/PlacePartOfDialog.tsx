@@ -90,7 +90,7 @@ export function PlacePartOfDialog({
       title={t("Where is {name}?", { name: place.name })}
     >
       <p className="mb-2 text-xs leading-5 text-stone-400">
-        A part of a bigger place (a vault&apos;s entrance, a village&apos;s hall) shares that place&apos;s dot on the region map and is listed under it here.
+        {t("A part of a bigger place (a vault's entrance, a village's hall) shares that place's dot on the region map and is listed under it here.")}
       </p>
       <div role="radiogroup" aria-label={t("Where {name} belongs", { name: place.name })} className="space-y-1" data-testid="place-part-of">
         {choices.map((choice) => {
@@ -124,7 +124,7 @@ export function PlacePartOfDialog({
         })}
       </div>
       <p className="mt-2 text-[11px] leading-4 text-stone-500">
-        A bigger place that is not listed yet can be added first, under Add a place on the region map.
+        {t("A bigger place that is not listed yet can be added first, under Add a place on the region map.")}
       </p>
       {error ? <PanelError className="reveal mt-2">{error}</PanelError> : null}
     </Dialog>
