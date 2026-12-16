@@ -112,16 +112,29 @@ export function readAppearanceChoice(): AppearanceChoice {
   return isCustomThemeChoice(stored) && ownLook()?.id === customThemeIdOf(stored) ? stored : "campaign";
 }
 
+// The server this page talks to (its instance id), once /api/themes has said.
+// The website has one per origin; the apps enter several with one storage.
+let hereServer: string | null = null;
+
 // The reader's own custom theme. Read once per stored text, because every
 // subscriber asks and the answer must be the same object each time.
-let ownLookRead: { raw: string | null; look: CustomThemeLook | null } = { raw: null, look: null };
+let ownLookRead: { raw: string | null; server: string | null; look: CustomThemeLook | null } = { raw: null, server: null, look: null };
 function ownLook(): CustomThemeLook | null {
   const raw = readPreference(LOOK_KEY);
-  if (raw !== ownLookRead.raw) {
+  if (raw !== ownLookRead.raw || hereServer !== ownLookRead.server) {
     const look = parseStoredLook(raw);
-    ownLookRead = { raw, look: look && isAppearanceTheme(look.base) ? look : null };
+    // One made on another server stays kept for it, and is not worn here.
+    const here = !look?.server || !hereServer || look.server === hereServer;
+    ownLookRead = { raw, server: hereServer, look: look && here && isAppearanceTheme(look.base) ? look : null };
   }
   return ownLookRead.look;
+}
+
+export function noteThemeServer(server: string | undefined) {
+  if (!server || server === hereServer) return;
+  hereServer = server;
+  settle(false);
+  emit();
 }
 
 export function writeAppearanceChoice(choice: AppearanceChoice) {
@@ -131,7 +144,9 @@ export function writeAppearanceChoice(choice: AppearanceChoice) {
 
 // Wears a theme a player made on this screen. The look is written first, so
 // the choice never names one that is not there yet.
-export function wearCustomTheme(look: CustomThemeLook) {
+export function wearCustomTheme(worn: CustomThemeLook) {
+  // A look the editor just saved comes back without its server's stamp.
+  const look = worn.server || !hereServer ? worn : { ...worn, server: hereServer };
   memoryPrefs.set(LOOK_KEY, JSON.stringify(look));
   try { window.localStorage.setItem(LOOK_KEY, JSON.stringify(look)); } catch { /* Kept for this visit. */ }
   writePreference(APPEARANCE_KEY, customThemeChoice(look.id));

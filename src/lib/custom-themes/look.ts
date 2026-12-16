@@ -31,6 +31,10 @@ export type CustomThemeLook = {
   version: string;
   dark: Record<string, string>;
   light: Record<string, string>;
+  // The server it was made on (its instance id), set by /api/themes. The apps
+  // keep one storage for every server they enter, and a look worn on one is
+  // not worn on another: its id and its pictures are that server's.
+  server?: string;
 };
 
 // The picture each slot ends up with. The player's own picture also takes the

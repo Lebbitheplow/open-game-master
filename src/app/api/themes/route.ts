@@ -1,4 +1,5 @@
 import { currentUser, unauthorized } from "@/lib/auth";
+import { getInstanceId } from "@/lib/db/app-settings";
 import { capsFor, getCampaignForUser } from "@/lib/db/campaigns";
 import { listCustomThemes, themeCopiesIn } from "@/lib/db/custom-themes";
 import { listWorkshopsForUser } from "@/lib/db/workshops";
@@ -26,18 +27,19 @@ export async function GET(request: Request) {
   const table = asked ? getCampaignForUser(asked, user.id) : null;
   const campaign = table && capsFor(table, user.id).steersStory ? table : null;
   const copied = new Set<string>();
+  const server = getInstanceId();
   const themes: ListedTheme[] = listWorkshopsForUser(user.id).flatMap((workshop) => {
     const copies = campaign ? themeCopiesIn(campaign.id, workshop.id) : new Map<string, string>();
     return listCustomThemes(workshop.id).map((theme) => {
       const tableId = copies.get(theme.id) ?? null;
       if (tableId) copied.add(tableId);
-      return { look: customThemeLook(theme), workshop: { id: workshop.id, title: workshop.title }, tableId };
+      return { look: { ...customThemeLook(theme), server }, workshop: { id: workshop.id, title: workshop.title }, tableId };
     });
   });
   if (campaign) {
     for (const theme of listCustomThemes(campaign.id)) {
-      if (!copied.has(theme.id)) themes.push({ look: customThemeLook(theme), workshop: null, tableId: theme.id });
+      if (!copied.has(theme.id)) themes.push({ look: { ...customThemeLook(theme), server }, workshop: null, tableId: theme.id });
     }
   }
-  return Response.json({ themes });
+  return Response.json({ themes, server });
 }
