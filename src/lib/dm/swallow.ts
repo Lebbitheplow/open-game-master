@@ -37,6 +37,7 @@ import { footprintLookup, occupiedTiles, pcMoveBudget } from "@/lib/battlemap/vi
 import { enemyFootprint } from "@/lib/battlemap/footprint";
 import { blocksMove, chebyshev, inBounds, tileAt, tileIndex, type BattleToken } from "@/lib/battlemap/types";
 import { addConditionInstance, instancesOf, removeConditionInstances, type ConditionMeta, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import { withoutGrapples } from "@/lib/dm/grapple-logic";
 import { swallowRuleOf, type SwallowRule } from "@/lib/dm/swallow-logic";
 import { swallowMarkOf, type RiderMark } from "@/lib/dm/retort-logic";
 import { handleSetCondition } from "@/lib/dm/set-condition";
@@ -240,14 +241,18 @@ export function swallowCreature(campaign: Campaign, turnId: string, enemy: Encou
   // was a contest with a creature nothing inside can reach. With none there
   // is nothing to write, and no "no longer grappled" line for one never
   // grappled.
-  const ungrappled = removeConditionInstances(now.conditions, now.meta, "grappled", () => true);
-  if (ungrappled.removed) {
+  // Another creature's grip goes with the restraint it brought (a crocodile's
+  // on a hero a giant toad swallows); the swallower's own restraint is the
+  // one swallowing lays, and ends as the creature comes out.
+  const others = withoutGrapples(now.conditions, now.meta, (grip) => grip.source !== enemy.id);
+  const ungrappled = removeConditionInstances(others.conditions, others.meta, "grappled", () => true);
+  if (ungrappled.removed || others.ended.length) {
     write(campaign, target, ungrappled, { kind: "clear_condition", delta: { condition: "grappled" }, reason: `the grapple ends as ${enemy.displayName} swallows ${now.name}` });
   }
   for (const other of partiesOf(campaign.id)) {
     const held = other.id === target.id ? null : read(other);
-    const freed = held ? removeConditionInstances(held.conditions, held.meta, "grappled", (entry) => entry.source === target.id) : null;
-    if (held && freed?.removed) {
+    const freed = held ? withoutGrapples(held.conditions, held.meta, (grip) => grip.source === target.id) : null;
+    if (held && freed?.ended.length) {
       write(campaign, held, freed, { kind: "clear_condition", delta: { condition: "grappled" }, reason: `${now.name} lets go, swallowed by ${enemy.displayName}` });
     }
   }
