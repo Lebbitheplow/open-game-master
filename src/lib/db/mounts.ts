@@ -1,5 +1,6 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import type { MountState } from "@/lib/srd/mounts";
+import { noteMount } from "@/lib/db/sanctuary";
 
 // Who is riding what, keyed by character id.
 //
@@ -28,4 +29,10 @@ export function setMount(campaignId: string, characterId: string, mount: MountSt
   getDatabase()
     .prepare(`UPDATE campaigns SET mounts_json = ? WHERE id = ?`)
     .run(JSON.stringify(next), campaignId);
+  // The mount, and a day of riding it, kept in the rider's sanctuary
+  // (src/lib/db/sanctuary.ts). A rider climbing back on the same mount is
+  // the same day's ride.
+  if (mount) {
+    noteMount(campaignId, characterId, mount);
+  }
 }

@@ -5430,6 +5430,15 @@ const canyonTables = {};
   }
 }
 
+// The lead's sanctuary (scenario 168-sanctuary): a hound and a horse kept
+// for them, written straight to the sanctuary so no table or campaign list
+// another scenario reads changes.
+const { settleResident, remember } = await import("../../src/lib/db/sanctuary.ts");
+const sanctuaryHound = settleResident({ userId: world.owner.id, campaignId: world.campaignId, characterId: "sanctuary-seed", characterName: "Kell Brand", source: "pet", kind: "beast_companion", name: "Bramble", form: "mastiff" });
+remember(sanctuaryHound, "fought", "seed-fight", "", world.campaignId);
+remember(sanctuaryHound, "felled", "seed-fight:goblin", "Goblin", world.campaignId);
+settleResident({ userId: world.owner.id, campaignId: world.campaignId, characterId: "sanctuary-seed", characterName: "Kell Brand", source: "mount", kind: "mount", name: "Juniper", form: "Riding horse" });
+
 const ids = {
   canyonTables,
   creatorAudit,

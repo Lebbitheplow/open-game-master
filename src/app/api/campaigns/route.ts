@@ -81,6 +81,8 @@ export async function GET() {
     canCreateCampaigns: canCreateCampaigns(user),
     // And Quick start only where an AI storyteller can run it.
     offersStory: await story,
+    // And the Sanctuary on a server that keeps one (src/app/sanctuary).
+    offersSanctuary: true,
   });
 }
 

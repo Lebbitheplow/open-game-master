@@ -1,0 +1,429 @@
+/* The sanctuary (src/app/sanctuary): the painted vale the residents wander,
+   the list of everyone, and one creature up close. Every loop here is
+   decorative and stops for Still motion (the reduced-motion blocks) and for
+   lighter effects (html[data-effects="low"]); a creature's answer to a touch
+   is a fact and always shows, without travelling when motion is still. */
+
+/* ---- the vale ---- */
+
+.sanc-vale-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(201, 161, 79, 0.45);
+  background: #1d1a12;
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 236, 190, 0.06);
+}
+
+.sanc-vale {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(201, 161, 79, 0.5) transparent;
+  overscroll-behavior-x: contain;
+}
+
+.sanc-vale-scene {
+  position: relative;
+  aspect-ratio: 1600 / 704;
+  min-width: 760px;
+  isolation: isolate;
+}
+
+.sanc-vale-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+  transition: filter 1.6s ease;
+}
+
+/* The light of the hour, laid over the painting. */
+.sanc-vale-sky,
+.sanc-vale-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 1.6s ease, background 1.6s ease;
+}
+.sanc-vale-sky {
+  opacity: 0;
+  mix-blend-mode: multiply;
+}
+.sanc-vale-glow {
+  opacity: 0;
+  mix-blend-mode: screen;
+  /* The cave's lantern, and the moon over the far hills. */
+  background:
+    radial-gradient(circle at 77% 51%, rgba(255, 170, 70, 0.55) 0, rgba(255, 150, 60, 0.18) 7%, transparent 16%),
+    radial-gradient(circle at 18% 12%, rgba(200, 215, 255, 0.35) 0, transparent 9%);
+}
+.sanc-vale-scene[data-time="dawn"] .sanc-vale-sky {
+  opacity: 0.55;
+  background: linear-gradient(180deg, rgba(232, 160, 170, 0.75) 0%, rgba(250, 210, 190, 0.5) 45%, rgba(255, 245, 235, 0.15) 100%);
+}
+.sanc-vale-scene[data-time="dusk"] .sanc-vale-sky {
+  opacity: 0.6;
+  background: linear-gradient(180deg, rgba(150, 90, 150, 0.85) 0%, rgba(235, 140, 80, 0.65) 42%, rgba(120, 70, 50, 0.5) 100%);
+}
+.sanc-vale-scene[data-time="dusk"] .sanc-vale-glow {
+  opacity: 0.55;
+}
+.sanc-vale-scene[data-time="night"] .sanc-vale-art {
+  filter: saturate(0.7) brightness(0.8);
+}
+.sanc-vale-scene[data-time="night"] .sanc-vale-sky {
+  opacity: 0.85;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(40, 50, 90, 0.4) 0%, transparent 60%),
+    linear-gradient(180deg, rgba(25, 35, 90, 0.95) 0%, rgba(45, 60, 120, 0.85) 50%, rgba(30, 40, 80, 0.9) 100%);
+}
+.sanc-vale-scene[data-time="night"] .sanc-vale-glow {
+  opacity: 1;
+}
+
+/* Fireflies after dark, pollen by day. */
+.sanc-vale-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+}
+.sanc-firefly,
+.sanc-mote {
+  position: absolute;
+  border-radius: 9999px;
+  animation-name: sanc-drift;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+  animation-direction: alternate;
+}
+.sanc-firefly {
+  width: 5px;
+  height: 5px;
+  background: #fff3a6;
+  box-shadow: 0 0 8px 3px rgba(255, 236, 120, 0.75);
+  animation-name: sanc-drift, sanc-glimmer;
+}
+.sanc-mote {
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 250, 225, 0.85);
+  box-shadow: 0 0 4px rgba(255, 245, 200, 0.6);
+}
+@keyframes sanc-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(14px, -10px); }
+  100% { transform: translate(-8px, -22px); }
+}
+@keyframes sanc-glimmer {
+  0%, 100% { opacity: 0.15; }
+  40% { opacity: 1; }
+  70% { opacity: 0.4; }
+}
+
+/* ---- the residents in the vale ---- */
+
+.sanc-vale-residents {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A resident stands with its feet on its spot: (left, top) is where its
+   shadow falls. Nearer ones are drawn larger (--depth). */
+.sanc-resident {
+  --size: calc(5.6rem * var(--depth, 1));
+  position: absolute;
+  width: var(--size);
+  transform: translate(-50%, -100%);
+  transition: left 5.2s ease-in-out, top 5.2s ease-in-out;
+  animation: sanc-arrive 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  animation-delay: var(--arrive-delay, 0ms);
+}
+@keyframes sanc-arrive {
+  from { opacity: 0; transform: translate(-50%, -80%) scale(0.6); }
+  to { opacity: 1; transform: translate(-50%, -100%) scale(1); }
+}
+
+.sanc-resident-button {
+  position: relative;
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 9999px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.sanc-resident-button:focus-visible {
+  outline: none;
+}
+.sanc-resident-button:focus-visible .sanc-resident-face {
+  box-shadow: 0 0 0 3px #fde68a, 0 0 0 6px rgba(20, 14, 4, 0.85), 0 8px 18px rgba(0, 0, 0, 0.55);
+}
+
+.sanc-resident-shadow {
+  position: absolute;
+  bottom: 1.15rem;
+  left: 50%;
+  width: 70%;
+  height: 0.7rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(10, 8, 2, 0.55), transparent 70%);
+  transition: transform 0.3s ease;
+}
+
+.sanc-resident-body {
+  display: block;
+  width: 100%;
+  transform-origin: 50% 100%;
+  animation: sanc-breathe 3.8s ease-in-out infinite;
+  animation-delay: var(--breath-delay, 0s);
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes sanc-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.035); }
+}
+
+.sanc-resident-face {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 3px solid #d8b25c;
+  box-shadow: 0 0 0 1px rgba(40, 25, 5, 0.9), 0 8px 16px rgba(0, 0, 0, 0.5);
+  background: #2a241a;
+  transition: transform 0.6s ease, box-shadow 0.25s ease;
+}
+.sanc-resident[data-face="left"] .sanc-resident-face {
+  transform: scaleX(-1);
+}
+
+/* A walk is a little bob all the way. */
+.sanc-resident[data-walking] .sanc-resident-body {
+  animation: sanc-amble 0.52s ease-in-out infinite;
+}
+@keyframes sanc-amble {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-6%) rotate(2deg); }
+}
+.sanc-resident[data-family="bird"][data-walking] .sanc-resident-body,
+.sanc-resident[data-family="spirit"][data-walking] .sanc-resident-body {
+  animation: sanc-flutter 0.36s ease-in-out infinite;
+}
+@keyframes sanc-flutter {
+  0%, 100% { transform: translateY(-4%); }
+  50% { transform: translateY(-12%); }
+}
+/* Birds and fey keep aloft a little while at rest. */
+.sanc-resident[data-family="bird"] .sanc-resident-body,
+.sanc-resident[data-family="spirit"] .sanc-resident-body {
+  animation-name: sanc-hover;
+  animation-duration: 3.2s;
+}
+@keyframes sanc-hover {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7%); }
+}
+
+.sanc-resident-button:hover .sanc-resident-body,
+.sanc-resident-button:focus-visible .sanc-resident-body {
+  transform: translateY(-6%) scale(1.06);
+  animation-play-state: paused;
+}
+.sanc-resident-button:active .sanc-resident-body {
+  transform: translateY(0) scale(0.94, 0.9);
+}
+
+.sanc-resident-name {
+  position: relative;
+  margin-top: 0.3rem;
+  display: inline-flex;
+  max-width: 9rem;
+  align-items: center;
+  gap: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(201, 161, 79, 0.55);
+  background: rgba(24, 18, 8, 0.82);
+  padding: 0.05rem 0.45rem;
+  font-family: var(--font-display, serif);
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: #fbeccb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+.sanc-empty {
+  position: absolute;
+  inset: auto 0 8% 0;
+  margin: 0 auto;
+  width: min(34rem, 86%);
+  border-radius: 0.9rem;
+  border: 1px solid rgba(201, 161, 79, 0.5);
+  background: rgba(20, 15, 6, 0.78);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  backdrop-filter: blur(3px);
+  animation: sanc-rise 0.6s ease both 0.3s;
+  z-index: 1001;
+}
+.sanc-empty p {
+  margin-left: auto;
+  margin-right: auto;
+}
+@keyframes sanc-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---- the roster ---- */
+
+.sanc-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-amber-500) 45%, transparent);
+  padding: 0.2rem 0.65rem;
+  font-size: 0.85rem;
+  color: var(--color-amber-300);
+}
+
+.sanc-roster {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sanc-card {
+  display: flex;
+  width: 100%;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--color-stone-600) 50%, transparent);
+  background: color-mix(in srgb, var(--color-stone-900) 60%, transparent);
+  padding: 0.55rem 0.75rem;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+.sanc-card:hover {
+  border-color: var(--color-amber-500);
+  background: color-mix(in srgb, var(--color-stone-800) 75%, transparent);
+  transform: translateY(-2px);
+}
+.sanc-card:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+.sanc-card-face {
+  position: relative;
+  flex-shrink: 0;
+  width: 3.25rem;
+  height: 3.25rem;
+}
+.sanc-card-face img {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 2px solid #c9a14f;
+  background: #2a241a;
+}
+.sanc-card:hover .sanc-card-face img {
+  animation: sanc-wiggle 0.5s ease;
+}
+@keyframes sanc-wiggle {
+  0%, 100% { transform: rotate(0); }
+  30% { transform: rotate(-6deg); }
+  60% { transform: rotate(5deg); }
+}
+.sanc-card-easel {
+  position: absolute;
+  right: -0.2rem;
+  bottom: -0.2rem;
+  display: flex;
+  border-radius: 9999px;
+  background: var(--color-stone-900);
+  padding: 0.15rem;
+  color: var(--color-amber-300);
+}
+
+.sanc-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.sanc-filter-pill {
+  min-height: 2.5rem;
+  border-radius: 9999px;
+  padding: 0 0.85rem;
+  font-size: 0.8rem;
+  color: var(--color-stone-300);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.sanc-filter-pill[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--color-amber-500) 20%, transparent);
+  color: var(--color-amber-200);
+}
+.sanc-filter-pill:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 1px;
+}
+
+/* ---- less motion ---- */
+
+html[data-effects="low"] .sanc-resident-body,
+html[data-effects="low"] .sanc-creature-body:not([data-react]) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sanc-resident,
+  .sanc-resident-body,
+  .sanc-creature-body,
+  .sanc-firefly,
+  .sanc-mote,
+  .sanc-card:hover .sanc-card-face img,
+  .sanc-levelup,
+  .sanc-line-in,
+  .sanc-empty {
+    animation: none;
+  }
+  .sanc-resident {
+    transition: none;
+  }
+  .sanc-diorama-art,
+  .sanc-creature {
+    transition: none;
+    transform: translateX(-50%);
+  }
+  .sanc-diorama-art {
+    transform: none;
+  }
+  /* The answer still shows, standing still: the hearts fade in place. */
+  .sanc-fx {
+    animation: sanc-fade 1.2s ease forwards;
+  }
+  @keyframes sanc-fade {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+}

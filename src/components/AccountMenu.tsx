@@ -19,6 +19,7 @@ import { useT } from "@/lib/locale";
 import { readWrite } from "@/lib/load-state";
 import { appNotice } from "@/components/ui/ConfirmDialog";
 import { shellHost, type ShellHost } from "@/lib/shell-host";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // window.odmShell is set once before any page script runs and never changes.
 const subscribeNever = () => () => {};
@@ -117,6 +118,7 @@ export function AccountMenu({
   const shell = useSyncExternalStore<ShellHost | null>(subscribeNever, shellHost, () => null);
   const router = useRouter();
   const t = useT();
+  const capabilities = useCapabilities();
 
   async function logout() {
     // A server that did not log the session out still holds it (audit F8):
@@ -196,6 +198,13 @@ export function AccountMenu({
                 <GameIcon icon={{ kind: "glyph", key: "tab-characters" }} size="size-6" /> {t("Characters")}
               </Link>
             </DropdownMenu.Item>
+            {hostOffers(capabilities, "sanctuary") ? (
+              <DropdownMenu.Item asChild>
+                <Link href="/sanctuary" className={itemClass}>
+                  <GameIcon icon={{ kind: "glyph", key: "skill-nature" }} size="size-6" /> {t("Sanctuary")}
+                </Link>
+              </DropdownMenu.Item>
+            ) : null}
             <DropdownMenu.Item asChild>
               <Link href="/rulebook" className={itemClass}>
                 <GameIcon icon={{ kind: "glyph", key: "system-rules" }} size="size-6" /> {t("Rulebook")}

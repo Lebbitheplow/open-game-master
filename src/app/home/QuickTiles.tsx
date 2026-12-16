@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The title screen's menu, the way a game's main menu lists its doors:
 // diamond bullets, Cinzel, the painted glyph rising beside the line you
@@ -37,6 +38,7 @@ export function HomeMenu({
   firstTime?: boolean;
 }) {
   const t = useT();
+  const capabilities = useCapabilities();
   type Item = { id: string; label: string; glyph: string; href?: string; onClick?: () => void; tour: string; sub?: string; tag?: string };
   // Two groups: the ways into a game, each with its line, and the places
   // that are yours. From a laptop up they stand side by side, so the menu
@@ -51,6 +53,8 @@ export function HomeMenu({
   ];
   const places: Item[] = [
     { id: "characters", label: t("Characters"), glyph: "tab-characters", href: "/characters", tour: "tile-characters" },
+    // The creatures your characters gathered, on a host that keeps them.
+    ...(hostOffers(capabilities, "sanctuary") ? [{ id: "sanctuary", label: t("Sanctuary"), glyph: "skill-nature", href: "/sanctuary", tour: "tile-sanctuary" }] : []),
     { id: "workshop", label: t("Workshop"), glyph: "system-homebrew", href: "/workshop", tour: "tile-workshop" },
     { id: "rulebook", label: t("Rulebook"), glyph: "system-rules", href: "/rulebook", tour: "tile-rulebook" },
   ];

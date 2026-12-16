@@ -44,6 +44,7 @@ import { noteDominationShift } from "@/lib/db/side-watch";
 import { noteGrounding } from "@/lib/db/flight-watch";
 import { noteFallUnconscious, noteIncapacity } from "@/lib/db/incapacity-watch";
 import { repairedPets } from "@/lib/srd/familiar-forms";
+import { noteSheetPets } from "@/lib/db/sanctuary";
 import { rowName } from "@/lib/srd/item-row";
 
 type FeatChoices = NonNullable<CreateSheetInput["featChoices"]>;
@@ -1337,6 +1338,11 @@ export function patchSheet(
   // from wherever it lies (mt-srd-pact.ts).
   if (pactStrays) {
     vanishStrays(existing.campaignId, sheetId);
+  }
+  // A creature bound here, or fallen, is kept in its player's sanctuary
+  // (src/lib/db/sanctuary.ts): this is the one writer of a sheet's pets.
+  if (patch.pets !== undefined) {
+    noteSheetPets(existing, existing.pets, next.pets);
   }
 
   return getSheetById(sheetId);
