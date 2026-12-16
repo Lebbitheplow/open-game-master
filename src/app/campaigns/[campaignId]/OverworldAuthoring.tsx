@@ -172,7 +172,7 @@ export function OverworldAuthoring({
               </button>
               {plan ? (
                 <p className="reveal text-[11px] text-stone-500">
-                  {plan.note || "Dials set."} Reroll below until the coastline falls where you want it.
+                  {plan.note || t("Dials set.")} {t("Reroll below until the coastline falls where you want it.")}
                 </p>
               ) : null}
             </>
@@ -198,7 +198,7 @@ export function OverworldAuthoring({
               type="button"
               disabled={busy} aria-busy={busy}
               onClick={() => void patch({ regenerate: true, params, ...size })}
-              title="Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay."
+              title={t("Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay.")}
               className="rounded-md border border-amber-700 bg-amber-950/50 px-2 py-1 text-xs text-amber-100 disabled:opacity-40"
             >
               {t("Roll a world")}
@@ -252,10 +252,10 @@ export function OverworldAuthoring({
               value={placeName}
               maxLength={80}
               onChange={(event) => setPlaceName(event.target.value)}
-              placeholder="The Salt Wharf"
+              placeholder={t("The Salt Wharf")}
               className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
             />
-            <DictateField single label="What a traveller would say" onTranscript={(text) => setPlaceBlurb((current) => appendDictation(current, text, 300))}>
+            <DictateField single label={t("What a traveller would say")} onTranscript={(text) => setPlaceBlurb((current) => appendDictation(current, text, 300))}>
               <input
                 value={placeBlurb}
                 maxLength={300}
