@@ -6,16 +6,13 @@
     {
       "id": "isometric-tabletop",
       "name": "Isometric Tabletop",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "apiVersion": 1,
       "description": "Godot isometric board view with original pixel art, rotation and player-safe tactical interaction.",
       "author": "Laurent Sparks",
       "homepage": "https://github.com/laurentsparks-art/isometric-tabletop",
       "license": "MIT",
       "category": "maps",
-      "platforms": [
-        "win32"
-      ],
       "runtime": "node",
       "needs": [],
       "permissions": [],
@@ -30,14 +27,16 @@
       "source": {
         "repo": "laurentsparks-art/isometric-tabletop",
         "path": "addon",
-        "commit": "f84cb14ff27cee0e95a42dcb3a18822daf21d249",
+        "commit": "1ba798a5f5cdb86887195540f694baab40a933b0",
         "tag": ""
       },
-      "contentSha256": "965f4ca0c82d11a526e369fad059863b75f06cad18bb53c70211ccb46ddf7deb",
-      "bytes": 49554623,
+      "contentSha256": "1c586efc76f2072b2c39115d422c9cb00fc1ead1b20a7d9a7119b95cd37f9eed",
+      "bytes": 49554707,
       "setupMB": 0,
       "conflicts": [],
-      "exclusive": []
+      "exclusive": [],
+      "modifies": [],
+      "parts": []
     }
   ]
 }
