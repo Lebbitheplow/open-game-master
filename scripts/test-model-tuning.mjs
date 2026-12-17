@@ -98,9 +98,24 @@ await test("A hosted model the catalog says does not reason is not asked to thin
   assert.equal(maxOutputTokensFor("http://127.0.0.1:8001/v1", row.id), configuredMaxOutputTokens(), "a local server's reply cap was taken from a hosted row");
 });
 
+// Issue 1401: the full profile's one list for both sides of a fight, where
+// the window holds it with the full profile's story room to spare. The 64K
+// default keeps a list per side: the union would push it to the trimmed set.
+await test("One tool list for both sides of a fight only on the full profile, and only where the window holds it.", () => {
+  const base = { fullToolTokens: 29_000, leanToolTokens: 22_500, steadyToolTokens: 38_500, catalog: null, configuredOutputTokens: 16_384 };
+  assert.equal(tuneForModel({ ...base, windowTokens: 38_500 + MIN_STORY_ROOM_TOKENS }).steadyTools, true, "a window with the room was offered a list per side");
+  assert.equal(tuneForModel({ ...base, windowTokens: 38_500 + MIN_STORY_ROOM_TOKENS - 1 }).steadyTools, false);
+  const atDefault = tuneForModel({ ...base, windowTokens: 65_536 });
+  assert.equal(atDefault.toolProfile, "full", "the documented default left the full set");
+  assert.equal(atDefault.steadyTools, false, "the documented default was given the larger list");
+  assert.equal(tuneForModel({ ...base, windowTokens: 200_000, steadyToolTokens: undefined }).steadyTools, false, "no cost given, no steady list");
+  assert.equal(tuneForModel({ ...base, windowTokens: 200_000, env: { leanTools: "1" } }).steadyTools, false, "the trimmed set keeps a list per side");
+  assert.equal(tuneForModel({ ...base, windowTokens: 200_000, parameters: 9e9 }).steadyTools, false, "the compact set keeps its own lists");
+});
+
 await test("The rules, without the catalog: tools off in the catalog trim the set; an unknown model keeps today's behaviour.", () => {
   const base = { windowTokens: 65_536, fullToolTokens: 27_000, configuredOutputTokens: 16_384 };
-  assert.deepEqual(tuneForModel({ ...base, catalog: null }), { toolProfile: "full", leanTools: false, briefRules: false, thinking: true, outputCap: null, notes: [] });
+  assert.deepEqual(tuneForModel({ ...base, catalog: null }), { toolProfile: "full", leanTools: false, steadyTools: false, briefRules: false, thinking: true, outputCap: null, notes: [] });
   assert.equal(tuneForModel({ ...base, catalog: { outputTokens: 0, toolCall: false, reasoning: true } }).leanTools, true);
   assert.equal(tuneForModel({ ...base, windowTokens: 27_000 + MIN_STORY_ROOM_TOKENS }).leanTools, false);
   assert.equal(tuneForModel({ ...base, windowTokens: 27_000 + MIN_STORY_ROOM_TOKENS - 1 }).leanTools, true);

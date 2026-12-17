@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { type Campaign } from "@/lib/db/campaigns";
 import { getSceneTracker, setSceneTracker } from "@/lib/db/scene-tracker";
+import { getActiveEncounter } from "@/lib/db/encounters";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived, SRD_SKILLS } from "@/lib/srd";
@@ -148,6 +149,16 @@ export function handleStartScene(
     args = startSchema.parse(JSON.parse(rawArguments || "{}"));
   } catch (error) {
     return badArguments("Invalid arguments: start_scene needs a kind and a title.", error, rawArguments);
+  }
+  // A chase or a challenge's clock and a fight's initiative are two answers
+  // to the same question, so a fight's own list leaves this tool out; a
+  // model that called it there by name, or a table offered one list for both
+  // sides of a fight (issue 1401), ran the two side by side.
+  if (getActiveEncounter(campaign.id)) {
+    return {
+      error: "A scene's clock does not run beside a fight's initiative: resolve this inside the fight (take_action, request_roll), or start the scene once end_encounter has closed the fight.",
+      refused: "rules",
+    };
   }
   const running = getSceneTracker(campaign.id);
   if (running && running.status === "running") {
