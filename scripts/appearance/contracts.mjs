@@ -90,6 +90,8 @@ export async function assertThemeArt(theme, open) {
     assert.ok(!theme.cornerScale, `${theme.id}/${set}.cornerLower: a theme that crops its corner from its frame (cornerScale) cannot add a lower corner piece`);
     assert.ok(theme.art?.corner || theme[set].corner, `${theme.id}/${set}.cornerLower: register a corner piece for the top corners too`);
   }
+  // The lobby's own lower piece replaces the lower piece there, never stands alone.
+  for (const set of ['art', 'artDay']) if (theme[set]?.cornerLowerLobby) assert.ok(theme.art?.cornerLower || theme[set].cornerLower, `${theme.id}/${set}.cornerLowerLobby: register cornerLower for the table and phones too`);
   for (const {set, slot, asset} of themeArtAssets(theme)) {
     try { await assertArtAsset(open(asset), slot, theme.cornerScale ?? 1, theme.frameSlice ?? 22); }
     catch (error) { throw new Error(`${theme.id}/${set}.${slot}: ${error.message}`, {cause: error}); }
@@ -101,8 +103,9 @@ export async function assertArtAsset(input, slot, cornerScale = 1, frameSlice = 
   assert.ok(Number.isFinite(frameSlice) && frameSlice > 0 && frameSlice < 50, 'Frame slice must be greater than 0 and below 50 percent');
   const {data, info} = await sharp(input).ensureAlpha().raw().toBuffer({resolveWithObject: true});
   const alpha = (x,y) => data[(y * info.width + x) * info.channels + info.channels - 1];
-  if (slot === 'cornerLower') cornerScale = 1;
-  if (slot === 'frame' || slot === 'corner' || slot === 'cornerLower') {
+  const lower = slot === 'cornerLower' || slot === 'cornerLowerLobby';
+  if (lower) cornerScale = 1;
+  if (slot === 'frame' || slot === 'corner' || lower) {
     assert.equal(info.width, info.height, `${slot}: use a square source image`);
     let visible = 0;
     // A corner can crop a larger frame. Artwork outside that displayed crop
@@ -114,7 +117,7 @@ export async function assertArtAsset(input, slot, cornerScale = 1, frameSlice = 
     const inset=frameSlice/100;
     // A lower corner is the bottom left as painted: an L along the bottom
     // and left, so its clear interior is the upper right.
-    const bounds = slot === 'frame' ? [inset,inset,1-inset,1-inset] : slot === 'cornerLower' ? [.6,0,1,.4] : [.6/cornerScale,.6/cornerScale,1/cornerScale,1/cornerScale];
+    const bounds = slot === 'frame' ? [inset,inset,1-inset,1-inset] : lower ? [.6,0,1,.4] : [.6/cornerScale,.6/cornerScale,1/cornerScale,1/cornerScale];
     let total = 0, covered = 0;
     for (let y=Math.floor(info.height*bounds[1]);y<Math.floor(info.height*bounds[3]);y++) {
       for (let x=Math.floor(info.width*bounds[0]);x<Math.floor(info.width*bounds[2]);x++) {total++; if(alpha(x,y)>16) covered++;}

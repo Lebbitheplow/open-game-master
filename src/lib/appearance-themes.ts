@@ -12,6 +12,9 @@ export const THEME_ART_SLOTS = {
   // Optional: the bottom-left corner as painted, for a piece with an up in
   // it. Without it the lower corners are `corner` flipped top to bottom.
   cornerLower: "--theme-art-corner-lower",
+  // Optional: another lower piece for the lobby, where the page leaves room
+  // outside the frame. The theme's stylesheet says when it is shown.
+  cornerLowerLobby: "--theme-art-corner-lower-lobby",
   backdrop: "--theme-art-backdrop",
 } as const;
 export type ThemeArt = Partial<Record<keyof typeof THEME_ART_SLOTS, string>>;
@@ -56,11 +59,13 @@ export const APPEARANCE_THEMES = [
     frameSlice: 12.77,
   },
   {
-    id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and silver leaf fittings.", icon: "leaf", suits: ["high_fantasy"],
+    id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and moonflowers among autumn leaves.", icon: "leaf", suits: ["high_fantasy"],
+    // The slice is the rail's own painted width, so the oak fills its strip.
+    frameSlice: 11.22,
     art: {
       texture: "/assets/themes/woodland/oak-grain-v1.webp",
-      frame: "/assets/themes/woodland/ivy-oak-frame-v1.webp",
-      corner: "/assets/themes/woodland/root-silver-joint-v1.webp",
+      frame: "/assets/themes/woodland/ivy-oak-frame-v2.webp",
+      corner: "/assets/themes/woodland/autumn-moonflower-corner-v2.webp",
       backdrop: "/assets/themes/woodland/elderwood-canopy-v1.webp",
     },
   },
@@ -167,10 +172,14 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "fey", name: "Twilight Court", description: "Dusk rose, gossamer thread, and pearl silverwork.", icon: "flower", suits: ["high_fantasy"],
+    // A plain rail of pearl silver round a channel of wine enamel; the moth
+    // and blossom sit only at the corners. The slice is the rail's own width,
+    // so no strip of bare texture is left between the rail and the panel.
+    frameSlice: 14.45,
     art: {
       texture: "/assets/themes/fey/gossamer-silk-v1.webp",
-      frame: "/assets/themes/fey/silver-stem-blossom-frame-v1.webp",
-      corner: "/assets/themes/fey/bloom-rosette-corner-v1.webp",
+      frame: "/assets/themes/fey/pearl-enamel-frame-v2.webp",
+      corner: "/assets/themes/fey/luna-moth-corner-v2.webp",
       backdrop: "/assets/themes/fey/dusk-glade-v1.webp",
     },
   },
@@ -355,16 +364,17 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "meltdown", name: "Meltdown", description: "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.", icon: "radiation", suits: ["post_apocalyptic"],
-    // Each rail is one fat shelter pipe, its grey-blue enamel peeling to
-    // rust, split in long cracks that glow green and drip. Each corner is the
-    // pipe's own elbow, painted in the frame, so the theme has no corner
-    // piece. The slice falls through the middle of the clamp beside each
-    // elbow, at 17.5% of the side, so two half clamps meet as one where the
-    // rail repeats.
-    frameSlice: 17.5,
+    // Each rail is one round shelter pipe in worn hazard stripes, which repeat
+    // by nature. It runs into the flange of a corner piece: a joint burst open
+    // on the reactor's green above, a downspout pouring it out below.
+    // Those pieces carry the corners, so the frame's own are empty.
+    frameSlice: 8.15,
     art: {
       texture: "/assets/themes/meltdown/dark-concrete-v1.webp",
-      frame: "/assets/themes/meltdown/leaking-pipe-frame-v1.webp",
+      frame: "/assets/themes/meltdown/hazard-pipe-frame-v2.webp",
+      corner: "/assets/themes/meltdown/burst-joint-corner-v1.webp",
+      cornerLower: "/assets/themes/meltdown/downspout-corner-v1.webp",
+      cornerLowerLobby: "/assets/themes/meltdown/downspout-outfall-v1.webp",
       backdrop: "/assets/themes/meltdown/reactor-corridor-dark-v1.webp",
     },
     // The same corridor with the strip lights on: pale enamel walls, and the

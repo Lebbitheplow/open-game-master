@@ -109,6 +109,19 @@ test("each part changes by itself, and 'none' takes a picture away", () => {
   assert.ok(colours["--color-stone-900"]);
 });
 
+test("a player's own corner takes all four places, from a theme with lower corner pieces too", () => {
+  for (const base of APPEARANCE_THEME_IDS) {
+    for (const set of ["art", "artDay"]) {
+      const look = customThemeLook({ id: "x", name: "Copy", definition: { ...plain(base), [set]: { corner: "/uploads/mine.webp" } }, updatedAt: "1" });
+      const style = look[set === "art" ? "dark" : "light"];
+      assert.equal(style["--theme-corner-lower-image"], style["--theme-art-corner"], base);
+      assert.equal(style["--theme-art-corner-lower-lobby"], "none", base);
+    }
+  }
+  const css = readFileSync(new URL("../src/app/styles/custom-themes.css", import.meta.url), "utf8");
+  assert.match(css, /\[data-theme-own~="corner"\][^{]*\.theme-ornaments\[data-surface\] \{\s*--theme-corner-lower-image: inherit;/);
+});
+
 test("every variable a look writes is handed down to the apps' game root", () => {
   const css = readFileSync(new URL("../src/app/styles/custom-themes.css", import.meta.url), "utf8");
   const handed = new Set([...css.matchAll(/^ {2}(--[\w-]+): inherit;$/gm)].map((match) => match[1]));
