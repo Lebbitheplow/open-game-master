@@ -102,6 +102,13 @@ export default {
       const next = page.getByRole("button", { name: /^(Begin|Continue|Start|Next|Finish)/i }).locator("visible=true").first();
       await eventually(async () => (await skip.isVisible()) || (await next.isVisible()) || (await row.isVisible()), { timeoutMs: 20_000, label: `setup step ${step + 1}` });
       if (await row.isVisible()) break;
+      // The storyteller step has no Skip and its Continue waits for a door:
+      // on a runner with no model and no key, pick the person at the table.
+      const person = page.locator('button, [role="radio"]').filter({ hasText: "A person at the table" }).locator("visible=true").first();
+      if (!(await skip.isVisible()) && (await next.getAttribute("aria-disabled")) === "true" && (await person.count())) {
+        await t.tap(person);
+        await untilStill(page).catch(() => undefined);
+      }
       await t.tap((await skip.isVisible()) ? skip : next);
       await untilStill(page).catch(() => undefined);
     }
