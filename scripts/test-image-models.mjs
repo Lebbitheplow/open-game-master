@@ -188,6 +188,45 @@ await test("checkpoints are recognised for their settings, and video models are 
   }
 });
 
+await test("a checkpoint is left out as a bare model by the overlap, unless the two folders are one", () => {
+  // A bare model linked into models/checkpoints: left out.
+  assert.deepEqual(
+    curate.pictureCheckpoints({ checkpoints: ["flux1-schnell.safetensors", "model.safetensors"], diffusion_models: ["flux1-schnell.safetensors", "z_image_turbo_bf16.safetensors"] }),
+    ["model.safetensors"],
+  );
+  // diffusion_models reads models/checkpoints too: every checkpoint is in
+  // both lists, and only what the catalog knows as a bare model is left out.
+  const shared = [
+    "Anima-2.9B-preview-v1.safetensors",
+    "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors",
+    "illumiyumeXL_v32VPred.safetensors",
+    "ltx-video-2b-v0.9.safetensors",
+    "sub\\waiIllustriousSDXL_v160.safetensors",
+  ];
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: shared, diffusion_models: [...shared, "z_image_turbo_bf16.safetensors"] }), [
+    "illumiyumeXL_v32VPred.safetensors",
+    "sub\\waiIllustriousSDXL_v160.safetensors",
+  ]);
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["model.safetensors"] }), ["model.safetensors"]);
+  assert.deepEqual(curate.pictureCheckpoints({}), []);
+});
+
+await test("Anima is found under the names its releases carry, a release before a preview", () => {
+  const anima = comfyModel("anima");
+  for (const name of ["anima-base-v1.0.safetensors", "anima-preview.safetensors", "Anima-2.9B-preview-v1.safetensors", "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors", "anima_v2.safetensors"]) {
+    assert.equal(curate.pickFile(anima.files.unet, [name]), name, name);
+  }
+  for (const other of ["animagineXL40_v4Opt.safetensors", "Turbo-ANIMA-v4-29b.safetensors", "animatediff_v3.safetensors"]) {
+    assert.equal(curate.pickFile(anima.files.unet, [other]), "", other);
+  }
+  assert.equal(
+    curate.pickFile(anima.files.unet, ["Anima-2.9B-preview-v1.safetensors", "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors"]),
+    "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors",
+  );
+  // A preview alone is still found.
+  assert.equal(curate.pickFile(anima.files.unet, ["Anima-2.9B-preview-v1.safetensors"]), "Anima-2.9B-preview-v1.safetensors");
+});
+
 await test("sizes follow ODM's modes and each model's own long side and multiple", () => {
   assert.deepEqual(modelDimensions(null, "fast", "square"), { width: 1024, height: 1024 });
   assert.deepEqual(modelDimensions(null, "fast", "landscape"), { width: 1024, height: 768 });
@@ -241,6 +280,19 @@ await test("curation puts installed models first, then what this hardware recomm
   const card = curate.curateModels({ lists: {}, device: { name: "NVIDIA GeForce RTX 4060", memoryGb: 8, ramGb: 32, torch: "", comfyui: "" }, rows: fixture });
   assert.equal(card.find((entry) => entry.model.id === "krea2_turbo").fits, false);
   assert.equal(card.find((entry) => entry.model.id === "krea2_turbo").verified, null);
+  // A peak past the card but within system memory paints, offloaded: an
+  // 8 GB card was told SDXL and Anima could not paint there.
+  const zOnCard = card.find((entry) => entry.model.id === "z_turbo");
+  assert.equal(zOnCard.fits, false);
+  assert.equal(zOnCard.holds, true);
+  assert.equal(curate.paintsHere(zOnCard), true);
+  const kreaOnCard = card.find((entry) => entry.model.id === "krea2_turbo");
+  assert.equal(kreaOnCard.holds, false, "90 GB is more than the card and the system memory together hold");
+  assert.equal(curate.paintsHere(kreaOnCard), false);
+  // A unified-memory machine reports its memory twice; it is not summed.
+  const unified = curate.curateModels({ lists: {}, device: { name: "Apple M3", memoryGb: 64, ramGb: 64, torch: "", comfyui: "" }, rows: fixture });
+  assert.equal(unified.find((entry) => entry.model.id === "krea2_turbo").holds, false);
+  assert.equal(unified.find((entry) => entry.model.id === "z_turbo").holds, true);
   assert.deepEqual(curate.supportedHardware("z_turbo", fixture), ["strix-halo"]);
   assert.deepEqual(curate.supportedHardware("flux2_dev", fixture), []);
 });
