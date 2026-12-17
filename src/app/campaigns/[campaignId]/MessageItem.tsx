@@ -47,6 +47,10 @@ import {
 import type { CampaignLocation, MediaStatus } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { locationMapSlot, scenePictureSlot } from "@/app/campaigns/[campaignId]/mediaSlot";
 import { useT } from "@/lib/locale";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { selectedTextIn, shareAction } from "@/components/share/share-action";
+import { passageCard } from "@/lib/share/specs-logic";
 
 // A right-click on the prose opens the passage's menu, but a long press must
 // stay the phone's way to select text: pinning and lore checks act on the
@@ -144,6 +148,8 @@ export const MessageItem = memo(function MessageItem({
   const [attaching, setAttaching] = useState(false);
   const pictureRef = useRef<HTMLInputElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
   // Pinning and lore checks act on the reader's selected text, and the press
   // that picks a menu row is what clears it. So the selection is noted on the
   // press that opens a menu and put back just before a row's action runs.
@@ -348,6 +354,29 @@ export const MessageItem = memo(function MessageItem({
         },
       });
     }
+    actions.push(
+      shareAction(t, () => {
+        // A speaker's portrait when one is talking through the GM; the
+        // scene's picture behind the words when the passage has one.
+        const speakerName = message.speaker?.name ?? t("Game Master");
+        const portraitUrl = message.speaker ? cast.find((member) => member.id === message.speaker?.id)?.portraitUrl : undefined;
+        const pictureUrl = message.generatedImage?.url ?? null;
+        share({
+          kind: "card",
+          label: speakerName,
+          spec: passageCard({
+            t,
+            text: selectedTextIn(bodyRef.current) || message.content,
+            speaker: speakerName,
+            portraitUrl,
+            pictureUrl,
+            campaignName: where?.campaignName,
+          }),
+          sources: { ...(portraitUrl ? { portrait: portraitUrl } : {}), ...(pictureUrl ? { picture: pictureUrl } : {}) },
+          campaignId: where?.campaignId,
+        });
+      }),
+    );
     actions.push(copyAction(t, message));
     if (onDispute) {
       actions.push(disputeAction(t, message, onDispute));
@@ -386,6 +415,7 @@ export const MessageItem = memo(function MessageItem({
           }
         }}
       >
+        {shareDialog}
         <ContextMenu items={toContextItems(menuActions)} label={title} className="session-dm-head">
           <SectionHead
             title={title}

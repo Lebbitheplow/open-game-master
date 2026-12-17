@@ -64,7 +64,8 @@ async function portraitBytes(url: string | null | undefined): Promise<Uint8Array
   }
 }
 
-export async function downloadCharacterSheetPdf(character: PdfCharacter): Promise<void> {
+// The sheet as a PDF file, for a download or a share (src/lib/share).
+export async function characterSheetPdfBlob(character: PdfCharacter): Promise<Blob> {
   // pdf-lib and its fonts only load when someone asks for the sheet, so
   // the table and the character page do not carry them up front.
   const { buildCharacterSheetPdf } = await import("./character-sheet-pdf");
@@ -72,6 +73,13 @@ export async function downloadCharacterSheetPdf(character: PdfCharacter): Promis
     portraitBytes: await portraitBytes(character.portrait?.url),
   });
   // Copy into a fresh ArrayBuffer so the Blob never sees a SharedArrayBuffer-backed view.
-  const blob = new Blob([bytes.slice()], { type: "application/pdf" });
-  downloadBlob(`${[slugOf(character.name), "character-sheet"].filter((part) => part !== "").join("-")}.pdf`, blob);
+  return new Blob([bytes.slice()], { type: "application/pdf" });
+}
+
+export function characterSheetPdfName(character: PdfCharacter): string {
+  return `${[slugOf(character.name), "character-sheet"].filter((part) => part !== "").join("-")}.pdf`;
+}
+
+export async function downloadCharacterSheetPdf(character: PdfCharacter): Promise<void> {
+  downloadBlob(characterSheetPdfName(character), await characterSheetPdfBlob(character));
 }

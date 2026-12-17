@@ -1,6 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { Share2 } from "lucide-react";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { rollCard } from "@/lib/share/specs-logic";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
 import { checkBeat } from "@/lib/battlemap/beats";
@@ -27,6 +31,8 @@ function lowEffectsNow(): boolean {
 // plays on its own and is not driven from here.
 export function RollCard({ roll, characterName }: { roll: StoredRoll; characterName?: string }) {
   const t = useT();
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
   const label = rollCardLabel(t, roll, characterName);
   // Decided once, when the card first appears: a re-render must not replay
   // the landing, and scrolling back through history must not start one.
@@ -96,6 +102,35 @@ export function RollCard({ roll, characterName }: { roll: StoredRoll; characterN
               {t("Natural 1")}
             </span>
           ) : null}
+          {crit ? (
+            // A natural 20 or 1 is the roll people tell their friends about.
+            <button
+              type="button"
+              aria-label={t("Share this roll")}
+              title={t("Share this roll")}
+              className="tap-reach -my-1 rounded-md p-1 opacity-70 hover:opacity-100 focus-visible:opacity-100 motion-nudge"
+              onClick={() =>
+                share({
+                  kind: "card",
+                  label: crit === "nat20" ? t("Natural 20") : t("Natural 1"),
+                  spec: rollCard({
+                    t,
+                    roller: roll.attacker?.name ?? characterName ?? label,
+                    label,
+                    natural: crit === "nat20" ? 20 : 1,
+                    total: roll.total,
+                    dc: roll.dc,
+                    success: judged ? roll.success : null,
+                    campaignName: where?.campaignName,
+                  }),
+                  sources: {},
+                  campaignId: where?.campaignId,
+                })
+              }
+            >
+              <Share2 className="size-3.5" aria-hidden="true" />
+            </button>
+          ) : null}
         </span>
         {/* The mechanics line: what was rolled, each die, and what it made. */}
         <span className={cn("check-dim flex flex-wrap items-center gap-x-2 font-mono text-xs", beat !== "settled" && "check-log")}>
@@ -118,6 +153,7 @@ export function RollCard({ roll, characterName }: { roll: StoredRoll; characterN
           ) : null}
         </span>
       </span>
+      {shareDialog}
     </CheckFrame>
   );
 }

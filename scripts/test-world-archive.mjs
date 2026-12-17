@@ -53,6 +53,10 @@ db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES ('glob
   new Date().toISOString(),
 );
 db.prepare(`UPDATE users SET settings_json = ? WHERE id = ?`).run(JSON.stringify({ theme: "dark", openaiApiKey: "sk-user" }), friend.id);
+db.prepare(`UPDATE campaigns SET discord_json = ? WHERE id = ?`).run(
+  JSON.stringify({ webhookUrl: `https://discord.com/api/webhooks/123456789012345678/${"t".repeat(68)}` }),
+  table.id,
+);
 mintSession(friend.id);
 
 const media = (...parts) => path.join(dir, "public", ...parts);
@@ -154,6 +158,7 @@ await test("an export holds the story, the media and the installed world packs, 
   assert.equal(config.text.customModel, "gpt", "settings that are not secrets travel");
   assert.equal(config.discord.clientSecret, "");
   assert.equal(JSON.parse(plain.prepare(`SELECT settings_json FROM users WHERE id = ?`).get(friend.id).settings_json).openaiApiKey, "");
+  assert.equal(plain.prepare(`SELECT discord_json FROM campaigns`).get().discord_json, "", "a campaign's Discord webhook does not travel");
   assert.equal(
     plain.prepare(`SELECT content FROM campaign_messages`).get().content,
     "The secret door creaks open.",

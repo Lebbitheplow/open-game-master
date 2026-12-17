@@ -128,6 +128,11 @@ export const SERVER_FEATURES = {
   // GET /sheet answers the level the replacement joins at
   // (src/lib/characters/hero-door.ts). An older host refuses the seat.
   fallenHeroes: true,
+  // Posting to a campaign's Discord channel (docs/sharing.md): GET/PUT
+  // /api/campaigns/[id]/discord, its test and share routes, and the recap the
+  // server posts when a session ends. An older host has no channel to post to,
+  // so the share dialog's "Send to our Discord" and the settings row hide.
+  discordPosts: true,
   // An enemy's Dash, Disengage and Dodge (issue #621): take_action with
   // enemyId for any of them, the Monster Hand's cards for them, and
   // `movement` on an enemy's actions in the GM's view of the fight. An older

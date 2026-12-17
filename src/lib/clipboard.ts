@@ -25,3 +25,31 @@ export async function copyText(text: string): Promise<boolean> {
     return false;
   }
 }
+
+// Whether this page can put a picture on the clipboard: a secure page in a
+// browser that has ClipboardItem. A plain-http table has no picture copy at
+// all (the textarea trick carries text only), so the share dialog saves the
+// picture there instead (src/lib/share/deliver.ts).
+export function canCopyImage(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    window.isSecureContext &&
+    typeof ClipboardItem !== "undefined" &&
+    typeof navigator.clipboard?.write === "function"
+  );
+}
+
+// A PNG on the clipboard, and with it `text` when given, so a composer that
+// takes no text of its own (Facebook, Discord) still gets the share's caption
+// pasted in. A browser that takes one kind per copy gets the picture alone.
+export async function copyImage(png: Blob, text?: string): Promise<boolean> {
+  if (!canCopyImage() || png.type !== "image/png") return false;
+  try {
+    const kinds: Record<string, Blob> = { "image/png": png };
+    if (text) kinds["text/plain"] = new Blob([text], { type: "text/plain" });
+    await navigator.clipboard.write([new ClipboardItem(kinds)]);
+    return true;
+  } catch {
+    return text ? copyImage(png) : false;
+  }
+}

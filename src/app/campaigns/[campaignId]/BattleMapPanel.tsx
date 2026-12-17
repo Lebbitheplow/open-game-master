@@ -1,5 +1,9 @@
 "use client";
 
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { mapCard } from "@/lib/share/specs-logic";
+import { canShareMap, exploredPercent, mapShareCanvas } from "@/app/campaigns/[campaignId]/mapShare";
 import { TableTimerBadge } from "@/app/campaigns/[campaignId]/TableTimerFace";
 import { TableStandby } from "@/app/campaigns/[campaignId]/TableStandby";
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
@@ -10,10 +14,12 @@ import {
   Eraser,
   Footprints,
   Info,
+  Loader2,
   Lock,
   Maximize2,
   MapPin,
   Pencil,
+  Share2,
   Swords,
   Undo2,
   X,
@@ -456,6 +462,30 @@ export function BattleMapPanel({
   const covered = Boolean(addonView) && (!drawActive || nativeBattlefieldActive);
   // The board's picture, painted on this device from the terrain it was sent.
   const painted = usePaintedMap(view, genre, covered);
+  // Share the map as a picture: painted afresh from what this player has
+  // explored (mapShare.ts); a map on an imported backdrop is not offered.
+  const { share, dialog: shareDialog } = useShare();
+  const shareWhere = useShareCampaign();
+  const [mapShareBusy, setMapShareBusy] = useState(false);
+  const shareMap = useCallback(async () => {
+    setMapShareBusy(true);
+    try {
+      const canvas = await mapShareCanvas(view, genre);
+      if (!canvas) {
+        setError(t("This map has no painted picture to share."));
+        return;
+      }
+      share({
+        kind: "card",
+        label: shareWhere?.campaignName ?? t("The battle map"),
+        spec: mapCard({ t, name: shareWhere?.campaignName ?? t("The battle map"), explored: view.fullVision ? undefined : exploredPercent(view) }),
+        sources: { map: canvas },
+        campaignId: shareWhere?.campaignId,
+      });
+    } finally {
+      setMapShareBusy(false);
+    }
+  }, [view, genre, share, shareWhere, t]);
 
   const scene = view.board === "scene";
   const canMove = view.reachable.length > 0;
@@ -1908,6 +1938,7 @@ export function BattleMapPanel({
     // the shared screen, the side panel and the phone) its header and footer
     // stay put and the board takes what is left (world.css, issue 87).
     <div className={cn("board-panel space-y-2", curtain && !canDirect && "relative")}>
+      {shareDialog}
       {/* board-head: on the fight stage the heading is read off the frame
           (the order rail names the round, the turn HUD names whose turn) and
           the tools ride on the board, so the row is the board's (world.css). */}
@@ -1933,6 +1964,18 @@ export function BattleMapPanel({
         {orderInRow && !canDirect ? orderAboveBoard : null}
         <div className="board-head-tools tap-row flex items-center gap-1">
           {playerTools}
+          {canShareMap(view) ? (
+            <button
+              type="button"
+              onClick={() => void shareMap()}
+              disabled={mapShareBusy}
+              className="tap-reach rounded p-1 text-stone-400 hover:bg-stone-900 hover:text-stone-200 disabled:opacity-50"
+              aria-label={t("Share the map as a picture")}
+              title={t("Share the map as a picture")}
+            >
+              {mapShareBusy ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" />}
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => setEnlarged(true)}

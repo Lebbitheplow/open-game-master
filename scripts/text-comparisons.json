@@ -4215,6 +4215,21 @@
     "lib/workshop/bundle-image-schema.ts#[a-z]": [["key",1,"data URL format"]],
     "lib/workshop/bundle-image-schema.ts#re-word": [["key",1,"data URL format"]],
     "app/api/campaigns/[campaignId]/realms/[realmId]/route.ts#str-eq": [["key",1,"the home realm addressed as \"home\" in the API path: a path segment of ODM's own"]],
-    "app/campaigns/[campaignId]/RealmCrossings.tsx#str-eq": [["key",1,"UI: the form's state, a new crossing (\"new\") or a crossing's id"]]
+    "app/campaigns/[campaignId]/RealmCrossings.tsx#str-eq": [["key",1,"UI: the form's state, a new crossing (\"new\") or a crossing's id"]],
+    "app/campaigns/[campaignId]/DiscordPanel.tsx#str-eq": [["key",1,"the panel's own status tone"]],
+    "lib/discord/discord-logic.ts#[a-z]": [["key",3,"Discord's mention syntax, ODM's roll marker markup, file-name and webhook address formats"]],
+    "lib/discord/discord-logic.ts#re-word": [["key",3,"Discord's mention syntax, ODM's roll marker markup, webhook address formats"]],
+    "lib/discord/discord-logic.ts#str-eq": [["key",3,"Discord post kinds, quest status and visibility, chapter status"]],
+    "lib/discord/discord-logic.ts#str-key": [["key",1,"encounter outcome codes"]],
+    "lib/discord/discord-logic.ts#str-list": [["key",1,"the hosts Discord serves webhooks from"]],
+    "lib/discord/session-recap.ts#str-eq": [["key",1,"the story provider choice"]],
+    "lib/discord/session-recap.ts#str-key": [["key",1,"picture file extensions"]],
+    "lib/share/card-logic.ts#toUpperCase": [["display",2,"an eyebrow and a tile's label set in capitals on a share card, as the screen's uppercase class shows them; never compared"]],
+    "lib/share/card-logic.ts#str-key": [["key",1,"a card's shape and face, its own fixed names"]],
+    "lib/share/specs-logic.ts#toUpperCase": [["display",1,"a label's first letter shown capitalized on a share card"]],
+    "lib/share/caption-logic.ts#str-list": [["key",1,"the tags ODM suggests, its own words"]],
+    "lib/share/png-text-logic.ts#str-eq": [["key",3,"PNG chunk types, the file format's own codes"]],
+    "components/share/ShareDialog.tsx#str-eq": [["key",4,"the dialog's own source kinds, status tones and file types"]],
+    "lib/share/card-render.ts#str-key": [["key",1,"a card style's colours by the style's own name"]]
   }
 }
