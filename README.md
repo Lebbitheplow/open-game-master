@@ -258,6 +258,7 @@ The documents below are the server's own reference.
   - [Roadmap](docs/ROADMAP.md)
 - **Contributing**
   - [Contributing guide](.github/CONTRIBUTING.md): the conventions, the checks, a new DM tool, route or test suite, and what a pull request carries
+  - [Translating](docs/translation.md): the machine translation and the English fallback, correcting a line, the SRD rulebook in your language, adding a new language
 
 ## Building appearance themes
 
@@ -266,7 +267,30 @@ checks, see [Build an appearance theme](docs/appearance-themes.md). The guide
 uses Ancient Woodland as a worked example and includes the commands needed to
 validate a new theme without live campaign data.
 
-## Addon creators
+## Community credits
+
+The people below translated the game into their language or built an addon
+for it. Thank you.
+
+### Translators
+
+Each language began as a machine translation of the English and was
+corrected or completed by the people listed here. Anyone can
+[translate or correct a language](docs/translation.md); add your row to this
+table with your first translation.
+
+| Language | Translator | What they translated |
+|---|---|---|
+| Français (French) | Björn Kruggel ([@bkruggel](https://github.com/bkruggel)) | The interface, the official French SRD 5.1 rulebook, names and item descriptions, the starter one-shot |
+| Deutsch (German) | [@Bjark1997](https://github.com/Bjark1997) | The interface: the character builder, the calendar, skill checks and equipment, the GM walkthrough |
+| 简体中文 (Simplified Chinese) | [@dgluz948-dotcom](https://github.com/dgluz948-dotcom) | The interface and the SRD 5.1 rulebook |
+| Türkçe (Turkish) | [@ugurozturk](https://github.com/ugurozturk) | The interface, and the rulebook's core rules, conditions and most common spells |
+| Русский (Russian) | [@pukelis](https://github.com/pukelis) | The interface, the whole SRD 5.1 rulebook, names, creature descriptions, the legal pages |
+
+Spanish has no translator yet: its interface is a machine translation and
+its rulebook is Wizards of the Coast's official Spanish SRD 5.1.
+
+### Addon creators
 
 Addons are their creators' own projects, each kept in its creator's GitHub
 repository and audited before it joins the downloader list under
