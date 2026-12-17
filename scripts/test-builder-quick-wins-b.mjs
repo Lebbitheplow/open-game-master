@@ -147,7 +147,7 @@ await test("Q8: the dice toss and the Show me scroll follow the Effects setting"
     };
     globalThis.navigator ??= {};
   };
-  const { writeEffectsMode } = await import("../src/lib/effects-mode.ts");
+  const { writeMotionChoice: writeEffectsMode } = await import("../src/lib/effects-mode.ts");
   stub(false);
   writeEffectsMode("full");
   assert.equal(prefersStillMotion(), false, "full effects, no system ask: motion plays");

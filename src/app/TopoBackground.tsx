@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { backdropCovered, onBackdropCover } from "@/lib/backdrop-cover";
 import { useThemePrefs } from "@/lib/theme-mode";
+import { useReducedMotion } from "@/lib/effects-mode";
 
 // Living topographic backdrop: faint gold contour lines traced from a 3D
 // value-noise field whose time axis creeps forward, so the terrain slowly
@@ -61,7 +62,9 @@ function fbm(x: number, y: number, z: number): number {
 
 export default function TopoBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const { appearance, mode } = useThemePrefs();
+  const { appearance, mode, custom } = useThemePrefs();
+  // Live, so picking Still in Settings stops the contours without a reload.
+  const still = useReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -70,7 +73,7 @@ export default function TopoBackground() {
       return;
     }
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = still;
     const contourColor = getComputedStyle(document.documentElement).getPropertyValue("--color-amber-500").trim() || "#d4ab3a";
     let raf = 0;
     let lastDraw = 0;
@@ -217,7 +220,7 @@ export default function TopoBackground() {
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
     };
-  }, [appearance, mode]);
+  }, [appearance, mode, custom, still]);
 
   return (
     <canvas

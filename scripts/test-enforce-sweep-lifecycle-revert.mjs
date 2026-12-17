@@ -122,6 +122,10 @@ const RECIPES = {
   ],
   declare_intent: one("fight", (c) => ({ actor: c.e1.id, verb: "raises its club", kind: "melee", target: c.hero.id })),
   reveal_enemy: one("fight", (c) => ({ enemyId: c.e1.id })),
+  hide_or_reveal: [
+    { variant: "a creature", stage: "fight", args: (c) => ({ target: c.e1.id, hidden: true }) },
+    { variant: "a new marker", stage: "fight", args: () => ({ target: "Loose flagstone", x: 4, y: 4, hidden: true }) },
+  ],
   set_movement: one("fight", (c) => ({ token: c.hero.id, movement: "fly" })),
   apply_damage: [
     { variant: "hero", stage: "fight", args: (c) => ({ characterId: c.hero.id, amount: 7, type: "fire" }) },

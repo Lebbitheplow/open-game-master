@@ -10,7 +10,9 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { PageSection, PageShell } from "@/components/PageShell";
 import { EmptyState } from "@/components/EmptyState";
+import { monsterBlockText } from "@/lib/help/monster-block-text";
 import { InfoDialog } from "@/components/ui/InfoDialog";
+import { MakeItYours } from "@/components/MakeItYours";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import {
   describeContentEntry,
@@ -177,7 +179,7 @@ export default function ReferencePage() {
   // is dropped instead of being added under the new results.
   const searchKey = useRef("");
   const [unavailable, setUnavailable] = useState(false);
-  const [open, setOpen] = useState<{ title: string; meta?: string; text: string } | null>(null);
+  const [open, setOpen] = useState<{ title: string; meta?: string; text: string; entry?: { kind: string; slug: string; name: string } } | null>(null);
   const [selection, setSelection] = useState<CompareSelection | null>(null);
 
   const terms = glossaryTerms();
@@ -285,11 +287,14 @@ export default function ReferencePage() {
     // What an entry built on rules this game does not play means at the
     // table comes first (issue #570).
     const notes = [needsNote(row.needs ?? []), row.bestEffort ? t("Best effort: the app read this entry's rules from its text, and nobody has checked that reading yet. If it plays differently from what the text says, the text and the GM win, and a workshop copy can fix it for your table.") : null].filter(Boolean);
-    const text = describeContentEntry(row.data) ?? t("No description available for this entry.");
+    // A creature's row has no prose of its own: its block is what there is to
+    // read, where this said "No description available" for every one of them.
+    const text = describeContentEntry(row.data) ?? (kind === "monsters" ? monsterBlockText(row.data, t) : null) ?? t("No description available for this entry.");
     setOpen({
       title: contentName(kindTable(kind), row, locale),
       meta: kind === "spells" ? spellSummary(row.data) : undefined,
       text: notes.length ? `${notes.join("\n\n")}\n\n${text}` : text,
+      entry: { kind, slug: row.slug, name: row.name },
     });
   }
 
@@ -548,7 +553,9 @@ export default function ReferencePage() {
         title={open?.title ?? ""}
         meta={open?.meta}
         text={open?.text}
-      />
+      >
+        {open?.entry ? <MakeItYours key={open.entry.slug} entry={open.entry} /> : null}
+      </InfoDialog>
     </PageShell>
   );
 }

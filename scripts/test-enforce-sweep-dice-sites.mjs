@@ -988,6 +988,7 @@ const NO_ROW = {
   add_enemies: "adds creatures; their initiative is the GM's die",
   legendary_action: "a creature's action", declare_intent: "a creature's intent",
   reveal_enemy: "marks an enemy's token as the creature it is; no die",
+  hide_or_reveal: "keeps a figure, marker or door off the players' board or shows it; no die",
   legendary_resist: "a creature's resistance", lair_action: "the lair's action", set_movement: "the board's movement budget",
   end_encounter: "ends the fight",
   // Player spells and features whose d20, if any, is the creature's save.
@@ -1050,6 +1051,9 @@ const SITES = {
   "lib/db/dice-scripts.ts#takeArmedBefore": "D Cosmic Omen's d6 on a roll set at the watch stop (test-enforce-before-roll.mjs)",
   "lib/db/sheets.ts#capAttunement": "F an item's starting charges, rolled as it is granted (item-charge-rules.ts withStartingCharges): the item's dice, not a throw of the wearer's",
   "lib/dice/tray-rules.ts#trayExpressionProblem": "F reads an expression",
+  // The workshop's fight simulator: every die of a fight played out on its
+  // own seeded rng, at no table and on nobody's sheet.
+  "lib/workshop/fight-sim-logic.ts#roll": "F the fight simulator's seeded dice, at no table (src/lib/workshop/fight-sim-logic.ts)",
   "lib/dm/action-common.ts#rollEnemyContest": "F the creature's side of a contest",
   "lib/dm/advance-tick.ts#tickAdvances": "F d100",
   "lib/dm/regeneration-ring.ts#ringHeals": "F a Ring of Regeneration's d6 for every ten minutes the clock moves (test-audit1115-rests.mjs R06): the item's healing dice, not a throw of the wearer",

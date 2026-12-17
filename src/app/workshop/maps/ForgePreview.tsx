@@ -7,6 +7,7 @@ import type { AmbientLight, MapLight, XY } from "@/lib/battlemap/types";
 import { FLAT_TONES } from "@/app/campaigns/[campaignId]/mapUi";
 import { usePaintedGround } from "@/app/campaigns/[campaignId]/useMapPaint";
 import { FLOOD, floodProgress, floodRings, sweepMs } from "@/app/workshop/maps/forge";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The forge's preview: the rolled map, painted by the renderer the table
 // plays on, drawing itself in (docs/visual-overhaul-plan.md 4.1). Tiles flood
@@ -32,7 +33,7 @@ const DARK: Record<AmbientLight, number> = { bright: 0, dim: 0.34, dark: 0.58 };
 
 function calm(): boolean {
   return (
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches || document.documentElement.dataset.effects === "low"
+    prefersReducedMotion() || document.documentElement.dataset.effects === "low"
   );
 }
 

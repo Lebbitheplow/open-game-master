@@ -17,6 +17,7 @@ import {
   type ObjectRef,
 } from "@/lib/battlemap/objects";
 import type { XY } from "@/lib/battlemap/types";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // The selection model for the map editors (docs/vtt-parity-implementation-
 // plan.md sections 10.1 and 10.8), shared by the workshop map editor and
@@ -44,6 +45,9 @@ export function useMapSelection({
   save: Save;
   kinds: Array<keyof MapObjects>;
 }) {
+  // A prop kept from the players (scene.ts MapProp hidden): an older host
+  // drops the flag unread, so it is not offered there.
+  const hiddenProps = hostOffers(useCapabilities(), "mapSecrets");
   const [refs, setRefs] = useState<ObjectRef[]>([]);
   const [moving, setMoving] = useState(false);
   const [editing, setEditing] = useState<ObjectRef | null>(null);
@@ -131,7 +135,8 @@ export function useMapSelection({
           return;
         case "dmOnly": {
           const label = first.kind === "labels" ? objects.labels.find((entry) => entry.x === first.x && entry.y === first.y) : null;
-          changed(setDmOnly(objects, live, !(label?.dmOnly ?? false)));
+          const prop = first.kind === "props" ? objects.props.find((entry) => entry.x === first.x && entry.y === first.y) : null;
+          changed(setDmOnly(objects, live, !(label?.dmOnly ?? prop?.hidden ?? false)));
           return;
         }
         case "edit":
@@ -223,14 +228,14 @@ export function useMapSelection({
     if (first.kind !== "doors" && first.kind !== "drawings") {
       out.push("move", "duplicate");
     }
-    if (first.kind === "labels") {
+    if (first.kind === "labels" || (first.kind === "props" && hiddenProps)) {
       out.push("dmOnly");
     }
     if (first.kind !== "doors") {
       out.push("delete");
     }
     return out;
-  }, [live]);
+  }, [live, hiddenProps]);
 
   // The edit prompt, apart from the bar so a surface that shows the actions
   // somewhere else (the inspector) still gets the dialog.

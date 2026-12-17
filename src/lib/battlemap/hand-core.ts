@@ -290,6 +290,11 @@ export type HandAttackOptionId =
   | "strokeOfLuck"
   | "hurlThroughHell"
   | "rapidStrike"
+  // The feats' choices on a swing (hand-feats.ts): the accuracy-for-damage
+  // trade, a luck point, a ranged crit that stuns.
+  | "powerAttack"
+  | "luck"
+  | "stunShot"
   | "openHand:prone"
   | "openHand:push"
   | "openHand:no reactions";
@@ -306,6 +311,9 @@ export type HandAttackOption = {
   // Open only on a swing with advantage (Rapid Strike): shut as dealt, and
   // judged again against the creature aimed at (hand-odds.ts aimedCard).
   needsAdvantage?: true;
+  // What choosing it does to the roll, for the preview's odds (the power
+  // attack's -5/+10, or Powerful Attacker's disadvantage for +10).
+  trade?: { toHit: number; damage: number; disadvantage?: boolean };
 };
 
 // The turn so far, read from the engine's TurnBudget
@@ -343,6 +351,8 @@ export type HandTurn = {
   oneHandMeleeAttack?: boolean;
   // The turn's free object interaction is spent (issue #424).
   interactionUsed?: boolean;
+  // A Dash was taken this turn: what opens Charger's bonus attack and shove.
+  dashed?: boolean;
   // The engine's reading of the fight, so the gates ask canAct itself.
   table?: HandTable | null;
   // Whether a save this character failed is open on the record
@@ -743,7 +753,7 @@ export function budgetOf(turn: HandTurn, sheet: Pick<CharacterSheet, "id">, allo
     attacksMade: turn.attacksMade,
     attacksAllowed: Math.max(1, allowed),
     oncePerTurn: turn.marks ?? [],
-    dashed: false,
+    dashed: Boolean(turn.dashed),
     disengaged: false,
     ...(turn.extraActions ? { extraActions: turn.extraActions } : {}),
     ...(turn.grantedActions ? { grantedActions: turn.grantedActions } : {}),

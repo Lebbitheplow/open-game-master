@@ -2,8 +2,8 @@
    A sealed shelter whose reactor lines are failing. The neutral ramp is the
    shelter's own wall: dark poured concrete with the lights out by night,
    pale grey-blue enamel under strip lights by day. The painted rail is one
-   fat service pipe, its enamel peeling to rust, split in long cracks with
-   the reactor's sludge glowing green inside them and hanging in drips.
+   service pipe in worn hazard stripes; above, its joints have burst open on
+   the reactor's glowing green, and below, a downspout pours it out.
    That green is one small light outside the frame, --meltdown-glow: the
    focus ring and the send key's edge. It is a yellow-green (hue about 125)
    by night and a grey moss by day, both yellower and greyer than the app's
@@ -143,14 +143,25 @@
   --material-sigil-radius: 4px;
   --appearance-corner: 0.25rem;
 }
-/* The rail is one fat pipe with cracks along it, so the frame is drawn wide:
-   at the shared 24px a crack is a hair and its glow is lost. */
+/* The corner pieces are drawn at 5.9 times the pipe's width, which makes
+   their own pipe exactly as thick as the rail. */
 [data-appearance="meltdown"] {
-  --theme-table-frame-width: 42px;
-  --theme-table-frame-width-small: 14px;
-  --theme-lobby-frame-width: 48px;
+  --theme-table-frame-width: 26px;
+  --theme-table-frame-width-small: 8px;
+  --theme-table-corner-size: 104px;
+  --theme-table-corner-size-small: 46px;
+  --theme-lobby-frame-width: 40px;
   --theme-lobby-frame-width-small: 20px;
+  --theme-lobby-corner-size: 234px;
+  --theme-lobby-corner-size-small: 118px;
+  --theme-lobby-ornament-inset: -54px;
+  --theme-lobby-ornament-inset-small: -25px;
+  --theme-preview-frame-width: 9px;
+  --theme-preview-corner-size: 52px;
 }
+/* The petals stand above the card's rail, so the Theme button keeps its
+   room, and the downspout pours inside it, below the card's last words. */
+html[data-appearance="meltdown"][data-theme-ornaments][data-theme] .theme-lobby-shell { margin-top: 24px; padding-bottom: 48px; }
 /* A soft shadow seats the pipe on the page; by night the leak lights the
    wall behind it a little. */
 [data-appearance="meltdown"][data-theme="dark"] .theme-ornaments::before {
@@ -161,19 +172,31 @@
 }
 /* Focus is the leak's own light, never one more blue edge. */
 html[data-appearance="meltdown"] :focus-visible { outline-color: var(--meltdown-glow) !important; }
-/* The painting's corner block (elbow and half a clamp) is 17.5% of its side
-   and the pipe is about 0.7 of that block, with drips hanging a little
-   past it. So the painting is drawn wider than the room the layout keeps
-   for it, and the pipe itself comes out near that room's width. */
-[data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 48px; }
-[data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 56px; }
-/* On a phone: 22px on the table let the drips cover the first line of a
-   long title in large text. */
+/* Each corner is set so that its flange meets the rail: the burst joint's
+   petals reach past the pipe above, the pouring pipe is the lowest thing. */
+[data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] > span { margin: -6px 7px 14px; }
+[data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 18px; }
+/* The same widths in the workshop's theme editor (custom-themes.css). */
+[data-appearance="meltdown"] { --theme-fixed-rail: 18px; --theme-fixed-rail-small: 8px; }
+@media (min-width: 1024px) {
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { inset: 5px; }
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"]) > span { margin: -4px 2px 5px; }
+  /* The header's two ends keep clear of the petals. */
+  html[data-appearance="meltdown"][data-theme-ornaments][data-theme] .theme-table header.cine-header { padding-inline: 4.2rem; }
+}
 @media (max-width: 1023px) {
-  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 14px; }
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 8px; }
+  [data-appearance="meltdown"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"]) > span { margin: -3px 0 1px; }
 }
 @media (max-width: 540px) {
-  [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 24px; }
+  [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] > span { margin: -5px 1px 5px; }
+}
+/* Where the page leaves room beside the lobby card, its downspouts turn
+   outward and pour past the frame. A table's frame has no outside. */
+@media (min-width: 1280px) {
+  [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] { --theme-corner-lower-image: var(--theme-art-corner-lower-lobby); }
+  [data-appearance="meltdown"] .theme-ornaments[data-surface="lobby"] > :is(:nth-child(3), :nth-child(4)) { width: 274px; height: 274px; margin: 0 -61px -75px; }
+  html[data-appearance="meltdown"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 20px; margin-bottom: 110px; }
 }
 /* A phone keeps nothing for the leak's glow or the shadow: under the top
    rail they fell on the table's name, and beside the left one on the bar's

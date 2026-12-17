@@ -1,4 +1,5 @@
 import JSZip from "jszip";
+import { OGM_SITE } from "@/lib/share/caption-logic";
 import { escapeXml, type StoryChapter, type StoryDocument } from "@/lib/export/story-document";
 
 // Renders a StoryDocument as an .odt (OpenDocument Text): a ZIP of ODF XML
@@ -13,6 +14,7 @@ const OFFICE_NS = [
   'xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0"',
   'xmlns:dc="http://purl.org/dc/elements/1.1/"',
   'xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0"',
+  'xmlns:xlink="http://www.w3.org/1999/xlink"',
 ].join(" ");
 
 // A text run with ODF soft line breaks for embedded newlines.
@@ -119,7 +121,9 @@ function buildContentXml(doc: StoryDocument): string {
     (doc.premise.trim() ? paragraph("Standard", doc.premise) : "") +
     tableOfContents(doc.chapters) +
     questLog +
-    doc.chapters.map(chapterBody).join("");
+    doc.chapters.map(chapterBody).join("") +
+    // The quiet credit every export carries (docs/sharing.md), a real link.
+    `<text:p text:style-name="Standard">Made with <text:a xlink:type="simple" xlink:href="${OGM_SITE}">Open Game Master</text:a></text:p>`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content ${OFFICE_NS} office:version="1.3">

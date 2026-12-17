@@ -1,0 +1,218 @@
+/* A player's own theme (docs/custom-themes.md) wears the built-in theme it
+   was copied from, with its own values laid over as variables. These rules
+   cover what a variable cannot: the few colours and sizes a built-in theme
+   writes straight into a rule, for its own palette and its own paintings. */
+
+/* The look is laid on <html> as inline variables, which beat the built-in
+   theme's stylesheet there. The phone and desktop apps lay that stylesheet
+   on the game's own root inside the page instead, where it would cover them:
+   these hand each value down to it. On the website the inline ones still win.
+   scripts/test-custom-themes.mjs holds the lists to what look.ts writes. */
+html[data-theme-recolored="true"][data-appearance][data-theme] {
+  --background: inherit;
+  --foreground: inherit;
+  --color-stone-50: inherit;
+  --color-stone-100: inherit;
+  --color-stone-200: inherit;
+  --color-stone-300: inherit;
+  --color-stone-400: inherit;
+  --color-stone-500: inherit;
+  --color-stone-600: inherit;
+  --color-stone-700: inherit;
+  --color-stone-800: inherit;
+  --color-stone-900: inherit;
+  --color-stone-950: inherit;
+  --color-amber-50: inherit;
+  --color-amber-100: inherit;
+  --color-amber-200: inherit;
+  --color-amber-300: inherit;
+  --color-amber-400: inherit;
+  --color-amber-500: inherit;
+  --color-amber-600: inherit;
+  --color-amber-700: inherit;
+  --color-amber-800: inherit;
+  --color-amber-900: inherit;
+  --color-amber-950: inherit;
+  --theme-night-background: inherit;
+  --theme-night-foreground: inherit;
+  --theme-night-stone-50: inherit;
+  --theme-night-stone-100: inherit;
+  --theme-night-stone-200: inherit;
+  --theme-night-stone-300: inherit;
+  --theme-night-stone-400: inherit;
+  --theme-night-stone-500: inherit;
+  --theme-night-stone-600: inherit;
+  --theme-night-stone-700: inherit;
+  --theme-night-stone-800: inherit;
+  --theme-night-stone-900: inherit;
+  --theme-night-stone-950: inherit;
+  --theme-night-amber-50: inherit;
+  --theme-night-amber-100: inherit;
+  --theme-night-amber-200: inherit;
+  --theme-night-amber-300: inherit;
+  --theme-night-amber-400: inherit;
+  --theme-night-amber-500: inherit;
+  --theme-night-amber-600: inherit;
+  --theme-night-amber-700: inherit;
+  --theme-night-amber-800: inherit;
+  --theme-night-amber-900: inherit;
+  --theme-night-amber-950: inherit;
+  --material-inset: inherit;
+  --material-paper: inherit;
+  --material-metal: inherit;
+  --material-edge: inherit;
+  --material-panel-wash: inherit;
+  --material-control-wash: inherit;
+  --material-body-wash: inherit;
+  --material-rail-wash: inherit;
+  --material-primary-wash: inherit;
+  --material-send-wash: inherit;
+  --material-send-edge: inherit;
+  --material-chosen-wash: inherit;
+  --material-vital-fill: inherit;
+  --material-metal-finish: inherit;
+  --material-metal-ink: inherit;
+  --material-scrim: inherit;
+  --appearance-motif: inherit;
+  --appearance-motif-size: inherit;
+  --depths-wrong: inherit;
+  --gaslight-flame: inherit;
+  --meltdown-glow: inherit;
+  --ossuary-wisp: inherit;
+}
+html[data-theme-own~="frame"][data-appearance][data-theme] {
+  --theme-table-frame-width: inherit;
+  --theme-table-frame-width-small: inherit;
+  --theme-lobby-frame-width: inherit;
+  --theme-lobby-frame-width-small: inherit;
+  --theme-lobby-ornament-inset: inherit;
+  --theme-lobby-ornament-inset-small: inherit;
+}
+
+/* Its own colours: the original's coloured lights give way to a plain shadow
+   that seats the border on the page. */
+[data-theme-recolored="true"][data-appearance][data-theme] .theme-ornaments::before,
+[data-theme-recolored="true"][data-appearance][data-theme] .theme-ornaments > span {
+  filter: drop-shadow(0 2px 3px #0008);
+}
+html[data-theme-recolored="true"][data-appearance][data-theme] .theme-key-primary:not(.theme-key-danger):not(:disabled) {
+  box-shadow: inset 0 1px 0 #ffffff33, inset 0 -2px 0 #0004, 0 2px 5px #0003;
+}
+html[data-theme-recolored="true"][data-appearance][data-theme] .appearance-option[aria-pressed="true"] {
+  border-color: var(--color-amber-400);
+  box-shadow: 0 0 0 1px var(--color-amber-400);
+}
+html[data-theme-recolored="true"][data-appearance][data-theme-ornaments="true"][data-theme] .theme-crest {
+  background: var(--material-metal-finish);
+  color: var(--material-metal-ink);
+  box-shadow: inset 0 0 0 3px var(--material-metal-ink), 0 4px 10px #0006;
+}
+/* The battle hand floats over the dark map in either brightness. */
+html[data-theme-recolored="true"][data-appearance][data-theme] .cine-fight-hand [data-tour="battle-hand"] .hand-label,
+html[data-theme-recolored="true"][data-appearance][data-theme] .theme-table .cine-fight-hand .hand-label { color: var(--theme-night-amber-200); }
+html[data-theme-recolored="true"][data-appearance][data-theme] .theme-table .cine-fight-hand .hand-hint { color: var(--theme-night-stone-200); }
+
+/* Its own frame: the shared rail widths, not the ones fitted to the
+   original's painting. */
+[data-theme-own~="frame"][data-appearance][data-theme] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 24px; }
+[data-theme-own~="frame"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 26px; }
+/* Its own corner: the shared sizes, for the same reason, and in all four
+   places: Meltdown gives the lobby's lower two another piece. */
+[data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface] {
+  --theme-corner-lower-image: inherit;
+  --theme-table-corner-size: 80px;
+  --theme-table-corner-size-small: 36px;
+  --theme-lobby-corner-size: 196px;
+  --theme-lobby-corner-size-small: 112px;
+}
+[data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface] > span { margin: 2px; }
+[data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"] > span { margin: 0; width: var(--theme-lobby-corner-size); height: var(--theme-lobby-corner-size); }
+@media (max-width: 540px) {
+  [data-theme-own~="frame"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"]::before { border-image-width: 12px; }
+  [data-theme-own~="corner"][data-appearance][data-theme] .theme-ornaments[data-surface="lobby"] > span { width: var(--theme-lobby-corner-size-small); height: var(--theme-lobby-corner-size-small); }
+}
+@media (max-width: 1023px) {
+  [data-theme-own~="frame"][data-appearance][data-theme] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before { border-image-width: 12px; }
+  /* A phone's bar sits a few pixels from the rail: nothing is thrown over it. */
+  [data-theme-recolored="true"][data-appearance][data-theme] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"])::before,
+  [data-theme-recolored="true"][data-appearance][data-theme] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"]) > span { filter: none; }
+}
+
+/* The sample in the workshop's theme editor (ThemeSample.tsx): a table in
+   small, drawn from the variables set on it rather than the page's. */
+.theme-sample {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  border-radius: 0.5rem;
+  color: var(--color-stone-100);
+  background: var(--material-body-wash), var(--theme-art-texture, none) center / 420px, var(--background);
+}
+.theme-sample[data-size="phone"] { width: 15rem; margin-inline: auto; }
+.theme-sample > .theme-ornaments { display: block; }
+.theme-sample > .theme-ornaments[data-surface="table"] { inset: 0; z-index: 1; }
+.theme-sample-page { display: grid; gap: 0.75rem; padding: 2.25rem; }
+.theme-sample-scene {
+  display: flex;
+  align-items: end;
+  gap: 0.6rem;
+  min-height: 8.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--appearance-rule);
+  background: linear-gradient(90deg, #0009, #0003), var(--theme-art-backdrop, none) center / cover, var(--color-stone-900);
+}
+.theme-sample-crest {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--material-fitting-radius);
+  background: var(--material-metal-finish);
+  color: var(--material-metal-ink);
+}
+/* On the scene's own shade, so light in either brightness. */
+.theme-sample-title { min-width: 0; overflow-wrap: anywhere; font-family: var(--font-display), Georgia, serif; font-size: 1rem; line-height: 1.25; color: #f7f3e6; text-shadow: 0 1px 3px #000c; }
+.theme-sample-panel {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border: 1px solid var(--material-edge);
+  border-radius: var(--material-panel-radius);
+  background: var(--material-panel-wash), var(--theme-art-texture, none) center / 420px, var(--color-stone-900);
+}
+.theme-sample-text { font-size: 0.85rem; line-height: 1.55; }
+.theme-sample-quiet { font-size: 0.8rem; color: var(--color-stone-400); }
+.theme-sample-bar { display: block; height: 0.5rem; overflow: hidden; border-radius: 999px; background: var(--color-stone-800); }
+.theme-sample-bar > span { display: block; width: 70%; height: 100%; background: var(--material-vital-fill); }
+.theme-sample-keys { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.theme-sample-key {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--material-edge);
+  border-radius: var(--material-control-radius);
+  background: var(--material-control-wash), var(--theme-art-texture, none) center / 420px, var(--color-stone-900);
+  font-size: 0.78rem;
+}
+.theme-sample-key[data-primary] { border-color: var(--color-amber-500); background-image: var(--material-primary-wash), var(--theme-art-texture, none); color: #f4f4da; }
+.theme-sample[data-size="phone"] .theme-sample-page { padding: 1.1rem; }
+.theme-sample[data-size="phone"] .theme-sample-scene { min-height: 6rem; }
+/* The page around the sample wears a theme too, and that theme's own rail and
+   corner sizes reach every border inside it. The sample states its own. A
+   built-in theme that writes its rail width into a rule rather than a variable
+   says it again as --theme-fixed-rail (scripts/test-custom-themes.mjs): taken
+   from the theme the sample copies, never from the page's, and not at all by a
+   frame of the player's own. */
+:where(.theme-sample), .theme-sample[data-theme-own~="frame"] { --theme-fixed-rail: initial; --theme-fixed-rail-small: initial; }
+.theme-sample {
+  --sample-rail: var(--theme-fixed-rail, var(--theme-table-frame-width, 24px));
+  --sample-rail-small: var(--theme-fixed-rail-small, var(--theme-table-frame-width-small, 12px));
+}
+.theme-sample[data-size][data-appearance][data-theme] > .theme-ornaments[data-surface="table"]::before { border-image-width: var(--sample-rail); }
+.theme-sample[data-size="phone"][data-appearance][data-theme] > .theme-ornaments[data-surface="table"]::before { border-image-width: var(--sample-rail-small); }
+.theme-sample:not([data-theme-own~="corner"])[data-appearance][data-theme] > .theme-ornaments[data-surface] { --theme-table-corner-size: inherit; --theme-table-corner-size-small: inherit; }
+.theme-sample[data-size="phone"][data-appearance][data-theme] > .theme-ornaments[data-surface="table"] > span { width: var(--theme-table-corner-size-small, 36px); height: var(--theme-table-corner-size-small, 36px); }
+.theme-swatch { width: 3rem; height: 2.5rem; flex: none; padding: 0.15rem; border: 1px solid var(--color-stone-600); border-radius: 0.5rem; background: var(--color-stone-900); cursor: pointer; }
+.theme-swatch:focus-visible { outline: 2px solid var(--color-amber-400); outline-offset: 2px; }
+.theme-slot-picture { display: grid; place-items: center; flex: none; width: 4.5rem; height: 4.5rem; border: 1px solid var(--color-stone-700); border-radius: 0.5rem; background: var(--color-stone-950) center / cover no-repeat; font-size: 0.7rem; color: var(--color-stone-400); }
+.theme-slot-picture.bg-contain { background-size: contain; }

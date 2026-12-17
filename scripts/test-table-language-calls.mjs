@@ -289,8 +289,12 @@ const CLASSIFIED = {
   "src/lib/dm/compaction.ts": { prose: 2, machine: 0 },
   "src/lib/dm/lore-check.ts": { prose: 1, machine: 0 },
   "src/lib/dm/npc-suggest.ts": { prose: 1, machine: 0 },
+  // A new name, a look and a trait for something in the workshop.
+  "src/lib/dm/describe-change.ts": { prose: 1, machine: 0 },
   "src/lib/dm/overworld-describe.ts": { prose: 1, machine: 0 },
   "src/lib/dm/recap.ts": { prose: 1, machine: 0 },
+  // The Discord session recap: the players read it in their channel.
+  "src/lib/discord/session-recap.ts": { prose: 1, machine: 0 },
   "src/lib/dm/setup.ts": { prose: 1, machine: 0 },
   // The party backstory's draft button: a draft the players edit.
   "src/lib/dm/party-draft.ts": { prose: 1, machine: 0 },

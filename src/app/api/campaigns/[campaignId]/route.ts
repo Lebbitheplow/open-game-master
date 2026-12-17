@@ -43,6 +43,7 @@ import { packClassTables } from "@/lib/classes/pack-class-registry";
 import { tableFeatsFrom } from "@/lib/db/table-feats";
 import { tableFeatureEffectsFrom } from "@/lib/db/table-uses";
 import { getDatabase } from "@/lib/db/core";
+import { campaignThemeLook } from "@/lib/db/custom-themes";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { openPreStoryTies } from "@/lib/dm/known-before";
 import { hasHumanDm, isPrimaryDm, lobbyBlocker, narratorIsAi } from "@/lib/dm/viewer";
@@ -150,7 +151,7 @@ export async function GET(
     encounter: activePublicEncounter(campaignId, { enemyNumbers: caps.enemyNumbers }),
   });
   return Response.json({
-    campaign: publicCampaign(campaign),
+    campaign: { ...publicCampaign(campaign), customTheme: campaignThemeLook(campaign) },
     // A test fight's workshop (issue 553), for its way back there; null at
     // every other table.
     testFight: isPlaytest(campaign) ? testFightSource(campaign.id) : null,

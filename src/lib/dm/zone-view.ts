@@ -35,12 +35,15 @@ export function viewZones(
   explored: Set<number>,
   // A player's character and square; null for the DM's full view.
   viewer: ZoneViewer | null = null,
+  // False for the whole board as the table sees it (the TV, view.ts
+  // `table`), which has no viewer and still keeps the GM's traps.
+  gmSight = true,
 ): ViewZone[] {
   const out: ViewZone[] = [];
   for (const zone of liveZones(map, encounter)) {
     // A trap the GM set is not on a player's board until it is noticed
     // (src/lib/dm/set-traps.ts).
-    if (zone.hidden && viewer) {
+    if (zone.hidden && (viewer || !gmSight)) {
       continue;
     }
     const row = zoneRowFor(zone);

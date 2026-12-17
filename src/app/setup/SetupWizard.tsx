@@ -302,7 +302,7 @@ export function SetupWizard({ config: initialConfig, env, info }: { config: Mask
       : draft.story === "local" && !(draft.local.baseUrl.trim() && draft.local.model.trim())
         ? t("Pick a model server and a model.")
         : draft.story === "key" && !(draft.key.model.trim() && (draft.key.apiKey.trim() || savedKeyFor === draft.key.provider))
-          ? t("Paste the key, check it, and pick a model.")
+          ? t("Paste the key and pick a model.")
           : draft.story === "agent" && !draft.agent.id
             ? t("Choose a program.")
             : null;

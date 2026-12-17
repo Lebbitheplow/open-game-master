@@ -22,6 +22,10 @@ export type OfferedBoardView = Owner & Pick<BoardView, "id" | "title" | "descrip
 
 export type OfferedContributions = {
   supported: boolean;
+  // The caller may install addons here (an admin, on a server that runs
+  // them), so the board can point them at Admin > Addons. Set by the route,
+  // per caller; absent from older hosts, which then show no pointer.
+  canInstall?: boolean;
   workshopImporters: OfferedImporter[];
   mapGenerators: OfferedGenerator[];
   boardViews: OfferedBoardView[];

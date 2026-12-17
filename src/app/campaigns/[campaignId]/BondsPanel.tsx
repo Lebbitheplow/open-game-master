@@ -14,6 +14,7 @@ import { ConscienceLadder, type ConscienceView } from "./ConscienceLadder";
 import { ROMANCE_STAGES, type FriendshipTier, type RomanceStage } from "@/lib/dm/relationship-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { livingHero } from "@/lib/characters/fallen-logic";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // Where each character stands with the people they have dealt with. The
 // server sends a tier WORD rather than the raw meter (the party lead also
@@ -156,7 +157,7 @@ function useUnmasking(bond: RelationshipView): { unmasking: boolean; shownApprov
     const from = was.approval;
     const to = bond.approval;
     let frame = 0;
-    if (from !== undefined && to !== undefined && from !== to && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (from !== undefined && to !== undefined && from !== to && !prefersReducedMotion()) {
       const start = performance.now();
       const step = (now: number) => {
         const t = Math.min(1, (now - start) / 600);

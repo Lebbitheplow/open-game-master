@@ -1,4 +1,5 @@
 import { normalizeOptionValues, type OptionValues } from "@/lib/addons/contracts";
+import { pcStyleChoice, showsStyle, stylesFor, type StyleChoice, type StyleOffer, type StyleView } from "@/lib/addons/pc-style-logic";
 import type { OptionField } from "@/lib/addons/manifest";
 import type { FxEvent } from "@/lib/battlemap/fx-plan";
 import type { TokenIntent } from "@/lib/battlemap/intent";
@@ -55,6 +56,7 @@ export type BoardSnapshotToken = {
   // Null when it is neither (a prop, a bystander the DM put down by hand).
   creature: { type: string; slug: string; cr: number } | null;
   character: { race: string; class: string; gender?: Gender } | null;
+  pcStyle?: string;
   // An enemy's or an NPC's Female or Male, the same gender its flat face
   // reads (src/lib/actor-sex-logic.ts); absent otherwise and from older hosts.
   sex?: Sex;
@@ -91,6 +93,7 @@ export type BoardSnapshot = {
   turn: { tokenId: string; round: number } | null;
   board: "fight" | "scene";
   myTokenId: string | null;
+  pcStyleOffer?: StyleOffer;
   reachable: number[];
   // Remaining movement in squares; absent from older hosts.
   budgetLeft?: number;
@@ -154,6 +157,7 @@ export function boardSnapshot(
     genre?: string | null;
     appearance: BoardSnapshot["appearance"];
     looks?: Map<string, BoardLook>;
+    boardView?: StyleView;
     intents?: TokenIntent[] | null;
     moveAim?: { x: number; y: number } | null;
     scenery?: SceneryPlacement[];
@@ -163,6 +167,7 @@ export function boardSnapshot(
     viewOptions?: { fields: OptionField[]; values: unknown };
   },
 ): BoardSnapshot {
+  const styles = options.boardView?.addonId === addonId ? stylesFor(view, options.boardView) : undefined;
   const own = view.addonView && view.addonView.addonId === addonId ? view.addonView : null;
   const shown = new Set(view.tokens.map((token) => token.id));
   return {
@@ -199,12 +204,15 @@ export function boardSnapshot(
       stamp: token.stamp,
       creature: options.looks?.get(token.refId)?.creature ?? null,
       character: options.looks?.get(token.refId)?.character ?? null,
+      ...(styles?.tokens[token.id] && showsStyle(view, token) ? { pcStyle: styles.tokens[token.id] } : {}),
       auras: (view.tokenAuras[token.id] ?? []).map((aura) => ({ radiusFeet: aura.radiusFeet, tone: aura.tone })),
     })),
     lights: view.lights,
     turn: view.turn,
     board: view.board,
     myTokenId: view.myTokenId,
+    ...(styles?.offer && view.tokens.some((token) => token.mine && token.id === styles.offer?.tokenId && showsStyle(view, token))
+      ? { pcStyleOffer: styles.offer } : {}),
     reachable: view.reachable,
     budgetLeft: view.budgetLeft,
     moveAim: options.moveAim ?? null,
@@ -279,7 +287,7 @@ export type ViewCameraState = { x: number; y: number; zoom: number };
 // Host-owned presentation only; callbacks and gameplay rules never cross the bridge.
 export type BoardActionMenu = { tokenId: string; hint?: string; actions: Array<{ id: string; label: string; disabled: string | null }> };
 export const BOARD_VALUE_CONTROLS = ["prompt-submit", "move-mode", "view", "play-as", "tool", "place-kind", "place-name", "measure-shape", "measure-size", "draw-kind", "draw-tone", "hand-card", "hand-target", "hand-option", "hand-rider", "hand-choice", "hand-count", "hand-mix", "hand-share", "hand-trigger", "order-entry", "order-name", "order-score"] as const;
-export const BOARD_CONTROL_IDS = ["end-turn", "undo-move", "zoom-in", "zoom-out", "fit", "follow-turn", "camera-pull", "camera-lock", "camera-free", "camera-release", "cancel", "prompt-cancel", "order", "panel-close", "tools", "enlarge", "point", "draw", "draw-ttl", "draw-erase", "measure-clear", "measure-copy", "hand-back", "hand-play", "hand-edit", "hand-area-clear", "hand-confirm", "hand-keep", "order-up", "order-down", "order-delay", "order-remove", "order-take", "order-back", "order-forward", "order-reset", "order-insert", "order-enemies-play", "order-enemies-pass", "order-companion", "confirm", ...BOARD_VALUE_CONTROLS] as const;
+export const BOARD_CONTROL_IDS = ["end-turn", "undo-move", "zoom-in", "zoom-out", "fit", "follow-turn", "camera-pull", "camera-lock", "camera-free", "camera-release", "cancel", "prompt-cancel", "order", "panel-close", "tools", "enlarge", "point", "draw", "draw-ttl", "draw-erase", "place-hidden", "measure-clear", "measure-copy", "hand-back", "hand-play", "hand-edit", "hand-area-clear", "hand-confirm", "hand-keep", "order-up", "order-down", "order-delay", "order-remove", "order-take", "order-back", "order-forward", "order-reset", "order-insert", "order-enemies-play", "order-enemies-pass", "order-companion", "confirm", ...BOARD_VALUE_CONTROLS] as const;
 export type BoardControlId = typeof BOARD_CONTROL_IDS[number];
 export type BoardControl = { id: BoardControlId; label: string; disabled: string | null; value?: string; options?: Array<{ value: string; label: string; disabled: string | null }>; input?: { value: string; numeric?: boolean } };
 export type BoardPanel = { title: string; lines: string[]; controls: BoardControl[]; boardInput?: boolean };
@@ -327,6 +335,7 @@ export function offeredBoardControl(hud: Pick<BoardHud, "controls" | "panel" | "
   ) ?? null;
 }
 export type HostMessage =
+  | { odm: number; type: "pc-style-result"; revision: string; ok: boolean }
   | { odm: number; type: "battlefield-ui"; mapId: string; revision: number; hud: BoardHud }
   | { odm: number; type: "action-menu"; revision: number; menu: BoardActionMenu | null }
   | { odm: number; type: "rendering"; active: boolean }
@@ -345,6 +354,7 @@ export type HostMessageBody = HostMessage extends infer T ? (T extends unknown ?
 
 // What the frame may send the page.
 export type ViewMessage =
+  | ({ type: "pc-style" } & StyleChoice)
   | { type: "ready"; nativeOnly?: boolean; actions?: boolean; battlefieldUi?: boolean; battlefieldTools?: boolean }
   | { type: "board-control"; revision: number; mapId: string; actionId: BoardControlId; value?: string }
   | { type: "board-draw"; revision: number; mapId: string; points: BoardPoint[] }
@@ -432,6 +442,13 @@ export function readViewMessage(raw: unknown): ViewMessage | null {
   if (message.odm !== BOARD_BRIDGE_VERSION) return null;
   const int = (value: unknown) => (typeof value === "number" && Number.isInteger(value) ? value : null);
   switch (message.type) {
+    case "pc-style": {
+      const input = { ...message };
+      delete input.odm;
+      delete input.type;
+      const choice = pcStyleChoice.safeParse(input);
+      return choice.success ? { type: message.type, ...choice.data } : null;
+    }
     case "ready":
       if (message.battlefieldTools !== undefined && typeof message.battlefieldTools !== "boolean") return null;
       if (message.battlefieldUi !== undefined && typeof message.battlefieldUi !== "boolean") return null;

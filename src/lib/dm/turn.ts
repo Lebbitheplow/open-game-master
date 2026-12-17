@@ -85,6 +85,7 @@ import {
   MORE_TOOLS,
   moreToolsTool,
   readMoreToolsCall,
+  shareSceneChoices,
   TOOL_GROUPS,
   toolHelp,
   type ProfileSignals,
@@ -388,6 +389,7 @@ import { SCENE_TOOL_NAMES, sceneTools } from "@/lib/dm/scene-tools";
 import { AMBIENCE_TOOL_NAMES, ambienceTools, followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { MOUNT_TOOL_NAMES, mountTools } from "@/lib/dm/mount-tools";
 import { describeGround, GEAR_TOOL_NAMES, handleItemTool } from "@/lib/dm/gear-tool";
+import { BOARD_SECRET_TOOL_NAMES, boardSecretsNow, hideOrRevealTool, sceneSecretsLine } from "@/lib/dm/board-secrets";
 import { effectTools, EFFECT_TOOL_NAMES } from "@/lib/dm/effect-tools";
 import { worldTools, WORLD_TOOL_NAMES } from "@/lib/dm/world-tools";
 import { exploreTools, EXPLORE_TOOL_NAMES } from "@/lib/dm/explore-tools";
@@ -410,11 +412,11 @@ import {
   companionTools,
 } from "@/lib/dm/companion-tools";
 import { dismissCompanion } from "@/lib/dm/companion-dismissal";
-import { fightNames, getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { fightNames, getActiveBoard, getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { takesOwnTurn } from "@/lib/dm/mount-link";
 import { enemyMoveBudget, enemyMovementNote } from "@/lib/dm/enemy-speed";
-import { getBattleMapForEncounter, getTokenByRef, listStandings, type BattleMap } from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, type BattleMap } from "@/lib/db/battle-maps";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
@@ -436,6 +438,7 @@ const WORLD_RUN_NAMES = new Set<string>([
   ...SCENE_TOOL_NAMES,
   ...MOUNT_TOOL_NAMES,
   ...GEAR_TOOL_NAMES,
+  ...BOARD_SECRET_TOOL_NAMES,
   ...AMBIENCE_TOOL_NAMES,
   ...BINDER_TOOL_NAMES,
   ...FACTION_TOOL_NAMES,
@@ -800,6 +803,13 @@ function buildMapText(encounterId: string, sheets: CharacterSheet[]): string | n
     if (enemy.status === "alive" && enemy.conditions.length) {
       statuses.set(enemy.id, enemy.conditions.join(", "));
     }
+  }
+  // Who the players cannot see (board-secrets.ts): the model sees the whole
+  // board, and without the mark it narrated a lurker the table was never
+  // shown, or never knew there was one left to reveal.
+  for (const refId of listHiddenRefIds(map.id)) {
+    const known = statuses.get(refId);
+    statuses.set(refId, known ? `${known}; off the players' board` : "off the players' board");
   }
   // The drawn board, so the model sees the doors, with the shut ones named.
   // A mount under a rider has a line of its own, with its conditions and
@@ -1195,6 +1205,7 @@ async function openTurn(
       // they were rather than fresh (issue #667).
       // And who fell in it, so the aftermath counts no one twice (issue #1094).
       foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow))].filter(Boolean).join("\n"),
+      boardSecrets: encounterNow ? "" : sceneSecretsLine(campaignId),
       // A storyteller-secret roll (a pact's, issue 503) stays out of the
       // part of the prompt the lead of an AI table reads in the Context tab.
       recentRolls: recentRollsShown(campaignId),
@@ -1965,6 +1976,15 @@ export function dmTurnTools(
   imageEnabled: boolean,
   leanTools: boolean,
 ): unknown[] {
+  return shareSceneChoices(turnToolDefinitions(campaign, inEncounter, imageEnabled, leanTools));
+}
+
+function turnToolDefinitions(
+  campaign: Campaign,
+  inEncounter: boolean,
+  imageEnabled: boolean,
+  leanTools: boolean,
+): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
   const tools = [
     requestRollTool,
@@ -2054,12 +2074,12 @@ export function dmTurnTools(
     // server from a picture and a startling sting (src/lib/dm/scare.ts), so
     // a table that plays them pays nothing more for it (issue 1343).
     ...(imageEnabled && !(leanTools && inEncounter) ? [generateImageTool] : []),
-    ];
+    ] as ToolDefLike[];
   // A table with no pet is offered no pet's fields (tool-profiles.ts
   // COMPACT_PET_FIELDS), on every profile: request_roll's petName (issue
   // 1219) left a 48K window under the trimmed set's spare room. A call that
   // names one anyway is still read.
-  return tableHasPets(sheets) ? tools : (tools as ToolDefLike[]).map(withoutPetFields);
+  return tableHasPets(sheets) ? tools : tools.map(withoutPetFields);
 }
 
 // A pet bound to someone at the table, or a bond a feature owes and nobody
@@ -2179,6 +2199,9 @@ export function profileSignals(campaign: Campaign, sheets: readonly CharacterShe
     // chapter asks for its standing to be settled (issue 870): left to the
     // English word "faction", the tools were never offered.
     factions: factionsInPlay(campaign.id),
+    // The board keeps a creature, a marker or a door from the players: the
+    // tool that shows it is offered, so the GM can (board-secrets.ts).
+    boardSecrets: boardSecretsNow(campaign.id),
   };
 }
 
@@ -2196,14 +2219,20 @@ export function compactTurnTools(
   // room to spare for them, and a compact call's tools follow the moment
   // anyway, so nothing is read again for the change.
   const placed = Boolean(getCurrentLocation(campaign.id));
-  const full = (dmTurnTools(campaign, inEncounter, imageEnabled, false) as ToolDefLike[]).map((tool) =>
+  // Hiding and showing what is on the board, while one is up, in a group
+  // that opens while it keeps something (board-secrets.ts). Only here: the
+  // compact set has the room, and a larger window shows what is found
+  // through the calls it already makes, its trimmed set having none to give.
+  const boardTools = getActiveBoard(campaign.id) ? [hideOrRevealTool as ToolDefLike] : [];
+  const full = [...turnToolDefinitions(campaign, inEncounter, imageEnabled, false), ...boardTools].map((tool) =>
     !placed && tool.function.name === "move_party" ? (firstMovePartyTool as unknown as ToolDefLike) : tool,
   );
   const names = full.map((tool) => tool.function.name);
   const offered = compactToolNames(names, signals, opened);
   const closed = closedGroups(names, offered);
+  const selected = shareSceneChoices(full.filter((tool) => offered.has(tool.function.name)));
   return {
-    tools: [...full.filter((tool) => offered.has(tool.function.name)).map((tool) => compactTool(signals.pets ? tool : withoutPetFields(tool))), ...(closed.length ? [moreToolsTool(closed)] : [])],
+    tools: [...selected.map((tool) => compactTool(signals.pets ? tool : withoutPetFields(tool))), ...(closed.length ? [moreToolsTool(closed)] : [])],
     offered,
     closed,
   };
@@ -2277,7 +2306,7 @@ function compactToolsThatFit(
     ...called,
   ]);
   wanted.delete(MORE_TOOLS);
-  const full = dmTurnTools(campaign, inEncounter, imageEnabled, false) as ToolDefLike[];
+  const full = turnToolDefinitions(campaign, inEncounter, imageEnabled, false);
   const names = full.map((tool) => tool.function.name);
   const offered = new Set(names.filter((name) => wanted.has(name)));
   variants.push([...full.filter((tool) => offered.has(tool.function.name)).map(compactTool), moreToolsTool(closedGroups(names, offered))]);
@@ -2287,7 +2316,7 @@ function compactToolsThatFit(
 }
 
 function largestGroupTokens(campaign: Campaign, imageEnabled: boolean): number {
-  const all = dmTurnToolCatalogue(campaign, imageEnabled, false) as ToolDefLike[];
+  const all = toolDefinitions(campaign, imageEnabled, false);
   let largest = 0;
   for (const group of Object.values(TOOL_GROUPS)) {
     const tools = all.filter((tool, index) => group.tools.includes(tool.function.name) && all.findIndex((other) => other.function.name === tool.function.name) === index);
@@ -2303,7 +2332,7 @@ function handleMoreTools(campaign: Campaign, turn: DmTurn, imageEnabled: boolean
   if (!group && !tool) {
     return { error: `Name a group (${Object.keys(TOOL_GROUPS).join(", ")}) or a tool.`, retry: true };
   }
-  const all = dmTurnToolCatalogue(campaign, imageEnabled, false) as ToolDefLike[];
+  const all = toolDefinitions(campaign, imageEnabled, false);
   const result: Record<string, unknown> = { ok: true };
   if (group) {
     const profile = (turn.contextTrace ??= { limitTokens: 0, promptTokens: 0, blocks: [] }).profile ?? { name: "compact" as const };
@@ -2341,9 +2370,15 @@ function handleMoreTools(campaign: Campaign, turn: DmTurn, imageEnabled: boolean
 // so a turn that starts a fight must already have the combat tools on it; the
 // bridge refuses any call the loop is not offering at that moment.
 export function dmTurnToolCatalogue(campaign: Campaign, imageEnabled: boolean, leanTools: boolean): unknown[] {
+  return shareSceneChoices(toolDefinitions(campaign, imageEnabled, leanTools));
+}
+
+// Individual tool help, group sizing and argument validation need complete
+// schemas even when the narrator sees the scene choices on another tool.
+function toolDefinitions(campaign: Campaign, imageEnabled: boolean, leanTools: boolean): ToolDefLike[] {
   return [
-    ...dmTurnTools(campaign, false, imageEnabled, leanTools),
-    ...dmTurnTools(campaign, true, imageEnabled, leanTools),
+    ...turnToolDefinitions(campaign, false, imageEnabled, leanTools),
+    ...turnToolDefinitions(campaign, true, imageEnabled, leanTools),
   ];
 }
 
@@ -2353,7 +2388,7 @@ export function dmTurnToolCatalogue(campaign: Campaign, imageEnabled: boolean, l
 const toolFieldsByName = new Map<string, { properties: Record<string, DoorField>; required: readonly string[] }>();
 function toolFields(campaign: Campaign, name: string): { properties: Record<string, DoorField>; required: readonly string[] } {
   if (!toolFieldsByName.has(name)) {
-    const offered = [...(dmTurnToolCatalogue(campaign, true, false) as ToolDefLike[]), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
+    const offered = [...toolDefinitions(campaign, true, false), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
     for (const tool of offered) {
       const { properties, required } = (tool.function.parameters as { properties?: Record<string, DoorField>; required?: readonly string[] } | undefined) ?? {};
       if (properties && !toolFieldsByName.has(tool.function.name)) {

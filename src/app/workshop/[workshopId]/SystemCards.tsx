@@ -26,7 +26,7 @@ import type { MessageKey } from "@/lib/messages-logic";
 
 // Each system has its own selected plate. WorldForge uses the workshop bench.
 function systemPlate(id: SystemId): string {
-  if (id === "world") {
+  if (id === "world" || id === "themes") {
     return workshopPlaceholder("workshop");
   }
   return workshopPlaceholder(id === "rules" ? "rulesets" : id);

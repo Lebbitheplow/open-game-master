@@ -2234,6 +2234,9 @@ html[data-theme="light"] .ts-cluster :is(button, a):not([aria-label="Account"]) 
 html[data-theme="light"] .ts-cluster > [aria-label="Account"] { background: #151229; color: #f4e0a6; }
 /* The server's QR button keeps off the corner bracket and the slots. */
 body:has(.ts-root) .server-address-dock { padding-bottom: 4.25rem; padding-right: 1.75rem; }
+/* On a phone the footer's links run under it, so the last of them can be
+   scrolled up clear of it. */
+@media (max-width: 639px) { body:has(.server-address-dock) .ts-footer { padding-bottom: 3.5rem; } }
 
 /* ---- the party rail: room for names, your own mark, the turn arriving,
    hit points changing ---- */

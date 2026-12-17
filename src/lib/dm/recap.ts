@@ -41,8 +41,9 @@ export type RecapSession = { number: number; fromSeq: number; toSeq: number };
 
 // The story's own lines: table talk and the table's notes ("Session 2
 // ends.") say nothing about where the party stands, and after a chatty
-// week between sessions they were all the recap had to read.
-function storyLines(campaignId: string, messages: CampaignMessage[]) {
+// week between sessions they were all the recap had to read. The Discord
+// recap reads a session through it too (src/lib/discord/session-recap.ts).
+export function storyLines(campaignId: string, messages: CampaignMessage[]) {
   // Each line under the character it was written as (scene-logic.ts).
   const names = sheetNamesById(campaignId);
   return messages

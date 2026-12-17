@@ -69,6 +69,7 @@ import type { Floor } from "@/lib/db/campaigns";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The Hand: on your turn in a fight, your options as cards above the message
 // box (docs/visual-overhaul-plan.md 5.2, 5.3, 5.7). It adds to the composer
@@ -1044,7 +1045,7 @@ function HandInner({
               type="button"
               onClick={() => {
                 clearAim();
-                const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const still = prefersReducedMotion();
                 if (collapsed || still) {
                   writeFlag(COLLAPSED_KEY, !collapsed);
                   return;

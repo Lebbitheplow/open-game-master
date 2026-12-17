@@ -103,7 +103,7 @@ export function listObjects(objects: MapObjects): Array<{ ref: ObjectRef; name: 
       ref: { kind: "props", x: prop.x, y: prop.y },
       name: prop.name,
       detail: `${prop.kind === "npc" ? "Bystander" : "Prop"} at ${prop.x},${prop.y}`,
-      dmOnly: false,
+      dmOnly: prop.hidden === true,
     });
   }
   for (const light of objects.lights) {
@@ -249,6 +249,15 @@ export function setDmOnly(objects: MapObjects, refs: ObjectRef[], dmOnly: boolea
     labels: objects.labels.map((entry) =>
       keys.has(refKey({ kind: "labels", x: entry.x, y: entry.y })) ? { ...entry, dmOnly } : entry,
     ),
+    // A prop only the GM sees goes down hidden when the map is deployed.
+    props: objects.props.map((entry) => {
+      if (!keys.has(refKey({ kind: "props", x: entry.x, y: entry.y }))) {
+        return entry;
+      }
+      const rest = { ...entry };
+      delete rest.hidden;
+      return dmOnly ? { ...rest, hidden: true as const } : rest;
+    }),
     drawings: objects.drawings.map((entry) =>
       keys.has(refKey({ kind: "drawings", id: entry.id })) ? { ...entry, dmOnly } : entry,
     ),

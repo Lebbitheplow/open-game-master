@@ -1,0 +1,22 @@
+{
+  "subject": "The sanctuary vale: an empty landscape (meadow and stable, pond, great oak, lantern-lit cave, standing stone, birches). No creatures.",
+  "source": "Original illustration generated for Open Game Master; no reference images.",
+  "model": "flux1-schnell (ComfyUI, 4 steps), scripts/lib/comfy-render.mjs",
+  "prompt": "A wide storybook gouache landscape painting of a peaceful hidden valley at golden afternoon, seen from a gentle grassy hillside. On the left a sunny meadow with a low split-rail wooden fence and a small thatched stable. In the centre a clear round pond with reeds and lily pads, beside it one huge ancient oak tree with wide spreading branches. On the right mossy boulders around a warm cave hollow glowing with lantern light. In the far distance soft rolling hills, a misty birch grove with a small ring of standing stones, faint blue mountains. Wide open grassy ground across the foreground. Soft painterly brushwork, muted warm palette, cosy fantasy, clear readable shapes.",
+  "seed": 46842260,
+  "original": {
+    "width": 1600,
+    "height": 704,
+    "sha256": "c51dc42f9206dcdef645b8619d735250a02e6685fa95ae02f4c6fad599abb4d4"
+  },
+  "shipped": {
+    "path": "public/assets/ui/sanctuary-vale.webp",
+    "width": 1600,
+    "height": 704,
+    "encoding": "WebP quality 70, method 6, sharp-yuv",
+    "bytes": 106548,
+    "sha256": "d205aefaf740b5c3cec413466763b41db326420d408ebbd74269ee5f7fdedc26"
+  },
+  "chosenFrom": "four candidates (seeds sanctuary-vale-0..3); this one has a corner for every kind of creature",
+  "date": "2026-12-16"
+}

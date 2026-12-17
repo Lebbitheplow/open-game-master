@@ -337,6 +337,15 @@
       context.drawImage(face, cx - radius, cy - radius, radius * 2, radius * 2);
       context.restore();
     }
+    // A view declaring pcStyles (see "Shared PC styles" in the board
+    // contract) could use rings, outfits or a different miniature here.
+    // This example leaves the declaration out, so the ordinary look stays.
+    if (token.pcStyle === "oak" || token.pcStyle === "ash") {
+      context.beginPath();
+      context.arc(cx, cy, radius * 0.78, 0, Math.PI * 2);
+      context.strokeStyle = token.pcStyle === "oak" ? "#8cdc96" : "#eda357";
+      context.stroke();
+    }
     context.globalAlpha = 1;
     layout.tokens.push({ id: token.id, x: cx, y: cy, r: radius });
   }
@@ -430,6 +439,12 @@
       draw();
       askForModel();
       askForFaces();
+    } else if (message.type === "pc-style-result" && snapshot?.pcStyleOffer?.revision === message.revision) {
+      // In a view with a picker, on choosing one of pcStyleOffer.ids:
+      // const { tokenId, revision } = snapshot.pcStyleOffer;
+      // send({ type: "pc-style", mapId: snapshot.mapId, tokenId, revision, styleId });
+      // Draw from the next snapshot, even when the acknowledgement comes first.
+      if (!message.ok) badge.textContent = "Choose a style again.";
     } else if (message.type === "fx" && snapshot) {
       addEffects(message.events);
     } else if (message.type === "ping" && snapshot) {

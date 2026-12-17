@@ -1,7 +1,7 @@
 "use client";
 
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { Download, Loader2, Package } from "lucide-react";
+import { BookOpen, Download, Loader2, Package } from "lucide-react";
 import { useState } from "react";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -10,7 +10,8 @@ import { UnofficialPackNotice } from "@/components/UnofficialPackNotice";
 import { BUNDLE_KIND_LABELS } from "@/lib/workshop/bundle";
 import { slugOf } from "@/lib/language/text-logic";
 import type { PackOmission } from "@/lib/workshop/to-pack";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { OmissionReport } from "@/app/workshop/plugin/OmissionReport";
 
 // Handing a workshop to somebody else.
@@ -40,6 +41,9 @@ function fileStem(name: string): string {
 
 export function DmSharePanel({ campaignId }: { campaignId: string }) {
   const t = useT();
+  const locale = useLocale();
+  const offersBook = hostOffers(useCapabilities(), "adventureBook");
+  const [bookNote, setBookNote] = useState("");
   const [name, setName] = useState("");
   const [blurb, setBlurb] = useState("");
   const [author, setAuthor] = useState("");
@@ -113,6 +117,38 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
         return;
       }
       download(`${fileStem(manifest.name)}.world-pack.json`, data.draft);
+    } catch (thrown) {
+      setError(thrown instanceof Error ? thrown.message : t("That could not be built.", { context: "share.error.build" }));
+    } finally {
+      setBusy("");
+    }
+  }
+
+  // The workshop as a PDF to read, print and hand to anybody, laid out like
+  // a published adventure (src/lib/book). Set in the browser, so the host
+  // only reads the workshop.
+  async function exportBook() {
+    setBusy("book");
+    setError("");
+    setLeft(null);
+    setCounts(null);
+    setShelf(null);
+    setWarnings([]);
+    setBookNote("");
+    try {
+      const { downloadAdventureBook } = await import("@/lib/book/book-download");
+      const result = await downloadAdventureBook({
+        campaignId,
+        manifest,
+        t,
+        locale,
+        fallbackError: t("That could not be built.", { context: "share.error.build" }),
+      });
+      setBookNote(
+        result.skippedImages
+          ? t("Your book is downloading. {count} pictures stayed out: missing on disk or over the size caps.", { count: result.skippedImages })
+          : t("Your book is downloading."),
+      );
     } catch (thrown) {
       setError(thrown instanceof Error ? thrown.message : t("That could not be built.", { context: "share.error.build" }));
     } finally {
@@ -251,7 +287,25 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
           )}
           {t("Compile a world pack")}
         </button>
+        {offersBook ? (
+          <button
+            type="button"
+            onClick={() => void exportBook()}
+            disabled={!ready || Boolean(busy)}
+            aria-busy={busy === "book"}
+            className={ui.btnSecondary}
+          >
+            {busy === "book" ? <Loader2 className="size-4 animate-spin" /> : <BookOpen className="size-4" />}
+            {t("Download a PDF book")}
+          </button>
+        ) : null}
       </div>
+      {offersBook ? (
+        <p className="mt-2 text-xs text-stone-500">
+          {t("The PDF book lays this workshop out like a published adventure, with its pictures: a cover, the story as numbered scenes, the cast, handouts, tables, every creature's statistics, pregens and maps. Anyone can read or print it without this app.")}
+        </p>
+      ) : null}
+      {bookNote ? <p className="reveal mt-2 text-sm text-emerald-300" role="status">{bookNote}</p> : null}
       {!ready ? (
         <p className="reveal mt-2 text-xs text-stone-500">
           {t("A name, a line about it and what it is inspired by are required before it can leave.")}

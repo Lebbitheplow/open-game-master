@@ -1,6 +1,9 @@
 "use client";
 
-import { Loader2, Minus, Plus } from "lucide-react";
+import { Loader2, Minus, Plus, Share2 } from "lucide-react";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { mapCard } from "@/lib/share/specs-logic";
 import { OPEN_REALM_MAP_EVENT } from "@/lib/worldforge/party-atlas";
 import { useUndoRing } from "@/lib/use-undo-ring";
 import { terrainDiffStrokes } from "@/lib/overworld/undo";
@@ -18,6 +21,7 @@ import {
   type PathKind,
 } from "@/lib/overworld/features";
 import { PromptDialog } from "@/components/ui/PromptDialog";
+import { Switch } from "@/components/ui/Switch";
 import { OverworldAuthoring } from "@/app/campaigns/[campaignId]/OverworldAuthoring";
 import {
   askCopy,
@@ -108,6 +112,8 @@ export function OverworldPanel({
 }) {
   const t = useT();
   const tp = useTp();
+  const { share, dialog: shareDialog } = useShare();
+  const shareWhere = useShareCampaign();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<OverworldData | null>(null);
@@ -121,6 +127,8 @@ export function OverworldPanel({
   const [stranded, setStranded] = useState<Stranded>([]);
   const [held, setHeld] = useState<string | null>(null);
   const [asking, setAsking] = useState<OverworldAsk | null>(null);
+  // The pin dialog's "Only I see it" (overworld.ts OverworldPin hidden).
+  const [pinHidden, setPinHidden] = useState(false);
   const [regenBusy, setRegenBusy] = useState(false);
   // A line being drawn: its kind, its points so far, and the name it will
   // carry when finished.
@@ -141,6 +149,8 @@ export function OverworldPanel({
   const [realmView, setRealmView] = useState<string | null>(null);
   const [chosenExit, setChosenExit] = useState<string | null>(null);
   const offersRealms = hostOffers(useCapabilities(), "realms");
+  // An older host drops a pin's hidden flag unread, so it is not offered.
+  const offersHiddenPins = hostOffers(useCapabilities(), "mapSecrets");
   // The dot under a mouse, and the one last tapped or clicked.
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
@@ -505,7 +515,14 @@ export function OverworldPanel({
       return;
     }
     switch (mode) {
-      case "pin":
+      case "pin": {
+        // A pin already there opens to be relabelled, or shown to the
+        // players or kept from them: how a hidden pin is revealed.
+        const there = data.map.pins.find((entry) => Math.abs(entry.x - at.x) <= 1 && Math.abs(entry.y - at.y) <= 1);
+        setPinHidden(there?.hidden === true);
+        setAsking(there ? { kind: "pin", at: { x: there.x, y: there.y }, pinId: there.id, label: there.label } : { kind: "pin", at });
+        return;
+      }
       case "label":
         // The words are asked for in the app's own dialog; the answer lands
         // in the PromptDialog below.
@@ -605,8 +622,12 @@ export function OverworldPanel({
       return;
     }
     if (ask.kind === "pin") {
+      // Sent only by a host that keeps it; an older one would drop it.
+      const hidden = offersHiddenPins ? { hidden: pinHidden } : {};
       await patch({
-        pins: [...data.map.pins, { id: "", x: ask.at.x, y: ask.at.y, label: value.slice(0, 60) }],
+        pins: ask.pinId
+          ? data.map.pins.map((pin) => (pin.id === ask.pinId ? { ...pin, label: value.slice(0, 60), ...hidden } : pin))
+          : [...data.map.pins, { id: "", x: ask.at.x, y: ask.at.y, label: value.slice(0, 60), ...hidden }],
       });
       setMode("look");
       return;
@@ -772,6 +793,34 @@ export function OverworldPanel({
             <KitButton tone="secondary" onClick={() => zoomBy(0.8)} aria-label={t("Zoom out")} className="size-10 bg-stone-950/85 px-0">
               <Minus className="size-4" />
             </KitButton>
+            {/* The region as this seat sees it, a still of the canvas. Not
+                offered over an imported picture (backdropPath): that art may
+                be someone else's (docs/sharing.md). */}
+            {!backdropPath && !workshop ? (
+              <KitButton
+                tone="secondary"
+                onClick={() => {
+                  const live = canvasRef.current;
+                  if (!live) return;
+                  const still = document.createElement("canvas");
+                  still.width = live.width;
+                  still.height = live.height;
+                  still.getContext("2d")?.drawImage(live, 0, 0);
+                  share({
+                    kind: "card",
+                    label: shareWhere?.campaignName ?? t("Our world so far"),
+                    spec: mapCard({ t, name: shareWhere?.campaignName ?? t("Our world so far"), overworld: true }),
+                    sources: { map: still },
+                    campaignId: shareWhere?.campaignId,
+                  });
+                }}
+                aria-label={t("Share the map as a picture")}
+                title={t("Share the map as a picture")}
+                className="size-10 bg-stone-950/85 px-0"
+              >
+                <Share2 className="size-4" />
+              </KitButton>
+            ) : null}
           </div>
         ) : null}
         {strokeCount ? (
@@ -780,6 +829,7 @@ export function OverworldPanel({
           </span>
         ) : null}
       </div>
+      {shareDialog}
       {skin && !backdropImage ? <TileLegend skin={skin} /> : null}
       {exits.length && data?.exits ? (
         <RealmExits exits={data.exits} realms={data.realms ?? []} chosen={chosenExit} onChoose={setChosenExit} onView={(id) => viewRealm(id === data.partyRealm && !workshop ? null : id)} />
@@ -888,6 +938,21 @@ export function OverworldPanel({
         maxLength={ask.maxLength}
         allowEmpty={ask.allowEmpty}
         submitLabel={ask.submitLabel}
+        extra={
+          asking?.kind === "pin" && offersHiddenPins ? (
+            <div className="space-y-1">
+              <label className="flex min-h-10 items-center gap-2 text-xs text-stone-300">
+                <Switch on={pinHidden} onChange={setPinHidden} label={t("Only I see it")} />
+                {t("Only I see it")}
+              </label>
+              <p className="text-[11px] text-stone-500">
+                {pinHidden
+                  ? t("The players do not see this pin. Tap it again with Add pin to show it to them.")
+                  : t("Everyone at the table sees this pin.")}
+              </p>
+            </div>
+          ) : null
+        }
         onSubmit={(value) => void answer(value)}
       />
     </div>

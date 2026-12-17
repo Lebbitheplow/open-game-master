@@ -1,5 +1,6 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { getHomebrew, isPublishedGearName, listHomebrew, syncWorkshopClasses, tableAuthors, updateHomebrew, type HomebrewEntry } from "@/lib/db/homebrew";
+import { keepVersion } from "@/lib/db/homebrew-versions";
 import { getSheetById } from "@/lib/db/sheets";
 import { getCampaignById } from "@/lib/db/campaigns";
 import { publishPersisted } from "@/lib/events";
@@ -317,6 +318,7 @@ export function updateHomebrewCarried(
   }
   const db = getDatabase();
   const result = db.transaction(() => {
+    keepVersion(before, { name: patch.name ?? before.name, data: patch.data ?? before.data });
     const entry = updateHomebrew(userId, id, patch);
     if (!entry) return null;
     const moved = patch.name !== undefined ? carry(userId, before, entry.name) : { carried: NOTHING, announce: [] };

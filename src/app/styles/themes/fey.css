@@ -122,9 +122,25 @@
   --appearance-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23c5477f' stroke-width='1'%3E%3Cpath d='M70 70C62 58 62 48 70 40C78 48 78 58 70 70ZM70 70C82 62 92 62 100 70C92 78 82 78 70 70ZM70 70C78 82 78 92 70 100C62 92 62 82 70 70ZM70 70C58 78 48 78 40 70C48 62 58 62 70 70Z'/%3E%3Ccircle cx='0' cy='0' r='6'/%3E%3Ccircle cx='140' cy='0' r='6'/%3E%3Ccircle cx='0' cy='140' r='6'/%3E%3Ccircle cx='140' cy='140' r='6'/%3E%3C/g%3E%3C/svg%3E");
   --appearance-motif-size: 140px 140px;
   --appearance-corner: 0.9rem;
+  /* The painted rail fills its whole width. 22px leaves the message box its
+     lower edge on the table; the bloom keeps off the title, and on a phone
+     off the bar's end labels. */
+  --theme-table-frame-width: 22px;
+  --theme-table-corner-size: 70px;
+  --theme-table-corner-size-small: 28px;
+  --theme-lobby-frame-width: 32px;
+  --theme-lobby-frame-width-small: 15px;
+  --theme-lobby-corner-size-small: 96px;
+  --theme-preview-frame-width: 11px;
+  --theme-preview-corner-size: 44px;
 }
 /* A flat panel keeps the app's own brackets, eased into a petal curve. */
 /* On blossom-pale panels the bar's pale end needs more body to show. */
 [data-appearance="fey"][data-theme="light"] { --material-vital-fill: linear-gradient(90deg, #3f8f66, #a6c56a); }
 html[data-appearance="fey"] .ornate::before { border-radius: 10px 0 0 0; }
 html[data-appearance="fey"] .ornate::after { border-radius: 0 0 10px 0; }
+/* The lobby's lower moths sit below the card's last words. */
+html[data-appearance="fey"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 86px; }
+@media (max-width: 540px) {
+  html[data-appearance="fey"][data-theme-ornaments][data-theme] .theme-lobby-shell { padding-bottom: 36px; }
+}

@@ -119,7 +119,37 @@ try {
     assert.equal(logic.providerForKey("sk-proj-abcdefghijklmnop0123"), "openai");
     assert.equal(logic.providerForKey("sk-abcdefghijklmnopqrstu"), "openai");
     assert.equal(logic.providerForKey("gsk_whatever"), null);
+    assert.equal(logic.providerForKey("gsk_abcdefghijklmnop0123"), "groq");
+    assert.equal(logic.providerForKey("xai-abcdefghijklmnop0123"), "xai");
     assert.equal(logic.providerForKey(""), null);
+  });
+
+  // An "sk-" key is OpenAI's or DeepSeek's or a gateway's: only a pick whose
+  // keys can be told apart is moved, so a DeepSeek key stays at DeepSeek.
+  await test("a pasted key moves the pick only away from a provider whose keys say whose they are", () => {
+    assert.equal(logic.keySwitch("openai", "sk-or-v1-abcdef0123456789abcdef"), "openrouter");
+    assert.equal(logic.keySwitch("openrouter", "sk-proj-abcdefghijklmnop0123"), "openai");
+    assert.equal(logic.keySwitch("openai", "gsk_abcdefghijklmnop0123"), "groq");
+    assert.equal(logic.keySwitch("openai", "sk-proj-abcdefghijklmnop0123"), null);
+    assert.equal(logic.keySwitch("deepseek", "sk-abcdefghijklmnopqrstu"), null);
+    assert.equal(logic.keySwitch("other", "sk-or-v1-abcdef0123456789abcdef"), null);
+  });
+
+  await test("a saved storyteller address reads back as its provider", () => {
+    assert.equal(logic.storySourceForUrl("https://api.openai.com/v1"), "openai");
+    assert.equal(logic.storySourceForUrl("https://openrouter.ai/api/v1"), "openrouter");
+    assert.equal(logic.storySourceForUrl("https://api.groq.com/openai/v1"), "groq");
+    assert.equal(logic.storySourceForUrl("https://api.deepseek.com/v1"), "deepseek");
+    assert.equal(logic.storySourceForUrl("https://api.x.ai/v1"), "xai");
+    assert.equal(logic.storySourceForUrl("https://api.openai.com.evil.example/v1"), "other");
+    assert.equal(logic.storySourceForUrl("https://llm.example.com/v1"), "other");
+    assert.equal(logic.storySourceForUrl("http://127.0.0.1:8001/v1"), "local");
+    // Every named provider is reached at an address the app keeps as typed.
+    for (const provider of logic.KEY_PROVIDERS.filter((entry) => entry.baseUrl)) {
+      assert.equal(logic.normalizeBaseUrl(provider.baseUrl), provider.baseUrl, provider.id);
+      assert.equal(logic.storySourceForUrl(provider.baseUrl), provider.id, provider.id);
+    }
+    assert.equal(logic.KEY_PROVIDERS.at(-1).id, "other");
   });
 
   await test("a saved key is only ever offered back to the host it was saved for", () => {

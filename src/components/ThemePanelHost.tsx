@@ -2,9 +2,10 @@
 
 import dynamic from "next/dynamic";
 import { Palette } from "lucide-react";
+import { useEffect } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
-import { setThemePanelOpen, useTableThemeControl, useThemePanel } from "@/lib/theme-mode";
+import { refreshStoredTheme, setThemePanelOpen, useTableThemeControl, useThemePanel } from "@/lib/theme-mode";
 
 // The panel and its picker load the first time someone opens it, so no page
 // carries them at first load.
@@ -12,6 +13,7 @@ const ThemePanel = dynamic(() => import("@/components/ThemePanel").then((module)
 
 export function ThemePanelHost() {
   const { opened } = useThemePanel();
+  useEffect(refreshStoredTheme, []);
   return opened ? <ThemePanel /> : null;
 }
 

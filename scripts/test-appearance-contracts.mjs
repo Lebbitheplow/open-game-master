@@ -90,6 +90,9 @@ await test('day artwork meets the same contracts as the set it replaces', async 
   await assert.rejects(()=>assertThemeArt({id:'probe',art:night,artDay:{cornerLower:'clear'}},open),/probe\/artDay\.cornerLower: .*empty/);
   await assert.rejects(()=>assertThemeArt({id:'probe',cornerScale:4,art:{...night,cornerLower:'low'}},open),/probe\/art\.cornerLower: .*cornerScale/);
   await assert.rejects(()=>assertThemeArt({id:'probe',art:{frame:'frame',cornerLower:'low'}},open),/probe\/art\.cornerLower: .*top corners/);
+  await assertThemeArt({id:'probe',art:{...night,cornerLower:'low',cornerLowerLobby:'low'}},open);
+  await assert.rejects(()=>assertThemeArt({id:'probe',art:{...night,cornerLower:'low',cornerLowerLobby:'corner'}},open),/probe\/art\.cornerLowerLobby: .*transparent interior/);
+  await assert.rejects(()=>assertThemeArt({id:'probe',art:{...night,cornerLowerLobby:'low'}},open),/probe\/art\.cornerLowerLobby: .*register cornerLower/);
 });
 await test('art guard rejects opaque and empty borders, and translucent surfaces', async () => {
   const solid=await sharp({create:{width:100,height:100,channels:4,background:'#ffffffff'}}).png().toBuffer();

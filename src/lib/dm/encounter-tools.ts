@@ -62,7 +62,7 @@ import { computeSheetDerived } from "@/lib/srd";
 import { fightingParty, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
-import { carriedIndexes, enemyRequestSchema, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests } from "@/lib/dm/encounter-spawn";
+import { carriedIndexes, enemyRequestSchema, enterHidden, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
@@ -533,7 +533,10 @@ function handleStartEncounter(
   let placed: ReturnType<typeof createBattleMapForEncounter>;
   try {
     // Whoever carries a rider stands on the rider's token (mount-link.ts onFoot).
-    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets), args.distanceFeet, args.scene, args.from, caughtUnawares, args.building, allies);
+    // Those asked for unseen go down hidden (encounter-spawn.ts hidden).
+    const unseen = new Set(made.flatMap((enemy, index) => (rows[index].hidden ? [enemy.id] : [])));
+    enterHidden(enemies, unseen);
+    placed = createBattleMapForEncounter(campaign, encounter, onOwnToken(enemies), onFoot(campaign.id, sheets), args.distanceFeet, args.scene, args.from, caughtUnawares, args.building, allies, unseen);
   } catch (error) {
     endEncounter(encounter.id, "the board could not be set");
     throw error;
@@ -602,6 +605,7 @@ function handleStartEncounter(
         ac: enemy.ac,
         hp: `${enemy.currentHp}/${enemy.maxHp}`,
         ...(carry ? { returning: carry.line } : {}),
+        ...(rows[index]?.hidden ? { hidden: UNSEEN_SPAWN_NOTE } : {}),
         ...pairLine(enemies, enemy),
       };
     }),

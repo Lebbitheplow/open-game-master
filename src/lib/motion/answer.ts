@@ -16,6 +16,7 @@
 // `[data-no-motion]`. Nothing runs under reduced motion; the hover lift needs
 // a fine pointer and rests under low effects, the press stays for touch.
 
+import { prefersReducedMotion } from "@/lib/effects-mode";
 const INTERACTIVE =
   'button, [role="button"], a[href], summary, select, label[for], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"], [role="option"], [role="radio"], [role="switch"], [role="checkbox"], [data-motion]';
 const OWN_PHYSICS = ".motion-magnet, .motion-press, .motion-nudge, .motion-card, .motion-rail, [data-no-motion], [data-no-motion] *";
@@ -59,7 +60,7 @@ let installed = false;
 
 export function installAnswering(): void {
   if (installed || typeof window === "undefined" || typeof document === "undefined") return;
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (prefersReducedMotion()) return;
   if (typeof Element.prototype.animate !== "function") return;
   installed = true;
 

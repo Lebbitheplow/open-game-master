@@ -417,6 +417,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
           onRulesApplied={() => void load()}
           onHomebrewChanged={() => void loadHomebrew()}
           onPregensChanged={() => void loadPregens()}
+          onThemesChanged={() => void load()}
           onPluginChanged={setPlugin}
         />
       ) : (

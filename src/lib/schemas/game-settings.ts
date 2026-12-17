@@ -12,6 +12,7 @@ import {
 } from "@/lib/schemas/game-settings-options";
 import { parseKeepingValid } from "@/lib/schemas/parse-keeping-valid";
 import { APPEARANCE_THEME_IDS } from "@/lib/appearance-themes";
+import { isCustomThemeChoice, type CustomThemeChoice } from "@/lib/custom-themes/client";
 
 // The option lists and their labels live in ./game-settings-options (no
 // zod) so the campaign wizard can draw them without the validator; the
@@ -51,7 +52,10 @@ export const gameSettingsSchema = z.object({
     })
     .default({ monsters: true, narration: true, cover: true }),
   genre: z.enum(GENRES).default("high_fantasy"),
-  appearanceTheme: z.enum(["genre", ...APPEARANCE_THEME_IDS]).default("genre"),
+  // The table's look: the genre's own, a built-in theme, or one a player made
+  // ("custom:<id>", a row of this campaign's own; src/lib/db/custom-themes.ts
+  // resolves it, and any other id falls back to the genre's).
+  appearanceTheme: z.union([z.enum(["genre", ...APPEARANCE_THEME_IDS]), z.custom<CustomThemeChoice>(isCustomThemeChoice)]).default("genre"),
   customGenreText: z.string().trim().max(500).default(""),
   // The language the table plays in (game-settings-options.ts).
   tableLanguage: z.enum(TABLE_LANGUAGES).default("english"),

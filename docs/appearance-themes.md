@@ -19,7 +19,8 @@ written story theme. A player can use Woodland in either day or night mode.
 | Piece | Location | Responsibility |
 | --- | --- | --- |
 | Catalog | `src/lib/appearance-themes.ts` | IDs, names, symbols, genre associations, base style, corner crop and artwork slots, with optional day artwork |
-| Preferences | `src/lib/theme-mode.ts` | Campaign choice, personal override, brightness, scale and root artwork variables |
+| Preferences | `src/lib/theme-mode.ts` | Campaign choice, personal override, brightness, text size, reading font and root artwork variables |
+| Display options | `src/components/DisplayOptions.tsx`, `src/lib/effects-mode.ts`, `src/lib/motion-still.ts` | Text size, Motion and Reading font under the picker in Settings, the theme panel and the apps' Settings. Pixel font sizes become rem at build (`scripts/postcss-font-rem.mjs`), so Text size reaches them; Still opens the sheets' reduced-motion blocks as the device's own setting would |
 | Picker | `src/components/AppearancePicker.tsx` | One picker for both choices: the reader's own screen and, for whoever steers the story, the whole table (saved through the existing settings schema). Catalog-driven cards with independent day/night previews, and a shortlist of the themes that suit the table's genre (`genreShortlist()`, from each entry's `suits` and `genres`) |
 | Theme panel | `src/components/ThemePanel.tsx`, `ThemePanelHost.tsx` | The picker as a panel beside the page (a sheet on a phone), not a dialog over it: a pick restyles the page in view. Not modal; Escape or its close button dismisses it. Opened by the account menu's Appearance, the lobby's Theme button and the Atmosphere row in table settings; loaded on first open |
 | Base palettes | `src/app/styles/themes/<id>.css` | Complete light and dark color sets |
@@ -38,6 +39,34 @@ stylesheet is `src/app/styles/themes/<id>.css` and its artwork record is
 and `themeProvenance()`); the catalog every page ships does not repeat them. The
 checks hold the stylesheet against `globals.css`; nothing loads CSS dynamically.
 Next must see each CSS import when building the app.
+
+## Themes players make
+
+A workshop's **Themes** tool lets a player copy a built-in theme and change its
+two colours, its pictures, or both. [custom-themes.md](custom-themes.md) is the
+guide players read. The rules a change here has to keep:
+
+- **A copy wears its original underneath.** `data-appearance` stays the base
+  theme's ID, so every rule written for that theme still applies. Three more
+  attributes say what is the player's: `data-theme-custom` (which one),
+  `data-theme-recolored`, and `data-theme-own` (which pictures). A new rule that
+  paints with a fixed colour belongs in a variable, or a recoloured copy keeps
+  the old colour there.
+- **The server works out the look** (`src/lib/custom-themes/look.ts`) and sends
+  variables for night and day. Only two six-digit hex colours and this server's
+  own uploads are ever accepted (`definition.ts`); no CSS is.
+- **Every shade comes from the two colours** (`palette.ts`), and
+  `scripts/test-custom-themes.mjs` holds text to a readable contrast on every
+  ground, by night and by day.
+- **A table takes a copy** (`campaign_themes`, `src/lib/db/custom-themes.ts`), so
+  every seat may see its pictures and nothing in the workshop can take it away.
+  The setting is `custom:<id>` and is only ever looked up in its own campaign.
+- **Pictures are cut out in the browser** (`picture.ts`): the flat green or
+  magenta is removed, the edges trimmed and the frame's cut measured.
+- The prompts in `src/app/workshop/themes/prompts.ts` and in the guide are the
+  same text, and the test compares them.
+
+`node scripts/browser/run.mjs --only custom-themes` walks the whole path.
 
 ## Add a theme
 
@@ -174,6 +203,7 @@ lighter washes by day does not need a second set.
 | `frame` | `--theme-art-frame` | Square border with a transparent center, suitable for nine-slice rendering; default slice is 22% |
 | `corner` | `--theme-art-corner` | Transparent top-left L-shaped fitting; lower-right interior empty; mirrored for the other three corners, so the two lower corners show it upside down: keep its joint the same across the diagonal |
 | `cornerLower` | `--theme-art-corner-lower` | Optional. Transparent bottom-left L-shaped fitting, along the bottom and left; upper-right interior empty. Shown the right way up in the two lower corners, mirrored left to right, in place of the flipped `corner` |
+| `cornerLowerLobby` | `--theme-art-corner-lower-lobby` | Optional, beside a `cornerLower`. Another lower piece for the lobby, same contract. The theme's stylesheet shows it by setting `--theme-corner-lower-image` to this variable on the lobby's ornaments. Register it here, never as a `url()` in the stylesheet: the apps only find pictures the catalog names |
 | `backdrop` | `--theme-art-backdrop` | Wide opaque scene that remains readable when cropped for a shallow banner |
 
 The shared renderer automatically uses the frame and corner slots. Registering
@@ -355,8 +385,9 @@ What plays and what does not:
 - It does not play when a page loads, when a table is opened or left, when
   the system turns to night on "Match device", or for a change made in
   another tab. Those lay the look at once, as before.
-- A reader who asks their device for less motion, and a device on the low
-  effects mode (`src/lib/effects-mode.ts`), gets a plain 280 ms fade.
+- A reader who asks their device for less motion, or picks Motion: Still
+  or Lighter in Settings (`src/lib/effects-mode.ts`), gets a plain 280 ms
+  fade.
 - A browser without View Transitions gets the plain swap.
 - A press during an arrival ends it at once and reaches what was under it, so
   trying one theme after another never waits on the last one.

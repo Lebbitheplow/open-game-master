@@ -854,7 +854,7 @@ export function mergeExplored(
 export function placeTokens(
   mapId: string,
   campaignId: string,
-  tokens: Array<{ kind: TokenKind; refId: string; name: string; spot: XY; lightRadius?: number; lightDimRadius?: number; burnsUntil?: number; lightMinutes?: number; stamp?: string }>,
+  tokens: Array<{ kind: TokenKind; refId: string; name: string; spot: XY; lightRadius?: number; lightDimRadius?: number; burnsUntil?: number; lightMinutes?: number; stamp?: string; hidden?: boolean }>,
 ) {
   const db = getDatabase();
   db.transaction(() => {
@@ -872,6 +872,7 @@ export function placeTokens(
         burnsUntil: token.burnsUntil,
         lightMinutes: token.lightMinutes,
         stamp: token.stamp,
+        hidden: token.hidden,
       });
     }
   })();

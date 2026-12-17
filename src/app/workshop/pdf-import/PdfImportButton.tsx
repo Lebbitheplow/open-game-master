@@ -252,7 +252,8 @@ export function PdfImportButton({
           input.current?.click();
         }}
         disabled={sending || working || busy}
-        className={className}
+        // The label may wrap rather than run off a phone at a large Text size.
+        className={cn(className, "h-auto min-h-10 max-w-full whitespace-normal text-center")}
         title={t("Your own copy of an adventure book, read into a workshop")}
       >
         {sending || working ? <Loader2 className="size-4 animate-spin" /> : <BookOpen className="size-4" />}

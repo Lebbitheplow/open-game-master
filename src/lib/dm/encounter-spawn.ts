@@ -6,6 +6,7 @@ import {
   getEnemy,
   insertEnemy,
   listEnemies,
+  patchEnemyConditions,
   patchEnemyHp,
   renameEnemy,
   saveEncounter,
@@ -71,6 +72,10 @@ export const enemyRequestSchema = z.object({
   // no turn of its own. Anything but a plain yes is the default, a mount that
   // acts as it wishes.
   controlled: z.preprocess((value) => (value === true || value === "true" ? true : undefined), z.boolean().optional()),
+  // Lurking unseen: its token goes down hidden, so the table is never shown
+  // it before the GM reveals it (board-secrets.ts). Hiding it after the
+  // spawn was too late: the fight had already named it to every seat.
+  hidden: z.preprocess((value) => (value === true || value === "true" ? true : undefined), z.boolean().optional()),
 });
 export type EnemyRequest = z.infer<typeof enemyRequestSchema>;
 
@@ -102,6 +107,8 @@ export type ResolvedEnemyRequest = {
   carries?: ResolvedEnemyRequest;
   // That rider steers it: a controlled mount, with no turn of its own.
   led?: true;
+  // Its token goes down hidden from the players (enemyRequestSchema).
+  hidden?: true;
 };
 
 // The rider whose initiative each row takes, by index: a controlled mount
@@ -182,7 +189,7 @@ export function resolveEnemyRequests(
   // identical creatures), one size larger than its rider at least.
   const trouble: { size: string | null; unknown: string | null } = { size: null, unknown: null };
   const field = (rider: ResolvedEnemyRequest, request: EnemyRequest, group: number) => {
-    resolved.push(rider);
+    resolved.push(request.hidden ? { ...rider, hidden: true } : rider);
     if (!request.mount) {
       return;
     }
@@ -334,6 +341,26 @@ function carriedEntry(row: EncounterEnemy): ResolvedEnemyRequest {
   };
 }
 
+// What a spawn's result says of one that went down hidden: the model's
+// words are its own (the table's events are kept from naming it, the
+// narration is not), so it is told to keep the creature out of them, and
+// how it comes out (board-secrets.ts). Said here, where a hidden foe is,
+// rather than on the field, which every call carries.
+export const UNSEEN_SPAWN_NOTE = "Hidden from the players: off their board and order. Do not name it until it is shown: its attack gives it away, a check_notice against it can spot it, or clear_condition hidden.";
+
+// Foes that came in hidden hold the hidden condition (the Hide action's,
+// combat-actions.ts): the rules read them as unseen (advantage on the first
+// swing) and their own attack gives them away (enemy-attack.ts), which puts
+// the figure on the players' board (src/lib/db/hide-watch.ts). Written
+// before their tokens are, which go down hidden themselves.
+export function enterHidden(enemies: readonly EncounterEnemy[], ids: ReadonlySet<string>) {
+  for (const enemy of enemies) {
+    if (ids.has(enemy.id) && !enemy.conditions.some((entry) => entry.trim().toLowerCase() === "hidden")) {
+      patchEnemyConditions(enemy.id, [...enemy.conditions, "hidden"]);
+    }
+  }
+}
+
 type ToolDef = {
   type: "function";
   function: { name: string; description: string; parameters: Record<string, unknown> };
@@ -375,6 +402,7 @@ export const addEnemiesTool: ToolDef = {
               gender: { type: "string", enum: [...GENDERS] },
               mount: { type: "string" },
               controlled: { type: "boolean" },
+              hidden: { type: "boolean" },
             },
             required: ["monster"],
           },
@@ -502,9 +530,9 @@ export function handleAddEnemies(
 
   // A creature that fled this same fight takes the field again on its own
   // row; the rest arrive on rows of their own.
-  const rejoining = rows.flatMap((_entry, index) => {
+  const rejoining = rows.flatMap((entry, index) => {
     const carry = arrivals.carries[index];
-    return carry?.rejoin ? [{ id: carry.rejoin, carry }] : [];
+    return carry?.rejoin ? [{ id: carry.rejoin, carry, hidden: entry.hidden }] : [];
   });
   const arriving = rows.flatMap((entry, index) => (arrivals.carries[index]?.rejoin ? [] : [{ entry, carry: arrivals.carries[index] }]));
   // Numbered with the enemies already in the fight, as one run per kind
@@ -589,6 +617,12 @@ export function handleAddEnemies(
     encounter.turnIndex = spliced.turnIndex;
   }
   saveEncounter(encounter);
+  // Those asked for unseen go down hidden (enemyRequestSchema hidden).
+  const unseenIds = new Set([
+    ...made.flatMap((enemy, index) => (arriving[index].entry.hidden ? [enemy.id] : [])),
+    ...rejoining.flatMap((entry) => (entry.hidden ? [entry.id] : [])),
+  ]);
+  enterHidden([...inserted, ...back], unseenIds);
 
   // Tokens: cluster near existing enemies, or enter far from the party.
   const map = getBattleMapForEncounter(encounter.id);
@@ -626,6 +660,7 @@ export function handleAddEnemies(
           name: enemy.displayName,
           x: spot.x,
           y: spot.y,
+          hidden: unseenIds.has(enemy.id),
         });
       }
     });
@@ -647,6 +682,7 @@ export function handleAddEnemies(
           ac: enemy.ac,
           hp: `${enemy.currentHp}/${enemy.maxHp}`,
           ...(carry ? { returning: carry.line } : {}),
+          ...(unseenIds.has(enemy.id) ? { hidden: UNSEEN_SPAWN_NOTE } : {}),
           ...pairLine(inserted, enemy),
         };
       }),

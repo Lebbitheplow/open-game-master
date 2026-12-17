@@ -63,6 +63,13 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // The sanctuary (src/app/sanctuary, /api/sanctuary): the creatures a
+  // player's characters gathered, kept across campaigns. An older host has
+  // no such page, so the home menu, the account menu and the friends list
+  // leave out their ways in.
+  sanctuary: true,
+  // Themes players make in a workshop (src/lib/db/custom-themes.ts).
+  customThemes: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
   // `?realm=` and `realmId` on /overworld, and the realm fields of its
   // answer. An older host has one region map, so the realm switcher and the
@@ -121,6 +128,11 @@ export const SERVER_FEATURES = {
   // GET /sheet answers the level the replacement joins at
   // (src/lib/characters/hero-door.ts). An older host refuses the seat.
   fallenHeroes: true,
+  // Posting to a campaign's Discord channel (docs/sharing.md): GET/PUT
+  // /api/campaigns/[id]/discord, its test and share routes, and the recap the
+  // server posts when a session ends. An older host has no channel to post to,
+  // so the share dialog's "Send to our Discord" and the settings row hide.
+  discordPosts: true,
   // An enemy's Dash, Disengage and Dodge (issue #621): take_action with
   // enemyId for any of them, the Monster Hand's cards for them, and
   // `movement` on an enemy's actions in the GM's view of the fight. An older
@@ -272,6 +284,18 @@ export const SERVER_FEATURES = {
   // which an older host drops unread and starts the test without them, so
   // the Test fight sheet offers no allies there.
   testFightAllies: true,
+  // The workshop's fight simulator: POST /api/workshops/[id]/fight-sim, a
+  // fight played out a few hundred times for the Test fight sheet, and the
+  // test-fight route's `creature` (a bestiary creature tested alone) and
+  // `condition` (how the party starts). An older host answers the
+  // simulator with a 404 and starts every test fresh, from a prepared fight
+  // only, so the sheet shows none of the three there.
+  fightSimulator: true,
+  // The workshop as an adventure book: POST
+  // /api/campaigns/[id]/dm/bundle/book and the book's typefaces under
+  // /assets/fonts/book. An older host has neither, so the Share panel
+  // offers no PDF there.
+  adventureBook: true,
   // "Resolve as played" on a waiting row of the GM console (issue 685):
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.
@@ -281,6 +305,8 @@ export const SERVER_FEATURES = {
   // (src/lib/dm/table-timer.ts, table-curtain.ts). An older host has neither
   // route, so its GM is not offered the buttons.
   gmTableTools: true,
+  // A board view can offer the owner of a PC a shared cosmetic choice.
+  boardPcStyles: true,
   // A prepared fight's Events (issue 685): the extras' `events`, which an
   // older host drops while saving the rest of the plan and never runs, so
   // the Events section of the fight's plan stays hidden there.
@@ -504,6 +530,22 @@ export const SERVER_FEATURES = {
   // brush at all, and a map's drop depth it drops unread, so neither is
   // drawn there.
   chasmTerrain: true,
+  // The creators' tools: Adjust on an item or a spell (its data's `adjust`
+  // and `adjustBase`, which an older host's save drops unread, so the picks
+  // could not be taken off again), an entry's earlier versions
+  // (/api/homebrew/[id]/versions), a prepared fight fitted to a party
+  // (/dm/encounter-templates/[id]/fit) and a change described in words
+  // (/dm/describe-change). An older host answers those with a 404.
+  homebrewAdjust: true,
+  homebrewVersions: true,
+  fitEncounter: true,
+  describeChange: true,
+  // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
+  // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
+  // hidden pins on the region map. An older host reads "hidden" as part of
+  // the monster's name and drops the props' and pins' flags unread, so the
+  // controls and the help that names them stay hidden there.
+  mapSecrets: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

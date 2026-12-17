@@ -190,13 +190,21 @@ export function featBonusAttack(
   return null;
 }
 
+// What earns each feat's bonus-action attack, in the sentence a refusal
+// gives: pc_attack's refusal and the Hand's shut card read the same words.
+export const FEAT_BONUS_ATTACK_RULES: Record<"Polearm Master" | "Crossbow Expert" | "Charger" | "Great Weapon Master", string> = {
+  "Polearm Master": "Polearm Master's butt-end strike follows an Attack action with a glaive, halberd, pike, quarterstaff or spear.",
+  "Crossbow Expert": "Crossbow Expert's hand crossbow shot follows an Attack action with a one-handed weapon, with a hand crossbow in hand.",
+  Charger: "Charger's bonus attack follows a Dash this turn.",
+  "Great Weapon Master": "Great Weapon Master's bonus attack follows a melee critical hit or a kill on this turn.",
+};
+
 // What a sheet with one of these feats can be told when its bonus attack
-// is refused.
+// is refused (Great Weapon Master's is added by pc-attack-options.ts).
 export function featBonusAttackHint(sheet: FeatHolder): string {
-  const hints: string[] = [];
-  if (holdsFeat(sheet, "Polearm Master")) hints.push("Polearm Master's butt-end strike follows an Attack action with a glaive, halberd, pike, quarterstaff or spear.");
-  if (holdsFeat(sheet, "Crossbow Expert")) hints.push("Crossbow Expert's hand crossbow shot follows an Attack action with a one-handed weapon, with a hand crossbow in hand.");
-  if (holdsFeat(sheet, "Charger")) hints.push("Charger's bonus attack follows a Dash this turn.");
+  const hints = (["Polearm Master", "Crossbow Expert", "Charger"] as const)
+    .filter((feat) => holdsFeat(sheet, feat))
+    .map((feat) => FEAT_BONUS_ATTACK_RULES[feat]);
   return hints.length ? ` ${hints.join(" ")}` : "";
 }
 
@@ -274,6 +282,14 @@ export function damageTypeFeat(sheet: FeatHolder, damageType: string | null | un
 export function brawlerUnarmed(sheet: FeatHolder): boolean {
   return holdsFeat(sheet, "Tavern Brawler");
 }
+
+// The feats that open a bonus-action grapple or shove, and what opens it, in
+// the sentence the Hand's shut card gives (featBonusRoute decides).
+export const FEAT_BONUS_ROUTES: Array<{ action: "grapple" | "shove"; feat: string; rule: string }> = [
+  { action: "grapple", feat: "Tavern Brawler", rule: "Tavern Brawler's grapple follows a hit with an unarmed strike or an improvised weapon this turn." },
+  { action: "shove", feat: "Shield Master", rule: "Shield Master's shove follows the Attack action, with a shield on your arm." },
+  { action: "shove", feat: "Charger", rule: "Charger's shove follows a Dash this turn." },
+];
 
 // The bonus-action route a feat opens for a take_action action: Tavern
 // Brawler's grapple after its hit, Shield Master's shove after the Attack

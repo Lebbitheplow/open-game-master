@@ -229,7 +229,7 @@ export function MapEditor({
       void patch({
         props: [
           ...rest,
-          { x, y, name: tools.prop.name.trim(), kind: tools.prop.kind, ...(tools.prop.stamp ? { stamp: tools.prop.stamp } : {}) },
+          { x, y, name: tools.prop.name.trim(), kind: tools.prop.kind, ...(tools.prop.stamp ? { stamp: tools.prop.stamp } : {}), ...(tools.prop.hidden ? { hidden: true as const } : {}) },
         ],
       });
     }
