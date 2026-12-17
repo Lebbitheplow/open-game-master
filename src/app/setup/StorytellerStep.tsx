@@ -16,8 +16,8 @@ import {
   KEY_PROVIDERS,
   keyForListing,
   keyProvider,
+  keySwitch,
   normalizeBaseUrl,
-  providerForKey,
   type KeyProviderId,
   type ListedModel,
 } from "@/lib/setup/discovery-logic";
@@ -89,8 +89,8 @@ export function StorytellerStep({
           picked={draft.story === "key"}
           onPick={() => pick("key")}
           glyph="tab-admin"
-          title={t("An API key")}
-          sub={t("OpenAI, OpenRouter or another provider. No GPU needed; each turn is billed to the key.")}
+          title={t("An OpenAI-compatible API key")}
+          sub={t("Pick your provider (OpenAI, OpenRouter, Groq, DeepSeek and more) and paste its key. No GPU needed; each turn is billed to the key.")}
         />
         <ChoiceCard
           picked={draft.story === "agent"}
@@ -365,30 +365,38 @@ function KeyPanel({ draft, update, savedKeyFor }: { draft: Draft; update: Update
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [keptKey]);
 
-  function typeKey(value: string) {
-    const guess = providerForKey(value);
-    if (guess && guess !== key.provider && key.provider !== "other") {
-      setSwitched(t("That looks like an {provider} key, so {provider} is chosen.", { provider: keyProvider(guess).label }));
-      setKey({ apiKey: value, provider: guess, list: NO_LIST, model: "" });
-      return;
-    }
-    setKey({ apiKey: value, list: NO_LIST });
+  // A pasted key is checked at once (checkNow), so its models are listed
+  // with no button to find; typing waits until the field is left.
+  function typeKey(value: string, checkNow = false) {
+    const guess = keySwitch(key.provider, value);
+    const next: Draft["key"] = guess
+      ? { ...key, apiKey: value, provider: guess, list: NO_LIST, model: "" }
+      : { ...key, apiKey: value, list: NO_LIST };
+    if (guess) setSwitched(t("That looks like a {provider} key, so {provider} is chosen.", { provider: keyProvider(guess).label }));
+    setKey(next);
+    if (checkNow && ready(next)) void check(next);
+  }
+
+  // Enough to ask the provider: a key, and Another provider's address.
+  function ready(next: Draft["key"]): boolean {
+    return Boolean(next.apiKey.trim()) && (next.provider !== "other" || Boolean(next.baseUrl.trim()));
   }
 
   return (
     <div className="space-y-3">
-      <div className="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
-        <SegmentedControl
-          options={KEY_PROVIDERS.map((entry) => ({ value: entry.id, label: entry.label }))}
-          value={key.provider}
-          onChange={(next) => {
-            setSwitched("");
-            setKey({ provider: next, list: NO_LIST, model: "" });
-          }}
-          label={t("Provider")}
-          className="w-max"
-        />
-      </div>
+      {/* Every provider in view at once, wrapping on a phone: a row that
+          scrolled hid half the list from someone looking for theirs. */}
+      <SegmentedControl
+        options={KEY_PROVIDERS.map((entry) => ({ value: entry.id, label: entry.id === "other" ? t("Another provider") : entry.label }))}
+        value={key.provider}
+        onChange={(next) => {
+          setSwitched("");
+          setKey({ provider: next, list: NO_LIST, model: "" });
+        }}
+        label={t("Provider")}
+        className="flex w-full flex-wrap"
+        optionClassName="max-sm:h-10"
+      />
       {switched ? (
         <p key={switched} role="status" className="reveal text-xs text-amber-200">
           {switched}
@@ -408,10 +416,10 @@ function KeyPanel({ draft, update, savedKeyFor }: { draft: Draft; update: Update
       <div className="flex flex-wrap items-end gap-2">
         <label className="block min-w-0 flex-1">
           <span className="mb-1 flex items-center justify-between gap-2 text-xs font-medium text-stone-400">
-            {t("API key", { context: "admin.text.apiKey" })}
+            <span className="shrink-0">{t("API key", { context: "admin.text.apiKey" })}</span>
             {provider.keyUrl ? (
-              <a href={provider.keyUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-amber-200 hover:text-amber-100">
-                {t("Get a {provider} key", { provider: provider.label })} <ExternalLink className="size-3" />
+              <a href={provider.keyUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-right text-amber-200 hover:text-amber-100">
+                {t("Get a key from {provider}", { provider: provider.label })} <ExternalLink className="size-3" />
               </a>
             ) : null}
           </span>
@@ -424,10 +432,13 @@ function KeyPanel({ draft, update, savedKeyFor }: { draft: Draft; update: Update
               const pasted = event.clipboardData.getData("text").trim();
               if (pasted) {
                 event.preventDefault();
-                typeKey(pasted);
+                typeKey(pasted, true);
               }
             }}
-            placeholder={keptKey ? t("•••••••• (saved, leave blank to keep it)") : provider.keyPlaceholder}
+            onBlur={() => {
+              if (key.list.state === "idle" && ready(key)) void check();
+            }}
+            placeholder={keptKey ? t("•••••••• (saved, leave blank to keep it)") : provider.keyPattern ? provider.keyPlaceholder : t("Your provider's API key")}
             autoComplete="off"
           />
         </label>

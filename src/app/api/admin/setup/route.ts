@@ -6,7 +6,7 @@ import { hostAvailability } from "@/lib/harness/discover";
 import { safeNetworkInterfaces } from "@/lib/network-interfaces";
 import { lanOrigins, livePublicUrl } from "@/lib/server-address";
 import { isDeviceWorld, serverEnv } from "@/lib/server-env";
-import { keyForListing, keyProvider, normalizeBaseUrl } from "@/lib/setup/discovery-logic";
+import { KEY_PROVIDER_IDS, keyForListing, keyProvider, normalizeBaseUrl } from "@/lib/setup/discovery-logic";
 import { listModels, scanLocalServices } from "@/lib/setup/discovery";
 import { fitListedModels, recommendListed } from "@/lib/model-registry/catalog";
 import { getSetupState, markSetup, setupNudgeWanted } from "@/lib/setup/state";
@@ -53,7 +53,7 @@ const actionSchema = z.discriminatedUnion("action", [
   z.object({
     action: z.literal("models"),
     // Either a known provider (its address is fixed) or a typed address.
-    provider: z.enum(["openai", "openrouter", "other"]).optional(),
+    provider: z.enum(KEY_PROVIDER_IDS).optional(),
     baseUrl: z.string().trim().max(500).optional(),
     apiKey: z.string().trim().max(400).optional(),
   }),

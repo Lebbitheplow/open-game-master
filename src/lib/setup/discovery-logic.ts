@@ -161,9 +161,13 @@ export function readModelsAnswer(status: number): ProbeVerdict {
   return "absent";
 }
 
-// The hosted providers the wizard knows by name. Their base URL is fixed,
-// so all that is asked is the key.
-export type KeyProviderId = "openai" | "openrouter" | "other";
+// The hosted providers the wizard knows by name, each reached on the
+// OpenAI-compatible API it publishes. Their base URL is fixed, so all that is
+// asked is the key. "other" is any provider not on the list, at an address
+// the person types; it stays last. Every base ends in a version segment, as
+// normalizeBaseUrl keeps one (Gemini's /v1beta/openai would gain a /v1, so it
+// is reached as "other" through a gateway such as OpenRouter instead).
+export type KeyProviderId = "openai" | "openrouter" | "groq" | "deepseek" | "mistral" | "xai" | "together" | "other";
 
 export type KeyProvider = {
   id: KeyProviderId;
@@ -171,6 +175,11 @@ export type KeyProvider = {
   baseUrl: string;
   keyUrl: string;
   keyPlaceholder: string;
+  // How this provider's keys begin, where they say whose they are: a pasted
+  // key that matches another provider's switches to it (keySwitch). A
+  // provider whose keys look like others' ("sk-" at DeepSeek) has none, and
+  // its pick is never overruled.
+  keyPattern?: RegExp;
   // One key also covers pictures, narration and dictation.
   coversMedia: boolean;
 };
@@ -182,6 +191,7 @@ export const KEY_PROVIDERS: readonly KeyProvider[] = [
     baseUrl: "https://api.openai.com/v1",
     keyUrl: "https://platform.openai.com/api-keys",
     keyPlaceholder: "sk-...",
+    keyPattern: /^sk-(?!or-)(proj-|svcacct-|admin-)?[A-Za-z0-9_-]{16,}/,
     coversMedia: true,
   },
   {
@@ -190,6 +200,49 @@ export const KEY_PROVIDERS: readonly KeyProvider[] = [
     baseUrl: "https://openrouter.ai/api/v1",
     keyUrl: "https://openrouter.ai/keys",
     keyPlaceholder: "sk-or-...",
+    keyPattern: /^sk-or-/i,
+    coversMedia: false,
+  },
+  {
+    id: "groq",
+    label: "Groq",
+    baseUrl: "https://api.groq.com/openai/v1",
+    keyUrl: "https://console.groq.com/keys",
+    keyPlaceholder: "gsk_...",
+    keyPattern: /^gsk_[A-Za-z0-9]{16,}/,
+    coversMedia: false,
+  },
+  {
+    id: "deepseek",
+    label: "DeepSeek",
+    baseUrl: "https://api.deepseek.com/v1",
+    keyUrl: "https://platform.deepseek.com/api_keys",
+    keyPlaceholder: "sk-...",
+    coversMedia: false,
+  },
+  {
+    id: "mistral",
+    label: "Mistral",
+    baseUrl: "https://api.mistral.ai/v1",
+    keyUrl: "https://console.mistral.ai/api-keys",
+    keyPlaceholder: "Your provider's API key",
+    coversMedia: false,
+  },
+  {
+    id: "xai",
+    label: "xAI",
+    baseUrl: "https://api.x.ai/v1",
+    keyUrl: "https://console.x.ai",
+    keyPlaceholder: "xai-...",
+    keyPattern: /^xai-[A-Za-z0-9]{16,}/,
+    coversMedia: false,
+  },
+  {
+    id: "together",
+    label: "Together AI",
+    baseUrl: "https://api.together.xyz/v1",
+    keyUrl: "https://api.together.ai/settings/api-keys",
+    keyPlaceholder: "Your provider's API key",
     coversMedia: false,
   },
   {
@@ -202,32 +255,54 @@ export const KEY_PROVIDERS: readonly KeyProvider[] = [
   },
 ];
 
+export const KEY_PROVIDER_IDS = KEY_PROVIDERS.map((provider) => provider.id) as [KeyProviderId, ...KeyProviderId[]];
+
+function hostnameOf(url: string): string {
+  try {
+    return new URL(normalizeBaseUrl(url)).hostname.toLowerCase();
+  } catch {
+    return "";
+  }
+}
+
+// The domain a provider's addresses live under: its API host without the
+// "api." in front, so a saved https://api.openai.com/v1 and a regional
+// us.api.openai.com both read as OpenAI.
+function providerDomain(provider: KeyProvider): string {
+  return hostnameOf(provider.baseUrl).replace(/^api\./, "");
+}
+
 // Which of the wizard's answers a saved storyteller address is: a server on
 // this machine or network ("local"), or a hosted provider reached on a key.
 export function storySourceForUrl(url: string): "local" | KeyProviderId {
-  const host = (() => {
-    try {
-      return new URL(normalizeBaseUrl(url)).hostname.toLowerCase();
-    } catch {
-      return "";
-    }
-  })();
-  if (host === "openai.com" || host.endsWith(".openai.com")) return "openai";
-  if (host === "openrouter.ai" || host.endsWith(".openrouter.ai")) return "openrouter";
-  return !host || isPrivateBackendHost(normalizeBaseUrl(url)) ? "local" : "other";
+  const host = hostnameOf(url);
+  if (!host || isPrivateBackendHost(normalizeBaseUrl(url))) return "local";
+  const known = KEY_PROVIDERS.find((provider) => {
+    const domain = provider.baseUrl ? providerDomain(provider) : "";
+    return domain && (host === domain || host.endsWith(`.${domain}`));
+  });
+  return known?.id ?? "other";
 }
 
 export function keyProvider(id: KeyProviderId): KeyProvider {
-  return KEY_PROVIDERS.find((provider) => provider.id === id) ?? KEY_PROVIDERS[2];
+  return KEY_PROVIDERS.find((provider) => provider.id === id) ?? KEY_PROVIDERS[KEY_PROVIDERS.length - 1];
 }
 
-// A pasted key often says whose it is. OpenRouter's start "sk-or-"; most of
-// OpenAI's start "sk-". Anything else is left to the person.
+// A pasted key often says whose it is: OpenRouter's start "sk-or-", Groq's
+// "gsk_", xAI's "xai-", most of OpenAI's "sk-". Anything else is left to the
+// person.
 export function providerForKey(key: string): KeyProviderId | null {
   const text = key.trim();
-  if (/^sk-or-/i.test(text)) return "openrouter";
-  if (/^sk-(proj-|svcacct-|admin-)?[A-Za-z0-9_-]{16,}/.test(text)) return "openai";
-  return null;
+  return KEY_PROVIDERS.find((provider) => provider.keyPattern?.test(text))?.id ?? null;
+}
+
+// The provider a pasted key moves the form to, or null to stay. Only a pick
+// whose keys can be told apart is overruled: an "sk-" key under DeepSeek or
+// Another provider is theirs to know, not OpenAI's.
+export function keySwitch(current: KeyProviderId, key: string): KeyProviderId | null {
+  if (!keyProvider(current).keyPattern) return null;
+  const guess = providerForKey(key);
+  return guess && guess !== current ? guess : null;
 }
 
 // The model to preselect before the catalog has had its say: the first chat
