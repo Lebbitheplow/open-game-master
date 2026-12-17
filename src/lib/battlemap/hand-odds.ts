@@ -60,12 +60,21 @@ export function previewAdvantage(
   if (edge?.flanking && melee) sources.push("advantage");
   if (choices.options?.includes("reckless")) sources.push("advantage");
   if (choices.options?.includes("useInspiration")) sources.push("advantage");
+  // Lucky's extra d20 is its own die beside the roll, not advantage: the
+  // preview keeps the roll's own mode, as pc_attack does.
+  if (chosenTrade(card, choices)?.disadvantage) sources.push("disadvantage");
   if (enemy?.advantage?.length) sources.push("advantage");
   // A ranged attack with a hostile creature beside the attacker is at
   // disadvantage; the board says whether one is.
   if (edge?.hostileBeside && !melee) sources.push("disadvantage");
   if (range === "long") sources.push("disadvantage");
   return { advantage: mergeAdvantage(sources), melee, range };
+}
+
+// The accuracy-for-damage trade the player chose on the card, if open.
+export function chosenTrade(card: HandCard, choices: HandChoices = {}): NonNullable<NonNullable<HandCard["options"]>[number]["trade"]> | null {
+  const option = card.options?.find((entry) => entry.trade && !entry.disabled && choices.options?.includes(entry.id));
+  return option?.trade ?? null;
 }
 
 // The odds with the dice the roll adds beside its bonus ("+1d4", "-1d4"),

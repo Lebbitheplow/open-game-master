@@ -5,7 +5,7 @@
 // AI claims for a roll. Split from pc-attack-plan.ts, which asks these in its
 // refusal pass and carries the answers to the roll. Nothing here writes.
 
-import { featBonusAttack, featBonusAttackHint } from "@/lib/srd/feat-combat";
+import { FEAT_BONUS_ATTACK_RULES, featBonusAttack, featBonusAttackHint } from "@/lib/srd/feat-combat";
 import { GREAT_WEAPON_MASTER_READY } from "@/lib/srd/feat-combat";
 import { holdsFeat } from "@/lib/srd/feat-effects";
 import type { Advantage } from "@/lib/dice";
@@ -159,7 +159,7 @@ export function checkAttackOptions(input: {
       const own = "refused" in authored ? featureBonusAttack({ sheet, budget, profile, melee: meleeWeapon, targetId: input.targetId, weapon: args.weapon, targetConditions: input.targetConditions, mods: derived.abilityMods }) : null;
       const granted = own && !("refused" in own) ? { ok: true } : own && "refused" in authored && authored.refused.error.startsWith(NO_BONUS_ATTACK_FEATURE) ? own : authored;
       if ("refused" in granted || !weaponAttack) {
-        const gwmHint = holdsFeat(sheet, "Great Weapon Master") ? " Great Weapon Master's bonus attack follows a melee critical hit or a kill on this turn." : "";
+        const gwmHint = holdsFeat(sheet, "Great Weapon Master") ? ` ${FEAT_BONUS_ATTACK_RULES["Great Weapon Master"]}` : "";
         return {
           refused:
             "refused" in granted

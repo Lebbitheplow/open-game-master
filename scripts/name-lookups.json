@@ -1284,6 +1284,7 @@
     "lib/battlemap/hand-granted.ts#keyed": [["key",1,"a sheet's conditionMeta by the condition key it was written under"]],
     "lib/battlemap/hand-granted.ts#partial": [["key",1,"the turn's once-per-turn marks (pc-attack-spend.ts)"]],
     "lib/battlemap/hand-granted.ts#whole": [["identity",1,"one card for each granted attack by its whole name (dedupe)"]],
+    "lib/battlemap/hand-feats.ts#first": [["key",1,"the feat a shut grapple or shove card is named for: the one open now, else the first feat the sheet holds of those that move it"]],
     "lib/battlemap/hand-gear.ts#bypass": [["identity",4,"a hand card's weapon by the carried line's whole name (the card carries it)"]],
     "lib/battlemap/hand-gear.ts#first": [["key",2,"a card's first gear line by kind (tags) or by what it heals (its icon)"]],
     "lib/battlemap/hand-gear.ts#partial": [["key",1,"two copies of one card name (dedupe)"]],
