@@ -138,7 +138,7 @@ export interface ShellHost {
 
 export type NativeBoardRect = { x: number; y: number; width: number; height: number };
 export interface ShellNativeBoard {
-  open(key: { addonId: string; viewId: string }): Promise<{ id: string } | null>;
+  open(key: { addonId: string; viewId: string; addonVersion?: string }): Promise<{ id: string } | null>;
   send(id: string, packet: unknown): void;
   layout(id: string, layout: { bounds: NativeBoardRect; occlusions: NativeBoardRect[]; visible: boolean; scale: number }): void;
   close(id: string): Promise<void>;

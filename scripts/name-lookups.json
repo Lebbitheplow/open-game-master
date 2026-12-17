@@ -1174,6 +1174,7 @@
     "lib/addons/manifest.ts#whole": [["key",1,"platform keys"]],
     "lib/addons/map-view.ts#partial": [["key",2,"addon ids, archive paths, manifest fields, protocol messages"]],
     "lib/addons/mcp-client.ts#partial": [["key",1,"addon ids, archive paths, manifest fields, protocol messages"]],
+    "lib/addons/pc-styles.ts#keyed": [["key",1,"a saved board style by its exact addon and view ids"]],
     "lib/addons/offered.ts#partial": [["key",1,"addon ids, archive paths, manifest fields, protocol messages"]],
     "lib/addons/paths.ts#partial": [["key",4,"addon ids, archive paths, manifest fields, protocol messages"],["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/addons/registry-index.ts#partial": [["key",3,"addon ids, archive paths, manifest fields, protocol messages"]],

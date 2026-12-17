@@ -1698,6 +1698,9 @@ function ensureSchema(db: SqliteDatabase) {
   ]);
 
   addColumns("character_sheets", [
+    // Lives with the campaign sheet across maps and chapter restores. Never
+    // part of a sheet response, library character or the storyteller prompt.
+    ["board_styles_json", `TEXT NOT NULL DEFAULT '{}'`],
     // Death-save track for a character at 0 HP; NULL = not dying. Managed
     // by the server death engine (src/lib/dm/death.ts).
     ["death_saves_json", `TEXT`],

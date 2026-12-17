@@ -33,6 +33,27 @@ const { sniffImage } = await import("../src/lib/addons/sniff.ts");
 const { installableIds, unseenIds, markSeen, addonsGlance, readSeenList } = await import("../src/lib/addons/discovery-logic.ts");
 
 let passed = 0;
+
+await test("a joined world never inherits a pending or cached board offer from another mount", async () => {
+  const { loadAddons } = await import("../src/lib/addons/use-addons.ts");
+  const previous = globalThis.fetch;
+  const first = {}, second = {};
+  const deferred = Promise.withResolvers();
+  try {
+    let requests = 0;
+    globalThis.fetch = async () => ++requests === 1 ? deferred.promise : Response.json({ boardViews: [] });
+    const pending = loadAddons(first);
+    const fresh = loadAddons(second);
+    assert.equal(requests, 2);
+    assert.deepEqual((await fresh).boardViews, []);
+    deferred.resolve(Response.json({ boardViews: [{ id: "first" }] }));
+    assert.equal((await pending).boardViews[0].id, "first");
+    assert.deepEqual((await loadAddons(second)).boardViews, []);
+    assert.equal(requests, 2);
+  } finally {
+    globalThis.fetch = previous;
+  }
+});
 await test("native controls accept only the bounded offer sent to the renderer", () => {
   assert.equal(typeof nativeBoardHud, "function", "the native offer needs a shared bounded projection");
   const choice = { id: "move-mode", label: "Move", disabled: null,
@@ -716,6 +737,12 @@ await test("file requests resolve to the map's own files only", () => {
 });
 
 await test("the frame's messages are read strictly", () => {
+  const style = { type: "pc-style", tokenId: "t", mapId: "m", revision: "a".repeat(32), styleId: "oak" };
+  assert.deepEqual(readViewMessage({ odm: 1, ...style }), style);
+  assert.deepEqual(readViewMessage({ odm: 1, ...style, styleId: null }), { ...style, styleId: null });
+  for (const fields of [{ styleId: "" }, { styleId: "other.glb" }, { refId: "no" }, { revision: -1 }, { styleId: {} }]) {
+    assert.equal(readViewMessage({ odm: 1, ...style, ...fields }), null);
+  }
   assert.deepEqual(readViewMessage({ odm: 1, type: "ready", actions: true }), { type: "ready", actions: true });
   assert.equal(readViewMessage({ odm: 1, type: "ready", actions: "true" }), null);
   assert.deepEqual(readViewMessage({ odm: 1, type: "action", revision: 7, tokenId: "pc", actionId: "dodge" }), { type: "action", revision: 7, tokenId: "pc", actionId: "dodge" });

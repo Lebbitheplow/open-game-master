@@ -15,19 +15,20 @@ import { shellHost } from "@/lib/shell-host";
 
 const NONE: OfferedContributions = { supported: false, workshopImporters: [], mapGenerators: [], boardViews: [] };
 
-let cached: OfferedContributions | null = null;
-let pending: Promise<OfferedContributions> | null = null;
+// The desktop can mount several worlds on one page. Even an in-flight
+// response belongs to the mount that asked, not to the next world's board.
+const page = {};
+const offers = new WeakMap<object, { pending: Promise<OfferedContributions>; value?: OfferedContributions }>();
 
-function load(): Promise<OfferedContributions> {
-  if (cached) return Promise.resolve(cached);
-  pending ??= fetch("/api/addons")
+export function loadAddons(mount: object): Promise<OfferedContributions> {
+  const hit = offers.get(mount);
+  if (hit) return hit.pending;
+  const pending = fetch("/api/addons")
     .then((response) => (response.ok ? (response.json() as Promise<OfferedContributions>) : NONE))
-    .catch(() => NONE)
-    .then((value) => {
-      cached = value;
-      pending = null;
-      return value;
-    });
+    .catch(() => NONE);
+  const row = { pending, value: undefined as OfferedContributions | undefined };
+  offers.set(mount, row);
+  void pending.then((value) => { row.value = value; });
   return pending;
 }
 
@@ -36,21 +37,22 @@ export function addonsOfferedHere(): boolean {
 }
 
 export function useAddons(): OfferedContributions {
-  const [value, setValue] = useState<OfferedContributions>(cached ?? NONE);
+  const mount = shellHost() ?? page;
+  const [loaded, setLoaded] = useState(() => ({ mount, value: offers.get(mount)?.value ?? NONE }));
   useEffect(() => {
     if (!addonsOfferedHere()) return;
     let live = true;
-    void load().then((next) => {
-      if (live) setValue(next);
+    void loadAddons(mount).then((value) => {
+      if (live) setLoaded({ mount, value });
     });
     return () => {
       live = false;
     };
-  }, []);
-  return addonsOfferedHere() ? value : NONE;
+  }, [mount]);
+  return addonsOfferedHere() && loaded.mount === mount ? loaded.value : NONE;
 }
 
 // After an admin changes addons, so the next page reads them afresh.
 export function forgetAddons() {
-  cached = null;
+  offers.delete(shellHost() ?? page);
 }

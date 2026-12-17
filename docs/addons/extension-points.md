@@ -395,6 +395,7 @@ From the table to your page:
 
 ```js
 { odm: 1, type: "snapshot", snapshot }                              // on load and on every change
+{ odm: 1, type: "pc-style-result", revision, ok }                   // answer to a PC style choice
 { odm: 1, type: "rendering", active: false }                        // optional: suspend drawing while a device-native view is ready; true resumes
 { odm: 1, type: "file", requestId, ok: true, name, mime, bytes }    // bytes is an ArrayBuffer
 { odm: 1, type: "file", requestId, ok: false, name, error }
@@ -418,6 +419,7 @@ From your page to the table:
 ```js
 { odm: 1, type: "ready" }                          // send once your listener is attached; native-only views add nativeOnly: true
 { odm: 1, type: "tile", x, y }                     // a tap on a square
+{ odm: 1, type: "pc-style", mapId, tokenId, revision, styleId } // one offered key, or null to clear
 { odm: 1, type: "token", tokenId, menu: false }    // select/target only; omit menu (or true) to open its actions
 { odm: 1, type: "hover", x, y }                    // or { x: null, y: null } when the pointer leaves
 { odm: 1, type: "cancel" }                        // Escape: drop the native board's pending aim/target; no game action
@@ -452,6 +454,60 @@ frame and redraws only an open ring or plate, so sending one each frame while
 the camera moves is fine. Without anchors they open where the figure
 stands on the flat grid. The enemies' intent arrows are yours to draw: the
 table hides its own over a board view.
+
+### Shared PC styles
+
+A view can let an owner choose how a PC looks to the table. For example,
+add this field to a `boardViews` entry in `addon.json`.
+
+```json
+"pcStyles": [
+  { "id": "oak" },
+  { "id": "ash", "classes": ["druid"], "races": ["tiefling"] }
+]
+```
+
+Use 1 to 64 distinct keys of up to 48 lowercase letters, digits or hyphens,
+starting with a letter. Keep the meaning of a key stable between versions.
+The optional `races`, `classes` and `genders` filters all have to match.
+Each lists allowed stored values, including the primary class ID and `""`
+for unspecified gender. Omit a filter to accept any value for that field.
+Use one key for a look you can fit to several characters. The view maps a
+key to its own art and supplies its own translated labels.
+
+In combat, show a picker only when the current snapshot has `pcStyleOffer`.
+It belongs to the owner's current PC. Playing another person's turn or
+commanding a companion gives no offer for that figure. Send a choice only
+after the player picks it, one at a time.
+
+```js
+const offer = snapshot.pcStyleOffer;
+if (offer && (styleId === null || offer.ids.includes(styleId))) {
+  window.parent.postMessage({
+    odm: 1, type: "pc-style", mapId: snapshot.mapId,
+    tokenId: offer.tokenId, revision: offer.revision, styleId
+  }, "*");
+}
+```
+
+The parent supplies the view identity. The server checks the signed-in
+member, owner, character, map, token, enabled view, version, current fit
+and revision again. Only the active renderer can ask. A suspended frame
+must drop pending input. Match the result by revision. On refusal, allow a
+new choice from the latest offer. Drop any outstanding choice on a change
+of map, renderer or offer. A snapshot can arrive before the reply.
+
+Draw each visible PC from its own `token.pcStyle` in the latest snapshot.
+Use the ordinary look when the key is absent, unknown or cannot be drawn.
+A marker in fog carries no style. The shared event is only the usual map
+refresh. Each player receives a fresh projection. Files, paths and character
+records are never part of a style message.
+
+The choice belongs to the campaign sheet and this addon and view. It
+follows the character across maps, reconnects and chapter restores. Clearing
+with `null` restores the ordinary look. A removed or ineligible key is
+ignored. Equipment, rules and the library character are unchanged. The
+fields are optional in bridge version 1. Older hosts give no offer.
 
 ### Native action menus
 
@@ -547,6 +603,7 @@ latest state when `active` becomes true. Older views may ignore the hint.
   tokens: [{
     id, kind: "pc" | "enemy" | "npc" | "prop", name, x, y, size, mine, down, hidden, elevation, health, conditions, stamp,
     creature,       // a monster's { type: "undead", slug: "ghoul", cr: 1 }, or null
+    pcStyle,        // optional style key for this view on a visible PC
     character,      // a character's { race: "elf", class: "wizard", gender?: "Female" | "Male" | "Nonbinary" | "" }, or null
     auras,          // [{ radiusFeet, tone: "ward" | "harm" | "bless" | "neutral" }]
   }],
@@ -555,6 +612,7 @@ latest state when `active` becomes true. Older views may ignore the hint.
   round, turnName,
   board,            // "fight" or "scene"
   myTokenId,
+  pcStyleOffer,     // optional { tokenId, revision, ids } for the owner
   reachable,        // squares this viewer's figure can reach this turn
   moveAim,          // { x, y } a first tap aimed this viewer's walk at, or null
   zones,            // spell areas: [{ id, spell, caster, tone, look, cells, hot, label, untilRound }]

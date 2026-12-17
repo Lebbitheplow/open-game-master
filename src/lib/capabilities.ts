@@ -305,6 +305,8 @@ export const SERVER_FEATURES = {
   // (src/lib/dm/table-timer.ts, table-curtain.ts). An older host has neither
   // route, so its GM is not offered the buttons.
   gmTableTools: true,
+  // A board view can offer the owner of a PC a shared cosmetic choice.
+  boardPcStyles: true,
   // A prepared fight's Events (issue 685): the extras' `events`, which an
   // older host drops while saving the rest of the plan and never runs, so
   // the Events section of the fight's plan stays hidden there.
