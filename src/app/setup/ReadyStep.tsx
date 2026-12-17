@@ -1,6 +1,7 @@
 "use client";
 
 import { RefreshCw } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { ui } from "@/lib/ui";
 import { BackendProbe } from "@/app/admin/BackendProbe";
@@ -8,7 +9,10 @@ import { HarnessTestPanel } from "@/app/admin/HarnessTestPanel";
 import type { Capabilities } from "@/lib/capabilities";
 import type { Draft } from "@/app/setup/draft";
 import { Lamp, type Tone } from "@/app/setup/SetupParts";
-import { useT } from "@/lib/locale";
+import { addonsGlance, ADDONS_TAB_HREF } from "@/lib/addons/discovery-logic";
+import type { AdminAddonsState } from "@/lib/addons/admin-view";
+import { addonsOfferedHere } from "@/lib/addons/use-addons";
+import { useT, useTp } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
 
 type Row = { key: string; title: string; tone: Tone; text: string; step: number };
@@ -132,8 +136,12 @@ export function ReadyStep({
   onJump: (step: number) => void;
 }) {
   const t = useT();
+  const tp = useTp();
   const [caps, setCaps] = useState<Capabilities | null>(null);
   const [checking, setChecking] = useState(false);
+  // Addons are no step of their own (nothing at a first table needs one):
+  // one line here says they exist and where they live.
+  const [addons, setAddons] = useState<{ installed: number; available: number } | null>(null);
 
   const ask = useCallback(
     () =>
@@ -152,6 +160,20 @@ export function ReadyStep({
   useEffect(() => {
     if (active) void ask();
   }, [active, ask]);
+
+  useEffect(() => {
+    if (!active || !addonsOfferedHere()) return;
+    let live = true;
+    fetch("/api/admin/addons")
+      .then((response) => (response.ok ? (response.json() as Promise<AdminAddonsState>) : null))
+      .catch(() => null)
+      .then((state) => {
+        if (live) setAddons(state ? addonsGlance(state) : null);
+      });
+    return () => {
+      live = false;
+    };
+  }, [active]);
 
   function check() {
     setChecking(true);
@@ -184,6 +206,24 @@ export function ReadyStep({
             </button>
           </li>
         ))}
+        {addons ? (
+          <li className="su-row" data-setup-addons="">
+            <Lamp tone={addons.installed ? "ok" : "off"} />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm text-stone-100">{t("Addons")}</span>
+              <span className="live-in block text-xs text-stone-400">
+                {addons.installed
+                  ? addons.available
+                    ? `${tp("{count} installed", "{count} installed", { count: addons.installed })} · ${tp("{count} more on the list", "{count} more on the list", { count: addons.available })}`
+                    : tp("{count} installed", "{count} installed", { count: addons.installed })
+                  : `${t("Optional extras, like other ways to draw the board.")} ${tp("{count} on the list", "{count} on the list", { count: addons.available })}`}
+              </span>
+            </span>
+            <Link href={ADDONS_TAB_HREF} className={ui.btnSmall}>
+              {t("Browse", { context: "setup.ready.addons" })}
+            </Link>
+          </li>
+        ) : null}
       </ul>
 
       {draft.story === "local" || draft.story === "key" ? (
