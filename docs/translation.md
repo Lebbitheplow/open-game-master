@@ -50,7 +50,7 @@ table, and your name joins it with your first translation.
 |---|---|---|
 | The interface | `src/lib/i18n/<code>.json` | Every button, label, hint and message. The biggest part. |
 | The rulebook | `src/lib/rulebook/srd-5.1-<code>.json` | The whole SRD 5.1, page by page, read at `/rulebook`. |
-| Names of game things | `src/lib/content/names-<code>.json` | Spells, classes, species, backgrounds, items, monsters and class resources, by their English id. Shown on sheets, pickers and cards. |
+| Names of game things | `src/lib/content/names-<code>.json` (Russian, Turkish, Chinese) or `names-<code>.ts` (French, German) | Spells, classes, species, backgrounds, items, monsters and class resources, by their English id. Shown on sheets, pickers and cards. |
 | Creature descriptions | `src/lib/content/creature-descriptions-<code>.json` | Optional. Russian has one today. |
 | The apps' own screens | `src/renderer/shell-language.ts` in [open-game-master-client](https://github.com/Lebbitheplow/open-game-master-client) | The few lines the desktop and phone apps draw before a server answers. |
 
@@ -102,7 +102,7 @@ text the code shows:
   repeated key loses a translation; the tests catch it.
 
 The catalogs carry the same keys: `fr.json` is the reference set, and the
-tests fail when Spanish, German, Chinese or Russian lacks a line French has.
+tests fail when Spanish, German, Chinese, Turkish or Russian lacks a line French has.
 That keeps a screen from reading half in English.
 
 ### Correcting a line
@@ -183,7 +183,7 @@ Run `npx vitest run scripts/test-rulebook.mjs` after any change to a book.
 
 ## Names of game things
 
-`src/lib/content/names-<code>.json` maps the English id of a spell, class,
+`src/lib/content/names-<code>.json` (`names-<code>.ts` for French and German) maps the English id of a spell, class,
 species, background, item or monster to its name in your language:
 
 ```json
@@ -227,7 +227,7 @@ finds every place. In short:
    it, which installs it on the server.
 2. **The wiring.** The language code in `LOCALES` (`translate.ts`), its
    loader in `catalog-loader.ts`, its catalog imported where the others are
-   (`request-locale.ts`, `src/app/layout.tsx`, `src/instrumentation.ts`),
+   (`src/lib/request-locale.ts`, `src/app/layout.tsx`, `src/instrumentation.ts`),
    its date and number tag in `LOCALE_TAGS` (`src/lib/messages-logic.ts`),
    its button with its own name in `src/app/settings/LanguageSection.tsx`
    and its flag in `src/components/ui/LanguageFlag.tsx`. If it is a table

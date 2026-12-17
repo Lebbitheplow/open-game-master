@@ -137,8 +137,15 @@ export type CatalogField = {
   // since (take_action's enemyId was escapingEnemyId before issue #621).
   // `kind` there is how that server's form asked for it (a pick it cannot
   // fill reads as the text box it had).
-  host?: { feature: string; older?: { label: string; help?: string; name?: string; kind?: FieldKind } };
+  host?: FieldHost;
 };
+
+// A field's gate, and what an older host without the feature gets instead.
+// The older form may carry a gate of its own, for a field layered over
+// several releases (catalog-combat.ts: the enemies line's "hidden" suffix
+// over its "race elf" words): fieldForHost walks down until a host offers
+// the feature or the oldest form is reached.
+export type FieldHost = { feature: string; older?: { label: string; help?: string; name?: string; kind?: FieldKind; host?: FieldHost } };
 
 // pass_time, travel and take_rest's meal (issue 793), one field in all three.
 export const MEAL_FIELD: CatalogField = {
@@ -164,8 +171,15 @@ export const CHARGED_RUN: CatalogField = {
 
 // The field as this host should show it, or null when it cannot use it.
 export function fieldForHost(field: CatalogField, offers: (feature: string) => boolean): CatalogField | null {
-  const shown = !field.host || offers(field.host.feature) ? field : field.host.older ? { ...field, ...field.host.older } : null;
-  if (!shown?.options?.some((option) => option.host && !offers(option.host))) {
+  let shown: CatalogField = field;
+  while (shown.host && !offers(shown.host.feature)) {
+    if (!shown.host.older) return null;
+    // The older form replaces the gate too: with none of its own, the walk
+    // ends there, as it did when a field had one gate.
+    const { host: _gate, ...rest } = shown;
+    shown = { ...rest, ...shown.host.older };
+  }
+  if (!shown.options?.some((option) => option.host && !offers(option.host))) {
     return shown;
   }
   return { ...shown, options: shown.options.filter((option) => !option.host || offers(option.host)) };

@@ -1829,17 +1829,19 @@ export function BattleMapPanel({
   // enlarged it lost the move picker and every hint (issue #189).
   const underBoard = nativeBattlefieldActive ? null : (
     <>
-      <AddonViewSwitch
-        views={offeredViews}
-        value={addonView ? boardViewKey(addonView) : ""}
-        onChange={setViewChoice}
-        stored={viewOptions}
-        onOption={setViewOption}
-        pointer
-      />
-      {/* One row on the fight stage, the hint beside the move modes
-          (world.css); stacked everywhere else, as they were. */}
+      {/* One row on the fight stage, the View switch and the hint beside
+          the move modes (world.css); stacked everywhere else, as they were.
+          The switch sits inside the row: as a row of its own it cost the
+          board 40px of height on a laptop screen (browser 132 and 140). */}
       <div className="board-under-row space-y-2">
+        <AddonViewSwitch
+          views={offeredViews}
+          value={addonView ? boardViewKey(addonView) : ""}
+          onChange={setViewChoice}
+          stored={viewOptions}
+          onOption={setViewOption}
+          pointer
+        />
         <BoardMoveHints
           moveMode={moveMode}
           moves={!canDirect && canMove && !areaAim.active ? view.moves : undefined}

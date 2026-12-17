@@ -89,7 +89,9 @@ export async function postSessionRecap(campaignId: string, sessionNumber: number
   // A creature the GM keeps off the board is "someone unseen" here as it is
   // on a player's screen (src/lib/table-delivery.ts).
   const messages = hiddenFromSeat(campaignId, false, listMessagesInSeqRange(campaignId, span.fromSeq, span.toSeq));
-  const startedAt = messages[0]?.createdAt ?? new Date(0).toISOString();
+  // A session with no message of its own did no quest: counted from now,
+  // not from the epoch, or every quest ever finished would be its own.
+  const startedAt = messages[0]?.createdAt ?? new Date().toISOString();
   const fights: FightRow[] = [];
   forEachEventSince(campaignId, span.fromSeq - 1, (event) => {
     if (event.seq > span.toSeq || event.type !== "encounter_summary") {

@@ -154,9 +154,25 @@ export function AddonViewSwitch({
   // Shaped like the Move pills beside it (BoardMoveModes.tsx), in the board
   // chrome's fixed colours: the board stays dark in the day theme, where the
   // amber scale turns dark brown and would vanish here.
+  // The link is no radio, so it sits beside the group, never inside it; and
+  // before any view is installed there is nothing to pick, so an admin gets
+  // the link alone.
+  const moreLink = more ? (
+    <Link
+      href={ADDONS_TAB_HREF}
+      title={t("Other ways to draw the board come from addons. Opens Admin > Addons.")}
+      data-addons-pointer=""
+      className="motion-press inline-flex min-h-8 items-center gap-1 rounded-full border border-dashed border-[rgba(107,99,148,0.5)] px-2.5 text-[11px] text-[#8a86a6] hover:border-[rgba(212,171,58,0.6)] hover:text-[#e9e6f4] focus-visible:outline-2 focus-visible:outline-[rgba(212,171,58,0.8)]"
+    >
+      <Puzzle className="size-3.5" aria-hidden="true" />
+      {t("More views", { context: "board.view.more" })}
+    </Link>
+  ) : null;
+  if (!views.length) return <div className="flex flex-wrap items-center gap-1.5">{moreLink}</div>;
   return (
-    <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="How the board is drawn" data-pill-group="">
-      <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a86a6]">View</span>
+    <div className="flex flex-wrap items-center gap-1.5">
+      <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="How the board is drawn" data-pill-group="">
+        <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a86a6]">View</span>
       {options.map((option, index) => {
         const on = value === option.key;
         return (
@@ -222,17 +238,8 @@ export function AddonViewSwitch({
           <span className="inline-flex min-h-8 items-center px-1.5 text-[10px] text-[#8a86a6]">by {active.addonAuthor}</span>
         )
       ) : null}
-      {more ? (
-        <Link
-          href={ADDONS_TAB_HREF}
-          title={t("Other ways to draw the board come from addons. Opens Admin > Addons.")}
-          data-addons-pointer=""
-          className="motion-press inline-flex min-h-8 items-center gap-1 rounded-full border border-dashed border-[rgba(107,99,148,0.5)] px-2.5 text-[11px] text-[#8a86a6] hover:border-[rgba(212,171,58,0.6)] hover:text-[#e9e6f4] focus-visible:outline-2 focus-visible:outline-[rgba(212,171,58,0.8)]"
-        >
-          <Puzzle className="size-3.5" aria-hidden="true" />
-          {t("More views", { context: "board.view.more" })}
-        </Link>
-      ) : null}
+      </div>
+      {moreLink}
     </div>
   );
 }

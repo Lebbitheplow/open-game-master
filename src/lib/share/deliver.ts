@@ -91,6 +91,13 @@ export type SocialOutcome = "copied" | "saved" | "saved-and-caption" | "saved-ca
 function openOutside(href: string): void {
   if (href.startsWith("mailto:")) {
     // A mail link opens the mail app; a new window for it would be left blank.
+    // The desktop app's window lets nothing out but through its open handler,
+    // which sees a window.open and hands the link to the system (the client's
+    // window.ts), where an anchor's click would go nowhere.
+    if (shellHost()) {
+      window.open(href, "_blank");
+      return;
+    }
     const anchor = document.createElement("a");
     anchor.href = href;
     anchor.click();

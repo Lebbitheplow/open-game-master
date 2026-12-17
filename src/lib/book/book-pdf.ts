@@ -15,6 +15,7 @@ import {
   rectangle,
   rgb,
 } from "pdf-lib";
+import { addPdfCredit } from "../pdf/credit.ts";
 import type { Locale } from "../i18n/translate.ts";
 import type { AdventureBook } from "./book-model.ts";
 import { Flow, geometryFor, type Op, type Page } from "./book-flow.ts";
@@ -246,6 +247,10 @@ export async function buildAdventureBookPdf(book: AdventureBook, options: BuildB
   doc.setTitle(book.title, { showInWindowTitleBar: true });
   if (book.author) doc.setAuthor(book.author);
   if (book.blurb) doc.setSubject(book.blurb);
+  // The footer link every PDF the app makes carries (src/lib/pdf/credit.ts),
+  // below the folio: the cover and the credits page name the maker, this is
+  // the one a reader can follow.
+  addPdfCredit(doc, fonts.serif!);
   doc.setCreator("Open Game Master");
   doc.setProducer("Open Game Master");
   doc.setLanguage(options.locale);

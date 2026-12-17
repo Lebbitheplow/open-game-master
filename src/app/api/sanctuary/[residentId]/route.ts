@@ -2,7 +2,7 @@ import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { areFriends } from "@/lib/db/friends";
 import { getResident, noteOwnerVisit, residentMemories, setResidentCare } from "@/lib/db/sanctuary-read";
-import { mayReadMedia } from "@/lib/media-access";
+import { ownsMedia } from "@/lib/media-access";
 import { isUploadedImagePath } from "@/lib/uploads";
 
 export const runtime = "nodejs";
@@ -50,7 +50,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ re
     return Response.json({ error: "Send favorite, released or portraitUrl." }, { status: 400 });
   }
   const { portraitUrl } = parsed.data;
-  if (portraitUrl && (!isUploadedImagePath(portraitUrl) || !mayReadMedia(user, portraitUrl))) {
+  if (portraitUrl && (!isUploadedImagePath(portraitUrl) || !ownsMedia(user, portraitUrl))) {
     return Response.json({ error: "That picture is not one of your uploads." }, { status: 400 });
   }
   const { residentId } = await params;

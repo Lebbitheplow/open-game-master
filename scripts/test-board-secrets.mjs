@@ -17,6 +17,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const logic = await import("../src/lib/dm/board-secrets-logic.ts");
 const { parseFightRoster } = await import("../src/lib/dm/encounter-template-logic.ts");
 const { normalizeProps } = await import("../src/lib/battlemap/scene.ts");
+const { sceneRequestSchema } = await import("../src/lib/schemas/map-paint.ts");
 const { listObjects, setDmOnly } = await import("../src/lib/battlemap/objects.ts");
 const { autoGroups, TOOL_GROUPS } = await import("../src/lib/dm/tool-profiles.ts");
 
@@ -349,6 +350,15 @@ await test("a hidden pin on the region map is whoever runs the story's alone, an
   assert.equal(getOverworld(world.campaignId).pins[1].hidden, true);
   setOverworldPins(world.campaignId, pins.map((pin) => ({ ...pin, hidden: false })));
   assert.equal(overworldView(world.campaignId, false).map.pins.length, 2, "shown to the players");
+});
+
+await test("a prop's Only I see it survives the map route's schema", () => {
+  // The editor saves through the route (dm/maps/[mapId]), whose schema is
+  // what reaches setLibraryScene: a key it does not name is dropped.
+  const parsed = sceneRequestSchema.parse({ props: [{ x: 1, y: 1, name: "Chest", kind: "prop", hidden: true }, { x: 2, y: 1, name: "Barrel", kind: "prop" }] });
+  assert.equal(parsed.props[0].hidden, true, "the hidden prop stays hidden");
+  assert.equal(parsed.props[1].hidden, undefined);
+  assert.equal(normalizeProps(parsed.props, ".".repeat(25), 5, 5)[0].hidden, true);
 });
 
 getDatabase();
