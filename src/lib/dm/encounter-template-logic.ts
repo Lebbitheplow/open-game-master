@@ -53,6 +53,16 @@ export function parseRoster(value: unknown): TemplateEnemy[] {
     if (!text) {
       continue;
     }
+    // "goblin x2 hidden" is "goblin hidden x2": the count is read from the
+    // end of the line, and fightLine reads the word wherever it stands.
+    const lurking = /^(.+?)[\s,]+hidden$/i.exec(text);
+    if (lurking && /[x*]\s*\d{1,2}$/i.test(lurking[1])) {
+      const counted = /^(.*?)\s*[x*]\s*(\d{1,2})$/i.exec(lurking[1].trim());
+      if (counted) {
+        rows.push({ monster: `${counted[1].trim()} hidden`, count: Number(counted[2]) });
+        continue;
+      }
+    }
     const trailing = /^(.*?)\s*[x*]\s*(\d{1,2})$/i.exec(text);
     const leading = /^(\d{1,2})\s*[x*]?\s+(.*)$/.exec(text);
     if (trailing) {
@@ -88,7 +98,12 @@ export function parseRoster(value: unknown): TemplateEnemy[] {
 // never at its start, so a riding horse keeps its name. "controlled" after
 // the mount's name makes it one its rider steers ("knight riding warhorse
 // controlled"): it takes no turn of its own.
-export type FightRequest = TemplateEnemy & { cr?: number; name?: string; returning?: string; race?: string; gender?: string; mount?: string; controlled?: boolean };
+//
+// "hidden" last on the line ("goblin x2 hidden", "goblin riding wolf
+// hidden") puts it on the board unseen by the players, as the AI GM's
+// hidden does, until the GM reveals it (board-secrets.ts). Never at the
+// start of the line, which is the monster's own name.
+export type FightRequest = TemplateEnemy & { cr?: number; name?: string; returning?: string; race?: string; gender?: string; mount?: string; controlled?: boolean; hidden?: boolean };
 
 const CR_IN_LINE = /(?:^|\s|,|\()cr\s*[:=]?\s*(\d{1,2}\s*\/\s*\d{1,2}|\d{1,2}(?:\.\d+)?)\)?/i;
 const NAMED_AS = /^(.+?)\s+as\s+(.+)$/i;
@@ -96,6 +111,8 @@ const RIDING = /^(.+?)\s+riding\s+(.+)$/i;
 const STEERED = /^(.+?)[\s,]+controlled$/i;
 const RACE_IN_LINE = /(?:\s|,)race\s*[:=]?\s*([a-z][\w'-]*)(\s+[a-z][\w'-]*)?/i;
 const GENDER_IN_LINE = /(?:\s|,)gender\s*[:=]?\s*(female|male|nonbinary)\b/i;
+// Last on the line, so a foe whose own name holds the word keeps it.
+const HIDDEN_IN_LINE = /[\s,]+hidden$/i;
 
 // The text without the part `found` matched, tidied the way the cr strip is.
 function without(text: string, found: RegExpExecArray): string {
@@ -130,6 +147,10 @@ function raceIn(text: string, readsRace: RaceReader): { race: string; rest: stri
 
 export function fightLine(row: TemplateEnemy, readsRace: RaceReader): FightRequest {
   let monster = row.monster;
+  const lurking = HIDDEN_IN_LINE.exec(monster);
+  if (lurking) {
+    monster = without(monster, lurking);
+  }
   const ridden = RIDING.exec(monster);
   const steered = ridden ? STEERED.exec(ridden[2].trim()) : null;
   const mount = steered ? steered[1].trim() : ridden ? ridden[2].trim() : "";
@@ -174,6 +195,9 @@ export function fightLine(row: TemplateEnemy, readsRace: RaceReader): FightReque
   if (steered) {
     out.controlled = true;
   }
+  if (lurking) {
+    out.hidden = true;
+  }
   return out;
 }
 
@@ -209,6 +233,9 @@ export function parseFightRoster(value: unknown, readsRace: RaceReader = () => f
         }
         if (typeof row.gender === "string" && row.gender.trim()) {
           out.gender = row.gender.trim();
+        }
+        if (row.hidden === true) {
+          out.hidden = true;
         }
         if (typeof row.mount === "string" && row.mount.trim()) {
           out.mount = row.mount.trim();

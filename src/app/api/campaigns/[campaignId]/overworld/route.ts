@@ -98,6 +98,8 @@ const patchSchema = z.object({
         x: z.number(),
         y: z.number(),
         label: z.string().max(60),
+        // Left out, a pin keeps what it had (overworld.ts setOverworldPins).
+        hidden: z.boolean().optional(),
       }),
     )
     .max(40)

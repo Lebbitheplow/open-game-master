@@ -40,7 +40,7 @@ export type OverworldData = {
     width: number;
     height: number;
     terrain: string;
-    pins: Array<{ id: string; x: number; y: number; label: string }>;
+    pins: Array<{ id: string; x: number; y: number; label: string; hidden?: boolean }>;
     partyXy: { x: number; y: number } | null;
     params: Record<string, number>;
     paths: OverworldPath[];

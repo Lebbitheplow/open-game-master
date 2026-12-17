@@ -13,6 +13,7 @@ import { endUnsensed } from "@/lib/dm/ar-ws-senses-logic";
 import { endedByRegain } from "@/lib/dm/condition-logic";
 import { noteDominationShift } from "@/lib/db/side-watch";
 import { noteGrounding } from "@/lib/db/flight-watch";
+import { noteHiding } from "@/lib/db/hide-watch";
 import { noteCreatureIncapacity, noteFallUnconscious } from "@/lib/db/incapacity-watch";
 import { publishPersisted } from "@/lib/events";
 import { isKnockedOut } from "@/lib/dm/knockout";
@@ -846,6 +847,9 @@ export function patchEnemyConditions(
   noteDominationShift(after?.campaignId ?? before?.campaignId ?? "", before, after);
   // A flyer knocked prone or held to a speed of 0 falls (flight-watch.ts).
   noteGrounding(after?.campaignId ?? before?.campaignId ?? "", before, after);
+  // A creature that hid leaves the players' board; one found or striking
+  // from hiding is on it again (hide-watch.ts).
+  noteHiding(enemyId, before?.conditions, after?.conditions);
   // Taken out of action by whatever wrote it: its concentration and grapples
   // end (incapacity-watch.ts).
   noteCreatureIncapacity(enemyId, before, after);

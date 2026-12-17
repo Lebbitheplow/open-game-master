@@ -96,13 +96,24 @@ export function drawPlaceMarks(
 
   drawRoutes(context, data.locations, tree, { lit, visited, px });
 
-  // Lead pins under the location markers.
+  // Lead pins under the location markers. One kept from the players is a
+  // hollow dashed ring: only whoever runs the story is sent it, and it has
+  // to read at a glance as not yet shown.
   for (const pin of data.map.pins) {
     const at = centre(pin);
-    context.fillStyle = "rgba(190, 120, 240, 0.9)";
     context.beginPath();
     context.arc(at.x, at.y, 4 * px, 0, Math.PI * 2);
-    context.fill();
+    if (pin.hidden) {
+      context.save();
+      context.strokeStyle = "rgba(190, 120, 240, 0.9)";
+      context.lineWidth = 1.5 * px;
+      context.setLineDash([2 * px, 2 * px]);
+      context.stroke();
+      context.restore();
+    } else {
+      context.fillStyle = "rgba(190, 120, 240, 0.9)";
+      context.fill();
+    }
   }
 
   // Places: solid dots for visited, ghost dots for known-unvisited, a ring

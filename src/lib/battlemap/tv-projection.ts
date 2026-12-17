@@ -42,6 +42,10 @@ export function tableEncounter(encounter: PublicEncounter | null | undefined): P
   return shown;
 }
 
+// The board itself is asked for as the table sees it (battle-map/route.ts
+// `?table=1`): GM-only markers, door states and unfound traps never reach
+// the TV. This stays for an older host, which answers that as it answers any
+// GM, so its TV keeps at least its hidden creatures off the screen.
 export function tableTokens<T extends { hidden: boolean }>(tokens: T[]): T[] {
   return tokens.filter((token) => !token.hidden);
 }

@@ -39,6 +39,7 @@ export async function toolUniverse(world) {
   const { readCardTool } = await import("../../src/lib/dm/prep-card-tool.ts");
   const { runPreparedEncounterTool } = await import("../../src/lib/dm/prepared-encounter-tool.ts");
   const { actionTools } = await import("../../src/lib/dm/action-tools.ts");
+  const { hideOrRevealTool } = await import("../../src/lib/dm/board-secrets.ts");
   const { toMcpTools } = await import("../../src/lib/harness/render.ts");
   const { workbenchTools } = await import("../../src/lib/agents/workbench.ts");
 
@@ -54,6 +55,8 @@ export async function toolUniverse(world) {
     readCardTool,
     runPreparedEncounterTool,
     ...actionTools.filter((tool) => tool.function.name === "use_reaction"),
+    // Offered to a small window while a board is up (turn.ts compactTurnTools).
+    hideOrRevealTool,
   ].filter(Boolean);
 
   const sets = [];

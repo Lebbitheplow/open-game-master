@@ -128,6 +128,7 @@ export type ToolGroupId =
   | "pets"
   | "relationships"
   | "picture"
+  | "secrets"
   | "core"
   | "fight";
 
@@ -178,6 +179,9 @@ export const TOOL_GROUPS: Record<ToolGroupId, { summary: string; tools: readonly
   pets: { summary: "familiars, pets and animal companions", tools: ["summon_pet", "pet_attack", "dismiss_pet", "apply_damage"] },
   relationships: { summary: "bonds, romance and their endings", tools: ["relationship_beat", "romance_advance", "relationship_end", "relationship_scheme"] },
   picture: { summary: "a picture of the scene", tools: ["generate_image"] },
+  // Opened by itself while the board keeps something from the players
+  // (ProfileSignals.boardSecrets); one call away to hide something first.
+  secrets: { summary: "hiding or showing a creature, marker or secret door on the map", tools: ["hide_or_reveal"] },
   // The cores, last so a tool another group names opens that group first
   // (groupOfTool). Every compact call offers them whole but the narrowest,
   // the essentials step of compactToolsThatFit (src/lib/dm/turn.ts), where
@@ -254,6 +258,9 @@ export type ProfileSignals = {
   advanceReady?: boolean;
   // A faction is in play (src/lib/dm/faction-attention.ts factionsInPlay).
   factions?: boolean;
+  // The board up keeps a creature, a marker or a secret door from the
+  // players (src/lib/dm/board-secrets.ts boardSecretsNow).
+  boardSecrets?: boolean;
   // The newest player lines at an English table, read for the English words
   // of ENGLISH_INTENT (none at another table), and the tool a card played
   // from the Hand names.
@@ -299,6 +306,7 @@ export function autoGroups(signals: ProfileSignals): Set<ToolGroupId> {
   if (signals.caster) groups.add("spells");
   if (signals.advanceReady) groups.add("relationships");
   if (signals.factions) groups.add("factions");
+  if (signals.boardSecrets) groups.add("secrets");
   const text = signals.englishPlayerText ?? "";
   for (const [group, pattern] of ENGLISH_INTENT) {
     if (pattern.test(text)) groups.add(group);

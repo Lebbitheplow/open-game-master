@@ -490,6 +490,8 @@ function placeProps(mapId: string, campaignId: string, prepared: PreparedMap) {
         // The object it was drawn as in the editor, so the board can draw it
         // the same way (docs/visual-overhaul-plan.md 4.5).
         stamp: prop.stamp,
+        // Kept from the players until the GM shows it (scene.ts MapProp).
+        hidden: prop.hidden === true,
       })),
   );
 }

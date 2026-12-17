@@ -43,6 +43,7 @@ import { handlePlaySting, handleSetAmbience } from "@/lib/dm/ambience-tools";
 import { takeStartleSting } from "@/lib/dm/scare";
 import { handleDismount, handleMountUp } from "@/lib/dm/mount-tools";
 import { handleItemCall } from "@/lib/dm/gear-tool";
+import { handleHideOrReveal } from "@/lib/dm/board-secrets";
 import {
   handleDamageObject,
   handlePassTime,
@@ -372,6 +373,8 @@ function engineCall(
       return handleDismount(campaign, rawArguments, sheets, sheetsById, turn);
     case "handle_item":
       return handleItemCall(campaign, rawArguments, sheets, sheetsById, turn);
+    case "hide_or_reveal":
+      return handleHideOrReveal(campaign, rawArguments);
     case "damage_object":
       return handleDamageObject(rawArguments, campaign, turn);
     case "add_companion":

@@ -287,6 +287,9 @@ export type DmGameState = {
   // and the fled, with the id that brings one back as they are (issue #667,
   // src/lib/dm/foe-return.ts foesAboutBlock). Empty when nobody is.
   foesAbout?: string;
+  // What an exploring board keeps from the players (board-secrets.ts
+  // sceneSecretsLine). Empty when it keeps nothing.
+  boardSecrets?: string;
   recentRolls: StoredRoll[];
   storySummary: string;
   // The newest message the chapter summaries or the rolling summary cover;
@@ -1266,6 +1269,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       lines.push("A room or street of a bigger place names that place in move_party's partOf.");
     }
     sections.push(lines.join("\n"));
+  }
+  if (state.boardSecrets) {
+    sections.push(state.boardSecrets);
   }
   if (state.encounter) {
     const encounter = state.encounter;
