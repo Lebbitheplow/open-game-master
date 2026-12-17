@@ -244,6 +244,9 @@ const IMAGE_CALLS = {
   "src/lib/portrait.ts": { story: 4, fixed: 0 },
   // The agent program's test picture: a fixed English prompt.
   "src/lib/harness/picture-test.ts": { story: 0, fixed: 1 },
+  // A sanctuary creature's portrait: its form is the GM's word for it,
+  // rewritten with the table it came from.
+  "src/lib/sanctuary/creature-portrait.ts": { story: 1, fixed: 0 },
 };
 
 await test("every image call site is classified, and each built from story text rewrites it first", () => {

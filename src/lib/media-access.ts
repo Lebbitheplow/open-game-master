@@ -200,5 +200,22 @@ export function mayReadMedia(reader: Reader, url: string): boolean {
       if (setFor(key, fresh)?.has(url)) return true;
     }
   }
-  return speciesPictureOpen(reader.id, url, places);
+  return speciesPictureOpen(reader.id, url, places) || sanctuaryPortraitOpen(reader.id, url);
+}
+
+// A creature's portrait in a player's sanctuary is for that player's friends
+// too: they visit it there (src/app/sanctuary), and the sanctuary is no
+// campaign either shares. Only the portraits hung there.
+function sanctuaryPortraitOpen(readerId: string, url: string): boolean {
+  const db = getDatabase();
+  const owners = db.prepare(`SELECT DISTINCT user_id FROM sanctuary_care WHERE portrait_url = ?`).all(url) as Array<{ user_id: string }>;
+  return owners.some(
+    ({ user_id }) =>
+      user_id === readerId ||
+      Boolean(
+        db
+          .prepare(`SELECT 1 FROM friends WHERE status = 'accepted' AND ((user_id = ? AND friend_user_id = ?) OR (user_id = ? AND friend_user_id = ?))`)
+          .get(readerId, user_id, user_id, readerId),
+      ),
+  );
 }

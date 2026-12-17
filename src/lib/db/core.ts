@@ -3272,6 +3272,71 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_turn_changes_campaign ON turn_changes(campaign_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_dm_turns_campaign ON dm_turns(campaign_id, created_at);
   `);
+  // The sanctuary (src/lib/db/sanctuary.ts): the creatures a player's
+  // characters gathered at the table, kept for the player across campaigns.
+  // A resident outlives the campaign it came from, so its campaign is a
+  // plain column (origin_campaign_id) and never a foreign key; the name also
+  // keeps it out of every pass that walks a campaign's rows by campaign_id.
+  // Residents and moments come from play and are journaled with the turn
+  // that wrote them, so a reverted summon takes its creature back; care and
+  // visits are a person's doing (turn-journal.ts OUTSIDE_TABLES). Older
+  // servers ignore all four, so they need no schema revision.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS sanctuary_residents (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      source_key TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      name TEXT NOT NULL,
+      form TEXT NOT NULL DEFAULT '',
+      creature_type TEXT,
+      origin_campaign_id TEXT,
+      campaign_title TEXT NOT NULL DEFAULT '',
+      character_id TEXT,
+      character_name TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      UNIQUE (user_id, source_key)
+    );
+
+    CREATE TABLE IF NOT EXISTS sanctuary_moments (
+      id TEXT PRIMARY KEY,
+      resident_id TEXT NOT NULL REFERENCES sanctuary_residents(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      detail TEXT NOT NULL DEFAULT '',
+      ref TEXT NOT NULL,
+      origin_campaign_id TEXT,
+      created_at TEXT NOT NULL,
+      UNIQUE (resident_id, kind, ref)
+    );
+
+    CREATE TABLE IF NOT EXISTS sanctuary_care (
+      resident_id TEXT PRIMARY KEY REFERENCES sanctuary_residents(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      points INTEGER NOT NULL DEFAULT 0,
+      day TEXT NOT NULL DEFAULT '',
+      today INTEGER NOT NULL DEFAULT 0,
+      favorite INTEGER NOT NULL DEFAULT 0,
+      released INTEGER NOT NULL DEFAULT 0,
+      portrait_url TEXT,
+      last_visit_at TEXT,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS sanctuary_visits (
+      id TEXT PRIMARY KEY,
+      resident_id TEXT NOT NULL REFERENCES sanctuary_residents(id) ON DELETE CASCADE,
+      visitor_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      action TEXT NOT NULL,
+      day TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      UNIQUE (resident_id, visitor_user_id, day)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_residents_user ON sanctuary_residents(user_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_residents_character ON sanctuary_residents(character_id);
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_moments_resident ON sanctuary_moments(resident_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_visits_resident ON sanctuary_visits(resident_id, created_at);
+  `);
   // Clock-driven disease and poison rows were once filed under the literal
   // turn "clock", one false turn per campaign that "Revert this turn" undid
   // all at once (issue #622). They belong to no turn anyone can name now.

@@ -6,6 +6,8 @@
 @import "./styles/sheet.css";
 @import "./styles/moments.css";
 @import "./styles/account.css";
+@import "./styles/sanctuary.css";
+@import "./styles/sanctuary-stage.css";
 @import "./styles/panels.css";
 @import "./styles/gm-table.css";
 @import "./styles/lobby.css";

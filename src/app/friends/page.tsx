@@ -2,6 +2,8 @@
 
 import { EmptyState } from "@/components/EmptyState";
 import { Check, Loader2, UserPlus, X } from "lucide-react";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { navigateTo } from "@/lib/navigation";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -331,7 +333,11 @@ function FriendRow({
   onUnfriend: () => void;
 }) {
   const t = useT();
+  // Their sanctuary, where the creatures their characters gathered live.
+  const sanctuary = hostOffers(useCapabilities(), "sanctuary");
+  const visit = `/sanctuary?friend=${encodeURIComponent(friend.userId)}`;
   const menu: ContextMenuItem[] = [
+    ...(sanctuary ? [{ id: "sanctuary", label: t("Visit their sanctuary"), glyph: "skill-nature", onSelect: () => navigateTo(visit) }] : []),
     ...campaigns.map((campaign) => ({
       id: `invite-${campaign.id}`,
       label: t("Invite to {name}", { name: campaign.title }),
@@ -364,6 +370,11 @@ function FriendRow({
           align="end"
           className="max-w-44"
         />
+      ) : null}
+      {sanctuary ? (
+        <Link href={visit} className={ui.btnSmall} aria-label={t("Visit {name}'s sanctuary", { name: friend.username })}>
+          <GameIcon icon={{ kind: "glyph", key: "skill-nature" }} size="size-5" /> {t("Sanctuary")}
+        </Link>
       ) : null}
       <button type="button" onClick={onUnfriend} className={ui.btnSmall}>
         <X className="size-4 text-red-400" /> {t("Unfriend")}

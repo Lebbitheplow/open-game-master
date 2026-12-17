@@ -63,6 +63,11 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // The sanctuary (src/app/sanctuary, /api/sanctuary): the creatures a
+  // player's characters gathered, kept across campaigns. An older host has
+  // no such page, so the home menu, the account menu and the friends list
+  // leave out their ways in.
+  sanctuary: true,
   // Themes players make in a workshop (src/lib/db/custom-themes.ts).
   customThemes: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
