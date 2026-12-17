@@ -1,13 +1,16 @@
 "use client";
 
-import { SlidersHorizontal } from "lucide-react";
+import { Puzzle, SlidersHorizontal } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
 import { AddonByline, addonByText } from "@/components/addons/AddonByline";
 import { AddonFields, type FieldValues } from "@/components/addons/AddonFields";
 import { Dialog } from "@/components/ui/Dialog";
 import type { OfferedBoardView } from "@/lib/addons/offered";
+import { ADDONS_TAB_HREF } from "@/lib/addons/discovery-logic";
 import { useAddons } from "@/lib/addons/use-addons";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 
 // Which way this device draws the board: the built-in grid, or a board view
 // an addon offers (a 3D table, an isometric one). Remembered per device, like
@@ -127,6 +130,7 @@ export function AddonViewSwitch({
   onChange,
   stored = {},
   onOption,
+  pointer = false,
 }: {
   views: OfferedBoardView[];
   value: string;
@@ -134,9 +138,17 @@ export function AddonViewSwitch({
   // What this device chose for each view's options (useBoardViewOptions).
   stored?: StoredOptions;
   onOption?: (viewKey: string, key: string, value: string | number | boolean) => void;
+  // Point an admin at Admin > Addons, where other views come from. Only the
+  // board under the map asks for it, so one table shows it once.
+  pointer?: boolean;
 }) {
+  const t = useT();
   const [optionsOpen, setOptionsOpen] = useState(false);
-  if (!views.length) return null;
+  const { canInstall } = useAddons();
+  // Nobody else can install one, so only an admin is told views exist; for
+  // them the row shows even before any view is installed.
+  const more = pointer && canInstall === true;
+  if (!views.length && !more) return null;
   const active = views.find((view) => boardViewKey(view) === value) ?? null;
   const options = [{ key: "", label: "Board", hint: "The built-in board" }, ...views.map((view) => ({ key: boardViewKey(view), label: view.title, hint: `${view.description || view.title}, from ${addonByText(view)}` }))];
   // Shaped like the Move pills beside it (BoardMoveModes.tsx), in the board
@@ -209,6 +221,17 @@ export function AddonViewSwitch({
         ) : (
           <span className="inline-flex min-h-8 items-center px-1.5 text-[10px] text-[#8a86a6]">by {active.addonAuthor}</span>
         )
+      ) : null}
+      {more ? (
+        <Link
+          href={ADDONS_TAB_HREF}
+          title={t("Other ways to draw the board come from addons. Opens Admin > Addons.")}
+          data-addons-pointer=""
+          className="motion-press inline-flex min-h-8 items-center gap-1 rounded-full border border-dashed border-[rgba(107,99,148,0.5)] px-2.5 text-[11px] text-[#8a86a6] hover:border-[rgba(212,171,58,0.6)] hover:text-[#e9e6f4] focus-visible:outline-2 focus-visible:outline-[rgba(212,171,58,0.8)]"
+        >
+          <Puzzle className="size-3.5" aria-hidden="true" />
+          {t("More views", { context: "board.view.more" })}
+        </Link>
       ) : null}
     </div>
   );

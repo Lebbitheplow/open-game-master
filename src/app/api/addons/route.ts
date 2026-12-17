@@ -10,11 +10,13 @@ export const dynamic = "force-dynamic";
 // offers them: the workshop's "Import with an addon", the map library's
 // generators, the board's view switch. Only addons that are ready to run
 // are listed, and only what a page needs to draw its controls; settings,
-// paths and logs stay on the admin's side (/api/admin/addons).
+// paths and logs stay on the admin's side (/api/admin/addons). `canInstall`
+// tells an admin's pages they may point at Admin > Addons.
 export async function GET() {
   const user = await currentUser();
   if (!user) {
     return unauthorized();
   }
-  return Response.json(offeredContributions());
+  const offered = offeredContributions();
+  return Response.json({ ...offered, canInstall: offered.supported && user.isAdmin === true });
 }

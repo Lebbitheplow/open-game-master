@@ -97,6 +97,7 @@ I/O, so the browser, the tests and `scripts/check-addon.mjs` share them.
 | `static-files.ts` | Serving an addon's `ui/` and asset library with the sandboxing headers (and the embedder policy an isolated table needs) |
 | `offered.ts` | What ready addons contribute, for `GET /api/addons`, each credited to its creator (`addonAuthor`, `addonUrl`); a board view's `threads` says its addon's threads permission was accepted and `parts` what it has; `addonCredits` for the licenses page |
 | `admin-view.ts` | The admin panel's picture of addons and the catalog; `installedResponse` |
+| `discovery-logic.ts` | How an admin learns addons exist (client-safe): the Addons tab's "new" dot (catalog addons this server can run that this device has not shown its admin) and the guided setup's Addons line |
 | `support.ts` | Where addons run at all (`ODM_ADDONS`, not on Android yet) |
 | `paths.ts` | `ADDONS_DIR` layout and `resolveInside`, the one path check every file access goes through |
 | `use-addons.ts`, `follow-task.ts`, `upload-client.ts` | Client hooks: the offered list, following a run, sending an upload |
@@ -105,7 +106,7 @@ Routes:
 
 | Route | |
 |---|---|
-| `GET /api/addons` | What the ready addons offer (any signed-in user) |
+| `GET /api/addons` | What the ready addons offer (any signed-in user), and `canInstall` for an admin |
 | `/api/addons/[addonId]/ui/[...path]` | An addon's web files, sandboxed, public |
 | `/api/addons/[addonId]/assets/[...path]` | Its asset library (`data/<id>/public`), sandboxed, public |
 | `/api/addons/uploads`, `.../[uploadId]` | Chunked uploads for importers |
@@ -125,7 +126,8 @@ The app around it:
 | `src/components/addons/AddonFields.tsx` | Draws settings and option fields from a manifest |
 | `src/app/workshop/AddonImportButton.tsx`, `BundlePreview.tsx` | Import with an addon |
 | `src/app/workshop/maps/AddonMapGenerator.tsx` | Build a map with an addon |
-| `src/app/campaigns/[campaignId]/AddonBoardView.tsx`, `AddonViewSwitch.tsx` | The board view frame, the View switch and view options |
+| `src/app/campaigns/[campaignId]/AddonBoardView.tsx`, `AddonViewSwitch.tsx` | The board view frame, the View switch and view options, and an admin's "More views" link to Admin > Addons (`canInstall` from `GET /api/addons`) |
+| `src/app/admin/page.tsx`, `src/app/setup/ReadyStep.tsx` | `?tab=addons` opens the Addons tab, which wears a dot for news; the guided setup's last step has an Addons line |
 | `BattleMapPanel.tsx`, `TokenHud.tsx`, `BoardChrome.tsx` | Wiring the frame into the board; anchors for the action ring and the plate |
 | `SessionView.tsx`, `SessionChatColumn.tsx`, `SidePanel.tsx`, `TableLayout.tsx`, `styles/table-layout.css` | Optional board-view `sessionLayout: "stage"` and bounded `sessionTheme` colors; stable native region ownership (including the native Story board), per-device selection and native fallback |
 | `src/lib/db/map-addon-view*.ts`, `addon_view_json` on `prepared_maps` and `battle_maps` | View data stored with maps, carried in bundles |

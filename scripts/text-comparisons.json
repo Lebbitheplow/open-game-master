@@ -787,6 +787,7 @@
     "app/settings/PlayerReceiverSetup.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/settings/page.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/setup/ReadyStep.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/admin/page.tsx#str-eq": [["key",1,"UI: the admin tab ids, a fixed choice named by ?tab= and the tab row"]],
     "app/setup/SetupWizard.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/setup/StorytellerStep.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/setup/YourAgentStep.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

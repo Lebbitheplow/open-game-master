@@ -1802,6 +1802,7 @@ export function BattleMapPanel({
         onChange={setViewChoice}
         stored={viewOptions}
         onOption={setViewOption}
+        pointer
       />
       {/* One row on the fight stage, the hint beside the move modes
           (world.css); stacked everywhere else, as they were. */}

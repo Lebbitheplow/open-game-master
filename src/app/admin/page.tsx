@@ -2,7 +2,8 @@
 
 import { Flag, Gauge, Globe2, Puzzle, ScrollText, Settings2, Users, Wand2 } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { ui } from "@/lib/ui";
 import { PageLoading, PageNotice, PageShell } from "@/components/PageShell";
 import { SegmentedControl, type SegmentedOption } from "@/components/ui/SegmentedControl";
@@ -14,6 +15,8 @@ import { AdminWorldsPanel } from "@/app/admin/AdminWorldsPanel";
 import { AdminAddonsPanel } from "@/app/admin/AdminAddonsPanel";
 import { AdminServerLogPanel } from "@/app/admin/AdminServerLogPanel";
 import { addonsOfferedHere } from "@/lib/addons/use-addons";
+import { markSeen, readSeenList, unseenIds } from "@/lib/addons/discovery-logic";
+import type { AdminAddonsState } from "@/lib/addons/admin-view";
 import { MeLoadProblem } from "@/components/MeLoadProblem";
 import { useT } from "@/lib/locale";
 import { useMe } from "@/lib/use-me";
@@ -27,6 +30,18 @@ type Me = {
 };
 
 type Tab = "settings" | "worlds" | "addons" | "users" | "usage" | "reports" | "log";
+
+// Which addons on the catalog this device has already shown its admin, so
+// the Addons tab's dot marks only news (src/lib/addons/discovery-logic.ts).
+const SEEN_KEY = "odm.addonsSeen";
+
+function readSeen(): string[] {
+  try {
+    return readSeenList(window.localStorage.getItem(SEEN_KEY));
+  } catch {
+    return [];
+  }
+}
 
 // The tabs' labels live in the dictionaries under admin.tab.*; the ids are
 // the stable union the panels switch on.
@@ -52,10 +67,21 @@ const TABS: SegmentedOption<Tab>[] = [
 
 // Server control panel. The page only decides what to render; every admin
 // API route re-checks the is_admin flag server-side.
-export default function AdminPage() {
+function AdminPageInner() {
   const t = useT();
   const { me, loading, error, retry } = useMe<Me>();
-  const [tab, setTab] = useState<Tab>("settings");
+  // A link from elsewhere can open one tab (the board's "More views" and the
+  // guided setup's Addons row send ?tab=addons). A query rather than a
+  // #hash, which the apps' router does not carry.
+  const asked = useSearchParams().get("tab");
+  const [tab, setTab] = useState<Tab>(() =>
+    asked && asked in TAB_KEYS && (asked !== "addons" || addonsOfferedHere()) ? (asked as Tab) : "settings",
+  );
+  // Addons on the catalog this admin has not been shown yet: a dot on the
+  // tab until they open it.
+  const [catalog, setCatalog] = useState<AdminAddonsState | null>(null);
+  const [unseen, setUnseen] = useState<string[]>([]);
+  const [visited, setVisited] = useState(tab === "addons");
   // A world one of the apps hosts sets itself up on the app's Story AI
   // screen, so the guided setup is not offered there.
   const [deviceWorld, setDeviceWorld] = useState(true);
@@ -66,6 +92,34 @@ export default function AdminPage() {
       .then((data) => setDeviceWorld(data?.deviceWorld === true))
       .catch(() => undefined);
   }, []);
+
+  const isAdmin = me?.isAdmin === true;
+  useEffect(() => {
+    if (!isAdmin || !addonsOfferedHere()) return;
+    let live = true;
+    fetch("/api/admin/addons")
+      .then((response) => (response.ok ? (response.json() as Promise<AdminAddonsState>) : null))
+      .catch(() => null)
+      .then((state) => {
+        if (!live || !state) return;
+        setCatalog(state);
+        setUnseen(unseenIds(state, readSeen()));
+      });
+    return () => {
+      live = false;
+    };
+  }, [isAdmin]);
+
+  // Opening the tab is seeing what is on the list.
+  useEffect(() => {
+    if (tab !== "addons" || !catalog) return;
+    try {
+      window.localStorage.setItem(SEEN_KEY, JSON.stringify(markSeen(catalog, readSeen())));
+    } catch {
+      // A private window shows the dot again next time; nothing else.
+    }
+  }, [tab, catalog]);
+  const fresh = unseen.length > 0 && !visited;
 
   if (loading) {
     return <PageLoading />;
@@ -120,10 +174,22 @@ export default function AdminPage() {
           // The Android app does not offer addons yet (src/lib/addons/use-addons.ts).
           options={(addonsOfferedHere() ? TABS : TABS.filter((option) => option.value !== "addons")).map((option) => ({
             ...option,
-            label: t(TAB_KEYS[option.value]),
+            label:
+              option.value === "addons" && fresh ? (
+                <>
+                  {t(TAB_KEYS[option.value])}
+                  <span aria-hidden="true" className="live-in ml-1.5 inline-block size-1.5 rounded-full bg-amber-400" data-addons-new="" />
+                  <span className="sr-only"> ({t("new addons on the list", { context: "admin.tab.addonsNew" })})</span>
+                </>
+              ) : (
+                t(TAB_KEYS[option.value])
+              ),
           }))}
           value={tab}
-          onChange={setTab}
+          onChange={(next) => {
+            if (next === "addons") setVisited(true);
+            setTab(next);
+          }}
           label={t("Admin section")}
           className="w-max"
         />
@@ -147,5 +213,14 @@ export default function AdminPage() {
         )}
       </div>
     </PageShell>
+  );
+}
+
+// useSearchParams needs a Suspense boundary during prerender in Next 16.
+export default function AdminPage() {
+  return (
+    <Suspense fallback={<PageLoading />}>
+      <AdminPageInner />
+    </Suspense>
   );
 }
