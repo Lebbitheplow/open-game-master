@@ -82,6 +82,29 @@ and you can leave the key field empty. Each picture is billed to that key.
 
 ## Narration (text to speech)
 
+### Built-in Kokoro for English narration
+
+On a desktop or server host, open **Admin > Speech**, choose **Built-in
+Kokoro (English)** under **Narration server** and select **Download Kokoro**.
+Only that button starts the download. The host fetches about 107 MB from
+[Hugging Face](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
+and checks the pinned model, tokenizer and 28 voice files. If interrupted,
+retry to reuse completed files. Use **Test narration** to hear a line, then
+save settings. Choosing a different provider leaves the files installed.
+
+The host runs the model on its CPU and sends players the finished audio.
+After installation, narration works offline. The first line loads the
+model. A busy host may take longer, since lines run one at a time. The
+host releases the model after five idle minutes. Files live in
+`models/speech/kokoro` on the existing speech volume. A server managed by
+environment variables can select `TTS_PROVIDER=builtin` after installation.
+
+Try `af_nicole`, `bm_fable` or a blend such as `af_nicole(60)+am_onyx(40)`.
+An unavailable campaign voice uses the host's default, which starts as
+Heart. For other languages, GPU acceleration or a world hosted on Android,
+use an external speech service. Android players can join a table with
+built-in narration on another host.
+
 ### Kokoro-FastAPI, the default
 
 1. **Start the service.** With Docker:

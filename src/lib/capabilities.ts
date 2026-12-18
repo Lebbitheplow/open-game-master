@@ -13,6 +13,7 @@ import { isHarnessId } from "@/lib/harness/types";
 import { harnessImagesReady } from "@/lib/harness/images";
 import { soleListedModel } from "@/lib/model-registry/discovery";
 import type { StorySettings } from "@/lib/types";
+import { kokoroInstalled } from "@/lib/kokoro-install";
 import { isOpenAiHost, narrationModel, ttsBackend, type TtsBackend, type TtsProvider } from "@/lib/tts-backend";
 
 // What this server can actually do, derived from the same resolution the DM
@@ -40,7 +41,7 @@ export type Capabilities = {
   // host's name, so a table can see whether narration leaves the building.
   // needsModel: an OpenAI-kind server is there, but no model is picked and
   // it does not list exactly one, so nothing is read aloud.
-  tts: { configured: boolean; reachable: boolean; provider: TtsProvider; place: string; needsModel: boolean };
+  tts: { builtin?: boolean; configured: boolean; reachable: boolean; provider: TtsProvider; place: string; needsModel: boolean };
   // backend: which engine /api/stt will use; wantsWav: whether the browser
   // must send 16 kHz WAV instead of its own recording (the built-in engine).
   stt: { configured: boolean; backend: SttBackend; wantsWav: boolean };
@@ -689,8 +690,8 @@ export function ttsProbeUrl(kokoroBaseUrl: string): string {
 // Where a liveness GET goes for the narration backend. Kokoro-FastAPI has
 // /health beside its /v1; an OpenAI-kind server is asked for its model list,
 // which every one of them serves. OpenAI itself is key-gated and not probed.
-export function speechProbeUrl(backend: Pick<TtsBackend, "provider" | "v1">): string {
-  if (backend.provider === "off" || isOpenAiHost(backend.v1)) {
+export function speechProbeUrl(backend: Pick<TtsBackend, "provider" | "v1" | "builtin">): string {
+  if (backend.builtin || backend.provider === "off" || isOpenAiHost(backend.v1)) {
     return "";
   }
   return backend.provider === "kokoro" ? ttsProbeUrl(backend.v1.replace(/\/v\d+$/, "")) : `${backend.v1}/models`;
@@ -929,7 +930,7 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
       : configured || blankModel
       ? probeReachable(storyProbeUrl(settings, ollamaBase), Date.now(), storyHeaders)
       : Promise.resolve(false),
-    probeReachable(speechProbeUrl(speech), Date.now(), speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {}),
+    speech.builtin ? kokoroInstalled() : probeReachable(speechProbeUrl(speech), Date.now(), speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {}),
     probeReachable(imagesProbeUrl(settings.imageBackend, comfyBase, fluxBase)),
     whisperSwitchedOff(sttBase) ? Promise.resolve(false) : probeReachable(sttProbeUrl(sttBase)),
   ]);
@@ -997,7 +998,8 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
       // reads nothing aloud. OpenAI itself is ready when it has a key, like
       // the image backend; a server with an address counts as configured
       // when the admin or env named it, or when the default one answers.
-      configured:
+      ...(speech.builtin ? { builtin: true } : {}),
+      configured: speech.builtin ? ttsReachable :
         speech.provider === "off" || (speech.provider === "openai" && !speechModel)
           ? false
           : isOpenAiHost(speech.v1)

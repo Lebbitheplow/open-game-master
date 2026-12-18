@@ -1,12 +1,17 @@
 import { configValue, getGlobalConfig } from "@/lib/app-config";
 import { soleListedModel } from "@/lib/model-registry/discovery";
 import { openAiSpeechConfig } from "@/lib/openai-images";
+import { VOICES } from "@/lib/kokoro-assets";
+import { builtinVoice } from "@/lib/kokoro-logic";
+import { kokoroInstalled } from "@/lib/kokoro-install";
+import { speakKokoro } from "@/lib/kokoro";
 import { TTS_VOICES } from "@/lib/tts-voices";
 
 // Where narration is rendered (issue 89). One setting names the kind of
 // speech server, the way the text model's does, and everything else follows
 // from it:
 //
+//   builtin Kokoro on this host. It shares the Kokoro voice picker.
 //   kokoro  a Kokoro-FastAPI service, the shipped default at 127.0.0.1:8880.
 //   openai  any server that speaks OpenAI's /v1/audio/speech: OpenAI itself,
 //           or a local one (Kokoro-FastAPI, Speaches, openedai-speech, ...)
@@ -26,6 +31,7 @@ export type TtsProvider = "kokoro" | "openai" | "off";
 
 export type TtsBackend = {
   provider: TtsProvider;
+  builtin?: boolean;
   // The /v1 root: speech is POSTed to `${v1}/audio/speech`.
   v1: string;
   model: string;
@@ -81,6 +87,16 @@ export type TtsBackendInput = {
 };
 
 export function resolveTtsBackend(input: TtsBackendInput): TtsBackend {
+  if (input.provider === "builtin") {
+    return {
+      provider: "kokoro",
+      builtin: true,
+      v1: "",
+      model: "Kokoro-82M-v1.0-q8",
+      apiKey: "",
+      defaultVoice: builtinVoice(input.voice.trim()),
+    };
+  }
   const provider: TtsProvider = input.provider === "openai" || input.provider === "off" ? input.provider : "kokoro";
   if (provider === "openai") {
     const base = input.openaiUrl.trim() || OPENAI_DEFAULT_URL;
@@ -174,7 +190,12 @@ export function effectiveVoice(voice: string, backend: Pick<TtsBackend, "provide
 
 // Why a render failed, in words for the table (issue 88). Never the key, and
 // never more of an upstream body than a sentence.
-export function describeSpeechFailure(error: unknown, backend: Pick<TtsBackend, "provider" | "v1">): string {
+export function describeSpeechFailure(error: unknown, backend: Pick<TtsBackend, "provider" | "v1" | "builtin">): string {
+  if (backend.builtin) {
+    return kokoroInstalled()
+      ? "Built-in Kokoro could not read this passage."
+      : "Download built-in Kokoro in Admin > Speech first.";
+  }
   const where = backend.provider === "kokoro" ? "The Kokoro speech server" : "The speech server";
   if (error instanceof SpeechHttpError) {
     if (error.status === 401 || error.status === 403) {
@@ -346,6 +367,9 @@ export async function synthesizeSpeech(
   configured: TtsBackend = ttsBackend(),
   options: SpeechRequestOptions = {},
 ): Promise<Buffer> {
+  if (configured.builtin) {
+    return speakKokoro(input, builtinVoice(voice.trim(), configured.defaultVoice), speed);
+  }
   if (configured.provider === "off") {
     throw new Error("Narration is switched off on this server.");
   }
@@ -372,6 +396,7 @@ const VOICE_CACHE_MS = 60_000;
 // minute per address: every passage asks on an OpenAI-kind server, and the
 // picker asks whenever a settings panel opens.
 export async function serverVoices(backend: TtsBackend = ttsBackend(), fresh = false): Promise<{ ids: string[]; listed: boolean }> {
+  if (backend.builtin) return { ids: [...VOICES], listed: true };
   if (backend.provider === "off") {
     return { ids: [], listed: false };
   }

@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const bodySchema = z.object({
-  provider: z.enum(["", "kokoro", "openai", "off"]).default(""),
+  provider: z.enum(["", "kokoro", "builtin", "openai", "off"]).default(""),
   kokoroUrl: z.string().trim().max(500).default(""),
   baseUrl: z.string().trim().max(500).default(""),
   model: z.string().trim().max(200).default(""),
@@ -47,12 +47,12 @@ export async function POST(request: Request) {
       voice: form.voice,
     }),
   );
-  const endpoint = `${backend.v1}/audio/speech`;
+  const endpoint = backend.builtin ? "" : `${backend.v1}/audio/speech`;
   if (backend.provider === "off") {
     return Response.json({ ok: false, endpoint: "", error: t("Narration is switched off, so there is nothing to test.") });
   }
   const { ids, listed } = await serverVoices(backend, true);
-  const voice = form.voice || backend.defaultVoice || ids[0] || "";
+  const voice = backend.builtin ? backend.defaultVoice : form.voice || backend.defaultVoice || ids[0] || "";
   if (!voice) {
     return Response.json({
       ok: false,

@@ -6,6 +6,20 @@ Open Game Master is its own application, MIT licensed; see
 [LICENSE](../LICENSE). The parts of it that came from other projects are
 listed below, each under its own terms.
 
+## Optional local narration
+
+The host can download the English voices and quantized weights of
+[hexgrad's Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) from
+[ONNX Community](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
+(Apache-2.0). These assets are fetched separately.
+
+The local worker uses [ONNX Runtime](https://github.com/microsoft/onnxruntime)
+(MIT) and [phonemizer](https://github.com/xenova/phonemizer.js) (package
+metadata lists Apache-2.0), which uses [eSpeak NG](https://github.com/espeak-ng/espeak-ng).
+MP3 encoding uses [LAME](https://lame.sourceforge.net/) via the unmodified
+[@breezystack/lamejs module](https://github.com/shijinyu/lamejs) (LGPL-3.0).
+The worker loads these packages separately at runtime.
+
 ## Game rules data (SRD 5.1)
 
 The rules data in `src/lib/srd/` (skills, classes, races, backgrounds, and

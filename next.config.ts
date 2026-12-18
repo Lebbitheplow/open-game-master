@@ -182,6 +182,9 @@ const nextConfig: NextConfig = {
         outputFileTracingIncludes: {
           "/*": [
             "node_modules/better-sqlite3-multiple-ciphers/**/*",
+            "src/lib/kokoro-worker.mjs",
+            "node_modules/phonemizer/**/*",
+            "node_modules/@breezystack/lamejs/**/*",
             "node_modules/onnxruntime-node/package.json",
             "node_modules/onnxruntime-node/dist/**/*",
             "node_modules/onnxruntime-common/**/*",

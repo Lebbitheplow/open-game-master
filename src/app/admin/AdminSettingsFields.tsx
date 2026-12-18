@@ -43,7 +43,7 @@ export type MaskedConfig = {
     hasOpenaiApiKey: boolean;
   };
   speech: {
-    ttsProvider: "" | "kokoro" | "openai" | "off";
+    ttsProvider: "" | "builtin" | "kokoro" | "openai" | "off";
     kokoroUrl: string;
     ttsBaseUrl: string;
     ttsModel: string;

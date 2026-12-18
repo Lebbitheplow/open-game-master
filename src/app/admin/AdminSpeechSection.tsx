@@ -6,6 +6,7 @@ import { playSampleClip, sampleFailureText, type SampleClip } from "@/lib/sample
 import type { SampleFailure } from "@/lib/sample-clip-logic";
 import { ui } from "@/lib/ui";
 import { PageSection } from "@/components/PageShell";
+import { BuiltinKokoro } from "@/app/admin/BuiltinKokoro";
 import { BuiltinSpeechCard } from "@/app/admin/BuiltinSpeechCard";
 import { ModelChoiceField } from "@/app/admin/ModelChoice";
 import { blanks, SPEECH_MODELS, fromEnv } from "@/app/admin/model-blanks";
@@ -88,7 +89,7 @@ export function AdminSpeechSection({
 
   // What "Auto" means on this server right now.
   const envProvider: Exclude<Provider, ""> =
-    env.ttsProvider === "openai" || env.ttsProvider === "off" ? env.ttsProvider : "kokoro";
+    env.ttsProvider === "builtin" || env.ttsProvider === "openai" || env.ttsProvider === "off" ? env.ttsProvider : "kokoro";
   const provider = speech.ttsProvider || envProvider;
   const set = (patch: Partial<Speech>) => {
     setResult(null);
@@ -157,7 +158,7 @@ export function AdminSpeechSection({
             {
               value: "",
               label: t("Auto ({kind})", {
-                kind:
+                kind: envProvider === "builtin" ? t("Built-in Kokoro") :
                   envProvider === "openai"
                     ? t("OpenAI-compatible")
                     : envProvider === "off"
@@ -165,6 +166,7 @@ export function AdminSpeechSection({
                       : t("Kokoro"),
               }),
             },
+            { value: "builtin", label: t("Built-in Kokoro (English)") },
             { value: "kokoro", label: t("Kokoro-FastAPI (local)") },
             { value: "openai", label: t("OpenAI-compatible server") },
             { value: "off", label: t("Off: no narration on this server") },
@@ -232,6 +234,7 @@ export function AdminSpeechSection({
           <Field
             label={t("Default voice")}
             hint={
+              provider === "builtin" ? t("An English Kokoro voice or blend. Unknown voices use Heart.") :
               provider === "openai"
                 ? t("Used for the test, and whenever a campaign asks for a voice this server does not have. Blank = {blank}.", { blank: official ? t("alloy") : t("the first voice the server lists") })
                 : t("Used for the test. Blank = af_heart. Campaigns pick their own from the server's list, or type one.")
@@ -247,6 +250,7 @@ export function AdminSpeechSection({
           </Field>
         )}
       </div>
+      {provider === "builtin" ? <BuiltinKokoro /> : null}
       {narrationNeedsModel ? (
         <p role="status" className="mt-3 text-xs text-amber-300" data-needs-model>
           {t("No narration model is picked, so nothing is read aloud until you pick one.")}
@@ -255,6 +259,7 @@ export function AdminSpeechSection({
       <p className="mt-3 text-xs leading-5 text-stone-400">
         {provider === "off"
           ? t("No passage is read aloud and no text is sent anywhere. Campaigns that have Narration on are told it is off here.")
+          : provider === "builtin" ? t("Narration runs on this host's CPU. No passage text is sent to a speech service.")
           : provider === "kokoro"
             ? t("Each passage is sent as text to the Kokoro server at {host} and comes back as audio. It is not sent to the text model's server or anywhere else.", { host: host(kokoroAt) })
             : t("Each passage is sent as text to {host} and comes back as audio{billed}. It is not sent to the text model's server or anywhere else.", { host: host(openaiAt), billed: official ? t(", billed to the API key") : "" })}
