@@ -25,7 +25,7 @@ async function test(name, fn) {
     globalThis.__odmEmbedderFailure = undefined;
     globalThis.__odmEmbedderProgressAt = undefined;
     globalThis.__odmEmbedTasks = undefined;
-    configureEmbedTimeouts({ foregroundMs: 20_000, ceilingMs: 5 * 60_000 });
+    configureEmbedTimeouts({ foregroundMs: 20_000, ceilingMs: 5 * 60_000, maxMs: 60 * 60_000 });
   }
   passed += 1;
 }
@@ -84,6 +84,25 @@ await test("a load that stops moving is still declared hung at the ceiling", asy
   await wait(250);
   assert.match(String(globalThis.__odmEmbedderFailure?.error), /stopped answering/);
   assert.equal(globalThis.__odmEmbedTasks.running, false);
+});
+
+await test("a download that only trickles is declared hung once it has held the queue the longest a task may", async () => {
+  configureEmbedTimeouts({ ceilingMs: 100, maxMs: 300 });
+  globalThis.__odmEmbedderProgressAt = Date.now();
+  const ticking = setInterval(() => {
+    globalThis.__odmEmbedderProgressAt = Date.now();
+  }, 30);
+  try {
+    globalThis.__odmEmbedderPromise = new Promise(() => {});
+    void embed(["never"], { background: true }).catch(() => {});
+    await wait(200);
+    assert.equal(globalThis.__odmEmbedderFailure, undefined);
+    await wait(250);
+    assert.match(String(globalThis.__odmEmbedderFailure?.error), /stopped answering/);
+    assert.equal(globalThis.__odmEmbedTasks.running, false);
+  } finally {
+    clearInterval(ticking);
+  }
 });
 
 await test("a part names the process writing it", () => {
