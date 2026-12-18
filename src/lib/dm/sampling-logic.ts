@@ -209,6 +209,10 @@ const DROPPABLE_PARAMS = new Set([
   // The Responses API's encrypted reasoning, asked for on every call there
   // (src/lib/openai-responses.ts); a model without it names the field.
   "include",
+  // Who the call is for (src/lib/usage/attribution-logic.ts): a strict
+  // host that knows neither field still answers the turn.
+  "user",
+  "metadata",
 ]);
 
 // Pulls the offending field name out of a 4xx body so the caller can drop it

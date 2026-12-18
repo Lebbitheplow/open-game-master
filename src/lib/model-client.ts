@@ -43,6 +43,8 @@ import {
 import { serverEnv } from "@/lib/server-env";
 import { isPrivateBackendHost } from "@/lib/backend-host";
 import { chatTimings, chatUsage, ollamaUsage, type TokenUsage } from "@/lib/usage/parse";
+import { attributionFields } from "@/lib/usage/attribution-logic";
+import { currentUsageScope } from "@/lib/usage/scope";
 import { apiSpeedEligibility } from "@/lib/speed-tier";
 import { noteSpeed } from "@/lib/speed-status";
 import { DEFAULT_LOCAL_CONTEXT_TOKENS, knownLocalContextWindow, knownLocalModelParams } from "@/lib/text-models";
@@ -1375,6 +1377,18 @@ async function requestCustomMessageNow(
     if (options.slot !== undefined) {
       requestPayload.id_slot = options.slot;
     }
+    // Who the call is for, as labels a proxy can total cost by (issue
+    // #1412). Chat Completions only: the Responses route is OpenAI's own,
+    // whose dashboard already splits by key.
+    Object.assign(
+      requestPayload,
+      attributionFields({
+        scope: currentUsageScope(),
+        key: serverEnv("DB_ENCRYPTION_KEY"),
+        endpointKind: caps.kind,
+        task: options.meta?.task,
+      }),
+    );
   }
 
   if (speedWanted) {
