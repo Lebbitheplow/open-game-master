@@ -36,8 +36,46 @@ Notes:
 - A character's portrait is not sent to this backend as a reference: a scene
   with saved characters is painted from its prompt alone.
 - A picture waits its turn behind anything else that ComfyUI is painting.
+- Beside a local storyteller on the same machine a picture also waits for
+  the storyteller; see
+  [One machine for the storyteller and ComfyUI](#one-machine-for-the-storyteller-and-comfyui).
 - `COMFYUI_URL` in `.env.local` names the server for when the admin panel
   names none.
+
+### One machine for the storyteller and ComfyUI
+
+When a local storyteller and ComfyUI run on the same machine, a picture and a
+turn would otherwise work the graphics card at once. The server keeps them
+apart, and a turn never waits on a picture:
+
+- A picture starts once the storyteller has been quiet for a moment. A map or
+  a portrait asked for in the middle of a turn is painted when the turn is
+  done. A storyteller that never falls quiet still gets its pictures, after
+  three minutes.
+- The storyteller's upkeep between turns (summaries, memory) waits for a
+  picture being painted, for up to 90 seconds.
+- On one dedicated graphics card, a turn that starts while a picture is being
+  painted stops it, and it is painted again after the turn. A picture stopped
+  twice is painted through. When its pictures are done ComfyUI is asked to
+  move its models out of the card's memory (`POST /free`), so the storyteller
+  has that memory back.
+
+The two count as one machine when their addresses name the same host, or
+both name this server's own machine (`localhost`, `127.0.0.1`, one of its own
+addresses). A machine with one pool of memory for both (Apple silicon, AMD
+Strix Halo) does the first two and stops nothing. A storyteller behind an
+API, an agent program, or a storyteller on another machine changes nothing.
+
+One dedicated card for both is the slow way to run a table. A storyteller is
+sized to fill its card, so a picture model does not fit beside it, and each
+is moved out of the card's memory to make room for the other: turns and
+pictures both take longer. **Admin > Image generation** and the setup wizard
+say so when they see it. A second card, pictures from another machine or
+pictures from an API avoid it.
+
+Two containers on one card that reach each other by different names (`llama`
+and `comfyui` in one compose file) cannot be told for one machine. Name both
+by the host's own address and they are.
 
 ### Image models
 

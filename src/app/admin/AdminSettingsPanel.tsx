@@ -702,6 +702,10 @@ export function AdminSettingsPanel() {
         images={config.images}
         env={env}
         harness={config.harness}
+        storyteller={{
+          provider: config.text.provider || env.textProvider || "",
+          baseUrl: config.text.customBaseUrl || env.customBaseUrl || "",
+        }}
         phoneWorld={phoneWorld}
         openaiKey={openaiImageKey}
         onImages={(images) => setConfig({ ...config, images })}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ui } from "@/lib/ui";
 import { PageSection } from "@/components/PageShell";
 import type { ComfyModelReport, ComfyStatus } from "@/lib/comfyui";
+import type { CardSharing } from "@/lib/gpu-share-logic";
 import { CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
 import { checkpointModel, obviousComfyChoice, paintsHere } from "@/lib/image-models/curate";
 import { listWords, measuredLine } from "@/lib/image-models/describe";
@@ -35,7 +36,16 @@ const PRESET_PREFIX = "preset:";
 const CHECKPOINT_PREFIX = "checkpoint:";
 
 // What the last check of this ComfyUI found (src/lib/comfyui.ts comfyStatus).
-export type ComfyDiscovery = Pick<ComfyStatus, "checkpoints" | "models" | "hardware" | "device"> & { error: string | null };
+export type ComfyDiscovery = Pick<ComfyStatus, "checkpoints" | "models" | "hardware" | "device"> & {
+  error: string | null;
+  // How the storyteller stands to this ComfyUI; absent from a host older
+  // than the check.
+  sharing?: CardSharing;
+};
+
+// The storyteller a form has now, for that check: its provider and, for a
+// server at an address, the address.
+export type FormStoryteller = { provider: string; baseUrl: string };
 
 type Discovery = ComfyDiscovery & { url: string; revision: number };
 
@@ -113,14 +123,15 @@ export async function fetchComfyModels(
   t: (key: string, vars?: Record<string, string | number>) => string,
   url: string,
   signal: AbortSignal,
+  storyteller?: FormStoryteller,
 ): Promise<ComfyDiscovery> {
   const response = await fetch("/api/comfy", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ url }),
+    body: JSON.stringify({ url, ...(storyteller ? { storyteller } : {}) }),
     signal,
   });
-  const result = (await response.json()) as Partial<ComfyStatus>;
+  const result = (await response.json()) as Partial<ComfyStatus> & { sharing?: CardSharing };
   if (!response.ok || !result.ok) {
     return { checkpoints: [], models: [], hardware: null, device: null, error: result.error || t("Could not check ComfyUI.") };
   }
@@ -130,7 +141,25 @@ export async function fetchComfyModels(
     hardware: result.hardware ?? null,
     device: result.device ?? null,
     error: null,
+    ...(result.sharing ? { sharing: result.sharing } : {}),
   };
+}
+
+// Said where the storyteller and ComfyUI share one dedicated graphics card
+// (issue 1403). A card is filled by the storyteller it was sized for, so a
+// picture model beside it does not fit, and the two are moved in and out of
+// its memory: the admin is told turns and pictures are slower for it, and
+// what the server does about it (src/lib/comfy-beside-storyteller.ts).
+export function SharedCardNote({ sharing }: { sharing: CardSharing | undefined }) {
+  const t = useT();
+  if (sharing !== "card") return null;
+  return (
+    <p role="note" className="text-[11px] leading-4 text-amber-300 sm:col-span-2" data-shared-card>
+      {t(
+        "The storyteller and ComfyUI share one graphics card here. If its memory cannot hold both models at once, each is moved out to make room for the other, and turns and pictures are slower. A picture waits for the storyteller, and a turn that starts while one is being painted stops it; it is painted again after the turn.",
+      )}
+    </p>
+  );
 }
 
 // The line under the picker: what the check found for the model chosen.
@@ -176,14 +205,21 @@ function NoPictureModel() {
 function ComfyModelField({
   images,
   env,
+  storyteller,
   onChange,
 }: {
   images: Images;
   env: EnvDefaults;
+  storyteller?: FormStoryteller;
   onChange: (patch: Partial<Images>) => void;
 }) {
   const t = useT();
   const url = images.comfyUrl || env.comfyUrl;
+  // The storyteller by its two words, so the check is asked again when one
+  // changes and not on every render of the panel.
+  const told = Boolean(storyteller);
+  const provider = storyteller?.provider ?? "";
+  const baseUrl = storyteller?.baseUrl ?? "";
   const [revision, setRevision] = useState(0);
   const [discovery, setDiscovery] = useState<Discovery | null>(null);
 
@@ -191,7 +227,7 @@ function ComfyModelField({
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
       try {
-        const result = await fetchComfyModels(t, url, controller.signal);
+        const result = await fetchComfyModels(t, url, controller.signal, told ? { provider, baseUrl } : undefined);
         if (!controller.signal.aborted) setDiscovery({ url, revision, ...result });
       } catch {
         if (!controller.signal.aborted) {
@@ -203,7 +239,7 @@ function ComfyModelField({
       window.clearTimeout(timer);
       controller.abort();
     };
-  }, [url, revision]);
+  }, [url, revision, told, provider, baseUrl]);
 
   const current = discovery?.url === url && discovery.revision === revision ? discovery : null;
   const preset = images.comfyWorkflowPreset;
@@ -237,6 +273,7 @@ function ComfyModelField({
         </div>
       </div>
       {unpicked ? <NoPictureModel /> : null}
+      <SharedCardNote sharing={current?.sharing} />
       {current && !current.error ? (
         <div className="sm:col-span-2">
           <ComfyModelCatalog discovery={current} preset={preset} checkpoint={images.comfyCheckpoint} onPick={onChange} />
@@ -264,6 +301,7 @@ export function AdminImagesSection({
   images,
   env,
   harness,
+  storyteller,
   phoneWorld,
   openaiKey,
   onImages,
@@ -272,6 +310,9 @@ export function AdminImagesSection({
   images: Images;
   env: EnvDefaults;
   harness: MaskedConfig["harness"];
+  // The storyteller as the panel has it now, saved or not, so the ComfyUI
+  // check can say when one graphics card holds both.
+  storyteller?: FormStoryteller;
   // A phone cannot run ComfyUI or a FLUX worker.
   phoneWorld: boolean;
   openaiKey: string;
@@ -296,7 +337,7 @@ export function AdminImagesSection({
             placeholder={env.comfyUrl}
           />
         </Field>
-        <ComfyModelField images={images} env={env} onChange={set} />
+        <ComfyModelField images={images} env={env} storyteller={storyteller} onChange={set} />
       </div>
     ),
     flux: (

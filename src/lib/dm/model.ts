@@ -28,6 +28,7 @@ import { calibrationFor, noteRefusedInput, noteReportedInput } from "@/lib/dm/to
 import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { slotForOtherCall } from "@/lib/dm/prompt-snapshot";
 import { asInteractive, waitForInteractive } from "@/lib/dm/inference-gate";
+import { duringStorytellerCall, storytellerHost, waitForPictures } from "@/lib/gpu-share";
 import { currentModelTask } from "@/lib/usage/task-scope";
 import { afterFailure, afterSuccess, breakerOpen, CLOSED, type BreakerState } from "@/lib/dm/utility-breaker-logic";
 import { endpointKind } from "@/lib/dm/sampling-logic";
@@ -45,7 +46,11 @@ import type { StorySettings } from "@/lib/types";
 //   refused before it is sent with the numbers that say why;
 // - the measurements (src/lib/usage/model-calls.ts): one row per attempt;
 // - interactive work ahead of upkeep on a shared backend
-//   (src/lib/dm/inference-gate.ts).
+//   (src/lib/dm/inference-gate.ts);
+// - the machine a storyteller shares with ComfyUI (src/lib/gpu-share.ts):
+//   each call is counted while it runs, so a picture waits for it, and
+//   upkeep waits for a picture being painted there. A turn's call never
+//   waits.
 
 // Options this module reads and the transports never see.
 export type DmCallOptions = ChatRequestOptions & {
@@ -57,6 +62,11 @@ export type DmCallOptions = ChatRequestOptions & {
   fit?: { history?: { start: number; end: number }; protectFrom?: number; dropped?: number; headroomTokens?: number };
   // Upkeep that waits while a table's turn is calling the same backend.
   background?: boolean;
+  // The next turn's own first call, sent ahead (src/lib/dm/turn-warmup.ts):
+  // upkeep to another table's turn, but to a picture it is the turn, which
+  // may be waiting on it. It does not wait for a picture, and a picture on a
+  // card too small for both stops for it.
+  turnAhead?: boolean;
 };
 
 // What the call was sized to, for the turn's Context panel.
@@ -406,8 +416,10 @@ async function attempt(
         options.onDelta?.(text);
       }
     : undefined;
-  const { minOutputTokens: _min, fit: _fit, background: asked, ...transport } = options;
+  const { minOutputTokens: _min, fit: _fit, background: asked, turnAhead, ...transport } = options;
   const background = asked ?? scope?.background ?? false;
+  const upkeep = background && !turnAhead;
+  const host = storytellerHost(route);
   void _min;
   void _fit;
   // A model whose template thinks by effort and has no thinking switch
@@ -439,7 +451,11 @@ async function attempt(
   if (background) {
     waited = await waitForInteractive(route.key);
   }
-  const result = background ? await call() : await asInteractive(route.key, call);
+  if (upkeep) {
+    waited += await waitForPictures(host);
+  }
+  const counted = () => duringStorytellerCall(host, !upkeep, call);
+  const result = background ? await counted() : await asInteractive(route.key, counted);
   const durationMs = Date.now() - started - waited;
   const firstTokenMs = firstTokenAt ? firstTokenAt - started - waited : undefined;
 
