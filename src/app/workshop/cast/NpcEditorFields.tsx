@@ -11,6 +11,7 @@ import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { VoicePicker } from "@/components/VoicePicker";
 import { VoicePreviewButton } from "@/components/VoicePreviewButton";
+import type { Genre, TableLanguage } from "@/lib/schemas/game-settings-options";
 import {
   ATTITUDES,
   type GeneratableField,
@@ -72,6 +73,7 @@ export function NpcEditorFields({
   others,
   suggest,
   genre,
+  language,
   places = [],
   factions = [],
   knownBeforeOpen = false,
@@ -81,7 +83,8 @@ export function NpcEditorFields({
   graph: RelationGraph;
   others: string[];
   suggest: (field: GeneratableField) => ReactNode;
-  genre?: string | null;
+  genre?: Genre;
+  language?: TableLanguage;
   // The named places this world already has (the overworld's locations and
   // the geography lore), offered under the location field.
   places?: readonly string[];
@@ -276,6 +279,8 @@ export function NpcEditorFields({
           <GameIcon icon={{ kind: "glyph", key: "tab-ambience" }} size="size-7" />
           <span className="min-w-0 flex-1 sm:max-w-72">
           <VoicePicker
+            genre={genre}
+            language={language}
             label={t("Voice", { context: "voice.voice" })}
             value={draft.voice?.voiceId ?? ""}
             onChange={(voiceId) =>

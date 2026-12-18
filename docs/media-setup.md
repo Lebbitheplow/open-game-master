@@ -117,6 +117,24 @@ and you can leave the key field empty. Each picture is billed to that key.
    from the voices the service lists. Players mute, replay and set the volume
    for themselves.
 
+#### Picking and mixing Kokoro voices
+
+Open **Table settings → Narration and character voices** and turn on
+narration. For English campaigns the voice menu suggests voices for the
+genre, including a blend when both voices are available. A recommendation
+never replaces the narrator you picked.
+
+Choose **Mix voices…** in the voice menu, pick two voices in the same
+language and move the slider toward the voice you want to hear more of.
+Preview the sound, then choose **Use mix**. The narrator and each character
+keep their own pace. **Cancel** leaves the assigned voice alone.
+
+To use a mix again, give it a name and choose **Save favourite**. Open the
+mixer in **Character voices** or the workshop's NPC editor to load it.
+Favourites live on this device for this server. The table stores the
+actual voice formula, so removing a favourite leaves assigned voices intact.
+The **Custom voice…** field still accepts formulas typed by hand.
+
 ### Any OpenAI-compatible speech server
 
 Anything that answers OpenAI's `/v1/audio/speech` works: OpenAI itself, or a
