@@ -548,7 +548,7 @@ test("a chat model reads the rules as the system message, a fight's rules as the
   // fight's start and end.
   assert.ok(!after[0].content.includes(ENCOUNTER_RULES), "a fight's rules are in the system message");
   assert.equal(after[1].role, "user");
-  assert.ok(after[1].content.startsWith(ENCOUNTER_RULES.split("\n")[0]), "the fight's rules are not the message after the rules");
+  assert.ok(after[1].content.startsWith(`=== THIS FIGHT ===\n${ENCOUNTER_RULES.split("\n")[0]}`), "the fight's rules are not the message after the rules");
   assert.ok(after[1].content.split("\n").at(-1).startsWith("- FIGHT NARRATION: "), "and its narration line closes them");
   assert.equal(after[2].role, "user");
   assert.ok(after[2].content.startsWith(THIS_TURN_HEADING));

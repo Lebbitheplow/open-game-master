@@ -216,7 +216,7 @@ await test("After a turn that starts a fight, the next turn's first message and 
     await model.turn(world, "I hold my ground.", alden.id, alden.userId);
     assert.equal(model.requests[0].messages[0].content, warm.messages[0].content, "the next turn's first message is not the one sent ahead");
     assert.deepEqual(model.requests[0].tools, warm.tools, "the next turn's tools are not the ones sent ahead");
-    assert.match(String(model.requests[0].messages[1].content), /^Combat rules \(an encounter is active\):/, "the fight's rules are not the message after the rules");
+    assert.match(String(model.requests[0].messages[1].content), /^=== THIS FIGHT ===\nCombat rules \(an encounter is active\):/, "the fight's rules are not the message after the rules");
     // Nothing changed this turn: nothing more is sent ahead.
     await new Promise((resolve) => setTimeout(resolve, 100));
     assert.equal(model.requests.length, 1, "a warm-up went out with nothing to read ahead");
@@ -236,7 +236,7 @@ await test("After a turn that starts a fight, the next turn's first message and 
 // 123 and 79: the new tools under the old rules, then the new rules as the
 // turn ended.
 const fightBegan = (request) => request.messages.filter((message) => /^\[GAME STATE UPDATE\] A fight has begun\./.test(String(message.content))).length;
-const fightRulesAhead = (request) => /^Combat rules \(an encounter is active\):/.test(String(request.messages[1]?.content));
+const fightRulesAhead = (request) => /^=== THIS FIGHT ===\nCombat rules \(an encounter is active\):/.test(String(request.messages[1]?.content));
 await test("A fight that begins with an enemy up, or ends, mid-turn changes the tools only: the rules stay, the fight's are said once, the next turn carries them after the rules, and nothing is sent ahead.", async () => {
   await settleQueue(world.campaignId);
   await kit.endFight();

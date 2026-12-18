@@ -19,6 +19,15 @@ export const THIS_TURN_HEADING = "=== THIS TURN ===";
 // framing, so the part still reads as authoritative there.
 export const THIS_MOMENT_HEADING = "=== GAME STATE, THIS MOMENT (authoritative; never contradict) ===";
 
+// Opens a fight's own rules (src/lib/dm/prompt.ts fightRulesText). A chat
+// model reads them as a message of their own after the rules, and a turn whose
+// fight began mid-turn reads them after FIGHT_BEGUN_NOTE; the guard against a
+// blow landed in prose (src/lib/dm/engine-boundary.ts unrolledFigure) skips
+// both, as it skips the game state: the numbers in the rules (5 feet, DC 12,
+// a 20) are no figure the turn dealt.
+export const THIS_FIGHT_HEADING = "=== THIS FIGHT ===";
+export const FIGHT_BEGUN_NOTE = "[GAME STATE UPDATE] A fight has begun. Its rules hold until it ends:\n\n";
+
 // Closes the turn-to-turn part when a chat model reads it after the history:
 // the newest player line is then no longer the last thing the model reads,
 // and on the default local model (Qwen3.6-35B) that cost the roll on an

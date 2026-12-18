@@ -14,7 +14,7 @@
 
 import type { NarrationClaim } from "./claims-logic.ts";
 import type { MadeRoll } from "./rolls.ts";
-import { THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
+import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "../prompt-boundary.ts";
 import { textKey, WORD_CHAR } from "../language/text-logic.ts";
 import { splitParts } from "./action-parts-logic.ts";
 import { withoutLeadingStopWords } from "../language/language.ts";
@@ -931,12 +931,15 @@ export function unrolledFigure(
   for (const message of conversation) {
     // The game state is no table note: its numbers (hit points, the last
     // rolls) are not figures the turn dealt, wherever a chat model reads it
-    // (src/lib/dm/prompt.ts momentAfterHistory and stateAfterRules).
+    // (src/lib/dm/prompt.ts momentAfterHistory and stateAfterRules). Nor are
+    // the fight's rules, in their own message or the mid-turn note.
     if (
       message.role === "system" ||
       typeof message.content !== "string" ||
       message.content.startsWith(THIS_MOMENT_HEADING) ||
-      message.content.startsWith(THIS_TURN_HEADING)
+      message.content.startsWith(THIS_TURN_HEADING) ||
+      message.content.startsWith(THIS_FIGHT_HEADING) ||
+      message.content.startsWith(FIGHT_BEGUN_NOTE)
     ) {
       continue;
     }

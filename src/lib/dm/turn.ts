@@ -1,3 +1,4 @@
+import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
 import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -1983,7 +1984,6 @@ export function dmTurnTools(
   return shareSceneChoices(turnToolDefinitions(campaign, inEncounter, imageEnabled, leanTools));
 }
 
-const FIGHT_BEGUN_NOTE = "[GAME STATE UPDATE] A fight has begun. Its rules hold until it ends:\n\n";
 
 // The full set's one list for both sides of a fight (issue 1401), offered
 // where the window holds it (model-tuning-logic.ts steadyTools). The list
