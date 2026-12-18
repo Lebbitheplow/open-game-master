@@ -9,6 +9,7 @@
 import path from "node:path";
 import type { DataType } from "@huggingface/transformers";
 import { serverEnv } from "./server-env.ts";
+import { sweepAbandonedParts } from "./embedding-cache.ts";
 import { embeddingModelFor, type EmbeddingModelChoice } from "./language/server-language.ts";
 import type { TableLanguage } from "./schemas/game-settings-options.ts";
 
@@ -114,8 +115,10 @@ type EmbedTask = { run: () => Promise<void>; dropped?: boolean };
 // embedder that never answered held the turn, and every turn after it,
 // forever). Background indexing waits as long as it takes.
 const FOREGROUND_EMBED_TIMEOUT_MS = 20_000;
-// One task holding the serial queue longer than this has hung; the queue
-// moves on and the embedder is treated as failed (the load backoff below).
+// One task holding the serial queue this long with nothing moving has hung;
+// the queue moves on and the embedder is treated as failed (the load backoff
+// below). A download still taking bytes is moving: declared hung on a slow
+// line, a second download started beside it after the backoff.
 const EMBED_TASK_CEILING_MS = 5 * 60_000;
 
 declare global {
@@ -151,6 +154,8 @@ declare global {
   var __odmEmbedderPromise: Promise<Embedder> | undefined;
   var __odmEmbedderFailure: LoadFailure | undefined;
   var __odmEmbedTasks: { foreground: EmbedTask[]; background: EmbedTask[]; running: boolean } | undefined;
+  // When the model load last showed signs of life (a downloaded chunk).
+  var __odmEmbedderProgressAt: number | undefined;
 }
 
 // bufferToVector reads a stored vector of any other size as "not indexed
@@ -163,11 +168,24 @@ export function checkEmbeddingDim(modelId: string, size: number): void {
   }
 }
 
-async function loadEmbedder(): Promise<Embedder> {
+// Bytes of one model file arriving, for npm run fetch-model to show.
+export type EmbedDownloadProgress = { file: string; loaded: number; total: number };
+
+async function loadEmbedder(onDownload?: (progress: EmbedDownloadProgress) => void): Promise<Embedder> {
   const { pipeline, env } = await import("@huggingface/transformers");
   env.cacheDir = path.join(/*turbopackIgnore: true*/ process.cwd(), "models", "embeddings");
+  sweepAbandonedParts(env.cacheDir);
   const { id, dtype } = embeddingModel();
-  const pipe = (await pipeline("feature-extraction", id, { dtype })) as unknown as Embedder;
+  globalThis.__odmEmbedderProgressAt = Date.now();
+  const pipe = (await pipeline("feature-extraction", id, {
+    dtype,
+    progress_callback: (info) => {
+      globalThis.__odmEmbedderProgressAt = Date.now();
+      if (info.status === "progress") {
+        onDownload?.({ file: info.file, loaded: info.loaded, total: info.total });
+      }
+    },
+  })) as unknown as Embedder;
   const probe = await pipe(["probe"], { pooling: "mean", normalize: true });
   checkEmbeddingDim(id, probe.tolist()[0].length);
   return pipe;
@@ -220,6 +238,23 @@ function embedderPromise(now = Date.now()): Promise<Embedder> {
   ));
 }
 
+// The whole model download, however long it takes, for npm run fetch-model
+// and the backfill script (issue #1407: through embed() they had a turn's
+// 20 s, and a cold download died mid-file). Someone asked for this load, so
+// an earlier failure's backoff does not apply.
+export async function loadEmbeddingModel(onDownload?: (progress: EmbedDownloadProgress) => void): Promise<void> {
+  globalThis.__odmEmbedderFailure = undefined;
+  const loading = (globalThis.__odmEmbedderPromise ??= loadEmbedder(onDownload));
+  try {
+    await loading;
+  } catch (error) {
+    if (globalThis.__odmEmbedderPromise === loading) {
+      globalThis.__odmEmbedderPromise = undefined;
+    }
+    throw error;
+  }
+}
+
 function embedTasks() {
   return (globalThis.__odmEmbedTasks ??= { foreground: [], background: [], running: false });
 }
@@ -250,16 +285,26 @@ function pumpEmbedTasks() {
   };
   // A task that never settles (a model load that hung) would hold every
   // later embed behind it, in every campaign, for the life of the process.
-  const ceiling = setTimeout(() => {
-    console.error(
-      `[embeddings] an embed ran past ${Math.round(embedTimeouts().ceilingMs / 60_000)} minutes; the embedder is treated as failed and keyword search stands in until it loads again`,
-    );
-    globalThis.__odmEmbedderPromise = undefined;
-    const failures = (globalThis.__odmEmbedderFailure?.failures ?? 0) + 1;
-    globalThis.__odmEmbedderFailure = { at: Date.now(), failures, permanent: false, error: new Error("The embedding model stopped answering.") };
-    release();
-  }, embedTimeouts().ceilingMs);
-  ceiling.unref?.();
+  const { ceilingMs } = embedTimeouts();
+  let ceiling: ReturnType<typeof setTimeout> | undefined;
+  const watch = (delay: number) => {
+    ceiling = setTimeout(() => {
+      const still = Date.now() - (globalThis.__odmEmbedderProgressAt ?? 0);
+      if (still < ceilingMs) {
+        watch(ceilingMs - still);
+        return;
+      }
+      console.error(
+        `[embeddings] an embed made no progress for ${Math.round(ceilingMs / 60_000)} minutes; the embedder is treated as failed and keyword search stands in until it loads again`,
+      );
+      globalThis.__odmEmbedderPromise = undefined;
+      const failures = (globalThis.__odmEmbedderFailure?.failures ?? 0) + 1;
+      globalThis.__odmEmbedderFailure = { at: Date.now(), failures, permanent: false, error: new Error("The embedding model stopped answering.") };
+      release();
+    }, delay);
+    ceiling.unref?.();
+  };
+  watch(ceilingMs);
   void next.run().finally(() => {
     clearTimeout(ceiling);
     release();
