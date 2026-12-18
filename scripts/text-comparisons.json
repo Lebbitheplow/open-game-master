@@ -557,6 +557,7 @@
     "app/campaigns/[campaignId]/MessageContent.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MessageItem.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/OverworldPanel.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/OverworldAuthoring.tsx#str-eq": [["key",1,"UI: the Part of picker's fixed \"own\" choice (a place of its own)"]],
     "app/campaigns/[campaignId]/moment-parts.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MonsterFields.tsx#toUpperCase": [["display",2,"ability abbreviation and creature type shown"]],
     "app/campaigns/[campaignId]/MonsterHand.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

@@ -16,6 +16,7 @@ import {
   normalizeDistance,
   parentsByName,
   placeNamedInside,
+  placeRows,
   placeTree,
   regionRoutes,
   resolveParents,
@@ -131,6 +132,33 @@ test("A part reads by its short name under its place, and keeps its whole name w
   assert.equal(nameWithin("The Root Cellar", "Duskleaf Shrine"), "The Root Cellar");
   assert.equal(nameWithin("Hollowroot Vault", "Hollowroot Vault"), "Hollowroot Vault");
   assert.equal(nameWithin("Hollowroots", "Hollowroot"), "Hollowroots");
+});
+
+test("The area list and the region map's picker list each place with its parts under it, nearest first", () => {
+  const places = [
+    { id: "smithy", name: "Thornhollow Smithy", parentName: "Thornhollow Fair" },
+    { id: "vault", name: "Hollowroot Vault" },
+    { id: "fair", name: "Thornhollow Fair" },
+    { id: "entrance", name: "Hollowroot Vault Entrance Passage", parentName: "Hollowroot Vault" },
+    { id: "door", name: "The Sealed Door", parentName: "Hollowroot Vault Entrance Passage" },
+  ];
+  const rows = placeRows(places);
+  assert.deepEqual(
+    rows.map((row) => [row.location.id, row.depth, row.label]),
+    [
+      ["vault", 0, "Hollowroot Vault"],
+      ["entrance", 1, "Entrance Passage"],
+      ["door", 2, "The Sealed Door"],
+      ["fair", 0, "Thornhollow Fair"],
+      ["smithy", 1, "Thornhollow Smithy"],
+    ],
+  );
+  // A loop a rename made is cut, so every place is still listed once.
+  const looped = placeRows([
+    { id: "a", name: "Upper Hall", parentName: "Lower Hall" },
+    { id: "b", name: "Lower Hall", parentName: "Upper Hall" },
+  ]);
+  assert.deepEqual(looped.map((row) => row.location.id).sort(), ["a", "b"]);
 });
 
 // ---- which way and how far ----
