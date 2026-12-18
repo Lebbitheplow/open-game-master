@@ -141,6 +141,21 @@ export default {
     // The row fades in under the map; it is shot once it has.
     await eventually(async () => (await row.evaluate((node) => node.getAnimations({ subtree: true }).length)) === 0, { label: "the row settled" });
     await t.shot("region-place-row");
+    // The same row by day, read by axe there too, then back to the night.
+    const themeWas = await page.evaluate(() => {
+      const was = document.documentElement.dataset.theme ?? "";
+      document.documentElement.dataset.theme = "light";
+      document.documentElement.style.colorScheme = "light";
+      return was;
+    });
+    await page.waitForTimeout(400);
+    await t.shot("region-place-row-day");
+    const dayViolations = await axeViolations(page, `${root}[data-testid="region-place-actions"]`);
+    check(!dayViolations.length, `the row passes axe by day: ${JSON.stringify(dayViolations).slice(0, 400)}`);
+    await page.evaluate((was) => {
+      document.documentElement.dataset.theme = was;
+      document.documentElement.style.colorScheme = was === "light" ? "light" : "dark";
+    }, themeWas);
     await t.tap(smithyPart);
     const fromRegion = visible(page.locator('[data-testid="place-part-of"]'));
     await eventually(() => fromRegion.count(), { label: "the picker from the region map" });
