@@ -2682,6 +2682,8 @@
     "lib/dm/zone-walls.ts#first": [["key",1,"a wall section's first cell"]],
     "lib/dm/zone-walls.ts#whole": [["identity",1,"walls by whole spell key"]],
     "lib/dm/zone-walls.ts#whole-single": [["key",1,"damage type keys"]],
+    "lib/embedding-cache.ts#number": [["key",1,"the writer's process id read out of a download part's file name"]],
+    "lib/embedding-cache.ts#partial": [["key",1,"a download part's file name as transformers.js writes it (<file>.tmp.<pid>.<random>): a path in the model cache, never a record's name"]],
     "lib/embeddings.ts#first": [["key",1,"a probe vector's length"]],
     "lib/embeddings.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/embeddings.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"cache keys"]],
