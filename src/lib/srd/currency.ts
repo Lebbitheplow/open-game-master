@@ -221,6 +221,34 @@ export function coinMove(delta: unknown, coins: unknown, t: T = enT): CoinMove {
     : { problem: `"${written}" does not say gain or spend: write "-${written}" to spend it or "+${written}" to gain it` };
 }
 
+// The coin a modify_gold reason names when it names a coin and none of them
+// is gold, in English, German, French or Spanish: "Kara findet 3
+// Kupfermünzen" is "cp". A whole-gold delta sent with such a reason moved
+// gold: Qwen found three copper and paid three gold (play-test 2026-12-18).
+// Null when the words name gold, or no coin at all.
+// Whole words by Unicode letters, so a code ("cp") is not read inside a word.
+const coinWords = (body: string) => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${body})(?![\\p{L}\\p{N}_])`, "iu");
+const OTHER_COINS: Array<[string, RegExp]> = [
+  ["cp", coinWords("copper|cp|kupfer\\p{L}*|cuivre|cobre")],
+  ["sp", coinWords("silver|sp|silber\\p{L}*|argent|plata")],
+  ["ep", coinWords("electrum|ep|elektrum\\p{L}*|électrum|electro")],
+  ["pp", coinWords("platinum|pp|platin\\p{L}*|platine|platino")],
+];
+const GOLD_WORDS = coinWords("gold\\p{L}*|gp|gm|po|mo|oro|d['’]or|\\p{L}*gold\\p{L}*");
+
+export function otherCoinNamed(reason: unknown): string | null {
+  const text = String(reason ?? "");
+  if (GOLD_WORDS.test(text)) {
+    return null;
+  }
+  for (const [code, words] of OTHER_COINS) {
+    if (words.test(text)) {
+      return code;
+    }
+  }
+  return null;
+}
+
 export type PurseChange = {
   purse: Purse;
   // What actually moved, in copper. Smaller than the request when the purse

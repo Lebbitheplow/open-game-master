@@ -2809,6 +2809,7 @@
     "lib/srd/genre-b-conditions.ts#str-list": [["key",2,"damage types the registry rows resist (engine vocabulary)"]],
     "lib/dm/genre-b-post-apocalyptic-blows.ts#str-list": [["key",1,"the elemental damage type ids Rapid Adaptation answers (engine vocabulary)"]],
     "lib/srd/authored-effects-genre-b-post-apocalyptic.ts#str-list": [["key",3,"damage and creature-type ids of the post-apocalyptic rows (engine vocabulary)"]],
+    "lib/srd/currency.ts#RegExp i": [["english-extra",1,"the coin words of English, German, French and Spanish in a modify_gold reason (otherCoinNamed): a whole-gold delta whose reason names only copper, silver, electrum or platinum is asked for again in the coins' codes (play-test 2026-12-18); a miss moves the delta as before"]],
     "lib/srd/currency.ts#str-list": [["key",2,"coin denominations"]],
     "lib/srd/currency.ts#toLowerCase": [["key",1,"coin denominations in a price"]],
     "lib/srd/dc.ts#str-list": [["key",1,"difficulty tiers (the schema's enum)"]],
