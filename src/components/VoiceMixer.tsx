@@ -6,6 +6,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { VoicePreviewButton } from "@/components/VoicePreviewButton";
+import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { pageOrigin } from "@/lib/navigation";
 import { TABLE_LANGUAGE_NAMES } from "@/lib/schemas/game-settings-options";
@@ -73,7 +74,7 @@ export function VoiceMixer({ initial, voices, label, apply, close }: {
   function save() {
     const title = name.trim();
     if (!title) return;
-    if (saved.some((v) => v.name.toLowerCase() === title.toLowerCase())) {
+    if (saved.some((v) => textKey(v.name) === textKey(title))) {
       setError(t("That name is already saved. Choose a different name."));
       return;
     }
