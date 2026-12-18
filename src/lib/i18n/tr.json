@@ -1,5 +1,14 @@
 {
   "messages": {
+    "GM halted, context preserved": "OY durdu, tur korundu",
+    "Retry the turn": "Turu tekrar dene",
+    "Picking the thread back up...": "OY kaldığı yerden devam ediyor...",
+    "Send the GM back into this turn with everything it already had": "OY'yi elindeki her şeyle bu tura geri gönder",
+    "The party lead can send the GM back in from here.": "Grup lideri OY'yi buradan devam ettirebilir.",
+    "Could not restart that turn.": "Bu tur yeniden başlatılamadı.",
+    "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "Model aynı uzun bölümü tekrarlamaya başladı, bu yüzden üretim durduruldu. Turu tekrar dene.",
+    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "Oyun Yöneticisi bu turu anlatmak yerine önceki bir bölümü tekrarladı, bu yüzden durduruldu. Turu tekrar dene.",
+    "The model repeated its narration and this turn was stopped.": "Model anlatımını tekrarladı ve bu tur durduruldu.",
     " Anything still owed is asked for on the {step} step.": " Kalan seçimler {step} adımında istenir.",
     " and ": " ve ",
     " and {count} more": " ve {count} tane daha",

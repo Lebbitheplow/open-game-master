@@ -1,5 +1,14 @@
 {
   "messages": {
+    "GM halted, context preserved": "GM 已暂停，本回合已保留",
+    "Retry the turn": "重试本回合",
+    "Picking the thread back up...": "GM 正在接着讲...",
+    "Send the GM back into this turn with everything it already had": "让 GM 带着已有的一切回到本回合",
+    "The party lead can send the GM back in from here.": "队伍领队可以从这里让 GM 继续。",
+    "Could not restart that turn.": "无法重新开始该回合。",
+    "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "模型开始重复同一大段内容，因此已停止生成。请重试本回合。",
+    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "GM 重复了之前的段落，而没有讲述本回合，因此已停止。请重试本回合。",
+    "The model repeated its narration and this turn was stopped.": "模型重复了它的叙述，本回合已停止。",
     "Star on GitHub": "在 GitHub 上点星",
     "Join us on Discord": "加入我们的 Discord",
     "Open Game Master on GitHub": "GitHub 上的 Open Game Master",

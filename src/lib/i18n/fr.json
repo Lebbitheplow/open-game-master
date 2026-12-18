@@ -1,5 +1,14 @@
 {
   "messages": {
+    "GM halted, context preserved": "MJ arrêté, le tour est conservé",
+    "Retry the turn": "Relancer le tour",
+    "Picking the thread back up...": "Le MJ reprend le fil...",
+    "Send the GM back into this turn with everything it already had": "Renvoyer le MJ dans ce tour avec tout ce qu’il avait déjà",
+    "The party lead can send the GM back in from here.": "Le chef de groupe peut relancer le MJ d’ici.",
+    "Could not restart that turn.": "Impossible de relancer ce tour.",
+    "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "Le modèle a commencé à répéter le même long passage, la génération a donc été arrêtée. Relance le tour.",
+    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "Le meneur de jeu a répété un passage précédent au lieu de raconter ce tour, il a donc été arrêté. Relance le tour.",
+    "The model repeated its narration and this turn was stopped.": "Le modèle a répété sa narration et ce tour a été arrêté.",
     "Unlink it": "Délier",
     "Made {made} of {total}. One was not made: each can be retried on its own below.": "{made} créés sur {total}. Un n’a pas été créé : chacun peut être relancé seul ci-dessous.",
     ". Nothing is made yet.": ". Rien n’est fait encore.",

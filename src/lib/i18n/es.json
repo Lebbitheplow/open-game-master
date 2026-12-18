@@ -1,5 +1,14 @@
 {
   "messages": {
+    "GM halted, context preserved": "GM detenido, el turno se conserva",
+    "Retry the turn": "Repetir el turno",
+    "Picking the thread back up...": "El GM retoma el hilo...",
+    "Send the GM back into this turn with everything it already had": "Devolver al GM a este turno con todo lo que ya tenía",
+    "The party lead can send the GM back in from here.": "El líder del grupo puede hacer que el GM continúe desde aquí.",
+    "Could not restart that turn.": "No se pudo reiniciar ese turno.",
+    "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "El modelo empezó a repetir el mismo pasaje largo, así que se detuvo la generación. Repite el turno.",
+    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "El director de juego repitió un pasaje anterior en lugar de narrar este turno, así que se detuvo. Repite el turno.",
+    "The model repeated its narration and this turn was stopped.": "El modelo repitió su narración y este turno se detuvo.",
     "Unlink it": "Desvincularlo",
     "Made {made} of {total}. One was not made: each can be retried on its own below.": "Se crearon {made} de {total}. Uno no se creó: cada uno se puede reintentar por separado más abajo.",
     ". Nothing is made yet.": ". Todavía no se ha creado nada.",

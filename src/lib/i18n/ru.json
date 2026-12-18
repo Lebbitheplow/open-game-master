@@ -1,5 +1,14 @@
 {
   "messages": {
+    "GM halted, context preserved": "Мастер остановлен, ход сохранён",
+    "Retry the turn": "Повторить ход",
+    "Picking the thread back up...": "Мастер продолжает с того же места...",
+    "Send the GM back into this turn with everything it already had": "Вернуть Мастера в этот ход со всем, что у него уже было",
+    "The party lead can send the GM back in from here.": "Руководитель группы может отсюда вернуть Мастера в игру.",
+    "Could not restart that turn.": "Не удалось перезапустить этот ход.",
+    "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "Модель начала повторять один и тот же длинный отрывок, поэтому генерация остановлена. Повтори ход.",
+    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "Мастер повторил прежний отрывок вместо того, чтобы описать этот ход, поэтому ход остановлен. Повтори ход.",
+    "The model repeated its narration and this turn was stopped.": "Модель повторила своё повествование, и этот ход остановлен.",
     "": "",
     " (+1 {ability})": " (+1 к {ability})",
     " (Fast is set, but this connection has no Fast tier, so none is asked for)": " (выбран Fast, но у этого подключения нет ускоренного режима, поэтому он не запрашивается)",

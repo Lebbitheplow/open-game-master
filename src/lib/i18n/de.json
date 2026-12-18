@@ -1,5 +1,14 @@
 {
   "messages": {
+    "GM halted, context preserved": "SL angehalten, der Zug bleibt erhalten",
+    "Retry the turn": "Zug wiederholen",
+    "Picking the thread back up...": "Der SL macht weiter...",
+    "Send the GM back into this turn with everything it already had": "Den SL mit allem, was er schon hatte, zurück in diesen Zug schicken",
+    "The party lead can send the GM back in from here.": "Die Gruppenleitung kann den SL von hier aus weitermachen lassen.",
+    "Could not restart that turn.": "Dieser Zug konnte nicht neu gestartet werden.",
+    "The model began repeating the same long passage, so generation was stopped. Retry the turn.": "Das Modell hat begonnen, denselben langen Abschnitt zu wiederholen, deshalb wurde die Ausgabe gestoppt. Wiederhole den Zug.",
+    "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn.": "Der Spielleiter hat einen früheren Abschnitt wiederholt, statt diesen Zug zu erzählen, deshalb wurde er gestoppt. Wiederhole den Zug.",
+    "The model repeated its narration and this turn was stopped.": "Das Modell hat seine Erzählung wiederholt, deshalb wurde dieser Zug gestoppt.",
     "The turning year": "Das Jahr im Wandel",
     "Twelve months": "Zwölf Monate",
     "Just count the days": "Nur die Tage zählen",
