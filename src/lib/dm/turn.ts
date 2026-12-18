@@ -204,7 +204,7 @@ import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-err
 import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { clearWatchAnswered, isHeldPark, markWatchAnswered, runHeld, watchStopOf } from "@/lib/dm/held-call";
-import { callAwaitsAnswer } from "@/lib/dm/retry-turn-logic";
+import { callAwaitsAnswer, callsGoUnnamed, tableRollNews } from "@/lib/dm/retry-turn-logic";
 import { backstopTurn, backstopWaiting } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
 import { deedRefusal } from "@/lib/dm/deed-guard";
@@ -1474,6 +1474,11 @@ export function pendingRollAnswer(pending: PendingRoll, roll: StoredRoll) {
   };
 }
 
+type RollAnswer = ReturnType<typeof pendingRollAnswer>;
+// A to-hit roll's answer with the damage roll its hit asked for
+// (answerLandedCards).
+type TableRollAnswer = RollAnswer & { damageRoll?: Omit<RollAnswer, "note"> & { note?: undefined } };
+
 // What a landed roll card answers the model with: the one reading, taken by
 // a turn that resumes and by a retry alike (answerLandedCards below, issue
 // #1073). A card that held its whole call (src/lib/dm/held-call.ts) answers
@@ -1516,7 +1521,16 @@ function handCallAnswer(turn: DmTurn, pending: PendingRoll, content: string): bo
 // answer, written when it parked with the parts that needed no roll, takes
 // each roll in the part's place, so the call has one answer, as the API
 // requires.
-function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<typeof pendingRollAnswer>): boolean {
+//
+// A card that names no call answers none: the initiative a fight asks for
+// before the model has spoken, a damage roll told apart from its to-hit
+// roll. A tool message is an answer to a call, and a strict backend (OpenAI,
+// Anthropic behind LiteLLM) refuses the whole request for one that names
+// none, where llama.cpp takes it: every such roll halted the turn there with
+// a 400, and Retry sent the same message again (issue 1417). It is told as
+// the moment's news instead, unless the backend itself sends calls with no
+// id and so reads an answer by its place.
+function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: TableRollAnswer): boolean {
   // A card the AI's fight sent when it opened: the call that opened it was
   // answered then, and the total joins that answer (initiative-cards-logic.ts).
   const opened =
@@ -1527,12 +1541,6 @@ function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<t
       : undefined;
   if (opened && typeof opened.content === "string" && pending.characterId) {
     opened.content = fillInitiativeCard(opened.content, pending.characterId, answer);
-    return true;
-  }
-  // A card the turn sent before the model first spoke (openTurn) answers
-  // no call of the model's, so the total reaches it as the moment's news.
-  if (pending.kind === "initiative" && !pending.toolCallId && !turn.conversation.some((message) => message.role === "assistant")) {
-    turn.conversation.push({ role: "user", content: `[GAME STATE UPDATE] Initiative rolled at the table: ${JSON.stringify(answer)}` });
     return true;
   }
   // The call whose parts wait on this roll: a tool answer of its id that
@@ -1552,15 +1560,33 @@ function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<t
     waiting.content = JSON.stringify(content);
     return true;
   }
-  if (pending.toolCallId && !callAwaitsAnswer(turn.conversation, pending.toolCallId)) {
-    return false;
+  if (pending.toolCallId) {
+    if (!callAwaitsAnswer(turn.conversation, pending.toolCallId)) {
+      return false;
+    }
+    turn.conversation.push({ role: "tool", tool_call_id: pending.toolCallId, content: JSON.stringify(answer) });
+    return true;
   }
-  turn.conversation.push({
-    role: "tool",
-    ...(pending.toolCallId ? { tool_call_id: pending.toolCallId } : {}),
-    content: JSON.stringify(answer),
-  });
+  if (callsGoUnnamed(turn.conversation)) {
+    turn.conversation.push({ role: "tool", content: JSON.stringify(answer) });
+    return true;
+  }
+  // The history a prompt opens with holds the GM's earlier messages as the
+  // assistant's, so "the model has not spoken yet" is no test of whether a
+  // call waits: a fight opened outside a model call (issue 503) sent its
+  // initiative as a tool message whenever the GM had ever spoken.
+  turn.conversation.push({ role: "user", content: tableRollNews(pending.kind, JSON.stringify(answer)) });
   return true;
+}
+
+// The damage roll a to-hit roll's hit (or a spell's graze) asked of its
+// player, among the turn's cards: it carries the to-hit roll's id
+// (pc-attack-parked.ts parkDamage).
+function damageCardOf(toHit: PendingRoll, pendings: readonly PendingRoll[]): PendingRoll | null {
+  if (toHit.kind !== "attack" || !toHit.rollId) {
+    return null;
+  }
+  return pendings.find((entry) => entry.kind === "damage" && !entry.toolCallId && (entry.attack as AttackRecord | null)?.toHitRollId === toHit.rollId) ?? null;
 }
 
 // Hands the turn's conversation the answer of each landed card it has not
@@ -1580,6 +1606,14 @@ function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<t
 // A card whose answer has no place in the conversation is left unlisted and
 // untold, as it was before: a turn halted from its stored row can hold a
 // card for a call the row never recorded.
+//
+// A hit's damage roll has no call of its own: the attack's call is answered
+// by its to-hit roll, and a call takes one answer. The damage rides in that
+// answer as `damageRoll`, so the model reads the hit and what it did
+// together, as the server's dice answer an attack. It used to follow as a
+// tool message with no id (issue 1417, above handRollAnswer). Told alone only
+// when its to-hit roll was answered on an earlier pass (a retry made between
+// the two rolls).
 export function answerLandedCards(turn: DmTurn, pendings: readonly PendingRoll[]) {
   for (const pending of pendings) {
     if (turn.answeredPendingIds.includes(pending.id)) {
@@ -1589,8 +1623,21 @@ export function answerLandedCards(turn: DmTurn, pendings: readonly PendingRoll[]
     if (!told) {
       continue;
     }
-    if ("call" in told ? handCallAnswer(turn, pending, told.call) : handRollAnswer(turn, pending, told.roll)) {
+    if ("call" in told) {
+      if (handCallAnswer(turn, pending, told.call)) {
+        turn.answeredPendingIds.push(pending.id);
+      }
+      continue;
+    }
+    const damage = damageCardOf(pending, pendings);
+    const blow = damage && !turn.answeredPendingIds.includes(damage.id) ? cardAnswer(damage) : null;
+    // The part's own note says how to narrate the roll; once is enough.
+    const damageRoll = blow && "roll" in blow ? { ...blow.roll, note: undefined } : null;
+    if (handRollAnswer(turn, pending, damageRoll ? { ...told.roll, damageRoll } : told.roll)) {
       turn.answeredPendingIds.push(pending.id);
+      if (damage && damageRoll) {
+        turn.answeredPendingIds.push(damage.id);
+      }
     }
   }
 }

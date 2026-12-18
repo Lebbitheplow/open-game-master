@@ -4,13 +4,17 @@ import assert from "node:assert/strict";
 import {
   assistantTextOf,
   callAwaitsAnswer,
+  callsGoUnnamed,
   carriedDirectorBlock,
   checkRetryEligible,
   danglingToolCallIds,
+  orphanAnswersAsNews,
   promptOutgrown,
   retryCallIndex,
   rewindHaltedCall,
+  tableRollNews,
 } from "../src/lib/dm/retry-turn-logic.ts";
+import { chatShapeErrors } from "./lib/strict-chat-shape.mjs";
 
 let passed = 0;
 function test(name, fn) {
@@ -162,7 +166,57 @@ test("a call awaits its answer while the conversation holds more calls of its id
   assert.equal(callAwaitsAnswer([null, undefined, { role: "assistant", content: "", tool_calls: "not an array" }], "call_0"), false);
 });
 
+// Issue 1417: up to 0.47.2 a player's damage roll went into the conversation
+// as a tool message with no tool_call_id, and a strict backend refused the
+// request for it, on the turn and on every Retry of it.
+test("a stored tool answer that names no call is told as news, after the answers it sat among", () => {
+  const asks = { role: "assistant", content: "", tool_calls: [{ id: "call_1" }, { id: "call_2" }] };
+  const first = { role: "tool", tool_call_id: "call_1", content: '{"attacks":[{"total":19}]}' };
+  const orphan = { role: "tool", content: '{"total":8,"combat":"The server already applied this 8 damage."}' };
+  const second = { role: "tool", tool_call_id: "call_2", content: "{}" };
+  const note = { role: "user", content: "[System] The previous attempt was interrupted." };
+  const stored = [{ role: "system", content: "rules" }, { role: "user", content: "I swing." }, asks, first, orphan, second, note];
+  assert.notDeepEqual(chatShapeErrors(stored), [], "the stored turn is one a strict backend refuses");
+
+  const repaired = orphanAnswersAsNews(stored);
+  const told = { role: "user", content: `[GAME STATE UPDATE] A roll made at the table: ${orphan.content}` };
+  assert.deepEqual(repaired, [stored[0], stored[1], asks, first, second, told, note]);
+  assert.deepEqual(chatShapeErrors(repaired), [], "a strict backend takes the repaired one");
+  assert.equal(stored.length, 7, "the stored conversation is not changed in place");
+  // Repaired once: a second retry adds nothing.
+  assert.deepEqual(orphanAnswersAsNews(repaired), repaired);
+});
+
+test("an orphan answer at the end of the conversation is still told", () => {
+  const orphan = { role: "tool", content: '{"total":8}' };
+  assert.deepEqual(orphanAnswersAsNews([{ role: "user", content: "I swing." }, orphan]), [
+    { role: "user", content: "I swing." },
+    { role: "user", content: '[GAME STATE UPDATE] A roll made at the table: {"total":8}' },
+  ]);
+});
+
+test("a backend whose calls carry no id keeps its answers by place", () => {
+  const unnamed = [
+    { role: "assistant", content: "", tool_calls: [{ function: { name: "pc_attack" } }] },
+    { role: "tool", content: '{"attacks":[{"total":19}]}' },
+    { role: "tool", content: '{"total":8}' },
+  ];
+  assert.equal(callsGoUnnamed(unnamed), true);
+  assert.deepEqual(orphanAnswersAsNews(unnamed), unnamed);
+  assert.equal(callsGoUnnamed([{ role: "assistant", content: "", tool_calls: [{ id: "call_1" }] }]), false);
+  assert.equal(callsGoUnnamed([{ role: "assistant", content: "The GM's earlier line." }, { role: "user", content: "I climb." }]), false);
+  assert.equal(callsGoUnnamed([null, undefined, { role: "assistant", content: "", tool_calls: "not an array" }]), false);
+});
+
+test("a roll that answers no call is told by its kind", () => {
+  assert.equal(tableRollNews("initiative", '{"total":14}'), '[GAME STATE UPDATE] Initiative rolled at the table: {"total":14}');
+  assert.equal(tableRollNews("damage", '{"total":8}'), '[GAME STATE UPDATE] Damage rolled at the table: {"total":8}');
+  assert.equal(tableRollNews("skill_check", '{"total":11}'), '[GAME STATE UPDATE] A roll made at the table: {"total":11}');
+});
+
 test("malformed conversations do not throw", () => {
+  assert.deepEqual(orphanAnswersAsNews([]), []);
+  assert.deepEqual(orphanAnswersAsNews([null, undefined]), [null, undefined]);
   assert.deepEqual(danglingToolCallIds([]), []);
   assert.deepEqual(danglingToolCallIds([null, undefined]), []);
   assert.deepEqual(
