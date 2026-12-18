@@ -8,7 +8,7 @@
 // Used up when used: a potion, a scroll, food, a torch, a flask thrown, a
 // pinch of dust. They win over the durable words, so an Oil of Sharpness or
 // a Scroll of Fireball counts down and a Necklace of Fireballs does not.
-const CONSUMABLE = /\b(potions?|scrolls?|oils?|elixirs?|philters?|draughts?|vials?|flasks?|rations?|food|water|waterskin|torch(?:es)?|candles?|antitoxin|acid|alchemist'?s? fire|holy water|ball bearings|caltrops|chalk|incense|dust|beads?|pills?|salves?|ointments?|herbs?|berry|berries|bread|meat|ale|wine|arrows?|bolts?|bullets?|needles?|darts?|javelins?|daggers?|tinderbox|matches|smoke|grenade|bomb)\b/i;
+const CONSUMABLE = /\b(potions?|scrolls?|oils?|elixirs?|philters?|draughts?|vials?|flasks?|rations?|food|water|waterskin|torch(?:es)?|candles?|antitoxin|acid|alchemist'?s? fire|holy water|ball bearings|caltrops|chalk|incense|dust|beads?|pills?|salves?|ointments?|herbs?|berry|berries|bread|meat|ale|wine|arrows?|bolts?|bullets?|needles?|darts?|javelins?|daggers?|matches|smoke|grenade|bomb)\b/i;
 // Worn, wielded or kept, never used up: a wand spends charges, a Bag of
 // Holding holds things, a ring is worn.
 const DURABLE = /\b(cases?|tubes?|quivers?|wands?|staffs?|staves|rods?|rings?|amulets?|cloaks?|capes?|mantles?|robes?|boots|slippers|bags?|belts?|bracers|gauntlets|gloves|helms?|circlets?|headbands?|crowns?|orbs?|figurines?|decks?|horns?|lanterns?|lamps?|mirrors?|necklaces?|periapts?|medallions?|brooches?|pipes|carpets?|brooms?|instruments?|lyres?|drums?|books?|tomes?|manuals?|stones?|gems?|cubes?|spheres?|chimes?|goggles|lenses|eyes of|cap of|hat of|portable hole|rope of|apparatus|armou?r|shields?)\b/i;
@@ -17,8 +17,12 @@ const DURABLE = /\b(cases?|tubes?|quivers?|wands?|staffs?|staves|rods?|rings?|am
 // SRD 5.1 Adventuring Gear used again and again, never used up: manacles
 // bind, a hunting trap is set and reset, a climber's kit anchors its user
 // (issue #570, EQP-23: use_item deleted them), and the tools that work the
-// same way.
-const DURABLE_GEAR = /\b(manacles|hunting traps?|climber'?s kits?|block and tackle|crowbars?|grappling hooks?|spyglass(?:es)?|magnifying glass(?:es)?|hourglass(?:es)?|ram, portable|portable rams?|shovels?|pick, miner'?s|miner'?s picks?|ladders?|poles?)\b/i;
+// same way. So is camp and travel gear: a blanket wrapped round a hand, a
+// rope tied off, a tinderbox struck, a hammer swung are all there afterwards
+// (play-test 2026-12-18: use_item Blanket took the blanket out of the pack
+// for good). A tinderbox lights a fire again and again; nothing in SRD 5.1
+// uses it up.
+const DURABLE_GEAR = /\b(manacles|hunting traps?|climber'?s kits?|block and tackle|crowbars?|grappling hooks?|spyglass(?:es)?|magnifying glass(?:es)?|hourglass(?:es)?|ram, portable|portable rams?|shovels?|pick, miner'?s|miner'?s picks?|ladders?|poles?|blankets?|bedrolls?|rope, (?:hempen|silk)|backpacks?|sacks?|tents?|tinderbox(?:es)?|mess kits?|hammers?|hammer, sledge|pot, iron|buckets?|chain \(10 feet|locks?|bells?|signal whistles?|whetstones?|fishing tackle|clothes)\b/i;
 const KEPT = /\b(water ?skins?|canteens?|necklaces?|prayer beads)\b/i;
 // Used up though their names hold a durable word (SRD 5.1, Magic Items,
 // Consumables: "Some items are used up when they are activated"): a Necklace
