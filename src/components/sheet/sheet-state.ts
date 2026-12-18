@@ -210,8 +210,8 @@ export function petAwayNote(pet: Pick<SheetPet, "pocketed">): string | null {
 }
 
 // The same for a pet's condition: its turn is its owner's (pet-conditions.ts).
-export function petConditionDetail(owner: CharacterSheet, pet: SheetPet, condition: string, nameOf: (id: string) => string | null): string {
-  return conditionNoteLine(conditionNote(condition, pet.conditionMeta?.[condition], nameOf, owner.id));
+export function petConditionDetail(owner: CharacterSheet, pet: SheetPet, condition: string, nameOf: (id: string) => string | null, t: typeof enStateT = enStateT): string {
+  return conditionNoteLine(conditionNote(condition, pet.conditionMeta?.[condition], nameOf, owner.id, t));
 }
 
 // ---- hit dice ----

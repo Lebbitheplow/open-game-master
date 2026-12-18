@@ -9,6 +9,7 @@
 //
 // Pure data and pure functions with no server imports, so client components
 // can import it directly, exactly like src/lib/srd/features.ts.
+import { hasMessage, hasContext } from "@/lib/i18n/translate";
 
 import glossaryJson from "@/lib/help/glossary.json";
 import srdFeaturesJson from "@/lib/help/srd-features.json";
@@ -22,6 +23,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { translate, type Locale } from "@/lib/messages-logic";
+import { translateContext } from "@/lib/i18n/translate";
 import { guidanceFor } from "@/lib/srd/feature-effects";
 import { subclassFeatureDescription } from "@/lib/srd/features";
 import { findOptionByFeatureName } from "@/lib/srd/options";
@@ -178,11 +180,11 @@ export function describeSkill(
     return null;
   }
   const ability = glossaryTerm(skill.ability);
-  const skillName = locale === "fr" && skill.fr ? skill.fr : skill.name;
+  const skillName = hasMessage(locale, skill.name) ? t(skill.name) : locale === "fr" && skill.fr ? skill.fr : skill.name;
   const abilityName =
-    locale === "fr" && ability?.fr ? ability.fr : ability?.term ?? skill.ability.toUpperCase();
+    hasMessage(locale, ability?.term ?? skill.ability.toUpperCase()) ? t(ability?.term ?? skill.ability.toUpperCase()) : locale === "fr" && ability?.fr ? ability.fr : ability?.term ?? skill.ability.toUpperCase();
   return `${t("{skill} uses {ability}.", { skill: skillName, ability: abilityName })} ${
-    (locale === "fr" && ability?.shortFr ? ability.shortFr : ability?.short) ?? ""
+    (ability?.short && hasMessage(locale, ability.short) ? t(ability.short) : locale === "fr" && ability?.shortFr ? ability.shortFr : ability?.short) ?? ""
   }`.trim();
 }
 
@@ -215,14 +217,14 @@ function textOf(value: unknown): string {
 // `focus` names the part asked about: a background's feature chip on a sheet
 // opens the feature alone, not three paragraphs of the background's story
 // with the feature at their foot.
-export function describeContentEntry(data: Record<string, unknown> | undefined, focus?: string): string | null {
+export function describeContentEntry(data: Record<string, unknown> | undefined, focus?: string, t?: ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale }): string | null {
   if (!data) {
     return null;
   }
   const focusFeature = typeof data.feature === "string" ? data.feature.trim() : "";
   const focusText = textOf(data.feature_desc).trim();
   if (focus && focusFeature && focusText && textKey(focus) === textKey(focusFeature)) {
-    return normalizeRulesText(`**Feature: ${focusFeature}.** ${focusText}`) || null;
+    return normalizeRulesText(`**${t ? t("Feature: {feature}", { feature: focusFeature }) : `Feature: ${focusFeature}`}.** ${focusText}`) || null;
   }
   const parts: string[] = [];
   for (const key of ["desc", "description", "traits", "benefits"]) {
@@ -237,7 +239,7 @@ export function describeContentEntry(data: Record<string, unknown> | undefined, 
   const effects = textOf(data.effects_desc);
   if (effects.trim()) {
     const prerequisite = typeof data.prerequisite === "string" && data.prerequisite.trim()
-      ? `*Prerequisite: ${data.prerequisite.trim()}*\n\n`
+      ? `*${t ? t("Prerequisite: {text}", { text: data.prerequisite.trim() }) : `Prerequisite: ${data.prerequisite.trim()}`}*\n\n`
       : "";
     parts.push(
       `${prerequisite}${effects
@@ -250,9 +252,9 @@ export function describeContentEntry(data: Record<string, unknown> | undefined, 
   const feature = typeof data.feature === "string" ? data.feature.trim() : "";
   const featureText = textOf(data.feature_desc).trim();
   if (feature && featureText) {
-    parts.push(`**Feature: ${feature}.** ${featureText}`);
+    parts.push(`**${t ? t("Feature: {feature}", { feature }) : `Feature: ${feature}`}.** ${featureText}`);
   } else if (feature) {
-    parts.push(`**Feature: ${feature}.**`);
+    parts.push(`**${t ? t("Feature: {feature}", { feature }) : `Feature: ${feature}`}.**`);
   }
   const joined = normalizeRulesText(parts.join("\n\n"));
   return joined ? joined : null;
@@ -298,7 +300,7 @@ export function spellRowConcentrates(data: Record<string, unknown> | undefined):
 
 // The one-line summary shown under a spell's name in a picker: level, school
 // and the flags that change how it is cast.
-export function spellSummary(data: Record<string, unknown> | undefined): string {
+export function spellSummary(data: Record<string, unknown> | undefined, t?: ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale }): string {
   if (!data) {
     return "";
   }
@@ -306,6 +308,12 @@ export function spellSummary(data: Record<string, unknown> | undefined): string 
   const school = String(
     (data.school as { name?: string })?.name ?? data.school ?? "",
   ).toLowerCase();
+  if (t?.locale && hasContext(t.locale, "spell.metadata.range")) {
+    const schoolName = t(school.charAt(0).toUpperCase() + school.slice(1));
+    return [level === 0 ? t("{school} cantrip", { school: schoolName }) : t("level {level} {school}", { level, school: schoolName }),
+      ...["casting_time", "range"].map(field => translateContext(t.locale!, String(data[field] ?? ""), field === "range" ? "spell.metadata.range" : "spell.metadata.casting_time")),
+      flagged(data.concentration) ? t("Concentration") : "", flagged(data.ritual) ? t("Ritual") : ""].filter(Boolean).join(" · ");
+  }
   const parts = [
     level === 0 ? `${school} cantrip` : `level ${level} ${school}`.trim(),
     String(data.casting_time ?? ""),

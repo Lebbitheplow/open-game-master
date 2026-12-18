@@ -1,5 +1,7 @@
 "use client";
 
+import { translateContext } from "@/lib/i18n/translate";
+import { contentReadingData } from "@/lib/content/published-reading-logic";
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { flushSync } from "react-dom";
 import { Loader2, Search } from "lucide-react";
@@ -8,6 +10,8 @@ import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
 import { describeContentEntry, spellSummary } from "@/lib/help";
 import { useContentSearch, type PickerEntry } from "@/app/characters/builder/useContentSearch";
+import { useT } from "@/lib/locale";
+import { contentName } from "@/lib/content/names";
 
 // Search-and-pick over the content pack (/api/content/<kind>): spells,
 // items, monsters, conditions. The list opens on focus with a browsable
@@ -44,6 +48,8 @@ export function ContentPick({
   // it stands among a form's fields (an item's "Runs as").
   field?: boolean;
 }) {
+  const t = useT();
+  const name = (entry: PickerEntry) => contentName(kind, entry, t.locale);
   const { query, setQuery, results, open, setOpen, loading, unavailable, failed } = useContentSearch(
     kind,
     extraParams ?? {},
@@ -136,17 +142,17 @@ export function ContentPick({
                 className="flex min-w-0 grow items-center justify-between gap-2 px-3 py-1.5 text-left text-sm"
               >
                 <span className="flex min-w-0 flex-col">
-                  <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{entry.name}</span>
+                  <span className={cn(entry.source === "homebrew" && "text-amber-300")}>{name(entry)}</span>
                   <BookLine entry={entry} className="truncate text-[11px]" />
                 </span>
                 <span className="shrink-0 text-[11px] text-stone-500">
-                  {entry.level !== undefined ? `level ${entry.level}` : entry.rarity || entry.kind || ""}
+                  {entry.level !== undefined ? t("level {level}", { level: entry.level }) : translateContext(t.locale, entry.rarity || entry.kind || "", "item.rarity")}
                 </span>
               </button>
               <InfoButton
-                label={entry.name}
-                meta={kind === "spells" ? spellSummary(entry.data) : undefined}
-                text={describeContentEntry(entry.data)}
+                label={name(entry)}
+                meta={kind === "spells" ? spellSummary(entry.data, t) : undefined}
+                text={describeContentEntry(contentReadingData(entry), undefined, t)}
                 reference={
                   entry.source === "homebrew" ? undefined : { kind, slug: entry.slug, name: entry.name }
                 }

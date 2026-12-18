@@ -4,6 +4,8 @@
 // written for this; given names lean neutral so the roll never decides who
 // the character is.
 import { lineageFamily } from "./lineage";
+import { nameTables } from "@/lib/i18n/fr-tables";
+import type { Locale } from "@/lib/i18n/translate";
 
 type Names = { given: string[]; family: string[] };
 
@@ -51,12 +53,14 @@ const pick = <T>(list: readonly T[], rng: () => number): T => list[Math.floor(rn
 // A name for the lineage chosen so far (none yet: any lineage's), never the
 // one the field already holds when there is another to give.
 export function rollHeroName({
+  locale = "en",
   raceId = "",
   raceName = "",
   packNames = [],
   current = "",
   rng = Math.random,
 }: {
+  locale?: Locale;
   raceId?: string;
   raceName?: string;
   packNames?: string[];
@@ -71,7 +75,13 @@ export function rollHeroName({
     return pick(others.length ? others : packNames, rng);
   }
   const family = raceId || raceName ? lineageFamily(raceId, raceName) : null;
-  const names = (family && NAMES[family]) || pick(Object.values(NAMES), rng);
+  const key = family && NAMES[family] ? family : pick(Object.keys(NAMES), rng);
+  const tables = nameTables(locale);
+  const seeds = (table?: Record<string, string>) =>
+    Object.entries(table ?? {}).filter(([id]) => id.startsWith(`${key}:`)).map(([, word]) => word);
+  const given = seeds(tables?.heroGiven);
+  const surnames = seeds(tables?.heroFamily);
+  const names = given.length && surnames.length ? { given, family: surnames } : NAMES[key];
   const name = `${pick(names.given, rng)} ${pick(names.family, rng)}`;
   if (name !== now) {
     return name;

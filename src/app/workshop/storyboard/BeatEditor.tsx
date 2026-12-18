@@ -103,7 +103,7 @@ export function BeatEditor({
             label={t("Kind of card")}
             value={edit.kind}
             onChange={(kind) => onChange({ ...edit, kind })}
-            options={BEAT_KINDS.map((kind) => ({ value: kind, label: BEAT_LABELS[kind], icon: { kind: "glyph" as const, key: KIND_GLYPH[kind] } }))}
+            options={BEAT_KINDS.map((kind) => ({ value: kind, label: t(BEAT_LABELS[kind]), icon: { kind: "glyph" as const, key: KIND_GLYPH[kind] } }))}
           />
         </span>
         <input

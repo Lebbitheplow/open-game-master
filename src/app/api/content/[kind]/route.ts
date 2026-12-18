@@ -1,8 +1,8 @@
 import { currentUser, unauthorized } from "@/lib/auth";
 import { withBestEffort } from "@/lib/content/entry-labels";
 import { localizeItemEntryFr } from "@/lib/content/item-descriptions-fr";
-import { russianEntries } from "@/lib/content/russian-text";
-import { bookLocaleOf as readerLocaleOf } from "@/lib/request-locale";
+import { publicationCatalog } from "@/lib/content/publication-catalogs";
+
 import { catalogPrices } from "@/lib/characters/catalog";
 import { contentPackInstalled } from "@/lib/content/db";
 import { contentScopeFor, unadmittedNames } from "@/lib/content/scope";
@@ -67,6 +67,7 @@ export async function GET(
   const q = url.searchParams.get("q") ?? "";
   const limitRaw = Number.parseInt(url.searchParams.get("limit") ?? "", 10);
   const offsetRaw = Number.parseInt(url.searchParams.get("offset") ?? "", 10);
+  const reader = publicationCatalog(bookLocaleOf(request));
   const mechanics = url.searchParams.get("mechanics") === "1";
   const base = {
     q,
@@ -238,7 +239,8 @@ export async function GET(
       // The class and subclass features the workshop's borrow box does not
       // carry in the browser: the settings' classes, the pack's own
       // subclasses and the table's workshop ones (feature-rows.ts).
-      return Response.json({ results: servedFeatures({ userIds: scope.userIds, q, limit: base.limit }), packInstalled });
+      const features = servedFeatures({ userIds: scope.userIds, q, limit: base.limit });
+      return Response.json({ results: reader ? await reader.features(features) : features, packInstalled });
     default:
       return Response.json({ error: "Unknown content kind." }, { status: 404 });
   }
@@ -264,11 +266,10 @@ export async function GET(
       results = asOneList([...results, ...bundledClassRows(q, results as Array<{ name: string }>)]);
     }
   }
-  // A Russian reader browsing monsters reads their descriptions in Russian
-  // (russian-text.ts), by the language they picked (the odm_locale cookie)
-  // as well as by the header; a "start from" copy keeps the pack's English.
-  if (!mechanics && readerLocaleOf(request) === "ru") {
-    results = await russianEntries(kind, results);
+  // An editor can request display fields alongside canonical mechanics.
+  const reading = url.searchParams.get("reading") === "1";
+  if (reader && (!mechanics || reading)) {
+    results = await reader.entries(kind, results, reading, mechanics);
   }
   // A row the engine plays from mechanics it read and nobody checked says
   // so (issue #570).

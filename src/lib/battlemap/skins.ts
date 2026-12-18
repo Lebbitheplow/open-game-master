@@ -523,5 +523,5 @@ export function skinChoices(genre: string | null | undefined, t?: T): Array<{ gr
   if (rest.length) {
     groups.push({ group: word("Other settings"), skins: rest });
   }
-  return groups;
+  return t ? groups.map(group => ({ ...group, skins: group.skins.map(skin => ({ ...skin, name: word(skin.name), note: word(skin.note) })) })) : groups;
 }

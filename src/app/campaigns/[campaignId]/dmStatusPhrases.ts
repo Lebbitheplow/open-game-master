@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/messages-logic";
+import { translate, type Locale } from "@/lib/messages-logic";
 import type { DmStatus } from "./useCampaignStream";
 
 // 6+ variants per active DM status. The first entry in each pool is the
@@ -145,5 +145,6 @@ export function dmStatusPhrase(locale: Locale, status: DmStatus, turnKey: string
     return "";
   }
   const pool = (locale === "fr" ? DM_STATUS_PHRASES_FR : DM_STATUS_PHRASES)[status];
-  return pool[hashString(turnKey + status) % pool.length];
+  const phrase = pool[hashString(turnKey + status) % pool.length];
+  return translate(locale, phrase);
 }

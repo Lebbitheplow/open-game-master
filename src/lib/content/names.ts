@@ -13,7 +13,7 @@
 import { textKey } from "@/lib/language/text-logic";
 import { srdRaceId } from "@/lib/srd/race-id";
 import { frTables, nameTables } from "@/lib/i18n/fr-tables";
-import { translate, type Locale } from "../i18n/translate.ts";
+import { translateContext, translate, type Locale } from "../i18n/translate.ts";
 
 // The tables the maps carry, as the helper's callers name them.
 export type FrNamesTable =
@@ -34,7 +34,8 @@ export type FrNamesTable =
   | "classFeatures"
   | "speciesTraits"
   | "backgroundFeatures"
-  | "subclasses";
+  | "subclasses"
+  | "hazards";
 
 // A content row as the API routes and the library send it, narrowed to the
 // fields a name lookup reads.
@@ -43,6 +44,21 @@ export type NamedRow = {
   name: string;
   source?: string;
 };
+
+// Old party notes stored a complete published species/class pair, without
+// ids. Only a pair present in both official name tables can be recovered.
+export function partyIdentityName(identity: string, locale: Locale): string {
+  const names = nameTables(locale);
+  const words = (value: string) => value.toLowerCase().replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+  const key = words(identity);
+  for (const [id, label] of Object.entries(names?.classes ?? {}).sort(([a], [b]) => b.length - a.length)) {
+    const suffix = ` ${words(id)}`;
+    if (!key.endsWith(suffix)) continue;
+    const race = Object.entries(names?.species ?? {}).find(([id]) => words(id) === key.slice(0, -suffix.length));
+    if (race) return `${race[1]}, ${label}`;
+  }
+  return identity;
+}
 
 // The gear table is keyed by the SRD gear's gearKey (adventuring-gear.ts):
 // the text key with the apostrophes dropped, so "Alchemist's Fire (flask)"
@@ -151,7 +167,10 @@ function keysFor(table: FrNamesTable, row: NamedRow): string[] {
       ...(row.slug ? [slugKey(row.slug).replace(/-/g, " ")] : []),
     ];
   }
-  return [...(row.slug ? [slugKey(row.slug)] : []), slugKey(row.name)];
+  // A table can carry source-neutral aliases for names reused by books.
+  // A row's own slug still wins; a stored name need not pick another book's
+  // more specific spelling. Other name tables retain their existing lookup.
+  return [...(row.slug ? [slugKey(row.slug)] : []), `name:${slugKey(row.name)}`, slugKey(row.name)];
 }
 
 // A language a lineage or background teaches, in the reader's words. Only
@@ -178,7 +197,7 @@ export function contentName(
   locale: Locale,
 ): string {
   const row: NamedRow = typeof ref === "string" ? { name: ref } : ref;
-  if ((locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e")) {
+  if ((locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e" && row.source !== "srd" && row.source !== "bundled")) {
     return row.name;
   }
   const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
@@ -233,6 +252,13 @@ function localizeTraitTail(tail: string): string {
 }
 
 export function speciesTraitName(raceId: string, traitLine: string, locale: Locale): string {
+  if (traitLine && nameTables(locale)?.speciesTraits) {
+    const contextual = translateContext(locale, traitLine, "builder.lineage.trait");
+    if (contextual !== traitLine) return contextual;
+    const species = canonicalKey(srdRaceId(raceId));
+    const label = nameTables(locale)?.speciesTraits?.[`${species}:${canonicalKey(traitLine)}`];
+    if (label) return label;
+  }
   // Chinese reads the trait through its catalog; Spanish and German keep the
   // English line they had (their catalogs carry a few of these keys for
   // other screens, which would translate a handful of traits and not the rest).

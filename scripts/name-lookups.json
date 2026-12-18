@@ -9,6 +9,13 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "app/characters/builder/heroNames.ts#keyed": [["key",1,"Lineage id for new suggestions."]],
+    "lib/content/published-reading-logic.ts#first": [["key",2,"Exact source keys, complete English field/path witnesses and unique unchanged printed abilities for read metadata; no engine rule, saved record or arbitrary text matched."],["key",1,"Only one printed ability matched by both its complete source name and its text, never a partial name."]],
+    "lib/content/published-reading-logic.ts#keyed": [["key",3,"Source fields and paths are exact published data keys."]],
+    "lib/content/published-reading-logic.ts#whole-single": [["key",1,"Canonical language/source codes and complete source-reading witnesses; presentation metadata only, no mechanical rule lookup or arbitrary author text replacement."]],
+    "lib/content/published-text.ts#keyed": [["key",2,"Catalog loader and typed feature metadata indexed by kind and source."]],
+    "lib/content/published-text.ts#partial": [["key",2,"Content kinds and source keys for lazy reader tables; complete parent/feature/level/path witnesses; canonical data and feature text remain unchanged."]],
+    "lib/content/published-text.ts#whole": [["key",2,"Content kinds and source keys for lazy reader tables; complete parent/feature/level/path witnesses; canonical data and feature text remain unchanged."]],
     "lib/dm/board-secrets-logic.ts#whole": [["identity",2,"a record by its whole name (textKey on both sides): the token, then the GM-only marker, hide_or_reveal names"]],
     "lib/dm/board-secrets-logic.ts#keyed": [["key",2,"the words hide_or_reveal takes for the nearest secret door (door, the secret door, doors): the tool's own vocabulary, textKey on the argument, as a Set key; a door by its x,y key"]],
     "lib/dm/board-secrets-logic.ts#partial": [["search",1,"a check_notice's reason holding a GM-only marker's whole words (three or more), textKey on both sides, to show the marker it names"],["parse",1,"a door's x,y key"]],
@@ -74,6 +81,25 @@
     "app/workshop/bestiary/AdjustPanel.tsx#partial": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/bestiary/AdjustPanel.tsx#number": [["key",1,"a challenge rating picked from the list"]],
     "app/workshop/bestiary/AdjustPanel.tsx#whole-single": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#first": [["pattern",1,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."],["key",1,"Pick a registered singular/plural pair for a known system change."]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#number": [["pattern",1,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
+    "app/characters/builder/CharacterBuilder.tsx#partial": [["key",2,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/characters/builder/QuickBuildReadback.tsx#partial": [["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/characters/builder/useBuilderOptions.ts#whole": [["key",2,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/workshop/homebrew/SpeciesTraitPicker.tsx#whole": [["key",1,"Read-only exact trait-name/body/source witnesses beside canonical borrowed traits; onPick still receives the original publication text."]],
+    "app/workshop/homebrew/fields.tsx#partial": [["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "components/usePublishedReading.ts#first": [["key",1,"Canonical source kind/name/document/slug guards; the sole row is taken only after exactly one complete source match; no author edit or mechanical input replaced."]],
+    "lib/battlemap/hand-subclass.ts#whole-single": [["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "lib/content/names.ts#whole": [["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
+    "lib/dm/calendar-words.ts#partial": [["key",2,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
+    "lib/dm/calendar-words.ts#whole": [["key",6,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
+    "lib/dm/calendar-words.ts#whole-single": [["key",2,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
+    "lib/homebrew/published-names.ts#keyed": [["key",1,"Diagnostic placeholder keys only; the same canonical text is retained while optional message metadata records key/vars for the UI."]],
+    "lib/roll-labels.ts#whole": [["key",3,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."]],
+    "lib/rulesets/finding-words.ts#partial": [["key",18,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],
+    "lib/rulesets/finding-words.ts#whole": [["key",2,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],
+    "lib/rulesets/finding-words.ts#whole-single": [["key",1,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],
+    "lib/workshop/option-labels.ts#whole": [["key",2,"Canonical skill ids and fixed system option/tag/category labels, read through the existing catalog/name tables; unknown author tags remain literal."]],
     "lib/db/species-picture-travel.ts#keyed": [["key",1,"a bundle's species faces by their fixed look key (issue 1375)"]],
     "app/campaigns/[campaignId]/mapToolState.ts#keyed": [["key",2,"a key pressed, read in BRUSH_KEYS: a digit or one of three letters"]],
     "app/campaigns/[campaignId]/mapToolState.ts#fallback": [["key",1,"the same key in the other case: a brush letter picks its brush with or without Shift"]],
@@ -105,7 +131,7 @@
     "lib/dm/item-logic.ts#whole-single": [["search",1,"srdNameFor: the item's own name against the srdName sent beside it, textKey on both sides, to read a name sent twice as no list name; a miss asks for the call again as before, and no row is chosen by it"]],
     "lib/dm/turn-end-words-logic.ts#partial": [["pattern",8,"fixed patterns over a player's own words that end their turn, cut at sentence and clause marks (turnEndInWords); no record's name is read, and its words are scripts/text-comparisons.json's to classify"]],
     "app/characters/builder/buildMath.ts#bypass": [["key",1,"a receipt weapon's name shown by its official Chinese name (contentName), display only; the math reads the receipt row itself"]],
-    "lib/content/russian-text.ts#keyed": [["key",1,"a creature's Russian description by its book and slug, with the English it replaces"]],
+    "lib/content/russian-text.ts#keyed": [["key",2,"Official descriptions and matching supplements by book and slug."]],
     "lib/content/item-labels.ts#bypass": [["parse",2,"Read the displayed item name solely to preserve a custom spelling or extract its printed magic bonus; no rule lookup bypasses rowName."]],
     "lib/content/item-labels.ts#whole-single": [["identity",1,"Compare the whole name with the canonical row through textKey to preserve custom item names."],["key",1,"Recognize a translation-table miss by its unchanged fallback display label."]],
     "app/campaigns/[campaignId]/PushToTalk.tsx#whole-single": [["key",1,"the hint line already shown and the draft as it stood at the mark: ODM's own strings, no record's name"]],
@@ -536,7 +562,7 @@
     "app/api/characters/import/route.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/api/content/[kind]/[slug]/route.ts#keyed": [["key",1,"content kinds"],["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/api/content/[kind]/[slug]/route.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "app/api/content/[kind]/[slug]/route.ts#whole": [["key",2,"route keys, refs, slugs and data URLs"]],
+    "app/api/content/[kind]/[slug]/route.ts#whole": [["key",2,"route keys, refs, slugs and data URLs"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "app/api/content/[kind]/route.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/api/content/[kind]/route.ts#partial": [["key",1,"route keys, refs, slugs and data URLs"]],
     "app/api/content/[kind]/route.ts#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],
@@ -660,18 +686,7 @@
     "app/campaigns/[campaignId]/MessageActions.tsx#whole": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/MessageContent.tsx#partial": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/MessageParts.tsx#keyed": [["key",2,"condition word lookup in translateConditionWord"]],
-    "app/campaigns/[campaignId]/MessageParts.tsx#partial": [
-      [
-        "pattern",
-        49,
-        "a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"
-      ],
-      [
-        "key",
-        1,
-        "a system line's own marker prefix (RECAP_PREFIX, issue 668), as the lead note and the pact reveal are read"
-      ]
-    ],
+    "app/campaigns/[campaignId]/MessageParts.tsx#partial": [["pattern",49,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"a system line's own marker prefix (RECAP_PREFIX, issue 668), as the lead note and the pact reveal are read"],["pattern",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "app/campaigns/[campaignId]/Moments.tsx#bypass": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"],["key",2,"counting a pack's lines by their own names"]],
     "app/campaigns/[campaignId]/Moments.tsx#partial": [["key",1,"counting a pack's lines by their own names"],["key",4,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/Moments.tsx#whole": [["key",1,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
@@ -825,7 +840,7 @@
     "app/characters/builder/classAbilities.ts#first": [["key",1,"a class id's first prerequisite"],["key",1,"a class's first ability"]],
     "app/characters/builder/featPrereqs.ts#keyed": [["identity",2,"feat names by textKey"]],
     "app/characters/builder/featPrereqs.ts#partial": [["key",1,"a pack species' stored size (Tiny, Small, Medium)"]],
-    "app/characters/builder/heroNames.ts#partial": [["key",2,"rolled hero names"]],
+    "app/characters/builder/heroNames.ts#partial": [["key",2,"rolled hero names"],["key",1,"Select seeds by delimited lineage id, before rolling a new name."]],
     "app/characters/builder/heroNames.ts#whole": [["key",1,"rolled hero names"],["key",1,"the name generator's own list"]],
     "app/characters/builder/heroNames.ts#whole-single": [["key",1,"change detection, UI keys, ids, slugs, password confirmation, a saved selection (src/app: every site read)"]],
     "app/characters/builder/levelProgression.ts#first": [["key",1,"a class by position (the class list's first, the class started in)"],["key",1,"the first casting class among those held so far, by position"]],
@@ -892,6 +907,7 @@
     "app/characters/builder/steps/SpellsGearStep.tsx#whole": [["identity",11,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/submit.ts#first": [["key",6,"the first blocking problem of a builder step"]],
     "app/characters/builder/submit.ts#partial": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
+    "app/characters/builder/tool-count-logic.ts#partial": [["key",1,"Split a built-in list of tool categories for plural labels. No entity is selected by a substring."]],
     "app/characters/builder/submit.ts#whole": [["identity",3,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["key",1,"a class on the class list by its id (the casting class, a class's row)"],["identity",2,"a granted cantrip among the cantrips kept, by whole name (textKey on both sides)"],["identity",1,"the cantrip a third caster's subclass requires among the chosen cantrips, by whole name (case folded on both sides)"]],
     "app/characters/builder/useBuilderDerived.ts#bypass": [["key",4,"builder kit lines by their row names"]],
     "app/characters/builder/useBuilderDerived.ts#first": [["key",1,"a class by position (the class list's first, the class started in)"]],
@@ -982,7 +998,7 @@
     "app/workshop/homebrew/ArchetypeFields.tsx#whole": [["authoring",2,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/BackgroundFields.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/BorrowFeature.tsx#partial": [["authoring",1,"the borrow box: a feature the draft already holds, by textKey of its whole name"]],
-    "app/workshop/homebrew/CatalogStart.tsx#bypass": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
+    "app/workshop/homebrew/CatalogStart.tsx#bypass": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "app/workshop/homebrew/ClassFields.tsx#number": [["authoring",2,"the class editor's number fields"]],
     "app/workshop/homebrew/ClassFields.tsx#partial": [["authoring",1,"the class editor's training chips"]],
     "app/workshop/homebrew/ClassFields.tsx#whole": [["authoring",2,"the class editor's training chips by whole name"]],
@@ -1004,7 +1020,7 @@
     "app/workshop/homebrew/SpeciesFields.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/SpeciesFields.tsx#sql": [["key",1,"slug and id lookups, sqlite_master probes, rules prose (\"CR 4 or lower\"); the schema's name COLLATE NOCASE uniques (locations, battle maps) are weaker than textKey, never stricter, and the app checks by textKey first"]],
     "app/workshop/homebrew/SpeciesFields.tsx#whole": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"],["authoring",5,"a species trait's uses and standing effects by the trait's whole name through textKey, as the editor writes them"]],
-    "app/workshop/homebrew/SpeciesTraitPicker.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
+    "app/workshop/homebrew/SpeciesTraitPicker.tsx#partial": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"],["key",1,"Read-only exact trait-name/body/source witnesses beside canonical borrowed traits; onPick still receives the original publication text."]],
     "app/workshop/homebrew/SpellFields.tsx#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/SpellMechFields.tsx#keyed": [["authoring",2,"workshop authoring; every site read"]],
     "app/workshop/homebrew/draft.ts#bypass": [["authoring",9,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"],["authoring",1,"workshop authoring (a class copied from the books)"]],
@@ -1012,7 +1028,6 @@
     "app/workshop/homebrew/draft.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["authoring",3,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/homebrew/draft.ts#whole": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"],["authoring",1,"workshop authoring: a condition picked from the form's own list, already on the trap"]],
     "app/workshop/homebrew/draft.ts#whole-single": [["authoring",1,"workshop authoring; every site read"]],
-    "app/workshop/homebrew/fields.tsx#fallback": [["authoring",1,"workshop authoring (pickers, drafts, copied rows); every site read, none reads a carried item's row"]],
     "app/workshop/lore/LoreEditorForm.tsx#first": [["authoring",4,"workshop authoring (pickers, drafts, copied rows)"]],
     "app/workshop/lore/LoreEditorForm.tsx#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "app/workshop/lore/LoreEditorForm.tsx#whole-single": [["authoring",1,"workshop authoring; every site read"]],
@@ -1142,7 +1157,7 @@
     "components/ui/HostSvgImage.tsx#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "components/ui/ImageLightbox.tsx#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "components/ui/ImageLightbox.tsx#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "components/ui/InfoDialog.tsx#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "components/ui/InfoDialog.tsx#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",2,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "components/ui/InfoDialog.tsx#whole": [["identity",2,"a help card's rows by whole name"]],
     "components/ui/Markdown.tsx#partial": [["key",3,"UI keys, file names, glyphs and markdown"],["pattern",11,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "components/ui/NumberStepper.tsx#number": [["key",2,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
@@ -1321,7 +1336,7 @@
     "lib/battlemap/hand-spells.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a guidance line's first sentence"]],
     "lib/battlemap/hand-mount-logic.ts#whole": [["identity",1,"two called-up creatures under one name, which mount_up finds by neither, by textKey"]],
     "lib/battlemap/hand-options.ts#whole": [["identity",3,"the options aimed at one creature or at the creatures of the player's choice, by whole name"],["identity",3,"a counter's own condition, or a rule's word, by its whole name (textKey on both sides)"]],
-    "lib/battlemap/hand-spells.ts#whole": [["identity",2,"spells and riders by whole name"]],
+    "lib/battlemap/hand-spells.ts#whole": [["identity",2,"spells and riders by whole name"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "lib/battlemap/hand-spells.ts#whole-single": [["identity",2,"concentration by textKey"]],
     "lib/battlemap/hand-subclass.ts#partial": [["identity",1,"spends by whole name"],["key",4,"the prefix of a once-per-turn budget key"],["parse",1,"ODM's own counter guidance read for the turn cost it names (bundled data)"]],
     "lib/battlemap/hand-summon.ts#first": [["key",1,"a spell's own level, read off the slot levels its catalogue's first form is offered at (issue 685)"]],
@@ -1984,7 +1999,7 @@
       ]
     ],
     "lib/dm/damage-logic.ts#partial": [["key",7,"damage-type words in the SRD's English resistance lines"],["key",1,"the SRD row's English condition-immunity line against canonical condition names"],["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "lib/dm/damage-logic.ts#whole": [["identity",1,"condition instances by whole name or key"],["key",1,"damage types"]],
+    "lib/dm/damage-logic.ts#whole": [["identity",1,"condition instances by whole name or key"],["key",1,"damage types"],["key",1,"Read-only labels for the closed damage enum and its untyped fallback; canonical damage rules and authored terms are unchanged."]],
     "lib/dm/damage-parts.ts#number": [["key",3,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/dm/damage-parts.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"damage types"]],
     "lib/dm/damage-parts.ts#whole": [["key",1,"damage types"]],
@@ -2735,7 +2750,7 @@
     "lib/help/item-sheet.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/help/item-sheet.ts#number": [["key",2,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/help/item-sheet.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",2,"a row's property and damage strings"],["key",1,"a pack row's English type field"]],
-    "lib/help/rules-text.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"rules text lines"]],
+    "lib/help/rules-text.ts#partial": [["pattern",4,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"rules text lines"],["key",4,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "lib/help/terms.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/homebrew/class-data.ts#keyed": [["key",1,"a borrowed spell list by its id"]],
     "lib/homebrew/class-data.ts#number": [["key",1,"stored and form numbers of a workshop class (levels, hit die, counts)"]],
@@ -3701,13 +3716,9 @@
         "French-to-English SRD item name reverse lookup (ITEM_EN_BY_FR)"
       ]
     ],
-    "lib/content/names.ts#normalizer": [["key",4,"official SRD name table key normalizers (gearKey, slugKey, canonicalKey) for FR_NAMES_BY_TABLE lookup"]],
-    "lib/content/names.ts#keyed": [
-      ["key",7,"French SRD name tables use canonical content keys"],
-      ["key",1,"installed language name tables use the same content keys"],
-      ["key",2,"the exact Open5e aliases for spells and crossbows refer to the same content row"]
-    ],
-    "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"]],
+    "lib/content/names.ts#normalizer": [["key",4,"official SRD name table key normalizers (gearKey, slugKey, canonicalKey) for FR_NAMES_BY_TABLE lookup"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
+    "lib/content/names.ts#keyed": [["key",7,"French SRD name tables use canonical content keys"],["key",1,"installed language name tables use the same content keys"],["key",2,"the exact Open5e aliases for spells and crossbows refer to the same content row"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
+    "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
     "lib/content/names.ts#whole-single": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"],["key",1,"an unchanged background feature keeps its complete stored label"]],
     "lib/content/names.ts#fallback": [["key",1,"another language's spell table read by Open5e's slashless slug, else by the hyphenated key the same spell holds there (antipathysympathy, antipathy-sympathy): the same row's other key, never another record"]],
     "lib/dm/charge-logic.ts#partial": [["pattern",12,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"the attacks a Charge or Pounce line names, split on its \"or\""]],
@@ -3836,13 +3847,7 @@
         "roll label lookup by roll kind/key"
       ]
     ],
-    "lib/battlemap/hand-display.ts#partial": [
-      [
-        "parse",
-        12,
-        "display formatting and parsing of action/hand strings"
-      ]
-    ],
+    "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."]],
     "lib/battlemap/hand-display.ts#keyed": [
       [
         "key",
@@ -3976,13 +3981,7 @@
         "pdf-import section fallback"
       ]
     ],
-    "app/characters/builder/CardText.tsx#partial": [
-      [
-        "parse",
-        10,
-        "character builder card text formatting/parsing"
-      ]
-    ],
+    "app/characters/builder/CardText.tsx#partial": [["parse",10,"character builder card text formatting/parsing"],["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "app/characters/builder/LineageCarousel.tsx#partial": [["parse",1,"a Chinese trait line split at its bracket into name and text for the card (\"name（text）\"), after the catalog read it whole; names no record"]],
     "app/characters/builder/LineageCarousel.tsx#keyed": [
       [
@@ -4075,14 +4074,8 @@
         "ready page state comparison"
       ]
     ],
-    "lib/roll-labels.ts#whole-single": [["key",3,"Display-only roll wording and comparison of a legacy pending reason to its duplicate title."]],
-    "lib/roll-labels.ts#partial": [
-      [
-        "pattern",
-        2,
-        "display-only roll label pattern matching in roll-labels.ts"
-      ]
-    ],
+    "lib/roll-labels.ts#whole-single": [["key",3,"Display-only roll wording and comparison of a legacy pending reason to its duplicate title."],["key",1,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."]],
+    "lib/roll-labels.ts#partial": [["pattern",2,"display-only roll label pattern matching in roll-labels.ts"],["key",3,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."],["pattern",2,"Verify the exact human-GM note prefix rebuilt from complete rollIds and its separating boundary; display only, never choose an entity by a partial name."]],
     "components/sheet/SheetParts.tsx#normalizer": [
       [
         "key",
@@ -4112,13 +4105,7 @@
       ]
     ],
     "app/characters/builder/derivedReasons.ts#keyed": [["key",1,"whether an armor class part names one of the six ability codes armor.ts writes (a closed list), never a record's name"]],
-    "app/characters/builder/derivedReasons.ts#partial": [
-      [
-        "pattern",
-        1,
-        "display-only AC formula part regex in localizeAcPart in derivedReasons.ts"
-      ]
-    ],
+    "app/characters/builder/derivedReasons.ts#partial": [["pattern",2,"Read-only AC formula syntax and the known homebrew background id prefix; workshop classes use their existing isWorkshopClassId helper instead of parsing another prefix."]],
     "app/characters/builder/derivedReasons.ts#whole-single": [
       [
         "key",

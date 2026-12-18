@@ -1,3 +1,5 @@
+import { contentName } from "@/lib/content/names";
+import type { Locale } from "@/lib/i18n/translate";
 // The spell desk on the builder's spell step (backlog F13): the caps said as
 // their sums, the casting numbers the sheet will carry, and the swap a full
 // list offers instead of a refusal. Pure, so
@@ -46,8 +48,8 @@ export function swapChoices(input: {
 }
 
 // What the question over the tiles asks.
-export function swapQuestion(swap: PendingSwap, full: string): string {
-  return `${full}. Swap ${swap.name} in for:`;
+export function swapQuestion(swap: PendingSwap, full: string, t?: ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale }): string {
+  return t?.locale ? `${full}. ${t("Swap {name} in for:", { name: contentName("spells", swap.name, t.locale) })}` : `${full}. Swap ${swap.name} in for:`;
 }
 
 const ORDINALS = ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
@@ -83,7 +85,9 @@ export function capLines(input: {
   spellCap: { label: string; count: number; sum?: PreparedSum } | null;
   known: boolean;
 }, t?: (key: string, vars?: Record<string, string | number>) => string): Array<{ id: string; label: string; line: string }> {
-  const { className, level } = input;
+  const { level } = input;
+  const locale = (t as { locale?: Locale } | undefined)?.locale;
+  const className = locale ? contentName("classes", input.className, locale) : input.className;
   const table = t?.("from the {className} table at level {level}", { className, level }) ?? `from the ${className} table at level ${level}`;
   const lines: Array<{ id: string; label: string; line: string }> = [];
   if (input.cantripCap !== null) {
@@ -93,7 +97,7 @@ export function capLines(input: {
     lines.push({
       id: "spellbook",
       label: t?.("Spellbook") ?? "Spellbook",
-      line: level > 1 ? `6 at level 1 + 2 a level after = ${input.spellbookCap}` : `${input.spellbookCap} at level 1`,
+      line: t ? (level > 1 ? t("6 at level 1 + 2 a level after = {count}", { count: input.spellbookCap }) : t("{count} at level 1", { count: input.spellbookCap })) : level > 1 ? `6 at level 1 + 2 a level after = ${input.spellbookCap}` : `${input.spellbookCap} at level 1`,
     });
   }
   if (input.spellCap) {

@@ -18,6 +18,7 @@ export const FEATURE_CLASSES = [
 ] as const;
 
 export type CatalogFeature = {
+  reading?: { name?: string; text?: string };
   classId: string;
   subclass: string;
   level: number;

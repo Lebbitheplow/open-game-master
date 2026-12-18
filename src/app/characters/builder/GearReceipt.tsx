@@ -16,7 +16,7 @@ const signed = (value: number) => (value >= 0 ? `+${value}` : `${value}`);
 // A price as formatPrice writes it, each coin held to its number: a narrow
 // cell broke "1 gp 5 sp" into "1 gp 5" and "sp". Where a cell is narrower
 // still, the line breaks between coins.
-const coins = (copper: number) => formatPrice(copper, "\u00a0");
+
 
 // Free, bought, or both, in words a player reads at a glance.
 function sourceLabel(row: ReceiptRow, t: (key: string, vars?: Record<string, string | number>) => string): string {
@@ -82,6 +82,7 @@ const stepClass =
 // name for the sheet, and shows it beside the new one.
 export default function GearReceipt({ receipt, itemLabel }: { receipt: ReceiptView; itemLabel?: (name: string) => string }) {
   const t = useT();
+  const coins = (copper: number) => formatPrice(copper, "\u00a0", t.locale);
   const locale = useLocale();
   if (!receipt.rows.length) {
     return <p className="mt-2 text-xs text-stone-500">{t("Nothing in the pack yet.")}</p>;

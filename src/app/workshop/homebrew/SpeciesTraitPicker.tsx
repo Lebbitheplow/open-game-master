@@ -6,8 +6,10 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { FieldLabel } from "@/app/workshop/kit";
-import { heldTraitNames, publishedTraits, withTrait, type PublishedTrait } from "@/lib/workshop/species-traits";
+import { heldTraitNames, publishedTraits, traitParagraphs, withTrait, type PublishedTrait } from "@/lib/workshop/species-traits";
 import { searchNamed, textKey } from "@/lib/language/text-logic";
+import { contentName } from "@/lib/content/names";
+import type { ContentReading } from "@/lib/content/published-reading-logic";
 import { useT } from "@/lib/locale";
 
 // "Add a published trait": a search over every trait the catalog's species
@@ -15,9 +17,16 @@ import { useT } from "@/lib/locale";
 // own). A pick lands in the Traits text in the book's words, where it stays
 // editable; named as published, the engine runs it at the table.
 
-type Row = { name?: string; data?: { traits?: unknown }; table?: { traits?: unknown } };
+type Row = { name?: string; slug?: string; source?: string; reading?: ContentReading; data?: { traits?: unknown }; table?: { traits?: unknown } };
 
 export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onChange: (traits: string) => void }) {
+  const t = useT();
+  return <TraitPicker key={t.locale} traits={traits} onChange={onChange} />;
+}
+
+function TraitPicker({ traits, onChange }: { traits: string; onChange: (traits: string) => void }) {
+  const t = useT();
+  const [rows, setRows] = useState<Row[]>([]);
   const [catalog, setCatalog] = useState<PublishedTrait[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -41,9 +50,10 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
     if (catalog || loading) return;
     setLoading(true);
     setFailed(false);
-    fetch("/api/content/races?mechanics=1&limit=500")
+    fetch("/api/content/races?mechanics=1&reading=1&limit=500", { headers: { "X-Odm-Locale": t.locale } })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
-      .then((data: { results?: Row[] }) =>
+      .then((data: { results?: Row[] }) => {
+        setRows(data.results ?? []);
         setCatalog(
           publishedTraits(
             (data.results ?? []).map((row) => ({
@@ -51,16 +61,20 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
               traits: String(row.table?.traits ?? row.data?.traits ?? ""),
             })),
           ),
-        ),
-      )
+        );
+      })
       .catch(() => setFailed(true))
       .finally(() => setLoading(false));
   }
 
   const held = new Set(heldTraitNames(traits).map(textKey));
   // By the trait's name or a species that has it, the nearest find first.
-  const shown = searchNamed(catalog ?? [], query, (trait) => [trait.name, ...trait.from]);
-  const t = useT();
+  const translated = (trait: PublishedTrait) => {
+    const source = rows.find(row => traitParagraphs(String(row.table?.traits ?? row.data?.traits ?? "")).get(trait.name) === trait.text);
+    const pair = source?.reading?.traits?.find(pair => pair.name === trait.name && pair.text === trait.text);
+    return { name: pair?.translatedName ?? trait.name, text: pair?.translatedText ?? trait.text, from: trait.from.map(name => { const row = rows.find(row => row.name === name); return row ? contentName("species", { name, source: row.source, slug: row.slug }, t.locale) : name; }) };
+  };
+  const shown = searchNamed(catalog ?? [], query, (trait) => [trait.name, translated(trait).name, ...trait.from]);
 
   return (
     <div ref={container} className="space-y-1" data-species-trait-picker>
@@ -90,6 +104,7 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
       {open && shown.length ? (
         <ul className="reveal max-h-64 overflow-y-auto panel panel-smoke rounded-lg text-sm">
           {shown.slice(0, 60).map((trait) => {
+            const words = translated(trait);
             const has = held.has(textKey(trait.name));
             return (
               <li key={trait.name} className="flex items-center gap-1 pr-2 hover:bg-stone-800">
@@ -99,12 +114,12 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
                   onClick={() => onChange(withTrait(traits, trait))}
                   className={cn(ui.btnSmall, "min-h-10 grow justify-between gap-2 border-transparent bg-transparent text-left shadow-none disabled:opacity-60")}
                 >
-                  <span className="truncate">{trait.name}</span>
+                  <span className="truncate">{words.name}</span>
                   <span className="shrink-0 text-[11px] text-stone-500">
-                    {has ? t("Already here") : `${trait.from.slice(0, 2).join(", ")}${trait.from.length > 2 ? ` +${trait.from.length - 2}` : ""}`}
+                    {has ? t("Already here") : `${words.from.slice(0, 2).join(", ")}${trait.from.length > 2 ? ` +${trait.from.length - 2}` : ""}`}
                   </span>
                 </button>
-                <InfoButton label={trait.name} text={trait.text || t("{name}, as {from} has it.", { name: trait.name, from: trait.from[0] })} />
+                <InfoButton label={words.name} text={words.text || t("{name}, as {from} has it.", { name: trait.name, from: trait.from[0] })} />
               </li>
             );
           })}

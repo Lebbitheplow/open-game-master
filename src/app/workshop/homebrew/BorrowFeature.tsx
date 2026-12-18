@@ -7,7 +7,8 @@ import { ui } from "@/lib/ui";
 import { addChip } from "@/app/workshop/kit";
 import { scopedParams, useContentCampaign } from "@/lib/content-scope";
 import { textKey } from "@/lib/language/text-logic";
-import { useT } from "@/lib/locale";
+import { contentName, classFeatureName, subclassName } from "@/lib/content/names";
+import { useLocale, useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { classFeatureCatalog } from "@/lib/workshop/class-feature-catalog";
 import { featuresMatching, type CatalogFeature } from "@/lib/workshop/feature-catalog";
@@ -32,6 +33,7 @@ const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1
 // alone, as they do while a request is on its way or the network is gone.
 function useServedFeatures(query: string): CatalogFeature[] {
   const campaignId = useContentCampaign();
+  const locale = useLocale();
   const offered = hostOffers(useCapabilities(), "featureSearch");
   const [served, setServed] = useState<CatalogFeature[]>([]);
   const asked = query.trim();
@@ -42,7 +44,7 @@ function useServedFeatures(query: string): CatalogFeature[] {
     const controller = new AbortController();
     const timer = setTimeout(() => {
       const params = new URLSearchParams(scopedParams({ q: asked, limit: "200" }, campaignId));
-      fetch(`/api/content/features?${params}`, { signal: controller.signal })
+      fetch(`/api/content/features?${params}`, { signal: controller.signal, headers: { "X-Odm-Locale": locale } })
         .then((response) => (response.ok ? response.json() : null))
         .then((payload: { results?: unknown } | null) => {
           if (payload && Array.isArray(payload.results)) {
@@ -61,7 +63,7 @@ function useServedFeatures(query: string): CatalogFeature[] {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [asked, campaignId, offered]);
+  }, [asked, campaignId, offered, locale]);
   return served;
 }
 
@@ -90,7 +92,9 @@ export function BorrowFeature({ onPick, taken, full }: { onPick: (feature: Catal
           {results.map((entry) => {
             const done = taken.has(textKey(entry.name));
             const levelFull = !done && full.has(entry.level);
-            const from = [entry.className ?? capital(entry.classId), entry.subclass].filter(Boolean).join(", ");
+            const name = entry.source !== "homebrew" ? entry.reading?.name ?? classFeatureName(entry.classId, entry.name, t.locale) : entry.name;
+            const text = entry.source !== "homebrew" ? entry.reading?.text ?? t(entry.text) : entry.text;
+            const from = [entry.source !== "homebrew" ? contentName("classes", entry.className ?? entry.classId, t.locale) : entry.className ?? capital(entry.classId), entry.source !== "homebrew" ? subclassName(entry.classId, entry.subclass, t.locale) : entry.subclass].filter(Boolean).join(", ");
             // Where a row the server found is from, so a pack's feature and
             // the table's own are told from the SRD's.
             const book = entry.source === "homebrew" ? t("your homebrew") : (entry.document ?? "");
@@ -106,9 +110,9 @@ export function BorrowFeature({ onPick, taken, full }: { onPick: (feature: Catal
                   {levelFull ? ` ${t("full")}` : ""}
                 </button>
                 <span className="min-w-0 text-[11px] leading-snug text-stone-400">
-                  <span className="text-stone-200">{entry.name}</span> ({from}
+                  <span className="text-stone-200">{name}</span> ({from}
                   {book ? <span data-borrow-book className={entry.source === "homebrew" ? "text-amber-300/90" : "text-stone-500"}>{` · ${book}`}</span> : null})
-                  {entry.text ? ` ${entry.text.slice(0, 140)}${entry.text.length > 140 ? "..." : ""}` : ""}
+                  {text ? ` ${text.slice(0, 140)}${text.length > 140 ? "..." : ""}` : ""}
                 </span>
               </li>
             );

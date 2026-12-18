@@ -1,5 +1,7 @@
 "use client";
 
+import { hasContext } from "@/lib/i18n/translate";
+import { itemTagLabel } from "@/lib/workshop/option-labels";
 import {
   ARMOR_CATEGORIES,
   GEAR_LIMITS,
@@ -319,7 +321,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
           options={ITEM_TAGS}
           selected={Array.isArray(data.tags) ? (data.tags as string[]) : []}
           onChange={(next) => set({ tags: next.length ? next : undefined })}
-          labels={TAG_LABELS}
+          labels={hasContext(t.locale, "item.tag") ? Object.fromEntries(ITEM_TAGS.map(tag => [tag, itemTagLabel(tag, t.locale)])) : TAG_LABELS}
         />
       </Field>
       {hasItemTag({ name: "", tags: listedItemTags(data.tags) }, "scroll") ? <ScrollSpellField data={data} set={set} /> : null}

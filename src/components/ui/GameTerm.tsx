@@ -1,10 +1,11 @@
 "use client";
 
+import { hasMessage } from "@/lib/i18n/translate";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { InfoDialog } from "@/components/ui/InfoDialog";
 import { glossaryTerm } from "@/lib/help";
-import { useLocale } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
 
 // An inline rules word a new player can tap: "Armor Class", "Saving throws",
 // "Concentration". Renders as the label with a dotted underline, so the page
@@ -31,15 +32,16 @@ export function GameTerm({
 }) {
   const [open, setOpen] = useState(false);
   const locale = useLocale();
+  const t = useT();
   const entry = glossaryTerm(id);
   if (!entry) {
     return <>{children}</>;
   }
-  const label = locale === "fr" && entry.fr ? entry.fr : (children ?? entry.term);
+  const label = hasMessage(locale, entry.term) ? (typeof children === "string" ? t(children) : children ?? t(entry.term)) : locale === "fr" && entry.fr ? entry.fr : (children ?? entry.term);
   const french = locale === "fr";
   const body = [
-    french && entry.shortFr ? entry.shortFr : entry.short,
-    french && entry.longFr ? entry.longFr : entry.long,
+    hasMessage(locale, entry.short) ? t(entry.short) : french && entry.shortFr ? entry.shortFr : entry.short,
+    hasMessage(locale, entry.long ?? "") && entry.long ? t(entry.long) : french && entry.longFr ? entry.longFr : entry.long,
   ]
     .filter(Boolean)
     .join("\n\n");

@@ -1,5 +1,6 @@
 "use client";
 
+import { workshopChoiceLabel } from "@/lib/workshop/option-labels";
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -172,11 +173,11 @@ function OptionFields({ option, put, spells }: { option: Data; put: (next: Data)
       </div>
       <div className="col-span-2 space-y-1">
         <span className="text-[11px] text-stone-400">{t("Tools it is proficient with")}</span>
-        <ChipList items={list(option.tools)} onChange={(next) => field("tools", next)} options={TOOLS} prompt={t("Add a tool")} max={L.tools} />
+        <ChipList items={list(option.tools)} onChange={(next) => field("tools", next)} options={TOOLS} labelFor={(value) => workshopChoiceLabel(value, TOOLS, t.locale)} prompt={t("Add a tool")} max={L.tools} />
       </div>
       <div className="col-span-2 space-y-1">
         <span className="text-[11px] text-stone-400">{t("Languages it speaks")}</span>
-        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} prompt={t("Add a language")} max={L.languages} />
+        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={L.languages} />
       </div>
       <SelectField
         label={t("Breath weapon")}

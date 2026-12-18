@@ -175,7 +175,7 @@ export function ShareDialog({ source, open: shown, onClose }: { source: ShareSou
 
   const shapeOptions = [
     { value: "post" as const, label: t("Post") },
-    { value: "story" as const, label: t("Story") },
+    { value: "story" as const, label: t("Story", { context: "share.format.story" }) },
     { value: "wide" as const, label: t("Wide") },
   ];
   const ratio = CARD_SIZES[shape];
@@ -345,7 +345,7 @@ export function ShareDialog({ source, open: shown, onClose }: { source: ShareSou
                       className={cn(ui.input, "min-h-10")}
                     />
                     <button type="submit" className={cn(ui.btnSmall, "min-h-10 shrink-0")}>
-                      {t("Post")}
+                      {t("Post", { context: "share.publish" })}
                     </button>
                   </form>
                 ) : null}
@@ -404,7 +404,7 @@ export function ShareDialog({ source, open: shown, onClose }: { source: ShareSou
                     source.campaignId &&
                     act("discord", async () => {
                       const error = await sendToDiscord(source.campaignId as string, named, caption);
-                      return error ? { tone: "error", text: error } : { tone: "ok", text: t("Posted to your Discord channel.") };
+                      return error ? { tone: "error", text: t(error) } : { tone: "ok", text: t("Posted to your Discord channel.") };
                     })
                   }
                   className={cn(ui.btnSecondary, "col-span-2")}

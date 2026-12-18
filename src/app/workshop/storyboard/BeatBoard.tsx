@@ -91,7 +91,7 @@ export function BeatBoard({
                     KIND_CHIP[node.kind],
                   )}
                 >
-                  {BEAT_LABELS[node.kind]}
+                  {t(BEAT_LABELS[node.kind])}
                 </span>
               </span>
               <span className="font-display tracking-wide text-amber-50">{node.title}</span>

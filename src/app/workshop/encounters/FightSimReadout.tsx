@@ -4,6 +4,7 @@ import { Info, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { toneFor } from "@/app/workshop/encounters/EncounterRows";
+import { classDisplayNameFor } from "@/lib/characters/class-words";
 import { cn } from "@/lib/cn";
 import { readLoad } from "@/lib/load-state";
 import { useT, useTp } from "@/lib/locale";
@@ -84,11 +85,11 @@ export function FightSimReadout({ workshopId, request }: { workshopId: string; r
   const heading = t("Played out {count} times", { count: result?.runs ?? 200 });
   // The played-out band in the XP budget's own words, so the two compare.
   const words: Record<SimRow["budget"], string> = {
-    trivial: t("Trivial"),
-    easy: t("Easy"),
-    medium: t("Medium"),
-    hard: t("Hard"),
-    deadly: t("Deadly"),
+    trivial: t("Trivial", { context: "fight.difficulty" }),
+    easy: t("Easy", { context: "fight.difficulty" }),
+    medium: t("Medium", { context: "fight.difficulty" }),
+    hard: t("Hard", { context: "fight.difficulty" }),
+    deadly: t("Deadly", { context: "fight.difficulty" }),
     beyond_deadly: t("The party loses"),
   };
 
@@ -138,7 +139,7 @@ export function FightSimReadout({ workshopId, request }: { workshopId: string; r
           {atRisk.length ? (
             <p className="reveal text-xs text-stone-400" data-testid="fight-sim-risk">
               {t("Most at risk: {list}.", {
-                list: atRisk.map((hero) => t("{name} ({role}) drops in {share}", { name: hero.name, role: hero.className, share: percent(hero.downed, summary.runs) })).join("; "),
+                list: atRisk.map((hero) => t("{name} ({role}) drops in {share}", { name: hero.name, role: classDisplayNameFor(hero.className, t.locale) || hero.className, share: percent(hero.downed, summary.runs) })).join("; "),
               })}
             </p>
           ) : null}

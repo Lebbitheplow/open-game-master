@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { Sheet } from "@/components/ui/Sheet";
 import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
-import { classWordsAfterLevel, speciesName } from "@/lib/characters/class-words";
+import { classDisplayNameFor, classWordsAfterLevel, speciesNameFor } from "@/lib/characters/class-words";
 import { cn } from "@/lib/cn";
 import { readLoad, readWrite } from "@/lib/load-state";
 import { navigateTo } from "@/lib/navigation";
@@ -65,8 +65,9 @@ type Who = "stand-ins" | "characters";
 // "Level 4 Variant Human Fighter", in the words the library's cards use: the
 // ids themselves ("variant_human", "srd-2024-goliath") read as code here.
 // The "Level {n}" head reads the reader's language (workshop.bestiary.spells.levelN).
-function describe(character: Character, levelWord: string): string {
-  return `${levelWord} ${[speciesName(character), classWordsAfterLevel(character)].filter(Boolean).join(" ")}`;
+function describe(character: Character, levelWord: string, locale: ReturnType<typeof useT>["locale"]): string {
+  const role = classWordsAfterLevel(character, (id) => classDisplayNameFor(id, locale));
+  return `${levelWord} ${[speciesNameFor(character, locale), role].filter(Boolean).join(" ")}`;
 }
 
 function listed(names: string[], and: string): string {
@@ -262,7 +263,7 @@ export function TestFightSheet({
                 <span className="rounded-full border border-stone-600 px-1.5 text-[10px] uppercase tracking-[0.12em] text-amber-200">{t("Ally")}</span>
               ) : null}
             </span>
-            <span className="block text-xs text-stone-400">{describe(character, t("Level {level}", { level: character.level }))}</span>
+            <span className="block text-xs text-stone-400">{describe(character, t("Level {level}", { level: character.level }), t.locale)}</span>
           </span>
         </label>
       </li>
@@ -341,7 +342,7 @@ export function TestFightSheet({
             () => setWho("stand-ins"),
             t("The stand-in party"),
             standIns
-              ? tp("{count} hero at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", "{count} heroes at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", { count: standIns.size, level: standIns.level, classes: listed(standIns.classes, t("and")) })
+              ? tp("{count} hero at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", "{count} heroes at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", { count: standIns.size, level: standIns.level, classes: listed(standIns.classes.map((id) => classDisplayNameFor(id, t.locale) || id), t("and")) })
               : t("The party this workshop is built for, built by the rules when the test starts."),
           )}
           {radio(

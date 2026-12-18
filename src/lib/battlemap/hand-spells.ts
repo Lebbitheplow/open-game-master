@@ -1,6 +1,7 @@
 // Spell and class-feature cards for the Hand (docs/visual-overhaul-plan.md
 // 5.2): what a prepared spell or a limited-use feature costs, rolls and
 // spends, read from the same tables the cast and use_resource tools read.
+import { nameTables } from "@/lib/i18n/fr-tables";
 import { cardMetamagic } from "@/lib/dm/mt-srd-metamagic-logic";
 import { takesTheDead } from "@/lib/srd/dead-targets";
 import { BEST_EFFORT_NOTE, BEST_EFFORT_SHORT } from "@/lib/content/reading-logic";
@@ -21,7 +22,7 @@ import { breathChoices } from "@/lib/battlemap/mt-mr-hand";
 import { grantUses } from "@/lib/srd/granted-casts";
 import { computeSheetDerived, spellAttackFor, spellSaveDcFor } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
-import { counterSpendCards, pickLabel, playedAsSpendCard } from "@/lib/battlemap/hand-subclass";
+import { counterSpendCards, pickOption, playedAsSpendCard } from "@/lib/battlemap/hand-subclass";
 import { authoredSpendFor, gateHolds } from "@/lib/srd/authored-effects";
 import { nameChoice } from "@/lib/srd/feature-names";
 import { affinityCastType } from "@/lib/srd/dragon-ancestor";
@@ -692,7 +693,7 @@ function counterPick(def: ResourceDef, sheet: CharacterSheet, t: T = enT): HandC
   const found = authoredSpendFor(sheet, def.displayName);
   const does = found?.spend.does;
   if (!does || does.kind !== "choose" || found?.spend.pool?.id !== def.id) return null;
-  return { arg: "variant", label: t("Choose"), options: does.options.map((value) => ({ value, label: pickLabel(value) })) };
+  return { arg: "variant", label: t("Choose"), options: does.options.map((value) => pickOption(value, t)) };
 }
 
 export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, locale: Locale = "en"): HandCard[] {
@@ -815,6 +816,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
       id: `feature:${id}`,
       type,
       name,
+      ...(nameTables(locale)?.classResourceNames?.[id] && name !== def.displayName ? { engineName: def.displayName } : {}),
       cost,
       // The reach the spend holds a save to (counter-saves.ts), printed so
       // the card says how near a creature must be.
@@ -845,14 +847,14 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
             choice: {
               arg: "variant",
               label: t("Choose"),
-              options: effect.variants.map((value) => ({ value, label: pickLabel(nameChoice(value) ?? value) })),
+              options: effect.variants.map((value) => ({ ...pickOption(nameChoice(value) ?? value, t), value })),
             },
           }
         : {}),
       // A damage type the holder picks (Drake's Breath), and the beast a Wild
       // Shape becomes, sent as use_resource reads them.
       ...((effect.kind === "aoe" || effect.kind === "enemy_save") && effect.typeFromVariant?.length
-        ? { choice: { arg: "variant" as const, label: t("Type", { context: "table.hand.preview.type" }), options: breathChoices(sheet, def.id, effect.typeFromVariant).map((value) => ({ value, label: pickLabel(value) })) } }
+        ? { choice: { arg: "variant" as const, label: t("Type", { context: "table.hand.preview.type" }), options: breathChoices(sheet, def.id, effect.typeFromVariant).map((value) => pickOption(value, t)) } }
         : {}),
       ...(effect.kind === "wild_shape" && !sheet.wildShape ? { choice: wildShapeChoice(sheet, t) } : {}),
       ...(picked ? { choice: picked } : {}),

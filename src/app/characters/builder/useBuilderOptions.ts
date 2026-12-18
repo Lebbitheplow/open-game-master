@@ -1,10 +1,11 @@
 "use client";
 
+import { contentReadingData } from "@/lib/content/published-reading-logic";
 import { registerBrowserSubclassExtras, subclassLevelFor } from "@/lib/srd/features";
 import { extraSubclassOf } from "@/lib/srd/subclass-tables";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { scopeQuery, useContentCampaign } from "@/lib/content-scope";
-import { odmLocaleHeaders } from "@/lib/locale";
+import { useLocale, odmLocaleHeaders } from "@/lib/locale";
 import { packRaceOptions, speciesRulesOf } from "@/lib/content/race-options";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import {
@@ -65,6 +66,7 @@ const NO_UNADMITTED: Record<OptionListKind, string[]> = { races: [], classes: []
 // Each list is asked for on its own: one that fails falls back to the
 // bundled options alone, and says so, without taking the others with it.
 export function useBuilderOptions(keepRaceId?: string) {
+  const locale = useLocale();
   const campaignId = useContentCampaign();
   const [races, setRaces] = useState<RaceOption[]>(srdRaceOptions);
   const [classes, setClasses] = useState<ClassOption[]>(srdClassOptions);
@@ -136,13 +138,13 @@ export function useBuilderOptions(keepRaceId?: string) {
         classRows.flatMap((row) => (isWorkshopClassId(row.slug) ? [] : (packClassTableFrom(row.slug, row.data ?? {}) ?? []))),
       );
       if (classRows.length && installed) {
-        setClasses(packClassOptions(classRows));
+        setClasses(packClassOptions(classRows).map(option => ({ ...option, desc: String(contentReadingData(classRows.find(row => row.slug === option.id))?.desc ?? option.desc ?? "") })));
       } else if (classRows.length) {
         setClasses([...srdClassOptions(), ...packClassOptions(classRows).filter((option) => isWorkshopClassId(option.id))]);
       }
       const backgroundRows = (backgroundsData?.results ?? []) as ContentRow[];
       if (backgroundRows.length) {
-        setBackgrounds(mergedBackgroundOptions(backgroundRows));
+        setBackgrounds(mergedBackgroundOptions(backgroundRows).map(option => { const data = contentReadingData(backgroundRows.find(row => row.name === option.name)); return { ...option, desc: String(data?.desc ?? option.desc ?? ""), featureDesc: String(data?.feature_desc ?? option.featureDesc ?? "") }; }));
       }
       setLoaded(true);
     }
@@ -156,7 +158,7 @@ export function useBuilderOptions(keepRaceId?: string) {
     return () => {
       cancelled = true;
     };
-  }, [keepRaceId, campaignId, attempt]);
+  }, [keepRaceId, campaignId, attempt, locale]);
 
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
   return useMemo(
@@ -199,7 +201,9 @@ export function useWorldPack(packId?: string): WorldPack | null {
 // table leaves out (the asker's own subclasses of this class it does not
 // admit) and whether the request failed, so the picker can say why a
 // subclass is missing rather than leaving the list short.
-export function useArchetypeOptions(classId: string): { archetypes: ArchetypeOption[]; unadmitted: string[]; failed: boolean; retry: () => void } {
+export function useArchetypeOptions(classId: string): {
+  archetypes: ArchetypeOption[]; unadmitted: string[]; failed: boolean; retry: () => void } {
+  const locale = useLocale();
   const campaignId = useContentCampaign();
   const [archetypes, setArchetypes] = useState<ArchetypeOption[]>([]);
   const [unadmitted, setUnadmitted] = useState<string[]>([]);
@@ -217,7 +221,7 @@ export function useArchetypeOptions(classId: string): { archetypes: ArchetypeOpt
     if (!classId) {
       return;
     }
-    fetch(`/api/content/archetypes?class=${encodeURIComponent(classId)}&limit=100${scopeQuery(campaignId, "&")}`)
+    fetch(`/api/content/archetypes?class=${encodeURIComponent(classId)}&limit=100${scopeQuery(campaignId, "&")}`, { headers: odmLocaleHeaders() })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
       .then((data) => {
         if (cancelled) {
@@ -248,7 +252,7 @@ export function useArchetypeOptions(classId: string): { archetypes: ArchetypeOpt
             return {
               id: row.slug,
               name: row.name,
-              desc: String(row.data?.desc ?? ""),
+              desc: String(contentReadingData(row)?.desc ?? ""),
               ...(workshop ? { workshop: true } : {}),
               ...(table
                 ? {
@@ -270,7 +274,7 @@ export function useArchetypeOptions(classId: string): { archetypes: ArchetypeOpt
     return () => {
       cancelled = true;
     };
-  }, [classId, campaignId, attempt]);
+  }, [classId, campaignId, attempt, locale]);
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
   return { archetypes, unadmitted, failed, retry };
 }
