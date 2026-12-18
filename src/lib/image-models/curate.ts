@@ -1,4 +1,4 @@
-import { COMFY_MODELS } from "./catalog.ts";
+import { ANY_CHECKPOINT, COMFY_MODELS } from "./catalog.ts";
 import type { ComfyFile, ComfyFolder, ComfyModel, ModelFiles } from "./types.ts";
 
 // Which catalog models a ComfyUI can run, which ones its hardware was seen
@@ -50,8 +50,15 @@ export function modelMissing(model: ComfyModel, files: ModelFiles): string[] {
 const NOT_A_PICTURE =
   /(ltx|ltxv|upscaler|refiner|svd|stable[-_ ]?video|hunyuan[-_ ]?video|wan[-_ ]?2|mochi|cosmos.*(video|2b|14b)|stable[-_ ]?audio|ace[-_ ]?step|vace)/i;
 
+// Stability's own SD 3.5 files hold the diffusion model alone: Comfy-Org's
+// workflow for them loads the three text encoders beside it, and
+// CheckpointLoaderSimple paints nothing with one ("clip input is invalid:
+// None"). The one-file versions the catalog lists carry their encoders.
+const NO_TEXT_ENCODER = /^sd[-_ ]?3\.?5[-_ ]?(large([-_ ]?turbo)?|medium)\.(safetensors|sft)$/i;
+
 export function isPictureCheckpoint(name: string): boolean {
-  return !NOT_A_PICTURE.test(fileName(name));
+  const file = fileName(name);
+  return !NOT_A_PICTURE.test(file) && !NO_TEXT_ENCODER.test(file);
 }
 
 // Whether the catalog knows a file as a bare diffusion model: weights with
@@ -89,6 +96,38 @@ export function checkpointModel(checkpoint: string): ComfyModel | null {
     }
   }
   return null;
+}
+
+// A checkpoint distilled to a few steps that the catalog does not know (an
+// SD 1.5 Lightning or Hyper, any LCM, SDXL's included) says so in its name.
+// At the generic 25 steps and CFG 6 it burns, at several times the time
+// (issue 1411). An LCM one wants the LCM sampler, which on one measured
+// cleaner than the Lightning settings; the rest take SDXL Lightning's.
+const LCM = /lcm/i;
+const FEW_STEPS = /lightning|hyper(?![-_ ]?real)|turbo/i;
+
+const genericCheckpoint = (label: string, sampler: ComfyModel["graph"]["sampler"]): ComfyModel => ({
+  ...ANY_CHECKPOINT,
+  label,
+  blurb: `Any ${label}.`,
+  graph: { ...ANY_CHECKPOINT.graph, sampler },
+});
+
+const ANY_LCM_CHECKPOINT = genericCheckpoint("LCM checkpoint", { kind: "ksampler", steps: 6, cfg: 1.5, sampler: "lcm", scheduler: "sgm_uniform" });
+const ANY_FEW_STEP_CHECKPOINT = genericCheckpoint(
+  "Lightning, Hyper or Turbo checkpoint",
+  COMFY_MODELS.find((model) => model.id === "sdxl_lightning")!.graph.sampler,
+);
+
+// What a checkpoint paints with: the catalog's settings for it, else the
+// few-step ones its name asks for, else the generic ones.
+export function checkpointSettings(checkpoint: string): ComfyModel {
+  const known = checkpointModel(checkpoint);
+  if (known) return known;
+  const name = fileName(checkpoint);
+  if (LCM.test(name)) return ANY_LCM_CHECKPOINT;
+  if (FEW_STEPS.test(name)) return ANY_FEW_STEP_CHECKPOINT;
+  return ANY_CHECKPOINT;
 }
 
 // Hardware a measurement was taken on. A row in verified.json names one of

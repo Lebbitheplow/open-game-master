@@ -178,6 +178,39 @@ await test("checkpoints are recognised for their settings, and video models are 
   assert.equal(curate.checkpointModel("ponyDiffusionV6XL_v6StartWithThisOne.safetensors")?.id, "pony_xl");
   assert.equal(curate.checkpointModel("sd3.5_large_fp8_scaled.safetensors")?.id, "sd35_large");
   assert.equal(curate.checkpointModel("sd_xl_refiner_1.0.safetensors"), null);
+  // Issue 1411: SDXL distilled to a few steps is not run at full SDXL's
+  // settings, which overcook it at twice the time.
+  for (const name of [
+    "DreamShaperXL_Lightning.safetensors",
+    "juggernautXL_v9Rdphoto2Lightning.safetensors",
+    "RealVisXL_V5.0_Lightning_fp16.safetensors",
+    "sdxl_lightning_4step.safetensors",
+    "dreamshaperXL_v21TurboDPMSDE.safetensors",
+    "sd_xl_turbo_1.0_fp16.safetensors",
+    "Hyper-SDXL-1step-Unet-Comfyui.fp16.safetensors",
+    "TurboVisionXL_v431.safetensors",
+  ]) {
+    assert.equal(curate.checkpointModel(name)?.id, "sdxl_lightning", name);
+  }
+  assert.equal(curate.checkpointModel("hyperRealismXL_v10.safetensors")?.id, "sdxl", "hyper-realism is no Hyper-SD");
+  assert.deepEqual(comfyModel("sdxl_lightning").graph.sampler, { kind: "ksampler", steps: 5, cfg: 2, sampler: "dpmpp_sde", scheduler: "karras" });
+  assert.equal(honoursNegative(comfyModel("sdxl_lightning")), true, "CFG 2 still weighs a table's negatives");
+  // FLUX.1 in one file paints as FLUX.1; the bare model linked into
+  // models/checkpoints stays unknown, so it is still left out.
+  assert.equal(curate.checkpointModel("flux1-schnell-fp8.safetensors")?.id, "flux1_schnell_checkpoint");
+  assert.equal(curate.checkpointModel("sub/flux1-dev-fp8.safetensors")?.id, "flux1_dev_checkpoint");
+  assert.equal(curate.checkpointModel("flux1-schnell.safetensors"), null);
+  assert.equal(curate.checkpointModel("flux1-schnell-fp8-e4m3fn.safetensors"), null);
+  assert.equal(honoursNegative(comfyModel("flux1_schnell_checkpoint")), false);
+  assert.equal(comfyModel("flux1_dev_checkpoint").graph.guidance, 3.5);
+  // Stability's own SD 3.5 files have no text encoder: not the catalog's
+  // one-file checkpoints, and not offered, as CheckpointLoaderSimple cannot
+  // paint with them.
+  for (const bare of ["sd3.5_large.safetensors", "sd3.5_large_turbo.safetensors", "sd3.5_medium.safetensors"]) {
+    assert.equal(curate.checkpointModel(bare), null, bare);
+    assert.equal(curate.isPictureCheckpoint(bare), false, bare);
+  }
+  assert.equal(curate.checkpointModel("sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors")?.id, "sd35_medium");
   assert.equal(curate.checkpointModel("Hassanblend-v4.safetensors"), null);
   assert.equal(curate.checkpointModel(""), null);
   for (const video of ["ltx-video-2b-v0.9.safetensors", "ltxv-13b-0.9.8-distilled-fp8.safetensors", "ltxv-spatial-upscaler-0.9.8.safetensors", "svd_xt.safetensors"]) {
@@ -185,6 +218,26 @@ await test("checkpoints are recognised for their settings, and video models are 
   }
   for (const picture of ["CyberRealisticXLPlay_V6.0.safetensors", "sd3.5_large_fp8_scaled.safetensors", "Hassanblend-v4.safetensors"]) {
     assert.equal(curate.isPictureCheckpoint(picture), true, picture);
+  }
+});
+
+// Issue 1411: a checkpoint the catalog does not know paints with the few
+// steps its name says it was distilled to, an LCM one with the LCM sampler.
+await test("an unknown checkpoint distilled to a few steps paints with the settings its name asks for", () => {
+  const sampler = (name) => curate.checkpointSettings(name).graph.sampler;
+  assert.equal(curate.checkpointSettings("CyberRealisticXLPlay_V6.0.safetensors").id, "sdxl");
+  assert.equal(curate.checkpointSettings("Hassanblend-v4.safetensors"), ANY_CHECKPOINT);
+  assert.equal(curate.checkpointSettings(""), ANY_CHECKPOINT);
+  assert.deepEqual(sampler("DreamShaper8_LCM.safetensors"), { kind: "ksampler", steps: 6, cfg: 1.5, sampler: "lcm", scheduler: "sgm_uniform" });
+  assert.equal(sampler("dreamshaperXL_lcm.safetensors").sampler, "lcm", "SDXL's LCM takes the LCM sampler too, not Lightning's");
+  assert.deepEqual(sampler("realisticVisionV60B1_v51HyperVAE.safetensors"), comfyModel("sdxl_lightning").graph.sampler);
+  assert.deepEqual(sampler("photon_lightning_v1.safetensors"), comfyModel("sdxl_lightning").graph.sampler);
+  assert.equal(curate.checkpointSettings("hyperRealism_30.safetensors"), ANY_CHECKPOINT);
+  for (const name of ["DreamShaper8_LCM.safetensors", "realisticVisionV60B1_v51HyperVAE.safetensors"]) {
+    const model = curate.checkpointSettings(name);
+    assert.equal(model.id, "checkpoint", "the generic checkpoint, not a catalog model");
+    assert.equal(honoursNegative(model), true, name);
+    assertWellFormed(model, buildModelWorkflow(model, { prompt: "a tavern", width: 1024, height: 768, seed: 7, files: dummyFiles(model) }), dummyFiles(model));
   }
 });
 
@@ -222,6 +275,12 @@ await test("a checkpoint is left out as a bare model by the overlap, unless the 
   assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["chroma-unlocked-v50.safetensors"], diffusion_models: ["chroma-unlocked-v50.safetensors"] }), []);
   // ...while a checkpoint the catalog knows stays, in both lists or not.
   assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["sd_xl_base_1.0.safetensors"], diffusion_models: ["sd_xl_base_1.0.safetensors"] }), ["sd_xl_base_1.0.safetensors"]);
+  // FLUX.1 in one file is a checkpoint; its bare model beside it is not.
+  assert.deepEqual(
+    curate.pictureCheckpoints({ checkpoints: ["flux1-schnell-fp8.safetensors", "flux1-schnell.safetensors"], diffusion_models: ["flux1-schnell-fp8.safetensors", "flux1-schnell.safetensors"] }),
+    ["flux1-schnell-fp8.safetensors"],
+  );
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["sd3.5_large.safetensors", "sd3.5_large_fp8_scaled.safetensors"] }), ["sd3.5_large_fp8_scaled.safetensors"]);
   assert.deepEqual(curate.pictureCheckpoints({}), []);
 });
 

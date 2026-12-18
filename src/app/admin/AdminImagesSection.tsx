@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { ui } from "@/lib/ui";
 import { PageSection } from "@/components/PageShell";
 import type { ComfyModelReport, ComfyStatus } from "@/lib/comfyui";
-import { CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
-import { checkpointModel, obviousComfyChoice, paintsHere } from "@/lib/image-models/curate";
+import { ANY_CHECKPOINT, CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
+import { checkpointSettings, obviousComfyChoice, paintsHere } from "@/lib/image-models/curate";
 import { listWords, measuredLine } from "@/lib/image-models/describe";
 import { honoursNegative } from "@/lib/image-models/workflow";
 import { ComfyModelCatalog } from "@/app/admin/ComfyModelCatalog";
@@ -73,8 +73,10 @@ export function comfyModelOptions(
   ];
   const checkpointHint = (name: string) => {
     if (name === saved.checkpoint && succeeded && !checkpoints.includes(name)) return t("Saved selection; not reported by this ComfyUI.");
-    const known = checkpointModel(name);
-    if (!known) return undefined;
+    // The settings it paints with, when other than the generic ones: its
+    // family's, or the few steps a Lightning or LCM name asks for.
+    const known = checkpointSettings(name);
+    if (known === ANY_CHECKPOINT) return undefined;
     const report = reports.find((entry) => entry.id === known.id);
     return report?.verified ? `${known.label}. ${measuredLine(t, report, hardware)}` : t("{name} settings.", { name: known.label });
   };
@@ -138,14 +140,21 @@ export function comfyModelStatus(
   t: (key: string, vars?: Record<string, string | number>) => string,
   discovery: ComfyDiscovery | null,
   preset: string,
+  checkpoint = "",
 ) {
   if (!discovery) return t("Checking installed models…");
   if (discovery.error) return discovery.error;
   const model = preset === CHECKPOINT_PRESET ? undefined : comfyModel(preset);
   if (!model) {
-    return discovery.checkpoints.length
+    const line = discovery.checkpoints.length
       ? t("Installed checkpoints from ComfyUI.")
       : t("No checkpoints reported by ComfyUI.");
+    // A checkpoint can paint without a negative prompt too (FLUX.1 in one
+    // file, HiDream-O1), and the table is told so as for a model.
+    const picked = checkpoint.trim() ? checkpointSettings(checkpoint) : null;
+    return picked && !honoursNegative(picked)
+      ? `${line} ${t("{model} runs without a negative prompt, so a table's boundary cannot keep anything out of its pictures.", { model: checkpoint.trim() })}`
+      : line;
   }
   const report = discovery.models.find((entry) => entry.id === model.id);
   if (!report || report.missing.length) {
@@ -229,7 +238,7 @@ function ComfyModelField({
         />
         <div className="mt-1 flex items-start justify-between gap-2">
           <p role={current?.error || missing ? "alert" : "status"} className="text-[11px] leading-4 text-stone-500">
-            {comfyModelStatus(t, current, preset)}
+            {comfyModelStatus(t, current, preset, images.comfyCheckpoint)}
           </p>
           <button type="button" className="shrink-0 text-[11px] text-amber-300 hover:text-amber-200" onClick={() => setRevision((value) => value + 1)}>
             {t("Refresh", { context: "admin.images.refresh" })}
