@@ -41,6 +41,8 @@ jobs:
         run: node scripts/addon-catalog.mjs check
 
       - name: Derive each changed entry from its repository
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p "$RUNNER_TEMP/addons"
           touch "$RUNNER_TEMP/addons/.derived"

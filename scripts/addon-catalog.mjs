@@ -97,9 +97,17 @@ function writeCredits() {
   }
 }
 
+// The workflow's own token (GH_TOKEN, as gh reads it): a public repository
+// needs no more, and without it the runner's shared address hits the
+// anonymous limit of 60 requests an hour and GitHub answers 403.
+function githubHeaders() {
+  const token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN;
+  return { ...AGENT, accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) };
+}
+
 async function githubJson(apiPath) {
   const base = (process.env.ADDON_GITHUB_API_BASE || "https://api.github.com").replace(/\/+$/, "");
-  const response = await fetch(`${base}${apiPath}`, { headers: { ...AGENT, accept: "application/vnd.github+json" } });
+  const response = await fetch(`${base}${apiPath}`, { headers: githubHeaders() });
   if (!response.ok) throw new Error(`GitHub answered ${response.status} for ${apiPath}`);
   return response.json();
 }
