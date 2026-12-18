@@ -320,6 +320,21 @@ server.close();
   process.env.OPENAI_COMPAT_CONTEXT = String(FULL_WINDOW);
   try {
     assert.equal(dmTurnTuning(chat).toolProfile, "full", "a 64K window plays on the full set");
+    // A list per side there: the one list for both (issue 1401) would push
+    // it to the trimmed set.
+    assert.equal(dmTurnTuning(chat).steadyTools, false, "a 64K window was given the one list for both sides of a fight");
+    // A window that holds it is offered the one list, and charged for it.
+    process.env.OPENAI_COMPAT_CONTEXT = "131072";
+    for (const campaign of [chat, everyFamily]) {
+      const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
+      assert.equal(dmTurnTuning(campaign).steadyTools, true, "a 128K window keeps a list per side");
+      const steady = dmTurnTools(campaign, false, imageEnabled, false, true);
+      assert.deepEqual(dmTurnTools(campaign, true, imageEnabled, false, true), steady, "the one list differs in a fight");
+      assert.equal(dmTurnToolTokens(campaign), cost(steady), "the one list is not what the turn is charged");
+      const perSide = Math.max(cost(dmTurnTools(campaign, false, imageEnabled, false)), cost(dmTurnTools(campaign, true, imageEnabled, false)));
+      assert.ok(cost(steady) > perSide, "the one list holds less than either side");
+      assert.ok(131_072 - cost(steady) >= MIN_STORY_ROOM_TOKENS, "the one list leaves a 128K window less than the full profile's room");
+    }
   } finally {
     process.env.OPENAI_COMPAT_CONTEXT = String(WINDOW);
   }
