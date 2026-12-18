@@ -330,6 +330,23 @@ await test(
   },
 );
 await test(
+  "a ComfyUI whose diffusion_models folder also reads models/checkpoints still offers its checkpoints, not the bare models among them",
+  (() => {
+    // extra_model_paths.yaml points diffusion_models at the checkpoints
+    // folder too, so both loaders list the same files.
+    const shared = [["Anima-2.9B-v1.1-Qwen06B-stripped.safetensors", "illumiyumeXL_v35VPred.safetensors", "waiIllustriousSDXL_v160.safetensors"]];
+    return fakeComfy({
+      "/object_info/CheckpointLoaderSimple": () => json({ CheckpointLoaderSimple: { input: { required: { ckpt_name: shared } } } }),
+      "/object_info/UNETLoader": () => json({ UNETLoader: { input: { required: { unet_name: shared } } } }),
+    });
+  })(),
+  async () => {
+    const status = await comfyStatus(COMFY);
+    assert.deepEqual(status.checkpoints, ["illumiyumeXL_v35VPred.safetensors", "waiIllustriousSDXL_v160.safetensors"]);
+    assert.equal(status.models.find((model) => model.id === "anima").files.unet, "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors");
+  },
+);
+await test(
   "a ComfyUI without the Z-Image loaders still reports its checkpoints",
   fakeComfy({ "/object_info/UNETLoader": () => new Response("no such node", { status: 404 }), "/object_info/VAELoader": () => new Response("<html>") }),
   async () => {

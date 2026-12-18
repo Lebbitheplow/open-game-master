@@ -662,7 +662,7 @@ export const MORE_MODELS: readonly ComfyModel[] = [
     files: {
       unet: diffusionFile(
         ["anima-base-v1.0.safetensors"],
-        /^anima[-_ ]?(base|preview)/i,
+        /^anima(?:[-_ ]?\d+(?:\.\d+)?b)?[-_ ]?(?:base|preview|v\d)/i,
         `${HF}/circlestone-labs/Anima/resolve/main/split_files/diffusion_models/anima-base-v1.0.safetensors`,
         4.18,
         "the Anima model",

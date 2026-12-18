@@ -2490,7 +2490,7 @@
     "lib/image-models/catalog.ts#RegExp i": [["key",1,"model variant names"]],
     "lib/image-models/catalog.ts#re-word": [["key",22,"model file name patterns"]],
     "lib/image-models/catalog.ts#toUpperCase": [["key",1,"model variant names"]],
-    "lib/image-models/curate.ts#re-word": [["key",2,"model file name and GPU name patterns, verdicts"]],
+    "lib/image-models/curate.ts#re-word": [["key",3,"model file name and GPU name patterns, verdicts"]],
     "lib/image-models/curate.ts#str-eq": [["key",2,"model file name and GPU name patterns, verdicts"]],
     "lib/image-models/curate.ts#toLowerCase": [["key",2,"model file and device names"]],
     "lib/image-models/files.ts#re-word": [["key",12,"model file name patterns"]],
