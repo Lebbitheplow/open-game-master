@@ -88,14 +88,16 @@ export function pin(
   spend();
   // "Make another grapple check": the grappler's Athletics against the
   // creature's better of Athletics and Acrobatics; a tie leaves it unpinned.
-  const mine = rollCharacterCheck(campaign, sheet, { skill: "athletics" }, checkSaid("pin", { of: foeTarget(enemy), named: true }), turn);
+  // A grapple check, so what rides one rides it (Juggernaut, Bear Paws).
+  const asked = { skill: "athletics", about: "grapple_shove" as const };
+  const mine = rollCharacterCheck(campaign, sheet, asked, checkSaid("pin", { of: foeTarget(enemy), named: true }), turn);
   const rolledTheirs = rollEnemyContest(campaign, turn, enemy, "either", checkSaid("against_pin"));
   // A Chronal Shift a watch stop armed for either side (contest-roll.ts).
   const settled = mine.autoFailed
     ? { mine: mine.total, theirs: rolledTheirs }
     : contestShift(
         campaign.id,
-        { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, { skill: "athletics" }, checkSaid("pin", { of: foeTarget(enemy), named: true, again: true }), turn).total },
+        { tag: { roller: "hero", kind: "check", who: sheet.name }, total: mine.total, again: () => rollCharacterCheck(campaign, sheet, asked, checkSaid("pin", { of: foeTarget(enemy), named: true, again: true }), turn).total },
         { tag: enemyContestTag(enemy), total: rolledTheirs, again: () => rollEnemyContest(campaign, turn, enemy, "either", checkSaid("against_pin", { again: true })) },
         (a, b) => a > b,
       );

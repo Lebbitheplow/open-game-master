@@ -70,6 +70,17 @@ export function raceWords(id: string | null | undefined): string {
   return sub ? `${sub[2]} ${sub[1]}` : name;
 }
 
+// The creature a people is, for a rule keyed to a creature type or to a
+// people (src/lib/srd/roll-keys.ts): its type, humanoid unless the row says
+// otherwise (a satyr is fey), and the people its subraces share ("dwarf" for
+// "Dwarf (Hill)"). Null for anything storedRace does not read as a race.
+const RACE_TYPES = new Map((racesJson.races as Array<{ id: string; name: string; type?: string }>).map((race) => [race.id, race]));
+
+export function raceCreature(raw: unknown): { type: string; people: string } | null {
+  const race = RACE_TYPES.get(storedRace(raw));
+  return race ? { type: race.type ?? "humanoid", people: textKey(race.name.replace(/\s*\([^()]*\)\s*$/, "")) } : null;
+}
+
 // The NPC form's choices, sorted by name as the builder sorts them.
 export const NPC_RACE_OPTIONS = RACES.map((race) => ({ value: race.id, label: race.name })).sort((a, b) => compareNames(a.label, b.label));
 

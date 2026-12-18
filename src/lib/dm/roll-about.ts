@@ -56,8 +56,11 @@ export const CHECK_ABOUT = [
   "traps",
   // Predator Senses (aberrant): perceiving by smell.
   "smell",
-  // Sky Legs (aeronaut): climbing, balancing, keeping one's footing.
+  // Sky Legs (aeronaut): climbing, balancing, keeping one's footing; the
+  // Gloves of Swimming and Climbing's climb, a Grasping Cap's.
   "footing",
+  // The Gloves of Swimming and Climbing's swim, a Sharkskin Vest's.
+  "swimming",
   // Corsair's Swagger (aeronaut): dealings aboard a ship or in a port.
   "ships",
   // Automatic Writing (parapsychologist): searching a place where someone died violently.

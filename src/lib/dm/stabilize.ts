@@ -234,6 +234,10 @@ export function handleStabilize(
       {
         kind: "skill_check",
         skill: "medicine",
+        // Tending a dying creature's wounds: what rides a check about wounds
+        // rides it (Surgical Combatant's expertise die), as it did not when
+        // the check named nothing.
+        about: "wounds",
         dc: STABILIZE_DC,
         characterId: healer.id,
         // Survivor: Medicine checks to stabilize them have advantage.

@@ -37,7 +37,7 @@ import { CHECK_SENSES } from "@/lib/dm/roll-about";
 import { findSkill } from "@/lib/srd";
 import { ABILITY_NAMES } from "@/lib/srd/legality/types";
 import { textKey } from "@/lib/language/text-logic";
-import { rollExpression } from "@/lib/dice";
+import { rolledAdvantage, rollExpression } from "@/lib/dice";
 import { heroRollTag } from "@/lib/dice-script-logic";
 import { fightActionRefusal } from "@/lib/dm/fight-check-logic";
 import { ownTurnOf } from "@/lib/dm/held-turn";
@@ -56,6 +56,7 @@ import { applyInitiativeRefills } from "@/lib/dm/feature-hooks";
 import {
   customRollIsCheck,
   resolveRollExpression,
+  resolvedAdvantage,
   resolveSheetRef,
   rollArgsSchema,
   unknownSheetRef,
@@ -440,7 +441,7 @@ export function handleRequestRoll(
       // for it (src/lib/dm/rolls.ts `said`).
       ...resolved.said,
       expression: resolved.expression,
-      advantage: args.advantage ?? "none",
+      advantage: rolledAdvantage(resolved.expression, resolvedAdvantage(resolved)),
       dc: args.dc ?? null,
       reason: args.reason?.slice(0, 200) ?? "",
       targetEnemyId: args.kind === "damage" ? args.targetEnemyId ?? null : null,
@@ -508,7 +509,7 @@ export function handleRequestRoll(
         kind: args.kind,
         ...resolved.said,
         expression: resolved.expression,
-        advantage: args.advantage ?? "none",
+        advantage: rolledAdvantage(resolved.expression, resolvedAdvantage(resolved)),
         dc: args.dc ?? null,
         reason: args.reason?.slice(0, 200) ?? "",
         // The tool a check is made with, for the offers that read it again
@@ -548,7 +549,7 @@ export function handleRequestRoll(
       // and an attack or damage roll says so. With no sheet it is the GM's.
       ...kindAndRoller(args.kind, null, cardRoller(sheet)),
       ...resolved.said,
-      advantage: args.advantage ?? "none",
+      advantage: rolledAdvantage(resolved.expression, resolvedAdvantage(resolved)),
       dc: args.dc ?? null,
       result: outcome,
       // A screen is a person's tool; the model's rolls are the table's.

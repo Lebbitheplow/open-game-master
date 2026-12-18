@@ -13,6 +13,7 @@ import type { CheckAbout, SaveAgainstValue } from "@/lib/dm/roll-about";
 import type { CreatureType } from "@/lib/bestiary/statblock";
 import { textKey } from "@/lib/language/text-logic";
 import { sameRulesKey } from "@/lib/srd/name-forms";
+import { raceCreature } from "@/lib/npc-race";
 
 export type RollKey = {
   roll: "check" | "save";
@@ -55,6 +56,22 @@ export type KeyedRoll = {
 
 export type RollGap = { field: "about" | "creature" | "terrain" | "by" | "against" | "magical"; values: string[] };
 
+// Whether the creature a roll names is one a key names: by the same rules
+// name ("dwarves" and "dwarf"), or, for one of the peoples a sheet or an NPC
+// records ("hill_dwarf", "drow", "satyr"), by its creature type ("humanoid",
+// a satyr's "fey") or its people ("dwarf" for a mountain dwarf). A Glazed
+// Blade's "humanoids and fey" is a human shopkeeper's too (issue #1416).
+export function creatureFits(keyed: string, named: string): boolean {
+  if (sameRulesKey(textKey(keyed), textKey(named))) {
+    return true;
+  }
+  const race = raceCreature(named);
+  if (!race) {
+    return false;
+  }
+  return sameRulesKey(textKey(keyed), race.type) || raceCreature(keyed)?.people === race.people;
+}
+
 // The fields the key reads and the roll leaves unnamed, or null when the
 // roll does not fit the key on what it does name.
 function keyGaps(key: RollKey, roll: KeyedRoll): RollGap[] | null {
@@ -89,7 +106,7 @@ function keyGaps(key: RollKey, roll: KeyedRoll): RollGap[] | null {
   if (key.creatures) {
     if (creature === undefined) {
       gaps.push({ field: "creature", values: [...key.creatures] });
-    } else if (!key.creatures.some((type) => sameRulesKey(type, textKey(creature)))) {
+    } else if (!key.creatures.some((type) => creatureFits(type, creature))) {
       return null;
     }
   }
