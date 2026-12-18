@@ -208,6 +208,20 @@ await test("a checkpoint is left out as a bare model by the overlap, unless the 
     "sub\\waiIllustriousSDXL_v160.safetensors",
   ]);
   assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["model.safetensors"] }), ["model.safetensors"]);
+  // A ComfyUI that reads one more checkpoints folder than diffusion_models
+  // (an A1111 path in extra_model_paths.yaml) keeps the shared ones too.
+  assert.deepEqual(
+    curate.pictureCheckpoints({
+      checkpoints: ["juggernautXL.safetensors", "ponyV6.safetensors", "a1111/dreamshaperXL.safetensors"],
+      diffusion_models: ["juggernautXL.safetensors", "ponyV6.safetensors", "Anima-2.9B-v1.1.safetensors"],
+    }),
+    ["juggernautXL.safetensors", "ponyV6.safetensors", "a1111/dreamshaperXL.safetensors"],
+  );
+  // One bare model the catalog does not know, linked into models/checkpoints
+  // alone, is not offered (CheckpointLoaderSimple cannot load it)...
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["chroma-unlocked-v50.safetensors"], diffusion_models: ["chroma-unlocked-v50.safetensors"] }), []);
+  // ...while a checkpoint the catalog knows stays, in both lists or not.
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["sd_xl_base_1.0.safetensors"], diffusion_models: ["sd_xl_base_1.0.safetensors"] }), ["sd_xl_base_1.0.safetensors"]);
   assert.deepEqual(curate.pictureCheckpoints({}), []);
 });
 
@@ -222,6 +236,11 @@ await test("Anima is found under the names its releases carry, a release before 
   assert.equal(
     curate.pickFile(anima.files.unet, ["Anima-2.9B-preview-v1.safetensors", "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors"]),
     "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors",
+  );
+  // A numbered preview is a preview too.
+  assert.equal(
+    curate.pickFile(anima.files.unet, ["Anima-2.9B-preview2.safetensors", "Anima-2.9B-v1.1.safetensors"]),
+    "Anima-2.9B-v1.1.safetensors",
   );
   // A preview alone is still found.
   assert.equal(curate.pickFile(anima.files.unet, ["Anima-2.9B-preview-v1.safetensors"]), "Anima-2.9B-preview-v1.safetensors");

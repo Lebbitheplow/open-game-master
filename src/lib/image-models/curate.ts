@@ -24,7 +24,7 @@ export function pickFile(file: ComfyFile, names: readonly string[]): string {
   return family.find((name) => !PREVIEW.test(fileName(name))) ?? family[0] ?? "";
 }
 
-const PREVIEW = /(^|[-_ .])(preview|beta|alpha)([-_ .]|$)/i;
+const PREVIEW = /(^|[-_ .])(preview|beta|alpha)\d*([-_ .]|$)/i;
 
 export function pickModelFiles(model: ComfyModel, lists: ComfyLists): ModelFiles {
   return Object.fromEntries(
@@ -62,16 +62,21 @@ function isCatalogDiffusionModel(name: string): boolean {
 
 // The checkpoints a ComfyUI can paint a picture with, in its own order. One
 // also listed as a diffusion model is a bare model linked into
-// models/checkpoints and is left out. But when every checkpoint is listed
-// there too, ComfyUI's diffusion_models folder also reads models/checkpoints
-// (extra_model_paths.yaml, or one shared model folder), and leaving them all
-// out emptied the picker on a ComfyUI with ten SDXL checkpoints; there only
-// the files the catalog knows as bare models are left out.
+// models/checkpoints and is left out, unless the catalog knows it as a
+// checkpoint. When more than one checkpoint is listed there too, ComfyUI's
+// diffusion_models folder also reads models/checkpoints (extra_model_paths.yaml,
+// or one shared model folder), and leaving them out emptied the picker on a
+// ComfyUI with ten SDXL checkpoints; there only the files the catalog knows
+// as bare models are left out. One file in both lists is still the linked
+// bare model it always was: offered as a checkpoint, CheckpointLoaderSimple
+// fails on it for want of a text encoder and VAE.
 export function pictureCheckpoints(lists: ComfyLists): string[] {
   const checkpoints = (lists.checkpoints ?? []).filter(isPictureCheckpoint);
   const bare = new Set((lists.diffusion_models ?? []).map(fileName));
-  const shared = checkpoints.length > 0 && checkpoints.every((name) => bare.has(fileName(name)));
-  return checkpoints.filter((name) => !bare.has(fileName(name)) || (shared && !isCatalogDiffusionModel(name)));
+  const shared = checkpoints.filter((name) => bare.has(fileName(name))).length > 1;
+  return checkpoints.filter(
+    (name) => !bare.has(fileName(name)) || checkpointModel(name) !== null || (shared && !isCatalogDiffusionModel(name)),
+  );
 }
 
 // The catalog model a checkpoint file is, for its settings: SD 3.5 wants
