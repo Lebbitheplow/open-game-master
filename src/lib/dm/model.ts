@@ -207,6 +207,22 @@ async function utilityRoute(settings: StorySettings): Promise<Route | null> {
   };
 }
 
+// Whether a table's helper calls land on the storyteller's own server on this
+// machine or the LAN: no utility model named, or one served from the same
+// address. Such a server answers one request at a time and keeps one prompt,
+// so a helper call a player asks for by hand (src/lib/dm/suggest.ts) goes as
+// upkeep there: counted as interactive it stopped the next turn's warm-up
+// (src/lib/dm/turn-warmup.ts), and the turn read its whole prompt again.
+export async function helperSharesLocalNarrator(settings: StorySettings): Promise<boolean> {
+  const story = storyRoute(settings);
+  if (story.provider === "harness") {
+    return false;
+  }
+  const helper = await utilityRoute(settings);
+  const shared = !helper || (helper.provider === story.provider && helper.baseUrl === story.baseUrl);
+  return shared && (story.provider === "local" || endpointKind(story.baseUrl) === "local");
+}
+
 function capacityResponse(route: Route, reason: string): Response {
   const where =
     route.provider === "local"

@@ -205,7 +205,90 @@ html[data-theme="light"] .hand-played { border-color: #a6842a; box-shadow: 0 0 0
   .hand-fan[data-folding="true"] .hand-slot { animation-name: hand-rail-out; }
 }
 
+/* ---- Suggest (issue 1410) ---- */
+
+/* A pick is a card already in the hand, so it is marked where the card is:
+   a gold rim that breathes twice and then rests, and the pick's place on a
+   coin at the card's top edge. Nothing is added beside the fan. The first
+   pick's rim is the brightest; the stack or the spine that holds a marked
+   card wears the mark for it. */
+.hand-card[data-suggested] .hand-card-frame,
+.hand-more[data-suggested] {
+  border-color: rgba(244, 224, 166, 0.85);
+  box-shadow: 0 0 0 1px rgba(244, 212, 122, 0.45), 0 0 14px rgba(212, 171, 58, 0.3);
+  animation: hand-suggested 900ms var(--ease-settle) 2 both;
+}
+.hand-card[data-suggested="1"] .hand-card-frame {
+  border-color: rgba(253, 243, 208, 0.98);
+  box-shadow: 0 0 0 2px rgba(244, 212, 122, 0.7), 0 0 22px rgba(212, 171, 58, 0.5);
+}
+@keyframes hand-suggested {
+  50% { box-shadow: 0 0 0 2px rgba(253, 243, 208, 0.95), 0 0 32px rgba(244, 212, 122, 0.65); }
+}
+/* On the card's left shoulder: in the fan each card lies over the right of
+   the one before it, so the left is the part of a card that always shows. */
+.hand-suggest-badge {
+  position: absolute;
+  top: -10px;
+  left: 22px;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  translate: -50% 0;
+  border-radius: 9999px;
+  border: 1px solid #4a3408;
+  background: linear-gradient(180deg, #fdf3d0, #e3c15c);
+  color: #3a2808;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(4, 2, 12, 0.6);
+  pointer-events: none;
+  animation: hand-chip-pop var(--dur-move) var(--ease-spring) backwards;
+  animation-delay: calc((var(--rank, 1) - 1) * 90ms);
+}
+.hand-suggest-badge[data-rank="2"] { --rank: 2; }
+.hand-suggest-badge[data-rank="3"] { --rank: 3; }
+/* The reason, in the aim bar of a marked card once it is raised. */
+.hand-suggest-why { animation: fade-up var(--dur-move) var(--ease-settle) both; }
+/* The button keeps a plate of its own, so its words read whatever lies
+   behind the Hand's header: the desk, or the map when the Hand lies on the
+   board (world.css recolours that header's bare buttons for the map, and a
+   labelled one needs more than their grey). Once the marks are up it is the
+   way to play the first of them, and lights gold to say so. */
+.hand-suggest-ask {
+  background: rgba(13, 11, 28, 0.72);
+  transition:
+    border-color var(--dur-quick) var(--ease-snap),
+    background-color var(--dur-quick) var(--ease-snap),
+    color var(--dur-quick) var(--ease-snap),
+    scale var(--dur-quick) var(--ease-spring);
+}
+.hand-suggest-ask:focus-visible { outline: 2px solid var(--color-amber-400, #fbbf24); outline-offset: 2px; }
+.hand-suggest-ask:active { scale: 0.97; }
+.hand-suggest-ask[data-lit] {
+  border-color: #4a3408;
+  background: linear-gradient(180deg, #fdf3d0, #e3c15c);
+  color: #3a2808;
+  animation: hand-chip-pop var(--dur-move) var(--ease-spring) backwards;
+}
+.cine-fight-hand .hand > :first-child button.hand-suggest-ask { color: #f4e0a6; border-color: rgba(212, 171, 58, 0.55); }
+.cine-fight-hand .hand > :first-child button.hand-suggest-ask:hover { color: #fdf3d0; border-color: rgba(244, 224, 166, 0.85); }
+.cine-fight-hand .hand > :first-child button.hand-suggest-ask[data-lit],
+.hand-suggest-ask[data-lit]:hover { color: #3a2808; border-color: #4a3408; }
+html[data-theme="light"] .cine-desk .hand-suggest-ask:not([data-lit]) { color: #6b4f12; background: rgba(255, 250, 235, 0.94); border-color: #a6842a; }
+html[data-theme="light"] .hand-suggest-ask[data-lit] { background: linear-gradient(180deg, #8a6514, #5f440c); color: #fff6da; border-color: #4a3408; }
+html[data-theme="light"] .cine-fight-hand .hand > :first-child button.hand-suggest-ask[data-lit] { color: #fff6da; }
+html[data-theme="light"] .hand-card[data-suggested] .hand-card-frame { border-color: #8a6514; box-shadow: 0 0 0 2px rgba(138, 101, 20, 0.55), 0 0 16px rgba(138, 101, 20, 0.35); }
+html[data-theme="light"] .hand-suggest-why { background: rgba(255, 246, 218, 0.95); border-color: #a6842a; color: #44403c; }
+html[data-theme="light"] .hand-suggest-why svg { color: #8a6514; }
+
 @media (prefers-reduced-motion: reduce) {
+  .hand-card[data-suggested] .hand-card-frame, .hand-more[data-suggested], .hand-suggest-badge, .hand-suggest-why, .hand-suggest-ask[data-lit] { animation: none; }
+  .hand-suggest-ask { transition: none; scale: none; }
   .hand-pip { transition: none; }
   .hand-label,
   .hand-target,

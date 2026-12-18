@@ -3,7 +3,8 @@
 import { forgetBrowserTableFeats } from "@/lib/srd/feat-effects";
 import { forgetBrowserSpecies } from "@/lib/srd/race-id";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { AppWindow, BookOpen, CircleHelp, Info, LogOut, Palette, SlidersHorizontal, UserRound } from "lucide-react";
+import { AppWindow, BookOpen, CircleHelp, Info, Lightbulb, LogOut, Palette, SlidersHorizontal, UserRound } from "lucide-react";
+import { useHints, writeHints } from "@/lib/hints-pref";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
@@ -119,6 +120,7 @@ export function AccountMenu({
   const router = useRouter();
   const t = useT();
   const capabilities = useCapabilities();
+  const hints = useHints();
 
   async function logout() {
     // A server that did not log the session out still holds it (audit F8):
@@ -221,6 +223,31 @@ export function AccountMenu({
             >
               <Palette className="size-4" /> {t("Appearance")}
             </DropdownMenu.Item>
+            {/* Hints at the table (issue 1410): the Suggest buttons in the Hand
+                and beside the message box. Here because this menu is on every
+                page, the table included, so the switch is two presses away
+                wherever a hint would show. The menu stays open on a press, so
+                the knob is seen to move. Only on a host that has hints. */}
+            {hostOffers(capabilities, "playerSuggest") ? (
+              <DropdownMenu.CheckboxItem
+                checked={hints}
+                onCheckedChange={(on) => writeHints(on === true)}
+                onSelect={(event) => event.preventDefault()}
+                className={itemClass}
+                data-hints-switch=""
+              >
+                <Lightbulb className="size-4 shrink-0" />
+                <span className="min-w-0 flex-1">
+                  <span className="block">{t("Hints")}</span>
+                  <span className="menu-hint block text-[11px] leading-tight text-stone-400">{t("A Suggest button on your turn and by the message box")}</span>
+                </span>
+                {/* Drawn, not pressed: the row is the control, and says its
+                    state itself (menuitemcheckbox). */}
+                <span className="kit-switch shrink-0" data-menu-switch="" aria-hidden="true">
+                  <span className="kit-switch-knob" />
+                </span>
+              </DropdownMenu.CheckboxItem>
+            ) : null}
             <DropdownMenu.Item asChild>
               <Link href="/settings" className={itemClass}>
                 <GameIcon icon={{ kind: "glyph", key: "tab-settings" }} size="size-6" /> {t("Settings", { context: "menu.settings" })}

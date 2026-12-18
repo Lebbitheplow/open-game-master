@@ -4239,6 +4239,8 @@
     "lib/share/caption-logic.ts#str-list": [["key",1,"the tags ODM suggests, its own words"]],
     "lib/share/png-text-logic.ts#str-eq": [["key",3,"PNG chunk types, the file format's own codes"]],
     "components/share/ShareDialog.tsx#str-eq": [["key",4,"the dialog's own source kinds, status tones and file types"]],
-    "lib/share/card-render.ts#str-key": [["key",1,"a card style's colours by the style's own name"]]
+    "lib/share/card-render.ts#str-key": [["key",1,"a card style's colours by the style's own name"]],
+    "lib/dm/suggest.ts#str-list": [["english-source", 1, "the READ-ONLY DATA fence the server writes round the data in the coach's prompt, as Ask's prompt has it: written, never matched against anything"]],
+    "lib/hints-pref.ts#str-eq": [["key", 1, "the value this device stores for the hints switch (off), compared as stored"]]
   }
 }
