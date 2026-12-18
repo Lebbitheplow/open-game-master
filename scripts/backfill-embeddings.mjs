@@ -14,6 +14,7 @@ import {
   embed as embedVectors,
   embeddingIndexStale,
   embeddingKey,
+  loadEmbeddingModel,
   setEmbeddingLanguage,
   vectorToBuffer,
 } from "../src/lib/embeddings.ts";
@@ -80,9 +81,11 @@ if (embeddingIndexStale(stamp)) {
 }
 
 console.log("[backfill-embeddings] loading the embedding model (first run downloads it)...");
-await embedVectors(["warm-up"]);
+// Indexing work, not a turn: a foreground embed gives up after a turn's 20 s,
+// which a cold download or a long chapter on a slow CPU outlasts (issue #1407).
+await loadEmbeddingModel();
 async function embed(texts) {
-  return (await embedVectors(texts)).map(vectorToBuffer);
+  return (await embedVectors(texts, { background: true })).map(vectorToBuffer);
 }
 
 const campaignFilter = process.argv[2];

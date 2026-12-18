@@ -33,6 +33,7 @@ const {
   unendedFightPrompt,
   unfledFoePrompt,
 } = await import("../src/lib/dm/engine-boundary.ts");
+const { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING } = await import("../src/lib/prompt-boundary.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -666,6 +667,12 @@ test("a figure no tool rolled and the model was never shown is a blow landed in 
   assert.equal(unrolledFigure([amount(8)], noted, "english"), null);
   // A turn that rolled damage leaves a misquoted figure to the rewrite.
   assert.equal(unrolledFigure([amount(8)], conversationOf([attackHit]), "english"), null);
+  // The fight's rules are no figure shown: in their own message after the
+  // rules, or in the note when the fight began mid-turn (PR #1405 moved them
+  // out of the system prompt, and 5, 10, 12, 20 and 30 damage passed).
+  const rules = `${THIS_FIGHT_HEADING}\nMove up to 30 feet; a DC 10 check; 20 on the die.`;
+  assert.equal(unrolledFigure([amount(10)], [...quiet, { role: "user", content: rules }], "english"), amount(10).quote);
+  assert.equal(unrolledFigure([amount(30)], [...quiet, { role: "user", content: `${FIGHT_BEGUN_NOTE}${rules}` }], "english"), amount(30).quote);
 });
 
 // #932: a d20 check's total is no healing. The GM asked request_roll for a

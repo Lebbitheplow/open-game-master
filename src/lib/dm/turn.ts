@@ -1,3 +1,4 @@
+import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
 import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -218,7 +219,6 @@ import {
   noteTurnHead,
   noteTurnReuse,
   readyTurnHead,
-  rulesAcrossFight,
   scheduleNextTurnCheck,
   settleTurnWarmup,
   turnHeadKey,
@@ -271,6 +271,7 @@ import {
   requestRollTool,
   sendWhisperTool,
   updateLocationTool,
+  fightRulesText,
 } from "@/lib/dm/prompt";
 import {
   deliverWhisper,
@@ -1351,7 +1352,7 @@ async function openTurn(
       promptState.contextTrace,
       tuning.toolProfile === "compact"
         ? []
-        : dmTurnTools(campaign, Boolean(encounterNow), campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools),
+        : dmTurnTools(campaign, Boolean(encounterNow), campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools),
     );
     return null;
   }
@@ -1975,8 +1976,32 @@ export function dmTurnTools(
   inEncounter: boolean,
   imageEnabled: boolean,
   leanTools: boolean,
+  steady = false,
 ): unknown[] {
+  if (steady && !leanTools) {
+    return steadyTurnTools(campaign, imageEnabled);
+  }
   return shareSceneChoices(turnToolDefinitions(campaign, inEncounter, imageEnabled, leanTools));
+}
+
+
+// The full set's one list for both sides of a fight (issue 1401), offered
+// where the window holds it (model-tuning-logic.ts steadyTools). The list
+// rides at the very start of the request, so the two lists a fight swapped
+// between made a narrator that keeps the prompt it read (a hosted prompt
+// cache, llama-server's prompt reuse) read all of it again at the fight's
+// start and again at its end: about $0.30 a fight on a 100K Sonnet prompt.
+// A tool offered on the wrong side refuses itself (start_encounter in a
+// fight, pc_attack out of one, a rest or a chase mid-round), as it does when
+// called by name; pass_time and travel run in a fight by design, as the
+// fast-forward the scripted suites use. A tool both sides offer in two shapes
+// (relationship_beat, add_companion) goes in its shape out of a fight, the
+// larger one; its handler holds a fight to the smaller.
+function steadyTurnTools(campaign: Campaign, imageEnabled: boolean): unknown[] {
+  const outside = turnToolDefinitions(campaign, false, imageEnabled, false);
+  const named = new Set(outside.map((tool) => tool.function.name));
+  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false).filter((tool) => !named.has(tool.function.name));
+  return shareSceneChoices([...outside, ...fightOnly]);
 }
 
 function turnToolDefinitions(
@@ -2099,7 +2124,8 @@ function tableHasPets(sheets: readonly CharacterSheet[]): boolean {
 // (src/lib/dm/tool-cost.ts measureTurnTools, as the turn opens): the room the
 // prompt's blocks get is what the window really has left.
 export function dmTurnToolTokens(campaign: Campaign): number {
-  return toolSetTokens(campaign, dmTurnTuning(campaign).toolProfile, countedOrEstimated(campaign));
+  const tuning = dmTurnTuning(campaign);
+  return toolSetTokens(campaign, tuning.toolProfile, countedOrEstimated(campaign), tuning.steadyTools);
 }
 
 const estimatedToolCost = (tools: readonly unknown[]) => estimateTokens(JSON.stringify(tools));
@@ -2126,7 +2152,8 @@ export async function measureTurnTools(campaign: Campaign): Promise<void> {
     return;
   }
   const endpoint = storyToolEndpoint(campaign);
-  await Promise.all(turnToolSets(campaign, dmTurnTuning(campaign).toolProfile).map((tools) => measureToolTokens(endpoint, tools)));
+  const tuning = dmTurnTuning(campaign);
+  await Promise.all(turnToolSets(campaign, tuning.toolProfile, tuning.steadyTools).map((tools) => measureToolTokens(endpoint, tools)));
 }
 
 // What the turn changes for the table's model: the trimmed or the compact
@@ -2136,14 +2163,22 @@ export async function measureTurnTools(campaign: Campaign): Promise<void> {
 // window gets is the same on every server and from the first turn, whatever
 // a server later counts.
 export function dmTurnTuning(campaign: Campaign): ModelTuning {
-  return modelTuningFor(campaign, toolSetTokens(campaign, "full", estimatedToolCost), toolSetTokens(campaign, "lean", estimatedToolCost));
+  return modelTuningFor(
+    campaign,
+    toolSetTokens(campaign, "full", estimatedToolCost),
+    toolSetTokens(campaign, "lean", estimatedToolCost),
+    toolSetTokens(campaign, "full", estimatedToolCost, true),
+  );
 }
 
 // The tool lists a turn on this profile may send, of which the larger is
 // charged. An agent program's catalogue is not among them: it is handed over
 // once and never rendered by a chat template.
-function turnToolSets(campaign: Campaign, profile: ToolProfile): unknown[][] {
+function turnToolSets(campaign: Campaign, profile: ToolProfile, steady = false): unknown[][] {
   const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
+  if (steady && profile === "full") {
+    return [steadyTurnTools(campaign, imageEnabled)];
+  }
   if (profile === "compact") {
     // The compact set the table's state offers now.
     const sheets = listSheets(campaign.id);
@@ -2154,14 +2189,14 @@ function turnToolSets(campaign: Campaign, profile: ToolProfile): unknown[][] {
   return [dmTurnTools(campaign, false, imageEnabled, leanTools), dmTurnTools(campaign, true, imageEnabled, leanTools)];
 }
 
-function toolSetTokens(campaign: Campaign, profile: ToolProfile, cost: (tools: readonly unknown[]) => number): number {
+function toolSetTokens(campaign: Campaign, profile: ToolProfile, cost: (tools: readonly unknown[]) => number, steady = false): number {
   const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
   // A program on the compact profile (HarnessAdapter.reducedTools) is
   // served each call's compact set, so it is charged like any compact call.
   if (campaign.settings.textProvider === "harness" && profile !== "compact") {
     return estimateTokens(JSON.stringify(toMcpTools(dmTurnToolCatalogue(campaign, imageEnabled, profile === "lean"))));
   }
-  const sets = turnToolSets(campaign, profile).map(cost);
+  const sets = turnToolSets(campaign, profile, steady).map(cost);
   if (profile === "compact") {
     // And room for the largest group a more_tools call could open. A fight
     // that starts mid-turn grows the set; the call after it is fitted again
@@ -2507,8 +2542,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   const compact = tuning.toolProfile === "compact";
   // The compact set and the short rules follow the players' words, and an
   // agent program is handed one catalogue for the whole turn: only the full
-  // and the trimmed sets ride in a first message the rules can follow
-  // (rulesAcrossFight).
+  // and the trimmed sets ride in a first message a narrator keeps from one
+  // turn to the next, and only they are handed a fight's rules when it
+  // begins mid-turn (below).
   const rulesFollowTools = !compact && !tuning.briefRules && campaign.settings.textProvider !== "harness";
   let freeOpens = 2;
   // Chapters close on story progress, not message volume: the DM reports a
@@ -2679,7 +2715,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ? { tools: keptTools, fits: true }
       : compact
         ? compactToolsThatFit(campaign, turn, inEncounter, imageEnabled, sheets)
-        : { tools: dmTurnTools(campaign, inEncounter, imageEnabled, leanTools), fits: true };
+        : { tools: dmTurnTools(campaign, inEncounter, imageEnabled, leanTools, tuning.steadyTools), fits: true };
     // When the turn has already acted and not even the narrowest compact set
     // leaves the reply its room, the call narrates what those tools did with
     // none offered, as the last permitted call does, rather than halting the
@@ -2719,31 +2755,26 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // (src/lib/dm/turn-warmup.ts): the same one is waited for, another is
     // stopped. Either way it is the one the narrator holds after this call.
     const firstMessage = turn.conversation[0];
-    // The rules cross a fight's start and end with the tools. The list for
-    // the other side under the rules the turn began with was a first message
-    // of its own: the narrator read the whole prompt for it, and again when
-    // the turn ended, for the next turn's (a fight's start cost 89 and 101
-    // seconds on a BC-250, its end 123 and 79, 2026-11-14). Sent together
-    // they are the next turn's first message, read once, and the fight's
-    // first call has the fight's rules to play its enemies by. A resumed
-    // turn's first call checks too: the fight may have begun before it
-    // parked.
-    if (
-      rulesFollowTools &&
-      !toolsClosed &&
-      sentTools &&
-      (sentBefore ? sentBefore.noFight !== sentTools.noFight : turn.callIndex > 0) &&
-      firstMessage?.role === "system" &&
-      typeof firstMessage.content === "string"
-    ) {
-      const rules = rulesAcrossFight(campaignId, firstMessage.content, !sentTools.noFight);
-      if (rules) {
-        firstMessage.content = rules;
+    // A fight begun after the turn's prompt was built has its rules said once,
+    // at the end of the conversation (issue 1401): the rules and the tools at
+    // the start of the prompt stay as the narrator read them, where they used
+    // to be swapped for the fight's and the whole prompt read again. The next
+    // turn carries them in their own message after the rules (prompt.ts
+    // buildDmMessages). A call kept on the list it had before the fight
+    // (keepsToolsThroughFightStart) narrates the opening with no combat tool,
+    // so they wait for the call that has them; a fight that ends mid-turn
+    // leaves them, and end_encounter's result says it is over.
+    if (rulesFollowTools && !toolsClosed && inEncounter && (tuning.steadyTools || sentTools?.noFight === false)) {
+      const fightRules = fightRulesText(campaign);
+      const begun = `${FIGHT_BEGUN_NOTE}${fightRules}`;
+      // The prompt's own message after the rules, or this note said earlier.
+      if (!turn.conversation.some((message) => message.content === fightRules || message.content === begun)) {
+        turn.conversation.push({ role: "user", content: begun });
       }
     }
     // A narrator that keeps prompt snapshots has the first message put back
     // from one when its slot holds another (src/lib/dm/prompt-snapshot.ts):
-    // a fight's rules after the first fight, the table's own after another
+    // a fight's trimmed list after the first fight, the table's own after another
     // table's turn or a restart. The compact set's first message follows the
     // players' words, so it is never the same twice and is left alone.
     let slot: number | undefined;
@@ -5914,7 +5945,7 @@ function warmNextTurnFor(campaignId: string) {
   if (after && narratorKeepsPromptStart(after.settings)) {
     const tuning = dmTurnTuning(after);
     warmNextTurn(campaignId, {
-      tools: dmTurnTools(after, Boolean(getActiveEncounter(campaignId)), after.settings.imageGenerationEnabled && after.settings.autoImages, tuning.leanTools),
+      tools: dmTurnTools(after, Boolean(getActiveEncounter(campaignId)), after.settings.imageGenerationEnabled && after.settings.autoImages, tuning.leanTools, tuning.steadyTools),
       thinking: tuning.thinking,
       wordsDecide: tuning.toolProfile === "compact" || tuning.briefRules,
     });

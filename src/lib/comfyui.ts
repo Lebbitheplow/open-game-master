@@ -9,7 +9,7 @@ import {
   checkpointModel,
   curateModels,
   hardwareProfile,
-  isPictureCheckpoint,
+  pictureCheckpoints,
   readComfyDevice,
   type ComfyDevice,
   type ComfyLists,
@@ -130,6 +130,7 @@ export type ComfyModelReport = {
   verified: VerifiedRow | null;
   needGb: number | null;
   fits: boolean | null;
+  holds: boolean | null;
 };
 
 export type ComfyStatus = {
@@ -163,7 +164,6 @@ async function readFileList(response: Response, node: string, input: string): Pr
 }
 
 const FOLDERS = Object.keys(FOLDER_LOADER) as ComfyFolder[];
-const fileName = (name: string) => name.split(/[\\/]/).pop() ?? name;
 
 // One call powers the Images panel and the setup wizard: reachability, the
 // machine ComfyUI runs on, every loader's file list, and from those the
@@ -208,15 +208,13 @@ async function readStatus(url: string, signal: AbortSignal): Promise<ComfyStatus
       verified: entry.verified,
       needGb: entry.needGb,
       fits: entry.fits,
+      holds: entry.holds,
     }),
   );
 
-  // A "checkpoint" also listed as a diffusion model is a bare model linked
-  // into models/checkpoints: it has no text encoder or VAE to load.
-  const bare = new Set((lists.diffusion_models ?? []).map(fileName));
   return {
     ok: true,
-    checkpoints: (lists.checkpoints ?? []).filter((name) => isPictureCheckpoint(name) && !bare.has(fileName(name))),
+    checkpoints: pictureCheckpoints(lists),
     models,
     device,
     hardware: hardware && { id: hardware.id, label: hardware.label },

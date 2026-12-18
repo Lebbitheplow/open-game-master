@@ -115,16 +115,35 @@ export function planSpeech(
 export const FIRST_CHUNK_CHARS = 320;
 export const CHUNK_CHARS = 1_200;
 
-export function chunkSentences(text: string, firstLimit = CHUNK_CHARS, limit = CHUNK_CHARS): string[] {
-  if (text.length <= firstLimit) {
+// How long the next request of a passage may be, given the length of its
+// first request and of everything already asked for ahead of it (issue
+// 1402). The passage used to jump from the short first request straight to
+// CHUNK_CHARS: on a voice that renders about twice as fast as it speaks, the
+// second request (75 seconds of speech) took 37 seconds to come back while
+// the first played for 20, and the table heard 15 seconds of nothing. Each
+// request may now be as long as the first and everything queued ahead of it
+// together, which is when a voice twice as fast as real time, rendering one
+// request at a time, has it ready before the ones ahead of it finish
+// playing: 320, then up to 640, then up to 1,280 (CHUNK_CHARS caps it). It
+// grows across the passage's voices, so a narrator's first line followed by
+// a long speech ramps the same way. A fast voice pays a few shorter requests
+// at the start of a long passage and nothing else.
+export function nextChunkCap(first: number, queued: number): number {
+  return queued > 0 ? Math.min(CHUNK_CHARS, first + queued) : FIRST_CHUNK_CHARS;
+}
+
+// `cap` is the longest a chunk may be, given the chunks this text has
+// already been cut into; a sentence longer than that is still sent whole.
+export function chunkSentences(text: string, cap: number | ((made: readonly string[]) => number) = CHUNK_CHARS): string[] {
+  const capAfter = typeof cap === "number" ? () => cap : cap;
+  const chunks: string[] = [];
+  if (text.length <= capAfter(chunks)) {
     return [text];
   }
   const sentences = text.match(/[^.!?]+[.!?]+["')\]”’]*\s*|.+$/g) ?? [text];
-  const chunks: string[] = [];
   let current = "";
   for (const sentence of sentences) {
-    const cap = chunks.length ? limit : firstLimit;
-    if (current && current.length + sentence.length > cap) {
+    if (current && current.length + sentence.length > capAfter(chunks)) {
       chunks.push(current.trim());
       current = "";
     }
@@ -141,8 +160,11 @@ export type SpeechRequest = { text: string; voice: string; speed: number };
 // The plan as the requests actually sent, in the order they are heard.
 export function speechRequests(plan: SpeechPlan): SpeechRequest[] {
   const requests: SpeechRequest[] = [];
+  const length = (texts: readonly { length: number }[]) => texts.reduce((sum, text) => sum + text.length, 0);
   for (const part of plan) {
-    for (const text of chunkSentences(part.text, requests.length ? CHUNK_CHARS : FIRST_CHUNK_CHARS)) {
+    const sent = length(requests.map((request) => request.text));
+    const cap = (made: readonly string[]) => nextChunkCap(requests[0]?.text.length ?? made[0]?.length ?? 0, sent + length(made));
+    for (const text of chunkSentences(part.text, cap)) {
       if (words(text).length) {
         requests.push({ text, voice: part.voice, speed: part.speed });
       }

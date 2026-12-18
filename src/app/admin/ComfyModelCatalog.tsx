@@ -109,13 +109,14 @@ export function ComfyModelCatalog({
   onPick: (patch: Partial<Images>) => void;
 }) {
   const hardware = discovery.hardware?.label ?? null;
-  // The models that cannot paint here (did not run, or want more GPU
-  // memory than this one has) and the ones that painted poorly are kept
-  // off the list; one click shows them, each saying why.
+  // The models that cannot paint here (did not run, or want more memory
+  // than this machine has) and the ones that painted poorly are kept off
+  // the list; one click shows them, each saying why. One whose files are
+  // all on this ComfyUI is always listed: the admin put it there.
   const t = useT();
   const tp = useTp();
   const [showUnfit, setShowUnfit] = useState(false);
-  const unfit = discovery.models.filter((report) => !paintsHere(report) || report.verified?.verdict === "poor");
+  const unfit = discovery.models.filter((report) => report.missing.length > 0 && (!paintsHere(report) || report.verified?.verdict === "poor"));
   const reports = showUnfit ? discovery.models : discovery.models.filter((report) => !unfit.includes(report));
   const groups = [
     {
@@ -129,7 +130,7 @@ export function ComfyModelCatalog({
     { key: "failed", title: t("Did not run on {hardware}", { hardware: hardware ?? "" }), items: reports.filter((report) => report.verified?.verdict === "fails") },
   ].filter((group) => group.items.length);
   const measuredCount = groups.find((group) => group.key === "measured")?.items.length ?? 0;
-  const installedCount = reports.filter((report) => !report.missing.length).length;
+  const installedCount = discovery.models.filter((report) => !report.missing.length).length;
   const device = discovery.device;
 
   const slotOf = (report: ComfyModelReport) => {

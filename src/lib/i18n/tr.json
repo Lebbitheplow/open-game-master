@@ -13121,7 +13121,6 @@
     "That is not one of your species.": "That is not one of your species.",
     "You cannot move right now.": "You cannot move right now.",
     "A readied move is a walk up to your speed; jump on your own turn.": "A readied move is a walk up to your speed; jump on your own turn.",
-    "": "",
     "Invalid style choice.": "Invalid style choice.",
     "That style is no longer available.": "That style is no longer available.",
     "Other ways to draw the board come from addons. Opens Admin > Addons.": "Other ways to draw the board come from addons. Opens Admin > Addons.",
@@ -13262,7 +13261,8 @@
     "Made by {name}": "Made by {name}",
     "The built-in board": "The built-in board",
     "How the board is drawn": "How the board is drawn",
-    "View": "View"
+    "View": "View",
+    "": ""
   },
   "contexts": {
     "Surface": {

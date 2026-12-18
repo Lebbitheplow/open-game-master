@@ -146,12 +146,16 @@ again. llama-server's default checkpoint settings are enough; nothing needs sett
 | Qwen3.6-35B at Q2, AMD BC-250 | about 145 s | 14 to 33 s |
 | Qwen3.5 9B at Q4, AMD BC-250 | about 55 s | 13 to 26 s |
 
-A fight has its own tools and rules, so the prompt's start changes when a fight
-begins and when it ends, and the server reads the whole prompt once each time.
-The app keeps that to once: the rules change together with the tools, in the
-middle of the turn where the fight begins or ends, and the tool list changes at
-no other time. (Up to 0.35.1 each end of a fight read the prompt twice, and the
-first turn of a campaign did too.)
+A fight has its own rules, which ride in a message of their own after the
+rules, so the rules at the prompt's start stay the same in and out of a fight.
+On a window of about 70K tokens or more the tool list does too: it holds the
+tools of both sides, and a tool used on the wrong side refuses itself. There a
+fight's start and end change nothing the server keeps. On a smaller window a
+fight has its own tool list (the combined one would leave too little room for
+the story), so the prompt's start changes when a fight begins and when it
+ends, and the server reads the whole prompt once each time, in the middle of
+the turn where the fight begins or ends. (Up to 0.35.1 each end of a fight read
+the prompt twice, and the first turn of a campaign did too.)
 
 A server that keeps what it has read does not read it again at all:
 
