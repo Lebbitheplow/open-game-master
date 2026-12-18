@@ -290,7 +290,10 @@ export async function handleSearchLore(
   return {
     results,
     // Retrieval has no relevance cut-off (fusion-logic.ts).
-    note: "These are established canon, nearest to your query first; some may not concern it. Stay strictly consistent with every one that does. One with a canon line is not established: follow what that line says. If none does, this detail is not established and you may invent it, consistent with what you do know.",
+    // A past chapter's scene is the play of that chapter, in the present
+    // tense, whatever has happened since (src/lib/dm/recall.ts says the
+    // same of its excerpts). Said only when one is among the results.
+    note: `These are established canon, nearest to your query first; some may not concern it. Stay strictly consistent with every one that does. ${results.some((result) => result.source === "past chapter") ? "A past chapter result is the play of that chapter, as things stood then: where your game state, a tracked fact or a later chapter says something has changed since, the change is how things stand now. " : ""}One with a canon line is not established: follow what that line says. If none does, this detail is not established and you may invent it, consistent with what you do know.`,
   };
 }
 
