@@ -297,7 +297,7 @@ export function openScene(
       refId: sheet.id,
       name: sheet.name,
       spot: spots.get(sheet.id) ?? generated.pcSpawns[0] ?? { x: 1, y: 1 },
-      ...carriedLightFields(campaign.id, sheet),
+      ...carriedLightFields(campaign.id, sheet, map),
     })),
   );
   seatMountedParty(campaign.id, map.id);
