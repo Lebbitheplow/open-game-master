@@ -365,7 +365,7 @@ import {
 import { handleRequestRoll } from "@/lib/dm/invoke-roll";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
 import { fillInitiativeCard, holdsInitiativeCard, withInitiativeCards } from "@/lib/dm/initiative-cards-logic";
-import { restTools } from "@/lib/dm/rest-tools";
+import { restTools, spendHitDiceInWords } from "@/lib/dm/rest-tools";
 import { checkTools, CHECK_TOOL_NAMES } from "@/lib/dm/check-tools";
 import { hazardTools, HAZARD_TOOL_NAMES, partyCanSlowAFall } from "@/lib/dm/hazard-tools";
 import { SPLIT_DAMAGE_TOOL_NAMES } from "@/lib/dm/split-damage";
@@ -4275,6 +4275,13 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (spent || (await readTurnEndInWords(campaign, sheets, turn, waiting))) {
         console.warn(`[dm-turn] turn ${turn.id}: ${spent ? "the turn's action, bonus action and movement are spent" : "the player ended the turn in words"} and nothing ended it; it ends after the narration.`);
         resolveTurnFromPlayerWords(turn, waiting);
+      }
+    }
+    // Hit dice a player named in words inside the short rest just taken,
+    // which the turn did not spend (rest-tools.ts spendHitDiceInWords).
+    if (turn.actor === "ai") {
+      for (const row of spendHitDiceInWords(campaign, turn.id)) {
+        console.warn(`[dm-turn] turn ${turn.id}: ${row.name}'s player named ${row.diceSpent} hit dice and nothing spent them; spent at the turn's end (${row.hp}).`);
       }
     }
   }

@@ -162,6 +162,37 @@ await test("Inside the short rest just taken, the AI spends the hit dice the pla
   assert.match(roll.expression, /^1d10\b/, "a d10, never a d20");
 });
 
+// Play-test 2026-12-18: the GM asked "Wie viele Trefferwürfel gibt Kara
+// aus?", the player answered "Einen Trefferwürfel.", and the GM narrated on
+// without take_rest: nothing was spent. The turn's end spends what the
+// player's words name, once, when the turn itself did not.
+await test("Inside the short rest just taken, the hit dice the player named in words are spent at the turn's end when the GM spent none, and only once.", async () => {
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { spendHitDiceInWords } = await import("../src/lib/dm/rest-tools.ts");
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  world.patch(hero.id, { currentHp: 10, hitDice: { die: "d10", total: 4, spent: 0 } });
+  const rested = await world.invoke("take_rest", { kind: "short" });
+  assert.equal(rested.ok, true, rested.error);
+  world.say("dm", "Die Stunde vergeht. Wie viele Trefferwürfel gibt sie aus?");
+  world.say("player", "Einen Trefferwürfel.", sheet());
+  const turn = createDmTurn(world.campaignId, [], "ai");
+  world.dice(7);
+  const spent = spendHitDiceInWords(world.campaign(), turn.id);
+  world.clearDice();
+  assert.deepEqual(spent.map((row) => [row.name, row.diceSpent]), [[sheet().name, 1]]);
+  assert.equal(sheet().hitDice.spent, 1);
+  assert.equal(sheet().currentHp, 10 + 7 + 2);
+  assert.deepEqual(spendHitDiceInWords(world.campaign(), turn.id), [], "the same words spend nothing twice");
+  assert.equal(sheet().hitDice.spent, 1);
+  // Words that name no count spend nothing.
+  world.say("dm", "Sie ruht.");
+  world.say("player", "Kara verbindet ihre Wunden (Trefferwürfel ausgeben).", sheet());
+  assert.deepEqual(spendHitDiceInWords(world.campaign(), createDmTurn(world.campaignId, [], "ai").id), []);
+  assert.equal(sheet().hitDice.spent, 1);
+  updateGameSettings(world.campaignId, { tableLanguage: "english" });
+});
+
 await test("The AI's request_roll for a hit die is refused before anything is rolled, pointing at take_rest.", async () => {
   const { createDmTurn, getDmTurn } = await import("../src/lib/db/dm-turns.ts");
   const { handleRequestRoll } = await import("../src/lib/dm/invoke-roll.ts");
