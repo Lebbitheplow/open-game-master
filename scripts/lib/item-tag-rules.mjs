@@ -21,8 +21,12 @@ const DURABLE = /\b(cases?|tubes?|quivers?|wands?|staffs?|staves|rods?|rings?|am
 // rope tied off, a tinderbox struck, a hammer swung are all there afterwards
 // (play-test 2026-12-18: use_item Blanket took the blanket out of the pack
 // for good). A tinderbox lights a fire again and again; nothing in SRD 5.1
-// uses it up.
-const DURABLE_GEAR = /\b(manacles|hunting traps?|climber'?s kits?|block and tackle|crowbars?|grappling hooks?|spyglass(?:es)?|magnifying glass(?:es)?|hourglass(?:es)?|ram, portable|portable rams?|shovels?|pick, miner'?s|miner'?s picks?|ladders?|poles?|blankets?|bedrolls?|rope, (?:hempen|silk)|backpacks?|sacks?|tents?|tinderbox(?:es)?|mess kits?|hammers?|hammer, sledge|pot, iron|buckets?|chain \(10 feet|locks?|bells?|signal whistles?|whetstones?|fishing tackle|clothes)\b/i;
+// uses it up. So are the tools and kits a proficiency is used with (SRD
+// 5.1, Tools): thieves' tools pick a lock and are still there (play-test
+// 2026-12-19: the hand-off reader read picking a lock as using the tools up,
+// and use_item took them out of the pack). A healer's kit is not among them:
+// its ten uses are spent one at a time.
+const DURABLE_GEAR = /\b(manacles|hunting traps?|climber'?s kits?|block and tackle|crowbars?|grappling hooks?|spyglass(?:es)?|magnifying glass(?:es)?|hourglass(?:es)?|ram, portable|portable rams?|shovels?|pick, miner'?s|miner'?s picks?|ladders?|poles?|blankets?|bedrolls?|rope, (?:hempen|silk)|backpacks?|sacks?|tents?|tinderbox(?:es)?|mess kits?|hammers?|hammer, sledge|pot, iron|buckets?|chain \(10 feet|locks?|bells?|signal whistles?|whetstones?|fishing tackle|clothes|[\w']+ tools|disguise kits?|forgery kits?|herbalism kits?|poisoner'?s kits?|[\w']+ supplies|cook'?s utensils|dice sets?|playing card sets?|gaming sets?)\b/i;
 const KEPT = /\b(water ?skins?|canteens?|necklaces?|prayer beads)\b/i;
 // Used up though their names hold a durable word (SRD 5.1, Magic Items,
 // Consumables: "Some items are used up when they are activated"): a Necklace

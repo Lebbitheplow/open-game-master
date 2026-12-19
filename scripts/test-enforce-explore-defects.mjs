@@ -154,6 +154,13 @@ await test("use_item never destroys reusable adventuring gear (blanket, bedroll,
   for (const name of ["Block of Incense", "Chalk (1 piece)", "Torch", "Candle", "Rations (1 day)", "Oil (flask)", "Acid (vial)"]) {
     assert.equal(itemUseProblem({ name }), null, `${name} was not used up`);
   }
+  // Play-test 2026-12-19: picking a lock was read as using the thieves'
+  // tools up, and use_item took them out of the pack. A proficiency's tools
+  // and kits are kept; a healer's kit spends its uses.
+  for (const name of ["Thieves' tools", "Smith's tools", "Carpenter's Tools", "Navigator's tools", "Tinker's tools", "Disguise kit", "Forgery kit", "Herbalism Kit", "Poisoner's kit", "Alchemist's Supplies", "Cook's utensils", "Dice set"]) {
+    assert.notEqual(itemUseProblem({ name }), null, `${name} counted as used up`);
+  }
+  assert.equal(itemUseProblem({ name: "Healer's Kit" }), null, "a healer's kit no longer spends its uses");
   const cleric = world.addHero({ class: "cleric", level: 1, equipment: [{ name: "Blanket", qty: 1 }] });
   await world.invoke("use_item", { characterId: cleric.id, item: "Blanket" });
   assert.equal(carries(cleric.id, "Blanket"), true, "the blanket was destroyed");
