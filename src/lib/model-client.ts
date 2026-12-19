@@ -911,8 +911,11 @@ function guardReasoningDelta(streaming: boolean, cancel: () => void, budgetChars
 // it writes on without opening its answer: 4 of 734 calls on the BC-250 and 2
 // of about 80 fight turns, each a halted turn (2026-10-20). llama.cpp b10621,
 // the build the app pins, b11721 and master all parse it so. A fresh reply is
-// almost always whole, so the call is asked once more.
-const UNPARSED_REPLY = /model produced output that does not match the expected/i;
+// almost always whole, so the call is asked once more. So is a tool call
+// whose arguments the server could not read as JSON: Qwen3.6-35B at ~50K
+// context looped "endTurn":false hundreds of times inside one call, and the
+// turn halted on "Backend request failed (500)" (play-test 2026-12-18).
+const UNPARSED_REPLY = /model produced output that does not match the expected|failed to parse tool call arguments/i;
 
 function unparsedRetry(options: ChatRequestOptions): ChatRequestOptions {
   console.warn("[model] the backend could not parse the model's reply and threw it away; the call is asked again");

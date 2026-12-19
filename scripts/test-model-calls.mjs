@@ -90,6 +90,16 @@ const server = http.createServer((req, res) => {
         res.end(`data: ${JSON.stringify({ error })}\n\n`);
         return;
       }
+      // llama-server throwing away a tool call whose arguments a looping
+      // model wrote past JSON (hundreds of "endTurn":false, Qwen3.6-35B at
+      // ~50K context, play-test 2026-12-18), once.
+      if (mode === "badargs" && !unparsedOnce.has(body.model)) {
+        unparsedOnce.add(body.model);
+        res.writeHead(500, { "Content-Type": "application/json" }).end(
+          JSON.stringify({ error: { code: 500, message: "Failed to parse tool call arguments as JSON: [json.exception.parse_error.101] parse error", type: "server_error" } }),
+        );
+        return;
+      }
       if (mode.startsWith("n_ctx:")) {
         const nCtx = Number(mode.slice(6));
         const size = Math.ceil(JSON.stringify(body.messages).length / 4) + Math.ceil(JSON.stringify(body.tools ?? []).length / 4);
@@ -315,6 +325,9 @@ const lastCalls = (n) =>
   const afterText = await ask("unparsed-text", "unparsed-after-text", true);
   assert.equal(afterText.sent, 1, "story text had already gone to the table, and the call was asked again");
   assert.ok(afterText.said);
+  const badArgs = await ask("badargs-whole", "badargs", false);
+  assert.equal(badArgs.said, null, JSON.stringify(badArgs.said));
+  assert.equal(badArgs.sent, 2, "tool arguments the backend could not parse: asked again once");
   console.log("ok: a reply the backend's parser threw away is asked again once, unless its story text already streamed");
 }
 
