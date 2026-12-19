@@ -59,7 +59,7 @@ function npcCard(w: Writer, npc: BookNpc): void {
     portrait(w, npc.portrait);
     w.flow.text([span(npc.name, "displayBold", 12, RED)], 15, { align: "left", keep: 1 });
     const facts = [npc.race, npc.gender, npc.role].filter(Boolean).join(", ");
-    const attitude = ATTITUDE[npc.attitude] ? w.t(ATTITUDE[npc.attitude]) : "";
+    const attitude = ATTITUDE[npc.attitude] ? w.t(ATTITUDE[npc.attitude], { context: "book.attitude" }) : "";
     const line = [facts, attitude ? w.t("{attitude} to the party", { attitude }) : ""].filter(Boolean).join("; ");
     if (line) w.flow.text([span(line, "italic", 8.8, MUTED)], 11.5, { align: "left", keep: 1 });
     w.flow.advance(2);
@@ -88,7 +88,7 @@ export function writeCast(w: Writer, book: AdventureBook): void {
         w.flow.advance(3);
         portrait(w, faction.portrait, 54);
         w.flow.text([span(faction.name, "displayBold", 11.5, RED)], 14, { align: "left", keep: 1 });
-        if (faction.attitude) w.flow.text([span(w.t("{attitude} to the party", { attitude: w.t(ATTITUDE[faction.attitude] ?? faction.attitude) }), "italic", 8.8, MUTED)], 11.5, { align: "left", keep: 1 });
+        if (faction.attitude) w.flow.text([span(w.t("{attitude} to the party", { attitude: w.t(ATTITUDE[faction.attitude] ?? faction.attitude, { context: "book.attitude" }) }), "italic", 8.8, MUTED)], 11.5, { align: "left", keep: 1 });
         prose(w, faction.blurb, { after: 2 });
         labelled(w, w.t("Wants:"), faction.goal);
         labelled(w, w.t("Members:"), faction.members.join(", "));
@@ -180,7 +180,7 @@ function statBlock(w: Writer, block: BookStatBlock): void {
       const cell = w.flow.width / 6;
       w.flow.need(24);
       block.abilities.forEach((entry, index) => {
-        const head = entry.ability.toUpperCase();
+        const head = w.t(entry.ability.toUpperCase());
         const value = `${entry.score} (${entry.mod})`;
         const cx = w.flow.x + cell * index + cell / 2;
         w.flow.op({ k: "text", x: cx - w.flow.faces.bold.widthOf(head, 8.6) / 2, y: w.flow.y - 9, text: head, font: "bold", size: 8.6, color: RED });
@@ -226,10 +226,10 @@ function pregenCard(w: Writer, pregen: BookPregen): void {
       w.flow.text([span(pregen.name, "displayBold", 12, RED)], 15, { align: "left", keep: 1 });
       w.flow.text([span(pregen.summary, "italic", 8.8, MUTED)], 11.5, { align: "left", keep: 1 });
       w.flow.advance(2);
-      labelled(w, w.t("Armor Class"), `${pregen.ac}   ${w.t("Hit Points")} ${pregen.hp}   ${w.t("Speed")} ${pregen.speed} ft.`, { size: 9 });
+      labelled(w, w.t("Armor Class"), `${pregen.ac}   ${w.t("Hit Points")} ${pregen.hp}   ${w.t("Speed")} ${w.t("{range} ft.", { range: pregen.speed })}`, { size: 9 });
       endAside(w);
       if (pregen.abilities.length) {
-        w.flow.text([span(pregen.abilities.map((entry) => `${entry.ability.toUpperCase()} ${entry.score} (${entry.mod})`).join("  "), "serif", 8.8)], 11.5, { align: "left", keep: 1 });
+        w.flow.text([span(pregen.abilities.map((entry) => `${w.t(entry.ability.toUpperCase())} ${entry.score} (${entry.mod})`).join("  "), "serif", 8.8)], 11.5, { align: "left", keep: 1 });
         w.flow.advance(2);
       }
       labelled(w, w.t("Skills:"), pregen.skills, { size: 9 });

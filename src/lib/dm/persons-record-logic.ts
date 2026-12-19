@@ -121,8 +121,8 @@ const ROLLED: Record<string, string> = {
 // "Rowan rolls to hit and damage (Longsword vs Goblin 1). Goblin 1 rolls
 // initiative." One sentence for each run of rolls by one roller about one
 // thing, in the order they were rolled.
-export function rollsSentence(rolls: readonly RollWords[]): string | null {
-  const runs: Array<{ who: string; detail: string; kinds: string[] }> = [];
+export function rollsSentence(rolls: readonly RollWords[], reading?: (run: { firstId: string; who: string; detail: string; kinds: string[] }) => string): string | null {
+  const runs: Array<{ firstId: string; who: string; detail: string; kinds: string[] }> = [];
   for (const roll of rolls) {
     // Initiative's detail is the word itself.
     const detail = roll.kind === "initiative" ? "" : roll.detail.replaceAll("_", " ").trim();
@@ -132,10 +132,10 @@ export function rollsSentence(rolls: readonly RollWords[]): string | null {
       if (!last.kinds.includes(kind)) last.kinds.push(kind);
       continue;
     }
-    runs.push({ who: roll.who, detail, kinds: [kind] });
+    runs.push({ firstId: roll.id, who: roll.who, detail, kinds: [kind] });
   }
   return runs.length
-    ? runs.map((run) => `${run.who} rolls ${names(run.kinds)}${run.detail ? ` (${run.detail})` : ""}.`).join(" ")
+    ? runs.map((run) => reading ? reading(run) : `${run.who} rolls ${names(run.kinds)}${run.detail ? ` (${run.detail})` : ""}.`).join(" ")
     : null;
 }
 

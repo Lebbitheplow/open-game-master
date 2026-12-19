@@ -1,5 +1,6 @@
 "use client";
 
+import { hasContext } from "@/lib/i18n/translate";
 import { Plus, Wand2 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -37,6 +38,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import { damageWords } from "@/lib/dm/damage-logic";
 import type { Locale } from "@/lib/messages-logic";
+import { translate } from "@/lib/i18n/translate";
 
 // The half of the monster editor that picks rather than types.
 //
@@ -141,6 +143,7 @@ const MOVEMENT_WORDS_FR: Record<string, string> = {
 };
 
 function movementModeWord(mode: string, locale: Locale): string {
+  if (hasContext(locale, "monster.creature-type")) return translate(locale, mode);
   if (locale !== "fr") {
     return mode;
   }

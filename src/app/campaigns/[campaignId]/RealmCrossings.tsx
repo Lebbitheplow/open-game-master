@@ -1,5 +1,7 @@
 "use client";
 
+import { hasPlural } from "@/lib/i18n/translate";
+import { pluralOf } from "@/lib/messages-logic";
 import { useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { compareNames } from "@/lib/language/text-logic";
@@ -79,7 +81,7 @@ export function RealmCrossings({
                   <GameIcon icon={{ kind: "glyph", key: crossingGlyph(crossing.kind) }} size="size-4" className="shrink-0" />
                   <span className="font-semibold text-stone-200">{exitLabel(t, { kind: crossing.kind, toRealm: other, toRealmName: otherName })}</span>
                   <span className="text-stone-500">
-                    {[here || t("no place here yet"), there || t("no place there yet"), crossingHasMiles(crossing.kind) ? t("{miles} miles", { miles: crossing.miles }) : "", crossing.known ? t("known to the party") : ""]
+                    {[here || t("no place here yet"), there || t("no place there yet"), crossingHasMiles(crossing.kind) ? (hasPlural(t.locale, "{miles} mile", "{miles} miles") ? pluralOf(t)("{miles} mile", "{miles} miles", { count: crossing.miles, miles: crossing.miles }) : t("{miles} miles", { miles: crossing.miles })) : "", crossing.known ? t("known to the party") : ""]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>

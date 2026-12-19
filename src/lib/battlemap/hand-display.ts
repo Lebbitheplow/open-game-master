@@ -8,9 +8,12 @@
 // card.id, and a card's intent carries its own engine names — so a name is
 // translated where it is displayed, the way contentName (names.ts) works for
 // every other table. What reaches the engine and the protocol stays English.
+import { nameTables } from "@/lib/i18n/fr-tables";
+import { hasContext } from "@/lib/i18n/translate";
 import type { HandCard } from "@/lib/battlemap/hand-core";
 import { contentName } from "@/lib/content/names";
 import { frTables } from "@/lib/i18n/fr-tables";
+import { matchResource } from "@/lib/srd/class-resources";
 import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
 import { textKey } from "@/lib/language/text-logic";
 import { translate, type Locale } from "@/lib/messages-logic";
@@ -74,6 +77,8 @@ const CONDITION_WORD: Record<string, string> = {
 export function conditionWord(condition: string, t: T = enT, locale: Locale = "en"): string {
   const raw = condition.trim();
   if (!raw) return raw;
+  const tides = /^tides of chaos \((attack|check|save)\)$/.exec(raw);
+  if (tides && hasContext(locale, "ability.option")) return `${resourceDisplayName("sub_tides_of_chaos", locale) ?? t("Tides of Chaos")} (${t(tides[1][0].toUpperCase() + tides[1].slice(1), { context: "ability.option" })})`;
   const key = CONDITION_WORD[raw];
   if (key) return t(key);
   const bracketed = /^(.*\S)\s*\(([^()]*)\)$/.exec(raw);
@@ -137,14 +142,19 @@ const CHIP_FEATURE_ROW: Record<string, string> = {
 
 // A feature, maneuver, spell or feat chip name as the reader reads it.
 export function chipName(name: string, locale: Locale): string {
-  if (locale !== "fr" || !name) return name;
+  if ((locale !== "fr" && !nameTables(locale)?.classFeatures) || !name) return name;
+  if (locale !== "fr") {
+    const resource = matchResource(name);
+    const named = resource ? resourceDisplayName(resource.id, locale) : null;
+    if (named) return named;
+  }
   const key = textKey(name);
   const coined = CHIP_COINED_KEY[key];
-  if (coined) return translate("fr", coined);
+  if (coined) return translate(locale, coined);
   const row = CHIP_FEATURE_ROW[key];
   if (row) {
-    const print = frTables()?.names.classFeatures?.[row];
-    if (print) {
+    const print = (locale === "fr" ? frTables()?.names : nameTables(locale))?.classFeatures?.[row];
+    if (print && print !== row) {
       const bare = name.includes(":") ? print : print.includes(": ") ? print.split(": ").slice(1).join(": ") : print;
       return bare || print;
     }
@@ -166,7 +176,7 @@ export function chipName(name: string, locale: Locale): string {
 // healing the gear row; a name no table carries (a magic item's engraving,
 // a natural weapon, "Unarmed strike") stays as it was spelled.
 export function cardDisplayName(card: HandCard, locale: Locale): string {
-  if (locale !== "fr" || !card.name) {
+  if ((locale !== "fr" && !nameTables(locale)?.classFeatures) || !card.name) {
     return card.name;
   }
   const id = card.id;

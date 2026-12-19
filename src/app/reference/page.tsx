@@ -1,5 +1,6 @@
 "use client";
 
+import { contentReadingData } from "@/lib/content/published-reading-logic";
 import Link from "next/link";
 import { Calculator, Columns3, Loader2, MessageCircleQuestion, Search } from "lucide-react";
 import type { IconKind } from "@/lib/icons";
@@ -160,9 +161,7 @@ function ResultIcon({ kind, name, data }: { kind: Kind; name: string; data?: Rec
 export default function ReferencePage() {
   const t = useT();
   const locale = useLocale();
-  // Glossary bodies follow the reader: the French explanation fields when
-  // the locale is fr and present, the English source otherwise. The term's
-  // name itself is WotC's French SRD wording, carried on the entry as `fr`.
+  // Keep the book's French wording where available. Other fields use the active catalog.
   const french = locale === "fr";
   const [mode, setMode] = useState<Mode>("browse");
   const [kind, setKind] = useState<Kind>("glossary");
@@ -182,14 +181,24 @@ export default function ReferencePage() {
   const [open, setOpen] = useState<{ title: string; meta?: string; text: string; entry?: { kind: string; slug: string; name: string } } | null>(null);
   const [selection, setSelection] = useState<CompareSelection | null>(null);
 
-  const terms = glossaryTerms();
+  // Search both the printed spelling and the label the reader sees.
   const filteredTerms = useMemo(() => {
+    const terms = glossaryTerms();
     const found = nameSearch(query);
-    return terms.filter((term) => found(term.term, term.fr ?? "", term.short) !== null);
-  }, [terms, query]);
+    const sourceMatches = query.trim()
+      ? new Set(terms.filter((term) => found(term.term, term.fr ?? "", term.short) !== null))
+      : null;
+    return terms.flatMap((entry) => {
+      const term = french && entry.fr ? entry.fr : t(entry.term);
+      const short = french && entry.shortFr ? entry.shortFr : t(entry.short);
+      if (sourceMatches && !sourceMatches.has(entry) && found(term, short) === null) return [];
+      const long = french && entry.longFr ? entry.longFr : entry.long && t(entry.long);
+      return [{ ...entry, term, short, long }];
+    });
+  }, [french, query, t]);
 
   useEffect(() => {
-    searchKey.current = `${kind}|${query}`;
+    searchKey.current = `${locale}|${kind}|${query}`;
     if (kind === "glossary") {
       return;
     }
@@ -218,7 +227,7 @@ export default function ReferencePage() {
         if (query.trim()) {
           params.set("q", query.trim());
         }
-        const response = await fetch(`/api/content/${kind}?${params}`);
+        const response = await fetch(`/api/content/${kind}?${params}`, { headers: { "X-Odm-Locale": locale } });
         if (cancelled) {
           return;
         }
@@ -243,21 +252,21 @@ export default function ReferencePage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [kind, query]);
+  }, [kind, query, locale]);
 
   // The next page of the same search, added under what is already shown.
   async function loadMore() {
     if (kind === "glossary" || kind === "rulings" || loadingMore) {
       return;
     }
-    const asked = `${kind}|${query}`;
+    const asked = `${locale}|${kind}|${query}`;
     setLoadingMore(true);
     try {
       const params = new URLSearchParams({ limit: String(PAGE), offset: String(packRows(rows)), all: "1" });
       if (query.trim()) {
         params.set("q", query.trim());
       }
-      const response = await fetch(`/api/content/${kind}?${params}`);
+      const response = await fetch(`/api/content/${kind}?${params}`, { headers: { "X-Odm-Locale": locale } });
       if (!response.ok) {
         return;
       }
@@ -278,21 +287,18 @@ export default function ReferencePage() {
   }
 
   function openTerm(term: GlossaryTerm) {
-    const short = french && term.shortFr ? term.shortFr : term.short;
-    const long = french && term.longFr ? term.longFr : term.long;
-    setOpen({ title: french && term.fr ? term.fr : term.term, text: [short, long].filter(Boolean).join("\n\n") });
+    setOpen({ title: term.term, text: [term.short, term.long].filter(Boolean).join("\n\n") });
   }
 
   function openRow(row: Row) {
     // What an entry built on rules this game does not play means at the
     // table comes first (issue #570).
     const notes = [needsNote(row.needs ?? []), row.bestEffort ? t("Best effort: the app read this entry's rules from its text, and nobody has checked that reading yet. If it plays differently from what the text says, the text and the GM win, and a workshop copy can fix it for your table.") : null].filter(Boolean);
-    // A creature's row has no prose of its own: its block is what there is to
-    // read, where this said "No description available" for every one of them.
-    const text = describeContentEntry(row.data) ?? (kind === "monsters" ? monsterBlockText(row.data, t) : null) ?? t("No description available for this entry.");
+    const data = contentReadingData(row);
+    const text = describeContentEntry(data, undefined, t) ?? (kind === "monsters" ? monsterBlockText(data, t) : null) ?? t("No description available for this entry.");
     setOpen({
       title: contentName(kindTable(kind), row, locale),
-      meta: kind === "spells" ? spellSummary(row.data) : undefined,
+      meta: kind === "spells" ? spellSummary(row.data, t) : undefined,
       text: notes.length ? `${notes.join("\n\n")}\n\n${text}` : text,
       entry: { kind, slug: row.slug, name: row.name },
     });
@@ -410,7 +416,7 @@ export default function ReferencePage() {
                     ? t("Search the basics")
                     : kind === "rulings"
                       ? t("Search your house rules")
-                      : t("Search {kind}", { kind })
+                      : t("Search {kind}", { kind: t(TAB_KEYS[kind]) })
                 }
                 aria-label={t("Search", { context: "docs.ref.searchAria" })}
                 className={cn(ui.input, "h-11 pl-9 pr-9")}
@@ -433,9 +439,9 @@ export default function ReferencePage() {
                     <button type="button" onClick={() => openTerm(term)} className={ROW}>
                       <GameIcon icon={{ kind: "glyph", key: "system-lore" }} size="size-8" />
                       <span className="min-w-0 flex-1">
-                        <span className="block font-display text-sm tracking-wide text-amber-100">{french && term.fr ? term.fr : term.term}</span>
+                        <span className="block font-display text-sm tracking-wide text-amber-100">{term.term}</span>
                         <span className="block text-xs text-stone-400">
-                          {french && term.shortFr ? term.shortFr : term.short}
+                          {term.short}
                         </span>
                       </span>
                     </button>

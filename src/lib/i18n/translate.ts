@@ -18,6 +18,16 @@ export function builderSpeaks(locale: Locale): boolean {
   return locale === "fr" || locale === "zh" || locale === "tr" || locale === "ru";
 }
 
+// The personality picker, sheet and all three help sentences switch
+// together. Other builders retain their existing English paragraph.
+export function personaSpeaks(locale: Locale): boolean {
+  return hasContext(locale, "builder.persona.suggestion") &&
+    hasMessage(locale, "A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by.") &&
+    hasMessage(locale, "Pick from the {background}'s suggestions or write your own.") &&
+    hasMessage(locale, "Pick from the suggestions or write your own.") &&
+    hasMessage(locale, "Leave any of them blank. The party can read these, and you can change them later from your character sheet.");
+}
+
 export type TranslateVars = Record<string, string | number> & {
   context?: string;
 };
@@ -61,6 +71,29 @@ export function catalogInstalled(locale: Locale): boolean {
   return locale === "en" || Boolean(catalogs()[locale]);
 }
 
+// Some readers have an existing fallback (a printed label or an entire
+// sentence). Prefer it to a partially translated string.
+export function hasMessage(locale: Locale | undefined, english: string, context?: string): boolean {
+  const catalog = locale && catalogs()[locale];
+  if (!catalog) return false;
+  return context
+    ? Object.hasOwn(catalog.contexts, english) && Object.hasOwn(catalog.contexts[english], context)
+    : Object.hasOwn(catalog.messages, english);
+}
+
+// Cache by installed catalog, so replacing a catalog cannot leave stale keys.
+const senses = new WeakMap<Catalog, Set<string>>();
+export function hasContext(locale: Locale | undefined, context: string): boolean {
+  const catalog = locale && catalogs()[locale];
+  if (!catalog) return false;
+  let keys = senses.get(catalog);
+  if (!keys) {
+    keys = new Set(Object.values(catalog.contexts).flatMap(entry => Object.keys(entry)));
+    senses.set(catalog, keys);
+  }
+  return keys.has(context);
+}
+
 export function interpolate(template: string, vars?: TranslateVars): string {
   if (!vars) return template;
   return template.replace(/\{([a-zA-Z0-9_]+)\}/g, (match, name) => {
@@ -83,10 +116,24 @@ export function translate(locale: Locale, english: string, vars?: TranslateVars)
   return interpolate(text, vars);
 }
 
+// Some persisted choices use the source sentence as their id. Only their
+// registered sense may translate them: falling back to an unrelated UI key
+// would translate a player's own line such as "Attack" on a personality sheet.
+export function translateContext(locale: Locale, english: string, context: string, vars?: TranslateVars): string {
+  const text = hasMessage(locale, english, context) ? catalogs()[locale]?.contexts[english][context] : undefined;
+  return text === undefined ? english : interpolate(text, vars);
+}
+
 // Which of a pair a count takes: French counts 0 and 1 as one ("0 jour"),
 // English, Spanish and German only 1 ("0 days", "0 días", "0 Tage").
 function isOne(locale: Locale, count: number): boolean {
   return locale === "fr" ? count <= 1 : count === 1;
+}
+
+// Some existing callers already translate a whole sentence. Use a counted
+// noun inside it only when the catalog carries that inflection.
+export function hasPlural(locale: Locale, one: string, other: string): boolean {
+  return Boolean(catalogs()[locale]?.plurals[`${one}\0${other}`]);
 }
 
 export function translatePlural(

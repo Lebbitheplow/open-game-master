@@ -1,4 +1,4 @@
-import type { Locale } from "./i18n/translate.ts";
+import { hasMessage, type Locale } from "./i18n/translate.ts";
 // How a roll is worded wherever it is stored or shown: the detail the engine
 // writes, the chronicle card, cinematic mode's toast and chronicle line. An
 // attack or damage roll records its attacker, who goes in front, and its
@@ -16,10 +16,63 @@ import type { HazardKind, StoredRoll } from "@/lib/db/rolls";
 import { contentName } from "@/lib/content/names";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollParts } from "@/lib/roll-parts";
-import { storedSkillLabel } from "@/lib/srd/skill-labels";
+import { storedSkillLabel, SRD_SKILLS, skillLabel } from "@/lib/srd/skill-labels";
 import { cardLine, makesWords, rollWords, type CardLine, type RollFront, type RollTranslator as T } from "@/lib/roll-words";
+import { rollsSentence } from "@/lib/dm/persons-record-logic";
 
 type Worded = Pick<StoredRoll, "kind" | "detail" | "attacker" | "parts"> & { characterId?: string | null };
+
+// Only the existing system-note reader with a complete rollIds set calls
+// this. Reproduce the canonical prefix from those ids before reading it;
+// a missing/changed source, free narrative or an old unknown note stays literal.
+export function personsNoteWords(t: T, raw: string, rolls: readonly (Worded & Pick<StoredRoll, "id" | "requestedBy">)[], sheetName: (id: string | null | undefined) => string | undefined): string {
+  if (!hasMessage(t.locale, "{who} rolls {kinds}{detail}.")) return raw;
+  const source = rolls.map(roll => ({ id: roll.id, kind: roll.kind, detail: roll.detail, who: rollerName(roll, sheetName(roll.characterId)) ?? (roll.requestedBy === "dm" ? "The GM" : "A player") }));
+  const prefix = rollsSentence(source);
+  if (!prefix || !raw.startsWith(prefix) || (raw.length > prefix.length && raw[prefix.length] !== " ")) return raw;
+  const byId = new Map(rolls.map(roll => [roll.id, roll]));
+  const reading = rollsSentence(source, run => {
+    const roll = byId.get(run.firstId)!;
+    const named = rollerName(roll, sheetName(roll.characterId));
+    const who = named ?? t(roll.requestedBy === "dm" ? "The GM" : "A player");
+    const detail = run.detail ? rollDetailWords(t, roll, rollFront(roll, sheetName(roll.characterId))) : "";
+    const kinds = run.kinds.map(kind => t(kind, { context: "roll.record.kind" })).join(t(" and "));
+    return t("{who} rolls {kinds}{detail}.", { who, kinds, detail: detail ? ` (${detail})` : "" });
+  });
+  return reading + personsChangeWords(t, raw.slice(prefix.length));
+}
+
+// Only the suffix of a source-verified human-GM record reaches this reader.
+// Accept the complete closed changesLine grammar; any unknown clause leaves
+// the whole suffix literal. Names are copied, never declined or translated.
+function personsChangeWords(t: T, raw: string): string {
+  const patterns: Array<[RegExp, string, string[]]> = [
+    [/^ ([^.!?\n]+?) takes (\d+) damage and regains (\d+) hit points \((\d+) HP\)\./, "{name} takes {damage} damage and regains {healed} hit points ({hp} HP).", ["name", "damage", "healed", "hp"]],
+    [/^ ([^.!?\n]+?) regains (\d+) hit points \((\d+) HP\)\./, "{name} regains {healed} hit points ({hp} HP).", ["name", "healed", "hp"]],
+    [/^ ([^.!?\n]+?) takes (\d+) damage and drops to 0 hit points, dying\./, "{name} takes {damage} damage and drops to 0 hit points, dying.", ["name", "damage"]],
+    [/^ ([^.!?\n]+?) takes (\d+) damage and is knocked out, stable at 0 hit points\./, "{name} takes {damage} damage and is knocked out, stable at 0 hit points.", ["name", "damage"]],
+    [/^ ([^.!?\n]+?) takes (\d+) damage \((\d+) HP\)\./, "{name} takes {damage} damage ({hp} HP).", ["name", "damage", "hp"]],
+    [/^ ([^.!?\n]+?) falls\./, "{names} falls.", ["names"]],
+    [/^ ([^.!?\n]+?) fall\./, "{names} fall.", ["names"]],
+    [/^ ([^.!?\n]+?) flees\./, "{names} flees.", ["names"]],
+    [/^ ([^.!?\n]+?) flee\./, "{names} flee.", ["names"]],
+  ];
+  let rest = raw;
+  const read: string[] = [];
+  while (rest) {
+    let consumed = false;
+    for (const [pattern, key, fields] of patterns) {
+      const match = pattern.exec(rest);
+      if (!match) continue;
+      read.push(t(key, Object.fromEntries(fields.map((field, index) => [field, match[index + 1]]))));
+      rest = rest.slice(match[0].length);
+      consumed = true;
+      break;
+    }
+    if (!consumed) return raw;
+  }
+  return read.length ? " " + read.join(" ") : raw;
+}
 
 function localizeRollWhat(what: string, locale: Locale): string {
   if (locale !== "fr" || !what) return what;
@@ -44,6 +97,33 @@ function localizeDetail(detail: string, locale: Locale): string {
   return localizeRollWhat(detail, locale);
 }
 
+// Only sentences emitted by the older roll writers. Free custom rolls and
+// unrelated prose never enter these recognizers; structured parts win first.
+function legacyRollDetail(t: T, kind: string, detail: string): string {
+  if (!t.locale || kind === "custom") return detail;
+  if (kind === "skill_check") {
+    const social = /^(?:(.*): )?([\w ]+) toward ([\s\S]+)$/.exec(detail);
+    if (social) {
+      const skill = SRD_SKILLS.find(row => row.id.replaceAll("_", " ") === social[2].replaceAll("_", " ").toLowerCase() || row.name.toLowerCase() === social[2].replaceAll("_", " ").toLowerCase());
+      if (skill) return `${social[1] ? `${social[1]}: ` : ""}${t("{skill} toward {target}", { skill: skillLabel(skill.id, t.locale), target: social[3] })}`;
+    }
+  }
+  if (["ability_check", "saving_throw"].includes(kind)) {
+    const ability = /^(?:(.*): )?(STR|DEX|CON|INT|WIS|CHA) (check|save)$/.exec(detail);
+    if (ability && ability[3] === (kind === "saving_throw" ? "save" : "check")) return `${ability[1] ? `${ability[1]}: ` : ""}${t(ability[3] === "save" ? "{ability} save" : "{ability} check", { ability: t(ability[2]) })}`;
+    if (kind === "saving_throw" && detail === "death") return t("Death saving throw");
+  }
+  if (kind === "initiative" && detail === "initiative") return t("Initiative");
+  if (["attack", "damage", "saving_throw"].includes(kind)) {
+    const against = /^(.+?) (vs|on) ([\s\S]+)$/.exec(detail);
+    const original = against?.[1] ?? detail;
+    const weapon = contentName("weapons", original, t.locale);
+    const named = weapon !== original ? weapon : contentName("spells", original, t.locale);
+    if (named !== original) return against ? t(against[2] === "vs" ? "{what} vs {target}" : "{what} on {target}", { what: named, target: against[3] }) : named;
+  }
+  return detail;
+}
+
 // A stored roll's words as a seat reads them (issue #1064). Parts that make
 // the words are read alone, in the reader's language
 // (src/lib/roll-words.ts): a site whose family has moved wrote no sentence.
@@ -60,7 +140,7 @@ function rollDetailWords(t: T, said: Pick<StoredRoll, "detail" | "kind"> & { par
   // a French row read "Athletics" while German read "Athletik". Anything
   // more than the bare name goes on to the reader above.
   const skill = said.kind === "skill_check" ? bareSkillWords(t, detail) : detail;
-  return skill !== detail ? skill : localizeDetail(detail, t.locale ?? "en");
+  return skill !== detail ? skill : hasMessage(t.locale, "{skill} toward {target}") ? legacyRollDetail(t, said.kind, detail) : localizeDetail(detail, t.locale ?? "en");
 }
 
 // A bare skill name in the reader's language, or the words unchanged. English
@@ -80,7 +160,8 @@ type Waiting = { kind: string; detail: string; reason: string; parts?: RollParts
 // that name out, as the roll's own card will.
 export function pendingWords(t: T, pending: Waiting, front: RollFront | null = null): string {
   if (makesWords(pending.parts)) return rollWords(t, pending.parts, front);
-  return pending.kind === "skill_check" ? bareSkillWords(t, pending.detail) : pending.detail;
+  const detail = pending.kind === "skill_check" ? bareSkillWords(t, pending.detail) : pending.detail;
+  return legacyRollDetail(t, pending.kind, detail);
 }
 
 // What the card says besides: its reason. Where the parts make the words,

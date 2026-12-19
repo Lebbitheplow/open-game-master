@@ -64,7 +64,7 @@ const ABILITY_SHORT: Record<Ability, string> = {
 export function someNames(names: string[], shown = 3, t?: (key: string, vars?: Record<string, string | number>) => string): string {
   if (names.length <= shown) {
     if (names.length <= 1) return names.join("");
-    return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+    return `${names.slice(0, -1).join(", ")} ${t ? t("and") : "and"} ${names[names.length - 1]}`;
   }
   return `${names.slice(0, shown).join(", ")}${t ? t(" and {count} more", { count: names.length - shown, context: "builder.summaryrow.andMore" }) : ` and ${names.length - shown} more`}`;
 }
@@ -94,7 +94,7 @@ export function summaryRows(t: (key: string, vars?: Record<string, string | numb
           ? [t("{klass}, level {level}", { klass: input.klass, level: input.level }), ...(input.subclass ? [input.subclass] : [])]
           : [t("No class chosen")]),
         // Said only once chosen: it is optional, and owes nothing unset.
-        ...(input.gender ? [t("Gender: {gender}", { gender: input.gender })] : []),
+        ...(input.gender ? [t("Gender: {gender}", { gender: t(input.gender) })] : []),
       ],
       owed: owedPicks(t, input.owed.calling),
     },
@@ -112,7 +112,7 @@ export function summaryRows(t: (key: string, vars?: Record<string, string | numb
       label: t("Ability scores", { context: "builder.summaryrow.abilities" }),
       lines: [
         input.abilities
-          ? ABILITIES.map((ability) => `${ABILITY_SHORT[ability]} ${input.abilities?.[ability]}`).join(", ")
+          ? ABILITIES.map((ability) => `${t(ABILITY_SHORT[ability])} ${input.abilities?.[ability]}`).join(", ")
           : t("Not set yet"),
       ],
       owed: owedPicks(t, input.owed.abilities),

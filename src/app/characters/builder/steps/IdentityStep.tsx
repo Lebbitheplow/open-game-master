@@ -5,6 +5,7 @@ import { useId } from "react";
 import { AttractionPicker, CHARACTER_ATTRACTION_HINT } from "@/components/AttractionPicker";
 import { InfoButton } from "@/components/ui/InfoDialog";
 import { LengthNote } from "@/components/ui/LengthNote";
+import { personaSpeaks } from "@/lib/i18n/translate";
 import { contentName } from "@/lib/content/names";
 import { cn } from "@/lib/cn";
 import { genderLabel } from "@/lib/gender";
@@ -40,6 +41,7 @@ export function IdentityStep({
   pack,
   initial,
   background,
+  backgroundLabel,
   paintsPortraits,
   onUploadPortrait,
   alignmentGroups,
@@ -52,6 +54,7 @@ export function IdentityStep({
   // The background chosen on the Ancestry step, whose suggested trait,
   // ideal, bond and flaw the Personality block offers.
   background?: BackgroundOption | null;
+  backgroundLabel?: string;
   // Whether this server can paint a portrait at all. Without an image
   // backend the section offers the upload alone and stops promising a
   // painting that would never arrive.
@@ -74,6 +77,9 @@ export function IdentityStep({
   const asksHopes = hostOffers(useCapabilities(), "storyHopes");
   // The same for the personality's four lines.
   const asksPersona = hostOffers(useCapabilities(), "persona");
+  const personaBackground = background && locale === "zh"
+    ? contentName("backgrounds", background.name, locale)
+    : personaSpeaks(locale) ? backgroundLabel ?? background?.name : background?.name;
   const keptSaved = Boolean(initial?.portrait && portrait?.url === initial.portrait.url);
 
   return (
@@ -95,7 +101,7 @@ export function IdentityStep({
             type="button"
             onClick={() =>
               state.setName(
-                rollHeroName({ raceId: state.raceId, packNames: pack?.nameSeeds.people ?? [], current: state.name }),
+                rollHeroName({ locale: t.locale, raceId: state.raceId, packNames: pack?.nameSeeds.people ?? [], current: state.name }),
               )
             }
             aria-label={t("Roll a name")}
@@ -233,15 +239,11 @@ export function IdentityStep({
       {asksPersona ? (
         <StepPanel
           title={t("Personality (optional)")}
-          // Chinese reads the help in three sentences of its catalog. The
-          // other languages keep the one English paragraph they showed: their
-          // catalogs carry only the first sentence, which would leave a
-          // French or German first sentence before two English ones.
           help={
-            locale === "zh"
+            personaSpeaks(locale)
               ? [
                   t("A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by."),
-                  background ? t("Pick from the {background}'s suggestions or write your own.", { background: contentName("backgrounds", background.name, locale) }) : t("Pick from the suggestions or write your own."),
+                  background ? t("Pick from the {background}'s suggestions or write your own.", { background: personaBackground ?? background.name }) : t("Pick from the suggestions or write your own."),
                   t("Leave any of them blank. The party can read these, and you can change them later from your character sheet."),
                 ].join(" ")
               : `A trait, an ideal, a bond and a flaw: four short lines the GM plays your hero by. Pick from ${
@@ -253,7 +255,7 @@ export function IdentityStep({
             value={state.persona ?? EMPTY_PERSONA}
             onChange={state.setPersona}
             suggestions={personaSuggestionsFor(background)}
-            backgroundName={background && locale === "zh" ? contentName("backgrounds", background.name, locale) : background?.name}
+            backgroundName={personaBackground}
           />
         </StepPanel>
       ) : null}

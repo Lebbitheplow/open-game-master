@@ -176,7 +176,7 @@ export function fightBox(w: Writer, fight: BookFight, book: AdventureBook): void
         w,
         w.t("Difficulty:"),
         w.t("{difficulty} for {party} ({xp} XP)", {
-          difficulty: w.t(DIFFICULTY[fight.difficulty] ?? fight.difficulty),
+          difficulty: w.t(DIFFICULTY[fight.difficulty] ?? fight.difficulty, { context: "fight.difficulty" }),
           party: book.party.size === 1 ? w.t("one character of level {level}", { level: book.party.level }) : w.t("{size} characters of level {level}", { size: book.party.size, level: book.party.level }),
           xp: fight.xp.toLocaleString(w.locale),
         }),

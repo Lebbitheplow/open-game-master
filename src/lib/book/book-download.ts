@@ -26,11 +26,11 @@ const FONT_FILES: Record<Exclude<keyof BookFonts, "cjk">, string> = {
 // six and a half inches, and a portrait needs far less.
 const MAX_SIDE = 2000;
 
-async function fonts(): Promise<BookFonts> {
+async function fonts(t: T): Promise<BookFonts> {
   const entries = await Promise.all(
     Object.entries(FONT_FILES).map(async ([name, file]) => {
       const response = await fetch(`/assets/fonts/book/${file}.ttf`);
-      if (!response.ok) throw new Error("The book's typefaces could not be loaded.");
+      if (!response.ok) throw new Error(t("The book's typefaces could not be loaded."));
       return [name, new Uint8Array(await response.arrayBuffer())] as const;
     }),
   );
@@ -151,7 +151,7 @@ export async function downloadAdventureBook(input: {
   }
   const book = data.book;
   // pdf-lib and the layout load only when somebody asks for a book.
-  const [{ buildAdventureBookPdf }, typefaces] = await Promise.all([import("./book-pdf"), fonts()]);
+  const [{ buildAdventureBookPdf }, typefaces] = await Promise.all([import("./book-pdf"), fonts(input.t)]);
   const images = new Map<string, BookAsset>();
   for (const src of picturesOf(book)) {
     const asset = await redraw(src);

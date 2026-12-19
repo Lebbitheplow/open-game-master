@@ -1,5 +1,7 @@
 "use client";
 
+import { hasPublicationCatalog } from "@/lib/content/publication-locales";
+import { readingField, contentReadingData } from "@/lib/content/published-reading-logic";
 import { scopeQuery, useContentCampaign } from "@/lib/content-scope";
 import { MakeItYours, useCopyOffer } from "@/components/MakeItYours";
 import { Info, Loader2 } from "lucide-react";
@@ -11,7 +13,7 @@ import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { Dialog } from "@/components/ui/Dialog";
 import type { ItemSheet } from "@/lib/help/item-sheet";
-import { firstSentence, parseRulesBlocks } from "@/lib/help/rules-text";
+import { firstSentence, parseRulesBlocks, rulesTableCells } from "@/lib/help/rules-text";
 import { textKey } from "@/lib/language/text-logic";
 
 // The "what does this do?" affordance, used everywhere a game term appears.
@@ -31,11 +33,10 @@ export type ContentRef = { kind: string; slug: string; name?: string };
 
 // Content-pack descriptions are markdown-ish: headings, bold, italics, tables.
 // The block structure comes from src/lib/help/rules-text.ts, which knows the
-// pack's quirks; this only turns each block into elements. Table rows keep
-// their pipes inside a monospace block.
+// pack's quirks; this only turns each block into elements.
 function renderInline(text: string, keyPrefix: string): ReactNode[] {
   const out: ReactNode[] = [];
-  const pattern = /(\*\*[^*]+\*\*|\*[^*\s][^*]*\*|(?<![\w])_[^_\n]+_(?![\w]))/g;
+  const pattern = /(\[[^\]\n]+\]\((?:#[\w-]+|https?:\/\/[^\s)]+|\/(?!\/)[^\s)]+)\)|\*\*[^*]+\*\*|\*[^*\s][^*]*\*|(?<![\w])_[^_\n]+_(?![\w]))/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let index = 0;
@@ -46,7 +47,10 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     const token = match[0];
     const key = `${keyPrefix}-${index}`;
     index += 1;
-    if (token.startsWith("**")) {
+    const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token);
+    if (link) {
+      out.push(<a key={key} href={link[2]} className="underline underline-offset-2">{link[1]}</a>);
+    } else if (token.startsWith("**")) {
       out.push(
         <strong key={key} className="font-medium text-stone-200">
           {token.slice(2, -2)}
@@ -72,12 +76,16 @@ export function renderRules(text: string): ReactNode {
     switch (block.kind) {
       case "table":
         return (
-          <pre
+          <div
             key={blockIndex}
-            className="overflow-x-auto rounded-md bg-stone-900/60 p-2 text-[11px] leading-relaxed text-stone-400"
+            className="max-w-full overflow-x-auto rounded-md bg-stone-900/60 p-2 text-xs leading-relaxed text-stone-400"
           >
-            {block.rows.join("\n")}
-          </pre>
+            <table className="w-full border-collapse text-left"><tbody>
+              {block.rows.filter(row => !rulesTableCells(row).every(cell => /^:?-+:?$/.test(cell))).map((row, i) => <tr key={i}>
+                {rulesTableCells(row).map((cell, j) => i === 0 ? <th key={j} className="border-b border-stone-700 px-2 py-1 font-medium">{renderInline(cell, `${blockIndex}-${i}-${j}`)}</th> : <td key={j} className="px-2 py-1 align-top">{renderInline(cell, `${blockIndex}-${i}-${j}`)}</td>)}
+              </tr>)}
+            </tbody></table>
+          </div>
         );
       case "list":
         return (
@@ -90,7 +98,7 @@ export function renderRules(text: string): ReactNode {
       case "heading":
         // A heading line becomes a small label rather than showing its hashes.
         return (
-          <p key={blockIndex} className="reveal mb-1 text-xs font-medium uppercase tracking-wide text-amber-200/80">
+          <p key={blockIndex} id={block.id} className="reveal mb-1 text-xs font-medium uppercase tracking-wide text-amber-200/80">
             {block.text}
           </p>
         );
@@ -102,7 +110,7 @@ export function renderRules(text: string): ReactNode {
 
 // Loads a content-pack entry's description on first open, so opening a sheet
 // with forty spells on it costs nothing until one is actually inspected.
-function ContentBody({ reference }: { reference: ContentRef }) {
+function ContentBody({ reference, fallbackText }: { reference: ContentRef; fallbackText?: string | null }) {
   // The table the dialog opened at reads its DMs' homebrew.
   const campaignId = useContentCampaign();
   const t = useT();
@@ -133,7 +141,7 @@ function ContentBody({ reference }: { reference: ContentRef }) {
         if (response.ok) {
           const data = await response.json();
           // A background's feature asked by name opens that feature.
-          const text = withNote(data?.entry, describeContentEntry(data?.entry?.data, reference.kind === "backgrounds" ? reference.name : undefined));
+          const text = withNote(data?.entry, describeContentEntry(contentReadingData(data?.entry), reference.kind === "backgrounds" && reference.name ? readingField(data?.entry?.reading, "feature", reference.name) : undefined, t));
           if (text) {
             if (!cancelled) {
               setState({ text, loading: false });
@@ -145,7 +153,7 @@ function ContentBody({ reference }: { reference: ContentRef }) {
         // no text. Search by name and take an exact match.
         const wanted = textKey(reference.name ?? reference.slug);
         const search = await fetch(
-          `/api/content/${reference.kind}?q=${encodeURIComponent(wanted)}&limit=20&mechanics=1${scopeQuery(campaignId, "&")}`,
+          `/api/content/${reference.kind}?q=${encodeURIComponent(wanted)}&limit=20${scopeQuery(campaignId, "&")}`,
           { headers },
         );
         const results = search.ok ? ((await search.json()).results ?? []) : [];
@@ -153,7 +161,7 @@ function ContentBody({ reference }: { reference: ContentRef }) {
           (entry: { name: string }) => textKey(entry.name) === wanted,
         );
         if (!cancelled) {
-          setState({ text: withNote(hit, describeContentEntry(hit?.data)), loading: false });
+          setState({ text: withNote(hit, describeContentEntry(contentReadingData(hit), undefined, t)), loading: false });
         }
       } catch {
         if (!cancelled) {
@@ -175,6 +183,7 @@ function ContentBody({ reference }: { reference: ContentRef }) {
     );
   }
   if (!state.text) {
+    if (fallbackText?.trim()) return <>{renderRules(fallbackText)}</>;
     return (
       <p className="text-sm text-stone-500">
         {t("No description available. The content pack may not be installed, or this entry was added by hand.")}
@@ -246,8 +255,8 @@ function ItemBody({ reference }: { reference: ContentRef }) {
         ]);
         const hits = ((search?.results ?? []) as Array<{ name: string; data?: Record<string, unknown> }>)
           .filter((entry) => textKey(entry.name) === wanted)
-          .map((entry) => entry.data);
-        const sheet = buildItemSheet(name, [direct?.entry?.data, ...hits], { t, locale: t.locale });
+          .map((entry) => contentReadingData(entry));
+        const sheet = buildItemSheet(name, [contentReadingData(direct?.entry), ...hits], { t, locale: t.locale });
         if (!cancelled) {
           setState({ sheet, loading: false });
         }
@@ -594,6 +603,7 @@ export function InfoBody({
   // dialog opened to read it.
   large?: boolean;
 }) {
+  const t = useT();
   const metaLine = meta ? <p className="reveal text-xs uppercase tracking-wide text-amber-200/70">{meta}</p> : null;
   return (
     <>
@@ -612,7 +622,9 @@ export function InfoBody({
       ) : null}
       <div className={cn("space-y-2 leading-relaxed text-stone-400", large ? "text-base" : "text-sm")}>
         {note ? <div className="rounded border border-amber-300/20 bg-amber-300/5 px-2.5 py-1.5 text-stone-300">{renderRules(note)}</div> : null}
-        {text?.trim() ? (
+        {reference && reference.kind !== "items" && hasPublicationCatalog(t.locale) ? (
+          <ContentBody reference={reference} fallbackText={text} />
+        ) : text?.trim() ? (
           renderRules(text)
         ) : reference?.kind === "items" ? (
           <ItemBody reference={reference} />

@@ -162,7 +162,7 @@ export function LoadBreakdown({
               <th scope="row">
                 <span className="block text-stone-200">{t("Coins")}</span>
                 <span className="block text-[11px] text-stone-500">
-                  {t("{coins} gp, {perPound} to the pound", { price: formatPrice(purseCopper(purse), " ", locale), perPound: COINS_PER_POUND })}
+                  {t("{price}, {perPound} to the pound", { price: formatPrice(purseCopper(purse), " ", locale), perPound: COINS_PER_POUND })}
                 </span>
               </th>
               <td className="load-num">{coins}</td>

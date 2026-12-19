@@ -48,8 +48,10 @@ export function CardText({ text }: { text: string }) {
 
   const exact = ROLES.find((role) => role === lower);
   if (exact) {
-    return ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility") } as Record<string, string>)[exact] ?? String(exact);
+    return ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility", { context: "character.class-role" }) } as Record<string, string>)[exact] ?? String(exact);
   }
+  const healthWithDie = /^(Very low HP|Low HP|Medium HP|High HP|Very high HP)(, d\d+)$/.exec(flat);
+  if (healthWithDie) return `${t(healthWithDie[1])}${healthWithDie[2]}`;
   const hp = HP.find(([word]) => word === lower);
   if (hp) {
     return t(hp[1]);

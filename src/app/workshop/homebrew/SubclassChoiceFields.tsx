@@ -1,5 +1,6 @@
 "use client";
 
+import { workshopChoiceLabel } from "@/lib/workshop/option-labels";
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -161,7 +162,7 @@ function OptionFields({ option, put }: { option: Data; put: (next: Data) => void
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Languages it speaks")}</span>
-        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} prompt={t("Add a language")} max={L.languages} />
+        <ChipList items={list(option.languages)} onChange={(next) => field("languages", next)} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={L.languages} />
       </div>
       <OptionSpells option={option} put={(spells) => field("spells", spells)} />
     </>

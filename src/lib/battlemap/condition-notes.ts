@@ -37,13 +37,13 @@ const SRD_CONDITIONS = new Set([
   "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious",
 ]);
 
-function meaningOf(name: string): string | null {
+function meaningOf(name: string, t: T): string | null {
   const key = name.trim().toLowerCase();
   if (SRD_CONDITIONS.has(key) || /^exhaustion\b/.test(key)) return null;
   // The summary is the model's too: the tool it names is not the player's
   // to read (src/lib/language/player-text.ts).
   const summary = forPlayers(conditionEffectsFor(key)?.summary?.trim() ?? "");
-  return summary ? summary.replace(/\.$/, "") : null;
+  return summary ? t(summary).replace(/\.$/, "") : null;
 }
 
 // Words the engine writes into `source` that are not a creature's id.
@@ -76,7 +76,7 @@ export function conditionNote(
   holderId?: string,
   t: T = enT,
 ): ConditionNote {
-  const meaning = meaningOf(name);
+  const meaning = meaningOf(name, t);
   if (!meta) {
     return { duration: null, counted: false, save: null, source: null, meaning };
   }

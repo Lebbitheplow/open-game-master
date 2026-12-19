@@ -25,7 +25,7 @@ import { archetypeMechanicsOf } from "@/lib/workshop/catalog-mechanics";
 import { bundledClassTable } from "@/lib/workshop/class-catalog";
 import { FEATURE_CLASSES, featuresMatching, type CatalogFeature } from "@/lib/workshop/feature-catalog";
 
-export type ServedFeature = Required<CatalogFeature>;
+export type ServedFeature = Required<Omit<CatalogFeature, "reading">> & Pick<CatalogFeature, "reading">;
 
 type Origin = Pick<ServedFeature, "slug" | "classId" | "className" | "subclass" | "source" | "document">;
 

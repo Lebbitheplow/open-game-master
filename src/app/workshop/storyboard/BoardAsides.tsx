@@ -82,7 +82,7 @@ export function SuggestionsCard({
             onClick={() => onAdd(suggestion.kind, suggestion.title)}
             className={cn(ui.btnSmall, "px-2 py-1.5")}
           >
-            + {BEAT_LABELS[suggestion.kind]}
+            + {t(BEAT_LABELS[suggestion.kind])}
           </button>
         </div>
       ))}

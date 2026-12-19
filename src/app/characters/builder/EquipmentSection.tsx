@@ -1,5 +1,6 @@
 "use client";
 
+import { hasContext, translateContext } from "@/lib/i18n/translate";
 import { Coins, Dices, Loader2 } from "lucide-react";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { damageWords } from "@/lib/dm/damage-logic";
@@ -8,7 +9,7 @@ import { InfoButton } from "@/components/ui/InfoDialog";
 import { cn } from "@/lib/cn";
 import { contentSlug } from "@/lib/help";
 import { gearFromHomebrewData, type HomebrewGear } from "@/lib/homebrew/gear";
-import { formatPrice, priceText, purseCopper } from "@/lib/srd/currency";
+import { formatPrice, packCostCopper, priceText, purseCopper } from "@/lib/srd/currency";
 import { packRowPrice } from "@/lib/srd/starting-wealth";
 import CatalogBrowser, { type CatalogSection } from "./CatalogBrowser";
 import ContentPicker, { type PickerEntry } from "./ContentPicker";
@@ -135,6 +136,7 @@ export default function EquipmentSection({
       } as Record<string, string>)[section.label] ?? section.label,
     ),
   }));
+  const suggestionNote = (note: string) => damageWords(note, locale).replace(/\bAC\b/g, t("AC"));
   const openSuggestions = suggestions.filter((entry) => !have.has(textKey(entry.name)));
   // Only what the kit does not already carry: most class kits come with a
   // pack, and a second backpack on top was what blocked the step (issue #111).
@@ -161,7 +163,7 @@ export default function EquipmentSection({
                 >
                   + {itemLabel(entry.name)}
                   <span className="ml-1 text-stone-400">
-                    {entry.note ? damageWords(entry.note, locale).replace(/\bAC\b/g, t("AC")) : ""}
+                    {entry.note ? suggestionNote(entry.note) : ""}
                   </span>
                 </button>
                 <InfoButton
@@ -225,15 +227,20 @@ export default function EquipmentSection({
                 label: t("Suggested for your class"),
                 note: t("What this class is proficient with, plus the kit everyone carries."),
                 entries: [
-                  ...suggestions.map((entry) => ({ name: entry.name, note: entry.note })),
-                  ...STARTER_PACK.map((entry) => ({ name: entry.name, note: "kit" })),
+                  ...suggestions.map((entry) => ({ name: entry.name, note: suggestionNote(entry.note) })),
+                  ...STARTER_PACK.map((entry) => ({ name: entry.name, note: t("kit", { context: "builder.equipment" }) })),
                 ],
               }
             : undefined
         }
         sections={shelfSections}
         // The pack's price in the receipt's own notation ("0.05 gp" is "5 cp").
-        metaOf={(entry) => entry.rarity || priceText(entry.cost ?? "")}
+        metaOf={(entry) => {
+          if (entry.rarity) return translateContext(locale, entry.rarity, "item.rarity");
+          const cost = entry.cost ?? "";
+          const copper = hasContext(locale, "currency.code") ? packCostCopper(cost) : null;
+          return copper === null ? priceText(cost) : formatPrice(copper, " ", locale);
+        }}
       />
       {purse.receipt ? (
         <GearReceipt receipt={purse.receipt} itemLabel={itemLabel} />
@@ -279,7 +286,7 @@ export default function EquipmentSection({
             <Coins className="size-3.5 self-center text-amber-300/80" />
             <span className="text-xs text-stone-400">{t("Coin left after the gear")}</span>
             <span key={`${purse.gold}-${purse.copper}`} className="reveal font-mono text-sm text-amber-200">
-              {formatPrice(purseCopper(purse))}
+              {formatPrice(purseCopper(purse), " ", t.locale)}
             </span>
           </div>
         )}

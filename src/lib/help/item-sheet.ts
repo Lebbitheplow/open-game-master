@@ -1,9 +1,10 @@
+import { hasContext, hasMessage } from "@/lib/i18n/translate";
 import type { Locale } from "../i18n/translate.ts";
 import { describeContentEntry } from "@/lib/help";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS } from "@/lib/help/terms";
 import { translate } from "@/lib/messages-logic";
 import { armorNamed, type SrdArmor } from "@/lib/srd/armor";
-import { packCostCopper, priceText } from "@/lib/srd/currency";
+import { formatPrice, packCostCopper, priceText } from "@/lib/srd/currency";
 import { magicItemBonus, withoutBonus } from "@/lib/srd/item-row";
 import { weaponNamed, type SrdWeapon } from "@/lib/srd/weapons";
 
@@ -96,6 +97,10 @@ function weightOf(row: Row, t: T): string | null {
 }
 
 function localizeCoins(text: string, locale: Locale): string {
+  if (hasContext(locale, "currency.code")) {
+    const copper = packCostCopper(text);
+    return copper === null ? text : formatPrice(copper, " ", locale);
+  }
   if (locale !== "fr") return text;
   return text
     .replace(/ gp/g, " po")
@@ -183,7 +188,7 @@ function armorFromSrd(armor: SrdArmor, bonus: number, t: T): NonNullable<ItemShe
       ? `${base} + ${t("Dex")}`
       : armor.dexCap === 0
         ? String(base)
-        : `${base} + ${t("Dex")} (max ${armor.dexCap})`;
+        : t("{base} + {ability} (max {cap})", { base, ability: t("Dex"), cap: armor.dexCap });
   return {
     ac,
     dex,
@@ -294,7 +299,7 @@ export function buildItemSheet(
     type = homebrew.itemKind === "magic_item" ? "Magic item" : capitalize(String(homebrew.itemKind));
   }
   if (type) {
-    type = t(type);
+    type = hasMessage(locale, type, "workshop.option") ? t(type, { context: "workshop.option" }) : t(type);
   }
 
   const weight =

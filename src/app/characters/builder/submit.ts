@@ -32,6 +32,7 @@ import { subclassPickFeatures } from "@/lib/srd/subclass-choice-picks";
 import { featChoice } from "@/lib/schemas/sheet";
 import { normalizeAttraction } from "@/lib/attraction";
 import { personaOrNothing } from "@/lib/backgrounds/persona-logic";
+import { countedTools } from "./tool-count-logic";
 import { pluralOf } from "@/lib/messages-logic";
 
 export type BuilderResult = { level: number; sheet: CreateSheetInput };
@@ -146,7 +147,8 @@ export function backgroundBlocks(
   if (grants && toolsOwed >= 0) {
     const left = grants.left[toolsOwed];
     const choice = grants.choices[toolsOwed];
-    owed.push(block("tools", tp("Pick {count} more {label} you know how to use (tool proficiency).", "Pick {count} more {label}s you know how to use (tool proficiency).", { count: left, label: choice.label })));
+    const tools = countedTools(t, choice.label, left);
+    owed.push(block("tools", tools ? t("Pick more tools: {tools}.", { tools }) : tp("Pick {count} more {label} you know how to use (tool proficiency).", "Pick {count} more {label}s you know how to use (tool proficiency).", { count: left, label: choice.label })));
   }
   return owed;
 }

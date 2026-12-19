@@ -1,5 +1,6 @@
 "use client";
 
+import { hasContext, hasMessage } from "@/lib/i18n/translate";
 import { useId, useState } from "react";
 import { ChevronDown, Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -22,6 +23,7 @@ import { AttackDetails } from "@/app/workshop/bestiary/AttackDetails";
 import { useLocale, useT } from "@/lib/locale";
 import { damageTypeWord, damageWords } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
+import { translate } from "@/lib/i18n/translate";
 import type { Locale } from "@/lib/messages-logic";
 
 // The parts of a stat block that are more than one number in a box, split
@@ -273,6 +275,7 @@ const SIZE_WORDS_FR: Record<string, string> = {
 };
 
 function sizeWord(size: string, locale: Locale): string {
+  if (hasContext(locale, "monster.creature-type")) return translate(locale, size);
   if (locale !== "fr") {
     return size;
   }
@@ -298,6 +301,7 @@ const CREATURE_TYPE_WORDS_FR: Record<string, string> = {
 
 function creatureTypeWord(type: string, locale: Locale): string {
   const en = type.charAt(0).toUpperCase() + type.slice(1);
+  if (hasMessage(locale, en, "monster.creature-type")) return translate(locale, en, { context: "monster.creature-type" });
   if (locale !== "fr") {
     return en;
   }
@@ -318,7 +322,7 @@ export function SizeAndDefences({
   // The chip words: the damage types capitalized out of the French SRD's own
   // list, the conditions through the official names layer. English keeps the
   // raw term, exactly as the chips always read.
-  const damageWordFor = (term: string) => (locale === "fr" ? capital(damageTypeWord(term, locale)) : term);
+  const damageWordFor = (term: string) => (locale === "fr" || hasContext(locale, "damage.type") ? capital(damageTypeWord(term, locale)) : term);
   const conditionWordFor = (term: string) => contentName("conditions", term, locale);
   return (
     <div className="flex flex-col gap-2.5">
