@@ -185,6 +185,43 @@ await test("a fight opened outside a model call sends the real-dice player her c
   world.close();
 });
 
+// The same fight at a table where the GM has spoken before, which is every
+// table but a new one. The prompt's history holds the GM's earlier messages
+// as the assistant's, and "no assistant message yet" was how the turn told
+// that the model had not spoken: with one in the history her total went in as
+// a tool message naming no call, last in a prompt with no call in it. A
+// strict backend (OpenAI, Anthropic behind a proxy) refuses that request
+// whole, so the fight's first turn halted with a 400 (issue 1417's shape, in
+// a second place). The fake model refuses it as they do.
+await test("her total is told as news, never as a tool answer, at a table where the GM has already spoken", async () => {
+  const { world, bran, karaUserId, dm, submitRoute } = await table();
+  world.say("dm", "The quarry lies quiet under a thin rain.");
+  const opened = startFightAgainst(getCampaignById(world.campaignId), "goblin", "A goblin turns on the party");
+  assert.equal("error" in opened, false, JSON.stringify(opened));
+  dm.script([reply({ text: "The goblin's knife flashes. Kara, you are quickest." })]);
+  dm.claims([[]]);
+
+  await dm.turn(world, "We stand our ground.", bran.id);
+  const cards = listOpenPendingRolls(world.campaignId);
+  assert.equal(cards.length, 1, `expected one initiative card, found ${cards.length}`);
+  world.signIn({ id: karaUserId });
+  const answered = await callRoute(submitRoute, "POST", { dice: [14] }, { campaignId: world.campaignId, pendingRollId: cards[0].id });
+  assert.equal(answered.status, 200, JSON.stringify(answered.json));
+  await settleQueue(world.campaignId);
+
+  assert.deepEqual(dm.shapeFaults, [], "the request is one a strict backend refuses");
+  assert.equal(dm.requests.length, 1);
+  const { messages } = dm.requests[0];
+  assert.ok(messages.some((message) => message.role === "assistant" && /quarry lies quiet/.test(String(message.content))), "the GM's earlier line is not in the prompt's history");
+  assert.deepEqual(messages.filter((message) => message.role === "tool"), [], "a tool message answers a call, and the model made none");
+  const told = messages.filter((message) => message.role === "user" && String(message.content).startsWith("[GAME STATE UPDATE] Initiative rolled at the table: "));
+  assert.equal(told.length, 1, "the model was not told her roll");
+  assert.equal(getDmTurn(cards[0].turnId)?.status, "done");
+  assert.equal(world.encounter().orderReady, true, "the order never locked");
+  dm.close();
+  world.close();
+});
+
 // A Portent watch stop holds the calls behind an attack (foresight.ts) and
 // runs them when the watcher answers (turn.ts runHeldCalls). One that ended
 // the fight and one that opened the next sent the real-dice player's card,
