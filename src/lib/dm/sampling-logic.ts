@@ -285,6 +285,9 @@ export function unsupportedParamFromError(body: string): string | null {
     // Nested paths ("body.temperature") reduce to their leaf.
     const name = candidate.split(".").pop() ?? candidate;
     if (DROPPABLE_PARAMS.has(name)) return name;
+    // A host that checks metadata as OpenAI defines it (string values
+    // only) names the key inside it, "metadata.tags": the whole field goes.
+    if (candidate.startsWith("metadata.")) return "metadata";
   }
   return null;
 }

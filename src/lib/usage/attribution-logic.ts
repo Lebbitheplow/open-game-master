@@ -23,8 +23,12 @@ import type { UsageScope } from "@/lib/usage/scope";
 // metadata keys from its spend logs, so without the tags the campaign
 // never reaches its reports. OpenAI and OpenRouter give metadata meanings
 // of their own (stored completions, for one), so it goes only to servers
-// ODM does not know by name. A strict host refuses either field by name
-// and the unsupported-parameter retry drops it (DROPPABLE_PARAMS).
+// OGM does not know by name. A strict host refuses either field and the
+// unsupported-parameter retry drops it (DROPPABLE_PARAMS), outside the cap
+// on drops: the labels must never cost a host a field it needs.
+
+// The body fields this module adds, for the retry in model-client.ts.
+export const ATTRIBUTION_PARAMS: ReadonlySet<string> = new Set(["user", "metadata"]);
 
 export type AttributionMetadata = {
   campaign?: string;
@@ -51,8 +55,8 @@ export function attributionFields(input: {
   task?: string;
 }): AttributionFields {
   const key = input.key.trim();
-  // No database key (the Android app's plain database): no label could be
-  // kept secret, so nothing is sent and the request is what it always was.
+  // No database key: no label could be kept secret, so nothing is sent and
+  // the request is what it always was.
   if (!key) {
     return {};
   }

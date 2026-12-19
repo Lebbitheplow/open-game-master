@@ -98,6 +98,45 @@ for (const field of ["user", "metadata"]) {
 refuse = null;
 ok("a host that refuses either field still answers, without it");
 
+// A strict host that names one unknown field per refusal, as Mistral's and
+// Gemini's do, and knows neither presence_penalty nor chat_template_kwargs:
+// it answered on two drops before the labels were sent, and the labels'
+// two must not use up the cap of three, on this turn or the next.
+const KNOWN = new Set(["model", "messages", "temperature", "top_p", "max_tokens", "stream", "stream_options", "tools", "tool_choice"]);
+globalThis.fetch = async (url, init) => {
+  const body = JSON.parse(init.body);
+  seen.push(body);
+  const unknown = Object.keys(body).find((key) => !KNOWN.has(key));
+  if (unknown) {
+    return Response.json({ detail: [{ type: "extra_forbidden", loc: ["body", unknown], msg: "Extra inputs are not permitted" }] }, { status: 422 });
+  }
+  return Response.json({ choices: [{ message: { role: "assistant", content: "Reply." }, finish_reason: "stop" }], usage: { prompt_tokens: 5, completion_tokens: 2 } });
+};
+for (const turn of ["first", "next"]) {
+  const answer = await runInUsageScope(scope, () => call("http://127.0.0.1:4003/v1", { task: "turn" }));
+  assert.equal(answer.message?.content, "Reply.", `the ${turn} turn answered on a host that refuses four fields`);
+}
+ok("the labels never use up the drops a strict host needs for its own fields");
+
+// A host that checks metadata as OpenAI defines it, string values only,
+// names the key inside it: the whole field is dropped.
+globalThis.fetch = async (url, init) => {
+  const body = JSON.parse(init.body);
+  seen.push(body);
+  if (Array.isArray(body.metadata?.tags)) {
+    return Response.json(
+      { error: { message: "Invalid type for 'metadata.tags': expected a string, but got an array instead.", param: "metadata.tags", code: "invalid_type" } },
+      { status: 400 },
+    );
+  }
+  return Response.json({ choices: [{ message: { role: "assistant", content: "Reply." }, finish_reason: "stop" }], usage: { prompt_tokens: 5, completion_tokens: 2 } });
+};
+const typed = await runInUsageScope(scope, () => call("http://127.0.0.1:4004/v1", { task: "turn" }));
+assert.equal(typed.message?.content, "Reply.");
+assert.equal(seen.at(-1).metadata, undefined);
+assert.equal(seen.at(-1).user, local.user, "the user label is kept");
+ok("a host that refuses a key inside metadata still answers, without metadata");
+
 globalThis.fetch = realFetch;
 removeTempDir(dir);
 console.log(`test-usage-attribution: ${passed} passed`);
