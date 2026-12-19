@@ -2986,6 +2986,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       sheets,
       asksRoll ? [...rollsMade(turn.conversation, sheets), ...rollsRecorded(turnRolls(turn), sheets)] : [],
       asksRoll ? rollsRecorded(recentRollsShown(campaignId), sheets) : [],
+      campaign.gameSettings.tableLanguage,
     );
     // Whether a call with tools follows this reply: the turn's last call is
     // sent with none, so an order to call one that goes into it cannot be
