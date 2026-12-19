@@ -33,7 +33,7 @@ export function NarrationFields(props: StepProps & { onFlip?: () => void }) {
           <div className="block">
             <FieldLabel>{t("Narrator voice")}</FieldLabel>
             <div className="flex flex-wrap items-center gap-2">
-              <VoicePicker value={draft.ttsVoice} onChange={(ttsVoice) => patch({ ttsVoice })} label={t("Narrator voice")} className="grow" language={draft.tableLanguage} />
+              <VoicePicker genre={draft.genre} value={draft.ttsVoice} onChange={(ttsVoice) => patch({ ttsVoice })} label={t("Narrator voice")} className="grow" language={draft.tableLanguage} />
               <VoicePreviewButton voice={draft.ttsVoice} />
               <span className="flex items-center gap-2 text-xs text-stone-400">
                 {t("Pace", { context: "narrator.pace" })}

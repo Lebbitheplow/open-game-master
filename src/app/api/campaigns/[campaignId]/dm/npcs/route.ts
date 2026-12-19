@@ -47,6 +47,7 @@ export async function GET(
     npcs,
     // For the role picker: the setting's own roles are offered first.
     genre: context.campaign.gameSettings.genre,
+    tableLanguage: context.campaign.gameSettings.tableLanguage,
     // Resolved server-side so the panel draws the same graph the roster
     // means, including the links that point at somebody nobody has written.
     graph: relationGraph(

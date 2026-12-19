@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { Genre, TableLanguage } from "@/lib/schemas/game-settings-options";
 import { Listed, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
 import {
@@ -96,7 +97,8 @@ export function DmNpcForgePanel({
     };
   }, [campaignId]);
   // The table's setting, for the role picker's ordering.
-  const [genre, setGenre] = useState("");
+  const [genre, setGenre] = useState<Genre>();
+  const [language, setLanguage] = useState<TableLanguage>();
   // Whether "Before the story" can still matter here (issue 731).
   const [knownBeforeOpen, setKnownBeforeOpen] = useState(false);
   // The world's named places, for the location field's dropdown.
@@ -121,12 +123,13 @@ export function DmNpcForgePanel({
   const { loaded, loadError, settle } = useLoadStatus();
   const load = useCallback(
     () =>
-      readLoad<{ npcs: Npc[]; graph: RelationGraph; genre?: string; knownBeforeOpen?: boolean }>(t, fetch(`/api/campaigns/${campaignId}/dm/npcs`), t("The cast", { context: "load.label.cast" })).then(
+      readLoad<{ npcs: Npc[]; graph: RelationGraph; genre?: Genre; tableLanguage?: TableLanguage; knownBeforeOpen?: boolean }>(t, fetch(`/api/campaigns/${campaignId}/dm/npcs`), t("The cast", { context: "load.label.cast" })).then(
         (outcome) => {
           if (outcome.payload) {
             setNpcs(outcome.payload.npcs);
             setGraph(outcome.payload.graph);
-            setGenre(outcome.payload.genre ?? "");
+            setGenre(outcome.payload.genre);
+            setLanguage(outcome.payload.tableLanguage);
             setKnownBeforeOpen(outcome.payload.knownBeforeOpen === true);
           }
           settle(outcome);
@@ -412,6 +415,7 @@ export function DmNpcForgePanel({
         others={others}
         suggest={generateButton}
         genre={genre}
+        language={language}
         places={places}
         factions={factions}
         knownBeforeOpen={knownBeforeOpen}

@@ -32,7 +32,12 @@ const GROUPS: Array<{ kinds: Kind[]; titleKey: string; glyph: string }> = [
 
 const KIND_NOTE_KEY: Record<Kind, string> = { pc: "", companion: "AI companion", npc: "", monster: "every one of them" };
 
-function VoiceRow({ entry, language, onVoice }: { entry: Entry; language: TableLanguage; onVoice: (voice: Voice | null, settle: boolean) => void }) {
+function VoiceRow({ entry, language, genre, onVoice }: {
+  entry: Entry;
+  language: TableLanguage;
+  genre: GameSettings["genre"];
+  onVoice: (voice: Voice | null, settle: boolean) => void;
+}) {
   const t = useT();
   const group = GROUPS.find((candidate) => candidate.kinds.includes(entry.kind))!;
   const kindNote = KIND_NOTE_KEY[entry.kind];
@@ -56,6 +61,7 @@ function VoiceRow({ entry, language, onVoice }: { entry: Entry; language: TableL
           onChange={(voiceId) => onVoice(voiceId ? { voiceId, speed: entry.voice?.speed ?? 1 } : null, true)}
           noneLabel={t("The narrator's voice")}
           language={language}
+          genre={genre}
           className="w-full"
         />
       </span>
@@ -183,7 +189,7 @@ export function CharacterVoices({
         {error ? <PanelError className="mb-1">{error}</PanelError> : null}
         <ul>
           {mine.map((entry) => (
-            <VoiceRow language={settings.tableLanguage} key={entry.key} entry={entry} onVoice={(voice, settle) => setVoice(entry, voice, settle)} />
+            <VoiceRow language={settings.tableLanguage} genre={settings.genre} key={entry.key} entry={entry} onVoice={(voice, settle) => setVoice(entry, voice, settle)} />
           ))}
         </ul>
         <p className="text-[11px] leading-4 text-stone-500">
@@ -269,7 +275,7 @@ export function CharacterVoices({
                     <p className="eyebrow text-[10px] text-amber-300/80">{t(group.titleKey)}</p>
                     <ul className="stagger divide-y divide-stone-800/60">
                       {entries.map((entry) => (
-                        <VoiceRow language={settings.tableLanguage} key={entry.key} entry={entry} onVoice={(voice, settle) => setVoice(entry, voice, settle)} />
+                        <VoiceRow language={settings.tableLanguage} genre={settings.genre} key={entry.key} entry={entry} onVoice={(voice, settle) => setVoice(entry, voice, settle)} />
                       ))}
                     </ul>
                   </section>
