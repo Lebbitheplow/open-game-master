@@ -283,6 +283,27 @@ await test("The narrator is told what moved, which tool makes each real, and tha
   assert.match(logic.itemNote([claim({ change: "gains", item: "soot-stained ledger", carried: undefined })]), /make it real now with grant_item; if it did not/);
 });
 
+// Play-test 2026-12-19: three gains under a plinth made a note past the
+// stored fact's 300 characters, cut at "...; Ve" before the GM was told what
+// to do, and the loot was never granted.
+await test("A GM note always fits its fact whole, the tool to use included, however many things it names.", () => {
+  const plinth = [
+    claim({ change: "gains", name: "Vex", item: "a small, dusty bag", carried: undefined, quote: "Unter einer losen Steinplatte im Sockel liegt ein kleiner, staubiger Beutel, kaum größer als eine Faust, mit einem ausgefransten Lederband verschnürt." }),
+    claim({ change: "gains", name: "Vex", item: "a small, rusty key", carried: undefined, quote: "Darin liegen ein paar alte Münzen, deren Prägung kaum noch zu erkennen ist, und ein kleiner, rostiger Schlüssel mit einem Ring aus Messing." }),
+    claim({ change: "gains", name: "Vex", item: "old coins", carried: undefined, quote: "Du steckst die Beute ein, während der Staub sich langsam wieder auf den Boden senkt und die Kammer still wird." }),
+  ];
+  for (const claims of [plinth, plinth.slice(0, 2), [...plinth, ...plinth]]) {
+    const note = logic.itemNote(claims);
+    assert.ok(note.length <= 300, `${note.length} characters: ${note}`);
+    assert.match(note, /make it real now with grant_item; if it did not \(the thing was only offered or shown\), leave it\.$/);
+    assert.match(note, /^Your last narration had Vex gains a small, dusty bag/);
+  }
+  assert.match(logic.itemNote(plinth), /Vex gains old coins/, "three things are all named");
+  assert.match(logic.itemNote([...plinth, ...plinth]), /and \d more/, "past the room the rest are counted");
+  const short = logic.itemNote([claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" })]);
+  assert.match(short, /Jason gains soot-stained ledger \("presses a ledger into your hands"\)/, "a short note keeps its quote");
+});
+
 // Issue 1317: a buy at a stall, told with no call, had its coin settled alone
 // ("Paid in the story") and its goods left to the narrator: the purse paid for
 // nothing, and under inventory approvals "Take 5 gp" was the only offer.
@@ -636,7 +657,9 @@ await test("A connected agent program's narration is read the same way and told 
   assert.equal(told.problem, null, "the narration stands");
   assert.equal(pack("Rations (1 day)"), 10, "the program is the GM: nothing is taken for it");
   assert.equal(notes().length, 1);
-  assert.match(notes()[0].fact, /Jason hands over Rations \(1 day\) .* make it real now with remove_item/);
+  // The note is stored whole: its quote gives way first when the tool's
+  // name leaves no room (play-test 2026-12-19, a note cut mid-list).
+  assert.match(notes()[0].fact, /Jason hands over Rations \(1 day\).* make it real now with remove_item .*leave it\.$/);
 });
 
 // ---- a hand-off sent beside the roll that decides it (issue 1165) ----
