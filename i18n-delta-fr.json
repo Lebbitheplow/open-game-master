@@ -100,6 +100,7 @@
     "{base} + {ability} (max {cap})": "{base} + {ability} (max {cap})",
     "{who} rolls {kinds}{detail}.": "{who} lance {kinds}{detail}.",
     "{skill} toward {target}": "{skill} envers {target}",
+    "{what} vs {target}": "{what} vs {target}",
     "the feat": "le don",
     "a {die} hit die": "un dé de vie {die}",
     "{count} {kind} of the player's choice": "{count} {kind} au choix du joueur",
