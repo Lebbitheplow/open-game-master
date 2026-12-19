@@ -103,6 +103,7 @@
     "lib/dm/opening-logic.ts#normalizer": [["key",1,"the setup reply's season and time-of-day words lowercased to read them as the fixed choices they were asked for"]],
     "lib/dm/intent-check.ts#first": [["key",1,"the one call a spell card resolves to, read for the tool's name"]],
     "lib/dm/item-logic.ts#whole-single": [["search",1,"srdNameFor: the item's own name against the srdName sent beside it, textKey on both sides, to read a name sent twice as no list name; a miss asks for the call again as before, and no row is chosen by it"]],
+    "lib/dm/cast-words-logic.ts#partial": [["pattern",2,"fixed stems of casting and the spell's English name over a passage the reader filed as a cast (castInWords); no record is chosen by it, and a hit only leaves the reader's claim as before"]],
     "lib/dm/turn-end-words-logic.ts#partial": [["pattern",8,"fixed patterns over a player's own words that end their turn, cut at sentence and clause marks (turnEndInWords); no record's name is read, and its words are scripts/text-comparisons.json's to classify"]],
     "app/characters/builder/buildMath.ts#bypass": [["key",1,"a receipt weapon's name shown by its official Chinese name (contentName), display only; the math reads the receipt row itself"]],
     "lib/content/russian-text.ts#keyed": [["key",1,"a creature's Russian description by its book and slug, with the English it replaces"]],
