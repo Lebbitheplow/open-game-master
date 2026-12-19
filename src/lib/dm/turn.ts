@@ -200,6 +200,7 @@ import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { Speaker, SpokenLine } from "@/lib/dm/speech";
+import { companionQuestionOnly } from "@/lib/dm/dialogue-turn-logic";
 import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
@@ -2817,7 +2818,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       // narrates right past its tools (0/11 tool calls in live combat);
       // with it, rolls and encounters fire reliably. The forced-narration
       // final call skips it to keep turns snappy. DM_THINKING=0 disables.
-      thinking: !finalCall && tuning.thinking,
+      // A turn that is only a question to a companion answers without
+      // thinking on its first call (src/lib/dm/dialogue-turn-logic.ts).
+      thinking: !finalCall && tuning.thinking && !(turn.callIndex === 0 && !inEncounter && companionQuestionTurn(context, turn)),
       // A small model's thought is cut and the call asked again without it
       // when it runs long, on a server that sets no budget of its own.
       ...(tuning.briefRules ? { reasoningBudgetChars: SMALL_MODEL_REASONING_CHARS } : {}),
@@ -4718,6 +4721,18 @@ function turnLines(context: TurnContext, turn: DmTurn): TurnLine[] {
 }
 
 // The lines a character's player posted this turn, before it began.
+// Whether this turn is only a question the players put to a companion.
+function companionQuestionTurn(context: TurnContext, turn: DmTurn): boolean {
+  const began = Date.parse(turn.createdAt);
+  const lines = playerLinesSinceDm(context.campaign.id)
+    .filter((line) => Date.parse(line.createdAt) <= began && !line.intent?.card)
+    .map((line) => line.content);
+  return companionQuestionOnly(
+    lines,
+    context.sheets.filter((sheet) => sheet.isCompanion).map((sheet) => sheet.name),
+  );
+}
+
 function linesOf(context: TurnContext, turn: DmTurn, characterId: string): CampaignMessage[] {
   const began = Date.parse(turn.createdAt);
   return playerLinesSinceDm(context.campaign.id).filter((message) => message.characterId === characterId && Date.parse(message.createdAt) <= began);
