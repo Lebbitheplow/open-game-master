@@ -236,6 +236,16 @@ await test("The engine carries out only what the player's own words declared: a 
   assert.equal(logic.engineItemCall({ ...paid, said: true }, { ...input, said: "Sera gibt Grom 2 Goldmünzen." }), null);
   const one = claim({ item: "1 gp", copper: 100, carried: undefined, said: true });
   assert.deepEqual(logic.engineItemCall(one, { ...input, said: "I give the beggar 1 gold." })?.args.coins, "-1 gp");
+  // The reported reading itself: no digits in the player's words, and the
+  // reader's 5 gp named by nothing the player or the narration wrote.
+  const german = { ...input, language: "german", said: "Sera hält Grom eine Goldmünze hin." };
+  assert.equal(logic.engineItemCall({ ...paid, said: true, quote: "Grom nimmt die Münze." }, german), null, "eine Goldmünze is not 5 gp");
+  assert.deepEqual(logic.engineItemCall({ ...one, quote: "Grom nimmt die Münze." }, german)?.args.coins, "-1 gp", "one coin named alone is one coin");
+  // An amount written in words, in the table's language or English, or in
+  // the narration's quote as digits, is the amount.
+  assert.deepEqual(logic.engineItemCall({ ...paid, said: true, quote: "Grom nimmt das Gold." }, { ...german, said: "Sera gibt Grom fünf Goldmünzen." })?.args.coins, "-5 gp");
+  assert.deepEqual(logic.engineItemCall({ ...paid, said: true }, { ...input, said: "I pay the ferryman five gold." })?.args.coins, "-5 gp");
+  assert.deepEqual(logic.engineItemCall({ ...paid, said: true, quote: "He pockets the 5 gold." }, { ...input, said: "I pay the ferryman." })?.args.coins, "-5 gp");
 });
 
 test("the read asks for a coin counted from the words, never the example's amount", () => {
