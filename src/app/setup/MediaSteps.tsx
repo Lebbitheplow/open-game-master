@@ -554,6 +554,9 @@ export function VoiceStep({
           onTake={() => pick(suggestion.pick)}
         />
       ) : null}
+      {draft.narration === "builtin" ? (
+        <p className="text-sm text-stone-300">{t("Built-in Kokoro is selected. Leave these choices alone to keep it, or manage the download in Admin > Speech.")}</p>
+      ) : null}
       <ChoiceCards label={t("Narration", { context: "setup.voice.cardsLabel" })}>
         <ChoiceCard
           picked={draft.narration === "kokoro"}
@@ -583,7 +586,7 @@ export function VoiceStep({
       </ChoiceCards>
 
       <ScanAgain scanning={scanning} onRescan={onRescan} what="Kokoro" />
-      {!kokoro && !scanning && draft.narration !== "openai" ? <KokoroStartHints /> : null}
+      {!kokoro && !scanning && draft.narration !== "builtin" && draft.narration !== "openai" ? <KokoroStartHints /> : null}
 
       {draft.narration === "kokoro" ? (
         <div key="kokoro" className="reveal-height space-y-3">

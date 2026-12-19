@@ -200,7 +200,7 @@ const patchSchema = z.object({
     .optional(),
   speech: z
     .object({
-      ttsProvider: z.enum(["", "kokoro", "openai", "off"]).optional(),
+      ttsProvider: z.enum(["", "kokoro", "builtin", "openai", "off"]).optional(),
       kokoroUrl: z.string().trim().max(500).optional(),
       ttsBaseUrl: z.string().trim().max(500).optional(),
       ttsModel: z.string().trim().max(200).optional(),
