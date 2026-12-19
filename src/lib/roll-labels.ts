@@ -161,7 +161,10 @@ type Waiting = { kind: string; detail: string; reason: string; parts?: RollParts
 export function pendingWords(t: T, pending: Waiting, front: RollFront | null = null): string {
   if (makesWords(pending.parts)) return rollWords(t, pending.parts, front);
   const detail = pending.kind === "skill_check" ? bareSkillWords(t, pending.detail) : pending.detail;
-  return legacyRollDetail(t, pending.kind, detail);
+  // The same gate as the landed card's words (rollDetailWords): ungated, a
+  // waiting card read "death" as "Death saving throw" in English and named
+  // the weapon in French above a landed card that still said it in English.
+  return hasMessage(t.locale, "{skill} toward {target}") ? legacyRollDetail(t, pending.kind, detail) : detail;
 }
 
 // What the card says besides: its reason. Where the parts make the words,

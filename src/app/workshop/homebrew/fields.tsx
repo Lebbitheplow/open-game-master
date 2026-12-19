@@ -133,7 +133,11 @@ export function TextField({
           onFocus={onFocus}
           onBlur={onBlur}
           maxLength={maxLength}
-          placeholder={placeholder ? t(placeholder) : placeholder}
+          // A caller translates its own hint: many are sample values the
+          // engine reads in English ("good" for an item's alignment rule,
+          // "1d8", "Darkvision 60 ft"), and translated here they invited an
+          // author to type words the rules then refuse.
+          placeholder={placeholder}
           list={suggestions ? listId : undefined}
           onChange={(event) => onChange(event.target.value)}
           className={cn(ui.input, "min-w-32 flex-1")}
@@ -247,7 +251,6 @@ export function TextArea({
   readingPath?: ReadingPath;
 }) {
   const { shown, onFocus, onBlur } = useFieldReading(value, readingPath);
-  const t = useT();
   return (
     <Field label={label} hint={hint}>
       <textarea
@@ -256,7 +259,8 @@ export function TextArea({
         onBlur={onBlur}
         rows={rows}
         maxLength={maxLength}
-        placeholder={placeholder ? t(placeholder) : placeholder}
+        // Untranslated for the same reason as TextField's hint.
+        placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
         className={ui.input}
       />
