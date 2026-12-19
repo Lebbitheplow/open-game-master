@@ -14,7 +14,9 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 // "Run!", a chant, a name called again.
 const MIN_REPEAT_CHARS = 30;
 
-const SENTENCE = /[^.!?\n]+(?:[.!?]+["'”’)\]]*)?\s*|\s+/g;
+// A “ straight after the stop closes a German line („Gut.“), as ” closes an
+// English one.
+const SENTENCE = /[^.!?\n]+(?:[.!?]+["'”’“)\]]*)?\s*|\s+/g;
 
 // A sentence cut at a line's start leaves the next one's own space there
 // (" What do you do next?"); an indented list item keeps its indent.
@@ -36,20 +38,39 @@ function tidyBlankLines(text: string): string {
 // it is counted or cut (audit 2026-12-06, C13).
 export function withoutRepeatedSentences(parts: readonly string[]): string[] {
   const seen = new Set<string>();
+  // The short ones are said twice on purpose only inside new prose: a
+  // paragraph a later call printed again whole keeps none of its lines
+  // (play test 2026-12-19, Qwen3.6-35B: the forced last call repeated the
+  // whole reply, and the table read its short lines, „Gut.“ and „Seid
+  // vorsichtig.“, a second time).
+  const seenShort = new Set<string>();
   const kept: string[] = [];
   for (const part of parts) {
     const verse = emphasisSpans(part);
     const cuts = new Map<number, SentenceCut>();
+    const pieces: { index: number; text: string; long: boolean; again: boolean }[] = [];
     for (const piece of part.matchAll(SENTENCE)) {
       const key = textKey(piece[0]);
-      if (key.length < MIN_REPEAT_CHARS || verse.some(([start, end]) => piece.index >= start && piece.index < end)) {
+      if (!key || verse.some(([start, end]) => piece.index >= start && piece.index < end)) {
         continue;
       }
-      if (seen.has(key)) {
-        // The space after the sentence stays, as the break between paragraphs.
-        cuts.set(piece.index, { end: piece.index + piece[0].trimEnd().length, ...speechMarkLeft(piece[0]) });
-      } else {
-        seen.add(key);
+      const long = key.length >= MIN_REPEAT_CHARS;
+      const said = long ? seen : seenShort;
+      pieces.push({ index: piece.index, text: piece[0], long, again: said.has(key) });
+      said.add(key);
+    }
+    const paragraphs = new Map<number, typeof pieces>();
+    for (const piece of pieces) {
+      const at = part.lastIndexOf("\n\n", piece.index);
+      paragraphs.set(at, [...(paragraphs.get(at) ?? []), piece]);
+    }
+    for (const paragraph of paragraphs.values()) {
+      const whole = paragraph.every((piece) => piece.again) && paragraph.some((piece) => piece.long);
+      for (const piece of paragraph) {
+        if (piece.again && (piece.long || whole)) {
+          // The space after the sentence stays, as the break between paragraphs.
+          cuts.set(piece.index, { end: piece.index + piece.text.trimEnd().length, ...speechMarkLeft(piece.text) });
+        }
       }
     }
     const tidy = tidyBlankLines(withoutCutSentences(part, cuts));
