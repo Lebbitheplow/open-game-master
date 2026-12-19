@@ -368,7 +368,13 @@ export function engineItemCall(
     const numbers = claim.item.match(/\d+/g) ?? [];
     const written = new Set(words(said));
     const counted = numbers.length > 0 && numbers.every((number) => written.has(number));
-    const paid = claim.change === "gives" ? claim.said || counted : claim.change === "loses" && counted;
+    // Digits the player wrote are the amount: a reading that names others is
+    // the reader's own number, and is left to the narrator. Qwen3.6-35B read
+    // "eine Goldmünze" as "5 gp", the ask's example, and five gold left the
+    // purse (play-test 2026-12-18). An amount written in words is still read
+    // as the reader read it.
+    const theirDigits = /\d/.test(said);
+    const paid = claim.change === "gives" ? counted || (claim.said === true && !theirDigits) : claim.change === "loses" && counted;
     if (!paid || claim.copper > input.purse) {
       return null;
     }

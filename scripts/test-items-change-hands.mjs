@@ -228,6 +228,20 @@ await test("The engine carries out only what the player's own words declared: a 
   assert.equal(logic.engineItemCall(paid, { ...input, said: "I pay the ferryman." }), null, "no amount of theirs");
   assert.equal(logic.engineItemCall({ ...paid, change: "loses" }, { ...input, said: "I walk on." }), null, "coin the world takes is the narrator's");
   assert.equal(logic.engineItemCall(paid, { ...input, said: "I pay the ferryman 5 gold.", purse: 300 }), null, "more than the purse holds");
+  // Play-test 2026-12-18 (Qwen3.6-35B, German table): "Sera hält Grom eine
+  // Goldmünze hin" was read as "5 gp", the ask's own example, and five gold
+  // left the purse. Digits the player wrote are the amount: a reading that
+  // names others is not carried out, however the reader filed it.
+  assert.equal(logic.engineItemCall({ ...paid, said: true }, { ...input, said: "I give the beggar 1 gold." }), null, "the player wrote 1, the reader 5");
+  assert.equal(logic.engineItemCall({ ...paid, said: true }, { ...input, said: "Sera gibt Grom 2 Goldmünzen." }), null);
+  const one = claim({ item: "1 gp", copper: 100, carried: undefined, said: true });
+  assert.deepEqual(logic.engineItemCall(one, { ...input, said: "I give the beggar 1 gold." })?.args.coins, "-1 gp");
+});
+
+test("the read asks for a coin counted from the words, never the example's amount", () => {
+  const asked = logic.itemRequest({ party: [{ ref: "j", name: "Jason" }], carried: [] }, "Sera hält Grom eine Goldmünze hin.", "Grom nimmt sie.");
+  assert.match(asked, /"a gold coin" is "1 gp"/, "a single coin has an amount of its own");
+  assert.match(asked, /do not say how much[^.]*leave the money out/i, "an amount the words never give is not guessed");
 });
 
 await test("Words that name a carried thing only to ask about it, or to keep it, declare nothing (audit 2026-12-06, B2).", () => {
