@@ -932,6 +932,9 @@ await test("Madness, Curing Madness: lesser restoration reaches a short- or long
 // still reaches twice its bright radius.
 await test("Adventuring Gear, Lamp: on the board a lit lamp lights 45 feet around its bearer, and an older stored light still lights twice its bright radius", async () => {
   const lamplighter = world.addHero({ class: "fighter", level: 3, equipment: [{ name: "Lamp", qty: 1 }, { name: "Oil (flask)", qty: 1 }] });
+  // At night: a board already in bright light lights no lamp as it is laid.
+  const { getClock, setClockInstant } = await import("../src/lib/db/clock.ts");
+  setClockInstant(world.campaignId, (Math.floor(getClock(world.campaignId).instant / 1440) + 1) * 1440 + 23 * 60);
   await kit.arena({ first: lamplighter.id });
   try {
     const board = kit.board();

@@ -281,6 +281,8 @@ await test("Two hours of extreme cold are two Constitution saves at DC 10; cold 
 const bearer = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Torch", qty: 1 }, { name: "Rope", qty: 1 }] });
 
 await test("A lit torch burns for an hour and is then used up: the pack loses the torch, and the next board gives no light.", async () => {
+  // At night, so the board lights the torch as it is laid.
+  await nextDayAt(23);
   const fight = await world.beginFight([{ monster: "goblin", count: 1 }]);
   const { getTokenByRef, getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
   const token = () => getTokenByRef(getBattleMapForEncounter(fight.id).id, bearer.id);
@@ -292,6 +294,23 @@ await test("A lit torch burns for an hour and is then used up: the pack loses th
   await world.invoke("end_encounter", { outcome: "truce" });
   const { carriedLight } = await import("../src/lib/dm/light-timers.ts");
   assert.equal(carriedLight(world.sheet(bearer.id)).radius, 0);
+});
+
+// Play-test 2026-12-18: a fight at noon on an open road lit the party's
+// torches as the board was laid, an hour of each burned for nothing. Under a
+// bright sky a torch not yet lit stays in the pack; one already lit is
+// carried as it burns.
+await test("At noon under a clear sky, an outdoor board lights no torch: the token sheds nothing and the torch is still unlit in the pack.", async () => {
+  const carrier = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Torch", qty: 1 }] });
+  await nextDayAt(12);
+  const fight = await world.beginFight([{ monster: "goblin", count: 1 }]);
+  const { getTokenByRef, getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
+  const map = getBattleMapForEncounter(fight.id);
+  assert.equal(map.outdoors, true, "the board is not under the sky");
+  assert.equal(getTokenByRef(map.id, carrier.id).lightRadius, 0, "the torch was lit at noon");
+  const { unlitLightNote } = await import("../src/lib/dm/light-timers.ts");
+  assert.match(unlitLightNote(world.sheet(carrier.id)) ?? "", /Torch not lit/);
+  await world.invoke("end_encounter", { outcome: "truce" });
 });
 
 await test("a lantern burns on its flask of oil: with none carried it gives no light", async () => {
