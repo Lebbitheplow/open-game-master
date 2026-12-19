@@ -2748,7 +2748,7 @@
     "lib/harness/status.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/harness/test-run.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/help/index.ts#fallback": [["key",1,"a starter-spell list by class id"]],
-    "lib/help/index.ts#whole-single": [["identity",1,"a pack background's own feature, matched to the feature the info card opens by whole name (textKey on both sides)"]],
+    "lib/help/index.ts#whole-single": [["identity",1,"a pack background's own feature, matched to the feature the info card opens by whole name (textKey on both sides)"],["key",2,"whether the catalog's skill and ability names differ from the English they translate, so the two switch together; no record is looked up"]],
     "lib/help/index.ts#keyed": [["key",5,"exact SRD feature text by ODM's own feature name, then its bare name"]],
     "lib/help/index.ts#normalizer": [["key",2,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/help/index.ts#partial": [["parse",1,"joining a help card's lines"],["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a name's bracket note cut off"],["parse",1,"stripping the card's own label from its text"]],

@@ -76,4 +76,21 @@ for (const patch of [{ documentSlug: "another" }, { source: "homebrew" }, { name
   assert.deepEqual((await first.entry("monsters", author)).data, author.data);
 }
 assert.deepEqual(entry, before);
+// A gate keys on what only a complete reading carries: a catalog that holds
+// a few of the lines (or holds one untranslated) reads as it did before.
+const { describeSkill } = await import("../src/lib/help/index.ts");
+const { beatLabel } = await import("../src/lib/workshop/board.ts");
+const { pendingWords } = await import("../src/lib/roll-labels.ts");
+installCatalog(locale, { messages: { Athletics: "Athletics", Strength: "Fuerza", Place: "Lugar", "{skill} uses {ability}.": "{skill} usa {ability}." }, contexts: {}, plurals: {} });
+assert.match(describeSkill(t, "athletics", locale), /^Athletics usa Strength\./);
+assert.equal(beatLabel("setting", t), "Place");
+assert.equal(pendingWords(t, { kind: "saving_throw", detail: "death", reason: "" }), "death");
+const kinds = ["Place", "What happened before", "Something happens", "A fight", "A reason to go", "Something hidden", "Somebody's moment"];
+installCatalog(locale, { messages: { Athletics: "Atletismo", Strength: "Fuerza", "{skill} uses {ability}.": "{skill} usa {ability}.", ...Object.fromEntries(kinds.map(kind => [kind, `<${kind}>`])) }, contexts: {}, plurals: {} });
+assert.match(describeSkill(t, "athletics", locale), /^Atletismo usa Fuerza\./);
+assert.equal(beatLabel("setting", t), "<Place>");
+const en = Object.assign((key, vars) => translate("en", key, vars), { locale: "en" });
+assert.equal(pendingWords(en, { kind: "saving_throw", detail: "death", reason: "" }), "death");
+installCatalog(locale, empty);
+
 console.log("Shared localization: catalog replacement, counted diagnostics, locale isolation, provenance and canonical mechanics passed.");

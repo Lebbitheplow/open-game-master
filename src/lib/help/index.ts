@@ -181,12 +181,15 @@ export function describeSkill(
   }
   const ability = glossaryTerm(skill.ability);
   const abilityTerm = ability?.term ?? skill.ability.toUpperCase();
-  // The two names switch together or not at all: Spanish and German carry
-  // every ability's name but only some skills', and read "Athletics usa
-  // Fuerza" when each was looked up alone.
-  const catalogNames = hasMessage(locale, skill.name) && hasMessage(locale, abilityTerm);
-  const skillName = catalogNames ? t(skill.name) : locale === "fr" && skill.fr ? skill.fr : skill.name;
-  const abilityName = catalogNames ? t(abilityTerm) : locale === "fr" && ability?.fr ? ability.fr : abilityTerm;
+  // The two names switch together or not at all: the Spanish and German
+  // catalogs carry some skills untranslated ("Athletics": "Athletics") beside
+  // every ability's name, and read "Athletics usa Fuerza" when each was
+  // looked up alone.
+  const skillRead = hasMessage(locale, skill.name) ? t(skill.name) : skill.name;
+  const abilityRead = hasMessage(locale, abilityTerm) ? t(abilityTerm) : abilityTerm;
+  const catalogNames = skillRead !== skill.name && abilityRead !== abilityTerm;
+  const skillName = catalogNames ? skillRead : locale === "fr" && skill.fr ? skill.fr : skill.name;
+  const abilityName = catalogNames ? abilityRead : locale === "fr" && ability?.fr ? ability.fr : abilityTerm;
   return `${t("{skill} uses {ability}.", { skill: skillName, ability: abilityName })} ${
     (ability?.short && hasMessage(locale, ability.short) ? t(ability.short) : locale === "fr" && ability?.shortFr ? ability.shortFr : ability?.short) ?? ""
   }`.trim();
