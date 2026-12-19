@@ -173,6 +173,9 @@ const PARTY_KEEPERS = new Set(
   ["party", "the party", "us", "we", "the heroes", "the group", "the company", "the adventurers", "il gruppo", "noi", "el grupo", "nosotros", "le groupe", "nous"].map(textKey),
 );
 
+// What joins two keepers in a list, in the table languages.
+const KEEPER_JOINS = new Set(["and", "e", "y", "et"]);
+
 // Whether a prisoner's keeper is the party: the party itself, or one or more
 // of its characters, by full name or by one word of it ("Veyra" for Ser
 // Veyra, "Mike and Veyra"). party is every character's name, companions
@@ -185,7 +188,18 @@ export function keptByParty(heldBy: string, party: readonly string[]): boolean {
   if (PARTY_KEEPERS.has(key) || containsPhrase(heldBy, "party")) {
     return true;
   }
-  const parts = heldBy.split(/,|&|\band\b|\be\b|\by\b|\bet\b/i).map((part) => textKey(part)).filter(Boolean);
+  // Each keeper a list names, whole: "Mike and Veyra" is mike, veyra.
+  const parts: string[] = [];
+  let part: string[] = [];
+  for (const word of key.split(" ")) {
+    if (KEEPER_JOINS.has(word)) {
+      parts.push(part.join(" "));
+      part = [];
+    } else {
+      part.push(word);
+    }
+  }
+  parts.push(part.join(" "));
   return party.some((name) => {
     const full = textKey(name);
     if (!full) {

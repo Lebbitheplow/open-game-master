@@ -41,7 +41,7 @@ export const npcStateTools = [
           heldBy: { type: "string", description: "with captive: who holds them" },
           restraint: { type: "string", enum: [...NPC_RESTRAINTS] },
           condition: { type: "string", enum: [...NPC_CONDITIONS] },
-          withParty: { type: "boolean", description: "travels with the party: goes where they go and stands beside them in fights. false when they part from it or stay behind" },
+          withParty: { type: "boolean", description: "goes and fights where the party goes; false once they part" },
           disarmed: { type: "boolean" },
           revealedName: { type: "string", description: "the name the story just revealed for someone tracked under a description; the old one stays an alias" },
           carries: { type: "array", items: { type: "string" }, description: "replaces the list: only things that matter to the story (proof, a key), not ordinary gear" },
