@@ -75,6 +75,47 @@ test("the admin panels say when no model is picked", async () => {
 // past vitest's five-second default on the Windows runner (PR 534's smoke).
 }, 60_000);
 
+// Issue 1403: one graphics card for the storyteller and ComfyUI is slower
+// for both, and the admin is told so where the ComfyUI is set up. The check
+// is the ComfyUI route's, from the storyteller the form has now.
+test("Admin > Images says when the storyteller and ComfyUI share one graphics card", async () => {
+  const { POST } = await import("../src/app/api/comfy/route.ts");
+  const { SharedCardNote } = await import("../src/app/admin/AdminImagesSection.tsx");
+  const stats = (device, ram) => ({ system: { ram_total: ram * 1024 ** 3 }, devices: [device] });
+  const CARD = stats({ name: "cuda:0 NVIDIA GeForce RTX 3070 Ti : cudaMallocAsync", vram_total: 8 * 1024 ** 3 }, 32);
+  const POOL = stats({ name: "cuda:0 AMD Radeon 8060S Graphics : native", vram_total: 120 * 1024 ** 3 }, 125);
+  const realFetch = globalThis.fetch;
+  const sharing = async (machine, body) => {
+    globalThis.fetch = async (input) =>
+      new URL(String(input)).pathname === "/system_stats" ? Response.json(machine) : Response.json({});
+    try {
+      const answer = await POST(new Request("http://x/api/comfy", { method: "POST", body: JSON.stringify(body) }));
+      return (await answer.json()).sharing;
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  };
+  const comfy = "http://127.0.0.1:8188";
+  const local = { provider: "custom", baseUrl: "http://localhost:8080/v1" };
+  assert.equal(await sharing(CARD, { url: comfy, storyteller: local }), "card");
+  assert.equal(await sharing(CARD, { url: comfy, storyteller: { provider: "local", baseUrl: "" } }), "card", "Ollama on this machine");
+  assert.equal(await sharing(POOL, { url: comfy, storyteller: local }), "machine", "a unified pool holds both");
+  assert.equal(await sharing(CARD, { url: comfy, storyteller: { provider: "custom", baseUrl: "https://api.openai.com/v1" } }), "apart");
+  assert.equal(await sharing(CARD, { url: comfy, storyteller: { provider: "harness", baseUrl: "" } }), "apart", "an agent program is on no card");
+  assert.equal(await sharing(CARD, { url: "http://192.168.7.44:8188", storyteller: local }), "apart", "ComfyUI on another machine");
+  // With no storyteller sent, the saved one stands: a server at its shipped
+  // local address.
+  assert.equal(await sharing(CARD, { url: comfy }), "card");
+
+  const note = (value) => renderToStaticMarkup(React.createElement(SharedCardNote, { sharing: value }));
+  assert.match(note("card"), /share one graphics card here\..*turns and pictures are slower\./);
+  assert.match(note("card"), /role="note"/);
+  for (const quiet of ["machine", "apart", undefined]) {
+    assert.equal(note(quiet), "", `a note where nothing is slower (${quiet})`);
+  }
+  console.log("ok - Admin > Images says when one graphics card holds both");
+}, 60_000);
+
 test("the dictation card reads an older host's status, which has no model fields", () => {
   const builtin = { model: "whisper", downloadMb: 76, installed: false, status: "idle", progress: 0, error: "" };
   assert.deepEqual(modelNotes({ active: "none", builtin }), { whisper: false, openai: false });

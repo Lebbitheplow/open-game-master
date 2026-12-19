@@ -155,7 +155,7 @@ and clamped by code.
 ### Platform and multiplayer
 
 - **Event bus (SSE)** - per-campaign publish/subscribe, the real-time multiplayer backbone.
-- **Media queue** - a global serial GPU queue (one ComfyUI or TTS job at a time) since the iGPU shares memory with the GM model.
+- **Media queue** - a global serial GPU queue (one ComfyUI or TTS job at a time) since the iGPU shares memory with the GM model. A ComfyUI picture also waits for a storyteller on the same machine to fall quiet, and on one dedicated card a turn stops a picture being painted, which is painted again after it.
 - **Whispers and side-chat** - one-way GM-to-player whispers and private player-to-player threads that never enter the GM prompt or the shared stream.
 - **Ask, and the note back** - out-of-character questions answered from the campaign record without moving the story, plus a one-turn note a player can hand the GM. The note is drafted from your own thread, shown in an editable box, and only sent once you confirm the exact text.
 - **Turn, lead, and pending-roll flow** - lead controls, turn coalescing, and parked physical-dice roll requests.

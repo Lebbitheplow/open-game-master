@@ -9,7 +9,8 @@ import { checkpointSettings } from "@/lib/image-models/curate";
 import { honoursNegative } from "@/lib/image-models/workflow";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
-import { comfyModelOptions, comfyModelPatch, fetchComfyModels } from "@/app/admin/AdminImagesSection";
+import { SharedCardNote, comfyModelOptions, comfyModelPatch, fetchComfyModels } from "@/app/admin/AdminImagesSection";
+import type { CardSharing } from "@/lib/gpu-share-logic";
 import { BuiltinSpeechCard } from "@/app/admin/BuiltinSpeechCard";
 import { ModelChoiceField } from "@/app/admin/ModelChoice";
 import type { ModelChoices } from "@/lib/model-registry/registry";
@@ -258,6 +259,28 @@ export function PicturesStep({
     };
   }, [address, draft.pictures, scannedComfy, scanMatches]);
 
+  // Whether the storyteller picked a step back shares one graphics card
+  // with this ComfyUI (issue 1403). Only a model server of the admin's own
+  // can; the scan knows nothing of the storyteller, so the server is asked.
+  const storytellerAddress = draft.story === "local" ? draft.local.baseUrl.trim() : "";
+  const [sharing, setSharing] = useState<{ key: string; sharing: CardSharing | undefined } | null>(null);
+  const sharingKey = `${address}\n${storytellerAddress}`;
+  useEffect(() => {
+    if (draft.pictures !== "comfyui" || !address || !storytellerAddress) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      void fetchComfyModels(t, address, controller.signal, { provider: "custom", baseUrl: storytellerAddress })
+        .then((found) => {
+          if (!controller.signal.aborted) setSharing({ key: sharingKey, sharing: found.sharing });
+        })
+        .catch(() => {});
+    }, 250);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [address, draft.pictures, storytellerAddress, sharingKey]);
+
   const comfy = scanMatches && scannedComfy
     ? { ...scannedComfy, url: address, error: null }
     : checkedComfy?.url === address ? checkedComfy : null;
@@ -391,6 +414,7 @@ export function PicturesStep({
               : t("Any checkpoint works; the campaign's genre supplies the art style.")}
           </p>
           {betterModelHint(t, comfy) ? <p className="text-[11px] text-stone-500">{betterModelHint(t, comfy)}</p> : null}
+          <SharedCardNote sharing={storytellerAddress && sharing?.key === sharingKey ? sharing.sharing : undefined} />
         </div>
       ) : draft.pictures === "agent" ? (
         <div key="agent" className="reveal-height">

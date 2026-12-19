@@ -3,7 +3,10 @@ import { bindUsageScope } from "@/lib/usage/scope";
 //
 // "gpu" (the default) covers ComfyUI work — scene images, location maps,
 // character portraits — across ALL campaigns: the gfx1151 iGPU shares memory
-// with the DM model, so overlapping renders cause OOM/hangs.
+// with the DM model, so overlapping renders cause OOM/hangs. The lane keeps
+// pictures apart from each other; what keeps a ComfyUI picture apart from a
+// storyteller on the same machine is src/lib/comfy-beside-storyteller.ts
+// (issue 1403).
 //
 // "tts" is separate on purpose. Kokoro runs on CPU here and does not contend
 // for the iGPU, so narration must not wait behind a 25-step render; keeping it
