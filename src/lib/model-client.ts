@@ -218,6 +218,10 @@ export type ChatRequestOptions = {
   // (UNPARSED_REPLY), so a second refusal is the answer. Set only by
   // requestCustomMessage, like dropParams.
   unparsedRetried?: boolean;
+  // How many times this call's reasoning has looped (ReasoningLoopError),
+  // so the second ask goes without thinking and a third loop halts. Set
+  // only by this module's own retry, like dropParams.
+  reasoningLoops?: number;
   // Which of the server's two models this call is for: the admin's Fast
   // setting is per role (issue 255). Unset reads as the story model.
   role?: "story" | "utility";
@@ -864,7 +868,12 @@ function repeatedStreamResult(error: StreamRepetitionError, options: ChatRequest
   return { error: streamRepetitionResponse() };
 }
 
-function guardStreamDelta(onDelta: StreamDeltaHandler | undefined, cancel: () => void) {
+// Whether any of the reply has reached the table, shared by a call's two
+// guards: a call whose reasoning loops is asked again only while the table
+// has seen nothing of it.
+type StreamShown = { any: boolean };
+
+function guardStreamDelta(onDelta: StreamDeltaHandler | undefined, cancel: () => void, shown: StreamShown) {
   if (!onDelta) return undefined;
   const guard = createStreamRepetitionGuard();
   let streamed = "";
@@ -874,6 +883,7 @@ function guardStreamDelta(onDelta: StreamDeltaHandler | undefined, cancel: () =>
       cancel();
       throw new StreamRepetitionError(firstCopyOf(streamed, guard.firstCopyEnd));
     }
+    shown.any = true;
     onDelta(text);
   };
 }
@@ -885,10 +895,23 @@ class ReasoningBudgetError extends Error {
   }
 }
 
+// A loop in the reasoning channel before anything reached the table. The
+// loop is the model's thought, not its answer: Qwen3.6-35B at ~50K context
+// looped "I'll start the encounter / Then I'll ask for the roll / Actually"
+// and the whole turn halted, while a replay of the same request left
+// running recovered and called start_encounter, and ten fresh asks of it
+// never looped (play-test 2026-12-19). So the call is asked again before
+// the table is shown a halt.
+class ReasoningLoopError extends Error {
+  constructor() {
+    super("The model's reasoning began repeating itself.");
+  }
+}
+
 // The reasoning channel loops too, and on a server with no reasoning budget
 // it runs to the output cap before any story text. Read only for that, and
 // for the call's own budget; it never reaches the table.
-function guardReasoningDelta(streaming: boolean, cancel: () => void, budgetChars?: number) {
+function guardReasoningDelta(streaming: boolean, cancel: () => void, shown: StreamShown, budgetChars?: number) {
   if (!streaming) return undefined;
   const guard = createStreamRepetitionGuard();
   let length = 0;
@@ -900,7 +923,7 @@ function guardReasoningDelta(streaming: boolean, cancel: () => void, budgetChars
     }
     if (guard.push(text)) {
       cancel();
-      throw new StreamRepetitionError(null);
+      throw shown.any ? new StreamRepetitionError(null) : new ReasoningLoopError();
     }
   };
 }
@@ -919,6 +942,24 @@ const UNPARSED_REPLY = /model produced output that does not match the expected/i
 function unparsedRetry(options: ChatRequestOptions): ChatRequestOptions {
   console.warn("[model] the backend could not parse the model's reply and threw it away; the call is asked again");
   return { ...options, unparsedRetried: true };
+}
+
+// The same call asked again once its reasoning looped: first as it was,
+// since thinking keeps a local model's tool calls reliable and the loop is
+// chance (above); after a second loop without thinking, as for a budget
+// (withoutThinking). A third loop halts the turn as any loop does. Null
+// when the asks are spent.
+function afterReasoningLoop(options: ChatRequestOptions): ChatRequestOptions | null {
+  const loops = (options.reasoningLoops ?? 0) + 1;
+  if (loops === 1) {
+    console.warn("[model] the reasoning began repeating itself; the call is asked again");
+    return { ...options, reasoningLoops: loops };
+  }
+  if (loops === 2 && options.thinking !== false) {
+    console.warn("[model] the reasoning looped again; the call is asked again without thinking");
+    return { ...options, thinking: false, reasoningBudgetChars: undefined, reasoningLoops: loops };
+  }
+  return null;
 }
 
 // The same call asked again without thinking, once its reasoning ran past
@@ -1406,8 +1447,9 @@ async function requestCustomMessageNow(
   const backendName = isOpenRouter ? "OpenRouter" : "Backend";
   const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "CUSTOM_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.custom);
   const requestTimeout = createRequestTimeout(timeoutMs);
-  const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel);
-  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, options.reasoningBudgetChars);
+  const shown: StreamShown = { any: false };
+  const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel, shown);
+  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, shown, options.reasoningBudgetChars);
   let upstream: Response;
   try {
     const headers: Record<string, string> = {};
@@ -1632,6 +1674,10 @@ async function requestCustomMessageNow(
       return onDelta ? result : cutWholeReply(result, options);
     } catch (error) {
       if (error instanceof ReasoningBudgetError) return requestCustomMessageNow(baseUrl, model, apiKey, messages, withoutThinking(options));
+      if (error instanceof ReasoningLoopError) {
+        const again = afterReasoningLoop(options);
+        return again ? requestCustomMessageNow(baseUrl, model, apiKey, messages, again) : repeatedStreamResult(new StreamRepetitionError(null), options);
+      }
       if (error instanceof StreamRepetitionError) return repeatedStreamResult(error, options);
       return readFailure(error);
     }
@@ -1701,6 +1747,10 @@ async function requestCustomMessageNow(
       }, noteJobProgress);
     } catch (error) {
       if (error instanceof ReasoningBudgetError) return requestCustomMessageNow(baseUrl, model, apiKey, messages, withoutThinking(options));
+      if (error instanceof ReasoningLoopError) {
+        const again = afterReasoningLoop(options);
+        return again ? requestCustomMessageNow(baseUrl, model, apiKey, messages, again) : repeatedStreamResult(new StreamRepetitionError(null), options);
+      }
       if (error instanceof StreamRepetitionError) return repeatedStreamResult(error, options);
       return readFailure(error);
     }
@@ -1841,8 +1891,9 @@ async function requestLocalMessageNow(
 
   const timeoutMs = resolveTextTimeoutMs(options.timeoutMs, "LOCAL_TEXT_TIMEOUT_MS", TEXT_TIMEOUT_MS.local);
   const requestTimeout = createRequestTimeout(timeoutMs);
-  const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel);
-  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, options.reasoningBudgetChars);
+  const shown: StreamShown = { any: false };
+  const guardedDelta = guardStreamDelta(onDelta, requestTimeout.cancel, shown);
+  const guardedReasoning = guardReasoningDelta(Boolean(onDelta), requestTimeout.cancel, shown, options.reasoningBudgetChars);
   let upstream: Response;
   try {
     upstream = await fetchBackend(`${baseUrl}/api/chat`, jsonPost(requestPayload, requestTimeout.signal));
@@ -1925,6 +1976,10 @@ async function requestLocalMessageNow(
       }, noteJobProgress);
     } catch (error) {
       if (error instanceof ReasoningBudgetError) return requestLocalMessageNow(requestedModel, messages, withoutThinking(options));
+      if (error instanceof ReasoningLoopError) {
+        const again = afterReasoningLoop(options);
+        return again ? requestLocalMessageNow(requestedModel, messages, again) : repeatedStreamResult(new StreamRepetitionError(null), options);
+      }
       if (error instanceof StreamRepetitionError) return repeatedStreamResult(error, options);
       if (requestTimeout.stopped()) {
         return stoppedResult();

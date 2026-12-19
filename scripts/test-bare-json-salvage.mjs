@@ -387,15 +387,21 @@ assert.equal(lastLoop.text, PASSAGE, "the last call's first copy is the narratio
 assert.equal(haltNoticeOf(lastLoop), undefined);
 console.log("ok: a forced last call that loops keeps its first copy as the narration");
 
-// A loop in the rescue's hidden reasoning leaves nothing to keep, so the
-// turn must remain retryable.
-const thoughtLoop = await run("Repeating rescue reasoning", ["empty", "empty", "repeat-reasoning"]);
+// A loop in the rescue's hidden reasoning is asked again before anything
+// halts: a fresh ask rarely loops (Qwen3.6-35B, play-test 2026-12-19).
+const thoughtOnce = await run("Rescue reasoning loops once", ["empty", "empty", "repeat-reasoning", "narrate"]);
+assert.equal(thoughtOnce.text, NARRATION, "the fresh ask narrates the turn");
+assert.equal(haltNoticeOf(thoughtOnce), undefined, "one reasoning loop halts nothing");
+assert.equal(thoughtOnce.calls, 4, "the looping call was asked once more");
+// A loop that comes back on every ask leaves nothing to keep, so the turn
+// must remain retryable.
+const thoughtLoop = await run("Repeating rescue reasoning", ["empty", "empty", "repeat-reasoning", "repeat-reasoning", "repeat-reasoning"]);
 const haltNotice = haltNoticeOf(thoughtLoop);
-assert.ok(haltNotice, "a rescue whose reasoning loops posts a clear halt notice");
+assert.ok(haltNotice, "a rescue whose reasoning keeps looping posts a clear halt notice");
 assert.equal(getDmTurn(haltNotice.dmTurnId)?.status, "failed", "the interrupted turn remains retryable");
 assert.equal(thoughtLoop.text, "", "nothing is persisted as successful narration");
-assert.equal(thoughtLoop.calls, 3, "a repeating rescue does not start another model call");
-console.log("ok: a reasoning loop in the tools-closed rescue halts the turn for retry");
+assert.equal(thoughtLoop.calls, 4, "the rescue, which does not think, is asked again once");
+console.log("ok: a reasoning loop in the tools-closed rescue is asked again, and halts the turn for retry when it keeps looping");
 
 // A call to a tool that does not exist, with no prose: told so, then narrated.
 const unknown = await run("Unknown tool only", ["unknown-tool", "narrate"]);

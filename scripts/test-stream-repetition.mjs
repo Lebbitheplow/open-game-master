@@ -310,6 +310,58 @@ try {
   assert.equal((await responsesThought.error.json()).code, "stream_repetition", "a Responses reasoning loop stops the call");
   assert.equal(shownResponses, "");
   console.log("ok: a loop in the reasoning channel stops the call on Chat Completions, Ollama and the Responses route");
+
+  // A loop in the reasoning is the model's thought, not its answer, and a
+  // fresh ask of the same call rarely loops (Qwen3.6-35B, play-test
+  // 2026-12-19): the call is asked again as it was, then once without
+  // thinking, before the turn halts.
+  async function askedUntil(replies, options) {
+    const bodies = [];
+    globalThis.fetch = async (_url, init) => {
+      bodies.push(JSON.parse(init.body));
+      const deltas = replies[Math.min(bodies.length, replies.length) - 1];
+      return new Response(deltas.map(event).join("") + "data: [DONE]\n\n", { headers: { "Content-Type": "text/event-stream" } });
+    };
+    let shown = "";
+    const result = await requestCustomMessage("http://127.0.0.1:8080/v1", "test-model", "", [{ role: "user", content: "We attack." }], {
+      tools: [tool],
+      toolChoice: "auto",
+      thinking: true,
+      ...options,
+      onDelta: (text) => { shown += text; },
+    });
+    return { result, shown, bodies };
+  }
+  const looping = thinking.map((piece) => ({ reasoning_content: piece }));
+  const answered = [{ reasoning_content: "Start the fight." }, "The goblins charge."];
+  const once = await askedUntil([looping, answered]);
+  assert.equal(once.result.error, undefined, "a reasoning loop no longer halts the turn at once");
+  assert.equal(once.result.message?.content, "The goblins charge.", "the fresh ask is the reply");
+  assert.equal(once.shown, "The goblins charge.", "the table sees the answer once");
+  assert.equal(once.bodies.length, 2);
+  assert.deepEqual(once.bodies.map((body) => body.chat_template_kwargs?.enable_thinking), [true, true], "asked again as it was, still thinking");
+  const twice = await askedUntil([looping, looping, answered]);
+  assert.equal(twice.result.message?.content, "The goblins charge.");
+  assert.deepEqual(twice.bodies.map((body) => body.chat_template_kwargs?.enable_thinking), [true, true, false], "the second ask goes without thinking");
+  const spent = await askedUntil([looping]);
+  assert.equal((await spent.result.error.json()).code, "stream_repetition", "a third loop halts as before");
+  assert.equal(spent.bodies.length, 3);
+  const unthinking = await askedUntil([looping], { thinking: false });
+  assert.equal(unthinking.bodies.length, 2, "a call already without thinking is asked again only once");
+  const spoken = await askedUntil([["The goblins ", ...looping]]);
+  assert.equal((await spoken.result.error.json()).code, "stream_repetition", "a loop after story text reached the table halts at once");
+  assert.equal(spoken.bodies.length, 1);
+  globalThis.fetch = (() => {
+    let asks = 0;
+    return async () => {
+      asks += 1;
+      const pieces = asks === 1 ? thinking.map((piece) => JSON.stringify({ message: { content: "", thinking: piece } })) : [JSON.stringify({ message: { content: "The goblins charge." }, done: true })];
+      return new Response(pieces.join("\n") + "\n");
+    };
+  })();
+  const localAgain = await requestLocalMessage("test-model", [{ role: "user", content: "We attack." }], { thinking: true, onDelta: () => {} });
+  assert.equal(localAgain.message?.content, "The goblins charge.", "Ollama's thinking loop is asked again too");
+  console.log("ok: a reasoning loop before any story text asks the call again, then without thinking, then halts");
 } finally {
   globalThis.fetch = realFetch;
   removeTempDir(dir);
