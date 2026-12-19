@@ -41,6 +41,7 @@ import { capacityProblem } from "@/lib/dm/load-rules";
 import {
   addCopper,
   coinMove,
+  otherCoinNamed,
   COPPER_PER_GOLD,
   formatPrice,
   formatPurse,
@@ -1195,6 +1196,18 @@ function dmMutation(
     case "modify_gold": {
       // Coins sent and unread are asked for again, never taken as the delta.
       const move = coinMove(args.delta, args.coins);
+      // A whole-gold delta whose reason names another coin is that coin's
+      // amount, asked for again in the codes (currency.ts otherCoinNamed).
+      const coin = String(args.coins ?? "").trim() ? null : otherCoinNamed(args.reason);
+      if (coin && !("problem" in move)) {
+        const amount = Math.abs(Number(args.delta) || 0);
+        return {
+          result: {
+            error: `modify_gold: delta counts whole gold pieces, but the reason names ${coin} coins. Send the amount as coins in their code instead, like "${move.copper < 0 ? "-" : "+"}${amount} ${coin}", or name the gold in the reason. Nothing changed.`,
+            retry: true,
+          },
+        };
+      }
       if ("problem" in move) {
         return { result: { error: `modify_gold: ${move.problem}. Nothing changed.`, retry: true } };
       }

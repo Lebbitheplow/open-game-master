@@ -87,6 +87,28 @@ await test("coins written in a language's words are asked for again, never moved
   }
 });
 
+// Play-test 2026-12-18: Qwen found "drei Kupfermünzen" and sent
+// modify_gold delta 3 with the reason "Kara findet 3 Kupfermünzen": three
+// gold went into the purse. A whole-gold delta whose reason names only a
+// smaller (or larger) coin is asked for again in the coins' codes.
+await test("a gold delta whose reason names only another coin is asked for again in that coin, and nothing moves", async () => {
+  for (const reason of ["Kara findet 3 Kupfermünzen", "found 3 copper pieces", "trouve 3 pièces d'argent", "encuentra 3 monedas de plata", "2 Silberstücke als Trinkgeld", "a platinum coin"]) {
+    purse(hero.id, 10, 0);
+    const refused = await act("modify_gold", { delta: 3, reason });
+    assert.equal(refused.retry, true, reason);
+    assert.match(refused.error, /coins/, reason);
+    assert.equal(copperOf(hero.id), 1000, `${reason}: nothing moved`);
+  }
+  for (const reason of ["Kara findet 3 Goldmünzen", "3 gold and 4 copper", "trouve 3 pièces d'or", "3 monedas de oro", "Belohnung des Hauptmanns", "test"]) {
+    purse(hero.id, 10, 0);
+    assert.equal((await act("modify_gold", { delta: 3, reason })).ok, true, reason);
+    assert.equal(copperOf(hero.id), 1300, reason);
+  }
+  purse(hero.id, 10, 0);
+  assert.equal((await act("modify_gold", { coins: "+3 cp", reason: "Kara findet 3 Kupfermünzen" })).ok, true);
+  assert.equal(copperOf(hero.id), 1003);
+});
+
 await test("signed coins need no delta, and coins with no direction move nothing", async () => {
   purse(hero.id, 3, 40);
   assert.equal((await act("modify_gold", { coins: "-5 sp" })).ok, true);
