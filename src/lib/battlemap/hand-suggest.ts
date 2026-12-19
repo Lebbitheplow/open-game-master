@@ -9,6 +9,8 @@
 //
 // Pure; scripts/test-suggest.mjs drives it.
 import type { HandCard } from "@/lib/battlemap/hand-core";
+import { END_TURN_ID } from "@/lib/battlemap/hand-layout";
+import { previewAdvantage } from "@/lib/battlemap/hand-odds";
 import { handReady, intentBody, seenChips, type HandAim, type HandIntentBody } from "@/lib/battlemap/hand-play";
 import { reactionPicks } from "@/lib/battlemap/hand-react";
 
@@ -16,7 +18,7 @@ import { reactionPicks } from "@/lib/battlemap/hand-react";
 // Hand never sends a request the route would refuse whole.
 const MOVES_MAX = 24;
 const TARGETS_MAX = 12;
-const DETAIL_MAX = 200;
+const DETAIL_MAX = 260;
 
 // The creatures a card may be aimed at, out of everyone in the fight.
 export type AimPools<T extends HandAim> = {
@@ -45,17 +47,11 @@ export function cardTargets<T extends HandAim>(card: HandCard, pools: AimPools<T
 }
 
 // A card worth coaching: one its holder can play now on their own turn. A
-// rider goes with an attack, a reaction answers a hit, another hero's card is
-// theirs, and End turn is the player's own to press.
+// rider goes with an attack, a reaction answers a hit, and another hero's
+// card is theirs. End turn is among them: with the action spent and nothing
+// left worth playing, it is the suggestion.
 export function coachable(card: HandCard): boolean {
-  return (
-    !card.disabled &&
-    card.type !== "rider" &&
-    card.cost !== "reaction" &&
-    card.intent.card !== "reaction" &&
-    !card.actor &&
-    !(card.intent.card === "basic" && card.intent.action === "end-turn")
-  );
+  return !card.disabled && card.type !== "rider" && card.cost !== "reaction" && card.intent.card !== "reaction" && !card.actor;
 }
 
 const COST_WORDS: Partial<Record<HandCard["cost"], string>> = { action: "action", bonus: "bonus action", free: "free" };
@@ -77,20 +73,44 @@ export type SuggestMove = {
   intent: HandIntentBody;
   aim: HandCard["target"];
   targets: string[];
+  // What the card's face says it does to a creature: hurts, heals, neither.
+  effect: "damage" | "heal" | "none";
+  // The offered creatures its attack roll meets with advantage, and at a
+  // disadvantage, as the aim bar would preview each (hand-odds.ts).
+  easy: string[];
+  hard: string[];
 };
 
 // What the Hand asks about: each card that can be played now, with the
 // creatures it is offered. A card that needs a creature and is offered none
-// is left out, since nothing could be suggested for it.
-export function suggestMoves<T extends HandAim>(cards: HandCard[], pools: AimPools<T>): SuggestMove[] {
+// is left out, since nothing could be suggested for it. `conditions` are the
+// holder's own, which the roll's advantage reads. End turn goes last and
+// always goes, whatever the limit: it is the answer when nothing else is.
+export function suggestMoves<T extends HandAim>(cards: HandCard[], pools: AimPools<T>, conditions: string[] = []): SuggestMove[] {
   const moves: SuggestMove[] = [];
+  const end = cards.find((card) => card.id === END_TURN_ID && coachable(card));
   for (const card of cards) {
-    if (!coachable(card) || !card.name.trim()) continue;
+    if (card === end || !coachable(card) || !card.name.trim()) continue;
     const takesCreature = card.target === "enemy" || card.target === "ally";
-    const targets = takesCreature ? cardTargets(card, pools).slice(0, TARGETS_MAX).map((target) => target.id) : [];
-    if (takesCreature && !targets.length) continue;
-    moves.push({ id: card.id, name: card.name.trim().slice(0, 80), detail: detailOf(card), intent: intentBody(card, null), aim: card.target, targets });
-    if (moves.length >= MOVES_MAX) break;
+    const offered = takesCreature ? cardTargets(card, pools).slice(0, TARGETS_MAX) : [];
+    if (takesCreature && !offered.length) continue;
+    // Only a card that rolls to hit has odds to tell of.
+    const rolled = card.toHit !== null && card.target === "enemy" ? offered.map((target) => ({ id: target.id, advantage: previewAdvantage(card, target, conditions).advantage })) : [];
+    moves.push({
+      id: card.id,
+      name: card.name.trim().slice(0, 80),
+      detail: detailOf(card),
+      intent: intentBody(card, null),
+      aim: card.target,
+      targets: offered.map((target) => target.id),
+      effect: card.heals ? "heal" : card.damage ? "damage" : "none",
+      easy: rolled.filter((entry) => entry.advantage === "advantage").map((entry) => entry.id),
+      hard: rolled.filter((entry) => entry.advantage === "disadvantage").map((entry) => entry.id),
+    });
+    if (moves.length >= MOVES_MAX - 1) break;
+  }
+  if (end) {
+    moves.push({ id: end.id, name: end.name.trim().slice(0, 80), detail: "", intent: intentBody(end, null), aim: "none", targets: [], effect: "none", easy: [], hard: [] });
   }
   return moves;
 }
@@ -100,7 +120,9 @@ export type SuggestPick = { cardId: string; targetId: string | null; why: string
 // A pick as the Hand shows it: the card to raise, the creature to aim it at,
 // and whether it can go as it stands. A card that still needs something from
 // the player (a square for its area, a creature to summon, a sentence of
-// their own) is raised for them to finish instead of being sent.
+// their own) is raised for them to finish instead of being sent. End turn is
+// raised too, never sent: it cannot be taken back, it gives up whatever
+// movement is left, and its reason may say where to step first.
 export type SuggestedCard<T extends HandAim> = { card: HandCard; target: T | null; why: string; ready: boolean };
 
 // The picks still true of the hand as it is now. The fight may have moved
@@ -115,7 +137,7 @@ export function resolvePicks<T extends HandAim>(picks: SuggestPick[], cards: Han
     const target = takesCreature ? (cardTargets(card, pools).find((entry) => entry.id === pick.targetId) ?? null) : null;
     if (takesCreature && !target) continue;
     const aim = card.target === "self" ? (pools.party.find((entry) => entry.kind === "self") ?? null) : target;
-    resolved.push({ card, target, why: pick.why, ready: !card.compose && handReady(card, aim, {}) });
+    resolved.push({ card, target, why: pick.why, ready: card.id !== END_TURN_ID && !card.compose && handReady(card, aim, {}) });
   }
   return resolved;
 }

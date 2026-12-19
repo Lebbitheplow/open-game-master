@@ -35,7 +35,7 @@ import { wakeableSpells } from "@/lib/dm/shake-awake-logic";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { feetForHost } from "@/lib/battlemap/zone-feet";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
-import { HAND_FAN_CAP, arrangeHand, isUrgentCard, seatPicked, startingLayout } from "@/lib/battlemap/hand-layout";
+import { END_TURN_ID, HAND_FAN_CAP, arrangeHand, isUrgentCard, seatPicked, startingLayout } from "@/lib/battlemap/hand-layout";
 import { groupHand, handBoardChoices, isGroup, type HandGroup } from "@/lib/battlemap/hand-groups";
 import {
   HAND_TARGET_EVENT,
@@ -612,7 +612,7 @@ function HandInner({
   // Suggest (issue 1410): on the player's own turn, up to three of the cards
   // in this hand with a creature each reaches, chosen by the table's helper
   // model. Only where the host has the route and a model to ask, only while
-  // this device has hints on (the account menu's switch), and only for the
+  // this device has hints on (the table header's switch), and only for the
   // character whose turn the player holds: a GM seat playing a companion's
   // turn is not coached.
   const hints = useHints();
@@ -625,25 +625,46 @@ function HandInner({
     myTurn &&
     Boolean(sheet && initiativeCharacter(sheets, meUserId, turnId)?.id === sheet.id);
   const suggestRefused = useCallback((error: string | null) => say(error ?? t("Could not reach the server.", { context: "table.unreachable" })), [say, t]);
-  // Kept with the turn's key, as a notice is: once the engine's count moves
-  // the picks were for a turn that is no longer this one.
-  const { asking: suggestAsking, value: suggestPicks, ask: askCoach, clear: clearSuggest } = useSuggest(campaignId, noticeKey, readFightPicks, suggestRefused);
-  const suggested = useMemo(() => (suggestPicks ? resolvePicks(suggestPicks, cards, pools) : []), [suggestPicks, cards, pools]);
+  // Kept for the turn they were asked on, not for one card: the picks can be
+  // a turn's worth (a bonus action that goes with the action), so a card
+  // played does not take the others' marks with it. resolvePicks drops what
+  // the play made untrue (a card since spent, a creature since fallen).
+  const suggestKey = `${sheet?.id ?? ""}|${turn?.myTurn ? 1 : 0}|${turn?.table?.round ?? 0}|${turn?.table?.acting?.name ?? ""}`;
+  const { asking: suggestAsking, value: suggestPicks, ask: askCoach, clear: clearSuggest } = useSuggest(campaignId, suggestKey, readFightPicks, suggestRefused);
+  // What the player has played since the engine's count last moved: the
+  // cards, and the part of the turn each costs. The engine's count is the
+  // truth once it arrives, but at a table a person runs a card waits for the
+  // GM, and until then the Hand would mark, and ask about, a second action
+  // beside the one already declared. A played pick loses its mark, the picks
+  // of the same cost go with it (they were the other ways to spend it), and
+  // a new ask leaves that cost out.
+  const [declared, setDeclared] = useState<Declared>(NONE_DECLARED);
+  const declaredNow = declared.key === noticeKey ? declared : NONE_DECLARED;
+  const undeclared = useCallback(
+    (card: HandCard) => !declaredNow.ids.includes(card.id) && (card.cost === "free" || !declaredNow.costs.includes(card.cost)),
+    [declaredNow],
+  );
+  const suggested = useMemo(
+    () => (suggestPicks ? resolvePicks(suggestPicks, cards, pools).filter((entry) => undeclared(entry.card)) : []),
+    [suggestPicks, cards, pools, undeclared],
+  );
   // The picks are worn by the cards themselves (HandSuggestMarks.tsx): a rim
   // and the pick's place, wherever the card is drawn.
   const marks = useMemo(() => (coachesTurn ? suggestionMarks(suggested) : NO_MARKS), [coachesTurn, suggested]);
   // On a phone the fan is a rail that scrolls sideways, and the first pick
-  // may sit past its edge: it is brought into view as the marks go up.
+  // may sit past its edge: it is brought into view as the marks go up, and
+  // again when a card played hands the first place to the next pick.
+  const firstMarkId = suggested[0]?.card.id ?? null;
   useEffect(() => {
-    if (!suggestPicks) return;
+    if (!suggestPicks || !firstMarkId) return;
     const frame = window.requestAnimationFrame(() => {
       sectionRef.current?.querySelector<HTMLElement>('[data-suggested="1"]')?.scrollIntoView({ block: "nearest", inline: "center" });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [suggestPicks]);
+  }, [suggestPicks, firstMarkId]);
   const askSuggest = useCallback(() => {
     if (!sheet) return;
-    const moves = suggestMoves(cards, pools);
+    const moves = suggestMoves(cards.filter(undeclared), pools, conditions);
     if (!moves.length) {
       say(t("Nothing in your hand can be played right now."));
       return;
@@ -651,7 +672,7 @@ function HandInner({
     if (collapsed) writeFlag(COLLAPSED_KEY, false);
     setNoticeEntry(null);
     void askCoach({ mode: "fight", characterId: sheet.id, moves });
-  }, [sheet, cards, pools, collapsed, askCoach, say, t]);
+  }, [sheet, cards, pools, conditions, collapsed, askCoach, say, t, undeclared]);
 
   const pick = useCallback(
     (card: HandCard, native = false) => {
@@ -805,6 +826,13 @@ function HandInner({
         });
       }
       setPlayed((current) => ({ card: picked, seq: (current?.seq ?? 0) + 1 }));
+      // Noted for Suggest until the engine's count moves (above).
+      if (!ending && !picked.actor) {
+        setDeclared((current) => {
+          const now = current.key === noticeKey ? current : NONE_DECLARED;
+          return { key: noticeKey, costs: [...now.costs, picked.cost], ids: [...now.ids, picked.id] };
+        });
+      }
       setRiderIds([]);
       // The board's sentence has done its work as the pick; it is not sent twice.
       if (boardName) setInput("");
@@ -823,7 +851,7 @@ function HandInner({
       commitBusy.current = false;
       setSending(false);
     }
-  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t, suggestAsking, clearSuggest]);
+  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t, suggestAsking, clearSuggest, noticeKey]);
 
   const nativePanel = useMemo<BoardPanel | null>(() => {
     if (!boardNative) return null;
@@ -1046,7 +1074,10 @@ function HandInner({
   // The raised card's own mark, while it is still aimed where it was picked
   // for: its reason is read in the aim bar, which is open anyway.
   const pickedMark = picked ? marks.get(picked.id) : undefined;
-  const pickedWhy = pickedMark && (pickedMark.targetId === null || pickedMark.targetId === aim?.id) ? pickedMark.why || t("One of the moves suggested for this turn.") : null;
+  const pickedWhy =
+    pickedMark && (pickedMark.targetId === null || pickedMark.targetId === aim?.id)
+      ? pickedMark.why || (picked?.id === END_TURN_ID ? t("Nothing else in your hand is worth playing now.") : t("One of the moves suggested for this turn."))
+      : null;
   // A marked card waiting behind "more" is said on the spine.
   const moreRank = more.reduce((best, unit) => {
     for (const card of isGroup(unit) ? unit.cards : [unit]) {
@@ -1381,6 +1412,8 @@ function HandInner({
 }
 
 const NO_MARKS: ReadonlyMap<string, SuggestionMark> = new Map();
+type Declared = { key: string; costs: HandCard["cost"][]; ids: string[] };
+const NONE_DECLARED: Declared = { key: "", costs: [], ids: [] };
 const EMPTY: string[] = [];
 const EMPTY_CARDS: HandCard[] = [];
 

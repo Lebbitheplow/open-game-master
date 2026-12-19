@@ -4,6 +4,9 @@
 // play; out of a fight it drafts things to try from the chronicle the table
 // reads and the character's own sheet. What these cases hold it to:
 //   - a pick is always a card and a creature the engine would take now;
+//   - the coach is told what the player's screen tells them of a card: what
+//     it does, the creatures its roll meets at a disadvantage, how far each
+//     creature stands; and End turn is a pick when nothing else is worth one;
 //   - it reads nothing a player's screen does not show;
 //   - it never holds up a turn: it does not run while the GM is at work,
 //     stops when a turn begins or its asker lets go, and on a storyteller
@@ -99,6 +102,41 @@ await test("The fight is told to the coach as numbered moves and the creatures e
   assert.match(data, /3\. Nyx \(ally\): 0\/11 hit points, down, dying/);
   assert.equal(logic.turnSpentLine(null), "Nothing used yet.");
   assert.equal(logic.turnSpentLine({ actionUsed: true, attacksMade: 1, attacksAllowed: 2 }), "action used, 1 of 2 attacks made.");
+  assert.equal(logic.turnSpentLine({ actionUsed: true, interactionUsed: true }, 20), "action used, free item handling used. 20 ft of movement left.");
+  assert.equal(logic.turnSpentLine(null, 0), "Nothing used yet. No movement left.");
+  assert.equal(logic.distanceWords(5), "next to you");
+  assert.equal(logic.distanceWords(30), "30 ft away");
+});
+
+// What the follow-up on issue 1410 found at a real table: a bow recommended
+// with an enemy at the elbow, a feature that deals no damage pitched as a way
+// to finish someone, and "stow the bow you just fired" as the best move left.
+await test("A move is told with what it does, the creatures its roll meets at a disadvantage, and whether it only moves gear.", () => {
+  const moves = [
+    { id: "attack:shortbow", name: "Shortbow", detail: "action; 1d6+3 piercing; +5 to hit", aim: "enemy", reaches: [0, 1], effect: "damage", hard: [0], easy: [1] },
+    { id: "feature:insightful fighting", name: "Insightful Fighting", detail: "bonus action", aim: "enemy", reaches: [0], effect: "none" },
+    { id: "spell:cure wounds", name: "Cure Wounds", detail: "action; heals 1d8+3", aim: "ally", reaches: [2], effect: "heal" },
+    { id: "gear:draw", name: "Draw a weapon", detail: "free; Rapier.", aim: "none", reaches: [], kind: "gear", effect: "none" },
+    { id: "basic:end-turn", name: "End turn", detail: "", aim: "none", reaches: [], kind: "end" },
+  ];
+  const data = logic.fightCoachData({ actor: "Pell", state: "20/20 hit points", turn: "Nothing used yet.", moves, creatures: CREATURES });
+  assert.match(data, /1\. Shortbow: action; 1d6\+3 piercing; \+5 to hit\. Deals damage\. Takes one of: 1, 2\. At a disadvantage against: 1\. With advantage against: 2\./);
+  assert.match(data, /2\. Insightful Fighting: bonus action\. Deals no damage\. Takes one of: 1\./);
+  assert.match(data, /3\. Cure Wounds: action; heals 1d8\+3\. Heals\. Takes one of: 3\./);
+  assert.match(data, /4\. Draw a weapon: free; Rapier\. Gear only\. No creature; target null\./, "a rule line's own full stop is not doubled");
+  assert.match(data, /5\. End turn: finishes the turn; nothing more is done after it\. No creature; target null\./);
+  for (const rule of [/"At a disadvantage against"/, /"Gear only"/, /"End turn" finishes the turn/, /"Deals no damage"/, /up to 3/]) {
+    assert.match(logic.FIGHT_COACH_SYSTEM, rule, "the coach is told what each word means");
+  }
+});
+
+await test("End turn is held to its place: dropped beside a real move while the action is unused, kept alone, and kept wherever it was ranked once the action is spent.", () => {
+  const moves = [...MOVES, { id: "basic:end-turn", name: "End turn", detail: "", aim: "none", reaches: [], kind: "end" }];
+  const raw = JSON.stringify({ picks: [{ move: 4, target: null, why: "You are done." }, { move: 1, target: 1, why: "Hit the boss." }] });
+  assert.deepEqual(logic.parseFightPicks(raw, moves, CREATURES, true).map((pick) => pick.cardId), ["attack:longsword"], "a turn is not thrown away on a coach's slip");
+  assert.deepEqual(logic.parseFightPicks(raw, moves, CREATURES, false).map((pick) => pick.cardId), ["basic:end-turn", "attack:longsword"]);
+  const alone = JSON.stringify({ picks: [{ move: 4, target: null, why: "Nothing here helps." }] });
+  assert.deepEqual(logic.parseFightPicks(alone, moves, CREATURES, true), [{ cardId: "basic:end-turn", targetId: null, why: "Nothing here helps." }]);
 });
 
 await test("Scene drafts are read leniently: one with no words is skipped, one with no label is named by its words, repeats go.", () => {
@@ -201,8 +239,9 @@ await test("The Hand asks about the cards that can be played now, each with the 
       ["basic:dodge", "none", []],
       ["feature:second wind", "self", []],
       ["feature:lay on hands", "ally", ["me", "s2"]],
+      ["basic:end-turn", "none", []],
     ],
-    "a spent card, a rider, a reaction and End turn are not moves to coach",
+    "a spent card, a rider and a reaction are not moves to coach; End turn is, and goes last whatever seat it keeps",
   );
   assert.equal(moves[0].detail, "action; 1d8+3 slashing; +5 to hit");
   assert.equal(moves[1].detail, "action; heals 1d8+3; Slot 1 · 2/3");
@@ -212,7 +251,37 @@ await test("The Hand asks about the cards that can be played now, each with the 
 
 await test("A card that needs a creature and is offered none is left out.", () => {
   const moves = hand.suggestMoves(HAND, { ...POOLS, enemies: [], dead: [] });
-  assert.deepEqual(moves.map((move) => move.id), ["spell:cure wounds", "basic:dodge", "feature:second wind", "feature:lay on hands"]);
+  assert.deepEqual(moves.map((move) => move.id), ["spell:cure wounds", "basic:dodge", "feature:second wind", "feature:lay on hands", "basic:end-turn"]);
+});
+
+await test("The Hand says what a card does and which creatures its roll meets at a disadvantage, as its aim bar would preview them.", () => {
+  const edge = (over) => ({ cover: 0, flanking: false, adjacent: false, feet: 30, ...over });
+  const pools = {
+    enemies: [{ ...chip("e1", "Cultist", "enemy"), edge: edge({ adjacent: true, feet: 5, hostileBeside: true }) }, { ...chip("e2", "Scout", "enemy"), edge: edge({ hostileBeside: true }) }],
+    party: [chip("me", "Pell", "self")],
+    dead: [],
+  };
+  const bow = card({ id: "attack:shortbow", name: "Shortbow", melee: false, toHit: 5, damage: "1d6+3", shot: { reachFt: 0, normalFt: 80, longFt: 320, thrown: false } });
+  const blade = card({ id: "attack:rapier", name: "Rapier", melee: true, toHit: 5, damage: "1d8+3" });
+  const read = card({ id: "feature:insightful fighting", type: "feature", name: "Insightful Fighting", cost: "bonus", toHit: null, damage: null, intent: { card: "feature", resourceId: "insightful_fighting" } });
+  const mend = card({ id: "spell:cure wounds", type: "mend", name: "Cure Wounds", target: "ally", toHit: null, damage: "1d8+3", heals: true, intent: { card: "spell", spell: "Cure Wounds", slotLevel: 1 } });
+  const moves = hand.suggestMoves([bow, blade, read, mend], pools);
+  const of = (id) => moves.find((move) => move.id === id);
+  assert.deepEqual(of("attack:shortbow").hard, ["e1", "e2"], "a bow with an enemy at the elbow rolls at a disadvantage against everyone");
+  assert.deepEqual(of("attack:rapier").hard, []);
+  const down = { ...pools, enemies: [{ ...pools.enemies[0], conditions: ["prone"] }] };
+  assert.deepEqual(hand.suggestMoves([blade], down)[0].easy, ["e1"], "a blade on the prone creature beside them rolls with advantage");
+  assert.equal(of("attack:shortbow").effect, "damage");
+  assert.equal(of("feature:insightful fighting").effect, "none");
+  assert.deepEqual(of("feature:insightful fighting").hard, [], "a card with no roll to hit has no odds to tell");
+  assert.equal(of("spell:cure wounds").effect, "heal");
+  assert.equal(logic.suggestSchema.safeParse({ mode: "fight", characterId: "me", moves }).success, true);
+});
+
+await test("End turn is shown, never played for the player: it cannot be taken back.", () => {
+  const [shown] = hand.resolvePicks([{ cardId: "basic:end-turn", targetId: null, why: "" }], HAND, POOLS);
+  assert.equal(shown.card.id, "basic:end-turn");
+  assert.equal(shown.ready, false);
 });
 
 await test("A pick is shown only while its card can still be played at a creature still offered; a card that needs finishing is not sent for the player.", () => {
@@ -281,7 +350,9 @@ const fightMoves = (near, far) => [
   { id: "basic:dodge", name: "Dodge", detail: "action", intent: { card: "basic", action: "dodge" }, aim: "none", targets: [] },
   { id: "reaction:shield", name: "Shield", detail: "reaction", intent: { card: "reaction", feature: "Shield" }, aim: "self", targets: [] },
 ];
-const ask = (moves, signal) => suggestFightMoves(world.campaign(), kara.userId, { characterId: kara.id, moves }, signal);
+// Read as the route reads a posted body, so a move has what the schema gives it.
+const posted = (characterId, moves) => logic.suggestSchema.parse({ mode: "fight", characterId, moves });
+const ask = (moves, signal) => suggestFightMoves(world.campaign(), kara.userId, posted(kara.id, moves), signal);
 const until = async (done, label) => {
   const end = Date.now() + 10_000;
   while (!done()) {
@@ -320,6 +391,37 @@ await test("In a fight the coach is shown only the creatures a card reaches from
   assert.doesNotMatch(data, /Shield/, "a reaction is not a move to coach");
   assert.match(data, /\[you\] Kara: 30\/30 hit points/);
   assert.doesNotMatch(data, new RegExp(`${nearName}[^\\n]*\\d+\\/\\d+`), "an enemy is told by its health word, never its numbers");
+  assert.ok(new RegExp(`1\\. ${nearName} \\(enemy\\): [^\\n]*next to you`).test(data), `how far the enemy stands is told as the board shows it: ${data}`);
+  assert.match(data, /\[this turn\] Nothing used yet\. \d+ ft of movement left\./);
+});
+
+await test("The Hand's word on a card goes to the coach only for the creatures the engine kept, and End turn is listed last.", async () => {
+  const { near, far } = await stage();
+  kit.setEnemy(near.id, { conditions: ["frightened"] });
+  model.script([picks([{ move: 3, target: null, why: "Done." }, { move: 1, target: 1, why: "Swing." }])]);
+  const moves = [
+    { id: "basic:end-turn", name: "End turn", detail: "free", intent: { card: "basic", action: "end-turn" }, aim: "none", targets: [] },
+    { ...fightMoves(near, far)[0], effect: "damage", hard: [near.id, far.id], easy: [] },
+    fightMoves(near, far)[1],
+    { id: "gear:unequip:longsword", name: "Stow a weapon", detail: "free; Longsword", intent: { card: "gear", action: "unequip" }, aim: "none", targets: [] },
+  ];
+  const answer = await ask(moves);
+  const data = model.requests[0].messages[1].content;
+  assert.doesNotMatch(data, /Stow a weapon/, "putting a weapon away is never the coach's to suggest");
+  assert.match(data, /1\. Longsword: [^\n]*Deals damage\. Takes one of: 1\. At a disadvantage against: 1\./);
+  assert.match(data, /3\. End turn: finishes the turn/);
+  assert.deepEqual(answer.picks.map((pick) => pick.cardId), ["attack:longsword"], "End turn ranked first with the action unused is dropped, not played");
+});
+
+await test("With nothing left but End turn, End turn is the suggestion and no model is asked.", async () => {
+  const { far } = await stage();
+  model.script([]);
+  const answer = await ask([
+    { id: "attack:longsword", name: "Longsword", detail: "", intent: SWING, aim: "enemy", targets: [far.id] },
+    { id: "basic:end-turn", name: "End turn", detail: "free", intent: { card: "basic", action: "end-turn" }, aim: "none", targets: [] },
+  ]);
+  assert.deepEqual(answer, { mode: "fight", picks: [{ cardId: "basic:end-turn", targetId: null, why: "" }] });
+  assert.equal(model.requests.length, 0);
 });
 
 await test("The same state asked again is answered from the last answer: no second model call.", async () => {
@@ -343,9 +445,9 @@ await test("A pick of something that was not offered gives no suggestion, not a 
 await test("Only the player whose turn it is may ask, and only for the character whose turn it is.", async () => {
   const { near, far } = await stage();
   model.script([]);
-  const other = await suggestFightMoves(world.campaign(), iris.userId, { characterId: iris.id, moves: fightMoves(near, far) });
+  const other = await suggestFightMoves(world.campaign(), iris.userId, posted(iris.id, fightMoves(near, far)));
   assert.deepEqual(other, { error: "It is not your turn.", status: 409 });
-  const wrong = await suggestFightMoves(world.campaign(), kara.userId, { characterId: iris.id, moves: fightMoves(near, far) });
+  const wrong = await suggestFightMoves(world.campaign(), kara.userId, posted(iris.id, fightMoves(near, far)));
   assert.equal(wrong.status, 409);
   assert.equal(model.requests.length, 0, "nobody was asked");
 });

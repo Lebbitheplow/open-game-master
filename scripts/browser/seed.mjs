@@ -2987,6 +2987,8 @@ const suggestTables = {};
       3,
       heroInput({ name: "Mara Quill", class: "fighter", level: 3, equipment: [{ name: "Longsword", qty: 1, equipped: true }, { name: "Shortbow", qty: 1 }, { name: "Arrows", qty: 20 }] }),
     );
+    // Hurt, so Second Wind is a move worth suggesting beside the sword.
+    sheets.patchSheet(hero.id, { currentHp: Math.max(1, Math.floor(hero.maxHp / 2)) });
     const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, {
       name: "start_encounter",
       args: { enemies: [{ monster: "goblin", count: 2 }] },

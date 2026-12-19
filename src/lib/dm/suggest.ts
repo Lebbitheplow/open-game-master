@@ -14,12 +14,15 @@
 //     player's new asks are counted (suggest-logic.ts withinBudget).
 import { createHash } from "node:crypto";
 import type { Campaign } from "@/lib/db/campaigns";
+import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { listRecentMessages } from "@/lib/db/messages";
 import { getSheetById, getSheetForUser, listSheets } from "@/lib/db/sheets";
+import { pcMoveBudget } from "@/lib/battlemap/view";
 import { chronicleSystemLine } from "@/lib/chronicle-logic";
 import { heroFell } from "@/lib/characters/fallen-logic";
+import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import { ownTurnOf } from "@/lib/dm/held-turn";
 import { intentRefusal } from "@/lib/dm/intent-check";
@@ -37,6 +40,7 @@ import {
   FIGHT_COACH_SYSTEM,
   SCENE_COACH_SYSTEM,
   SUGGEST_MAX_PAIRS,
+  distanceWords,
   fightCoachData,
   parseFightPicks,
   parseSceneIdeas,
@@ -239,30 +243,57 @@ export async function suggestFightMoves(
     places.set(creature.id, creatures.length);
     creatures.push(creature);
   };
+  // How far each stands from the character, where the fight has a board: the
+  // player sees it there, and a coach that does not takes a bow to the enemy
+  // at their elbow, or cannot say which way to step.
+  const apart = (id: string) => {
+    const tiles = id === acting.id ? null : tilesBetween(encounter.id, acting.id, id);
+    return tiles === null ? [] : [distanceWords(tiles * 5)];
+  };
   for (const enemy of view.enemies) {
     if (enemy.hidden || enemy.status !== "alive") continue;
     const state = enemy.knockedOut ? "knocked out" : enemy.health;
-    place({ id: enemy.id, name: enemy.name, kind: "enemy", note: [state, ...enemy.conditions].join(", ") });
+    place({ id: enemy.id, name: enemy.name, kind: "enemy", note: [state, ...enemy.conditions, ...apart(enemy.id)].join(", ") });
   }
   for (const sheet of sheets) {
     if (sheet.summon) continue;
     const foe = (view.sides?.[sheet.id] ?? "party") !== (view.sides?.[acting.id] ?? "party");
-    place({ id: sheet.id, name: sheet.name, kind: sheet.id === acting.id ? "self" : foe ? "enemy" : "ally", note: hitPoints(sheet) });
+    place({ id: sheet.id, name: sheet.name, kind: sheet.id === acting.id ? "self" : foe ? "enemy" : "ally", note: [hitPoints(sheet), ...apart(sheet.id)].join(", ") });
   }
 
   const moves: CoachMove[] = [];
   let asked = 0;
+  // End turn is a move the coach may choose (the card is in every hand): with
+  // the action spent and nothing left but gear to shuffle, "you are done" is
+  // the honest answer, where a coach without it recommended stowing the bow
+  // just fired. It is listed last, whatever seat its card keeps.
+  let end: CoachMove | null = null;
   for (const offered of request.moves) {
     const intent = parseMessageIntent(offered.intent);
-    // A reaction answers a hit and End turn is the player's own to press:
-    // neither is a move to coach.
-    if (!intent || intent.card === "reaction" || intent.card === "rider" || (intent.card === "basic" && intent.action === "end-turn")) {
+    // A reaction answers a hit and a rider goes with an attack: neither is a
+    // move to coach.
+    if (!intent || intent.card === "reaction" || intent.card === "rider") {
       continue;
     }
+    if (intent.card === "basic" && intent.action === "end-turn") {
+      end ??= { id: offered.id, name: offered.name, detail: "", aim: "none", reaches: [], kind: "end" };
+      continue;
+    }
+    // Putting an item away, dropping it or handing it over is never the
+    // coach's to suggest: with nothing better listed, a model recommended
+    // stowing the bow just fired "to keep it ready".
+    if (intent.card === "gear" && (intent.action === "unequip" || intent.action === "drop" || intent.action === "hand")) {
+      continue;
+    }
+    // What the card does, in the route's own words; a card that only puts an
+    // item in hand (a draw, a pick-up) is said to be that.
+    const said = {
+      ...(intent.card === "gear" && intent.action !== "use" ? { kind: "gear" as const } : offered.effect ? { effect: offered.effect } : {}),
+    };
     if (offered.aim === "self" || offered.aim === "none") {
       asked += 1;
       if (asked <= SUGGEST_MAX_PAIRS && !intentRefusal(campaign, acting, intent)) {
-        moves.push({ id: offered.id, name: offered.name, detail: offered.detail, aim: offered.aim, reaches: [] });
+        moves.push({ id: offered.id, name: offered.name, detail: offered.detail, aim: offered.aim, reaches: [], ...said });
       }
       continue;
     }
@@ -290,18 +321,33 @@ export async function suggestFightMoves(
       }
     }
     if (reaches.length) {
-      moves.push({ id: offered.id, name: offered.name, detail: offered.detail, aim: offered.aim, reaches });
+      // The roll's advantage against each creature kept, as the Hand's aim
+      // bar previews it; a creature the engine dropped takes its word with it.
+      const among = (ids: string[]) => ids.map((id) => places.get(id)).filter((at): at is number => at !== undefined && reaches.includes(at));
+      moves.push({ id: offered.id, name: offered.name, detail: offered.detail, aim: offered.aim, reaches, ...said, easy: among(offered.easy), hard: among(offered.hard) });
     }
   }
   if (!moves.length) {
-    return { error: "Nothing in your hand can be played right now.", status: 409 };
+    // Nothing but End turn can go: that is the suggestion, and no model is
+    // asked to find it. Its reason is the Hand's to word in the reader's
+    // language (Hand.tsx).
+    return end ? { mode: "fight", picks: [{ cardId: end.id, targetId: null, why: "" }] } : { error: "Nothing in your hand can be played right now.", status: 409 };
+  }
+  if (end) {
+    moves.push(end);
   }
   // Only the creatures some card reaches are shown to the coach, renumbered.
   const used = [...new Set(moves.flatMap((move) => move.reaches))].sort((a, b) => a - b);
   const shown = used.map((at) => creatures[at]);
-  const listed = moves.map((move) => ({ ...move, reaches: move.reaches.map((at) => used.indexOf(at)) }));
+  const renumbered = (list: number[] | undefined) => (list ?? []).map((at) => used.indexOf(at));
+  const listed = moves.map((move) => ({ ...move, reaches: renumbered(move.reaches), easy: renumbered(move.easy), hard: renumbered(move.hard) }));
 
-  const turn = turnSpentLine(view.turn?.ownerId === acting.id ? view.turn : null);
+  const budget = view.turn?.ownerId === acting.id ? view.turn : null;
+  // The movement still in hand, where the fight has a board to count it on.
+  const map = getBattleMapForEncounter(encounter.id);
+  const token = map ? getTokenByRef(map.id, acting.id) : null;
+  const movementFeet = map && token ? pcMoveBudget(campaign.id, encounter, map, acting, token).tiles * 5 : null;
+  const turn = turnSpentLine(budget, movementFeet);
   const data = fightCoachData({ actor: acting.name, state: hitPoints(acting), turn, moves: listed, creatures: shown });
   const key = keyOf(["fight", encounter.id, encounter.round, acting.id, campaign.gameSettings.tableLanguage, data]);
   const answer = await answerOnce(campaign, userId, key, signal, async (ask) => {
@@ -311,7 +357,7 @@ export async function suggestFightMoves(
     ]);
     if (raw === null) return AT_WORK;
     if (typeof raw !== "string") return raw;
-    const picks = parseFightPicks(raw, listed, shown);
+    const picks = parseFightPicks(raw, listed, shown, !budget?.actionUsed);
     return picks.length ? { mode: "fight" as const, picks } : { error: "No suggestion came back. Try again.", status: 502 };
   });
   return answer as FightSuggestion | SuggestRefusal;

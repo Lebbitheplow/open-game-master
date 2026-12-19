@@ -291,7 +291,7 @@ function ComposerInner({
   // Suggest out of a fight (issue 1410): for a player with a living hero of
   // their own, while the table is theirs to act at and the GM is not at
   // work, on a host that has the route and a model to ask, on a device with
-  // hints on (the account menu's switch). In a fight the Hand has its own
+  // hints on (the table header's switch). In a fight the Hand has its own
   // (HandSuggest.tsx).
   const ownHero = isDm ? null : selectedCharacter(sheets, meUserId, activeSheetId);
   const hints = useHints();

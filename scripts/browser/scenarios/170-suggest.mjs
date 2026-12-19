@@ -5,9 +5,13 @@
 // pick's place on the card, no rows beside the fan. A marked card pressed
 // comes up aimed at the creature it was picked for with the reason in its
 // aim bar, and once the marks are up the button plays the first ("Do it for
-// me") through the card's own POST. Out of a fight the button sits beside
-// the composer's kinds, and a draft goes into the message box and nowhere
-// else. A Hints switch in the account menu turns both off. What only a
+// me") through the card's own POST. The marks hold for the turn: a bonus
+// action picked beside the sword is still marked once the sword is played,
+// and the button plays it next. With nothing left worth playing the pick is
+// End turn, which the button shows and never presses. Out of a fight the
+// button sits beside the composer's kinds, and a draft goes into the message
+// box and nowhere else. A Hints switch at the table turns both off: a button
+// on the header's plate, and on a phone a row of the table menu. What only a
 // browser shows: that the marks land on the right cards and add no rows,
 // that a pick becomes the same intent a tapped card sends, that a draft
 // keeps what the player had typed, that the switch takes the buttons away
@@ -34,8 +38,12 @@ export default {
     const table = ids.suggestTables[viewport];
     const asked = [];
     const posts = [];
+    const ended = [];
     page.on("request", (request) => {
-      if (request.method() === "POST" && /\/api\/campaigns\/[^/]+\/actions$/.test(new URL(request.url()).pathname)) posts.push(request);
+      if (request.method() !== "POST") return;
+      const path = new URL(request.url()).pathname;
+      if (/\/api\/campaigns\/[^/]+\/actions$/.test(path)) posts.push(request);
+      if (/\/api\/campaigns\/[^/]+\/encounter\/end-turn$/.test(path)) ended.push(request);
     });
     // A host with a model to ask: the harness names none, and the button
     // shows only where a suggestion could come back.
@@ -54,13 +62,20 @@ export default {
       }
       const swing = body.moves.find((move) => move.intent?.card === "attack" && move.targets.includes(table.near));
       const dodge = body.moves.find((move) => move.intent?.card === "basic" && move.intent.action === "dodge");
+      const wind = body.moves.find((move) => /second wind/i.test(move.name));
+      const end = body.moves.find((move) => move.intent?.action === "end-turn");
+      // With the action spent the coach's answer is End turn.
+      if (!swing) {
+        await route.fulfill({ json: { mode: "fight", picks: [{ cardId: end?.id ?? "", targetId: null, why: "You have done what you can. Step back from the goblin, then end your turn." }] } });
+        return;
+      }
       await route.fulfill({
         json: {
           mode: "fight",
           picks: [
-            { cardId: swing?.id ?? "", targetId: table.near, why: "It is right beside you, so your sword reaches it this turn." },
+            { cardId: swing.id, targetId: table.near, why: "It is right beside you, so your sword reaches it this turn." },
             { cardId: dodge?.id ?? "", targetId: null, why: "If you would rather stay safe, this makes you harder to hit." },
-            { cardId: "a-card-nobody-holds", targetId: null, why: "A pick for a card that is not in the hand is not shown." },
+            { cardId: wind?.id ?? "", targetId: null, why: "You are hurt, and this gets some of it back without costing your action." },
           ],
         },
       });
@@ -125,7 +140,7 @@ export default {
     check(/Suggested move 1: .*right beside you/.test(description), `the card says it was suggested, and why (${description})`);
     // The second pick is a basic action, kept in a stack: the stack wears it.
     const marked = hand.locator('.hand-card[data-suggested]').locator("visible=true");
-    check((await marked.count()) === 2, `two cards are marked: the pick and the stack that holds the other (${await marked.count()})`);
+    check((await marked.count()) >= 2, `the picks are marked: the sword, and the stack that holds a basic action (${await marked.count()})`);
     check((await hand.locator('.hand-card[data-suggested="2"]').locator("visible=true").count()) === 1, "the second pick's place is on its card or its stack");
     check((await hand.locator("[data-suggest-pick], [data-suggestions]").count()) === 0, "no rows are added beside the cards");
     const heightAfter = await hand.evaluate((section) => section.scrollHeight);
@@ -136,7 +151,11 @@ export default {
     check(request?.mode === "fight" && request.characterId === table.hero, `the Hand asked for its own hero (${JSON.stringify(request).slice(0, 200)})`);
     const swing = request.moves.find((move) => move.intent?.card === "attack" && move.name === "Longsword");
     check(Boolean(swing) && swing.targets.includes(table.near) && swing.targets.includes(table.far), `the sword's card goes with both goblins for the server to judge (${JSON.stringify(swing)})`);
-    check(!request.moves.some((move) => move.intent?.card === "reaction" || move.intent?.action === "end-turn"), "no reaction and no End turn is asked about");
+    check(!request.moves.some((move) => move.intent?.card === "reaction"), "no reaction is asked about");
+    check(request.moves.at(-1)?.intent?.action === "end-turn", `End turn is asked about, last (${JSON.stringify(request.moves.at(-1))})`);
+    check(swing?.effect === "damage" && Array.isArray(swing.hard) && !swing.hard.includes(table.near), `the sword's card says what it does and where its roll is at a disadvantage (${JSON.stringify(swing)})`);
+    const bow = request.moves.find((move) => move.intent?.card === "attack" && move.name === "Shortbow");
+    check(!bow || bow.hard.includes(table.far), `a bow with a goblin at the elbow is at a disadvantage, and the coach is told (${JSON.stringify(bow)})`);
     const motion = await sword.evaluate((card) => ({
       rim: getComputedStyle(card.querySelector(".hand-card-frame")).animationName,
       badge: getComputedStyle(card.querySelector(".hand-suggest-badge")).animationName,
@@ -189,9 +208,40 @@ export default {
     check(action.intent?.card === "attack" && action.intent.weapon === "Longsword" && action.intent.targetId === table.near, `it carries the card and its creature, as a tapped card does (${JSON.stringify(action.intent)})`);
     const answer = await posts[0].response();
     check(Boolean(answer) && answer.status() < 400, `the engine took the card (${answer?.status()})`);
-    await eventually(async () => (await hand.locator('.hand-card[data-suggested="1"]').count()) === 0, { timeoutMs: 15_000, label: "the first pick's mark gone once it is played" });
+    // The marks hold for the turn: the sword's goes with its action, the
+    // bonus action picked beside it is still marked and is now the first.
+    await eventually(async () => (await sword.getAttribute("data-suggested")) === null, { timeoutMs: 15_000, label: "the sword's mark gone once it is played" });
+    await eventually(async () => (await hand.locator('[data-suggested="1"]').locator("visible=true").count()) === 1 && (await first.isVisible()), { timeoutMs: 15_000, label: "the bonus action still marked, now first" });
+    check(asked.length === 1, `the rest of the picks were kept, not asked for again (${asked.length})`);
     await untilStill(page);
     await t.shot("suggest-hand-played");
+    await eventually(async () => !(await first.isDisabled()), { timeoutMs: 15_000, label: "the button ready for the next pick" });
+    await t.tap(first);
+    await eventually(() => posts.length === 2, { timeoutMs: 15_000, label: "the second pick's POST" });
+    const second = posts[1].postDataJSON();
+    check(second.intent?.card === "feature" && /second.wind/i.test(JSON.stringify(second.intent)), `the next pick goes as its own card (${JSON.stringify(second.intent)})`);
+    const took = await posts[1].response();
+    check(Boolean(took) && took.status() < 400, `the engine took the second card (${took?.status()})`);
+
+    // Nothing left worth playing: asked again, the pick is End turn. Its card
+    // wears the mark, and the button shows it and why without pressing it.
+    await eventually(async () => (await ask.isVisible()) && !(await ask.isDisabled()), { timeoutMs: 15_000, label: "Suggest again once the picks are played" });
+    await ask.focus();
+    await page.keyboard.press("Enter");
+    const endCard = hand.locator('.hand-card[data-card-id="basic:end-turn"]').locator("visible=true").first();
+    await eventually(async () => (await endCard.getAttribute("data-suggested")) === "1", { timeoutMs: 15_000, label: "End turn marked as the pick" });
+    check(asked.filter((body) => body.mode === "fight").length === 2, "the new state was asked about");
+    check(!asked.at(-1).moves.some((move) => move.intent?.card === "attack" && move.targets.includes(table.near)), "the spent sword is not asked about again");
+    check((await first.innerText()).trim().toLowerCase() === "show me", `the button shows End turn, it does not press it (${await first.innerText()})`);
+    await untilStill(page);
+    await t.shot("suggest-hand-end-turn");
+    await t.tap(first);
+    await eventually(async () => (await why.isVisible()) && /Step back from the goblin/.test(await why.innerText()), { timeoutMs: 10_000, label: "End turn raised with its reason" });
+    check(!ended.length, "showing End turn does not end the turn");
+    await untilStill(page);
+    await t.shot("suggest-hand-end-turn-why");
+    await bothThemes(handScope, "End turn with its reason", "suggest-hand-end-turn-why");
+    await page.keyboard.press("Escape");
 
     // ---- out of a fight ----
     const composer = page.locator(`${root}[data-tour="composer-modes"]`).locator("visible=true").first();
@@ -222,35 +272,60 @@ export default {
     await t.shot("suggest-scene-draft");
     await box.fill("");
 
-    // ---- the Hints switch, in the account menu on every page ----
-    const account = page.locator(`${root}button[aria-label="Account"]`).locator("visible=true").first();
+    // ---- the Hints switch, at the table ----
+    // On the header's plate from a tablet up, one press; a row of the table
+    // menu on a phone.
     await eventually(() => sceneAsk.isVisible(), { timeoutMs: 10_000, label: "Suggest back beside the kinds" });
-    await account.focus();
-    await page.keyboard.press("Enter");
-    const hints = page.getByRole("menuitemcheckbox", { name: /Hints/ });
-    await eventually(() => hints.isVisible(), { timeoutMs: 10_000, label: "Hints in the account menu" });
-    check((await hints.getAttribute("aria-checked")) === "true", "hints are on unless switched off");
-    const row = await hints.boundingBox();
-    check(Boolean(row) && row.height >= 36, `the switch's row is a finger's size (${row?.height})`);
-    await untilStill(page);
-    await t.shot("suggest-hints-menu");
-    const menu = serious(await axeViolations(page, '[role="menu"]'));
-    check(!menu.length, `the account menu with its switch passes axe (${named(menu)})`);
-    await hints.focus();
-    await page.keyboard.press("Enter");
-    await eventually(async () => (await hints.getAttribute("aria-checked")) === "false", { timeoutMs: 5_000, label: "the switch off, with the menu still open to show it" });
-    await page.keyboard.press("Escape");
-    await eventually(async () => (await page.locator(`${root}[data-suggest-ask]`).count()) === 0, { timeoutMs: 10_000, label: "no Suggest button once hints are off" });
-    await untilStill(page);
-    await t.shot("suggest-hints-off");
-    // And on again, so the device is left as it was found.
-    await account.focus();
-    await page.keyboard.press("Enter");
-    await eventually(() => hints.isVisible(), { timeoutMs: 10_000, label: "the account menu again" });
-    await hints.focus();
-    await page.keyboard.press("Enter");
-    await eventually(async () => (await hints.getAttribute("aria-checked")) === "true", { timeoutMs: 5_000, label: "the switch back on" });
-    await page.keyboard.press("Escape");
+    const noSuggest = () => eventually(async () => (await page.locator(`${root}[data-suggest-ask]`).count()) === 0, { timeoutMs: 10_000, label: "no Suggest button once hints are off" });
+    const tableMenu = page.locator(`${root}button[data-tour="header-menu"]`).locator("visible=true").first();
+    if (viewport === "phone") {
+      await tableMenu.focus();
+      await page.keyboard.press("Enter");
+      const hints = page.getByRole("menuitemcheckbox", { name: /Hints/ });
+      await eventually(() => hints.isVisible(), { timeoutMs: 10_000, label: "Hints in the table menu" });
+      check((await hints.getAttribute("aria-checked")) === "true", "hints are on unless switched off");
+      const row = await hints.boundingBox();
+      check(Boolean(row) && row.height >= 40, `the switch's row is a finger's size (${row?.height})`);
+      await untilStill(page);
+      await t.shot("suggest-hints-switch");
+      const menu = serious(await axeViolations(page, '[role="menu"]'));
+      check(!menu.length, `the table menu with its switch passes axe (${named(menu)})`);
+      await hints.focus();
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await hints.getAttribute("aria-checked")) === "false", { timeoutMs: 5_000, label: "the switch off, with the menu still open to show it" });
+      await page.keyboard.press("Escape");
+      await noSuggest();
+      await untilStill(page);
+      await t.shot("suggest-hints-off");
+      // And on again, so the device is left as it was found.
+      await tableMenu.focus();
+      await page.keyboard.press("Enter");
+      await eventually(() => hints.isVisible(), { timeoutMs: 10_000, label: "the table menu again" });
+      await hints.focus();
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await hints.getAttribute("aria-checked")) === "true", { timeoutMs: 5_000, label: "the switch back on" });
+      await page.keyboard.press("Escape");
+    } else {
+      const hints = page.locator(`${root}header button[data-hints-switch]`).locator("visible=true").first();
+      await eventually(() => hints.isVisible(), { timeoutMs: 10_000, label: "Hints on the table's header" });
+      check((await hints.getAttribute("aria-pressed")) === "true", "hints are on unless switched off");
+      check((await hints.getAttribute("aria-label")) === "Hints", "the switch is named for a screen reader");
+      const size = await hints.boundingBox();
+      check(Boolean(size) && size.height >= 36 && size.width >= 36, `the switch is the size of the header's other buttons (${JSON.stringify(size)})`);
+      await untilStill(page);
+      await t.shot("suggest-hints-switch");
+      await bothThemes(`${root}header.session-header`, "the header with its Hints switch", "suggest-hints-switch");
+      // One press, from the keyboard.
+      await hints.focus();
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await hints.getAttribute("aria-pressed")) === "false", { timeoutMs: 5_000, label: "the switch off" });
+      await noSuggest();
+      await untilStill(page);
+      await t.shot("suggest-hints-off");
+      // And on again, so the device is left as it was found.
+      await page.keyboard.press("Enter");
+      await eventually(async () => (await hints.getAttribute("aria-pressed")) === "true", { timeoutMs: 5_000, label: "the switch back on" });
+    }
     await eventually(() => sceneAsk.isVisible(), { timeoutMs: 10_000, label: "Suggest back once hints are on" });
 
     // An older host: no route, so no button and no switch.
@@ -268,11 +343,15 @@ export default {
     await eventually(() => composer.isVisible(), { timeoutMs: 30_000, label: "the composer on an older host" });
     await sleep(600);
     check((await page.locator(`${root}[data-suggest-ask]`).count()) === 0, "an older host's composer offers no Suggest");
-    await account.focus();
-    await page.keyboard.press("Enter");
-    await eventually(() => page.getByRole("menu").isVisible(), { timeoutMs: 10_000, label: "the account menu on an older host" });
-    check((await page.getByRole("menuitemcheckbox", { name: /Hints/ }).count()) === 0, "an older host's menu offers no Hints switch");
-    await page.keyboard.press("Escape");
+    if (viewport === "phone") {
+      await tableMenu.focus();
+      await page.keyboard.press("Enter");
+      await eventually(() => page.getByRole("menu").isVisible(), { timeoutMs: 10_000, label: "the table menu on an older host" });
+      check((await page.getByRole("menuitemcheckbox", { name: /Hints/ }).count()) === 0, "an older host's table menu offers no Hints switch");
+      await page.keyboard.press("Escape");
+    } else {
+      check((await page.locator(`${root}[data-hints-switch]`).count()) === 0, "an older host's header offers no Hints switch");
+    }
     await page.unroute("**/api/capabilities**");
   },
 };
