@@ -94,7 +94,10 @@ export function BorrowFeature({ onPick, taken, full }: { onPick: (feature: Catal
             const levelFull = !done && full.has(entry.level);
             const name = entry.source !== "homebrew" ? entry.reading?.name ?? classFeatureName(entry.classId, entry.name, t.locale) : entry.name;
             const text = entry.source !== "homebrew" ? entry.reading?.text ?? t(entry.text) : entry.text;
-            const from = [entry.source !== "homebrew" ? contentName("classes", entry.className ?? entry.classId, t.locale) : entry.className ?? capital(entry.classId), entry.source !== "homebrew" ? subclassName(entry.classId, entry.subclass, t.locale) : entry.subclass].filter(Boolean).join(", ");
+            // The bundled rows carry only the class id; the name table and
+            // every language without one read its capitalized form.
+            const className = entry.className ?? capital(entry.classId);
+            const from = [entry.source !== "homebrew" ? contentName("classes", className, t.locale) : className, entry.source !== "homebrew" ? subclassName(entry.classId, entry.subclass, t.locale) : entry.subclass].filter(Boolean).join(", ");
             // Where a row the server found is from, so a pack's feature and
             // the table's own are told from the SRD's.
             const book = entry.source === "homebrew" ? t("your homebrew") : (entry.document ?? "");
