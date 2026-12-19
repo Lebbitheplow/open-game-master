@@ -100,7 +100,6 @@
     "{base} + {ability} (max {cap})": "{base} + {ability} (max {cap})",
     "{who} rolls {kinds}{detail}.": "{who} lance {kinds}{detail}.",
     "{skill} toward {target}": "{skill} envers {target}",
-    "{what} vs {target}": "{what} vs {target}",
     "the feat": "le don",
     "a {die} hit die": "un dé de vie {die}",
     "{count} {kind} of the player's choice": "{count} {kind} au choix du joueur",
@@ -118,7 +117,8 @@
     "{dice} {type} on a hit": "{dice} {type} en cas de coup réussi",
     "casts {spells}": "lance {spells}",
     "its check bonuses": "ses bonus aux tests",
-    "The engine runs {effects}. Anything else the description says is the GM's to run.": "Le moteur gère {effects}. Tout le reste décrit revient au MJ."
+    "The engine runs {effects}. Anything else the description says is the GM's to run.": "Le moteur gère {effects}. Tout le reste décrit revient au MJ.",
+    "{what} vs {target}": "{what} c/ {target}"
   },
   "contexts": {
     "Inside:": {
