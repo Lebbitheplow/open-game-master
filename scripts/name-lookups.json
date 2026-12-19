@@ -1753,7 +1753,7 @@
     "lib/dm/agenda-logic.ts#whole": [["identity",1,"the arc cast member a joining companion is, by whole name (the caller's textKey)"]],
     "lib/dm/ai-boundary.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/ai-gate.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
-    "lib/dm/ai-gate.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/dm/ai-gate.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"an engine fight award told by the reason the server itself wrote (\"encounter victory\", \"encounter ended: ...\", fightXpTwice): no record is named"],["pattern",1,"whether an AI award's reason names a fight (fightXpTwice): fixed words, no record's name"]],
     "lib/dm/ai-gate.ts#switch": [["key",1,"switches on tool names, event kinds, key names and kinds"]],
     "lib/dm/ai-gate.ts#whole": [["identity",1,"a held condition by its canonical name"]],
     "lib/dm/ai-gate.ts#whole-single": [["identity",1,"the trap hold's stored condition against the condition read whole"]],
