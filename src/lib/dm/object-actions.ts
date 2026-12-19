@@ -49,6 +49,7 @@ import { matchGear } from "@/lib/srd/adventuring-gear";
 import { scrollSpell } from "@/lib/srd/scrolls";
 import { checklistSpell } from "@/lib/srd/spell-lists";
 import { itemSpellTurnProblem } from "@/lib/dm/item-casts";
+import { lightUse } from "@/lib/dm/carried-light-logic";
 
 // The tinderbox, by its catalog row: "using it to light a torch, or anything
 // else with abundant, exposed fuel, takes an action".
@@ -73,7 +74,14 @@ export function prepareUseItem(
   itemName: string,
 ): ToolError | { commit: () => ToolResult } {
   const carried = findCarriedItem(sheet.equipment, itemName);
-  const problem = carried ? itemUseProblem(carried) : null;
+  // A lantern or a lamp is gear that is kept, but use_item is how it is lit
+  // (light-timers.ts): refused as gear, a rogue with a hooded lantern and two
+  // flasks of oil could not light it (play-test 2026-12-19).
+  const light = carried ? lightUse(sheet.equipment, carried) : null;
+  if (light === "no_fuel") {
+    return { error: `${sheet.name} carries no flask of oil for ${carried?.name ?? itemName}, so it cannot be lit. Nothing changed.`, refused: "rules" };
+  }
+  const problem = carried && light !== "lights" ? itemUseProblem(carried) : null;
   if (problem) {
     return { ...problem, error: `${sheet.name} does not use up ${carried?.name ?? itemName}: ${problem.error}` };
   }
