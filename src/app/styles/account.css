@@ -308,6 +308,7 @@
     display: flex;
     gap: 0.35rem;
     overflow-x: auto;
+    overflow-y: hidden;
     scrollbar-width: none;
     border-radius: 0.75rem;
     padding: 0.35rem;

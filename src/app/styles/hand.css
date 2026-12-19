@@ -525,6 +525,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
     height: auto;
     padding: 10px 0 12px;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -648,7 +649,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
      not have: the Hand went to 0 px, and on a 360 by 640 phone the box went
      under the tab bar too. While that row shows, the five buttons take one
      row that scrolls sideways. */
-  .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner::-webkit-scrollbar { display: none; }
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > *,
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > .session-banner-actions > * { flex-shrink: 0; white-space: nowrap; }

@@ -92,8 +92,8 @@ export function MapRail({
       className={cn(
         "flex shrink-0 border-stone-800 bg-stone-950/60",
         strip
-          ? "w-full items-center gap-1 overflow-x-auto border-t px-2 py-1 [scrollbar-width:none]"
-          : "w-[50px] flex-col items-center gap-0.5 overflow-y-auto border-r py-2 [scrollbar-width:none]",
+          ? "w-full items-center gap-1 overflow-x-auto overflow-y-hidden overscroll-x-contain border-t px-2 py-1 [scrollbar-width:none]"
+          : "w-[50px] flex-col items-center gap-0.5 overflow-y-auto overflow-x-hidden overscroll-y-contain border-r py-2 [scrollbar-width:none]",
       )}
     >
       {GROUPS.map((group, index) => {

@@ -103,6 +103,7 @@ html[data-theme="light"] .hand-group-new { color: #065f46; border-color: rgba(6,
   gap: 4px;
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }

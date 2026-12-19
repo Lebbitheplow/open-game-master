@@ -76,7 +76,7 @@ export function IconRail<T extends string>({
       ref={navRef}
       className={cn(
         "relative flex gap-1",
-        vertical ? "flex-col" : "flex-row overflow-x-auto no-scrollbar",
+        vertical ? "flex-col" : "flex-row overflow-x-auto overflow-y-hidden overscroll-x-contain no-scrollbar",
         className,
       )}
     >

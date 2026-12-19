@@ -193,7 +193,7 @@ export function MapEditorShell({
         ) : null}
       </header>
       {wide ? null : (
-        <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto border-b border-stone-800 px-3 py-1.5 [scrollbar-width:none]">
+        <div className="flex shrink-0 items-center gap-1.5 overflow-x-auto overflow-y-hidden overscroll-x-contain border-b border-stone-800 px-3 py-1.5 [scrollbar-width:none]">
           {switches}
           {zoomer}
           <span className="flex-1" />
