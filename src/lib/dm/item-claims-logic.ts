@@ -30,6 +30,7 @@ import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { coinMove } from "../srd/currency.ts";
 import { baseName, lineNamed } from "../srd/item-row.ts";
 import { hasItemTag, type TaggedItem } from "../srd/item-tags.ts";
+import { FACT_MAX_CHARS } from "./fact-logic.ts";
 import type { ItemClaim } from "./item-read-logic.ts";
 import { declaringWords } from "./player-word-logic.ts";
 import { beatSpec } from "./relationship-logic.ts";
@@ -463,7 +464,33 @@ export function itemNote(claims: readonly ItemClaim[]): string {
   // the next turn made them two offers again (issue 1317).
   const trade = tradeHalves(claims);
   const tools = [...new Set(claims.map((claim) => (trade.has(claim) ? "purchase (the goods and the coin in one call)" : claim.copper !== undefined ? "modify_gold" : TOOL[claim.change])))];
-  return `Your last narration had ${claims.map(claimLine).join("; ")}, and no tool recorded it, so the sheet has not changed. If it happened, make it real now with ${tools.join(", ")}; if it did not (the thing was only offered or shown), leave it.`;
+  const ask = `, and no tool recorded it, so the sheet has not changed. If it happened, make it real now with ${tools.join(", ")}; if it did not (the thing was only offered or shown), leave it.`;
+  const lead = "Your last narration had ";
+  return `${lead}${fittedClaims(claims, FACT_MAX_CHARS - lead.length - ask.length)}${ask}`;
+}
+
+// The claims a note names, in the room the stored fact leaves beside the
+// ask (FACT_MAX_CHARS): their quotes shortened first, then dropped, then
+// the later claims counted instead of named. The note was once cut at the
+// fact's limit mid-list, and the GM read "...a small, rusty key (...); Ve"
+// with no word of what to do (play-test 2026-12-19): loot found under a
+// plinth was never granted.
+function fittedClaims(claims: readonly ItemClaim[], room: number): string {
+  const bare = claims.map((claim) => claimLine({ ...claim, quote: "" }).replace(/ \(""\)$/, ""));
+  for (const quoteChars of [160, 80, 40]) {
+    const told = claims.map((claim) => claimLine({ ...claim, quote: claim.quote.slice(0, quoteChars) }));
+    if (told.join("; ").length <= room) {
+      return told.join("; ");
+    }
+  }
+  for (let named = bare.length; named > 0; named -= 1) {
+    const rest = bare.length - named;
+    const told = `${bare.slice(0, named).join("; ")}${rest ? `; and ${rest} more` : ""}`;
+    if (told.length <= room) {
+      return told;
+    }
+  }
+  return `${bare.length} thing${bare.length === 1 ? "" : "s"} moved`;
 }
 
 // How many characters one exchange may leave notes for: the facts block
