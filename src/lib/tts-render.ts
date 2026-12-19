@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { synthesizeSpeech, type TtsBackend } from "@/lib/tts-backend";
+import { speechVoice, synthesizeSpeech, type TtsBackend } from "@/lib/tts-backend";
 import type { SpeechRequest } from "@/lib/tts-segments";
 
 // How a passage's speech requests are run (issue 97). A passage with voices
@@ -63,9 +63,9 @@ async function withSlot<T>(limit: number, work: () => Promise<T>): Promise<T> {
 
 const CLIP_CACHE_BYTES = 16 * 1024 * 1024;
 
-function clipKey(request: SpeechRequest, backend: Pick<TtsBackend, "v1" | "model">): string {
+function clipKey(request: SpeechRequest, backend: TtsBackend): string {
   return createHash("sha1")
-    .update(`${backend.v1}\n${backend.model}\n${request.voice}\n${request.speed}\n${request.text}`)
+    .update(`${backend.v1}\n${backend.model}\n${speechVoice(request.voice, backend)}\n${request.speed}\n${request.text}`)
     .digest("hex");
 }
 

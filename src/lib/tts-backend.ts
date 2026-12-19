@@ -1,7 +1,9 @@
 import { configValue, getGlobalConfig } from "@/lib/app-config";
+import { isRealtimeNarrationModel } from "@/lib/model-registry/catalog-logic";
 import { soleListedModel } from "@/lib/model-registry/discovery";
 import { openAiSpeechConfig } from "@/lib/openai-images";
 import { TTS_VOICES } from "@/lib/tts-voices";
+import { REALTIME_ENDPOINT, REALTIME_VOICES, RealtimeSpeechError, realtimeSpeech, realtimeVoice } from "@/lib/tts-realtime";
 
 // Where narration is rendered (issue 89). One setting names the kind of
 // speech server, the way the text model's does, and everything else follows
@@ -13,8 +15,8 @@ import { TTS_VOICES } from "@/lib/tts-voices";
 //           with its own address, model and key.
 //   off     no narration on this server.
 //
-// Both kinds are the same request on the wire; the kind only picks the
-// defaults, so a server set up before this existed keeps working untouched.
+// Only a Realtime model explicitly picked on OpenAI itself uses a socket.
+// Compatible servers keep the HTTP speech request even for a similar name.
 // An "openai" server's model has no default: it is the admin's pick from
 // what the server lists. With none picked, a server of the host's own that
 // lists exactly one model runs that one (narrationModel below); otherwise
@@ -26,7 +28,7 @@ export type TtsProvider = "kokoro" | "openai" | "off";
 
 export type TtsBackend = {
   provider: TtsProvider;
-  // The /v1 root: speech is POSTed to `${v1}/audio/speech`.
+  // The /v1 root for discovery and HTTP synthesis.
   v1: string;
   model: string;
   apiKey: string;
@@ -36,6 +38,22 @@ export type TtsBackend = {
 
 export const KOKORO_DEFAULT_URL = "http://127.0.0.1:8880";
 export const OPENAI_DEFAULT_URL = "https://api.openai.com/v1";
+
+type SpeechTarget = Pick<TtsBackend, "v1" | "model"> & Partial<Pick<TtsBackend, "provider" | "defaultVoice">>;
+
+function usesRealtime(backend: SpeechTarget): boolean {
+  return backend.provider === "openai" && backend.v1 === OPENAI_DEFAULT_URL && isRealtimeNarrationModel(backend.model);
+}
+
+// Use the same resolved voice for synthesis, deduplication and previews.
+// Several old NPC voices can now share a fallback, and the admin can change it.
+export function speechVoice(voice: string, backend: SpeechTarget): string {
+  return usesRealtime(backend) ? realtimeVoice(voice, backend.defaultVoice ?? "") : voice;
+}
+
+export function speechEndpoint(backend: TtsBackend): string {
+  return usesRealtime(backend) ? REALTIME_ENDPOINT : `${backend.v1}/audio/speech`;
+}
 
 // OpenAI publishes no voice list endpoint; these are the documented voices.
 export const OPENAI_TTS_VOICES = [
@@ -85,12 +103,14 @@ export function resolveTtsBackend(input: TtsBackendInput): TtsBackend {
   if (provider === "openai") {
     const base = input.openaiUrl.trim() || OPENAI_DEFAULT_URL;
     const official = isOpenAiHost(base);
+    const v1 = v1Root(base);
+    const model = input.model.trim();
     return {
       provider,
-      v1: v1Root(base),
-      model: input.model.trim(),
+      v1,
+      model,
       apiKey: input.apiKey.trim() || (official ? input.sharedOpenAiKey.trim() : ""),
-      defaultVoice: input.voice.trim() || (official ? "alloy" : ""),
+      defaultVoice: usesRealtime({ provider, v1, model }) ? realtimeVoice(input.voice, "alloy") : input.voice.trim() || (official ? "alloy" : ""),
     };
   }
   return {
@@ -175,6 +195,7 @@ export function effectiveVoice(voice: string, backend: Pick<TtsBackend, "provide
 // Why a render failed, in words for the table (issue 88). Never the key, and
 // never more of an upstream body than a sentence.
 export function describeSpeechFailure(error: unknown, backend: Pick<TtsBackend, "provider" | "v1">): string {
+  if (error instanceof RealtimeSpeechError) return error.message;
   const where = backend.provider === "kokoro" ? "The Kokoro speech server" : "The speech server";
   if (error instanceof SpeechHttpError) {
     if (error.status === 401 || error.status === 403) {
@@ -353,6 +374,18 @@ export async function synthesizeSpeech(
   if (!backend.model) {
     throw new SpeechModelMissingError();
   }
+  if (usesRealtime(backend)) {
+    // A timed-out generation may already be billed. Never retry it or
+    // silently switch providers. Allow real-time playback of longer clips.
+    return realtimeSpeech({
+      model: backend.model,
+      apiKey: backend.apiKey,
+      text: input,
+      voice: speechVoice(voice, backend),
+      speed,
+      timeoutMs: options.timeoutMs ?? Math.min(240_000, 30_000 + input.length * 120),
+    });
+  }
   const voices = backend.provider === "openai" ? await serverVoiceIds(backend) : [];
   // A local server with no default named falls back to the first voice it
   // lists, as the admin form says it will.
@@ -375,6 +408,7 @@ export async function serverVoices(backend: TtsBackend = ttsBackend(), fresh = f
   if (backend.provider === "off") {
     return { ids: [], listed: false };
   }
+  if (usesRealtime(backend)) return { ids: [...REALTIME_VOICES], listed: false };
   const cache = (globalThis.__odmTtsVoices ??= new Map());
   const key = `${backend.provider}|${backend.v1}`;
   const hit = cache.get(key);

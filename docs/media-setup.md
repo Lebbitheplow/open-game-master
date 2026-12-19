@@ -136,6 +136,32 @@ local server such as Speaches or openedai-speech. In **Admin > Speech**:
 Press **Test narration** before you save. Campaigns pick from the voices the server
 lists, or type a custom one.
 
+### Migrating OpenAI narration to Realtime
+
+OpenAI [retires its Speech API models on January 6, 2027](https://developers.openai.com/api/docs/guides/text-to-speech).
+OGM leaves your selection alone. If you use OpenAI directly, go to **Admin > Speech**,
+keep **OpenAI-compatible server** and the standard OpenAI address, and choose
+`gpt-realtime-2.1-mini` from **Model**. Use the same OpenAI key with access to
+the model. Choose a voice such as `marin` or `cedar`, press **Test narration**,
+and save. Check the narrator and NPCs in a short scene before your next session.
+Realtime lacks `fable`, `nova` and `onyx`. Unsupported voices use the server
+default, or `alloy` if that default is also unsupported.
+
+The OGM server needs outbound secure WebSocket access to OpenAI. Each new clip
+sends just its script and reading instructions. There is no microphone input
+or shared conversation. Realtime is conversational and can change words despite
+the instruction to read verbatim. Listen for changes to names, numbers and dialogue.
+Finished clips play and replay like other narration. A failed clip is not retried
+automatically, since a provider can bill for partial output. Kokoro and custom
+speech servers continue to use HTTP.
+
+**Budget for generated speech.** At the [published rates](https://developers.openai.com/api/docs/pricing)
+in December 2026, the mini replacement costs $20 per million audio output tokens.
+At [20 tokens per second](https://developers.openai.com/api/docs/guides/voice-latency-cost?voice-api=realtime),
+that is about US$1.44 per hour of audio, plus text tokens. Tests and new previews
+also generate audio. Replaying an existing file does not. The usage page counts
+narrated characters and cannot predict a token bill.
+
 ### No narration
 
 Set **Narration server** to **Off: no narration on this server**. The speaker buttons leave the table.
