@@ -164,6 +164,21 @@ improvements, subclass, expertise, fighting styles and invocations, spells.
 from them, refusing an unearned level or an illegal pick with the reason.
 A pick left out stays owed, and the next read lists it.
 
+A Game Master agent (the Game Master scope, at a table where you hold the
+GM seat) runs the same rules engine the AI storyteller does, on its rails.
+`odm_dm_catalog` lists every engine action in one short index, or one
+category's; asked for an action by `name` (or up to five by `names`), it
+returns that action's fields whole: kind, required, options and what the
+server does with each. Checks, saves, attacks and damage a character rolls
+are all `request_roll`. `odm_get_table_sheets` reads the table's sheets
+whole, as the party panel shows them: scores, saves, skills, gear,
+features, spells and slots, resources and effects, with the numbers the
+sheet works out (modifiers, save and skill bonuses, proficiency bonus,
+passives, spell DC). `odm_dm_invoke` and `odm_dm_narrate` take a
+`requestId`: sent again after a lost reply, the same call under the same
+`requestId` returns the first answer instead of running twice. A refusal
+frees the `requestId`; a new call takes a new one.
+
 For a connected player agent that should wake when its character has a
 decision, see [Player webhooks](player-webhooks.md). This opt-in server
 feature includes a Codex receiver on the player's computer. Other clients
