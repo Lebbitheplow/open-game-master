@@ -46,7 +46,7 @@ const WORDS: Partial<Record<string, TurnWords>> = {
     ],
     not: word("nicht|kein|keinen|nie|niemals"),
     condition: word("wenn|falls|sobald|bevor|ob|bis|ohne|sollte"),
-    turn: word("z(?:u|ü)g(?:e|es)?|runden?|fertig|vorbei|war['’]?s|war\\s+es|pass(?:e|en|t)?|ende|beend\\p{L}*|schluss|nichts\\s+(?:mehr|weiter)|weiter|dran|nächste\\p{L}*|durch|erledigt"),
+    turn: word("z(?:u|ü)g(?:e|es)?|runden?|fertig|vorbei|war['’]?s|wär['’]?s|war\\s+es|alles|reicht|mehr\\s+nicht|pass(?:e|en|t)?|ende|beend\\p{L}*|schluss|nichts\\s+(?:mehr|weiter)|weiter|dran|nächste\\p{L}*|durch|erledigt"),
   },
   french: {
     ends: [
@@ -60,7 +60,7 @@ const WORDS: Partial<Record<string, TurnWords>> = {
     ],
     not: new RegExp(`(?<![${L}])(?:ne|pas|jamais)(?![${L}])|(?<![${L}])n['’]`, "iu"),
     condition: new RegExp(`(?<![${L}])(?:si|quand|lorsque|dès\\s+que|avant\\s+de|avant\\s+que|sans|jusqu['’]à)(?![${L}])|(?<![${L}])s['’]il`, "iu"),
-    turn: word("tours?|fini\\p{L}*|finis|termin\\p{L}*|ach[eè]v\\p{L}*|clos|fin|tout|pass\\p{L}*|rien\\s+(?:d['’]autre|de\\s+plus)|suivant\\p{L}*|à\\s+toi|a\\s+toi|à\\s+vous|prochain\\p{L}*"),
+    turn: word("tours?|fini\\p{L}*|finis|termin\\p{L}*|ach[eè]v\\p{L}*|clos|fin|tout|pass\\p{L}*|rien\\s+(?:d['’]autre|de\\s+plus)|c['’]est\\s+bon|voilà|fait|suivant\\p{L}*|à\\s+toi|a\\s+toi|à\\s+vous|prochain\\p{L}*"),
   },
   spanish: {
     ends: [
@@ -74,7 +74,7 @@ const WORDS: Partial<Record<string, TurnWords>> = {
     ],
     not: word("no|nunca|jamás|jamas"),
     condition: word("si|cuando|antes\\s+de|antes\\s+que|sin|hasta|en\\s+cuanto|mientras"),
-    turn: word("turnos?|termin\\p{L}*|acab\\p{L}*|finaliz\\p{L}*|cierro|fin|todo|paso|pas[aoé]\\p{L}*|nada\\s+m[aá]s|siguiente|listo|lista|te\\s+toca|os\\s+toca|pr[oó]xim\\p{L}*"),
+    turn: word("turnos?|termin\\p{L}*|acab\\p{L}*|finaliz\\p{L}*|cierro|fin|todo|paso|pas[aoé]\\p{L}*|nada|ya\\s+est[aá]|hecho|siguiente|listo|lista|te\\s+toca|os\\s+toca|pr[oó]xim\\p{L}*"),
   },
 };
 

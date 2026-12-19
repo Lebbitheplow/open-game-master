@@ -470,6 +470,9 @@ for (const [language, text, ends] of [
   ["german", "Ich wirke Heilende Hände auf Bram und gehe zur Tür.", false],
   ["german", "Weiter zum Goblin.", null],
   ["german", "Ich bin durch mit meinem Zug.", null],
+  // Other plain ways to be done are left to the reader, never kept open.
+  ["german", "Das ist alles.", null],
+  ["german", "Das wär's.", null],
   ["french", "Je termine mon tour.", true],
   ["french", "J'attaque le gobelin, puis je termine mon tour.", true],
   ["french", "Je n'attaque plus, je termine mon tour.", true],
@@ -480,6 +483,7 @@ for (const [language, text, ends] of [
   ["french", "Je termine mon tour ?", false],
   ["french", "J'attaque le gobelin.", false],
   ["french", "Au suivant.", null],
+  ["french", "C'est bon pour moi.", null],
   ["spanish", "Termino mi turno.", true],
   ["spanish", "Ataco al goblin y termino mi turno.", true],
   ["spanish", "No ataco más, termino mi turno.", true],
@@ -489,6 +493,8 @@ for (const [language, text, ends] of [
   ["spanish", "Si acierto, termino mi turno.", false],
   ["spanish", "Ataco al goblin.", false],
   ["spanish", "Listo, siguiente.", null],
+  ["spanish", "Ya está.", null],
+  ["spanish", "Hecho.", null],
   ["english", "I end my turn.", null],
 ]) {
   assert.equal(turnEndInWords(text, language), ends, `${language}: ${text}`);
