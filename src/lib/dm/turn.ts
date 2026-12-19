@@ -11,7 +11,7 @@ import { TABLE_LANGUAGE_NAMES } from "@/lib/schemas/game-settings-options";
 import { languageDirective, withLanguage } from "@/lib/dm/table-language-logic";
 import { parseJson } from "@/lib/db/core";
 import { sharedRitualOutcomes } from "@/lib/dm/ritual-outcome";
-import { getClock, justRested, setArrival } from "@/lib/db/clock";
+import { getClock, justRested, setArrival, setTravelPace } from "@/lib/db/clock";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { discoverRealm, getRealmByName } from "@/lib/db/realms";
 import { arrivalAllows, crossingNeeded } from "@/lib/dm/realm-travel";
@@ -5491,6 +5491,14 @@ export function handleLocationCall(
     // no time has passed since. Not on a split: who took the boat is unsaid.
     if (movedToNewLocation && previous && !cutTo && !move?.outcome.stayed.length && (args.aboard === true || ridingAboard(getClock(campaign.id)))) {
       carried = carryDroppedItems(campaign.id, previous.name, location.name);
+    }
+    // Arriving where the march was going ends it, as a rest or pass_time
+    // does (play-test 2026-12-19: stealth at the goblin camp was refused as
+    // stealth on a normal-pace march, and two turns stalled). The next
+    // travel sets a pace again. Not a cut to the others of a split party,
+    // and not a move aboard a vessel still under way.
+    if (movedToNewLocation && previous && !cutTo && args.aboard !== true && getClock(campaign.id).travelPace) {
+      setTravelPace(campaign.id, null);
     }
     leftBed = movedToNewLocation ? previous?.ambience?.bed || null : null;
     returnedTo =
