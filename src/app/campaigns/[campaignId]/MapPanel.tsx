@@ -4,10 +4,10 @@ import { EmptyState } from "@/components/EmptyState";
 import * as Dialog from "@radix-ui/react-dialog";
 import { returnFocus } from "@/components/ui/return-focus";
 import { ImageOff, ImagePlus, Loader2, RefreshCw, X } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT, useTp } from "@/lib/locale";
-import { nameWithin, placeTree } from "@/lib/overworld/places";
+import { placeRows, placeTree, SHOW_PLACE_EVENT, type ShowPlaceDetail } from "@/lib/overworld/places";
 import { encodeImageForUpload } from "@/lib/image-encode";
 import { variantUrl } from "@/lib/image-variant-url";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
@@ -110,30 +110,22 @@ export function MapPanel({
   const tree = useMemo(() => placeTree(locations), [locations]);
   // Places of their own in the order they come, each followed by its parts,
   // depth first, named under their place.
-  const rows = useMemo(() => {
-    const byId = new Map(locations.map((location) => [location.id, location]));
-    const out: Array<{ location: CampaignLocation; depth: number; label: string }> = [];
-    const seen = new Set<string>();
-    const visit = (location: CampaignLocation, depth: number, within: string) => {
-      if (seen.has(location.id)) {
+  const rows = useMemo(() => placeRows(locations, tree), [locations, tree]);
+  // The region map's "Show its map": this panel shows that place and comes
+  // into view, so a dot on the region opens the area's own map.
+  const rootRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const show = (event: Event) => {
+      const detail = (event as CustomEvent<Partial<ShowPlaceDetail>>).detail;
+      if (!detail || detail.campaignId !== campaignId || typeof detail.locationId !== "string") {
         return;
       }
-      seen.add(location.id);
-      out.push({ location, depth, label: within ? nameWithin(location.name, within) : location.name });
-      for (const id of tree.childrenOf.get(location.id) ?? []) {
-        const part = byId.get(id);
-        if (part) {
-          visit(part, depth + 1, location.name);
-        }
-      }
+      setSelectedId(detail.locationId);
+      rootRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
     };
-    for (const location of locations) {
-      if (!tree.parentOf.get(location.id)) {
-        visit(location, 0, "");
-      }
-    }
-    return out;
-  }, [locations, tree]);
+    window.addEventListener(SHOW_PLACE_EVENT, show);
+    return () => window.removeEventListener(SHOW_PLACE_EVENT, show);
+  }, [campaignId]);
   const parentOfShown = shown ? (locations.find((location) => location.id === tree.parentOf.get(shown.id)) ?? null) : null;
 
   // The area the "Part of" picker was opened for, from its menu: held by id,
@@ -280,7 +272,7 @@ export function MapPanel({
   );
 
   return (
-    <div className="space-y-3">
+    <div ref={rootRef} className="space-y-3 scroll-mt-2">
       {shown ? (
         <ContextMenu items={mapItems} label={shown.name}>
           <SectionHead

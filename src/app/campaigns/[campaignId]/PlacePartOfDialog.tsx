@@ -3,34 +3,48 @@
 import { Check } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
+import { useT } from "@/lib/locale";
 import { Dialog } from "@/components/ui/Dialog";
-import type { PlaceTree } from "@/lib/overworld/places";
+import type { PlaceRef, PlaceRow, PlaceTree } from "@/lib/overworld/places";
 import { PanelError } from "./PanelKit";
-import type { CampaignLocation } from "@/app/campaigns/[campaignId]/useCampaignStream";
 
-// Where an area belongs (issue 548), from its menu in the area list: part of
-// another place, which it then shares a dot with on the region map, or a
-// place of its own. The places are offered as the list shows them, nested,
-// less the area itself and its own parts, which would make a loop. The
-// table hears the change through location_updated, so the list and the map
-// follow without a reload.
-export function PlacePartOfDialog({
+// The overworld route's answer to a filing: the realm's places as the region
+// map reads them, which the region map takes in at once (a workshop has no
+// table stream to tell it).
+type Filed = { error?: string; locations?: Array<{ id: string; parentName?: string | null }> };
+
+// Where an area belongs (issue 548): part of another place, which it then
+// shares a dot with on the region map, or a place of its own. Opened from
+// the area's menu in the Map tab's area list, and from a dot on the region
+// map, at the table and in the workshop. The places are offered as the list
+// shows them, nested, less the area itself and its own parts, which would
+// make a loop. A table hears the change through location_updated, so the
+// list and the map follow without a reload; the region map also takes the
+// answer through onFiled.
+export function PlacePartOfDialog<T extends PlaceRef & { realmId?: string | null }>({
   campaignId,
   place,
   parentId,
   rows,
   tree,
+  realmId,
+  onFiled,
   open,
   onOpenChange,
 }: {
   campaignId: string;
-  place: CampaignLocation;
+  place: T;
   parentId: string | null;
-  rows: Array<{ location: CampaignLocation; depth: number; label: string }>;
+  rows: Array<PlaceRow<T>>;
   tree: PlaceTree;
+  // The realm whose region map asked (issue 1352), so the answer is that
+  // map; undefined files it from the area list, or on a host before realms.
+  realmId?: string;
+  onFiled?: (answer: Filed) => void;
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
+  const t = useT();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -38,17 +52,15 @@ export function PlacePartOfDialog({
     setBusy(true);
     setError("");
     try {
+      const body = { parent: { locationId: place.id, parentName } };
       const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ parent: { locationId: place.id, parentName } }),
+        body: JSON.stringify(realmId === undefined ? body : { realmId, ...body }),
       });
-      const data = (await response.json().catch(() => ({}))) as {
-        error?: string;
-        locations?: Array<{ id: string; parentName?: string | null }>;
-      };
+      const data = (await response.json().catch(() => ({}))) as Filed;
       if (!response.ok) {
-        setError(data.error ?? "Could not file it there.");
+        setError(data.error ?? t("Could not file it there."));
         return;
       }
       // A host from before places had parents answers this without filing
@@ -56,12 +68,13 @@ export function PlacePartOfDialog({
       // parentName, so say so rather than close as if it worked.
       const answered = data.locations?.find((location) => location.id === place.id);
       if (answered && !("parentName" in answered)) {
-        setError("This server is too old to file places. Updating it adds this.");
+        setError(t("This server is too old to file places. Updating it adds this."));
         return;
       }
+      onFiled?.(data);
       onOpenChange(false);
     } catch {
-      setError("Could not reach the server.");
+      setError(t("Could not reach the server.", { context: "table.ask.unreachable" }));
     } finally {
       setBusy(false);
     }
@@ -72,7 +85,7 @@ export function PlacePartOfDialog({
   // town across the sea, and the server refuses it.
   const realm = place.realmId ?? "";
   const choices = [
-    { id: "", label: "Its own place on the region map", depth: 0, name: "" },
+    { id: "", label: t("Its own place on the region map"), depth: 0, name: "" },
     ...rows
       .filter(({ location }) => location.id !== place.id && !inside.has(location.id) && (location.realmId ?? "") === realm)
       .map(({ location, depth, label }) => ({ id: location.id, label, depth, name: location.name })),
@@ -85,12 +98,12 @@ export function PlacePartOfDialog({
         setError("");
         onOpenChange(next);
       }}
-      title={`Where is ${place.name}?`}
+      title={t("Where is {name}?", { name: place.name })}
     >
       <p className="mb-2 text-xs leading-5 text-stone-400">
-        A part of a bigger place (a vault&apos;s entrance, a village&apos;s hall) shares that place&apos;s dot on the region map and is listed under it here.
+        {t("A part of a bigger place (a vault's entrance, a village's hall) shares that place's dot on the region map and is listed under it among the charted areas.")}
       </p>
-      <div role="radiogroup" aria-label={`Where ${place.name} belongs`} className="space-y-1" data-testid="place-part-of">
+      <div role="radiogroup" aria-label={t("Where {name} belongs", { name: place.name })} className="space-y-1" data-testid="place-part-of">
         {choices.map((choice) => {
           const chosen = choice.id ? parentId === choice.id : !parentId;
           return (
@@ -109,20 +122,14 @@ export function PlacePartOfDialog({
                 )}
               >
                 <Check className={cn("size-4 shrink-0", chosen ? "text-amber-300" : "invisible")} />
-                {choice.id ? (
-                  <span>
-                    Part of <span className="font-semibold">{choice.name}</span>
-                  </span>
-                ) : (
-                  choice.label
-                )}
+                {choice.id ? <span>{t("Part of {place}", { place: choice.name })}</span> : choice.label}
               </button>
             </div>
           );
         })}
       </div>
       <p className="mt-2 text-[11px] leading-4 text-stone-500">
-        A bigger place that is not listed yet can be added first, under Add a place on the region map.
+        {t("A bigger place not listed yet can be added first, from Shape the region under the region map.")}
       </p>
       {error ? <PanelError className="reveal mt-2">{error}</PanelError> : null}
     </Dialog>
