@@ -399,7 +399,7 @@
     "1st": "1-й",
     "1st level is always the hit die's highest face plus Constitution.": "На 1-м уровне всегда берётся максимальное значение кости хитов и добавляется модификатор Телосложения.",
     "1st level is the d{die}'s maximum plus Constitution": "На 1-м уровне берётся максимум d{die} плюс модификатор Телосложения",
-    "1st-level": "1-го уровня",
+    "1st-level": "1-й уровень",
     "2 or lower": "2 или ниже",
     "2 unarmed strikes": "2 безоружных удара",
     "2. Prepare from it": "2. Подготовьте заклинания из книги",
@@ -3956,7 +3956,7 @@
     "Holds the number of shots in brackets; once they are spent, an action reloads it.": "Вмещает указанное в скобках число выстрелов; после их расходования перезарядка требует действия.",
     "Holo tile, chrome partitions, coolant, server racks.": "Голографическая плитка, хромированные перегородки, охлаждающая жидкость, серверные стойки.",
     "Holy light and searing brilliance: celestials, clerics' spells, the sun.": "Священный свет и обжигающее сияние: небожители, заклинания жрецов и солнце.",
-    "Home": "Главная",
+    "Home": "Основной реалм",
     "Home in play": "Дом в игровом мире",
     "Homebrew": "Авторские материалы",
     "Homebrew monsters": "Авторские чудовища",
@@ -4881,7 +4881,7 @@
     "Magic item": "Магический предмет",
     "Magic with no place on the body": "Магия без определённого места на теле",
     "Magical": "Магическая",
-    "Magical Tinkering": "Магическая возня",
+    "Magical Tinkering": "Магические поделки",
     "Magical darkness": "Магическая темнота",
     "Main menu": "Главное меню",
     "Make a battle map": "Создать боевую карту",
@@ -5161,7 +5161,7 @@
     "Mystery": "Детектив",
     "NPC": "НПС",
     "NPC roster": "Список NPC",
-    "NPCs": "НПС",
+    "NPCs": "Непись",
     "NPCs & agendas": "NPC и их планы",
     "NPCs remember how each character treated them": "NPC помнят, как каждый персонаж к ним относился",
     "NPCs the party stops mentioning are archived so they do not crowd out the ones in play, and the party lead can see exactly what the GM was sent on the last turn, plus anything the budget cut, in the Context tab.": "NPC, о которых группа давно не упоминала, архивируются, чтобы не вытеснять активных. Ведущий группы может посмотреть на вкладке «Контекст», что именно передавалось мастеру в последнем ходе и что было исключено из-за ограничения контекста.",
@@ -6733,7 +6733,7 @@
     "Port and address changes apply the next time somebody joins a call, once nobody is connected. No server restart needed.": "Изменения порта и адреса вступят в силу при следующем подключении к разговору, когда все текущие участники отключатся. Перезапуск сервера не требуется.",
     "Portal": "Портал",
     "Portal to {realm}": "Портал → {realm}",
-    "Portent": "Предзнаменование",
+    "Portent": "Знамение",
     "Portent can be used here on an ability check or a saving throw.": "«Знамение» здесь можно использовать для проверки характеристики или спасброска.",
     "Portent, instead of rolling:": "Предзнаменование вместо броска:",
     "Portrait": "Портретный",
@@ -8689,7 +8689,7 @@
     "Test microphone": "Проверить микрофон",
     "Test narration": "Проверить озвучивание",
     "Test the table": "Проверить игру",
-    "Test {name}": "Проверить {name}",
+    "Test {name}": "Проверить «{name}»",
     "Tested": "Проверено",
     "Tested here {date}: failed ({reasons}).": "Проверено здесь {date}: ошибка ({reasons}).",
     "Tested here {date}: runs the storyteller loop.": "Проверено здесь {date}: выполняет цикл повествования.",
@@ -8931,7 +8931,7 @@
     "The SRD's exception, the GM's call: a circlet under a helmet, two cloaks layered.": "Исключение из SRD, на усмотрение Мастера: обруч под шлемом, два плаща один поверх другого.",
     "The Salt Wharf": "Соляная пристань",
     "The Saltmarch campaign, Session zero prep...": "Кампания «Солёные топи», подготовка к нулевой сессии…",
-    "The Silent Bell of Marrow's Crossing": "Безмолвный колокол Марроу-Кроссинга",
+    "The Silent Bell of Marrow's Crossing": "Безмолвный колокол Переправы Марроу",
     "The Storyteller": "Сказитель",
     "The Sunken Vault": "Затонувшее хранилище",
     "The Trickster": "Плут",
@@ -13849,7 +13849,261 @@
     "Honeycomb": "Медовые соты",
     "Familiar": "Фамильяр",
     "Animal companion": "Звериный спутник",
-    "Drake companion": "Спутник-дрейк"
+    "Drake companion": "Спутник-дрейк",
+    "Invalid style choice.": "Выбран недопустимый стиль.",
+    "That style is no longer available.": "Этот стиль больше недоступен.",
+    "Name a look (feminine, masculine or neutral) and a picture, or none to take it away.": "Укажите облик (женский, мужской или нейтральный) и изображение. Чтобы убрать изображение, оставьте его пустым.",
+    "Name the look to paint: feminine, masculine or neutral.": "Укажите облик для изображения: женский, мужской или нейтральный.",
+    "This server has no image model to paint with. Upload a picture instead.": "На сервере не настроена модель генерации изображений. Загрузите готовое изображение.",
+    "Other ways to draw the board come from addons. Opens Admin > Addons.": "Дополнения позволяют изменить вид игрового поля. Откроется раздел «Администратор» → «Дополнения».",
+    "This map has no painted picture to share.": "У этой карты нет изображения, которым можно поделиться.",
+    "The battle map": "Боевая карта",
+    "Hidden from players: {state}": "Скрыто от игроков: {state}",
+    "Share the map as a picture": "Поделиться изображением карты",
+    "Make a picture of this character to post or send": "Создать изображение персонажа для публикации или отправки",
+    "Send this character sheet's PDF to another app or your Discord": "Отправить лист персонажа в формате PDF в другое приложение или на ваш канал в Discord",
+    "Share PDF": "Поделиться PDF",
+    "Could not save the channel.": "Не удалось сохранить канал.",
+    "Connected. Session recaps will be posted to this channel.": "Канал подключён. После каждой сессии здесь будет публиковаться её краткий пересказ.",
+    "Sent a test post. Look for it in the channel.": "Пробное сообщение отправлено. Проверьте, появилось ли оно в канале.",
+    "The test post did not go through.": "Не удалось отправить пробное сообщение.",
+    "Could not remove the channel.": "Не удалось отключить канал.",
+    "Removed. Nothing more is posted to Discord.": "Канал отключён. Сообщения в Discord больше не отправляются.",
+    "Last post went through: {when}.": "Последняя публикация отправлена: {when}.",
+    "Last post did not go through ({when}): {error}": "Не удалось отправить последнюю публикацию ({when}): {error}",
+    "Discord did not take the post.": "Discord отклонил публикацию.",
+    "Discord channel": "Канал Discord",
+    "Paste a channel webhook: in Discord, open the channel's settings, Integrations, Webhooks, New Webhook, Copy Webhook URL. Session recaps are posted there when a session ends, and players can send their share cards to it.": "Вставьте адрес вебхука канала. В Discord откройте настройки канала, выберите «Интеграции» → «Вебхуки» → «Создать вебхук» → «Копировать URL вебхука». После каждой сессии в канале будет публиковаться её краткий пересказ. Игроки также смогут отправлять туда карточки из игры.",
+    "Paste a new webhook to replace it": "Вставьте новый адрес вебхука, чтобы заменить прежний",
+    "Paste the webhook address": "Вставьте адрес вебхука",
+    "Send a test post": "Отправить пробное сообщение",
+    "Hidden from players": "Скрыто от игроков",
+    "Now tap the tile it stands on. Only you see it until you reveal it from its token.": "Теперь коснитесь клетки, на которой стоит существо. Его видите только вы, пока не откроете его игрокам через меню жетона.",
+    "Your book is downloading. {count} pictures stayed out: missing on disk or over the size caps.": "Книга скачивается. Пропущено изображений: {count}. Файлы отсутствуют на диске или превышают допустимый размер.",
+    "Your book is downloading.": "Книга скачивается.",
+    "Download a PDF book": "Скачать книгу в формате PDF",
+    "The PDF book lays this workshop out like a published adventure, with its pictures: a cover, the story as numbered scenes, the cast, handouts, tables, every creature's statistics, pregens and maps. Anyone can read or print it without this app.": "В PDF эта мастерская оформлена как готовое приключение с иллюстрациями. В книгу входят обложка, сюжет с нумерацией сцен, действующие лица, раздаточные материалы, таблицы, характеристики всех существ, готовые персонажи и карты. Книгу можно читать и печатать без приложения.",
+    "Share the fight summary": "Поделиться итогами боя",
+    "This one stays hidden from the players until you reveal it from its token.": "Игроки не увидят это существо, пока вы не откроете его через меню жетона.",
+    "Our world so far": "Наш мир к этому моменту",
+    "The players do not see this pin. Tap it again with Add pin to show it to them.": "Игроки не видят эту метку. Чтобы показать её, выберите «Добавить метку» и снова коснитесь метки.",
+    "Everyone at the table sees this pin.": "Эту метку видят все участники игры.",
+    "Change the pin": "Изменить метку",
+    "Save the pin": "Сохранить метку",
+    "{miles} miles": "Расстояние в милях: {miles}",
+    "Usual": "Обычная",
+    "Perilous": "Опасная",
+    "Share this roll": "Поделиться броском",
+    "Post a recap of this session to our Discord": "Отправить краткий пересказ этой сессии в наш Discord",
+    "Make a picture of this chapter to post or send": "Создать изображение главы для публикации или отправки",
+    "Send this character sheet's PDF to another app": "Отправить лист персонажа в формате PDF в другое приложение",
+    "Optional extras, like other ways to draw the board.": "Необязательные дополнения, например другие способы отображения игрового поля.",
+    "An OpenAI-compatible API key": "Ключ API сервиса, совместимого с OpenAI",
+    "Pick your provider (OpenAI, OpenRouter, Groq, DeepSeek and more) and paste its key. No GPU needed; each turn is billed to the key.": "Выберите провайдера (OpenAI, OpenRouter, Groq, DeepSeek или другого) и вставьте его ключ. Видеокарта не нужна. Плата за каждый ход списывается со счёта, к которому привязан ключ.",
+    "Another provider": "Другой провайдер",
+    "Your provider's API key": "Ключ API вашего провайдера",
+    "The fight's numbers": "Статистика боя",
+    "Played out {count} times": "Смоделировано боёв: {count}",
+    "The party loses": "Отряд проигрывает",
+    "Playing it out...": "Моделируем бой…",
+    "as played. By the XP budget: {word}.": "по результатам моделирования. По бюджету опыта: {word}.",
+    "A table would refuse to start this fight for this party: it is past what this workshop's difficulty allows. Use fewer or weaker foes, or test a larger party.": "Игра не позволит начать такой бой с этим отрядом. Его сложность превышает предел, заданный в мастерской. Уменьшите число противников, выберите более слабых или попробуйте отряд побольше.",
+    "the party wins": "отряд побеждает",
+    "someone drops": "кто-то теряет все хиты",
+    "a hero dies": "герой погибает",
+    "most {low} to {high}": "обычно от {low} до {high}",
+    "A won fight leaves them {hp} of the hit points they came in with.": "После победы у отряда остаётся {hp} от числа хитов в начале боя.",
+    "A won fight leaves them {hp} of the hit points they came in with, and spends {slots} of their spell slots.": "После победы у отряда остаётся {hp} от числа хитов в начале боя. За бой отряд расходует {slots} ячеек заклинаний.",
+    "Most at risk: {list}.": "Больше всех рискуют: {list}.",
+    "{name} ({role}) drops in {share}": "{name} ({role}) теряет все хиты в {share} боёв",
+    "If fewer or more heroes turn up": "Если придёт меньше или больше героев",
+    "Wins": "Победы",
+    "Drops": "0 хитов",
+    "Deaths": "Гибель",
+    "Plays as": "Угроза",
+    "(this workshop's)": "(здесь)",
+    "Played by plain tactics: focus the weakest foe, pick up the fallen, spend spells when they matter. No movement, cover, reactions, conditions or spells that do not deal damage or heal, so a real party usually does a little better.": "В модели герои действуют просто. Они сосредотачивают атаки на самом слабом противнике, помогают павшим и применяют заклинания в решающие моменты. Модель не учитывает перемещение, укрытия, реакции, состояния и заклинания, которые не наносят урон и не исцеляют. Поэтому настоящий отряд обычно справляется немного лучше.",
+    "Play this creature against a party on a table only you can see, with no prepared fight written for it. You play the party, each hero on their own turn.": "Испытайте это существо в бою против отряда за отдельным столом, который видите только вы. Заранее готовить бой не нужно. Вы управляете каждым героем отряда в его ход.",
+    "One fewer": "На одно меньше",
+    "One more": "На одно больше",
+    "How they start": "Состояние в начале боя",
+    "Fresh": "Полны сил",
+    "Every hit point, spell slot and use in hand, as the first fight of the day.": "Все хиты, ячейки заклинаний и использования способностей в запасе, как перед первым боем за день.",
+    "After a short rest": "После короткого отдыха",
+    "One fight behind them: three quarters of their hit points, a third of their spell slots spent, short-rest features back.": "Позади один бой. Осталось три четверти хитов, израсходована треть ячеек заклинаний. Способности, восстанавливающиеся после короткого отдыха, снова доступны.",
+    "Worn down": "Измотаны",
+    "Two or three fights in with no rest: half their hit points, two thirds of their slots and uses spent.": "Позади два или три боя без отдыха. Осталась половина хитов, израсходовано две трети ячеек заклинаний и использований способностей.",
+    "Feminine": "Женский",
+    "Masculine": "Мужской",
+    "feminine": "женское",
+    "masculine": "мужское",
+    "Name the species and keep it first: the painter reads the species as it is kept.": "Сначала назовите и сохраните вид: при создании изображения используются сохранённые сведения о виде.",
+    "Could not reach the server. Nothing is painting; try again.": "Не удалось связаться с сервером. Генерация изображения не началась; попробуйте ещё раз.",
+    "The character builder shows the face that matches a hero's gender, and a hero with no portrait of their own wears it on the board and at the table. One face serves every hero of the species.": "Конструктор показывает портрет, соответствующий полу героя. Если у героя нет собственного портрета, этот портрет используется на поле и за игровым столом. Он общий для всех героев этого вида.",
+    "Replace the {look} face": "Заменить портрет ({look} лицо)",
+    "Upload a {look} face": "Загрузить портрет ({look} лицо)",
+    "Painting the {look} face": "Создаётся портрет ({look} лицо)",
+    "Paint a {look} face": "Создать портрет ({look} лицо)",
+    "Take away the {look} face": "Убрать портрет ({look} лицо)",
+    "The painting failed. Try again.": "Не удалось создать изображение. Попробуйте ещё раз.",
+    "Painting faces needs an image model, which an admin adds under Admin > Image generation. Uploads work without one.": "Для создания портретов нужна модель изображений, которую администратор добавляет в разделе «Администрирование → Генерация изображений». Загружать готовые портреты можно и без модели.",
+    "What they look like": "Внешность",
+    "Ash-grey skin, hollow silver eyes, long and gaunt, frost in the hair.": "Пепельно-серая кожа, впалые серебристые глаза, высокий худощавый силуэт, иней в волосах.",
+    "For the painter, a line or two: skin, eyes, build, what marks them. Painted faces of this species, and of heroes built on it, start from these words; without them the description is read.": "Пара строк для создания изображения: кожа, глаза, телосложение и отличительные черты. Эти сведения используются для портретов вида и его героев. Если поле пустое, используется описание.",
+    "The {look} face": "Портрет ({look} лицо)",
+    "Picture and caption copied. Paste them into a Discord channel.": "Изображение и подпись скопированы. Вставьте их в канал Discord.",
+    "Picture and caption copied. Paste them into your {platform} post.": "Изображение и подпись скопированы. Вставьте их в публикацию на платформе {platform}.",
+    "Picture copied. Paste it into your {platform} post.": "Изображение скопировано. Вставьте его в публикацию на платформе {platform}.",
+    "Picture saved as {name}. Attach it to your {platform} post.": "Изображение сохранено под именем {name}. Прикрепите его к публикации на платформе {platform}.",
+    "File saved as {name}. Attach it to your {platform} message.": "Файл сохранён под именем {name}. Прикрепите его к сообщению на платформе {platform}.",
+    "Picture saved as {name} and caption copied. Attach the picture to your {platform} post and paste the caption.": "Изображение сохранено под именем {name}, подпись скопирована. Прикрепите изображение к публикации на платформе {platform} и вставьте подпись.",
+    "Picture saved and caption copied. {platform} posts from its phone app: open it, pick the picture and paste the caption.": "Изображение сохранено, подпись скопирована. Для публикации откройте мобильное приложение {platform}, выберите изображение и вставьте подпись.",
+    "Shared. The caption is copied too, to paste into your post.": "Отправлено. Подпись тоже скопирована, её можно вставить в публикацию.",
+    "Shared.": "Отправлено.",
+    "Type your Mastodon server, like mastodon.social.": "Укажите сервер Mastodon, например mastodon.social.",
+    "Post": "Пост",
+    "Wide": "Широкий",
+    "Preview of the picture to share": "Предпросмотр изображения для отправки",
+    "Drawing the picture": "Рисуем изображение",
+    "Making the file…": "Готовим файл…",
+    "{size} KB, ready to share": "{size} КБ, можно отправлять",
+    "Post for a feed, Story for a phone screen, Wide for a link preview.": "«Пост» для ленты, «История» для экрана телефона, «Широкий» для предпросмотра ссылки.",
+    "Optional. Drawn on the picture and starts the post.": "Необязательно. Заголовок появится на изображении и в начале публикации.",
+    "Optional. Starts the post and names the file.": "Необязательно. Заголовок станет именем файла и появится в начале публикации.",
+    "Remove tag {tag}": "Удалить тег {tag}",
+    "Type a tag, then Enter": "Введите тег и нажмите Enter",
+    "Suggested tags": "Предлагаемые теги",
+    "Optional. Tags go in the post's text, not on the picture.": "Необязательно. Теги появятся только в тексте публикации.",
+    "Post to": "Где опубликовать",
+    "Post to {platform}": "Опубликовать на платформе {platform}",
+    "Your Mastodon server": "Ваш сервер Mastodon",
+    "Opens the site with your caption written in, and puts the picture on your clipboard (or saves it) to paste into the post.": "Откроется сайт с готовой подписью. Изображение скопируется в буфер обмена или сохранится на устройстве, чтобы вы могли добавить его в публикацию.",
+    "Opens the app with your caption written in, and saves the file to attach.": "Откроется приложение с готовой подписью. Файл сохранится на устройстве, чтобы вы могли прикрепить его.",
+    "Saved as {name}.": "Сохранено под именем {name}.",
+    "Picture copied.": "Изображение скопировано.",
+    "This device would not copy the picture. Save it instead.": "На этом устройстве не удалось скопировать изображение. Сохраните его в файл.",
+    "Copy picture": "Копировать изображение",
+    "Caption copied.": "Подпись скопирована.",
+    "The caption could not be copied.": "Не удалось скопировать подпись.",
+    "Copy caption": "Копировать подпись",
+    "Posted to your Discord channel.": "Опубликовано в вашем канале Discord.",
+    "Send to our Discord": "Отправить в наш Discord",
+    "Share this as a picture": "Поделиться в виде изображения",
+    "Share: make a picture of this (or your selected text) to post or send": "Создать изображение из этого фрагмента или выделенного текста для публикации или отправки",
+    "Share this picture": "Поделиться изображением",
+    "A scene": "Сцена",
+    "{feat}: the attack roll at disadvantage, +{damage} damage.": "{feat}: бросок атаки с помехой, +{damage} к урону.",
+    "{feat}: {toHit} to hit, +{damage} damage on this attack.": "{feat}: {toHit} к попаданию, +{damage} к урону этой атаки.",
+    "Lucky": "Везучий",
+    "Spend a luck point: roll an extra d20 and keep the best.": "Потратьте единицу удачи, бросьте ещё одну d20 и выберите лучший результат.",
+    "{name} has no luck point left. They come back after a long rest.": "У персонажа {name} не осталось единиц удачи. Они восстанавливаются после продолжительного отдыха.",
+    "Stunning Sniper": "Ошеломляющий стрелок",
+    "On a critical hit: stunned until the start of your next turn, instead of double damage.": "При критическом попадании вместо удвоенного урона цель становится ошеломлённой до начала вашего следующего хода.",
+    "I try to grapple {who}{bonus}.": "Пытаюсь схватить цель «{who}»{bonus}.",
+    "I shove {who}{bonus}.": "Толкаю цель «{who}»{bonus}.",
+    "Defeated": "Побеждено",
+    "Damage dealt": "Нанесено урона",
+    "Damage taken": "Получено урона",
+    "Healed": "Восстановлено хитов",
+    "Natural 20s": "Натуральные 20",
+    "Hero of the fight: {name}": "Герой боя: {name}",
+    "Against": "Против",
+    "It worked.": "Успех.",
+    "It did not go well.": "Неудача.",
+    "Homebrew creature": "Авторское существо",
+    "Made by {name}": "Автор: {name}",
+    "A new theme": "Новая тема",
+    "Start from any built-in theme. Yours begins as a copy of it, and you change only what you like.": "Возьмите за основу любую встроенную тему. Вы получите её копию и сможете изменить только то, что захотите.",
+    "After the Attack action with a glaive, halberd, pike, quarterstaff or spear: the butt end, 1d4 bludgeoning, as a bonus action.": "После действия «Атака» с глефой, алебардой, пикой, боевым посохом или копьём можно бонусным действием ударить другим концом оружия и нанести 1d4 дробящего урона.",
+    "After the Attack action with a one-handed weapon: a hand crossbow shot as a bonus action.": "После действия «Атака» с одноручным оружием можно бонусным действием выстрелить из ручного арбалета.",
+    "After a melee critical hit or a kill this turn: one melee weapon attack as a bonus action.": "После критического попадания в ближнем бою или убийства в этот ход можно бонусным действием совершить одну рукопашную атаку оружием.",
+    "After a Dash: one melee weapon attack as a bonus action, +5 damage when you ran at least 10 feet straight at the target.": "После Рывка можно бонусным действием совершить одну рукопашную атаку оружием. Если вы пробежали прямо к цели не менее 10 футов, добавьте 5 к урону.",
+    "Sharpshooter": "Меткий стрелок",
+    "Powerful Attacker": "Мощный нападающий",
+    "Deadeye": "Меткий глаз",
+    "Polearm Master's butt-end strike follows an Attack action with a glaive, halberd, pike, quarterstaff or spear.": "«Мастер древкового оружия» позволяет ударить другим концом оружия после действия «Атака» с глефой, алебардой, пикой, боевым посохом или копьём.",
+    "Crossbow Expert's hand crossbow shot follows an Attack action with a one-handed weapon, with a hand crossbow in hand.": "«Эксперт в арбалетах» позволяет выстрелить из ручного арбалета после действия «Атака» с одноручным оружием. Для этого нужно держать ручной арбалет в руке.",
+    "Charger's bonus attack follows a Dash this turn.": "«Налётчик» позволяет атаковать бонусным действием после Рывка в этот ход.",
+    "Great Weapon Master's bonus attack follows a melee critical hit or a kill on this turn.": "«Мастер большого оружия» позволяет атаковать бонусным действием после критического попадания в ближнем бою или убийства в этот ход.",
+    "From the table": "За игровым столом",
+    "A scene from {campaign}": "Сцена из кампании «{campaign}»",
+    "{class}, level {level}": "{class}, уровень {level}",
+    "Reached level {level}": "Достигнут уровень {level}",
+    "Legendary find": "Легендарная находка",
+    "Magic item found": "Найден магический предмет",
+    "Treasure found": "Найдено сокровище",
+    "Found by {name}": "Кто нашёл: {name}",
+    "Fallen": "Гибель персонажа",
+    "Where we've been": "Где мы побывали",
+    "{n}% explored": "Исследовано {n}%",
+    "{attitude} to the party": "Отношение к отряду: {attitude}",
+    "Personality:": "Характер:",
+    "Wants:": "Цели:",
+    "Ties:": "Связи:",
+    "In a fight:": "В бою:",
+    "Cast of Characters": "Действующие лица",
+    "Members:": "Участники:",
+    "Lore and Handouts": "Сведения о мире и раздаточные материалы",
+    "For the GM": "Для ГМ",
+    "What the players may read for themselves: show or print these when the story reaches them.": "Эти материалы игроки могут прочитать сами. Покажите или распечатайте их в нужный момент приключения.",
+    "Tables and Shops": "Таблицы и лавки",
+    "Result": "Результат",
+    "kept by {name}": "Владелец: {name}",
+    "in {place}": "Место: {place}",
+    "Skills:": "Навыки:",
+    "Features:": "Особенности:",
+    "Spells:": "Заклинания:",
+    "Equipment:": "Снаряжение:",
+    "Appendix {letter}: {title}": "Приложение {letter}. {title}",
+    "Items, Spells and Options": "Предметы, заклинания и варианты правил",
+    "Pregenerated Characters": "Готовые персонажи",
+    "Credits": "Авторы",
+    "Written by": "Автор приключения",
+    "Homepage": "Домашняя страница",
+    "Made with Open Game Master.": "Создано в Open Game Master.",
+    "An adventure for one character of level {level}": "Приключение для одного персонажа {level}-го уровня",
+    "An adventure for {size} characters of level {level}": "Приключение для группы из {size} персонажей {level}-го уровня",
+    "Made with Open Game Master": "Создано в Open Game Master",
+    "If {condition}: {scene}": "Если {condition}: {scene}",
+    "Or: {scene}": "Или: {scene}",
+    "Only if {condition}: {scene}": "Только если {condition}: {scene}",
+    "Perhaps: {scene}": "Возможное продолжение: {scene}",
+    "Then: {scene}": "Затем: {scene}",
+    "Creatures:": "Существа:",
+    "Difficulty:": "Сложность:",
+    "{difficulty} for {party} ({xp} XP)": "{difficulty} для {party} ({xp} ед. опыта)",
+    "one character of level {level}": "одного персонажа {level}-го уровня",
+    "{size} characters of level {level}": "группы из {size} персонажей {level}-го уровня",
+    "Battlefield:": "Поле боя:",
+    "Part of {place}": "Часть локации «{place}»",
+    "Leads to:": "Переходы:",
+    "Where:": "Где:",
+    "Who:": "Кто:",
+    "For the GM only": "Только для ГМ",
+    "Introduction": "Введение",
+    "Running this adventure": "Как провести приключение",
+    "The scenes are numbered. Each one ends with where the story can go next, and every creature's statistics are in the appendix.": "Сцены пронумерованы. В конце каждой указаны возможные пути развития сюжета. Характеристики всех существ приведены в приложении.",
+    "Ready-made characters are at the back of the book for players who want to start at once.": "В конце книги есть готовые персонажи для тех, кто хочет сразу начать игру.",
+    "Adventure Hooks": "Завязки приключения",
+    "House Rules": "Домашние правила",
+    "The Adventure": "Приключение",
+    "More Places": "Другие места",
+    "More Encounters": "Другие столкновения",
+    "page {page}": "стр. {page}",
+    "Saving Throws": "Спасброски",
+    "Damage Vulnerabilities": "Уязвимость к урону",
+    "Damage Resistances": "Сопротивление урону",
+    "Damage Immunities": "Иммунитет к урону",
+    "Condition Immunities": "Иммунитет к состояниям",
+    "Bonus Actions": "Бонусные действия",
+    "Legendary Actions": "Легендарные действия",
+    "Lair Actions": "Действия логова",
+    "I trade accuracy for damage on it.": "Жертвую точностью ради урона.",
+    "I spend a luck point on it.": "Трачу единицу удачи.",
+    "If it is a critical hit, I stun them instead of doubling the damage.": "При критическом попадании ошеломляю цель вместо удвоения урона.",
+    "Tavern Brawler's grapple follows a hit with an unarmed strike or an improvised weapon this turn.": "«Драчун» позволяет совершить захват после попадания безоружным ударом или импровизированным оружием в этот ход.",
+    "Shield Master's shove follows the Attack action, with a shield on your arm.": "«Мастер щитов» позволяет толкнуть цель после действия «Атака», если вы держите щит.",
+    "Charger's shove follows a Dash this turn.": "«Налётчик» позволяет толкнуть цель после Рывка в этот ход."
   },
   "contexts": {
     "Surface": {
@@ -13908,10 +14162,10 @@
       "builder.persona.suggestion": "Добрый незнакомец однажды накормил меня, и я хочу его найти."
     },
     "A lord took everything from my family, and I will see it returned.": {
-      "builder.persona.suggestion": "Лорд отнял у моей семьи всё, и я добьюсь, чтобы это вернули."
+      "builder.persona.suggestion": "Знатный господин отнял у моей семьи всё, и я добьюсь возвращения."
     },
     "A rival house wronged mine, and I will see it humbled.": {
-      "builder.persona.suggestion": "Соперничающий дом обидел мой, и я добьюсь, чтобы его унизили."
+      "builder.persona.suggestion": "Другой знатный дом обидел мой, и я добьюсь его унижения."
     },
     "A rival performer stole my best work, and I want it back.": {
       "builder.persona.suggestion": "Соперник-артист украл моё лучшее творение, и я хочу вернуть его."
@@ -13920,7 +14174,7 @@
       "builder.persona.suggestion": "Соперничающий храм оклеветал мой, и я восстановлю его доброе имя."
     },
     "A servant raised me more than my parents did, and I would do anything for them.": {
-      "builder.persona.suggestion": "Слуга растил меня больше, чем родители, и я сделаю для него всё."
+      "builder.persona.suggestion": "Меня воспитал скорее слуга, чем родители. Ради него я сделаю всё."
     },
     "AI companion": {
       "table.party.companion": "ИИ-спутник"
@@ -13970,7 +14224,7 @@
       "builder.lineage.trait": "Агрессивный (бонусное действие: переместиться на расстояние до вашей скорости к видимому враждебному существу)"
     },
     "Ambition. I will make something of myself, whatever it takes. (Any)": {
-      "builder.persona.suggestion": "Амбиции. Я добьюсь своего, чего бы это ни стоило. (Любое)"
+      "builder.persona.suggestion": "Честолюбие. Я добьюсь успеха любой ценой. (Любое)"
     },
     "Ambition. One day I will run the guild. (Evil)": {
       "builder.persona.suggestion": "Амбиции. Однажды я возглавлю гильдию. (Злое)"
@@ -13985,7 +14239,7 @@
       "builder.persona.suggestion": "Враг из моего прошлого охотится за мной."
     },
     "An innocent died because of a job I did, and I hide it.": {
-      "builder.persona.suggestion": "Невинный человек погиб из-за моей работы, и я скрываю это."
+      "builder.persona.suggestion": "Из-за моего дела погиб невиновный, и я скрываю это."
     },
     "An officer sent us into a slaughter, and I will see them answer for it.": {
       "builder.persona.suggestion": "Офицер отправил нас на бойню, и я добьюсь, чтобы он ответил за это."
@@ -13997,7 +14251,7 @@
       "appearance.theme.woodland": "Древний лес"
     },
     "Applause is the best thing in the world, and silence the worst.": {
-      "builder.persona.suggestion": "Аплодисменты лучшее, что есть на свете, а тишина худшее."
+      "builder.persona.suggestion": "Нет ничего лучше аплодисментов и ничего хуже тишины."
     },
     "Aquan": {
       "sheet.training.language": "Акван"
@@ -14023,13 +14277,13 @@
       "builder.lineage.trait": "Знания изобретателя"
     },
     "Assist for stat blocks, DCs and odds. Combat, Party, World, Social, Story and Table for every ruling the engine can apply. Maps, Cast, Bestiary, Storyboard and Tables for prep.": {
-      "tour": "Помощь для блоков характеристик, Сл и шансов. Бой, Отряд, Мир, Общение, История и Стол для каждого решения, которое может применить движок. Карты, Персонажи, Бестиарий, Раскадровка и Таблицы для подготовки."
+      "tour": "Раздел помощи предлагает блоки характеристик, сложности и вероятности. Разделы боя, отряда, мира, социальных взаимодействий, сюжета и игрового стола содержат все решения, которые поддерживает движок. Карты, персонажи, бестиарий, раскадровка и таблицы служат для подготовки."
     },
     "Athletics proficiency": {
       "builder.lineage.trait": "Владение Атлетикой"
     },
     "Athletics proficiency (Natural Athlete)": {
-      "builder.lineage.trait": "Владение Атлетикой (Прирождённый атлет)"
+      "builder.lineage.trait": "Владение Атлетикой (Природный атлет)"
     },
     "Auran": {
       "sheet.training.language": "Ауран"
@@ -14044,10 +14298,10 @@
       "table.sheet.backstory": "Предыстория персонажа"
     },
     "Balance. Extremes break things; the middle path holds. (Neutral)": {
-      "builder.persona.suggestion": "Баланс. Крайности всё ломают, а золотая середина держится. (Нейтральное)"
+      "builder.persona.suggestion": "Равновесие. Крайности разрушают, а срединный путь сохраняет. (Нейтральный)"
     },
     "Because you narrate out loud, jot a line or two here every so often. Beats are what chapter summaries, recaps and the exported story are built from. Draft it for me writes one from the recent play.": {
-      "tour": "Раз вы рассказываете вслух, время от времени записывайте здесь строку-другую. Из этих эпизодов строятся резюме глав, пересказы и экспортируемая история. Кнопка «Составить черновик» напишет один из недавней игры."
+      "tour": "Поскольку вы рассказываете вслух, время от времени записывайте здесь пару строк. Из этих записей создаются итоги глав, краткие пересказы и экспорт истории. Кнопка подготовки черновика предлагает запись по недавним событиям."
     },
     "Bite": {
       "builder.lineage.trait": "Укус"
@@ -14089,7 +14343,7 @@
       "builder.lineage.trait": "Зов волны"
     },
     "Call to the Wave (shape water, then create or destroy water 1/long rest from 3rd level)": {
-      "builder.lineage.trait": "Зов волны (формирование воды, затем с 3-го уровня создание или уничтожение воды 1 раз за продолжительный отдых)"
+      "builder.lineage.trait": "Зов волны (придание воде формы, затем с 3-го уровня создание или уничтожение воды 1 раз за продолжительный отдых)"
     },
     "Callings of {pack}": {
       "builder.group.callingsOf": "Призвания из {pack}"
@@ -14143,7 +14397,7 @@
       "setup.ready.change": "Изменить"
     },
     "Change. Life is a river, and I go where it carries me. (Chaotic)": {
-      "builder.persona.suggestion": "Перемены. Жизнь река, и я иду туда, куда она несёт. (Хаотичное)"
+      "builder.persona.suggestion": "Перемены. Жизнь подобна реке, и я плыву по течению. (Хаотичный)"
     },
     "Change. The city's rich should know what hunger feels like. (Chaotic)": {
       "builder.persona.suggestion": "Перемены. Городские богачи должны узнать, что такое голод. (Хаотичное)"
@@ -14164,7 +14418,7 @@
       "builder.lineage.trait": "Натиск"
     },
     "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)": {
-      "builder.lineage.trait": "Натиск (после бега на 30 футов прямо к существу и попадания по нему оружием ближнего боя, бонусным действием атака Копытами по нему)"
+      "builder.lineage.trait": "Натиск (после перемещения по прямой на 30 футов к существу и попадания по нему оружием ближнего боя, бонусным действием атака Копытами по нему)"
     },
     "Choose a language...": {
       "builder.feats.chooseLanguage": "Выберите язык…"
@@ -14189,7 +14443,7 @@
       "builder.lineage.trait": "Сопротивление холоду"
     },
     "Comfort. A soft bed and a full purse are worth a few lies. (Neutral)": {
-      "builder.persona.suggestion": "Комфорт. Мягкая постель и полный кошелёк стоят нескольких лжей. (Нейтральное)"
+      "builder.persona.suggestion": "Удобство. Мягкая постель и полный кошель стоят нескольких выдумок. (Нейтральный)"
     },
     "Common": {
       "sheet.training.language": "Общий"
@@ -14204,10 +14458,10 @@
       "builder.persona.suggestion": "Сострадание. Моя вера ничего не стоит, если я пройду мимо нуждающегося. (Доброе)"
     },
     "Constructed Resilience": {
-      "builder.lineage.trait": "Стойкость конструкта"
+      "builder.lineage.trait": "Созданная стойкость"
     },
     "Constructed Resilience (no need to eat, drink or sleep; immune to disease, poison and magical sleep)": {
-      "builder.lineage.trait": "Стойкость конструкта (не нужно есть, пить и спать; иммунитет к болезням, яду и магическому сну)"
+      "builder.lineage.trait": "Созданная стойкость (не нужны еда, питьё и сон; иммунитет к болезням, яду и магическому сну)"
     },
     "Control Air and Water": {
       "builder.lineage.trait": "Власть над воздухом и водой"
@@ -14234,10 +14488,10 @@
       "table.hand.preview.cover": "Обложка"
     },
     "Craft. A con done well is a work of art. (Any)": {
-      "builder.persona.suggestion": "Мастерство. Хорошо проведённая афера произведение искусства. (Любое)"
+      "builder.persona.suggestion": "Мастерство. Для меня хорошая афера сродни произведению искусства. (Любое)"
     },
     "Crew. We live or drown together. (Lawful)": {
-      "builder.persona.suggestion": "Команда. Мы живём или тонем вместе. (Законное)"
+      "builder.persona.suggestion": "Команда. Мы живём или тонем вместе. (Законопослушный)"
     },
     "Crowds and noise wear on me quickly.": {
       "builder.persona.suggestion": "Толпа и шум быстро утомляют меня."
@@ -14246,10 +14500,10 @@
       "world.type": "Культура"
     },
     "Cunning Artisan": {
-      "builder.lineage.trait": "Хитрый мастер"
+      "builder.lineage.trait": "Хитрый ремесленник"
     },
     "Cunning Artisan (on a short rest, shape a shield, a club, a javelin or darts from the bone and hide of a slain creature)": {
-      "builder.lineage.trait": "Хитрый мастер (во время короткого отдыха изготовить щит, дубинку, метательное копьё или дротики из костей и шкуры убитого существа)"
+      "builder.lineage.trait": "Хитрый ремесленник (во время короткого отдыха создайте щит, дубинку, метательное копьё или дротики из костей и шкуры убитого существа)"
     },
     "Custom": {
       "creator.genre.custom": "Свои настройки"
@@ -14289,7 +14543,7 @@
       "world.type": "Божество"
     },
     "Destiny. I was meant for something more than the fields. (Any)": {
-      "builder.persona.suggestion": "Судьба. Я создан для большего, чем поля. (Любое)"
+      "builder.persona.suggestion": "Судьба. Мне предназначено нечто большее, чем работа в полях. (Любое)"
     },
     "Devotion. The rites matter, and I will keep them even on the road. (Lawful)": {
       "builder.persona.suggestion": "Преданность. Обряды важны, и я буду соблюдать их даже в дороге. (Законное)"
@@ -14341,7 +14595,7 @@
       "builder.lineage.trait": "Магия дроу"
     },
     "Drow Magic (dancing lights cantrip)": {
-      "builder.lineage.trait": "Магия дроу (заговор «Танцующие огни»)"
+      "builder.lineage.trait": "Магия дроу (заговор пляшущие огоньки)"
     },
     "Dueling": {
       "builder.fightingStyle.name": "Дуэли"
@@ -14359,7 +14613,7 @@
       "builder.lineage.trait": "Стойкость дуэргаров (преимущество против иллюзий, очарования и паралича)"
     },
     "During a fight the turn order runs along the top bar, with whoever is acting lit in gold. Select a face to open the party.": {
-      "tour": "Во время боя порядок ходов идёт по верхней панели, а тот, кто действует, подсвечен золотом. Выберите лицо, чтобы открыть отряд."
+      "tour": "Во время боя порядок ходов показан в верхней полосе, текущий участник выделен золотым. Нажмите на портрет, чтобы открыть отряд."
     },
     "Duty. My village trusted me, and I will not let them down. (Lawful)": {
       "builder.persona.suggestion": "Долг. Моя деревня доверилась мне, и я её не подведу. (Законное)"
@@ -14395,7 +14649,7 @@
       "builder.lineage.trait": "Хождение по земле"
     },
     "Earth Walk (difficult terrain of earth or stone costs no extra movement)": {
-      "builder.lineage.trait": "Хождение по земле (труднопроходимая местность из земли или камня не требует дополнительного движения)"
+      "builder.lineage.trait": "Хождение по земле (земляная и каменная труднопроходимая местность не требует дополнительного перемещения)"
     },
     "Elf Weapon Training": {
       "builder.lineage.trait": "Эльфийское оружейное обучение"
@@ -14419,13 +14673,13 @@
       "timer.held": "Ход врагов"
     },
     "Equine Build": {
-      "builder.lineage.trait": "Конское сложение"
+      "builder.lineage.trait": "Лошадиное телосложение"
     },
     "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)": {
-      "builder.lineage.trait": "Конское сложение (считаетесь на один размер больше для переноски и для веса, который можно толкать или тащить; каждый фут подъёма стоит 4 дополнительных фута)"
+      "builder.lineage.trait": "Лошадиное телосложение (для переноски груза и веса, который можно толкать или тащить, считайтесь на один размер больше; каждый фут лазания стоит на 4 фута перемещения больше)"
     },
     "Every hero's face, hit points and class, down the left of the table, the one whose turn it is glowing. Select a card to open the party.": {
-      "tour": "Лицо, хиты и класс каждого героя выстроены вдоль левого края стола; тот, чей сейчас ход, светится. Выберите карточку, чтобы открыть отряд."
+      "tour": "Слева показаны портреты, хиты и классы всех героев; текущий участник хода подсвечен. Нажмите на карточку, чтобы открыть отряд."
     },
     "Every model ODM can paint with on ComfyUI. Times are per picture once the model is loaded, timed with ODM's own portrait, creature and scene prompts at 1024 px; the first picture after switching models also loads it from disk. Add a model's files to ComfyUI, then Refresh.": {
       "admin.comfy.intro": "Все модели, с помощью которых ODM может создавать изображения в ComfyUI. Время указано для одной картинки после загрузки модели и измерено на собственных запросах ODM для портретов, существ и сцен в разрешении 1024 пикселя. При первой генерации после смены модели она также загружается с диска. Добавьте файлы модели в ComfyUI, затем нажмите «Обновить»."
@@ -14440,10 +14694,10 @@
       "table.sheet.experience": "Опыт"
     },
     "Expert Forgery": {
-      "builder.lineage.trait": "Мастер подделки"
+      "builder.lineage.trait": "Мастер подделок"
     },
     "Expert Forgery (advantage on checks to duplicate writing and craftwork)": {
-      "builder.lineage.trait": "Мастер подделки (преимущество при проверках на копирование письма и ремесленных изделий)"
+      "builder.lineage.trait": "Мастер подделок (преимущество на проверки для копирования письмен и изделий)"
     },
     "Expression. Art should say what others are afraid to. (Chaotic)": {
       "builder.persona.suggestion": "Самовыражение. Искусство должно говорить то, что другие боятся сказать. (Хаотичное)"
@@ -14480,10 +14734,10 @@
       "builder.levels.features": "Особенности"
     },
     "Feline Agility": {
-      "builder.lineage.trait": "Кошачья ловкость"
+      "builder.lineage.trait": "Кошачье проворство"
     },
     "Feline Agility (double your speed for a turn, refreshed by not moving)": {
-      "builder.lineage.trait": "Кошачья ловкость (удвоение скорости на один ход; восстанавливается, если не двигаться)"
+      "builder.lineage.trait": "Кошачье проворство (удвоение скорости на один ход; восстанавливается, когда вы не двигаетесь)"
     },
     "Festival": {
       "calendar.add": "Праздник"
@@ -14541,10 +14795,10 @@
       "builder.persona.suggestion": "Свобода. Каждый должен выбирать свою дорогу. (Хаотичное)"
     },
     "Freedom. Laws are chains made by rich people. (Chaotic)": {
-      "builder.persona.suggestion": "Свобода. Законы это цепи, выкованные богачами. (Хаотичное)"
+      "builder.persona.suggestion": "Свобода. Законы подобны цепям, выкованным богачами. (Хаотичный)"
     },
     "Freedom. Nobody gets to tell me who I am. (Chaotic)": {
-      "builder.persona.suggestion": "Свобода. Никто не вправе указывать мне, кто я. (Хаотичное)"
+      "builder.persona.suggestion": "Свобода. Никто не вправе указывать мне, кем быть. (Хаотичный)"
     },
     "Freedom. The open sea answers to no king. (Chaotic)": {
       "builder.persona.suggestion": "Свобода. Открытое море не подчиняется ни одному королю. (Хаотичное)"
@@ -14553,7 +14807,7 @@
       "builder.lineage.trait": "Друг моря"
     },
     "Friend of the Sea (share simple ideas with beasts that have a swimming speed)": {
-      "builder.lineage.trait": "Друг моря (передача простых мыслей зверям, умеющим плавать)"
+      "builder.lineage.trait": "Друг моря (обмен простыми мыслями со зверями, имеющими скорость плавания)"
     },
     "From the record": {
       "help.talking.ask.span4": "Из записи"
@@ -14633,10 +14887,10 @@
       "lead.floor.handOn": "Действие рукой в свой ход"
     },
     "Hare-Trigger": {
-      "builder.lineage.trait": "Быстрая реакция"
+      "builder.lineage.trait": "Заячья реакция"
     },
     "Hare-Trigger (add your proficiency bonus to initiative)": {
-      "builder.lineage.trait": "Быстрая реакция (добавьте бонус мастерства к инициативе)"
+      "builder.lineage.trait": "Заячья реакция (добавьте бонус мастерства к инициативе)"
     },
     "Harmony. Take only what the wild can spare. (Good)": {
       "builder.persona.suggestion": "Гармония. Бери лишь то, что дикая природа может отдать. (Доброе)"
@@ -14666,10 +14920,10 @@
       "menu.help": "Справка"
     },
     "Help and the way home": {
-      "tour": "Помощь и дорога домой"
+      "tour": "Справка и путь домой"
     },
     "Help explains every button and replays this tour. On a phone it shares the table menu with narration, sound and the rulebook. The account menu beside it holds settings, log out and, inside the app, the way back to its home screen.": {
-      "tour": "Помощь объясняет каждую кнопку и запускает этот тур заново. На телефоне она находится в меню стола вместе с рассказом, звуком и книгой правил. В меню учётной записи рядом находятся настройки, выход и, внутри приложения, возврат на его главный экран."
+      "tour": "Справка объясняет все кнопки и позволяет повторить этот тур. На телефоне она находится в меню игрового стола рядом с озвучиванием, звуком и справочником правил. Соседнее меню аккаунта содержит настройки, выход и, в приложении, возврат на главный экран."
     },
     "Hidden": {
       "quests.status.hidden": "Скрыто"
@@ -14705,7 +14959,7 @@
       "share.field.homepage": "Главная страница (необязательно)"
     },
     "Honor. My word is the one thing nobody can take from me. (Lawful)": {
-      "builder.persona.suggestion": "Честь. Моё слово единственное, что никто не может у меня отнять. (Законопослушное)"
+      "builder.persona.suggestion": "Честь. Моё слово единственное, что никто не может у меня отнять. (Законопослушный)"
     },
     "Hooves": {
       "builder.lineage.trait": "Копыта"
@@ -14729,13 +14983,13 @@
       "builder.lineage.trait": "Знания охотника"
     },
     "Hunter's Lore (two skills from Animal Handling, Nature, Perception, Stealth, Survival)": {
-      "builder.lineage.trait": "Знания охотника (два навыка из: Обращение с животными, Природа, Внимательность, Скрытность, Выживание)"
+      "builder.lineage.trait": "Знания охотника (два навыка из Ухода за животными, Природы, Внимательности, Скрытности, Выживания)"
     },
     "I always have a joke ready, especially when things look grim.": {
       "builder.persona.suggestion": "У меня всегда наготове шутка, особенно когда дела плохи."
     },
     "I always have a price in mind, even for a kindness.": {
-      "builder.persona.suggestion": "У меня всегда на уме цена, даже за доброе дело."
+      "builder.persona.suggestion": "У меня всегда есть цена, даже за добрый поступок."
     },
     "I always know where the nearest exit is.": {
       "builder.persona.suggestion": "Я всегда знаю, где ближайший выход."
@@ -14744,7 +14998,7 @@
       "builder.persona.suggestion": "Мне комфортно в долгом молчании, а другим нет."
     },
     "I am convinced I can win any fight, however bad the odds.": {
-      "builder.persona.suggestion": "Я убеждён, что выиграю любую драку, как бы плохо ни были шансы."
+      "builder.persona.suggestion": "Я уверен, что могу выиграть любой бой, как бы малы ни были шансы."
     },
     "I am curious about everything, and I ask too many questions.": {
       "builder.persona.suggestion": "Мне всё интересно, и я задаю слишком много вопросов."
@@ -14765,13 +15019,13 @@
       "builder.persona.suggestion": "С офицерами я вежлив, со всеми остальными прям."
     },
     "I am promised in marriage to someone I have never met.": {
-      "builder.persona.suggestion": "Меня обещали в жёны или мужья человеку, которого я никогда не видел."
+      "builder.persona.suggestion": "Меня обручили с человеком, которого я никогда не видел."
     },
     "I am quick to anger and slow to forgive.": {
       "builder.persona.suggestion": "Я быстро злюсь и медленно прощаю."
     },
     "I am quick to praise good service and slow to forgive bad.": {
-      "builder.persona.suggestion": "Я быстро хвалю хорошую службу и медленно прощаю плохую."
+      "builder.persona.suggestion": "Я охотно хвалю хорошую службу и не скоро прощаю плохую."
     },
     "I am saving every coin to buy a better life for someone I love.": {
       "builder.persona.suggestion": "Я коплю каждую монету, чтобы купить лучшую жизнь для любимого человека."
@@ -14825,7 +15079,7 @@
       "builder.persona.suggestion": "Я не могу устоять перед пари или вызовом."
     },
     "I cannot resist a dramatic gesture, however badly timed.": {
-      "builder.persona.suggestion": "Я не могу устоять перед драматичным жестом, как бы не вовремя он ни был."
+      "builder.persona.suggestion": "Я не могу удержаться от эффектного жеста, даже в самый неподходящий момент."
     },
     "I cannot stand to be seen doing menial work.": {
       "builder.persona.suggestion": "Терпеть не могу, когда меня видят за чёрной работой."
@@ -14846,7 +15100,7 @@
       "builder.persona.suggestion": "Я меняю голос в зависимости от того, с кем говорю."
     },
     "I correct other people's facts, kindly but always.": {
-      "builder.persona.suggestion": "Я исправляю чужие факты, мягко, но всегда."
+      "builder.persona.suggestion": "Я всегда поправляю чужие ошибки в фактах, хотя и стараюсь делать это мягко."
     },
     "I curse like a deckhand when I am angry, and often when I am not.": {
       "builder.persona.suggestion": "Когда злюсь, а часто и когда нет, ругаюсь как матрос."
@@ -14885,7 +15139,7 @@
       "builder.persona.suggestion": "Я выполняю приказы, только если мне нравится тот, кто их отдаёт."
     },
     "I forget the manners other people expect.": {
-      "builder.persona.suggestion": "Я забываю о манерах, которых ждут другие."
+      "builder.persona.suggestion": "Я забываю о манерах, которых от меня ждут."
     },
     "I gamble away my wages faster than I earn them.": {
       "builder.persona.suggestion": "Я проигрываю жалованье быстрее, чем зарабатываю."
@@ -14903,7 +15157,7 @@
       "builder.persona.suggestion": "У меня мало терпения к тем, кто никогда не видел боя."
     },
     "I hide a doubt about my god that I have never spoken aloud.": {
-      "builder.persona.suggestion": "Я скрываю сомнение в своём боге, которое никогда не произносил вслух."
+      "builder.persona.suggestion": "Я скрываю сомнение в своём божестве, о котором никогда не говорил вслух."
     },
     "I hide a scandal that could ruin my family.": {
       "builder.persona.suggestion": "Я скрываю скандал, который мог бы погубить мою семью."
@@ -14981,13 +15235,13 @@
       "builder.persona.suggestion": "Я дал обещание умирающему другу и сдержу его."
     },
     "I made something for a patron who never paid, and I will collect.": {
-      "builder.persona.suggestion": "Я сделал вещь для покровителя, который так и не заплатил, и я своё получу."
+      "builder.persona.suggestion": "Я сделал работу для покровителя, который так и не заплатил. Я взыщу долг."
     },
     "I make friends quickly and remember every one of them.": {
       "builder.persona.suggestion": "Я быстро завожу друзей и помню каждого из них."
     },
     "I measure people by how they treat the land.": {
-      "builder.persona.suggestion": "Я мерю людей тем, как они обращаются с землёй."
+      "builder.persona.suggestion": "Я сужу о людях по их отношению к земле."
     },
     "I need to be the center of attention, and I sulk when I am not.": {
       "builder.persona.suggestion": "Мне нужно быть в центре внимания, а когда это не так, я дуюсь."
@@ -15017,7 +15271,7 @@
       "builder.persona.suggestion": "Я паникую, когда кто-то разгадывает одну из моих историй."
     },
     "I perform to honor a troupe that was lost on the road.": {
-      "builder.persona.suggestion": "Я выступаю в память о труппе, пропавшей в дороге."
+      "builder.persona.suggestion": "Я выступаю в память о труппе, погибшей в дороге."
     },
     "I protect the people who cannot protect themselves.": {
       "builder.persona.suggestion": "Я защищаю тех, кто не может защитить себя сам."
@@ -15041,7 +15295,7 @@
       "builder.persona.suggestion": "Я решаю проблемы силой, когда хватило бы терпения."
     },
     "I speak little, but I mean every word.": {
-      "builder.persona.suggestion": "Я говорю мало, но каждое слово говорю всерьёз."
+      "builder.persona.suggestion": "Я говорю мало, но за каждое слово отвечаю."
     },
     "I speak plainly and expect others to do the same.": {
       "builder.persona.suggestion": "Я говорю прямо и жду того же от других."
@@ -15077,10 +15331,10 @@
       "builder.persona.suggestion": "Я говорю свысока с теми, кто знает меньше меня."
     },
     "I talk my way around a problem before I reach for a knife.": {
-      "builder.persona.suggestion": "Прежде чем взяться за нож, я пытаюсь обойти проблему разговором."
+      "builder.persona.suggestion": "Прежде чем хвататься за нож, я пытаюсь решить проблему разговором."
     },
     "I talk shop with anyone who stands still long enough.": {
-      "builder.persona.suggestion": "Я говорю о ремесле с каждым, кто стоит на месте достаточно долго."
+      "builder.persona.suggestion": "Я обсуждаю ремесло с каждым, кто задержится рядом достаточно надолго."
     },
     "I talk to animals as if they were old friends.": {
       "builder.persona.suggestion": "Я разговариваю с животными как со старыми друзьями."
@@ -15089,7 +15343,7 @@
       "builder.persona.suggestion": "Я говорю правду, даже когда это мне дорого стоит."
     },
     "I tell war stories that make the battles sound smaller than they were.": {
-      "builder.persona.suggestion": "Я рассказываю военные истории, в которых битвы звучат меньше, чем были на самом деле."
+      "builder.persona.suggestion": "В моих военных рассказах сражения выглядят скромнее, чем были на самом деле."
     },
     "I trust anyone who wears the holy symbol of my god.": {
       "builder.persona.suggestion": "Я доверяю каждому, кто носит священный символ моего бога."
@@ -15146,10 +15400,10 @@
       "sheet.training.language": "Инфернальный"
     },
     "Infernal Legacy": {
-      "builder.lineage.trait": "Адское наследие"
+      "builder.lineage.trait": "Дьявольское наследие"
     },
     "Infernal Legacy (thaumaturgy cantrip)": {
-      "builder.lineage.trait": "Адское наследие (заговор «Чудотворство»)"
+      "builder.lineage.trait": "Дьявольское наследие (заговор чудотворство)"
     },
     "Inferno": {
       "appearance.theme.inferno": "Преисподняя"
@@ -15176,10 +15430,10 @@
       "auth.submit.join": "Присоединиться к игре"
     },
     "Joy. The world is grim enough; people need something to smile about. (Good)": {
-      "builder.persona.suggestion": "Радость. Мир и так достаточно суров; людям нужно, чему улыбаться. (Добро)"
+      "builder.persona.suggestion": "Радость. В мире достаточно мрака; людям нужен повод улыбнуться. (Добрый)"
     },
     "Justice. The powerful should answer for what they do. (Good)": {
-      "builder.persona.suggestion": "Справедливость. Сильные должны отвечать за свои поступки. (Добро)"
+      "builder.persona.suggestion": "Справедливость. Власть имущие должны отвечать за свои поступки. (Добрый)"
     },
     "Kenku Training": {
       "builder.lineage.trait": "Обучение кенку"
@@ -15197,7 +15451,7 @@
       "builder.persona.suggestion": "Знание. Истину, найденную в одиночестве, должны понять другие. (Нейтральность)"
     },
     "Knowledge. Understanding is the path to everything worth having. (Neutral)": {
-      "builder.persona.suggestion": "Знание. Понимание есть путь ко всему, что чего-то стоит. (Нейтральность)"
+      "builder.persona.suggestion": "Знание. Понимание открывает путь ко всему, что имеет ценность. (Нейтральный)"
     },
     "Knowledge. Understanding the world is worth any risk. (Neutral)": {
       "builder.persona.suggestion": "Знание. Понять мир стоит любого риска. (Нейтральность)"
@@ -15218,7 +15472,7 @@
       "narr.row.length": "Длина"
     },
     "Let the assistant take the monsters' turn, or cover the table for a counted stretch of answers while you step away.": {
-      "tour": "Позвольте помощнику сыграть ход монстров или вести стол заданное число ответов, пока вы отойдёте."
+      "tour": "Поручите помощнику ход чудовищ или передайте ему ведение игры на заданное число ответов, пока вы отлучитесь."
     },
     "Licenses and attribution": {
       "docs.licenses.title": "Лицензии и указание авторства"
@@ -15263,7 +15517,7 @@
       "lorecheck.title": "Проверка сведений о мире"
     },
     "Loyalty. I do not sell out my crew, ever. (Lawful)": {
-      "builder.persona.suggestion": "Верность. Я никогда не предам свою команду. (Порядок)"
+      "builder.persona.suggestion": "Верность. Я никогда не предам свою команду. (Законопослушный)"
     },
     "Lucky": {
       "builder.lineage.trait": "Везучий"
@@ -15290,10 +15544,10 @@
       "tour": "Карты и игровое поле"
     },
     "Martial Training": {
-      "builder.lineage.trait": "Воинская подготовка"
+      "builder.lineage.trait": "Боевая подготовка"
     },
     "Martial Training (light armor and two martial weapons of your choice)": {
-      "builder.lineage.trait": "Воинская подготовка (лёгкий доспех и два воинских оружия на выбор)"
+      "builder.lineage.trait": "Боевая подготовка (лёгкие доспехи и два воинских оружия на ваш выбор)"
     },
     "Mask of the Wild": {
       "builder.lineage.trait": "Маска дикой природы"
@@ -15331,7 +15585,7 @@
       "builder.lineage.trait": "Слияние с камнем"
     },
     "Merge with Stone (pass without trace 1/long rest from 3rd level)": {
-      "builder.lineage.trait": "Слияние с камнем (след не оставлять 1 раз за продолжительный отдых с 3-го уровня)"
+      "builder.lineage.trait": "Слияние с камнем (не оставлять следов 1 раз за продолжительный отдых с 3-го уровня)"
     },
     "Microphone": {
       "device.mic.title": "Микрофон"
@@ -15376,10 +15630,10 @@
       "table.hand.card.mount": "Сесть верхом"
     },
     "Mountain Born": {
-      "builder.lineage.trait": "Горное происхождение"
+      "builder.lineage.trait": "Рождённый в горах"
     },
     "Mountain Born (cold and altitude adapted)": {
-      "builder.lineage.trait": "Горное происхождение (приспособленность к холоду и высоте)"
+      "builder.lineage.trait": "Рождённый в горах (приспособленность к холоду и высоте)"
     },
     "Move": {
       "board.moveMode.title": "Переместить"
@@ -15400,7 +15654,7 @@
       "builder.persona.suggestion": "Моя гильдия оплатила мои странствия, и я должен ей отплатить."
     },
     "My home village still tells the story of what I did, and I mean to deserve it.": {
-      "builder.persona.suggestion": "В моей деревне до сих пор рассказывают о моём поступке, и я намерен быть его достойным."
+      "builder.persona.suggestion": "В родной деревне до сих пор рассказывают о моём подвиге, и я хочу быть достоин этой истории."
     },
     "My hometown is in danger, and I left to find a way to save it.": {
       "builder.persona.suggestion": "Моему родному городу грозит беда, и я ушёл искать способ его спасти."
@@ -15439,10 +15693,10 @@
       "cine.mode.narrate": "Повествовать"
     },
     "Narrate and OOC": {
-      "tour": "Рассказ и OOC"
+      "tour": "Повествование и внеигровое общение"
     },
     "Narrate writes into the story as the Game Master. OOC is table talk. Player actions arrive as intents for you to answer. Type @ to pick a name: your whole cast is offered, and anyone the table has not met yet is marked.": {
-      "tour": "Рассказ пишет в историю от лица Мастера игры. OOC — это разговоры за столом. Действия игроков приходят как заявки, на которые вам нужно ответить. Введите @, чтобы выбрать имя: предлагается весь ваш состав, а тех, с кем стол ещё не знаком, помечены."
+      "tour": "Режим «Повествовать» добавляет в историю текст от лица Мастера. «Вне роли» предназначен для общения игроков. Действия игроков поступают как заявки, ожидающие вашего решения. Введите @ для выбора имени: доступен весь список персонажей, а ещё не встреченные отрядом отмечены отдельно."
     },
     "Narration": {
       "help.voice.p1.span1": "Повествование"
@@ -15538,7 +15792,7 @@
       "workshop.homebrew.spellMore.on": "Цель"
     },
     "On a phone the bar keeps your console and the tabs you use most. More lists the rest, the map, notes and settings among them, and lights up when one of them is waiting on you.": {
-      "tour": "На телефоне панель хранит вашу консоль и самые используемые вкладки. «Ещё» перечисляет остальные, среди них карта, заметки и настройки, и загорается, когда одна из них ждёт вас."
+      "tour": "На телефоне в нижней панели находятся ваша консоль и самые нужные вкладки. Меню «Ещё» открывает остальные, включая карту, заметки и настройки, и подсвечивается, когда одна из них требует внимания."
     },
     "On a wide screen this menu lets you move and resize the panels: drag the lines between them, give a tab such as Party, Story or Notes a pane of its own so several show at once, float one over the table or maximize it. Lock keeps it as it is, Reset brings back this arrangement. Only this browser keeps it; nothing changes for anyone else.": {
       "tour": "На широком экране это меню позволяет перемещать панели и менять их размер: перетаскивайте линии между ними, выделите вкладке, например «Отряд», «История» или «Заметки», отдельную область, чтобы несколько были видны сразу, поместите одну поверх стола или разверните её. «Закрепить» оставляет всё как есть, «Сбросить» возвращает эту раскладку. Её хранит только этот браузер; ни у кого другого ничего не меняется."
@@ -15571,13 +15825,13 @@
       "builder.lineage.trait": "Один заговор волшебника"
     },
     "Only the GM seats have this tab. It holds the floor, the story beats, the hand-over switches when an assistant is on, the queue of intents waiting on you, and every tool underneath.": {
-      "tour": "Эта вкладка есть только у мест Мастера игры. В ней слово, сюжетные поворотные моменты, переключатели передачи, когда включён помощник, очередь заявок, ожидающих вас, и все инструменты ниже."
+      "tour": "Эта вкладка доступна только Мастерам. Здесь находятся управление действиями игроков, записи о событиях, передача управления помощнику, очередь ожидающих решения заявок и все инструменты."
     },
     "Open": {
       "dm.console.floor.status.open": "Открыть"
     },
     "Open the floor to everyone or hold it while you set a scene. During a fight the initiative order holds it for you.": {
-      "tour": "Дайте слово всем или придержите его, пока вы выстраиваете сцену. Во время боя его удерживает порядок инициативы."
+      "tour": "Разрешите действовать всем или временно остановите игроков, пока готовите сцену. Во время боя доступ к действиям определяет порядок инициативы."
     },
     "Open to more than one partner": {
       "table.party.openToMore": "Допускает отношения с несколькими партнёрами"
@@ -15626,7 +15880,7 @@
       "builder.lineage.trait": "Владение Внимательностью (Кошачий талант)"
     },
     "Perception proficiency (Keen Senses)": {
-      "builder.lineage.trait": "Владение Внимательностью (Острые чувства)"
+      "builder.lineage.trait": "Владение Внимательностью (Обострённые чувства)"
     },
     "Perception proficiency (Leporine Senses)": {
       "builder.lineage.trait": "Владение Внимательностью (Заячьи чувства)"
@@ -15637,7 +15891,7 @@
       "workshop.world.region.place": "Место"
     },
     "Player actions that need a ruling gather here. What should I press? suggests the tool and fills it in.": {
-      "tour": "Действия игроков, требующие решения, собираются здесь. «Что мне нажать?» предлагает инструмент и заполняет его."
+      "tour": "Здесь собираются действия игроков, требующие решения. Кнопка подсказки предлагает подходящий инструмент и заполняет его поля."
     },
     "Player agents": {
       "admin.section.playerAgents": "ИИ-агенты игроков"
@@ -15655,7 +15909,7 @@
       "faction.powerLabel": "Могущество"
     },
     "Power. Influence is the only thing that lasts. (Evil)": {
-      "builder.persona.suggestion": "Власть. Влияние — единственное, что длится. (Зло)"
+      "builder.persona.suggestion": "Власть. Только влияние остаётся надолго. (Злой)"
     },
     "Powerful Build": {
       "builder.lineage.trait": "Мощное телосложение"
@@ -15670,7 +15924,7 @@
       "builder.lineage.trait": "Первобытная интуиция"
     },
     "Primal Intuition (two skills from Animal Handling, Insight, Intimidation, Medicine, Nature, Perception, Survival)": {
-      "builder.lineage.trait": "Первобытная интуиция (два навыка из Обращения с животными, Проницательности, Запугивания, Медицины, Природы, Внимательности, Выживания)"
+      "builder.lineage.trait": "Первобытная интуиция (два навыка из Ухода за животными, Проницательности, Запугивания, Медицины, Природы, Внимательности, Выживания)"
     },
     "Primordial": {
       "sheet.training.language": "Первичный"
@@ -15694,7 +15948,7 @@
       "builder.lineage.trait": "Кроличий прыжок"
     },
     "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)": {
-      "builder.lineage.trait": "Кроличий прыжок (прыжок бонусным действием на 5 футов, умноженных на бонус мастерства, столько раз за продолжительный отдых, каков ваш бонус мастерства)"
+      "builder.lineage.trait": "Кроличий прыжок (бонусным действием прыгните на 5 футов × бонус мастерства; количество применений за продолжительный отдых равно бонусу мастерства)"
     },
     "Raised by": {
       "workshop.homebrew.itemEffect.raisedBy": "Повышено за счёт"
@@ -15706,10 +15960,10 @@
       "builder.lineage.trait": "Таран (безоружный дробящий удар 1d4)"
     },
     "Reach to the Blaze": {
-      "builder.lineage.trait": "Тянуться к пламени"
+      "builder.lineage.trait": "Обращение к пламени"
     },
     "Reach to the Blaze (produce flame, then burning hands 1/long rest from 3rd level)": {
-      "builder.lineage.trait": "Тянуться к пламени (создать пламя, затем «Горящие руки» 1 раз за продолжительный отдых с 3-го уровня)"
+      "builder.lineage.trait": "Обращение к пламени (сотворение пламени, затем огненные ладони с 3-го уровня 1 раз за продолжительный отдых)"
     },
     "Reaction: impose disadvantage on an attack against an ally within 5 ft, using your shield.": {
       "builder.fightingStyle.description": "Реакция: накладывайте помеху на атаку по союзнику в пределах 5 футов, прикрывая его щитом."
@@ -15724,13 +15978,13 @@
       "table.hand.basic.ready": "Подготовка"
     },
     "Redemption. I want to be more than what I have done. (Good)": {
-      "builder.persona.suggestion": "Искупление. Я хочу быть больше, чем мои поступки. (Добро)"
+      "builder.persona.suggestion": "Искупление. Я хочу стать лучше своего прошлого. (Добрый)"
     },
     "Refresh": {
       "table.context.refresh": "Обновить"
     },
     "Relentless Endurance": {
-      "builder.lineage.trait": "Неумолимая стойкость"
+      "builder.lineage.trait": "Непоколебимая стойкость"
     },
     "Remove": {
       "creator.defaults.remove": "Удалить"
@@ -15751,13 +16005,13 @@
       "workshop.lore.replacePicture": "Заменить изображение"
     },
     "Reroll 1s and 2s on damage with a two-handed or versatile melee weapon.": {
-      "builder.fightingStyle.description": "Перебрасывайте 1 и 2 на кубах урона двуручным или универсальным рукопашным оружием."
+      "builder.fightingStyle.description": "Перебрасывайте 1 и 2 на костях урона двуручного или универсального оружия ближнего боя."
     },
     "Respect. Everyone deserves dignity, especially the poor. (Good)": {
-      "builder.persona.suggestion": "Уважение. Каждый заслуживает достоинства, особенно бедные. (Добро)"
+      "builder.persona.suggestion": "Уважение. Каждый достоин уважения, особенно бедняки. (Добрый)"
     },
     "Responsibility. Privilege means duty to those below me. (Lawful)": {
-      "builder.persona.suggestion": "Ответственность. Привилегия означает долг перед теми, кто ниже меня. (Порядок)"
+      "builder.persona.suggestion": "Ответственность. Привилегия означает долг перед теми, кто ниже меня. (Законопослушный)"
     },
     "Resume the table": {
       "menu.phone.resume": "Продолжить игру"
@@ -15827,16 +16081,16 @@
       "builder.lineage.trait": "Сохранить лицо"
     },
     "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)": {
-      "builder.lineage.trait": "Сохранить лицо (раз за короткий отдых после промаха или проваленной проверки или спасброска добавьте +1 к броску за каждого союзника в пределах 30 футов, максимум +5)"
+      "builder.lineage.trait": "Сохранить лицо (раз за короткий отдых после промаха или проваленной проверки либо спасброска добавьте +1 к броску за каждого видимого союзника в пределах 30 футов, максимум +5)"
     },
     "Saving...": {
       "tables.saving": "Сохранение..."
     },
     "Sea Elf Training": {
-      "builder.lineage.trait": "Обучение морских эльфов"
+      "builder.lineage.trait": "Подготовка морского эльфа"
     },
     "Sea Elf Training (spear, trident, light crossbow, net)": {
-      "builder.lineage.trait": "Обучение морских эльфов (копьё, трезубец, лёгкий арбалет, сеть)"
+      "builder.lineage.trait": "Подготовка морского эльфа (копьё, трезубец, лёгкий арбалет, сеть)"
     },
     "Search": {
       "docs.ref.searchAria": "Поиск"
@@ -15864,7 +16118,7 @@
       "menu.settings": "Настройки"
     },
     "Settings holds everything this table can switch, in the campaign creator's named groups, beside the campaign's details and the Story AI. A change applies to everyone the moment you make it; the search finds a setting by its name.": {
-      "tour": "Настройки содержат всё, что можно изменить за этим столом, в именованных группах создания кампании, рядом со сведениями о кампании и ИИ рассказчика. Изменение действует для всех сразу; поиск находит настройку по названию."
+      "tour": "Настройки содержат все переключатели этой игры, сгруппированные так же, как при создании кампании, а также сведения о кампании и настройки сюжетного ИИ. Изменения сразу применяются для всех; поиск находит настройку по названию."
     },
     "Shapechanger": {
       "builder.lineage.trait": "Оборотень"
@@ -15876,16 +16130,16 @@
       "workshop.system.share.label": "Поделиться"
     },
     "Sharing. Knowledge locked away does no good. (Good)": {
-      "builder.persona.suggestion": "Делиться. Знание, запертое под замком, никому не помогает. (Добро)"
+      "builder.persona.suggestion": "Обмен. От знания, запертого под замком, нет пользы. (Добрый)"
     },
     "Sheets, hit points and conditions for everyone, and during combat the initiative order you can reorder.": {
       "tour": "Листы персонажей, хиты и состояния всех, а во время боя порядок инициативы, который можно менять."
     },
     "Shell Defense": {
-      "builder.lineage.trait": "Защита панциря"
+      "builder.lineage.trait": "Защита панцирем"
     },
     "Shell Defense (withdraw for +4 AC and save advantage, at the cost of movement and actions)": {
-      "builder.lineage.trait": "Защита панциря (спрятаться для +4 к КД и преимущества на спасброски ценой движения и действий)"
+      "builder.lineage.trait": "Защита панцирем (скрыться внутри: +4 КД и преимущество на спасброски ценой передвижения и действий)"
     },
     "Shifting": {
       "builder.lineage.trait": "Смена облика"
@@ -15958,16 +16212,16 @@
       "builder.lineage.trait": "Владение Скрытностью (Вороватый)"
     },
     "Stone Camouflage": {
-      "builder.lineage.trait": "Каменный камуфляж"
+      "builder.lineage.trait": "Каменная маскировка"
     },
     "Stone Camouflage (adv. on Stealth in rocky terrain)": {
-      "builder.lineage.trait": "Каменный камуфляж (преимущество на Скрытность в скалистой местности)"
+      "builder.lineage.trait": "Каменная маскировка (преимущество на проверки Скрытности в скалистой местности)"
     },
     "Stone's Endurance": {
-      "builder.lineage.trait": "Каменная стойкость"
+      "builder.lineage.trait": "Выносливость камня"
     },
     "Stone's Endurance (reduce damage by 1d12 + CON, 1/short rest)": {
-      "builder.lineage.trait": "Каменная стойкость (снизить урон на 1d12 + Тел, 1 раз за короткий отдых)"
+      "builder.lineage.trait": "Выносливость камня (уменьшите урон на 1d12 + модификатор Телосложения; 1 раз за короткий отдых)"
     },
     "Stonecunning": {
       "builder.lineage.trait": "Знание камня"
@@ -16007,10 +16261,10 @@
       "appearance.theme.tide": "Затонувший прилив"
     },
     "Sunlight Sensitivity": {
-      "builder.lineage.trait": "Чувствительность к солнцу"
+      "builder.lineage.trait": "Чувствительность к солнечному свету"
     },
     "Sunlight Sensitivity (disadvantage on attacks and sight-based Perception in direct sunlight)": {
-      "builder.lineage.trait": "Чувствительность к солнцу (помеха на атаки и на основанное на зрении Внимательность при прямом солнечном свете)"
+      "builder.lineage.trait": "Чувствительность к солнечному свету (помеха атакам и проверкам Внимательности на основе зрения под прямым солнцем)"
     },
     "Superior Darkvision 120 ft": {
       "builder.lineage.trait": "Превосходное тёмное зрение 120 фт"
@@ -16034,7 +16288,7 @@
       "builder.lineage.trait": "Выживший"
     },
     "Survivor (one skill from Animal Handling, Medicine, Nature, Survival)": {
-      "builder.lineage.trait": "Выживший (один навык из Обращения с животными, Медицины, Природы, Выживания)"
+      "builder.lineage.trait": "Выживший (один навык из Ухода за животными, Медицины, Природы, Выживания)"
     },
     "Sylvan": {
       "sheet.training.language": "Сильванский"
@@ -16104,7 +16358,7 @@
       "builder.persona.suggestion": "Жрец, воспитавший меня, исчез, и я его ищу."
     },
     "The scene map and the overworld. While a fight with a map is running, the battle board takes the middle of a wide screen with the chronicle beside it, or its own tab on a phone. Enlarge spreads the board across the whole screen with the chronicle and a box to keep narrating on its left, and the turn order down its right.": {
-      "tour": "Карта сцены и карта мира. Пока идёт бой с картой, боевое поле занимает центр широкого экрана, а хроника рядом, либо отдельную вкладку на телефоне. «Увеличить» растягивает поле на весь экран, слева хроника и поле для продолжения рассказа, справа порядок ходов."
+      "tour": "Карта сцены и карта мира. Во время боя с картой поле занимает центр широкого экрана рядом с хроникой, а на телефоне открывается в отдельной вкладке. Если развернуть поле на весь экран, слева останутся хроника и поле для повествования, а справа будет виден порядок ходов."
     },
     "The server could not be reached, so it is not known yet whether the copy was made. Check the list before duplicating it again.": {
       "dm.prep.copyUnknownLost": "Не удалось связаться с сервером, поэтому пока неизвестно, была ли создана копия. Перед повторным копированием проверьте список."
@@ -16143,13 +16397,13 @@
       "timeline.title": "Хронология"
     },
     "Tinker": {
-      "builder.lineage.trait": "Мастеровой"
+      "builder.lineage.trait": "Жестянщик"
     },
     "Tiny": {
       "art.prose.tiny": "Крошечный"
     },
     "Tradition. The old songs keep the old truths alive. (Lawful)": {
-      "builder.persona.suggestion": "Традиция. Старые песни хранят старые истины живыми. (Порядок)"
+      "builder.persona.suggestion": "Традиция. Старые песни хранят старые истины живыми. (Законопослушный)"
     },
     "Trance": {
       "builder.lineage.trait": "Транс"
@@ -16177,10 +16431,10 @@
       "sheet.training.language": "Подземный"
     },
     "Unending Breath": {
-      "builder.lineage.trait": "Нескончаемое дыхание"
+      "builder.lineage.trait": "Неиссякаемое дыхание"
     },
     "Unending Breath (hold your breath indefinitely)": {
-      "builder.lineage.trait": "Нескончаемое дыхание (задерживать дыхание на неопределённое время)"
+      "builder.lineage.trait": "Неиссякаемое дыхание (можете задерживать дыхание неограниченно)"
     },
     "Unpin": {
       "facts.unpin": "Открепить"
@@ -16236,7 +16490,7 @@
       "builder.persona.suggestion": "Когда кто-то в беде, я вмешиваюсь, не успев подумать."
     },
     "While a fight with a map is on, this switch picks what fills the middle of the table: the board with the chronicle beside it, or the story as usual with the board in its tab. This browser remembers your choice.": {
-      "tour": "Пока идёт бой с картой, этот переключатель выбирает, что занимает центр стола: поле с хроникой рядом или история, как обычно, а поле остаётся на своей вкладке. Браузер запоминает ваш выбор."
+      "tour": "Во время боя с картой этот переключатель выбирает содержимое центра экрана: поле боя с хроникой рядом или обычное повествование с полем в отдельной вкладке. Браузер запоминает ваш выбор."
     },
     "Whispers": {
       "tour": "Шёпоты"
@@ -16245,7 +16499,7 @@
       "tour": "Кто может действовать"
     },
     "Whoever runs the story has this tab: the campaign's own copy of its WorldForge world, so a change here stays at this table. Reveal to the party turns a secret into lore the players read, and the GM can put it on every screen as a handout. An Atlas map reaches the players' Map tab only once you show it to the party.": {
-      "tour": "Эта вкладка есть у того, кто ведёт историю: собственная копия мира WorldForge для кампании, так что изменения здесь остаются за этим столом. «Показать отряду» превращает тайну в сведения о мире, доступные игрокам, а Мастер может вывести её на все экраны как раздаточный материал. Карта Atlas попадёт на вкладку «Карта» игроков, только когда вы покажете её отряду."
+      "tour": "Эта вкладка доступна ведущему истории и содержит собственную копию мира WorldForge для кампании: изменения остаются в этой игре. Раскрытие отряду превращает секрет в доступные игрокам сведения, а Мастер может показать его всем как раздаточный материал. Карта атласа появляется у игроков только после того, как вы откроете её отряду."
     },
     "Whose turn it is": {
       "tour": "Чей сейчас ход"
@@ -16254,7 +16508,7 @@
       "tour": "Запишите, что произошло"
     },
     "You narrate in your own words; the app keeps the sheets, the dice, the maps and the record straight underneath you. This tour shows your console. Replay it any time from Help.": {
-      "tour": "Вы рассказываете своими словами; приложение под вами следит за листами, костями, картами и записью. Этот тур показывает вашу консоль. Повторите его в любой момент из раздела «Помощь»."
+      "tour": "Вы рассказываете историю своими словами, а приложение следит за листами персонажей, костями, картами и записями. Этот тур познакомит вас с консолью Мастера. Его можно повторить из справки."
     },
     "You run the table": {
       "tour": "Вы ведёте стол"
@@ -16547,6 +16801,12 @@
     },
     "Undead": {
       "workshop.adjust.creature": "Нежить"
+    },
+    "new addons on the list": {
+      "admin.tab.addonsNew": "В списке есть новые дополнения"
+    },
+    "More views": {
+      "board.view.more": "Другие виды"
     }
   },
   "plurals": {
@@ -17547,10 +17807,10 @@
       "other": "{count} провала"
     },
     "{count} fight\u0000{count} fights": {
-      "one": "{count} бой",
-      "few": "{count} боя",
-      "many": "{count} боёв",
-      "other": "{count} боя"
+      "one": "{count} схватка",
+      "few": "{count} схватки",
+      "many": "{count} схваток",
+      "other": "{count} схватки"
     },
     "{count} file no campaign, account or setting names\u0000{count} files no campaign, account or setting names": {
       "one": "{count} файл без названий кампаний, аккаунтов или настроек",
@@ -18109,6 +18369,30 @@
       "few": "{who} ещё может заставить вас перебросить этот бросок с помощью «Хронального сдвига».",
       "many": "{who} ещё может заставить вас перебросить этот бросок с помощью «Хронального сдвига».",
       "other": "{who} ещё может заставить вас перебросить этот бросок с помощью «Хронального сдвига»."
+    },
+    "{count} installed\u0000{count} installed": {
+      "one": "Установлено: {count}",
+      "few": "Установлено: {count}",
+      "many": "Установлено: {count}",
+      "other": "Установлено: {count}"
+    },
+    "{count} more on the list\u0000{count} more on the list": {
+      "one": "Ещё в списке: {count}",
+      "few": "Ещё в списке: {count}",
+      "many": "Ещё в списке: {count}",
+      "other": "Ещё в списке: {count}"
+    },
+    "{count} on the list\u0000{count} on the list": {
+      "one": "В списке: {count}",
+      "few": "В списке: {count}",
+      "many": "В списке: {count}",
+      "other": "В списке: {count}"
+    },
+    "{count} {name} against the party\u0000{count} of {name} against the party": {
+      "one": "Против отряда: {name} × {count}",
+      "few": "Против отряда: {name} × {count}",
+      "many": "Против отряда: {name} × {count}",
+      "other": "Против отряда: {name} × {count}"
     }
   }
 }
