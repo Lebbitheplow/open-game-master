@@ -12,6 +12,8 @@
     "scripts/lib/boot-db.mjs",
     "scripts/lib/boot-server-db.mjs",
     "scripts/lib/enforce-spell-nopack.mjs",
+    // The narration worker is started by file path in src/lib/kokoro.ts.
+    "src/lib/kokoro-worker.mjs",
     // Imported from a directory listing by scripts/browser/run.mjs.
     "scripts/browser/scenarios/*.mjs",
     // wrangler.toml's `main`, and each worker's own test.

@@ -9,7 +9,7 @@ import { register } from "node:module";
 import { removeTempDir } from "./lib/remove-temp-dir.mjs";
 import { VOICES, ASSETS, TOTAL_BYTES } from "../src/lib/kokoro-assets.ts";
 import { kokoroParts, builtinVoice } from "../src/lib/kokoro-logic.ts";
-import { downloadKokoroAsset, kokoroInstalled } from "../src/lib/kokoro-install.ts";
+import { downloadKokoroAsset, installKokoro, kokoroInstalled, kokoroStatus } from "../src/lib/kokoro-install.ts";
 
 register("./lib/register-alias.mjs", import.meta.url);
 const { resolveTtsBackend, serverVoices, synthesizeSpeech, describeSpeechFailure } = await import("../src/lib/tts-backend.ts");
@@ -18,10 +18,11 @@ const { globalConfigSchema } = await import("../src/lib/schemas/global-config.ts
 
 assert.equal(globalConfigSchema.parse({ speech: { ttsProvider: "builtin" } }).speech.ttsProvider, "builtin");
 assert.equal(new Set(VOICES).size, 28);
+assert.equal(ASSETS.length, 30);
 assert.equal(TOTAL_BYTES, 106987333);
 for (const asset of ASSETS) {
+  assert.match(asset.file, /^(?:onnx\/model_quantized\.onnx|tokenizer\.json|voices\/[ab][fm]_[a-z]+\.bin)$/);
   assert.match(asset.sha256, /^[a-f0-9]{64}$/);
-  assert.doesNotMatch(asset.file, /\.\./);
 }
 for (const id of VOICES) assert.deepEqual(kokoroParts(id), [{ id, weight: 1 }]);
 assert.deepEqual(kokoroParts("af_nicole(60)+am_onyx(40)"), [{ id: "af_nicole", weight: 0.6 }, { id: "am_onyx", weight: 0.4 }]);
@@ -37,6 +38,18 @@ const original = globalThis.fetch;
 try {
   process.chdir(dir);
   globalThis.fetch = () => { throw new Error("Unexpected network call"); };
+  // The same server payload runs on desktop and Android. The host running
+  // it decides whether the native worker can be installed.
+  const platform = os.platform;
+  try {
+    os.platform = () => "android";
+    assert.equal(kokoroStatus().supported, false);
+    assert.equal(installKokoro().installing, false);
+    os.platform = () => "win32";
+    assert.equal(kokoroStatus().supported, true);
+  } finally {
+    os.platform = platform;
+  }
   const backend = resolveTtsBackend({ provider: "builtin", apiKey: "unused", model: "ignored", voice: "alloy" });
   assert.equal(backend.defaultVoice, "af_heart");
   assert.equal(backend.apiKey, "");

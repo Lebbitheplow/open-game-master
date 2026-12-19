@@ -46,8 +46,9 @@ const PINNED = new Map([
   ["Xenova/multilingual-e5-small", "the multilingual embedding model the warning tells a table in another language to set (src/lib/embedding-language-text.ts, docs/install.md)"],
 ]);
 
-// Folders whose names are all such dependencies.
+// Asset catalogs whose names are all such dependencies.
 const PINNED_PATHS = new Map([
+  ["src/lib/kokoro-assets.ts", "the pinned model and English voice files downloaded and verified by the built-in Kokoro installer"],
   ["src/lib/image-models/", "the curated ComfyUI catalog: the files ODM downloads into ComfyUI and paints with on this machine"],
 ]);
 

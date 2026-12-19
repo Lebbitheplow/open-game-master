@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { createReadStream, statSync } from "node:fs";
 import { mkdir, open, rename, rm } from "node:fs/promises";
 import path from "node:path";
+import { hostPlatform } from "./host-platform.ts";
 import { ASSETS, REVISION, TOTAL_BYTES } from "./kokoro-assets.ts";
 
 type Asset = (typeof ASSETS)[number];
@@ -17,7 +18,7 @@ export function kokoroDirectory() {
 }
 
 export function kokoroInstalled(root = kokoroDirectory()) {
-  return process.platform !== "android" && ASSETS.every(({ file, bytes }) =>
+  return hostPlatform() !== "android" && ASSETS.every(({ file, bytes }) =>
     statSync(path.join(/*turbopackIgnore: true*/ root, file), { throwIfNoEntry: false })?.size === bytes,
   );
 }
@@ -26,7 +27,7 @@ export function kokoroStatus() {
   const state = globalThis.__odmKokoroInstall;
   const installed = kokoroInstalled();
   return {
-    supported: process.platform !== "android",
+    supported: hostPlatform() !== "android",
     installed,
     installing: Boolean(state?.active),
     loaded: installed ? TOTAL_BYTES : state?.loaded ?? 0,
