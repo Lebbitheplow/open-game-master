@@ -13,7 +13,7 @@ import { hasMessage, type Locale } from "./i18n/translate.ts";
 // shows them passes its translator.
 
 import type { HazardKind, StoredRoll } from "@/lib/db/rolls";
-import { contentName } from "@/lib/content/names";
+import { contentName, lookupContentName } from "@/lib/content/names";
 import { textKey } from "@/lib/language/text-logic";
 import type { RollParts } from "@/lib/roll-parts";
 import { storedSkillLabel, SRD_SKILLS, skillLabel } from "@/lib/srd/skill-labels";
@@ -117,9 +117,8 @@ function legacyRollDetail(t: T, kind: string, detail: string): string {
   if (["attack", "damage", "saving_throw"].includes(kind)) {
     const against = /^(.+?) (vs|on) ([\s\S]+)$/.exec(detail);
     const original = against?.[1] ?? detail;
-    const weapon = contentName("weapons", original, t.locale);
-    const named = weapon !== original ? weapon : contentName("spells", original, t.locale);
-    if (named !== original) return against ? t(against[2] === "vs" ? "{what} vs {target}" : "{what} on {target}", { what: named, target: against[3] }) : named;
+    const named = lookupContentName("weapons", original, t.locale) ?? lookupContentName("spells", original, t.locale);
+    if (named !== null) return against ? t(against[2] === "vs" ? "{what} vs {target}" : "{what} on {target}", { what: named, target: against[3] }) : named;
   }
   return detail;
 }
