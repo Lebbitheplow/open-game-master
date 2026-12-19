@@ -37,7 +37,10 @@ export function GameTerm({
   if (!entry) {
     return <>{children}</>;
   }
-  const label = hasMessage(locale, entry.term) ? (typeof children === "string" ? t(children) : children ?? t(entry.term)) : locale === "fr" && entry.fr ? entry.fr : (children ?? entry.term);
+  // The label follows the explanation's own catalog line: the terms alone
+  // sit in every catalog, so French and the others changed a label's case
+  // and number over an explanation that had not changed.
+  const label = hasMessage(locale, entry.short) ? (typeof children === "string" ? t(children) : children ?? t(entry.term)) : locale === "fr" && entry.fr ? entry.fr : (children ?? entry.term);
   const french = locale === "fr";
   const body = [
     hasMessage(locale, entry.short) ? t(entry.short) : french && entry.shortFr ? entry.shortFr : entry.short,

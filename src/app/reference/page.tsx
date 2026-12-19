@@ -30,6 +30,7 @@ import { needsNote } from "@/lib/content/levelup-logic";
 import { MAX_COMPARE, type CompareKind } from "@/lib/reference/compare";
 import { nameSearch } from "@/lib/language/text-logic";
 import { useLocale, useT } from "@/lib/locale";
+import { hasMessage } from "@/lib/i18n/translate";
 import { contentName } from "@/lib/content/names";
 import type { MessageKey } from "@/lib/messages-logic";
 
@@ -189,10 +190,14 @@ export default function ReferencePage() {
       ? new Set(terms.filter((term) => found(term.term, term.fr ?? "", term.short) !== null))
       : null;
     return terms.flatMap((entry) => {
-      const term = french && entry.fr ? entry.fr : t(entry.term);
-      const short = french && entry.shortFr ? entry.shortFr : t(entry.short);
+      // A term reads in the catalog's words only beside its explanation: the
+      // terms alone sit in every catalog, and Spanish or German put a
+      // translated name over an English paragraph.
+      const reads = hasMessage(t.locale, entry.short);
+      const term = french && entry.fr ? entry.fr : reads ? t(entry.term) : entry.term;
+      const short = french && entry.shortFr ? entry.shortFr : reads ? t(entry.short) : entry.short;
       if (sourceMatches && !sourceMatches.has(entry) && found(term, short) === null) return [];
-      const long = french && entry.longFr ? entry.longFr : entry.long && t(entry.long);
+      const long = french && entry.longFr ? entry.longFr : reads && entry.long ? t(entry.long) : entry.long;
       return [{ ...entry, term, short, long }];
     });
   }, [french, query, t]);

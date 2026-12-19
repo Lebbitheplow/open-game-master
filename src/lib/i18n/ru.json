@@ -31688,6 +31688,9 @@
     },
     "More views": {
       "board.view.more": "Другие виды"
+    },
+    "level {level}": {
+      "builder.spell-slot": "уровень {level}"
     }
   },
   "plurals": {

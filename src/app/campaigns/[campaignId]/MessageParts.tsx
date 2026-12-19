@@ -307,7 +307,10 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
     return t("{mount} goes down and {rider} falls with it.", { mount: m[1], rider: m[2] });
   }
   let out = raw;
-  if (hasMessage(t.locale, "The party travels for {duration}") || hasMessage(t.locale, "Skipped enemy turns resolve automatically:")) {
+  // Gated on the travel line alone: "Skipped enemy turns resolve
+  // automatically:" is in every catalog (and is read further down for all of
+  // them), so French read "The party travels for 3 jours" through this.
+  if (hasMessage(t.locale, "The party travels for {duration}")) {
     out = out.replace(/^The party travels(?: for (\d+(?:\.\d+)? (?:minutes?|hours?|days?|weeks?)))?(?=[:.])/, (_, duration) => duration ? t("The party travels for {duration}", { duration: translateDuration(t, duration) }) : t("The party travels"));
     out = out.replace(/^Skipped enemy turns resolve automatically:/, () => t("Skipped enemy turns resolve automatically:"));
   }

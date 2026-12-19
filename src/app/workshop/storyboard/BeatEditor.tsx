@@ -9,7 +9,7 @@ import { Select } from "@/components/ui/Select";
 import { Field, chip, chipOn, chipRow } from "@/app/workshop/kit";
 import {
   BEAT_KINDS,
-  BEAT_LABELS,
+  beatLabel,
   BODY_MAX,
   ROUTE_KINDS,
   ROUTE_LABELS,
@@ -103,7 +103,7 @@ export function BeatEditor({
             label={t("Kind of card")}
             value={edit.kind}
             onChange={(kind) => onChange({ ...edit, kind })}
-            options={BEAT_KINDS.map((kind) => ({ value: kind, label: t(BEAT_LABELS[kind]), icon: { kind: "glyph" as const, key: KIND_GLYPH[kind] } }))}
+            options={BEAT_KINDS.map((kind) => ({ value: kind, label: beatLabel(kind, t), icon: { kind: "glyph" as const, key: KIND_GLYPH[kind] } }))}
           />
         </span>
         <input

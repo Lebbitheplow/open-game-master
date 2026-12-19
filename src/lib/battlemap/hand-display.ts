@@ -140,9 +140,17 @@ const CHIP_FEATURE_ROW: Record<string, string> = {
   "preserve life": "cleric:channel-divinity-preserve-life",
 };
 
+// A language other than French reads the Hand's names here when its tables
+// name the class resources too. Turkish's tables carry class features but
+// no resource names, and its Hand kept its names as they were before these
+// lookups came to it.
+function readsHandNames(locale: Locale): boolean {
+  return Boolean(nameTables(locale)?.classResourceNames);
+}
+
 // A feature, maneuver, spell or feat chip name as the reader reads it.
 export function chipName(name: string, locale: Locale): string {
-  if ((locale !== "fr" && !nameTables(locale)?.classFeatures) || !name) return name;
+  if ((locale !== "fr" && !readsHandNames(locale)) || !name) return name;
   if (locale !== "fr") {
     const resource = matchResource(name);
     const named = resource ? resourceDisplayName(resource.id, locale) : null;
@@ -176,7 +184,7 @@ export function chipName(name: string, locale: Locale): string {
 // healing the gear row; a name no table carries (a magic item's engraving,
 // a natural weapon, "Unarmed strike") stays as it was spelled.
 export function cardDisplayName(card: HandCard, locale: Locale): string {
-  if ((locale !== "fr" && !nameTables(locale)?.classFeatures) || !card.name) {
+  if ((locale !== "fr" && !readsHandNames(locale)) || !card.name) {
     return card.name;
   }
   const id = card.id;

@@ -938,7 +938,9 @@ function SpellDeskHeader({
                 <GameTerm id="spell_slot">{t("Slots")}</GameTerm>
               </dt>
               <dd className="text-amber-100">
-                {numbers.slots.map((slot) => `${hasMessage(t.locale, "level {level}") ? t("level {level}", { level: slot.level }) : slot.label} ${slot.max}`).join(", ")}
+                {/* Its own context: "level {level}" is in every catalog, and French
+                    read "niveau 1 4, niveau 2 3" where it read "1st 4, 2nd 3". */}
+                {numbers.slots.map((slot) => `${hasMessage(t.locale, "level {level}", "builder.spell-slot") ? t("level {level}", { level: slot.level, context: "builder.spell-slot" }) : slot.label} ${slot.max}`).join(", ")}
               </dd>
             </div>
           ) : null}

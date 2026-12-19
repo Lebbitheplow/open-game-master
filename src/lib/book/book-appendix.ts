@@ -180,7 +180,10 @@ function statBlock(w: Writer, block: BookStatBlock): void {
       const cell = w.flow.width / 6;
       w.flow.need(24);
       block.abilities.forEach((entry, index) => {
-        const head = w.t(entry.ability.toUpperCase());
+        // Drawn in the bold face alone, with no fallback face: a translation
+        // it cannot draw (Chinese 力量) printed nothing, so the English stays.
+        const read = w.t(entry.ability.toUpperCase());
+        const head = [...read].every((char) => w.flow.faces.bold.covers(char.codePointAt(0)!)) ? read : entry.ability.toUpperCase();
         const value = `${entry.score} (${entry.mod})`;
         const cx = w.flow.x + cell * index + cell / 2;
         w.flow.op({ k: "text", x: cx - w.flow.faces.bold.widthOf(head, 8.6) / 2, y: w.flow.y - 9, text: head, font: "bold", size: 8.6, color: RED });
