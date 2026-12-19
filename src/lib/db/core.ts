@@ -335,6 +335,10 @@ function ensureSchema(db: SqliteDatabase) {
     );
 
     CREATE INDEX IF NOT EXISTS idx_pending_rolls_turn ON pending_rolls(turn_id, status);
+    -- A table's open rolls are read on every load of the table. Rows are
+    -- kept once answered, so without this the read walked every roll ever
+    -- asked for in every campaign.
+    CREATE INDEX IF NOT EXISTS idx_pending_rolls_campaign ON pending_rolls(campaign_id, status);
 
     -- Audit trail of DM-driven sheet mutations (damage, loot, XP, ...).
     CREATE TABLE IF NOT EXISTS sheet_audit (
