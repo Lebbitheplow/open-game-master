@@ -154,9 +154,10 @@ export function notCarried(who: string, carried: string[], name: string, known: 
 // "3 Goldmünzen" in the pack and none in the purse. A name that is only a
 // count and coin in English, German, French or Spanish is refused toward
 // modify_gold. A coin with a name of its own ("Lucky Coin", "Ancient gold
-// coin (keepsake)") is a thing and stays one: only counting words may stand
-// before the coin.
-const COUNTING = String.raw`\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|some|several|few|handful|of|ein|eine|einen|einige|paar|handvoll|zwei|drei|vier|fünf|zehn|zwanzig|un|une|deux|trois|quatre|cinq|dix|vingt|quelques|des|poignée|uno|una|unos|unas|dos|tres|cuatro|cinco|diez|veinte|algunas|algunos|puñado|de`;
+// coin (keepsake)") is a thing and stays one: only counting words, and the
+// plain words money is found under ("ein paar alte Münzen", play-test
+// 2026-12-19), may stand before the coin.
+const COUNTING = String.raw`\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|some|several|few|handful|of|ein|eine|einen|einige|paar|handvoll|zwei|drei|vier|fünf|zehn|zwanzig|un|une|deux|trois|quatre|cinq|dix|vingt|quelques|des|poignée|uno|una|unos|unas|dos|tres|cuatro|cinco|diez|veinte|algunas|algunos|puñado|de|old|ancient|tarnished|loose|scattered|alte|alten|alter|altes|antike|antiken|lose|losen|verstreute|verstreuten|vieilles|anciennes|viejas|antiguas|sueltas`;
 const COIN_NAME = new RegExp(
   String.raw`^(?:(?:${COUNTING})\s+){0,4}(?:(?:gold|silver|copper|electrum|platinum)\s+(?:coins?|pieces?)|coins?|gp|sp|cp|ep|pp|(?:gold|silber|kupfer|elektrum|platin)(?:stücke?)|(?:gold|silber|kupfer|elektrum|platin)?münzen?|pi[eè]ces?(?:\s+(?:d'|de\s+)(?:or|argent|cuivre|[ée]lectrum|platine))?|monedas?(?:\s+de\s+(?:oro|plata|cobre|electro|platino))?)$`,
   "iu",
@@ -168,7 +169,7 @@ export function coinGrantProblem(name: string, srdName: string | undefined, what
     return null;
   }
   return {
-    error: `${what}: "${coin.trim()}" is money, which is kept in the purse, not the pack. Move it with modify_gold (delta in gp, or coins such as "+3 gp" or "+12 sp"), and send any other items in a grant_item of their own. Nothing changed.`,
+    error: `${what}: "${coin.trim()}" is money, which is kept in the purse, not the pack. Move it with modify_gold (delta in gp, or coins such as "+3 gp" or "+12 sp"), and send any other items in a grant_item of their own. If it is a keepsake rather than money, name what it is ("Ancient coin (keepsake)"). Nothing changed.`,
     retry: true,
   };
 }

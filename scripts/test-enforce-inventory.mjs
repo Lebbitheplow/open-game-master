@@ -66,6 +66,7 @@ await test("money sent to grant_item is refused toward modify_gold, and a coin t
     { item: "20 gp" },
     { item: "einige Münzen" },
     { item: "zwanzig Goldstücke" },
+    { item: "Alte Münzen", qty: 1, worth: 10 },
     { item: "trois pièces d'or" },
     { item: "dos monedas de plata" },
     { item: "Gold", srdName: "Gold piece" },
