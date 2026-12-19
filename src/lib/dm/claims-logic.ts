@@ -801,7 +801,10 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // mark with it. A cut sentence that opens or closes a speech whose other
 // sentences stay leaves its mark behind for them (quote-logic.ts
 // speechMarkLeft and withoutCutSentences, shared with the turn's tidy).
-const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:"|[ \t\u00a0\u202f]?[”»])?/g;
+// A sentence takes the closing mark right after its stop: a German line's “
+// only when nothing stands between ("Gut.“"), since after a space it opens
+// the next English line.
+const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:["“]|[ \t\u00a0\u202f]?[”»])?/g;
 
 export function withoutSentences(text: string, quotes: readonly string[]): string {
   if (!text || !quotes.length) {

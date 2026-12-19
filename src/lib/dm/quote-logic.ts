@@ -73,8 +73,14 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // +1 when the sentence opens a speech it does not close, -1 when it closes
 // one an earlier sentence opened, 0 otherwise. A straight quote cannot say
 // which it is, so an odd one at the sentence's end closes and any other opens.
+//
+// A German line opens on „ and closes on “ (or ”): in a sentence that holds
+// „, a “ closes, and so does a “ that ends a sentence after its stop
+// ("Gut.“), which never opens anything. Read as an English opener, it left a
+// stray “ where a German line was cut (play-test 2026-12-19).
 function speechBalance(sentence: string): number {
-  const curly = count(sentence, /[«“]/g) - count(sentence, /[»”]/g);
+  const german = count(sentence, /„/g) > 0 || GERMAN_CLOSE_END.test(sentence);
+  const curly = german ? count(sentence, /[«„]/g) - count(sentence, /[»”“]/g) : count(sentence, /[«“]/g) - count(sentence, /[»”]/g);
   if (curly) {
     return Math.sign(curly);
   }
@@ -87,14 +93,16 @@ function speechBalance(sentence: string): number {
 // What a cut sentence leaves of the speech marks it held: the opening mark
 // (with the sentence's leading space and a French no-break space after it)
 // or the closing one (with the no-break space before it).
+const GERMAN_CLOSE_END = /[.!?,…]\s*“\s*$/;
+
 export function speechMarkLeft(sentence: string): { open?: string; close?: string } {
   const balance = speechBalance(sentence);
   if (balance > 0) {
-    const mark = /([«“"])([\u00a0\u202f]?)/.exec(sentence);
+    const mark = /([«„“"])([\u00a0\u202f]?)/.exec(sentence);
     return mark ? { open: `${/^\s*/.exec(sentence)?.[0] ?? ""}${mark[1]}${mark[2]}` } : {};
   }
   if (balance < 0) {
-    const mark = /([\u00a0\u202f]?)([»”"])[^»”"]*$/.exec(sentence);
+    const mark = /([\u00a0\u202f]?)([»”“"])[^»”“"]*$/.exec(sentence);
     return mark ? { close: `${mark[1]}${mark[2]}` } : {};
   }
   return {};
