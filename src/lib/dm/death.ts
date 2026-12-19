@@ -54,7 +54,7 @@ import { heldDeath, ragesBeyondDeath, ragingOnConditions } from "@/lib/dm/mt-fb-
 // drops is unconscious and prone, one who is healed wakes and stays prone,
 // and a stable one regains a hit point once 1d4 hours have passed.
 
-type DeathExtra = Pick<FullPatchSheetInput, "currentHp" | "conditions" | "conditionMeta">;
+type DeathExtra = Pick<FullPatchSheetInput, "currentHp" | "conditions" | "conditionMeta" | "resources">;
 
 function writeDeathState(
   campaign: Campaign,
@@ -234,11 +234,14 @@ export function applyDamageDeathHook(
     // minute, the use spent, stable while it lasts (vitals-logic.ts WITNESSED).
     const witnessed = !ragesBeyondDeath(fresh) ? witnessedUse(fresh) : null;
     if (witnessed) {
-      writeDeathState(campaign, turnId, { ...fresh, resources: witnessed }, { ...freshDeathTrack(), stable: true }, "death_state", "dropped to 0 HP, Witnessed", {
+      // The use is spent in the same write: patched after it, it was never
+      // published, and the audit's "before" held it already spent, so an undo
+      // never gave it back (issue #1430).
+      writeDeathState(campaign, turnId, fresh, { ...freshDeathTrack(), stable: true }, "death_state", "dropped to 0 HP, Witnessed", {
         conditions: [...fresh.conditions.filter((entry) => entry !== WITNESSED), WITNESSED],
         conditionMeta: { ...((fresh.conditionMeta as ConditionMetaMap | undefined) ?? {}), [WITNESSED]: { rounds: 10, source: "Witnessed" } },
+        resources: witnessed,
       });
-      patchSheet(fresh.id, { resources: witnessed });
       return {
         note: `${fresh.name} is at 0 HP and Witnessed keeps them fighting: conscious and on their feet for 1 minute (10 rounds), making no death saves; when the minute ends, still at 0, they fall unconscious and dying. Healing any amount ends it.`,
       };

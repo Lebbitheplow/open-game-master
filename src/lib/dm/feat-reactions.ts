@@ -12,6 +12,7 @@
 // through pc_attack's own rules (as the opportunity attack does).
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { addSheetCondition } from "@/lib/dm/action-common";
 import { tilesBetween } from "@/lib/dm/attack-spatial";
 import { removeConditions } from "@/lib/dm/condition-logic";
@@ -108,7 +109,12 @@ export function mageSlayer(ctx: Ctx): ToolResult {
   const after = getSheetById(sheet.id);
   if (after?.conditions.some((entry) => entry.toLowerCase() === READIED)) {
     const cleared = removeConditions(after.conditions, after.conditionMeta, [READIED]);
-    patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    // Published when laid; what the attack did not spend (all of it, when
+    // the attack was refused) cleared here was never told (issue #1430).
+    const unmarked = patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    if (unmarked) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: unmarked });
+    }
   }
   return "error" in result ? result : { ...result, reaction: "Mage Slayer" };
 }
@@ -138,7 +144,12 @@ export function orcishFury(ctx: Ctx): ToolResult {
   if (after) {
     const marks = "error" in result ? [READIED] : [READIED, ORCISH_FURY_STRIKE];
     const cleared = removeConditions(after.conditions, after.conditionMeta, marks);
-    patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    // Published when laid; what the attack did not spend (all of it, when
+    // the attack was refused) cleared here was never told (issue #1430).
+    const unmarked = patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    if (unmarked) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: unmarked });
+    }
   }
   return "error" in result ? result : { ...result, reaction: "Orcish Fury" };
 }
@@ -187,7 +198,12 @@ export function sentinel(ctx: Ctx): ToolResult {
   const after = getSheetById(sheet.id);
   if (after?.conditions.some((entry) => entry.toLowerCase() === READIED)) {
     const cleared = removeConditions(after.conditions, after.conditionMeta, [READIED]);
-    patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    // Published when laid; what the attack did not spend (all of it, when
+    // the attack was refused) cleared here was never told (issue #1430).
+    const unmarked = patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    if (unmarked) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: unmarked });
+    }
   }
   return "error" in result ? result : { ...result, reaction: "Sentinel" };
 }
@@ -314,7 +330,12 @@ export function secondChance(ctx: Ctx): ToolResult {
   }
   spendReaction(ctx);
   const spent = getSheetById(sheet.id) ?? fresh;
-  patchSheet(sheet.id, { resources: { ...(spent.resources ?? {}), [SECOND_CHANCE]: { max: counter.max, used: counter.used + 1 } } });
+  const chanced = patchSheet(sheet.id, { resources: { ...(spent.resources ?? {}), [SECOND_CHANCE]: { max: counter.max, used: counter.used + 1 } } });
+  // Told here: a reroll that still hits changes nothing the settling below
+  // publishes, and the use stayed unspent on the sheet (issue #1430).
+  if (chanced) {
+    publishPersisted(campaign.id, "sheet_updated", { sheet: chanced });
+  }
   const swing = record.swings[index] as SwingRecord & { natural: number };
   const attack = swing.attack ?? record.attack;
   const natural = rollExpression("1d20").total;

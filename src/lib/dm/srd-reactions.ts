@@ -17,6 +17,7 @@
 import { resolveTargetFoe } from "@/lib/dm/sheet-foe";
 import { getEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { holdsFeature } from "@/lib/srd/trait-rules";
 import { addSheetCondition } from "@/lib/dm/action-common";
 import { wordedCard } from "@/lib/dm/roll-card";
@@ -75,7 +76,12 @@ function retaliation(ctx: Ctx): ToolResult {
   const after = getSheetById(sheet.id);
   if (after?.conditions.some((entry) => textKey(entry) === READIED)) {
     const cleared = removeConditions(after.conditions, after.conditionMeta, [READIED]);
-    patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    // Published when laid; what the attack did not spend (all of it, when
+    // the attack was refused) cleared here was never told (issue #1430).
+    const unmarked = patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    if (unmarked) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: unmarked });
+    }
   }
   if (typeof result.error === "string") {
     return toolError(result);

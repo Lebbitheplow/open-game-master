@@ -140,7 +140,8 @@ export async function POST(
     }
   }
 
-  publishPersisted(campaignId, "sheet_updated", { sheet: adopted });
+  // Read again: the advances closed above wrote to it after `adopted` was read.
+  publishPersisted(campaignId, "sheet_updated", { sheet: getSheetById(adopted.id) ?? adopted });
   insertCharacterEvent({
     libraryCharacterId: library.id,
     campaignCharacterId: sheet.id,

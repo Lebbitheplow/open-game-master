@@ -19,6 +19,7 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, getEnemy, patchEnemyConditions } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { seesOnBoard, withinFeet } from "@/lib/dm/authored-saves";
 import { priceTheAction, publishSheet } from "@/lib/dm/combat-features";
@@ -94,10 +95,15 @@ export function feralInstinctOpening(surprisedIds: string[], sheets: CharacterSh
       continue;
     }
     keep.delete(sheet.id);
-    patchSheet(sheet.id, {
+    const opened = patchSheet(sheet.id, {
       conditions: [...sheet.conditions.filter((entry) => !isConditionNamed(entry, RAGE_FIRST)), RAGE_FIRST],
       conditionMeta: { ...(sheet.conditionMeta as ConditionMetaMap), [RAGE_FIRST]: untilTurnEnd(sheet.id) },
     });
+    // Told here: the fight's opening publishes the encounter, not the sheets
+    // (issue #1430).
+    if (opened) {
+      publishPersisted(opened.campaignId, "sheet_updated", { sheet: opened });
+    }
     lines.push(`${sheet.name} is surprised, and Feral Instinct gives them their first turn if they enter their rage before anything else (use_resource rage).`);
   }
   return { surprisedIds: surprisedIds.filter((id) => keep.has(id)), lines };

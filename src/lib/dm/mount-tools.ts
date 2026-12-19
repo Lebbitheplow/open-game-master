@@ -57,13 +57,18 @@ const EXOTIC_SADDLE = matchGear("Saddle, Exotic");
 
 // Puts a packed exotic saddle on the mount when the rider carries none that
 // is already on (src/lib/srd/tack.ts). The saddle's name when one was moved.
-function saddleUp(sheet: CharacterSheet): string | null {
+// Published here: the mount's own events carry no sheet, so the pack still
+// showed the saddle packed (issue #1430).
+function saddleUp(campaignId: string, sheet: CharacterSheet): string | null {
   const saddles = sheet.equipment.filter((item) => matchGear(rowName(item)) === EXOTIC_SADDLE);
   if (!saddles.length || saddles.some((item) => onMount(item))) {
     return null;
   }
   const [packed] = saddles;
-  patchSheet(sheet.id, { equipment: sheet.equipment.map((item) => (item === packed ? { ...item, equipped: true } : item)) });
+  const updated = patchSheet(sheet.id, { equipment: sheet.equipment.map((item) => (item === packed ? { ...item, equipped: true } : item)) });
+  if (updated) {
+    publishPersisted(campaignId, "sheet_updated", { sheet: updated });
+  }
   return packed.name;
 }
 
@@ -237,7 +242,7 @@ export function handleMountUp(
   setMount(campaign.id, sheet.id, state);
   // The rider who packed their exotic saddle and now mounts a griffon means
   // to ride in it (issue #1038): it goes on, and weighs nothing for them.
-  const saddled = mountProfile(checked.state.ref)?.exotic && !drake && !steed && !args.customName ? saddleUp(sheet) : null;
+  const saddled = mountProfile(checked.state.ref)?.exotic && !drake && !steed && !args.customName ? saddleUp(campaign.id, sheet) : null;
   if (steed) {
     leaveFightAsMount(campaign, steed.id, independent);
   }
