@@ -99,6 +99,13 @@ await test("A turn handed on is a claim of its own, kept only when it was asked 
   assert.match(readerSystem([], false), /headed "Player's words" is asked only for turn_over/);
 });
 
+await test("A blow a shield, armor or a parry stops is read as a miss, not a hit: a missed roll told as the axe ringing off the hero's shield is no contradiction to rewrite or cut.", () => {
+  const system = readerSystem([], false);
+  assert.match(system, /"kind":"hit".*Never for a blow that a shield, armor, a parry or a dodge stops before it wounds.*that is a miss/);
+  assert.match(system, /"kind":"miss".*including a blow their shield, armor or parry stops before it wounds/);
+  assert.match(system, /"the bandit's sword rings off Mira's shield" are misses on Mira/);
+});
+
 await test("A fight starting is an ambush or a blow begun on the party as well as a call for initiative, and never a threat or a fight between others.", () => {
   const system = readerSystem([], false);
   assert.match(system, /"kind":"fight_start".*a call to roll initiative/);
