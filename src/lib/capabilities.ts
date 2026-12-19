@@ -11,7 +11,7 @@ import { voiceConfig, type VoiceMode } from "@/lib/voice/config";
 import { harnessConfig, probeHarness } from "@/lib/harness/status";
 import { isHarnessId } from "@/lib/harness/types";
 import { harnessImagesReady } from "@/lib/harness/images";
-import { soleListedModel } from "@/lib/model-registry/discovery";
+import { soleListedModel, speechServerAnswered } from "@/lib/model-registry/discovery";
 import type { StorySettings } from "@/lib/types";
 import { kokoroInstalled } from "@/lib/kokoro-install";
 import { isOpenAiHost, narrationModel, ttsBackend, type TtsBackend, type TtsProvider } from "@/lib/tts-backend";
@@ -767,19 +767,26 @@ function rememberProbe(url: string, entry: ProbeEntry) {
 // that arrive while the same address is already being asked share that one
 // request instead of each dialling a cold backend (several tabs opening the
 // admin panel at once).
+//
+// `answered` says which statuses count as up; by default only a 2xx. A
+// speech server that keeps no model list answers its probe 404 and is up
+// (issue 1434), so its probe passes its own, and is remembered apart from a
+// storyteller asked the same address.
 export async function probeReachable(
   url: string,
   now = Date.now(),
   headers: Record<string, string> = {},
+  answered?: (status: number) => boolean,
 ): Promise<boolean> {
   if (!url) {
     return false;
   }
-  const cached = probeStore().get(url);
+  const key = answered ? `${url}#answers` : url;
+  const cached = probeStore().get(key);
   if (cached && probeCacheFresh(cached.probedAt, now)) {
     return cached.reachable;
   }
-  const pending = probesInFlight().get(url);
+  const pending = probesInFlight().get(key);
   if (pending) {
     return pending;
   }
@@ -791,18 +798,18 @@ export async function probeReachable(
         headers,
         signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
       });
-      reachable = response.ok;
+      reachable = answered ? answered(response.status) : response.ok;
       // Only the status matters; the body is not left to the collector.
       await response.body?.cancel().catch(() => undefined);
     } catch {
       reachable = false;
     }
-    rememberProbe(url, { probedAt: now, reachable });
+    rememberProbe(key, { probedAt: now, reachable });
     return reachable;
   })().finally(() => {
-    probesInFlight().delete(url);
+    probesInFlight().delete(key);
   });
-  probesInFlight().set(url, probe);
+  probesInFlight().set(key, probe);
   return probe;
 }
 
@@ -939,7 +946,14 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
       : configured || blankModel
       ? probeReachable(storyProbeUrl(settings, ollamaBase), Date.now(), storyHeaders)
       : Promise.resolve(false),
-    speech.builtin ? kokoroInstalled() : probeReachable(speechProbeUrl(speech), Date.now(), speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {}),
+    speech.builtin
+      ? kokoroInstalled()
+      : probeReachable(
+          speechProbeUrl(speech),
+          Date.now(),
+          speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {},
+          speech.provider === "openai" ? speechServerAnswered : undefined,
+        ),
     probeReachable(imagesProbeUrl(settings.imageBackend, comfyBase, fluxBase)),
     whisperSwitchedOff(sttBase) ? Promise.resolve(false) : probeReachable(sttProbeUrl(sttBase)),
   ]);

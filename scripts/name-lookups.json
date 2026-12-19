@@ -2825,6 +2825,7 @@
     "lib/model-registry/catalog.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["key",1,"model ids and hosts; a loose model key is a search over the operator's model list, not table text"]],
     "lib/model-registry/catalog.ts#whole": [["key",1,"env values"]],
     "lib/model-registry/discovery-logic.ts#partial": [["key",1,"model ids and hosts; a loose model key is a search over the operator's model list, not table text"],["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
+    "lib/capabilities.ts#keyed": [["key",2,"the probe cache and its in-flight map by the probed address, marked apart when the probe takes a speech server's answers (issue 1434): a URL as built, never a record's name"]],
     "lib/model-registry/discovery.ts#keyed": [["key",3,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/model-registry/hardware.ts#number": [["parse",2,"GPU tool output and device names (protocol)"]],
     "lib/model-registry/hardware.ts#partial": [["parse",4,"GPU tool output and device names (protocol)"]],
