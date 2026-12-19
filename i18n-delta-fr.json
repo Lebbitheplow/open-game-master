@@ -118,7 +118,8 @@
     "casts {spells}": "lance {spells}",
     "its check bonuses": "ses bonus aux tests",
     "The engine runs {effects}. Anything else the description says is the GM's to run.": "Le moteur gère {effects}. Tout le reste décrit revient au MJ.",
-    "{what} vs {target}": "{what} c/ {target}"
+    "{what} vs {target}": "{what} c/ {target}",
+    "{what} on {target}": "{what} sur {target}"
   },
   "contexts": {
     "Inside:": {
