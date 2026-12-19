@@ -41,11 +41,16 @@ const ENGLISH = new Set(["a", "b"]);
 // a Japanese voice is not a character, it is a fault). The shipped, named
 // voices come first: they are the ones known to sound good.
 export function castingPool(serverVoices: string[], narratorVoice: string): string[] {
-  const narratorLanguage = KOKORO_ID.exec(narratorVoice)?.[1] ?? "a";
+  // A weighted Kokoro blend ("ef_dora(60)+em_alex(40)") speaks in its first
+  // voice's language and sounds like each voice in it, so a speaker cast one
+  // of those would sound like the narrator.
+  const parts = narratorVoice.split("+").map((part) => part.trim().replace(/\(\d+(?:\.\d+)?\)$/, ""));
+  const own = parts.every((part) => KOKORO_ID.test(part)) ? parts : [narratorVoice];
+  const narratorLanguage = KOKORO_ID.exec(own[0])?.[1] ?? "a";
   const sameLanguage = (letter: string) =>
     ENGLISH.has(narratorLanguage) ? ENGLISH.has(letter) : letter === narratorLanguage;
   const pool = serverVoices.filter((id) => {
-    if (id === narratorVoice || /_v0|santa/.test(id)) {
+    if (own.includes(id) || /_v0|santa/.test(id)) {
       return false;
     }
     const kokoro = KOKORO_ID.exec(id);
