@@ -501,6 +501,52 @@ await test("Coin a player counts out and the story takes is paid from the purse;
   assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)));
 });
 
+// Play-test 2026-12-19: a captain's 20 gp reward and a purse found under a
+// plinth were told on a turn's last call, where no tool can be called, and
+// the next turn's note went unread: the purse never held them.
+await test("Coin the story puts in a purse with its amount, confirmed by the second look, is credited when the narrator had no call left to book it; never once it was asked and booked nothing.", async () => {
+  fresh();
+  const reward = `The captain slaps a pouch into your palm. "Twenty gold, as agreed."${LONG}`;
+  const gains = { kind: "item", who: jason.id, change: "gains", item: "20 gp", quote: "The captain slaps a pouch into your palm" };
+  const waits = Array.from({ length: 3 }, (_, n) => reply({ calls: [call("pass_time", { amount: n + 1, unit: "minutes", reason: "the walk" })] }));
+  model.script([...waits, reply({ text: reward })]);
+  model.items([[gains], [gains]]);
+  model.looks([true]);
+  await model.turn(world, "I report to the captain and ask for my pay.", jason.id, jason.userId);
+  assert.ok(!asked().some((text) => /no tool moved this turn/.test(text)), "no call was left to send the narrator back");
+  assert.equal(world.sheet(jason.id).gold, 32, "twelve gold and the twenty");
+  assert.equal(notes().length, 0, "nothing is left for the GM");
+  // Only held out, the look says no: nothing is credited.
+  fresh();
+  const offered = `The captain sets a pouch on the table between you. "Twenty gold, if you take the next job."${LONG}`;
+  const held = { ...gains, quote: "The captain sets a pouch on the table between you" };
+  model.script([...waits, reply({ text: offered })]);
+  model.items([[held], [held]]);
+  model.looks([false]);
+  await model.turn(world, "What is in the pouch?", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 12, "an offer is no pay");
+  // Asked, the narrator answers nothing changed hands: its word stands.
+  fresh();
+  const given = `A merchant presses twenty gold into your hand for the warning.${LONG}`;
+  const paid = { ...gains, quote: "A merchant presses twenty gold into your hand" };
+  model.script([reply({ text: given }), reply({ text: given.replace("presses", "tries to press") })]);
+  model.items([[paid], [paid], [paid]]);
+  model.looks([true]);
+  await model.turn(world, "I warn the merchant about the bandits.", jason.id, jason.userId);
+  assert.ok(asked().some((text) => /no tool moved this turn/.test(text)), "the narrator was sent back");
+  assert.equal(world.sheet(jason.id).gold, 12, "the narrator's answer that nothing moved stands");
+  // An amount with no coins' codes is no amount: left to the narrator.
+  fresh();
+  const few = `You scoop a few old coins from the dust and pocket them.${LONG}`;
+  const coins = { ...gains, item: "old coins", quote: "You scoop a few old coins from the dust" };
+  model.script([...waits, reply({ text: few })]);
+  model.items([[coins], [coins]]);
+  model.looks([true]);
+  await model.turn(world, "I search the dust.", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 12);
+  assert.equal(notes().length, 1, "the GM is told instead");
+});
+
 // Issue 1317, as it was played: two wraps from a stall no list prices, five
 // gold for both. The engine paid the five gold itself and left the wraps;
 // the purchase the narrator tried was refused toward grant_item and

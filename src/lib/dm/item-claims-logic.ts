@@ -480,6 +480,16 @@ function claimLine(claim: ItemClaim): string {
   return `${claim.name} ${VERB[claim.change]} ${claim.qty && claim.qty > 1 ? `${claim.qty} ` : ""}${claim.item} ("${claim.quote.slice(0, 160)}")`;
 }
 
+// The modify_gold that credits coin a character gained in the story: an
+// amount the reader wrote in the coins' codes, which the second look
+// confirmed they have (item-claims.ts settleItemClaims says when).
+export function foundCoin(claim: ItemClaim): EngineItemCall | null {
+  if (claim.change !== "gains" || !claim.confirmed || !claim.copper || claim.copper <= 0) {
+    return null;
+  }
+  return { name: "modify_gold", args: { characterId: claim.character, coins: `+${claim.item.trim()}`, reason: "Found in the story" } };
+}
+
 // What sends the narrator back, once a turn, for the claims the engine does
 // not settle itself. The reply that told them is withheld and told again from
 // the tools' results, as a spell cast in prose is (slotless-cast-logic.ts);

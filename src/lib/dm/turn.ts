@@ -4285,6 +4285,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       claims: itemClaims,
       run: (call) => runItemCall(context, turn, call),
       look: (owed) => itemsStanding(turn.narrationParts.join("\n\n"), owed),
+      unasked: !itemNudged,
     });
     if (campaign.gameSettings.inventoryApprovals) {
       // If the offer was never made, the player had no chance to accept.
