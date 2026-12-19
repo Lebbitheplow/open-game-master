@@ -4,9 +4,9 @@ import { configValue, getGlobalConfig } from "@/lib/app-config";
 import { imageSize, pixelBudget, sniffImage } from "@/lib/image-format";
 import { turnMaskPng } from "@/lib/image-models/turn-mask";
 import { scheduleImageVariants } from "@/lib/image-variants";
-import { ANY_CHECKPOINT, CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
+import { CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
 import {
-  checkpointModel,
+  checkpointSettings,
   curateModels,
   hardwareProfile,
   pictureCheckpoints,
@@ -320,7 +320,7 @@ const NO_PICTURE = "ComfyUI finished without producing an image.";
 // The model a picture is painted with and the files this ComfyUI has for it.
 // A catalog model paints every campaign's pictures; otherwise each campaign's
 // checkpoint does, with the catalog's settings for it when the catalog knows
-// that checkpoint.
+// that checkpoint, or the few-step ones its name asks for.
 async function modelToPaintWith(url: string, givenCheckpoint: string | undefined): Promise<{ model: ComfyModel; files: ModelFiles }> {
   const catalogModel = chosenComfyModel();
   const checkpoint = (givenCheckpoint || "").trim();
@@ -349,7 +349,7 @@ async function modelToPaintWith(url: string, givenCheckpoint: string | undefined
   if (listed && !listed.includes(checkpoint)) {
     throw new Error(`ComfyUI has no checkpoint named ${checkpoint}. Add it to ComfyUI's models/checkpoints folder, or pick another model in Admin > Images.`);
   }
-  const model = checkpointModel(checkpoint) ?? ANY_CHECKPOINT;
+  const model = checkpointSettings(checkpoint);
   return { model, files: { [(model.graph.load as { checkpoint: string }).checkpoint]: checkpoint } };
 }
 

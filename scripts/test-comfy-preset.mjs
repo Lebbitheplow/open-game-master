@@ -129,6 +129,15 @@ assert.equal(
   comfyModelOptions(t, { checkpoint: "", preset: "checkpoint" }, discovery([], ["sd3.5_large_fp8_scaled.safetensors"])).at(-1).hint,
   "Stable Diffusion 3.5 Large settings.",
 );
+// Issue 1411: a checkpoint distilled to a few steps is named with the
+// settings it paints with, the catalog's or the ones its name asks for; a
+// checkpoint with nothing to say has no hint.
+const hints = comfyModelOptions(t, { checkpoint: "", preset: "checkpoint" }, discovery([], ["DreamShaperXL_Lightning.safetensors", "DreamShaper8_LCM.safetensors", "Hassanblend-v4.safetensors"]));
+assert.deepEqual(hints.filter((option) => option.group === "Checkpoints").map((option) => option.hint), [
+  "SDXL Lightning settings.",
+  "LCM checkpoint settings.",
+  undefined,
+]);
 assert.deepEqual(comfyModelPatch("checkpoint:installed.safetensors", options), {
   comfyWorkflowPreset: "checkpoint", comfyCheckpoint: "installed.safetensors",
 });
@@ -153,6 +162,13 @@ console.log("ok - installed models, saved, unpicked and checkpoint choices map t
 assert.equal(comfyModelStatus(t, null, "z_turbo"), "Checking installed models…");
 assert.equal(comfyModelStatus(t, { ...found, error: "Could not reach ComfyUI." }, "z_turbo"), "Could not reach ComfyUI.");
 assert.equal(comfyModelStatus(t, found, "checkpoint"), "Installed checkpoints from ComfyUI.");
+assert.equal(comfyModelStatus(t, found, "checkpoint", "DreamShaperXL_Lightning.safetensors"), "Installed checkpoints from ComfyUI.");
+// A picked checkpoint that paints without a negative prompt says so, as a
+// model does: FLUX.1 in one file is no SDXL.
+assert.equal(
+  comfyModelStatus(t, found, "checkpoint", "flux1-schnell-fp8.safetensors"),
+  "Installed checkpoints from ComfyUI. flux1-schnell-fp8.safetensors runs without a negative prompt, so a table's boundary cannot keep anything out of its pictures.",
+);
 assert.match(
   comfyModelStatus(t, found, "z_turbo"),
   /with z_image_turbo_bf16\.safetensors, qwen_3_4b\.safetensors and ae\.safetensors\. It runs without a negative prompt/,
