@@ -172,7 +172,13 @@ from Russian speakers. The translated rules and SRD names
 license, and the book's legal page keeps Wizards' attribution statement. The
 Russian interface catalog (`src/lib/i18n/ru.json`) began as the same
 contributor's translation, was completed by a machine pass, and follows this
-project's license.
+project's license. The Russian readings of the content pack
+(`src/lib/content/reading-ru/`, with the creature descriptions in
+`src/lib/content/creature-descriptions-ru.json`) translate the pack's own
+entries, the SRD 5.1's and the third-party books' alike, and each is shown
+beside the book its English names. They are machine-assisted translations
+with a Russian speaker's edits; not every line has had a second native
+review.
 
 ### The SRD 5.1 goods in the content pack
 
