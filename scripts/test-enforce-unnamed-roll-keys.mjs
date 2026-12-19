@@ -179,8 +179,9 @@ await test("Every circumstance a check can be about is read by a trait's key, so
     features: ["Favored Enemy (undead)", "Stonecunning", "Artificer's Lore", "Stone Camouflage", "Expert Forgery"].map((name) => ({ name, source: "race" })),
     feats: ["Actor", "Stalker", "Forest Denizen", "Floriographer", "Surgical Combatant", "Monster Hunter", "Crafting Expert", "Ace Driver"],
   };
-  // A worn item's key too (Gloves of Thievery on a lock: item-check-riders.ts).
-  const worn = [{ name: "Gloves of Thievery", qty: 1, equipped: true }];
+  // A worn item's key too (Gloves of Thievery on a lock: item-check-riders.ts;
+  // a Sharkskin Vest's swim, from the pack's text, issue #1416).
+  const worn = [{ name: "Gloves of Thievery", qty: 1, equipped: true }, { name: "Sharkskin Vest", qty: 1, equipped: true }];
   const read = new Set([...heldCheckTraits(everything), ...heldFeatChecks(everything), ...itemCheckKeys(worn)].map((key) => key.about));
   // The genre classes' rows are trait keys too (Ear to the Ground, Blackmail
   // Files): authoredRows() holds the SRD subclasses' alone.

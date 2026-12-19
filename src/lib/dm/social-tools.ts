@@ -45,9 +45,10 @@ import {
   resolveSocialCheck,
   socialCheckDc,
 } from "@/lib/dm/social";
-import { resolveRollExpression, resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
+import { resolvedAdvantage, resolveRollExpression, resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
+import { npcCreature } from "@/lib/dm/npc-creature";
 import type { RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
@@ -453,8 +454,10 @@ export function handleSocialCheck(
   const edge = socialEdge(campaign.id, sheet, npc.name, args.approach);
   const dc = Math.max(5, socialCheckDc(npc.attitude) + factionOffset + edge.dcShift);
   const waits = heldDieWaits(sheet, dc);
+  // The check is made with them, so what rides a check with their kind
+  // rides it (a Belt of Dwarvenkind with a dwarf, issue #1416).
   const resolved = resolveRollExpression(
-    { kind: "skill_check", skill, ...(edge.advantage ? { advantage: "advantage", advantageReason: edge.notes[0] } : {}) } as unknown as RollArgs,
+    { kind: "skill_check", skill, creature: npcCreature(campaign, npc), ...(edge.advantage ? { advantage: "advantage", advantageReason: edge.notes[0] } : {}) } as unknown as RollArgs,
     sheet,
     { ...rollExtrasFor(campaign, sheet, "skill_check"), keepHeldDie: waits },
   );
@@ -484,6 +487,7 @@ export function handleSocialCheck(
   const rolled = rollCharacterD20(campaign, sheet, {
     kind: "skill_check",
     expression: standingModifier === 0 ? resolved.expression : `${resolved.expression}${standingModifier > 0 ? "+" : ""}${standingModifier}`,
+    advantage: resolvedAdvantage(resolved),
     parts,
     dc,
     ...(args.reason ? { reason: args.reason } : {}),
@@ -494,6 +498,7 @@ export function handleSocialCheck(
     characterId: sheet.id,
     requestedBy: "dm",
     kind: "skill_check",
+    advantage: resolvedAdvantage(resolved),
     parts,
     dc,
     result: rolled,

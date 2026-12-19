@@ -1,6 +1,6 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { redactRoll, rollAccessFor, type ViewerCaps } from "@/lib/dm/viewer";
-import type { Advantage, RollResult } from "@/lib/dice";
+import { rolledAdvantage, type Advantage, type RollResult } from "@/lib/dice";
 import type { RollParts, RollSaid } from "@/lib/roll-parts";
 import { rollSentence } from "@/lib/roll-words";
 
@@ -208,7 +208,8 @@ export function insertRoll(input: RollInsert): StoredRoll {
       input.kind,
       rollSentence(input),
       input.result.expression,
-      input.advantage ?? "none",
+      // What the dice were rolled with (dice.ts rolledAdvantage).
+      rolledAdvantage(input.result.expression, input.advantage),
       input.dc ?? null,
       input.result.total,
       success,

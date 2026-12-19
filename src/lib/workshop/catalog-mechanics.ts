@@ -111,13 +111,16 @@ export function itemMechanicsOf(row: Row): Record<string, unknown> | null {
   if (def?.cursed) {
     out.cursed = true;
   }
-  if (checks && (checks.bonus || checks.skillBonus || checks.lockBonus || checks.advantage)) {
+  if (checks && (checks.bonus || checks.skillBonus || checks.lockBonus || checks.advantage || checks.riders)) {
     out.checks = {
       ...(checks.bonus ? { bonus: checks.bonus } : {}),
       ...(checks.skillBonus ? { skillBonus: checks.skillBonus } : {}),
       // Gloves of Thievery's lock, which a copy otherwise lost.
       ...(checks.lockBonus ? { lockBonus: checks.lockBonus } : {}),
       ...(checks.advantage ? { advantage: checks.advantage } : {}),
+      // A pack item's keyed riders (a Glazed Blade's Persuasion with
+      // humanoids and fey), which the fields above cannot hold.
+      ...(checks.riders ? { riders: checks.riders } : {}),
     };
   }
   if (spells.length) {

@@ -55,9 +55,10 @@ import { getActiveEncounter } from "@/lib/db/encounters";
 import { actNote, outwardApproval } from "@/lib/dm/scheme-logic";
 import { revealAct, runningAct, schemesPossible, schemeTool } from "@/lib/dm/scheme-tools";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { resolveRollExpression, unknownSheetRef } from "@/lib/dm/rolls";
+import { resolvedAdvantage, resolveRollExpression, unknownSheetRef } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
+import { npcCreature } from "@/lib/dm/npc-creature";
 import type { RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
@@ -343,8 +344,9 @@ export function handleRelationshipBeat(
     // (src/lib/dm/scheme-logic.ts): every outward rule reads the act.
     const target = beatDc(outwardApproval(relationship));
     const waits = heldDieWaits(sheet, target);
+    // Made with them, so what rides a check with their kind rides it.
     const resolved = resolveRollExpression(
-      { kind: "skill_check", skill: spec.skill } as unknown as RollArgs,
+      { kind: "skill_check", skill: spec.skill, creature: npcCreature(campaign, subject.npc) } as unknown as RollArgs,
       sheet,
       { ...rollExtrasFor(campaign, sheet, "skill_check"), keepHeldDie: waits },
     );
@@ -360,6 +362,7 @@ export function handleRelationshipBeat(
     const rolled = rollCharacterD20(campaign, sheet, {
       kind: "skill_check",
       expression: resolved.expression,
+      advantage: resolvedAdvantage(resolved),
       parts,
       dc: target,
       settleHeldDie: waits,
@@ -370,6 +373,7 @@ export function handleRelationshipBeat(
       characterId: sheet.id,
       requestedBy: "dm",
       kind: "skill_check",
+      advantage: resolvedAdvantage(resolved),
       parts,
       dc,
       result: rolled,
