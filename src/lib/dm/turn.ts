@@ -3182,14 +3182,22 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (heldAfterRoll.has(locationCall)) {
         continue;
       }
+      // Through the argument door every other call passes (play-test
+      // 2026-12-19): a who-goes id cut short in its middle reached
+      // planPartyMove, which reads a ref naming nobody as no ref, and the
+      // move answered ok.
+      const door = modelCallArguments(campaign, locationCall.name, locationCall.rawArguments, sheets);
+      const rawArguments = "refusal" in door ? "" : door.rawArguments;
       // A move_party lands where a travel spell cast earlier takes it, and
       // one sent beside that spell's cast waits for it (issue 1352,
       // src/lib/dm/magic-arrival.ts).
       const result: ReturnType<typeof handleLocationCall> =
-        locationCall.name !== "move_party"
-          ? handleLocationCall(campaign, locationCall.name, locationCall.rawArguments, picturesAvailable)
-          : (moveBesideSpell(toolCalls) ??
-            moveWithSpell(campaign, locationCall.rawArguments, { sheets, sheetsById }, true, (raw) => handleLocationCall(campaign, "move_party", raw, picturesAvailable), hurtBy(campaign, turn.id, sheets, sheetsById)));
+        "refusal" in door
+          ? door.refusal
+          : locationCall.name !== "move_party"
+            ? handleLocationCall(campaign, locationCall.name, rawArguments, picturesAvailable)
+            : (moveBesideSpell(toolCalls) ??
+              moveWithSpell(campaign, rawArguments, { sheets, sheetsById }, true, (raw) => handleLocationCall(campaign, "move_party", raw, picturesAvailable), hurtBy(campaign, turn.id, sheets, sheetsById)));
       if (result.movedToNewLocation) {
         delete result.movedToNewLocation;
         // Link the narration message finalize() writes to the new area so
