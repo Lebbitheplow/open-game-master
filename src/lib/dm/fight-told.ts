@@ -23,7 +23,10 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { liveStateFor } from "@/lib/dm/claims";
 import type { NarrationClaim } from "@/lib/dm/claims-logic";
-import { fightEnded, fleeingFoes } from "@/lib/dm/engine-boundary";
+import { fightEnded, fleeingFoes, UNSTARTED_FIGHT, unstartedFightNote } from "@/lib/dm/engine-boundary";
+import { insertFact, listActiveFacts, setFactStatus } from "@/lib/db/facts";
+import { normalizeSubject } from "@/lib/dm/fact-logic";
+import { publishEphemeral } from "@/lib/events";
 
 export type FightCall = { name: "end_encounter" | "enemy_flees"; args: Record<string, unknown> };
 
@@ -58,4 +61,27 @@ export async function settleFightTold(
     }
   }
   return gone;
+}
+
+// A fight the narration that stands started with no encounter behind it
+// (engine-boundary.ts fightStartOwed): the server cannot start it, since the
+// prose names no creature it could stat, so the GM reads a note on the next
+// turn, as for a thing the story moved (item-claims.ts). A note lasts the one
+// exchange it was written for, and none is left while a fight runs.
+export function noteUnstartedFight(campaign: Campaign, turn: Pick<DmTurn, "id">, claims: readonly NarrationClaim[]): boolean {
+  let changed = false;
+  for (const fact of listActiveFacts(campaign.id).filter((entry) => entry.subject === normalizeSubject(UNSTARTED_FIGHT))) {
+    setFactStatus(fact.id, "retired");
+    changed = true;
+  }
+  const note = getActiveEncounter(campaign.id) ? null : unstartedFightNote(claims);
+  if (note) {
+    insertFact({ campaignId: campaign.id, category: "party", subject: UNSTARTED_FIGHT, fact: note, knownBy: "dm", source: "manual" });
+    console.warn(`[fight-told] turn ${turn.id}: the story started a fight with no start_encounter on a reply that could no longer start it; the GM reads a note next turn`);
+    changed = true;
+  }
+  if (changed) {
+    publishEphemeral(campaign.id, "facts_updated", {});
+  }
+  return Boolean(note);
 }
