@@ -55,6 +55,9 @@ export type ItemClaim = {
   to?: string;
   said?: true;
   quote: string;
+  // The second look answered yes: the character has the thing, or has paid
+  // the money (item-claims.ts standingClaims). Set by that look alone.
+  confirmed?: true;
 };
 
 // Money as the reader writes it: digits and the coins' codes ("5 gp", "3 sp
