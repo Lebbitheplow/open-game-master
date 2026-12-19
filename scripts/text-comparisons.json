@@ -3103,7 +3103,6 @@
     "lib/custom-themes/palette.ts#str-key": [["key",1,"CSS variable names"]],
     "lib/custom-themes/palette.ts#str-list": [["key",1,"CSS variable names"]],
     "lib/custom-themes/picture.ts#str-key": [["key",1,"the flat background colour a picture was painted on (green, magenta)"]],
-    "lib/theme-mode.ts#str-eq": [["key",8,"stored theme values and CSS artwork none sentinels; these are fixed display tokens, never human-written text"]],
     "lib/tours/logic.ts#str-eq": [["key",1,"the fixed interface locale id that selects the French tour fields; never displayed or player-written text"]],
     "lib/tours/account-logic.ts#str-eq": [["key",1,"stored tour state"]],
     "lib/tours/registry.ts#str-key": [["key",2,"tour ids, for the version and the edition each tour is at"]],
