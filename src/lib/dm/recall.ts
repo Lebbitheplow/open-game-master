@@ -8,17 +8,25 @@ import { storyContextTokens } from "@/lib/model-client";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 
 // recall_story: the DM's long-term memory tool. A chapter number returns
-// that chapter's full summary. A query runs two-phase semantic recall
-// (memory-index.ts): matching chapters by summary embedding, then the most
-// relevant VERBATIM transcript scenes from inside them, so a detail from
-// fifty chapters ago comes back in the original words. Keyword scoring
-// remains the fallback for unindexed campaigns or an unavailable embedder.
+// that chapter's full summary. A query runs two-phase recall
+// (memory-index.ts): the chapters whose summary or whose own scenes match,
+// by words and by meaning, then the most relevant VERBATIM transcript scenes
+// from inside them, so a detail from fifty chapters ago comes back in the
+// original words. Keyword scoring over the summaries remains the fallback
+// for unindexed campaigns.
 //
 // A query answers with the scenes and points at their chapters without
 // their summaries: the prompt's story-so-far block already carries those
 // (src/lib/dm/prompt.ts), and a whole chapter is one call away by number.
 // Every summary this tool does return is fitted into the same chapter budget
 // that block gets.
+
+// The chapter play is in: the open one, or the one after the last sealed
+// when the next has not been opened yet.
+function storyChapterNow(chapters: Array<{ index: number; status: "open" | "closed" }>): number {
+  const open = chapters.find((chapter) => chapter.status !== "closed");
+  return open ? open.index : Math.max(0, ...chapters.map((chapter) => chapter.index)) + 1;
+}
 
 export async function handleRecallStory(
   campaign: Campaign,
@@ -30,7 +38,8 @@ export async function handleRecallStory(
   } catch (error) {
     return badArguments("Invalid arguments: recall_story takes a chapter or a query.", error, rawArguments);
   }
-  const closed = listChapters(campaign.id).filter((chapter) => chapter.status === "closed");
+  const all = listChapters(campaign.id);
+  const closed = all.filter((chapter) => chapter.status === "closed");
   if (!closed.length) {
     return { error: "No closed chapters yet; the story is still in its first chapter.", retry: true };
   }
@@ -70,7 +79,7 @@ export async function handleRecallStory(
     };
   }
 
-  // Phase 1+2: semantic scenes; never let an embedder failure break recall.
+  // Phase 1+2: the matching scenes; never let an embedder failure break recall.
   let scenes: Awaited<ReturnType<typeof searchScenes>> = [];
   try {
     scenes = await searchScenes(campaign.id, query);
@@ -92,7 +101,11 @@ export async function handleRecallStory(
         // they were absent for (src/lib/dm/witness-logic.ts).
         present: scene.witnesses,
       })),
-      note: "The transcript excerpts are the actual past play, verbatim, nearest to your query first; some may not concern it. Stay strictly consistent with every one that does. 'present' lists the tracked NPCs who were there; anyone not listed has no on-screen reason to know what happened in that excerpt. To read a whole chapter, call recall_story with its chapter number.",
+      // An excerpt is the past in the present tense: the innkeeper of
+      // chapter 3 pours ale in it whatever became of her in chapter 12, and
+      // "stay strictly consistent" alone told the GM to keep her pouring.
+      // The note says when the excerpt is from and which side wins.
+      note: `The transcript excerpts are the actual past play, verbatim, nearest to your query first; some may not concern it. Stay strictly consistent with every one that does: it happened as written. Each shows how things stood in its own chapter, and the story is now in chapter ${storyChapterNow(all)}: where your game state or a later chapter says something has changed since (someone died, left, changed sides), the change is how things stand now. 'present' lists the tracked NPCs who were there; anyone not listed has no on-screen reason to know what happened in that excerpt. To read a whole chapter, call recall_story with its chapter number.`,
     };
   }
 
