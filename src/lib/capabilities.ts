@@ -546,6 +546,11 @@ export const SERVER_FEATURES = {
   // the monster's name and drops the props' and pins' flags unread, so the
   // controls and the help that names them stay hidden there.
   mapSecrets: true,
+  // Suggest (issue 1410, /api/campaigns/[id]/suggest): moves chosen among the
+  // Hand's cards on a player's turn, and drafts for the message box out of a
+  // fight. An older host has no such route, so the Hand and the composer
+  // leave the button out there.
+  playerSuggest: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

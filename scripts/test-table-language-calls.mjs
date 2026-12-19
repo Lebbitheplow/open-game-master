@@ -289,6 +289,9 @@ const CLASSIFIED = {
   "src/lib/dm/compaction.ts": { prose: 2, machine: 0 },
   "src/lib/dm/lore-check.ts": { prose: 1, machine: 0 },
   "src/lib/dm/npc-suggest.ts": { prose: 1, machine: 0 },
+  // The coach's reason for a pick and its drafts for the message box are
+  // read by the player (issue 1410).
+  "src/lib/dm/suggest.ts": { prose: 1, machine: 0 },
   // A new name, a look and a trait for something in the workshop.
   "src/lib/dm/describe-change.ts": { prose: 1, machine: 0 },
   "src/lib/dm/overworld-describe.ts": { prose: 1, machine: 0 },

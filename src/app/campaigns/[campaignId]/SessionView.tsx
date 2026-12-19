@@ -1633,6 +1633,7 @@ export function SessionView({
                   ) : null}
                   <Composer
                     handSlot={handOnBoard ? handSlot : null}
+                    sceneStamp={messages[messages.length - 1]?.id ?? ""}
                     campaignId={campaign.id}
                     genre={campaign.gameSettings?.genre ?? null}
                     trackAmmo={campaign.gameSettings?.variantRules?.ammunition ?? false}
