@@ -5,7 +5,7 @@ import { getLoreEntry, listLoreEntries } from "@/lib/db/lore";
 import { getQuest, insertQuest, listQuests } from "@/lib/db/quests";
 import { editQuest } from "@/lib/db/quest-arc";
 import { publishEphemeral } from "@/lib/events";
-import { DM_ONLY_MARK, garbledObjectives, normalizeObjectives, tickObjective, type Quest, type QuestObjective, type QuestStatus } from "@/lib/dm/quest-logic";
+import { DM_ONLY_MARK, garbledObjectives, normalizeObjectives, settledObjectives, tickObjective, type Quest, type QuestObjective, type QuestStatus } from "@/lib/dm/quest-logic";
 import { dismissHandout, publishHandout } from "@/lib/dm/scene-state";
 import { isUploadedImagePath } from "@/lib/uploads";
 import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
@@ -219,14 +219,17 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
   // restatement of a quest that has its steps: they stand as they were.
   const garbled = garbledObjectives(args.objectives);
   const unread = (quest: Quest) => garbled && quest.objectives.length > 0;
-  const update = (quest: Quest, retitle: boolean) =>
-    editQuest(quest.id, {
+  const update = (quest: Quest, retitle: boolean) => {
+    // The steps already ticked stay ticked when the list is restated.
+    const objectives = args.objectives && !unread(quest) ? normalizeObjectives(args.objectives, quest.objectives) : quest.objectives;
+    const settled = settledObjectives(objectives, args.status as QuestStatus | undefined);
+    return editQuest(quest.id, {
       ...(args.title && retitle ? { title: args.title } : {}),
-      // The steps already ticked stay ticked when the list is restated.
-      ...(args.objectives && !unread(quest) ? { objectives: normalizeObjectives(args.objectives, quest.objectives) } : {}),
+      ...(settled !== quest.objectives ? { objectives: settled } : {}),
       ...(args.status ? { status: args.status as QuestStatus } : {}),
       ...(args.visibility ? { visibility: args.visibility } : {}),
     });
+  };
   const quest = questFor(campaign.id, args);
   if (quest) {
     if ("error" in quest) {
@@ -261,7 +264,7 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
   const added = insertQuest({
     campaignId: campaign.id,
     title: args.title,
-    objectives: normalizeObjectives(args.objectives ?? []),
+    objectives: settledObjectives(normalizeObjectives(args.objectives ?? []), args.status as QuestStatus | undefined),
     status: (args.status as QuestStatus) ?? "active",
     visibility: args.visibility ?? "party",
     source: "dm",

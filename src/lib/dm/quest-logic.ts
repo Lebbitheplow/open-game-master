@@ -119,6 +119,14 @@ export function tickObjective(objectives: QuestObjective[], objectiveId: string,
   return objectives.map((objective) => (objective.id === objectiveId ? { ...objective, done } : objective));
 }
 
+// A quest settled done has done its steps: the story finishes a job far
+// more often than the storyteller ticks the steps on the way (play-test
+// 2026-12-19, done quests with every step open). A failed one keeps the
+// steps it got to.
+export function settledObjectives(objectives: QuestObjective[], status: QuestStatus | undefined): QuestObjective[] {
+  return status === "done" && objectives.some((objective) => !objective.done) ? objectives.map((objective) => ({ ...objective, done: true })) : objectives;
+}
+
 export const DM_ONLY_MARK = "[GM only] ";
 
 // The quest block the model reads: active party quests with their ticks,
