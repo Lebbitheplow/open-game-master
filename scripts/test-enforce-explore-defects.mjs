@@ -143,6 +143,22 @@ await test("use_item never destroys a waterskin or a Necklace of Prayer Beads; a
   assert.equal(carries(drinker.id, "Waterskin"), true, "the waterskin was destroyed");
 });
 
+// Play-test 2026-12-18 (Qwen3.6-35B, German table): a cleric "wraps her hand
+// in her blanket" to lift a cursed amulet; the model sent use_item Blanket and
+// the blanket left the pack for good. Gear a character uses again and again
+// is kept; what a use burns, eats or pours away is used up.
+await test("use_item never destroys reusable adventuring gear (blanket, bedroll, rope, backpack, tinderbox, mess kit, hammer); incense, chalk and torches are used up.", async () => {
+  for (const name of ["Blanket", "Bedroll", "Rope, hempen (50 feet)", "Rope, silk (50 feet)", "Backpack", "Sack", "Tent", "Tinderbox", "Mess Kit", "Hammer", "Hammer, sledge", "Pot, iron", "Bucket", "Chain (10 feet)", "Lock", "Bell", "Signal whistle", "Whetstone", "Fishing Tackle", "Clothes, Common", "Clothes, traveler's"]) {
+    assert.notEqual(itemUseProblem({ name }), null, `${name} counted as used up`);
+  }
+  for (const name of ["Block of Incense", "Chalk (1 piece)", "Torch", "Candle", "Rations (1 day)", "Oil (flask)", "Acid (vial)"]) {
+    assert.equal(itemUseProblem({ name }), null, `${name} was not used up`);
+  }
+  const cleric = world.addHero({ class: "cleric", level: 1, equipment: [{ name: "Blanket", qty: 1 }] });
+  await world.invoke("use_item", { characterId: cleric.id, item: "Blanket" });
+  assert.equal(carries(cleric.id, "Blanket"), true, "the blanket was destroyed");
+});
+
 await test("A lantern burns a flask of lamp oil, never a magic oil such as Oil of Sharpness.", async () => {
   assert.equal(carriedLight({ equipment: [{ name: "Hooded Lantern", qty: 1 }, { name: "Oil of Sharpness", qty: 1 }] }).radius, 0, "the lantern burned Oil of Sharpness");
   assert.equal(carriedLight({ equipment: [{ name: "Lantern", qty: 1 }, { name: "Oil of Etherealness", qty: 1 }] }).radius, 0);
