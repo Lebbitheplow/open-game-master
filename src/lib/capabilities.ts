@@ -552,6 +552,10 @@ export const SERVER_FEATURES = {
   // fight. An older host has no such route, so the Hand and the composer
   // leave the button out there.
   playerSuggest: true,
+  // Built-in Kokoro in Admin > Speech: ttsProvider "builtin" and
+  // /api/admin/kokoro. An older host refuses the provider and answers the
+  // download with a 404, so the app leaves the choice out there.
+  builtinKokoro: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

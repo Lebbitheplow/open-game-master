@@ -13,7 +13,7 @@ import { downloadKokoroAsset, kokoroInstalled } from "../src/lib/kokoro-install.
 
 register("./lib/register-alias.mjs", import.meta.url);
 const { resolveTtsBackend, serverVoices, synthesizeSpeech, describeSpeechFailure } = await import("../src/lib/tts-backend.ts");
-const { speechProbeUrl } = await import("../src/lib/capabilities.ts");
+const { speechProbeUrl, SERVER_FEATURES } = await import("../src/lib/capabilities.ts");
 const { globalConfigSchema } = await import("../src/lib/schemas/global-config.ts");
 
 assert.equal(globalConfigSchema.parse({ speech: { ttsProvider: "builtin" } }).speech.ttsProvider, "builtin");
@@ -32,6 +32,10 @@ for (const name of ["phonemizer", "@breezystack/lamejs"]) {
   assert.equal(manifest.dependencies[name] ?? manifest.devDependencies[name], undefined, name + " is downloaded with the model, never installed");
   assert.ok(ASSETS.some((asset) => asset.url?.includes("/npm/" + name + "@")), name + " is part of the download");
 }
+// The apps compile the admin screen: against an older host, which refuses
+// the provider, the choice waits for the flag.
+assert.equal(SERVER_FEATURES.builtinKokoro, true);
+assert.match(fs.readFileSync(new URL("../src/app/admin/AdminSpeechSection.tsx", import.meta.url), "utf8"), /hostOffers\(useCapabilities\(\), "builtinKokoro"\)/);
 // The desktop app's payload keeps no source files, so the worker cannot be one.
 assert.doesNotMatch(fs.readFileSync(new URL("../src/lib/kokoro.ts", import.meta.url), "utf8"), /kokoro-worker|"src", "lib"/);
 for (const id of VOICES) assert.deepEqual(kokoroParts(id), [{ id, weight: 1 }]);

@@ -22,6 +22,7 @@ import {
   inheritedHint,
 } from "@/app/admin/AdminSettingsFields";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // Narration and speech-to-text. Named "Speech" so it is not confused with the
 // Voice chat section, which is a different feature.
@@ -74,6 +75,7 @@ export function AdminSpeechSection({
   onApiKey: (value: string) => void;
 }) {
   const t = useT();
+  const offersBuiltin = hostOffers(useCapabilities(), "builtinKokoro");
   const BLANK = blanks(t);
   const [testing, setTesting] = useState(false);
   const [result, setResult] = useState<TestResult | null>(null);
@@ -166,7 +168,7 @@ export function AdminSpeechSection({
                       : t("Kokoro"),
               }),
             },
-            { value: "builtin", label: t("Built-in Kokoro (English)") },
+            ...(offersBuiltin || speech.ttsProvider === "builtin" ? [{ value: "builtin" as const, label: t("Built-in Kokoro (English)") }] : []),
             { value: "kokoro", label: t("Kokoro-FastAPI (local)") },
             { value: "openai", label: t("OpenAI-compatible server") },
             { value: "off", label: t("Off: no narration on this server") },
