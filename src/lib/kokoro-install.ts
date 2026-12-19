@@ -3,6 +3,7 @@ import { createReadStream, statSync } from "node:fs";
 import { mkdir, open, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import { ASSETS, REVISION, TOTAL_BYTES } from "./kokoro-assets.ts";
+import { hostPlatform } from "./host-platform.ts";
 
 type Asset = (typeof ASSETS)[number];
 type Install = { active: boolean; loaded: number; error: string };
@@ -16,8 +17,15 @@ export function kokoroDirectory() {
   return path.join(/*turbopackIgnore: true*/ process.cwd(), "models", "speech", "kokoro", REVISION);
 }
 
+// The Android app's world has no ONNX runtime to load. Asked of the host at
+// run time: the apps ship one server built on Linux, where a bundled
+// process.platform check is compiled to a constant.
+function runsHere() {
+  return hostPlatform() !== "android";
+}
+
 export function kokoroInstalled(root = kokoroDirectory()) {
-  return process.platform !== "android" && ASSETS.every(({ file, bytes }) =>
+  return runsHere() && ASSETS.every(({ file, bytes }) =>
     statSync(path.join(/*turbopackIgnore: true*/ root, file), { throwIfNoEntry: false })?.size === bytes,
   );
 }
@@ -26,7 +34,7 @@ export function kokoroStatus() {
   const state = globalThis.__odmKokoroInstall;
   const installed = kokoroInstalled();
   return {
-    supported: process.platform !== "android",
+    supported: runsHere(),
     installed,
     installing: Boolean(state?.active),
     loaded: installed ? TOTAL_BYTES : state?.loaded ?? 0,
