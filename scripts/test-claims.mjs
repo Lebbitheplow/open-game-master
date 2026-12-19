@@ -335,6 +335,51 @@ await test("An aside is asked only when the gate says so; its sentences leave th
   assert.equal(withoutAsides(text, [], "italian"), text);
   const plan = "**The quay is not on the map yet. I will set the landing first.**";
   assert.equal(withoutAsides(plan, [{ kind: "aside", quote: "The quay is not on the map yet. I will set the landing first." }], "english"), "", "a quote over two sentences cuts both");
+  // Qwen3.6-35B's reader, asked for asides alone after a rewrite, marked
+  // every sentence of a scene as one (play-test 2026-12-19). In the first
+  // scene it took the speech too, and the table read „Du...““ ”; in the
+  // second it left only the speech. A reading that takes the story itself
+  // is not followed.
+  const freed = [
+    "Vexs Finger fliegen über die komplexen Schlösser der Ketten. Sie spürt, wie das dunkle Eisen unter ihrem Griff reagiert, fast lebendig. Ein letzter Ruck, ein leises, metallisches Klicken, und die Fesseln lösen sich.",
+    "Die Gestalt bricht nach vorne, fast zu Boden fallend, aber Vex fängt sie auf. Die Augen des Mannes – Vicar Osseth – sind weit aufgerissen, voller Panik und eines tiefen, erschütternden Erstaunens. Seine Wunden sind tief, die Haut blass und livide.",
+    "Mit schnellen, routinierten Bewegungen versorgt Vex die Wunden. Das Heilerset ist alt, aber noch brauchbar. Osseth stöhnt leise auf, dann atmet er tief durch. „Du...“, seine Stimme ist heiser, gebrochen. „Du hast mich befreit.“",
+    "Er blickt auf die leeren Ketten, dann wieder zu Vex. „Das war keine Gefangenschaft. Das war ein Siegel. Und jetzt...“ Seine Stimme versackt.",
+  ].join("\n\n");
+  const everyLine = [
+    "Vexs Finger fliegen über die komplexen Schlösser der Ketten.",
+    "Sie spürt, wie das dunkle Eisen unter ihrem Griff reagiert, fast lebendig.",
+    "Ein letzter Ruck, ein leises, metallisches Klicken, und die Fesseln lösen sich.",
+    "Die Gestalt bricht nach vorne, fast zu Boden fallend, aber Vex fängt sie.",
+    "Die Augen des Mannes – Vicar Osseth – sind weit aufgerissen, voller Panik und eines tiefen, erschütternden Erstaunens.",
+    "Seine Wunden sind tief, die Haut blass und livide.",
+    "Mit schnellen, routinierten Bewegungen versorgt Vex die Wunden.",
+    "Das Heilerset ist alt, aber noch brauchbar.",
+    "Osseth stöhnt leise auf, dann atmet er tief durch.",
+    "„Du...“, seine Stimme ist heiser, gebrochen. „Du hast mich befreit.“",
+    "Er blickt auf die leeren Ketten, dann wieder zu Vex.",
+    "„Das war keine Gefangenschaft. Das war ein Siegel. Und jetzt...“ Seine Stimme versackt.",
+  ].map((quote) => ({ kind: "aside", quote }));
+  assert.equal(withoutAsides(freed, everyLine, "german"), freed, "asides that take the whole scene, speech and all, keep it");
+  const found = [
+    "Vex tastet die Kammer ab, ihre Finger gleiten über die rauen Steine und die zerbrochenen Möbelstücke. Unter einem losen Stein im Sockel des Eisenpfeilers findet sie eine kleine, verrostete Dose. Darin stecken einige Münzen – alte, abgenutzte Stück, aber immerhin Gold. Daneben liegt ein kleiner, silberner Ring mit einem dunklen Stein, der wie ein getrockneter Tropfen Blut aussieht. Sie steckt alles ein.",
+    "Während sie sich umsieht, bemerkt sie, dass die Ketten, die Osseth gehalten haben, nicht einfach nur Eisen sind. Sie sind mit seltsamen, fast organischen Mustern überzogen, als wären sie aus dem Stein selbst gewachsen. Der Vicar stöhnt leise, als er die Last der Freiheit spürt, und blickt dich mit einem Ausdruck an, der mehr Furcht als Dankbarkeit ist.",
+    "„Du hast sie gelöst“, flüstert er. „Aber das Siegel ist gebrochen. Du weißt nicht, was du getan hast.“",
+  ].join("\n\n");
+  const allButSpeech = [
+    "Vex tastet die Kammer ab, ihre Finger gleiten über die rauen Steine und die zerbrochenen Möbelstücke.",
+    "Unter einem losen Stein im Sockel des Eisenpfeilers findet sie eine kleine, verrostete Dose.",
+    "Darin stecken einige Münzen – alte, abgenutzte Stück, aber immerhin Gold.",
+    "Daneben liegt ein kleiner, silberner Ring mit einem dunklen Stein, der wie ein getrockneter Tropfen Blut aussieht.",
+    "Sie steckt alles ein.",
+    "Während sie sich umsieht, bemerkt sie, dass die Ketten, die Osseth gehalten haben, nicht einfach nur Eisen sind.",
+    "Sie sind mit seltsamen, fast organischen Mustern überzogen, als wären sie aus dem Stein selbst gewachsen.",
+    "Der Vicar stöhnt leise, als er die Last der Freiheit spürt, und blickt dich mit einem Ausdruck an, der mehr Furcht als Dankbarkeit ist.",
+  ].map((quote) => ({ kind: "aside", quote }));
+  assert.equal(withoutAsides(found, allButSpeech, "german"), found, "asides that leave only the speech keep the scene");
+  assert.equal(withoutAsides(found, [allButSpeech[4]], "german"), found.replace(" Sie steckt alles ein.", ""), "one aside in a scene is still cut");
+  const plannedSpeech = "Ich lege zuerst die Brücke auf die Karte. „Halt!“, ruft die Wache.";
+  assert.equal(withoutAsides(plannedSpeech, [{ kind: "aside", quote: "Ich lege zuerst die Brücke auf die Karte." }], "german"), "„Halt!“, ruft die Wache.", "a single planning sentence beside speech is still cut");
 });
 
 // Gemma4 e4b, whose reader (the same small model) quoted none of these, sent
