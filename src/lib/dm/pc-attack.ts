@@ -593,10 +593,15 @@ function spendPcAttack(plan: AttackPlan): ToolError | null {
         : `made off their own turn: ${sheet.name}'s reaction is spent until their next turn starts`,
     );
   }
+  // What the attack does to the gear the sheet carries: the weapon it draws,
+  // the arrow or the flask it spends, the weapon it throws. Told to every
+  // screen once, below, as the sheet then stands.
+  let gearChanged = false;
   // The weapon drawn for this attack is in hand from now on (issue #424).
   if (plan.drawn) {
     patchSheet(sheet.id, { equipment: plan.drawn.equipment });
     context.notes.push(plan.drawn.note);
+    gearChanged = true;
   }
   // The Oathbow's command phrase, said with the shot (oathbow.ts).
   if (plan.swearOath) {
@@ -609,6 +614,7 @@ function spendPcAttack(plan: AttackPlan): ToolError | null {
     const carried = plan.drawn?.equipment ?? sheet.equipment;
     const equipment = withAmmoCount(carried, ammo.index, ammo.remaining);
     patchSheet(sheet.id, { equipment });
+    gearChanged = true;
     const tallied = tallyShot(encounter, sheet.id, ammo, carried, equipment);
     // A magic piece that hits is counted against its line (attack-blow.ts),
     // so the end of the fight brings it back as ordinary ammunition.
@@ -624,6 +630,7 @@ function spendPcAttack(plan: AttackPlan): ToolError | null {
     if (index >= 0) {
       patchSheet(sheet.id, { equipment: withAmmoCount(now.equipment, index, (now.equipment[index].qty ?? 1) - 1) });
       context.notes.push(`one ${plan.profile.weapon} spent`);
+      gearChanged = true;
     }
   }
   // A weapon thrown leaves the hand whatever the roll and lies at the
@@ -632,6 +639,17 @@ function spendPcAttack(plan: AttackPlan): ToolError | null {
     const thrown = throwToGround(campaign, turn, sheet, plan.profile.weapon, plan.enemy.id);
     if (thrown) {
       context.notes.push(thrown);
+      gearChanged = true;
+    }
+  }
+  // The sheet as the attack left its gear (issue 1430). These were saved and
+  // never sent: the player's Hand kept a drawn weapon's card "packed away"
+  // and went on offering to draw it, and kept the old count of arrows, until
+  // some other change to the sheet happened to be published.
+  if (gearChanged) {
+    const geared = getSheetById(sheet.id);
+    if (geared) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: geared });
     }
   }
   if (plan.maneuver?.precision) {

@@ -35,6 +35,7 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const { insertItemProposal } = await import("../src/lib/db/item-proposals.ts");
 const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+const { saveEncounter } = await import("../src/lib/db/encounters.ts");
 
 // Item offers stay off: the console honours them as the AI's turn does, and
 // the mutations below are about what publishes when a change lands. The
@@ -137,6 +138,47 @@ await test("every mutation publishes, in order, the sheet as it is stored", asyn
     const from = latestSeq(campaignId);
     assert.equal((await world.invoke(name, args)).ok, true, name);
     assert.ok(since(from).some((event) => event.type === "encounter_updated"), name);
+  }
+});
+
+// Issue 1430: an attack drew a packed weapon with the turn's free object
+// interaction and saved it as held, and told no screen. The player's Hand
+// kept the weapon's card "packed away" and kept offering to draw it, until
+// some other change to the sheet happened to be published. The same held for
+// the arrow a shot spends.
+await test("an attack that draws its weapon or spends ammunition publishes the sheet as it leaves it", async () => {
+  await world.beginFight([{ monster: "goblin", count: 1 }]);
+  await noMap();
+  const [enemy] = world.enemies();
+  const fightersTurn = () => {
+    const encounter = world.encounter();
+    saveEncounter({ ...encounter, turnIndex: encounter.order.findIndex((entry) => entry.characterId === fighter), turnBudget: null });
+  };
+  const sentAfter = async (weapon, more = {}) => {
+    fightersTurn();
+    const from = latestSeq(campaignId);
+    world.dice(2, 2);
+    const result = await world.invoke("pc_attack", { characterId: fighter, enemyId: enemy.id, targetEnemyId: enemy.id, weapon, ...more });
+    world.clearDice();
+    assert.equal(result.ok, true, `${weapon}: ${result.error}`);
+    const sent = since(from).filter((event) => event.type === "sheet_updated" && event.payload.sheet.id === fighter).at(-1);
+    assert.ok(sent, `${weapon}: the attack changed the sheet and published ${since(from).map((event) => event.type).join(", ") || "nothing"}`);
+    assert.deepEqual(withoutKeys(sent.payload.sheet, ["updatedAt"]), JSON.parse(JSON.stringify(stored(fighter))), `${weapon}: the sheet sent is not the sheet stored`);
+    return sent.payload.sheet.equipment;
+  };
+  const kept = world.sheet(fighter).equipment;
+  try {
+    world.patch(fighter, { equipment: [{ name: "Chain Mail", qty: 1, equipped: true }, { name: "Longsword", qty: 1, equipped: false }, { name: "Shortbow", qty: 1, equipped: false }, { name: "Arrows", qty: 20 }] });
+    const drawn = await sentAfter("Longsword");
+    assert.equal(drawn.find((item) => item.name === "Longsword").equipped, true, "the sword the attack drew is sent as held");
+    world.patch(fighter, { equipment: world.sheet(fighter).equipment.map((item) => (item.name === "Longsword" ? { ...item, equipped: false } : item.name === "Shortbow" ? { ...item, equipped: true } : item)) });
+    // The shot names its arrows, as a table that counts ammunition does.
+    const shot = await sentAfter("Shortbow", { ammo: "Arrows" });
+    assert.equal(shot.find((item) => item.name === "Arrows").qty, 19, "the arrow the shot spent is sent as spent");
+  } finally {
+    // The suite's later cases start their own fights and read this sheet.
+    world.patch(fighter, { equipment: kept });
+    await world.invoke("end_encounter", { outcome: "victory" });
   }
 });
 
