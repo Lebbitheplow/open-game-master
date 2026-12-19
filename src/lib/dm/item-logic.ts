@@ -147,6 +147,32 @@ export function notCarried(who: string, carried: string[], name: string, known: 
       };
 }
 
+// A grant whose item is only money: the purse holds coin, never the pack.
+// Qwen3.6-35B, sent back for "Vex gains Gold coins", granted
+// {"item":"3 Goldmünzen","srdName":"Goldmünze"} (play-test 2026-12-19), and
+// the refusal named only the srdName, so a retry without it would have put
+// "3 Goldmünzen" in the pack and none in the purse. A name that is only a
+// count and coin in English, German, French or Spanish is refused toward
+// modify_gold. A coin with a name of its own ("Lucky Coin", "Ancient gold
+// coin (keepsake)") is a thing and stays one: only counting words may stand
+// before the coin.
+const COUNTING = String.raw`\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|some|several|few|handful|of|ein|eine|einen|einige|paar|handvoll|zwei|drei|vier|fünf|zehn|zwanzig|un|une|deux|trois|quatre|cinq|dix|vingt|quelques|des|poignée|uno|una|unos|unas|dos|tres|cuatro|cinco|diez|veinte|algunas|algunos|puñado|de`;
+const COIN_NAME = new RegExp(
+  String.raw`^(?:(?:${COUNTING})\s+){0,4}(?:(?:gold|silver|copper|electrum|platinum)\s+(?:coins?|pieces?)|coins?|gp|sp|cp|ep|pp|(?:gold|silber|kupfer|elektrum|platin)(?:stücke?)|(?:gold|silber|kupfer|elektrum|platin)?münzen?|pi[eè]ces?(?:\s+(?:d'|de\s+)(?:or|argent|cuivre|[ée]lectrum|platine))?|monedas?(?:\s+de\s+(?:oro|plata|cobre|electro|platino))?)$`,
+  "iu",
+);
+
+export function coinGrantProblem(name: string, srdName: string | undefined, what: string): ToolError | null {
+  const coin = [name, srdName ?? ""].find((text) => COIN_NAME.test(text.trim()));
+  if (!coin) {
+    return null;
+  }
+  return {
+    error: `${what}: "${coin.trim()}" is money, which is kept in the purse, not the pack. Move it with modify_gold (delta in gp, or coins such as "+3 gp" or "+12 sp"), and send any other items in a grant_item of their own. Nothing changed.`,
+    retry: true,
+  };
+}
+
 // The row a tool names an item by (srdName), as the lists spell it, or why
 // it cannot. Only a whole name a list or table holds is taken (the row
 // src/lib/srd/item-tags.ts itemRow finds, a magic item's own name, or a

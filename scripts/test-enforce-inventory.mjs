@@ -53,6 +53,35 @@ await test("a grant of nothing, or of less than nothing, never lowers a count", 
   assert.ok(row("Rope") === undefined || row("Rope").qty >= 1);
 });
 
+// Qwen3.6-35B, sent back for "Vex gains Gold coins", granted
+// {"item":"3 Goldmünzen","srdName":"Goldmünze"} (play-test 2026-12-19).
+await test("money sent to grant_item is refused toward modify_gold, and a coin that is a thing is granted", async () => {
+  pack([]);
+  world.patch(hero.id, { gold: 5, copper: 0 });
+  for (const args of [
+    { item: "3 Goldmünzen", qty: 3, srdName: "Goldmünze" },
+    { item: "3 Goldmünzen", qty: 3, tags: [] },
+    { item: "Gold coins", qty: 12 },
+    { item: "a handful of silver pieces" },
+    { item: "20 gp" },
+    { item: "einige Münzen" },
+    { item: "zwanzig Goldstücke" },
+    { item: "trois pièces d'or" },
+    { item: "dos monedas de plata" },
+    { item: "Gold", srdName: "Gold piece" },
+  ]) {
+    const granted = await act("grant_item", args);
+    assert.equal(granted.ok, false, `${JSON.stringify(args)} was granted`);
+    assert.match(granted.error, /modify_gold/, "the refusal names the purse's tool");
+    assert.equal(granted.retry, true);
+  }
+  assert.equal(sheet().equipment.length, 0, "no coin went into the pack");
+  assert.equal(sheet().gold, 5, "and none into the purse by itself");
+  for (const item of ["zwei Stücke Seil", "Lucky Coin", "Ancient gold coin (keepsake)", "Coin purse", "Goldmünzen-Säckchen", "Silver Ring"]) {
+    assert.equal((await act("grant_item", { item, tags: [] })).ok, true, `${item} is a thing`);
+  }
+});
+
 await test("a grant without a name is refused", async () => {
   pack([]);
   assert.equal((await act("grant_item", { item: "   " })).ok, false);
