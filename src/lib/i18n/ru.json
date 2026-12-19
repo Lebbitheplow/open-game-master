@@ -3956,7 +3956,7 @@
     "Holds the number of shots in brackets; once they are spent, an action reloads it.": "Вмещает указанное в скобках число выстрелов; после их расходования перезарядка требует действия.",
     "Holo tile, chrome partitions, coolant, server racks.": "Голографическая плитка, хромированные перегородки, охлаждающая жидкость, серверные стойки.",
     "Holy light and searing brilliance: celestials, clerics' spells, the sun.": "Священный свет и обжигающее сияние: небожители, заклинания жрецов и солнце.",
-    "Home": "Основной реалм",
+    "Home": "Главная",
     "Home in play": "Дом в игровом мире",
     "Homebrew": "Авторские материалы",
     "Homebrew monsters": "Авторские чудовища",
@@ -21232,6 +21232,9 @@
     "Charger's shove follows a Dash this turn.": "«Налётчик» позволяет толкнуть цель после Рывка в этот ход."
   },
   "contexts": {
+    "Home": {
+      "realm.home": "Основной реалм"
+    },
     "Surface": {
       "workshop.themes.slot": "Поверхность"
     },
