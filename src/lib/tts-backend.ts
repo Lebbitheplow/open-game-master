@@ -185,7 +185,15 @@ export function effectiveVoice(voice: string, backend: Pick<TtsBackend, "provide
     return asked;
   }
   const kokoroId = TTS_VOICES.some((entry) => entry.id === asked);
-  return kokoroId && !serverVoices.includes(asked) ? backend.defaultVoice : asked;
+  if (kokoroId) {
+    return serverVoices.includes(asked) ? asked : backend.defaultVoice;
+  }
+  // The voice mixer makes weighted Kokoro blends ("af_nicole(60)+am_onyx(40)")
+  // as easily as a single voice, so one carried to a server without those
+  // voices falls back the same way instead of failing every passage.
+  const parts = asked.split("+").map((part) => /^([a-z][fm]_[a-z0-9]+)\(\d+(?:\.\d+)?\)$/.exec(part.trim())?.[1]);
+  const blend = parts.length > 1 && parts.every(Boolean);
+  return blend && !parts.every((id) => serverVoices.includes(id!)) ? backend.defaultVoice : asked;
 }
 
 // Why a render failed, in words for the table (issue 88). Never the key, and

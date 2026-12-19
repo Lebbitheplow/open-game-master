@@ -3110,6 +3110,7 @@
     "lib/tours/tour-store.ts#str-eq": [["key",1,"stored tour state"]],
     "lib/tours/workshop.ts#str-key": [["key",1,"system ids"]],
     "lib/kokoro-logic.ts#[a-z]": [["key",1,"Kokoro voice ids in a weighted formula"]],
+    "lib/tts-backend.ts#[a-z]": [["key",2,"Kokoro voice ids in a weighted blend"]],
     "lib/tts-backend.ts#re-word": [["key",1,"HTML document markup"]],
     "lib/tts-backend.ts#str-eq": [["key",5,"TTS voice ids, provider ids and DOMException names"]],
     "lib/tts-backend.ts#str-list": [["key",1,"TTS voice ids, provider ids and DOMException names"]],
