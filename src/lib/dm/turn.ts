@@ -1,3 +1,4 @@
+import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
 import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -85,6 +86,7 @@ import {
   MORE_TOOLS,
   moreToolsTool,
   readMoreToolsCall,
+  shareSceneChoices,
   TOOL_GROUPS,
   toolHelp,
   type ProfileSignals,
@@ -202,7 +204,7 @@ import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-err
 import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
 import { clearWatchAnswered, isHeldPark, markWatchAnswered, runHeld, watchStopOf } from "@/lib/dm/held-call";
-import { callAwaitsAnswer } from "@/lib/dm/retry-turn-logic";
+import { callAwaitsAnswer, callsGoUnnamed, tableRollNews } from "@/lib/dm/retry-turn-logic";
 import { backstopTurn, backstopWaiting } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
 import { deedRefusal } from "@/lib/dm/deed-guard";
@@ -217,7 +219,6 @@ import {
   noteTurnHead,
   noteTurnReuse,
   readyTurnHead,
-  rulesAcrossFight,
   scheduleNextTurnCheck,
   settleTurnWarmup,
   turnHeadKey,
@@ -270,6 +271,7 @@ import {
   requestRollTool,
   sendWhisperTool,
   updateLocationTool,
+  fightRulesText,
 } from "@/lib/dm/prompt";
 import {
   deliverWhisper,
@@ -388,6 +390,7 @@ import { SCENE_TOOL_NAMES, sceneTools } from "@/lib/dm/scene-tools";
 import { AMBIENCE_TOOL_NAMES, ambienceTools, followSceneAmbience } from "@/lib/dm/ambience-tools";
 import { MOUNT_TOOL_NAMES, mountTools } from "@/lib/dm/mount-tools";
 import { describeGround, GEAR_TOOL_NAMES, handleItemTool } from "@/lib/dm/gear-tool";
+import { BOARD_SECRET_TOOL_NAMES, boardSecretsNow, hideOrRevealTool, sceneSecretsLine } from "@/lib/dm/board-secrets";
 import { effectTools, EFFECT_TOOL_NAMES } from "@/lib/dm/effect-tools";
 import { worldTools, WORLD_TOOL_NAMES } from "@/lib/dm/world-tools";
 import { exploreTools, EXPLORE_TOOL_NAMES } from "@/lib/dm/explore-tools";
@@ -410,11 +413,11 @@ import {
   companionTools,
 } from "@/lib/dm/companion-tools";
 import { dismissCompanion } from "@/lib/dm/companion-dismissal";
-import { fightNames, getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { fightNames, getActiveBoard, getActiveEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { atTheFight } from "@/lib/dm/fight-away-logic";
 import { takesOwnTurn } from "@/lib/dm/mount-link";
 import { enemyMoveBudget, enemyMovementNote } from "@/lib/dm/enemy-speed";
-import { getBattleMapForEncounter, getTokenByRef, listStandings, type BattleMap } from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, type BattleMap } from "@/lib/db/battle-maps";
 import { pcMoveBudget } from "@/lib/battlemap/view";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
@@ -436,6 +439,7 @@ const WORLD_RUN_NAMES = new Set<string>([
   ...SCENE_TOOL_NAMES,
   ...MOUNT_TOOL_NAMES,
   ...GEAR_TOOL_NAMES,
+  ...BOARD_SECRET_TOOL_NAMES,
   ...AMBIENCE_TOOL_NAMES,
   ...BINDER_TOOL_NAMES,
   ...FACTION_TOOL_NAMES,
@@ -800,6 +804,13 @@ function buildMapText(encounterId: string, sheets: CharacterSheet[]): string | n
     if (enemy.status === "alive" && enemy.conditions.length) {
       statuses.set(enemy.id, enemy.conditions.join(", "));
     }
+  }
+  // Who the players cannot see (board-secrets.ts): the model sees the whole
+  // board, and without the mark it narrated a lurker the table was never
+  // shown, or never knew there was one left to reveal.
+  for (const refId of listHiddenRefIds(map.id)) {
+    const known = statuses.get(refId);
+    statuses.set(refId, known ? `${known}; off the players' board` : "off the players' board");
   }
   // The drawn board, so the model sees the doors, with the shut ones named.
   // A mount under a rider has a line of its own, with its conditions and
@@ -1195,6 +1206,7 @@ async function openTurn(
       // they were rather than fresh (issue #667).
       // And who fell in it, so the aftermath counts no one twice (issue #1094).
       foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow))].filter(Boolean).join("\n"),
+      boardSecrets: encounterNow ? "" : sceneSecretsLine(campaignId),
       // A storyteller-secret roll (a pact's, issue 503) stays out of the
       // part of the prompt the lead of an AI table reads in the Context tab.
       recentRolls: recentRollsShown(campaignId),
@@ -1340,7 +1352,7 @@ async function openTurn(
       promptState.contextTrace,
       tuning.toolProfile === "compact"
         ? []
-        : dmTurnTools(campaign, Boolean(encounterNow), campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools),
+        : dmTurnTools(campaign, Boolean(encounterNow), campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools),
     );
     return null;
   }
@@ -1462,6 +1474,11 @@ export function pendingRollAnswer(pending: PendingRoll, roll: StoredRoll) {
   };
 }
 
+type RollAnswer = ReturnType<typeof pendingRollAnswer>;
+// A to-hit roll's answer with the damage roll its hit asked for
+// (answerLandedCards).
+type TableRollAnswer = RollAnswer & { damageRoll?: Omit<RollAnswer, "note"> & { note?: undefined } };
+
 // What a landed roll card answers the model with: the one reading, taken by
 // a turn that resumes and by a retry alike (answerLandedCards below, issue
 // #1073). A card that held its whole call (src/lib/dm/held-call.ts) answers
@@ -1504,7 +1521,16 @@ function handCallAnswer(turn: DmTurn, pending: PendingRoll, content: string): bo
 // answer, written when it parked with the parts that needed no roll, takes
 // each roll in the part's place, so the call has one answer, as the API
 // requires.
-function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<typeof pendingRollAnswer>): boolean {
+//
+// A card that names no call answers none: the initiative a fight asks for
+// before the model has spoken, a damage roll told apart from its to-hit
+// roll. A tool message is an answer to a call, and a strict backend (OpenAI,
+// Anthropic behind LiteLLM) refuses the whole request for one that names
+// none, where llama.cpp takes it: every such roll halted the turn there with
+// a 400, and Retry sent the same message again (issue 1417). It is told as
+// the moment's news instead, unless the backend itself sends calls with no
+// id and so reads an answer by its place.
+function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: TableRollAnswer): boolean {
   // A card the AI's fight sent when it opened: the call that opened it was
   // answered then, and the total joins that answer (initiative-cards-logic.ts).
   const opened =
@@ -1515,12 +1541,6 @@ function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<t
       : undefined;
   if (opened && typeof opened.content === "string" && pending.characterId) {
     opened.content = fillInitiativeCard(opened.content, pending.characterId, answer);
-    return true;
-  }
-  // A card the turn sent before the model first spoke (openTurn) answers
-  // no call of the model's, so the total reaches it as the moment's news.
-  if (pending.kind === "initiative" && !pending.toolCallId && !turn.conversation.some((message) => message.role === "assistant")) {
-    turn.conversation.push({ role: "user", content: `[GAME STATE UPDATE] Initiative rolled at the table: ${JSON.stringify(answer)}` });
     return true;
   }
   // The call whose parts wait on this roll: a tool answer of its id that
@@ -1540,15 +1560,33 @@ function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<t
     waiting.content = JSON.stringify(content);
     return true;
   }
-  if (pending.toolCallId && !callAwaitsAnswer(turn.conversation, pending.toolCallId)) {
-    return false;
+  if (pending.toolCallId) {
+    if (!callAwaitsAnswer(turn.conversation, pending.toolCallId)) {
+      return false;
+    }
+    turn.conversation.push({ role: "tool", tool_call_id: pending.toolCallId, content: JSON.stringify(answer) });
+    return true;
   }
-  turn.conversation.push({
-    role: "tool",
-    ...(pending.toolCallId ? { tool_call_id: pending.toolCallId } : {}),
-    content: JSON.stringify(answer),
-  });
+  if (callsGoUnnamed(turn.conversation)) {
+    turn.conversation.push({ role: "tool", content: JSON.stringify(answer) });
+    return true;
+  }
+  // The history a prompt opens with holds the GM's earlier messages as the
+  // assistant's, so "the model has not spoken yet" is no test of whether a
+  // call waits: a fight opened outside a model call (issue 503) sent its
+  // initiative as a tool message whenever the GM had ever spoken.
+  turn.conversation.push({ role: "user", content: tableRollNews(pending.kind, JSON.stringify(answer)) });
   return true;
+}
+
+// The damage roll a to-hit roll's hit (or a spell's graze) asked of its
+// player, among the turn's cards: it carries the to-hit roll's id
+// (pc-attack-parked.ts parkDamage).
+function damageCardOf(toHit: PendingRoll, pendings: readonly PendingRoll[]): PendingRoll | null {
+  if (toHit.kind !== "attack" || !toHit.rollId) {
+    return null;
+  }
+  return pendings.find((entry) => entry.kind === "damage" && !entry.toolCallId && (entry.attack as AttackRecord | null)?.toHitRollId === toHit.rollId) ?? null;
 }
 
 // Hands the turn's conversation the answer of each landed card it has not
@@ -1568,6 +1606,14 @@ function handRollAnswer(turn: DmTurn, pending: PendingRoll, answer: ReturnType<t
 // A card whose answer has no place in the conversation is left unlisted and
 // untold, as it was before: a turn halted from its stored row can hold a
 // card for a call the row never recorded.
+//
+// A hit's damage roll has no call of its own: the attack's call is answered
+// by its to-hit roll, and a call takes one answer. The damage rides in that
+// answer as `damageRoll`, so the model reads the hit and what it did
+// together, as the server's dice answer an attack. It used to follow as a
+// tool message with no id (issue 1417, above handRollAnswer). Told alone only
+// when its to-hit roll was answered on an earlier pass (a retry made between
+// the two rolls).
 export function answerLandedCards(turn: DmTurn, pendings: readonly PendingRoll[]) {
   for (const pending of pendings) {
     if (turn.answeredPendingIds.includes(pending.id)) {
@@ -1577,8 +1623,21 @@ export function answerLandedCards(turn: DmTurn, pendings: readonly PendingRoll[]
     if (!told) {
       continue;
     }
-    if ("call" in told ? handCallAnswer(turn, pending, told.call) : handRollAnswer(turn, pending, told.roll)) {
+    if ("call" in told) {
+      if (handCallAnswer(turn, pending, told.call)) {
+        turn.answeredPendingIds.push(pending.id);
+      }
+      continue;
+    }
+    const damage = damageCardOf(pending, pendings);
+    const blow = damage && !turn.answeredPendingIds.includes(damage.id) ? cardAnswer(damage) : null;
+    // The part's own note says how to narrate the roll; once is enough.
+    const damageRoll = blow && "roll" in blow ? { ...blow.roll, note: undefined } : null;
+    if (handRollAnswer(turn, pending, damageRoll ? { ...told.roll, damageRoll } : told.roll)) {
       turn.answeredPendingIds.push(pending.id);
+      if (damage && damageRoll) {
+        turn.answeredPendingIds.push(damage.id);
+      }
     }
   }
 }
@@ -1964,7 +2023,40 @@ export function dmTurnTools(
   inEncounter: boolean,
   imageEnabled: boolean,
   leanTools: boolean,
+  steady = false,
 ): unknown[] {
+  if (steady && !leanTools) {
+    return steadyTurnTools(campaign, imageEnabled);
+  }
+  return shareSceneChoices(turnToolDefinitions(campaign, inEncounter, imageEnabled, leanTools));
+}
+
+
+// The full set's one list for both sides of a fight (issue 1401), offered
+// where the window holds it (model-tuning-logic.ts steadyTools). The list
+// rides at the very start of the request, so the two lists a fight swapped
+// between made a narrator that keeps the prompt it read (a hosted prompt
+// cache, llama-server's prompt reuse) read all of it again at the fight's
+// start and again at its end: about $0.30 a fight on a 100K Sonnet prompt.
+// A tool offered on the wrong side refuses itself (start_encounter in a
+// fight, pc_attack out of one, a rest or a chase mid-round), as it does when
+// called by name; pass_time and travel run in a fight by design, as the
+// fast-forward the scripted suites use. A tool both sides offer in two shapes
+// (relationship_beat, add_companion) goes in its shape out of a fight, the
+// larger one; its handler holds a fight to the smaller.
+function steadyTurnTools(campaign: Campaign, imageEnabled: boolean): unknown[] {
+  const outside = turnToolDefinitions(campaign, false, imageEnabled, false);
+  const named = new Set(outside.map((tool) => tool.function.name));
+  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false).filter((tool) => !named.has(tool.function.name));
+  return shareSceneChoices([...outside, ...fightOnly]);
+}
+
+function turnToolDefinitions(
+  campaign: Campaign,
+  inEncounter: boolean,
+  imageEnabled: boolean,
+  leanTools: boolean,
+): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
   const tools = [
     requestRollTool,
@@ -2054,12 +2146,12 @@ export function dmTurnTools(
     // server from a picture and a startling sting (src/lib/dm/scare.ts), so
     // a table that plays them pays nothing more for it (issue 1343).
     ...(imageEnabled && !(leanTools && inEncounter) ? [generateImageTool] : []),
-    ];
+    ] as ToolDefLike[];
   // A table with no pet is offered no pet's fields (tool-profiles.ts
   // COMPACT_PET_FIELDS), on every profile: request_roll's petName (issue
   // 1219) left a 48K window under the trimmed set's spare room. A call that
   // names one anyway is still read.
-  return tableHasPets(sheets) ? tools : (tools as ToolDefLike[]).map(withoutPetFields);
+  return tableHasPets(sheets) ? tools : tools.map(withoutPetFields);
 }
 
 // A pet bound to someone at the table, or a bond a feature owes and nobody
@@ -2079,7 +2171,8 @@ function tableHasPets(sheets: readonly CharacterSheet[]): boolean {
 // (src/lib/dm/tool-cost.ts measureTurnTools, as the turn opens): the room the
 // prompt's blocks get is what the window really has left.
 export function dmTurnToolTokens(campaign: Campaign): number {
-  return toolSetTokens(campaign, dmTurnTuning(campaign).toolProfile, countedOrEstimated(campaign));
+  const tuning = dmTurnTuning(campaign);
+  return toolSetTokens(campaign, tuning.toolProfile, countedOrEstimated(campaign), tuning.steadyTools);
 }
 
 const estimatedToolCost = (tools: readonly unknown[]) => estimateTokens(JSON.stringify(tools));
@@ -2106,7 +2199,8 @@ export async function measureTurnTools(campaign: Campaign): Promise<void> {
     return;
   }
   const endpoint = storyToolEndpoint(campaign);
-  await Promise.all(turnToolSets(campaign, dmTurnTuning(campaign).toolProfile).map((tools) => measureToolTokens(endpoint, tools)));
+  const tuning = dmTurnTuning(campaign);
+  await Promise.all(turnToolSets(campaign, tuning.toolProfile, tuning.steadyTools).map((tools) => measureToolTokens(endpoint, tools)));
 }
 
 // What the turn changes for the table's model: the trimmed or the compact
@@ -2116,14 +2210,22 @@ export async function measureTurnTools(campaign: Campaign): Promise<void> {
 // window gets is the same on every server and from the first turn, whatever
 // a server later counts.
 export function dmTurnTuning(campaign: Campaign): ModelTuning {
-  return modelTuningFor(campaign, toolSetTokens(campaign, "full", estimatedToolCost), toolSetTokens(campaign, "lean", estimatedToolCost));
+  return modelTuningFor(
+    campaign,
+    toolSetTokens(campaign, "full", estimatedToolCost),
+    toolSetTokens(campaign, "lean", estimatedToolCost),
+    toolSetTokens(campaign, "full", estimatedToolCost, true),
+  );
 }
 
 // The tool lists a turn on this profile may send, of which the larger is
 // charged. An agent program's catalogue is not among them: it is handed over
 // once and never rendered by a chat template.
-function turnToolSets(campaign: Campaign, profile: ToolProfile): unknown[][] {
+function turnToolSets(campaign: Campaign, profile: ToolProfile, steady = false): unknown[][] {
   const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
+  if (steady && profile === "full") {
+    return [steadyTurnTools(campaign, imageEnabled)];
+  }
   if (profile === "compact") {
     // The compact set the table's state offers now.
     const sheets = listSheets(campaign.id);
@@ -2134,14 +2236,14 @@ function turnToolSets(campaign: Campaign, profile: ToolProfile): unknown[][] {
   return [dmTurnTools(campaign, false, imageEnabled, leanTools), dmTurnTools(campaign, true, imageEnabled, leanTools)];
 }
 
-function toolSetTokens(campaign: Campaign, profile: ToolProfile, cost: (tools: readonly unknown[]) => number): number {
+function toolSetTokens(campaign: Campaign, profile: ToolProfile, cost: (tools: readonly unknown[]) => number, steady = false): number {
   const imageEnabled = campaign.settings.imageGenerationEnabled && campaign.settings.autoImages;
   // A program on the compact profile (HarnessAdapter.reducedTools) is
   // served each call's compact set, so it is charged like any compact call.
   if (campaign.settings.textProvider === "harness" && profile !== "compact") {
     return estimateTokens(JSON.stringify(toMcpTools(dmTurnToolCatalogue(campaign, imageEnabled, profile === "lean"))));
   }
-  const sets = turnToolSets(campaign, profile).map(cost);
+  const sets = turnToolSets(campaign, profile, steady).map(cost);
   if (profile === "compact") {
     // And room for the largest group a more_tools call could open. A fight
     // that starts mid-turn grows the set; the call after it is fitted again
@@ -2179,6 +2281,9 @@ export function profileSignals(campaign: Campaign, sheets: readonly CharacterShe
     // chapter asks for its standing to be settled (issue 870): left to the
     // English word "faction", the tools were never offered.
     factions: factionsInPlay(campaign.id),
+    // The board keeps a creature, a marker or a door from the players: the
+    // tool that shows it is offered, so the GM can (board-secrets.ts).
+    boardSecrets: boardSecretsNow(campaign.id),
   };
 }
 
@@ -2196,14 +2301,20 @@ export function compactTurnTools(
   // room to spare for them, and a compact call's tools follow the moment
   // anyway, so nothing is read again for the change.
   const placed = Boolean(getCurrentLocation(campaign.id));
-  const full = (dmTurnTools(campaign, inEncounter, imageEnabled, false) as ToolDefLike[]).map((tool) =>
+  // Hiding and showing what is on the board, while one is up, in a group
+  // that opens while it keeps something (board-secrets.ts). Only here: the
+  // compact set has the room, and a larger window shows what is found
+  // through the calls it already makes, its trimmed set having none to give.
+  const boardTools = getActiveBoard(campaign.id) ? [hideOrRevealTool as ToolDefLike] : [];
+  const full = [...turnToolDefinitions(campaign, inEncounter, imageEnabled, false), ...boardTools].map((tool) =>
     !placed && tool.function.name === "move_party" ? (firstMovePartyTool as unknown as ToolDefLike) : tool,
   );
   const names = full.map((tool) => tool.function.name);
   const offered = compactToolNames(names, signals, opened);
   const closed = closedGroups(names, offered);
+  const selected = shareSceneChoices(full.filter((tool) => offered.has(tool.function.name)));
   return {
-    tools: [...full.filter((tool) => offered.has(tool.function.name)).map((tool) => compactTool(signals.pets ? tool : withoutPetFields(tool))), ...(closed.length ? [moreToolsTool(closed)] : [])],
+    tools: [...selected.map((tool) => compactTool(signals.pets ? tool : withoutPetFields(tool))), ...(closed.length ? [moreToolsTool(closed)] : [])],
     offered,
     closed,
   };
@@ -2277,7 +2388,7 @@ function compactToolsThatFit(
     ...called,
   ]);
   wanted.delete(MORE_TOOLS);
-  const full = dmTurnTools(campaign, inEncounter, imageEnabled, false) as ToolDefLike[];
+  const full = turnToolDefinitions(campaign, inEncounter, imageEnabled, false);
   const names = full.map((tool) => tool.function.name);
   const offered = new Set(names.filter((name) => wanted.has(name)));
   variants.push([...full.filter((tool) => offered.has(tool.function.name)).map(compactTool), moreToolsTool(closedGroups(names, offered))]);
@@ -2287,7 +2398,7 @@ function compactToolsThatFit(
 }
 
 function largestGroupTokens(campaign: Campaign, imageEnabled: boolean): number {
-  const all = dmTurnToolCatalogue(campaign, imageEnabled, false) as ToolDefLike[];
+  const all = toolDefinitions(campaign, imageEnabled, false);
   let largest = 0;
   for (const group of Object.values(TOOL_GROUPS)) {
     const tools = all.filter((tool, index) => group.tools.includes(tool.function.name) && all.findIndex((other) => other.function.name === tool.function.name) === index);
@@ -2303,7 +2414,7 @@ function handleMoreTools(campaign: Campaign, turn: DmTurn, imageEnabled: boolean
   if (!group && !tool) {
     return { error: `Name a group (${Object.keys(TOOL_GROUPS).join(", ")}) or a tool.`, retry: true };
   }
-  const all = dmTurnToolCatalogue(campaign, imageEnabled, false) as ToolDefLike[];
+  const all = toolDefinitions(campaign, imageEnabled, false);
   const result: Record<string, unknown> = { ok: true };
   if (group) {
     const profile = (turn.contextTrace ??= { limitTokens: 0, promptTokens: 0, blocks: [] }).profile ?? { name: "compact" as const };
@@ -2341,9 +2452,15 @@ function handleMoreTools(campaign: Campaign, turn: DmTurn, imageEnabled: boolean
 // so a turn that starts a fight must already have the combat tools on it; the
 // bridge refuses any call the loop is not offering at that moment.
 export function dmTurnToolCatalogue(campaign: Campaign, imageEnabled: boolean, leanTools: boolean): unknown[] {
+  return shareSceneChoices(toolDefinitions(campaign, imageEnabled, leanTools));
+}
+
+// Individual tool help, group sizing and argument validation need complete
+// schemas even when the narrator sees the scene choices on another tool.
+function toolDefinitions(campaign: Campaign, imageEnabled: boolean, leanTools: boolean): ToolDefLike[] {
   return [
-    ...dmTurnTools(campaign, false, imageEnabled, leanTools),
-    ...dmTurnTools(campaign, true, imageEnabled, leanTools),
+    ...turnToolDefinitions(campaign, false, imageEnabled, leanTools),
+    ...turnToolDefinitions(campaign, true, imageEnabled, leanTools),
   ];
 }
 
@@ -2353,7 +2470,7 @@ export function dmTurnToolCatalogue(campaign: Campaign, imageEnabled: boolean, l
 const toolFieldsByName = new Map<string, { properties: Record<string, DoorField>; required: readonly string[] }>();
 function toolFields(campaign: Campaign, name: string): { properties: Record<string, DoorField>; required: readonly string[] } {
   if (!toolFieldsByName.has(name)) {
-    const offered = [...(dmTurnToolCatalogue(campaign, true, false) as ToolDefLike[]), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
+    const offered = [...toolDefinitions(campaign, true, false), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
     for (const tool of offered) {
       const { properties, required } = (tool.function.parameters as { properties?: Record<string, DoorField>; required?: readonly string[] } | undefined) ?? {};
       if (properties && !toolFieldsByName.has(tool.function.name)) {
@@ -2472,8 +2589,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
   const compact = tuning.toolProfile === "compact";
   // The compact set and the short rules follow the players' words, and an
   // agent program is handed one catalogue for the whole turn: only the full
-  // and the trimmed sets ride in a first message the rules can follow
-  // (rulesAcrossFight).
+  // and the trimmed sets ride in a first message a narrator keeps from one
+  // turn to the next, and only they are handed a fight's rules when it
+  // begins mid-turn (below).
   const rulesFollowTools = !compact && !tuning.briefRules && campaign.settings.textProvider !== "harness";
   let freeOpens = 2;
   // Chapters close on story progress, not message volume: the DM reports a
@@ -2644,7 +2762,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       ? { tools: keptTools, fits: true }
       : compact
         ? compactToolsThatFit(campaign, turn, inEncounter, imageEnabled, sheets)
-        : { tools: dmTurnTools(campaign, inEncounter, imageEnabled, leanTools), fits: true };
+        : { tools: dmTurnTools(campaign, inEncounter, imageEnabled, leanTools, tuning.steadyTools), fits: true };
     // When the turn has already acted and not even the narrowest compact set
     // leaves the reply its room, the call narrates what those tools did with
     // none offered, as the last permitted call does, rather than halting the
@@ -2684,31 +2802,26 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // (src/lib/dm/turn-warmup.ts): the same one is waited for, another is
     // stopped. Either way it is the one the narrator holds after this call.
     const firstMessage = turn.conversation[0];
-    // The rules cross a fight's start and end with the tools. The list for
-    // the other side under the rules the turn began with was a first message
-    // of its own: the narrator read the whole prompt for it, and again when
-    // the turn ended, for the next turn's (a fight's start cost 89 and 101
-    // seconds on a BC-250, its end 123 and 79, 2026-11-14). Sent together
-    // they are the next turn's first message, read once, and the fight's
-    // first call has the fight's rules to play its enemies by. A resumed
-    // turn's first call checks too: the fight may have begun before it
-    // parked.
-    if (
-      rulesFollowTools &&
-      !toolsClosed &&
-      sentTools &&
-      (sentBefore ? sentBefore.noFight !== sentTools.noFight : turn.callIndex > 0) &&
-      firstMessage?.role === "system" &&
-      typeof firstMessage.content === "string"
-    ) {
-      const rules = rulesAcrossFight(campaignId, firstMessage.content, !sentTools.noFight);
-      if (rules) {
-        firstMessage.content = rules;
+    // A fight begun after the turn's prompt was built has its rules said once,
+    // at the end of the conversation (issue 1401): the rules and the tools at
+    // the start of the prompt stay as the narrator read them, where they used
+    // to be swapped for the fight's and the whole prompt read again. The next
+    // turn carries them in their own message after the rules (prompt.ts
+    // buildDmMessages). A call kept on the list it had before the fight
+    // (keepsToolsThroughFightStart) narrates the opening with no combat tool,
+    // so they wait for the call that has them; a fight that ends mid-turn
+    // leaves them, and end_encounter's result says it is over.
+    if (rulesFollowTools && !toolsClosed && inEncounter && (tuning.steadyTools || sentTools?.noFight === false)) {
+      const fightRules = fightRulesText(campaign);
+      const begun = `${FIGHT_BEGUN_NOTE}${fightRules}`;
+      // The prompt's own message after the rules, or this note said earlier.
+      if (!turn.conversation.some((message) => message.content === fightRules || message.content === begun)) {
+        turn.conversation.push({ role: "user", content: begun });
       }
     }
     // A narrator that keeps prompt snapshots has the first message put back
     // from one when its slot holds another (src/lib/dm/prompt-snapshot.ts):
-    // a fight's rules after the first fight, the table's own after another
+    // a fight's trimmed list after the first fight, the table's own after another
     // table's turn or a restart. The compact set's first message follows the
     // players' words, so it is never the same twice and is left alone.
     let slot: number | undefined;
@@ -5879,7 +5992,7 @@ function warmNextTurnFor(campaignId: string) {
   if (after && narratorKeepsPromptStart(after.settings)) {
     const tuning = dmTurnTuning(after);
     warmNextTurn(campaignId, {
-      tools: dmTurnTools(after, Boolean(getActiveEncounter(campaignId)), after.settings.imageGenerationEnabled && after.settings.autoImages, tuning.leanTools),
+      tools: dmTurnTools(after, Boolean(getActiveEncounter(campaignId)), after.settings.imageGenerationEnabled && after.settings.autoImages, tuning.leanTools, tuning.steadyTools),
       thinking: tuning.thinking,
       wordsDecide: tuning.toolProfile === "compact" || tuning.briefRules,
     });

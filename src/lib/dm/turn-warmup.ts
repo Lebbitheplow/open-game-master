@@ -17,7 +17,6 @@
 // cache, and two long prompts do not fit it together).
 import { settingHere } from "@/lib/realms/realm-here";
 import { campaignSeats, getCampaignById } from "@/lib/db/campaigns";
-import { getActiveEncounter } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { createDmJobControl, runInDmJob, withJobStage, type DmJobControl } from "@/lib/dm/job-control";
 import { MODEL_STAGE_GRACE_MS } from "@/lib/dm/job-stage-logic";
@@ -194,11 +193,11 @@ async function nameNarrator(campaignId: string): Promise<void> {
   }
 }
 
-// A turn's first message as the table stands now: the rules, and the
-// fight's own while one runs. What a warm-up sends ahead and what a turn
-// whose fight began or ended swaps in (rulesAcrossFight), so the two agree
+// A turn's first message as the table stands now: the rules, the same in and
+// out of a fight (the fight's own ride in the next message, prompt.ts
+// buildDmMessages). What a warm-up sends ahead, so it agrees with the turn's
 // to the letter.
-function rulesNow(campaignId: string, inFight: boolean): string | null {
+function rulesNow(campaignId: string): string | null {
   const campaign = getCampaignById(campaignId);
   if (!campaign) {
     return null;
@@ -208,23 +207,9 @@ function rulesNow(campaignId: string, inFight: boolean): string | null {
     sheets: listSheets(campaignId),
     relationships: campaign.gameSettings.relationships === "off" ? [] : relationshipRosterForPrompt(campaignId),
     ruleContext: null,
-    // Only whether a fight runs is read (turnRuleParts).
-    encounter: inFight ? ({} as never) : null,
     // The realm's own setting, as the turn reads it (issue 1352).
     setting: settingHere(campaign),
   });
-}
-
-// The rules for the side of a fight the turn's tools are now for, when its
-// first message holds the other side's: a fight that began or ended in the
-// turn. Null when the message is already right, or is neither side's as the
-// table stands (a sheet changed in the turn), which is then left alone.
-export function rulesAcrossFight(campaignId: string, current: string, inFight: boolean): string | null {
-  const wanted = rulesNow(campaignId, inFight);
-  if (!wanted || wanted === current) {
-    return null;
-  }
-  return rulesNow(campaignId, !inFight) === current ? wanted : null;
 }
 
 // After a turn: sends the next turn's first message ahead when the narrator
@@ -246,7 +231,7 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
     if (!warmable(campaign.settings, next)) {
       return;
     }
-    const rules = rulesNow(campaignId, Boolean(getActiveEncounter(campaignId)));
+    const rules = rulesNow(campaignId);
     if (!rules) {
       return;
     }
@@ -292,6 +277,7 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
           thinking: next.thinking,
           maxOutputTokens: 1,
           background: true,
+          turnAhead: true,
           meta: { task: "turn_warmup" },
           ...(slot !== undefined ? { slot } : {}),
         },

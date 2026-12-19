@@ -217,7 +217,7 @@ export function weatherTravelFactor(weather: Weather | null): number {
 // The bed the sky makes, or null for a sky the room cannot hear. It hears
 // what describeWeather says: "light rain" is rain at any precipitation, and
 // the "hard wind" sky is wind at a breeze too.
-export function weatherBedCue(weather: Weather | null): "storm" | "rain" | "wind" | null {
+export function weatherBedCue(weather: Weather | null): "storm" | "rain" | "wind" | "snowstorm" | null {
   if (!weather) {
     return null;
   }
@@ -226,6 +226,9 @@ export function weatherBedCue(weather: Weather | null): "storm" | "rain" | "wind
   }
   if (weather.sky === "rain") {
     return "rain";
+  }
+  if (weather.sky === "snow" && weather.wind === "gale") {
+    return "snowstorm";
   }
   if (weather.wind === "gale" || weather.sky === "wind") {
     return "wind";

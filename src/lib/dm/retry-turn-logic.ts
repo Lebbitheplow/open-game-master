@@ -218,6 +218,62 @@ export function callAwaitsAnswer(conversation: readonly RetryChatMessage[], tool
   return open > 0;
 }
 
+// Whether the backend behind this conversation sends its calls with no id
+// (Ollama's own API names none): a tool answer with no id is then read by
+// its place, after the call it answers. A backend that names its calls takes
+// a tool answer only by the id of a call the assistant message before it
+// made, and refuses the request otherwise.
+export function callsGoUnnamed(conversation: readonly RetryChatMessage[]): boolean {
+  return (conversation ?? []).some(
+    (message) =>
+      Array.isArray(message?.tool_calls) &&
+      message.tool_calls.some((call) => {
+        const id = (call as { id?: unknown } | null)?.id;
+        return typeof id !== "string" || !id;
+      }),
+  );
+}
+
+// A roll made at the table that answers no call of the model's, as the
+// conversation tells it: the moment's news, in the engine's own voice. The
+// initiative a fight asks for before the model has spoken, and a roll whose
+// call the conversation no longer holds.
+export function tableRollNews(kind: string | null, answer: string): string {
+  const what = kind === "initiative" ? "Initiative rolled at the table" : kind === "damage" ? "Damage rolled at the table" : "A roll made at the table";
+  return `[GAME STATE UPDATE] ${what}: ${answer}`;
+}
+
+// The conversation with every tool answer that names no call told as news
+// instead, for a turn stored before such an answer stopped being written
+// (issue 1417). Up to 0.47.2 the damage a player rolled after their own hit
+// went into the conversation as a tool message with no tool_call_id. A
+// strict backend (OpenAI, Anthropic behind LiteLLM) refuses the whole
+// request for it, so the turn halted, and Retry sent the same stored message
+// and halted again, every time. The news goes after the tool answers it sat
+// among: an answer may only follow its assistant message or another answer.
+// A conversation whose calls carry no id keeps its answers as they are.
+export function orphanAnswersAsNews<T extends RetryChatMessage>(conversation: readonly T[]): T[] {
+  if (callsGoUnnamed(conversation)) {
+    return [...conversation];
+  }
+  const out: T[] = [];
+  let news: T[] = [];
+  for (const message of conversation ?? []) {
+    if (message?.role === "tool") {
+      if (typeof message.tool_call_id === "string" && message.tool_call_id) {
+        out.push(message);
+      } else {
+        const told = typeof message.content === "string" ? message.content : JSON.stringify(message.content ?? "");
+        news.push({ role: "user", content: tableRollNews(null, told) } as T);
+      }
+      continue;
+    }
+    out.push(...news, message);
+    news = [];
+  }
+  return [...out, ...news];
+}
+
 // The turn as its prompt was built: the window it was packed against
 // (ContextTrace.window) and where its own calls start (shape.promptMessages).
 export type BuiltTurnSnapshot = {

@@ -92,6 +92,10 @@ const propSchema = xy.extend({
   // The painted object it is drawn as; the scene normaliser drops anything
   // that is not shaped like a catalogue id.
   stamp: z.string().max(64).optional(),
+  // "Only I see it" (the map editor's prop dial): the prop deploys hidden.
+  // zod strips what a schema does not name, so without this line the saved
+  // map held a plain prop while the editor still showed the switch on.
+  hidden: z.boolean().optional(),
 });
 const zoneSchema = z.object({
   x0: z.number().int().min(0).max(255),

@@ -15,6 +15,7 @@ import type { HandBoardFacts } from "@/lib/battlemap/hand-core";
 import type { ViewZone } from "@/lib/dm/zone-view";
 import type { MapAddonView } from "@/lib/addons/map-view";
 import type { Sex } from "@/lib/actor-sex-logic";
+import type { PcStyles } from "@/lib/addons/pc-style-logic";
 
 export type PlayerMapView = {
   mapId: string;
@@ -36,6 +37,7 @@ export type PlayerMapView = {
   skin: MapSkin;
   // What a map addon left for its board view, or null (src/lib/addons/map-view.ts).
   addonView?: MapAddonView | null;
+  pcStyles?: PcStyles[];
   visible: number[];
   explored: number[];
   tokens: Array<{

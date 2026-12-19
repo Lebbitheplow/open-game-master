@@ -8,6 +8,7 @@ import { removeConditionInstances, removeConditions, type ConditionMeta, type Co
 import { VOW_OF_ENMITY, vowedFoe } from "@/lib/srd/vow-of-enmity";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { releaseGrapplesHeldBy } from "@/lib/dm/set-condition";
+import { withoutGrapples } from "@/lib/dm/grapple-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
 // What follows from a creature being taken out of the fight, or out of
@@ -17,10 +18,11 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 // source when it was set). One place, so set_enemy_condition, a kill and a
 // knockout all do the same.
 
-// The conditions a creature's own hold keeps on others: its grapple, its
-// charm, its fear. A spell's conditions end with the spell's concentration
-// instead (concentration.ts), and a web outlives the spider.
-const HELD_BY_SOURCE = new Set(["grappled", "charmed", "frightened"]);
+// The conditions a creature's own hold keeps on others: its charm, its fear,
+// and its grapple (below, with the restraint the grapple brings). A spell's
+// conditions end with the spell's concentration instead (concentration.ts),
+// and a web outlives the spider.
+const HELD_BY_SOURCE = new Set(["charmed", "frightened"]);
 
 const heldBySource = (name: string, sourceId: string) => (entry: ConditionMeta) =>
   HELD_BY_SOURCE.has(name.toLowerCase()) && entry.source === sourceId && !entry.spell;
@@ -32,10 +34,14 @@ function withoutHeldBy(
   meta: ConditionMetaMap | undefined,
   sourceId: string,
 ): { conditions: string[]; meta: ConditionMetaMap; ending: string[] } {
-  let nextConditions = conditions;
-  let nextMeta: ConditionMetaMap = { ...(meta ?? {}) };
-  const ending: string[] = [];
-  for (const name of conditions) {
+  // The grapple goes with its restraint (grapple-logic.ts withoutGrapples):
+  // removed as a bare "grappled", a dead crocodile's restraint stayed on the
+  // hero with no escape and no clear the AI was allowed to make.
+  const loosed = withoutGrapples(conditions, meta, (held) => held.source === sourceId && !held.spell);
+  let nextConditions = loosed.conditions;
+  let nextMeta: ConditionMetaMap = loosed.meta;
+  const ending: string[] = [...loosed.ended];
+  for (const name of nextConditions) {
     const result = removeConditionInstances(nextConditions, nextMeta, name, heldBySource(name, sourceId));
     if (result.removed) {
       nextConditions = result.conditions;

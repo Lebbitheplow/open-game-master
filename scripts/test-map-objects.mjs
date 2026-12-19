@@ -96,11 +96,13 @@ test("duplicating lands beside the original, inside the board", () => {
   assert.equal(zone.zones[2].x0, 7);
 });
 
-test("the DM-only flag flips on labels and drawings only", () => {
+test("the DM-only flag flips on labels and drawings, and hides a prop until the GM shows it", () => {
   const hidden = setDmOnly(objects, [{ kind: "labels", x: 2, y: 2 }, { kind: "drawings", id: "d1" }, { kind: "props", x: 3, y: 2 }], true);
   assert.equal(hidden.labels[0].dmOnly, true);
   assert.equal(hidden.drawings[0].dmOnly, true);
-  assert.deepEqual(hidden.props, objects.props);
+  assert.equal(hidden.props[0].hidden, true);
+  const shown = setDmOnly(hidden, [{ kind: "props", x: 3, y: 2 }], false);
+  assert.deepEqual(shown.props, objects.props);
 });
 
 test("bounds cover a tile, a zone, or a drawing's extent", () => {

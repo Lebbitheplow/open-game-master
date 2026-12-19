@@ -68,7 +68,7 @@ passed += 1;
 console.log("ok - rendered Z selection shows one image model control");
 
 // What /api/comfy reports for a ComfyUI (src/lib/comfyui.ts).
-const report = (id, files, { missing = [], verified = null } = {}) => ({ id, files, missing, downloadGb: 0, verified, needGb: null, fits: null });
+const report = (id, files, { missing = [], verified = null } = {}) => ({ id, files, missing, downloadGb: 0, verified, needGb: null, fits: null, holds: null });
 const zFiles = { unet: "zimage/z_image_turbo_bf16.safetensors", clip: "qwen_3_4b.safetensors", vae: "ae.safetensors" };
 const measured = { verdict: "recommended", seconds: { square: 19, landscape: 14.7 }, coldSeconds: 24, peakGb: 23.6, steps: 8, device: "AMD Radeon 8060S Graphics" };
 const discovery = (models, checkpoints = ["installed.safetensors"]) => ({
@@ -83,16 +83,18 @@ const found = discovery([
 ]);
 const options = comfyModelOptions(t, { checkpoint: "saved-checkpoint.safetensors", preset: "checkpoint" }, found);
 
-// A model this hardware failed to run, or that peaked past this GPU, is
-// kept off the picker; the saved one stays whatever its verdict.
+// A model this hardware failed to run, or that peaked past what this
+// machine holds, is kept off the picker; the saved one stays whatever its verdict.
 const unfit = discovery([
   report("z_turbo", zFiles, { verified: measured }),
   { ...report("flux2_dev", zFiles, { verified: { ...measured, verdict: "fails" } }) },
-  { ...report("krea2_turbo", zFiles), needGb: 90, fits: false },
+  { ...report("krea2_turbo", zFiles), needGb: 90, fits: false, holds: false },
+  // Bigger than the card but not the machine: it paints, offloaded.
+  { ...report("z_image", zFiles), needGb: 12, fits: false, holds: true },
 ]);
 assert.deepEqual(
   comfyModelOptions(t, { checkpoint: "", preset: "checkpoint" }, unfit).filter((option) => option.group === "Models").map((option) => option.value),
-  ["preset:z_turbo"],
+  ["preset:z_turbo", "preset:z_image"],
 );
 assert.ok(
   comfyModelOptions(t, { checkpoint: "", preset: "flux2_dev" }, unfit).some((option) => option.value === "preset:flux2_dev"),
@@ -127,6 +129,15 @@ assert.equal(
   comfyModelOptions(t, { checkpoint: "", preset: "checkpoint" }, discovery([], ["sd3.5_large_fp8_scaled.safetensors"])).at(-1).hint,
   "Stable Diffusion 3.5 Large settings.",
 );
+// Issue 1411: a checkpoint distilled to a few steps is named with the
+// settings it paints with, the catalog's or the ones its name asks for; a
+// checkpoint with nothing to say has no hint.
+const hints = comfyModelOptions(t, { checkpoint: "", preset: "checkpoint" }, discovery([], ["DreamShaperXL_Lightning.safetensors", "DreamShaper8_LCM.safetensors", "Hassanblend-v4.safetensors"]));
+assert.deepEqual(hints.filter((option) => option.group === "Checkpoints").map((option) => option.hint), [
+  "SDXL Lightning settings.",
+  "LCM checkpoint settings.",
+  undefined,
+]);
 assert.deepEqual(comfyModelPatch("checkpoint:installed.safetensors", options), {
   comfyWorkflowPreset: "checkpoint", comfyCheckpoint: "installed.safetensors",
 });
@@ -151,6 +162,13 @@ console.log("ok - installed models, saved, unpicked and checkpoint choices map t
 assert.equal(comfyModelStatus(t, null, "z_turbo"), "Checking installed models…");
 assert.equal(comfyModelStatus(t, { ...found, error: "Could not reach ComfyUI." }, "z_turbo"), "Could not reach ComfyUI.");
 assert.equal(comfyModelStatus(t, found, "checkpoint"), "Installed checkpoints from ComfyUI.");
+assert.equal(comfyModelStatus(t, found, "checkpoint", "DreamShaperXL_Lightning.safetensors"), "Installed checkpoints from ComfyUI.");
+// A picked checkpoint that paints without a negative prompt says so, as a
+// model does: FLUX.1 in one file is no SDXL.
+assert.equal(
+  comfyModelStatus(t, found, "checkpoint", "flux1-schnell-fp8.safetensors"),
+  "Installed checkpoints from ComfyUI. flux1-schnell-fp8.safetensors runs without a negative prompt, so a table's boundary cannot keep anything out of its pictures.",
+);
 assert.match(
   comfyModelStatus(t, found, "z_turbo"),
   /with z_image_turbo_bf16\.safetensors, qwen_3_4b\.safetensors and ae\.safetensors\. It runs without a negative prompt/,

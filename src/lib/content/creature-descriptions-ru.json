@@ -2934,5 +2934,185 @@
  "tob-2023:carrionbeetle-tob1-2023": {
   "english": "The beetles wore golden bridles and carried huge leather sacks of stone and guano. They marched without stopping; dozens, even hundreds, bringing fresh earth to the white-fungus trees of the great forests. Their claws skittered with a sound like horseshoes slipping on stone, but their multiple legs ensured they never fell. The air around them singed the nostrils with the taint of acid.",
   "russian": "На жуках были золотые уздечки; они несли огромные кожаные мешки с камнем и гуано. Они шли без остановки — десятки, даже сотни, — неся свежую землю к белым грибным деревьям великих лесов. Их когти стучали, как скользящие по камню подковы, но множество ног не давало им упасть. Воздух вокруг жуков щипал ноздри едким кислотным запахом."
+ },
+ "wotc-srd:acolyte": {
+  "english": "**Acolytes** are junior members of a clergy, usually answerable to a priest. They perform a variety of functions in a temple and are granted minor spellcasting power by their deities.",
+  "russian": "**Послушники** – младшие служители священства, обычно подчиняющиеся жрецу. Они исполняют различные обязанности в храме и получают от своего божества способность накладывать слабые заклинания."
+ },
+ "wotc-srd:archmage": {
+  "english": "**Archmages** are powerful (and usually quite old) spellcasters dedicated to the study of the arcane arts. Benevolent ones counsel kings and queens, while evil ones rule as tyrants and pursue lichdom. Those who are neither good nor evil sequester themselves in remote towers to practice their magic without interruption.\nAn archmage typically has one or more apprentice mages, and an archmage's abode has numerous magical wards and guardians to discourage interlopers.",
+  "russian": "**Архимаги** – могущественные (и обычно весьма пожилые) заклинатели, посвятившие жизнь изучению тайного искусства. Добрые архимаги советуют королям и королевам, злые правят как тираны и стремятся стать личами. Те, кто не склоняется ни к добру, ни ко злу, уединяются в далёких башнях, чтобы беспрепятственно заниматься магией.\nОбычно у архимага есть один или несколько учеников-волшебников, а его жилище защищено многочисленными магическими охранными чарами и стражами от непрошеных гостей."
+ },
+ "wotc-srd:assassin": {
+  "english": "Trained in the use of poison, **assassins** are remorseless killers who work for nobles, guildmasters, sovereigns, and anyone else who can afford them.",
+  "russian": "Обученные применению ядов, **убийцы** – безжалостные наёмники, служащие дворянам, мастерам гильдий, правителям и всем, кто способен заплатить им."
+ },
+ "wotc-srd:awakened-shrub": {
+  "english": "An **awakened shrub** is an ordinary shrub given sentience and mobility by the awaken spell or similar magic.",
+  "russian": "**Пробужденный куст** – обычный куст, обретший разум и способность передвигаться благодаря заклинанию *пробуждение разума* или подобной магии."
+ },
+ "wotc-srd:awakened-tree": {
+  "english": "An **awakened tree** is an ordinary tree given sentience and mobility by the awaken spell or similar magic.",
+  "russian": "**Пробужденное дерево** – обычное дерево, обретшее разум и способность передвигаться благодаря заклинанию *пробуждение разума* или подобной магии."
+ },
+ "wotc-srd:axe-beak": {
+  "english": "An **axe beak** is a tall flightless bird with strong legs and a heavy, wedge-shaped beak. It has a nasty disposition and tends to attack any unfamiliar creature that wanders too close.",
+  "russian": "**Топороклюв** – высокая нелетающая птица с сильными ногами и тяжёлым клиновидным клювом. Отличается скверным нравом и склонна нападать на любое незнакомое существо, подошедшее слишком близко."
+ },
+ "wotc-srd:bandit": {
+  "english": "**Bandits** rove in gangs and are sometimes led by thugs, veterans, or spellcasters. Not all bandits are evil. Oppression, drought, disease, or famine can often drive otherwise honest folk to a life of banditry. \n**Pirates** are bandits of the high seas. They might be freebooters interested only in treasure and murder, or they might be privateers sanctioned by the crown to attack and plunder an enemy nation's vessels.",
+  "russian": "**Бандиты** бродят шайками. Их предводителями иногда становятся головорезы, ветераны или заклинатели. Не все бандиты злы: гнёт, засуха, болезни или голод могут толкнуть даже честных людей на путь разбоя.\n**Пираты** – морские разбойники. Среди них встречаются как грабители, ищущие лишь сокровищ и убийств, так и каперы, которым корона разрешила нападать на суда вражеского государства и грабить их."
+ },
+ "wotc-srd:bandit-captain": {
+  "english": "It takes a strong personality, ruthless cunning, and a silver tongue to keep a gang of bandits in line. The **bandit captain** has these qualities in spades. \nIn addition to managing a crew of selfish malcontents, the **pirate captain** is a variation of the bandit captain, with a ship to protect and command. To keep the crew in line, the captain must mete out rewards and punishment on a regular basis. \nMore than treasure, a bandit captain or pirate captain craves infamy. A prisoner who appeals to the captain's vanity or ego is more likely to be treated fairly than a prisoner who does not or claims not to know anything of the captain's colorful reputation.",
+  "russian": "Чтобы держать шайку бандитов в повиновении, нужны сильная личность, безжалостная хитрость и хорошо подвешенный язык. **Капитан бандитов** обладает всеми этими качествами в избытке.\n**Капитан пиратов** – разновидность капитана бандитов, который не только управляет шайкой эгоистичных негодяев, но и должен защищать и вести корабль. Чтобы поддерживать дисциплину, ему приходится регулярно раздавать награды и наказания.\nБольше сокровищ капитан бандитов или пиратов жаждет дурной славы. Пленник, взывающий к тщеславию и самолюбию капитана, скорее получит справедливое обращение, чем тот, кто не делает этого или заявляет, что ничего не слышал о красочных подвигах капитана."
+ },
+ "wotc-srd:berserker": {
+  "english": "Hailing from uncivilized lands, unpredictable **berserkers** come together in war parties and seek conflict wherever they can find it.",
+  "russian": "Непредсказуемые **берсерки** приходят из диких земель, собираются в боевые отряды и ищут сражений повсюду."
+ },
+ "wotc-srd:blood-hawk": {
+  "english": "Taking its name from its crimson feathers and aggressive nature, the **blood hawk** fearlessly attacks almost any animal, stabbing it with its daggerlike beak. Blood hawks flock together in large numbers, attacking as a pack to take down prey.",
+  "russian": "**Кровавый ястреб** назван так из-за багровых перьев и свирепого нрава. Он бесстрашно нападает почти на любое животное, пронзая его острым, словно кинжал, клювом. Кровавые ястребы собираются в большие стаи и сообща охотятся на добычу."
+ },
+ "wotc-srd:commoner": {
+  "english": "**Commoners** include peasants, serfs, slaves, servants, pilgrims, merchants, artisans, and hermits.",
+  "russian": "К **обывателям** относятся крестьяне, крепостные, рабы, слуги, паломники, торговцы, ремесленники и отшельники."
+ },
+ "wotc-srd:cult-fanatic": {
+  "english": "**Fanatics** are often part of a cult's leadership, using their charisma and dogma to influence and prey on those of weak will. Most are interested in personal power above all else.",
+  "russian": "**Фанатики** часто принадлежат к руководству культа. Используя харизму и догмы, они воздействуют на слабовольных людей и эксплуатируют их. Большинство фанатиков прежде всего стремятся к личной власти."
+ },
+ "wotc-srd:cultist": {
+  "english": "**Cultists** swear allegiance to dark powers such as elemental princes, demon lords, or archdevils. Most conceal their loyalties to avoid being ostracized, imprisoned, or executed for their beliefs. Unlike evil acolytes, cultists often show signs of insanity in their beliefs and practices.",
+  "russian": "**Культисты** присягают тёмным силам, таким как князья стихий, повелители демонов или архидьяволы. Обычно они скрывают свою верность, чтобы избежать изгнания, заключения или казни за свои убеждения. В отличие от злых послушников, в убеждениях и обрядах культистов часто заметны признаки безумия."
+ },
+ "wotc-srd:death-dog": {
+  "english": "A **death dog** is an ugly two-headed hound that roams plains, and deserts. Hate burns in a death dog's heart, and a taste for humanoid flesh drives it to attack travelers and explorers. Death dog saliva carries a foul disease that causes a victim's flesh to slowly rot off the bone.",
+  "russian": "**Пёс смерти** – уродливая двуглавая гончая, рыщущая по равнинам и пустыням. Его сердце пылает ненавистью, а жажда плоти гуманоидов заставляет нападать на путников и исследователей. Слюна пса смерти переносит отвратительную болезнь, от которой плоть жертвы постепенно сгнивает до костей."
+ },
+ "wotc-srd:druid": {
+  "english": "**Druids** dwell in forests and other secluded wilderness locations, where they protect the natural world from monsters and the encroachment of civilization. Some are **tribal shamans** who heal the sick, pray to animal spirits, and provide spiritual guidance.",
+  "russian": "**Друиды** живут в лесах и других уединённых уголках дикой природы, где защищают естественный мир от чудовищ и наступления цивилизации. Некоторые из них – **племенные шаманы**: они лечат больных, обращаются с молитвами к духам животных и дают духовные наставления."
+ },
+ "wotc-srd:flying-snake": {
+  "english": "A **flying snake** is a brightly colored, winged serpent found in remote jungles. Tribespeople and cultists sometimes domesticate flying snakes to serve as messengers that deliver scrolls wrapped in their coils.",
+  "russian": "**Летающая змея** – ярко окрашенная крылатая змея, обитающая в отдалённых джунглях. Племена и культисты иногда приручают таких змей и используют в качестве посыльных: те доставляют свитки, обвив их телом."
+ },
+ "wotc-srd:frog": {
+  "english": "A **frog** has no effective attacks. It feeds on small insects and typically dwells near water, in trees, or underground. The frog’s statistics can also be used to represent a **toad**.",
+  "russian": "**Лягушка** не способна эффективно атаковать. Она питается мелкими насекомыми и обычно живёт возле воды, на деревьях или под землёй. Характеристики лягушки также подходят для **жабы**."
+ },
+ "wotc-srd:giant-eagle": {
+  "english": "A **giant eagle** is a noble creature that speaks its own language and understands speech in the Common tongue. A mated pair of giant eagles typically has up to four eggs or young in their nest (treat the young as normal eagles).",
+  "russian": "**Гигантский орёл** – благородное существо, говорящее на собственном языке и понимающее Общий. В гнезде пары гигантских орлов обычно бывает до четырёх яиц или птенцов (используйте для птенцов характеристики обычных орлов)."
+ },
+ "wotc-srd:giant-elk": {
+  "english": "The majestic **giant elk** is rare to the point that its appearance is often taken as a foreshadowing of an important event, such as the birth of a king. Legends tell of gods that take the form of giant elk when visiting the Material Plane. Many cultures therefore believe that to hunt these creatures is to invite divine wrath.",
+  "russian": "**Гигантский лось** – столь редкое и величественное создание, что его появление часто считают предвестием важного события, например рождения короля. Согласно легендам, боги иногда принимают облик гигантских лосей, посещая Материальный план. Поэтому во многих культурах охота на этих существ считается способом навлечь на себя гнев богов."
+ },
+ "wotc-srd:giant-fire-beetle": {
+  "english": "A **giant fire beetle** is a nocturnal creature that takes its name from a pair of glowing glands that give off light. Miners and adventurers prize these creatures, for a giant fire beetle's glands continue to shed light for 1d6 days after the beetle dies. Giant fire beetles are most commonly found underground and in dark forests.",
+  "russian": "**Гигантский огненный жук** – ночное существо, получившее своё название из-за двух светящихся желёз. Шахтёры и искатели приключений ценят этих жуков: после смерти жука его железы продолжают излучать свет в течение 1d6 дней. Чаще всего гигантские огненные жуки встречаются под землёй и в тёмных лесах."
+ },
+ "wotc-srd:giant-lizard": {
+  "english": "A **giant lizard** can be ridden or used as a draft animal. Lizardfolk also keep them as pets, and subterranean giant lizards are used as mounts and pack animals by drow, duergar, and others.",
+  "russian": "На **гигантской ящерице** можно ездить верхом или использовать её как тягловое животное. Людоящеры также держат таких ящериц в качестве питомцев, а дроу, дуэргары и другие подземные обитатели используют их как ездовых и вьючных животных."
+ },
+ "wotc-srd:giant-owl": {
+  "english": "**Giant owls** often befriend fey and other sylvan creatures and are guardians of their woodland realms.",
+  "russian": "**Гигантские совы** часто дружат с феями и другими лесными созданиями и охраняют их лесные владения."
+ },
+ "wotc-srd:giant-sea-horse": {
+  "english": "Like their smaller kin, **giant sea horses** are shy, colorful fish with elongated bodies and curled tails. Aquatic elves train them as mounts.",
+  "russian": "Как и их более мелкие сородичи, **гигантские морские коньки** – пугливые, ярко окрашенные рыбы с вытянутым телом и закрученным хвостом. Морские эльфы обучают их в качестве верховых животных."
+ },
+ "wotc-srd:giant-shark": {
+  "english": "A **giant shark** is 30 feet long and normally found in deep oceans. Utterly fearless, it preys on anything that crosses its path, including whales and ships.",
+  "russian": "**Гигантская акула** достигает 30 футов в длину и обычно водится в океанских глубинах. Она совершенно бесстрашна и нападает на всё, что встречается на её пути, включая китов и корабли."
+ },
+ "wotc-srd:giant-spider": {
+  "english": "To snare its prey, a **giant spider** spins elaborate webs or shoots sticky strands of webbing from its abdomen. Giant spiders are most commonly found underground, making their lairs on ceilings or in dark, web-filled crevices. Such lairs are often festooned with web cocoons holding past victims.",
+  "russian": "Чтобы ловить добычу, **гигантский паук** плетёт сложные сети или выстреливает липкие нити из брюшка. Гигантские пауки чаще всего обитают под землёй, устраивая логова на потолках или в тёмных, затянутых паутиной расщелинах. Нередко такие логова усеяны паутинными коконами с прежними жертвами."
+ },
+ "wotc-srd:giant-wolf-spider": {
+  "english": "Smaller than a giant spider, a **giant wolf spider** hunts prey across open ground or hides in a burrow or crevice, or in a hidden cavity beneath debris.",
+  "russian": "**Гигантский паук-волк** меньше гигантского паука. Он охотится на открытой местности либо прячется в норах, расщелинах или полостях под обломками."
+ },
+ "wotc-srd:gladiator": {
+  "english": "**Gladiators** battle for the entertainment of raucous crowds. Some gladiators are brutal pit fighters who treat each match as a life-or-death struggle, while others are professional duelists who command huge fees but rarely fight to the death.",
+  "russian": "**Гладиаторы** сражаются ради развлечения шумной толпы. Некоторые – жестокие бойцы ям, для которых каждый поединок является борьбой не на жизнь, а на смерть; другие – профессиональные дуэлянты, берущие огромные гонорары, но редко сражающиеся насмерть."
+ },
+ "wotc-srd:guard": {
+  "english": "**Guards** include members of a city watch, sentries in a citadel or fortified town, and the bodyguards of merchants and nobles.",
+  "russian": "К **стражникам** относятся городская стража, часовые в крепостях и укреплённых городах, а также телохранители торговцев и знати."
+ },
+ "wotc-srd:hunter-shark": {
+  "english": "Smaller than a giant shark but larger and fiercer than a reef shark, a **hunter shark** haunts deep waters. It usually hunts alone, but multiple hunter sharks might feed in the same area. A fully grown hunter shark is 15 to 20 feet long.",
+  "russian": "**Охотничья акула** меньше гигантской акулы, но крупнее и свирепее рифовой акулы. Она обитает в глубоких водах и обычно охотится в одиночку, хотя несколько акул-охотников могут кормиться в одном районе. Длина взрослой особи составляет от 15 до 20 футов."
+ },
+ "wotc-srd:knight": {
+  "english": "**Knights** are warriors who pledge service to rulers, religious orders, and noble causes. A knight's alignment determines the extent to which a pledge is honored. Whether undertaking a quest or patrolling a realm, a knight often travels with an entourage that includes squires and hirelings who are commoners.",
+  "russian": "**Рыцари** – воины, поклявшиеся служить правителям, религиозным орденам и благородным целям. Мировоззрение рыцаря определяет, насколько добросовестно он выполняет клятву. В походе или при патрулировании владений рыцаря часто сопровождают оруженосцы и наёмные слуги-обыватели."
+ },
+ "wotc-srd:mage": {
+  "english": "**Mages** spend their lives in the study and practice of magic. Good-aligned mages offer counsel to nobles and others in power, while evil mages dwell in isolated sites to perform unspeakable experiments without interference.",
+  "russian": "**Маги** посвящают жизнь изучению и практическому применению магии. Маги доброго мировоззрения советуют знати и другим власть имущим, тогда как злые маги укрываются в уединённых местах, чтобы беспрепятственно проводить чудовищные эксперименты."
+ },
+ "wotc-srd:mammoth": {
+  "english": "A **mammoth** is an elephantine creature with thick fur and long tusks. Stockier and fiercer than normal elephants, mammoths inhabit a wide range of climes, from subarctic to subtropical.",
+  "russian": "**Мамонт** – слоноподобное животное с густой шерстью и длинными бивнями. Мамонты массивнее и свирепее обычных слонов; они обитают в самых разных климатических зонах – от субарктических до субтропических."
+ },
+ "wotc-srd:mastiff": {
+  "english": "**Mastiffs** are impressive hounds prized by humanoids for their loyalty and keen senses. Mastiffs can be trained as guard dogs, hunting dogs, and war dogs. Halflings and other Small humanoids ride them as mounts.",
+  "russian": "**Мастифы** – крупные псы, которых гуманоиды ценят за верность и острые чувства. Их можно дрессировать для сторожевой службы, охоты и войны. Полурослики и другие Маленькие гуманоиды используют мастифов как верховых животных."
+ },
+ "wotc-srd:noble": {
+  "english": "**Nobles** wield great authority and influence as members of the upper class, possessing wealth and connections that can make them as powerful as monarchs and generals. A noble often travels in the company of guards, as well as servants who are commoners.\nThe noble's statistics can also be used to represent **courtiers** who aren't of noble birth.",
+  "russian": "**Дворяне**, принадлежащие к высшему сословию, обладают огромной властью и влиянием. Богатство и связи могут сделать их столь же могущественными, как монархи и полководцы. Дворянин часто путешествует с охраной и слугами-обывателями.\nХарактеристики дворянина также можно использовать для **придворных**, не имеющих знатного происхождения."
+ },
+ "wotc-srd:phase-spider": {
+  "english": "A **phase spider** possesses the magical ability to phase in and out of the Ethereal Plane. It seems to appear out of nowhere and quickly vanishes after attacking. Its movement on the Ethereal Plane before coming back to the Material Plane makes it seem like it can teleport.",
+  "russian": "**Исчезающий паук** обладает магической способностью переходить на Эфирный план и возвращаться обратно. Кажется, будто он появляется из ниоткуда и быстро исчезает после атаки. Благодаря передвижению по Эфирному плану до возвращения на Материальный создаётся впечатление, что паук способен телепортироваться."
+ },
+ "wotc-srd:priest": {
+  "english": "**Priests** bring the teachings of their gods to the common folk. They are the spiritual leaders of temples and shrines and often hold positions of influence in their communities. Evil priests might work openly under a tyrant, or they might be the leaders of religious sects hidden in the shadows of good society, overseeing depraved rites. \nA priest typically has one or more acolytes to help with religious ceremonies and other sacred duties.",
+  "russian": "**Жрецы** несут учение своих богов простым людям. Они – духовные главы храмов и святилищ, нередко пользующиеся влиянием в своих общинах. Злые жрецы могут открыто служить тирану или тайно руководить религиозными сектами в тени благополучного общества, надзирая за порочными обрядами.\nОбычно у жреца есть один или несколько послушников, помогающих проводить религиозные церемонии и исполнять другие священные обязанности."
+ },
+ "wotc-srd:quipper": {
+  "english": "A **quipper** is a carnivorous fish with sharp teeth. Quippers can adapt to any aquatic environment, including cold subterranean lakes. They frequently gather in swarms; the statistics for a swarm of quippers appear later in this appendix.",
+  "russian": "**Квиппер** – хищная рыба с острыми зубами. Квипперы приспосабливаются к любым водоёмам, включая холодные подземные озёра. Они часто собираются в стаи; характеристики стаи квипперов приведены далее в этом приложении."
+ },
+ "wotc-srd:reef-shark": {
+  "english": "Smaller than giant sharks and hunter sharks, **reef sharks** inhabit shallow waters and coral reefs, gathering in small packs to hunt. A full-grown specimen measures 6 to 10 feet long.",
+  "russian": "**Рифовые акулы** меньше гигантских акул и акул-охотников. Они обитают на мелководье и среди коралловых рифов и охотятся небольшими группами. Длина взрослой рифовой акулы составляет от 6 до 10 футов."
+ },
+ "wotc-srd:scout": {
+  "english": "**Scouts** are skilled hunters and trackers who offer their services for a fee. Most hunt wild game, but a few work as bounty hunters, serve as guides, or provide military reconnaissance.",
+  "russian": "**Разведчики** – опытные охотники и следопыты, предлагающие свои услуги за плату. Большинство охотится на дичь, но некоторые выслеживают преступников за вознаграждение, служат проводниками или занимаются военной разведкой."
+ },
+ "wotc-srd:spy": {
+  "english": "Rulers, nobles, merchants, guildmasters, and other wealthy individuals use **spies** to gain the upper hand in a world of cutthroat politics. A spy is trained to secretly gather information. Loyal spies would rather die than divulge information that could compromise them or their employers.",
+  "russian": "Правители, дворяне, торговцы, главы гильдий и другие состоятельные люди используют **шпионов**, чтобы получить преимущество в мире беспощадной политики. Шпионы обучены тайно добывать информацию. Верный шпион скорее умрёт, чем раскроет сведения, которые могут выдать или скомпрометировать его либо его нанимателя."
+ },
+ "wotc-srd:thug": {
+  "english": "**Thugs** are ruthless enforcers skilled at intimidation and violence. They work for money and have few scruples.",
+  "russian": "**Головорезы** – безжалостные силовики, умело запугивающие и избивающие людей. Они работают за деньги и не слишком обременены совестью."
+ },
+ "wotc-srd:tribal-warrior": {
+  "english": "**Tribal warriors** live beyond civilization, most often subsisting on fishing and hunting. Each tribe acts in accordance with the wishes of its chief, who is the greatest or oldest warrior of the tribe or a tribe member blessed by the gods.",
+  "russian": "**Племенные воины** живут за пределами цивилизованных земель и чаще всего добывают пропитание рыбной ловлей и охотой. Каждое племя подчиняется воле вождя – сильнейшего или старейшего воина племени либо соплеменника, благословлённого богами."
+ },
+ "wotc-srd:veteran": {
+  "english": "**Veterans** are professional fighters that take up arms for pay or to protect something they believe in or value. Their ranks include soldiers retired from long service and warriors who never served anyone but themselves.",
+  "russian": "**Ветераны** – профессиональные бойцы, берущиеся за оружие ради оплаты или защиты того, во что верят и что ценят. Среди них есть отслужившие долгие годы солдаты и воины, никогда не служившие никому, кроме себя."
+ },
+ "wotc-srd:winter-wolf": {
+  "english": "The arctic-dwelling **winter wolf** is as large as a dire wolf but has snow-white fur and pale blue eyes. Frost giants use these evil creatures as guards and hunting companions, putting the wolves'deadly breath weapon to use against their foes. Winter wolves communicate with one another using growls and barks, but they speak Common and Giant well enough to follow simple conversations.",
+  "russian": "Обитающий в Арктике **полярный волк** столь же велик, как лютый волк, но имеет белоснежную шерсть и бледно-голубые глаза. Ледяные великаны используют этих злобных существ как сторожевых и охотничьих животных, обращая их смертоносное дыхание против врагов. Зимние волки общаются между собой рычанием и лаем, но достаточно хорошо говорят на Общем и Великаньем, чтобы поддерживать простую беседу."
+ },
+ "wotc-srd:worg": {
+  "english": "A **worg** is an evil predator that delights in hunting and devouring creatures weaker than itself. Cunning and malevolent, worgs roam across the remote wilderness or are raised by goblins and hobgoblins. Those creatures use worgs as mounts, but a worg will turn on its rider if it feels mistreated or malnourished. Worgs speak in their own language and Goblin, and a few learn to speak Common as well.",
+  "russian": "**Ворг** – злобный хищник, обожающий выслеживать и пожирать существ слабее себя. Хитрые и жестокие ворги рыщут по глухим диким землям или выращиваются гоблинами и хобгоблинами. Те используют воргов как верховых животных, однако ворг может наброситься на всадника, если с ним плохо обращаются или плохо кормят. Ворги говорят на собственном языке и на Гоблинском, а некоторые также осваивают Общий."
  }
 }

@@ -344,7 +344,7 @@ export function MapForge({
                 onChange={(id) => setSkin({ id, bind: {} })}
                 className="w-full"
                 options={[
-                  { value: "", label: t("Default: {name}", { name: skinById(defaultSkinFor(genre, theme))?.name ?? t("Stone dungeon") }) },
+                  { value: "", label: t("Default: {name}", { name: t(skinById(defaultSkinFor(genre, theme))?.name ?? "Stone dungeon") }) },
                   ...skinGroups.flatMap((group) => group.skins.map((option) => ({ value: option.id as string, label: option.name, group: group.group }))),
                 ]}
               />

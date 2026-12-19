@@ -7,21 +7,26 @@ import { ensureOpenChapter } from "@/lib/db/chapters";
 import { admitLibraryCharacter, getCharacterForUser } from "@/lib/db/characters";
 import { copyOneRow, type CopyContext } from "@/lib/db/content-copy";
 import { getDatabase, nowIso } from "@/lib/db/core";
-import { getEncounterTemplate, getTemplateSetup, type EncounterTemplate } from "@/lib/db/encounter-templates";
+import { getEncounterTemplate, getTemplateSetup, insertEncounterTemplate, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { listNpcs } from "@/lib/db/npcs";
-import { createSheet, setCompanionCommander } from "@/lib/db/sheets";
+import { createSheet, patchSheet, setCompanionCommander } from "@/lib/db/sheets";
 import { allTestFightsOf, recordTestFightRun, strandedTestFights, testFightsOf } from "@/lib/db/test-fights";
 import { fnv1a, mulberry32 } from "@/lib/battlemap/generate";
 import { finalizeNewCompanion, packClassIds } from "@/lib/dm/companion-tools";
 import { deployTemplate } from "@/lib/dm/encounter-templates";
-import { MAP_GONE_FROM_WORKSHOP, savedMapNote } from "@/lib/dm/encounter-template-logic";
+import { EMPTY_TEMPLATE_MAP, fightLine, MAP_GONE_FROM_WORKSHOP, savedMapNote } from "@/lib/dm/encounter-template-logic";
+import { resolveEnemyRequests } from "@/lib/dm/encounter-spawn";
+import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { storedRace } from "@/lib/npc-race";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { readyTemplates } from "@/lib/dm/prepared-encounter-tool";
 import { publishWithSeq } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import type { GameSettings } from "@/lib/schemas/game-settings";
-import type { CreateSheetInput } from "@/lib/schemas/sheet";
+import type { CharacterSheet, CreateSheetInput, FullPatchSheetInput } from "@/lib/schemas/sheet";
+import { CONDITION_WORDS, startingState, type FightCondition } from "@/lib/workshop/fight-condition-logic";
+import type { SimFight } from "@/lib/workshop/fight-sim";
 import { TARGET_PARTY_LIMITS } from "@/lib/workshop/kind";
 import { buildStandIns } from "@/lib/workshop/stand-ins";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
@@ -186,7 +191,7 @@ function allySeats(workshop: Campaign, userId: string, allyIds: string[]): Seats
 // the library. Whoever runs the test plays them until the author takes
 // command on their card: a lone player's default command at a table the AI
 // runs is undone, since the test is of the fight as its GM runs it.
-function seatAlly(campaignId: string, seat: Seat, personality: string) {
+function seatAlly(campaignId: string, seat: Seat, personality: string): CharacterSheet {
   const campaign = getCampaignById(campaignId);
   if (!campaign) {
     throw new Error("The test table could not be read back.");
@@ -195,6 +200,43 @@ function seatAlly(campaignId: string, seat: Seat, personality: string) {
   if (sheet.commandedBy) {
     setCompanionCommander(sheet.id, null);
   }
+  return sheet;
+}
+
+// The moment the party starts at (fight-condition-logic.ts), laid on a
+// seated sheet with what it has spent, as a saved set-up's hero is laid
+// (fight-setup.ts heroPatch): the pools stay the sheet's own.
+function conditionPatch(sheet: CharacterSheet, condition: FightCondition): FullPatchSheetInput {
+  const state = startingState(sheet, condition);
+  const patch: FullPatchSheetInput = { currentHp: Math.min(sheet.maxHp, state.currentHp) };
+  if (sheet.spellcasting) {
+    const slots = Object.fromEntries(Object.entries(sheet.spellcasting.slots).map(([level, slot]) => [level, { ...slot, used: state.slotsUsed[level] ?? 0 }]));
+    const pact = sheet.spellcasting.pact ? { ...sheet.spellcasting.pact, used: state.pactUsed ?? 0 } : undefined;
+    patch.spellcasting = { ...sheet.spellcasting, slots, ...(pact ? { pact } : {}) };
+  }
+  if (sheet.resources && Object.keys(sheet.resources).length) {
+    patch.resources = Object.fromEntries(Object.entries(sheet.resources).map(([id, pool]) => [id, { ...pool, used: state.resourcesUsed[id] ?? 0 }]));
+  }
+  if (sheet.hitDice) {
+    patch.hitDice = { ...sheet.hitDice, spent: state.hitDiceSpent };
+  }
+  return patch;
+}
+
+// A creature from the bestiary, tested with no prepared fight written for
+// it: the fight is written on the test table itself, so the workshop's own
+// list of prepared fights (and the narrator's, and a bundle's) gains
+// nothing, and ending the test takes it away with the table. The name is
+// read the way the deploy will read the roster, so a creature that cannot
+// be found is refused before any table is made.
+function creatureName(workshop: Campaign, monster: string): string | null {
+  const outcome = resolveEnemyRequests(
+    workshop.gameSettings,
+    [fightLine({ monster, count: 1 }, (words) => Boolean(storedRace(words)))],
+    spellAuthorsFor(workshop),
+    workshop.id,
+  );
+  return "resolved" in outcome ? (outcome.resolved[0]?.name ?? null) : null;
 }
 
 // The fight, its map and the cast its roster names, copied from the
@@ -278,27 +320,47 @@ function setupParty(setup: FightSetup | null, userId: string): TestParty | null 
 export async function openTestFight(input: {
   workshop: Campaign;
   userId: string;
-  templateId: string;
+  // A prepared fight of the workshop's, or one creature of the bestiary.
+  fight: SimFight;
   // Left out: the party the fight's set-up was saved with, else the
   // stand-ins.
   party?: TestParty;
+  // How the party starts. Left out: fresh.
+  condition?: FightCondition;
   runner: TestFightRunner;
 }): Promise<TestFightOutcome> {
   const { workshop, userId, runner } = input;
-  const template = getEncounterTemplate(input.templateId);
-  if (!template || template.campaignId !== workshop.id) {
-    return { ok: false, status: 404, error: "No such prepared encounter." };
-  }
-  if (!readyTemplates(workshop.id).some((entry) => entry.id === template.id)) {
-    return { ok: false, status: 409, error: "That fight has nobody in it yet. Give it a roster, then test it." };
+  const condition = input.condition ?? "fresh";
+  let template: EncounterTemplate | null = null;
+  let creature: { monster: string; count: number; name: string } | null = null;
+  if ("creature" in input.fight) {
+    const name = creatureName(workshop, input.fight.creature.monster);
+    if (!name) {
+      return { ok: false, status: 404, error: "No such creature to fight." };
+    }
+    creature = { ...input.fight.creature, name };
+  } else {
+    template = getEncounterTemplate(input.fight.templateId);
+    if (!template || template.campaignId !== workshop.id) {
+      return { ok: false, status: 404, error: "No such prepared encounter." };
+    }
+    const id = template.id;
+    if (!readyTemplates(workshop.id).some((entry) => entry.id === id)) {
+      return { ok: false, status: 409, error: "That fight has nobody in it yet. Give it a roster, then test it." };
+    }
   }
   if (runner === "ai" && !(await testFightReadiness(workshop)).ready) {
     return { ok: false, status: 409, error: "No AI GM is set up on this server to run it. Run the test yourself." };
   }
-  // The moment a test of this fight was saved to start from (issue 685).
-  const setup = getTemplateSetup(template.id);
+  // The moment a test of this fight was saved to start from (issue 685). A
+  // creature tested alone has no prepared fight to have saved one.
+  const setup = template ? getTemplateSetup(template.id) : null;
   const chosen = input.party ?? setupParty(setup, userId) ?? { kind: "stand-ins" as const };
-  const party = seatsFor(workshop, userId, chosen, template.id);
+  // The stand-ins' seed: the fight's own, as the simulator draws them
+  // (fight-sim.ts), so its numbers are about the heroes seated here.
+  const seedKey = template ? template.id : `creature:${creature?.monster ?? ""}`;
+  const fightName = template ? template.name : `${creature && creature.count > 1 ? `${creature.count} ` : ""}${creature?.name ?? ""}`;
+  const party = seatsFor(workshop, userId, chosen, seedKey);
   if (!party.ok) {
     return { ok: false, status: 422, error: party.error };
   }
@@ -306,8 +368,10 @@ export async function openTestFight(input: {
   const allies = party.seats.filter((seat) => seat.ally).length;
   const level = Math.max(...party.seats.filter((seat) => !seat.ally).map((seat) => seat.level));
   const created = createCampaign(userId, {
-    title: `Test: ${template.name}`.slice(0, 80),
-    description: `A test of the prepared fight "${template.name}" from the workshop "${workshop.title}".`,
+    title: `Test: ${fightName}`.slice(0, 80),
+    description: template
+      ? `A test of the prepared fight "${template.name}" from the workshop "${workshop.title}".`
+      : `A test of ${fightName} from the bestiary of the workshop "${workshop.title}".`,
     theme: workshop.theme,
     maxPlayers: 1,
     startingLevel: level,
@@ -333,19 +397,29 @@ export async function openTestFight(input: {
       .run(JSON.stringify({ ...workshop.settings, autoImages: false }), runner === "ai" ? TEST_FIGHT_OUTLINE : "", nowIso(), created.id);
     linkWorkshop(created.id, workshop.id);
     const identity = partyIdentity(workshop, chosen);
-    recordTestFightRun(created.id, { templateId: template.id, party: identity });
-
-    const fight = copyFight(workshop, created.id, template);
+    const fight = template
+      ? copyFight(workshop, created.id, template)
+      : insertEncounterTemplate({
+          campaignId: created.id,
+          name: fightName.slice(0, 80),
+          enemies: [{ monster: creature?.monster ?? "", count: creature?.count ?? 1 }],
+          battlefield: "",
+          map: EMPTY_TEMPLATE_MAP,
+          notes: "",
+          createdByUserId: userId,
+        });
     if (!fight) {
       throw new Error("The fight could not be copied to the test table.");
     }
+    recordTestFightRun(created.id, { templateId: template ? template.id : fight.id, party: identity });
     for (const seat of party.seats) {
-      if (seat.ally) {
-        seatAlly(created.id, seat, seat.ally.personality);
-      } else {
-        createSheet(created.id, userId, seat.level, seat.sheet, null, seat.xp === undefined ? {} : { xp: seat.xp });
-      }
+      const sheet = seat.ally
+        ? seatAlly(created.id, seat, seat.ally.personality)
+        : createSheet(created.id, userId, seat.level, seat.sheet, null, seat.xp === undefined ? {} : { xp: seat.xp });
       seat.settle?.();
+      if (condition !== "fresh") {
+        patchSheet(sheet.id, conditionPatch(sheet, condition));
+      }
     }
     setCampaignStatus(created.id, "active");
     ensureOpenChapter(created.id);
@@ -363,7 +437,7 @@ export async function openTestFight(input: {
       seq,
       authorType: "system",
       glyph: "cue-battle",
-      content: `Test fight: ${template.name}, from the workshop "${workshop.title}". ${listed(names)} ${names.length === 1 ? "fights" : "fight"} it${beside.length ? `, with ${listed(beside)} beside them` : ""}; ${runner === "ai" ? "the AI GM runs the enemies" : "you run the enemies"}.`,
+      content: `Test fight: ${fightName}, from the workshop "${workshop.title}". ${listed(names)} ${names.length === 1 ? "fights" : "fight"} it${beside.length ? `, with ${listed(beside)} beside them` : ""}; ${runner === "ai" ? "the AI GM runs the enemies" : "you run the enemies"}.${condition === "fresh" ? "" : ` They start ${CONDITION_WORDS[condition]}.`}`,
     });
     publishWithSeq(campaign.id, seq, "message_added", { message: note });
 
@@ -378,7 +452,7 @@ export async function openTestFight(input: {
     // map. Since "Keep this map" a fight is drawn on a map of the workshop's
     // own, which its author can remove from the workshop's maps; the copy
     // then arrives with no map at all, so the deploy has no error of its own.
-    const mapError = deployed.mapError ?? (template.map.mapId && !fight.map.mapId ? MAP_GONE_FROM_WORKSHOP : undefined);
+    const mapError = deployed.mapError ?? (template?.map.mapId && !fight.map.mapId ? MAP_GONE_FROM_WORKSHOP : undefined);
     if (mapError) {
       const mapSeq = allocateSeq(campaign.id);
       const mapNote = insertCampaignMessage({ campaignId: campaign.id, seq: mapSeq, authorType: "system", glyph: "cue-battle", content: savedMapNote(mapError) });

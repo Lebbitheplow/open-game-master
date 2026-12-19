@@ -135,6 +135,25 @@ artwork, the addon framework, settings and controls, releases.
    says the host has it. An older server then hides the control instead of
    breaking it.
 
+### A translation
+
+[docs/translation.md](../docs/translation.md) covers correcting a line,
+filling a language with a model, the SRD rulebook in another language and
+adding a new language. In short: English is the key and the fallback, a
+machine translation comes first and people correct it, a translation
+changes words and not code, and releases never wait on one. A new line of
+English you write goes through `t()` as a whole sentence (see
+[When you write new English](../docs/translation.md#when-you-write-new-english)).
+
+### Something players will want to share
+
+A new feature that makes something worth showing off (a moment at the
+table, a creation in the workshop, a map, an export) ships with a Share
+button for it. [docs/sharing.md](../docs/sharing.md) has the steps: a card
+builder in `src/lib/share/specs-logic.ts` fed only what the viewer can see,
+a case in `scripts/test-share-card.mjs`, and `useShare()` on the surface. A
+PDF export calls `addPdfCredit` so it carries the credit.
+
 ### A new test suite
 
 - `scripts/test-<area>.mjs`. It passes when it finishes without throwing.
@@ -146,7 +165,10 @@ artwork, the addon framework, settings and controls, releases.
 - A suite that needs a database opens one with `openWorld()` from
   `scripts/lib/enforce-world.mjs`, and a scripted model with `fakeModel()`
   from `scripts/lib/enforce-narrator.mjs`, as
-  `scripts/test-direct-card.mjs` does.
+  `scripts/test-direct-card.mjs` does. The scripted model answers 400 to a
+  request a strict backend refuses (a tool message that answers no call, a
+  call left unanswered), since llama.cpp takes shapes that OpenAI and
+  Anthropic do not.
 - A rule the engine does not enforce yet is a `gap()` in
   `scripts/lib/enforce-harness.mjs`: it records the gap and fails once the
   rule starts holding, so the fix turns it into a `test()`.

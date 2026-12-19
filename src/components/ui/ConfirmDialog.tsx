@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
@@ -17,13 +17,17 @@ import { useT } from "@/lib/locale";
 type Request =
   | {
       kind: "confirm";
+      id: number;
       message: string;
       title?: string;
       actionLabel?: string;
       tone: "danger" | "plain";
-      resolve: (ok: boolean) => void;
+      check?: ConfirmCheck;
+      resolve: (ok: boolean, checked: boolean) => void;
     }
-  | { kind: "notice"; message: string; title?: string; resolve: () => void };
+  | { kind: "notice"; id: number; message: string; title?: string; resolve: () => void };
+
+let nextId = 0;
 
 const listeners = new Set<() => void>();
 let queue: Request[] = [];
@@ -52,18 +56,37 @@ export type ConfirmOptions = {
   tone?: "danger" | "plain";
 };
 
+// One yes-or-no that rides along with the question, answered in the same
+// press: "Post a recap to our Discord" under End the session. Its label is
+// already translated, as the title is.
+export type ConfirmCheck = { label: string; checked: boolean };
+
 export function appConfirm(message: string, options: ConfirmOptions = {}): Promise<boolean> {
+  return appConfirmWithCheck(message, options).then((answer) => answer.ok);
+}
+
+// appConfirm with a checkbox. Where no host is mounted the browser's own
+// confirm cannot draw one, so the box keeps its default.
+export function appConfirmWithCheck(
+  message: string,
+  options: ConfirmOptions & { check?: ConfirmCheck } = {},
+): Promise<{ ok: boolean; checked: boolean }> {
+  const fallback = options.check?.checked ?? false;
   if (hosts === 0) {
-    return Promise.resolve(typeof window !== "undefined" ? window.confirm(message) : false);
+    const ok = typeof window !== "undefined" ? window.confirm(message) : false;
+    return Promise.resolve({ ok, checked: fallback });
   }
   return new Promise((resolve) => {
+    nextId += 1;
     push({
       kind: "confirm",
+      id: nextId,
       message,
       title: options.title,
       actionLabel: options.actionLabel,
       tone: options.tone ?? "danger",
-      resolve,
+      check: options.check,
+      resolve: (ok, checked) => resolve({ ok, checked }),
     });
   });
 }
@@ -76,7 +99,8 @@ export function appNotice(message: string, title?: string): Promise<void> {
     return Promise.resolve();
   }
   return new Promise((resolve) => {
-    push({ kind: "notice", message, title, resolve });
+    nextId += 1;
+    push({ kind: "notice", id: nextId, message, title, resolve });
   });
 }
 
@@ -101,9 +125,9 @@ export function ConfirmHost() {
   if (!current) {
     return null;
   }
-  const close = (ok: boolean) => {
+  const close = (ok: boolean, checked = false) => {
     if (current.kind === "confirm") {
-      current.resolve(ok);
+      current.resolve(ok, checked);
     } else {
       current.resolve();
     }
@@ -120,10 +144,33 @@ export function ConfirmHost() {
       title={current.title ?? (current.kind === "confirm" ? t("Are you sure?") : t("A word"))}
       width="w-[min(92vw,26rem)]"
     >
-      <p className="text-sm leading-relaxed text-stone-300">{current.message}</p>
+      {/* Keyed by the request, so a checkbox starts from its own default each time. */}
+      <ConfirmBody key={current.id} request={current} close={close} />
+    </Dialog>
+  );
+}
+
+function ConfirmBody({ request, close }: { request: Request; close: (ok: boolean, checked?: boolean) => void }) {
+  const t = useT();
+  const [checked, setChecked] = useState(request.kind === "confirm" ? (request.check?.checked ?? false) : false);
+  return (
+    <>
+      <p className="text-sm leading-relaxed text-stone-300">{request.message}</p>
+      {request.kind === "confirm" && request.check ? (
+        // The whole row is the target, 40px tall, so a thumb finds it on a phone.
+        <label className="mt-3 flex min-h-10 cursor-pointer items-center gap-2.5 text-sm text-stone-200">
+          <input
+            type="checkbox"
+            checked={checked}
+            onChange={(event) => setChecked(event.target.checked)}
+            className="size-4 accent-amber-400"
+          />
+          {request.check.label}
+        </label>
+      ) : null}
       {/* Every answer is a finger-sized target (40px), as AGENTS.md asks of a control on a phone. */}
       <div className="mt-5 flex justify-end gap-2">
-        {current.kind === "confirm" ? (
+        {request.kind === "confirm" ? (
           <>
             <button type="button" onClick={() => close(false)} className={`${ui.btnSmall} min-h-10`}>
               {t("Cancel")}
@@ -132,14 +179,14 @@ export function ConfirmHost() {
               type="button"
               // eslint-disable-next-line jsx-a11y/no-autofocus -- the dialog just opened, so the focus starts on its answer, as the browser's own confirm does
               autoFocus
-              onClick={() => close(true)}
+              onClick={() => close(true, checked)}
               className={
-                current.tone === "danger"
+                request.tone === "danger"
                   ? "min-h-10 rounded-md border border-red-800/70 bg-red-950/50 px-3 py-1.5 text-sm text-red-200 hover:bg-red-950/80"
                   : `${ui.btnPrimary} min-h-10`
               }
             >
-              {current.actionLabel ?? t("Yes")}
+              {request.actionLabel ?? t("Yes")}
             </button>
           </>
         ) : (
@@ -149,6 +196,6 @@ export function ConfirmHost() {
           </button>
         )}
       </div>
-    </Dialog>
+    </>
   );
 }

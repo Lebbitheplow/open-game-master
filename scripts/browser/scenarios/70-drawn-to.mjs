@@ -17,7 +17,9 @@ async function checkPicker(t, where) {
   // as the selects beside it.
   for (const chip of [women, men]) {
     const box = await chip.boundingBox();
-    check(box && box.height >= (t.touch ? 40 : 36), `a finger-sized chip (${box?.height})`);
+    // Rounded as the other finger checks are: the chip is 2.5rem, and a
+    // scaled root font lands it a hundred-thousandth under 40 on the CI runner.
+    check(box && Math.round(box.height) >= (t.touch ? 40 : 36), `a finger-sized chip (${box?.height})`);
   }
   await picker.scrollIntoViewIfNeeded();
   await t.tap(women);

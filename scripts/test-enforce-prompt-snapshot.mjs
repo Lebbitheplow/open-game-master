@@ -166,7 +166,10 @@ await test("A fight's first message is read once and saved; the fight's end, and
   const goblin = await ambush("Loft Goblin");
   const [, played] = model.requests;
   fighting = head(played);
-  assert.notEqual(fighting, calm);
+  // The rules stay in a fight (issue 1401): on this window the tools do not,
+  // so the fight's prompt start is still a snapshot of its own.
+  assert.equal(fighting, calm, "the rules changed with the fight");
+  assert.notDeepEqual(played.tools, model.requests[0].tools, "a 64K window was given one list for both sides");
   // Read once (nothing to restore yet), saved to a file of its own after.
   assert.equal(model.slotLog.filter((entry) => entry.action === "restore").length, 0);
   const saves = model.slotLog.filter((entry) => entry.action === "save");

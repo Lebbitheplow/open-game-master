@@ -88,8 +88,8 @@ await test("the preferences a page reads as it draws do not throw where storage 
   globalThis.window = refusing;
   const { readLocaleChoice } = await import("../src/lib/locale.tsx");
   assert.equal(readLocaleChoice(), "auto", "every page reads the reader's language as it draws");
-  const { isEffectsAuto, readTurnChime, writeTurnChime } = await import("../src/lib/effects-mode.ts");
-  assert.equal(isEffectsAuto(), true);
+  const { readMotionChoice, readTurnChime, writeTurnChime } = await import("../src/lib/effects-mode.ts");
+  assert.equal(readMotionChoice(), "auto");
   assert.equal(readTurnChime(), true);
   assert.doesNotThrow(() => writeTurnChime(false));
   assert.equal(readTurnChime(), false);

@@ -86,11 +86,12 @@ export function WorkshopHelpDialog({
         </p>
         <div className="space-y-1.5">
           {guides.map((guide) => {
-            const title = french && guide.titleFr ? guide.titleFr : guide.title;
-            const purpose = french && guide.purposeFr ? guide.purposeFr : guide.purpose;
-            const steps = french && guide.stepsFr ? guide.stepsFr : guide.steps;
-            const atTable = french && guide.atTableFr ? guide.atTableFr : guide.atTable;
-            const tips = french && guide.tipsFr ? guide.tipsFr : guide.tips;
+            const word = (english: string) => t(english);
+            const title = french && guide.titleFr ? guide.titleFr : word(guide.title);
+            const purpose = french && guide.purposeFr ? guide.purposeFr : word(guide.purpose);
+            const steps = french && guide.stepsFr ? guide.stepsFr : guide.steps.map(word);
+            const atTable = french && guide.atTableFr ? guide.atTableFr : word(guide.atTable);
+            const tips = french && guide.tipsFr ? guide.tipsFr : guide.tips.map(word);
             return (
             <details
               key={guide.id}

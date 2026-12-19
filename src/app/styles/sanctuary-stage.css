@@ -1,0 +1,484 @@
+/* The sanctuary's stage (src/app/sanctuary/ResidentStage.tsx): one creature
+   up close in its corner of the vale, its answers to a touch, its bond and
+   its memories. The day theme and the reduced-motion blocks for both halves
+   live in sanctuary.css. */
+
+/* ---- one creature up close ---- */
+
+.sanc-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.5rem;
+  margin: -0.15rem 0 0.75rem;
+  font-size: 0.8rem;
+  color: var(--color-stone-400);
+}
+.sanc-chip {
+  margin-left: auto;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-stone-600) 60%, transparent);
+  padding: 0.1rem 0.6rem;
+  font-size: 0.72rem;
+  color: var(--color-stone-300);
+}
+.sanc-chip-road {
+  border-color: color-mix(in srgb, var(--color-emerald-500) 55%, transparent);
+  color: var(--color-stone-200);
+}
+.sanc-chip-road::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.35rem;
+  border-radius: 9999px;
+  background: var(--color-emerald-500);
+  vertical-align: 0.05rem;
+}
+
+.sanc-diorama {
+  --lx: 0;
+  --ly: 0;
+  position: relative;
+  height: 19rem;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(201, 161, 79, 0.4);
+  background: #2a2a1a;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+.sanc-diorama-art {
+  position: absolute;
+  inset: -4%;
+  background-image: url("/assets/ui/sanctuary-vale.webp");
+  background-size: 260% auto;
+  background-repeat: no-repeat;
+  /* The creature's own corner of the vale, drawn close; it shifts a touch
+     against the hand, for depth. */
+  transform: translate(calc(var(--lx) * -10px), calc(var(--ly) * -6px));
+  transition: transform 0.6s ease-out;
+}
+.sanc-diorama[data-zone="meadow"] .sanc-diorama-art { background-position: 6% 86%; }
+.sanc-diorama[data-zone="woods"] .sanc-diorama-art { background-position: 86% 96%; }
+.sanc-diorama[data-zone="tree"] .sanc-diorama-art { background-position: 64% 72%; }
+.sanc-diorama[data-zone="branches"] .sanc-diorama-art { background-position: 58% 18%; }
+.sanc-diorama[data-zone="pond"] .sanc-diorama-art { background-position: 46% 70%; }
+.sanc-diorama[data-zone="hollow"] .sanc-diorama-art { background-position: 80% 62%; }
+.sanc-diorama[data-zone="glade"] .sanc-diorama-art { background-position: 98% 44%; }
+.sanc-diorama::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(12, 8, 2, 0.78) 100%);
+}
+
+.sanc-creature {
+  position: absolute;
+  left: 50%;
+  bottom: 3.6rem;
+  width: 11.5rem;
+  transform: translateX(-50%) rotate(calc(var(--lx) * 5deg));
+  transition: transform 0.5s ease-out;
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 9999px;
+}
+.sanc-creature:active {
+  cursor: grabbing;
+}
+.sanc-creature:focus-visible {
+  outline: none;
+}
+.sanc-creature:focus-visible .sanc-creature-face {
+  box-shadow: 0 0 0 4px #fde68a, 0 0 0 8px rgba(20, 14, 4, 0.8), 0 14px 30px rgba(0, 0, 0, 0.6);
+}
+.sanc-creature-shadow {
+  position: absolute;
+  bottom: -0.8rem;
+  left: 50%;
+  width: 80%;
+  height: 1.1rem;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(8, 5, 0, 0.6), transparent 70%);
+}
+.sanc-creature-body {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: sanc-breathe 3.6s ease-in-out infinite;
+}
+.sanc-creature-face {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  object-fit: cover;
+  border: 5px solid #d8b25c;
+  box-shadow: 0 0 0 2px rgba(40, 25, 5, 0.9), 0 14px 30px rgba(0, 0, 0, 0.6);
+  background: #2a241a;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* A creature's answers: a lean into the hand, a munch, a shake of the coat,
+   a hop. Each plays once per touch. */
+.sanc-creature-body[data-react="pet"] { animation: sanc-nuzzle 0.7s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.sanc-creature-body[data-react="treat"] { animation: sanc-munch 0.8s ease-in-out; }
+.sanc-creature-body[data-react="groom"] { animation: sanc-shake 0.75s ease-in-out; }
+.sanc-creature-body[data-react="play"] { animation: sanc-hop 0.8s cubic-bezier(0.3, 1.2, 0.4, 1); }
+.sanc-creature-body[data-react="boop"] { animation: sanc-boop 0.35s ease-out; }
+@keyframes sanc-nuzzle {
+  0% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.04, 0.95) rotate(-5deg); }
+  60% { transform: scale(0.98, 1.04) rotate(4deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes sanc-munch {
+  0%, 100% { transform: translateY(0) scale(1); }
+  20%, 60% { transform: translateY(4%) scale(1.03, 0.95); }
+  40%, 80% { transform: translateY(0) scale(0.99, 1.02); }
+}
+@keyframes sanc-shake {
+  0%, 100% { transform: rotate(0); }
+  15% { transform: rotate(-7deg); }
+  30% { transform: rotate(6deg); }
+  45% { transform: rotate(-5deg); }
+  60% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+}
+@keyframes sanc-hop {
+  0% { transform: translateY(0) scale(1); }
+  15% { transform: translateY(0) scale(1.08, 0.9); }
+  45% { transform: translateY(-22%) scale(0.94, 1.08); }
+  70% { transform: translateY(0) scale(1.06, 0.93); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes sanc-boop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.93, 0.9); }
+  100% { transform: scale(1); }
+}
+
+.sanc-fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.sanc-fx {
+  position: absolute;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: -0.7rem 0 0 -0.7rem;
+  animation: sanc-float 1.4s ease-out forwards;
+}
+.sanc-fx-heart { color: #fb7185; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)); }
+.sanc-fx-sparkle { color: #fde68a; filter: drop-shadow(0 0 4px rgba(255, 230, 140, 0.9)); }
+.sanc-fx-star { color: #fcd34d; width: 1.1rem; height: 1.1rem; filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5)); }
+@keyframes sanc-float {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  15% { opacity: 1; transform: translate(calc(var(--dx) * 0.2), -10px) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--dx), -90px) scale(0.8); }
+}
+
+.sanc-levelup {
+  position: absolute;
+  top: 0.8rem;
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  border: 1px solid rgba(253, 230, 138, 0.7);
+  background: linear-gradient(180deg, rgba(80, 50, 10, 0.95), rgba(40, 25, 5, 0.95));
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-display, serif);
+  font-size: 0.9rem;
+  color: #fde68a;
+  white-space: nowrap;
+  box-shadow: 0 0 24px rgba(253, 200, 90, 0.5);
+  animation: sanc-celebrate 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+}
+.sanc-levelup svg { color: #fb7185; }
+@keyframes sanc-celebrate {
+  from { opacity: 0; transform: translate(-50%, -12px) scale(0.7); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.sanc-line {
+  position: absolute;
+  inset: auto 0.75rem 0.6rem;
+  z-index: 3;
+  margin: 0;
+  min-height: 2.6rem;
+  text-align: center;
+  font-family: var(--font-serif, serif);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  font-style: italic;
+  color: #fbf3df;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+.sanc-line-in {
+  display: inline-block;
+  animation: sanc-rise 0.45s ease both;
+}
+.sanc-line-hint {
+  font-style: normal;
+  font-size: 0.8rem;
+  color: rgba(250, 240, 215, 0.75);
+}
+
+.sanc-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+.sanc-action {
+  display: flex;
+  min-height: 4.25rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-amber-600) 45%, transparent);
+  background: linear-gradient(180deg, var(--color-stone-800), var(--color-stone-900));
+  color: var(--color-amber-300);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.sanc-action:hover {
+  border-color: var(--color-amber-400);
+  transform: translateY(-2px);
+}
+.sanc-action:active {
+  transform: translateY(1px) scale(0.97);
+}
+.sanc-action:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+.sanc-action-label {
+  font-family: var(--font-display, serif);
+  font-size: 0.85rem;
+  color: var(--color-stone-100);
+}
+.sanc-action-sub {
+  font-size: 0.68rem;
+  color: var(--color-stone-400);
+}
+
+.sanc-bond {
+  margin-top: 0.85rem;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--color-stone-600) 45%, transparent);
+  background: color-mix(in srgb, var(--color-stone-900) 55%, transparent);
+  padding: 0.65rem 0.8rem;
+}
+.sanc-info {
+  display: inline-flex;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  color: var(--color-stone-400);
+}
+.sanc-info:hover,
+.sanc-info:focus-visible {
+  color: var(--color-amber-300);
+}
+.sanc-hearts {
+  display: inline-flex;
+  gap: 0.15rem;
+}
+.sanc-bond-bar {
+  position: relative;
+  margin-top: 0.45rem;
+  height: 0.45rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-stone-700) 70%, transparent);
+}
+.sanc-bond-bar span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #f472b6, #fbbf24);
+  transition: width 0.8s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+.sanc-bond-note {
+  margin-top: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--color-stone-400);
+}
+
+.sanc-stage-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.sanc-tool {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--color-stone-600) 60%, transparent);
+  padding: 0 0.8rem;
+  font-size: 0.82rem;
+  color: var(--color-stone-200);
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.sanc-tool:hover:not(:disabled) {
+  border-color: var(--color-amber-500);
+  background: color-mix(in srgb, var(--color-stone-800) 60%, transparent);
+}
+.sanc-tool:focus-visible {
+  outline: 2px solid #fde68a;
+  outline-offset: 2px;
+}
+.sanc-tool:disabled {
+  opacity: 0.6;
+}
+.sanc-tool-on {
+  border-color: var(--color-amber-400);
+  color: var(--color-amber-300);
+}
+
+.sanc-section-title {
+  margin-top: 1.25rem;
+  font-family: var(--font-display, serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--color-amber-200);
+}
+.sanc-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.9rem 0 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-stone-400);
+}
+.sanc-together,
+.sanc-muted {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--color-stone-400);
+}
+.sanc-tallies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: 0.5rem;
+  margin: 0.6rem 0 0;
+}
+.sanc-tally {
+  border-radius: 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--color-stone-600) 45%, transparent);
+  padding: 0.4rem 0.6rem;
+}
+.sanc-tally dt {
+  font-size: 0.7rem;
+  color: var(--color-stone-400);
+}
+.sanc-tally dd {
+  margin: 0;
+  font-family: var(--font-display, serif);
+  font-size: 1.2rem;
+  color: var(--color-amber-300);
+}
+.sanc-timeline {
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sanc-moment,
+.sanc-visit {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
+  font-size: 0.85rem;
+  color: var(--color-stone-200);
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-stone-600) 35%, transparent);
+}
+.sanc-moment-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-amber-500) 50%, transparent);
+  color: var(--color-amber-400);
+}
+.sanc-moment-date {
+  flex-shrink: 0;
+  font-size: 0.7rem;
+  color: var(--color-stone-500);
+}
+.sanc-quote {
+  position: relative;
+  margin: 0.4rem 0;
+  border-left: 2px solid rgba(201, 161, 79, 0.55);
+  padding: 0.2rem 0 0.2rem 1.6rem;
+  font-family: var(--font-serif, serif);
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--color-stone-200);
+}
+.sanc-quote-mark {
+  position: absolute;
+  left: 0.4rem;
+  top: 0.3rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: rgba(201, 161, 79, 0.7);
+}
+.sanc-release {
+  margin-top: 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-stone-600) 35%, transparent);
+  padding-top: 0.75rem;
+}
+.sanc-release-button {
+  min-height: 2.5rem;
+  font-size: 0.78rem;
+  color: var(--color-stone-400);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sanc-release-button:hover,
+.sanc-release-button:focus-visible {
+  color: var(--color-red-400);
+}
+
+@media (max-width: 480px) {
+  .sanc-diorama {
+    height: 16rem;
+  }
+  .sanc-creature {
+    width: 9.5rem;
+    bottom: 3.8rem;
+  }
+  .sanc-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sanc-chip {
+    margin-left: 0;
+  }
+}

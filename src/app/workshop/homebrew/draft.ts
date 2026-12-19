@@ -4,7 +4,7 @@ import {
   normalizeSpellData,
   type ItemKind,
 } from "@/lib/homebrew/gear";
-import { itemEngineSummary, validateDraft, type Finding, type ItemDraft } from "@/lib/rulesets/validate";
+import { itemEngineSummary, validateDraft, type FindingMessage, type Finding, type ItemDraft } from "@/lib/rulesets/validate";
 import { publishedNameProblem } from "@/lib/homebrew/published-names";
 import { backgroundFindings, classFindings, featFindings, hazardFindings, speciesFindings, subclassFindings } from "@/lib/rulesets/validate-options";
 import type { VariantRules } from "@/lib/rulesets/logic";
@@ -18,6 +18,7 @@ import { readWeightLb } from "@/lib/content/weight";
 import { textKey } from "@/lib/language/text-logic";
 import { blankClassData } from "@/lib/homebrew/class-data";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
+import { withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
 
 // The editor's working copy of an entry and what can be said about it
 // before it is saved. Pure so the panel's findings run client-side on
@@ -140,12 +141,18 @@ export function trapWithoutSave(block: Data): { patch: Data } | { full: "damage"
 // A published name it already had is said, not refused (the server lets an
 // entry keep the name it was saved under before the rule).
 export function draftFindings(draft: HomebrewDraft, variantRules: Partial<VariantRules>, savedName?: string): Finding[] {
-  const published = publishedNameProblem(draft.kind, draft.name);
+  let namingMessage: Finding["message"];
+  const published = publishedNameProblem(draft.kind, draft.name, undefined, (key, vars) => {
+    const books: Partial<Record<EditorKind, FindingMessage["publication"]>> = {
+      spell: "spells", feat: "feats", item: "items", hazard: "hazards",
+    };
+    namingMessage = { key, vars, publication: books[draft.kind] };
+  });
   const kept = savedName !== undefined && textKey(savedName) === textKey(draft.name);
-  const naming: Finding[] = published ? [{ level: kept ? "warn" : "error", text: published }] : [];
+  const naming: Finding[] = published ? [{ level: kept ? "warn" : "error", text: published, message: namingMessage }] : [];
   // What the save would refuse for holding more than its kind keeps
   // (src/lib/homebrew/limits.ts), said before it is sent.
-  const over: Finding[] = homebrewLimitProblems(draft.kind, draft.data).map((problem) => ({ level: "error", text: problem.text }));
+  const over: Finding[] = homebrewLimitProblems(draft.kind, draft.data).map((problem) => ({ level: "error", text: problem.text, ...(problem.message ? { message: problem.message } : {}) }));
   const page = pageFor(draft);
   return [...naming, ...over, ...kindFindings(draft, variantRules).map((finding) => (finding.page || !page ? finding : { ...finding, page }))];
 }
@@ -189,7 +196,7 @@ function kindFindings(draft: HomebrewDraft, variantRules: Partial<VariantRules>)
       cursed: data.cursed === true,
     };
     const summary = itemEngineSummary(item);
-    return [...validateDraft(context, { kind: "item", item }), ...(summary ? [{ level: "note" as const, text: summary }] : [])];
+    return [...validateDraft(context, { kind: "item", item }), ...(summary ? [{ level: "note" as const, text: summary, itemSummary: item }] : [])];
   }
   if (draft.kind === "spell") {
     const normalized = normalizeSpellData(draft.data);
@@ -302,7 +309,8 @@ export function draftFromCatalog(
   const base = blankDraft(kind);
   const copiedFrom = copiedFromOf(entry);
   if (entry.source === "homebrew") {
-    const stored = JSON.parse(JSON.stringify(data ?? {})) as Data;
+    // A copy starts clean: what was adjusted on the first is part of it now.
+    const stored = withoutAdjust(JSON.parse(JSON.stringify(data ?? {})) as Data);
     // A copy of a copy still reads the book page the first one came from.
     const page = (stored.copiedFrom as CopiedFrom | undefined)?.rulebook;
     delete stored.copiedFrom;

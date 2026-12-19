@@ -4,7 +4,7 @@ import { EmptyState } from "@/components/EmptyState";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
-import { BEAT_LABELS, routeOf, type BeatLinks, type Board, type BoardInventory, type BoardNode } from "@/lib/workshop/board";
+import { beatLabel, routeOf, type BeatLinks, type Board, type BoardInventory, type BoardNode } from "@/lib/workshop/board";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { KIND_CHIP, KIND_GLYPH, LINK_FIELDS, LINK_GLYPH } from "@/app/workshop/storyboard/beat-fields";
 import { useT, useTp } from "@/lib/locale";
@@ -91,7 +91,7 @@ export function BeatBoard({
                     KIND_CHIP[node.kind],
                   )}
                 >
-                  {BEAT_LABELS[node.kind]}
+                  {beatLabel(node.kind, t)}
                 </span>
               </span>
               <span className="font-display tracking-wide text-amber-50">{node.title}</span>

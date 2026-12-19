@@ -233,6 +233,27 @@
     "notes": "Paints dwarves as elves, the owlbear as a plain owl, and scribbles signature-like text into corners."
   },
   {
+    "model": "flux1_schnell_checkpoint",
+    "hardware": "strix-halo",
+    "device": "AMD Radeon 8060S Graphics",
+    "memoryGb": 120,
+    "comfyui": "0.49.1",
+    "torch": "2.14.0+rocm7.2",
+    "date": "2026-12-18",
+    "files": {
+      "ckpt": "flux1-schnell-fp8.safetensors"
+    },
+    "steps": 4,
+    "seconds": {
+      "square": 20.6,
+      "landscape": 19.6
+    },
+    "coldSeconds": 37.1,
+    "peakGb": 32.1,
+    "verdict": "works",
+    "notes": "The same FLUX.1 schnell from one 17 GB file. A strong forge, but the dwarf paints as an elf, the owlbear as an owl, and portraits carry scrawled signatures."
+  },
+  {
     "model": "flux2_dev",
     "hardware": "strix-halo",
     "device": "AMD Radeon 8060S Graphics",
@@ -922,6 +943,27 @@
     "peakGb": 12.3,
     "verdict": "works",
     "notes": "ODM's default CyberRealistic XL: dwarves come out human and the owlbear as an owl."
+  },
+  {
+    "model": "sdxl_lightning",
+    "hardware": "strix-halo",
+    "device": "AMD Radeon 8060S Graphics",
+    "memoryGb": 120,
+    "comfyui": "0.49.1",
+    "torch": "2.14.0+rocm7.2",
+    "date": "2026-12-18",
+    "files": {
+      "ckpt": "DreamShaperXL_Lightning.safetensors"
+    },
+    "steps": 5,
+    "seconds": {
+      "square": 8.7,
+      "landscape": 6.4
+    },
+    "coldSeconds": 12.9,
+    "peakGb": 12.3,
+    "verdict": "works",
+    "notes": "DreamShaper XL Lightning at 5 steps: clean painted art in under 9 seconds, five times quicker than SDXL at 25 steps and no longer burnt. Dwarves still come out human; the owlbear is a feathered bear with an owl's head."
   },
   {
     "model": "z_image",

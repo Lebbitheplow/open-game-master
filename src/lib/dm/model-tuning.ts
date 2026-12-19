@@ -36,15 +36,20 @@ function storyCatalogFacts(settings: Campaign["settings"]): CatalogFacts | null 
 
 // What this table's turn changes for its model (src/lib/dm/model-tuning-logic.ts).
 // An agent program keeps the environment's switches as before.
-export function modelTuningFor(campaign: Campaign, fullToolTokens: number, leanToolTokens?: number): ModelTuning {
-  return storyModelTuning(campaign.settings, fullToolTokens, leanToolTokens);
+export function modelTuningFor(campaign: Campaign, fullToolTokens: number, leanToolTokens?: number, steadyToolTokens?: number): ModelTuning {
+  return storyModelTuning(campaign.settings, fullToolTokens, leanToolTokens, steadyToolTokens);
 }
 
 // The same answer for story settings no table holds yet: Test backend's
 // test turn asks it of the backend it is testing, so the turn it plays
 // carries the tools, rules and thinking a campaign there would
 // (src/lib/backend-trial.ts).
-export function storyModelTuning(settings: Campaign["settings"], fullToolTokens: number, leanToolTokens?: number): ModelTuning {
+export function storyModelTuning(
+  settings: Campaign["settings"],
+  fullToolTokens: number,
+  leanToolTokens?: number,
+  steadyToolTokens?: number,
+): ModelTuning {
   const env = {
     leanTools: process.env.DM_LEAN_TOOLS,
     thinking: process.env.DM_THINKING,
@@ -60,6 +65,7 @@ export function storyModelTuning(settings: Campaign["settings"], fullToolTokens:
     return {
       toolProfile: "compact",
       leanTools: false,
+      steadyTools: false,
       briefRules: false,
       thinking: env.thinking !== "0",
       outputCap: null,
@@ -68,12 +74,15 @@ export function storyModelTuning(settings: Campaign["settings"], fullToolTokens:
   }
   if (settings.textProvider === "harness") {
     const lean = env.leanTools === "1";
-    return { toolProfile: lean ? "lean" : "full", leanTools: lean, briefRules: false, thinking: env.thinking !== "0", outputCap: null, notes: [] };
+    // Its catalogue already holds both sides of a fight (turn.ts
+    // dmTurnToolCatalogue).
+    return { toolProfile: lean ? "lean" : "full", leanTools: lean, steadyTools: false, briefRules: false, thinking: env.thinking !== "0", outputCap: null, notes: [] };
   }
   return tuneForModel({
     windowTokens: storyContextTokens(settings),
     fullToolTokens,
     leanToolTokens,
+    steadyToolTokens,
     catalog: storyCatalogFacts(settings),
     configuredOutputTokens: configuredMaxOutputTokens(),
     parameters: storyModelParams(settings),

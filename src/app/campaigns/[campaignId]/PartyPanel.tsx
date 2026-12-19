@@ -1,5 +1,6 @@
 "use client";
 
+import { hasContext } from "@/lib/i18n/translate";
 import { attractionWords, openToMore } from "@/lib/attraction";
 import { TravelFormation } from "@/app/campaigns/[campaignId]/TravelFormation";
 import { PartyStory } from "@/app/campaigns/[campaignId]/PartyStory";
@@ -27,6 +28,7 @@ import { CountPop } from "@/components/ui/Reveal";
 import { CharacterPortrait } from "@/lib/ui";
 import { CharacterMenu } from "@/app/campaigns/[campaignId]/CharacterMenu";
 import { CharacterNotesDialog } from "@/app/campaigns/[campaignId]/CharacterNotesDialog";
+import { OfferCopies } from "@/components/MakeItYours";
 import { CharacterSheetDialog } from "@/app/campaigns/[campaignId]/CharacterSheetDialog";
 import { TradeDialog } from "@/app/campaigns/[campaignId]/TradeDialog";
 import { CompanionBuilderDialog } from "@/app/campaigns/[campaignId]/CompanionBuilderDialog";
@@ -48,6 +50,7 @@ import type { Note } from "@/lib/db/notes";
 import type { Genre, LastingCompanionBlock } from "@/lib/schemas/game-settings";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { computeSheetDerived, formatModifier } from "@/lib/srd";
+import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
 import { sheetResourceName } from "@/lib/srd/class-resources";
 import { conditionWord } from "@/lib/battlemap/hand-display";
 import { contentName } from "@/lib/content/names";
@@ -751,15 +754,15 @@ export function PartyPanel({
                   {pet.conditions?.length ? (
                     <div className="mt-0.5 flex flex-wrap gap-1 pl-4">
                       {pet.conditions.map((condition) => {
-                        const detail = petConditionDetail(sheet, pet, condition, nameOf);
+                        const detail = petConditionDetail(sheet, pet, condition, nameOf, hasContext(locale, "ability.option") ? t : undefined);
                         return (
                           <span
                             key={condition}
                             className="motion-pop inline-flex max-w-full items-center gap-1 rounded-full bg-red-950 px-1.5 py-0.5 text-[10px] text-red-300"
-                            title={detail ? `${pet.name}: ${condition} (${detail})` : `${pet.name}: ${condition}`}
+                            title={detail ? `${pet.name}: ${conditionWord(condition, t, locale)} (${detail})` : `${pet.name}: ${conditionWord(condition, t, locale)}`}
                           >
                             <GameIcon icon={{ kind: "condition", key: conditionIconKey(condition) }} size="size-3" className="border-red-800/60" />
-                            {condition}
+                            {conditionWord(condition, t, locale)}
                             {detail ? <span className="truncate text-red-300/70">({detail})</span> : null}
                           </span>
                         );
@@ -863,7 +866,7 @@ export function PartyPanel({
                     className="rounded-full border border-stone-700/50 bg-stone-950/60 px-2 py-0.5 text-[10px] text-stone-300"
                     title={t("Limited-use resource: remaining/max")}
                   >
-                    {t(sheetResourceName(id, sheet))} {state.max - state.used}/{state.max}
+                    {resourceDisplayName(id, locale) ?? t(sheetResourceName(id, sheet))} {state.max - state.used}/{state.max}
                   </span>
                 ))}
               </div>
@@ -1063,6 +1066,9 @@ export function PartyPanel({
       ) : null}
 
       {viewingSheet ? (
+        // A copy counts at the tables its author runs, so only they are
+        // offered one from a sheet here.
+        <OfferCopies when={Boolean(steersStory)}>
         <CharacterSheetDialog
           sheet={viewingSheet}
           mine={viewingSheet.userId === meUserId}
@@ -1085,6 +1091,7 @@ export function PartyPanel({
           }}
           onClose={() => setViewingSheetId("")}
         />
+        </OfferCopies>
       ) : null}
 
       {croppingSheet ? (

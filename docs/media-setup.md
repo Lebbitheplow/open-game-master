@@ -82,6 +82,30 @@ and you can leave the key field empty. Each picture is billed to that key.
 
 ## Narration (text to speech)
 
+### Built-in Kokoro for English narration
+
+On a desktop or server host, open **Admin > Speech**, choose **Built-in
+Kokoro (English)** under **Narration server** and select **Download Kokoro**.
+Only that button starts the download. The host fetches about 109 MB: the
+model, tokenizer and 28 voice files from
+[Hugging Face](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX),
+and the phonemizer and MP3 encoder from npm, and checks each pinned file. If interrupted,
+retry to reuse completed files. Use **Test narration** to hear a line, then
+save settings. Choosing a different provider leaves the files installed.
+
+The host runs the model on its CPU and sends players the finished audio.
+After installation, narration works offline. The first line loads the
+model. A busy host may take longer, since lines run one at a time. The
+host releases the model after five idle minutes. Files live in
+`models/speech/kokoro` on the existing speech volume. A server managed by
+environment variables can select `TTS_PROVIDER=builtin` after installation.
+
+Try `af_nicole`, `bm_fable` or a blend such as `af_nicole(60)+am_onyx(40)`.
+An unavailable campaign voice uses the host's default, which starts as
+Heart. For other languages, GPU acceleration or a world hosted on Android,
+use an external speech service. Android players can join a table with
+built-in narration on another host.
+
 ### Kokoro-FastAPI, the default
 
 1. **Start the service.** With Docker:
@@ -116,6 +140,24 @@ and you can leave the key field empty. Each picture is billed to that key.
 3. **Pick a voice.** Each campaign chooses its narrator in its own settings,
    from the voices the service lists. Players mute, replay and set the volume
    for themselves.
+
+#### Picking and mixing Kokoro voices
+
+Open **Table settings → Narration and character voices** and turn on
+narration. For English campaigns the voice menu suggests voices for the
+genre, including a blend when both voices are available. A recommendation
+never replaces the narrator you picked.
+
+Choose **Mix voices…** in the voice menu, pick two voices in the same
+language and move the slider toward the voice you want to hear more of.
+Preview the sound, then choose **Use mix**. The narrator and each character
+keep their own pace. **Cancel** leaves the assigned voice alone.
+
+To use a mix again, give it a name and choose **Save favourite**. Open the
+mixer in **Character voices** or the workshop's NPC editor to load it.
+Favourites live on this device for this server. The table stores the
+actual voice formula, so removing a favourite leaves assigned voices intact.
+The **Custom voice…** field still accepts formulas typed by hand.
 
 ### Any OpenAI-compatible speech server
 

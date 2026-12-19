@@ -180,9 +180,11 @@ await test("A fight begun mid-turn with the player up keeps the turn's tool list
   await kit.endFight();
 });
 
-// The turn after a fight begins starts with the fight's rules and tools, a
-// first message the narrator has not read: it is sent ahead as the turn
-// ends (src/lib/dm/turn-warmup.ts), and the next turn starts with exactly it.
+// The turn after a fight begins starts with the fight's tools, on a window
+// that keeps a list per side, which the narrator has not read: they are sent
+// ahead as the turn ends (src/lib/dm/turn-warmup.ts), and the next turn
+// starts with exactly them. The rules ahead of them are the same in and out
+// of a fight (issue 1401): the fight's ride in the next message.
 await test("After a turn that starts a fight, the next turn's first message and tools are sent ahead, once, and the next turn starts with exactly them.", async () => {
   // The last test's goblin can drop Alden, and his death save queues a GM
   // turn of its own; on a loaded runner its model call landed after this
@@ -207,13 +209,14 @@ await test("After a turn that starts a fight, the next turn's first message and 
     const warm = model.requests[2];
     assert.ok(warm.max_tokens <= 16, `the warm-up asked for ${warm.max_tokens} tokens; it needs none`);
     assert.equal(warm.messages.length, 2);
-    assert.notEqual(warm.messages[0].content, model.requests[0].messages[0].content, "the warm-up re-sent what the narrator already held");
+    assert.equal(warm.messages[0].content, model.requests[0].messages[0].content, "the rules changed with the fight's start (issue 1401)");
     assert.ok(warm.tools.some((tool) => tool.function.name === "enemy_attack"), "the warm-up was not the fight's tool list");
 
     model.script([reply({ text: "Alden keeps the goblin at sword's length." })]);
     await model.turn(world, "I hold my ground.", alden.id, alden.userId);
     assert.equal(model.requests[0].messages[0].content, warm.messages[0].content, "the next turn's first message is not the one sent ahead");
     assert.deepEqual(model.requests[0].tools, warm.tools, "the next turn's tools are not the ones sent ahead");
+    assert.match(String(model.requests[0].messages[1].content), /^=== THIS FIGHT ===\nCombat rules \(an encounter is active\):/, "the fight's rules are not the message after the rules");
     // Nothing changed this turn: nothing more is sent ahead.
     await new Promise((resolve) => setTimeout(resolve, 100));
     assert.equal(model.requests.length, 1, "a warm-up went out with nothing to read ahead");
@@ -224,12 +227,17 @@ await test("After a turn that starts a fight, the next turn's first message and 
 });
 
 // A fight that begins with an enemy up, or ends, changes the tools in the
-// middle of a turn. They cross with their own rules: one first message, which
-// is the next turn's too, so the narrator reads the prompt once at each end of
-// a fight and nothing more is sent ahead. On a BC-250 (2026-11-14) a fight's
-// start read the prompt twice, 89 and 101 seconds, and its end twice, 123 and
-// 79: the new tools under the old rules, then the new rules as the turn ended.
-await test("A fight that begins with an enemy up, or ends, mid-turn takes its rules with its tools: the next turn starts with that first message, and nothing is sent ahead.", async () => {
+// middle of a turn on a window that keeps a list per side. The rules stay as
+// the narrator read them (issue 1401): the fight's own are said once at the
+// end of the turn's conversation, and the next turn carries them in their
+// own message after the rules, so the narrator reads the prompt once at each
+// end of a fight and nothing more is sent ahead. On a BC-250 (2026-11-14) a
+// fight's start read the prompt twice, 89 and 101 seconds, and its end twice,
+// 123 and 79: the new tools under the old rules, then the new rules as the
+// turn ended.
+const fightBegan = (request) => request.messages.filter((message) => /^\[GAME STATE UPDATE\] A fight has begun\./.test(String(message.content))).length;
+const fightRulesAhead = (request) => /^=== THIS FIGHT ===\nCombat rules \(an encounter is active\):/.test(String(request.messages[1]?.content));
+await test("A fight that begins with an enemy up, or ends, mid-turn changes the tools only: the rules stay, the fight's are said once, the next turn carries them after the rules, and nothing is sent ahead.", async () => {
   await settleQueue(world.campaignId);
   await kit.endFight();
   await settleQueue(world.campaignId);
@@ -275,8 +283,11 @@ await test("A fight that begins with an enemy up, or ends, mid-turn takes its ru
     const [opening, played, told] = model.requests;
     assert.ok(!names(opening).includes("enemy_attack"), "the turn began in a fight");
     assert.ok(names(played).includes("enemy_attack"), "an enemy who acts first was not offered enemy_attack");
-    assert.notEqual(head(played), head(opening), "the fight's tools went out under the rules of no fight");
+    assert.equal(head(played), head(opening), "the rules changed with the fight's start: the narrator read the whole prompt again (issue 1401)");
     assert.equal(head(told), head(played), "the rules changed again within the fight");
+    assert.equal(fightBegan(opening), 0);
+    assert.equal(fightBegan(played), 1, "the call that plays the goblin was not told the fight's rules");
+    assert.equal(fightBegan(told), 1, "the fight's rules were said more than once");
     assert.deepEqual(sentAhead(), [], "the fight's first message was read again after the turn that sent it");
     const exploring = head(opening);
     const fighting = head(played);
@@ -287,6 +298,8 @@ await test("A fight that begins with an enemy up, or ends, mid-turn takes its ru
     await quiet();
     assert.equal(head(model.requests[0]), fighting, "the next turn's first message is not the one the fight began with");
     assert.deepEqual(model.requests[0].tools, fightTools, "the next turn's tools are not the ones the fight began with");
+    assert.ok(fightRulesAhead(model.requests[0]), "the next turn's fight rules are not the message after the rules");
+    assert.equal(fightBegan(model.requests[0]), 0, "a turn that begins in the fight was told it had begun");
     assert.deepEqual(sentAhead(), []);
 
     // Alden's blow ends the fight: the call after it has the tools and the
@@ -317,6 +330,7 @@ await test("A fight that begins with an enemy up, or ends, mid-turn takes its ru
     await quiet();
     assert.equal(head(model.requests[0]), exploring, "the turn after the fight does not start with the first message its last call sent");
     assert.deepEqual(model.requests[0].tools, calmTools);
+    assert.ok(!fightRulesAhead(model.requests[0]), "the fight's rules outlived the fight");
     assert.deepEqual(sentAhead(), []);
   } finally {
     world.clearDice();
@@ -325,6 +339,97 @@ await test("A fight that begins with an enemy up, or ends, mid-turn takes its ru
     await quiet();
     process.env.DM_TURN_WARMUP = "0";
   }
+});
+
+// Issue 1401: on a window that holds it, the full set is one list for both
+// sides of a fight, so a fight's start and end change nothing at the start of
+// the prompt: the tools and the rules a hosted prompt cache (or llama-server)
+// holds stay, where each end of a fight used to write all of it again.
+await test("On a window that holds both sides, a fight's start and end mid-turn leave the tools and the rules as they were, and the fight's rules are said once.", async () => {
+  await settleQueue(world.campaignId);
+  await kit.endFight();
+  await settleQueue(world.campaignId);
+  const names = (request) => (request.tools ?? []).map((tool) => tool.function?.name);
+  const head = (request) => request.messages[0].content;
+  const window = process.env.OPENAI_COMPAT_CONTEXT;
+  process.env.OPENAI_COMPAT_CONTEXT = "131072";
+  try {
+    const { dmTurnTuning } = await import("../src/lib/dm/turn.ts");
+    assert.equal(dmTurnTuning(world.campaign()).steadyTools, true, "a 128K window was given a list per side");
+    const attack = held(reply());
+    world.dice(20, 1);
+    model.script([
+      reply({ calls: [call("start_encounter", { enemies: [{ monster: "goblin", name: "Rafter Goblin" }], distanceFeet: 5 })] }),
+      attack.entry,
+      reply({ text: "The goblin's blade bites the rafter by Alden's head." }),
+    ]);
+    const turn = model.turn(world, "I climb onto the rafters.", alden.id, alden.userId);
+    const until = Date.now() + 10_000;
+    while (model.requests.length < 2 && Date.now() < until) {
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    const [goblin] = world.enemies();
+    assert.ok(goblin, "no fight started");
+    attack.entry.calls = [call("enemy_attack", { enemyId: goblin.id, targetCharacterId: alden.id })];
+    world.clearDice();
+    world.dice(2);
+    attack.release();
+    await turn;
+    world.clearDice();
+    const [opening, played] = model.requests;
+    assert.ok(names(opening).includes("enemy_attack") && names(opening).includes("start_encounter"), "the one list lacks a side");
+    assert.equal(new Set(names(opening)).size, names(opening).length, "the one list names a tool twice");
+    assert.deepEqual(played.tools, opening.tools, "the tools changed with the fight's start");
+    assert.equal(head(played), head(opening), "the rules changed with the fight's start");
+    assert.equal(fightBegan(played), 1, "the fight's rules were not said once");
+    // Its end changes nothing either.
+    const live = world.enemies().find((enemy) => enemy.id === goblin.id);
+    kit.setEnemy(live.id, { maxHp: 3, currentHp: 3 });
+    kit.place(alden.id, 5, 5);
+    kit.place(live.id, 5, 6);
+    world.dice(15, 4);
+    model.script([
+      reply({ calls: [call("pc_attack", { characterId: alden.id, targetEnemyId: live.id, weapon: "Longsword" })] }),
+      reply({ text: "The goblin drops from the rafter and lies still." }),
+    ]);
+    await model.turn(world, "I cut it down.", alden.id, alden.userId);
+    world.clearDice();
+    assert.equal(world.encounter(), null, "the fight did not end");
+    const [swing, after] = model.requests;
+    assert.ok(fightRulesAhead(swing), "the turn in the fight did not carry its rules after the rules");
+    assert.deepEqual(swing.tools, opening.tools);
+    assert.deepEqual(after.tools, opening.tools, "the tools changed with the fight's end");
+    assert.equal(head(after), head(opening), "the rules changed with the fight's end");
+  } finally {
+    world.clearDice();
+    await kit.endFight();
+    await settleQueue(world.campaignId);
+    if (window === undefined) delete process.env.OPENAI_COMPAT_CONTEXT;
+    else process.env.OPENAI_COMPAT_CONTEXT = window;
+  }
+});
+
+// A table offered one list for both sides of a fight is offered start_scene
+// in a fight, and any model could call it there by name: a chase's clock ran
+// beside initiative.
+await test("Mid-fight, no scene's clock opens beside initiative; out of a fight one does.", async () => {
+  await settleQueue(world.campaignId);
+  await kit.endFight();
+  const ai = await aiEngine(world);
+  const { getSceneTracker } = await import("../src/lib/db/scene-tracker.ts");
+  const started = await ai.invoke("start_encounter", { enemies: [{ monster: "goblin", name: "Gate Goblin" }] });
+  assert.equal(started.ok, true, started.error);
+  try {
+    const chase = await ai.invoke("start_scene", { kind: "chase", title: "Over the wall", characterIds: [alden.id] });
+    assert.equal(chase.ok, false, "a chase clock opened beside initiative");
+    assert.match(chase.error, /initiative/);
+    assert.notEqual(getSceneTracker(world.campaignId)?.status, "running");
+  } finally {
+    await kit.endFight();
+  }
+  const after = await ai.invoke("start_scene", { kind: "chase", title: "Over the wall", characterIds: [alden.id] });
+  assert.equal(after.ok, true, after.error);
+  await ai.invoke("end_scene", {});
 });
 
 // One move_party from the first scene on (it was a shorter tool until the

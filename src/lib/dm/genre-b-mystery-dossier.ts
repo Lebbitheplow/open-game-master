@@ -36,6 +36,7 @@ import { getActiveEncounter, getEnemy, patchEnemyConditions, type EncounterEnemy
 import { getNpcById } from "@/lib/db/npcs";
 import { ensureRelationship, getRelationship, listRelationships, patchRelationship } from "@/lib/db/relationships";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { actingSheetId } from "@/lib/dm/authored-saves";
 import { removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { addFlag } from "@/lib/dm/relationship-logic";
@@ -133,7 +134,12 @@ export function treatmentUndoes(campaignId: string, enemy: EncounterEnemy, magic
   const examined = alienist.conditions.find((entry) => isConditionNamed(entry, EXAMINED));
   if (examined && onFile(campaignId, alienist.id, fileNameOf(enemy), FILE.trauma)) {
     const cleared = removeConditions(alienist.conditions, alienist.conditionMeta as ConditionMetaMap, [examined]);
-    patchSheet(alienist.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    // The save is the enemy's: nothing after it publishes the alienist
+    // (issue #1430).
+    const spent = patchSheet(alienist.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    if (spent) {
+      publishPersisted(campaignId, "sheet_updated", { sheet: spent });
+    }
     return { hard: true, note: `The Examined Mind: ${alienist.name} holds its Trauma Map, and the treatment cannot be resisted` };
   }
   const fresh = getEnemy(enemy.id) ?? enemy;

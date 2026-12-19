@@ -1,5 +1,6 @@
 "use client";
 
+import { hasContext, hasMessage } from "@/lib/i18n/translate";
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -30,7 +31,7 @@ const DAMAGE = ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "ne
 // English keeps the raw term, exactly as the pickers always read it; the
 // stored values stay the ids.
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const damageOptions = (locale: Locale) => DAMAGE.map((value) => ({ value, label: locale === "fr" ? capital(damageTypeWord(value, locale)) : value }));
+const damageOptions = (locale: Locale) => DAMAGE.map((value) => ({ value, label: locale === "fr" || hasContext(locale, "damage.type") ? capital(damageTypeWord(value, locale)) : value }));
 const conditionWord = (term: string, locale: Locale) => contentName("conditions", term, locale);
 const CONDITIONS = ["blinded", "charmed", "deafened", "frightened", "grappled", "incapacitated", "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious"];
 const KINDS = [
@@ -102,7 +103,7 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
         <NumberField label={t("Disarm DC")} value={num(disarm.dc, 0) || ""} min={1} max={30} onChange={(dc) => put({ disarm: dc === "" ? undefined : { dc, how: String(disarm.how ?? "thieves' tools") } })} />
         <TextField label={t("Disarmed by")} value={String(disarm.how ?? "")} onChange={(how) => put({ disarm: { dc: num(disarm.dc, 15), how } })} placeholder={t("thieves' tools")} maxLength={200} hint={t("A note for the GM, who asks for the check: the table rolls no disarm by itself.")} />
       </MechGroup>
-      <MechGroup title={t("What it does")} summary={[save.dc ? `DC ${num(save.dc)} ${String(save.ability ?? "").toUpperCase()}` : "", damage.dice ? `${String(damage.dice)} ${String(damage.type ?? "")}` : "", block.condition ? String(block.condition) : ""].filter(Boolean).join(", ") || t("nothing yet")} open>
+      <MechGroup title={t("What it does")} summary={[save.dc ? `${t("DC")} ${num(save.dc)} ${t(String(save.ability ?? "").toUpperCase())}` : "", damage.dice ? `${String(damage.dice)} ${damageTypeWord(String(damage.type ?? ""), locale)}` : "", block.condition ? conditionWord(String(block.condition), locale) : ""].filter(Boolean).join(", ") || t("nothing yet")} open>
         <NumberField label={t("Attack bonus")} value={block.attackBonus === undefined ? "" : num(block.attackBonus)} min={-5} max={20} onChange={(value) => put({ attackBonus: optional(value), ...(value === "" ? { volley: undefined } : {}) })} hint={t("Empty: no attack roll.")} />
         {block.attackBonus !== undefined ? (
           <NumberField label={t("Missiles")} value={num(block.volley, 0) || ""} min={1} max={20} onChange={(value) => put({ volley: optional(value) })} hint={t("Each attacks a creature caught, at random. Empty: one at each. Poison Darts looses 4.")} />
@@ -154,7 +155,7 @@ function PoisonBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }
   const locale = useLocale();
   const repeat = sub(block.repeat);
   return (
-    <MechGroup title={t("The poison")} summary={[`DC ${num(block.dc, 10)} CON`, block.damage ? String(block.damage) : "", list(block.conditions).join(", ")].filter(Boolean).join(", ")} open>
+    <MechGroup title={t("The poison")} summary={[`${t("DC")} ${num(block.dc, 10)} ${t("CON")}`, block.damage ? String(block.damage) : "", list(block.conditions).map(value => conditionWord(value, locale)).join(", ")].filter(Boolean).join(", ")} open>
       <SelectField label={t("Delivered")} value={String(block.type ?? "injury")} options={["contact", "ingested", "inhaled", "injury"].map((value) => ({ value, label: value }))} onChange={(type) => put({ type })} hint={t("An injury poison coats a blade.")} />
       <NumberField label={t("CON save DC")} value={num(block.dc, 10)} min={1} max={30} onChange={(dc) => put({ dc: dc === "" ? 10 : dc })} />
       <TextField label={t("Poison damage")} value={String(block.damage ?? "")} onChange={(damage) => put({ damage: damage || undefined })} placeholder="3d6" maxLength={40} />
@@ -193,13 +194,13 @@ function DiseaseBlock({ block, put }: { block: Mech; put: (patch: Mech) => void 
   const rest = sub(block.rest);
   return (
     <>
-      <MechGroup title={t("Catching it")} summary={`DC ${num(infect.dc, 11)} ${String(infect.ability ?? "con").toUpperCase()}, symptoms in ${String(onset.dice ?? "1d4")} ${String(onset.unit ?? "days")}`} open>
+      <MechGroup title={t("Catching it")} summary={(hasMessage(locale, "DC {dc} {ability}, symptoms in {duration}") ? t("DC {dc} {ability}, symptoms in {duration}", { dc: num(infect.dc, 11), ability: t(String(infect.ability ?? "con").toUpperCase()), duration: `${String(onset.dice ?? "1d4")} ${t(String(onset.unit ?? "days"))}` }) : `DC ${num(infect.dc, 11)} ${String(infect.ability ?? "con").toUpperCase()}, symptoms in ${String(onset.dice ?? "1d4")} ${String(onset.unit ?? "days")}`)} open>
         <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(infect.ability ?? "con")} options={ABILITIES} onChange={(ability) => put({ infect: { ...infect, ability } })} />
         <NumberField label={t("DC")} value={num(infect.dc, 11)} min={1} max={30} onChange={(dc) => put({ infect: { ability: infect.ability ?? "con", dc: dc === "" ? 11 : dc } })} />
         <TextField label={t("Symptoms after")} value={String(onset.dice ?? "1d4")} onChange={(dice) => put({ onset: { unit: onset.unit ?? "days", dice } })} placeholder="1d4" maxLength={40} />
         <SelectField label={t("Of")} value={String(onset.unit ?? "days")} options={[{ value: "hours", label: t("hours") }, { value: "days", label: t("days") }]} onChange={(unit) => put({ onset: { dice: onset.dice ?? "1d4", unit } })} />
       </MechGroup>
-      <MechGroup title={t("The symptoms")} summary={[String(block.condition ?? ""), num(block.exhaustion) ? `${num(block.exhaustion)} exhaustion` : ""].filter(Boolean).join(", ") || t("none yet")} open>
+      <MechGroup title={t("The symptoms")} summary={[String(block.condition ?? ""), num(block.exhaustion) ? `${num(block.exhaustion)} ${t("exhaustion")}` : ""].filter(Boolean).join(", ") || t("none yet")} open>
         <TextField label={t("Condition it shows as")} value={String(block.condition ?? "")} onChange={(condition) => put({ condition })} placeholder="marsh fever" maxLength={40} />
         <NumberField label={t("Levels of exhaustion")} value={num(block.exhaustion)} min={0} max={5} onChange={(exhaustion) => put({ exhaustion: exhaustion === "" ? 0 : exhaustion })} />
         <div className="col-span-2 space-y-1">
@@ -207,7 +208,7 @@ function DiseaseBlock({ block, put }: { block: Mech; put: (patch: Mech) => void 
           <ChipList items={list(block.conditions)} onChange={(next) => put({ conditions: next.length ? next : undefined })} options={CONDITIONS} labelFor={(value) => conditionWord(value, locale)} prompt={t("Add a condition")} max={4} />
         </div>
       </MechGroup>
-      <MechGroup title={t("After each long rest")} summary={rest.ability ? `DC ${num(rest.dc, 11)} ${String(rest.ability).toUpperCase()}` : t("no save")} open={Boolean(rest.ability)}>
+      <MechGroup title={t("After each long rest")} summary={rest.ability ? `${t("DC")} ${num(rest.dc, 11)} ${t(String(rest.ability).toUpperCase())}` : t("no save")} open={Boolean(rest.ability)}>
         <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(rest.ability ?? "")} options={[{ value: "", label: t("none", { context: "workshop.homebrew.hazard.none" }) }, ...ABILITIES]} onChange={(ability) => put({ rest: ability ? { ability, dc: num(rest.dc, 11), onSuccess: rest.onSuccess ?? "improve", onFail: rest.onFail ?? "worsen", successes: num(rest.successes, 1) } : undefined })} />
         {rest.ability ? (
           <>

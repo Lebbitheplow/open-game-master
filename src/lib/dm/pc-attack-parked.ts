@@ -149,9 +149,10 @@ function parkDamage(pending: PendingRoll, scene: SwingScene, record: AttackRecor
   const damagePending = createPendingRoll({
     campaignId: pending.campaignId,
     turnId: pending.turnId,
-    // No paired tool call: the resumed turn pushes this result without an
-    // id, which the conversation loop tolerates; the combat notes on both
-    // stages carry the full story.
+    // No call of its own: the attack's call is answered once, by its to-hit
+    // roll, and this roll rides in that answer (turn.ts answerLandedCards).
+    // It was pushed as a tool message with no id, which a strict backend
+    // refuses the whole request for (issue 1417).
     toolCallId: null,
     userId: pending.userId,
     characterId: pending.characterId,

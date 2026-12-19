@@ -27,6 +27,7 @@ import { RefPicker } from "@/app/workshop/tables/RefPicker";
 import { inputClass, StatblockFinder } from "@/app/workshop/tables/StatblockFinder";
 import { TableRows, type RollResult } from "@/app/workshop/tables/TableRows";
 import { useT } from "@/lib/locale";
+import { StarterPicker } from "@/app/workshop/StarterPicker";
 
 // The DM's random tables, and the monster lookup beside them. Both are the
 // DM's own reference: rolling a table writes an ordinary roll everyone can
@@ -286,6 +287,22 @@ export function DmTablesPanel({
 
   const editor = (
     <>
+      {editing ? null : (
+        <div className="mb-2">
+          <StarterPicker
+            key={tables.length}
+            kind="table"
+            hint={t("Eight rows each, written to fit any world. Change, add or cut rows before you save.")}
+            draft={{ name, text }}
+            onChange={(next) => {
+              setName(next.name);
+              setText(next.text);
+            }}
+            describe={(starter) => ({ name: starter.name, line: starter.rows[0] })}
+            fill={(starter) => ({ name: starter.name.slice(0, TABLE_NAME_MAX), text: starter.rows.join("\n") })}
+          />
+        </div>
+      )}
       <input
         value={name}
         onChange={(event) => setName(event.target.value.slice(0, TABLE_NAME_MAX))}

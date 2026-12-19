@@ -23,6 +23,7 @@ import type { MarketRequest } from "@/lib/dm/table-tabs";
 import { GameTerm } from "@/components/ui/GameTerm";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { useT } from "@/lib/locale";
+import { StarterPicker } from "@/app/workshop/StarterPicker";
 
 // The market (docs/vtt-parity-implementation-plan.md 11.1): the shops at
 // the party's place, stock as tiles with a price chip in coin, a Buy on
@@ -108,6 +109,11 @@ function coinGlyph(copper: number): string {
   return copper >= 100 ? "coin-gp" : copper >= 10 ? "coin-sp" : "coin-cp";
 }
 
+// A shop not opened yet. `stock` is a ready-made shelf (StarterPicker.tsx),
+// opened with as written instead of one rolled from the pack.
+type ShopDraft = { name: string; kind: string; size: string; locationId: string; keeperNpcId: string; stockFromPack: boolean; stock?: Array<{ itemName: string; qty: number; priceCp: number }> };
+const BLANK_SHOP: ShopDraft = { name: "", kind: "general", size: "village", locationId: "", keeperNpcId: "", stockFromPack: true };
+
 // The last Browse wares the Market answered. Kept outside the panel, which
 // remounts each time its section is opened again, so a later visit to the
 // Market is not taken for the same press.
@@ -157,7 +163,7 @@ export function MarketPanel({
   // WA-05). Said as an alert, apart from the keeper's own words above.
   const [writeError, setWriteError] = useState("");
   const [opening, setOpening] = useState(false);
-  const [draft, setDraft] = useState({ name: "", kind: "general", size: "village", locationId: "", keeperNpcId: "", stockFromPack: true });
+  const [draft, setDraft] = useState<ShopDraft>(BLANK_SHOP);
   const [reload, setReload] = useState(0);
   // Something the pack and the item's worth leave unpriced: the keeper
   // names a price, so the sale goes to whoever runs the story.
@@ -289,7 +295,7 @@ export function MarketPanel({
           const found = await findLostCreate(shops, reread, (shop) => shop.name === name);
           if (found === "made") {
             setOpening(false);
-            setDraft({ name: "", kind: "general", size: "village", locationId: "", keeperNpcId: "", stockFromPack: true });
+            setDraft(BLANK_SHOP);
             setReload((current) => current + 1);
             return;
           }
@@ -305,9 +311,9 @@ export function MarketPanel({
       }
       const data = sent.payload;
       setOpening(false);
-      setDraft({ name: "", kind: "general", size: "village", locationId: "", keeperNpcId: "", stockFromPack: true });
+      setDraft(BLANK_SHOP);
       // A shop started bare opens straight into its shelf.
-      if (!draft.stockFromPack && data.shop?.id) {
+      if (!draft.stockFromPack && !draft.stock && data.shop?.id) {
         setEditing(String(data.shop.id));
       }
       setReload((current) => current + 1);
@@ -380,6 +386,16 @@ export function MarketPanel({
       {canPrep ? (
         opening ? (
           <div className="panel reveal flex flex-wrap items-center gap-1.5 rounded-lg p-2.5">
+            <div className="basis-full">
+              <StarterPicker
+                kind="shop"
+                hint={t("A name and a shelf with prices. Say where it stands and who keeps it.")}
+                draft={draft}
+                onChange={setDraft}
+                describe={(starter) => ({ name: starter.name, line: starter.about })}
+                fill={(starter) => ({ ...draft, name: starter.name, kind: starter.kind, size: starter.size, stock: starter.stock })}
+              />
+            </div>
             <input ref={nameRef} value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} maxLength={80} placeholder={t("Marla's Sundries")} aria-label={t("Shop name")} className={cn(panelField, "min-w-[9rem] flex-1")} />
             <Select size="sm" label={t("Kind of shop")} value={draft.kind} options={KINDS.map((kind) => ({ value: kind as string, label: t(KIND_KEYS[kind]) }))} onChange={(kind) => setDraft({ ...draft, kind })} className="pk-w-28" />
             <Select size="sm" label={t("Size of the place")} value={draft.size} options={SIZES.map((size) => ({ value: size as string, label: t(SIZE_KEYS[size]) }))} onChange={(size) => setDraft({ ...draft, size })} className="pk-w-24" />
@@ -403,10 +419,16 @@ export function MarketPanel({
                 className="min-w-[9rem] flex-1"
               />
             ) : null}
+            {draft.stock ? (
+              <p className="live-in basis-full text-xs leading-relaxed text-stone-400">
+                {t("On its shelf: {items}.", { items: draft.stock.map((line) => `${line.itemName} (${formatPrice(line.priceCp)})`).join(", ") })}
+              </p>
+            ) : (
             <SettingToggle on={draft.stockFromPack} onToggle={() => setDraft({ ...draft, stockFromPack: !draft.stockFromPack })}>
               {t("Stock the shelves from the content pack")}
             </SettingToggle>
-            {draft.stockFromPack ? null : <span className="live-in basis-full text-[11px] text-stone-500">{t("It opens bare, straight into its shelf, for you to write line by line.")}</span>}
+            )}
+            {draft.stockFromPack || draft.stock ? null : <span className="live-in basis-full text-[11px] text-stone-500">{t("It opens bare, straight into its shelf, for you to write line by line.")}</span>}
             <KitButton tone="primary" disabled={busy === "open" || !draft.name.trim()} busy={busy === "open"} onClick={() => void open()}>
               {t("Open it")}
             </KitButton>

@@ -14,6 +14,7 @@ import { dcForDifficulty, difficultyOfDc, normalizeDifficulty } from "@/lib/srd/
 import { strictnessShift } from "@/lib/dm/safety-logic";
 import { resolveRollExpression, resolveSheetRef, rollsMade } from "@/lib/dm/rolls";
 import { getActiveEncounter } from "@/lib/db/encounters";
+import { revealNoticed } from "@/lib/dm/board-secrets";
 import { itemCheckRiders } from "@/lib/srd/item-check-riders";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
@@ -414,8 +415,9 @@ function passiveModifier(
 ): number {
   const ability = sense === "investigation" ? "int" : "wis";
   const effect = rollEffectExtras(campaign.id, sheet.id, "skill_check");
-  // Items that ride checks (Eyes of the Eagle, a Stone of Good Luck).
-  const items = itemCheckRiders(sheet.equipment, sense);
+  // Items that ride checks (Eyes of the Eagle, a Stone of Good Luck, a Hat
+  // of Mental Acuity's Wisdom), and the ones that hinder them.
+  const items = itemCheckRiders(sheet.equipment, sense, { ability });
   const state = mergeAdvantage([
     ...rollDerivation(sheet.conditions, "skill_check", ability).sources,
     exhaustionRollState(sheet.exhaustion ?? 0, "skill_check").advantage,
@@ -423,6 +425,7 @@ function passiveModifier(
     ...(effect.effectAdvantage ? ["advantage" as const] : []),
     ...(effect.effectDisadvantage ? ["disadvantage" as const] : []),
     ...(items.advantage ? ["advantage" as const] : []),
+    ...(items.disadvantage ? ["disadvantage" as const] : []),
     ...situational,
   ]);
   const swing = state === "advantage" ? 5 : state === "disadvantage" ? -5 : 0;
@@ -602,6 +605,17 @@ export function handleCheckNotice(
   // sneak succeed (issue 1226). Out of a fight, until the turn has rolled a
   // Stealth check, the result says where the sneak goes.
   const ownStealth = turn.actor === "ai" && !getActiveEncounter(campaign.id) && !rollsMade(Array.isArray(turn.conversation) ? turn.conversation : [], sheets).some((roll) => roll.skill === "stealth");
+  // What the notice turned up goes on the players' board: the creature it
+  // was against, a secret door near whoever noticed, a GM-only marker its
+  // reason names (board-secrets.ts). Not for insight, which sees a lie.
+  const shown = anyNoticed && sense !== "insight"
+    ? revealNoticed(campaign, {
+        againstEnemyId: typeof args.againstEnemyId === "string" ? args.againstEnemyId : undefined,
+        aboutDoors: args.about === "traps_and_secret_doors",
+        reason: typeof args.reason === "string" ? args.reason : "",
+        noticerIds: noticers.map((sheet) => sheet.id),
+      })
+    : [];
   return {
     ok: true,
     sense,
@@ -615,6 +629,7 @@ export function handleCheckNotice(
     ...(shifts.length ? { applied: shifts } : {}),
     ...(seenThrough.length ? { seenThrough } : {}),
     ...(ownStealth ? { ownStealth: OWN_STEALTH_NOTE } : {}),
+    ...(shown.length ? { shown } : {}),
     note: seenThrough.length
       ? `${seenThrough.join(" ")} Tell no one else: play the act on as before, and let those players decide what to do with it.`
       : anyNoticed

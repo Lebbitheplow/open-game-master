@@ -20,6 +20,8 @@ import { EditCampaignDialog } from "@/app/campaigns/[campaignId]/EditCampaignDia
 import { GameSettingsPanel } from "@/app/campaigns/[campaignId]/GameSettingsPanel";
 import { RulesPanel } from "@/app/campaigns/[campaignId]/RulesPanel";
 import { StoryAiPanel } from "@/app/campaigns/[campaignId]/StoryAiPanel";
+import { DiscordPanel, useDiscordSettings } from "@/app/campaigns/[campaignId]/DiscordPanel";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // Settings tab of the session side panel. Two authorities meet here: campaign
 // details belong to the lead (the PATCH /api/campaigns/[id] gate), while game
@@ -64,6 +66,9 @@ export function SessionSettings({
   const [editing, setEditing] = useState(false);
   const [prep, setPrep] = useState<ImportSelection>(EMPTY_SELECTION);
   const ended = campaign.status === "ended";
+  // The campaign's Discord channel: shown to whoever may change the
+  // campaign's settings, on a host that posts to Discord, while it is played.
+  const discord = useDiscordSettings(campaign.id, steersStory && !ended);
   // Four related but separate jobs share this tab: the campaign's own
   // details, how the table plays, which AI it plays with, and its rules. The
   // row at the top names them and takes you to each, so nobody reads one
@@ -74,6 +79,7 @@ export function SessionSettings({
     { id: "ss-table", label: t("Table settings"), glyph: "tab-settings", shown: Boolean(campaign.gameSettings) },
     { id: "ss-ai", label: t("Story AI", { context: "table.settings.stop.storyAi" }), glyph: "ui-ai", shown: Boolean(campaign.settings) },
     { id: "ss-rules", label: t("Rules"), glyph: "system-rules", shown: Boolean(campaign.gameSettings) },
+    { id: "ss-discord", label: "Discord", glyph: "system-share", shown: discord.settings !== null },
     { id: "ss-end", label: t("End"), glyph: "quest-done", shown: canEnd },
   ].filter((stop) => stop.shown);
 
@@ -85,7 +91,7 @@ export function SessionSettings({
             key={stop.id}
             type="button"
             onClick={() => {
-              const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+              const calm = prefersReducedMotion();
               document.getElementById(stop.id)?.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
             }}
             className="motion-press inline-flex min-h-8 items-center gap-1.5 rounded-full border border-stone-700/70 py-0.5 pl-1 pr-2.5 text-xs text-stone-300 hover:border-amber-500/40 hover:text-amber-100"
@@ -163,6 +169,12 @@ export function SessionSettings({
             steersStory={steersStory}
             isDm={isDm}
           />
+        </div>
+      ) : null}
+
+      {discord.settings ? (
+        <div id="ss-discord" className="scroll-mt-2">
+          <DiscordPanel campaignId={campaign.id} settings={discord.settings} onChange={discord.setSettings} />
         </div>
       ) : null}
 

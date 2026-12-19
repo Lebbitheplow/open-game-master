@@ -33,6 +33,8 @@ import { prefersReducedMotion, useLowEffects } from "@/lib/effects-mode";
 import { AUDIO_PREF_FIELDS } from "@/lib/audio-prefs";
 import { pageOrigin } from "@/lib/navigation";
 import { shellHost } from "@/lib/shell-host";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { offeredStyle } from "@/lib/addons/pc-style-logic";
 import { attachNativeBoard, nativeFileUrls, postNativeBoard, NATIVE_IMAGE_MAX_BYTES } from "@/lib/addons/native-board-client";
 import { useThemePrefs } from "@/lib/theme-mode";
 
@@ -74,6 +76,7 @@ export function useAnchor(store: AnchorStore | null, tokenId: string): Anchor | 
 }
 
 export function AddonBoardView({
+  campaignId,
   view,
   boardView,
   canDirect,
@@ -93,7 +96,7 @@ export function AddonBoardView({
   onAnchors,
   onCameraState,
   viewOptions,
-  onFailure,
+  onFailure: restoreBoard,
   nativeActive = true,
   actionMenu = null,
   onAction,
@@ -102,6 +105,7 @@ export function AddonBoardView({
   onCapabilities,
   onDraw,
 }: {
+  campaignId?: string;
   view: PlayerMapView | null;
   boardView: OfferedBoardView;
   canDirect: boolean;
@@ -153,6 +157,9 @@ export function AddonBoardView({
   const [menuRequest, setMenuRequest] = useState(0);
   const activeMenu = useRef<{ revision: number; source: BoardActionMenu; ids: Set<string>; mapId: string } | null>(null);
   const [problem, setProblem] = useState("");
+  // A native-only view has no working frame to return to, even inline.
+  // Ordinary web views keep their own error display.
+  const onFailure = boardView.sessionLayout || nativeOnly ? restoreBoard : undefined;
   const hasFailureHandler = Boolean(onFailure);
   const { mode } = useThemePrefs();
   const lowEffects = useLowEffects();
@@ -176,6 +183,10 @@ export function AddonBoardView({
     [mode, lowEffects, audio],
   );
   const src = `${pageOrigin()}${boardView.url}`;
+  const key = useMemo(() => ({
+    addonId: boardView.addonId, viewId: boardView.id, addonVersion: boardView.addonVersion,
+  }), [boardView.addonId, boardView.id, boardView.addonVersion]);
+  const styles = hostOffers(useCapabilities(), "boardPcStyles") && campaignId ? key : undefined;
   const assetsUrl = `${pageOrigin()}/api/addons/${encodeURIComponent(boardView.addonId)}/assets/`;
 
   const [paintManifests, setPaintManifests] = useState<Awaited<ReturnType<typeof loadManifests>>>(null);
@@ -244,11 +255,12 @@ export function AddonBoardView({
           assetsUrl,
           scenery,
           parts: boardView.parts,
+          boardView: styles,
           viewOptions: { fields: boardView.options, values: viewOptions },
         }),
       });
     }
-  }, [readyAt, view, canDirect, genre, appearance, boardView.addonId, boardView.options, boardView.sessionLayout, boardView.parts, looks, intents, moveAim, assetsUrl, viewOptions, nativeActive, scenery]);
+  }, [readyAt, view, canDirect, genre, appearance, styles, boardView.addonId, boardView.options, boardView.sessionLayout, boardView.parts, looks, intents, moveAim, assetsUrl, viewOptions, nativeActive, scenery]);
 
 
 
@@ -344,11 +356,15 @@ export function AddonBoardView({
       if (tokens && latest.current.view) latest.current.onAnchors?.(tokens);
     }
 
+    const changes = new AbortController();
+    let saving = false;
     function receive(message: ViewMessage, native = false) {
       const current = latest.current;
       // A separate native window is outside the HTML dialog's input trap.
-      if (native && ["token", "tile", "action", "board-control", "board-draw", "cancel"].includes(message.type)
-        && ((current.battlefieldHud?.prompt && message.type !== "board-control") || (current.battlefieldHud?.panel && message.type !== "board-control" && (message.type === "action" || !current.battlefieldHud.panel.boardInput)) || [...document.querySelectorAll('dialog[open],[role="dialog"],[role="alertdialog"]')].some(dialog => !dialog.contains(frame.current) && dialog.getClientRects().length && getComputedStyle(dialog).visibility !== "hidden"))) {
+      const input = message.type === "pc-style" || (native && ["token", "tile", "action", "board-control", "board-draw", "cancel"].includes(message.type));
+      const blocked = input
+        && ((current.battlefieldHud?.prompt && message.type !== "board-control") || (current.battlefieldHud?.panel && message.type !== "board-control" && (message.type === "action" || !current.battlefieldHud.panel.boardInput)) || [...document.querySelectorAll('dialog[open],[role="dialog"],[role="alertdialog"]')].some(dialog => !dialog.contains(frame.current) && dialog.getClientRects().length && getComputedStyle(dialog).visibility !== "hidden"));
+      if (blocked && message.type !== "pc-style") {
         activeHud.current = null;
         setHudRequest(value => value + 1);
         if (message.type === "action") { activeMenu.current = null; setMenuRequest(value => value + 1); }
@@ -362,6 +378,39 @@ export function AddonBoardView({
           setNativeOnly((current) => message.nativeOnly === true ? true : current ?? false);
           setReadyAt((count) => count + 1);
           break;
+        case "pc-style": {
+          const target = frame.current;
+          if (!styles || !campaignId || !current.view || !target) break;
+          // The web frame stays mounted behind a native view. Only the
+          // interactive renderer may submit a choice or receive its reply.
+          const interactive = () => !changes.signal.aborted && target === frame.current &&
+            latest.current.nativeActive && target.hasAttribute("data-native-board-active") === native &&
+            (native || !nativeOnly);
+          if (!interactive()) break;
+          const { mapId, tokenId, revision, styleId } = message;
+          const reply = (ok: boolean) => {
+            if (!interactive()) return;
+            const result = { type: "pc-style-result", revision, ok } as const;
+            if (native) postNativeBoard(target, result);
+            else target.contentWindow?.postMessage({ odm: BOARD_BRIDGE_VERSION, ...result }, "*");
+          };
+          if (blocked || saving || !offeredStyle(current.view, styles, message)) {
+            reply(false);
+            break;
+          }
+          // The parent supplies the campaign and view. The next projection
+          // is authoritative even if the reply arrives after it.
+          saving = true;
+          void fetch(`/api/campaigns/${campaignId}/battle-map/pc-style`, {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ ...styles, mapId, tokenId, revision, styleId }),
+            signal: changes.signal,
+          }).then((response) => response.ok, () => false).then((ok) => {
+            saving = false;
+            if (latest.current.view?.mapId === mapId) reply(ok);
+          });
+          break;
+        }
         case "board-control": {
           const offered = activeHud.current;
           if (!native || !current.nativeActive || !offered || offered.signature !== current.hudSignature
@@ -450,10 +499,11 @@ export function AddonBoardView({
     nativeReceiver.current = message => receive(message, true);
     window.addEventListener("message", onMessage);
     return () => {
+      changes.abort();
       window.removeEventListener("message", onMessage);
       cancelAnimationFrame(anchorFrame);
     };
-  }, [boardView.addonId]);
+  }, [boardView.addonId, campaignId, styles, nativeOnly]);
 
   useEffect(() => {
     const api = shellHost()?.nativeBoard;
@@ -463,8 +513,6 @@ export function AddonBoardView({
       setHudSupported(false);
       activeMenu.current = null;
       setActionsSupported(false);
-      // Only a view laid out over the session has a way back on its own
-      // (BattleMapPanel's onFailure); any other view says where the way back is.
       if (nativeOnly) {
         const message = latest.current.onFailure
           ? "Native tabletop unavailable. Returning to the Board."
@@ -473,9 +521,9 @@ export function AddonBoardView({
       }
     };
     if (!api) { unavailable?.(); return; }
-    const detach = attachNativeBoard(frame.current, api, { addonId: boardView.addonId, viewId: boardView.id }, message => nativeReceiver.current(message), unavailable);
+    const detach = attachNativeBoard(frame.current, api, key, message => nativeReceiver.current(message), unavailable);
     return () => { detach(); activeMenu.current = null; activeHud.current = null; setActionsSupported(false); setHudSupported(false); };
-  }, [src, boardView.addonId, boardView.id, nativeActive, nativeOnly]);
+  }, [src, key, nativeActive, nativeOnly]);
 
   return (
     <div className="relative h-full w-full">

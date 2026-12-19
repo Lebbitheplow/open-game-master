@@ -332,6 +332,53 @@ export function wordsNameHead(said: string, line: string, language: TableLanguag
   return head !== undefined && stems(said, language).includes(head);
 }
 
+// Number words up to twelve and the round ones a purse is paid in, for the
+// languages whose tables read their own words of a turn's end too
+// (turn-end-words-logic.ts); English is read at every table, as a player may
+// write it anywhere. Index is the number.
+const NUMBER_WORDS: Partial<Record<TableLanguage, readonly string[]>> = {
+  english: ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"],
+  german: ["", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"],
+  french: ["", "un", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"],
+  spanish: ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez", "once", "doce"],
+};
+const ROUND_WORDS: Partial<Record<TableLanguage, Readonly<Record<string, number>>>> = {
+  english: { twenty: 20, fifty: 50, hundred: 100 },
+  german: { zwanzig: 20, fünfzig: 50, hundert: 100 },
+  french: { vingt: 20, cinquante: 50, cent: 100 },
+  spanish: { veinte: 20, cincuenta: 50, cien: 100 },
+};
+
+// Whether an amount the reader counted from words is one the words give. A
+// player who writes no digits wrote the amount in words or not at all, and
+// the reader may then fill in a number of its own: Qwen3.6-35B read "eine
+// Goldmünze" as "5 gp", its ask's own example, and five gold left the purse
+// (play-test 2026-12-18). One coin is the reading of any coin named alone,
+// in every language; a larger amount has to be written in the narration's
+// quote as digits, or as a number word of the table's language or English
+// in the player's words or that quote. Anything else is the narrator's.
+function wordsCount(numbers: readonly string[], said: string, quote: string, language: TableLanguage): boolean {
+  if (numbers.length === 0) {
+    return false;
+  }
+  if (numbers.every((number) => number === "1")) {
+    return true;
+  }
+  const quoted = new Set(words(quote));
+  if (numbers.every((number) => quoted.has(number))) {
+    return true;
+  }
+  const valueOf = new Map<string, number>();
+  for (const table of [NUMBER_WORDS.english, NUMBER_WORDS[language]]) {
+    table?.forEach((word, value) => value > 0 && valueOf.set(textKey(word), value));
+  }
+  for (const round of [ROUND_WORDS.english, ROUND_WORDS[language]]) {
+    Object.entries(round ?? {}).forEach(([word, value]) => valueOf.set(textKey(word), value));
+  }
+  const given = new Set(words(`${said} ${quote}`).map((word) => valueOf.get(textKey(word))).filter((value) => value !== undefined).map(String));
+  return numbers.every((number) => given.has(number));
+}
+
 // The call that carries out a claim the engine may settle itself, or null
 // when it is the narrator's. Only what a player's own words declared and the
 // narration then showed: a thing they hand over or use, from the line their
@@ -368,7 +415,13 @@ export function engineItemCall(
     const numbers = claim.item.match(/\d+/g) ?? [];
     const written = new Set(words(said));
     const counted = numbers.length > 0 && numbers.every((number) => written.has(number));
-    const paid = claim.change === "gives" ? claim.said || counted : claim.change === "loses" && counted;
+    // Digits the player wrote are the amount: a reading that names others is
+    // the reader's own number, and is left to the narrator. Qwen3.6-35B read
+    // "eine Goldmünze" as "5 gp", the ask's example, and five gold left the
+    // purse (play-test 2026-12-18). An amount written in words is still read
+    // as the reader read it.
+    const theirDigits = /\d/.test(said);
+    const paid = claim.change === "gives" ? counted || (claim.said === true && !theirDigits && wordsCount(numbers, said, claim.quote, input.language)) : claim.change === "loses" && counted;
     if (!paid || claim.copper > input.purse) {
       return null;
     }

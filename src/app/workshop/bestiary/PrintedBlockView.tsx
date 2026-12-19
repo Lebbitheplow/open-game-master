@@ -8,6 +8,8 @@ import { cn } from "@/lib/cn";
 import { useT, useTp } from "@/lib/locale";
 import type { PrintedAbility, PrintedBlock } from "@/lib/bestiary/statblock";
 import type { MonsterDraft } from "@/lib/bestiary/monster-draft";
+import { usePublishedReading } from "@/components/usePublishedReading";
+import { readingPrinted } from "@/lib/content/published-reading-logic";
 
 // The whole block as the book printed it (src/lib/bestiary/statblock.ts
 // printedBlockOf), word for word, each entry marked with who runs it: the
@@ -45,12 +47,16 @@ function AbilityRow({ ability }: { ability: PrintedAbility }) {
   );
 }
 
-export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
+// `sourced`: the editor's own line says where the copy came from
+// (OriginBar.tsx), so this one does not say it twice. `adjusted`: the block's
+// numbers follow the adjustments on it, and are no longer the book's.
+export function PrintedBlockView({ draft, sourced = false, adjusted = false }: { draft: MonsterDraft; sourced?: boolean; adjusted?: boolean }) {
   const t = useT();
   const tp = useTp();
-  const printed = draft.stats.printed;
   const [open, setOpen] = useState(false);
   const [reading, setReading] = useState(false);
+  const sourceReading = usePublishedReading("monsters", draft.stats.printed?.source, open);
+  const printed = draft.stats.printed ? readingPrinted(draft.stats.printed, sourceReading) : undefined;
   if (!printed) {
     return null;
   }
@@ -72,7 +78,7 @@ export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
         </span>
         <ChevronDown className={cn("ml-auto size-3.5 text-stone-500 transition-transform duration-200", open && "rotate-180")} />
       </button>
-      {printed.source ? (
+      {printed.source && !sourced ? (
         <div className="flex flex-wrap items-center gap-2 border-t border-stone-800 px-3 py-1.5 text-stone-400" data-testid="printed-source">
           <span>
             {t("Copied from {name} ({document}).", {
@@ -90,6 +96,7 @@ export function PrintedBlockView({ draft }: { draft: MonsterDraft }) {
       ) : null}
       {open ? (
         <div className="reveal space-y-3 border-t border-stone-800 px-3 py-2">
+          {adjusted ? <p className="text-stone-500">{t("The book's lines, with the numbers your adjustments gave them.")}</p> : null}
           {SECTIONS.filter((section) => entries(section.key).length).map((section) => (
             <section key={section.key} className="space-y-1.5">
               <h4 className="text-[11px] uppercase tracking-wider text-stone-500">{t(section.titleKey)}</h4>

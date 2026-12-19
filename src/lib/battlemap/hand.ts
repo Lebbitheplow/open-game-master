@@ -6,6 +6,7 @@
 // a card never promises something pc_attack or the cast tools would refuse.
 // Pure and database-free: scripts/test-hand.mjs drives every branch. What a
 // card says once it is played lives next door in hand-play.ts.
+import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
 import { translate, type Locale } from "@/lib/messages-logic";
 
@@ -21,6 +22,7 @@ import { bonusRouteFor, kiLeft, usesLeft, type BonusRoute, type MoveAction } fro
 import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { martialArtsApplies } from "@/lib/dm/pc-attack-options";
 import { attackOptionsFor, bonusStrikeCards, fastHandsCards, kiCards } from "@/lib/battlemap/hand-class";
+import { featContestRoute } from "@/lib/battlemap/hand-feats";
 import { beastAttackIcon } from "@/lib/battlemap/attack-art";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { acBreakdownFor, computeSheetDerived } from "@/lib/srd";
@@ -320,7 +322,8 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     }
   }
   cards.push(build("Unarmed strike", null, false));
-  // The bonus-action strikes a feature grants (Martial Arts, Frenzy).
+  // The bonus-action strikes a feature or a feat grants (Martial Arts,
+  // Frenzy, Polearm Master's butt end).
   cards.push(...bonusStrikeCards(sheet, turn, riders, carried.map((weapon) => ({ name: weapon.name, srd: weapon.srd })), options.board?.attackAura, t));
   // The attacks a held condition grants (Spiritual Weapon's weapon).
   cards.push(...grantedAttackCards(sheet, turn, allowed, t));
@@ -558,8 +561,9 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
     return {
       id: route ? `basic:${basic.id}:bonus` : `basic:${basic.id}`,
       type: "basic",
+      ...(route ? { engineName: `${route.feature}: ${basic.name}` } : {}),
       name: route
-        ? t("{feature}: {name}", { feature: route.feature, name: t(BASIC_NAME_KEYS[basic.id]) })
+        ? t("{feature}: {name}", { feature: t(route.feature), name: t(BASIC_NAME_KEYS[basic.id]) })
         : t(BASIC_NAME_KEYS[basic.id]),
       cost,
       // Help aims at the ally, who may stand anywhere (SRD 5.1 gives helping
@@ -580,14 +584,14 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
       rules: route
         ? t("{rules} {feature}: a bonus action{tail}.", {
             rules: t(BASIC_RULE_KEY[basic.id]),
-            feature: route.feature,
+            feature: t(route.feature),
             tail: route.ki ? tp(" for {count} ki", " for {count} ki", { count: route.ki }) : route.counter ? t(" and one use") : "",
           })
         : t(BASIC_RULE_KEY[basic.id]),
       resource: route?.ki && sheet.resources.ki
         ? `Ki ${ki ?? 0}/${sheet.resources.ki.max}`
         : route?.counter
-          ? `${route.feature} ${usesLeft(sheet, route.counter) ?? 0}/${sheet.resources[route.counter].max}`
+          ? `${t(route.feature)} ${usesLeft(sheet, route.counter) ?? 0}/${sheet.resources[route.counter].max}`
           : "",
       condition:
         basic.id === "dodge"
@@ -635,7 +639,8 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
       basic.id === "escape" && hold
         ? {
             ...plain,
-            name: t("Escape: {spell}", { spell: hold.spell }),
+            name: t("Escape: {spell}", { context: "table.hand.action", spell: hold.spell }),
+            ...(hasMessage((t as { locale?: Locale }).locale, "Escape: {spell}", "table.hand.action") ? { engineName: `Escape: ${hold.spell}` } : {}),
             rules: hold.rules,
             dice: hold.dice,
             roll: hold.roll,
@@ -688,6 +693,15 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
           : null;
       cards.push(
         gated(make(basic, route), standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, `${route.feature} (${basic.name})`, t), kiGate, usesGate, still, ruled(basic.id)),
+      );
+    }
+    // A feat's grapple or shove as the bonus action (Tavern Brawler after an
+    // unarmed hit, Shield Master after the Attack action, Charger after a
+    // Dash: hand-feats.ts), shut in the feat's words until the turn opens it.
+    const feat = basic.id === "grapple" || basic.id === "shove" ? featContestRoute(sheet, turn, basic.id, t) : null;
+    if (feat) {
+      cards.push(
+        gated(make(basic, feat.route), standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, `${feat.route.feature} (${basic.name})`, t), feat.gate, ruled(basic.id)),
       );
     }
   }

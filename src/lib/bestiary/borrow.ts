@@ -36,7 +36,7 @@ function lineFor(stats: EnemyStats, ability: MonsterAbility): string | null {
   );
 }
 
-function abilityLabel(ability: MonsterAbility): string {
+export function abilityLabel(ability: MonsterAbility): string {
   const bits = [
     ability.legendaryCost ? `legendary, ${ability.legendaryCost} action${ability.legendaryCost === 1 ? "" : "s"}` : "",
     ability.recharge ? `recharge ${ability.recharge}-6` : "",

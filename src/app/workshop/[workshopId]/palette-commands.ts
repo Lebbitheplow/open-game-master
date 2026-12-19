@@ -29,6 +29,7 @@ const GLYPH: Record<SystemId, string> = {
   homebrew: "system-homebrew",
   lore: "system-lore",
   tables: "system-tables",
+  themes: "ui-paint",
   rules: "system-rules",
   plugin: "system-plugin",
   share: "system-share",
@@ -48,6 +49,7 @@ export const SYSTEM_CREATE: Partial<Record<SystemId, Array<{ label: MessageKey; 
     { label: "New shop", prepare: "open-shop-editor", keywords: ["create", "add", "market", "merchant", "store", "trade"] },
   ],
   tables: [{ label: "New roll table", prepare: "open-table-editor", keywords: ["create", "add", "random"] }],
+  themes: [{ label: "New visual theme", prepare: "open-theme-chooser", keywords: ["create", "add", "look", "colour", "color", "skin", "art"] }],
   plugin: [{ label: "Open the world pack wizard", prepare: "open-plugin-wizard", keywords: ["create", "new", "pack", "plugin"] }],
 };
 

@@ -17,6 +17,7 @@ import { holdAfterShown, placeRoll, toastShows, trimStage, type OpenAction, type
 import { hydrateDiceLook, useDiceLook } from "@/lib/dice/dice-look-store";
 import type { StoredRoll } from "@/lib/db/rolls";
 import { shellHost } from "@/lib/shell-host";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The roll stage: every roll the table hears is shown once, in the order the
 // server rolled it (issue 843). With 3D dice on, a roll is thrown in a
@@ -399,7 +400,7 @@ export function DiceOverlay({
     const now = performance.now();
     // Nobody is looking at a hidden tab: a throw would freeze with the frame
     // loop.
-    const throwing = enabled && !document.hidden && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const throwing = enabled && !document.hidden && !prefersReducedMotion();
     for (const entry of unseen) {
       const placed = placeRoll(openRef.current, entry.roll, entry.seq, now);
       openRef.current = placed.open;

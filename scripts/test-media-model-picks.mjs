@@ -226,6 +226,27 @@ try {
     saveGlobalConfig({ speech: { ttsProvider: "off", ttsModel: "" } });
   });
 
+  await test("a speech server that keeps no model list is answering, and its typed model runs (issue 1434)", async () => {
+    // Silero's OpenAI bridge serves /v1/audio/speech and answers 404 on
+    // /v1/models: Admin > Speech called it "set up, but not answering" and
+    // every table warned passages would stay silent while they played.
+    const { listSpeechModels } = await import("../src/lib/model-registry/discovery.ts");
+    const { probeReachable } = await import("../src/lib/capabilities.ts");
+    forgetSoleModelsForTests();
+    saveGlobalConfig({ speech: { ttsProvider: "openai", ttsBaseUrl: `${base}/silero`, ttsModel: "silero-ru-v5.6", ttsApiKey: "" } });
+    const tts = (await capabilitiesSnapshot()).tts;
+    assert.equal(tts.reachable, true, "a server that answered 404 for its list was called down");
+    assert.equal(tts.configured, true);
+    assert.equal(tts.needsModel, false);
+    const listing = await listSpeechModels(`${base}/silero`, "");
+    assert.deepEqual(listing, { ok: true, baseUrl: listing.baseUrl, models: [] }, "no list is no error");
+    // A storyteller asked the same address still needs a real list.
+    assert.equal(await probeReachable(`${base}/silero/v1/models`), false);
+    // Nothing at all answering is still down.
+    assert.equal((await listSpeechModels("http://127.0.0.1:9", "")).ok, false);
+    saveGlobalConfig({ speech: { ttsProvider: "off", ttsModel: "" } });
+  });
+
   await test("a storyteller with an address and no model is ready when its server lists exactly one", async () => {
     // The shipped Docker file names no model any more: a llama-server that
     // serves one runs it, so the creator must not call it missing.

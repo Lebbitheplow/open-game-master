@@ -1,5 +1,6 @@
 "use client";
 
+import { contentReadingData } from "@/lib/content/published-reading-logic";
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -13,6 +14,7 @@ import { describeContentEntry, spellSummary } from "@/lib/help";
 import { useContentSearch, type PickerEntry } from "@/app/characters/builder/useContentSearch";
 import { CLASS_IDS, type EditorKind } from "@/app/workshop/homebrew/types";
 import { useT } from "@/lib/locale";
+import { contentName, subclassName } from "@/lib/content/names";
 
 // "Start from": a search over the content pack that hands back a row to
 // copy into the draft. Pick, do not type: a DM changing one number on an
@@ -53,6 +55,9 @@ export function CatalogStart({
   );
   const container = useRef<HTMLDivElement>(null);
   const t = useT();
+  const entryLabel = (entry: PickerEntry) => kind === "archetype" && entry.source !== "homebrew"
+    ? subclassName(entry.classSlug ?? classSlug, entry.name, t.locale)
+    : contentName(kind === "race" ? "species" : CONTENT_KIND[kind] as Parameters<typeof contentName>[0], entry, t.locale);
 
   useEffect(() => {
     function onClickOutside(event: MouseEvent) {
@@ -75,7 +80,7 @@ export function CatalogStart({
             value={classSlug}
             label={t("Class to browse")}
             onChange={setClassSlug}
-            options={CLASS_IDS.map((id) => ({ value: id as string, label: id, icon: { kind: "family" as const, key: `class-${id}` } }))}
+            options={CLASS_IDS.map((id) => ({ value: id as string, label: contentName("classes", id, t.locale), icon: { kind: "family" as const, key: `class-${id}` } }))}
           />
         </span>
       ) : null}
@@ -133,8 +138,8 @@ export function CatalogStart({
                     const icon = homebrewIcon(kind, entry.name, entry.data as Record<string, unknown>);
                     return icon ? <GameIcon icon={icon} size="size-6" /> : null;
                   })()}
-                  <span className="truncate">{entry.name}</span>
-                  {entry.className ? <span data-row-class className="shrink-0 text-[11px] text-stone-500">{entry.className}</span> : null}
+                  <span className="truncate">{entryLabel(entry)}</span>
+                  {entry.className ? <span data-row-class className="shrink-0 text-[11px] text-stone-500">{contentName("classes", entry.className, t.locale)}</span> : null}
                 </span>
                 <span className="flex shrink-0 flex-col items-end text-[11px] text-stone-500">
                   <span>{entry.level !== undefined ? t("level {level}", { level: entry.level }) : entry.rarity || entry.kind || ""}</span>
@@ -143,9 +148,10 @@ export function CatalogStart({
                 </span>
               </button>
               <InfoButton
-                label={entry.name}
-                meta={kind === "spell" ? spellSummary(entry.data) : undefined}
-                text={describeContentEntry(entry.data)}
+                label={entryLabel(entry)}
+                meta={kind === "spell" ? spellSummary(entry.data, t) : undefined}
+                text={describeContentEntry(contentReadingData(entry), undefined, t)}
+                reference={{ kind: CONTENT_KIND[kind] as "spells", slug: entry.slug, name: entry.name }}
               />
             </li>
           ))}

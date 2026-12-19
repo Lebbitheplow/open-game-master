@@ -12,6 +12,10 @@ import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { isMagicItem } from "@/lib/srd/magic-items";
 import { Face, useEscapeToSkip } from "@/app/campaigns/[campaignId]/moment-parts";
+import { Share2 } from "lucide-react";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { lootCard } from "@/lib/share/specs-logic";
 
 // The table's set pieces (docs/visual-overhaul-plan.md 8c.6): the level-up
 // flourish that plays before the level-up dialog opens, and the rest by the
@@ -172,6 +176,8 @@ function packOf(sheet: CharacterSheet): Map<string, number> {
 // arrive is covered and nothing about how it arrives changes.
 export function LootMoment({ sheet }: { sheet: CharacterSheet | null | undefined }) {
   const t = useT();
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
   const signature = sheet ? `${sheet.id}|${sheet.equipment.map((item) => `${item.name}x${item.qty}`).join("|")}` : "";
   const [known, setKnown] = useState({ signature, id: sheet?.id ?? "", pack: sheet ? packOf(sheet) : new Map<string, number>() });
   const [queue, setQueue] = useState<Gain[]>([]);
@@ -200,11 +206,13 @@ export function LootMoment({ sheet }: { sheet: CharacterSheet | null | undefined
   useEscapeToSkip(Boolean(current), skipLoot);
 
   if (!current) {
-    return null;
+    // The share dialog outlives the find it was opened from.
+    return shareDialog;
   }
   const tier = lootTier(current.item);
   return (
-    // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- a click anywhere skips the find for a mouse; Escape skips it from the keyboard (useEscapeToSkip), and it ends on its own
+    <>
+      {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- a click anywhere skips the find for a mouse; Escape skips it from the keyboard (useEscapeToSkip), and it ends on its own */}
     <div className="moment-loot" role="status" data-tier={tier} onClick={() => setQueue((waiting) => waiting.slice(1))}>
       <div key={current.name} className="moment-loot-card">
         {tier !== "common" ? <span className="moment-loot-rays" aria-hidden="true" /> : null}
@@ -216,8 +224,30 @@ export function LootMoment({ sheet }: { sheet: CharacterSheet | null | undefined
           {current.name}
           {current.qty > 1 ? ` x${current.qty}` : ""}
         </span>
+        {tier !== "common" ? (
+          <button
+            type="button"
+            className="moment-loot-share motion-press"
+            onClick={(event) => {
+              // The card skips on a click; sharing is not skipping.
+              event.stopPropagation();
+              share({
+                kind: "card",
+                label: current.name,
+                spec: lootCard({ t, item: current.name, tier, finder: sheet?.name, campaignName: where?.campaignName }),
+                sources: {},
+                campaignId: where?.campaignId,
+              });
+            }}
+          >
+            <Share2 className="size-3.5" aria-hidden="true" />
+            {t("Share")}
+          </button>
+        ) : null}
       </div>
     </div>
+    {shareDialog}
+    </>
   );
 }
 

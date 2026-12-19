@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { ui } from "@/lib/ui";
 
@@ -17,6 +17,9 @@ type PromptProps = {
   submitLabel?: string;
   // A pin with no label is a plain marker, so some prompts accept nothing.
   allowEmpty?: boolean;
+  // A control that goes with the answer (a pin's "Only I see it"), between
+  // the text and the buttons; its state is the caller's.
+  extra?: ReactNode;
   onSubmit: (value: string) => void;
   onClose: () => void;
 };
@@ -31,6 +34,7 @@ function PromptForm({
   maxLength = 80,
   submitLabel = "Save",
   allowEmpty = false,
+  extra,
   onSubmit,
   onClose,
 }: PromptProps) {
@@ -62,6 +66,7 @@ function PromptForm({
           className={`${ui.input} mt-1 w-full`}
         />
       </label>
+      {extra}
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onClose} className={ui.btnSecondary}>
           Cancel

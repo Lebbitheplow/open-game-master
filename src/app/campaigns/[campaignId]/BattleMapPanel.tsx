@@ -1,5 +1,9 @@
 "use client";
 
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { mapCard } from "@/lib/share/specs-logic";
+import { canShareMap, exploredPercent, mapShareCanvas } from "@/app/campaigns/[campaignId]/mapShare";
 import { TableTimerBadge } from "@/app/campaigns/[campaignId]/TableTimerFace";
 import { TableStandby } from "@/app/campaigns/[campaignId]/TableStandby";
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
@@ -10,10 +14,12 @@ import {
   Eraser,
   Footprints,
   Info,
+  Loader2,
   Lock,
   Maximize2,
   MapPin,
   Pencil,
+  Share2,
   Swords,
   Undo2,
   X,
@@ -363,6 +369,7 @@ export function BattleMapPanel({
   const [held, setHeld] = useState<string | null>(null);
   const [placeKind, setPlaceKind] = useState<AdhocTokenKind>("npc");
   const [placeName, setPlaceName] = useState("");
+  const [placeHidden, setPlaceHidden] = useState(false);
   const [shape, setShape] = useState<TemplateShape>("sphere");
   const [sizeFeet, setSizeFeet] = useState(20);
   // A measure belongs to the board it was taken on. Both carry the map id so
@@ -455,6 +462,30 @@ export function BattleMapPanel({
   const covered = Boolean(addonView) && (!drawActive || nativeBattlefieldActive);
   // The board's picture, painted on this device from the terrain it was sent.
   const painted = usePaintedMap(view, genre, covered);
+  // Share the map as a picture: painted afresh from what this player has
+  // explored (mapShare.ts); a map on an imported backdrop is not offered.
+  const { share, dialog: shareDialog } = useShare();
+  const shareWhere = useShareCampaign();
+  const [mapShareBusy, setMapShareBusy] = useState(false);
+  const shareMap = useCallback(async () => {
+    setMapShareBusy(true);
+    try {
+      const canvas = await mapShareCanvas(view, genre);
+      if (!canvas) {
+        setError(t("This map has no painted picture to share."));
+        return;
+      }
+      share({
+        kind: "card",
+        label: shareWhere?.campaignName ?? t("The battle map"),
+        spec: mapCard({ t, name: shareWhere?.campaignName ?? t("The battle map"), explored: view.fullVision ? undefined : exploredPercent(view) }),
+        sources: { map: canvas },
+        campaignId: shareWhere?.campaignId,
+      });
+    } finally {
+      setMapShareBusy(false);
+    }
+  }, [view, genre, share, shareWhere, t]);
 
   const scene = view.board === "scene";
   const canMove = view.reachable.length > 0;
@@ -984,7 +1015,7 @@ export function BattleMapPanel({
           setError(t("Name it first.", { context: "board.error.nameFirst" }));
           return;
         }
-        void board({ do: "add", kind: placeKind, name: placeName.trim(), x, y }).then((ok) => {
+        void board({ do: "add", kind: placeKind, name: placeName.trim(), x, y, ...(placeHidden ? { hidden: true } : {}) }).then((ok) => {
           if (ok) {
             setPlaceName("");
           }
@@ -1265,7 +1296,7 @@ export function BattleMapPanel({
     choose("view", t("Board view"), addonView ? boardViewKey(addonView) : "", [option("", t("ODM Board")), ...offeredViews.map(entry => option(boardViewKey(entry), entry.title))]),
     ...(meUserId && multiCharacter !== "off" && sheets.filter(sheet => sheet.userId === meUserId && !sheet.isCompanion).length > 1 ? [choose("play-as", t("Playing as"), playingSheet(sheets, meUserId, activeSheetId)?.id ?? "", sheets.filter(sheet => sheet.userId === meUserId && !sheet.isCompanion).map(sheet => option(sheet.id, sheet.name)))] : []),
     ...(canDirect ? [choose("tool", t("Tool"), tool, [option("handle", t("Move pieces")), option("place", t("Put something down")), option("measure", t("Measure an area")), option("point", t("Point at a tile")), ...(canDraw ? [option("draw", t("Draw on the board"))] : [])])] : [{ id: "point" as const, label: t("Point at a tile: {state}", { state: pointing ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }, ...(canDraw ? [{ id: "draw" as const, label: t("Drawing: {state}", { state: drawing ? t("on", { context: "board.state.on" }) : t("off", { context: "board.state.off" }) }), disabled: null }] : [])]),
-    ...(canDirect && tool === "place" ? [choose("place-kind", t("Place", { context: "board.tools.placeTitle" }), placeKind, (Object.keys(ADHOC_LABEL_KEYS) as AdhocTokenKind[]).map(value => option(value, value === "npc" ? t("Person") : t("Object")))), { id: "place-name" as const, label: t("Name"), disabled: null, input: { value: placeName } }] : []),
+    ...(canDirect && tool === "place" ? [choose("place-kind", t("Place", { context: "board.tools.placeTitle" }), placeKind, (Object.keys(ADHOC_LABEL_KEYS) as AdhocTokenKind[]).map(value => option(value, value === "npc" ? t("Person") : t("Object")))), { id: "place-name" as const, label: t("Name"), disabled: null, input: { value: placeName } }, { id: "place-hidden" as const, label: t("Hidden from players: {state}", { state: placeHidden ? t("yes") : t("no", { context: "board.state.no" }) }), disabled: null }] : []),
     ...(canDirect && tool === "measure" ? [choose("measure-shape", t("Shape"), shape, TEMPLATE_SHAPES.map(value => option(value, shapeLabel(t, value)))), choose("measure-size", t("Size in feet"), String(sizeFeet), Array.from({ length: 12 }, (_, index) => option(String((index + 1) * 5), t("{feet} ft", { feet: (index + 1) * 5 })))), { id: "measure-clear" as const, label: t("Clear measure"), disabled: null }, ...(liveMeasure?.caught.some(entry => entry.enemyId) ? [{ id: "measure-copy" as const, label: t("Copy enemy ids"), disabled: null }] : [])] : []),
     ...(drawActive && canDraw ? [choose("draw-kind", t("Mark"), drawKind, DRAWING_KINDS.map(value => option(value, ({ "stroke": t("Freehand"), "arrow": t("Arrow"), "rect": t("Rectangle"), "ellipse": t("Ellipse") } as Record<string, string>)[value] ?? String(value)))), choose("draw-tone", t("Ink"), drawTone, DRAWING_TONES.map(value => option(value, ({ "gold": t("gold"), "ember": t("ember"), "sky": t("sky"), "moss": t("moss"), "bone": t("bone") } as Record<string, string>)[value] ?? String(value)))), { id: "draw-ttl" as const, label: t("Fades next round: {state}", { state: drawTtl ? t("yes") : t("no", { context: "board.state.no" }) }), disabled: null }, { id: "draw-erase" as const, label: canDirect ? t("Clear all marks") : t("Erase my marks"), disabled: null }] : []), closePanel,
   ] };
@@ -1393,6 +1424,7 @@ export function BattleMapPanel({
       case "draw-kind": setDrawKind(value as DrawingKind); break;
       case "draw-tone": setDrawTone(value as DrawingTone); break;
       case "draw-ttl": setDrawTtl(current => !current); break;
+      case "place-hidden": setPlaceHidden(current => !current); break;
       case "draw-erase": void eraseDrawings(); break;
       case "order-entry": setOrderEntry(value ?? ""); break;
       case "order-name": if ((value?.length ?? 0) <= ENTRY_NAME_MAX) setOrderName(value ?? ""); else setError(t("Use at most {max} characters.", { max: ENTRY_NAME_MAX })); break;
@@ -1529,6 +1561,7 @@ export function BattleMapPanel({
           <div className={cn("absolute inset-0 z-[15] rounded-lg bg-[#0d0b1c]", enlarged && !expanded && "hidden")}>
             <AddonBoardView
               key={boardViewKey(addonView)}
+              campaignId={campaignId}
               genre={genre}
               view={gridView}
               boardView={addonView}
@@ -1563,7 +1596,7 @@ export function BattleMapPanel({
               onAnchors={nativeHudActive ? undefined : (expanded ? anchorStores.enlarged : anchorStores.inline).set}
               onCameraState={(state, frame) => addonCameras.current.set(frame, state)}
               viewOptions={viewOptions[boardViewKey(addonView)]}
-              onFailure={addonView.sessionLayout ? () => setViewChoice("") : undefined}
+              onFailure={() => setViewChoice("")}
             />
           </div>
         ) : null}
@@ -1796,16 +1829,19 @@ export function BattleMapPanel({
   // enlarged it lost the move picker and every hint (issue #189).
   const underBoard = nativeBattlefieldActive ? null : (
     <>
-      <AddonViewSwitch
-        views={offeredViews}
-        value={addonView ? boardViewKey(addonView) : ""}
-        onChange={setViewChoice}
-        stored={viewOptions}
-        onOption={setViewOption}
-      />
-      {/* One row on the fight stage, the hint beside the move modes
-          (world.css); stacked everywhere else, as they were. */}
+      {/* One row on the fight stage, the View switch and the hint beside
+          the move modes (world.css); stacked everywhere else, as they were.
+          The switch sits inside the row: as a row of its own it cost the
+          board 40px of height on a laptop screen (browser 132 and 140). */}
       <div className="board-under-row space-y-2">
+        <AddonViewSwitch
+          views={offeredViews}
+          value={addonView ? boardViewKey(addonView) : ""}
+          onChange={setViewChoice}
+          stored={viewOptions}
+          onOption={setViewOption}
+          pointer
+        />
         <BoardMoveHints
           moveMode={moveMode}
           moves={!canDirect && canMove && !areaAim.active ? view.moves : undefined}
@@ -1905,6 +1941,7 @@ export function BattleMapPanel({
     // the shared screen, the side panel and the phone) its header and footer
     // stay put and the board takes what is left (world.css, issue 87).
     <div className={cn("board-panel space-y-2", curtain && !canDirect && "relative")}>
+      {shareDialog}
       {/* board-head: on the fight stage the heading is read off the frame
           (the order rail names the round, the turn HUD names whose turn) and
           the tools ride on the board, so the row is the board's (world.css). */}
@@ -1930,6 +1967,18 @@ export function BattleMapPanel({
         {orderInRow && !canDirect ? orderAboveBoard : null}
         <div className="board-head-tools tap-row flex items-center gap-1">
           {playerTools}
+          {canShareMap(view) ? (
+            <button
+              type="button"
+              onClick={() => void shareMap()}
+              disabled={mapShareBusy}
+              className="tap-reach rounded p-1 text-stone-400 hover:bg-stone-900 hover:text-stone-200 disabled:opacity-50"
+              aria-label={t("Share the map as a picture")}
+              title={t("Share the map as a picture")}
+            >
+              {mapShareBusy ? <Loader2 className="size-4 animate-spin" /> : <Share2 className="size-4" />}
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={() => setEnlarged(true)}
@@ -1964,8 +2013,10 @@ export function BattleMapPanel({
         <PlaceTokenForm
           kind={placeKind}
           name={placeName}
+          hidden={placeHidden}
           onKind={setPlaceKind}
           onName={setPlaceName}
+          onHidden={setPlaceHidden}
         />
       ) : null}
       {drawActive && !nativeBattlefieldActive ? (

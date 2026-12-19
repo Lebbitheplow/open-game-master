@@ -135,14 +135,15 @@ export function combatGuess(
 
 // Beds only the sky plays. The campaign's weather puts them on and takes
 // them off again; a place never stores one (catalog.ts NOT_PLACES).
-export const SKY_BEDS = new Set(["rain", "storm", "wind"]);
+export const SKY_BEDS = new Set(["rain", "storm", "wind", "snowstorm"]);
 
 // Beds the weather can be heard over: out of doors, or the sky's own. A
 // dungeon keeps its drip whatever the sky is doing.
 export const OUTDOOR_BEDS = new Set([
   "forest", "deep_forest", "jungle", "swamp", "desert", "mountain", "tundra", "plains",
   "river", "waterfall", "coast", "ship", "camp", "graveyard", "ruins", "wind", "rain",
-  "storm", "night", "market", "crowd", "town", "city",
+  "storm", "snowstorm", "night", "market", "crowd", "town", "city",
+  "harbour", "enchanted_forest", "battlefield", "battlefield_aftermath", "volcano",
 ]);
 
 function skyStale(playing: string | null, skyBed: string | null): boolean {

@@ -1,6 +1,7 @@
 import { getDatabase } from "@/lib/db/core";
 import { isWorkshopClassId, workshopClassId } from "@/lib/homebrew/class-data";
 import { renameSheetRefs, sheetRefNames, type SheetRenamer } from "@/lib/homebrew/sheet-refs";
+import { withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
 import { homebrewDataRefs, monsterStatsSpells, renameHomebrewDataRefs, renameMonsterStatsSpells } from "@/lib/homebrew/data-refs";
 import { renamePrepRefs } from "@/lib/db/prep-refs";
 import { createHomebrew, isPublishedGearName, listHomebrew, updateHomebrew, type HomebrewEntry } from "@/lib/db/homebrew";
@@ -262,7 +263,7 @@ const stable = (value: unknown): string =>
       : JSON.stringify(value ?? null);
 const comparable = (kind: HomebrewEntry["kind"], name: string, data: Record<string, unknown>) => {
   const normalized = normalizeHomebrewData(kind, data, name);
-  const rest = { ...("error" in normalized ? data : normalized.data) };
+  const rest = withoutAdjust({ ...("error" in normalized ? data : normalized.data) });
   delete rest.copiedFrom;
   // A species' faces are pictures, not rules, and land as new files with new
   // paths: the same species arriving again is the importer's own.

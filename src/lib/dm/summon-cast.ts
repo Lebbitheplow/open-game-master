@@ -11,6 +11,7 @@ import { randomUUID } from "node:crypto";
 import { authoredSummonHitPoints } from "@/lib/srd/authored-effects-more";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { computeSheetDerived, spellAttackFor } from "@/lib/srd";
 import { activeAuthored } from "@/lib/srd/authored-effects";
 import { reassertHold, reassertKind, reassertsControl, reassertWords, summonMixPlan, summonPlan, type SummonMixEntry, type SummonSpell } from "@/lib/srd/summon-spells";
@@ -231,7 +232,12 @@ function reassertControl(
     const meta = { ...(sheet.conditionMeta ?? {}) } as Record<string, Record<string, unknown>>;
     const key = Object.keys(meta).find((name) => name.toLowerCase() === SUMMONED) ?? SUMMONED;
     meta[key] = { ...(meta[key] ?? {}), rounds: spell.rounds ?? undefined };
-    patchSheet(sheet.id, { conditionMeta: meta as typeof sheet.conditionMeta });
+    const held = patchSheet(sheet.id, { conditionMeta: meta as typeof sheet.conditionMeta });
+    // The summons' rounds show on their sheets; the cast publishes only the
+    // caster's slot (issue #1430).
+    if (held) {
+      publishPersisted(held.campaignId, "sheet_updated", { sheet: held });
+    }
     return sheet.name;
   });
   return {

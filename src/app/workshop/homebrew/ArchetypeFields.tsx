@@ -1,5 +1,6 @@
 "use client";
 
+import { PublishedInput, PublishedTextArea } from "@/app/workshop/homebrew/fields";
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { subclassLevelFor } from "@/lib/srd/features";
@@ -263,8 +264,9 @@ export function ArchetypeFields({
               />
               <div className="min-w-0 space-y-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <input
+                  <PublishedInput
                     value={row.feature.n}
+                    readingPath={["levels", String(row.level), String(flat.slice(0, index).filter(entry => entry.level === row.level).length), "n"]}
                     aria-label={t("Feature name")}
                     placeholder="Reed Walker"
                     maxLength={80}
@@ -277,8 +279,9 @@ export function ArchetypeFields({
                     </span>
                   ) : null}
                 </span>
-                <textarea
+                <PublishedTextArea
                   value={row.feature.d}
+                  readingPath={["levels", String(row.level), String(flat.slice(0, index).filter(entry => entry.level === row.level).length), "d"]}
                   aria-label={t("What it does")}
                   placeholder="Marsh terrain costs no extra movement."
                   maxLength={1500}

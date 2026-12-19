@@ -25,6 +25,15 @@ export type ModelTuning = {
   // with the rest one more_tools call away.
   toolProfile: "full" | "lean" | "compact";
   leanTools: boolean;
+  // The full profile's one list for both sides of a fight (turn.ts
+  // steadyTurnTools), on a window that holds it with the full profile's story
+  // room to spare (issue 1401). The list rides at the very start of every
+  // request, so a list that changed with a fight's start and end made a
+  // narrator that keeps the prompt it read (a hosted prompt cache,
+  // llama-server's prompt reuse) read the whole prompt again, twice a fight.
+  // A smaller window keeps a list per side: the union is about a third
+  // larger, and would push the 64K default down to the trimmed set.
+  steadyTools: boolean;
   // The short rules (src/lib/dm/prompt-rules.ts briefCoreText): a small
   // model reads a few plain lines and the compact tools better than the
   // whole rulebook, whatever its window.
@@ -81,6 +90,9 @@ export function tuneForModel(input: {
   // The trimmed set's cost; absent, the trimmed set is judged as before
   // and the compact profile is never chosen on its own.
   leanToolTokens?: number;
+  // The cost of the full profile's one list for both sides of a fight; absent,
+  // the full profile keeps a list per side.
+  steadyToolTokens?: number;
   catalog: CatalogFacts | null;
   configuredOutputTokens: number;
   // The model's parameter count where the server or its name says; null
@@ -131,6 +143,8 @@ export function tuneForModel(input: {
     );
   }
   const leanTools = toolProfile === "lean";
+  const steadyTools =
+    toolProfile === "full" && input.steadyToolTokens !== undefined && input.windowTokens - input.steadyToolTokens >= MIN_STORY_ROOM_TOKENS;
 
   const thinkingForced = envSwitch(input.env?.thinking);
   let thinking: boolean;
@@ -150,5 +164,5 @@ export function tuneForModel(input: {
     notes.push(`Replies capped at ${tokens(catalog.outputTokens)} tokens, the most the model catalog says it writes.`);
   }
 
-  return { toolProfile, leanTools, briefRules, thinking, outputCap, notes };
+  return { toolProfile, leanTools, steadyTools, briefRules, thinking, outputCap, notes };
 }

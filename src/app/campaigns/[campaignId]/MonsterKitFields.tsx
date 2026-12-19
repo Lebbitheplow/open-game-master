@@ -1,6 +1,6 @@
 "use client";
 
-import { applyHalfDragon, DRAGON_COLORS, type DragonColor } from "@/lib/bestiary/half-dragon";
+import { hasContext } from "@/lib/i18n/translate";
 import { Plus, Wand2 } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -38,6 +38,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import { damageWords } from "@/lib/dm/damage-logic";
 import type { Locale } from "@/lib/messages-logic";
+import { translate } from "@/lib/i18n/translate";
 
 // The half of the monster editor that picks rather than types.
 //
@@ -142,6 +143,7 @@ const MOVEMENT_WORDS_FR: Record<string, string> = {
 };
 
 function movementModeWord(mode: string, locale: Locale): string {
+  if (hasContext(locale, "monster.creature-type")) return translate(locale, mode);
   if (locale !== "fr") {
     return mode;
   }
@@ -214,31 +216,6 @@ function Select({
 // what it trained as, what it is holding, and which of that class's
 // abilities it actually brought.
 
-// The dragon colors the French SRD prints ("dragon rouge", "dragon
-// d'airain"...). The stored value stays the English color id; the option
-// label reads the reader's language, capitalized (English keeps the raw id).
-const DRAGON_COLOR_WORDS_FR: Record<string, string> = {
-  black: "noir",
-  blue: "bleu",
-  brass: "airain",
-  bronze: "bronze",
-  copper: "cuivre",
-  gold: "or",
-  green: "vert",
-  red: "rouge",
-  silver: "argent",
-  white: "blanc",
-};
-
-const capital = (value: string) => value.replace(/(^|\s)([a-z])/g, (_, before, letter) => `${before}${letter.toUpperCase()}`);
-
-function dragonColorWord(color: string, locale: Locale): string {
-  if (locale !== "fr") {
-    return color;
-  }
-  return DRAGON_COLOR_WORDS_FR[color] ?? color;
-}
-
 export function MonsterKitPanel({
   draft,
   onChange,
@@ -257,8 +234,6 @@ export function MonsterKitPanel({
   const [shield, setShield] = useState(false);
   const [weaponName, setWeaponName] = useState("");
   const [weaponMod, setWeaponMod] = useState(3);
-  const [dragon, setDragon] = useState<DragonColor | "">("");
-  const [templateNote, setTemplateNote] = useState("");
 
   const subclasses = subclassOptionsFor(classId);
   const features = classFeatureLines(classId, subclass, level);
@@ -362,33 +337,6 @@ export function MonsterKitPanel({
           </div>
         </div>
       ) : null}
-
-      <div className="flex flex-wrap items-end gap-2">
-        <Select
-          label={t("Half-dragon template")}
-          value={dragon}
-          onChange={(value) => setDragon(value as DragonColor | "")}
-          options={[{ value: "", label: t("Dragon half") }, ...DRAGON_COLORS.map((color) => ({ value: color as string, label: locale === "fr" ? capital(dragonColorWord(color, locale)) : dragonColorWord(color, locale) }))]}
-        />
-        <button
-          type="button"
-          disabled={!dragon}
-          onClick={() => {
-            if (!dragon) return;
-            const made = applyHalfDragon(draft, dragon);
-            if ("error" in made) {
-              setTemplateNote(made.error);
-              return;
-            }
-            setTemplateNote(made.note);
-            onChange(made.draft);
-          }}
-          className="rounded-md border border-stone-700 px-2 py-1 text-[11px] text-stone-300 hover:text-amber-100 disabled:opacity-40"
-        >
-          {t("Make it a half-dragon")}
-        </button>
-        {templateNote ? <span className="live-in basis-full text-[10px] text-stone-500">{templateNote}</span> : null}
-      </div>
 
       <div className="flex flex-wrap items-end gap-2">
         <Select

@@ -30,8 +30,30 @@ const { nativeFilePacket, nativeFileUrls } = await import("../src/lib/addons/nat
 const { normalizeMapAddonView } = await import("../src/lib/addons/map-view.ts");
 const { withManifestDefaults } = await import("../src/lib/addons/import-defaults.ts");
 const { sniffImage } = await import("../src/lib/addons/sniff.ts");
+const { installableIds, unseenIds, markSeen, addonsGlance, readSeenList } = await import("../src/lib/addons/discovery-logic.ts");
 
 let passed = 0;
+
+await test("a joined world never inherits a pending or cached board offer from another mount", async () => {
+  const { loadAddons } = await import("../src/lib/addons/use-addons.ts");
+  const previous = globalThis.fetch;
+  const first = {}, second = {};
+  const deferred = Promise.withResolvers();
+  try {
+    let requests = 0;
+    globalThis.fetch = async () => ++requests === 1 ? deferred.promise : Response.json({ boardViews: [] });
+    const pending = loadAddons(first);
+    const fresh = loadAddons(second);
+    assert.equal(requests, 2);
+    assert.deepEqual((await fresh).boardViews, []);
+    deferred.resolve(Response.json({ boardViews: [{ id: "first" }] }));
+    assert.equal((await pending).boardViews[0].id, "first");
+    assert.deepEqual((await loadAddons(second)).boardViews, []);
+    assert.equal(requests, 2);
+  } finally {
+    globalThis.fetch = previous;
+  }
+});
 await test("native controls accept only the bounded offer sent to the renderer", () => {
   assert.equal(typeof nativeBoardHud, "function", "the native offer needs a shared bounded projection");
   const choice = { id: "move-mode", label: "Move", disabled: null,
@@ -715,6 +737,12 @@ await test("file requests resolve to the map's own files only", () => {
 });
 
 await test("the frame's messages are read strictly", () => {
+  const style = { type: "pc-style", tokenId: "t", mapId: "m", revision: "a".repeat(32), styleId: "oak" };
+  assert.deepEqual(readViewMessage({ odm: 1, ...style }), style);
+  assert.deepEqual(readViewMessage({ odm: 1, ...style, styleId: null }), { ...style, styleId: null });
+  for (const fields of [{ styleId: "" }, { styleId: "other.glb" }, { refId: "no" }, { revision: -1 }, { styleId: {} }]) {
+    assert.equal(readViewMessage({ odm: 1, ...style, ...fields }), null);
+  }
   assert.deepEqual(readViewMessage({ odm: 1, type: "ready", actions: true }), { type: "ready", actions: true });
   assert.equal(readViewMessage({ odm: 1, type: "ready", actions: "true" }), null);
   assert.deepEqual(readViewMessage({ odm: 1, type: "action", revision: 7, tokenId: "pc", actionId: "dodge" }), { type: "action", revision: 7, tokenId: "pc", actionId: "dodge" });
@@ -826,6 +854,37 @@ await test("Godot resources are isolated, typed and size-limited like other addo
     assert.equal((await serveAddonFile(root, [".private.pck"], 64)).status, 404);
     assert.equal((await serveAddonFile(root, ["board.exe"], 64)).status, 404);
   } finally { await fsp.rm(folder, { recursive: true, force: true, maxRetries: 3 }); }
+});
+
+await test("the Addons tab's dot marks only addons this server can run, has not got, and the admin has not seen", () => {
+  const entry = (id, installed = false, ok = true) => ({ id, installed, fit: { ok } });
+  const state = {
+    support: { supported: true },
+    installed: [{ id: "have" }],
+    catalog: { addons: [entry("iso"), entry("have", true), entry("windows-only", false, false), entry("maps")] },
+  };
+  assert.deepEqual(installableIds(state), ["iso", "maps"]);
+  assert.deepEqual(unseenIds(state, []), ["iso", "maps"], "a first visit sees everything installable as news");
+  const seen = markSeen(state, []);
+  assert.deepEqual(unseenIds(state, seen), [], "opening the tab clears the dot");
+  const later = { ...state, catalog: { addons: [...state.catalog.addons, entry("new-one")] } };
+  assert.deepEqual(unseenIds(later, seen), ["new-one"], "an addon listed later brings it back");
+  assert.deepEqual(unseenIds({ ...state, support: { supported: false } }, []), [], "no dot where addons do not run");
+  assert.equal(markSeen(state, Array.from({ length: 500 }, (_, i) => `old-${i}`), 200).length, 200, "the stored list is capped");
+  assert.ok(markSeen(state, Array.from({ length: 500 }, (_, i) => `old-${i}`), 200).includes("iso"), "the cap keeps what is listed now");
+  assert.deepEqual(readSeenList('["a", 3, null, "b"]'), ["a", "b"]);
+  assert.deepEqual(readSeenList("{not json"), []);
+  assert.deepEqual(readSeenList(null), []);
+  assert.deepEqual(readSeenList('{"a":1}'), []);
+});
+
+await test("the guided setup's Addons line counts what is on and what more could be, and is left out with nothing to say", () => {
+  const entry = (id, installed = false, ok = true) => ({ id, installed, fit: { ok } });
+  const base = { support: { supported: true }, installed: [], catalog: { addons: [] } };
+  assert.equal(addonsGlance(base), null, "an empty or unreachable list and nothing installed says nothing");
+  assert.equal(addonsGlance({ ...base, support: { supported: false }, catalog: { addons: [entry("iso")] } }), null);
+  assert.deepEqual(addonsGlance({ ...base, catalog: { addons: [entry("iso"), entry("win", false, false)] } }), { installed: 0, available: 1 });
+  assert.deepEqual(addonsGlance({ ...base, installed: [{ id: "iso" }], catalog: { addons: [entry("iso", true)] } }), { installed: 1, available: 0 });
 });
 
 console.log(`${passed} addon core checks passed`);

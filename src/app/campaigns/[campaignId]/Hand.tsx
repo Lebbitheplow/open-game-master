@@ -3,7 +3,7 @@
 import { borrowerReactors, companionReactors, gmTurnCompanion, gmTurnDominated, initiativeCharacter, offTurnReactors, selectedCharacter } from "@/lib/player-characters";
 
 import { ChevronDown, CircleHelp, SlidersHorizontal } from "lucide-react";
-import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
@@ -20,18 +20,22 @@ import { HAND_TUTORIAL_ID, HandTutorial } from "@/app/campaigns/[campaignId]/Han
 import { useHandSpells, useHandSummons } from "@/app/campaigns/[campaignId]/HandSpells";
 import { HandReactPrompt } from "@/app/campaigns/[campaignId]/HandReactPrompt";
 import { HandPips } from "@/app/campaigns/[campaignId]/HandPips";
+import { HandSuggestButton, readFightPicks } from "@/app/campaigns/[campaignId]/HandSuggest";
+import { HandSuggestContext } from "@/app/campaigns/[campaignId]/HandSuggestMarks";
+import { useHints } from "@/lib/hints-pref";
+import { useSuggest } from "@/app/campaigns/[campaignId]/useSuggest";
 import { deadAllyTargets, handTargets } from "@/app/campaigns/[campaignId]/handTargets";
 import { holdPendingCards, useHandChoices, useHandPending } from "@/app/campaigns/[campaignId]/useHandChoices";
 import { deriveHand, waitingHand, type HandCard, type HandGearContext } from "@/lib/battlemap/hand";
 import { cardDisplayName } from "@/lib/battlemap/hand-display";
 import { contentName } from "@/lib/content/names";
-import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import { boardFactsForHost } from "@/lib/battlemap/mt-mr-hand";
 import { wakeableSpells } from "@/lib/dm/shake-awake-logic";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { feetForHost } from "@/lib/battlemap/zone-feet";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
-import { HAND_FAN_CAP, arrangeHand, isUrgentCard, seatPicked, startingLayout } from "@/lib/battlemap/hand-layout";
+import { END_TURN_ID, HAND_FAN_CAP, arrangeHand, isUrgentCard, seatPicked, startingLayout } from "@/lib/battlemap/hand-layout";
 import { groupHand, handBoardChoices, isGroup, type HandGroup } from "@/lib/battlemap/hand-groups";
 import {
   HAND_TARGET_EVENT,
@@ -40,7 +44,6 @@ import {
   HAND_BOARD_CONTROL_EVENT,
   HAND_BOARD_SURFACE_EVENT,
   handReady,
-  seenChips,
   type HandBoardActionDetail,
   type HandBoardControlDetail,
   composeDisplaySentence,
@@ -55,7 +58,8 @@ import {
 import type { HandShare } from "@/lib/battlemap/hand-intent";
 import { offeredBoardControl, type BoardControl, type BoardPanel } from "@/lib/addons/board-bridge";
 import { describePick, hasPick, pickHint } from "@/lib/battlemap/hand-area";
-import { holdSentReactions, reactionAim, reactionCards, reactionPicks, reactionStrips, withReactions, offTurnReactionCards } from "@/lib/battlemap/hand-react";
+import { holdSentReactions, reactionAim, reactionCards, reactionStrips, withReactions, offTurnReactionCards } from "@/lib/battlemap/hand-react";
+import { cardTargets, resolvePicks, suggestMoves, suggestionMarks, type AimPools, type SuggestedCard, type SuggestionMark } from "@/lib/battlemap/hand-suggest";
 import { mountableSteeds } from "@/lib/battlemap/hand-mount-logic";
 import { readSummonControl, summonBoardControls } from "@/lib/battlemap/hand-summon";
 import { aimedCard } from "@/lib/battlemap/hand-odds";
@@ -69,6 +73,7 @@ import type { Floor } from "@/lib/db/campaigns";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The Hand: on your turn in a fight, your options as cards above the message
 // box (docs/visual-overhaul-plan.md 5.2, 5.3, 5.7). It adds to the composer
@@ -492,15 +497,13 @@ function HandInner({
   // attacker for Hellish Rebuke, the ally for Cutting Words), not picked.
   const fixed = picked?.intent.card === "reaction" && sheet ? reactionAim(picked, hits ?? [], picked.actor?.id ?? sheet.id, sheets) : null;
   const fixedChip = useMemo(() => fixed ? targets.find((target) => target.id === fixed.id) ?? { ...fixed, note: "" } : null, [fixed, targets]);
-  const offered = useMemo(() => fixedChip
-    ? [fixedChip]
-    : picked?.target === "enemy"
-      // A card that takes a creature its holder can see leaves out the ones
-      // the board says they cannot (hand-play.ts aimUnseen, the engine's gate).
-      ? seenChips(picked, reactionPicks(picked, pickable, picked.actor ? undefined : ownFeet))
-      : picked?.target === "ally"
-        ? picked.takesTheDead ? deadTargets : picked.othersOnly ? partyTargets.filter((target) => target.kind !== "self") : partyTargets
-        : [], [fixedChip, picked, pickable, partyTargets, deadTargets, ownFeet]);
+  // Everyone a card could be aimed at; which of them a given card is offered
+  // is cardTargets' to say (hand-suggest.ts), for the aim bar and for Suggest.
+  const pools = useMemo<AimPools<HandTargetChip>>(
+    () => ({ enemies: enemyTargets, party: partyTargets, dead: deadTargets, feet: ownFeet }),
+    [enemyTargets, partyTargets, deadTargets, ownFeet],
+  );
+  const offered = useMemo(() => (fixedChip ? [fixedChip] : picked ? cardTargets(picked, pools) : []), [fixedChip, picked, pools]);
   const self = partyTargets.find((target) => target.kind === "self") ?? null;
   const aim =
     picked?.target === "self"
@@ -606,6 +609,71 @@ function HandInner({
     if (notice) noticeRef.current?.scrollIntoView({ block: "nearest" });
   }, [notice]);
 
+  // Suggest (issue 1410): on the player's own turn, up to three of the cards
+  // in this hand with a creature each reaches, chosen by the table's helper
+  // model. Only where the host has the route and a model to ask, only while
+  // this device has hints on (the table header's switch), and only for the
+  // character whose turn the player holds: a GM seat playing a companion's
+  // turn is not coached.
+  const hints = useHints();
+  const moreMarkId = useId();
+  const coachesTurn =
+    hints &&
+    hostOffers(capabilities, "playerSuggest") &&
+    offersStoryModel(capabilities) &&
+    !reactionsOnly &&
+    myTurn &&
+    Boolean(sheet && initiativeCharacter(sheets, meUserId, turnId)?.id === sheet.id);
+  const suggestRefused = useCallback((error: string | null) => say(error ?? t("Could not reach the server.", { context: "table.unreachable" })), [say, t]);
+  // Kept for the turn they were asked on, not for one card: the picks can be
+  // a turn's worth (a bonus action that goes with the action), so a card
+  // played does not take the others' marks with it. resolvePicks drops what
+  // the play made untrue (a card since spent, a creature since fallen).
+  const suggestKey = `${sheet?.id ?? ""}|${turn?.myTurn ? 1 : 0}|${turn?.table?.round ?? 0}|${turn?.table?.acting?.name ?? ""}`;
+  const { asking: suggestAsking, value: suggestPicks, ask: askCoach, clear: clearSuggest } = useSuggest(campaignId, suggestKey, readFightPicks, suggestRefused);
+  // What the player has played since the engine's count last moved: the
+  // cards, and the part of the turn each costs. The engine's count is the
+  // truth once it arrives, but at a table a person runs a card waits for the
+  // GM, and until then the Hand would mark, and ask about, a second action
+  // beside the one already declared. A played pick loses its mark, the picks
+  // of the same cost go with it (they were the other ways to spend it), and
+  // a new ask leaves that cost out.
+  const [declared, setDeclared] = useState<Declared>(NONE_DECLARED);
+  const declaredNow = declared.key === noticeKey ? declared : NONE_DECLARED;
+  const undeclared = useCallback(
+    (card: HandCard) => !declaredNow.ids.includes(card.id) && (card.cost === "free" || !declaredNow.costs.includes(card.cost)),
+    [declaredNow],
+  );
+  const suggested = useMemo(
+    () => (suggestPicks ? resolvePicks(suggestPicks, cards, pools).filter((entry) => undeclared(entry.card)) : []),
+    [suggestPicks, cards, pools, undeclared],
+  );
+  // The picks are worn by the cards themselves (HandSuggestMarks.tsx): a rim
+  // and the pick's place, wherever the card is drawn.
+  const marks = useMemo(() => (coachesTurn ? suggestionMarks(suggested) : NO_MARKS), [coachesTurn, suggested]);
+  // On a phone the fan is a rail that scrolls sideways, and the first pick
+  // may sit past its edge: it is brought into view as the marks go up, and
+  // again when a card played hands the first place to the next pick.
+  const firstMarkId = suggested[0]?.card.id ?? null;
+  useEffect(() => {
+    if (!suggestPicks || !firstMarkId) return;
+    const frame = window.requestAnimationFrame(() => {
+      sectionRef.current?.querySelector<HTMLElement>('[data-suggested="1"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [suggestPicks, firstMarkId]);
+  const askSuggest = useCallback(() => {
+    if (!sheet) return;
+    const moves = suggestMoves(cards.filter(undeclared), pools, conditions);
+    if (!moves.length) {
+      say(t("Nothing in your hand can be played right now."));
+      return;
+    }
+    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    setNoticeEntry(null);
+    void askCoach({ mode: "fight", characterId: sheet.id, moves });
+  }, [sheet, cards, pools, conditions, collapsed, askCoach, say, t, undeclared]);
+
   const pick = useCallback(
     (card: HandCard, native = false) => {
       if (card.disabled) {
@@ -619,19 +687,23 @@ function HandInner({
       setNoticeEntry(null);
       setBoardNative(native);
       setMoreOpen(false);
+      // The player chose for themselves: an ask still out is let go.
+      if (suggestAsking) clearSuggest();
       if (card.type === "rider") {
         setRiderIds((current) => (current.includes(card.id) ? current.filter((id) => id !== card.id) : [...current, card.id]));
         // A maneuver rides the next attack card, which is in the main hand.
         setOpenGroupId(null);
         return;
       }
-      setTargetId(boardTarget.current);
+      // A suggested card comes up already aimed at the creature it was
+      // picked for; a tap on the board made before it still wins.
+      setTargetId(boardTarget.current ?? marks.get(card.id)?.targetId ?? null);
       boardTarget.current = null;
       setBoardChoices(null);
       resetChoices();
       setPickedId((current) => (!native && current === card.id ? null : card.id));
     },
-    [say, resetChoices, picked],
+    [say, resetChoices, picked, suggestAsking, clearSuggest, marks],
   );
 
   // The read panel closed (its Close, or Escape): the keyboard goes back to
@@ -679,6 +751,9 @@ function HandInner({
     commitBusy.current = true;
     setSending(true);
     setNoticeEntry(null);
+    // A suggestion still being thought of ends here, before the card is
+    // posted, so the turn it starts never waits behind it.
+    if (suggestAsking) clearSuggest();
     try {
       const ending = picked.intent.card === "basic" && picked.intent.action === "end-turn";
       // End turn is the floor banner's own route; everything else is the
@@ -751,6 +826,13 @@ function HandInner({
         });
       }
       setPlayed((current) => ({ card: picked, seq: (current?.seq ?? 0) + 1 }));
+      // Noted for Suggest until the engine's count moves (above).
+      if (!ending && !picked.actor) {
+        setDeclared((current) => {
+          const now = current.key === noticeKey ? current : NONE_DECLARED;
+          return { key: noticeKey, costs: [...now.costs, picked.cost], ids: [...now.ids, picked.id] };
+        });
+      }
       setRiderIds([]);
       // The board's sentence has done its work as the pick; it is not sent twice.
       if (boardName) setInput("");
@@ -769,7 +851,7 @@ function HandInner({
       commitBusy.current = false;
       setSending(false);
     }
-  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t]);
+  }, [picked, raised, sheet, sending, sentence, campaignId, aim, attachedRiders, choices, signature, setPending, onReactionSent, boardName, setInput, clearAim, say, toComposer, inputBlocked, blockedReason, boardNative, turnHeld, t, suggestAsking, clearSuggest, noticeKey]);
 
   const nativePanel = useMemo<BoardPanel | null>(() => {
     if (!boardNative) return null;
@@ -923,6 +1005,31 @@ function HandInner({
     return () => window.clearTimeout(timer);
   }, [boardCommit, picked, signature, commit, campaignId, sheet?.id]);
 
+  // The first pick, from Suggest's own button once the marks are up: its card
+  // is raised and aimed as if the player had tapped both, the hand shown and
+  // whatever else was open put away. "Do it for me" then sends it through
+  // the same handler a board action does (above).
+  const chooseSuggested = (entry: SuggestedCard<HandTargetChip>, play: boolean) => {
+    if (sending || commitBusy.current || boardRequest.current) { say(t("Please wait for the current action.")); return; }
+    if (collapsed) writeFlag(COLLAPSED_KEY, false);
+    setReadId(null);
+    setNoticeEntry(null);
+    setBoardNative(false);
+    setMoreOpen(false);
+    setArranging(false);
+    setBoardChoices(null);
+    setOpenGroupId(null);
+    setRiderIds([]);
+    resetChoices();
+    boardTarget.current = null;
+    setPickedId(entry.card.id);
+    setTargetId(entry.target?.id ?? null);
+    if (play && entry.ready) {
+      boardRequest.current = true;
+      setBoardCommit({ id: entry.card.id, signature, campaignId, characterId: sheet?.id ?? "" });
+    }
+  };
+
   if (!sheet || !turn) return null;
   if (reactionsOnly && !cards.length) return null;
   // A strip for each hit answered, this hero's first (hand-react.ts); a card
@@ -964,9 +1071,25 @@ function HandInner({
   };
   // The engine's count, the same one the cards read.
   const pips = turnPips(turn);
+  // The raised card's own mark, while it is still aimed where it was picked
+  // for: its reason is read in the aim bar, which is open anyway.
+  const pickedMark = picked ? marks.get(picked.id) : undefined;
+  const pickedWhy =
+    pickedMark && (pickedMark.targetId === null || pickedMark.targetId === aim?.id)
+      ? pickedMark.why || (picked?.id === END_TURN_ID ? t("Nothing else in your hand is worth playing now.") : t("One of the moves suggested for this turn."))
+      : null;
+  // A marked card waiting behind "more" is said on the spine.
+  const moreRank = more.reduce((best, unit) => {
+    for (const card of isGroup(unit) ? unit.cards : [unit]) {
+      const rank = card.disabled ? 0 : (marks.get(card.id)?.rank ?? 0);
+      if (rank && (!best || rank < best)) best = rank;
+    }
+    return best;
+  }, 0);
 
   return (
-    // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape from a card or a field inside the Hand backs out one step (the aim, the read panel, a group); the section is not a control of its own
+    <HandSuggestContext.Provider value={marks}>
+    {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Escape from a card or a field inside the Hand backs out one step (the aim, the read panel, a group); the section is not a control of its own */}
     <section
       ref={sectionRef}
       className="hand"
@@ -1007,7 +1130,25 @@ function HandInner({
           {reactionsOnly ? (sheet.isCompanion ? t("Companions' reactions") : t("Your heroes' reactions")) : myTurn ? t("Your hand") : t("{name}'s turn", { name: currentName ?? t("Another hero") })}
         </span>
         <span className="hand-hint hidden text-[11px] text-stone-500 sm:inline">
-          {reactionsOnly ? (sheet.isCompanion ? t("A companion you play was hit: answer it now or let it pass.") : t("A hero of yours was hit: answer it now or let it pass.")) : myTurn ? t("Play a card, or type your move below.") : t("Look your cards over while you wait.")}
+          {reactionsOnly ? (sheet.isCompanion ? t("A companion you play was hit: answer it now or let it pass.") : t("A hero of yours was hit: answer it now or let it pass.")) : myTurn ? (marks.size ? t("Gold marks the suggestions.") : t("Play a card, or type your move below.")) : t("Look your cards over while you wait.")}
+        </span>
+        {/* Suggest stands beside the words it answers ("Play a card, or type
+            your move"), not among the hand's own controls: on a phone the
+            pips and those three buttons already fill their line, and one
+            more pushed the last two off the screen's edge. */}
+        {coachesTurn && !leaving ? (
+          <HandSuggestButton
+            asking={suggestAsking}
+            first={suggested[0] ?? null}
+            blocked={inputBlocked ? blockedReason : null}
+            sending={sending}
+            onAsk={askSuggest}
+            onFirst={chooseSuggested}
+          />
+        ) : null}
+        {/* For a screen reader, which cannot see a rim: what was picked. */}
+        <span role="status" className="sr-only">
+          {marks.size ? t("Suggested for this turn: {moves}.", { moves: suggested.map((entry) => (entry.target && entry.target.kind !== "self" ? t("{card} on {target}", { card: entry.card.name, target: entry.target.name }) : entry.card.name)).join("; ") }) : ""}
         </span>
         <span className="ml-auto flex items-center gap-1">
           {reactionsOnly ? null : <HandPips pips={pips} flurryStrikes={turn.flurryStrikes} />}
@@ -1044,7 +1185,7 @@ function HandInner({
               type="button"
               onClick={() => {
                 clearAim();
-                const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                const still = prefersReducedMotion();
                 if (collapsed || still) {
                   writeFlag(COLLAPSED_KEY, !collapsed);
                   return;
@@ -1162,10 +1303,17 @@ function HandInner({
                 type="button"
                 className="hand-more"
                 style={{ "--i": shown.length } as CSSProperties}
+                data-suggested={moreRank ? String(moreRank) : undefined}
+                aria-describedby={moreRank ? moreMarkId : undefined}
                 onClick={() => setMoreOpen(true)}
                 aria-label={tp("{count} more card", "{count} more cards", { count: more.length })}
               >
                 {t("+{count} more", { count: more.length })}
+                {moreRank ? (
+                  <span id={moreMarkId} hidden>
+                    {t("Holds suggested move {rank}", { rank: moreRank })}
+                  </span>
+                ) : null}
               </button>
             ) : null}
           </div>
@@ -1196,6 +1344,7 @@ function HandInner({
               onBack={releaseAim}
               onEdit={() => toComposer(sentence)}
               onCommit={() => void commit()}
+              suggestion={pickedWhy}
             />
           ) : reading && !boardNative ? null : riders.length ? (
             <p className="mt-1 animate-fade-up text-xs text-amber-200/80">
@@ -1258,9 +1407,13 @@ function HandInner({
         conditions={conditions}
       />
     </section>
+    </HandSuggestContext.Provider>
   );
 }
 
+const NO_MARKS: ReadonlyMap<string, SuggestionMark> = new Map();
+type Declared = { key: string; costs: HandCard["cost"][]; ids: string[] };
+const NONE_DECLARED: Declared = { key: "", costs: [], ids: [] };
 const EMPTY: string[] = [];
 const EMPTY_CARDS: HandCard[] = [];
 

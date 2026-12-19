@@ -9,6 +9,7 @@ import { builderSpeaks, type Locale } from "../../../lib/i18n/translate.ts";
 // for armor class, the gear receipt's weapon lines (receiptMath.ts) and the
 // slots the save stores (casting.ts builderSpellSlots). This module only
 // lays them out as rows and says what changed.
+import { isWorkshopClassId } from "@/lib/homebrew/class-data";
 import type { Ability } from "@/lib/schemas/sheet";
 import { contentName } from "@/lib/content/names";
 import { pickedVariant, type SpeciesVariantGroup } from "@/lib/content/species-variants";
@@ -56,7 +57,7 @@ export type BuildMathInput = {
     Partial<Pick<BuilderDerived, "extras" | "casterKlass" | "casterLevel" | "pactSlots" | "multiclass" | "casterDesks" | "classList">>;
   // The scores as assigned, before the race's bonus.
   scores: Record<Ability, number | null>;
-  klass: { name: string; hitDie: number } | undefined;
+  klass: { id?: string; name: string; hitDie: number } | undefined;
   // Built for a table that has chosen how hit points are worked.
   atTable: boolean;
 };
@@ -98,8 +99,10 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
   const parts = hp.parts;
   // A class list's later levels, class by class: each its own die.
   const split = hp.split ?? null;
-  const nameOf = (id: string) =>
-    derived.extras?.find((entry) => entry.klass.id === id)?.klass.name ?? klass.name;
+  const nameOf = (id: string | undefined) => {
+    const name = derived.extras?.find((entry) => entry.klass.id === id)?.klass.name ?? klass.name;
+    return id && !isWorkshopClassId(id) ? contentName("classes", name, (t as { locale?: Locale }).locale ?? "en") : name;
+  };
   const level1 = t("level 1: d{die} {max}, Con {con}{bonus} = {first}", {
     die: parts.hitDie,
     max: parts.hitDie,
@@ -155,7 +158,7 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
             : []),
           ...featurePart,
         ].join("; ");
-  const acLine = armorClassLine(t, derived.acInfo?.ac ?? derived.ac, derived.acInfo?.parts);
+  const acLine = armorClassLine(t, derived.acInfo?.ac ?? derived.ac, derived.acInfo?.parts, (t as { locale?: Locale }).locale ?? "en");
   sections.push({
     id: "core",
     title: t("Core"),
@@ -231,11 +234,11 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
       ? t("multiclass table at caster level {level}", { level: casterLevelFor(derived.classList ?? []) })
       : derived.multiclass && derived.casterKlass
         ? t("{klass} table at {lower} level {level}", {
-            klass: derived.casterKlass.name,
-            lower: derived.casterKlass.name.toLowerCase(),
+            klass: nameOf(derived.casterKlass.id),
+            lower: nameOf(derived.casterKlass.id).toLowerCase(),
             level: derived.casterLevel ?? effectiveLevel,
           })
-        : t("{klass} table at level {level}", { klass: klass.name, level: effectiveLevel });
+        : t("{klass} table at level {level}", { klass: nameOf(klass.id), level: effectiveLevel });
   // With more than one casting class each has its own save DC and attack,
   // from its own ability (backlog F9, phase 2).
   const desks = (derived.casterDesks ?? []).filter((desk) => desk.ability && desk.spellSaveDc !== null);
@@ -244,21 +247,21 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
     ? desks.flatMap((desk) => [
         {
           id: `spell-dc-${desk.classId}`,
-          label: t("{klass} spell save DC", { klass: desk.klass.name }),
+          label: t("{klass} spell save DC", { klass: nameOf(desk.klass.id) }),
           value: String(desk.spellSaveDc),
           working: t("8, proficiency {prof}, {code} modifier {mod}", {
             prof: formatModifier(sheet.proficiencyBonus),
-            code: (desk.ability ?? "").toUpperCase(),
+            code: t((desk.ability ?? "").toUpperCase()),
             mod: formatModifier((desk.spellSaveDc ?? 8) - 8 - sheet.proficiencyBonus),
           }),
         },
         {
           id: `spell-attack-${desk.classId}`,
-          label: t("{klass} spell attack", { klass: desk.klass.name }),
+          label: t("{klass} spell attack", { klass: nameOf(desk.klass.id) }),
           value: formatModifier(desk.spellAttack ?? 0),
           working: t("proficiency {prof}, {code} modifier {mod}", {
             prof: formatModifier(sheet.proficiencyBonus),
-            code: (desk.ability ?? "").toUpperCase(),
+            code: t((desk.ability ?? "").toUpperCase()),
             mod: formatModifier((desk.spellAttack ?? 0) - sheet.proficiencyBonus),
           }),
         },
@@ -268,7 +271,7 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
     ...SLOT_LEVELS.flatMap(([level, ordinal]) => {
       const slot = derived.spellSlots[level];
       return slot && slot.max > 0
-        ? [{ id: `slots-${level}`, label: t("{ordinal}-level slots", { ordinal }), value: String(slot.max), working: slotTable }]
+        ? [{ id: `slots-${level}`, label: t("{ordinal}-level slots", { ordinal: t(ordinal) }), value: String(slot.max), working: slotTable }]
         : [];
     }),
     // A warlock's pact slots on a class list sit apart from the rest.
@@ -279,7 +282,7 @@ export function buildMathSections({ t, derived, scores, klass, atTable }: BuildM
             label: t("Pact magic slots"),
             value: t("{count} at {ordinal} level", {
               count: derived.pactSlots.max,
-              ordinal: SLOT_LEVELS[derived.pactSlots.level - 1]?.[1] ?? derived.pactSlots.level,
+              ordinal: t(SLOT_LEVELS[derived.pactSlots.level - 1]?.[1] ?? String(derived.pactSlots.level)),
             }),
             working: t("warlock levels, recovered on a short rest"),
           },

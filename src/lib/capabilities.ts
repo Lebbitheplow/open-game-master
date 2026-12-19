@@ -11,8 +11,9 @@ import { voiceConfig, type VoiceMode } from "@/lib/voice/config";
 import { harnessConfig, probeHarness } from "@/lib/harness/status";
 import { isHarnessId } from "@/lib/harness/types";
 import { harnessImagesReady } from "@/lib/harness/images";
-import { soleListedModel } from "@/lib/model-registry/discovery";
+import { soleListedModel, speechServerAnswered } from "@/lib/model-registry/discovery";
 import type { StorySettings } from "@/lib/types";
+import { kokoroInstalled } from "@/lib/kokoro-install";
 import { isOpenAiHost, narrationModel, ttsBackend, type TtsBackend, type TtsProvider } from "@/lib/tts-backend";
 
 // What this server can actually do, derived from the same resolution the DM
@@ -40,7 +41,7 @@ export type Capabilities = {
   // host's name, so a table can see whether narration leaves the building.
   // needsModel: an OpenAI-kind server is there, but no model is picked and
   // it does not list exactly one, so nothing is read aloud.
-  tts: { configured: boolean; reachable: boolean; provider: TtsProvider; place: string; needsModel: boolean };
+  tts: { builtin?: boolean; configured: boolean; reachable: boolean; provider: TtsProvider; place: string; needsModel: boolean };
   // backend: which engine /api/stt will use; wantsWav: whether the browser
   // must send 16 kHz WAV instead of its own recording (the built-in engine).
   stt: { configured: boolean; backend: SttBackend; wantsWav: boolean };
@@ -63,6 +64,13 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // The sanctuary (src/app/sanctuary, /api/sanctuary): the creatures a
+  // player's characters gathered, kept across campaigns. An older host has
+  // no such page, so the home menu, the account menu and the friends list
+  // leave out their ways in.
+  sanctuary: true,
+  // Themes players make in a workshop (src/lib/db/custom-themes.ts).
+  customThemes: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
   // `?realm=` and `realmId` on /overworld, and the realm fields of its
   // answer. An older host has one region map, so the realm switcher and the
@@ -121,6 +129,11 @@ export const SERVER_FEATURES = {
   // GET /sheet answers the level the replacement joins at
   // (src/lib/characters/hero-door.ts). An older host refuses the seat.
   fallenHeroes: true,
+  // Posting to a campaign's Discord channel (docs/sharing.md): GET/PUT
+  // /api/campaigns/[id]/discord, its test and share routes, and the recap the
+  // server posts when a session ends. An older host has no channel to post to,
+  // so the share dialog's "Send to our Discord" and the settings row hide.
+  discordPosts: true,
   // An enemy's Dash, Disengage and Dodge (issue #621): take_action with
   // enemyId for any of them, the Monster Hand's cards for them, and
   // `movement` on an enemy's actions in the GM's view of the fight. An older
@@ -272,6 +285,18 @@ export const SERVER_FEATURES = {
   // which an older host drops unread and starts the test without them, so
   // the Test fight sheet offers no allies there.
   testFightAllies: true,
+  // The workshop's fight simulator: POST /api/workshops/[id]/fight-sim, a
+  // fight played out a few hundred times for the Test fight sheet, and the
+  // test-fight route's `creature` (a bestiary creature tested alone) and
+  // `condition` (how the party starts). An older host answers the
+  // simulator with a 404 and starts every test fresh, from a prepared fight
+  // only, so the sheet shows none of the three there.
+  fightSimulator: true,
+  // The workshop as an adventure book: POST
+  // /api/campaigns/[id]/dm/bundle/book and the book's typefaces under
+  // /assets/fonts/book. An older host has neither, so the Share panel
+  // offers no PDF there.
+  adventureBook: true,
   // "Resolve as played" on a waiting row of the GM console (issue 685):
   // GET and POST /api/campaigns/[id]/dm/resolve-card and the message's
   // `cardResolvedAt`. An older host has neither, so the button stays hidden.
@@ -281,6 +306,8 @@ export const SERVER_FEATURES = {
   // (src/lib/dm/table-timer.ts, table-curtain.ts). An older host has neither
   // route, so its GM is not offered the buttons.
   gmTableTools: true,
+  // A board view can offer the owner of a PC a shared cosmetic choice.
+  boardPcStyles: true,
   // A prepared fight's Events (issue 685): the extras' `events`, which an
   // older host drops while saving the rest of the plan and never runs, so
   // the Events section of the fight's plan stays hidden there.
@@ -504,6 +531,31 @@ export const SERVER_FEATURES = {
   // brush at all, and a map's drop depth it drops unread, so neither is
   // drawn there.
   chasmTerrain: true,
+  // The creators' tools: Adjust on an item or a spell (its data's `adjust`
+  // and `adjustBase`, which an older host's save drops unread, so the picks
+  // could not be taken off again), an entry's earlier versions
+  // (/api/homebrew/[id]/versions), a prepared fight fitted to a party
+  // (/dm/encounter-templates/[id]/fit) and a change described in words
+  // (/dm/describe-change). An older host answers those with a 404.
+  homebrewAdjust: true,
+  homebrewVersions: true,
+  fitEncounter: true,
+  describeChange: true,
+  // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
+  // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
+  // hidden pins on the region map. An older host reads "hidden" as part of
+  // the monster's name and drops the props' and pins' flags unread, so the
+  // controls and the help that names them stay hidden there.
+  mapSecrets: true,
+  // Suggest (issue 1410, /api/campaigns/[id]/suggest): moves chosen among the
+  // Hand's cards on a player's turn, and drafts for the message box out of a
+  // fight. An older host has no such route, so the Hand and the composer
+  // leave the button out there.
+  playerSuggest: true,
+  // Built-in Kokoro in Admin > Speech: ttsProvider "builtin" and
+  // /api/admin/kokoro. An older host refuses the provider and answers the
+  // download with a 404, so the app leaves the choice out there.
+  builtinKokoro: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
@@ -647,8 +699,8 @@ export function ttsProbeUrl(kokoroBaseUrl: string): string {
 // Where a liveness GET goes for the narration backend. Kokoro-FastAPI has
 // /health beside its /v1; an OpenAI-kind server is asked for its model list,
 // which every one of them serves. OpenAI itself is key-gated and not probed.
-export function speechProbeUrl(backend: Pick<TtsBackend, "provider" | "v1">): string {
-  if (backend.provider === "off" || isOpenAiHost(backend.v1)) {
+export function speechProbeUrl(backend: Pick<TtsBackend, "provider" | "v1" | "builtin">): string {
+  if (backend.builtin || backend.provider === "off" || isOpenAiHost(backend.v1)) {
     return "";
   }
   return backend.provider === "kokoro" ? ttsProbeUrl(backend.v1.replace(/\/v\d+$/, "")) : `${backend.v1}/models`;
@@ -715,19 +767,26 @@ function rememberProbe(url: string, entry: ProbeEntry) {
 // that arrive while the same address is already being asked share that one
 // request instead of each dialling a cold backend (several tabs opening the
 // admin panel at once).
+//
+// `answered` says which statuses count as up; by default only a 2xx. A
+// speech server that keeps no model list answers its probe 404 and is up
+// (issue 1434), so its probe passes its own, and is remembered apart from a
+// storyteller asked the same address.
 export async function probeReachable(
   url: string,
   now = Date.now(),
   headers: Record<string, string> = {},
+  answered?: (status: number) => boolean,
 ): Promise<boolean> {
   if (!url) {
     return false;
   }
-  const cached = probeStore().get(url);
+  const key = answered ? `${url}#answers` : url;
+  const cached = probeStore().get(key);
   if (cached && probeCacheFresh(cached.probedAt, now)) {
     return cached.reachable;
   }
-  const pending = probesInFlight().get(url);
+  const pending = probesInFlight().get(key);
   if (pending) {
     return pending;
   }
@@ -739,18 +798,18 @@ export async function probeReachable(
         headers,
         signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
       });
-      reachable = response.ok;
+      reachable = answered ? answered(response.status) : response.ok;
       // Only the status matters; the body is not left to the collector.
       await response.body?.cancel().catch(() => undefined);
     } catch {
       reachable = false;
     }
-    rememberProbe(url, { probedAt: now, reachable });
+    rememberProbe(key, { probedAt: now, reachable });
     return reachable;
   })().finally(() => {
-    probesInFlight().delete(url);
+    probesInFlight().delete(key);
   });
-  probesInFlight().set(url, probe);
+  probesInFlight().set(key, probe);
   return probe;
 }
 
@@ -887,7 +946,14 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
       : configured || blankModel
       ? probeReachable(storyProbeUrl(settings, ollamaBase), Date.now(), storyHeaders)
       : Promise.resolve(false),
-    probeReachable(speechProbeUrl(speech), Date.now(), speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {}),
+    speech.builtin
+      ? kokoroInstalled()
+      : probeReachable(
+          speechProbeUrl(speech),
+          Date.now(),
+          speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {},
+          speech.provider === "openai" ? speechServerAnswered : undefined,
+        ),
     probeReachable(imagesProbeUrl(settings.imageBackend, comfyBase, fluxBase)),
     whisperSwitchedOff(sttBase) ? Promise.resolve(false) : probeReachable(sttProbeUrl(sttBase)),
   ]);
@@ -955,7 +1021,8 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
       // reads nothing aloud. OpenAI itself is ready when it has a key, like
       // the image backend; a server with an address counts as configured
       // when the admin or env named it, or when the default one answers.
-      configured:
+      ...(speech.builtin ? { builtin: true } : {}),
+      configured: speech.builtin ? ttsReachable :
         speech.provider === "off" || (speech.provider === "openai" && !speechModel)
           ? false
           : isOpenAiHost(speech.v1)

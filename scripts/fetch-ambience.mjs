@@ -70,14 +70,17 @@
 // run with --manifest. It is kept, credited as locally supplied, and never
 // overwritten. See docs/configuration.md.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { mkdirSync, existsSync, readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { register } from "node:module";
-import { acceptLicense, admit, cutArgs, cutOf, durationOk, pieceKey, redistributable } from "./lib/ambience-gate.mjs";
+import { withSearchTerms } from "./lib/ambience-search.mjs";
+import { acceptLicense, admit, cutArgs, cutOf, durationOk, pieceKey, redistributable, verifiedRecording } from "./lib/ambience-gate.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { AMBIENCE_CUES } = await import("../src/lib/ambience/catalog.ts");
+const { AMBIENCE_CUES: catalog } = await import("../src/lib/ambience/catalog.ts");
+const AMBIENCE_CUES = catalog.map(withSearchTerms);
 const { AUDIO_EXTENSIONS, fileLoopPoints, libraryRoot, nextTrackFile, parseTrackFile, readLock, rebuildManifest, writeLock } =
   await import("../src/lib/ambience/library.ts");
 const { opusLoopTags } = await import("../src/lib/ambience/loop-points-logic.ts");
@@ -626,7 +629,7 @@ async function download(url, destination) {
     throw new Error(`download answered ${response.status}`);
   }
   const buffer = Buffer.from(await response.arrayBuffer());
-  if (buffer.length < MIN_BYTES) {
+  if (!verifiedRecording(url, buffer) && buffer.length < MIN_BYTES) {
     throw new Error(`file is only ${buffer.length} bytes`);
   }
   writeFileSync(destination, buffer);
@@ -773,7 +776,11 @@ if (flag("export-sources")) {
   for (const [name, entry] of Object.entries(lock)) {
     if (entry.origin === "fetched" && entry.url && redistributable(entry.license)) {
       const cut = cutOf(entry);
-      out[name] = { title: entry.title, author: entry.author, license: entry.license, source: entry.source, url: entry.url, ...(cut ? { cut } : {}) };
+      // The file's hash lets readLock tell this file from an older one the
+      // lock still credits (src/lib/ambience/library.ts shippedFileHere).
+      const here = path.join(OUT_DIR, name);
+      const sha256 = existsSync(here) ? createHash("sha256").update(readFileSync(here)).digest("hex") : undefined;
+      out[name] = { title: entry.title, author: entry.author, license: entry.license, source: entry.source, url: entry.url, ...(cut ? { cut } : {}), ...(sha256 ? { sha256 } : {}) };
     }
   }
   writeFileSync(SHIPPED, `${JSON.stringify(out, null, 2)}\n`);

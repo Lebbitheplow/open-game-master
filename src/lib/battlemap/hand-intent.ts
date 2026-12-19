@@ -4,9 +4,10 @@
 // a feature, Ready's trigger and readied spell, Search's skill, a spell's
 // chosen form (Command's word, Bestow Curse's curse), the square a spell's
 // area is laid on, and the class options
-// pc_attack resolves (Martial Arts', Frenzy's and a subclass's bonus strikes,
-// Stunning Strike, Reckless Attack, a blow that knocks out, Inspiration,
-// Stroke of Luck, Open Hand Technique, Hurl Through Hell), and a casting
+// pc_attack resolves (Martial Arts', Frenzy's, a subclass's and a feat's
+// bonus strikes, Stunning Strike, Reckless Attack, a blow that knocks out,
+// Inspiration, Stroke of Luck, Open Hand Technique, Hurl Through Hell, the
+// feats' power attack, luck point and stun shot), and a casting
 // shared out among several creatures (Magic Missile's darts, Scorching Ray's
 // rays, the creatures Bless or an upcast Hold Person takes).
 //
@@ -99,6 +100,10 @@ export const handIntentExtras = {
       strokeOfLuck: z.boolean().optional(),
       hurlThroughHell: z.boolean().optional(),
       rapidStrike: z.boolean().optional(),
+      // The feats' choices on a swing (hand-feats.ts).
+      powerAttack: z.boolean().optional(),
+      luck: z.boolean().optional(),
+      stunShot: z.boolean().optional(),
       openHand: z.enum(HAND_OPEN_HAND).optional(),
       // A Divine Smite rider's slot (issue 685): the riders list names it
       // and no more, and the swing and the smite are one pc_attack call.
@@ -119,6 +124,9 @@ export type HandAttackArgs = {
   strokeOfLuck?: boolean;
   hurlThroughHell?: boolean;
   rapidStrike?: boolean;
+  powerAttack?: boolean;
+  luck?: boolean;
+  stunShot?: boolean;
   openHand?: HandOpenHand;
   smite?: number;
 };

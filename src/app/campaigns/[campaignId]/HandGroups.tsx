@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, Search, X } from "lucide-react";
+import { HandSuggestBadge, useSuggestionRank } from "@/app/campaigns/[campaignId]/HandSuggestMarks";
 import { memo, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -70,6 +71,10 @@ function HandGroupFaceInner({
 }) {
   const t = useT();
   const quiet = Boolean(group.disabled) && !waiting;
+  // It holds a card Suggest picked for this turn (issue 1410): the stack
+  // wears the mark of the best of them, so the pick is found by opening it.
+  const rank = useSuggestionRank(group.cards);
+  const rankId = useId();
   const names = group.cards.map((card) => card.name);
   const open = group.costs.filter((entry) => entry.open).map((entry) => t(costWordKey[entry.cost]));
   const label = `${group.name}: ${groupSummary(group)}.${open.length ? t(" Has {costs} cards ready.", { costs: open.join(", ") }) : ""} ${t("Open", { context: "table.hand.group.open" })}`;
@@ -81,6 +86,8 @@ function HandGroupFaceInner({
         data-type={group.tone}
         data-group-id={group.id}
         data-tilt="16"
+        data-suggested={rank ? String(rank) : undefined}
+        aria-describedby={rank ? rankId : undefined}
         data-quiet={quiet ? "true" : undefined}
         data-spent={quiet && group.spent ? "true" : undefined}
         aria-label={label}
@@ -96,6 +103,14 @@ function HandGroupFaceInner({
         </span>
         <span className="hand-card-corner" data-at="tl" />
         <span className="hand-card-corner" data-at="br" />
+        {rank ? (
+          <>
+            <HandSuggestBadge rank={rank} />
+            <span id={rankId} hidden>
+              {t("Holds suggested move {rank}", { rank })}
+            </span>
+          </>
+        ) : null}
         <span className="hand-card-body">
           <span className="hand-card-top">
             <span className="hand-costs" aria-hidden="true">

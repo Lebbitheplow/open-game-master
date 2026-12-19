@@ -62,10 +62,16 @@
   --material-paper: #eeebe5;
   --material-metal: #3a3334;
   --material-edge: #8d8782;
-  --material-panel-wash: linear-gradient(#f7f4eeeb, #eae7e1eb);
-  --material-control-wash: linear-gradient(#f2efe9de, #d8d4cede);
-  --material-body-wash: linear-gradient(#e9e7e3eb, #dbd8d3eb);
-  --material-scrim: linear-gradient(#ebe8e399, #ebe8e340 45%, #ebe8e3bb);
+  /* Thinner than night's: the day texture is pale ash, so its cracks may show. */
+  --material-panel-wash: linear-gradient(#f7f4eec2, #eae7e1cc);
+  --material-control-wash: linear-gradient(#f2efe9b3, #d8d4cec7);
+  --material-body-wash: linear-gradient(#e9e7e3ad, #dbd8d3b8);
+  --material-scrim: linear-gradient(#ebe8e380, #ebe8e31f 45%, #ebe8e399);
+  /* Half the usual tint: at full strength the red turns the white ash pink. */
+  --appearance-wash: color-mix(in srgb, var(--color-amber-500) 5%, transparent);
+  /* Near solid by day: night's see-through wash turns to a grey slab on ash,
+     where the rail band should be the frame's own black iron. */
+  --material-rail-wash: linear-gradient(#272223f5, #151213f5);
 }
 
 /* Materials that hold in both brightness modes: black iron fittings, oxblood
@@ -135,3 +141,14 @@ html[data-appearance="inferno"] .ornate::before,
 html[data-appearance="inferno"] .ornate::after { width: 22px; height: 22px; }
 html[data-appearance="inferno"] .ornate::before { border-width: 2px 0 0 2px; }
 html[data-appearance="inferno"] .ornate::after { border-width: 0 2px 2px 0; }
+/* The corner piece is sized so its arms lie on the rail's own line. The
+   catalog's slice lets the painted rail (spikes, iron and chain) fill the
+   rail band, and an arm sits 14% in from the piece's edge. */
+[data-appearance="inferno"] .theme-ornaments[data-surface="lobby"] {
+  --theme-lobby-corner-size: 160px;
+  --theme-lobby-corner-size-small: 76px;
+}
+[data-appearance="inferno"] .theme-ornaments:is([data-surface="table"], [data-surface="overlay"]) {
+  --theme-table-corner-size: 96px;
+  --theme-table-corner-size-small: 48px;
+}

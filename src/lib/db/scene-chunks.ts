@@ -119,6 +119,15 @@ export function listSceneChunksForChapters(
   return rows.map(mapRow);
 }
 
+// Every scene's words and its chapter, oldest first, without the vectors:
+// what recall reads to find a name no chapter summary holds
+// (src/lib/dm/memory-index.ts searchScenes).
+export function listSceneChunkTexts(campaignId: string): Array<{ chapterId: string; text: string }> {
+  return getDatabase()
+    .prepare(`SELECT chapter_id AS chapterId, text FROM scene_chunks WHERE campaign_id = ? ORDER BY seq_start ASC, id ASC`)
+    .all(campaignId) as Array<{ chapterId: string; text: string }>;
+}
+
 // The peak importance of each sealed chapter's scenes, by chapter id: what
 // the chapter index's level of detail weighs (src/lib/dm/chapter-lod.ts), so
 // a chapter holding a death or an oath keeps its full summary longer than a

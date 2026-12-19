@@ -1305,6 +1305,23 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_roll_tables_campaign
       ON roll_tables(campaign_id, name);
 
+    -- Visual themes a player made (docs/custom-themes.md): a workshop's own,
+    -- or the copy a campaign took when its table put one on. The definition
+    -- names a built-in theme and what was changed from it: two colours and
+    -- the pictures, by their /uploads path, so the members of a campaign may
+    -- open what its rows name (src/lib/media-access.ts).
+    CREATE TABLE IF NOT EXISTS campaign_themes (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      definition_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_campaign_themes
+      ON campaign_themes(campaign_id, name);
+
     -- Prepared encounters: a roster a DM writes down before the session and
     -- deploys in one action. Deliberately NOT a live encounter: this table
     -- holds text, and deploying it calls the same start_encounter path a
@@ -1681,6 +1698,9 @@ function ensureSchema(db: SqliteDatabase) {
   ]);
 
   addColumns("character_sheets", [
+    // Lives with the campaign sheet across maps and chapter restores. Never
+    // part of a sheet response, library character or the storyteller prompt.
+    ["board_styles_json", `TEXT NOT NULL DEFAULT '{}'`],
     // Death-save track for a character at 0 HP; NULL = not dying. Managed
     // by the server death engine (src/lib/dm/death.ts).
     ["death_saves_json", `TEXT`],
@@ -2097,6 +2117,15 @@ function ensureSchema(db: SqliteDatabase) {
       source TEXT NOT NULL,
       created_at TEXT NOT NULL
     );
+    -- An entry as it was before each save (src/lib/db/homebrew-versions.ts).
+    CREATE TABLE IF NOT EXISTS homebrew_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      entry_id TEXT NOT NULL REFERENCES homebrew_entries(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      data_json TEXT NOT NULL,
+      saved_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_homebrew_versions_entry ON homebrew_versions (entry_id, id);
     CREATE TABLE IF NOT EXISTS private_homebrew (
       entry_id TEXT PRIMARY KEY REFERENCES homebrew_entries(id) ON DELETE CASCADE,
       source TEXT NOT NULL,
@@ -2642,6 +2671,14 @@ function ensureSchema(db: SqliteDatabase) {
     // markSceneStart): what an improvised action may use is what the GM told
     // of this place (src/lib/dm/improvise.ts). 0 reads the whole story.
     ["scene_since_seq", `INTEGER NOT NULL DEFAULT 0`],
+  ]);
+
+  addColumns("campaigns", [
+    // The campaign's Discord channel (src/lib/db/discord.ts): its webhook
+    // address and how the last post went. The address is a password to the
+    // channel, so it lives apart from settings_json and game_settings_json,
+    // which reach the table, and CAMPAIGN_SELECT never reads it.
+    ["discord_json", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   addColumns("library_characters", [
@@ -3245,6 +3282,71 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_turn_rows_campaign ON turn_rows(campaign_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_turn_changes_campaign ON turn_changes(campaign_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_dm_turns_campaign ON dm_turns(campaign_id, created_at);
+  `);
+  // The sanctuary (src/lib/db/sanctuary.ts): the creatures a player's
+  // characters gathered at the table, kept for the player across campaigns.
+  // A resident outlives the campaign it came from, so its campaign is a
+  // plain column (origin_campaign_id) and never a foreign key; the name also
+  // keeps it out of every pass that walks a campaign's rows by campaign_id.
+  // Residents and moments come from play and are journaled with the turn
+  // that wrote them, so a reverted summon takes its creature back; care and
+  // visits are a person's doing (turn-journal.ts OUTSIDE_TABLES). Older
+  // servers ignore all four, so they need no schema revision.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS sanctuary_residents (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      source_key TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      name TEXT NOT NULL,
+      form TEXT NOT NULL DEFAULT '',
+      creature_type TEXT,
+      origin_campaign_id TEXT,
+      campaign_title TEXT NOT NULL DEFAULT '',
+      character_id TEXT,
+      character_name TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      UNIQUE (user_id, source_key)
+    );
+
+    CREATE TABLE IF NOT EXISTS sanctuary_moments (
+      id TEXT PRIMARY KEY,
+      resident_id TEXT NOT NULL REFERENCES sanctuary_residents(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      detail TEXT NOT NULL DEFAULT '',
+      ref TEXT NOT NULL,
+      origin_campaign_id TEXT,
+      created_at TEXT NOT NULL,
+      UNIQUE (resident_id, kind, ref)
+    );
+
+    CREATE TABLE IF NOT EXISTS sanctuary_care (
+      resident_id TEXT PRIMARY KEY REFERENCES sanctuary_residents(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      points INTEGER NOT NULL DEFAULT 0,
+      day TEXT NOT NULL DEFAULT '',
+      today INTEGER NOT NULL DEFAULT 0,
+      favorite INTEGER NOT NULL DEFAULT 0,
+      released INTEGER NOT NULL DEFAULT 0,
+      portrait_url TEXT,
+      last_visit_at TEXT,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS sanctuary_visits (
+      id TEXT PRIMARY KEY,
+      resident_id TEXT NOT NULL REFERENCES sanctuary_residents(id) ON DELETE CASCADE,
+      visitor_user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      action TEXT NOT NULL,
+      day TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      UNIQUE (resident_id, visitor_user_id, day)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_residents_user ON sanctuary_residents(user_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_residents_character ON sanctuary_residents(character_id);
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_moments_resident ON sanctuary_moments(resident_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_sanctuary_visits_resident ON sanctuary_visits(resident_id, created_at);
   `);
   // Clock-driven disease and poison rows were once filed under the literal
   // turn "clock", one false turn per campaign that "Revert this turn" undid

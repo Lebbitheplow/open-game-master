@@ -8,6 +8,8 @@ import {
   type MonsterDraft,
   type MonsterReadout,
 } from "@/lib/bestiary/monster-draft";
+import { isPlainRecipe, type AdjustRecipe } from "@/lib/bestiary/adjust-logic";
+import { normalizeOrigin, normalizeRecipe, type MonsterOrigin } from "@/lib/bestiary/origin-logic";
 import { textKey } from "@/lib/language/text-logic";
 
 // The DB rim for hand-built monsters.
@@ -29,10 +31,33 @@ export type HomebrewMonster = {
   readout: MonsterReadout;
   summary: string;
   updatedAt: string;
+  // What it was copied from, and the adjustments on it, where it has any.
+  origin?: MonsterOrigin;
+  adjust?: AdjustRecipe;
 };
+
+// What a save says of where the monster came from. Left out, the stored one
+// stays: an app older than this sends neither, and a save from it must not
+// cut a copy off from its original.
+export type MonsterHistory = { origin?: MonsterOrigin | null; adjust?: AdjustRecipe };
+
+export function historyFrom(raw: { origin?: unknown; adjust?: unknown }): MonsterHistory {
+  return {
+    ...(raw.origin === undefined ? {} : { origin: normalizeOrigin(raw.origin) }),
+    ...(raw.adjust === undefined ? {} : { adjust: normalizeRecipe(raw.adjust) }),
+  };
+}
+
+function historyData(history: MonsterHistory, stored: Record<string, unknown> = {}): { origin?: unknown; adjust?: unknown } {
+  const origin = history.origin === undefined ? stored.origin : history.origin;
+  const adjust = history.adjust === undefined ? stored.adjust : history.adjust;
+  // Adjustments mean nothing without the block they are laid over.
+  return origin ? { origin, ...(adjust && !isPlainRecipe(normalizeRecipe(adjust)) ? { adjust } : {}) } : {};
+}
 
 function hydrate(entry: HomebrewEntry): HomebrewMonster {
   const draft = draftFromData(entry.name, entry.data);
+  const origin = normalizeOrigin(entry.data.origin);
   return {
     id: entry.id,
     slug: `homebrew:${entry.id}`,
@@ -41,6 +66,7 @@ function hydrate(entry: HomebrewEntry): HomebrewMonster {
     readout: readMonster(draft),
     summary: describeMonster(draft),
     updatedAt: entry.updatedAt,
+    ...(origin ? { origin, adjust: normalizeRecipe(entry.data.adjust) } : {}),
   };
 }
 
@@ -59,12 +85,13 @@ export function createHomebrewMonster(
   userId: string,
   draft: MonsterDraft,
   desc: string,
+  history: MonsterHistory = {},
 ): HomebrewMonster {
   return hydrate(
     createHomebrew(userId, {
       kind: "monster",
       name: draft.name,
-      data: draftToData(draft, desc),
+      data: { ...draftToData(draft, desc), ...historyData(history) },
     }),
   );
 }
@@ -76,6 +103,7 @@ export function updateHomebrewMonster(
   id: string,
   draft: MonsterDraft,
   desc: string,
+  history: MonsterHistory = {},
 ): (HomebrewMonster & { carried: RenameCarried }) | null {
   const existing = getHomebrew(userId, id);
   if (!existing || existing.kind !== "monster") {
@@ -83,7 +111,7 @@ export function updateHomebrewMonster(
   }
   const updated = updateHomebrewCarried(userId, id, {
     name: draft.name,
-    data: draftToData(draft, desc),
+    data: { ...draftToData(draft, desc), ...historyData(history, existing.data) },
   });
   return updated ? { ...hydrate(updated.entry), carried: updated.carried } : null;
 }

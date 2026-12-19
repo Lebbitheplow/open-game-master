@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { ArrowLeft, Check, Coffee } from "lucide-react";
+import { ArrowLeft, Check, Coffee, Lightbulb, LightbulbOff } from "lucide-react";
 import { memo, useRef, useState, type ReactNode } from "react";
 import { HeaderGlyph } from "@/app/campaigns/[campaignId]/SessionGlyph";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -14,7 +14,8 @@ import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { VoiceDock } from "@/app/campaigns/[campaignId]/VoiceDock";
-import { useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { useHints, writeHints } from "@/lib/hints-pref";
 import { RulebookDialog } from "@/components/rulebook/RulebookDialog";
 import type { NarrationAudio } from "@/app/campaigns/[campaignId]/useNarrationAudio";
 import type { AmbienceAudio } from "@/app/campaigns/[campaignId]/useAmbienceAudio";
@@ -218,6 +219,10 @@ export const SessionHeader = memo(function SessionHeader({
   // reads Off for the same reason).
   const capabilities = useCapabilities();
   const narrates = ttsEnabled && capabilities?.tts?.provider !== "off";
+  // Hints (issue 1410) can matter only where the host has the Suggest route
+  // and a model to ask, and only to a member with a character to be coached:
+  // the switch is withheld from everyone else.
+  const hintsOffered = hostOffers(capabilities, "playerSuggest") && offersStoryModel(capabilities) && myDice !== null;
   const diceItem = "session-menu-row";
   return (
     <header className="glass session-header cine-header z-10 flex items-center gap-2 border-b border-stone-700/40 px-3 pb-2 pt-[calc(0.5rem+env(safe-area-inset-top))] sm:gap-3 sm:px-4">
@@ -342,6 +347,11 @@ export const SessionHeader = memo(function SessionHeader({
           </Tooltip>
         ) : null}
         {layoutSeat ? <LayoutMenu seat={layoutSeat} /> : null}
+        {hintsOffered ? (
+          <div className="hidden sm:flex">
+            <HintsButton />
+          </div>
+        ) : null}
         {tableBreak ? (
           <div className="hidden sm:flex">
             <TableBreakButton control={tableBreak} />
@@ -373,6 +383,7 @@ export const SessionHeader = memo(function SessionHeader({
           tableBreak={tableBreak}
           prep={prep}
           session={session}
+          hints={hintsOffered}
         />
         </div>
         {session ? <SessionButton control={session} /> : null}
@@ -473,6 +484,31 @@ function TableBreakButton({ control }: { control: TableBreakControl }) {
         className={headerButtonClass(control.paused)}
       >
         <Coffee aria-hidden="true" className="size-5 text-amber-200" />
+      </button>
+    </Tooltip>
+  );
+}
+
+// Hints on or off for this device (issue 1410, src/lib/hints-pref.ts): the
+// Suggest button in the Hand on a player's turn and the one by the message
+// box. On the table's own plate, lit while they are on, so the switch is one
+// press from where a hint shows; a phone has it in its table menu. Its own
+// store, read here, so the header's memo holds.
+function HintsButton() {
+  const t = useT();
+  const hints = useHints();
+  const Icon = hints ? Lightbulb : LightbulbOff;
+  return (
+    <Tooltip content={hints ? t("Hints are on: a Suggest button on your turn and by the message box. Press to turn them off.") : t("Hints are off. Press to bring back the Suggest buttons.")} side="bottom">
+      <button
+        type="button"
+        onClick={() => writeHints(!hints)}
+        aria-label={t("Hints")}
+        aria-pressed={hints}
+        data-hints-switch=""
+        className={headerButtonClass(hints)}
+      >
+        <Icon aria-hidden="true" className="size-5" />
       </button>
     </Tooltip>
   );

@@ -178,6 +178,39 @@ await test("checkpoints are recognised for their settings, and video models are 
   assert.equal(curate.checkpointModel("ponyDiffusionV6XL_v6StartWithThisOne.safetensors")?.id, "pony_xl");
   assert.equal(curate.checkpointModel("sd3.5_large_fp8_scaled.safetensors")?.id, "sd35_large");
   assert.equal(curate.checkpointModel("sd_xl_refiner_1.0.safetensors"), null);
+  // Issue 1411: SDXL distilled to a few steps is not run at full SDXL's
+  // settings, which overcook it at twice the time.
+  for (const name of [
+    "DreamShaperXL_Lightning.safetensors",
+    "juggernautXL_v9Rdphoto2Lightning.safetensors",
+    "RealVisXL_V5.0_Lightning_fp16.safetensors",
+    "sdxl_lightning_4step.safetensors",
+    "dreamshaperXL_v21TurboDPMSDE.safetensors",
+    "sd_xl_turbo_1.0_fp16.safetensors",
+    "Hyper-SDXL-1step-Unet-Comfyui.fp16.safetensors",
+    "TurboVisionXL_v431.safetensors",
+  ]) {
+    assert.equal(curate.checkpointModel(name)?.id, "sdxl_lightning", name);
+  }
+  assert.equal(curate.checkpointModel("hyperRealismXL_v10.safetensors")?.id, "sdxl", "hyper-realism is no Hyper-SD");
+  assert.deepEqual(comfyModel("sdxl_lightning").graph.sampler, { kind: "ksampler", steps: 5, cfg: 2, sampler: "dpmpp_sde", scheduler: "karras" });
+  assert.equal(honoursNegative(comfyModel("sdxl_lightning")), true, "CFG 2 still weighs a table's negatives");
+  // FLUX.1 in one file paints as FLUX.1; the bare model linked into
+  // models/checkpoints stays unknown, so it is still left out.
+  assert.equal(curate.checkpointModel("flux1-schnell-fp8.safetensors")?.id, "flux1_schnell_checkpoint");
+  assert.equal(curate.checkpointModel("sub/flux1-dev-fp8.safetensors")?.id, "flux1_dev_checkpoint");
+  assert.equal(curate.checkpointModel("flux1-schnell.safetensors"), null);
+  assert.equal(curate.checkpointModel("flux1-schnell-fp8-e4m3fn.safetensors"), null);
+  assert.equal(honoursNegative(comfyModel("flux1_schnell_checkpoint")), false);
+  assert.equal(comfyModel("flux1_dev_checkpoint").graph.guidance, 3.5);
+  // Stability's own SD 3.5 files have no text encoder: not the catalog's
+  // one-file checkpoints, and not offered, as CheckpointLoaderSimple cannot
+  // paint with them.
+  for (const bare of ["sd3.5_large.safetensors", "sd3.5_large_turbo.safetensors", "sd3.5_medium.safetensors"]) {
+    assert.equal(curate.checkpointModel(bare), null, bare);
+    assert.equal(curate.isPictureCheckpoint(bare), false, bare);
+  }
+  assert.equal(curate.checkpointModel("sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors")?.id, "sd35_medium");
   assert.equal(curate.checkpointModel("Hassanblend-v4.safetensors"), null);
   assert.equal(curate.checkpointModel(""), null);
   for (const video of ["ltx-video-2b-v0.9.safetensors", "ltxv-13b-0.9.8-distilled-fp8.safetensors", "ltxv-spatial-upscaler-0.9.8.safetensors", "svd_xt.safetensors"]) {
@@ -186,6 +219,90 @@ await test("checkpoints are recognised for their settings, and video models are 
   for (const picture of ["CyberRealisticXLPlay_V6.0.safetensors", "sd3.5_large_fp8_scaled.safetensors", "Hassanblend-v4.safetensors"]) {
     assert.equal(curate.isPictureCheckpoint(picture), true, picture);
   }
+});
+
+// Issue 1411: a checkpoint the catalog does not know paints with the few
+// steps its name says it was distilled to, an LCM one with the LCM sampler.
+await test("an unknown checkpoint distilled to a few steps paints with the settings its name asks for", () => {
+  const sampler = (name) => curate.checkpointSettings(name).graph.sampler;
+  assert.equal(curate.checkpointSettings("CyberRealisticXLPlay_V6.0.safetensors").id, "sdxl");
+  assert.equal(curate.checkpointSettings("Hassanblend-v4.safetensors"), ANY_CHECKPOINT);
+  assert.equal(curate.checkpointSettings(""), ANY_CHECKPOINT);
+  assert.deepEqual(sampler("DreamShaper8_LCM.safetensors"), { kind: "ksampler", steps: 6, cfg: 1.5, sampler: "lcm", scheduler: "sgm_uniform" });
+  assert.equal(sampler("dreamshaperXL_lcm.safetensors").sampler, "lcm", "SDXL's LCM takes the LCM sampler too, not Lightning's");
+  assert.deepEqual(sampler("realisticVisionV60B1_v51HyperVAE.safetensors"), comfyModel("sdxl_lightning").graph.sampler);
+  assert.deepEqual(sampler("photon_lightning_v1.safetensors"), comfyModel("sdxl_lightning").graph.sampler);
+  assert.equal(curate.checkpointSettings("hyperRealism_30.safetensors"), ANY_CHECKPOINT);
+  for (const name of ["DreamShaper8_LCM.safetensors", "realisticVisionV60B1_v51HyperVAE.safetensors"]) {
+    const model = curate.checkpointSettings(name);
+    assert.equal(model.id, "checkpoint", "the generic checkpoint, not a catalog model");
+    assert.equal(honoursNegative(model), true, name);
+    assertWellFormed(model, buildModelWorkflow(model, { prompt: "a tavern", width: 1024, height: 768, seed: 7, files: dummyFiles(model) }), dummyFiles(model));
+  }
+});
+
+await test("a checkpoint is left out as a bare model by the overlap, unless the two folders are one", () => {
+  // A bare model linked into models/checkpoints: left out.
+  assert.deepEqual(
+    curate.pictureCheckpoints({ checkpoints: ["flux1-schnell.safetensors", "model.safetensors"], diffusion_models: ["flux1-schnell.safetensors", "z_image_turbo_bf16.safetensors"] }),
+    ["model.safetensors"],
+  );
+  // diffusion_models reads models/checkpoints too: every checkpoint is in
+  // both lists, and only what the catalog knows as a bare model is left out.
+  const shared = [
+    "Anima-2.9B-preview-v1.safetensors",
+    "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors",
+    "illumiyumeXL_v32VPred.safetensors",
+    "ltx-video-2b-v0.9.safetensors",
+    "sub\\waiIllustriousSDXL_v160.safetensors",
+  ];
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: shared, diffusion_models: [...shared, "z_image_turbo_bf16.safetensors"] }), [
+    "illumiyumeXL_v32VPred.safetensors",
+    "sub\\waiIllustriousSDXL_v160.safetensors",
+  ]);
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["model.safetensors"] }), ["model.safetensors"]);
+  // A ComfyUI that reads one more checkpoints folder than diffusion_models
+  // (an A1111 path in extra_model_paths.yaml) keeps the shared ones too.
+  assert.deepEqual(
+    curate.pictureCheckpoints({
+      checkpoints: ["juggernautXL.safetensors", "ponyV6.safetensors", "a1111/dreamshaperXL.safetensors"],
+      diffusion_models: ["juggernautXL.safetensors", "ponyV6.safetensors", "Anima-2.9B-v1.1.safetensors"],
+    }),
+    ["juggernautXL.safetensors", "ponyV6.safetensors", "a1111/dreamshaperXL.safetensors"],
+  );
+  // One bare model the catalog does not know, linked into models/checkpoints
+  // alone, is not offered (CheckpointLoaderSimple cannot load it)...
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["chroma-unlocked-v50.safetensors"], diffusion_models: ["chroma-unlocked-v50.safetensors"] }), []);
+  // ...while a checkpoint the catalog knows stays, in both lists or not.
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["sd_xl_base_1.0.safetensors"], diffusion_models: ["sd_xl_base_1.0.safetensors"] }), ["sd_xl_base_1.0.safetensors"]);
+  // FLUX.1 in one file is a checkpoint; its bare model beside it is not.
+  assert.deepEqual(
+    curate.pictureCheckpoints({ checkpoints: ["flux1-schnell-fp8.safetensors", "flux1-schnell.safetensors"], diffusion_models: ["flux1-schnell-fp8.safetensors", "flux1-schnell.safetensors"] }),
+    ["flux1-schnell-fp8.safetensors"],
+  );
+  assert.deepEqual(curate.pictureCheckpoints({ checkpoints: ["sd3.5_large.safetensors", "sd3.5_large_fp8_scaled.safetensors"] }), ["sd3.5_large_fp8_scaled.safetensors"]);
+  assert.deepEqual(curate.pictureCheckpoints({}), []);
+});
+
+await test("Anima is found under the names its releases carry, a release before a preview", () => {
+  const anima = comfyModel("anima");
+  for (const name of ["anima-base-v1.0.safetensors", "anima-preview.safetensors", "Anima-2.9B-preview-v1.safetensors", "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors", "anima_v2.safetensors"]) {
+    assert.equal(curate.pickFile(anima.files.unet, [name]), name, name);
+  }
+  for (const other of ["animagineXL40_v4Opt.safetensors", "Turbo-ANIMA-v4-29b.safetensors", "animatediff_v3.safetensors"]) {
+    assert.equal(curate.pickFile(anima.files.unet, [other]), "", other);
+  }
+  assert.equal(
+    curate.pickFile(anima.files.unet, ["Anima-2.9B-preview-v1.safetensors", "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors"]),
+    "Anima-2.9B-v1.1-Qwen06B-stripped.safetensors",
+  );
+  // A numbered preview is a preview too.
+  assert.equal(
+    curate.pickFile(anima.files.unet, ["Anima-2.9B-preview2.safetensors", "Anima-2.9B-v1.1.safetensors"]),
+    "Anima-2.9B-v1.1.safetensors",
+  );
+  // A preview alone is still found.
+  assert.equal(curate.pickFile(anima.files.unet, ["Anima-2.9B-preview-v1.safetensors"]), "Anima-2.9B-preview-v1.safetensors");
 });
 
 await test("sizes follow ODM's modes and each model's own long side and multiple", () => {
@@ -241,6 +358,19 @@ await test("curation puts installed models first, then what this hardware recomm
   const card = curate.curateModels({ lists: {}, device: { name: "NVIDIA GeForce RTX 4060", memoryGb: 8, ramGb: 32, torch: "", comfyui: "" }, rows: fixture });
   assert.equal(card.find((entry) => entry.model.id === "krea2_turbo").fits, false);
   assert.equal(card.find((entry) => entry.model.id === "krea2_turbo").verified, null);
+  // A peak past the card but within system memory paints, offloaded: an
+  // 8 GB card was told SDXL and Anima could not paint there.
+  const zOnCard = card.find((entry) => entry.model.id === "z_turbo");
+  assert.equal(zOnCard.fits, false);
+  assert.equal(zOnCard.holds, true);
+  assert.equal(curate.paintsHere(zOnCard), true);
+  const kreaOnCard = card.find((entry) => entry.model.id === "krea2_turbo");
+  assert.equal(kreaOnCard.holds, false, "90 GB is more than the card and the system memory together hold");
+  assert.equal(curate.paintsHere(kreaOnCard), false);
+  // A unified-memory machine reports its memory twice; it is not summed.
+  const unified = curate.curateModels({ lists: {}, device: { name: "Apple M3", memoryGb: 64, ramGb: 64, torch: "", comfyui: "" }, rows: fixture });
+  assert.equal(unified.find((entry) => entry.model.id === "krea2_turbo").holds, false);
+  assert.equal(unified.find((entry) => entry.model.id === "z_turbo").holds, true);
   assert.deepEqual(curate.supportedHardware("z_turbo", fixture), ["strix-halo"]);
   assert.deepEqual(curate.supportedHardware("flux2_dev", fixture), []);
 });

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T00:05:11.483Z",
+  "generatedAt": "2026-12-15T05:42:52.316Z",
   "tracks": {
     "arcane": [
       {
@@ -8,6 +8,33 @@
         "author": "jdagenet",
         "source": "https://opengameart.org/content/dreamscape-drone",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "armor_clatter": [
+      {
+        "file": "armor_clatter.opus",
+        "title": "metal_falling_01.ogg (excerpt)",
+        "author": "rubberduck",
+        "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "arrow_release": [
+      {
+        "file": "arrow_release.opus",
+        "title": "Arrow released (mix)",
+        "author": "JC Sounds, Ali_6868, Cultureshock007",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#arrow_release",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "banshee_wail": [
+      {
+        "file": "banshee_wail.opus",
+        "title": "Ghost Scream (excerpt)",
+        "author": "onderwish",
+        "source": "https://freesound.org/people/onderwish/sounds/469141/",
+        "license": "Public domain (CC0)"
       }
     ],
     "battle": [
@@ -26,6 +53,51 @@
         "license": "CC BY 4.0 (attribution required)"
       }
     ],
+    "battle_cry": [
+      {
+        "file": "battle_cry.opus",
+        "title": "Spirit Shout.wav (excerpt)",
+        "author": "pauliuw",
+        "source": "https://opengameart.org/content/monster-or-beast-sounds",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "battlefield": [
+      {
+        "file": "battlefield.opus",
+        "title": "Battlefield (loop)",
+        "author": "pauliuw, Bashar3A, spookymodem, saangosu, StarNinjas, xkeril",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#battlefield",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "battlefield_aftermath": [
+      {
+        "file": "battlefield_aftermath.opus",
+        "title": "Battlefield aftermath (loop)",
+        "author": "PagDev, Little Robot Sound Factory · www.littlerobotsoundfactory.com, Bashar3A",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#battlefield_aftermath",
+        "license": "CC BY 3.0"
+      }
+    ],
+    "beast_growl": [
+      {
+        "file": "beast_growl.opus",
+        "title": "Dog Growling (excerpt)",
+        "author": "DaniloSFX",
+        "source": "https://freesound.org/people/DaniloSFX/sounds/672736/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "beast_roar": [
+      {
+        "file": "beast_roar.opus",
+        "title": "Lions screaming during the night (excerpt)",
+        "author": "felix.blume",
+        "source": "https://freesound.org/people/felix.blume/sounds/405211/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "bell": [
       {
         "file": "bell.opus",
@@ -33,6 +105,33 @@
         "author": "Unknown",
         "source": "https://opengameart.org/content/point-bell",
         "license": "OGA-BY (attribution required)"
+      }
+    ],
+    "blade_draw": [
+      {
+        "file": "blade_draw.opus",
+        "title": "Sword Unsheathe (excerpt)",
+        "author": "SecureSubset",
+        "source": "https://freesound.org/people/SecureSubset/sounds/788532/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "body_fall": [
+      {
+        "file": "body_fall.opus",
+        "title": "Body fall (mix)",
+        "author": "artisticdude, rubberduck, dklon, Antoinemax",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#body_fall",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "bones_rattle": [
+      {
+        "file": "bones_rattle.opus",
+        "title": "Rattling Bones.wav (excerpt)",
+        "author": "spookymodem",
+        "source": "https://freesound.org/people/spookymodem/sounds/202102/",
+        "license": "Public domain (CC0)"
       }
     ],
     "boss": [
@@ -49,6 +148,42 @@
         "author": "Kevin MacLeod (incompetech.com)",
         "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1600024",
         "license": "CC BY 4.0 (attribution required)"
+      }
+    ],
+    "branch_snap": [
+      {
+        "file": "branch_snap.opus",
+        "title": "Twigs snapping 2 (excerpt)",
+        "author": "giddster",
+        "source": "https://freesound.org/people/giddster/sounds/437354/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "breathing_close": [
+      {
+        "file": "breathing_close.opus",
+        "title": "breathing%20tired.wav (excerpt)",
+        "author": "mikeask",
+        "source": "https://opengameart.org/content/breathing-tired",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "bridge_creak": [
+      {
+        "file": "bridge_creak.opus",
+        "title": "Wood Creak.wav (excerpt)",
+        "author": "claretcanelon",
+        "source": "https://freesound.org/people/claretcanelon/sounds/346140/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "bush_rustle": [
+      {
+        "file": "bush_rustle.opus",
+        "title": "Foliage02.wav (excerpt)",
+        "author": "Antoinemax",
+        "source": "https://opengameart.org/content/nature-sounds-pack",
+        "license": "CC BY 4.0"
       }
     ],
     "calm": [
@@ -76,6 +211,24 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "carriage": [
+      {
+        "file": "carriage.opus",
+        "title": "2023-Mai-20 15h52min Wien Stephansplatz Fiaker anhalten einparken.wav (loop)",
+        "author": "DrTrumpet",
+        "source": "https://commons.wikimedia.org/wiki/File:2023-Mai-20_15h52min_Wien_Stephansplatz_Fiaker_anhalten_einparken.wav",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "castle_hall": [
+      {
+        "file": "castle_hall.opus",
+        "title": "Castle hall (loop)",
+        "author": "PagDev, georgisound, Bashar3A",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#castle_hall",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "cave": [
       {
         "file": "cave.opus",
@@ -88,10 +241,10 @@
     "chain": [
       {
         "file": "chain.opus",
-        "title": "SSE Library: CHAINS",
-        "author": "Unknown",
-        "source": "https://archive.org/details/SSE_Library_CHAINS",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "Chain (mix)",
+        "author": "rubberduck, JC Sounds",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#chain",
+        "license": "CC BY 4.0"
       }
     ],
     "chase": [
@@ -108,6 +261,15 @@
         "author": "Kevin MacLeod (incompetech.com)",
         "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100705",
         "license": "CC BY 4.0 (attribution required)"
+      }
+    ],
+    "chest_open": [
+      {
+        "file": "chest_open.opus",
+        "title": "Wooden Chest Open.wav (excerpt)",
+        "author": "The_Frisbee_of_Peace",
+        "source": "https://freesound.org/people/The_Frisbee_of_Peace/sounds/573654/",
+        "license": "Public domain (CC0)"
       }
     ],
     "city": [
@@ -155,6 +317,42 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "crowd_cheer": [
+      {
+        "file": "crowd_cheer.opus",
+        "title": "2023-06-03 Ronacher Wien Schlussaplaus Publikum-Musical.ogg (excerpt)",
+        "author": "DrTrumpet",
+        "source": "https://commons.wikimedia.org/wiki/File:2023-06-03_Ronacher_Wien_Schlussaplaus_Publikum-Musical.ogg",
+        "license": "CC BY-SA 4.0"
+      }
+    ],
+    "crowd_gasp": [
+      {
+        "file": "crowd_gasp.opus",
+        "title": "Gasp 1 with surprise.wav (excerpt)",
+        "author": "jayfrosting",
+        "source": "https://freesound.org/people/jayfrosting/sounds/333412/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "crowd_panic": [
+      {
+        "file": "crowd_panic.opus",
+        "title": "Crowd panic (mix)",
+        "author": "IENBA, Little Robot Sound Factory · www.littlerobotsoundfactory.com, saangosu",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#crowd_panic",
+        "license": "CC BY 3.0"
+      }
+    ],
+    "crying_distant": [
+      {
+        "file": "crying_distant.opus",
+        "title": "Distant crying (mix)",
+        "author": "LittleFinny, Bashar3A",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#crying_distant",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "crypt": [
       {
         "file": "crypt.opus",
@@ -162,6 +360,15 @@
         "author": "kindland",
         "source": "https://opengameart.org/content/forgoten-tomb-ambience",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "curse": [
+      {
+        "file": "curse.opus",
+        "title": "Loop_Fantasy Pack Vol 1_Dark Necromancy Chant_01.wav (excerpt)",
+        "author": "JC Sounds",
+        "source": "https://opengameart.org/content/jc-sounds-fantasy-sfx-pack-vol-1",
+        "license": "CC BY 4.0"
       }
     ],
     "death": [
@@ -176,10 +383,10 @@
     "deep_forest": [
       {
         "file": "deep_forest.opus",
-        "title": "Hullerweg, Niedertiefenbach, Beselich - night ambience /w aircraft, Oktoberfest and owls (excerpt)",
-        "author": "udo noll",
-        "source": "https://archive.org/details/aporee_46901_53269",
-        "license": "CC BY-SA (attribution and share-alike required)"
+        "title": "Ambience_Campsite_Night (loop)",
+        "author": "LizzBitzz",
+        "source": "https://freesound.org/people/LizzBitzz/sounds/766127/",
+        "license": "Public domain (CC0)"
       }
     ],
     "desert": [
@@ -191,22 +398,40 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "divine_presence": [
+      {
+        "file": "divine_presence.opus",
+        "title": "Divine presence (mix)",
+        "author": "random_intruder, JC Sounds",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#divine_presence",
+        "license": "CC BY 4.0"
+      }
+    ],
     "door_creak": [
       {
         "file": "door_creak.opus",
-        "title": "Creaky light wooden door",
-        "author": "fractilegames",
-        "source": "https://opengameart.org/content/creaky-light-wooden-door",
-        "license": "CC BY (attribution required)"
+        "title": "Door creak (mix)",
+        "author": "claretcanelon",
+        "source": "https://freesound.org/people/claretcanelon/sounds/346140/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "door_knock": [
+      {
+        "file": "door_knock.opus",
+        "title": "Door knock (mix)",
+        "author": "couch33",
+        "source": "https://freesound.org/people/couch33/sounds/329911/",
+        "license": "Public domain (CC0)"
       }
     ],
     "door_locked": [
       {
         "file": "door_locked.opus",
-        "title": "Springlocked cellar door.ogg",
-        "author": "stephan",
-        "source": "https://commons.wikimedia.org/wiki/File%3ASpringlocked%20cellar%20door.ogg",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "keyhole-lockbox-turn-01.wav (excerpt)",
+        "author": "Vehicle",
+        "source": "https://opengameart.org/content/fantasy-accessory-sfx-library",
+        "license": "Public domain (CC0)"
       }
     ],
     "door_secret": [
@@ -225,6 +450,15 @@
         "author": "SignatureSoundsOrg",
         "source": "https://freesound.org/people/SignatureSoundsOrg/sounds/872998/",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "dragon_roar": [
+      {
+        "file": "dragon_roar.opus",
+        "title": "Dragon roar (mix)",
+        "author": "SukritSen, pauliuw, felix.blume",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#dragon_roar",
+        "license": "Public domain (CC0)"
       }
     ],
     "dread": [
@@ -252,6 +486,51 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "earth_rumble": [
+      {
+        "file": "earth_rumble.opus",
+        "title": "Vampire 3component.ogg (excerpt)",
+        "author": "MooreJR",
+        "source": "https://commons.wikimedia.org/wiki/File:Vampire_3component.ogg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "eldritch": [
+      {
+        "file": "eldritch.opus",
+        "title": "sfx100v2_loop_ambient_02.ogg (loop)",
+        "author": "rubberduck",
+        "source": "https://opengameart.org/content/100-cc0-sfx-2",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "enchanted_forest": [
+      {
+        "file": "enchanted_forest.opus",
+        "title": "StreamAndBirds03.wav (loop)",
+        "author": "Antoinemax",
+        "source": "https://opengameart.org/content/nature-sounds-pack",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "evil_laugh": [
+      {
+        "file": "evil_laugh.opus",
+        "title": "Laugh_Evil_01.mp3 (excerpt)",
+        "author": "Little Robot Sound Factory · www.littlerobotsoundfactory.com",
+        "source": "https://opengameart.org/content/horror-sound-effects-library",
+        "license": "CC BY 3.0"
+      }
+    ],
+    "explosion": [
+      {
+        "file": "explosion.opus",
+        "title": "Explosion (mix)",
+        "author": "JC Sounds, Qvantor, Delta12 Studio",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#explosion",
+        "license": "CC BY 4.0"
+      }
+    ],
     "festive": [
       {
         "file": "festive.opus",
@@ -266,6 +545,24 @@
         "author": "Kevin MacLeod (incompetech.com)",
         "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1300003",
         "license": "CC BY 4.0 (attribution required)"
+      }
+    ],
+    "footsteps_approaching": [
+      {
+        "file": "footsteps_approaching.opus",
+        "title": "Footsteps_Hallway.wav (excerpt)",
+        "author": "georgisound",
+        "source": "https://freesound.org/people/georgisound/sounds/368834/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "footsteps_running": [
+      {
+        "file": "footsteps_running.opus",
+        "title": "running on wet grass (excerpt)",
+        "author": "saangosu",
+        "source": "https://freesound.org/people/saangosu/sounds/781080/",
+        "license": "Public domain (CC0)"
       }
     ],
     "forest": [
@@ -286,13 +583,31 @@
         "license": "CC BY-SA (attribution and share-alike required)"
       }
     ],
+    "giant_footsteps": [
+      {
+        "file": "giant_footsteps.opus",
+        "title": "GiantStompFootsteps.mp3 (excerpt)",
+        "author": "RobHorror240",
+        "source": "https://freesound.org/people/RobHorror240/sounds/622737/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "glass_break": [
+      {
+        "file": "glass_break.opus",
+        "title": "Glass.ogg (excerpt)",
+        "author": "egomassive",
+        "source": "https://freesound.org/people/egomassive/sounds/536763/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "gong": [
       {
         "file": "gong.opus",
-        "title": "Gonk Gong",
-        "author": "dklon",
-        "source": "https://opengameart.org/content/gonk-gong",
-        "license": "CC BY (attribution required)"
+        "title": "Gong (mix)",
+        "author": "sgossner",
+        "source": "https://freesound.org/people/sgossner/sounds/375535/",
+        "license": "Public domain (CC0)"
       }
     ],
     "graveyard": [
@@ -304,13 +619,40 @@
         "license": "CC BY-SA (attribution and share-alike required)"
       }
     ],
+    "group_battle_cry": [
+      {
+        "file": "group_battle_cry.opus",
+        "title": "Group battle cry (mix)",
+        "author": "spookymodem, pauliuw",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#group_battle_cry",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "harbour": [
+      {
+        "file": "harbour.opus",
+        "title": "Genaral Habour Ambience (loop)",
+        "author": "Kinoton",
+        "source": "https://freesound.org/people/Kinoton/sounds/561815/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "haunted_house": [
+      {
+        "file": "haunted_house.opus",
+        "title": "Haunted house (loop)",
+        "author": "Bashar3A, claretcanelon, georgisound",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#haunted_house",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "heal": [
       {
         "file": "heal.opus",
-        "title": "Magic Words + Healing Sound Effect",
-        "author": "Spring Spring",
-        "source": "https://opengameart.org/content/magic-words-healing-sound-effect",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "Heal (mix)",
+        "author": "JC Sounds, random_intruder",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#heal",
+        "license": "CC BY 4.0"
       }
     ],
     "heartbeat": [
@@ -322,13 +664,22 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "heavy_impact": [
+      {
+        "file": "heavy_impact.opus",
+        "title": "chainmail2.wav (excerpt)",
+        "author": "artisticdude",
+        "source": "https://opengameart.org/content/rpg-sound-pack",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "hit_crit": [
       {
         "file": "hit_crit.opus",
-        "title": "Sound Design Elements Impact SFX PS 058",
-        "author": "AudioPapkin",
-        "source": "https://freesound.org/people/AudioPapkin/sounds/812724/",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "Hit crit (mix)",
+        "author": "rubberduck, Qvantor, JC Sounds",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_crit",
+        "license": "CC BY 4.0"
       }
     ],
     "hit_melee": [
@@ -343,10 +694,10 @@
     "hit_ranged": [
       {
         "file": "hit_ranged.opus",
-        "title": "Anime Sound Effect - Piercing impact / Stabbing",
-        "author": "Breviceps",
-        "source": "https://freesound.org/people/Breviceps/sounds/464839/",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "Hit ranged (mix)",
+        "author": "Cultureshock007, 000600, Ali_6868",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hit_ranged",
+        "license": "Public domain (CC0)"
       }
     ],
     "horn": [
@@ -356,6 +707,51 @@
         "author": "StumpyStrust",
         "source": "https://opengameart.org/content/their-coming-generic-horn-sound",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "horror_sting": [
+      {
+        "file": "horror_sting.opus",
+        "title": "ghostbreath.flac (excerpt)",
+        "author": "qubodup",
+        "source": "https://opengameart.org/content/ghost-breath",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "horse_neigh": [
+      {
+        "file": "horse_neigh.opus",
+        "title": "Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s002.oga (excerpt)",
+        "author": "Lemasson A, Remeuf K, Trabalon M, Cuir F, Hausberger M",
+        "source": "https://commons.wikimedia.org/wiki/File:Mares-Prefer-the-Voices-of-Highly-Fertile-Stallions-pone.0118468.s002.oga",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "human_gasp": [
+      {
+        "file": "human_gasp.opus",
+        "title": "human_02.ogg (excerpt)",
+        "author": "rubberduck",
+        "source": "https://opengameart.org/content/80-cc0-creture-sfx-2",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "infernal": [
+      {
+        "file": "infernal.opus",
+        "title": "Ambience_Hell_00.wav (loop)",
+        "author": "Little Robot Sound Factory · www.littlerobotsoundfactory.com",
+        "source": "https://opengameart.org/content/horror-sound-effects-library",
+        "license": "CC BY 3.0"
+      }
+    ],
+    "insect_swarm": [
+      {
+        "file": "insect_swarm.opus",
+        "title": "Swarm of bees (excerpt)",
+        "author": "Globofonia",
+        "source": "https://freesound.org/people/Globofonia/sounds/553728/",
+        "license": "Public domain (CC0)"
       }
     ],
     "jungle": [
@@ -370,10 +766,19 @@
     "keep": [
       {
         "file": "keep.opus",
-        "title": "Dutch people talking during guided tour in a castle",
-        "author": "hz37",
-        "source": "https://freesound.org/people/hz37/sounds/372609/",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "fire.wav (loop)",
+        "author": "PagDev",
+        "source": "https://opengameart.org/content/fireplace-sound-loop",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "laughter_creepy": [
+      {
+        "file": "laughter_creepy.opus",
+        "title": "Laugh_Evil_00.wav (excerpt)",
+        "author": "Little Robot Sound Factory · www.littlerobotsoundfactory.com",
+        "source": "https://opengameart.org/content/horror-sound-effects-library",
+        "license": "CC BY 3.0"
       }
     ],
     "library": [
@@ -385,6 +790,15 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "lock_unlock": [
+      {
+        "file": "lock_unlock.opus",
+        "title": "Lock opens (mix)",
+        "author": "Solar01",
+        "source": "https://freesound.org/people/Solar01/sounds/662888/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "magic_cast": [
       {
         "file": "magic_cast.opus",
@@ -392,6 +806,15 @@
         "author": "TommasoMotteran",
         "source": "https://freesound.org/people/TommasoMotteran/sounds/853303/",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "magic_pulse": [
+      {
+        "file": "magic_pulse.opus",
+        "title": "Magic pulse (mix)",
+        "author": "JC Sounds, Cultureshock007",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#magic_pulse",
+        "license": "CC BY 4.0"
       }
     ],
     "market": [
@@ -406,19 +829,37 @@
     "mine": [
       {
         "file": "mine.opus",
-        "title": "Rumelange, Luxembourg - Mine ambience",
-        "author": "Vincent Duseigne",
-        "source": "https://archive.org/details/aporee_30433_35020",
-        "license": "CC BY-SA (attribution and share-alike required)"
+        "title": "Mine (loop)",
+        "author": "CHallSmith, Sclolex, xkeril",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#mine",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "monster_screech": [
+      {
+        "file": "monster_screech.opus",
+        "title": "shade8.wav (excerpt)",
+        "author": "artisticdude",
+        "source": "https://opengameart.org/content/rpg-sound-pack",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "monster_snarl": [
+      {
+        "file": "monster_snarl.opus",
+        "title": "Monster snarl (mix)",
+        "author": "ChuckChuckGoof, Little Robot Sound Factory · www.littlerobotsoundfactory.com",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#monster_snarl",
+        "license": "CC BY 3.0"
       }
     ],
     "mountain": [
       {
         "file": "mountain.opus",
-        "title": "Ambience Mountain Outdoor Mirador Torrebaro",
-        "author": "bitlab_coop",
-        "source": "https://freesound.org/people/bitlab_coop/sounds/486894/",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "amb_mountains.flac (loop)",
+        "author": "Blender Foundation",
+        "source": "https://opengameart.org/content/ambient-mountain-river-wind-and-forest-and-waterfall",
+        "license": "CC BY 3.0"
       }
     ],
     "mystery": [
@@ -446,6 +887,24 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "ominous_boom": [
+      {
+        "file": "ominous_boom.opus",
+        "title": "Cinematic Boom, Deep Synth Hit Stab (excerpt)",
+        "author": "DanJFilms",
+        "source": "https://freesound.org/people/DanJFilms/sounds/845165/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "parchment_unroll": [
+      {
+        "file": "parchment_unroll.opus",
+        "title": "Parchment unroll (mix)",
+        "author": "Antoinemax, rubberduck, dklon",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#parchment_unroll",
+        "license": "CC BY 4.0"
+      }
+    ],
     "plains": [
       {
         "file": "plains.opus",
@@ -453,6 +912,33 @@
         "author": "newlocknew",
         "source": "https://freesound.org/people/newlocknew/sounds/837496/",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "portal_open": [
+      {
+        "file": "portal_open.opus",
+        "title": "Magic Portal Open (excerpt)",
+        "author": "Qvantor",
+        "source": "https://freesound.org/people/Qvantor/sounds/880774/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "portcullis": [
+      {
+        "file": "portcullis.opus",
+        "title": "Portcullis (mix)",
+        "author": "MalikArsYasakani, rubberduck",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#portcullis",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "prison": [
+      {
+        "file": "prison.opus",
+        "title": "Prison (loop)",
+        "author": "CHallSmith, rubberduck, Little Robot Sound Factory · www.littlerobotsoundfactory.com, georgisound",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#prison",
+        "license": "CC BY 3.0"
       }
     ],
     "rain": [
@@ -467,10 +953,10 @@
     "river": [
       {
         "file": "river.opus",
-        "title": "Sea and river wave sounds (excerpt)",
-        "author": "RandomMind",
-        "source": "https://opengameart.org/content/sea-and-river-wave-sounds",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "amb_river.flac (loop)",
+        "author": "Blender Foundation",
+        "source": "https://opengameart.org/content/ambient-mountain-river-wind-and-forest-and-waterfall",
+        "license": "CC BY 3.0"
       }
     ],
     "roar": [
@@ -485,10 +971,19 @@
     "ruins": [
       {
         "file": "ruins.opus",
-        "title": "Fwimmygoat - 03 - distant ruins.ogg",
-        "author": "fwimmygoat",
-        "source": "https://commons.wikimedia.org/wiki/File%3AFwimmygoat%20-%2003%20-%20distant%20ruins.ogg",
-        "license": "CC BY (attribution required)"
+        "title": "Ruins (loop)",
+        "author": "Bashar3A, Little Robot Sound Factory · www.littlerobotsoundfactory.com, Blender Foundation",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#ruins",
+        "license": "CC BY 3.0"
+      }
+    ],
+    "scratching": [
+      {
+        "file": "scratching.opus",
+        "title": "Scratching (mix)",
+        "author": "rubberduck, claretcanelon",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#scratching",
+        "license": "Public domain (CC0)"
       }
     ],
     "scream": [
@@ -509,6 +1004,24 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "seaside_cave": [
+      {
+        "file": "seaside_cave.opus",
+        "title": "Sea Cave (loop)",
+        "author": "Andy_Gardner",
+        "source": "https://freesound.org/people/Andy_Gardner/sounds/196713/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "serpent_hiss": [
+      {
+        "file": "serpent_hiss.opus",
+        "title": "Serpent hiss (mix)",
+        "author": "schreibsel",
+        "source": "https://freesound.org/people/schreibsel/sounds/540162/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "sewer": [
       {
         "file": "sewer.opus",
@@ -518,6 +1031,15 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "shield_block": [
+      {
+        "file": "shield_block.opus",
+        "title": "Shield block (mix)",
+        "author": "xkeril",
+        "source": "https://freesound.org/people/xkeril/sounds/815763/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "ship": [
       {
         "file": "ship.opus",
@@ -525,6 +1047,15 @@
         "author": "iainmccurdy",
         "source": "https://freesound.org/people/iainmccurdy/sounds/645968/",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "snowstorm": [
+      {
+        "file": "snowstorm.opus",
+        "title": "Snowstorm (loop)",
+        "author": "Bashar3A, Blender Foundation, rubberduck",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#snowstorm",
+        "license": "CC BY 3.0"
       }
     ],
     "sorrow": [
@@ -543,6 +1074,15 @@
         "license": "CC BY 4.0 (attribution required)"
       }
     ],
+    "spell_acid": [
+      {
+        "file": "spell_acid.opus",
+        "title": " Acid Burn (excerpt)",
+        "author": "bottles",
+        "source": "https://freesound.org/people/bottles/sounds/382313/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "spell_cold": [
       {
         "file": "spell_cold.opus",
@@ -550,6 +1090,24 @@
         "author": "TommasoMotteran",
         "source": "https://freesound.org/people/TommasoMotteran/sounds/871078/",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "spell_dark": [
+      {
+        "file": "spell_dark.opus",
+        "title": "Demon Growl.wav (excerpt)",
+        "author": "pauliuw",
+        "source": "https://opengameart.org/content/monster-or-beast-sounds",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "spell_dispel": [
+      {
+        "file": "spell_dispel.opus",
+        "title": "Dispel magic (mix)",
+        "author": "Qvantor, Cultureshock007, SukritSen",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_dispel",
+        "license": "Public domain (CC0)"
       }
     ],
     "spell_fire": [
@@ -561,6 +1119,24 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "spell_poison": [
+      {
+        "file": "spell_poison.opus",
+        "title": "WWS Steamlocomotive.ogg (excerpt)",
+        "author": "Work With Sounds / Konrad Gutkowski",
+        "source": "https://commons.wikimedia.org/wiki/File:WWS_Steamlocomotive.ogg",
+        "license": "CC BY 4.0"
+      }
+    ],
+    "spell_psychic": [
+      {
+        "file": "spell_psychic.opus",
+        "title": "Creeps.mp3 (excerpt)",
+        "author": "Tuevon",
+        "source": "https://freesound.org/people/Tuevon/sounds/344246/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "spell_radiant": [
       {
         "file": "spell_radiant.opus",
@@ -568,6 +1144,24 @@
         "author": "mikiko850",
         "source": "https://freesound.org/people/mikiko850/sounds/849807/",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "spell_shield": [
+      {
+        "file": "spell_shield.opus",
+        "title": "Magic - Magnetic Force Field (excerpt)",
+        "author": "Vrymaa",
+        "source": "https://freesound.org/people/Vrymaa/sounds/810896/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "spell_summon": [
+      {
+        "file": "spell_summon.opus",
+        "title": "Summoning (mix)",
+        "author": "Qvantor, DanJFilms",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_summon",
+        "license": "Public domain (CC0)"
       }
     ],
     "spell_thunder": [
@@ -579,6 +1173,15 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "spell_transform": [
+      {
+        "file": "spell_transform.opus",
+        "title": "Transformation (mix)",
+        "author": "rubberduck, felix.blume, ChuckChuckGoof",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#spell_transform",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "splash": [
       {
         "file": "splash.opus",
@@ -586,6 +1189,15 @@
         "author": "Peludo",
         "source": "https://opengameart.org/content/water-splash-and-sand-footsteps",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "stone_collapse": [
+      {
+        "file": "stone_collapse.opus",
+        "title": "Stone collapse (mix)",
+        "author": "CHallSmith, spookymodem, Delta12 Studio, rubberduck",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#stone_collapse",
+        "license": "Public domain (CC0)"
       }
     ],
     "storm": [
@@ -627,10 +1239,28 @@
     "tavern": [
       {
         "file": "tavern.opus",
-        "title": "Crowded Pub",
-        "author": "Bobjt",
-        "source": "https://opengameart.org/content/crowded-pub",
-        "license": "Public domain (CC0 or PD Mark)"
+        "title": "Busy tavern (loop)",
+        "author": "richwise, PagDev, rubberduck",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#tavern",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "tavern_quiet": [
+      {
+        "file": "tavern_quiet.opus",
+        "title": "Quiet tavern (loop)",
+        "author": "richwise, PagDev, rubberduck",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#tavern_quiet",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "teleport": [
+      {
+        "file": "teleport.opus",
+        "title": "Whoosh Magic Sparkle (excerpt)",
+        "author": "Qvantor",
+        "source": "https://freesound.org/people/Qvantor/sounds/877981/",
+        "license": "Public domain (CC0)"
       }
     ],
     "temple": [
@@ -685,6 +1315,15 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "trap_trigger": [
+      {
+        "file": "trap_trigger.opus",
+        "title": "slime_03.ogg (excerpt)",
+        "author": "rubberduck",
+        "source": "https://opengameart.org/content/80-cc0-creture-sfx-2",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "travel": [
       {
         "file": "travel.opus",
@@ -735,6 +1374,15 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "undead_groan": [
+      {
+        "file": "undead_groan.opus",
+        "title": "Dieing Beast.wav (excerpt)",
+        "author": "pauliuw",
+        "source": "https://opengameart.org/content/monster-or-beast-sounds",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "underwater": [
       {
         "file": "underwater.opus",
@@ -742,6 +1390,24 @@
         "author": "Thomas Bresson",
         "source": "https://commons.wikimedia.org/wiki/File%3AUnderwater%20sound%20of%20a%20river.mp3",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "volcano": [
+      {
+        "file": "volcano.opus",
+        "title": "Volcano (loop)",
+        "author": "TinyWorlds, CHallSmith",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#volcano",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "water_drip": [
+      {
+        "file": "water_drip.opus",
+        "title": "Water Dripping in Cave.wav (excerpt)",
+        "author": "Sclolex",
+        "source": "https://freesound.org/people/Sclolex/sounds/177958/",
+        "license": "Public domain (CC0)"
       }
     ],
     "waterfall": [
@@ -753,6 +1419,24 @@
         "license": "CC BY-SA (attribution and share-alike required)"
       }
     ],
+    "whip_crack": [
+      {
+        "file": "whip_crack.opus",
+        "title": "Whip crack (mix)",
+        "author": "Cultureshock007, craigsmith",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#whip_crack",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "whisper_distant": [
+      {
+        "file": "whisper_distant.opus",
+        "title": "Children Spirit Sounds.wav (excerpt)",
+        "author": "pauliuw",
+        "source": "https://opengameart.org/content/monster-or-beast-sounds",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "wind": [
       {
         "file": "wind.opus",
@@ -760,6 +1444,15 @@
         "author": "Flixberry Entertainment",
         "source": "https://opengameart.org/content/strong-wind-blowing",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "wings_large": [
+      {
+        "file": "wings_large.opus",
+        "title": "Large wings (mix)",
+        "author": "Cultureshock007, artisticdude",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wings_large",
+        "license": "Public domain (CC0)"
       }
     ],
     "wolf_howl": [
@@ -785,6 +1478,15 @@
         "author": "Kevin MacLeod (incompetech.com)",
         "source": "https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100356",
         "license": "CC BY 4.0 (attribution required)"
+      }
+    ],
+    "wood_break": [
+      {
+        "file": "wood_break.opus",
+        "title": "Wood break (mix)",
+        "author": "rubberduck, giddster",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wood_break",
+        "license": "Public domain (CC0)"
       }
     ]
   }

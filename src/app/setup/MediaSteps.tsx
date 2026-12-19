@@ -5,10 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { playSampleClip, sampleFailureText, type SampleClip } from "@/lib/sample-clip";
 import type { SampleFailure } from "@/lib/sample-clip-logic";
 import { CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
+import { checkpointSettings } from "@/lib/image-models/curate";
 import { honoursNegative } from "@/lib/image-models/workflow";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
-import { comfyModelOptions, comfyModelPatch, fetchComfyModels } from "@/app/admin/AdminImagesSection";
+import { SharedCardNote, comfyModelOptions, comfyModelPatch, fetchComfyModels } from "@/app/admin/AdminImagesSection";
+import type { CardSharing } from "@/lib/gpu-share-logic";
 import { BuiltinSpeechCard } from "@/app/admin/BuiltinSpeechCard";
 import { ModelChoiceField } from "@/app/admin/ModelChoice";
 import type { ModelChoices } from "@/lib/model-registry/registry";
@@ -257,6 +259,28 @@ export function PicturesStep({
     };
   }, [address, draft.pictures, scannedComfy, scanMatches]);
 
+  // Whether the storyteller picked a step back shares one graphics card
+  // with this ComfyUI (issue 1403). Only a model server of the admin's own
+  // can; the scan knows nothing of the storyteller, so the server is asked.
+  const storytellerAddress = draft.story === "local" ? draft.local.baseUrl.trim() : "";
+  const [sharing, setSharing] = useState<{ key: string; sharing: CardSharing | undefined } | null>(null);
+  const sharingKey = `${address}\n${storytellerAddress}`;
+  useEffect(() => {
+    if (draft.pictures !== "comfyui" || !address || !storytellerAddress) return;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      void fetchComfyModels(t, address, controller.signal, { provider: "custom", baseUrl: storytellerAddress })
+        .then((found) => {
+          if (!controller.signal.aborted) setSharing({ key: sharingKey, sharing: found.sharing });
+        })
+        .catch(() => {});
+    }, 250);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [address, draft.pictures, storytellerAddress, sharingKey]);
+
   const comfy = scanMatches && scannedComfy
     ? { ...scannedComfy, url: address, error: null }
     : checkedComfy?.url === address ? checkedComfy : null;
@@ -264,7 +288,14 @@ export function PicturesStep({
   // The same choices as Admin > Images: catalog models this ComfyUI has every
   // file for, measured ones first, then its checkpoints.
   const options = comfyModelOptions(t, draft.comfy, comfy && { ...comfy, device: null });
-  const chosenModel = draft.comfy.preset !== CHECKPOINT_PRESET ? comfyModel(draft.comfy.preset) : undefined;
+  // What the choice paints with, a checkpoint's settings included: one that
+  // runs without a negative prompt (FLUX.1 in one file) says so as a model does.
+  const chosenModel =
+    draft.comfy.preset !== CHECKPOINT_PRESET
+      ? comfyModel(draft.comfy.preset)
+      : draft.comfy.checkpoint.trim()
+        ? checkpointSettings(draft.comfy.checkpoint)
+        : undefined;
   // The same test that shows the picker below.
   const comfyOffers = Boolean(comfy && !comfy.error && (comfy.checkpoints.length || options.length > 1));
   useEffect(() => {
@@ -383,6 +414,7 @@ export function PicturesStep({
               : t("Any checkpoint works; the campaign's genre supplies the art style.")}
           </p>
           {betterModelHint(t, comfy) ? <p className="text-[11px] text-stone-500">{betterModelHint(t, comfy)}</p> : null}
+          <SharedCardNote sharing={storytellerAddress && sharing?.key === sharingKey ? sharing.sharing : undefined} />
         </div>
       ) : draft.pictures === "agent" ? (
         <div key="agent" className="reveal-height">
@@ -522,6 +554,9 @@ export function VoiceStep({
           onTake={() => pick(suggestion.pick)}
         />
       ) : null}
+      {draft.narration === "builtin" ? (
+        <p className="text-sm text-stone-300">{t("Built-in Kokoro is selected. Leave these choices alone to keep it, or manage the download in Admin > Speech.")}</p>
+      ) : null}
       <ChoiceCards label={t("Narration", { context: "setup.voice.cardsLabel" })}>
         <ChoiceCard
           picked={draft.narration === "kokoro"}
@@ -551,7 +586,7 @@ export function VoiceStep({
       </ChoiceCards>
 
       <ScanAgain scanning={scanning} onRescan={onRescan} what="Kokoro" />
-      {!kokoro && !scanning && draft.narration !== "openai" ? <KokoroStartHints /> : null}
+      {!kokoro && !scanning && draft.narration !== "builtin" && draft.narration !== "openai" ? <KokoroStartHints /> : null}
 
       {draft.narration === "kokoro" ? (
         <div key="kokoro" className="reveal-height space-y-3">

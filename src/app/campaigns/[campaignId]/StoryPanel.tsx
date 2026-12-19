@@ -3,7 +3,7 @@
 import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { EmptyState } from "@/components/EmptyState";
 import * as AlertDialog from "@radix-ui/react-alert-dialog";
-import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, Crosshair, Loader2, Pencil, Plus, RefreshCw, Rewind, Scissors, SkipForward, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, ChevronDown, ChevronRight, Crosshair, Loader2, Pencil, Plus, RefreshCw, Rewind, Scissors, Share2, SkipForward, X } from "lucide-react";
 import { Book } from "@/components/ui/Book";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -24,6 +24,9 @@ import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { storyPanelArcForCampaign, visibleStoryChapters } from "@/lib/dm/story-panel-logic";
 import { useT, useTp } from "@/lib/locale";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { chapterCard } from "@/lib/share/specs-logic";
 
 // Confirmation for a chapter rewind (the server answered 409 with the
 // consequences). Rewinds are destructive: everything after the boundary is
@@ -117,6 +120,8 @@ function ChapterCard({
   const [summary, setSummary] = useState(chapter.summary);
   const [busy, setBusy] = useState(false);
   const t = useT();
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
 
   async function save() {
     setBusy(true);
@@ -134,6 +139,7 @@ function ChapterCard({
 
   return (
     <li className="panel group rounded-lg p-2.5">
+      {shareDialog}
       <button
         type="button"
         onClick={() => setExpanded((current) => !current)}
@@ -173,6 +179,31 @@ function ChapterCard({
           ) : (
             <p className="text-xs italic text-stone-500">{t("No summary recorded.")}</p>
           )}
+          {chapter.summary && !chapter.abridged ? (
+            <div className="reveal flex flex-wrap items-center gap-1.5">
+              <KitButton
+                onClick={() =>
+                  share({
+                    kind: "card",
+                    label: chapter.title || t("Chapter {n}", { n: chapter.index }),
+                    spec: chapterCard({
+                      t,
+                      index: chapter.index,
+                      title: chapter.title || t("Chapter {n}", { n: chapter.index }),
+                      summary: chapter.summary,
+                      when: chapter.clockLabel,
+                      campaignName: where?.campaignName,
+                    }),
+                    sources: {},
+                    campaignId: where?.campaignId ?? campaignId,
+                  })
+                }
+                title={t("Make a picture of this chapter to post or send")}
+              >
+                <Share2 className="size-3" /> {t("Share")}
+              </KitButton>
+            </div>
+          ) : null}
           {steersStory ? (
             <div className="reveal flex flex-wrap items-center gap-1.5">
               <KitButton

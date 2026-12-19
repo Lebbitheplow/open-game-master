@@ -1,11 +1,11 @@
 "use client";
 
-import { Loader2, Swords } from "lucide-react";
+import { Loader2, Minus, Plus, Swords } from "lucide-react";
 import { useEffect, useState } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { Sheet } from "@/components/ui/Sheet";
-import { PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
-import { classWordsAfterLevel, speciesName } from "@/lib/characters/class-words";
+import { KitButton, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
+import { classDisplayNameFor, classWordsAfterLevel, speciesNameFor } from "@/lib/characters/class-words";
 import { cn } from "@/lib/cn";
 import { readLoad, readWrite } from "@/lib/load-state";
 import { navigateTo } from "@/lib/navigation";
@@ -14,6 +14,7 @@ import { TARGET_PARTY_LIMITS } from "@/lib/workshop/kind";
 import { TEST_ALLY_LIMIT } from "@/lib/workshop/test-seats-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { PreparedEncounter } from "@/app/workshop/encounters/types";
+import { FightSimReadout, type SimRequest } from "@/app/workshop/encounters/FightSimReadout";
 import { useT, useTp } from "@/lib/locale";
 
 // Test fight (issue 553): who fights the prepared fight, then the table
@@ -29,6 +30,16 @@ import { useT, useTp } from "@/lib/locale";
 // ally. The companions the author keeps are offered beside either party,
 // marked as allies, and only to an author who keeps any; none is picked
 // unless the author picks one.
+//
+// The fight simulator (src/lib/workshop/fight-sim.ts): before anyone sits
+// down, the sheet plays the fight out a few hundred times against the party
+// it has picked and says how often they win, drop and die, and how a party
+// one smaller or larger fares. The same sheet tests one creature from the
+// bestiary with no prepared fight written for it (`creature`, with how many
+// of it), and asks how the party starts: fresh, after a fight and a short
+// rest, or worn down. Fresh is the default and the answer most tests want;
+// the other two exist because the XP budget reads every fight as the day's
+// first, and a fight met third in the day is the one that kills.
 
 export type TestFightInfo = {
   ready: boolean;
@@ -54,8 +65,9 @@ type Who = "stand-ins" | "characters";
 // "Level 4 Variant Human Fighter", in the words the library's cards use: the
 // ids themselves ("variant_human", "srd-2024-goliath") read as code here.
 // The "Level {n}" head reads the reader's language (workshop.bestiary.spells.levelN).
-function describe(character: Character, levelWord: string): string {
-  return `${levelWord} ${[speciesName(character), classWordsAfterLevel(character)].filter(Boolean).join(" ")}`;
+function describe(character: Character, levelWord: string, locale: ReturnType<typeof useT>["locale"]): string {
+  const role = classWordsAfterLevel(character, (id) => classDisplayNameFor(id, locale));
+  return `${levelWord} ${[speciesNameFor(character, locale), role].filter(Boolean).join(" ")}`;
 }
 
 function listed(names: string[], and: string): string {
@@ -72,18 +84,25 @@ function sameAsSetup(party: NonNullable<PreparedEncounter["setupParty"]>, who: W
   return who === "characters" && same(party.characterIds, picked);
 }
 
+// The most of one creature a test fields (fight-sim.ts CREATURE_COUNT_MAX).
+const CREATURE_COUNT_LIMIT = 12;
+
 const choiceCard =
   "flex min-h-11 cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 transition-colors focus-within:ring-2 focus-within:ring-amber-400/40";
 
 export function TestFightSheet({
   workshopId,
   encounter,
+  creature = null,
   info,
   onClose,
 }: {
   workshopId: string;
-  // The fight to test; null keeps the sheet shut.
+  // The fight to test; null keeps the sheet shut unless a creature is given.
   encounter: PreparedEncounter | null;
+  // One bestiary creature to test on its own (its roster reference and
+  // name), in place of a prepared fight.
+  creature?: { ref: string; name: string } | null;
   info: TestFightInfo | null;
   onClose: () => void;
 }) {
@@ -95,13 +114,20 @@ export function TestFightSheet({
   const [alliesChoice, setAllies] = useState<string[] | null>(null);
   // An older host drops the allies unread and starts the test without them
   // (capabilities.ts testFightAllies), so it is offered none.
-  const allyOffer = hostOffers(useCapabilities(), "testFightAllies");
+  const capabilities = useCapabilities();
+  const allyOffer = hostOffers(capabilities, "testFightAllies");
+  // An older host has no simulator, starts every test fresh and from a
+  // prepared fight only (capabilities.ts fightSimulator).
+  const simOffer = hostOffers(capabilities, "fightSimulator");
+  const [condition, setCondition] = useState<SimRequest["condition"]>("fresh");
+  const [count, setCount] = useState(1);
   const [pregens, setPregens] = useState<Character[] | null>(null);
   const [library, setLibrary] = useState<Character[] | null>(null);
   const [loadError, setLoadError] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const open = encounter !== null;
+  const open = encounter !== null || creature !== null;
+  const fightName = encounter?.name ?? creature?.name ?? "";
   const setupParty = encounter?.setup?.length ? (encounter.setupParty ?? null) : null;
   // Until the author answers, a fight with a saved set-up offers the party
   // it was saved with, so the moment is the same moment (issue 685), and
@@ -138,6 +164,8 @@ export function TestFightSheet({
     setWho(null);
     setPicked(null);
     setAllies(null);
+    setCondition("fresh");
+    setCount(1);
     onClose();
   }
 
@@ -160,8 +188,11 @@ export function TestFightSheet({
     (character) => !hero(character),
   );
 
+  // Which fight: the prepared one, or the creature and how many of it.
+  const fightPart = encounter ? { templateId: encounter.id } : creature ? { creature: { monster: creature.ref, count } } : null;
+
   async function start() {
-    if (!encounter) return;
+    if (!fightPart) return;
     setBusy(true);
     setError("");
     const beside = allyOffer ? allies.filter((id) => allyChoices.some((character) => character.id === id)) : [];
@@ -171,8 +202,9 @@ export function TestFightSheet({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          templateId: encounter.id,
+          ...fightPart,
           party: who === "stand-ins" ? { kind: "stand-ins", ...allyPart } : { kind: "characters", characterIds: picked, ...allyPart },
+          ...(simOffer && condition !== "fresh" ? { condition } : {}),
           runner: info?.ready ? runner : "person",
         }),
       }),
@@ -194,6 +226,18 @@ export function TestFightSheet({
   const alliesFull = allies.length >= TEST_ALLY_LIMIT;
   const standIns = info?.standIns;
   const canStart = Boolean(info) && !info?.refused && !busy && (who === "stand-ins" || picked.length > 0);
+  // What the simulator plays: the fight, party and moment the button would
+  // start, once there is a party to play it with.
+  const besideIds = allyOffer ? allies.filter((id) => allyChoices.some((character) => character.id === id)) : [];
+  const besidePart = besideIds.length ? { allyIds: besideIds } : {};
+  const simRequest: SimRequest | null =
+    simOffer && fightPart && (who === "stand-ins" || picked.length > 0)
+      ? {
+          ...fightPart,
+          party: who === "stand-ins" ? { kind: "stand-ins", ...besidePart } : { kind: "characters", characterIds: picked, ...besidePart },
+          condition,
+        }
+      : null;
 
   // One character to tick, a card the whole of which is its label. An ally
   // wears the word, so the two lists never read as one.
@@ -219,7 +263,7 @@ export function TestFightSheet({
                 <span className="rounded-full border border-stone-600 px-1.5 text-[10px] uppercase tracking-[0.12em] text-amber-200">{t("Ally")}</span>
               ) : null}
             </span>
-            <span className="block text-xs text-stone-400">{describe(character, t("Level {level}", { level: character.level }))}</span>
+            <span className="block text-xs text-stone-400">{describe(character, t("Level {level}", { level: character.level }), t.locale)}</span>
           </span>
         </label>
       </li>
@@ -240,11 +284,39 @@ export function TestFightSheet({
   const legend = "mb-1.5 font-display text-xs uppercase tracking-[0.14em] text-amber-200/90";
 
   return (
-    <Sheet open={open} onOpenChange={close} title={encounter ? t("Test {name}", { name: encounter.name }) : t("Test fight")} className="lg:w-[min(92vw,34rem)]">
+    <Sheet open={open} onOpenChange={close} title={fightName ? t("Test {name}", { name: fightName }) : t("Test fight")} className="lg:w-[min(92vw,34rem)]">
       <div className="space-y-4" data-testid="test-fight-sheet">
         <p className="text-sm text-stone-300">
-          {t("Play this fight on a table only you can see, on its map and by its plan. You play the party, each hero on their own turn.")}
+          {creature
+            ? t("Play this creature against a party on a table only you can see, with no prepared fight written for it. You play the party, each hero on their own turn.")
+            : t("Play this fight on a table only you can see, on its map and by its plan. You play the party, each hero on their own turn.")}
         </p>
+
+        {/* How many of a creature tested alone: the question a new creature
+            is tested for is usually "how many can a party take". */}
+        {creature ? (
+          <fieldset className="space-y-1.5" data-testid="test-fight-count">
+            <legend className={legend}>{t("How many")}</legend>
+            <div className="flex items-center gap-2">
+              <KitButton tone="icon" always onClick={() => setCount((value) => Math.max(1, value - 1))} disabled={count <= 1} aria-label={t("One fewer")}>
+                <Minus className="size-4" aria-hidden="true" />
+              </KitButton>
+              <output className="min-w-10 text-center font-display text-lg text-amber-100" aria-live="polite" data-creature-count={count}>
+                {count}
+              </output>
+              <KitButton
+                tone="icon"
+                always
+                onClick={() => setCount((value) => Math.min(CREATURE_COUNT_LIMIT, value + 1))}
+                disabled={count >= CREATURE_COUNT_LIMIT}
+                aria-label={t("One more")}
+              >
+                <Plus className="size-4" aria-hidden="true" />
+              </KitButton>
+              <span className="text-xs text-stone-400">{tp("{count} {name} against the party", "{count} of {name} against the party", { count, name: creature.name })}</span>
+            </div>
+          </fieldset>
+        ) : null}
 
         {encounter?.setup?.length ? (
           <div className="rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-50" data-testid="test-fight-setup">
@@ -270,7 +342,7 @@ export function TestFightSheet({
             () => setWho("stand-ins"),
             t("The stand-in party"),
             standIns
-              ? tp("{count} hero at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", "{count} heroes at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", { count: standIns.size, level: standIns.level, classes: listed(standIns.classes, t("and")) })
+              ? tp("{count} hero at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", "{count} heroes at level {level}, the party this workshop is built for: {classes}. Built by the rules when the test starts.", { count: standIns.size, level: standIns.level, classes: listed(standIns.classes.map((id) => classDisplayNameFor(id, t.locale) || id), t("and")) })
               : t("The party this workshop is built for, built by the rules when the test starts."),
           )}
           {radio(
@@ -333,6 +405,29 @@ export function TestFightSheet({
             </p>
           </fieldset>
         ) : null}
+
+        {simOffer ? (
+          <fieldset className="space-y-2" data-testid="test-fight-condition">
+            <legend className={legend}>{t("How they start")}</legend>
+            {radio("test-fight-condition", condition === "fresh", () => setCondition("fresh"), t("Fresh"), t("Every hit point, spell slot and use in hand, as the first fight of the day."))}
+            {radio(
+              "test-fight-condition",
+              condition === "rested",
+              () => setCondition("rested"),
+              t("After a short rest"),
+              t("One fight behind them: three quarters of their hit points, a third of their spell slots spent, short-rest features back."),
+            )}
+            {radio(
+              "test-fight-condition",
+              condition === "worn",
+              () => setCondition("worn"),
+              t("Worn down"),
+              t("Two or three fights in with no rest: half their hit points, two thirds of their slots and uses spent."),
+            )}
+          </fieldset>
+        ) : null}
+
+        <FightSimReadout workshopId={workshopId} request={simRequest} />
 
         {/* Who runs it is a question only where an AI DM could; with none,
             the author does, and the note says so. */}

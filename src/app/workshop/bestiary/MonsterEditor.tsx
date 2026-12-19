@@ -2,7 +2,7 @@
 
 import { PrintedBlockView } from "@/app/workshop/bestiary/PrintedBlockView";
 import { Loader2 } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { DetailGroup } from "@/app/create-campaign/fields";
 import { monsterFoldSummary, type MonsterFold } from "@/app/workshop/bestiary/monster-folds";
 import { cn } from "@/lib/cn";
@@ -30,7 +30,10 @@ import {
 import { CR_CHOICES } from "@/app/workshop/bestiary/types";
 import { AbilitiesEditor, RegenerationEditor, RoutineEditor } from "@/app/workshop/bestiary/BlockActionFields";
 import { SpellcastingEditor } from "@/app/workshop/bestiary/SpellcastingFields";
+import { OriginBar, Was, type MonsterPast } from "@/app/workshop/bestiary/OriginBar";
 import { BorrowParts } from "@/app/workshop/bestiary/BorrowParts";
+import { isPlainRecipe } from "@/lib/bestiary/adjust-logic";
+import { changesFrom, type MonsterChange } from "@/lib/bestiary/origin-logic";
 import { useLocale, useT } from "@/lib/locale";
 
 const CR_OPTIONS = CR_CHOICES.map((cr) => ({ value: String(cr), label: crLabel(cr) }));
@@ -66,6 +69,12 @@ export function MonsterEditor({
   onDesc,
   onSave,
   layout = "inline",
+  past,
+  onPast,
+  fresh = false,
+  onDiscard,
+  campaignId,
+  versions,
 }: {
   draft: MonsterDraft;
   desc: string;
@@ -76,10 +85,37 @@ export function MonsterEditor({
   onDesc: (desc: string) => void;
   onSave: () => void;
   layout?: "inline" | "sheet";
+  // What it was copied from and the adjustments on it.
+  past: MonsterPast;
+  onPast: (past: MonsterPast) => void;
+  // A copy not kept yet: Save puts it on the shelf.
+  fresh?: boolean;
+  onDiscard?: () => void;
+  // The workshop or table it is edited in, whose text model may be asked.
+  campaignId?: string;
+  // The way back to what it was before a save.
+  versions?: ReactNode;
 }) {
   const sheet = layout === "sheet";
   const t = useT();
   const locale = useLocale();
+  const changes = useMemo(() => (past.origin ? changesFrom(draft, past.origin) : []), [draft, past.origin]);
+  const putBack = (change: MonsterChange) => onDraft(change.reset(draft));
+  const was = (id: string) => <Was changes={changes} id={id} onReset={putBack} />;
+  const originBar = (
+    <OriginBar
+      draft={draft}
+      past={past}
+      changes={changes}
+      onChange={(next, nextPast) => {
+        onDraft(next);
+        if (nextPast) onPast(nextPast);
+      }}
+      onLook={onDesc}
+      campaignId={campaignId}
+    />
+  );
+  const printedBlock = <PrintedBlockView draft={draft} sourced={past.origin !== null} adjusted={past.origin !== null && !isPlainRecipe(past.adjust)} />;
   const setStats = (patch: Partial<MonsterDraft["stats"]>) =>
     onDraft({ ...draft, stats: { ...draft.stats, ...patch } });
   const [openFolds, setOpenFolds] = useState<ReadonlySet<MonsterFold>>(new Set());
@@ -148,29 +184,42 @@ export function MonsterEditor({
             options={CR_OPTIONS}
           />
         </span>
+        {was("cr")}
       </Field>
-      <NumberField label={t("AC")} value={draft.stats.ac} min={1} max={30} onChange={(ac) => setStats({ ac })} />
-      <NumberField
-        label={t("Hit points")}
-        value={draft.stats.maxHp}
-        min={1}
-        max={2000}
-        onChange={(maxHp) => setStats({ maxHp })}
-      />
-      <NumberField
-        label={t("Swings")}
-        value={draft.stats.attacksPerTurn ?? 1}
-        min={1}
-        max={MAX_SWINGS}
-        onChange={(attacksPerTurn) => setStats({ attacksPerTurn })}
-      />
-      <NumberField
-        label={t("Dex mod")}
-        value={draft.stats.dexMod}
-        min={-5}
-        max={10}
-        onChange={(dexMod) => setStats({ dexMod })}
-      />
+      <div>
+        <NumberField label={t("AC")} value={draft.stats.ac} min={1} max={30} onChange={(ac) => setStats({ ac })} />
+        {was("ac")}
+      </div>
+      <div>
+        <NumberField
+          label={t("Hit points")}
+          value={draft.stats.maxHp}
+          min={1}
+          max={2000}
+          onChange={(maxHp) => setStats({ maxHp })}
+        />
+        {was("maxHp")}
+      </div>
+      <div>
+        <NumberField
+          label={t("Swings")}
+          value={draft.stats.attacksPerTurn ?? 1}
+          min={1}
+          max={MAX_SWINGS}
+          onChange={(attacksPerTurn) => setStats({ attacksPerTurn })}
+        />
+        {was("attacksPerTurn")}
+      </div>
+      <div>
+        <NumberField
+          label={t("Dex mod")}
+          value={draft.stats.dexMod}
+          min={-5}
+          max={10}
+          onChange={(dexMod) => setStats({ dexMod })}
+        />
+        {was("dexMod")}
+      </div>
     </div>
   );
 
@@ -231,11 +280,17 @@ export function MonsterEditor({
           className={ui.btnPrimary}
         >
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : null}
-          {t("Save the block")}
+          {fresh ? t("Keep it") : t("Save the block")}
         </button>
+        {fresh && onDiscard ? (
+          <button type="button" disabled={busy} onClick={onDiscard} className={ui.btnSecondary}>
+            {t("Discard")}
+          </button>
+        ) : null}
         <span className="text-[11px] text-stone-500">
-          {t("Saving recalculates the rating from what is on screen.")}
+          {fresh ? t("Not in your bestiary until you keep it.") : t("Saving recalculates the rating from what is on screen.")}
         </span>
+        {versions}
       </div>
     </>
   );
@@ -243,6 +298,7 @@ export function MonsterEditor({
   if (sheet) {
     return (
       <div className="flex flex-col gap-4">
+        {originBar}
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-6">
           <div className="flex flex-col gap-3">
             <SectionHead title={t("The block")} glyph="system-bestiary" className="mb-0" />
@@ -252,7 +308,7 @@ export function MonsterEditor({
             <SaveEditor draft={draft} onChange={onDraft} />
             {actionsFold}
             {spellcastingFold}
-            <PrintedBlockView draft={draft} />
+            {printedBlock}
           </div>
           <div className="flex flex-col gap-3">
             <SectionHead title={t("Catalogue and defences")} glyph="rest-ac" className="mb-0" />
@@ -273,6 +329,7 @@ export function MonsterEditor({
 
   return (
     <div className="flex flex-col gap-3 border-t border-stone-800 p-3">
+      {originBar}
       <SectionHead title={t("The block")} glyph="system-bestiary" className="mb-0" />
       {coreStats}
       <AbilityScores draft={draft} onChange={onDraft} />
@@ -285,7 +342,7 @@ export function MonsterEditor({
       {spellcastingFold}
       {regenerationFold}
       {sensesFold}
-      <PrintedBlockView draft={draft} />
+      {printedBlock}
       {extraDamage}
       {description}
       {rating}

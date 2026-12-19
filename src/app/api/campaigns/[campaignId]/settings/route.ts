@@ -2,6 +2,8 @@ import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { campaignSeats, setDmMode, updateGameSettings } from "@/lib/db/campaigns";
 import { isPrimaryDm, narratorIsAi } from "@/lib/dm/viewer";
 import { NO_STORYTELLER_MESSAGE, storyConfigured, storytellerConfigured } from "@/lib/capabilities";
+import { isCustomThemeChoice } from "@/lib/custom-themes/client";
+import { campaignThemeLook } from "@/lib/db/custom-themes";
 import { gameSettingsSchema } from "@/lib/schemas/game-settings";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
 import { publishPersisted } from "@/lib/events";
@@ -36,6 +38,12 @@ export async function PATCH(
   // Only the settings the body named are written back, so a change that lands
   // between the read above and the write below keeps its value.
   const sent = new Set(Object.keys(raw as object));
+
+  // A player-made theme has to be one of this campaign's own. One from a
+  // workshop comes in through the theme route, which brings its copy.
+  if (sent.has("appearanceTheme") && isCustomThemeChoice(parsed.data.appearanceTheme) && !campaignThemeLook({ id: campaignId, gameSettings: parsed.data })) {
+    return Response.json({ error: "That theme is not one of this campaign's." }, { status: 400 });
+  }
 
   // dmMode does not go through the generic merge: the DM seat is an invariant
   // of the mode (setDmMode keeps them in step), and a seat change is news the
@@ -87,7 +95,10 @@ export async function PATCH(
   if (!gameSettings) {
     return Response.json({ error: "Campaign not found." }, { status: 404 });
   }
-  publishPersisted(campaignId, "campaign_updated", { gameSettings });
+  publishPersisted(campaignId, "campaign_updated", {
+    gameSettings,
+    ...(sent.has("appearanceTheme") ? { customTheme: campaignThemeLook({ id: campaignId, gameSettings }) } : {}),
+  });
   // Wait for the table switched off or its time shortened: posts it held
   // are answered now rather than at the next post, and every seat is told.
   if (sent.has("waitForTable") || sent.has("waitForTableSeconds")) {

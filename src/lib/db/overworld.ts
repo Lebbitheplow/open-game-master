@@ -48,7 +48,9 @@ const enT = (key: string, vars?: Record<string, string | number>) => translate("
 // a bigger one (src/lib/overworld/places.ts) gets no anchor of its own: the
 // region map shows its place.
 
-export type OverworldPin = { id: string; x: number; y: number; label: string };
+// `hidden`: a pin only whoever runs the story sees (overworldView), shown
+// to the players when the GM is ready: the lair the party has not heard of.
+export type OverworldPin = { id: string; x: number; y: number; label: string; hidden?: true };
 
 export type OverworldMap = {
   campaignId: string;
@@ -437,14 +439,26 @@ export function setOverworldNotes(campaignId: string, notes: string, realmId: st
   return { ...map, notes: trimmed };
 }
 
-export function setOverworldPins(campaignId: string, pins: OverworldPin[], realmId: string = HOME_REALM): OverworldMap {
+// A pin sent with no word on `hidden` keeps the one it had: an app from
+// before hidden pins sends the list back without the field, and read as
+// "shown" every hidden pin it touched went to the players.
+export function setOverworldPins(
+  campaignId: string,
+  pins: Array<Omit<OverworldPin, "hidden"> & { hidden?: boolean }>,
+  realmId: string = HOME_REALM,
+): OverworldMap {
   const map = getOverworld(campaignId, realmId);
-  const cleaned = pins.slice(0, 40).map((pin) => ({
-    id: pin.id || crypto.randomUUID(),
-    x: Math.min(map.width - 1, Math.max(0, Math.round(pin.x))),
-    y: Math.min(map.height - 1, Math.max(0, Math.round(pin.y))),
-    label: String(pin.label ?? "").slice(0, 60),
-  }));
+  const wasHidden = new Set(map.pins.filter((pin) => pin.hidden).map((pin) => pin.id));
+  const cleaned: OverworldPin[] = pins.slice(0, 40).map((pin) => {
+    const hidden = pin.hidden ?? (Boolean(pin.id) && wasHidden.has(pin.id));
+    return {
+      id: pin.id || crypto.randomUUID(),
+      x: Math.min(map.width - 1, Math.max(0, Math.round(pin.x))),
+      y: Math.min(map.height - 1, Math.max(0, Math.round(pin.y))),
+      label: String(pin.label ?? "").slice(0, 60),
+      ...(hidden ? { hidden: true as const } : {}),
+    };
+  });
   updateMap(campaignId, map.realmId, "pins_json = ?", [JSON.stringify(cleaned)]);
   return { ...map, pins: cleaned };
 }
@@ -522,7 +536,8 @@ export function overworldView(campaignId: string, secrets: boolean, realmId?: st
       width: map.width,
       height: map.height,
       terrain: map.terrain,
-      pins: map.pins,
+      // A hidden pin is whoever runs the story's alone (OverworldPin).
+      pins: secrets ? map.pins : map.pins.filter((pin) => !pin.hidden),
       partyXy: map.partyXy,
       params: map.params,
       paths: map.paths,

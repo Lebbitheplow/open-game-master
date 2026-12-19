@@ -150,6 +150,9 @@ export function createBattleMapForEncounter(
   // Rows on the party's side (the NPCs it travels with,
   // src/lib/dm/party-npcs-fight.ts): they stand among the party.
   allies: EncounterEnemy[] = [],
+  // Enemies whose tokens go down hidden from the players, written with the
+  // board so no seat is shown them first (start_encounter's hidden).
+  hiddenIds: ReadonlySet<string> = new Set(),
 ): { map: BattleMap; formation: string; distance?: string; building?: string } | null {
   const location = getCurrentLocation(campaign.id);
   const askedTiles = distanceFeet ? Math.max(1, Math.round(distanceFeet / TILE_FEET)) : undefined;
@@ -218,6 +221,7 @@ export function createBattleMapForEncounter(
         refId: enemy.id,
         name: enemy.displayName,
         spot: enemySpots[index],
+        ...(hiddenIds.has(enemy.id) ? { hidden: true } : {}),
       })),
       ...allies.flatMap((ally, index) => {
         const spot = allySpots[index] ?? partySpots[partySpots.length - 1];

@@ -11,6 +11,7 @@ import {
   insertSceneChunks,
   listSceneChunksForChapters,
   listSceneChunksMissingVectors,
+  listSceneChunkTexts,
   setSceneChunkEmbedding,
 } from "@/lib/db/scene-chunks";
 import { getDatabase } from "@/lib/db/core";
@@ -18,10 +19,12 @@ import { bufferToVector, cosine, embed, similarityOf, vectorToBuffer } from "@/l
 import { chunkScenes } from "@/lib/dm/scene-logic";
 import {
   applyMmr,
+  chaptersOfBestScenes,
   computeIdf,
   fuseRanked,
   fuseRRF,
   lexicalScore,
+  lexicalScores,
   rankByFusion,
 } from "@/lib/dm/fusion-logic";
 import {
@@ -35,9 +38,11 @@ import { listNpcs } from "@/lib/db/npcs";
 // The semantic memory index. Chapter close hands each sealed chapter here:
 // its transcript is chunked into verbatim scenes, embedded on the CPU, and
 // stored; the chapter summary gets its own embedding for phase-1 picking.
-// Recall then runs two-phase: cosine over chapter-summary embeddings picks
-// the likely chapters, cosine over their scene rows returns the verbatim
-// spans. All brute-force JS over a few thousand 384-dim vectors, sub-10ms.
+// Recall then runs two-phase: the chapter summaries, by words and by cosine,
+// pick the likely chapters, the transcript's own words add the chapters whose
+// scenes say what the query says, and the scenes of those chapters, by words
+// and by cosine again, return the verbatim spans. All brute-force JS over a
+// few thousand scenes.
 
 // Counts what the server recorded inside each scene's seq range, so
 // importance is read off the record rather than inferred from the prose.
@@ -233,6 +238,9 @@ export type RecalledScene = {
 };
 
 const PHASE1_CHAPTERS = 3;
+// The chapters the transcript's own words may add to those the summaries
+// picked.
+const PHASE1_NAMED_CHAPTERS = 3;
 const PHASE2_SCENES = 3;
 // Scene chunks are cut from a continuous transcript, so pull a wider fused
 // set and let MMR thin it: without that, the three best matches for "the
@@ -244,6 +252,16 @@ const MMR_LAMBDA = 0.7;
 // cosine (src/lib/dm/fusion-logic.ts). Phase 1 picks the likely chapters from
 // their title and summary, phase 2 returns verbatim scenes from those
 // chapters, diversified by MMR.
+//
+// A summary is a few sentences about a chapter, and most of what was said in
+// it is not there: the tavern the party slept at in chapter 3, a stranger
+// named once. Asked for by name forty chapters on, no summary held the word
+// and the vectors do not tell one invented name from another, so phase 1
+// picked three other chapters and the scene was never read. Phase 1 therefore
+// also reads every scene for the query's words, and the chapters of the best
+// of them join the summaries' picks: the best word matches in the campaign
+// always reach phase 2. With three chapters or fewer every scene is read
+// already.
 //
 // Both phases degrade cleanly: an unavailable embedder or a NULL embedding
 // simply removes the semantic ranking and leaves the lexical one, which is
@@ -282,12 +300,22 @@ export async function searchScenes(
     })),
     { limit: PHASE1_CHAPTERS },
   );
-  if (!pickedIds.length) {
+  const chapterIndexById = new Map(chapters.map((row) => [row.id, row.index]));
+  let namedIds: string[] = [];
+  if (chapters.length > PHASE1_CHAPTERS) {
+    const transcript = listSceneChunkTexts(campaignId).filter((scene) => chapterIndexById.has(scene.chapterId));
+    const scores = lexicalScores(trimmed, transcript.map((scene) => scene.text), language);
+    namedIds = chaptersOfBestScenes(
+      transcript.map((scene, index) => ({ chapterId: scene.chapterId, score: scores[index] })),
+      PHASE1_NAMED_CHAPTERS,
+    );
+  }
+  const chapterIds = [...new Set([...pickedIds, ...namedIds])];
+  if (!chapterIds.length) {
     return [];
   }
-  const chapterIndexById = new Map(chapters.map((row) => [row.id, row.index]));
 
-  const scenes = listSceneChunksForChapters(campaignId, pickedIds);
+  const scenes = listSceneChunksForChapters(campaignId, chapterIds);
   if (!scenes.length) {
     return [];
   }

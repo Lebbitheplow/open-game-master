@@ -15,6 +15,7 @@ import { isWorkshopRow, rowName, type RowItem } from "@/lib/srd/item-row";
 import { armorSpellings, SRD_ARMOR } from "@/lib/srd/armor-table";
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import { infusionGearDef, replicaOf } from "@/lib/srd/infusions";
+import type { CheckAbout } from "@/lib/dm/roll-about";
 
 // Extra dice a magic weapon adds to a hit. `type` "weapon" is the weapon's
 // own damage type; `vs` limits it to those creature types, `notVs` keeps it
@@ -113,12 +114,32 @@ export type ChargeRule = {
   overuseSave?: { ability: "str" | "dex" | "con" | "int" | "wis" | "cha"; dc: number };
 };
 
+// What an item's own text gives an ability check (scripts/lib/
+// magic-item-checks.mjs reads it, src/lib/srd/item-check-riders.ts applies
+// it): advantage, disadvantage or a bonus, on checks of these skills or
+// abilities (neither: every check), only where the check is about what the
+// key names (src/lib/srd/roll-keys.ts). `initiative`: a roll for initiative.
+export type ItemCheckRider = {
+  skills?: string[];
+  abilities?: string[];
+  advantage?: true;
+  disadvantage?: true;
+  bonus?: number;
+  initiative?: true;
+  about?: CheckAbout;
+  creatures?: string[];
+  terrains?: string[];
+};
+
 export type GearDef = {
   name: string;
   match: string;
   slugs?: string[];
   aliases?: string[];
   requiresAttunement: boolean;
+  // Works from the pack ("While it is on your person").
+  carried?: boolean;
+  checks?: ItemCheckRider[];
   // `any`: the family the SRD's entry names ("any sword", "medium or
   // heavy"), when the item may be built on more than one base; `name` is
   // the one it is built on when nothing says which.

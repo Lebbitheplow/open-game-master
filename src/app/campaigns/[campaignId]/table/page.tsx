@@ -29,7 +29,7 @@ import { TableStandby } from "@/app/campaigns/[campaignId]/TableStandby";
 export default function TablePage({ params }: { params: Promise<{ campaignId: string }> }) {
   const t = useT();
   const { campaignId } = use(params);
-  const { state, refreshBattleMap, markFxPlayed, markCameraDone, markTitleCardShown, markScareDone, playSting } = useCampaignStream(campaignId);
+  const { state, refreshBattleMap, markFxPlayed, markCameraDone, markTitleCardShown, markScareDone, playSting } = useCampaignStream(campaignId, { tableView: true });
   // The view fills the window once it is up, and the layout's backdrop rests
   // behind it (src/lib/backdrop-cover.ts); its loading and error states do not.
   useCoversBackdrop(!state.loading && !state.error && Boolean(state.campaign) && Boolean(state.me));

@@ -413,6 +413,40 @@ button:hover > .rail-glyph { filter: none; opacity: 1; }
   color: var(--color-amber-300);
 }
 
+/* ---- Suggest out of a fight (issue 1410, SceneSuggest.tsx) ---- */
+
+/* The button wears a mode pill's shape, so it belongs to the row, with gold
+   ink that says it is not one of the modes. The drafts file in one after
+   another, as the Hand's picks do. */
+.session-suggest { padding-left: 0.3rem; color: var(--color-amber-200); border-color: rgba(212, 171, 58, 0.35); }
+.session-suggest:focus-visible,
+.session-idea:focus-visible { outline: 2px solid var(--color-amber-400, #fbbf24); outline-offset: 2px; }
+.session-ideas { animation: fade-up var(--dur-move) var(--ease-settle) both; }
+.session-idea-row {
+  animation: session-idea-in var(--dur-move) var(--ease-settle) backwards;
+  animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+}
+@keyframes session-idea-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.session-idea {
+  transition: border-color var(--dur-quick) var(--ease-snap), background-color var(--dur-quick) var(--ease-snap), scale var(--dur-quick) var(--ease-snap);
+}
+.session-idea:is(:hover, :focus-visible) { border-color: rgba(212, 171, 58, 0.75); background-color: rgba(41, 34, 71, 0.7); }
+.session-idea:active { scale: 0.98; }
+@media (prefers-reduced-motion: reduce) {
+  .session-ideas, .session-idea-row { animation: none; }
+  .session-idea { transition: none; scale: none; }
+}
+html[data-theme="light"] .session-suggest { color: #6f500f; }
+html[data-theme="light"] .session-ideas { background: rgba(255, 250, 235, 0.94); border-color: #a6842a; }
+html[data-theme="light"] :is(.session-ideas-title, .session-idea-label) { color: #6b4f12; }
+html[data-theme="light"] .session-idea-text { color: #44403c; }
+html[data-theme="light"] .session-ideas-hint { color: #57534e; }
+html[data-theme="light"] .session-idea { background: rgba(255, 252, 240, 0.9); border-color: rgba(120, 100, 60, 0.5); }
+html[data-theme="light"] .session-idea:is(:hover, :focus-visible) { background: #fff6da; border-color: #8a6514; }
+
 /* ---- Day theme: parchment plates instead of night glass ---- */
 html[data-theme="light"] .session-cluster,
 html[data-theme="light"] .session-banner,

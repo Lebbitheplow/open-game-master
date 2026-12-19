@@ -1,5 +1,6 @@
 "use client";
 
+import { hasMessage } from "@/lib/i18n/translate";
 import { Star } from "lucide-react";
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { SpellBook, type SpellTile } from "@/components/sheet/SpellBook";
@@ -63,7 +64,8 @@ export function SpellsGearStep({
   const purse = purseViewFor(t, {
     purse: derived.purse,
     keepsStoredGear: state.keepsStoredGear,
-    backgroundName: background ? contentName("backgrounds", background.name, locale) : "chosen",
+    backgroundId: background?.id,
+    backgroundName: background?.name ?? "chosen",
     backgroundPurse: background?.purse ?? 0,
     classId: klass?.id ?? "",
     className: klass ? contentName("classes", klass.name, locale) : "character",
@@ -520,7 +522,7 @@ export function SpellsSection({
   function addSuggested() {
     setLimitNote("");
     setSwap(null);
-    const fill = fillSpells({ fields: { cantrips, spells, bookPrepared }, derived, klass, spellPool: listRule.spellPool });
+    const fill = fillSpells({ fields: { cantrips, spells, bookPrepared }, derived, klass, spellPool: listRule.spellPool, t, locale });
     if (fill?.patch.cantrips) setCantrips(fill.patch.cantrips);
     if (fill?.patch.spells) setSpells(fill.patch.spells);
     if (fill?.patch.bookPrepared) setBookPrepared(fill.patch.bookPrepared);
@@ -850,10 +852,11 @@ export function SpellsSection({
               question={swapQuestion(
                 swap,
                 swap.kind === "cantrip" ? t("Cantrips full", { context: "sheet.spells.cantripsFull" }) : swap.kind === "prepared" ? t("Prepared list full") : listFullText,
+                t,
               )}
               candidates={candidatesFor(swap.kind, swap.name)}
               into={swap.name}
-              label={(name) => displayName(pack, "spells", name)}
+              label={(name) => contentName("spells", displayName(pack, "spells", name), locale)}
               onSwap={doSwap}
               onCancel={cancelSwap}
             />
@@ -935,7 +938,9 @@ function SpellDeskHeader({
                 <GameTerm id="spell_slot">{t("Slots")}</GameTerm>
               </dt>
               <dd className="text-amber-100">
-                {numbers.slots.map((slot) => `${slot.label} ${slot.max}`).join(", ")}
+                {/* Its own context: "level {level}" is in every catalog, and French
+                    read "niveau 1 4, niveau 2 3" where it read "1st 4, 2nd 3". */}
+                {numbers.slots.map((slot) => `${hasMessage(t.locale, "level {level}", "builder.spell-slot") ? t("level {level}", { level: slot.level, context: "builder.spell-slot" }) : slot.label} ${slot.max}`).join(", ")}
               </dd>
             </div>
           ) : null}

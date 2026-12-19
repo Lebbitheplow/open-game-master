@@ -51,7 +51,7 @@ import type { LoreTrace } from "@/lib/dm/world-lore-logic";
 import { renderWorldArcsForPrompt } from "@/lib/dm/world-arc-logic";
 import { renderFactsForPrompt, type FactLike } from "@/lib/dm/fact-logic";
 import { companionCapabilityCue } from "@/lib/dm/companion-question";
-import { MOMENT_INSTRUCTION, splitAtMoment, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
+import { MOMENT_INSTRUCTION, splitAtMoment, THIS_FIGHT_HEADING, THIS_MOMENT_HEADING, THIS_TURN_HEADING } from "@/lib/prompt-boundary";
 import { closingVarietyNote, repeatedClosing, repeatedSpeech, speechVarietyNote, withoutLineLabels } from "@/lib/dm/narration-tidy-logic";
 import { isNarration, isOocAnswer, saidAloud } from "@/lib/dm/ooc-question";
 import { companionMode } from "@/lib/dm/companion-tools";
@@ -287,6 +287,9 @@ export type DmGameState = {
   // and the fled, with the id that brings one back as they are (issue #667,
   // src/lib/dm/foe-return.ts foesAboutBlock). Empty when nobody is.
   foesAbout?: string;
+  // What an exploring board keeps from the players (board-secrets.ts
+  // sceneSecretsLine). Empty when it keeps nothing.
+  boardSecrets?: string;
   recentRolls: StoredRoll[];
   storySummary: string;
   // The newest message the chapter summaries or the rolling summary cover;
@@ -298,9 +301,9 @@ export type DmGameState = {
   // agent program's rendering (src/lib/harness/render.ts) moves that part
   // itself, so its prompt leaves it in the system message.
   momentAfterHistory?: boolean;
-  // A chat model reads the rules (and a fight's rules) as the system message
-  // and the game state from THIS_TURN_HEADING on as a user message before
-  // the transcript, in the same order as before. llama-server keeps a hybrid
+  // A chat model reads the rules as the system message, a fight's rules as
+  // the message after them (issue 1401), and the game state from
+  // THIS_TURN_HEADING on as a user message before the transcript. llama-server keeps a hybrid
   // model's cache (Qwen3.5 and 3.6) or a sliding-window one's (Gemma) only
   // where a message starts, and the state changes every turn: inside the
   // system message it made each turn read the whole prompt again, 40K
@@ -1267,6 +1270,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     }
     sections.push(lines.join("\n"));
   }
+  if (state.boardSecrets) {
+    sections.push(state.boardSecrets);
+  }
   if (state.encounter) {
     const encounter = state.encounter;
     const lines: string[] = [];
@@ -1888,7 +1894,7 @@ export const requestPlayerInputTool = {
 const sceneProperty = {
   type: "string",
   enum: sceneIds(),
-  description: "What kind of place this is, for its sound, battle map, picture and light. Set it when the party arrives somewhere new.",
+  description: "Place kind on arrival for sound, map, picture and light.",
 } as const;
 
 // What both location tools write about a place, worded once.
@@ -1896,17 +1902,17 @@ const layoutProperties = {
   layoutDescription: {
     type: "string",
     description:
-      "Floor plan from above: rooms, exits, landmarks, where each lies. 2-5 sentences.",
+      "Map rooms, exits and landmarks from above in 2-5 sentences.",
   },
   connections: {
     type: "array",
     items: { type: "string" },
-    description: "Names of adjacent or reachable locations.",
+    description: "Reachable place names.",
   },
   visionClear: {
     type: "boolean",
     description:
-      "True when the party can see the area well enough to map it (not darkness, fog, or blindness).",
+      "Can the party see enough to map it?",
   },
 } as const;
 
@@ -1915,13 +1921,13 @@ export const movePartyTool = {
   function: {
     name: "move_party",
     description:
-      "Move the party to a location (creates it if new). Call it whenever the party's whereabouts change, including the opening scene.",
+      "Move the party on every arrival, including the opening scene.",
     parameters: {
       type: "object",
       additionalProperties: false,
       properties: {
         ...waypointProperty,
-        name: { type: "string", description: "Short place name (The Rusted Flagon)." },
+        name: { type: "string", description: "Short place name." },
         ...layoutProperties,
         scene: sceneProperty,
         partOf: {
@@ -2066,7 +2072,7 @@ export const updateLocationTool = {
   function: {
     name: "update_location",
     description:
-      "Revise the current location's layout or connections after the party learns more about it.",
+      "Update the current map as the party learns more.",
     parameters: {
       type: "object",
       additionalProperties: false,
@@ -2117,25 +2123,28 @@ function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: st
     );
   }
   const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null, state.setting);
-  const fightRules = state.encounter
-    ? `${encounterRulesText(tracksAmmunition(state.campaign), state.ruleContext ?? null)}\n${fightNarrationRule(state.campaign.gameSettings?.narrationLength)}`
-    : "";
+  const fightRules = state.encounter ? fightRulesText(state.campaign, state.ruleContext ?? null) : "";
   return { dmSystem, fightRules };
 }
 
-function rulesAhead(dmSystem: string, turnAt: number, fightRules: string): string {
-  return [dmSystem.slice(0, turnAt).trimEnd(), fightRules].filter(Boolean).join("\n\n");
+// A fight's own rules, for every turn while it lasts. A chat model reads them
+// as a message of their own after the rules (stateAfterRules), and a turn
+// whose fight began after its prompt was built reads them once at the end of
+// its conversation (src/lib/dm/turn.ts).
+export function fightRulesText(campaign: Campaign, ruleContext: RuleContext | null = null): string {
+  return `${THIS_FIGHT_HEADING}\n${encounterRulesText(tracksAmmunition(campaign), ruleContext)}\n${fightNarrationRule(campaign.gameSettings?.narrationLength)}`;
 }
 
 // A turn's first message when its state rides after the rules
 // (stateAfterRules), built the way buildDmMessages builds it: a server that
 // caches the prompt's start keeps everything up to the next message from one
 // turn to the next, and src/lib/dm/turn-warmup.ts sends it ahead when it
-// changes. Null when the rules have no turn heading to split at.
-export function turnRulesMessage(state: TurnRuleState): string | null {
-  const { dmSystem, fightRules } = turnRuleParts(state);
+// changes. The same in and out of a fight: the fight's rules are the next
+// message. Null when the rules have no turn heading to split at.
+export function turnRulesMessage(state: Omit<TurnRuleState, "encounter">): string | null {
+  const { dmSystem } = turnRuleParts({ ...state, encounter: null });
   const turnAt = dmSystem.indexOf(THIS_TURN_HEADING);
-  return turnAt >= 0 ? rulesAhead(dmSystem, turnAt, fightRules) : null;
+  return turnAt >= 0 ? dmSystem.slice(0, turnAt).trimEnd() : null;
 }
 
 export function buildDmMessages(
@@ -2390,13 +2399,21 @@ export function buildDmMessages(
     ],
   };
 
-  // The fight's rules hold for every turn of the fight, so they stay with
-  // the rules in the system message (stateAfterRules).
+  // The fight's rules hold for every turn of the fight, so they ride ahead of
+  // the turn's state; but as a message of their own after the rules, not in
+  // the system message (issue 1401). The tools and the rules are the start of
+  // every request, and a narrator that keeps the prompt it read (a hosted
+  // prompt cache, llama-server's prompt reuse) read all of it again when a
+  // fight began or ended. Now the rules stay, and only what follows them is
+  // read again, which the turn's state, the next message, changes every turn
+  // anyway.
   const turnAt = state.stateAfterRules ? dmSystem.indexOf(THIS_TURN_HEADING) : -1;
   let rules = systemParts.join("\n\n");
+  let fight = "";
   let table = "";
   if (turnAt >= 0) {
-    rules = rulesAhead(dmSystem, turnAt, fightRules);
+    rules = dmSystem.slice(0, turnAt).trimEnd();
+    fight = fightRules;
     table = [dmSystem.slice(turnAt), whisperRules, gameStateBlock].filter(Boolean).join("\n\n");
   }
   let moment = "";
@@ -2413,9 +2430,10 @@ export function buildDmMessages(
   // out-of-character answer is no passage of the story.
   const saidAgain = repeatedSpeech(history.filter(isNarration).map((message) => message.content));
   const variety = [sameClosing ? closingVarietyNote(sameClosing) : "", saidAgain ? speechVarietyNote(saidAgain) : ""].filter(Boolean).join("\n\n");
-  const historyStart = (table ? 2 : 1) + (gapNote ? 1 : 0);
+  const historyStart = 1 + (fight ? 1 : 0) + (table ? 1 : 0) + (gapNote ? 1 : 0);
   const messages: ChatMessage[] = [
     { role: "system", content: rules },
+    ...(fight ? [{ role: "user" as const, content: fight }] : []),
     ...(table ? [{ role: "user" as const, content: table }] : []),
     ...(gapNote ? [{ role: "user" as const, content: gapNote }] : []),
     ...historyMessages,

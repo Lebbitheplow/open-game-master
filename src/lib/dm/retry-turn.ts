@@ -24,6 +24,7 @@ import {
   carriedDirectorBlock,
   checkRetryEligible,
   danglingToolCallIds,
+  orphanAnswersAsNews,
   retryCallIndex,
   promptOutgrown,
   rewindHaltedCall,
@@ -136,6 +137,10 @@ export function requestTurnRetry(request: RetryRequest): RetryResult {
   // A turn that burned its whole call budget resumes at the forced-narration
   // call so the retry always produces prose instead of another tool loop.
   claimed.callIndex = retryCallIndex(rewind.callIndex, MAX_MODEL_CALLS);
+  // A turn stored by an older build may hold a tool answer that names no
+  // call, which a strict backend refuses the whole request for: that is what
+  // halted it, and replayed as stored it halts the retry too (issue 1417).
+  claimed.conversation = orphanAnswersAsNews(claimed.conversation);
   // A roll card whose dice landed on the halted turn was never handed on,
   // since nothing resumes a turn that failed. It is answered as a turn that
   // resumes answers it, by the same function: a plain card with its roll, a

@@ -93,11 +93,13 @@ jobs:
 
   # The built server in a real Chromium: dialogs, scrolls, polls and
   # preferences that no static render can exercise (scripts/browser). Each
-  # runner builds, seeds and serves its own share of the scenarios.
+  # runner builds, seeds and serves its own share of the scenarios. Release
+  # 0.47.0's scenarios took shard 5 past 40 minutes while every scenario
+  # still passed (95 done when the runner was cut off), so it has 55.
   browser:
     name: browser (${{ matrix.shard }}/6)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     strategy:
       fail-fast: false
       matrix:

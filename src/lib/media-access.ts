@@ -2,6 +2,7 @@ import { getDatabase, nowIso } from "@/lib/db/core";
 import { databaseOpenCount, mediaWriteCount } from "@/lib/db/driver";
 import { isGeneratedImagePath, isUploadedImagePath, isUploadedModelPath, isUploadedPdfPath } from "@/lib/uploads";
 import { currentUsageScope, type UsageScope } from "@/lib/usage/scope";
+import { sanctuaryPortraitOwners } from "@/lib/db/sanctuary-read";
 
 // Who may open a picture or a document the server stores (audit S6).
 //
@@ -184,6 +185,15 @@ function speciesPictureOpen(readerId: string, url: string, places: string[]): bo
   return owners.some(({ user_id }) => user_id === readerId || placesOf(user_id).some((id) => mine.has(id)));
 }
 
+// Whether the reader uploaded or painted the file themselves. A sanctuary
+// portrait is hung from these alone: a picture the reader may only read
+// (a campaign's scene, a friend's species face) would otherwise open to
+// every friend of theirs through sanctuaryPortraitOpen below.
+export function ownsMedia(reader: Reader, url: string): boolean {
+  const owner = getDatabase().prepare(`SELECT user_id FROM media_files WHERE path = ?`).get(url) as { user_id: string | null } | undefined;
+  return owner?.user_id === reader.id;
+}
+
 export function mayReadMedia(reader: Reader, url: string): boolean {
   if (!isStoredMediaPath(url)) return false;
   if (reader.isAdmin) return true;
@@ -200,5 +210,21 @@ export function mayReadMedia(reader: Reader, url: string): boolean {
       if (setFor(key, fresh)?.has(url)) return true;
     }
   }
-  return speciesPictureOpen(reader.id, url, places);
+  return speciesPictureOpen(reader.id, url, places) || sanctuaryPortraitOpen(reader.id, url);
+}
+
+// A creature's portrait in a player's sanctuary is for that player's friends
+// too: they visit it there (src/app/sanctuary), and the sanctuary is no
+// campaign either shares. Only the portraits hung there.
+function sanctuaryPortraitOpen(readerId: string, url: string): boolean {
+  const db = getDatabase();
+  return sanctuaryPortraitOwners(url).some(
+    (ownerId) =>
+      ownerId === readerId ||
+      Boolean(
+        db
+          .prepare(`SELECT 1 FROM friends WHERE status = 'accepted' AND ((user_id = ? AND friend_user_id = ?) OR (user_id = ? AND friend_user_id = ?))`)
+          .get(readerId, ownerId, ownerId, readerId),
+      ),
+  );
 }

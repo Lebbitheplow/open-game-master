@@ -33,6 +33,7 @@ import { LengthNote } from "@/components/ui/LengthNote";
 import { atBottom, chronicleSignature, chronicleSystemLine, chronicleWindow } from "@/lib/chronicle-logic";
 import { textLength } from "@/lib/text-limits";
 import { questGlanceOf, type Quest } from "@/lib/dm/quest-logic";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The cinematic table ("ODM World Concepts", round 3b): the scene's own
 // painting fills the screen, the chrome shrinks to its edges, and the fight
@@ -149,7 +150,7 @@ export function InitiativeRibbon({
     const list = orderRef.current;
     const seat = turnAt >= 0 ? (list?.children[turnAt] as HTMLElement | undefined) : undefined;
     if (!list || !seat) return;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const still = prefersReducedMotion();
     list.scrollTo({ left: seat.offsetLeft - (list.clientWidth - seat.offsetWidth) / 2, behavior: still ? "auto" : "smooth" });
   }, [turnAt]);
   if (!ready) {

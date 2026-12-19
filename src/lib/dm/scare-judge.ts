@@ -45,7 +45,7 @@ type ScareReading = { scare: boolean; sound: string; picture: string };
 function systemPrompt(sounds: readonly string[]): string {
   return `${SCARE_PROMPT_START}, in any language, and answer with exactly one JSON object and nothing else: {"scare":true|false,"sound":${sounds.map((id) => `"${id}"`).join("|")},"picture":"..."}.
 scare: something frightening is suddenly there, close to the characters, in this passage: a face, a creature or a corpse bursts out, lunges, rises or appears, or a frightening creature appears and a fight with it begins in this turn. Dread, a sound, something glimpsed far away, something already gone, a fight that was already going on, or a calm scene is not a scare.
-sound: the one of those sounds that fits the moment best.
+sound: the one of those sounds that fits the moment best. Reserve roar for an eldritch moan. Use beast_roar for animals and dragon_roar for dragons.
 picture: when scare is true, one English sentence describing that moment as a picture: what is seen, where, how close. Otherwise "".`;
 }
 

@@ -33,6 +33,21 @@ const stingIds = new Set(STING_CUES.map((cue) => cue.id));
 const A = { x: 2, y: 2 };
 const B = { x: 5, y: 2 };
 
+test("elemental spells and teleportation each select their own playable sting", () => {
+  for (const [damageType, cue] of Object.entries({
+    acid: "spell_acid",
+    poison: "spell_poison",
+    psychic: "spell_psychic",
+    necrotic: "spell_dark",
+    force: "magic_cast",
+  })) {
+    assert.equal(planSpellFx({ to: B, resolution: "auto", damageType }).sting, cue);
+    assert.ok(stingIds.has(cue));
+  }
+  assert.equal(planTeleportFx({ from: A, to: B }).sting, "teleport");
+  assert.ok(stingIds.has("teleport"));
+});
+
 test("a natural 20 plans a crit with a gold tone and the crit sting", () => {
   const fx = planAttackFx({ from: A, to: B, hit: true, crit: true, damage: 14 });
   assert.equal(fx.kind, "attack");

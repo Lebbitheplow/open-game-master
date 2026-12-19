@@ -8,7 +8,7 @@
 // plain text. Pure, so scripts/test-option-descriptions.mjs can check it.
 
 export type RulesBlock =
-  | { kind: "heading"; text: string }
+  | { kind: "heading"; text: string; id?: string }
   | { kind: "paragraph"; text: string }
   | { kind: "list"; items: string[] }
   | { kind: "table"; rows: string[] };
@@ -45,15 +45,30 @@ export function parseRulesBlocks(text: string): RulesBlock[] {
     }
   };
   for (const raw of normalizeRulesText(text).split("\n")) {
-    const line = raw.trim();
+    // Published sidebars keep their paragraph boundaries in the compact reader.
+    const line = raw.trim().replace(/^(?:>\s*)+/, "");
     if (!line) {
       flush();
+      continue;
+    }
+    const separateAnchor = /^\{#([\w-]+)\}$/.exec(line);
+    if (separateAnchor) {
+      flush();
+      const previous = blocks.at(-1);
+      if (previous?.kind === "heading") previous.id = separateAnchor[1];
       continue;
     }
     const heading = /^#{1,6}\s+(.+?)\s*#*$/.exec(line);
     if (heading) {
       flush();
-      blocks.push({ kind: "heading", text: heading[1] });
+      const anchor = /\s*\{#([\w-]+)\}\s*$/.exec(heading[1]);
+      blocks.push({ kind: "heading", text: anchor ? heading[1].slice(0, anchor.index).trim() : heading[1], ...(anchor ? { id: anchor[1] } : {}) });
+      continue;
+    }
+    const anchoredCaption = /^\*\*(.+?)\s*\{#([\w-]+)\}\*\*$/.exec(line);
+    if (anchoredCaption) {
+      flush();
+      blocks.push({ kind: "heading", text: anchoredCaption[1], id: anchoredCaption[2] });
       continue;
     }
     if (line.startsWith("|")) {
@@ -80,9 +95,14 @@ export function parseRulesBlocks(text: string): RulesBlock[] {
   return blocks;
 }
 
+export function rulesTableCells(row: string): string[] {
+  return row.trim().replace(/^\|/, "").replace(/(?<!\\)\|$/, "").split(/(?<!\\)\|/).map(cell => cell.trim().replace(/\\\|/g, "|"));
+}
+
 // The text with its markdown taken out, on one line.
 export function stripMarkdown(text: string): string {
   return normalizeRulesText(text)
+    .replace(/\{#[\w-]+\}/g, "")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/^\s*(?:[-*+]|\d+[.)])\s+/gm, "")
     .replace(/\*\*/g, "")

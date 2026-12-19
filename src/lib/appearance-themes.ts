@@ -1,5 +1,6 @@
 // Visual identity is independent of brightness and the campaign's story theme.
 // This catalog is safe to import in both client components and server schemas.
+import type { CustomThemeChoice } from "@/lib/custom-themes/client";
 import type { Genre } from "@/lib/schemas/game-settings-options";
 
 export const APPEARANCE_ICONS = ["sparkles", "leaf", "church", "flame", "shield", "waves", "anvil", "eye", "snowflake", "chain", "flower", "cog", "circuit", "wrench", "lamp", "zap", "blinds", "ghost", "bone", "bot", "radiation"] as const;
@@ -11,6 +12,9 @@ export const THEME_ART_SLOTS = {
   // Optional: the bottom-left corner as painted, for a piece with an up in
   // it. Without it the lower corners are `corner` flipped top to bottom.
   cornerLower: "--theme-art-corner-lower",
+  // Optional: another lower piece for the lobby, where the page leaves room
+  // outside the frame. The theme's stylesheet says when it is shown.
+  cornerLowerLobby: "--theme-art-corner-lower-lobby",
   backdrop: "--theme-art-backdrop",
 } as const;
 export type ThemeArt = Partial<Record<keyof typeof THEME_ART_SLOTS, string>>;
@@ -38,21 +42,30 @@ export type ThemeBrightness = "dark" | "light";
 // See docs/appearance-themes.md for palette, artwork and preview requirements.
 export const APPEARANCE_THEMES = [
   {
-    id: "arcane", name: "Arcane", description: "Indigo stone, celestial brass, and amethyst fittings.", icon: "sparkles", suits: ["high_fantasy", "dark_fantasy"],
+    id: "arcane", name: "Arcane", description: "Observatory stone, celestial brass, and amethyst fittings.", icon: "sparkles", suits: ["high_fantasy", "dark_fantasy"],
     baseStyle: "celestial",
     art: {
       texture: "/assets/themes/arcane/indigo-stone-v1.webp",
-      frame: "/assets/themes/arcane/celestial-brass-frame-v1.webp",
+      frame: "/assets/themes/arcane/celestial-brass-frame-v2.webp",
       corner: "/assets/themes/arcane/astral-brass-clasp-v1.webp",
       backdrop: "/assets/themes/arcane/astral-observatory-v1.webp",
     },
+    artDay: {
+      texture: "/assets/themes/arcane/lavender-marble-v1.webp",
+      frame: "/assets/themes/arcane/sunlit-brass-frame-v2.webp",
+      corner: "/assets/themes/arcane/sunlit-brass-clasp-v1.webp",
+      backdrop: "/assets/themes/arcane/morning-observatory-v1.webp",
+    },
+    frameSlice: 12.77,
   },
   {
-    id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and silver leaf fittings.", icon: "leaf", suits: ["high_fantasy"],
+    id: "woodland", name: "Ancient Woodland", description: "Carved oak, living ivy, and moonflowers among autumn leaves.", icon: "leaf", suits: ["high_fantasy"],
+    // The slice is the rail's own painted width, so the oak fills its strip.
+    frameSlice: 11.22,
     art: {
       texture: "/assets/themes/woodland/oak-grain-v1.webp",
-      frame: "/assets/themes/woodland/ivy-oak-frame-v1.webp",
-      corner: "/assets/themes/woodland/root-silver-joint-v1.webp",
+      frame: "/assets/themes/woodland/ivy-oak-frame-v2.webp",
+      corner: "/assets/themes/woodland/autumn-moonflower-corner-v2.webp",
       backdrop: "/assets/themes/woodland/elderwood-canopy-v1.webp",
     },
   },
@@ -76,17 +89,27 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "kingdoms", name: "High Kingdoms", description: "Ivory vellum, royal blue, and illuminated heraldry.", icon: "shield", suits: ["high_fantasy"],
+    id: "kingdoms", name: "High Kingdoms", description: "Ivory vellum and gilt heraldry by day; royal blue damask by candlelight at night.", icon: "shield", suits: ["high_fantasy"],
     art: {
-      texture: "/assets/themes/kingdoms/ivory-vellum-v1.webp",
+      texture: "/assets/themes/kingdoms/royal-blue-damask-v1.webp",
       frame: "/assets/themes/kingdoms/illuminated-heraldry-frame-v1.webp",
       corner: "/assets/themes/kingdoms/wheat-rosette-gilt-scroll-v1.webp",
+      backdrop: "/assets/themes/kingdoms/candlelit-council-hall-v2.webp",
+    },
+    artDay: {
+      texture: "/assets/themes/kingdoms/ivory-vellum-v1.webp",
       backdrop: "/assets/themes/kingdoms/royal-council-hall-v1.webp",
     },
   },
   {
-    id: "tide", name: "Sunken Tide", description: "Sea-glass teal, pale driftwood, and verdigris bronze.", icon: "waves", suits: ["high_fantasy"],
+    id: "tide", name: "Sunken Tide", description: "Sea-glass teal and pale driftwood by day; soaked timber and a moonlit shrine at night.", icon: "waves", suits: ["high_fantasy"],
     art: {
+      texture: "/assets/themes/tide/soaked-driftwood-v1.webp",
+      frame: "/assets/themes/tide/kelp-soaked-timber-frame-v1.webp",
+      corner: "/assets/themes/tide/shell-moonlit-clasp-v1.webp",
+      backdrop: "/assets/themes/tide/moonlit-shrine-v1.webp",
+    },
+    artDay: {
       texture: "/assets/themes/tide/driftwood-v1.webp",
       frame: "/assets/themes/tide/kelp-driftwood-frame-v1.webp",
       corner: "/assets/themes/tide/shell-bronze-clasp-v1.webp",
@@ -130,20 +153,33 @@ export const APPEARANCE_THEMES = [
     },
   },
   {
-    id: "inferno", name: "Inferno", description: "Obsidian, black iron chain, and a crimson glow.", icon: "chain", suits: ["high_fantasy", "dark_fantasy"],
+    id: "inferno", name: "Inferno", description: "Obsidian, black iron chain, and a crimson glow at night; an ash-white waste under a red sun by day.", icon: "chain", suits: ["high_fantasy", "dark_fantasy"],
     art: {
       texture: "/assets/themes/inferno/obsidian-v1.webp",
       frame: "/assets/themes/inferno/iron-chain-frame-v1.webp",
       corner: "/assets/themes/inferno/gem-ring-corner-v1.webp",
       backdrop: "/assets/themes/inferno/brimstone-cavern-v1.webp",
     },
+    // The same ground the morning after: white ash over the black glass, a
+    // dull red sun, and crimson left only in the cracks. The iron holds.
+    artDay: {
+      texture: "/assets/themes/inferno/cracked-ash-v2.webp",
+      backdrop: "/assets/themes/inferno/ash-waste-v2.webp",
+    },
+    // The frame's rail with its spikes is 13% of its side and the corner gems
+    // reach 16%: at the default 22% the rail showed at a third of its band.
+    frameSlice: 16,
   },
   {
     id: "fey", name: "Twilight Court", description: "Dusk rose, gossamer thread, and pearl silverwork.", icon: "flower", suits: ["high_fantasy"],
+    // A plain rail of pearl silver round a channel of wine enamel; the moth
+    // and blossom sit only at the corners. The slice is the rail's own width,
+    // so no strip of bare texture is left between the rail and the panel.
+    frameSlice: 14.45,
     art: {
       texture: "/assets/themes/fey/gossamer-silk-v1.webp",
-      frame: "/assets/themes/fey/silver-stem-blossom-frame-v1.webp",
-      corner: "/assets/themes/fey/bloom-rosette-corner-v1.webp",
+      frame: "/assets/themes/fey/pearl-enamel-frame-v2.webp",
+      corner: "/assets/themes/fey/luna-moth-corner-v2.webp",
       backdrop: "/assets/themes/fey/dusk-glade-v1.webp",
     },
   },
@@ -197,16 +233,19 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "gaslight", name: "Gaslight", description: "Black iron railings, wet slate, and gas lamps burning gold in the fog.", icon: "lamp", suits: ["mystery"],
-    // The rail is one plain bar of black railing iron with a gilt line, painted
-    // in the outer 6% of the frame with a collar block at each corner that ends
-    // at 6.5%; the slice sits just past the block.
-    frameSlice: 8,
+    // The rail is a moulded bar of black cast iron with a gilt line, filling the
+    // outer 5% of the frame edge to edge: a margin beside the iron shows as a
+    // grey strip. Each side holds one riveted collar and repeats along the page.
+    // A longer side with more collars repeats too few times to fit, and the
+    // browser stretches its rivets to ovals; closer collars would show from
+    // behind the lanterns' brackets.
+    frameSlice: 5,
     // Night is the street itself: wet slate for the page and the lamps burning
     // in the fog. A street lantern has an up, so the theme paints two corner
     // pieces: one hanging from the top rail, one standing on the bottom rail.
     art: {
       texture: "/assets/themes/gaslight/wet-slate-v1.webp",
-      frame: "/assets/themes/gaslight/iron-rail-frame-v1.webp",
+      frame: "/assets/themes/gaslight/iron-rail-frame-v2.webp",
       corner: "/assets/themes/gaslight/street-lantern-lit-v4.webp",
       cornerLower: "/assets/themes/gaslight/standing-lantern-lit-v2.webp",
       backdrop: "/assets/themes/gaslight/lamplit-street-v1.webp",
@@ -215,8 +254,8 @@ export const APPEARANCE_THEMES = [
     // for the page, the lanterns unlit, the terraces fading into white fog.
     artDay: {
       texture: "/assets/themes/gaslight/fog-stone-v1.webp",
-      corner: "/assets/themes/gaslight/street-lantern-unlit-v4.webp",
-      cornerLower: "/assets/themes/gaslight/standing-lantern-unlit-v2.webp",
+      corner: "/assets/themes/gaslight/street-lantern-unlit-v5.webp",
+      cornerLower: "/assets/themes/gaslight/standing-lantern-unlit-v3.webp",
       backdrop: "/assets/themes/gaslight/fog-morning-street-v1.webp",
     },
   },
@@ -328,16 +367,17 @@ export const APPEARANCE_THEMES = [
   },
   {
     id: "meltdown", name: "Meltdown", description: "Shelter pipes splitting under peeling paint, with the reactor's green glow in every crack.", icon: "radiation", suits: ["post_apocalyptic"],
-    // Each rail is one fat shelter pipe, its grey-blue enamel peeling to
-    // rust, split in long cracks that glow green and drip. Each corner is the
-    // pipe's own elbow, painted in the frame, so the theme has no corner
-    // piece. The slice falls through the middle of the clamp beside each
-    // elbow, at 17.5% of the side, so two half clamps meet as one where the
-    // rail repeats.
-    frameSlice: 17.5,
+    // Each rail is one round shelter pipe in worn hazard stripes, which repeat
+    // by nature. It runs into the flange of a corner piece: a joint burst open
+    // on the reactor's green above, a downspout pouring it out below.
+    // Those pieces carry the corners, so the frame's own are empty.
+    frameSlice: 8.15,
     art: {
       texture: "/assets/themes/meltdown/dark-concrete-v1.webp",
-      frame: "/assets/themes/meltdown/leaking-pipe-frame-v1.webp",
+      frame: "/assets/themes/meltdown/hazard-pipe-frame-v2.webp",
+      corner: "/assets/themes/meltdown/burst-joint-corner-v1.webp",
+      cornerLower: "/assets/themes/meltdown/downspout-corner-v1.webp",
+      cornerLowerLobby: "/assets/themes/meltdown/downspout-outfall-v1.webp",
       backdrop: "/assets/themes/meltdown/reactor-corridor-dark-v1.webp",
     },
     // The same corridor with the strip lights on: pale enamel walls, and the
@@ -355,8 +395,8 @@ export type AppearanceTheme = (typeof APPEARANCE_THEMES)[number]["id"];
 // ships (the campaign page's script budget had no room for fourteen paths).
 export const themeStylesheet = (id: string) => `src/app/styles/themes/${id}.css`;
 export const themeProvenance = (id: string) => `public/assets/themes/${id}/art-provenance.json`;
-export type AppearanceChoice = "campaign" | AppearanceTheme;
-export type CampaignAppearance = "genre" | AppearanceTheme;
+export type AppearanceChoice = "campaign" | AppearanceTheme | CustomThemeChoice;
+export type CampaignAppearance = "genre" | AppearanceTheme | CustomThemeChoice;
 export const APPEARANCE_THEME_IDS = APPEARANCE_THEMES.map((theme) => theme.id);
 
 export function appearanceDefinition(id: AppearanceTheme): AppearanceDefinition {
@@ -375,8 +415,10 @@ export function modeArt({ art, artDay }: Pick<AppearanceDefinition, "art" | "art
 // Explicit none values prevent artwork leaking when switching themes or when
 // a picker thumbnail is nested inside a different theme. Safe during SSR too.
 export function themeArtStyle(id: AppearanceTheme, mode: ThemeBrightness = "dark"): Record<`--theme-${string}`, string> {
-  const definition = appearanceDefinition(id);
-  const art = themeArt(id, mode);
+  return definitionArtStyle(appearanceDefinition(id), themeArt(id, mode));
+}
+// The same for a theme that is not in the catalog (src/lib/custom-themes).
+export function definitionArtStyle(definition: Pick<AppearanceDefinition, "cornerScale" | "frameSlice">, art?: ThemeArt): Record<`--theme-${string}`, string> {
   return {
     ...artSlotStyle(art),
     "--theme-frame-slice": `${definition.frameSlice ?? 22}%`,
@@ -391,7 +433,7 @@ export function themeArtStyle(id: AppearanceTheme, mode: ThemeBrightness = "dark
 // a separate piece flipped top to bottom and a crop as painted. Both values
 // are written in full on every change, so a picker preview never takes the
 // page's lower piece.
-function lowerCornerStyle(definition: AppearanceDefinition, art?: ThemeArt): Record<`--theme-${string}`, string> {
+function lowerCornerStyle(definition: Pick<AppearanceDefinition, "cornerScale">, art?: ThemeArt): Record<`--theme-${string}`, string> {
   const slots = artSlotStyle(art);
   return {
     "--theme-corner-lower-image": slots[art?.cornerLower ? THEME_ART_SLOTS.cornerLower : THEME_ART_SLOTS.corner],
@@ -404,7 +446,7 @@ function lowerCornerStyle(definition: AppearanceDefinition, art?: ThemeArt): Rec
 // High Kingdoms' shields on their sides and upside down. It is sized from
 // the rail so the crop meets the border at the border's own scale. A
 // separate corner piece is one painting mirrored into each corner.
-function cornerStyle(definition: AppearanceDefinition): Record<`--theme-${string}`, string> {
+function cornerStyle(definition: Pick<AppearanceDefinition, "cornerScale" | "frameSlice">): Record<`--theme-${string}`, string> {
   if (!definition.cornerScale) {
     return {
       "--theme-corner-flip": "-1",
@@ -457,7 +499,7 @@ export function genreAppearance<T extends { id: string; genres?: readonly string
 }
 
 export function resolveAppearance(choice: AppearanceChoice, campaignTheme: AppearanceTheme): AppearanceTheme {
-  return choice === "campaign" ? campaignTheme : choice;
+  return isAppearanceTheme(choice) ? choice : campaignTheme;
 }
 
 // The themes a picker offers first at a table of this genre: those that suit

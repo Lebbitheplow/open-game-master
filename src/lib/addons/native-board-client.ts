@@ -39,7 +39,7 @@ export function postNativeBoard(frame: HTMLIFrameElement | null, packet: HostMes
 
 // The iframe remains mounted. Only its draw loop sleeps while native is ready.
 export function attachNativeBoard(frame: HTMLIFrameElement, api: ShellNativeBoard,
-  key: { addonId: string; viewId: string }, receive: (message: ViewMessage) => void, onUnavailable?: () => void): () => void {
+  key: { addonId: string; viewId: string; addonVersion?: string }, receive: (message: ViewMessage) => void, onUnavailable?: () => void): () => void {
   let disposed = false, id = "", active = false, previous = "";
   let unsubscribe = () => {};
   let stopWatching = () => {};

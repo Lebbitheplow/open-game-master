@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { pcStylesSchema } from "@/lib/addons/pc-style-logic";
 import { githubFolderSchema, modifiesSchema, partProblems, partSchema } from "@/lib/addons/manifest-parts";
 
 // The addon manifest: the addon.json at the root of every addon package
@@ -189,6 +190,8 @@ export const boardViewSchema = z.object({
     surface: z.string().regex(/^#[0-3][0-9a-f][0-3][0-9a-f][0-3][0-9a-f]$/i),
     accent: z.string().regex(/^#[0-9a-f]{6}$/i),
   }).strict().optional(),
+  // Opt in to one shared cosmetic choice per player character in combat.
+  pcStyles: pcStylesSchema.optional(),
   // Choices each viewer makes for this view on their own device (a pixel
   // scale, a quality tier for a slower computer), drawn by the table and
   // handed to the view in its snapshot. The frame cannot keep anything of its

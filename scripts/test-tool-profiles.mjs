@@ -282,7 +282,7 @@ const { createSheet, listSheets, patchSheet } = await import("../src/lib/db/shee
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { getDmTurn, getLatestDmTurnId, listRecentDmTurns } = await import("../src/lib/db/dm-turns.ts");
-const { startDmTurn, dmTurnTuning, dmTurnTools } = await import("../src/lib/dm/turn.ts");
+const { startDmTurn, dmTurnTuning, dmTurnTools, compactTurnTools } = await import("../src/lib/dm/turn.ts");
 const { forgetContextWindows, storyModelParams } = await import("../src/lib/model-client.ts");
 const { probeStoryWindow } = await import("../src/lib/dm/context-retrieval.ts");
 const { dmQueueDepth, enqueueDmJob } = await import("../src/lib/dm/queue.ts");
@@ -323,6 +323,24 @@ function table(line, model = "fake", tableLanguage = "english") {
   insertCampaignMessage({ campaignId: campaign.id, seq: allocateSeq(campaign.id), authorType: "player", userId: lead.id, characterId: sheet.id, content: line });
   return getCampaignById(campaign.id);
 }
+
+await test("scene choices are shared only when the same call offers move_party", async () => {
+  const { sceneIds, cueIds } = await import("../src/lib/ambience/catalog.ts");
+  const campaign = table("I listen.");
+  campaign.gameSettings.ambienceEnabled = true;
+  const fields = (tools, name) => tools.find((tool) => tool.function.name === name)?.function.parameters.properties;
+  const together = dmTurnTools(campaign, false, false, false);
+  const scenes = sceneIds();
+  assert.deepEqual(fields(together, "move_party").scene.enum, scenes);
+  assert.match(fields(together, "update_location").scene.description, /move_party/);
+  const bed = fields(together, "set_ambience").bed;
+  assert.match(bed.description, /move_party/);
+  const beds = [...cueIds("bed"), "none"];
+  for (const id of beds.filter((id) => !scenes.includes(id))) assert.ok(bed.description.includes(id), id);
+  const { tools } = compactTurnTools(campaign, true, false, { inEncounter: true }, ["sound"]);
+  assert.equal(fields(tools, "move_party"), undefined);
+  assert.deepEqual(fields(tools, "set_ambience").bed.enum, beds);
+});
 
 await test("a compact turn: the group opens free of the budget, rides from the next call, and its rules come with it", async () => {
   const campaign = table("I look around the crossroads.");

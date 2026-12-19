@@ -1,6 +1,14 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { hasContext } from "@/lib/i18n/translate";
+import { isWorkshopClassId } from "@/lib/homebrew/class-data";
+import { useContext, useId, useState, type ComponentProps, type FocusEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
+import { useT } from "@/lib/locale";
+import { PublishedReading } from "@/components/usePublishedReading";
+import { readingField } from "@/lib/content/published-reading-logic";
+import { workshopOptionLabel } from "@/lib/workshop/option-labels";
+import { skillLabel, SRD_SKILLS } from "@/lib/srd/skill-labels";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
@@ -16,6 +24,39 @@ import type { GlossaryEntry } from "@/lib/help/terms";
 // What the options of a pick list mean, one sentence each, shown as a ⓘ
 // beside the caption.
 export type FieldGlossary = { title: string; entries: readonly GlossaryEntry[] };
+
+// An unchanged source field shows its translation at rest, and exposes
+// its canonical parser input on focus. Merely focusing never calls onChange.
+type ReadingPath = string | string[];
+function useFieldReading(value: string, path?: ReadingPath) {
+  const reading = useContext(PublishedReading);
+  const [focused, setFocused] = useState(false);
+  const shown = !focused && path ? readingField(reading, path, value) : value;
+  // Commit the canonical edit value before the browser selects/pastes text.
+  // Otherwise the selection can refer to the shorter translated read value.
+  const onFocus = (event: FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const node = event.currentTarget;
+    const selectedAll = node.selectionStart === 0 && node.selectionEnd === node.value.length;
+    const changedReading = node.value !== value;
+    flushSync(() => setFocused(true));
+    if (selectedAll) node.setSelectionRange(0, node.value.length);
+    if (changedReading) queueMicrotask(() => {
+      // Native select/focus can finish after the React focus handler. Select
+      // the canonical text after that, unless an edit has already arrived.
+      if (node.isConnected && node.matches(":focus") && node.value === value) node.select();
+    });
+  };
+  return { shown, focused, onFocus, onBlur: () => setFocused(false) };
+}
+
+export function PublishedInput({ value, readingPath, ...props }: ComponentProps<"input"> & { readingPath?: ReadingPath }) {
+  const { shown, onFocus, onBlur } = useFieldReading(String(value ?? ""), readingPath);
+  return <input {...props} value={shown} onFocus={onFocus} onBlur={onBlur} />;
+}
+export function PublishedTextArea({ value, readingPath, ...props }: ComponentProps<"textarea"> & { readingPath?: ReadingPath }) {
+  const { shown, onFocus, onBlur } = useFieldReading(String(value ?? ""), readingPath);
+  return <textarea {...props} value={shown} onFocus={onFocus} onBlur={onBlur} />;
+}
 
 export function Field({
   label,
@@ -63,6 +104,7 @@ export function TextField({
   className,
   suggestions,
   glossary,
+  readingPath,
 }: {
   label: string;
   value: string;
@@ -76,22 +118,33 @@ export function TextField({
   // datalist only helps Chromium) while anything else can still be typed.
   suggestions?: readonly AddOption[];
   glossary?: FieldGlossary;
+  readingPath?: ReadingPath;
 }) {
   const listId = useId();
+  const t = useT();
+  const { shown, focused, onFocus, onBlur } = useFieldReading(value, readingPath);
+  const options = suggestions?.map(option => { const row = typeof option === "string" ? { value: option, label: option } : option; return { ...row, label: workshopOptionLabel(row.label ?? row.value, t.locale) }; });
+  const resting = !focused && hasContext(t.locale, "workshop.option") ? options?.find(option => option.value === value)?.label ?? shown : shown;
   return (
     <Field label={label} hint={hint} className={className} glossary={glossary}>
       <div className="flex flex-wrap items-center gap-1.5">
         <input
-          value={value}
+          value={resting}
+          onFocus={onFocus}
+          onBlur={onBlur}
           maxLength={maxLength}
+          // A caller translates its own hint: many are sample values the
+          // engine reads in English ("good" for an item's alignment rule,
+          // "1d8", "Darkvision 60 ft"), and translated here they invited an
+          // author to type words the rules then refuse.
           placeholder={placeholder}
           list={suggestions ? listId : undefined}
           onChange={(event) => onChange(event.target.value)}
           className={cn(ui.input, "min-w-32 flex-1")}
         />
-        {suggestions ? <AddFromList prompt="Pick" options={suggestions} onPick={onChange} /> : null}
+        {options ? <AddFromList prompt={t("Pick")} options={options} onPick={onChange} /> : null}
       </div>
-      {suggestions ? <Suggestions id={listId} options={suggestions} /> : null}
+      {options ? <Suggestions id={listId} options={options} /> : null}
     </Field>
   );
 }
@@ -148,9 +201,10 @@ export function SelectField<T extends string>({
   className?: string;
   glossary?: FieldGlossary;
 }) {
+  const t = useT();
   return (
     <Field label={label} hint={hint} className={className} glossary={glossary} plain>
-      <Select<T> label={label} value={value} onChange={onChange} options={options.map((option) => ({ ...option }))} />
+      <Select<T> label={label} value={value} onChange={onChange} options={options.map((option) => ({ ...option, label: hasContext(t.locale, "workshop.option") && !String(option.value).startsWith("homebrew:") && !isWorkshopClassId(String(option.value)) ? workshopOptionLabel(option.label, t.locale) : option.label }))} />
     </Field>
   );
 }
@@ -185,6 +239,7 @@ export function TextArea({
   rows = 4,
   hint,
   maxLength = 8000,
+  readingPath,
 }: {
   label: string;
   value: string;
@@ -193,13 +248,18 @@ export function TextArea({
   rows?: number;
   hint?: string;
   maxLength?: number;
+  readingPath?: ReadingPath;
 }) {
+  const { shown, onFocus, onBlur } = useFieldReading(value, readingPath);
   return (
     <Field label={label} hint={hint}>
       <textarea
-        value={value}
+        value={shown}
+        onFocus={onFocus}
+        onBlur={onBlur}
         rows={rows}
         maxLength={maxLength}
+        // Untranslated for the same reason as TextField's hint.
         placeholder={placeholder}
         onChange={(event) => onChange(event.target.value)}
         className={ui.input}
@@ -224,6 +284,7 @@ export function ToggleChips<T extends string>({
   labels?: Partial<Record<T, string>>;
   max?: number;
 }) {
+  const t = useT();
   const full = max !== undefined && selected.length >= max;
   return (
     <div className={cn("stagger-pop", chipRow)}>
@@ -244,13 +305,13 @@ export function ToggleChips<T extends string>({
             }
             className={cn(ui.btnSmall, chip, "normal-case", on && chipOn)}
           >
-            {labels?.[option] ?? option}
+            {hasContext(t.locale, "workshop.option") && SRD_SKILLS.some(skill => skill.id === option) ? skillLabel(option, t.locale) : labels?.[option] ?? (workshopOptionLabel(option, t.locale))}
           </button>
         );
       })}
       {full ? (
         <p role="status" className="live-in basis-full text-[11px] text-stone-400">
-          {selected.length} of {max} picked, the most it keeps. Untick one to pick another.
+          {t("{count} of {max} picked, the most it keeps. Untick one to pick another.", { count: selected.length, max: max! })}
         </p>
       ) : null}
     </div>

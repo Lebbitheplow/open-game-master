@@ -20,7 +20,8 @@ import { findSampleTrap } from "@/lib/srd/trap-specs";
 
 const key = textKey;
 
-export function publishedNameProblem(kind: string, name: string, morePublished?: (name: string) => boolean): string | null {
+export function publishedNameProblem(kind: string, name: string, morePublished?: (name: string) => boolean, describe?: (key: string, vars: Record<string, string>) => void): string | null {
+  const words = (key: string, vars: Record<string, string>) => { describe?.(key, vars); return key.replace(/\{(\w+)\}/g, (whole, key: string) => vars[key] ?? whole); };
   const wanted = key(name);
   if (!wanted) {
     return null;
@@ -28,13 +29,13 @@ export function publishedNameProblem(kind: string, name: string, morePublished?:
   if (kind === "spell") {
     const known = bundledSpellFacts(name);
     if (known || morePublished?.(name)) {
-      return `${known?.name ?? name.trim()} is a published spell's name, and at a table that name is always the published spell. Give your version a name of its own.`;
+      return words("{name} is a published spell's name, and at a table that name is always the published spell. Give your version a name of its own.", { name: known?.name ?? name.trim() });
     }
   }
   if (kind === "feat") {
     const known = engineFeatNamed(name);
     if (known || FEAT_TWINS[wanted]) {
-      return `${known ?? name.trim()} is a feat the engines already run by that name, so a workshop feat called that would never be read. Give yours a name of its own and set "Runs as" to ${known ?? "the feat"} to keep its rules.`;
+      return words('{name} is a feat the engines already run by that name, so a workshop feat called that would never be read. Give yours a name of its own and set "Runs as" to {feat} to keep its rules.', { name: known ?? name.trim(), feat: known ?? "the feat" });
     }
   }
   if (kind === "item") {
@@ -44,13 +45,13 @@ export function publishedNameProblem(kind: string, name: string, morePublished?:
       magicItemNamed(name) !== null ||
       Boolean(morePublished?.(name));
     if (exact) {
-      return `${name.trim()} is published gear's name, and on a sheet that name is the published item, whatever this entry says. Give yours a name of its own.`;
+      return words("{name} is published gear's name, and on a sheet that name is the published item, whatever this entry says. Give yours a name of its own.", { name: name.trim() });
     }
   }
   if (kind === "hazard") {
     const known = findSampleTrap(name)?.name ?? findPoison(name)?.name ?? findDisease(name)?.name ?? null;
     if (known) {
-      return `${known} is an SRD trap, poison or disease, and at a table that name is always the SRD's. Give yours a name of its own.`;
+      return words("{name} is an SRD trap, poison or disease, and at a table that name is always the SRD's. Give yours a name of its own.", { name: known });
     }
   }
   return null;

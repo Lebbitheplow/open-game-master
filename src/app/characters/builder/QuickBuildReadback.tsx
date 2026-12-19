@@ -1,5 +1,7 @@
 "use client";
 
+import { isWorkshopClassId } from "@/lib/homebrew/class-data";
+import { contentName } from "@/lib/content/names";
 import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -51,7 +53,7 @@ export function QuickBuildReadback({
               {t("Picked for you")}
             </span>
             <span className="min-w-0 flex-1">
-              <span className="text-stone-500">{pick.label}:</span> {pick.value}
+              <span className="text-stone-500">{pick.label}:</span> {pick.spells?.names.length ? `${pick.spells.className ? `${contentName("classes", pick.spells.className, t.locale)}: ` : ""}${pick.spells.names.map(name => contentName("spells", name, t.locale)).join(", ")}` : pick.ref ? contentName(pick.ref.kind, { name: pick.ref.name, slug: pick.ref.id, source: (pick.ref.id.startsWith("homebrew:") || (pick.ref.kind === "classes" && isWorkshopClassId(pick.ref.id))) ? "homebrew" : "open5e" }, t.locale) : pick.value}
             </span>
             <button
               type="button"

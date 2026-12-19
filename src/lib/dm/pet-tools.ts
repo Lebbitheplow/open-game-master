@@ -43,6 +43,7 @@ import { petResistLine, petUnderwaterSwing } from "@/lib/dm/pet-underwater";
 import { petAttackBoard, spendMarksAgainst } from "@/lib/dm/pet-attack-board";
 import { fallFromPet, ridesPet } from "@/lib/dm/pet-mount";
 import { dismissFamiliar, pocketed } from "@/lib/dm/pet-pocket";
+import { notePetFight } from "@/lib/db/sanctuary";
 
 // The creatures bound to a character: familiars (Find Familiar, Pact of the
 // Chain), the Beast Master's companion, the Drakewarden's drake, and story
@@ -435,6 +436,8 @@ export function handlePetAttack(
   commandPet(campaign, sheet.id, pet.name);
   // What the roll used up on the target (pet-attack-board.ts).
   spendMarksAgainst(enemy);
+  // A fight it joined, kept in its player's sanctuary (src/lib/db/sanctuary.ts).
+  notePetFight({ campaignId: campaign.id, ownerSheetId: sheet.id, petName: pet.name, encounterId: encounter.id });
 
   // The enemy's real AC today: a spell or an effect on it counts, and its cover.
   const vsAc = enemyAcWithEffects(campaign.id, enemy) + board.cover;
@@ -500,6 +503,9 @@ export function handlePetAttack(
     magical,
   });
   publishEncounter(campaign.id);
+  if (applied.dead) {
+    notePetFight({ campaignId: campaign.id, ownerSheetId: sheet.id, petName: pet.name, encounterId: encounter.id, felled: { id: enemy.id, name: enemy.displayName } });
+  }
   // What the hit carries besides its damage: an imp's poison, a quasit's.
   const onHit = attack.onHit && !applied.dead
     ? landNaturalOnHit(campaign, {

@@ -27,6 +27,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import {
   getActiveEncounter,
   getEnemy,
+  patchEnemyConditions,
   recordEncounterTarget,
   saveEncounter,
 } from "@/lib/db/encounters";
@@ -1120,8 +1121,19 @@ export function handleEnemyAttack(
   hitLog.afterWaiting(retaliationWaits);
   notes.push(...retaliation.result);
 
+  // Attacking from hiding gives the attacker away, hit or miss (SRD 5.1,
+  // Unseen Attackers and Targets), as a character's attack does
+  // (pc-attack.ts): a hidden enemy kept its advantage swing after swing, and
+  // a lurker the GM kept off the players' board stayed off it while it
+  // struck (its figure follows the condition, src/lib/db/hide-watch.ts).
+  const hider = getEnemy(standing.id);
+  const gaveAway = Boolean(hider && hider.conditions.some((entry) => isConditionNamed(entry, "hidden")));
+  if (hider && gaveAway) {
+    patchEnemyConditions(hider.id, hider.conditions.filter((entry) => !isConditionNamed(entry, "hidden")));
+  }
   const names = [...new Set(planned.map((attack) => attack.name))];
   return {
+    ...(gaveAway ? { gaveAway: `${standing.displayName} attacked from hiding: no longer hidden, and on the players' board now.` } : {}),
     attack: names.join(", "),
     vsAc: targetAc(),
     target: target.name,

@@ -13,7 +13,7 @@ type T = (key: string, vars?: Record<string, string | number>) => string;
 // table's home, never as a blank.
 export function realmLabel(t: T, realm: { id: string; name: string } | null | undefined): string {
   if (!realm) return t("Elsewhere");
-  return realm.name || (realm.id === "" ? t("Home") : t("A nameless land"));
+  return realm.name || (realm.id === "" ? t("Home", { context: "realm.home" }) : t("A nameless land"));
 }
 
 export function realmKindOptions(t: T): SelectOption<RealmKind>[] {

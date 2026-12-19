@@ -1,5 +1,6 @@
 "use client";
 
+import { ShareCampaignProvider } from "@/components/share/share-context";
 import { romanceCueAllowed } from "@/lib/dm/director-logic";
 import { readStored, writeStored } from "@/lib/safe-storage";
 import { heldDraft, holdDraft } from "@/app/campaigns/[campaignId]/composer-draft";
@@ -12,7 +13,7 @@ import { ThemeOrnaments } from "@/components/ThemeOrnaments";
 import { LevelUpMoment, LootMoment, MomentVeil, RestMoment, TravelBanner } from "@/app/campaigns/[campaignId]/Moments";
 import { CoordinationPanel } from "@/app/campaigns/[campaignId]/CoordinationPanel";
 import { CorrectionReasonChips } from "@/components/CorrectionReasonChips";
-import { haptic, useEffectsRoot, useTurnChime } from "@/lib/effects-mode";
+import { haptic, useEffectsRoot, useTurnChime, prefersReducedMotion } from "@/lib/effects-mode";
 import { levelForXp } from "@/lib/srd";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { fallenHero, heroJoinLevel } from "@/lib/characters/fallen-logic";
@@ -24,7 +25,7 @@ import { TableBreakBanner, type TableBreakControl } from "@/app/campaigns/[campa
 import { RealmArrival } from "@/app/campaigns/[campaignId]/RealmArrival";
 import { SessionHoldBanner, type SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBanner";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
-import { appConfirm } from "@/components/ui/ConfirmDialog";
+import { appConfirmWithCheck } from "@/components/ui/ConfirmDialog";
 import { mayResumeBreak } from "@/lib/dm/table-break-logic";
 import type { Speaker } from "@/lib/dm/speech";
 import type { MapLabel } from "@/lib/battlemap/scene";
@@ -276,7 +277,7 @@ export function SessionView({
   const [prepWasOpen, setPrepWasOpen] = useState(prepOpen);
   if (prepWasOpen !== prepOpen) {
     setPrepWasOpen(prepOpen);
-    setPrepLeaving(!prepOpen && !window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    setPrepLeaving(!prepOpen && !prefersReducedMotion());
   }
   useEffect(() => {
     if (!prepLeaving) return;
@@ -880,11 +881,11 @@ export function SessionView({
   const sessionHold = state.sessionHold;
   const sessionCampaignId = campaign?.id ?? "";
   const sendSession = useCallback(
-    async (action: "end" | "start") => {
+    async (action: "end" | "start", discordRecap?: boolean) => {
       const response = await fetch(`/api/campaigns/${sessionCampaignId}/session`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ action }),
+        body: JSON.stringify(discordRecap === undefined ? { action } : { action, discordRecap }),
       }).catch(() => null);
       if (!response?.ok) {
         const body = (await response?.json().catch(() => null)) as { error?: string } | null;
@@ -893,16 +894,31 @@ export function SessionView({
     },
     [sessionCampaignId, t],
   );
+  const discordOffered = capabilities !== null && hostOffers(capabilities, "discordPosts");
   const endSession = useCallback(async () => {
-    const ok = await appConfirm(
+    // Asked only now, by whoever is ending the session: whether the campaign
+    // has a Discord channel, so the confirm can say a recap goes there and
+    // let this one session end without it (docs/sharing.md).
+    const discord = discordOffered
+      ? await fetch(`/api/campaigns/${sessionCampaignId}/discord`)
+          .then((response) => (response.ok ? (response.json() as Promise<{ connected?: boolean }>) : null))
+          .then((body) => Boolean(body?.connected))
+          .catch(() => false)
+      : false;
+    const { ok, checked } = await appConfirmWithCheck(
       t("Play stops for everyone where it stands, and waits for the next session. Nothing is lost: the story, every sheet, the board and any fight under way stay exactly as they are, and table talk stays open. To finish the campaign for good, use End the campaign in the settings instead."),
       // Nothing is lost, so the action is gold, not the ember of End the campaign.
-      { title: t("End the session", { context: "table.session.endTitle" }), actionLabel: t("End the session", { context: "table.session.endTitle" }), tone: "plain" },
+      {
+        title: t("End the session", { context: "table.session.endTitle" }),
+        actionLabel: t("End the session", { context: "table.session.endTitle" }),
+        tone: "plain",
+        ...(discord ? { check: { label: t("Post a recap of this session to our Discord"), checked: true } } : {}),
+      },
     );
     if (ok) {
-      await sendSession("end");
+      await sendSession("end", discord ? checked : undefined);
     }
-  }, [sendSession, t]);
+  }, [discordOffered, sendSession, sessionCampaignId, t]);
   const startSession = useCallback(() => sendSession("start"), [sendSession]);
   const maySteerSession = maySteerSessions({ steersStory, isLead });
   const offersSessions =
@@ -1421,8 +1437,11 @@ export function SessionView({
     tableTimer: state.tableTimer,
     curtain: Boolean(state.curtain),
   } satisfies Omit<SidePanelRouterProps, "tab" | "visible" | "onOpenTab">;
+  // Every share card at this table names the campaign it came from.
+  const shareWhere = { campaignId: campaign.id, campaignName: campaign.title };
 
   return (
+    <ShareCampaignProvider value={shareWhere}>
     <EquipmentArtProvider genre={campaign.genre}>
     <GmDeskProvider value={gmDesk}>
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
@@ -1614,6 +1633,7 @@ export function SessionView({
                   ) : null}
                   <Composer
                     handSlot={handOnBoard ? handSlot : null}
+                    sceneStamp={messages[messages.length - 1]?.id ?? ""}
                     campaignId={campaign.id}
                     genre={campaign.gameSettings?.genre ?? null}
                     trackAmmo={campaign.gameSettings?.variantRules?.ammunition ?? false}
@@ -1871,5 +1891,6 @@ export function SessionView({
     </main>
     </GmDeskProvider>
     </EquipmentArtProvider>
+    </ShareCampaignProvider>
   );
 }

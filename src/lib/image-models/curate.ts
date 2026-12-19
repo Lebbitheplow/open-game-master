@@ -1,4 +1,4 @@
-import { COMFY_MODELS } from "./catalog.ts";
+import { ANY_CHECKPOINT, COMFY_MODELS } from "./catalog.ts";
 import type { ComfyFile, ComfyFolder, ComfyModel, ModelFiles } from "./types.ts";
 
 // Which catalog models a ComfyUI can run, which ones its hardware was seen
@@ -12,14 +12,19 @@ const fileName = (name: string) => name.split(/[\\/]/).pop() ?? name;
 
 // The file a ComfyUI has for one catalog slot: an official name first, in
 // the catalog's order of preference, then any other precision or rename of
-// the same weights, first in ComfyUI's list. "" = not found.
+// the same weights, first in ComfyUI's list, a release before a preview:
+// ComfyUI lists names alphabetically, so "Anima-2.9B-preview-v1" comes
+// before the "Anima-2.9B-v1.1" that replaced it.
 export function pickFile(file: ComfyFile, names: readonly string[]): string {
   for (const wanted of file.names) {
     const hit = names.find((name) => fileName(name).toLowerCase() === wanted.toLowerCase());
     if (hit) return hit;
   }
-  return (file.family && names.find((name) => file.family!.test(fileName(name)))) || "";
+  const family = file.family ? names.filter((name) => file.family!.test(fileName(name))) : [];
+  return family.find((name) => !PREVIEW.test(fileName(name))) ?? family[0] ?? "";
 }
+
+const PREVIEW = /(^|[-_ .])(preview|beta|alpha)\d*([-_ .]|$)/i;
 
 export function pickModelFiles(model: ComfyModel, lists: ComfyLists): ModelFiles {
   return Object.fromEntries(
@@ -45,8 +50,40 @@ export function modelMissing(model: ComfyModel, files: ModelFiles): string[] {
 const NOT_A_PICTURE =
   /(ltx|ltxv|upscaler|refiner|svd|stable[-_ ]?video|hunyuan[-_ ]?video|wan[-_ ]?2|mochi|cosmos.*(video|2b|14b)|stable[-_ ]?audio|ace[-_ ]?step|vace)/i;
 
+// Stability's own SD 3.5 files hold the diffusion model alone: Comfy-Org's
+// workflow for them loads the three text encoders beside it, and
+// CheckpointLoaderSimple paints nothing with one ("clip input is invalid:
+// None"). The one-file versions the catalog lists carry their encoders.
+const NO_TEXT_ENCODER = /^sd[-_ ]?3\.?5[-_ ]?(large([-_ ]?turbo)?|medium)\.(safetensors|sft)$/i;
+
 export function isPictureCheckpoint(name: string): boolean {
-  return !NOT_A_PICTURE.test(fileName(name));
+  const file = fileName(name);
+  return !NOT_A_PICTURE.test(file) && !NO_TEXT_ENCODER.test(file);
+}
+
+// Whether the catalog knows a file as a bare diffusion model: weights with
+// no text encoder or VAE, which CheckpointLoaderSimple cannot load.
+function isCatalogDiffusionModel(name: string): boolean {
+  return COMFY_MODELS.some((model) => Object.values(model.files).some((file) => file.folder === "diffusion_models" && pickFile(file, [name])));
+}
+
+// The checkpoints a ComfyUI can paint a picture with, in its own order. One
+// also listed as a diffusion model is a bare model linked into
+// models/checkpoints and is left out, unless the catalog knows it as a
+// checkpoint. When more than one checkpoint is listed there too, ComfyUI's
+// diffusion_models folder also reads models/checkpoints (extra_model_paths.yaml,
+// or one shared model folder), and leaving them out emptied the picker on a
+// ComfyUI with ten SDXL checkpoints; there only the files the catalog knows
+// as bare models are left out. One file in both lists is still the linked
+// bare model it always was: offered as a checkpoint, CheckpointLoaderSimple
+// fails on it for want of a text encoder and VAE.
+export function pictureCheckpoints(lists: ComfyLists): string[] {
+  const checkpoints = (lists.checkpoints ?? []).filter(isPictureCheckpoint);
+  const bare = new Set((lists.diffusion_models ?? []).map(fileName));
+  const shared = checkpoints.filter((name) => bare.has(fileName(name))).length > 1;
+  return checkpoints.filter(
+    (name) => !bare.has(fileName(name)) || checkpointModel(name) !== null || (shared && !isCatalogDiffusionModel(name)),
+  );
 }
 
 // The catalog model a checkpoint file is, for its settings: SD 3.5 wants
@@ -59,6 +96,38 @@ export function checkpointModel(checkpoint: string): ComfyModel | null {
     }
   }
   return null;
+}
+
+// A checkpoint distilled to a few steps that the catalog does not know (an
+// SD 1.5 Lightning or Hyper, any LCM, SDXL's included) says so in its name.
+// At the generic 25 steps and CFG 6 it burns, at several times the time
+// (issue 1411). An LCM one wants the LCM sampler, which on one measured
+// cleaner than the Lightning settings; the rest take SDXL Lightning's.
+const LCM = /lcm/i;
+const FEW_STEPS = /lightning|hyper(?![-_ ]?real)|turbo/i;
+
+const genericCheckpoint = (label: string, sampler: ComfyModel["graph"]["sampler"]): ComfyModel => ({
+  ...ANY_CHECKPOINT,
+  label,
+  blurb: `Any ${label}.`,
+  graph: { ...ANY_CHECKPOINT.graph, sampler },
+});
+
+const ANY_LCM_CHECKPOINT = genericCheckpoint("LCM checkpoint", { kind: "ksampler", steps: 6, cfg: 1.5, sampler: "lcm", scheduler: "sgm_uniform" });
+const ANY_FEW_STEP_CHECKPOINT = genericCheckpoint(
+  "Lightning, Hyper or Turbo checkpoint",
+  COMFY_MODELS.find((model) => model.id === "sdxl_lightning")!.graph.sampler,
+);
+
+// What a checkpoint paints with: the catalog's settings for it, else the
+// few-step ones its name asks for, else the generic ones.
+export function checkpointSettings(checkpoint: string): ComfyModel {
+  const known = checkpointModel(checkpoint);
+  if (known) return known;
+  const name = fileName(checkpoint);
+  if (LCM.test(name)) return ANY_LCM_CHECKPOINT;
+  if (FEW_STEPS.test(name)) return ANY_FEW_STEP_CHECKPOINT;
+  return ANY_CHECKPOINT;
 }
 
 // Hardware a measurement was taken on. A row in verified.json names one of
@@ -146,6 +215,12 @@ export type CuratedModel = {
   // nothing has measured it.
   needGb: number | null;
   fits: boolean | null;
+  // Whether the machine can hold that peak at all. A card with less memory
+  // than the peak still paints: ComfyUI keeps what does not fit in system
+  // memory, more slowly. Every measurement so far is a unified-memory
+  // machine's, so an 8 GB card was told SDXL and Anima, which paint on it,
+  // could not paint there. Null when nothing has measured it.
+  holds: boolean | null;
 };
 
 const VERDICT_RANK: Record<VerifiedRow["verdict"] | "unverified", number> = { recommended: 0, works: 1, unverified: 2, poor: 3, fails: 4 };
@@ -172,6 +247,9 @@ export function curateModels(input: {
     const verified = (hardware && input.rows.find((row) => row.model === model.id && row.hardware === hardware.id)) || null;
     const peaks = input.rows.filter((row) => row.model === model.id && row.verdict !== "fails" && row.peakGb > 0).map((row) => row.peakGb);
     const needGb = peaks.length ? Math.min(...peaks) : null;
+    // A unified-memory machine reports the same memory twice, so the larger
+    // of the two is what it can hold, not their sum.
+    const machineGb = Math.max(input.device?.memoryGb ?? 0, input.device?.ramGb ?? 0);
     return {
       model,
       files,
@@ -180,6 +258,7 @@ export function curateModels(input: {
       verified,
       needGb,
       fits: needGb === null || !input.device?.memoryGb ? null : needGb <= input.device.memoryGb,
+      holds: needGb === null || !machineGb ? null : needGb <= machineGb,
     };
   });
   const rank = (entry: CuratedModel) => VERDICT_RANK[entry.verified?.verdict ?? "unverified"];
@@ -195,13 +274,14 @@ export function curateModels(input: {
 
 // What a ComfyUI's status check reports of each catalog model, as far as
 // choosing among them needs.
-type ModelReport = { id: string; missing: readonly unknown[]; verified: { verdict: string } | null; fits: boolean | null };
+type ModelReport = { id: string; missing: readonly unknown[]; verified: { verdict: string } | null; holds: boolean | null };
 
 // Whether a catalog model can paint on the machine this ComfyUI runs on:
 // not one its hardware failed to run, and not one that peaked past what
-// this GPU holds. Unmeasured models pass: unknown is not unfit.
-export function paintsHere(report: Pick<ModelReport, "verified" | "fits">): boolean {
-  return report.verified?.verdict !== "fails" && report.fits !== false;
+// the machine holds. One bigger than the GPU paints, more slowly, and says
+// so. Unmeasured models pass: unknown is not unfit.
+export function paintsHere(report: Pick<ModelReport, "verified" | "holds">): boolean {
+  return report.verified?.verdict !== "fails" && report.holds !== false;
 }
 
 // What a blank ComfyUI choice is filled with when the choice is obvious:

@@ -14,6 +14,8 @@ import type { TranscriptSheet } from "@/app/campaigns/[campaignId]/departing";
 import type { MediaStatus } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { SystemMessage } from "@/app/campaigns/[campaignId]/MessageParts";
 import type { SystemGlyph } from "@/lib/system-glyphs";
+import { useT } from "@/lib/locale";
+import { personsNoteWords } from "@/lib/roll-labels";
 
 // What a DM passage is made of: the prose (with its inline roll cards and
 // speech lines) and the placeholder shown while a picture is on the render
@@ -84,6 +86,7 @@ export function RolledNote({ content, rollIds, glyph, rollsById, sheetsById }: {
   rollsById: Map<string, StoredRoll>;
   sheetsById: ReadonlyMap<string, TranscriptSheet>;
 }) {
+  const t = useT();
   const rolls = rollIds.flatMap((id) => {
     const roll = rollsById.get(id);
     return roll ? [roll] : [];
@@ -93,7 +96,7 @@ export function RolledNote({ content, rollIds, glyph, rollsById, sheetsById }: {
       {rolls.map((roll) => (
         <RollCard key={roll.id} roll={roll} characterName={roll.characterId ? sheetsById.get(roll.characterId)?.name : undefined} />
       ))}
-      <SystemMessage content={content} glyph={glyph} />
+      <SystemMessage content={rolls.length === rollIds.length ? personsNoteWords(t, content, rolls, id => id ? sheetsById.get(id)?.name : undefined) : content} glyph={glyph} />
     </div>
   );
 }

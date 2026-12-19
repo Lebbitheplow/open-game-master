@@ -8,6 +8,7 @@ import { ui } from "@/lib/ui";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import type { MessageKey } from "@/lib/messages-logic";
+import { prefersReducedMotion } from "@/lib/effects-mode";
 
 // The painted glyph each section of this dialog leads with, by title. The
 // other help dialogs pass titles that are not here and keep their line icon.
@@ -159,7 +160,7 @@ export function helpMatches(title: string, query: string, text = ""): boolean {
 function jumpToSection(title: string) {
   const target = document.getElementById(sectionId(title));
   if (!target) return;
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const calm = prefersReducedMotion();
   target.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
   target.removeAttribute("data-flash");
   void target.offsetWidth;

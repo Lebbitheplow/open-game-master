@@ -33,7 +33,7 @@ function FeatFields({ data, set }: { data: Data; set: (patch: Data) => void }) {
     <div className="grid gap-2 sm:grid-cols-2">
       <TextField
         label={t("prerequisite")}
-        value={String(data.prerequisite ?? "")}
+        value={String(data.prerequisite ?? "")} readingPath="prerequisite"
         onChange={(prerequisite) => set({ prerequisite })}
         placeholder="Strength 13 or higher"
         maxLength={200}

@@ -3,10 +3,12 @@
 import assert from "node:assert/strict";
 import {
   applyMmr,
+  chaptersOfBestScenes,
   computeIdf,
   fuseRanked,
   fuseRRF,
   lexicalScore,
+  lexicalScores,
   rankByFusion,
   tokenize,
 } from "../src/lib/dm/fusion-logic.ts";
@@ -222,6 +224,36 @@ test("applyMmr keeps order when nothing is redundant and respects the limit", ()
   assert.deepEqual(applyMmr(candidates, 3, "english", 0.7).map((entry) => entry.id), ["1", "2", "3"]);
   assert.equal(applyMmr(candidates, 2, "english", 0.7).length, 2);
   assert.deepEqual(applyMmr([], 3, "english", 0.7), []);
+});
+
+test("lexicalScores gives every document sharing a term the score lexicalScore gives it, and the rest 0", () => {
+  const idf = computeIdf(corpus, "english");
+  for (const query of ["Marla vault", "the merchants", "salt merchants at the crossroads market", "a dragon nobody met", "the"]) {
+    const scores = lexicalScores(query, corpus, "english");
+    assert.equal(scores.length, corpus.length);
+    const terms = new Set(tokenize(query, "english"));
+    corpus.forEach((document, index) => {
+      const shares = tokenize(document, "english").some((term) => terms.has(term));
+      assert.equal(scores[index], shares ? lexicalScore(query, document, idf, "english") : 0, `${query} / ${document}`);
+    });
+  }
+  // The one document that names her is the one that scores.
+  assert.deepEqual(lexicalScores("Marla", corpus, "english").map((score) => score > 0), [false, false, false, true]);
+  assert.deepEqual(lexicalScores("Marla", [], "english"), []);
+});
+
+test("chaptersOfBestScenes names each chapter once, best scene first, and none for a scene with no overlap", () => {
+  const scenes = [
+    { chapterId: "one", score: 0.2 },
+    { chapterId: "two", score: 0 },
+    { chapterId: "three", score: 0.9 },
+    { chapterId: "one", score: 0.6 },
+    { chapterId: "four", score: 0.1 },
+  ];
+  assert.deepEqual(chaptersOfBestScenes(scenes, 3), ["three", "one", "four"]);
+  assert.deepEqual(chaptersOfBestScenes(scenes, 2), ["three", "one"]);
+  assert.deepEqual(chaptersOfBestScenes([{ chapterId: "two", score: 0 }], 3), []);
+  assert.deepEqual(chaptersOfBestScenes([], 3), []);
 });
 
 console.log(`test-fusion: ${passed} tests passed`);

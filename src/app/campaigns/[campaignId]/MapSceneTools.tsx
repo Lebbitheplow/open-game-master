@@ -129,8 +129,8 @@ export function PropDial({
   objects,
   ownSets = [],
 }: {
-  value: { name: string; kind: "prop" | "npc"; stamp?: string };
-  onChange: (next: { name: string; kind: "prop" | "npc"; stamp?: string }) => void;
+  value: { name: string; kind: "prop" | "npc"; stamp?: string; hidden?: boolean };
+  onChange: (next: { name: string; kind: "prop" | "npc"; stamp?: string; hidden?: boolean }) => void;
   count: number;
   // The cast, offered as a dropdown when the token is a bystander.
   npcNames?: readonly string[];
@@ -141,6 +141,9 @@ export function PropDial({
   const t = useT();
   const listId = useId();
   const suggest = value.kind === "npc" && npcNames.length > 0;
+  // A prop kept from the players until the GM shows it (scene.ts MapProp
+  // hidden); an older host drops the flag unread.
+  const hiding = hostOffers(useCapabilities(), "mapSecrets");
   return (
     <div className="space-y-2">
       <input
@@ -175,13 +178,20 @@ export function PropDial({
             onChange(
               object
                 ? { ...value, stamp: object.id, name: (object.label ?? object.id).slice(0, SCENE_LIMITS.propName) }
-                : { name: value.name, kind: value.kind },
+                : { name: value.name, kind: value.kind, ...(value.hidden ? { hidden: true } : {}) },
             )
           }
         />
       ) : null}
+      {hiding ? (
+        <label className="flex min-h-10 items-center gap-1.5 text-[11px] text-stone-300">
+          <Switch on={value.hidden === true} onChange={(hidden) => onChange({ ...value, hidden })} label={t("Only I see it")} />
+          {t("Only I see it")}
+        </label>
+      ) : null}
       <FinePrint>
         {t("Furniture and bystanders go on the table with the map as the GM's own tokens; nothing in the rules can target them. {placed} Up to {max}.", { placed: count ? t("{count} placed.", { count }) : "", max: SCENE_LIMITS.props })}
+        {value.hidden && hiding ? ` ${t("This one stays hidden from the players until you reveal it from its token.")}` : ""}
       </FinePrint>
     </div>
   );

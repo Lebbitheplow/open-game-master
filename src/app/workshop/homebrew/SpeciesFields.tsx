@@ -1,5 +1,6 @@
 "use client";
 
+import { workshopChoiceLabel } from "@/lib/workshop/option-labels";
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -128,7 +129,7 @@ function Languages({ data, set }: Props) {
   return (
     <div className="space-y-1.5 text-sm">
       <SectionHead title={t("Languages")} glyph="system-lore" className="mb-1" />
-      <ChipList items={known} onChange={(languages) => set({ languages })} options={LANGUAGES} prompt={t("Add a language")} max={12} />
+      <ChipList items={known} onChange={(languages) => set({ languages })} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Add a language")} max={12} />
       <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-400">
         <span>{t("Plus")}</span>
         <NumberStepper size="sm" label={t("Languages of the player's choice")} value={num(data.bonusLanguages)} min={0} max={4} onChange={(bonusLanguages) => set({ bonusLanguages: bonusLanguages || undefined })} />
@@ -136,7 +137,7 @@ function Languages({ data, set }: Props) {
       </div>
       <div className="space-y-1">
         <span className="text-[11px] text-stone-400">{t("Or a pick from a short list (\"Common or Undercommon\")")}</span>
-        <ChipList items={from} onChange={(next) => putChoice({ from: next })} options={LANGUAGES} prompt={t("Offer a language")} max={12} />
+        <ChipList items={from} onChange={(next) => putChoice({ from: next })} options={LANGUAGES} labelFor={(value) => workshopChoiceLabel(value, LANGUAGES, t.locale)} prompt={t("Offer a language")} max={12} />
         {from.length ? (
           <span className="live-in flex items-center gap-2 text-[11px] text-stone-400">
             {t("The player picks")}
@@ -197,11 +198,11 @@ function Training({ data, set }: Props) {
       ) : null}
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Tools it is proficient with")}</span>
-        <ChipList items={tools} onChange={(next) => set({ tools: next.length ? next : undefined })} options={TOOLS} prompt={t("Add a tool")} max={6} />
+        <ChipList items={tools} onChange={(next) => set({ tools: next.length ? next : undefined })} options={TOOLS} labelFor={(value) => workshopChoiceLabel(value, TOOLS, t.locale)} prompt={t("Add a tool")} max={6} />
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Or one tool of the player's choice from")}</span>
-        <ChipList items={toolFrom} onChange={(from) => putToolChoice({ from })} options={TOOLS} prompt={t("Offer a tool")} max={12} />
+        <ChipList items={toolFrom} onChange={(from) => putToolChoice({ from })} options={TOOLS} labelFor={(value) => workshopChoiceLabel(value, TOOLS, t.locale)} prompt={t("Offer a tool")} max={12} />
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Armor training")}</span>
@@ -209,7 +210,7 @@ function Training({ data, set }: Props) {
       </div>
       <div className="col-span-2 space-y-1 sm:col-span-4">
         <span className="text-[11px] text-stone-400">{t("Weapon training")}</span>
-        <ChipList items={weapons} onChange={(next) => set({ weapons: next.length ? next : undefined })} options={WEAPONS} prompt={t("Add a weapon")} max={12} />
+        <ChipList items={weapons} onChange={(next) => set({ weapons: next.length ? next : undefined })} options={WEAPONS} labelFor={(value) => workshopChoiceLabel(value, WEAPONS, t.locale)} prompt={t("Add a weapon")} max={12} />
       </div>
       <SelectField
         label={t("A cantrip from")}
@@ -319,7 +320,7 @@ export function SpeciesFields({ data, set }: Props) {
         <SpeciesTraitPicker traits={String(data.traits ?? "")} onChange={(traits) => set({ traits })} />
         <TextArea
           label={t("Traits")}
-          value={String(data.traits ?? "")}
+          value={String(data.traits ?? "")} readingPath="traits"
           onChange={(traits) => set({ traits })}
           placeholder={"**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass."}
           rows={6}

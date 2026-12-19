@@ -11,6 +11,10 @@ import type { LoreLinkTarget, LoreMention } from "@/lib/dm/world-lore-logic";
 import { LoreEntryActions } from "@/app/workshop/lore/LoreEntryActions";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import type { LoreEntryView } from "@/app/workshop/lore/types";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { capitalized, handoutCard } from "@/lib/share/specs-logic";
+import { useT } from "@/lib/locale";
 
 // One entry in the campaign's binder list, and the "Mentioned in" line
 // under an opened entry (docs/vtt-parity-implementation-plan.md 5.4).
@@ -86,12 +90,35 @@ export function LoreEntryRow({
   onDuplicate: () => void;
   onDelete: () => void;
 }) {
+  const t = useT();
   const [expanded, setExpanded] = useState(false);
+  const { share, dialog: shareDialog } = useShare();
+  const where = useShareCampaign();
+  // Only what the whole party can read is shared: an entry for the GM's eyes
+  // never becomes a picture, and handoutCard cuts its secret blocks.
+  const shareable = entry.visibility === "party" && !entry.audience?.length;
   // The same doors the opened entry shows as buttons, for a right-click, a
   // long press or the kebab, so an entry can be pinned without opening it.
   const items: ContextMenuItem[] = [
     { id: "read", label: expanded ? "Close" : "Read", glyph: "system-lore", onSelect: () => setExpanded((current) => !current) },
     ...(onShow ? [{ id: "show", label: "Show this now", glyph: "tab-handout", onSelect: onShow }] : []),
+    ...(shareable
+      ? [
+          {
+            id: "share",
+            label: t("Share"),
+            glyph: "system-share",
+            onSelect: () =>
+              share({
+                kind: "card" as const,
+                label: entry.title,
+                spec: handoutCard({ t, title: entry.title, body: entry.body, imageUrl: entry.imagePath || null, category: capitalized(entry.category.replace(/_/g, " ")), campaignName: where?.campaignName }),
+                sources: entry.imagePath ? { picture: entry.imagePath } : {},
+                campaignId: where?.campaignId ?? campaignId,
+              }),
+          },
+        ]
+      : []),
     ...(steersStory
       ? [
           { id: "edit", label: "Edit", glyph: "ui-edit", onSelect: onEdit },
@@ -119,8 +146,9 @@ export function LoreEntryRow({
         </span>
         <ChevronDown className={cn("size-4 shrink-0 text-stone-500 transition-transform", expanded && "rotate-180")} aria-hidden="true" />
       </button>
-      {items.length > 2 ? <RowMenu items={items} label={entry.title} /> : null}
+      {items.length > 2 || shareable ? <RowMenu items={items} label={entry.title} /> : null}
       </div>
+      {shareDialog}
       {expanded ? (
         <div className="reveal mt-2 space-y-2">
           <LoreBody entry={entry} targets={targets} onLink={onLink} dmView={steersStory} />

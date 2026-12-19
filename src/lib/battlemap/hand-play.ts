@@ -10,7 +10,7 @@ import type { PastSight } from "@/lib/dm/condition-logic";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { asPercent, averageDetail } from "@/lib/srd/odds";
 import type { TargetSight } from "@/lib/battlemap/view-tactics";
-import { attackOddsWithDice, previewAdvantage, shotRange } from "@/lib/battlemap/hand-odds";
+import { attackOddsWithDice, chosenTrade, previewAdvantage, shotRange } from "@/lib/battlemap/hand-odds";
 import { weaponNamed } from "@/lib/srd/weapons";
 import {
   budgetOf,
@@ -172,14 +172,15 @@ export function chosenValue(card: HandCard, choices: HandChoices = {}): string |
   return choice.fallback ?? choice.options[0]?.value ?? null;
 }
 
-function chosenLabel(card: HandCard, choices: HandChoices): string | null {
+function chosenLabel(card: HandCard, choices: HandChoices, canonical = false): string | null {
   // A per-target summoning names its forms, with no one creature picked.
   if (card.summon?.mix) return summonWords(card, summonChoicesOf(card, choices));
   const value = chosenValue(card, choices);
   if (!value) return null;
   // A summoning card's creature with its number: "Wolf, 8 of them".
   if (card.summon) return summonWords(card, summonChoicesOf(card, choices));
-  return card.choice?.options.find((option) => option.value === value)?.label ?? value;
+  const option = card.choice?.options.find((option) => option.value === value);
+  return (canonical ? option?.engineLabel : undefined) ?? option?.label ?? value;
 }
 
 export type PreviewRow = {
@@ -254,10 +255,13 @@ export function previewRows(
   // bonuses (hand.ts thrownDamage), so the preview reads that sum.
   const feet = aim && aim.kind === "enemy" ? aim.edge?.feet : undefined;
   const thrownNow = card.thrownDamage && card.shot && feet !== undefined && shotRange(card.shot, feet) !== "reach";
-  const damage = thrownNow ? card.thrownDamage! : card.damage;
+  // The power attack chosen on the card moves the bonus and the damage.
+  const trade = chosenTrade(card, choices);
+  const rolled = thrownNow ? card.thrownDamage! : card.damage;
+  const damage = rolled && trade ? `${rolled}+${trade.damage}` : rolled;
   if (card.dice) {
     const dice = thrownNow ? `${card.thrownDamage} ${card.damageType}`.trim() : card.dice;
-    rows.push({ key: card.heals ? t("Restores") : card.damage ? t("Damage", { context: "table.hand.preview.damage" }) : t("Effect"), value: dice, tone: card.heals ? "heal" : card.damage ? "damage" : "plain" });
+    rows.push({ key: card.heals ? t("Restores") : card.damage ? t("Damage", { context: "table.hand.preview.damage" }) : t("Effect"), value: trade ? `${dice} +${trade.damage}` : dice, tone: card.heals ? "heal" : card.damage ? "damage" : "plain" });
   }
   if (damage) {
     const expected = mean(damage);
@@ -267,7 +271,8 @@ export function previewRows(
     const ability = saveAbbr(card.save.ability, t);
     rows.push({ key: t("Save", { context: "table.hand.preview.save" }), value: card.save.dc ? t("{ability} save vs DC {dc}", { ability, dc: card.save.dc }) : t("{ability} save", { ability, context: "table.hand.preview.saveOnly" }), tone: "save" });
   } else if (card.toHit !== null) {
-    const bonus = `${card.toHit >= 0 ? `+${card.toHit}` : `${card.toHit}`}${card.toHitDice ?? ""}`;
+    const toHit = card.toHit + (trade?.toHit ?? 0);
+    const bonus = `${toHit >= 0 ? `+${toHit}` : `${toHit}`}${card.toHitDice ?? ""}`;
     const enemy = aim && aim.kind === "enemy" ? aim : null;
     const known = enemy?.ac;
     const base = known ?? (enemy?.cr !== undefined ? typicalAcForCr(enemy.cr) : null);
@@ -278,7 +283,7 @@ export function previewRows(
       const { advantage, melee, range } = previewAdvantage(card, enemy, attackerConditions, choices);
       const cover = edge?.cover ?? 0;
       const ac = base + cover;
-      const odds = attackOddsWithDice({ attackBonus: card.toHit, dice: card.toHitDice ?? "", ac, advantage });
+      const odds = attackOddsWithDice({ attackBonus: toHit, dice: card.toHitDice ?? "", ac, advantage });
       // The mark rides its own separator, so a straight roll's frame is
       // exactly the odds and nothing more.
       const mark =
@@ -347,6 +352,9 @@ const OPTION_CLAUSE: Record<HandAttackOptionId, string> = {
   strokeOfLuck: " If it misses, I use Stroke of Luck.",
   hurlThroughHell: " If it hits, I use Hurl Through Hell.",
   rapidStrike: " I trade its advantage for Rapid Strike.",
+  powerAttack: " I trade accuracy for damage on it.",
+  luck: " I spend a luck point on it.",
+  stunShot: " If it is a critical hit, I stun them instead of doubling the damage.",
   "openHand:prone": " If it hits, Open Hand Technique knocks them prone.",
   "openHand:push": " If it hits, Open Hand Technique pushes them away.",
   "openHand:no reactions": " If it hits, Open Hand Technique takes their reactions.",
@@ -368,7 +376,7 @@ export function composeSentence(
     const lead = intent.offHand
       ? `I make my off-hand attack${who ? ` against ${who}` : ""} with ${how} as a bonus action.`
       : bonusAttack
-        ? `I attack ${who || "the nearest enemy"} with ${how} as a bonus action (${BONUS_ATTACK_NAME[bonusAttack] ?? card.name.replace(/ attack$/, "")}).`
+        ? `I attack ${who || "the nearest enemy"} with ${how} as a bonus action (${BONUS_ATTACK_NAME[bonusAttack] ?? (card.engineName ?? card.name).replace(/ attack$/, "")}).`
         : `I attack ${who || "the nearest enemy"} with ${how}.`;
     const options = (choices.options ?? []).map((id) => OPTION_CLAUSE[id]).join("");
     return lead + options + riders.map(riderClause).join("");
@@ -388,7 +396,7 @@ export function composeSentence(
     const slot = intent.item ? "" : intent.slotLevel ? ` using a level ${intent.slotLevel} slot` : "";
     const ring = intent.item ? ` from my ${intent.item}` : "";
     const how = card.cost === "bonus" ? " as a bonus action" : card.cost === "reaction" ? " as a reaction" : "";
-    const picked = chosenLabel(card, choices);
+    const picked = chosenLabel(card, choices, true);
     // The square the player picked on the board, in the engine's (x,y).
     const laid = card.area && hasPick(card.area, choices.area) ? ` ${describePick(card.area, choices.area ?? {})}` : "";
     return `I cast ${intent.spell}${ring}${picked ? ` (${picked})` : ""}${where}${laid}${how}${slot}.`;
@@ -400,8 +408,8 @@ export function composeSentence(
     const where = !chosen || aim?.kind === "self" ? "" : ` on ${chosen}`;
     const how = card.cost === "bonus" ? " as a bonus action" : "";
     // A pool is spent by amount; the blank is where the player says how much.
-    const picked = chosenLabel(card, choices);
-    const named = `${card.name}${picked ? ` (${picked})` : ""}`;
+    const picked = chosenLabel(card, choices, true);
+    const named = `${card.engineName ?? card.name}${picked ? ` (${picked})` : ""}`;
     return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${how}.`;
   }
   if (intent.card === "rider") {
@@ -413,7 +421,7 @@ export function composeSentence(
     return "";
   }
   if (intent.card === "gear") {
-    const item = chosenLabel(card, choices) ?? "it";
+    const item = chosenLabel(card, choices, true) ?? "it";
     switch (intent.action) {
       case "equip":
         return card.id === "gear:don-shield" ? `I strap on my ${item}.` : `I draw my ${item}.`;
@@ -434,7 +442,7 @@ export function composeSentence(
   }
   // The feature that routes it to the bonus action is the card's name
   // before the colon ("Cunning Action: Dash").
-  const route = intent.bonus ? card.name.split(":")[0].trim() : "";
+  const route = intent.bonus ? (card.engineName ?? card.name).split(":")[0].trim() : "";
   const bonus = route ? ` as a bonus action (${route})` : "";
   switch (intent.action) {
     case "dodge":
@@ -451,7 +459,7 @@ export function composeSentence(
       return "I take the Search action.";
     case "escape":
       // A spell's hold names its spell on the card ("Escape: Web").
-      return card.name.startsWith("Escape: ") ? `I try to break free of ${card.name.slice("Escape: ".length)}.` : "I try to escape the grapple.";
+      return (card.engineName ?? card.name).startsWith("Escape: ") ? `I try to break free of ${(card.engineName ?? card.name).slice("Escape: ".length)}.` : "I try to escape the grapple.";
     case "ready": {
       const trigger = choices.trigger?.trim().replace(/\.$/, "");
       const picked = chosenValue(card, choices) ?? "";
@@ -460,9 +468,9 @@ export function composeSentence(
       return trigger ? `I ready ${held} for when ${trigger}.` : "I ready an action: ";
     }
     case "grapple":
-      return `I try to grapple ${who || "the nearest enemy"}.`;
+      return `I try to grapple ${who || "the nearest enemy"}${bonus}.`;
     case "shove":
-      return `I shove ${who || "the nearest enemy"}.`;
+      return `I shove ${who || "the nearest enemy"}${bonus}.`;
     case "use-object":
       return `I use an object${bonus}: `;
     case "end-turn":
@@ -505,7 +513,7 @@ export function composeDisplaySentence(
         ? t("I make my off-hand attack against {who} with {weapon} as a bonus action.", { who, weapon })
         : t("I make my off-hand attack with {weapon} as a bonus action.", { weapon })
       : bonusAttack
-        ? t("I attack {who} with {weapon} as a bonus action ({feature}).", { who: target, weapon, feature: t(BONUS_ATTACK_NAME[bonusAttack] ?? card.name.replace(/ attack$/, "")) })
+        ? t("I attack {who} with {weapon} as a bonus action ({feature}).", { who: target, weapon, feature: t(BONUS_ATTACK_NAME[bonusAttack] ?? (card.engineName ?? card.name).replace(/ attack$/, "")) })
         : t("I attack {who} with {weapon}.", { who: target, weapon });
     const options = (choices.options ?? []).map((id) => ` ${t(OPTION_CLAUSE[id].trim())}`).join("");
     const riderNotes = riders
@@ -608,9 +616,13 @@ export function composeDisplaySentence(
       return trigger ? t("I ready {held} for when {trigger}.", { held, trigger }) : t("I ready an action: ");
     }
     case "grapple":
-      return t("I try to grapple {who}.", { who: who || t("the nearest enemy") });
+      return bonus
+        ? t("I try to grapple {who}{bonus}.", { who: who || t("the nearest enemy"), bonus })
+        : t("I try to grapple {who}.", { who: who || t("the nearest enemy") });
     case "shove":
-      return t("I shove {who}.", { who: who || t("the nearest enemy") });
+      return bonus
+        ? t("I shove {who}{bonus}.", { who: who || t("the nearest enemy"), bonus })
+        : t("I shove {who}.", { who: who || t("the nearest enemy") });
     case "use-object":
       return t("I use an object{bonus}: ", { bonus });
     case "end-turn":

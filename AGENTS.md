@@ -50,6 +50,16 @@ the steps for a new manifest field, bridge message or extension point.
 Regenerate `docs/addons/addon.schema.json` with
 `node scripts/build-addon-schema.mjs` whenever the manifest schema changes.
 
+## Sharing
+
+Players share what happens at their table as pictures and files (share
+cards, PDFs, Discord recaps). Before changing anything under
+`src/lib/share/`, `src/components/share/` or the Discord routes, and when a
+new feature makes something players would want to show off (a moment, a
+creation, a place, an export), read [docs/sharing.md](docs/sharing.md):
+give it a Share button in the same change, built from what the viewer can
+already see, with the quiet credit every share carries.
+
 ## Settings, options and toggles
 
 Every control is paid for by everyone who meets it: a setting by every
@@ -109,3 +119,12 @@ promote a release, or set that variable, unless the maintainer asks for it.
 Before changing app themes, read [docs/appearance-themes.md](docs/appearance-themes.md).
 Use the central catalog, neutral theme hooks and shared ThemeOrnaments renderer.
 Run npm run test:appearance and the documented disposable browser preview.
+
+## Translations
+
+Before changing a catalog (`src/lib/i18n/*.json`), a translated rulebook, a
+name table, or adding a language, read [docs/translation.md](docs/translation.md).
+English is the key and the fallback; a machine translation with a glossary of
+the SRD's terms comes first and a person's line always wins over it; a
+translation changes words, not code; and no release waits on one. Run
+`npx vitest run scripts/test-i18n-gettext.mjs` after any catalog change.

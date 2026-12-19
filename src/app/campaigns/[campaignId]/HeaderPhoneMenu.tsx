@@ -1,7 +1,7 @@
 "use client";
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { Coffee } from "lucide-react";
+import { Coffee, Lightbulb, LightbulbOff } from "lucide-react";
 import { useRef, useState } from "react";
 import { HeaderGlyph } from "@/app/campaigns/[campaignId]/SessionGlyph";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
@@ -13,6 +13,7 @@ import type { SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBan
 import type { PrepControl } from "@/app/campaigns/[campaignId]/SessionHeader";
 import { RulebookDialog } from "@/components/rulebook/RulebookDialog";
 import { Slider } from "@/components/ui/Slider";
+import { useHints, writeHints } from "@/lib/hints-pref";
 import { useT, useTp } from "@/lib/locale";
 
 // The table menu on a phone. Below sm the header has room for the way out,
@@ -31,6 +32,7 @@ export function HeaderPhoneMenu({
   tableBreak,
   prep,
   session,
+  hints = false,
 }: {
   narrates: boolean;
   narration: NarrationAudio;
@@ -44,9 +46,13 @@ export function HeaderPhoneMenu({
   // End the session or start the next (issue 586), for whoever steers the
   // story or the party lead.
   session?: SessionControl;
+  // Whether hints can matter to this member here (SessionHeader.tsx): their
+  // switch is a row of this menu, as it is a button on the wide header.
+  hints?: boolean;
 }) {
   const t = useT();
   const tp = useTp();
+  const hintsOn = useHints();
   const [soundOpen, setSoundOpen] = useState(false);
   const [rulebookOpen, setRulebookOpen] = useState(false);
   const row = "session-menu-row";
@@ -213,6 +219,32 @@ export function HeaderPhoneMenu({
               </DropdownMenu.Item>
             ) : null}
             {narrates || soundState ? <DropdownMenu.Separator className="my-1 h-px bg-stone-700/60" /> : null}
+            {hints ? (
+              <>
+                {/* The menu stays open on a press, so the knob is seen to move. */}
+                <DropdownMenu.CheckboxItem
+                  checked={hintsOn}
+                  onCheckedChange={(on) => writeHints(on === true)}
+                  onSelect={(event) => event.preventDefault()}
+                  className={row}
+                  data-hints-switch=""
+                >
+                  <span className="flex size-7 shrink-0 items-center justify-center">
+                    {hintsOn ? <Lightbulb aria-hidden="true" className="size-5 text-amber-200" /> : <LightbulbOff aria-hidden="true" className="size-5 text-stone-400" />}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    {t("Hints")}
+                    {hint(t("A Suggest button on your turn and by the message box"))}
+                  </span>
+                  {/* Drawn, not pressed: the row is the control, and says its
+                      state itself (menuitemcheckbox). */}
+                  <span className="kit-switch shrink-0" data-menu-switch="" aria-hidden="true">
+                    <span className="kit-switch-knob" />
+                  </span>
+                </DropdownMenu.CheckboxItem>
+                <DropdownMenu.Separator className="my-1 h-px bg-stone-700/60" />
+              </>
+            ) : null}
             <DropdownMenu.Item className={row} onSelect={() => setRulebookOpen(true)}>
               <HeaderGlyph glyph="system-rules" />
               <span>

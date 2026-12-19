@@ -31,6 +31,11 @@ export function NarrationNote() {
       </p>
     );
   }
+  if (tts.builtin) {
+    return tts.reachable
+      ? <p className={noteClass}>{t("Built-in Kokoro reads English aloud on this host. The passage stays here.")}</p>
+      : <p className={warnClass}>{t("An admin needs to download built-in Kokoro in Admin > Speech first.")}</p>;
+  }
   const server = tts.provider === "kokoro" ? t("the Kokoro speech server") : t("an OpenAI-compatible speech server");
   const where = tts.place === "local" || !tts.place ? t("on this server's own network") : t("at {place}", { place: tts.place });
   // The server answers but has no model to ask for (an older server sends

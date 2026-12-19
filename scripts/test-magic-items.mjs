@@ -121,9 +121,10 @@ test("every generated item is well formed", () => {
     // A row with no effect is in the table for what the engine holds about
     // it: who may attune, the weapon or armor it is built on, its bonus and
     // riders, its charges, or that it asks for attunement, which the sheet's
-    // attune button, the one-copy rule and use_item all read.
+    // attune button, the one-copy rule and use_item all read, or what it
+    // gives ability checks (item-check-riders.ts).
     assert.ok(
-      item.effects.length > 0 || item.attunedBy || item.base || item.weapon || item.armor || item.charges || item.requiresAttunement,
+      item.effects.length > 0 || item.attunedBy || item.base || item.weapon || item.armor || item.charges || item.requiresAttunement || item.checks?.length,
       item.name,
     );
     assert.equal(typeof item.requiresAttunement, "boolean", item.name);

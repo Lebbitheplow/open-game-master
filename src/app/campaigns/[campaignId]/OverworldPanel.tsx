@@ -1,6 +1,9 @@
 "use client";
 
-import { Loader2, Minus, Plus } from "lucide-react";
+import { Loader2, Minus, Plus, Share2 } from "lucide-react";
+import { useShare } from "@/components/share/useShare";
+import { useShareCampaign } from "@/components/share/share-context";
+import { mapCard } from "@/lib/share/specs-logic";
 import { OPEN_REALM_MAP_EVENT } from "@/lib/worldforge/party-atlas";
 import { useUndoRing } from "@/lib/use-undo-ring";
 import { terrainDiffStrokes } from "@/lib/overworld/undo";
@@ -18,6 +21,7 @@ import {
   type PathKind,
 } from "@/lib/overworld/features";
 import { PromptDialog } from "@/components/ui/PromptDialog";
+import { Switch } from "@/components/ui/Switch";
 import { OverworldAuthoring } from "@/app/campaigns/[campaignId]/OverworldAuthoring";
 import {
   askCopy,
@@ -39,6 +43,9 @@ import {
   type OverworldData,
 } from "@/app/campaigns/[campaignId]/overworldDraw";
 import { regionPlaceAt, regionPlaces } from "@/app/campaigns/[campaignId]/regionPlaces";
+import { PlacePartOfDialog } from "@/app/campaigns/[campaignId]/PlacePartOfDialog";
+import { nameWithin, placeRows, placeTree, SHOW_PLACE_EVENT, type ShowPlaceDetail } from "@/lib/overworld/places";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { useOverworldView } from "@/app/campaigns/[campaignId]/useOverworldView";
 import { RealmBar, RealmExits } from "@/app/campaigns/[campaignId]/RealmBar";
 import { RealmSettings } from "@/app/campaigns/[campaignId]/RealmSettings";
@@ -59,6 +66,13 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 // Pointing at a dot, or tapping it, names it whatever else is in the way and
 // says what is inside it (issue 548): a name with no room beside its dot
 // waits for that, or for a zoom that spreads the dots apart.
+//
+// Whoever steers the story files a tapped place under a bigger one, or
+// lifts one of its parts back out, from the row under the map: the same
+// "Where is it?" picker as the area list's menu, here because the region is
+// where a GM looks for it, and the workshop's region has no area list. At a
+// table everyone can also open a tapped place's own map in the area panel
+// below (SHOW_PLACE_EVENT).
 //
 // A table that spans several realms (issue 1352) shows one realm's map at a
 // time: where the party is unless someone picks another (RealmBar), with the
@@ -108,6 +122,8 @@ export function OverworldPanel({
 }) {
   const t = useT();
   const tp = useTp();
+  const { share, dialog: shareDialog } = useShare();
+  const shareWhere = useShareCampaign();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [data, setData] = useState<OverworldData | null>(null);
@@ -121,6 +137,8 @@ export function OverworldPanel({
   const [stranded, setStranded] = useState<Stranded>([]);
   const [held, setHeld] = useState<string | null>(null);
   const [asking, setAsking] = useState<OverworldAsk | null>(null);
+  // The pin dialog's "Only I see it" (overworld.ts OverworldPin hidden).
+  const [pinHidden, setPinHidden] = useState(false);
   const [regenBusy, setRegenBusy] = useState(false);
   // A line being drawn: its kind, its points so far, and the name it will
   // carry when finished.
@@ -141,6 +159,8 @@ export function OverworldPanel({
   const [realmView, setRealmView] = useState<string | null>(null);
   const [chosenExit, setChosenExit] = useState<string | null>(null);
   const offersRealms = hostOffers(useCapabilities(), "realms");
+  // An older host drops a pin's hidden flag unread, so it is not offered.
+  const offersHiddenPins = hostOffers(useCapabilities(), "mapSecrets");
   // The dot under a mouse, and the one last tapped or clicked.
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
@@ -230,6 +250,13 @@ export function OverworldPanel({
   }, [campaignId]);
 
   const places = useMemo(() => (data ? regionPlaces(data.locations) : []), [data]);
+  // The places nested as the area list shows them, for the "Where is it?"
+  // picker, and the place it was opened for (held by id, so a reload under
+  // it does not change which place it files).
+  const tree = useMemo(() => placeTree(data?.locations ?? []), [data]);
+  const rows = useMemo(() => placeRows(data?.locations ?? [], tree), [data, tree]);
+  const [filingId, setFilingId] = useState<string | null>(null);
+  const filingPlace = data?.locations.find((location) => location.id === filingId) ?? null;
   const multiRealm = offersRealms && spansRealms(data?.realms);
   // The ways off this map, each a marker by its place (issue 1352).
   const exits = useMemo<DrawnExit[]>(() => {
@@ -505,7 +532,14 @@ export function OverworldPanel({
       return;
     }
     switch (mode) {
-      case "pin":
+      case "pin": {
+        // A pin already there opens to be relabelled, or shown to the
+        // players or kept from them: how a hidden pin is revealed.
+        const there = data.map.pins.find((entry) => Math.abs(entry.x - at.x) <= 1 && Math.abs(entry.y - at.y) <= 1);
+        setPinHidden(there?.hidden === true);
+        setAsking(there ? { kind: "pin", at: { x: there.x, y: there.y }, pinId: there.id, label: there.label } : { kind: "pin", at });
+        return;
+      }
       case "label":
         // The words are asked for in the app's own dialog; the answer lands
         // in the PromptDialog below.
@@ -605,8 +639,12 @@ export function OverworldPanel({
       return;
     }
     if (ask.kind === "pin") {
+      // Sent only by a host that keeps it; an older one would drop it.
+      const hidden = offersHiddenPins ? { hidden: pinHidden } : {};
       await patch({
-        pins: [...data.map.pins, { id: "", x: ask.at.x, y: ask.at.y, label: value.slice(0, 60) }],
+        pins: ask.pinId
+          ? data.map.pins.map((pin) => (pin.id === ask.pinId ? { ...pin, label: value.slice(0, 60), ...hidden } : pin))
+          : [...data.map.pins, { id: "", x: ask.at.x, y: ask.at.y, label: value.slice(0, 60), ...hidden }],
       });
       setMode("look");
       return;
@@ -668,6 +706,12 @@ export function OverworldPanel({
 
   paintUndo.track(data?.map.terrain ?? "");
   const focusedPlace = places.find((place) => place.id === focused) ?? null;
+  const focusedParts = focusedPlace
+    ? tree.descendantsOf(focusedPlace.id).flatMap((id) => {
+        const part = data?.locations.find((location) => location.id === id);
+        return part ? [{ id: part.id, name: part.name, label: nameWithin(part.name, focusedPlace.name) }] : [];
+      })
+    : [];
   const skin = data ? skinForGenre(genre) : null;
   const heldName = data?.locations.find((entry) => entry.id === held)?.name ?? "";
   const ask = askCopy(t, asking, labelSize, heldName);
@@ -772,6 +816,34 @@ export function OverworldPanel({
             <KitButton tone="secondary" onClick={() => zoomBy(0.8)} aria-label={t("Zoom out")} className="size-10 bg-stone-950/85 px-0">
               <Minus className="size-4" />
             </KitButton>
+            {/* The region as this seat sees it, a still of the canvas. Not
+                offered over an imported picture (backdropPath): that art may
+                be someone else's (docs/sharing.md). */}
+            {!backdropPath && !workshop ? (
+              <KitButton
+                tone="secondary"
+                onClick={() => {
+                  const live = canvasRef.current;
+                  if (!live) return;
+                  const still = document.createElement("canvas");
+                  still.width = live.width;
+                  still.height = live.height;
+                  still.getContext("2d")?.drawImage(live, 0, 0);
+                  share({
+                    kind: "card",
+                    label: shareWhere?.campaignName ?? t("Our world so far"),
+                    spec: mapCard({ t, name: shareWhere?.campaignName ?? t("Our world so far"), overworld: true }),
+                    sources: { map: still },
+                    campaignId: shareWhere?.campaignId,
+                  });
+                }}
+                aria-label={t("Share the map as a picture")}
+                title={t("Share the map as a picture")}
+                className="size-10 bg-stone-950/85 px-0"
+              >
+                <Share2 className="size-4" />
+              </KitButton>
+            ) : null}
           </div>
         ) : null}
         {strokeCount ? (
@@ -780,6 +852,36 @@ export function OverworldPanel({
           </span>
         ) : null}
       </div>
+      {focusedPlace && mode === "look" && (steersStory || !workshop) ? (
+        <div key={focusedPlace.id} className="reveal flex flex-wrap items-center gap-1.5 text-xs" data-testid="region-place-actions">
+          {!workshop ? (
+            <KitButton
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent<ShowPlaceDetail>(SHOW_PLACE_EVENT, { detail: { campaignId, locationId: focusedPlace.id } }))
+              }
+              aria-label={t("Show the map of {name}", { name: focusedPlace.name })}
+            >
+              <GameIcon icon={{ kind: "glyph", key: "tab-map" }} size="size-4" className="shrink-0" /> {t("Show its map")}
+            </KitButton>
+          ) : null}
+          {steersStory ? (
+            <KitButton onClick={() => setFilingId(focusedPlace.id)} aria-label={t("Where is {name}?", { name: focusedPlace.name })}>
+              <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" className="shrink-0" /> {t("Part of a bigger place")}
+            </KitButton>
+          ) : null}
+          {steersStory && focusedParts.length ? (
+            <span className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("The parts of {name}", { name: focusedPlace.name })}>
+              <span className="text-stone-500">{t("Inside:", { context: "region.parts" })}</span>
+              {focusedParts.map((part) => (
+                <KitButton key={part.id} onClick={() => setFilingId(part.id)} aria-label={t("Where is {name}?", { name: part.name })} title={t("Where is {name}?", { name: part.name })}>
+                  {part.label}
+                </KitButton>
+              ))}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
+      {shareDialog}
       {skin && !backdropImage ? <TileLegend skin={skin} /> : null}
       {exits.length && data?.exits ? (
         <RealmExits exits={data.exits} realms={data.realms ?? []} chosen={chosenExit} onChoose={setChosenExit} onView={(id) => viewRealm(id === data.partyRealm && !workshop ? null : id)} />
@@ -875,6 +977,28 @@ export function OverworldPanel({
       <p className="text-[11px] text-stone-500">
         {workshop ? t("Drag to pan, scroll or pinch to zoom, tap a place to name it. At a table made from this workshop, a place appears to the players as the party discovers it.") : t("Drag to pan, scroll or pinch to zoom, tap a place to name it. Locations appear as the party discovers them.")}
       </p>
+      {filingPlace && steersStory ? (
+        <PlacePartOfDialog
+          campaignId={campaignId}
+          place={filingPlace}
+          parentId={tree.parentOf.get(filingPlace.id) ?? null}
+          rows={rows}
+          tree={tree}
+          realmId={shownRealm}
+          onFiled={(answer) => {
+            // The map this seat is looking at, so the dots fold at once.
+            if ("map" in answer) {
+              setData(answer as OverworldData);
+            }
+          }}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setFilingId(null);
+            }
+          }}
+        />
+      ) : null}
       <PromptDialog
         open={asking !== null}
         onOpenChange={(open) => {
@@ -888,6 +1012,21 @@ export function OverworldPanel({
         maxLength={ask.maxLength}
         allowEmpty={ask.allowEmpty}
         submitLabel={ask.submitLabel}
+        extra={
+          asking?.kind === "pin" && offersHiddenPins ? (
+            <div className="space-y-1">
+              <label className="flex min-h-10 items-center gap-2 text-xs text-stone-300">
+                <Switch on={pinHidden} onChange={setPinHidden} label={t("Only I see it")} />
+                {t("Only I see it")}
+              </label>
+              <p className="text-[11px] text-stone-500">
+                {pinHidden
+                  ? t("The players do not see this pin. Tap it again with Add pin to show it to them.")
+                  : t("Everyone at the table sees this pin.")}
+              </p>
+            </div>
+          ) : null
+        }
         onSubmit={(value) => void answer(value)}
       />
     </div>

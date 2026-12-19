@@ -167,6 +167,44 @@ export function nameWithin(name: string, parentName: string): string {
   return rest || name;
 }
 
+// The places as the area list and the "Where is it?" picker show them: each
+// place of its own in the order the places came, followed by its parts,
+// depth first, each part named under its place. The Map tab's area list and
+// the region map's picker read the same rows, so a place sits in the same
+// spot in both.
+export type PlaceRow<T extends PlaceRef> = { location: T; depth: number; label: string };
+
+export function placeRows<T extends PlaceRef>(places: T[], tree: PlaceTree = placeTree(places)): PlaceRow<T>[] {
+  const byId = new Map(places.map((place) => [place.id, place]));
+  const out: PlaceRow<T>[] = [];
+  const seen = new Set<string>();
+  const visit = (place: T, depth: number, within: string) => {
+    if (seen.has(place.id)) {
+      return;
+    }
+    seen.add(place.id);
+    out.push({ location: place, depth, label: within ? nameWithin(place.name, within) : place.name });
+    for (const id of tree.childrenOf.get(place.id) ?? []) {
+      const part = byId.get(id);
+      if (part) {
+        visit(part, depth + 1, place.name);
+      }
+    }
+  };
+  for (const place of places) {
+    if (!tree.parentOf.get(place.id)) {
+      visit(place, 0, "");
+    }
+  }
+  return out;
+}
+
+// Sent by the region map's "Show its map" so the area panel under it shows
+// that place (`detail` is { campaignId, locationId }). The two panels are
+// siblings in the Map tab with no state of their own in common.
+export const SHOW_PLACE_EVENT = "odm:show-place";
+export type ShowPlaceDetail = { campaignId: string; locationId: string };
+
 // ---- which way and how far ----
 
 // The eight points a DM says a place lies in, from the place the party set
