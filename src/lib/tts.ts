@@ -7,7 +7,7 @@ import path from "node:path";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { publishMediaStatus } from "@/lib/dm/images";
 import { enqueueMediaJob } from "@/lib/media-queue";
-import { describeSpeechFailure, synthesizeSpeech, ttsBackend, withNarrationModel, type TtsBackend } from "@/lib/tts-backend";
+import { describeSpeechFailure, speechVoice, synthesizeSpeech, ttsBackend, withNarrationModel, type TtsBackend } from "@/lib/tts-backend";
 import type { Speaker, SpokenLine } from "@/lib/dm/speech";
 import { closeLiveNarration, openLiveNarration, pushLiveNarration, renderSpeech } from "@/lib/tts-render";
 import { castUnvoiced, voiceRoster, type RosterEntry } from "@/lib/tts-roster";
@@ -295,10 +295,11 @@ export function isPreviewableVoice(voice: string): boolean {
 // one server is never played as the sample of another's voice, and a custom
 // voice string never becomes a file name.
 export function voicePreviewName(
-  voice: string,
-  backend: Pick<TtsBackend, "v1" | "model">,
+  requested: string,
+  backend: Pick<TtsBackend, "v1" | "model"> & Partial<Pick<TtsBackend, "provider" | "defaultVoice">>,
   text = PREVIEW_LINE,
 ): string {
+  const voice = speechVoice(requested, backend);
   const key = text === PREVIEW_LINE
     ? `${backend.v1}\n${backend.model}\n${voice}`
     : `${backend.v1}\n${backend.model}\n${voice}\n${text}`;
