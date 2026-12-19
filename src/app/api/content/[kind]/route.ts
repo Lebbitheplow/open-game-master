@@ -2,7 +2,7 @@ import { currentUser, unauthorized } from "@/lib/auth";
 import { withBestEffort } from "@/lib/content/entry-labels";
 import { localizeItemEntryFr } from "@/lib/content/item-descriptions-fr";
 import { publicationCatalog } from "@/lib/content/publication-catalogs";
-
+import { bookLocaleOf as readerLocaleOf } from "@/lib/request-locale";
 import { catalogPrices } from "@/lib/characters/catalog";
 import { contentPackInstalled } from "@/lib/content/db";
 import { contentScopeFor, unadmittedNames } from "@/lib/content/scope";
@@ -67,7 +67,11 @@ export async function GET(
   const q = url.searchParams.get("q") ?? "";
   const limitRaw = Number.parseInt(url.searchParams.get("limit") ?? "", 10);
   const offsetRaw = Number.parseInt(url.searchParams.get("offset") ?? "", 10);
-  const reader = publicationCatalog(bookLocaleOf(request));
+  // The language the reader picked (header, then the odm_locale cookie, then
+  // the server's language), as the Russian creature descriptions were chosen:
+  // the rulebook's resolver goes from the header straight to Accept-Language,
+  // which put Russian rows before a reader who had picked English.
+  const reader = publicationCatalog(readerLocaleOf(request));
   const mechanics = url.searchParams.get("mechanics") === "1";
   const base = {
     q,

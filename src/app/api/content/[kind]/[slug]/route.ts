@@ -3,7 +3,7 @@ import { getEntryDetail } from "@/lib/content";
 import { withBestEffort } from "@/lib/content/entry-labels";
 import { localizeItemEntryFr } from "@/lib/content/item-descriptions-fr";
 import { publicationCatalog } from "@/lib/content/publication-catalogs";
-
+import { bookLocaleOf as readerLocaleOf } from "@/lib/request-locale";
 import { bookLocaleOf } from "@/lib/rulebook/book";
 import { bundledItemRows, bundledSpellRows } from "@/lib/rulebook/catalog-rows";
 import { bundledGearRow } from "@/lib/workshop/bundled-gear-rows";
@@ -45,7 +45,9 @@ export async function GET(
   }
 
   const { kind, slug } = await params;
-  if (!(kind in KINDS)) {
+  // Own keys only: "constructor" or "toString" passed `in` and reached the
+  // lookups below with a function as the homebrew kind.
+  if (!Object.hasOwn(KINDS, kind)) {
     return Response.json({ error: "Unknown content kind." }, { status: 404 });
   }
   const scope = contentScopeFor(new URL(request.url), user.id);
@@ -68,8 +70,12 @@ export async function GET(
   }
 
   const french = bookLocaleOf(request) === "fr";
+  // The language the reader picked (header, then the odm_locale cookie, then
+  // the server's language), as the Russian creature descriptions were chosen:
+  // the rulebook's resolver goes from the header straight to Accept-Language,
+  // which put Russian rows before a reader who had picked English.
   const reader = new URL(request.url).searchParams.get("mechanics") === "1"
-    ? undefined : publicationCatalog(bookLocaleOf(request));
+    ? undefined : publicationCatalog(readerLocaleOf(request));
   const inReadersWords = <T,>(row: T): Promise<T> | T => reader ? reader.entry(kind, row) : row;
   const entry = kind === "hazards" ? null : getEntryDetail(kind as Parameters<typeof getEntryDetail>[0], decoded);
   if (entry) {
