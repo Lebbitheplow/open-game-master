@@ -253,7 +253,8 @@ await test("an enemy's blow at 0 hit points tells the GM what it did: failures, 
   assert.equal(failed.result.dead, undefined);
   const maxHp = world.sheet(hero.id).maxHp;
   dying();
-  world.patch(hero.id, { maxHp: 10 });
+  // Any hit of the goblin (3 at least) is massive against a maximum of 3.
+  world.patch(hero.id, { maxHp: 3 });
   try {
     const killed = await kit.withDice([20, 6, 6], "enemy_attack", { enemyId: goblin.id, targetCharacterId: hero.id });
     assert.equal(killed.outcome.ok, true, killed.outcome.error);
