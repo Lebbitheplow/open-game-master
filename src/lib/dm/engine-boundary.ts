@@ -97,6 +97,9 @@ export type AttackFact = {
   // Whether any call or swing this turn hit a creature under this name; a
   // blow the prose lands on it is unrolled when none did, ambiguous or not.
   anyHit?: boolean;
+  // Set when the only call at this target this turn was refused: nothing
+  // was rolled, so neither a hit nor a miss happened.
+  refused?: boolean;
 };
 
 // The encounter as it stands when the narration is checked, read by the rim
@@ -564,7 +567,7 @@ export function resolveOutcomes(
         touched.add(key);
       }
       if (enemy && key.length >= 3 && !attacks.has(key)) {
-        attacks.set(key, { display: enemy.name, hit: false, ambiguous: (perKey.get(key) ?? 0) > 1, anyHit: false });
+        attacks.set(key, { display: enemy.name, hit: false, ambiguous: (perKey.get(key) ?? 0) > 1, anyHit: false, refused: true });
       }
     }
     // The encounter's own hit points come last, so they win: they are the
@@ -697,6 +700,14 @@ export function ruleClaims(claims: readonly NarrationClaim[], outcomes: Resolved
           if (unrolled) {
             add({ kind: claim.kind, detail: `no attack on ${unrolled} was rolled this turn, but the narration resolves one`, clause: claim.quote });
           }
+          break;
+        }
+        // A refused attack rolled nothing: a miss told on it is a shot that
+        // never happened ("Ein Pfeil pfeift durch die Luft, aber das Goblin
+        // weicht aus" after the crossbow was refused, play-test 2026-12-18),
+        // as a hit told on it is a blow that never landed.
+        if (attack.refused) {
+          add({ kind: claim.kind, detail: `the attack on ${attack.display} was refused and nothing was rolled, but the narration resolves one`, clause: claim.quote });
           break;
         }
         if (attack.ambiguous) {
