@@ -1,6 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { createReadStream, statSync } from "node:fs";
-import { mkdir, open, rename, rm } from "node:fs/promises";
+import { mkdir, open, readdir, rename, rm } from "node:fs/promises";
 import path from "node:path";
 import { ASSETS, REVISION, TOTAL_BYTES, kokoroAssetUrl, type KokoroAsset } from "./kokoro-assets.ts";
 import { hostPlatform } from "./host-platform.ts";
@@ -58,6 +58,12 @@ export async function downloadKokoroAsset(root: string, asset: KokoroAsset, prog
     return;
   }
   await mkdir(path.dirname(target), { recursive: true });
+  // A host stopped mid-download leaves its partial file behind (92 MB for
+  // the model). Only one install runs at a time, so any found here is stale.
+  const stem = path.basename(target) + ".";
+  for (const name of await readdir(path.dirname(target))) {
+    if (name.startsWith(stem) && name.endsWith(".part")) await rm(path.join(/*turbopackIgnore: true*/ path.dirname(target), name), { force: true });
+  }
   const partial = target + "." + randomUUID() + ".part";
   const hash = createHash("sha256");
   const response = await fetch(kokoroAssetUrl(asset), { cache: "no-store", signal: AbortSignal.timeout(15 * 60_000) });

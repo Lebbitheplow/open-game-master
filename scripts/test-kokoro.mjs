@@ -72,8 +72,11 @@ try {
     await assert.rejects(get());
     assert.deepEqual(fs.readdirSync(path.dirname(file)), []);
   }
+  // A partial file left by a host stopped mid-download goes with the next try.
+  fs.writeFileSync(file + ".0f2c-stale.part", "ok");
   globalThis.fetch = async () => new Response("okay");
   await get();
+  assert.deepEqual(fs.readdirSync(path.dirname(file)), ["test.bin"]);
   globalThis.fetch = async () => { throw new Error("Unexpected repeat download"); };
   await get();
   fs.writeFileSync(file, "oops");
