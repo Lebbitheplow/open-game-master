@@ -185,6 +185,30 @@ export function trainingLanguageLabel(language: string, locale: Locale): string 
   return label === canonical ? language : label;
 }
 
+// Like contentName, but returns null when the locale's map does not carry
+// the name, so callers can distinguish a hit whose localized spelling matches
+// English (e.g. "Trident", "Silence", "Confusion") from a miss.
+export function lookupContentName(
+  table: FrNamesTable | "items",
+  ref: NamedRow | string,
+  locale: Locale,
+): string | null {
+  const row: NamedRow = typeof ref === "string" ? { name: ref } : ref;
+  if ((locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e" && row.source !== "srd" && row.source !== "bundled")) {
+    return null;
+  }
+  const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
+  for (const each of tables) {
+    for (const key of keysFor(each, row)) {
+      const hit = lookup(locale, each, key);
+      if (hit) {
+        return hit;
+      }
+    }
+  }
+  return null;
+}
+
 // An official name beside its English one. `ref` is a content row (matched
 // by its slug, its English name, and never when the row is homebrew) or a
 // stored English name (matched by slug or gearKey). `table` is one of the
@@ -196,20 +220,8 @@ export function contentName(
   ref: NamedRow | string,
   locale: Locale,
 ): string {
-  const row: NamedRow = typeof ref === "string" ? { name: ref } : ref;
-  if ((locale !== "fr" && !nameTables(locale)) || !row.name || (row.source && row.source !== "open5e" && row.source !== "srd" && row.source !== "bundled")) {
-    return row.name;
-  }
-  const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
-  for (const each of tables) {
-    for (const key of keysFor(each, row)) {
-      const hit = lookup(locale, each, key);
-      if (hit) {
-        return hit;
-      }
-    }
-  }
-  return row.name;
+  const fallback = typeof ref === "string" ? ref : ref.name;
+  return lookupContentName(table, ref, locale) ?? fallback;
 }
 
 // A class feature's name ("Channel Divinity: Turn Undead", "Bonus
