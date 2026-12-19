@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -69,10 +69,26 @@ function TraitPicker({ traits, onChange }: { traits: string; onChange: (traits: 
 
   const held = new Set(heldTraitNames(traits).map(textKey));
   // By the trait's name or a species that has it, the nearest find first.
+  // Worked out once per load: finding each trait's row by re-reading every
+  // row's paragraphs ran for every listed trait on every keystroke, in every
+  // language. The first row that prints a trait still decides its reading.
+  const lookup = useMemo(() => {
+    const readings = new Map<string, { name: string; text: string } | null>();
+    const byName = new Map<string, Row>();
+    for (const row of rows) {
+      if (row.name !== undefined && !byName.has(row.name)) byName.set(row.name, row);
+      for (const [name, text] of traitParagraphs(String(row.table?.traits ?? row.data?.traits ?? ""))) {
+        const key = `${name}\0${text}`;
+        if (readings.has(key)) continue;
+        const pair = row.reading?.traits?.find(pair => pair.name === name && pair.text === text);
+        readings.set(key, pair ? { name: pair.translatedName, text: pair.translatedText } : null);
+      }
+    }
+    return { readings, byName };
+  }, [rows]);
   const translated = (trait: PublishedTrait) => {
-    const source = rows.find(row => traitParagraphs(String(row.table?.traits ?? row.data?.traits ?? "")).get(trait.name) === trait.text);
-    const pair = source?.reading?.traits?.find(pair => pair.name === trait.name && pair.text === trait.text);
-    return { name: pair?.translatedName ?? trait.name, text: pair?.translatedText ?? trait.text, from: trait.from.map(name => { const row = rows.find(row => row.name === name); return row ? contentName("species", { name, source: row.source, slug: row.slug }, t.locale) : name; }) };
+    const pair = lookup.readings.get(`${trait.name}\0${trait.text}`);
+    return { name: pair?.name ?? trait.name, text: pair?.text ?? trait.text, from: trait.from.map(name => { const row = lookup.byName.get(name); return row ? contentName("species", { name, source: row.source, slug: row.slug }, t.locale) : name; }) };
   };
   const shown = searchNamed(catalog ?? [], query, (trait) => [trait.name, translated(trait).name, ...trait.from]);
 
