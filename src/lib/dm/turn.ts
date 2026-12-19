@@ -4219,7 +4219,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const began = Date.parse(turn.createdAt);
     const unsaid = unsaidPlayerLines(
       spoken,
-      new Set(sheets.filter((sheet) => !aiPlaysSheet(campaign, sheet)).map((sheet) => sheet.id)),
+      // A companion is never a player's to voice, commanded or not: in solo
+      // play the player commands it, and its answers were cut (r14 play).
+      new Set(sheets.filter((sheet) => !sheet.isCompanion && !aiPlaysSheet(campaign, sheet)).map((sheet) => sheet.id)),
       playerLinesSinceDm(campaign.id)
         .filter((line) => Date.parse(line.createdAt) <= began)
         .map((line) => line.content),

@@ -20,7 +20,7 @@ model.pointAt(world);
 
 const sera = world.addHero({ name: "Sera", class: "cleric", level: 3 });
 const { createCompanionUser } = await import("../src/lib/db/users.ts");
-const { createSheet, markSheetAsCompanion } = await import("../src/lib/db/sheets.ts");
+const { createSheet, markSheetAsCompanion, setCompanionCommander } = await import("../src/lib/db/sheets.ts");
 const wix = createSheet(world.campaignId, createCompanionUser("Wix").id, 3, { ...world.sheet(sera.id), name: "Wix", class: "rogue", level: 3 });
 markSheetAsCompanion(wix.id, "party", "steady");
 
@@ -85,6 +85,21 @@ await test("A line the reader gives the player's character but the prose gives a
   );
   assert.doesNotMatch(tagged?.content ?? "", /Wohin geht der Weg|fragt sich Sera/, `the line or its tag stayed: ${tagged?.content}`);
   assert.match(tagged?.content ?? "", /teilt sich vor einer alten Eiche\. Der verlassene Turm ragt/);
+});
+
+// Play-test r14: a companion the player commands (as in solo play) counted
+// as a player's character, and its own tagged lines were cut.
+await test("A companion the player commands still speaks its own lines", async () => {
+  // A player's seat commands it (the owner holds the GM seat here).
+  const brann = world.addHero({ name: "Brann", class: "fighter", level: 3 });
+  setCompanionCommander(wix.id, brann.userId);
+  const message = await turn(
+    "Sera wartet still im Gang.",
+    "Wix greift nach seinem Schwertgriff. „Soll ich die Tür weiter öffnen?“, fragt Wix leise. Kalte Luft zieht heraus.",
+    [{ kind: "speaker", ref: wix.id, quote: "Soll ich die Tür weiter öffnen?" }],
+  );
+  assert.match(message?.content ?? "", /Soll ich die Tür weiter öffnen/, "the commanded companion's line was cut");
+  setCompanionCommander(wix.id, null);
 });
 
 await test("A companion the GM plays speaks as the GM tells it", async () => {
