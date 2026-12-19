@@ -15,7 +15,12 @@ const STYLE =
 const CUTOUT = "isolated on a plain flat white background, centred, the whole object visible with empty margin, straight on, not tilted, orthographic";
 
 // [id, what it is, width, height, options]
-//   options: { shape: "cutout"|"flat", tiling, use }
+//   options: { shape: "cutout"|"flat", tiling, use, crush, source }
+//   crush: "gold" or "grey": ship only the bright cores, as colour over
+//   transparency (scripts/lib/dust-crush.mjs), so the page lays the tile
+//   with no filter
+//   source: the part whose painting this one is made from, when it has
+//   none of its own
 const PARTS = [
   // the scroll
   ["scroll-roller", "a single dark wooden scroll roller rod with carved round end caps, horizontal, no parchment on it", 1024, 256, { shape: "cutout", use: "scroll" }],
@@ -68,7 +73,10 @@ const PARTS = [
   ["empty-scroll-rack", "a single small wooden scroll rack with all its pigeonholes empty, seen straight on", 768, 768, { shape: "cutout", use: "empty" }],
   ["empty-notice-board", "a single wooden notice board with a few empty pins and no notices, seen straight on", 768, 768, { shape: "cutout", use: "empty" }],
   ["empty-map-table", "a single wooden map table with an unrolled blank parchment and a candle, seen from above at a slight angle", 768, 768, { shape: "cutout", use: "empty" }],
-  ["dust-motes", "seamless texture of tiny soft glowing gold dust motes scattered on pure black, evenly spread, fills the frame edge to edge", 1024, 1024, { shape: "flat", tiling: true, use: "ambient" }],
+  ["dust-motes", "seamless texture of tiny soft glowing gold dust motes scattered on pure black, evenly spread, fills the frame edge to edge", 1024, 1024, { shape: "flat", tiling: true, use: "ambient", crush: "gold" }],
+  // The same painting in grey, for the Noir theme: no painting of its own,
+  // it is crushed from the gold tile's.
+  ["dust-motes-grey", "seamless texture of tiny soft glowing gold dust motes scattered on pure black, evenly spread, fills the frame edge to edge", 1024, 1024, { shape: "flat", tiling: true, use: "ambient", crush: "grey", source: "dust-motes" }],
 ];
 
 export const UI_LIST = PARTS.map(([id, detail, width, height, options]) => ({
@@ -78,6 +86,8 @@ export const UI_LIST = PARTS.map(([id, detail, width, height, options]) => ({
   height,
   shape: options.shape,
   tiling: Boolean(options.tiling),
+  crush: options.crush ?? null,
+  source: options.source ?? null,
   use: options.use,
   prompt: options.shape === "cutout" ? `${detail}, ${CUTOUT}, ${STYLE}` : `${detail}, ${STYLE}`,
 }));

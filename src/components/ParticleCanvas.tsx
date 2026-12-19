@@ -24,6 +24,10 @@ import {
 // (`visible`, a side panel behind another tab) and on reduced motion, and
 // never runs when there is nothing to draw, so an idle board costs no frames.
 
+// The least time between two draws of a sky that only drifts: every other
+// frame on a 60 Hz screen, every fourth at 120.
+const SLOW_FRAME_MS = 30;
+
 export type ParticleHandle = {
   burst: (
     x: number,
@@ -105,9 +109,19 @@ export function ParticleCanvas({
         context?.clearRect(0, 0, field.width, field.height);
         return;
       }
+      const current = weatherRef.current;
+      // Rain and a burst move hundreds of pixels a second and want every
+      // frame. Motes, embers, fog and snow drift a few pixels a second: drawn
+      // on every other frame they look the same, and the board-sized canvas
+      // is cleared, drawn and handed to the compositor half as often for as
+      // long as an outdoor scene is up, which is most of a session.
+      const fast = current.weather === "rain" || current.weather === "storm" || field.sprites.some((sprite) => sprite.total <= 2000);
+      if (!fast && lastRef.current && now - lastRef.current < SLOW_FRAME_MS) {
+        frameRef.current = requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min(48, lastRef.current ? now - lastRef.current : 16);
       lastRef.current = now;
-      const current = weatherRef.current;
       const skyActive =
         current.weather !== null &&
         (current.weather !== "clear" || current.embers || current.motes);

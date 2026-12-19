@@ -1334,6 +1334,14 @@ export function SessionView({
     return [chronicleFor(false), chronicleFor(true)] as const;
   }, [needsCharacter, messages, stateRolls, sheets, stateMembers, isDm, steersStory, kind, input, sending, chronicleBlocked, chroniclePlaceholder, submit, chronicleLimit, toggleStage, meId]);
 
+  // Every share card at this table names the campaign it came from. Kept
+  // while the campaign is the same one: every passage in the chronicle reads
+  // this context, and a new object on each render of the table re-rendered
+  // all two hundred of them past their memo, on every key typed below.
+  const shareCampaignId = campaign?.id ?? "";
+  const shareCampaignName = campaign?.title ?? "";
+  const shareWhere = useMemo(() => ({ campaignId: shareCampaignId, campaignName: shareCampaignName }), [shareCampaignId, shareCampaignName]);
+
   if (!campaign || !me) {
     return null;
   }
@@ -1437,8 +1445,6 @@ export function SessionView({
     tableTimer: state.tableTimer,
     curtain: Boolean(state.curtain),
   } satisfies Omit<SidePanelRouterProps, "tab" | "visible" | "onOpenTab">;
-  // Every share card at this table names the campaign it came from.
-  const shareWhere = { campaignId: campaign.id, campaignName: campaign.title };
 
   return (
     <ShareCampaignProvider value={shareWhere}>

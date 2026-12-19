@@ -5,7 +5,8 @@
 // ImageMagick; flats render as they are, tiling ones through the SDXL base
 // and Flux repaint the tile set uses so a parchment wraps. Originals are kept
 // under data/ui-src (which git ignores); the shipped WebP goes to
-// public/assets/ui/ at half the render size.
+// public/assets/ui/ at half the render size. The dust tile is crushed to its
+// bright cores on the way out (scripts/lib/dust-crush.mjs).
 //
 //   node scripts/generate-ui.mjs --dry-run
 //   node scripts/generate-ui.mjs --only scroll,book        (a use, or part of an id)
@@ -15,7 +16,9 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, existsSync, writeFileSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
+import sharp from "sharp";
 import { UI_LIST } from "./ui-set.mjs";
+import { crushDust } from "./lib/dust-crush.mjs";
 import { renderImage, renderCutout, uploadImage, seedFor, comfyReachable, requireNodes, DEFAULT_COMFY_URL } from "./lib/comfy-render.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -78,22 +81,33 @@ function encode(src, target, u) {
   ]);
 }
 
+// A crushed part ships as its bright cores over transparency, lossless: a
+// few thousand lit pixels, so it is an eighth of the size of the flat tile.
+async function crush(target, tone) {
+  const { data, info } = await sharp(readFileSync(target)).raw().toBuffer({ resolveWithObject: true });
+  const cores = crushDust(data, info.channels, tone);
+  await sharp(cores, { raw: { width: info.width, height: info.height, channels: 4 } }).webp({ lossless: true, effort: 6 }).toFile(target);
+}
+
 mkdirSync(SRC_DIR, { recursive: true });
 mkdirSync(OUT_DIR, { recursive: true });
 let rendered = 0;
 const failures = [];
 for (const [index, u] of selected.entries()) {
-  const raw = path.join(SRC_DIR, `${u.id}.png`), mask = path.join(SRC_DIR, `${u.id}.mask.png`), cut = path.join(SRC_DIR, `${u.id}.cut.png`);
+  // A part made from another's painting reads that painting and is never rendered itself.
+  const raw = path.join(SRC_DIR, `${u.source ?? u.id}.png`), mask = path.join(SRC_DIR, `${u.id}.mask.png`), cut = path.join(SRC_DIR, `${u.id}.cut.png`);
   const label = `[${index + 1}/${selected.length}] ${u.use}/${u.id}`;
   try {
     const salt = review.rejected[u.id] ?? "";
     const saltFile = `${raw}.salt`;
     const saltMatches = (existsSync(saltFile) ? readFileSync(saltFile, "utf8") : "") === salt;
     const have = existsSync(raw) && (u.shape !== "cutout" || existsSync(mask));
-    if (have && (reencode || (!force && saltMatches))) {
+    if (have && (reencode || u.source || (!force && saltMatches))) {
       // kept
     } else if (reencode) {
       continue;
+    } else if (u.source) {
+      throw new Error(`render ${u.source} first: ${u.id} is made from its painting`);
     } else if (u.shape === "cutout") {
       const out = await renderCutout({ model: "flux", prompt: u.prompt, width: u.width, height: u.height, seed: seedOf(u), prefix: `odm-ui-${u.use}` });
       writeFileSync(raw, out.image);
@@ -111,9 +125,10 @@ for (const [index, u] of selected.entries()) {
       writeFileSync(raw, png);
       rendered += 1;
     }
-    if (rendered) writeFileSync(saltFile, salt);
+    if (rendered && !u.source) writeFileSync(saltFile, salt);
     if (u.shape === "cutout") cutOut(raw, mask, cut);
     encode(u.shape === "cutout" ? cut : raw, shippedPath(u), u);
+    if (u.crush) await crush(shippedPath(u), u.crush);
     console.log(`${label} done`);
   } catch (error) {
     failures.push(`${u.id}: ${error.message}`);

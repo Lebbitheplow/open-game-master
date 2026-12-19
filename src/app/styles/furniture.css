@@ -274,17 +274,20 @@
 /* A few motes drifting UNDER the animated contour lines (TopoBackground,
    z -10): the contours are the background and are drawn at 4 to 7 per cent,
    so anything laid over them drowns them. The dust sits one layer below the
-   canvas, in the contours' own gold, and is never a veil across them. The painted tile is not pure black between its
-   motes, so laid straight over the page it hazed the whole background and
-   buried the contours: the contrast filter crushes everything but the bright
-   cores to black, which the screen blend then treats as clear. */
+   canvas, in the contours' own gold, and is never a veil across them.
+   The tile ships already crushed to its bright cores on transparency
+   (scripts/lib/dust-crush.mjs). It used to ship as painted, gold on
+   near-black, and this layer crushed it on the page with a five-part filter
+   under a screen blend: a filtered, blended layer larger than the window,
+   composited again on every frame of its drift, on every page. In Safari's
+   engine that alone held an empty page to a fifth of its frames. Do not put
+   a filter or a blend mode back on this layer or on its ::before. */
 .ambient-dust {
   position: fixed;
   inset: 0;
   z-index: -11;
   overflow: hidden;
   pointer-events: none;
-  mix-blend-mode: screen;
   opacity: 0.16;
 }
 /* The motes ride a layer one tile larger than the screen, moved by transform
@@ -294,13 +297,14 @@
   position: absolute;
   inset: 0 -360px -720px 0;
   background: url("/assets/ui/dust-motes.webp") 0 0 / 360px;
-  /* Crushed hard and drawn small: only the brightest cores survive, as
-     pinpricks, so the dust is texture under the lines and never a shape. */
-  filter: contrast(9) brightness(0.42) grayscale(1) sepia(1) saturate(2.2);
   animation: dust-drift 90s linear infinite;
   will-change: transform;
 }
 html[data-theme="light"] .ambient-dust { display: none; }
+/* Behind a table, a lobby or the table view nothing of the dust shows
+   (src/lib/backdrop-cover.ts), and a layer that drifts keeps the browser
+   compositing the window sixty times a second for nothing. */
+html[data-backdrop="covered"] .ambient-dust { display: none; }
 @keyframes dust-drift {
   from { transform: translate3d(0, 0, 0); }
   to { transform: translate3d(-360px, -720px, 0); }
@@ -318,7 +322,7 @@ html[data-theme="light"] .ambient-dust { display: none; }
   .kit-book-page,
   .kit-book-heading,
   .kit-book-ribbon,
-  .ambient-dust {
+  .ambient-dust::before {
     animation: none !important;
   }
   .kit-book-ribbon,
