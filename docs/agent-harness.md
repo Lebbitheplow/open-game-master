@@ -164,6 +164,51 @@ improvements, subclass, expertise, fighting styles and invocations, spells.
 from them, refusing an unearned level or an illegal pick with the reason.
 A pick left out stays owed, and the next read lists it.
 
+### Signing in with OAuth (Claude custom connectors and other apps)
+
+An app that adds an MCP server by its address alone, such as a custom
+connector in Claude (claude.ai and the Claude apps), signs in with OAuth
+instead of a pasted token. Give it `<public-url>/api/mcp`. It finds where to
+sign in from that endpoint's 401 and sends you to this server's **Connect an
+app** page. There you sign in if you are not already, see the app's name and
+the site it returns to, tick what it may do and pick a campaign, as in
+Settings > Connected agents, and approve. The app then holds a connection
+like any other: it is listed in Settings > Connected agents under the app's
+name, and Revoke, the connection's 90 days, a password change or deleting
+the account end it there and then. Connecting the same app again replaces
+its old connection. The app never sees a fixed token, and none passes
+through a chat.
+
+The server needs an https address the app can reach (its public URL, or
+`APP_PUBLIC_URL`); a device world's assistant link carries a fixed token
+and does not take part. What the server offers, for anyone writing a client
+or checking one:
+
+- Resource metadata (RFC 9728) at
+  `/.well-known/oauth-protected-resource/api/mcp`, named in the endpoint's
+  `WWW-Authenticate` header, and at `/.well-known/oauth-protected-resource`.
+- Authorization server metadata (RFC 8414) at
+  `/.well-known/oauth-authorization-server`. The issuer is the server's
+  public origin.
+- Dynamic client registration (RFC 7591) at `/api/oauth/register`, open as
+  the MCP spec expects. Redirect addresses are https, or http to
+  127.0.0.1, localhost or [::1]. A client that asks for
+  `client_secret_basic` or `client_secret_post` gets a secret; one that asks
+  for `none` is public and relies on PKCE.
+- Authorization code with PKCE (S256 only) at `/api/oauth/authorize`, with
+  the `resource` parameter (RFC 8707) checked against `/api/mcp`. Scopes
+  are the connection's own: `read`, `play`, `characters`, `campaigns` and
+  `dm`, with `read play` when none are asked for. The player can approve
+  fewer than the app asked for, never more.
+- Tokens at `/api/oauth/token`: access tokens (`odmo_`) last an hour,
+  refresh tokens (`odmr_`) last as long as the connection and are spent on
+  use. A code traded twice ends the connection it made.
+- Revocation (RFC 7009) at `/api/oauth/revoke` ends the whole connection.
+
+Tokens are kept only as hashes. Registered apps, waiting sign-ins and codes
+are capped so open registration cannot fill the database or memory, and a
+server restart forgets sign-ins still waiting, which costs one more click.
+
 For a connected player agent that should wake when its character has a
 decision, see [Player webhooks](player-webhooks.md). This opt-in server
 feature includes a Codex receiver on the player's computer. Other clients

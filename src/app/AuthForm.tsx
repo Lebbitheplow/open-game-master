@@ -76,13 +76,15 @@ function mintSecret(): string {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-function discordStartHref(inviteCode: string, joinCode?: string): string {
+function discordStartHref(inviteCode: string, joinCode?: string, returnTo?: string): string {
   const query = new URLSearchParams();
   if (inviteCode.trim()) {
     query.set("invite", inviteCode.trim().toUpperCase());
   }
   if (joinCode) {
     query.set("next", `/join/${joinCode.trim().toUpperCase()}`);
+  } else if (returnTo) {
+    query.set("next", returnTo);
   }
   const qs = query.toString();
   return qs ? `/api/auth/discord/start?${qs}` : "/api/auth/discord/start";
@@ -94,12 +96,17 @@ function discordStartHref(inviteCode: string, joinCode?: string): string {
 export default function AuthForm({
   onAuthed,
   joinCode,
+  returnTo,
 }: {
   onAuthed: (user: SessionUser) => void;
   // Campaign room code when this form sits on a /join/CODE page. It rides
   // along on register so an invite-only server can accept the signup, and
   // on the Discord link so the OAuth round trip returns to the join page.
   joinCode?: string;
+  // The page a Discord sign-in returns to when it is not the join page:
+  // an app's approval page (src/app/connect-agent), so signing in with
+  // Discord does not lose the app the player was connecting.
+  returnTo?: string;
 }) {
   const t = useT();
   const [mode, setMode] = useState<AuthMode>("login");
@@ -417,7 +424,7 @@ export default function AuthForm({
             // can pass an invite-only server's gate in one round trip, and on
             // a join page the return path rides along so the callback lands
             // back on the campaign instead of the dashboard.
-            href={discordStartHref(inviteCode, joinCode)}
+            href={discordStartHref(inviteCode, joinCode, returnTo)}
             className={DISCORD_BTN}
           >
             <DiscordMark className="size-4 text-[#8b9bf5]" />
