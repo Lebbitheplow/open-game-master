@@ -30,6 +30,7 @@ import { watchChoiceOf, type DmTurn, type WatchChoice, type WatchStop } from "@/
 import { getActiveEncounter, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { rollExpression } from "@/lib/dice";
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
 import { unseenBecause, withinFeet } from "@/lib/dm/authored-saves";
@@ -74,10 +75,15 @@ export function layCloudTurn(knightId: string, stop: WatchStop): void {
   const picked = stop.shift ? watchChoiceOf(stop) : null;
   const answer: CloudTurn = { ...stop.hit, onto: picked?.ref ?? null };
   const turns = [...turnsOf(now).filter((entry) => !sameHit(entry, answer)), answer].slice(-8);
-  patchSheet(now.id, {
+  const laid = patchSheet(now.id, {
     conditions: [...now.conditions.filter((entry) => entry !== CLOUD_TURN), CLOUD_TURN],
     conditionMeta: { ...now.conditionMeta, [CLOUD_TURN]: { rounds: 1, cloudTurns: turns } },
   });
+  // Told here: a knight who lets the hit land spends nothing that publishes
+  // (issue #1430).
+  if (laid) {
+    publishPersisted(laid.campaignId, "sheet_updated", { sheet: laid });
+  }
 }
 
 // The answer laid for this hit, taken off the knight's sheet.
@@ -95,6 +101,9 @@ function takeCloudTurn(campaignId: string, hit: Omit<CloudTurn, "onto">): { knig
           const cleared = removeConditions(sheet.conditions, sheet.conditionMeta, [CLOUD_TURN]);
           return patchSheet(sheet.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
         })();
+    if (knight) {
+      publishPersisted(campaignId, "sheet_updated", { sheet: knight });
+    }
     return { knight: knight ?? sheet, onto: found.onto };
   }
   return null;

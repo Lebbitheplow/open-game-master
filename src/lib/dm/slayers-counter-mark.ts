@@ -10,6 +10,7 @@
 // Imported by forced-save.ts: must stay free of the attack's modules.
 
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -32,6 +33,11 @@ export function takeCounteredSave(sheetId: string, forcerId: string): boolean {
     return false;
   }
   const cleared = removeConditions(now.conditions, now.conditionMeta, [COUNTERED_SAVE]);
-  patchSheet(now.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+  const taken = patchSheet(now.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+  // Told here: whether the save's caller publishes this sheet depends on the
+  // caller (issue #1430).
+  if (taken) {
+    publishPersisted(taken.campaignId, "sheet_updated", { sheet: taken });
+  }
   return true;
 }

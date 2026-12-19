@@ -9,6 +9,7 @@ import { holdsRow } from "@/lib/dm/mt-mr-turn";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter, listEnemies, patchEnemyConditions } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { sheetSize } from "@/lib/srd";
 import { sizeRank, watchfulPassivePerception } from "@/lib/bestiary/enemy-numbers";
@@ -85,8 +86,11 @@ export function hide(
   spend();
   if (vanished) {
     const paid = spendVanish((getSheetById(sheet.id) ?? sheet).resources, vanishUsed);
-    if (paid) {
-      patchSheet(sheet.id, { resources: paid });
+    // Told here: a failed Stealth check publishes nothing after it, and the
+    // use stayed unspent on the sheet (issue #1430).
+    const vanishing = paid ? patchSheet(sheet.id, { resources: paid }) : null;
+    if (vanishing) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: vanishing });
     }
     costs.vanish = "Vanish: hidden in plain sight, for one of its uses.";
   }

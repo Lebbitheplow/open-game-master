@@ -511,6 +511,11 @@ export function handleSetCondition(
     const spell = breakConcentration(campaign, turnId, sheet.id, `became ${normalized}`);
     const released = releaseGrapplesHeldBy(campaign, sheet.id);
     const ended = endIncapacitationHeld(sheet.id);
+    // Published above before these ended: told again, or the sheet still
+    // showed the curse (issue #1430).
+    if (ended.length) {
+      publishSheet(campaign, sheet.id);
+    }
     lost = {
       ...(spell ? { concentrationBroken: `${sheet.name} loses concentration on ${spell}.` } : {}),
       ...(ended.length ? { featureEnded: `${sheet.name}'s ${ended.join(" and ")} ends.` } : {}),
