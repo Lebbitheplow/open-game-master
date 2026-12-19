@@ -233,6 +233,28 @@ test("reopening an arc quest reopens its thread, and the arc's own refresh still
   assert.equal(setStoryArc(arcTable.id, arcLive().storyArc), false, "a write that changes no quest says so");
 });
 
+// Play-test 2026-12-19: quests the story finished stood on the log as done
+// with every step still open, since nothing but tick_objective ticks a step
+// and the storyteller seldom calls it. A quest settled done has done its
+// steps; one failed keeps the steps it got to.
+test("a quest settled done shows its steps done, whether the arc or set_quest settled it", () => {
+  editQuest(arcRow("sa1").id, { status: "active", objectives: arcRow("sa1").objectives.map((objective) => ({ ...objective, done: false })) });
+  const arc = arcLive().storyArc;
+  setStoryArc(arcTable.id, { ...arc, subArcs: arc.subArcs.map((subArc) => (subArc.id === "sa1" ? { ...subArc, status: "resolved" } : subArc)) });
+  assert.equal(arcRow("sa1").status, "done");
+  assert.ok(arcRow("sa1").objectives.every((objective) => objective.done), "the arc closing the thread ticks its goal");
+  handleSetQuest(arcLive(), JSON.stringify({ title: "Escort the cart", objectives: ["Meet at the gate", "Reach Holt"] }));
+  const finished = handleSetQuest(arcLive(), JSON.stringify({ quest: "Escort the cart", status: "done" }));
+  assert.equal(finished.ok, true, finished.error);
+  assert.deepEqual(finished.quest.objectives.map((objective) => objective.done), [true, true], "set_quest done ticks the steps");
+  const restated = handleSetQuest(arcLive(), JSON.stringify({ title: "Guard the well", objectives: ["Watch at dusk", "Catch the thief"], status: "done" }));
+  assert.deepEqual(restated.quest.objectives.map((objective) => objective.done), [true, true], "and so does a quest written done");
+  handleSetQuest(arcLive(), JSON.stringify({ title: "Save the mill", objectives: ["Reach the mill", "Put out the fire"] }));
+  handleTickObjective(arcLive(), JSON.stringify({ quest: "Save the mill", objective: "Reach the mill" }));
+  const lost = handleSetQuest(arcLive(), JSON.stringify({ quest: "Save the mill", status: "failed" }));
+  assert.deepEqual(lost.quest.objectives.map((objective) => objective.done), [true, false], "a failed quest keeps the steps it got to");
+});
+
 test("ticking an arc quest's last step closes the thread too", () => {
   editQuest(arcRow("sa1").id, { status: "active", objectives: arcRow("sa1").objectives.map((objective) => ({ ...objective, done: false })) });
   heard.length = 0;
