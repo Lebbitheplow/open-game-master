@@ -103,7 +103,7 @@
     "lib/dm/opening-logic.ts#normalizer": [["key",1,"the setup reply's season and time-of-day words lowercased to read them as the fixed choices they were asked for"]],
     "lib/dm/intent-check.ts#first": [["key",1,"the one call a spell card resolves to, read for the tool's name"]],
     "lib/dm/item-logic.ts#whole-single": [["search",1,"srdNameFor: the item's own name against the srdName sent beside it, textKey on both sides, to read a name sent twice as no list name; a miss asks for the call again as before, and no row is chosen by it"]],
-    "lib/dm/turn-end-words-logic.ts#partial": [["pattern",8,"fixed patterns over a player's own words that end their turn, cut at sentence and clause marks (turnEndInWords); no record's name is read, and its words are scripts/text-comparisons.json's to classify"]],
+    "lib/dm/turn-end-words-logic.ts#partial": [["pattern",8,"fixed patterns over a player's own words that end their turn, cut at sentence and clause marks (turnEndInWords); no record's name is read, and its words are scripts/text-comparisons.json's to classify"],["pattern",2,"whether the player's words hold any word of a turn's end at all, in the table's language or English (turnEndInWords): fixed word lists, no record's name"]],
     "app/characters/builder/buildMath.ts#bypass": [["key",1,"a receipt weapon's name shown by its official Chinese name (contentName), display only; the math reads the receipt row itself"]],
     "lib/content/russian-text.ts#keyed": [["key",1,"a creature's Russian description by its book and slug, with the English it replaces"]],
     "lib/content/item-labels.ts#bypass": [["parse",2,"Read the displayed item name solely to preserve a custom spelling or extract its printed magic bonus; no rule lookup bypasses rowName."]],

@@ -446,8 +446,12 @@ assert.equal(parseWordReading("no json"), null);
 // A player's own words that end the turn, the only thing besides End turn
 // that ends a turn a player plays (PR 1292): German, French and Spanish
 // read by their plain phrasings, a question, a negation in the phrase's own
-// clause, or a condition before it keeping the turn open, and anything else
-// left to the reader (null).
+// clause, or a condition before it keeping the turn open. Words with no word
+// of a turn's end at all only declare what the character does, and end
+// nothing (false): Qwen as the reader read "Kara greift Kaelen mit dem
+// Holzschwert an." as the end of Kara's turn and the foes went (play-test
+// 2026-12-18), as English's issue 966. Anything else is left to the reader
+// (null).
 const { turnEndInWords } = await import("../src/lib/dm/turn-end-words-logic.ts");
 const { englishEndsTurn } = await import("../src/lib/dm/claims-logic.ts");
 for (const [language, text, ends] of [
@@ -461,7 +465,11 @@ for (const [language, text, ends] of [
   ["german", "Beende ich meinen Zug?", false],
   ["german", "Wenn ich treffe, beende ich meinen Zug.", false],
   ["german", "Bevor ich meinen Zug beende, trinke ich einen Trank.", false],
-  ["german", "Ich greife den Goblin an.", null],
+  ["german", "Ich greife den Goblin an.", false],
+  ["german", "Kara greift Kaelen mit dem Holzschwert an.", false],
+  ["german", "Ich wirke Heilende Hände auf Bram und gehe zur Tür.", false],
+  ["german", "Weiter zum Goblin.", null],
+  ["german", "Ich bin durch mit meinem Zug.", null],
   ["french", "Je termine mon tour.", true],
   ["french", "J'attaque le gobelin, puis je termine mon tour.", true],
   ["french", "Je n'attaque plus, je termine mon tour.", true],
@@ -470,7 +478,8 @@ for (const [language, text, ends] of [
   ["french", "Je ne termine pas encore mon tour.", false],
   ["french", "Si je touche, je termine mon tour.", false],
   ["french", "Je termine mon tour ?", false],
-  ["french", "J'attaque le gobelin.", null],
+  ["french", "J'attaque le gobelin.", false],
+  ["french", "Au suivant.", null],
   ["spanish", "Termino mi turno.", true],
   ["spanish", "Ataco al goblin y termino mi turno.", true],
   ["spanish", "No ataco más, termino mi turno.", true],
@@ -478,7 +487,8 @@ for (const [language, text, ends] of [
   ["spanish", "No termino mi turno todavía.", false],
   ["spanish", "¿Termino mi turno?", false],
   ["spanish", "Si acierto, termino mi turno.", false],
-  ["spanish", "Ataco al goblin.", null],
+  ["spanish", "Ataco al goblin.", false],
+  ["spanish", "Listo, siguiente.", null],
   ["english", "I end my turn.", null],
 ]) {
   assert.equal(turnEndInWords(text, language), ends, `${language}: ${text}`);
