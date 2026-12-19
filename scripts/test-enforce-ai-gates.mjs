@@ -508,5 +508,35 @@ await test("A hoard is rolled and paid once a turn: the same roll_treasure again
   assert.notEqual(later.result.repeat, true);
 });
 
+// Play-test 2026-12-18 (round 1): the server shared out a won fight's XP
+// (25 each, "encounter victory"), then Qwen awarded the fight again, 25 and
+// then 50: 100 XP for one goblin fight. The fight's experience is the
+// server's; the AI's award of it again is refused, and an award for
+// something else stands.
+await test("The AI's award of a won fight's XP the server already shared out is refused; an award for something else stands.", async () => {
+  await kit.endFight();
+  await kit.fight(1);
+  const ended = await world.invoke("end_encounter", { outcome: "victory" });
+  assert.equal(ended.ok, true, ended.error);
+  const share = Number(/(\d+) XP each/.exec(String(ended.result.xpAwarded ?? ""))?.[1] ?? 0);
+  assert.ok(share > 0, JSON.stringify(ended.result));
+  const xp = () => world.sheet(hero.id).xp;
+  const before = xp();
+  const call = aiTurn();
+  for (const [name, args] of [
+    ["party_award", { characterIds: [hero.id], xp: share, reason: "Belohnung" }],
+    ["party_award", { characterIds: [hero.id], xp: share + 25, reason: "Sieg über die Goblins" }],
+    ["award_xp", { characterIds: [hero.id], amount: share * 2, reason: "for winning the fight" }],
+  ]) {
+    const refused = await call(name, args);
+    assert.equal(refused.retry, true, `${name} ${JSON.stringify(args)}: ${JSON.stringify(refused)}`);
+    assert.match(refused.error, /already/);
+    assert.equal(xp(), before, "no experience was added twice");
+  }
+  const quest = await call("party_award", { characterIds: [hero.id], xp: share + 30, reason: "Auftrag des Hauptmanns erfüllt" });
+  assert.equal(quest.ok, true, quest.error);
+  assert.equal(xp(), before + share + 30);
+});
+
 world.close();
 finish();
