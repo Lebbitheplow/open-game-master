@@ -144,7 +144,16 @@ export function useBuilderOptions(keepRaceId?: string) {
       }
       const backgroundRows = (backgroundsData?.results ?? []) as ContentRow[];
       if (backgroundRows.length) {
-        setBackgrounds(mergedBackgroundOptions(backgroundRows).map(option => { const data = contentReadingData(backgroundRows.find(row => row.name === option.name)); return { ...option, desc: String(data?.desc ?? option.desc ?? ""), featureDesc: String(data?.feature_desc ?? option.featureDesc ?? "") }; }));
+        setBackgrounds(mergedBackgroundOptions(backgroundRows).map(option => {
+          // Only a row the server attached a reading to rewords an option.
+          // Every option took its text from the pack row of its name, so a
+          // bundled background the merge keeps over that row (the Acolyte)
+          // showed the pack's text in English too.
+          const row = backgroundRows.find(row => row.name === option.name);
+          if (!row?.reading?.fields.length) return option;
+          const data = contentReadingData(row);
+          return { ...option, desc: String(data?.desc ?? option.desc ?? ""), featureDesc: String(data?.feature_desc ?? option.featureDesc ?? "") };
+        }));
       }
       setLoaded(true);
     }

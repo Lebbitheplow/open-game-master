@@ -153,7 +153,10 @@ function ContentBody({ reference, fallbackText }: { reference: ContentRef; fallb
         // no text. Search by name and take an exact match.
         const wanted = textKey(reference.name ?? reference.slug);
         const search = await fetch(
-          `/api/content/${reference.kind}?q=${encodeURIComponent(wanted)}&limit=20${scopeQuery(campaignId, "&")}`,
+          // mechanics=1 brings in the bundled rows a plain search leaves out
+          // (backgrounds, classes, and with no pack races and subclasses);
+          // reading=1 still attaches the reader's translation beside them.
+          `/api/content/${reference.kind}?q=${encodeURIComponent(wanted)}&limit=20&mechanics=1&reading=1${scopeQuery(campaignId, "&")}`,
           { headers },
         );
         const results = search.ok ? ((await search.json()).results ?? []) : [];

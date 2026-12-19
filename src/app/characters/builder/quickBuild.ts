@@ -900,6 +900,9 @@ export function fillSpells(
       spells = [...spells, pick];
       patch.spells = spells;
       words.push(pick);
+      // The read-back lists `names` whenever it has any, so an Arcanum spell
+      // left out of it went unmentioned beside the cantrips.
+      names.push(pick);
     }
   }
   if (wizard && derived.spellAdvice) {
