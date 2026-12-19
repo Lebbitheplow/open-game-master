@@ -1,5 +1,6 @@
 {
   "messages": {
+    "The GM ran into a problem: {reason}": "Der SL ist auf ein Problem gestoßen: {reason}",
     "GM halted, context preserved": "SL angehalten, der Zug bleibt erhalten",
     "Retry the turn": "Zug wiederholen",
     "Picking the thread back up...": "Der SL macht weiter...",

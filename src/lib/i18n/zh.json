@@ -1,5 +1,6 @@
 {
   "messages": {
+    "The GM ran into a problem: {reason}": "GM 遇到了问题：{reason}",
     "GM halted, context preserved": "GM 已暂停，本回合已保留",
     "Retry the turn": "重试本回合",
     "Picking the thread back up...": "GM 正在接着讲...",

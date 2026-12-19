@@ -1,5 +1,6 @@
 {
   "messages": {
+    "The GM ran into a problem: {reason}": "El GM tuvo un problema: {reason}",
     "GM halted, context preserved": "GM detenido, el turno se conserva",
     "Retry the turn": "Repetir el turno",
     "Picking the thread back up...": "El GM retoma el hilo...",

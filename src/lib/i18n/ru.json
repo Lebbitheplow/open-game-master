@@ -1,5 +1,6 @@
 {
   "messages": {
+    "The GM ran into a problem: {reason}": "У Мастера возникла проблема: {reason}",
     "GM halted, context preserved": "Мастер остановлен, ход сохранён",
     "Retry the turn": "Повторить ход",
     "Picking the thread back up...": "Мастер продолжает с того же места...",

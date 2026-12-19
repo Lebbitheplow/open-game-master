@@ -1,5 +1,6 @@
 {
   "messages": {
+    "The GM ran into a problem: {reason}": "OY bir sorunla karşılaştı: {reason}",
     "GM halted, context preserved": "OY durdu, tur korundu",
     "Retry the turn": "Turu tekrar dene",
     "Picking the thread back up...": "OY kaldığı yerden devam ediyor...",
