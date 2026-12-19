@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { register } from "node:module";
 import { removeTempDir } from "./lib/remove-temp-dir.mjs";
-import { VOICES, ASSETS, TOTAL_BYTES } from "../src/lib/kokoro-assets.ts";
+import { VOICES, ASSETS, TOTAL_BYTES, kokoroAssetUrl } from "../src/lib/kokoro-assets.ts";
 import { kokoroParts, builtinVoice } from "../src/lib/kokoro-logic.ts";
 import { downloadKokoroAsset, kokoroInstalled } from "../src/lib/kokoro-install.ts";
 
@@ -18,11 +18,22 @@ const { globalConfigSchema } = await import("../src/lib/schemas/global-config.ts
 
 assert.equal(globalConfigSchema.parse({ speech: { ttsProvider: "builtin" } }).speech.ttsProvider, "builtin");
 assert.equal(new Set(VOICES).size, 28);
-assert.equal(TOTAL_BYTES, 106987333);
+assert.equal(TOTAL_BYTES, 108569221);
 for (const asset of ASSETS) {
   assert.match(asset.sha256, /^[a-f0-9]{64}$/);
   assert.doesNotMatch(asset.file, /\.\./);
+  // Every source is pinned: a model revision, or a package's exact version.
+  assert.match(kokoroAssetUrl(asset), /^https:\/\/(huggingface\.co\/onnx-community\/Kokoro-82M-v1\.0-ONNX\/resolve\/[0-9a-f]{40}\/|cdn\.jsdelivr\.net\/npm\/(@[a-z]+\/)?[a-z]+@\d+\.\d+\.\d+\/)/);
 }
+// The copyleft engine parts come with the download: as dependencies they
+// would ship eSpeak NG (GPL) and LAME (LGPL) inside every image and app.
+const manifest = JSON.parse(fs.readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+for (const name of ["phonemizer", "@breezystack/lamejs"]) {
+  assert.equal(manifest.dependencies[name] ?? manifest.devDependencies[name], undefined, name + " is downloaded with the model, never installed");
+  assert.ok(ASSETS.some((asset) => asset.url?.includes("/npm/" + name + "@")), name + " is part of the download");
+}
+// The desktop app's payload keeps no source files, so the worker cannot be one.
+assert.doesNotMatch(fs.readFileSync(new URL("../src/lib/kokoro.ts", import.meta.url), "utf8"), /kokoro-worker|"src", "lib"/);
 for (const id of VOICES) assert.deepEqual(kokoroParts(id), [{ id, weight: 1 }]);
 assert.deepEqual(kokoroParts("af_nicole(60)+am_onyx(40)"), [{ id: "af_nicole", weight: 0.6 }, { id: "am_onyx", weight: 0.4 }]);
 assert.deepEqual(kokoroParts("bf_emma+bm_fable"), [{ id: "bf_emma", weight: 0.5 }, { id: "bm_fable", weight: 0.5 }]);

@@ -86,9 +86,10 @@ and you can leave the key field empty. Each picture is billed to that key.
 
 On a desktop or server host, open **Admin > Speech**, choose **Built-in
 Kokoro (English)** under **Narration server** and select **Download Kokoro**.
-Only that button starts the download. The host fetches about 107 MB from
-[Hugging Face](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
-and checks the pinned model, tokenizer and 28 voice files. If interrupted,
+Only that button starts the download. The host fetches about 109 MB: the
+model, tokenizer and 28 voice files from
+[Hugging Face](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX),
+and the phonemizer and MP3 encoder from npm, and checks each pinned file. If interrupted,
 retry to reuse completed files. Use **Test narration** to hear a line, then
 save settings. Choosing a different provider leaves the files installed.
 

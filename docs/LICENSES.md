@@ -8,17 +8,26 @@ listed below, each under its own terms.
 
 ## Optional local narration
 
-The host can download the English voices and quantized weights of
-[hexgrad's Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) from
-[ONNX Community](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
-(Apache-2.0). These assets are fetched separately.
+Built-in Kokoro is not part of Open Game Master's code, its Docker image or
+its apps. When an admin selects **Download Kokoro**, the host fetches these
+itself, each at a pinned version and checked against its SHA-256 digest:
 
-The local worker uses [ONNX Runtime](https://github.com/microsoft/onnxruntime)
-(MIT) and [phonemizer](https://github.com/xenova/phonemizer.js) (package
-metadata lists Apache-2.0), which uses [eSpeak NG](https://github.com/espeak-ng/espeak-ng).
-MP3 encoding uses [LAME](https://lame.sourceforge.net/) via the unmodified
-[@breezystack/lamejs module](https://github.com/shijinyu/lamejs) (LGPL-3.0).
-The worker loads these packages separately at runtime.
+- the English voices and quantized weights of
+  [hexgrad's Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) from
+  [ONNX Community](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX)
+  (Apache-2.0);
+- [phonemizer](https://github.com/xenova/phonemizer.js) 1.2.1 from npm. Its
+  package lists Apache-2.0, but its build embeds
+  [eSpeak NG](https://github.com/espeak-ng/espeak-ng) compiled to
+  WebAssembly, which is GPL-3.0-or-later;
+- [LAME](https://lame.sourceforge.net/), the MP3 encoder, as the unmodified
+  [@breezystack/lamejs](https://github.com/shijinyu/lamejs) 1.2.7 from npm
+  (LGPL-3.0).
+
+Because these copyleft parts are downloaded by the host rather than shipped,
+nothing Open Game Master distributes includes them. The speech worker runs them
+with [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), which the
+server already ships for its memory search.
 
 ## Game rules data (SRD 5.1)
 

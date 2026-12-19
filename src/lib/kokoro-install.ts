@@ -2,10 +2,9 @@ import { createHash, randomUUID } from "node:crypto";
 import { createReadStream, statSync } from "node:fs";
 import { mkdir, open, rename, rm } from "node:fs/promises";
 import path from "node:path";
-import { ASSETS, REVISION, TOTAL_BYTES } from "./kokoro-assets.ts";
+import { ASSETS, REVISION, TOTAL_BYTES, kokoroAssetUrl, type KokoroAsset } from "./kokoro-assets.ts";
 import { hostPlatform } from "./host-platform.ts";
 
-type Asset = (typeof ASSETS)[number];
 type Install = { active: boolean; loaded: number; error: string };
 
 declare global {
@@ -43,7 +42,7 @@ export function kokoroStatus() {
   };
 }
 
-async function verified(file: string, asset: Asset) {
+async function verified(file: string, asset: KokoroAsset) {
   if (statSync(file, { throwIfNoEntry: false })?.size !== asset.bytes) return false;
   const hash = createHash("sha256");
   for await (const chunk of createReadStream(file)) hash.update(chunk);
@@ -52,7 +51,7 @@ async function verified(file: string, asset: Asset) {
 
 // Only named, pinned assets. Keep the last complete file until its replacement
 // passes both checks. A retry reuses files that were already verified.
-export async function downloadKokoroAsset(root: string, asset: Asset, progress: (bytes: number) => void) {
+export async function downloadKokoroAsset(root: string, asset: KokoroAsset, progress: (bytes: number) => void) {
   const target = path.join(/*turbopackIgnore: true*/ root, asset.file);
   if (await verified(target, asset)) {
     progress(asset.bytes);
@@ -61,8 +60,7 @@ export async function downloadKokoroAsset(root: string, asset: Asset, progress: 
   await mkdir(path.dirname(target), { recursive: true });
   const partial = target + "." + randomUUID() + ".part";
   const hash = createHash("sha256");
-  const url = "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/" + REVISION + "/" + asset.file;
-  const response = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(15 * 60_000) });
+  const response = await fetch(kokoroAssetUrl(asset), { cache: "no-store", signal: AbortSignal.timeout(15 * 60_000) });
   if (!response.ok || !response.body) throw new Error("Model download failed");
   const handle = await open(partial, "wx");
   try {

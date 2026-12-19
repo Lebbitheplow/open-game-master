@@ -1,7 +1,22 @@
 // English voices and q8 weights from onnx-community/Kokoro-82M-v1.0-ONNX.
 // Pin both the revision and each digest. Only these assets can be installed.
 export const REVISION = "1939ad2a8e416c0acfeecc08a694d14ef25f2231";
-export const ASSETS = [
+
+export type KokoroAsset = { file: string; bytes: number; sha256: string; url?: string };
+
+// The phonemizer and the MP3 encoder come with the model instead of from
+// package.json. phonemizer's build embeds eSpeak NG (GPL-3.0-or-later) and
+// lamejs is LAME (LGPL-3.0): installed as dependencies, both would ship
+// inside every Docker image and app of this MIT project. Fetched by the host
+// from npm's published files, they never do. Saved as .mjs so Node reads them
+// as ES modules wherever the speech volume sits.
+const RUNTIME: KokoroAsset[] = [
+  { file: "runtime/phonemizer.mjs", url: "https://cdn.jsdelivr.net/npm/phonemizer@1.2.1/dist/phonemizer.js", bytes: 1322380, sha256: "193481f474f7c1ea81df3195d18b45df8ef7254dbdccb3f193d60215c4897bec" },
+  { file: "runtime/lamejs.mjs", url: "https://cdn.jsdelivr.net/npm/@breezystack/lamejs@1.2.7/dist/lamejs.js", bytes: 259508, sha256: "1c5f944911ccf2f6e29ab36c2e568363210ab16f50c0d76077060f40ecf91d28" },
+];
+
+export const ASSETS: KokoroAsset[] = [
+  ...RUNTIME,
   { file: "onnx/model_quantized.onnx", bytes: 92361116, sha256: "fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478" },
   { file: "tokenizer.json", bytes: 3497, sha256: "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34" },
   { file: "voices/af_alloy.bin", bytes: 522240, sha256: "c4a6b876047fd7fb472edf4ebd63cfac7c3b958a7cae7c106e8f038ca6308c45" },
@@ -33,5 +48,9 @@ export const ASSETS = [
   { file: "voices/bm_george.bin", bytes: 522240, sha256: "c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc" },
   { file: "voices/bm_lewis.bin", bytes: 522240, sha256: "b8f671cef828c30e66fdf0b0756a76bba58f6bb3398cbbf27058642acbcedb97" },
 ];
+export function kokoroAssetUrl(asset: KokoroAsset): string {
+  return asset.url ?? "https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/" + REVISION + "/" + asset.file;
+}
+
 export const VOICES = ASSETS.filter(({ file }) => file.startsWith("voices/")).map(({ file }) => file.slice(7, -4));
 export const TOTAL_BYTES = ASSETS.reduce((sum, asset) => sum + asset.bytes, 0);
