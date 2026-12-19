@@ -412,4 +412,24 @@ await test("a magic item named at the table is priced by the rarity of the row s
   }
 });
 
+// Play-test 2026-12-19 (round 1, turn 8): asked what a gilded figurine is,
+// Qwen put "art_object" in spell, and was told only that no such spell is
+// known; it gave up, so the figurine it was paid for never reached the sheet.
+// A spell no list knows, on an item that is no scroll by its row or its name,
+// is sent back with the way out: leave spell out, and say what it is in tags.
+await test("a spell field on loot that is no scroll is sent back with the tags it needs", async () => {
+  const sent = await ai("grant_item", { characterId: hero.id, item: "kleine vergoldete Figur", qty: 1, worth: 1, spell: "art_object" }, hero);
+  assert.equal(sent.retry, true);
+  assert.match(sent.error, /spell is only for a spell scroll/);
+  assert.match(sent.error, /leave spell out and send tags naming what it is \(tags \[\] when none fits\)/);
+  assert.equal(carried("kleine vergoldete Figur"), undefined);
+  const again = await ai("grant_item", { characterId: hero.id, item: "kleine vergoldete Figur", qty: 1, worth: 1, tags: [] }, hero);
+  assert.equal(again.ok, true, again.error);
+  assert.equal(carried("kleine vergoldete Figur")?.qty, 1);
+  // A scroll still hears that its spell is unknown, first.
+  const scroll = await ai("grant_item", { characterId: hero.id, item: "Spell Scroll", srdName: "Spell Scroll", spell: "Fireblast of Nowhere" }, hero);
+  assert.equal(scroll.retry, true);
+  assert.match(scroll.error, /no spell called "Fireblast of Nowhere" is known/);
+});
+
 finish();
