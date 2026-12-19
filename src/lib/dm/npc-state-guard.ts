@@ -32,7 +32,7 @@ const utilityReader =
   };
 
 // What the narration does against the record, or null when nothing was asked
-// or nothing could be read.
+// or nothing could be read. heroes is every character's name.
 export async function readStateGuard(
   campaign: Campaign,
   turn: DmTurn,
@@ -51,15 +51,23 @@ export async function readStateGuard(
   const named = peopleNamed(narration, people);
   const partyMoved = calls.some((call) => PARTY_MOVES.has(call.name));
   const followers = new Set(
-    partyFollowers(cast.map((npc) => ({ id: npc.id, name: npc.name, aliases: npc.aliases, state: npc.state }))),
+    partyFollowers(
+      cast.map((npc) => ({ id: npc.id, name: npc.name, aliases: npc.aliases, state: npc.state })),
+      heroes,
+    ),
   );
-  const held = cast.filter((npc) => followers.has(npc.id) && npc.state.custody === "captive");
-  if (!stateGuardDue({ named, narration, partyMoved, partyHolds: held.length > 0 })) {
+  // Everyone the record sends along when the party moves: its prisoners and
+  // whoever travels with it. Only prisoners were asked about, so a magistrate
+  // the story left at the lock workshop stayed "with the party" on the record,
+  // walked to every place after it, and stood in every fight there (issue
+  // 1466).
+  const along = cast.filter((npc) => followers.has(npc.id));
+  if (!stateGuardDue({ named, narration, partyMoved, partyFollowed: along.length > 0 })) {
     return null;
   }
-  // The party's prisoners ride along when it moves, named or not: leaving
-  // one behind is what the read is for.
-  const asked = [...named, ...(partyMoved ? held.map((npc) => people.find((person) => person.name === npc.name)).filter((person): person is GuardPerson => Boolean(person)) : [])];
+  // They go along when it moves, named or not: leaving one behind is what
+  // the read is for.
+  const asked = [...named, ...(partyMoved ? along.map((npc) => people.find((person) => person.name === npc.name)).filter((person): person is GuardPerson => Boolean(person)) : [])];
   const unique = asked.filter((person, index) => asked.findIndex((other) => other.name === person.name) === index);
   const stateCalls = calls.filter((call) => call.name === "npc_state").map((call) => JSON.stringify(call.args));
   const reply = await read(stateReading({ narration, people: unique, calls: stateCalls, heroes }));
