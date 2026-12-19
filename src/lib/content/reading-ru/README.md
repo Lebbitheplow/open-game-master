@@ -13,7 +13,14 @@ damaged export, the original source fields in `witness` must match as well.
 The supplementary file holds no duplicate translations of those descriptions.
 
 Each record is keyed by `documentSlug:slug` and pins the English source name.
-Every field additionally pins its path and complete source value. Reading
+Every field additionally pins its path and complete source value, stored as
+that value's print (`src/lib/content/source-print.ts`), not a second copy of
+the pack's English: the live entry supplies the English, so the reading ships
+only its translation. Write a new record with its English (`english` on a
+field, `witness`, `printed.english`) and run `node scripts/reading-prints.mjs`
+to turn that English into prints; `--check` fails while any is left.
+`formFields` and `traits` keep their English, which the Workshop compares in
+the browser. Reading
 metadata is separate from canonical `data` used by builder registries, parsers,
 API commands and saves. `mechanics=1` remains canonical; `reading=1` can attach
 read witnesses without changing mechanical values. Homebrew is never projected.

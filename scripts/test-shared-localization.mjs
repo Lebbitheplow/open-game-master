@@ -9,7 +9,8 @@ const { installNameTables } = await import("../src/lib/i18n/fr-tables.ts");
 const { coinLabel, formatCopper } = await import("../src/lib/srd/currency.ts");
 const { workshopOptionLabel, workshopChoiceLabel } = await import("../src/lib/workshop/option-labels.ts");
 const { publicationReaders } = await import("../src/lib/content/published-text.ts");
-const { contentReadingData, readingField } = await import("../src/lib/content/published-reading-logic.ts");
+const { contentReadingData, readingField, readingPrinted, projectReading } = await import("../src/lib/content/published-reading-logic.ts");
+const { abilityPrint, sourcePrint } = await import("../src/lib/content/source-print.ts");
 const { rollHeroName } = await import("../src/app/characters/builder/heroNames.ts");
 const { findingWords } = await import("../src/lib/rulesets/finding-words.ts");
 const { damageTypeWord } = await import("../src/lib/dm/damage-logic.ts");
@@ -57,7 +58,7 @@ let loads = 0;
 const readers = translated => publicationReaders({
   monsters: async () => {
     loads++;
-    return { default: { "book:fox": { name: "Fox", fields: [{ path: ["desc"], english: "A fox.", translated }] } } };
+    return { default: { "book:fox": { name: "Fox", fields: [{ path: ["desc"], source: sourcePrint("A fox."), translated }] } } };
   },
 });
 const first = readers("Un zorro.");
@@ -76,6 +77,30 @@ for (const patch of [{ documentSlug: "another" }, { source: "homebrew" }, { name
   assert.deepEqual((await first.entry("monsters", author)).data, author.data);
 }
 assert.deepEqual(entry, before);
+// A catalog pins its English by print, not by a second copy of the text:
+// spacing may change, a word may not, and a number is not its digits.
+assert.equal(sourcePrint("A  fox.\n"), sourcePrint("A fox."));
+assert.notEqual(sourcePrint("A fox!"), sourcePrint("A fox."));
+assert.notEqual(sourcePrint(5), sourcePrint("5"));
+const bite = { name: "Bite", desc: "Melee Weapon Attack: +4 to hit.", engine: "runs" };
+const howl = { name: "Howl", desc: "Each creature that can hear it is frightened.", engine: "text" };
+const fox = { traits: [howl], actions: [bite], reactions: [], legendary: [], source: { name: "Fox", document: "Book" } };
+const printedRow = { "book:fox": { fields: [], printed: {
+  sources: { traits: [{ print: abilityPrint(howl), engine: "text" }], actions: [{ print: abilityPrint(bite), engine: "runs" }], reactions: [], legendary: [], source: fox.source },
+  translated: { traits: [{ ...howl, name: "Вой" }], actions: [{ ...bite, name: "Укус" }], reactions: [], legendary: [], source: fox.source },
+} } };
+const foxEntry = { source: "open5e", documentSlug: "book", slug: "fox", name: "Fox", data: { special_abilities: [howl], actions: [bite] } };
+const read = projectReading(foxEntry, printedRow, true).reading;
+assert.deepEqual(readingPrinted(fox, read).actions.map(a => a.name), ["Укус"]);
+const edited = { ...fox, traits: [{ ...howl, desc: "It howls." }] };
+assert.deepEqual([readingPrinted(edited, read).traits[0].name, readingPrinted(edited, read).actions[0].name], ["Howl", "Укус"]);
+assert.equal(readingPrinted({ ...fox, actions: [{ ...bite, engine: "text" }] }, read).actions[0].name, "Bite");
+assert.deepEqual(projectReading(foxEntry, printedRow, false).reading.fields.map(f => [f.english, f.translated]), [["Howl", "Вой"], [howl.desc, howl.desc], ["Bite", "Укус"], [bite.desc, bite.desc]]);
+// Every shipped reading is slimmed: none carries the pack's English again.
+const { spawnSync } = await import("node:child_process");
+const slim = spawnSync(process.execPath, ["scripts/reading-prints.mjs", "--check"], { encoding: "utf8" });
+assert.equal(slim.status, 0, slim.stderr);
+
 // A gate keys on what only a complete reading carries: a catalog that holds
 // a few of the lines (or holds one untranslated) reads as it did before.
 const { describeSkill } = await import("../src/lib/help/index.ts");
