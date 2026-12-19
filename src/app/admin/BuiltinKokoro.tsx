@@ -42,7 +42,7 @@ export function BuiltinKokoro() {
   const mb = (bytes: number) => Math.round(bytes / 1_000_000);
   return (
     <div className="mt-3 space-y-2 rounded-lg border border-stone-700/60 p-3 text-sm text-stone-300" data-builtin-kokoro>
-      <p>{t("The host downloads 28 English voices and a model from Hugging Face once. Players need no download. Save settings to use this engine.")}</p>
+      <p>{t("The host downloads the model, 28 English voices and the tools that read them, once. Players need no download. Save settings to use this engine.")}</p>
       {failed ? (
         <p role="alert" className="text-red-400">{t("Could not check the Kokoro download. Try again.")}</p>
       ) : status?.error ? (
