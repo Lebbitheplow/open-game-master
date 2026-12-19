@@ -60,6 +60,33 @@ await test("A line that puts the player's own words into speech stays", async ()
   assert.match(quoted?.content ?? "", /Ich bleibe bei den Verwundeten/);
 });
 
+// Play-test r13 (2026-12-19): the reader gave the companion's answers to the
+// player's character whenever a sentence named her, and they were cut. A
+// line is cut only where the prose makes it hers: a tag that names her as
+// the one speaking, or, with no tag, a sentence just before that opens on
+// her name. The tag goes with the line.
+await test("A line the reader gives the player's character but the prose gives a companion stays, and a cut line takes its tag", async () => {
+  const nim = await turn(
+    "Sera schaut Wix fragend an.",
+    "Wix stellt sich neben die Tür und lauscht. Er blickt zu Sera. „Soll ich die Tür aufbrechen?“ Drinnen knarrt etwas.",
+    [{ kind: "speaker", ref: sera.id, quote: "Soll ich die Tür aufbrechen?" }],
+  );
+  assert.match(nim?.content ?? "", /Soll ich die Tür aufbrechen/, "the companion's question was cut");
+  const nod = await turn(
+    "Sera nimmt den Auftrag der Bürgermeisterin an.",
+    "Die Bürgermeisterin lächelt erleichtert. Wix nickt ebenfalls. „Wir erkunden den verlassenen Turm am Stadtrand.“ Draußen schlägt die Glocke.",
+    [{ kind: "speaker", ref: sera.id, quote: "Wir erkunden den verlassenen Turm am Stadtrand." }],
+  );
+  assert.match(nod?.content ?? "", /verlassenen Turm am Stadtrand/, "a line after the companion's nod is his");
+  const tagged = await turn(
+    "Sera sieht sich auf der Lichtung um.",
+    "Der Pfad teilt sich vor einer alten Eiche. „Wohin geht der Weg jetzt?“, fragt sich Sera leise. Der verlassene Turm ragt hinter den Bäumen auf.",
+    [{ kind: "speaker", ref: sera.id, quote: "Wohin geht der Weg jetzt?" }],
+  );
+  assert.doesNotMatch(tagged?.content ?? "", /Wohin geht der Weg|fragt sich Sera/, `the line or its tag stayed: ${tagged?.content}`);
+  assert.match(tagged?.content ?? "", /teilt sich vor einer alten Eiche\. Der verlassene Turm ragt/);
+});
+
 await test("A companion the GM plays speaks as the GM tells it", async () => {
   const message = await turn(
     "Sera schaut sich im Lager um.",

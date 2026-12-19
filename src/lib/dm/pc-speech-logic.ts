@@ -12,8 +12,15 @@
 // Words are compared by their first five letters, so "fragt" and "frage"
 // are one, and stop words never count. A companion the GM plays is the GM's
 // to voice. Pure, for the test suite.
+//
+// The reader's speaker is not enough to cut on: in play (r13, 2026-12-19)
+// it gave six lines of the AI companion to the player's character, each
+// after a sentence that named her ("Er blickt zu Sera." „Soll ich die Tür
+// aufbrechen?“), and the companion's answers were lost. A line is cut only
+// where the prose itself makes it the character's (pcLineCuts).
 
 import { searchWords } from "../language/text-logic.ts";
+import { QUOTE, quotedText } from "./quote-logic.ts";
 import type { SpokenLine } from "./speech.ts";
 
 const STEM = 5;
@@ -31,4 +38,47 @@ export function unsaidPlayerLines(
       players.has(entry.speaker.id) &&
       !searchWords(entry.line, stopWords).some((word) => said.has(word.slice(0, STEM))),
   );
+}
+
+// Words before a name that make it no speaker ("blickt zu Sera", "looks at
+// Sera"): prepositions of the table languages.
+const NOT_SUBJECT = new Set(["zu", "an", "auf", "mit", "bei", "für", "von", "nach", "über", "um", "to", "at", "toward", "towards", "with", "for", "from", "on", "à", "a", "de", "vers", "avec", "pour", "con", "para", "hacia", "per", "da", "verso", "till", "med", "för", "op", "naar", "met", "voor", "na", "do", "dla"]);
+
+const SENTENCE_END = /[.!?…]["“”»]?\s+/g;
+
+function namesSubject(segment: string, names: readonly string[]): boolean {
+  const words = segment.replace(/[,:;—–-]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 4);
+  return words.some((word, at) => names.includes(word.replace(/[^\p{L}\p{M}'’-]/gu, "")) && !NOT_SUBJECT.has((words[at - 1] ?? "").toLowerCase()));
+}
+
+// The pieces of `text` to cut for a quoted `line` the reader gave the
+// character called `names`, or null when the prose does not make the line
+// theirs: its own tag names them as the one speaking ("„…“, fragt Sera
+// leise." / "Sera sagt: „…“"), or, with no tag, the sentence just before it
+// opens on their name ("Sera nickt. „…“"). A tag after the line goes with
+// it, so no ", fragt sich Sera leise." is left standing.
+export function pcLineCuts(text: string, line: string, names: readonly string[]): string[] | null {
+  const want = line.replace(/\s+/g, " ").trim();
+  for (const match of text.matchAll(QUOTE)) {
+    const quoted = quotedText(match).replace(/\s+/g, " ");
+    if (!want || !(quoted.includes(want) || want.includes(quoted))) {
+      continue;
+    }
+    const start = match.index ?? 0;
+    const end = start + match[0].length;
+    const ends = [...text.slice(0, start).matchAll(SENTENCE_END)];
+    const sentenceStart = ends.length ? (ends[ends.length - 1].index ?? 0) + ends[ends.length - 1][0].length : 0;
+    const before = text.slice(sentenceStart, start);
+    const rest = text.slice(end);
+    const after = /^[ \t]*(?:[,:]|[\p{Ll}])[^.!?\n]*[.!?]?/u.exec(rest)?.[0] ?? "";
+    if (after.trim()) {
+      return namesSubject(after, names) ? [quoted, after.trim()] : null;
+    }
+    if (before.trim()) {
+      return namesSubject(before, names) ? [quoted] : null;
+    }
+    const previous = ends.length ? text.slice(ends.length > 1 ? (ends[ends.length - 2].index ?? 0) + ends[ends.length - 2][0].length : 0, sentenceStart) : "";
+    return previous.trim() && names.includes(previous.trim().split(/\s+/)[0].replace(/[^\p{L}\p{M}'’-]/gu, "")) ? [quoted] : null;
+  }
+  return null;
 }

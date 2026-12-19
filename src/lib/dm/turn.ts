@@ -200,7 +200,7 @@ import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { Speaker, SpokenLine } from "@/lib/dm/speech";
-import { unsaidPlayerLines } from "@/lib/dm/pc-speech-logic";
+import { pcLineCuts, unsaidPlayerLines } from "@/lib/dm/pc-speech-logic";
 import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
 import { dispatchAdjudication } from "@/lib/dm/invoke-dispatch";
@@ -4225,11 +4225,26 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         .map((line) => line.content),
       stopWordsFor(tableLanguage),
     );
-    const voiced = unsaid.length ? turn.narrationParts.map((part) => withoutSentences(part, unsaid.map((entry) => entry.line))).filter(Boolean) : [];
-    if (voiced.length) {
+    // Only where the prose itself makes the line theirs: the reader's
+    // speaker alone gave a companion's answers to the player's character.
+    const cutLines: SpokenLine[] = [];
+    const voiced = turn.narrationParts
+      .map((part) => {
+        const pieces = unsaid.flatMap((entry) => {
+          const name = entry.speaker.name.trim();
+          const found = pcLineCuts(part, entry.line, [name, name.split(/\s+/)[0], ...(entry.speaker.aliases ?? [])].filter(Boolean));
+          if (found) {
+            cutLines.push(entry);
+          }
+          return found ?? [];
+        });
+        return pieces.length ? withoutSentences(part, pieces) : part;
+      })
+      .filter(Boolean);
+    if (cutLines.length && voiced.length) {
       turn.narrationParts = voiced;
-      spoken = spoken.filter((entry) => !unsaid.includes(entry));
-      console.warn(`[dm-turn] turn ${turn.id}: cut ${unsaid.length} line(s) the story gave a player's character that no player wrote`);
+      spoken = spoken.filter((entry) => !cutLines.includes(entry));
+      console.warn(`[dm-turn] turn ${turn.id}: cut ${cutLines.length} line(s) the story gave a player's character that no player wrote`);
     }
     // A deed the narration showed that no relationship_beat recorded is
     // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).
