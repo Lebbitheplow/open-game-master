@@ -237,7 +237,7 @@ import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { handleCompleteBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
-import { settleFightTold, type FightCall } from "@/lib/dm/fight-told";
+import { noteUnstartedFight, settleFightTold, type FightCall } from "@/lib/dm/fight-told";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
 import { mostlyEnglishNarration, refusesVoluntaryItemHandoff, separateQuestLogTail, textKey } from "@/lib/language/text-logic";
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
@@ -4270,6 +4270,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // call left to make it so (issue 1316, src/lib/dm/fight-told.ts): the
     // server makes the call the story made.
     await settleFightTold(campaign, turn, guarded.fight ?? [], (call) => runItemCall(context, turn, call));
+    // A fight it started that no call was left to start: a note for the GM's
+    // next turn (play-test 2026-12-19, src/lib/dm/fight-told.ts).
+    noteUnstartedFight(campaign, turn, guarded.fight ?? []);
     // A thing or money the narration that stands moved and no call recorded
     // (issue 1097, src/lib/dm/item-claims.ts): what a player's own words
     // declared is carried out now, through the turn's own rails, and the rest
