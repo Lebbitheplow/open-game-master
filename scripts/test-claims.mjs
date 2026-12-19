@@ -378,6 +378,10 @@ await test("An aside is asked only when the gate says so; its sentences leave th
   ].map((quote) => ({ kind: "aside", quote }));
   assert.equal(withoutAsides(found, allButSpeech, "german"), found, "asides that leave only the speech keep the scene");
   assert.equal(withoutAsides(found, [allButSpeech[4]], "german"), found.replace(" Sie steckt alles ein.", ""), "one aside in a scene is still cut");
+  // The same reader quoted a sparring captain's words as an aside, and the
+  // cut left „„Nicht schlecht“, brummt er.“ with an orphaned mark.
+  const spar = "Der Hauptmann senkt das Schwert. „Nicht schlecht“, brummt er. „Aber das war mein Zug im letzten Round. Du bist dran.“";
+  assert.equal(withoutAsides(spar, [{ kind: "aside", quote: "Aber das war mein Zug im letzten Round. Du bist dran." }], "german"), spar, "an aside inside a quoted line is a character's words");
   const plannedSpeech = "Ich lege zuerst die Brücke auf die Karte. „Halt!“, ruft die Wache.";
   assert.equal(withoutAsides(plannedSpeech, [{ kind: "aside", quote: "Ich lege zuerst die Brücke auf die Karte." }], "german"), "„Halt!“, ruft die Wache.", "a single planning sentence beside speech is still cut");
 });

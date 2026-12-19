@@ -896,7 +896,7 @@ export function withoutUntoldTime(text: string, claims: readonly NarrationClaim[
 
 export function withoutAsides(text: string, claims: readonly NarrationClaim[], language: TableLanguage): string {
   const meta = metaQuotes(text, language);
-  const read = claims.flatMap((claim) => (claim.kind === "aside" ? [claim.quote] : []));
+  const read = claims.flatMap((claim) => (claim.kind === "aside" && !insideSpeech(text, claim.quote) ? [claim.quote] : []));
   const asides = read.length && takesTheStory(text, [...read, ...meta]) ? [] : read;
   const quotes = [...asides, ...meta];
   if (!quotes.length) {
@@ -931,3 +931,14 @@ function takesTheStory(text: string, quotes: readonly string[]): boolean {
 }
 
 const hasQuote = (text: string) => [...text.matchAll(QUOTE)].length > 0;
+
+// Whether a reader's aside is a character's words: it lies within one quoted
+// line. The prompt says an aside is never any character's words, and a cut
+// there leaves the line's marks orphaned: Qwen3.6-35B quoted a sparring
+// captain's "Aber das war mein Zug im letzten Round. Du bist dran." as an
+// aside, and the table read „„Nicht schlecht“, brummt er.“ (play-test
+// 2026-12-19). The fixed meta patterns already skip quoted sentences.
+function insideSpeech(text: string, quote: string): boolean {
+  const key = squash(quote);
+  return Boolean(key) && [...text.matchAll(QUOTE)].some((match) => squash(match[0]).includes(key));
+}
