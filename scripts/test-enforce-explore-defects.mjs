@@ -148,10 +148,13 @@ await test("use_item never destroys a waterskin or a Necklace of Prayer Beads; a
 // the blanket left the pack for good. Gear a character uses again and again
 // is kept; what a use burns, eats or pours away is used up.
 await test("use_item never destroys reusable adventuring gear (blanket, bedroll, rope, backpack, tinderbox, mess kit, hammer); incense, chalk and torches are used up.", async () => {
-  for (const name of ["Blanket", "Bedroll", "Rope, hempen (50 feet)", "Rope, silk (50 feet)", "Backpack", "Sack", "Tent", "Tinderbox", "Mess Kit", "Hammer", "Hammer, sledge", "Pot, iron", "Bucket", "Chain (10 feet)", "Lock", "Bell", "Signal whistle", "Whetstone", "Fishing Tackle", "Clothes, Common", "Clothes, traveler's"]) {
+  for (const name of ["Blanket", "Bedroll", "Rope, hempen (50 feet)", "Rope, silk (50 feet)", "Backpack", "Sack", "Tent", "Tinderbox", "Mess Kit", "Hammer", "Hammer, sledge", "Pot, iron", "Bucket", "Chain (10 feet)", "Lock", "Bell", "Signal whistle", "Whetstone", "Fishing Tackle", "Clothes, Common", "Clothes, traveler's",
+    // Kept by their shelf: tools, instruments, mounts, vehicles, packs and
+    // the rest of the adventuring gear a use does not spend.
+    "Spellbook", "Thieves' tools", "Herbalism Kit", "Dice set", "Lute", "Saddle, Riding", "Explorer's Pack", "Abacus", "Ink pen", "Chest", "Rowboat"]) {
     assert.notEqual(itemUseProblem({ name }), null, `${name} counted as used up`);
   }
-  for (const name of ["Block of Incense", "Chalk (1 piece)", "Torch", "Candle", "Rations (1 day)", "Oil (flask)", "Acid (vial)"]) {
+  for (const name of ["Block of Incense", "Chalk (1 piece)", "Torch", "Candle", "Rations (1 day)", "Oil (flask)", "Acid (vial)", "Ink (1 ounce bottle)", "Paper (one sheet)", "Sealing wax", "Soap", "Piton", "Healer's Kit", "Poison, Basic"]) {
     assert.equal(itemUseProblem({ name }), null, `${name} was not used up`);
   }
   const cleric = world.addHero({ class: "cleric", level: 1, equipment: [{ name: "Blanket", qty: 1 }] });

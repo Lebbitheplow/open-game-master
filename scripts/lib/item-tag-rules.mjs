@@ -24,6 +24,19 @@ const DURABLE = /\b(cases?|tubes?|quivers?|wands?|staffs?|staves|rods?|rings?|am
 // uses it up.
 const DURABLE_GEAR = /\b(manacles|hunting traps?|climber'?s kits?|block and tackle|crowbars?|grappling hooks?|spyglass(?:es)?|magnifying glass(?:es)?|hourglass(?:es)?|ram, portable|portable rams?|shovels?|pick, miner'?s|miner'?s picks?|ladders?|poles?|blankets?|bedrolls?|rope, (?:hempen|silk)|backpacks?|sacks?|tents?|tinderbox(?:es)?|mess kits?|hammers?|hammer, sledge|pot, iron|buckets?|chain \(10 feet|locks?|bells?|signal whistles?|whetstones?|fishing tackle|clothes)\b/i;
 const KEPT = /\b(water ?skins?|canteens?|necklaces?|prayer beads)\b/i;
+// Shelves whose every row is kept when used: a tool, an instrument or a set
+// of dice works again, a mount or a vehicle is ridden, an equipment pack is
+// the gear packed in it. On these shelves the pack's category is what the
+// thing is, unlike the weapon and scroll shelves read off above. The word
+// lists alone left most of them untagged, and use_item takes an untagged
+// thing out of the pack as if drunk (play-test 2026-12-18 found it with a
+// blanket; a spellbook, thieves' tools or a saddle went the same way).
+const KEPT_SHELF = /^(?:tools|mount|land vehicle|waterborne vehicle|equipment pack)$/i;
+// Adventuring gear is kept too, save what using it spends: ink written out,
+// a sheet of paper, wax melted, soap, a day's feed, a piton or a spike
+// driven in and left. A healer's kit spends one of its ten uses and the
+// engine counts none of them, so it stays as it was, used up.
+const SPENT_GEAR = /\b(?:ink \(|paper|parchment|sealing wax|soap|feed|pitons?|spikes?, iron|healer'?s kit)/i;
 // Used up though their names hold a durable word (SRD 5.1, Magic Items,
 // Consumables: "Some items are used up when they are activated"): a Necklace
 // of Fireballs' beads are thrown and detonate, its charges counting them
@@ -81,7 +94,8 @@ export function tagsOfPackItem(name, kind, category) {
   add("kept", kept);
   // A container is kept whatever it holds (a map or scroll case, a quiver).
   add("consumable", usedUp || (!kept && !tags.has("durable") && CONSUMABLE.test(name) && !/\b(wand|staff|rod|ring|case|tube|quiver)\b/i.test(name)));
-  add("durable", !kept && !tags.has("consumable") && (DURABLE.test(name) || (!magic && DURABLE_GEAR.test(name))));
+  const shelfKept = !magic && (KEPT_SHELF.test(category ?? "") || (/^adventuring gear$/i.test(category ?? "") && !SPENT_GEAR.test(name)));
+  add("durable", !kept && !tags.has("consumable") && (DURABLE.test(name) || (!magic && DURABLE_GEAR.test(name)) || shelfKept));
   add("potion", /\b(potion|elixir|philter)\b/i.test(name));
   add("healing_potion", HEALING.vessel.test(name) && HEALING.heals.test(name) && !HEALING.not.test(name));
   // A scroll, never a scroll's case (the pack files the map case under
