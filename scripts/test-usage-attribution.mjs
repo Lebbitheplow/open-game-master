@@ -43,10 +43,13 @@ ok("accounts and campaigns go out as stable labels, never as their ids");
 
 assert.deepEqual(attributionFields({ scope, key: "", endpointKind: "local" }), {}, "no key, nothing sent");
 assert.deepEqual(attributionFields({ scope: {}, key: KEY, endpointKind: "local" }), {}, "no scope, nothing sent");
-const vendor = attributionFields({ scope, key: KEY, endpointKind: "openai", task: "turn" });
+const vendor = attributionFields({ scope, key: KEY, endpointKind: "openrouter", task: "turn" });
 assert.equal(vendor.user, local.user);
 assert.equal(vendor.metadata, undefined, "a named vendor gets no metadata");
-ok("nothing is sent without a key or a scope, and vendors get only the user label");
+// OpenAI routes prompt caches by "user": players taking turns at one table
+// would each land on a cache of their own.
+assert.deepEqual(attributionFields({ scope, key: KEY, endpointKind: "openai", task: "turn" }), {}, "OpenAI is told nothing");
+ok("nothing is sent without a key or a scope, OpenRouter gets only the user label, OpenAI nothing");
 
 // ---- the requests ----
 const seen = [];
@@ -85,6 +88,11 @@ await runInUsageScope(scope, () => call("https://openrouter.ai/api/v1", { task: 
 assert.equal(seen.at(-1).user, local.user);
 assert.equal(seen.at(-1).metadata, undefined);
 ok("OpenRouter is told the user label alone");
+
+await runInUsageScope(scope, () => call("https://api.openai.com/v1", { task: "turn" }));
+assert.equal(seen.at(-1).user, undefined);
+assert.equal(seen.at(-1).metadata, undefined);
+ok("OpenAI's own API is told neither");
 
 for (const field of ["user", "metadata"]) {
   refuse = field;

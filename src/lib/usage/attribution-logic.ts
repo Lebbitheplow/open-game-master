@@ -3,7 +3,7 @@ import type { EndpointKind } from "@/lib/dm/sampling-logic";
 import type { UsageScope } from "@/lib/usage/scope";
 
 // Who a text call is for, told to the backend so a proxy in front of it
-// (LiteLLM, a gateway, OpenAI's own dashboard) can put the real cost on
+// (LiteLLM, a gateway, OpenRouter's activity page) can put the real cost on
 // each account and campaign (issue #1412). The usage ledger counts tokens,
 // but the dollars live where the cache hits are counted: a narration turn
 // of ~80k input tokens costs about five times more uncached, so tokens
@@ -16,16 +16,20 @@ import type { UsageScope } from "@/lib/usage/scope";
 // name for a label computes the same HMAC from the account's id.
 //
 // "user" is the OpenAI-compatible field for this: LiteLLM keeps it as the
-// end user and reports spend per end user, OpenRouter and OpenAI accept it,
-// and llama.cpp, vLLM and the like ignore it. "metadata" carries the
-// campaign and the task to a proxy, both as plain keys and as "key:value"
-// tags: LiteLLM records and totals spend by metadata.tags but drops other
-// metadata keys from its spend logs, so without the tags the campaign
-// never reaches its reports. OpenAI and OpenRouter give metadata meanings
-// of their own (stored completions, for one), so it goes only to servers
-// OGM does not know by name. A strict host refuses either field and the
-// unsupported-parameter retry drops it (DROPPABLE_PARAMS), outside the cap
-// on drops: the labels must never cost a host a field it needs.
+// end user and reports spend per end user, OpenRouter shows it per user,
+// and llama.cpp, vLLM and the like ignore it. OpenAI's own API is told
+// nothing: it routes a request to a prompt cache by "user" as well as by
+// the prompt's start, so a table whose players take turns would scatter
+// one campaign's long prompt over as many caches as it has players and
+// pay full price at every change of hands, and OpenAI's dashboard splits
+// spend by key, never by this field. "metadata" carries the campaign and
+// the task to a proxy, both as plain keys and as "key:value" tags: LiteLLM
+// records and totals spend by metadata.tags but drops other metadata keys
+// from its spend logs, so without the tags the campaign never reaches its
+// reports. OpenRouter gives metadata a meaning of its own, so it goes only
+// to servers OGM does not know by name. A strict host refuses either field
+// and the unsupported-parameter retry drops it (DROPPABLE_PARAMS), outside
+// the cap on drops: the labels must never cost a host a field it needs.
 
 // The body fields this module adds, for the retry in model-client.ts.
 export const ATTRIBUTION_PARAMS: ReadonlySet<string> = new Set(["user", "metadata"]);
@@ -56,8 +60,9 @@ export function attributionFields(input: {
 }): AttributionFields {
   const key = input.key.trim();
   // No database key: no label could be kept secret, so nothing is sent and
-  // the request is what it always was.
-  if (!key) {
+  // the request is what it always was. OpenAI's own API, for the cache
+  // routing above.
+  if (!key || input.endpointKind === "openai") {
     return {};
   }
   const fields: AttributionFields = {};
