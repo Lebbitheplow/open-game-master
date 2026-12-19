@@ -17,6 +17,8 @@ import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabil
 import { NewRealm } from "@/app/campaigns/[campaignId]/RealmSettings";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
+import { textKey } from "@/lib/language/text-logic";
+import { placeRows } from "@/lib/overworld/places";
 
 // Authoring the region: describe it, roll seeds against it, name what you
 // see, and write down what only you know.
@@ -69,15 +71,20 @@ export function OverworldAuthoring({
     "custom";
   const [placeName, setPlaceName] = useState("");
   const [placeBlurb, setPlaceBlurb] = useState("");
+  // The bigger place a new one goes inside ("own" for a place of its own):
+  // a vault's entrance added straight under the vault, and the one way to
+  // file a place by keyboard where the region has no area list (a workshop).
+  const [placeInside, setPlaceInside] = useState("own");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const capabilities = useCapabilities();
   const canDescribe = offersStoryModel(capabilities);
   const offersRealms = hostOffers(capabilities, "realms");
 
-  // Returns whether the change landed, so the add-a-place form below can
-  // clear itself only on success. Existing callers ignore the result.
-  async function patch(body: Record<string, unknown>): Promise<boolean> {
+  // Returns the map the change made, or null when it did not land, so the
+  // add-a-place form below can clear itself only on success and find the
+  // place it made. Existing callers ignore the result.
+  async function patch(body: Record<string, unknown>): Promise<OverworldData | null> {
     setBusy(true);
     setError("");
     try {
@@ -88,11 +95,11 @@ export function OverworldAuthoring({
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError((payload as { error?: string }).error ?? t("That did not work."));
-        return false;
+        setError((payload as { error?: string }).error ?? "That did not work.");
+        return null;
       }
       onData(payload as OverworldData);
-      return true;
+      return payload as OverworldData;
     } finally {
       setBusy(false);
     }
@@ -107,10 +114,19 @@ export function OverworldAuthoring({
     if (!name) {
       return;
     }
-    if (await patch({ places: [{ name, blurb: placeBlurb.trim() }] })) {
-      setPlaceName("");
-      setPlaceBlurb("");
+    const added = await patch({ places: [{ name, blurb: placeBlurb.trim() }] });
+    if (!added) {
+      return;
     }
+    // Filed in a second step: a place is made by name, and filed by the id
+    // the first answer gave it.
+    const inside = placeInside === "own" ? "" : placeInside;
+    const made = inside ? added.locations.find((location) => textKey(location.name) === textKey(name)) : null;
+    if (made && !(await patch({ parent: { locationId: made.id, parentName: inside } }))) {
+      return;
+    }
+    setPlaceName("");
+    setPlaceBlurb("");
   }
 
   async function describe() {
@@ -125,7 +141,7 @@ export function OverworldAuthoring({
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError((payload as { error?: string }).error ?? t("The model had nothing for that."));
+        setError((payload as { error?: string }).error ?? "The model had nothing for that.");
         return;
       }
       const described = (payload as { plan: Plan }).plan;
@@ -158,7 +174,7 @@ export function OverworldAuthoring({
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 rows={2}
-                placeholder={t("A chain of islands off a storm coast, pine forest inland.")}
+                placeholder="A chain of islands off a storm coast, pine forest inland."
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
               <button
@@ -168,11 +184,11 @@ export function OverworldAuthoring({
                 className="flex items-center gap-1 rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-300 hover:bg-stone-900 disabled:opacity-40"
               >
                 {busy ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}
-                {t("Read it into the dials")}
+                Read it into the dials
               </button>
               {plan ? (
                 <p className="reveal text-[11px] text-stone-500">
-                  {plan.note || t("Dials set.")} {t("Reroll below until the coastline falls where you want it.")}
+                  {plan.note || "Dials set."} Reroll below until the coastline falls where you want it.
                 </p>
               ) : null}
             </>
@@ -198,14 +214,14 @@ export function OverworldAuthoring({
               type="button"
               disabled={busy} aria-busy={busy}
               onClick={() => void patch({ regenerate: true, params, ...size })}
-              title={t("Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay.")}
+              title="Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay."
               className="rounded-md border border-amber-700 bg-amber-950/50 px-2 py-1 text-xs text-amber-100 disabled:opacity-40"
             >
-              {t("Roll a world")}
+              Roll a world
             </button>
             <Select
               value={sizeId as string}
-              label={t("Size of the next roll")}
+              label="Size of the next roll"
               size="sm"
               onChange={(next) => {
                 const preset = OVERWORLD_SIZES.find((entry) => entry.id === next);
@@ -247,41 +263,56 @@ export function OverworldAuthoring({
           ) : null}
 
           <div className="space-y-1">
-            <span className="text-[11px] uppercase tracking-wide text-stone-500">{t("Add a place")}</span>
+            <span className="text-[11px] uppercase tracking-wide text-stone-500">Add a place</span>
             <input
               value={placeName}
               maxLength={80}
               onChange={(event) => setPlaceName(event.target.value)}
-              placeholder={t("The Salt Wharf")}
+              placeholder="The Salt Wharf"
               className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
             />
-            <DictateField single label={t("What a traveller would say")} onTranscript={(text) => setPlaceBlurb((current) => appendDictation(current, text, 300))}>
+            <DictateField single label="What a traveller would say" onTranscript={(text) => setPlaceBlurb((current) => appendDictation(current, text, 300))}>
               <input
                 value={placeBlurb}
                 maxLength={300}
                 onChange={(event) => setPlaceBlurb(event.target.value)}
-                placeholder={t("What a traveller would say about it (optional)")}
+                placeholder="What a traveller would say about it (optional)"
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
             </DictateField>
+            {data.locations.length ? (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-stone-500">
+                <span>{t("Part of")}</span>
+                <Select
+                  value={placeInside}
+                  label={t("The bigger place it is part of")}
+                  size="sm"
+                  onChange={setPlaceInside}
+                  options={[
+                    { value: "own", label: t("Nothing: its own place on the map") },
+                    ...placeRows(data.locations).map(({ location }) => ({ value: location.name, label: location.name })),
+                  ]}
+                />
+              </div>
+            ) : null}
             <button
               type="button"
               disabled={busy || !placeName.trim()}
               onClick={() => void addPlace()}
               className="rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-300 hover:bg-stone-900 disabled:opacity-40"
             >
-              {t("Put it on the map")}
+              Put it on the map
             </button>
           </div>
 
           <div>
             <label htmlFor="region-notes" className="text-[11px] uppercase tracking-wide text-stone-500">
-              {t("Notes on the region")}
+              Notes on the region
             </label>
             {/* Typed notes save when the field lets go of focus; spoken ones
                 save as they land, since no blur follows them. */}
             <DictateField
-              label={t("Notes on the region")}
+              label="Notes on the region"
               className="mt-0.5"
               onTranscript={(text) => {
                 const next = appendDictation(notes, text);
@@ -299,11 +330,11 @@ export function OverworldAuthoring({
                   }
                 }}
                 rows={2}
-                placeholder={t("What lies past the edge. Which roads are watched.")}
+                placeholder="What lies past the edge. Which roads are watched."
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
             </DictateField>
-            <span className="text-[10px] text-stone-600">{t("Yours alone; players never see this.")}</span>
+            <span className="text-[10px] text-stone-600">Yours alone; players never see this.</span>
           </div>
 
           {offersRealms && onRealmMade ? <NewRealm campaignId={campaignId} onMade={onRealmMade} /> : null}
