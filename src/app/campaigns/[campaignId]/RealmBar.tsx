@@ -1,5 +1,7 @@
 "use client";
 
+import { hasPlural } from "@/lib/i18n/translate";
+import { pluralOf } from "@/lib/messages-logic";
 import { useMemo } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
@@ -133,7 +135,7 @@ export function RealmExits({
             {[
               picked.place ? t("Leaves from {place}", { place: picked.place }) : t("No place of departure named yet"),
               picked.toPlace ? t("arrives at {place}", { place: picked.toPlace }) : "",
-              picked.kind === "sea" || picked.kind === "road" ? t("{miles} miles", { miles: picked.miles }) : "",
+              picked.kind === "sea" || picked.kind === "road" ? (hasPlural(t.locale, "{miles} mile", "{miles} miles") ? pluralOf(t)("{miles} mile", "{miles} miles", { count: picked.miles, miles: picked.miles }) : t("{miles} miles", { miles: picked.miles })) : "",
             ]
               .filter(Boolean)
               .join(", ")}

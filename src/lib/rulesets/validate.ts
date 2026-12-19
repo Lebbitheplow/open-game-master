@@ -1,3 +1,5 @@
+import { interpolate } from "@/lib/i18n/translate";
+import { pluralOf, type PluralTranslator } from "@/lib/messages-logic";
 import { isValidExpression } from "@/lib/dice";
 import type { VariantRules } from "@/lib/rulesets/logic";
 import { deriveCr, crLabel, crRowIndex } from "@/lib/bestiary/derive-cr";
@@ -33,7 +35,8 @@ import { TERRAIN, inBounds, sealsPassage, tileIndex, type MapLight } from "@/lib
 export type FindingLevel = "error" | "warn" | "note";
 // `page`: the rulebook page the rule it measures against is printed on, for
 // the editor to open beside the draft.
-export type Finding = { level: FindingLevel; text: string; page?: string };
+export type FindingMessage = { key: string; plural?: string; publication?: "spells" | "feats" | "items" | "hazards"; vars?: Record<string, string | number> };
+export type Finding = { level: FindingLevel; text: string; page?: string; itemSummary?: ItemDraft; message?: FindingMessage };
 
 export type RulesetContext = { variantRules: Partial<VariantRules> };
 
@@ -120,23 +123,23 @@ function itemFindings(item: ItemDraft, rules: Partial<VariantRules>): Finding[] 
   if (item.weapon) {
     const [dice] = item.weapon.damage.split(/\s+/);
     if (!isValidExpression(dice)) {
-      findings.push({ page: "weapons", level: "error", text: `"${dice}" is not damage the table can roll.` });
+      findings.push({ page: "weapons", level: "error", text: `"${dice}" is not damage the table can roll.`, message: { key: "\"{dice}\" is not damage the table can roll.", vars: { dice: String(dice) } } });
     } else {
       const average = averageOf(dice) ?? 0;
       if (average > SRD_WEAPON_TOP_AVERAGE + 0.5 && item.itemKind !== "magic_item") {
         findings.push({
           page: "weapons",
           level: "warn",
-          text: `${item.weapon.damage} averages ${average.toFixed(1)}; no SRD weapon averages above ${SRD_WEAPON_TOP_AVERAGE}. A mundane weapon this strong changes what every fighter carries.`,
+          text: `${item.weapon.damage} averages ${average.toFixed(1)}; no SRD weapon averages above ${SRD_WEAPON_TOP_AVERAGE}. A mundane weapon this strong changes what every fighter carries.`, message: { key: "{damage} averages {average}; no SRD weapon averages above {maximum}. A mundane weapon this strong changes what every fighter carries.", vars: { damage: String(item.weapon.damage), average: String(average.toFixed(1)), maximum: String(SRD_WEAPON_TOP_AVERAGE) } },
         });
       }
     }
     const properties = item.weapon.properties ?? [];
     if (properties.includes("heavy") && properties.includes("light")) {
-      findings.push({ page: "weapons", level: "error", text: "A weapon cannot be both heavy and light." });
+      findings.push({ page: "weapons", level: "error", text: "A weapon cannot be both heavy and light.", message: { key: "A weapon cannot be both heavy and light." } });
     }
     if (item.weapon.kind === "ranged" && !item.weapon.rangeFt) {
-      findings.push({ page: "weapons", level: "warn", text: "A ranged weapon with no range fires at everything on the map." });
+      findings.push({ page: "weapons", level: "warn", text: "A ranged weapon with no range fires at everything on the map.", message: { key: "A ranged weapon with no range fires at everything on the map." } });
     }
     if (
       rules.ammunition &&
@@ -147,7 +150,7 @@ function itemFindings(item: ItemDraft, rules: Partial<VariantRules>): Finding[] 
       findings.push({
         page: "weapons",
         level: "note",
-        text: "This table counts ammunition. A ranged weapon without the ammunition or thrown property never runs out.",
+        text: "This table counts ammunition. A ranged weapon without the ammunition or thrown property never runs out.", message: { key: "This table counts ammunition. A ranged weapon without the ammunition or thrown property never runs out." },
       });
     }
   }
@@ -162,17 +165,17 @@ function itemFindings(item: ItemDraft, rules: Partial<VariantRules>): Finding[] 
       findings.push({
         page: "armor",
         level: "note",
-        text: `SRD heavy armour above ring mail (AC ${strongestFree}) has a Strength requirement of 13 to 15; at AC ${armor.baseAc} with none, anybody wears it at full speed.`,
+        text: `SRD heavy armour above ring mail (AC ${strongestFree}) has a Strength requirement of 13 to 15; at AC ${armor.baseAc} with none, anybody wears it at full speed.`, message: { key: "SRD heavy armour above ring mail (AC {threshold}) has a Strength requirement of 13 to 15; at AC {ac} with none, anybody wears it at full speed.", vars: { threshold: String(strongestFree), ac: String(armor.baseAc) } },
       });
     }
     if (armor.category === "heavy" && !armor.stealthDisadvantage && !riders.noStealthPenalty) {
-      findings.push({ page: "armor", level: "note", text: "SRD heavy armour imposes disadvantage on Stealth; this one does not." });
+      findings.push({ page: "armor", level: "note", text: "SRD heavy armour imposes disadvantage on Stealth; this one does not.", message: { key: "SRD heavy armour imposes disadvantage on Stealth; this one does not." } });
     }
     if (armor.category !== "shield" && armor.baseAc >= 19) {
       findings.push({
         page: "armor",
         level: "warn",
-        text: `Base AC ${armor.baseAc} is above plate (18) before any magic. Consider making the extra a magic bonus that requires attunement.`,
+        text: `Base AC ${armor.baseAc} is above plate (18) before any magic. Consider making the extra a magic bonus that requires attunement.`, message: { key: "Base AC {ac} is above plate (18) before any magic. Consider making the extra a magic bonus that requires attunement.", vars: { ac: String(armor.baseAc) } },
       });
     }
     if (armor.category === "shield" && armor.baseAc > 2) {
@@ -181,15 +184,15 @@ function itemFindings(item: ItemDraft, rules: Partial<VariantRules>): Finding[] 
       findings.push({
         page: "armor",
         level: "warn",
-        text: `A shield's own bonus is +2 in the SRD; a magic shield adds its +1 to +3 on top as a bonus. Put the extra in the magic bonus rather than the base (+${armor.baseAc} here).`,
+        text: `A shield's own bonus is +2 in the SRD; a magic shield adds its +1 to +3 on top as a bonus. Put the extra in the magic bonus rather than the base (+${armor.baseAc} here).`, message: { key: "A shield's own bonus is +2 in the SRD; a magic shield adds its +1 to +3 on top as a bonus. Put the extra in the magic bonus rather than the base (+{ac} here).", vars: { ac: String(armor.baseAc) } },
       });
     }
     const shieldTotal = armor.category === "shield" ? armor.baseAc + (riders.bonus ?? 0) : 0;
     if (shieldTotal > 5) {
-      findings.push({ page: "armor", level: "warn", text: `+${shieldTotal} AC from one shield: the SRD's best, a +3 shield, gives +5.` });
+      findings.push({ page: "armor", level: "warn", text: `+${shieldTotal} AC from one shield: the SRD's best, a +3 shield, gives +5.`, message: { key: "+{bonus} AC from one shield: the SRD's best, a +3 shield, gives +5.", vars: { bonus: String(shieldTotal) } } });
     }
     if (rules.encumbrance && !armor.weightLb && !item.weight) {
-      findings.push({ page: "armor", level: "note", text: "This table weighs packs, and this armour weighs nothing." });
+      findings.push({ page: "armor", level: "note", text: "This table weighs packs, and this armour weighs nothing.", message: { key: "This table weighs packs, and this armour weighs nothing." } });
     }
   }
   findings.push(...magicFindings(item));
@@ -199,22 +202,22 @@ function itemFindings(item: ItemDraft, rules: Partial<VariantRules>): Finding[] 
       findings.push({
         page: "magic-items",
         level: "warn",
-        text: `A ${effect.kind === "save_bonus" ? "save" : "AC"} bonus of ${effect.amount} is beyond any +3 item in the books.`,
+        text: `A ${effect.kind === "save_bonus" ? "save" : "AC"} bonus of ${effect.amount} is beyond any +3 item in the books.`, message: { key: "A {bonusType} bonus of {amount} is beyond any +3 item in the books.", vars: { bonusType: String(effect.kind === "save_bonus" ? "save" : "AC"), amount: String(effect.amount) } },
       });
     }
     if (effect.kind === "set_ability" && effect.score > 27) {
-      findings.push({ page: "magic-items", level: "warn", text: `Setting ${effect.ability.toUpperCase()} to ${effect.score} is above the strongest SRD belt (27).` });
+      findings.push({ page: "magic-items", level: "warn", text: `Setting ${effect.ability.toUpperCase()} to ${effect.score} is above the strongest SRD belt (27).`, message: { key: "Setting {ability} to {score} is above the strongest SRD belt (27).", vars: { ability: String(effect.ability.toUpperCase()), score: String(effect.score) } } });
     }
   }
   if (effects.length >= 2 && !item.requiresAttunement) {
     findings.push({
       page: "magic-items",
       level: "note",
-      text: "Two or more standing effects without attunement: in the SRD an item this useful takes one of the three slots.",
+      text: "Two or more standing effects without attunement: in the SRD an item this useful takes one of the three slots.", message: { key: "Two or more standing effects without attunement: in the SRD an item this useful takes one of the three slots." },
     });
   }
   if (rules.encumbrance && item.itemKind !== "magic_item" && item.weight === undefined && !item.armor) {
-    findings.push({ page: "using-ability-scores", level: "note", text: "This table weighs packs, and this item has no weight." });
+    findings.push({ page: "using-ability-scores", level: "note", text: "This table weighs packs, and this item has no weight.", message: { key: "This table weighs packs, and this item has no weight." } });
   }
   return findings;
 }
@@ -235,33 +238,33 @@ function magicFindings(item: ItemDraft): Finding[] {
   const findings: Finding[] = [];
   const weapon = item.weaponRiders ?? {};
   if ((weapon.bonus ?? 0) > 3) {
-    findings.push({ page: "magic-items", level: "warn", text: `+${weapon.bonus} to hit and damage: the SRD's weapons stop at +3.` });
+    findings.push({ page: "magic-items", level: "warn", text: `+${weapon.bonus} to hit and damage: the SRD's weapons stop at +3.`, message: { key: "+{bonus} to hit and damage: the SRD's weapons stop at +3.", vars: { bonus: String(weapon.bonus) } } });
   }
   if (weapon.bonusVs && weapon.bonusVs.bonus > 3) {
-    findings.push({ page: "magic-items", level: "warn", text: `+${weapon.bonusVs.bonus} against ${weapon.bonusVs.types.join(", ")}: the SRD's slaying weapons stop at +3.` });
+    findings.push({ page: "magic-items", level: "warn", text: `+${weapon.bonusVs.bonus} against ${weapon.bonusVs.types.join(", ")}: the SRD's slaying weapons stop at +3.`, message: { key: "+{bonus} against {creatureTypes}: the SRD's slaying weapons stop at +3.", vars: { bonus: String(weapon.bonusVs.bonus), creatureTypes: String(weapon.bonusVs.types.join(", ")) } } });
   }
   for (const extra of [...(weapon.extra ?? []), ...(weapon.critExtra ?? [])]) {
     const average = averageOf(extra.dice);
     if (average === null) {
-      findings.push({ page: "magic-items", level: "error", text: `"${extra.dice}" on a hit is not damage the table can roll.` });
+      findings.push({ page: "magic-items", level: "error", text: `"${extra.dice}" on a hit is not damage the table can roll.`, message: { key: "\"{dice}\" on a hit is not damage the table can roll.", vars: { dice: String(extra.dice) } } });
     } else if (average > 11.5) {
-      findings.push({ page: "magic-items", level: "warn", text: `${extra.dice} more on a hit averages ${average.toFixed(1)}: the SRD's strongest rider is a holy avenger's 2d10 against fiends and undead.` });
+      findings.push({ page: "magic-items", level: "warn", text: `${extra.dice} more on a hit averages ${average.toFixed(1)}: the SRD's strongest rider is a holy avenger's 2d10 against fiends and undead.`, message: { key: "{damage} more on a hit averages {average}: the SRD's strongest rider is a holy avenger's 2d10 against fiends and undead.", vars: { damage: String(extra.dice), average: String(average.toFixed(1)) } } });
     }
     if (extra.type !== "weapon" && !DAMAGE_TYPES.has(extra.type)) {
-      findings.push({ page: "magic-items", level: "warn", text: `"${extra.type}" is not one of the 13 damage types; the engine deals it untyped, so no resistance or immunity meets it.` });
+      findings.push({ page: "magic-items", level: "warn", text: `"${extra.type}" is not one of the 13 damage types; the engine deals it untyped, so no resistance or immunity meets it.`, message: { key: "\"{inputType}\" is not one of the 13 damage types; the engine deals it untyped, so no resistance or immunity meets it.", vars: { inputType: String(extra.type) } } });
     }
   }
   if (weapon.damageType && !DAMAGE_TYPES.has(weapon.damageType)) {
-    findings.push({ page: "magic-items", level: "warn", text: `"${weapon.damageType}" is not one of the 13 damage types; the engine deals it untyped.` });
+    findings.push({ page: "magic-items", level: "warn", text: `"${weapon.damageType}" is not one of the 13 damage types; the engine deals it untyped.`, message: { key: "\"{inputType}\" is not one of the 13 damage types; the engine deals it untyped.", vars: { inputType: String(weapon.damageType) } } });
   }
   if ((item.armorRiders?.bonus ?? 0) > 3) {
-    findings.push({ page: "magic-items", level: "warn", text: `+${item.armorRiders?.bonus} AC from magic: the SRD's armour and shields stop at +3.` });
+    findings.push({ page: "magic-items", level: "warn", text: `+${item.armorRiders?.bonus} AC from magic: the SRD's armour and shields stop at +3.`, message: { key: "+{bonus} AC from magic: the SRD's armour and shields stop at +3.", vars: { bonus: String(item.armorRiders?.bonus) } } });
   }
   for (const effect of item.effects ?? []) {
     if (effect.kind === "resistance") {
       const unknown = effect.types.filter((type) => !DAMAGE_TYPES.has(type));
       if (unknown.length) {
-        findings.push({ page: "magic-items", level: "warn", text: `Resistance to ${unknown.join(", ")}: not a damage type the engine deals, so it never applies.` });
+        findings.push({ page: "magic-items", level: "warn", text: `Resistance to ${unknown.join(", ")}: not a damage type the engine deals, so it never applies.`, message: { key: "Resistance to {unknown}: not a damage type the engine deals, so it never applies.", vars: { unknown: String(unknown.join(", ")) } } });
       }
     }
   }
@@ -269,38 +272,38 @@ function magicFindings(item: ItemDraft): Finding[] {
   if (charges) {
     const most = typeof charges.max === "number" ? charges.max : averageOf(charges.max) ?? 0;
     if (most > 50) {
-      findings.push({ page: "magic-items", level: "warn", text: `${charges.max} charges: the SRD's largest pool, a staff of the magi, holds 50.` });
+      findings.push({ page: "magic-items", level: "warn", text: `${charges.max} charges: the SRD's largest pool, a staff of the magi, holds 50.`, message: { key: "{charges} charges: the SRD's largest pool, a staff of the magi, holds 50.", vars: { charges: String(charges.max) } } });
     }
     if (!charges.regain && !charges.regainDays && !charges.regainHours && !charges.spentAway && !charges.daily) {
-      findings.push({ page: "magic-items", level: "note", text: "Its charges never come back: no regain at dawn and nothing said of the last one." });
+      findings.push({ page: "magic-items", level: "note", text: "Its charges never come back: no regain at dawn and nothing said of the last one.", message: { key: "Its charges never come back: no regain at dawn and nothing said of the last one." } });
     }
     if (charges.regain && charges.regain !== "all" && averageOf(charges.regain) === null) {
-      findings.push({ page: "magic-items", level: "error", text: `"${charges.regain}" regained at dawn is not dice the table can roll.` });
+      findings.push({ page: "magic-items", level: "error", text: `"${charges.regain}" regained at dawn is not dice the table can roll.`, message: { key: "\"{dice}\" regained at dawn is not dice the table can roll.", vars: { dice: String(charges.regain) } } });
     }
   }
   const checks = item.checks;
   if (checks?.bonus && checks.bonus > 1) {
-    findings.push({ page: "magic-items", level: "warn", text: `+${checks.bonus} to every check: the SRD's luckstone gives +1.` });
+    findings.push({ page: "magic-items", level: "warn", text: `+${checks.bonus} to every check: the SRD's luckstone gives +1.`, message: { key: "+{bonus} to every check: the SRD's luckstone gives +1.", vars: { bonus: String(checks.bonus) } } });
   }
   for (const [skill, bonus] of Object.entries(checks?.skillBonus ?? {})) {
     if (bonus > 5) {
-      findings.push({ page: "magic-items", level: "warn", text: `+${bonus} to ${skill}: the SRD's items that add to one skill give +5 at most (eyes of the eagle, the cloak's advantage aside).` });
+      findings.push({ page: "magic-items", level: "warn", text: `+${bonus} to ${skill}: the SRD's items that add to one skill give +5 at most (eyes of the eagle, the cloak's advantage aside).`, message: { key: "+{bonus} to {skill}: the SRD's items that add to one skill give +5 at most (eyes of the eagle, the cloak's advantage aside).", vars: { bonus: String(bonus), skill: String(skill) } } });
     }
   }
   const ceiling = RARITY_SPELL_LEVEL[String(item.rarity ?? "").trim().toLowerCase()] ?? 9;
   for (const entry of item.spells ?? []) {
     if (!bundledSpellFacts(entry.spell)) {
-      findings.push({ page: "magic-items", level: "note", text: `${entry.spell} is not a spell the bundled books know; the cast tools resolve it only if the content pack or the table's workshop has it.` });
+      findings.push({ page: "magic-items", level: "note", text: `${entry.spell} is not a spell the bundled books know; the cast tools resolve it only if the content pack or the table's workshop has it.`, message: { key: "{unknownSpell} is not a spell the bundled books know; the cast tools resolve it only if the content pack or the table's workshop has it.", vars: { unknownSpell: String(entry.spell) } } });
     }
     if (entry.level > ceiling) {
-      findings.push({ page: "magic-items", level: "warn", text: `Casts ${entry.spell} at level ${entry.level}: a ${item.rarity} item in the SRD casts spells of level ${ceiling} or lower.` });
+      findings.push({ page: "magic-items", level: "warn", text: `Casts ${entry.spell} at level ${entry.level}: a ${item.rarity} item in the SRD casts spells of level ${ceiling} or lower.`, message: { key: "Casts {spell} at level {level}: a {rarity} item in the SRD casts spells of level {maximum} or lower.", vars: { spell: String(entry.spell), level: String(entry.level), rarity: String(item.rarity), maximum: String(ceiling) } } });
     }
   }
   if (item.cursed) {
     findings.push({
       page: "magic-items",
       level: "note",
-      text: "Cursed: the engine holds the attunement until remove curse ends it (magic-gear.ts). What the curse does beyond that is in the description, for the GM to run.",
+      text: "Cursed: the engine holds the attunement until remove curse ends it (magic-gear.ts). What the curse does beyond that is in the description, for the GM to run.", message: { key: "Cursed: the engine holds the attunement until remove curse ends it (magic-gear.ts). What the curse does beyond that is in the description, for the GM to run." },
     });
   }
   return findings;
@@ -308,19 +311,40 @@ function magicFindings(item: ItemDraft): Finding[] {
 
 // What the engine runs for an item, in one line, so a green checker is not
 // read as "everything in the description works": the rest is the DM's.
-export function itemEngineSummary(item: ItemDraft): string | null {
+export function itemEngineSummary(item: ItemDraft, words?: {
+  t: (key: string, vars?: Record<string, string | number>) => string;
+  tp: PluralTranslator;
+  damage: (value: string) => string;
+  spell: (value: string) => string;
+}): string | null {
+  const t = words?.t ?? interpolate;
   const runs: string[] = [];
-  if (item.weapon) runs.push(`a ${item.weapon.damage} weapon`);
-  if (item.armor) runs.push(item.armor.category === "shield" ? `a +${item.armor.baseAc} shield` : `AC ${item.armor.baseAc} armour`);
-  if (item.weaponRiders?.bonus) runs.push(`+${item.weaponRiders.bonus} to hit and damage`);
-  for (const extra of item.weaponRiders?.extra ?? []) runs.push(`${extra.dice} ${extra.type} on a hit`);
-  if (item.armorRiders?.bonus) runs.push(`+${item.armorRiders.bonus} AC`);
-  if (item.effects?.length) runs.push(`${item.effects.length} standing effect${item.effects.length === 1 ? "" : "s"}`);
-  if (item.charges) runs.push(`${item.charges.max} charges`);
-  if (item.spells?.length) runs.push(`casts ${item.spells.map((entry) => entry.spell).join(", ")}`);
-  if (item.checks) runs.push("its check bonuses");
-  if (item.requiresAttunement) runs.push("attunement");
-  return runs.length ? `The engine runs ${runs.join(", ")}. Anything else the description says is the GM's to run.` : null;
+  if (item.weapon) runs.push(t("a {damage} weapon", { damage: words?.damage(item.weapon.damage) ?? item.weapon.damage }));
+  if (item.armor) {
+    runs.push(item.armor.category === "shield"
+      ? t("a +{bonus} shield", { bonus: item.armor.baseAc })
+      : t("AC {ac} armour", { ac: item.armor.baseAc }));
+  }
+  if (item.weaponRiders?.bonus) runs.push(t("+{bonus} to hit and damage", { bonus: item.weaponRiders.bonus }));
+  for (const extra of item.weaponRiders?.extra ?? []) {
+    runs.push(t("{dice} {type} on a hit", { dice: extra.dice, type: words?.damage(extra.type) ?? extra.type }));
+  }
+  if (item.armorRiders?.bonus) runs.push(t("+{bonus} AC", { bonus: item.armorRiders.bonus }));
+  if (item.effects?.length) {
+    const tp = words?.tp ?? pluralOf();
+    runs.push(tp("{count} standing effect", "{count} standing effects", { count: item.effects.length }));
+  }
+  if (item.charges) {
+    const count = item.charges.max;
+    runs.push(words && typeof count === "number" ? words.tp("{count} charge", "{count} charges", { count }) : t("{count} charges", { count }));
+  }
+  if (item.spells?.length) {
+    const spells = item.spells.map(entry => words?.spell(entry.spell) ?? entry.spell).join(", ");
+    runs.push(t("casts {spells}", { spells }));
+  }
+  if (item.checks) runs.push(t("its check bonuses"));
+  if (item.requiresAttunement) runs.push(t("attunement"));
+  return runs.length ? t("The engine runs {effects}. Anything else the description says is the GM's to run.", { effects: runs.join(", ") }) : null;
 }
 
 function spellFindings(spell: SpellDraft, rules: Partial<VariantRules>): Finding[] {
@@ -328,13 +352,13 @@ function spellFindings(spell: SpellDraft, rules: Partial<VariantRules>): Finding
   const level = Math.max(0, Math.min(9, Math.round(spell.level)));
   const mech = spell.mech ?? null;
   if (mech?.resolution === "save" && !mech.save) {
-    findings.push({ page: "spellcasting", level: "error", text: "A spell that calls for a save has to say which ability saves." });
+    findings.push({ page: "spellcasting", level: "error", text: "A spell that calls for a save has to say which ability saves.", message: { key: "A spell that calls for a save has to say which ability saves." } });
   }
   const dice = baseDamageDice(spell.desc);
   if (dice) {
     const average = averageOf(dice);
     if (average === null) {
-      findings.push({ page: "spellcasting", level: "error", text: `"${dice}" in the description is not damage the table can roll.` });
+      findings.push({ page: "spellcasting", level: "error", text: `"${dice}" in the description is not damage the table can roll.`, message: { key: "\"{dice}\" in the description is not damage the table can roll.", vars: { dice: String(dice) } } });
     } else {
       const multi = /each creature|all creatures|every creature|in a \d+-foot|radius|cone|line|cube/i.test(spell.desc);
       const expected = (multi ? SPELL_DAMAGE_MULTI : SPELL_DAMAGE_SINGLE)[level];
@@ -342,13 +366,13 @@ function spellFindings(spell: SpellDraft, rules: Partial<VariantRules>): Finding
         findings.push({
           page: "spellcasting",
           level: "warn",
-          text: `${dice} averages ${average.toFixed(1)} at level ${level}; the DMG's guideline for a ${multi ? "multi-target" : "single-target"} spell of that level is about ${expected}.`,
+          text: `${dice} averages ${average.toFixed(1)} at level ${level}; the DMG's guideline for a ${multi ? "multi-target" : "single-target"} spell of that level is about ${expected}.`, message: { key: "{damage} averages {average} at level {level}; the DMG's guideline for a {targets} spell of that level is about {expected}.", vars: { damage: String(dice), average: String(average.toFixed(1)), level: String(level), targets: String(multi ? "multi-target" : "single-target"), expected: String(expected) } },
         });
       } else if (average < expected * 0.5 && level > 0) {
         findings.push({
           page: "spellcasting",
           level: "note",
-          text: `${dice} averages ${average.toFixed(1)}, well under the ${expected} a level ${level} spell usually deals. Fine if it does something else too.`,
+          text: `${dice} averages ${average.toFixed(1)}, well under the ${expected} a level ${level} spell usually deals. Fine if it does something else too.`, message: { key: "{damage} averages {average}, well under the {expected} a level {level} spell usually deals. Fine if it does something else too.", vars: { damage: String(dice), average: String(average.toFixed(1)), expected: String(expected), level: String(level) } },
         });
       }
     }
@@ -356,7 +380,7 @@ function spellFindings(spell: SpellDraft, rules: Partial<VariantRules>): Finding
     findings.push({
       page: "spellcasting",
       level: "error",
-      text: "The engine reads damage out of the description, and this one says no dice. Write it as \"deals 2d8 fire damage\", or tick \"deals no damage\" in the block below.",
+      text: "The engine reads damage out of the description, and this one says no dice. Write it as \"deals 2d8 fire damage\", or tick \"deals no damage\" in the block below.", message: { key: "The engine reads damage out of the description, and this one says no dice. Write it as \"deals 2d8 fire damage\", or tick \"deals no damage\" in the block below." },
     });
   }
   // A condition the engine has no row for is laid as a name: it shows on
@@ -365,20 +389,20 @@ function spellFindings(spell: SpellDraft, rules: Partial<VariantRules>): Finding
     // The SRD's fifteen conditions are run by the condition engine itself;
     // the rest need a row of their own (condition-effects.ts).
     if (!SRD_CONDITIONS.has(name.trim().toLowerCase().replace(/\s*\(.*\)$/, "")) && !conditionEffectsFor(name)) {
-      findings.push({ page: "conditions", level: "warn", text: `The engine has no rules for "${name}": it is laid as a name on the target and does nothing by itself.` });
+      findings.push({ page: "conditions", level: "warn", text: `The engine has no rules for "${name}": it is laid as a name on the target and does nothing by itself.`, message: { key: "The engine has no rules for \"{label}\": it is laid as a name on the target and does nothing by itself.", vars: { label: String(name) } } });
     }
   }
   if (mech?.damageType && !DAMAGE_TYPES.has(mech.damageType)) {
-    findings.push({ page: "spellcasting", level: "warn", text: `"${mech.damageType}" is not one of the 13 damage types; the engine deals it untyped.` });
+    findings.push({ page: "spellcasting", level: "warn", text: `"${mech.damageType}" is not one of the 13 damage types; the engine deals it untyped.`, message: { key: "\"{inputType}\" is not one of the 13 damage types; the engine deals it untyped.", vars: { inputType: String(mech.damageType) } } });
   }
   if (spell.concentration && /instantaneous/i.test(spell.duration ?? "")) {
-    findings.push({ page: "spellcasting", level: "note", text: "Concentration on an instantaneous spell holds nothing." });
+    findings.push({ page: "spellcasting", level: "note", text: "Concentration on an instantaneous spell holds nothing.", message: { key: "Concentration on an instantaneous spell holds nothing." } });
   }
   if (level === 0 && spell.higherLevel?.trim()) {
-    findings.push({ page: "spellcasting", level: "note", text: "Cantrips scale with caster level, not slot level; the engine ignores at-higher-levels text on one." });
+    findings.push({ page: "spellcasting", level: "note", text: "Cantrips scale with caster level, not slot level; the engine ignores at-higher-levels text on one.", message: { key: "Cantrips scale with caster level, not slot level; the engine ignores at-higher-levels text on one." } });
   }
   if (rules.restVariant === "gritty" && level >= 6) {
-    findings.push({ page: "spellcasting", level: "note", text: "Under gritty realism a long rest is a week; a level 6+ slot comes back once a week." });
+    findings.push({ page: "spellcasting", level: "note", text: "Under gritty realism a long rest is a week; a level 6+ slot comes back once a week.", message: { key: "Under gritty realism a long rest is a week; a level 6+ slot comes back once a week." } });
   }
   return findings;
 }
@@ -387,7 +411,7 @@ function monsterFindings(monster: MonsterDraft, rules: Partial<VariantRules>): F
   const findings: Finding[] = [];
   for (const attack of monster.stats.attacks) {
     if (!isValidExpression(attack.damage.replace(/\s+/g, ""))) {
-      findings.push({ page: "monster-statistics", level: "error", text: `${attack.name}: "${attack.damage}" is not damage the table can roll.` });
+      findings.push({ page: "monster-statistics", level: "error", text: `${attack.name}: "${attack.damage}" is not damage the table can roll.`, message: { key: "{attack}: \"{invalidDamage}\" is not damage the table can roll.", vars: { attack: String(attack.name), invalidDamage: String(attack.damage) } } });
     }
   }
   if (findings.length) {
@@ -399,14 +423,14 @@ function monsterFindings(monster: MonsterDraft, rules: Partial<VariantRules>): F
     findings.push({
       page: "monster-statistics",
       level: "warn",
-      text: `Rated CR ${crLabel(monster.stats.cr)}, but the numbers support CR ${crLabel(derived.cr)}. The encounter budget will believe the rating.`,
+      text: `Rated CR ${crLabel(monster.stats.cr)}, but the numbers support CR ${crLabel(derived.cr)}. The encounter budget will believe the rating.`, message: { key: "Rated CR {rated}, but the numbers support CR {calculated}. The encounter budget will believe the rating.", vars: { rated: String(crLabel(monster.stats.cr)), calculated: String(crLabel(derived.cr)) } },
     });
   }
   if (!monster.stats.attacks.length && !monster.extraDamagePerRound) {
-    findings.push({ page: "monster-statistics", level: "note", text: "No attacks and no extra damage per round: the engine will have this monster do nothing on its turn." });
+    findings.push({ page: "monster-statistics", level: "note", text: "No attacks and no extra damage per round: the engine will have this monster do nothing on its turn.", message: { key: "No attacks and no extra damage per round: the engine will have this monster do nothing on its turn." } });
   }
   if (rules.criticalFumbles && monster.stats.attacks.length >= 4) {
-    findings.push({ page: "monster-statistics", level: "note", text: "This table fumbles on a natural 1; a monster with four attacks a round will fumble often." });
+    findings.push({ page: "monster-statistics", level: "note", text: "This table fumbles on a natural 1; a monster with four attacks a round will fumble often.", message: { key: "This table fumbles on a natural 1; a monster with four attacks a round will fumble often." } });
   }
   return findings;
 }
@@ -415,7 +439,7 @@ function mapFindings(map: MapDraft): Finding[] {
   const findings: Finding[] = [];
   const { terrain, width, height } = map;
   if (terrain.length !== width * height) {
-    return [{ level: "error", text: "The terrain does not match the map's size." }];
+    return [{ level: "error", text: "The terrain does not match the map's size.", message: { key: "The terrain does not match the map's size." } }];
   }
   // Every open tile grouped by what it can reach. The largest group is the
   // field; anything else is somewhere nobody can walk to.
@@ -455,22 +479,22 @@ function mapFindings(map: MapDraft): Finding[] {
     }
   }
   if (!groups.length) {
-    return [{ level: "error", text: "There is nowhere to stand: the map is solid." }];
+    return [{ level: "error", text: "There is nowhere to stand: the map is solid.", message: { key: "There is nowhere to stand: the map is solid." } }];
   }
   groups.sort((a, b) => b - a);
   const stranded = groups.slice(1).reduce((sum, size) => sum + size, 0);
   if (stranded) {
     findings.push({
       level: "warn",
-      text: `${stranded} open tile${stranded === 1 ? "" : "s"} in ${groups.length - 1} sealed pocket${groups.length - 1 === 1 ? "" : "s"} nobody can reach. Cut a door, or fill them in.`,
+      text: `${stranded} open tile${stranded === 1 ? "" : "s"} in ${groups.length - 1} sealed pocket${groups.length - 1 === 1 ? "" : "s"} nobody can reach. Cut a door, or fill them in.`, message: { key: "Unreachable open tiles: {tiles}. Sealed pockets: {pockets}. Cut a door, or fill them in.", vars: { tiles: stranded, pockets: groups.length - 1 } },
     });
   }
   if (map.ambient === "dark" && !map.lights.length) {
-    findings.push({ level: "note", text: "Dark, with no lights: only carried torches will show anything." });
+    findings.push({ level: "note", text: "Dark, with no lights: only carried torches will show anything.", message: { key: "Dark, with no lights: only carried torches will show anything." } });
   }
   const doors = [...terrain].filter((ch) => ch === TERRAIN.door).length;
   if (groups.length === 1 && !doors && open < width * height * 0.5) {
-    findings.push({ level: "note", text: "Rooms and corridors, but no doors anywhere." });
+    findings.push({ level: "note", text: "Rooms and corridors, but no doors anywhere.", message: { key: "Rooms and corridors, but no doors anywhere." } });
   }
   return findings;
 }

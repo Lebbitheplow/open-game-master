@@ -24,23 +24,23 @@ export function featFindings(name: string, data: Data): Finding[] {
   const out: Finding[] = [];
   const desc = String(data.desc ?? "").trim();
   if (data.runsAs) {
-    out.push({ level: "note", text: `Runs at the table as ${String(data.runsAs)}: the server applies its rules under the name ${name || "this feat"}.` });
+    out.push({ level: "note", text: `Runs at the table as ${String(data.runsAs)}: the server applies its rules under the name ${name || "this feat"}.`, message: { key: "Runs at the table as {publishedFeat}: the server applies its rules under the name {authorName}.", vars: { publishedFeat: String(data.runsAs), authorName: name || "" } } });
   } else if (!desc) {
-    out.push({ level: "warn", text: "No text and nothing it runs as: the table reads a feat by its words, so this one grants nothing." });
+    out.push({ level: "warn", text: "No text and nothing it runs as: the table reads a feat by its words, so this one grants nothing.", message: { key: "No text and nothing it runs as: the table reads a feat by its words, so this one grants nothing." } });
   }
   // What the builder hands out from the words (src/lib/srd/feat-grant-text.ts),
   // so a homebrew feat's grants are seen before a player takes it.
   const grants = desc ? featGrantWords(desc) : [];
   if (grants.length) {
-    out.push({ level: "note", text: `From its words the builder grants: ${grants.join("; ")}.` });
+    out.push({ level: "note", text: `From its words the builder grants: ${grants.join("; ")}.`, message: { key: "From its words the builder grants: {grants}.", vars: { grants: String(grants.join("; ")) } } });
   } else if (desc && !data.runsAs) {
     out.push({
       level: "note",
-      text: "Nothing in its words is a grant the builder hands out, so the GM runs it. Written as the books write them (\"Increase your Dexterity by 1\", \"You gain proficiency in the Stealth skill\", \"You learn two languages of your choice\"), the builder grants them; or pick a published feat it runs as.",
+      text: "Nothing in its words is a grant the builder hands out, so the GM runs it. Written as the books write them (\"Increase your Dexterity by 1\", \"You gain proficiency in the Stealth skill\", \"You learn two languages of your choice\"), the builder grants them; or pick a published feat it runs as.", message: { key: "Nothing in its words is a grant the builder hands out, so the GM runs it. Written as the books write them (\"Increase your Dexterity by 1\", \"You gain proficiency in the Stealth skill\", \"You learn two languages of your choice\"), the builder grants them; or pick a published feat it runs as." },
     });
   }
   if (/\b(?:increase|raise)s?\b[^.]*\bby 2\b/i.test(desc) && featAbilityIncreaseFrom(desc) === null) {
-    out.push({ level: "warn", text: "Raises a score by 2: an SRD feat that raises a score raises it by 1 (a feat is chosen in place of the +2 of an Ability Score Improvement)." });
+    out.push({ level: "warn", text: "Raises a score by 2: an SRD feat that raises a score raises it by 1 (a feat is chosen in place of the +2 of an Ability Score Improvement).", message: { key: "Raises a score by 2: an SRD feat that raises a score raises it by 1 (a feat is chosen in place of the +2 of an Ability Score Improvement)." } });
   }
   return out;
 }
@@ -51,18 +51,18 @@ export function backgroundFindings(data: Data): Finding[] {
   const grants = rec(data.grants);
   const skills = parsed.skills.length + (parsed.skillChoice?.count ?? 0);
   if (skills !== 2) {
-    out.push({ level: "warn", text: `Grants ${skills} skill${skills === 1 ? "" : "s"}: every SRD background grants exactly two.` });
+    out.push({ level: "warn", text: `Grants ${skills} skill${skills === 1 ? "" : "s"}: every SRD background grants exactly two.`, message: { key: "Grants {count} skill: every SRD background grants exactly two.", plural: "Grants {count} skills: every SRD background grants exactly two.", vars: { count: skills } } });
   }
   const extras = parsed.tools.length + parsed.languages + parsed.knownLanguages.length;
   if (extras !== 2) {
-    out.push({ level: "note", text: `${extras} tools and languages between them: an SRD background gives two.` });
+    out.push({ level: "note", text: `${extras} tools and languages between them: an SRD background gives two.`, message: { key: "{count} tools and languages between them: an SRD background gives two.", vars: { count: String(extras) } } });
   }
   if (!String(data.feature ?? "").trim()) {
-    out.push({ level: "note", text: "No feature: every SRD background names one (the Acolyte's Shelter of the Faithful)." });
+    out.push({ level: "note", text: "No feature: every SRD background names one (the Acolyte's Shelter of the Faithful).", message: { key: "No feature: every SRD background names one (the Acolyte's Shelter of the Faithful)." } });
   }
   const purse = num(grants.purse);
   if (purse > 25) {
-    out.push({ level: "note", text: `Starts with ${purse} gp: SRD backgrounds start with 5 to 25.` });
+    out.push({ level: "note", text: `Starts with ${purse} gp: SRD backgrounds start with 5 to 25.`, message: { key: "Starts with {gold} gp: SRD backgrounds start with 5 to 25.", vars: { gold: String(purse) } } });
   }
   return out;
 }
@@ -74,22 +74,22 @@ export function speciesFindings(data: Data): Finding[] {
   const chosen = parsed.asiChoice ? asiPickTotal(parsed.asiChoice) : 0;
   const biggest = Math.max(0, ...Object.values(parsed.asi).map((value) => value ?? 0), parsed.asiChoice ? asiPickMost(parsed.asiChoice) : 0);
   if (biggest > 2) {
-    out.push({ level: "warn", text: `Raises one score by ${biggest}: no SRD race raises a score by more than 2.` });
+    out.push({ level: "warn", text: `Raises one score by ${biggest}: no SRD race raises a score by more than 2.`, message: { key: "Raises one score by {increase}: no SRD race raises a score by more than 2.", vars: { increase: String(biggest) } } });
   }
   if (fixed + chosen > 6) {
-    out.push({ level: "warn", text: `+${fixed + chosen} to scores in all: the human's +1 to every score (+6) is the most any SRD race gives.` });
+    out.push({ level: "warn", text: `+${fixed + chosen} to scores in all: the human's +1 to every score (+6) is the most any SRD race gives.`, message: { key: "+{bonus} to scores in all: the human's +1 to every score (+6) is the most any SRD race gives.", vars: { bonus: String(fixed + chosen) } } });
   } else if (fixed + chosen < 2) {
-    out.push({ level: "note", text: `+${fixed + chosen} to scores in all: SRD races give +3 (the human +6).` });
+    out.push({ level: "note", text: `+${fixed + chosen} to scores in all: SRD races give +3 (the human +6).`, message: { key: "+{bonus} to scores in all: SRD races give +3 (the human +6).", vars: { bonus: String(fixed + chosen) } } });
   }
   if (parsed.speed < 25 || parsed.speed > 35) {
-    out.push({ level: "note", text: `Walks ${parsed.speed} feet: SRD races walk 25 to 35.` });
+    out.push({ level: "note", text: `Walks ${parsed.speed} feet: SRD races walk 25 to 35.`, message: { key: "Walks {speed} feet: SRD races walk 25 to 35.", vars: { speed: String(parsed.speed) } } });
   }
   if (parsed.size && parsed.size !== "Small" && parsed.size !== "Medium") {
-    out.push({ level: "warn", text: `${parsed.size}: the SRD's playable races are Small or Medium, and the engines treat any other size as Medium for a character.` });
+    out.push({ level: "warn", text: `${parsed.size}: the SRD's playable races are Small or Medium, and the engines treat any other size as Medium for a character.`, message: { key: "{size}: the SRD's playable races are Small or Medium, and the engines treat any other size as Medium for a character.", vars: { size: String(parsed.size) } } });
   }
   const skills = (parsed.skills?.length ?? 0) + (parsed.skillChoice?.count ?? 0);
   if (skills > 2) {
-    out.push({ level: "note", text: `Grants ${skills} skills: the most any SRD race grants is two (the half-elf's Skill Versatility).` });
+    out.push({ level: "note", text: `Grants ${skills} skills: the most any SRD race grants is two (the half-elf's Skill Versatility).`, message: { key: "Grants {count} skills: the most any SRD race grants is two (the half-elf's Skill Versatility).", vars: { count: String(skills) } } });
   }
   // The table reads a resistance from a trait's name, or from a sentence
   // that states it outright; one that holds only some of the time is not
@@ -97,7 +97,7 @@ export function speciesFindings(data: Data): Finding[] {
   for (const { trait, types } of unreadResistances(String(data.traits ?? ""))) {
     out.push({
       level: "warn",
-      text: `${trait} says it resists ${types.join(" and ")} damage, but not in a sentence the table reads as always true: pick it under "Add a resistance", or call the trait "${types.map((type) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`).join(" and ")} Resistance".`,
+      text: `${trait} says it resists ${types.join(" and ")} damage, but not in a sentence the table reads as always true: pick it under "Add a resistance", or call the trait "${types.map((type) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`).join(" and ")} Resistance".`, message: { key: "{trait} says it resists {damageTypes} damage, but not in a sentence the table reads as always true: pick it under \"Add a resistance\", or call the trait \"{example} Resistance\".", vars: { trait: String(trait), damageTypes: String(types.join(" and ")), example: String(types.map((type) => `${type.charAt(0).toUpperCase()}${type.slice(1)}`).join(" and ")) } },
     });
   }
   // A trait the table reads only by a heading it knows; one written another
@@ -105,7 +105,7 @@ export function speciesFindings(data: Data): Finding[] {
   for (const { name } of unreadTraitLines(String(data.traits ?? ""))) {
     out.push({
       level: "warn",
-      text: `"${name}" reads like a trait, but the table does not see it as one: begin its paragraph with the name in bold and a full stop, as **${name}.**`,
+      text: `"${name}" reads like a trait, but the table does not see it as one: begin its paragraph with the name in bold and a full stop, as **${name}.**`, message: { key: "\"{trait}\" reads like a trait, but the table does not see it as one: begin its paragraph with the name in bold and a full stop, as **{example}.**", vars: { trait: String(name), example: String(name) } },
     });
   }
   out.push(...speciesChoiceFindings(data, parsed.asi));
@@ -130,26 +130,26 @@ function speciesChoiceFindings(data: Data, fixedAsi: Partial<Record<string, numb
   if (speciesHoldsTrait({ traitNames: held }, "draconic ancestry")) {
     out.push({
       level: "error",
-      text: "This species already asks for a published dragon through its Draconic Ancestry trait. Rename that trait (Draconic Heritage, say) or remove the player's choice.",
+      text: "This species already asks for a published dragon through its Draconic Ancestry trait. Rename that trait (Draconic Heritage, say) or remove the player's choice.", message: { key: "This species already asks for a published dragon through its Draconic Ancestry trait. Rename that trait (Draconic Heritage, say) or remove the player's choice." },
     });
   }
   const heldKeys = new Set(held.map(textKey));
   if (heldKeys.has(textKey(group.label))) {
-    out.push({ level: "warn", text: `The choice is called ${group.label}, as a trait of the species is: the sheet would hold both, and read them as one.` });
+    out.push({ level: "warn", text: `The choice is called ${group.label}, as a trait of the species is: the sheet would hold both, and read them as one.`, message: { key: "The choice is called {choice}, as a trait of the species is: the sheet would hold both, and read them as one.", vars: { choice: String(group.label) } } });
   }
   const resisted = new Set(resistedByTraits(traits));
   for (const option of group.options) {
     if (heldKeys.has(textKey(option.name))) {
-      out.push({ level: "warn", text: `${option.name} is named as a trait of the species is: call the option something of its own.` });
+      out.push({ level: "warn", text: `${option.name} is named as a trait of the species is: call the option something of its own.`, message: { key: "{label} is named as a trait of the species is: call the option something of its own.", vars: { label: String(option.name) } } });
     }
     const twice = (option.resistances ?? []).filter((type) => resisted.has(type));
     if (twice.length) {
-      out.push({ level: "warn", text: `${option.name} resists ${twice.join(" and ")}, which the species already resists: the pick adds nothing there.` });
+      out.push({ level: "warn", text: `${option.name} resists ${twice.join(" and ")}, which the species already resists: the pick adds nothing there.`, message: { key: "{label} resists {damageTypes}, which the species already resists: the pick adds nothing there.", vars: { label: String(option.name), damageTypes: String(twice.join(" and ")) } } });
     }
     for (const [ability, value] of Object.entries(option.asi ?? {})) {
       const total = (fixedAsi[ability] ?? 0) + (value ?? 0);
       if (total > 2) {
-        out.push({ level: "warn", text: `${option.name} raises ${ABILITY_NAMES[ability] ?? ability} by ${total} with the species' own: no SRD race raises a score by more than 2.` });
+        out.push({ level: "warn", text: `${option.name} raises ${ABILITY_NAMES[ability] ?? ability} by ${total} with the species' own: no SRD race raises a score by more than 2.`, message: { key: "{label} raises {ability} by {amount} with the species' own: no SRD race raises a score by more than 2.", vars: { label: String(option.name), ability: String(ABILITY_NAMES[ability] ?? ability), amount: String(total) } } });
       }
     }
   }
@@ -158,10 +158,10 @@ function speciesChoiceFindings(data: Data, fixedAsi: Partial<Record<string, numb
   if (speciesHoldsTrait({ traitNames: held }, "breath weapon")) {
     const without = group.options.filter((option) => !option.breath);
     if (!without.length) {
-      out.push({ level: "note", text: "Every option sets a breath, so the Breath Weapon trait is only its description now." });
+      out.push({ level: "note", text: "Every option sets a breath, so the Breath Weapon trait is only its description now.", message: { key: "Every option sets a breath, so the Breath Weapon trait is only its description now." } });
     }
     for (const option of without) {
-      out.push({ level: "note", text: `${option.name} sets no breath: its Breath Weapon deals untyped damage against a Dexterity save.` });
+      out.push({ level: "note", text: `${option.name} sets no breath: its Breath Weapon deals untyped damage against a Dexterity save.`, message: { key: "{label} sets no breath: its Breath Weapon deals untyped damage against a Dexterity save.", vars: { label: String(option.name) } } });
     }
   }
   return out;
@@ -210,7 +210,7 @@ export function subclassFindings(data: Data): Finding[] {
   const levels = Object.keys(rec(data.levels)).map(Number).filter((level) => Number.isFinite(level));
   const first = subclassLevelFor(classId);
   if (first !== null && levels.some((level) => level < first)) {
-    out.push({ level: "warn", text: `A feature before ${first}${first === 1 ? "st" : first === 2 ? "nd" : first === 3 ? "rd" : "th"} level: a ${classId} takes their subclass at ${first}, so it is never granted.` });
+    out.push({ level: "warn", text: `A feature before ${first}${first === 1 ? "st" : first === 2 ? "nd" : first === 3 ? "rd" : "th"} level: a ${classId} takes their subclass at ${first}, so it is never granted.`, message: { key: "A feature before level {level}: the {className} takes a subclass at level {level}, so this feature is never granted.", vars: { level: first, className: classId } } });
   }
   // The levels the class's published subclasses grant at.
   const published = subclassNamesFor(classId)[0];
@@ -226,11 +226,11 @@ export function subclassFindings(data: Data): Finding[] {
     ].sort((a, b) => a - b);
     const missing = subclassLevels.filter((level) => !levels.includes(level));
     if (missing.length && levels.length) {
-      out.push({ level: "note", text: `${classId.charAt(0).toUpperCase()}${classId.slice(1)} subclasses grant features at ${subclassLevels.join(", ")}; this one has none at ${missing.join(", ")}.` });
+      out.push({ level: "note", text: `${classId.charAt(0).toUpperCase()}${classId.slice(1)} subclasses grant features at ${subclassLevels.join(", ")}; this one has none at ${missing.join(", ")}.`, message: { key: "{className} subclasses grant features at {levels}. This one has none at {missing}.", vars: { className: classId, levels: subclassLevels.join(", "), missing: missing.join(", ") } } });
     }
   }
   if (!levels.length) {
-    out.push({ level: "warn", text: "No features: a character who takes it is granted nothing." });
+    out.push({ level: "warn", text: "No features: a character who takes it is granted nothing.", message: { key: "No features: a character who takes it is granted nothing." } });
   }
   // Its player's choices (issue #833): one made before the subclass is taken
   // is never asked, and an element nothing reads is words for the GM.
@@ -241,11 +241,11 @@ export function subclassFindings(data: Data): Finding[] {
     const label = String(choice.label ?? "").trim() || "A choice";
     const at = num(choice.level) || 1;
     if (first !== null && at < first) {
-      out.push({ level: "warn", text: `${label} is chosen at level ${at}: a ${classId} takes their subclass at ${first}, so it is asked then.` });
+      out.push({ level: "warn", text: `${label} is chosen at level ${at}: a ${classId} takes their subclass at ${first}, so it is asked then.`, message: { key: "{choice} is chosen at level {level}: a {className} takes their subclass at {subclassLevel}, so it is asked then.", vars: { choice: String(label), level: String(at), className: String(classId), subclassLevel: String(first) } } });
     }
     const elements = (Array.isArray(choice.options) ? (choice.options as Data[]) : []).filter((option) => String(option.damageType ?? ""));
     if (elements.length && !readsElement) {
-      out.push({ level: "note", text: `${label}'s options name an element; Elemental Affinity reads it, and this subclass has no such feature, so the element is words for the GM.` });
+      out.push({ level: "note", text: `${label}'s options name an element; Elemental Affinity reads it, and this subclass has no such feature, so the element is words for the GM.`, message: { key: "{label}'s options name an element; Elemental Affinity reads it, and this subclass has no such feature, so the element is words for the GM.", vars: { label: String(label) } } });
     }
   }
   return out;
@@ -259,29 +259,29 @@ export function hazardFindings(data: Data): Finding[] {
     const save = rec(block.save);
     const dc = num(save.dc);
     if (dc > 20) {
-      out.push({ level: "warn", text: `DC ${dc}: beyond the SRD's deadly band (16 to 20).` });
+      out.push({ level: "warn", text: `DC ${dc}: beyond the SRD's deadly band (16 to 20).`, message: { key: "DC {dc}: beyond the SRD's deadly band (16 to 20).", vars: { dc: String(dc) } } });
     } else if (dc) {
-      out.push({ level: "note", text: `DC ${dc}: ${dc <= 11 ? "a setback (10 to 11)" : dc <= 15 ? "dangerous (12 to 15)" : "deadly (16 to 20)"} by the SRD's trap table.` });
+      out.push({ level: "note", text: `DC ${dc}: ${dc <= 11 ? "a setback (10 to 11)" : dc <= 15 ? "dangerous (12 to 15)" : "deadly (16 to 20)"} by the SRD's trap table.`, message: { key: "DC {dc}: {severity} by the SRD's trap table.", vars: { dc: String(dc), severity: String(dc <= 11 ? "a setback (10 to 11)" : dc <= 15 ? "dangerous (12 to 15)" : "deadly (16 to 20)") } } });
     }
     if (num(block.attackBonus) > 12) {
-      out.push({ level: "warn", text: `+${num(block.attackBonus)} to hit: beyond the SRD's deadly band (+9 to +12).` });
+      out.push({ level: "warn", text: `+${num(block.attackBonus)} to hit: beyond the SRD's deadly band (+9 to +12).`, message: { key: "+{bonus} to hit: beyond the SRD's deadly band (+9 to +12).", vars: { bonus: String(num(block.attackBonus)) } } });
     }
     if (!save.ability && block.attackBonus === undefined && !num(block.fallFeet) && !arr(block.hit).length && !arr(block.conditionsAlways).length) {
-      out.push({ level: "warn", text: "It does nothing when sprung: give it a save, an attack, a fall or damage." });
+      out.push({ level: "warn", text: "It does nothing when sprung: give it a save, an attack, a fall or damage.", message: { key: "It does nothing when sprung: give it a save, an attack, a fall or damage." } });
     }
   } else if (kind === "poison") {
     if (num(block.dc) > 20) {
-      out.push({ level: "note", text: `DC ${num(block.dc)}: the SRD's strongest poison (Purple Worm) is DC 19.` });
+      out.push({ level: "note", text: `DC ${num(block.dc)}: the SRD's strongest poison (Purple Worm) is DC 19.`, message: { key: "DC {dc}: the SRD's strongest poison (Purple Worm) is DC 19.", vars: { dc: String(num(block.dc)) } } });
     }
     if (!block.damage && !arr(block.conditions).length) {
-      out.push({ level: "warn", text: "No damage and no condition: a failed save costs nothing." });
+      out.push({ level: "warn", text: "No damage and no condition: a failed save costs nothing.", message: { key: "No damage and no condition: a failed save costs nothing." } });
     }
   } else if (kind === "disease") {
     if (!block.rest && !block.runsAs) {
-      out.push({ level: "note", text: "No save after a long rest: only magic (lesser restoration) ends it." });
+      out.push({ level: "note", text: "No save after a long rest: only magic (lesser restoration) ends it.", message: { key: "No save after a long rest: only magic (lesser restoration) ends it." } });
     }
     if (num(block.exhaustion) >= 3) {
-      out.push({ level: "warn", text: `${num(block.exhaustion)} levels of exhaustion at once: at 3 a character has disadvantage on attacks and saves, and the SRD's diseases give 1.` });
+      out.push({ level: "warn", text: `${num(block.exhaustion)} levels of exhaustion at once: at 3 a character has disadvantage on attacks and saves, and the SRD's diseases give 1.`, message: { key: "{levels} levels of exhaustion at once: at 3 a character has disadvantage on attacks and saves, and the SRD's diseases give 1.", vars: { levels: String(num(block.exhaustion)) } } });
     }
   }
   return out;
@@ -292,26 +292,26 @@ export function classFindings(data: Data): Finding[] {
   const out: Finding[] = [];
   const saves = Array.isArray(data.saves) ? (data.saves as string[]) : [];
   if (saves.length !== 2) {
-    out.push({ level: "error", text: "A class is proficient in two saving throws: pick two different abilities." });
+    out.push({ level: "error", text: "A class is proficient in two saving throws: pick two different abilities.", message: { key: "A class is proficient in two saving throws: pick two different abilities." } });
   }
   // Each SRD class pairs a common save (Dexterity, Constitution, Wisdom)
   // with a rarer one.
   const strong = ["dex", "con", "wis"];
   if (saves.length === 2 && saves.every((save) => strong.includes(save))) {
-    out.push({ level: "warn", text: "Two of the three saves that come up most (Dexterity, Constitution, Wisdom): every SRD class takes one of them and one rarer one." });
+    out.push({ level: "warn", text: "Two of the three saves that come up most (Dexterity, Constitution, Wisdom): every SRD class takes one of them and one rarer one.", message: { key: "Two of the three saves that come up most (Dexterity, Constitution, Wisdom): every SRD class takes one of them and one rarer one." } });
   }
   const hitDie = Number(data.hitDie ?? 8);
   const casting = String(data.casterType ?? "none");
   const armor = Array.isArray(data.armor) ? (data.armor as string[]) : [];
   if (casting === "full" && (hitDie >= 10 || armor.includes("heavy"))) {
-    out.push({ level: "warn", text: `A full caster with ${hitDie >= 10 ? `a d${hitDie} hit die` : "heavy armor"}: no SRD full caster has more than a d8 or wears heavy armor without a subclass.` });
+    out.push({ level: "warn", text: `A full caster with ${hitDie >= 10 ? `a d${hitDie} hit die` : "heavy armor"}: no SRD full caster has more than a d8 or wears heavy armor without a subclass.`, message: { key: "A full caster with {training}: no SRD full caster has more than a d8 or wears heavy armor without a subclass.", vars: { training: String(hitDie >= 10 ? `a d${hitDie} hit die` : "heavy armor") } } });
   }
   const skills = rec(data.skillChoices) as { count?: unknown };
   if (Number(skills.count ?? 2) > 4) {
-    out.push({ level: "warn", text: "More than four skill picks: the rogue's four are the most any SRD class gives." });
+    out.push({ level: "warn", text: "More than four skill picks: the rogue's four are the most any SRD class gives.", message: { key: "More than four skill picks: the rogue's four are the most any SRD class gives." } });
   }
   if (!Object.keys(rec(data.levels)).length) {
-    out.push({ level: "warn", text: "No features: a character of this class gains only hit points as they level." });
+    out.push({ level: "warn", text: "No features: a character of this class gains only hit points as they level.", message: { key: "No features: a character of this class gains only hit points as they level." } });
   }
   return out;
 }

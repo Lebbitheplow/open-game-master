@@ -24,6 +24,8 @@ const { describeGround } = await import("../src/lib/dm/gear-tool.ts");
 const { intentRefusal } = await import("../src/lib/dm/intent-check.ts");
 const { planPcAttack } = await import("../src/lib/dm/pc-attack-plan.ts");
 const { handleItemCall } = await import("../src/lib/dm/gear-tool.ts");
+const { listEventsSince } = await import("../src/lib/events.ts");
+const { latestSeq } = await import("../src/lib/db/campaigns.ts");
 
 const GEAR = () => [
   { name: "Chain Mail", qty: 1, equipped: true },
@@ -98,10 +100,16 @@ await test("An attack with a stowed weapon draws it as part of the attack, spend
   await freshFight();
   const [enemy] = world.enemies();
   kit.place(enemy.id, 3, 2);
+  const from = latestSeq(world.campaignId);
   const swing = await kit.swing(fighter.id, enemy.id, [2], { weapon: "Handaxe" });
   assert.equal(swing.ok, true, swing.error);
   assert.equal(row(fighter, "Handaxe").equipped, true);
   assert.ok(budget().interaction, "the draw spent the interaction");
+  // The table is told: unpublished, the player's Hand kept the axe packed
+  // away and offered to draw it again (issue #1430).
+  const sent = listEventsSince(world.campaignId, from, 500).filter((event) => event.type === "sheet_updated" && event.payload.sheet.id === fighter.id).at(-1);
+  assert.ok(sent, "the draw published no sheet");
+  assert.equal(sent.payload.sheet.equipment.find((item) => item.name === "Handaxe")?.equipped, true, "the sheet sent still has the axe packed away");
   // Sword and axe fill the hands: the dagger has no hand to go to.
   const full = await kit.swing(fighter.id, enemy.id, [2], { weapon: "Dagger" });
   assert.equal(full.ok, false);

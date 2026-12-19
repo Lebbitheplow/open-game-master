@@ -13,7 +13,7 @@ import { translate } from "@/lib/messages-logic";
 
 // The tool refusals read the model's protocol: pinned English.
 const enT = (key: string, vars?: Record<string, string | number>) => translate("en", key, vars);
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import type { CharacterSheet, FullPatchSheetInput } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { notCarried } from "@/lib/dm/item-logic";
 import { isTableGearName } from "@/lib/db/homebrew";
@@ -90,6 +90,17 @@ function publishParty(campaignId: string, party: ReturnType<typeof getParty>) {
   publishPersisted(campaignId, "party_updated", { party });
 }
 
+// A sheet the stash or the banked experience changed, told to the table:
+// the party_updated beside it carries the party alone, so the player's pack,
+// purse and experience stayed as they were until another sheet change came
+// (issue #1430).
+function saveSheet(campaignId: string, sheetId: string, patch: FullPatchSheetInput) {
+  const updated = patchSheet(sheetId, patch);
+  if (updated) {
+    publishPersisted(campaignId, "sheet_updated", { sheet: updated });
+  }
+}
+
 function resolve(
   id: string | undefined,
   sheets: CharacterSheet[],
@@ -152,7 +163,7 @@ export function handlePartyStash(
       if ("error" in added) {
         return added;
       }
-      patchSheet(fresh.id, { equipment: taken.equipment });
+      saveSheet(campaign.id, fresh.id, { equipment: taken.equipment });
       const party = updateParty(campaign.id, (current) => ({ ...current, inventory: added.inventory }));
       publishParty(campaign.id, party);
       tableNote(campaign, `${fresh.name} puts ${taken.item.name}${taken.removed > 1 ? ` x${taken.removed}` : ""} in the party's pack.`, "cue-bell");
@@ -178,7 +189,7 @@ export function handlePartyStash(
     if (tooHeavy) {
       return { ...tooHeavy, error: `${tooHeavy.error} It stays in the party's pack.` };
     }
-    patchSheet(fresh.id, { equipment: granted.equipment });
+    saveSheet(campaign.id, fresh.id, { equipment: granted.equipment });
     const next = updateParty(campaign.id, (current) => ({ ...current, inventory: taken.inventory }));
     publishParty(campaign.id, next);
     tableNote(campaign, `${fresh.name} takes ${taken.item.name}${taken.removed > 1 ? ` x${taken.removed}` : ""} from the party's pack.`, "cue-bell");
@@ -205,7 +216,7 @@ export function handlePartyStash(
         refused: "rules",
       };
     }
-    patchSheet(fresh.id, { gold: change.purse.gold, copper: change.purse.copper });
+    saveSheet(campaign.id, fresh.id, { gold: change.purse.gold, copper: change.purse.copper });
     const party = updateParty(campaign.id, (current) => ({
       ...current,
       copper: current.copper + copper,
@@ -220,7 +231,7 @@ export function handlePartyStash(
     return { error: `The common purse holds ${formatCopper(party.copper)}.`, refused: "rules" };
   }
   const change = addCopper({ gold: fresh.gold, copper: fresh.copper }, copper);
-  patchSheet(fresh.id, { gold: change.purse.gold, copper: change.purse.copper });
+  saveSheet(campaign.id, fresh.id, { gold: change.purse.gold, copper: change.purse.copper });
   const next = updateParty(campaign.id, (current) => ({
     ...current,
     copper: Math.max(0, current.copper - copper),
@@ -247,7 +258,7 @@ export function payOutBankedXp(
   }
   const split = splitBankedXp(party.bankedXp, targets.length);
   targets.forEach((sheet, index) => {
-    patchSheet(sheet.id, { xp: sheet.xp + split.each[index] });
+    saveSheet(campaign.id, sheet.id, { xp: sheet.xp + split.each[index] });
   });
   const next = updateParty(campaign.id, (current) => ({ ...current, bankedXp: 0 }));
   publishParty(campaign.id, next);

@@ -169,7 +169,7 @@ export function RealmSettings({
             <input
               value={draft.name ?? realm.name}
               maxLength={80}
-              placeholder={realm.id === "" ? t("Home") : undefined}
+              placeholder={realm.id === "" ? t("Home", { context: "realm.home" }) : undefined}
               onChange={(event) => setDraft({ ...draft, name: event.target.value })}
               onBlur={() => {
                 if (draft.name !== undefined && draft.name.trim() !== realm.name) {

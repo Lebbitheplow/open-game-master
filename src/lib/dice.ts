@@ -378,6 +378,25 @@ function rollTerms(expression: string, rng: DieRng, options: EntryOptions): Roll
   return result;
 }
 
+// The advantage a roll was made with: the one its site says, which is the
+// resolver's merged state (src/lib/dm/rolls.ts), else what its own d20 term
+// says: two d20s or more keeping the highest is advantage, keeping the
+// lowest disadvantage, a lone d20 neither. A site that said nothing stored
+// "none" for dice that were two d20s kept high: a Glazed Blade's advantage on
+// a haggle went on record as none (issue #1416). The term alone cannot tell
+// a luck point's extra die from advantage, so a site that knows says.
+export function rolledAdvantage(expression: string, said?: Advantage): Advantage {
+  if (said) {
+    return said;
+  }
+  // The engine writes its keeps in lower case (d20Expression).
+  const term = /^\s*(\d*)d20(?:k([hl])1)?/.exec(expression);
+  if (!term || Number(term[1] || 1) < 2 || !term[2]) {
+    return "none";
+  }
+  return term[2] === "h" ? "advantage" : "disadvantage";
+}
+
 // Canonical d20 test expression for checks, saves, and attacks.
 // Advantage rolls 2d20 keep highest; disadvantage keeps lowest.
 export function d20Expression(modifier: number, advantage: Advantage = "none") {

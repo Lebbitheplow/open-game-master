@@ -4,9 +4,9 @@ import { configValue, getGlobalConfig } from "@/lib/app-config";
 import { imageSize, pixelBudget, sniffImage } from "@/lib/image-format";
 import { turnMaskPng } from "@/lib/image-models/turn-mask";
 import { scheduleImageVariants } from "@/lib/image-variants";
-import { ANY_CHECKPOINT, CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
+import { CHECKPOINT_PRESET, comfyModel } from "@/lib/image-models/catalog";
 import {
-  checkpointModel,
+  checkpointSettings,
   curateModels,
   hardwareProfile,
   pictureCheckpoints,
@@ -22,6 +22,7 @@ import { readComfyFiles } from "@/lib/setup/discovery-logic";
 import type { AspectPreset, GeneratedImage, ImageMode } from "@/lib/types";
 import { recordMediaFile } from "@/lib/media-access";
 import { asciiSlugOf } from "@/lib/language/text-logic";
+import { paintBesideStoryteller } from "@/lib/comfy-beside-storyteller";
 
 // First-party ComfyUI backend: the app submits a text-to-image workflow over
 // ComfyUI's HTTP API and saves the result exactly like the FLUX worker does.
@@ -320,7 +321,7 @@ const NO_PICTURE = "ComfyUI finished without producing an image.";
 // The model a picture is painted with and the files this ComfyUI has for it.
 // A catalog model paints every campaign's pictures; otherwise each campaign's
 // checkpoint does, with the catalog's settings for it when the catalog knows
-// that checkpoint.
+// that checkpoint, or the few-step ones its name asks for.
 async function modelToPaintWith(url: string, givenCheckpoint: string | undefined): Promise<{ model: ComfyModel; files: ModelFiles }> {
   const catalogModel = chosenComfyModel();
   const checkpoint = (givenCheckpoint || "").trim();
@@ -349,7 +350,7 @@ async function modelToPaintWith(url: string, givenCheckpoint: string | undefined
   if (listed && !listed.includes(checkpoint)) {
     throw new Error(`ComfyUI has no checkpoint named ${checkpoint}. Add it to ComfyUI's models/checkpoints folder, or pick another model in Admin > Images.`);
   }
-  const model = checkpointModel(checkpoint) ?? ANY_CHECKPOINT;
+  const model = checkpointSettings(checkpoint);
   return { model, files: { [(model.graph.load as { checkpoint: string }).checkpoint]: checkpoint } };
 }
 
@@ -428,34 +429,50 @@ async function historyEntry(url: string, jobId: string): Promise<HistoryEntry | 
   }
 }
 
+// The picture a job's history entry lists, or none while it is still being
+// painted. A job that failed, or finished with nothing, is thrown as that.
+function listedPicture(entry: HistoryEntry): ListedPicture | undefined {
+  if (entry.status?.status_str === "error") {
+    throw new Error("ComfyUI failed to run the workflow. Check the ComfyUI console: it is usually a missing model file or out-of-memory.");
+  }
+  let pictures: ListedPicture[] = [];
+  for (const output of Object.values(entry.outputs || {})) {
+    pictures = pictures.concat(output.images || []);
+  }
+  if (pictures.length) {
+    const named = pictures.find((picture) => picture.filename);
+    if (!named?.filename) {
+      throw new Error(NO_PICTURE);
+    }
+    return named;
+  }
+  if (entry.status?.completed) {
+    throw new Error(NO_PICTURE);
+  }
+  return undefined;
+}
+
 // Asks the history until the job has a picture to fetch, has failed, or has
-// run out of time.
-async function finishedPicture(url: string, jobId: string, deadline: number): Promise<ListedPicture> {
+// run out of time. Null when `givesWay` said to stop waiting on it: a job
+// that is done is taken first, so a finished picture is never thrown away.
+async function finishedPicture(
+  url: string,
+  jobId: string,
+  deadline: number,
+  givesWay?: () => Promise<boolean>,
+): Promise<ListedPicture | null> {
   for (;;) {
     if (Date.now() > deadline) {
       throw new Error("ComfyUI generation timed out. Check the ComfyUI queue and try again.");
     }
     await sleep(BETWEEN_POLLS_MS);
     const entry = await historyEntry(url, jobId);
-    if (!entry) {
-      continue;
+    const picture = entry && listedPicture(entry);
+    if (picture) {
+      return picture;
     }
-    if (entry.status?.status_str === "error") {
-      throw new Error("ComfyUI failed to run the workflow. Check the ComfyUI console: it is usually a missing model file or out-of-memory.");
-    }
-    let pictures: ListedPicture[] = [];
-    for (const output of Object.values(entry.outputs || {})) {
-      pictures = pictures.concat(output.images || []);
-    }
-    if (pictures.length) {
-      const named = pictures.find((picture) => picture.filename);
-      if (!named?.filename) {
-        throw new Error(NO_PICTURE);
-      }
-      return named;
-    }
-    if (entry.status?.completed) {
-      throw new Error(NO_PICTURE);
+    if (givesWay && (await givesWay())) {
+      return null;
     }
   }
 }
@@ -477,6 +494,77 @@ async function downloadPicture(url: string, picture: ListedPicture): Promise<Buf
   });
 }
 
+// ---- what src/lib/comfy-beside-storyteller.ts asks of ComfyUI (issue 1403) ----
+
+const CARD_TTL_MS = 5 * 60_000;
+
+declare global {
+  var __odmComfyCards: Map<string, { at: number; device: ComfyDevice }> | undefined;
+}
+
+// The machine a ComfyUI runs on, asked once every few minutes: its card does
+// not change while it runs. Null when it does not say, which is not kept.
+async function comfyDevice(url: string): Promise<ComfyDevice | null> {
+  const cards = (globalThis.__odmComfyCards ??= new Map());
+  const kept = cards.get(url);
+  if (kept && Date.now() - kept.at < CARD_TTL_MS) {
+    return kept.device;
+  }
+  try {
+    const device = await within(ANSWER_MS, async (signal) => {
+      const stats = await comfyFetch(`${url}/system_stats`, { cache: "no-store", signal });
+      if (!stats.ok) {
+        await stats.body?.cancel().catch(() => {});
+        return null;
+      }
+      return readComfyDevice(await readJson<unknown>(stats));
+    });
+    if (device) {
+      cards.set(url, { at: Date.now(), device });
+    }
+    return device;
+  } catch {
+    return null;
+  }
+}
+
+// The ids of the jobs ComfyUI is painting now; none when it does not say.
+async function runningJobs(url: string): Promise<string[]> {
+  try {
+    return await within(ANSWER_MS, async (signal) => {
+      const queue = await comfyFetch(`${url}/queue`, { cache: "no-store", signal });
+      if (!queue.ok) {
+        await queue.body?.cancel().catch(() => {});
+        return [];
+      }
+      const running = (await readJson<{ queue_running?: unknown }>(queue))?.queue_running;
+      return Array.isArray(running)
+        ? running.flatMap((item) => (Array.isArray(item) && typeof item[1] === "string" ? [item[1]] : []))
+        : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
+// A courtesy to ComfyUI that a picture never depends on: it is given a
+// short time, and whatever it answers, or does not, is let go.
+async function tell(url: string, pathname: string, body: unknown): Promise<void> {
+  try {
+    await within(ANSWER_MS, async (signal) => {
+      const answer = await comfyFetch(`${url}${pathname}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+        signal,
+      });
+      await answer.body?.cancel().catch(() => {});
+    });
+  } catch {
+    // Unreachable, slow or misbehaving: the picture's own requests say so.
+  }
+}
+
 export async function generateComfyImage(options: {
   url?: string;
   checkpoint?: string;
@@ -493,7 +581,6 @@ export async function generateComfyImage(options: {
   source?: Buffer;
 }): Promise<GeneratedImage> {
   const url = resolveComfyUrl(options.url);
-  const startedAt = Date.now();
   const { model, files } = await modelToPaintWith(url, options.checkpoint);
 
   const seed = options.seed ?? Math.floor(Math.random() * 2_147_483_647);
@@ -517,8 +604,20 @@ export async function generateComfyImage(options: {
   // "Leave out: blood, wounds" in a positive prompt paints blood and wounds.
   const workflow = buildModelWorkflow(model, { prompt: options.prompt, negative: options.negative, width, height, seed, files, turn });
 
-  const jobId = await queueWorkflow(url, workflow);
-  const bytes = await downloadPicture(url, await finishedPicture(url, jobId, startedAt + PICTURE_MS));
+  // Painted when the storyteller on this machine is quiet, and stopped for a
+  // turn where one card holds both (src/lib/comfy-beside-storyteller.ts).
+  const { picture: listed, began } = await paintBesideStoryteller<ListedPicture>(url, {
+    queue: () => queueWorkflow(url, workflow),
+    finished: (jobId, givesWay) => finishedPicture(url, jobId, Date.now() + PICTURE_MS, givesWay),
+    done: async (jobId) => {
+      const entry = await historyEntry(url, jobId);
+      return entry && listedPicture(entry);
+    },
+    running: () => runningJobs(url),
+    tell: (pathname, body) => tell(url, pathname, body),
+    device: () => comfyDevice(url),
+  });
+  const bytes = await downloadPicture(url, listed);
   // Only a picture is published, and under the name of what it really is.
   const kind = sniffImage(bytes);
   if (!kind) {
@@ -544,7 +643,9 @@ export async function generateComfyImage(options: {
     aspect: options.aspect,
     width,
     height,
-    elapsedSeconds: Math.round((Date.now() - startedAt) / 100) / 10,
+    // The painting itself: a wait for the storyteller beside it, and a
+    // painting stopped for a turn, are not what this model took.
+    elapsedSeconds: Math.round((Date.now() - began) / 100) / 10,
     seed,
     warnings: undefined,
   };

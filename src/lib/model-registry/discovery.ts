@@ -98,11 +98,27 @@ export function listImageModels(baseUrl: string, apiKey: string, paints: (id: st
 
 // Every model a speech server lists: a Whisper service, Speaches, OpenAI.
 // Nothing is left out; the picker narrows what it shows by name.
+//
+// A speech server may keep no list at all: Silero's OpenAI bridge answers
+// /v1/audio/speech and 404s on /v1/models (issue 1434). That is a server
+// that answers with nothing to list, so the model the admin typed is used
+// as it is, never an error that calls the server down.
 export function listSpeechModels(baseUrl: string, apiKey: string): Promise<ModelIdListing> {
-  return listModelIds(baseUrl, apiKey, (json) => readModelIdList(json, () => true));
+  return listModelIds(baseUrl, apiKey, (json) => readModelIdList(json, () => true), speechServerAnswered);
 }
 
-async function listModelIds(baseUrlInput: string, apiKey: string, read: (json: unknown) => string[]): Promise<ModelIdListing> {
+// Whether a speech server's answer to /models means it is up: a list, or a
+// route it does not have (404, 405), which only says it keeps no list.
+export function speechServerAnswered(status: number): boolean {
+  return (status >= 200 && status < 300) || status === 404 || status === 405;
+}
+
+async function listModelIds(
+  baseUrlInput: string,
+  apiKey: string,
+  read: (json: unknown) => string[],
+  answered: (status: number) => boolean = (status) => status >= 200 && status < 300,
+): Promise<ModelIdListing> {
   const baseUrl = normalizeBaseUrl(baseUrlInput);
   if (!baseUrl) {
     return { ok: false, baseUrl, error: "Enter the server's address." };
@@ -121,6 +137,10 @@ async function listModelIds(baseUrlInput: string, apiKey: string, read: (json: u
     });
     if (response.status === 401 || response.status === 403) {
       return { ok: false, baseUrl, needsKey: true, error: apiKey ? `${host} turned the key down.` : `${host} wants an API key.` };
+    }
+    if (!response.ok && answered(response.status)) {
+      await response.body?.cancel().catch(() => undefined);
+      return { ok: true, baseUrl, models: [] };
     }
     if (!response.ok) {
       return { ok: false, baseUrl, error: `${host} answered ${response.status} when asked for its models.` };

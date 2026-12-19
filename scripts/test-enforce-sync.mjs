@@ -97,6 +97,12 @@ const ANNOUNCED = [
   ["modify_gold", { characterId: hero, delta: 5 }, "sheet_updated"],
   ["grant_item", { characterId: hero, name: "Torch" }, "sheet_updated"],
   ["remove_item", { characterId: hero, name: "Torch" }, "sheet_updated"],
+  // The party's pack and purse: their own party_updated carries the party
+  // alone, so the sheet goes as well (issue #1430).
+  ["party_stash", { do: "stow", characterId: hero, item: "Rope" }, "sheet_updated"],
+  ["party_stash", { do: "take", characterId: hero, item: "Rope" }, "sheet_updated"],
+  ["party_stash", { do: "deposit", characterId: hero, gold: 2 }, "sheet_updated"],
+  ["party_stash", { do: "withdraw", characterId: hero, gold: 2 }, "sheet_updated"],
   ["set_condition", { characterId: hero, condition: "poisoned", rounds: 3 }, "sheet_updated"],
   ["clear_condition", { characterId: hero, condition: "poisoned" }, "sheet_updated"],
   ["use_spell_slot", { characterId: hero, level: 1, spell: "Magic Missile" }, "sheet_updated"],
@@ -138,6 +144,35 @@ await test("every mutation publishes, in order, the sheet as it is stored", asyn
     assert.equal((await world.invoke(name, args)).ok, true, name);
     assert.ok(since(from).some((event) => event.type === "encounter_updated"), name);
   }
+});
+
+// The last sheet a run of calls sent for this character, against the stored one.
+function sentAsStored(from, id, label) {
+  const sent = since(from).filter((event) => event.type === "sheet_updated" && event.payload.sheet.id === id).at(-1);
+  assert.ok(sent, `${label}: no sheet was sent`);
+  assert.deepEqual(withoutKeys(sent.payload.sheet, ["updatedAt"]), JSON.parse(JSON.stringify(stored(id))), `${label}: the sheet sent is not the sheet stored`);
+}
+
+await test("a change made after its call has published, or beside another event, is still sent as the sheet stored (issue #1430)", async () => {
+  // A mark that ends when its holder is incapacitated was cleared after
+  // set_condition had published, so the table kept seeing the curse.
+  const curse = "hexblade's curse";
+  world.patch(hero, { conditions: [curse], conditionMeta: { [curse]: { endsIfIncapacitated: true } } });
+  let from = latestSeq(campaignId);
+  const stunned = await world.invoke("set_condition", { characterId: hero, condition: "stunned", rounds: 1 });
+  assert.equal(stunned.ok, true, stunned.error);
+  assert.ok(!world.sheet(hero).conditions.includes(curse), "the curse outlived the stun");
+  sentAsStored(from, hero, "set_condition");
+  world.patch(hero, { conditions: [], conditionMeta: {} });
+  // The party's banked experience, handed out from the DM's party panel.
+  const { updateParty } = await import("../src/lib/db/party.ts");
+  const { payOutBankedXp } = await import("../src/lib/dm/party-tools.ts");
+  updateParty(campaignId, (party) => ({ ...party, bankedXp: 40 }));
+  from = latestSeq(campaignId);
+  const paid = payOutBankedXp(world.campaign(), [hero, fighter]);
+  assert.ok(!("error" in paid), paid.error);
+  sentAsStored(from, hero, "pay-xp");
+  sentAsStored(from, fighter, "pay-xp");
 });
 
 await test("sequence numbers rise strictly, and the replay is what was sent live", () => {

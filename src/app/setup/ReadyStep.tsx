@@ -96,7 +96,7 @@ function rows(
       : wait
         ? row("narration", "Narration", "wait", asking, steps.voice)
         : caps.tts.configured && caps.tts.reachable
-          ? row("narration", "Narration", "ok", draft.narration === "kokoro" ? t("Kokoro reads it aloud") : t("OpenAI reads it aloud, on the key"), steps.voice)
+          ? row("narration", "Narration", "ok", draft.narration === "kokoro" || draft.narration === "builtin" ? t("Kokoro reads it aloud") : t("OpenAI reads it aloud, on the key"), steps.voice)
           : caps.tts.needsModel
             ? row("narration", "Narration", "warn", t("Saved, but no model is picked, so nothing is read aloud until one is."), steps.voice)
             : row("narration", "Narration", "warn", t("Saved, but not answering yet."), steps.voice);

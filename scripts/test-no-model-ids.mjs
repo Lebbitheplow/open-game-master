@@ -49,6 +49,7 @@ const PINNED = new Map([
 // Folders whose names are all such dependencies.
 const PINNED_PATHS = new Map([
   ["src/lib/image-models/", "the curated ComfyUI catalog: the files ODM downloads into ComfyUI and paints with on this machine"],
+  ["src/lib/kokoro", "built-in Kokoro: the pinned model and voice files ODM downloads into models/speech/kokoro and runs itself (src/lib/kokoro-assets.ts, src/lib/kokoro.ts)"],
 ]);
 
 // Names still in the code, by the one file they may stay in, waiting on

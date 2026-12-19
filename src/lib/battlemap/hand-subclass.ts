@@ -7,6 +7,7 @@
 // offered for a spend use_resource would refuse for want of the feature.
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
+import { hasMessage, type Locale } from "@/lib/i18n/translate";
 import { attunedItems } from "@/lib/dm/soul-of-artifice";
 import { SNEAK_HIT, WEAPON_HIT } from "@/lib/dm/action-budget";
 import { DIVINE_SMITE_LANDED } from "@/lib/dm/divine-marks";
@@ -20,12 +21,14 @@ import { castFirstReason, levelledCastThisTurn } from "@/lib/dm/ar-ws-tempest-lo
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { translate } from "@/lib/messages-logic";
 
-type T = (key: string, vars?: Record<string, string | number>) => string;
+type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 const enT: T = (key, vars) => translate("en", key, vars);
 import { computeSheetDerived } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
 import { authoredSpendFor, gateHolds, heldAuthored, resolveFormula, type AuthoredSpend, type HeldAuthored } from "@/lib/srd/authored-effects";
 import { resourceDef, resourceName, type ResourceDef } from "@/lib/srd/class-resources";
+import { classFeatureName } from "@/lib/content/names";
+import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { otherPrice } from "@/lib/srd/counter-rules";
 import type { SpendAction } from "@/lib/srd/authored-effects-types";
 import { holdsFeature } from "@/lib/srd/trait-rules";
@@ -60,7 +63,16 @@ type SpendDoes = AuthoredSpend["does"];
 const COST: Record<string, HandCost> = { action: "action", bonus: "bonus", reaction: "reaction", none: "free" };
 
 // A variant's word as a pick reads on a card: "bear" as "Bear".
-export const pickLabel = (value: string) => value.replace(/^./, (c) => c.toUpperCase());
+export const pickLabel = (value: string, t: T = enT) => {
+  const label = value.replace(/^./, (c) => c.toUpperCase());
+  return hasMessage(t.locale, label, "ability.option") && ["attack", "check", "save"].includes(value) ? t(label, { context: "ability.option" }) : label;
+};
+
+// A localized choice keeps the original phrase label for composeSentence.
+export function pickOption(value: string, t: T = enT) {
+  const label = pickLabel(value, t), engineLabel = pickLabel(value);
+  return { value, label, ...(label !== engineLabel ? { engineLabel } : {}) };
+}
 
 function targetOf(does: SpendDoes): HandTarget {
   if (does.kind === "buff") {
@@ -278,7 +290,7 @@ function aimsOf(does: SpendDoes, level: number, mods: Record<string, number>, t:
     }
     const targets = new Set(options.map(([, option]) => targetOf(option.does)));
     if (targets.size > 1 || options.some(([, option]) => forcedVictim(option.does))) {
-      return options.map(([variant, option]) => ({ variant, label: pickLabel(variant), target: targetOf(option.does), dice: linesOf(option.does, t).dice, heals: false, afterWeaponHit: option.afterWeaponHit, action: option.action, reach: reachOf(option.does, t) }));
+      return options.map(([variant, option]) => ({ variant, label: pickLabel(variant, t), target: targetOf(option.does), dice: linesOf(option.does, t).dice, heals: false, afterWeaponHit: option.afterWeaponHit, action: option.action, reach: reachOf(option.does, t) }));
     }
   }
   const lines = linesOf(does, t);
@@ -294,6 +306,10 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
   // carry over, so a seat the player arranged holds and Hidden Paths, whose
   // variants price themselves, stays a bonus action.
   const counter = ownCounter(spend);
+  const locale = t.locale ?? "en";
+  const featureLabel = classFeatureName(primaryClass(sheet), held.feature, locale);
+  const spendLabel = classFeatureName(primaryClass(sheet), spend.name, locale);
+  const poolLabel = (id: string) => resourceDisplayName(id, locale) ?? resourceName(id);
   // A spend that answers a record (Master of Hexes after the cursed creature's
   // death) is dealt by the trigger cards when it is open (hand-react-triggers.ts).
   // A spend whose counter waits on a trigger (Call the Hunt's rage just
@@ -322,8 +338,8 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       ? {
           // A counter of the spend's own name is its uses, not a raw id.
           reason: counter
-            ? t("{spend} has no use left ({left}/{max}). It comes back after a rest.", { spend: spend.name, left, max: state!.max })
-            : t("{spend} needs {need} and {name} has {left} {pool} left. It comes back after a rest.", { spend: spend.name, need, name: sheet.name, left, pool: resourceName(pool!.id) }),
+            ? t("{spend} has no use left ({left}/{max}). It comes back after a rest.", { spend: spendLabel, left, max: state!.max })
+            : t("{spend} needs {need} and {name} has {left} {pool} left. It comes back after a rest.", { spend: spendLabel, need, name: sheet.name, left, pool: poolLabel(pool!.id) }),
           spent: true,
         }
       : null;
@@ -344,10 +360,10 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       // A reaction's fire is the whole of it, not a rider's extra damage.
       dice: action === "reaction" ? aim.dice.replace(/^\+/, "") : aim.dice,
       roll: does.kind === "save_effect" || does.kind === "save_area" ? t("no attack") : t("no roll", { context: "table.hand.roll.none" }),
-      rules: t("{feature}: the server resolves it.", { feature: held.feature }),
+      rules: t("{feature}: the server resolves it.", { feature: featureLabel }),
       // The counter's reminder, which its own card used to show on hover.
-      ...(counter ? { description: counter.guidance } : {}),
-      resource: counter && state && left !== null ? t("Uses {left}/{max}", { left, max: state.max }) : state && left !== null ? `${resourceName(pool!.id)} ${left}/${state.max}` : "",
+      ...(counter ? { description: resourceGuidance(counter.id, locale) ?? counter.guidance } : {}),
+      resource: counter && state && left !== null ? t("Uses {left}/{max}", { left, max: state.max }) : state && left !== null ? `${poolLabel(pool!.id)} ${left}/${state.max}` : "",
       condition: lines.condition,
       // A shared pool's option with no painting of its own wears the pool's, as
       // its option card did (hand-options.ts).
@@ -392,7 +408,7 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
       card.choice = {
         arg: "variant",
         label: t("Choose"),
-        options: options.map(([value]) => ({ value, label: pickLabel(value) })),
+        options: options.map(([value]) => pickOption(value, t)),
       };
     }
     if (does.kind === "variants" && aims.length === 1) {
@@ -402,7 +418,7 @@ function spendCards(sheet: CharacterSheet, turn: HandTurn, held: HeldAuthored, s
         options: Object.entries(does.options)
           .filter(([, option]) => option.does.kind !== "wild_surge" || !option.does.pick || (pendingSurge(sheet) ?? []).includes(option.does.pick) || !pendingSurge(sheet))
           .filter(([, option]) => option.does.kind !== "arcane_shot" || shotsKnown(sheet.features).includes(option.does.option))
-          .map(([value]) => ({ value, label: pickLabel(value) })),
+          .map(([value]) => pickOption(value, t)),
       };
     }
     return gated(

@@ -32,6 +32,7 @@ import { creatureTypeOf } from "@/lib/bestiary/creature-type";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { holdsGenreFeature } from "@/lib/srd/genre-b-combat";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 export const ACID_FORMULA = "acid formula";
@@ -100,5 +101,9 @@ export function catalystRerolls(sheet: CharacterSheet): boolean {
 export function spendCatalystReroll(sheet: CharacterSheet) {
   const fresh = getSheetById(sheet.id) ?? sheet;
   const left = removeConditions(fresh.conditions, fresh.conditionMeta as ConditionMetaMap, fresh.conditions.filter((entry) => isConditionNamed(entry, CATALYST_REROLL)));
-  patchSheet(sheet.id, { conditions: left.conditions, conditionMeta: left.meta });
+  const spent = patchSheet(sheet.id, { conditions: left.conditions, conditionMeta: left.meta });
+  // Told here: the roll that spends it publishes the creature struck (issue #1430).
+  if (spent) {
+    publishPersisted(spent.campaignId, "sheet_updated", { sheet: spent });
+  }
 }

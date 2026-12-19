@@ -6,6 +6,7 @@
 // a card never promises something pc_attack or the cast tools would refuse.
 // Pure and database-free: scripts/test-hand.mjs drives every branch. What a
 // card says once it is played lives next door in hand-play.ts.
+import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
 import { translate, type Locale } from "@/lib/messages-logic";
 
@@ -560,8 +561,9 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
     return {
       id: route ? `basic:${basic.id}:bonus` : `basic:${basic.id}`,
       type: "basic",
+      ...(route ? { engineName: `${route.feature}: ${basic.name}` } : {}),
       name: route
-        ? t("{feature}: {name}", { feature: route.feature, name: t(BASIC_NAME_KEYS[basic.id]) })
+        ? t("{feature}: {name}", { feature: t(route.feature), name: t(BASIC_NAME_KEYS[basic.id]) })
         : t(BASIC_NAME_KEYS[basic.id]),
       cost,
       // Help aims at the ally, who may stand anywhere (SRD 5.1 gives helping
@@ -582,14 +584,14 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
       rules: route
         ? t("{rules} {feature}: a bonus action{tail}.", {
             rules: t(BASIC_RULE_KEY[basic.id]),
-            feature: route.feature,
+            feature: t(route.feature),
             tail: route.ki ? tp(" for {count} ki", " for {count} ki", { count: route.ki }) : route.counter ? t(" and one use") : "",
           })
         : t(BASIC_RULE_KEY[basic.id]),
       resource: route?.ki && sheet.resources.ki
         ? `Ki ${ki ?? 0}/${sheet.resources.ki.max}`
         : route?.counter
-          ? `${route.feature} ${usesLeft(sheet, route.counter) ?? 0}/${sheet.resources[route.counter].max}`
+          ? `${t(route.feature)} ${usesLeft(sheet, route.counter) ?? 0}/${sheet.resources[route.counter].max}`
           : "",
       condition:
         basic.id === "dodge"
@@ -637,7 +639,8 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
       basic.id === "escape" && hold
         ? {
             ...plain,
-            name: t("Escape: {spell}", { spell: hold.spell }),
+            name: t("Escape: {spell}", { context: "table.hand.action", spell: hold.spell }),
+            ...(hasMessage((t as { locale?: Locale }).locale, "Escape: {spell}", "table.hand.action") ? { engineName: `Escape: ${hold.spell}` } : {}),
             rules: hold.rules,
             dice: hold.dice,
             roll: hold.roll,

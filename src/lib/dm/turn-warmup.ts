@@ -277,6 +277,7 @@ export function warmNextTurn(campaignId: string, next: NextTurnCall): void {
           thinking: next.thinking,
           maxOutputTokens: 1,
           background: true,
+          turnAhead: true,
           meta: { task: "turn_warmup" },
           ...(slot !== undefined ? { slot } : {}),
         },

@@ -1,5 +1,6 @@
 "use client";
 
+import { contentReadingData } from "@/lib/content/published-reading-logic";
 import { Check, Loader2, Plus, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -151,8 +152,8 @@ export default function MultiContentPicker({
                 </button>
                 <InfoButton
                   label={shown}
-                  meta={kind === "spells" ? spellSummary(entry.data) : undefined}
-                  text={describeContentEntry(entry.data)}
+                  meta={kind === "spells" ? spellSummary(entry.data, t) : undefined}
+                  text={describeContentEntry(contentReadingData(entry), undefined, t)}
                   reference={entry.source === "homebrew" ? undefined : { kind, slug: entry.slug }}
                 />
               </li>

@@ -1,7 +1,8 @@
 "use client";
 
 import * as RadixTooltip from "@radix-ui/react-tooltip";
-import { memo, useMemo } from "react";
+import { HandSuggestBadge, useSuggestionMark } from "@/app/campaigns/[campaignId]/HandSuggestMarks";
+import { memo, useId, useMemo } from "react";
 import type { CSSProperties } from "react";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cardArtwork } from "@/lib/battlemap/card-art";
@@ -188,6 +189,10 @@ function HandCardFaceInner({
   } as CSSProperties;
   const type = typeLabel(t, card.type);
   const cost = costShort(t, card.cost);
+  // One of the moves Suggest picked for this turn (issue 1410): the card
+  // wears a gold rim and its place among the picks, wherever it is drawn.
+  const mark = useSuggestionMark(card.disabled ? null : card.id);
+  const markId = useId();
   const button = (
     <button
       type="button"
@@ -199,6 +204,8 @@ function HandCardFaceInner({
       data-cost={card.cost}
       data-tilt="16"
       data-picked={picked ? "true" : undefined}
+      data-suggested={mark ? String(mark.rank) : undefined}
+      aria-describedby={mark ? markId : undefined}
       data-spent={card.spent ? "true" : undefined}
       data-played={played ? "true" : undefined}
       // aria-disabled, not disabled: a spent card still takes a press and a
@@ -220,6 +227,14 @@ function HandCardFaceInner({
       <span className="hand-card-edge" aria-hidden="true" />
       <span className="hand-card-corner" data-at="tl" />
       <span className="hand-card-corner" data-at="br" />
+      {mark ? (
+        <>
+          <HandSuggestBadge rank={mark.rank} />
+          <span id={markId} hidden>
+            {mark.why ? t("Suggested move {rank}: {why}", { rank: mark.rank, why: mark.why }) : t("Suggested move {rank}", { rank: mark.rank })}
+          </span>
+        </>
+      ) : null}
       <span className="hand-card-body">
         <span className="hand-card-top">
           <span className="hand-cost" data-cost={card.cost}>

@@ -483,6 +483,14 @@ export function rollsRecorded(rolls: readonly Pick<StoredRoll, "characterId" | "
   return made;
 }
 
+// The advantage a resolved d20 roll is made with, every source merged (an
+// item, a trait, a condition, the call's own ask), or undefined for a roll
+// with no d20 (damage, a custom roll): what the record and the player's roll
+// card say (src/lib/dice.ts rolledAdvantage).
+export function resolvedAdvantage(resolved: object): Advantage | undefined {
+  return (resolved as { advantage?: Advantage }).advantage;
+}
+
 // Resolve a request_roll call into a canonical expression using the sheet as
 // the only source of modifiers. Conditions on the sheet auto-derive
 // advantage/disadvantage (poisoned checks, restrained DEX saves) and can
@@ -581,6 +589,8 @@ function resolveUnfloored(
       // Condition name the caller must clear: an inspiration die was folded
       // into the expression and is now spent.
       spendInspiration?: string;
+      // A d20 roll's merged advantage (resolvedAdvantage).
+      advantage?: Advantage;
     }
   | { autoFail: true; detail: string; notes: string[] }
   | ToolError {
@@ -897,6 +907,9 @@ function resolveUnfloored(
     ];
     return {
       expression: `${base}${bonusDie}${featRider?.die ? `+${featRider.die}` : ""}`,
+      // What the d20 is rolled with, every source merged: what the roll is
+      // recorded with (a luck point's extra die is no advantage).
+      advantage: finalAdvantage,
       detail: skill.id,
       parts: checkParts({ skill: skill.id }),
       said: { parts: askedParts("skill_check", checkParts({ skill: skill.id })) },
@@ -926,6 +939,7 @@ function resolveUnfloored(
     ];
     return {
       expression: `${luckyBase}${bonusDie}`,
+      advantage,
       detail: "death",
       // In fields, as its one caller says it, which adds what rode it
       // (src/lib/dm/death.ts, roll-parts.ts deathSaveParts).
@@ -993,6 +1007,7 @@ function resolveUnfloored(
     return {
       // Jury-Rig: "gives a tool user +1d4 for 1 hour" (genre-cc-a-spends.ts).
       expression: `${luckyBase}${bonusDie}${args.kind === "ability_check" && args.tool && juryRigged(sheet) ? "+1d4" : ""}`,
+      advantage,
       detail: args.ability,
       parts: read,
       said: { parts: askedParts(args.kind, read) },
@@ -1022,6 +1037,7 @@ function resolveUnfloored(
     ];
     return {
       expression: `${luckyBase}${effects.diceSuffix}${bond ? `+${bond.dice}` : ""}`,
+      advantage,
       detail: "initiative",
       said: { parts: initiativeParts() },
       ...(initiativeNotes.length ? { conditionNotes: initiativeNotes } : {}),

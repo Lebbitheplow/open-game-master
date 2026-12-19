@@ -36,8 +36,46 @@ Notes:
 - A character's portrait is not sent to this backend as a reference: a scene
   with saved characters is painted from its prompt alone.
 - A picture waits its turn behind anything else that ComfyUI is painting.
+- Beside a local storyteller on the same machine a picture also waits for
+  the storyteller; see
+  [One machine for the storyteller and ComfyUI](#one-machine-for-the-storyteller-and-comfyui).
 - `COMFYUI_URL` in `.env.local` names the server for when the admin panel
   names none.
+
+### One machine for the storyteller and ComfyUI
+
+When a local storyteller and ComfyUI run on the same machine, a picture and a
+turn would otherwise work the graphics card at once. The server keeps them
+apart, and a turn never waits on a picture:
+
+- A picture starts once the storyteller has been quiet for a moment. A map or
+  a portrait asked for in the middle of a turn is painted when the turn is
+  done. A storyteller that never falls quiet still gets its pictures, after
+  three minutes.
+- The storyteller's upkeep between turns (summaries, memory) waits for a
+  picture being painted, for up to 90 seconds.
+- On one dedicated graphics card, a turn that starts while a picture is being
+  painted stops it, and it is painted again after the turn. A picture stopped
+  twice is painted through. When its pictures are done ComfyUI is asked to
+  move its models out of the card's memory (`POST /free`), so the storyteller
+  has that memory back.
+
+The two count as one machine when their addresses name the same host, or
+both name this server's own machine (`localhost`, `127.0.0.1`, one of its own
+addresses). A machine with one pool of memory for both (Apple silicon, AMD
+Strix Halo) does the first two and stops nothing. A storyteller behind an
+API, an agent program, or a storyteller on another machine changes nothing.
+
+One dedicated card for both is the slow way to run a table. A storyteller is
+sized to fill its card, so a picture model does not fit beside it, and each
+is moved out of the card's memory to make room for the other: turns and
+pictures both take longer. **Admin > Image generation** and the setup wizard
+say so when they see it. A second card, pictures from another machine or
+pictures from an API avoid it.
+
+Two containers on one card that reach each other by different names (`llama`
+and `comfyui` in one compose file) cannot be told for one machine. Name both
+by the host's own address and they are.
 
 ### Image models
 
@@ -54,11 +92,15 @@ The **Image model** picker offers two kinds of choice:
 - **Checkpoints**: any checkpoint ComfyUI lists, and a campaign may keep its
   own; a campaign with none of its own paints with the one picked here.
   Nothing is painted until a model or a checkpoint is picked: the app names
-  no checkpoint itself and takes none from ComfyUI's list. Checkpoints the catalog recognises (SDXL, Pony, SD 3.5, NetaYume,
-  HiDream-O1) run with their family's settings; others run with the SDXL-era
-  defaults (25 steps, CFG 6). Video models, upscalers, refiners and bare
-  diffusion models linked into `models/checkpoints` are left out, since none of
-  them can paint a picture on their own.
+  no checkpoint itself and takes none from ComfyUI's list. Checkpoints the
+  catalog recognises (SDXL, SDXL Lightning, Pony, SD 3.5, FLUX.1 in one file,
+  NetaYume, HiDream-O1) run with their family's settings. Others run with the
+  SDXL-era defaults (25 steps, CFG 6), unless the name says the checkpoint was
+  distilled to a few steps: Lightning, Hyper and Turbo ones run at 5 steps, CFG
+  2, `dpmpp_sde` and `karras`, LCM ones at 6 steps, CFG 1.5 with the LCM
+  sampler. Video models, upscalers, refiners, bare diffusion models linked into
+  `models/checkpoints` and Stability's own SD 3.5 files (which hold no text
+  encoder) are left out, since none of them can paint a picture on their own.
 
 Under the picker, **Image models for this machine** lists the whole catalog
 for the hardware ComfyUI runs on: what that hardware was measured doing with
@@ -103,6 +145,8 @@ On strix-halo (AMD Radeon 8060S Graphics, ComfyUI 0.39.2, torch 2.14.0+rocm7.2):
 | Krea-2 Turbo | recommended | 59 s | 50 s | 38 s | 28.5 GB | 8 | The most tabletop-looking pictures measured: a stout dwarf cleric, a true owlbear, a forge with anvils, bridge and adventurers. Slower than klein or Z-Image Turbo. Krea-2 Community License; check its terms before commercial use. |
 | ERNIE-Image Turbo | recommended | 68 s | 50 s | 61 s | 34.1 GB | 8 | Rich painterly fantasy: a true owlbear, a crowded forge with adventurers on the bridge, stout portraits (with elf ears). About a minute a picture, 34 GB peak. Apache-2.0. |
 | HiDream-O1 Dev | recommended | 69 s | 49 s | 60 s | 13.9 GB | 28 | Clean painted game art from one 8 GB checkpoint at a 14 GB peak: real dwarves, a true owlbear, a working forge. About a minute a picture; read the female dwarf as a bearded man. MIT. |
+| SDXL Lightning | works | 9 s | 6 s | 13 s | 12.3 GB | 5 | DreamShaper XL Lightning at 5 steps: clean painted art in under 9 seconds, five times quicker than SDXL at 25 steps and no longer burnt. Dwarves still come out human; the owlbear is a feathered bear with an owl's head. |
+| FLUX.1 schnell, one file | works | 21 s | 20 s | 37 s | 32.1 GB | 4 | The same FLUX.1 schnell from one 17 GB file. A strong forge, but the dwarf paints as an elf, the owlbear as an owl, and portraits carry scrawled signatures. |
 | FLUX.1 schnell | works | 30 s | 25 s | 39 s | 32.6 GB | 4 | Paints dwarves as elves, the owlbear as a plain owl, and scribbles signature-like text into corners. |
 | Stable Diffusion XL | works | 43 s | 31 s | 41 s | 12.3 GB | 25 | CyberRealistic XL: dwarves come out human and the owlbear as an owl. |
 | Pony Diffusion XL | works | 44 s | 32 s | 43 s | 12.2 GB | 25 | Drifts to anime faces and light backgrounds, misses the scene and paints the owlbear as an owl. |

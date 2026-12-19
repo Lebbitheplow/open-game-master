@@ -28,6 +28,15 @@ test("the pool is the narrator's language, without the narrator, old takes and n
   assert.deepEqual(castingPool(["alloy", "nova", "onyx"], "alloy"), ["nova", "onyx"], "a server with its own names is taken as it is");
 });
 
+test("a mixed narrator is cast from its own language, without the voices in its mix", () => {
+  const spanish = [...KOKORO, "em_alex", "em_santa"];
+  assert.deepEqual(castingPool(spanish, "ef_dora(60)+em_alex(40)"), [], "a Spanish blend is not answered in English");
+  const pool = castingPool(KOKORO, "af_heart(60)+bm_george(40)");
+  assert.ok(!pool.includes("af_heart") && !pool.includes("bm_george"), "nobody sounds like half the narrator");
+  assert.ok(pool.includes("af_bella") && pool.includes("am_michael") && !pool.includes("ef_dora"));
+  assert.deepEqual(castingPool(["alloy", "nova"], "alloy+nova"), ["alloy", "nova"], "a string another server understands is left whole");
+});
+
 // ---- the table's language ----
 
 test("each Kokoro language a table plays in has its narrator; a table language Kokoro does not speak has none", () => {

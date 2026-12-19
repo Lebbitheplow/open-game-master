@@ -81,6 +81,7 @@ export type BackgroundOption = {
 };
 
 export type ContentRow = {
+  reading?: import("@/lib/content/published-reading-logic").ContentReading;
   slug: string;
   name: string;
   source: string;

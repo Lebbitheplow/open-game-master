@@ -14,7 +14,8 @@
 //   for a while; a request too big for it goes to the story model;
 // - the native Ollama payload carries the thinking request, closes its tools
 //   when only narration is allowed, caps num_predict and reports length;
-// - background upkeep waits while a table's turn calls the same backend.
+// - background upkeep waits while a table's turn calls the same backend, and
+//   while ComfyUI paints on the storyteller's machine; a turn waits for neither.
 import assert from "node:assert/strict";
 import { randomBytes } from "node:crypto";
 import fs from "node:fs";
@@ -581,6 +582,37 @@ const lastCalls = (n) =>
   await Promise.all([interactive, upkeep]);
   assert.deepEqual(order, ["turn starts", "released", "turn ends", "upkeep sent"], "upkeep went after the turn");
   console.log("ok: background upkeep waits while a turn calls the same backend");
+}
+
+// ---- 7b. upkeep waits for a picture painted beside the storyteller; a turn never does
+// Issue 1403: on one machine for both, upkeep started while ComfyUI painted
+// and the two fought over the card. The fake backend is on 127.0.0.1, as a
+// ComfyUI at its usual address is.
+{
+  const { storytellerBeside, whilePainting } = await import("../src/lib/gpu-share.ts");
+  const COMFY = "http://127.0.0.1:8188";
+  const ask = [{ role: "system", content: "Fold." }, { role: "user", content: "x" }];
+  const order = [];
+  let finish = () => {};
+  const painting = whilePainting(COMFY, () => new Promise((resolve) => (finish = resolve))).then(() => order.push("picture done"));
+  await requestDmMessage(settings(), ask, { meta: { task: "turn" } });
+  order.push("turn sent");
+  await requestDmMessage(settings(), ask, { background: true, turnAhead: true, meta: { task: "turn_warmup" } });
+  order.push("next turn's first call sent");
+  const upkeep = requestUtilityMessage(settings(), ask, { background: true, meta: { task: "compaction" } }).then(() => order.push("upkeep sent"));
+  await new Promise((resolve) => setTimeout(resolve, 600));
+  order.push("picture finishes");
+  finish();
+  await Promise.all([painting, upkeep]);
+  assert.deepEqual(
+    order,
+    ["turn sent", "next turn's first call sent", "picture finishes", "picture done", "upkeep sent"],
+    "a turn waited on a picture, or upkeep did not",
+  );
+  const beside = storytellerBeside(COMFY);
+  assert.ok(beside.known && !beside.busy, "the storyteller's calls are not counted on its machine");
+  assert.equal(storytellerBeside("http://192.168.7.44:8188").known, false);
+  console.log("ok: upkeep waits for a picture painted on the storyteller's machine, and a turn's calls go at once");
 }
 
 // ---- 8. the summary reads by task ------------------------------------------------

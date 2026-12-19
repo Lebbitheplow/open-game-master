@@ -83,9 +83,9 @@ export function SpeciesPictures({
   };
   // The same look inside a sentence ("Upload a feminine face").
   const WORDS: Record<SpeciesLook, string> = {
-    feminine: t("feminine"),
-    masculine: t("masculine"),
-    neutral: t("neutral"),
+    feminine: t("feminine", { context: "workshop.species.look" }),
+    masculine: t("masculine", { context: "workshop.species.look" }),
+    neutral: t("neutral", { context: "workshop.species.look" }),
   };
 
   const withPictures = useCallback((next: Pictures) => {

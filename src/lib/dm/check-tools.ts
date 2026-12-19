@@ -415,8 +415,9 @@ function passiveModifier(
 ): number {
   const ability = sense === "investigation" ? "int" : "wis";
   const effect = rollEffectExtras(campaign.id, sheet.id, "skill_check");
-  // Items that ride checks (Eyes of the Eagle, a Stone of Good Luck).
-  const items = itemCheckRiders(sheet.equipment, sense);
+  // Items that ride checks (Eyes of the Eagle, a Stone of Good Luck, a Hat
+  // of Mental Acuity's Wisdom), and the ones that hinder them.
+  const items = itemCheckRiders(sheet.equipment, sense, { ability });
   const state = mergeAdvantage([
     ...rollDerivation(sheet.conditions, "skill_check", ability).sources,
     exhaustionRollState(sheet.exhaustion ?? 0, "skill_check").advantage,
@@ -424,6 +425,7 @@ function passiveModifier(
     ...(effect.effectAdvantage ? ["advantage" as const] : []),
     ...(effect.effectDisadvantage ? ["disadvantage" as const] : []),
     ...(items.advantage ? ["advantage" as const] : []),
+    ...(items.disadvantage ? ["disadvantage" as const] : []),
     ...situational,
   ]);
   const swing = state === "advantage" ? 5 : state === "disadvantage" ? -5 : 0;

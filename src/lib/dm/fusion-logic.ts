@@ -63,9 +63,13 @@ export function computeIdf(documents: string[], language: TableLanguage): Map<st
   }
   const idf = new Map<string, number>();
   for (const [term, frequency] of documentFrequency) {
-    idf.set(term, Math.log(1 + (total - frequency + 0.5) / (frequency + 0.5)));
+    idf.set(term, smoothedIdf(total, frequency));
   }
   return idf;
+}
+
+function smoothedIdf(total: number, frequency: number): number {
+  return Math.log(1 + (total - frequency + 0.5) / (frequency + 0.5));
 }
 
 // Saturating term frequency: the second mention of a term matters much less
@@ -97,7 +101,18 @@ export function lexicalScore(
   for (const term of documentTerms) {
     counts.set(term, (counts.get(term) ?? 0) + 1);
   }
+  return scoreCounts(query, document, queryTerms, counts, idf);
+}
 
+// The score of a document whose terms are counted in `counts` (the query's
+// terms at the least; any others are not read).
+function scoreCounts(
+  query: string,
+  document: string,
+  queryTerms: Set<string>,
+  counts: Map<string, number>,
+  idf: Map<string, number>,
+): number {
   const unseenWeight = Math.log(1 + 1 / 0.5);
   let matched = 0;
   let mass = 0;
@@ -119,6 +134,63 @@ export function lexicalScore(
   const overlap = Math.min(1, matched / mass);
   const phrase = textKey(document).includes(textKey(query)) ? PHRASE_BONUS : 0;
   return Math.min(1, overlap + phrase);
+}
+
+// lexicalScore for every document of a corpus at once, for a corpus too
+// large to weigh term by term: recall reads a campaign's whole transcript for
+// the query's words (src/lib/dm/memory-index.ts), and computeIdf with
+// lexicalScore would count every term of every scene to use the handful the
+// query holds. One pass counts only those. A document holding none of the
+// query's terms scores 0; every other scores exactly what lexicalScore gives
+// it against computeIdf of the same documents.
+export function lexicalScores(query: string, documents: string[], language: TableLanguage): number[] {
+  const queryTerms = new Set(tokenize(query, language));
+  if (!queryTerms.size) {
+    return documents.map(() => 0);
+  }
+  const documentFrequency = new Map<string, number>();
+  const counted = documents.map((document) => {
+    const counts = new Map<string, number>();
+    for (const term of tokenize(document, language)) {
+      if (queryTerms.has(term)) {
+        counts.set(term, (counts.get(term) ?? 0) + 1);
+      }
+    }
+    for (const term of counts.keys()) {
+      documentFrequency.set(term, (documentFrequency.get(term) ?? 0) + 1);
+    }
+    return counts;
+  });
+  const idf = new Map<string, number>();
+  for (const [term, frequency] of documentFrequency) {
+    idf.set(term, smoothedIdf(documents.length, frequency));
+  }
+  return documents.map((document, index) =>
+    counted[index].size ? scoreCounts(query, document, queryTerms, counted[index], idf) : 0,
+  );
+}
+
+// The chapters holding the scenes that best match a query's words, best
+// scene first, each chapter once. Recall used to choose its chapters from
+// their titles and summaries alone, so a tavern or a stranger named once in
+// play and left out of the summary could not be found again: no summary held
+// the word, and the scene that did was never read. A scene with no overlap
+// names no chapter.
+export function chaptersOfBestScenes(
+  scenes: Array<{ chapterId: string; score: number }>,
+  limit: number,
+): string[] {
+  const chapters: string[] = [];
+  const ranked = scenes.filter((scene) => scene.score > 0).sort((a, b) => b.score - a.score);
+  for (const scene of ranked) {
+    if (chapters.length >= limit) {
+      break;
+    }
+    if (!chapters.includes(scene.chapterId)) {
+      chapters.push(scene.chapterId);
+    }
+  }
+  return chapters;
 }
 
 // Reciprocal rank fusion. Each ranking contributes 1 / (k + rank) for the

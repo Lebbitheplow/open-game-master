@@ -9,7 +9,10 @@ import { KIND_GLYPHS } from "@/app/workshop/homebrew/HomebrewIcon";
 import { cn } from "@/lib/cn";
 import type { VariantRules } from "@/lib/rulesets/logic";
 import type { Finding } from "@/lib/rulesets/validate";
-import { CatalogStart } from "@/app/workshop/homebrew/CatalogStart";
+import { findingWords } from "@/lib/rulesets/finding-words";
+import { CatalogStart, CONTENT_KIND } from "@/app/workshop/homebrew/CatalogStart";
+import { PublishedReading, usePublishedReading } from "@/components/usePublishedReading";
+import type { CopiedFrom } from "@/app/workshop/homebrew/draft";
 import { TextArea, TextField } from "@/app/workshop/homebrew/fields";
 import { ItemFields } from "@/app/workshop/homebrew/ItemFields";
 import { OptionFields } from "@/app/workshop/homebrew/OptionFields";
@@ -107,6 +110,7 @@ export function HomebrewEditor({
   versions?: ReactNode;
 }) {
   const t = useT();
+  const sourceReading = usePublishedReading(CONTENT_KIND[draft.kind], draft.data.copiedFrom as CopiedFrom | undefined);
   const pictures = hostOffers(useCapabilities(), "speciesPictures");
   const findings = draftFindings(draft, variantRules, isNew ? undefined : savedName);
   const refused = findings.some((finding) => finding.level === "error");
@@ -115,7 +119,7 @@ export function HomebrewEditor({
   const [reading, setReading] = useState<string | null>(null);
 
   return (
-    <div className="space-y-3">
+    <PublishedReading.Provider value={sourceReading}><div className="space-y-3">
       <div data-tour="homebrew-start">
         <SectionHead title={t("Start from the books")} glyph="tab-reference" />
         <CatalogStart
@@ -157,13 +161,13 @@ export function HomebrewEditor({
 
       <TextArea
         label={t("Description")}
-        value={String(draft.data.desc ?? "")}
+        value={String(draft.data.desc ?? "")} readingPath="desc"
         onChange={(desc) => setData({ ...draft.data, desc })}
         maxLength={HOMEBREW_DESC_MAX}
         rows={draft.kind === "spell" ? 5 : 3}
         placeholder={
           draft.kind === "spell"
-            ? "Each creature in a 15-foot cone must make a Dexterity saving throw, taking 3d6 fire damage on a failed save, or half as much on a successful one."
+            ? t("Each creature in a 15-foot cone must make a Dexterity saving throw, taking 3d6 fire damage on a failed save, or half as much on a successful one.")
             : t("What it is, in the words the players will read.")
         }
         hint={
@@ -181,7 +185,7 @@ export function HomebrewEditor({
               <li key={index} className={cn("flex items-start gap-1.5 text-xs", className)}>
                 <Icon className="mt-0.5 size-3.5 shrink-0" />
                 <span>
-                  {finding.text}
+                  {findingWords(finding, t)}
                   {finding.page ? (
                     <button
                       type="button"
@@ -218,7 +222,7 @@ export function HomebrewEditor({
           className={ui.btnPrimary}
         >
           {busy ? <Loader2 className="size-4 animate-spin" /> : null}
-          {isNew ? t("Keep it") : t("Save", { context: "workshop.party.save" })}
+          {isNew ? t("Keep it", { context: "workshop.homebrew.save" }) : t("Save", { context: "workshop.party.save" })}
         </button>
         {!isNew ? (
           <>
@@ -242,7 +246,7 @@ export function HomebrewEditor({
           </>
         ) : null}
       </div>
-    </div>
+    </div></PublishedReading.Provider>
   );
 }
 

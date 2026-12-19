@@ -29,6 +29,7 @@
 // the readings the server kept (src/lib/dm/claims.ts answers a passage it has
 // read before from memory), so every passage a script holds is read.
 import http from "node:http";
+import { chatShapeErrors } from "./strict-chat-shape.mjs";
 import { answerItemLook, answerReader, isItemLook, isItemRead, isReaderRequest } from "./claims-reader.mjs";
 
 // The first words of the read that asks the players' words whether the party
@@ -111,7 +112,16 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // `share` of their JSON, each by name (not at all with ignoreTools), and it
 // counts four characters a token. model.counted lists the counting paths it
 // was asked; model.counts is the same object, for a test to change.
-export async function fakeModel({ slots = 0, counts = null } = {}) {
+//
+// It refuses what a strict backend refuses in a request's messages (a tool
+// message that answers no call, a call left unanswered: strict-chat-shape.mjs)
+// with a 400 that names the fault, as OpenAI does, so a turn that sends such
+// a shape fails in whichever suite drives it. The request is kept all the
+// same, and the faults are in model.shapeFaults. A permissive backend takes
+// those shapes, which is how one shipped (issue 1417). fakeModel({ strict:
+// false }) is such a backend, for a test whose model sends calls with no id.
+export async function fakeModel({ slots = 0, counts = null, strict = true } = {}) {
+  const shapeFaults = [];
   const counted = [];
   let script = [];
   const slotLog = [];
@@ -345,6 +355,14 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
       }
       requests.push(body);
       slotState.restarted = false;
+      const faults = strict ? chatShapeErrors(body.messages) : [];
+      if (faults.length) {
+        shapeFaults.push(...faults);
+        console.error(`[fake model] refused a request a strict backend refuses: ${faults.join("; ")}`);
+        res.writeHead(400, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: { message: `Invalid request: ${faults[0]}.`, type: "invalid_request_error" } }));
+        return;
+      }
       const entry = script[served] ?? fallback;
       served += 1;
       if (entry.fail) {
@@ -377,6 +395,7 @@ export async function fakeModel({ slots = 0, counts = null } = {}) {
 
   return {
     requests,
+    shapeFaults,
     counted,
     counts,
     readerRequests,

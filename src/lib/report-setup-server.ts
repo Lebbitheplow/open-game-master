@@ -297,7 +297,7 @@ async function narrationFacts(table: ReportTable | undefined, caps: Capabilities
   const speech = ttsBackend();
   const on = speech.provider !== "off" && (table ? table.game.ttsEnabled !== false : true);
   const model = await within(narrationModel(speech), PROBE_MS, speech.model);
-  const backend =
+  const backend = speech.builtin ? "Built-in Kokoro" :
     speech.provider === "off"
       ? "off"
       : speech.provider === "kokoro"
@@ -306,7 +306,8 @@ async function narrationFacts(table: ReportTable | undefined, caps: Capabilities
           ? `${hostedProvider(speech.v1)} speech (hosted API)`
           : `an OpenAI-compatible speech server ${where(speech.v1)}`;
   if (on && caps) {
-    if (caps.tts.needsModel) checks.push("Narration is on, but no speech model is chosen.");
+    if (speech.builtin && !caps.tts.reachable) checks.push("Download built-in Kokoro in Admin > Speech first.");
+    else if (caps.tts.needsModel) checks.push("Narration is on, but no speech model is chosen.");
     else if (!caps.tts.reachable) checks.push("Narration is on, but the speech server did not answer.");
   }
   return { on, backend, model, voice: table?.game.ttsVoice || speech.defaultVoice, characterVoices: Boolean(table?.game.ttsAutoCast) };

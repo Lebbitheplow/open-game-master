@@ -1,12 +1,15 @@
 "use client";
 
+import { VoiceMixer } from "@/components/VoiceMixer";
+import { initialMix, mixerChoices, mixId, mixLabel, readMix, recommendations, voiceName } from "@/lib/voice-mixer-logic";
 import { useEffect, useState } from "react";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { NARRATOR_DEFAULTS, voicesFirstIn } from "@/lib/tts-voices";
 import { SHIPPED_VOICES, heldTtsVoices, loadTtsVoices, type VoiceList } from "@/lib/tts-voice-list";
-import { TABLE_LANGUAGE_NAMES, type TableLanguage } from "@/lib/schemas/game-settings-options";
+import { TABLE_LANGUAGE_NAMES, type Genre, type TableLanguage } from "@/lib/schemas/game-settings-options";
+import { genrePreset } from "@/lib/genres";
 import { useT } from "@/lib/locale";
 
 // The narrator voice pickers (campaign settings, the campaign creator, the
@@ -41,9 +44,12 @@ export function voiceLabel(list: VoiceList, voice: string): string {
     const fallback = list.voices.find((entry) => entry.id === list.defaultVoice)?.label ?? list.defaultVoice;
     return fallback ? `${fallback} · server default` : "The server's default voice";
   }
+  const mix = list.provider === "kokoro" && readMix(voice);
+  if (mix) return mixLabel(mix);
   return list.voices.find((entry) => entry.id === voice)?.label ?? voice;
 }
 
+const MIX = "\u0000mix";
 const CUSTOM = "\u0000custom";
 
 export function VoicePicker({
@@ -55,9 +61,9 @@ export function VoicePicker({
   // An entry ahead of the voices, for a picker that may also choose none
   // ("The narrator's voice" in the cast editor). Its value is "".
   noneLabel,
-  // The table's language, whose voices are offered first; none outside a
-  // campaign (the workshop's cast).
+  // Older hosts may omit the language when loading the workshop's cast.
   language,
+  genre,
 }: {
   value: string;
   onChange: (voice: string) => void;
@@ -66,9 +72,17 @@ export function VoicePicker({
   className?: string;
   noneLabel?: string;
   language?: TableLanguage;
+  genre?: Genre;
 }) {
   const list = useTtsVoices();
-  const listed = list.voices.some((voice) => voice.id === value);
+  const t = useT();
+  const [mixing, setMixing] = useState(false);
+  const suggestions = recommendations(list, genre, language);
+  const choices = mixerChoices(list, language);
+  const initial = initialMix(choices, value, suggestions?.mix);
+  const current = readMix(value);
+  const editable = current && initial && mixId(initial) === value;
+  const listed = editable || list.voices.some((voice) => voice.id === value);
   // Typing is open when asked for, and whenever the saved voice is one the
   // server did not list (a custom one, or a voice from another server).
   const [typing, setTyping] = useState(false);
@@ -81,11 +95,32 @@ export function VoicePicker({
     setDraft(value);
   }
 
-  const options: SelectOption<string>[] = [
-    ...(noneLabel ? [{ value: "", label: noneLabel }] : []),
-    ...(language ? voicesFirstIn(language, list.voices) : list.voices).map((voice) => ({ value: voice.id, label: voice.label })),
-    { value: CUSTOM, label: "Custom voice…", hint: "Type any voice this server understands" },
-  ];
+  const options: SelectOption<string>[] = noneLabel ? [{ value: "", label: noneLabel }] : [];
+  if (initial) options.push({ value: MIX, label: t("Mix voices…"), hint: t("Blend two voices or load a favourite") });
+  const featured = new Set<string>();
+  if (suggestions && genre) {
+    const group = t("Recommended for {genre}", { genre: t(genrePreset(genre).name) });
+    for (const [id, hint] of [[suggestions.female, t("Female voice")], [suggestions.male, t("Male voice")]]) {
+      if (id) {
+        featured.add(id);
+        options.push({ value: id, label: voiceName(id), group, hint });
+      }
+    }
+    if (suggestions.mix) {
+      const id = mixId(suggestions.mix);
+      featured.add(id);
+      options.push({ value: id, label: mixLabel(suggestions.mix), group, hint: t("Androgynous blend") });
+    }
+  }
+  if (current && editable && !featured.has(value)) {
+    options.push({ value, label: mixLabel(current), group: t("Current mix") });
+  }
+  const sorted = language ? voicesFirstIn(language, list.voices) : list.voices;
+  const group = featured.size || initial ? t("Other voices") : undefined;
+  for (const voice of sorted) {
+    if (!featured.has(voice.id)) options.push({ value: voice.id, label: voice.label, group });
+  }
+  options.push({ value: CUSTOM, label: t("Custom voice…"), hint: t("Type any voice this server understands"), group });
 
   function commit() {
     const next = draft.trim().slice(0, 120);
@@ -101,6 +136,10 @@ export function VoicePicker({
         label={label}
         value={custom ? CUSTOM : value}
         onChange={(next) => {
+          if (next === MIX) {
+            setMixing(true);
+            return;
+          }
           if (next === CUSTOM) {
             setTyping(true);
             return;
@@ -111,6 +150,20 @@ export function VoicePicker({
         options={options}
         className="min-w-0 grow"
       />
+      {mixing && initial ? (
+        <VoiceMixer
+          key={choices.map((v) => v.id).join(",")}
+          label={label}
+          initial={initial}
+          voices={choices}
+          close={() => setMixing(false)}
+          apply={(voice) => {
+            setMixing(false);
+            setTyping(false);
+            if (voice !== value) onChange(voice);
+          }}
+        />
+      ) : null}
       {custom ? (
         <input
           value={draft}

@@ -7,6 +7,8 @@
 // takes the translator from the component that draws it (the agoLabel
 // pattern in home/types.ts), so a language switch rewords the review with
 // the rest of the builder. Pure otherwise: no React, no database.
+import { isWorkshopClassId } from "@/lib/homebrew/class-data";
+import { contentName } from "@/lib/content/names";
 import { carriedItemLabel } from "@/lib/content/item-labels";
 import type { Locale } from "@/lib/messages-logic";
 import { fixedDieValue, type HpMethod } from "@/lib/srd/hit-points";
@@ -122,22 +124,24 @@ export function purseViewFor(t: Translator, input: {
   };
   keepsStoredGear: boolean;
   backgroundName: string;
+  backgroundId?: string;
   backgroundPurse: number;
   classId: string;
   className: string;
   table: TableRulesState;
 }): PurseView {
   const { purse, table } = input;
-  const spent = purse.spentCopper ? ` ${t("Bought: {price}.", { price: formatPrice(purse.spentCopper) })}` : "";
+  const locale = (t as { locale?: Locale }).locale ?? "en";
+  const spent = purse.spentCopper ? ` ${t("Bought: {price}.", { price: formatPrice(purse.spentCopper, " ", locale) })}` : "";
   const rolledTable = !input.keepsStoredGear && purse.method === "rolled";
   const dice = describeWealthDice(startingWealthDice(input.classId));
   const source = input.keepsStoredGear
     ? t("The coin this character already carries; gear added now is paid from it.{spent}", { spent })
     : rolledTable
       ? table.wealth
-        ? t("This table rolls a {className}'s starting wealth in place of the class kit, and every item is bought from it.{spent}", { className: input.className, spent })
-        : t("This table rolls a {className}'s starting wealth ({dice}) in place of the class kit. Roll it, then buy your gear.", { className: input.className, dice })
-      : t("The {background} background's purse of {amount} gp. The class and background kit is free; anything more is bought from the purse.{spent}", { background: input.backgroundName, amount: input.backgroundPurse, spent });
+        ? t("This table rolls a {className}'s starting wealth in place of the class kit, and every item is bought from it.{spent}", { className: contentName("classes", { name: input.className, slug: input.classId, source: isWorkshopClassId(input.classId) ? "homebrew" : "open5e" }, locale), spent })
+        : t("This table rolls a {className}'s starting wealth ({dice}) in place of the class kit. Roll it, then buy your gear.", { className: contentName("classes", { name: input.className, slug: input.classId, source: isWorkshopClassId(input.classId) ? "homebrew" : "open5e" }, locale), dice })
+      : t("The {background} background's purse of {amount} gp. The class and background kit is free; anything more is bought from the purse.{spent}", { background: input.backgroundId ? contentName("backgrounds", { name: input.backgroundName, slug: input.backgroundId, source: input.backgroundId.startsWith("homebrew:") ? "homebrew" : "open5e" }, locale) : input.backgroundName, amount: input.backgroundPurse, spent });
   return {
     gold: purse.gold,
     copper: purse.copper,

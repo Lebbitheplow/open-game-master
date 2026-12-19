@@ -1,5 +1,6 @@
 "use client";
 
+import { contentReadingData } from "@/lib/content/published-reading-logic";
 import { Loader2, Plus } from "lucide-react";
 import { useEffect, useId, useRef } from "react";
 import { cn } from "@/lib/cn";
@@ -151,8 +152,8 @@ export default function ContentPicker({
                   before adding it costs no extra request. */}
               <InfoButton
                 label={rowName(entry)}
-                meta={kind === "spells" ? spellSummary(entry.data) : undefined}
-                text={describeContentEntry(entry.data)}
+                meta={kind === "spells" ? spellSummary(entry.data, t) : undefined}
+                text={describeContentEntry(contentReadingData(entry), undefined, t)}
                 reference={
                   entry.source === "homebrew" ? undefined : { kind, slug: entry.slug }
                 }

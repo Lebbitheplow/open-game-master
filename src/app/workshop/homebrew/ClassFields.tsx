@@ -1,5 +1,7 @@
 "use client";
 
+import { PublishedInput, PublishedTextArea } from "@/app/workshop/homebrew/fields";
+import { armorTrainingLabel } from "@/lib/workshop/option-labels";
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -125,8 +127,9 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
             />
             <div className="min-w-0 space-y-1">
               <span className="flex flex-wrap items-center gap-2">
-                <input
+                <PublishedInput
                   value={row.feature.n}
+                  readingPath={["levels", String(row.level), String(flat.slice(0, index).filter(entry => entry.level === row.level).length), "n"]}
                   aria-label={t("Feature name")}
                   placeholder="Arcane Strike"
                   maxLength={80}
@@ -139,8 +142,9 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
                   </span>
                 ) : null}
               </span>
-              <textarea
+              <PublishedTextArea
                 value={row.feature.d}
+                readingPath={["levels", String(row.level), String(flat.slice(0, index).filter(entry => entry.level === row.level).length), "d"]}
                 aria-label={t("What it does")}
                 placeholder="Once a turn, a weapon hit deals an extra 1d8 force damage."
                 maxLength={1500}
@@ -196,6 +200,7 @@ function ArmorTraining({ armor, onChange }: { armor: string[]; onChange: (armor:
     <Field label={t("Armor training")} hint={nonmetal ? t("No metal armor or shields, as the druid.") : undefined} plain>
       <ToggleChips
         options={ARMOR_TRAINING}
+        labels={Object.fromEntries(ARMOR_TRAINING.map(value => [value, armorTrainingLabel(value, t.locale)]))}
         selected={shown}
         onChange={(next) => onChange(next.map((entry) => (entry === "shields" && nonmetal ? NONMETAL_SHIELDS : entry)))}
       />

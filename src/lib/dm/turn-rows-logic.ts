@@ -196,7 +196,7 @@ const SCENE_COLUMNS = ["status", "outcome", "ended_instant"] as const;
 const ENDED_COLUMNS = [...SCENE_COLUMNS, "summary", "summary_json"] as const;
 
 // A row of another table, as the event log and the revert's question name it.
-const WORDS: Readonly<Record<string, readonly [string, string]>> = {
+export const TURN_CHANGE_WORDS: Readonly<Record<string, readonly [string, string]>> = {
   character_sheets: ["character sheet", "character sheets"],
   campaigns: ["the scene", "the scene"],
   npcs: ["NPC", "NPCs"],
@@ -219,7 +219,7 @@ const WORDS: Readonly<Record<string, readonly [string, string]>> = {
 };
 
 function wordFor(table: string, count: number): string {
-  const [one, more] = WORDS[table] ?? ["record", "records"];
+  const [one, more] = TURN_CHANGE_WORDS[table] ?? ["record", "records"];
   if (one.startsWith("the ")) {
     return one;
   }

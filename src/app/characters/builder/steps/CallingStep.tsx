@@ -195,7 +195,7 @@ export function CallingStep({
       Healer: t("Healer"),
       Support: t("Support"),
       Control: t("Control"),
-      Utility: t("Utility"),
+      Utility: t("Utility", { context: "character.class-role" }),
     };
     return [
       {
@@ -536,7 +536,7 @@ export function classDetailsMeta(
   return [
     meta,
     saves?.length ? t("Saves {list}", { list: saves.map((ability) => t(abilityName(ability))).join(", ") }) : "",
-    reading ? t("Role: {roles}", { roles: reading.roles.map((role) => ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility") } as Record<string, string>)[textKey(role)] ?? role).join(" / ") }) : "",
+    reading ? t("Role: {roles}", { roles: reading.roles.map((role) => ({ "tank": t("Tank"), "dps": t("DPS"), "healer": t("Healer"), "support": t("Support"), "control": t("Control"), "utility": t("Utility", { context: "character.class-role" }) } as Record<string, string>)[textKey(role)] ?? role).join(" / ") }) : "",
     reading
       ? reading.playsLike.toLowerCase() === id.toLowerCase()
         ? t("One of the core four")

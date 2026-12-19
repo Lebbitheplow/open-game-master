@@ -7,7 +7,10 @@
 // names it and says what is inside it. The area list nests each part under
 // its place by its short name. The lead files a place under a bigger one
 // from the area's menu, and the vault the AI never wrote, added by hand, takes
-// its two rooms once they are filed under it.
+// its two rooms once they are filed under it. The same picker opens from the
+// region map itself: a tapped dot offers its own map to everyone and, to the
+// lead, "Part of a bigger place" and its parts; and Add a place puts a new
+// room straight inside a place.
 import { axeViolations, check, eventually, openPanelTab } from "../lib.mjs";
 
 const visible = (locator) => locator.locator("visible=true").first();
@@ -126,5 +129,57 @@ export default {
     await t.shot("vault-folded");
     const passage = visible(page.locator(`${root}button[aria-label^="Hollowroot Vault Entrance Passage"]`));
     await eventually(async () => /^\s*Entrance Passage/.test((await passage.textContent().catch(() => "")) ?? ""), { label: "the passage listed under the vault by its short name" });
+
+    // From the region map: the fair's dot lists the smithy inside it, and the
+    // lead lifts the smithy back out from there.
+    await tapPlace("Thornhollow Fair");
+    const row = visible(page.locator(`${root}[data-testid="region-place-actions"]`));
+    await eventually(() => row.count(), { label: "the fair's row under the map" });
+    check((await row.getByRole("button", { name: "Where is Thornhollow Fair?" }).count()) === 1, "the fair's row offers Part of a bigger place");
+    const smithyPart = visible(row.getByRole("button", { name: "Where is Thornhollow Smithy?" }));
+    await eventually(() => smithyPart.count(), { label: "the smithy listed inside the fair" });
+    // The row fades in under the map; it is shot once it has.
+    await eventually(async () => (await row.evaluate((node) => node.getAnimations({ subtree: true }).length)) === 0, { label: "the row settled" });
+    await t.shot("region-place-row");
+    // The same row by day, read by axe there too, then back to the night.
+    const themeWas = await page.evaluate(() => {
+      const was = document.documentElement.dataset.theme ?? "";
+      document.documentElement.dataset.theme = "light";
+      document.documentElement.style.colorScheme = "light";
+      return was;
+    });
+    await page.waitForTimeout(400);
+    await t.shot("region-place-row-day");
+    const dayViolations = await axeViolations(page, `${root}[data-testid="region-place-actions"]`);
+    check(!dayViolations.length, `the row passes axe by day: ${JSON.stringify(dayViolations).slice(0, 400)}`);
+    await page.evaluate((was) => {
+      document.documentElement.dataset.theme = was;
+      document.documentElement.style.colorScheme = was === "light" ? "light" : "dark";
+    }, themeWas);
+    await t.tap(smithyPart);
+    const fromRegion = visible(page.locator('[data-testid="place-part-of"]'));
+    await eventually(() => fromRegion.count(), { label: "the picker from the region map" });
+    await page.waitForTimeout(900);
+    const regionViolations = await axeViolations(page, '[role="dialog"]');
+    check(!regionViolations.length, `the picker from the region passes axe: ${JSON.stringify(regionViolations).slice(0, 400)}`);
+    await t.tap(visible(fromRegion.getByRole("radio", { name: "Its own place on the region map" })));
+    await eventually(async () => !(await overworld()).locations.find((place) => place.name === "Thornhollow Smithy")?.parentName, { label: "the smithy lifted out from the region map" });
+    await eventually(async () => (await read()).places === 14, { label: "the smithy back on the map beside the fair" });
+
+    // Show its map: the fair's own map in the area panel under the region.
+    await t.tap(visible(row.getByRole("button", { name: "Show the map of Thornhollow Fair" })));
+    await eventually(async () => /^\s*Thornhollow Fair/.test((await visible(page.locator(`${root}li button[aria-pressed="true"]`)).textContent().catch(() => "")) ?? ""), { label: "the area panel shows the fair" });
+
+    // Add a place, straight inside the shrine: the new room folds into the
+    // shrine's dot without a second step.
+    await t.tap(visible(page.locator(`${root}[data-tour="region-shape"] button`, { hasText: "Shape the region" })));
+    const shape = visible(page.locator(`${root}[data-tour="region-shape"]`));
+    await shape.locator('input[placeholder="The Salt Wharf"]').fill("Duskleaf Shrine Bell Tower");
+    await t.tap(visible(shape.getByRole("button", { name: "The bigger place it is part of" })));
+    await t.tap(visible(page.locator('[role^="menuitem"]', { hasText: /^Duskleaf Shrine$/ })));
+    await t.shot("add-place-inside");
+    await t.tap(visible(shape.getByRole("button", { name: "Put it on the map" })));
+    await eventually(async () => (await overworld()).locations.find((place) => place.name === "Duskleaf Shrine Bell Tower")?.parentName === "Duskleaf Shrine", { label: "the bell tower added inside the shrine" });
+    await eventually(async () => (await read()).places === 14, { label: "the bell tower folds into the shrine's dot" });
   },
 };

@@ -13,7 +13,7 @@ import { Tooltip } from "@/components/ui/Tooltip";
 // second); after that the clip is cached server-side and starts immediately.
 // A sample that cannot be made says why, where it can be read without a
 // hover (issue 88).
-export function VoicePreviewButton({ voice, className }: { voice: string; className?: string }) {
+export function VoicePreviewButton({ voice, className, label }: { voice: string; className?: string; label?: string }) {
   const t = useT();
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [loading, setLoading] = useState(false);
@@ -86,10 +86,12 @@ export function VoicePreviewButton({ voice, className }: { voice: string; classN
         <button
           type="button"
           onClick={toggle}
-          aria-label={t("Preview this voice")}
+          aria-label={label ?? t("Preview this voice")}
+          aria-pressed={playing || loading}
           className={cn(ui.btnSmall, "shrink-0 px-2", failed && "border-red-800/70", className)}
         >
           <Icon className={cn("size-4", loading && "animate-spin")} />
+          {label}
         </button>
       </Tooltip>
       {failed ? (

@@ -87,7 +87,7 @@ export function DiscordPanel({
     const { ok, data } = await send("PUT", { webhookUrl });
     setBusy(null);
     if (!ok) {
-      setStatus({ tone: "error", text: typeof data.error === "string" ? data.error : t("Could not save the channel.") });
+      setStatus({ tone: "error", text: typeof data.error === "string" ? t(data.error) : t("Could not save the channel.") });
       return;
     }
     setDraft("");
@@ -107,7 +107,7 @@ export function DiscordPanel({
     setStatus(
       ok
         ? { tone: "ok", text: t("Sent a test post. Look for it in the channel.") }
-        : { tone: "error", text: typeof data.error === "string" ? data.error : t("The test post did not go through.") },
+        : { tone: "error", text: typeof data.error === "string" ? t(data.error) : t("The test post did not go through.") },
     );
   }
 
@@ -117,7 +117,7 @@ export function DiscordPanel({
     const { ok, data } = await send("PUT", { webhookUrl: null });
     setBusy(null);
     if (!ok) {
-      setStatus({ tone: "error", text: typeof data.error === "string" ? data.error : t("Could not remove the channel.") });
+      setStatus({ tone: "error", text: typeof data.error === "string" ? t(data.error) : t("Could not remove the channel.") });
       return;
     }
     onChange({ connected: false });
@@ -130,7 +130,7 @@ export function DiscordPanel({
     ? ""
     : last.ok
       ? t("Last post went through: {when}.", { when })
-      : t("Last post did not go through ({when}): {error}", { when, error: last.error ?? t("Discord did not take the post.") });
+      : t("Last post did not go through ({when}): {error}", { when, error: t(last.error ?? "Discord did not take the post.") });
   const shown = status ?? (lastLine ? { tone: last?.ok ? ("ok" as const) : ("error" as const), text: lastLine } : null);
 
   return (

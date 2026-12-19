@@ -112,6 +112,7 @@ const REGISTRY = {
   "tool-cost.ts:__odmToolCostProbes": { kind: PLUMBING, what: "the counts being asked for right now, so two turns ask once" },
   "tool-cost.ts:__odmToolBaselines": { kind: PLUMBING, what: "what a llama-server counts for a request with no tools, taken off each count: empty, it is counted again" },
   "tool-profiles.ts:GROUPED": { kind: PLUMBING, what: "built at load" },
+  "suggest.ts:__odmSuggestSeats": { kind: PLUMBING, what: "Suggest: each player's last answer, the ask under way and their recent asks; a restart costs one repeated ask" },
   "turn-warmup.ts:__odmTurnHeads": { kind: PLUMBING, what: "prompt warm-ups" },
   "turn-warmup.ts:__odmTurnWarmups": { kind: PLUMBING, what: "prompt warm-ups" },
   "turn-warmup.ts:__odmTurnHeadChecks": { kind: PLUMBING, what: "prompt warm-ups: the check waiting after a change between turns" },

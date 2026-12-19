@@ -3,6 +3,7 @@
 import { rowIcon } from "@/app/workshop/kit";
 import { Plus, X } from "lucide-react";
 import { useState } from "react";
+import { useT } from "@/lib/locale";
 import { AddFromList, type AddOption } from "@/components/ui/AddFromList";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -203,6 +204,7 @@ export function ChipList({
   labelFor?: (value: string) => string;
   max?: number;
 }) {
+  const t = useT();
   const [typed, setTyped] = useState("");
   const add = (value: string) => {
     const trimmed = value.trim().slice(0, maxLength);
@@ -216,6 +218,10 @@ export function ChipList({
     const value = typeof option === "string" ? option : option.value;
     return !items.includes(value);
   });
+  const choices = labelFor ? remaining?.map(option => {
+    const row = typeof option === "string" ? { value: option, label: option } : option;
+    return { ...row, label: labelFor(row.value) };
+  }) : remaining;
   return (
     <div className="space-y-1.5">
       <ul className="stagger flex flex-wrap gap-1.5">
@@ -228,7 +234,7 @@ export function ChipList({
             <button
               type="button"
               onClick={() => onChange(items.filter((current) => current !== item))}
-              aria-label={`Remove ${item}`}
+              aria-label={t("Remove {name}", { name: labelFor ? labelFor(item) : item })}
               className={cn(ui.iconAction, "tap-reach rounded-full p-1 opacity-100 hover:text-red-300")}
             >
               <X className="size-3" />
@@ -237,7 +243,7 @@ export function ChipList({
         ))}
       </ul>
       {options ? (
-        <AddFromList prompt={prompt ?? "Add"} options={remaining ?? []} onPick={add} />
+        <AddFromList prompt={prompt ?? (t("Add"))} options={choices ?? []} onPick={add} />
       ) : (
         <div className="flex gap-1.5">
           <input
@@ -255,7 +261,7 @@ export function ChipList({
             className={cn(input, "min-w-0 flex-1")}
           />
           <button type="button" onClick={() => add(typed)} disabled={!typed.trim()} className={cn(ui.btnSmall, "text-xs")}>
-            <Plus className="size-3.5" /> Add
+            <Plus className="size-3.5" /> {t("Add")}
           </button>
         </div>
       )}

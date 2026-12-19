@@ -1,8 +1,13 @@
 "use client";
+import { hasPlural, hasMessage } from "@/lib/i18n/translate";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { shareAction } from "@/components/share/share-action";
 import { passageCard } from "@/lib/share/specs-logic";
+import { pluralOf } from "@/lib/messages-logic";
+import { useCalendarReading } from "@/lib/dm/calendar-reading";
+import { storedDateWords } from "@/lib/dm/calendar-words";
+import type { CalendarDefinition } from "@/lib/dm/calendar";
 import type { Locale } from "../../../lib/i18n/translate.ts";
 
 import { isOocAnswer } from "@/lib/dm/ooc-question";
@@ -16,7 +21,8 @@ import { useFaceChain } from "@/app/campaigns/[campaignId]/useFaceChain";
 import { useFaceSize } from "@/app/campaigns/[campaignId]/useFaceSize";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
-import { contentName } from "@/lib/content/names";
+import { TURN_CHANGE_WORDS } from "@/lib/dm/turn-rows-logic";
+import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
 import {
   ADVENTURE_BEGINS_NOTE,
@@ -44,7 +50,7 @@ import { variantUrl } from "@/lib/image-variant-url";
 // The transcript's smaller voices: the table's own notices and what the
 // players say. The DM's passage, the hero of the screen, is MessageItem.tsx.
 
-type T = (key: string, vars?: Record<string, string | number>) => string;
+type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
 export function copyAction(t: T, message: CampaignMessage): MessageAction {
   return {
@@ -100,13 +106,14 @@ export function reportAction(t: T, message: CampaignMessage, onReport: (message:
 const ADVENTURE_BEGINS_DM_LINE = `${ADVENTURE_BEGINS_NOTE} The Game Master opens the scene.`;
 
 export function translateDuration(t: T, raw: string): string {
-  return raw.replace(/(?<!\p{L})(\d+)\s+(week|weeks|day|days|hour|hours|minute|minutes)(?!\p{L})/gu, (_, n, unit) => {
+  return raw.replace(/(?<![\p{L}\d.,])(\d+(?:\.\d+)?)\s+(week|weeks|day|days|hour|hours|minute|minutes)(?!\p{L})/gu, (_, n, unit) => {
     const base = unit.replace(/s$/, "");
-    return t(Number(n) === 1 ? `{n} ${base}` : `{n} ${base}s`, { n });
+    return hasPlural(t.locale ?? "en", `{count} ${base}`, `{count} ${base}s`) ? pluralOf(t)(`{count} ${base}`, `{count} ${base}s`, { count: Number(n) }) : t(Number(n) === 1 ? `{n} ${base}` : `{n} ${base}s`, { n });
   });
 }
 
-export function translateCalendarDate(t: T, raw: string): string {
+export function translateCalendarDate(t: T, raw: string, calendar?: CalendarDefinition | null): string {
+  if (hasMessage(t.locale, "{day} {month}, year {year}{suffix} ({time})")) return storedDateWords(t, raw, calendar);
   const DAYS = ["Firstday", "Seconday", "Midweek", "Fourthday", "Fifthday", "Restday", "Midday"];
   const MONTHS = [
     "Deepwinter", "Frostmoon", "Thaw", "Greening", "Bloom", "Seedfall",
@@ -126,9 +133,9 @@ export function translateCalendarDate(t: T, raw: string): string {
   return dateStr;
 }
 
-function translateCalendarClause(t: T, raw: string): string {
+function translateCalendarClause(t: T, raw: string, calendar?: CalendarDefinition | null): string {
   return raw.replace(/It is now ([^.\n]*\b(?:year \d+|Day \d+)\b[^.\n]*)\./g, (_: string, rest: string) =>
-    t("It is now {date}.", { date: translateCalendarDate(t, rest) }),
+    t("It is now {date}.", { date: translateCalendarDate(t, rest, calendar) }),
   );
 }
 
@@ -168,7 +175,32 @@ function translateConditionWord(t: T, word: string): string {
   return MAP[word] ? t(MAP[word]) : word;
 }
 
-export function translateSystemNote(t: T, raw: string): string {
+// A join marker is provenance; its backstory and all names stay literal.
+export function translatePartyNote(t: T, raw: string, join = false): string {
+  const locale = t.locale ?? "en";
+  if (!hasMessage(locale, "{name}, {identity}, joins the party{replaced}.")) return raw;
+  if (join) {
+    const match = /^(.*), a (.+), joins the party(?:, taking the place of (.*), who fell)?\.(.*) Introduce them into the scene at the next natural moment\.$/.exec(raw);
+    if (match) return t("{name}, {identity}, joins the party{replaced}.", { name: match[1], identity: partyIdentityName(match[2], locale), replaced: match[3] ? t(", taking the place of {name}, who fell", { name: match[3] }) : "" }) + match[4].replace(/^ Their backstory: /, () => t(" Their backstory: ")) + " " + t("Introduce them into the scene at the next natural moment.");
+  }
+  const companion = /^(?:(.+) brings a companion into the party|A companion joins the party): (.+), a (.+)\. Introduce them into the scene at the next natural moment\.$/.exec(raw);
+  if (companion) return (companion[1] ? t("{bringer} brings a companion into the party: {name}, {identity}.", { bringer: companion[1], name: companion[2], identity: partyIdentityName(companion[3], locale) }) : t("A companion joins the party: {name}, {identity}.", { name: companion[2], identity: partyIdentityName(companion[3], locale) })) + " " + t("Introduce them into the scene at the next natural moment.");
+  const lent = /^([^\n]+?) plays ([^\n]+?) for now, in ([^\n]+)'s place\.$/.exec(raw);
+  if (lent && raw.split(" plays ").length === 2 && raw.split(" for now, in ").length === 2) return t("{who} plays {name} for now, in {owner}'s place.", { who: lent[1], name: lent[2], owner: lent[3] });
+  const back = /^([^\n]+?) is back in ([^\n]+)'s hands\.$/.exec(raw);
+  if (back && raw.split(" is back in ").length === 2) return t("{name} is back in {owner}'s hands.", { name: back[1], owner: back[2] });
+  const end = /^The session is over: ([^\n]+) back in their own players' hands\.$/.exec(raw);
+  if (end) return t("The session is over: {names} back in their own players' hands.", { names: end[1] });
+  return raw;
+}
+
+export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefinition | null): string {
+  if (hasMessage(t.locale, "Session {n} begins.") || hasMessage(t.locale, "{name}, {identity}, joins the party{replaced}.")) {
+    const party = translatePartyNote(t, raw);
+    if (party !== raw) return party;
+    const session = /^Session (\d+) (begins|ends)\.$/.exec(raw);
+    if (session) return t(session[2] === "begins" ? "Session {n} begins." : "Session {n} ends.", { n: session[1] });
+  }
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {
     return t("Every character is down and none can rise on their own.");
@@ -275,6 +307,13 @@ export function translateSystemNote(t: T, raw: string): string {
     return t("{mount} goes down and {rider} falls with it.", { mount: m[1], rider: m[2] });
   }
   let out = raw;
+  // Gated on the travel line alone: "Skipped enemy turns resolve
+  // automatically:" is in every catalog (and is read further down for all of
+  // them), so French read "The party travels for 3 jours" through this.
+  if (hasMessage(t.locale, "The party travels for {duration}")) {
+    out = out.replace(/^The party travels(?: for (\d+(?:\.\d+)? (?:minutes?|hours?|days?|weeks?)))?(?=[:.])/, (_, duration) => duration ? t("The party travels for {duration}", { duration: translateDuration(t, duration) }) : t("The party travels"));
+    out = out.replace(/^Skipped enemy turns resolve automatically:/, () => t("Skipped enemy turns resolve automatically:"));
+  }
   out = out.replace(/^The party takes a short rest \(([^)]+)\)/, (_, dur) =>
     t("The party takes a short rest ({duration})", { duration: translateDuration(t, dur) }),
   );
@@ -309,7 +348,7 @@ export function translateSystemNote(t: T, raw: string): string {
   out = out.replace(/It is now ([^']+)'s turn\./g, (_, ch) =>
     t("It is now {character}'s turn.", { character: ch }),
   );
-  out = translateCalendarClause(t, out);
+  out = translateCalendarClause(t, out, calendar);
   out = out.replace(/([^.\n]+?) ends their turn\./g, (_, ch) =>
     t("{character} ends their turn.", { character: ch.trim() }),
   );
@@ -540,11 +579,12 @@ function translateActionTail(t: T, locale: Locale, tail: string): string {
 
 export function SystemMessage({ content, glyph }: { content: string; glyph?: SystemGlyph }) {
   const t = useT();
+  const calendar = useCalendarReading();
   if (content.startsWith(LEAD_NOTE_PREFIX)) {
     return (
       <div data-tone="ember" className="panel session-banner-card rounded-xl border-ember-500/40">
         <SectionHead title={t("Party lead")} glyph="tab-lead" level="h4" className="mb-1" />
-        <p className="text-sm text-amber-100/90">{content.slice(LEAD_NOTE_PREFIX.length)}</p>
+        <p className="text-sm text-amber-100/90">{content.slice(LEAD_NOTE_PREFIX.length) === "Introduce the newly joined character into the scene now." ? t("Introduce the newly joined character into the scene now.") : content.slice(LEAD_NOTE_PREFIX.length)}</p>
       </div>
     );
   }
@@ -580,7 +620,7 @@ export function SystemMessage({ content, glyph }: { content: string; glyph?: Sys
       ? t("The party is assembled and the adventure begins.")
       : content === ADVENTURE_BEGINS_DM_LINE
         ? t("The party is assembled and the adventure begins. The Game Master opens the scene.")
-        : translateSystemNote(t, systemNoteWords(content));
+        : translateSystemNote(t, translatePartyNote(t, systemNoteWords(content), join), calendar);
   return (
     <p className="session-sysline">
       <GameIcon icon={{ kind: "glyph", key: join ? "system-party" : (glyph ?? "cue-bell") }} size="size-6" />
@@ -732,6 +772,11 @@ export function PlayerMessage({
 // "The fight changes: ...") for the EventLog at display time.
 function translateChangePart(t: T, part: string): string {
   const counted = /^(\d+)\s+(.+)$/.exec(part.trim());
+  if (counted) {
+    const pairs = [...Object.values(TURN_CHANGE_WORDS), ["creature", "creatures"], ["token", "tokens"], ["effect", "effects"], ["dropped item", "dropped items"], ["record", "records"]];
+    const pair = pairs.find(([one, more]) => counted[2] === one || counted[2] === more);
+    if (pair && hasPlural(t.locale ?? "en", `{count} ${pair[0]}`, `{count} ${pair[1]}`)) return pluralOf(t)(`{count} ${pair[0]}`, `{count} ${pair[1]}`, { count: Number(counted[1]) });
+  }
   return counted ? t(`{count} ${counted[2]}`, { count: counted[1] }) : t(part.trim());
 }
 

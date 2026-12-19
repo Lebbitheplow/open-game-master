@@ -148,6 +148,45 @@ function mageFlow(turbo: boolean): ComfyModel {
   };
 }
 
+// FLUX.1 as one checkpoint with its two text encoders and VAE (Comfy-Org's
+// fp8 files, the one-file setup ComfyUI's own examples start from). Not
+// known as a checkpoint, one painted at the generic 25 steps and CFG 6 with a
+// negative prompt, which a guidance-distilled model burns under at twice the
+// time. Exact names only: the bare flux1-schnell.safetensors linked into
+// models/checkpoints has no encoders and must stay unknown here, so
+// pictureCheckpoints keeps leaving it out.
+function fluxCheckpoint(dev: boolean): ComfyModel {
+  const variant = dev ? "dev" : "schnell";
+  const file = `flux1-${variant}-fp8.safetensors`;
+  return {
+    id: `flux1_${variant}_checkpoint`,
+    label: `FLUX.1 ${variant}, one file`,
+    family: "FLUX.1",
+    maker: "Black Forest Labs",
+    license: dev ? "FLUX.1 [dev] Non-Commercial License" : "Apache-2.0",
+    released: "2024-08",
+    blurb: dev
+      ? "FLUX.1 dev with its encoders and VAE in one 17 GB checkpoint, 20 steps; non-commercial weights."
+      : "FLUX.1 schnell with its encoders and VAE in one 17 GB checkpoint, 4 steps.",
+    files: {
+      ckpt: checkpointFile(
+        [file],
+        new RegExp(`^flux1-${variant}-fp8\\.safetensors$`, "i"),
+        `${HF}/Comfy-Org/flux1-${variant}/resolve/main/${file}`,
+        dev ? 17.25 : 17.24,
+        `the FLUX.1 ${variant} one-file checkpoint`,
+      ),
+    },
+    graph: {
+      load: { checkpoint: "ckpt" },
+      negative: "zero",
+      ...(dev ? { guidance: 3.5 } : {}),
+      latent: "EmptySD3LatentImage",
+      sampler: { kind: "ksampler", steps: dev ? 20 : 4, cfg: 1, sampler: "euler", scheduler: "simple" },
+    },
+  };
+}
+
 const LUMINA_PREFIX = "You are an assistant designed to generate high quality anime images based on textual prompts. <Prompt Start> ";
 
 export const MORE_MODELS: readonly ComfyModel[] = [
@@ -160,9 +199,13 @@ export const MORE_MODELS: readonly ComfyModel[] = [
     released: "2024-10",
     blurb: "8B in one checkpoint with its three encoders, 20 steps with a real negative.",
     files: {
+      // Stability's own sd3.5_large.safetensors is the diffusion model
+      // alone (Comfy-Org's workflow for it loads the three text encoders
+      // beside it), which CheckpointLoaderSimple cannot paint with, so it is
+      // not this file; curate.ts leaves it off the checkpoints.
       ckpt: checkpointFile(
-        ["sd3.5_large_fp8_scaled.safetensors", "sd3.5_large.safetensors"],
-        /sd[-_ ]?3\.?5[-_ ]?large(?![-_ ]?turbo)/i,
+        ["sd3.5_large_fp8_scaled.safetensors"],
+        /sd[-_ ]?3\.?5[-_ ]?large(?![-_ ]?turbo|\.(safetensors|sft)$)/i,
         `${HF}/Comfy-Org/stable-diffusion-3.5-fp8/resolve/main/sd3.5_large_fp8_scaled.safetensors`,
         14.93,
         "the SD 3.5 Large checkpoint",
@@ -186,7 +229,7 @@ export const MORE_MODELS: readonly ComfyModel[] = [
     files: {
       ckpt: checkpointFile(
         ["sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors"],
-        /sd[-_ ]?3\.?5[-_ ]?medium/i,
+        /sd[-_ ]?3\.?5[-_ ]?medium(?!\.(safetensors|sft)$)/i,
         `${HF}/Comfy-Org/stable-diffusion-3.5-fp8/resolve/main/sd3.5_medium_incl_clips_t5xxlfp8scaled.safetensors`,
         11.64,
         "the SD 3.5 Medium checkpoint",
@@ -228,8 +271,37 @@ export const MORE_MODELS: readonly ComfyModel[] = [
     },
   },
   {
-    // Any checkpoint named like an SDXL model (sd_xl, SDXL, ...XL...) runs
-    // with SDXL's settings, CyberRealistic XL among them.
+    // SDXL distilled to a few steps (Lightning, Hyper, Turbo). At full SDXL's
+    // 25 steps and CFG 6 one comes out overcooked, burnt contrast and crunchy
+    // detail, in twice the time (issue 1411); these are the settings its
+    // fine-tunes ask for, and CFG 2 still weighs a table's negatives. An LCM
+    // one wants its own sampler (curate.ts, checkpointSettings).
+    id: "sdxl_lightning",
+    label: "SDXL Lightning",
+    family: "Stable Diffusion XL",
+    maker: "ByteDance, Lykon and fine-tuners",
+    license: "CreativeML Open RAIL++-M",
+    released: "2024-02",
+    blurb: "Any SDXL checkpoint distilled to a few steps (Lightning, Hyper, Turbo), DreamShaper XL Lightning included. 5 steps.",
+    files: {
+      ckpt: checkpointFile(
+        ["DreamShaperXL_Lightning.safetensors"],
+        /^(?!.*(refiner|sd[-_ ]?3|pony|lcm))(?=.*(?<!x)xl)(?=.*(lightning|hyper(?![-_ ]?real)|turbo))/i,
+        `${HF}/Lykon/dreamshaper-xl-lightning/resolve/main/DreamShaperXL_Lightning.safetensors`,
+        6.94,
+        "an SDXL Lightning, Hyper or Turbo checkpoint",
+      ),
+    },
+    graph: {
+      load: { checkpoint: "ckpt" },
+      negative: "text",
+      latent: "EmptyLatentImage",
+      sampler: { kind: "ksampler", steps: 5, cfg: 2, sampler: "dpmpp_sde", scheduler: "karras" },
+    },
+  },
+  {
+    // Any other checkpoint named like an SDXL model (sd_xl, SDXL, ...XL...)
+    // runs with SDXL's settings, CyberRealistic XL among them.
     id: "sdxl",
     label: "Stable Diffusion XL",
     family: "Stable Diffusion XL",
@@ -240,7 +312,7 @@ export const MORE_MODELS: readonly ComfyModel[] = [
     files: {
       ckpt: checkpointFile(
         ["CyberRealisticXLPlay_V6.0.safetensors", "sd_xl_base_1.0.safetensors"],
-        /^(?!.*(refiner|sd[-_ ]?3|pony)).*(?<!x)xl/i,
+        /^(?!.*(refiner|sd[-_ ]?3|pony|lightning|hyper(?![-_ ]?real)|turbo|lcm)).*(?<!x)xl/i,
         `${HF}/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/sd_xl_base_1.0.safetensors`,
         6.94,
         "an SDXL checkpoint",
@@ -253,6 +325,8 @@ export const MORE_MODELS: readonly ComfyModel[] = [
       sampler: { kind: "ksampler", steps: 25, cfg: 6, sampler: "dpmpp_2m", scheduler: "karras" },
     },
   },
+  fluxCheckpoint(false),
+  fluxCheckpoint(true),
   {
     id: "hunyuan_image_21",
     label: "HunyuanImage 2.1 Distilled",

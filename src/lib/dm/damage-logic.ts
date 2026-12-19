@@ -1,4 +1,5 @@
 import type { Locale } from "../i18n/translate.ts";
+import { hasContext, translateContext } from "../i18n/translate.ts";
 // Pure damage arithmetic: what resistance, vulnerability and immunity do to
 // a number, how a damage type is read out of a stat block's line, and the
 // two conditions that change what a creature resists (petrified, and a rage
@@ -46,6 +47,10 @@ export type DamageLocale = Locale;
 // SRD's own capitalized list heading; a type the maps do not carry stays as
 // it was spelled in.
 export function damageTypeWord(type: string, locale: DamageLocale): string {
+  if (hasContext(locale, "damage.type")) {
+    const key = type.trim().toLowerCase();
+    return DAMAGE_TYPES.includes(key) || key === "untyped" ? translateContext(locale, key, "damage.type") : type;
+  }
   if (locale !== "fr") {
     return type;
   }
@@ -61,6 +66,7 @@ const DAMAGE_TYPE_WORD_RE =
   /\b(acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder)\b/g;
 
 export function damageWords(damage: string, locale: DamageLocale): string {
+  if (hasContext(locale, "damage.type")) return damage.replace(DAMAGE_TYPE_WORD_RE, word => damageTypeWord(word, locale).toLowerCase());
   if (locale !== "fr") {
     return damage;
   }

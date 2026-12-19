@@ -103,6 +103,9 @@ export type HandCard = {
   id: string;
   type: HandCardType;
   name: string;
+  // Canonical phrase name when the card itself already carries a read label.
+  engineName?: string;
+
   cost: HandCost;
   range: string;
   // The headline line ("1d8+3 slashing", "heals 1d8+3", "WIS save DC 13").
@@ -273,7 +276,7 @@ export type HandChoice = {
   // `note` is the option's longer words, shown on hover or focus; `detail`
   // a few words the chip itself shows, for what a finger on a phone must see
   // before it picks (what a loaf or a potion heals).
-  options: Array<{ value: string; label: string; note?: string; detail?: string }>;
+  options: Array<{ value: string; label: string; engineLabel?: string; note?: string; detail?: string }>;
   // What is sent when the player picks none (the first option otherwise).
   fallback?: string;
   // A readied spell's slot level, by spell name (take_action's `level`).

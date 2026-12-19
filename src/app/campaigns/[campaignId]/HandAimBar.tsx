@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Loader2, Minus, PencilLine, Plus, X } from "lucide-react";
+import { ArrowLeft, Lightbulb, Loader2, Minus, PencilLine, Plus, X } from "lucide-react";
 import { useEffect, useRef, type CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { replayAnimation } from "@/lib/motion/replay";
@@ -292,6 +292,7 @@ export function HandAimBar({
   onBack,
   onEdit,
   onCommit,
+  suggestion = null,
 }: {
   card: HandCard;
   targets: HandTargetChip[];
@@ -331,6 +332,9 @@ export function HandAimBar({
   onBack: () => void;
   onEdit: () => void;
   onCommit: () => void;
+  // Why Suggest picked this card for the creature it is aimed at (issue
+  // 1410); null for a card nobody suggested, or one aimed elsewhere since.
+  suggestion?: string | null;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -562,6 +566,15 @@ export function HandAimBar({
       {/* On a short board (world.css, data-hand-share) the numbers are one
           line beside the sentence and this row of buttons stays at the
           Hand's foot while the rest scrolls: the three are named for it. */}
+      {/* Why Suggest picked this card (issue 1410), said here and not beside
+          the fan: the bar is open already, and a fight has no room for rows.
+          Above the sentence and its button, which a phone keeps in view. */}
+      {suggestion ? (
+        <p className="hand-suggest-why mt-2 flex items-start gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[13px] leading-snug text-amber-100" data-suggest-why="">
+          <Lightbulb className="mt-0.5 size-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+          <span>{t("Suggested: {why}", { why: suggestion })}</span>
+        </p>
+      ) : null}
       <div className="hand-aim-foot mt-2 grid gap-2 sm:grid-cols-[minmax(0,15rem)_minmax(0,1fr)]">
         <div className="hand-rows-box">
           <HandPreviewRows rows={rows} />

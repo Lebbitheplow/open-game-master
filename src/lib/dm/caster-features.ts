@@ -16,6 +16,7 @@ import { freeCastResourceId, freeCastRestOf, heldFreeCastId } from "@/lib/srd/fe
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { applyPcDamage } from "@/lib/dm/pc-damage";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import type { SpellFacts } from "@/lib/srd/spell-facts";
@@ -71,8 +72,13 @@ export function payOverchannel(campaign: Campaign, turn: DmTurn, casterId: strin
   }
   const used = sheet.resources?.overchannel?.used ?? 0;
   const resources = { ...sheet.resources, overchannel: { max: sheet.resources?.overchannel?.max ?? 99, used: used + 1 } };
-  patchSheet(sheet.id, { resources });
+  const spent = patchSheet(sheet.id, { resources });
   if (used === 0) {
+    // The later uses publish with the damage they cost; the free one has
+    // nothing after it that does (issue #1430).
+    if (spent) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: spent });
+    }
     return `Overchannel: ${sheet.name} deals the spell's maximum damage; the next use before a long rest will cost them.`;
   }
   const dice = `${(used + 1) * spellLevel}d12`;

@@ -11,8 +11,9 @@ import { voiceConfig, type VoiceMode } from "@/lib/voice/config";
 import { harnessConfig, probeHarness } from "@/lib/harness/status";
 import { isHarnessId } from "@/lib/harness/types";
 import { harnessImagesReady } from "@/lib/harness/images";
-import { soleListedModel } from "@/lib/model-registry/discovery";
+import { soleListedModel, speechServerAnswered } from "@/lib/model-registry/discovery";
 import type { StorySettings } from "@/lib/types";
+import { kokoroInstalled } from "@/lib/kokoro-install";
 import { isOpenAiHost, narrationModel, ttsBackend, type TtsBackend, type TtsProvider } from "@/lib/tts-backend";
 
 // What this server can actually do, derived from the same resolution the DM
@@ -40,7 +41,7 @@ export type Capabilities = {
   // host's name, so a table can see whether narration leaves the building.
   // needsModel: an OpenAI-kind server is there, but no model is picked and
   // it does not list exactly one, so nothing is read aloud.
-  tts: { configured: boolean; reachable: boolean; provider: TtsProvider; place: string; needsModel: boolean };
+  tts: { builtin?: boolean; configured: boolean; reachable: boolean; provider: TtsProvider; place: string; needsModel: boolean };
   // backend: which engine /api/stt will use; wantsWav: whether the browser
   // must send 16 kHz WAV instead of its own recording (the built-in engine).
   stt: { configured: boolean; backend: SttBackend; wantsWav: boolean };
@@ -546,6 +547,15 @@ export const SERVER_FEATURES = {
   // the monster's name and drops the props' and pins' flags unread, so the
   // controls and the help that names them stay hidden there.
   mapSecrets: true,
+  // Suggest (issue 1410, /api/campaigns/[id]/suggest): moves chosen among the
+  // Hand's cards on a player's turn, and drafts for the message box out of a
+  // fight. An older host has no such route, so the Hand and the composer
+  // leave the button out there.
+  playerSuggest: true,
+  // Built-in Kokoro in Admin > Speech: ttsProvider "builtin" and
+  // /api/admin/kokoro. An older host refuses the provider and answers the
+  // download with a 404, so the app leaves the choice out there.
+  builtinKokoro: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
@@ -689,8 +699,8 @@ export function ttsProbeUrl(kokoroBaseUrl: string): string {
 // Where a liveness GET goes for the narration backend. Kokoro-FastAPI has
 // /health beside its /v1; an OpenAI-kind server is asked for its model list,
 // which every one of them serves. OpenAI itself is key-gated and not probed.
-export function speechProbeUrl(backend: Pick<TtsBackend, "provider" | "v1">): string {
-  if (backend.provider === "off" || isOpenAiHost(backend.v1)) {
+export function speechProbeUrl(backend: Pick<TtsBackend, "provider" | "v1" | "builtin">): string {
+  if (backend.builtin || backend.provider === "off" || isOpenAiHost(backend.v1)) {
     return "";
   }
   return backend.provider === "kokoro" ? ttsProbeUrl(backend.v1.replace(/\/v\d+$/, "")) : `${backend.v1}/models`;
@@ -757,19 +767,26 @@ function rememberProbe(url: string, entry: ProbeEntry) {
 // that arrive while the same address is already being asked share that one
 // request instead of each dialling a cold backend (several tabs opening the
 // admin panel at once).
+//
+// `answered` says which statuses count as up; by default only a 2xx. A
+// speech server that keeps no model list answers its probe 404 and is up
+// (issue 1434), so its probe passes its own, and is remembered apart from a
+// storyteller asked the same address.
 export async function probeReachable(
   url: string,
   now = Date.now(),
   headers: Record<string, string> = {},
+  answered?: (status: number) => boolean,
 ): Promise<boolean> {
   if (!url) {
     return false;
   }
-  const cached = probeStore().get(url);
+  const key = answered ? `${url}#answers` : url;
+  const cached = probeStore().get(key);
   if (cached && probeCacheFresh(cached.probedAt, now)) {
     return cached.reachable;
   }
-  const pending = probesInFlight().get(url);
+  const pending = probesInFlight().get(key);
   if (pending) {
     return pending;
   }
@@ -781,18 +798,18 @@ export async function probeReachable(
         headers,
         signal: AbortSignal.timeout(PROBE_TIMEOUT_MS),
       });
-      reachable = response.ok;
+      reachable = answered ? answered(response.status) : response.ok;
       // Only the status matters; the body is not left to the collector.
       await response.body?.cancel().catch(() => undefined);
     } catch {
       reachable = false;
     }
-    rememberProbe(url, { probedAt: now, reachable });
+    rememberProbe(key, { probedAt: now, reachable });
     return reachable;
   })().finally(() => {
-    probesInFlight().delete(url);
+    probesInFlight().delete(key);
   });
-  probesInFlight().set(url, probe);
+  probesInFlight().set(key, probe);
   return probe;
 }
 
@@ -929,7 +946,14 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
       : configured || blankModel
       ? probeReachable(storyProbeUrl(settings, ollamaBase), Date.now(), storyHeaders)
       : Promise.resolve(false),
-    probeReachable(speechProbeUrl(speech), Date.now(), speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {}),
+    speech.builtin
+      ? kokoroInstalled()
+      : probeReachable(
+          speechProbeUrl(speech),
+          Date.now(),
+          speech.apiKey ? { Authorization: `Bearer ${speech.apiKey}` } : {},
+          speech.provider === "openai" ? speechServerAnswered : undefined,
+        ),
     probeReachable(imagesProbeUrl(settings.imageBackend, comfyBase, fluxBase)),
     whisperSwitchedOff(sttBase) ? Promise.resolve(false) : probeReachable(sttProbeUrl(sttBase)),
   ]);
@@ -997,7 +1021,8 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
       // reads nothing aloud. OpenAI itself is ready when it has a key, like
       // the image backend; a server with an address counts as configured
       // when the admin or env named it, or when the default one answers.
-      configured:
+      ...(speech.builtin ? { builtin: true } : {}),
+      configured: speech.builtin ? ttsReachable :
         speech.provider === "off" || (speech.provider === "openai" && !speechModel)
           ? false
           : isOpenAiHost(speech.v1)

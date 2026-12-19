@@ -812,6 +812,34 @@ await test("G21: an Oathbow shot swears its target: advantage, no half cover, +3
   world.patch(hero.id, { conditions: [], conditionMeta: {} });
 });
 
+const { listEventsSince } = await import("../src/lib/events.ts");
+const { latestSeq } = await import("../src/lib/db/campaigns.ts");
+
+await test("G21b: an Oathbow shot from hiding keeps the oath it swore, spends the hiding, and the table is sent the sheet as stored (issue #1430)", async () => {
+  // The spends cleared the hiding from the sheet as the attack's plan had
+  // read it, from before the oath was written, so the oath went with the
+  // hiding; and the arrow it spent was never published.
+  const goblin = await freshArena();
+  arm({ str: 10, dex: 16, equipment: [{ name: "Oathbow", qty: 1, attuned: true }, { name: "Arrows", qty: 20 }], conditions: ["hidden"], conditionMeta: {} });
+  place(goblin.id, 6, 0);
+  place(hero.id, 0, 0);
+  const from = latestSeq(world.campaignId);
+  // The arrow named, so it is counted with the ammunition rule off.
+  const shot = await kit.swing(hero.id, { weapon: "Oathbow", ammo: "Arrows" }, 2, 15, 4, 3, 3, 3);
+  assert.equal(shot.ok, true, shot.error);
+  const stored = world.sheet(hero.id);
+  assert.ok(!stored.conditions.some((entry) => /^hidden$/i.test(entry)), "the shot did not spend the hiding");
+  const sworn = stored.conditions.find((entry) => /sworn enemy/i.test(entry));
+  assert.ok(sworn, `the hiding's clear took the oath with it: ${JSON.stringify(stored.conditions)}`);
+  assert.equal(stored.conditionMeta[sworn].source, goblin.id);
+  assert.equal(stored.equipment.find((item) => /arrow/i.test(item.name))?.qty, 19, "the shot spent no arrow");
+  const sent = listEventsSince(world.campaignId, from, 500).filter((event) => event.type === "sheet_updated" && event.payload.sheet.id === hero.id).at(-1);
+  assert.ok(sent, "the shot published no sheet");
+  const withoutStamp = (row) => Object.fromEntries(Object.entries(row).filter(([key]) => key !== "updatedAt"));
+  assert.deepEqual(withoutStamp(sent.payload.sheet), JSON.parse(JSON.stringify(withoutStamp(stored))), "the last sheet sent is not the sheet stored");
+  world.patch(hero.id, { conditions: [], conditionMeta: {} });
+});
+
 await kit.endFight();
 world.close();
 finish();

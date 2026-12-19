@@ -18,6 +18,7 @@ import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
 import { checkSaid } from "@/lib/roll-parts";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { addSheetCondition } from "@/lib/dm/action-common";
 import { acWithEffects } from "@/lib/dm/ac-effects";
 import { handleCastAtEnemy } from "@/lib/dm/cast-tools";
@@ -460,7 +461,12 @@ export function opportunity(ctx: Ctx): ToolResult {
   const after = getSheetById(sheet.id);
   if (after?.conditions.some((entry) => entry.toLowerCase() === READIED)) {
     const cleared = removeConditions(after.conditions, after.conditionMeta, [READIED]);
-    patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    // Published when laid; what the attack did not spend (all of it, when
+    // the attack was refused) cleared here was never told (issue #1430).
+    const unmarked = patchSheet(after.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
+    if (unmarked) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: unmarked });
+    }
   }
   return "error" in result ? result : { ...result, reaction: "Opportunity attack" };
 }

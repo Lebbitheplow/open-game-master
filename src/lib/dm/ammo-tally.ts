@@ -8,6 +8,7 @@
 
 import { getActiveEncounter, saveEncounter, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { ammoCount, ammoKindForItem, ammoSplit, findAmmo, PLAIN_AMMO, withAmmoCount } from "@/lib/srd/ammunition";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 
@@ -101,7 +102,12 @@ export function recoverAmmo(encounter: Encounter): Record<string, number> {
       const plainName = ordinary?.item.name ?? PLAIN_AMMO[kind];
       recovered[`${owner.name}: ${plainName}`] = (recovered[`${owner.name}: ${plainName}`] ?? 0) + plain;
     }
-    patchSheet(sheetId, { equipment });
+    // Told here: the end of a fight publishes a sheet only when it pays
+    // experience, so the quiver read as spent until then (issue #1430).
+    const refilled = patchSheet(sheetId, { equipment });
+    if (refilled) {
+      publishPersisted(encounter.campaignId, "sheet_updated", { sheet: refilled });
+    }
   }
   return recovered;
 }

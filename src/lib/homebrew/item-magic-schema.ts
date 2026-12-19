@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { isValidExpression } from "@/lib/dice";
-import type { ArmorRiders, ChargeRule, GearDice, WeaponRiders } from "@/lib/srd/magic-gear";
+import type { ArmorRiders, ChargeRule, GearDice, ItemCheckRider, WeaponRiders } from "@/lib/srd/magic-gear";
+import { CHECK_ABOUT, NATURAL_TERRAINS } from "@/lib/dm/roll-about";
 import type { ItemSpell } from "@/lib/srd/item-spells";
 import type { AttunementRule } from "@/lib/srd/magic-items";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
@@ -127,6 +128,26 @@ export const checkRidersSchema = z.object({
   // 5.1, Gloves of Thievery): src/lib/srd/item-check-riders.ts lockBonus.
   lockBonus: int(-10, 10).optional(),
   advantage: z.array(z.enum(SKILL_IDS)).max(SKILL_IDS.length).optional(),
+  // A published item's riders keyed to what a check is about, who it is
+  // with or where (src/lib/srd/magic-gear.ts ItemCheckRider): a copy of a
+  // Glazed Blade keeps its advantage on Persuasion with humanoids and fey,
+  // which the fields above cannot say.
+  riders: z
+    .array(
+      z.object({
+        skills: z.array(z.enum(SKILL_IDS)).min(1).max(SKILL_IDS.length).optional(),
+        abilities: z.array(z.enum(["str", "dex", "con", "int", "wis", "cha"])).min(1).max(6).optional(),
+        advantage: z.literal(true).optional(),
+        disadvantage: z.literal(true).optional(),
+        bonus: int(-10, 10).optional(),
+        initiative: z.literal(true).optional(),
+        about: z.enum(CHECK_ABOUT).optional(),
+        creatures: words(8).min(1).optional(),
+        terrains: z.array(z.enum(NATURAL_TERRAINS)).min(1).max(NATURAL_TERRAINS.length).optional(),
+      }),
+    )
+    .max(12)
+    .optional(),
 });
 
 // A Save DC below 1 is no DC of the item's own, so the wielder's answers
@@ -208,7 +229,7 @@ export type ItemMagic = {
   charges?: ChargeRule;
   powers?: Record<string, ChargeRule>;
   reading?: { ability: "str" | "dex" | "con" | "int" | "wis" | "cha"; amount: number };
-  checks?: { bonus?: number; skillBonus?: Partial<Record<(typeof SKILL_IDS)[number], number>>; lockBonus?: number; advantage?: string[] };
+  checks?: { bonus?: number; skillBonus?: Partial<Record<(typeof SKILL_IDS)[number], number>>; lockBonus?: number; advantage?: string[]; riders?: ItemCheckRider[] };
   spells?: ItemSpell[];
   attunedBy?: AttunementRule;
   cursed?: boolean;

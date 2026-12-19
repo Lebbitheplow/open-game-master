@@ -34,15 +34,19 @@
     "lib/dm/mt-srd-rogue.ts": [2,"quoted: Stroke of Luck's answer names the check it turns"],
     "lib/dm/persons-record.ts": [1,"copied: onto the line a person's turn posts for its rolls"],
     "lib/dm/prompt.ts": [2,"quoted: the recent rolls in GAME STATE"],
-    "lib/roll-labels.ts": [1,"shown: the sentence of a roll whose site still writes it, or stored before its parts, put into the reader's language for the roll card's label, the toast and the chronicle's line; a roll whose parts make its words is shown by them alone"],
+    "lib/roll-labels.ts": [2,"shown: existing card/toast/chronicle detail reader, plus a copy into the exact human-GM system-note prefix reconstructed from its complete rollIds; structured parts supply read labels, no roll prose is used for engine facts."],
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "app/characters/builder/heroNames.ts#str-key": [["key",1,"Lineage id in the selected name seed table."]],
+    "lib/content/published-reading-logic.ts#str-list": [["english-source",2,"Exact source keys, complete English field/path witnesses and unique unchanged printed abilities for read metadata; no engine rule, saved record or arbitrary text matched."],["key",1,"The two field names on an ability in the published reference block, name and desc."]],
+    "lib/content/published-text.ts#str-eq": [["key",2,"a content kind (the route's key) and a row's source (homebrew) as stored"],["english-source",2,"Content kinds and source keys for lazy reader tables; complete parent/feature/level/path witnesses; canonical data and feature text remain unchanged."]],
     "app/sanctuary/postcard.ts#str-eq": [["key", 1, "the share sheet's AbortError, a DOM error name, when the reader closed it"]],
     "app/sanctuary/ResidentMemories.tsx#str-key": [["key", 1, "a friend's visit line by the care action stored with it (pet, treat, groom, play)"]],
     "app/sanctuary/ResidentStage.tsx#str-key": [["key", 1, "the treat's lucide icon by the icon key its family's treat names"]],
     "lib/db/sanctuary-read.ts#str-eq": [["key", 1, "the creature type summon_pet stores; a plain beast draws the form's plate by its type"]],
     "lib/sanctuary/sanctuary-logic.ts#str-eq": [["key", 6, "the creature type summon_pet stores for a familiar (celestial, fey, fiend): the spirit family, and the glow its portrait is painted with"]],
+    "lib/usage/attribution-logic.ts#str-list": [["key",1,"the two request body fields the attribution labels add, user and metadata"]],
     "lib/sanctuary/sanctuary-logic.ts#str-list": [["english-source", 15, "the words of the SRD's creature names by the family each reads as (a pet's form is its stat block's name, a mount's its profile's): they choose a resident's corner of the vale and the words it answers with; a form in another language reads as a plain beast, which loses only those"]],
     "lib/motion-still.ts#str-eq": [["key",1,"the rule type, compared to the media rule's own type so only media conditions are rewritten (Motion: Still)"]],
     "lib/motion-still.ts#re-word": [["key",3,"a stylesheet's media condition: the CSS feature prefers-reduced-motion and its values, matched as CSS writes them (Motion: Still)"]],
@@ -97,6 +101,33 @@
     "app/workshop/bestiary/AdjustPanel.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "lib/help/monster-block-text.ts#str-eq": [["key",1,"the pack row's own name for walking speed"]],
     "lib/workshop/copy-link-logic.ts#str-key": [["key",1,"the content routes' kind names (fixed choice)"]],
+    "app/api/content/[kind]/[slug]/route.ts#str-list": [["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/campaigns/[campaignId]/MessageParts.tsx#str-split": [["display",2,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
+    "app/characters/builder/tool-count-logic.ts#str-eq": [["english-source",1,"Known built-in tool-choice category ids; plural read labels only, canonical choices preserved."]],
+    "app/characters/builder/tool-count-logic.ts#str-split": [["english-source",1,"Known built-in tool-choice category ids; plural read labels only, canonical choices preserved."]],
+    "components/ui/InfoDialog.tsx#re-word": [["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "components/usePublishedReading.ts#str-eq": [["key",3,"Reject homebrew origins and check the exact title of the publication returned by the reader."]],
+    "lib/battlemap/hand-display.ts#re-word": [["display",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "lib/battlemap/hand-display.ts#toUpperCase": [["display",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "lib/battlemap/hand-subclass.ts#str-list": [["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "lib/content/names.ts#str-eq": [["english-source",2,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
+    "lib/dm/calendar-words.ts#re-word": [["english-source",2,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
+    "lib/dm/damage-logic.ts#str-eq": [["key",1,"The canonical untyped parser fallback gets a display label; it remains a marker, not a fourteenth damage type."]],
+    "lib/help/rules-text.ts#\\w": [["english-source",4,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "lib/homebrew/published-names.ts#\\w": [["english-source",1,"Diagnostic placeholder keys only; the same canonical text is retained while optional message metadata records key/vars for the UI."]],
+    "lib/roll-labels.ts#\\w": [["english-source",1,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."]],
+    "lib/roll-labels.ts#re-word": [["english-source",2,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."],["english-source",9,"The nine closed changesLine suffix forms, only after a complete rollIds set reconstructs the exact system-note prefix; display only, unknown clauses remain literal."]],
+    "lib/roll-labels.ts#str-eq": [["english-source",5,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."]],
+    "lib/roll-labels.ts#str-list": [["english-source",1,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."],["display",5,"Interpolation field names for the closed source-verified HP/damage note templates; these are variable keys, never authored names."]],
+    "lib/roll-labels.ts#toLowerCase": [["english-source",3,"Display-only closed legacy system roll templates after structured parts take priority; no outcome or mechanical fact inferred; unknown/authored detail remains literal."]],
+    "lib/rulesets/finding-words.ts#\\w": [["english-source",1,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],
+    "lib/rulesets/finding-words.ts#re-word": [["english-source",13,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],
+    "lib/rulesets/finding-words.ts#str-eq": [["english-source",3,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],
+    "lib/rulesets/finding-words.ts#str-list": [["key",1,"Named parameters supplied by the diagnostic producer."],["english-source",2,"Closed number words from the grant formatter."]],
+    "lib/rulesets/finding-words.ts#str-split": [["english-source",1,"Separate damage types joined by the canonical trait diagnostic."]],
+    "lib/rulesets/finding-words.ts#str-startsWith": [["english-source",1,"A closed label from the grant formatter identifies a cantrip list."]],
+    "lib/rulesets/finding-words.ts#toUpperCase": [["english-source",1,"Typed diagnostic keys and the closed output of featGrantWords; canonical diagnostics and author descriptions stay unchanged; translated parameters only."]],
+    "lib/workshop/option-labels.ts#toLowerCase": [["english-source",1,"Canonical skill ids and fixed system option/tag/category labels, read through the existing catalog/name tables; unknown author tags remain literal."]],
     "lib/portrait-prompt.ts#str-key": [["key",1,"a species' size as stored, for its stature words (issue 1375)"]],
     "lib/db/species-picture-travel.ts#str-eq": [["key",3,"homebrew kinds as stored (issue 1375)"]],
     "app/workshop/homebrew/SpeciesPictures.tsx#str-eq": [["key",5,"UI: a painting's state names and the fixed look keys (issue 1375)"]],
@@ -291,7 +322,6 @@
     "lib/dm/deploy-opening-logic.ts#str-eq": [["key",1,"start_encounter's own field name distanceFeet (a tool argument name)"]],
     "lib/dm/last-save.ts#str-list": [["key",1,"the six save ability codes a requested save is read as (str to cha)"]],
     "lib/srd/trigger-table.ts#str-list": [["key",1,"trigger kinds (engine vocabulary)"]],
-    "lib/content/russian-text.ts#str-eq": [["key",2,"a content kind (the route's key) and a row's source (homebrew) as stored"]],
     "lib/content/subclass-choices.ts#[a-z]": [["key",3,"ODM's own pick ids (choice/option) and a choice id made from its label"]],
     "lib/content/subclass-choices.ts#toLowerCase": [["key",1,"a choice id made from its label"]],
     "lib/dm/attack-damage-riders.ts#re-word": [["table-language",1,"meaning reader: the damage type read from a Divine Strike feature's text (authored, pack and workshop subclasses)"]],
@@ -357,7 +387,7 @@
     "app/admin/AdminSettingsPanel.tsx#str-eq": [["key",7,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/admin/AdminSettingsPanel.tsx#str-list": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/admin/AdminSettingsPanel.tsx#toLowerCase": [["display",1,"a label in a sentence"]],
-    "app/admin/AdminSpeechSection.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/admin/AdminSpeechSection.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/admin/AdminUsagePanel.tsx#localeCompare": [["key",1,"lastActivityAt"]],
     "app/admin/AdminUsagePanel.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/admin/AdminWorldsPanel.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -425,7 +455,7 @@
     "app/api/campaigns/join/preview/route.ts#toUpperCase": [["key",1,"join code"]],
     "app/api/campaigns/join/route.ts#toUpperCase": [["key",1,"invite code"]],
     "app/api/characters/import/route.ts#str-includes": [["english-source",1,"ODM's own parse error line"]],
-    "app/api/content/[kind]/[slug]/route.ts#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/api/content/[kind]/[slug]/route.ts#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["english-source",6,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "app/api/content/[kind]/[slug]/route.ts#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/content/[kind]/route.ts#str-case": [["key",11,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/content/[kind]/route.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -557,6 +587,7 @@
     "app/campaigns/[campaignId]/MessageContent.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MessageItem.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/OverworldPanel.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/OverworldAuthoring.tsx#str-eq": [["key",1,"UI: the Part of picker's fixed \"own\" choice (a place of its own)"]],
     "app/campaigns/[campaignId]/moment-parts.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MonsterFields.tsx#toUpperCase": [["display",2,"ability abbreviation and creature type shown"]],
     "app/campaigns/[campaignId]/MonsterHand.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -697,7 +728,6 @@
     "app/characters/builder/derivedReasons.ts#str-list": [["key",1,"the six ability codes an armor class part is written with (armor.ts), engine vocabulary looked up whole in the catalogs"]],
     "app/characters/builder/door.ts#str-eq": [["key",2,"UI: ids, fixed choices, stored values"]],
     "app/characters/builder/door.ts#str-key": [["key",1,"UI: ids, fixed choices, stored values"]],
-    "app/characters/builder/heroNames.ts#str-key": [["key",1,"race family ids"]],
     "app/characters/builder/heroNames.ts#str-list": [["english-source",16,"the builder's own suggested names (UI copy, not a reader)"]],
     "app/characters/builder/lineage.ts#re-word": [["english-source",90,"reference: SRD and content-pack race names found in a lineage's id and name, to pick its art family (a new species has none)"],["table-language",5,"meaning reader: language, cantrip, skill and tool read in a lineage's trait lines (bundled races, and a homebrew species' traits) to show which choice a line asks for"]],
     "app/characters/builder/lineage.ts#toLowerCase": [["english-source",1,"reference: SRD and content-pack race names found in a lineage's id and name, to pick its art family (a new species has none)"]],
@@ -839,13 +869,7 @@
     "app/workshop/homebrew/CopySource.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HazardFields.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HazardFields.tsx#str-list": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/workshop/homebrew/HazardFields.tsx#toUpperCase": [
-      [
-        "display",
-        5,
-        "ability abbreviations shown"
-      ]
-    ],
+    "app/workshop/homebrew/HazardFields.tsx#toUpperCase": [["display",6,"Ability abbreviations, including the translated symptom summary and its English fallback."]],
     "app/workshop/homebrew/HomebrewEditor.tsx#toLowerCase": [["key",1,"class slug"]],
     "app/workshop/homebrew/HomebrewIcon.tsx#str-eq": [["key",7,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/homebrew/HomebrewIcon.tsx#str-key": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -947,7 +971,8 @@
     "components/NotificationBell.tsx#re-word": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/NotificationBell.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ServerAddressButton.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "components/VoicePicker.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "components/VoiceMixer.tsx#str-eq": [["key",1,"Enter key in the favourite name field"]],
+    "components/VoicePicker.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/rulebook/PagePrep.tsx#localeCompare": [["key",1,"updatedAt"]],
     "components/rulebook/PagePrep.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/rulebook/RulebookContents.tsx#re-word": [["english-source",2,"the bundled SRD rulebook's own spell headings"]],
@@ -996,7 +1021,7 @@
     "components/ui/GuidedTour.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/ImageLightbox.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ui/ImageLightbox.tsx#toLowerCase": [["key",1,"file extension"]],
-    "components/ui/InfoDialog.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "components/ui/InfoDialog.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "components/ui/InfoDialog.tsx#toUpperCase": [["display",1,"capitalised text"]],
     "components/ui/ListControls.tsx#localeCompare": [["key",1,"updatedAt, then compareNames"]],
     "components/ui/Markdown.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -1516,7 +1541,7 @@
     "lib/db/world-forge-scenes.ts#str-list": [["key",1,"field names of a storyboard card's links"]],
     "lib/db/world-forge.ts#re-word": [["table-language",2,"meaning reader: creature/monster/beast and artifact/item/treasure read in the names an author gives WorldForge types, to bind a monster or item"]],
     "lib/db/world-link-merge.ts#toLowerCase": [["key",1,"link label (fixed choice)"]],
-    "lib/dice.ts#str-eq": [["key",1,"dice notation (keep highest/lowest)"]],
+    "lib/dice.ts#str-eq": [["key",2,"dice notation (keep highest/lowest)"]],
     "lib/dice.ts#toLowerCase": [["key",1,"dice expression"]],
     "lib/dice/dice-look.ts#toUpperCase": [["key",1,"hex colour"]],
     "lib/dice/dice-sources.ts#str-eq": [["key",1,"stored dice preference"]],
@@ -1720,7 +1745,7 @@
     "lib/dm/chapter-logic.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/check-tools.ts#str-list": [["key",5,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/claims-logic.ts#re-word": [["english-extra",2,"the English words of a player's that only declare an action or a bonus action (ENGLISH_DECLARES, ENGLISH_TURN_WORDS), read only at an English table (claims.ts readTurnEndInWords): a reader's turn_over claim on them ends nothing (issue 966); words in any other language stay the reader's"],["english-extra",2,"the plain English ways a player ends their turn and the words that keep it open (ENGLISH_ENDS_TURN, ENGLISH_NOT_YET), read only at an English table (claims.ts readTurnEndInWords); the reader's turn_over claim reads a player's words in every language, this only catches what a small reader missed"],["english-extra",1,"a net for a small model's English talk about its tool calls (ENGLISH_META_SENTENCE), read only at an English table (metaQuotes); the reader's aside claims cut that talk in every language, this only catches what a small reader missed"],["english-source",1,"the action-line and table-note formats ODM itself writes (\"[Name | attempt]\", \"[Table note]\") echoed back"],["english-extra",1,"the English words that end a turn (OWN_TURN_ENDS), read in a clause that tells the acting character the turn is theirs, only at an English table (narration-guard.ts readNarration): a reader's turn_over claim on \"It is your turn.\" hands nothing on (issues 1099 and 1101); englishOwnTurn's own words are read at Unicode word edges (text-logic.ts WORD_CHAR and namesPattern), words in any other language stay the reader's, and a fight's own opening is held by claims.ts turnOverFor at every table"],["english-extra",1,"namedDone: a player's English words that end their character's turn by the character's name (\"Vyrrath is done.\"), read only at an English table beside the reader (player-word.ts playerEndsTurnInWords, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button"]],
-    "lib/dm/item-claims-logic.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/item-claims-logic.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["table-language",4,"number words one to twelve in English, German, French and Spanish (NUMBER_WORDS), read against the player's own words and the narration's quote by textKey to tell whether a coin amount the reader counted from words is one the words give (wordsCount, play-test 2026-12-18): a miss leaves the payment to the narrator, and no record is chosen by it"]],
     "lib/dm/item-read-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/item-read-logic.ts#str-eq": [["key",2,"the reader's own yes or no to the second look, the two answers its request spells out (through textKey); no table's words are read"]],
     "lib/dm/item-claims-logic.ts#str-eq": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
@@ -1778,23 +1803,7 @@
     "lib/dm/damage-logic.ts#[a-z]": [["english-source",4,"reference: damage types (values the schema lists) found as whole words"]],
     "lib/dm/damage-logic.ts#str-includes": [["english-source",2,"a block's resistance line (pack rows; the workshop writes it from its toggles)"]],
     "lib/dm/damage-logic.ts#str-list": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/damage-logic.ts#toLowerCase": [
-      [
-        "key",
-        4,
-        "condition labels and French damage type word table lookup (engine vocabulary)"
-      ],
-      [
-        "english-source",
-        2,
-        "reference: damage types (values the schema lists) and a block's resistance line"
-      ],
-      [
-        "english-source",
-        1,
-        "a block's condition-immunity line (pack rows; the workshop writes it from its toggles)"
-      ]
-    ],
+    "lib/dm/damage-logic.ts#toLowerCase": [["key",4,"condition labels and French damage type word table lookup (engine vocabulary)"],["english-source",2,"reference: damage types (values the schema lists) and a block's resistance line"],["english-source",1,"a block's condition-immunity line (pack rows; the workshop writes it from its toggles)"],["display",2,"Canonical damage enum lookup and lower-case Russian words in the existing damage-expression reader; not authored names or general prose."]],
     "lib/dm/damage-logic.ts#re-word": [
       [
         "english-source",
@@ -1983,7 +1992,7 @@
     "lib/dm/lore-logic.ts#str-eq": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/lore-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/lore-logic.ts#toLowerCase": [["key",1,"model verdict token"]],
-    "lib/dm/lore-search.ts#str-eq": [["key",9,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/lore-search.ts#str-eq": [["key",10,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/lore-search.ts#str-key": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/lore-search.ts#str-list": [["key",12,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/maneuver-reactions.ts#re-word": [["english-source",1,"reference: SRD maneuver names (the builder writes \"Maneuver: X\"; the model names them as the directive pins)"]],
@@ -2191,7 +2200,7 @@
     "lib/dm/rest-logic.ts#toLowerCase": [["key",3,"condition labels (engine vocabulary)"]],
     "lib/dm/rest-logic.ts#re-word": [["key",1,"the engine's own recovery condition label"]],
     "lib/dm/rest-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/retry-turn-logic.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",5,"chat message roles and the context trace's block ids (protocol)"]],
+    "lib/dm/retry-turn-logic.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",6,"chat message roles and the context trace's block ids (protocol)"]],
     "lib/dm/roll-about.ts#str-list": [["key",5,"fixed choices a check or a save names (tool enums)"]],
     "lib/srd/travel.ts#str-list": [["key",1,"the vehicles travel's aboard names (a tool enum)"]],
     "lib/dm/roll-about.ts#toLowerCase": [["key",1,"a spell's school as an id"]],
@@ -2390,6 +2399,11 @@
     "lib/embedding-cache.ts#str-eq": [["key",1,"a Node error code (EPERM): protocol"]],
     "lib/embedding-cache.ts#re-word": [["key",1,"the .tmp. infix transformers.js puts in a download part's file name: a path, never text a person wrote"]],
     "lib/embedding-cache.ts#[a-z]": [["key",1,"the random suffix of a download part's file name, as transformers.js writes it: a path, never text a person wrote"]],
+    "lib/gpu-share-logic.ts#toLowerCase": [["key",1,"a URL's host name, the storyteller's or ComfyUI's"]],
+    "lib/gpu-share-logic.ts#[a-z]": [["key",2,"a URL's scheme"]],
+    "lib/gpu-share-logic.ts#re-word": [["key",1,"the loopback host names (localhost)"]],
+    "lib/gpu-share.ts#toLowerCase": [["key",1,"this server's own network addresses"]],
+    "lib/gpu-share.ts#str-eq": [["key",2,"a storyteller route's provider (custom, local): a setting's value"]],
     "lib/embeddings.ts#re-word": [["english-source",1,"the embedding library's own English error message"]],
     "lib/embeddings.ts#toLowerCase": [["key",1,"setting value"]],
     "lib/event-audience.ts#str-key": [["key",1,"event type ids"]],
@@ -2439,8 +2453,8 @@
     "lib/help/index.ts#re-word": [["key",1,"a content-pack row's flag value (\"yes\")"]],
     "lib/help/index.ts#str-list": [["key",1,"row field names"]],
     "lib/help/index.ts#toLowerCase": [["key",5,"class, skill and school ids; anchor id from a help title"],["english-source",2,"ODM's own feature guidance strings (bundled data)"]],
-    "lib/help/index.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
-    "lib/help/index.ts#str-eq": [["key",1,"feature sources"]],
+    "lib/help/index.ts#toUpperCase": [["display",1,"ability abbreviation shown"],["display",1,"Uppercase ability abbreviation as a catalog fallback key."]],
+    "lib/help/index.ts#str-eq": [["key",1,"feature sources"],["key",1,"Canonical language/source codes and complete source-reading witnesses; presentation metadata only, no mechanical rule lookup or arbitrary author text replacement."]],
     "lib/help/item-sheet.ts#re-affix": [["english-source",1,"content-pack item rows (Open5e): categories, costs, AC strings, damage and attunement text"]],
     "lib/help/item-sheet.ts#re-word": [["english-source",6,"content-pack item rows (Open5e): categories, costs, AC strings, damage and attunement text"]],
     "lib/help/item-sheet.ts#str-eq": [["english-source",2,"content-pack item rows (Open5e): categories, costs, AC strings, damage and attunement text"]],
@@ -2488,12 +2502,13 @@
     "lib/image-files.ts#str-eq": [["key",1,"upload paths, SQLite column types and table names"]],
     "lib/image-format.ts#re-word": [["key",1,"file magic bytes and variant suffixes"]],
     "lib/image-format.ts#str-eq": [["key",2,"file magic bytes and variant suffixes"]],
-    "lib/image-models/catalog-more.ts#re-word": [["key",37,"model file name patterns and ComfyUI loader names"]],
+    "lib/image-models/catalog-more.ts#RegExp i": [["key",1,"model variant names"]],
+    "lib/image-models/catalog-more.ts#re-word": [["key",39,"model file name patterns and ComfyUI loader names"]],
     "lib/image-models/catalog-more.ts#str-list": [["key",1,"model file name patterns and ComfyUI loader names"]],
     "lib/image-models/catalog.ts#RegExp i": [["key",1,"model variant names"]],
     "lib/image-models/catalog.ts#re-word": [["key",22,"model file name patterns"]],
     "lib/image-models/catalog.ts#toUpperCase": [["key",1,"model variant names"]],
-    "lib/image-models/curate.ts#re-word": [["key",3,"model file name and GPU name patterns, verdicts"]],
+    "lib/image-models/curate.ts#re-word": [["key",6,"model file name and GPU name patterns, verdicts"]],
     "lib/image-models/curate.ts#str-eq": [["key",2,"model file name and GPU name patterns, verdicts"]],
     "lib/image-models/curate.ts#toLowerCase": [["key",2,"model file and device names"]],
     "lib/image-models/files.ts#re-word": [["key",12,"model file name patterns"]],
@@ -2586,7 +2601,7 @@
     "lib/overworld/settlement.ts#str-list": [["key",3,"settlement sizes, terrains and attitudes (fixed choice)"],["key",1,"the scene ids of the kinds of place that hold no settlement (ambience bed ids, engine vocabulary)"],["english-source",34,"the settlement generator's own English names, roles and traits (engine-written content, not a reader)"]],
     "lib/page-isolation.ts#str-list": [["key",2,"HTTP header names and values (protocol)"]],
     "lib/painted-maps.ts#str-eq": [["key",1,"stored setting value"]],
-    "lib/book/book-appendix.ts#toUpperCase": [["display",3,"the adventure book's ability abbreviations and a kicker in capitals, shown"]],
+    "lib/book/book-appendix.ts#toUpperCase": [["display",4,"the adventure book's ability abbreviations (and their English fallback where the bold face lacks the translation's glyphs) and a kicker in capitals, shown"]],
     "lib/book/book-appendix.ts#str-key": [["key",1,"an attitude id to its label"]],
     "lib/book/book-logic.ts#\\b": [["display",1,"an id title-cased for the book (a pregen's species and class)"]],
     "lib/book/book-logic.ts#toUpperCase": [["display",1,"an id title-cased for the book (a pregen's species and class)"]],
@@ -2671,14 +2686,14 @@
     "lib/rulesets/validate-options.ts#str-includes": [["key",1,"engine vocabulary"]],
     "lib/rulesets/validate-options.ts#str-key": [["key",1,"ability ids, hazard kinds and armour categories"]],
     "lib/rulesets/validate-options.ts#str-list": [["english-source",1,"count words in the warning ODM writes"],["key",1,"ability ids (the saves that come up most)"]],
-    "lib/rulesets/validate-options.ts#toUpperCase": [["display",3,"capitalised class id"]],
+    "lib/rulesets/validate-options.ts#toUpperCase": [["display",3,"capitalised class id"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "lib/rulesets/validate.ts#re-word": [["table-language",2,"meaning reader: area words in a homebrew spell's description and \"instantaneous\" in its free-text duration (author text) for a validation warning"]],
     "lib/rulesets/validate.ts#str-eq": [["key",2,"weapon properties, damage types, rarities and charge regain (the workshop's pickers)"]],
     "lib/rulesets/validate.ts#str-includes": [["key",4,"weapon properties, damage types, rarities and charge regain (the workshop's pickers)"]],
     "lib/rulesets/validate.ts#str-key": [["key",1,"weapon properties, damage types, rarities and charge regain (the workshop's pickers)"]],
     "lib/rulesets/validate.ts#str-list": [["key",1,"weapon properties, damage types, rarities and charge regain (the workshop's pickers)"]],
     "lib/rulesets/validate.ts#toLowerCase": [["key",4,"dice expression, condition labels, rarity"]],
-    "lib/rulesets/validate.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
+    "lib/rulesets/validate.ts#toUpperCase": [["display",1,"ability abbreviation shown"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "lib/sample-clip-logic.ts#re-word": [["key",1,"the data: URL scheme and its parameters (RFC 2397)"]],
     "lib/sample-clip-logic.ts#str-eq": [["key",2,"the DOMException names a refused play() carries"]],
     "lib/sample-clip-logic.ts#toLowerCase": [["key",1,"a data URL's base64 marker, which RFC 2397 reads in any case"]],
@@ -2899,6 +2914,7 @@
     "lib/srd/index.ts#toLowerCase": [["key",5,"race id from a race name; class id"],["key",3,"race ids from a race name, and the size ODM's own \"Size (Small)\" pick names"]],
     "lib/srd/index.ts#toUpperCase": [["display",4,"ability abbreviation shown"]],
     "lib/srd/item-check-riders.ts#str-eq": [["key",2,"an ability id and a check's about value (roll-about.ts CHECK_ABOUT): a Dexterity check about a lock (engine vocabulary)"]],
+    "lib/srd/item-check-riders.ts#str-key": [["key",1,"an ability id (engine vocabulary) to the word a roll's note prints"]],
     "lib/srd/item-check-riders.ts#str-list": [["english-source",1,"reference: SRD magic item names"]],
     "lib/srd/item-spells.ts#re-word": [["english-source",56,"reference: SRD magic item names matched whole"]],
     "lib/srd/prayer-beads.ts#str-list": [["english-source",1,"reference: the SRD prayer bead kinds and the spells each holds, matched whole by textKey"]],
@@ -3087,15 +3103,16 @@
     "lib/custom-themes/palette.ts#str-key": [["key",1,"CSS variable names"]],
     "lib/custom-themes/palette.ts#str-list": [["key",1,"CSS variable names"]],
     "lib/custom-themes/picture.ts#str-key": [["key",1,"the flat background colour a picture was painted on (green, magenta)"]],
-    "lib/theme-mode.ts#str-eq": [["key",8,"stored theme values and CSS artwork none sentinels; these are fixed display tokens, never human-written text"]],
     "lib/tours/logic.ts#str-eq": [["key",1,"the fixed interface locale id that selects the French tour fields; never displayed or player-written text"]],
     "lib/tours/account-logic.ts#str-eq": [["key",1,"stored tour state"]],
     "lib/tours/registry.ts#str-key": [["key",2,"tour ids, for the version and the edition each tour is at"]],
     "lib/tours/table.ts#str-list": [["key",8,"tour anchor ids"]],
     "lib/tours/tour-store.ts#str-eq": [["key",1,"stored tour state"]],
     "lib/tours/workshop.ts#str-key": [["key",1,"system ids"]],
+    "lib/kokoro-logic.ts#[a-z]": [["key",1,"Kokoro voice ids in a weighted formula"]],
+    "lib/tts-backend.ts#[a-z]": [["key",2,"Kokoro voice ids in a weighted blend"]],
     "lib/tts-backend.ts#re-word": [["key",1,"HTML document markup"]],
-    "lib/tts-backend.ts#str-eq": [["key",4,"TTS voice ids, provider ids and DOMException names"]],
+    "lib/tts-backend.ts#str-eq": [["key",5,"TTS voice ids, provider ids and DOMException names"]],
     "lib/tts-backend.ts#str-list": [["key",1,"TTS voice ids, provider ids and DOMException names"]],
     "lib/tts-backend.ts#toLowerCase": [["key",1,"hostname"]],
     "lib/tts-cast.ts#[a-z]": [["key",2,"voice ids"]],
@@ -3103,6 +3120,9 @@
     "lib/tts-cast.ts#re-word": [["key",1,"TTS voice ids"]],
     "lib/tts-cast.ts#str-key": [["key",1,"TTS voice ids"]],
     "lib/tts-segments.ts#[a-z]": [["key",1,"the engine's designator letter (\"Goblin B\")"]],
+    "lib/voice-mixer-logic.ts#[a-z]": [["key",5,"Kokoro voice ids in mixer formulas and labels"]],
+    "lib/voice-mixer-logic.ts#toUpperCase": [["key",1,"display initial for a Kokoro voice id"]],
+    "lib/voice-mixer-logic.ts#str-eq": [["key",2,"provider id"]],
     "lib/tts-voices.ts#[a-z]": [["key",2,"voice ids"]],
     "lib/types.ts#str-list": [["key",3,"backend ids and prose sizes"]],
     "lib/update-check.ts#str-list": [["key",1,"environment switch values"]],
@@ -3435,7 +3455,7 @@
     "components/sheet/SheetChoices.tsx#\\w": [["display",1,"an id shown title-cased"]],
     "components/sheet/SheetSpells.tsx#\\b": [["display",1,"an id shown title-cased"]],
     "components/sheet/SheetSpells.tsx#\\w": [["display",1,"an id shown title-cased"]],
-    "components/ui/InfoDialog.tsx#\\w": [["key",2,"markdown emphasis markers"]],
+    "components/ui/InfoDialog.tsx#\\w": [["key",2,"markdown emphasis markers"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "lib/characters/class-words.ts#\\b": [["display",1,"an id shown title-cased"]],
     "lib/characters/class-words.ts#\\w": [["display",1,"an id shown title-cased"]],
     "lib/content/feat-reading-logic.ts#\\b": [["english-source",20,"content-pack text read for what its reader left unread (the pack's English rows), so the misses are counted and listed"]],
@@ -3677,7 +3697,7 @@
     "lib/battlemap/zones-genre-gh.ts#str-list": [["key",1,"zone trigger events (engine vocabulary)"]],
     "lib/dm/genre-gh-last-one-out.ts#str-list": [["key",1,"move action ids (dash, disengage)"]],
     "lib/srd/genre-gh-warded.ts#str-list": [["key",1,"creature types (engine vocabulary)"]],
-    "lib/content/names.ts#toLowerCase": [["key",4,"official SRD table key normalizers (slugKey, canonicalKey, classId) for FR_NAMES_BY_TABLE lookup"]],
+    "lib/content/names.ts#toLowerCase": [["key",4,"official SRD table key normalizers (slugKey, canonicalKey, classId) for FR_NAMES_BY_TABLE lookup"],["english-source",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
     "lib/content/names.ts#str-list": [["key",3,"Open5e's slashless spell slugs mapped to the hyphenated keys the spell tables hold (SPELL_KEY_OVERRIDES)"]],
     "lib/content/names.ts#str-key": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"]],
     "lib/content/names.ts#toUpperCase": [["key",1,"a stored training language (\"deep speech\") title-cased into the catalog's English key for its Chinese label (trainingLanguageLabel)"]],
@@ -3863,13 +3883,7 @@
         "SRD card text English comparisons"
       ]
     ],
-    "app/characters/builder/CardText.tsx#re-word": [
-      [
-        "english-source",
-        8,
-        "SRD card text patterns"
-      ]
-    ],
+    "app/characters/builder/CardText.tsx#re-word": [["english-source",8,"SRD card text patterns"],["english-source",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "app/characters/builder/steps/CallingSetup.tsx#re-word": [
       [
         "english-source",
@@ -4122,13 +4136,7 @@
         "display-only calendar year/day boundary in translateCalendarClause"
       ]
     ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [
-      [
-        "display",
-        86,
-        "display-only translation of DB-stored English system note and player action templates"
-      ]
-    ],
+    "app/campaigns/[campaignId]/MessageParts.tsx#re-word": [["display",86,"display-only translation of DB-stored English system note and player action templates"],["display",9,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "app/campaigns/[campaignId]/MessageParts.tsx#re-affix": [
       [
         "display",
@@ -4143,13 +4151,7 @@
         "display-only: whether the split and the joining lines came back in English (no translation for them), so the server's own sentence is shown"
       ]
     ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#str-eq": [
-      [
-        "display",
-        27,
-        "display-only translation of DB-stored English system note and player action templates"
-      ]
-    ],
+    "app/campaigns/[campaignId]/MessageParts.tsx#str-eq": [["display",27,"display-only translation of DB-stored English system note and player action templates"],["display",1,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "app/campaigns/[campaignId]/MessageParts.tsx#str-key": [
       [
         "display",
@@ -4157,13 +4159,7 @@
         "display-only condition word lookup in translateConditionWord"
       ]
     ],
-    "app/campaigns/[campaignId]/MessageParts.tsx#str-list": [
-      [
-        "display",
-        4,
-        "display-only calendar day/month/part/season word lists in translateCalendarClause"
-      ]
-    ],
+    "app/campaigns/[campaignId]/MessageParts.tsx#str-list": [["display",4,"display-only calendar day/month/part/season word lists in translateCalendarClause"],["display",5,"Known stored system-note templates, marker-qualified joins and fixed plural count words; display only, literal names/backstories preserved; no engine facts inferred."]],
     "components/SceneTitle.tsx#re-word": [
       [
         "display",
@@ -4239,6 +4235,8 @@
     "lib/share/caption-logic.ts#str-list": [["key",1,"the tags ODM suggests, its own words"]],
     "lib/share/png-text-logic.ts#str-eq": [["key",3,"PNG chunk types, the file format's own codes"]],
     "components/share/ShareDialog.tsx#str-eq": [["key",4,"the dialog's own source kinds, status tones and file types"]],
-    "lib/share/card-render.ts#str-key": [["key",1,"a card style's colours by the style's own name"]]
+    "lib/share/card-render.ts#str-key": [["key",1,"a card style's colours by the style's own name"]],
+    "lib/dm/suggest.ts#str-list": [["english-source", 1, "the READ-ONLY DATA fence the server writes round the data in the coach's prompt, as Ask's prompt has it: written, never matched against anything"]],
+    "lib/hints-pref.ts#str-eq": [["key", 1, "the value this device stores for the hints switch (off), compared as stored"]]
   }
 }

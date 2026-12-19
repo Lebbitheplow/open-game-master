@@ -13,7 +13,7 @@ import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
 // problem here (src/app/api/homebrew), and the editor says the same before
 // it is sent (src/app/workshop/homebrew/draft.ts). Pure.
 
-export type LimitProblem = { field: string; text: string };
+export type LimitProblem = { field: string; text: string; message?: import("@/lib/rulesets/validate").FindingMessage };
 
 type Raw = Record<string, unknown>;
 const record = (value: unknown): Raw => (value && typeof value === "object" && !Array.isArray(value) ? (value as Raw) : {});
@@ -47,7 +47,7 @@ function featureProblems(levels: unknown): LimitProblem[] {
     if (features > FEATURE_LIMITS.perLevel) {
       out.push({
         field: `levels.${level}`,
-        text: `Level ${level} has ${features} features, and a level keeps ${FEATURE_LIMITS.perLevel} at most. Move one to another level or fold two into one.`,
+        text: `Level ${level} has ${features} features, and a level keeps ${FEATURE_LIMITS.perLevel} at most. Move one to another level or fold two into one.`, message: { key: "Level {level} has {count} features, and a level keeps {maximum} at most. Move one to another level or fold two into one.", vars: { level: String(level), count: String(features), maximum: String(FEATURE_LIMITS.perLevel) } },
       });
     }
   }
@@ -60,10 +60,10 @@ function featureProblems(levels: unknown): LimitProblem[] {
       const name = String(record(row).n ?? "").trim();
       const words = String(record(row).d ?? "").trim();
       if (name.length > FEATURE_LIMITS.name) {
-        out.push({ field: `levels.${level}`, text: `${quoted(name)} at level ${level} is a name of ${name.length} letters, and a feature's name keeps ${FEATURE_LIMITS.name} at most.` });
+        out.push({ field: `levels.${level}`, text: `${quoted(name)} at level ${level} is a name of ${name.length} letters, and a feature's name keeps ${FEATURE_LIMITS.name} at most.`, message: { key: "{label} at level {level} is a name of {length} letters, and a feature's name keeps {maximum} at most.", vars: { label: String(quoted(name)), level: String(level), length: String(name.length), maximum: String(FEATURE_LIMITS.name) } } });
       }
       if (name && words.length > FEATURE_LIMITS.text) {
-        out.push({ field: `levels.${level}`, text: `${quoted(name)} at level ${level} runs to ${count(words.length)} characters, and a feature's words keep ${count(FEATURE_LIMITS.text)} at most. Shorten them.` });
+        out.push({ field: `levels.${level}`, text: `${quoted(name)} at level ${level} runs to ${count(words.length)} characters, and a feature's words keep ${count(FEATURE_LIMITS.text)} at most. Shorten them.`, message: { key: "{label} at level {level} runs to {length} characters, and a feature's words keep {maximum} at most. Shorten them.", vars: { label: String(quoted(name)), level: String(level), length: String(count(words.length)), maximum: String(count(FEATURE_LIMITS.text)) } } });
       }
     }
   }
@@ -83,7 +83,7 @@ function spellProblems(spells: unknown, field: "spells" | "expanded" = "spells")
       const name = typeof entry === "string" ? entry.trim() : "";
       if (!name) continue;
       if (name.length > HOMEBREW_NAME_MAX) {
-        out.push({ field: `${field}.${level}`, text: `${quoted(name)} at level ${level} is a spell name of ${name.length} letters, and a name keeps ${HOMEBREW_NAME_MAX} at most.` });
+        out.push({ field: `${field}.${level}`, text: `${quoted(name)} at level ${level} is a spell name of ${name.length} letters, and a name keeps ${HOMEBREW_NAME_MAX} at most.`, message: { key: "{label} at level {level} is a spell name of {length} letters, and a name keeps {maximum} at most.", vars: { label: String(quoted(name)), level: String(level), length: String(name.length), maximum: String(HOMEBREW_NAME_MAX) } } });
       }
       (byLevel.get(level) ?? byLevel.set(level, new Set()).get(level)!).add(name.slice(0, HOMEBREW_NAME_MAX));
     }
@@ -92,7 +92,7 @@ function spellProblems(spells: unknown, field: "spells" | "expanded" = "spells")
     if (held.size > SUBCLASS_SPELLS_PER_LEVEL) {
       out.push({
         field: `${field}.${level}`,
-        text: `Level ${level} has ${held.size} ${field === "spells" ? "always-prepared spells" : "spells added to the class's list"}, and a level keeps ${SUBCLASS_SPELLS_PER_LEVEL} at most. Move one to another level.`,
+        text: `Level ${level} has ${held.size} ${field === "spells" ? "always-prepared spells" : "spells added to the class's list"}, and a level keeps ${SUBCLASS_SPELLS_PER_LEVEL} at most. Move one to another level.`, message: { key: "Level {level} has {count} {spellGroup}, and a level keeps {maximum} at most. Move one to another level.", vars: { level: String(level), count: String(held.size), spellGroup: String(field === "spells" ? "always-prepared spells" : "spells added to the class's list"), maximum: String(SUBCLASS_SPELLS_PER_LEVEL) } },
       });
     }
   }
@@ -107,11 +107,11 @@ export function homebrewLimitProblems(kind: HomebrewKind, raw: unknown): LimitPr
   if (kind === "class") {
     const tools = distinct(data.tools, 60).length;
     if (tools > CLASS_LIST_LIMITS.tools) {
-      out.push({ field: "tools", text: `The class names ${tools} tools, and a class keeps ${CLASS_LIST_LIMITS.tools} at most. Remove one.` });
+      out.push({ field: "tools", text: `The class names ${tools} tools, and a class keeps ${CLASS_LIST_LIMITS.tools} at most. Remove one.`, message: { key: "The class names {count} tools, and a class keeps {maximum} at most. Remove one.", vars: { count: String(tools), maximum: String(CLASS_LIST_LIMITS.tools) } } });
     }
     const weapons = distinct(data.weapons, 60).length;
     if (weapons > CLASS_LIST_LIMITS.weapons) {
-      out.push({ field: "weapons", text: `The class names ${weapons} weapons, and a class keeps ${CLASS_LIST_LIMITS.weapons} at most: tick simple or martial instead of naming each.` });
+      out.push({ field: "weapons", text: `The class names ${weapons} weapons, and a class keeps ${CLASS_LIST_LIMITS.weapons} at most: tick simple or martial instead of naming each.`, message: { key: "The class names {count} weapons, and a class keeps {maximum} at most: tick simple or martial instead of naming each.", vars: { count: String(weapons), maximum: String(CLASS_LIST_LIMITS.weapons) } } });
     }
     out.push(...featureProblems(data.levels));
     // A list of its own (issue #833): every name whole, and no more than a
@@ -121,10 +121,10 @@ export function homebrewLimitProblems(kind: HomebrewKind, raw: unknown): LimitPr
       const names = distinctSpellNames(data.spellList, HOMEBREW_NAME_MAX + 1);
       const long = names.find((name) => name.length > HOMEBREW_NAME_MAX);
       if (long) {
-        out.push({ field: "spellList", text: `${quoted(long)} is a spell name of ${long.length} letters, and a name keeps ${HOMEBREW_NAME_MAX} at most.` });
+        out.push({ field: "spellList", text: `${quoted(long)} is a spell name of ${long.length} letters, and a name keeps ${HOMEBREW_NAME_MAX} at most.`, message: { key: "{label} is a spell name of {length} letters, and a name keeps {maximum} at most.", vars: { label: String(quoted(long)), length: String(long.length), maximum: String(HOMEBREW_NAME_MAX) } } });
       }
       if (names.length > CUSTOM_LIST_MAX) {
-        out.push({ field: "spellList", text: `The class's list holds ${names.length} spells, and a list keeps ${CUSTOM_LIST_MAX} at most. Take some off.` });
+        out.push({ field: "spellList", text: `The class's list holds ${names.length} spells, and a list keeps ${CUSTOM_LIST_MAX} at most. Take some off.`, message: { key: "The class's list holds {count} spells, and a list keeps {maximum} at most. Take some off.", vars: { count: String(names.length), maximum: String(CUSTOM_LIST_MAX) } } });
       }
     }
   }
@@ -134,32 +134,32 @@ export function homebrewLimitProblems(kind: HomebrewKind, raw: unknown): LimitPr
   if (kind === "race") {
     const skills = distinct(data.skills, 30).length;
     if (skills > RACE_LIMITS.skills) {
-      out.push({ field: "skills", text: `The species grants ${skills} skills, and a species keeps ${RACE_LIMITS.skills} at most. Untick one.` });
+      out.push({ field: "skills", text: `The species grants ${skills} skills, and a species keeps ${RACE_LIMITS.skills} at most. Untick one.`, message: { key: "The species grants {count} skills, and a species keeps {maximum} at most. Untick one.", vars: { count: String(skills), maximum: String(RACE_LIMITS.skills) } } });
     }
     const traits = typeof data.traits === "string" ? data.traits.trim().length : 0;
     if (traits > RACE_LIMITS.traits) {
-      out.push({ field: "traits", text: `The traits run to ${count(traits)} characters, and a species keeps ${count(RACE_LIMITS.traits)} at most. Shorten them.` });
+      out.push({ field: "traits", text: `The traits run to ${count(traits)} characters, and a species keeps ${count(RACE_LIMITS.traits)} at most. Shorten them.`, message: { key: "The traits run to {count} characters, and a species keeps {maximum} at most. Shorten them.", vars: { count: String(count(traits)), maximum: String(count(RACE_LIMITS.traits)) } } });
     }
     const appearance = typeof data.appearance === "string" ? data.appearance.trim().length : 0;
     if (appearance > SPECIES_APPEARANCE_MAX) {
-      out.push({ field: "appearance", text: `What they look like runs to ${count(appearance)} characters, and a species keeps ${count(SPECIES_APPEARANCE_MAX)} at most. Shorten it.` });
+      out.push({ field: "appearance", text: `What they look like runs to ${count(appearance)} characters, and a species keeps ${count(SPECIES_APPEARANCE_MAX)} at most. Shorten it.`, message: { key: "What they look like runs to {count} characters, and a species keeps {maximum} at most. Shorten it.", vars: { count: String(count(appearance)), maximum: String(count(SPECIES_APPEARANCE_MAX)) } } });
     }
   }
   if (kind === "background") {
     const grants = record(data.grants);
     const skills = distinct(grants.skills, 40).length;
     if (skills > BACKGROUND_LIMITS.skills) {
-      out.push({ field: "grants.skills", text: `The background grants ${skills} skills, and a background keeps ${BACKGROUND_LIMITS.skills} at most. Untick one.` });
+      out.push({ field: "grants.skills", text: `The background grants ${skills} skills, and a background keeps ${BACKGROUND_LIMITS.skills} at most. Untick one.`, message: { key: "The background grants {count} skills, and a background keeps {maximum} at most. Untick one.", vars: { count: String(skills), maximum: String(BACKGROUND_LIMITS.skills) } } });
     }
     const kit = Array.isArray(grants.equipment) ? grants.equipment.filter((line) => typeof line === "string" && line.trim()).length : 0;
     if (kit > BACKGROUND_LIMITS.kit) {
-      out.push({ field: "grants.equipment", text: `The starting kit holds ${kit} items, and a kit keeps ${BACKGROUND_LIMITS.kit} at most. Remove some.` });
+      out.push({ field: "grants.equipment", text: `The starting kit holds ${kit} items, and a kit keeps ${BACKGROUND_LIMITS.kit} at most. Remove some.`, message: { key: "The starting kit holds {count} items, and a kit keeps {maximum} at most. Remove some.", vars: { count: String(kit), maximum: String(BACKGROUND_LIMITS.kit) } } });
     }
   }
   // Every kind's description, which "Start from the books" copies whole.
   const desc = typeof data.desc === "string" ? data.desc.trim().length : 0;
   if (desc > GEAR_LIMITS.descMax) {
-    out.push({ field: "desc", text: `The description runs to ${count(desc)} characters, and a description keeps ${count(GEAR_LIMITS.descMax)} at most. Shorten it.` });
+    out.push({ field: "desc", text: `The description runs to ${count(desc)} characters, and a description keeps ${count(GEAR_LIMITS.descMax)} at most. Shorten it.`, message: { key: "The description runs to {count} characters, and a description keeps {maximum} at most. Shorten it.", vars: { count: String(count(desc)), maximum: String(count(GEAR_LIMITS.descMax)) } } });
   }
   return out;
 }

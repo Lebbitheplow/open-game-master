@@ -43,6 +43,9 @@ import {
   type OverworldData,
 } from "@/app/campaigns/[campaignId]/overworldDraw";
 import { regionPlaceAt, regionPlaces } from "@/app/campaigns/[campaignId]/regionPlaces";
+import { PlacePartOfDialog } from "@/app/campaigns/[campaignId]/PlacePartOfDialog";
+import { nameWithin, placeRows, placeTree, SHOW_PLACE_EVENT, type ShowPlaceDetail } from "@/lib/overworld/places";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { useOverworldView } from "@/app/campaigns/[campaignId]/useOverworldView";
 import { RealmBar, RealmExits } from "@/app/campaigns/[campaignId]/RealmBar";
 import { RealmSettings } from "@/app/campaigns/[campaignId]/RealmSettings";
@@ -63,6 +66,13 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 // Pointing at a dot, or tapping it, names it whatever else is in the way and
 // says what is inside it (issue 548): a name with no room beside its dot
 // waits for that, or for a zoom that spreads the dots apart.
+//
+// Whoever steers the story files a tapped place under a bigger one, or
+// lifts one of its parts back out, from the row under the map: the same
+// "Where is it?" picker as the area list's menu, here because the region is
+// where a GM looks for it, and the workshop's region has no area list. At a
+// table everyone can also open a tapped place's own map in the area panel
+// below (SHOW_PLACE_EVENT).
 //
 // A table that spans several realms (issue 1352) shows one realm's map at a
 // time: where the party is unless someone picks another (RealmBar), with the
@@ -240,6 +250,13 @@ export function OverworldPanel({
   }, [campaignId]);
 
   const places = useMemo(() => (data ? regionPlaces(data.locations) : []), [data]);
+  // The places nested as the area list shows them, for the "Where is it?"
+  // picker, and the place it was opened for (held by id, so a reload under
+  // it does not change which place it files).
+  const tree = useMemo(() => placeTree(data?.locations ?? []), [data]);
+  const rows = useMemo(() => placeRows(data?.locations ?? [], tree), [data, tree]);
+  const [filingId, setFilingId] = useState<string | null>(null);
+  const filingPlace = data?.locations.find((location) => location.id === filingId) ?? null;
   const multiRealm = offersRealms && spansRealms(data?.realms);
   // The ways off this map, each a marker by its place (issue 1352).
   const exits = useMemo<DrawnExit[]>(() => {
@@ -689,6 +706,12 @@ export function OverworldPanel({
 
   paintUndo.track(data?.map.terrain ?? "");
   const focusedPlace = places.find((place) => place.id === focused) ?? null;
+  const focusedParts = focusedPlace
+    ? tree.descendantsOf(focusedPlace.id).flatMap((id) => {
+        const part = data?.locations.find((location) => location.id === id);
+        return part ? [{ id: part.id, name: part.name, label: nameWithin(part.name, focusedPlace.name) }] : [];
+      })
+    : [];
   const skin = data ? skinForGenre(genre) : null;
   const heldName = data?.locations.find((entry) => entry.id === held)?.name ?? "";
   const ask = askCopy(t, asking, labelSize, heldName);
@@ -829,6 +852,35 @@ export function OverworldPanel({
           </span>
         ) : null}
       </div>
+      {focusedPlace && mode === "look" && (steersStory || !workshop) ? (
+        <div key={focusedPlace.id} className="reveal flex flex-wrap items-center gap-1.5 text-xs" data-testid="region-place-actions">
+          {!workshop ? (
+            <KitButton
+              onClick={() =>
+                window.dispatchEvent(new CustomEvent<ShowPlaceDetail>(SHOW_PLACE_EVENT, { detail: { campaignId, locationId: focusedPlace.id } }))
+              }
+              aria-label={t("Show the map of {name}", { name: focusedPlace.name })}
+            >
+              <GameIcon icon={{ kind: "glyph", key: "tab-map" }} size="size-4" className="shrink-0" /> {t("Show its map")}
+            </KitButton>
+          ) : null}
+          {steersStory ? (
+            <KitButton onClick={() => setFilingId(focusedPlace.id)} aria-label={t("Where is {name}?", { name: focusedPlace.name })}>
+              <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" className="shrink-0" /> {t("Part of a bigger place")}
+            </KitButton>
+          ) : null}
+          {steersStory && focusedParts.length ? (
+            <span className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("The parts of {name}", { name: focusedPlace.name })}>
+              <span className="text-stone-500">{t("Inside:", { context: "region.parts" })}</span>
+              {focusedParts.map((part) => (
+                <KitButton key={part.id} onClick={() => setFilingId(part.id)} aria-label={t("Where is {name}?", { name: part.name })} title={t("Where is {name}?", { name: part.name })}>
+                  {part.label}
+                </KitButton>
+              ))}
+            </span>
+          ) : null}
+        </div>
+      ) : null}
       {shareDialog}
       {skin && !backdropImage ? <TileLegend skin={skin} /> : null}
       {exits.length && data?.exits ? (
@@ -925,6 +977,28 @@ export function OverworldPanel({
       <p className="text-[11px] text-stone-500">
         {workshop ? t("Drag to pan, scroll or pinch to zoom, tap a place to name it. At a table made from this workshop, a place appears to the players as the party discovers it.") : t("Drag to pan, scroll or pinch to zoom, tap a place to name it. Locations appear as the party discovers them.")}
       </p>
+      {filingPlace && steersStory ? (
+        <PlacePartOfDialog
+          campaignId={campaignId}
+          place={filingPlace}
+          parentId={tree.parentOf.get(filingPlace.id) ?? null}
+          rows={rows}
+          tree={tree}
+          realmId={shownRealm}
+          onFiled={(answer) => {
+            // The map this seat is looking at, so the dots fold at once.
+            if ("map" in answer) {
+              setData(answer as OverworldData);
+            }
+          }}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setFilingId(null);
+            }
+          }}
+        />
+      ) : null}
       <PromptDialog
         open={asking !== null}
         onOpenChange={(open) => {

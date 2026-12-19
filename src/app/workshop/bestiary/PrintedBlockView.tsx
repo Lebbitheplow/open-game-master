@@ -8,6 +8,8 @@ import { cn } from "@/lib/cn";
 import { useT, useTp } from "@/lib/locale";
 import type { PrintedAbility, PrintedBlock } from "@/lib/bestiary/statblock";
 import type { MonsterDraft } from "@/lib/bestiary/monster-draft";
+import { usePublishedReading } from "@/components/usePublishedReading";
+import { readingPrinted } from "@/lib/content/published-reading-logic";
 
 // The whole block as the book printed it (src/lib/bestiary/statblock.ts
 // printedBlockOf), word for word, each entry marked with who runs it: the
@@ -51,9 +53,10 @@ function AbilityRow({ ability }: { ability: PrintedAbility }) {
 export function PrintedBlockView({ draft, sourced = false, adjusted = false }: { draft: MonsterDraft; sourced?: boolean; adjusted?: boolean }) {
   const t = useT();
   const tp = useTp();
-  const printed = draft.stats.printed;
   const [open, setOpen] = useState(false);
   const [reading, setReading] = useState(false);
+  const sourceReading = usePublishedReading("monsters", draft.stats.printed?.source, open);
+  const printed = draft.stats.printed ? readingPrinted(draft.stats.printed, sourceReading) : undefined;
   if (!printed) {
     return null;
   }

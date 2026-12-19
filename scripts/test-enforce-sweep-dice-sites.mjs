@@ -323,7 +323,8 @@ const ACTION = {
   help: (c) => ({ targetCharacterId: c.allyId, targetEnemyId: c.enemyId }),
   wake: (c) => ({ targetCharacterId: c.allyId }),
   ready: (c) => ({ readied: "attack", trigger: "it steps closer", targetEnemyId: c.enemyId }),
-  use_object: { item: "Rope" },
+  // A thing used up when used (a rope is not: object-actions.ts throws one).
+  use_object: { item: "Healer's kit" },
   dash: {},
   dodge: {},
   disengage: {},

@@ -172,14 +172,15 @@ export function chosenValue(card: HandCard, choices: HandChoices = {}): string |
   return choice.fallback ?? choice.options[0]?.value ?? null;
 }
 
-function chosenLabel(card: HandCard, choices: HandChoices): string | null {
+function chosenLabel(card: HandCard, choices: HandChoices, canonical = false): string | null {
   // A per-target summoning names its forms, with no one creature picked.
   if (card.summon?.mix) return summonWords(card, summonChoicesOf(card, choices));
   const value = chosenValue(card, choices);
   if (!value) return null;
   // A summoning card's creature with its number: "Wolf, 8 of them".
   if (card.summon) return summonWords(card, summonChoicesOf(card, choices));
-  return card.choice?.options.find((option) => option.value === value)?.label ?? value;
+  const option = card.choice?.options.find((option) => option.value === value);
+  return (canonical ? option?.engineLabel : undefined) ?? option?.label ?? value;
 }
 
 export type PreviewRow = {
@@ -375,7 +376,7 @@ export function composeSentence(
     const lead = intent.offHand
       ? `I make my off-hand attack${who ? ` against ${who}` : ""} with ${how} as a bonus action.`
       : bonusAttack
-        ? `I attack ${who || "the nearest enemy"} with ${how} as a bonus action (${BONUS_ATTACK_NAME[bonusAttack] ?? card.name.replace(/ attack$/, "")}).`
+        ? `I attack ${who || "the nearest enemy"} with ${how} as a bonus action (${BONUS_ATTACK_NAME[bonusAttack] ?? (card.engineName ?? card.name).replace(/ attack$/, "")}).`
         : `I attack ${who || "the nearest enemy"} with ${how}.`;
     const options = (choices.options ?? []).map((id) => OPTION_CLAUSE[id]).join("");
     return lead + options + riders.map(riderClause).join("");
@@ -395,7 +396,7 @@ export function composeSentence(
     const slot = intent.item ? "" : intent.slotLevel ? ` using a level ${intent.slotLevel} slot` : "";
     const ring = intent.item ? ` from my ${intent.item}` : "";
     const how = card.cost === "bonus" ? " as a bonus action" : card.cost === "reaction" ? " as a reaction" : "";
-    const picked = chosenLabel(card, choices);
+    const picked = chosenLabel(card, choices, true);
     // The square the player picked on the board, in the engine's (x,y).
     const laid = card.area && hasPick(card.area, choices.area) ? ` ${describePick(card.area, choices.area ?? {})}` : "";
     return `I cast ${intent.spell}${ring}${picked ? ` (${picked})` : ""}${where}${laid}${how}${slot}.`;
@@ -407,8 +408,8 @@ export function composeSentence(
     const where = !chosen || aim?.kind === "self" ? "" : ` on ${chosen}`;
     const how = card.cost === "bonus" ? " as a bonus action" : "";
     // A pool is spent by amount; the blank is where the player says how much.
-    const picked = chosenLabel(card, choices);
-    const named = `${card.name}${picked ? ` (${picked})` : ""}`;
+    const picked = chosenLabel(card, choices, true);
+    const named = `${card.engineName ?? card.name}${picked ? ` (${picked})` : ""}`;
     return card.compose ? `I use ${named}${where} for  ${card.unit ?? "hit points"}.` : `I use ${named}${where}${how}.`;
   }
   if (intent.card === "rider") {
@@ -420,7 +421,7 @@ export function composeSentence(
     return "";
   }
   if (intent.card === "gear") {
-    const item = chosenLabel(card, choices) ?? "it";
+    const item = chosenLabel(card, choices, true) ?? "it";
     switch (intent.action) {
       case "equip":
         return card.id === "gear:don-shield" ? `I strap on my ${item}.` : `I draw my ${item}.`;
@@ -441,7 +442,7 @@ export function composeSentence(
   }
   // The feature that routes it to the bonus action is the card's name
   // before the colon ("Cunning Action: Dash").
-  const route = intent.bonus ? card.name.split(":")[0].trim() : "";
+  const route = intent.bonus ? (card.engineName ?? card.name).split(":")[0].trim() : "";
   const bonus = route ? ` as a bonus action (${route})` : "";
   switch (intent.action) {
     case "dodge":
@@ -458,7 +459,7 @@ export function composeSentence(
       return "I take the Search action.";
     case "escape":
       // A spell's hold names its spell on the card ("Escape: Web").
-      return card.name.startsWith("Escape: ") ? `I try to break free of ${card.name.slice("Escape: ".length)}.` : "I try to escape the grapple.";
+      return (card.engineName ?? card.name).startsWith("Escape: ") ? `I try to break free of ${(card.engineName ?? card.name).slice("Escape: ".length)}.` : "I try to escape the grapple.";
     case "ready": {
       const trigger = choices.trigger?.trim().replace(/\.$/, "");
       const picked = chosenValue(card, choices) ?? "";
@@ -512,7 +513,7 @@ export function composeDisplaySentence(
         ? t("I make my off-hand attack against {who} with {weapon} as a bonus action.", { who, weapon })
         : t("I make my off-hand attack with {weapon} as a bonus action.", { weapon })
       : bonusAttack
-        ? t("I attack {who} with {weapon} as a bonus action ({feature}).", { who: target, weapon, feature: t(BONUS_ATTACK_NAME[bonusAttack] ?? card.name.replace(/ attack$/, "")) })
+        ? t("I attack {who} with {weapon} as a bonus action ({feature}).", { who: target, weapon, feature: t(BONUS_ATTACK_NAME[bonusAttack] ?? (card.engineName ?? card.name).replace(/ attack$/, "")) })
         : t("I attack {who} with {weapon}.", { who: target, weapon });
     const options = (choices.options ?? []).map((id) => ` ${t(OPTION_CLAUSE[id].trim())}`).join("");
     const riderNotes = riders

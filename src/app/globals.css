@@ -1584,6 +1584,21 @@ html[data-theme="light"] .skeleton-block {
   .kit-switch::before { content: ""; position: absolute; inset: calc(-0.5rem - 1px) -0.25rem; }
 }
 .kit-switch:disabled { opacity: 0.5; cursor: not-allowed; }
+/* A switch drawn inside a menu row that is itself the control (Hints in the
+   phone's table menu, a menuitemcheckbox): it shows the state and takes no
+   press. */
+.kit-switch[data-menu-switch] { pointer-events: none; }
+.kit-switch[data-menu-switch]::before { content: none; }
+[data-state="checked"] > .kit-switch[data-menu-switch] {
+  border-color: rgba(212, 171, 58, 0.6);
+  background: linear-gradient(180deg, rgba(74, 52, 8, 0.95), rgba(138, 101, 20, 0.85));
+  box-shadow: 0 0 14px rgba(212, 171, 58, 0.22), 0 2px 5px rgba(4, 2, 12, 0.5) inset;
+}
+[data-state="checked"] > .kit-switch[data-menu-switch] .kit-switch-knob {
+  transform: translate(1.25rem, -50%);
+  background: radial-gradient(circle at 35% 30%, #fff6da, #e3c15c 50%, #8a6514 100%);
+  border-color: #6f500f;
+}
 .kit-switch:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(212, 171, 58, 0.3); }
 .kit-switch-knob {
   position: absolute;
@@ -1610,6 +1625,11 @@ html[data-theme="light"] .kit-switch .kit-switch-knob { background: #a59877; }
 /* By day an "on" switch keeps its gold, or it reads the same as "off". */
 html[data-theme="light"] .kit-switch[aria-checked="true"] { background: linear-gradient(180deg, #a87a1c, #d1a640); border-color: rgba(111, 80, 15, 0.75); }
 html[data-theme="light"] .kit-switch[aria-checked="true"] .kit-switch-knob {
+  background: radial-gradient(circle at 35% 30%, #fffdf6, #f6e7bd 55%, #c99a33 100%);
+  border-color: #6f500f;
+}
+html[data-theme="light"] [data-state="checked"] > .kit-switch[data-menu-switch] { background: linear-gradient(180deg, #a87a1c, #d1a640); border-color: rgba(111, 80, 15, 0.75); }
+html[data-theme="light"] [data-state="checked"] > .kit-switch[data-menu-switch] .kit-switch-knob {
   background: radial-gradient(circle at 35% 30%, #fffdf6, #f6e7bd 55%, #c99a33 100%);
   border-color: #6f500f;
 }

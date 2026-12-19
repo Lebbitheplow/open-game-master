@@ -233,7 +233,7 @@ export function suggestBuilds(answers: QuizAnswers, offered: Offered): BuildSeed
 
 // One pick the engine made, as the read-back says it: what kind of pick,
 // which one, and where it is made by hand ("Change" goes there).
-export type FilledPick = { target: BlockerTarget; label: string; value: string };
+export type FilledPick = { target: BlockerTarget; label: string; value: string; ref?: { kind: "classes" | "species" | "backgrounds"; id: string; name: string }; spells?: { names: string[]; className?: string } };
 
 export type FillContext = {
   // The caller's translator (home/types.ts agoLabel pattern): the filled
@@ -340,7 +340,7 @@ export function fillRound(ctx: FillContext): FillRound {
   const wants = (target: BlockerTarget) => !ctx.only || ctx.only.includes(target);
   const patch: Partial<BuilderDraftFields> = {};
   const filled: FilledPick[] = [];
-  const note = (target: BlockerTarget, value: string, label = ctx.t(TARGET_WORDS[target])) => filled.push({ target, label, value });
+  const note = (target: BlockerTarget, value: string, label = ctx.t(TARGET_WORDS[target]), spells?: FilledPick["spells"], ref?: FilledPick["ref"]) => filled.push({ target, label, value, ...(spells ? { spells } : {}), ...(ref ? { ref } : {}) });
 
   // The three big choices, in the order they lean on each other: the class
   // decides which species fits, the answers which background.
@@ -349,7 +349,7 @@ export function fillRound(ctx: FillContext): FillRound {
     klass = offered.classes.find((entry) => EASY_CLASSES.has(entry.id)) ?? offered.classes[0];
     if (klass) {
       patch.classId = klass.id;
-      note("class", klass.name);
+      note("class", klass.name, undefined, undefined, { kind: "classes", id: klass.id, name: klass.name });
     }
   }
   if (!ctx.race && wants("race") && klass) {
@@ -357,14 +357,14 @@ export function fillRound(ctx: FillContext): FillRound {
     const race = bestRace(offered.races, klass, taken);
     if (race) {
       patch.raceId = race.id;
-      note("race", race.name);
+      note("race", race.name, undefined, undefined, { kind: "species", id: race.id, name: race.name });
     }
   }
   if (!ctx.background && wants("background")) {
     const background = bestBackground(offered.backgrounds, ctx.answers?.outside, klass);
     if (background) {
       patch.backgroundId = background.id;
-      note("background", background.name);
+      note("background", background.name, undefined, undefined, { kind: "backgrounds", id: background.id, name: background.name });
     }
   }
   // Scores are placed by the class's order (#330) once there is a class,
@@ -391,7 +391,7 @@ export function fillRound(ctx: FillContext): FillRound {
   if (!fields.name.trim() && wants("name")) {
     const race = ctx.race ?? offered.races.find((entry) => entry.id === patch.raceId);
     if (race) {
-      const name = rollHeroName({ raceId: race.id, raceName: race.name, rng: ctx.rng });
+      const name = rollHeroName({ locale: ctx.locale, raceId: race.id, raceName: race.name, rng: ctx.rng });
       patch.name = name;
       note("name", name);
     }
@@ -765,7 +765,7 @@ export function fillRound(ctx: FillContext): FillRound {
     const spellPatch = fillSpells({ ...ctx, klass: derived.casterKlass ?? ctx.klass });
     if (spellPatch) {
       Object.assign(patch, spellPatch.patch);
-      note("spells", spellPatch.words);
+      note("spells", spellPatch.words, undefined, { names: spellPatch.names });
     }
     // Each other casting class's own lists, from its own class list
     // (backlog F9, phase 2).
@@ -774,12 +774,14 @@ export function fillRound(ctx: FillContext): FillRound {
       const own = fillSpells({
         derived: { ...derived, ...desk } as BuilderDerived,
         klass: desk.klass,
+        locale: ctx.locale,
+        t: ctx.t,
         spellPool: undefined,
         fields: desk.lists,
       });
       if (own) {
         casterSpells = { ...casterSpells, [desk.classId]: { ...desk.lists, ...own.patch } as typeof desk.lists };
-        note("spells", `${desk.klass.name}: ${own.words}`);
+        note("spells", `${desk.klass.name}: ${own.words}`, undefined, { names: own.names, className: desk.klass.name });
       }
     }
     if (casterSpells !== (fields.casterSpells ?? {})) {
@@ -812,10 +814,10 @@ function asiWords(t: (key: string, vars?: Record<string, string | number>) => st
 // What a fill picks for the spell step, from the spells the save takes. The
 // step's own "Fill with the suggested spells" button runs it too.
 export function fillSpells(
-  ctx: Pick<FillContext, "derived" | "klass" | "spellPool"> & {
+  ctx: Pick<FillContext, "derived" | "klass" | "spellPool"> & Partial<Pick<FillContext, "t" | "locale">> & {
     fields: Pick<BuilderDraftFields, "cantrips" | "spells" | "bookPrepared">;
   },
-): { patch: Partial<BuilderDraftFields>; words: string } | null {
+): { patch: Partial<BuilderDraftFields>; words: string; names: string[] } | null {
   const { fields, derived } = ctx;
   const free = new Set(
     [...derived.racialCantrips, ...derived.featSpells.cantrips, ...derived.subclassSpells].map((name) => textKey(name)),
@@ -849,6 +851,7 @@ export function fillSpells(
     return [...new Set([...names.filter(onList), ...fromList])].filter((name) => !free.has(textKey(name)));
   };
   const words: string[] = [];
+  const names: string[] = [];
   const patch: Partial<BuilderDraftFields> = {};
 
   const cantripRoom = (derived.cantripAdvice ?? 0) - derived.chosenCantrips.length;
@@ -859,6 +862,7 @@ export function fillSpells(
     if (add.length) {
       patch.cantrips = [...fields.cantrips, ...add];
       words.push(...add);
+      names.push(...add);
     }
   }
   const starterSpells = (starters?.spells ?? [])
@@ -879,6 +883,7 @@ export function fillSpells(
       spells = [...spells, ...add];
       patch.spells = spells;
       words.push(...add);
+      names.push(...add);
     }
   }
   // A warlock's Mystic Arcanum: one spell of each level reached, from its own
@@ -895,6 +900,9 @@ export function fillSpells(
       spells = [...spells, pick];
       patch.spells = spells;
       words.push(pick);
+      // The read-back lists `names` whenever it has any, so an Arcanum spell
+      // left out of it went unmentioned beside the cantrips.
+      names.push(pick);
     }
   }
   if (wizard && derived.spellAdvice) {
@@ -904,10 +912,10 @@ export function fillSpells(
     if (room > 0) {
       const add = book.filter((name) => !has(prepared, name)).slice(0, room);
       patch.bookPrepared = [...fields.bookPrepared, ...add];
-      if (!words.length) words.push(`${add.length} prepared from the spellbook`);
+      if (!words.length) words.push(ctx.t ? ctx.t("{count} prepared from the spellbook", { count: add.length }) : `${add.length} prepared from the spellbook`);
     }
   }
-  return Object.keys(patch).length ? { patch, words: words.join(", ") } : null;
+  return Object.keys(patch).length ? { patch, words: words.join(", "), names } : null;
 }
 
 // A list of spells that covers every slot level: the starters first, then

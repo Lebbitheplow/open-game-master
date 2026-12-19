@@ -165,7 +165,10 @@ PDF export calls `addPdfCredit` so it carries the credit.
 - A suite that needs a database opens one with `openWorld()` from
   `scripts/lib/enforce-world.mjs`, and a scripted model with `fakeModel()`
   from `scripts/lib/enforce-narrator.mjs`, as
-  `scripts/test-direct-card.mjs` does.
+  `scripts/test-direct-card.mjs` does. The scripted model answers 400 to a
+  request a strict backend refuses (a tool message that answers no call, a
+  call left unanswered), since llama.cpp takes shapes that OpenAI and
+  Anthropic do not.
 - A rule the engine does not enforce yet is a `gap()` in
   `scripts/lib/enforce-harness.mjs`: it records the gap and fails once the
   rule starts holding, so the fix turns it into a `test()`.

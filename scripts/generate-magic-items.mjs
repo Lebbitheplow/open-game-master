@@ -25,7 +25,8 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3-multiple-ciphers";
-import { ADDED, ALIASES, DROPPED, EXTRA, REPLACED, UNCHARGED } from "./lib/magic-item-corrections.mjs";
+import { ADDED, ALIASES, CHECKS_DROPPED, DROPPED, EXTRA, REPLACED, UNCHARGED } from "./lib/magic-item-corrections.mjs";
+import { parseCheckRiders } from "./lib/magic-item-checks.mjs";
 import { categoryBase, COUNTED_USES, DAILY_POWERS, GEAR_RIDERS, LAST_CHARGE_BECOMES, POWERS } from "./lib/magic-item-riders.mjs";
 import { nameBase } from "./lib/name-base.mjs";
 import { PLAYED_DOCUMENTS_SQL } from "../src/lib/content/edition.ts";
@@ -522,6 +523,9 @@ function collect() {
     // The corrections are written against the SRD's own text.
     const srd = row.document_slug === "wotc-srd";
     const effects = DROPPED[match] ? [] : [...(REPLACED[match] ?? parsed.effects), ...(srd ? (EXTRA[match] ?? []) : [])];
+    // What it gives ability checks (scripts/lib/magic-item-checks.mjs).
+    const checked = CHECKS_DROPPED[match] ? { riders: [], carried: false, read: [] } : parseCheckRiders(rawDesc, row.category || "");
+    const checks = checked.riders;
     const restriction = attunedBy(attunement);
     const gear = gearOf(row, desc, match, rawDesc);
     const aliases = srd ? ALIASES[match] : undefined;
@@ -530,8 +534,9 @@ function collect() {
     // enforce about it: that it asks for attunement (the sheet's attune button,
     // the one-copy rule and use_item's check all read this table, so a Ring of
     // Spell Storing left out could never be attuned), who may attune, the item
-    // a magic weapon or armor is built on, its bonus, its charges.
-    if (!effects.length && !requiresAttunement && !restriction && !Object.keys(gear).length) {
+    // a magic weapon or armor is built on, its bonus, its charges, what it
+    // gives checks.
+    if (!effects.length && !checks.length && !requiresAttunement && !restriction && !Object.keys(gear).length) {
       continue;
     }
     out.push({
@@ -541,13 +546,14 @@ function collect() {
       requiresAttunement,
       ...(aliases ? { aliases } : {}),
       ...(restriction ? { attunedBy: restriction } : {}),
-      ...(parsed.carried && effects.length ? { carried: true } : {}),
+      ...((parsed.carried && effects.length) || (checked.carried && checks.length) ? { carried: true } : {}),
       // Nothing reads whether this one is worn and its text never puts it on,
       // so the sheet offers it no wear toggle and the GM's line no "worn": a
       // Crystal Ball is attuned to and a Cube of Force pressed, not put on.
       // Wings of Flying ("While wearing this cloak") and a mask keep theirs,
       // since whether it is worn is whether its magic is on.
       ...(!effects.length &&
+      !checks.length &&
       !gear.base &&
       !gear.weapon &&
       !gear.armor &&
@@ -556,9 +562,10 @@ function collect() {
         ? { noWear: true }
         : {}),
       effects,
+      ...(checks.length ? { checks } : {}),
       ...gear,
     });
-    explained.push({ name: row.name.trim(), effects, read: parsed.read });
+    explained.push({ name: row.name.trim(), effects, checks, read: [...parsed.read, ...checked.read] });
   }
   for (const added of ADDED) {
     const match = keyOf(added.name);
@@ -599,7 +606,7 @@ const serialized = `${JSON.stringify(generated, null, 2)}\n`;
 
 if (process.argv.includes("--explain")) {
   for (const row of collected.explained) {
-    console.log(`\n## ${row.name} -> ${JSON.stringify(row.effects)}`);
+    console.log(`\n## ${row.name} -> ${JSON.stringify(row.effects)}${row.checks.length ? ` checks ${JSON.stringify(row.checks)}` : ""}`);
     for (const sentence of row.read) {
       console.log(`   ${sentence.slice(0, 300)}`);
     }

@@ -48,6 +48,20 @@ export const DROPPED = {
 
 // SRD rows whose text prints a count that is not the row's own, keyed like
 // DROPPED: the row keeps no charges.
+// Rows whose check riders (scripts/lib/magic-item-checks.mjs) the item's
+// text does not support as standing benefits. Keyed by the item's name in
+// lower case.
+export const CHECKS_DROPPED = {
+  // One entry for several different masks: only the cave bear's gives it.
+  "mask of the war chief": "the Intimidation advantage is the cave bear mask's alone",
+  // A construct the wearer pilots, with a body of its own.
+  "serveros war engine": "the Stealth disadvantage is the construct's while it is piloted",
+  // Which one holds turns on how many petals are left, which nothing counts.
+  "paramour’s daisy": "the Persuasion or Stealth disadvantage turns on the petals left",
+  // Only while the ring is uncovered, which nothing records.
+  "devil’s eye ring": "the Persuasion disadvantage holds only while the eye is uncovered",
+};
+
 export const UNCHARGED = {
   // "The goat of traveling ... has 24 charges": one member's; each figurine
   // has its own row below.

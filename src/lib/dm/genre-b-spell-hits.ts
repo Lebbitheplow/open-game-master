@@ -87,7 +87,13 @@ function spendMark(sheet: CharacterSheet, mark: string): CharacterSheet {
     return sheet;
   }
   const left = removeConditions(sheet.conditions, sheet.conditionMeta, [name]);
-  return patchSheet(sheet.id, { conditions: left.conditions, conditionMeta: left.meta }) ?? sheet;
+  const spent = patchSheet(sheet.id, { conditions: left.conditions, conditionMeta: left.meta });
+  // Told here: the blow it rides publishes the creature struck, not the
+  // caster (issue #1430).
+  if (spent) {
+    publishPersisted(spent.campaignId, "sheet_updated", { sheet: spent });
+  }
+  return spent ?? sheet;
 }
 
 // Overcharge: "a damaging art rolls maximum dice". Read before the dice roll.

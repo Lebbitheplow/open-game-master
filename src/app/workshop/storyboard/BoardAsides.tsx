@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { readWrite } from "@/lib/load-state";
 import { ui } from "@/lib/ui";
 import { PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
-import { BEAT_LABELS, type BeatKind, type Suggestion } from "@/lib/workshop/board";
+import { beatLabel, type BeatKind, type Suggestion } from "@/lib/workshop/board";
 import type { CompileSummary } from "@/lib/workshop/board-compile";
 import { useT, useTp } from "@/lib/locale";
 
@@ -82,7 +82,7 @@ export function SuggestionsCard({
             onClick={() => onAdd(suggestion.kind, suggestion.title)}
             className={cn(ui.btnSmall, "px-2 py-1.5")}
           >
-            + {BEAT_LABELS[suggestion.kind]}
+            + {beatLabel(suggestion.kind, t)}
           </button>
         </div>
       ))}

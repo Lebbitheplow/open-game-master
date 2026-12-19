@@ -13,6 +13,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
+import { publishPersisted } from "@/lib/events";
 import { tilesApart } from "@/lib/dm/board-reach";
 import { sideOf } from "@/lib/dm/combatant";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -47,10 +48,15 @@ export function roadRageWakes(campaign: Campaign, fallen: CharacterSheet): strin
     if (map && at && own && tilesApart(own, at) > REACH_TILES) {
       continue;
     }
-    patchSheet(warrior.id, {
+    const raging = patchSheet(warrior.id, {
       conditions: [...warrior.conditions.filter((entry) => entry !== ROAD_RAGE), ROAD_RAGE],
       conditionMeta: { ...(warrior.conditionMeta ?? {}), [ROAD_RAGE]: { rounds: 1, source: "Road Rage" } },
     });
+    // The warrior is another character than the one whose fall publishes:
+    // told here, or their sheet never showed the rage (issue #1430).
+    if (raging) {
+      publishPersisted(campaign.id, "sheet_updated", { sheet: raging });
+    }
     out.push(`${warrior.name}'s Road Rage: ${fallen.name} is down within 30 feet, so ${warrior.name} may move their speed now (move_token) and make one attack (use_reaction "Road Rage" with the targetEnemyId).`);
   }
   return out;

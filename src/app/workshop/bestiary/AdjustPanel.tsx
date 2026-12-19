@@ -1,5 +1,6 @@
 "use client";
 
+import { hasMessage } from "@/lib/i18n/translate";
 import { ArrowRight, Minus, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -19,6 +20,7 @@ import { lineName } from "@/lib/bestiary/block-sections";
 import { adjustDraft, originDraft, originOf, sameValue, type MonsterOrigin } from "@/lib/bestiary/origin-logic";
 import { cn } from "@/lib/cn";
 import { legendaryProfile } from "@/lib/dm/legendary-logic";
+import { translate } from "@/lib/i18n/translate";
 import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
 import { ui } from "@/lib/ui";
@@ -64,7 +66,7 @@ const DRAGON_COLOR_WORDS_FR: Record<DragonColor, string> = {
 };
 
 const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
-const colorWord = (color: DragonColor, locale: Locale) => capital(locale === "fr" ? DRAGON_COLOR_WORDS_FR[color] : color);
+const colorWord = (color: DragonColor, locale: Locale) => capital(hasMessage(locale, color, "monster.dragon-color") ? translate(locale, color, { context: "monster.dragon-color" }) : locale === "fr" ? DRAGON_COLOR_WORDS_FR[color] : color);
 const signed = (value: number | null) => (value === null ? "0" : value >= 0 ? `+${value}` : String(value));
 
 function pickWords(t: T, locale: Locale, recipe: AdjustRecipe): string {

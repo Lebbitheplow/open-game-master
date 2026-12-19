@@ -1,5 +1,6 @@
 "use client";
 
+import { useCalendarReading } from "@/lib/dm/calendar-reading";
 import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { EmptyState } from "@/components/EmptyState";
 import { useEffect, useState } from "react";
@@ -51,6 +52,7 @@ const KIND_TONE: Record<TimelineKind, string> = {
 // and the calendar (calendar_updated bumps the quests version). Keyed on the
 // chapter count alone, an open timeline missed everything else.
 export function TimelinePanel({ campaignId, refreshKey }: { campaignId: string; refreshKey: number | string }) {
+  const calendar = useCalendarReading();
   const t = useT();
   const [rows, setRows] = useState<TimelineRow[] | null>(null);
   // A refused or failed read is shown in the server's words with a way to
@@ -136,8 +138,8 @@ export function TimelinePanel({ campaignId, refreshKey }: { campaignId: string; 
         {shown.map((row, index) => {
           const left = index % 2 === 0;
           const title = row.kind === "now" ? t("Now") : t(row.title);
-          const when = row.when ? translateCalendarDate(t, row.when) : "";
-          const detail = row.kind === "now" && row.detail ? translateCalendarDate(t, row.detail) : row.detail;
+          const when = row.when ? translateCalendarDate(t, row.when, calendar) : "";
+          const detail = row.detail === row.when ? "" : row.kind === "now" && row.detail ? translateCalendarDate(t, row.detail, calendar) : row.detail;
           return (
             <li key={row.id} className={cn("lg:flex", left ? "lg:justify-start lg:pr-[52%]" : "lg:justify-end lg:pl-[52%]")}>
               <article

@@ -2954,6 +2954,95 @@ const noticeTables = {};
   }
 }
 
+// Suggest (scenario suggest, issue 1410): a fight at a table a person runs
+// (the player's seat) with the lead's fighter up and a goblin beside them,
+// and a quiet table the AI narrates with the lead's rogue in a tavern, one
+// of each per viewport.
+const SUGGEST_FIGHT_TITLE = "Suggest Fight";
+const SUGGEST_SCENE_TITLE = "Suggest Tavern";
+const suggestTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(player.id, {
+      title: `${SUGGEST_FIGHT_TITLE} (${viewport})`,
+      description: "Two goblins in a lane.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the lead at the suggest table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(
+      table.id,
+      world.owner.id,
+      3,
+      heroInput({ name: "Mara Quill", class: "fighter", level: 3, equipment: [{ name: "Longsword", qty: 1, equipped: true }, { name: "Shortbow", qty: 1 }, { name: "Arrows", qty: 20 }] }),
+    );
+    // Hurt, so Second Wind is a move worth suggesting beside the sword.
+    sheets.patchSheet(hero.id, { currentHp: Math.max(1, Math.floor(hero.maxHp / 2)) });
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "goblin", count: 2 }] },
+    });
+    if (!started.ok) {
+      throw new Error(`the suggest table's fight did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    // The fighter with one goblin beside them and one across the lane, so a
+    // sword reaches the first and only the bow the second.
+    const [near, far] = encounterRows.listEnemies(encounter.id);
+    const put = (refId, x, y) => maps.moveToken(maps.getTokenByRef(board.id, refId).id, x, y, 0);
+    put(hero.id, 3, 3);
+    put(near.id, 3, 4);
+    put(far.id, Math.min(board.width - 1, 10), 3);
+    const place = encounter.order.findIndex((entry) => entry.characterId === hero.id);
+    if (place < 0) {
+      throw new Error("the suggest table's fighter has no place in the order");
+    }
+    encounterRows.saveEncounter({
+      ...encounter,
+      orderReady: true,
+      round: Math.max(1, encounter.round),
+      turnIndex: place,
+      turnBudget: null,
+      legendary: { ...encounter.legendary, due: [] },
+    });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+
+    const tavern = campaigns.createCampaign(world.owner.id, {
+      title: `${SUGGEST_SCENE_TITLE} (${viewport})`,
+      description: "A quiet evening, and nothing asked of anyone yet.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    campaigns.setCampaignStatus(tavern.id, "active");
+    sheets.createSheet(tavern.id, world.owner.id, 3, heroInput({ name: "Pell Harrow", class: "rogue", level: 3 }));
+    messages.insertCampaignMessage({
+      campaignId: tavern.id,
+      seq: campaigns.allocateSeq(tavern.id),
+      authorType: "dm",
+      speech: [],
+      content: "The Gilded Heron is nearly empty. Nenna wipes down the bar and will not look at the cot made up by the hearth, though nobody has slept in it for a month.",
+    });
+    suggestTables[viewport] = { id: table.id, hero: hero.id, near: near.id, far: far.id, scene: tavern.id };
+  }
+}
+
 // Which weapon is out (scenario wield-chip, src/lib/dm/held-default.ts): a
 // fighter saved without saying what they hold, as every sheet was, gets the
 // default as they are made: the mail on, the longsword in hand, the handaxe
@@ -5462,6 +5551,7 @@ const ids = {
   tidesOfChaos,
   speciesSpells,
   noticeTables,
+  suggestTables,
   wieldTables,
   guessTables,
   handsTables,
@@ -5619,6 +5709,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(chipTables).map(([viewport, table]) => [table.id, `Chip Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(spellbook).map(([viewport, table]) => [table.id, `${SPELLBOOK_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(noticeTables).map(([viewport, table]) => [table.id, `${NOTICE_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(suggestTables).flatMap(([viewport, table]) => [[table.id, `${SUGGEST_FIGHT_TITLE} (${viewport})`], [table.scene, `${SUGGEST_SCENE_TITLE} (${viewport})`]])),
     ...Object.fromEntries(Object.entries(wieldTables).map(([viewport, table]) => [table.id, `${WIELD_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(guessTables).map(([viewport, table]) => [table.id, `${GUESS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(handsTables).map(([viewport, table]) => [table.id, `${HANDS_TITLE} (${viewport})`])),

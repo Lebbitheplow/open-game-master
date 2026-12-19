@@ -22,7 +22,7 @@
 
 import { playerIdOf } from "@/lib/lent-character-logic";
 import { beforeRollWords, ownBeforeRollChoices } from "@/lib/dm/before-roll-logic";
-import { entryDice, rollExpression, type Advantage, type RollResult } from "@/lib/dice";
+import { entryDice, rolledAdvantage, rollExpression, type Advantage, type RollResult } from "@/lib/dice";
 import { heroRollTag, type RollTag } from "@/lib/dice-script-logic";
 import { dicePreferencesOf, type DecidedRoll, type DmTurn } from "@/lib/db/dm-turns";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -196,7 +196,9 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
     kind: roll.kind,
     detail: roll.detail,
     expression: roll.expression,
-    advantage: roll.advantage ?? "none",
+    // The card tells a player on their own dice to roll both: the merged
+    // state the site says, else what the expression holds.
+    advantage: rolledAdvantage(roll.expression, roll.advantage),
     // An attack's card names the number it must reach, as a check's does.
     dc: roll.attack ? roll.attack.ac : typeof roll.dc === "number" ? roll.dc : null,
     reason: roll.reason ?? roll.detail,

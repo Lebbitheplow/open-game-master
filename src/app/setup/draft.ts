@@ -45,7 +45,7 @@ export type Draft = {
   comfy: { url: string; checkpoint: string; preset: string };
   picturesKey: string;
   picturesModel: string;
-  narration: "kokoro" | "openai" | "off" | "";
+  narration: "builtin" | "kokoro" | "openai" | "off" | "";
   kokoro: { url: string; voice: string };
   narrationKey: string;
   narrationModel: string;
@@ -127,7 +127,7 @@ export function draftFromConfig(config: MaskedConfig, firstRun: boolean): Draft 
     comfy: { url: images.comfyUrl, checkpoint: images.comfyCheckpoint, preset: images.comfyWorkflowPreset },
     picturesKey: "",
     picturesModel: images.openaiModel,
-    narration:
+    narration: config.speech.ttsProvider === "builtin" ? "builtin" :
       config.speech.ttsProvider === "kokoro" && config.speech.kokoroUrl
         ? "kokoro"
         : config.speech.ttsProvider === "openai"

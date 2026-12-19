@@ -19,9 +19,10 @@ import { SRD_ARMOR } from "@/lib/srd/armor";
 import { bundledPriceCopper } from "@/lib/srd/starting-wealth";
 import { SRD_WEAPONS } from "@/lib/srd/weapons";
 import { grantItemMath, removeItemMath } from "@/lib/dm/mutation-math";
-import { resolveRollExpression, resolveSheetRef, type RollArgs, unknownSheetRef } from "@/lib/dm/rolls";
+import { resolvedAdvantage, resolveRollExpression, resolveSheetRef, type RollArgs, unknownSheetRef } from "@/lib/dm/rolls";
 import { heldDieWaits, rollExtrasFor, spendRollCarriers } from "@/lib/dm/forced-save";
 import { rollCharacterD20 } from "@/lib/dm/character-roll";
+import { npcCreature } from "@/lib/dm/npc-creature";
 import { sheetsAgainstParty } from "@/lib/dm/combat-sides";
 import { canAct } from "@/lib/dm/can-act";
 import { incapacitatedBy } from "@/lib/dm/condition-logic";
@@ -613,11 +614,14 @@ export function handleHaggle(campaign: Campaign, rawArguments: string, at: Trade
     }
   }
   // Held carriers and lasting effects ride the haggling check, and the
-  // carrier is spent by it.
+  // carrier is spent by it. The check is made with the keeper, so what rides
+  // a check with them does too (a Glazed Blade's Persuasion with humanoids,
+  // issue #1416).
   const dc = haggleDc(shop.size);
   const waits = heldDieWaits(sheet, dc);
+  const keeper = shop.keeperNpcId ? getNpcById(shop.keeperNpcId) : null;
   const resolved = resolveRollExpression(
-    { kind: "skill_check", skill } as unknown as RollArgs,
+    { kind: "skill_check", skill, creature: npcCreature(campaign, keeper) } as unknown as RollArgs,
     sheet,
     { ...rollExtrasFor(campaign, sheet, "skill_check"), keepHeldDie: waits },
   );
@@ -630,8 +634,10 @@ export function handleHaggle(campaign: Campaign, rawArguments: string, at: Trade
   // Its words, in fields (issue #1064): the shop is said by the name its
   // table gave it, and the skill by the name a sheet shows it under.
   const parts = saidCheckParts(resolved.parts ?? checkParts({ skill }), checkSaid("haggle", { from: namedUsed(shop.name) }), sheetTarget(sheet));
-  const rolled = rollCharacterD20(campaign, sheet, { kind: "skill_check", expression: resolved.expression, parts, dc, settleHeldDie: waits });
-  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "skill_check", parts, dc, result: rolled });
+  // On record with the advantage the d20 was rolled with (issue #1416).
+  const advantage = resolvedAdvantage(resolved);
+  const rolled = rollCharacterD20(campaign, sheet, { kind: "skill_check", expression: resolved.expression, advantage, parts, dc, settleHeldDie: waits });
+  recordRoll({ campaignId: campaign.id, characterId: sheet.id, requestedBy: "dm", kind: "skill_check", advantage, parts, dc, result: rolled });
   const steps = haggleSteps(skill, rolled.total, dc);
   // A companion who already haggled here keeps the price they got.
   const joining = company.filter((other) => !dealFor(shop, other.id));
