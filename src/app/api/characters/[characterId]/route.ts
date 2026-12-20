@@ -16,6 +16,8 @@ import { olderBuilderOf } from "@/lib/srd/legality/older-builder";
 import { attachmentSchema, createSheetSchema } from "@/lib/schemas/sheet";
 import { workshopClassDefs } from "@/lib/classes/workshop-registry";
 import { libraryWords, speciesAtTable } from "@/lib/characters/species-rules";
+import { requestProblem } from "@/lib/schemas/request-problem-logic";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -93,7 +95,7 @@ export async function PATCH(
   const parsed = updateLibrarySchema.safeParse(raw);
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || "Invalid character update." },
+      { error: requestProblem(parsed.error, raw, requestT(request), "Invalid character update.") },
       { status: 400 },
     );
   }

@@ -11,6 +11,7 @@ import { fullPatchSheetSchema } from "@/lib/schemas/sheet";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
 import { publishPersisted } from "@/lib/events";
 import { requestT } from "@/lib/request-locale";
+import { requestProblem } from "@/lib/schemas/request-problem-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,7 +46,7 @@ export async function PATCH(
   const parsed = fullPatchSheetSchema.safeParse(raw);
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || "Invalid sheet update." },
+      { error: requestProblem(parsed.error, raw, t, t("Invalid sheet update.")) },
       { status: 400 },
     );
   }

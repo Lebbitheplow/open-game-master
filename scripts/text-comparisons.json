@@ -38,6 +38,9 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/schemas/request-problem-logic.ts#[a-z]": [["key",2,"a schema field's own camelCase key split into words for a refusal; never a person's text"]],
+    "lib/schemas/request-problem-logic.ts#str-key": [["key",1,"a schema field's own key read in the table of the sheet's words for it"]],
+    "lib/schemas/request-problem-logic.ts#toLowerCase": [["display",1,"a schema field's own key (featChoices) put in words for a refusal, shown, never compared"]],
     "app/characters/builder/heroNames.ts#str-key": [["key",1,"Lineage id in the selected name seed table."]],
     "lib/content/published-reading-logic.ts#str-list": [["english-source",2,"Exact source keys, complete English field/path witnesses and unique unchanged printed abilities for read metadata; no engine rule, saved record or arbitrary text matched."],["key",1,"The two field names on an ability in the published reference block, name and desc."]],
     "lib/content/published-text.ts#str-eq": [["key",2,"a content kind (the route's key) and a row's source (homebrew) as stored"],["english-source",2,"Content kinds and source keys for lazy reader tables; complete parent/feature/level/path witnesses; canonical data and feature text remain unchanged."]],

@@ -13,6 +13,8 @@ import { admitSheet, refusal } from "@/lib/characters/admit";
 import { olderBuilderOf } from "@/lib/srd/legality/older-builder";
 import { createSheetSchema } from "@/lib/schemas/sheet";
 import { libraryWords } from "@/lib/characters/species-rules";
+import { requestProblem } from "@/lib/schemas/request-problem-logic";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -66,8 +68,9 @@ export async function POST(request: Request) {
   const raw = await request.json().catch(() => ({}));
   const parsed = createLibrarySchema.safeParse(raw);
   if (!parsed.success) {
+    const t = requestT(request);
     return Response.json(
-      { error: parsed.error.issues[0]?.message || "Invalid character." },
+      { error: requestProblem(parsed.error, raw, t, t("Invalid character.")) },
       { status: 400 },
     );
   }

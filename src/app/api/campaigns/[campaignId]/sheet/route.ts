@@ -55,6 +55,7 @@ import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { deleteCharacterRelationships, moveCharacterRelationships } from "@/lib/db/relationships";
 import { openJoinerBonds } from "@/lib/dm/party-bonds";
 import { afterLevelUp } from "@/lib/dm/level-up-followers";
+import { requestProblem } from "@/lib/schemas/request-problem-logic";
 
 const fromLibrarySchema = z.object({
   libraryCharacterId: z.string().min(1),
@@ -70,7 +71,7 @@ function picksOf(raw: unknown, t: (key: string, vars?: Record<string, string | n
   const parsed = seatPicksSchema.safeParse(sent);
   return parsed.success
     ? { picks: parsed.data }
-    : { error: Response.json({ error: parsed.error.issues[0]?.message || t("Those picks could not be read.") }, { status: 400 }) };
+    : { error: Response.json({ error: requestProblem(parsed.error, sent, t, t("Those picks could not be read.")) }, { status: 400 }) };
 }
 
 // The library door with the picks made: the hero is adapted and admitted
@@ -247,7 +248,7 @@ export async function POST(
   const parsed = createSheetSchema.safeParse(raw);
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || t("Invalid character sheet.") },
+      { error: requestProblem(parsed.error, raw, t, t("Invalid character sheet.")) },
       { status: 400 },
     );
   }
@@ -481,7 +482,7 @@ export async function PUT(
   const parsed = createSheetSchema.safeParse(raw);
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || t("Invalid character sheet.") },
+      { error: requestProblem(parsed.error, raw, t, t("Invalid character sheet.")) },
       { status: 400 },
     );
   }
@@ -601,7 +602,7 @@ export async function PATCH(
   const parsed = patchSheetSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || t("Invalid sheet update.") },
+      { error: requestProblem(parsed.error, body, t, t("Invalid sheet update.")) },
       { status: 400 },
     );
   }

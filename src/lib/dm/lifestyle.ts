@@ -42,7 +42,7 @@ import { magicItemNamed } from "@/lib/srd/magic-items";
 import { rowName } from "@/lib/srd/item-row";
 import { grantItemMath } from "@/lib/dm/mutation-math";
 import { alreadyInPack } from "@/lib/dm/item-logic";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { TRAINING_LIST_MAX, type CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { matchGear } from "@/lib/srd/adventuring-gear";
@@ -272,8 +272,8 @@ export function spendDowntime(campaign: Campaign, turnId: string, entry: Downtim
     if (total >= 250) {
       const fresh = getSheetById(sheet.id) ?? sheet;
       const proficiencies = kind === "tool"
-        ? { ...fresh.proficiencies, tools: [...(fresh.proficiencies.tools ?? []), subject].slice(0, 12) }
-        : { ...fresh.proficiencies, languages: [...(fresh.proficiencies.languages ?? []), subject].slice(0, 12) };
+        ? { ...fresh.proficiencies, tools: [...(fresh.proficiencies.tools ?? []), subject].slice(0, TRAINING_LIST_MAX) }
+        : { ...fresh.proficiencies, languages: [...(fresh.proficiencies.languages ?? []), subject].slice(0, TRAINING_LIST_MAX) };
       patchSheetAudited(campaign.id, fresh.id, { proficiencies }, {
         kind: "training",
         reason: "250 days of training",
