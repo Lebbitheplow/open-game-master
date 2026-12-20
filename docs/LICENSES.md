@@ -310,6 +310,13 @@ line too (`src/app/licenses/page.tsx`, held there by
 An export's `settings` (where WorldForge keeps API keys) is never read or
 stored.
 
+## MP3 encoding for OpenAI Realtime narration
+
+The server uses the unmodified [@breezystack/lamejs package](https://www.npmjs.com/package/@breezystack/lamejs)
+to encode audio from Realtime. This JavaScript port of [LAME](https://lame.sourceforge.net/)
+is distributed under [LGPL 3.0](https://www.gnu.org/licenses/lgpl-3.0.html).
+The [encoder source and license](https://github.com/shijinyu/lamejs) are available separately.
+
 ## pdf.js (the adventure PDF reader)
 
 The adventure PDF import reads books in the page with Mozilla's

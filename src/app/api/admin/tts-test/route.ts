@@ -2,7 +2,7 @@ import { z } from "zod";
 import { isErrorResponse, requireAdmin } from "@/lib/admin-api";
 import { requestT } from "@/lib/request-locale";
 import { PREVIEW_LINE } from "@/lib/tts";
-import { describeSpeechFailure, serverVoices, synthesizeSpeech, ttsBackend, withNarrationModel } from "@/lib/tts-backend";
+import { describeSpeechFailure, serverVoices, speechEndpoint, speechVoice, synthesizeSpeech, ttsBackend, withNarrationModel } from "@/lib/tts-backend";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -47,12 +47,13 @@ export async function POST(request: Request) {
       voice: form.voice,
     }),
   );
-  const endpoint = backend.builtin ? "" : `${backend.v1}/audio/speech`;
+  const endpoint = backend.builtin ? "" : speechEndpoint(backend);
   if (backend.provider === "off") {
     return Response.json({ ok: false, endpoint: "", error: t("Narration is switched off, so there is nothing to test.") });
   }
   const { ids, listed } = await serverVoices(backend, true);
-  const voice = backend.builtin ? backend.defaultVoice : form.voice || backend.defaultVoice || ids[0] || "";
+  // The effective voice: a Realtime model maps a voice it lacks to the default.
+  const voice = backend.builtin ? backend.defaultVoice : speechVoice(form.voice || backend.defaultVoice || ids[0] || "", backend);
   if (!voice) {
     return Response.json({
       ok: false,
