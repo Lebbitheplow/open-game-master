@@ -42,7 +42,7 @@ export function arriveAtFight(campaignId: string, encounter: Encounter, sheet: C
     tokens.filter((token) => token.kind === "enemy").map((token) => ({ x: token.x, y: token.y })),
   );
   if (spot) {
-    insertToken({ mapId: map.id, campaignId, kind: "pc", refId: sheet.id, name: sheet.name, x: spot.x, y: spot.y, ...carriedLightFields(campaignId, sheet) });
+    insertToken({ mapId: map.id, campaignId, kind: "pc", refId: sheet.id, name: sheet.name, x: spot.x, y: spot.y, ...carriedLightFields(campaignId, sheet, map) });
     seatMountedParty(campaignId, map.id);
     publishBattleMapUpdate(campaignId);
   }
