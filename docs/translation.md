@@ -52,7 +52,7 @@ table, and your name joins it with your first translation.
 | The rulebook | `src/lib/rulebook/srd-5.1-<code>.json` | The whole SRD 5.1, page by page, read at `/rulebook`. |
 | Names of game things | `src/lib/content/names-<code>.json` (Russian, Turkish, Chinese) or `names-<code>.ts` (French, German) | Spells, classes, species, backgrounds, items, monsters and class resources, by their English id. Shown on sheets, pickers and cards. |
 | Creature descriptions | `src/lib/content/creature-descriptions-<code>.json` | Optional. Russian has one today. |
-| Content pack readings | `src/lib/content/reading-<code>/` | Optional: the pack's spells, items, classes and the rest, each pinned to its English source. Russian has one today; its README says how a record matches. |
+| Content pack readings | `src/lib/content/reading-<code>/` | Optional: the pack's spells, items, classes and the rest, each pinned to a print of its English source (`node scripts/reading-prints.mjs` makes the prints). Russian has one today; its README says how a record matches. |
 | The apps' own screens | `src/renderer/shell-language.ts` in [open-game-master-client](https://github.com/Lebbitheplow/open-game-master-client) | The few lines the desktop and phone apps draw before a server answers. |
 
 The story itself is not translated: the AI GM writes it in the table's

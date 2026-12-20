@@ -11,6 +11,7 @@
   "sites": {
     "app/characters/builder/heroNames.ts#keyed": [["key",1,"Lineage id for new suggestions."]],
     "lib/content/published-reading-logic.ts#first": [["key",2,"Exact source keys, complete English field/path witnesses and unique unchanged printed abilities for read metadata; no engine rule, saved record or arbitrary text matched."],["key",1,"Only one printed ability matched by both its complete source name and its text, never a partial name."]],
+    "lib/content/published-reading-logic.ts#whole": [["key",1,"A stored field's print against the print of the live entry's field at the same path; a mismatch keeps the English, no record is chosen by it."]],
     "lib/content/published-reading-logic.ts#keyed": [["key",3,"Source fields and paths are exact published data keys."]],
     "lib/content/published-reading-logic.ts#whole-single": [["key",1,"Canonical language/source codes and complete source-reading witnesses; presentation metadata only, no mechanical rule lookup or arbitrary author text replacement."]],
     "lib/content/published-text.ts#keyed": [["key",2,"Catalog loader and typed feature metadata indexed by kind and source."]],
