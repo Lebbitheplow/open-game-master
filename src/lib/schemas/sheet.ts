@@ -75,6 +75,16 @@ export const LANGUAGE_NAME_MAX = 40;
 export const TOOL_NAME_MAX = 60;
 export const TRAINING_NAME_MAX = 40;
 
+// How many languages, tools, weapons or armor a sheet holds. It only bounds
+// a request's size: the legality check (src/lib/srd/legality/proficiencies.ts)
+// holds each list to what the race, classes, background and feats grant. It
+// was 12 languages, 12 tools, 16 weapons and 8 armor, room for SRD content
+// only, and the workshop grants more: a race names up to 12 languages and 4
+// to choose, a background 8 more and 8 tools, a class 24 weapons by name, so
+// a homebrew hero was refused at creation with "expected array to have <=12
+// items".
+export const TRAINING_LIST_MAX = 60;
+
 // A name within `max`, cut at a word with an ellipsis when it runs longer.
 // The same text always comes to the same name and a fitted name fits to
 // itself, so a name the sheet clipped still matches the grant it was cut
@@ -177,10 +187,10 @@ export const proficienciesSchema = z.object({
   // characters, a tool grant left unanswered is kept in its own words), and
   // an app built before the builder read the bundled class's training sends
   // the content pack's sentence.
-  languages: z.array(clippedName(LANGUAGE_NAME_MAX)).max(12),
-  tools: z.array(clippedName(TOOL_NAME_MAX)).max(12),
-  armor: z.array(trainingName).max(8),
-  weapons: z.array(trainingName).max(16),
+  languages: z.array(clippedName(LANGUAGE_NAME_MAX)).max(TRAINING_LIST_MAX),
+  tools: z.array(clippedName(TOOL_NAME_MAX)).max(TRAINING_LIST_MAX),
+  armor: z.array(trainingName).max(TRAINING_LIST_MAX),
+  weapons: z.array(trainingName).max(TRAINING_LIST_MAX),
 });
 export type Proficiencies = z.infer<typeof proficienciesSchema>;
 
