@@ -10,6 +10,7 @@ import { extractStoryText } from "@/lib/story-prompt";
 import { stripToolText } from "@/lib/dm/tool-text";
 import {
   buildCorrectionPrompt,
+  fightStartOwed,
   guardOutcomes,
   ruleClaims,
   type Contradiction,
@@ -75,7 +76,9 @@ async function readNarration(
   // While a fight runs, whether the narration that stands ends it or takes a
   // foe out of it, guard or no guard: the turn carries out what it told when
   // no call was left to make it (issue 1316, src/lib/dm/fight-told.ts).
-  const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : [];
+  // Out of one, whether it starts a fight the turn could no longer start
+  // (engine-boundary.ts fightStartOwed): the next turn's GM reads a note.
+  const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : fightStartOwed(turn.conversation) ? ["fight_start"] : [];
   const asked: ClaimKind[] = [...kinds, ...fightKinds, ...(waiting ? (["turn_over"] as const) : [])];
   const wanted = (part: string): ClaimKind[] => (hasQuotedLine(part) ? [...asked, "speaker"] : asked);
   // A part read before this turn's outcomes gave the guard more to check (an
@@ -122,7 +125,7 @@ async function readNarration(
     // A deed is no contradiction: the turn notes the ones nothing recorded
     // (src/lib/dm/deed-claims.ts).
     deeds: claims.flatMap((claim) => (claim.kind === "deed" ? [claim] : [])),
-    fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" ? [claim] : [])),
+    fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" || (claim.kind === "fight_start" && fightKinds.includes("fight_start")) ? [claim] : [])),
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
     unread: failedRead && kinds.length > 0,
@@ -163,7 +166,7 @@ function kindsOf(contradictions: readonly Contradiction[], crossed: readonly str
 }
 
 type DeedClaim = Extract<NarrationClaim, { kind: "deed" }>;
-type FightClaim = Extract<NarrationClaim, { kind: "fight_end" | "flees" }>;
+type FightClaim = Extract<NarrationClaim, { kind: "fight_start" | "fight_end" | "flees" }>;
 type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 
 // When the rewrite cannot be used, the sentences that contradict the results

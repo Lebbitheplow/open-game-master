@@ -19,6 +19,7 @@ import { textKey, WORD_CHAR } from "../language/text-logic.ts";
 import { splitParts } from "./action-parts-logic.ts";
 import { withoutLeadingStopWords } from "../language/language.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
+import { FACT_MAX_CHARS } from "./fact-logic.ts";
 
 // ---------------------------------------------------------------------------
 // Part 1: the contract block
@@ -848,9 +849,40 @@ export function initiativeStartsFight(claims: readonly NarrationClaim[]): Narrat
 // out it still started gx-1's real ambush in three of three and the toll in
 // none (2026-10-20). Kept beside the other correction text so the wording is
 // testable without a model call.
+const FAKE_ENCOUNTER_OPENING = "[System] Your narration reads as a fight starting";
+
 export function fakeEncounterPrompt(claims: readonly NarrationClaim[]): string {
   const quote = claims.find((claim) => claim.kind === "fight_start")?.quote ?? "";
-  return `[System] Your narration reads as a fight starting${quote ? ` ("${quote}")` : ""}, but you never called start_encounter, so no encounter exists: no enemies, no initiative, no hit points. Combat runs only on server-tracked enemies. If a fight is starting, call start_encounter now with those enemies, then narrate the fight breaking out from the tool results. If nobody has attacked anyone, call no tool and give the same narration again. Do not restate enemy counts, CR, or stat-block details in prose; the encounter panel shows the table those.`;
+  return `${FAKE_ENCOUNTER_OPENING}${quote ? ` ("${quote}")` : ""}, but you never called start_encounter, so no encounter exists: no enemies, no initiative, no hit points. Combat runs only on server-tracked enemies. If a fight is starting, call start_encounter now with those enemies, then narrate the fight breaking out from the tool results. If nobody has attacked anyone, call no tool and give the same narration again. Do not restate enemy counts, CR, or stat-block details in prose; the encounter panel shows the table those.`;
+}
+
+// The send-back above needs a call with tools after it. A fight the turn's
+// last reply told (after the turn's calls, or after a start_encounter the
+// engine refused) has none, and its foes were the prose's alone: goblins
+// threw axes that rolled no die, and the next turn attacked an enemy id that
+// never existed (play-test 2026-12-19, Qwen3.6-35B). The end-of-turn read of
+// the narration that stands looks for such a fight unless the turn already
+// sent its fight back and nothing it then called was refused: a model that
+// answered nobody attacked has ruled.
+export function fightStartOwed(conversation: readonly GuardMessage[]): boolean {
+  const sentBack = conversation.some((message) => message.role === "user" && typeof message.content === "string" && message.content.startsWith(FAKE_ENCOUNTER_OPENING));
+  return !sentBack || collectExchanges(conversation).some((exchange) => exchange.name === "start_encounter" && typeof exchange.result?.error === "string");
+}
+
+// The GM-only note the next turn reads for it (fight-told.ts
+// noteUnstartedFight), whole within a fact's length (fact-logic.ts
+// FACT_MAX_CHARS).
+export const UNSTARTED_FIGHT = "Unstarted fight";
+
+export function unstartedFightNote(claims: readonly NarrationClaim[]): string | null {
+  const quote = claims.find((claim) => claim.kind === "fight_start")?.quote;
+  if (quote === undefined) {
+    return null;
+  }
+  const note = (words: string) =>
+    `Your last narration started a fight ("${words}") with no start_encounter, so no foe, initiative or hit points exist. If those foes are attacking, call start_encounter before you narrate them; if not, leave them out.`;
+  const room = FACT_MAX_CHARS - note("").length;
+  return note(quote.length > room ? `${quote.slice(0, room - 3)}...` : quote);
 }
 
 // The other side of the same mistake: a fight the prose ends while the
