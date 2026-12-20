@@ -76,6 +76,10 @@ export function authorizationServerMetadata(origin: string) {
     token_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
     revocation_endpoint_auth_methods_supported: ["none", "client_secret_post", "client_secret_basic"],
     code_challenge_methods_supported: ["S256"],
+    // Every answer to the app's redirect address carries iss (RFC 9207),
+    // so an app that talks to several servers can tell which one replied
+    // and is not fooled by a code from another; this says so.
+    authorization_response_iss_parameter_supported: true,
   };
 }
 

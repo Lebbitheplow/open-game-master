@@ -14,6 +14,10 @@ export function discoveryJson(body: unknown): Response {
   return Response.json(body, {
     headers: {
       "Cache-Control": "public, max-age=300",
+      // Without a public URL set, the addresses in these documents come
+      // from the request's own host headers (publicOrigin), so a shared
+      // cache must not hand one host's answer to a request for another.
+      Vary: "Host, X-Forwarded-Host, X-Forwarded-Proto",
       "Access-Control-Allow-Origin": "*",
       "X-Content-Type-Options": "nosniff",
     },

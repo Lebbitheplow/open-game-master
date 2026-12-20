@@ -184,6 +184,8 @@ try {
     assert.equal(server.issuer, ORIGIN);
     assert.equal(server.registration_endpoint, `${ORIGIN}/api/oauth/register`);
     assert.deepEqual(server.code_challenge_methods_supported, ["S256"]);
+    // Every redirect carries iss (RFC 9207), and the metadata says so.
+    assert.equal(server.authorization_response_iss_parameter_supported, true);
   });
 
   await test("registration takes https callbacks and refuses anything else", async () => {
