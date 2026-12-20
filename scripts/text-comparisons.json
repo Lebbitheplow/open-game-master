@@ -1760,7 +1760,7 @@
     "lib/dm/item-claims-logic.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["table-language",4,"number words one to twelve in English, German, French and Spanish (NUMBER_WORDS), read against the player's own words and the narration's quote by textKey to tell whether a coin amount the reader counted from words is one the words give (wordsCount, play-test 2026-12-18): a miss leaves the payment to the narrator, and no record is chosen by it"]],
     "lib/dm/item-read-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/item-read-logic.ts#str-eq": [["key",2,"the reader's own yes or no to the second look, the two answers its request spells out (through textKey); no table's words are read"]],
-    "lib/dm/item-claims-logic.ts#str-eq": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/item-claims-logic.ts#str-eq": [["key",10,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/item-claims-logic.ts#str-case": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/check-tools.ts#str-eq": [["key",1,"a roll the turn made, by the SRD skill id its call was resolved to (rolls.ts rollsMade): whether it was a Stealth check, so check_notice stops pointing at one (issue 1226)"]],
     "lib/dm/claims-logic.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

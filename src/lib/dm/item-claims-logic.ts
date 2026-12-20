@@ -589,8 +589,9 @@ export function itemNote(claims: readonly ItemClaim[]): string {
   }
   // One name longer than the room: its end gives way, never its start,
   // which says who and what.
-  const more = bare.length > 1 ? `; and ${bare.length - 1} more` : "";
-  return `${lead}${bare[0].slice(0, Math.max(0, room(shortAsk) - more.length - 3))}...${more}${shortAsk}`;
+  const [head = "", ...others] = bare;
+  const more = others.length ? `; and ${others.length} more` : "";
+  return `${lead}${head.slice(0, Math.max(0, room(shortAsk) - more.length - 3))}...${more}${shortAsk}`;
 }
 
 // How many characters one exchange may leave notes for: the facts block
