@@ -20,6 +20,26 @@ export function healthState(currentHp: number, maxHp: number): HealthState {
   return "healthy";
 }
 
+// The word a reader sees for each state, each a literal translator call so
+// the catalogs carry it: t(enemy.health) was a key no catalog had, and the
+// tracker said "bloodied" at a French table (issue 1494). The board's ring
+// words (src/lib/battlemap/health-words.ts) follow other thresholds, so
+// these are their own.
+export function healthStateLabel(t: (key: string) => string, state: HealthState): string {
+  switch (state) {
+    case "healthy":
+      return t("healthy");
+    case "wounded":
+      return t("wounded");
+    case "bloodied":
+      return t("bloodied");
+    case "near death":
+      return t("near death");
+    default:
+      return t("dead");
+  }
+}
+
 export const HEALTH_COLORS: Record<HealthState, string> = {
   healthy: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
   wounded: "bg-amber-500/15 text-amber-300 border-amber-500/30",

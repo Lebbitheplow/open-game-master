@@ -5,7 +5,7 @@ import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { MonsterTile } from "@/lib/ui";
-import { HEALTH_COLORS } from "@/lib/bestiary/health";
+import { HEALTH_COLORS, healthStateLabel } from "@/lib/bestiary/health";
 import { useT } from "@/lib/locale";
 import { DmInitiativePanel } from "@/app/campaigns/[campaignId]/DmInitiativePanel";
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
@@ -275,7 +275,7 @@ export function EncounterPanel({
                         ? enemy.regenerating.stopped
                           ? t("down, burning")
                           : t("down, regenerating")
-                        : t(enemy.health)}
+                        : healthStateLabel(t, enemy.health)}
                 </span>
                 {enemy.regenerating ? (
                   <span
