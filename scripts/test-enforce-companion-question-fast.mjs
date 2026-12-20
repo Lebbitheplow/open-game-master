@@ -21,10 +21,10 @@ const nim = createSheet(world.campaignId, createCompanionUser("Nim").id, 3, { ..
 markSheetAsCompanion(nim.id, "party", "steady");
 const thinking = () => model.requests.map((body) => body.chat_template_kwargs?.enable_thinking);
 
-async function turn(line, entries) {
+async function turn(line, entries, extra = {}) {
   model.claims([]);
   model.script(entries);
-  const message = await model.turn(world, line, sera.id, sera.userId);
+  const message = await model.turn(world, line, sera.id, sera.userId, extra);
   await settleQueue(world.campaignId);
   return message;
 }
@@ -38,8 +38,24 @@ await test("A question to a companion answers without thinking; an action, or a 
   assert.deepEqual(thinking(), [true], "a question to nobody named thinks as before");
 });
 
+// What the question asks for decides, not its question mark: a companion
+// asked to do a thing (pick a lock, heal, look for something) is asked for a
+// deed, and the call that rolls or casts it comes from a model that thinks.
+await test("A companion asked to do something thinks, as a question to a companion who fell does, and a card beside the question", async () => {
+  await turn("Nim, kannst du das Schloss knacken?", [reply({ text: "Nim kniet sich vor das Schloss." })]);
+  assert.deepEqual(thinking(), [true], "a companion asked to pick a lock is asked for a check");
+  await turn("Nim, siehst du da hinten etwas?", [reply({ text: "Nim späht in den Gang." })]);
+  assert.deepEqual(thinking(), [true], "a companion asked to look is asked for a check");
+  await turn("Nim, wie spät ist es?", [reply({ text: "Nim blickt zum Himmel." })], { intent: { card: "basic", action: "dodge" } });
+  assert.ok(thinking().every((value, at, all) => value === true || at === all.length - 1), `a card played beside the question keeps the thinking: ${thinking()}`);
+  world.patch(nim.id, { currentHp: 0, deathSaves: { successes: 0, failures: 3, stable: false, dead: true } });
+  await turn("Nim, wie geht es dir?", [reply({ text: "Nim antwortet nicht mehr." })]);
+  assert.deepEqual(thinking(), [true], "a companion who fell does not stand there to answer");
+  world.patch(nim.id, { currentHp: 10, deathSaves: { successes: 0, failures: 0, stable: false, dead: false } });
+});
+
 await test("A companion question whose answer calls a tool thinks on the calls after it", async () => {
-  await turn("Nim, siehst du da hinten etwas?", [
+  await turn("Nim, was siehst du da hinten?", [
     reply({ calls: [call("request_roll", { characterId: nim.id, kind: "skill_check", skill: "perception", difficulty: "easy" })] }),
     reply({ text: "Nim kneift die Augen zusammen. „Nur Schatten“, sagt er." }),
   ]);
@@ -48,18 +64,46 @@ await test("A companion question whose answer calls a tool thinks on the calls a
   assert.ok(seen.slice(1, -1).every((value) => value === true), `later tool calls think: ${seen}`);
 });
 
-await test("The reading: every line asks, says little besides, and one names a companion", () => {
-  assert.equal(companionQuestionOnly(["Nim, was hältst du davon?"], ["Nim Ashveil"]), true);
-  assert.equal(companionQuestionOnly(["„Ashveil, bist du verletzt?“"], ["Nim Ashveil"]), true);
-  assert.equal(companionQuestionOnly(["Nim, hilf mir!"], ["Nim Ashveil"]), false, "no question");
-  assert.equal(companionQuestionOnly(["Was hältst du davon?"], ["Nim Ashveil"]), false, "nobody named");
-  assert.equal(companionQuestionOnly(["Nimrod fragt: wo?"], ["Nim Ashveil"]), false, "a name inside another word");
+await test("The reading: every line asks for what the companion knows or thinks, none for a deed, and one speaks to a companion", () => {
+  const german = (lines, names = ["Nim Ashveil"]) => companionQuestionOnly(lines, names, "german");
+  assert.equal(german(["Nim, was hältst du davon?"]), true);
+  assert.equal(german(["„Ashveil, wie schlimm ist es?“"]), true, "by a word of the name that is a name");
+  assert.equal(german(["Wie geht es dir, Nim?"]), true, "the name after the question");
+  assert.equal(german(["Nim! Was ist passiert?"]), true, "the name called first");
+  assert.equal(german(["Sera fragt Nim: „Wie geht es dir?“", "Was macht dein Arm?"]), true, "a second line that only asks");
+  assert.equal(german(["Nim, hilf mir!"]), false, "no question");
+  assert.equal(german(["Was hältst du davon?"]), false, "nobody spoken to");
+  assert.equal(german(["Nimrod fragt: wo?"]), false, "a name inside another word");
+  assert.equal(german(["Nim, kannst du Arin heilen?"]), false, "a cast asked for");
+  assert.equal(german(["Nim, gibst du mir deinen Dolch?"]), false, "a thing asked for");
+  assert.equal(german(["Nim, greifst du den Wächter an?"]), false, "an attack asked for");
+  assert.equal(german(["Nim, wo ist der Schlüssel? Bitte würfle auf Wahrnehmung."]), false, "a roll asked for");
+  assert.equal(german(["Nim, wie geht es dir?", "Ich schleiche zur Tür?"]), false, "a deed on another line");
+  assert.equal(german(["Bemerkt Nim die Falle?"]), false, "a question about the companion, put to the GM");
+  assert.equal(german(["Was hältst du von dem Plan?"], ["Karl von Stein"]), false, "a particle of a name is no name");
   assert.equal(
-    companionQuestionOnly(["Sera schleicht leise an den Wachen vorbei, klettert über die Mauer, öffnet das Tor von innen, winkt die anderen heran und fragt Nim dann, ob er den Weg zum Turm noch kennt?"], ["Nim Ashveil"]),
+    german(["Sera schleicht leise an den Wachen vorbei, klettert über die Mauer, öffnet das Tor von innen, winkt die anderen heran und fragt Nim dann, ob er den Weg zum Turm noch kennt?"]),
     false,
     "a scene of its own beside the question",
   );
-  assert.equal(companionQuestionOnly([], ["Nim"]), false);
+  assert.equal(german([], ["Nim"]), false);
+  // The other table languages the direct-question words cover.
+  assert.equal(companionQuestionOnly(["Nim, what do you think?"], ["Nim Ashveil"], "english"), true);
+  assert.equal(companionQuestionOnly(['I ask Nim, "Where did you learn that?"'], ["Nim Ashveil"], "english"), true);
+  assert.equal(companionQuestionOnly(["Nim, can you heal Arin?"], ["Nim Ashveil"], "english"), false);
+  assert.equal(companionQuestionOnly(["Does Nim notice the trap?"], ["Nim Ashveil"], "english"), false);
+  assert.equal(companionQuestionOnly(["Do I see the trap?"], ["Vex the Bold"], "english"), false, "\"the\" of a name is no name");
+  assert.equal(companionQuestionOnly(["Will the guard let us pass?"], ["Will Turner"], "english"), false, "a question that only opens like a name");
+  assert.equal(companionQuestionOnly(["Mira, qu'en penses-tu ?"], ["Mira"], "french"), true);
+  assert.equal(companionQuestionOnly(["Mira, est-ce que tu peux soigner Arin ?"], ["Mira"], "french"), false);
+  assert.equal(companionQuestionOnly(["Mira, ¿qué opinas?"], ["Mira"], "spanish"), true);
+  assert.equal(companionQuestionOnly(["Mira, ¿puedes curar a Arin?"], ["Mira"], "spanish"), false);
+  assert.equal(companionQuestionOnly(["Mira, ne düşünüyorsun?"], ["Mira"], "turkish"), true);
+  assert.equal(companionQuestionOnly(["Mira, kapıyı açabilir misin?"], ["Mira"], "turkish"), false);
+  // A table language with no question words here keeps the thinking.
+  assert.equal(companionQuestionOnly(["Mira, cosa ne pensi?"], ["Mira"], "italian"), false);
+  assert.equal(companionQuestionOnly(["Мира, что ты думаешь?"], ["Мира"], "russian"), false);
 });
 
-await finish();
+model.close();
+finish();

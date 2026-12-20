@@ -4831,19 +4831,32 @@ function turnLines(context: TurnContext, turn: DmTurn): TurnLine[] {
   });
 }
 
-// The lines a character's player posted this turn, before it began.
-// Whether this turn is only a question the players put to a companion.
+// Whether this turn is only a question the players put to a companion who
+// is in the scene (dialogue-turn-logic.ts). Never a turn that owes a tool
+// call whatever the words say: a card played from the Hand beside the
+// question (left out of the lines, it went to a model that was not
+// thinking), a whisper waiting for its private answer, a roll the turn is
+// held on. Nor a question to a companion who fell, is a summon or is
+// elsewhere, as the direct-question path has it: they do not stand there to
+// answer.
 function companionQuestionTurn(context: TurnContext, turn: DmTurn): boolean {
+  if (turn.playerWhisperIds.length || turn.rollIds.length) {
+    return false;
+  }
   const began = Date.parse(turn.createdAt);
-  const lines = playerLinesSinceDm(context.campaign.id)
-    .filter((line) => Date.parse(line.createdAt) <= began && !line.intent?.card)
-    .map((line) => line.content);
+  const lines = playerLinesSinceDm(context.campaign.id).filter((line) => Date.parse(line.createdAt) <= began);
+  if (lines.some((line) => line.intent)) {
+    return false;
+  }
+  const elsewhere = elsewhereBySheet(context.campaign.id, context.sheets);
   return companionQuestionOnly(
-    lines,
-    context.sheets.filter((sheet) => sheet.isCompanion).map((sheet) => sheet.name),
+    lines.map((line) => line.content),
+    context.sheets.filter((sheet) => sheet.isCompanion && !sheet.summon && !heroFell(sheet) && !elsewhere.has(sheet.id)).map((sheet) => sheet.name),
+    context.campaign.gameSettings.tableLanguage,
   );
 }
 
+// The lines a character's player posted this turn, before it began.
 function linesOf(context: TurnContext, turn: DmTurn, characterId: string): CampaignMessage[] {
   const began = Date.parse(turn.createdAt);
   return playerLinesSinceDm(context.campaign.id).filter((message) => message.characterId === characterId && Date.parse(message.createdAt) <= began);
