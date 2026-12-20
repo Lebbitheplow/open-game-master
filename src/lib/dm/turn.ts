@@ -4300,18 +4300,25 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         );
     // Only where the prose itself makes the line theirs: the reader's
     // speaker alone gave a companion's answers to the player's character.
+    // Each line is cut from its own span of the passage, and the passage is
+    // read again for the next.
     const cutLines: SpokenLine[] = [];
     const voiced = turn.narrationParts
       .map((part) => {
-        const pieces = unsaid.flatMap((entry) => {
+        let text = part;
+        for (const entry of unsaid) {
           const name = entry.speaker.name.trim();
-          const found = pcLineCuts(part, entry.line, [name, name.split(/\s+/)[0], ...(entry.speaker.aliases ?? [])].filter(Boolean));
+          const found = pcLineCuts(text, entry.line, [name, name.split(/\s+/)[0], ...(entry.speaker.aliases ?? [])].filter(Boolean));
           if (found) {
             cutLines.push(entry);
+            text = `${text.slice(0, found.from)}${withoutSentences(text.slice(found.from, found.to), found.pieces)}${text.slice(found.to)}`
+              .replace(/[ \t]{2,}/g, " ")
+              .replace(/[ \t]+\n/g, "\n")
+              .replace(/\n{3,}/g, "\n\n")
+              .trim();
           }
-          return found ?? [];
-        });
-        return pieces.length ? withoutSentences(part, pieces) : part;
+        }
+        return text;
       })
       .filter(Boolean);
     if (cutLines.length && voiced.length) {

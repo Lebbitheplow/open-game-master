@@ -22,8 +22,10 @@
 // Cutting takes a line out of the story the table reads, so every doubt
 // keeps the line. A line of short words alone ("Ja.", "No.") is held to the
 // player's every word, not to the words a search compares, which it has none
-// of; and words written in English at a table of another language are
-// compared with nothing.
+// of; words written in English at a table of another language are compared
+// with nothing; and a line whose tag carries more of the story than who
+// spoke ("..., ruft Sera und lässt ihren Streitkolben niedersausen.") stays
+// with it, since the sentence cannot lose the line and keep the blow.
 
 import { searchWords, textKey } from "../language/text-logic.ts";
 import { QUOTE, quotedText } from "./quote-logic.ts";
@@ -79,18 +81,30 @@ const NOT_SUBJECT = new Set(["zu", "an", "auf", "mit", "bei", "für", "von", "na
 
 const SENTENCE_END = /[.!?…]["“”»]?\s+/g;
 
+// The most words a tag or a lead-in holds while it only says who speaks
+// ("fragt sich Sera leise", "Sera says with a tired smile"). A longer one
+// tells more of the story, and is cut with nothing.
+const TAG_WORDS = 6;
+const wordCount = (segment: string) => segment.match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+
 function namesSubject(segment: string, names: readonly string[]): boolean {
   const words = segment.replace(/[,:;—–-]/g, " ").trim().split(/\s+/).filter(Boolean).slice(0, 4);
   return words.some((word, at) => names.includes(word.replace(/[^\p{L}\p{M}'’-]/gu, "")) && !NOT_SUBJECT.has((words[at - 1] ?? "").toLowerCase()));
 }
 
-// The pieces of `text` to cut for a quoted `line` the reader gave the
-// character called `names`, or null when the prose does not make the line
-// theirs: its own tag names them as the one speaking ("„…“, fragt Sera
-// leise." / "Sera sagt: „…“"), or, with no tag, the sentence just before it
+// What to cut for a quoted `line` the reader gave the character called
+// `names`, or null when the prose does not make the line theirs: its own tag
+// names them as the one speaking ("„…“, fragt Sera leise." / "Sera sagt:
+// „…“" / '"…," Sera says.'), or, with no tag, the sentence just before it
 // opens on their name ("Sera nickt. „…“"). A tag after the line goes with
 // it, so no ", fragt sich Sera leise." is left standing.
-export function pcLineCuts(text: string, line: string, names: readonly string[]): string[] | null {
+//
+// `pieces` are cut from text[from, to) alone (claims-logic.ts
+// withoutSentences): the span of the line, its lead-in and its tag. Cut from
+// the whole passage, a tag's words took the first sentence that held them,
+// so an earlier „Ich bleibe hier“, sagt Sera. the player did write went in
+// place of the tag, which stayed behind on its own.
+export function pcLineCuts(text: string, line: string, names: readonly string[]): { from: number; to: number; pieces: string[] } | null {
   const want = line.replace(/\s+/g, " ").trim();
   for (const match of text.matchAll(QUOTE)) {
     const quoted = quotedText(match).replace(/\s+/g, " ");
@@ -103,15 +117,21 @@ export function pcLineCuts(text: string, line: string, names: readonly string[])
     const sentenceStart = ends.length ? (ends[ends.length - 1].index ?? 0) + ends[ends.length - 1][0].length : 0;
     const before = text.slice(sentenceStart, start);
     const rest = text.slice(end);
-    const after = /^[ \t]*(?:[,:]|[\p{Ll}])[^.!?\n]*[.!?]?/u.exec(rest)?.[0] ?? "";
+    // A line that closes on a comma runs on into its tag whatever letter the
+    // tag opens on, as English writes it ('"We accept," Sera says.').
+    const tag = quoted.endsWith(",") ? /^[ \t]*[^.!?\n]+[.!?]?/u : /^[ \t]*(?:[,:]|[\p{Ll}])[^.!?\n]*[.!?]?/u;
+    const after = tag.exec(rest)?.[0] ?? "";
+    if (wordCount(after) > TAG_WORDS || wordCount(before) > TAG_WORDS) {
+      return null;
+    }
     if (after.trim()) {
-      return namesSubject(after, names) ? [quoted, after.trim()] : null;
+      return namesSubject(after, names) ? { from: sentenceStart, to: end + after.length, pieces: [quoted, after.trim()] } : null;
     }
     if (before.trim()) {
-      return namesSubject(before, names) ? [quoted] : null;
+      return namesSubject(before, names) ? { from: sentenceStart, to: end, pieces: [quoted] } : null;
     }
     const previous = ends.length ? text.slice(ends.length > 1 ? (ends[ends.length - 2].index ?? 0) + ends[ends.length - 2][0].length : 0, sentenceStart) : "";
-    return previous.trim() && names.includes(previous.trim().split(/\s+/)[0].replace(/[^\p{L}\p{M}'’-]/gu, "")) ? [quoted] : null;
+    return previous.trim() && names.includes(previous.trim().split(/\s+/)[0].replace(/[^\p{L}\p{M}'’-]/gu, "")) ? { from: start, to: end, pieces: [quoted] } : null;
   }
   return null;
 }

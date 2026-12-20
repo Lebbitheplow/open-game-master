@@ -150,6 +150,48 @@ await test("A short English line is held to the player's every word, and English
   assert.equal(writtenInEnglish(["I wait with the others."], english, english), false);
 });
 
+await test("A line whose tag tells more of the story than who spoke stays with it", async () => {
+  const message = await turn(
+    "Sera greift den Goblin mit dem Streitkolben an.",
+    "„Für die Morgenröte!“, ruft Sera und lässt ihren Streitkolben auf den Goblin niedersausen. Der Goblin taumelt zurück.",
+    [{ kind: "speaker", ref: sera.id, quote: "Für die Morgenröte!" }],
+  );
+  assert.match(message?.content ?? "", /lässt ihren Streitkolben auf den Goblin niedersausen/, `the blow went with the battle cry: ${message?.content}`);
+});
+
+await test("A cut line takes its own tag and no earlier line's", async () => {
+  const message = await turn(
+    'Sera sagt: "Ich bleibe hier."',
+    "„Ich bleibe hier“, sagt Sera. Der Händler nickt. „Wir nehmen den Auftrag an“, sagt Sera. Er lächelt.",
+    [
+      { kind: "speaker", ref: sera.id, quote: "Ich bleibe hier" },
+      { kind: "speaker", ref: sera.id, quote: "Wir nehmen den Auftrag an" },
+    ],
+  );
+  // The tag's words took the first sentence that held them: the player's own
+  // line went, and the invented line's tag stayed behind ("nickt., sagt Sera.").
+  assert.equal(message?.content, "„Ich bleibe hier“, sagt Sera. Der Händler nickt. Er lächelt.");
+  assert.deepEqual((message?.speech ?? []).filter((entry) => entry.speaker.id === sera.id).map((entry) => entry.line), ["Ich bleibe hier"]);
+});
+
+// The cut's rules on English prose, read without a turn.
+await test("English tags: a line that closes on a comma runs on into its tag", async () => {
+  const { pcLineCuts } = await import("../src/lib/dm/pc-speech-logic.ts");
+  const { withoutSentences } = await import("../src/lib/dm/claims-logic.ts");
+  const cut = (text, line) => {
+    const found = pcLineCuts(text, line, ["Sera"]);
+    return found ? `${text.slice(0, found.from)}${withoutSentences(text.slice(found.from, found.to), found.pieces)}${text.slice(found.to)}`.replace(/ {2,}/g, " ").trim() : text;
+  };
+  const story = 'The merchant sighs. "We\'ll take the job," Sera says. The merchant beams.';
+  assert.equal(cut(story, "We'll take the job"), "The merchant sighs. The merchant beams.");
+  assert.equal(cut(story.replace("Sera says", "says Sera"), "We'll take the job"), "The merchant sighs. The merchant beams.");
+  // A tag that names someone else, or carries the story, cuts nothing.
+  const other = 'Sera waits. "We\'ll take the job," the merchant says to Sera. He beams.';
+  assert.equal(cut(other, "We'll take the job"), other);
+  const blow = '"For the Dawn!" cries Sera, and her mace takes the goblin in the shoulder. It reels.';
+  assert.equal(cut(blow, "For the Dawn!"), blow);
+});
+
 // The scripted model's server is closed, or the suite never exits when it is
 // run as the plain Node program it is.
 model.close();
