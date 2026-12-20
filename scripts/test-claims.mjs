@@ -732,6 +732,17 @@ await test("A cut sentence of speech takes its closing mark, and one left of a l
   assert.equal(withoutSentences("„Wir gehen. Sofort.“ Kara dreht sich um.", ["Wir gehen."]), "„Sofort.“ Kara dreht sich um.");
   assert.equal(withoutSentences("„Wir gehen. Sofort.“ Kara dreht sich um.", ["Sofort."]), "„Wir gehen.“ Kara dreht sich um.");
   assert.equal(withoutSentences("He nods. “Fine. Go.” She leaves.", ["Fine."]), "He nods. “Go.” She leaves.", "an English “ still opens");
+  // German and Danish books also set a line the other way round, »…«. Read
+  // as French marks, its » went to the sentence before and its « to the one
+  // after, and a line cut whole left "»«" on the page.
+  assert.equal(withoutSentences("Sera nickt. »Wir nehmen den Auftrag an.« Der Händler lächelt.", ["Wir nehmen den Auftrag an."]), "Sera nickt. Der Händler lächelt.");
+  assert.equal(withoutSentences("»Ich bleibe hier«, sagt Kara. Der Hauptmann nickt.", ["Ich bleibe hier"]), "Der Hauptmann nickt.");
+  assert.equal(withoutSentences("Kara dreht sich um. »Wir gehen. Sofort.« Der Hauptmann nickt.", ["Wir gehen."]), "Kara dreht sich um. »Sofort.« Der Hauptmann nickt.");
+  assert.equal(withoutSentences("Kara dreht sich um. »Wir gehen. Sofort.« Der Hauptmann nickt.", ["Sofort."]), "Kara dreht sich um. »Wir gehen.« Der Hauptmann nickt.");
+  assert.equal(withoutSentences("Kara dreht sich um. »Wir gehen.« Der Hauptmann nickt.", ["Kara dreht sich um."]), "»Wir gehen.« Der Hauptmann nickt.", "the whole speech stays");
+  // And a French line written with plain spaces keeps them inside its marks.
+  assert.equal(withoutSentences("Kaku hoche la tête. « J'ai soif. Donne-moi à boire. » Elle attend.", ["J'ai soif."]), "Kaku hoche la tête. « Donne-moi à boire. » Elle attend.");
+  assert.equal(withoutSentences("Kaku hoche la tête. « J'ai soif. Donne-moi à boire. » Elle attend.", ["Donne-moi à boire."]), "Kaku hoche la tête. « J'ai soif. » Elle attend.");
 });
 
 // Issue 1226: a deed the narration settles with no check, read so the turn

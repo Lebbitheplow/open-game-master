@@ -803,8 +803,10 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // speechMarkLeft and withoutCutSentences, shared with the turn's tidy).
 // A sentence takes the closing mark right after its stop: a German line's “
 // only when nothing stands between ("Gut.“"), since after a space it opens
-// the next English line.
-const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:["“]|[ \t\u00a0\u202f]?[”»])?/g;
+// the next English line, and the « of a line set »…« the same way, since
+// after a space it opens a French one. A » with a word straight after it
+// opens such a line and is the next sentence's.
+const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:["“«]|[ \t\u00a0\u202f]?[”»](?![\p{L}\p{N}]))?/gu;
 
 export function withoutSentences(text: string, quotes: readonly string[]): string {
   if (!text || !quotes.length) {

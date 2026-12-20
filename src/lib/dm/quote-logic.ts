@@ -78,9 +78,18 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // „, a “ closes, and so does a “ that ends a sentence after its stop
 // ("Gut.“), which never opens anything. Read as an English opener, it left a
 // stray “ where a German line was cut (play-test 2026-12-19).
+//
+// German and Danish books also set a line the other way round, »…«: there »
+// opens and « closes. It is told from the French «…» by how the marks sit on
+// the words, a » straight before a letter or a « straight after a letter or
+// a stop. Read the French way, a »Gut.« cut with a paragraph said twice left
+// "»«" on the page, and a sentence cut from inside such a speech left its
+// marks facing outward.
 function speechBalance(sentence: string): number {
   const german = count(sentence, /„/g) > 0 || GERMAN_CLOSE_END.test(sentence);
-  const curly = german ? count(sentence, /[«„]/g) - count(sentence, /[»”“]/g) : count(sentence, /[«“]/g) - count(sentence, /[»”]/g);
+  const [opens, closes] = REVERSED_GUILLEMETS.test(sentence) ? [/»/g, /«/g] : [/«/g, /»/g];
+  const guillemets = count(sentence, opens) - count(sentence, closes);
+  const curly = guillemets + (german ? count(sentence, /„/g) - count(sentence, /[”“]/g) : count(sentence, /“/g) - count(sentence, /”/g));
   if (curly) {
     return Math.sign(curly);
   }
@@ -91,18 +100,19 @@ function speechBalance(sentence: string): number {
 }
 
 // What a cut sentence leaves of the speech marks it held: the opening mark
-// (with the sentence's leading space and a French no-break space after it)
-// or the closing one (with the no-break space before it).
+// (with the sentence's leading space and the space French sets after it,
+// no-break or plain) or the closing one (with that space before it).
 const GERMAN_CLOSE_END = /[.!?,…]\s*“\s*$/;
+const REVERSED_GUILLEMETS = /»(?=[\p{L}\p{N}])|[\p{L}\p{N}.!?,…]«/u;
 
 export function speechMarkLeft(sentence: string): { open?: string; close?: string } {
   const balance = speechBalance(sentence);
   if (balance > 0) {
-    const mark = /([«„“"])([\u00a0\u202f]?)/.exec(sentence);
+    const mark = /([«»„“"])([ \u00a0\u202f]?)/.exec(sentence);
     return mark ? { open: `${/^\s*/.exec(sentence)?.[0] ?? ""}${mark[1]}${mark[2]}` } : {};
   }
   if (balance < 0) {
-    const mark = /([\u00a0\u202f]?)([»”“"])[^»”“"]*$/.exec(sentence);
+    const mark = /([ \u00a0\u202f]?)([«»”“"])[^«»”“"]*$/.exec(sentence);
     return mark ? { close: `${mark[1]}${mark[2]}` } : {};
   }
   return {};
