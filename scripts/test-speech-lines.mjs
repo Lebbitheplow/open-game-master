@@ -73,9 +73,11 @@ await test("The structural reading never gives a model's line to a party charact
   model.claims([[]]);
   const unread = await model.turn(world, "Aspetto.", kara.id);
   assert.deepEqual(unread.speech, [], "left to the narrator, not given to Kara");
+  // Words the player gave her: a line no player wrote is cut from the story
+  // (pc-speech-logic.ts).
   model.script([reply({ text: "Kara alza la spada. «Andiamo.»" })]);
   model.claims([[{ kind: "speaker", ref: kara.id, quote: "Andiamo" }]]);
-  const read = await model.turn(world, "Aspetto.", kara.id);
+  const read = await model.turn(world, "Dico: andiamo.", kara.id);
   assert.deepEqual(said(read), ["Kara: Andiamo."]);
 });
 

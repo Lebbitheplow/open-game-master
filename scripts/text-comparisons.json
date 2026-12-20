@@ -1916,6 +1916,8 @@
     "lib/dm/explore-tools.ts#str-list": [["key",9,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/fact-logic.ts#str-eq": [["key",5,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",2,"the stored known_by tags dm and storyteller (src/lib/dm/viewer.ts storyteller secrets)"]],
     "lib/dm/fact-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/pc-speech-logic.ts#str-list": [["key",1,"the word before a name against a fixed list of prepositions, so a name after one is never read as a speaker"]],
+    "lib/dm/pc-speech-logic.ts#toLowerCase": [["key",1,"the word before a name against a fixed list of prepositions, so a name after one is never read as a speaker"]],
     "lib/dm/fact-logic.ts#toLowerCase": [["key",1,"fact category enum"]],
     "lib/dm/faction-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/faction-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

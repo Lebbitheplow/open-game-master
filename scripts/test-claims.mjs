@@ -725,6 +725,13 @@ await test("A cut sentence of speech takes its closing mark, and one left of a l
   assert.equal(withoutSentences(`«${nb}J'ai soif. Donne-moi à boire.${nb}» Elle attend.`, ["J'ai soif."]), `«${nb}Donne-moi à boire.${nb}» Elle attend.`);
   assert.equal(withoutSentences("“A. B. C.” Done.", ["A.", "B."]), "“C.” Done.");
   assert.equal(withoutSentences("“A. B. C.” Done.", ["A.", "B.", "C."]), "Done.");
+  // A German line opens on „ and closes on “: cut, it left that “ behind,
+  // read as an English opener (play-test 2026-12-19).
+  assert.equal(withoutSentences("Sera nickt. „Wir nehmen den Auftrag an.“ Der Händler lächelt.", ["Wir nehmen den Auftrag an."]), "Sera nickt. Der Händler lächelt.");
+  assert.equal(withoutSentences("„Ich bleibe hier“, sagt Kara. Der Hauptmann nickt.", ["Ich bleibe hier"]), "Der Hauptmann nickt.");
+  assert.equal(withoutSentences("„Wir gehen. Sofort.“ Kara dreht sich um.", ["Wir gehen."]), "„Sofort.“ Kara dreht sich um.");
+  assert.equal(withoutSentences("„Wir gehen. Sofort.“ Kara dreht sich um.", ["Sofort."]), "„Wir gehen.“ Kara dreht sich um.");
+  assert.equal(withoutSentences("He nods. “Fine. Go.” She leaves.", ["Fine."]), "He nods. “Go.” She leaves.", "an English “ still opens");
 });
 
 // Issue 1226: a deed the narration settles with no check, read so the turn
