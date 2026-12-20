@@ -247,6 +247,31 @@ await test("a critical hit at 0 hit points is two failures", async () => {
   assert.deepEqual(track(), { ...FRESH, failures: 2 });
 });
 
+// Play test 2026-12-19 (Qwen3.6-35B): a goblin's crit killed a dying hero by
+// massive damage, and enemy_attack told the GM only "falls to 0 HP", so the
+// story kept her unconscious beside the table's death line.
+await test("an enemy's blow at 0 hit points tells the GM what it did: failures, or death", async () => {
+  dying();
+  const failed = await kit.withDice([20, 3, 3], "enemy_attack", { enemyId: goblin.id, targetCharacterId: hero.id });
+  assert.equal(failed.outcome.ok, true, failed.outcome.error);
+  assert.match(failed.result.note, /automatic death-save failure/, "the failures were not told");
+  assert.equal(failed.result.dead, undefined);
+  const maxHp = world.sheet(hero.id).maxHp;
+  dying();
+  // Any hit of the goblin (3 at least) is massive against a maximum of 3.
+  world.patch(hero.id, { maxHp: 3 });
+  try {
+    const killed = await kit.withDice([20, 6, 6], "enemy_attack", { enemyId: goblin.id, targetCharacterId: hero.id });
+    assert.equal(killed.outcome.ok, true, killed.outcome.error);
+    assert.deepEqual(track(), DEAD);
+    assert.equal(killed.result.dead, true, "the death was not told");
+    assert.match(killed.result.note, /killed INSTANTLY/);
+    assert.doesNotMatch(JSON.stringify(killed.result), /falls to 0 HP/);
+  } finally {
+    world.patch(hero.id, { maxHp });
+  }
+});
+
 await test("damage to a stable character starts the dying again", async () => {
   dying({ successes: 3, failures: 1, stable: true, dead: false });
   await damage(1);

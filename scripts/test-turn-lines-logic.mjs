@@ -52,6 +52,11 @@ assert.equal(
   attackLine({ name: "Ogre", target: "Kara", attack: "Greatclub", swings: [{ rolled: 20, hit: true, damage: 19, crit: true }], vsAc: 15, fell: true }),
   "Ogre attacks Kara with Greatclub (20 vs AC 15: HIT for 19 (CRIT)). Kara falls!",
 );
+// A blow that kills is a death, never a fall (play test 2026-12-19).
+assert.equal(
+  attackLine({ name: "Ogre", target: "Kara", attack: "Greatclub", swings: [{ rolled: 20, hit: true, damage: 19, crit: true }], vsAc: 15, fell: true, died: true }),
+  "Ogre attacks Kara with Greatclub (20 vs AC 15: HIT for 19 (CRIT)). Kara dies!",
+);
 // A swing skipped or deflected is said, never "undefined vs AC".
 const skipped = attackLine({ name: "Gnoll", target: "Kara", attack: "Bite, Spear", swings: [{ attack: "Bite", skipped: "Kara is out of this attack's reach" }, { attack: "Spear", rolled: 12, hit: false }], vsAc: 15, fell: false });
 assert.ok(skipped.includes("Bite not made: Kara is out of this attack's reach"), skipped);

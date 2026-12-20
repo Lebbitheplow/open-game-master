@@ -147,13 +147,15 @@ export function attackLine(input: {
   swings: SwingView[];
   vsAc: unknown;
   fell: boolean;
+  // The blow killed them (death.ts): said as a death, never a fall.
+  died?: boolean;
   note?: unknown;
 }): string {
   if (!input.swings.length) {
     return typeof input.note === "string" && input.note.trim() ? input.note : `${input.name} does not attack this turn.`;
   }
   const summary = input.swings.map((swing) => swingWords(swing, input.vsAc)).join("; ");
-  return `${input.name} attacks ${input.target} with ${input.attack} (${summary}).${input.fell ? ` ${input.target} falls!` : ""}`;
+  return `${input.name} attacks ${input.target} with ${input.attack} (${summary}).${input.died ? ` ${input.target} dies!` : input.fell ? ` ${input.target} falls!` : ""}`;
 }
 
 // How a creature is named in a line the whole table reads: one the GM keeps
