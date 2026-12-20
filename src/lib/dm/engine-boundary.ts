@@ -560,14 +560,21 @@ export function resolveOutcomes(
     }
     // A refused attack landed nothing. It is a fact about the target only
     // when no call this turn resolved an attack on it (a retried swing that
-    // hit is the truth then).
+    // hit is the truth then), and when no result of the turn named the
+    // target at all. A spell that asks a save answers no hit or miss
+    // (cast_at_enemy's `saved`, aoe_damage's rows): a cast_at_enemy refused
+    // for its arguments and then cast, or a blast sent again through
+    // aoe_damage, left the refusal as the only fact, and the flames the
+    // second call rolled were sent back as a blow nothing rolled, to be
+    // rewritten and then cut.
+    const resolvedOn = new Set(touched);
     for (const id of refusedTargets) {
       const enemy = live.enemies.find((entry) => entry.id === id);
       const key = enemy ? normalizeCreatureName(enemy.name, language) : "";
       if (enemy && key.length >= 3) {
         touched.add(key);
       }
-      if (enemy && key.length >= 3 && !attacks.has(key)) {
+      if (enemy && key.length >= 3 && !attacks.has(key) && !resolvedOn.has(key)) {
         attacks.set(key, { display: enemy.name, hit: false, ambiguous: (perKey.get(key) ?? 0) > 1, anyHit: false, refused: true });
       }
     }

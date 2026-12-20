@@ -443,6 +443,40 @@ test("a miss told on an attack the engine refused is caught: no attack was rolle
   assert.deepEqual(rule([about("miss", "goblin")], [refused, missed], live), []);
 });
 
+// A spell that asks a save answers no hit or miss, so a refusal before it
+// stayed the only fact about its target: the flames the second call rolled
+// were sent back as a blow nothing rolled, hit or miss, and a narrator that
+// cannot unsay what the dice did has the sentence cut.
+test("a refused cast that was then cast, or sent through the other tool, is no refused attack", () => {
+  const live = { enemies: [{ id: "e1", name: "Goblin 1", hp: 2, maxHp: 7, status: "alive" }] };
+  const refused = {
+    name: "cast_at_enemy",
+    args: { characterId: "c1", targetEnemyId: "e1", spell: "Sacred Flame", level: 1 },
+    result: { error: "Sacred Flame is a cantrip: leave level out.", retry: true },
+  };
+  const saved = {
+    name: "cast_at_enemy",
+    args: { characterId: "c1", targetEnemyId: "e1", spell: "Sacred Flame" },
+    result: { spell: "Sacred Flame", caster: "Kara", target: "Goblin 1", dc: 13, saved: true, damage: 0, targetHp: "7/7" },
+  };
+  const burned = {
+    name: "cast_at_enemy",
+    args: { characterId: "c1", targetEnemyId: "e1", spell: "Sacred Flame" },
+    result: { spell: "Sacred Flame", caster: "Kara", target: "Goblin 1", dc: 13, saved: false, damage: 5, targetHp: "2/7" },
+  };
+  assert.deepEqual(rule([about("miss", "goblin")], [refused, saved], live), [], "the goblin that saved was told dodging the flame");
+  assert.deepEqual(rule([about("hit", "goblin")], [refused, burned], live), [], "the goblin that failed its save was told burned");
+  const blast = {
+    name: "aoe_damage",
+    args: { spell: "Burning Hands", enemyIds: ["e1"] },
+    result: { ok: true, damageRolled: 5, dc: 13, saveAbility: "dex", results: [{ target: "Goblin 1", save: 8, success: false, damage: 5, hp: "2/7" }] },
+  };
+  assert.deepEqual(rule([about("hit", "goblin")], [{ ...refused, args: { ...refused.args, spell: "Burning Hands" } }, blast], live), []);
+  // The refusal alone is still the fact, for the spell as for the swing.
+  assert.deepEqual(kinds(rule([about("hit", "goblin")], [refused], live)), ["hit"]);
+  assert.deepEqual(kinds(rule([about("miss", "goblin")], [refused], live)), ["miss"]);
+});
+
 test("a hit on one of two same-named enemies is caught when nothing hit either of them", () => {
   // Qwen3.6-35B at Q2 on a BC-250: Avery's swing at Bandit 2 was refused as
   // out of reach, and the prose drove the shortsword into "his side" anyway.
