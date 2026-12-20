@@ -551,6 +551,10 @@ const travelSchema = z.object({
   // kind, a new one is a sea route, and a pass or a portal is charted from
   // the realms screen. Kept for a caller that knows the way it means.
   by: z.enum(["sea", "road", "portal"]).optional(),
+  // The players chose to march on past 8 hours in a day (unaskedForcedMarch
+  // below). Offered to nobody, as `by` is (the 48K tool budget): the refusal
+  // of such a leg names it, for the one call that follows the players' word.
+  forcedMarch: z.boolean().optional(),
 });
 
 // A system line in the transcript, the same shape every other engine uses to
@@ -803,6 +807,46 @@ function travelDays(
   };
 }
 
+// A leg the AI sends past a traveller's 8 hours of marching today, with no
+// word that the players chose it, is refused before anything moves: a
+// forced march costs a Constitution save each hour and a level of
+// exhaustion on each failure. Qwen3.6-35B, told "marschiert zurück" at
+// 17:00 after a day's 8 hours on the road, sent another 8: seven saves,
+// six failed, exhaustion 6, and the hero died with no one asked
+// (play-test 2026-12-19). A person running the table is not held, nor a
+// leg ridden aboard.
+function unaskedForcedMarch(
+  turn: DmTurn,
+  args: z.infer<typeof travelSchema>,
+  travellers: readonly CharacterSheet[],
+  before: ReturnType<typeof getClock>,
+  legHours: number,
+  legMinutes: number,
+): ToolResult | null {
+  if (turn.actor !== "ai" || args.aboard || args.forcedMarch === true) {
+    return null;
+  }
+  const end = before.instant + legMinutes;
+  let past = 0;
+  let marched = 0;
+  for (const sheet of travellers) {
+    const span = forcedMarchSpan((before.marched ?? []).filter((earlier) => earlier.ids.includes(sheet.id)), end, legHours, before.longRests?.[sheet.id]);
+    if (span.to >= span.from && span.to - span.from + 1 > past) {
+      past = span.to - span.from + 1;
+      // The hours behind them today: those past 8 after this leg, less the leg.
+      marched = Math.max(0, span.to + NORMAL_TRAVEL_HOURS - legHours);
+    }
+  }
+  if (!past) {
+    return null;
+  }
+  const left = Math.max(0, legHours - past);
+  return {
+    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure. Nothing moved: the clock and the march are as they were. Ask the players whether they camp first (take_rest), stop after ${left ? `${left} hour${left === 1 ? "" : "s"}` : "no more marching"}, or push on; only if they choose to push on, send this call again with forcedMarch true.`,
+    retry: true,
+  };
+}
+
 // One stretch of marching: the hours or miles of one leg.
 function travelStretch(
   campaign: Campaign,
@@ -842,6 +886,10 @@ function travelStretch(
     setWaterRation(campaign.id, args.water);
   }
   const legHours = leg.hours;
+  const asked = unaskedForcedMarch(turn, args, travellers, before, legHours, leg.minutes);
+  if (asked) {
+    return asked;
+  }
 
   // A journey is a timeskip: the off-screen world moves roughly once per
   // four hours on the road (world arcs, NPC goals; zero model calls).
