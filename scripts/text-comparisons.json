@@ -1182,6 +1182,7 @@
     "lib/agents/oauth-logic.ts#[a-z]": [["key",2,"PKCE verifier and challenge alphabets (protocol)"]],
     "lib/agents/oauth-logic.ts#re-word": [["key",2,"HTTP Basic scheme and control characters in a client's name (protocol)"]],
     "lib/agents/oauth-logic.ts#str-eq": [["key",4,"OAuth grant types, response types and auth methods (protocol)"]],
+    "lib/agents/oauth.ts#str-eq": [["key",1,"the address clientIp gives a caller when no proxy header is trusted (login-throttle.ts)"]],
     "lib/agents/receiver-config.ts#[a-z]": [["key",1,"the sheet id part of a receiver id"]],
     "lib/agents/receiver-config.ts#toLowerCase": [["key",1,"the sheet id part of a receiver id"]],
     "lib/agents/webhook-tools.ts#str-eq": [["key",2,"tool schema enums and required field names"]],

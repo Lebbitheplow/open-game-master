@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { parseClientRegistration } from "@/lib/agents/oauth-logic";
-import { registerOAuthClient } from "@/lib/agents/oauth";
+import { registerOAuthClient, registrationAllowed } from "@/lib/agents/oauth";
+import { clientIp } from "@/lib/login-throttle";
 import { oauthJson } from "@/lib/agents/oauth-http";
 
 // RFC 7591 dynamic registration: an MCP client (a Claude custom connector,
@@ -24,6 +25,13 @@ const registrationSchema = z
   .passthrough();
 
 export async function POST(request: Request) {
+  if (!registrationAllowed(clientIp(request))) {
+    return oauthJson(
+      { error: "temporarily_unavailable", error_description: "Too many apps registered from this address. Try again in an hour." },
+      429,
+      { "Retry-After": "3600" },
+    );
+  }
   const parsed = registrationSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
     return oauthJson(

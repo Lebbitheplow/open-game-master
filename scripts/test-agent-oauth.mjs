@@ -37,6 +37,7 @@ const authorizeRoute = await import("../src/app/api/oauth/authorize/route.ts");
 const requestRoute = await import("../src/app/api/oauth/requests/[requestId]/route.ts");
 const tokenRoute = await import("../src/app/api/oauth/token/route.ts");
 const revokeRoute = await import("../src/app/api/oauth/revoke/route.ts");
+const oauth = await import("../src/lib/agents/oauth.ts");
 
 let passed = 0;
 async function test(name, fn) {
@@ -419,6 +420,30 @@ try {
     grants.revokeConnectionGrantsForUser(player.id);
     assert.equal(grants.resolveConnectionGrant(pair.access_token), null);
     assert.equal((await token({ grant_type: "refresh_token", refresh_token: pair.refresh_token, client_id: live.client })).body.error, "invalid_grant");
+  });
+
+  await test("one address cannot register apps in a flood", async () => {
+    const from = { "X-Forwarded-For": "203.0.113.9" };
+    let last;
+    for (let i = 0; i < 61; i += 1) {
+      last = await registerRoute.POST(
+        new Request(`${ORIGIN}/api/oauth/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", ...from },
+          body: JSON.stringify({ client_name: `Flood ${i}`, redirect_uris: [CALLBACK] }),
+        }),
+      );
+    }
+    assert.equal(last.status, 429);
+    assert.equal((await last.json()).error, "temporarily_unavailable");
+    assert.equal((await registerClient()).status, 201);
+  });
+
+  await test("an app whose connections all ended is dropped once idle", async () => {
+    // Every connection live.client made was revoked by the password change.
+    assert.ok(oauth.getOAuthClient(live.client));
+    oauth.registerOAuthClient({ name: "Later", redirectUris: [CALLBACK], confidential: false }, Date.now() + 31 * 86_400_000);
+    assert.equal(oauth.getOAuthClient(live.client), null);
   });
 
   console.log(`\n${passed} passed`);

@@ -46,6 +46,14 @@ import {
 // dropped whenever another registers.
 const MAX_CLIENTS = 500;
 const IDLE_CLIENT_MS = 30 * 86_400_000;
+// Registrations one address may make in an hour. The cap above alone let
+// one caller register 500 apps in a burst and push out every app still
+// waiting on a player's approval, so a sign-in in progress failed with
+// "no longer registered". Generous, since a cloud assistant registers from
+// a few shared addresses for all of its users.
+const REGISTRATIONS_PER_ADDRESS_HOUR = 60;
+const REGISTRATION_WINDOW_MS = 60 * 60_000;
+const MAX_REGISTRATION_ADDRESSES = 10_000;
 // Sign-ins waiting in memory, and codes not yet traded. A restart forgets
 // them, which costs a player one more click on Connect.
 const MAX_PENDING = 1000;
@@ -90,22 +98,28 @@ export function getOAuthClient(clientId: string | null | undefined): OAuthClient
 function pruneClients(now: number) {
   const db = getDatabase();
   const idle = new Date(now - IDLE_CLIENT_MS).toISOString();
+  const stamp = new Date(now).toISOString();
+  // A client is held by a connection only while that connection is live: a
+  // revoked or expired one keeps its row in Settings' history but should
+  // not keep the app registered for good.
+  const held = `SELECT o.client_id FROM agent_oauth_grants o JOIN agent_grants g ON g.id = o.grant_id
+                WHERE g.revoked_at IS NULL AND g.expires_at > ?`;
   db.prepare(
     `DELETE FROM agent_oauth_clients
      WHERE COALESCE(last_used_at, created_at) < ?
-       AND id NOT IN (SELECT client_id FROM agent_oauth_grants)`,
-  ).run(idle);
+       AND id NOT IN (${held})`,
+  ).run(idle, stamp);
   const count = (db.prepare(`SELECT COUNT(*) AS n FROM agent_oauth_clients`).get() as { n: number }).n;
   if (count >= MAX_CLIENTS) {
     db.prepare(
       `DELETE FROM agent_oauth_clients WHERE id IN (
          SELECT id FROM agent_oauth_clients
-         WHERE id NOT IN (SELECT client_id FROM agent_oauth_grants)
+         WHERE id NOT IN (${held})
          ORDER BY COALESCE(last_used_at, created_at) LIMIT ?
        )`,
-    ).run(count - MAX_CLIENTS + 1);
+    ).run(stamp, count - MAX_CLIENTS + 1);
   }
-  db.prepare(`DELETE FROM agent_oauth_tokens WHERE expires_at < ?`).run(new Date(now).toISOString());
+  db.prepare(`DELETE FROM agent_oauth_tokens WHERE expires_at < ?`).run(stamp);
 }
 
 // RFC 7591: an app registers itself and gets its id (and a secret, if it
@@ -161,6 +175,33 @@ type PendingCode = {
 declare global {
   var __odmOAuthRequests: Map<string, PendingRequest> | undefined;
   var __odmOAuthCodes: Map<string, PendingCode> | undefined;
+  var __odmOAuthRegistrations: Map<string, number[]> | undefined;
+}
+
+// Whether this address may register another app now, counting it if so.
+// "local" is every caller on a server that trusts no proxy header
+// (login-throttle.ts clientIp): one bucket for everyone there would let one
+// caller lock all others out, so it is not counted, as the login throttle
+// does; the cap on registered apps still holds.
+export function registrationAllowed(address: string, now = Date.now()): boolean {
+  if (address === "local") return true;
+  globalThis.__odmOAuthRegistrations ??= new Map();
+  const seen = globalThis.__odmOAuthRegistrations;
+  const recent = (seen.get(address) ?? []).filter((at) => now - at < REGISTRATION_WINDOW_MS);
+  if (recent.length >= REGISTRATIONS_PER_ADDRESS_HOUR) {
+    seen.set(address, recent);
+    return false;
+  }
+  recent.push(now);
+  seen.delete(address);
+  seen.set(address, recent);
+  // Oldest address first, so a spray of made-up addresses cannot grow this.
+  while (seen.size > MAX_REGISTRATION_ADDRESSES) {
+    const first = seen.keys().next().value;
+    if (first === undefined) break;
+    seen.delete(first);
+  }
+  return true;
 }
 
 function pendingRequests(): Map<string, PendingRequest> {
