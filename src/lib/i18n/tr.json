@@ -12894,7 +12894,17 @@
     "Honeycomb": "Petek bal",
     "Familiar": "Büyülü hayvan",
     "Animal companion": "Hayvan yoldaş",
-    "Drake companion": "Ejder yoldaş"
+    "Drake companion": "Ejder yoldaş",
+    "a druidic focus": "bir druid odağı",
+    "a holy symbol": "bir kutsal simge",
+    "Crystal": "Kristal",
+    "Orb": "Küre",
+    "Amulet": "Muska",
+    "Emblem": "Amblem",
+    "Reliquary": "Emanet kutusu",
+    "Sprig of mistletoe or totem": "Ökseotu dalı veya totem",
+    "Wooden staff": "Tahta asa",
+    "Yew wand": "Porsuk değneği"
   },
   "contexts": {
     "Surface": {

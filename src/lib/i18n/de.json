@@ -12613,7 +12613,17 @@
     "Honeycomb": "Honigwabe",
     "Familiar": "Vertrauter",
     "Animal companion": "Tiergefährte",
-    "Drake companion": "Drachengefährte"
+    "Drake companion": "Drachengefährte",
+    "a druidic focus": "ein druidischer Fokus",
+    "a holy symbol": "ein heiliges Symbol",
+    "Crystal": "Kristall",
+    "Orb": "Kugel",
+    "Amulet": "Amulett",
+    "Emblem": "Emblem",
+    "Reliquary": "Reliquiar",
+    "Sprig of mistletoe or totem": "Mistelzweig oder Totem",
+    "Wooden staff": "Holzstab",
+    "Yew wand": "Eibenstab"
   },
   "contexts": {
     "Surface": {

@@ -10,6 +10,7 @@
 import { magicItemLine } from "@/lib/dm/item-summary";
 import { sentienceLine } from "@/lib/homebrew/sentience";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
+import { isKeepsake } from "@/lib/srd/keepsakes";
 import { isTack, onMount } from "@/lib/srd/tack";
 
 // `equipment` is the whole list: when no row says what is worn, the armor
@@ -30,5 +31,9 @@ export function describeEquipmentItem(item: EquipmentItem, equipment: readonly E
   // A saddle or barding is on the mount or packed (src/lib/srd/tack.ts); the
   // magic line above says so itself, an ordinary one says it here.
   const mount = isTack(item) ? (onMount(item) ? " (on the mount)" : " (packed, not on the mount)") : "";
-  return `${item.name}${count}${mount}${item.identified === false ? " (unidentified)" : ""}`;
+  // A background's keepsake ("Favor of an admirer") is in no table the model
+  // knows from the books: the word says it is a memento to play, not gear
+  // to use (src/lib/srd/keepsakes.ts, issue 1480).
+  const keepsake = isKeepsake(item.name) ? " (keepsake)" : "";
+  return `${item.name}${count}${mount}${keepsake}${item.identified === false ? " (unidentified)" : ""}`;
 }
