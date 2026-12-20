@@ -6,6 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+import { setTimeout as delay } from "node:timers/promises";
+import { pollPlayerEvents, selectPollSubscription } from "./lib/player-webhook-poll.mjs";
 import { LockRefused, PlayerInbox, atomicJson, playerPrompt, receiverServer, stillCurrent, takeReceiverLock } from "./lib/player-webhook-receiver.mjs";
 import { promptSecret, saveToken, tokenStore } from "./lib/player-token-store.mjs";
 
@@ -28,6 +30,7 @@ const store = tokenStore(directory);
 
 // An error whose message holds no secret, so it may be printed as it is.
 class Plain extends Error {}
+class AccessDenied extends Error {}
 
 async function headers() {
   if (config.authCommand === undefined) {
@@ -46,6 +49,7 @@ async function mcp(method, params) {
     headers: { ...(await headers()), "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": "2025-03-26" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
   });
+  if (response.status === 401 || response.status === 403) throw new AccessDenied();
   if (!response.ok) throw new Error("ODM connection failed; check the grant and server.");
   const body = await response.text();
   let message;
@@ -128,6 +132,16 @@ async function askForToken() {
 
 async function subscribe() {
   if (existsSync(subscriptionFile)) throw new Plain("A subscription is already saved here. Unsubscribe before replacing it.");
+  if (config.delivery === "poll") {
+    // The game UI owns slot assignment. Re-registering a poll link through
+    // MCP can replace an existing one for this grant and campaign.
+    const { subscriptions } = await tool("odm_list_player_webhooks", {});
+    const subscription = selectPollSubscription(subscriptions, config);
+    if (!subscription) throw new Plain("No polling seat for this campaign and character. In ODM, make a poll link on this dedicated connection, then run setup again. Do not copy the link.");
+    atomicJson(subscriptionFile, { ...subscription, mcpUrl: config.mcpUrl });
+    console.log("Polling seat attached. No poll link or receiver address is needed here.");
+    return;
+  }
   let subscription;
   try {
     subscription = await tool("odm_subscribe_player_webhook", { campaignId: config.campaignId, characterId: config.characterId, url: config.receiverUrl });
@@ -143,7 +157,10 @@ async function subscribe() {
 
 function savedSubscription() {
   const saved = JSON.parse(readFileSync(subscriptionFile, "utf8"));
-  if (saved.campaignId !== config.campaignId || saved.characterId !== config.characterId || saved.url !== config.receiverUrl) {
+  const transportMatches = config.delivery === "poll"
+    ? saved.delivery === "poll" && saved.mcpUrl === config.mcpUrl
+    : saved.delivery !== "poll" && saved.url === config.receiverUrl;
+  if (!transportMatches || saved.campaignId !== config.campaignId || saved.characterId !== config.characterId) {
     throw new Plain("This folder's saved webhook is for another campaign, character or address than this config. Give this config its own stateDirectory, or run --unsubscribe with the old config first.");
   }
   return saved;
@@ -179,8 +196,10 @@ async function setup() {
     const saved = savedSubscription();
     let live = true;
     try { await tool("odm_get_player_webhook_opportunities", { subscriptionId: saved.id }); } catch { live = false; }
-    if (live) console.log("The webhook is already registered.");
-    else {
+    if (live) console.log("The player subscription is already registered.");
+    else if (config.delivery === "poll") {
+      throw new Plain("The saved polling seat could not be verified. Check the server and the seat in Connected agents before pairing again; do not start another agent for the same character.");
+    } else {
       // Kept beside the ledger rather than deleted, for anyone checking an
       // uncertain turn later.
       renameSync(subscriptionFile, `${subscriptionFile}.gone-${Date.now()}`);
@@ -189,10 +208,11 @@ async function setup() {
     }
   } else await subscribe();
   console.log(`Done. Start the receiver and keep it running:\n  node scripts/player-webhook-receiver.mjs --listen ${configArg}`);
-  console.log(`Then point an HTTPS tunnel at http://127.0.0.1:${config.port ?? 8787} so ${config.receiverUrl} reaches it.`);
+  if (config.delivery !== "poll") console.log(`Then point an HTTPS tunnel at http://127.0.0.1:${config.port ?? 8787} so ${config.receiverUrl} reaches it.`);
 }
 
 try {
+  if (config.delivery !== undefined && !["push", "poll"].includes(config.delivery)) throw new Plain('Delivery must be "push" or "poll".');
   if (mode === "--setup") {
     await setup();
   } else if (mode === "--save-token") {
@@ -211,11 +231,11 @@ try {
       await subscribe();
       console.log("Start --listen.");
     } else if (mode === "--unsubscribe") {
-      const subscription = JSON.parse(readFileSync(subscriptionFile, "utf8"));
+      const subscription = savedSubscription();
       await tool("odm_unsubscribe_player_webhook", { subscriptionId: subscription.id });
       unlinkSync(subscriptionFile);
       // Leave the local ledger for inspecting any uncertain submissions.
-      console.log("Webhook removed. Stop the receiver with Ctrl+C.");
+      console.log("Player subscription removed. Stop the receiver with Ctrl+C if it is still running.");
     } else {
       const subscription = savedSubscription();
       let release;
@@ -239,22 +259,74 @@ try {
       const wake = (event) => runCodexPlayerTurn(startJsonRpc, args, {
         binary, cwd: scratch, env: playerCodexEnvironment(directory),
         threadId: inbox.state.threadId, model: config.model, effort: config.effort,
-        prompt: playerPrompt(event, config.playerInstructions ?? "Play only your assigned character, helpfully and concisely."),
+        prompt: playerPrompt(event, config.playerInstructions ?? "Play only your assigned character, helpfully and concisely.",
+          config.delivery === "poll" ? "An authenticated ODM status check" : undefined),
         onThreadId(threadId) { inbox.state.threadId = threadId; inbox.save(); },
         onPeer(peer) { activePeer = peer; },
       });
+      const abort = new AbortController();
+      const readState = () => tool("odm_get_player_webhook_opportunities", { subscriptionId: subscription.id });
       const check = async (event) => {
         if (event.subscriptionId !== subscription.id) return false;
-        return stillCurrent(await tool("odm_get_player_webhook_opportunities", { subscriptionId: subscription.id }), event);
+        const state = await readState();
+        if (abort.signal.aborted) throw new Error("The player companion is stopping.");
+        if (config.delivery === "poll" && state.characterId !== subscription.characterId) return false;
+        return stillCurrent(state, event);
       };
-      const server = receiverServer({ ...subscription, path: new URL(config.receiverUrl).pathname }, inbox);
-      server.requestTimeout = 10_000;
-      server.headersTimeout = 10_000;
-      server.listen(config.port ?? 8787, "127.0.0.1", () => console.log("Player receiver listening on loopback. Keep the HTTPS tunnel and this process running."));
-      const timer = setInterval(() => void inbox.processOne(check, wake).catch(() => console.error("Receiver storage failed; inspect local state.")), 1000);
-      const stop = () => { clearInterval(timer); activePeer?.kill(); server.close(); };
-      process.on("SIGINT", stop);
-      process.on("SIGTERM", stop);
+      if (config.delivery === "poll") {
+        const stop = () => { abort.abort(); activePeer?.kill(); };
+        process.once("SIGINT", stop);
+        process.once("SIGTERM", stop);
+        console.log("Checking for decisions from this computer. No inbound connection is needed. Press Ctrl+C to stop.");
+        let failures = 0;
+        try {
+          while (!abort.signal.aborted) {
+            let state, events;
+            try {
+              state = await readState();
+              if (abort.signal.aborted) break;
+              events = pollPlayerEvents(state, subscription);
+              if (state.characterId !== subscription.characterId) {
+                console.log("This seat changed characters. Stop and choose the new character before pairing again.");
+                break;
+              }
+              if (state.lifecycle === "ended") {
+                console.log("The campaign ended. This player has stopped.");
+                break;
+              }
+              failures = 0;
+            } catch (error) {
+              if (error instanceof AccessDenied || error instanceof Refused) {
+                throw new Plain("ODM no longer accepts this polling seat. Check the connection and seat in Connected agents.");
+              }
+              failures += 1;
+              if (failures === 1) console.error("Could not check this player's turn. Waiting before trying the status again.");
+            }
+            if (abort.signal.aborted) break;
+            if (!failures && state.lifecycle === "active") {
+              for (const event of events) inbox.accept(event, { skipUncertainCorrection: true });
+              await inbox.processOne(check, wake);
+            }
+            const wait = failures ? Math.min(60_000, 5000 * 2 ** Math.min(failures - 1, 4))
+              : state.lifecycle === "active" ? 5000 : 30_000;
+            await delay(wait, undefined, { signal: abort.signal });
+          }
+        } catch (error) {
+          if (error?.name !== "AbortError") throw error;
+        } finally {
+          process.removeListener("SIGINT", stop);
+          process.removeListener("SIGTERM", stop);
+        }
+      } else {
+        const server = receiverServer({ ...subscription, path: new URL(config.receiverUrl).pathname }, inbox);
+        server.requestTimeout = 10_000;
+        server.headersTimeout = 10_000;
+        server.listen(config.port ?? 8787, "127.0.0.1", () => console.log("Player receiver listening on loopback. Keep the HTTPS tunnel and this process running."));
+        const timer = setInterval(() => void inbox.processOne(check, wake).catch(() => console.error("Receiver storage failed; inspect local state.")), 1000);
+        const stop = () => { clearInterval(timer); activePeer?.kill(); server.close(); };
+        process.on("SIGINT", stop);
+        process.on("SIGTERM", stop);
+      }
     }
   }
 } catch (error) {
