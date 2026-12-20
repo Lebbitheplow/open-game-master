@@ -3004,6 +3004,7 @@
     "No spell matches.": "Aucun sort ne correspond.",
     "No spells yet.": "Aucun sort pour l’instant.",
     "Concentration: casting another concentration spell ends this one": "Concentration : lancer un autre sort à concentration met fin à celui-ci",
+    "Ritual: can be cast without a spell slot, taking 10 minutes longer": "Rituel : peut se lancer sans emplacement de sort, en prenant 10 minutes de plus",
     "Suggested": "Suggéré",
     "suggested": "suggéré",
     "homebrew · ": "homebrew · ",

@@ -3949,6 +3949,7 @@
     "No spell matches.": "Eşleşen büyü yok.",
     "No spells yet.": "Henüz büyü yok.",
     "Concentration: casting another concentration spell ends this one": "Odaklanma: başka bir odaklanma büyüsü yapmak bunu sonlandırır",
+    "Ritual: can be cast without a spell slot, taking 10 minutes longer": "Ritüel: büyü yuvası harcamadan, 10 dakika daha uzun sürede yapılabilir",
     "Suggested": "Önerilen",
     "suggested": "önerilen",
     "homebrew · ": "özel içerik · ",

@@ -80,6 +80,7 @@ import {
   materialComponents,
   materialPlan,
   openCastOf,
+  ritualInsteadLine,
   ritualProblem,
   slotPlan,
   spellHeldProblem,
@@ -559,7 +560,10 @@ export function castSpell(
     }
     // Or a companion who offered it does (issue 1214, companion-question.ts).
     const offered = turnId ? heldByCompanion(campaign, turnId, sheet, spell, facts, held) : null;
-    return offered ?? held;
+    // Or a wizard's ritual only written in the book, which a ritual casting
+    // reads from there unprepared.
+    const ritualInstead = offered || input.ritual || completing || input.storing ? null : ritualInsteadLine(sheet, spell, facts, extras);
+    return offered ?? (ritualInstead ? { ...held, error: `${held.error} ${ritualInstead}` } : held);
   }
   // A spell an invocation or the race casts, which no class list holds
   // (src/lib/srd/granted-casts.ts): its own slot rule, level and counter.
@@ -727,7 +731,13 @@ export function castSpell(
     // to spend is moot when the action is gone. A completing casting paid
     // for its turns already.
     const barred = completing ? null : planTurn(sheet, encounter, turnFacts, spell, input.level ?? facts?.level ?? null, via);
-    return barred && "error" in barred ? barred : slot;
+    if (barred && "error" in barred) {
+      return barred;
+    }
+    // A ritual they could cast instead is named with the refusal, so the
+    // storyteller offers it rather than saying the spell is out of reach.
+    const ritualInstead = completing || input.storing ? null : ritualInsteadLine(sheet, spell, facts, extras);
+    return ritualInstead ? { ...slot, error: `${slot.error} ${ritualInstead}` } : slot;
   }
   // Infernal Legacy's hellish rebuke is cast as a 2nd-level spell, with no slot.
   const slotLevel = slowHeld ? slowHeld.slotLevel : slot.kind === "none" ? (pointsPaid ? pointsPaid.level : grantPaid ? grant?.castAt ?? null : genreFree ? genreFree.level : null) : slot.level;

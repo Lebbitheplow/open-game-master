@@ -575,6 +575,27 @@ export function ritualProblem(
   return null;
 }
 
+// The ritual a refusal points to (no slot left, or a wizard's spell only in
+// the book), when the spell is one this caster could cast as a ritual right
+// now: the same two checks a ritual cast is put through (ritualProblem and
+// spellHeldProblem's ritual hold). Without it a storyteller told a player
+// with Detect Magic and no slot left that the spell was out of reach
+// (issue 1476).
+export function ritualInsteadLine(
+  sheet: Caster,
+  spell: string,
+  facts: SpellFacts | null,
+  extras?: SubclassExtras,
+): string | null {
+  if (!facts?.ritual || facts.level < 1) {
+    return null;
+  }
+  if (ritualProblem(sheet, spell, facts) || spellHeldProblem(sheet, spell, facts, { ritual: true, extras })) {
+    return null;
+  }
+  return `${facts.name} is a ritual ${sheet.name} can cast as one now: no slot, ten minutes longer. Offer the player that; if they take it, send ritual true.`;
+}
+
 // ---- the turn ----
 
 // What the turn budget remembers of the spells cast this turn, kept in its
