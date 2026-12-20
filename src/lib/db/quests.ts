@@ -28,13 +28,26 @@ type QuestRow = {
   updated_at: string;
 };
 
+// The steps as the row holds them: the ticks the table gave them.
+function storedObjectives(row: QuestRow): QuestObjective[] {
+  return normalizeObjectives(parseJson<unknown>(row.objectives_json, []));
+}
+
+// A quest that is done reads with every step done (quest-logic.ts
+// settledObjectives), whoever settled it: the storyteller's set_quest, the
+// arc closing its thread, a person's Done in the Quests panel, and the rows
+// of every table that settled one before this. The ticks it was given stay
+// in the row, so a quest opened again shows the steps the party had reached:
+// ticked in the row as it was settled, a reopened quest stood open with
+// every step done, its goal among them.
 function mapQuest(row: QuestRow): Quest {
+  const status = normalizeQuestStatus(row.status);
   return {
     id: row.id,
     campaignId: row.campaign_id,
     title: row.title,
-    status: normalizeQuestStatus(row.status),
-    objectives: normalizeObjectives(parseJson<unknown>(row.objectives_json, [])),
+    status,
+    objectives: settledObjectives(storedObjectives(row), status),
     source: row.source === "arc" ? "arc" : "dm",
     sourceRef: row.source_ref ?? "",
     visibility: row.visibility === "dm" ? "dm" : "party",
@@ -90,16 +103,19 @@ export function updateQuest(
   questId: string,
   patch: { title?: string; status?: QuestStatus; objectives?: QuestObjective[]; visibility?: "party" | "dm" },
 ): Quest | null {
-  const quest = getQuest(questId);
-  if (!quest) {
+  const row = getDatabase().prepare(`SELECT * FROM quests WHERE id = ?`).get(questId) as QuestRow | undefined;
+  if (!row) {
     return null;
   }
+  const quest = mapQuest(row);
   getDatabase()
     .prepare(`UPDATE quests SET title = ?, status = ?, objectives_json = ?, visibility = ?, updated_at = ? WHERE id = ?`)
     .run(
       (patch.title ?? quest.title).trim().slice(0, QUEST_TITLE_MAX) || quest.title,
       normalizeQuestStatus(patch.status ?? quest.status),
-      JSON.stringify(patch.objectives ?? quest.objectives),
+      // An edit that names no steps keeps the row's own ticks, not the ones
+      // a done quest reads with (mapQuest).
+      JSON.stringify(patch.objectives ?? storedObjectives(row)),
       patch.visibility ?? quest.visibility,
       nowIso(),
       questId,
@@ -143,8 +159,7 @@ export function syncArcQuests<T extends ArcThread>(campaignId: string, subArcs: 
       const status = arcQuestStatus(subArc.status, current?.status);
       if (current) {
         if (current.status !== status) {
-          const objectives = settledObjectives(current.objectives, status);
-          db.prepare(`UPDATE quests SET status = ?, objectives_json = ?, updated_at = ? WHERE id = ?`).run(status, JSON.stringify(objectives), now, current.id);
+          db.prepare(`UPDATE quests SET status = ?, updated_at = ? WHERE id = ?`).run(status, now, current.id);
           changed = true;
         }
       } else if (subArc.status === "pending" && subArc.heldFor?.length) {
