@@ -2939,6 +2939,21 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_player_webhook_stops_poll ON player_webhook_stops(poll_token_hash) WHERE poll_token_hash IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_player_webhook_stops_grant ON player_webhook_stops(grant_id, campaign_id);
+    -- A connected GM agent's write sent with a requestId (issue 1462): the
+    -- answer it got, so a retry after a dropped reply returns that answer
+    -- instead of rolling, damaging or narrating twice. result is NULL while
+    -- the call runs or when its outcome is unknown. Kept a day
+    -- (src/lib/agents/call-receipts.ts).
+    CREATE TABLE IF NOT EXISTS agent_call_receipts (
+      grant_id TEXT NOT NULL REFERENCES agent_grants(id) ON DELETE CASCADE,
+      request_id TEXT NOT NULL,
+      tool TEXT NOT NULL,
+      fingerprint TEXT NOT NULL,
+      result TEXT,
+      created_at INTEGER NOT NULL,
+      PRIMARY KEY (grant_id, request_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_call_receipts_created ON agent_call_receipts(created_at);
 
     -- Every call an agent made, from either door: a program narrating a turn
     -- (grant_kind 'turn') or a player's connected session ('connection').
