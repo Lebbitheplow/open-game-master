@@ -697,6 +697,45 @@ await test("Coin one hero hands another is credited only once it has left the gi
   two.close();
 });
 
+// Three doors guard the same coin: a gold delta counted in copper is sent
+// back (mutations.ts modify_gold), coins sent to grant_item are sent to
+// modify_gold (item-logic.ts coinGrantProblem), and coin told with no call
+// left is credited by the server (settleItemClaims). One find passes through
+// them once.
+await test("Three copper found reach the purse once, by whichever door: the narrator's second call when the first was sent back, or the server when every call was.", async () => {
+  const found = `Three copper coins lie in the dust under the bench, and you pocket them.${LONG}`;
+  const gains = { kind: "item", who: jason.id, change: "gains", item: "3 cp", quote: "Three copper coins lie in the dust under the bench" };
+  const purse = () => [world.sheet(jason.id).gold, world.sheet(jason.id).copper];
+  // Sent back for the coin, the narrator books it in the codes: the story's telling of it adds nothing.
+  fresh();
+  model.script([
+    reply({ calls: [call("modify_gold", { characterId: jason.id, delta: 3, reason: "Jason findet 3 Kupfermünzen" })] }),
+    reply({ calls: [call("modify_gold", { characterId: jason.id, coins: "+3 cp", reason: "Jason findet 3 Kupfermünzen" })] }),
+    reply({ text: found }),
+  ]);
+  model.items([[gains], [gains]]);
+  model.looks([true]);
+  await model.turn(world, "I look under the bench.", jason.id, jason.userId);
+  assert.deepEqual(purse(), [12, 3], "three copper, once, and no gold");
+  assert.ok(!asked().some((text) => /no tool moved this turn/.test(text)), "the booked coin sends nobody back");
+  assert.equal(notes().length, 0);
+  // Every call sent back, and none left: the server credits what the story told, once, and nothing is in the pack.
+  fresh();
+  model.script([
+    reply({ calls: [call("modify_gold", { characterId: jason.id, delta: 3, reason: "Jason findet 3 Kupfermünzen" })] }),
+    reply({ calls: [call("grant_item", { characterId: jason.id, item: "3 Kupfermünzen", qty: 3 })] }),
+    reply({ calls: [call("grant_item", { characterId: jason.id, item: "Kupfermünzen", qty: 3, tags: [] })] }),
+    reply({ text: found.replace("pocket them", "sweep them into your purse") }),
+  ]);
+  const swept = { ...gains };
+  model.items([[swept], [swept]]);
+  model.looks([true]);
+  await model.turn(world, "I look under the bench again.", jason.id, jason.userId);
+  assert.deepEqual(purse(), [12, 3], "three copper, once, and no gold");
+  assert.equal(world.sheet(jason.id).equipment.some((line) => /münz|coin/i.test(line.name)), false, "no coin is in the pack");
+  assert.equal(notes().length, 0, "nothing is left for the GM to book again");
+});
+
 // Issue 1317, as it was played: two wraps from a stall no list prices, five
 // gold for both. The engine paid the five gold itself and left the wraps;
 // the purchase the narrator tried was refused toward grant_item and
