@@ -3,7 +3,8 @@
 // zurück" and Qwen3.6-35B sent another 8-hour travel: seven Constitution
 // saves, six failed, exhaustion 6, and the hero died with no one asked. An
 // AI GM's leg past 8 hours of marching today is refused before anything
-// moves unless it says the players chose to push on (forcedMarch).
+// moves, and goes through when it comes again in a later turn: the players
+// have spoken in between.
 import assert from "node:assert/strict";
 import "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
@@ -39,14 +40,63 @@ await test("the AI's leg past 8 hours of marching today is refused and nothing m
   assert.equal(typeof refused.result.error, "string", JSON.stringify(refused.result));
   assert.match(refused.result.error, /forced march/);
   assert.match(refused.result.error, /marched 8 hours today/);
-  assert.match(refused.result.error, /forcedMarch true/);
   assert.equal(refused.result.retry, true);
   assert.equal(getClock(world.campaignId).instant, clock, "the clock did not move");
   assert.equal(world.sheet(kara.id).exhaustion ?? 0, 0, "no exhaustion");
   // The day's 8 hours are marched: the choice is to camp or to push on, with
-  // no shorter leg between them, and a table that already chose is not asked.
-  assert.match(refused.result.error, /whether they camp first \(take_rest\) or push on\./);
-  assert.match(refused.result.error, /or now if they already chose it in their own words/);
+  // no shorter leg between them.
+  assert.match(refused.result.error, /ask whether they camp first \(take_rest\) or push on;/);
+  // No field the schema does not offer is asked for: a model on llama-server
+  // cannot send one.
+  assert.doesNotMatch(refused.result.error, /forcedMarch/);
+});
+
+// The players' word is the turn that follows. The march was first let
+// through by a field the model sent back, which the default local model
+// could not send: the push the table chose was refused every time.
+await test("the same leg sent again in the reply is refused again, and marches once the players have answered", async () => {
+  const { world, kara } = await afterADaysMarch();
+  const clock = getClock(world.campaignId).instant;
+  model.script([
+    reply({ calls: [call("travel", { hours: 2, pace: "normal", reason: "back to the outpost" })] }),
+    reply({ calls: [call("travel", { hours: 2, pace: "normal", reason: "a forced march back to the outpost" })] }),
+    reply({ text: "Der Weg ist noch weit. Lagern oder weitermarschieren?" }),
+  ]);
+  await model.turn(world, "Kara marschiert zurück zum Grenzposten.", kara.id, kara.userId);
+  const [again] = model.results(model.requests[2]);
+  assert.match(String(again.result.error ?? ""), /forced march/, "the players have not been asked yet");
+  assert.equal(getClock(world.campaignId).instant, clock, "the clock did not move");
+  model.script([
+    reply({ calls: [call("travel", { hours: 2, pace: "normal", reason: "back to the outpost" })] }),
+    reply({ text: "Kara presst weiter durch die Dämmerung." }),
+  ]);
+  world.dice(20);
+  await model.turn(world, "Wir marschieren weiter, koste es, was es wolle.", kara.id, kara.userId);
+  world.clearDice();
+  const [pushed] = model.results(model.requests[1]);
+  assert.equal(pushed.result.ok, true, JSON.stringify(pushed.result));
+  assert.equal(pushed.result.forcedMarch, true);
+  assert.equal(getClock(world.campaignId).instant, clock + 120, "the two hours passed");
+});
+
+// The answer is for the march as it stood: once the party camped or the
+// clock moved, a later forced march is asked about again.
+await test("a march asked about and not taken is asked about again another day", async () => {
+  const { world, kara } = await afterADaysMarch();
+  model.script([
+    reply({ calls: [call("travel", { hours: 2, pace: "normal" })] }),
+    reply({ text: "Lagern oder weitermarschieren?" }),
+  ]);
+  await model.turn(world, "Kara marschiert zurück zum Grenzposten.", kara.id, kara.userId);
+  assert.match(String(model.results(model.requests[1])[0].result.error ?? ""), /forced march/);
+  // An hour goes by at the roadside: the question was for the hour before.
+  setClockInstant(world.campaignId, getClock(world.campaignId).instant + 60);
+  model.script([
+    reply({ calls: [call("travel", { hours: 2, pace: "normal" })] }),
+    reply({ text: "Lagern oder weitermarschieren?" }),
+  ]);
+  await model.turn(world, "Kara geht weiter.", kara.id, kara.userId);
+  assert.match(String(model.results(model.requests[1])[0].result.error ?? ""), /forced march/, "a new hour is a new question");
 });
 
 await test("with hours of the day left, the refusal offers the shorter leg", async () => {
@@ -63,7 +113,7 @@ await test("with hours of the day left, the refusal offers the shorter leg", asy
   await model.turn(world, "Kara wandert weiter.", kara.id, kara.userId);
   const [refused] = model.results(model.requests[1]);
   assert.match(String(refused.result.error ?? ""), /marched 5 hours today, and 6 more would take 3 hours past 8/);
-  assert.match(refused.result.error, /camp first \(take_rest\), stop after 3 hours, or push on\./);
+  assert.match(refused.result.error, /camp first \(take_rest\), stop after 3 hours, or push on;/);
 });
 
 await test("a journey of days that would start with a forced march is refused the same way", async () => {
@@ -93,7 +143,7 @@ await test("a refused leg leaves the water ration as it was", async () => {
   assert.equal(getClock(world.campaignId).waterRation, undefined, "the refused leg set the water ration");
 });
 
-await test("a leg within the day's 8 hours, and a push the players chose, still march", async () => {
+await test("a leg within the day's 8 hours, and a push a caller says the table chose, still march", async () => {
   const { world, kara } = await afterADaysMarch();
   model.script([
     reply({ calls: [call("travel", { hours: 2, pace: "normal", forcedMarch: true })] }),

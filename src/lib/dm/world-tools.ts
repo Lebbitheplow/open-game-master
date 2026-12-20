@@ -552,8 +552,10 @@ const travelSchema = z.object({
   // the realms screen. Kept for a caller that knows the way it means.
   by: z.enum(["sea", "road", "portal"]).optional(),
   // The players chose to march on past 8 hours in a day (unaskedForcedMarch
-  // below). Offered to nobody, as `by` is (the 48K tool budget): the refusal
-  // of such a leg names it, for the one call that follows the players' word.
+  // below). Offered to nobody, as `by` is (the 48K tool budget), and named to
+  // nobody either: a model on llama-server can send only the fields its
+  // schema lists, so the players' word is taken from the turn it comes in.
+  // Kept for a caller that knows the table chose (the dice sweep).
   forcedMarch: z.boolean().optional(),
 });
 
@@ -815,7 +817,19 @@ function travelDays(
 // six failed, exhaustion 6, and the hero died with no one asked
 // (play-test 2026-12-19). A person running the table is not held, nor a
 // leg ridden aboard.
+//
+// The players' word is the turn that follows: a leg refused here goes
+// through when it comes again in a later turn with the clock where it
+// stood, since the table has spoken in between. It was first a field the
+// model was to send back (forcedMarch), which the default local model
+// cannot do: llama-server holds a call to the fields its schema lists, and
+// gpt-oss-20b answered the players' "we push on" three times of three with
+// the same leg and no field, so the march the table chose was refused for
+// good. A restart forgets the question, and it is asked once more.
+const marchesAsked = new Map<string, { instant: number; turnId: string }>();
+
 function unaskedForcedMarch(
+  campaignId: string,
   turn: DmTurn,
   args: z.infer<typeof travelSchema>,
   travellers: readonly CharacterSheet[],
@@ -840,15 +854,21 @@ function unaskedForcedMarch(
   if (!past) {
     return null;
   }
+  const asked = marchesAsked.get(campaignId);
+  if (asked && asked.instant === before.instant && asked.turnId !== turn.id) {
+    marchesAsked.delete(campaignId);
+    return null;
+  }
+  marchesAsked.set(campaignId, { instant: before.instant, turnId: turn.id });
   const left = Math.max(0, legHours - past);
   // With the day's 8 hours already marched there is no shorter leg to offer
-  // ("stop after no more marching"). And players who chose the forced march
-  // in their own words are not asked again: told only to ask, the GM put the
-  // question to a table that had just answered it. Naming a destination is
-  // not that choice, which is what the play-test's "marschiert zurück" was.
+  // ("stop after no more marching"). Naming a destination is not the choice,
+  // which is what the play-test's "marschiert zurück" was, so a table that
+  // did say it would push on is told the price once and asked to confirm,
+  // as a GM would before a march that can kill.
   const choices = left ? `camp first (take_rest), stop after ${left} hour${left === 1 ? "" : "s"}, or push on` : "camp first (take_rest) or push on";
   return {
-    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure. Nothing moved: the clock and the march are as they were. Ask the players whether they ${choices}. Send this call again with forcedMarch true only once they have chosen to push on, or now if they already chose it in their own words: saying where they go is not that choice.`,
+    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure. Nothing moved: the clock and the march are as they were. Tell the players that price and ask whether they ${choices}; the choice is theirs, so end this reply on the question. Once they answer that they push on, send this call again and it goes through.`,
     retry: true,
   };
 }
@@ -892,7 +912,7 @@ function travelStretch(
   // Asked before the water is set, so a refused leg moves nothing: its
   // ration stayed on the clock though the refusal said nothing had moved,
   // and "plenty" on a leg that never happened cleared a shortage.
-  const asked = unaskedForcedMarch(turn, args, travellers, before, legHours, leg.minutes);
+  const asked = unaskedForcedMarch(campaign.id, turn, args, travellers, before, legHours, leg.minutes);
   if (asked) {
     return asked;
   }
