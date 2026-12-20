@@ -4318,6 +4318,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
               .trim();
           }
         }
+        // What the passage was read as moving covers what is left of it,
+        // less a claim quoted from the cut line: read again at the turn's end
+        // as a passage no read covered, each cut cost one more reader call.
+        const read = text && text !== part ? partItems.get(part) : undefined;
+        if (read) {
+          const left = textKey(text);
+          partItems.set(text, read.then((claims) => claims.filter((claim) => left.includes(textKey(claim.quote)))));
+        }
         return text;
       })
       .filter(Boolean);

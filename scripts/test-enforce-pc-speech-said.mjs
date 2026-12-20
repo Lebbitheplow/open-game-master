@@ -192,6 +192,22 @@ await test("English tags: a line that closes on a comma runs on into its tag", a
   assert.equal(cut(blow, "For the Dawn!"), blow);
 });
 
+// The reply's passage is read once for what changes hands (item-claims.ts).
+// A cut changed the passage, the turn's end took it for one no read had
+// covered, and the reader was called again: one more call on every such turn.
+await test("A cut line costs no second read of the passage", async () => {
+  const before = model.itemRequests.length;
+  await turn("Sera sieht zur Tür.", "Der Wind rüttelt an den Läden. Im Hof bellt ein Hund.", []);
+  const plain = model.itemRequests.length - before;
+  const message = await turn(
+    "Sera horcht an der Tür.",
+    "Im Flur bleibt es still. Sera nickt grimmig. „Wir brechen sofort auf.“ Irgendwo tropft Wasser.",
+    [{ kind: "speaker", ref: sera.id, quote: "Wir brechen sofort auf." }],
+  );
+  assert.doesNotMatch(message?.content ?? "", /Wir brechen sofort auf/);
+  assert.equal(model.itemRequests.length - before - plain, plain, "the cut passage was read again");
+});
+
 // The scripted model's server is closed, or the suite never exits when it is
 // run as the plain Node program it is.
 model.close();
