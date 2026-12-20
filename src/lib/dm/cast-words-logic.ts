@@ -9,8 +9,8 @@
 // Thoughts. The rewrite came back empty, and the two sentences that found the
 // stolen heirloom were cut from the story, while the heirloom itself was
 // granted (play test 2026-12-19). A passage with no word of magic in the
-// table's language or in English, and no word of the spell's own English
-// name, casts nothing.
+// table's language or in English, and no word of the spell's own name, in
+// English or as the table's language prints it, casts nothing.
 //
 // The stems err wide: a passage holding any of them still goes to the
 // reader's claim as before, so a list too long costs nothing but the case it
@@ -45,12 +45,15 @@ const ENGLISH_STEMS = [
 
 // True when the passage holds a word of casting or of the spell's name, false
 // when it holds none, and null when the table's language has no list.
-export function castInWords(quote: string, spell: string, language: string): boolean | null {
+// `localName`: the spell as the table's language prints it (content/names.ts
+// contentName), which is how a narrator at that table names it: "Feuerball",
+// "Schlaf", "Boule de feu".
+export function castInWords(quote: string, spell: string, language: string, localName = ""): boolean | null {
   const stems = STEMS[language];
   if (!stems && language !== "english") {
     return null;
   }
   const text = quote.toLocaleLowerCase();
-  const spellWords = spell.toLocaleLowerCase().split(/[^\p{L}]+/u).filter((part) => part.length >= 4);
+  const spellWords = `${spell} ${localName}`.toLocaleLowerCase().split(/[^\p{L}]+/u).filter((part) => part.length >= 4);
   return [...(stems ?? []), ...ENGLISH_STEMS, ...spellWords].some((stem) => text.includes(stem));
 }

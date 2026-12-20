@@ -20,6 +20,8 @@ import {
 import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
 import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
 import { castInWords } from "@/lib/dm/cast-words-logic";
+import { contentName } from "@/lib/content/names";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
@@ -254,7 +256,9 @@ export async function enforceEngineBoundary(
     // for, whatever the reader filed for it (cast-words-logic.ts): rewritten
     // or cut, it took a found heirloom out of the story. A spell the player
     // asked for is cast above however the prose tells it.
-    if (!cast && entry.kind === "spell" && castInWords(entry.clause, entry.cast?.spell ?? "", campaign.gameSettings.tableLanguage) === false) {
+    const named = entry.cast?.spell ?? "";
+    const language = campaign.gameSettings.tableLanguage;
+    if (!cast && entry.kind === "spell" && castInWords(entry.clause, named, language, named ? contentName("spells", named, localeOfTableLanguage(language)) : "") === false) {
       console.warn(`[engine-boundary] turn ${turn.id}: a cast read in words of no casting, left standing (${entry.detail})`);
       continue;
     }

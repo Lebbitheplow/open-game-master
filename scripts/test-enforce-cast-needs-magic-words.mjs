@@ -23,6 +23,8 @@ const { test, finish } = suite("test-enforce-cast-needs-magic-words");
 const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true, tableLanguage: "german" } });
 const model = await fakeModel();
 model.pointAt(world);
+// The German names, as the server installs them at start (instrumentation.ts).
+await import("../src/lib/i18n/de-catalog.ts");
 
 const sera = world.addHero({
   name: "Sera", class: "wizard", level: 5, abilities: { int: 16 },
@@ -55,6 +57,17 @@ await test("A cast told in words of casting is still caught", async () => {
   assert.equal(message?.content, rewrite);
 });
 
+// A narrator at a German table names a spell as the German rules print it.
+// "Schlaf" is no stem of casting and no word of "Sleep", so the cast stood as
+// told: only the English name was read.
+await test("A cast told by the spell's own name in the table's language is still caught", async () => {
+  const cast = "Sera legt Schlaf über die beiden Wachen am Tor, und sie sinken lautlos zu Boden.";
+  const rewrite = "Sera mustert die beiden Wachen am Tor aus dem Schatten heraus, doch keiner von ihnen wendet den Blick von der Straße ab." + AFTER;
+  const { message, served } = await turn(cast + AFTER, [{ kind: "cast", caster: sera.id, spell: "Sleep", quote: cast }], rewrite);
+  assert.equal(served, 2, "a Sleep nothing paid for stood as told");
+  assert.equal(message?.content, rewrite);
+});
+
 await test("The reading: words of casting or of the spell's name, by language", () => {
   assert.equal(castInWords(FOUND, "Detect Thoughts", "german"), false);
   assert.equal(castInWords("Sera murmelt eine Formel.", "Detect Thoughts", "german"), true);
@@ -66,6 +79,10 @@ await test("The reading: words of casting or of the spell's name, by language", 
   assert.equal(castInWords("Sera searches the goblins' packs.", "Detect Thoughts", "english"), false);
   assert.equal(castInWords("Sera mutters an incantation.", "Detect Thoughts", "english"), true);
   assert.equal(castInWords("Sera cerca tra le cose dei goblin.", "Detect Thoughts", "italian"), null, "a language with no list leaves the claim standing");
+  // The spell's name as the table's language prints it.
+  const asleep = "Sera legt Schlaf über die beiden Wachen am Tor.";
+  assert.equal(castInWords(asleep, "Sleep", "german"), false);
+  assert.equal(castInWords(asleep, "Sleep", "german", "Schlaf"), true);
 });
 
 finish();
