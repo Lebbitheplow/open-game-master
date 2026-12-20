@@ -63,5 +63,40 @@ await test("with no light lit the same check still fails for darkness", async ()
   assert.match(roll.note, /darkness/);
 });
 
+// The light was one reading of that copy. request_roll resolved the whole
+// roll from it, so anything an earlier call of the turn did to the roller
+// was missing: a level of exhaustion from the forced march just resolved
+// rolled the check that followed with one d20, and the same check a turn
+// later rolled two.
+await test("a level of exhaustion gained earlier in the turn puts disadvantage on the turn's next check", async () => {
+  const world = await openWorld({ gameSettings: { ttsEnabled: false } });
+  model.pointAt(world);
+  const kara = world.addHero({ name: "Kara", class: "fighter", level: 3, maxHp: 30, race: "human" });
+  assert.equal((await world.invoke("move_party", { name: "The Road", visionClear: false, layoutDescription: "An open road." })).ok, true);
+  const day = Math.floor(getClock(world.campaignId).instant / 1440) + 1;
+  setClockInstant(world.campaignId, day * 1440 + 6 * 60);
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  model.script([
+    reply({ calls: [call("travel", { hours: 9, pace: "normal", forcedMarch: true })] }),
+    reply({ calls: [call("request_roll", { characterId: kara.id, kind: "skill_check", skill: "survival", dc: 10 })] }),
+    reply({ text: "Kara reads the ground for tracks." }),
+  ]);
+  // The ninth hour's save fails on a 1; the check then throws 15 and 5. A
+  // leg of four hours or more rolls the sky from Math.random: 0.5 keeps it.
+  const random = Math.random;
+  Math.random = () => 0.5;
+  world.dice(1, 15, 5);
+  try {
+    await model.turn(world, "Kara marches the whole day and on, then looks for tracks.", kara.id, kara.userId);
+  } finally {
+    Math.random = random;
+    world.clearDice();
+  }
+  assert.equal(world.sheet(kara.id).exhaustion, 1, "the forced march cost no exhaustion");
+  const roll = model.results(model.requests[2]).at(-1).result;
+  assert.equal(roll.dice?.[0]?.count, 2, JSON.stringify(roll));
+  assert.match((roll.conditionEffects ?? []).join("; "), /exhaustion 1/);
+});
+
 model.close();
 finish();
