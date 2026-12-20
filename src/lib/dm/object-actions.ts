@@ -49,7 +49,7 @@ import { matchGear } from "@/lib/srd/adventuring-gear";
 import { scrollSpell } from "@/lib/srd/scrolls";
 import { checklistSpell } from "@/lib/srd/spell-lists";
 import { itemSpellTurnProblem } from "@/lib/dm/item-casts";
-import { lightUse } from "@/lib/dm/carried-light-logic";
+import { burningSource, lightUse } from "@/lib/dm/carried-light-logic";
 
 // The tinderbox, by its catalog row: "using it to light a torch, or anything
 // else with abundant, exposed fuel, takes an action".
@@ -80,6 +80,17 @@ export function prepareUseItem(
   const light = carried ? lightUse(sheet.equipment, carried) : null;
   if (light === "no_fuel") {
     return { error: `${sheet.name} carries no flask of oil for ${carried?.name ?? itemName}, so it cannot be lit. Nothing changed.`, refused: "rules" };
+  }
+  // One carried light burns at a time (carried-light-logic.ts). A second one
+  // named while the first burned fell through to the plain use: with a
+  // lantern lit, a candle or a torch was used up and nothing was lit, and
+  // with a torch lit, the lantern was refused as gear to narrate.
+  if (light === "other_lit") {
+    const burning = burningSource(sheet.equipment)?.lamp.name ?? "another light";
+    return {
+      error: `${sheet.name} already carries a lit ${burning}, and one carried light burns at a time. To burn ${carried?.name ?? itemName} instead, put ${burning} out first (use_item on it). Nothing was used up.`,
+      refused: "rules",
+    };
   }
   const problem = carried && light !== "lights" ? itemUseProblem(carried) : null;
   if (problem) {

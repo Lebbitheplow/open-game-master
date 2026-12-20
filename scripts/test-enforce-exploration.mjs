@@ -355,6 +355,37 @@ await test("use_item lights the light it names: a lantern with oil, or a candle 
   assert.deepEqual(pack().map((item) => item.name), ["Lantern, Hooded"]);
 });
 
+// The same two failures with a light already burning: a pack burns one light
+// at a time, so a second one named was passed over. With the lantern lit, a
+// candle or a torch was used up and nothing was lit; with a torch lit, the
+// lantern was refused as gear that is kept, to be narrated.
+await test("use_item on a second light while one burns spends nothing and says which one is lit", async () => {
+  const bearer = world.addHero({ user: world.owner, class: "rogue", level: 3, maxHp: 24 });
+  const row = (name) => world.sheet(bearer.id).equipment.find((item) => item.name === name);
+  world.patch(bearer.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 2 }, { name: "Candle", qty: 5 }, { name: "Torch", qty: 3 }] });
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" })).result.lit, true);
+  for (const second of ["Candle", "Torch"]) {
+    const qty = row(second).qty;
+    const out = await world.invoke("use_item", { characterId: bearer.id, item: second });
+    assert.equal(out.ok, false, `${second} was used beside the lit lantern`);
+    assert.equal(out.refused, "rules");
+    assert.match(out.error, /lit Lantern, Hooded/);
+    assert.equal(row(second).qty, qty, `a ${second} was used up`);
+    assert.equal(row(second).litAt, undefined);
+  }
+  assert.ok(row("Lantern, Hooded").litAt !== undefined, "the lantern went out");
+  // The other way round: the lantern named while a torch burns.
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" })).result.lit, false);
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Torch" })).result.lit, true);
+  const lantern = await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" });
+  assert.equal(lantern.ok, false);
+  assert.equal(lantern.refused, "rules", lantern.error);
+  assert.match(lantern.error, /lit Torch/);
+  // Put out, the lantern lights.
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Torch" })).result.lit, false);
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" })).result.lit, true);
+});
+
 // Fork PR 1019 (2026-11-17): a storm set at noon held through every short
 // step to the next day, since the sky was rolled again only at dawn.
 await test("A storm blows over in hours: rough weather is rolled again at each two-hour mark, fair weather waits for dawn.", async () => {

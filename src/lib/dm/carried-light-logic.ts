@@ -83,19 +83,21 @@ function unlitSource(equipment: readonly EquipmentItem[], source: LightSource, l
 }
 
 // What use_item does with a light that burns down: "lights" when it is the
-// one lit or put out, "no_fuel" for a lamp with no oil carried, null for
-// anything else (an item that is no such light, or another light already
-// lit).
-export function lightUse(equipment: readonly EquipmentItem[], item: EquipmentItem): "lights" | "no_fuel" | null {
+// one lit or put out, "no_fuel" for a lamp with no oil carried, "other_lit"
+// when another light of the pack is the one burning, null for an item that
+// is no such light. A pack burns one light at a time, so a second one named
+// while the first burned was passed over: a candle or a torch was spent with
+// nothing lit, and a lantern was refused as gear that is kept.
+export function lightUse(equipment: readonly EquipmentItem[], item: EquipmentItem): "lights" | "no_fuel" | "other_lit" | null {
   const own = LIGHT_SOURCES.find((source) => source.minutes > 0 && hasItemTag(item, source.tag));
   if (!own) {
     return null;
   }
   const found = burningSource(equipment, item);
-  if (found?.lamp === item) {
-    return "lights";
+  if (found) {
+    return found.lamp === item ? "lights" : "other_lit";
   }
-  return own.fuel && !found ? "no_fuel" : null;
+  return own.fuel ? "no_fuel" : null;
 }
 
 // Minutes of burn the light has before it is lit: what was left when it was
