@@ -7,6 +7,7 @@ import { offerCorrectionReason } from "@/lib/correction-offer";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { haltedTurnPrefix } from "@/lib/campaign-types";
+import { translateHaltedReason } from "@/lib/halted-reason-logic";
 import { useT } from "@/lib/locale";
 
 // A DM turn that threw. Everything the turn had (its conversation, tool calls
@@ -34,8 +35,8 @@ export function HaltedTurnBanner({
   // The reason follows "The DM ran into a problem: " in the transcript, so
   // some start lower case; standing alone here it starts a sentence. It is
   // the server's English, read in the player's language where the catalog
-  // carries it (a stopped loop, play-test 2026-12-18), else as written.
-  const stated = t(content.slice(haltedTurnPrefix(content).length));
+  // carries it (halted-reason-logic.ts), else as written.
+  const stated = translateHaltedReason(t, content.slice(haltedTurnPrefix(content).length));
   const reason = stated.charAt(0).toUpperCase() + stated.slice(1);
 
   async function retry() {

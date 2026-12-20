@@ -98,6 +98,11 @@ test("a halted turn's notice, once retried, reads in the table's language, and i
   const french = translateSystemNote(fr, notice);
   assert.doesNotMatch(french, /ran into a problem|began repeating/, french);
   assert.match(french, /MJ/);
+  // A reason the server builds around a number is read back into its parts.
+  // (The translator a screen holds knows its language: locale.tsx useT.)
+  const failed = translateSystemNote(Object.assign((key, vars) => translate("fr", key, vars), { locale: "fr" }), "The GM ran into a problem: Backend request failed (500).");
+  assert.doesNotMatch(failed, /ran into a problem|request failed/, failed);
+  assert.match(failed, /\(500\)/);
   // A reason no catalog carries is shown as written behind the translated lead.
   const odd = translateSystemNote(fr, "The GM ran into a problem: something odd.");
   assert.doesNotMatch(odd, /ran into a problem/);

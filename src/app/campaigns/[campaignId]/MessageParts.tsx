@@ -44,6 +44,7 @@ import {
 } from "@/app/campaigns/[campaignId]/MessageActions";
 import type { SystemGlyph } from "@/lib/system-glyphs";
 import { PACT_REVEAL_PREFIX } from "@/lib/dm/pact-logic";
+import { translateHaltedReason } from "@/lib/halted-reason-logic";
 import { kitButtonClass } from "@/app/campaigns/[campaignId]/PanelKit";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import { variantUrl } from "@/lib/image-variant-url";
@@ -206,7 +207,7 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   // it before): the lead, and the reason where the catalog carries it.
   const halted = haltedTurnPrefix(raw);
   if (halted) {
-    return t("The GM ran into a problem: {reason}", { reason: t(raw.slice(halted.length)) });
+    return t("The GM ran into a problem: {reason}", { reason: translateHaltedReason(t, raw.slice(halted.length)) });
   }
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {
