@@ -18,6 +18,7 @@ import {
 } from "@/lib/dm/engine-boundary";
 import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
 import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
+import { castInWords } from "@/lib/dm/cast-words-logic";
 import { guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
@@ -236,6 +237,14 @@ export async function enforceEngineBoundary(
   const contradictions: Contradiction[] = [];
   for (const entry of read.contradictions) {
     const cast = entry.kind === "spell" && entry.cast && castSlotless ? await castSlotless(entry.cast) : null;
+    // A passage with no word of casting casts nothing the player did not ask
+    // for, whatever the reader filed for it (cast-words-logic.ts): rewritten
+    // or cut, it took a found heirloom out of the story. A spell the player
+    // asked for is cast above however the prose tells it.
+    if (!cast && entry.kind === "spell" && castInWords(entry.clause, entry.cast?.spell ?? "", campaign.gameSettings.tableLanguage) === false) {
+      console.warn(`[engine-boundary] turn ${turn.id}: a cast read in words of no casting, left standing (${entry.detail})`);
+      continue;
+    }
     if (!cast || !entry.cast) {
       contradictions.push(entry);
       continue;
