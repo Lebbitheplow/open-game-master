@@ -841,8 +841,14 @@ function unaskedForcedMarch(
     return null;
   }
   const left = Math.max(0, legHours - past);
+  // With the day's 8 hours already marched there is no shorter leg to offer
+  // ("stop after no more marching"). And players who chose the forced march
+  // in their own words are not asked again: told only to ask, the GM put the
+  // question to a table that had just answered it. Naming a destination is
+  // not that choice, which is what the play-test's "marschiert zurück" was.
+  const choices = left ? `camp first (take_rest), stop after ${left} hour${left === 1 ? "" : "s"}, or push on` : "camp first (take_rest) or push on";
   return {
-    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure. Nothing moved: the clock and the march are as they were. Ask the players whether they camp first (take_rest), stop after ${left ? `${left} hour${left === 1 ? "" : "s"}` : "no more marching"}, or push on; only if they choose to push on, send this call again with forcedMarch true.`,
+    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure. Nothing moved: the clock and the march are as they were. Ask the players whether they ${choices}. Send this call again with forcedMarch true only once they have chosen to push on, or now if they already chose it in their own words: saying where they go is not that choice.`,
     retry: true,
   };
 }

@@ -43,6 +43,27 @@ await test("the AI's leg past 8 hours of marching today is refused and nothing m
   assert.equal(refused.result.retry, true);
   assert.equal(getClock(world.campaignId).instant, clock, "the clock did not move");
   assert.equal(world.sheet(kara.id).exhaustion ?? 0, 0, "no exhaustion");
+  // The day's 8 hours are marched: the choice is to camp or to push on, with
+  // no shorter leg between them, and a table that already chose is not asked.
+  assert.match(refused.result.error, /whether they camp first \(take_rest\) or push on\./);
+  assert.match(refused.result.error, /or now if they already chose it in their own words/);
+});
+
+await test("with hours of the day left, the refusal offers the shorter leg", async () => {
+  const world = await openWorld({ gameSettings: { ttsEnabled: false } });
+  model.pointAt(world);
+  const kara = world.addHero({ name: "Kara", class: "fighter", level: 3, maxHp: 30, race: "human" });
+  const day = Math.floor(getClock(world.campaignId).instant / 1440) + 1;
+  setClockInstant(world.campaignId, day * 1440 + 9 * 60);
+  assert.equal((await world.invoke("travel", { hours: 5, pace: "normal", characterIds: [kara.id] })).ok, true);
+  model.script([
+    reply({ calls: [call("travel", { hours: 6, pace: "normal" })] }),
+    reply({ text: "Kara sieht zum Himmel." }),
+  ]);
+  await model.turn(world, "Kara wandert weiter.", kara.id, kara.userId);
+  const [refused] = model.results(model.requests[1]);
+  assert.match(String(refused.result.error ?? ""), /marched 5 hours today, and 6 more would take 3 hours past 8/);
+  assert.match(refused.result.error, /camp first \(take_rest\), stop after 3 hours, or push on\./);
 });
 
 await test("a journey of days that would start with a forced march is refused the same way", async () => {
