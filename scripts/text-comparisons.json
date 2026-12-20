@@ -1173,6 +1173,8 @@
     "lib/agents/activity.ts#re-word": [["key",1,"MCP tool name prefixes (ODM's own ids)"]],
     "lib/agents/agent-results.ts#str-eq": [["key",3,"message author types and result field names"]],
     "lib/agents/agent-results.ts#str-list": [["key",3,"message author types and result field names"]],
+    "lib/agents/call-receipts.ts#[a-z]": [["key",1,"the shape of a requestId an agent sends (letters, digits and _.:-), a protocol id, never a person's text"]],
+    "lib/agents/dm-catalog-logic.ts#str-list": [["key",1,"the catalog's fixed category ids (engine vocabulary)"]],
     "lib/agents/grants.ts#str-list": [["key",1,"agent scopes (fixed choice)"]],
     "lib/agents/mcp-server.ts#re-word": [["key",2,"HTTP Authorization scheme (protocol)"]],
     "lib/agents/mcp-server.ts#toLowerCase": [["key",1,"hostname"]],
