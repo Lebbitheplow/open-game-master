@@ -1107,6 +1107,14 @@ optgroup {
 .no-scrollbar {
   scrollbar-width: none;
 }
+/* A scroller that hides its bar is a strip or a rail, and scrolls one way
+   only: every one of them names the other axis hidden beside the one it
+   scrolls (overflow-y-hidden with overflow-x-auto, and the reverse). Left
+   unsaid, the other axis computes to auto as well, and one pixel sticking
+   out of it (the mark beside a rail's chosen tab was enough) lets a tablet
+   or a phone drag and bounce the strip both ways at once.
+   scripts/test-one-axis-strips.mjs holds every sheet and every className to
+   it. */
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;

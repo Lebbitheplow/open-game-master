@@ -1202,6 +1202,7 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
   padding: 8px 6px 4px;
   list-style: none;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
 }
 .cine-ribbon-order::-webkit-scrollbar { display: none; }
@@ -1316,6 +1317,8 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
     flex: none;
     padding: 12px 0 12px 12px;
     overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
     scrollbar-width: none;
   }
   .cine-party::-webkit-scrollbar { display: none; }
@@ -1690,6 +1693,7 @@ html[data-theme="light"] :is(.text-amber-300\/70, .text-amber-300\/80, .text-amb
 :is(.cine-board-frame, .board-fill, .board-dock) .board-tools {
   flex-wrap: nowrap;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
   /* The last tool fades at the edge, so a row that runs on says so. */
   mask-image: linear-gradient(90deg, #000 calc(100% - 1.25rem), transparent);
