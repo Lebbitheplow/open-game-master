@@ -26,6 +26,7 @@ import { getDmTurn } from "@/lib/db/dm-turns";
 import { claimWindowRestDice, partyChefDie, partySongOfRestDie, playerChoosesHitDice, spendHitDice, windowRestDice } from "@/lib/dm/hit-dice";
 import { declaredThisTurn, firstWordThisTurnAt, lastNarration, wordsThisTurn } from "@/lib/dm/player-word";
 import { asksAboutHitDice, hitDiceInWords } from "@/lib/dm/hit-dice-words-logic";
+import { playerIdOf } from "@/lib/lent-character-logic";
 import { listAuditSince } from "@/lib/db/sheet-audit";
 import { MEAL_PROPERTY, MEAL_REFUSAL, mealArg, mealRefused } from "@/lib/dm/supplies-logic";
 import { chargeLifestyle } from "@/lib/dm/lifestyle";
@@ -222,7 +223,9 @@ export function spendHitDiceInWords(
   for (const id of ids) {
     const sheet = getSheetById(id);
     const since = firstWordThisTurnAt(campaign.id, id, turn.createdAt);
-    if (!sheet || !since || !inShortRestWindow(campaign.id, id) || (sheet.userId && ownDice.has(sheet.userId))) {
+    // Whoever plays them now rolls: their stand-in while one holds them
+    // (issue 997), as the dice door reads it (character-roll.ts seatParks).
+    if (!sheet || !since || !inShortRestWindow(campaign.id, id) || ownDice.has(playerIdOf(sheet))) {
       continue;
     }
     // A sentence that names someone else of the party is about their dice.

@@ -261,6 +261,13 @@ await test("At the turn's end, words that only tell of hit dice spend none: what
   world.say("player", "I spend two hit dice.", sheet());
   assert.deepEqual(atTurnEnd(new Set([player.id])), [], "the server rolled the hit dice of a seat on its own dice");
   assert.equal(sheet().hitDice.spent, 0);
+  // Lent to another player, the dice are that stand-in's to roll, not the
+  // owner's: the stand-in's seat is the one asked.
+  const { setSheetBorrower } = await import("../src/lib/db/sheets.ts");
+  setSheetBorrower(hero.id, second.id);
+  assert.deepEqual(atTurnEnd(new Set([second.id])), [], "the server rolled the hit dice of a stand-in on their own dice");
+  assert.equal(sheet().hitDice.spent, 0);
+  setSheetBorrower(hero.id, null);
 
   // No hit die is spent in a fight, as take_rest and the sheet refuse there.
   await world.beginFight([{ monster: "goblin", count: 1 }]);
