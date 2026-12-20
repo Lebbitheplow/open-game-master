@@ -83,11 +83,17 @@ export function createConnectionGrant(input: {
   scopes: AgentScope[];
   campaignId: string | null;
   days?: number;
+  // A grant made by an OAuth sign-in (src/lib/agents/oauth.ts) has no
+  // fixed token: its row holds the hash of one that can never be presented
+  // (resolveConnectionGrant takes only "odm_" tokens), and the app holds
+  // refreshable tokens instead. The token returned is then empty.
+  oauth?: boolean;
 }): { grant: ConnectionGrant; token: string } | { error: string } {
   if (listConnectionGrants(input.userId).length >= MAX_GRANTS_PER_USER) {
     return { error: `You already have ${MAX_GRANTS_PER_USER} connected agents. Revoke one first.` };
   }
-  const token = `odm_${randomBytes(32).toString("base64url")}`;
+  const secret = randomBytes(32).toString("base64url");
+  const token = input.oauth ? `oauth_${secret}` : `odm_${secret}`;
   const id = randomUUID();
   const now = new Date();
   const days = Math.max(1, Math.min(input.days ?? DEFAULT_GRANT_DAYS, 365));
@@ -100,7 +106,7 @@ export function createConnectionGrant(input: {
     )
     .run(id, hashGrantToken(token), input.userId, input.name, JSON.stringify(scopes), input.campaignId, now.toISOString(), expires.toISOString());
   const row = getDatabase().prepare(`SELECT * FROM agent_grants WHERE id = ?`).get(id) as GrantRow;
-  return { grant: mapGrant(row), token };
+  return { grant: mapGrant(row), token: input.oauth ? "" : token };
 }
 
 export function revokeConnectionGrant(userId: string, grantId: string): boolean {
@@ -109,6 +115,9 @@ export function revokeConnectionGrant(userId: string, grantId: string): boolean 
     .run(new Date().toISOString(), grantId, userId);
   if (result.changes > 0) {
     forgetGrantSession(grantId);
+    // An OAuth sign-in's tokens go with it (oauth.ts); the grant check
+    // already refuses them, this only tidies.
+    getDatabase().prepare(`DELETE FROM agent_oauth_tokens WHERE grant_id = ?`).run(grantId);
   }
   return result.changes > 0;
 }
@@ -127,25 +136,50 @@ export function revokeConnectionGrantsForUser(userId: string) {
   }
 }
 
-// The grant a token names, if it is live and its owner can still sign in.
+// The grant a token names, if it is live and its owner can still sign in:
+// a connection's fixed "odm_" token, or an access token an OAuth sign-in
+// issued for one ("odmo_", src/lib/agents/oauth.ts), which also has to be
+// unexpired itself.
 export function resolveConnectionGrant(token: string): ConnectionGrant | null {
-  if (!token.startsWith("odm_") || token.length > 200) {
+  if (token.length > 200) {
     return null;
   }
-  const row = getDatabase()
-    .prepare(`SELECT * FROM agent_grants WHERE token_hash = ?`)
-    .get(hashGrantToken(token)) as GrantRow | undefined;
-  if (!row || row.revoked_at || row.expires_at < new Date().toISOString()) {
-    return null;
+  const now = new Date().toISOString();
+  let row: GrantRow | undefined;
+  if (token.startsWith("odm_")) {
+    row = getDatabase()
+      .prepare(`SELECT * FROM agent_grants WHERE token_hash = ?`)
+      .get(hashGrantToken(token)) as GrantRow | undefined;
+  } else if (token.startsWith("odmo_")) {
+    row = getDatabase()
+      .prepare(
+        `SELECT g.* FROM agent_oauth_tokens t JOIN agent_grants g ON g.id = t.grant_id
+         WHERE t.token_hash = ? AND t.kind = 'access' AND t.expires_at > ?`,
+      )
+      .get(hashGrantToken(token), now) as GrantRow | undefined;
   }
-  const user = getUserById(row.user_id);
-  if (!user || user.mustChangePassword || user.deletionRequestedAt) {
+  if (!isLive(row, now)) {
     return null;
   }
   getDatabase()
     .prepare(`UPDATE agent_grants SET last_used_at = ? WHERE id = ?`)
-    .run(new Date().toISOString(), row.id);
+    .run(now, row.id);
   return mapGrant(row);
+}
+
+function isLive(row: GrantRow | undefined, now: string): row is GrantRow {
+  if (!row || row.revoked_at || row.expires_at < now) {
+    return false;
+  }
+  const user = getUserById(row.user_id);
+  return Boolean(user && !user.mustChangePassword && !user.deletionRequestedAt);
+}
+
+// A grant by its id, if it is live and its owner can still sign in: what an
+// OAuth token exchange checks before it issues anything (oauth.ts).
+export function liveConnectionGrant(grantId: string): ConnectionGrant | null {
+  const row = getDatabase().prepare(`SELECT * FROM agent_grants WHERE id = ?`).get(grantId) as GrantRow | undefined;
+  return isLive(row, new Date().toISOString()) ? mapGrant(row) : null;
 }
 
 export function grantUser(grant: ConnectionGrant): User | null {

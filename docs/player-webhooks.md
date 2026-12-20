@@ -366,8 +366,8 @@ no longer matches.
   file with `"headers": { "Authorization": "Bearer ${ODM_TOKEN}" }`, and
   allow the ODM host under Custom network access. Anyone who uses that
   environment can read its variables. A claude.ai custom connector is the
-  other way in, but Anthropic does not document whether one accepts a
-  fixed `Authorization` header instead of an OAuth sign-in. Without MCP
+  other way in: it signs in with OAuth, so no token is pasted anywhere
+  (see [Signing in with OAuth](agent-harness.md#signing-in-with-oauth-claude-custom-connectors-and-other-apps)). Without MCP
   access the session wakes but cannot play. None of this has been run
   against a live routine yet; check it with **Run now** before
   subscribing.

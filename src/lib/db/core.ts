@@ -2971,6 +2971,34 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_agent_activity_grant ON agent_activity(grant_id, id);
 
+    -- OAuth sign-in for the MCP endpoint (src/lib/agents/oauth.ts): the
+    -- apps that registered themselves (RFC 7591), which connection grant
+    -- each sign-in made, and the tokens it holds. Only hashes are kept, as
+    -- for every other token. A grant revoked in Settings ends its tokens,
+    -- since every lookup checks the grant; a grant deleted takes them along.
+    CREATE TABLE IF NOT EXISTS agent_oauth_clients (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      redirect_uris_json TEXT NOT NULL,
+      secret_hash TEXT,
+      created_at TEXT NOT NULL,
+      last_used_at TEXT
+    );
+    CREATE TABLE IF NOT EXISTS agent_oauth_grants (
+      grant_id TEXT PRIMARY KEY REFERENCES agent_grants(id) ON DELETE CASCADE,
+      client_id TEXT NOT NULL REFERENCES agent_oauth_clients(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_oauth_grants_client ON agent_oauth_grants(client_id, user_id);
+    CREATE TABLE IF NOT EXISTS agent_oauth_tokens (
+      token_hash TEXT PRIMARY KEY,
+      kind TEXT NOT NULL CHECK (kind IN ('access','refresh')),
+      grant_id TEXT NOT NULL REFERENCES agent_grants(id) ON DELETE CASCADE,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_oauth_tokens_grant ON agent_oauth_tokens(grant_id);
+
     -- The usage ledger (src/lib/usage/ledger.ts, issue #137): one row per
     -- AI call, counted from what the backend reported. No prompt or
     -- transcript is kept. campaign_id and user_id are plain columns, not
