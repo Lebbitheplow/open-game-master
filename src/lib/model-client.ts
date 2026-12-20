@@ -61,7 +61,7 @@ import { translate } from "@/lib/messages-logic";
 const enT = (key: string, vars?: Record<string, string | number>) => translate("en", key, vars);
 import { currentJobSignal, jobStopReason, noteJobProgress, withJobStage } from "@/lib/dm/job-control";
 import { MODEL_STAGE_GRACE_MS } from "@/lib/dm/job-stage-logic";
-import { rolesMustAlternate, withAlternatingRoles } from "@/lib/chat-roles-logic";
+import { rolesMustAlternate, withAlternatingRoles, withReadableCalls } from "@/lib/chat-roles-logic";
 import {
   createStreamRepetitionGuard,
   cutRepetition,
@@ -1316,7 +1316,10 @@ async function requestCustomMessageNow(
     ...(rememberedDrops.get(routeKey) ?? []),
     ...(options.dropParams ?? []),
   ]);
-  const sentMessages = alternatingRoles.has(routeKey) ? withAlternatingRoles(messages) : messages;
+  // On both routes a call whose arguments are no JSON goes back with none:
+  // llama-server answers 500 to a history that carries one, on every request
+  // (chat-roles-logic.ts readableCallArguments).
+  const sentMessages = withReadableCalls(alternatingRoles.has(routeKey) ? withAlternatingRoles(messages) : messages);
   const chatEndpoint = customChatEndpoint(trimmedBase);
   const endpoint = viaResponses ? customResponsesEndpoint(trimmedBase) : chatEndpoint;
   const { isGlobalBackend, isUtilityBackend, resolvedKey } = resolveCustomKey(trimmedBase, apiKey, endpoint);
