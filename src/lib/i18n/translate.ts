@@ -1,4 +1,6 @@
-import { inMetres, readsMetres } from "./distance";
+// With its extension: scripts load this module with plain Node (the browser
+// seed, the catalog tools), which does not guess one.
+import { inMetres, readsMetres } from "./distance.ts";
 
 // The interface's languages. English is the source every string is written
 // in; the others are catalogs keyed by the English (fr.json, es.json,
