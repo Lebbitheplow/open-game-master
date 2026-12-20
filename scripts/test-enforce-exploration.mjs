@@ -386,6 +386,23 @@ await test("use_item on a second light while one burns spends nothing and says w
   assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" })).result.lit, true);
 });
 
+// A flask of oil names its lantern to light it (the one way to light one
+// before the lantern itself could be named). With the lantern already
+// burning, the same call put it out: oil poured out for a trap left the
+// party in the dark and spent no oil.
+await test("use_item on a flask of oil lights an unlit lantern, and beside a lit one the flask is used and the lantern burns on", async () => {
+  const bearer = world.addHero({ user: world.owner, class: "rogue", level: 3, maxHp: 24 });
+  const row = (name) => world.sheet(bearer.id).equipment.find((item) => item.name === name);
+  world.patch(bearer.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 2 }] });
+  const lit = await world.invoke("use_item", { characterId: bearer.id, item: "Flask of Oil" });
+  assert.equal(lit.result?.lit, true, lit.error);
+  assert.equal(row("Flask of Oil").qty, 2);
+  const poured = await world.invoke("use_item", { characterId: bearer.id, item: "Flask of Oil" });
+  assert.equal(poured.ok, true, poured.error);
+  assert.ok(row("Lantern, Hooded").litAt !== undefined, "the lantern was put out");
+  assert.equal(row("Flask of Oil").qty, 1, "the flask was not used");
+});
+
 // Fork PR 1019 (2026-11-17): a storm set at noon held through every short
 // step to the next day, since the sky was rolled again only at dawn.
 await test("A storm blows over in hours: rough weather is rolled again at each two-hour mark, fair weather waits for dawn.", async () => {
