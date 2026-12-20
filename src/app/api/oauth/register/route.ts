@@ -1,3 +1,4 @@
+import { z } from "zod";
 import { parseClientRegistration } from "@/lib/agents/oauth-logic";
 import { registerOAuthClient } from "@/lib/agents/oauth";
 import { oauthJson } from "@/lib/agents/oauth-http";
@@ -9,8 +10,28 @@ import { oauthJson } from "@/lib/agents/oauth-http";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// The shape of RFC 7591's metadata that this server reads; the rest of what
+// a client sends is kept for parseClientRegistration to ignore, as the RFC
+// allows. The values themselves are judged there.
+const registrationSchema = z
+  .object({
+    redirect_uris: z.array(z.string().max(2000)).max(20),
+    client_name: z.string().max(500).optional(),
+    grant_types: z.array(z.string().max(100)).max(10).optional(),
+    response_types: z.array(z.string().max(100)).max(10).optional(),
+    token_endpoint_auth_method: z.string().max(100).optional(),
+  })
+  .passthrough();
+
 export async function POST(request: Request) {
-  const body = await request.json().catch(() => null);
+  const parsed = registrationSchema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) {
+    return oauthJson(
+      { error: "invalid_client_metadata", error_description: "Send the client's metadata as JSON, with its redirect_uris." },
+      400,
+    );
+  }
+  const body = parsed.data;
   const registration = parseClientRegistration(body);
   if ("error" in registration) {
     return oauthJson(registration, 400);
@@ -30,7 +51,7 @@ export async function POST(request: Request) {
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
       token_endpoint_auth_method: secret
-        ? (body as { token_endpoint_auth_method?: string }).token_endpoint_auth_method
+        ? body.token_endpoint_auth_method
         : "none",
     },
     201,
