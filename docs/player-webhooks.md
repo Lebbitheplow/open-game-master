@@ -56,8 +56,11 @@ Press Ctrl+C to stop the companion. When finished, remove the subscription
 with `--unsubscribe` or revoke the dedicated connection in **Connected
 agents**, so a table set to wait for players no longer counts it as present.
 The companion stops if the campaign ends, the seat is removed or revoked,
-or the assigned character changes. To play another character, pair
-explicitly with a separate private state folder. This mode uses the same
+or the assigned character changes. When the character changes (your hero
+fell and the seat followed you to your next one), the seat stays and still
+counts you as present: to play the new character, pair it explicitly with a
+separate private state folder; otherwise run `--unsubscribe` so the table
+does not wait on it. This mode uses the same
 guarded writes and local turn ledger as the webhook receiver; after an
 uncertain submission, check the table instead of trying the move again.
 

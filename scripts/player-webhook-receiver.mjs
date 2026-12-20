@@ -301,7 +301,9 @@ try {
               if (abort.signal.aborted) break;
               events = pollPlayerEvents(state, subscription);
               if (state.characterId !== subscription.characterId) {
-                console.log("This seat changed characters. Stop and choose the new character before pairing again.");
+                // The server moved the seat to the player's new hero, and it
+                // still counts them present at a table that waits for players.
+                console.log("This seat now plays another character, so this companion stopped. To play that one, pair it with its own state folder; otherwise run --unsubscribe so the table does not wait on this seat.");
                 break;
               }
               if (state.lifecycle === "ended") {
