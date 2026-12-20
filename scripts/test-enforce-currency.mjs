@@ -202,6 +202,19 @@ await test("an offer of coins says the coins, and accepting it moves those coins
   assert.equal(offer({ delta: -1, coins: "5 sp" }).proposed, "Take 5 sp from Nysa");
 });
 
+// The check sat where the change is applied, so under item offers the player
+// was shown "Give 3 gp to Nysa" for three copper, and accepting it was refused.
+await test("a gold delta counted in another coin is refused when it is offered, not when the player accepts it", async () => {
+  const sheets = new Map(world.sheets().map((entry) => [entry.id, entry]));
+  const offer = (args) =>
+    maybeProposeItemChange({ ...world.campaign(), gameSettings: { ...world.campaign().gameSettings, inventoryApprovals: true } }, "", "modify_gold", JSON.stringify({ characterId: playerHero.id, ...args }), sheets);
+  const refused = offer({ delta: 3, reason: "Nysa findet 3 Kupfermünzen" });
+  assert.equal(refused.retry, true, JSON.stringify(refused));
+  assert.match(refused.error, /"\+3 cp".*No offer was made\.$/);
+  assert.match(offer({ coins: "+3 cp", reason: "Nysa findet 3 Kupfermünzen" }).proposed, /3 cp/);
+  assert.equal(offer({ delta: 3, reason: "Nysa findet 3 Goldmünzen" }).proposed, "Give 3 gold to Nysa");
+});
+
 await test("the lead's three coin fields read the purse and write back what they add up to", async () => {
   const sheet = { gold: 3, copper: 47 };
   assert.deepEqual(coinFields(sheet), { gold: 3, silver: 4, copper: 7 });

@@ -652,6 +652,23 @@ export function castBarred(
   return typeof check.error === "string" ? toolError(check) : null;
 }
 
+// A whole-gold delta whose reason counts the same number in another coin is
+// that coin's amount, asked for again in the codes (currency.ts
+// otherCoinCounted): for the call, and for the offer made of it under
+// inventory approvals (offerArgsRefusal below).
+function goldInAnotherCoin(args: { delta?: unknown; coins?: unknown; reason?: unknown }, undone: string): ToolError | null {
+  const move = coinMove(args.delta, args.coins);
+  const amount = Math.abs(Number(args.delta) || 0);
+  const coin = String(args.coins ?? "").trim() || "problem" in move ? null : otherCoinCounted(args.reason, amount);
+  if (!coin || "problem" in move) {
+    return null;
+  }
+  return {
+    error: `modify_gold: delta counts whole gold pieces, but the reason counts ${amount} ${coin}. Send the amount as coins in their code instead, like "${move.copper < 0 ? "-" : "+"}${amount} ${coin}", or name the gold in the reason. ${undone}`,
+    retry: true,
+  };
+}
+
 // What applyDmMutation would refuse in a call stored to run later, before any
 // sheet is read: an offer under inventoryApprovals is replayed through it on
 // approval, and one made from arguments it refuses could never be accepted.
@@ -665,6 +682,11 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
     return invalidArguments("Invalid arguments. No offer was made.", parsed.error, input);
   }
   const args = parsed.data;
+  // A gold delta counted in another coin: offered, the player was shown
+  // "Give 3 gp" for three copper, and accepting it was refused.
+  if (toolName === "modify_gold") {
+    return goldInAnotherCoin(args, "No offer was made.");
+  }
   const name = (args.item ?? "").trim().slice(0, 80);
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
@@ -1215,18 +1237,9 @@ function dmMutation(
     case "modify_gold": {
       // Coins sent and unread are asked for again, never taken as the delta.
       const move = coinMove(args.delta, args.coins);
-      // A whole-gold delta whose reason counts the same number in another
-      // coin is that coin's amount, asked for again in the codes
-      // (currency.ts otherCoinCounted).
-      const amount = Math.abs(Number(args.delta) || 0);
-      const coin = String(args.coins ?? "").trim() || "problem" in move ? null : otherCoinCounted(args.reason, amount);
-      if (coin && !("problem" in move)) {
-        return {
-          result: {
-            error: `modify_gold: delta counts whole gold pieces, but the reason counts ${amount} ${coin}. Send the amount as coins in their code instead, like "${move.copper < 0 ? "-" : "+"}${amount} ${coin}", or name the gold in the reason. Nothing changed.`,
-            retry: true,
-          },
-        };
+      const otherCoin = goldInAnotherCoin(args, "Nothing changed.");
+      if (otherCoin) {
+        return { result: otherCoin };
       }
       if ("problem" in move) {
         return { result: { error: `modify_gold: ${move.problem}. Nothing changed.`, retry: true } };
