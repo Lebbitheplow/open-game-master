@@ -59,6 +59,10 @@ await test("A fight told on the last reply, after the turn's calls, is a note th
   assert.match(notes()[0].fact, /start_encounter/);
   assert.match(notes()[0].fact, /crude axe/);
   assert.ok(notes()[0].fact.length <= 300);
+  // A reader that read a fight into a threat costs nothing: the way out
+  // starts nothing and keeps the foes where the story left them.
+  assert.match(notes()[0].fact, /if nobody attacks after all, start nothing and tell no blow\.$/);
+  assert.doesNotMatch(notes()[0].fact, /leave them out/);
   await turn("I raise my shield.", [reply({ text: "Bran raises his shield as the goblins hesitate." })]);
   assert.match(prompt(), /GM-only facts[^]*unstarted fight: Your last narration started a fight \("the other hurls a crude axe at him"\)/, "the next turn's prompt carries the note");
   assert.equal(notes().length, 0, "the note lasts the one turn it was written for");

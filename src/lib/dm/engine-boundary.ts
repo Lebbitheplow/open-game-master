@@ -886,7 +886,10 @@ export function fightStartOwed(conversation: readonly GuardMessage[]): boolean {
 
 // The GM-only note the next turn reads for it (fight-told.ts
 // noteUnstartedFight), whole within a fact's length (fact-logic.ts
-// FACT_MAX_CHARS).
+// FACT_MAX_CHARS). Its way out is to start nothing, as fakeEncounterPrompt's
+// is to tell the moment again: the reader may have read a fight into a
+// threat or a standoff, and told to "leave them out" a narrator drops the
+// foes from a scene they still stand in.
 export const UNSTARTED_FIGHT = "Unstarted fight";
 
 export function unstartedFightNote(claims: readonly NarrationClaim[]): string | null {
@@ -895,7 +898,7 @@ export function unstartedFightNote(claims: readonly NarrationClaim[]): string | 
     return null;
   }
   const note = (words: string) =>
-    `Your last narration started a fight ("${words}") with no start_encounter, so no foe, initiative or hit points exist. If those foes are attacking, call start_encounter before you narrate them; if not, leave them out.`;
+    `Your last narration started a fight ("${words}") with no start_encounter: no foe, initiative or hit points exist. If they attack, call start_encounter before you narrate it; if nobody attacks after all, start nothing and tell no blow.`;
   const room = FACT_MAX_CHARS - note("").length;
   return note(quote.length > room ? `${quote.slice(0, room - 3)}...` : quote);
 }
