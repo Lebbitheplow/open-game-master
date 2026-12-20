@@ -170,9 +170,12 @@ export function evaluateEncounter(
 }
 
 // Campaign difficulty sets how far past the deadly threshold an encounter
-// may go before start_encounter refuses it outright.
+// may go before start_encounter refuses it outright. Easy stays under the
+// deadly line: three quarters of it is at or above the hard threshold at
+// every level, so a hard fight is still allowed, but at 1.0 two giant rats
+// (deadly by the book) could be set on a lone level 1 character.
 const CEILING_FACTORS: Record<CampaignDifficulty, number> = {
-  easy: 1.0,
+  easy: 0.75,
   normal: 1.25,
   hard: 1.5,
   deadly: 2.0,
