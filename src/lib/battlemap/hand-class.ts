@@ -272,7 +272,7 @@ export function bonusStrikeCards(
       name,
       ...(engineFeature ? { engineName: `${engineFeature} attack` } : {}),
       cost: "bonus",
-      ...attackReach(profile),
+      ...attackReach(profile, t),
       range: strikeRange(profile, t),
       dice: dmgWithType(line.damage, profile.damageType, t),
       roll: t("{bonus} to hit", { bonus: `${(rolled.toHit ?? 0) >= 0 ? "+" : ""}${rolled.toHit ?? 0}${rolled.toHitDice ?? ""}` }),

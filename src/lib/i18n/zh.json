@@ -1,5 +1,10 @@
 {
   "messages": {
+    "{feet} ft dragging": "拖动 {feet} 尺",
+    "out of reach": "超出范围",
+    "{feet} ft jump": "跳跃 {feet} 尺",
+    "{feet} ft around you": "你周围 {feet} 尺",
+    "{feet}-ft {shape}": "{feet}尺{shape}",
     "The GM ran into a problem: {reason}": "GM 遇到了问题：{reason}",
     "GM halted, context preserved": "GM 已暂停，本回合已保留",
     "Retry the turn": "重试本回合",

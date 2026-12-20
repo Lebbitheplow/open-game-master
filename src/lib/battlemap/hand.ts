@@ -251,7 +251,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       id: `${offHand ? "offhand" : "attack"}:${textKey(name)}`,
       name: offHand ? t("Off-hand {name}", { name }) : name,
       cost: offHand ? "bonus" : "action",
-      ...attackReach(profile),
+      ...attackReach(profile, t),
       range: weaponRange(profile, t),
       dice: dmgWithType(damage, profile.damageType, t),
       roll: t("{bonus} to hit", { bonus: `${(rolled.toHit ?? 0) >= 0 ? "+" : ""}${rolled.toHit ?? 0}${rolled.toHitDice ?? ""}` }),

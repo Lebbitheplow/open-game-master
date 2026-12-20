@@ -137,7 +137,7 @@ export function LineageDetails({ slide }: { slide: LineageSlide }) {
     return key ? t(key) : size;
   };
   const facts = [
-    { key: t("Speed"), value: `${slide.speed} ft` },
+    { key: t("Speed"), value: t("{speed} ft", { speed: slide.speed }) },
     ...(srd?.size ? [{ key: t("Size"), value: sizeWords(srd.size) }] : []),
     { key: t("Traits"), value: String(lines.length) },
     ...(slide.source ? [{ key: t("Source"), value: slide.source }] : []),

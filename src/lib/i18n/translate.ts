@@ -1,3 +1,5 @@
+import { inMetres, readsMetres } from "./distance";
+
 // The interface's languages. English is the source every string is written
 // in; the others are catalogs keyed by the English (fr.json, es.json,
 // de.json, zh.json, tr.json, ru.json).
@@ -106,14 +108,23 @@ export function interpolate(template: string, vars?: TranslateVars): string {
 // When `vars.context` is given and an override exists in `contexts`,
 // that disambiguated string wins over the default entry.
 export function translate(locale: Locale, english: string, vars?: TranslateVars): string {
-  let text = english;
   const catalog = locale === "en" ? undefined : catalogs()[locale];
   if (catalog) {
     const ctx = vars?.context;
-    const ctxMatch = ctx ? catalog.contexts[english]?.[ctx] : undefined;
-    text = ctxMatch ?? catalog.messages[english] ?? english;
+    const text = (ctx ? catalog.contexts[english]?.[ctx] : undefined) ?? catalog.messages[english];
+    if (text !== undefined) {
+      return interpolate(text, inReadersUnit(locale, english, vars));
+    }
   }
-  return interpolate(text, vars);
+  return interpolate(english, vars);
+}
+
+// A translated line's distances in the reader's unit (src/lib/i18n/
+// distance.ts): metres where the rulebook counts them, read from the
+// English key's "{feet} ft". A line the catalog lacks reads English, and
+// keeps its feet with it: "9 ft" would be wrong in both.
+function inReadersUnit(locale: Locale, english: string, vars?: TranslateVars): TranslateVars | undefined {
+  return vars && readsMetres(locale) ? inMetres(locale, english, vars) : vars;
 }
 
 // Some persisted choices use the source sentence as their id. Only their
@@ -121,7 +132,7 @@ export function translate(locale: Locale, english: string, vars?: TranslateVars)
 // would translate a player's own line such as "Attack" on a personality sheet.
 export function translateContext(locale: Locale, english: string, context: string, vars?: TranslateVars): string {
   const text = hasMessage(locale, english, context) ? catalogs()[locale]?.contexts[english][context] : undefined;
-  return text === undefined ? english : interpolate(text, vars);
+  return text === undefined ? english : interpolate(text, inReadersUnit(locale, english, vars));
 }
 
 // Which of a pair a count takes: French counts 0 and 1 as one ("0 jour"),
@@ -146,11 +157,12 @@ export function translatePlural(
   const catalog = locale === "en" ? undefined : catalogs()[locale];
   if (catalog) {
     const forms = catalog.plurals[`${englishOne}\0${englishOther}`];
+    const shown = forms ? (inReadersUnit(locale, englishOther, vars) as typeof vars) : vars;
     if (Array.isArray(forms)) {
-      return interpolate(one ? forms[0] : forms[1], vars);
+      return interpolate(one ? forms[0] : forms[1], shown);
     }
     if (forms) {
-      return interpolate(forms[new Intl.PluralRules(locale).select(vars.count)] ?? forms.other, vars);
+      return interpolate(forms[new Intl.PluralRules(locale).select(vars.count)] ?? forms.other, shown);
     }
   }
   return interpolate(one ? englishOne : englishOther, vars);

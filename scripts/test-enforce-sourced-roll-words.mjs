@@ -285,14 +285,14 @@ await test("a trap of the table's own whose jaws bite for dice (a workshop trap,
 
 // ---- a fall ----
 
-await test("a fall (apply_hazard falling on a character and on a creature, and damage_enemy with a height): \"30 ft, 3d6 bludgeoning on Aria\", the fall in front, which a French table reads \"La chute · Dégâts (30 pieds, 3d6 contondant sur Aria)\"", async () => {
+await test("a fall (apply_hazard falling on a character and on a creature, and damage_enemy with a height): \"30 ft, 3d6 bludgeoning on Aria\", the fall in front, which a French table reads \"La chute · Dégâts (9 m, 3d6 contondant sur Aria)\"", async () => {
   const { world, heroes: [aria], foes: { Goblin: goblin } } = await table([fighter("Aria")], ["Goblin"]);
-  const fall = (feet, dice, name) => ({ before: `${feet} ft, ${dice} bludgeoning on ${name}`, thrown: { say: "fall", at: feet, dice, type: "bludgeoning" }, source: THE_FALL, french: `${feet} pieds, ${dice} contondant sur ${name}`, spanish: `${feet} pies, ${dice} contundente sobre ${name}` });
+  const fall = (feet, dice, name) => ({ before: `${feet} ft, ${dice} bludgeoning on ${name}`, thrown: { say: "fall", at: feet, dice, type: "bludgeoning" }, source: THE_FALL, french: `${Math.round(feet * 3) / 10} m, ${dice} contondant sur ${name}`, spanish: `${Math.round(feet * 3) / 10} m, ${dice} contundente sobre ${name}` });
   const hers = await rolled(world, [], () => world.invoke("apply_hazard", { type: "falling", feet: 30, characterIds: [aria.id] }));
   assert.equal(sourced(hers.made).length, 1);
   holds(sourced(hers.made)[0], { ...fall(30, "3d6", "Aria"), on: [asSheet(aria)], sheet: aria });
-  assert.equal(rollCardLabel(fr, sourced(hers.made)[0], aria.name), "La chute · Dégâts (30 pieds, 3d6 contondant sur Aria)");
-  assert.equal(rollCardLabel(es, sourced(hers.made)[0], aria.name), "La caída · Daño (30 pies, 3d6 contundente sobre Aria)");
+  assert.equal(rollCardLabel(fr, sourced(hers.made)[0], aria.name), "La chute · Dégâts (9 m, 3d6 contondant sur Aria)");
+  assert.equal(rollCardLabel(es, sourced(hers.made)[0], aria.name), "La caída · Daño (9 m, 3d6 contundente sobre Aria)");
   const its = await rolled(world, [], () => world.invoke("apply_hazard", { type: "falling", feet: 20, enemyIds: [goblin.id] }));
   assert.equal(sourced(its.made).length, 1);
   holds(sourced(its.made)[0], { ...fall(20, "2d6", "Goblin"), on: [asEnemy(goblin)] });
@@ -314,14 +314,14 @@ await test("a fall into a pit and its spikes (apply_hazard with Spiked Pit): a c
     on: [asSheet(aria)],
     source: THE_FALL,
     sheet: aria,
-    french: "10 pieds dans Spiked Pit, 1d6 contondant sur Aria",
-    spanish: "10 pies en Spiked Pit, 1d6 contundente sobre Aria",
+    french: "3 m dans Spiked Pit, 1d6 contondant sur Aria",
+    spanish: "3 m en Spiked Pit, 1d6 contundente sobre Aria",
   });
   holds(spikes, { before: "2d10 piercing on Aria", thrown: { say: "plain", dice: "2d10", type: "piercing" }, on: [asSheet(aria)], source: pit, sheet: aria, french: "2d10 perforant sur Aria", spanish: "2d10 perforante sobre Aria" });
   const its = await rolled(world, [], () => world.invoke("apply_hazard", { type: "trap", trap: "Spiked Pit", enemyIds: [goblin.id] }));
   const [drop, points, ...rest] = sourced(its.made);
   assert.deepEqual(rest, []);
-  holds(drop, { before: "10 ft, 1d6 bludgeoning on Goblin", thrown: { say: "fall", at: 10, dice: "1d6", type: "bludgeoning" }, on: [asEnemy(goblin)], source: THE_FALL, french: "10 pieds, 1d6 contondant sur Goblin", spanish: "10 pies, 1d6 contundente sobre Goblin" });
+  holds(drop, { before: "10 ft, 1d6 bludgeoning on Goblin", thrown: { say: "fall", at: 10, dice: "1d6", type: "bludgeoning" }, on: [asEnemy(goblin)], source: THE_FALL, french: "3 m, 1d6 contondant sur Goblin", spanish: "3 m, 1d6 contundente sobre Goblin" });
   holds(points, { before: "2d10 piercing on Goblin", thrown: { say: "plain", dice: "2d10", type: "piercing" }, on: [asEnemy(goblin)], source: pit, french: "2d10 perforant sur Goblin", spanish: "2d10 perforante sobre Goblin" });
 });
 
@@ -480,12 +480,12 @@ await test("a creature the GM keeps off the board that falls, or that a trap spr
   const fell = await rolled(world, [], () => world.invoke("damage_enemy", { enemyId: bandit.id, source: "hazard", fallFeet: 20 }));
   const [fall] = sourced(fell.made);
   // The record is the GM's: it names the creature.
-  holds(fall, { before: "20 ft, 2d6 bludgeoning on Bandit", thrown: { say: "fall", at: 20, dice: "2d6", type: "bludgeoning" }, on: [asEnemy(bandit)], source: THE_FALL, french: "20 pieds, 2d6 contondant sur Bandit", spanish: "20 pies, 2d6 contundente sobre Bandit" });
+  holds(fall, { before: "20 ft, 2d6 bludgeoning on Bandit", thrown: { say: "fall", at: 20, dice: "2d6", type: "bludgeoning" }, on: [asEnemy(bandit)], source: THE_FALL, french: "6 m, 2d6 contondant sur Bandit", spanish: "6 m, 2d6 contundente sobre Bandit" });
   const sentFall = sentTo(world, aria, fall);
   assert.equal(sentFall.detail, "20 ft, 2d6 bludgeoning on someone unseen");
   assert.deepEqual(sentFall.parts, { thrown: { say: "fall", at: 20, dice: "2d6", type: "bludgeoning" }, targets: [{ kind: "unseen" }], aim: "on", worded: THROWN_WORDS_VERSION });
-  assert.equal(rollCardLabel(fr, sentFall, undefined), "La chute · Dégâts (20 pieds, 2d6 contondant sur quelqu’un hors de vue)");
-  assert.equal(rollCardLabel(es, sentFall, undefined), "La caída · Daño (20 pies, 2d6 contundente sobre alguien fuera de la vista)");
+  assert.equal(rollCardLabel(fr, sentFall, undefined), "La chute · Dégâts (6 m, 2d6 contondant sur quelqu’un hors de vue)");
+  assert.equal(rollCardLabel(es, sentFall, undefined), "La caída · Daño (6 m, 2d6 contundente sobre alguien fuera de la vista)");
   clean(sentFall);
 
   const darts = await rolled(world, [20], () => world.invoke("apply_hazard", { type: "trap", trap: "Poison Darts", enemyIds: [bandit.id] }));

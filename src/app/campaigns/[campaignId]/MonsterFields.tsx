@@ -211,7 +211,7 @@ export function AttackEditor({
 function attackExtras(attack: MonsterDraft["stats"]["attacks"][number], t: T, locale: Locale): string {
   const bits = [
     attack.bonusAction ? t("bonus action", { context: "workshop.bestiary.attack.chipBonus" }) : "",
-    attack.range ? `${attack.range.normal}/${attack.range.long} ft` : attack.reach === 0 || (attack.reach && attack.reach > 5) ? t("reach {n}", { n: attack.reach }) : "",
+    attack.range ? t("{range}/{long} ft", { range: attack.range.normal, long: attack.range.long }) : attack.reach === 0 || (attack.reach && attack.reach > 5) ? t("reach {n}", { n: t("{feet} ft", { feet: attack.reach }) }) : "",
     attack.riders?.length ? `+${attack.riders.map((rider) => damageWords(rider.type, locale)).join(", ")}` : "",
     attack.onHit?.condition ?? (attack.onHit?.damage ? t("on hit") : ""),
     attack.alternatives?.some((entry) => entry.when === "bloodied") ? t("weaker when bloodied") : "",

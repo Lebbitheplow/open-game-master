@@ -693,10 +693,10 @@ export function BattleMapPanel({
     // The DM spends no budget, so nothing they measure is ever too far.
     if (held === null && moveMode === "jump" && view.moves) {
       // A jump die may carry the jump as far as its best face (Mirthful Leaps).
-      return jumpRulerFor(view, fromId, to, view.moves.jumpFeet + (view.moves.jumpDie ?? 0));
+      return jumpRulerFor(view, fromId, to, view.moves.jumpFeet + (view.moves.jumpDie ?? 0), t);
     }
-    return rulerFor(view, fromId, to, held === null, held === null && moveMode === "drag" ? view.moves?.drag?.factor ?? 1 : 1);
-  }, [hover, livePending, held, view, aimingArea, moveMode]);
+    return rulerFor(view, fromId, to, held === null, held === null && moveMode === "drag" ? view.moves?.drag?.factor ?? 1 : 1, t);
+  }, [hover, livePending, held, view, aimingArea, moveMode, t]);
 
   // Who may be aimed at while a target is being chosen, nearest first, with
   // the distance the table would count (a diagonal is one square).
@@ -725,9 +725,9 @@ export function BattleMapPanel({
       fromTokenId: myToken.id,
       targetIds: aimTargets.map((entry) => entry.token.id),
       hoverId: aimHoverId,
-      labels: Object.fromEntries(aimTargets.map((entry) => [entry.token.id, `${entry.feet} ft`])),
+      labels: Object.fromEntries(aimTargets.map((entry) => [entry.token.id, t("{feet} ft", { feet: entry.feet })])),
     };
-  }, [targeting, myToken, aimTargets, aimHoverId]);
+  }, [targeting, myToken, aimTargets, aimHoverId, t]);
 
   // The step off the edge the pointer rests on, or a tap has aimed: the one
   // drop square marked as a step off (battleMapCanyon.tsx BrinkStep). The

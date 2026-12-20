@@ -567,7 +567,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   const shared = plain || area ? null : spellShares(mech, fact.level, slotLevel ?? null, sheet.level);
   if (shared) card.shares = shared;
   // Whom or what this casting takes, beside the card's glyph (issue 845).
-  const words = spellTargetWords(card);
+  const words = spellTargetWords(card, t);
   if (words) card.targetWords = words;
   // No components, no slot and no room in the turn's spell rule: the ring asks
   // what use_item asks (src/lib/dm/spell-storing.ts).

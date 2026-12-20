@@ -4362,20 +4362,20 @@ const SOURCED_READ = {
   "consumables.ts, the poison on turn 2": ["tour 2, 3d6 poison sur Aria", "turno 2, 3d6 veneno sobre Aria"],
   "consumables.ts, the poison on turn 3": ["tour 3, 2d6 poison sur Aria", "turno 3, 2d6 veneno sobre Aria"],
   "consumables.ts, the poison on turn 4": ["tour 4, 1d6 poison sur Aria", "turno 4, 1d6 veneno sobre Aria"],
-  "enemy-fall.ts, a creature's fall": ["30 pieds, 3d6 contondant sur Goblin", "30 pies, 3d6 contundente sobre Goblin"],
+  "enemy-fall.ts, a creature's fall": ["9 m, 3d6 contondant sur Goblin", "9 m, 3d6 contundente sobre Goblin"],
   "enemy-trap.ts, a trap's attack on a creature": ["Attaque c/ Goblin, CA 12", "Ataque contra Goblin, CA 12"],
   "enemy-trap.ts, what its hit deals a creature": ["1d10 perforant sur Goblin", "1d10 perforante sobre Goblin"],
   "enemy-trap.ts, what a failed save deals a creature": ["4d10 feu sur Goblin", "4d10 fuego sobre Goblin"],
   "enemy-trap.ts, the jaws that bite a creature held": ["1d4 perforant sur Goblin", "1d4 perforante sobre Goblin"],
-  "hazard-tools.ts, a character's fall": ["20 pieds, 2d6 contondant sur Aria", "20 pies, 2d6 contundente sobre Aria"],
+  "hazard-tools.ts, a character's fall": ["6 m, 2d6 contondant sur Aria", "6 m, 2d6 contundente sobre Aria"],
   "object-damage.ts, the GM's dice on a named object": ["3d6 contondant sur the gate", "3d6 contundente sobre the gate"],
   "object-damage.ts, on an object nobody named, with no kind of harm": ["2d6 sur un objet", "2d6 sobre un objeto"],
   "trap-escape.ts, the jaws that bite a character held": ["1d4 perforant sur Aria", "1d4 perforante sobre Aria"],
   "trap-run.ts, a trap's attack on a character": ["Attaque c/ Aria, CA 16", "Ataque contra Aria, CA 16"],
-  "trap-run.ts, a fall into a pit trap": ["10 pieds dans Spiked Pit, 1d6 contondant sur Aria", "10 pies en Spiked Pit, 1d6 contundente sobre Aria"],
+  "trap-run.ts, a fall into a pit trap": ["3 m dans Spiked Pit, 1d6 contondant sur Aria", "3 m en Spiked Pit, 1d6 contundente sobre Aria"],
   "trap-run.ts, what its hit deals a character": ["2d10 perforant sur Aria", "2d10 perforante sobre Aria"],
-  "zone-quake.ts, a creature falling into a fissure": ["50 pieds dans une fissure, 5d6 contondant sur Goblin", "50 pies en una fisura, 5d6 contundente sobre Goblin"],
-  "zone-quake.ts, a character falling into one": ["50 pieds dans une fissure, 5d6 contondant sur Aria", "50 pies en una fisura, 5d6 contundente sobre Aria"],
+  "zone-quake.ts, a creature falling into a fissure": ["15 m dans une fissure, 5d6 contondant sur Goblin", "15 m en una fisura, 5d6 contundente sobre Goblin"],
+  "zone-quake.ts, a character falling into one": ["15 m dans une fissure, 5d6 contondant sur Aria", "15 m en una fisura, 5d6 contundente sobre Aria"],
   "roll-card.ts castDamage, a spell a trap throws at a character": ["Mains brûlantes, 3d6 feu sur Aria", "Burning Hands, 3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a spell that is the source itself": ["3d6 feu sur Aria", "3d6 fuego sobre Aria"],
   "roll-card.ts castDamage, a hazard that names no spell, at a pet": ["2d6 sur Rex", "2d6 sobre Rex"],
@@ -4485,8 +4485,8 @@ test("a creature kept from the table that a roll nobody made lands on, or that i
   assert.equal(falls(bandit).detail, "30 ft, 3d6 bludgeoning on someone unseen");
   assert.equal(falls(captain).detail, "30 ft, 3d6 bludgeoning on Bandit Captain");
   assert.deepEqual(falls(captain).parts.targets, [foeTarget(captain)]);
-  assert.equal(rollCardLabel(fr, falls(bandit), undefined), "La chute · Dégâts (30 pieds, 3d6 contondant sur quelqu’un hors de vue)");
-  assert.equal(rollCardLabel(es, falls(bandit), undefined), "La caída · Daño (30 pies, 3d6 contundente sobre alguien fuera de la vista)");
+  assert.equal(rollCardLabel(fr, falls(bandit), undefined), "La chute · Dégâts (9 m, 3d6 contondant sur quelqu’un hors de vue)");
+  assert.equal(rollCardLabel(es, falls(bandit), undefined), "La caída · Daño (9 m, 3d6 contundente sobre alguien fuera de la vista)");
   // An area that caught it among others, and a trap's attack on it.
   const area = sent(thrownParts(thrownSaid("plain", "8d6", { type: "fire" }), [foeTarget(bandit), foeTarget(captain), ARIA_STRUCK]), effectSource("Fireball"));
   assert.equal(clean(area).detail, "8d6 fire on someone unseen, Bandit Captain, Aria");
@@ -4527,7 +4527,7 @@ test("a creature kept from the table that a roll nobody made lands on, or that i
   const pit = sent(thrownParts(thrownSaid("fall_into", "1d6", { type: "bludgeoning", at: 10, from: trapUsed("Bandit's Pit") }), [ARIA_STRUCK]), fallSource(), ["Bandit"], other);
   assert.equal(clean(pit).detail, "10 ft into someone unseen's Pit, 1d6 bludgeoning on Aria");
   assert.deepEqual(pit.parts.thrown.from, { kind: "trap", name: "someone unseen's Pit" });
-  assert.equal(rollWords(fr, pit.parts), "10 pieds dans someone unseen's Pit, 1d6 contondant sur Aria");
+  assert.equal(rollWords(fr, pit.parts), "3 m dans someone unseen's Pit, 1d6 contondant sur Aria");
   const curse = sent(thrownParts(thrownSaid("cast", "3d6", { type: "fire", from: spellUsed("Bandit's Curse") }), [ARIA_STRUCK]), castSource(GLYPH, "Bandit's Curse", true), ["Bandit"], other);
   assert.equal(clean(curse).detail, "Someone unseen's Curse, 3d6 fire on Aria");
   assert.deepEqual(curse.parts.thrown.from, { kind: "spell", name: "Someone unseen's Curse" });
@@ -4565,7 +4565,7 @@ test("a creature kept from the table that a roll nobody made lands on, or that i
   assert.equal(fallen.attacker.hazard, "fall");
   assert.deepEqual(fallen.parts, { thrown: { say: "fall_into", from: { kind: "trap", name: PIT.name }, at: 30, dice: "3d6", type: "bludgeoning" }, targets: [ARIA_STRUCK, { kind: "object" }, { kind: "unnamed" }, { kind: "unseen" }], aim: "on", worded: THROWN_WORDS_VERSION });
   assert.equal(fallen.detail, `30 ft into ${PIT.name}, 3d6 bludgeoning on Aria, an object, the target, someone unseen`);
-  assert.equal(rollCardLabel(fr, fallen, "Aria"), `La chute · Dégâts (30 pieds dans ${PIT.name}, 3d6 contondant sur Aria, un objet, la cible, quelqu’un hors de vue)`);
+  assert.equal(rollCardLabel(fr, fallen, "Aria"), `La chute · Dégâts (9 m dans ${PIT.name}, 3d6 contondant sur Aria, un objet, la cible, quelqu’un hors de vue)`);
   for (const [site, before, parts, by, kind] of SOURCED_SITES) {
     const roll = sent(parts, by, ENGINE_WORDS, other, kind);
     assert.equal(roll.detail, before, site);
@@ -4609,7 +4609,7 @@ test("a roll nobody made would send its waiting card the fields that make its wo
   // The engine's own words for a target are sent as they are.
   assert.deepEqual(wordParts(thrownParts(thrownSaid("plain", "2d6"), [objectTarget(), unnamedTarget(), unseenTarget()])).targets, [{ kind: "object" }, { kind: "unnamed" }, { kind: "unseen" }]);
   const pending = { kind: "damage", detail: rollSentence({ parts: pit }), reason: rollSentence({ parts: pit }), parts: wordParts(pit) };
-  assert.equal(pendingWords(fr, pending), `${PIT.fallFeet} pieds dans ${PIT.name}, ${fallingDamageDice(PIT.fallFeet)} contondant sur Aria`);
+  assert.equal(pendingWords(fr, pending), `${Math.round(PIT.fallFeet * 3) / 10} m dans ${PIT.name}, ${fallingDamageDice(PIT.fallFeet)} contondant sur Aria`);
   assert.equal(pendingReason(fr, pending, true), "");
 });
 

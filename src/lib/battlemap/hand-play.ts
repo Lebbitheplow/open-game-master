@@ -300,7 +300,7 @@ export function previewRows(
         tone: "plain",
       });
       if (range === "long" && !edge?.blocked) {
-        rows.push({ key: t("Range"), value: t("{feet} ft, past {normal}: disadvantage", { feet: edge?.feet ?? 0, normal: card.shot?.normalFt ?? 0 }), tone: "muted" });
+        rows.push({ key: t("Range"), value: t("{feet} ft, past {normal}: disadvantage", { feet: edge?.feet ?? 0, normal: t("{feet} ft", { feet: card.shot?.normalFt ?? 0 }) }), tone: "muted" });
       }
       if (cover && !edge?.blocked) {
         rows.push({ key: t("Cover", { context: "table.hand.preview.cover" }), value: t(cover === 2 ? "half +{cover} AC" : "three-quarters +{cover} AC", { cover }), tone: "muted" });

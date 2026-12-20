@@ -292,7 +292,7 @@ export function SpeciesFields({ data, set }: Props) {
           onChange={(size) => set({ size })}
           hint={t("A Small creature swings a heavy weapon at disadvantage.")}
         />
-        <NumberField label={t("Speed (ft)")} value={speed} min={5} max={120} step={5} onChange={(walk) => set({ speed: { walk: walk === "" ? 30 : walk } })} />
+        <NumberField distance label={t("Speed (ft)")} value={speed} min={5} max={120} step={5} onChange={(walk) => set({ speed: { walk: walk === "" ? 30 : walk } })} />
         <TextField
           label={t("Vision")}
           value={String(data.vision ?? "")}

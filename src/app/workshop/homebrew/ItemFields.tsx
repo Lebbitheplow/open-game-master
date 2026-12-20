@@ -139,6 +139,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
         />
         <NumberField
           label={t("Range (ft)")}
+          distance
           value={num(weapon.rangeFt)}
           min={0}
           max={600}
@@ -149,6 +150,7 @@ function WeaponBlock({ weapon, onChange }: { weapon: Weapon; onChange: (next: We
         {num(weapon.rangeFt) ? (
           <NumberField
             label={t("Long range (ft)")}
+            distance
             value={num(weapon.longRangeFt)}
             min={0}
             max={1200}

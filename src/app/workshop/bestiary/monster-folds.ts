@@ -74,7 +74,7 @@ export function monsterFoldSummary(fold: MonsterFold, draft: MonsterDraft, t: T 
       const senses = stats.senses ?? {};
       const sight = (["darkvision", "blindsight", "tremorsense", "truesight"] as const)
         .filter((sense) => senses[sense])
-        .map((sense) => `${senseWord(sense, locale)} ${senses[sense]} ft`);
+        .map((sense) => `${senseWord(sense, locale)} ${t("{feet} ft", { feet: senses[sense] ?? 0 })}`);
       const skills = Object.keys(stats.skills ?? {}).length;
       const parts = [
         skills ? plural(skills, t("skill"), t("skills")) : "",
