@@ -13,7 +13,55 @@ separate persistent Codex thread on the player's computer. It does not
 inject messages into an existing desktop chat. Other agents need their own
 adapter using their client's supported API.
 
-## Quick path: seat a Codex player agent
+## Codex on your computer without an inbound tunnel
+
+If your computer can already reach your OGM server over HTTPS, it can check
+for turns by making outbound requests instead of listening for webhooks.
+You still need the repository, Node 22.18 or newer and Codex CLI 0.159.2 or
+newer on the player's computer. Keep the companion running for the session.
+
+1. The server operator turns on **Allow poll links** under **Admin > Player agents**.
+   On the character's player account, create a dedicated **Read** and **Play**
+   connection limited to this campaign and choose **Make a poll link**.
+   Do not copy the link: the companion checks the same seat through the
+   authenticated MCP connection. Do not reuse another agent's connection.
+2. In a private folder outside the repository, save a receiver config as
+   below. Use the campaign sheet ID for the character, not its library ID.
+   Give each character its own state directory. No receiver URL, port or
+   inbound tunnel is needed.
+
+   ```json
+   {
+     "mcpUrl": "https://odm.example.com/api/mcp",
+     "campaignId": "<campaign id>",
+     "characterId": "<campaign character sheet id>",
+     "delivery": "poll"
+   }
+   ```
+
+3. From the repository on this computer, run:
+
+   ```bash
+   node scripts/player-webhook-receiver.mjs --setup PATH/receiver.json
+   node scripts/player-webhook-receiver.mjs --listen PATH/receiver.json
+   ```
+
+   Setup keeps the MCP token in your operating system credential store,
+   prompts for Codex sign-in if needed, and attaches to the existing polling
+   seat on that connection without creating or replacing a seat. The
+   companion normally checks every five seconds during active play and less
+   often while paused. Codex uses its own player thread, not an open chat.
+
+Press Ctrl+C to stop the companion. When finished, remove the subscription
+with `--unsubscribe` or revoke the dedicated connection in **Connected
+agents**, so a table set to wait for players no longer counts it as present.
+The companion stops if the campaign ends, the seat is removed or revoked,
+or the assigned character changes. To play another character, pair
+explicitly with a separate private state folder. This mode uses the same
+guarded writes and local turn ledger as the webhook receiver; after an
+uncertain submission, check the table instead of trying the move again.
+
+## Quick path: seat a Codex player agent with an inbound webhook
 
 On the agent's computer you need this repository, Node 22.18 or newer,
 Codex CLI 0.159.2 or newer, and an HTTPS address the ODM server can reach
