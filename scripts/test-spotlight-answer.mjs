@@ -70,6 +70,7 @@ await test("a plan the party coordinates answers the spotlight for each player w
   assert.equal(resolved.json.phase?.status, "resolved", JSON.stringify(resolved.json));
   assert.deepEqual(getFloor(world.campaignId), { mode: "open" });
   await settleQueue(world.campaignId);
+  model.close();
 });
 
 finish();

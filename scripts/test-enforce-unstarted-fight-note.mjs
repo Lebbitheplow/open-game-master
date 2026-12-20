@@ -147,4 +147,5 @@ await test("A note whose fight was opened from the console since is not read in 
   await world.invoke("end_encounter", { outcome: "victory" });
 });
 
+model.close();
 await finish();

@@ -172,4 +172,5 @@ await test("A rabbitfolk's own failed Dexterity save stops for Lucky Footwork: 1
   assert.equal(reacted(bun), false);
 });
 
+model.close();
 await finish();

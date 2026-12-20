@@ -117,4 +117,5 @@ await test("The reading: words of casting or of the spell's name, by language", 
   assert.equal(castInWords("Her body twists, fur sprouting, and a wolf stands where she stood.", "Polymorph", "english"), false);
 });
 
+model.close();
 finish();

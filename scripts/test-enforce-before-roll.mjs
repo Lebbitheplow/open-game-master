@@ -261,4 +261,5 @@ await test("Out of a fight the toggle holds an ally's check for the druid's Weal
   assert.equal(stops().length, 0, "the toggle off, nothing stops");
 });
 
+model.close();
 finish();
