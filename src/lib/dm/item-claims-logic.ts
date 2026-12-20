@@ -496,12 +496,24 @@ function claimLine(claim: ItemClaim): string {
 
 // The modify_gold that credits coin a character gained in the story: an
 // amount the reader wrote in the coins' codes, which the second look
-// confirmed they have (item-claims.ts settleItemClaims says when).
-export function foundCoin(claim: ItemClaim): EngineItemCall | null {
+// confirmed they have (item-claims.ts settleItemClaims says when). No call
+// of the narrator's stands behind it, so the amount is held to the page as a
+// payment is (wordsCount above): every number of it is written in the
+// narration, in digits or in a number word of the table's language or
+// English, or it is one coin. A reader fills in a number the words do not
+// give ("eine Goldmünze" read as "5 gp", play-test 2026-12-18), and a
+// player's own words are no amount here: "I take the 500 gold" is a wish
+// until the narration counts it out. Nor is the purse they already hold a
+// find: the second look asks whether they have the coin, and a purse the
+// narration only counts ("your twelve gold") answers yes.
+export function foundCoin(claim: ItemClaim, input: { told: string; language: TableLanguage; purse: number }): EngineItemCall | null {
   if (claim.change !== "gains" || !claim.confirmed || !claim.copper || claim.copper <= 0) {
     return null;
   }
-  return { name: "modify_gold", args: { characterId: claim.character, coins: `+${claim.item.trim()}`, reason: "Found in the story" } };
+  if (claim.copper === input.purse || !wordsCount(claim.item.match(/\d+/g) ?? [], "", input.told, input.language)) {
+    return null;
+  }
+  return { name: "modify_gold", args: { characterId: claim.character, coins: `+${claim.item.trim()}`, reason: "Gained in the story" } };
 }
 
 // What sends the narrator back, once a turn, for the claims the engine does

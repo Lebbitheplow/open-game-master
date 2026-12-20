@@ -391,8 +391,10 @@ export async function settleItemClaims(
     look?: (owed: readonly ItemClaim[]) => Promise<ItemClaim[]>;
     // The narrator was never sent back to its tools for what the turn moved
     // (turn.ts: its tools ran out first): found coin is then the engine's to
-    // credit (foundCoin).
+    // credit (foundCoin), from an amount `told`, the narration that stands,
+    // writes out.
     unasked?: boolean;
+    told?: string;
   },
 ): Promise<{ applied: number; noted: number; unresolved: readonly ItemClaim[]; pendingTransfers: readonly ItemClaim[] }> {
   let changed = expireItemNotes(campaign.id);
@@ -408,7 +410,8 @@ export async function settleItemClaims(
   const trade = tradeHalves(open.owed);
   const left: ItemClaim[] = [];
   for (const claim of looked) {
-    const call = input.unasked && input.run && !trade.has(claim) ? foundCoin(claim) : null;
+    const sheet = input.unasked && input.run && input.told !== undefined && !trade.has(claim) ? getSheetById(claim.character) : null;
+    const call = sheet ? foundCoin(claim, { told: input.told ?? "", language: campaign.gameSettings.tableLanguage, purse: purseCopper(sheet) }) : null;
     const result = call && input.run ? await input.run(call) : null;
     if (result && typeof result.error !== "string") {
       applied += 1;

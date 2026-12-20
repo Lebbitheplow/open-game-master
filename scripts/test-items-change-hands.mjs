@@ -618,6 +618,37 @@ await test("Coin the story puts in a purse with its amount, confirmed by the sec
   assert.equal(notes().length, 1, "the GM is told instead");
 });
 
+// The engine books this coin with no call of the narrator's behind it, so
+// the amount is held to the page as a payment's is (play-test 2026-12-18: a
+// reader wrote "5 gp" for "eine Goldmünze"), and a purse only counted is not
+// a purse filled.
+await test("Coin is credited only in an amount the narration itself writes out: never a number of the reader's own or one only the player wrote, and never the purse they already hold.", async () => {
+  const waits = Array.from({ length: 3 }, (_, n) => reply({ calls: [call("pass_time", { amount: n + 1, unit: "minutes", reason: "the walk" })] }));
+  const last = async (text, item, quote, said) => {
+    fresh();
+    const gains = { kind: "item", who: jason.id, change: "gains", item, quote };
+    model.script([...waits, reply({ text: `${text}${LONG}` })]);
+    model.items([[gains], [gains]]);
+    model.looks([true]);
+    await model.turn(world, said, jason.id, jason.userId);
+    return world.sheet(jason.id).gold;
+  };
+  assert.equal(await last("The captain slaps a heavy pouch into your palm and waves you off.", "50 gp", "The captain slaps a heavy pouch into your palm", "I hold out my hand for the pay."), 12, "no amount on the page, no coin");
+  assert.equal(notes().length, 1, "the GM is told instead");
+  assert.equal(await last("You sweep the chest's coins into your pack while the lid still swings.", "500 gp", "You sweep the chest's coins into your pack", "I take the 500 gold from the chest."), 12, "the player's number is a wish");
+  assert.equal(await last("You tip your purse out on the bar and count it twice: twelve gold, no more.", "12 gp", "You tip your purse out on the bar", "I count my coin."), 12, "a purse counted is not a purse filled");
+  // Written out in the narration, in digits or in the table's number words, it is credited.
+  assert.equal(await last("The quartermaster counts 30 gp into your hand without looking up.", "30 gp", "The quartermaster counts 30 gp into your hand", "I collect the bounty."), 42);
+  assert.equal(await last("A single gold coin gleams in the gutter, and you pocket it.", "1 gp", "A single gold coin gleams in the gutter", "I look down."), 13, "one coin named alone is one coin");
+  // The pure ruling, at a German table: the table's own number words count.
+  const found = (fields, input) => logic.foundCoin({ kind: "item", character: "j", name: "Jason", change: "gains", item: "20 gp", copper: 2000, confirmed: true, quote: "q", ...fields }, { told: "", language: "english", purse: 1200, ...input });
+  assert.deepEqual(found({}, { told: "Der Hauptmann zählt dir zwanzig Goldmünzen in die Hand.", language: "german" }), { name: "modify_gold", args: { characterId: "j", coins: "+20 gp", reason: "Gained in the story" } });
+  assert.equal(found({}, { told: "Der Hauptmann drückt dir einen Beutel in die Hand.", language: "german" }), null);
+  assert.equal(found({ confirmed: undefined }, { told: "He counts out 20 gp." }), null, "only what the second look confirmed");
+  assert.equal(found({ change: "gives" }, { told: "He counts out 20 gp." }), null, "coin paid out is never credited");
+  assert.equal(found({}, { told: "He counts out 20 gp.", purse: 2000 }), null);
+});
+
 // Issue 1317, as it was played: two wraps from a stall no list prices, five
 // gold for both. The engine paid the five gold itself and left the wraps;
 // the purchase the narrator tried was refused toward grant_item and
