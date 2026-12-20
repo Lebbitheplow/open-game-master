@@ -134,6 +134,19 @@ export function itemMoves(calls: readonly ItemCall[]): ItemMove[] {
       case "roll_treasure":
         moves.push({ who: "*", way: "in", money: true });
         break;
+      // The party's shared pack and purse (party-tools.ts): what a character
+      // stows or deposits leaves them, what they take or withdraw reaches
+      // them. Left out, twenty gold drawn from the party's purse and told
+      // was a gain no call had recorded: the narrator was sent back for it,
+      // and on a turn's last call the server would credit it a second time
+      // (settleItemClaims foundCoin).
+      case "party_stash":
+        if (call.args.do === "stow" || call.args.do === "take") {
+          things(call.args.do === "take" ? "in" : "out");
+        } else if (call.args.do === "deposit" || call.args.do === "withdraw") {
+          moves.push({ who, way: call.args.do === "withdraw" ? "in" : "out", money: true });
+        }
+        break;
       default:
         if (EATS.has(call.name)) {
           moves.push({ who: "*", way: "out", money: false });

@@ -179,6 +179,20 @@ await test("A rest, the road, hours passing and downtime answer only food or dri
   assert.deepEqual(logic.unrecordedItems(told, [{ name: "travel", args: {}, result: { error: "x", retry: true } }]), told, "a refused call eats nothing");
 });
 
+// Left out of the moves, coin drawn from the party's purse and told was a
+// gain no call had recorded: on a turn's last call the server would credit
+// it a second time (settleItemClaims foundCoin).
+await test("The party's shared pack and purse record what a character takes from them and puts in them.", () => {
+  const coin = claim({ change: "gains", item: "20 gp", copper: 2000, carried: undefined });
+  assert.deepEqual(logic.unrecordedItems([coin], [ok("party_stash", { do: "withdraw", characterId: "j", coins: "20 gp" })]), []);
+  assert.deepEqual(logic.unrecordedItems([coin], [ok("party_stash", { do: "deposit", characterId: "j", coins: "20 gp" })]), [coin], "coin put in is no coin gained");
+  assert.deepEqual(logic.unrecordedItems([claim({ item: "5 gp", copper: 500, carried: undefined })], [ok("party_stash", { do: "deposit", characterId: "j", gold: 5 })]), []);
+  const rope = claim({ change: "gains", item: "Rope, hempen (50 feet)", carried: undefined });
+  assert.deepEqual(logic.unrecordedItems([rope], [ok("party_stash", { do: "take", characterId: "j", item: "Rope, hempen (50 feet)" })]), []);
+  assert.deepEqual(logic.unrecordedItems([claim({})], [ok("party_stash", { do: "stow", characterId: "j", item: "Rations" })]), []);
+  assert.deepEqual(logic.unrecordedItems([rope], [ok("party_stash", { do: "take", characterId: "b", item: "Rope, hempen (50 feet)" })]), [rope], "another's take is not this one's");
+});
+
 await test("A gain is recorded by a grant under any name, one grant a gain, and money by coin moved the same way.", () => {
   const ledger = claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" });
   const key = claim({ change: "gains", item: "iron key", carried: undefined, quote: "and an iron key" });
