@@ -129,12 +129,14 @@ try {
   writeFileSync(mockPath, `
     import assert from "node:assert/strict";
     import { registerHooks } from "node:module";
+    // The stand-in is source inside a string inside this file: a Windows path
+    // written into it would lose its backslashes, so it comes by environment.
     const claude = \`
       import { writeFileSync } from "node:fs";
       export function spawnProgram(binary, args, options) {
         return {
           write(line) {
-            writeFileSync(${JSON.stringify(runsPath)}, JSON.stringify({ binary, args, cwd: options.cwd, configDir: options.env.CLAUDE_CONFIG_DIR, prompt: JSON.parse(line).message.content }));
+            writeFileSync(process.env.PLAYER_CLAUDE_TEST_RUNS, JSON.stringify({ binary, args, cwd: options.cwd, configDir: options.env.CLAUDE_CONFIG_DIR, prompt: JSON.parse(line).message.content }));
             setImmediate(() => {
               options.onLine(JSON.stringify({ type: "system", subtype: "init", tools: ["mcp__odm__odm_take_action"], mcp_servers: [{ name: "odm", status: "connected" }] }));
               options.onLine(JSON.stringify({ type: "result", subtype: "success", is_error: false }));
@@ -169,7 +171,7 @@ try {
   const seat = { delivery: "poll", id: "seat-a", campaignId: "table-a", characterId: "hero-a", mcpUrl: "https://odm.example.test/api/mcp" };
   const listen = (extra) => {
     writeFileSync(configPath, JSON.stringify({ mcpUrl: seat.mcpUrl, delivery: "poll", campaignId: "table-a", characterId: "hero-a", stateDirectory: "claude-seat", authCommand: [process.execPath, helperPath], effort: "medium", ...extra }));
-    return spawnSync(process.execPath, ["--import", pathToFileURL(mockPath).href, cli, "--listen", configPath], { encoding: "utf8", timeout: 15000 });
+    return spawnSync(process.execPath, ["--import", pathToFileURL(mockPath).href, cli, "--listen", configPath], { encoding: "utf8", timeout: 15000, env: { ...process.env, PLAYER_CLAUDE_TEST_RUNS: runsPath } });
   };
 
   await test("a receiver file with \"agent\": \"claude\" wakes Claude Code for a polled turn", () => {
