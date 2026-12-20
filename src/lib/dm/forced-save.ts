@@ -108,8 +108,12 @@ export function rollExtrasFor(campaign: Campaign, sheet: CharacterSheet, kind: s
     sunlight: hasSunlightSensitivity(sheet) && inDirectSunlight(campaign.id),
     // Standing in a fog cloud, a web, magical darkness (src/lib/dm/zone-rules.ts).
     obscured: obscuredFor(campaign.id, sheet.id),
-    // The place's light off the board, for a check by sight (place-light.ts).
-    light: kind === "skill_check" || kind === "ability_check" ? rollerLight(campaign.id, sheet) : null,
+    // The place's light off the board, for a check by sight (place-light.ts),
+    // by the pack as it stands now: the turn's copy of the sheet is the one it
+    // opened with, so a torch lit earlier in the same turn was not in it, and
+    // the Perception check by sight that followed failed for darkness
+    // (play-test 2026-12-19).
+    light: kind === "skill_check" || kind === "ability_check" ? rollerLight(campaign.id, getSheetById(sheet.id) ?? sheet) : null,
     // Who gave a held Help, for a tool check they must be trained in (help-logic.ts).
     helper: kind === "ability_check" ? helperOf(sheet) : null,
     // Supreme Sneak reads how far the rogue walked this turn.
