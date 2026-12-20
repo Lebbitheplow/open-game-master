@@ -616,6 +616,26 @@ await test("A share undone in the sheet log is no share: the GM may then award t
   assert.equal(xp(), after + 40);
 });
 
+// "victor" and "sieg", read as the openings of words, took a man's name and
+// a seal for the fight.
+await test("An award whose reason only looks like a fight word stands: an errand for a man named Victor, a king's seal brought back.", async () => {
+  const { share } = await wonFight();
+  const before = world.sheet(hero.id).xp;
+  const call = aiTurn();
+  for (const [bonus, reason] of [
+    [10, "Reward from Victor for the delivery"],
+    [15, "Siegel des Königs zurückgebracht"],
+    [20, "Siegfried aus dem Kerker befreit"],
+  ]) {
+    const out = await call("party_award", { characterIds: [hero.id], xp: share + bonus, reason });
+    assert.equal(out.ok, true, `${reason}: ${out.error}`);
+  }
+  assert.equal(world.sheet(hero.id).xp, before + share * 3 + 45);
+  for (const reason of ["victory over the goblins", "a victorious stand at the gate", "Sieg über die Goblins", "siegreicher Kampf am Tor", "nach dem Siege"]) {
+    assert.equal((await call("party_award", { characterIds: [hero.id], xp: share + 40, reason })).retry, true, reason);
+  }
+});
+
 // The console keeps its free hand: a person who awards the fight again means to.
 await test("A human GM's award after a fight's share is not gated.", async () => {
   const { share } = await wonFight();
