@@ -3375,7 +3375,14 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
       if (whisperCount >= WHISPER_CAP_PER_TURN) {
         result = { error: "Whisper limit reached for this turn.", refused: "limit" };
       } else {
-        result = handleSendWhisper(campaign, turn.id, whisperCall.rawArguments, sheets, sheetsById);
+        // Through the argument door, as the location calls above and the
+        // console's send_whisper go: a list with an id cut short in its
+        // middle reached one hero of two, and the model read the secret as
+        // told to both. Refused whole, it is sent again while the turn still
+        // has calls. (The backstop below is the last call a whisper gets, so
+        // it still reaches whoever it names.)
+        const door = modelCallArguments(campaign, "send_whisper", whisperCall.rawArguments, sheets);
+        result = "refusal" in door ? door.refusal : handleSendWhisper(campaign, turn.id, door.rawArguments, sheets, sheetsById);
         if (!("error" in result)) {
           whisperCount += 1;
           // Track which senders were actually answered so finalize() (and the
