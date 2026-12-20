@@ -801,6 +801,21 @@ function dmMutation(
     if (bounds) {
       return { result: bounds };
     }
+    // A purse whose reason counts it in another coin, in all or for each of
+    // them, is that coin's (modify_gold's own check below, currency.ts
+    // otherCoinCounted): "gold: 3, the party finds 3 Kupfermünzen" paid
+    // three gold. Judged here, before the experience is handed out, and
+    // sent to modify_gold, since this call's purse is whole gold only.
+    const purse = Math.abs(args.gold ?? 0);
+    const counted = [purse, Math.trunc(purse / targets.length)].map((count) => ({ count, coin: otherCoinCounted(args.reason, count) })).find((entry) => entry.coin);
+    if (counted) {
+      return {
+        result: {
+          error: `party_award: gold counts whole gold pieces, but the reason counts ${counted.count} ${counted.coin}. Send that coin with modify_gold and coins in their code, like "${(args.gold ?? 0) < 0 ? "-" : "+"}${counted.count} ${counted.coin}", to each character who takes it, and send party_award again without gold for the rest; or name the gold in the reason. Nothing changed.`,
+          retry: true,
+        },
+      };
+    }
     const awarded: string[] = [];
     // What a share's own call refused (a purse cap, a pack past capacity):
     // reported, never counted as handed out.

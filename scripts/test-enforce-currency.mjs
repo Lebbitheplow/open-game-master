@@ -145,6 +145,31 @@ await test("a gold delta stands when its reason names another metal as a thing, 
   }
 });
 
+// The same slip by the other door: party_award's purse is whole gold too.
+await test("a party purse whose reason counts it in another coin is refused whole, the experience with it, and sent to modify_gold", async () => {
+  const [first, second] = heroes;
+  const xpOf = (id) => world.sheet(id).xp;
+  for (const [gold, reason, hint] of [
+    [3, "Die Gruppe findet 3 Kupfermünzen", '"+3 cp"'],
+    [30, "each of them finds 15 silver pieces", '"+15 sp"'],
+  ]) {
+    purse(first.id, 10, 0);
+    purse(second.id, 10, 0);
+    const before = [xpOf(first.id), xpOf(second.id)];
+    const refused = await world.invoke("party_award", { characterIds: [first.id, second.id], xp: 20, gold, reason });
+    assert.equal(refused.retry, true, reason);
+    assert.match(refused.error, /modify_gold/);
+    assert.ok(refused.error.includes(hint), refused.error);
+    assert.deepEqual([copperOf(first.id), copperOf(second.id)], [1000, 1000], "no coin moved");
+    assert.deepEqual([xpOf(first.id), xpOf(second.id)], before, "and no experience was left awarded behind it");
+  }
+  purse(first.id, 10, 0);
+  purse(second.id, 10, 0);
+  const paid = await world.invoke("party_award", { characterIds: [first.id, second.id], gold: 30, reason: "the bandits' strongbox: 30 gold and a silver ring" });
+  assert.equal(paid.ok, true, paid.error);
+  assert.deepEqual([copperOf(first.id), copperOf(second.id)], [2500, 2500]);
+});
+
 await test("signed coins need no delta, and coins with no direction move nothing", async () => {
   purse(hero.id, 3, 40);
   assert.equal((await act("modify_gold", { coins: "-5 sp" })).ok, true);
