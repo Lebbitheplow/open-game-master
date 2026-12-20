@@ -63,6 +63,20 @@ export async function settleFightTold(
   return gone;
 }
 
+// By the subject, as the facts table keeps it (normalized).
+function isFightNote(subject: string): boolean {
+  return subject === normalizeSubject(UNSTARTED_FIGHT);
+}
+
+// Whether a fact is the note below while a fight runs: the prompt leaves it
+// out then (turn.ts). A fight opened since the note was written, from the
+// GM's console by whoever read the story and saw no board, is the fight it
+// asks for; read in that fight, the note says no foe exists and sends the
+// narrator to start_encounter, which is refused while one runs.
+export function fightNoteAnswered(campaignId: string, subject: string): boolean {
+  return isFightNote(subject) && Boolean(getActiveEncounter(campaignId));
+}
+
 // A fight the narration that stands started with no encounter behind it
 // (engine-boundary.ts fightStartOwed): the server cannot start it, since the
 // prose names no creature it could stat, so the GM reads a note on the next
@@ -70,7 +84,7 @@ export async function settleFightTold(
 // exchange it was written for, and none is left while a fight runs.
 export function noteUnstartedFight(campaign: Campaign, turn: Pick<DmTurn, "id">, claims: readonly NarrationClaim[]): boolean {
   let changed = false;
-  for (const fact of listActiveFacts(campaign.id).filter((entry) => entry.subject === normalizeSubject(UNSTARTED_FIGHT))) {
+  for (const fact of listActiveFacts(campaign.id).filter((entry) => isFightNote(entry.subject))) {
     setFactStatus(fact.id, "retired");
     changed = true;
   }

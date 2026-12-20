@@ -123,4 +123,28 @@ await test("A fight that ran and ended this turn is read for no fight starting, 
   assert.equal(notes().length, 0, "the fight the turn ended left a note to start it");
 });
 
+// The lead who reads goblins attacking with no board opens the fight from
+// the console. The note was written before that: read in the fight it asks
+// for, it said no foe existed and sent the narrator to start_encounter.
+await test("A note whose fight was opened from the console since is not read in that fight", async () => {
+  const CLEAVER = { kind: "fight_start", quote: "swings a cleaver at Bran's neck" };
+  await turn(
+    "I pocket the goblin's dice, his flint and his whetstone.",
+    [
+      reply({ calls: [call("grant_item", { characterId: bran.id, items: [{ item: "Dice set", srdName: "Dice set" }] })] }),
+      reply({ calls: [call("grant_item", { characterId: bran.id, items: [{ item: "Tinderbox", srdName: "Tinderbox" }] })] }),
+      reply({ calls: [call("grant_item", { characterId: bran.id, items: [{ item: "Whetstone", srdName: "Whetstone" }] })] }),
+      reply({ text: "The tent flap tears open: a goblin bursts out and swings a cleaver at Bran's neck. What does Bran do?" }),
+    ],
+    [[CLEAVER], [CLEAVER], [CLEAVER]],
+  );
+  assert.equal(notes().length, 1, "the fight the last reply told left no note");
+  await world.invoke("start_encounter", { enemies: [{ monster: "goblin", count: 2 }], summary: "Two goblins by the fire" });
+  assert.ok(world.encounter(), "the fight opened from the console");
+  await turn("I raise my shield.", [reply({ text: "Bran sets his shield as the two goblins circle him." })]);
+  assert.doesNotMatch(prompt(), /unstarted fight:/i, "the narrator was told no foe exists, in the fight");
+  assert.equal(notes().length, 0, "the note outlived its turn");
+  await world.invoke("end_encounter", { outcome: "victory" });
+});
+
 await finish();

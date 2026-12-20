@@ -239,7 +239,7 @@ import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { handleCompleteBeat } from "@/lib/dm/arc";
 import { markActiveBeat, settleEarlyTicks, tickWaypointsFromCalls } from "@/lib/dm/waypoint-tick";
 import { enforceEngineBoundary } from "@/lib/dm/narration-guard";
-import { noteUnstartedFight, settleFightTold, type FightCall } from "@/lib/dm/fight-told";
+import { fightNoteAnswered, noteUnstartedFight, settleFightTold, type FightCall } from "@/lib/dm/fight-told";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
 import { mostlyEnglishNarration, refusesVoluntaryItemHandoff, separateQuestLogTail, textKey } from "@/lib/language/text-logic";
 import { conscienceSecretLines, souredLeaving } from "@/lib/dm/conscience";
@@ -1280,7 +1280,7 @@ async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope))
+        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,
