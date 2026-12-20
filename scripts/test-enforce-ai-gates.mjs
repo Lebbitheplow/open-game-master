@@ -591,6 +591,31 @@ await test("A fight's XP sent again beside gold or an item is told to send the s
   assert.doesNotMatch(bare.error, /without xp/);
 });
 
+await test("A share undone in the sheet log is no share: the GM may then award the fight itself; a fight ended by truce counts as shared, and so does one whose characters are sent by name.", async () => {
+  const won = await wonFight();
+  const xp = () => world.sheet(hero.id).xp;
+  const before = xp();
+  const named = await aiTurn()("party_award", { characterIds: [world.sheet(hero.id).name], xp: won.share + 5, reason: "for defeating the goblins" });
+  assert.equal(named.retry, true, JSON.stringify(named));
+  assert.equal(xp(), before);
+  const truce = await wonFight("truce");
+  const half = await aiTurn()("party_award", { characterIds: [hero.id], xp: 40, reason: "for ending the fight with words" });
+  assert.equal(half.retry, true, JSON.stringify(half));
+  assert.match(half.error, /encounter ended: truce/);
+  // The party lead undoes the server's share: the GM may then award the fight itself.
+  const { revertAuditEntry } = await import("../src/lib/sheet-undo.ts");
+  const { listAuditSince } = await import("../src/lib/db/sheet-audit.ts");
+  assert.ok(truce.row && won.row);
+  // Every share of this suite's fights, the earlier tests' among them: all are inside the gate's ten minutes.
+  for (const row of listAuditSince(world.campaignId, new Date(Date.now() - 3_600_000).toISOString()).filter((entry) => entry.kind === "award_xp" && entry.characterId === hero.id && entry.reason.startsWith("encounter ") && !entry.revertedAt)) {
+    assert.equal(revertAuditEntry(world.campaign(), row).ok, true, row.reason);
+  }
+  const after = xp();
+  const redone = await aiTurn()("party_award", { characterIds: [hero.id], xp: 40, reason: "for ending the fight with words" });
+  assert.equal(redone.ok, true, redone.error);
+  assert.equal(xp(), after + 40);
+});
+
 // The console keeps its free hand: a person who awards the fight again means to.
 await test("A human GM's award after a fight's share is not gated.", async () => {
   const { share } = await wonFight();

@@ -235,7 +235,7 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
 // when it comes again with a reason that says what it is for: refused every
 // time, a quest worth what the fight was worth could not be awarded at all,
 // whatever reason it gave, and the refusal's own advice ("a reason that says
-// what") was no way out.
+// what") was no way out. A share undone in the sheet log is no share.
 const FIGHT_XP_WINDOW_MS = 10 * 60 * 1000;
 const FIGHT_WORDS = new RegExp(
   "(?<![\\p{L}\\p{N}_])(?:fight|battle|combat|victor|encounter|defeat|kampf|kämpf|gefecht|sieg|besieg|schlacht|victoire|bataille|combate|victoria|batalla|pelea)",
@@ -256,7 +256,7 @@ function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unkno
     return null;
   }
   const since = new Date(Date.now() - FIGHT_XP_WINDOW_MS).toISOString();
-  const shared = listAuditSince(ctx.campaign.id, since).filter((entry) => entry.kind === "award_xp" && FIGHT_SHARE.test(entry.reason) && ids.has(entry.characterId));
+  const shared = listAuditSince(ctx.campaign.id, since).filter((entry) => entry.kind === "award_xp" && !entry.revertedAt && FIGHT_SHARE.test(entry.reason) && ids.has(entry.characterId));
   const last = shared[shared.length - 1];
   if (!last) {
     return null;
