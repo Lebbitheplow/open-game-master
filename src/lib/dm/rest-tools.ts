@@ -24,7 +24,9 @@ import { advanceClock, getClock, inShortRestWindow, openShortRestWindow, recordR
 import { meanwhileMinutes, spendMeanwhile } from "@/lib/dm/party-split";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { claimWindowRestDice, partyChefDie, partySongOfRestDie, playerChoosesHitDice, spendHitDice, windowRestDice } from "@/lib/dm/hit-dice";
-import { declaredThisTurn } from "@/lib/dm/player-word";
+import { declaredThisTurn, firstWordThisTurnAt, wordsThisTurn } from "@/lib/dm/player-word";
+import { hitDiceInWords } from "@/lib/dm/hit-dice-words-logic";
+import { listAuditSince } from "@/lib/db/sheet-audit";
 import { MEAL_PROPERTY, MEAL_REFUSAL, mealArg, mealRefused } from "@/lib/dm/supplies-logic";
 import { chargeLifestyle } from "@/lib/dm/lifestyle";
 import { dawnsBetween } from "@/lib/dm/item-charges";
@@ -186,6 +188,37 @@ function spendInRestWindow(
     results,
     note: "Spent inside the short rest just taken: no more time passed and nothing else came back. Narrate each one's healing exactly as reported.",
   };
+}
+
+// The hit dice each player named in their own words this turn, inside the
+// short rest just taken, spent at the turn's end when nothing spent hit dice
+// for that character since they spoke: not the GM's take_rest, not their own
+// sheet (hit-dice-words-logic.ts says why). Their dice roll them, as every
+// spend in the window does. Returns what was spent, for the debug line.
+export function spendHitDiceInWords(campaign: Campaign, turnId: string): Array<{ name: string; diceSpent: number; hp: string }> {
+  const ids = getClock(campaign.id).shortRest?.ids ?? [];
+  const language = campaign.gameSettings.tableLanguage ?? "english";
+  const spent: Array<{ name: string; diceSpent: number; hp: string }> = [];
+  for (const id of ids) {
+    const since = firstWordThisTurnAt(campaign.id, id);
+    const dice = since ? hitDiceInWords(wordsThisTurn(campaign.id, id), language) : null;
+    if (!since || !dice || !inShortRestWindow(campaign.id, id)) {
+      continue;
+    }
+    const already = listAuditSince(campaign.id, since).some((entry) => entry.characterId === id && entry.kind === "rest_short" && entry.delta.hitDice !== undefined);
+    const sheet = getSheetById(id);
+    if (already || !sheet) {
+      continue;
+    }
+    const extra = windowRestDice(campaign.id, sheet);
+    const outcome = spendHitDice({ campaign, turnId, sheetId: id, requested: dice, ...extra, reason: "Hit dice the player named", requestedBy: "dm", mayWait: true });
+    if ("error" in outcome) {
+      continue;
+    }
+    claimWindowRestDice(campaign.id, id, extra);
+    spent.push({ name: outcome.name, diceSpent: outcome.diceSpent, hp: outcome.hp });
+  }
+  return spent;
 }
 
 export function handleTakeRest(

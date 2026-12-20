@@ -341,6 +341,11 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
 // What the character's player wrote since the DM last spoke, table talk
 // aside: the words a turn's end may be read from (src/lib/dm/claims.ts
 // readTurnEndInWords).
+// When the character's player first spoke since the DM last did, or null.
+export function firstWordThisTurnAt(campaignId: string, characterId: string): string | null {
+  return ownWordsSinceDm(campaignId, characterId)[0]?.createdAt ?? null;
+}
+
 export function wordsThisTurn(campaignId: string, characterId: string): string {
   return ownWordsSinceDm(campaignId, characterId)
     .map((message) => message.content)
