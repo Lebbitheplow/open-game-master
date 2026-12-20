@@ -33,7 +33,6 @@
   },
   "dependencies": {
     "@3d-dice/dice-box-threejs": "^0.0.12",
-    "@breezystack/lamejs": "1.2.7",
     "@huggingface/transformers": "^4.3.1",
     "@jsquash/jpeg": "^1.6.0",
     "@jsquash/png": "^3.1.1",

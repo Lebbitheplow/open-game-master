@@ -189,7 +189,10 @@ and save. Check the narrator and NPCs in a short scene before your next session.
 Realtime lacks `fable`, `nova` and `onyx`. Unsupported voices use the server
 default, or `alloy` if that default is also unsupported.
 
-The OGM server needs outbound secure WebSocket access to OpenAI. Each new clip
+The OGM server needs outbound secure WebSocket access to OpenAI. Realtime
+sends raw audio, which the host encodes to MP3 with the encoder built-in Kokoro
+uses. If Kokoro was never downloaded, the host fetches that one 260 KB file
+from npm before the first clip and checks its pinned digest. Each new clip
 sends just its script and reading instructions. There is no microphone input
 or shared conversation. Realtime is conversational and can change words despite
 the instruction to read verbatim. Listen for changes to names, numbers and dialogue.

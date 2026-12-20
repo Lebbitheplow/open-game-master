@@ -1,4 +1,6 @@
+import { Worker } from "node:worker_threads";
 import WebSocket from "ws";
+import { kokoroRuntimeFile } from "@/lib/kokoro-install";
 
 // Each uncached clip gets one server-owned socket. No conversation history,
 // tools, microphone, or connection shared between characters or tables.
@@ -110,19 +112,56 @@ function receiveAudio({ model, apiKey, text, voice, speed, timeoutMs }: Clip): P
   });
 }
 
+// The encoder's program, CommonJS text the worker evaluates, as
+// src/lib/kokoro.ts runs built-in Kokoro's: lamejs is LAME (LGPL-3.0), so it
+// is the copy the host fetched (src/lib/kokoro-assets.ts says why), never a
+// dependency the bundler could resolve. A long clip takes seconds of CPU to
+// encode, which stay off the event loop every table shares.
+const ENCODER_SOURCE = String.raw`
+const { parentPort, workerData } = require("node:worker_threads");
+const { pathToFileURL } = require("node:url");
+import(pathToFileURL(workerData.encoder).href).then(({ Mp3Encoder }) => {
+  const pcm = new Int16Array(workerData.pcm);
+  const encoder = new Mp3Encoder(1, workerData.rate, 96);
+  const frames = [];
+  for (let i = 0; i < pcm.length; i += 1152) frames.push(encoder.encodeBuffer(pcm.subarray(i, i + 1152)));
+  frames.push(encoder.flush());
+  parentPort.postMessage(Buffer.concat(frames.map((frame) => Buffer.from(frame))));
+}).catch(() => parentPort.postMessage(null));
+`;
+
+function encodeMp3(encoder: string, pcm: Buffer): Promise<Buffer> {
+  const samples = new Int16Array(pcm.length / 2);
+  for (let i = 0; i < samples.length; i++) samples[i] = pcm.readInt16LE(i * 2);
+  const worker = new Worker(ENCODER_SOURCE, {
+    eval: true,
+    // Not the parent's flags: an inspector or a loader hook would refuse.
+    execArgv: [],
+    workerData: { encoder, rate: RATE, pcm: samples.buffer },
+    transferList: [samples.buffer],
+  });
+  return new Promise<Buffer>((resolve, reject) => {
+    const timer = setTimeout(() => done(null), 60_000);
+    function done(audio: Uint8Array | null) {
+      clearTimeout(timer);
+      void worker.terminate();
+      if (audio?.length) resolve(Buffer.from(audio));
+      else reject(new RealtimeSpeechError("The narration arrived but could not be encoded. Try again."));
+    }
+    worker.once("message", done);
+    worker.once("error", () => done(null));
+    worker.once("exit", () => done(null));
+  });
+}
+
 // The player, live stream and saved passage all expect concatenable MP3
 // frames. Encode only a completed response, never a failed partial take.
+// The encoder is in place before the socket opens: a missing one costs no
+// billed audio.
 export async function realtimeSpeech(clip: Clip): Promise<Buffer> {
   if (!clip.apiKey) throw new RealtimeSpeechError("OpenAI Realtime narration needs an API key.");
-  const pcm = await receiveAudio(clip);
-  const { Mp3Encoder } = await import("@breezystack/lamejs");
-  const encoder = new Mp3Encoder(1, RATE, 96);
-  const frames: Buffer[] = [];
-  for (let offset = 0; offset < pcm.length; offset += 2304) {
-    const samples = new Int16Array(Math.min(1152, (pcm.length - offset) / 2));
-    for (let i = 0; i < samples.length; i++) samples[i] = pcm.readInt16LE(offset + i * 2);
-    frames.push(Buffer.from(encoder.encodeBuffer(samples)));
-  }
-  frames.push(Buffer.from(encoder.flush()));
-  return Buffer.concat(frames);
+  const encoder = await kokoroRuntimeFile("runtime/lamejs.mjs").catch(() => {
+    throw new RealtimeSpeechError("The host could not download or verify the MP3 encoder. Check its connection and free space, then try again.");
+  });
+  return encodeMp3(encoder, await receiveAudio(clip));
 }
