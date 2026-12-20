@@ -5,6 +5,7 @@ import {
   normalizeQuestStatus,
   QUEST_TITLE_MAX,
   reconcileSubArcs,
+  settledObjectives,
   type Quest,
   type QuestObjective,
   type QuestStatus,
@@ -142,7 +143,8 @@ export function syncArcQuests<T extends ArcThread>(campaignId: string, subArcs: 
       const status = arcQuestStatus(subArc.status, current?.status);
       if (current) {
         if (current.status !== status) {
-          db.prepare(`UPDATE quests SET status = ?, updated_at = ? WHERE id = ?`).run(status, now, current.id);
+          const objectives = settledObjectives(current.objectives, status);
+          db.prepare(`UPDATE quests SET status = ?, objectives_json = ?, updated_at = ? WHERE id = ?`).run(status, JSON.stringify(objectives), now, current.id);
           changed = true;
         }
       } else if (subArc.status === "pending" && subArc.heldFor?.length) {
