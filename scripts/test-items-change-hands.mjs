@@ -292,16 +292,52 @@ await test("A GM note always fits its fact whole, the tool to use included, howe
     claim({ change: "gains", name: "Vex", item: "a small, rusty key", carried: undefined, quote: "Darin liegen ein paar alte Münzen, deren Prägung kaum noch zu erkennen ist, und ein kleiner, rostiger Schlüssel mit einem Ring aus Messing." }),
     claim({ change: "gains", name: "Vex", item: "old coins", carried: undefined, quote: "Du steckst die Beute ein, während der Staub sich langsam wieder auf den Boden senkt und die Kammer still wird." }),
   ];
-  for (const claims of [plinth, plinth.slice(0, 2), [...plinth, ...plinth]]) {
+  for (const claims of [plinth, plinth.slice(0, 2)]) {
     const note = logic.itemNote(claims);
     assert.ok(note.length <= 300, `${note.length} characters: ${note}`);
     assert.match(note, /make it real now with grant_item; if it did not \(the thing was only offered or shown\), leave it\.$/);
     assert.match(note, /^Your last narration had Vex gains a small, dusty bag/);
   }
   assert.match(logic.itemNote(plinth), /Vex gains old coins/, "three things are all named");
-  assert.match(logic.itemNote([...plinth, ...plinth]), /and \d more/, "past the room the rest are counted");
   const short = logic.itemNote([claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" })]);
   assert.match(short, /Jason gains soot-stained ledger \("presses a ledger into your hands"\)/, "a short note keeps its quote");
+});
+
+// The note fitted by dropping names told the GM "1 thing moved ... make it
+// real now with remove_item" for one scroll handed over by a hero with a
+// long name: nothing said whose, or what.
+await test("A GM note with little room keeps who and what: the ask takes its short form before any name is dropped, and a name too long loses only its end.", () => {
+  const fits = (note) => {
+    assert.ok(note.length <= 300, `${note.length} characters: ${note}`);
+    assert.match(note, /^Your last narration had .*make it real now with .*leave it\.$/);
+  };
+  const scroll = logic.itemNote([claim({ name: "Bartholomew Thistlewick", item: "Scroll of Protection from Fiends and Undead" })]);
+  fits(scroll);
+  assert.match(scroll, /Bartholomew Thistlewick hands over Scroll of Protection from Fiends and Undead, and no tool recorded it\. If it happened, make it real now with remove_item \(handle_item hand in the party\); if it did not, leave it\.$/);
+  // Six finds: every one named, where the long ask named two and counted four.
+  const finds = ["a small, dusty bag", "a small, rusty key", "old coins", "a cracked hand mirror", "a bundle of letters", "a brass spyglass"].map((item) => claim({ change: "gains", name: "Vex", item, carried: undefined, quote: "Du steckst die Beute ein, während der Staub sich langsam wieder auf den Boden senkt." }));
+  const six = logic.itemNote(finds);
+  fits(six);
+  for (const find of finds) {
+    assert.ok(six.includes(`Vex gains ${find.item}`), `${find.item} is named: ${six}`);
+  }
+  // Every kind of move at once, a trade among them: each tool is still named, and the note is whole.
+  const mixed = logic.itemNote([
+    claim({ item: "2 gp", copper: 200, carried: undefined }),
+    claim({ change: "gains", item: "silverleaf wrap", carried: undefined }),
+    claim({ change: "uses", item: "Potion of Healing" }),
+    claim({}),
+    claim({ change: "loses", item: "Waterskin" }),
+  ]);
+  fits(mixed);
+  assert.match(mixed, /^Your last narration had Jason hands over 2 gp; /);
+  assert.match(mixed, /make it real now with purchase, use_item, remove_item \(handle_item hand in the party\), remove_item; if it did not, leave it\.$/);
+  assert.match(mixed, /and \d more/, "past the room the rest are counted");
+  // One name longer than any room loses its end, never who or what it starts with.
+  const locket = logic.itemNote([claim({ change: "gains", name: "Bartholomew Thistlewick", carried: undefined, item: "a small tarnished silver locket on a broken chain with a faded portrait of a woman inside it and an inscription on the back that reads for my dearest" })]);
+  fits(locket);
+  assert.match(locket, /^Your last narration had Bartholomew Thistlewick gains a small tarnished silver locket on a broken chain/);
+  assert.match(locket, /\.\.\., and no tool recorded it\. If it happened, make it real now with grant_item; if it did not, leave it\.$/);
 });
 
 // Issue 1317: a buy at a stall, told with no call, had its coin settled alone

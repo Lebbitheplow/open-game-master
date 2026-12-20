@@ -522,38 +522,50 @@ const TOOL: Record<ItemClaim["change"], string> = {
   loses: "remove_item",
 };
 
+// The same tools in the fewest words, for a note with no room for the above.
+const TOOL_SHORT: Record<ItemClaim["change"], string> = { ...TOOL, gives: "remove_item (handle_item hand in the party)" };
+
+// The note, whole within a stored fact (FACT_MAX_CHARS). It was once cut at
+// the fact's limit mid-list, and the GM read "...a small, rusty key (...);
+// Ve" with no word of what to do (play-test 2026-12-19): loot found under a
+// plinth was never granted. What gives way, in order: the quotes, shortened
+// and then dropped; the ask's own wording, for its short form; and only then
+// a name, the later claims counted instead of named. Who and what always
+// stand: fitted the other way round, one hand-off of a thing with a long
+// name left "1 thing moved ... make it real now with remove_item", and the
+// GM could not know what to remove.
 export function itemNote(claims: readonly ItemClaim[]): string {
   // A trade's halves are one purchase: told as modify_gold and grant_item,
   // the next turn made them two offers again (issue 1317).
   const trade = tradeHalves(claims);
-  const tools = [...new Set(claims.map((claim) => (trade.has(claim) ? "purchase (the goods and the coin in one call)" : claim.copper !== undefined ? "modify_gold" : TOOL[claim.change])))];
-  const ask = `, and no tool recorded it, so the sheet has not changed. If it happened, make it real now with ${tools.join(", ")}; if it did not (the thing was only offered or shown), leave it.`;
+  const tools = (short: boolean) =>
+    [...new Set(claims.map((claim) => (trade.has(claim) ? (short ? "purchase" : "purchase (the goods and the coin in one call)") : claim.copper !== undefined ? "modify_gold" : (short ? TOOL_SHORT : TOOL)[claim.change])))].join(", ");
   const lead = "Your last narration had ";
-  return `${lead}${fittedClaims(claims, FACT_MAX_CHARS - lead.length - ask.length)}${ask}`;
-}
-
-// The claims a note names, in the room the stored fact leaves beside the
-// ask (FACT_MAX_CHARS): their quotes shortened first, then dropped, then
-// the later claims counted instead of named. The note was once cut at the
-// fact's limit mid-list, and the GM read "...a small, rusty key (...); Ve"
-// with no word of what to do (play-test 2026-12-19): loot found under a
-// plinth was never granted.
-function fittedClaims(claims: readonly ItemClaim[], room: number): string {
+  const ask = `, and no tool recorded it, so the sheet has not changed. If it happened, make it real now with ${tools(false)}; if it did not (the thing was only offered or shown), leave it.`;
+  const shortAsk = `, and no tool recorded it. If it happened, make it real now with ${tools(true)}; if it did not, leave it.`;
+  const room = (asked: string) => FACT_MAX_CHARS - lead.length - asked.length;
   const bare = claims.map((claim) => claimLine({ ...claim, quote: "" }).replace(/ \(""\)$/, ""));
   for (const quoteChars of [160, 80, 40]) {
-    const told = claims.map((claim) => claimLine({ ...claim, quote: claim.quote.slice(0, quoteChars) }));
-    if (told.join("; ").length <= room) {
-      return told.join("; ");
+    const told = claims.map((claim) => claimLine({ ...claim, quote: claim.quote.slice(0, quoteChars) })).join("; ");
+    if (told.length <= room(ask)) {
+      return `${lead}${told}${ask}`;
     }
   }
-  for (let named = bare.length; named > 0; named -= 1) {
-    const rest = bare.length - named;
-    const told = `${bare.slice(0, named).join("; ")}${rest ? `; and ${rest} more` : ""}`;
-    if (told.length <= room) {
-      return told;
+  for (const asked of [ask, shortAsk]) {
+    if (bare.join("; ").length <= room(asked)) {
+      return `${lead}${bare.join("; ")}${asked}`;
     }
   }
-  return `${bare.length} thing${bare.length === 1 ? "" : "s"} moved`;
+  for (let named = bare.length - 1; named > 0; named -= 1) {
+    const told = `${bare.slice(0, named).join("; ")}; and ${bare.length - named} more`;
+    if (told.length <= room(shortAsk)) {
+      return `${lead}${told}${shortAsk}`;
+    }
+  }
+  // One name longer than the room: its end gives way, never its start,
+  // which says who and what.
+  const more = bare.length > 1 ? `; and ${bare.length - 1} more` : "";
+  return `${lead}${bare[0].slice(0, Math.max(0, room(shortAsk) - more.length - 3))}...${more}${shortAsk}`;
 }
 
 // How many characters one exchange may leave notes for: the facts block
