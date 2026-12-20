@@ -159,7 +159,7 @@ for (const reason of [...WHOLE.map(([, text]) => text), ...BUILT.map(([text]) =>
   assert.equal(translateHaltedReason(tOf("en"), reason), reason);
 }
 assert.equal(translateHaltedReason(tOf("de"), stalledReason("waiting_model", 360_000)), "seit 6 Minuten gab es keinen Fortschritt bei „Warten auf das Modell“, deshalb wurde der Zug gestoppt. Wiederhole ihn oder sende eine neue Aktion.");
-assert.equal(translateHaltedReason(tOf("ru"), "Backend stream stalled for 3 minutes. Retry, or lower that backend's context/output settings."), "Поток от бэкенда замер (3 минуты). Повтори или уменьши настройки контекста и вывода этого бэкенда.");
+assert.equal(translateHaltedReason(tOf("ru"), "Backend stream stalled for 3 minutes. Retry, or lower that backend's context/output settings."), "Поток от бэкенда замер (3 минуты). Повторите или уменьшите настройки контекста и вывода этого бэкенда.");
 // The banner itself, in the three languages it was not shown in above.
 for (const locale of ["ru", "tr", "zh"]) {
   const html = await render(locale, true, LEAD_STOPPED_REASON);
