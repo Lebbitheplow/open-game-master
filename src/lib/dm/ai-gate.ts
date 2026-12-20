@@ -247,8 +247,8 @@ const FIGHT_WORDS = new RegExp(
 // The reasons the server writes for its own share, whole (enemy-damage.ts).
 const FIGHT_SHARE = /^encounter (?:victory$|ended: )/;
 // The shares an award of the same amount was already asked about, by the
-// share's audit row. In memory: after a restart the question is asked once
-// more, which costs one call.
+// share's audit row. A restart forgets them, and the question is asked once
+// more, which costs the turn one call.
 const SHARES_ASKED = 64;
 const sharesAsked = new Set<string>();
 
