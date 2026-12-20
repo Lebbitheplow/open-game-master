@@ -319,6 +319,42 @@ await test("a lantern burns on its flask of oil: with none carried it gives no l
   assert.ok(carriedLight({ equipment: [{ name: "Hooded Lantern", qty: 1 }, { name: "Flask of Oil", qty: 2 }] }).radius > 0);
 });
 
+// Play-test 2026-12-19 (campaign 2): a rogue carrying a hooded lantern and
+// two flasks of oil could not light it: use_item refused the lantern as gear
+// that is "kept, not consumed" before it reached the light, though the
+// lantern's own note says use_item lights it. A turn later use_item on a
+// candle spent the candle and lit nothing, because the lighting picked the
+// pack's first light (the oiled lantern), not the candle named. Two
+// darkness failures on Investigation followed.
+await test("use_item lights the light it names: a lantern with oil, or a candle beside a lantern; a lantern with no oil says so", async () => {
+  const { carriedLight } = await import("../src/lib/dm/light-timers.ts");
+  const rogue = world.addHero({ user: world.owner, class: "rogue", level: 3, maxHp: 24 });
+  const pack = () => world.sheet(rogue.id).equipment;
+  const row = (name) => pack().find((item) => item.name === name);
+  world.patch(rogue.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 2 }, { name: "Candle", qty: 5 }] });
+  const lantern = await world.invoke("use_item", { characterId: rogue.id, item: "Lantern, Hooded" });
+  assert.equal(lantern.ok, true, lantern.error);
+  assert.equal(lantern.result.lit, true);
+  assert.ok(row("Lantern, Hooded").litAt !== undefined, "the lantern is not lit");
+  assert.equal(row("Flask of Oil").qty, 2, "the oil burns down on the clock, not at once");
+  assert.ok(carriedLight(world.sheet(rogue.id)).radius > 0);
+  // Put out again, then the candle beside it: the candle is what is lit.
+  assert.equal((await world.invoke("use_item", { characterId: rogue.id, item: "Lantern, Hooded" })).result.lit, false);
+  const candle = await world.invoke("use_item", { characterId: rogue.id, item: "Candle" });
+  assert.equal(candle.ok, true, candle.error);
+  assert.equal(candle.result.used, "Candle");
+  assert.equal(candle.result.lit, true);
+  assert.equal(row("Candle").qty, 5, "the candle burns down on the clock, not at once");
+  assert.ok(row("Candle").litAt !== undefined, "the candle is not lit");
+  assert.equal(row("Lantern, Hooded").litAt, undefined, "the lantern was lit instead");
+  // A lantern with no oil cannot be lit, and the refusal says why.
+  world.patch(rogue.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }] });
+  const dry = await world.invoke("use_item", { characterId: rogue.id, item: "Lantern, Hooded" });
+  assert.equal(dry.ok, false);
+  assert.match(dry.error, /oil/i);
+  assert.deepEqual(pack().map((item) => item.name), ["Lantern, Hooded"]);
+});
+
 // Fork PR 1019 (2026-11-17): a storm set at noon held through every short
 // step to the next day, since the sky was rolled again only at dawn.
 await test("A storm blows over in hours: rough weather is rolled again at each two-hour mark, fair weather waits for dawn.", async () => {

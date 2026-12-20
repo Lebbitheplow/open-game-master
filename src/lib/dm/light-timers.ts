@@ -117,12 +117,12 @@ export function burnOutLight(campaignId: string, sheetId: string, instant: numbe
 // a candle, a lantern or a lamp), and the board's token with it. Null when
 // what is named is not the light they carry.
 export function toggleCarriedLight(campaignId: string, sheet: CharacterSheet, item: EquipmentItem, instant: number): { lit: boolean; minutesLeft: number; name: string } | null {
-  const found = burningSource(sheet.equipment);
+  const found = burningSource(sheet.equipment, item);
   if (!found || found.source.minutes <= 0 || (found.lamp !== item && found.burns !== item)) {
     return null;
   }
   const lit = litLight(sheet.equipment);
-  const equipment = lit ? putOutIn(sheet.equipment, instant) : lightIn(sheet.equipment, instant);
+  const equipment = lit ? putOutIn(sheet.equipment, instant) : lightIn(sheet.equipment, instant, found.lamp);
   if (!equipment) {
     return null;
   }
