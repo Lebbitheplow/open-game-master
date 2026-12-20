@@ -390,10 +390,22 @@ export function refreshOAuthTokens(client: OAuthClient, form: URLSearchParams, n
   }
   const db = getDatabase();
   const row = db
-    .prepare(`SELECT grant_id AS grantId FROM agent_oauth_tokens WHERE token_hash = ? AND kind = 'refresh' AND expires_at > ?`)
-    .get(hashGrantToken(token), new Date(now).toISOString()) as { grantId: string } | undefined;
+    .prepare(
+      `SELECT grant_id AS grantId, spent_at AS spentAt FROM agent_oauth_tokens WHERE token_hash = ? AND kind = 'refresh' AND expires_at > ?`,
+    )
+    .get(hashGrantToken(token), new Date(now).toISOString()) as { grantId: string; spentAt: string | null } | undefined;
   if (!row || grantClient(row.grantId) !== client.id) {
     return failure(400, "invalid_grant", "The refresh token is unknown or has expired.");
+  }
+  if (row.spentAt) {
+    // Rotation is how a stolen refresh token shows itself: the app and the
+    // thief each hold a copy, and whichever spends it second shows one
+    // already traded. The connection ends for both, and the player approves
+    // the app again (OAuth 2.1 4.3.1). Without this the thief who refreshed
+    // first kept the connection and the app was only told to sign in again.
+    const spentGrant = liveConnectionGrant(row.grantId);
+    if (spentGrant) revokeConnectionGrant(spentGrant.userId, spentGrant.id);
+    return failure(400, "invalid_grant", "The refresh token was already used. Sign in again.");
   }
   const grant = liveConnectionGrant(row.grantId);
   if (!grant) {
@@ -406,7 +418,7 @@ export function refreshOAuthTokens(client: OAuthClient, form: URLSearchParams, n
       return failure(400, "invalid_scope", "A refresh cannot add to what the player approved.");
     }
   }
-  db.prepare(`DELETE FROM agent_oauth_tokens WHERE token_hash = ?`).run(hashGrantToken(token));
+  db.prepare(`UPDATE agent_oauth_tokens SET spent_at = ? WHERE token_hash = ?`).run(new Date(now).toISOString(), hashGrantToken(token));
   db.prepare(`UPDATE agent_oauth_clients SET last_used_at = ? WHERE id = ?`).run(new Date(now).toISOString(), client.id);
   return issueTokens(grant, now);
 }

@@ -2995,7 +2995,11 @@ function ensureSchema(db: SqliteDatabase) {
       kind TEXT NOT NULL CHECK (kind IN ('access','refresh')),
       grant_id TEXT NOT NULL REFERENCES agent_grants(id) ON DELETE CASCADE,
       expires_at TEXT NOT NULL,
-      created_at TEXT NOT NULL
+      created_at TEXT NOT NULL,
+      -- When a refresh token was traded for a new pair. The row is kept,
+      -- not deleted, so the same token shown again is known for a stolen
+      -- copy and ends the connection (oauth.ts refreshOAuthTokens).
+      spent_at TEXT
     );
     CREATE INDEX IF NOT EXISTS idx_agent_oauth_tokens_grant ON agent_oauth_tokens(grant_id);
 
@@ -3330,6 +3334,9 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_turn_changes_campaign ON turn_changes(campaign_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_dm_turns_campaign ON dm_turns(campaign_id, created_at);
   `);
+  // A database that made the OAuth tokens table before spent refresh tokens
+  // were kept for reuse detection.
+  addColumns("agent_oauth_tokens", [["spent_at", `TEXT`]]);
   // The sanctuary (src/lib/db/sanctuary.ts): the creatures a player's
   // characters gathered at the table, kept for the player across campaigns.
   // A resident outlives the campaign it came from, so its campaign is a

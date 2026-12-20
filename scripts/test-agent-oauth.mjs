@@ -308,10 +308,23 @@ try {
     const refreshed = await token({ grant_type: "refresh_token", refresh_token: first.refresh_token, client_id: live.client });
     assert.equal(refreshed.status, 200);
     assert.notEqual(refreshed.body.refresh_token, first.refresh_token);
-    const reused = await token({ grant_type: "refresh_token", refresh_token: first.refresh_token, client_id: live.client });
-    assert.equal(reused.body.error, "invalid_grant");
     assert.ok(grants.resolveConnectionGrant(refreshed.body.access_token));
     live.tokens = refreshed.body;
+  });
+
+  await test("a spent refresh token shown again ends the connection, for the app and a thief alike", async () => {
+    const { code, verifier } = await signedInGrant(live.client);
+    const first = (await token({ grant_type: "authorization_code", code, code_verifier: verifier, client_id: live.client })).body;
+    // The thief refreshes first; the app's copy is then a spent token.
+    const thief = await token({ grant_type: "refresh_token", refresh_token: first.refresh_token, client_id: live.client });
+    assert.equal(thief.status, 200);
+    const reused = await token({ grant_type: "refresh_token", refresh_token: first.refresh_token, client_id: live.client });
+    assert.equal(reused.body.error, "invalid_grant");
+    assert.equal(grants.resolveConnectionGrant(thief.body.access_token), null);
+    assert.equal((await token({ grant_type: "refresh_token", refresh_token: thief.body.refresh_token, client_id: live.client })).body.error, "invalid_grant");
+    // The connections below start from a live one again.
+    const again = await signedInGrant(live.client);
+    live.tokens = (await token({ grant_type: "authorization_code", code: again.code, code_verifier: again.verifier, client_id: live.client })).body;
   });
 
   await test("another app cannot spend this app's refresh token", async () => {
