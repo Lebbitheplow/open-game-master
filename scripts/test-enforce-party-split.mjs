@@ -164,6 +164,25 @@ await test("the AI's own second move may say that only some came", async () => {
   assert.match(only.result.note, /The party has split up: Kael went to The Old Mill, and Mira, Bram and Tovin stayed behind\./);
 });
 
+// Play-test 2026-12-19 (round 1, turn 29): in a real turn Qwen sent
+// move_party with a character id cut short in its middle, and the engine
+// answered ok: the turn ran its location calls straight into their handler,
+// past the argument door every other call passes (turn.ts
+// modelCallArguments), and a ref that names nobody was read as no ref at all.
+await test("a move_party in a turn whose who-goes ref names nobody is sent back, and nothing moves", async () => {
+  const { world, kael, away, here } = await table({ split: false });
+  const cut = kael.id.slice(0, 19) + kael.id.slice(24);
+  model.script([
+    reply({ calls: [call("move_party", { name: "The Old Mill", visionClear: true, layoutDescription: "A leaning mill by a dry race.", connections: ["The Docks"], characterIds: [cut], scene: "town" })] }),
+    reply({ text: "The gulls wheel over the quay." }),
+  ]);
+  await model.turn(world, "I look along the quay.", kael.id, kael.userId);
+  const told = model.results(model.requests[1]).at(-1).result;
+  assert.match(String(told.error), /Unknown characterIds/);
+  assert.equal(here(), "The Docks");
+  assert.deepEqual(away(), []);
+});
+
 await test("a room-to-room move while split moves those in the scene; going where the others are ends the split", async () => {
   const { bram, tovin, move, away, lines, here } = await table();
   const cellar = await move({ name: "The Mill Cellar" });
