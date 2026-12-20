@@ -168,6 +168,29 @@ await test("While the party marches at a normal or fast pace no one can use stea
   await world.invoke("pass_time", { amount: 10, unit: "minutes" });
 });
 
+// Play-test 2026-12-19 (campaign 3): the party travelled an hour into the
+// forest at a normal pace and move_party took them to the goblin camp. The
+// player's "Kara schleicht" was refused as stealth on a normal-pace march,
+// and two turns stalled while the model explained the rule. Arriving where
+// the march was going ends it, as a rest or pass_time does.
+await test("Arriving at a new place ends the march: stealth there is no longer refused for the pace, and the next travel sets a pace again", async () => {
+  await at(9);
+  await world.invoke("move_party", { name: "The Forest Road", visionClear: false });
+  await world.invoke("travel", { hours: 1, pace: "normal", characterIds: [walker.id] });
+  const onRoad = await world.invoke("request_roll", { characterId: walker.id, kind: "skill_check", skill: "stealth", reason: "past a patrol" });
+  assert.equal(onRoad.ok, false, "a normal-pace march allowed stealth");
+  const arrived = await world.invoke("move_party", { name: "The Goblin Camp", visionClear: false });
+  assert.equal(arrived.ok, true, arrived.error);
+  assert.equal(getClock(world.campaignId).travelPace, undefined);
+  world.dice(10);
+  const sneak = await world.invoke("request_roll", { characterId: walker.id, kind: "skill_check", skill: "stealth", reason: "up to the camp" });
+  world.clearDice();
+  assert.equal(sneak.ok, true, sneak.error);
+  await world.invoke("travel", { hours: 1, pace: "fast", characterIds: [walker.id] });
+  assert.equal(getClock(world.campaignId).travelPace, "fast");
+  await world.invoke("pass_time", { amount: 10, unit: "minutes" });
+});
+
 await test("Travel reports the miles covered (4, 3 or 2 an hour, half in difficult terrain), and a journey given in miles takes the hours its pace needs.", async () => {
   await at(8);
   const fast = await world.invoke("travel", { hours: 6, pace: "fast", characterIds: [walker.id] });
