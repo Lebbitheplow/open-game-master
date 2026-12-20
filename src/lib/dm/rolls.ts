@@ -310,9 +310,14 @@ export function rollAsksFromClaims(
   // (asked-check-logic.ts namesRoll).
   language: string = "",
 ): { text: string; calls: ParsedToolCall[] } {
+  // A difficulty the words themselves state is a roll's, however they name
+  // it ("Der Schwierigkeitsgrad liegt bei 15"): the reader gives a dc only
+  // when one is stated, and a closing question states none.
+  const statesDc = (claim: Extract<NarrationClaim, { kind: "roll_ask" }>) =>
+    claim.dc !== undefined && new RegExp(`(?<!\\d)${claim.dc}(?!\\d)`).test(claim.quote);
   const asks = claims
     .filter((claim): claim is Extract<NarrationClaim, { kind: "roll_ask" }> => claim.kind === "roll_ask")
-    .filter((claim) => namesRoll(claim.quote, language));
+    .filter((claim) => namesRoll(claim.quote, language) || statesDc(claim));
   if (!text || !asks.length) {
     return { text, calls: [] };
   }
