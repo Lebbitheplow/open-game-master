@@ -365,6 +365,21 @@ await test("At noon under a clear sky, an outdoor board lights no torch: the tok
   await world.invoke("end_encounter", { outcome: "truce" });
 });
 
+// A cloudy noon is bright light too ("Even gloomy days provide bright
+// light", SRD 5.1): read as dim, it lit the torch and burned its hour.
+await test("At noon under an overcast sky, an outdoor board lights no torch either.", async () => {
+  const carrier = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Torch", qty: 1 }] });
+  await nextDayAt(12);
+  await world.invoke("set_weather", { sky: "overcast", temperature: "mild", wind: "calm" });
+  const fight = await world.beginFight([{ monster: "goblin", count: 1 }]);
+  const { getTokenByRef, getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
+  const map = getBattleMapForEncounter(fight.id);
+  assert.equal(map.outdoors, true, "the board is not under the sky");
+  assert.equal(getTokenByRef(map.id, carrier.id).lightRadius, 0, "the torch was lit under a cloudy noon");
+  await world.invoke("end_encounter", { outcome: "truce" });
+  await clear();
+});
+
 await test("a lantern burns on its flask of oil: with none carried it gives no light", async () => {
   const { carriedLight } = await import("../src/lib/dm/light-timers.ts");
   assert.equal(carriedLight({ equipment: [{ name: "Hooded Lantern", qty: 1 }] }).radius, 0);
