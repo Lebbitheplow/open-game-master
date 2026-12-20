@@ -441,6 +441,8 @@ test("a miss told on an attack the engine refused is caught: no attack was rolle
     result: { attacker: "Kara", target: "Goblin 1", rolled: 6, vsAc: 13, hit: false },
   };
   assert.deepEqual(rule([about("miss", "goblin")], [refused, missed], live), []);
+  // The rewrite is told what to tell instead of the shot.
+  assert.match(found[0].detail, /could not be made.*no hit and no miss$/);
 });
 
 // A spell that asks a save answers no hit or miss, so a refusal before it

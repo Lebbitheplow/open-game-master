@@ -714,8 +714,16 @@ export function ruleClaims(claims: readonly NarrationClaim[], outcomes: Resolved
         // never happened ("Ein Pfeil pfeift durch die Luft, aber das Goblin
         // weicht aus" after the crossbow was refused, play-test 2026-12-18),
         // as a hit told on it is a blow that never landed.
+        // The rewrite is told what to tell in its place. Told the refused
+        // shot had MISSED, the play-test's narrator turned the hit into a
+        // dodge, and a rewrite that still resolves the shot either way
+        // leaves the sentence to be cut from the story.
         if (attack.refused) {
-          add({ kind: claim.kind, detail: `the attack on ${attack.display} was refused and nothing was rolled, but the narration resolves one`, clause: claim.quote });
+          add({
+            kind: claim.kind,
+            detail: `the attack on ${attack.display} was refused and nothing was rolled, but the narration resolves one; tell that it could not be made, for the reason its tool result gives, with no hit and no miss`,
+            clause: claim.quote,
+          });
           break;
         }
         if (attack.ambiguous) {
