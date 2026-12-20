@@ -133,10 +133,20 @@ function agentUserIds(campaignId: string): string[] {
 // window opened. Null when there is no narration to answer yet.
 function windowFor(campaignId: string): { since: number; openedAt: number } | null {
   const narration = getLatestDmMessage(campaignId);
-  if (!narration) {
-    return null;
-  }
   const readSeq = memory(campaignId).readSeq;
+  if (!narration) {
+    // No narration yet: the table's first turn halted (a backend timeout on
+    // the opening, play test 2026-12-20) and wrote only its notice. The
+    // first post is never held (isFirstAction), but every post after it was,
+    // with no window to gather in, so nothing ever fired and the table sat
+    // silent until Retry. The window opens after what the halted turn read,
+    // or at the start of the transcript, from the newest notice.
+    const notice = getDatabase()
+      .prepare(`SELECT created_at AS createdAt FROM campaign_messages WHERE campaign_id = ? AND author_type = 'system' ORDER BY seq DESC LIMIT 1`)
+      .get(campaignId) as { createdAt: string } | undefined;
+    const noticedAt = notice ? new Date(notice.createdAt).getTime() : 0;
+    return { since: readSeq ?? 0, openedAt: Number.isFinite(noticedAt) ? noticedAt : 0 };
+  }
   // A break taken since the narration spent none of the table's time: the
   // clock counts from the latest Resume when that came later.
   const resumed = Number((latestEventOfType(campaignId, ["table_resumed"])?.payload as { at?: unknown } | null)?.at);
