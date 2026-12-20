@@ -10,6 +10,7 @@ import { lineNamed, linesNamed, magicItemBonus, usedAsName, type RowItem } from 
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { gearWeaponFor } from "@/lib/srd/gear-weapons";
+import { isKeepsake } from "@/lib/srd/keepsakes";
 
 // Pure consumable knowledge for the use_item tool: healing potion tiers,
 // generic consumable detection, and ammunition lookup. Database-free so
@@ -62,6 +63,13 @@ const USED_UP: readonly ItemTag[] = ["potion", "healing_potion", "scroll"];
 export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolError | null {
   const tags = itemTags(item);
   const own = item.identified === false ? undefined : item.gear;
+  // A background's keepsake (the Entertainer's favor of an admirer) is in no
+  // table, and a name no table knows was spent like a potion: it is kept
+  // (src/lib/srd/keepsakes.ts, issue 1480). Only here: a lucky charm bought
+  // at a market is still goods no list has, and the purchase asks what it is.
+  if (!tags.length && isKeepsake(item.name)) {
+    return { error: "it is a keepsake, kept and never used up, with no rules of its own. Narrate it without use_item.", retry: true };
+  }
   if (tags.includes("kept")) {
     return { error: tags.includes("water")
       ? "a waterskin is drunk from and refilled, never used up; narrate the drink without use_item."

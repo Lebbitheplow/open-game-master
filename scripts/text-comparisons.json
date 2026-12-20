@@ -455,7 +455,7 @@
     "app/api/campaigns/join/preview/route.ts#toUpperCase": [["key",1,"join code"]],
     "app/api/campaigns/join/route.ts#toUpperCase": [["key",1,"invite code"]],
     "app/api/characters/import/route.ts#str-includes": [["english-source",1,"ODM's own parse error line"]],
-    "app/api/content/[kind]/[slug]/route.ts#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["english-source",6,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
+    "app/api/content/[kind]/[slug]/route.ts#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["english-source",6,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "app/api/content/[kind]/[slug]/route.ts#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/content/[kind]/route.ts#str-case": [["key",11,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/content/[kind]/route.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -2660,6 +2660,7 @@
     "lib/rulebook/catalog-rows.ts#RegExp i": [["english-source",1,"the bundled SRD rulebook's own Markdown (bundled data)"]],
     "lib/rulebook/catalog-rows.ts#[a-z]": [["english-source",1,"the bundled SRD rulebook's own Markdown (bundled data)"]],
     "lib/rulebook/catalog-rows.ts#re-word": [["english-source",9,"the bundled SRD rulebook's own Markdown (bundled data)"]],
+    "lib/rulebook/catalog-rows.ts#str-eq": [["key",2,"the rulebook's own page ids (adventuring-gear, tools)"]],
     "lib/rulebook/catalog-rows.ts#toLowerCase": [["english-source",8,"the bundled SRD rulebook's own Markdown (bundled data)"]],
     "lib/rulebook/crosswalk.ts#[a-z]": [["display",2,"engine keys shown as words"]],
     "lib/rulebook/crosswalk.ts#str-eq": [
