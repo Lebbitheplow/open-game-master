@@ -624,6 +624,20 @@ function soleHeroAddressed(actor: string, party: ReadonlyMap<string, string>): s
   return party.size === 1 && SECOND_PERSON.has(textKey(actor)) ? [...party.keys()][0] : null;
 }
 
+// Whether the quote gives the figure as experience points ("je 25
+// Erfahrungspunkte", "40 XP", "30 points d'expérience"): a reward, never
+// damage or healing. At a German table Qwen3.6-35B as the reader filed "Die
+// Gruppe erhält je 25 Erfahrungspunkte" as 25 healing, no roll had healed 25,
+// and the sentence was cut from the story (play test 2026-12-20). The words
+// are the reward's name in the table languages and English, up to two words
+// after the figure; a figure of harm in the same quote is still read.
+const EXPERIENCE_WORDS = "(?:ep|xp|exp|px)(?!\\p{L})";
+const EXPERIENCE_STEMS = "(?:erfahrung|experien|expérien)";
+export function experienceFigure(quote: string, value: number): boolean {
+  const after = new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s*){0,2}?(?:${EXPERIENCE_STEMS}|${EXPERIENCE_WORDS})`, "iu");
+  return after.test(quote);
+}
+
 // The claims that may act: shaped as their kind, asked for, quoting the
 // narration word for word, and naming only refs, spells, skills and
 // abilities the engine knows. Anything else is dropped, so an invented
@@ -679,6 +693,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
+        if (!experienceFigure(claim.quote, claim.value)) {
+          kept.push(claim);
+        }
+        break;
       case "fight_start":
       case "aside":
         kept.push(claim);
