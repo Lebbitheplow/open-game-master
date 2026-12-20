@@ -316,8 +316,9 @@ the sky.
 `prepared_maps.ambient` gain an `outdoors` flag (default true for generated
 outdoor themes, false for dungeons and interiors). For outdoor maps the
 effective ambient is derived from the hour at deploy and updated by
-`clock_changed`: night is dark, dusk and dawn dim, day bright, overcast
-caps at dim, storm at dim with a lightning flash FX every 20 to 60 seconds.
+`clock_changed`: night is dark, dusk and dawn dim, day bright, a fog or a
+storm caps at dim (an overcast day stays bright, as the SRD's gloomy days
+are), the storm with a lightning flash FX every 20 to 60 seconds.
 Indoor maps keep their authored ambient. The vision engine reads the
 effective ambient, so darkvision matters at night outdoors. Test:
 `scripts/test-ambient-by-hour.mjs`.
