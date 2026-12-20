@@ -22,6 +22,7 @@ import { canAct } from "@/lib/dm/can-act";
 import { aiPlaysSheet, borrowerNow } from "@/lib/dm/companion-command";
 import { gearLeaving, lentGearRefusal } from "@/lib/lent-character-logic";
 import { claimedBy } from "@/lib/dm/narration-slot";
+import { releasesReadiedOffTurn } from "@/lib/dm/held-turn";
 import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -477,6 +478,13 @@ export function characterCallUnasked(
 // ended. Play-test 2026-12-19: a solo hero's one attack, sent twice with
 // endTurn, played two of her turns and the goblin's between them. Null
 // otherwise, and for a character the AI plays.
+//
+// Nor while they hold what they readied on the turn that ended: its release
+// is their player's word already given, made off their turn with their
+// reaction by these same tools while the enemies handed on take their turns
+// (held-turn.ts releasesReadiedOffTurn), and the release's own door refuses
+// any other action and a second release. Held here, a solo hero's readied
+// strike was refused as a new turn and lapsed unused when that turn began.
 function turnCameRound(campaignId: string, turn: Partial<Pick<DmTurn, "id" | "resolvedCharacterIds">>): CharacterSheet | null {
   const encounter = getActiveEncounter(campaignId);
   if (!turn.id || !encounter?.orderReady || encounter.kind === "scene" || encounter.legendary.handoff?.turnId !== turn.id) {
@@ -487,7 +495,10 @@ function turnCameRound(campaignId: string, turn: Partial<Pick<DmTurn, "id" | "re
     return null;
   }
   const sheet = getSheetById(current.characterId);
-  return sheet && !aiPlaysSheet(getCampaignById(campaignId), sheet) ? sheet : null;
+  if (!sheet || aiPlaysSheet(getCampaignById(campaignId), sheet) || releasesReadiedOffTurn(encounter, sheet)) {
+    return null;
+  }
+  return sheet;
 }
 
 // Whether this person wrote any of the lines the GM's turn answers, table
