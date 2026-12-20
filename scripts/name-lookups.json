@@ -181,6 +181,7 @@
     "lib/roll-parts.ts#partial": [["parse",8,"the sentence the engine wrote for a roll stored before its parts (issue #1064), read for those rolls alone: its skill, its ability, what a save was against, the weapon its label opens with, its marks and the ambush it was rolled for"]],
     "lib/srd/barding.ts#whole": [["key",1,"the one word barding against each word of a carried row, both through textKey, to tell a suit made for a mount; the suit itself is then found by its whole name (armorNamed)"]],
     "lib/dm/party-npcs-fight.ts#whole": [["key",1,"an NPC's stored place against the party's current place, both written by the server, to field only who is where the fight is: no record a person named"]],
+    "lib/dm/agent-turn.ts#whole": [["key",1,"the players' words of the exchange by the character id that wrote them, against the caster id the reader's cast claim carries (readAgentNarration): ids on both sides, no record a text names"]],
     "lib/dm/party-npcs-fight.ts#fallback": [["key",1,"an NPC's last fight row by id, else the row it was carried from: no record a person named"]],
     "lib/dm/npc-state-logic.ts#partial": [["key",1,"a stored state field against the sheet's own fixed values (custody, restraint, condition): no record a person named"]],
     "lib/dm/npc-state-logic.ts#keyed": [["identity",1,"a prisoner's keeper by whole name or alias through textKey; a keeper not on the roster is a hero of the party"]],

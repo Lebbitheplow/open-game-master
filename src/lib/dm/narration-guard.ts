@@ -148,6 +148,16 @@ async function readNarration(
   };
 }
 
+// Whether a cast the reader filed is told in no word of casting, nor of the
+// spell's own name in English or as the table's language prints it
+// (cast-words-logic.ts): such a passage casts nothing, for the storyteller's
+// narration and for an agent program's (agent-turn.ts).
+export function castUntold(campaign: Campaign, entry: Contradiction): boolean {
+  const named = entry.cast?.spell ?? "";
+  const language = campaign.gameSettings.tableLanguage;
+  return entry.kind === "spell" && castInWords(entry.clause, named, language, named ? contentName("spells", named, localeOfTableLanguage(language)) : "") === false;
+}
+
 // A false handoff must not be persisted even when it was all the model
 // wrote. Finalization still shows the real rolls/results when prose is empty.
 function cutHandOff(turn: DmTurn, quotes: readonly string[]): void {
@@ -256,9 +266,7 @@ export async function enforceEngineBoundary(
     // for, whatever the reader filed for it (cast-words-logic.ts): rewritten
     // or cut, it took a found heirloom out of the story. A spell the player
     // asked for is cast above however the prose tells it.
-    const named = entry.cast?.spell ?? "";
-    const language = campaign.gameSettings.tableLanguage;
-    if (!cast && entry.kind === "spell" && castInWords(entry.clause, named, language, named ? contentName("spells", named, localeOfTableLanguage(language)) : "") === false) {
+    if (!cast && castUntold(campaign, entry)) {
       console.warn(`[engine-boundary] turn ${turn.id}: a cast read in words of no casting, left standing (${entry.detail})`);
       continue;
     }

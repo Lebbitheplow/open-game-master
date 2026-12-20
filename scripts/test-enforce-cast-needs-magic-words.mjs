@@ -68,6 +68,27 @@ await test("A cast told by the spell's own name in the table's language is still
   assert.equal(message?.content, rewrite);
 });
 
+// An agent program in the GM's seat has its narration read by the same
+// reader, and a contradiction is refused back to it with "resolve the action
+// with its tool first": a search read as a spell has no tool to resolve.
+await test("An agent program's narration is not refused for a cast no word tells, and is for one its player asked for", async () => {
+  const { readAgentNarration } = await import("../src/lib/dm/agent-turn.ts");
+  const campaigns = await import("../src/lib/db/campaigns.ts");
+  const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+  const campaign = () => campaigns.getCampaignById(world.campaignId);
+  const cast = (quote) => [{ kind: "cast", caster: sera.id, spell: "Detect Thoughts", quote }];
+  const search = "Sera durchsucht die Kisten im Lager und findet unter altem Sackleinen die Karte des Händlers.";
+  model.claims([cast(search)]);
+  assert.equal((await readAgentNarration(campaign(), search + AFTER)).problem, null, "a search read as a spell was refused");
+  const told = "Sera wirkt einen Zauber und liest die Gedanken des Wächters am Lagertor.";
+  model.claims([cast(told)]);
+  assert.match((await readAgentNarration(campaign(), told + AFTER)).problem ?? "", /Sera casts Detect Thoughts/, "a cast told in words of casting is still refused");
+  insertCampaignMessage({ campaignId: world.campaignId, seq: campaigns.allocateSeq(world.campaignId), authorType: "player", userId: sera.userId, characterId: sera.id, content: "I cast Detect Thoughts on the guard at the gate." });
+  const stare = "Sera sieht dem Wächter am Lagertor lange in die Augen, bis er unruhig den Blick senkt.";
+  model.claims([cast(stare)]);
+  assert.match((await readAgentNarration(campaign(), stare + AFTER)).problem ?? "", /Sera casts Detect Thoughts/, "the spell her player asked for was told with no cast behind it");
+});
+
 await test("The reading: words of casting or of the spell's name, by language", () => {
   assert.equal(castInWords(FOUND, "Detect Thoughts", "german"), false);
   assert.equal(castInWords("Sera murmelt eine Formel.", "Detect Thoughts", "german"), true);
