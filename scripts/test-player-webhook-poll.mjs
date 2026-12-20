@@ -116,6 +116,9 @@ try {
           const snapshot = ++reads <= 2 ? ${JSON.stringify({...JSON.parse(JSON.stringify({campaignId:"table-a",characterId:"hero-a",seq:7,lifecycle:"active",busy:false,opportunities:[{opportunityId:"turn:act",type:"turn_started",phase:"act"}]}))})}
             : { campaignId: "table-a", characterId: "hero-a", seq: 8, lifecycle: "ended", busy: false, opportunities: [] };
           result = { content: [{ type: "text", text: JSON.stringify(snapshot) }] };
+        } else if (body.params.name === "odm_unsubscribe_player_webhook") {
+          assert.equal(body.params.arguments.subscriptionId, "seat-a");
+          result = { content: [{ type: "text", text: JSON.stringify({ removed: true }) }] };
         } else {
           assert.equal(body.params.name, "odm_list_player_webhooks");
           const subscriptions = process.env.OGM_TEST_WRONG_SEAT ? [] : [${JSON.stringify(seat)}];
@@ -160,6 +163,13 @@ try {
   assert.match(revoked.stderr, /no longer accepts this polling seat/);
   assert.equal(existsSync(path.join(dir, "correct-seat", "receiver.lock")), false);
   assert.doesNotMatch(revoked.stdout + revoked.stderr, /fixture-token/);
+  // The seat followed the player to a new hero and the config was edited to
+  // match: the saved seat is still the one to remove.
+  writeFileSync(configPath, JSON.stringify({ ...config, characterId: "hero-b", stateDirectory: "correct-seat", authCommand: [process.execPath, helperPath] }));
+  const removed = spawnSync(process.execPath, ["--import", pathToFileURL(mockPath).href, cli, "--unsubscribe", configPath], { encoding: "utf8", timeout: 15000 });
+  assert.equal(removed.status, 0, removed.stderr);
+  assert.match(removed.stdout, /Player subscription removed/);
+  assert.equal(existsSync(path.join(dir, "correct-seat", "subscription.json")), false);
   console.log("Player polling passed: CLI seat selection, outbound-only turn, wake guards and restart.");
 } finally {
   rmSync(dir, { recursive: true, force: true });

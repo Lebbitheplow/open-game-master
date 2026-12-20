@@ -243,7 +243,9 @@ try {
       await subscribe();
       console.log("Start --listen.");
     } else if (mode === "--unsubscribe") {
-      const subscription = savedSubscription();
+      // Read as saved, not checked against the config: a receiver whose
+      // address changed (a new tunnel) is told to unsubscribe the old one.
+      const subscription = JSON.parse(readFileSync(subscriptionFile, "utf8"));
       await tool("odm_unsubscribe_player_webhook", { subscriptionId: subscription.id });
       unlinkSync(subscriptionFile);
       // Leave the local ledger for inspecting any uncertain submissions.
