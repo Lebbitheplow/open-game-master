@@ -773,6 +773,21 @@ test("a hit the prose lands on the hero after the enemy's recorded swing missed 
   assert.deepEqual(rule([about("miss", "jason")], [guardMissedJason], guardFight), [], "the miss told as a miss stands");
 });
 
+// Play test 2026-12-19: move_token's walk drew an opportunity attack, which
+// the server rolled and returned as a line; the prose told the miss, and the
+// guard asked for a correction of "no attack on Lament Greaves was rolled".
+test("an opportunity attack a walk drew is a blow rolled on the walker", () => {
+  const fight = { ...guardFight, party: [{ id: "lament-sheet", name: "Lament Greaves" }] };
+  const walked = {
+    name: "move_token",
+    args: { token: "Lament Greaves", x: 15, y: 9 },
+    result: { ok: true, opportunityAttacks: ["Rogue Guard takes an opportunity attack as Lament Greaves pulls away and misses (8 vs AC 19)."], opportunityNote: "The server already rolled and applied these; narrate them." },
+  };
+  const outcomes = guardOutcomes(conversationOf([walked]), fight, "english");
+  const claims = [about("miss", "lament greaves", "The guard's blade whistles past Lament as he pulls back.")];
+  assert.equal(unrolledBlow(claims, outcomes), null, "the rolled opportunity attack reads as a blow nobody rolled");
+});
+
 test("an enemy's blow on the hero with no enemy call this turn is a blow the prose alone resolved, and its correction sends the model to enemy_attack", () => {
   const outcomes = guardOutcomes(conversationOf([outRefused]), guardFight, "english");
   const claims = [about("hit", "jason", "The guard's blade catches you for 6 damage.")];

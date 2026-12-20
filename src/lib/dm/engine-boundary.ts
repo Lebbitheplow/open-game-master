@@ -418,6 +418,9 @@ function walkTargets(value: unknown, into: Set<string>, language: TableLanguage)
   }
 }
 
+// The walker an opportunity attack's line names, in the server's own words.
+const OPPORTUNITY_WALKER = / takes an opportunity attack as (.+?) pulls away\b/;
+
 // Tools whose refusal means a blow never landed on the enemy they named.
 const ATTACK_TOOLS = new Set(["pc_attack", "cast_at_enemy", "pet_attack"]);
 
@@ -479,6 +482,18 @@ export function resolveOutcomes(
     }
     walkCreatures(result, creatures, language);
     walkTargets(result, targeted, language);
+    // An opportunity attack a walk drew is said as a line, not a record
+    // (opportunity.ts: "Goblin 1 takes an opportunity attack as Lament
+    // Greaves pulls away and misses (8 vs AC 19)."): the walker it struck at
+    // was touched, and the prose telling it is no blow nobody rolled (play
+    // test 2026-12-19, a correction asked for a miss the server had rolled).
+    for (const line of Array.isArray(result.opportunityAttacks) ? result.opportunityAttacks : []) {
+      const walker = typeof line === "string" ? OPPORTUNITY_WALKER.exec(line)?.[1] : undefined;
+      const key = walker ? normalizeCreatureName(walker, language) : "";
+      if (key.length >= 3) {
+        targeted.add(key);
+      }
+    }
 
     if (typeof result.hit === "boolean") {
       const display =
