@@ -895,9 +895,9 @@ await test("a forced march (travel for ten hours at a normal pace): the saves co
   const { world, heroes: [aria] } = await table([fighter("Aria")]);
   // Setting out at six, so no dawn comes on the road.
   await morning(world);
-  // The ninth hour's d20 (a 2 fails DC 11), then the tenth's (an 18 makes
-  // DC 12).
-  const { out, made } = await rolled(world, [2, 18], () => steadySky(() => world.invoke("travel", { hours: 10, pace: "normal", characterIds: [aria.id] })));
+  // The ninth hour's d20 (an 18 makes DC 11), then the tenth's (a 2 fails
+  // DC 12): a ninth hour failed halts the march before the tenth.
+  const { out, made } = await rolled(world, [18, 2], () => steadySky(() => world.invoke("travel", { hours: 10, pace: "normal", characterIds: [aria.id] })));
   assert.deepEqual(kinds(made), ["saving_throw", "saving_throw"]);
   const march = { say: "at_hour", from: engine("forced_march", "forced march"), who: asSheet(aria), sheet: aria, turn: out.turnId };
   holdsSave(made[0], {

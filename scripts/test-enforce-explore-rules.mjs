@@ -217,7 +217,11 @@ await test("Travel reports the miles covered (4, 3 or 2 an hour, half in difficu
   assert.equal(fast.result.miles, 24);
   // A long march can roll new weather; the rough leg is measured in clear air.
   await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  // Its last four hours are past the day's 8: their saves hold, so no failed
+  // one halts the leg short of its miles.
+  world.dice(20, 20, 20, 20);
   const rough = await world.invoke("travel", { hours: 6, pace: "normal", terrain: "difficult", characterIds: [walker.id] });
+  world.clearDice();
   assert.equal(rough.result.miles, 9);
   await at(8);
   const before = clockOf(world);

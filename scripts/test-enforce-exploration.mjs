@@ -31,17 +31,17 @@ const savesOf = (id) =>
 // A clear, mild sky, so the weather adds nothing a case did not ask for.
 await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
 
-await test("A 12-hour march is four forced-march hours: four Constitution saves at DC 11, 12, 13 and 14, each failure a level of exhaustion.", async () => {
-  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
-  // Set out at six in the morning: a march that crossed a dawn would roll a
-  // new sky, and a cold one adds its own saves to the count.
+// A 12-hour march, set out at six in the morning: a march that crossed a
+// dawn would roll a new sky, and a cold one adds its own saves to the count.
+// A leg of four hours or more rolls a new sky too (src/lib/dm/sky.ts), and a
+// frigid or hot one adds an exposure save for every hour on the road. Its
+// rolls come from Math.random: 0.5 keeps the clear sky with no drift.
+const twelveHours = async (walker, faces) => {
   const { getClock: clockNow, setClockInstant: setInstant } = await import("../src/lib/db/clock.ts");
   setInstant(world.campaignId, (Math.floor(clockNow(world.campaignId).instant / 1440) + 1) * 1440 + 6 * 60);
   await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
-  world.dice(1, 1, 1, 1);
-  // A leg of four hours or more rolls a new sky too (src/lib/dm/sky.ts), and
-  // a frigid or hot one adds an exposure save for every hour on the road.
-  // Its rolls come from Math.random: 0.5 keeps the clear sky with no drift.
+  const start = clockNow(world.campaignId).instant;
+  world.dice(...faces);
   const random = Math.random;
   Math.random = () => 0.5;
   let out;
@@ -52,8 +52,59 @@ await test("A 12-hour march is four forced-march hours: four Constitution saves 
   }
   world.clearDice();
   assert.equal(out.ok, true, out.error);
+  return { out, minutes: clockNow(world.campaignId).instant - start };
+};
+
+await test("A 12-hour march is four forced-march hours: four Constitution saves at DC 11, 12, 13 and 14, and a failure at the last is a level of exhaustion.", async () => {
+  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const { out, minutes } = await twelveHours(walker, [20, 20, 20, 1]);
   assert.deepEqual(savesOf(walker.id), [11, 12, 13, 14]);
-  assert.equal(world.sheet(walker.id).exhaustion, 4);
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
+  assert.equal(minutes, 12 * 60);
+  assert.equal(out.result.halted, undefined, "the road was done: nothing was left to halt");
+});
+
+// Rolled all at once, one "we push on" was seven saves in a row and a hero
+// dead of exhaustion with no chance to stop (play-test 2026-12-19). A table
+// rolls the ninth hour, and the players stop when it goes badly.
+await test("A forced march halts at the first hour a save is failed: the hours marched pass, one level of exhaustion is gained, and the hours left wait on the players.", async () => {
+  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const { out, minutes } = await twelveHours(walker, [20, 1, 1, 1]);
+  assert.deepEqual(savesOf(walker.id), [11, 12], "the eleventh and twelfth hours were never marched");
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
+  assert.equal(minutes, 10 * 60, "the clock moves the ten hours marched");
+  assert.equal(out.result.halted, true, JSON.stringify(out.result));
+  assert.equal(out.result.hours, 10);
+  assert.equal(out.result.hoursAsked, 12);
+  assert.equal(out.result.forcedMarchHours, 2);
+  // 24 miles for the day's 8 hours and 3 for each hour past it.
+  assert.equal(out.result.miles, 30);
+  assert.match(out.result.note, /^Forced march halted: at hour 10 of the day's march \(DC 12\)/);
+  assert.match(out.result.note, /after 10 of the 12 hours asked for: 2 hours of the road are left/);
+  // Pushing on from there counts the day's hours on: the eleventh, at DC 13.
+  world.dice(20, 20);
+  const on = await world.invoke("travel", { hours: 2, pace: "normal", characterIds: [walker.id] });
+  world.clearDice();
+  assert.equal(on.ok, true, on.error);
+  assert.deepEqual(savesOf(walker.id), [11, 12, 13, 14]);
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
+});
+
+// One at 0 hit points is carried: the road's hours roll their death saves,
+// and no hour of it is theirs to march.
+await test("A traveller carried at 0 hit points rolls no forced-march save.", async () => {
+  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const carried = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  world.patch(carried.id, { currentHp: 0, deathSaves: { successes: 3, failures: 0, stable: true, dead: false } });
+  const { getClock: clockNow, setClockInstant: setInstant } = await import("../src/lib/db/clock.ts");
+  setInstant(world.campaignId, (Math.floor(clockNow(world.campaignId).instant / 1440) + 1) * 1440 + 6 * 60);
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  world.dice(20);
+  const out = await world.invoke("travel", { hours: 9, pace: "normal", characterIds: [walker.id, carried.id] });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(savesOf(walker.id), [11]);
+  assert.deepEqual(savesOf(carried.id), [], "the one carried rolled a forced-march save");
 });
 
 // A march that named no one at the table found out only on its forced
@@ -130,7 +181,8 @@ await test("Hours ridden aboard add nothing to the day's march and are no halt i
   const last = await steadySky(async () => {
     await world.invoke("travel", { hours: 6, pace: "normal", characterIds: [walker.id] });
     await world.invoke("travel", { hours: 9, pace: "normal", aboard: "carriage", characterIds: [walker.id] });
-    world.dice(1, 1);
+    // The ninth hour holds and the tenth, the leg's last, does not.
+    world.dice(20, 1);
     try {
       return await world.invoke("travel", { hours: 4, pace: "normal", characterIds: [walker.id] });
     } finally {
@@ -140,7 +192,7 @@ await test("Hours ridden aboard add nothing to the day's march and are no halt i
   assert.equal(last.ok, true, last.error);
   assert.equal(last.result.forcedMarch, true, JSON.stringify(last.result));
   assert.deepEqual(savesOf(walker.id), [11, 12]);
-  assert.equal(world.sheet(walker.id).exhaustion, 2);
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
   // The clock keeps the ride as a carried leg (src/lib/dm/march-state.ts).
   assert.deepEqual(clockNow(world.campaignId).marched.filter((leg) => leg.ids.includes(walker.id)).map((leg) => leg.carried === true), [false, true, false]);
 });
