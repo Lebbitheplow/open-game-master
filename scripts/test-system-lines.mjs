@@ -90,4 +90,18 @@ test("a French table reads the clock, a death save, a split party and a fall fro
   assert.equal(said(lines[12]), "Riding Horse s’effondre et Bram tombe avec sa monture.");
 });
 
+// Play-test 2026-12-18: once a halted turn was retried, its notice stayed in
+// the chronicle as a plain system line, all English at a German table.
+test("a halted turn's notice, once retried, reads in the table's language, and in English as written", () => {
+  const notice = "The GM ran into a problem: The model began repeating the same long passage, so generation was stopped. Retry the turn.";
+  assert.equal(translateSystemNote(en, notice), notice);
+  const french = translateSystemNote(fr, notice);
+  assert.doesNotMatch(french, /ran into a problem|began repeating/, french);
+  assert.match(french, /MJ/);
+  // A reason no catalog carries is shown as written behind the translated lead.
+  const odd = translateSystemNote(fr, "The GM ran into a problem: something odd.");
+  assert.doesNotMatch(odd, /ran into a problem/);
+  assert.match(odd, /something odd\./);
+});
+
 console.log(`system lines: ${passed} checks passed`);
