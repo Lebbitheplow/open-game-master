@@ -2217,6 +2217,7 @@
     "lib/dm/rest-logic.ts#str-startsWith": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/rest-logic.ts#toLowerCase": [["key",3,"condition labels (engine vocabulary)"]],
     "lib/dm/rest-logic.ts#re-word": [["key",1,"the engine's own recovery condition label"]],
+    "lib/dm/rest-tools.ts#str-eq": [["key",1,"a sheet audit row's own actor (player), engine vocabulary: a spend the player made on their sheet (spendHitDiceInWords)"]],
     "lib/dm/rest-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/retry-turn-logic.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",6,"chat message roles and the context trace's block ids (protocol)"]],
     "lib/dm/roll-about.ts#str-list": [["key",5,"fixed choices a check or a save names (tool enums)"]],

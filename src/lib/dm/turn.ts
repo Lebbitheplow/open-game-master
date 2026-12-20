@@ -4387,7 +4387,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // Hit dice a player named in words inside the short rest just taken,
     // which the turn did not spend (rest-tools.ts spendHitDiceInWords).
     if (turn.actor === "ai") {
-      for (const row of spendHitDiceInWords(campaign, turn.id)) {
+      for (const row of spendHitDiceInWords(campaign, turn, context.realDiceUserIds)) {
         console.warn(`[dm-turn] turn ${turn.id}: ${row.name}'s player named ${row.diceSpent} hit dice and nothing spent them; spent at the turn's end (${row.hp}).`);
       }
     }

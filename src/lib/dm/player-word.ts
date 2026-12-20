@@ -339,16 +339,25 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
   }
 }
 
+// When the character's player first spoke since the DM last did, or null.
+// `until`: when the DM turn asking began (ownWordsSinceDm).
+export function firstWordThisTurnAt(campaignId: string, characterId: string, until?: string): string | null {
+  return ownWordsSinceDm(campaignId, characterId, until)[0]?.createdAt ?? null;
+}
+
+// The DM's last narration, with when it was posted, or null: what a player's
+// answer since then answers (rest-tools.ts spendHitDiceInWords).
+export function lastNarration(campaignId: string): { content: string; createdAt: string } | null {
+  const messages = listRecentMessages(campaignId, 50);
+  const last = messages[messages.findLastIndex(isNarration)];
+  return last ? { content: last.content, createdAt: last.createdAt } : null;
+}
+
 // What the character's player wrote since the DM last spoke, table talk
 // aside: the words a turn's end may be read from (src/lib/dm/claims.ts
 // readTurnEndInWords).
-// When the character's player first spoke since the DM last did, or null.
-export function firstWordThisTurnAt(campaignId: string, characterId: string): string | null {
-  return ownWordsSinceDm(campaignId, characterId)[0]?.createdAt ?? null;
-}
-
-export function wordsThisTurn(campaignId: string, characterId: string): string {
-  return ownWordsSinceDm(campaignId, characterId)
+export function wordsThisTurn(campaignId: string, characterId: string, until?: string): string {
+  return ownWordsSinceDm(campaignId, characterId, until)
     .map((message) => message.content)
     .join("\n\n");
 }

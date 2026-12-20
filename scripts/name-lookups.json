@@ -2463,7 +2463,7 @@
     "lib/dm/rest-logic.ts#whole": [["identity",2,"a condition by whole name"],["key",1,"a resource by its recovering marker"]],
     "lib/dm/rest-logic.ts#whole-single": [["identity",1,"concentration, spells, downtime subjects, relationships, trade lines and zones by textKey (zoneKey is textKey plus ODM's English spell aliases) or normalizeName; turn and order keys"]],
     "lib/dm/rest-tools.ts#bypass": [["identity",1,"an attuned line by its whole own name"]],
-    "lib/dm/rest-tools.ts#partial": [["identity",1,"an attuned line by its whole own name"]],
+    "lib/dm/rest-tools.ts#partial": [["identity",1,"an attuned line by its whole own name"],["search",1,"the first names of the rest of the party, each the first word of their own sheet's name, handed to hitDiceInWords so a sentence that names one spends none of the speaker's hit dice (spendHitDiceInWords); no record is chosen by it"]],
     "lib/dm/retry-turn-logic.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"a halted call's signature in its own text"]],
     "lib/dm/return-wear-logic.ts#keyed": [["key",2,"a wear's slots spent, by the key the sheet files them under (\"3\", or \"pact\")"]],
     "lib/dm/return-wear-logic.ts#partial": [["key",1,"a stored wear's slot keys checked as slot levels"]],
