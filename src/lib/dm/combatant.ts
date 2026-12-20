@@ -13,6 +13,7 @@
 // Database reads only; nothing here publishes or writes, so the engine's
 // lowest layers (summon-store, companion-command, the damage paths) may ask.
 
+import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { getEnemy, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import {
@@ -109,7 +110,17 @@ export function resolveCombatant(campaignId: string, encounter: Encounter | null
     return sheetCombatant(encounter, getSheetById(named.id) ?? named);
   }
   const fallen = enemies.find((entry) => textKey(entry.displayName) === wanted);
-  return fallen && encounter ? enemyCombatant(encounter, fallen) : null;
+  if (fallen && encounter) {
+    return enemyCombatant(encounter, fallen);
+  }
+  // An id copied with one block left out (id-copy-logic.ts), when it can be
+  // only one enemy or character.
+  const copiedEnemies = encounter ? enemies.filter((entry) => idWithBlockDropped(trimmed, entry.id)) : [];
+  const copiedSheets = listSheets(campaignId).filter((entry) => idWithBlockDropped(trimmed, entry.id));
+  if (copiedEnemies.length + copiedSheets.length !== 1) {
+    return null;
+  }
+  return copiedEnemies.length && encounter ? enemyCombatant(encounter, copiedEnemies[0]) : sheetCombatant(encounter, copiedSheets[0]);
 }
 
 // Everyone in the fight's order, each once (a Thief's Reflexes second turn

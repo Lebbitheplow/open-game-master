@@ -69,6 +69,7 @@ import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/sw
 import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
+import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -92,12 +93,15 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
   if (direct && direct.encounterId === encounterId) {
     return direct;
   }
-  return (
-    listEnemies(encounterId).find(
-      (enemy) => textKey(enemy.displayName) === textKey(trimmed),
-    ) ?? null
-  );
+  const enemies = listEnemies(encounterId);
+  const named = enemies.find((enemy) => textKey(enemy.displayName) === textKey(trimmed));
+  if (named) {
+    return named;
+  }
+  const copied = enemies.filter((enemy) => idWithBlockDropped(trimmed, enemy.id));
+  return copied.length === 1 ? copied[0] : null;
 }
+
 
 // The refusal of an enemy ref resolveEnemyRef found nothing for, listing the
 // enemies still standing in the fight.
