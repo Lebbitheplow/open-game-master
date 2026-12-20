@@ -1406,6 +1406,9 @@ function handleEndTurn(
   if (!advanced) {
     return { error: "Nobody is left standing to take the next turn.", retry: true };
   }
+  if (advanced.ended) {
+    return { ok: true, encounterOver: true, note: "The fight ended as the turn passed on: there is no next turn. Narrate how it ended." };
+  }
   const next = encounter.order[encounter.turnIndex];
   const passed = advanced.enemiesPassed
     .map((enemyId) => resolveEnemyRef(encounter.id, enemyId))
@@ -1925,7 +1928,7 @@ function advancePointer(
     dyingPassed?: string[];
     rest?: { saves: string[]; landOn?: string };
   },
-): { enemiesPassed: string[]; wrapped: boolean; dyingPassed: string[] } | null {
+): { enemiesPassed: string[]; wrapped: boolean; dyingPassed: string[]; ended?: true } | null {
   const leaving = options?.leaving ?? (options?.rest ? undefined : encounter.order[encounter.turnIndex]);
   // A turn ending is past the reaction any hit still waits on: what waited
   // lands first, before the walk reads who can act (retort-wait.ts). Left
@@ -2203,6 +2206,13 @@ function advancePointer(
     const dying = [...new Set([...(rest?.dying ?? []), ...waits.dying])];
     encounter.legendary.rest = { ...(stop || rest?.wrap ? { wrap: true as const } : {}), ...(dying.length ? { dying } : {}) };
   }
+  // What the turns ending and starting did may have ended the fight (a
+  // banishing ray sent the last foe home at the caster's turn): nothing
+  // moves on and nobody is told a turn of it. Saved and walked on, the old
+  // copy set the fight running again (issue 1492).
+  if (getActiveEncounter(campaign.id)?.id !== encounter.id) {
+    return { enemiesPassed: [], wrapped: false, dyingPassed: [], ended: true };
+  }
   encounter.waitingSeq = latestSeq(campaign.id);
   saveEncounter(encounter);
   const landed = { order: [...encounter.order], turnIndex: next.turnIndex };
@@ -2256,6 +2266,7 @@ function advancePointer(
       enemiesPassed: [...handedOut, ...(after?.enemiesPassed ?? [])],
       wrapped: wraps || Boolean(after?.wrapped),
       dyingPassed: after?.dyingPassed ?? dyingPassed,
+      ...(after?.ended ? { ended: true as const } : {}),
     };
   }
   setInitiativeFloor(campaign, encounter);
@@ -2746,7 +2757,8 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
   if (!refreshFight(campaign, encounter)) {
     return;
   }
-  if (!advancePointer(campaign, encounter)) {
+  const moved = advancePointer(campaign, encounter);
+  if (!moved || moved.ended) {
     return;
   }
   // A turn the model resolved goes on at once, the backstop playing the
@@ -3280,8 +3292,12 @@ function passOwnTurn(campaign: Campaign, characterId: string): boolean {
   // again (idledOut). The pass below saves it.
   delete encounter.legendary.idle;
   const holder = turnHolder(campaign.id);
-  if (!advancePointer(campaign, encounter, { announce: endsTurnAnnounce(current) })) {
+  const moved = advancePointer(campaign, encounter, { announce: endsTurnAnnounce(current) });
+  if (!moved) {
     return false;
+  }
+  if (moved.ended) {
+    return true;
   }
   settleBackstopRiders(campaign, holder);
   // The death saves the pass rolled may have left nobody able to rise.
