@@ -119,7 +119,9 @@ function legacyRollDetail(t: T, kind: string, detail: string): string {
     const original = against?.[1] ?? detail;
     const weapon = contentName("weapons", original, t.locale);
     const named = weapon !== original ? weapon : contentName("spells", original, t.locale);
-    if (named !== original) return against ? t(against[2] === "vs" ? "{what} vs {target}" : "{what} on {target}", { what: named, target: against[3] }) : named;
+    if (named !== original || (against && kind !== "saving_throw")) {
+      return against ? t(against[2] === "vs" ? "{what} vs {target}" : "{what} on {target}", { what: named, target: against[3] }) : named;
+    }
   }
   return detail;
 }
