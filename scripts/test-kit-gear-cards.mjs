@@ -28,7 +28,7 @@ const { contentReadingData } = await import("../src/lib/content/published-readin
 const { textKey } = await import("../src/lib/language/text-logic.ts");
 const { srdBackgroundOptions, srdClassOptions } = await import("../src/lib/characters/options.ts");
 const { expandBackgroundGear } = await import("../src/lib/srd/gear-choices.ts");
-const { startingKitFor, kitNames } = await import("../src/lib/srd/starting-kit.ts");
+const { startingKitFor, kitNames, slotChoices } = await import("../src/lib/srd/starting-kit.ts");
 const { CLASS_KITS } = await import("../src/lib/srd/starting-kit-data.ts");
 const { GENRE_KITS } = await import("../src/lib/srd/genre-kits.ts");
 const { KEEPSAKE_NAMES } = await import("../src/lib/srd/keepsakes.ts");
@@ -105,6 +105,13 @@ await test("every item a bundled class or background kit hands out has a card", 
     for (const option of kit.lines.flatMap((line) => line.options)) {
       for (const item of option.items) {
         names.add(item.name);
+      }
+      // Every form a focus or an instrument line may come to, and every
+      // weapon a slot offers.
+      for (const slot of option.slots ?? []) {
+        for (const name of slotChoices(slot)) {
+          names.add(name);
+        }
       }
     }
   }

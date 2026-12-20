@@ -18,8 +18,10 @@
 export type KitItem = { name: string; qty: number };
 
 // What a slot may be filled with: the weapon table's simple or martial
-// weapons, their melee half, or a musical instrument.
-export type SlotFilter = "simple" | "simple-melee" | "martial" | "martial-melee" | "instrument";
+// weapons, their melee half, a musical instrument, or a spellcasting focus
+// of one kind.
+export type FocusFilter = "arcane-focus" | "druidic-focus" | "holy-symbol";
+export type SlotFilter = "simple" | "simple-melee" | "martial" | "martial-melee" | "instrument" | FocusFilter;
 
 export type KitSlot = {
   filter: SlotFilter;
@@ -95,10 +97,38 @@ export const INSTRUMENTS = [
   "Bagpipes", "Drum", "Dulcimer", "Flute", "Lute", "Lyre", "Horn", "Pan Flute", "Shawm", "Viol",
 ];
 
+// SRD 5.1, Adventuring Gear: the forms each kind of spellcasting focus is
+// sold in. A kit that gives "a druidic focus" leaves the form to the player
+// (issue 1480: a druid often carries the wooden staff, the arcane caster an
+// orb or a wand). `item` is the gear table's row (src/lib/srd/adventuring-
+// gear.ts), which prices, weighs and tags it; `form` is what the builder
+// calls it. The first is the form the kits gave before the pick, under the
+// same name, so a character saved before it carries what it always did.
+export const FOCUS_FORMS: Record<FocusFilter, ReadonlyArray<{ item: string; form: string }>> = {
+  "arcane-focus": [
+    { item: "Arcane Focus", form: "Crystal" },
+    { item: "Orb (arcane focus)", form: "Orb" },
+    { item: "Rod (arcane focus)", form: "Rod" },
+    { item: "Staff (arcane focus)", form: "Staff" },
+    { item: "Wand (arcane focus)", form: "Wand" },
+  ],
+  "druidic-focus": [
+    { item: "Druidic Focus", form: "Sprig of mistletoe or totem" },
+    { item: "Wooden Staff (druidic focus)", form: "Wooden staff" },
+    { item: "Yew Wand (druidic focus)", form: "Yew wand" },
+  ],
+  "holy-symbol": [
+    { item: "Holy Symbol", form: "Amulet" },
+    { item: "Emblem (holy symbol)", form: "Emblem" },
+    { item: "Reliquary (holy symbol)", form: "Reliquary" },
+  ],
+};
+
 const pack = (id: keyof typeof PACKS, label: string): KitOption => ({ label, items: PACKS[id] });
 const simple = (fallback: string): KitSlot => ({ filter: "simple", default: fallback });
 const simpleMelee = (fallback: string): KitSlot => ({ filter: "simple-melee", default: fallback });
 const martial = (fallback: string): KitSlot => ({ filter: "martial", default: fallback });
+const focus = (filter: FocusFilter): KitSlot => ({ filter, default: FOCUS_FORMS[filter][0].item });
 const bolts = [one("Light Crossbow"), one("Crossbow Bolts", 20)];
 
 export const CLASS_KITS: Record<string, ClassKit> = {
@@ -149,7 +179,7 @@ export const CLASS_KITS: Record<string, ClassKit> = {
         { label: "any simple weapon", items: [], slots: [simple("Spear")] },
       ] },
       { options: [pack("priest", "a priest's pack"), pack("explorer", "an explorer's pack")] },
-      fixed("a shield and a holy symbol", [one("Shield"), one("Holy Symbol")]),
+      fixed("a shield and a holy symbol", [one("Shield")], [focus("holy-symbol")]),
     ],
   },
   druid: {
@@ -163,8 +193,8 @@ export const CLASS_KITS: Record<string, ClassKit> = {
         { label: "a scimitar", items: [one("Scimitar")] },
         { label: "any simple melee weapon", items: [], slots: [simpleMelee("Club")] },
       ] },
-      fixed("leather armor, an explorer's pack and a druidic focus", [
-        one("Leather"), ...PACKS.explorer, one("Druidic Focus"),
+      fixed("leather armor, an explorer's pack and a druidic focus", [one("Leather"), ...PACKS.explorer], [
+        focus("druidic-focus"),
       ]),
     ],
   },
@@ -209,7 +239,7 @@ export const CLASS_KITS: Record<string, ClassKit> = {
         { label: "any simple melee weapon", items: [], slots: [simpleMelee("Mace")] },
       ] },
       { options: [pack("priest", "a priest's pack"), pack("explorer", "an explorer's pack")] },
-      fixed("chain mail and a holy symbol", [one("Chain Mail"), one("Holy Symbol")]),
+      fixed("chain mail and a holy symbol", [one("Chain Mail")], [focus("holy-symbol")]),
     ],
   },
   ranger: {
@@ -257,7 +287,7 @@ export const CLASS_KITS: Record<string, ClassKit> = {
       ] },
       { options: [
         { label: "a component pouch", items: [one("Component Pouch")] },
-        { label: "an arcane focus", items: [one("Arcane Focus")] },
+        { label: "an arcane focus", items: [], slots: [focus("arcane-focus")] },
       ] },
       { options: [pack("dungeoneer", "a dungeoneer's pack"), pack("explorer", "an explorer's pack")] },
       fixed("two daggers", [one("Dagger", 2)]),
@@ -272,7 +302,7 @@ export const CLASS_KITS: Record<string, ClassKit> = {
       ] },
       { options: [
         { label: "a component pouch", items: [one("Component Pouch")] },
-        { label: "an arcane focus", items: [one("Arcane Focus")] },
+        { label: "an arcane focus", items: [], slots: [focus("arcane-focus")] },
       ] },
       { options: [pack("scholar", "a scholar's pack"), pack("dungeoneer", "a dungeoneer's pack")] },
       fixed("leather armor, any simple weapon and two daggers", [one("Leather"), one("Dagger", 2)], [
@@ -289,7 +319,7 @@ export const CLASS_KITS: Record<string, ClassKit> = {
       ] },
       { options: [
         { label: "a component pouch", items: [one("Component Pouch")] },
-        { label: "an arcane focus", items: [one("Arcane Focus")] },
+        { label: "an arcane focus", items: [], slots: [focus("arcane-focus")] },
       ] },
       { options: [pack("scholar", "a scholar's pack"), pack("explorer", "an explorer's pack")] },
       fixed("a spellbook", [one("Spellbook")]),

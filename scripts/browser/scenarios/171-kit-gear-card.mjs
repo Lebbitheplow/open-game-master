@@ -9,7 +9,7 @@
 // handed both for the run and has them taken back after it.
 import { check, eventually, untilStill } from "../lib.mjs";
 
-export default {
+const scenario = {
   name: "kit-gear-card",
   viewports: ["desktop", "phone"],
   async run(t) {
@@ -61,3 +61,5 @@ export default {
     }
   },
 };
+
+export default scenario;

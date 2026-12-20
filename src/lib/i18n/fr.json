@@ -12567,7 +12567,17 @@
     "Honeycomb": "Rayon de miel",
     "Familiar": "Familier",
     "Animal companion": "Compagnon animal",
-    "Drake companion": "Compagnon drake"
+    "Drake companion": "Compagnon drake",
+    "a druidic focus": "un focaliseur druidique",
+    "a holy symbol": "un symbole sacré",
+    "Crystal": "Cristal",
+    "Orb": "Orbe",
+    "Amulet": "Amulette",
+    "Emblem": "Emblème",
+    "Reliquary": "Reliquaire",
+    "Sprig of mistletoe or totem": "Brin de gui ou totem",
+    "Wooden staff": "Bâton de bois",
+    "Yew wand": "Baguette d’if"
   },
   "contexts": {
     "Surface": {

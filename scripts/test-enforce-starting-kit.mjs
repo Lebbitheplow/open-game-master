@@ -21,6 +21,7 @@ const srd = await import("../src/lib/srd/index.ts");
 const { defaultArmor, armorNamed, isArmorProficient, matchArmor } = await import("../src/lib/srd/armor.ts");
 const { defaultLoadout, weaponNamed, isWeaponProficient, matchWeapon, SRD_WEAPONS } = await import("../src/lib/srd/weapons.ts");
 const kits = await import("../src/lib/srd/starting-kit.ts");
+const { gearPriceCopper } = await import("../src/lib/srd/adventuring-gear.ts");
 const { customClassOptions } = await import("../src/lib/characters/options.ts");
 
 // ---- the tables, against the SRD's text ----
@@ -55,12 +56,12 @@ const SRD_KITS = {
     [["Scale Mail"], ["Leather"], ["Chain Mail", "if:heavy-armor"]],
     [BOLTS, ["<simple>"]],
     [PRIEST, EXPLORER],
-    [["Shield", "Holy Symbol"]],
+    [["Shield", "<holy-symbol>"]],
   ],
   druid: [
     [["Wooden Shield"], ["<simple>"]],
     [["Scimitar"], ["<simple-melee>"]],
-    [["Leather", ...EXPLORER, "Druidic Focus"]],
+    [["Leather", ...EXPLORER, "<druidic-focus>"]],
   ],
   fighter: [
     [["Chain Mail"], ["Leather", "Longbow", "Arrows x20"]],
@@ -77,7 +78,7 @@ const SRD_KITS = {
     [["Shield", "<martial>"], ["<martial>", "<martial>"]],
     [["Javelin x5"], ["<simple-melee>"]],
     [PRIEST, EXPLORER],
-    [["Chain Mail", "Holy Symbol"]],
+    [["Chain Mail", "<holy-symbol>"]],
   ],
   ranger: [
     [["Scale Mail"], ["Leather"]],
@@ -93,19 +94,19 @@ const SRD_KITS = {
   ],
   sorcerer: [
     [BOLTS, ["<simple>"]],
-    [["Component Pouch"], ["Arcane Focus"]],
+    [["Component Pouch"], ["<arcane-focus>"]],
     [DUNGEONEER, EXPLORER],
     [["Dagger x2"]],
   ],
   warlock: [
     [BOLTS, ["<simple>"]],
-    [["Component Pouch"], ["Arcane Focus"]],
+    [["Component Pouch"], ["<arcane-focus>"]],
     [SCHOLAR, DUNGEONEER],
     [["Leather", "Dagger x2", "<simple>"]],
   ],
   wizard: [
     [["Quarterstaff"], ["Dagger"]],
-    [["Component Pouch"], ["Arcane Focus"]],
+    [["Component Pouch"], ["<arcane-focus>"]],
     [SCHOLAR, EXPLORER],
     [["Spellbook"]],
   ],
@@ -133,6 +134,76 @@ await test("every SRD class's starting equipment is the SRD 5.1 list, choice for
     assert.equal(kit.source, classId === "artificer" ? "published" : "srd", classId);
     assert.deepEqual(kit.lines.map((line) => line.options.map(optionView)), expected, classId);
   }
+});
+
+// Issue 1480: "a druidic focus", "an arcane focus" and "a holy symbol" are
+// kinds, and SRD 5.1's Adventuring Gear sells each in several forms: the
+// player picks one, the way a bard picks an instrument. Unpicked, each is the
+// form the kits gave before the pick, under the same name, so a character
+// saved before it carries what it always did.
+await test("a druid, a cleric, a paladin and the arcane casters pick the form of their focus, from the gear table's forms, and the book's first is the default", () => {
+  const forms = {
+    "druidic-focus": ["Druidic Focus", "Wooden Staff (druidic focus)", "Yew Wand (druidic focus)"],
+    "arcane-focus": ["Arcane Focus", "Orb (arcane focus)", "Rod (arcane focus)", "Staff (arcane focus)", "Wand (arcane focus)"],
+    "holy-symbol": ["Holy Symbol", "Emblem (holy symbol)", "Reliquary (holy symbol)"],
+  };
+  for (const [filter, names] of Object.entries(forms)) {
+    assert.deepEqual(kits.slotChoices({ filter, default: names[0] }), names, filter);
+    for (const name of names) {
+      assert.ok(gearPriceCopper(name) !== null, `${name} has the gear table's price`);
+      assert.ok(kits.focusFormOf(name), `${name} has a form the builder names`);
+    }
+  }
+  const has = (kit, name) => kit.items.some((item) => item.name === name);
+  const druid = srd.findClass("druid");
+  assert.ok(has(kits.startingKitFor(druid, null), "Druidic Focus"), "unpicked, the druid's focus is the one it always was");
+  const staffed = kits.startingKitFor(druid, { options: [0, 0, 0], picks: ["Wooden Staff (druidic focus)"] });
+  assert.deepEqual(staffed.problems, []);
+  assert.ok(has(staffed, "Wooden Staff (druidic focus)") && !has(staffed, "Druidic Focus"));
+  const cleric = kits.startingKitFor(srd.findClass("cleric"), { options: [0, 1, 0, 0, 0], picks: ["Reliquary (holy symbol)"] });
+  assert.deepEqual(cleric.problems, []);
+  assert.ok(has(cleric, "Reliquary (holy symbol)") && has(cleric, "Shield") && !has(cleric, "Holy Symbol"));
+  const paladin = kits.startingKitFor(srd.findClass("paladin"), { options: [0, 0, 0, 0], picks: ["Longsword", "Emblem (holy symbol)"] });
+  assert.deepEqual(paladin.problems, []);
+  assert.ok(has(paladin, "Emblem (holy symbol)") && has(paladin, "Longsword"));
+  for (const id of ["wizard", "sorcerer", "warlock"]) {
+    const klass = srd.findClass(id);
+    const pouch = kits.startingKitFor(klass, null);
+    assert.ok(has(pouch, "Component Pouch") && !pouch.items.some((item) => kits.focusFormOf(item.name)), `${id}: the pouch takes no focus`);
+    // The warlock's last line names a simple weapon too, after the focus.
+    const picks = id === "warlock" ? ["Orb (arcane focus)", "Quarterstaff"] : ["Orb (arcane focus)"];
+    const orb = kits.startingKitFor(klass, { options: [0, 1, 0, 0], picks });
+    assert.deepEqual(orb.problems, [], id);
+    assert.ok(has(orb, "Orb (arcane focus)") && !has(orb, "Component Pouch"), id);
+  }
+});
+
+await test("a focus is named by any spelling the gear table knows, and a focus of another kind is not this one", () => {
+  const druid = srd.findClass("druid");
+  for (const [said, item] of [["wooden staff", "Wooden Staff (druidic focus)"], ["Yew wand", "Yew Wand (druidic focus)"], ["totem", "Druidic Focus"], ["Sprig of mistletoe", "Druidic Focus"]]) {
+    const kit = kits.startingKitFor(druid, { options: [0, 0, 0], picks: [said] });
+    assert.deepEqual(kit.choices.picks, [item], said);
+    assert.deepEqual(kit.problems, [], said);
+  }
+  // An orb is an arcane focus: the druid's line keeps its own default.
+  const orb = kits.startingKitFor(druid, { options: [0, 0, 0], picks: ["Orb (arcane focus)"] });
+  assert.deepEqual(orb.choices.picks, ["Druidic Focus"]);
+});
+
+await test("a warlock saved before the focus pick keeps its weapon: a stored answer that is no focus is the next slot's, and the focus takes its default", () => {
+  const warlock = srd.findClass("warlock");
+  // Saved as { options: [0, 1, 0, 0], picks: ["Spear"] }: the crossbow, the
+  // arcane focus, the scholar's pack and the last line's simple weapon.
+  const saved = kits.startingKitFor(warlock, { options: [0, 1, 0, 0], picks: ["Spear"] });
+  assert.deepEqual(saved.problems, []);
+  assert.deepEqual(saved.choices.picks, ["Arcane Focus", "Spear"]);
+  assert.ok(saved.items.some((item) => item.name === "Spear") && saved.items.some((item) => item.name === "Arcane Focus"));
+  // The builder's change of a line reads the saved picks the same way.
+  const changed = kits.chooseKitOption(kits.classKitFor("warlock"), { options: [0, 1, 0, 0], picks: ["Spear"] }, 2, 1);
+  assert.deepEqual(changed, { options: [0, 1, 1, 0], picks: ["Arcane Focus", "Spear"] });
+  // A sorcerer saved with a simple weapon on the first line is unchanged.
+  const sorcerer = kits.startingKitFor(srd.findClass("sorcerer"), { options: [1, 1, 0, 0], picks: ["Mace"] });
+  assert.deepEqual(sorcerer.choices.picks, ["Mace", "Arcane Focus"]);
 });
 
 await test("A barbarian's starting equipment (SRD 5.1) is a greataxe or a martial melee weapon, two handaxes or a simple weapon, an explorer's pack and four javelins: no armor and no shield.", () => {
@@ -254,6 +325,17 @@ await test("a fighter who chooses chain mail and two martial weapons has armor c
   const posted = await atTable(leather.sheet);
   assert.equal(posted.status, 201, posted.error);
   assert.equal(posted.sheet.ac, 11 + abilityMod(leather.sheet.abilities.dex) + 2);
+});
+
+await test("a druid who picks the wooden staff as their focus carries it from the builder to the stored sheet, free, with the pick kept (issue 1480)", async () => {
+  const built = builder.build({ ...HERO, class: "druid", chosenSkills: ["nature", "survival"], cantrips: ["Druidcraft", "Guidance"], spells: ["Goodberry"], kitChoices: { options: [0, 0, 0], picks: ["Wooden Staff (druidic focus)"] } });
+  assert.equal(built.blocker, null);
+  const names = built.sheet.equipment.map((item) => item.name);
+  assert.ok(names.includes("Wooden Staff (druidic focus)") && !names.includes("Druidic Focus"), names.join(", "));
+  const stored = await throughLibrary(built.sheet);
+  assert.equal(stored.status, 201, stored.error);
+  assert.ok(stored.sheet.equipment.some((item) => item.name === "Wooden Staff (druidic focus)"));
+  assert.deepEqual(stored.character.sheet.kitChoices, { options: [0, 0, 0], picks: ["Wooden Staff (druidic focus)"] });
 });
 
 await test("a request claiming gear outside its class kit without the gold to buy it is refused, and nothing is stored", async () => {

@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "app/characters/builder/KitChoicesSection.tsx#keyed": [["key",1,"a picker row's weapon damage by the weapon table's own name, the row the picker lists"]],
     "app/characters/builder/heroNames.ts#keyed": [["key",1,"Lineage id for new suggestions."]],
     "lib/content/published-reading-logic.ts#first": [["key",2,"Exact source keys, complete English field/path witnesses and unique unchanged printed abilities for read metadata; no engine rule, saved record or arbitrary text matched."],["key",1,"Only one printed ability matched by both its complete source name and its text, never a partial name."]],
     "lib/content/published-reading-logic.ts#keyed": [["key",3,"Source fields and paths are exact published data keys."]],
@@ -817,7 +818,6 @@
     "app/characters/builder/FeatChoicesFields.tsx#whole": [["identity",3,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"],["identity",1,"feat weapon picks by their row names"]],
     "app/characters/builder/GearReceipt.tsx#bypass": [["key",5,"builder kit lines priced and counted by their row names"],["key",1,"a row's name handed to the world pack's renamer for display (reskin-logic.ts displayName)"]],
     "app/characters/builder/GearReceipt.tsx#whole": [["key",1,"a world's name for the row shown beside its canonical name only when the two differ (display)"]],
-    "app/characters/builder/KitChoicesSection.tsx#partial": [["identity",1,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
     "app/characters/builder/MultiContentPicker.tsx#bypass": [["key",2,"a picked row's selection key"],["identity",1,"offering \"add as typed\" unless a row has the whole name"]],
     "app/characters/builder/MultiContentPicker.tsx#keyed": [["key",3,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/characters/builder/MultiContentPicker.tsx#partial": [["identity",2,"builder picks, kit lines, spells, tools and skills by whole name or id; ids, steps and defaults"]],
@@ -3227,9 +3227,9 @@
     "lib/srd/spell-support.ts#partial": [["identity",1,"a spell's support row by its whole name or listed spellings"]],
     "lib/srd/srd-creatures.ts#partial": [["parse",3,"a trait line cut at its colon, or after its section's name (Reaction: Parry.), and tested for its closing stop (stat-block text)"]],
     "lib/srd/starting-kit.ts#bypass": [["identity",2,"kit lines merged by whole name"]],
-    "lib/srd/starting-kit.ts#fallback": [["key",2,"class kit ids, kit slots, and the English proficiency keys a class lists"]],
+    "lib/srd/starting-kit.ts#fallback": [["key",2,"class kit ids, kit slots, and the English proficiency keys a class lists"],["identity",1,"a focus pick by another spelling the gear table knows: the row matchGear finds by the whole name, kept only when it is one of the line's forms"]],
     "lib/srd/starting-kit.ts#partial": [["key",4,"class kit ids, kit slots, and the English proficiency keys a class lists"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
-    "lib/srd/starting-kit.ts#whole": [["identity",1,"kit lines merged by whole name"],["identity",1,"a kit pick by whole name"],["key",1,"instrument rows"]],
+    "lib/srd/starting-kit.ts#whole": [["identity",1,"kit lines merged by whole name"],["identity",1,"a kit pick by whole name"],["key",1,"instrument rows"],["identity",1,"a focus's form by the gear row the kit hands out, or a focus pick by the gear row matchGear named"]],
     "lib/srd/starting-wealth.ts#bypass": [["key",3,"builder kit lines priced and counted by their row names"]],
     "lib/srd/starting-wealth.ts#fallback": [["key",1,"class wealth ids and builder kit lines by row name"]],
     "lib/srd/starting-wealth.ts#partial": [["key",1,"class wealth ids and builder kit lines by row name"],["key",1,"builder kit lines priced and counted by their row names"]],

@@ -12573,7 +12573,17 @@
     "Honeycomb": "蜂巢",
     "Familiar": "魔宠",
     "Animal companion": "动物同伴",
-    "Drake companion": "龙兽同伴"
+    "Drake companion": "龙兽同伴",
+    "a druidic focus": "一个德鲁伊法器",
+    "a holy symbol": "一个圣徽",
+    "Crystal": "水晶",
+    "Orb": "法球",
+    "Amulet": "护身符",
+    "Emblem": "纹章",
+    "Reliquary": "圣物匣",
+    "Sprig of mistletoe or totem": "槲寄生枝或图腾",
+    "Wooden staff": "木杖",
+    "Yew wand": "紫杉魔杖"
   },
   "contexts": {
     "Surface": {

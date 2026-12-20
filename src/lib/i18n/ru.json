@@ -21229,7 +21229,17 @@
     "If it is a critical hit, I stun them instead of doubling the damage.": "При критическом попадании ошеломляю цель вместо удвоения урона.",
     "Tavern Brawler's grapple follows a hit with an unarmed strike or an improvised weapon this turn.": "«Драчун» позволяет совершить захват после попадания безоружным ударом или импровизированным оружием в этот ход.",
     "Shield Master's shove follows the Attack action, with a shield on your arm.": "«Мастер щитов» позволяет толкнуть цель после действия «Атака», если вы держите щит.",
-    "Charger's shove follows a Dash this turn.": "«Налётчик» позволяет толкнуть цель после Рывка в этот ход."
+    "Charger's shove follows a Dash this turn.": "«Налётчик» позволяет толкнуть цель после Рывка в этот ход.",
+    "a druidic focus": "друидическая фокусировка",
+    "a holy symbol": "священный символ",
+    "Crystal": "Кристалл",
+    "Orb": "Сфера",
+    "Amulet": "Амулет",
+    "Emblem": "Эмблема",
+    "Reliquary": "Реликварий",
+    "Sprig of mistletoe or totem": "Веточка омелы или тотем",
+    "Wooden staff": "Деревянный посох",
+    "Yew wand": "Тисовая палочка"
   },
   "contexts": {
     "Home": {
