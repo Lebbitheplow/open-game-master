@@ -17,6 +17,7 @@ import { elsewhereBySheet } from "@/lib/dm/party-split";
 import { arriveAtFight } from "@/lib/dm/fight-away";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { sceneIds } from "@/lib/ambience/catalog";
+import { getClock, setTravelPace } from "@/lib/db/clock";
 import { z } from "zod";
 import {
   getCampaignById,
@@ -540,6 +541,13 @@ function handleStartEncounter(
   } catch (error) {
     endEncounter(encounter.id, "the board could not be set");
     throw error;
+  }
+  // A fight ends the march, as arriving, a rest or pass_time does: the pace
+  // has had its say on the ambush above, and whoever fights is not walking
+  // the road. Left set, it outlived the fight, and a Stealth check after a
+  // fight on the road was refused as stealth on the march.
+  if (getClock(campaign.id).travelPace) {
+    setTravelPace(campaign.id, null);
   }
   // A fight where a horror ward still holds is fought in it (genre-gh-wards.ts).
   layStandingWards(campaign.id);

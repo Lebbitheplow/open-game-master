@@ -191,6 +191,23 @@ await test("Arriving at a new place ends the march: stealth there is no longer r
   await world.invoke("pass_time", { amount: 10, unit: "minutes" });
 });
 
+// So does a fight on the road: the pace outlived it, and a Stealth check
+// once the last goblin fell was refused as stealth on the march. The pace
+// still counts against an ambush as the fight opens (test-audit1116-tactics
+// Q01); it is the march after it that is over.
+await test("A fight on the road ends the march: a Stealth check after it is no longer refused for the pace", async () => {
+  await at(9);
+  await world.invoke("travel", { hours: 1, pace: "normal", characterIds: [walker.id] });
+  assert.equal(getClock(world.campaignId).travelPace, "normal");
+  await kit.fight(1);
+  assert.equal(getClock(world.campaignId).travelPace, undefined, "the fight left the party on the march");
+  await kit.endFight();
+  world.dice(10);
+  const sneak = await world.invoke("request_roll", { characterId: walker.id, kind: "skill_check", skill: "stealth", reason: "on past the bodies" });
+  world.clearDice();
+  assert.equal(sneak.ok, true, sneak.error);
+});
+
 await test("Travel reports the miles covered (4, 3 or 2 an hour, half in difficult terrain), and a journey given in miles takes the hours its pace needs.", async () => {
   await at(8);
   const fast = await world.invoke("travel", { hours: 6, pace: "fast", characterIds: [walker.id] });
