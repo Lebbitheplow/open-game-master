@@ -179,6 +179,8 @@ await test("Arriving at a new place ends the march: stealth there is no longer r
   await world.invoke("travel", { hours: 1, pace: "normal", characterIds: [walker.id] });
   const onRoad = await world.invoke("request_roll", { characterId: walker.id, kind: "skill_check", skill: "stealth", reason: "past a patrol" });
   assert.equal(onRoad.ok, false, "a normal-pace march allowed stealth");
+  // The refusal names the arrival among the ways the march ends.
+  assert.match(onRoad.error, /move_party to the place they have reached, pass_time or a rest/);
   const arrived = await world.invoke("move_party", { name: "The Goblin Camp", visionClear: false });
   assert.equal(arrived.ok, true, arrived.error);
   assert.equal(getClock(world.campaignId).travelPace, undefined);
