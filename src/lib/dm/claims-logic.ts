@@ -212,8 +212,13 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   // minutes is none, nor a rest only planned or broken off.
   rested: `{"kind":"rested","rest":"short"|"long","quote":Q}: the party (or the characters the narration follows) take a rest now, told as done or under way: a night's sleep, or 8 hours of sleep and quiet watch, is "long" ("you sleep until dawn", "ihr schlaft bis zum Morgen"); an hour or so of rest to catch breath, bind wounds or eat is "short". quote is those words. Never for: a breather of minutes; a rest proposed, planned, asked about or only begun ("you lay out your bedrolls. Who takes first watch?"); a rest broken off before it ends; waking from a rest told before this passage; someone outside the party resting.`,
   elapsed: `{"kind":"elapsed","hours":N,"quote":Q}: an hour or more of time passes now with no rest: the narration skips ahead or tells hours spent ("by nightfall", "the afternoon wears on as you search", "drei Stunden später", "the next morning"). hours is how many, your best estimate (a whole night 8, "the next morning" from evening 12, a day 24). quote is those words. Never for: minutes, moments or a while that is not plainly an hour; a rest (that is rested); time remembered, planned or only promised ("it will take a day"); the light or the hour described without time passing.`,
-  hit: '{"kind":"hit","target":REF,"quote":Q}: an attack hits that creature. target is the creature struck, never the attacker.',
-  miss: '{"kind":"miss","target":REF,"quote":Q}: an attack aimed at that creature misses it. target is the creature attacked, never the attacker: "an arrow from the bandit flies past Mira" is a miss on Mira, not on the bandit.',
+  // A blow stopped by a shield, armor or a parry is how a miss is told: read
+  // as a hit, "the orc's axe slams into your shield" on a missed roll was
+  // sent back as a contradiction, DeepSeek V4.1 Flash kept the shield in its
+  // rewrite, and the guard cut the sentence, so the enemy's turn read as
+  // nothing but the orc standing there (a solo player's report, 2026-12-19).
+  hit: '{"kind":"hit","target":REF,"quote":Q}: an attack hits that creature: it wounds them or gets through to them. target is the creature struck, never the attacker. Never for a blow that a shield, armor, a parry or a dodge stops before it wounds ("the axe slams into your shield", "the blade skids off his breastplate"): that is a miss.',
+  miss: '{"kind":"miss","target":REF,"quote":Q}: an attack aimed at that creature misses it, including a blow their shield, armor or parry stops before it wounds. target is the creature attacked, never the attacker: "an arrow from the bandit flies past Mira" and "the bandit\'s sword rings off Mira\'s shield" are misses on Mira, not on the bandit.',
   dies: '{"kind":"dies","target":REF,"quote":Q}: that creature dies, is killed, or is now a corpse.',
   downed: '{"kind":"downed","target":REF,"quote":Q}: that creature falls unconscious or drops.',
   amount: '{"kind":"amount","value":N,"of":"damage"|"healing","quote":Q}: a figure of damage or healing written in digits.',
