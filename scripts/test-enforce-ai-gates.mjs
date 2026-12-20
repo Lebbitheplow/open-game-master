@@ -514,12 +514,7 @@ await test("A hoard is rolled and paid once a turn: the same roll_treasure again
 // server's; the AI's award of it again is refused, and an award for
 // something else stands.
 await test("The AI's award of a won fight's XP the server already shared out is refused; an award for something else stands.", async () => {
-  await kit.endFight();
-  await kit.fight(1);
-  const ended = await world.invoke("end_encounter", { outcome: "victory" });
-  assert.equal(ended.ok, true, ended.error);
-  const share = Number(/(\d+) XP each/.exec(String(ended.result.xpAwarded ?? ""))?.[1] ?? 0);
-  assert.ok(share > 0, JSON.stringify(ended.result));
+  const { share } = await wonFight();
   const xp = () => world.sheet(hero.id).xp;
   const before = xp();
   const call = aiTurn();
@@ -527,6 +522,7 @@ await test("The AI's award of a won fight's XP the server already shared out is 
     ["party_award", { characterIds: [hero.id], xp: share, reason: "Belohnung" }],
     ["party_award", { characterIds: [hero.id], xp: share + 25, reason: "Sieg über die Goblins" }],
     ["award_xp", { characterIds: [hero.id], amount: share * 2, reason: "for winning the fight" }],
+    ["party_award", { characterIds: [hero.id], xp: share, reason: "Victoire sur les gobelins" }],
   ]) {
     const refused = await call(name, args);
     assert.equal(refused.retry, true, `${name} ${JSON.stringify(args)}: ${JSON.stringify(refused)}`);
@@ -536,6 +532,56 @@ await test("The AI's award of a won fight's XP the server already shared out is 
   const quest = await call("party_award", { characterIds: [hero.id], xp: share + 30, reason: "Auftrag des Hauptmanns erfüllt" });
   assert.equal(quest.ok, true, quest.error);
   assert.equal(xp(), before + share + 30);
+});
+
+// The fight ended, by the console, with the server's share paid: what the
+// share was, and the audit row that holds it.
+async function wonFight(outcome = "victory") {
+  await kit.endFight();
+  await kit.fight(1);
+  const since = new Date().toISOString();
+  const ended = await world.invoke("end_encounter", { outcome });
+  assert.equal(ended.ok, true, ended.error);
+  const share = Number(/(\d+) XP each/.exec(String(ended.result.xpAwarded ?? ""))?.[1] ?? 0);
+  assert.ok(share > 0, JSON.stringify(ended.result));
+  const { listAuditSince } = await import("../src/lib/db/sheet-audit.ts");
+  const row = listAuditSince(world.campaignId, since).find((entry) => entry.kind === "award_xp" && entry.characterId === hero.id);
+  return { share, row };
+}
+
+// Refused every time it was the share's amount, a quest worth what the fight
+// was worth could not be awarded whatever its reason said, and the refusal's
+// advice ("a reason that says what") was no way out.
+await test("An award of the fight share's own amount that names no fight is asked about once, and stands when it comes again saying what it is for.", async () => {
+  const { share } = await wonFight();
+  const xp = () => world.sheet(hero.id).xp;
+  const before = xp();
+  const call = aiTurn();
+  const asked = await call("party_award", { characterIds: [hero.id], xp: share, reason: "Auftrag des Hauptmanns erfüllt" });
+  assert.equal(asked.retry, true, JSON.stringify(asked));
+  assert.match(asked.error, /same amount again.*send it again with a reason that says so/);
+  assert.equal(xp(), before);
+  const again = await call("party_award", { characterIds: [hero.id], xp: share, reason: "Quest: the captain's errand, done" });
+  assert.equal(again.ok, true, again.error);
+  assert.equal(xp(), before + share);
+  // The fight itself, in that amount or any other, is refused however often it is sent.
+  for (const reason of ["Sieg über die Goblins", "the battle at the bridge"]) {
+    assert.equal((await call("party_award", { characterIds: [hero.id], xp: share, reason })).retry, true, reason);
+  }
+  assert.equal(xp(), before + share);
+  // The next fight's share is asked about anew.
+  const next = await wonFight();
+  const later = await aiTurn()("party_award", { characterIds: [hero.id], xp: next.share, reason: "Belohnung" });
+  assert.equal(later.retry, true, JSON.stringify(later));
+});
+
+// The console keeps its free hand: a person who awards the fight again means to.
+await test("A human GM's award after a fight's share is not gated.", async () => {
+  const { share } = await wonFight();
+  const before = world.sheet(hero.id).xp;
+  const out = await world.invoke("party_award", { characterIds: [hero.id], xp: share, reason: "for winning the fight" });
+  assert.equal(out.ok, true, out.error);
+  assert.equal(world.sheet(hero.id).xp, before + share);
 });
 
 world.close();

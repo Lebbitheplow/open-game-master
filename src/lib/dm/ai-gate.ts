@@ -185,7 +185,7 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
     // A won fight's experience is the server's (fightXpTwice below).
     case "award_xp":
     case "party_award": {
-      const twice = fightXpTwice(ctx, args);
+      const twice = fightXpTwice(ctx, name, args);
       return twice ? { result: twice } : { args: rawArguments };
     }
     // Coin a purse does not hold is not paid (coinShort below).
@@ -229,33 +229,54 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
 // "encounter ended: ..."), and its result says so; Qwen awarded the same
 // goblin fight twice more, 25 and then 50 XP each (play-test 2026-12-18).
 // Within ten minutes of that share, an AI award to any of the same
-// characters is refused when it is the share's amount again or its reason
-// names the fight; an award for something else (a quest, a deed) stands.
+// characters whose reason names the fight is refused; an award for
+// something else (a quest, a deed) stands. An award of the share's own
+// amount that names no fight is asked about once for each share, and stands
+// when it comes again with a reason that says what it is for: refused every
+// time, a quest worth what the fight was worth could not be awarded at all,
+// whatever reason it gave, and the refusal's own advice ("a reason that says
+// what") was no way out.
 const FIGHT_XP_WINDOW_MS = 10 * 60 * 1000;
 const FIGHT_WORDS = new RegExp(
   "(?<![\\p{L}\\p{N}_])(?:fight|battle|combat|victor|encounter|defeat|kampf|kämpf|gefecht|sieg|besieg|schlacht|victoire|bataille|combate|victoria|batalla|pelea)",
   "iu",
 );
+// The reasons the server writes for its own share, whole (enemy-damage.ts).
+const FIGHT_SHARE = /^encounter (?:victory$|ended: )/;
+// The shares an award of the same amount was already asked about, by the
+// share's audit row. In memory: after a restart the question is asked once
+// more, which costs one call.
+const SHARES_ASKED = 64;
+const sharesAsked = new Set<string>();
 
-function fightXpTwice(ctx: GateContext, args: Record<string, unknown>): ToolError | null {
+function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unknown>): ToolError | null {
   const ids = new Set(Array.isArray(args.characterIds) ? args.characterIds.map(String) : []);
   const amount = Number(args.xp ?? args.amount ?? 0);
   if (!ids.size || !(amount > 0)) {
     return null;
   }
   const since = new Date(Date.now() - FIGHT_XP_WINDOW_MS).toISOString();
-  const shared = listAuditSince(ctx.campaign.id, since).filter(
-    (entry) => entry.kind === "award_xp" && entry.reason.startsWith("encounter ") && ids.has(entry.characterId),
-  );
-  if (!shared.length) {
+  const shared = listAuditSince(ctx.campaign.id, since).filter((entry) => entry.kind === "award_xp" && FIGHT_SHARE.test(entry.reason) && ids.has(entry.characterId));
+  const last = shared[shared.length - 1];
+  if (!last) {
     return null;
   }
-  const share = Number(shared[shared.length - 1].delta.amount ?? 0);
-  if (amount !== share && !FIGHT_WORDS.test(String(args.reason ?? ""))) {
+  const told = `The fight's experience was already awarded by the server as it ended (${Number(last.delta.amount ?? 0)} XP each, "${last.reason}").`;
+  if (FIGHT_WORDS.test(String(args.reason ?? ""))) {
+    return {
+      error: `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.`,
+      retry: true,
+    };
+  }
+  if (!shared.some((entry) => Number(entry.delta.amount ?? 0) === amount) || sharesAsked.has(last.id)) {
     return null;
+  }
+  sharesAsked.add(last.id);
+  if (sharesAsked.size > SHARES_ASKED) {
+    sharesAsked.delete(sharesAsked.values().next().value as string);
   }
   return {
-    error: `The fight's experience was already awarded by the server as it ended (${share} XP each, "${shared[shared.length - 1].reason}"). Do not award it again. Narrate it, or award XP only for something other than the fight, with a reason that says what.`,
+    error: `${told} This award is the same amount again, so it was not made. If it is the fight's, leave it out and narrate. If it is for something else (a quest, a deed), send it again with a reason that says so in other words than these, and it will stand.`,
     retry: true,
   };
 }
