@@ -81,10 +81,26 @@ test("adjusted XP applies the multiplier", () => {
 });
 
 test("difficulty ceilings", () => {
-  assert.equal(encounterCeiling("easy", 1600), 1600);
+  assert.equal(encounterCeiling("easy", 1600), 1200);
   assert.equal(encounterCeiling("normal", 1600), 2000);
   assert.equal(encounterCeiling("hard", 1600), 2400);
   assert.equal(encounterCeiling("deadly", 1600), 3200);
+});
+
+test("easy allows a hard fight and never a deadly one, at every level", () => {
+  for (let level = 1; level <= 20; level += 1) {
+    const thresholds = thresholdsForParty([level]);
+    const ceiling = encounterCeiling("easy", thresholds.deadly);
+    assert.ok(ceiling >= thresholds.hard, `level ${level}: ${ceiling} reaches hard ${thresholds.hard}`);
+    assert.ok(ceiling < thresholds.deadly, `level ${level}: ${ceiling} stays under deadly ${thresholds.deadly}`);
+  }
+});
+
+test("two giant rats are past easy for a lone level 1 character, one is not", () => {
+  const ceiling = encounterCeiling("easy", thresholdsForParty([1]).deadly);
+  assert.ok(evaluateEncounter([1], [0.125, 0.125]).adjustedXp > ceiling);
+  assert.ok(evaluateEncounter([1], [0.125]).adjustedXp <= ceiling);
+  assert.ok(evaluateEncounter([1], [0.125, 0.125]).adjustedXp <= encounterCeiling("normal", thresholdsForParty([1]).deadly), "normal still allows the pair");
 });
 
 console.log(`test-encounter-math: ${passed} passed`);
