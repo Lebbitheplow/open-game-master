@@ -420,6 +420,29 @@ test("a hit on an attack the engine refused, and a kill with no call, are caught
   assert.deepEqual(kinds(rule([amount(14)], [], live)), ["number"]);
 });
 
+// Play-test 2026-12-18: Kara's crossbow shot was refused (a shield in her
+// other hand), and the prose fired the bolt anyway: "Ein Pfeil pfeift durch
+// die Luft, aber das Goblin weicht im letzten Moment aus." A refused attack
+// rolled nothing, so a miss told on it is a shot that never happened.
+test("a miss told on an attack the engine refused is caught: no attack was rolled", () => {
+  const live = { enemies: [{ id: "e1", name: "Goblin 1", hp: 7, maxHp: 7, status: "alive" }] };
+  const refused = {
+    name: "pc_attack",
+    args: { characterId: "c1", targetEnemyId: "e1", weapon: "light crossbow" },
+    result: { error: "Kara holds a shield; the Light Crossbow needs two hands." },
+  };
+  const found = rule([about("miss", "goblin")], [refused], live);
+  assert.deepEqual(kinds(found), ["miss"]);
+  assert.match(found[0].detail, /refused/);
+  // A retried shot that missed is the truth then.
+  const missed = {
+    name: "pc_attack",
+    args: { characterId: "c1", targetEnemyId: "e1", weapon: "light crossbow" },
+    result: { attacker: "Kara", target: "Goblin 1", rolled: 6, vsAc: 13, hit: false },
+  };
+  assert.deepEqual(rule([about("miss", "goblin")], [refused, missed], live), []);
+});
+
 test("a hit on one of two same-named enemies is caught when nothing hit either of them", () => {
   // Qwen3.6-35B at Q2 on a BC-250: Avery's swing at Bandit 2 was refused as
   // out of reach, and the prose drove the shortsword into "his side" anyway.
