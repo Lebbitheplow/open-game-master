@@ -57,6 +57,21 @@ await test("a journey of days that would start with a forced march is refused th
   assert.equal(world.sheet(kara.id).exhaustion ?? 0, 0);
 });
 
+// The refusal says nothing moved, and the water the leg named had: the
+// ration was set before the leg was asked about.
+await test("a refused leg leaves the water ration as it was", async () => {
+  const { world, kara } = await afterADaysMarch();
+  assert.equal(getClock(world.campaignId).waterRation, undefined);
+  model.script([
+    reply({ calls: [call("travel", { hours: 8, pace: "normal", water: "none" })] }),
+    reply({ text: "Kara schüttelt den leeren Schlauch." }),
+  ]);
+  await model.turn(world, "Kara marschiert zurück zum Grenzposten.", kara.id, kara.userId);
+  const [refused] = model.results(model.requests[1]);
+  assert.match(String(refused.result.error ?? ""), /forced march/);
+  assert.equal(getClock(world.campaignId).waterRation, undefined, "the refused leg set the water ration");
+});
+
 await test("a leg within the day's 8 hours, and a push the players chose, still march", async () => {
   const { world, kara } = await afterADaysMarch();
   model.script([

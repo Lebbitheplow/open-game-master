@@ -882,13 +882,16 @@ function travelStretch(
   if ("error" in leg) {
     return leg;
   }
-  if (args.water) {
-    setWaterRation(campaign.id, args.water);
-  }
   const legHours = leg.hours;
+  // Asked before the water is set, so a refused leg moves nothing: its
+  // ration stayed on the clock though the refusal said nothing had moved,
+  // and "plenty" on a leg that never happened cleared a shortage.
   const asked = unaskedForcedMarch(turn, args, travellers, before, legHours, leg.minutes);
   if (asked) {
     return asked;
+  }
+  if (args.water) {
+    setWaterRation(campaign.id, args.water);
   }
 
   // A journey is a timeskip: the off-screen world moves roughly once per
