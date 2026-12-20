@@ -18,12 +18,20 @@
 // after a sentence that named her ("Er blickt zu Sera." „Soll ich die Tür
 // aufbrechen?“), and the companion's answers were lost. A line is cut only
 // where the prose itself makes it the character's (pcLineCuts).
+//
+// Cutting takes a line out of the story the table reads, so every doubt
+// keeps the line. A line of short words alone ("Ja.", "No.") is held to the
+// player's every word, not to the words a search compares, which it has none
+// of; and words written in English at a table of another language are
+// compared with nothing.
 
-import { searchWords } from "../language/text-logic.ts";
+import { searchWords, textKey } from "../language/text-logic.ts";
 import { QUOTE, quotedText } from "./quote-logic.ts";
 import type { SpokenLine } from "./speech.ts";
 
 const STEM = 5;
+
+const allWords = (text: string) => textKey(text).split(" ").filter(Boolean);
 
 export function unsaidPlayerLines(
   spoken: readonly SpokenLine[],
@@ -32,12 +40,37 @@ export function unsaidPlayerLines(
   stopWords: ReadonlySet<string>,
 ): SpokenLine[] {
   const said = new Set(playerWords.flatMap((text) => searchWords(text, stopWords)).map((word) => word.slice(0, STEM)));
-  return spoken.filter(
-    (entry) =>
-      entry.speaker.kind === "pc" &&
-      players.has(entry.speaker.id) &&
-      !searchWords(entry.line, stopWords).some((word) => said.has(word.slice(0, STEM))),
-  );
+  const every = new Set(playerWords.flatMap(allWords));
+  return spoken.filter((entry) => {
+    if (entry.speaker.kind !== "pc" || !players.has(entry.speaker.id)) {
+      return false;
+    }
+    const content = searchWords(entry.line, stopWords);
+    if (content.length) {
+      return !content.some((word) => said.has(word.slice(0, STEM)));
+    }
+    // Only short words and stop words ("Ja.", "No.", "Ok, go."): none is
+    // compared above, so the line matched nothing, the player's own "Ja."
+    // included, and was cut as invented. It is theirs when they wrote every
+    // word of it.
+    const line = allWords(entry.line);
+    return line.length > 0 && !line.every((word) => every.has(word));
+  });
+}
+
+// Whether the players wrote in English at a table of another language: two
+// or more words only English's stop list holds, and more than twice those
+// only the table's does (a word the two languages share, as "will" is,
+// stands in one list alone). A player may write English at any table
+// (turn-end-words-logic.ts), the story then tells their line in the table's
+// language, and no word of the two is the same: 'Sera says: "I will stay
+// with the wounded."' told as "Ich bleibe bei den Verwundeten" was cut as a
+// line no player wrote.
+export function writtenInEnglish(playerWords: readonly string[], tableStops: ReadonlySet<string>, englishStops: ReadonlySet<string>): boolean {
+  const written = playerWords.flatMap(allWords);
+  const english = written.filter((word) => englishStops.has(word) && !tableStops.has(word)).length;
+  const table = written.filter((word) => tableStops.has(word) && !englishStops.has(word)).length;
+  return english >= 2 && english > table * 2;
 }
 
 // Words before a name that make it no speaker ("blickt zu Sera", "looks at

@@ -111,4 +111,47 @@ await test("A companion the GM plays speaks as the GM tells it", async () => {
   assert.match(message?.content ?? "", /Hier stinkt es nach Ärger/);
 });
 
+// A line is cut from the story the table reads, so a doubt keeps it. Each of
+// these lost something the player gave, or more of the story than the line.
+await test("A short line the player wrote stays, and the same line no player wrote is cut", async () => {
+  const text = "Der Händler sieht sie fragend an. „Ja“, sagt Sera. Er lächelt zufrieden.";
+  const claims = [{ kind: "speaker", ref: sera.id, quote: "Ja" }];
+  // "Ja" has no word a search compares: it matched nothing, the player's own
+  // "Ja." included.
+  const said = await turn('Sera sagt: "Ja."', text, claims);
+  assert.match(said?.content ?? "", /„Ja“, sagt Sera\./, `the player's own word was cut: ${said?.content}`);
+  // Another passage: the same one told twice is sent back as a loop.
+  const invented = await turn("Sera wartet ab.", "Die Wirtin stellt den Krug ab. „Ja“, sagt Sera. Draußen bellt ein Hund.", claims);
+  assert.doesNotMatch(invented?.content ?? "", /„Ja“|sagt Sera/, `the answer given for her stayed: ${invented?.content}`);
+  assert.match(invented?.content ?? "", /stellt den Krug ab\. Draußen bellt ein Hund\./);
+});
+
+await test("A player's line written in English and told in the table's language stays", async () => {
+  const message = await turn(
+    'Sera says: "I will keep watch with the healer."',
+    "„Ich halte bei der Heilerin Wache“, sagt Sera ruhig. Die Heilerin nickt dankbar.",
+    [{ kind: "speaker", ref: sera.id, quote: "Ich halte bei der Heilerin Wache" }],
+  );
+  assert.match(message?.content ?? "", /Ich halte bei der Heilerin Wache/, `the player's own line, told in German, was cut: ${message?.content}`);
+});
+
+// The same rules on English words, read without a turn.
+await test("A short English line is held to the player's every word, and English is told from the table's language", async () => {
+  const { unsaidPlayerLines, writtenInEnglish } = await import("../src/lib/dm/pc-speech-logic.ts");
+  const { stopWordsFor } = await import("../src/lib/language/language.ts");
+  const line = (text) => [{ line: text, speaker: { kind: "pc", id: "c1", name: "Sera" } }];
+  const english = stopWordsFor("english");
+  assert.equal(unsaidPlayerLines(line("No."), new Set(["c1"]), ['I shake my head. "No."'], english).length, 0);
+  assert.equal(unsaidPlayerLines(line("No."), new Set(["c1"]), ["I look at the guard."], english).length, 1);
+  const german = stopWordsFor("german");
+  assert.equal(writtenInEnglish(['Sera says: "I will stay with the wounded."'], german, english), true);
+  assert.equal(writtenInEnglish(["Ich will mit der Wache reden."], german, english), false);
+  assert.equal(writtenInEnglish(["Sera wartet ab."], german, english), false);
+  assert.equal(writtenInEnglish(["I wait with the others."], english, english), false);
+});
+
+// The scripted model's server is closed, or the suite never exits when it is
+// run as the plain Node program it is.
+model.close();
+world.close();
 await finish();

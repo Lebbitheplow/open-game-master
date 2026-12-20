@@ -200,7 +200,7 @@ import { meetSpeakers } from "@/lib/dm/party-bonds";
 import { voiceOwedConscience } from "@/lib/dm/conscience-voice";
 import { readRomanceScene, romanceSceneNotes } from "@/lib/dm/romance-scenes";
 import type { Speaker, SpokenLine } from "@/lib/dm/speech";
-import { pcLineCuts, unsaidPlayerLines } from "@/lib/dm/pc-speech-logic";
+import { pcLineCuts, unsaidPlayerLines, writtenInEnglish } from "@/lib/dm/pc-speech-logic";
 import { companionQuestionOnly } from "@/lib/dm/dialogue-turn-logic";
 import { badArguments, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { callKey, sameCallAnswer, undoneLine } from "@/lib/dm/refused-calls-logic";
@@ -4283,16 +4283,21 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // turn is cut, read off the speakers the guard's reads already named
     // (play-test 2026-12-19, src/lib/dm/pc-speech-logic.ts).
     const began = Date.parse(turn.createdAt);
-    const unsaid = unsaidPlayerLines(
-      spoken,
-      // A companion is never a player's to voice, commanded or not: in solo
-      // play the player commands it, and its answers were cut (r14 play).
-      new Set(sheets.filter((sheet) => !sheet.isCompanion && !aiPlaysSheet(campaign, sheet)).map((sheet) => sheet.id)),
-      playerLinesSinceDm(campaign.id)
-        .filter((line) => Date.parse(line.createdAt) <= began)
-        .map((line) => line.content),
-      stopWordsFor(tableLanguage),
-    );
+    const playerWords = playerLinesSinceDm(campaign.id)
+      .filter((line) => Date.parse(line.createdAt) <= began)
+      .map((line) => line.content);
+    // Words written in English at a table of another language share none
+    // with the story told in that language: nothing is compared, nothing cut.
+    const unsaid = writtenInEnglish(playerWords, stopWordsFor(tableLanguage), stopWordsFor("english"))
+      ? []
+      : unsaidPlayerLines(
+          spoken,
+          // A companion is never a player's to voice, commanded or not: in solo
+          // play the player commands it, and its answers were cut (r14 play).
+          new Set(sheets.filter((sheet) => !sheet.isCompanion && !aiPlaysSheet(campaign, sheet)).map((sheet) => sheet.id)),
+          playerWords,
+          stopWordsFor(tableLanguage),
+        );
     // Only where the prose itself makes the line theirs: the reader's
     // speaker alone gave a companion's answers to the player's character.
     const cutLines: SpokenLine[] = [];
