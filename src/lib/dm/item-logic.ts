@@ -157,14 +157,39 @@ export function notCarried(who: string, carried: string[], name: string, known: 
 // coin (keepsake)") is a thing and stays one: only counting words, and the
 // plain words money is found under ("ein paar alte Münzen", play-test
 // 2026-12-19), may stand before the coin.
-const COUNTING = String.raw`\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|some|several|few|handful|of|ein|eine|einen|einige|paar|handvoll|zwei|drei|vier|fünf|zehn|zwanzig|un|une|deux|trois|quatre|cinq|dix|vingt|quelques|des|poignée|uno|una|unos|unas|dos|tres|cuatro|cinco|diez|veinte|algunas|algunos|puñado|de|old|ancient|tarnished|loose|scattered|alte|alten|alter|altes|antike|antiken|lose|losen|verstreute|verstreuten|vieilles|anciennes|viejas|antiguas|sueltas`;
-const COIN_NAME = new RegExp(
-  String.raw`^(?:(?:${COUNTING})\s+){0,4}(?:(?:gold|silver|copper|electrum|platinum)\s+(?:coins?|pieces?)|coins?|gp|sp|cp|ep|pp|(?:gold|silber|kupfer|elektrum|platin)(?:stücke?)|(?:gold|silber|kupfer|elektrum|platin)?münzen?|pi[eè]ces?(?:\s+(?:d'|de\s+)(?:or|argent|cuivre|[ée]lectrum|platine))?|monedas?(?:\s+de\s+(?:oro|plata|cobre|electro|platino))?)$`,
-  "iu",
-);
+const COUNTING = String.raw`\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|some|several|few|handful|of|ein|eine|einen|einige|paar|handvoll|zwei|drei|vier|fünf|zehn|zwanzig|un|une|deux|trois|quatre|cinq|dix|vingt|quelques|des|poignée|uno|una|unos|unas|dos|tres|cuatro|cinco|diez|veinte|algunas|algunos|puñado|de`;
+const AGED = String.raw`old|ancient|tarnished|loose|scattered|alte|alten|alter|altes|antike|antiken|lose|losen|verstreute|verstreuten|vieilles|anciennes|viejas|antiguas|sueltas`;
+const CODES = "pp|gp|ep|sp|cp";
+const ENGLISH = "gold|silver|copper|electrum|platinum";
+const GERMAN = "gold|silber|kupfer|elektrum|platin";
+const FRENCH = String.raw`(?:d['’]|de\s+)(?:or|argent|cuivre|[ée]lectrum|platine)`;
+const SPANISH = String.raw`de\s+(?:oro|plata|cobre|electro|platino)`;
+// The ways a name is money and nothing else. The first is the play-test's
+// own; the other two are how a model writes an amount without a coin word,
+// which were granted as things: "50 gold" and "15 Silber", "20gp" and
+// "12 gp 30 sp".
+const MONEY_NAMES = [
+  new RegExp(
+    String.raw`^(?:(?:${COUNTING}|${AGED})\s+){0,4}(?:(?:(?:${ENGLISH})\s+)?coins?|(?:${ENGLISH})\s+pieces?|${CODES}|(?:${GERMAN})stücke?n?|(?:${GERMAN})?münzen?|pièces?(?:\s+${FRENCH})?|pieces?\s+${FRENCH}|monedas?(?:\s+${SPANISH})?|piezas?\s+${SPANISH})$`,
+    "iu",
+  ),
+  new RegExp(String.raw`^\d+\s*(?:${ENGLISH}|${GERMAN}|${SPANISH})$`, "iu"),
+  new RegExp(String.raw`^(?:\d+\s*(?:${CODES})(?:\s*(?:,|\+|&|and|und|et|y)\s*|\s+|$))+$`, "iu"),
+];
+// One coin under such a word, with no count, is a thing somebody found:
+// "Ancient Coin", "Alte Münze", "Tarnished coin". Refused as money, a
+// keepsake cost the turn a call to name again. Many of them are money
+// still ("old coins", "alte Münzen").
+const AGED_NAME = new RegExp(String.raw`^(?:(?:a|an|ein|eine|une|una)\s+)?(?:${AGED})\s`, "iu");
+const MANY_COINS = /\d|(?:coins|pieces|stücken?|münzen|pièces|monedas|piezas)(?![\p{L}])/iu;
+
+function isMoneyName(text: string): boolean {
+  const name = text.trim();
+  return MONEY_NAMES.some((money) => money.test(name)) && !(AGED_NAME.test(name) && !MANY_COINS.test(name));
+}
 
 export function coinGrantProblem(name: string, srdName: string | undefined, what: string): ToolError | null {
-  const coin = [name, srdName ?? ""].find((text) => COIN_NAME.test(text.trim()));
+  const coin = [name, srdName ?? ""].find(isMoneyName);
   if (!coin) {
     return null;
   }

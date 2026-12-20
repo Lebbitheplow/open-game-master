@@ -83,6 +83,30 @@ await test("money sent to grant_item is refused toward modify_gold, and a coin t
   }
 });
 
+// The money a model writes without a coin word was still granted as a thing
+// ("50 gold", "20gp", "12 gp 30 sp"), and one old coin somebody found was
+// refused as money.
+await test("an amount written as a number and a metal, or in the coins' codes, is money too; one aged coin with no count is a keepsake", async () => {
+  pack([]);
+  world.patch(hero.id, { gold: 5, copper: 0 });
+  for (const item of ["50 gold", "20 Gold", "15 Silber", "7 silver", "20gp", "12 gp 30 sp", "3 gp and 4 sp", "trois pièces d’or", "5 piezas de oro", "10 de oro", "3 Goldstücken", "ancient coins", "3 old coins", "alte Münzen"]) {
+    const granted = await act("grant_item", { item, tags: [] });
+    assert.equal(granted.ok, false, `${item} was granted`);
+    assert.match(granted.error, /modify_gold/, item);
+    assert.equal(granted.retry, true);
+  }
+  assert.equal(sheet().equipment.length, 0, "no coin went into the pack");
+  for (const item of ["Ancient Coin", "Old coin", "Alte Münze", "an ancient coin", "Tarnished coin", "gold ring", "silver dagger", "Goldring", "Silberdolch", "Gem worth 50 gp", "Purse (20 gp)", "Gold dust", "Chess piece", "Golden coin of the Old King"]) {
+    assert.equal((await act("grant_item", { item, tags: [] })).ok, true, `${item} is a thing`);
+  }
+  // A listed grant refuses its money and still hands over the rest.
+  pack([]);
+  const mixed = await act("grant_item", { items: [{ item: "Silver Ring", tags: [] }, { item: "20 gold" }] });
+  assert.ok(sheet().equipment.some((line) => line.name === "Silver Ring"), JSON.stringify(mixed));
+  assert.ok(!sheet().equipment.some((line) => /gold/i.test(line.name)), "the gold is not in the pack");
+  assert.match(JSON.stringify(mixed), /modify_gold/);
+});
+
 await test("a grant without a name is refused", async () => {
   pack([]);
   assert.equal((await act("grant_item", { item: "   " })).ok, false);
