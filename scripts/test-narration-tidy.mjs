@@ -155,6 +155,21 @@ check("a reply printed twice in one part keeps one copy, and short lines may rep
   assert.deepEqual(withoutRepeatedSentences([`${paragraph} "Run!" "Run!"\n\n${paragraph}`]), [`${paragraph} "Run!" "Run!"`]);
 });
 
+// Play test 2026-12-19 (Qwen3.6-35B, German table): the forced last call
+// printed the whole reply again, and only its long sentences went, so the
+// table read a second copy made of the short lines between them.
+check("a paragraph a later call prints again whole goes with its short lines; new prose keeps its own", () => {
+  const reply = [
+    "„Gut.“ Die Hauptfrau mustert euch lange, dann zieht sie ein gefaltetes Pergament aus ihrer Tasche.",
+    "„Hier ist der Passierschein.“ Das Siegel der Stadtwache prangt in rotem Wachs auf dem schweren Papier.",
+    "Sie reicht euch das Pergament. „Seid vorsichtig.“ Draußen vor dem Tor warten die Händler schon seit Stunden.",
+    "Sie lehnt sich vor. „Ich vertraue auf euch.“ Bringt es zurück, und die Stadt wird es euch danken.",
+  ].join("\n\n");
+  assert.deepEqual(withoutRepeatedSentences([reply, reply]), [reply]);
+  const more = "„Gut.“ Die Hauptfrau nickt euch noch einmal zu und wendet sich dann wieder ihren Karten zu.";
+  assert.deepEqual(withoutRepeatedSentences([reply, more]), [reply, more], "a short line beside new prose may be said again");
+});
+
 // Audit 2026-12-06, C13: the cut took the mark that opened a speech with the
 // sentence it cut, so the rest of the line was no speech to the page or the
 // voices, and it cut a song's refrain as a sentence said twice.
