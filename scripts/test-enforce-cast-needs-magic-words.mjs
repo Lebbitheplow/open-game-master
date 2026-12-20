@@ -79,10 +79,21 @@ await test("The reading: words of casting or of the spell's name, by language", 
   assert.equal(castInWords("Sera searches the goblins' packs.", "Detect Thoughts", "english"), false);
   assert.equal(castInWords("Sera mutters an incantation.", "Detect Thoughts", "english"), true);
   assert.equal(castInWords("Sera cerca tra le cose dei goblin.", "Detect Thoughts", "italian"), null, "a language with no list leaves the claim standing");
+  // A spell told by what it throws, and one read off a scroll.
+  assert.equal(castInWords("Mira hurls a ball of fire into the goblins.", "Fireball", "english"), true);
+  assert.equal(castInWords("A bolt of fire leaps from her hand.", "Scorching Ray", "english"), true);
+  assert.equal(castInWords("Sera unrolls the scroll and reads it aloud.", "Identify", "english"), true);
+  assert.equal(castInWords("Sera schleudert einen Feuerball auf die Goblins.", "Fireball", "german"), true);
+  assert.equal(castInWords("Ein Blitz zuckt aus ihren Fingern.", "Lightning Bolt", "german"), true);
+  assert.equal(castInWords("Sera projette une boule de feu sur les gobelins.", "Fireball", "french"), true);
+  assert.equal(castInWords("Sera arroja una bola de fuego contra los goblins.", "Fireball", "spanish"), true);
   // The spell's name as the table's language prints it.
   const asleep = "Sera legt Schlaf über die beiden Wachen am Tor.";
   assert.equal(castInWords(asleep, "Sleep", "german"), false);
   assert.equal(castInWords(asleep, "Sleep", "german", "Schlaf"), true);
+  // A class feature told with no word of magic is no spell, and is left as told.
+  assert.equal(castInWords("Bram lays his hands on the gash and it closes.", "Cure Wounds", "english"), false);
+  assert.equal(castInWords("Her body twists, fur sprouting, and a wolf stands where she stood.", "Polymorph", "english"), false);
 });
 
 finish();

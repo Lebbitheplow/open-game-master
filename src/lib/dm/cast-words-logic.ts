@@ -15,6 +15,14 @@
 // The stems err wide: a passage holding any of them still goes to the
 // reader's claim as before, so a list too long costs nothing but the case it
 // was written for. A language with no list leaves every claim standing.
+//
+// A spell told by what it throws is told in words of magic too: fire,
+// lightning, frost and thunder stand beside the flames and sparks, and a
+// scroll beside the wand. Without them "Mira hurls a ball of fire into the
+// goblins" and "Sera schleudert einen Feuerball" held no word of casting, so
+// a Fireball nothing paid for stood as told. A class feature told with none
+// of these words (hands laid on a wound, a body turning wolf) is left as it
+// is told: it is no spell, and a reader that files it as one is misreading.
 
 // Stems matched anywhere in a word, so compounds count ("Heilzauber",
 // "contresort", "hechizos").
@@ -24,16 +32,19 @@ const STEMS: Partial<Record<string, readonly string[]>> = {
     "göttlich", "gottheit", "arkan", "rune", "formel", "fluch", "verfluch", "heil", "kraft", "energie", "aura", "leucht", "glüh",
     "strahl", "schimmer", "funke", "flamme", "geist", "gedanke", "beschwört", "anrufung", "ruft", "murmel", "geste", "fokus",
     "symbol", "amulett", "stab", "mana", "bann", "illusion", "unsichtbar", "telepath", "hellseh", "vision", "erkenn", "spür",
+    "feuer", "blitz", "frost", "donner", "schriftrolle",
   ],
   french: [
     "sort", "magi", "incant", "lance", "rituel", "prière", "pri", "béni", "bénédiction", "divin", "arcan", "rune", "formule",
     "malédiction", "soign", "guéri", "énergie", "aura", "lumi", "lueur", "brill", "rayon", "étincel", "flamme", "esprit",
     "pensée", "invoqu", "murmur", "geste", "focal", "symbole", "amulette", "bâton", "illusion", "invisible", "télépath", "vision",
+    "feu", "foudre", "éclair", "givre", "tonnerre", "parchemin",
   ],
   spanish: [
     "hechiz", "conjur", "magi", "mágic", "lanza", "ritual", "oración", "reza", "bendic", "divin", "arcan", "runa", "fórmula",
     "maldic", "cura", "sana", "energía", "aura", "luz", "brill", "resplandec", "rayo", "chispa", "llama", "espíritu", "mente",
     "pensamiento", "invoca", "murmura", "gesto", "foco", "símbolo", "amuleto", "bastón", "ilusión", "invisible", "telepat", "visión",
+    "fuego", "relámpago", "trueno", "escarcha", "pergamino",
   ],
 };
 
@@ -41,6 +52,7 @@ const ENGLISH_STEMS = [
   "spell", "cast", "magic", "arcane", "divine", "ritual", "pray", "prayer", "bless", "curse", "incant", "chant", "invoke",
   "conjur", "rune", "glow", "shimmer", "light", "radian", "spark", "flame", "energy", "aura", "power", "heal", "mend", "mind",
   "thought", "sense", "vision", "illusion", "invisib", "telepath", "gesture", "focus", "symbol", "amulet", "staff", "wand", "word",
+  "fire", "frost", "thunder", "scroll",
 ];
 
 // True when the passage holds a word of casting or of the spell's name, false
