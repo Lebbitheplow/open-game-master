@@ -254,6 +254,42 @@ await test("The AI's own end_turn: it is told the enemies act first and the next
   assert.ok(backstop >= 0 && save > backstop, "the enemies' turns are said before Vesper's save");
 });
 
+// Play test 2026-12-19: Sera's save came at her place, then a goblin's
+// skipped turn killed her, and the pass line said after both still read
+// "Sera is dying: their turn is a death save" under the line of her death.
+await test("The AI's own end_turn: a hero the enemies kill after her save is not named dying in the pass line said after them", async () => {
+  const table = await stage({
+    order: [["Vyrrath Stormclaw", 18], ["Tamsin", 14], ["Vesper", 12], ["Goblin 1", 11], ["Thug 1", 11], ["Thug 2", 4]],
+    human: false,
+  });
+  const { world, kit, hero, enemy } = table;
+  // A natural 20 brings her up with 1 hit point; a maximum of 5 makes any
+  // club blow then massive damage. The goblin stands beside her, the others
+  // far off, so she is the one it strikes.
+  world.patch(hero("Vesper").id, { maxHp: 5 });
+  const board = kit.map();
+  kit.place(hero("Vesper").id, 6, 6);
+  kit.place(enemy("Goblin 1").id, 7, 6);
+  kit.place(hero("Vyrrath Stormclaw").id, 0, board.height - 1);
+  kit.place(hero("Tamsin").id, 1, board.height - 1);
+  const turn = createDmTurn(world.campaignId, [], "ai");
+  world.say("player", "That's my turn.", world.sheet(hero("Tamsin").id));
+  world.dice(20);
+  const ended = await invokeEngine(world.campaign(), { kind: "ai", turnId: turn.id }, { name: "end_turn", args: { characterId: hero("Tamsin").id } });
+  assert.equal(ended.ok, true, ended.error);
+  world.clearDice();
+  world.dice(18, 6, 6, 6, 6);
+  dmTurnEnds(world, getDmTurn(turn.id));
+  world.clearDice();
+  const lines = transcript(world);
+  assert.equal(world.sheet(hero("Vesper").id).deathSaves?.dead, true, `the goblin did not kill Vesper: ${lines.slice(-5).join(" | ")}`);
+  assert.ok(lines.some((line) => /^Skipped enemy turns resolve automatically: Goblin 1 attacks Vesper .*\. Vesper dies!/.test(line)), `the blow that killed her is told as a fall: ${lines.slice(-5).join(" | ")}`);
+  const died = lines.findLastIndex((line) => /Vesper (?:dies|is killed|has died)/.test(line));
+  for (const line of lines.slice(died + 1)) {
+    assert.doesNotMatch(line, /Vesper is dying/, `the dead hero is named dying: ${lines.slice(-5).join(" | ")}`);
+  }
+});
+
 await test("The model plays the enemies, then ends the next turn in the same reply: each acts once a round, and the round still turns over in between", async () => {
   const table = await stage({ human: false });
   const { world, hero, enemy } = table;
