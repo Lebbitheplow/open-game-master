@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -59,7 +59,13 @@ try {
   const mockPath = path.join(dir, "fake-mcp.mjs");
   const helperPath = path.join(dir, "fake-token.mjs");
   const configPath = path.join(dir, "receiver.json");
-  writeFileSync(helperPath, 'process.stdout.write(JSON.stringify({Authorization:"Bearer fixture-token"}));');
+  const authLog = path.join(dir, "auth-reads.log");
+  // Each run of the credential helper leaves a mark: on Windows a token read
+  // starts PowerShell, so a companion must not read it on every check.
+  writeFileSync(helperPath, `import { appendFileSync } from "node:fs";
+    if (process.env.OGM_TEST_AUTH_LOG) appendFileSync(process.env.OGM_TEST_AUTH_LOG, "x");
+    process.stdout.write(JSON.stringify({Authorization:"Bearer fixture-token"}));`);
+  const authReads = () => (existsSync(authLog) ? readFileSync(authLog, "utf8").length : 0);
   writeFileSync(mockPath, `
     import assert from "node:assert/strict";
     import { registerHooks, syncBuiltinESMExports } from "node:module";
@@ -91,6 +97,7 @@ try {
       }});
     }
     let reads = 0;
+    let denied = 0;
     globalThis.fetch = async (url, request) => {
       assert.equal(url, "https://odm.example.test/api/mcp");
       assert.equal(request.headers.Authorization, "Bearer fixture-token");
@@ -98,6 +105,11 @@ try {
       let result = {};
       if (body.method !== "initialize") {
         assert.equal(body.method, "tools/call");
+        // "once" refuses the first check, as a server does a helper's
+        // short-lived token that ran out; "always" a revoked connection.
+        if (process.env.OGM_TEST_DENY === "always" || (process.env.OGM_TEST_DENY === "once" && !denied++)) {
+          return new Response("", { status: 401 });
+        }
         if (process.env.OGM_TEST_LISTEN) {
           assert.equal(body.params.name, "odm_get_player_webhook_opportunities");
           assert.equal(body.params.arguments.subscriptionId, "seat-a");
@@ -130,14 +142,24 @@ try {
   assert.match(rejected.stderr, /No polling seat for this campaign and character/);
   assert.doesNotMatch(rejected.stdout + rejected.stderr, /fixture-token/);
   writeFileSync(configPath, JSON.stringify({ ...config, stateDirectory: "correct-seat", codexBinary: process.execPath, authCommand: [process.execPath, helperPath] }));
-  const listen = spawnSync(process.execPath, ["--import", pathToFileURL(mockPath).href, cli, "--listen", configPath], {
-    encoding: "utf8", timeout: 15000, env: { ...process.env, OGM_TEST_LISTEN: "1" },
+  const listenWith = (deny) => spawnSync(process.execPath, ["--import", pathToFileURL(mockPath).href, cli, "--listen", configPath], {
+    encoding: "utf8", timeout: 15000, env: { ...process.env, OGM_TEST_LISTEN: "1", OGM_TEST_DENY: deny, OGM_TEST_AUTH_LOG: authLog },
   });
+  const listen = listenWith("once");
   assert.equal(listen.status, 0, listen.error?.message ?? listen.stderr);
   assert.match(listen.stdout, /campaign ended/);
+  // Read for the first call and once more after the refusal, never per check.
+  assert.equal(authReads(), 2);
   const ledger = JSON.parse(readFileSync(path.join(dir, "correct-seat", "inbox.json"), "utf8"));
   assert.equal(ledger.threadId, "fixture-thread");
   assert.deepEqual(Object.values(ledger.jobs).map((job) => [job.event.opportunityId, job.state]), [["turn:act", "complete"]]);
+  // A revoked connection stops the companion with a plain reason, and its
+  // lock goes with it so a new pairing can start.
+  const revoked = listenWith("always");
+  assert.equal(revoked.status, 1, revoked.error?.message ?? revoked.stdout);
+  assert.match(revoked.stderr, /no longer accepts this polling seat/);
+  assert.equal(existsSync(path.join(dir, "correct-seat", "receiver.lock")), false);
+  assert.doesNotMatch(revoked.stdout + revoked.stderr, /fixture-token/);
   console.log("Player polling passed: CLI seat selection, outbound-only turn, wake guards and restart.");
 } finally {
   rmSync(dir, { recursive: true, force: true });

@@ -43,13 +43,25 @@ async function headers() {
   return { Authorization: value.Authorization };
 }
 
+// Read once per process and kept: on Windows each read starts PowerShell,
+// which a companion checking every few seconds cannot afford. A token the
+// server refuses is read again once, for a helper that hands out short-lived
+// ones.
+let auth = null;
 async function mcp(method, params) {
-  const response = await fetch(config.mcpUrl, {
-    method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000),
-    headers: { ...(await headers()), "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": "2025-03-26" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-  });
-  if (response.status === 401 || response.status === 403) throw new AccessDenied();
+  let response;
+  for (;;) {
+    const fresh = auth === null;
+    auth ??= await headers();
+    response = await fetch(config.mcpUrl, {
+      method: "POST", redirect: "error", signal: AbortSignal.timeout(30_000),
+      headers: { ...auth, "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": "2025-03-26" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+    });
+    if (response.status !== 401 && response.status !== 403) break;
+    auth = null;
+    if (fresh) throw new AccessDenied();
+  }
   if (!response.ok) throw new Error("ODM connection failed; check the grant and server.");
   const body = await response.text();
   let message;
