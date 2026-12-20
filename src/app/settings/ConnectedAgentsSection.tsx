@@ -98,7 +98,12 @@ export function ConnectedAgentsSection() {
   const [leaving, setLeaving] = useState<string | null>(null);
   const [links, setLinks] = useState<AgentLink[]>([]);
   const [stoppedLinks, setStoppedLinks] = useState<StoppedLink[]>([]);
-  const showsLinks = hostOffers(useCapabilities(), "agentLinks");
+  const capabilities = useCapabilities();
+  const showsLinks = hostOffers(capabilities, "agentLinks");
+  // An app that adds a server by its address alone (a Claude custom
+  // connector) signs in with OAuth (src/lib/agents/oauth.ts). Without this
+  // line nothing on the page says that address is all such an app needs.
+  const showsOAuth = hostOffers(capabilities, "mcpOAuth");
 
   useEffect(() => {
     readLoad<{ grants?: Grant[]; mcpUrl?: string; assistantUrl?: string; pollLinks?: boolean; links?: AgentLink[]; stoppedLinks?: StoppedLink[] }>(t, fetch("/api/profile/agents"), t("The connected agents")).then((outcome) => {
@@ -317,6 +322,11 @@ export function ConnectedAgentsSection() {
           <Plug className="size-3.5" /> {t("Connect an agent")}
         </button>
       )}
+      {showsOAuth && mcpUrl ? (
+        <p className="mt-3 break-all text-xs text-stone-500">
+          {t("A Claude custom connector, or another app that asks only for a server address, needs no token: give it {url} and approve it on the page it opens here.", { url: mcpUrl })}
+        </p>
+      ) : null}
     </PageSection>
   );
 }

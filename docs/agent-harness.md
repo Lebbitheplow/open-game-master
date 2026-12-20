@@ -187,7 +187,10 @@ instead of a pasted token. Give it `<public-url>/api/mcp`. It finds where to
 sign in from that endpoint's 401 and sends you to this server's **Connect an
 app** page. There you sign in if you are not already, see the app's name and
 the site it returns to, tick what it may do and pick a campaign, as in
-Settings > Connected agents, and approve. The app then holds a connection
+Settings > Connected agents, and approve. The page starts with only reading
+and playing ticked, even when the app asked for everything, so Game Master
+powers are never handed over by one click. Settings > Connected agents
+shows the address to give such an app. The app then holds a connection
 like any other: it is listed in Settings > Connected agents under the app's
 name, and Revoke, the connection's 90 days, a password change or deleting
 the account end it there and then. Connecting the same app again replaces
@@ -196,7 +199,10 @@ through a chat.
 
 The server needs an https address the app can reach (its public URL, or
 `APP_PUBLIC_URL`); a device world's assistant link carries a fixed token
-and does not take part. What the server offers, for anyone writing a client
+and does not take part. Set the public URL behind a tunnel or a reverse
+proxy: the metadata's addresses and the issuer come from it, and without it
+they come from the request's host headers, which an app checks against the
+address it was given. What the server offers, for anyone writing a client
 or checking one:
 
 - Resource metadata (RFC 9728) at
@@ -217,12 +223,14 @@ or checking one:
   fewer than the app asked for, never more.
 - Tokens at `/api/oauth/token`: access tokens (`odmo_`) last an hour,
   refresh tokens (`odmr_`) last as long as the connection and are spent on
-  use. A code traded twice ends the connection it made.
+  use. A code traded twice ends the connection it made, and so does a
+  refresh token traded twice: one of the two holding it is a thief.
 - Revocation (RFC 7009) at `/api/oauth/revoke` ends the whole connection.
 
 Tokens are kept only as hashes. Registered apps, waiting sign-ins and codes
-are capped so open registration cannot fill the database or memory, and a
-server restart forgets sign-ins still waiting, which costs one more click.
+are capped so open registration cannot fill the database or memory, one
+address may register 60 apps an hour, and a server restart forgets
+sign-ins still waiting, which costs one more click.
 
 For a connected player agent that should wake when its character has a
 decision, see [Player webhooks](player-webhooks.md). This opt-in server
