@@ -678,8 +678,26 @@ body::before {
     background:
       linear-gradient(180deg, rgba(41, 34, 71, 0.94), rgba(13, 11, 28, 0.97)),
       radial-gradient(ellipse 120% 60% at 50% -20%, rgba(107, 99, 148, 0.14), transparent 60%);
+  }
+  /* The blur is for a panel that opens over the page's own text: a
+     dropdown, a popover. A dialog that stands on the dark, already blurred
+     overlay gains nothing from a second blur behind a fill this heavy, and
+     neither does a menu on its solid sheet (below); the browser still worked
+     both out again for the whole panel on every frame that anything moved
+     underneath. */
+  .panel-smoke,
+  [role="dialog"].panel,
+  [role="alertdialog"].panel,
+  [role="listbox"].panel {
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
+  }
+  .dialog-overlay ~ [role="dialog"].panel,
+  .dialog-overlay ~ [role="alertdialog"].panel,
+  .dialog-overlay [role="dialog"].panel,
+  .dialog-overlay [role="alertdialog"].panel {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   /* Gold corner brackets, the arcane frame signature. Pair with .panel.
@@ -1891,8 +1909,6 @@ button[data-busy="true"]::after {
 .panel[data-radix-menu-content],
 .bell-panel {
   background-color: #151029;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
 }
 html[data-theme="light"] [role="menu"].panel,
 html[data-theme="light"] .panel[data-radix-menu-content],
