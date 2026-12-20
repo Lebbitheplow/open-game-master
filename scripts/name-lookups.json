@@ -9,6 +9,9 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/i18n/distance.ts#partial": [["pattern", 3, "a fixed pattern over the interface's English catalog keys (the placeholder before ft, feet or -foot), which reads no record's name"]],
+    "lib/i18n/distance.ts#keyed": [["key", 2, "the metres languages' codes and a cache by catalog key, ODM's own English keys, never a record's name"]],
+    "lib/i18n/distance.ts#number": [["parse", 1, "a placeholder's value tested for a plain figure before it is converted to metres; never a record's name"]],
     "app/characters/builder/KitChoicesSection.tsx#keyed": [["key",1,"a picker row's weapon damage by the weapon table's own name, the row the picker lists"]],
     "app/characters/builder/heroNames.ts#keyed": [["key",1,"Lineage id for new suggestions."]],
     "lib/content/published-reading-logic.ts#first": [["key",2,"Exact source keys, complete English field/path witnesses and unique unchanged printed abilities for read metadata; no engine rule, saved record or arbitrary text matched."],["key",1,"Only one printed ability matched by both its complete source name and its text, never a partial name."]],

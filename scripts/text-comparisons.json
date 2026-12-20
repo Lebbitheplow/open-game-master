@@ -38,6 +38,11 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/i18n/distance.ts#\\b": [["key", 4, "the interface's own English catalog keys (developer-written source lines) and the metres languages' codes, read to find a line's distance placeholders; never a record's name or words a person wrote"]],
+    "lib/i18n/distance.ts#\\w": [["key", 3, "the interface's own English catalog keys (developer-written source lines) and the metres languages' codes, read to find a line's distance placeholders; never a record's name or words a person wrote"]],
+    "lib/i18n/distance.ts#re-word": [["key", 1, "the unit words ft, feet and foot in the English catalog keys, which every line is keyed by: a distance placeholder is the one before them"]],
+    "lib/i18n/distance.ts#str-key": [["key", 1, "the metres languages' codes (fr, es, de), a fixed table, never a record's name"]],
+    "lib/battlemap/spell-glyph-logic.ts#str-key": [["key", 1, "an area's engine shape (cone, cube, line, sphere, cylinder) read to its catalog word, the engine's own vocabulary"]],
     "lib/schemas/request-problem-logic.ts#[a-z]": [["key",2,"a schema field's own camelCase key split into words for a refusal; never a person's text"]],
     "lib/schemas/request-problem-logic.ts#str-key": [["key",1,"a schema field's own key read in the table of the sheet's words for it"]],
     "lib/schemas/request-problem-logic.ts#toLowerCase": [["display",1,"a schema field's own key (featChoices) put in words for a refusal, shown, never compared"]],
