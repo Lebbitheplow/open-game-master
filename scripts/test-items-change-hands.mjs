@@ -649,6 +649,54 @@ await test("Coin is credited only in an amount the narration itself writes out: 
   assert.equal(found({}, { told: "He counts out 20 gp.", purse: 2000 }), null);
 });
 
+// "Arin hands Bela ten gold" is read as a payment of Arin's and a gain of
+// Bela's. Credited alone, the gain made ten gold out of nothing.
+await test("Coin one hero hands another is credited only once it has left the giver's purse.", async () => {
+  const two = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
+  const { settleItemClaims } = await import("../src/lib/dm/item-claims.ts");
+  const campaigns = await import("../src/lib/db/campaigns.ts");
+  const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+  const arin = two.addHero({ name: "Arin", class: "fighter", level: 3, maxHp: 30, gold: 15 });
+  const bela = two.addHero({ name: "Bela", class: "rogue", level: 3, maxHp: 24, gold: 2 });
+  const told = "Arin counts ten gold into Bela's palm, and she tucks it away.";
+  const claims = [
+    { kind: "item", character: arin.id, name: "Arin", change: "gives", item: "10 gp", copper: 1000, said: true, quote: "Arin counts ten gold into Bela's palm" },
+    { kind: "item", character: bela.id, name: "Bela", change: "gains", item: "10 gp", copper: 1000, quote: "she tucks it away" },
+  ];
+  const settle = async () => {
+    const ran = [];
+    const settled = await settleItemClaims(campaigns.getCampaignById(two.campaignId), {
+      turn: null,
+      sheets: two.sheets(),
+      claims,
+      run: async (made) => {
+        ran.push(made);
+        return { ok: true };
+      },
+      look: async (owed) => owed.map((entry) => ({ ...entry, confirmed: true })),
+      unasked: true,
+      told,
+    });
+    return { ran, settled };
+  };
+  // Arin's player wrote nothing of it: both halves are the narrator's, and no coin is made.
+  const alone = await settle();
+  assert.deepEqual(alone.ran, [], "nothing is credited while the ten gold is still in Arin's purse");
+  assert.equal(alone.settled.noted, 2, "a note for each of them");
+  // Arin's player counted it out: the engine pays it, and then Bela has it.
+  insertCampaignMessage({ campaignId: two.campaignId, seq: campaigns.allocateSeq(two.campaignId), authorType: "player", userId: arin.userId, characterId: arin.id, content: "I give Bela 10 gold for the rope." });
+  const paid = await settle();
+  assert.deepEqual(
+    paid.ran.map((made) => [made.name, made.args.characterId, made.args.coins]),
+    [
+      ["modify_gold", arin.id, "-10 gp"],
+      ["modify_gold", bela.id, "+10 gp"],
+    ],
+  );
+  assert.equal(paid.settled.noted, 0);
+  two.close();
+});
+
 // Issue 1317, as it was played: two wraps from a stall no list prices, five
 // gold for both. The engine paid the five gold itself and left the wraps;
 // the purchase the narrator tried was refused toward grant_item and
