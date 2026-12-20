@@ -169,6 +169,13 @@ export function ownTurnOf(encounter: Encounter | null, id: string): boolean {
 // taken its action. The engine read the pointer and took a readied swing
 // released as the worm acted for the character's own Attack action, which
 // began their turn early and spent its attack.
+//
+// A pass that would turn the round over stops at the end of the order, the
+// pointer naming who is up next (encounter-tools.ts advancePointer, `rest`):
+// their turn has not begun either, and no turnStart marks it. In a fight of
+// one hero every pass is such a one, so their readied strike was taken for
+// the Attack action of a turn not yet theirs: no reaction spent, nothing
+// released, and a second swing after it.
 export function releasesReadiedOffTurn(encounter: Encounter | null, sheet: { id: string; conditions: string[]; conditionMeta?: unknown }): boolean {
   const entry = encounter?.orderReady ? encounter.order[encounter.turnIndex] : undefined;
   return Boolean(
@@ -176,7 +183,7 @@ export function releasesReadiedOffTurn(encounter: Encounter | null, sheet: { id:
       entry &&
       readiedHeld(sheet) &&
       orderEntryId(entry) === sheet.id &&
-      encounter.legendary.turnStart === sheet.id &&
+      (encounter.legendary.turnStart === sheet.id || encounter.legendary.rest?.wrap === true) &&
       passEnemies(encounter).length,
   );
 }

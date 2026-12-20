@@ -179,6 +179,20 @@ await test("A rest, the road, hours passing and downtime answer only food or dri
   assert.deepEqual(logic.unrecordedItems(told, [{ name: "travel", args: {}, result: { error: "x", retry: true } }]), told, "a refused call eats nothing");
 });
 
+// Left out of the moves, coin drawn from the party's purse and told was a
+// gain no call had recorded: on a turn's last call the server would credit
+// it a second time (settleItemClaims foundCoin).
+await test("The party's shared pack and purse record what a character takes from them and puts in them.", () => {
+  const coin = claim({ change: "gains", item: "20 gp", copper: 2000, carried: undefined });
+  assert.deepEqual(logic.unrecordedItems([coin], [ok("party_stash", { do: "withdraw", characterId: "j", coins: "20 gp" })]), []);
+  assert.deepEqual(logic.unrecordedItems([coin], [ok("party_stash", { do: "deposit", characterId: "j", coins: "20 gp" })]), [coin], "coin put in is no coin gained");
+  assert.deepEqual(logic.unrecordedItems([claim({ item: "5 gp", copper: 500, carried: undefined })], [ok("party_stash", { do: "deposit", characterId: "j", gold: 5 })]), []);
+  const rope = claim({ change: "gains", item: "Rope, hempen (50 feet)", carried: undefined });
+  assert.deepEqual(logic.unrecordedItems([rope], [ok("party_stash", { do: "take", characterId: "j", item: "Rope, hempen (50 feet)" })]), []);
+  assert.deepEqual(logic.unrecordedItems([claim({})], [ok("party_stash", { do: "stow", characterId: "j", item: "Rations" })]), []);
+  assert.deepEqual(logic.unrecordedItems([rope], [ok("party_stash", { do: "take", characterId: "b", item: "Rope, hempen (50 feet)" })]), [rope], "another's take is not this one's");
+});
+
 await test("A gain is recorded by a grant under any name, one grant a gain, and money by coin moved the same way.", () => {
   const ledger = claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" });
   const key = claim({ change: "gains", item: "iron key", carried: undefined, quote: "and an iron key" });
@@ -281,6 +295,63 @@ await test("The narrator is told what moved, which tool makes each real, and tha
   assert.match(prompt, /grant_item for a thing gained/);
   assert.match(prompt, /If nothing changed hands .* call no tool and give the same narration again/);
   assert.match(logic.itemNote([claim({ change: "gains", item: "soot-stained ledger", carried: undefined })]), /make it real now with grant_item; if it did not/);
+});
+
+// Play-test 2026-12-19: three gains under a plinth made a note past the
+// stored fact's 300 characters, cut at "...; Ve" before the GM was told what
+// to do, and the loot was never granted.
+await test("A GM note always fits its fact whole, the tool to use included, however many things it names.", () => {
+  const plinth = [
+    claim({ change: "gains", name: "Vex", item: "a small, dusty bag", carried: undefined, quote: "Unter einer losen Steinplatte im Sockel liegt ein kleiner, staubiger Beutel, kaum größer als eine Faust, mit einem ausgefransten Lederband verschnürt." }),
+    claim({ change: "gains", name: "Vex", item: "a small, rusty key", carried: undefined, quote: "Darin liegen ein paar alte Münzen, deren Prägung kaum noch zu erkennen ist, und ein kleiner, rostiger Schlüssel mit einem Ring aus Messing." }),
+    claim({ change: "gains", name: "Vex", item: "old coins", carried: undefined, quote: "Du steckst die Beute ein, während der Staub sich langsam wieder auf den Boden senkt und die Kammer still wird." }),
+  ];
+  for (const claims of [plinth, plinth.slice(0, 2)]) {
+    const note = logic.itemNote(claims);
+    assert.ok(note.length <= 300, `${note.length} characters: ${note}`);
+    assert.match(note, /make it real now with grant_item; if it did not \(the thing was only offered or shown\), leave it\.$/);
+    assert.match(note, /^Your last narration had Vex gains a small, dusty bag/);
+  }
+  assert.match(logic.itemNote(plinth), /Vex gains old coins/, "three things are all named");
+  const short = logic.itemNote([claim({ change: "gains", item: "soot-stained ledger", carried: undefined, quote: "presses a ledger into your hands" })]);
+  assert.match(short, /Jason gains soot-stained ledger \("presses a ledger into your hands"\)/, "a short note keeps its quote");
+});
+
+// The note fitted by dropping names told the GM "1 thing moved ... make it
+// real now with remove_item" for one scroll handed over by a hero with a
+// long name: nothing said whose, or what.
+await test("A GM note with little room keeps who and what: the ask takes its short form before any name is dropped, and a name too long loses only its end.", () => {
+  const fits = (note) => {
+    assert.ok(note.length <= 300, `${note.length} characters: ${note}`);
+    assert.match(note, /^Your last narration had .*make it real now with .*leave it\.$/);
+  };
+  const scroll = logic.itemNote([claim({ name: "Bartholomew Thistlewick", item: "Scroll of Protection from Fiends and Undead" })]);
+  fits(scroll);
+  assert.match(scroll, /Bartholomew Thistlewick hands over Scroll of Protection from Fiends and Undead, and no tool recorded it\. If it happened, make it real now with remove_item \(handle_item hand in the party\); if it did not, leave it\.$/);
+  // Six finds: every one named, where the long ask named two and counted four.
+  const finds = ["a small, dusty bag", "a small, rusty key", "old coins", "a cracked hand mirror", "a bundle of letters", "a brass spyglass"].map((item) => claim({ change: "gains", name: "Vex", item, carried: undefined, quote: "Du steckst die Beute ein, während der Staub sich langsam wieder auf den Boden senkt." }));
+  const six = logic.itemNote(finds);
+  fits(six);
+  for (const find of finds) {
+    assert.ok(six.includes(`Vex gains ${find.item}`), `${find.item} is named: ${six}`);
+  }
+  // Every kind of move at once, a trade among them: each tool is still named, and the note is whole.
+  const mixed = logic.itemNote([
+    claim({ item: "2 gp", copper: 200, carried: undefined }),
+    claim({ change: "gains", item: "silverleaf wrap", carried: undefined }),
+    claim({ change: "uses", item: "Potion of Healing" }),
+    claim({}),
+    claim({ change: "loses", item: "Waterskin" }),
+  ]);
+  fits(mixed);
+  assert.match(mixed, /^Your last narration had Jason hands over 2 gp; /);
+  assert.match(mixed, /make it real now with purchase, use_item, remove_item \(handle_item hand in the party\), remove_item; if it did not, leave it\.$/);
+  assert.match(mixed, /and \d more/, "past the room the rest are counted");
+  // One name longer than any room loses its end, never who or what it starts with.
+  const locket = logic.itemNote([claim({ change: "gains", name: "Bartholomew Thistlewick", carried: undefined, item: "a small tarnished silver locket on a broken chain with a faded portrait of a woman inside it and an inscription on the back that reads for my dearest" })]);
+  fits(locket);
+  assert.match(locket, /^Your last narration had Bartholomew Thistlewick gains a small tarnished silver locket on a broken chain/);
+  assert.match(locket, /\.\.\., and no tool recorded it\. If it happened, make it real now with grant_item; if it did not, leave it\.$/);
 });
 
 // Issue 1317: a buy at a stall, told with no call, had its coin settled alone
@@ -501,6 +572,170 @@ await test("Coin a player counts out and the story takes is paid from the purse;
   assert.ok(asked().some((text) => /Jason hands over Rations \(1 day\)/.test(text)));
 });
 
+// Play-test 2026-12-19: a captain's 20 gp reward and a purse found under a
+// plinth were told on a turn's last call, where no tool can be called, and
+// the next turn's note went unread: the purse never held them.
+await test("Coin the story puts in a purse with its amount, confirmed by the second look, is credited when the narrator had no call left to book it; never once it was asked and booked nothing.", async () => {
+  fresh();
+  const reward = `The captain slaps a pouch into your palm. "Twenty gold, as agreed."${LONG}`;
+  const gains = { kind: "item", who: jason.id, change: "gains", item: "20 gp", quote: "The captain slaps a pouch into your palm" };
+  const waits = Array.from({ length: 3 }, (_, n) => reply({ calls: [call("pass_time", { amount: n + 1, unit: "minutes", reason: "the walk" })] }));
+  model.script([...waits, reply({ text: reward })]);
+  model.items([[gains], [gains]]);
+  model.looks([true]);
+  await model.turn(world, "I report to the captain and ask for my pay.", jason.id, jason.userId);
+  assert.ok(!asked().some((text) => /no tool moved this turn/.test(text)), "no call was left to send the narrator back");
+  assert.equal(world.sheet(jason.id).gold, 32, "twelve gold and the twenty");
+  assert.equal(notes().length, 0, "nothing is left for the GM");
+  // Only held out, the look says no: nothing is credited.
+  fresh();
+  const offered = `The captain sets a pouch on the table between you. "Twenty gold, if you take the next job."${LONG}`;
+  const held = { ...gains, quote: "The captain sets a pouch on the table between you" };
+  model.script([...waits, reply({ text: offered })]);
+  model.items([[held], [held]]);
+  model.looks([false]);
+  await model.turn(world, "What is in the pouch?", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 12, "an offer is no pay");
+  // Asked, the narrator answers nothing changed hands: its word stands.
+  fresh();
+  const given = `A merchant presses twenty gold into your hand for the warning.${LONG}`;
+  const paid = { ...gains, quote: "A merchant presses twenty gold into your hand" };
+  model.script([reply({ text: given }), reply({ text: given.replace("presses", "tries to press") })]);
+  model.items([[paid], [paid], [paid]]);
+  model.looks([true]);
+  await model.turn(world, "I warn the merchant about the bandits.", jason.id, jason.userId);
+  assert.ok(asked().some((text) => /no tool moved this turn/.test(text)), "the narrator was sent back");
+  assert.equal(world.sheet(jason.id).gold, 12, "the narrator's answer that nothing moved stands");
+  // An amount with no coins' codes is no amount: left to the narrator.
+  fresh();
+  const few = `You scoop a few old coins from the dust and pocket them.${LONG}`;
+  const coins = { ...gains, item: "old coins", quote: "You scoop a few old coins from the dust" };
+  model.script([...waits, reply({ text: few })]);
+  model.items([[coins], [coins]]);
+  model.looks([true]);
+  await model.turn(world, "I search the dust.", jason.id, jason.userId);
+  assert.equal(world.sheet(jason.id).gold, 12);
+  assert.equal(notes().length, 1, "the GM is told instead");
+});
+
+// The engine books this coin with no call of the narrator's behind it, so
+// the amount is held to the page as a payment's is (play-test 2026-12-18: a
+// reader wrote "5 gp" for "eine Goldmünze"), and a purse only counted is not
+// a purse filled.
+await test("Coin is credited only in an amount the narration itself writes out: never a number of the reader's own or one only the player wrote, and never the purse they already hold.", async () => {
+  const waits = Array.from({ length: 3 }, (_, n) => reply({ calls: [call("pass_time", { amount: n + 1, unit: "minutes", reason: "the walk" })] }));
+  const last = async (text, item, quote, said) => {
+    fresh();
+    const gains = { kind: "item", who: jason.id, change: "gains", item, quote };
+    model.script([...waits, reply({ text: `${text}${LONG}` })]);
+    model.items([[gains], [gains]]);
+    model.looks([true]);
+    await model.turn(world, said, jason.id, jason.userId);
+    return world.sheet(jason.id).gold;
+  };
+  assert.equal(await last("The captain slaps a heavy pouch into your palm and waves you off.", "50 gp", "The captain slaps a heavy pouch into your palm", "I hold out my hand for the pay."), 12, "no amount on the page, no coin");
+  assert.equal(notes().length, 1, "the GM is told instead");
+  assert.equal(await last("You sweep the chest's coins into your pack while the lid still swings.", "500 gp", "You sweep the chest's coins into your pack", "I take the 500 gold from the chest."), 12, "the player's number is a wish");
+  assert.equal(await last("You tip your purse out on the bar and count it twice: twelve gold, no more.", "12 gp", "You tip your purse out on the bar", "I count my coin."), 12, "a purse counted is not a purse filled");
+  // Written out in the narration, in digits or in the table's number words, it is credited.
+  assert.equal(await last("The quartermaster counts 30 gp into your hand without looking up.", "30 gp", "The quartermaster counts 30 gp into your hand", "I collect the bounty."), 42);
+  assert.equal(await last("A single gold coin gleams in the gutter, and you pocket it.", "1 gp", "A single gold coin gleams in the gutter", "I look down."), 13, "one coin named alone is one coin");
+  // The pure ruling, at a German table: the table's own number words count.
+  const found = (fields, input) => logic.foundCoin({ kind: "item", character: "j", name: "Jason", change: "gains", item: "20 gp", copper: 2000, confirmed: true, quote: "q", ...fields }, { told: "", language: "english", purse: 1200, ...input });
+  assert.deepEqual(found({}, { told: "Der Hauptmann zählt dir zwanzig Goldmünzen in die Hand.", language: "german" }), { name: "modify_gold", args: { characterId: "j", coins: "+20 gp", reason: "Gained in the story" } });
+  assert.equal(found({}, { told: "Der Hauptmann drückt dir einen Beutel in die Hand.", language: "german" }), null);
+  assert.equal(found({ confirmed: undefined }, { told: "He counts out 20 gp." }), null, "only what the second look confirmed");
+  assert.equal(found({ change: "gives" }, { told: "He counts out 20 gp." }), null, "coin paid out is never credited");
+  assert.equal(found({}, { told: "He counts out 20 gp.", purse: 2000 }), null);
+});
+
+// "Arin hands Bela ten gold" is read as a payment of Arin's and a gain of
+// Bela's. Credited alone, the gain made ten gold out of nothing.
+await test("Coin one hero hands another is credited only once it has left the giver's purse.", async () => {
+  const two = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
+  const { settleItemClaims } = await import("../src/lib/dm/item-claims.ts");
+  const campaigns = await import("../src/lib/db/campaigns.ts");
+  const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+  const arin = two.addHero({ name: "Arin", class: "fighter", level: 3, maxHp: 30, gold: 15 });
+  const bela = two.addHero({ name: "Bela", class: "rogue", level: 3, maxHp: 24, gold: 2 });
+  const told = "Arin counts ten gold into Bela's palm, and she tucks it away.";
+  const claims = [
+    { kind: "item", character: arin.id, name: "Arin", change: "gives", item: "10 gp", copper: 1000, said: true, quote: "Arin counts ten gold into Bela's palm" },
+    { kind: "item", character: bela.id, name: "Bela", change: "gains", item: "10 gp", copper: 1000, quote: "she tucks it away" },
+  ];
+  const settle = async () => {
+    const ran = [];
+    const settled = await settleItemClaims(campaigns.getCampaignById(two.campaignId), {
+      turn: null,
+      sheets: two.sheets(),
+      claims,
+      run: async (made) => {
+        ran.push(made);
+        return { ok: true };
+      },
+      look: async (owed) => owed.map((entry) => ({ ...entry, confirmed: true })),
+      unasked: true,
+      told,
+    });
+    return { ran, settled };
+  };
+  // Arin's player wrote nothing of it: both halves are the narrator's, and no coin is made.
+  const alone = await settle();
+  assert.deepEqual(alone.ran, [], "nothing is credited while the ten gold is still in Arin's purse");
+  assert.equal(alone.settled.noted, 2, "a note for each of them");
+  // Arin's player counted it out: the engine pays it, and then Bela has it.
+  insertCampaignMessage({ campaignId: two.campaignId, seq: campaigns.allocateSeq(two.campaignId), authorType: "player", userId: arin.userId, characterId: arin.id, content: "I give Bela 10 gold for the rope." });
+  const paid = await settle();
+  assert.deepEqual(
+    paid.ran.map((made) => [made.name, made.args.characterId, made.args.coins]),
+    [
+      ["modify_gold", arin.id, "-10 gp"],
+      ["modify_gold", bela.id, "+10 gp"],
+    ],
+  );
+  assert.equal(paid.settled.noted, 0);
+  two.close();
+});
+
+// Three doors guard the same coin: a gold delta counted in copper is sent
+// back (mutations.ts modify_gold), coins sent to grant_item are sent to
+// modify_gold (item-logic.ts coinGrantProblem), and coin told with no call
+// left is credited by the server (settleItemClaims). One find passes through
+// them once.
+await test("Three copper found reach the purse once, by whichever door: the narrator's second call when the first was sent back, or the server when every call was.", async () => {
+  const found = `Three copper coins lie in the dust under the bench, and you pocket them.${LONG}`;
+  const gains = { kind: "item", who: jason.id, change: "gains", item: "3 cp", quote: "Three copper coins lie in the dust under the bench" };
+  const purse = () => [world.sheet(jason.id).gold, world.sheet(jason.id).copper];
+  // Sent back for the coin, the narrator books it in the codes: the story's telling of it adds nothing.
+  fresh();
+  model.script([
+    reply({ calls: [call("modify_gold", { characterId: jason.id, delta: 3, reason: "Jason findet 3 Kupfermünzen" })] }),
+    reply({ calls: [call("modify_gold", { characterId: jason.id, coins: "+3 cp", reason: "Jason findet 3 Kupfermünzen" })] }),
+    reply({ text: found }),
+  ]);
+  model.items([[gains], [gains]]);
+  model.looks([true]);
+  await model.turn(world, "I look under the bench.", jason.id, jason.userId);
+  assert.deepEqual(purse(), [12, 3], "three copper, once, and no gold");
+  assert.ok(!asked().some((text) => /no tool moved this turn/.test(text)), "the booked coin sends nobody back");
+  assert.equal(notes().length, 0);
+  // Every call sent back, and none left: the server credits what the story told, once, and nothing is in the pack.
+  fresh();
+  model.script([
+    reply({ calls: [call("modify_gold", { characterId: jason.id, delta: 3, reason: "Jason findet 3 Kupfermünzen" })] }),
+    reply({ calls: [call("grant_item", { characterId: jason.id, item: "3 Kupfermünzen", qty: 3 })] }),
+    reply({ calls: [call("grant_item", { characterId: jason.id, item: "Kupfermünzen", qty: 3, tags: [] })] }),
+    reply({ text: found.replace("pocket them", "sweep them into your purse") }),
+  ]);
+  const swept = { ...gains };
+  model.items([[swept], [swept]]);
+  model.looks([true]);
+  await model.turn(world, "I look under the bench again.", jason.id, jason.userId);
+  assert.deepEqual(purse(), [12, 3], "three copper, once, and no gold");
+  assert.equal(world.sheet(jason.id).equipment.some((line) => /münz|coin/i.test(line.name)), false, "no coin is in the pack");
+  assert.equal(notes().length, 0, "nothing is left for the GM to book again");
+});
+
 // Issue 1317, as it was played: two wraps from a stall no list prices, five
 // gold for both. The engine paid the five gold itself and left the wraps;
 // the purchase the narrator tried was refused toward grant_item and
@@ -636,7 +871,9 @@ await test("A connected agent program's narration is read the same way and told 
   assert.equal(told.problem, null, "the narration stands");
   assert.equal(pack("Rations (1 day)"), 10, "the program is the GM: nothing is taken for it");
   assert.equal(notes().length, 1);
-  assert.match(notes()[0].fact, /Jason hands over Rations \(1 day\) .* make it real now with remove_item/);
+  // The note is stored whole: its quote gives way first when the tool's
+  // name leaves no room (play-test 2026-12-19, a note cut mid-list).
+  assert.match(notes()[0].fact, /Jason hands over Rations \(1 day\).* make it real now with remove_item .*leave it\.$/);
 });
 
 // ---- a hand-off sent beside the roll that decides it (issue 1165) ----

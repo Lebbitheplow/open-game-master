@@ -17,6 +17,7 @@ import {
   ITEM_NOTE,
   ITEM_NOTES_PER_EXCHANGE,
   engineItemCall,
+  foundCoin,
   isProvision,
   isUsedUp,
   itemNote,
@@ -255,7 +256,9 @@ export async function standingClaims(
         }
       }
     }
-    if (answer !== false) {
+    if (answer === true) {
+      stands.push({ ...claim, confirmed: true });
+    } else if (answer !== false) {
       stands.push(claim);
     } else if (process.env.DM_DEBUG) {
       console.log(`[dm-debug] items ${input.label}: not ${claim.change === "gains" ? "taken" : "paid"}: ${claim.name} ${claim.change} ${claim.item}`);
@@ -386,20 +389,53 @@ export async function settleItemClaims(
     // The second look at what is the narrator's to settle (standingClaims),
     // where the turn has the narration to ask it of.
     look?: (owed: readonly ItemClaim[]) => Promise<ItemClaim[]>;
+    // The narrator was never sent back to its tools for what the turn moved
+    // (turn.ts: its tools ran out first): found coin is then the engine's to
+    // credit (foundCoin), from an amount `told`, the narration that stands,
+    // writes out.
+    unasked?: boolean;
+    told?: string;
   },
 ): Promise<{ applied: number; noted: number; unresolved: readonly ItemClaim[]; pendingTransfers: readonly ItemClaim[] }> {
   let changed = expireItemNotes(campaign.id);
   const open = openItems(campaign, input);
-  const left = input.look ? await input.look(open.owed) : [...open.owed];
+  const looked = input.look ? await input.look(open.owed) : [...open.owed];
   let applied = 0;
+  // What a player's own words declared goes first: coin one hero counts out
+  // to another is credited below only once it has left the giver's purse.
+  const refused: ItemClaim[] = [];
   for (const { claim, call } of open.settled) {
     const result = input.run ? await input.run(call) : null;
+    if (result && typeof result.error !== "string") {
+      applied += 1;
+    } else {
+      refused.push(claim);
+    }
+  }
+  // Coin the story put in a hero's purse, with its amount, that the second
+  // look confirmed and the narrator never had a call left to book: Qwen3.6-
+  // 35B told a reward of 20 gp and a found purse on a turn's last call,
+  // where no tool can be called, and the note it left the next turn went
+  // unread (play-test 2026-12-19). Never once the narrator was asked and
+  // answered with no tool: it alone may say the coin was only offered. And
+  // never while coin another of the party paid or lost in the same exchange
+  // is still in their purse: "Arin hands Bela ten gold" is read as Arin's
+  // payment and Bela's gain, and crediting the gain alone made ten gold out
+  // of nothing.
+  const trade = tradeHalves(open.owed);
+  const unpaid = (claim: ItemClaim) => [...looked, ...refused].some((other) => other.character !== claim.character && other.copper !== undefined && other.change !== "gains");
+  const left: ItemClaim[] = [];
+  for (const claim of looked) {
+    const sheet = input.unasked && input.run && input.told !== undefined && !trade.has(claim) && !unpaid(claim) ? getSheetById(claim.character) : null;
+    const call = sheet ? foundCoin(claim, { told: input.told ?? "", language: campaign.gameSettings.tableLanguage, purse: purseCopper(sheet) }) : null;
+    const result = call && input.run ? await input.run(call) : null;
     if (result && typeof result.error !== "string") {
       applied += 1;
     } else {
       left.push(claim);
     }
   }
+  left.push(...refused);
   const byCharacter = new Map<string, ItemClaim[]>();
   for (const claim of left) {
     const known = byCharacter.get(claim.character);

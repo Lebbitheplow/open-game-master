@@ -157,7 +157,13 @@ export function handleRequestRoll(
     const claim = claimedAdvantage({ requested: args.advantage, source: args.advantageSource, reason: args.advantageReason, byAi: true });
     args = { ...args, advantage: claim.requested };
   }
-  const sheet = resolveSheetRef(args.characterId, sheets, sheetsById);
+  // The character as stored, not the turn's copy: `sheets` is the party as
+  // the turn opened, so what an earlier call of the same turn did to the
+  // roller was not in it. A level of exhaustion from the forced march just
+  // resolved rolled the next check with no disadvantage, and a torch just
+  // lit left a check by sight in the dark (play-test 2026-12-19).
+  const opened = resolveSheetRef(args.characterId, sheets, sheetsById);
+  const sheet = opened ? (getSheetById(opened.id) ?? opened) : opened;
   // The dead roll nothing: not a check, not a save, not initiative. A pet's
   // check is the pet's roll, its owner only named in characterId.
   if (sheet && !args.petName) {

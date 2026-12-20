@@ -382,7 +382,7 @@ row("start_encounter.plain", "start_encounter", "none", () => ({ enemies: [{ mon
 row("start_encounter.party_ambush", "start_encounter", "none", () => ({ enemies: [{ monster: "goblin", count: 1 }], ambush: "party" }));
 row("start_encounter.enemies_ambush", "start_encounter", "none", () => ({ enemies: [{ monster: "goblin", count: 1 }], ambush: "enemies" }));
 // Last: a march leaves the party's pace and the clock where it ends.
-row("travel.forced_march", "travel", "out", () => ({ hours: 11, pace: "normal", reason: "a hard road" }));
+row("travel.forced_march", "travel", "out", () => ({ hours: 11, pace: "normal", forcedMarch: true, reason: "a hard road" }));
 
 // ---- what each row is expected to do ----
 

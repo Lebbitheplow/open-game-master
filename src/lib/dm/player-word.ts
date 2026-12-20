@@ -22,6 +22,7 @@ import { canAct } from "@/lib/dm/can-act";
 import { aiPlaysSheet, borrowerNow } from "@/lib/dm/companion-command";
 import { gearLeaving, lentGearRefusal } from "@/lib/lent-character-logic";
 import { claimedBy } from "@/lib/dm/narration-slot";
+import { releasesReadiedOffTurn } from "@/lib/dm/held-turn";
 import { isNarration, saidAloud } from "@/lib/dm/ooc-question";
 import { resolveSheetRef } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -338,11 +339,25 @@ export async function prepareWordFor(campaign: Campaign, actor: Pick<DmTurn, "ac
   }
 }
 
+// When the character's player first spoke since the DM last did, or null.
+// `until`: when the DM turn asking began (ownWordsSinceDm).
+export function firstWordThisTurnAt(campaignId: string, characterId: string, until?: string): string | null {
+  return ownWordsSinceDm(campaignId, characterId, until)[0]?.createdAt ?? null;
+}
+
+// The DM's last narration, with when it was posted, or null: what a player's
+// answer since then answers (rest-tools.ts spendHitDiceInWords).
+export function lastNarration(campaignId: string): { content: string; createdAt: string } | null {
+  const messages = listRecentMessages(campaignId, 50);
+  const last = messages[messages.findLastIndex(isNarration)];
+  return last ? { content: last.content, createdAt: last.createdAt } : null;
+}
+
 // What the character's player wrote since the DM last spoke, table talk
 // aside: the words a turn's end may be read from (src/lib/dm/claims.ts
 // readTurnEndInWords).
-export function wordsThisTurn(campaignId: string, characterId: string): string {
-  return ownWordsSinceDm(campaignId, characterId)
+export function wordsThisTurn(campaignId: string, characterId: string, until?: string): string {
+  return ownWordsSinceDm(campaignId, characterId, until)
     .map((message) => message.content)
     .join("\n\n");
 }
@@ -424,7 +439,7 @@ export function characterHeld(campaignId: string): CharacterSheet | null {
 // is not the target): the refusal, or null.
 export function characterCallUnasked(
   campaignId: string,
-  turn: Pick<DmTurn, "actor"> | null,
+  turn: (Pick<DmTurn, "actor"> & Partial<Pick<DmTurn, "id" | "resolvedCharacterIds">>) | null,
   rawArguments: string,
   key: "characterId" | "casterId" | "casterCharacterId" | "healerId",
   // end_turn: a player who chose to stay put and do nothing has ended
@@ -440,8 +455,18 @@ export function characterCallUnasked(
   } catch {
     return null;
   }
+  if (typeof ref !== "string") {
+    return null;
+  }
+  const again = turnCameRound(campaignId, turn);
+  if (again && resolveSheetRef(ref, [again], new Map([[again.id, again]]))) {
+    return {
+      error: `${again.name}'s turn already ended in this reply, and the fight has come round to them again: this is a new turn, and their player has not said what ${again.name} does in it. Nothing was done. Narrate what has resolved and stop.`,
+      refused: "rules",
+    };
+  }
   const sheet = characterAwaitingPlayer(campaignId);
-  if (typeof ref !== "string" || !sheet || !resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]]))) {
+  if (!sheet || !resolveSheetRef(ref, [sheet], new Map([[sheet.id, sheet]]))) {
     return null;
   }
   const campaign = getCampaignById(campaignId);
@@ -453,6 +478,36 @@ export function characterCallUnasked(
     return null;
   }
   return { error: unaskedRefusal(sheet.name, word), retry: true };
+}
+
+// The player's character whose turn this DM turn already played and ended,
+// now up again: the AI's end_turn handed the fight on in this same DM turn
+// (the encounter's handoff names it) and the pointer came round to someone
+// it had already resolved. Their player's words were for the turn that
+// ended. Play-test 2026-12-19: a solo hero's one attack, sent twice with
+// endTurn, played two of her turns and the goblin's between them. Null
+// otherwise, and for a character the AI plays.
+//
+// Nor while they hold what they readied on the turn that ended: its release
+// is their player's word already given, made off their turn with their
+// reaction by these same tools while the enemies handed on take their turns
+// (held-turn.ts releasesReadiedOffTurn), and the release's own door refuses
+// any other action and a second release. Held here, a solo hero's readied
+// strike was refused as a new turn and lapsed unused when that turn began.
+function turnCameRound(campaignId: string, turn: Partial<Pick<DmTurn, "id" | "resolvedCharacterIds">>): CharacterSheet | null {
+  const encounter = getActiveEncounter(campaignId);
+  if (!turn.id || !encounter?.orderReady || encounter.kind === "scene" || encounter.legendary.handoff?.turnId !== turn.id) {
+    return null;
+  }
+  const current = encounter.order[encounter.turnIndex];
+  if (current?.kind !== "pc" || !turn.resolvedCharacterIds?.includes(current.characterId)) {
+    return null;
+  }
+  const sheet = getSheetById(current.characterId);
+  if (!sheet || aiPlaysSheet(getCampaignById(campaignId), sheet) || releasesReadiedOffTurn(encounter, sheet)) {
+    return null;
+  }
+  return sheet;
 }
 
 // Whether this person wrote any of the lines the GM's turn answers, table

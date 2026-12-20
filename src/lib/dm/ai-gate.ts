@@ -57,6 +57,7 @@ import { isTableGearName, tableItemEntry } from "@/lib/db/homebrew";
 import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
+import { listAuditSince } from "@/lib/db/sheet-audit";
 import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
@@ -181,6 +182,12 @@ export function gateAiCall(name: string, rawArguments: string, ctx: GateContext)
       return claimSource(args, rawArguments);
     case "use_spell_slot":
       return slotCast(ctx, args, rawArguments);
+    // A won fight's experience is the server's (fightXpTwice below).
+    case "award_xp":
+    case "party_award": {
+      const twice = fightXpTwice(ctx, name, args);
+      return twice ? { result: twice } : { args: rawArguments };
+    }
     // Coin a purse does not hold is not paid (coinShort below).
     case "modify_gold": {
       const short = coinShort(ctx, args);
@@ -215,6 +222,70 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
   const authors = spellAuthorsFor(ctx.campaign);
   const source = healSourceNamed(said, sheets, (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal");
   return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
+}
+
+// A fight's own experience awarded again. The server shares out what a fight
+// was worth as it ends (enemy-damage.ts, reason "encounter victory" or
+// "encounter ended: ..."), and its result says so; Qwen awarded the same
+// goblin fight twice more, 25 and then 50 XP each (play-test 2026-12-18).
+// Within ten minutes of that share, an AI award to any of the same
+// characters whose reason names the fight is refused; an award for
+// something else (a quest, a deed) stands. An award of the share's own
+// amount that names no fight is asked about once for each share, and stands
+// when it comes again with a reason that says what it is for: refused every
+// time, a quest worth what the fight was worth could not be awarded at all,
+// whatever reason it gave, and the refusal's own advice ("a reason that says
+// what") was no way out. A share undone in the sheet log is no share.
+// The words are a fight's own: "victor" and "sieg" read as openings took an
+// errand for a man named Victor and a king's seal brought back ("Siegel")
+// for the fight, and no rewording that kept the name got through.
+const FIGHT_XP_WINDOW_MS = 10 * 60 * 1000;
+const FIGHT_WORDS = new RegExp(
+  "(?<![\\p{L}\\p{N}_])(?:fight|battle|combat|victor(?:y|ies|ious)|encounter|defeat|kampf|kämpf|gefecht|sieg(?:e|es|en|reich\\p{L}*)?(?![\\p{L}])|besieg|schlacht|victoire|bataille|combate|victoria|batalla|pelea)",
+  "iu",
+);
+// The reasons the server writes for its own share, whole (enemy-damage.ts).
+const FIGHT_SHARE = /^encounter (?:victory$|ended: )/;
+// The shares an award of the same amount was already asked about, by the
+// share's audit row. A restart forgets them, and the question is asked once
+// more, which costs the turn one call.
+const SHARES_ASKED = 64;
+const sharesAsked = new Set<string>();
+
+function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unknown>): ToolError | null {
+  const ids = new Set(Array.isArray(args.characterIds) ? args.characterIds.map(String) : []);
+  const amount = Number(args.xp ?? args.amount ?? 0);
+  if (!ids.size || !(amount > 0)) {
+    return null;
+  }
+  const since = new Date(Date.now() - FIGHT_XP_WINDOW_MS).toISOString();
+  const shared = listAuditSince(ctx.campaign.id, since).filter((entry) => entry.kind === "award_xp" && !entry.revertedAt && FIGHT_SHARE.test(entry.reason) && ids.has(entry.characterId));
+  const last = shared[shared.length - 1];
+  if (!last) {
+    return null;
+  }
+  const told = `The fight's experience was already awarded by the server as it ended (${Number(last.delta.amount ?? 0)} XP each, "${last.reason}").`;
+  // The spoils that ride the same call are not the fight's experience: the
+  // gold of "Sieg über die Goblins, 50 XP and 20 gold" was dropped with it,
+  // and nothing said to send it again.
+  const spoils = name === "party_award" && (Number(args.gold) || (typeof args.item === "string" && args.item.trim())) ? " Nothing in this call was handed out: send party_award again without xp to give its gold and its item." : "";
+  if (FIGHT_WORDS.test(String(args.reason ?? ""))) {
+    return {
+      error: `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.${spoils}`,
+      retry: true,
+    };
+  }
+  if (!shared.some((entry) => Number(entry.delta.amount ?? 0) === amount) || sharesAsked.has(last.id)) {
+    return null;
+  }
+  sharesAsked.add(last.id);
+  if (sharesAsked.size > SHARES_ASKED) {
+    sharesAsked.delete(sharesAsked.values().next().value as string);
+  }
+  return {
+    error: `${told} This award is the same amount again, so it was not made. If it is the fight's, leave it out and narrate. If it is for something else (a quest, a deed), send it again with a reason that says so in other words than these, and it will stand.${spoils}`,
+    retry: true,
+  };
 }
 
 // A spend the purse cannot cover is refused, with nothing taken: nobody at a

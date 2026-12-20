@@ -7,6 +7,9 @@ import { roadRaging } from "@/lib/dm/genre-gb-road-rage";
 import { readiedHeld } from "@/lib/dm/readied-kinds";
 import { boardLight } from "@/lib/dm/light-timers";
 import { getClock } from "@/lib/db/clock";
+import { effectiveAmbient } from "@/lib/battlemap/daylight";
+import type { AmbientLight } from "@/lib/battlemap/types";
+import { skyMomentOf } from "@/lib/dm/sun-logic";
 import { getDatabase } from "@/lib/db/core";
 import type { Campaign } from "@/lib/db/campaigns";
 import {
@@ -123,10 +126,14 @@ export function publishBattleMapUpdate(campaignId: string) {
   publishEphemeral(campaignId, "battle_map_updated", {});
 }
 
-// The token fields for that light as the party steps onto the board: lit
-// now, or carried with the burn it has left (light-timers.ts boardLight).
-export function carriedLightFields(campaignId: string, sheet: CharacterSheet) {
-  return boardLight(campaignId, sheet, getClock(campaignId).instant);
+// The token fields for that light as the party steps onto `board`: lit now,
+// or carried with the burn it has left, and not lit where the board is
+// already bright, by the sky's hour and weather under the sky or by its own
+// light under a roof (light-timers.ts boardLight).
+export function carriedLightFields(campaignId: string, sheet: CharacterSheet, board: { ambient: AmbientLight; outdoors: boolean }) {
+  const clock = getClock(campaignId);
+  const bright = effectiveAmbient(board.ambient, board.outdoors, skyMomentOf(clock), clock.weather) === "bright";
+  return boardLight(campaignId, sheet, clock.instant, bright);
 }
 
 export function createBattleMapForEncounter(
@@ -214,7 +221,7 @@ export function createBattleMapForEncounter(
         refId: sheet.id,
         name: sheet.name,
         spot: formation.spots.get(sheet.id) ?? partySpots[0],
-        ...carriedLightFields(campaign.id, sheet),
+        ...carriedLightFields(campaign.id, sheet, created),
       })),
       ...enemies.map((enemy, index) => ({
         kind: "enemy" as const,

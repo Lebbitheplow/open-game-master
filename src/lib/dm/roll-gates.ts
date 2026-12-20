@@ -103,7 +103,11 @@ export function marchStealthProblem(
   if (pace === "normal" && alone?.roller && authoredStealthAtNormal(alone.roller as AuthoredSheet)) {
     return null;
   }
-  return { error: `The party is marching at a ${pace} pace, which leaves no room for stealth (SRD 5.1, Travel Pace). Travel at a slow pace to move stealthily, or let the march end (pass_time or a rest) before the Stealth check.`, refused: "rules" };
+  // Every way the march ends is named, the arrival first: told only of
+  // pass_time and a rest, a model whose party had reached the goblin camp
+  // called neither and explained the rule to the table for two turns
+  // (play-test 2026-12-19).
+  return { error: `The party is marching at a ${pace} pace, which leaves no room for stealth (SRD 5.1, Travel Pace). Travel at a slow pace to move stealthily, or let the march end before the Stealth check: move_party to the place they have reached, pass_time or a rest ends it.`, refused: "rules" };
 }
 
 // A creature's modifier for a check: the skill its block lists, else the

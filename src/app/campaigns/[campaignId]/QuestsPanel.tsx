@@ -180,7 +180,8 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey }: { campaignI
   );
 }
 
-function QuestRow({
+// Exported for scripts/test-quests-panel.mjs, which reads the row's markup.
+export function QuestRow({
   quest,
   steersStory,
   onPatch,
@@ -242,7 +243,11 @@ function QuestRow({
         <ul className="reveal mt-1.5 space-y-1">
           {quest.objectives.map((objective) => (
             <li key={objective.id} className="flex items-center gap-2 text-xs">
-              {steersStory ? (
+              {/* A done quest reads with every step done (db/quests.ts
+                  mapQuest), so its ticks are marks, not switches: one
+                  unticked there read ticked again at once. Marked Active
+                  again, it shows the steps it had reached, to tick as before. */}
+              {steersStory && quest.status !== "done" ? (
                 <Tick
                   checked={objective.done}
                   label={t("Done: {text}", { text: objective.text })}

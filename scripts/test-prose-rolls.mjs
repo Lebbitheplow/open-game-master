@@ -116,6 +116,80 @@ test("an ask of everyone rolls for the whole party", () => {
   assert.deepEqual(result.calls.map((call) => JSON.parse(call.rawArguments).characterId).sort(), ["c-avery", "c-brom"]);
 });
 
+// Play-test 2026-12-19 (round 1, turn 10): the GM refused Detect Magic and
+// closed with "Was möchte Sera tun?". The reader took that question for a
+// Perception check, the engine rolled it, and the refusal was told as a WIS
+// check of 13. At a table whose check words the engine knows, words that
+// name no check, no ability and no dice ask for no roll.
+test("a closing question that names no roll asks for none", () => {
+  const text = "Detect Magic steht nicht in Seras Liste. Was möchte Sera tun?";
+  const claims = [ask({ character: "c-avery", check: "skill", skill: "perception", quote: "Was möchte Sera tun?" })];
+  assert.deepEqual(rollAsksFromClaims(text, claims, [avery], [], [], "german"), { text, calls: [] });
+  const english = "Detect Magic is not on her list. What does Avery do?";
+  assert.equal(rollAsksFromClaims(english, [ask({ character: "c-avery", check: "skill", skill: "perception", quote: "What does Avery do?" })], [avery], [], [], "english").calls.length, 0);
+  // Words that do name it still roll, in each of those languages.
+  for (const [language, quote, fields] of [
+    ["german", "Sera, würfle auf Wahrnehmung.", { check: "skill", skill: "perception" }],
+    ["german", "Mach einen Wahrnehmungswurf, SG 13.", { check: "skill", skill: "perception", dc: 13 }],
+    ["german", "Würfelt Initiative!", { check: "initiative" }],
+    ["german", "Leg einen Rettungswurf auf Konstitution ab.", { check: "save", ability: "con" }],
+    ["english", "Avery, make a Perception check.", { check: "skill", skill: "perception" }],
+    ["english", "Roll initiative!", { check: "initiative" }],
+    ["french", "Fais un jet de Sagesse.", { check: "ability", ability: "wis" }],
+    ["spanish", "Haz una tirada de Percepción.", { check: "skill", skill: "perception" }],
+  ]) {
+    assert.equal(rollAsksFromClaims(quote, [ask({ character: "c-avery", quote, ...fields })], [avery], [], [], language).calls.length, 1, `${language}: ${quote}`);
+  }
+  // At a table in another language the reader's reading stands.
+  assert.equal(rollAsksFromClaims("Che cosa fa Avery?", [ask({ character: "c-avery", check: "skill", skill: "perception", quote: "Che cosa fa Avery?" })], [avery], [], [], "italian").calls.length, 1);
+});
+
+// A GM asks for dice in fewer words than a rulebook does: "Make a check, DC
+// 12.", "Wirf einen W20.", "Fais un test.", "Tira un d20.". Each names the
+// roll by the dice, the difficulty or the bare word for a check, with no
+// skill and no ability in it, and each was dropped as naming no roll: the
+// sentence stayed in the story and the player waited on a card that never
+// came. Dropping is only for words with nothing of a roll in them.
+test("an ask in the table's plain roll words still rolls", () => {
+  const skill = { check: "skill", skill: "perception" };
+  const save = { check: "save", ability: "dex" };
+  for (const [language, quote, fields] of [
+    ["english", "Make a check, DC 12.", { ...skill, dc: 12 }],
+    ["english", "Avery, make a DC 15 save!", { ...save, dc: 15 }],
+    ["english", "Go ahead and roll.", skill],
+    ["english", "Roll!", skill],
+    ["english", "Give me a d20, Avery.", skill],
+    ["english", "Roll WIS.", { check: "ability", ability: "wis" }],
+    ["german", "Wirf einen W20.", skill],
+    ["german", "Probe, SG 15!", { ...skill, dc: 15 }],
+    ["german", "Mach eine WEI-Probe.", { check: "ability", ability: "wis" }],
+    ["german", "Leg bitte eine Prüfung ab.", skill],
+    ["german", "Mach einen Check.", skill],
+    ["french", "Lance un d20.", skill],
+    ["french", "Fais un test.", skill],
+    ["french", "Lancez les dés, DD 12.", { ...skill, dc: 12 }],
+    ["spanish", "Tira un d20.", skill],
+    ["spanish", "Haz una prueba.", skill],
+    ["spanish", "Haz una salvación, CD 13.", { ...save, dc: 13 }],
+    ["spanish", "Tira, Avery.", skill],
+    // A difficulty the words state is a roll's, however they name it.
+    ["german", "Der Schwierigkeitsgrad liegt bei 15, Sera.", { ...skill, dc: 15 }],
+  ]) {
+    assert.equal(rollAsksFromClaims(quote, [ask({ character: "c-avery", quote, ...fields })], [avery], [], [], language).calls.length, 1, `${language}: ${quote}`);
+  }
+  // Closing questions with no word of a roll still ask for none.
+  for (const [language, quote] of [
+    ["english", "What do you do?"],
+    ["english", "Where does Avery go from here?"],
+    ["german", "Was tut ihr?"],
+    ["german", "Wie geht Sera vor?"],
+    ["french", "Que fait Avery ?"],
+    ["spanish", "¿Qué hace Avery ahora?"],
+  ]) {
+    assert.equal(rollAsksFromClaims(quote, [ask({ character: "c-avery", quote, ...skill })], [avery], [], [], language).calls.length, 0, `${language}: ${quote}`);
+  }
+});
+
 test("claims of other kinds, or none, leave the narration as it is", () => {
   const text = "The guard checks his list and waves you through. He makes a note of your name.";
   assert.deepEqual(rollAsksFromClaims(text, [], [avery]), { text, calls: [] });

@@ -335,6 +335,55 @@ await test("An aside is asked only when the gate says so; its sentences leave th
   assert.equal(withoutAsides(text, [], "italian"), text);
   const plan = "**The quay is not on the map yet. I will set the landing first.**";
   assert.equal(withoutAsides(plan, [{ kind: "aside", quote: "The quay is not on the map yet. I will set the landing first." }], "english"), "", "a quote over two sentences cuts both");
+  // Qwen3.6-35B's reader, asked for asides alone after a rewrite, marked
+  // every sentence of a scene as one (play-test 2026-12-19). In the first
+  // scene it took the speech too, and the table read „Du...““ ”; in the
+  // second it left only the speech. A reading that takes the story itself
+  // is not followed.
+  const freed = [
+    "Vexs Finger fliegen über die komplexen Schlösser der Ketten. Sie spürt, wie das dunkle Eisen unter ihrem Griff reagiert, fast lebendig. Ein letzter Ruck, ein leises, metallisches Klicken, und die Fesseln lösen sich.",
+    "Die Gestalt bricht nach vorne, fast zu Boden fallend, aber Vex fängt sie auf. Die Augen des Mannes – Vicar Osseth – sind weit aufgerissen, voller Panik und eines tiefen, erschütternden Erstaunens. Seine Wunden sind tief, die Haut blass und livide.",
+    "Mit schnellen, routinierten Bewegungen versorgt Vex die Wunden. Das Heilerset ist alt, aber noch brauchbar. Osseth stöhnt leise auf, dann atmet er tief durch. „Du...“, seine Stimme ist heiser, gebrochen. „Du hast mich befreit.“",
+    "Er blickt auf die leeren Ketten, dann wieder zu Vex. „Das war keine Gefangenschaft. Das war ein Siegel. Und jetzt...“ Seine Stimme versackt.",
+  ].join("\n\n");
+  const everyLine = [
+    "Vexs Finger fliegen über die komplexen Schlösser der Ketten.",
+    "Sie spürt, wie das dunkle Eisen unter ihrem Griff reagiert, fast lebendig.",
+    "Ein letzter Ruck, ein leises, metallisches Klicken, und die Fesseln lösen sich.",
+    "Die Gestalt bricht nach vorne, fast zu Boden fallend, aber Vex fängt sie.",
+    "Die Augen des Mannes – Vicar Osseth – sind weit aufgerissen, voller Panik und eines tiefen, erschütternden Erstaunens.",
+    "Seine Wunden sind tief, die Haut blass und livide.",
+    "Mit schnellen, routinierten Bewegungen versorgt Vex die Wunden.",
+    "Das Heilerset ist alt, aber noch brauchbar.",
+    "Osseth stöhnt leise auf, dann atmet er tief durch.",
+    "„Du...“, seine Stimme ist heiser, gebrochen. „Du hast mich befreit.“",
+    "Er blickt auf die leeren Ketten, dann wieder zu Vex.",
+    "„Das war keine Gefangenschaft. Das war ein Siegel. Und jetzt...“ Seine Stimme versackt.",
+  ].map((quote) => ({ kind: "aside", quote }));
+  assert.equal(withoutAsides(freed, everyLine, "german"), freed, "asides that take the whole scene, speech and all, keep it");
+  const found = [
+    "Vex tastet die Kammer ab, ihre Finger gleiten über die rauen Steine und die zerbrochenen Möbelstücke. Unter einem losen Stein im Sockel des Eisenpfeilers findet sie eine kleine, verrostete Dose. Darin stecken einige Münzen – alte, abgenutzte Stück, aber immerhin Gold. Daneben liegt ein kleiner, silberner Ring mit einem dunklen Stein, der wie ein getrockneter Tropfen Blut aussieht. Sie steckt alles ein.",
+    "Während sie sich umsieht, bemerkt sie, dass die Ketten, die Osseth gehalten haben, nicht einfach nur Eisen sind. Sie sind mit seltsamen, fast organischen Mustern überzogen, als wären sie aus dem Stein selbst gewachsen. Der Vicar stöhnt leise, als er die Last der Freiheit spürt, und blickt dich mit einem Ausdruck an, der mehr Furcht als Dankbarkeit ist.",
+    "„Du hast sie gelöst“, flüstert er. „Aber das Siegel ist gebrochen. Du weißt nicht, was du getan hast.“",
+  ].join("\n\n");
+  const allButSpeech = [
+    "Vex tastet die Kammer ab, ihre Finger gleiten über die rauen Steine und die zerbrochenen Möbelstücke.",
+    "Unter einem losen Stein im Sockel des Eisenpfeilers findet sie eine kleine, verrostete Dose.",
+    "Darin stecken einige Münzen – alte, abgenutzte Stück, aber immerhin Gold.",
+    "Daneben liegt ein kleiner, silberner Ring mit einem dunklen Stein, der wie ein getrockneter Tropfen Blut aussieht.",
+    "Sie steckt alles ein.",
+    "Während sie sich umsieht, bemerkt sie, dass die Ketten, die Osseth gehalten haben, nicht einfach nur Eisen sind.",
+    "Sie sind mit seltsamen, fast organischen Mustern überzogen, als wären sie aus dem Stein selbst gewachsen.",
+    "Der Vicar stöhnt leise, als er die Last der Freiheit spürt, und blickt dich mit einem Ausdruck an, der mehr Furcht als Dankbarkeit ist.",
+  ].map((quote) => ({ kind: "aside", quote }));
+  assert.equal(withoutAsides(found, allButSpeech, "german"), found, "asides that leave only the speech keep the scene");
+  assert.equal(withoutAsides(found, [allButSpeech[4]], "german"), found.replace(" Sie steckt alles ein.", ""), "one aside in a scene is still cut");
+  // The same reader quoted a sparring captain's words as an aside, and the
+  // cut left „„Nicht schlecht“, brummt er.“ with an orphaned mark.
+  const spar = "Der Hauptmann senkt das Schwert. „Nicht schlecht“, brummt er. „Aber das war mein Zug im letzten Round. Du bist dran.“";
+  assert.equal(withoutAsides(spar, [{ kind: "aside", quote: "Aber das war mein Zug im letzten Round. Du bist dran." }], "german"), spar, "an aside inside a quoted line is a character's words");
+  const plannedSpeech = "Ich lege zuerst die Brücke auf die Karte. „Halt!“, ruft die Wache.";
+  assert.equal(withoutAsides(plannedSpeech, [{ kind: "aside", quote: "Ich lege zuerst die Brücke auf die Karte." }], "german"), "„Halt!“, ruft die Wache.", "a single planning sentence beside speech is still cut");
 });
 
 // Gemma4 e4b, whose reader (the same small model) quoted none of these, sent
@@ -676,6 +725,24 @@ await test("A cut sentence of speech takes its closing mark, and one left of a l
   assert.equal(withoutSentences(`«${nb}J'ai soif. Donne-moi à boire.${nb}» Elle attend.`, ["J'ai soif."]), `«${nb}Donne-moi à boire.${nb}» Elle attend.`);
   assert.equal(withoutSentences("“A. B. C.” Done.", ["A.", "B."]), "“C.” Done.");
   assert.equal(withoutSentences("“A. B. C.” Done.", ["A.", "B.", "C."]), "Done.");
+  // A German line opens on „ and closes on “: cut, it left that “ behind,
+  // read as an English opener (play-test 2026-12-19).
+  assert.equal(withoutSentences("Sera nickt. „Wir nehmen den Auftrag an.“ Der Händler lächelt.", ["Wir nehmen den Auftrag an."]), "Sera nickt. Der Händler lächelt.");
+  assert.equal(withoutSentences("„Ich bleibe hier“, sagt Kara. Der Hauptmann nickt.", ["Ich bleibe hier"]), "Der Hauptmann nickt.");
+  assert.equal(withoutSentences("„Wir gehen. Sofort.“ Kara dreht sich um.", ["Wir gehen."]), "„Sofort.“ Kara dreht sich um.");
+  assert.equal(withoutSentences("„Wir gehen. Sofort.“ Kara dreht sich um.", ["Sofort."]), "„Wir gehen.“ Kara dreht sich um.");
+  assert.equal(withoutSentences("He nods. “Fine. Go.” She leaves.", ["Fine."]), "He nods. “Go.” She leaves.", "an English “ still opens");
+  // German and Danish books also set a line the other way round, »…«. Read
+  // as French marks, its » went to the sentence before and its « to the one
+  // after, and a line cut whole left "»«" on the page.
+  assert.equal(withoutSentences("Sera nickt. »Wir nehmen den Auftrag an.« Der Händler lächelt.", ["Wir nehmen den Auftrag an."]), "Sera nickt. Der Händler lächelt.");
+  assert.equal(withoutSentences("»Ich bleibe hier«, sagt Kara. Der Hauptmann nickt.", ["Ich bleibe hier"]), "Der Hauptmann nickt.");
+  assert.equal(withoutSentences("Kara dreht sich um. »Wir gehen. Sofort.« Der Hauptmann nickt.", ["Wir gehen."]), "Kara dreht sich um. »Sofort.« Der Hauptmann nickt.");
+  assert.equal(withoutSentences("Kara dreht sich um. »Wir gehen. Sofort.« Der Hauptmann nickt.", ["Sofort."]), "Kara dreht sich um. »Wir gehen.« Der Hauptmann nickt.");
+  assert.equal(withoutSentences("Kara dreht sich um. »Wir gehen.« Der Hauptmann nickt.", ["Kara dreht sich um."]), "»Wir gehen.« Der Hauptmann nickt.", "the whole speech stays");
+  // And a French line written with plain spaces keeps them inside its marks.
+  assert.equal(withoutSentences("Kaku hoche la tête. « J'ai soif. Donne-moi à boire. » Elle attend.", ["J'ai soif."]), "Kaku hoche la tête. « Donne-moi à boire. » Elle attend.");
+  assert.equal(withoutSentences("Kaku hoche la tête. « J'ai soif. Donne-moi à boire. » Elle attend.", ["Donne-moi à boire."]), "Kaku hoche la tête. « J'ai soif. » Elle attend.");
 });
 
 // Issue 1226: a deed the narration settles with no check, read so the turn

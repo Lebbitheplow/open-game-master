@@ -184,7 +184,11 @@ await test("A lifestyle feeds only on the dawns it is paid for: a march of hours
   setClockInstant(world.campaignId, 10 * DAY + 20 * 60);
   const townie = hero({ abilities: { con: 30 }, gold: 50, equipment: [{ ...RATIONS, qty: 3 }, WATERSKIN] });
   await world.invoke("set_lifestyle", { characterIds: [townie.id], lifestyle: "modest" });
+  // The four hours past 8 hold: a save failed on chance halts the march
+  // short of the dawn.
+  world.dice(20, 20, 20, 20);
   const marched = await world.invoke("travel", { hours: 12 });
+  world.clearDice();
   assert.equal(marched.ok, true, marched.error);
   assert.equal(world.sheet(townie.id).gold, 50, "the march paid no lifestyle");
   assert.equal(qty(world, townie.id, "Rations (1 day)"), 2, "the dawn on the road was fed free");

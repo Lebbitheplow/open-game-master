@@ -26,6 +26,7 @@ import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
 import {
   ADVENTURE_BEGINS_NOTE,
+  haltedTurnPrefix,
   JOIN_NOTE_PREFIX,
   LEAD_NOTE_PREFIX,
   RECAP_PREFIX,
@@ -43,6 +44,7 @@ import {
 } from "@/app/campaigns/[campaignId]/MessageActions";
 import type { SystemGlyph } from "@/lib/system-glyphs";
 import { PACT_REVEAL_PREFIX } from "@/lib/dm/pact-logic";
+import { translateHaltedReason } from "@/lib/halted-reason-logic";
 import { kitButtonClass } from "@/app/campaigns/[campaignId]/PanelKit";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import { variantUrl } from "@/lib/image-variant-url";
@@ -200,6 +202,12 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
     if (party !== raw) return party;
     const session = /^Session (\d+) (begins|ends)\.$/.exec(raw);
     if (session) return t(session[2] === "begins" ? "Session {n} begins." : "Session {n} ends.", { n: session[1] });
+  }
+  // A halted turn's notice once its Retry was taken (HaltedTurnBanner shows
+  // it before): the lead, and the reason where the catalog carries it.
+  const halted = haltedTurnPrefix(raw);
+  if (halted) {
+    return t("The GM ran into a problem: {reason}", { reason: translateHaltedReason(t, raw.slice(halted.length)) });
   }
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {

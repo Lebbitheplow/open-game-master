@@ -177,6 +177,43 @@ function skillsNamed(text: string): Set<string> {
   return new Set(SKILL_PATTERNS.filter((entry) => entry.pattern.test(said)).map((entry) => entry.id));
 }
 
+// The tables whose check words this module knows.
+const KNOWN_LANGUAGES: ReadonlySet<string> = new Set(["english", "german", "french", "spanish"]);
+
+const NAMES_CHECK = new RegExp(String.raw`(?<!\p{L})(?:${ANY_NAME}|initiative|iniciativa)`, "u");
+
+// A roll named in the fewest words a GM uses: the bare word for a check or
+// its dice ("Make a check.", "Roll!", "Mach eine Probe.", "Wirf!", "Fais un
+// test.", "Tira."), dice by their notation ("a d20", "1W20"), and a
+// difficulty by its letters ("DC 12", "SG 15", "DD 12", "CD 13"). NAMED_CHECK
+// and DICE_WORD read a player's line, where "check" and "roll" alone ask for
+// nothing; a GM's ask is often no more than that, and held to their lists
+// "Make a check, DC 12." named no roll: the sentence stayed in the story and
+// the player waited on a card that never came. Wide on purpose: a word too
+// many here only keeps a roll the reader asked for, as before.
+const ROLL_WORD = new RegExp(
+  [
+    String.raw`(?<![\p{L}\p{N}])(?:\d{0,2}[dw]\d{1,3}|(?:dc|sg|dd|cd)\s*\d{1,2})(?![\p{L}\p{N}])`,
+    String.raw`(?<!\p{L})(?:checks?|saves?|rolls?|dice)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:proben?|prüfung(?:en)?|tests?|w[uü]rf\p{L}*|würf\p{L}*|wirf|werft)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:jets?|dés?|lance[zr]?|sauvegardes?)(?!\p{L})`,
+    String.raw`(?<!\p{L})(?:pruebas?|tiradas?|tira[dnr]?|salvaci[oó]n(?:es)?|dados?)(?!\p{L})`,
+  ].join("|"),
+  "iu",
+);
+
+// Whether the narrator's words that a reader took for a roll ask name a roll
+// at all: a check, an ability, initiative or the dice. Play-test 2026-12-19:
+// "Was möchte Sera tun?", closing a refusal, was read as a Perception check
+// and rolled, and the refusal was told as its result. At a table in another
+// language the reader's reading stands (true).
+export function namesRoll(quote: string, language: string): boolean {
+  if (!KNOWN_LANGUAGES.has(language)) {
+    return true;
+  }
+  return NAMED_CHECK.test(quote) || DICE_WORD.test(quote) || ROLL_WORD.test(quote) || NAMES_CHECK.test(textKey(quote));
+}
+
 // Whether a line asks for dice outright: a sentence of it names a check as
 // one, or asks to roll with a dice word in it.
 export function asksForDice(text: string): boolean {

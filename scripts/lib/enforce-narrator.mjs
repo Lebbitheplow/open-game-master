@@ -29,7 +29,7 @@
 // the readings the server kept (src/lib/dm/claims.ts answers a passage it has
 // read before from memory), so every passage a script holds is read.
 import http from "node:http";
-import { chatShapeErrors } from "./strict-chat-shape.mjs";
+import { chatShapeErrors, unreadableCallArguments } from "./strict-chat-shape.mjs";
 import { answerItemLook, answerReader, isItemLook, isItemRead, isReaderRequest } from "./claims-reader.mjs";
 
 // The first words of the read that asks the players' words whether the party
@@ -63,6 +63,12 @@ let callSeq = 0;
 export function call(name, args = {}) {
   callSeq += 1;
   return { id: `call_${name}_${callSeq}`, name, args };
+}
+
+// A call whose arguments are sent as this text, not as JSON of an object: a
+// call the reply cap cut inside its arguments, say.
+export function rawCall(name, raw) {
+  return { ...call(name), raw };
 }
 
 // One model reply: prose, tool calls, or both.
@@ -120,6 +126,9 @@ export async function settleQueue(campaignId, ms = 30_000) {
 // same, and the faults are in model.shapeFaults. A permissive backend takes
 // those shapes, which is how one shipped (issue 1417). fakeModel({ strict:
 // false }) is such a backend, for a test whose model sends calls with no id.
+// Either kind answers 500, in llama-server's words, to a request whose
+// history holds a call with arguments that are no JSON (strict-chat-shape.mjs
+// unreadableCallArguments).
 export async function fakeModel({ slots = 0, counts = null, strict = true } = {}) {
   const shapeFaults = [];
   const counted = [];
@@ -161,7 +170,7 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
           index,
           id: toolCall.id,
           type: "function",
-          function: { name: toolCall.name, arguments: JSON.stringify(toolCall.args) },
+          function: { name: toolCall.name, arguments: toolCall.raw ?? JSON.stringify(toolCall.args) },
         })),
       });
     }
@@ -260,7 +269,7 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
                     tool_calls: entry.calls.map((toolCall) => ({
                       id: toolCall.id,
                       type: "function",
-                      function: { name: toolCall.name, arguments: JSON.stringify(toolCall.args) },
+                      function: { name: toolCall.name, arguments: toolCall.raw ?? JSON.stringify(toolCall.args) },
                     })),
                   }
                 : {}),
@@ -355,6 +364,17 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
       }
       requests.push(body);
       slotState.restarted = false;
+      // llama-server reads each call of the history back as JSON before it
+      // renders a template that takes arguments as an object, and answers a
+      // call that is none with a 500 in these words, strict or not.
+      const unread = unreadableCallArguments(body.messages);
+      if (unread.length) {
+        shapeFaults.push(...unread);
+        console.error(`[fake model] refused a request llama-server refuses: ${unread.join("; ")}`);
+        res.writeHead(500, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ error: { code: 500, message: "Failed to parse tool call arguments as JSON: [json.exception.parse_error.101] parse error at line 1, column 38: syntax error while parsing value - unexpected end of input; expected '\"'", type: "server_error" } }));
+        return;
+      }
       const faults = strict ? chatShapeErrors(body.messages) : [];
       if (faults.length) {
         shapeFaults.push(...faults);

@@ -1,9 +1,9 @@
 // The hour lights the map (docs/vtt-parity-implementation-plan.md section
 // 2.2). An outdoor board's ambient light is derived from the campaign clock
 // and the sky rather than authored: night is dark, dawn and dusk dim, day
-// bright, by the sun of the season (src/lib/dm/sun-logic.ts); an overcast or
-// a storm caps it at dim. Indoor maps keep what the author set. Pure so
-// scripts/test-ambient-by-hour.mjs drives it directly.
+// bright, by the sun of the season (src/lib/dm/sun-logic.ts); a storm, a fog
+// or heavy rain or snow caps it at dim. Indoor maps keep what the author set.
+// Pure so scripts/test-ambient-by-hour.mjs drives it directly.
 
 import type { AmbientLight } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
@@ -38,7 +38,12 @@ export function skyLight(sky: SkyMoment, weather: Weather | null): AmbientLight 
   if (!weather) {
     return base;
   }
-  if (weather.sky === "storm" || weather.sky === "overcast" || weather.sky === "fog") {
+  // Weather that hinders sight caps the day at dim, which is the penalty a
+  // lightly obscured area carries. A plain overcast does not: "Even gloomy
+  // days provide bright light" (SRD 5.1, Vision and Light). Capped with the
+  // others, an ordinary cloudy day put every Perception check by sight at
+  // disadvantage and lit the party's torches at noon.
+  if (weather.sky === "storm" || weather.sky === "fog") {
     return dimmer(base, "dim");
   }
   if ((weather.sky === "rain" || weather.sky === "snow") && weather.precipitation >= 2) {

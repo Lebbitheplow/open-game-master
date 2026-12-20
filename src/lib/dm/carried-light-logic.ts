@@ -46,27 +46,58 @@ export const LIGHT_SOURCES: readonly LightSource[] = [
 // in the pack; an unlit one needs a flask.
 export type BurningSource = { source: LightSource; lamp: EquipmentItem; burns: EquipmentItem | null };
 
-export function burningSource(equipment: readonly EquipmentItem[]): BurningSource | null {
+//
+// `chosen`, the light a player names when nothing is lit yet: that one, or
+// null when it cannot burn (a lantern with no oil). Without it the pack's
+// first light was lit whatever was named, so a candle used beside an oiled
+// lantern was spent and the lantern lit (play-test 2026-12-19).
+export function burningSource(equipment: readonly EquipmentItem[], chosen?: EquipmentItem): BurningSource | null {
   for (const source of LIGHT_SOURCES) {
     const lamp = equipment.find((item) => item.litAt !== undefined && hasItemTag(item, source.tag));
     if (lamp) {
       return { source, lamp, burns: source.fuel ? equipment.find((item) => item !== lamp && source.fuel && hasItemTag(item, source.fuel)) ?? null : lamp };
     }
   }
+  const own = chosen ? LIGHT_SOURCES.find((source) => hasItemTag(chosen, source.tag)) : undefined;
+  if (chosen && own) {
+    return unlitSource(equipment, own, chosen);
+  }
   for (const source of LIGHT_SOURCES) {
     const lamp = equipment.find((item) => hasItemTag(item, source.tag));
-    if (!lamp) {
-      continue;
-    }
-    if (!source.fuel) {
-      return { source, lamp, burns: source.minutes > 0 ? lamp : null };
-    }
-    const fuel = equipment.find((item) => item !== lamp && source.fuel && hasItemTag(item, source.fuel));
-    if (fuel) {
-      return { source, lamp, burns: fuel };
+    const found = lamp ? unlitSource(equipment, source, lamp) : null;
+    if (found) {
+      return found;
     }
   }
   return null;
+}
+
+// An unlit light and what burning it would use up, or null for a lamp with
+// no oil to burn.
+function unlitSource(equipment: readonly EquipmentItem[], source: LightSource, lamp: EquipmentItem): BurningSource | null {
+  if (!source.fuel) {
+    return { source, lamp, burns: source.minutes > 0 ? lamp : null };
+  }
+  const fuel = equipment.find((item) => item !== lamp && source.fuel && hasItemTag(item, source.fuel));
+  return fuel ? { source, lamp, burns: fuel } : null;
+}
+
+// What use_item does with a light that burns down: "lights" when it is the
+// one lit or put out, "no_fuel" for a lamp with no oil carried, "other_lit"
+// when another light of the pack is the one burning, null for an item that
+// is no such light. A pack burns one light at a time, so a second one named
+// while the first burned was passed over: a candle or a torch was spent with
+// nothing lit, and a lantern was refused as gear that is kept.
+export function lightUse(equipment: readonly EquipmentItem[], item: EquipmentItem): "lights" | "no_fuel" | "other_lit" | null {
+  const own = LIGHT_SOURCES.find((source) => source.minutes > 0 && hasItemTag(item, source.tag));
+  if (!own) {
+    return null;
+  }
+  const found = burningSource(equipment, item);
+  if (found) {
+    return found.lamp === item ? "lights" : "other_lit";
+  }
+  return own.fuel ? "no_fuel" : null;
 }
 
 // Minutes of burn the light has before it is lit: what was left when it was
@@ -109,8 +140,8 @@ function unmarked(item: EquipmentItem): EquipmentItem {
 
 // The pack with its light lit at `now`, or null when there is nothing to
 // light (no light, one that never burns down, one already lit, a burn spent).
-export function lightIn(equipment: readonly EquipmentItem[], now: number): EquipmentItem[] | null {
-  const found = burningSource(equipment);
+export function lightIn(equipment: readonly EquipmentItem[], now: number, chosen?: EquipmentItem): EquipmentItem[] | null {
+  const found = burningSource(equipment, chosen);
   if (!found || found.source.minutes <= 0 || found.lamp.litAt !== undefined || burnBefore(found.lamp, found.source) <= 0) {
     return null;
   }

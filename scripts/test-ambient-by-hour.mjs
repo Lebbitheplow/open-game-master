@@ -91,8 +91,16 @@ test("the season is the calendar's, and a calendar with no seasons keeps even da
   assert.equal(sunLight(skyMomentAt(DAYCOUNT_CALENDAR, 19 * 60)), "dark", "even days: down at six, dark by seven");
 });
 
-test("an overcast or a storm caps daylight at dim and never brightens the night", () => {
-  assert.equal(skyLight(at(12), overcast), "dim");
+// "Even gloomy days provide bright light" (SRD 5.1, Vision and Light): an
+// overcast was capped at dim with the storm, so a cloudy noon put every
+// Perception check by sight at disadvantage.
+test("an overcast day is bright; a storm, a fog and heavy rain or snow cap daylight at dim and never brighten the night", () => {
+  assert.equal(skyLight(at(12), overcast), "bright");
+  assert.equal(skyLight(at(5), overcast), "dim", "its twilight is the sun's");
+  assert.equal(skyLight(at(1), overcast), "dark");
+  assert.equal(skyLight(at(12), { ...overcast, sky: "fog" }), "dim");
+  assert.equal(skyLight(at(12), { ...overcast, sky: "rain", precipitation: 2 }), "dim");
+  assert.equal(skyLight(at(12), { ...overcast, sky: "rain", precipitation: 1 }), "bright");
   assert.equal(skyLight(at(12), storm), "dim");
   assert.equal(skyLight(at(12), clear), "bright");
   assert.equal(skyLight(at(1), storm), "dark");

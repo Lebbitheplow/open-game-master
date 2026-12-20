@@ -10,7 +10,7 @@
 import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
 import type { Speaker } from "./speech.ts";
-import { QUOTE, quotedText, speakerMatchers } from "./speech-prose.ts";
+import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers } from "./speech-prose.ts";
 import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
@@ -801,7 +801,12 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // mark with it. A cut sentence that opens or closes a speech whose other
 // sentences stay leaves its mark behind for them (quote-logic.ts
 // speechMarkLeft and withoutCutSentences, shared with the turn's tidy).
-const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:"|[ \t\u00a0\u202f]?[”»])?/g;
+// A sentence takes the closing mark right after its stop: a German line's “
+// only when nothing stands between ("Gut.“"), since after a space it opens
+// the next English line, and the « of a line set »…« the same way, since
+// after a space it opens a French one. A » with a word straight after it
+// opens such a line and is the next sentence's.
+const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:["“«]|[ \t\u00a0\u202f]?[”»](?![\p{L}\p{N}]))?/gu;
 
 export function withoutSentences(text: string, quotes: readonly string[]): string {
   if (!text || !quotes.length) {
@@ -895,10 +900,50 @@ export function withoutUntoldTime(text: string, claims: readonly NarrationClaim[
 }
 
 export function withoutAsides(text: string, claims: readonly NarrationClaim[], language: TableLanguage): string {
-  const quotes = [...claims.flatMap((claim) => (claim.kind === "aside" ? [claim.quote] : [])), ...metaQuotes(text, language)];
+  const meta = metaQuotes(text, language);
+  const read = claims.flatMap((claim) => (claim.kind === "aside" && !insideSpeech(text, claim.quote) ? [claim.quote] : []));
+  const asides = read.length && takesTheStory(text, [...read, ...meta]) ? [] : read;
+  const quotes = [...asides, ...meta];
   if (!quotes.length) {
     return words(text).length ? text : "";
   }
   const kept = withoutSentences(text, quotes);
   return words(kept).length ? kept : "";
+}
+
+// The words outside quoted speech, the story a narrator tells around it.
+const outsideSpeech = (text: string) => words(text.replace(QUOTE, " "));
+
+// Whether the reader's asides would take the story itself: the reply holds a
+// character's quoted words, the asides cut at least two sentences of the
+// narration around them, and they leave at most a quarter of its words (a
+// speech tag such as "fragt er"). A plan is no scene and quotes no one, so a
+// reply that is only the model's plan still empties, and a planning line
+// beside a speech is still one sentence cut. Qwen3.6-35B's reader, asked
+// for asides alone after a rewrite, marked every sentence of a scene with
+// dialogue as one, and the table read only a stray „Du...“ or a single line
+// of speech (play-test 2026-12-19); the prompt says never the story itself,
+// and this holds it to that.
+function takesTheStory(text: string, quotes: readonly string[]): boolean {
+  if (!hasQuote(text)) {
+    return false;
+  }
+  const kept = withoutSentences(text, quotes);
+  const keptKey = squash(kept);
+  const told = [...text.matchAll(CUT_SENTENCE)].filter((sentence) => !QUOTE_OPEN.test(sentence[0]) && outsideSpeech(sentence[0]).length);
+  const cut = told.filter((sentence) => !keptKey.includes(squash(sentence[0])));
+  return cut.length >= 2 && outsideSpeech(kept).length * 4 <= outsideSpeech(text).length;
+}
+
+const hasQuote = (text: string) => [...text.matchAll(QUOTE)].length > 0;
+
+// Whether a reader's aside is a character's words: it lies within one quoted
+// line. The prompt says an aside is never any character's words, and a cut
+// there leaves the line's marks orphaned: Qwen3.6-35B quoted a sparring
+// captain's "Aber das war mein Zug im letzten Round. Du bist dran." as an
+// aside, and the table read „„Nicht schlecht“, brummt er.“ (play-test
+// 2026-12-19). The fixed meta patterns already skip quoted sentences.
+function insideSpeech(text: string, quote: string): boolean {
+  const key = squash(quote);
+  return Boolean(key) && [...text.matchAll(QUOTE)].some((match) => squash(match[0]).includes(key));
 }
