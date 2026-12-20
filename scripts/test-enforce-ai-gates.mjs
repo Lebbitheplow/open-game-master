@@ -575,6 +575,22 @@ await test("An award of the fight share's own amount that names no fight is aske
   assert.equal(later.retry, true, JSON.stringify(later));
 });
 
+await test("A fight's XP sent again beside gold or an item is told to send the spoils again without it, and they are handed out.", async () => {
+  const { share } = await wonFight();
+  world.patch(hero.id, { gold: 5, copper: 0 });
+  const call = aiTurn();
+  const refused = await call("party_award", { characterIds: [hero.id], xp: share + 25, gold: 20, reason: "Sieg über die Goblins" });
+  assert.equal(refused.retry, true, JSON.stringify(refused));
+  assert.match(refused.error, /send party_award again without xp to give its gold and its item/);
+  assert.equal(world.sheet(hero.id).gold, 5, "nothing was handed out");
+  const spoils = await call("party_award", { characterIds: [hero.id], gold: 20, reason: "Sieg über die Goblins" });
+  assert.equal(spoils.ok, true, spoils.error);
+  assert.equal(world.sheet(hero.id).gold, 25);
+  // With no spoils in the call, nothing is said of them.
+  const bare = await call("party_award", { characterIds: [hero.id], xp: share + 25, reason: "Sieg über die Goblins" });
+  assert.doesNotMatch(bare.error, /without xp/);
+});
+
 // The console keeps its free hand: a person who awards the fight again means to.
 await test("A human GM's award after a fight's share is not gated.", async () => {
   const { share } = await wonFight();

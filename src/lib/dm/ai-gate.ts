@@ -262,9 +262,13 @@ function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unkno
     return null;
   }
   const told = `The fight's experience was already awarded by the server as it ended (${Number(last.delta.amount ?? 0)} XP each, "${last.reason}").`;
+  // The spoils that ride the same call are not the fight's experience: the
+  // gold of "Sieg über die Goblins, 50 XP and 20 gold" was dropped with it,
+  // and nothing said to send it again.
+  const spoils = name === "party_award" && (Number(args.gold) || (typeof args.item === "string" && args.item.trim())) ? " Nothing in this call was handed out: send party_award again without xp to give its gold and its item." : "";
   if (FIGHT_WORDS.test(String(args.reason ?? ""))) {
     return {
-      error: `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.`,
+      error: `${told} Do not award it again: narrate it. Award XP only for something other than the fight (a quest, a deed), with a reason that names that and not the fight.${spoils}`,
       retry: true,
     };
   }
@@ -276,7 +280,7 @@ function fightXpTwice(ctx: GateContext, name: string, args: Record<string, unkno
     sharesAsked.delete(sharesAsked.values().next().value as string);
   }
   return {
-    error: `${told} This award is the same amount again, so it was not made. If it is the fight's, leave it out and narrate. If it is for something else (a quest, a deed), send it again with a reason that says so in other words than these, and it will stand.`,
+    error: `${told} This award is the same amount again, so it was not made. If it is the fight's, leave it out and narrate. If it is for something else (a quest, a deed), send it again with a reason that says so in other words than these, and it will stand.${spoils}`,
     retry: true,
   };
 }
