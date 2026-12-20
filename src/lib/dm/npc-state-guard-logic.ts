@@ -41,13 +41,13 @@ export function peopleNamed<T extends { name: string; aliases: readonly string[]
 }
 
 // Whether the read is worth a call: someone named whose record is not the
-// default, or a change shown in the prose, or the party on the move while it
-// holds anyone.
-export function stateGuardDue(input: { named: readonly GuardPerson[]; narration: string; partyMoved: boolean; partyHolds: boolean }): boolean {
-  if (!input.named.length && !(input.partyMoved && input.partyHolds)) {
+// default, or a change shown in the prose, or the party on the move while
+// anyone goes along with it (a prisoner, or someone travelling with it).
+export function stateGuardDue(input: { named: readonly GuardPerson[]; narration: string; partyMoved: boolean; partyFollowed: boolean }): boolean {
+  if (!input.named.length && !(input.partyMoved && input.partyFollowed)) {
     return false;
   }
-  return input.named.some((person) => person.record) || showsStateChange(input.narration) || (input.partyMoved && input.partyHolds);
+  return input.named.some((person) => person.record) || showsStateChange(input.narration) || (input.partyMoved && input.partyFollowed);
 }
 
 export function stateReading(input: {
@@ -59,7 +59,7 @@ export function stateReading(input: {
   const system = [
     "You compare a game master's narration with the server's record of each character's body. You never judge the story, the style or the rules.",
     "Report two things, only when they are clear:",
-    "1. clashes: a passage where a person does what their record makes impossible: someone bound, chained or locked up using their hands, fighting or walking off freely; someone unconscious or dead speaking, hearing or acting; a prisoner of the party left behind when the party leaves, unless the narration says plainly that they are left. A description of them as the record says is no clash.",
+    "1. clashes: a passage where a person does what their record makes impossible: someone bound, chained or locked up using their hands, fighting or walking off freely; someone unconscious or dead speaking, hearing or acting; someone the record has with the party (its prisoner, or travelling with it) left behind when the party leaves, unless the narration says plainly that they are left. A description of them as the record says is no clash.",
     "2. unrecorded: a person whose body changes on screen in this narration (taken prisoner, tied, chained, locked up, freed, knocked out, killed, badly wounded, disarmed, setting out with the party or parting from it) when neither their record nor this turn's npc_state calls already say so.",
     "Player characters are never reported.",
     'Reply with JSON only: {"clashes":[{"name":"who","quote":"the exact words from the narration","problem":"what the record says, in a few words"}],"unrecorded":[{"name":"who","change":"what changed, in a few words"}]}. Nothing to report: {"clashes":[],"unrecorded":[]}.',

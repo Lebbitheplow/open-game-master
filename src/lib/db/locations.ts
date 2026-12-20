@@ -501,9 +501,12 @@ function followParty(campaignId: string, place: string, from: string[] | null) {
     ...rows.map((row) => ({ id: row.id, name: row.name, aliases: parseJson<string[]>(row.aliases_json, []), state: parseNpcState(row.state_json) })),
     ...keepers.map((row) => ({ id: row.id, name: row.name, aliases: parseJson<string[]>(row.aliases_json, []), state: parseNpcState("") })),
   ];
+  // The party's characters, companions too: a prisoner one of them holds
+  // comes along; one held by somebody nobody tracks stays (issue 1466).
+  const party = (db.prepare(`SELECT name FROM character_sheets WHERE campaign_id = ?`).all(campaignId) as Array<{ name: string }>).map((row) => row.name);
   const move = db.prepare(`UPDATE npcs SET location = ?, updated_at = ? WHERE id = ?`);
   const now = nowIso();
-  for (const id of partyFollowers(candidates)) {
+  for (const id of partyFollowers(candidates, party)) {
     const at = rows.find((row) => row.id === id)?.location;
     if (at !== place && (!left || left.has(textKey(at ?? "")))) {
       move.run(place, now, id);
