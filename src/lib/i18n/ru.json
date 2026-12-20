@@ -21286,7 +21286,46 @@
     "Reliquary": "Реликварий",
     "Sprig of mistletoe or totem": "Веточка омелы или тотем",
     "Wooden staff": "Деревянный посох",
-    "Yew wand": "Тисовая палочка"
+    "Yew wand": "Тисовая палочка",
+    "Nothing in your hand can be played right now.": "Сейчас ни одну карту в вашей руке нельзя сыграть.",
+    "Nothing else in your hand is worth playing now.": "Больше в вашей руке нет карт, которые стоит сыграть сейчас.",
+    "One of the moves suggested for this turn.": "Одно из действий, рекомендуемых на этот ход.",
+    "Gold marks the suggestions.": "Рекомендации отмечены золотом.",
+    "Suggested for this turn: {moves}.": "Рекомендуется на этот ход: {moves}.",
+    "{card} on {target}": "{card} на {target}",
+    "Holds suggested move {rank}": "Содержит рекомендуемое действие {rank}",
+    "Suggested: {why}": "Рекомендуется: {why}",
+    "Suggested move {rank}: {why}": "Рекомендуемое действие {rank}: {why}",
+    "Suggested move {rank}": "Рекомендуемое действие {rank}",
+    "Nothing more is suggested for this turn. Shows you End turn, and why.": "На этот ход больше нечего рекомендовать. Показывает «Завершить ход» и причину.",
+    "Raises the first suggestion for you to finish: {move}.": "Поднимает первую рекомендацию, чтобы вы её завершили: {move}.",
+    "Plays the first suggestion now: {move}.": "Сразу разыгрывает первую рекомендацию: {move}.",
+    "Do it for me": "Сделать за меня",
+    "Not sure what to play? Marks up to three good cards in your hand for this turn.": "Не знаете, что сыграть? Отмечает до трёх подходящих карт в вашей руке на этот ход.",
+    "Thinking…": "Думаем…",
+    "Hints": "Подсказки",
+    "A Suggest button on your turn and by the message box": "Кнопка «Предложить» в ваш ход и рядом с полем сообщения",
+    "Built-in Kokoro reads English aloud on this host. The passage stays here.": "Встроенный Kokoro озвучивает английский текст на этом сервере. Фрагмент остаётся здесь.",
+    "An admin needs to download built-in Kokoro in Admin > Speech first.": "Сначала администратор должен загрузить встроенный Kokoro в разделе «Администрирование > Речь».",
+    "The bigger place it is part of": "Более крупное место, частью которого оно является",
+    "Nothing: its own place on the map": "Нет: отдельное место на карте",
+    "Show the map of {name}": "Показать карту «{name}»",
+    "Show its map": "Показать карту места",
+    "Where is {name}?": "Где находится «{name}»?",
+    "The parts of {name}": "Части «{name}»",
+    "Could not file it there.": "Не удалось разместить его там.",
+    "This server is too old to file places. Updating it adds this.": "Этот сервер слишком старый, чтобы упорядочивать места. Обновление добавит эту возможность.",
+    "Its own place on the region map": "Отдельное место на карте региона",
+    "A part of a bigger place (a vault's entrance, a village's hall) shares that place's dot on the region map and is listed under it among the charted areas.": "Часть более крупного места (вход в склеп, зал в деревне) использует точку этого места на карте региона и указывается под ним среди изученных областей.",
+    "Where {name} belongs": "Куда относится «{name}»",
+    "A bigger place not listed yet can be added first, from Shape the region under the region map.": "Более крупное место, которого ещё нет в списке, можно сначала добавить через «Изменить ландшафт области» под картой региона.",
+    "Not sure what to do? See three things your character could try. They are drafts: nothing is sent until you send it.": "Не знаете, что делать? Посмотрите три варианта, которые может попробовать ваш персонаж. Это черновики: ничего не отправится, пока вы сами не отправите.",
+    "Ideas for your character": "Идеи для вашего персонажа",
+    "Things you could try": "Что можно попробовать",
+    "Press one to put it in the box. Change it as you like.": "Нажмите на вариант, чтобы поместить его в поле. Изменяйте его как хотите.",
+    "Hide the ideas": "Скрыть идеи",
+    "Hints are on: a Suggest button on your turn and by the message box. Press to turn them off.": "Подсказки включены: кнопка «Предложить» в ваш ход и рядом с полем сообщения. Нажмите, чтобы выключить.",
+    "Hints are off. Press to bring back the Suggest buttons.": "Подсказки выключены. Нажмите, чтобы вернуть кнопки «Предложить»."
   },
   "contexts": {
     "Home": {
@@ -31748,6 +31787,15 @@
     },
     "level {level}": {
       "builder.spell-slot": "уровень {level}"
+    },
+    "Hidden from players: {state}": {
+      "board.state.no": "Скрыто от игроков: {state}"
+    },
+    "Connected": {
+      "table.settings.discord.connected": "Подключено"
+    },
+    "Inside:": {
+      "region.parts": "Внутри:"
     }
   },
   "plurals": {
