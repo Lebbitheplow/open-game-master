@@ -98,4 +98,25 @@ await test("A model sent back for its fight that tells nobody attacked has ruled
   await world.invoke("end_encounter", { outcome: "victory" });
 });
 
+// The fight a turn ran and ended is no fight left unstarted. Its blows were
+// told while it ran, in a passage read then for the fight's own kinds; with
+// the fight over that passage was read a second time for a fight starting,
+// and "the goblin lunges at Bran" left a note that sent the next turn to
+// start the fight the party had just won.
+await test("A fight that ran and ended this turn is read for no fight starting, and leaves no note", async () => {
+  await world.invoke("start_encounter", { enemies: [{ monster: "goblin", count: 1 }], summary: "A goblin by the fire" });
+  assert.ok(world.encounter(), "the fight opened");
+  const lunge = "The goblin lunges at Bran with its rusty blade, then throws the blade down and runs.";
+  const after = "Bran watches it vanish between the tents, and the camp falls quiet again.";
+  const started = { for: "lunges at Bran", claims: [{ kind: "fight_start", quote: "The goblin lunges at Bran with its rusty blade" }] };
+  await turn("I let it go.", [reply({ text: lunge, calls: [call("end_encounter", { outcome: "enemies_fled" })] }), reply({ text: after })], [started, started, started]);
+  assert.equal(world.encounter(), null, "the fight ended");
+  const asked = model.readerRequests.filter((request) => {
+    const text = request.messages.map((entry) => String(entry.content ?? "")).join("\n");
+    return text.includes("lunges at Bran") && /Ask: [^\n]*fight_start/.test(text);
+  });
+  assert.equal(asked.length, 0, "the passage told in the fight was read again for a fight starting");
+  assert.equal(notes().length, 0, "the fight the turn ended left a note to start it");
+});
+
 await finish();

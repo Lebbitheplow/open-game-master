@@ -4,6 +4,7 @@ import { buildLinePrompt } from "@/lib/dm/safety-logic";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { getLatestEndedEncounter } from "@/lib/db/encounters";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { requestDmMessage } from "@/lib/dm/model";
 import { extractStoryText } from "@/lib/story-prompt";
@@ -58,6 +59,14 @@ export function guardKinds(
   });
 }
 
+// Whether a fight closed while this turn ran: the one that ended last, by
+// when its row was closed (encounter-tools.ts handleEndEncounter reads it the
+// same way).
+function foughtThisTurn(campaignId: string, turn: Pick<DmTurn, "createdAt">): boolean {
+  const ended = getLatestEndedEncounter(campaignId);
+  return Boolean(ended && ended.updatedAt >= turn.createdAt);
+}
+
 // What the narration contradicts, who speaks its quoted lines, and whose
 // waiting turn it hands on (claims.ts turnOverFor): the claims already read
 // with each part (the turn loop reads every reply it keeps), plus one read
@@ -79,7 +88,11 @@ async function readNarration(
   // no call was left to make it (issue 1316, src/lib/dm/fight-told.ts).
   // Out of one, whether it starts a fight the turn could no longer start
   // (engine-boundary.ts fightStartOwed): the next turn's GM reads a note.
-  const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : fightStartOwed(turn.conversation) ? ["fight_start"] : [];
+  // Never of a turn whose own fight is over: its blows were told while it
+  // ran, in passages read then for the fight's kinds, so each was read a
+  // second time here, and "the goblin lunges at him" left a note to start
+  // the fight the party had just won.
+  const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : !foughtThisTurn(campaign.id, turn) && fightStartOwed(turn.conversation) ? ["fight_start"] : [];
   const asked: ClaimKind[] = [...kinds, ...fightKinds, ...(waiting ? (["turn_over"] as const) : [])];
   const wanted = (part: string): ClaimKind[] => (hasQuotedLine(part) ? [...asked, "speaker"] : asked);
   // A part read before this turn's outcomes gave the guard more to check (an
