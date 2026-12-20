@@ -300,6 +300,17 @@ export function approvedScopes(requested: readonly AgentScope[], ticked: readonl
   return chosen.length > 0 ? chosen : null;
 }
 
+// What the approval page ticks before the player touches it. An MCP client
+// that reads scopes_supported asks for every scope (the MCP authorization
+// spec has it do so when the 401 names none), Game Master powers included,
+// so ticking all it asked for would hand those over on one click. The
+// page starts from what a player agent needs (read and play) and the player
+// ticks the rest; an app that asked for neither starts with what it asked.
+export function initialTickedScopes(requested: readonly AgentScope[]): AgentScope[] {
+  const modest = requested.filter((scope) => DEFAULT_OAUTH_SCOPES.includes(scope));
+  return modest.length > 0 ? modest : [...requested];
+}
+
 // Client credentials at the token endpoint, from a Basic header or the
 // form (RFC 6749 2.3.1). A client named both ways must name itself once.
 export function clientCredentials(

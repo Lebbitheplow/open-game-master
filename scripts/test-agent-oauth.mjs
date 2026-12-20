@@ -236,6 +236,20 @@ try {
     assert.equal(view.request.clientName, "Claude");
     assert.equal(view.request.redirectHost, "claude.ai");
     assert.deepEqual(view.request.scopes, ["read", "play"]);
+    assert.deepEqual(view.request.ticked, ["read", "play"]);
+  });
+
+  await test("an app that asks for every scope starts with only read and play ticked", async () => {
+    // An MCP client with no scope in the 401 asks for all of scopes_supported;
+    // Game Master powers must not ride along on one click of Approve.
+    const { body } = await registerClient();
+    const { requestId } = await startSignIn(body.client_id, { scope: "read play characters campaigns dm" });
+    signIn(player);
+    const view = await (await requestRoute.GET(new Request(`${ORIGIN}/x`), { params: Promise.resolve({ requestId }) })).json();
+    assert.deepEqual(view.request.scopes, ["read", "play", "characters", "campaigns", "dm"]);
+    assert.deepEqual(view.request.ticked, ["read", "play"]);
+    assert.deepEqual(logic.initialTickedScopes(["dm", "campaigns"]), ["dm", "campaigns"]);
+    assert.deepEqual(logic.initialTickedScopes(["play", "dm"]), ["play"]);
   });
 
   await test("an answer from another site's page is refused", async () => {

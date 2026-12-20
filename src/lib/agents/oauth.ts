@@ -29,6 +29,7 @@ import {
   OAUTH_CODE_PREFIX,
   OAUTH_REFRESH_PREFIX,
   approvedScopes,
+  initialTickedScopes,
   parseScopeParam,
   redirectWith,
   resourceMatches,
@@ -200,6 +201,8 @@ export type AuthorizationView = {
   clientName: string;
   redirectHost: string;
   scopes: AgentScope[];
+  // The ones the page ticks to start with (initialTickedScopes).
+  ticked: AgentScope[];
   expiresAt: number;
 };
 
@@ -212,6 +215,7 @@ export function authorizationView(requestId: string, now = Date.now()): Authoriz
     clientName: request.clientName,
     redirectHost: new URL(request.redirectUri).host,
     scopes: request.scopes,
+    ticked: initialTickedScopes(request.scopes),
     expiresAt: request.expiresAt,
   };
 }

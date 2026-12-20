@@ -22,6 +22,9 @@ type WaitingRequest = {
   clientName: string;
   redirectHost: string;
   scopes: AgentScopeId[];
+  // What starts ticked: read and play of what the app asked for, so Game
+  // Master powers are never handed over on one click (oauth-logic.ts).
+  ticked: AgentScopeId[];
   expiresAt: number;
 };
 
@@ -52,7 +55,8 @@ export default function ConnectAgentPage({ params }: { params: Promise<{ request
           return;
         }
         setRequest(data.request as WaitingRequest);
-        setScopes((data.request as WaitingRequest).scopes);
+        const waiting = data.request as WaitingRequest;
+        setScopes(waiting.ticked);
       })
       .catch(() => {
         if (!cancelled) setProblem(t("Could not reach the server. Try again."));
