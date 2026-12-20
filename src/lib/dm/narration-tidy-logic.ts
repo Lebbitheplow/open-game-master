@@ -185,8 +185,20 @@ export function createOrphanCloserFilter() {
 // on (withoutLineLabels).
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutOocLabels(withoutWithdrawnPassage(part)), party)), names, language)))),
+    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)))),
   );
+}
+
+// The label the Party list gives a companion (prompt.ts: "nobody: AI
+// companion under your control (party member)"), copied into the story after
+// the companion's name. Qwen3.6-35B wrote "Rhazul Kaldrex [AI companion under
+// your control] schüttelt den Kopf" twice in one German play (2026-12-20).
+// The label is the server's own English words, so only those, in brackets or
+// parentheses, go; the name and the sentence stay.
+const COMPANION_LABEL = /[ \t]*[[(][ \t]*(?:nobody:[ \t]*)?AI companion under your control(?:[ \t]*\([^()\n]{0,80}\))?[^\]()\n]{0,80}[\])]/gi;
+
+export function withoutCompanionLabel(text: string): string {
+  return text.replace(COMPANION_LABEL, "");
 }
 
 // The label the transcript gives a player's line ("[Avery] ...", "[Bram |
