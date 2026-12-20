@@ -91,6 +91,37 @@ export function withoutToolTalk(text: string): string {
   return tidyBlankLines(out);
 }
 
+// The narrator planning its reply in the table's own language, with no tag
+// around it: Qwen3.6-35B at a German table wrote "Der Spieler hat versucht,
+// Grima auf den Goblin zulaufen zu lassen ... Ich muss dem Spieler erklären,
+// dass ..." into the story (play test 2026-12-20, J#10). The story speaks to
+// the heroes, never of "the player" in the third person, and never of what
+// the narrator must tell them, so a sentence that does either goes. A
+// sentence with a quote mark in it is someone speaking and stays. A language
+// with no entry keeps its text.
+const TABLE_SELF_TALK: Partial<Record<TableLanguage, RegExp>> = {
+  german:
+    /\b(?:der|die)\s+spieler(?:in)?\s+(?:hat|will|möchte|wollte|versucht|fragt|schreibt|sagt)\b|\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|soll|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:dem|den|der)\s+spieler(?:in|s|n)?\b|\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:\p{L}+\s+){0,3}?(?:erzählen|beschreiben|schildern)\s*[,.:]/iu,
+  french:
+    /\b(?:le|la)\s+joueu(?:r|se)\s+(?:a|veut|voulait|essaie|demande|écrit|dit)\b|\b(?:je|nous)\s+(?:dois|devons|devrais|vais|allons)\s+(?:maintenant\s+)?(?:expliquer|dire|répondre)\s+(?:au|à\s+la)\s+joueu(?:r|se)\b/iu,
+  spanish:
+    /\b(?:el|la)\s+jugador(?:a)?\s+(?:ha|quiere|quería|intenta|pregunta|escribe|dice)\b|\b(?:debo|tengo\s+que|voy\s+a|debemos|vamos\s+a)\s+(?:ahora\s+)?(?:explicar|decir|responder)(?:le)?\s+al\s+jugador(?:a)?\b/iu,
+};
+const SPEECH_MARK = /["“”„«»‚‘’]/;
+
+export function withoutTableSelfTalk(text: string, language: TableLanguage): string {
+  const talk = TABLE_SELF_TALK[language];
+  const said = (piece: string) => Boolean(talk?.test(piece)) && !SPEECH_MARK.test(piece);
+  if (!talk || !(text.match(SENTENCE) ?? []).some(said)) {
+    return text;
+  }
+  let out = "";
+  for (const piece of text.match(SENTENCE) ?? [text]) {
+    out += said(piece) ? (/\s*$/.exec(piece)?.[0] ?? "") : piece;
+  }
+  return tidyBlankLines(out);
+}
+
 // A line of nothing but the closers of an aside or a quote nobody opened:
 // ")*", "]*", ")_", ")*_" (issue 744). The table read a stray ")*" above the
 // paragraph. A model can clip its own aside this way, and withoutSentences
@@ -185,7 +216,7 @@ export function createOrphanCloserFilter() {
 // on (withoutLineLabels).
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutOocLabels(withoutWithdrawnPassage(part)), party)), names, language)))),
+    parts.map((part) => withoutOrphanClosers(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutOocLabels(withoutWithdrawnPassage(part)), party)), names, language)), language))),
   );
 }
 
