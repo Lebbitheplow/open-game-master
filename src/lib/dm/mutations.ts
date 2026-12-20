@@ -130,7 +130,7 @@ import { subclassSpellsFor } from "@/lib/srd/features";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, invalidArguments, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { worthProblem } from "@/lib/dm/trade-value";
-import { findCarriedItem, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
+import { coinGrantProblem, findCarriedItem, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
 import { isTableGearName } from "@/lib/db/homebrew";
 import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
@@ -668,6 +668,10 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
   const name = (args.item ?? "").trim().slice(0, 80);
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
+  }
+  const coin = toolName === "grant_item" ? coinGrantProblem(name, args.srdName, toolName) : null;
+  if (coin) {
+    return coin;
   }
   const listed = srdNameFor(args.srdName, toolName, name);
   if ("error" in listed) {
@@ -1264,6 +1268,10 @@ function dmMutation(
       const badQty = quantityProblem(args.qty, "grant_item");
       if (badQty) {
         return { result: badQty };
+      }
+      const coin = coinGrantProblem(name, args.srdName, "grant_item");
+      if (coin) {
+        return { result: coin };
       }
       const listed = srdNameFor(args.srdName, "grant_item", name);
       if ("error" in listed) {
