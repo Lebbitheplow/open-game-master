@@ -226,28 +226,48 @@ export function coinMove(delta: unknown, coins: unknown, t: T = enT): CoinMove {
     : { problem: `"${written}" does not say gain or spend: write "-${written}" to spend it or "+${written}" to gain it` };
 }
 
-// The coin a modify_gold reason names when it names a coin and none of them
-// is gold, in English, German, French or Spanish: "Kara findet 3
+// The coin a reason counts a whole-gold amount in, when that coin is not
+// gold, in English, German, French or Spanish: for 3, "Kara findet 3
 // Kupfermünzen" is "cp". A whole-gold delta sent with such a reason moved
 // gold: Qwen found three copper and paid three gold (play-test 2026-12-18).
-// Null when the words name gold, or no coin at all.
+// Only the amount's own number, written in digits before an amount of that
+// coin, is read: the coin's code ("3 sp"), the metal with its coin word
+// ("3 copper pieces", "3 Silberstücke", "3 pièces d'argent", "3 monedas de
+// plata"), or the metal alone where the reason stops ("pays 3 silver.").
+// A metal named any other way is a thing or a price, and the gold stands:
+// "Bought a silver dagger", "Silberschwert gekauft", "de l'argent" (which
+// is French for money), and "10 silver pieces" sent as the 1 gp they are
+// worth, which a hint of "+1 sp" would have made one silver. Null when the
+// words name gold too. A miss moves the delta as before.
 // Whole words by Unicode letters, so a code ("cp") is not read inside a word.
-const coinWords = (body: string) => new RegExp(`(?<![\\p{L}\\p{N}_])(?:${body})(?![\\p{L}\\p{N}_])`, "iu");
-const OTHER_COINS: Array<[string, RegExp]> = [
-  ["cp", coinWords("copper|cp|kupfer\\p{L}*|cuivre|cobre")],
-  ["sp", coinWords("silver|sp|silber\\p{L}*|argent|plata")],
-  ["ep", coinWords("electrum|ep|elektrum\\p{L}*|électrum|electro")],
-  ["pp", coinWords("platinum|pp|platin\\p{L}*|platine|platino")],
+const EDGE = "\\p{L}\\p{N}_";
+const coinWords = (body: string) => new RegExp(`(?<![${EDGE}.,])(?:${body})`, "iu");
+const whole = (body: string) => `(?:${body})(?![${EDGE}])`;
+const coinAmount = (code: string, english: string, german: string, french: string, spanish: string) =>
+  [
+    whole(code),
+    whole(`${english}\\s+(?:coins?|pieces?)`),
+    whole(`${german}(?:münzen?|stücke?n?|linge?n?)`),
+    whole(`pi[eè]ces?\\s+(?:de\\s+|d['’])${french}`),
+    whole(`(?:monedas?|piezas?)\\s+de\\s+${spanish}`),
+    `(?:${english}|${german})(?=\\s*(?:$|[.,;:!?)\\]]))`,
+  ].join("|");
+const OTHER_COINS: Array<[Denomination, string]> = [
+  ["cp", coinAmount("cp", "copper", "kupfer", "cuivre", "cobre")],
+  ["sp", coinAmount("sp", "silver", "silber", "argent", "plata")],
+  ["ep", coinAmount("ep", "electrum", "elektrum", "[ée]lectrum", "electro")],
+  ["pp", coinAmount("pp", "platinum", "platin", "platine", "platino")],
 ];
-const GOLD_WORDS = coinWords("gold\\p{L}*|gp|gm|po|mo|oro|d['’]or|\\p{L}*gold\\p{L}*");
+const GOLD_WORDS = `(?:${whole("gold\\p{L}*|gp|gm|po|mo|oro|d['’]or|\\p{L}*gold\\p{L}*")})`;
 
-export function otherCoinNamed(reason: unknown): string | null {
+export function otherCoinCounted(reason: unknown, count: number): Denomination | null {
   const text = String(reason ?? "");
-  if (GOLD_WORDS.test(text)) {
+  if (!Number.isInteger(count) || count < 1 || coinWords(GOLD_WORDS).test(text)) {
     return null;
   }
-  for (const [code, words] of OTHER_COINS) {
-    if (words.test(text)) {
+  for (const [code, amount] of OTHER_COINS) {
+    // One word may stand between the number and its coin ("3 alte Kupfermünzen").
+    if (coinWords(`${count}\\s*(?:\\p{L}+\\s+)?(?:${amount})`).test(text)) {
       return code;
     }
   }

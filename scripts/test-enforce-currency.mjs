@@ -91,12 +91,23 @@ await test("coins written in a language's words are asked for again, never moved
 // modify_gold delta 3 with the reason "Kara findet 3 Kupfermünzen": three
 // gold went into the purse. A whole-gold delta whose reason names only a
 // smaller (or larger) coin is asked for again in the coins' codes.
-await test("a gold delta whose reason names only another coin is asked for again in that coin, and nothing moves", async () => {
-  for (const reason of ["Kara findet 3 Kupfermünzen", "found 3 copper pieces", "trouve 3 pièces d'argent", "encuentra 3 monedas de plata", "2 Silberstücke als Trinkgeld", "a platinum coin"]) {
+await test("a gold delta whose reason counts the same number in another coin is asked for again in that coin, and nothing moves", async () => {
+  for (const [delta, reason, hint] of [
+    [3, "Kara findet 3 Kupfermünzen", "+3 cp"],
+    [3, "found 3 copper pieces", "+3 cp"],
+    [3, "trouve 3 pièces d’argent", "+3 sp"],
+    [3, "encuentra 3 monedas de plata", "+3 sp"],
+    [-2, "2 Silberstücke als Trinkgeld", "-2 sp"],
+    [1, "1 platinum coin from the altar", "+1 pp"],
+    [5, "5 sp tip from the innkeeper", "+5 sp"],
+    [-4, "pays the ferryman 4 silver.", "-4 sp"],
+    [12, "12 alte Kupfermünzen aus dem Brunnen", "+12 cp"],
+    [2, "2 Elektrumstücke", "+2 ep"],
+  ]) {
     purse(hero.id, 10, 0);
-    const refused = await act("modify_gold", { delta: 3, reason });
+    const refused = await act("modify_gold", { delta, reason });
     assert.equal(refused.retry, true, reason);
-    assert.match(refused.error, /coins/, reason);
+    assert.ok(refused.error.includes(`"${hint}"`), `${reason}: ${refused.error}`);
     assert.equal(copperOf(hero.id), 1000, `${reason}: nothing moved`);
   }
   for (const reason of ["Kara findet 3 Goldmünzen", "3 gold and 4 copper", "trouve 3 pièces d'or", "3 monedas de oro", "Belohnung des Hauptmanns", "test"]) {
@@ -107,6 +118,31 @@ await test("a gold delta whose reason names only another coin is asked for again
   purse(hero.id, 10, 0);
   assert.equal((await act("modify_gold", { coins: "+3 cp", reason: "Kara findet 3 Kupfermünzen" })).ok, true);
   assert.equal(copperOf(hero.id), 1003);
+});
+
+// Read as any word of another metal anywhere in the reason, the check sent
+// back gold that was right: a silver dagger bought for gold, "de l'argent"
+// (French for money), and ten silver pieces sent as the one gold they are
+// worth, with a hint of "+1 sp" that would have paid a tenth of it.
+await test("a gold delta stands when its reason names another metal as a thing, a price or money: only the delta's own number counted in that coin is asked for again", async () => {
+  for (const [delta, reason] of [
+    [-2, "Bought a silver dagger"],
+    [-3, "Silberschwert gekauft"],
+    [-1, "Zimmer im Gasthaus zum Kupferkessel"],
+    [3, "Kara trouve de l'argent sous le lit"],
+    [5, "donne de l'argent au mendiant"],
+    [1, "10 silver pieces from the purse"],
+    [-1, "toll for two, 5 sp each"],
+    [4, "sold the platinum ring"],
+    [2, "paga con plata"],
+    [3, "3 silver rings sold to the jeweller"],
+    [13, "found 3 sp"],
+  ]) {
+    purse(hero.id, 10, 0);
+    const moved = await act("modify_gold", { delta, reason });
+    assert.equal(moved.ok, true, `${reason}: ${moved.error}`);
+    assert.equal(copperOf(hero.id), 1000 + delta * 100, reason);
+  }
 });
 
 await test("signed coins need no delta, and coins with no direction move nothing", async () => {
