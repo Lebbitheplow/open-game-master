@@ -403,6 +403,27 @@ await test("use_item on a flask of oil lights an unlit lantern, and beside a lit
   assert.equal(row("Flask of Oil").qty, 1, "the flask was not used");
 });
 
+// In a fight the same lantern sent to take_action use_object spent the
+// action and lit nothing: a lantern is gear that is kept, so Use an Object
+// took it as a lever or a rope is taken. It is sent to use_item, as a torch is.
+await test("take_action use_object on an unlit lantern is sent to use_item, with the action unspent and the lantern still to light", async () => {
+  const bearer = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 1 }] });
+  const lantern = () => world.sheet(bearer.id).equipment.find((item) => item.name === "Lantern, Hooded");
+  // At noon, so the board lights nothing as it is laid.
+  await nextDayAt(12);
+  await world.beginFight([{ monster: "goblin", count: 1 }], { heroFaces: { [bearer.id]: 20 } });
+  assert.equal(lantern().litAt, undefined);
+  const object = await world.invoke("take_action", { characterId: bearer.id, action: "use_object", item: "Lantern, Hooded" });
+  assert.equal(object.ok, false, "Use an Object took the lantern");
+  assert.equal(object.retry, true);
+  assert.match(object.error, /use_item/);
+  const lit = await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" });
+  assert.equal(lit.ok, true, lit.error);
+  assert.equal(lit.result.lit, true);
+  assert.ok(lantern().litAt !== undefined);
+  await world.invoke("end_encounter", { outcome: "truce" });
+});
+
 // Fork PR 1019 (2026-11-17): a storm set at noon held through every short
 // step to the next day, since the sky was rolled again only at dawn.
 await test("A storm blows over in hours: rough weather is rolled again at each two-hour mark, fair weather waits for dawn.", async () => {

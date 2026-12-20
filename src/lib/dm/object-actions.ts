@@ -228,6 +228,16 @@ export function objectAction(
     priced.spend();
     return { ok: true, action: "Use an Object", applied: `${sheet.name} spends ${cost} putting ${carried.name} to the oil. ${lit}` };
   }
+  // An unlit lantern or lamp is lit by use_item, as a torch is
+  // (light-timers.ts). It is gear that is kept, so it passed the check below:
+  // the action was spent on the lantern, nothing was lit, and the story went
+  // on by a light the board never shed.
+  if (carried && carried.litAt === undefined && lightUse(sheet.equipment, carried) === "lights") {
+    return {
+      error: `${carried.name} is lit by use_item, which spends ${sheet.name}'s action (Use an Object) itself and burns it on the game clock: call use_item for it. For anything else done with it, send take_action again with the deed in reason and no item.`,
+      retry: true,
+    };
+  }
   if (carried && !itemUseProblem(carried)) {
     return {
       error: `${carried.name} is used up when it is used: call use_item for it, which spends ${sheet.name}'s action (Use an Object) itself.`,
