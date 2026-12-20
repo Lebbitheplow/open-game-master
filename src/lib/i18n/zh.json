@@ -2993,6 +2993,7 @@
     "No spell matches.": "没有匹配的法术。",
     "No spells yet.": "还没有法术。",
     "Concentration: casting another concentration spell ends this one": "专注：施放另一个需要专注的法术会结束这个法术",
+    "Ritual: can be cast without a spell slot, taking 10 minutes longer": "仪式：无需法术位即可施放，但多花 10 分钟",
     "Suggested": "推荐",
     "suggested": "推荐",
     "homebrew · ": "自制 · ",

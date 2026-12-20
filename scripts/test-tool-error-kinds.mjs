@@ -83,6 +83,26 @@ await test("Magic Missile with its 1st-level slots spent and a 2nd free asks whi
   world.close();
 });
 
+// Issue 1476: with no slot left, a ritual the caster can cast is named with
+// the refusal, so the storyteller offers it instead of saying no; a wizard's
+// ritual only in the book is named the same way. Sent as one, it is cast.
+await test("no slot left for a ritual names the ritual casting, and ritual true casts it", async () => {
+  const world = await openWorld();
+  const mage = world.addHero(wizard(5, { spellcasting: { prepared: ["Magic Missile", "Alarm"], slots: spent({ 1: [4, 4], 2: [3, 3], 3: [2, 2] }) } }));
+  const ritualLine = /is a ritual .* can cast as one now: no slot, ten minutes longer\. Offer the player that; if they take it, send ritual true\./;
+  const alarm = await ai(world, "use_spell_slot", { characterId: mage.id, spell: "Alarm" });
+  expect(alarm, "rules", /no spell slot of level 1 or higher left for Alarm/);
+  assert.match(alarm.error, /Alarm is a ritual/);
+  const missile = await ai(world, "use_spell_slot", { characterId: mage.id, spell: "Magic Missile" });
+  expect(missile, "rules", /no spell slot of level 1 or higher left/);
+  assert.doesNotMatch(missile.error, ritualLine, "Magic Missile is no ritual");
+  const unprepared = await ai(world, "use_spell_slot", { characterId: mage.id, spell: "Detect Magic" });
+  expect(unprepared, "rules", /in the spellbook but not prepared/);
+  assert.match(unprepared.error, ritualLine);
+  expect(await ai(world, "use_spell_slot", { characterId: mage.id, spell: "Alarm", ritual: true }), "ok");
+  world.close();
+});
+
 await test("a spell the server does not know, with no level named, asks for the level", async () => {
   const world = await openWorld();
   const base = wizard(5);
