@@ -70,6 +70,13 @@ export default {
       });
       check(blade.ok(), `the growing blade saved (${blade.status()})`);
       kept.push((await blade.json()).entry.id);
+      // Both entries exist before the shelf is first read: the app shell keeps
+      // a page for 30 seconds, and one made later is missing from it.
+      const rune = await api.post(`${base}/api/homebrew`, {
+        data: { kind: "enhancement", name: `Hoarfrost Rune ${stamp}`, data: { desc: "Rime along the fuller.", noun: "rune", appliesTo: ["melee", "shield"], craft: { gp: 40, days: 3, tool: "smith's tools" }, effects: [{ kind: "resistance", types: ["cold"] }] } },
+      });
+      check(rune.ok(), `the rune saved (${rune.status()})`);
+      kept.push((await rune.json()).entry.id);
       await t.open(`/workshop/${workshopId}?system=homebrew`);
       const tile = page.getByText(`Gloam Edge ${stamp}`, { exact: true }).locator("visible=true").first();
       await eventually(() => tile.count(), { timeoutMs: 30_000, label: "the blade on the shelf" });
@@ -80,7 +87,8 @@ export default {
       await eventually(() => grows.isVisible(), { timeoutMs: 20_000, label: "the It grows block" });
       await grows.scrollIntoViewIfNeeded();
       check((await grows.getAttribute("aria-expanded")) === "true", "a growing item's block starts open");
-      const counter = editor.getByLabel("What it counts", { exact: true });
+      // The field carries a pick list beside it, so its label holds two controls.
+      const counter = editor.locator("label").filter({ hasText: /^What it counts/ }).locator("input").first();
       check((await counter.inputValue()) === "memories", "the counter's word is the author's");
       await t.tap(editor.getByRole("button", { name: "Add a stage" }));
       const second = editor.getByText("Stage 2", { exact: true });
@@ -100,11 +108,6 @@ export default {
       }, { timeoutMs: 20_000, label: "the second stage kept" });
 
       // ---- the Workshop: an enhancement ----
-      const rune = await api.post(`${base}/api/homebrew`, {
-        data: { kind: "enhancement", name: `Hoarfrost Rune ${stamp}`, data: { desc: "Rime along the fuller.", noun: "rune", appliesTo: ["melee", "shield"], craft: { gp: 40, days: 3, tool: "smith's tools" }, effects: [{ kind: "resistance", types: ["cold"] }] } },
-      });
-      check(rune.ok(), `the rune saved (${rune.status()})`);
-      kept.push((await rune.json()).entry.id);
       await page.keyboard.press("Escape").catch(() => {});
       await t.open(`/workshop/${workshopId}?system=homebrew`);
       const kinds = page.locator('[data-tour="homebrew-kinds"]').locator("visible=true").first();
