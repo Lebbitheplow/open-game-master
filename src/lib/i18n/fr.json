@@ -12625,14 +12625,14 @@
     "Sprig of mistletoe or totem": "Brin de gui ou totem",
     "Wooden staff": "Bâton de bois",
     "Yew wand": "Baguette d’if",
-    "fully restored": "rétablissement complet",
-    "rested": "repos terminé",
+    "fully restored": "complètement rétabli",
+    "rested": "reposé",
     "{hp}/{max} hit points": "{hp}/{max} points de vie",
     "Select anywhere, or press Esc, to return to the table": "Touche ou clique n’importe où, ou appuie sur Échap, pour revenir à la table",
-    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "Envoie le nombre de dés de vie à dépenser, 1 ou plus, et avec les faces, un nombre entier pour chaque dé lancé.",
-    "Hit dice are spent at the end of a short rest, and a fight is going on.": "Les dés de vie se dépensent à la fin d’un repos court, et un combat est en cours.",
+    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "Indique combien de dés de vie dépenser (au moins 1) et, si tu saisis les résultats, un nombre entier par dé lancé.",
+    "Hit dice are spent at the end of a short rest, and a fight is going on.": "Pas pendant un combat : les dés de vie se dépensent à la fin d’un repos court.",
     "Hit dice are spent at the end of a short rest. {name} is not resting now; ask the GM for a short rest and spend them when it ends.": "Les dés de vie se dépensent à la fin d’un repos court. {name} ne se repose pas en ce moment ; demande un repos court au MJ et dépense-les quand il se termine.",
-    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "Ces dés de vie sont lancés par le serveur : les dés saisis ne comptent que pour un joueur qui lance de vrais dés à une table qui le permet. Dépense le dé de vie sans eux.",
+    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "Ces dés de vie sont lancés par le serveur : les résultats saisis ne comptent que pour un joueur qui lance des dés physiques, à une table qui le permet. Dépense le dé de vie sans saisir de résultat.",
     "Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.": "Le dé {n} est un d{sides} : saisis un nombre entier de 1 à {sides}. Aucun dé de vie n’a été dépensé."
   },
   "contexts": {
@@ -15598,8 +15598,8 @@
       "{count} minutes écoulées"
     ],
     "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
-      "Les dés de ce dé de vie ont changé pendant ton lancer : c’est {expression} maintenant, soit {count} dé, et il en est arrivé {sent}. Aucun dé de vie n’a été dépensé ; lance ce que la fiche affiche maintenant.",
-      "Les dés de ce dé de vie ont changé pendant ton lancer : c’est {expression} maintenant, soit {count} dés, et il en est arrivé {sent}. Aucun dé de vie n’a été dépensé ; lance ce que la fiche affiche maintenant."
+      "Le jet de ce dé de vie a changé pendant que tu lançais : c’est maintenant {expression}, soit {count} dé, et tu en as envoyé {sent}. Aucun dé de vie n’a été dépensé ; lance ce que la fiche affiche maintenant.",
+      "Le jet de ce dé de vie a changé pendant que tu lançais : c’est maintenant {expression}, soit {count} dés, et tu en as envoyé {sent}. Aucun dé de vie n’a été dépensé ; lance ce que la fiche affiche maintenant."
     ]
   }
 }
