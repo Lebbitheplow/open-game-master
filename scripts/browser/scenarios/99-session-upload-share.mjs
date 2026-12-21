@@ -79,8 +79,11 @@ export default {
       await eventually(() => dialog.count().then((count) => count === 0), { label: "the dialog closing" });
     };
     try {
-      // A link that names the way in.
-      await t.open(`/campaigns/${table.id}?addSession=upload`);
+      // A link that names the way in, followed once the table is up: the
+      // harness's settle() closes whatever dialog greets a fresh page.
+      await t.open(`/campaigns/${table.id}`);
+      await eventually(() => page.locator(`${root}[data-first-session]`).locator("visible=true").count(), { timeoutMs: 60_000, label: "the table" });
+      await page.evaluate((id) => window.history.pushState(null, "", `/campaigns/${id}?addSession=upload`), table.id);
       await eventually(() => dialog.count(), { timeoutMs: 30_000, label: "the dialog from ?addSession=upload" });
       await eventually(async () => /Choose a recording/.test(await dialog.textContent()), { label: "the upload way in" });
       check(!/addSession/.test(page.url()), `the address lets the word go once read (${page.url()})`);
