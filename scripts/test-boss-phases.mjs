@@ -200,4 +200,20 @@ If the dragon dies, these effects fade over the course of 1d10 days.`;
   assert.deepEqual(lairOptionsOf(found.monster, []), ["Grasping roots restrain a creature the hag can see within 60 feet."]);
 }
 
+// ---- the editor's closed groups and the borrow picker ----
+{
+  const { monsterFoldSummary } = await import("../src/app/workshop/bestiary/monster-folds.ts");
+  const { borrowParts, borrowInto } = await import("../src/lib/bestiary/borrow.ts");
+  const draft = { name: "Ember Wyrm", extraDamagePerRound: 0, stats: { ...wyrm, traits: [], attacks: [] } };
+  assert.equal(monsterFoldSummary("phases", draft), "Molten Fury at 50% · Last Ember at 0 hit points");
+  assert.match(monsterFoldSummary("phases", { ...draft, stats: { ...draft.stats, phases: undefined } }), /^None/);
+  assert.match(monsterFoldSummary("regional", draft), /^None/);
+  const cave = parseMonster({ name: "Cave Dragon", armor_class: 18, hit_points: 200, desc: caveDragonLore, actions: [], special_abilities: [] }, 12);
+  const part = borrowParts(cave).find((entry) => entry.kind === "regional");
+  assert.match(part.label, /^Regional effects: Poisonous/);
+  const borrowed = borrowInto(draft, part);
+  assert.deepEqual(borrowed.stats.regional, cave.regional);
+  assert.equal(monsterFoldSummary("regional", borrowed), "2 effects · fade over 1d10 days");
+}
+
 console.log("test-boss-phases: ok");

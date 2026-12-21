@@ -561,6 +561,10 @@ export const SERVER_FEATURES = {
   // /api/admin/kokoro. An older host refuses the provider and answers the
   // download with a 404, so the app leaves the choice out there.
   builtinKokoro: true,
+  // A bestiary block's phases and regional effects (src/lib/bestiary/
+  // phase-logic.ts, regional-logic.ts): an older host's block check drops
+  // both fields unread, so the monster editor leaves their groups out there.
+  bossPhases: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
