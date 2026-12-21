@@ -3,7 +3,7 @@ import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-action
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import { mergeWeaponRiders, type ChargeRule, type WeaponRiders } from "@/lib/srd/magic-gear";
 import { weaponRidersSchema } from "@/lib/homebrew/item-magic-schema";
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 
 // A workshop magic item that grows (the living world build-out, Dec 2026):
 // a counter its author names ("souls", "essence", "victories"), fed by
@@ -160,8 +160,7 @@ export function growthFrom(growth: Pick<ItemGrowth, "feeds">, happening: GrowthH
     if (feed.on !== happening.on) continue;
     if (happening.on === "slay") {
       // "Humanoid (any race)" and "swarm of Tiny beasts" are still their type.
-      const type = textKey(happening.creatureType ?? "");
-      if (feed.creatureType && !type.includes(feed.creatureType)) continue;
+      if (feed.creatureType && !containsPhrase(happening.creatureType ?? "", feed.creatureType)) continue;
       if (feed.minSize && sizeRank(happening.size) < CREATURE_SIZES.indexOf(feed.minSize)) continue;
       total += feed.amount;
     } else if (happening.on === "charge") {
