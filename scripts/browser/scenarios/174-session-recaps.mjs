@@ -88,7 +88,7 @@ export default {
 
     // The GM edits the recap; the reader shows the edit.
     await t.tap(reader.getByRole("button", { name: "Edit the recap" }));
-    const leftOff = reader.getByLabel("Where we left off");
+    const leftOff = reader.locator("textarea#edit-left-off");
     await eventually(() => leftOff.count(), { label: "the recap editor" });
     await leftOff.fill(`The party waits at the ferry for the bell (${viewport}).`);
     await t.shot("reader-edit");
