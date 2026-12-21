@@ -1,7 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
@@ -29,7 +29,7 @@ export type PanelTabDef = [PanelTab, string, LucideIcon, string];
 // Story; bonds are grouped per character exactly like the roster, so they
 // live under Party. Keeping them here rather than in the rail is what stops
 // the header overflowing in a 320px panel.
-export type StorySection = "story" | "quests" | "timeline" | "facts" | "log";
+export type StorySection = "story" | "quests" | "secrets" | "clocks" | "timeline" | "facts" | "log";
 export type PartySection = "party" | "bonds" | "factions" | "market";
 
 export type SubTabDef<T extends string> = [T, string, LucideIcon];
@@ -181,6 +181,16 @@ export function useSessionTabs({
 }) {
   const [panelTab, setPanelTab] = useState<PanelTab>("party");
   const [mobileView, setMobileView] = useState<MobileView>("chat");
+  // A link that names a panel (the Next session page's lines, a filled
+  // clock's notice: ?panel=story&section=clocks) opens on it, once. Read
+  // after mount so the server's first paint and the browser's agree.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("panel");
+    if (wanted === "story" || wanted === "party" || wanted === "dm" || wanted === "world") {
+      setPanelTab(wanted);
+      setMobileView("panel");
+    }
+  }, []);
 
   // "Message" on a party card jumps to the chat tab; SideChatPanel opens the
   // 1:1 thread from the same request. State-from-props during render, per

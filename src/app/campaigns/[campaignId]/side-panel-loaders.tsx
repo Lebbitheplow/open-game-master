@@ -32,6 +32,8 @@ export const panels = {
   SideChatPanel: preloadable(() => import("@/app/campaigns/[campaignId]/SideChatPanel").then((module) => module.SideChatPanel)),
   StoryPanel: preloadable(() => import("@/app/campaigns/[campaignId]/StoryPanel").then((module) => module.StoryPanel)),
   QuestsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/QuestsPanel").then((module) => module.QuestsPanel)),
+  StoryCluesPanel: preloadable(() => import("@/app/campaigns/[campaignId]/StoryCluesPanel").then((module) => module.StoryCluesPanel)),
+  StoryClocksPanel: preloadable(() => import("@/app/campaigns/[campaignId]/StoryClocksPanel").then((module) => module.StoryClocksPanel)),
   TimelinePanel: preloadable(() => import("@/app/campaigns/[campaignId]/TimelinePanel").then((module) => module.TimelinePanel)),
   // The campaign's world, the workshop's WorldForge at the table (World tab).
   WorldForgePanel: preloadable(() => import("@/app/workshop/world/WorldForgePanel").then((module) => module.WorldForgePanel)),

@@ -3,9 +3,10 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, Flag, Heart, History, ListChecks, ScrollText, ShoppingBag, Users } from "lucide-react";
-import { Suspense, useMemo, useState, type ReactNode } from "react";
+import { BookMarked, BookOpen, CalendarClock, Flag, Heart, History, KeyRound, ListChecks, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
+import Link from "next/link";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmBeat } from "@/lib/db/dm-beats";
 import { ConsoleOutcomeBanner } from "@/app/campaigns/[campaignId]/ConsoleOutcomeBanner";
@@ -62,7 +63,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 const {
   BattleMapPanel, BondsPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
-  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel,
+  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel,
 } = panels;
 
 // Everything the side panel's content needs. SidePanel adds the rail's own
@@ -198,6 +199,9 @@ export type SidePanelRouterProps = {
   coins?: { characterId: string; direction: "in" | "out"; amountCp: number; at: number } | null;
   activeSheetId?: string;
   questsVersion: number;
+  // Bumped when the GM's clues or clocks change (story_clues_updated,
+  // story_clocks_updated), for the Secrets and Clocks sections.
+  storyVersion?: number;
   // Gates the Bonds sub-tab. This used to withhold a top-level tab inside
   // buildPanelTabs; Bonds is a Party section now, so the flag has to reach
   // this component instead.
@@ -286,6 +290,7 @@ export function SidePanelRouter({
   coins = null,
   activeSheetId = "",
   questsVersion,
+  storyVersion = 0,
   relationshipsEnabled,
   visible = true,
   onOpenTab,
@@ -299,10 +304,17 @@ export function SidePanelRouter({
   coordinating = false,
 }: SidePanelRouterProps) {
   const t = useT();
+  const capabilities = useCapabilities();
   // Which section of Party and Story is showing. Local state: nothing outside
   // this panel reads or sets them.
   const [partySection, setPartySection] = useState<PartySection>("party");
   const [storySection, setStorySection] = useState<StorySection>("story");
+  // The section a link named (?section=clocks), after mount, once.
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("section");
+    if (wanted === "quests" || wanted === "secrets" || wanted === "clocks" || wanted === "story") setStorySection(wanted);
+    if (wanted === "factions") setPartySection("factions");
+  }, []);
   // A Browse wares from the chat turns Party to its Market, once per press.
   // State-from-props during render, as useSessionTabs takes a chat target.
   const [seenMarketAt, setSeenMarketAt] = useState(0);
@@ -326,9 +338,18 @@ export function SidePanelRouter({
     ["factions", t("Factions"), Flag],
     ["market", t("Market"), ShoppingBag],
   ];
+  // Secrets, clues and clocks are the story's own prep: only the seat that
+  // steers it sees them, and only on a host that keeps them.
+  const storyPrep = steersStory && hostOffers(capabilities, "storyPrep");
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
     ["quests", t("Quests"), ListChecks],
+    ...(storyPrep
+      ? ([
+          ["secrets", t("Secrets"), KeyRound],
+          ["clocks", t("Clocks"), Timer],
+        ] as SubTabDef<StorySection>[])
+      : []),
     ["timeline", t("Timeline", { context: "table.side.timeline" }), History],
     ["facts", t("Facts"), BookMarked],
     ["log", t("Log"), ScrollText],
@@ -460,7 +481,7 @@ export function SidePanelRouter({
             </Suspense>
           ) : partySection === "factions" ? (
             <Suspense fallback={<PanelLoading />}>
-              <FactionsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={factionsVersion} />
+              <FactionsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={factionsVersion} storyVersion={storyVersion} />
             </Suspense>
           ) : partySection === "market" ? (
             <Suspense fallback={<PanelLoading />}>
@@ -675,9 +696,24 @@ export function SidePanelRouter({
     return (
       <>
         <SubTabs tabs={storySubTabs} value={storySection} onChange={setStorySection} />
+        {storyPrep ? (
+          <Link
+            href={`/campaigns/${campaignId}/next-session`}
+            className="mb-2 flex min-h-10 items-center gap-2 rounded-lg border border-amber-500/30 px-3 text-xs text-amber-100 hover:border-amber-400/60"
+            data-next-session-link=""
+          >
+            <CalendarClock className="size-4 shrink-0" aria-hidden="true" />
+            <span className="flex-1">{t("Prepare the next session")}</span>
+            <span className="text-[11px] text-stone-400">{t("A sheet you can print")}</span>
+          </Link>
+        ) : null}
         <div key={storySection} className="motion-tab">
           <Suspense fallback={<PanelLoading />}>
-          {storySection === "facts" ? (
+          {storySection === "secrets" && storyPrep ? (
+            <StoryCluesPanel campaignId={campaignId} refreshKey={storyVersion} />
+          ) : storySection === "clocks" && storyPrep ? (
+            <StoryClocksPanel campaignId={campaignId} refreshKey={storyVersion} />
+          ) : storySection === "facts" ? (
             <div className="reveal space-y-3">
               <PinsPanel campaignId={campaignId} version={pinsVersion} />
               <FactsPanel
@@ -689,7 +725,7 @@ export function SidePanelRouter({
               <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} />
             </div>
           ) : storySection === "quests" ? (
-            <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} />
+            <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} storyVersion={storyVersion} />
           ) : storySection === "timeline" ? (
             <TimelinePanel campaignId={campaignId} refreshKey={`${chapters.length}:${facts.length}:${questsVersion}`} />
           ) : storySection === "log" ? (

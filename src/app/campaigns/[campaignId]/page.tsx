@@ -1,5 +1,6 @@
 "use client";
 
+import { ClockNotices } from "@/app/campaigns/[campaignId]/ClockNotices";
 import Link from "next/link";
 import { PageSkeleton } from "@/components/PageSkeleton";
 import { EmptyState } from "@/components/EmptyState";
@@ -55,6 +56,7 @@ export default function CampaignPage({
     markTitleCardShown,
     markScareDone,
     playSting,
+    dismissClockNotice,
   } = useCampaignStream(campaignId);
 
   useEffect(() => {
@@ -117,6 +119,7 @@ export default function CampaignPage({
   return (
     <ContentScopeProvider campaignId={campaignId}>
       <CalendarReadingProvider calendar={state.campaign?.clock.calendar}>
+      <ClockNotices campaignId={campaignId} notices={state.clockNotices} onDismiss={dismissClockNotice} />
       <Suspense fallback={<PageSkeleton kind="table" />}>
         <CampaignScreen
           state={state}
