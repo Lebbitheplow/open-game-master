@@ -87,7 +87,7 @@ export function CodexPanel({ campaignId, steersStory, refreshKey = 0 }: { campai
   }
 
   return (
-    <div className="space-y-2.5">
+    <div className="space-y-2.5" data-codex-panel="">
       {done ? (
         <div role="status" className="reveal panel flex flex-wrap items-center gap-2 rounded-lg border-amber-500/40 p-2.5 text-xs text-stone-300">
           <span className="min-w-0 flex-1">
@@ -205,6 +205,7 @@ function CodexRow({
     <button
       type="button"
       onClick={onOpen}
+      data-codex-row={entry.kind}
       className={cn(
         ui.cardHover,
         "motion-press flex min-h-14 w-full items-center gap-3 p-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/40",

@@ -213,9 +213,12 @@ function readCell(change: RenameChange): string | null {
 function announce(campaignId: string) {
   forgetCodexScan(campaignId);
   touchCast(campaignId);
-  for (const type of ["names_rewritten", "lore_updated", "facts_updated", "quests_updated", "relationships_updated", "codex_updated"]) {
-    publishEphemeral(campaignId, type, {});
-  }
+  publishEphemeral(campaignId, "names_rewritten", {});
+  publishEphemeral(campaignId, "lore_updated", {});
+  publishEphemeral(campaignId, "facts_updated", {});
+  publishEphemeral(campaignId, "quests_updated", {});
+  publishEphemeral(campaignId, "relationships_updated", {});
+  publishEphemeral(campaignId, "codex_updated", {});
 }
 
 // A changed lore entry is indexed again, so search finds it by its new words.
