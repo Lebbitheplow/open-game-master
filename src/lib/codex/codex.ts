@@ -250,7 +250,7 @@ function placeEntry(world: World, place: CampaignLocation, stays: ReturnType<typ
     lastPlace: "",
     pinned: Boolean(mark?.pinned),
     ...(world.viewer.steersStory
-      ? { hidden: Boolean(mark?.hidden), unknown: !world.reached.has(place.id), ...(place.aliases.length ? { aliases: place.aliases } : {}) }
+      ? { hidden: Boolean(mark?.hidden), unknown: !world.reached.has(place.id) && !mark?.shown, ...(place.aliases.length ? { aliases: place.aliases } : {}) }
       : {}),
   };
 }

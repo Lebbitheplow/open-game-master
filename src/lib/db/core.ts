@@ -2051,6 +2051,8 @@ function ensureSchema(db: SqliteDatabase) {
       subject_id TEXT NOT NULL,
       pinned INTEGER NOT NULL DEFAULT 0,
       hidden INTEGER NOT NULL DEFAULT 0,
+      -- A place the GM put in the players' codex before the party reached it.
+      shown INTEGER NOT NULL DEFAULT 0,
       updated_at TEXT NOT NULL,
       PRIMARY KEY (campaign_id, kind, subject_id)
     );

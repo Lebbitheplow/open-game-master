@@ -93,7 +93,7 @@ export function CodexEntrySheet({
 
   const shown = entry && entry.id === id && entry.kind === kind ? entry : null;
 
-  async function mark(patch: { pinned?: boolean; hidden?: boolean }) {
+  async function mark(patch: { pinned?: boolean; hidden?: boolean; shown?: true }) {
     if (!shown) return;
     setBusy(patch.pinned !== undefined ? "pin" : "hide");
     setActionError("");
@@ -298,10 +298,27 @@ export function CodexEntrySheet({
                     {busy === "pin" ? null : shown.pinned ? <PinOff className="size-3.5" aria-hidden="true" /> : <Pin className="size-3.5" aria-hidden="true" />}
                     {shown.pinned ? t("Unpin") : t("Pin to the top")}
                   </KitButton>
-                  <KitButton className="min-h-10" onClick={() => void mark({ hidden: !shown.hidden })} disabled={busy !== ""} busy={busy === "hide"} title={t("Keep a passer-by out of the players' codex")}>
-                    {busy === "hide" ? null : shown.hidden ? <Eye className="size-3.5" aria-hidden="true" /> : <EyeOff className="size-3.5" aria-hidden="true" />}
-                    {shown.hidden ? t("Show to players") : t("Hide from players")}
-                  </KitButton>
+                  {shown.hidden || shown.unknown ? (
+                    <KitButton
+                      className="min-h-10"
+                      onClick={() => void mark(shown.hidden ? { hidden: false } : { shown: true })}
+                      disabled={busy !== ""}
+                      busy={busy === "hide"}
+                      title={
+                        shown.hidden
+                          ? t("Put this entry back in the players' codex")
+                          : shown.kind === "person"
+                            ? t("The table learns their name, as if the story had said it")
+                            : t("Show this place in the players' codex before the party reaches it")
+                      }
+                    >
+                      {busy === "hide" ? null : <Eye className="size-3.5" aria-hidden="true" />} {t("Show to players")}
+                    </KitButton>
+                  ) : (
+                    <KitButton className="min-h-10" onClick={() => void mark({ hidden: true })} disabled={busy !== ""} busy={busy === "hide"} title={t("Keep a passer-by out of the players' codex")}>
+                      {busy === "hide" ? null : <EyeOff className="size-3.5" aria-hidden="true" />} {t("Hide from players")}
+                    </KitButton>
+                  )}
                   <KitButton className="min-h-10" onClick={() => setRenaming(true)} disabled={busy !== ""}>
                     <Pencil className="size-3.5" aria-hidden="true" /> {t("Rename everywhere")}
                   </KitButton>

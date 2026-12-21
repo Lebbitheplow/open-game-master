@@ -3,7 +3,7 @@ import { isErrorResponse, requireMember, requireStoryAuthority, seesStorytellerS
 import { readCodexEntry } from "@/lib/codex/codex";
 import { setCodexMark } from "@/lib/db/codex";
 import { getLocation } from "@/lib/db/locations";
-import { getNpcById } from "@/lib/db/npcs";
+import { getNpcById, markNpcHeard } from "@/lib/db/npcs";
 import { publishEphemeral } from "@/lib/events";
 
 export const runtime = "nodejs";
@@ -34,11 +34,15 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
 }
 
 const markSchema = z
-  .object({ pinned: z.boolean().optional(), hidden: z.boolean().optional() })
-  .refine((body) => body.pinned !== undefined || body.hidden !== undefined, "Say what to change.");
+  .object({ pinned: z.boolean().optional(), hidden: z.boolean().optional(), shown: z.literal(true).optional() })
+  .refine((body) => body.pinned !== undefined || body.hidden !== undefined || body.shown !== undefined, "Say what to change.");
 
-// Whoever runs the story pins an entry to the top of everyone's codex, or
-// keeps it out of the players' codex (a passer-by not worth an entry).
+// Whoever runs the story pins an entry to the top of everyone's codex, keeps
+// it out of the players' codex (a passer-by not worth an entry), or puts one
+// the story has not brought in yet into it: a person becomes someone the
+// table knows by name, as if the story had said it (a table that plays
+// outside the app introduces people aloud); a place is shown before the
+// party reaches it. Showing also lifts a hide.
 export async function PATCH(request: Request, { params }: { params: Promise<{ campaignId: string; kind: string; entryId: string }> }) {
   const { campaignId, kind, entryId } = await params;
   const context = await requireStoryAuthority(campaignId, request);
@@ -55,7 +59,14 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   if (!exists) {
     return Response.json({ error: "There is no such entry." }, { status: 404 });
   }
-  const mark = setCodexMark(campaignId, parsedKind.data, entryId, body.data);
+  const { shown, ...patch } = body.data;
+  if (shown && parsedKind.data === "person") {
+    markNpcHeard(entryId);
+  }
+  const mark = setCodexMark(campaignId, parsedKind.data, entryId, {
+    ...patch,
+    ...(shown ? { hidden: false, ...(parsedKind.data === "place" ? { shown: true } : {}) } : {}),
+  });
   publishEphemeral(campaignId, "codex_updated", {});
   return Response.json({ mark });
 }

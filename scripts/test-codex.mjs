@@ -256,6 +256,15 @@ await check("a hidden entry leaves the players' codex and stays marked in the GM
   assert.equal(codex.readCodex(world.campaign(), player).entries[0].id, inn.id, "a pin leads everyone's list");
 });
 
+await check("the GM can put someone or somewhere in the players' codex before the story does", () => {
+  const archive = locations.getLocationByName(campaignId, "The Sunken Archive");
+  marks.setCodexMark(campaignId, "place", archive.id, { shown: true });
+  assert.ok(codex.readCodex(world.campaign(), player).entries.some((entry) => entry.id === archive.id));
+  assert.equal(codex.readCodex(world.campaign(), gm).entries.find((entry) => entry.id === archive.id).unknown, false);
+  marks.setCodexMark(campaignId, "place", archive.id, { shown: false });
+  assert.ok(!codex.readCodex(world.campaign(), player).entries.some((entry) => entry.id === archive.id));
+});
+
 await check("an entry shows what the reader may know, and a secret never ties lore to it", () => {
   const forPlayer = codex.readCodexEntry(world.campaign(), player, "person", marla.id);
   assert.deepEqual(forPlayer.facts.map((fact) => fact.text), ["Marla Venn owes the thieves' guild."]);

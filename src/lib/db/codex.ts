@@ -8,9 +8,11 @@ import type { RenameChange } from "@/lib/codex/rename-logic";
 
 export function codexMarks(campaignId: string): Map<string, CodexMark> {
   const rows = getDatabase()
-    .prepare(`SELECT kind, subject_id, pinned, hidden FROM codex_marks WHERE campaign_id = ?`)
-    .all(campaignId) as Array<{ kind: CodexKind; subject_id: string; pinned: number; hidden: number }>;
-  return new Map(rows.map((row) => [markKey(row.kind, row.subject_id), { pinned: row.pinned === 1, hidden: row.hidden === 1 }]));
+    .prepare(`SELECT kind, subject_id, pinned, hidden, shown FROM codex_marks WHERE campaign_id = ?`)
+    .all(campaignId) as Array<{ kind: CodexKind; subject_id: string; pinned: number; hidden: number; shown: number }>;
+  return new Map(
+    rows.map((row) => [markKey(row.kind, row.subject_id), { pinned: row.pinned === 1, hidden: row.hidden === 1, shown: row.shown === 1 }]),
+  );
 }
 
 export function markKey(kind: CodexKind, subjectId: string): string {
@@ -18,14 +20,14 @@ export function markKey(kind: CodexKind, subjectId: string): string {
 }
 
 export function setCodexMark(campaignId: string, kind: CodexKind, subjectId: string, patch: Partial<CodexMark>): CodexMark {
-  const current = codexMarks(campaignId).get(markKey(kind, subjectId)) ?? { pinned: false, hidden: false };
-  const next = { pinned: patch.pinned ?? current.pinned, hidden: patch.hidden ?? current.hidden };
+  const current = codexMarks(campaignId).get(markKey(kind, subjectId)) ?? { pinned: false, hidden: false, shown: false };
+  const next = { pinned: patch.pinned ?? current.pinned, hidden: patch.hidden ?? current.hidden, shown: patch.shown ?? current.shown ?? false };
   getDatabase()
     .prepare(
-      `INSERT INTO codex_marks (campaign_id, kind, subject_id, pinned, hidden, updated_at) VALUES (?, ?, ?, ?, ?, ?)
-       ON CONFLICT(campaign_id, kind, subject_id) DO UPDATE SET pinned = excluded.pinned, hidden = excluded.hidden, updated_at = excluded.updated_at`,
+      `INSERT INTO codex_marks (campaign_id, kind, subject_id, pinned, hidden, shown, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(campaign_id, kind, subject_id) DO UPDATE SET pinned = excluded.pinned, hidden = excluded.hidden, shown = excluded.shown, updated_at = excluded.updated_at`,
     )
-    .run(campaignId, kind, subjectId, next.pinned ? 1 : 0, next.hidden ? 1 : 0, nowIso());
+    .run(campaignId, kind, subjectId, next.pinned ? 1 : 0, next.hidden ? 1 : 0, next.shown ? 1 : 0, nowIso());
   return next;
 }
 

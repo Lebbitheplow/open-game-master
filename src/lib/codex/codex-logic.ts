@@ -255,7 +255,9 @@ export type CodexViewer = {
   steersStory: boolean;
 };
 
-export type CodexMark = { hidden: boolean; pinned: boolean };
+// `shown`: a place the GM put in the players' codex before the party reached
+// it (a person is introduced instead, src/lib/db/npcs.ts markNpcHeard).
+export type CodexMark = { hidden: boolean; pinned: boolean; shown?: boolean };
 
 // A person is the table's to read about once it knows them; a place once the
 // party has stood in it or in one of its parts. A GM's hide keeps an entry
@@ -265,7 +267,7 @@ export function personListed(person: { known: boolean }, mark: CodexMark | undef
 }
 
 export function placeListed(place: { reached: boolean }, mark: CodexMark | undefined, viewer: CodexViewer): boolean {
-  return viewer.steersStory || (place.reached && !mark?.hidden);
+  return viewer.steersStory || ((place.reached || Boolean(mark?.shown)) && !mark?.hidden);
 }
 
 // The places the party has reached: where it stood, and every bigger place
