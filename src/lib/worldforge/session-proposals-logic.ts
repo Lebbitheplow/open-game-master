@@ -312,8 +312,15 @@ export function namesNotInWorld(lines: TranscriptLine[], known: string[], skip: 
           const lower = bare.toLowerCase();
           if (/^\p{Lu}/u.test(bare) && !NOT_NAMES.has(lower)) {
             run.push(bare);
-          } else if (CONNECTORS.has(lower) && next + 1 < words.length && /^\p{Lu}/u.test(words[next + 1].replace(/^[^\p{L}]+/u, ""))) {
-            run.push(lower);
+          } else if (CONNECTORS.has(lower)) {
+            // "of the" between two capitals joins them; anything else ends it.
+            let after = next;
+            while (after < words.length && CONNECTORS.has(words[after].replace(/[^\p{L}]+/gu, "").toLowerCase())) after += 1;
+            const following = after < words.length ? words[after].replace(/^[^\p{L}]+|[^\p{L}'’-]+$/gu, "") : "";
+            if (!/^\p{Lu}/u.test(following) || NOT_NAMES.has(following.toLowerCase()) || /[,;:)]$/.test(words[after - 1] ?? "")) break;
+            for (let at = next; at < after; at += 1) run.push(words[at].replace(/[^\p{L}]+/gu, "").toLowerCase());
+            next = after;
+            continue;
           } else break;
           // A run ends at punctuation: "Mira, Tobin" is two names.
           if (/[,;:)]$/.test(raw)) {
@@ -341,7 +348,12 @@ export function namesNotInWorld(lines: TranscriptLine[], known: string[], skip: 
       }
     }
   }
-  return [...found.values()]
+  const all = [...found.values()];
+  // A single word that is part of a longer name found here ("Sela" of
+  // "Sela Marrow") is that name again, said short.
+  const longer = new Set(all.filter((entry) => entry.name.includes(" ")).flatMap((entry) => squash(entry.name).split(" ")));
+  return all
+    .filter((entry) => entry.name.includes(" ") || !longer.has(squash(entry.name)))
     .filter((entry) => entry.midSentence || entry.count > 1)
     .slice(0, limit)
     .map((entry) => ({ name: entry.name, quote: entry.first, count: entry.count }));

@@ -144,7 +144,12 @@ export function applyProposals(campaign: Campaign, sessionNumber: number, edits:
         if (proposal.kind !== "link") return null;
         const end = (ref: string) => {
           if (!ref.startsWith("new:")) return ref;
-          const made = news.find((entry) => entry.kind === "new" && newRef(entry.name) === ref);
+          // By the name the list proposed, so a new entry the GM renamed
+          // before applying still takes its links.
+          const made = news.find((entry) => {
+            const proposed = byId.get(entry.id);
+            return proposed?.kind === "new" && newRef(proposed.name) === ref;
+          });
           return made?.id ?? ref;
         };
         return { from: end(proposal.from), to: end(proposal.to), label: proposal.label, fromName: proposal.fromName, toName: proposal.toName };
@@ -153,12 +158,24 @@ export function applyProposals(campaign: Campaign, sessionNumber: number, edits:
     });
     for (const made of forged.made) report.applied.push(made.key);
     for (const failed of forged.failed) report.failed.push({ id: failed.key, why: failed.error });
-    const left = new Set(forged.linksLeft.map((link) => `${link.from}|${link.to}`));
+    // A link is applied when the world holds it now, its new ends read as
+    // the entries this apply made; the forge's report says why one is not.
+    const madeRefs = new Map(forged.made.map((row) => [row.key, row.ref]));
+    const refOf = (ref: string) => {
+      if (!ref.startsWith("new:")) return ref;
+      const entry = news.find((candidate) => {
+        const proposed = byId.get(candidate.id);
+        return proposed?.kind === "new" && newRef(proposed.name) === ref;
+      });
+      return entry ? (madeRefs.get(entry.id) ?? "") : "";
+    };
+    const held = worldView(campaign.id).doc.links;
     for (const proposal of links) {
       if (proposal.kind !== "link") continue;
-      if (left.has(`${proposal.fromName}|${proposal.toName}`)) {
-        report.failed.push({ id: proposal.id, why: forged.linksLeft.find((link) => link.from === proposal.fromName && link.to === proposal.toName)?.why ?? "it could not be linked" });
-      } else report.applied.push(proposal.id);
+      const from = refOf(proposal.from);
+      const to = refOf(proposal.to);
+      if (from && to && held.some((link) => link.from === from && link.to === to && link.label === proposal.label)) report.applied.push(proposal.id);
+      else report.failed.push({ id: proposal.id, why: forged.linksLeft.find((link) => link.label === proposal.label)?.why ?? "it could not be linked" });
     }
   }
 

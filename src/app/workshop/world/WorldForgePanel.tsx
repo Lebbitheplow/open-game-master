@@ -2,7 +2,7 @@
 
 import { ui } from "@/lib/ui";
 import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
-import { BookOpenText, Download, Hourglass, Lock, Map as MapIcon, MessageCircleQuestion, Network, PenLine, Shapes, Sparkles, Upload, Wand2 } from "lucide-react";
+import { BookOpenText, Download, Hourglass, Lock, Map as MapIcon, MessageCircleQuestion, Network, PenLine, ScrollText, Shapes, Sparkles, Upload, Wand2 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
@@ -22,10 +22,11 @@ import { TypesView } from "./TypesView";
 import { ForgeView } from "./ForgeView";
 import { AskView } from "./AskView";
 import { OutlineView } from "./OutlineView";
+import { SessionProposalsView } from "./SessionProposalsView";
 import { TablePrep } from "./TablePrep";
 import type { OpenPrep } from "./PlaceBattleMaps";
 import type { PlaceBindingKind } from "@/lib/worldforge/model";
-import { offersImages, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersImages, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import type { SceneLoss } from "@/lib/worldforge/scenes";
 import { SceneLosses } from "./SceneLosses";
 import { useT } from "@/lib/locale";
@@ -38,7 +39,7 @@ import { useT } from "@/lib/locale";
 // with (src/lib/worldforge/model.ts), so what is written here is what the
 // Cast, the Region, Factions and Lore hold and what the AI DM is told.
 
-type View = "wiki" | "web" | "timeline" | "atlas" | "secrets" | "stubs" | "types" | "outline" | "forge" | "ask";
+type View = "wiki" | "web" | "timeline" | "atlas" | "secrets" | "stubs" | "types" | "outline" | "forge" | "ask" | "play";
 
 // Outline, Forge and Ask need a text model; the rail leaves them out on a
 // server that has none, and everything else works the same. Outline drafts
@@ -47,11 +48,15 @@ type View = "wiki" | "web" | "timeline" | "atlas" | "secrets" | "stubs" | "types
 // play table's.
 const AI_VIEWS: ReadonlySet<View> = new Set(["outline", "forge", "ask"]);
 const WORKSHOP_VIEWS: ReadonlySet<View> = new Set(["outline"]);
+// From play (SessionProposalsView.tsx): what a session that ended proposes
+// for the world. A workshop has no sessions, so only the table offers it.
+const TABLE_VIEWS: ReadonlySet<View> = new Set(["play"]);
 const VIEWS: Array<{ value: View; label: string; icon: IconRailItem["icon"] }> = [
   { value: "wiki", label: "Wiki", icon: BookOpenText },
   { value: "outline", label: "Outline", icon: Wand2 },
   { value: "forge", label: "Forge", icon: Sparkles },
   { value: "ask", label: "Ask", icon: MessageCircleQuestion },
+  { value: "play", label: "From play", icon: ScrollText },
   { value: "web", label: "Web", icon: Network },
   { value: "timeline", label: "Timeline", icon: Hourglass },
   { value: "atlas", label: "Atlas", icon: MapIcon },
@@ -145,13 +150,18 @@ export function WorldForgePanel({
   // where the author was and an entry can be linked to (audit WF-11).
   // At the table the panel keeps them itself (readPlace).
   const atTable = at === "table";
+  const proposalsOffered = hostOffers(capabilities, "sessionProposals");
+  // A view this place does not offer: an AI view with no text model, the
+  // workshop's Outline at the table, From play anywhere but a table.
+  const hiddenHere = (asked: View) =>
+    (!canWrite && AI_VIEWS.has(asked)) || (atTable && WORKSHOP_VIEWS.has(asked)) || (TABLE_VIEWS.has(asked) && !(atTable && proposalsOffered));
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
   const [tablePlace, setTablePlace] = useState<Place>(() => (atTable ? readPlace(campaignId) : { view: "wiki", entry: null }));
   const askedView = atTable ? tablePlace.view : params.get("view");
   const chosenView: View = VIEWS.some((entry) => entry.value === askedView) ? (askedView as View) : "wiki";
-  const view: View = (!canWrite && AI_VIEWS.has(chosenView)) || (atTable && WORKSHOP_VIEWS.has(chosenView)) ? "wiki" : chosenView;
+  const view: View = hiddenHere(chosenView) ? "wiki" : chosenView;
   const focus = atTable ? tablePlace.entry : params.get("entry");
   // A move to another entry or view closes an open editor, so it asks first
   // when the editor has changes (src/app/workshop/unsaved.ts); a tour's
@@ -192,7 +202,7 @@ export function WorldForgePanel({
   // of its step, so going there anyway replaced the place over and over:
   // the app's screens froze on Outline with no text model.
   const offered = (asked: View) =>
-    VIEWS.some((entry) => entry.value === asked) && (canWrite || !AI_VIEWS.has(asked)) && !(atTable && WORKSHOP_VIEWS.has(asked));
+    VIEWS.some((entry) => entry.value === asked) && !hiddenHere(asked);
   useTourPrepare((name) => {
     if (name.split(":")[0] === "open-world-entry" && view !== "wiki") void go({ view: "wiki" }, "replace");
     const asked = name.startsWith("world-view-") ? (name.slice("world-view-".length) as View) : null;
@@ -394,7 +404,7 @@ export function WorldForgePanel({
       ) : null}
 
       <IconRail
-        items={VIEWS.filter((entry) => (canWrite || !AI_VIEWS.has(entry.value)) && !(atTable && WORKSHOP_VIEWS.has(entry.value))).map((entry) => ({ ...entry, label: t(entry.label), badge: counts[entry.value] || undefined, tour: `world-view-${entry.value}` }))}
+        items={VIEWS.filter((entry) => !hiddenHere(entry.value)).map((entry) => ({ ...entry, label: t(entry.label), badge: counts[entry.value] || undefined, tour: `world-view-${entry.value}` }))}
         value={view}
         onChange={setView}
         orientation="horizontal"
@@ -412,6 +422,7 @@ export function WorldForgePanel({
             {view === "outline" ? <OutlineView api={api} world={world} onOpen={open} onOpenSystem={onOpenSystem} /> : null}
             {view === "forge" ? <ForgeView api={api} world={world} onOpen={open} /> : null}
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
+            {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}
             {view === "timeline" ? <TimelineView api={api} world={world} onOpen={open} /> : null}
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
