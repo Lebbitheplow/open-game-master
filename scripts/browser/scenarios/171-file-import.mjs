@@ -86,7 +86,14 @@ export default {
     await t.tap(confirm);
     // The apps route by their own address: the new workshop is known by
     // its title, on the website by its address too.
-    await eventually(async () => /\/workshop\/[^/?]+/.test(page.url()) || (await page.getByRole("heading", { name: /Tales of the Mire/i }).locator("visible=true").count()) > 0, { timeoutMs: 30_000, label: "the new workshop" });
+    // The preview card wears the same title, so it must be gone first.
+    await eventually(
+      async () =>
+        (await page.getByRole("button", { name: /^\s*Import it\s*$/ }).count()) === 0 &&
+        (/\/workshop\/[^/?]+/.test(page.url()) || (await page.getByRole("heading", { name: /Tales of the Mire/i }).locator("visible=true").count()) > 0),
+      { timeoutMs: 30_000, label: "the new workshop" },
+    );
+    await untilStill(page).catch(() => undefined);
     await eventually(async () => {
       const response = await api.get(`${base}/api/homebrew`);
       const entries = (await response.json()).entries ?? [];
