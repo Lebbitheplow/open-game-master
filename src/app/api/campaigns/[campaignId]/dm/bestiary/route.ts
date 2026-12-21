@@ -152,6 +152,8 @@ const bodySchema = z.union([
     // block's import, a copy's inherited one. Read through its schema; left
     // out, the monster was made here.
     provenance: z.unknown().optional(),
+    // Drafted by a model ("Draft a creature"): kept on the entry as a mark.
+    aiDrafted: z.boolean().optional(),
   }),
 ]);
 
@@ -228,7 +230,7 @@ export async function POST(
     return Response.json({ error: checked.error }, { status: 400 });
   }
   return Response.json(
-    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body), readProvenance(body.provenance) ?? madeHere()) },
+    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body), readProvenance(body.provenance) ?? madeHere(), { aiDrafted: body.aiDrafted }) },
     { status: 201 },
   );
 }

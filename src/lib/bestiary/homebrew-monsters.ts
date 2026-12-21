@@ -38,7 +38,15 @@ export type HomebrewMonster = {
   // Where it came from (src/lib/provenance/provenance-logic.ts), or absent
   // for a monster saved before that was kept.
   provenance?: Provenance;
+  // A model drafted it (the bestiary's "Draft a creature").
+  aiDrafted?: boolean;
 };
+
+// Where the AI-drafted mark lives on a monster's data: one key, the way a
+// library character keeps its ai_drafted column, until entries carry their
+// provenance, when this is the one line that changes.
+const aiDraftedOf = (data: Record<string, unknown>): boolean => data.aiDrafted === true;
+const aiDraftedMark = (on: boolean): Record<string, unknown> => (on ? { aiDrafted: true } : {});
 
 // What a save says of where the monster came from. Left out, the stored one
 // stays: an app older than this sends neither, and a save from it must not
@@ -73,6 +81,7 @@ function hydrate(entry: HomebrewEntry): HomebrewMonster {
     updatedAt: entry.updatedAt,
     ...(origin ? { origin, adjust: normalizeRecipe(entry.data.adjust) } : {}),
     ...(provenance ? { provenance } : {}),
+    ...(aiDraftedOf(entry.data) ? { aiDrafted: true } : {}),
   };
 }
 
@@ -93,6 +102,7 @@ export function createHomebrewMonster(
   desc: string,
   history: MonsterHistory = {},
   provenance: Provenance | null = null,
+  marks: { aiDrafted?: boolean } = {},
 ): HomebrewMonster {
   return hydrate(
     createHomebrew(
@@ -100,7 +110,7 @@ export function createHomebrewMonster(
       {
         kind: "monster",
         name: draft.name,
-        data: { ...draftToData(draft, desc), ...historyData(history) },
+        data: { ...draftToData(draft, desc), ...historyData(history), ...aiDraftedMark(marks.aiDrafted === true) },
       },
       { provenance: readProvenance(provenance) },
     ),
@@ -125,7 +135,8 @@ export function updateHomebrewMonster(
   }
   const updated = updateHomebrewCarried(userId, id, {
     name: draft.name,
-    data: { ...draftToData(draft, desc), ...historyData(history, existing.data), ...(provenance ? { provenance } : {}) },
+    // An edit keeps the mark: the creature was still drafted by a model.
+    data: { ...draftToData(draft, desc), ...historyData(history, existing.data), ...(provenance ? { provenance } : {}), ...aiDraftedMark(aiDraftedOf(existing.data)) },
   });
   return updated ? { ...hydrate(updated.entry), carried: updated.carried } : null;
 }

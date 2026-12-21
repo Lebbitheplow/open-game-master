@@ -23,6 +23,8 @@ export type Monster = {
   // them sends neither.
   origin?: MonsterOrigin;
   adjust?: AdjustRecipe;
+  // A model drafted it; a host from before drafts never says so.
+  aiDrafted?: boolean;
 };
 
 // A copy that is not kept yet: what the create route answers a preview with.

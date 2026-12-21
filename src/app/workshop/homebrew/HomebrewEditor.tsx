@@ -27,6 +27,7 @@ import dynamic from "next/dynamic";
 import { HOMEBREW_DESC_MAX } from "@/lib/schemas/homebrew";
 import { useT } from "@/lib/locale";
 import { SpeciesPictures } from "@/app/workshop/homebrew/SpeciesPictures";
+import { BalanceReadout } from "@/app/workshop/homebrew/BalanceReadout";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
 import { madeHere, provenanceOf, type Provenance } from "@/lib/provenance/provenance-logic";
@@ -198,6 +199,11 @@ export function HomebrewEditor({
             : undefined
         }
       />
+
+      {/* A spell's sits beside "What the table resolves" (SpellFields.tsx);
+          an item's and a feat's under the words, which a feat's read
+          weighs. */}
+      {(draft.kind === "item" && draft.data.itemKind === "magic_item") || draft.kind === "feat" ? <BalanceReadout kind={draft.kind} name={draft.name} data={draft.data} /> : null}
 
       {findings.length ? (
         <ul className="panel stagger space-y-1 rounded-lg p-3">

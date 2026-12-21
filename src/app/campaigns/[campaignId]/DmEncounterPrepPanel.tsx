@@ -18,6 +18,7 @@ import { useTourPrepare } from "@/lib/tours/prepare";
 import { DmWorkbenchPanel } from "@/app/campaigns/[campaignId]/DmWorkbenchPanel";
 import { EncounterForm } from "@/app/workshop/encounters/EncounterForm";
 import { ArrivalWarnings, EncounterRows } from "@/app/workshop/encounters/EncounterRows";
+import { EncounterWarningList } from "@/app/workshop/encounters/EncounterWarningList";
 import {
   EMPTY_ENCOUNTER_DRAFT,
   type EncounterDraft,
@@ -513,6 +514,7 @@ export function DmEncounterPrepPanel({
               setTesting(template);
             }}
             deployLabel={testFight ? t("Test fight") : undefined}
+            workshopId={testFight?.workshopId ?? null}
             onDuplicate={(template) => void duplicate(template)}
             onDelete={(template) => void remove(template)}
             onRemoveSetup={(template) => void removeSetup(template)}
@@ -603,6 +605,7 @@ export function DmEncounterPrepPanel({
                       </p>
                       <DifficultyLine readout={template.readout} cue={cue} />
                       <ArrivalWarnings readout={template.readout} />
+                      <EncounterWarningList warnings={template.readout.warnings} compact />
                       {template.notes ? (
                         <p className="reveal mt-0.5 whitespace-pre-wrap text-[11px] text-stone-500">
                           {template.notes}
