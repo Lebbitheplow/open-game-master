@@ -8,7 +8,7 @@ import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { useCallback, useEffect, useState } from "react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
-import { ClipboardPaste, Plus, Search } from "lucide-react";
+import { ClipboardPaste, FileOutput, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { describeHomebrew } from "@/lib/homebrew/gear";
@@ -53,6 +53,7 @@ import { scopedParams, useContentScope, type ContentScope } from "@/lib/content-
 import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
 import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
 import { SaveConflict } from "@/app/workshop/coauthors/SaveConflict";
+import { ExportDialog } from "@/app/workshop/export/ExportDialog";
 
 // The Homebrew system: the user's items, spells and character options, one
 // kind at a time, with the editor in a sheet. User-scoped like the bestiary,
@@ -112,6 +113,8 @@ export function HomebrewPanel({
   // "Paste a stat block" (src/app/workshop/paste), open on the kind it was
   // asked for, or null for whatever the text is.
   const [pasting, setPasting] = useState<{ kind: PasteKind | null } | null>(null);
+  // "Export for another tool", opened on this shelf's kind or on one entry.
+  const [exporting, setExporting] = useState<{ id: string | null } | null>(null);
   const offersPaste = hostOffers(useCapabilities(), "pasteStatBlock");
 
   // A pasted spell or item, as an unsaved draft of its kind, saying where
@@ -493,10 +496,24 @@ export function HomebrewPanel({
           className={`${ui.input} pl-9`}
         />
       </label>
-      {offersPaste ? (
-        <button type="button" onClick={() => setPasting({ kind: kind === "spell" || kind === "item" ? kind : null })} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid="homebrew-paste">
-          <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
-        </button>
+      <div className="flex flex-wrap gap-2">
+        {offersPaste ? (
+          <button type="button" onClick={() => setPasting({ kind: kind === "spell" || kind === "item" ? kind : null })} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid="homebrew-paste">
+            <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
+          </button>
+        ) : null}
+        {kind === "spell" || kind === "item" || kind === "feat" ? (
+          <button type="button" onClick={() => setExporting({ id: null })} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid="homebrew-export">
+            <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export for another tool")}
+          </button>
+        ) : null}
+      </div>
+      {exporting ? (
+        <ExportDialog
+          open
+          onOpenChange={(open) => !open && setExporting(null)}
+          preselect={(entry) => (exporting.id ? entry.id === exporting.id : entry.kind === kind)}
+        />
       ) : null}
       <ListTally shown={shown.length} total={ofKind.length} noun={[t("piece"), t("pieces")]} sort={sort} onSort={setSort} />
 
@@ -671,6 +688,7 @@ export function HomebrewPanel({
               onSave={() => void save()}
               onDuplicate={() => void duplicate()}
               onDelete={() => void remove()}
+              onExport={editing.id ? () => setExporting({ id: editing.id }) : undefined}
               entryId={editing.id}
               campaignId={campaignId}
               ensureSaved={save}

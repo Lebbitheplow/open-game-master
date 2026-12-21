@@ -1,7 +1,7 @@
 "use client";
 
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { BookOpen, Download, Loader2, Package } from "lucide-react";
+import { BookOpen, Download, FileOutput, Loader2, Package } from "lucide-react";
 import { useState } from "react";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -13,6 +13,7 @@ import type { PackOmission } from "@/lib/workshop/to-pack";
 import { useLocale, useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { OmissionReport } from "@/app/workshop/plugin/OmissionReport";
+import { ExportDialog } from "@/app/workshop/export/ExportDialog";
 
 // Handing a workshop to somebody else.
 //
@@ -44,6 +45,7 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
   const locale = useLocale();
   const offersBook = hostOffers(useCapabilities(), "adventureBook");
   const [bookNote, setBookNote] = useState("");
+  const [exporting, setExporting] = useState(false);
   const [name, setName] = useState("");
   const [blurb, setBlurb] = useState("");
   const [author, setAuthor] = useState("");
@@ -300,7 +302,13 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
             {t("Download a PDF book")}
           </button>
         ) : null}
+        {/* The shelf's creatures, spells, items and feats in another tool's files. */}
+        <button type="button" onClick={() => setExporting(true)} className={ui.btnSecondary} data-testid="share-export">
+          <FileOutput className="size-4" aria-hidden="true" />
+          {t("Export for another tool")}
+        </button>
       </div>
+      {exporting ? <ExportDialog open onOpenChange={setExporting} preselect={() => true} title={name.trim()} author={author.trim()} /> : null}
       {offersBook ? (
         <p className="mt-2 text-xs text-stone-500">
           {t("The PDF book lays this workshop out like a published adventure, with its pictures: a cover, the story as numbered scenes, the cast, handouts, tables, every creature's statistics, pregens and maps. Anyone can read or print it without this app.")}

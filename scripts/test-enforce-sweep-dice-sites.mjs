@@ -1055,6 +1055,7 @@ const SITES = {
   // The workshop's fight simulator: every die of a fight played out on its
   // own seeded rng, at no table and on nobody's sheet.
   "lib/workshop/fight-sim-logic.ts#roll": "F the fight simulator's seeded dice, at no table (src/lib/workshop/fight-sim-logic.ts)",
+  "app/workshop/print/RollableText.tsx#Roll": "F a printed block's to-hit or damage rolled in prep, at no table, shown only to its author (src/app/workshop/print/RollableText.tsx)",
   "lib/dm/action-common.ts#rollEnemyContest": "F the creature's side of a contest",
   "lib/dm/advance-tick.ts#tickAdvances": "F d100",
   "lib/dm/regeneration-ring.ts#ringHeals": "F a Ring of Regeneration's d6 for every ten minutes the clock moves (test-audit1115-rests.mjs R06): the item's healing dice, not a throw of the wearer",

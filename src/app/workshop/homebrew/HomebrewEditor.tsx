@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { AlertTriangle, BookOpen, Copy, Info, Loader2, OctagonX, Trash2 } from "lucide-react";
+import { AlertTriangle, BookOpen, Copy, FileOutput, Info, Loader2, OctagonX, Trash2 } from "lucide-react";
 import { RulebookDialog } from "@/components/rulebook/RulebookDialog";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -31,6 +31,7 @@ import { BalanceReadout } from "@/app/workshop/homebrew/BalanceReadout";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
 import { madeHere, provenanceOf, type Provenance } from "@/lib/provenance/provenance-logic";
+import { EntryPrintedView } from "@/app/workshop/print/EntryPrintedView";
 
 // The class form and the catalog it borrows from load when a class is
 // opened, not with the workshop (scripts/bundle-budget.json).
@@ -84,6 +85,7 @@ export function HomebrewEditor({
   onSave,
   onDuplicate,
   onDelete,
+  onExport,
   workshopClasses = [],
   entryId = null,
   campaignId,
@@ -105,6 +107,8 @@ export function HomebrewEditor({
   onSave: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
+  // "Export for another tool" for this entry, as it was last saved.
+  onExport?: () => void;
   // The author's own classes, for a subclass to sit under.
   workshopClasses?: Array<{ id: string; name: string; subclassLevel?: number }>;
   // A species' faces (issue 1375): the stored entry, the workshop it is
@@ -204,6 +208,7 @@ export function HomebrewEditor({
           an item's and a feat's under the words, which a feat's read
           weighs. */}
       {(draft.kind === "item" && draft.data.itemKind === "magic_item") || draft.kind === "feat" ? <BalanceReadout kind={draft.kind} name={draft.name} data={draft.data} /> : null}
+      {draft.kind === "spell" || draft.kind === "item" || draft.kind === "feat" ? <EntryPrintedView kind={draft.kind} name={draft.name} data={draft.data} /> : null}
 
       {findings.length ? (
         <ul className="panel stagger space-y-1 rounded-lg p-3">
@@ -262,6 +267,11 @@ export function HomebrewEditor({
             >
               <Copy className="size-3.5" /> {t("Duplicate")}
             </button>
+            {onExport && (draft.kind === "spell" || draft.kind === "item" || draft.kind === "feat") ? (
+              <button type="button" disabled={busy} onClick={onExport} className={ui.btnSecondary} data-testid="homebrew-entry-export">
+                <FileOutput className="size-3.5" /> {t("Export")}
+              </button>
+            ) : null}
             <button
               type="button"
               disabled={busy}

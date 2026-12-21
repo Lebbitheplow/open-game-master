@@ -580,6 +580,11 @@ export const SERVER_FEATURES = {
   // by /api/workshops/import-file. An older host has no such route: the
   // button stays "Open a bundle" and takes bundles only.
   fileFormats: true,
+  // show_handout's `world` (a WorldForge entry's ref), the server building
+  // the players' words from the entry, and the handout's `body` the stage
+  // shows. An older host drops `world` and refuses the call, so a page on
+  // it offers no Show this now on a WorldForge entry.
+  worldHandouts: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of
