@@ -39,8 +39,11 @@ export function regainRoom(campaignId: string, target: CharacterSheet): number {
   return Math.max(0, healCeiling(campaignId, sheet) - sheet.currentHp);
 }
 
-// The hit points regained (0 when blocked, dead or already full).
-export function regainHitPoints(campaign: Campaign, turnId: string | null, target: CharacterSheet, amount: number, reason: string): number {
+// The hit points regained (0 when blocked, dead or already full). `by` is the
+// sheet whose healing it is, kept on the record so a character's Tallies
+// count the healing they gave (src/lib/tallies-logic.ts); left out where the
+// healing is nobody's gift (a ring, a turn's own regeneration).
+export function regainHitPoints(campaign: Campaign, turnId: string | null, target: CharacterSheet, amount: number, reason: string, by?: string): number {
   const sheet = getSheetById(target.id) ?? target;
   if (amount <= 0 || !canRegain(sheet)) {
     return 0;
@@ -50,7 +53,7 @@ export function regainHitPoints(campaign: Campaign, turnId: string | null, targe
     const beast = healMath(shape.beastHp, shape.beastMaxHp, amount);
     const gained = beast.currentHp - shape.beastHp;
     if (gained > 0) {
-      patchSheetAudited(campaign.id, sheet.id, { wildShape: { ...shape, beastHp: beast.currentHp } }, { kind: "heal", reason, delta: { amount: gained, form: shape.form, beastHp: beast.currentHp } });
+      patchSheetAudited(campaign.id, sheet.id, { wildShape: { ...shape, beastHp: beast.currentHp } }, { kind: "heal", reason, delta: { amount: gained, form: shape.form, beastHp: beast.currentHp, ...(by ? { by } : {}) } });
     }
     return gained;
   }
@@ -61,7 +64,7 @@ export function regainHitPoints(campaign: Campaign, turnId: string | null, targe
     return 0;
   }
   // Audited, so an undo of the turn takes the healing back with the use.
-  patchSheetAudited(campaign.id, sheet.id, { currentHp: math.currentHp }, { kind: "heal", reason, delta: { amount: gained, newHp: math.currentHp } });
+  patchSheetAudited(campaign.id, sheet.id, { currentHp: math.currentHp }, { kind: "heal", reason, delta: { amount: gained, newHp: math.currentHp, ...(by ? { by } : {}) } });
   healDeathHook(campaign, turnId, sheet);
   return gained;
 }

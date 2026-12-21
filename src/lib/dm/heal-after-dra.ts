@@ -48,7 +48,7 @@ function chaliceHealing(campaign: Campaign, turnId: string, caster: CharacterShe
   // The druid's own dice (character-roll.ts rollOwnDice): on physical dice
   // their player rolls them, as the spell's own healing.
   const rolled = Math.max(0, Number(rollOwnDice(campaign, caster, healingParts("Starry Form (Chalice)", healedTarget(caster, second)), dice).total));
-  const gained = regainHitPoints(campaign, turnId, second, rolled, `Starry Form: Chalice (${caster.name})`);
+  const gained = regainHitPoints(campaign, turnId, second, rolled, `Starry Form: Chalice (${caster.name})`, caster.id);
   return gained > 0 ? [`${second.name} regains ${gained} hit points from the chalice (${dice}).`] : [];
 }
 

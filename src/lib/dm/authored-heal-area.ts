@@ -122,7 +122,7 @@ export function healArea(ctx: SpendContext, does: HealArea): ToolError | { resul
     // A total shared out (Clockwork Cavalcade's 100 hit points among the
     // creatures in the cube), not each one's.
     const share = does.divided ? Math.max(1, Math.floor(shared / targets.length)) : shared;
-    const gained = regainHitPoints(campaign, ctx.turnId, target, does.each ? roll(target) : share, `${ctx.spend.name} (${sheet.name})`);
+    const gained = regainHitPoints(campaign, ctx.turnId, target, does.each ? roll(target) : share, `${ctx.spend.name} (${sheet.name})`, sheet.id);
     const now = getSheetById(target.id) ?? target;
     const hp = healableHp(now, effectiveMaxHp(now));
     healed.push(`${now.name} +${gained} (${hp.current}/${hp.max})`);

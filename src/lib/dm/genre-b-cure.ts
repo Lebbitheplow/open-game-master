@@ -95,7 +95,7 @@ export function genreDraught(ctx: SpendContext, does: DraughtDoes): ToolError | 
   const lines: string[] = [];
   if (canRegain(drinker)) {
     const rolled = wordedCard(ctx.campaign, ctx.turn, ctx.sheet.id, "custom", healingParts(ctx.spend.name), resolveFormula(does.formula, ctx.held.level, ctx.mods), null).total;
-    const gained = regainHitPoints(ctx.campaign, ctx.turnId, drinker, rolled, `${ctx.spend.name} (${ctx.sheet.name})`);
+    const gained = regainHitPoints(ctx.campaign, ctx.turnId, drinker, rolled, `${ctx.spend.name} (${ctx.sheet.name})`, ctx.sheet.id);
     lines.push(`${drinker.name} regains ${gained} hit points (${rolled} rolled).`);
   }
   if (upgraded) {

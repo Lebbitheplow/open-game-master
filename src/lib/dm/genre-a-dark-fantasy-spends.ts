@@ -367,6 +367,6 @@ function blackLedger(ctx: SpendContext): Resolution {
   if (!canRegain(target)) {
     return { error: `${target.name} cannot regain hit points right now, so ${ctx.spend.name} would heal nothing. Nothing was spent.`, refused: "rules" };
   }
-  const gained = regainHitPoints(ctx.campaign, ctx.turnId, target, Math.max(0, target.maxHp - target.currentHp), `${ctx.spend.name} (${ctx.sheet.name})`);
+  const gained = regainHitPoints(ctx.campaign, ctx.turnId, target, Math.max(0, target.maxHp - target.currentHp), `${ctx.spend.name} (${ctx.sheet.name})`, ctx.sheet.id);
   return { result: { healed: `${target.name} regains ${gained} hit points: every one restored.` } };
 }

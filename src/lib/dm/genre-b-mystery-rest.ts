@@ -51,7 +51,7 @@ export function talkingCure(campaign: Campaign, turnId: string | null, restedIds
         const die = findClass(patient.class)?.hitDie ?? 8;
         const con = computeSheetDerived(patient).abilityMods.con;
         const rolled = wordedCard(campaign, null, patient.id, "custom", dieParts(dieSaid("a_hit_die", { from: featureUsed("Talking Cure") }), sheetTarget(patient)), `1d${die}${con >= 0 ? "+" : ""}${con}`, null).total;
-        const gained = regainHitPoints(campaign, turnId, patient, Math.max(0, rolled), `Talking Cure (${alienist.name})`);
+        const gained = regainHitPoints(campaign, turnId, patient, Math.max(0, rolled), `Talking Cure (${alienist.name})`, alienist.id);
         if (gained > 0) {
           parts.push(`regains ${gained} hit points`);
         }
