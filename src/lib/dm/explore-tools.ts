@@ -46,11 +46,11 @@ const ACTIVITIES = ["crafting", "profession", "recuperating", "research", "train
 const activityProperties = {
   characterId: { type: "string", description: "Exact characterId from GAME STATE." },
   activity: { type: "string", enum: [...ACTIVITIES], description: "What they spend the days on." },
-  item: { type: "string", description: "Crafting: the nonmagical item being made; its market value sets the work." },
+  item: { type: "string", description: "Crafting: the nonmagical item being made; its market value sets the work. A recipe or enhancement under GAME STATE is made by its own cost." },
   srdName: { type: "string", description: "Crafting, when item is in the table's language: its SRD or pack name in English ('Longsword')." },
   tool: { type: "string", description: "Crafting: the artisan's tools used; the crafter and every helper must be proficient with them." },
   helperIds: { type: "array", items: { type: "string" }, description: "Crafting: other characters proficient with the tools working on the same item; each adds 5 gp a day." },
-  subject: { type: "string", description: "Training: the language or tool being learned (250 days at 1 gp a day)." },
+  subject: { type: "string", description: "Training: the language or tool being learned (250 days at 1 gp a day). Crafting an enhancement: the carried item it goes on." },
   kind: { type: "string", enum: ["language", "tool"], description: "Training: a language or a tool." },
   topic: { type: "string", description: "Research: the question being researched (1 gp a day; what is found is yours to decide)." },
   recover: { type: "string", enum: ["advantage", "end_effect"], description: "Recuperating, after three days and a passed DC 15 CON save: advantage (the default) or end_effect. advantage: on saves against their disease or poison for 24 hours; end_effect: ends an effect that stops them regaining HP." },

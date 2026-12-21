@@ -320,6 +320,34 @@ export function tableItemEntry(campaignId: string, name: string): HomebrewEntry 
   return null;
 }
 
+// The workshop item entry a carried row is at this table, as
+// hydrateHomebrewGear finds it: by its `homebrew:` slug, else by its name.
+export function tableRowEntry(campaignId: string, row: Pick<EquipmentItem, "name" | "slug">): HomebrewEntry | null {
+  const slugId = row.slug?.startsWith("homebrew:") ? row.slug.slice("homebrew:".length) : null;
+  if (!slugId) {
+    return tableItemEntry(campaignId, row.name);
+  }
+  for (const author of tableAuthors(campaignId)) {
+    const entry = listHomebrew(author, "item", { archived: true }).find((candidate) => candidate.id === slugId);
+    if (entry) {
+      return entry;
+    }
+  }
+  return null;
+}
+
+// The table's enhancement entry of that id, or by name, the live one first.
+export function tableEnhancement(campaignId: string, idOrName: string): HomebrewEntry | null {
+  const wanted = textKey(idOrName);
+  for (const author of tableAuthors(campaignId)) {
+    const entry = listHomebrew(author, "enhancement").find((candidate) => candidate.id === idOrName || textKey(candidate.name) === wanted);
+    if (entry) {
+      return entry;
+    }
+  }
+  return null;
+}
+
 // Whose workshop counts at a table: whoever runs it. The owner made the
 // campaign and the DM seats referee it; a player's own entries are theirs to
 // write and the table's to admit, which a DM does by keeping the entry.

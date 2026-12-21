@@ -1,4 +1,5 @@
 import { noteMarkFell } from "@/lib/dm/attack-marks";
+import { feedItemGrowth } from "@/lib/dm/item-growth";
 import { settleDroppedOnFightEnd } from "@/lib/db/dropped-items";
 import { gatherFallenGear } from "@/lib/dm/fallen-gear";
 import { layFlamesOnDeath } from "@/lib/dm/cauterizing-flames";
@@ -646,6 +647,8 @@ export function applyEnemyDamage(
     // And with the square it died on: its token is about to leave the board.
     const diedAt = tokenPosition(campaign.id, enemy.id)?.at ?? null;
     recordTrigger(campaign.id, { kind: "death", forcer: { id: enemy.id, name: enemy.displayName }, creatureType: String(enemy.stats.type ?? ""), killerId: currentActor()?.ref ?? null, ...(diedAt ? { square: diedAt } : {}) });
+    // A growing item its killer wields counts the kill (src/lib/dm/item-growth.ts).
+    feedItemGrowth(campaign, currentActor()?.ref, { on: "slay", creatureType: String(enemy.stats.type ?? ""), size: typeof enemy.stats.size === "string" ? enemy.stats.size : null });
     // A Wildfire druid near it gains a spectral flame in its space (cauterizing-flames.ts).
     layFlamesOnDeath(campaign.id, { id: enemy.id, size: typeof enemy.stats.size === "string" ? enemy.stats.size : null });
     const darkFantasy = darkFantasyOnDeath(campaign, enemy.id);
