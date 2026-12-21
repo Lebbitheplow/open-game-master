@@ -125,7 +125,10 @@ export default {
       const factionRef = `faction:${faction.id}`;
       const heldFaction = await (await coauthor.post(`${base}/api/workshops/${workshopId}/editing`, { data: { kind: "world", recordId: factionRef, action: "open" } })).json();
       check(heldFaction.mine === true, "the co-author holds the faction");
-      await t.open(`/workshop/${workshopId}?system=factions&open=${faction.id}`);
+      await t.open(`/workshop/${workshopId}?system=factions`);
+      const factionRow = page.locator(`${root}li`).filter({ hasText: `The Bellwrights (${viewport})` }).locator("visible=true").first();
+      await eventually(() => factionRow.count(), { timeoutMs: 30_000, label: "the faction in the list" });
+      await t.tap(factionRow.getByRole("button", { name: /^Edit/ }).first());
       const factionNotice = page.locator(`${root}[data-testid="editing-notice"]`).locator("visible=true").first();
       await eventually(() => factionNotice.count(), { timeoutMs: 30_000, label: "the notice on the faction" });
       check(new RegExp(ids.player).test(await factionNotice.textContent()), "the faction's notice names the co-author");
