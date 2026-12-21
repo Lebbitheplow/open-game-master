@@ -2,6 +2,8 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getFactById, listNewsFacts, markNewsHeard, type WorldFact } from "@/lib/db/facts";
 import { listFactions } from "@/lib/db/factions";
 import { listLocations, type CampaignLocation } from "@/lib/db/locations";
+import { listNpcs } from "@/lib/db/npcs";
+import { textKey } from "@/lib/language/text-logic";
 import { tableNote } from "@/lib/dm/between-io";
 import { publishEphemeral } from "@/lib/events";
 import { placeTree } from "@/lib/overworld/places";
@@ -28,11 +30,18 @@ function asNews(fact: WorldFact): NewsFact {
   };
 }
 
+// A fact's subject is stored folded ("millbrook"); the feed names the place,
+// the person or the faction as the table spells them.
 export function newsForSeat(campaignId: string, secrets: boolean): NewsItem[] {
-  return newsFeed(listNewsFacts(campaignId).map(asNews), {
-    secrets,
-    factionNames: listFactions(campaignId).map((faction) => faction.name),
-  });
+  const factionNames = listFactions(campaignId).map((faction) => faction.name);
+  const spelled = new Map<string, string>();
+  for (const name of [...listLocations(campaignId).map((place) => place.name), ...listNpcs(campaignId).map((npc) => npc.name), ...factionNames]) {
+    spelled.set(textKey(name), name);
+  }
+  return newsFeed(listNewsFacts(campaignId).map(asNews), { secrets, factionNames }).map((item) => ({
+    ...item,
+    subject: spelled.get(textKey(item.subject)) ?? item.subject,
+  }));
 }
 
 function announce(campaignId: string) {
@@ -44,9 +53,14 @@ function announce(campaignId: string) {
 // has happened there it sees for itself, and the news about the place is
 // theirs. Where people live, word from elsewhere has reached it too: the few
 // latest pieces. One chronicle line says so, when there was anything.
-export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation): number {
+// `fromId` is where the party came from: a walk from the inn to the market
+// of the same town is no arrival, and hears nothing new.
+export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation, fromId: string | null): number {
   const places = listLocations(campaign.id);
   const tree = placeTree(places);
+  if (fromId && tree.topOf(fromId) === tree.topOf(location.id)) {
+    return 0;
+  }
   const top = places.find((place) => place.id === tree.topOf(location.id)) ?? location;
   const parts = tree.descendantsOf(top.id).flatMap((id) => places.find((place) => place.id === id) ?? []);
   const here = [top.name, ...parts.map((part) => part.name)];

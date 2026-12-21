@@ -5669,7 +5669,7 @@ export function handleLocationCall(
     // where people live, hears the news (src/lib/world/news.ts). By code: the
     // storyteller reads what they heard as party facts, not from this call.
     if (movedToNewLocation && wholeParty && !cutTo) {
-      hearNewsOnArrival(campaign, location);
+      hearNewsOnArrival(campaign, location, previous?.id ?? null);
     }
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.

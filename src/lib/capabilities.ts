@@ -567,6 +567,11 @@ export const SERVER_FEATURES = {
   // routes, so the panels, the Story tab's Secrets and Clocks and the link
   // to the page stay hidden there.
   storyPrep: true,
+  // The living world: what has happened to places (/api/campaigns/[id]/places),
+  // word around town (/api/campaigns/[id]/news) and a clock's place effect.
+  // An older host has none of those routes, so the place states, the News
+  // section, an NPC's Lately and the clock form's place pick stay hidden.
+  livingWorld: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
