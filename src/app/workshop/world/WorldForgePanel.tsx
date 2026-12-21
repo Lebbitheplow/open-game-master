@@ -399,7 +399,7 @@ export function WorldForgePanel({
         </p>
       ) : null}
 
-      {offersPlayerView ? <RegionLensToggle on={asPlayer} onChange={setAsPlayer} /> : null}
+      {offersPlayerView ? <RegionLensToggle on={asPlayer} onChange={setAsPlayer} note={t("The world as a player of this table sees it.")} /> : null}
       {asPlayer && offersPlayerView ? <PlayerWorldView campaignId={campaignId} refreshKey={refreshKey} /> : null}
       <div hidden={asPlayer && offersPlayerView} className="space-y-3">
       <IconRail

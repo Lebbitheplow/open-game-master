@@ -40,7 +40,7 @@ export function PlaceHiddenSwitch({
   );
 }
 
-export function RegionLensToggle({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+export function RegionLensToggle({ on, onChange, note }: { on: boolean; onChange: (on: boolean) => void; note?: string }) {
   const t = useT();
   return (
     <div className="flex flex-wrap items-center gap-1.5" data-testid="region-lens">
@@ -53,7 +53,7 @@ export function RegionLensToggle({ on, onChange }: { on: boolean; onChange: (on:
         {on ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
         {on ? t("Back to the GM's view") : t("View as a player")}
       </button>
-      {on ? <span className="reveal text-[11px] text-sky-200">{t("The map as a player sees it: hidden places and pins are left out.")}</span> : null}
+      {on ? <span className="reveal text-[11px] text-sky-200">{note ?? t("The map as a player sees it: hidden places and pins are left out.")}</span> : null}
     </div>
   );
 }

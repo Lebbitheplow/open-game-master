@@ -12,6 +12,8 @@ export default {
   viewports: ["desktop", "phone"],
   async run(t) {
     const { page, base, root, api, viewport } = t;
+    // The page's own content: the app's copy of it in the shell.
+    const scope = () => page.locator(root ? root.trim() : "body");
     const setTheme = (mode) => page.evaluate((choice) => {
       window.localStorage.setItem("odm.theme", choice);
       document.documentElement.dataset.theme = choice;
@@ -46,7 +48,9 @@ export default {
       const moving = await answer.evaluate((node) => node.getAnimations({ subtree: true }).length).catch(() => 0);
       check(moving > 0, "the answer animates in");
       check((await answer.getByText('named: "the Masks" in the newest message').count()) === 1, "the reason names the alias that matched");
-      check((await answer.getByText("Weather lore").count()) === 0, "an entry nothing named is not handed over");
+      const handed = answer.locator('section[aria-label="Handed to the storyteller"]').first();
+      check((await handed.getByText("The Ashen Guild").count()) === 1, "the guild among what is handed over");
+      check((await handed.getByText("Weather lore").count()) === 0, "an entry nothing named is not handed over");
       await untilStill(page).catch(() => undefined);
       await t.shot("storyteller-sees");
       const sheetAxe = await axeViolations(page, '[data-testid="storyteller-sees"]');
@@ -67,7 +71,7 @@ export default {
       await t.tap(lenses.getByRole("button", { name: "Back to the GM's view" }));
 
       // The entry's earlier versions, and its other names in the editor.
-      await t.tap(page.locator(root).getByRole("button", { name: /The Ashen Guild/ }).first());
+      await t.tap(scope().getByRole("button", { name: /The Ashen Guild/ }).first());
       const keys = page.locator('[data-testid="lore-key-fields"]').first();
       await eventually(() => keys.getByText("the Masks").count(), { timeoutMs: 15_000, label: "the alias in the editor" });
       check((await keys.getByRole("radio", { name: "Keep it in" }).getAttribute("aria-checked")) === "true", "the priority the entry was saved with");
@@ -94,6 +98,24 @@ export default {
       await t.open(`/workshop/${id}?system=region`);
       const lens = page.locator(`${root}[data-testid="region-lens"]`).first();
       await eventually(() => lens.count(), { timeoutMs: 30_000, label: "the region lens" });
+      // The GM taps the lair: its row says it is hidden, by a switch.
+      const canvas = page.locator(`${root}[data-tour="region-canvas"] canvas`).locator("visible=true").first();
+      await eventually(async () => Number(await canvas.getAttribute("data-places")) > 0, { timeoutMs: 30_000, label: "the region map drawn" });
+      const anchor = (await (await api.get(region)).json()).locations.find((place) => place.name === "The Bone Lair").anchor;
+      await canvas.scrollIntoViewIfNeeded();
+      const box = await canvas.boundingBox();
+      const [vx, vy, zoom] = String(await canvas.getAttribute("data-view")).split(",").map(Number);
+      const at = { x: box.x + vx + (anchor.x * 16 + 8) * zoom, y: box.y + vy + (anchor.y * 16 + 8) * zoom };
+      if (viewport === "phone") await page.touchscreen.tap(at.x, at.y).catch(() => page.mouse.click(at.x, at.y));
+      else await page.mouse.click(at.x, at.y);
+      const hiddenRow = page.locator(`${root}[data-testid="place-hidden"]`).locator("visible=true").first();
+      await eventually(() => hiddenRow.count(), { timeoutMs: 15_000, label: "the lair's hidden switch" });
+      check((await hiddenRow.getByRole("switch").getAttribute("aria-checked")) === "true", "the lair's switch reads hidden");
+      await hiddenRow.scrollIntoViewIfNeeded().catch(() => undefined);
+      await untilStill(page).catch(() => undefined);
+      await t.shot("place-hidden-switch");
+      const switchAxe = await axeViolations(page, `${root}[data-testid="region-place-actions"]`);
+      check(switchAxe.length === 0, `the place's row passes axe: ${JSON.stringify(switchAxe).slice(0, 400)}`);
       await t.tap(lens.getByRole("button", { name: "View as a player" }));
       await eventually(() => lens.getByText("The map as a player sees it", { exact: false }).count(), { label: "the players' map" });
       await untilStill(page).catch(() => undefined);
@@ -101,8 +123,8 @@ export default {
 
       // WorldForge as a player sees it.
       await t.open(`/workshop/${id}?system=world&view=wiki`);
-      await eventually(() => page.locator(root).getByRole("button", { name: "View as a player" }).count(), { timeoutMs: 30_000, label: "the WorldForge lens" });
-      await t.tap(page.locator(root).getByRole("button", { name: "View as a player" }).first());
+      await eventually(() => scope().getByRole("button", { name: "View as a player" }).count(), { timeoutMs: 30_000, label: "the WorldForge lens" });
+      await t.tap(scope().getByRole("button", { name: "View as a player" }).first());
       const world = page.locator(`${root}[data-testid="player-world"]`).first();
       await eventually(() => world.getByText("The Ashen Guild").count(), { timeoutMs: 30_000, label: "the world as a player sees it" });
       check((await world.getByText("1 place is hidden until the party gets there.").count()) === 1, "the hidden place counted, not named");
@@ -126,7 +148,9 @@ export default {
       const rolled = await api.patch(region, { data: { regenerate: true, seed: 4242 } });
       check(rolled.ok(), `the reroll answered ${rolled.status()}`);
       await api.delete(`${lore}/${guildId}`);
-      await t.open(`/workshop/${id}?system=lore`);
+      // The workshop's header, on its hub.
+      await t.open(`/workshop/${id}`);
+      await eventually(() => page.locator(`${root}[data-testid="safety-copies"]`).count(), { timeoutMs: 30_000, label: "the safety copies button" });
       await t.tap(page.locator(`${root}[data-testid="safety-copies"]`).first());
       const copies = page.locator('[data-testid="safety-copies-list"]').first();
       await eventually(() => copies.getByText("Before the Region map was rolled again").count(), { timeoutMs: 15_000, label: "the reroll's safety copy" });

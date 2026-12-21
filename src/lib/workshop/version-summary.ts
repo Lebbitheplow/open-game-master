@@ -7,7 +7,9 @@ const clip = (text: string, max: number) => {
   return flat.length <= max ? flat : `${flat.slice(0, max - 3).trimEnd()}...`;
 };
 
-const words = (value: unknown) => (typeof value === "string" ? value : "");
+// A lore body's secret passages are fenced in ":::secret" lines
+// (src/lib/dm/world-lore-logic.ts); the fences say nothing in one line.
+const words = (value: unknown) => (typeof value === "string" ? value.replace(/^[ \t]*:::(secret)?[ \t]*$/gm, " ") : "");
 
 export function versionSummary(kind: string, data: Record<string, unknown>): string {
   if (kind === "encounter") {
