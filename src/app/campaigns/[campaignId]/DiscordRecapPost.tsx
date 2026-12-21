@@ -105,7 +105,6 @@ export function DiscordRecapPost({ campaignId, number, onOpenSettings }: { campa
   if (!offered || !post) return null;
 
   const when = (iso: string | null) => (iso ? new Date(iso).toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" }) : "");
-  const channel = post.channel ? t("the channel {name} posts to", { name: post.channel }) : t("your Discord channel");
 
   if (!post.connected) {
     return (
@@ -129,11 +128,13 @@ export function DiscordRecapPost({ campaignId, number, onOpenSettings }: { campa
   } else if (post.state === "queued") {
     line = post.retryAt
       ? t("Not posted yet: {error} It is tried again at {when}.", { error: t(post.error || "Discord did not take the post."), when: when(post.retryAt) })
-      : t("Posting to {channel}…", { channel });
+      : t("Posting to Discord…");
   } else if (post.state === "posted") {
     line = post.changedSincePost
       ? t("Posted {when}. The recap has changed since: update the post so the channel reads the new words.", { when: when(post.postedAt) })
-      : t("Posted to {channel} {when}.", { channel, when: when(post.postedAt) });
+      : post.channel
+        ? t("Posted as {name}, {when}.", { name: post.channel, when: when(post.postedAt) })
+        : t("Posted to Discord, {when}.", { when: when(post.postedAt) });
   } else if (post.state === "failed") {
     line = t("The post did not go through: {error}", { error: t(post.error || "Discord did not take the post.") });
     tone = "warn";
@@ -142,7 +143,7 @@ export function DiscordRecapPost({ campaignId, number, onOpenSettings }: { campa
   } else if (post.reviewFirst) {
     line = t("Nothing reaches your players' channel until you send it. Read the recap over, edit anything, then post it.");
   } else {
-    line = t("Post where we left off and the session in short to {channel}.", { channel });
+    line = t("Post where we left off and the session in short to your Discord channel.");
   }
 
   return (
