@@ -69,7 +69,9 @@ function thumbnailFor(id, mapped) {
 
 const packs = [];
 for (const file of fs.readdirSync(dir).filter((name) => name.endsWith(".json") && name !== "index.json").sort()) {
-  const parsed = worldPackSchema.safeParse(JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")));
+  const text = fs.readFileSync(path.join(dir, file), "utf8");
+  const raw = JSON.parse(text);
+  const parsed = worldPackSchema.safeParse(raw);
   if (!parsed.success) {
     console.error(`${file} is not a valid world pack; run scripts/validate-world-packs.mjs first.`);
     process.exit(1);
@@ -96,6 +98,14 @@ for (const file of fs.readdirSync(dir).filter((name) => name.endsWith(".json") &
     baseGenre: pack.baseGenre,
     downloadUrl,
     thumbnail: thumbnailFor(pack.id, mapped),
+    // What the plugin browser filters and shows by (docs/worlds.md,
+    // "Browsing details"): the manifest's size, and the tags, licence and
+    // longer description a pack author may add to their manifest for the
+    // index. The installer drops these, so they cost an installed pack nothing.
+    size: Buffer.byteLength(text),
+    ...(Array.isArray(raw.tags) ? { tags: raw.tags } : {}),
+    ...(typeof (raw.licence ?? raw.license) === "string" ? { licence: raw.licence ?? raw.license } : {}),
+    ...(typeof raw.description === "string" ? { description: raw.description } : {}),
   });
 }
 

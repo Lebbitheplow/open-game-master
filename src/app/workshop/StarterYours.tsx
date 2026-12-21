@@ -1,7 +1,7 @@
 "use client";
 
 import { BookmarkPlus, Check, Loader2, Pencil, Trash2, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
@@ -40,6 +40,11 @@ export function SaveAsStarter({
   const [error, setError] = useState("");
   const [saved, setSaved] = useState("");
   const body = build();
+  // The name box takes the keyboard as it opens, so Enter saves at once.
+  const nameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (asking) nameRef.current?.focus();
+  }, [asking]);
 
   async function save() {
     const fields = build();
@@ -87,8 +92,8 @@ export function SaveAsStarter({
   return (
     <span className="reveal flex basis-full flex-wrap items-center gap-1.5" role="group" aria-label={t("Save as a starter")}>
       <input
+        ref={nameRef}
         value={title}
-        autoFocus
         maxLength={STARTER_NAME_MAX}
         onChange={(event) => setTitle(event.target.value)}
         onKeyDown={(event) => {
@@ -129,6 +134,10 @@ export function YoursRow({
   const [title, setTitle] = useState(saved.name);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const renameRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (mode === "rename") renameRef.current?.focus();
+  }, [mode]);
 
   async function rename() {
     if (!title.trim() || title.trim() === saved.name) {
@@ -164,8 +173,8 @@ export function YoursRow({
       {mode === "rename" ? (
         <span className="reveal flex min-w-0 flex-1 items-center gap-1 p-1">
           <input
+            ref={renameRef}
             value={title}
-            autoFocus
             maxLength={STARTER_NAME_MAX}
             onChange={(event) => setTitle(event.target.value)}
             onKeyDown={(event) => {
