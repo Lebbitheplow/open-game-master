@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/entry-export/fivetools-export-logic.ts#first": [["key",1,"the format's own list codes and an option's stored prerequisite fields, by their fixed names; names no record"]],
     "app/workshop/bestiary/FeatureKitPicker.tsx#partial": [["key",1,"an entry's stored kind among the kinds that carry actions"]],
     "app/workshop/bestiary/FeatureKitPicker.tsx#whole": [["key",2,"the picker's own option key, made from the entry's kind and names"]],
     "lib/bestiary/feature-kit.ts#partial": [["pattern",3,"the trait lines this module itself writes for an action (\"Action: Name. ...\"), cut back to the action's name to refresh them"]],
@@ -4452,8 +4453,8 @@
     "lib/entry-export/flat-export-logic.ts#keyed": [["key",2,"another tool's fixed codes and ids (5etools' size, school, damage and property codes, Foundry's skill, size, language and activity ids) read by the workshop's own fixed vocabulary"]],
     "lib/entry-export/fivetools-export-logic.ts#partial": [["parse",25,"a workshop entry's own stored fields (speed, size, casting time, range, duration, cost, damage dice, a book's attack lines) cut and tested to write another tool's file format; names no record"]],
     "lib/entry-export/fivetools-export-logic.ts#number": [["parse",5,"a workshop entry's own stored fields (speed, size, casting time, range, duration, cost, damage dice, a book's attack lines) cut and tested to write another tool's file format; names no record"]],
-    "lib/entry-export/fivetools-export-logic.ts#keyed": [["key",3,"another tool's fixed codes and ids (5etools' size, school, damage and property codes, Foundry's skill, size, language and activity ids) read by the workshop's own fixed vocabulary"]],
-    "lib/entry-export/fivetools-export-logic.ts#whole": [["key",1,"another tool's fixed codes and ids (5etools' size, school, damage and property codes, Foundry's skill, size, language and activity ids) read by the workshop's own fixed vocabulary"]],
+    "lib/entry-export/fivetools-export-logic.ts#keyed": [["key",6,"another tool's fixed codes and ids (5etools' size, school, damage and property codes, Foundry's skill, size, language and activity ids) read by the workshop's own fixed vocabulary"]],
+    "lib/entry-export/fivetools-export-logic.ts#whole": [["key",2,"another tool's fixed codes and ids (5etools' size, school, damage and property codes, Foundry's skill, size, language and activity ids) read by the workshop's own fixed vocabulary"]],
     "lib/entry-export/foundry-common-logic.ts#partial": [["parse",6,"a workshop entry's own stored fields (speed, size, casting time, range, duration, cost, damage dice, a book's attack lines) cut and tested to write another tool's file format; names no record"]],
     "lib/entry-export/foundry-common-logic.ts#number": [["parse",3,"a workshop entry's own stored fields (speed, size, casting time, range, duration, cost, damage dice, a book's attack lines) cut and tested to write another tool's file format; names no record"]],
     "lib/entry-export/foundry-common-logic.ts#keyed": [["key",2,"another tool's fixed codes and ids (5etools' size, school, damage and property codes, Foundry's skill, size, language and activity ids) read by the workshop's own fixed vocabulary"]],

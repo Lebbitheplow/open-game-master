@@ -11,9 +11,11 @@ import { provenanceOf, type Licence, type Provenance } from "../provenance/prove
 // format's writer is its own module beside this one; export-run-logic.ts
 // runs them. Pure, so the page and the tests share every line.
 
-export type ExportKind = "monster" | "spell" | "item" | "feat";
+// option_pool: a workshop list of options (invocations of its own), which
+// 5etools keeps as optional features; the other formats have no place for one.
+export type ExportKind = "monster" | "spell" | "item" | "feat" | "option_pool";
 
-export const EXPORT_KINDS: readonly ExportKind[] = ["monster", "spell", "item", "feat"];
+export const EXPORT_KINDS: readonly ExportKind[] = ["monster", "spell", "item", "feat", "option_pool"];
 
 // One entry as the export reads it: a homebrew row's own data, and for a
 // creature the stat block the bestiary keeps (MonsterDraft) with its lore.
@@ -30,7 +32,7 @@ export type ExportFormat = (typeof EXPORT_FORMATS)[number];
 
 // The other tools' names appear only as the names of their file formats.
 export const EXPORT_FORMAT_INFO: Record<ExportFormat, { label: string; kinds: readonly ExportKind[]; extension: string; mime: string }> = {
-  "5etools": { label: "5etools homebrew JSON", kinds: ["monster", "spell", "item", "feat"], extension: "json", mime: "application/json" },
+  "5etools": { label: "5etools homebrew JSON", kinds: ["monster", "spell", "item", "feat", "option_pool"], extension: "json", mime: "application/json" },
   foundry: { label: "Foundry VTT (dnd5e) JSON", kinds: ["monster", "spell", "item", "feat"], extension: "json", mime: "application/json" },
   "improved-initiative": { label: "Improved Initiative JSON", kinds: ["monster", "spell"], extension: "json", mime: "application/json" },
   "fantasy-statblocks": { label: "Fantasy Statblocks YAML", kinds: ["monster"], extension: "yaml", mime: "text/yaml" },
@@ -40,7 +42,7 @@ export const EXPORT_FORMAT_INFO: Record<ExportFormat, { label: string; kinds: re
 // What one sentence of the picker says each format is for, in English (the
 // dialog words it through its translator).
 export const EXPORT_FORMAT_HINTS: Record<ExportFormat, string> = {
-  "5etools": "One file of creatures, spells, items and feats, with your credit in its sources.",
+  "5etools": "One file of creatures, spells, items, feats and option lists, with your credit in its sources.",
   foundry: "One file per entry, for each document's Import Data in Foundry; several come as a zip.",
   "improved-initiative": "Creatures and spells for the initiative tracker's library.",
   "fantasy-statblocks": "Creature blocks for the Obsidian plugin; several come as a zip.",

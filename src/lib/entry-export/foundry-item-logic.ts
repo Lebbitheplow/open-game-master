@@ -2,6 +2,7 @@ import type { SpellMech } from "../srd/spell-mech-types.ts";
 import type { Clearance, ExportEntry, Written } from "./export-entry-logic.ts";
 import { featWords, itemWords, spellWords } from "./entry-text-logic.ts";
 import { activities, activity, damagePart, descriptionHtml, flagsOf, foundryId, NO_USES, saveActivity, sourceOf, type Activation } from "./foundry-common-logic.ts";
+import { actionActivities, actionsOf } from "./foundry-actions-logic.ts";
 
 // A spell, an item or a feat as a Foundry VTT dnd5e Item. What the workshop
 // knows as numbers lands in the system's fields where they line up: a
@@ -191,6 +192,14 @@ export function foundryItem(entry: ExportEntry, clearance: Clearance & { ok: tru
   } else {
     system = { ...common, type: { value: "gear", subtype: "" }, properties: [], activities: {} };
   }
+  // Its feature actions (src/lib/srd/feature-actions.ts), each its own
+  // activity beside the item's own; its charges are the uses they spend.
+  const actions = actionsOf(entry.data);
+  if (actions.length) {
+    const charges = Number((entry.data.charges as { max?: unknown } | undefined)?.max) || 0;
+    if (charges) system.uses = { spent: 0, max: String(charges), recovery: [{ period: "dawn", type: "recoverAll", formula: "" }] };
+    system.activities = { ...((system.activities as Json | undefined) ?? {}), ...activities(actionActivities(seed, actions, charges > 0, lost)) };
+  }
   system.description = { value: descriptionHtml(words.desc, clearance, lost), chat: "" };
   return { value: { _id: foundryId(`${entry.name}|item-doc`), name: entry.name, type, img: "icons/svg/item-bag.svg", system, effects: [], flags: flagsOf(clearance, lost) }, lost };
 }
@@ -225,6 +234,8 @@ export function foundryFeat(entry: ExportEntry, clearance: Clearance & { ok: tru
         list.push(activity(seed, "utility", activation, { consumption: spend }));
     }
   }
+  // Its feature actions, each its own activity, spending the feat's uses.
+  list.push(...actionActivities(seed, actionsOf(entry.data), count > 0, lost));
   if (Array.isArray(entry.data.effects) && entry.data.effects.length) lost.push("Its standing effects are in its text: Foundry applies them from active effects, which are not written.");
   if (entry.data.runsAs) lost.push(`At the table it runs as ${String(entry.data.runsAs)}; Foundry reads only its own fields.`);
   return {

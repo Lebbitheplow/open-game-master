@@ -1,6 +1,11 @@
 import { modOf, signed, type ExportCreature } from "./creature-logic.ts";
 import { AI_LINE, type Clearance, type ExportEntry, type Written } from "./export-entry-logic.ts";
 import { featWords, itemLines, itemWords, paragraphs, spellWords } from "./entry-text-logic.ts";
+import { actionLine } from "./action-text-logic.ts";
+import { actionsOf } from "./foundry-actions-logic.ts";
+
+// A feature's actions as lines of words: Markdown has no place to roll them.
+const actionLines = (data: Record<string, unknown>): string[] => actionsOf(data).flatMap((action) => [`***${action.name}.*** ${actionLine(action).slice(action.name.length + 1).trim()}`, ""]);
 
 // Homebrewery's Markdown, in the snippet styles its editor inserts: a
 // creature in a `{{monster,frame ...}}` block (its V3 renderer), a spell or
@@ -90,12 +95,12 @@ export function homebrewerySpell(entry: ExportEntry, clearance: Clearance & { ok
 export function homebreweryItem(entry: ExportEntry, clearance: Clearance & { ok: true }): Written<string> {
   const words = itemWords(entry.data);
   const labelled = itemLines(words).map((line) => `- **${line.label}:** ${line.text}`);
-  const lines = [`#### ${entry.name}`, `*${words.line}*`, ":", ...(labelled.length ? [...labelled, ""] : []), ...paragraphs(words.desc).flatMap((part) => [part, ""]), ...tail(clearance)];
-  return { value: lines.join("\n").trimEnd(), lost: [] };
+  const lines = [`#### ${entry.name}`, `*${words.line}*`, ":", ...(labelled.length ? [...labelled, ""] : []), ...paragraphs(words.desc).flatMap((part) => [part, ""]), ...actionLines(entry.data), ...tail(clearance)];
+  return { value: lines.join("\n").trimEnd(), lost: actionsOf(entry.data).length ? ["Its actions are written as text: the page rolls none of them."] : [] };
 }
 
 export function homebreweryFeat(entry: ExportEntry, clearance: Clearance & { ok: true }): Written<string> {
   const words = featWords(entry.data);
-  const lines = [`#### ${entry.name}`, ...(words.prerequisite ? [`*Prerequisite: ${words.prerequisite}*`] : []), ":", ...paragraphs(words.desc).flatMap((part) => [part, ""]), ...(words.uses ? [words.uses] : []), ...tail(clearance)];
-  return { value: lines.join("\n").trimEnd(), lost: [] };
+  const lines = [`#### ${entry.name}`, ...(words.prerequisite ? [`*Prerequisite: ${words.prerequisite}*`] : []), ":", ...paragraphs(words.desc).flatMap((part) => [part, ""]), ...(words.uses ? [words.uses, ""] : []), ...actionLines(entry.data), ...tail(clearance)];
+  return { value: lines.join("\n").trimEnd(), lost: actionsOf(entry.data).length ? ["Its actions are written as text: the page rolls none of them."] : [] };
 }

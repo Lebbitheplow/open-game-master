@@ -1,6 +1,10 @@
 import { creatureOf, type ExportCreature } from "./creature-logic.ts";
 import { AI_LINE, type Clearance, type ExportEntry, type Written } from "./export-entry-logic.ts";
 import { featWords, itemWords, paragraphs, spellWords } from "./entry-text-logic.ts";
+import { actionLine } from "./action-text-logic.ts";
+import { actionsOf } from "./foundry-actions-logic.ts";
+import { FEATURE_TYPES } from "../format-import/fivetools-options-logic.ts";
+import { textKey } from "../language/text-logic.ts";
 
 // 5etools homebrew JSON: one file with a `_meta` block and an array per kind
 // (monster, spell, item, feat), each entry naming the source it belongs to.
@@ -226,7 +230,7 @@ export function fivetoolsItem(entry: ExportEntry, source: string, clearance: Cle
   if (words.weight) value.weight = words.weight;
   const effects = Array.isArray(entry.data.effects) ? entry.data.effects : [];
   if (effects.length) lost.push("Its magic effects are written only in its text: 5etools reads an item's bonuses, not effects.");
-  value.entries = [...paragraphs(words.desc).map(tagRolls), ...(cp || !words.cost ? [] : [`Cost: ${words.cost}.`]), ...closing(clearance)];
+  value.entries = [...paragraphs(words.desc).map(tagRolls), ...actionEntries(entry.data, lost), ...(cp || !words.cost ? [] : [`Cost: ${words.cost}.`]), ...closing(clearance)];
   if (!(value.entries as unknown[]).length) value.entries = [""];
   return { value, lost };
 }
@@ -241,10 +245,59 @@ export function fivetoolsFeat(entry: ExportEntry, source: string, clearance: Cle
       name: entry.name,
       source,
       ...(words.prerequisite ? { prerequisite: [{ other: words.prerequisite }] } : {}),
-      entries: [...paragraphs(words.desc).map(tagRolls), ...(words.uses ? [words.uses] : []), ...closing(clearance)],
+      entries: [...paragraphs(words.desc).map(tagRolls), ...(words.uses ? [words.uses] : []), ...actionEntries(entry.data, lost), ...closing(clearance)],
     },
     lost,
   };
+}
+
+// A feature's actions (src/lib/srd/feature-actions.ts) as named entries of
+// words: the format keeps an entry's rules as text, so they roll nothing
+// there, and the lost list says so.
+function actionEntries(data: Record<string, unknown>, lost: string[]): Json[] {
+  const actions = actionsOf(data);
+  if (actions.length) lost.push("Its actions are written as text: 5etools rolls none of them.");
+  return actions.map((action) => ({ type: "entries", name: action.name, entries: [tagRolls(actionLine(action))] }));
+}
+
+// The format's own codes for the lists the books keep (Eldritch
+// Invocation is EI), so our own import and the site file the options under
+// the same list; a list of the workshop's own takes a code from its noun.
+function featureTypeOf(noun: string): string {
+  const known = Object.entries(FEATURE_TYPES).find(([, kind]) => textKey(kind) === textKey(noun));
+  return known ? known[0] : `OGM${sourceKey(noun).toUpperCase().slice(0, 12)}`;
+}
+
+// An option pool (homebrew kind "option_pool") as the format's optional
+// features: one per option, each under the pool's list code, with the level
+// and the spell it asks for as prerequisites; anything else it asks for,
+// its uses and its effects stay in its words.
+export function fivetoolsPool(entry: ExportEntry, source: string, clearance: Clearance & { ok: true }): Written<Json[]> {
+  const lost: string[] = [];
+  const noun = typeof entry.data.noun === "string" ? entry.data.noun : "Option";
+  const code = featureTypeOf(noun);
+  const options = Array.isArray(entry.data.options) ? (entry.data.options as Array<Record<string, unknown>>) : [];
+  if (!FEATURE_TYPES[code]) lost.push(`Its list is filed under the code ${code}: 5etools names only its own lists, so a reader there sees the code.`);
+  const value = options.map((option) => {
+    const req = (option.req ?? {}) as Record<string, unknown>;
+    const prerequisite: Json = {};
+    if (typeof req.level === "number") prerequisite.level = req.level;
+    if (typeof req.spell === "string" && req.spell) prerequisite.spell = [req.spell.toLowerCase()];
+    const told = ["classId", "subclass", "option", "feature"].filter((key) => typeof req[key] === "string" && req[key]).map((key) => `${key === "classId" ? "class" : key}: ${String(req[key])}`);
+    if (told.length) lost.push(`${String(option.name)} asks for ${told.join(", ")}: written in its words, as 5etools keeps that prerequisite.`);
+    if (option.uses) lost.push(`${String(option.name)}'s limited uses are written in its words: 5etools has no field for them.`);
+    if (Array.isArray(option.effects) && option.effects.length) lost.push(`${String(option.name)}'s effects are written only in its words.`);
+    const actions = actionEntries(option, []);
+    if (actions.length) lost.push(`${String(option.name)}'s actions are written as text: 5etools rolls none of them.`);
+    return {
+      name: String(option.name ?? ""),
+      source,
+      featureType: [code],
+      ...(Object.keys(prerequisite).length ? { prerequisite: [prerequisite] } : {}),
+      entries: [...(told.length ? [`Prerequisite: ${told.join(", ")}.`] : []), ...paragraphs(typeof option.d === "string" ? option.d : "").map(tagRolls), ...actions, ...closing(clearance)],
+    };
+  });
+  return { value, lost };
 }
 
 // The file: every entry, each under the source its credit names.
@@ -265,10 +318,16 @@ export function fivetoolsFile(
     }
     return json;
   };
-  const arrays: Record<"monster" | "spell" | "item" | "feat", Json[]> = { monster: [], spell: [], item: [], feat: [] };
+  const arrays: Record<"monster" | "spell" | "item" | "feat" | "optionalfeature", Json[]> = { monster: [], spell: [], item: [], feat: [], optionalfeature: [] };
   const lost: Array<{ name: string; what: string[] }> = [];
   for (const { entry, clearance } of rows) {
     const source = sourceFor(clearance);
+    if (entry.kind === "option_pool") {
+      const pool = fivetoolsPool(entry, source, clearance);
+      arrays.optionalfeature.push(...pool.value);
+      if (pool.lost.length) lost.push({ name: entry.name, what: pool.lost });
+      continue;
+    }
     const written =
       entry.kind === "monster" && entry.monster
         ? fivetoolsMonster(creatureOf(entry.name, entry.monster.stats, typeof entry.data.desc === "string" ? entry.data.desc : ""), source, clearance)

@@ -25,7 +25,7 @@ export type ExportResult = {
   lost: Array<{ name: string; what: string[] }>;
 };
 
-const KIND_WORDS: Record<ExportKind, string> = { monster: "creatures", spell: "spells", item: "items", feat: "feats" };
+const KIND_WORDS: Record<ExportKind, string> = { monster: "creatures", spell: "spells", item: "items", feat: "feats", option_pool: "option lists" };
 
 type Cleared = { entry: ExportEntry; clearance: Clearance & { ok: true } };
 

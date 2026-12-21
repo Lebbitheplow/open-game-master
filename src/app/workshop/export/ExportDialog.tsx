@@ -22,7 +22,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 // holds, an entry with no known licence says why it stays, and what a
 // format has no place for is listed before anything is saved.
 
-const KIND_WORDS: Record<ExportEntry["kind"], string> = { monster: "Creature", spell: "Spell", item: "Item", feat: "Feat" };
+const KIND_WORDS: Record<ExportEntry["kind"], string> = { monster: "Creature", spell: "Spell", item: "Item", feat: "Feat", option_pool: "Option list" };
 
 export function ExportDialog({
   open,
