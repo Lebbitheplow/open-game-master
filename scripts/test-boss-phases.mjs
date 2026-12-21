@@ -244,8 +244,14 @@ If the dragon dies, these effects fade over the course of 1d10 days.`;
   assert.deepEqual(after.traits, ["Keen Smell. It smells well."], "the old breath's printed numbers go with it");
   assert.deepEqual(after.spellcasting.spells.map((spell) => spell.name), ["Fireball"]);
   assert.deepEqual(after.spells, ["Fireball"]);
-  const silent = enterPhase({ ...block, phases: [{ name: "Spent", at: 25, dropSpellcasting: true }] }, 0);
+  const printed = "Spellcasting. The wyrm is a 5th-level spellcaster. It has the following wizard spells prepared: burning hands.";
+  const silent = enterPhase({ ...block, traits: [...block.traits, printed], fullTraits: [printed], phases: [{ name: "Spent", at: 25, dropSpellcasting: true }] }, 0);
   assert.equal(silent.spellcasting, undefined);
+  assert.ok(!silent.traits.includes(printed) && !silent.fullTraits.includes(printed), "the old spell list is not printed where the storyteller reads it");
+  assert.ok(silent.traits.includes("Keen Smell. It smells well."));
+  assert.ok(enterPhase({ ...block, traits: [...block.traits, printed], phases: [{ name: "Plain", at: 25 }] }, 0).traits.includes(printed), "a phase that keeps its casting keeps the line");
+  const own = "Fire Breath (Recharge 5-6). The wyrm exhales white flame.";
+  assert.ok(enterPhase({ ...block, phases: [{ ...inferno, traits: [own] }] }, 0).traits.includes(own), "the phase's own line for what it brings stays");
   assert.equal(silent.spells, undefined);
   assert.deepEqual(silent.specials.map((entry) => entry.name), ["Fire Breath", "Dread Gaze"], "a phase that names no specials keeps the block's");
   // The ledger: the replaced breath is ready again, the kept gaze's use

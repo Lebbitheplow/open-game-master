@@ -174,29 +174,36 @@ export function enterPhase(stats: EnemyStats, index: number): EnemyStats {
   if (phase.legendaryActions !== undefined) {
     traits = [...traits.filter((line) => !COUNT_LINE.test(line)), legendaryCountLine(phase.legendaryActions)];
   }
-  if (phase.traits?.length) {
-    traits = [...traits, ...phase.traits.filter((line) => !traits.includes(line))];
-  }
   // A special the phase drops or brings anew takes its old printed line with
   // it: the engine reads trait lines as abilities too (monster-abilities.ts
   // findMonsterAbility), and an old breath's numbers must not stay readable.
   const gone = new Set([...(phase.dropSpecials ?? []), ...(phase.specials ?? []).map((entry) => entry.name)].map(abilityKey));
-  if (gone.size) {
-    const stays = (line: string) => {
-      const read = abilityFromLine(line);
-      return !read || !gone.has(abilityKey(read.name));
-    };
+  // A phase that changes its casting takes the block's printed Spellcasting
+  // line too: GAME STATE prints the traits, and an old spell list there has
+  // the storyteller name spells the engine now refuses.
+  const recast = Boolean(phase.dropSpellcasting || phase.spellcasting);
+  const stays = (line: string) => {
+    if (recast && /^[^.:]*spellcasting\b[^.:]*[.:]/i.test(line)) {
+      return false;
+    }
+    const read = gone.size ? abilityFromLine(line) : null;
+    return !read || !gone.has(abilityKey(read.name));
+  };
+  if (gone.size || recast) {
     traits = traits.filter(stays);
+  }
+  // The phase's own lines come after, so one it prints for what it brings
+  // stays.
+  if (phase.traits?.length) {
+    traits = [...traits, ...phase.traits.filter((line) => !traits.includes(line))];
   }
   const specials = specialsAfter(stats.specials ?? [], phase);
   const casting = phase.dropSpellcasting ? null : (phase.spellcasting ?? stats.spellcasting ?? null);
   const attacks = phase.attacks?.length ? phase.attacks : stats.attacks;
   return {
     ...stats,
-    ...(gone.size ? { specials: specials.length ? specials : undefined, fullTraits: stats.fullTraits?.filter((line) => {
-      const read = abilityFromLine(line);
-      return !read || !gone.has(abilityKey(read.name));
-    }) } : {}),
+    ...(gone.size ? { specials: specials.length ? specials : undefined } : {}),
+    ...(gone.size || recast ? { fullTraits: stats.fullTraits?.filter(stays) } : {}),
     ...(phase.dropSpellcasting || phase.spellcasting ? { spellcasting: casting ?? undefined, spells: casting?.spells.map((spell) => spell.name) } : {}),
     ...(phase.ac !== undefined ? { ac: phase.ac } : {}),
     ...(phase.freshHp !== undefined ? { maxHp: phase.freshHp } : {}),
