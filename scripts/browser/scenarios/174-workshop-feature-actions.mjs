@@ -6,6 +6,10 @@
 //     name, started from "A save for half damage", its damage type picked,
 //     and "What the table resolves" reading the block, its lines easing in;
 //     clean under axe by day and night; kept with the entry;
+//   - a second action started from "A strike with the weapon in hand", whose
+//     preview says Sneak Attack and Divine Smite ride it;
+//   - a bestiary creature given the feat's action from the shelf: previewed at
+//     its own numbers and written into its block's actions, kept on save;
 //   - played at the table: the seeded fighter's "Searing Lash" is a Hand card
 //     with its DEX save DC and its dice, raised, aimed at the goblin and sent,
 //     and the feat's use is spent.
@@ -73,6 +77,18 @@ const scenario = {
       check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "the block does not push the page sideways");
       await untilStill(page);
       await themed(t, "[data-feature-actions]", "action-builder");
+      // A second action, a strike with the weapon in hand.
+      await newName.fill("Gale Strike");
+      await t.tap(block.getByRole("button", { name: "Add action" }));
+      const strikeShapes = block.locator("[data-action-presets]").last();
+      await eventually(() => strikeShapes.isVisible(), { timeoutMs: 10_000, label: "the shapes for the second action" });
+      await t.tap(strikeShapes.getByRole("button", { name: "A strike with the weapon in hand" }));
+      const strikePreview = block.locator("[data-action-preview]").last();
+      await eventually(async () => /Strikes with its user's melee weapon/.test(await strikePreview.innerText()), { timeoutMs: 10_000, label: "the strike's preview" });
+      check(/Sneak Attack \(a finesse or ranged weapon\) and Divine Smite \(a melee hit\) ride it/.test(await strikePreview.innerText()), "the preview says which rules ride the strike");
+      await strikePreview.scrollIntoViewIfNeeded();
+      await untilStill(page);
+      await themed(t, "[data-feature-actions]", "action-strike");
       await t.tap(editor.locator('[data-tour="homebrew-save"]'));
       const entry = await eventually(
         async () => {
@@ -84,7 +100,48 @@ const scenario = {
       kept.push(entry.id);
       const action = entry.data.actions?.[0];
       check(action?.name === "Ember Snap" && action.steps?.[1]?.type === "cold", `the feat keeps its action (${JSON.stringify(entry.data.actions)})`);
+      check(entry.data.actions?.[1]?.steps?.[0]?.wielded === true, "the strike is kept as one with the weapon in hand");
       for (let attempt = 0; attempt < 3 && (await page.getByRole("dialog").count()); attempt += 1) await page.keyboard.press("Escape");
+
+      // ---- a bestiary creature takes the feat's actions ----
+      const bestiary = `${base}/api/campaigns/${workshopId}/dm/bestiary`;
+      const beastName = `Cinder Hound ${stamp}`;
+      const beast = await api.post(bestiary, { data: { from: "cr", name: beastName, cr: 2 } });
+      check(beast.ok(), `the creature was made (${beast.status()})`);
+      const beastId = (await beast.json()).monster.id;
+      try {
+        await t.open(`/workshop/${workshopId}?system=bestiary`);
+        const row = page.locator(`${root}*`, { hasText: new RegExp(`^${beastName}$`, "i") }).locator("visible=true").last();
+        await eventually(() => row.isVisible(), { timeoutMs: 30_000, label: "the creature on the shelf" });
+        await t.tap(row);
+        const fold = page.locator(`${root}button[aria-expanded]`, { hasText: "Actions and specials" }).locator("visible=true").first();
+        await eventually(() => fold.isVisible(), { timeoutMs: 30_000, label: "the creature's actions" });
+        if ((await fold.getAttribute("aria-expanded")) !== "true") await t.tap(fold);
+        const kitBlock = page.locator(`${root}[data-feature-kit]`).locator("visible=true").first();
+        await eventually(() => kitBlock.isVisible(), { timeoutMs: 15_000, label: "Actions from a workshop feature" });
+        await kitBlock.scrollIntoViewIfNeeded();
+        await t.tap(kitBlock.getByRole("button", { name: "Feature" }));
+        const option = page.getByRole("menuitemradio", { name: featName }).locator("visible=true").first();
+        await eventually(() => option.count(), { timeoutMs: 15_000, label: "the feat among the shelf's features" });
+        await t.tap(option);
+        const kitPreview = kitBlock.locator("[data-feature-kit-preview]");
+        await eventually(async () => /Ember Snap: DC \d+ save, 2d6 cold/.test(await kitPreview.innerText()), { timeoutMs: 10_000, label: "the preview at the creature's numbers" });
+        check(await kitPreview.locator("li").first().evaluate((node) => node.getAnimations().length > 0 || getComputedStyle(node).animationName !== "none"), "the preview's lines ease in");
+        await untilStill(page);
+        await themed(t, "[data-feature-kit]", "creature-feature");
+        await t.tap(kitBlock.getByRole("button", { name: "Give it these actions" }));
+        await eventually(async () => (await page.locator(`${root}input`).evaluateAll((inputs) => inputs.some((input) => input.value === "Ember Snap"))) === true, { timeoutMs: 10_000, label: "the action among the creature's own" });
+        await t.tap(page.getByRole("button", { name: "Save the block" }).locator("visible=true").first());
+        await eventually(
+          async () => {
+            const body = await (await api.get(`${bestiary}/${beastId}`)).json().catch(() => ({}));
+            return (body.monster?.draft?.stats?.specials ?? []).some((special) => special.name === "Ember Snap" && special.damage === "2d6");
+          },
+          { timeoutMs: 15_000, label: "the creature keeps the action as its own" },
+        );
+      } finally {
+        await api.delete(`${bestiary}/${beastId}?purge=1`).catch(() => {});
+      }
 
       // ---- played at the table ----
       const table = ids.featureActionTables[viewport];
