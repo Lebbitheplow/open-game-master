@@ -2167,6 +2167,16 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_voice_transcript_campaign ON voice_transcript(campaign_id, started_at);
   `);
+  // The transcript view (src/lib/voice/transcript-view-logic.ts): a line the
+  // GM corrected says so, and a session uploaded afterwards names its own
+  // session, since its lines are stored long after the time they were said.
+  const transcriptColumns = db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>;
+  if (!transcriptColumns.some((column) => column.name === "session_number")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN session_number INTEGER`);
+  }
+  if (!transcriptColumns.some((column) => column.name === "edited_at")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN edited_at TEXT`);
+  }
 
   // Read-aloud voices for speakers who are not NPCs (issue 97): a character
   // at the table ("pc:<sheet id>") or a kind of monster ("monster:<name>").
