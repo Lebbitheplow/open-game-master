@@ -303,14 +303,27 @@ and no model), and each reader turns its entries into the shapes the PDF
 import and the paste read: creatures as printed blocks for the bestiary's
 own parser, spells and items in the paste's fields, and a 5etools feat,
 background, species (with its subspecies), class (its features by level),
-subclass and roll table in the Homebrew editor's fields. 5etools inline
-tags become the words a book prints, `_copy`/`_mod` copies are resolved
-inside the file, and an optional feature comes as a feat (the workshop has
-no option lists yet). `/api/workshops/import-file` checks each entry as the
-paste does, a batch at a time, and sets creatures beside SRD 5.1.
+subclass and roll table in the Homebrew editor's fields. A Fight Club 5e
+`<class>` reads its features by `<autolevel>`, an ASI at each
+`scoreImprovement` level, a `<counter>` as its feature's uses and how it
+casts from its `<slots>` (full, half or pact; the file's spells that name
+it become its own list); its optional "Martial Archetype: Champion"
+features become subclasses of their own, and a pick's options ("Fighting
+Style: Archery") are told in the feature that offers them. A `<race>`,
+`<background>` and `<feat>` read their grants from the paragraphs the
+format names (`fight-club-options-logic.ts`). 5etools inline tags become
+the words a book prints, `_copy`/`_mod` copies are resolved inside the
+file, a creature's lair group comes into its lore under "Lair Actions" and
+"Regional Effects" (where the bestiary reads a lair's options), and an
+optional feature comes as a feat (the workshop has no option lists yet).
+`/api/workshops/import-file` checks each entry as the paste does, a batch
+at a time, and sets each beside SRD 5.1: creatures by Match to SRD 5.1,
+and a spell, item, class, subclass, species, background or feat the SRD
+5.1 (or the engines, for a feat) already has under its name starts
+unticked; a kept feat runs as the published one.
 
 A checklist follows, grouped by kind with counts: every entry ticked
-except a 2024 printing of something the SRD 5.1 already has, what each
+except what the SRD 5.1 already has under its name, what each
 could not read said under it, a creature's Match to SRD 5.1 beside it, and
 one licence for the file (unknown unless the GM knows it). Entries written
 for the 2024 rules (the 2024 core books' sources, `edition: "one"`, that
