@@ -24,7 +24,11 @@ export type RollTableEntry = {
 
 export const ROLL_REF_KINDS = ["table", "monster", "item", "npc", "lore"] as const;
 export type RollRefKind = (typeof ROLL_REF_KINDS)[number];
-export type RollTableRef = { kind: RollRefKind; name: string };
+// A row that rolls another table can roll it more than once: "roll 1d4
+// times on Treasure", with or without repeats (Chartopia's AGGR, the
+// "roll twice, ignoring this result" of the books). `times` is the count as
+// written, a number or dice the engine rolls; `unique` deals different rows.
+export type RollTableRef = { kind: RollRefKind; name: string; times?: string; unique?: boolean };
 
 export const TABLE_NAME_MAX = 80;
 export const TABLE_TEXT_MAX = 300;
@@ -39,6 +43,42 @@ const WEIGHT = /^(?:x(\d{1,2})|(\d{1,2})x)\s+(.+)$/i;
 // "@table: Gems", "@monster: wolf", "@item: Potion of Healing": a row that
 // is a thing rather than a sentence.
 const REF = /^@(table|monster|item|npc|lore)\s*:\s*(.+)$/i;
+// "@table: Treasure (1d4 times)", "@table: Gems (2 times, no repeats)": the
+// count in plain words after the table's name. Read loosely here, so a count
+// the dice cannot roll is refused at save by name (timesProblem) rather than
+// read as part of the table's name.
+const TIMES = /^(.+?)\s*\(\s*([^()]{1,20}?)\s+times?\s*(,\s*no repeats\s*)?\)$/i;
+
+// The most rolls one row may ask of another table, so "100d100 times" is a
+// typo the author is told about, not a minute of the server's dice.
+export const ROW_TIMES_MAX = 20;
+const TIMES_FORM = /^(?:(\d{1,2})|(\d{1,2})?d(\d{1,3})(?:\s*([+-])\s*(\d{1,2}))?)$/i;
+
+// Why a written count cannot be rolled, or null when it can. A count is a
+// whole number or dice ("3", "1d4", "2d4+1"), and at most ROW_TIMES_MAX.
+export function timesProblem(times: string): string | null {
+  const match = TIMES_FORM.exec(times.trim());
+  if (!match) {
+    return `"${times}" is not a count the dice can roll. Write a number or dice, like 3 or 1d4.`;
+  }
+  if (match[1] !== undefined) {
+    const count = Number(match[1]);
+    return count >= 1 && count <= ROW_TIMES_MAX ? null : `A row can roll another table 1 to ${ROW_TIMES_MAX} times, not ${count}.`;
+  }
+  const count = Number(match[2] ?? 1);
+  const sides = Number(match[3]);
+  const bonus = match[5] ? Number(match[5]) * (match[4] === "-" ? -1 : 1) : 0;
+  if (count < 1 || sides < 2 || sides > 100) {
+    return `"${times}" is not a count the dice can roll. Write a number or dice, like 3 or 1d4.`;
+  }
+  if (count * sides + bonus > ROW_TIMES_MAX) {
+    return `${times} can come up more than ${ROW_TIMES_MAX}, the most times a row can roll another table.`;
+  }
+  if (count + bonus < 1) {
+    return `${times} can come up less than 1.`;
+  }
+  return null;
+}
 
 // The text of a row split into what it says and what it points at.
 export function parseRowText(raw: string): { text: string; ref?: RollTableRef } {
@@ -46,8 +86,23 @@ export function parseRowText(raw: string): { text: string; ref?: RollTableRef } 
   if (!match) {
     return { text: raw.trim().slice(0, TABLE_TEXT_MAX) };
   }
-  const name = match[2].trim().slice(0, TABLE_TEXT_MAX);
-  return { text: name, ref: { kind: match[1].toLowerCase() as RollRefKind, name } };
+  const kind = match[1].toLowerCase() as RollRefKind;
+  let name = match[2].trim().slice(0, TABLE_TEXT_MAX);
+  const times = kind === "table" ? TIMES.exec(name) : null;
+  if (!times) {
+    return { text: name, ref: { kind, name } };
+  }
+  name = times[1].trim();
+  const count = times[2].trim().toLowerCase().replace(/\s+/g, "");
+  return { text: name, ref: { kind, name, times: count, ...(times[3] ? { unique: true } : {}) } };
+}
+
+// The row's reference written back the way parseRowText reads it.
+export function refText(ref: RollTableRef): string {
+  if (!ref.times) {
+    return `@${ref.kind}: ${ref.name}`;
+  }
+  return `@${ref.kind}: ${ref.name} (${ref.times} times${ref.unique ? ", no repeats" : ""})`;
 }
 
 export function parseRollTable(raw: string): RollTableEntry[] {
@@ -97,7 +152,9 @@ export function normalizeRollEntries(raw: unknown): RollTableEntry[] {
       }
       const row = (entry ?? {}) as Partial<RollTableEntry>;
       const ref = row.ref && (ROLL_REF_KINDS as readonly string[]).includes(row.ref.kind) && typeof row.ref.name === "string" ? row.ref : null;
-      const text = ref ? `@${ref.kind}: ${ref.name}` : String(row.text ?? "");
+      const text = ref
+        ? refText({ kind: ref.kind, name: ref.name, ...(typeof ref.times === "string" ? { times: ref.times, unique: ref.unique === true } : {}) })
+        : String(row.text ?? "");
       const min = Number(row.min);
       const max = Number(row.max ?? row.min);
       const ranged = [min, max].every((value) => Number.isInteger(value) && value >= 1 && value <= 999);
@@ -162,7 +219,7 @@ export function entryForRoll(
 export function formatRollTable(entries: RollTableEntry[]): string {
   return entries
     .map((entry) => {
-      const text = entry.ref ? `@${entry.ref.kind}: ${entry.ref.name}` : entry.text;
+      const text = entry.ref ? refText(entry.ref) : entry.text;
       return entry.min === entry.max ? `${entry.min}. ${text}` : `${entry.min}-${entry.max}. ${text}`;
     })
     .join("\n");
