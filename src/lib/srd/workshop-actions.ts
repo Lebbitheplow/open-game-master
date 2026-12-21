@@ -1,6 +1,7 @@
 import { textKey } from "@/lib/language/text-logic";
-import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
+import type { FeatureAction } from "@/lib/srd/feature-actions";
 import { heldEntries, type EffectHolder, type EffectOwner } from "@/lib/srd/workshop-effects";
+import { featureActionTableOf, gearActions, type FeatureActionEntry, type FeatureActionTable } from "@/lib/srd/workshop-actions-registry";
 
 // The workshop features' actions a character holds (src/lib/srd/
 // feature-actions.ts): the table's species traits, class and subclass
@@ -12,25 +13,10 @@ import { heldEntries, type EffectHolder, type EffectOwner } from "@/lib/srd/work
 // browser is handed the same in the campaign snapshot (`featureActions`).
 // Pure and client-safe.
 
-export type FeatureActionEntry = { owner: EffectOwner; feature: string; actions: FeatureAction[] };
-// By the feature's name key (textKey).
-export type FeatureActionTable = ReadonlyMap<string, readonly FeatureActionEntry[]>;
-
-let actionsReader: ((campaignId: string) => FeatureActionTable) | null = null;
-const browserTables = new Map<string, FeatureActionTable>();
-
-export function registerFeatureActionReader(reader: (campaignId: string) => FeatureActionTable): void {
-  actionsReader = reader;
-}
-
-// The snapshot's table, as the route sends it: a plain object by name key.
-export function registerBrowserFeatureActions(table: Record<string, FeatureActionEntry[]> | null | undefined, campaignId: string): void {
-  browserTables.set(campaignId, new Map(Object.entries(table ?? {})));
-}
-
-function tableOf(campaignId: string): FeatureActionTable | null {
-  return browserTables.get(campaignId) ?? actionsReader?.(campaignId) ?? null;
-}
+// The table's actions are kept in workshop-actions-registry.ts, apart from
+// these readers, so a page that only registers them loads none of this.
+export { registerBrowserFeatureActions, registerFeatureActionReader, type FeatureActionEntry, type FeatureActionTable } from "@/lib/srd/workshop-actions-registry";
+const tableOf = featureActionTableOf;
 
 export type ActionHolder = EffectHolder & {
   equipment?: ReadonlyArray<{ name: string; equipped?: boolean; attuned?: boolean; gear?: { actions?: unknown; magic?: { requiresAttunement?: boolean } } | null }>;
@@ -71,7 +57,7 @@ export function heldFeatureActions(holder: ActionHolder): HeldAction[] {
   }
   for (const row of holder.equipment ?? []) {
     if (!itemWorks(row)) continue;
-    for (const action of readFeatureActions(row.gear?.actions)) take(action, row.name, true);
+    for (const action of gearActions(row.gear?.actions)) take(action, row.name, true);
   }
   return out;
 }

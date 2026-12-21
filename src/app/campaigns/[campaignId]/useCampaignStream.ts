@@ -56,7 +56,7 @@ import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/subclass-tables";
 import { registerBrowserTableFeats } from "@/lib/srd/feat-effects";
 import { registerBrowserFeatureEffects } from "@/lib/srd/workshop-effects";
-import { registerBrowserFeatureActions } from "@/lib/srd/workshop-actions";
+import { registerBrowserFeatureActions } from "@/lib/srd/workshop-actions-registry";
 import type { TableBreak } from "@/lib/dm/table-break-logic";
 import { timerFrom, type TableTimer } from "@/lib/dm/table-timer-logic";
 import { curtainFrom, type TableCurtain } from "@/lib/dm/table-curtain-logic";

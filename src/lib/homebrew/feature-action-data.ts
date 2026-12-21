@@ -1,5 +1,6 @@
 import { textKey } from "@/lib/language/text-logic";
-import { checkFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
+import { type FeatureAction } from "@/lib/srd/feature-actions";
+import { checkFeatureActions } from "@/lib/srd/feature-actions-check";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import creatureNames from "@/lib/srd/srd-creature-names.json";

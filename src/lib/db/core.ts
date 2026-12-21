@@ -21,6 +21,8 @@ import { featsAsRun, registerTableFeatReader } from "@/lib/srd/feat-effects";
 import { tableFeatsFrom } from "@/lib/db/table-feats";
 import { actionIndexFrom, tableFeatureActionsFrom, tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
 import { registerActionIndexReader, registerFeatureActionReader } from "@/lib/srd/workshop-actions";
+import { registerGearActionReader } from "@/lib/srd/workshop-actions-registry";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
 import { registerFeatureEffectReader } from "@/lib/srd/workshop-effects";
 import { registerWorkshopTextReader, registerWorkshopUseReader } from "@/lib/srd/workshop-uses";
 import { registerTableHazardReader } from "@/lib/srd/table-hazards";
@@ -63,6 +65,8 @@ registerFeatureActionReader((campaignId) => {
   const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
   return db ? tableFeatureActionsFrom(db, campaignId) : new Map();
 });
+// An item's actions as its gear carries them, checked whole on the server.
+registerGearActionReader(readFeatureActions);
 registerActionIndexReader((authorIds) => {
   const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
   return db ? actionIndexFrom(db, authorIds) : new Map();

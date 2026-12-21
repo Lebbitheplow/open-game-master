@@ -35,7 +35,7 @@ const { forgetTableUses } = await import("../src/lib/db/table-uses.ts");
 const { createHomebrewMonster, deleteHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
 const { describeAction } = await import("../src/lib/srd/feature-action-words.ts");
-const { checkFeatureAction } = await import("../src/lib/srd/feature-actions.ts");
+const { checkFeatureAction } = await import("../src/lib/srd/feature-actions-check.ts");
 
 async function brew(kind, name, data) {
   world.signIn(world.owner);

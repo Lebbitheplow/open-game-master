@@ -8,13 +8,8 @@ import { NumberField, SelectField } from "@/app/workshop/homebrew/fields";
 import { ActionStepFields, freshStep, stepTitle } from "@/app/workshop/homebrew/ActionStepFields";
 import { useT } from "@/lib/locale";
 import { useState } from "react";
-import {
-  ACTION_SHAPES,
-  ACTION_TRIGGER_IDS,
-  ACTION_TRIGGER_WHAT,
-  checkFeatureAction,
-  type ActionStepKind,
-} from "@/lib/srd/feature-actions";
+import { ACTION_SHAPES, ACTION_TRIGGER_IDS, ACTION_TRIGGER_WHAT, type ActionStepKind } from "@/lib/srd/feature-actions";
+import { checkFeatureAction } from "@/lib/srd/feature-actions-check";
 import { describeAction } from "@/lib/srd/feature-action-words";
 import { ACTION_PRESETS, ACTION_PRESET_IDS, presetAction, type ActionPresetId } from "@/lib/srd/feature-action-presets";
 

@@ -12,7 +12,8 @@ import { Field, addChip } from "@/app/workshop/kit";
 import type { MonsterDraft } from "@/lib/bestiary/monster-draft";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import { entryFeatureActions } from "@/lib/homebrew/feature-action-data";
-import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
+import { type FeatureAction } from "@/lib/srd/feature-actions";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
 import { featureKitRows, withFeatureKit } from "@/lib/bestiary/feature-kit";
 
 // A workshop feature's actions given to this creature (src/lib/bestiary/

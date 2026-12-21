@@ -7,7 +7,8 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { checkFeatureAction, checkFeatureActions, readFeatureActions, actionMech, actionNumbers, actionDiceProblem, actionSpellData, ACTION_ALLY_CONDITIONS, ACTION_TRIGGERS } = await import("../src/lib/srd/feature-actions.ts");
+const { actionMech, actionNumbers, actionSpellData, ACTION_ALLY_CONDITIONS, ACTION_TRIGGERS } = await import("../src/lib/srd/feature-actions.ts");
+const { checkFeatureAction, checkFeatureActions, readFeatureActions, actionDiceProblem } = await import("../src/lib/srd/feature-actions-check.ts");
 const { describeAction, actionSummary } = await import("../src/lib/srd/feature-action-words.ts");
 const { checkSpellMech } = await import("../src/lib/homebrew/spell-mech-schema.ts");
 const { conditionEffectsFor } = await import("../src/lib/srd/condition-effects.ts");

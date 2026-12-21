@@ -6,7 +6,8 @@ import { workshopClassId } from "@/lib/homebrew/class-data";
 import { SPECIES_SPEED_KEY, type EffectOwner, type FeatureEffectEntry } from "@/lib/srd/workshop-effects";
 import { poolOptionFeatureName, readPoolDef } from "@/lib/srd/workshop-pools";
 import { speciesSpeedEffects, variantSpeedEffects } from "@/lib/homebrew/species-speeds";
-import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
+import { type FeatureAction } from "@/lib/srd/feature-actions";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
 import type { FeatureActionEntry } from "@/lib/srd/workshop-actions";
 
 // The workshop features with limited uses a table plays with, by the

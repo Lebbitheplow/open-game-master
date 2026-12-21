@@ -1,4 +1,5 @@
-import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
+import { type FeatureAction } from "@/lib/srd/feature-actions";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
 import { checkSituational } from "@/lib/srd/situational-bonus";
 import { isValidExpression } from "@/lib/dice";
 import { normalizeSentience, type Sentience } from "@/lib/homebrew/sentience";

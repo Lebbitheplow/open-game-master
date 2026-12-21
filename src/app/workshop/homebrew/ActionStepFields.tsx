@@ -10,18 +10,8 @@ import { useLocale, useT } from "@/lib/locale";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
 import { SUMMONABLE } from "@/lib/homebrew/feature-action-data";
-import {
-  ACTION_ABILITIES,
-  ACTION_ALLY_CONDITIONS,
-  ACTION_DAMAGE_TYPES,
-  ACTION_ENDS,
-  ACTION_FOE_CONDITIONS,
-  ACTION_LIMITS,
-  MINUTE_ROUNDS,
-  actionDiceProblem,
-  type ActionStep,
-  type ActionStepKind,
-} from "@/lib/srd/feature-actions";
+import { ACTION_ABILITIES, ACTION_ALLY_CONDITIONS, ACTION_DAMAGE_TYPES, ACTION_ENDS, ACTION_FOE_CONDITIONS, ACTION_LIMITS, MINUTE_ROUNDS, type ActionStep, type ActionStepKind } from "@/lib/srd/feature-actions";
+import { actionDiceProblem } from "@/lib/srd/feature-actions-check";
 
 // One resolution of a workshop feature's action (src/lib/srd/
 // feature-actions.ts ActionStep): every field a pick among what the engine
