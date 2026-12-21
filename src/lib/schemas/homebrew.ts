@@ -54,6 +54,7 @@ export const magicItemEffectSchema = z.discriminatedUnion("kind", [
     proficient: z.boolean().optional(),
     unarmed: z.object({ die: z.string(), damageType: z.string() }).optional(),
   }),
+  z.object({ kind: z.literal("situational"), applies: z.enum(["attack", "damage", "save", "check", "ac"]), amount: z.string(), when: z.string() }),
 ]);
 
 // The same shapes as SrdWeapon and SrdArmor (src/lib/srd/weapons.ts,

@@ -357,6 +357,12 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   }
   // Touch of Death, chosen on the card the hit waited on and paid for only
   // now the hit stands. Flat, so a critical does not double it.
+  // A situational bonus the roller said held, to this hit's damage, of its
+  // own type: dice a critical doubles, a number it does not.
+  for (const bonus of record.situationalDamage ?? []) {
+    expression = `${expression}+${bonus.amount}`;
+    notes.push(`+${bonus.amount} damage: ${bonus.when}`);
+  }
   if (record.touchOfDeath && spendFeatureUse(campaign, sheet.id, CHANNEL_DIVINITY, "Channel Divinity: Touch of Death", "player")) {
     expression = `${expression}+${record.touchOfDeath}`;
     riders.push({ dice: "", type: "necrotic", flat: record.touchOfDeath });

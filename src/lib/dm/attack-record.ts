@@ -77,6 +77,9 @@ export type AttackRecord = PendingAttack & {
   melee?: boolean;
   // Touch of Death's necrotic, chosen on the hit (after-roll.ts).
   touchOfDeath?: number;
+  // The situational bonuses to damage the roller said held, on the card the
+  // hit waited on (src/lib/srd/situational-bonus.ts): "2" or "1d4" each.
+  situationalDamage?: Array<{ amount: string; when: string }>;
   // Destructive Wrath, chosen on the hit (after-roll.ts): its lightning and
   // thunder dice are dealt at their maximum.
   destructiveWrath?: boolean;

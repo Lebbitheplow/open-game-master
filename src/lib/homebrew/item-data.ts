@@ -1,4 +1,5 @@
 import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
+import { checkSituational } from "@/lib/srd/situational-bonus";
 import { isValidExpression } from "@/lib/dice";
 import { normalizeSentience, type Sentience } from "@/lib/homebrew/sentience";
 import type { ItemTag } from "@/lib/schemas/item-tags";
@@ -54,6 +55,8 @@ export const EFFECT_KINDS = [
   "spell_save_advantage",
   "speed",
   "weapon_rider",
+  // A bonus asked at the roll (src/lib/srd/situational-bonus.ts).
+  "situational",
 ] as const;
 export const SPEED_MODES = ["fly", "swim", "climb"] as const;
 const UNARMED_DICE = ["d4", "d6", "d8", "d10", "d12"] as const;
@@ -296,6 +299,14 @@ export function normalizeEffects(raw: unknown): MagicItemEffect[] {
         const classes = words(source.classes, 12);
         if (amount !== 0) {
           out.push({ kind: "spell_attack_bonus", amount, ...(classes.length ? { classes } : {}) });
+        }
+        break;
+      }
+      case "situational": {
+        // Asked at the roll (src/lib/srd/situational-bonus.ts); one it cannot read is dropped.
+        const bonus = checkSituational(source);
+        if (bonus) {
+          out.push(bonus);
         }
         break;
       }

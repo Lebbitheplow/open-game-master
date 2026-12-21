@@ -30,6 +30,8 @@ export const FEATURE_EFFECT_KINDS = [
   "spell_dc_bonus",
   "spell_save_advantage",
   "weapon_rider",
+  // Asked at the roll (src/lib/srd/situational-bonus.ts).
+  "situational",
 ] as const;
 
 // Whose feature it is, so a workshop copy of a published class or species

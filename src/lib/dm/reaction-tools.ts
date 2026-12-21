@@ -52,6 +52,7 @@ import { answerKey, answeredBy, attackerFoeId, cutBlow, freshLastHit, heaviestHi
 import type { RollAttacker } from "@/lib/db/rolls";
 import { opportunity, reactionSpell } from "@/lib/dm/reaction-spells";
 import { actionReaction } from "@/lib/dm/feature-action-reaction";
+import { situationalAcAnswer } from "@/lib/dm/situational-ac";
 import { mantleMove } from "@/lib/dm/ar-wbf-bard-mantle";
 import { reactionPatch, settleLastHit } from "@/lib/dm/reaction-refund";
 import { unseenRefusal } from "@/lib/dm/authored-saves";
@@ -688,6 +689,12 @@ function useReaction(
   // point could not be spent where the feat allows it.
   if (spendsNoReaction(feature)) {
     return lucky({ campaign, turn, sheet, args, sheets, sheetsById, encounter });
+  }
+  // A situational bonus to AC the player says holds: no reaction spent
+  // (src/lib/dm/situational-ac.ts).
+  const situational = situationalAcAnswer({ campaign, turn, sheet, args, sheets, sheetsById, encounter });
+  if (situational) {
+    return situational;
   }
   // A pet's own reaction (the drake's Infused Strikes) is judged by the pet,
   // and leaves its owner's reaction theirs (summon-reactions.ts).

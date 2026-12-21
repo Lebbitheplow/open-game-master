@@ -22,7 +22,7 @@ import { FEATURE_EFFECT_KINDS } from "@/lib/srd/workshop-effects";
 // same sums. Each row picks a kind and its numbers; `kinds` is what the
 // list may hold, so a feature is offered no ability score to set.
 
-const EFFECT_LABELS: Record<(typeof EFFECT_KINDS)[number], string> = {
+const EFFECT_LABELS: Record<MagicItemEffect["kind"], string> = {
   ac_bonus: "AC bonus",
   ac_unarmored: "AC bonus while unarmoured",
   save_bonus: "Saving throw bonus",
@@ -55,7 +55,7 @@ export function EffectListFields({
               onChange={(kind) => update(index, startingEffect(kind))}
             />
           </span>
-          {"amount" in effect && typeof effect.amount === "number" && effect.kind !== "increase_ability" ? (
+          {"amount" in effect && typeof effect.amount === "number" && effect.kind !== "increase_ability" && effect.kind !== "situational" ? (
             <EffectStepper
               label={t("Amount")}
               value={effect.amount}

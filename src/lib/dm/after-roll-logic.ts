@@ -47,6 +47,7 @@ import {
   amountWords,
   answers,
   fillWords,
+  kindOf,
   mostAdded,
   ownsItself,
   type AfterRollId,
@@ -55,6 +56,7 @@ import {
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { mrAttackOffers, mrCheckOffers, type MrCheck, type MrSwing } from "@/lib/dm/mt-mr-offers-logic";
 import { combatInspirationOption } from "@/lib/dm/ar-wbf-bard-dice-logic";
+import { heldSituational, situationalOptions, takenPicks } from "@/lib/srd/situational-bonus";
 
 export type { AfterRollId } from "@/lib/dm/after-roll-table";
 export { AFTER_ROLL_COUNTERS } from "@/lib/dm/after-roll-table";
@@ -70,6 +72,8 @@ export type AfterRollOption = {
   // or a saving throw"), War God's Blessing, Flash of Genius, Violent
   // Attraction. Absent: the roller's own.
   by?: string;
+  // Which of the roller's situational bonuses (src/lib/srd/situational-bonus.ts).
+  pick?: string;
 };
 
 export const DARK_ONES_OWN_LUCK = "dark_ones_own_luck";
@@ -290,10 +294,16 @@ export function afterRollOptions(
     return [];
   }
   const taken = new Set(roll.spent ?? []);
+  const kind = kindOf(roll.kind);
   return [
     ...ownOptions(sheet, { kind: roll.kind, outcome, target: { dc }, taken }, "short", undefined, roll.reactionFree !== false),
     // The rows of their own (after-roll-table.ts effect "own"), after the table's.
     ...mrCheckOffers(sheet, { kind: roll.kind, total: outcome.total, natural: outcome.natural, dc, taken, reactionFree: roll.reactionFree !== false, check: roll.check }),
+    // A bonus that holds only when something does, asked now
+    // (src/lib/srd/situational-bonus.ts).
+    ...(kind === "save" || kind === "check"
+      ? situationalOptions(heldSituational(sheet), { kind, short: dc === null ? null : dc - outcome.total, taken: takenPicks(roll.spent) }).map((option) => ({ ...option, id: "situational" as AfterRollId }))
+      : []),
   ];
 }
 
@@ -316,14 +326,19 @@ export function afterAttackOptions(
   }
   const taken = new Set(roll.spent ?? []);
   const reading: Reading = { kind: "attack", outcome, target: { ac, critRange }, taken };
+  const held = heldSituational(sheet);
   if (attackHits(outcome, ac)) {
     return [
       ...ownOptions(sheet, reading, "hit", { melee: roll.melee, weapon: roll.weapon, wrathDice: roll.wrathDice }),
       // A Valor bard's die on the hit's damage (ar-wbf-bard-dice-logic.ts).
       ...(!taken.has("combat_inspiration") ? combatInspirationOption(sheet) : []),
+      // A damage bonus that holds only when something does (situational-bonus.ts).
+      ...situationalOptions(held, { kind: "damage", short: null, taken: takenPicks(roll.spent) }).map((option) => ({ ...option, id: "situational_hit" as AfterRollId })),
     ];
   }
-  return [...ownOptions(sheet, reading, "short", undefined, roll.reactionFree !== false), ...mrAttackOffers(sheet, { total: outcome.total, natural: outcome.natural!, ac, taken }, roll.swing)];
+  // A natural 1 misses whatever is added to it.
+  const situational = outcome.natural === 1 ? [] : situationalOptions(held, { kind: "attack", short: ac - outcome.total, taken: takenPicks(roll.spent) }).map((option) => ({ ...option, id: "situational" as AfterRollId }));
+  return [...ownOptions(sheet, reading, "short", undefined, roll.reactionFree !== false), ...mrAttackOffers(sheet, { total: outcome.total, natural: outcome.natural!, ac, taken }, roll.swing), ...situational];
 }
 
 // Whether an ally's roll, as it stands, fails where a fresh d20 could still

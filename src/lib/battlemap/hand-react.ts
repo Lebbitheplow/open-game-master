@@ -11,6 +11,7 @@
 // own refusals (can-act, the cast guard's rules, the reaction budget).
 //
 // Pure; scripts/test-hand-engine.mjs drives it.
+import { heldSituational, SITUATIONAL_AC } from "@/lib/srd/situational-bonus";
 import { zoneFeetKey } from "@/lib/battlemap/zone-feet";
 import { casterStateProblem, componentProblem, focusProblem } from "@/lib/dm/cast-rules";
 import { beforeFailedSave, deflectionCastProblem } from "@/lib/dm/ar-ws-deflection-mark";
@@ -391,6 +392,22 @@ export function reactionCards(
   const rulesOf = (guidance: string) => guidance.split(". ")[0].replace(/\.?$/, ".");
 
   const mine = hits.filter((hit) => hit.characterId === sheet.id && hit.hit);
+  // A bonus to AC that holds only when something does (situational-bonus.ts):
+  // asked on each attack that hit, free, and the server says whether it turns it.
+  for (const held of heldSituational(sheet).filter((entry) => entry.bonus.applies === "ac")) {
+    for (const hit of mine.filter((entry) => entry.source === "attack" && !answered(entry, held.key))) {
+      const card = base(
+        t,
+        `situational-ac:${held.key.replace(/\s+/g, "-")}:${hit.characterId}${tail(hit)}`,
+        `+${held.bonus.amount} AC`,
+        t("{when}? {source} adds {amount} to your AC against this hit.", { when: held.bonus.when, source: held.source, amount: held.bonus.amount }),
+        "none",
+        aimedIntent({ card: "reaction", feature: SITUATIONAL_AC, variant: held.key }, hit),
+        { rules: t("Tap it only if that holds now: a swing the bonus beats misses. It costs no reaction."), ...answering(hit) },
+      );
+      cards.push({ ...card, cost: "free" });
+    }
+  }
   // Shield answers an attack, and a Magic Missile aimed at them.
   const shieldable = mine.filter((hit) => (hit.source === "attack" || hit.source === "missile") && !answered(hit, "Shield"));
   if (shieldable.length) {

@@ -5,7 +5,9 @@ import { forSeat, isErrorResponse, requireMember, steersStory } from "@/lib/camp
 import { getPendingRoll, publicPendingRoll, setPendingAttack, setPendingCombatNote, setPendingThrown } from "@/lib/db/dm-turns";
 import { getSheetById } from "@/lib/db/sheets";
 import { optionsForPending, spendAfterRoll } from "@/lib/dm/after-roll";
-import { answeredLine, bardOfHeldDie, keepD20, type ThrownRoll } from "@/lib/dm/after-roll-logic";
+import { answeredLine, bardOfHeldDie, keepD20, withBonusDie, withFlatBonus, type ThrownRoll } from "@/lib/dm/after-roll-logic";
+import { heldSituational, takenKey } from "@/lib/srd/situational-bonus";
+import { rollExpression } from "@/lib/dice";
 import { recordInspiredSuccess } from "@/lib/dm/last-save";
 import { AFTER_ROLL_IDS } from "@/lib/dm/after-roll-table";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
@@ -21,7 +23,8 @@ export const dynamic = "force-dynamic";
 
 const choiceSchema = z.union([
   // `by`: the character whose choice this is, on another character's roll.
-  z.object({ use: z.enum(AFTER_ROLL_IDS), by: z.string().min(1).max(80).optional() }),
+  // `pick`: which situational bonus (src/lib/srd/situational-bonus.ts).
+  z.object({ use: z.enum(AFTER_ROLL_IDS), by: z.string().min(1).max(80).optional(), pick: z.string().min(1).max(80).optional() }),
   // Which of a luck point's d20s counts.
   z.object({ die: z.number().int().min(0).max(20) }),
   z.object({ keep: z.literal(true) }),
@@ -135,8 +138,34 @@ export async function POST(
   }
   // Asked again: the die may have been spent, or the rest used, since the
   // card was drawn. A refusal spends nothing.
-  if (!optionsForPending(pending, thrown.outcome, thrown.spent, thrown).some((option) => option.id === choice.use && (option.by ?? null) === by)) {
+  const pick = "pick" in choice ? (choice.pick ?? null) : null;
+  const offered = optionsForPending(pending, thrown.outcome, thrown.spent, thrown).find((option) => option.id === choice.use && (option.by ?? null) === by && (option.pick ?? null) === pick);
+  if (!offered) {
     return Response.json({ error: t("That is no longer on offer for this roll.") }, { status: 409 });
+  }
+  // A situational bonus the roller says holds: free, and taken once a roll.
+  if ((choice.use === "situational" || choice.use === "situational_hit") && pick) {
+    const held = heldSituational(sheet).find((entry) => entry.key === pick);
+    if (!held) {
+      return Response.json({ error: t("That is no longer on offer for this roll.") }, { status: 409 });
+    }
+    const spent = [...(thrown.spent ?? []), takenKey(pick) as (typeof thrown.spent & object)[number]];
+    if (choice.use === "situational_hit" && pending.attack) {
+      // No die is thrown now: the hit carries the bonus when it lands (attack-swing.ts).
+      const attack = pending.attack as AttackRecord;
+      setPendingAttack(pending.id, { ...attack, situationalDamage: [...(attack.situationalDamage ?? []), { amount: held.bonus.amount, when: held.bonus.when }] });
+      return next({ spent });
+    }
+    const dice = /^(\d)d(\d+)$/.exec(held.bonus.amount);
+    let outcome = thrown.outcome;
+    if (dice) {
+      for (let at = 0; at < Number(dice[1]); at += 1) outcome = withBonusDie(outcome, { sides: Number(dice[2]), value: rollExpression(`1d${dice[2]}`).total, kept: true });
+    } else {
+      outcome = withFlatBonus(outcome, Number(held.bonus.amount));
+    }
+    const line = `${held.source}: +${held.bonus.amount}, as ${held.bonus.when}`;
+    setPendingCombatNote(pending.id, [pending.combatNote, line].filter(Boolean).join("; "));
+    return next({ outcome, spent, landing: { ...thrown.landing, status: "fallback" as const, physical: false } });
   }
   // The bard whose die this is, read before the spend takes it off the sheet.
   const bard = choice.use === "bardic" ? bardOfHeldDie(sheet) : null;

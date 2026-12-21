@@ -198,7 +198,7 @@ export function AfterRollCard({
           {myShifts.map((option) => {
             const text = afterRollText(option, t);
             return (
-              <button key={`${option.id}:${option.by}`} type="button" disabled={busy} aria-describedby={timed} title={text.note} onClick={() => void choose({ use: option.id, by: option.by })} className={OPTION}>
+              <button key={`${option.id}:${option.by}:${option.pick ?? ""}`} type="button" disabled={busy} aria-describedby={timed} title={text.note} onClick={() => void choose({ use: option.id, by: option.by, ...(option.pick ? { pick: option.pick } : {}) })} className={OPTION}>
                 {text.label}
               </button>
             );
@@ -303,12 +303,12 @@ export function AfterRollCard({
               const text = afterRollText(option, t);
               return (
                 <button
-                  key={`${option.id}:${option.by ?? ""}`}
+                  key={`${option.id}:${option.by ?? ""}:${option.pick ?? ""}`}
                   type="button"
                   disabled={busy}
                   title={text.note}
                   aria-describedby={timed}
-                  onClick={() => void choose(option.by ? { use: option.id, by: option.by } : { use: option.id })}
+                  onClick={() => void choose(option.by ? { use: option.id, by: option.by } : { use: option.id, ...(option.pick ? { pick: option.pick } : {}) })}
                   className={OPTION}
                 >
                   {text.label}
