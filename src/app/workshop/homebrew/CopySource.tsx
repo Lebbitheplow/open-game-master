@@ -13,6 +13,7 @@ import { EntryAdjustPanel } from "@/app/workshop/homebrew/EntryAdjustPanel";
 import { addChip } from "@/app/workshop/kit";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { scopeQuery, useContentScope } from "@/lib/content-scope";
 import { ADJUST_KEYS, isAdjustKind } from "@/lib/workshop/adjust-recipe-logic";
 import { sameValue } from "@/lib/workshop/merge-logic";
 
@@ -103,13 +104,16 @@ export function CopySource({ kind, draft, campaignId, onDraft }: { kind: EditorK
   const toggle = (which: "adjust" | "changes") => setOpen((current) => (current === which ? null : which));
   // An older host keeps no adjustments, so there they could not be taken off.
   const adjusts = hostOffers(useCapabilities(), "homebrewAdjust") && isAdjustKind(kind);
+  // A homebrew source is looked up on the shelf it was copied from: inside a
+  // shared workshop, the workshop's (src/lib/content-scope.tsx).
+  const scope = useContentScope();
 
   useEffect(() => {
     if (!from?.name) return;
     let live = true;
     const url = from.slug?.startsWith("homebrew:")
-      ? `/api/content/${CONTENT_KIND[kind]}/${encodeURIComponent(from.slug)}`
-      : `/api/content/${CONTENT_KIND[kind]}?${new URLSearchParams({ q: from.name, mechanics: "1", limit: "20", ...(kind === "archetype" && draft.data.classSlug ? { class: String(draft.data.classSlug) } : {}) })}`;
+      ? `/api/content/${CONTENT_KIND[kind]}/${encodeURIComponent(from.slug)}${scopeQuery(scope)}`
+      : `/api/content/${CONTENT_KIND[kind]}?${new URLSearchParams({ q: from.name, mechanics: "1", limit: "20", ...(kind === "archetype" && draft.data.classSlug ? { class: String(draft.data.classSlug) } : {}) })}${scopeQuery(scope, "&")}`;
     fetch(url)
       .then((response) => (response.ok ? response.json() : null))
       .then((body: { results?: PickerEntry[]; entry?: PickerEntry } | null) => {

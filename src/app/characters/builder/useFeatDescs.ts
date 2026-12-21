@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { contentSlug } from "@/lib/help";
-import { scopeQuery, useContentCampaign } from "@/lib/content-scope";
+import { scopeKey, scopeQuery, useContentCampaign, useContentScope } from "@/lib/content-scope";
 import { authoredFeatDesc, registerBrowserTableFeats } from "@/lib/srd/feat-effects";
 import { packFeatText } from "@/lib/srd/feat-text";
 import { registerFeatRules } from "@/lib/srd/feature-effects";
@@ -22,6 +22,10 @@ export function useFeatTexts(names: string[]): { descs: Record<string, string>; 
   // The table the character is built for: its DMs' workshop feats, read the
   // way that table reads them (src/lib/content/scope.ts).
   const campaignId = useContentCampaign();
+  // Whose shelf the text is read from: the table's, or inside a workshop a
+  // co-author edits, the workshop's (src/lib/content-scope.tsx).
+  const scope = useContentScope();
+  const shelf = scopeKey(scope);
   const [fetched, setFetched] = useState<Record<string, string>>({});
   const [prerequisites, setPrerequisites] = useState<Record<string, string>>({});
   const wanted = names
@@ -33,27 +37,27 @@ export function useFeatTexts(names: string[]): { descs: Record<string, string>; 
   // the effect used to drop every answer still on its way at that point and
   // ask again, so a sheet with several pack feats asked over and over.
   const inFlight = useRef(new Set<string>());
-  const live = useRef({ mounted: true, campaignId });
+  const live = useRef({ mounted: true, shelf });
   useEffect(() => {
-    live.current = { mounted: true, campaignId };
+    live.current = { mounted: true, shelf };
     return () => {
-      live.current = { mounted: false, campaignId };
+      live.current = { mounted: false, shelf };
     };
-  }, [campaignId]);
+  }, [shelf]);
   useEffect(() => {
     if (!key) {
       return;
     }
     for (const name of key.split("|")) {
-      const flight = `${campaignId ?? ""}|${textKey(name)}`;
+      const flight = `${shelf}|${textKey(name)}`;
       if (inFlight.current.has(flight)) {
         continue;
       }
       inFlight.current.add(flight);
       // An answer for a table the builder has since left, or after it
       // closed, is dropped.
-      const stale = () => !live.current.mounted || live.current.campaignId !== campaignId;
-      fetch(`/api/content/feats/${encodeURIComponent(contentSlug(name))}${scopeQuery(campaignId)}`)
+      const stale = () => !live.current.mounted || live.current.shelf !== shelf;
+      fetch(`/api/content/feats/${encodeURIComponent(contentSlug(name))}${scopeQuery(scope)}`)
         // An unknown feat (404) is an answer; any other refusal is not, and
         // is neither remembered nor taken to mean the table has no such feat.
         .then((response) => (response.ok ? response.json() : response.status === 404 ? null : Promise.reject(new Error(String(response.status)))))
@@ -90,6 +94,6 @@ export function useFeatTexts(names: string[]): { descs: Record<string, string>; 
         })
         .finally(() => inFlight.current.delete(flight));
     }
-  }, [key, campaignId]);
+  }, [key, campaignId, scope, shelf]);
   return { descs: fetched, prerequisites };
 }

@@ -327,20 +327,38 @@ export function tableItemEntry(campaignId: string, name: string): HomebrewEntry 
 // Whose workshop counts at a table: whoever runs it. The owner made the
 // campaign and the DM seats referee it; a player's own entries are theirs to
 // write and the table's to admit, which a DM does by keeping the entry.
+//
+// A test fight's table (kind 'playtest', src/lib/workshop/test-fight.ts)
+// plays the workshop it tests, so its authors are that workshop's: a
+// co-author who opens the test owns the table, but the creatures, items and
+// spells it fields are the workshop's shelf, the same ones the workshop's
+// editors and the fight simulator read, never the co-author's own.
+type SeatRow = { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null };
+
 export function tableAuthors(campaignId: string): string[] {
-  const row = getDatabase()
+  const db = getDatabase();
+  const row = db
     .prepare(
-      `SELECT owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
+      `SELECT kind, owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
     )
-    .get(campaignId) as
-    | { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null }
-    | undefined;
+    .get(campaignId) as (SeatRow & { kind: string | null }) | undefined;
   if (!row) {
     return [];
   }
+  const tested =
+    row.kind === "playtest"
+      ? (db
+          .prepare(
+            `SELECT w.owner_user_id, w.human_dm_user_id, w.assistant_dm_user_id
+               FROM campaign_workshops cw JOIN campaigns w ON w.id = cw.workshop_id AND w.kind = 'workshop'
+              WHERE cw.campaign_id = ? LIMIT 1`,
+          )
+          .get(campaignId) as SeatRow | undefined)
+      : undefined;
+  const seats = tested ?? row;
   return [
     ...new Set(
-      [row.owner_user_id, row.human_dm_user_id, row.assistant_dm_user_id].filter(
+      [seats.owner_user_id, seats.human_dm_user_id, seats.assistant_dm_user_id].filter(
         (id): id is string => Boolean(id),
       ),
     ),

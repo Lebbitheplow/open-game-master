@@ -43,6 +43,7 @@ import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 import { VariantTag, VariantTitle } from "@/app/workshop/VariantTitle";
 import { groupVariants } from "@/lib/workshop/variants-logic";
 import { shelfQuery, useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { scopedParams, useContentScope, type ContentScope } from "@/lib/content-scope";
 import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
 import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
 import { SaveConflict } from "@/app/workshop/coauthors/SaveConflict";
@@ -82,6 +83,8 @@ export function HomebrewPanel({
   const share = useWorkshopShare();
   const scoped = share ? shelfQuery(share.workshopId) : "";
   const scopedAnd = share ? shelfQuery(share.workshopId, "&") : "";
+  // The catalog lookups ("start from", "Make it yours") read the same shelf.
+  const contentScope = useContentScope();
   const hold = useEditingHold("homebrew", editing?.id, editing !== null);
   const [conflict, setConflict] = useState<{ savedBy: string; savedAt: string; theirs: HomebrewEntryView } | null>(null);
   // The forgotten entries (archived: off the shelf and the pickers, still
@@ -172,7 +175,7 @@ export function HomebrewPanel({
         return;
       }
       const wanted = page.crosswalk?.catalogName ?? page.page.title;
-      const rows = await catalogRows(editorKind, wanted, { book: "1" });
+      const rows = await catalogRows(editorKind, wanted, { book: "1" }, contentScope);
       if (!live) return;
       const row =
         rows?.find((entry) => entry.rulebook === pageId) ??
@@ -205,7 +208,7 @@ export function HomebrewPanel({
     if (!asked) return;
     let live = true;
     void (async () => {
-      const rows = await catalogRows(asked.kind, asked.name || asked.slug, {});
+      const rows = await catalogRows(asked.kind, asked.name || asked.slug, {}, contentScope);
       if (!live) return;
       const row = rows?.find((entry) => entry.slug === asked.slug) ?? rows?.find((entry) => textKey(entry.name) === textKey(asked.name));
       setKind(asked.kind);
@@ -636,8 +639,8 @@ export function HomebrewPanel({
 
 // The catalog's rows under a name, with what the engine runs for each, or
 // null when the server could not be asked.
-async function catalogRows(kind: EditorKind, wanted: string, extra: Record<string, string>): Promise<PickerEntry[] | null> {
-  const query = new URLSearchParams({ q: wanted, mechanics: "1", limit: "20", ...(kind === "archetype" ? { anyClass: "1" } : {}), ...extra });
+async function catalogRows(kind: EditorKind, wanted: string, extra: Record<string, string>, scope: ContentScope): Promise<PickerEntry[] | null> {
+  const query = new URLSearchParams(scopedParams({ q: wanted, mechanics: "1", limit: "20", ...(kind === "archetype" ? { anyClass: "1" } : {}), ...extra }, scope));
   const answer = await fetch(`/api/content/${CONTENT_KIND[kind]}?${query}`).catch(() => null);
   if (!answer?.ok) return null;
   const body = (await answer.json().catch(() => null)) as { results?: PickerEntry[] } | null;

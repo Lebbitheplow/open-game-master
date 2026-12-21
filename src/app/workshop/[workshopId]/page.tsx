@@ -38,6 +38,7 @@ import { useWorkshopVersions } from "@/app/workshop/[workshopId]/useWorkshopVers
 import { mayLeaveDrafts } from "@/app/workshop/unsaved";
 import { CreateChooser } from "@/app/workshop/[workshopId]/CreateChooser";
 import { WorkshopShareProvider, shelfQuery, type WorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { ContentScopeProvider } from "@/lib/content-scope";
 import type { CreateStep } from "@/lib/workshop/create-choices";
 
 // The workshop shell: a hub of system cards, or one system open.
@@ -332,6 +333,8 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
 
   return (
     <WorkshopShareProvider value={share}>
+    {/* Every picker in a shared workshop reads its shelf, the owner's (src/lib/content-scope.tsx). */}
+    <ContentScopeProvider workshopId={shared ? workshop.id : null}>
     <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
       {system ? null : (
         <WorkshopHeader
@@ -444,6 +447,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
         />
       )}
     </main>
+    </ContentScopeProvider>
     </WorkshopShareProvider>
   );
 }

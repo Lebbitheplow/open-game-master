@@ -2,7 +2,7 @@
 
 import { odmLocaleHeaders, useLocale } from "@/lib/locale";
 import { useEffect, useRef, useState } from "react";
-import { scopedParams, useContentCampaign } from "@/lib/content-scope";
+import { scopedParams, useContentScope } from "@/lib/content-scope";
 import { uniqueByName } from "./pickerRows";
 
 export type PickerEntry = {
@@ -64,7 +64,7 @@ export type PickerEntry = {
 // usable to show: a failure, or no pack and no rows), which is when a picker
 // says so instead of "nothing matched".
 export function useContentSearch(kind: string, extraParams: Record<string, string> = {}) {
-  const campaignId = useContentCampaign();
+  const scope = useContentScope();
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<PickerEntry[]>([]);
   const [open, setOpen] = useState(false);
@@ -87,7 +87,7 @@ export function useContentSearch(kind: string, extraParams: Record<string, strin
       async () => {
         setLoading(true);
         try {
-          const params = new URLSearchParams(scopedParams({ limit: trimmed ? "12" : "30", ...extraParams }, campaignId));
+          const params = new URLSearchParams(scopedParams({ limit: trimmed ? "12" : "30", ...extraParams }, scope));
           if (trimmed) {
             params.set("q", trimmed);
           }
@@ -136,7 +136,7 @@ export function useContentSearch(kind: string, extraParams: Record<string, strin
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [query, kind, campaignId, locale, JSON.stringify(extraParams)]);
+  }, [query, kind, scope, locale, JSON.stringify(extraParams)]);
 
   const unavailable = failed || (packMissing && !results.length && !query.trim());
   return { query, setQuery, results, setResults, open, setOpen, loading, unavailable, packMissing, failed, unadmitted };

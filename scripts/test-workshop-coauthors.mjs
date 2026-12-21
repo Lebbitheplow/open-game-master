@@ -308,5 +308,75 @@ await test("a WorldForge entry's save records its author, and a clash names the 
   assert.equal(read.json.edits[`world:${ref}`].username, editor.username);
 });
 
+await test("a picker in a shared workshop offers the workshop's shelf, the owner's, never the co-author's own", async () => {
+  const workshop = await shared("Saltglass Reach");
+  const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const spell = { level: 1, school: "evocation", castingTime: "1 action", range: "60 feet", duration: "Instantaneous", components: "V, S", desc: "A lance of brine.", classes: ["wizard"] };
+  const theirs = createHomebrew(owner.id, { kind: "spell", name: "Brine Lance", data: spell });
+  createHomebrew(editor.id, { kind: "spell", name: "Brine Mist", data: spell });
+  const search = (user, query) => call(user, "content/[kind]", "GET", undefined, { kind: "spells" }, query);
+  const names = (answer) => answer.json.results.filter((row) => row.source === "homebrew").map((row) => row.name).sort();
+  // Inside the workshop: the workshop's spell, as its class editor's spell picker asks.
+  const inside = await search(editor, `?q=Brine&workshop=${workshop.id}`);
+  assert.equal(inside.status, 200, JSON.stringify(inside.json));
+  assert.deepEqual(names(inside), ["Brine Lance"]);
+  assert.deepEqual(inside.json.unadmitted, [], "the co-author is writing here, so nothing of theirs is called left out");
+  // One entry by its slug, as "start from" and the ⓘ card ask.
+  const one = await call(editor, "content/[kind]/[slug]", "GET", undefined, { kind: "spells", slug: `homebrew:${theirs.id}` }, `?workshop=${workshop.id}`);
+  assert.equal(one.status, 200);
+  assert.equal(one.json.entry.name, "Brine Lance");
+  // Outside it, the co-author's own shelf, as before.
+  assert.deepEqual(names(await search(editor, "?q=Brine")), ["Brine Mist"]);
+  // The owner reads their own shelf either way.
+  assert.deepEqual(names(await search(owner, `?q=Brine&workshop=${workshop.id}`)), ["Brine Lance"]);
+  // Somebody the workshop is not shared with is refused, never shown its shelf.
+  assert.equal((await search(stranger, `?q=Brine&workshop=${workshop.id}`)).status, 404);
+  // The bestiary shelf too: a creature picker in the workshop finds the owner's.
+  await call(owner, "campaigns/[campaignId]/dm/bestiary", "POST", { from: "cr", name: "Reef Stalker", cr: 2 }, { campaignId: workshop.id });
+  const beasts = await call(editor, "content/[kind]", "GET", undefined, { kind: "monsters" }, `?q=Reef&workshop=${workshop.id}`);
+  assert.ok(beasts.json.results.some((row) => row.name === "Reef Stalker"), JSON.stringify(beasts.json.results.map((row) => row.name)));
+  // The client sends that scope from every picker inside a shared workshop.
+  const scope = await import("../src/lib/content-scope.tsx");
+  assert.deepEqual(scope.scopedParams({ q: "Brine" }, { workshop: workshop.id }), { q: "Brine", workshop: workshop.id });
+  assert.equal(scope.scopeQuery({ workshop: "w 1" }, "&"), "&workshop=w%201");
+  assert.equal(scope.scopeQuery("c1"), "?campaign=c1", "a bare id is still a table");
+  assert.equal(scope.scopeKey(null), "library");
+  assert.notEqual(scope.scopeKey({ workshop: "x" }), scope.scopeKey("x"), "a workshop's answers are never a table's");
+});
+
+await test("a test fight a co-author starts fields the workshop's creature, not the co-author's own of that name", async () => {
+  const workshop = await shared("The Tidal Vault");
+  // The co-author has a creature of the same name on their own shelf, much tougher.
+  const own = createWorkshop(editor.id, { title: "My Own Prep" });
+  const mine = await call(editor, "campaigns/[campaignId]/dm/bestiary", "POST", { from: "cr", name: "Vault Warden", cr: 9 }, { campaignId: own.id });
+  assert.equal(mine.status, 201, JSON.stringify(mine.json));
+  const made = await call(editor, "campaigns/[campaignId]/dm/bestiary", "POST", { from: "cr", name: "Vault Warden", cr: 1 }, { campaignId: workshop.id });
+  assert.equal(made.status, 201, JSON.stringify(made.json));
+  const workshopWarden = made.json.monster;
+  assert.notEqual(workshopWarden.slug, mine.json.monster.slug);
+  // The simulator reads the workshop's creature for its foes.
+  const sim = await call(editor, "workshops/[workshopId]/fight-sim", "POST", { creature: { monster: "Vault Warden", count: 1 } }, { workshopId: workshop.id });
+  assert.equal(sim.status, 200, JSON.stringify(sim.json));
+  // The test table: owned by the co-author who opened it, playing the workshop's shelf.
+  const opened = await call(editor, "workshops/[workshopId]/test-fight", "POST", { creature: { monster: "Vault Warden", count: 1 }, party: { kind: "stand-ins" }, runner: "person" }, { workshopId: workshop.id });
+  assert.equal(opened.status, 200, JSON.stringify(opened.json));
+  const { getActiveEncounter, listEnemies } = await import("../src/lib/db/encounters.ts");
+  const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
+  const { tableAuthors } = await import("../src/lib/db/homebrew.ts");
+  const { spellAuthorsFor } = await import("../src/lib/dm/spell-authors.ts");
+  const table = getCampaignById(opened.json.campaignId);
+  assert.equal(table.ownerUserId, editor.id, "the test is the co-author's own table");
+  assert.deepEqual(tableAuthors(table.id), [owner.id], "its shelf is the workshop's");
+  assert.deepEqual(spellAuthorsFor(table), [owner.id]);
+  const enemies = listEnemies(getActiveEncounter(table.id).id);
+  assert.deepEqual(enemies.map((enemy) => enemy.slug), [workshopWarden.slug], "the workshop's Vault Warden, not the co-author's");
+  // The owner's own test reads their shelf, as it always did.
+  const ownerTest = await call(owner, "workshops/[workshopId]/test-fight", "POST", { creature: { monster: "Vault Warden", count: 1 }, party: { kind: "stand-ins" }, runner: "person" }, { workshopId: workshop.id });
+  assert.equal(ownerTest.status, 200, JSON.stringify(ownerTest.json));
+  assert.deepEqual(tableAuthors(ownerTest.json.campaignId), [owner.id]);
+  // An ordinary table keeps whoever runs it.
+  assert.deepEqual(tableAuthors(own.id), [editor.id]);
+});
+
 world.close();
 finish();

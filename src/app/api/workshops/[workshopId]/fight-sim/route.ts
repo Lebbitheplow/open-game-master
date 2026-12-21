@@ -29,8 +29,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
   const { templateId, creature, party, condition } = parsed.data;
   const outcome = simulateWorkshopFight({
     workshop,
-    // The creatures and pregens it fields are the owner's shelf, for a co-author too.
-    userId: workshop.ownerUserId,
+    // The asker's own library, which the sheet offers heroes and allies
+    // from. The foes are read through the workshop's authors
+    // (spellAuthorsFor(workshop)), its owner's shelf, for a co-author too.
+    userId: user.id,
     fight: creature ? { creature } : { templateId: templateId ?? "" },
     party: party ?? { kind: "stand-ins" },
     condition: condition ?? "fresh",
