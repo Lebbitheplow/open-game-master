@@ -1408,7 +1408,7 @@
     "lib/bestiary/regional-logic.ts#toLowerCase": [["key",1,"a fading's dice expression"]],
     "lib/bestiary/regional-logic.ts#\\b": [["english-source",12,"stat-block text: a book's or a pack row's Regional Effects heading and its fading sentence (\"fade over the course of 1d10 days\")"]],
     "lib/bestiary/regional-logic.ts#re-word": [["english-source",4,"stat-block text: a book's or a pack row's Regional Effects heading and its fading sentence (\"fade over the course of 1d10 days\")"]],
-    "app/workshop/bestiary/PhaseFields.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/workshop/bestiary/PhaseFields.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["key",2,"the phase's spellcasting picker's own values (same, new, none)"]],
     "lib/bestiary/block-fields.ts#str-eq": [["key",4,"movement modes and a pack document's slug"]],
     "lib/bestiary/block-fields.ts#str-key": [["english-source",1,"content-pack stat block text (Open5e rows), parsed when a pack row becomes a stored block"]],
     "lib/bestiary/block-fields.ts#str-list": [["english-source",1,"content-pack stat block text (Open5e rows), parsed when a pack row becomes a stored block"]],
