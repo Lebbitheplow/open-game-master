@@ -27,6 +27,19 @@ export const FACTION_ADJUDICATIONS: CatalogEntry[] = [
       { name: "secret", label: "GM only for now", kind: "boolean" },
     ],
   },
+  {
+    name: "story_mark",
+    label: "Mark a clue, secret or clock",
+    category: "story",
+    summary: "Records a clue the party was given, a secret they worked out, or a progress clock that moved.",
+    fields: [
+      { name: "clue", label: "Clue given (its words)", kind: "text" },
+      { name: "learned", label: "Secret learned (its title)", kind: "text" },
+      { name: "clock", label: "Clock moved (its name)", kind: "text" },
+      { name: "by", label: "Segments", kind: "number", help: "Default 1; a negative number sets the clock back." },
+      { name: "why", label: "What happened", kind: "text" },
+    ],
+  },
 ];
 
 export const BINDER_ADJUDICATIONS: CatalogEntry[] = [

@@ -28,6 +28,9 @@ export const TABLE_GLYPH = "tab-session";
 export const SUBTAB_GLYPHS: Record<string, string> = {
   story: "tab-story",
   quests: "tab-quests",
+  secrets: "ui-key",
+  // The gong, not Timeline's hourglass, so the two read apart side by side.
+  clocks: "cue-gong",
   timeline: "tab-timeline",
   facts: "tab-facts",
   log: "tab-log",

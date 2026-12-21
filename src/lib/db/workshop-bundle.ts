@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { writeBundleStory } from "@/lib/db/workshop-bundle-story";
 import { arrivingSpeciesPictures, withLandedPictures } from "@/lib/db/species-picture-travel";
 import { markPrivateSource, markShelfArrivals } from "@/lib/db/private-sources";
 import { createHash } from "node:crypto";
@@ -601,6 +602,9 @@ function writeBundleRows(
         );
       }
     }
+    // The board's clues and the clocks, which point into the board and the
+    // factions (src/lib/db/workshop-bundle-story.ts).
+    copied += writeBundleStory(workshop.id, bundle, { beats: beatIds, npcs: ids.npcs, locations: ids.locations, factions: ids.factions });
 
     if (bundle.overworld && insertBundleOverworld(workshop.id, bundle.overworld, ids.locations, regionBackdrop, now)) {
       copied += 1;

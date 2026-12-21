@@ -60,6 +60,7 @@ import {
   handleTickObjective,
 } from "@/lib/dm/binder-tools";
 import { handleAdjustReputation, handleFactionNote } from "@/lib/dm/faction-tools";
+import { handleStoryMark } from "@/lib/dm/story-tool";
 import { handleBuyItem, handleHaggle, handleOpenShop, handleSellItem } from "@/lib/dm/shop-tools";
 import { handleGenerateSettlement } from "@/lib/dm/settlement-tools";
 import {
@@ -351,6 +352,8 @@ function engineCall(
       return handleHaggle(campaign, rawArguments);
     case "faction_note":
       return handleFactionNote(campaign, rawArguments);
+    case "story_mark":
+      return handleStoryMark(campaign, rawArguments);
     case "party_stash":
       return handlePartyStash(campaign, rawArguments, sheets, sheetsById);
     case "set_effect":

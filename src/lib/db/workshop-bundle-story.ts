@@ -1,0 +1,86 @@
+import { insertStoryClock, listStoryClocks } from "@/lib/db/story-clocks";
+import { insertStoryClue, listStoryClues } from "@/lib/db/story-clues";
+import { normalizeClock } from "@/lib/story/clocks-logic";
+import type { WorkshopBundle } from "@/lib/workshop/bundle-schema";
+
+// A workshop's clues and clocks, out to a bundle and in from one. Split from
+// workshop-bundle-export.ts and workshop-bundle.ts, which are past their size,
+// the way the themes and the realms were.
+//
+// Out: every pick becomes an index into the bundle's own arrays (the board,
+// the cast, the places, the factions), so it lands on the row that index
+// becomes on the other side. A clock's history travels whole: how a clock got
+// to where it is is part of what the author shares. A clue's delivery does
+// not travel, because a workshop is prep and nothing in it was given to
+// anybody.
+
+type IndexOf = (id: string) => number | null;
+
+export function storyForBundle(
+  workshopId: string,
+  index: { beat: IndexOf; npc: IndexOf; location: IndexOf; faction: IndexOf },
+): Pick<WorkshopBundle, "clues" | "clocks"> {
+  const clues = listStoryClues(workshopId).map((clue) => ({
+    revelation: clue.revelationId ? index.beat(clue.revelationId) : null,
+    text: clue.text,
+    target: clue.target
+      ? {
+          kind: clue.target.kind,
+          index: clue.target.kind === "item" ? null : index[clue.target.kind](clue.target.id),
+          name: clue.target.name,
+        }
+      : null,
+  }));
+  const clocks = listStoryClocks(workshopId).map((clock) => ({
+    name: clock.name,
+    segments: clock.segments,
+    filled: clock.filled,
+    attach: {
+      kind: clock.attachKind,
+      index: clock.attachKind === "faction" ? index.faction(clock.attachId) : clock.attachKind === "quest" ? index.beat(clock.attachId) : null,
+    },
+    fills: clock.fills,
+    pace: clock.pace,
+    history: clock.history,
+  }));
+  return { clues, clocks };
+}
+
+// In: each index read back through the ids the import gave the rows. A pick
+// whose index named nothing that arrived is dropped, and the clue or clock
+// kept, which is what the board does with a card's broken link.
+export function writeBundleStory(
+  workshopId: string,
+  bundle: Pick<WorkshopBundle, "clues" | "clocks">,
+  ids: { beats: string[]; npcs: string[]; locations: string[]; factions: string[] },
+): number {
+  const at = (list: string[], index: number | null) => (index === null ? "" : list[index] ?? "");
+  let written = 0;
+  for (const clue of bundle.clues ?? []) {
+    const target = clue.target
+      ? clue.target.kind === "item"
+        ? clue.target.name
+          ? { kind: "item" as const, id: clue.target.name, name: clue.target.name }
+          : null
+        : (() => {
+            const list = clue.target.kind === "npc" ? ids.npcs : clue.target.kind === "location" ? ids.locations : ids.factions;
+            const id = at(list, clue.target.index);
+            return id ? { kind: clue.target.kind, id, name: clue.target.name } : null;
+          })()
+      : null;
+    const made = insertStoryClue(workshopId, { revelationId: at(ids.beats, clue.revelation), text: clue.text, target });
+    if (!("error" in made)) written += 1;
+  }
+  const now = new Date().toISOString();
+  for (const raw of bundle.clocks ?? []) {
+    const attachId = raw.attach.kind === "faction" ? at(ids.factions, raw.attach.index) : raw.attach.kind === "quest" ? at(ids.beats, raw.attach.index) : "";
+    const clock = normalizeClock(
+      { ...raw, attachKind: attachId ? raw.attach.kind : "threat", attachId, filledAt: raw.filled >= raw.segments ? now : null },
+      now,
+    );
+    if (!clock) continue;
+    const made = insertStoryClock(workshopId, clock);
+    if (!("error" in made)) written += 1;
+  }
+  return written;
+}

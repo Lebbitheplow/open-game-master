@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
 import { privateMarkOf } from "@/lib/provenance/provenance-logic";
 import { createHash } from "node:crypto";
@@ -198,6 +199,15 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   workshop_beats: {
     carried: ["kind", "title", "body", "links_json", "edges_json", "routes_json", "x", "y"],
     left: { ...IDENTITY },
+  },
+  // src/lib/db/workshop-bundle-story.ts
+  story_clues: {
+    carried: ["revelation_id", "text", "target_kind", "target_id", "target_name"],
+    left: { ...IDENTITY, delivered_at: "giving a clue is play, and a workshop is prep", delivered_how: "giving a clue is play", sort: "the order they arrive in" },
+  },
+  story_clocks: {
+    carried: ["name", "segments", "filled", "attach_kind", "attach_id", "fills", "pace", "history_json"],
+    left: { ...IDENTITY, carry: "days toward a weekly tick are the source's own calendar", filled_at: "the moment of import, for a clock that arrives full", sort: "the order they arrive in" },
   },
   overworld_maps: {
     carried: ["seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
@@ -527,6 +537,8 @@ export function exportWorkshopBundle(
       };
     }),
     storyboard: [],
+    clues: [],
+    clocks: [],
     // The shelf: hand-built monsters, and items, spells and options, so a
     // prepared encounter or a pregen that names one finds it on the other
     // side; the whole shelf, or only what this workshop uses
@@ -647,6 +659,17 @@ export function exportWorkshopBundle(
       ref: refFor(workshopId, "beats", str(row.id)),
     };
   });
+  // The clues and clocks after the board, since they point into it.
+  const factionIndex = indexOf(factionRows);
+  Object.assign(
+    bundle,
+    storyForBundle(workshopId, {
+      beat: (id) => indexById.get(id) ?? null,
+      npc: (id) => at(npcIndex, id),
+      location: (id) => at(locationIndex, id),
+      faction: (id) => at(factionIndex, id),
+    }),
+  );
 
   return { bundle, skippedImages: budget.skipped, shelf: shelf.report };
 }

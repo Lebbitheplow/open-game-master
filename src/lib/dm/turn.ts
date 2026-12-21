@@ -312,6 +312,7 @@ import { disguiseNote } from "@/lib/dm/reveal-tools";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
 import { countPrepCards } from "@/lib/db/prep-cards";
+import { storyMarkTool, storyPrepHeld } from "@/lib/dm/story-tool";
 import { handleWriteCampaignNote, writeCampaignNoteTool } from "@/lib/dm/note-tools";
 import { buildTurnRetrieval, probeStoryWindow } from "@/lib/dm/context-retrieval";
 import { compactionEvicted, estimateTokens, promptWindowTokens, type ContextTrace } from "@/lib/dm/context-budget";
@@ -468,6 +469,7 @@ export const TURN_RUN_NAMES: ReadonlySet<string> = new Set<string>([
   "recall_story",
   "search_lore",
   "read_card",
+  "story_mark",
   "write_campaign_note",
   "send_whisper",
   ...CHECK_TOOL_NAMES,
@@ -2060,6 +2062,14 @@ function turnToolDefinitions(
   leanTools: boolean,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
+  // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
+  // between fights, only on a table that has any, and not on the trimmed
+  // set, which had 2 tokens to spare on the busiest table
+  // (scripts/test-enforce-sweep-modelio-schema.mjs, every-family-scares-
+  // story). There, as complete_beat in a trimmed fight, story_mark still runs
+  // when called by name, a filled clock still reaches the arc as a planned
+  // moment, and days still move the clocks that run with time.
+  const storyTools = !inEncounter && !leanTools && storyPrepHeld(campaign.id);
   const tools = [
     requestRollTool,
     requestPlayerInputTool,
@@ -2079,8 +2089,10 @@ function turnToolDefinitions(
     recordEventTool,
     ...(isStageEnabled(campaign.gameSettings.stages, "recall") ? [recallStoryTool] : []),
     searchLoreTool,
-    // Only a campaign with prep cards can answer it (issue #301).
-    ...(countPrepCards(campaign.id) ? [readCardTool] : []),
+    // Only a campaign with prep cards can answer it (issue #301), or one
+    // the GM's clues and clocks are offered at (below), which it lists.
+    ...(countPrepCards(campaign.id) || storyTools ? [readCardTool] : []),
+    ...(storyTools ? [storyMarkTool] : []),
     writeCampaignNoteTool,
     sendWhisperTool,
     // A beat is closed and a picture painted between rounds: the trimmed set

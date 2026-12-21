@@ -119,6 +119,13 @@ export function pickBundleKinds(bundle: WorkshopBundle, kinds: string[]): Worksh
       picked[kind] = [];
     }
   }
+  if (!wanted.has("storyboard")) {
+    // Clues point into the board, and a quest's or threat's clock is the
+    // board's story: they go where it goes. A faction's clock goes with the
+    // faction, which always travels.
+    picked.clues = [];
+    picked.clocks = (bundle.clocks ?? []).filter((clock) => clock.attach.kind === "faction");
+  }
   if (!wanted.has("rules")) {
     picked.houseRulesText = "";
   }

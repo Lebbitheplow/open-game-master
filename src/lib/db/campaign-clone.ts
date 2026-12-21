@@ -2,6 +2,7 @@ import { keepThemeOrigins } from "@/lib/db/custom-themes";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { copyPrivateSource } from "@/lib/db/private-sources";
 import { copyPrepCards } from "@/lib/db/prep-cards";
+import { cloneStoryPrep } from "@/lib/db/story-import";
 import { copyQuests } from "@/lib/db/quests";
 import { createCampaign, listCampaignsForUser, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
 import { customThemeChoice, customThemeIdOf, isCustomThemeChoice } from "@/lib/custom-themes/client";
@@ -161,6 +162,10 @@ export function cloneCampaign(
       ? copyBeats(source.id, created.id, result.idMap, inCommon) +
         (copyPackDraft(source.id, created.id) ? 1 : 0)
       : 0);
+
+  // The clues and clocks, after the board and the factions they point at
+  // (src/lib/db/story-import.ts).
+  cloneStoryPrep({ sourceId: source.id, campaignId: created.id, workshop: source.kind === "workshop", idMap: result.idMap });
 
   // A copy of a workshop imported from a book stays as private as it.
   copyPrivateSource(source.id, created.id);

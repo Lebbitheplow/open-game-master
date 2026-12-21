@@ -1007,7 +1007,7 @@ const NO_ROW = {
   pass_time: "the clock", roll_treasure: "the GM's treasure dice", check_notice: "passive scores, no dice: check_notice.active is its row", set_npc: "a person", npc_state: "an NPC's body, no dice", npc_reaction: "the person's 2d6",
   romance_advance: "a courtship stage", relationship_end: "ends a bond", relationship_scheme: "an NPC's scheme", request_player_input: "a question",
   send_whisper: "a whisper", record_event: "the chronicle", complete_beat: "the arc", write_campaign_note: "a note", recall_story: "memory", search_lore: "lore",
-  read_card: "prep", generate_image: "a picture", set_ambience: "sound", show_title: "a title", play_sting: "sound", show_handout: "a handout", dismiss_handout: "a handout",
+  read_card: "prep", story_mark: "the GM's clues and clocks; no die", generate_image: "a picture", set_ambience: "sound", show_title: "a title", play_sting: "sound", show_handout: "a handout", dismiss_handout: "a handout",
   set_quest: "a quest", tick_objective: "a quest", adjust_reputation: "a faction", faction_note: "a faction", generate_settlement: "a town", open_shop: "a shop",
   set_lifestyle: "a lifestyle", move_token: "a token: opportunity.enemy_walks_off is its row", enemy_attack: "the creature's dice: enemy_attack.rider_save is its row",
 };

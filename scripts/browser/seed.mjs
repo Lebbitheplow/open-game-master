@@ -1390,6 +1390,51 @@ const gmTools = {};
   }
 }
 
+// A table the lead runs, with the GM's prep on it (scenario story-prep):
+// a hidden card the story waits on with one clue, a faction with a clock
+// half full, and a quest with a clock of its own. One per viewport, since
+// the scenario fills a clock and gives a clue.
+const storyPrep = {};
+{
+  const { insertBeat } = await import("../../src/lib/db/workshop-beats.ts");
+  const { insertStoryClue } = await import("../../src/lib/db/story-clues.ts");
+  const { insertStoryClock } = await import("../../src/lib/db/story-clocks.ts");
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { insertQuest } = await import("../../src/lib/db/quests.ts");
+  const { getDatabase: storyDb } = await import("../../src/lib/db/core.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Story Prep Table (${viewport})`,
+      description: "A table its GM prepared with secrets, clues and clocks.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the story prep table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "rogue", level: 2 }));
+    const card = (kind, title) => {
+      const made = insertBeat(table.id, { kind, title, body: "", links: {}, edges: [], routes: {}, x: 0, y: 0 });
+      if ("error" in made) throw new Error(made.error);
+      return made;
+    };
+    const secret = card("secret", "The reeve sold the miller's daughter");
+    const confront = card("event", "Confront the reeve");
+    storyDb().prepare(`UPDATE workshop_beats SET edges_json = ? WHERE id = ?`).run(JSON.stringify([confront.id]), secret.id);
+    insertStoryClue(table.id, { revelationId: secret.id, text: "A torn page in the reeve's ledger", target: null });
+    const cult = insertFaction(table.id, { name: "The River Cult", goal: "Wake the drowned god" });
+    const quest = insertQuest({ campaignId: table.id, title: "Find the miller's daughter" });
+    const ritual = insertStoryClock(table.id, { name: "The ritual at the weir", segments: 4, attachKind: "faction", attachId: cult.id, fills: "the dead rise in the churchyard.", pace: "manual", filled: 2 });
+    insertStoryClock(table.id, { name: "The trail goes cold", segments: 6, attachKind: "quest", attachId: quest.id, fills: "she is taken downriver.", pace: "day" });
+    storyPrep[viewport] = { id: table.id, secret: secret.id, ritual: ritual.id };
+  }
+}
+
 // A fight opened from farther off than any board holds, per viewport (issue
 // 741): it threw after the map was written and left a black board.
 const longOpening = {};
@@ -5636,6 +5681,7 @@ const ids = {
   spotlightTables,
   directed,
   gmTools,
+  storyPrep,
   longOpening,
   fightInBuilding,
   enemyTurns,
@@ -5762,6 +5808,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(storyPrep).map(([viewport, table]) => [table.id, `Story Prep Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),

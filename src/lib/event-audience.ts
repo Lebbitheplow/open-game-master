@@ -154,6 +154,13 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // the workshop's tools to refetch. Only the kinds travel, and only to DM
   // seats, like world_updated.
   records_changed: { kind: "dm", right: "secretStory" },
+  // The GM's clues and progress clocks (src/lib/dm/story-progress.ts):
+  // contentless pings for the panels that show them, and the notice that a
+  // clock filled, whose sentence is a spoiler until it happens. A clue the
+  // party is given reaches them as a chronicle line, not through these.
+  story_clues_updated: { kind: "dm", right: "secretStory" },
+  story_clocks_updated: { kind: "dm", right: "secretStory" },
+  story_clock_filled: { kind: "dm", right: "secretStory" },
   pins_updated: TABLE,
   npc_updated: TABLE,
   location_updated: TABLE,

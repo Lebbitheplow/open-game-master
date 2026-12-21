@@ -117,5 +117,8 @@ export function updateFaction(factionId: string, patch: Partial<FactionInput>): 
 export function deleteFaction(factionId: string): void {
   const db = getDatabase();
   db.prepare(`UPDATE npcs SET faction_id = '' WHERE faction_id = ?`).run(factionId);
+  // Its clocks stay, as threats of their own: a clock half-filled by play
+  // is the table's history.
+  db.prepare(`UPDATE story_clocks SET attach_kind = 'threat', attach_id = '' WHERE attach_kind = 'faction' AND attach_id = ?`).run(factionId);
   db.prepare(`DELETE FROM factions WHERE id = ?`).run(factionId);
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { AttachedClocks, useStoryClocks } from "./AttachedClocks";
 import { EmptyState } from "@/components/EmptyState";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -66,10 +67,13 @@ export function FactionsPanel({
   openId,
   onWorldEntry,
   workshop = false,
+  storyVersion = 0,
 }: {
   campaignId: string;
   steersStory: boolean;
   refreshKey?: number;
+  // Bumped when the GM's clocks change, so each faction's clocks read again.
+  storyVersion?: number;
   // In the workshop only (src/app/workshop/world/WorldEntryLink.tsx): the
   // record to open on arrival, and the way to its WorldForge entry.
   openId?: string | null;
@@ -90,6 +94,9 @@ export function FactionsPanel({
   // A refused list is shown in the server's words, never as "no factions
   // yet" (issue 140); the rows stay up when a later read fails.
   const { loaded, loadError, settle } = useLoadStatus();
+  // Each faction's progress clocks, for whoever steers the story.
+  const [clockReads, setClockReads] = useState(0);
+  const clocks = useStoryClocks(campaignId, storyVersion + clockReads, steersStory);
 
   useEffect(() => {
     let cancelled = false;
@@ -333,6 +340,17 @@ export function FactionsPanel({
                   ) : null}
                   {faction.members.length ? (
                     <p className="reveal mt-1 text-[11px] text-stone-500">Members: {faction.members.map((member) => member.name).join(", ")}</p>
+                  ) : null}
+                  {clocks ? (
+                    <AttachedClocks
+                      campaignId={campaignId}
+                      clocks={clocks}
+                      filter={{ kind: "faction", id: faction.id }}
+                      name={faction.name}
+                      workshop={workshop}
+                      refreshKey={storyVersion}
+                      onChanged={() => setClockReads((current) => current + 1)}
+                    />
                   ) : null}
                 </div>
                 {steersStory ? (

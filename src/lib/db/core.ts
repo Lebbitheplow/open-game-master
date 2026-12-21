@@ -971,6 +971,64 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_factions ON factions(campaign_id, name);
 
+    -- Secrets and clues (src/lib/story/clues-logic.ts): a clue the
+    -- storyteller may give from wherever the party is, pointing at the
+    -- "Something hidden" card it reveals. The same rows serve a workshop
+    -- (prep, never delivered) and a campaign (delivered_at set when the
+    -- party has it). revelation_id is a storyboard card id: a beat in this
+    -- board, or the source card a prep card keeps (campaign_prep_cards).
+    CREATE TABLE IF NOT EXISTS story_clues (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      revelation_id TEXT NOT NULL DEFAULT '',
+      text TEXT NOT NULL,
+      target_kind TEXT NOT NULL DEFAULT '',
+      target_id TEXT NOT NULL DEFAULT '',
+      target_name TEXT NOT NULL DEFAULT '',
+      delivered_at TEXT,
+      delivered_how TEXT NOT NULL DEFAULT '',
+      sort INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_story_clues ON story_clues(campaign_id, revelation_id);
+
+    -- The revelations a campaign's party has learned, by card id, with the
+    -- title as it read then, so the chronicle and the next-session page can
+    -- still name one whose card was since edited away.
+    CREATE TABLE IF NOT EXISTS story_learned (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      revelation_id TEXT NOT NULL,
+      title TEXT NOT NULL DEFAULT '',
+      learned_how TEXT NOT NULL DEFAULT '',
+      learned_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, revelation_id)
+    );
+
+    -- Progress clocks (src/lib/story/clocks-logic.ts): a named circle of
+    -- segments that fills as a faction, quest or threat moves on. In a
+    -- workshop attach_id is a faction row or a "reason to go" card; in a
+    -- campaign it is a faction row or a quest. history_json is the clock's
+    -- own record of every move, which travels with it in a bundle.
+    CREATE TABLE IF NOT EXISTS story_clocks (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      segments INTEGER NOT NULL DEFAULT 6,
+      filled INTEGER NOT NULL DEFAULT 0,
+      attach_kind TEXT NOT NULL DEFAULT 'threat',
+      attach_id TEXT NOT NULL DEFAULT '',
+      fills TEXT NOT NULL DEFAULT '',
+      pace TEXT NOT NULL DEFAULT 'day',
+      carry INTEGER NOT NULL DEFAULT 0,
+      history_json TEXT NOT NULL DEFAULT '[]',
+      filled_at TEXT,
+      sort INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_story_clocks ON story_clocks(campaign_id, attach_kind);
+
     -- House-rules chunks: campaigns.house_rules_text split into retrievable
     -- pieces (src/lib/dm/rules-logic.ts). Rechunked on every save; enabled and
     -- pinned flags survive by fuzzy match. Pinned chunks always reach the
