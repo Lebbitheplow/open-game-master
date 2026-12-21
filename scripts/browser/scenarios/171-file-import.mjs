@@ -12,7 +12,10 @@
 //   - The ticks go on to the bundle preview, and importing makes a workshop
 //     whose shelf entries say they were converted from 5etools JSON, under
 //     the licence picked, with the unticked kind left behind.
-//   - A Fight Club 5e compendium opens its own checklist, and Cancel closes it.
+//   - A Fight Club 5e compendium opens its own checklist with its classes,
+//     their subclasses, species, backgrounds and feats: the SRD 5.1's own
+//     class, subclass, species, background and feat start unticked and say
+//     so, a class says where its pick's options went, and Cancel closes it.
 import fs from "node:fs";
 import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
@@ -117,6 +120,22 @@ export default {
     await door.locator('input[type="file"]').setInputFiles({ name: `compendium-${stamp}.xml`, mimeType: "text/xml", buffer: fixture("fight-club.xml") });
     await eventually(async () => /Silt Crab/.test((await review.textContent().catch(() => "")) ?? ""), { timeoutMs: 30_000, label: "the compendium's checklist" });
     check(/Fight Club 5e XML/.test((await review.textContent()) ?? ""), "the checklist does not name the format");
+    await eventually(async () => /^Review \d+ entries$/.test(((await next.textContent()) ?? "").trim()) && (await next.isEnabled()), { timeoutMs: 60_000, label: "every compendium entry checked" });
+    for (const kind of ["class", "archetype", "race", "background", "feat"]) {
+      check((await review.locator(`[data-testid="file-import-group-${kind}"]`).count()) === 1, `the compendium has no ${kind} group`);
+    }
+    for (const name of ["Fighter", "Champion", "Dwarf (Hill)", "Acolyte", "Grappler Variant"]) {
+      const tick = review.getByRole("checkbox", { name: `Import ${name}`, exact: true });
+      check((await tick.getAttribute("aria-checked")) === "false", `${name}, the SRD's own, starts ticked`);
+    }
+    check(/already has the class Fighter/.test((await review.textContent()) ?? ""), "the SRD 5.1 class is not named beside the file's");
+    check((await review.getByRole("checkbox", { name: "Import Tidewarden", exact: true }).getAttribute("aria-checked")) === "true", "the file's own class starts unticked");
+    check(/Fighting Style options/.test((await row("Tidewarden").textContent()) ?? ""), "a class does not say where its pick's options went");
+    check(/subclass of Tidewarden/.test((await row("Oath of the Reef").textContent()) ?? ""), "a subclass does not name its class");
+    check(/swim speed/.test((await row("Mudscale").textContent()) ?? ""), "a species does not say the movement it could not keep");
+    await review.locator('[data-testid="file-import-group-class"]').scrollIntoViewIfNeeded();
+    await untilStill(page).catch(() => undefined);
+    await t.shot("file-import-compendium-options");
     await t.tap(review.getByRole("button", { name: /^Cancel$/ }));
     await eventually(async () => (await page.locator('[data-testid="file-import-review"]').count()) === 0, { label: "the checklist closed" });
 

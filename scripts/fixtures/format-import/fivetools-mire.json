@@ -56,6 +56,7 @@
     },
     {
       "name": "Bog Lurker Elder",
+      "legendaryGroup": { "name": "Bog Lurker Elder", "source": "MireBrew" },
       "source": "MireBrew",
       "_copy": {
         "name": "Bog Lurker",
@@ -308,6 +309,26 @@
       "source": "MireBrew",
       "colLabels": ["d6", "Encounter"],
       "rows": [["1", "A {@creature Bog Lurker|MireBrew} under the reeds"], ["2-3", "Two fen guides arguing"], ["4-6", "Nothing but the croak of frogs"]]
+    }
+  ],
+  "legendaryGroup": [
+    {
+      "name": "Bog Lurker Elder",
+      "source": "MireBrew",
+      "lairActions": [
+        "On initiative count 20 (losing initiative ties), the elder takes a lair action to cause one of the following effects:",
+        {
+          "type": "list",
+          "items": [
+            "The mud within 30 feet of the elder turns to sucking mire until initiative count 20 on the next round; it is {@quickref difficult terrain||3}.",
+            "Reeds burst up around one creature the elder can see within 60 feet. It must succeed on a {@dc 13} Strength saving throw or be {@condition restrained} until the start of its next turn."
+          ]
+        }
+      ],
+      "regionalEffects": [
+        "The marsh within 1 mile of the elder's lair is changed by its presence:",
+        { "type": "list", "items": ["Fog lies over the water from dusk until noon.", "Frogs and herons fall silent within 100 feet of the lair."] }
+      ]
     }
   ],
   "deity": [{ "name": "The Drowned Mother", "source": "MireBrew" }]

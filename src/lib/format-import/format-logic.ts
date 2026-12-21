@@ -109,7 +109,7 @@ export function detectFormat(fileName: string, text: string): FileFormat | null 
   const lower = fileName.toLowerCase();
   const head = text.replace(/^\uFEFF/, "").trimStart().slice(0, 4_000);
   if (lower.endsWith(".xml") || head.startsWith("<")) {
-    return /<compendium[\s>]/i.test(head) || /<(monster|spell|item)>/i.test(head) ? "fight-club" : null;
+    return /<compendium[\s>]/i.test(head) || /<(monster|spell|item|class|race|background|feat)>/i.test(head) ? "fight-club" : null;
   }
   if (/\.(ya?ml)$/.test(lower) || /```statblock/.test(text.slice(0, 200_000)) || (/\.(md|markdown|txt)$/.test(lower) && /^\s*(name|layout)\s*:/m.test(head))) {
     return "fantasy-statblocks";

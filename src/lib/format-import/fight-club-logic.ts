@@ -20,13 +20,15 @@ import {
   type Pause,
 } from "./format-logic.ts";
 import { childText, childrenNamed, findAll, parseXml, XmlRefusal, type XmlNode } from "./xml-logic.ts";
+import { backgroundOf, bareName, classOf, featOf, fightClub2024, raceOf, speciesName } from "./fight-club-options-logic.ts";
 
 // A Fight Club 5e (and Game Master 5e) XML compendium: <compendium> holding
 // flat <monster>, <spell> and <item> elements. A creature's traits and
 // actions are <name> plus one <text> per paragraph, and an action may carry
 // <attack> lines ("Scimitar|4|1d6+2": name, attack bonus, damage), which
-// say the numbers when its words do not. Its classes, races, backgrounds
-// and feats are not read. Pure.
+// say the numbers when its words do not. Its <class>, <race>, <background>
+// and <feat> elements are read by fight-club-options-logic.ts, a class's
+// subclasses as subclasses of their own. Pure.
 
 const SCHOOLS: Record<string, string> = { A: "abjuration", C: "conjuration", D: "divination", EN: "enchantment", EV: "evocation", I: "illusion", N: "necromancy", T: "transmutation" };
 
@@ -196,24 +198,74 @@ export async function readFightClub(fileName: string, text: string, pause: Pause
     ...findAll(root, "monster").map((node) => ["monster", node] as const),
     ...findAll(root, "spell").map((node) => ["spell", node] as const),
     ...findAll(root, "item").map((node) => ["item", node] as const),
+    ...findAll(root, "feat").map((node) => ["feat", node] as const),
+    ...findAll(root, "background").map((node) => ["background", node] as const),
+    ...findAll(root, "race").map((node) => ["race", node] as const),
+    ...findAll(root, "class").map((node) => ["class", node] as const),
   ];
-  if (!found.length) throw new FileRefusal("No creatures, spells or items were found in that file: a Fight Club 5e compendium holds <monster>, <spell> and <item> elements.");
+  if (!found.length) throw new FileRefusal("Nothing the workshop imports was found in that file: a Fight Club 5e compendium holds <monster>, <spell>, <item>, <feat>, <background>, <race> and <class> elements.");
+  // The spells of the file that name a class, which make that class's own list.
+  const spellsOf = new Map<string, string[]>();
+  for (const node of findAll(root, "spell")) {
+    for (const klass of childText(node, "classes").split(",")) {
+      const key = klass.replace(/\(.*\)/, "").trim().toLowerCase();
+      if (key) spellsOf.set(key, [...(spellsOf.get(key) ?? []), childText(node, "name")]);
+    }
+  }
   const notes: string[] = [];
-  const others = ["class", "race", "background", "feat"].map((name) => [name, findAll(root, name).length] as const).filter(([, count]) => count > 0);
-  if (others.length) notes.push(`It also holds ${others.map(([name, count]) => `${count} ${name === "class" ? "classes" : `${name}s`}`).join(", ")}, which this import does not read from Fight Club 5e files.`);
   const entries: ForeignEntry[] = [];
   const seen = new Set<string>();
+  let worked = 0;
+  const add = (entry: ForeignEntry) => {
+    const key = `${entry.kind}:${nameKey(entry.name)}`;
+    if (!entry.name || seen.has(key)) return;
+    seen.add(key);
+    if (entry.edition === "2024") entry.notes.unshift("Written for the 2024 rules: read as SRD 5.1, and matched to SRD 5.1 where it can be. Check its numbers.");
+    entries.push(entry);
+  };
   for (const [index, [kind, node]] of found.entries()) {
     if (entries.length >= FILE_LIMITS.entries) {
       notes.push(`Only the first ${FILE_LIMITS.entries} entries were read; split the file to import the rest.`);
       break;
     }
-    const entry = kind === "monster" ? monsterEntry(node, index) : kind === "spell" ? spellEntry(node, index) : itemEntry(node, index);
-    const key = `${entry.kind}:${nameKey(entry.name)}`;
-    if (!entry.name || seen.has(key)) continue;
-    seen.add(key);
-    entries.push(entry);
-    if (entries.length % FILE_LIMITS.chunk === 0) await pause();
+    const edition = fightClub2024(node) ? "2024" : "2014";
+    const name = bareName(childText(node, "name")).slice(0, 120);
+    const base = { id: `${kind}:${index}`, name, credit: "", edition, unread: [] as string[], notes: [] as string[] } as const;
+    switch (kind) {
+      case "monster":
+      case "spell":
+      case "item": {
+        const entry = kind === "monster" ? monsterEntry(node, index) : kind === "spell" ? spellEntry(node, index) : itemEntry(node, index);
+        add({ ...entry, name, edition });
+        break;
+      }
+      case "feat": {
+        const read = featOf(node);
+        add({ ...base, kind: "feat", data: read.data, unread: read.unread });
+        break;
+      }
+      case "background": {
+        const read = backgroundOf(node, edition);
+        add({ ...base, kind: "background", data: read.data, unread: read.unread });
+        break;
+      }
+      case "race": {
+        const full = speciesName(name);
+        const read = raceOf(node, full);
+        add({ ...base, kind: "race", name: full.slice(0, 80), data: read.data, unread: read.unread });
+        break;
+      }
+      case "class": {
+        const read = classOf(node, name, spellsOf.get(name.toLowerCase()) ?? []);
+        add({ ...base, kind: "class", data: read.data, unread: read.unread, notes: read.notes });
+        for (const [place, subclass] of read.subclasses.entries()) {
+          add({ ...base, id: `archetype:${index}.${place}`, kind: "archetype", name: subclass.name.slice(0, 120), data: subclass.data, unread: subclass.unread, notes: [`A subclass of the ${name}.`] });
+        }
+        break;
+      }
+    }
+    worked += 1;
+    if (worked % FILE_LIMITS.chunk === 0) await pause();
   }
   return { format: "fight-club", title: fileName.replace(/\.[^.]+$/, "").slice(0, 70) || "Compendium", credits: [], entries, notes };
 }

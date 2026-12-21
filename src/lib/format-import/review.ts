@@ -12,6 +12,8 @@ import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import type { PrintedMonster } from "@/lib/pdf-import/statblock-text-logic";
 import type { ForeignEntry } from "@/lib/format-import/format-logic";
 import { KIND_LABELS, type EntryReview } from "@/lib/format-import/review-logic";
+import { srdOptionNamed } from "@/lib/format-import/srd-options-logic";
+import { engineFeatNamed } from "@/lib/srd/feat-effects";
 
 // The server's half of "Import from a file": each entry the page read
 // (format-logic.ts) checked by the same code the paste uses
@@ -115,9 +117,11 @@ function homebrewReview(entry: ForeignEntry, kind: Exclude<HomebrewKind, "monste
   if ("error" in normalized) {
     return { id: entry.id, kind: entry.kind, name, summary, ok: false, problem: normalized.error, notes, ticked: false, ...(published ? { published } : {}) };
   }
-  // A 2024 printing of what the SRD 5.1 already has is left unticked.
-  const doubled = entry.edition === "2024" && Boolean(published);
-  if (doubled && !found) notes.push(`The books already have ${published}; this 2024 printing is left unticked. Tick it to keep it as your own.`);
+  // What the books already have under its name is left unticked: a
+  // compendium often carries the whole SRD beside its own entries, and the
+  // table already has those.
+  const doubled = Boolean(published);
+  if (doubled && !found) notes.push(`The books already have ${published}; this ${entry.edition === "2024" ? "2024 printing" : "copy"} is left unticked. Tick it to keep it as your own.`);
   return { id: entry.id, kind: entry.kind, name, summary, ok: true, notes, ticked: !doubled, homebrew: { kind, name, data: normalized.data }, ...(published ? { published } : {}) };
 }
 
@@ -126,7 +130,7 @@ function reviewSpell(entry: ForeignEntry): EntryReview {
   const notes: string[] = [];
   const hit = srdAvailable() ? matchSpell(entry.name) : null;
   const published = hit && hit.via !== "within" ? hit.entry.name : undefined;
-  if (published) notes.push(entry.edition === "2024" ? `The SRD 5.1 has ${published}, which the table already casts. Tick it to keep this printing as your own.` : `This is the SRD 5.1 spell ${published}; the table casts it as the SRD's.`);
+  if (published) notes.push(entry.edition === "2024" ? `The SRD 5.1 has ${published}, which the table already casts. Tick it to keep this printing as your own.` : `This is the SRD 5.1 spell ${published}, which the table already casts, so it is left unticked. Tick it to keep this copy as your own.`);
   const data = {
     ...spellData(spell, entry.name),
     ...(spell.materialCostGp ? { materialCostGp: spell.materialCostGp } : {}),
@@ -142,7 +146,7 @@ function reviewItem(entry: ForeignEntry): EntryReview {
   const notes: string[] = [];
   const hit = srdAvailable() ? matchItem(entry.name) : null;
   const published = hit && hit.via !== "within" && hit.via !== "family" ? hit.entry.name : undefined;
-  if (published) notes.push(entry.edition === "2024" ? `The SRD 5.1 has ${published}. Tick it to keep this printing as your own.` : `The SRD 5.1 has ${published}.`);
+  if (published) notes.push(entry.edition === "2024" ? `The SRD 5.1 has ${published}. Tick it to keep this printing as your own.` : `The SRD 5.1 has ${published}, so this copy is left unticked. Tick it to keep it as your own.`);
   const data = itemData(item);
   // A weapon or armour of its own, when it is not built on an SRD one.
   if (!data.weapon && item.weapon) data.weapon = { ...item.weapon };
@@ -168,6 +172,24 @@ function reviewTable(entry: ForeignEntry): EntryReview {
   return { id: entry.id, kind: "table", name, summary: `d${dieForTable(entries)}, ${entries.length} row${entries.length === 1 ? "" : "s"}`, ok: true, notes: [], ticked: true, table: { name, entries } };
 }
 
+// A feat, background, species, class or subclass, set beside SRD 5.1: one
+// the builder already offers under its name is left unticked, and a feat
+// the engines run by its name keeps that feat's rules if the GM keeps it.
+function reviewOption(entry: ForeignEntry, kind: "feat" | "background" | "race" | "class" | "archetype"): EntryReview {
+  const notes: string[] = [];
+  let data = entry.data ?? {};
+  const summary = kind === "archetype" ? `subclass of ${String(data.classSlug ?? "").replace(/^homebrew:@class:/, "")}` : KIND_LABELS[kind].one;
+  const feat = kind === "feat" ? engineFeatNamed(entry.name) : null;
+  const found = feat ?? srdOptionNamed(kind, entry.name) ?? undefined;
+  if (feat) {
+    data = { ...data, runsAs: feat };
+    notes.push(`The engines already run the feat ${feat}, so this copy is left unticked. Tick it to keep it as your own: it runs as ${feat}.`);
+  } else if (found) {
+    notes.push(`The SRD 5.1 already has the ${KIND_LABELS[kind].one} ${found}, which the character builder offers, so this copy is left unticked. Tick it to keep it as your own.`);
+  }
+  return homebrewReview(entry, kind, data, notes, summary, found);
+}
+
 export function reviewEntry(entry: ForeignEntry, options: { srd?: string | null; userId: string }): EntryReview {
   try {
     switch (entry.kind) {
@@ -182,11 +204,8 @@ export function reviewEntry(entry: ForeignEntry, options: { srd?: string | null;
         return reviewItem(entry);
       case "table":
         return reviewTable(entry);
-      default: {
-        const notes: string[] = [];
-        const summary = entry.kind === "archetype" ? `subclass of ${String(entry.data?.classSlug ?? "").replace(/^homebrew:@class:/, "")}` : KIND_LABELS[entry.kind].one;
-        return homebrewReview(entry, entry.kind, entry.data ?? {}, notes, summary);
-      }
+      default:
+        return reviewOption(entry, entry.kind);
     }
   } catch (error) {
     // One entry that trips the checks never stops the rest of the file.

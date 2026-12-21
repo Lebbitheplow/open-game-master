@@ -106,7 +106,13 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
     if (!Array.isArray(value) || !value.length || PART_KINDS.has(key) || (READ_KINDS as readonly string[]).includes(key)) continue;
     notes.push(`It also holds ${value.length} ${KIND_WORDS[key] ?? key}, which the workshop does not import.`);
   }
-  if (Array.isArray(root.legendaryGroup) && root.legendaryGroup.length) notes.push("Its lair actions and regional effects were not read; add them to their creatures in the editor.");
+  // Lair groups, by name and source and by name alone, which the creatures
+  // that point at them take into their lore.
+  const groups = new Map<string, Json>();
+  for (const group of resolveCopies(list(root.legendaryGroup)).map((copy) => copy.value)) {
+    groups.set(`${clean(group.name).toLowerCase()}|${clean(group.source).toLowerCase()}`, group);
+    if (!groups.has(clean(group.name).toLowerCase())) groups.set(clean(group.name).toLowerCase(), group);
+  }
 
   const featureIndex: FeatureIndex = new Map();
   for (const feature of list(root.classFeature)) featureIndex.set(featureKey(clean(feature.name), clean(feature.className), Number(feature.level) || 1), feature);
@@ -139,7 +145,7 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
       let entry: ForeignEntry | null = null;
       switch (kind) {
         case "monster": {
-          const read = monsterOf(entity, refs);
+          const read = monsterOf(entity, refs, groups);
           entry = { ...base, kind: "monster", monster: read.monster, unread: [...base.unread, ...read.unread, ...(copy.missing ? [] : monsterGaps(read.monster))] };
           break;
         }

@@ -102,7 +102,32 @@ function spellcastingOf(block: Json, refs: TagRefs): PrintedEntry {
   return { name: renderTags(block.name, refs) || "Spellcasting", desc: lines.join("\n") };
 }
 
-export function monsterOf(entity: Json, refs: TagRefs): { monster: PrintedMonster; unread: string[] } {
+// A lair group's actions and regional effects as sections of the
+// creature's lore, under the headings the bestiary's parser reads a lair's
+// options from (block-fields.ts lairOptionsOf): each option a "- " line.
+export function lairSections(group: Json, refs: TagRefs): string {
+  const section = (heading: string, value: unknown, lead: string) => {
+    const intro: string[] = [];
+    const options: string[] = [];
+    for (const raw of list(value)) {
+      const holder = record(raw);
+      if (typeof raw === "string") intro.push(renderTags(raw, refs));
+      else if (holder.type === "list") options.push(...list(holder.items).map((item) => entriesText([item], refs).join(" ").replace(/^[-•]\s*/, "")).filter(Boolean));
+      else options.push(...entriesText([raw], refs));
+    }
+    if (!intro.length && !options.length) return "";
+    const said = intro.join(" ") || lead;
+    return [`## ${heading}`, said, ...options.map((option) => `- ${option}`)].join("\n");
+  };
+  return [
+    section("Lair Actions", group.lairActions, "It takes a lair action to cause one of the following effects:"),
+    section("Regional Effects", group.regionalEffects, "The region around its lair is changed by its presence:"),
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+export function monsterOf(entity: Json, refs: TagRefs, groups: Map<string, Json> = new Map()): { monster: PrintedMonster; unread: string[] } {
   const unread: string[] = [];
   const monster = blankMonster(clean(entity.name));
   monster.size = SIZE_WORDS[String(list(entity.size)[0] ?? "M")] ?? "Medium";
@@ -147,7 +172,16 @@ export function monsterOf(entity: Json, refs: TagRefs): { monster: PrintedMonste
   monster.legendary_desc = entriesText(entity.legendaryHeader, refs).join(" ");
   // The lore a file keeps beside the block, when it keeps it inline.
   monster.desc = entriesProse(record(entity.fluff).entries, refs).slice(0, 8_000);
-  if (entity.legendaryGroup) unread.push("Its lair actions and regional effects live in a separate group the import does not read; add them in the editor.");
+  // Its lair, kept in the file as a group of its own: brought into its lore
+  // as labelled sections, where the bestiary reads the lair's options.
+  if (entity.legendaryGroup) {
+    const pointer = record(entity.legendaryGroup);
+    const group = groups.get(`${clean(pointer.name).toLowerCase()}|${clean(pointer.source).toLowerCase()}`) ?? groups.get(clean(pointer.name).toLowerCase());
+    const lair = group ? lairSections(group, refs) : "";
+    if (lair) monster.desc = [monster.desc, lair].filter(Boolean).join("\n\n").slice(0, 8_000);
+    else unread.push(`Its lair actions and regional effects live in a group (${clean(pointer.name) || "unnamed"}) this file does not carry; add them in the editor.`);
+    if (group && (group.mythicEncounter || group.mythicEncounters)) unread.push("Its mythic encounter text was not read.");
+  }
   return { monster, unread };
 }
 

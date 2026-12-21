@@ -279,9 +279,9 @@ await test("An Improved Initiative stat block, and the library its export writes
   assert.doesNotMatch(glow.desc, /Higher Levels/);
 });
 
-await test("A Fight Club 5e compendium's creatures, spells and items read, an action's <attack> line said as an attack when its words give none, and its races named as not read.", async () => {
+await test("A Fight Club 5e compendium's creatures, spells and items read, an action's <attack> line said as an attack when its words give none.", async () => {
   const read = await readImportFile("compendium.xml", fixture("fight-club.xml"), noPause);
-  assert.deepEqual(read.entries.map((entry) => entry.name), ["Silt Crab", "Mudscale Shaman", "Silt Cloud", "Crab-Claw Mace"]);
+  assert.deepEqual(read.entries.slice(0, 4).map((entry) => entry.name), ["Silt Crab", "Mudscale Shaman", "Silt Cloud", "Crab-Claw Mace"]);
   const crab = read.entries[0].monster;
   assert.equal(crab.type, "beast");
   assert.equal(crab.cr, 0.5);
@@ -294,7 +294,129 @@ await test("A Fight Club 5e compendium's creatures, spells and items read, an ac
   assert.equal(read.entries[2].spell.higher_level, "The radius increases by 5 feet for each slot level above 1st.");
   assert.equal(read.entries[3].item.bonus, 1);
   assert.deepEqual(read.entries[3].item.weapon, { category: "simple", kind: "melee", damage: "1d6 bludgeoning", properties: ["light"] });
-  assert.ok(read.notes.some((note) => /1 races/.test(note)));
+  assert.ok(!read.notes.some((note) => /does not read/.test(note)), "a compendium's character options are read, not named as left out");
+});
+
+const club = await readImportFile("compendium.xml", fixture("fight-club.xml"), noPause);
+
+await test("A Fight Club 5e class reads its saves, skills, training, features by level with an ASI at its scoreImprovement levels, a counter as the feature's uses, and how it casts from its slot table with the file's spells as its list.", () => {
+  const warden = byName(club, "Tidewarden");
+  assert.equal(warden.kind, "class");
+  const data = warden.data;
+  assert.equal(data.hitDie, 10);
+  assert.deepEqual(data.saves, ["str", "wis"]);
+  assert.deepEqual(data.skillChoices, { count: 2, from: ["athletics", "nature", "perception", "survival"] });
+  assert.deepEqual(data.armor, ["light", "medium", "shields"]);
+  assert.deepEqual(data.weapons, ["simple", "martial"]);
+  assert.equal(data.casterType, "half");
+  assert.equal(data.spellAbility, "wis");
+  assert.equal(data.spellListFrom, "custom");
+  assert.deepEqual(data.spellList, ["Silt Cloud"]);
+  assert.deepEqual(Object.keys(data.levels), ["1", "2", "3", "4", "5"]);
+  assert.equal(data.levels["4"][0].n, "Ability Score Improvement");
+  assert.deepEqual(data.levels["1"][0].uses, { count: 2, recharge: "long", action: "bonus", effect: { kind: "none" } });
+  assert.ok(warden.unread.some((line) => /Tidal Surge's uses grow/.test(line)));
+  assert.equal(data.desc, "Wardens keep the river mouths against what the tide brings in.");
+  // A pick's options are told in the feature that offers them, and said.
+  assert.match(data.levels["2"][0].d, /Options:\nShoremaster: .*\nUndertow: /);
+  assert.ok(warden.notes.some((note) => /2 Fighting Style options/.test(note)));
+  // Its subclass features never land on the class.
+  assert.ok(!Object.values(data.levels).flat().some((row) => /Reef|Storm|Coral/.test(row.n)));
+});
+
+await test("A Fight Club 5e class's subclasses become subclasses of their own: the opener and the features that name it, lead with it or follow it at its level, linked to the class in the file or to the SRD 5.1 class.", () => {
+  const reef = byName(club, "Oath of the Reef");
+  assert.equal(reef.kind, "archetype");
+  assert.equal(reef.data.classSlug, "homebrew:@class:Tidewarden");
+  assert.deepEqual(reef.data.levels["3"].map((row) => row.n), ["Oath of the Reef", "Coral Skin"]);
+  assert.deepEqual(reef.data.levels["5"].map((row) => row.n), ["Living Reef"]);
+  assert.deepEqual(byName(club, "Oath of the Storm").data.levels["3"].map((row) => row.n), ["Oath of the Storm", "Storm Step"]);
+  const breaker = byName(club, "Shieldbreaker");
+  assert.equal(breaker.data.classSlug, "fighter");
+  assert.deepEqual(breaker.data.levels["7"], [{ n: "Splinter Guard", d: "When a creature you hit is holding a shield, its AC drops by 1 until the start of your next turn." }]);
+  assert.equal(club.entries.filter((entry) => entry.name === "Living Reef").length, 0, "a subclass's feature is no subclass of its own");
+});
+
+await test("A Fight Club 5e class casts as a full caster, a pact caster or not at all by its slot table, and a third caster says its spells were left out.", async () => {
+  const compendium = (slots, reset = "") =>
+    `<compendium><class><name>Tester</name><hd>8</hd><proficiency>Intelligence, Wisdom, Arcana</proficiency><spellAbility>Intelligence</spellAbility>${reset ? `<slotsReset>${reset}</slotsReset>` : ""}${slots.map(([level, line]) => `<autolevel level="${level}"><slots>${line}</slots></autolevel>`).join("")}</class></compendium>`;
+  const casts = async (slots, reset) => (await readImportFile("c.xml", compendium(slots, reset), noPause)).entries[0];
+  assert.equal((await casts([[1, "3,2"], [2, "3,3"], [3, "3,4,2"]])).data.casterType, "full");
+  assert.equal((await casts([[1, "2,1"], [2, "2,2"], [3, "2,0,2"]])).data.casterType, "pact");
+  assert.equal((await casts([[1, "2,1"]], "S")).data.casterType, "pact");
+  const third = await casts([[3, "2,2"], [4, "2,3"]]);
+  assert.equal(third.data.casterType, "none");
+  assert.ok(third.unread.some((line) => /third caster/.test(line)));
+  const none = await casts([]);
+  assert.equal(none.data.casterType, "none");
+  assert.ok(none.unread.length === 0 || !none.unread.some((line) => /caster/.test(line)));
+});
+
+await test("A Fight Club 5e species reads its size, speed, scores, skills, darkvision and languages from its traits, says movement it cannot keep, and names a subspecies as the builder does; a background's grants come from its named paragraphs; a feat keeps its prerequisite and says its modifiers.", () => {
+  const mud = byName(club, "Mudscale");
+  assert.equal(mud.kind, "race");
+  assert.deepEqual(mud.data.asi, [{ attributes: ["Constitution"], value: 2 }, { attributes: ["Wisdom"], value: 1 }]);
+  assert.deepEqual(mud.data.speed, { walk: 30 });
+  assert.deepEqual(mud.data.languages, ["Common", "Draconic"]);
+  assert.equal(mud.data.bonusLanguages, 1);
+  assert.equal(mud.data.vision, "Darkvision 60 ft.");
+  assert.deepEqual(mud.data.skills, ["survival"]);
+  assert.equal(mud.data.desc, "Mudscales are broad, slow-spoken folk of the river deltas.");
+  assert.doesNotMatch(mud.data.traits, /^Age\./m);
+  assert.ok(mud.unread.some((line) => /swim speed/.test(line)));
+  assert.ok(mud.unread.some((line) => /hp \+1/.test(line)));
+  const hill = byName(club, "Dwarf (Hill)");
+  assert.equal(hill.data.speed.walk, 25);
+  assert.equal(hill.data.parentRace, "dwarf");
+  const diver = byName(club, "Silt Diver").data;
+  assert.equal(diver.feature, "Silt Sense");
+  assert.deepEqual(diver.grants, { skills: ["athletics", "survival"], tools: ["Navigator's tools"], languages: 1, knownLanguages: [], equipment: ["A diving knife", "a weighted belt", "a set of common clothes"], purse: 10 });
+  assert.equal(diver.suggested_characteristics, "Divers are patient and keep their own counsel.");
+  const reed = byName(club, "Reedrunner");
+  assert.equal(reed.data.prerequisite, "Dexterity 13 or higher");
+  assert.ok(reed.unread.some((line) => /ability score increase/.test(line)));
+  const sense = byName(club, "Bog Sense");
+  assert.equal(sense.edition, "2024");
+  assert.match(sense.notes[0], /2024 rules/);
+});
+
+await test("The review holds a compendium's options to the Homebrew normalizer and sets them beside SRD 5.1: the SRD's own class, subclass, species, background and a feat the engines run start unticked, and a feat kept runs as the published one.", () => {
+  const reviews = new Map(club.entries.map((entry) => [entry.name, reviewEntry(reviewRequest(entry, new Set()), { userId: "nobody" })]));
+  for (const name of ["Tidewarden", "Oath of the Reef", "Oath of the Storm", "Shieldbreaker", "Mudscale", "Silt Diver", "Reedrunner", "Bog Sense"]) {
+    const review = reviews.get(name);
+    assert.equal(review.ok, true, `${name}: ${review.problem}`);
+    assert.equal(review.ticked, true, `${name} starts ticked`);
+  }
+  for (const name of ["Fighter", "Champion", "Dwarf (Hill)", "Acolyte", "Grappler"]) {
+    const review = reviews.get(name);
+    assert.equal(review.ok, true, `${name}: ${review.problem}`);
+    assert.equal(review.ticked, false, `${name}, the SRD's own, starts unticked`);
+    assert.ok(review.published, `${name} names the SRD 5.1 entry`);
+  }
+  const grappler = reviews.get("Grappler");
+  assert.equal(grappler.name, "Grappler Variant");
+  assert.equal(grappler.homebrew.data.runsAs, "Grappler");
+  assert.equal(reviews.get("Tidewarden").homebrew.data.levels["1"][0].uses.count, 2);
+  assert.equal(reviews.get("Oath of the Reef").summary, "subclass of Tidewarden");
+  // They make a bundle the bundle schema reads.
+  const reviewsById = new Map(club.entries.map((entry) => [entry.id, reviews.get(entry.name)]));
+  const ticked = new Set(club.entries.filter((entry) => reviews.get(entry.name).ok && reviews.get(entry.name).ticked).map((entry) => entry.id));
+  const built = bundleFromReviews({ fileName: "compendium.xml", format: "fight-club", title: "Compendium", credits: [] }, club.entries, reviewsById, ticked, "unknown", "2026-12-21");
+  const read = readBundle(JSON.stringify(built.bundle));
+  assert.ok(!("error" in read), read.error);
+  assert.deepEqual(read.bundle.homebrew.filter((entry) => ["class", "archetype", "race", "background", "feat"].includes(entry.kind)).map((entry) => entry.name).sort(), ["Bog Sense", "Mudscale", "Oath of the Reef", "Oath of the Storm", "Reedrunner", "Shieldbreaker", "Silt Diver", "Tidewarden"]);
+  assert.equal(readProvenance(read.bundle.homebrew.find((entry) => entry.name === "Tidewarden").data.provenance).format, "Fight Club 5e XML");
+});
+
+await test("A 5etools creature's lair group comes into its lore as labelled sections, where the bestiary reads the lair's options.", () => {
+  const elder = byName(mire, "Bog Lurker Elder");
+  assert.match(elder.monster.desc, /## Lair Actions\nOn initiative count 20 \(losing initiative ties\), the elder takes a lair action to cause one of the following effects:\n- The mud within 30 feet/);
+  assert.match(elder.monster.desc, /## Regional Effects\nThe marsh within 1 mile of the elder's lair is changed by its presence:\n- Fog lies over the water from dusk until noon\.\n- Frogs and herons/);
+  assert.ok(!elder.unread.some((line) => /lair/i.test(line)));
+  assert.ok(!mire.notes.some((note) => /lair/i.test(note)));
+  const block = parseMonster(elder.monster, elder.monster.cr);
+  assert.equal(block.lairOptions.length, 2);
+  assert.match(block.lairOptions[1], /^Reeds burst up around one creature .* DC 13 Strength saving throw or be restrained/);
 });
 
 await test("Fantasy Statblocks YAML reads its six scores, one-key saves and skills and folded action text; a block that extends another in the file takes its fields; a note's statblock fence is found.", async () => {

@@ -84,7 +84,7 @@ export function optionalFeatureOf(entity: Json, refs: TagRefs): { data: Json; un
   };
 }
 
-const SKILL_IDS = [
+export const SKILL_IDS = [
   "acrobatics", "animal_handling", "arcana", "athletics", "deception", "history", "insight", "intimidation", "investigation",
   "medicine", "nature", "perception", "performance", "persuasion", "religion", "sleight_of_hand", "stealth", "survival",
 ];
