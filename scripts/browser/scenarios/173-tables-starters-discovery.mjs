@@ -13,7 +13,7 @@
 //     no registry is built in): tag chips, the kind filter, original or fan
 //     work, licence and size on each card, and the detail view before
 //     install.
-import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 const REGISTRY = {
   configured: true,
@@ -32,7 +32,7 @@ export default {
   name: "tables-starters-discovery",
   viewports: ["desktop", "phone"],
   async run(t) {
-    const { page, base, api } = t;
+    const { page, base, api, ids, root } = t;
     const made = await api.post(`${base}/api/workshops`, { data: { title: `Tables ${Date.now().toString(36)}`, description: "" } });
     check(made.ok(), "a workshop for the check");
     const id = (await made.json()).workshop.id;
@@ -41,6 +41,19 @@ export default {
     const visible = (locator) => locator.locator("visible=true").first();
     const button = (name) => visible(page.getByRole("button", { name }));
     const cleanup = [];
+    // The same view in the day theme, checked by axe there too, then back
+    // to the night theme the rest of the run reads.
+    const dayToo = async (name, selector) => {
+      await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
+      await untilStill(page);
+      if (selector) {
+        const found = await axeViolations(page, selector);
+        check(found.length === 0, `axe on ${name} in the day theme: ${found.map((entry) => `${entry.id} (${entry.impact})`).join(", ")}`);
+      }
+      await t.shot(`${name}-day`);
+      await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
+      await untilStill(page);
+    };
     try {
       check((await api.post(tablesUrl, { data: { name: "Cargo", text: "1. Rope\n2. Salt" } })).ok(), "a table to roll on");
 
@@ -66,6 +79,7 @@ export default {
       check((await rowsBox.inputValue()) === "", "nothing is written before Use these rows");
       await untilStill(page);
       await t.shot("spreadsheet-preview");
+      await dayToo("spreadsheet-preview", '[data-testid="spreadsheet-import"]');
       const violations = await axeViolations(page, '[data-testid="spreadsheet-import"]');
       check(violations.length === 0, `axe on the reader: ${violations.map((entry) => `${entry.id} (${entry.impact})`).join(", ")}`);
       await t.tap(reader.getByRole("button", { name: "Use these rows" }));
@@ -96,6 +110,7 @@ export default {
       check(/Cargo, which rolls on Wreck/.test(await refusal.innerText()), "the refusal names the tables");
       await untilStill(page);
       await t.shot("loop-refused");
+      await dayToo("loop-refused");
 
       // ---- Save as a starter, from a table already made ----
       await editor.getByLabel("Table rows").fill("1. Rope\n2. Salt\n3. Tar");
@@ -119,6 +134,7 @@ export default {
       const row = visible(yours.locator('[data-testid="starter-yours-row"]').filter({ hasText: "Ship's stores" }));
       await untilStill(page);
       await t.shot("starters-yours");
+      await dayToo("starters-yours", '[data-testid="starters-yours"]');
       const yoursViolations = await axeViolations(page, '[data-testid="starters-yours"]');
       check(yoursViolations.length === 0, `axe on Yours: ${yoursViolations.map((entry) => `${entry.id} (${entry.impact})`).join(", ")}`);
       await t.tap(row.getByRole("button", { name: "Rename Ship's stores" }));
@@ -137,6 +153,33 @@ export default {
       await t.tap(visible(yours.getByRole("button", { name: "Delete it" })));
       await eventually(async () => ((await (await api.get(`${base}/api/starters?kind=table`)).json()).starters ?? []).length === 0, { label: "the starter deleted" });
       await page.keyboard.press("Escape");
+
+      // ---- the region map's Add a place starts from a ready-made place ----
+      await t.open(`/campaigns/${ids.regionTables[t.viewport]}`);
+      await openPanelTab(t, "map");
+      await t.tap(visible(page.locator(`${root}[data-tour="region-shape"] button`, { hasText: "Shape the region" })));
+      const shape = visible(page.locator(`${root}[data-tour="region-shape"]`));
+      const placeStarters = visible(shape.locator('[data-testid="starters"]'));
+      await eventually(() => placeStarters.isVisible(), { timeoutMs: 30_000, label: "the place starters under Add a place" });
+      await t.tap(placeStarters.getByRole("button", { name: "Start from a ready-made one" }));
+      const placeList = placeStarters.locator("ul").locator("visible=true").first();
+      await eventually(async () => (await placeList.locator("button").count()) >= 8, { label: "eight ready-made places" });
+      const firstPlace = placeList.locator("button").first();
+      const placeName = ((await firstPlace.innerText()).split("\n")[0] ?? "").trim();
+      await untilStill(page);
+      await t.shot("place-starters");
+      const placeViolations = await axeViolations(page, `${root}[data-tour="region-shape"] [data-testid="starters"]`);
+      check(placeViolations.length === 0, `axe on the place starters: ${placeViolations.map((entry) => `${entry.id} (${entry.impact})`).join(", ")}`);
+      await dayToo("place-starters", `${root}[data-tour="region-shape"] [data-testid="starters"]`);
+      await t.tap(firstPlace);
+      await eventually(async () => {
+        const values = await shape.locator("input").evaluateAll((inputs) => inputs.map((input) => input.value));
+        return values.some((value) => value && placeName.startsWith(value.slice(0, 12)));
+      }, { label: `the place's name filled in from ${placeName}` });
+      await eventually(() => visible(placeStarters.getByRole("status").filter({ hasText: "Filled in from" })).isVisible(), { label: "the fill said, with Undo" });
+      await untilStill(page);
+      await t.shot("place-starter-picked");
+      await t.tap(visible(placeStarters.getByRole("button", { name: "Undo" })));
 
       // ---- the plugin browser over a registry's answer ----
       await page.route(/\/api\/worlds\/registry$/, (route) => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(REGISTRY) }));
@@ -169,6 +212,7 @@ export default {
       check(await detail.getByRole("button", { name: "Install" }).isVisible(), "install stays the admin's press");
       await untilStill(page);
       await t.shot("plugin-detail");
+      await dayToo("plugin-detail", '[data-testid="plugin-detail"]');
       const detailViolations = await axeViolations(page, '[data-testid="plugin-detail"]');
       check(detailViolations.length === 0, `axe on the detail view: ${detailViolations.map((entry) => `${entry.id} (${entry.impact})`).join(", ")}`);
       await page.keyboard.press("Escape");
