@@ -49,7 +49,7 @@ export default {
     if (viewport === "desktop") {
       await eventually(() => line.count(), { timeoutMs: 20_000, label: "the table's line for the rank" });
     }
-    await t.tap(court.getByText("What its ranks bring"));
+    await t.tap(court.getByRole("button", { name: "What its ranks bring" }));
     const brings = (await court.locator("[data-faction-ranks]").first().textContent()) ?? "";
     check(/20% off at members' shops/.test(brings) && /Reed-court longsword/.test(brings) && /Blessing: Reed-blessed/.test(brings), `the card says what each rank brings (${brings.slice(0, 200)})`);
     check(/Opens: The Court asks its Blades/.test(brings), "the GM reads the rank's hook");
@@ -112,6 +112,17 @@ export default {
     await t.open(`/campaigns/${table.id}?panel=party&section=factions`);
     const godCard = page.locator(`${root}[data-tour="factions-list"] li`, { hasText: "The Morning Lord" }).locator("visible=true").first();
     await eventually(async () => /Wren Ashby/.test((await godCard.textContent()) ?? ""), { timeoutMs: 30_000, label: "the worshipper on the god's card" });
+    // Favour by the GM's finger-sized buttons, up to the god's first rank.
+    const raise = godCard.getByRole("button", { name: "Raise Wren Ashby's favour" });
+    if (t.touch) {
+      const box = await raise.boundingBox();
+      check(box && box.height >= 39.5 && box.width >= 39.5, `raising favour is finger-sized on a phone (${box?.width}x${box?.height})`);
+    }
+    await t.tap(raise);
+    await eventually(async () => /Favour|Wren Ashby/.test((await godCard.textContent()) ?? ""), { label: "favour moved" });
+    await t.tap(raise);
+    await eventually(async () => /Devout/.test((await godCard.locator("li", { hasText: "Wren Ashby" }).first().textContent()) ?? ""), { timeoutMs: 20_000, label: "Wren reaches Devout" });
     await t.shot("god-worshippers");
+    await axeBothThemes(t, '[data-tour="factions-list"]', "a god's card with its worshipper");
   },
 };

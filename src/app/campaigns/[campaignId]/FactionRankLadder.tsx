@@ -1,10 +1,13 @@
 "use client";
 
+import { ChevronDown, Minus, Plus } from "lucide-react";
+import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 import { REPUTATION_MAX, REPUTATION_MIN, reputationLabel } from "@/lib/dm/faction-logic";
 import { type FactionRank } from "@/lib/dm/faction-ranks-logic";
 import { formatPrice } from "@/lib/srd/currency";
 import { useT } from "@/lib/locale";
+import { KitButton } from "./PanelKit";
 
 // A faction card's ranks and, for a god, each worshipper's favour (src/lib/
 // dm/faction-ranks-logic.ts). The rank held is lit and pops in when it
@@ -55,7 +58,7 @@ export function StandingSteps({
           aria-label={rankAt.has(step) ? t("Standing {step}: {rank}", { step: signed(step), rank: rankAt.get(step)!.name }) : t("Standing {step}", { step: signed(step) })}
           aria-pressed={step === standing}
           className={cn(
-            "bar-ease relative h-2.5 w-3.5 rounded-sm enabled:hover:brightness-125 motion-press pointer-coarse:h-10 pointer-coarse:w-6",
+            "bar-ease relative h-2.5 w-3.5 rounded-sm enabled:hover:brightness-125 motion-press",
             step === 0 ? "bg-stone-600" : step < 0 ? (step >= standing ? "bg-red-500/80" : "bg-stone-800") : step <= standing ? "bg-amber-400" : "bg-stone-800",
             rankAt.has(step) && "ring-1 ring-offset-1 ring-offset-stone-950",
             rankAt.has(step) && (step > 0 ? "ring-amber-300/70" : "ring-red-400/70"),
@@ -69,6 +72,8 @@ export function StandingSteps({
 
 export function FactionRankLadder({ ranks, rankId, nextRankId }: { ranks: readonly RankView[]; rankId: string | null; nextRankId: string | null }) {
   const t = useT();
+  const [open, setOpen] = useState(false);
+  const listId = useId();
   if (!ranks.length) {
     return null;
   }
@@ -80,9 +85,18 @@ export function FactionRankLadder({ ranks, rankId, nextRankId }: { ranks: readon
           {held.at > 0 ? t("Rank: {name}", { name: held.name }) : t("Marked as: {name}", { name: held.name })}
         </p>
       ) : null}
-      <details className="group">
-        <summary className="cursor-pointer text-[11px] text-stone-400 hover:text-stone-200 pointer-coarse:py-2">{t("What its ranks bring")}</summary>
-        <ul className="stagger mt-1 space-y-1">
+      <button
+        type="button"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((current) => !current)}
+        className="pk-tap inline-flex items-center gap-1 rounded text-[11px] text-stone-400 hover:text-stone-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+      >
+        <ChevronDown aria-hidden className={cn("size-3.5 transition-transform", open && "rotate-180")} />
+        {t("What its ranks bring")}
+      </button>
+      {open ? (
+        <ul id={listId} className="stagger mt-1 space-y-1">
           {[...ranks].sort((a, b) => b.at - a.at).map((rank) => (
             <li
               key={rank.id}
@@ -98,7 +112,7 @@ export function FactionRankLadder({ ranks, rankId, nextRankId }: { ranks: readon
             </li>
           ))}
         </ul>
-      </details>
+      ) : null}
     </div>
   );
 }
@@ -134,13 +148,26 @@ export function WorshipperFavour({
                 </span>
               ) : null}
             </p>
-            <StandingSteps
-              standing={worshipper.favour}
-              ranks={ranks}
-              enabled={steersStory}
-              label={t("{name}'s favour", { name: worshipper.name })}
-              onSet={(step) => onSet(worshipper.id, step)}
-            />
+            <div className="flex flex-wrap items-center gap-1">
+              <StandingSteps
+                standing={worshipper.favour}
+                ranks={ranks}
+                enabled={steersStory}
+                label={t("{name}'s favour", { name: worshipper.name })}
+                onSet={(step) => onSet(worshipper.id, step)}
+              />
+              {/* The ladder's steps are too small for a finger; these are not. */}
+              {steersStory ? (
+                <span className="flex items-center gap-0.5">
+                  <KitButton tone="icon" always disabled={worshipper.favour <= REPUTATION_MIN} aria-label={t("Lower {name}'s favour", { name: worshipper.name })} onClick={() => onSet(worshipper.id, worshipper.favour - 1)}>
+                    <Minus className="size-3.5" />
+                  </KitButton>
+                  <KitButton tone="icon" always disabled={worshipper.favour >= REPUTATION_MAX} aria-label={t("Raise {name}'s favour", { name: worshipper.name })} onClick={() => onSet(worshipper.id, worshipper.favour + 1)}>
+                    <Plus className="size-3.5" />
+                  </KitButton>
+                </span>
+              ) : null}
+            </div>
           </li>
         );
       })}
