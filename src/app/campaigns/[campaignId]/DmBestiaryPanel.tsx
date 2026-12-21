@@ -103,7 +103,7 @@ export function DmBestiaryPanel({
   const share = useWorkshopShare();
   const [base, setBase] = useState<string | undefined>(undefined);
   const [conflict, setConflict] = useState<{ savedBy: string; savedAt: string; theirs: Monster } | null>(null);
-  const hold = useEditingHold("monster", fresh ? null : openId, Boolean(draft && openId && !fresh && (!rows || editorOpen)));
+  const hold = useEditingHold("monster", fresh ? null : openId, Boolean(draft && openId && !fresh && (layout !== "rows" || editorOpen)));
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -391,7 +391,7 @@ export function DmBestiaryPanel({
     draft && openId && !fresh ? (
       <>
         <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
-        {share?.shared && opener?.updatedByName ? <LastEdited name={opener.updatedByName} at={opener.updatedAt} className="px-3 text-[11px] text-stone-500" /> : null}
+        {share?.shared && opener?.updatedByName && opener.updatedAt ? <LastEdited name={opener.updatedByName} at={opener.updatedAt} className="px-3 text-[11px] text-stone-500" /> : null}
         {conflict ? (
           <SaveConflict
             savedBy={conflict.savedBy}
