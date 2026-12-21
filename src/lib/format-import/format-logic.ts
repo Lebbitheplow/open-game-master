@@ -28,7 +28,7 @@ export const FILE_FORMAT_LABELS: Record<FileFormat, string> = {
   "fantasy-statblocks": "Fantasy Statblocks YAML",
 };
 
-export const ENTRY_KINDS = ["monster", "spell", "item", "feat", "background", "race", "class", "archetype", "table"] as const;
+export const ENTRY_KINDS = ["monster", "spell", "item", "feat", "background", "race", "option_pool", "class", "archetype", "table"] as const;
 export type EntryKind = (typeof ENTRY_KINDS)[number];
 
 // What the import reads at most. A large 5etools collection holds a few
@@ -84,8 +84,8 @@ export type ForeignEntry = {
   monster?: PrintedMonster;
   spell?: ForeignSpell;
   item?: ForeignItem;
-  // A feat's, background's, species', class's or subclass's fields, as the
-  // Homebrew editor holds them.
+  // A feat's, background's, species', option pool's, class's or subclass's
+  // fields, as the Homebrew editor holds them.
   data?: Record<string, unknown>;
   rows?: TableRow[];
 };

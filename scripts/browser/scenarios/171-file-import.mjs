@@ -12,6 +12,9 @@
 //   - The ticks go on to the bundle preview, and importing makes a workshop
 //     whose shelf entries say they were converted from 5etools JSON, under
 //     the licence picked, with the unticked kind left behind.
+//   - Optional features come as option pools their class teaches, and the
+//     import lands the class teaching the pool that came with it; a
+//     species' swimming and climbing are its own speeds.
 //   - A Fight Club 5e compendium opens its own checklist with its classes,
 //     their subclasses, species, backgrounds and feats: the SRD 5.1's own
 //     class, subclass, species, background and feat start unticked and say
@@ -44,14 +47,18 @@ export default {
     const next = review.locator('[data-testid="file-import-continue"]');
     await eventually(async () => /^Review \d+ entries$/.test(((await next.textContent()) ?? "").trim()) && (await next.isEnabled()), { timeoutMs: 60_000, label: "every entry checked" });
 
-    for (const kind of ["monster", "spell", "item", "feat", "background", "race", "class", "archetype", "table"]) {
+    for (const kind of ["monster", "spell", "item", "feat", "background", "race", "option_pool", "class", "archetype", "table"]) {
       check((await review.locator(`[data-testid="file-import-group-${kind}"]`).count()) === 1, `no ${kind} group`);
     }
     const row = (name) => review.locator('[data-testid="file-import-entry"]').filter({ hasText: name }).first();
+    // A row by its own name, never a longer name holding it ("Mudscale Shaman").
+    const named = (name) => review.locator('[data-testid="file-import-entry"]').filter({ has: page.getByRole("checkbox", { name: `Import ${name}`, exact: true }) }).first();
     check(/copy of Goblin/.test((await row("Mire Goblin").textContent()) ?? ""), "a copy does not say what it was built on");
-    check(/swim speed/.test((await row("Mirefolk").textContent()) ?? ""), "what a species could not bring is not said");
+    check(!/speed/.test((await named("Mirefolk").textContent()) ?? ""), "a species' swimming and climbing are said as not kept");
     check(/2024 printing/.test((await row("Reed Stalker").textContent()) ?? ""), "a 2024 printing is not marked");
-    check(/option lists/.test((await row("Eyes of the Fen").textContent()) ?? ""), "an optional feature does not say it came as a feat");
+    check(/Taught by Bogwarden \(levels 2, 5, 9\)/.test((await named("Fen Secrets").textContent()) ?? ""), "an option pool does not say which class teaches it");
+    check(/3 options of Eldritch Invocation/.test((await named("Fen Secrets").textContent()) ?? ""), "an option pool does not count its options");
+    check(/names no list of options/.test((await named("Swamp Lore").textContent()) ?? ""), "an optional feature of no list does not say it came as a feat");
     check((await row("Bog Lurker").getByRole("button", { name: /Match to SRD 5\.1/ }).count()) <= 1, "a creature offers more than one Match to SRD 5.1");
 
     // One tick takes a whole kind away, and the button counts what is left.
@@ -112,6 +119,15 @@ export default {
       return hex?.data.provenance?.format === "5etools JSON" && hex.data.provenance.licence === "cc-by-4.0" && lurker?.data.provenance?.source === "Tales of the Mire";
     }, { timeoutMs: 20_000, label: "the shelf's converted entries saying where they came from" });
     const shelf = (await (await api.get(`${base}/api/homebrew`)).json()).entries ?? [];
+    // The class teaches the pool that landed beside it, by its id here; the
+    // species keeps its swimming and climbing as speeds.
+    const ofThisRun = (entry) => entry.data?.provenance?.file?.includes(stamp);
+    const secrets = shelf.find((entry) => entry.kind === "option_pool" && entry.name === "Fen Secrets" && ofThisRun(entry));
+    const warden = shelf.find((entry) => entry.kind === "class" && entry.name === "Bogwarden" && ofThisRun(entry));
+    check(secrets && secrets.data.options.length === 3, "the option pool did not land with its options");
+    check(warden?.data.pools?.[0]?.pool === secrets?.id, `the class does not teach the pool that landed with it: ${JSON.stringify(warden?.data.pools)}`);
+    const folk = shelf.find((entry) => entry.kind === "race" && entry.name === "Mirefolk" && ofThisRun(entry));
+    check(folk?.data.speed?.swim === 30 && folk?.data.speed?.climb === "walk", `the species' speeds did not land: ${JSON.stringify(folk?.data.speed)}`);
     check(!shelf.some((entry) => entry.name === "Marsh Strider" && entry.data.provenance?.file?.includes(stamp)), "an unticked feat was imported");
 
     // A Fight Club 5e compendium opens its own checklist; Cancel closes it.
@@ -121,7 +137,7 @@ export default {
     await eventually(async () => /Silt Crab/.test((await review.textContent().catch(() => "")) ?? ""), { timeoutMs: 30_000, label: "the compendium's checklist" });
     check(/Fight Club 5e XML/.test((await review.textContent()) ?? ""), "the checklist does not name the format");
     await eventually(async () => /^Review \d+ entries$/.test(((await next.textContent()) ?? "").trim()) && (await next.isEnabled()), { timeoutMs: 60_000, label: "every compendium entry checked" });
-    for (const kind of ["class", "archetype", "race", "background", "feat"]) {
+    for (const kind of ["option_pool", "class", "archetype", "race", "background", "feat"]) {
       check((await review.locator(`[data-testid="file-import-group-${kind}"]`).count()) === 1, `the compendium has no ${kind} group`);
     }
     for (const name of ["Fighter", "Champion", "Dwarf (Hill)", "Acolyte", "Grappler Variant"]) {
@@ -130,11 +146,12 @@ export default {
     }
     check(/already has the class Fighter/.test((await review.textContent()) ?? ""), "the SRD 5.1 class is not named beside the file's");
     check((await review.getByRole("checkbox", { name: "Import Tidewarden", exact: true }).getAttribute("aria-checked")) === "true", "the file's own class starts unticked");
-    // A row by its own name, never a longer name holding it ("Mudscale Shaman").
-    const named = (name) => review.locator('[data-testid="file-import-entry"]').filter({ has: page.getByRole("checkbox", { name: `Import ${name}`, exact: true }) }).first();
-    check(/Fighting Style options/.test((await named("Tidewarden").textContent()) ?? ""), "a class does not say where its pick's options went");
+    check(/option pool Fighting Style, one pick at level 2/.test((await named("Tidewarden").textContent()) ?? ""), "a class does not say its pick's options are a pool it teaches");
     check(/subclass of Tidewarden/.test((await named("Oath of the Reef").textContent()) ?? ""), "a subclass does not name its class");
-    check(/swim speed/.test((await named("Mudscale").textContent()) ?? ""), "a species does not say the movement it could not keep");
+    check(!/speed/.test((await named("Mudscale").textContent()) ?? ""), "a species says its swimming is not kept");
+    await named("Fighting Style").scrollIntoViewIfNeeded();
+    await untilStill(page).catch(() => undefined);
+    await t.shot("file-import-compendium-pool");
     await review.locator('[data-testid="file-import-group-class"]').scrollIntoViewIfNeeded();
     await untilStill(page).catch(() => undefined);
     await t.shot("file-import-compendium-options");

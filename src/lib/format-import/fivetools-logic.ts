@@ -2,6 +2,7 @@ import { clean, FILE_LIMITS, FileRefusal, monsterGaps, nameKey, nextTask, type F
 import { resolveCopies } from "./fivetools-copy-logic.ts";
 import { itemOf, monsterOf, spellOf } from "./fivetools-creature-logic.ts";
 import { backgroundOf, classOf, featOf, featureKey, optionalFeatureOf, speciesOf, subclassOf, tableOf, type FeatureIndex } from "./fivetools-options-logic.ts";
+import { poolGrantsOf, poolsOf } from "./fivetools-pools-logic.ts";
 import { emptyRefs } from "./fivetools-text-logic.ts";
 
 // A 5etools homebrew file (the `_meta` block and its entity arrays, as the
@@ -118,6 +119,15 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
   for (const feature of list(root.classFeature)) featureIndex.set(featureKey(clean(feature.name), clean(feature.className), Number(feature.level) || 1), feature);
   for (const feature of list(root.subclassFeature)) featureIndex.set(featureKey(clean(feature.name), clean(feature.className), Number(feature.level) || 1, clean(feature.subclassShortName)), feature);
   const classesInFile = new Set(list(root.class).map((klass) => clean(klass.name).toLowerCase()));
+  // The option pools its optional features make, before the classes and
+  // subclasses that teach them are read.
+  const optionals = resolveCopies(list(root.optionalfeature)).map((copy) => copy.value);
+  const listed = (entity: Json) => Array.isArray(entity.featureType) && entity.featureType.length > 0;
+  const pools = poolsOf(optionals.filter(listed), [...list(root.class), ...list(root.subclass)], emptyRefs());
+  const teachers = new Map<string, string[]>();
+  const teach = (who: string, taught: Array<{ pool: string; levels: number[] }>) => {
+    for (const { pool, levels } of taught) teachers.set(pool, [...(teachers.get(pool) ?? []), `${who} (level${levels.length === 1 ? "" : "s"} ${levels.join(", ")})`]);
+  };
   const races = new Map(list(root.race).map((race) => [`${clean(race.name).toLowerCase()}|${String(race.source ?? "").toLowerCase()}`, race]));
 
   const entries: ForeignEntry[] = [];
@@ -167,6 +177,8 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
           break;
         }
         case "optionalfeature": {
+          // One of a list joins that list's pool, read above.
+          if (listed(entity)) break;
           const read = optionalFeatureOf(entity, refs);
           entry = { ...base, kind: "feat", data: read.data, unread: [...base.unread, ...read.unread], notes: [...base.notes, ...read.notes] };
           break;
@@ -197,12 +209,16 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
             .map((spell) => clean(spell.name))
             .filter(Boolean);
           const read = classOf(entity, refs, featureIndex, ownSpells);
-          entry = { ...base, kind: "class", data: read.data, unread: [...base.unread, ...read.unread] };
+          const granted = poolGrantsOf(entity, pools);
+          teach(name, granted.taught);
+          entry = { ...base, kind: "class", data: { ...read.data, ...(granted.grants.length ? { pools: granted.grants } : {}) }, unread: [...base.unread, ...read.unread, ...granted.unread] };
           break;
         }
         case "subclass": {
           const read = subclassOf(entity, refs, featureIndex, classesInFile);
-          entry = { ...base, kind: "archetype", data: read.data, unread: [...base.unread, ...read.unread] };
+          const granted = poolGrantsOf(entity, pools);
+          teach(name, granted.taught);
+          entry = { ...base, kind: "archetype", data: { ...read.data, ...(granted.grants.length ? { pools: granted.grants } : {}) }, unread: [...base.unread, ...read.unread, ...granted.unread] };
           break;
         }
         case "table": {
@@ -221,7 +237,25 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
       if (worked % FILE_LIMITS.chunk === 0) await pause();
     }
   }
-  if (!entries.length) throw new FileRefusal("Nothing the workshop imports was found in that file: it holds no creatures, spells, items, feats, backgrounds, species, classes, subclasses or tables.");
+  for (const [index, pool] of [...pools.values()].entries()) {
+    if (!pool.options.length || entries.length >= FILE_LIMITS.entries) continue;
+    const by = teachers.get(pool.name) ?? [];
+    entries.push({
+      id: `option_pool:${index}`,
+      kind: "option_pool",
+      name: pool.name,
+      credit: creditFor(pool.sources[0] ?? {}),
+      edition: pool.sources.every((source) => is2024(source, metaEdition)) ? "2024" : "2014",
+      unread: pool.unread,
+      notes: [
+        by.length
+          ? `Taught by ${by.join(" and ")}. Keep it ticked beside them: a class teaches a pool that comes in with it.`
+          : "No class or subclass in this file teaches it: add it to one's option pools in the editor.",
+      ],
+      data: { desc: "", noun: pool.noun, options: pool.options },
+    });
+  }
+  if (!entries.length) throw new FileRefusal("Nothing the workshop imports was found in that file: it holds no creatures, spells, items, feats, option lists, backgrounds, species, classes, subclasses or tables.");
   const title = credits.length === 1 ? credits[0].name : credits.length > 1 ? credits.map((credit) => credit.name).slice(0, 3).join(", ") : fileName.replace(/\.[^.]+$/, "");
   return { format: "5etools", title: title.slice(0, 70) || "Imported file", credits, entries: dedupe(entries), notes };
 }

@@ -206,6 +206,37 @@
       "featureType": ["EI"],
       "prerequisite": [{ "level": { "level": 5, "class": { "name": "Warlock" } } }],
       "entries": ["You can see through fog and mist as if it were clear air."]
+    },
+    {
+      "name": "Mudwalk",
+      "source": "MireBrew",
+      "featureType": ["EI"],
+      "prerequisite": [{ "spell": ["mire hex|MireBrew"] }],
+      "entries": ["You can walk across mud and shallow water as if it were firm ground."]
+    },
+    {
+      "name": "Reed Whistle (Fen)",
+      "source": "MireBrew",
+      "featureType": ["EI"],
+      "prerequisite": [{ "level": 2, "pact": "Chain" }],
+      "entries": ["You can call a heron to carry a message across the marsh."]
+    },
+    {
+      "name": "Bog Feint",
+      "source": "MireBrew",
+      "featureType": ["MV:B"],
+      "entries": ["When you hit a creature standing in mud, you can knock it {@condition prone}."]
+    },
+    {
+      "name": "Marsh Stance",
+      "source": "MireBrew",
+      "featureType": ["FS:R"],
+      "entries": ["You have a +1 bonus to AC while you stand in water."]
+    },
+    {
+      "name": "Swamp Lore",
+      "source": "MireBrew",
+      "entries": ["You know the names of every plant in the marsh."]
     }
   ],
   "background": [
@@ -228,7 +259,7 @@
       "name": "Mirefolk",
       "source": "MireBrew",
       "size": ["M"],
-      "speed": { "walk": 30, "swim": 30 },
+      "speed": { "walk": 30, "swim": 30, "climb": true },
       "ability": [{ "dex": 2, "wis": 1 }],
       "darkvision": 60,
       "languageProficiencies": [{ "common": true, "anyStandard": 1 }],
@@ -268,7 +299,8 @@
         "Fen Strike|Bogwarden|MireBrew|2",
         { "classFeature": "Warden Path|Bogwarden|MireBrew|3", "gainSubclassFeature": true }
       ],
-      "subclassTitle": "Warden Path"
+      "subclassTitle": "Warden Path",
+      "optionalfeatureProgression": [{ "name": "Fen Secrets", "featureType": ["EI"], "progression": { "2": 1, "5": 2, "9": 3 } }]
     }
   ],
   "classFeature": [
@@ -283,7 +315,8 @@
       "source": "MireBrew",
       "className": "Bogwarden",
       "classSource": "MireBrew",
-      "subclassFeatures": ["Path of Reeds|Bogwarden|MireBrew|Reeds|MireBrew|3"]
+      "subclassFeatures": ["Path of Reeds|Bogwarden|MireBrew|Reeds|MireBrew|3"],
+      "optionalfeatureProgression": [{ "name": "Reed Tricks", "featureType": ["MV:B"], "progression": [0, 0, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4] }]
     },
     {
       "name": "Circle of Silt",

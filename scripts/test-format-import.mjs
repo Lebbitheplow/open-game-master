@@ -137,7 +137,7 @@ await test("A 5etools file credits its sources (authors, who converted it, versi
   });
   assert.ok(mire.notes.some((note) => /1 gods/.test(note)));
   const kinds = mire.entries.reduce((count, entry) => ({ ...count, [entry.kind]: (count[entry.kind] ?? 0) + 1 }), {});
-  assert.deepEqual(kinds, { monster: 5, spell: 2, item: 4, feat: 2, background: 1, race: 2, class: 1, archetype: 2, table: 1 });
+  assert.deepEqual(kinds, { monster: 5, spell: 2, item: 4, feat: 2, background: 1, race: 2, class: 1, archetype: 2, table: 1, option_pool: 3 });
 });
 
 await test("A 5etools creature reads into the PDF reader's block, which the bestiary's own parser turns into attacks the dice can roll.", () => {
@@ -215,14 +215,14 @@ await test("A 5etools spell and items read into the paste's own fields: level, s
   assert.equal(mail.cost, "40 gp");
 });
 
-await test("A feat keeps its prerequisite in words, an optional feature comes as a feat and says why, a background's grants are picks, a species and its subspecies, a class with its features by level, its subclasses and a roll table.", () => {
+await test("A feat keeps its prerequisite in words, an optional feature of no list comes as a feat and says why, a background's grants are picks, a species and its subspecies with their speeds, a class with its features by level, its subclasses and a roll table.", () => {
   const strider = byName(mire, "Marsh Strider");
   assert.equal(strider.data.prerequisite, "level 4, Dexterity 13 or higher");
   assert.ok(strider.unread.some((line) => /ability score increase/.test(line)));
-  const eyes = byName(mire, "Eyes of the Fen");
-  assert.equal(eyes.kind, "feat");
-  assert.equal(eyes.data.prerequisite, "Warlock level 5");
-  assert.match(eyes.notes[0], /^An eldritch invocation from a list of options, brought in as a feat/);
+  const lore = byName(mire, "Swamp Lore");
+  assert.equal(lore.kind, "feat");
+  assert.match(lore.notes[0], /^An optional feature that names no list of options, brought in as a feat/);
+  assert.equal(mire.entries.filter((entry) => entry.name === "Eyes of the Fen").length, 0, "an option of a list is no feat of its own");
   const guide = byName(mire, "Fen Guide").data;
   assert.equal(guide.feature, "Safe Paths");
   assert.deepEqual(guide.grants.skills, ["survival", "nature"]);
@@ -234,7 +234,9 @@ await test("A feat keeps its prerequisite in words, an optional feature comes as
   assert.deepEqual(folk.data.asi, [{ attributes: ["Dexterity"], value: 2 }, { attributes: ["Wisdom"], value: 1 }]);
   assert.equal(folk.data.vision, "Darkvision 60 ft.");
   assert.doesNotMatch(folk.data.traits, /^Age\./);
-  assert.ok(folk.unread.some((line) => /swim speed/.test(line)));
+  // Swimming in feet, climbing at its walking speed: fields of the species.
+  assert.deepEqual(folk.data.speed, { walk: 30, swim: 30, climb: "walk" });
+  assert.ok(!folk.unread.some((line) => /speed/.test(line)));
   const deep = byName(mire, "Mirefolk (Deep)").data;
   assert.equal(deep.asi.length, 3);
   assert.match(deep.traits, /Pressure Hardened/);
@@ -317,9 +319,13 @@ await test("A Fight Club 5e class reads its saves, skills, training, features by
   assert.deepEqual(data.levels["1"][0].uses, { count: 2, recharge: "long", action: "bonus", effect: { kind: "none" } });
   assert.ok(warden.unread.some((line) => /Tidal Surge's uses grow/.test(line)));
   assert.equal(data.desc, "Wardens keep the river mouths against what the tide brings in.");
-  // A pick's options are told in the feature that offers them, and said.
-  assert.match(data.levels["2"][0].d, /Options:\nShoremaster: .*\nUndertow: /);
-  assert.ok(warden.notes.some((note) => /2 Fighting Style options/.test(note)));
+  // A pick's options are a pool the class teaches, one pick at its level.
+  assert.equal(data.levels["2"][0].d, "You adopt a style of fighting suited to the shore.");
+  assert.deepEqual(data.pools, [{ pool: "homebrew:@option_pool:Fighting Style", gains: { 2: 1 } }]);
+  assert.ok(warden.notes.some((note) => /option pool Fighting Style, one pick at level 2/.test(note)));
+  const style = club.entries.find((entry) => entry.kind === "option_pool");
+  assert.equal(style.name, "Fighting Style");
+  assert.deepEqual(style.data, { desc: "", noun: "Fighting Style", options: [{ name: "Shoremaster", d: "You have a +1 bonus to attack rolls while standing in water." }, { name: "Undertow", d: "When you hit a creature, you can pull it 5 feet toward you." }] });
   // Its subclass features never land on the class.
   assert.ok(!Object.values(data.levels).flat().some((row) => /Reef|Storm|Coral/.test(row.n)));
 });
@@ -356,14 +362,14 @@ await test("A Fight Club 5e species reads its size, speed, scores, skills, darkv
   const mud = byName(club, "Mudscale");
   assert.equal(mud.kind, "race");
   assert.deepEqual(mud.data.asi, [{ attributes: ["Constitution"], value: 2 }, { attributes: ["Wisdom"], value: 1 }]);
-  assert.deepEqual(mud.data.speed, { walk: 30 });
+  assert.deepEqual(mud.data.speed, { walk: 30, swim: 30 });
   assert.deepEqual(mud.data.languages, ["Common", "Draconic"]);
   assert.equal(mud.data.bonusLanguages, 1);
   assert.equal(mud.data.vision, "Darkvision 60 ft.");
   assert.deepEqual(mud.data.skills, ["survival"]);
   assert.equal(mud.data.desc, "Mudscales are broad, slow-spoken folk of the river deltas.");
   assert.doesNotMatch(mud.data.traits, /^Age\./m);
-  assert.ok(mud.unread.some((line) => /swim speed/.test(line)));
+  assert.ok(!mud.unread.some((line) => /speed/.test(line)));
   assert.ok(mud.unread.some((line) => /hp \+1/.test(line)));
   const hill = byName(club, "Dwarf (Hill)");
   assert.equal(hill.data.speed.walk, 25);
@@ -382,7 +388,7 @@ await test("A Fight Club 5e species reads its size, speed, scores, skills, darkv
 
 await test("The review holds a compendium's options to the Homebrew normalizer and sets them beside SRD 5.1: the SRD's own class, subclass, species, background and a feat the engines run start unticked, and a feat kept runs as the published one.", () => {
   const reviews = new Map(club.entries.map((entry) => [entry.name, reviewEntry(reviewRequest(entry, new Set()), { userId: "nobody" })]));
-  for (const name of ["Tidewarden", "Oath of the Reef", "Oath of the Storm", "Shieldbreaker", "Mudscale", "Silt Diver", "Reedrunner", "Bog Sense"]) {
+  for (const name of ["Fighting Style", "Tidewarden", "Oath of the Reef", "Oath of the Storm", "Shieldbreaker", "Mudscale", "Silt Diver", "Reedrunner", "Bog Sense"]) {
     const review = reviews.get(name);
     assert.equal(review.ok, true, `${name}: ${review.problem}`);
     assert.equal(review.ticked, true, `${name} starts ticked`);
@@ -404,7 +410,10 @@ await test("The review holds a compendium's options to the Homebrew normalizer a
   const built = bundleFromReviews({ fileName: "compendium.xml", format: "fight-club", title: "Compendium", credits: [] }, club.entries, reviewsById, ticked, "unknown", "2026-12-21");
   const read = readBundle(JSON.stringify(built.bundle));
   assert.ok(!("error" in read), read.error);
-  assert.deepEqual(read.bundle.homebrew.filter((entry) => ["class", "archetype", "race", "background", "feat"].includes(entry.kind)).map((entry) => entry.name).sort(), ["Bog Sense", "Mudscale", "Oath of the Reef", "Oath of the Storm", "Reedrunner", "Shieldbreaker", "Silt Diver", "Tidewarden"]);
+  assert.deepEqual(read.bundle.homebrew.filter((entry) => ["class", "archetype", "race", "background", "feat", "option_pool"].includes(entry.kind)).map((entry) => entry.name).sort(), ["Bog Sense", "Fighting Style", "Mudscale", "Oath of the Reef", "Oath of the Storm", "Reedrunner", "Shieldbreaker", "Silt Diver", "Tidewarden"]);
+  const pool = read.bundle.homebrew.find((entry) => entry.kind === "option_pool");
+  assert.equal(readProvenance(pool.data.provenance).format, "Fight Club 5e XML");
+  assert.equal(read.bundle.homebrew.find((entry) => entry.name === "Tidewarden").data.pools[0].pool, "homebrew:@option_pool:Fighting Style");
   assert.equal(readProvenance(read.bundle.homebrew.find((entry) => entry.name === "Tidewarden").data.provenance).format, "Fight Club 5e XML");
 });
 
@@ -538,6 +547,46 @@ await test("The ticks become a workshop bundle the bundle schema reads: converte
   assert.deepEqual(fewer.counts, { monsters: 0, homebrew: 1, tables: 0 });
   assert.equal(fewer.bundle.privateSource, "");
   assert.equal(entryProvenance(file, byName(mire, "Mire Hex"), "cc-by-4.0", "2026-12-21").licence, "cc-by-4.0");
+});
+
+await test("5etools optional features become an option pool for each list they name, its options' level and spell prerequisites kept and any other told in their words; a class's or subclass's progression of a list, as a map or as twenty totals, teaches its pool the new picks at each level.", () => {
+  const secrets = byName(mire, "Fen Secrets");
+  assert.equal(secrets.kind, "option_pool");
+  assert.equal(secrets.data.noun, "Eldritch Invocation");
+  assert.deepEqual(secrets.data.options.map((option) => option.name), ["Eyes of the Fen", "Mudwalk", "Reed Whistle - Fen"]);
+  assert.deepEqual(secrets.data.options[0].req, { level: 5 });
+  assert.deepEqual(secrets.data.options[1].req, { spell: "Mire Hex" });
+  assert.deepEqual(secrets.data.options[2].req, { level: 2 });
+  assert.match(secrets.data.options[2].d, /^Prerequisite: Pact of the Chain\. You can call a heron/);
+  assert.ok(secrets.unread.some((line) => /Reed Whistle - Fen: its prerequisite \(Pact of the Chain\)/.test(line)));
+  assert.match(secrets.notes[0], /^Taught by Bogwarden \(levels 2, 5, 9\)/);
+  assert.deepEqual(byName(mire, "Bogwarden").data.pools, [{ pool: "homebrew:@option_pool:Fen Secrets", gains: { 2: 1, 5: 1, 9: 1 } }]);
+  assert.deepEqual(byName(mire, "Path of Reeds").data.pools, [{ pool: "homebrew:@option_pool:Reed Tricks", gains: { 3: 2, 7: 1, 15: 1 } }]);
+  assert.equal(byName(mire, "Reed Tricks").data.noun, "Maneuver");
+  // A list no class in the file teaches still comes, and says so.
+  const styles = byName(mire, "Fighting Styles");
+  assert.match(styles.notes[0], /No class or subclass in this file teaches it/);
+  // The review holds each pool to the save's own check.
+  for (const name of ["Fen Secrets", "Reed Tricks", "Fighting Styles"]) {
+    const review = mireReviews.get(byName(mire, name).id);
+    assert.equal(review.ok, true, `${name}: ${review.problem}`);
+    assert.equal(review.ticked, true);
+  }
+  assert.equal(mireReviews.get(byName(mire, "Fen Secrets").id).summary, "3 options of Eldritch Invocation");
+  assert.equal(mireReviews.get(byName(mire, "Bogwarden").id).homebrew.data.pools[0].pool, "homebrew:@option_pool:Fen Secrets");
+});
+
+await test("The reader holds a pool to the save's own limits, and a pool past them is cut and says what was left out.", async () => {
+  const { POOL_LIMITS } = await import("../src/lib/homebrew/option-pool-data.ts");
+  const { IMPORT_POOL_LIMITS } = await import("../src/lib/format-import/fivetools-pools-logic.ts");
+  for (const [key, value] of Object.entries(IMPORT_POOL_LIMITS)) assert.equal(value, POOL_LIMITS[key], key);
+  const many = Array.from({ length: 45 }, (_, index) => ({ name: `Trick ${index + 1}: of (the) marsh`, source: "X", featureType: ["MV:B"], entries: ["A trick."] }));
+  const read = await readImportFile("many.json", JSON.stringify({ optionalfeature: many }), noPause);
+  const pool = read.entries[0];
+  assert.equal(pool.data.options.length, POOL_LIMITS.options);
+  assert.equal(pool.data.options[0].name, "Trick 1 of - the marsh");
+  assert.ok(pool.unread.some((line) => /holds 45 options; a pool holds 40/.test(line)));
+  assert.equal(reviewEntry(reviewRequest(pool, new Set()), { userId: "nobody" }).ok, true);
 });
 
 if (hasPack) {

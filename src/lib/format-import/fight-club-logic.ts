@@ -20,7 +20,8 @@ import {
   type Pause,
 } from "./format-logic.ts";
 import { childText, childrenNamed, findAll, parseXml, XmlRefusal, type XmlNode } from "./xml-logic.ts";
-import { backgroundOf, bareName, classOf, featOf, fightClub2024, raceOf, speciesName } from "./fight-club-options-logic.ts";
+import { backgroundOf, bareName, classOf, featOf, fightClub2024, raceOf, speciesName, type ClassChoice } from "./fight-club-options-logic.ts";
+import { IMPORT_POOL_LIMITS, POOL_REF, poolSafe } from "./fivetools-pools-logic.ts";
 
 // A Fight Club 5e (and Game Master 5e) XML compendium: <compendium> holding
 // flat <monster>, <spell> and <item> elements. A creature's traits and
@@ -186,6 +187,54 @@ function itemEntry(node: XmlNode, index: number): ForeignEntry {
   return { id: `item:${index}`, kind: "item", name: childText(node, "name").slice(0, 120), credit: "", edition: "2014", unread, notes: [], item };
 }
 
+// A class's picks ("Fighting Style: Archery") as option pools it teaches,
+// one pick at the level the file offers it; past the grants a class holds,
+// the options are told in the words of the feature that offers them.
+function choicePools(
+  choices: ClassChoice[],
+  className: string,
+  index: number,
+  base: Pick<ForeignEntry, "credit" | "edition">,
+  data: Record<string, unknown>,
+  unread: string[],
+  notes: string[],
+  add: (entry: ForeignEntry) => void,
+  taken: Set<string>,
+): Array<{ pool: string; gains: Record<string, number> }> {
+  const grants: Array<{ pool: string; gains: Record<string, number> }> = [];
+  for (const [place, choice] of choices.entries()) {
+    const options = choice.options
+      .map((option) => ({ name: poolSafe(option.name, IMPORT_POOL_LIMITS.name), d: option.desc.slice(0, IMPORT_POOL_LIMITS.text) }))
+      .filter((option, at, all) => option.name && all.findIndex((other) => nameKey(other.name) === nameKey(option.name)) === at)
+      .slice(0, IMPORT_POOL_LIMITS.options);
+    if (grants.length >= IMPORT_POOL_LIMITS.grants || !options.length) {
+      const levels = (data.levels ?? {}) as Record<string, Array<{ n: string; d: string }>>;
+      const row = (levels[String(choice.level)] ??= []).find((feature) => nameKey(feature.n) === nameKey(choice.title));
+      const words = choice.options.map((option) => `${option.name}: ${option.desc}`.trim()).join("\n");
+      if (row) row.d = [row.d, `Options:\n${words}`].filter(Boolean).join("\n\n").slice(0, 1_500);
+      unread.push(`It offers more than ${IMPORT_POOL_LIMITS.grants} lists of options; the ${choice.title} options are told in that feature's words.`);
+      continue;
+    }
+    let name = poolSafe(choice.title, 80);
+    if (taken.has(nameKey(name))) name = poolSafe(`${className} ${choice.title}`, 80);
+    taken.add(nameKey(name));
+    if (choice.options.length > options.length) unread.push(`Its ${choice.title} list holds ${choice.options.length} options; a pool holds ${IMPORT_POOL_LIMITS.options}, so the rest were left out.`);
+    add({
+      id: `option_pool:${index}.${place}`,
+      kind: "option_pool",
+      name,
+      credit: base.credit,
+      edition: base.edition,
+      unread: [],
+      notes: [`Taught by ${className} (level ${choice.level}). Keep it ticked beside it: a class teaches a pool that comes in with it.`],
+      data: { desc: "", noun: poolSafe(choice.title, IMPORT_POOL_LIMITS.noun) || "Option", options },
+    });
+    grants.push({ pool: `${POOL_REF}${name}`, gains: { [String(choice.level)]: 1 } });
+    notes.push(`Its ${choice.title} options come in as the option pool ${name}, one pick at level ${choice.level}.`);
+  }
+  return grants;
+}
+
 export async function readFightClub(fileName: string, text: string, pause: Pause = nextTask): Promise<FileRead> {
   let root: XmlNode;
   try {
@@ -216,6 +265,7 @@ export async function readFightClub(fileName: string, text: string, pause: Pause
   const entries: ForeignEntry[] = [];
   const seen = new Set<string>();
   let worked = 0;
+  const poolNames = new Set<string>();
   const add = (entry: ForeignEntry) => {
     const key = `${entry.kind}:${nameKey(entry.name)}`;
     if (!entry.name || seen.has(key)) return;
@@ -257,7 +307,8 @@ export async function readFightClub(fileName: string, text: string, pause: Pause
       }
       case "class": {
         const read = classOf(node, name, spellsOf.get(name.toLowerCase()) ?? []);
-        add({ ...base, kind: "class", data: read.data, unread: read.unread, notes: read.notes });
+        const grants = choicePools(read.choices, name, index, base, read.data, read.unread, read.notes, add, poolNames);
+        add({ ...base, kind: "class", data: { ...read.data, ...(grants.length ? { pools: grants } : {}) }, unread: read.unread, notes: read.notes });
         for (const [place, subclass] of read.subclasses.entries()) {
           add({ ...base, id: `archetype:${index}.${place}`, kind: "archetype", name: subclass.name.slice(0, 120), data: subclass.data, unread: subclass.unread });
         }

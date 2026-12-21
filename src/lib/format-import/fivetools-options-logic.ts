@@ -53,9 +53,9 @@ export function featOf(entity: Json, refs: TagRefs): { data: Json; unread: strin
   return { data, unread };
 }
 
-// A 5etools optional feature (an invocation, a maneuver, a fighting style)
-// as a feat: OGM has no pools of options to put it in yet.
-const FEATURE_TYPES: Record<string, string> = {
+// What one option of each 5etools optional feature list is called, by its
+// featureType code: the noun of its pool (fivetools-pools-logic.ts).
+export const FEATURE_TYPES: Record<string, string> = {
   EI: "Eldritch Invocation",
   "MV:B": "Maneuver",
   MV: "Maneuver",
@@ -72,16 +72,12 @@ const FEATURE_TYPES: Record<string, string> = {
   RN: "Rune",
 };
 
+// An optional feature that names no list of options (no featureType) as
+// a feat; one that does joins its list's option pool (fivetools-pools-logic.ts).
 export function optionalFeatureOf(entity: Json, refs: TagRefs): { data: Json; unread: string[]; notes: string[] } {
   const feat = featOf(entity, refs);
-  const kinds = list(entity.featureType).map((code) => FEATURE_TYPES[String(code)] ?? String(code));
-  const kind = kinds[0] ?? "Optional feature";
   feat.unread = feat.unread.filter((line) => !line.startsWith("Its ability score"));
-  return {
-    data: { ...feat.data, desc: [`${kind}.`, feat.data.desc].filter(Boolean).join(" ") },
-    unread: feat.unread,
-    notes: [`${/^[aeiou]/i.test(kind) ? "An" : "A"} ${kind.toLowerCase()} from a list of options, brought in as a feat: the workshop has no option lists on this server yet.`],
-  };
+  return { data: feat.data, unread: feat.unread, notes: ["An optional feature that names no list of options, brought in as a feat."] };
 }
 
 export const SKILL_IDS = [
@@ -170,8 +166,15 @@ export function speciesOf(entity: Json, refs: TagRefs, parent: Json | null): { d
   const merged = parent ? { ...parent, ...entity, entries: [...list(parent.entries), ...list(entity.entries)], ability: [...list(parent.ability), ...list(entity.ability)] } : entity;
   const size = SIZE_WORDS[String(list(merged.size)[0] ?? "M")] ?? "Medium";
   const speed = typeof merged.speed === "number" ? merged.speed : numberOf(record(merged.speed).walk) ?? 30;
-  const otherSpeeds = Object.keys(record(merged.speed)).filter((mode) => mode !== "walk" && ["fly", "swim", "climb", "burrow"].includes(mode));
-  if (otherSpeeds.length) unread.push(`Its ${otherSpeeds.join(" and ")} speed is told in its traits; species movement other than walking is not a field on this server.`);
+  // Flying, swimming and climbing, each feet or `true` for its walking
+  // speed (src/lib/homebrew/species-speeds.ts); burrowing has no field.
+  const speeds: Json = {};
+  for (const mode of ["fly", "swim", "climb"]) {
+    const raw = record(merged.speed)[mode];
+    const feet = raw === true ? "walk" : typeof raw === "number" ? raw : numberOf(record(raw).number);
+    if (feet !== null && feet !== undefined && feet !== 0) speeds[mode] = feet;
+  }
+  if (record(merged.speed).burrow) unread.push("Its burrowing speed is told in its traits; a species has no burrowing speed field.");
   const asi: Array<{ attributes: string[]; value: number }> = [];
   let asiChoice: Json | null = null;
   for (const group of list(merged.ability)) {
@@ -195,7 +198,7 @@ export function speciesOf(entity: Json, refs: TagRefs, parent: Json | null): { d
     desc: entriesProse(record(merged.fluff).entries, refs),
     traits,
     size,
-    speed: { walk: speed },
+    speed: { walk: speed, ...speeds },
     languages: Object.entries(languages).filter(([key, on]) => on === true && !key.startsWith("any") && key !== "other").map(([key]) => titled(key)),
     ...(numberOf(languages.anyStandard) ? { bonusLanguages: numberOf(languages.anyStandard) } : {}),
     vision: numberOf(merged.darkvision) ? `Darkvision ${numberOf(merged.darkvision)} ft.` : "",

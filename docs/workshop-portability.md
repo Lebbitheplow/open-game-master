@@ -309,13 +309,19 @@ subclass and roll table in the Homebrew editor's fields. A Fight Club 5e
 casts from its `<slots>` (full, half or pact; the file's spells that name
 it become its own list); its optional "Martial Archetype: Champion"
 features become subclasses of their own, and a pick's options ("Fighting
-Style: Archery") are told in the feature that offers them. A `<race>`,
+Style: Archery") become an option pool the class teaches, one pick at the
+level the file offers it. A `<race>`,
 `<background>` and `<feat>` read their grants from the paragraphs the
 format names (`fight-club-options-logic.ts`). 5etools inline tags become
 the words a book prints, `_copy`/`_mod` copies are resolved inside the
 file, a creature's lair group comes into its lore under "Lair Actions" and
-"Regional Effects" (where the bestiary reads a lair's options), and an
-optional feature comes as a feat (the workshop has no option lists yet).
+"Regional Effects" (where the bestiary reads a lair's options), and
+optional features become an option pool for each list (`featureType`) they
+name, taught by each class or subclass whose `optionalfeatureProgression`
+names that list, with the new picks at each level
+(`fivetools-pools-logic.ts`); an optional feature that names no list comes
+as a feat. A species' flying, swimming and climbing (5etools `speed`, a
+Fight Club speed line or its traits' words) are its own speeds.
 `/api/workshops/import-file` checks each entry as the paste does, a batch
 at a time, and sets each beside SRD 5.1: creatures by Match to SRD 5.1,
 and a spell, item, class, subclass, species, background or feat the SRD
