@@ -315,6 +315,29 @@ line too (`src/app/licenses/page.tsx`, held there by
 An export's `settings` (where WorldForge keeps API keys) is never read or
 stored.
 
+## Decoders for uploaded session recordings
+
+A session recording uploaded as WAV, or recorded in the page, is read by
+Open Game Master's own code. For the compressed formats the host fetches a
+decoder from npm's published files the first time a recording needs it,
+each pinned by version and checked against its SHA-256 digest
+(`src/lib/session-upload/decoder-assets.ts`), and keeps it under
+`models/speech/decoders`:
+
+- MP3: [mpg123-decoder](https://github.com/eshaz/wasm-audio-decoders) 1.0.3
+  (MIT), which embeds [mpg123](https://www.mpg123.de/) compiled to
+  WebAssembly (LGPL-2.1);
+- FLAC and Ogg Vorbis: `@wasm-audio-decoders/flac` 0.2.12 and
+  `@wasm-audio-decoders/ogg-vorbis` 0.1.20 (MIT), which embed libFLAC and
+  libvorbis (BSD-3-Clause) and codec-parser (LGPL-3.0-or-later);
+- Opus (Ogg and WebM) and AAC (M4A, MP4): [@moq/libav](https://www.npmjs.com/package/@moq/libav)
+  0.22.0, a [libav.js](https://github.com/Yahweasel/libav.js) build of
+  ffmpeg's decoders with Opus (LGPL-2.1-or-later).
+
+They are copyleft, so they are fetched by the host rather than shipped:
+nothing Open Game Master distributes includes them. The repository lists
+them as development dependencies only, so its tests can run offline.
+
 ## pdf.js (the adventure PDF reader)
 
 The adventure PDF import reads books in the page with Mozilla's
