@@ -1,0 +1,21 @@
+Thornback Lurker
+Medium monstrosity, unaligned
+Armor Class 14 (natural armor)
+Hit Points 33 (6d8 + 6)
+Speed 30 ft., climb 20 ft.
+STR DEX CON INT WIS CHA
+14 (+2) 15 (+2) 12 (+1) 4 (−3) 11 (+0) 6 (−2)
+Skills Stealth +6
+Senses darkvision 60 ft., passive
+Perception 10
+Languages —
+Challenge 1 (200 XP)
+Bramble Hide. A creature that touches the lurker or hits it with a melee
+attack while within 5 feet of it takes 2 (1d4) piercing damage.
+Actions
+Multiattack. The lurker makes two attacks: one with its bite and one with
+its claws.
+Bite. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6
+(1d8 + 2) piercing damage.
+Claws. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6 +
+2) slashing damage.

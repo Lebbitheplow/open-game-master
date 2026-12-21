@@ -23,7 +23,7 @@ import { runInUsageScope } from "@/lib/usage/scope";
 import { settleItemsAndSpells, settleMonsters } from "@/lib/pdf-import/equivalents";
 import { settleNames } from "@/lib/pdf-import/matches";
 import { buildDraftFromBlocksSliced, buildDraftSliced, withoutExtension, type Draft } from "@/lib/pdf-import/draft-logic";
-import { documentBlocks, documentFormatOf, notesAsChapters } from "@/lib/doc-import/document-logic";
+import { DOCUMENT_LORE_FLOOR, documentBlocks, documentFormatOf, notesAsChapters } from "@/lib/doc-import/document-logic";
 import { describePictures } from "@/lib/pdf-import/picture-logic";
 import {
   chunkChars,
@@ -114,7 +114,7 @@ async function runImport(id: string): Promise<void> {
     if (parts.length && format && format !== "pdf") {
       setImportState(id, { step: "Reading the document", done: 0, total: 0 });
       const laid = format === "notes" ? notesAsChapters(parts, withoutExtension(item.fileName)) : parts;
-      draft = await buildDraftFromBlocksSliced(documentBlocks(laid), { fileName: item.fileName, title: item.title, outline: [] });
+      draft = await buildDraftFromBlocksSliced(documentBlocks(laid), { fileName: item.fileName, title: item.title, outline: [], loreFloor: DOCUMENT_LORE_FLOOR });
       draft.format = format;
       draft.licence = "unknown";
     } else {

@@ -99,6 +99,12 @@ export function readSpellBlocks(blocks: Block[]): ReadText<PastedSpell> & { name
       continue;
     }
     const label = SPELL_LABEL.exec(bare);
+    // A card often lists its classes last, under the description.
+    if (label && /^class(es)?$/i.test(label[1]) && prose.length) {
+      for (const id of classesIn(label[2])) if (!spell.classes.includes(id)) spell.classes.push(id);
+      used.add(block);
+      continue;
+    }
     if (label && prose.length === 0) {
       const key = label[1].toLowerCase();
       const value = label[2].trim();
@@ -202,16 +208,29 @@ export function readItemBlocks(blocks: Block[]): ReadText<PastedItem> & { name: 
       used.add(block);
       continue;
     }
-    const label = /^(cost|price|weight|rarity|attunement)\s*:\s*(.*)$/i.exec(bare);
+    const label = /^(type|cost|price|weight|rarity|attunement)\s*:\s*(.*)$/i.exec(bare);
     if (label && prose.length === 0) {
       const key = label[1].toLowerCase();
       const value = label[2].trim();
-      if (key === "cost" || key === "price") item.cost = value.slice(0, 40);
+      if (key === "type") {
+        // "Type: Ring", "Type: Weapon (longsword)": the type line's words.
+        const typed = ITEM_TYPE.exec(value);
+        item.type = value.slice(0, 60);
+        if (typed) {
+          const kind = typed[1].toLowerCase();
+          item.base = (typed[2] ?? "").trim() || (kind === "shield" ? "shield" : "");
+          item.itemKind = kind === "weapon" || kind === "ammunition" ? "weapon" : kind.startsWith("armo") || kind === "shield" ? "armor" : "magic_item";
+        }
+      } else if (key === "cost" || key === "price") item.cost = value.slice(0, 40);
       else if (key === "weight") {
         const pounds = /([\d.]+)/.exec(value);
         item.weight = pounds ? Number(pounds[1]) : null;
       } else if (key === "rarity") item.rarity = (RARITY.exec(value)?.[1] ?? value).toLowerCase().slice(0, 40);
-      else if (key === "attunement") item.requiresAttunement = !/^(no|none)\b/i.test(value);
+      else if (key === "attunement") {
+        item.requiresAttunement = !/^(no|none)\b/i.test(value);
+        const by = /\bby\s+(.+)$/i.exec(value);
+        if (by) item.attunedBy = by[1].trim().slice(0, 80);
+      }
       used.add(block);
       continue;
     }

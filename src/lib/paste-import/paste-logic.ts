@@ -75,7 +75,24 @@ function failedLabel(text: string): boolean {
   if (/^(armou?r class|ac)\b/i.test(bare)) return !/\d/.test(bare);
   if (/^(hit points|hp)\b/i.test(bare)) return !/\d/.test(bare);
   if (/^(challenge|cr)\b/i.test(bare)) return !/\d/.test(bare);
-  if (/^speed\b/i.test(bare)) return !/\d+\s*ft/i.test(bare);
+  if (/^speed\b/i.test(bare)) return !/\d+\s*(ft|feet)/i.test(bare);
+  return false;
+}
+
+// What a line inside a creature's block may be: a label the reader takes, a
+// list's title, the scores, a named trait or action (bold, as the text
+// reader writes a run-in title), or the newer printing's lines it reads
+// past. Anything else before the challenge is a line it took and did not
+// understand ("Hit Dice 8", a garbled scan line): the author should look.
+const READ_LABELS =
+  /^(armou?r class|ac|hit points|hp|speed|saving throws|saves|skills|damage (vulnerabilities|resistances|immunities)|vulnerabilities|resistances|immunities|condition immunities|senses|languages|challenge|cr|proficiency bonus|initiative|gear)\b/i;
+function understood(block: Block, typed: boolean): boolean {
+  const bare = plain(block.text);
+  if (READ_LABELS.test(bare)) return true;
+  if (/^(actions|bonus actions|reactions|legendary actions|lair actions|regional effects|mythic actions)$/i.test(bare)) return true;
+  if (/^(str|dex|con|int|wis|cha)\b/i.test(bare) || (bare.match(/\d{1,2}\s*\([+\-−–]?\s*\d+\s*\)/g) ?? []).length >= 3) return true;
+  if (/^\*\*/.test(block.text.trim())) return true;
+  if (typed && block.kind === "heading") return true;
   return false;
 }
 
@@ -147,7 +164,13 @@ export function readPaste(input: string, kind?: PasteKind): PasteRead {
     return { ...empty, system, name: head ? plain(head.text).slice(0, 80) : "", lines: linesOf(read, new Set(head ? [head] : []), new Set(), new Set()) };
   }
   const used = new Set(found.blocks);
-  const failed = new Set(found.blocks.filter((block) => failedLabel(block.text)));
+  // A 5e block's lines before its challenge, each one a thing the reader
+  // knows; another system's block is read whole by its own reader.
+  const head = found.blocks[0];
+  const typeBlock = found.blocks[1] && isTypeLine(found.blocks[1].text) ? found.blocks[1] : null;
+  const challengeAt = found.blocks.findIndex((block) => /^(challenge|cr)\b/i.test(plain(block.text)));
+  const strange = system === "bx" || system === "pathfinder" ? [] : found.blocks.slice(0, challengeAt < 0 ? found.blocks.length : challengeAt).filter((block) => block !== head && block !== typeBlock && !understood(block, true));
+  const failed = new Set([...found.blocks.filter((block) => failedLabel(block.text)), ...strange]);
   // Prose around the block is what the creature is like.
   const desc = new Set(read.blocks.filter((block) => !used.has(block) && isProse(block.text)));
   const monster = { ...found.monster };

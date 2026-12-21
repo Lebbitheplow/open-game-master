@@ -206,7 +206,12 @@ export function* draftWork(reading: Reading, pictures: KeptPicture[]): Generator
 
 // What a draft is read from besides its blocks: the file's name, its own
 // title and its bookmarks.
-export type DraftHead = Pick<Reading, "fileName" | "title" | "outline">;
+export type DraftHead = Pick<Reading, "fileName" | "title" | "outline"> & {
+  // The fewest letters a section needs to be kept as lore: a book's
+  // headings over a line or two are its furniture (160), a note of a few
+  // lines in someone's notes is a note.
+  loreFloor?: number;
+};
 
 // The draft of blocks already laid out: a PDF's, from its layout, or a
 // Word document's, Markdown's or a notes archive's, read as text
@@ -347,7 +352,7 @@ export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictur
     const text = sectionText(section, lifted);
     sectionsOut.push({ id: section.id, title: section.title, path: section.path, level: section.level, pageStart: section.pageStart, pageEnd: section.pageEnd, text });
     // A keyed room is a place now; its words are the place's.
-    if (plain(text).length < 160 || areaSections.has(section.id)) continue;
+    if (plain(text).length < (reading.loreFloor ?? 160) || areaSections.has(section.id)) continue;
     const pieces = parts(text, LORE_MAX);
     const chapter = section.path[0] ?? section.title;
     pieces.forEach((piece, index) => {

@@ -34,6 +34,10 @@ export const DOCUMENT_LIMITS = {
   batch: 40,
 } as const;
 
+// A note of a sentence or two is still a note worth keeping as lore (a
+// book's sections need 160 letters, src/lib/pdf-import/draft-logic.ts).
+export const DOCUMENT_LORE_FLOOR = 40;
+
 export type DocumentPart = {
   // 1-based: the part's page in the import.
   n: number;

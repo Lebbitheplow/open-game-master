@@ -229,8 +229,9 @@ export function textToBlocks(input: string, options: TextBlockOptions = {}): Tex
       continue;
     }
     // A setext heading: "Title" over "=====" or "-----".
-    if (/^(=+|-+)$/.test(trimmed) && current && (current as Draft).kind !== "heading" && (current as Draft).lines.length === 1 && !(current as Draft).rows && titleLike((current as Draft).text)) {
-      const draft = current as Draft;
+    const above = drafts[drafts.length - 1];
+    if (/^(=+|-+)$/.test(trimmed) && above && above.lines.length === 1 && above.lines[0] === index - 1 && !above.rows && (above.kind === "heading" || titleLike(above.text))) {
+      const draft = above;
       draft.kind = "heading";
       draft.level = trimmed.startsWith("=") ? 1 : 2;
       draft.bold = true;
@@ -276,7 +277,9 @@ export function textToBlocks(input: string, options: TextBlockOptions = {}): Tex
       sawFirst = true;
       continue;
     }
-    const bullet = /^\s*(?:[-*+]|\d+[.)])\s+/.test(unquoted) && !/^\s*\*\*/.test(unquoted);
+    // A list item. A numbered one only in Markdown: in copied text "2)
+    // slashing damage" is the end of a line the column broke.
+    const bullet = (/^\s*[-*+]\s+/.test(unquoted) || (markdown && /^\s*\d+\.\s+/.test(unquoted))) && !/^\s*\*\*/.test(unquoted);
     const body = inlineText(bullet ? unquoted.replace(/^\s*(?:[-*+])\s+/, "") : trimmed);
     if (!body) {
       decoration.add(index);
