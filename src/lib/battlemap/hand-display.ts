@@ -14,6 +14,7 @@ import type { HandCard } from "@/lib/battlemap/hand-core";
 import { contentName } from "@/lib/content/names";
 import { frTables } from "@/lib/i18n/fr-tables";
 import { matchResource } from "@/lib/srd/class-resources";
+import { MECH_OVERRIDES } from "@/lib/srd/spell-mech-overrides";
 import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
 import { textKey } from "@/lib/language/text-logic";
 import { translate, type Locale } from "@/lib/messages-logic";
@@ -71,7 +72,8 @@ const CONDITION_WORD: Record<string, string> = {
 
 // A condition word as the reader reads it: the keyed engine words first,
 // then a "head (note)" rides its bracket on the head's word, then the SRD's
-// official print through the conditions table, then the word as stored. The
+// official print through the conditions table, then a spell's own effect
+// through the spells table (spellEffectWord), then the word as stored. The
 // basics' own conditions (Dodging, Grappled…) are keyed by their builders
 // already and fall through untouched, as does a card's own Concentration.
 export function conditionWord(condition: string, t: T = enT, locale: Locale = "en"): string {
@@ -86,7 +88,38 @@ export function conditionWord(condition: string, t: T = enT, locale: Locale = "e
     const head = CONDITION_WORD[bracketed[1].trim()];
     if (head) return `${t(head)} (${bracketed[2]})`;
   }
-  return contentName("conditions", raw, locale);
+  const official = contentName("conditions", raw, locale);
+  if (official !== raw || locale === "en") return official;
+  return spellEffectWord(raw, locale) ?? raw;
+}
+
+// A spell's own effect ("shield of faith", "blessed") is neither an SRD
+// condition nor a keyed engine word, so the conditions table misses it
+// (issue #1499). It reads as the spell that lays it: the word itself when it
+// is the spell's name ("shield of faith", "mage armor"), else the spell whose
+// mechanics row lays that word ("blessed" is Bless's, "hasted" Haste's). The
+// first row to lay a word names it; the SRD conditions several spells share
+// ("charmed") never get here, the conditions table reads them first.
+let effectSpells: Map<string, string> | null = null;
+function effectSpellOf(word: string): string | null {
+  if (!effectSpells) {
+    effectSpells = new Map();
+    for (const [spell, mech] of Object.entries(MECH_OVERRIDES)) {
+      for (const laid of [mech.condition?.name, mech.buff?.condition]) {
+        if (laid && !effectSpells.has(textKey(laid))) effectSpells.set(textKey(laid), spell);
+      }
+    }
+  }
+  return effectSpells.get(textKey(word)) ?? null;
+}
+
+function spellEffectWord(word: string, locale: Locale): string | null {
+  for (const spell of [word, effectSpellOf(word)]) {
+    if (!spell) continue;
+    const named = contentName("spells", spell, locale);
+    if (named !== spell) return named;
+  }
+  return null;
 }
 
 // ---- feature and spell chip names ----

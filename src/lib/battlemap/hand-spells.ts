@@ -384,8 +384,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
       : (typed && struck?.onHit ? t("{dice} {onHit}", { dice: typed, onHit: struck.onHit.replace(/^\+/, "+ ") }) : typed) ||
         (mech.buff
           ? // A buff with an aura that hurts (Spirit Guardians) names the
-            // engine's dice beside it; the card itself aims at no enemy.
-            `${mech.buff.condition}${mech.resolution === "buff" && rolled ? `, ${typedDice(rolled.dice, mech, null, t, locale)}` : ""}`
+            // engine's dice beside it; the card itself aims at no enemy. The
+            // effect reads in the reader's word, as a feature card's does.
+            `${conditionWord(mech.buff.condition, t, locale)}${mech.resolution === "buff" && rolled ? `, ${typedDice(rolled.dice, mech, null, t, locale)}` : ""}`
           : "");
   const roll =
     struck

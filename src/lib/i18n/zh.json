@@ -12630,7 +12630,25 @@
     "Reliquary": "圣物匣",
     "Sprig of mistletoe or totem": "槲寄生枝或图腾",
     "Wooden staff": "木杖",
-    "Yew wand": "紫杉魔杖"
+    "Yew wand": "紫杉魔杖",
+    "{name} is raging and cannot cast spells or concentrate on them. They can cast once the rage ends.": "{name}正处于狂暴状态，无法施法，也无法专注于法术。狂暴结束后才能施法。",
+    "{name} is wearing armor they are not trained in ({armor}) and cannot cast spells in it. They cast again once it is off.": "{name}穿着未受训练的护甲（{armor}），无法在其中施法。脱下后才能再次施法。",
+    "their armor": "自己的护甲",
+    "{spell} has a verbal component and {name} is {condition}: they cannot speak the words. A spell with no verbal component could still be cast.": "{spell}有言语成分，而{name}处于{condition}状态：无法念出咒语。没有言语成分的法术仍可施放。",
+    "{spell} needs a free hand for its gestures, and both of {name}'s hands are full. They must put a weapon away or lower the shield first (unequip it on the sheet).": "{spell}需要一只空手来做手势，而{name}的双手都被占用。必须先收起一件武器或放下盾牌（在角色卡上卸下）。",
+    "{spell} needs a free hand for its material component, and both of {name}'s hands are full. They must put a weapon away or lower the shield first (unequip it on the sheet).": "{spell}需要一只空手来处理材料成分，而{name}的双手都被占用。必须先收起一件武器或放下盾牌（在角色卡上卸下）。",
+    "{spell} needs a free hand for its material component (the same hand makes the gestures), and both of {name}'s hands are full. They must put a weapon away or lower the shield first (unequip it on the sheet).": "{spell}需要一只空手来处理材料成分（同一只手也做手势），而{name}的双手都被占用。必须先收起一件武器或放下盾牌（在角色卡上卸下）。",
+    "{spell} needs a free hand for its material component, and both of {name}'s hands are full; War Caster frees the gestures, not the material. They must put a weapon away or lower the shield first (unequip it on the sheet).": "{spell}需要一只空手来处理材料成分，而{name}的双手都被占用；战争施法者只免除手势，不免除材料。必须先收起一件武器或放下盾牌（在角色卡上卸下）。",
+    "{spell} needs a free hand for its material component (the same hand makes the gestures), and both of {name}'s hands are full; War Caster frees the gestures, not the material. They must put a weapon away or lower the shield first (unequip it on the sheet).": "{spell}需要一只空手来处理材料成分（同一只手也做手势），而{name}的双手都被占用；战争施法者只免除手势，不免除材料。必须先收起一件武器或放下盾牌（在角色卡上卸下）。",
+    "{name} stands inside {caster}'s Silence, where no sound is made: {spell} has a verbal component and cannot be cast there. Step out of the silence first, or cast a spell with no verbal component. Nothing was spent.": "{name}身处{caster}的沉默术中，那里不会发出任何声音：{spell}有言语成分，无法在那里施放。请先走出沉默区域，或施放没有言语成分的法术。未消耗任何资源。",
+    "{name} stands inside Silence, where no sound is made: {spell} has a verbal component and cannot be cast there. Step out of the silence first, or cast a spell with no verbal component. Nothing was spent.": "{name}身处沉默术中，那里不会发出任何声音：{spell}有言语成分，无法在那里施放。请先走出沉默区域，或施放没有言语成分的法术。未消耗任何资源。",
+    "{name} has no spell slot of level {level} or higher left for {spell}; spent slots come back on a long rest (a Pact Magic slot on a short one).": "{name}已没有{level}环或更高的法术位可用于{spell}；已消耗的法术位在长休后恢复（契约魔法法术位在短休后恢复）。",
+    "{name} has already used their reaction; it comes back at the start of their next turn. {spell} is not cast.": "{name}已用过反应；反应在其下个回合开始时恢复。{spell}未被施放。",
+    "{name} has already cast a levelled spell this turn, so {spell} cannot be cast with the bonus action: beside a bonus action spell the only other spell of the turn is a cantrip.": "{name}本回合已施放过一个1环或更高的法术，因此{spell}不能以附赠动作施放：与附赠动作法术同回合的另一个法术只能是戏法。",
+    "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name}本回合已用附赠动作施放了一个法术，因此唯一能施放的另一个法术是施法时间为一个动作的戏法。{spell}需等到其他回合。",
+    "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name}本回合已用附赠动作施放了一个法术，因此本回合唯一能施放的另一个法术是施法时间为一个动作的戏法；在自己回合施放的{spell}不属于此类。",
+    "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name}本回合已用过附赠动作；施放{spell}需要一个附赠动作。",
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name}本回合已用过动作；施放{spell}需要一个动作。额外攻击提供更多武器攻击，而不是第二次施法。"
   },
   "contexts": {
     "Surface": {
