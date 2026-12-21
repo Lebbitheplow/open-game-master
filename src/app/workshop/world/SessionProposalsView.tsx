@@ -109,7 +109,9 @@ export function SessionProposalsView({ campaignId, api, world, onOpen }: { campa
     const payload = await post({ action: "apply", session: shown, items });
     if (!payload) return;
     if (payload.run) setRun(payload.run);
-    setEdits({});
+    // What was left unticked stays unticked: only the applied rows leave.
+    const applied = new Set(payload.applied ?? []);
+    setEdits((current) => Object.fromEntries(Object.entries(current).filter(([id]) => !applied.has(id))));
     const failed = payload.failed ?? [];
     setSaid(
       failed.length

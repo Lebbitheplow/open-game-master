@@ -94,7 +94,13 @@ export default {
       // A clashing Homebrew save: compare, then keep mine.
       const brewed = await (await api.post(`${base}/api/homebrew?workshop=${workshopId}`, { data: { kind: "feat", name: `Tidewise (${viewport})`, data: { desc: "You read the sea." } } })).json();
       const entry = brewed.entry;
-      await t.open(`/workshop/${workshopId}?system=homebrew&open=${entry.id}`);
+      await t.open(`/workshop/${workshopId}?system=homebrew`);
+      const feats = page.locator(`${root}[data-tour="homebrew-kinds"]`).getByText(/^Feats/).locator("visible=true").first();
+      await eventually(() => feats.count(), { timeoutMs: 30_000, label: "the Feats shelf" });
+      await t.tap(feats);
+      const tile = page.getByText(`Tidewise (${viewport})`, { exact: true }).locator("visible=true").first();
+      await eventually(() => tile.count(), { timeoutMs: 30_000, label: "the feat on the owner's shelf" });
+      await t.tap(tile);
       const save = page.getByRole("button", { name: /^Save$/ }).locator("visible=true").first();
       await eventually(() => save.count(), { timeoutMs: 30_000, label: "the entry's Save" });
       const theirs = await coauthor.patch(`${base}/api/homebrew/${entry.id}?workshop=${workshopId}`, { data: { data: { desc: "The co-author's words." }, base: entry.updatedAt } });

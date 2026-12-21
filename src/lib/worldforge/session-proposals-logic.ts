@@ -167,6 +167,17 @@ export function findQuote(chunk: TranscriptLine[], quote: string, fallback: stri
   return null;
 }
 
+// The type a name with nothing else known about it takes: the world's
+// catch-all "Other" when it has one, never a narrower lore type (a person
+// filed as an Artifact), else any lore type, else the first.
+export function catchAllType(world: WorldDigest): WorldDigest["types"][number] | undefined {
+  return (
+    world.types.find((type) => type.id === "t_other" || squash(type.name) === "other") ??
+    world.types.find((type) => type.shelf === "lore") ??
+    world.types[0]
+  );
+}
+
 // How a link names an entry this same list proposes to make.
 export const newRef = (name: string) => `new:${squash(name)}`;
 
@@ -183,7 +194,7 @@ export function readProposalReply(raw: string, chunk: TranscriptLine[], world: W
   if (!body) return [];
   const out: Proposal[] = [];
   const base = { status: "open" as const, source: "model" as const };
-  const fallbackType = world.types.find((type) => type.shelf === "lore") ?? world.types[0];
+  const fallbackType = catchAllType(world);
   const newNames = new Set<string>();
   for (const row of list(body.new)) {
     const name = str(row.name, 80);
@@ -362,7 +373,7 @@ export function namesNotInWorld(lines: TranscriptLine[], known: string[], skip: 
 // The no-model list: each such name as a new entry of the world's
 // catch-all type, for the GM to type, describe and keep.
 export function fallbackProposals(lines: TranscriptLine[], world: WorldDigest, skip: string[]): Proposal[] {
-  const type = world.types.find((entry) => entry.shelf === "lore") ?? world.types[0];
+  const type = catchAllType(world);
   if (!type) return [];
   const known = world.entries.flatMap((entry) => [entry.name, ...entry.aliases]);
   return mergeProposals([

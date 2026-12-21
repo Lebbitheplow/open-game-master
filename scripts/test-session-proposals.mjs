@@ -67,6 +67,9 @@ await test("with no model, the names the session says that the world does not ha
   assert.match(sela.quote.text, /hooded woman named Sela Marrow/);
   const proposals = logic.fallbackProposals(LINES, WORLD, ["Brann"]);
   assert.ok(proposals.every((proposal) => proposal.kind === "new" && proposal.source === "names" && proposal.typeId === "t_other"));
+  // A world whose first lore type is narrower still files a bare name as Other.
+  const narrow = { ...WORLD, types: [{ id: "t_artifact", name: "Artifact", shelf: "lore" }, ...WORLD.types] };
+  assert.equal(logic.catchAllType(narrow).id, "t_other");
   assert.deepEqual(proposals.map((proposal) => proposal.id).slice(0, 2), ["p1", "p2"]);
 });
 
