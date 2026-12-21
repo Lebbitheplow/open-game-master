@@ -4140,6 +4140,75 @@ for (const viewport of ["desktop", "phone"]) {
   elsewhere[viewport] = { id: table.id, title: `The Kitchen Table (${viewport})` };
 }
 
+// A kitchen-table campaign whose second session was recorded with one
+// microphone and told apart into voices (the speaker-separation scenario):
+// written down, and waiting for the GM to say who the voices are. The first
+// sounds like the player, named in an earlier session; nobody knows the
+// second. The GM's own voice print is kept from that earlier session, so
+// the table's settings offer to forget it. One per viewport.
+const voicesTables = {};
+{
+  const uploadsDb = await import("../../src/lib/db/session-uploads.ts");
+  const voicePrints = await import("../../src/lib/db/voice-prints.ts");
+  const { insertUploadLines } = await import("../../src/lib/db/voice-transcript.ts");
+  const { databaseFilePath } = await import("../../src/lib/db/core.ts");
+  const { wavBytes } = await import("../../src/lib/speaker-separation/voices-logic.ts");
+  const print = (axis) => Float32Array.from({ length: 8 }, (_, index) => (index === axis ? 1 : 0));
+  const voiceSound = (frequency) =>
+    Float32Array.from({ length: 16_000 * 3 }, (_, index) => 0.25 * Math.sin((2 * Math.PI * frequency * index) / 16_000) * (0.55 + 0.45 * Math.sin((2 * Math.PI * 4 * index) / 16_000)));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Long Table (${viewport})`,
+      description: "A campaign played around a long table, recorded on one phone.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 1,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) throw new Error(`could not seat the player at the long table: ${joined.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Mara Quill", class: "rogue", level: 1 }));
+    const playedAt = new Date(Date.now() - 2 * 86_400_000).toISOString();
+    const upload = uploadsDb.createUpload({
+      campaignId: table.id,
+      createdBy: world.owner.id,
+      kind: "upload",
+      status: "waiting",
+      playedAt,
+      attendees: [world.owner.id, player.id],
+      files: [{ name: "friday.m4a", stored: "upload.audio", bytes: 0, track: "", seconds: 9000 }],
+    });
+    uploadsDb.updateUpload(upload.id, { totalSeconds: 9000, doneSeconds: 9000, engine: "Whisper", progress: { heard: true, askedNames: true } });
+    const mara = { kind: "member", userId: player.id, label: "Mara Quill" };
+    voicePrints.storeUploadVoices(
+      upload.id,
+      [
+        { voice: 1, print: print(0), seconds: 2460, guess: { choice: mara, likeness: 0.84 } },
+        { voice: 2, print: print(1), seconds: 3720, guess: null },
+        { voice: 3, print: print(2), seconds: 410, guess: null },
+      ],
+      [[-1, 10]],
+    );
+    const folder = path.join(path.dirname(databaseFilePath()), "session-voices", upload.id);
+    fs.mkdirSync(folder, { recursive: true });
+    [180, 120, 260].forEach((frequency, index) => fs.writeFileSync(path.join(folder, `voice-${index + 1}.wav`), wavBytes(voiceSound(frequency))));
+    voicePrints.setVoiceSamples(upload.id, [1, 2, 3], true);
+    const at = (seconds) => new Date(Date.parse(playedAt) + seconds * 1000).toISOString();
+    insertUploadLines(table.id, upload.id, [
+      { userId: player.id, speaker: "Mara Quill", track: "", voice: 1, text: "I pick the lock on the cellar door, quietly.", startedAt: at(40), endedAt: at(44) },
+      { userId: "", speaker: "Speaker 2", track: "", voice: 2, text: "The lock clicks open, and something below stops moving.", startedAt: at(46), endedAt: at(51) },
+      { userId: "", speaker: "Speaker 3", track: "", voice: 3, text: "Wait, are we sure we want to go down there?", startedAt: at(53), endedAt: at(56) },
+      { userId: player.id, speaker: "Mara Quill", track: "", voice: 1, text: "Too late now. I light the lantern and go first.", startedAt: at(58), endedAt: at(62) },
+      { userId: "", speaker: "Speaker 2", track: "", voice: 2, text: "Roll me a Dexterity saving throw as the stairs give way.", startedAt: at(64), endedAt: at(69) },
+    ]);
+    // The GM was named in an earlier session at this table.
+    voicePrints.keepPrint(table.id, "earlier-session", 2, { owner: `member:${world.owner.id}`, userId: world.owner.id }, print(1), 1800);
+    voicesTables[viewport] = { id: table.id, title: `The Long Table (${viewport})`, uploadId: upload.id };
+  }
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5568,6 +5637,7 @@ const ids = {
   bench2,
   weekly,
   elsewhere,
+  voicesTables,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -5720,6 +5790,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(farScout).map(([viewport, table]) => [table.id, `${FAR_SCOUT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.values(weekly).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(elsewhere).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(voicesTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
