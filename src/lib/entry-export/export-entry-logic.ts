@@ -1,4 +1,5 @@
 import type { MonsterDraft } from "../bestiary/monster-draft.ts";
+import { slugOf } from "../language/text-logic.ts";
 import { provenanceOf, type Licence, type Provenance } from "../provenance/provenance-logic.ts";
 
 // "Export for another tool": a workshop's creatures, spells, items and feats
@@ -116,18 +117,10 @@ export type Written<T> = { value: T; lost: string[] };
 // A file the export hands over.
 export type ExportFile = { name: string; text: string };
 
-// A name a file system takes on every system: letters, digits, spaces and
-// dashes, at most 60 long.
+// A file's name, as the adventure book names its PDF (slugOf), at most 60
+// long.
 export function fileStem(name: string, fallback = "export"): string {
-  const stem = name
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^A-Za-z0-9 _-]+/g, "")
-    .trim()
-    .replace(/\s+/g, "-")
-    .slice(0, 60)
-    .replace(/-+$/, "");
-  return stem || fallback;
+  return slugOf(name).slice(0, 60).replace(/_+$/, "") || fallback;
 }
 
 // Names that stay apart in a zip: a second "Goblin" is "Goblin-2".

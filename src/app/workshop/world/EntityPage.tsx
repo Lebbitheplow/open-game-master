@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brush, ExternalLink, EyeOff, Lock, Pencil, Plus, Theater, Trash2, X } from "lucide-react";
+import { ArrowLeft, Brush, ExternalLink, EyeOff, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -23,6 +23,8 @@ import { LinkEditor } from "./LinkEditor";
 import { EntityAvatar, SHELF_SYSTEMS, TypeChip, typeOf } from "./world-ui";
 import { PaintPanel, usePaintJobs } from "./PaintJobs";
 import { useT } from "@/lib/locale";
+import { worldHandout } from "@/lib/book/card-logic";
+import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
 
 // One entry, read: its picture and names, what the table plays with, its
 // article with every other entry it names linked, its type's fields, its
@@ -85,6 +87,7 @@ export function EntityPage({
   // after a reload.
   const paint = usePaintJobs(campaignId, entity.ref, entity.portrait, api.refresh);
   const [linking, setLinking] = useState<WorldLink | "new" | null>(null);
+  const [handout, setHandout] = useState(false);
   const type = typeOf(doc, entity);
   const byRef = useMemo(() => new Map(entities.map((entry) => [entry.ref, entry])), [entities]);
   const named = useMemo(() => entities.map((entry) => ({ ref: entry.ref, name: entry.name, aliases: entry.aliases })), [entities]);
@@ -225,11 +228,33 @@ export function EntityPage({
               <ExternalLink className="size-3.5" /> {home.label}
             </KitButton>
           ) : null}
+          <KitButton tone="small" onClick={() => setHandout(true)} title={t("Print or save what the players may read of {name}", { name: entity.name })} data-testid="world-handout">
+            <ScrollText className="size-3.5" /> {t("Handout")}
+          </KitButton>
           <KitButton tone="iconDanger" always aria-label={t("Delete {name}", { name: entity.name })} onClick={remove}>
             <Trash2 className="size-4" />
           </KitButton>
         </div>
       </header>
+
+      {handout ? (
+        <HandoutDialog
+          open
+          onOpenChange={setHandout}
+          // Only what the players read: never the hidden truth, the notes,
+          // the secrets or the links (card-logic.ts worldHandout).
+          verdict={worldHandout({
+            name: entity.name,
+            typeName: type.name,
+            tagline: entity.tagline,
+            article,
+            arrival,
+            fields: fieldLines(type, entity.entry, doc.calendars, true).map(({ def, text }) => ({ name: def.name, text, authorOnly: def.authorOnly })),
+            visibility: typeof entity.table.visibility === "string" ? entity.table.visibility : undefined,
+            image: entity.portrait,
+          })}
+        />
+      ) : null}
 
       <PaintPanel entity={entity} paint={paint} canPaint={canPaint} />
 

@@ -133,7 +133,7 @@ test("5etools: one file, its sources crediting the author and an entry's own cre
   const credited = { ...item, name: "Glass Charm", data: { desc: "A charm.", itemKind: "gear", provenance: { origin: "imported", format: "pasted text", licence: "cc-by-4.0", authors: ["Mira Holt"], source: "Charms Compendium", url: "https://example.org/charms", version: "2.1" } } };
   const result = runExport("5etools", [own, spell, item, feat, credited], context);
   assert.equal(result.files.length, 1);
-  assert.equal(result.files[0].name, "Test-Author; Ash-Wastes.json");
+  assert.equal(result.files[0].name, "test_author; ash_wastes.json");
   const json = JSON.parse(result.files[0].text);
   assert.equal(json._meta.edition, "classic");
   assert.equal(json._meta.ai, undefined);
@@ -211,7 +211,7 @@ test("A model's part is said in every format: 5etools' own _meta.ai flag, Foundr
 
 test("Foundry: a creature is an npc Actor whose numbers are the block's, its attack an embedded weapon with a flat to-hit and the block's damage formula.", () => {
   const result = runExport("foundry", [own], context);
-  assert.equal(result.files[0].name, "fvtt-Actor-Ember-Hound.json");
+  assert.equal(result.files[0].name, "fvtt-Actor-ember_hound.json");
   const actor = JSON.parse(result.files[0].text);
   assert.equal(actor.type, "npc");
   assert.equal(actor.system.attributes.ac.flat, 14);
@@ -296,7 +296,7 @@ test("Foundry ids are sixteen letters and digits, the same for the same entry ev
 
 test("Improved Initiative: a creature's stat block and a spell, each its own file, reading back to their numbers.", () => {
   const result = runExport("improved-initiative", [own, spell], context);
-  assert.deepEqual(result.files.map((file) => file.name), ["Ember-Hound.json", "Cinder-Burst.json"]);
+  assert.deepEqual(result.files.map((file) => file.name), ["ember_hound.json", "cinder_burst.json"]);
   const block = JSON.parse(result.files[0].text);
   assert.equal(block.Name, "Ember Hound");
   assert.equal(block.Type, "Medium beast, unaligned");
@@ -354,7 +354,7 @@ function readYaml(text) {
 
 test("Fantasy Statblocks: a creature's 5e-layout YAML reads back to the same block, and a name with a colon stays a name.", () => {
   const result = runExport("fantasy-statblocks", [own], context);
-  assert.equal(result.files[0].name, "Ember-Hound.yaml");
+  assert.equal(result.files[0].name, "ember_hound.yaml");
   const block = readYaml(result.files[0].text);
   assert.equal(block.name, "Ember Hound");
   assert.equal(block.ac, 14);
@@ -401,7 +401,7 @@ test("Homebrewery: the creature block, spell and item snippets read back through
 test("Several files come as one zip that unzips to the same files; one file comes as itself.", () => {
   const result = runExport("foundry", [own, spell], context);
   const download = downloadOf(result, context);
-  assert.equal(download.name, "Ash-Wastes-foundry.zip");
+  assert.equal(download.name, "ash_wastes-foundry.zip");
   assert.equal(download.mime, "application/zip");
   const entries = readZipDirectory(download.bytes);
   assert.deepEqual(entries.map((entry) => entry.name), result.files.map((file) => file.name));
@@ -409,7 +409,7 @@ test("Several files come as one zip that unzips to the same files; one file come
   entries.forEach((entry, index) => assert.equal(decoder.decode(zipEntryData(download.bytes, entry)), result.files[index].text));
   assert.equal(crc32(new TextEncoder().encode("123456789")), 0xcbf43926);
   const single = downloadOf(runExport("homebrewery", [spell], context), context);
-  assert.equal(single.name, "Ash-Wastes.md");
+  assert.equal(single.name, "ash_wastes.md");
   assert.equal(single.mime, "text/markdown");
   assert.equal(downloadOf(runExport("homebrewery", [], context), context), null);
 });
@@ -417,7 +417,7 @@ test("Several files come as one zip that unzips to the same files; one file come
 test("Two entries of the same name land as two files.", () => {
   const twin = { ...own, id: "m2" };
   const names = runExport("fantasy-statblocks", [own, twin], context).files.map((file) => file.name);
-  assert.deepEqual(names, ["Ember-Hound.yaml", "Ember-Hound-2.yaml"]);
+  assert.deepEqual(names, ["ember_hound.yaml", "ember_hound-2.yaml"]);
 });
 
 console.log(`test-entry-export: ${passed} passed`);

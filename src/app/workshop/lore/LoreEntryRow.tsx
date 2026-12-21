@@ -172,6 +172,7 @@ export function LoreEntryRow({
               onPin={onPin}
               onDuplicate={onDuplicate}
               onDelete={onDelete}
+              onShow={onShow}
             />
           ) : null}
         </div>

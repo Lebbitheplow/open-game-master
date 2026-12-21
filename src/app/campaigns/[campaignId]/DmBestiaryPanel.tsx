@@ -14,7 +14,8 @@ import { DisclosureHead, quietRow } from "@/app/campaigns/[campaignId]/DmConsole
 import { MONSTER_NAME_MAX, type MonsterDraft, type MonsterReadout } from "@/lib/bestiary/monster-draft";
 import { Sheet } from "@/components/ui/Sheet";
 import { requestToolOpen, useTourPrepare } from "@/lib/tours/prepare";
-import { ClipboardPaste } from "lucide-react";
+import { ClipboardPaste, FileOutput } from "lucide-react";
+import { ExportDialog } from "@/app/workshop/export/ExportDialog";
 import { PasteStatBlock } from "@/app/workshop/paste/PasteStatBlock";
 import { parkPaste, takePaste } from "@/app/workshop/paste/handoff";
 import type { PastePreview } from "@/lib/paste-import/paste";
@@ -85,6 +86,7 @@ export function DmBestiaryPanel({
   const [building, setBuilding] = useState(false);
   // "Paste a stat block" (src/app/workshop/paste), open or shut.
   const [pasting, setPasting] = useState(false);
+  const [exporting, setExporting] = useState<{ id: string | null } | null>(null);
   const offersPaste = hostOffers(useCapabilities(), "pasteStatBlock");
   // The tour's "unfold the builder" step; Create's "Paste a stat block";
   // and a creature pasted in Homebrew, handed here to be made.
@@ -442,6 +444,15 @@ export function DmBestiaryPanel({
       <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
     </button>
   ) : null;
+  // "Export for another tool": every creature ticked, or the one asked for.
+  const exportButton = (
+    <button type="button" onClick={() => setExporting({ id: null })} className={cn(ui.btnSmall, "motion-press min-h-10 w-fit gap-1.5")} data-testid="bestiary-export">
+      <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export for another tool")}
+    </button>
+  );
+  const exportDialog = exporting ? (
+    <ExportDialog open onOpenChange={(next) => !next && setExporting(null)} preselect={(entry) => (exporting.id ? entry.id === exporting.id : entry.kind === "monster")} />
+  ) : null;
   const pasteDialog = offersPaste ? (
     <PasteStatBlock
       open={pasting}
@@ -464,7 +475,11 @@ export function DmBestiaryPanel({
   if (rows) {
     return (
       <div className="space-y-3">
-        {pasteButton}
+        <div className="flex flex-wrap gap-2">
+          {pasteButton}
+          {monsters.length ? exportButton : null}
+        </div>
+        {exportDialog}
         <section className={`${ui.card} p-3`}>
           <DisclosureHead
             open={building}
@@ -499,6 +514,7 @@ export function DmBestiaryPanel({
               onOpen={open}
               onDuplicate={(monster) => void duplicate(monster)}
               onDelete={(monster) => void remove(monster)}
+              onExport={(monster) => setExporting({ id: monster.id })}
               onTest={
                 testFight && simOffer
                   ? (monster) => {

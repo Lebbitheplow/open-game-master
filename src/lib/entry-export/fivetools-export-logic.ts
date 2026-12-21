@@ -61,7 +61,7 @@ function defences(text: string): unknown[] {
     .split(";")
     .map((group) => group.trim())
     .filter(Boolean)
-    .flatMap((group) => {
+    .flatMap((group): unknown[] => {
       const plain = group.split(/,\s*(?:and\s+)?|\s+and\s+/).map((part) => part.trim().toLowerCase());
       return plain.every((part) => DAMAGE_CODES[part] || /^(blinded|charmed|deafened|exhaustion|frightened|grappled|incapacitated|invisible|paralyzed|petrified|poisoned|prone|restrained|stunned|unconscious)$/.test(part)) ? plain : [{ special: group }];
     });
