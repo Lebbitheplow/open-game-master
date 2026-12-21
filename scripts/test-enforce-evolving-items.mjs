@@ -345,7 +345,7 @@ await test("Downtime reads an srdName that is the enhancement's own name as noth
   assert.deepEqual(rowNamed(runesmith.id, "Longsword").enhancements?.map((entry) => entry.name), ["Ember Rune"]);
   assert.equal(rowNamed(runesmith.id, "Shield").enhancements, undefined);
   const twoBlades = world.addHero({ class: "fighter", level: 3, gold: 200, proficiencies: { ...TRAINED, tools: ["Smith's Tools"] }, equipment: [{ name: "Longsword", qty: 1 }, { name: "Dagger", qty: 1 }, { name: "Shield", qty: 1 }] });
-  const which = await world.invoke("downtime", { days: 2, characterId: twoBlades.id, activity: "crafting", item: "Ember Rune" });
+  const which = await world.invoke("downtime", { days: 2, characterId: twoBlades.id, activity: "crafting", item: "Ember Rune", srdName: "Rune" });
   assert.equal(which.ok, false);
   assert.match(which.error, /name it in subject \(it fits Longsword, Dagger\)/);
 });

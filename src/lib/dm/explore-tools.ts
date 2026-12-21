@@ -331,17 +331,19 @@ export function handleExploreCall(
       if (!sheet) {
         return unknownSheetRef("characterId", entry.characterId, sheets, "No time passed.");
       }
-      // An srdName that is the item's own name says nothing more, as every
-      // other tool reads it: a live run's storyteller sent the table's own
-      // rune as both, and the work was refused as no pack item.
-      const listed = srdNameFor(entry.srdName, "downtime", entry.item);
+      // The table's own recipe or enhancement is found by item alone, so an
+      // srdName beside it says nothing: live runs' storytellers sent the rune
+      // as srdName "Ember Rune" and "Rune", and the work was refused as no
+      // pack item. Elsewhere an srdName that is the item's own name is read
+      // as every other tool reads it.
+      const work = entry.activity === "crafting" ? tableWork(campaign.id, entry.item) : null;
+      const listed = work ? {} : srdNameFor(entry.srdName, "downtime", entry.item);
       if ("error" in listed) {
         return { ...listed, error: `${listed.error} No time passed.` };
       }
       let fixed = { ...entry, srdName: listed.srdName, characterId: sheet.id };
       // The table's enhancement named with nothing to lay it on goes on the
       // one carried item it fits; with several, the refusal names them.
-      const work = fixed.activity === "crafting" ? tableWork(campaign.id, fixed.item) : null;
       if (work?.kind === "enhancement" && !fixed.subject?.trim()) {
         const fits = fittingItems(sheet, work.held);
         if (fits.length === 1) fixed = { ...fixed, subject: fits[0] };
