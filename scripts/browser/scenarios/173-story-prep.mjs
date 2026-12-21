@@ -149,7 +149,7 @@ export default {
     await t.shot("next-session");
     await axeBothThemes(t, "[data-next-session]", "the Next session page");
     await t.tap(start.locator("a").first());
-    await eventually(async () => /panel=story&section=clocks/.test(page.url()), { label: "the line's link back" });
+    await eventually(async () => /panel=story&section=clocks/.test((await t.url()).search), { label: "the line's link back" });
     await eventually(() => page.locator(`${root}[data-story-clocks]`).locator("visible=true").count(), { timeoutMs: 45_000, label: "the clocks it links to" });
 
     // Leave the clock as the seed made it, for a second pass of the run.
