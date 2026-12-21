@@ -1,7 +1,7 @@
 import { textKey } from "@/lib/language/text-logic";
 import type { FeatureAction } from "@/lib/srd/feature-actions";
 import { heldEntries, type EffectHolder, type EffectOwner } from "@/lib/srd/workshop-effects";
-import { featureActionTableOf, gearActions, type FeatureActionEntry, type FeatureActionTable } from "@/lib/srd/workshop-actions-registry";
+import { featureActionTableOf, gearActions } from "@/lib/srd/workshop-actions-registry";
 
 // The workshop features' actions a character holds (src/lib/srd/
 // feature-actions.ts): the table's species traits, class and subclass
@@ -15,7 +15,7 @@ import { featureActionTableOf, gearActions, type FeatureActionEntry, type Featur
 
 // The table's actions are kept in workshop-actions-registry.ts, apart from
 // these readers, so a page that only registers them loads none of this.
-export { registerBrowserFeatureActions, registerFeatureActionReader, type FeatureActionEntry, type FeatureActionTable } from "@/lib/srd/workshop-actions-registry";
+export { registerFeatureActionReader, type FeatureActionEntry } from "@/lib/srd/workshop-actions-registry";
 const tableOf = featureActionTableOf;
 
 export type ActionHolder = EffectHolder & {
