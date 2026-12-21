@@ -48,24 +48,27 @@ export const bareName = (name: string) => clean(name.replace(/\s*[([]\s*2024\s*[
 // ---- species ----
 
 // "flying speed of 30 feet", "a swimming speed equal to your walking speed".
-export function speedsInText(text: string, walk: number): Record<string, number> {
-  const out: Record<string, number> = {};
+export function speedsInText(text: string): Record<string, number | "walk"> {
+  const out: Record<string, number | "walk"> = {};
   const words: Record<string, string> = { flying: "fly", fly: "fly", swimming: "swim", swim: "swim", climbing: "climb", climb: "climb", burrowing: "burrow", burrow: "burrow" };
   for (const match of text.matchAll(/\b(flying|fly|swimming|swim|climbing|climb|burrowing|burrow)\s+speed\s+(?:of\s+(\d+)\s*(?:feet|ft)|equal to your (?:walking )?speed)/gi)) {
-    out[words[match[1].toLowerCase()]] ??= match[2] ? Number(match[2]) : walk;
+    out[words[match[1].toLowerCase()]] ??= match[2] ? Number(match[2]) : "walk";
   }
   return out;
 }
 
-export function raceOf(node: XmlNode, name: string): { data: Json; unread: string[]; speeds: Record<string, number> } {
+export function raceOf(node: XmlNode, name: string): { data: Json; unread: string[] } {
   const unread: string[] = [];
   const traits = traitsOf(node);
   const speedText = childText(node, "speed");
   const walk = numberOf(speedText) ?? 30;
   // Movement other than walking, in the speed line or in the traits' words.
-  const speeds: Record<string, number> = {};
+  // Flying, swimming and climbing are fields of the species
+  // (src/lib/homebrew/species-speeds.ts); burrowing has none.
+  const speeds: Record<string, number | "walk"> = {};
   for (const match of speedText.matchAll(/\b(fly|swim|climb|burrow)\w*\s+(\d+)/gi)) speeds[match[1].toLowerCase()] = Number(match[2]);
-  Object.assign(speeds, { ...speedsInText(traits.map((trait) => trait.text).join("\n"), walk), ...speeds });
+  Object.assign(speeds, { ...speedsInText(traits.map((trait) => trait.text).join("\n")), ...speeds });
+  if (speeds.burrow) unread.push("Its burrowing speed is told in its traits; a species has no burrowing speed field.");
   delete speeds.burrow;
   const asi: Array<{ attributes: string[]; value: number }> = [];
   const unreadScores: string[] = [];
@@ -115,11 +118,6 @@ export function raceOf(node: XmlNode, name: string): { data: Json; unread: strin
       kept.push(traitLine(trait));
     }
   }
-  // A speed the line gives that no trait says, said as one.
-  const unsaid = Object.entries(speeds).filter(([mode]) => !new RegExp(`\\b${mode}`, "i").test(kept.join(" ")));
-  if (unsaid.length) kept.unshift(`Speed. You have a ${unsaid.map(([mode, feet]) => `${mode} speed of ${feet} feet`).join(" and a ")}.`);
-  const modes = Object.keys(speeds);
-  if (modes.length) unread.push(`Its ${modes.join(" and ")} speed is told in its traits; species movement other than walking is not a field on this server.`);
   if (childrenNamed(node, "modifier").length) unread.push(`Its modifiers (${childrenNamed(node, "modifier").map((modifier) => modifier.text.trim()).filter(Boolean).join(", ")}) are told in its text only.`);
   if (childText(node, "spellability") || /\bcantrip|\bspell\b/i.test(kept.join(" "))) unread.push("The spells it grants are told in its traits; add them under its spells in the editor.");
   if (!kept.length) unread.push("No traits were found in its text.");
@@ -128,7 +126,7 @@ export function raceOf(node: XmlNode, name: string): { data: Json; unread: strin
     desc,
     traits: kept.join("\n\n"),
     size,
-    speed: { walk },
+    speed: { walk, ...speeds },
     languages,
     ...(bonusLanguages ? { bonusLanguages } : {}),
     vision,
@@ -142,7 +140,7 @@ export function raceOf(node: XmlNode, name: string): { data: Json; unread: strin
   // "Dwarf (Deep)": a kind of an SRD 5.1 species reads as it for a feat's prerequisite.
   const parent = (/^(.+?)\s*\(/.exec(name)?.[1] ?? "").toLowerCase();
   if (SRD_SPECIES.includes(parent)) data.parentRace = parent;
-  return { data, unread, speeds };
+  return { data, unread };
 }
 
 // "Dwarf, Hill" is named "Dwarf (Hill)", as the builder names a subspecies.
@@ -222,8 +220,8 @@ const SUBCLASS_TITLE = /archetype|path|domain|tradition|oath|patron|origin|colle
 const FEATURE_TEXT = 1_500;
 
 export type ClassFeature = { level: number; n: string; d: string; uses?: Json };
-// The options of one pick a class offers ("Fighting Style: Archery"), which
-// the workshop holds in that feature's words.
+// The options of one pick a class offers ("Fighting Style: Archery"),
+// which come in as an option pool the class teaches (fight-club-logic.ts).
 export type ClassChoice = { title: string; level: number; options: Array<{ name: string; desc: string }> };
 export type FightClubClass = { data: Json; unread: string[]; notes: string[]; subclasses: Array<{ name: string; data: Json; unread: string[] }>; choices: ClassChoice[] };
 
@@ -338,15 +336,6 @@ export function classOf(node: XmlNode, className: string, ownSpells: string[]): 
     const first = steps.sort((a, b) => a.level - b.level)[0];
     feature.uses = { count: Math.max(1, Math.min(10, first.count)), recharge: /^s/i.test(first.reset) ? "short" : "long", action: usesAction(feature.d), effect: { kind: "none" } };
     if (steps.some((step) => step.count !== first.count)) unread.push(`${feature.n}'s uses grow with its level in the file; the editor keeps its first count (${first.count}).`);
-  }
-
-  // A pick's options are told in the words of the feature that offers it.
-  for (const choice of choices.values()) {
-    const words = choice.options.map((option) => `${option.name}: ${option.desc}`.trim()).join("\n");
-    const holder = features.find((row) => row.n.toLowerCase() === choice.title.toLowerCase());
-    if (holder) holder.d = [holder.d, `Options:\n${words}`].filter(Boolean).join("\n\n");
-    else features.push({ level: choice.level, n: choice.title, d: `Choose one of these options.\n${words}` });
-    notes.push(`Its ${choice.options.length} ${choice.title} options are told in the ${choice.title} feature's words: the workshop has no option lists on this server yet.`);
   }
 
   const levels = levelsOf(features, unread);

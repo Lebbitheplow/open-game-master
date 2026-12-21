@@ -172,15 +172,21 @@ function reviewTable(entry: ForeignEntry): EntryReview {
   return { id: entry.id, kind: "table", name, summary: `d${dieForTable(entries)}, ${entries.length} row${entries.length === 1 ? "" : "s"}`, ok: true, notes: [], ticked: true, table: { name, entries } };
 }
 
-// A feat, background, species, class or subclass, set beside SRD 5.1: one
+// A feat, background, species, option pool, class or subclass, set beside SRD 5.1: one
 // the builder already offers under its name is left unticked, and a feat
 // the engines run by its name keeps that feat's rules if the GM keeps it.
-function reviewOption(entry: ForeignEntry, kind: "feat" | "background" | "race" | "class" | "archetype"): EntryReview {
+function reviewOption(entry: ForeignEntry, kind: "feat" | "background" | "race" | "option_pool" | "class" | "archetype"): EntryReview {
   const notes: string[] = [];
   let data = entry.data ?? {};
   // "subclass of Fighter": an SRD class's id read as its name.
   const parent = String(data.classSlug ?? "").replace(/^homebrew:@class:/, "");
-  const summary = kind === "archetype" ? `subclass of ${parent.charAt(0).toUpperCase()}${parent.slice(1)}` : KIND_LABELS[kind].one;
+  const options = Array.isArray(data.options) ? data.options.length : 0;
+  const summary =
+    kind === "archetype"
+      ? `subclass of ${parent.charAt(0).toUpperCase()}${parent.slice(1)}`
+      : kind === "option_pool"
+        ? `${options} option${options === 1 ? "" : "s"} of ${String(data.noun ?? "")}`
+        : KIND_LABELS[kind].one;
   const feat = kind === "feat" ? engineFeatNamed(entry.name) : null;
   const found = feat ?? srdOptionNamed(kind, entry.name) ?? undefined;
   if (feat) {

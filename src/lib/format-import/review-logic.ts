@@ -44,12 +44,14 @@ export const KIND_LABELS: Record<EntryKind, { one: string; many: string }> = {
   feat: { one: "feat", many: "Feats" },
   background: { one: "background", many: "Backgrounds" },
   race: { one: "species", many: "Species" },
+  option_pool: { one: "option pool", many: "Option pools" },
   class: { one: "class", many: "Classes" },
   archetype: { one: "subclass", many: "Subclasses" },
   table: { one: "roll table", many: "Roll tables" },
 };
 
-export const KIND_ORDER: EntryKind[] = ["monster", "spell", "item", "feat", "background", "race", "class", "archetype", "table"];
+// Option pools before the classes that teach them.
+export const KIND_ORDER: EntryKind[] = ["monster", "spell", "item", "feat", "background", "race", "option_pool", "class", "archetype", "table"];
 
 // The workshop bundle's own ceilings (bundle-schema.ts BUNDLE_LIMITS) the
 // ticks are held to.
