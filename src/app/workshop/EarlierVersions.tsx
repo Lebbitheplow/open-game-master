@@ -22,11 +22,24 @@ export type EntryVersion = {
   name: string;
   savedAt: string;
   summary: string;
+  // Who made it, in a shared workshop; absent for one older than co-authors.
+  savedBy?: { userId: string; username: string } | null;
   data?: Record<string, unknown>;
   monster?: { draft: MonsterDraft; desc: string; origin?: MonsterOrigin; adjust?: AdjustRecipe };
 };
 
-export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string; savedAt?: string; onOpen: (version: EntryVersion) => void }) {
+export function EarlierVersions({
+  entryId,
+  savedAt,
+  onOpen,
+  workshopId,
+}: {
+  entryId: string;
+  savedAt?: string;
+  onOpen: (version: EntryVersion) => void;
+  // From inside a shared workshop: its owner's shelf (share-context.tsx).
+  workshopId?: string;
+}) {
   const t = useT();
   const locale = useLocale();
   const offered = hostOffers(useCapabilities(), "homebrewVersions");
@@ -48,7 +61,7 @@ export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string;
     setBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/homebrew/${entryId}/versions`);
+      const response = await fetch(`/api/homebrew/${entryId}/versions${workshopId ? `?workshop=${encodeURIComponent(workshopId)}` : ""}`);
       const payload = (await response.json().catch(() => ({}))) as { versions?: EntryVersion[]; error?: string };
       if (!response.ok || !payload.versions) {
         setError(payload.error ?? t("The earlier versions could not be read."));
@@ -82,7 +95,8 @@ export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string;
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-stone-200">{version.name}</span>
                       <span className="block truncate text-stone-500">
-                        {when.format(new Date(version.savedAt))} · {version.summary}
+                        {when.format(new Date(version.savedAt))}
+                        {version.savedBy ? ` · ${t("by {name}", { name: version.savedBy.username })}` : ""} · {version.summary}
                       </span>
                     </span>
                     <button

@@ -7,6 +7,7 @@ import { patchWorldDoc, worldAnswerFor, worldCounts } from "@/lib/db/world-forge
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { z } from "zod";
+import { lastEdits } from "@/lib/db/workshop-coauthors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,7 +34,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
   if (new URL(request.url).searchParams.get("counts")) {
     return Response.json({ counts: worldCounts(campaignId) });
   }
-  return compressedJson(request, worldAnswerFor(request, campaignId));
+  // Who last saved each entry (src/lib/db/workshop-coauthors.ts), for "Last
+  // edited by" in a shared workshop. Empty, and so left out, until someone
+  // saves one.
+  const edits = lastEdits(campaignId);
+  return compressedJson(request, { ...worldAnswerFor(request, campaignId), ...(Object.keys(edits).length ? { edits } : {}) });
 }
 
 // Changes slices (types, links, folders, calendars, events, secrets, stubs,

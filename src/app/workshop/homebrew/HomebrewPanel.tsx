@@ -42,6 +42,10 @@ import { pluralOf } from "@/lib/messages-logic";
 import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 import { VariantTag, VariantTitle } from "@/app/workshop/VariantTitle";
 import { groupVariants } from "@/lib/workshop/variants-logic";
+import { shelfQuery, useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
+import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
+import { SaveConflict } from "@/app/workshop/coauthors/SaveConflict";
 
 // The Homebrew system: the user's items, spells and character options, one
 // kind at a time, with the editor in a sheet. User-scoped like the bestiary,
@@ -69,7 +73,17 @@ export function HomebrewPanel({
   const [kind, setKind] = useState<EditorKind>("item");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<RowSort>("made");
-  const [editing, setEditing] = useState<{ id: string | null; draft: HomebrewDraft; savedName?: string } | null>(null);
+  // `base`: when the entry the editor opened was last saved, sent with a
+  // save so one made over another author's newer save is refused to compare
+  // (src/lib/workshop/save-conflict-logic.ts).
+  const [editing, setEditing] = useState<{ id: string | null; draft: HomebrewDraft; savedName?: string; base?: string } | null>(null);
+  // In a shared workshop: the owner's shelf, a turn on the entry open, and
+  // the other author's save a refused one is compared with.
+  const share = useWorkshopShare();
+  const scoped = share ? shelfQuery(share.workshopId) : "";
+  const scopedAnd = share ? shelfQuery(share.workshopId, "&") : "";
+  const hold = useEditingHold("homebrew", editing?.id, editing !== null);
+  const [conflict, setConflict] = useState<{ savedBy: string; savedAt: string; theirs: HomebrewEntryView } | null>(null);
   // The forgotten entries (archived: off the shelf and the pickers, still
   // running wherever they are carried), shown on asking.
   const [forgotten, setForgotten] = useState<HomebrewEntryView[] | null>(null);
@@ -107,21 +121,21 @@ export function HomebrewPanel({
 
   const load = useCallback(
     () =>
-      readLoad<{ entries?: HomebrewEntryView[] }>(t, fetch("/api/homebrew"), t("Your homebrew")).then((outcome) => {
+      readLoad<{ entries?: HomebrewEntryView[] }>(t, fetch(`/api/homebrew${scoped}`), t("Your homebrew")).then((outcome) => {
         settle(outcome);
         if (outcome.payload?.entries) {
           setEntries(outcome.payload.entries.filter((entry) => entry.kind !== "monster"));
         }
       }),
-    [ settle, t ],  );
+    [ settle, t, scoped ],  );
 
   const loadForgotten = useCallback(
     () =>
-      fetch("/api/homebrew?archived=1")
+      fetch(`/api/homebrew?archived=1${scopedAnd}`)
         .then((response) => (response.ok ? response.json() : null))
         .then((body: { entries?: HomebrewEntryView[] } | null) => setForgotten((body?.entries ?? []).filter((entry) => entry.kind !== "monster")))
         .catch(() => setForgotten([])),
-    [],
+    [scopedAnd],
   );
 
   useEffect(() => {
@@ -251,13 +265,14 @@ export function HomebrewPanel({
   function open(entry: HomebrewEntryView) {
     setError("");
     setNotice("");
-    setEditing({ id: entry.id, draft: { kind: entry.kind as EditorKind, name: entry.name, data: entry.data }, savedName: entry.name });
+    setConflict(null);
+    setEditing({ id: entry.id, draft: { kind: entry.kind as EditorKind, name: entry.name, data: entry.data }, savedName: entry.name, base: entry.updatedAt });
   }
 
   // Answers with the stored entry's id, or null when nothing was kept: a
   // species' Paint keeps the form first (SpeciesPictures.tsx).
-  async function save(): Promise<string | null> {
-    if (!editing) {
+  async function save(over?: string): Promise<string | null> {
+    if (!editing || hold.locked) {
       return null;
     }
     setBusy(true);
@@ -265,14 +280,21 @@ export function HomebrewPanel({
     setNotice("");
     try {
       const { id, draft } = editing;
-      const response = await fetch(id ? `/api/homebrew/${id}` : "/api/homebrew", {
+      const base = over ?? editing.base;
+      const response = await fetch(id ? `/api/homebrew/${id}${scoped}` : `/api/homebrew${scoped}`, {
         method: id ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          id ? { name: draft.name.trim(), data: draft.data } : { kind: draft.kind, name: draft.name.trim(), data: draft.data },
+          id ? { name: draft.name.trim(), data: draft.data, ...(base ? { base } : {}) } : { kind: draft.kind, name: draft.name.trim(), data: draft.data },
         ),
       });
       const payload = await response.json().catch(() => ({}));
+      const clash = (payload as { conflict?: { entry: HomebrewEntryView; savedBy: string; savedAt: string } }).conflict;
+      if (response.status === 409 && clash) {
+        setConflict({ savedBy: clash.savedBy, savedAt: clash.savedAt, theirs: clash.entry });
+        return null;
+      }
+      setConflict(null);
       if (!response.ok) {
         setError((payload as { error?: string }).error ?? t("That was refused."));
         return null;
@@ -291,9 +313,9 @@ export function HomebrewPanel({
       // untouched form takes the server's normalized copy.
       setEditing((current) =>
         saved && current && current.draft !== draft
-          ? { ...current, id: saved.id, savedName: saved.name }
+          ? { ...current, id: saved.id, savedName: saved.name, base: saved.updatedAt }
           : saved
-            ? { id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name }
+            ? { id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name, base: saved.updatedAt }
             : null,
       );
       return saved?.id ?? null;
@@ -313,7 +335,7 @@ export function HomebrewPanel({
     setError("");
     try {
       const { draft } = editing;
-      const response = await fetch("/api/homebrew", {
+      const response = await fetch(`/api/homebrew${scoped}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind: draft.kind, name: copyName(draft.name), data: { ...withoutAdjust(draft.data), copiedFrom: { name: draft.name, source: "homebrew", slug: `homebrew:${editing.id}` } } }),
@@ -327,7 +349,7 @@ export function HomebrewPanel({
       onChanged?.();
       const saved = (payload as { entry?: HomebrewEntryView }).entry;
       if (saved) {
-        setEditing({ id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name });
+        setEditing({ id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name, base: saved.updatedAt });
       }
     } catch {
       setError(t("Could not reach the server. No copy was made; try again."));
@@ -351,7 +373,7 @@ export function HomebrewPanel({
     setBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/homebrew/${editing.id}`, { method: "DELETE" }).catch(() => null);
+      const response = await fetch(`/api/homebrew/${editing.id}${scoped}`, { method: "DELETE" }).catch(() => null);
       if (!response?.ok) {
         const payload = (await response?.json().catch(() => ({}))) as { error?: string } | undefined;
         setError(payload?.error ?? t("Could not reach the server. It is still on your shelf; try again."));
@@ -369,7 +391,7 @@ export function HomebrewPanel({
     setBusy(true);
     setListError("");
     try {
-      const response = await fetch(`/api/homebrew/${entry.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ restore: true }) }).catch(() => null);
+      const response = await fetch(`/api/homebrew/${entry.id}${scoped}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ restore: true }) }).catch(() => null);
       if (!response?.ok) {
         setListError(t("{name} did not come back. Check the connection and try again.", { name: entry.name }));
         return;
@@ -393,7 +415,7 @@ export function HomebrewPanel({
     setBusy(true);
     setListError("");
     try {
-      const response = await fetch(`/api/homebrew/${entry.id}?purge=1`, { method: "DELETE" }).catch(() => null);
+      const response = await fetch(`/api/homebrew/${entry.id}?purge=1${scopedAnd}`, { method: "DELETE" }).catch(() => null);
       if (!response?.ok) {
         setListError(t("{name} was not deleted. Check the connection and try again.", { name: entry.name }));
         return;
@@ -540,6 +562,7 @@ export function HomebrewPanel({
         onOpenChange={(open) => {
           if (!open) {
             setEditing(null);
+            setConflict(null);
           }
         }}
         title={editing?.id ? editing.draft.name || (({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])) : (({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard") } as Record<string, string>)[editing?.draft.kind ?? kind] ?? String(KIND_SINGULAR[editing?.draft.kind ?? kind]))}
@@ -550,6 +573,29 @@ export function HomebrewPanel({
         ) : null}
         {editing ? (
           <div className="reveal overflow-y-auto pb-2">
+            <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
+            {share?.shared && editing.id
+              ? (() => {
+                  const shown = entries.find((entry) => entry.id === editing.id);
+                  return shown?.updatedByName ? <LastEdited name={shown.updatedByName} at={shown.updatedAt} className="mb-2 text-[11px] text-stone-500" /> : null;
+                })()
+              : null}
+            {conflict ? (
+              <SaveConflict
+                savedBy={conflict.savedBy}
+                savedAt={conflict.savedAt}
+                theirs={{ name: conflict.theirs.name, data: conflict.theirs.data }}
+                mine={{ name: editing.draft.name, data: editing.draft.data }}
+                busy={busy}
+                onKeepTheirs={() => {
+                  const theirs = conflict.theirs;
+                  setConflict(null);
+                  setEditing((current) => (current ? { ...current, draft: { ...current.draft, name: theirs.name, data: theirs.data }, savedName: theirs.name, base: theirs.updatedAt } : current));
+                }}
+                onKeepMine={() => void save(conflict.theirs.updatedAt)}
+              />
+            ) : null}
+            <fieldset disabled={hold.locked} className="contents">
             <HomebrewEditor
               draft={editing.draft}
               isNew={editing.id === null}
@@ -570,6 +616,7 @@ export function HomebrewPanel({
                 editing.id ? (
                   <EarlierVersions
                     entryId={editing.id}
+                    workshopId={share?.workshopId}
                     savedAt={entries.find((entry) => entry.id === editing.id)?.updatedAt}
                     onOpen={(version) => setEditing((current) => (current && version.data ? { ...current, draft: { ...current.draft, name: version.name, data: version.data } } : current))}
                   />
@@ -579,6 +626,7 @@ export function HomebrewPanel({
                 .filter((entry) => entry.kind === "class")
                 .map((entry) => ({ id: workshopClassId(entry.id), name: entry.name, subclassLevel: Number(entry.data.subclassLevel) || 3 }))}
             />
+            </fieldset>
           </div>
         ) : null}
       </Sheet>

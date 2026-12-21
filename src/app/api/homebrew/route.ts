@@ -1,6 +1,7 @@
 import { currentUser, unauthorized } from "@/lib/auth";
 import { createHomebrew, listHomebrew, markHomebrewEditor } from "@/lib/db/homebrew";
 import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
+import { getUserById } from "@/lib/db/users";
 import { normalizeHomebrewForSave } from "@/lib/homebrew/species-choice-server";
 import { spellFactsFor } from "@/lib/characters/catalog";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
@@ -37,7 +38,16 @@ export async function GET(request: Request) {
   // ?archived=1: the forgotten entries, for the shelf's Forgotten view.
   const archived = new URL(request.url).searchParams.get("archived") === "1";
   const shelf = shelfOwnerFor(new URL(request.url).searchParams.get("workshop"), user.id);
-  return Response.json({ entries: listHomebrew(shelf, kind, archived ? { archived: "only" } : {}) });
+  // Who saved each entry last, by name, for a shared workshop's list.
+  const names = new Map<string, string>();
+  const nameOf = (id: string) => {
+    if (!names.has(id)) names.set(id, getUserById(id)?.username ?? "Someone");
+    return names.get(id)!;
+  };
+  const entries = listHomebrew(shelf, kind, archived ? { archived: "only" } : {}).map((entry) =>
+    entry.updatedBy ? { ...entry, updatedByName: nameOf(entry.updatedBy) } : entry,
+  );
+  return Response.json({ entries });
 }
 
 export async function POST(request: Request) {

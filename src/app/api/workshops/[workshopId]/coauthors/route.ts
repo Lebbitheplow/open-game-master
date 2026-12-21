@@ -31,8 +31,9 @@ async function resolve(workshopId: string) {
   return { user, workshop };
 }
 
-function listing(workshop: { id: string; ownerUserId: string; access: "owner" | "coauthor" }) {
+function listing(workshop: { id: string; ownerUserId: string; access: "owner" | "coauthor" }, me: string) {
   return {
+    me,
     owner: { userId: workshop.ownerUserId, username: getUserById(workshop.ownerUserId)?.username ?? "" },
     coauthors: listCoauthors(workshop.id),
     canManage: mayDo(workshop.access, "manage_coauthors"),
@@ -43,7 +44,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ wor
   const { workshopId } = await params;
   const resolved = await resolve(workshopId);
   if (resolved.error) return resolved.error;
-  return Response.json(listing(resolved.workshop));
+  return Response.json(listing(resolved.workshop, resolved.user.id));
 }
 
 export async function POST(request: Request, { params }: { params: Promise<{ workshopId: string }> }) {
@@ -85,5 +86,5 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
     kind: "workshop_invite",
     body: `${user.username} invited you to co-author the workshop "${workshop.title}". Open your workshops to answer.`,
   });
-  return Response.json({ ...listing(workshop), invited: outcome.invited }, { status: 201 });
+  return Response.json({ ...listing(workshop, user.id), invited: outcome.invited }, { status: 201 });
 }

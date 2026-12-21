@@ -23,6 +23,7 @@ import {
 import { originOf } from "@/lib/bestiary/origin-logic";
 import { markHomebrewEditor } from "@/lib/db/homebrew";
 import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
+import { getUserById } from "@/lib/db/users";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -105,8 +106,15 @@ export async function GET(
   // monsters (MonsterRosterPicker): the ref when its name would deploy a
   // published monster of the same name.
   const authors = { userIds: tableAuthors(campaignId) };
+  // Who saved each monster last, by name, for a shared workshop's list.
+  const names = new Map<string, string>();
+  const named = <T extends { updatedBy?: string }>(monster: T) => {
+    if (!monster.updatedBy) return monster;
+    if (!names.has(monster.updatedBy)) names.set(monster.updatedBy, getUserById(monster.updatedBy)?.username ?? "Someone");
+    return { ...monster, updatedByName: names.get(monster.updatedBy)! };
+  };
   const monsters = listHomebrewMonsters(shelfOwnerFor(campaignId, context.user.id)).map((monster) =>
-    query.q ? { ...monster, rosterName: rosterLabel(monster.slug, monster.draft.name, context.campaign.gameSettings, authors) } : monster,
+    named(query.q ? { ...monster, rosterName: rosterLabel(monster.slug, monster.draft.name, context.campaign.gameSettings, authors) } : monster),
   );
   return Response.json({
     monsters,

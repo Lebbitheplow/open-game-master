@@ -10,6 +10,9 @@ export type HomebrewEntryView = {
   name: string;
   data: Record<string, unknown>;
   updatedAt: string;
+  // Who saved it last, in a shared workshop (src/lib/db/workshop-coauthors.ts).
+  updatedBy?: string;
+  updatedByName?: string;
 };
 
 export const HOMEBREW_EDITOR_KINDS = [

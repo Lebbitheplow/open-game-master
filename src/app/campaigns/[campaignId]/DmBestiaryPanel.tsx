@@ -21,6 +21,10 @@ import { MonsterRows } from "@/app/workshop/bestiary/MonsterRows";
 import type { MonsterPast } from "@/app/workshop/bestiary/OriginBar";
 import type { Found, Monster, MonsterPreview } from "@/app/workshop/bestiary/types";
 import { EarlierVersions } from "@/app/workshop/EarlierVersions";
+import { useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
+import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
+import { SaveConflict } from "@/app/workshop/coauthors/SaveConflict";
 import { useTestFight } from "@/app/workshop/encounters/OpenTestFight";
 import { TestFightSheet } from "@/app/workshop/encounters/TestFightSheet";
 import { mayLeaveDrafts, useUnsavedDraft } from "@/app/workshop/unsaved";
@@ -93,6 +97,13 @@ export function DmBestiaryPanel({
   // has something to lose.
   const [opened, setOpened] = useState<{ draft: MonsterDraft; desc: string } | null>(null);
   const [readout, setReadout] = useState<MonsterReadout | null>(null);
+  // In a shared workshop (share-context.tsx): a turn on the monster open,
+  // when the block it opened was last saved (sent with a save, so one made
+  // over another author's newer save is refused), and that other save.
+  const share = useWorkshopShare();
+  const [base, setBase] = useState<string | undefined>(undefined);
+  const [conflict, setConflict] = useState<{ savedBy: string; savedAt: string; theirs: Monster } | null>(null);
+  const hold = useEditingHold("monster", fresh ? null : openId, Boolean(draft && openId && !fresh && (!rows || editorOpen)));
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -208,6 +219,8 @@ export function DmBestiaryPanel({
   }
 
   function open(monster: Monster) {
+    setBase(monster.updatedAt);
+    setConflict(null);
     show(monster.id, monster, { origin: monster.origin ?? null, adjust: monster.adjust ?? {} });
   }
 
@@ -293,8 +306,8 @@ export function DmBestiaryPanel({
   // The whole block goes at once. A stat block is one thing a person is
   // looking at, and half-saving it is how an armour class and a rating end
   // up describing different monsters.
-  async function save() {
-    if (!draft || (!openId && !fresh)) {
+  async function save(over?: string) {
+    if (!draft || (!openId && !fresh) || hold.locked) {
       return;
     }
     const sent = { draft, desc };
@@ -309,17 +322,25 @@ export function DmBestiaryPanel({
           ...past,
           draft: { name: draft.name, ...draft.stats, extraDamagePerRound: draft.extraDamagePerRound },
           desc,
+          ...(!fresh && (over ?? base) ? { base: over ?? base } : {}),
         }),
       });
       const payload = (await response.json().catch(() => ({}))) as {
         monster?: Monster;
         error?: string;
+        conflict?: { monster: Monster; savedBy: string; savedAt: string };
       };
+      if (response.status === 409 && payload.conflict) {
+        setConflict({ savedBy: payload.conflict.savedBy, savedAt: payload.conflict.savedAt, theirs: payload.conflict.monster });
+        return;
+      }
+      setConflict(null);
       if (!response.ok || !payload.monster) {
         setError(payload.error ?? t("That could not be saved."));
         return;
       }
       const saved = payload.monster;
+      setBase(saved.updatedAt);
       setOpenId(saved.id);
       setFresh(false);
       setReadout(saved.readout);
@@ -365,8 +386,37 @@ export function DmBestiaryPanel({
     await load(query || undefined);
   }
 
+  const opener = openId ? monsters.find((monster) => monster.id === openId) : undefined;
+  const sharedBits =
+    draft && openId && !fresh ? (
+      <>
+        <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
+        {share?.shared && opener?.updatedByName ? <LastEdited name={opener.updatedByName} at={opener.updatedAt} className="px-3 text-[11px] text-stone-500" /> : null}
+        {conflict ? (
+          <SaveConflict
+            savedBy={conflict.savedBy}
+            savedAt={conflict.savedAt}
+            theirs={{ name: conflict.theirs.draft.name, data: { ...conflict.theirs.draft.stats, description: conflict.theirs.desc } }}
+            mine={{ name: draft.name, data: { ...draft.stats, description: desc } }}
+            busy={busy}
+            onKeepTheirs={() => {
+              const theirs = conflict.theirs;
+              setConflict(null);
+              setBase(theirs.updatedAt);
+              setDraft(theirs.draft);
+              setDesc(theirs.desc);
+              setReadout(theirs.readout);
+              setOpened({ draft: theirs.draft, desc: theirs.desc });
+            }}
+            onKeepMine={() => void save(conflict.theirs.updatedAt)}
+          />
+        ) : null}
+      </>
+    ) : null;
   const editor =
     draft && (openId || fresh) ? (
+      <fieldset disabled={hold.locked} className="contents">
+      {sharedBits}
       <MonsterEditor
         draft={draft}
         desc={desc}
@@ -385,6 +435,7 @@ export function DmBestiaryPanel({
           openId && !fresh ? (
             <EarlierVersions
               entryId={openId}
+              workshopId={share?.workshopId}
               savedAt={monsters.find((monster) => monster.id === openId)?.updatedAt}
               onOpen={(version) => {
                 if (!version.monster) return;
@@ -397,6 +448,7 @@ export function DmBestiaryPanel({
         }
         layout={rows ? "sheet" : "inline"}
       />
+      </fieldset>
     ) : null;
 
   if (rows) {
