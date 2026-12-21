@@ -13,7 +13,8 @@ import { createUpload, sendPiece, uploadAction } from "@/app/campaigns/[campaign
 // dialog. Plain samples rather than the browser's own compressed recording:
 // every browser makes them the same way, and each piece stands alone.
 
-export type RecorderStatus = "idle" | "starting" | "recording" | "paused" | "stopping" | "stopped" | "error";
+export type RecorderStatus = "idle" | "starting" | "recording" | "paused" | "stopping" | "stopped" | "error" | "refused";
+// refused: the microphone could not be opened, so nothing was recorded.
 
 export type RecorderState = {
   status: RecorderStatus;
@@ -86,7 +87,7 @@ export class SessionRecorder {
         audio: { channelCount: 1, echoCancellation: false, noiseSuppression: true, autoGainControl: true },
       });
     } catch {
-      this.update({ status: "error", error: "The microphone could not be opened. Allow it for this site in the browser's settings, then try again." });
+      this.update({ status: "refused", error: "The microphone could not be opened. Allow it for this site in the browser's settings, then try again." });
       return;
     }
     const context = new AudioContext();
@@ -274,7 +275,7 @@ export async function startRecording(campaignId: string, attendees: string[]): P
   active = entry;
   changed();
   await entry.recorder.start();
-  if (active?.state.status === "error") {
+  if (active?.state.status === "refused") {
     // The microphone was refused: nothing was recorded, so nothing is kept.
     await uploadAction(campaignId, upload.id, "cancel").catch(() => undefined);
   }
@@ -310,7 +311,7 @@ export async function discardRecording(): Promise<void> {
 
 // A refused microphone leaves nothing to keep: the way back clears it.
 export function clearFailedRecording(): void {
-  if (active?.state.status === "error" && active.state.error.startsWith("The microphone")) {
+  if (active?.state.status === "refused") {
     active.recorder.release();
     active = null;
     changed();

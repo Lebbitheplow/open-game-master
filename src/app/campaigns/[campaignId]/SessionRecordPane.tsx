@@ -117,7 +117,7 @@ export function SessionRecordPane({
       ) : null}
 
       <div className="flex flex-wrap gap-2">
-        {!recording || (state.status === "error" && state.error.startsWith("The microphone")) ? (
+        {!recording || state.status === "refused" ? (
           <button type="button" onClick={() => void start()} className={ui.btnPrimary}>
             <Mic aria-hidden="true" className="size-4" /> {t("Start recording")}
           </button>
@@ -132,7 +132,7 @@ export function SessionRecordPane({
             <Play aria-hidden="true" className="size-4" /> {t("Carry on")}
           </button>
         ) : null}
-        {live || (state.status === "error" && !state.error.startsWith("The microphone")) ? (
+        {live || state.status === "error" ? (
           <button type="button" disabled={state.status === "stopping"} onClick={() => void stop()} className={ui.btnPrimary}>
             <Square aria-hidden="true" className="size-4" /> {t("Stop and add to the story")}
           </button>
