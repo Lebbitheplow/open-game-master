@@ -8,7 +8,8 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
 import { useLocale, useT } from "@/lib/locale";
 import { replaceAddress } from "@/lib/navigation";
-import { sessionLength, splitByLinks, type RecapLink } from "@/lib/dm/session-recap-logic";
+import { sessionLength } from "@/lib/dm/session-recap-logic";
+import { splitByLinks, type RecapLink } from "@/lib/dm/session-recap-links-logic";
 import { KitButton, panelField } from "./PanelKit";
 import { OPEN_RECAP_EVENT, RECAPS_CHANGED_EVENT, markRecapRead, recapAction, sessionDate, type RecapView } from "./session-recaps-client";
 

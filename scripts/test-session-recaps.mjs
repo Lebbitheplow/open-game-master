@@ -9,7 +9,7 @@ import { suite } from "./lib/enforce-harness.mjs";
 import { fakeModel, failure } from "./lib/enforce-narrator.mjs";
 
 const { test, finish } = suite("test-session-recaps");
-const logic = await import("../src/lib/dm/session-recap-logic.ts");
+const logic = { ...(await import("../src/lib/dm/session-recap-logic.ts")), ...(await import("../src/lib/dm/session-recap-links-logic.ts")) };
 const recaps = await import("../src/lib/dm/session-recap.ts");
 const store = await import("../src/lib/db/session-recaps.ts");
 const hold = await import("../src/lib/dm/session-hold.ts");

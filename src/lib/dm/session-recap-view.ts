@@ -3,7 +3,8 @@ import { listLocations } from "@/lib/db/locations";
 import { listNpcs } from "@/lib/db/npcs";
 import { getRecapRow, listSeats, type Attendee } from "@/lib/db/session-recaps";
 import { listSheets } from "@/lib/db/sheets";
-import { recapLinks, type GmRecap, type PartyRecap, type RecapLink, type RecapProgress, type SeatRecap } from "@/lib/dm/session-recap-logic";
+import type { GmRecap, PartyRecap, RecapProgress, SeatRecap } from "@/lib/dm/session-recap-logic";
+import { recapLinks, type RecapLink } from "@/lib/dm/session-recap-links-logic";
 import { listSessions, sessionsMissingRecaps } from "@/lib/dm/session-recap";
 import { getDatabase } from "@/lib/db/core";
 
