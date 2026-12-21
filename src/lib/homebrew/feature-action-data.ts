@@ -214,3 +214,29 @@ export function withFeatureActions(kind: HomebrewKind, raw: unknown, data: Raw):
   const clash = actionNameClash(entryActions(kind, out.data));
   return clash ? { error: clash } : out;
 }
+
+// Each named feature of an entry with the actions it carries, as the
+// workshop names it (an option pool's option by its own name): what a
+// bestiary creature may take (src/lib/bestiary/feature-kit.ts).
+export function entryFeatureActions(kind: HomebrewKind, name: string, data: Raw): Array<{ feature: string; actions: FeatureAction[] }> {
+  const take = (feature: unknown, actions: unknown) => {
+    const list = Array.isArray(actions) ? (actions as FeatureAction[]) : [];
+    return typeof feature === "string" && feature.trim() && list.length ? [{ feature: feature.trim(), actions: list }] : [];
+  };
+  switch (kind) {
+    case "feat":
+    case "item":
+      return take(name, data.actions);
+    case "background":
+      return take(data.feature, data.featureActions);
+    case "race":
+      return rowsOf(data.traitActions).flatMap((entry) => take(entry.trait, entry.actions));
+    case "class":
+    case "archetype":
+      return Object.values((data.levels ?? {}) as Raw).flatMap((rows) => rowsOf(rows).flatMap((row) => take(row.n, row.actions)));
+    case "option_pool":
+      return rowsOf(data.options).flatMap((option) => take(option.name, option.actions));
+    default:
+      return [];
+  }
+}

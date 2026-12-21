@@ -29,9 +29,10 @@ import type { Campaign } from "@/lib/db/campaigns";
 import type { RollKind, RollVisibility, StoredRoll } from "@/lib/db/rolls";
 import { getSheetById } from "@/lib/db/sheets";
 import { parkReasonFor } from "@/lib/dice/held-rolls";
-import { afterAttackOptions, afterRollOptions, type AfterRollOption } from "@/lib/dm/after-roll-logic";
+import { afterAttackOptions, afterRollOptions, gmSituationalOptions, type AfterRollOption } from "@/lib/dm/after-roll-logic";
 import { afterRollRow } from "@/lib/dm/after-roll-table";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { gmOf, gmSettles } from "@/lib/dm/situational-auto";
 import { afterRollDeadline } from "@/lib/dm/after-roll-timer";
 import { heldDieWaits, settleHeldDie } from "@/lib/dm/forced-save";
 import { foretoldLeft } from "@/lib/dm/foretold-logic";
@@ -216,6 +217,10 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   // answer is armed and taken as the roll lands, so the card does not ask
   // again (foresight.ts, chronal-shift.ts).
   const waits = mayWait && roll.kind !== "damage" && roll.kind !== "custom" && rollsCanWait(sheet) && !shiftArmedFor(campaign.id, tag);
+  // A sheet the storyteller plays waits only on its GM's tap, for a
+  // situational bonus to a save or a check the engine cannot read
+  // (situational-auto.ts).
+  const settledBy = !waits && mayWait && !roll.attack && !rollsCanWait(sheet) && gmSettles(sheet, [roll.kind === "saving_throw" ? "save" : "check"]) ? gmOf(campaign) : null;
   // Portent replaces the d20 before it is thrown: a wizard holding a number
   // decides here, as on a requested check (invoke-roll.ts). So does a druid's
   // Weal or a sorcerer's Restore Balance (before-roll-logic.ts, issue #908).
@@ -226,6 +231,22 @@ function rollAtDoor(campaign: Campaign, stale: CharacterSheet, asked: CharacterR
   const mark = tapeMark();
   const throwOnce = () => (roll.throwIt ? roll.throwIt() : rollExpression(roll.expression, undefined, { ...(tag ? { purpose: tag } : {}) }));
   const thrown = throwOnce();
+  if (settledBy) {
+    const options = gmSituationalOptions(sheet, { kind: roll.kind, outcome: thrown, dc: typeof roll.dc === "number" ? roll.dc : null });
+    if (options.length) {
+      parkHeldCall(
+        {
+          ...card,
+          sheet: { ...card.sheet, userId: settledBy },
+          parkedFor: "after_roll",
+          thrown: { outcome: thrown, options, choosing: false, landing: { status: "fallback", physical: false, source: "digital" }, deadline: afterRollDeadline(campaign.id, settledBy), gmSettles: true },
+          note: `Waiting on the GM to say whether ${sheet.name}'s bonus holds.`,
+        },
+        mark,
+      );
+    }
+    return thrownHere(thrown);
+  }
   if (waits) {
     const options = choicesFor(campaign, sheet, roll, thrown);
     if (options.length) {

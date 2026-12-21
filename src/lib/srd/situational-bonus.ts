@@ -41,7 +41,57 @@ export const SITUATIONAL_WHEN_PICKS = [
   "you are mounted",
   "the target is larger than you",
   "you can see the creature attacking you",
+  "the target is prone",
+  "the target is below half its hit points",
 ] as const;
+
+// The conditions the engine reads off the table itself, by the words of the
+// picks above: for a sheet the storyteller plays, a bonus on one of these is
+// applied when it holds and left when it does not, asking nobody
+// (src/lib/dm/situational-auto.ts). Any other words are a person's call: the
+// player's, or the GM's for a sheet nobody at the table plays.
+export const SITUATIONAL_CHECKS = {
+  "an ally stands within 5 feet of the target": "ally_near_target",
+  "you are below half your hit points": "self_bloodied",
+  "the target is frightened of you": "target_frightened",
+  "the target is prone": "target_prone",
+  "the target is below half its hit points": "target_bloodied",
+} as const;
+export type SituationalCheck = (typeof SITUATIONAL_CHECKS)[keyof typeof SITUATIONAL_CHECKS];
+const CHECK_KEYS = new Map<string, SituationalCheck>(Object.entries(SITUATIONAL_CHECKS).map(([words, check]) => [textKey(words), check]));
+
+export function situationalCheckOf(when: string): SituationalCheck | null {
+  return CHECK_KEYS.get(textKey(when)) ?? null;
+}
+
+// Whether a check holds, from what the engine knows of the roll: the roller's
+// hit points, the target's conditions and hit points, and whether an ally of
+// the roller stands within 5 feet of it (read by the caller off the board).
+// A check about the target with no target known does not hold.
+export type SituationalScene = {
+  self: { currentHp: number; maxHp: number; id: string };
+  target?: { currentHp: number; maxHp: number; conditions: readonly string[]; conditionMeta?: Record<string, unknown> } | null;
+  allyNearTarget?: boolean;
+};
+export function situationalHolds(check: SituationalCheck, scene: SituationalScene): boolean {
+  const target = scene.target ?? null;
+  const has = (condition: string) => Boolean(target?.conditions.some((entry) => entry.toLowerCase() === condition));
+  switch (check) {
+    case "self_bloodied":
+      return scene.self.currentHp * 2 < scene.self.maxHp;
+    case "target_bloodied":
+      return Boolean(target) && target!.currentHp * 2 < target!.maxHp;
+    case "target_prone":
+      return has("prone");
+    case "target_frightened": {
+      // Of the roller: a fear another laid names its source.
+      const source = (target?.conditionMeta?.frightened as { source?: unknown } | undefined)?.source;
+      return has("frightened") && (source === undefined || source === scene.self.id);
+    }
+    case "ally_near_target":
+      return Boolean(target) && scene.allyNearTarget === true;
+  }
+}
 
 // "2" or "1d4": a flat bonus from 1 to 10, or one or two dice of a d12 or less.
 export function checkSituationalAmount(raw: unknown): string | null {
@@ -129,12 +179,15 @@ const most = (amount: string) => {
 // far the roll falls short of its target, null for a roll with no known
 // target (a check with no DC asks). A bonus that cannot reach it is not asked;
 // one already taken is not asked again (`taken`: picks spent on this roll).
+// `unchecked`: only the bonuses whose condition the engine cannot read, the
+// ones a GM settles for a sheet the storyteller plays.
 export function situationalOptions(
   held: readonly HeldSituational[],
-  roll: { kind: "attack" | "save" | "check" | "damage"; short: number | null; taken: readonly string[] },
+  roll: { kind: "attack" | "save" | "check" | "damage"; short: number | null; taken: readonly string[]; unchecked?: boolean },
 ): SituationalOption[] {
   return held
     .filter((entry) => entry.bonus.applies === roll.kind && !roll.taken.includes(entry.key))
+    .filter((entry) => !roll.unchecked || !situationalCheckOf(entry.bonus.when))
     .filter((entry) => roll.kind === "damage" || roll.short === null || (roll.short > 0 && most(entry.bonus.amount) >= roll.short))
     .map((entry) => ({
       id: SITUATIONAL_ID,

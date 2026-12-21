@@ -109,6 +109,9 @@ export type ThrownRoll = {
   // The roller kept the roll while a wizard could still answer it: the
   // roller is offered nothing more, and the roll waits on the wizard alone.
   kept?: boolean;
+  // A sheet the storyteller plays, whose situational bonus only the GM can
+  // settle (src/lib/dm/situational-auto.ts): the GM is asked, as its roller.
+  gmSettles?: boolean;
 };
 
 // The rolls that can wait: an ability check or a saving throw, initiative
@@ -339,6 +342,29 @@ export function afterAttackOptions(
   // A natural 1 misses whatever is added to it.
   const situational = outcome.natural === 1 ? [] : situationalOptions(held, { kind: "attack", short: ac - outcome.total, taken: takenPicks(roll.spent) }).map((option) => ({ ...option, id: "situational" as AfterRollId }));
   return [...ownOptions(sheet, reading, "short", undefined, roll.reactionFree !== false), ...mrAttackOffers(sheet, { total: outcome.total, natural: outcome.natural!, ac, taken }, roll.swing), ...situational];
+}
+
+// The situational bonuses alone whose words the engine cannot read, for a
+// sheet the storyteller plays: the GM's one tap, where it can turn the roll
+// (src/lib/dm/situational-auto.ts settles the rest unasked).
+export function gmSituationalOptions(
+  sheet: CharacterSheet,
+  roll: { kind: string; outcome: RollResult; ac?: number; dc?: number | null; spent?: readonly AfterRollId[] },
+): AfterRollOption[] {
+  const { outcome } = roll;
+  if (!leadD20(outcome)) return [];
+  const held = heldSituational(sheet);
+  const taken = takenPicks(roll.spent);
+  if (roll.ac !== undefined) {
+    if (attackHits(outcome, roll.ac)) {
+      return situationalOptions(held, { kind: "damage", short: null, taken, unchecked: true }).map((option) => ({ ...option, id: "situational_hit" as AfterRollId }));
+    }
+    return outcome.natural === 1 ? [] : situationalOptions(held, { kind: "attack", short: roll.ac - outcome.total, taken, unchecked: true }).map((option) => ({ ...option, id: "situational" as AfterRollId }));
+  }
+  const kind = kindOf(roll.kind);
+  const dc = roll.dc ?? null;
+  if ((kind !== "save" && kind !== "check") || (dc !== null && outcome.total >= dc)) return [];
+  return situationalOptions(held, { kind, short: dc === null ? null : dc - outcome.total, taken, unchecked: true }).map((option) => ({ ...option, id: "situational" as AfterRollId }));
 }
 
 // Whether an ally's roll, as it stands, fails where a fresh d20 could still

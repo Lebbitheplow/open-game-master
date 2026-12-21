@@ -220,7 +220,7 @@ await test("Played from the Hand, the card is the spell tool its block names, ai
 const SHELL_USES = { count: 1, recharge: "short", action: "reaction", effect: { kind: "none" } };
 const SHELL = { name: "Cinder Shell", activation: "reaction", trigger: "damaged", cost: { kind: "use" }, range: { kind: "self" }, target: { kind: "self" }, steps: [{ kind: "temp_hp", dice: "1d10" }] };
 let emberkin;
-await test("A species trait's reaction is kept, and a reaction laying an area is refused.", async () => {
+await test("A species trait's reaction is kept, and a reaction that summons is refused.", async () => {
   const made = await brew("race", "Emberkin", {
     asi: [{ attributes: ["Constitution"], value: 2 }],
     speed: { walk: 30 },
@@ -233,9 +233,9 @@ await test("A species trait's reaction is kept, and a reaction laying an area is
   assert.equal(made.status, 201, JSON.stringify(made.body));
   emberkin = made.body.entry;
   assert.deepEqual(emberkin.data.traitActions, [{ trait: "Ember Skin", actions: [SHELL] }]);
-  const area = await brew("race", "Bad Emberkin", { asi: [], speed: { walk: 30 }, size: "Medium", languages: ["Common"], traits: "**_Flare._** x", traitActions: [{ trait: "Flare", actions: [{ ...LASH, name: "Flare Burst", activation: "reaction", trigger: "damaged", cost: { kind: "none" }, range: { kind: "self" }, target: { kind: "area", shape: "sphere", feet: 10 }, steps: LASH.steps.slice(0, 2) }] }] });
+  const area = await brew("race", "Bad Emberkin", { asi: [], speed: { walk: 30 }, size: "Medium", languages: ["Common"], traits: "**_Flare._** x", traitActions: [{ trait: "Flare", actions: [{ name: "Flare Call", activation: "reaction", trigger: "damaged", cost: { kind: "none" }, range: { kind: "feet", feet: 30 }, target: { kind: "point" }, steps: [{ kind: "summon", creature: "wolf", count: 1, rounds: 10 }] }] }] });
   assert.equal(area.status, 400);
-  assert.match(area.body.error, /is a reaction/);
+  assert.match(area.body.error, /is a reaction: it answers on a creature, several creatures or an area/);
 });
 
 const { packRaceOptions } = await import("../src/lib/content/race-options.ts");
