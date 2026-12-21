@@ -104,6 +104,14 @@ export default {
       const ticked = async (name) => dialog.locator("label", { hasText: name }).locator('[data-testid="export-entry"]').isChecked();
       check(await ticked(`Ash Hound ${stamp}`), "the creature starts ticked");
       check(!(await ticked(`Cinder Burst ${stamp}`)), "a spell starts unticked from the Bestiary");
+      // Other scenarios in the same run leave their own creatures on this
+      // shelf (the fight simulator's, a paste's), all ticked from the
+      // Bestiary too, so the export starts from None and this one creature.
+      const unticked = dialog.getByRole("button", { name: "None", exact: true });
+      if (await unticked.count()) {
+        await t.tap(unticked);
+        await t.tap(dialog.locator("label", { hasText: `Ash Hound ${stamp}` }).locator('[data-testid="export-entry"]'));
+      }
       const summary = dialog.locator('[data-testid="export-summary"]');
       await eventually(async () => /1 entry, as one 5etools homebrew JSON file/.test((await summary.textContent()) ?? ""), { label: "the summary for one creature" });
       check((await summary.evaluate((node) => node.getAnimations({ subtree: true }).length + (node.classList.contains("reveal") ? 1 : 0))) > 0, "the summary appeared without motion");
