@@ -286,6 +286,13 @@ export type CampaignState = {
   pinsVersion: number;
   // Bumped on factions_updated so the Factions panel refetches.
   factionsVersion: number;
+  // Bumped on story_clues_updated and story_clocks_updated (GM seats only),
+  // so the Clues and Clocks panels, and the clocks shown on factions and
+  // quests, read again.
+  storyVersion: number;
+  // A clock that filled while this GM seat watched or was away
+  // (story_clock_filled, persisted): shown until dismissed.
+  clockNotices: Array<{ clockId: string; name: string; fills: string }>;
   // Bumped when the campaign's world or a record it describes changed
   // (world_updated, records_changed: both reach only the seats holding the
   // story's secrets), so the World tab reads it again.
@@ -465,6 +472,8 @@ const initialState: CampaignState = {
   castVersion: 0,
   departingSheets: [],
   factionsVersion: 0,
+  storyVersion: 0,
+  clockNotices: [],
   worldVersion: 0,
   loreVersion: 0,
   realmsVersion: 0,
@@ -528,6 +537,7 @@ type Action =
   | { type: "sting"; cue: string }
   | { type: "titleCardShown"; id: string }
   | { type: "scareDone"; id: string }
+  | { type: "clockNoticeDone"; clockId: string }
   | { type: "cameraDone" }
   | { type: "encounter"; encounter: PublicEncounter | null }
   | { type: "rolls"; rolls: StoredRoll[] }
@@ -618,6 +628,8 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
     }
     case "scareDone":
       return state.scare?.id === action.id ? { ...state, scare: null } : state;
+    case "clockNoticeDone":
+      return { ...state, clockNotices: state.clockNotices.filter((entry) => entry.clockId !== action.clockId) };
     case "titleCardShown": {
       if (state.titleCard?.id !== action.id) {
         return state;
@@ -846,6 +858,21 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "quests_updated":
           next.questsVersion = state.questsVersion + 1;
           return next;
+        case "story_clues_updated":
+        case "story_clocks_updated":
+          next.storyVersion = state.storyVersion + 1;
+          return next;
+        case "story_clock_filled": {
+          const notice = payload as { clockId?: unknown; name?: unknown; fills?: unknown };
+          if (typeof notice.clockId === "string" && typeof notice.name === "string") {
+            next.clockNotices = [
+              ...state.clockNotices.filter((entry) => entry.clockId !== notice.clockId),
+              { clockId: notice.clockId, name: notice.name, fills: typeof notice.fills === "string" ? notice.fills : "" },
+            ].slice(-4);
+          }
+          next.storyVersion = state.storyVersion + 1;
+          return next;
+        }
         case "pins_updated":
           next.pinsVersion = state.pinsVersion + 1;
           return next;
@@ -1271,6 +1298,7 @@ function endsDmTurn(message: CampaignMessage): boolean {
 
 const PERSISTED_EVENTS = [
   "message_added",
+  "story_clock_filled",
   "coordination_updated",
   "message_updated",
   "roll_result",
@@ -1355,6 +1383,8 @@ const EPHEMERAL_EVENTS = [
   // The DM steering everyone's board. Only true while they are doing it.
   "camera",
   "quests_updated",
+  "story_clues_updated",
+  "story_clocks_updated",
   "cast_updated",
   "tts_stream",
   "dm_status",
@@ -2007,6 +2037,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
   );
   const markScareDone = useCallback((id: string) => dispatch({ type: "scareDone", id }), []);
   const markCameraDone = useCallback(() => dispatch({ type: "cameraDone" }), []);
+  const dismissClockNotice = useCallback((clockId: string) => dispatch({ type: "clockNoticeDone", clockId }), []);
   // A sting this client decided to play (your-turn chime); goes through the
   // same channel as the server's so volume and muting apply.
   const playSting = useCallback((cue: string) => dispatch({ type: "sting", cue }), []);
@@ -2017,6 +2048,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
     markTitleCardShown,
     markScareDone,
     markCameraDone,
+    dismissClockNotice,
     playSting,
     refresh,
     refreshNotes,

@@ -202,7 +202,7 @@ export function restoreSnapshot(campaignId: string, payload: SnapshotPayload) {
   }
   // Realms and crossings only from a snapshot that holds them: one taken
   // before realms existed says nothing about them, and they stay.
-  for (const table of ["quests", "shops", "factions", "calendar_events", "entity_attributes", "realms", "crossings"] as const) {
+  for (const table of ["quests", "shops", "factions", "calendar_events", "entity_attributes", "realms", "crossings", "story_clues", "story_learned", "story_clocks"] as const) {
     if (snapshotHoldsTable(payload, table)) {
       db.prepare(`DELETE FROM ${table} WHERE campaign_id = ?`).run(campaignId);
     }

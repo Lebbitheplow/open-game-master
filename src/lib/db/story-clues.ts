@@ -179,11 +179,19 @@ export function copyStoryClues(
   toCampaignId: string,
   options: { keepState: boolean; target: (clue: Clue) => Clue["target"]; only?: (clue: Clue) => boolean },
 ): number {
-  const existing = new Set(listStoryClues(toCampaignId).map((clue) => `${clue.revelationId}\u0000${clue.text.toLowerCase()}`));
+  const keyOf = (clue: Clue) => `${clue.revelationId}\u0000${clue.text.toLowerCase()}`;
+  const existing = new Map(listStoryClues(toCampaignId).map((clue) => [keyOf(clue), clue.id]));
   let copied = 0;
   for (const clue of listStoryClues(fromCampaignId)) {
-    const key = `${clue.revelationId}\u0000${clue.text.toLowerCase()}`;
-    if ((options.only && !options.only(clue)) || existing.has(key)) continue;
+    const key = keyOf(clue);
+    if (options.only && !options.only(clue)) continue;
+    const already = existing.get(key);
+    if (already) {
+      // A clone's import brought the prep first; the clone then carries
+      // what the party had been given.
+      if (options.keepState && clue.deliveredAt) setStoryClueDelivered(toCampaignId, already, clue.deliveredAt, clue.deliveredHow);
+      continue;
+    }
     const made = insertStoryClue(toCampaignId, {
       revelationId: clue.revelationId,
       text: clue.text,
@@ -191,11 +199,18 @@ export function copyStoryClues(
       ...(options.keepState ? { deliveredAt: clue.deliveredAt, deliveredHow: clue.deliveredHow } : {}),
     });
     if (!("error" in made)) {
-      existing.add(key);
+      existing.set(key, made.id);
       copied += 1;
     }
   }
   return copied;
+}
+
+// Every clue pointing at one card pointed at another (a copied board's card).
+export function repointClues(campaignId: string, fromRevelationId: string, toRevelationId: string): void {
+  getDatabase()
+    .prepare(`UPDATE story_clues SET revelation_id = ? WHERE campaign_id = ? AND revelation_id = ?`)
+    .run(toRevelationId, campaignId, fromRevelationId);
 }
 
 export function copyLearned(fromCampaignId: string, toCampaignId: string): void {

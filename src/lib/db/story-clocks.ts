@@ -168,18 +168,6 @@ export function deleteStoryClock(campaignId: string, clockId: string): boolean {
   return getDatabase().prepare(`DELETE FROM story_clocks WHERE campaign_id = ? AND id = ?`).run(campaignId, clockId).changes > 0;
 }
 
-// A faction or quest that is deleted takes its clocks' attachment with it:
-// the clock becomes a threat of its own rather than vanishing, because a
-// clock half-filled by play is the table's history.
-export function detachStoryClocks(campaignId: string, attachKind: "faction" | "quest", attachId: string): void {
-  getDatabase()
-    .prepare(
-      `UPDATE story_clocks SET attach_kind = 'threat', attach_id = '', updated_at = ?
-        WHERE campaign_id = ? AND attach_kind = ? AND attach_id = ?`,
-    )
-    .run(nowIso(), campaignId, attachKind, attachId);
-}
-
 // Copies every clock into another campaign, state and history whole, with
 // each attachment mapped through `attach` (null leaves the clock a threat).
 // Used by a campaign clone and by a workshop's import into a campaign.
