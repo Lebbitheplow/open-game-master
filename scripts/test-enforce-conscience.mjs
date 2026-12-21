@@ -343,7 +343,7 @@ await test("a deed's note is stored whole, its beat and its witnesses included, 
   const note = listActiveFacts(world.campaignId).find((fact) => fact.subject === "unrecorded deed kael");
   assert.ok(note.fact.length <= 300, `${note.fact.length} characters`);
   assert.match(note.fact, /^The narration showed Kael commit torture \("Kael heats the blade again over the brazier .*\.\.\."\) and no relationship_beat recorded it\./);
-  assert.match(note.fact, /record it now with relationship_beat, beat torture, naming them in witnesses\.$/);
+  assert.match(note.fact, /record it now with relationship_beat, beat torture, naming them in victims or witnesses\.$/);
 });
 
 // ---- said at the table (issue 615) ----

@@ -6,6 +6,7 @@ import { conscienceOn, consciousCompanions } from "@/lib/dm/conscience";
 import { getActiveEncounter, listEnemies, orderEntryId } from "@/lib/db/encounters";
 import { budgetApplies } from "@/lib/dm/action-budget";
 import { listCastNpcs } from "@/lib/db/npcs";
+import { listFactions } from "@/lib/db/factions";
 import { getSheetById } from "@/lib/db/sheets";
 import { justRested } from "@/lib/db/clock";
 import { turnClockMinutes } from "@/lib/db/clock-moves";
@@ -270,7 +271,11 @@ export function guardGate(
     numbers: outcomes.numbers.size > 0 || Boolean(outcomes.liveFight),
     party: sheets.length > 0,
     // Read in the same call as the rest, never one of its own (issue 503).
-    deeds: conscienceOn(campaign) && consciousCompanions(sheets).length > 0,
+    // A faction or a god is moved by a deed done to its people or by its
+    // worshipper (faction-deeds.ts), so a table with one reads deeds too: a
+    // storyteller that narrated freeing a faction's captives and recorded
+    // nothing left its standing where it was (live run, 2026-12-21).
+    deeds: (conscienceOn(campaign) && consciousCompanions(sheets).length > 0) || (campaign.kind !== "workshop" && sheets.length > 0 && listFactions(campaign.id).length > 0),
     // The same (issue 641); readClaims drops it from a passage that names
     // nobody it could be about.
     bonds: campaign.gameSettings.relationships !== "off" && sheets.length > 0,
