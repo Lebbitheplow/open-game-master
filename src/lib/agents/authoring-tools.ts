@@ -18,8 +18,26 @@
 //     (authoring-logic.ts).
 
 import { getCampaignById } from "@/lib/db/campaigns";
-import { getLoreEntry } from "@/lib/db/lore";
+import { getLoreEntry, listLoreEntries } from "@/lib/db/lore";
 import { worldView } from "@/lib/db/world-forge";
+import { isPublishedGearName, listHomebrew } from "@/lib/db/homebrew";
+import { getNpcByName } from "@/lib/db/npcs";
+import { listRollTables } from "@/lib/db/roll-tables";
+import { resolveMonster } from "@/lib/bestiary";
+import { DAMAGE_TYPES } from "@/lib/bestiary/kit";
+import { matchGear } from "@/lib/srd/adventuring-gear";
+import { workshopClassId } from "@/lib/homebrew/class-data";
+import { textKey } from "@/lib/language/text-logic";
+import { parseRollTable } from "@/lib/dm/roll-table-logic";
+import { CLASS_IDS, SPELL_SCHOOLS } from "@/app/workshop/homebrew/types";
+import {
+  loreCategoryProblem,
+  monsterCatalogProblem,
+  rowsCatalogProblem,
+  spellCatalogProblem,
+  worldTypeProblem,
+  type RowRef,
+} from "@/lib/agents/authoring-catalog-logic";
 import { aiDraftMark, withAiTag } from "@/lib/agents/ai-draft-logic";
 import { refusalText, savedText, workshopRefusal, type DraftKind } from "@/lib/agents/authoring-logic";
 import type { ConnectionGrant } from "@/lib/agents/grants";
@@ -42,6 +60,42 @@ function ownWorkshop(grant: ConnectionGrant, args: Args): string | null {
     grant.userId,
     grant.campaignId && grant.campaignId !== id ? grant.campaignId : null,
   );
+}
+
+// The workshop's own check first, then the names a catalog covers
+// (authoring-catalog-logic.ts), which an agent has no picker for.
+function guarded(catalog: (grant: ConnectionGrant, args: Args, workshopId: string) => string | null) {
+  return (grant: ConnectionGrant, args: Args) => ownWorkshop(grant, args) ?? catalog(grant, args, String(args.workshopId));
+}
+
+function spellClasses(userId: string) {
+  return [
+    ...CLASS_IDS.map((id) => ({ id, name: id })),
+    ...listHomebrew(userId, "class").map((entry) => ({ id: workshopClassId(entry.id), name: entry.name })),
+  ];
+}
+
+// The same lookups "what nothing answers to" makes for a workshop bundle
+// (src/lib/db/workshop-bundle-shelf.ts), per kind of row.
+function rowAnswers(userId: string, workshopId: string, drafting: string) {
+  const campaign = getCampaignById(workshopId);
+  return (ref: RowRef) => {
+    const wanted = textKey(ref.name);
+    switch (ref.kind) {
+      case "table":
+        return wanted === textKey(drafting) || listRollTables(workshopId).some((table) => textKey(table.name) === wanted);
+      case "monster":
+        return Boolean(campaign && resolveMonster(ref.name, campaign.gameSettings, { userIds: [userId] }));
+      case "item":
+        return listHomebrew(userId, "item").some((entry) => textKey(entry.name) === wanted) || isPublishedGearName(ref.name) || Boolean(matchGear(ref.name));
+      case "npc":
+        return Boolean(getNpcByName(workshopId, ref.name));
+      case "lore":
+        return listLoreEntries(workshopId).some((entry) => textKey(entry.title) === wanted);
+      default:
+        return false;
+    }
+  };
 }
 
 const mark = (grant: ConnectionGrant) => aiDraftMark(`${grant.name} (connected agent)`, new Date().toISOString());
@@ -99,7 +153,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     },
     required: ["workshopId", "draft"],
     method: (a) => (a.monsterId ? "PATCH" : "POST"),
-    guard: ownWorkshop,
+    guard: guarded((_grant, a) => monsterCatalogProblem(a.draft, DAMAGE_TYPES)),
     path: (a) => `/api/campaigns/${seg(a.workshopId)}/dm/bestiary${a.monsterId ? `/${seg(a.monsterId)}` : ""}`,
     body: (a, grant) => ({
       ...(a.monsterId ? {} : { from: "draft" }),
@@ -123,7 +177,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     },
     required: ["workshopId", "kind", "name", "data"],
     method: (a) => (a.id ? "PATCH" : "POST"),
-    guard: ownWorkshop,
+    guard: guarded((grant, a) => (a.kind === "spell" ? spellCatalogProblem(a.data, SPELL_SCHOOLS, spellClasses(grant.userId)) : null)),
     check: (a) =>
       (HOMEBREW_KINDS as readonly string[]).includes(String(a.kind))
         ? null
@@ -150,7 +204,12 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     },
     required: ["workshopId", "name", "rows"],
     method: (a) => (a.tableId ? "PATCH" : "POST"),
-    guard: ownWorkshop,
+    guard: guarded((grant, a, workshopId) =>
+      rowsCatalogProblem(
+        parseRollTable(typeof a.rows === "string" ? a.rows : "").flatMap((entry) => (entry.ref ? [entry.ref] : [])),
+        rowAnswers(grant.userId, workshopId, typeof a.name === "string" ? a.name : ""),
+      ),
+    ),
     path: (a) => `/api/campaigns/${seg(a.workshopId)}/dm/roll-tables${a.tableId ? `/${seg(a.tableId)}` : ""}`,
     body: (a) => ({ name: a.name, text: a.rows, ...pick(a, ["noReplacement"]), aiDrafted: true }),
     ...answers("table", (a) => Boolean(a.tableId)),
@@ -170,7 +229,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     },
     required: ["workshopId", "title", "body"],
     method: (a) => (a.entryId ? "PATCH" : "POST"),
-    guard: ownWorkshop,
+    guard: guarded((_grant, a) => loreCategoryProblem(a.category, WORLD_LORE_CATEGORIES)),
     path: (a) => `/api/campaigns/${seg(a.workshopId)}/lore${a.entryId ? `/${seg(a.entryId)}` : ""}`,
     body: (a) => {
       // An update keeps the entry's own tags when none are sent, with the
@@ -202,7 +261,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     },
     required: ["workshopId", "name"],
     method: (a) => (a.ref ? "PATCH" : "POST"),
-    guard: ownWorkshop,
+    guard: guarded((_grant, a, workshopId) => worldTypeProblem(a.typeId, worldView(workshopId).doc.types)),
     check: (a) =>
       a.ref === undefined || (typeof a.ref === "string" && /^[a-z]+:[A-Za-z0-9_-]{1,64}$/.test(a.ref))
         ? null

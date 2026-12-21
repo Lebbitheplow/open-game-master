@@ -208,6 +208,16 @@ The rules every call keeps:
   already holds, a list past its cap, a roll table that would roll back onto
   itself, a lore body past its limit are refused exactly as the editor
   refuses them.
+- **Names a picker would offer.** The editors offer some fields only as
+  picks, so their routes take what they are sent; an agent has no picker,
+  so those names are checked against the same catalogs before the route
+  runs (`src/lib/agents/authoring-catalog-logic.ts`): an attack's damage
+  type, a spell's school and the classes that learn it, a WorldForge
+  entry's type, a lore entry's category, and what a roll table row names
+  (`@monster:`, `@item:`, `@table:`, `@npc:`, `@lore:`), which must be in
+  your bestiary, shelf, workshop or the books. A miss is refused with
+  `retry: true`, the `field`, and the names that would do. Free text the
+  editors keep free (a condition immunity, a resistance note) stays free.
 - **A draft, marked, never published.** A spell, item, feat or creature
   carries an AI-draft mark in its data (`provenance: {origin: "drafted",
   ai: true}`, the per-entry provenance shape), a roll table its own flag,

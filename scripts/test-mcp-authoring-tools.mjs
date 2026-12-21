@@ -170,10 +170,12 @@ try {
   });
 
   await test("a roll table is checked for loops and marked", async () => {
+    const cargo = await run("odm_draft_roll_table", { workshopId: workshop.id, name: "Cargo", rows: "1. Rope\n2. Salt" });
+    assert.equal(cargo.isError, false, cargo.text);
     const first = await run("odm_draft_roll_table", { workshopId: workshop.id, name: "Wrecks", rows: "1-2. Driftwood\n3. @table: Cargo (1d4 times)\n4. [[1d6]] gulls" });
     assert.equal(first.isError, false, first.text);
     assert.equal(getRollTable(first.json.saved.id).aiDrafted, true);
-    const loop = await run("odm_draft_roll_table", { workshopId: workshop.id, name: "Cargo", rows: "1. @table: Wrecks" });
+    const loop = await run("odm_draft_roll_table", { workshopId: workshop.id, tableId: cargo.json.saved.id, name: "Cargo", rows: "1. @table: Wrecks" });
     assert.equal(loop.isError, true);
     assert.equal(loop.json.retry, true);
     assert.match(loop.json.error, /cannot roll back onto itself/);
@@ -210,6 +212,134 @@ try {
     assert.ok(tables.text.includes("Wrecks"));
     const theirsRead = await run("odm_workshop_drafts", { workshopId: theirs.id, what: "lore" });
     assert.equal(theirsRead.json.refused, "rules");
+  });
+
+  // The same tools as an MCP client meets them: JSON-RPC over the endpoint
+  // (src/app/api/mcp/route.ts), signed in by the connection's own token, no
+  // model in the loop. Each call is one tools/call request a script makes.
+  const { handleMcpRequest } = await import("../src/lib/agents/mcp-server.ts");
+  const { listLoreEntries } = await import("../src/lib/db/lore.ts");
+  const { listRollTables } = await import("../src/lib/db/roll-tables.ts");
+  const connected = createConnectionGrant({ userId: gm.id, name: "scripted client", scopes: ["read", "campaigns"], campaignId: null });
+  let rpcId = 0;
+  const rpc = async (method, params = {}, token = connected.token, headers = {}) => {
+    // Each call is its own minute for the per-connection throttle: the
+    // throttle has its own suite, and this one makes more writes than ten.
+    globalThis.__odmAgentThrottle = new Map();
+    const response = await handleMcpRequest(
+      new Request("http://127.0.0.1:3000/api/mcp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json, text/event-stream", "MCP-Protocol-Version": "2025-06-18", Authorization: `Bearer ${token}`, ...headers },
+        body: typeof params === "string" ? params : JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method, params }),
+      }),
+    );
+    const raw = await response.text();
+    const data = raw.split("\n").find((line) => line.startsWith("data: "));
+    return { status: response.status, body: raw ? JSON.parse(data ? data.slice(6) : raw) : null };
+  };
+  const callTool = async (name, args) => {
+    const answer = await rpc("tools/call", { name, arguments: args });
+    assert.equal(answer.status, 200, JSON.stringify(answer.body));
+    const result = answer.body.result;
+    const text = result.content[0].text;
+    return { isError: Boolean(result.isError), text, json: JSON.parse(text) };
+  };
+  const counts = () => ({
+    homebrew: getDatabase().prepare(`SELECT COUNT(*) AS n FROM homebrew_entries`).get().n,
+    tables: listRollTables(workshop.id).length,
+    lore: listLoreEntries(workshop.id).length,
+    world: worldView(workshop.id).entities.length,
+  });
+
+  await test("over the MCP endpoint: the tools are listed with their schemas", async () => {
+    const listed = await rpc("tools/list");
+    assert.equal(listed.status, 200);
+    const tools = new Map(listed.body.result.tools.map((tool) => [tool.name, tool]));
+    for (const name of ["odm_workshop_drafts", "odm_draft_monster", "odm_draft_homebrew", "odm_draft_roll_table", "odm_draft_lore", "odm_draft_world_entry"]) {
+      assert.ok(tools.has(name), name);
+      assert.ok(tools.get(name).inputSchema.required.includes("workshopId"), `${name} names its workshop`);
+    }
+    assert.equal((await rpc("tools/list", {}, "odm_not-a-token")).status, 401);
+  });
+
+  await test("over the MCP endpoint: every tool saves, marked, and nothing is published", async () => {
+    const live = { lore: listLoreEntries(table.id).length, tables: listRollTables(table.id).length };
+    const monster = await callTool("odm_draft_monster", { workshopId: workshop.id, draft: { name: "Reef Lurker", ac: 14, maxHp: 30, cr: 2, attacks: [{ name: "Claw", toHit: 5, damage: "2d6+3", type: "slashing" }] } });
+    assert.equal(monster.isError, false, monster.text);
+    assert.equal(getHomebrew(gm.id, monster.json.saved.id).data.provenance.ai, true);
+    const spell = await callTool("odm_draft_homebrew", { workshopId: workshop.id, kind: "spell", name: "Tidecall", data: { desc: "The sea answers.", level: 2, school: "conjuration", classes: ["druid", "wizard"] } });
+    assert.equal(spell.isError, false, spell.text);
+    const item = await callTool("odm_draft_homebrew", { workshopId: workshop.id, kind: "item", name: "Coral Knife", data: { desc: "Sharp as a reef.", itemKind: "weapon", weapon: { damage: "1d4", damageType: "piercing", category: "simple", range: "melee" } } });
+    assert.equal(item.isError, false, item.text);
+    const feat = await callTool("odm_draft_homebrew", { workshopId: workshop.id, kind: "feat", name: "Sea Legs", data: { desc: "You keep your feet on a rolling deck." } });
+    assert.equal(feat.isError, false, feat.text);
+    const rolls = await callTool("odm_draft_roll_table", { workshopId: workshop.id, name: "Reef Finds", rows: "1. @monster: Reef Lurker\n2. @item: Coral Knife\n3. @monster: Goblin\n4. @table: Wrecks (2 times)\n5. [[1d6]] shells" });
+    assert.equal(rolls.isError, false, rolls.text);
+    assert.equal(rolls.json.saved.rows, 5);
+    const lore = await callTool("odm_draft_lore", { workshopId: workshop.id, category: "geography", title: "The Reef", body: "A wall of coral [[1d4]] miles long." });
+    assert.equal(lore.isError, false, lore.text);
+    const world = await callTool("odm_draft_world_entry", { workshopId: workshop.id, typeId: worldView(workshop.id).doc.types[0].id, name: "Old Mother Brine", article: "She sells charms.", hiddenTruth: "She drowned the lighthouse keeper." });
+    assert.equal(world.isError, false, world.text);
+    for (const answer of [monster, spell, item, feat, rolls, lore, world]) {
+      assert.equal(answer.json.aiDrafted, true);
+      assert.equal(answer.json.published, false);
+    }
+    assert.equal(getLoreEntry(lore.json.saved.id).visibility, "dm", "no player can read it");
+    assert.equal(worldView(workshop.id).entities.find((entity) => entity.ref === world.json.saved.id).entry.canon, "draft");
+    assert.equal(getRollTable(rolls.json.saved.id).aiDrafted, true);
+    assert.deepEqual({ lore: listLoreEntries(table.id).length, tables: listRollTables(table.id).length }, live, "the GM's live table is untouched");
+    const read = await callTool("odm_workshop_drafts", { workshopId: workshop.id, what: "monsters" });
+    assert.equal(read.isError, false, read.text);
+    assert.ok(read.text.includes("Reef Lurker"));
+  });
+
+  await test("over the MCP endpoint: each refusal says what to fix, and saves nothing", async () => {
+    const before = counts();
+    const refusals = [
+      // unknown catalog names: a picker's choice an agent has to name
+      [{ name: "odm_draft_monster", arguments: { workshopId: workshop.id, draft: { name: "Odd", ac: 12, maxHp: 9, cr: 1, attacks: [{ name: "Bite", toHit: 3, damage: "1d6", type: "banana" }] } } }, "retry", /"banana" is not a damage type/, "draft.attacks.0.type"],
+      [{ name: "odm_draft_homebrew", arguments: { workshopId: workshop.id, kind: "spell", name: "Odd Spell", data: { desc: "x", level: 1, school: "chronomancy" } } }, "retry", /not a school of magic/, "data.school"],
+      [{ name: "odm_draft_homebrew", arguments: { workshopId: workshop.id, kind: "spell", name: "Odd Spell", data: { desc: "x", level: 1, school: "evocation", classes: ["wizard", "nope"] } } }, "retry", /"nope" is not a class/, "data.classes"],
+      [{ name: "odm_draft_roll_table", arguments: { workshopId: workshop.id, name: "Odd Table", rows: "1. @monster: Not A Real Beast" } }, "retry", /names nothing/, "rows"],
+      [{ name: "odm_draft_roll_table", arguments: { workshopId: workshop.id, name: "Odd Table", rows: "1. @item: Nope Item" } }, "retry", /names nothing/, "rows"],
+      [{ name: "odm_draft_roll_table", arguments: { workshopId: workshop.id, name: "Odd Table", rows: "1. @table: No Such Table" } }, "retry", /draft that table first/, "rows"],
+      [{ name: "odm_draft_world_entry", arguments: { workshopId: workshop.id, typeId: "no-such-type", name: "Q" } }, "retry", /not one of this world's types/, "typeId"],
+      [{ name: "odm_draft_lore", arguments: { workshopId: workshop.id, category: "nonsense", title: "L", body: "b" } }, "retry", /not a lore category/, "category"],
+      // dice the engine cannot roll
+      [{ name: "odm_draft_monster", arguments: { workshopId: workshop.id, draft: { name: "Broken", ac: 10, maxHp: 5, cr: 0, attacks: [{ name: "Slap", toHit: 2, damage: "lots", type: "bludgeoning" }] } } }, "retry", /not a dice expression/],
+      [{ name: "odm_draft_homebrew", arguments: { workshopId: workshop.id, kind: "item", name: "Odd Blade", data: { desc: "", itemKind: "weapon", weapon: { damage: "banana", damageType: "slashing", category: "martial", range: "melee" } } } }, "retry", /not a dice expression the table can roll/],
+      [{ name: "odm_draft_roll_table", arguments: { workshopId: workshop.id, name: "Odd Table", rows: "1. @table: Wrecks (1d0 times)" } }, "retry", /not a count the dice can roll/],
+      // size limits
+      [{ name: "odm_draft_lore", arguments: { workshopId: workshop.id, title: "Too long", body: "x".repeat(20_001) } }, "retry", /the limit is 20,000/],
+      [{ name: "odm_draft_homebrew", arguments: { workshopId: workshop.id, kind: "spell", name: "Wordy", data: { desc: "x".repeat(20_001) } } }, "retry", /keeps 20,000 at most/, "desc"],
+      // a workshop the caller does not own, and a live table
+      [{ name: "odm_draft_lore", arguments: { workshopId: theirs.id, title: "x", body: "y" } }, "rules", /not yours/],
+      [{ name: "odm_draft_homebrew", arguments: { workshopId: theirs.id, kind: "spell", name: "x", data: { desc: "y" } } }, "rules", /not yours/],
+      [{ name: "odm_draft_roll_table", arguments: { workshopId: table.id, name: "x", rows: "1. y" } }, "retry", /No workshop of yours/],
+    ];
+    for (const [params, kind, words, field] of refusals) {
+      const out = await callTool(params.name, params.arguments);
+      const label = `${params.name} ${JSON.stringify(params.arguments).slice(0, 90)}`;
+      assert.equal(out.isError, true, label);
+      assert.match(out.json.error, words, label);
+      assert.equal(out.json.saved, null, label);
+      if (kind === "retry") assert.equal(out.json.retry, true, label);
+      else assert.equal(out.json.refused, kind, label);
+      if (field) assert.equal(out.json.field, field, label);
+    }
+    assert.deepEqual(counts(), before, "no refused call wrote anything");
+    // A body past the endpoint's own cap never reaches a tool.
+    const huge = JSON.stringify({ jsonrpc: "2.0", id: ++rpcId, method: "tools/call", params: { name: "odm_draft_lore", arguments: { workshopId: workshop.id, title: "x", body: "x".repeat(1_000_001) } } });
+    assert.equal((await rpc("tools/call", huge, connected.token, { "Content-Length": String(huge.length) })).status, 413);
+    assert.deepEqual(counts(), before);
+  });
+
+  await test("reading a workshop's drafts spends no write from the throttle", async () => {
+    const { throttleAgent } = await import("../src/lib/agents/activity.ts");
+    globalThis.__odmAgentThrottle = new Map();
+    for (let index = 0; index < 12; index += 1) assert.equal(throttleAgent("reader-grant", "odm_workshop_drafts"), null, `read ${index + 1}`);
+    assert.equal(throttleAgent("reader-grant", "odm_draft_lore"), null, "a write still has its ten");
+    globalThis.__odmAgentThrottle = new Map();
   });
 
   await test("the words: refusals by kind, and the mark's own shape", () => {
