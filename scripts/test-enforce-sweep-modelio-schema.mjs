@@ -210,7 +210,25 @@ async function budgetRow(id, fn) {
     insertStoryClue(plain.id, { revelationId: "", text: "A torn page in the reeve's ledger", target: null });
     insertStoryClock(plain.id, { name: "The ritual at the weir", segments: 6, attachKind: "threat", attachId: "", fills: "the dead rise.", pace: "day" });
   };
-  for (const [label, campaign, image, before] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true], ["every-family-scares-story", scary, true, storyPrep]]) {
+  // Every workshop feature at once on that table (the workshop build-out):
+  // its clues and clocks (above), a hero whose homebrew feat holds feature
+  // actions and whose class teaches an option pool (src/lib/srd/feature-
+  // actions.ts, workshop-pools.ts), and lore found by its other names
+  // (src/lib/dm/lore-keys-logic.ts). The actions and pools ride the tools a
+  // table already has and lore keys pick what the lore block already holds,
+  // so the row proves the whole set costs the model what story_mark does.
+  const everything = async () => {
+    const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+    const { insertLoreEntry } = await import("../src/lib/db/lore.ts");
+    const { setLoreAliases } = await import("../src/lib/db/world-forge.ts");
+    const wave = { name: "Cinder Wave", activation: "action", cost: { kind: "use" }, range: { kind: "self" }, target: { kind: "area", shape: "cone", feet: 15 }, steps: [{ kind: "save", ability: "dex", dc: { from: "cha" }, onSuccess: "half" }, { kind: "damage", dice: "3d6", type: "fire" }] };
+    createHomebrew(world.owner.id, { kind: "feat", name: "Ashborn Adept", data: { desc: "Fire answers you.", prerequisite: "", uses: { count: 2, recharge: "short", action: "bonus", effect: { kind: "none" } }, actions: [wave] } });
+    createHomebrew(world.owner.id, { kind: "option_pool", name: "Ember Secrets", data: { desc: "Secrets of the ash.", noun: "Secret", options: [{ id: "ash-sight", name: "Ash Sight", d: "You see through smoke.", actions: [{ ...wave, name: "Ash Gout" }] }] } });
+    world.addHero({ class: "warlock", level: 5, feats: ["Ashborn Adept"], features: [{ name: "Secret: Ash Sight", source: "Ember Secrets", description: "You see through smoke." }] });
+    const lore = insertLoreEntry({ campaignId: plain.id, category: "other", title: "The weir", body: "Where the ritual waits.", tags: [] });
+    setLoreAliases(plain.id, lore.id, ["the old dam", "Millbrook weir"]);
+  };
+  for (const [label, campaign, image, before] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true], ["every-family-scares-story", scary, true, storyPrep], ["every-workshop-feature", scary, true, everything]]) {
     if (before) await before();
     const leanTokens = larger(campaign, image, true);
     const fullTokens = larger(campaign, image, false);
