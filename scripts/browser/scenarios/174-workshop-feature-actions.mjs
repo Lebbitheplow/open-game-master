@@ -24,7 +24,7 @@ async function themed(t, scope, name) {
   await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
 }
 
-export default {
+const scenario = {
   name: "workshop-feature-actions",
   viewports: ["desktop", "phone"],
   async run(t) {
@@ -158,3 +158,5 @@ export default {
     }
   },
 };
+
+export default scenario;
