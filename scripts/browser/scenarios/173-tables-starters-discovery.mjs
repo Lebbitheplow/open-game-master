@@ -61,7 +61,7 @@ export default {
       await eventually(() => preview.isVisible(), { label: "the preview" });
       check(/3 rows, rolled on a d6/.test(await preview.innerText()), "the preview counts the rows");
       const problems = visible(reader.locator('[data-testid="spreadsheet-problems"]'));
-      check(/Row 5: "seven" is not a roll/.test(await problems.innerText()), "the bad row is named by its row in the sheet");
+      check(/Row 4: "seven" is not a roll/.test(await problems.innerText()), "the bad row is named by its row in the sheet");
       const rowsBox = sheet.getByLabel("Table rows");
       check((await rowsBox.inputValue()) === "", "nothing is written before Use these rows");
       await untilStill(page);
@@ -79,7 +79,7 @@ export default {
       await eventually(async () => /came to \d/.test((await die.getAttribute("aria-label")) ?? ""), { label: "the die rolled in the page" });
 
       // ---- a row that rolls another table, and a count picked ----
-      await eventually(() => visible(sheet.getByRole("combobox", { name: "How many times the row rolls that table" })).isVisible(), { label: "the count picker beside the table picker" });
+      await eventually(() => visible(sheet.getByRole("button", { name: "How many times the row rolls that table" })).isVisible(), { label: "the count picker beside the table picker" });
       await rowsBox.fill(`${await rowsBox.inputValue()}\n7. @table: Cargo (1d4 times, no repeats)`);
       await t.tap(sheet.getByRole("button", { name: "Save table" }));
       await eventually(async () => (await tables()).some((table) => table.name === "Wreck" && table.entries.some((entry) => entry.ref?.times === "1d4" && entry.ref.unique)), { label: "Wreck saved with its count" });
@@ -122,9 +122,12 @@ export default {
       const yoursViolations = await axeViolations(page, '[data-testid="starters-yours"]');
       check(yoursViolations.length === 0, `axe on Yours: ${yoursViolations.map((entry) => `${entry.id} (${entry.impact})`).join(", ")}`);
       await t.tap(row.getByRole("button", { name: "Rename Ship's stores" }));
-      const rename = visible(row.getByLabel("New name for Ship's stores"));
+      // In rename mode the name is the box's value, not the row's text, so
+      // the box is found in Yours by its label.
+      const rename = visible(yours.getByLabel("New name for Ship's stores"));
+      await eventually(() => rename.evaluate((node) => node === document.activeElement), { label: "the rename box takes the keyboard" });
       await rename.fill("Hold stores");
-      await t.tap(row.getByRole("button", { name: "Keep the new name" }));
+      await t.tap(visible(yours.getByRole("button", { name: "Keep the new name" })));
       const renamed = visible(yours.locator('[data-testid="starter-yours-row"]').filter({ hasText: "Hold stores" }));
       await eventually(() => renamed.isVisible(), { label: "the starter renamed" });
       await t.tap(renamed.getByRole("button", { name: "Hold stores", exact: false }).first());
