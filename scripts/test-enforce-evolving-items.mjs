@@ -26,6 +26,7 @@ const { magicItemRiders } = await import("../src/lib/srd/magic-items.ts");
 const { heldFeatureActions } = await import("../src/lib/srd/workshop-actions.ts");
 const { afterLevelUp } = await import("../src/lib/dm/level-up-followers.ts");
 const { writeCharges } = await import("../src/lib/dm/item-charges.ts");
+const { feedItemGrowth } = await import("../src/lib/dm/item-growth.ts");
 const { tableWorkLine } = await import("../src/lib/dm/recipe-craft.ts");
 
 async function brew(kind, name, data) {
@@ -151,6 +152,72 @@ await test("The GM may award growth to a growing item; a player may not, and an 
   const nothing = await gm({ action: "award", characterId: plain.id, itemIndex: 0, amount: 1 });
   assert.equal(nothing.status, 400);
   assert.match(nothing.body.error, /does not grow/);
+});
+
+// ---- which item a kill feeds ----
+
+const TORC_FLARE = {
+  name: "Torc Flare",
+  activation: "action",
+  cost: { kind: "none" },
+  range: { kind: "feet", feet: 30 },
+  target: { kind: "creature", count: 1 },
+  steps: [{ kind: "save", ability: "dex", dc: { fixed: 13 }, onSuccess: "half" }, { kind: "damage", dice: "2d6", type: "fire" }],
+};
+
+await test("A kill feeds the weapon or item that dealt it: another weapon, a fist or a different item feeds nothing, and only a path that cannot say feeds every growing item worn.", async () => {
+  const torc = await brew("item", "Hungering Torc", {
+    desc: "A torc of dull bronze that warms when blood is spilled.",
+    itemKind: "magic_item",
+    rarity: "uncommon",
+    requiresAttunement: false,
+    effects: [],
+    actions: [TORC_FLARE],
+    growth: { counter: "embers", feeds: [{ on: "slay", amount: 1 }], stages: [{ at: 5, name: "Hungering Torc, Fed" }] },
+  });
+  assert.equal(torc.status, 201, JSON.stringify(torc.body));
+  const bearer = world.addHero({
+    class: "fighter",
+    level: 5,
+    maxHp: 44,
+    abilities: { str: 16, dex: 14 },
+    proficiencies: TRAINED,
+    equipment: [
+      { name: "Soulreaver", qty: 1, equipped: true, attuned: true },
+      { name: "Hungering Torc", qty: 1, equipped: true },
+      { name: "Dagger", qty: 1, equipped: true },
+    ],
+  });
+  // By the row's place: the blade takes a new name at its stage.
+  const count = (name) => world.sheet(bearer.id).equipment[name === "Soulreaver" ? 0 : 1]?.growth?.count ?? 0;
+  const killWith = async (play) => {
+    const [enemy] = await kit.fight(1).then(() => world.enemies());
+    kit.setEnemy(enemy.id, { maxHp: 1, currentHp: 1, ac: 5 });
+    kit.giveTurn(bearer.id);
+    kit.place(bearer.id, 5, 5);
+    kit.place(enemy.id, 5, 6);
+    const out = await play(enemy);
+    assert.equal(kit.enemy(enemy.id).status, "dead", `the creature lived: ${JSON.stringify(out)}`);
+    await kit.endFight();
+  };
+  await killWith((enemy) => kit.swing(bearer.id, enemy.id, [15, 3], { weapon: "Dagger" }));
+  assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [0, 0], "a dagger's kill fed the blade or the torc");
+  await killWith((enemy) => kit.swing(bearer.id, enemy.id, [15, 3], { weapon: "Unarmed strike" }));
+  assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [0, 0], "a fist's kill fed an item");
+  await killWith((enemy) => kit.swing(bearer.id, enemy.id, [15, 5], { weapon: "Soulreaver" }));
+  assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [1, 0], "the blade's kill fed the torc too, or not the blade");
+  await killWith(async (enemy) => {
+    world.dice(2, 4, 4);
+    const out = await world.invoke("cast_at_enemy", { characterId: bearer.id, targetEnemyId: enemy.id, spell: "Torc Flare" });
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    return out;
+  });
+  assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [1, 1], "the torc's own action fed the blade, or not the torc");
+  // A path that cannot say what struck (a spell from the character's own
+  // slots, an area): every growing item worn counts it.
+  feedItemGrowth(world.campaign(), bearer.id, { on: "slay", creatureType: "humanoid", size: "Medium" });
+  assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [2, 2]);
 });
 
 // ---- enhancements ----

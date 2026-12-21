@@ -28,6 +28,7 @@ import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldActionNumbers } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
 import { answeringReaction } from "@/lib/dm/feature-action-answering";
+import { noteStriker } from "@/lib/dm/acting-party";
 
 export type ActionCastInput = { level?: number; dryRun?: boolean; via?: string };
 export type ActionCastHooks = {
@@ -113,6 +114,9 @@ export function castFeatureAction(
     if (patch.equipment) feedSpentCharges(sheet.campaignId, sheet, patch.equipment);
   }
   const turn = charge.commit();
+  // A kill the action makes in the rest of this call is the item's, or no
+  // item's for a feature's action (src/lib/dm/item-growth.ts).
+  noteStriker({ sheetId: sheet.id, item: held.item ? held.source : null });
   return {
     ok: true,
     spell: action.name,

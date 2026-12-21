@@ -7,10 +7,13 @@ import { tableNote } from "@/lib/dm/between-io";
 import { itemGrowthOf } from "@/lib/homebrew/gear";
 import { formAt, grow, growthFrom, type GrowthHappening, type ItemGrowth } from "@/lib/homebrew/item-growth";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
+import type { Striker } from "@/lib/dm/acting-party";
+import { textKey } from "@/lib/language/text-logic";
 
 // The server half of a growing item (src/lib/homebrew/item-growth.ts): the
 // engine events that feed its counter, counted here and nowhere else, with
-// no model call. A slaying (enemy-damage.ts, as a creature dies), a charge
+// no model call. A slaying (enemy-damage.ts, as a creature dies, credited to
+// the weapon or item that struck where the path knows it), a charge
 // spent (item-charges.ts writeCharges, feature-action-cast.ts), a long rest
 // (rest-benefits.ts), a level gained (level-up-followers.ts), and the GM's
 // award (POST /api/campaigns/[id]/sheet/item-growth).
@@ -44,20 +47,32 @@ function feeds(held: Growing, happening: GrowthHappening): boolean {
 
 export type GrowthResult = { item: string; count: number; stage: number; reached?: string };
 
+// A kill is the item's that struck it when the engine path knows which
+// (acting-party.ts Striker): that weapon alone, or none when no item struck
+// (an unarmed strike, a class feature's action). Where nothing is known,
+// every growing item the killer wields counts it.
+function struckBy(held: Growing, sheetId: string, struck: Striker | null | undefined): boolean {
+  if (!struck || struck.sheetId !== sheetId) return true;
+  return struck.item !== null && textKey(held.row.name) === textKey(struck.item);
+}
+
 // Feed every growing item this character holds with one happening, or only
 // the row at `onlyIndex` (a charge spent from it). `award` is the GM's,
-// added whatever the item's feeds say. Returns what grew.
+// added whatever the item's feeds say. `struck` names what dealt a slaying.
+// Returns what grew.
 export function feedItemGrowth(
   campaignOrId: Campaign | string,
   sheetId: string | null | undefined,
   happening: GrowthHappening | { on: "award"; amount: number },
-  options: { onlyIndex?: number } = {},
+  options: { onlyIndex?: number; struck?: Striker | null } = {},
 ): GrowthResult[] {
   const sheet = sheetId ? getSheetById(sheetId) : null;
   if (!sheet || sheet.deathSaves?.dead) return [];
   const campaign = typeof campaignOrId === "string" ? getCampaignById(campaignOrId) : campaignOrId;
   if (!campaign || sheet.campaignId !== campaign.id) return [];
-  const growing = growingRows(campaign.id, sheet.equipment).filter((held) => options.onlyIndex === undefined || held.index === options.onlyIndex);
+  const growing = growingRows(campaign.id, sheet.equipment)
+    .filter((held) => options.onlyIndex === undefined || held.index === options.onlyIndex)
+    .filter((held) => happening.on !== "slay" || struckBy(held, sheet.id, options.struck));
   if (!growing.length) return [];
   const equipment = [...sheet.equipment];
   const results: GrowthResult[] = [];
