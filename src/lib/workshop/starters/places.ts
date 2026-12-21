@@ -7,7 +7,7 @@ export type PlaceStarter = { id: string; name: string; blurb: string };
 
 export const PLACE_STARTERS: PlaceStarter[] = [
   { id: "crossroads-inn", name: "The Crossroads Inn", blurb: "Four roads, one roof, and a landlord who remembers every face that paid late." },
-  { id: "ferry", name: "The Old Ferry", blurb: "The bridge washed out years ago. The ferryman charges what he thinks you can pay." },
+  { id: "ferry", name: "The Old Ferry", blurb: "The bridge washed out years ago. The crossing costs whatever you look able to pay." },
   { id: "watchtower", name: "The Broken Watchtower", blurb: "Nobody has kept watch here in a generation, but the fire on top was lit last night." },
   { id: "market-town", name: "Market Cross", blurb: "Busy on the seventh day, empty on the rest, and full of strangers either way." },
   { id: "shrine", name: "The Roadside Shrine", blurb: "Travellers leave a coin and take a blessing. Lately the coins have stopped vanishing." },
