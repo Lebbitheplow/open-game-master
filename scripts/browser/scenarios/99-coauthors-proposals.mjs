@@ -149,6 +149,7 @@ export default {
       const factionClash = page.locator('[data-testid="save-conflict"]').locator("visible=true").first();
       await eventually(() => factionClash.count(), { timeoutMs: 20_000, label: "the faction's compare after a clashing save" });
       check(/co-author's bell founders/.test(await factionClash.textContent()), "their faction is shown beside mine");
+      check(!/Earlier versions/.test(await factionClash.textContent()), "a faction keeps no versions, and the compare does not say it does");
       check((await factionClash.evaluate((node) => node.getAnimations().length)) > 0, "the compare animates in");
       await untilStill(page);
       await t.shot("save-conflict-faction");
@@ -175,8 +176,13 @@ export default {
       const rows = view.locator('[data-testid="proposal-row"]');
       await eventually(async () => (await rows.count()) > 0, { timeoutMs: 60_000, label: "the session's proposals" });
       check((await view.locator('[data-testid="proposals-names"]').count()) === 1, "with no model the list says it is the names the session said");
-      const sela = rows.filter({ has: page.locator('input[value="Sela Marrow"]') }).first();
-      check((await sela.count()) === 1, "Sela Marrow is proposed");
+      // Found by the value of a row's inputs, not an attribute: the apps render
+      // with Preact, which sets a field's value without writing the attribute.
+      const named = await rows.evaluateAll((list) => list.map((row) => [...row.querySelectorAll("input")].some((input) => input.value === "Sela Marrow")));
+      const selaAt = named.indexOf(true);
+      check(selaAt >= 0, "Sela Marrow is proposed");
+      const sela = rows.nth(selaAt);
+      const selaName = sela.locator("input:not([type=checkbox])").first();
       check(/hooded woman named Sela Marrow/.test(await sela.locator('[data-testid="proposal-quote"]').textContent()), "it quotes the line it came from");
       await untilStill(page);
       await t.shot("from-play");
@@ -185,10 +191,10 @@ export default {
       // Untick all but Sela, rename her, apply.
       const boxes = rows.locator('input[type="checkbox"]');
       for (let index = 0; index < (await boxes.count()); index += 1) {
-        const row = rows.nth(index);
-        if ((await row.locator('input[value="Sela Marrow"]').count()) === 0) await boxes.nth(index).uncheck();
+        if (index !== selaAt) await boxes.nth(index).uncheck();
       }
-      await sela.locator('input[value="Sela Marrow"]').fill("Sela Marrow of the Gate");
+      check((await selaName.inputValue()) === "Sela Marrow", "the first field of the row is its name");
+      await selaName.fill("Sela Marrow of the Gate");
       await t.tap(view.locator('[data-testid="proposals-apply"]'));
       await eventually(async () => /Applied 1/.test((await view.locator('[data-testid="proposals-report"]').textContent().catch(() => "")) ?? ""), { timeoutMs: 20_000, label: "the apply report" });
       const world = await (await api.get(`${base}/api/campaigns/${table.id}/world`)).json();

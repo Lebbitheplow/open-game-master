@@ -11,14 +11,15 @@ import { differingFields, shortValue } from "@/lib/workshop/save-conflict-logic"
 // opened (src/lib/workshop/save-conflict-logic.ts): both versions side by
 // side, field by field, and the two ways out. "Keep theirs" puts their
 // version in the form, so nothing of theirs is lost; "Keep mine" saves this
-// form over it, knowing what it replaces (their version stays in Earlier
-// versions either way).
+// form over it, knowing what it replaces (where the record keeps Earlier
+// versions, theirs stays there either way; `versioned`).
 export function SaveConflict({
   savedBy,
   savedAt,
   theirs,
   mine,
   busy,
+  versioned = true,
   onKeepTheirs,
   onKeepMine,
 }: {
@@ -27,6 +28,8 @@ export function SaveConflict({
   theirs: { name: string; data: Record<string, unknown> };
   mine: { name: string; data: Record<string, unknown> };
   busy?: boolean;
+  // The record keeps Earlier versions (Homebrew, Bestiary), so theirs is not lost.
+  versioned?: boolean;
   onKeepTheirs: () => void;
   onKeepMine: () => void;
 }) {
@@ -83,7 +86,11 @@ export function SaveConflict({
           {t("Keep mine")}
         </KitButton>
       </div>
-      <p className="text-xs text-amber-200/80">{t("Keep theirs puts their version in the form. Keep mine saves yours over theirs; theirs stays in Earlier versions.")}</p>
+      <p className="text-xs text-amber-200/80">
+        {versioned
+          ? t("Keep theirs puts their version in the form. Keep mine saves yours over theirs; theirs stays in Earlier versions.")
+          : t("Keep theirs puts their version in the form. Keep mine saves yours over theirs, and their version is gone.")}
+      </p>
     </div>
   );
 }

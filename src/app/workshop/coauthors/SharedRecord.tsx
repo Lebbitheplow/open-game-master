@@ -99,6 +99,7 @@ export function SharedRecordNotices({
           theirs={asCompared(project(conflict.theirs), nameKey)}
           mine={asCompared(mine, nameKey)}
           busy={busy}
+          versioned={false}
           onKeepTheirs={() => {
             onKeepTheirs(conflict.theirs);
             settled();
