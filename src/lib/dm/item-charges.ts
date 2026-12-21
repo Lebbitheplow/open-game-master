@@ -342,7 +342,10 @@ export function writeCharges(
 export function feedSpentCharges(campaignId: string, before: Pick<CharacterSheet, "id" | "equipment">, after: readonly EquipmentItem[]) {
   before.equipment.forEach((row, index) => {
     const next = after[index];
-    const spent = next && next.name === row.name && typeof row.charges === "number" && typeof next.charges === "number" ? row.charges - next.charges : 0;
+    // A row never spent from holds all its charges (chargesLeft): the
+    // first spend from it counts too.
+    const rule = next && next.name === row.name && typeof next.charges === "number" ? chargeRuleOf(row) : null;
+    const spent = rule && typeof next.charges === "number" ? chargesLeft(row, rule) - next.charges : 0;
     if (spent > 0) feedItemGrowth(campaignId, before.id, { on: "charge", spent }, { onlyIndex: index });
   });
 }

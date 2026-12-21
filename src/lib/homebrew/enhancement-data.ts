@@ -75,8 +75,9 @@ export function normalizeEnhancementData(raw: unknown, readEffects: EffectReader
     appliesTo: targets,
     effects,
   };
-  const cost = checkCraftCost(source.cost);
-  if (cost) data.cost = cost;
+  // Stored as `craft`: an item's `cost` is its price in words.
+  const cost = checkCraftCost(source.craft);
+  if (cost) data.craft = cost;
   if (source.weaponRiders && typeof source.weaponRiders === "object" && !targets.includes("body")) {
     const parsed = weaponRidersSchema.safeParse(source.weaponRiders);
     if (!parsed.success) {
@@ -93,7 +94,7 @@ export function readEnhancement(data: Raw): EnhancementDef {
   return {
     noun: text(data.noun, ENHANCE_LIMITS.nounMax) || "enhancement",
     appliesTo,
-    ...(checkCraftCost(data.cost) ? { cost: checkCraftCost(data.cost) as CraftCost } : {}),
+    ...(checkCraftCost(data.craft) ? { cost: checkCraftCost(data.craft) as CraftCost } : {}),
     effects: Array.isArray(data.effects) ? (data.effects as MagicItemEffect[]) : [],
     ...(data.weaponRiders && typeof data.weaponRiders === "object" ? { weaponRiders: data.weaponRiders as WeaponRiders } : {}),
     actions: readFeatureActions(data.actions),
