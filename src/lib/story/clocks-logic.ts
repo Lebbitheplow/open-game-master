@@ -35,18 +35,6 @@ export const CLOCK_PACES = ["day", "week", "manual"] as const;
 export type ClockPace = (typeof CLOCK_PACES)[number];
 export const DEFAULT_CLOCK_PACE: ClockPace = "day";
 
-export const CLOCK_PACE_LABELS: Record<ClockPace, string> = {
-  day: "One segment each new day",
-  week: "One segment each week",
-  manual: "Only when someone moves it",
-};
-
-export const CLOCK_ATTACH_LABELS: Record<ClockAttachKind, string> = {
-  faction: "A faction",
-  quest: "A quest",
-  threat: "A threat of its own",
-};
-
 // Who moved it, for the history line and the chronicle.
 export type ClockMover = "gm" | "storyteller" | "time";
 

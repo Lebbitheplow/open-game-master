@@ -3,7 +3,6 @@ import { upsertPrepCards } from "@/lib/db/prep-cards";
 import {
   getStoryClue,
   listRevelations,
-  listStoryClues,
   setRevelationLearned,
   setStoryClueDelivered,
   type Revelation,
@@ -198,9 +197,4 @@ export function forgetRevelation(campaign: Campaign, id: string): ToolError | nu
   setRevelationLearned(campaign.id, revelation, null);
   announceClues(campaign.id);
   return null;
-}
-
-// What a revelation still has to give, for read_card and the GM's panel.
-export function openCluesOf(campaignId: string, revelationId: string): Clue[] {
-  return listStoryClues(campaignId).filter((clue) => clue.revelationId === revelationId && !clue.deliveredAt);
 }

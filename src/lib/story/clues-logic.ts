@@ -22,7 +22,6 @@ import { boardGraph, type Beat, type BoardNode } from "../workshop/board.ts";
 // drives it; the rim is src/lib/db/story-clues.ts.
 
 export const CLUE_TEXT_MAX = 300;
-export const CLUE_NOTE_MAX = 160;
 export const MAX_CLUES = 200;
 export const THREE_CLUE_RULE = 3;
 
@@ -33,13 +32,6 @@ export type ClueTargetKind = (typeof CLUE_TARGET_KINDS)[number];
 // `name` is the row's name when it was picked, so a clue still reads whole
 // where the row does not travel (another GM's homebrew item, a deleted NPC).
 export type ClueTarget = { kind: ClueTargetKind; id: string; name: string };
-
-export const CLUE_TARGET_LABELS: Record<ClueTargetKind, string> = {
-  npc: "A person",
-  location: "A place",
-  item: "An item",
-  faction: "A faction",
-};
 
 export type Clue = {
   id: string;
