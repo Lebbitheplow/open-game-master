@@ -2,6 +2,8 @@
 // routes, the background job and the dialog. Pure, so the tests read every
 // case and the browser shows the same words the server would.
 
+import { textKey } from "@/lib/language/text-logic";
+
 export const UPLOAD_KINDS = ["record", "upload", "paste"] as const;
 export type UploadKind = (typeof UPLOAD_KINDS)[number];
 
@@ -155,9 +157,10 @@ export function speakerFromTrackName(fileName: string): string {
   return name || fileName;
 }
 
-// The key a remembered speaker is kept under: case and spacing aside.
+// The key a remembered speaker is kept under: the whole name, in any
+// language's case and spacing (textKey), so "ALICE" and "alice" are one person.
 export function speakerKey(name: string): string {
-  return name.toLowerCase().replace(/\s+/g, " ").trim().slice(0, 80);
+  return textKey(name).slice(0, 80);
 }
 
 export type SpeakerCandidate = { userId: string; names: string[]; label: string };

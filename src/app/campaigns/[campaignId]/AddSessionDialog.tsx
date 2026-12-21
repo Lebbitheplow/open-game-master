@@ -155,7 +155,7 @@ function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string;
 
   return (
     <div className="space-y-4" data-add-session="">
-      {step !== "choose" && !(step === "record" && recording && recording.state.status !== "error") ? (
+      {step !== "choose" && !(step === "record" && recording && recording.state.status !== "error" && recording.state.status !== "refused") ? (
         <button
           type="button"
           onClick={() => {
