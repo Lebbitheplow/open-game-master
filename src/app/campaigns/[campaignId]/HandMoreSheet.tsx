@@ -19,6 +19,7 @@ import {
 } from "@/lib/battlemap/hand-groups";
 import { costLabel, previewRows, type HandAim } from "@/lib/battlemap/hand-play";
 import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
+import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
 import { HandPreviewRows, typeLabel, WIELD_LABEL } from "@/app/campaigns/[campaignId]/HandCardFace";
 import { HandFindTools } from "@/app/campaigns/[campaignId]/HandGroups";
 
@@ -249,7 +250,7 @@ function MoreRow({
               <HandPreviewRows rows={rows} />
             </span>
           ) : null}
-          {card.disabled && !waiting ? <span className="mt-1 block text-xs text-amber-300/90">{card.disabled}</span> : null}
+          {card.disabled && !waiting ? <span className="mt-1 block text-xs text-amber-300/90">{castRefusalLine(card.disabled, t, locale)}</span> : null}
         </span>
       </button>
     </li>

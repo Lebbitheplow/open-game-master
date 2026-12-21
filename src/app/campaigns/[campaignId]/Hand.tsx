@@ -7,6 +7,7 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSync
 import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { askConcentrationSwap, isConcentrationQuestion } from "@/components/concentration-prompt";
 import type { ConcentrationSwap } from "@/lib/dm/concentration-confirm-logic";
@@ -677,7 +678,7 @@ function HandInner({
   const pick = useCallback(
     (card: HandCard, native = false) => {
       if (card.disabled) {
-        say(card.disabled);
+        say(castRefusalLine(card.disabled, t, locale));
         // Not while another card is aimed: its bar keeps the place, and the
         // panel would only open unasked once that card is let go.
         if (!native && !picked) setReadId(card.id);
@@ -703,7 +704,7 @@ function HandInner({
       resetChoices();
       setPickedId((current) => (!native && current === card.id ? null : card.id));
     },
-    [say, resetChoices, picked, suggestAsking, clearSuggest, marks],
+    [say, resetChoices, picked, suggestAsking, clearSuggest, marks, t, locale],
   );
 
   // The read panel closed (its Close, or Escape): the keyboard goes back to
@@ -979,7 +980,7 @@ function HandInner({
       }
       const card = cards.find(card => card.intent.card === "basic" && card.intent.action === detail.action && card.cost === "action");
       if (!card) { say(t("That action is not available in your hand.")); return; }
-      if (card.disabled) { say(card.disabled); return; }
+      if (card.disabled) { say(castRefusalLine(card.disabled, t, locale)); return; }
       setRiderIds([]);
       resetChoices();
       setPickedId(card.id);
@@ -992,7 +993,7 @@ function HandInner({
     };
     window.addEventListener(HAND_BOARD_ACTION_EVENT, receive);
     return () => window.removeEventListener(HAND_BOARD_ACTION_EVENT, receive);
-  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t]);
+  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t, locale]);
 
   useEffect(() => {
     if (!boardCommit) return;

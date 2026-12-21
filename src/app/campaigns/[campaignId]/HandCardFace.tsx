@@ -9,6 +9,7 @@ import { cardArtwork } from "@/lib/battlemap/card-art";
 import type { HandCard, HandCardType, HandCost } from "@/lib/battlemap/hand";
 import { previewRows, type HandAim, type PreviewRow } from "@/lib/battlemap/hand-play";
 import { cardDisplayName, conditionWord } from "@/lib/battlemap/hand-display";
+import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
 import { useLocale, useT } from "@/lib/locale";
 import { spellGlyphLabel, spellGlyphSrc, targetLines, type SpellGlyph } from "@/lib/battlemap/spell-glyph-logic";
 import { WIELD_LABEL as SHEET_WIELD_LABEL } from "@/components/sheet/sheet-state";
@@ -214,7 +215,7 @@ function HandCardFaceInner({
       aria-pressed={card.type === "rider" ? attached : undefined}
       aria-label={
         card.disabled
-          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost, reason: card.disabled })
+          ? t("{name}, {cost}. {reason}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost, reason: castRefusalLine(card.disabled, t, locale) })
           : t("{name}, {cost}", { name: `${name}${card.wield ? `, ${WIELD_SPOKEN[card.wield]}` : ""}${spellAside(card)}`, cost })
       }
       onClick={() => onPick(card)}
@@ -306,7 +307,7 @@ function HandCardFaceInner({
                 collisionPadding={8}
                 className="z-[70] max-w-60 rounded-md border border-stone-600/60 bg-stone-950 px-2.5 py-1.5 text-xs leading-snug text-stone-300 shadow-elev-2"
               >
-                {card.disabled}
+                {castRefusalLine(card.disabled, t, locale)}
               </RadixTooltip.Content>
             </RadixTooltip.Portal>
           ) : null}
