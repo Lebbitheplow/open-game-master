@@ -84,6 +84,8 @@ export default {
       await untilStill(page);
       await t.shot("paste-done");
       await page.keyboard.press("Escape");
+      // Gone before the next press: a click on a dialog still fading out lands on its overlay.
+      await eventually(() => dialog.count().then((count) => count === 0), { label: "the dialog closing" });
       await eventually(() => card.count().then((count) => count === 0), { timeoutMs: 20_000, label: "the first-session card giving way to the story" });
       const state = await (await api.get(`${base}/api/campaigns/${table.id}`)).json();
       check(state.messages.some((message) => message.content === "Session 1 ends."), "the chronicle reads Session 1 ends");

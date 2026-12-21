@@ -178,7 +178,8 @@ async function process(start: SessionUpload, campaign: Campaign, signal: AbortSi
   let upload = save(start, { status: "working", error: "" });
   const language = whisperLanguageCode(campaign.gameSettings.tableLanguage);
   if (upload.kind === "paste") {
-    upload = storePastedLines(upload);
+    // Nothing to hear: straight to writing the story.
+    upload = save(storePastedLines(upload), { stage: "writing", stageStartedAt: new Date().toISOString() });
   } else if (!upload.progress.beats) {
     upload = await transcribe(upload, campaign, language, signal);
   }
