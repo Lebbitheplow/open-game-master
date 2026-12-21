@@ -149,7 +149,8 @@ export function shiftFactionPower(campaignId: string, factionId: string, power: 
     return;
   }
   updateFaction(factionId, { power });
-  insertFact({ campaignId, category: "world", subject: faction.name, fact, knownBy: "dm", source: "simulation" });
+  // A faction's rise or fall is news the party may hear (src/lib/world/news-logic.ts).
+  insertFact({ campaignId, category: "world", subject: faction.name, fact, knownBy: "dm", source: "simulation", news: true });
 }
 
 function reviewWithout(review: { ids: string[]; at: string }, factionId: string): { ids: string[]; at: string } | null {

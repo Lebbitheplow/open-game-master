@@ -13,7 +13,8 @@ import { tableNote } from "@/lib/dm/between-io";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { findNamed } from "@/lib/language/text-logic";
-import { dawnTicks, moveClock, type ClockMover, type StoryClock } from "@/lib/story/clocks-logic";
+import { clockPlaceFaction, dawnTicks, moveClock, type ClockMover, type StoryClock } from "@/lib/story/clocks-logic";
+import { changePlace } from "@/lib/world/place-changes";
 import type { Clue } from "@/lib/story/clues-logic";
 
 // Secrets, clues and clocks at the table: every change the GM or the
@@ -81,6 +82,18 @@ function clockCameDue(campaign: Campaign, clock: StoryClock, by: Mover) {
       setStoryArc(campaign.id, joined.arc);
       publishEphemeral(campaign.id, "arc_updated", {});
     }
+  }
+  // A clock written with a place effect changes that place as it fills, by
+  // code (src/lib/world/place-changes.ts): the storyteller is told by the
+  // place's GAME STATE line, not asked to remember it.
+  if (clock.placeEffect) {
+    changePlace(campaign.id, {
+      place: clock.placeEffect.place,
+      kind: clock.placeEffect.state,
+      faction: clockPlaceFaction(clock),
+      why: clock.fills,
+      by: "clock",
+    });
   }
   publishPersisted(campaign.id, "story_clock_filled", { clockId: clock.id, name: clock.name, fills: clock.fills, by });
 }

@@ -1,6 +1,8 @@
 import { campaignLanguage } from "@/lib/db/campaigns";
 import { listLocations } from "@/lib/db/locations";
-import { listNpcs, patchNpcAgency, setNpcArchived, type Npc } from "@/lib/db/npcs";
+import { getNpcById, listNpcs, patchNpcAgency, setNpcArchived, setNpcPlace, type Npc } from "@/lib/db/npcs";
+import { listFactions } from "@/lib/db/factions";
+import { sideChangeFact, sideChanges, type SideChange } from "@/lib/dm/npc-allegiance-logic";
 import { listRelationships } from "@/lib/db/relationships";
 import { shouldArchive } from "@/lib/dm/npc-archive-logic";
 import { recordExtractedFacts } from "@/lib/db/facts";
@@ -154,12 +156,64 @@ export function advanceNpcAgency(
     });
   }
 
+  // People change sides (the living world): their faction fell, they bear a
+  // grudge against one of its own, or what they want fits another faction
+  // better. On dice, at most one a pass (src/lib/dm/npc-allegiance-logic.ts).
+  for (const change of changeSides(campaignId, campaignLanguage(campaignId))) {
+    facts.push({ category: "npc", subject: change.npcName, fact: sideChangeFact(change) });
+  }
+
+  // Every one of these is news the party may hear when it reaches a town
+  // (src/lib/world/news.ts), and the GM's secret until then.
   if (facts.length) {
     const inserted = recordExtractedFacts(campaignId, facts, "simulation", {
       knownBy: "dm",
+      news: true,
     });
     if (inserted.length) {
       publishEphemeral(campaignId, "facts_updated", {});
     }
   }
+}
+
+// Reads every NPC again (the goal pass above has just written their goals and
+// grudges), rolls, and applies the side changes: the NPC's faction, and their
+// feelings about the comrades they left (soured) and the ones they joined
+// (warmed). A lasting companion's row is the party's, not the world's, and
+// never changes sides here.
+function changeSides(campaignId: string, language: ReturnType<typeof campaignLanguage>): SideChange[] {
+  const factions = listFactions(campaignId);
+  if (!factions.length) {
+    return [];
+  }
+  const cast = listNpcs(campaignId).filter((npc) => !npc.archived && !npc.companionSheetId);
+  const changes = sideChanges(
+    cast.map((npc) => ({
+      id: npc.id,
+      name: npc.name,
+      factionId: npc.factionId,
+      goals: [npc.agency.goals.session?.text, npc.agency.goals.ambition].filter((goal): goal is string => Boolean(goal)),
+      relations: npc.agency.relations,
+      boldness: npc.agency.personality?.boldness ?? 0,
+      drive: npc.agency.personality?.drive ?? 0,
+    })),
+    factions.map((faction) => ({ id: faction.id, name: faction.name, goal: faction.goal, blurb: faction.blurb, tags: faction.tags, power: faction.power })),
+    language,
+    () => rollExpression("1d20").total,
+  );
+  for (const change of changes) {
+    setNpcPlace(change.npcId, { factionId: change.toId });
+    let relations = getNpcById(change.npcId)?.agency.relations ?? [];
+    for (const other of cast) {
+      if (other.id === change.npcId) continue;
+      if (change.fromId && other.factionId === change.fromId) {
+        relations = shiftRelation(relations, other.name, -1, `left ${change.fromName}`);
+        patchNpcAgency(other.id, { relations: shiftRelation(other.agency.relations, change.npcName, -1, "turncoat") });
+      } else if (change.toId && other.factionId === change.toId) {
+        relations = shiftRelation(relations, other.name, 1, `joined ${change.toName}`);
+      }
+    }
+    patchNpcAgency(change.npcId, { relations });
+  }
+  return changes;
 }

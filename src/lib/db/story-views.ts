@@ -1,3 +1,4 @@
+import { listLocations } from "@/lib/db/locations";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listFactions } from "@/lib/db/factions";
 import { listHomebrew } from "@/lib/db/homebrew";
@@ -93,7 +94,9 @@ export function cluePayload(campaign: Pick<Campaign, "id" | "ownerUserId" | "kin
   return { revelations, clues, warnings, targets: clueTargetsFor(campaign) };
 }
 
-export type ClockAttachOptions = { faction: PickRow[]; quest: PickRow[] };
+// `place` is what a clock may change when it fills (the living world): the
+// campaign's places, by name. Absent from a server before that.
+export type ClockAttachOptions = { faction: PickRow[]; quest: PickRow[]; place?: PickRow[] };
 
 export type ClockPayload = { clocks: StoryClock[]; attach: ClockAttachOptions };
 
@@ -109,6 +112,9 @@ export function clockAttachOptions(campaign: Pick<Campaign, "id" | "kind">): Clo
             .filter((beat) => beat.kind === "hook")
             .map((beat) => ({ id: beat.id, name: beat.title }))
         : listQuests(campaign.id).map((quest) => ({ id: quest.id, name: quest.title })),
+    place: listLocations(campaign.id)
+      .map((location) => ({ id: location.id, name: location.name }))
+      .sort((one, other) => one.name.localeCompare(other.name)),
   };
 }
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { PLACE_STATES } from "@/lib/world/place-state-logic";
 import { CLOCK_HISTORY_MAX, CLOCK_MAX_SEGMENTS, CLOCK_NAME_MAX, CLOCK_FILLS_MAX, CLOCK_REASON_MAX, MAX_CLOCKS } from "@/lib/story/clocks-logic";
 import { CLUE_TEXT_MAX, MAX_CLUES } from "@/lib/story/clues-logic";
 
@@ -36,6 +37,10 @@ export const bundleClockSchema = z.object({
     .default({ kind: "threat", index: null }),
   fills: z.string().trim().min(1).max(CLOCK_FILLS_MAX),
   pace: z.enum(["day", "week", "manual"]).default("day"),
+  // What it does to a place when it fills, by names (absent for nothing).
+  placeEffect: z
+    .object({ place: z.string().trim().min(1).max(80), state: z.enum(PLACE_STATES), faction: z.string().max(80).default("") })
+    .optional(),
   history: z
     .array(
       z.object({

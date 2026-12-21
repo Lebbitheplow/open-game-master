@@ -338,6 +338,8 @@ import { placeArrival } from "@/lib/db/overworld-arrival";
 import { filePlace } from "@/lib/dm/place-filing";
 import { normalizeDirection, normalizeDistance, placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
+import { hearNewsOnArrival } from "@/lib/world/news";
+import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { compactHistoryInBackground } from "@/lib/dm/compaction";
 import { createDeltaBatcher } from "@/lib/dm/delta-buffer";
@@ -1241,6 +1243,9 @@ async function openTurn(
             connections: currentLocation.connections,
             partOf: currentPartOf,
             ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
+            // What has happened here and where the routes lead (the living
+            // world): only places that have a state, so most tables send none.
+            placeLines: placeStateLinesFor(campaignId),
           }
         : null,
       ...(scope !== null ? { setting: settingHere(campaign) } : {}),
@@ -5659,6 +5664,12 @@ export function handleLocationCall(
         const terrain = villageTerrainOf(kind);
         peopled = terrain ? `Nobody lives at ${location.name} by the server's record: it is ${kind} country. If a village or a town stands here, call generate_settlement (terrain "${terrain}") before you narrate its people.` : null;
       }
+    }
+    // The whole party walking in sees what has happened to the place, and
+    // where people live, hears the news (src/lib/world/news.ts). By code: the
+    // storyteller reads what they heard as party facts, not from this call.
+    if (movedToNewLocation && wholeParty && !cutTo) {
+      hearNewsOnArrival(campaign, location);
     }
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.

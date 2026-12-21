@@ -30,8 +30,8 @@ export type PlaceState = {
   factionName: string;
   why: string;
   by: PlaceChangeBy;
-  // The in-world day it happened (the campaign clock's day), and when.
-  day: number | null;
+  // The in-world date it happened ("Bloom 12, year 1"), and the real time.
+  when: string;
   at: string;
   // The party knows it.
   heard: boolean;
@@ -89,7 +89,6 @@ function normalizeEntry(raw: unknown, allowPeace: boolean): PlaceHistoryEntry | 
   const kind = isPlaceStateKind(source.kind) ? source.kind : null;
   if (!kind && !allowPeace) return null;
   const by: PlaceChangeBy = source.by === "arc" || source.by === "clock" ? source.by : "gm";
-  const day = Math.floor(Number(source.day));
   const at = text(source.at, 40);
   if (!at) return null;
   return {
@@ -98,7 +97,7 @@ function normalizeEntry(raw: unknown, allowPeace: boolean): PlaceHistoryEntry | 
     factionName: text(source.factionName, 80),
     why: text(source.why, PLACE_WHY_MAX),
     by,
-    day: Number.isFinite(day) && day >= 0 ? day : null,
+    when: text(source.when, 60),
     at,
     heard: source.heard === true,
   };
@@ -134,7 +133,7 @@ export type PlaceChange = {
   factionName?: string;
   why?: string;
   by: PlaceChangeBy;
-  day: number | null;
+  when: string;
   at: string;
   heard: boolean;
 };
@@ -173,7 +172,7 @@ export function applyPlaceChange(
     factionName: change.factionName ?? "",
     why: text(change.why, PLACE_WHY_MAX),
     by: change.by,
-    day: change.day,
+    when: text(change.when, 60),
     at: change.at,
     heard: change.heard,
   };
@@ -254,7 +253,7 @@ export function placeNewsText(place: string, change: Pick<PlaceChange, "kind" | 
 // GAME STATE: one short line per place the party stands in or may head to,
 // only for a place with a state. Lean: the place, the state, the day.
 export function placeStateLine(place: string, state: PlaceState): string {
-  const since = state.day !== null ? ` since day ${state.day}` : "";
+  const since = state.when ? ` since ${state.when}` : "";
   const why = state.why ? ` (${state.why.slice(0, 90)})` : "";
   const unheard = state.heard ? "" : " [the party has not heard]";
   return `${place}: ${placeStateWords(state)}${since}${why}${unheard}`;

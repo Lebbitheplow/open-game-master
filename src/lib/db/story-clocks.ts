@@ -24,6 +24,7 @@ type Row = {
   pace: string;
   carry: number;
   history_json: string;
+  place_effect_json?: string;
   filled_at: string | null;
   sort: number;
   created_at: string;
@@ -43,6 +44,7 @@ function mapRow(row: Row): StoryClock {
       pace: row.pace,
       carry: row.carry,
       history: parseJson<unknown[]>(row.history_json, []),
+      placeEffect: parseJson<unknown>(row.place_effect_json, null),
       filledAt: row.filled_at,
       createdAt: row.created_at,
       updatedAt: row.updated_at,
@@ -61,6 +63,7 @@ function mapRow(row: Row): StoryClock {
       attachId: "",
       fills: row.fills || "something happens.",
       pace: "manual",
+      placeEffect: null,
       carry: 0,
       history: [],
       filledAt: row.filled_at,
@@ -103,8 +106,8 @@ export function insertStoryClock(
   getDatabase()
     .prepare(
       `INSERT INTO story_clocks
-         (id, campaign_id, name, segments, filled, attach_kind, attach_id, fills, pace, carry, history_json, filled_at, sort, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         (id, campaign_id, name, segments, filled, attach_kind, attach_id, fills, pace, place_effect_json, carry, history_json, filled_at, sort, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -116,6 +119,7 @@ export function insertStoryClock(
       draft.attachId,
       draft.fills,
       draft.pace,
+      draft.placeEffect ? JSON.stringify(draft.placeEffect) : "",
       draft.carry ?? 0,
       JSON.stringify(draft.history ?? []),
       filled >= draft.segments ? draft.filledAt ?? now : null,
@@ -137,7 +141,7 @@ export function updateStoryClockDraft(campaignId: string, clockId: string, draft
   getDatabase()
     .prepare(
       `UPDATE story_clocks SET name = ?, segments = ?, filled = ?, attach_kind = ?, attach_id = ?, fills = ?, pace = ?,
-         filled_at = ?, updated_at = ? WHERE campaign_id = ? AND id = ?`,
+         place_effect_json = ?, filled_at = ?, updated_at = ? WHERE campaign_id = ? AND id = ?`,
     )
     .run(
       draft.name,
@@ -147,6 +151,7 @@ export function updateStoryClockDraft(campaignId: string, clockId: string, draft
       draft.attachId,
       draft.fills,
       draft.pace,
+      draft.placeEffect ? JSON.stringify(draft.placeEffect) : "",
       filled >= draft.segments ? current.filledAt ?? now : null,
       now,
       campaignId,
@@ -192,6 +197,8 @@ export function copyStoryClocks(
       attachId: target?.id ?? "",
       fills: clock.fills,
       pace: clock.pace,
+      // Places and factions in it are names, which the copy has too.
+      placeEffect: clock.placeEffect,
       filled: clock.filled,
       carry: clock.carry,
       history: clock.history,

@@ -42,6 +42,9 @@ export function storyForBundle(
     fills: clock.fills,
     pace: clock.pace,
     history: clock.history,
+    // By names (src/lib/story/clocks-logic.ts ClockPlaceEffect): they mean
+    // the same in the workshop that opens the bundle.
+    ...(clock.placeEffect ? { placeEffect: clock.placeEffect } : {}),
   }));
   return { clues, clocks };
 }

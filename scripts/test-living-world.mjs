@@ -25,7 +25,7 @@ function test(name, fn) {
 }
 
 const AT = "2026-12-21T10:00:00.000Z";
-const change = (overrides = {}) => ({ kind: "held", factionId: "f1", factionName: "the Iron Hand", why: "the garrison opened the gates", by: "gm", day: 4, at: AT, heard: false, ...overrides });
+const change = (overrides = {}) => ({ kind: "held", factionId: "f1", factionName: "the Iron Hand", why: "the garrison opened the gates", by: "gm", when: "Bloom 4, year 1", at: AT, heard: false, ...overrides });
 
 // ---- place states ----
 
@@ -99,7 +99,7 @@ test("news and GAME STATE read in plain words", () => {
   assert.equal(places.placeNewsText("Millbrook", change(), null), "Millbrook is now held by the Iron Hand: the garrison opened the gates.");
   const held = places.applyPlaceChange(null, [], change()).state;
   assert.equal(places.placeNewsText("Millbrook", { kind: null, why: "" }, held), "Millbrook is no longer held by the Iron Hand.");
-  assert.equal(places.placeStateLine("Millbrook", held), "Millbrook: held by the Iron Hand since day 4 (the garrison opened the gates) [the party has not heard]");
+  assert.equal(places.placeStateLine("Millbrook", held), "Millbrook: held by the Iron Hand since Bloom 4, year 1 (the garrison opened the gates) [the party has not heard]");
 });
 
 test("GAME STATE names only the place here and the places its routes lead to", () => {
