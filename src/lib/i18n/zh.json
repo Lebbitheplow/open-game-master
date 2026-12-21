@@ -12630,7 +12630,16 @@
     "Reliquary": "圣物匣",
     "Sprig of mistletoe or totem": "槲寄生枝或图腾",
     "Wooden staff": "木杖",
-    "Yew wand": "紫杉魔杖"
+    "Yew wand": "紫杉魔杖",
+    "fully restored": "完全恢复",
+    "rested": "已休息",
+    "{hp}/{max} hit points": "{hp}/{max} 生命值",
+    "Select anywhere, or press Esc, to return to the table": "点按任意位置或按 Esc 返回跑团桌",
+    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "请发送要消耗的生命骰数量（1 个或以上）；如附带点数，每个掷出的骰子各一个整数。",
+    "Hit dice are spent at the end of a short rest, and a fight is going on.": "生命骰在短休结束时消耗，而现在正在战斗中。",
+    "Hit dice are spent at the end of a short rest. {name} is not resting now; ask the GM for a short rest and spend them when it ends.": "生命骰在短休结束时消耗。{name} 现在没有在休息；请向 GM 申请短休，并在短休结束时消耗。",
+    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "这些生命骰由服务器投掷：只有在允许实体骰子的桌上投掷实体骰子的玩家，输入的点数才有效。请不带点数消耗生命骰。",
+    "Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.": "第 {n} 个骰子是 d{sides}：请输入 1 到 {sides} 之间的整数。没有消耗生命骰。"
   },
   "contexts": {
     "Surface": {
@@ -15316,6 +15325,12 @@
     },
     "Undead": {
       "workshop.adjust.creature": "亡灵"
+    },
+    "A long rest": {
+      "table.moment.rest": "长休"
+    },
+    "A short rest": {
+      "table.moment.rest": "短休"
     }
   },
   "plurals": {
@@ -16310,6 +16325,10 @@
     "{count} minute elapsed\u0000{count} minutes elapsed": [
       "已过 {count} 分钟",
       "已过 {count} 分钟"
+    ],
+    "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
+      "你投掷时这个生命骰的骰子变了：现在是 {expression}，共 {count} 个骰子，而收到了 {sent} 个。没有消耗生命骰；请按角色卡现在显示的内容投掷。",
+      "你投掷时这个生命骰的骰子变了：现在是 {expression}，共 {count} 个骰子，而收到了 {sent} 个。没有消耗生命骰；请按角色卡现在显示的内容投掷。"
     ]
   }
 }

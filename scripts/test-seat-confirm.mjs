@@ -12,7 +12,8 @@ import { LEGAL_FIGHTER, PORTRAIT, openCreation } from "./lib/enforce-creation.mj
 const { test, finish } = suite("test-seat-confirm");
 const campaigns = await import("../src/lib/db/campaigns.ts");
 const { joinChanges } = await import("../src/lib/characters/join-changes.ts");
-const { chooserSections } = await import("../src/app/campaigns/[campaignId]/hero-chooser.ts");
+const { chooserSections, subclassWords } = await import("../src/app/campaigns/[campaignId]/hero-chooser.ts");
+const { SUBCLASS_NAMES_FR } = await import("../src/lib/content/names-fr.ts");
 const { owedChoices } = await import("../src/lib/srd/owed-choices.ts");
 // Windows CI checks the files out with CRLF line endings.
 const read = (file) => fs.readFileSync(new URL(`../${file}`, import.meta.url), "utf8").replace(/\r\n/g, "\n");
@@ -252,6 +253,17 @@ await test("an ally the DM plays, a stranger's hero and an unknown starter are r
   const both = await previewAs(table, { pregenId: "kara", libraryCharacterId: "x" });
   assert.equal(both.status, 400);
   table.world.close();
+});
+
+// Issue #1499: the chooser printed the sheet's English subclass, "(Life
+// Domain)", at a French table. The words come from the names table.
+await test("the hero chooser names a subclass in the reader's language, and keeps one the table does not carry", () => {
+  assert.equal(subclassWords("cleric", "Life Domain", "fr"), ` (${SUBCLASS_NAMES_FR["cleric:life-domain"]})`);
+  assert.equal(subclassWords("Cleric", "Life Domain", "en"), " (Life Domain)");
+  assert.equal(subclassWords("cleric", "Order of the Lantern", "fr"), " (Order of the Lantern)", "a workshop archetype shows as stored");
+  assert.equal(subclassWords("cleric", "", "fr"), "");
+  const chooser = read("src/app/campaigns/[campaignId]/HeroChooser.tsx");
+  assert.doesNotMatch(chooser, /\$\{(character|pregen)\.subclass\}/, "the chooser prints a stored subclass as it is");
 });
 
 finish();

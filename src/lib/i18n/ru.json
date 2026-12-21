@@ -21286,7 +21286,16 @@
     "Reliquary": "Реликварий",
     "Sprig of mistletoe or totem": "Веточка омелы или тотем",
     "Wooden staff": "Деревянный посох",
-    "Yew wand": "Тисовая палочка"
+    "Yew wand": "Тисовая палочка",
+    "fully restored": "полное восстановление",
+    "rested": "отдых окончен",
+    "{hp}/{max} hit points": "{hp}/{max} хитов",
+    "Select anywhere, or press Esc, to return to the table": "Нажмите в любом месте или клавишу Esc, чтобы вернуться к игровому столу",
+    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "Укажите, сколько костей хитов потратить, 1 или больше, а для значений граней по одному целому числу на каждую брошенную кость.",
+    "Hit dice are spent at the end of a short rest, and a fight is going on.": "Кости хитов тратятся в конце короткого отдыха, а сейчас идёт бой.",
+    "Hit dice are spent at the end of a short rest. {name} is not resting now; ask the GM for a short rest and spend them when it ends.": "Кости хитов тратятся в конце короткого отдыха. {name} сейчас не отдыхает; попросите Мастера о коротком отдыхе и потратьте их, когда он закончится.",
+    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "Эти кости хитов бросает сервер: введённые значения учитываются только для игрока, который бросает настоящие кости за столом, где это разрешено. Потратьте кость хитов без них.",
+    "Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.": "Кость {n} — это d{sides}: введите целое число от 1 до {sides}. Ни одна кость хитов не потрачена."
   },
   "contexts": {
     "Home": {
@@ -24919,7 +24928,8 @@
       "spell.metadata.material": "магнитный железняк и железные опилки"
     },
     "A long rest": {
-      "workshop.option": "Продолжительного отдыха"
+      "workshop.option": "Продолжительного отдыха",
+      "table.moment.rest": "Продолжительный отдых"
     },
     "A magnifying glass.": {
       "spell.metadata.material": "увеличительное стекло"
@@ -31748,6 +31758,9 @@
     },
     "level {level}": {
       "builder.spell-slot": "уровень {level}"
+    },
+    "A short rest": {
+      "table.moment.rest": "Короткий отдых"
     }
   },
   "plurals": {
@@ -33478,6 +33491,12 @@
       "few": "Против отряда: {name} × {count}",
       "many": "Против отряда: {name} × {count}",
       "other": "Против отряда: {name} × {count}"
+    },
+    "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": {
+      "one": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кость, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
+      "few": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кости, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
+      "many": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} костей, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
+      "other": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кости, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист."
     }
   }
 }

@@ -12905,7 +12905,16 @@
     "Reliquary": "Emanet kutusu",
     "Sprig of mistletoe or totem": "Ökseotu dalı veya totem",
     "Wooden staff": "Tahta asa",
-    "Yew wand": "Porsuk değneği"
+    "Yew wand": "Porsuk değneği",
+    "fully restored": "tamamen yenilendi",
+    "rested": "dinlendi",
+    "{hp}/{max} hit points": "{hp}/{max} can puanı",
+    "Select anywhere, or press Esc, to return to the table": "Masaya dönmek için herhangi bir yere dokunun ya da Esc’ye basın",
+    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "Harcanacak can zarı sayısını gönderin, 1 veya daha fazla; yüzlerle birlikte, atılan her zar için bir tam sayı.",
+    "Hit dice are spent at the end of a short rest, and a fight is going on.": "Can zarları kısa dinlenmenin sonunda harcanır ve şu anda bir çatışma sürüyor.",
+    "Hit dice are spent at the end of a short rest. {name} is not resting now; ask the GM for a short rest and spend them when it ends.": "Can zarları kısa dinlenmenin sonunda harcanır. {name} şu anda dinlenmiyor; oyun yöneticisinden kısa bir dinlenme isteyin ve bittiğinde harcayın.",
+    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "Bu can zarlarını sunucu atar: yazılan zarlar yalnızca buna izin veren bir masada gerçek zar atan bir oyuncu için geçerlidir. Can zarını onlarsız harcayın.",
+    "Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.": "{n}. zar bir d{sides}: 1 ile {sides} arasında bir tam sayı girin. Hiç can zarı harcanmadı."
   },
   "contexts": {
     "Surface": {
@@ -15591,6 +15600,12 @@
     },
     "Undead": {
       "workshop.adjust.creature": "Yaşayan ölü"
+    },
+    "A long rest": {
+      "table.moment.rest": "Uzun dinlenme"
+    },
+    "A short rest": {
+      "table.moment.rest": "Kısa dinlenme"
     }
   },
   "plurals": {
@@ -16593,6 +16608,10 @@
     "{count} minute elapsed\u0000{count} minutes elapsed": [
       "{count} dakika geçti",
       "{count} dakika geçti"
+    ],
+    "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
+      "Siz atarken bu can zarının zarları değişti: şimdi {expression}, {count} zar, ve {sent} geldi. Hiç can zarı harcanmadı; karakter sayfasının şimdi gösterdiğini atın.",
+      "Siz atarken bu can zarının zarları değişti: şimdi {expression}, {count} zar, ve {sent} geldi. Hiç can zarı harcanmadı; karakter sayfasının şimdi gösterdiğini atın."
     ]
   }
 }
