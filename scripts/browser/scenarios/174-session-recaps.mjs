@@ -8,7 +8,7 @@
 // banner keeps a Recap button; Story > Sessions lists the session; and a
 // player's reader never shows the GM's track. Clean under axe by night and
 // by day, and every state change moves.
-import { axeViolations, check, eventually, openPanelTab, signIn, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, openPanelTab, signIn, untilStill, upTo } from "../lib.mjs";
 
 async function inTheme(page, theme) {
   await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
@@ -60,6 +60,15 @@ export default {
       }
       await inTheme(page, "dark");
       await t.tap(card.locator("[data-last-session-read]"));
+    }
+
+    if (app && !(await upTo(() => reader.count(), 5_000))) {
+      // The tile opened it and so marked it read (no card, the banner's Recap
+      // button instead); the harness's own Escape for greeters after a
+      // screen opens (lib.mjs settle) closes the topmost dialog. Open it again
+      // the way a player would.
+      check((await card.count()) === 0, "the app's home tile opened the recap: it is read");
+      await t.tap(banner.locator("[data-session-recap-open]"));
     }
 
     // The reader.

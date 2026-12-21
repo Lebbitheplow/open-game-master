@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ScheduleSection } from "@/components/ScheduleSection";
 import { Dialog } from "@/components/ui/Dialog";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -87,6 +87,38 @@ export function SessionHoldBanner({
       window.removeEventListener("resize", place);
     };
   }, [held]);
+  // Floating over the top of the side panel, the banner hid its tabs on a
+  // phone (Story > Sessions among them, wanted most between sessions), so
+  // the panel leaves room under it wherever the two overlap
+  // (--session-hold-clear in session.css).
+  const floatRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = document.documentElement;
+    const float = floatRef.current;
+    if (!held || !float) {
+      root.style.removeProperty("--session-hold-clear");
+      return;
+    }
+    const measure = () => {
+      const box = float.firstElementChild?.getBoundingClientRect();
+      const panel = [...document.querySelectorAll<HTMLElement>(".side-panel-body")].find((element) => element.getBoundingClientRect().width > 0);
+      const area = panel?.getBoundingClientRect();
+      const overlaps = Boolean(box && area && box.right > area.left && box.left < area.right && box.bottom > area.top);
+      root.style.setProperty("--session-hold-clear", overlaps && box && area ? `${Math.max(0, Math.round(box.bottom - area.top) + 8)}px` : "0px");
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(float);
+    window.addEventListener("resize", measure);
+    // The panel column comes and goes on a phone (Table and the panel tabs).
+    const timer = window.setInterval(measure, 1_000);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.clearInterval(timer);
+      root.style.removeProperty("--session-hold-clear");
+    };
+  }, [held]);
   // The next meeting, read again whenever the schedule changes.
   useEffect(() => {
     if (!held) {
@@ -119,6 +151,7 @@ export function SessionHoldBanner({
   return (
     <>
       <div
+        ref={floatRef}
         className="pointer-events-none fixed inset-x-0 top-[calc(4.25rem+env(safe-area-inset-top))] z-[51] flex justify-center px-3"
         style={top === null ? undefined : { top }}
       >

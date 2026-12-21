@@ -780,3 +780,12 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
 .recap-progress-fill {
   transition: width var(--dur-move, 420ms) var(--ease-settle, ease-out);
 }
+
+/* Between sessions the "Session N is over" banner floats over the top of the
+   page; where it overlaps the side panel (always on a phone), the panel's
+   content starts below it, so its tabs stay in reach (SessionHoldBanner.tsx
+   sets the variable). */
+.side-panel-body {
+  padding-top: calc(0.75rem + var(--session-hold-clear, 0px));
+  transition: padding-top var(--dur-move, 260ms) var(--ease-settle, ease-out);
+}
