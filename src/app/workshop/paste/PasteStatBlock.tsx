@@ -50,9 +50,9 @@ export function PasteStatBlock({
   const [text, setText] = useState("");
   const [kind, setKind] = useState<PasteKind | null>(startKind);
   const [srd, setSrd] = useState<string | null>(null);
-  const [preview, setPreview] = useState<PastePreview | null>(null);
+  const [answered, setPreview] = useState<PastePreview | null>(null);
   const [reading, setReading] = useState(false);
-  const [error, setError] = useState("");
+  const [failure, setError] = useState("");
   const asked = useRef(0);
   const area = useRef<HTMLTextAreaElement>(null);
 
@@ -68,12 +68,7 @@ export function PasteStatBlock({
 
   // Read as the author types, a beat after they stop.
   useEffect(() => {
-    if (!open) return;
-    if (!text.trim()) {
-      setPreview(null);
-      setError("");
-      return;
-    }
+    if (!open || !text.trim()) return;
     const mine = ++asked.current;
     const timer = window.setTimeout(async () => {
       setReading(true);
@@ -100,6 +95,9 @@ export function PasteStatBlock({
     return () => window.clearTimeout(timer);
   }, [open, text, kind, srd, t]);
 
+  // Emptied, the box has nothing read: the last answer is not shown.
+  const preview = text.trim() ? answered : null;
+  const error = text.trim() ? failure : "";
   const words = KIND_WORDS(t);
   const shownKind = kind ?? preview?.guessed ?? startKind ?? (family === "bestiary" ? "monster" : "item");
   const unread = (preview?.lines ?? []).filter((line) => line.state === "unread");
