@@ -68,11 +68,6 @@ export function listAllTranscriptLines(campaignId: string): ViewLine[] {
   return rows.map(viewLine);
 }
 
-export function countTranscriptLines(campaignId: string): number {
-  const row = getDatabase().prepare(`SELECT COUNT(*) AS n FROM voice_transcript WHERE campaign_id = ?`).get(campaignId) as { n: number };
-  return row.n;
-}
-
 export function getTranscriptLine(campaignId: string, lineId: string): ViewLine | null {
   const row = getDatabase().prepare(`SELECT * FROM voice_transcript WHERE campaign_id = ? AND id = ?`).get(campaignId, lineId) as Row | undefined;
   return row ? viewLine(row) : null;

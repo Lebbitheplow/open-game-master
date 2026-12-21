@@ -1,0 +1,136 @@
+// The voice transcript and the story export (notes and recordings wave, X1).
+// The lead of a table that talks in the voice room opens Story > Transcript:
+// the session in play opens first, the story around a line unfolds under
+// it, a search finds a line from the session before and opens it there, the
+// lead corrects a misheard line and names an unlabelled voice for a whole
+// session. Export from the transcript opens one dialog for that session:
+// every format, a checklist all ticked, the GM's copy offered and the
+// players' chosen; the file downloads and holds the session's words and
+// none of the secrets. A player reads the same transcript and cannot change
+// another's line or take the GM's copy.
+import { request } from "playwright-core";
+import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
+
+export default {
+  name: "transcript-export",
+  viewports: ["desktop", "phone"],
+  async run(t) {
+    const { page, root, ids, api, base, viewport } = t;
+    const table = ids.transcriptTables[viewport];
+    const playerApi = await request.newContext();
+    try {
+      const signed = await playerApi.post(`${base}/api/auth/login`, { data: { username: ids.player, password: ids.password } });
+      check(signed.ok(), `the player's sign-in answered ${signed.status()}`);
+
+      await t.open(`/campaigns/${table.id}`);
+      await eventually(() => page.locator(`${root}.cine-stage`).count(), { timeoutMs: 30_000, label: "the table's stage" });
+      await openPanelTab(t, "story");
+      const tab = page.locator(`${root}button.session-subtab`).filter({ hasText: /^\s*Transcript\s*$/ }).locator("visible=true").first();
+      await eventually(() => tab.count(), { timeoutMs: 30_000, label: "Story > Transcript" });
+      await t.tap(tab);
+
+      // The session in play opens first, with who spoke and how much.
+      const line = (pattern) => page.locator(`${root}li[data-line-id]`).filter({ hasText: pattern }).locator("visible=true").first();
+      await eventually(() => line(/silver blade/).count(), { timeoutMs: 30_000, label: "session 2's lines" });
+      check((await line(/Who rings a bell/).count()) === 0, "only the open session's lines are shown");
+      const panelText = (await page.locator(`${root}ol[aria-label="Session 2"]`).locator("..").textContent()) ?? "";
+      check(/Speaker\s*2/.test(panelText) && /Mira Holt\s*1/.test(panelText), `the speakers and their counts: ${panelText.slice(0, 200)}`);
+      await untilStill(page);
+      await t.shot("transcript");
+      const night = await axeViolations(page, `${root}li[data-line-id]`);
+      check(!night.length, `a transcript line passes axe at night (${night.map((violation) => violation.id).join(", ")})`);
+
+      // The story around a line unfolds under it, and moves as it does.
+      await t.tap(line(/silver blade/).getByRole("button", { name: "Show the story at this moment" }));
+      const moment = line(/silver blade/).getByLabel("The story at this moment");
+      await eventually(() => moment.count(), { label: "the story at this moment" });
+      await eventually(async () => /rope cut clean/.test((await moment.textContent()) ?? ""), { label: "the narration told before the line" });
+      const moving = await moment.evaluate((element) => element.getAnimations().length);
+      check(moving > 0, "the story at this moment animates in");
+      await t.shot("story-moment");
+
+      // A search reaches the session before; its line opens that session.
+      const search = page.locator(`${root}input[type="search"]`).locator("visible=true").first();
+      await search.fill("midnight");
+      const found = line(/Who rings a bell at midnight/);
+      await eventually(() => found.count(), { label: "the search across sessions" });
+      await t.tap(found.getByRole("button", { name: "Session 1" }));
+      await eventually(async () => (await line(/Nobody honest/).count()) > 0 && (await search.inputValue()) === "", { label: "session 1 opened at the line" });
+
+      // The lead corrects a misheard line.
+      const wren = line(/Nobody honest/);
+      await t.tap(wren.getByRole("button", { name: "Correct this line" }));
+      const editor = wren.locator("textarea");
+      await eventually(() => editor.count(), { label: "the line's editor" });
+      await editor.fill("Nobody honest. I climb the bell tower to look.");
+      await t.tap(wren.getByRole("button", { name: "Save" }));
+      await eventually(async () => /climb the bell tower/.test((await line(/Nobody honest/).textContent()) ?? "") && /corrected/.test((await line(/Nobody honest/).textContent()) ?? ""), {
+        label: "the corrected line, marked corrected",
+      });
+
+      // Session 2's unlabelled voice is named once for the whole session.
+      const sessionPick = page.locator(`${root}button[aria-label="Which session"]`).locator("visible=true").first();
+      await t.tap(sessionPick);
+      await t.tap(page.getByRole("menuitemradio", { name: /Session 2, in play/ }).first());
+      await eventually(() => line(/silver knife/).count(), { label: "session 2 again" });
+      await t.tap(page.locator(`${root}button[aria-pressed]`).filter({ hasText: /^Speaker/ }).locator("visible=true").first());
+      const rename = page.getByRole("group", { name: "Rename a speaker" }).locator("visible=true").first();
+      await eventually(() => rename.count(), { label: "the rename form" });
+      await t.shot("rename");
+      await t.tap(rename.getByRole("button", { name: "Rename" }));
+      await eventually(async () => !/Speaker/.test((await line(/silver knife/).textContent()) ?? ""), { label: "the voice named across the session" });
+
+      // Export this session: one dialog, every format, all ticked.
+      await t.tap(page.locator(`${root}button`).filter({ hasText: /^\s*Export\s*$/ }).locator("visible=true").first());
+      const dialog = page.getByRole("dialog").filter({ hasText: "Export session 2" }).locator("visible=true").first();
+      await eventually(() => dialog.getByRole("checkbox").count(), { label: "the export dialog's checklist" });
+      const boxes = dialog.getByRole("checkbox");
+      const states = await boxes.evaluateAll((items) => items.map((item) => item.getAttribute("aria-checked")));
+      check(states.length >= 2 && states.every((state) => state === "true"), `every section starts ticked: ${states}`);
+      check((await dialog.getByRole("radio", { name: /Players' copy/ }).count()) === 1, "the lead is offered the GM's copy beside the players'");
+      check(/Voice transcript/.test((await dialog.textContent()) ?? ""), "the voice transcript is a section");
+      for (const box of await boxes.all()) {
+        const size = await box.boundingBox();
+        check(size && size.height >= 40, `a checklist row is a finger's height (${size?.height})`);
+      }
+      await untilStill(page);
+      await t.shot("export-dialog");
+      const dialogAxe = await axeViolations(page, '[role="dialog"]');
+      check(!dialogAxe.length, `the export dialog passes axe (${dialogAxe.map((violation) => violation.id).join(", ")})`);
+      await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
+      await untilStill(page);
+      await t.shot("export-dialog-day");
+      const dayAxe = await axeViolations(page, '[role="dialog"]');
+      check(!dayAxe.length, `the export dialog passes axe in the day theme (${dayAxe.map((violation) => violation.id).join(", ")})`);
+      await page.evaluate(() => delete document.documentElement.dataset.theme);
+
+      await t.tap(dialog.getByRole("radio", { name: /Markdown/ }));
+      if (!t.app) {
+        const [download] = await Promise.all([page.waitForEvent("download", { timeout: 60_000 }), t.tap(dialog.getByRole("button", { name: /^Export$/ }))]);
+        check(/session_2\.md$/.test(download.suggestedFilename()), `the file names the session (${download.suggestedFilename()})`);
+        const { readFileSync } = await import("node:fs");
+        const text = readFileSync(await download.path(), "utf8");
+        check(text.includes("silver knife") && text.includes("Session 2"), "the file holds the session's words");
+        check(!text.includes("smugglers") && !text.includes("drowned crown"), "the players' copy holds no secret");
+        check(!text.includes("Who rings a bell"), "one session's file holds that session alone");
+        await eventually(() => dialog.getByText(/Ready: /).count(), { label: "the dialog saying the file is ready" });
+      }
+      await page.keyboard.press("Escape");
+
+      // A player reads it all and changes only their own.
+      const read = await (await playerApi.get(`${base}/api/campaigns/${table.id}/transcript?session=1`)).json();
+      check(read.canEdit === false && read.lines.length === 2, "the player reads session 1 and may not correct it");
+      const others = read.lines.find((entry) => /bell tower/.test(entry.text));
+      check(others && others.removable === false, "another's line is not the player's to remove");
+      const refused = await playerApi.delete(`${base}/api/campaigns/${table.id}/transcript/${others.id}`);
+      check(refused.status() === 403, `removing another's line answered ${refused.status()}`);
+      const gmCopy = await playerApi.post(`${base}/api/campaigns/${table.id}/export/jobs`, { data: { format: "md", copy: "gm" } });
+      check(gmCopy.status() === 403, `a player asking for the GM's copy answered ${gmCopy.status()}`);
+      const leadCopy = await api.get(`${base}/api/campaigns/${table.id}/export?format=md&copy=gm&sections=facts,lore`);
+      const leadText = await leadCopy.text();
+      check(leadText.includes("smugglers") && leadText.includes("drowned crown") && /\\\[Secret\\\]/.test(leadText), "the GM's copy holds the secrets, marked");
+    } finally {
+      await playerApi.dispose().catch(() => {});
+    }
+  },
+};

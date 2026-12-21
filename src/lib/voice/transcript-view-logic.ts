@@ -155,13 +155,9 @@ export function lineMatches(line: Pick<ViewLine, "speaker" | "text">, words: rea
   return words.every((word) => hay.includes(word));
 }
 
-// Who may change what. The GM (whoever steers the story) corrects a misheard
-// line or the wrong speaker and removes any line; a player removes what they
-// said themselves, and nothing else.
-export function mayEditLine(steersStory: boolean): boolean {
-  return steersStory;
-}
-
+// Who may remove a line. The GM (whoever steers the story) corrects a
+// misheard line or the wrong speaker and removes any line; a player removes
+// what they said themselves, and nothing else.
 export function mayDeleteLine(line: Pick<ViewLine, "userId">, viewer: { userId: string; steersStory: boolean }): boolean {
   return viewer.steersStory || (line.userId !== "" && line.userId === viewer.userId);
 }

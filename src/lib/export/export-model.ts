@@ -105,10 +105,6 @@ export function pickSections(raw: readonly string[] | null | undefined): ExportS
   return picked.length ? picked : [...EXPORT_SECTION_IDS];
 }
 
-export function sectionItemCount(section: ExportSection): number {
-  return section.items.filter((item) => item.level !== 1).length;
-}
-
 // A lore body's secret passages, for the GM's copy: kept, and marked so a
 // reader of the printout knows which lines never reached the table.
 const SECRET_FENCE = /^[ \t]*:::secret[ \t]*\n([\s\S]*?)^[ \t]*:::[ \t]*$/gm;

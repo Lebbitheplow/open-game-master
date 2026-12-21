@@ -4116,6 +4116,65 @@ for (const viewport of ["desktop", "phone"]) {
   weekly[viewport] = { id: table.id, title: `The Weekly Road (${viewport})`, rider: rider.id };
 }
 
+// A table that talks in the voice room (the transcript-export scenario): two
+// sessions of what was said aloud, the second in play, and secrets the GM
+// keeps from the player's export. One per viewport so each run edits its own.
+const transcriptTables = {};
+{
+  const voiceLines = await import("../../src/lib/db/voice-transcript.ts");
+  const { publishPersisted } = await import("../../src/lib/events.ts");
+  const factRows = await import("../../src/lib/db/facts.ts");
+  const loreRows = await import("../../src/lib/db/lore.ts");
+  const questRows = await import("../../src/lib/db/quests.ts");
+  const npcRows = await import("../../src/lib/db/npcs.ts");
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 5));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Saltmere Bell (${viewport})`,
+      description: "A harbour town whose bell tolls at midnight, though nobody rings it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) throw new Error(`could not seat the player at the Saltmere table: ${joined.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+    sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Mira Holt", class: "rogue", level: 2 }));
+    const narrate = (content) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
+    narrate("The bell of Saltmere tolls at midnight, and the harbour falls silent.");
+    voiceLines.insertTranscriptLines(table.id, player.id, [
+      { speaker: "Mira Holt", text: "Who rings a bell at midnight?", startedAt: "2026-12-01T20:00:00.000Z", clockLabel: "" },
+    ]);
+    voiceLines.insertTranscriptLines(table.id, world.owner.id, [
+      { speaker: "Wren Ashby", text: "Nobody honest. I climb the tower to look.", startedAt: "2026-12-01T20:00:20.000Z", clockLabel: "" },
+    ]);
+    await pause();
+    publishPersisted(table.id, "session_ended", { at: Date.now(), userId: world.owner.id, name: "owner", number: 1 });
+    await pause();
+    publishPersisted(table.id, "session_started", { at: Date.now(), userId: world.owner.id, name: "owner", number: 2 });
+    await pause();
+    narrate("In the tower you find the bell rope cut clean, and salt on the stair.");
+    voiceLines.insertTranscriptLines(table.id, player.id, [
+      { speaker: "Mira Holt", text: "The rope was cut with a silver blade.", startedAt: "2026-12-08T20:00:00.000Z", clockLabel: "" },
+    ]);
+    voiceLines.insertTranscriptLines(table.id, world.owner.id, [
+      { speaker: "Speaker", text: "Then someone in this town owns a silver knife.", startedAt: "2026-12-08T20:00:30.000Z", clockLabel: "" },
+      { speaker: "Speaker", text: "Let us ask the harbourmaster.", startedAt: "2026-12-08T20:01:00.000Z", clockLabel: "" },
+    ]);
+    factRows.insertFact({ campaignId: table.id, category: "world", subject: "The bell", fact: "It tolls at midnight.", source: "manual" });
+    factRows.insertFact({ campaignId: table.id, category: "world", subject: "The harbourmaster", fact: "The harbourmaster rings the bell for the smugglers.", knownBy: "dm", source: "manual" });
+    loreRows.insertLoreEntry({ campaignId: table.id, category: "history", title: "The Saltmere Bell", body: "Cast a century ago.\n:::secret\nCast from a drowned crown.\n:::", tags: [] });
+    questRows.insertQuest({ campaignId: table.id, title: "Find who rings the bell", visibility: "party", objectives: [{ id: "o1", text: "Climb the tower", done: true }] });
+    const tamsin = npcRows.upsertNpc({ campaignId: table.id, name: "Old Tamsin", role: "bell-keeper" });
+    npcRows.markNpcMet(tamsin.id);
+    transcriptTables[viewport] = { id: table.id, title: `The Saltmere Bell (${viewport})` };
+  }
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5543,6 +5602,7 @@ const ids = {
   itemTables,
   bench2,
   weekly,
+  transcriptTables,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -5694,6 +5754,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(conduct).map(([viewport, table]) => [table.id, `${CONDUCT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(farScout).map(([viewport, table]) => [table.id, `${FAR_SCOUT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.values(weekly).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(transcriptTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),

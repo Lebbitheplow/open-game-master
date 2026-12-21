@@ -9,7 +9,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { campaignSessionSpans, listAllTranscriptLines } from "@/lib/db/voice-transcript";
 import { questsVisibleTo } from "@/lib/dm/quest-logic";
 import { loreVisibleTo } from "@/lib/dm/world-lore-logic";
-import { ENGLISH_LABELS, withinWindow, type ExportLabels, type ExportSection, type ExportSectionId } from "@/lib/export/export-model";
+import { withinWindow, type ExportLabels, type ExportSection, type ExportSectionId } from "@/lib/export/export-model";
 import { factItems, loreItems, noteItems, peopleItems, questItems, transcriptItems, type T } from "@/lib/export/export-sections-logic";
 import { sessionRecapItems } from "@/lib/export/recap-section";
 import { buildChapters, storySection, type StoryDocument } from "@/lib/export/story-document";
@@ -264,4 +264,3 @@ export function sectionCounts(request: Omit<ExportRequest, "sections">): Array<{
   return out;
 }
 
-export { ENGLISH_LABELS };
