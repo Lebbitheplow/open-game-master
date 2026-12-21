@@ -124,6 +124,11 @@ export const SERVER_FEATURES = {
   // /api/campaigns/[id]/session, `sessionHold` in the table's snapshot, and
   // `nextSession` on the home list.
   sessions: true,
+  // Session recaps (src/lib/dm/session-recap.ts): GET/POST
+  // /api/campaigns/[id]/session-recaps and .../[number], Story > Sessions,
+  // the "Last session" card, `sessionRecap` on the home list, and `href` on
+  // a bell row. An older host shows none of them.
+  sessionRecaps: true,
   // "Bring in a new hero" for a player whose heroes have all fallen: the
   // seat doors let them in at a table that plays one character each, and
   // GET /sheet answers the level the replacement joins at
