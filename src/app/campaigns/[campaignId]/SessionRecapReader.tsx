@@ -29,6 +29,10 @@ export function SessionRecapHost({ campaignId, steersStory }: { campaignId: stri
     setSeenAsked(asked);
     setOpen(asked);
   }
+  // Closed, the address loses it; the same link pressed again opens it again.
+  if (!(asked > 0) && seenAsked !== 0) {
+    setSeenAsked(0);
+  }
   useEffect(() => {
     const onOpen = (event: Event) => setOpen((event as CustomEvent<{ number: number }>).detail.number);
     window.addEventListener(OPEN_RECAP_EVENT, onOpen);
