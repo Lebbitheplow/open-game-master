@@ -16,7 +16,6 @@ import { statBlockOf } from "./book-statblock-logic.ts";
 // all. Pure.
 
 export type CardSize = "page" | "half";
-export const CARD_SIZES: readonly CardSize[] = ["page", "half"];
 
 export type PrintCard =
   | { kind: "creature"; name: string; block: BookStatBlock; lore: string; credit: string[] }

@@ -1,4 +1,4 @@
-import { creatureOf, modOf, type ExportCreature } from "./creature-logic.ts";
+import { modOf, type ExportCreature } from "./creature-logic.ts";
 import { AI_LINE, type Clearance, type ExportEntry, type Written } from "./export-entry-logic.ts";
 import { spellWords } from "./entry-text-logic.ts";
 
@@ -132,9 +132,3 @@ export function fantasyStatblock(creature: ExportCreature, source: string, clear
     lost,
   };
 }
-
-// The creature an entry is, for the creature formats.
-export function exportCreatureOf(entry: ExportEntry): ExportCreature | null {
-  return entry.monster ? creatureOf(entry.name, entry.monster.stats, typeof entry.data.desc === "string" ? entry.data.desc : "") : null;
-}
-

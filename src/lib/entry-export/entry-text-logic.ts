@@ -177,8 +177,3 @@ export function paragraphs(text: string): string[] {
     .map((part) => part.replace(/\s*\n\s*/g, " ").trim())
     .filter(Boolean);
 }
-
-// The ordinal a book prints for a spell level.
-export function levelOrdinal(level: number): string {
-  return ORDINALS[level] ?? `${level}th`;
-}

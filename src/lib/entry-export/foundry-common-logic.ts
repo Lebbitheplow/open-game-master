@@ -10,7 +10,7 @@ import { paragraphs } from "./entry-text-logic.ts";
 
 type Json = Record<string, unknown>;
 
-export const FLAG_SCOPE = "open-game-master";
+const FLAG_SCOPE = "open-game-master";
 
 export const DAMAGE_TYPES = new Set(["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "psychic", "radiant", "slashing", "thunder"]);
 

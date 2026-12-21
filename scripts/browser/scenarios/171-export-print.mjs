@@ -57,7 +57,9 @@ export default {
           };
         });
       };
-      const saved = async (action, label) => {
+      // `type`: in the apps, the blob of that type, since the page makes
+      // others on the way (the PDF reader's worker on its first load).
+      const saved = async (action, label, type) => {
         await blobs();
         const before = t.app ? await page.evaluate(() => window.__odmFiles.length) : 0;
         const download = t.app ? null : page.waitForEvent("download", { timeout: 60_000 });
@@ -66,8 +68,10 @@ export default {
           const file = await download;
           return { name: file.suggestedFilename(), bytes: fs.readFileSync(await file.path()) };
         }
-        await eventually(async () => (await page.evaluate(() => window.__odmFiles.length)) > before, { timeoutMs: 60_000, label });
-        const bytes = await page.evaluate(async () => Array.from(new Uint8Array(await window.__odmFiles.at(-1).arrayBuffer())));
+        const find = () => page.evaluate(([from, kind]) => window.__odmFiles.slice(from).findLastIndex((blob) => blob.type === kind), [before, type]);
+        await eventually(async () => (await find()) >= 0, { timeoutMs: 60_000, label });
+        const at = before + (await find());
+        const bytes = await page.evaluate(async (index) => Array.from(new Uint8Array(await window.__odmFiles[index].arrayBuffer())), at);
         return { name: "", bytes: Buffer.from(bytes) };
       };
       const themed = async (step, selector) => {
@@ -100,7 +104,7 @@ export default {
       await eventually(async () => /1 entry, as one 5etools homebrew JSON file/.test((await summary.textContent()) ?? ""), { label: "the summary for one creature" });
       check((await summary.evaluate((node) => node.getAnimations({ subtree: true }).length + (node.classList.contains("reveal") ? 1 : 0))) > 0, "the summary appeared without motion");
       await dialog.getByLabel("Collection name").fill(`Ash Wastes ${stamp}`);
-      const five = await saved(() => t.tap(dialog.locator('[data-testid="export-download"]')), "the 5etools file");
+      const five = await saved(() => t.tap(dialog.locator('[data-testid="export-download"]')), "the 5etools file", "application/json");
       const json = JSON.parse(five.bytes.toString("utf8"));
       check(json._meta?.edition === "classic", "the file names its edition");
       check(json._meta.sources.some((source) => source.full === `Ash Wastes ${stamp}`), `the sources credit the collection (${JSON.stringify(json._meta.sources)})`);
@@ -113,7 +117,7 @@ export default {
       await t.tap(dialog.locator('[data-testid="export-format-foundry"]'));
       await t.tap(dialog.locator("label", { hasText: `Cinder Burst ${stamp}` }).locator('[data-testid="export-entry"]'));
       await eventually(async () => /2 entries, as a zip of 2 files/.test((await summary.textContent()) ?? ""), { label: "the summary for a zip" });
-      const zip = await saved(() => t.tap(dialog.locator('[data-testid="export-download"]')), "the Foundry zip");
+      const zip = await saved(() => t.tap(dialog.locator('[data-testid="export-download"]')), "the Foundry zip", "application/zip");
       check(zip.bytes.subarray(0, 2).toString() === "PK", "the Foundry export is a zip");
       check(zip.bytes.includes(Buffer.from("fvtt-Actor-")), "the zip holds the creature's Actor");
       // An entry with no known licence says why it stays.
@@ -135,14 +139,15 @@ export default {
       await eventually(() => result.isVisible(), { label: "the roll's result" });
       check((await result.evaluate((node) => node.getAnimations().length)) > 0, "the result appeared without motion");
       check(/\d/.test((await result.textContent()) ?? ""), "the result shows no number");
+      await untilStill(page).catch(() => undefined);
       await t.shot("printed-block-roll");
       const card = block.locator('[data-testid="print-card"]');
-      const pdf = await saved(() => t.tap(card.locator('[data-testid="print-card-pdf"]')), "the card PDF");
+      const pdf = await saved(() => t.tap(card.locator('[data-testid="print-card-pdf"]')), "the card PDF", "application/pdf");
       const doc = await PDFDocument.load(pdf.bytes);
       check(doc.getPageCount() === 1, `one page (${doc.getPageCount()})`);
       check(doc.getTitle() === `Ash Hound ${stamp}`, `the card is titled for the creature (${doc.getTitle()})`);
       await t.tap(card.getByRole("radio", { name: "Half page" }));
-      const png = await saved(() => t.tap(card.locator('[data-testid="print-card-png"]')), "the card picture");
+      const png = await saved(() => t.tap(card.locator('[data-testid="print-card-png"]')), "the card picture", "image/png");
       check(png.bytes.subarray(1, 4).toString() === "PNG", "the picture is a PNG");
       check((await page.evaluate(() => localStorage.getItem("odm:card-size"))) === "half", "the half page is kept for the next card");
       await themed("printed-block", '[data-testid="printed-block"]');
@@ -162,7 +167,7 @@ export default {
       await eventually(() => entry.isVisible(), { timeoutMs: 15_000, label: "the spell's printed card" });
       await t.tap(entry.locator("button[aria-expanded]").first());
       await eventually(() => entry.locator("[data-roll]").first().isVisible(), { label: "the spell's damage to roll" });
-      const spellPdf = await saved(() => t.tap(entry.locator('[data-testid="print-card-pdf"]')), "the spell card");
+      const spellPdf = await saved(() => t.tap(entry.locator('[data-testid="print-card-pdf"]')), "the spell card", "application/pdf");
       check((await PDFDocument.load(spellPdf.bytes)).getPageCount() === 1, "the spell card is one page");
       await t.shot("spell-printed-card");
       await page.keyboard.press("Escape");
@@ -182,7 +187,7 @@ export default {
       check(/tastes of iron/.test(words), "the handout lost the players' words");
       check(!/drowned/.test(words), "the handout printed a secret passage");
       check(!(await page.locator('[data-testid="handout-show"]').count()), "a workshop has no table to show it to");
-      const handoutPdf = await saved(() => t.tap(page.locator('[data-testid="handout-print-pdf"]').locator("visible=true").first()), "the handout PDF");
+      const handoutPdf = await saved(() => t.tap(page.locator('[data-testid="handout-print-pdf"]').locator("visible=true").first()), "the handout PDF", "application/pdf");
       check((await PDFDocument.load(handoutPdf.bytes)).getPageCount() === 1, "the handout is one page");
       await themed("handout", '[data-testid="handout-dialog"]');
     } finally {
