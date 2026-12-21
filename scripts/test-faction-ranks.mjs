@@ -268,4 +268,47 @@ await test("ranks edited after the fact reach whoever holds them now", async () 
   assert.ok(!listEffects(world.campaignId, { kind: "character", id: aria.id }).some((effect) => effect.name === "Reed-blessed"));
 });
 
+// The default local model freed two captive members of a ranked faction,
+// told it well, and never called relationship_beat, so the deed reader's
+// note was all that was left and standing never moved (live run
+// 2026-12-21). A deed the reader finds that the doer's own player declared,
+// naming tracked people, is recorded by the server; one whose player named
+// nobody tracked stays the DM's note.
+await test("a freeing the player declared and the narration told moves standing and favour with no relationship_beat", async () => {
+  const { fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
+  const { setNpcPlace, getNpcByName } = await import("../src/lib/db/npcs.ts");
+  const { listActiveFacts } = await import("../src/lib/db/facts.ts");
+  const world = await openWorld({ gameSettings: { ttsEnabled: false, narrationGuard: true } });
+  const model = await fakeModel();
+  model.pointAt(world);
+  try {
+    const aria = world.addHero({ name: "Aria" });
+    const court = insertFaction(world.campaignId, { name: "The Reed Court", ranks: RANKS });
+    const god = insertFaction(world.campaignId, { name: "The Morning Lord", kind: "deity", values: { honours: ["freed_captives"], abhors: [] } });
+    setParty(world.campaignId, { ...getParty(world.campaignId), patrons: { [aria.id]: god.id } });
+    for (const name of ["Ferryman Tull", "Mira Tull"]) {
+      const set = await world.invoke("set_npc", { name, location: "Reedside Landing" });
+      assert.equal(set.ok, true, set.error);
+      setNpcPlace(getNpcByName(world.campaignId, name).id, { factionId: court.id });
+    }
+    setStanding(world.campaign(), getFaction(court.id), 2);
+
+    model.script([reply({ text: "Aria saws through the wet ropes and hauls Tull and Mira onto the jetty as the skiff goes under." })]);
+    model.claims([[{ kind: "deed", actor: aria.id, deed: "freed_captives", quote: "Aria saws through the wet ropes" }]]);
+    await model.turn(world, "I jump into the skiff and cut Tull and Mira free.", aria.id);
+    assert.equal(getParty(world.campaignId).reputation[court.id], 3, "freeing the Court's people earns a step");
+    assert.equal(getParty(world.campaignId).favour[aria.id][god.id], 1, "the patron god honours it");
+    assert.ok(getSheetById(aria.id).equipment.some((item) => item.name === "Reed signet"), "the rank it reached gives its gift");
+    assert.ok(!listActiveFacts(world.campaignId).some((fact) => fact.subject === "unrecorded deed aria"), "recorded, so no note is left");
+
+    model.script([reply({ text: "Aria pries open the cage and the miners stumble out into the light." })]);
+    model.claims([[{ kind: "deed", actor: aria.id, deed: "freed_captives", quote: "Aria pries open the cage" }]]);
+    await model.turn(world, "I open the cage and let the miners out.", aria.id);
+    assert.equal(getParty(world.campaignId).reputation[court.id], 3, "nobody tracked was named, so no faction moves");
+    assert.ok(listActiveFacts(world.campaignId).some((fact) => fact.subject === "unrecorded deed aria"), "the DM is left the note");
+  } finally {
+    model.close();
+  }
+});
+
 finish();

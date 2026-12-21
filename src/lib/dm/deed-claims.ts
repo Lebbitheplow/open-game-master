@@ -21,7 +21,7 @@ type DeedClaim = Extract<NarrationClaim, { kind: "deed" }>;
 
 // The deeds this turn's own relationship_beat calls recorded, by character
 // and kind.
-function recordedDeeds(conversation: readonly GuardMessage[]): Set<string> {
+export function recordedDeeds(conversation: readonly GuardMessage[]): Set<string> {
   const recorded = new Set<string>();
   for (const exchange of collectExchanges(conversation)) {
     if (exchange.name !== "relationship_beat" || !exchange.result || exchange.result.ok !== true) {
