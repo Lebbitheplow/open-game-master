@@ -170,6 +170,12 @@ const factionSchema = z.object({
   portrait: bundleImageSchema,
   // The realms it holds, by the bundle's realm refs (issue 1352).
   realms: z.array(z.string().trim().max(64)).max(20).default([]),
+  // A god or a faction, the ranks its standing earns and the deeds it
+  // judges (src/lib/dm/faction-ranks-logic.ts). The importer normalizes
+  // them; a bundle written before them has none.
+  kind: z.enum(["faction", "deity"]).default("faction"),
+  ranks: z.array(z.unknown()).max(16).default([]),
+  values: z.unknown().optional(),
 });
 
 const encounterSchema = z.object({

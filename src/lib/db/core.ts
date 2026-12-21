@@ -2616,6 +2616,15 @@ function ensureSchema(db: SqliteDatabase) {
   addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("factions", [["realm_ids_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  // Ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's kind
+  // ('faction', or 'deity' for a god whose standing is each worshipper's
+  // own), the ranks its standing earns, and the deeds it holds dear and
+  // abhors.
+  addColumns("factions", [
+    ["kind", `TEXT NOT NULL DEFAULT 'faction'`],
+    ["ranks_json", `TEXT NOT NULL DEFAULT '[]'`],
+    ["values_json", `TEXT NOT NULL DEFAULT '{}'`],
+  ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
 
   addColumns("npcs", [
