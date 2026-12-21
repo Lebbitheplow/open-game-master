@@ -4151,7 +4151,7 @@ const recapReady = {};
     say("dm", "The ferry lantern swings over the black water. Old Mara waits on the far bank.");
     say("player", "I hail the ferrywoman and ask her price.", { userId: player.id, characterId: hero.id });
     say("dm", "Old Mara names her price: a silver bell from the drowned chapel. The ferry stays moored until you bring it. What do you do?");
-    npcStore.upsertNpc({ campaignId: table.id, name: "Old Mara", attitude: "neutral", gender: "Female" });
+    npcStore.upsertNpc({ campaignId: table.id, name: "Old Mara", attitude: "indifferent", gender: "Female" });
     npcStore.markNpcMet(npcStore.getNpcByName(table.id, "Old Mara").id);
     insertFact({ campaignId: table.id, category: "npc", subject: "Old Mara", fact: "Old Mara keeps the only ferry across the Blackwater.", knownBy: "party", source: "manual" });
     insertFact({ campaignId: table.id, category: "npc", subject: "Old Mara", fact: "Old Mara drowned the chapel's priest.", knownBy: "dm", source: "manual" });
