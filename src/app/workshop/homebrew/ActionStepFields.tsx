@@ -81,13 +81,13 @@ export function DiceField({ label, value, onChange, hint }: { label: string; val
   const problem = value.trim() ? actionDiceProblem(value) : t("Pick the dice.");
   const set = (patch: Partial<typeof parts>) => onChange(diceOf({ ...parts, ...patch }));
   return (
-    <div className="col-span-2 grid grid-cols-2 gap-2 sm:col-span-4 sm:grid-cols-4" data-action-dice>
+    <div className="col-span-full grid grid-cols-1 gap-2 @xs:grid-cols-2 @xl:grid-cols-4" data-action-dice>
       <NumberField label={t("Dice")} value={parts.count} min={1} max={40} onChange={(count) => set({ count: count === "" ? 1 : count })} />
       <SelectField label={t("Die")} value={parts.die as (typeof DIE_SIZES)[number]} options={DIE_SIZES.map((die) => ({ value: die, label: `d${die}` }))} onChange={(die) => set({ die })} />
       <NumberField label={t("Plus")} value={parts.plus} min={-10} max={30} onChange={(plus) => set({ plus: plus === "" ? 0 : plus })} />
       <TextField label={label} value={value} onChange={(dice) => onChange(dice.replace(/\s+/g, "").toLowerCase())} maxLength={40} hint={hint} />
       {problem ? (
-        <p role="status" className="live-in col-span-2 text-[11px] text-amber-300 sm:col-span-4">
+        <p role="status" className="live-in col-span-full text-[11px] text-amber-300">
           {problem}
         </p>
       ) : null}
@@ -108,14 +108,14 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepP
   const perSlot = slotCost && (kind === "damage" || kind === "heal");
   const conditions = kind === "condition" ? [...ACTION_FOE_CONDITIONS, ...ACTION_ALLY_CONDITIONS] : [];
   return (
-    <div className="live-in col-span-2 rounded-lg border border-stone-800/80 bg-stone-950/40 p-2 sm:col-span-4" data-action-step={kind}>
+    <div className="live-in col-span-full rounded-lg border border-stone-800/80 bg-stone-950/40 p-2" data-action-step={kind}>
       <div className="mb-1.5 flex items-center justify-between gap-2">
         <span className="font-display text-[11px] tracking-[0.08em] text-amber-200/80">{stepTitle(kind, t)}</span>
         <button type="button" aria-label={t("Remove {step}", { step: stepTitle(kind, t) })} onClick={remove} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
           <X className="size-3.5" />
         </button>
       </div>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2 @xs:grid-cols-2 @xl:grid-cols-4">
         {kind === "attack" ? (
           <>
             <SelectField label={t("Reach")} value={step.reach === "ranged" ? "ranged" : "melee"} options={[{ value: "melee", label: t("Melee") }, { value: "ranged", label: t("Ranged") }]} onChange={(reach) => field("reach", reach)} />
@@ -183,7 +183,7 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepP
           </>
         ) : null}
         {kind === "end_condition" ? (
-          <div className="col-span-2 sm:col-span-4">
+          <div className="col-span-full">
             <span className="mb-1 block text-[11px] text-stone-400">{t("It ends")}</span>
             <ToggleChips options={ACTION_ENDS} selected={Array.isArray(step.conditions) ? (step.conditions as string[]) : []} onChange={(conditions) => field("conditions", conditions)} labels={Object.fromEntries(ACTION_ENDS.map((condition) => [condition, contentName("conditions", condition, locale)]))} />
           </div>

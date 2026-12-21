@@ -61,7 +61,7 @@ export function ActionFields({ action, put, context }: { action: Raw; put: (next
     { value: "slot", label: t("A spell slot") },
   ];
   return (
-    <div className="col-span-2 space-y-2 sm:col-span-4" data-action-fields>
+    <div className="@container col-span-full space-y-2" data-action-fields>
       {!steps.length ? (
         <div className="live-in space-y-1.5" data-action-presets>
           <span className="flex items-center gap-1.5 text-[11px] text-stone-300">
@@ -76,7 +76,7 @@ export function ActionFields({ action, put, context }: { action: Raw; put: (next
           </div>
         </div>
       ) : null}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="grid grid-cols-1 gap-2 @xs:grid-cols-2 @xl:grid-cols-4">
         <SelectField
           label={t("How it is used")}
           value={activation as "action"}
