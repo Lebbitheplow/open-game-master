@@ -20,6 +20,9 @@ import {
 } from "@/lib/story/clocks-logic";
 import { chip, chipOn, chipRow } from "@/app/workshop/kit";
 import { ClockFace } from "./ClockFace";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { PLACE_STATES, type PlaceStateKind } from "@/lib/world/place-state-logic";
+import { placeStateLabel } from "./PlaceStateChip";
 import { KitButton, PanelError, panelField } from "./PanelKit";
 
 // Making or changing a clock. Everything that can be picked is picked: its
@@ -53,6 +56,18 @@ export function ClockForm({
   const [attachId, setAttachId] = useState(clock?.attachId ?? filter?.id ?? "");
   const [fills, setFills] = useState(clock?.fills ?? "");
   const [pace, setPace] = useState<ClockPace>(clock?.pace ?? DEFAULT_CLOCK_PACE);
+  // What the clock does to a place when it fills (the living world): none by
+  // default; a place picked from the campaign's own, what it becomes, and who
+  // is behind it. Offered only where there are places and the host keeps it.
+  const [placeName, setPlaceName] = useState(clock?.placeEffect?.place ?? "");
+  const [placeState, setPlaceState] = useState<PlaceStateKind>(clock?.placeEffect?.state ?? "held");
+  const [placeFaction, setPlaceFaction] = useState(clock?.placeEffect?.faction ?? "");
+  const places = attach.place ?? [];
+  const offersPlaces = hostOffers(useCapabilities(), "livingWorld") && places.length > 0;
+  const placeWantsFaction = placeState === "held" || placeState === "besieged" || placeState === "razed";
+  // A held place is held by someone: the clock's own faction when it has
+  // one, else one picked here.
+  const placeNeedsFaction = placeState === "held" && attachKind !== "faction";
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const custom = !(CLOCK_PRESETS as readonly number[]).includes(segments);
@@ -77,7 +92,17 @@ export function ClockForm({
         fetch(clock ? `/api/campaigns/${campaignId}/dm/clocks/${clock.id}` : `/api/campaigns/${campaignId}/dm/clocks`, {
           method: clock ? "PATCH" : "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, segments, attachKind, attachId: attachKind === "threat" ? "" : attachId, fills, pace }),
+          body: JSON.stringify({
+            name,
+            segments,
+            attachKind,
+            attachId: attachKind === "threat" ? "" : attachId,
+            fills,
+            pace,
+            ...(offersPlaces || clock?.placeEffect
+              ? { placeEffect: placeName ? { place: placeName, state: placeState, faction: placeWantsFaction ? placeFaction : "" } : null }
+              : {}),
+          }),
         }),
         t("That clock could not be saved."),
       );
@@ -175,9 +200,51 @@ export function ClockForm({
         {t("What moves it")}
         <Select<ClockPace> value={pace} label={t("What moves it")} onChange={setPace} options={paceOptions} />
       </label>
+      {offersPlaces ? (
+        <fieldset className="space-y-1.5" data-clock-place="">
+          <legend className="text-[11px] text-stone-400">{t("Then a place changes (optional)")}</legend>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className="flex flex-col gap-0.5 text-[11px] text-stone-400">
+              {t("Which place")}
+              <Select
+                value={placeName}
+                label={t("Which place")}
+                onChange={setPlaceName}
+                options={[{ value: "", label: t("No place changes") }, ...places.map((place) => ({ value: place.name, label: place.name }))]}
+              />
+            </label>
+            {placeName ? (
+              <label className="reveal flex flex-col gap-0.5 text-[11px] text-stone-400">
+                {t("It becomes")}
+                <Select<PlaceStateKind>
+                  value={placeState}
+                  label={t("It becomes")}
+                  onChange={setPlaceState}
+                  options={PLACE_STATES.map((value) => ({ value, label: placeStateLabel(t, { kind: value, factionName: "" }) }))}
+                />
+              </label>
+            ) : null}
+            {placeName && placeWantsFaction ? (
+              <label className="reveal flex flex-col gap-0.5 text-[11px] text-stone-400">
+                {t("By whom")}
+                <Select
+                  value={placeFaction}
+                  label={t("By whom")}
+                  onChange={setPlaceFaction}
+                  options={[
+                    ...(placeNeedsFaction ? [] : [{ value: "", label: attachKind === "faction" ? t("The clock's own faction") : t("Nobody named") }]),
+                    ...attach.faction.map((faction) => ({ value: faction.name, label: faction.name })),
+                  ]}
+                />
+              </label>
+            ) : null}
+          </div>
+          <p className="text-[11px] leading-4 text-stone-500">{t("When the clock fills, the place changes on the map and in the news by itself.")}</p>
+        </fieldset>
+      ) : null}
       {error ? <PanelError className="text-[11px]">{error}</PanelError> : null}
       <div className="flex gap-1.5">
-        <KitButton tone="primary" disabled={busy || !name.trim() || !fills.trim() || (attachKind !== "threat" && !attachId)} busy={busy} onClick={() => void save()} className="min-h-10">
+        <KitButton tone="primary" disabled={busy || !name.trim() || !fills.trim() || (attachKind !== "threat" && !attachId) || (offersPlaces && Boolean(placeName) && placeNeedsFaction && !placeFaction)} busy={busy} onClick={() => void save()} className="min-h-10">
           {busy ? null : <Check className="size-3.5" />} {clock ? t("Save the clock") : t("Make the clock")}
         </KitButton>
         <KitButton onClick={() => onDone(false)} className="min-h-10">

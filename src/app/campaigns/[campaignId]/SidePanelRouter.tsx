@@ -3,7 +3,7 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, CalendarClock, Flag, Heart, History, KeyRound, ListChecks, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
+import { BookMarked, BookOpen, CalendarClock, Flag, Heart, History, KeyRound, ListChecks, Megaphone, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
@@ -64,7 +64,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 const {
   BattleMapPanel, BondsPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
-  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel,
+  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel, WorldNewsPanel,
 } = panels;
 
 // Everything the side panel's content needs. SidePanel adds the rail's own
@@ -318,7 +318,7 @@ export function SidePanelRouter({
   const linkedSection = query?.get("section") ?? null;
   const [partySection, setPartySection] = useState<PartySection>(() => (linkedSection === "factions" ? "factions" : "party"));
   const [storySection, setStorySection] = useState<StorySection>(() =>
-    linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" ? linkedSection : "story",
+    linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news" ? linkedSection : "story",
   );
   // The same link followed while this panel is mounted; see useSessionTabs.
   const linkKey = query?.toString() ?? "";
@@ -326,7 +326,7 @@ export function SidePanelRouter({
   if (linkKey !== seenLink) {
     setSeenLink(linkKey);
     if (linkedSection === "factions") setPartySection("factions");
-    else if (linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks") setStorySection(linkedSection);
+    else if (linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news") setStorySection(linkedSection);
   }
   // A Browse wares from the chat turns Party to its Market, once per press.
   // State-from-props during render, as useSessionTabs takes a chat target.
@@ -357,6 +357,8 @@ export function SidePanelRouter({
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
     ["quests", t("Quests"), ListChecks],
+    // Word around town (the living world): every seat, on a host that keeps it.
+    ...(hostOffers(capabilities, "livingWorld") ? ([["news", t("News", { context: "table.side.news" }), Megaphone]] as SubTabDef<StorySection>[]) : []),
     ...(storyPrep
       ? ([
           ["secrets", t("Secrets"), KeyRound],
@@ -490,7 +492,7 @@ export function SidePanelRouter({
         <div key={partySection} className="motion-tab">
           {partySection === "bonds" ? (
             <Suspense fallback={<PanelLoading />}>
-              <BondsPanel campaignId={campaignId} refreshKey={relationshipsVersion} sheets={sheets} meUserId={meUserId} />
+              <BondsPanel campaignId={campaignId} refreshKey={relationshipsVersion} sheets={sheets} meUserId={meUserId} livingVersion={livingVersion} />
             </Suspense>
           ) : partySection === "factions" ? (
             <Suspense fallback={<PanelLoading />}>
@@ -724,7 +726,9 @@ export function SidePanelRouter({
         ) : null}
         <div key={storySection} className="motion-tab">
           <Suspense fallback={<PanelLoading />}>
-          {storySection === "secrets" && storyPrep ? (
+          {storySection === "news" ? (
+            <WorldNewsPanel campaignId={campaignId} refreshKey={livingVersion} />
+          ) : storySection === "secrets" && storyPrep ? (
             <StoryCluesPanel campaignId={campaignId} refreshKey={storyVersion} />
           ) : storySection === "clocks" && storyPrep ? (
             <StoryClocksPanel campaignId={campaignId} refreshKey={storyVersion} />

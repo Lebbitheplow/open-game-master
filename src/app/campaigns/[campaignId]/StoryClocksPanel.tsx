@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { placeStateLabel } from "./PlaceStateChip";
 import { ChevronDown, ChevronRight, Minus, Pencil, Plus, Trash2 } from "lucide-react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -224,6 +225,14 @@ function ClockRow({
           <p className="text-xs leading-snug text-stone-300">
             <span className="text-stone-500">{t("When it fills:")}</span> {clock.fills}
           </p>
+          {clock.placeEffect ? (
+            <p className="text-[11px] text-amber-200/90" data-clock-place-effect="">
+              {t("Then {place}: {state}", {
+                place: clock.placeEffect.place,
+                state: placeStateLabel(t, { kind: clock.placeEffect.state, factionName: clock.placeEffect.faction }),
+              })}
+            </p>
+          ) : null}
         </div>
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-1.5">
