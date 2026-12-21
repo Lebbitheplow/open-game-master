@@ -69,6 +69,7 @@ import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/sw
 import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
+import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -564,6 +565,13 @@ export function applyEnemyDamage(
       relentless = `${enemy.displayName}'s Relentless holds: ${adjusted.amount} damage would have dropped it, and it stays up at 1 hit point (once until it rests).`;
     }
   }
+  // A phase the author set on the block (phase-logic.ts): crossing its line
+  // switches the block, and one with a fresh pool keeps the creature up.
+  // Death outright and a creature already lying at 0 cross nothing.
+  const phase = options?.death === true || knockedOut ? null : shiftEnemyPhase(campaign, encounter, enemy, math);
+  if (phase) {
+    math = { currentHp: phase.currentHp, dropped: false };
+  }
   const knockout = options?.nonlethal === true && math.dropped && !knockedOut;
   // A troll dies only at its turn start (src/lib/dm/regeneration.ts): 0 hit
   // points leaves it down.
@@ -594,6 +602,7 @@ export function applyEnemyDamage(
     ...(adjusted.note ? { damageApplied: adjusted.amount, damageNote: adjusted.note } : {}),
     ...(fortitude ? { undeadFortitude: fortitude } : {}),
     ...(relentless ? { relentless } : {}),
+    ...(phase ? { phase: phase.result } : {}),
   };
   // The damage that stops Regeneration (a troll's acid or fire) holds it off
   // at the creature's next turn start (legendary-tools.ts). Kept as a

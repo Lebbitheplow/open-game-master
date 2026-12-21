@@ -262,6 +262,8 @@ export type DmEncounterState = {
     // On an enemy the genre draws in disguise, until it is revealed: how to
     // say the mask is off (src/lib/dm/reveal-tools.ts disguiseNote).
     disguise?: string;
+    // The phase its block is in, by the author's name (phase-logic.ts).
+    phase?: string;
   }>;
   // Combatants fighting on the side their kind does not (issue 503): a
   // character turned against the party, a creature the party dominates.
@@ -1384,6 +1386,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       }
       if (enemy.pair) {
         parts.push(enemy.pair);
+      }
+      if (enemy.phase) {
+        parts.push(`phase: ${enemy.phase}`);
       }
       if (enemy.disguise) {
         parts.push(enemy.disguise);

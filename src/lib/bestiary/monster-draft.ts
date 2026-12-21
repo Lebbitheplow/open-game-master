@@ -14,6 +14,8 @@ import {
 } from "@/lib/bestiary/block-check";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
+import { checkPhases } from "@/lib/bestiary/phase-logic";
+import { normalizeRegional } from "@/lib/bestiary/regional-logic";
 
 // The monster a person writes, and the rules for turning it into the stat
 // block the engine fights with.
@@ -176,6 +178,13 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
   const spellcasting = checkSpellcasting(source.spellcasting);
   const regeneration = checkRegeneration(source.regeneration);
   const routines = checkRoutines(source.routines, attacks);
+  // The block's phases (phase-logic.ts): an attack in one the table cannot
+  // roll is refused here, where the author can still fix it.
+  const phased = checkPhases(source.phases, checkAttack);
+  if ("error" in phased) {
+    return phased;
+  }
+  const regional = normalizeRegional(source.regional);
 
   const printed = normalizePrintedBlock(source.printed);
   const cr = Math.min(30, Math.max(0, Number(source.cr) || 0));
@@ -226,6 +235,8 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
     ...(Array.isArray(source.lairOptions) && source.lairOptions.some((line) => text(line, FULL_TRAIT_MAX))
       ? { lairOptions: source.lairOptions.map((line) => text(line, FULL_TRAIT_MAX)).filter(Boolean).slice(0, 8) }
       : {}),
+    ...(regional ? { regional } : {}),
+    ...(phased.phases.length ? { phases: phased.phases } : {}),
     // Black Flag's condition resistances, kept by a copy (forced-save.ts).
     ...(text(source.conditionResist, RESIST_MAX) ? { conditionResist: text(source.conditionResist, RESIST_MAX) } : {}),
     ...(text(source.conditionVulnerable, RESIST_MAX) ? { conditionVulnerable: text(source.conditionVulnerable, RESIST_MAX) } : {}),

@@ -309,6 +309,7 @@ import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
+import { currentPhase } from "@/lib/bestiary/phase-logic";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
 import { countPrepCards } from "@/lib/db/prep-cards";
@@ -684,6 +685,9 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       ...(enemy.ridesEnemyId ? {} : enemyMoving(encounter, enemy, board)),
       ...pairNote(enemies, enemy),
       ...(genre ? disguiseNote({ genre }, enemy) : {}),
+      // Only once its block has switched (phase-logic.ts): a fight without
+      // phases costs the prompt nothing.
+      ...(currentPhase(enemy.stats) ? { phase: currentPhase(enemy.stats)!.name } : {}),
     })),
     ...sidesForState(encounter),
     map: buildMapText(encounter.id, sheets),
