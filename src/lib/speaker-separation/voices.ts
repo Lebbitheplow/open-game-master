@@ -10,7 +10,7 @@ import path from "node:path";
 import type { Campaign } from "@/lib/db/campaigns";
 import { databaseFilePath } from "@/lib/db/core";
 import { notifyUsers } from "@/lib/db/notifications";
-import { getUpload, type SessionUpload } from "@/lib/db/session-uploads";
+import type { SessionUpload } from "@/lib/db/session-uploads";
 import {
   forgetPrints,
   forgetUploadSamples,
@@ -29,7 +29,7 @@ import {
   type UploadVoice,
 } from "@/lib/db/voice-prints";
 import type { RecordingInfo } from "@/lib/session-upload/decode";
-import { separateSpeakers } from "@/lib/session-upload/separation";
+import { separateSpeakers, separatorReady } from "@/lib/session-upload/separation";
 import { speakerOptions, type SpeakerOption } from "@/lib/session-upload/service";
 import type { SpeakerChoice } from "@/lib/session-upload/upload-logic";
 import { fromRuns, guessOwners, learnedChoice, toRuns, unnamedVoices, voiceLabel, voiceName, wavBytes } from "./voices-logic.ts";
@@ -217,6 +217,7 @@ export function forgetVoicePrint(campaign: Campaign, userId: string): number {
   return forgetPrints(campaign.id, `member:${userId}`);
 }
 
-export function uploadStillThere(uploadId: string): boolean {
-  return getUpload(uploadId) !== null;
+// Whether this upload's voices are known, or a separator could find them.
+export async function canFindVoices(uploadId: string): Promise<boolean> {
+  return uploadTimeline(uploadId) !== null || (await separatorReady());
 }

@@ -32,7 +32,7 @@ import { runInUsageScope } from "@/lib/usage/scope";
 import { normalizeBeatBody, BEAT_MAX_CHARS } from "@/lib/dm/beat-logic";
 import { addPlayedSession } from "./commit.ts";
 import { decodeRecording, DecodeError, probeRecording, type RecordingInfo } from "./decode.ts";
-import { findVoices, learnFromGuesses, sweepVoiceSamples, voiceLabels, voicesToName } from "@/lib/speaker-separation/voices";
+import { canFindVoices, findVoices, learnFromGuesses, sweepVoiceSamples, voiceLabels, voicesToName } from "@/lib/speaker-separation/voices";
 import { splitByVoice } from "@/lib/speaker-separation/voices-logic";
 import { nameSpeakers, trackSpeakers } from "./service.ts";
 import { deleteUploadFiles, isZipFile, storedPath, unpackTracks } from "./storage.ts";
@@ -301,7 +301,7 @@ async function transcribe(start: SessionUpload, campaign: Campaign, language: st
   // word is written down (separation.ts). Kept once found, so a restart
   // goes straight back to transcribing.
   let voices: Int16Array | null = null;
-  if (!perSpeaker && files.length === 1) {
+  if (!perSpeaker && files.length === 1 && (await canFindVoices(upload.id))) {
     const transcribed = upload;
     upload = save(upload, { stage: "separating", doneSeconds: 0, stageStartedAt: new Date().toISOString(), progress: { ...upload.progress, stageStartSeconds: 0 } });
     let last = 0;

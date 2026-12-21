@@ -378,31 +378,152 @@ await test("a session cut off while it was being written into the story carries 
   assert.deepEqual(sessionEvents(t.world.campaignId).map((event) => event.type), ["session_ended"]);
 });
 
-await test("a speaker separator, when one is registered, names a one-microphone recording's voices before the story is written", async () => {
-  // The seam workstream N2 plugs into (src/lib/session-upload/separation.ts).
-  const { registerSpeakerSeparator } = await import("../src/lib/session-upload/separation.ts");
-  const seen = [];
-  registerSpeakerSeparator({
+// A stand-in separator (the seam in src/lib/session-upload/separation.ts):
+// two voices, the first speaking up to `split` seconds and the second after,
+// each with a print pointing its own way and a second of sound to hear.
+function standInSeparator({ split, prints, seen = [] }) {
+  return {
     ready: () => true,
     separate: async (input) => {
       const { existsSync } = await import("node:fs");
-      seen.push({ audio: existsSync(input.audioPath), lines: input.lines.length });
-      return new Map(input.lines.map((line, index) => [line.id, { label: `Speaker ${(index % 2) + 1}` }]));
+      seen.push({ audio: existsSync(input.audioPath), people: input.people });
+      const seconds = input.info.seconds ?? 20;
+      const frames = Math.ceil((seconds * 16_000) / 270);
+      const frameVoice = new Int16Array(frames).map((_, frame) => ((frame * 270) / 16_000 < split ? 0 : 1));
+      return {
+        voices: prints.map((print) => ({ print: Float32Array.from(print), seconds: 6, sample: syllables(1) })),
+        frameVoice,
+      };
     },
-  });
+  };
+}
+
+async function recordedUpload(t, samples, attendees = []) {
+  const upload = uploads.createUpload({ campaignId: t.world.campaignId, createdBy: t.world.owner.id, kind: "record", status: "queued", playedAt: new Date().toISOString(), attendees, files: [{ name: "Recording", stored: "recording.pcm", bytes: 0, track: "", seconds: null }] });
+  const { writePiece } = await import("../src/lib/session-upload/storage.ts");
+  const pcm = new Int16Array(samples.map((value) => Math.round(value * 0x7fff)));
+  await writePiece(upload.id, "recording.pcm", 0, new Uint8Array(pcm.buffer));
+  kickUploadJobs();
+  return upload.id;
+}
+
+async function reaches(uploadId, status, ms = 60_000) {
+  const until = Date.now() + ms;
+  for (;;) {
+    const upload = uploads.getUpload(uploadId);
+    if (upload?.status === status) return upload;
+    if (!upload || ["done", "failed", "cancelled"].includes(upload.status) || Date.now() > until) {
+      throw new Error(`upload is ${upload?.status}/${upload?.stage}, not ${status}: ${upload?.error ?? ""}`);
+    }
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
+await test("one microphone, two voices: each line is one voice, the story waits for names, the GM names them once, and the next session knows them", async () => {
+  const { registerSpeakerSeparator } = await import("../src/lib/session-upload/separation.ts");
+  const voicePrints = await import("../src/lib/db/voice-prints.ts");
+  const seen = [];
+  registerSpeakerSeparator(standInSeparator({ split: 7, prints: [[1, 0, 0, 0], [0, 1, 0, 0]], seen }));
+  try {
+    const t = await table({ human: true });
+    t.model.script([reply({ text: "Tobin and the GM argued at the gate." }), reply({ text: "They argued again." })]);
+    heard.length = 0;
+    // A stretch from 3 s to 11 s holds both voices: it is cut at the change.
+    const id = await recordedUpload(t, speechAt(20, [[3, 8], [14, 3]]), [t.world.owner.id, t.player.id]);
+    const waiting = await reaches(id, "waiting");
+    assert.deepEqual(seen, [{ audio: true, people: 2 }], "the separator heard the recording once, before a word was written, told how many were there");
+    assert.equal(heard.length, 3, "the stretch that two voices shared went to the transcriber as two pieces");
+    let lines = transcript.listUploadLines(id);
+    assert.deepEqual(lines.map((line) => line.speaker), ["Speaker 1", "Speaker 2", "Speaker 2"]);
+    const { existsSync } = await import("node:fs");
+    const { uploadFolder } = await import("../src/lib/session-upload/storage.ts");
+    assert.ok(!existsSync(uploadFolder(id)), "the recording is gone once written down, even while the names wait");
+    assert.ok(listNotifications(t.world.owner.id).some((note) => note.kind === "session_upload_voices" && /2 voices/.test(note.body)), "the GM is asked once, by the bell");
+    assert.equal(sessionEvents(t.world.campaignId).length, 0, "no story yet");
+
+    // The GM's screen: both voices, unnamed, each with a sample; a player may not listen.
+    const view = await t.send(t.world.owner, "GET", "campaigns/[campaignId]/session-uploads/[uploadId]", { params: { uploadId: id } });
+    assert.equal(view.json.upload.status, "waiting");
+    assert.deepEqual(view.json.upload.voices.map((voice) => [voice.name, voice.sample, voice.choice]), [["Speaker 1", true, null], ["Speaker 2", true, null]]);
+    assert.equal(view.json.upload.unnamed, 2);
+    const route = await t.world.route("campaigns/[campaignId]/session-uploads/[uploadId]/voices/[voice]");
+    t.world.signIn(t.world.owner);
+    const sample = await route.GET(new Request("http://test/"), { params: Promise.resolve({ campaignId: t.world.campaignId, uploadId: id, voice: "1" }) });
+    assert.equal(sample.status, 200);
+    assert.equal(sample.headers.get("content-type"), "audio/wav");
+    t.world.signIn(t.player);
+    const refused = await route.GET(new Request("http://test/"), { params: Promise.resolve({ campaignId: t.world.campaignId, uploadId: id, voice: "1" }) });
+    assert.equal(refused.status, 403);
+
+    // Naming the first: its lines change, its print is kept, and the player is told.
+    const first = await t.send(t.world.owner, "PATCH", "campaigns/[campaignId]/session-uploads/[uploadId]", { body: { voices: { 1: { kind: "member", userId: t.player.id, label: "Tobin" } } }, params: { uploadId: id } });
+    assert.equal(first.status, 200, JSON.stringify(first.json));
+    assert.equal(first.json.upload.status, "waiting", "one voice is still unknown");
+    lines = transcript.listUploadLines(id);
+    assert.deepEqual(lines.map((line) => [line.speaker, line.userId]), [["Tobin", t.player.id], ["Speaker 2", ""], ["Speaker 2", ""]]);
+    assert.ok(listNotifications(t.player.id).some((note) => note.kind === "voice_print_kept"), "the player learns the table keeps a print of their voice");
+    // The last: the story goes ahead, and the samples are gone.
+    await t.send(t.world.owner, "PATCH", "campaigns/[campaignId]/session-uploads/[uploadId]", { body: { voices: { 2: { kind: "gm", label: "GM" } } }, params: { uploadId: id } });
+    const done = await settled(id);
+    assert.equal(done.status, "done", done.error);
+    assert.deepEqual(transcript.listSessionLines(t.world.campaignId, done.sessionNumber).map((line) => line.speaker), ["Tobin", "GM", "GM"]);
+    t.world.signIn(t.world.owner);
+    const gone = await route.GET(new Request("http://test/"), { params: Promise.resolve({ campaignId: t.world.campaignId, uploadId: id, voice: "1" }) });
+    assert.equal(gone.status, 404, "every voice named: their samples have done their work");
+    const kept = voicePrints.listKeptPrints(t.world.campaignId);
+    assert.deepEqual(kept.map((entry) => entry.owner).sort(), [`member:${t.player.id}`, `member:${t.world.owner.id}`], "the GM seat's print is kept under the GM's own account");
+
+    // The next session, voices the other way round: both are recognised,
+    // so nobody is asked and the story is written straight away.
+    seen.length = 0;
+    registerSpeakerSeparator(standInSeparator({ split: 7, prints: [[0.1, 0.99, 0, 0], [0.99, 0.1, 0, 0]], seen }));
+    const next = await recordedUpload(t, speechAt(20, [[3, 3], [14, 3]]), [t.world.owner.id, t.player.id]);
+    const second = await settled(next);
+    assert.equal(second.status, "done", second.error);
+    assert.deepEqual(transcript.listSessionLines(t.world.campaignId, second.sessionNumber).map((line) => line.speaker), ["GM", "Tobin"]);
+    const nextView = await t.send(t.world.owner, "GET", "campaigns/[campaignId]/session-uploads/[uploadId]", { params: { uploadId: next } });
+    assert.deepEqual(nextView.json.upload.voices.map((voice) => [voice.guess?.choice.label, voice.choice]), [["GM", null], ["Tobin", null]], "shown as guesses the GM can correct");
+    // A close guess is learnt from too.
+    assert.equal(voicePrints.listKeptPrints(t.world.campaignId).length, 4);
+
+    // The GM corrects a guess after the fact: the lines follow, the print moves.
+    await t.send(t.world.owner, "PATCH", "campaigns/[campaignId]/session-uploads/[uploadId]", { body: { voices: { 2: { kind: "guest", label: "Guest" } } }, params: { uploadId: next } });
+    assert.deepEqual(transcript.listSessionLines(t.world.campaignId, second.sessionNumber).map((line) => line.speaker), ["GM", "Guest"]);
+    assert.equal(voicePrints.listKeptPrints(t.world.campaignId).length, 3, "a guest keeps no print");
+
+    // The player forgets their print; another player may not forget the GM's.
+    const mine = await t.send(t.player, "GET", "campaigns/[campaignId]/voice-print");
+    assert.equal(mine.json.sessions, 1);
+    const otherForget = await t.send(t.player, "DELETE", "campaigns/[campaignId]/voice-print", { body: { userId: t.world.owner.id } });
+    assert.equal(otherForget.status, 403);
+    const forgot = await t.send(t.player, "DELETE", "campaigns/[campaignId]/voice-print", { body: {} });
+    assert.equal(forgot.json.forgotten, 1);
+    assert.ok(!voicePrints.listKeptPrints(t.world.campaignId).some((entry) => entry.owner === `member:${t.player.id}`));
+  } finally {
+    registerSpeakerSeparator(undefined);
+  }
+});
+
+await test("a GM who would rather not name the voices writes the story without them, and can still name them later", async () => {
+  const { registerSpeakerSeparator } = await import("../src/lib/session-upload/separation.ts");
+  registerSpeakerSeparator(standInSeparator({ split: 7, prints: [[1, 0, 0, 0], [0, 1, 0, 0]] }));
   try {
     const t = await table({ human: true });
     t.model.script([reply({ text: "Two voices argued at the gate." })]);
-    const upload = uploads.createUpload({ campaignId: t.world.campaignId, createdBy: t.world.owner.id, kind: "record", status: "queued", playedAt: new Date().toISOString(), attendees: [], files: [{ name: "Recording", stored: "recording.pcm", bytes: 0, track: "", seconds: null }] });
-    const { writePiece } = await import("../src/lib/session-upload/storage.ts");
-    const samples = speechAt(20, [[1, 3], [10, 3]]);
-    const pcm = new Int16Array(samples.map((value) => Math.round(value * 0x7fff)));
-    await writePiece(upload.id, "recording.pcm", 0, new Uint8Array(pcm.buffer));
-    kickUploadJobs();
-    const done = await settled(upload.id);
+    const id = await recordedUpload(t, speechAt(20, [[1, 3], [10, 3]]));
+    await reaches(id, "waiting");
+    const wrote = await t.send(t.world.owner, "POST", "campaigns/[campaignId]/session-uploads/[uploadId]", { body: { action: "write" }, params: { uploadId: id } });
+    assert.equal(wrote.status, 200, JSON.stringify(wrote.json));
+    const done = await settled(id);
     assert.equal(done.status, "done", done.error);
-    assert.deepEqual(seen, [{ audio: true, lines: 2 }], "the separator ran once, with the audio still on disk");
     assert.deepEqual(transcript.listSessionLines(t.world.campaignId, done.sessionNumber).map((line) => line.speaker), ["Speaker 1", "Speaker 2"]);
+    await t.send(t.world.owner, "PATCH", "campaigns/[campaignId]/session-uploads/[uploadId]", { body: { voices: { 2: { kind: "member", userId: t.player.id, label: "Tobin" } } }, params: { uploadId: id } });
+    assert.deepEqual(transcript.listSessionLines(t.world.campaignId, done.sessionNumber).map((line) => line.speaker), ["Speaker 1", "Tobin"]);
+    // A line the GM moved by hand stays where it was put when its voice is named.
+    const [firstLine] = transcript.listSessionLines(t.world.campaignId, done.sessionNumber);
+    await t.send(t.world.owner, "PATCH", "campaigns/[campaignId]/session-uploads/[uploadId]/lines", { body: { ids: [firstLine.id], speaker: { label: "Tobin", userId: t.player.id } }, params: { uploadId: id } });
+    await t.send(t.world.owner, "PATCH", "campaigns/[campaignId]/session-uploads/[uploadId]", { body: { voices: { 1: { kind: "gm", label: "GM" } } }, params: { uploadId: id } });
+    assert.equal(transcript.listSessionLines(t.world.campaignId, done.sessionNumber)[0].speaker, "Tobin");
   } finally {
     registerSpeakerSeparator(undefined);
   }

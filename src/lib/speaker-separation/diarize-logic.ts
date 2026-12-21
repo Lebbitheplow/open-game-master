@@ -42,7 +42,9 @@ export type SeparationTuning = {
   minTurnSeconds: number;
   minGapSeconds: number;
   // A person heard for less than this in the whole session is folded into
-  // the nearest other: a cough or a passing voice, not a player.
+  // the nearest other: a cough or a passing voice, not a player. A short
+  // recording asks less (2% of its length, at least two seconds), so a
+  // half-minute take still has its people.
   minPersonSeconds: number;
   clustering: Partial<ClusterOptions>;
 };
@@ -252,9 +254,10 @@ export function separate(windows: WindowResult[], totalSamples: number, tuning: 
     }
     return { best, bestScore };
   };
-  const small = live().filter((p) => seconds[p] < tuning.minPersonSeconds).sort((a, b) => seconds[a] - seconds[b]);
+  const minPerson = Math.min(tuning.minPersonSeconds, Math.max(2, (0.02 * totalSamples) / RATE));
+  const small = live().filter((p) => seconds[p] < minPerson).sort((a, b) => seconds[a] - seconds[b]);
   for (const p of small) {
-    const big = live().filter((q) => seconds[q] >= tuning.minPersonSeconds);
+    const big = live().filter((q) => seconds[q] >= minPerson);
     if (!big.length) break;
     fold(p, closest(p, big).best);
   }
