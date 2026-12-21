@@ -349,8 +349,3 @@ export function filterEntries<T extends Pick<CodexEntry, "kind" | "name" | "alia
     return [entry.name, entry.subtitle, ...(entry.aliases ?? [])].some((text) => searchKey(text).includes(wanted));
   });
 }
-
-// "Session 4" or "Chapter 4", as dictionary keys the panel words.
-export function spanLabelKey(unit: CodexUnit): string {
-  return unit === "session" ? "Session {n}" : "Chapter {n}";
-}
