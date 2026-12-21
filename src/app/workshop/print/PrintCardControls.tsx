@@ -72,17 +72,17 @@ export function PrintCardControls({ card, testId = "print-card", printLabel }: {
           size="sm"
           value={size}
           onChange={setSize}
-          optionClassName="min-h-[40px] sm:min-h-0"
+          optionClassName="min-h-10 sm:min-h-0"
           options={[
             { value: "page", label: t("Full page") },
             { value: "half", label: t("Half page") },
           ]}
         />
-        <button type="button" disabled={busy !== null} onClick={() => void make("pdf")} className={cn(ui.btnSmall, "motion-press min-h-[40px] gap-1.5")} data-testid={`${testId}-pdf`}>
+        <button type="button" disabled={busy !== null} onClick={() => void make("pdf")} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid={`${testId}-pdf`}>
           {busy === "pdf" ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : <Printer className="size-3.5" aria-hidden="true" />}
           {printLabel ?? t("Print card")}
         </button>
-        <button type="button" disabled={busy !== null} onClick={() => void make("png")} className={cn(ui.btnSmall, "motion-press min-h-[40px] gap-1.5")} data-testid={`${testId}-png`}>
+        <button type="button" disabled={busy !== null} onClick={() => void make("png")} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid={`${testId}-png`}>
           {busy === "png" ? <Loader2 className="size-3.5 animate-spin" aria-hidden="true" /> : <ImageDown className="size-3.5" aria-hidden="true" />}
           {t("Save as picture")}
         </button>

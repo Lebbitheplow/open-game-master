@@ -229,6 +229,9 @@ export default {
       check(/sells charms/.test(previewWords) && !/lighthouse|sea hag|second visit/.test(previewWords), `the preview holds only the players' words (${previewWords.slice(0, 160)})`);
       const show = page.locator('[data-testid="handout-show"]').locator("visible=true").first();
       await eventually(() => show.isVisible(), { label: "Show this now at a table" });
+      // Measured once the dialog has finished opening: it grows in from a
+      // little smaller, and a box read mid-way is that much short.
+      await untilStill(page);
       const showBox = await show.boundingBox();
       check(showBox && showBox.height >= 40, `Show this now is a finger's size (${JSON.stringify(showBox)})`);
       for (const id of ["handout-print-pdf", "handout-print-png"]) {
