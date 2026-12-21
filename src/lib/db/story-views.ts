@@ -1,4 +1,5 @@
 import { listLocations } from "@/lib/db/locations";
+import { byName } from "@/lib/language/text-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { listFactions } from "@/lib/db/factions";
 import { listHomebrew } from "@/lib/db/homebrew";
@@ -114,7 +115,7 @@ export function clockAttachOptions(campaign: Pick<Campaign, "id" | "kind">): Clo
         : listQuests(campaign.id).map((quest) => ({ id: quest.id, name: quest.title })),
     place: listLocations(campaign.id)
       .map((location) => ({ id: location.id, name: location.name }))
-      .sort((one, other) => one.name.localeCompare(other.name)),
+      .sort(byName),
   };
 }
 

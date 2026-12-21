@@ -1,5 +1,6 @@
 import { stripReasoningArtifacts } from "../story-prompt.ts";
 import { readPlaceStateKind, type PlaceStateKind } from "../world/place-state-logic.ts";
+import { textKey } from "../language/text-logic.ts";
 
 // Pure world-arc logic, kept free of alias imports so node test scripts
 // (scripts/test-world-arcs.mjs) can load it directly.
@@ -98,7 +99,7 @@ export function normalizeRungPlaces(raw: unknown, rungCount: number): RungPlace[
     const reveal = record.reveal === true;
     if (!place || !Number.isFinite(rung) || rung < 0 || rung >= rungCount || (!state && !reveal)) continue;
     // One effect per place per rung: the first wins.
-    if (out.some((existing) => existing.rung === rung && existing.place.toLowerCase() === place.toLowerCase())) continue;
+    if (out.some((existing) => existing.rung === rung && textKey(existing.place) === textKey(place))) continue;
     out.push({ rung, place, state, faction: str(record.faction, NAME_CAP), reveal });
     if (out.length >= MAX_RUNG_PLACES) break;
   }
