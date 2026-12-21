@@ -34,10 +34,15 @@
     "lib/dm/mt-srd-rogue.ts": [2,"quoted: Stroke of Luck's answer names the check it turns"],
     "lib/dm/persons-record.ts": [1,"copied: onto the line a person's turn posts for its rolls"],
     "lib/dm/prompt.ts": [2,"quoted: the recent rolls in GAME STATE"],
+    "lib/dm/session-recap-material.ts": [1,"quoted: a roll that mattered, said without its numbers in its roller's own session recap (session-recap-logic.ts rollWorthALine)"],
     "lib/roll-labels.ts": [2,"shown: existing card/toast/chronicle detail reader, plus a copy into the exact human-GM system-note prefix reconstructed from its complete rollIds; structured parts supply read labels, no roll prose is used for engine facts."],
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/session-recap-logic.ts#re-word": [["english-source",6,"the three headings the recap prompts ask the model to keep in English whatever language it writes (partyRecapSystem, seatRecapSystem), and the bracketed game markers ODM's own prompts use; ODM's own format"]],
+    "lib/dm/session-recap-logic.ts#str-eq": [["key",9,"a fact's knownBy, a roll's kind and crit, an arc's status, a quest's visibility, a session event's type: stored values and the engine's own vocabulary"]],
+    "lib/db/session-recaps.ts#str-eq": [["key",2,"a recap's stored source, model or record"]],
+    "app/campaigns/[campaignId]/SessionsPanel.tsx#str-eq": [["key",2,"a recap's stored status and the action busy, fixed choices"]],
     "lib/schemas/request-problem-logic.ts#[a-z]": [["key",2,"a schema field's own camelCase key split into words for a refusal; never a person's text"]],
     "lib/schemas/request-problem-logic.ts#str-key": [["key",1,"a schema field's own key read in the table of the sheet's words for it"]],
     "lib/schemas/request-problem-logic.ts#toLowerCase": [["display",1,"a schema field's own key (featChoices) put in words for a refusal, shown, never compared"]],
@@ -982,7 +987,7 @@
       ]
     ],
     "components/HelpParts.tsx#toLowerCase": [["key",1,"anchor id from a help title"]],
-    "components/NotificationBell.tsx#re-word": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "components/NotificationBell.tsx#re-word": [["key",6,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/NotificationBell.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/ServerAddressButton.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "components/VoiceMixer.tsx#str-eq": [["key",1,"Enter key in the favourite name field"]],
@@ -1500,7 +1505,7 @@
     "lib/db/core.ts#re-word": [["key",4,"SQL column names, types, DDL, provider ids and NODE_ENV values"]],
     "lib/db/core.ts#str-eq": [["key",3,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"the stored dmMode values and seat user ids (companion command backfill)"],["key",1,"the columns a migration looks for (pdf_import_pages.runs)"]],
     "lib/db/core.ts#str-includes": [["key",5,"SQL column names, types, DDL, provider ids and NODE_ENV values"]],
-    "lib/db/core.ts#str-list": [["key",30,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"SQL column names for the NPC and enemy race and gender columns"],["key",1,"the SQL column for Cosmic Omen's omen"]],
+    "lib/db/core.ts#str-list": [["key",31,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"SQL column names for the NPC and enemy race and gender columns"],["key",1,"the SQL column for Cosmic Omen's omen"]],
     "lib/db/core.ts#toLowerCase": [["key",1,"class slug"]],
     "lib/db/creation-rolls.ts#LIKE": [["key",1,"class id, roll scope"]],
     "lib/db/creation-rolls.ts#toLowerCase": [["key",1,"class id, roll scope"]],

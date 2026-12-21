@@ -7,6 +7,7 @@
 
 import { clipLine, estimateTokens } from "./context-budget.ts";
 import { SAID_IS_NOT_SHOWN, factVisibleTo, type FactKnownBy } from "./fact-logic.ts";
+import { phraseOffsets } from "../language/text-logic.ts";
 
 // ---- the shape ----
 
@@ -363,7 +364,7 @@ export type ScopedFact = { subject: string; fact: string; knownBy: FactKnownBy; 
 // "Old Mara: she keeps the ferry", but not "Old Mara: Old Mara keeps the ferry".
 function factLine(fact: ScopedFact): string {
   const subject = fact.subject.trim();
-  return subject && !fact.fact.toLowerCase().startsWith(subject.toLowerCase()) ? `${subject}: ${fact.fact}` : fact.fact;
+  return subject && phraseOffsets(fact.fact, subject)[0] !== 0 ? `${subject}: ${fact.fact}` : fact.fact;
 }
 
 function inSpan(fact: ScopedFact, span: { fromSeq: number; toSeq: number }): boolean {

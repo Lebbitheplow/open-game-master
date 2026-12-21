@@ -27,7 +27,9 @@ import { rollWorthALine, type ScopedFact, type SessionEventRow, type SessionSpan
 // secrets only for the GM's track.
 
 export type SessionMaterial = {
-  lines: Array<{ seq: number; text: string }>;
+  // characterId: the character a line was written as, "" for the GM's and
+  // what was said aloud.
+  lines: Array<{ seq: number; text: string; characterId: string }>;
   narration: string[];
   chapters: ReturnType<typeof listChapters>;
   facts: ScopedFact[];
@@ -69,13 +71,17 @@ export function gatherSession(campaign: Campaign, span: SessionSpan): SessionMat
   const messages = hiddenFromSeat(campaignId, false, listMessagesInSeqRange(campaignId, span.fromSeq, span.toSeq));
   const names = sheetNamesById(campaignId);
   const story = messages.filter((message) => message.authorType !== "system" && !message.content.startsWith("(ooc)"));
-  const lines = story.map((message) => ({ seq: message.seq, text: `${transcriptSpeaker(message, names)}: ${message.content.replace(/\s+/g, " ").trim()}` }));
+  const lines = story.map((message) => ({
+    seq: message.seq,
+    text: `${transcriptSpeaker(message, names)}: ${message.content.replace(/\s+/g, " ").trim()}`,
+    characterId: message.characterId ?? "",
+  }));
   // A table that plays aloud (or N1's uploaded recording) has its words in
   // the voice transcript: read after the typed lines, as chapter close does.
   const heard = listTranscriptSince(campaignId, span.startedAt || "1970", 800).filter((line) => !span.endedAt || line.startedAt <= span.endedAt);
   const spoken = heard.length ? renderTranscript(heard, 40_000) : "";
   if (spoken) {
-    lines.push(...spoken.split("\n").filter(Boolean).map((text) => ({ seq: span.toSeq, text: `(said aloud) ${text}` })));
+    lines.push(...spoken.split("\n").filter(Boolean).map((text) => ({ seq: span.toSeq, text: `(said aloud) ${text}`, characterId: "" })));
   }
   const narration = story.filter((message) => message.authorType === "dm").map((message) => message.content.trim()).filter(Boolean);
 
@@ -146,8 +152,8 @@ function rollsInSpan(campaignId: string, span: SessionSpan) {
 // rolled for itself), the whispers it sent and received, and the facts its
 // character learned apart from the party. Never a GM secret, never another
 // seat's whisper.
-export function seatMaterial(campaignId: string, seat: Attendee, span: SessionSpan, lines: Array<{ seq: number; text: string }>) {
-  const own = lines.filter((line) => line.text.startsWith(`${seat.characterName}:`)).map((line) => line.text);
+export function seatMaterial(campaignId: string, seat: Attendee, span: SessionSpan, lines: SessionMaterial["lines"]) {
+  const own = lines.filter((line) => line.characterId === seat.characterId).map((line) => line.text);
   const deeds = deedsInSpan(campaignId, span)
     .filter((deed) => deed.characterId === seat.characterId)
     .map((deed) => deed.summary.trim())

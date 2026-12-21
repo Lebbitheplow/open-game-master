@@ -10,6 +10,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { replaceAddress } from "@/lib/navigation";
 import { sessionLength } from "@/lib/dm/session-recap-logic";
 import { splitByLinks, type RecapLink } from "@/lib/dm/session-recap-links-logic";
+import { textKey } from "@/lib/language/text-logic";
 import { KitButton, panelField } from "./PanelKit";
 import { OPEN_RECAP_EVENT, RECAPS_CHANGED_EVENT, markRecapRead, recapAction, sessionDate, type RecapView } from "./session-recaps-client";
 
@@ -333,14 +334,14 @@ function Linked({ text, links }: { text: string; links: RecapLink[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const t = useT();
   if (!links.length) return <>{text}</>;
-  const byName = new Map(links.map((link) => [link.name.toLowerCase(), link]));
-  const shown = open ? byName.get(open.toLowerCase()) : undefined;
+  const byName = new Map(links.map((link) => [textKey(link.name), link]));
+  const shown = open ? byName.get(textKey(open)) : undefined;
   return (
     <>
       {splitByLinks(text, links.map((link) => link.name)).map((part, index) => {
-        const link = part.link ? byName.get(part.link.toLowerCase()) : undefined;
+        const link = part.link ? byName.get(textKey(part.link)) : undefined;
         if (!link) return <Fragment key={index}>{part.text}</Fragment>;
-        const on = open?.toLowerCase() === link.name.toLowerCase();
+        const on = open !== null && textKey(open) === textKey(link.name);
         return (
           <button
             key={index}
