@@ -128,6 +128,17 @@ export default {
       try {
         const signed = await gm.post(`${base}/api/auth/login`, { data: { username: ids.player, password: ids.password } });
         check(signed.ok(), "the GM signed in");
+        // The table has a GM of its own: the card waits for them, and "Resolve
+        // as played" runs it through the engine as it was sent.
+        const waiting = await eventually(
+          async () => {
+            const data = await (await gm.get(`${base}/api/campaigns/${table.id}/messages?limit=40`)).json();
+            return (data.messages ?? []).find((message) => /Searing Lash/.test(message.content ?? "") && !message.cardResolvedAt) ?? null;
+          },
+          { timeoutMs: 30_000, label: "the card waiting for the GM" },
+        );
+        const resolved = await gm.post(`${base}/api/campaigns/${table.id}/dm/resolve-card`, { data: { messageId: waiting.id } });
+        check(resolved.ok(), `Resolve as played answered ${resolved.status()}: ${(await resolved.text()).slice(0, 300)}`);
         await eventually(
           async () => {
             const snapshot = await (await gm.get(`${base}/api/campaigns/${table.id}`)).json();
