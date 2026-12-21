@@ -201,7 +201,7 @@ function AddSessionContent({
       {dragging ? (
         <div
           aria-hidden="true"
-          className="live-in pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl border-2 border-dashed border-amber-400/70 bg-stone-950/85 font-display text-sm tracking-wide text-amber-100"
+          className="live-in pointer-events-none absolute -inset-2 z-10 flex items-center justify-center rounded-xl border-2 border-dashed border-amber-400/70 bg-stone-950/85 font-display text-sm tracking-wide text-amber-100"
         >
           {t("Drop the recording to upload it")}
         </div>
