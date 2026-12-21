@@ -23,6 +23,8 @@ const { foundryId } = await import("../src/lib/entry-export/foundry-common-logic
 const { tagRolls } = await import("../src/lib/entry-export/fivetools-export-logic.ts");
 const { toYaml } = await import("../src/lib/entry-export/yaml-write-logic.ts");
 const { crc32 } = await import("../src/lib/entry-export/zip-write-logic.ts");
+const { exportEntriesOf, entryStatus } = await import("../src/lib/entry-export/shelf-entries-logic.ts");
+const { draftToData } = await import("../src/lib/bestiary/monster-draft.ts");
 
 let passed = 0;
 function test(name, fn) {
@@ -418,6 +420,23 @@ test("Two entries of the same name land as two files.", () => {
   const twin = { ...own, id: "m2" };
   const names = runExport("fantasy-statblocks", [own, twin], context).files.map((file) => file.name);
   assert.deepEqual(names, ["ember_hound.yaml", "ember_hound-2.yaml"]);
+});
+
+test("The shelf as the dialog lists it: creatures rebuilt from their stored block, kinds no format holds left off, each with what the format picked says of it.", () => {
+  const rows = [
+    { id: "b1", kind: "background", name: "Ash Walker", data: { desc: "x" } },
+    { id: "s1", kind: "spell", name: "Cinder Burst", data: spell.data },
+    { id: "m1", kind: "monster", name: "Ember Hound", data: draftToData(hound, "A hound.") },
+    { id: "s2", kind: "spell", name: "Borrowed Spark", data: { desc: "x", provenance: importedProvenance({ format: "pasted text" }) } },
+    { id: "f1", kind: "feat", name: "Kindled Heart", data: { desc: "x", provenance: draftedProvenance() } },
+  ];
+  const listed = exportEntriesOf(rows);
+  assert.deepEqual(listed.map((entry) => entry.name), ["Ember Hound", "Borrowed Spark", "Cinder Burst", "Kindled Heart"]);
+  assert.equal(listed[0].monster.stats.ac, 14);
+  assert.deepEqual(entryStatus(listed[0], "homebrewery"), { state: "ready", ai: false, srd: false });
+  assert.equal(entryStatus(listed[1], "5etools").state, "refused");
+  assert.equal(entryStatus(listed[2], "fantasy-statblocks").state, "elsewhere");
+  assert.deepEqual(entryStatus(listed[3], "foundry"), { state: "ready", ai: true, srd: false });
 });
 
 console.log(`test-entry-export: ${passed} passed`);
