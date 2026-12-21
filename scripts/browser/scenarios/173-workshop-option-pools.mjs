@@ -83,7 +83,7 @@ export default {
       check(/"Trick: Feint"/.test(await pool.innerText()), "the noun's hint shows how a pick reads on a sheet");
       // Gut Punch, the row just added, is open: it needs level 5.
       const punch = pool.locator('[data-pool-option="gut-punch"]');
-      const level = punch.getByLabel("Class level it needs");
+      const level = punch.getByLabel("Class level it needs", { exact: true });
       await eventually(() => level.isVisible(), { timeoutMs: 10_000, label: "Gut Punch's level prerequisite" });
       await level.fill("5");
       await level.press("Tab");
@@ -157,6 +157,9 @@ export default {
       const startFresh = page.locator(`${root}button`).filter({ hasText: /^Start fresh$/ }).locator("visible=true");
       if (await startFresh.count()) await t.tap(startFresh.first());
       await page.locator(`${root}section[data-active] [data-builder-target="class"]`).locator("visible=true").first().waitFor({ state: "visible", timeout: 30_000 });
+      const search = page.locator(`${root}section[data-active]`).getByPlaceholder(/^Search \d+ classes/).locator("visible=true").first();
+      await eventually(() => search.count(), { timeoutMs: 20_000, label: "the class search" });
+      await search.fill(className);
       const card = page.locator(`${root}section[data-active] .creator-card`).filter({ hasText: className }).locator("visible=true").first();
       await eventually(() => card.count(), { timeoutMs: 20_000, label: "the workshop class card" });
       await t.tap(card);
