@@ -15,11 +15,11 @@
 // at a time: a four-hour session never sits whole in memory. Each piece is
 // small, so the server's other requests are never kept waiting long.
 
-import { spawn } from "node:child_process";
 import { createReadStream, openAsBlob } from "node:fs";
 import { open, stat } from "node:fs/promises";
 import { sniffAudioFormat, type AudioFormat } from "./audio-format-logic.ts";
 import { decoderExports, libavModuleUrl, type DecoderPack } from "./decoder-assets.ts";
+import { decodeFfmpeg, ffmpegAvailable } from "./decode-ffmpeg.ts";
 import { adtsHeader, Mp4Error, readAacTrack, splitAdtsFrames, type ReadAt } from "./mp4-logic.ts";
 import { MonoResampler, TARGET_RATE } from "./resample-logic.ts";
 import { extrapolatedSeconds, flacSeconds, oggSeconds } from "./stream-info-logic.ts";
@@ -450,56 +450,7 @@ async function* decodeAdts(file: string, info: RecordingInfo, progress: Progress
   yield* decodeAacFrames(batches(), info, progress);
 }
 
-declare global {
-  var __odmFfmpegFound: Promise<boolean> | undefined;
-}
-
-// Whether the host has an ffmpeg program. Asked once per run of the server.
-export function ffmpegAvailable(): Promise<boolean> {
-  return (globalThis.__odmFfmpegFound ??= new Promise((resolve) => {
-    try {
-      const child = spawn("ffmpeg", ["-hide_banner", "-version"], { stdio: "ignore", windowsHide: true });
-      child.on("error", () => resolve(false));
-      child.on("exit", (code) => resolve(code === 0));
-    } catch {
-      resolve(false);
-    }
-  }));
-}
-
-async function* decodeFfmpeg(file: string, progress: Progress): AsyncGenerator<Float32Array> {
-  const child = spawn("ffmpeg", ["-v", "error", "-nostdin", "-i", file, "-vn", "-f", "f32le", "-ac", "1", "-ar", String(TARGET_RATE), "pipe:1"], {
-    stdio: ["ignore", "pipe", "pipe"],
-    windowsHide: true,
-  });
-  let errors = "";
-  child.stderr.on("data", (chunk: Buffer) => {
-    errors = (errors + chunk.toString()).slice(-400);
-  });
-  const done = new Promise<number>((resolve) => child.on("close", (code) => resolve(code ?? 1)));
-  let carry = new Uint8Array(0);
-  try {
-    for await (const piece of child.stdout) {
-      if (progress.signal?.aborted) {
-        child.kill();
-        throw new DecodeError("cancelled");
-      }
-      const bytes = joinBytes(carry, piece as Buffer);
-      const whole = bytes.length - (bytes.length % 4);
-      carry = bytes.slice(whole);
-      const copy = bytes.slice(0, whole);
-      yield new Float32Array(copy.buffer, copy.byteOffset, whole / 4);
-    }
-  } finally {
-    if (child.exitCode === null) child.kill();
-  }
-  if ((await done) !== 0) {
-    console.error(`[session-upload] ffmpeg could not read a recording: ${errors.trim()}`);
-    throw new DecodeError("The recording could not be read. Send an MP3, M4A, WAV, OGG, OPUS, WEBM or FLAC file.");
-  }
-}
-
-function joinBytes(carry: Uint8Array, piece: Uint8Array): Uint8Array {
+export function joinBytes(carry: Uint8Array, piece: Uint8Array): Uint8Array {
   if (!carry.length) return new Uint8Array(piece.buffer, piece.byteOffset, piece.byteLength);
   const joined = new Uint8Array(carry.length + piece.length);
   joined.set(carry);

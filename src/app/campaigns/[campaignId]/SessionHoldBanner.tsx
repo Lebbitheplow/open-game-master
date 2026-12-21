@@ -25,6 +25,9 @@ export type SessionControl = {
   next: number;
   onEnd: () => void;
   onStart: () => void;
+  // Add a session played elsewhere (src/lib/session-upload), for whoever
+  // keeps the story's record; absent for everyone else.
+  onAdd?: () => void;
 };
 
 // Between sessions, shown to every seat (src/lib/dm/session-hold.ts). It
@@ -42,6 +45,7 @@ export function SessionHoldBanner({
   scheduleVersion,
   mayStart,
   onStart,
+  onAddSession,
 }: {
   hold: SessionHold | null;
   campaignId: string;
@@ -51,6 +55,9 @@ export function SessionHoldBanner({
   scheduleVersion: number;
   mayStart: boolean;
   onStart: () => Promise<void>;
+  // A table that played elsewhere brings that session in from here, where
+  // it waits between sessions.
+  onAddSession?: () => void;
 }) {
   const [top, setTop] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
@@ -127,6 +134,11 @@ export function SessionHoldBanner({
               >
                 {t("Next session", { context: "session.hold.next" })}
               </button>
+              {onAddSession ? (
+                <button type="button" onClick={onAddSession} className={bannerButtonClass(false)} data-session-add="">
+                  {t("Add a session")}
+                </button>
+              ) : null}
               {mayStart ? (
                 <button
                   type="button"

@@ -363,3 +363,11 @@ export function isLikelyHallucination(text: string, seconds: number): boolean {
 export function isPerSpeaker(files: UploadFile[]): boolean {
   return files.length > 1 || files.some((file) => file.track !== "");
 }
+
+// A running recording's clock: "1:12:05".
+export function timerWords(seconds: number): string {
+  const total = Math.max(0, Math.floor(seconds));
+  const hours = Math.floor(total / 3600);
+  const minutes = Math.floor((total % 3600) / 60);
+  return `${hours}:${String(minutes).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}

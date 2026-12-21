@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { D20Spinner } from "@/components/ui/D20Spinner";
 import type { CampaignMember } from "@/lib/campaign-types";
@@ -98,6 +98,7 @@ export function MessageList({
   hidden = false,
   departing = NO_DEPARTING,
   goneRefreshKey = 0,
+  empty,
 }: {
   messages: CampaignMessage[];
   hidden?: boolean;
@@ -141,6 +142,9 @@ export function MessageList({
   onSelectVariant?: (message: CampaignMessage, index: number) => void;
   // A shop's "is open" line opens the Market on that shop.
   onBrowseShop?: (shopId: string) => void;
+  // What the chronicle says before anything is in it (a campaign whose
+  // sessions are played elsewhere and brought in, FirstSessionCard).
+  empty?: ReactNode;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const nearBottomRef = useRef(true);
@@ -384,6 +388,7 @@ export function MessageList({
   return (
     <div ref={containerRef} hidden={hidden} onScroll={handleScroll} className="session-transcript flex-1 overflow-y-auto">
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-6 sm:px-6">
+      {empty && dmStatus === "idle" && !messages.some((message) => message.authorType !== "system") ? empty : null}
       {messages.flatMap((message, index) => [
         ...(index === draftAt ? [draftBubble] : []),
         <MessageItem
