@@ -73,7 +73,12 @@ export function SessionUploadStrip({ campaignId }: { campaignId: string }) {
           className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-stone-700/60 bg-stone-900/60 px-3 text-[12px] text-stone-300 hover:border-amber-500/50 hover:text-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 sm:min-h-8"
         >
           <Loader2 aria-hidden="true" className="size-3.5 animate-spin text-amber-400/80" />
-          {upload.status === "queued" ? t("A session waits its turn") : t("Bringing a session in: {percent}%", { percent: Math.round(progressFraction(upload) * 100) })}
+          {upload.status === "queued"
+            ? t("A session waits its turn")
+            : upload.unnamed
+              ? // Its voices are told apart: they can be named while it is written down.
+                t("Bringing a session in: {percent}%. Say who is speaking", { percent: Math.round(progressFraction(upload) * 100) })
+              : t("Bringing a session in: {percent}%", { percent: Math.round(progressFraction(upload) * 100) })}
         </button>
       ))}
       {waiting.map((upload) => (
