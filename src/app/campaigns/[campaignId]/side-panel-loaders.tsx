@@ -8,6 +8,7 @@ import { preloadable } from "@/lib/preloadable";
 // panel already here and draws it at once (src/lib/preloadable.tsx).
 
 export const panels = {
+  CodexPanel: preloadable(() => import("@/app/campaigns/[campaignId]/CodexPanel").then((module) => module.CodexPanel)),
   FactionsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/FactionsPanel").then((module) => module.FactionsPanel)),
   MarketPanel: preloadable(() => import("@/app/campaigns/[campaignId]/MarketPanel").then((module) => module.MarketPanel)),
   DmConsolePanel: preloadable(() => import("@/app/campaigns/[campaignId]/DmConsolePanel").then((module) => module.DmConsolePanel)),

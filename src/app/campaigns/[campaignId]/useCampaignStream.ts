@@ -293,6 +293,9 @@ export type CampaignState = {
   // Bumped on lore_updated (a secret revealed to the party, WF-10), so the
   // lore list reads itself again for this seat.
   loreVersion: number;
+  // Bumped on codex_updated (a GM pinned or hid an entry), so the Codex
+  // reads itself again (notes wave C1).
+  codexVersion: number;
   // Bumped on realms_updated (issue 1352): a realm or a crossing was made,
   // changed or removed, so the map's switcher and the area list read again.
   realmsVersion: number;
@@ -467,6 +470,7 @@ const initialState: CampaignState = {
   factionsVersion: 0,
   worldVersion: 0,
   loreVersion: 0,
+  codexVersion: 0,
   realmsVersion: 0,
   regionVersions: {},
   shopsVersion: 0,
@@ -908,6 +912,9 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           return next;
         case "lore_updated":
           next.loreVersion = state.loreVersion + 1;
+          return next;
+        case "codex_updated":
+          next.codexVersion = state.codexVersion + 1;
           return next;
         case "realms_updated":
           next.realmsVersion = state.realmsVersion + 1;
@@ -1413,6 +1420,12 @@ const EPHEMERAL_EVENTS = [
   // Lore the table reads changed (a secret revealed to the party).
   // Contentless, to every seat: each lore list asks for its own view.
   "lore_updated",
+  // A GM pinned or hid a codex entry (notes wave C1). Contentless: each seat
+  // reads its own codex.
+  "codex_updated",
+  // A rename everywhere rewrote the record (src/lib/codex/rename.ts): the
+  // snapshot is read again (reloadsSnapshot).
+  "names_rewritten",
   // A realm's region map changed ({ realmId }), or the realms and crossings
   // did (issue 1352). Contentless: each seat reads its own view of the map.
   "region_updated",
@@ -1485,12 +1498,13 @@ export function refreshesEncounter(eventType: string, enemyNumbers: boolean): bo
 
 // Events the stream cannot apply by itself, after which the snapshot is read
 // again. A rewind and imported prep change more rows than an event carries.
+// A rename everywhere rewrote past messages, chapters and places in place.
 // A seat change and a new party lead change what each seat may see and do:
 // the caps come from the seats (src/lib/dm/viewer.ts viewerCaps) and only
 // the snapshot route works them out per seat, so the seat that gains the
 // DM's tools and the seat that loses them both read it again (audit WA-11).
 export function reloadsSnapshot(eventType: string, payload: unknown): boolean {
-  if (eventType === "campaign_rewound" || eventType === "prep_imported" || eventType === "dm_seat_changed") {
+  if (eventType === "campaign_rewound" || eventType === "prep_imported" || eventType === "dm_seat_changed" || eventType === "names_rewritten") {
     return true;
   }
   return eventType === "campaign_updated" && typeof (payload as { leadUserId?: unknown } | null)?.leadUserId === "string";

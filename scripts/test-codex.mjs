@@ -205,7 +205,7 @@ const say = (authorType, content, extra = {}) =>
   messages.insertCampaignMessage({ campaignId, seq: campaigns.allocateSeq(campaignId), authorType, content, ...extra });
 
 const inn = locations.upsertCurrentLocation({ campaignId, name: "The Gilded Goose" });
-const vault = locations.insertKnownLocation({ campaignId, name: "The Sunken Archive" });
+locations.insertKnownLocation({ campaignId, name: "The Sunken Archive" });
 const marla = npcs.upsertNpc({ campaignId, name: "Marla Venn", trait: "a fence for the cult" });
 const secret = npcs.upsertNpc({ campaignId, name: "Oswin Grey" });
 getDatabase().prepare(`UPDATE npcs SET heard_at = ? WHERE id = ?`).run(new Date().toISOString(), marla.id);
