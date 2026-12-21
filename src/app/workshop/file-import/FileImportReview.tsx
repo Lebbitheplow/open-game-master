@@ -219,7 +219,8 @@ export function FileImportReview({ read, fileName, busy, onReady, onCancel }: Pr
           const ready = entries.filter(tickable);
           const on = ready.filter((entry) => ticked.has(entry.id)).length;
           const state = on === 0 ? false : on === ready.length ? true : "mixed";
-          const toCheck = entries.filter((entry) => entry.unread.length || !reviews.get(entry.id)?.ok).length;
+          // Said once the server has answered: one still being checked is not yet something to check.
+          const toCheck = entries.filter((entry) => reviews.has(entry.id) && (entry.unread.length || !reviews.get(entry.id)?.ok)).length;
           const all = shownAll.has(kind) || entries.length <= SHOWN;
           const visible = all ? entries : entries.slice(0, SHOWN);
           return (

@@ -172,7 +172,11 @@ export function ImportBundleButton({
         type="file"
         accept={formats ? FILE_ACCEPT : "application/json,.json"}
         className="hidden"
-        onChange={(event) => void pick(event.target.files?.[0])}
+        onChange={(event) => {
+          void pick(event.target.files?.[0]);
+          // The same file picked again, after a Cancel, is a new pick.
+          event.target.value = "";
+        }}
       />
       <button
         type="button"
