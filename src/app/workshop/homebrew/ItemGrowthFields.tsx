@@ -3,7 +3,7 @@
 import { Plus, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
-import { useT } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 import { RARITIES } from "@/lib/homebrew/gear";
 import { CREATURE_SIZES, CREATURE_TYPES, GROWTH_EVENTS, GROWTH_LIMITS, type GrowthEvent } from "@/lib/homebrew/item-growth";
 import { CRAFT_LIMITS } from "@/lib/homebrew/craft-cost";
@@ -120,13 +120,14 @@ function StageCard({ stage, index, weapon, onChange, onRemove }: { stage: Mech; 
 
 export function GrowthBlock({ data, set }: { data: Data; set: (patch: Data) => void }) {
   const t = useT();
+  const tp = useTp();
   const growth = sub(data.growth);
   const stages = Array.isArray(growth.stages) ? (growth.stages as Mech[]) : [];
   const feeds = Array.isArray(growth.feeds) ? (growth.feeds as Mech[]) : [];
   const put = (patch: Mech) => set({ growth: clean({ ...growth, ...patch }) });
   const putStage = (index: number, patch: Mech) => put({ stages: stages.map((stage, at) => (at === index ? clean({ ...stage, ...patch }) ?? { at: 1 } : stage)) });
   const summary = stages.length
-    ? t("{counter}: {count} stages", { counter: String(growth.counter || t("a counter")), count: stages.length })
+    ? tp("{counter}: {count} stage", "{counter}: {count} stages", { counter: String(growth.counter || t("a counter")), count: stages.length })
     : t("it does not grow");
   return (
     <MechGroup title={t("It grows")} summary={summary} open={stages.length > 0}>

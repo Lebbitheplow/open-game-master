@@ -75,7 +75,8 @@ export default {
       await eventually(() => tile.count(), { timeoutMs: 30_000, label: "the blade on the shelf" });
       await t.tap(tile);
       const editor = page.getByRole("dialog").last();
-      const grows = editor.getByRole("button", { name: /^It grows/ });
+      // "It grows from" is a feed's own picker; the fold's name starts with its counter.
+      const grows = editor.getByRole("button", { name: /^It grows memories/ });
       await eventually(() => grows.isVisible(), { timeoutMs: 20_000, label: "the It grows block" });
       await grows.scrollIntoViewIfNeeded();
       check((await grows.getAttribute("aria-expanded")) === "true", "a growing item's block starts open");
