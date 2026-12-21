@@ -4174,7 +4174,7 @@ const recapReady = {};
           "Tamsin Holt hailed the ferrywoman and asked her price. Old Mara named it: the silver bell from the drowned chapel, and the ferry would stay moored until it was brought.",
         ],
       },
-      gm: { secrets: ["Old Mara: Old Mara drowned the chapel's priest. (the party does not know this)"], arcs: [], quests: [] },
+      gm: { secrets: ["Old Mara drowned the chapel's priest. (the party does not know this)"], arcs: [], quests: [] },
       source: "model",
       attendees,
     });
