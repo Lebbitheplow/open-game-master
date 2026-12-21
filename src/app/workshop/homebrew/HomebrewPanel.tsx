@@ -20,7 +20,6 @@ import { PasteStatBlock } from "@/app/workshop/paste/PasteStatBlock";
 import { parkPaste, takePaste } from "@/app/workshop/paste/handoff";
 import type { PasteKind } from "@/lib/paste-import/paste-logic";
 import type { PastePreview } from "@/lib/paste-import/paste";
-import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { ListTally, sortRows, type RowSort } from "@/app/workshop/ListHead";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { HomebrewEditor } from "@/app/workshop/homebrew/HomebrewEditor";
