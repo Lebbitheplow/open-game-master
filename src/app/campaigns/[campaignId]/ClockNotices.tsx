@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { useT } from "@/lib/locale";
@@ -37,9 +38,16 @@ export function ClockNotices({
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-red-200">{t("\"{name}\" has filled", { name: notice.name })}</p>
             {notice.fills ? <p className="text-xs leading-snug text-stone-300">{notice.fills}</p> : null}
-            <a href={`/campaigns/${campaignId}?panel=story&section=clocks`} className="mt-1 inline-flex min-h-10 items-center text-[11px] text-amber-200 underline">
+            {/* &clock= makes the address this notice's own, so the table
+                switches even when it was opened on the clocks already; the
+                notice has done its job once followed. */}
+            <Link
+              href={`/campaigns/${campaignId}?panel=story&section=clocks&clock=${encodeURIComponent(notice.clockId)}`}
+              onClick={() => onDismiss(notice.clockId)}
+              className="mt-1 inline-flex min-h-10 items-center text-[11px] text-amber-200 underline"
+            >
               {t("Open the clocks")}
-            </a>
+            </Link>
           </div>
           <button
             type="button"

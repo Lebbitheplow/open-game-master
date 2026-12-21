@@ -107,13 +107,20 @@ export default {
     check(/the dead rise in the churchyard/.test((await notice.textContent()) ?? ""), "the notice says what the clock promised");
     await t.shot("gm-clock-notice");
     await axeBothThemes(t, "[data-story-clocks]", "the GM's clocks");
-    await t.tap(notice.getByRole("button", { name: /Dismiss the notice/ }));
-    await eventually(async () => (await notice.count()) === 0, { label: "the notice dismissed" });
 
-    // ---- a clue given, from the Secrets section ----
-    await t.tap(page.locator(`${root}button`, { hasText: /^\s*Secrets\s*$/ }).locator("visible=true").first());
+    // The notice's link opens the clocks in place, even though the address
+    // already named them: the GM has moved on to the Secrets meanwhile.
+    const secretsTab = page.locator(`${root}button`, { hasText: /^\s*Secrets\s*$/ }).locator("visible=true").first();
+    await t.tap(secretsTab);
     const secrets = page.locator(`${root}[data-story-clues]`).locator("visible=true").first();
     await eventually(() => secrets.count(), { label: "the Secrets section" });
+    await t.tap(notice.getByRole("link", { name: "Open the clocks" }));
+    await eventually(() => page.locator(`${root}[data-story-clocks]`).locator("visible=true").count(), { label: "the clocks, opened by the notice" });
+    await eventually(async () => (await notice.count()) === 0, { label: "the notice, done once followed" });
+
+    // ---- a clue given, from the Secrets section ----
+    await t.tap(secretsTab);
+    await eventually(() => secrets.count(), { label: "the Secrets section again" });
     const given = secrets.getByRole("checkbox", { name: /Given to the party: A torn page/ }).first();
     await t.tap(given);
     await eventually(async () => (await given.getAttribute("aria-checked")) === "true", { label: "the clue ticked as given" });

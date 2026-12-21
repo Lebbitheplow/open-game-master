@@ -2,6 +2,7 @@
 
 import type { LucideIcon } from "lucide-react";
 import { memo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
@@ -164,10 +165,12 @@ export function tabBadgeClass(tab: PanelTab): string {
   );
 }
 
-// The panel a link named with ?panel=, among those a link may open.
-function linkedPanel(): PanelTab | null {
-  if (typeof window === "undefined") return null;
-  const wanted = new URLSearchParams(window.location.search).get("panel");
+// The panel a link named with ?panel=, among those a link may open. Read
+// through the router's search params rather than window.location: the apps
+// keep their own history (their next/navigation shim), so the window's
+// address there is the shell's, not the table's.
+function linkedPanel(query: URLSearchParams | null): PanelTab | null {
+  const wanted = query?.get("panel");
   return wanted === "story" || wanted === "party" || wanted === "dm" || wanted === "world" ? wanted : null;
 }
 
@@ -190,8 +193,24 @@ export function useSessionTabs({
   // clock's notice: ?panel=story&section=clocks) opens on it. The table is
   // drawn only in the browser, once its stream has loaded, so the address
   // is there to read when these first take their values.
-  const [panelTab, setPanelTab] = useState<PanelTab>(() => linkedPanel() ?? "party");
-  const [mobileView, setMobileView] = useState<MobileView>(() => (linkedPanel() ? "panel" : "chat"));
+  const query = useSearchParams();
+  const linked = linkedPanel(query);
+  const [panelTab, setPanelTab] = useState<PanelTab>(() => linked ?? "party");
+  const [mobileView, setMobileView] = useState<MobileView>(() => (linked ? "panel" : "chat"));
+  // A link followed while the table is already open (a clock notice's "Open
+  // the clocks") changes only the query, so the table stays mounted and the
+  // initial values above are not read again. Keyed on the whole query, which
+  // a notice makes its own (&clock=), so it opens the panel even when the
+  // address already named it. State-from-props during render.
+  const linkKey = query?.toString() ?? "";
+  const [seenLink, setSeenLink] = useState(linkKey);
+  if (linkKey !== seenLink) {
+    setSeenLink(linkKey);
+    if (linked) {
+      setPanelTab(linked);
+      setMobileView("panel");
+    }
+  }
 
   // "Message" on a party card jumps to the chat tab; SideChatPanel opens the
   // 1:1 thread from the same request. State-from-props during render, per

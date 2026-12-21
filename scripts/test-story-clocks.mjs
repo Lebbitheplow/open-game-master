@@ -1,7 +1,7 @@
 // Progress clocks, the pure half (src/lib/story/clocks-logic.ts): what a
 // clock accepts, how it moves, what the days do to it, and how it reads.
 // The rim (the table, the event, the dawn rule) is covered by
-// scripts/test-story-clocks-engine.mjs.
+// scripts/test-story-engine.mjs.
 import assert from "node:assert/strict";
 import { register } from "node:module";
 
