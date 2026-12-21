@@ -103,7 +103,7 @@ export function BalanceReadout({ kind, name, data }: { kind: AdvisedKind; name: 
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
         aria-controls={working}
-        className="motion-press flex min-h-10 w-full items-center gap-1.5 rounded-md text-left text-xs text-stone-400 hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:min-h-8"
+        className="motion-press flex min-h-11 w-full items-center gap-1.5 rounded-md text-left text-xs text-stone-400 hover:text-amber-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:min-h-8"
         data-testid="balance-toggle"
       >
         <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} aria-hidden="true" />

@@ -129,7 +129,7 @@ export function CreatureDraftPanel({
               aria-checked={role === value}
               data-on={role === value ? "" : undefined}
               onClick={() => setRole(value)}
-              className={cn(ui.btnSmall, "min-h-10 sm:min-h-8", role === value && "border-amber-400/60 bg-amber-500/15 text-amber-100")}
+              className={cn(ui.btnSmall, "min-h-11 sm:min-h-8", role === value && "border-amber-400/60 bg-amber-500/15 text-amber-100")}
               title={roles[value].hint}
             >
               {roles[value].label}
@@ -192,7 +192,7 @@ export function CreatureDraftPanel({
               ))}
           </ul>
           <details className="group rounded-md border border-stone-800 px-2" data-testid="creature-draft-working">
-            <summary className="flex min-h-10 cursor-pointer list-none items-center text-xs text-stone-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:min-h-8">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center text-xs text-stone-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 sm:min-h-8">
               {t("The numbers derive challenge {cr}: show the working", { cr: crLabel(derived.cr) })}
             </summary>
             <ul className="space-y-0.5 pb-2 text-[11px] text-stone-400">

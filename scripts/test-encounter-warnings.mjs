@@ -31,6 +31,14 @@ test("a creature whose one turn outdoes the frailest hero's hit points is named 
   assert.deepEqual(drop.about.map((about) => [about.kind, about.name]), [["creature", "Ogre"], ["hero", "Wren"]]);
 });
 
+test("the party a workshop declares is spoken of as a typical character, and the chip says so", () => {
+  const ogre = { ...synthesizeStats(2), attacks: [{ name: "Greatclub", toHit: 6, damage: "2d8+4", type: "bludgeoning" }] };
+  const typical = { id: "party-0", name: "A level 1 character", level: 1, maxHp: 11, ally: false, typical: true };
+  const [drop] = encounterWarnings({ foes: [foe("Ogre", ogre)], heroes: [typical] });
+  assert.match(drop.text, /^Ogre can drop a typical level 1 character in one turn/);
+  assert.equal(drop.about[1].typical, true);
+});
+
 test("twice the hero's hit points in one turn is a kill outright, by the SRD's instant death rule", () => {
   const giant = { ...synthesizeStats(7), attacks: [{ name: "Rock", toHit: 8, damage: "4d10+6", type: "bludgeoning" }], attacksPerTurn: 2 };
   const list = encounterWarnings({ foes: [foe("Hill Giant", giant)], heroes: [hero("Wren", 1, 8)] });

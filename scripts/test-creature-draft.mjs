@@ -122,6 +122,14 @@ await test("a rolled draft picks only from the catalogue, the same seed rolls th
   assert.deepEqual(C.rollPicks(input(), mulberry32(7)), once);
 });
 
+await test("a rolled draft takes its kind from the idea's words where they name one", () => {
+  assert.equal(C.ideaType("a drowned knight guarding a sunken chapel"), "undead");
+  assert.equal(C.ideaType("a clockwork sentry"), "construct");
+  assert.equal(C.ideaType("something strange"), null);
+  for (let seed = 1; seed < 6; seed += 1) assert.equal(C.rollPicks(input({ environment: "urban" }), mulberry32(seed)).type, "undead");
+  assert.match(C.rollPicks(input(), mulberry32(1)).look, /^A drowned knight/);
+});
+
 await test("the ask stays small enough for a small local model, and says the game sets the numbers", () => {
   const ask = C.draftAsk(input({ cr: 20 }), "high fantasy");
   assert.ok(ask.length < 3500, `the ask is ${ask.length} characters`);

@@ -24,9 +24,11 @@ const enT: T = (key, vars) => translate("en", key, vars);
 // reference its roster line carries ("homebrew:<id>" or a book name), a
 // party member by the id the simulator seats them under. `href`: a page
 // the server knows for it (a rulebook page, a library character).
+// `typical`: no one character but the party the budget assumes (a
+// workshop's declared size and level), which the Party tool sets.
 export type WarningAbout =
   | { kind: "creature"; ref: string; name: string; href?: string }
-  | { kind: "hero"; id: string; name: string; ally: boolean; href?: string };
+  | { kind: "hero"; id: string; name: string; ally: boolean; href?: string; typical?: boolean };
 
 export type WarningCause = "one_turn_drop" | "one_turn_kill" | "crowd" | "no_way_past" | "resists_all" | "far_above" | "lone_foe" | "stalemate";
 
@@ -51,6 +53,9 @@ export type WarnHero = {
   maxHp: number;
   ally: boolean;
   href?: string;
+  // A character of the party the budget assumes, by its baseline hit
+  // points, rather than one at the table.
+  typical?: boolean;
   deals?: Array<{ type: string; magical: boolean }>;
 };
 
@@ -97,7 +102,7 @@ export function worstTurn(stats: EnemyStats): { damage: number; what: string } {
 }
 
 const creature = (foe: WarnFoe): WarningAbout => ({ kind: "creature", ref: foe.ref, name: foe.name, ...(foe.href ? { href: foe.href } : {}) });
-const hero = (member: WarnHero): WarningAbout => ({ kind: "hero", id: member.id, name: member.name, ally: member.ally, ...(member.href ? { href: member.href } : {}) });
+const hero = (member: WarnHero): WarningAbout => ({ kind: "hero", id: member.id, name: member.name, ally: member.ally, ...(member.href ? { href: member.href } : {}), ...(member.typical ? { typical: true } : {}) });
 
 // One foe line per creature, the largest count of each kept.
 function distinct(foes: WarnFoe[]): WarnFoe[] {
@@ -121,19 +126,16 @@ function dropWarnings(t: T, foes: WarnFoe[], heroes: WarnHero[]): EncounterWarni
   for (const foe of foes) {
     const turn = worstTurn(foe.stats);
     if (turn.damage < weak.maxHp) continue;
+    const vars = { creature: foe.name, hero: weak.name, level: weak.level, what: turn.what, damage: turn.damage, hp: weak.maxHp };
     // SRD 5.1, Instant Death: damage that leaves as much over 0 as the
     // character's maximum kills outright, with no death saves.
     if (turn.damage >= weak.maxHp * 2) {
       out.push({
         cause: "one_turn_kill",
         severity: "danger",
-        text: t("{creature} can kill {hero} outright in one turn: {what} does about {damage} damage when it lands, at least twice their {hp} hit points, so there are no death saves.", {
-          creature: foe.name,
-          hero: weak.name,
-          what: turn.what,
-          damage: turn.damage,
-          hp: weak.maxHp,
-        }),
+        text: weak.typical
+          ? t("{creature} can kill a typical level {level} character outright in one turn: {what} does about {damage} damage when it lands, at least twice their {hp} hit points, so there are no death saves.", vars)
+          : t("{creature} can kill {hero} outright in one turn: {what} does about {damage} damage when it lands, at least twice their {hp} hit points, so there are no death saves.", vars),
         about: [creature(foe), hero(weak)],
       });
       continue;
@@ -141,14 +143,9 @@ function dropWarnings(t: T, foes: WarnFoe[], heroes: WarnHero[]): EncounterWarni
     out.push({
       cause: "one_turn_drop",
       severity: "danger",
-      text: t("{creature} can drop {hero} (level {level}) in one turn: {what} does about {damage} damage when it lands, against their {hp} hit points.", {
-        creature: foe.name,
-        hero: weak.name,
-        level: weak.level,
-        what: turn.what,
-        damage: turn.damage,
-        hp: weak.maxHp,
-      }),
+      text: weak.typical
+        ? t("{creature} can drop a typical level {level} character in one turn: {what} does about {damage} damage when it lands, against their {hp} hit points.", vars)
+        : t("{creature} can drop {hero} (level {level}) in one turn: {what} does about {damage} damage when it lands, against their {hp} hit points.", vars),
       about: [creature(foe), hero(weak)],
     });
   }

@@ -286,8 +286,33 @@ const ROLLED_TRAITS: readonly { name: string; text: string }[] = [
   { name: "Shadow Step", text: "In dim light or darkness it can take the Hide action as a bonus action." },
 ];
 
+// The words of an idea that say what kind of creature it is, so a rolled
+// draft of "a drowned knight" is no fey: the first kind the idea names wins,
+// and an idea that names none leaves the place to choose.
+const IDEA_TYPES: ReadonlyArray<[RegExp, CreatureType]> = [
+  [/\b(drowned|ghost|ghoul|skeleton|zombie|undead|wraith|wight|lich|revenant|vampire|spectre|specter|mummy|bone)/i, "undead"],
+  [/\b(dragon|drake|wyrm|wyvern)/i, "dragon"],
+  [/\b(golem|construct|automaton|clockwork|statue|animated)/i, "construct"],
+  [/\b(demon|devil|fiend|imp|infernal)/i, "fiend"],
+  [/\b(angel|celestial|holy|seraph)/i, "celestial"],
+  [/\b(elemental|flame|storm|whirlwind|magma)/i, "elemental"],
+  [/\b(fey|sprite|pixie|hag|dryad|satyr)/i, "fey"],
+  [/\b(giant|ogre|troll|ettin)/i, "giant"],
+  [/\b(ooze|slime|jelly|pudding)/i, "ooze"],
+  [/\b(plant|vine|tree|fungus|mushroom|thorn|moss)/i, "plant"],
+  [/\b(tentacle|eye|aberration|mind|horror)/i, "aberration"],
+  [/\b(knight|cultist|bandit|soldier|guard|priest|mage|captain|thief|assassin|warrior|witch|noble|pirate)/i, "humanoid"],
+  [/\b(wolf|bear|spider|rat|boar|hawk|snake|shark|cat|hound|beast)/i, "beast"],
+];
+
+const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+export function ideaType(idea: string): CreatureType | null {
+  return IDEA_TYPES.find(([pattern]) => pattern.test(idea))?.[1] ?? null;
+}
+
 export function rollPicks(input: DraftInput, rng: Rng): DraftPicks {
-  const type = from(rng, ENV_TYPES[input.environment]);
+  const type = ideaType(input.idea) ?? from(rng, ENV_TYPES[input.environment]);
   const sizeRank = Math.max(0, Math.min(SIZES.length - 1, Math.round(1 + Math.min(4, input.cr / 5) + (rng() - 0.5))));
   const humanoid = type === "humanoid";
   const classId = humanoid ? from(rng, CLASS_KIT_OPTIONS.filter((klass) => DRAFT_CLASSES.includes(klass.id) && klass.hitDie >= 8)).id : null;
@@ -312,7 +337,7 @@ export function rollPicks(input: DraftInput, rng: Rng): DraftPicks {
     senses,
     movement: [...new Set(movement)],
     trait: rng() < 0.7 ? from(rng, ROLLED_TRAITS) : null,
-    look: `${input.idea ? `${input.idea.replace(/\s+/g, " ").trim().replace(/[.]*$/, ".")} ` : ""}A ${(humanoid ? "Medium" : SIZES[sizeRank]).toLowerCase()} ${type}${env ? ` of the ${env}` : ""}.`,
+    look: `${input.idea ? `${capitalized(input.idea.replace(/\s+/g, " ").trim().replace(/[.]*$/, "."))} ` : ""}A ${(humanoid ? "Medium" : SIZES[sizeRank]).toLowerCase()} ${type}${env ? ` of the ${env}` : ""}.`,
   };
 }
 

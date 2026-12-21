@@ -63,7 +63,7 @@ function readoutParty(campaign: Campaign, levels: number[], t: T): WarnHero[] {
   if (sheets.length) {
     return sheets.map((sheet) => ({ id: sheet.id, name: sheet.name, level: sheet.level, maxHp: sheet.maxHp, ally: sheet.isCompanion }));
   }
-  return levels.map((level, index) => ({ id: `party-${index}`, name: t("a level {level} character", { level }), level, maxHp: baselineFor(level).hp, ally: false }));
+  return levels.map((level, index) => ({ id: `party-${index}`, name: t("A level {level} character", { level }), level, maxHp: baselineFor(level).hp, ally: false, typical: true }));
 }
 
 export type ArrivalProblem =

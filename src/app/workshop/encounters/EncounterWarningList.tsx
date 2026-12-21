@@ -14,15 +14,20 @@ import type { EncounterWarning, WarningAbout } from "@/lib/workshop/encounter-wa
 // rulebook page, a library character at their sheet. A stand-in party
 // member has no page, so their name is only said.
 
+// A typical character of the party the budget assumes opens the Party
+// tool, where the workshop's party size and level are set.
 function aboutHref(about: WarningAbout, workshopId: string | null): string | null {
   if (about.kind === "creature" && about.ref.startsWith("homebrew:")) {
     return workshopId ? workshopHref(`/workshop/${workshopId}`, { system: "bestiary", open: about.ref.slice("homebrew:".length) }) : null;
+  }
+  if (about.kind === "hero" && about.typical) {
+    return workshopId ? workshopHref(`/workshop/${workshopId}`, { system: "party" }) : null;
   }
   return about.href ?? null;
 }
 
 // A finger's height on a phone, a line's on a desk.
-const chip = "inline-flex min-h-10 items-center rounded-full border px-3 text-[11px] leading-none sm:min-h-7 sm:px-2";
+const chip = "inline-flex min-h-11 items-center rounded-full border px-3 text-[11px] leading-none sm:min-h-7 sm:px-2";
 
 function AboutChip({ about, workshopId }: { about: WarningAbout; workshopId: string | null }) {
   const t = useT();
@@ -36,7 +41,7 @@ function AboutChip({ about, workshopId }: { about: WarningAbout; workshopId: str
     <Link
       href={href}
       className={cn(chip, tone, "underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-300 motion-press")}
-      aria-label={about.kind === "creature" ? t("Open {name}", { name: about.name }) : t("Open {name}'s sheet", { name: about.name })}
+      aria-label={about.kind === "creature" ? t("Open {name}", { name: about.name }) : about.typical ? t("Open the party this workshop is built for") : t("Open {name}'s sheet", { name: about.name })}
       data-warning-about={about.kind === "creature" ? about.ref : about.id}
     >
       {label}
