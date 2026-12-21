@@ -7,6 +7,7 @@ import { kickUploadJobs, stopUploadJob, uploadJobRunning } from "@/lib/session-u
 import { speakerOptions, trackSpeakers, uploadView } from "@/lib/session-upload/service";
 import { deleteUploadFiles, storedBytes } from "@/lib/session-upload/storage";
 import { speakerKey, speakerLabel, type SpeakerChoice } from "@/lib/session-upload/upload-logic";
+import { deleteVoiceSamples, nameVoice, voicesToName } from "@/lib/speaker-separation/voices";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,10 +33,12 @@ export async function GET(request: Request, { params }: Params) {
   return Response.json({ upload: uploadView(loaded.campaign, loaded.upload) });
 }
 
-const actionSchema = z.object({ action: z.enum(["finish", "cancel", "retry"]) });
+const actionSchema = z.object({ action: z.enum(["finish", "cancel", "retry", "write"]) });
 
 // finish: every piece is in, start the job. cancel: stop it, keep nothing.
-// retry: a failed one goes again from where it stopped.
+// retry: a failed one goes again from where it stopped. write: one waiting
+// for voices to be named goes on without them (servers with
+// speakerSeparation); its lines keep "Speaker 1", "Speaker 2".
 export async function POST(request: Request, { params }: Params) {
   const loaded = await load(request, params);
   if (loaded instanceof Response) return loaded;
@@ -43,7 +46,7 @@ export async function POST(request: Request, { params }: Params) {
   let upload = loaded.upload;
   const parsed = actionSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) {
-    return Response.json({ error: "Say finish, cancel or retry." }, { status: 400 });
+    return Response.json({ error: "Say finish, cancel, retry or write." }, { status: 400 });
   }
   const action = parsed.data.action;
   if (action === "finish") {
@@ -74,6 +77,15 @@ export async function POST(request: Request, { params }: Params) {
       deleteUploadLines(upload.id);
       await deleteUploadFiles(upload.id);
     }
+    await deleteVoiceSamples(upload.id);
+    return Response.json({ upload: uploadView(campaign, upload) });
+  }
+  if (action === "write") {
+    if (upload.status !== "waiting") {
+      return Response.json({ upload: uploadView(campaign, upload) });
+    }
+    upload = updateUpload(upload.id, { status: "queued", progress: { ...upload.progress, skipNames: true } }) ?? upload;
+    kickUploadJobs();
     return Response.json({ upload: uploadView(campaign, upload) });
   }
   if (upload.status !== "failed") {
@@ -96,6 +108,9 @@ const patchSchema = z.object({
   keepAudio: z.boolean().optional(),
   // Who each track's voice is, by the track's name.
   tracks: z.record(z.string().max(160), speakerSchema).optional(),
+  // Who each voice of a one-microphone recording is, by its number (null:
+  // not named after all). Servers with speakerSeparation.
+  voices: z.record(z.string().regex(/^[1-9]\d?$/), speakerSchema.nullable()).optional(),
 });
 
 export async function PATCH(request: Request, { params }: Params) {
@@ -127,6 +142,22 @@ export async function PATCH(request: Request, { params }: Params) {
     }
     upload = updateUpload(upload.id, { speakers }) ?? upload;
   }
+  if (body.voices) {
+    const allowed = speakerOptions(campaign);
+    for (const [number, choice] of Object.entries(body.voices)) {
+      if (choice?.kind === "member" && !members.has(choice.userId)) {
+        return Response.json({ error: "That person is not at this table." }, { status: 400 });
+      }
+      const picked: SpeakerChoice | null =
+        choice?.kind === "member" ? (allowed.find((option) => option.kind === "member" && option.userId === choice.userId) ?? choice) : choice;
+      await nameVoice(campaign, upload.id, Number(number), picked);
+    }
+    // The last voice named: the story the session was waiting on goes ahead.
+    if (upload.status === "waiting" && !voicesToName(upload.id).length) {
+      upload = updateUpload(upload.id, { status: "queued" }) ?? upload;
+      kickUploadJobs();
+    }
+  }
   upload =
     updateUpload(upload.id, {
       playedAt: body.playedAt,
@@ -151,6 +182,7 @@ export async function DELETE(request: Request, { params }: Params) {
     deleteUploadLines(upload.id);
   }
   await deleteUploadFiles(upload.id);
+  await deleteVoiceSamples(upload.id);
   deleteUploadRow(upload.id);
   return Response.json({ ok: true });
 }

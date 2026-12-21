@@ -567,6 +567,13 @@ export const SERVER_FEATURES = {
   // host has no such route, so the table leaves the button and the "Add
   // your first session" empty state out there.
   sessionUpload: true,
+  // Telling voices apart in a one-microphone session (src/lib/speaker-separation):
+  // an upload's voices, their samples (/session-uploads/[id]/voices/[n]),
+  // naming them (PATCH voices, POST write), the voice print a member keeps
+  // (/api/campaigns/[id]/voice-print) and Admin > Speech's "voices" model.
+  // An older host has none of these, so the upload screen, the table's
+  // settings and the admin card leave them out there.
+  speakerSeparation: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

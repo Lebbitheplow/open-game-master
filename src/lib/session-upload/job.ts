@@ -6,8 +6,12 @@
 // cancelling keeps nothing half-done in the story.
 //
 //   reading       unpack a zip of tracks, read each recording's length
+//   separating    one-microphone recordings: tell the voices apart first
+//                 (separation.ts), so each line is one voice and the GM can
+//                 name them while the transcription runs
 //   transcribing  decode, find speech, write it down (lines stored as they come)
-//   (seam)        speaker separation for one-microphone recordings (separation.ts)
+//   (waiting)     voices nobody has named yet: the GM is asked, the queue
+//                 moves on to other uploads, and naming them carries on
 //   writing       draft a story beat for each 15 minutes, with the table's
 //                 utility model; with none, the stretch's own lines
 //   finishing     start the session, store its beats, end it (commit.ts)
@@ -15,7 +19,7 @@
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { notifyUsers } from "@/lib/db/notifications";
 import { getUserById } from "@/lib/db/users";
-import { deleteUploadLines, insertUploadLines, listUploadLines, setUploadSessionNumber, updateUploadLine } from "@/lib/db/voice-transcript";
+import { deleteUploadLines, insertUploadLines, listUploadLines, setUploadSessionNumber } from "@/lib/db/voice-transcript";
 import { getUpload, pendingUploads, updateUpload, type SessionUpload, type UploadPatch } from "@/lib/db/session-uploads";
 import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { requestUtilityMessage } from "@/lib/dm/model";
@@ -28,7 +32,8 @@ import { runInUsageScope } from "@/lib/usage/scope";
 import { normalizeBeatBody, BEAT_MAX_CHARS } from "@/lib/dm/beat-logic";
 import { addPlayedSession } from "./commit.ts";
 import { decodeRecording, DecodeError, probeRecording, type RecordingInfo } from "./decode.ts";
-import { separateSpeakers } from "./separation.ts";
+import { findVoices, learnFromGuesses, sweepVoiceSamples, voiceLabels, voicesToName } from "@/lib/speaker-separation/voices";
+import { splitByVoice } from "@/lib/speaker-separation/voices-logic";
 import { nameSpeakers, trackSpeakers } from "./service.ts";
 import { deleteUploadFiles, isZipFile, storedPath, unpackTracks } from "./storage.ts";
 import { SpeechSegmenter, type SpeechSegment } from "./speech-segments-logic.ts";
@@ -53,6 +58,8 @@ import {
 import { ZipError } from "./zip-logic.ts";
 
 class Cancelled extends Error {}
+// The story waits for the GM to say who some voices are.
+class Waiting extends Error {}
 
 type Runner = { running: boolean; again: boolean; current: string | null; abort: AbortController | null };
 
@@ -90,6 +97,8 @@ export function kickUploadJobs(): void {
 // After a restart: the jobs that were running or waiting go on. Returns
 // how many.
 export function resumeSessionUploads(): number {
+  // Voice samples past their thirty days, or of stopped uploads, go now.
+  void sweepVoiceSamples().catch((error: unknown) => console.error("[session-upload] voice sample sweep failed", error));
   const pending = pendingUploads().length;
   if (pending) kickUploadJobs();
   return pending;
@@ -136,6 +145,7 @@ async function runUpload(uploadId: string): Promise<void> {
       await cleanUp(uploadId, { keepAudio: false });
       return;
     }
+    if (error instanceof Waiting) return;
     const message =
       error instanceof DecodeError || error instanceof EngineError || error instanceof ZipError
         ? error.message
@@ -181,7 +191,8 @@ async function process(start: SessionUpload, campaign: Campaign, signal: AbortSi
     // Nothing to hear: straight to writing the story.
     upload = save(storePastedLines(upload), { stage: "writing", stageStartedAt: new Date().toISOString() });
   } else if (!upload.progress.beats) {
-    upload = await transcribe(upload, campaign, language, signal);
+    if (!upload.progress.heard) upload = await transcribe(upload, campaign, language, signal);
+    upload = waitForNames(upload, campaign);
   }
   checkCancelled(upload.id, signal);
   const beats = await writeStory(upload, campaign, signal);
@@ -286,28 +297,57 @@ async function transcribe(start: SessionUpload, campaign: Campaign, language: st
     }
     upload = save(upload, { speakers });
   }
-  for (const [index, file] of files.entries()) {
-    upload = await transcribeFile(upload, campaign, engine, file, infos[index], perSpeaker, language, signal);
-  }
-  // Who said each line of a one-microphone recording, where a separator can
-  // tell (separation.ts); the audio is still on disk for it.
-  if (!perSpeaker && files[0]) {
-    const lines = listUploadLines(upload.id);
-    const result = await separateSpeakers({
-      campaignId: campaign.id,
-      uploadId: upload.id,
-      audioPath: storedPath(upload.id, files[0].stored),
-      format: infos[0].format,
-      lines,
-      signal,
+  // One microphone heard the whole table: tell the voices apart before a
+  // word is written down (separation.ts). Kept once found, so a restart
+  // goes straight back to transcribing.
+  let voices: Int16Array | null = null;
+  if (!perSpeaker && files.length === 1) {
+    const transcribed = upload;
+    upload = save(upload, { stage: "separating", doneSeconds: 0, stageStartedAt: new Date().toISOString(), progress: { ...upload.progress, stageStartSeconds: 0 } });
+    let last = 0;
+    voices = await findVoices(campaign, upload, storedPath(upload.id, files[0].stored), infos[0], signal, (seconds) => {
+      // A save every half-minute of sound heard is plenty for the line.
+      if (seconds - last < 30) return;
+      last = seconds;
+      upload = save(upload, { doneSeconds: Math.min(seconds, total || seconds) });
     });
-    for (const [lineId, speaker] of result) {
-      updateUploadLine(upload.id, lineId, { speaker: { userId: speaker.userId ?? "", label: speaker.label } });
-    }
+    checkCancelled(upload.id, signal);
+    upload = save(upload, {
+      stage: "transcribing",
+      doneSeconds: transcribed.doneSeconds,
+      stageStartedAt: new Date().toISOString(),
+      progress: { ...upload.progress, stageStartSeconds: transcribed.doneSeconds },
+    });
+  }
+  for (const [index, file] of files.entries()) {
+    upload = await transcribeFile(upload, campaign, engine, file, infos[index], perSpeaker, language, signal, voices);
   }
   // The transcript is stored: the audio goes, unless the GM keeps it.
+  upload = save(upload, { progress: { ...upload.progress, heard: true } });
   if (!upload.keepAudio) await deleteUploadFiles(upload.id);
   return upload;
+}
+
+// Voices nobody has named and no kept print recognises hold the story
+// back: the GM is asked once (the bell, and the upload's own screen), and
+// the queue moves on meanwhile. Naming the last of them, or choosing to go
+// on without, puts the upload back in the queue.
+function waitForNames(start: SessionUpload, campaign: Campaign): SessionUpload {
+  const unnamed = voicesToName(start.id);
+  if (!unnamed.length || start.progress.skipNames) {
+    learnFromGuesses(campaign, start.id);
+    return start;
+  }
+  const upload = save(start, { status: "waiting", stage: "", stageStartedAt: new Date().toISOString() });
+  if (!start.progress.askedNames) {
+    updateUpload(upload.id, { progress: { ...upload.progress, askedNames: true } });
+    notifyUsers([upload.createdBy], {
+      campaignId: campaign.id,
+      kind: "session_upload_voices",
+      body: `${campaign.title}: the session from ${dayWords(upload.playedAt)} is written down. Say who ${unnamed.length === 1 ? "one voice is" : `${unnamed.length} voices are`} and its story gets written.`,
+    });
+  }
+  throw new Waiting();
 }
 
 async function transcribeFile(
@@ -319,6 +359,7 @@ async function transcribeFile(
   perSpeaker: boolean,
   language: string | null,
   signal: AbortSignal,
+  voices: Int16Array | null = null,
 ): Promise<SessionUpload> {
   let upload = start;
   const tracks = { ...(upload.progress.tracks ?? {}) };
@@ -334,19 +375,25 @@ async function transcribeFile(
   let pending: SpeechSegment[] = [];
   let heard = skipUntil;
 
-  const flush = async (segments: SpeechSegment[], reachedSeconds: number) => {
-    const texts = await Promise.all(segments.map((segment) => withRetries(() => engine.transcribe(segment.samples, language), signal)));
+  const flush = async (stretches: SpeechSegment[], reachedSeconds: number) => {
+    // With the voices told apart, a stretch is cut where the talker
+    // changes, so each line is one voice.
+    const pieces = voices ? stretches.flatMap((segment) => byVoice(segment, voices)) : stretches.map((segment) => ({ ...segment, voice: 0 }));
+    const texts = await Promise.all(pieces.map((segment) => withRetries(() => engine.transcribe(segment.samples, language), signal)));
     const speaker = who();
-    const lines = segments.flatMap((segment, index) => {
+    const named = voices ? voiceLabels(upload.id) : null;
+    const lines = pieces.flatMap((segment, index) => {
       const seconds = segment.samples.length / TARGET_RATE;
       const text = texts[index].replace(/\s+/g, " ").trim();
       if (isLikelyHallucination(text, seconds)) return [];
       const from = segment.start / TARGET_RATE;
+      const label = (segment.voice && named?.get(segment.voice)) || speaker;
       return [{
-        userId: speaker.userId,
-        speaker: speaker.label,
+        userId: label.userId,
+        speaker: label.label,
         track: perSpeaker ? file.track : "",
         text,
+        voice: segment.voice || null,
         startedAt: new Date(playedAt + from * 1000).toISOString(),
         endedAt: new Date(playedAt + (from + seconds) * 1000).toISOString(),
       }];
@@ -388,6 +435,18 @@ async function transcribeFile(
   const total = files.reduce((sum, entry) => sum + (entry.seconds ?? 0), 0);
   const done = Object.values(tracks).reduce((sum, seconds) => sum + seconds, 0);
   return save(upload, { files, totalSeconds: Math.max(total, done), doneSeconds: done, progress: { ...upload.progress, tracks } });
+}
+
+// One stretch as the pieces each voice said in it. A piece shorter than a
+// second and a bit stays with its neighbour (speakerCuts says why).
+function byVoice(segment: SpeechSegment, voices: Int16Array): Array<SpeechSegment & { voice: number }> {
+  const from = segment.start / TARGET_RATE;
+  const to = (segment.start + segment.samples.length) / TARGET_RATE;
+  return splitByVoice(voices, from, to).map((piece) => {
+    const a = Math.max(0, Math.round((piece.from - from) * TARGET_RATE));
+    const b = Math.min(segment.samples.length, Math.round((piece.to - from) * TARGET_RATE));
+    return { start: segment.start + a, samples: segment.samples.subarray(a, b), voice: piece.voice };
+  });
 }
 
 // A stretch that fails is tried again twice, a little later each time; a

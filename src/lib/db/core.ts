@@ -2221,6 +2221,46 @@ function ensureSchema(db: SqliteDatabase) {
     db.exec(`ALTER TABLE voice_transcript ADD COLUMN track TEXT NOT NULL DEFAULT ''`);
     db.exec(`CREATE INDEX IF NOT EXISTS idx_voice_transcript_upload ON voice_transcript(upload_id, started_at)`);
   }
+  // Telling voices apart in a one-microphone recording
+  // (src/lib/speaker-separation): which voice said each line (1, 2, ...;
+  // NULL when the GM placed the line by hand or nobody could tell), the
+  // voices an upload heard and who the GM said each is, where in the
+  // recording each voice spoke, and the voice prints a table keeps so a
+  // later session recognises its people. A print is numbers a speaker model
+  // gives, never sound; each comes from one voice of one upload, so naming
+  // that voice again moves it, and a member who forgets theirs deletes the
+  // rows. Older servers ignore all of it.
+  if (!transcriptColumns.some((column) => column.name === "voice")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN voice INTEGER`);
+  }
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS session_upload_voices (
+      upload_id TEXT NOT NULL REFERENCES session_uploads(id) ON DELETE CASCADE,
+      voice INTEGER NOT NULL,
+      print BLOB NOT NULL,
+      seconds REAL NOT NULL,
+      guess_json TEXT,
+      choice_json TEXT,
+      has_sample INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (upload_id, voice)
+    );
+    CREATE TABLE IF NOT EXISTS session_upload_timelines (
+      upload_id TEXT PRIMARY KEY REFERENCES session_uploads(id) ON DELETE CASCADE,
+      runs_json TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS voice_prints (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      owner TEXT NOT NULL,
+      user_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+      upload_id TEXT NOT NULL,
+      voice INTEGER NOT NULL,
+      print BLOB NOT NULL,
+      seconds REAL NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (upload_id, voice)
+    );
+    CREATE INDEX IF NOT EXISTS idx_voice_prints_campaign ON voice_prints(campaign_id, owner);
+  `);
 
   // Read-aloud voices for speakers who are not NPCs (issue 97): a character
   // at the table ("pc:<sheet id>") or a kind of monster ("monster:<name>").
