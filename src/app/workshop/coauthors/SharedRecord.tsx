@@ -18,7 +18,7 @@ import { SaveConflict } from "@/app/workshop/coauthors/SaveConflict";
 // (src/lib/workshop/record-guard.ts on the server). In a workshop nobody
 // shares it asks nothing, sends nothing and shows nothing.
 
-export type RecordConflict = { savedBy: string; savedAt: string; theirs: Record<string, unknown> };
+type RecordConflict = { savedBy: string; savedAt: string; theirs: Record<string, unknown> };
 
 export function useSharedRecord(kind: ClaimKind, recordId: string | null | undefined, open: boolean) {
   const hold = useEditingHold(kind, recordId, open);
@@ -61,7 +61,7 @@ export type SharedRecord = ReturnType<typeof useSharedRecord>;
 const BOOKKEEPING = new Set(["id", "campaignId", "createdAt", "updatedAt"]);
 
 // A record's name and the rest of its fields, as the comparison lists them.
-export function asCompared(record: Record<string, unknown>, nameKey = "name"): { name: string; data: Record<string, unknown> } {
+function asCompared(record: Record<string, unknown>, nameKey = "name"): { name: string; data: Record<string, unknown> } {
   const name = record[nameKey];
   const data = Object.fromEntries(Object.entries(record).filter(([key]) => key !== nameKey && !BOOKKEEPING.has(key)));
   return { name: typeof name === "string" ? name : "", data };

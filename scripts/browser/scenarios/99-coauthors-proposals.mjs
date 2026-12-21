@@ -118,6 +118,45 @@ export default {
       const stored = await (await api.get(`${base}/api/homebrew/${entry.id}?workshop=${workshopId}`)).json();
       check(stored.entry.data.desc === "You read the sea.", `mine was kept: ${stored.entry.data.desc}`);
 
+      // The same turns on every other system: a faction the co-author holds
+      // (one hold with its World tab page), taken over, then a save over the
+      // co-author's newer one compared and kept.
+      const faction = (await (await api.post(`${base}/api/campaigns/${workshopId}/factions`, { data: { name: `The Bellwrights (${viewport})` } })).json()).faction;
+      const factionRef = `faction:${faction.id}`;
+      const heldFaction = await (await coauthor.post(`${base}/api/workshops/${workshopId}/editing`, { data: { kind: "world", recordId: factionRef, action: "open" } })).json();
+      check(heldFaction.mine === true, "the co-author holds the faction");
+      await t.open(`/workshop/${workshopId}?system=factions&open=${faction.id}`);
+      const factionNotice = page.locator(`${root}[data-testid="editing-notice"]`).locator("visible=true").first();
+      await eventually(() => factionNotice.count(), { timeoutMs: 30_000, label: "the notice on the faction" });
+      check(new RegExp(ids.player).test(await factionNotice.textContent()), "the faction's notice names the co-author");
+      check((await factionNotice.evaluate((node) => node.getAnimations().length)) > 0, "the faction's notice animates in");
+      check((await page.locator(`${root}fieldset:disabled`).count()) > 0, "the faction's form is read-only until the owner chooses");
+      await untilStill(page);
+      await t.shot("someone-editing-faction");
+      const factionAxe = await axeViolations(page, `${root}[data-testid="editing-notice"]`);
+      check(!factionAxe.length, `the faction's notice passes axe (${factionAxe.map((violation) => violation.id).join(", ")})`);
+      await t.tap(factionNotice.locator('[data-testid="editing-take"]'));
+      await eventually(async () => (await page.locator(`${root}[data-testid="editing-notice"]`).locator("visible=true").count()) === 0, { label: "the faction's notice gone after taking over" });
+      // The co-author saves while the owner's form is open on the older one.
+      const factionTheirs = await coauthor.patch(`${base}/api/campaigns/${workshopId}/factions/${faction.id}`, { data: { blurb: "The co-author's bell founders.", base: "" } });
+      check(factionTheirs.ok(), `the co-author's faction save answered ${factionTheirs.status()}`);
+      const blurb = page.locator(`${root}textarea[aria-label="What the table knows of them"]`).locator("visible=true").first();
+      await blurb.fill("The owner's bell founders.");
+      await t.tap(page.getByRole("button", { name: /^Save$/ }).locator("visible=true").first());
+      const factionClash = page.locator('[data-testid="save-conflict"]').locator("visible=true").first();
+      await eventually(() => factionClash.count(), { timeoutMs: 20_000, label: "the faction's compare after a clashing save" });
+      check(/co-author's bell founders/.test(await factionClash.textContent()), "their faction is shown beside mine");
+      check((await factionClash.evaluate((node) => node.getAnimations().length)) > 0, "the compare animates in");
+      await untilStill(page);
+      await t.shot("save-conflict-faction");
+      const factionClashAxe = await axeViolations(page, '[data-testid="save-conflict"]');
+      check(!factionClashAxe.length, `the faction's compare passes axe (${factionClashAxe.map((violation) => violation.id).join(", ")})`);
+      await t.tap(factionClash.locator('[data-testid="keep-mine"]'));
+      await eventually(async () => {
+        const rows = (await (await api.get(`${base}/api/campaigns/${workshopId}/factions`)).json()).factions;
+        return rows.some((row) => row.id === faction.id && row.blurb === "The owner's bell founders.");
+      }, { timeoutMs: 20_000, label: "the owner's faction kept" });
+
       // From play: the ended session's names, applied.
       const table = ids.fromPlay[viewport];
       await t.open(`/campaigns/${table.id}`);
