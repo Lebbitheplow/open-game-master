@@ -149,7 +149,13 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
   locations: {
     carried: ["name", "layout_description", "connections_json", "prepared_map_id", "ambience_json", "parent_name", "realm_id"],
-    left: { ...IDENTITY, visited: "play", is_current: "play", map_image_json: "a legacy column nothing reads" },
+    left: {
+      ...IDENTITY,
+      visited: "play",
+      is_current: "play",
+      map_image_json: "a legacy column nothing reads",
+      aliases_json: "the names a place had before a rename everywhere at the source table are that table's play",
+    },
   },
   npcs: {
     carried: ["name", "attitude", "trait", "location", "role", "gender", "race", "attraction_json", "aliases_json", "personality_json", "goals_json", "relations_json", "portrait_url", "voice_json", "faction_id", "stat_block", "known_before_json"],

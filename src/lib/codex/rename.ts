@@ -6,6 +6,7 @@ import { listNotesVisibleTo } from "@/lib/db/notes";
 import { getNpcById, listNpcs, touchCast } from "@/lib/db/npcs";
 import { publishEphemeral } from "@/lib/events";
 import { mergeAliases } from "@/lib/dm/entity-logic";
+import { textKey } from "@/lib/language/text-logic";
 import { isStorytellerFact, parseKnownBy } from "@/lib/dm/fact-logic";
 import { forgetCodexScan } from "@/lib/codex/codex";
 import type { CodexKind } from "@/lib/codex/codex-logic";
@@ -161,7 +162,7 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
 // says the old name all find them.
 function ownChanges(subject: Subject, to: string): RenameChange[] {
   const table = subject.kind === "person" ? "npcs" : "locations";
-  const aliases = mergeAliases(subject.aliases.filter((alias) => alias.trim().toLowerCase() !== to.trim().toLowerCase()), subject.name);
+  const aliases = mergeAliases(subject.aliases.filter((alias) => textKey(alias) !== textKey(to)), subject.name);
   const changes: RenameChange[] = [
     { group: "entries", table, id: subject.id, column: "name", before: subject.name, after: to.trim(), count: 1 },
   ];

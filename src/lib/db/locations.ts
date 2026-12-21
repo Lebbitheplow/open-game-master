@@ -112,11 +112,13 @@ export function getLocation(id: string): CampaignLocation | null {
 export function getLocationByName(campaignId: string, name: string): CampaignLocation | null {
   const wanted = textKey(name);
   const places = listLocations(campaignId);
-  return (
-    places.find((location) => textKey(location.name) === wanted) ??
-    places.find((location) => location.aliases.some((alias) => textKey(alias) === wanted)) ??
-    null
-  );
+  // Every place's own name is listed before any former one, so a name a
+  // place has now wins over the same name another place used to have.
+  const names = [
+    ...places.map((location) => ({ name: location.name, location })),
+    ...places.flatMap((location) => location.aliases.map((alias) => ({ name: alias, location }))),
+  ];
+  return names.find((entry) => textKey(entry.name) === wanted)?.location ?? null;
 }
 
 export function listLocations(campaignId: string): CampaignLocation[] {

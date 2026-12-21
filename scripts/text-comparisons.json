@@ -40,6 +40,13 @@
   "sites": {
     "lib/schemas/request-problem-logic.ts#[a-z]": [["key",2,"a schema field's own camelCase key split into words for a refusal; never a person's text"]],
     "lib/schemas/request-problem-logic.ts#str-key": [["key",1,"a schema field's own key read in the table of the sheet's words for it"]],
+    "lib/codex/codex.ts#str-eq": [["key", 1, "a stored setting value or a relationship's kind, compared as stored"]],
+    "lib/codex/rename.ts#str-list": [["key", 7, "the tables and columns a rename may write (WRITABLE) and a fact's two columns, ODM's own schema names"]],
+    "lib/codex/rename.ts#str-key": [["key", 1, "a table's writable columns by the table's own name"]],
+    "app/campaigns/[campaignId]/CodexEntrySheet.tsx#str-eq": [["key", 10, "an entry's kind, a bond's status and stage, a busy action's id and a link's kind, ODM's own vocabulary compared as stored"]],
+    "lib/codex/rename-logic.ts#str-list": [["key",1,"the rename preview's own group ids (RENAME_GROUPS), compared as stored"]],
+    "lib/codex/rename-logic.ts#toUpperCase": [["display",4,"rename everywhere keeps the case a passage wrote a name in (caseLike): whether the old name stood in capitals, and the new name written in capitals there; the match itself is namesPattern's, never this"]],
+    "lib/codex/rename-logic.ts#toLowerCase": [["display",4,"rename everywhere keeps the case a passage wrote a name in (caseLike): whether the old name stood in lower case, and the new name written in lower case there; the match itself is namesPattern's, never this"]],
     "lib/schemas/request-problem-logic.ts#toLowerCase": [["display",1,"a schema field's own key (featChoices) put in words for a refusal, shown, never compared"]],
     "app/characters/builder/heroNames.ts#str-key": [["key",1,"Lineage id in the selected name seed table."]],
     "lib/content/published-reading-logic.ts#str-list": [["english-source",2,"Exact source keys, complete English field/path witnesses and unique unchanged printed abilities for read metadata; no engine rule, saved record or arbitrary text matched."],["key",1,"The two field names on an ability in the published reference block, name and desc."]],

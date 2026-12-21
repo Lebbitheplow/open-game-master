@@ -1,4 +1,4 @@
-import { WORD_CHAR } from "@/lib/language/text-logic";
+import { namesPattern, textKey } from "@/lib/language/text-logic";
 
 // Rename everywhere (notes wave C1): one person or place's name changed in
 // every record the table keeps, after the GM has seen each change. Pure, so
@@ -11,16 +11,11 @@ import { WORD_CHAR } from "@/lib/language/text-logic";
 // exactly that rewrite, so it is shown first, grouped, counted and sampled,
 // written in one transaction, and can be undone.
 
-// Whole words only ("Al" never changes "always"), case as the text had it
-// ("MARLA" stays shouting, "marla" stays lower), any apostrophe for any
-// apostrophe ("Thundertree's" finds "Thundertree’s").
+// Whole words only ("Al" never changes "always"), in any case, so the case
+// the text had is kept ("MARLA" stays shouting, "marla" stays lower), and
+// any apostrophe or hyphen for any (namesPattern).
 function namePattern(name: string): RegExp {
-  const source = name
-    .trim()
-    .split(/\s+/)
-    .map((word) => [...word].map((letter) => (/['’ʼ]/.test(letter) ? "['’ʼ]" : letter.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))).join(""))
-    .join("\\s+");
-  return new RegExp(`(?<![${WORD_CHAR}])${source}(?![${WORD_CHAR}])`, "giu");
+  return namesPattern([name.trim()], "giu");
 }
 
 function caseLike(found: string, written: string, replacement: string): string {
@@ -46,7 +41,7 @@ export function replaceName(text: string, from: string, to: string): Replaced {
   const settled: Array<[number, number]> = [];
   // A change of case alone ("marla" to "Marla") finds the old name inside
   // the new one everywhere, so it settles nothing.
-  if (to.trim() && to.trim().toLowerCase() !== from.trim().toLowerCase()) {
+  if (to.trim() && textKey(to) !== textKey(from)) {
     for (const match of text.matchAll(namePattern(to))) {
       settled.push([match.index ?? 0, (match.index ?? 0) + match[0].length]);
     }
@@ -228,8 +223,8 @@ export function renameRefusal(from: string, to: string, taken: readonly string[]
   if (name === from.trim()) {
     return "That is already the name.";
   }
-  const folded = name.toLowerCase();
-  if (folded !== from.trim().toLowerCase() && taken.some((other) => other.trim().toLowerCase() === folded)) {
+  const wanted = textKey(name);
+  if (wanted !== textKey(from) && taken.some((other) => textKey(other) === wanted)) {
     return `${name} is already somebody or somewhere else in this campaign.`;
   }
   return "";

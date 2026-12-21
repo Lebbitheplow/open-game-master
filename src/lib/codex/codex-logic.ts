@@ -1,4 +1,4 @@
-import { searchKey, textKey } from "@/lib/language/text-logic";
+import { compareNames, searchKey, textKey } from "@/lib/language/text-logic";
 
 // The Codex (notes wave C1): every person and place the party has met, how
 // often the story brought them up and where, worked out by code from the
@@ -327,7 +327,7 @@ export function orderEntries<T extends Pick<CodexEntry, "pinned" | "hidden" | "u
       return byRank;
     }
     const bySeen = (b.seen?.last.seq ?? -1) - (a.seen?.last.seq ?? -1);
-    return bySeen || a.name.localeCompare(b.name);
+    return bySeen || compareNames(a.name, b.name);
   });
 }
 

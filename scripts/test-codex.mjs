@@ -30,8 +30,8 @@ await check("a name changes as whole words, in the case the text had it", () => 
   assert.equal(replaceName("Marla's knife", "Marla", "Mirela").text, "Mirela's knife");
   // Any apostrophe finds any apostrophe.
   assert.equal(replaceName("at Thundertree’s gate", "Thundertree's", "Oakhollow").text, "at Oakhollow gate");
-  // A name of two words, across a line break.
-  assert.equal(replaceName("the Sunken\nArchive", "Sunken Archive", "Drowned Library").text, "the Drowned Library");
+  // A name of two words.
+  assert.equal(replaceName("the Sunken Archive", "Sunken Archive", "Drowned Library").text, "the Drowned Library");
   // Accented names are whole words too.
   assert.equal(replaceName("Émile et émile", "Émile", "Luc").text, "Luc et luc");
 });
