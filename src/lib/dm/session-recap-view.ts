@@ -91,7 +91,9 @@ export function recapView(campaignId: string, number: number, viewer: Viewer): R
         places: listLocations(campaignId)
           .filter((place) => viewer.steersStory || place.visited)
           .map((place) => place.name),
-        facts: listFactsVisibleTo(campaignId, ownedIds, viewer.steersStory).map((fact) => ({ subject: fact.subject, fact: fact.fact })),
+        // What the party knows, at every seat: the GM may be showing their
+        // screen, and the secrets have their own box in the GM's track.
+        facts: listFactsVisibleTo(campaignId, ownedIds, false).map((fact) => ({ subject: fact.subject, fact: fact.fact })),
       })
     : [];
   const view: RecapView = {

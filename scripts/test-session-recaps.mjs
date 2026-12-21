@@ -104,7 +104,7 @@ await test("each seat is told only its own: party facts for all, a character's o
     { subject: "Pact", fact: "The fiend owns the abbot.", knownBy: "storyteller", sourceSeq: 15 },
     { subject: "Old", fact: "Learned last session.", knownBy: "party", sourceSeq: 5 },
   ];
-  assert.deepEqual(logic.partyFactsIn(facts, span), ["Mara: Mara is a witch."]);
+  assert.deepEqual(logic.partyFactsIn(facts, span), ["Mara is a witch."]);
   assert.deepEqual(logic.ownFactsIn(facts, "kara", span), ["Key: The key opens the vault."]);
   assert.deepEqual(logic.ownFactsIn(facts, "brann", span), []);
   const gm = logic.gmRecap({ facts, span, arcs: [{ name: "The Drowned King", rung: 0, rungs: ["The king stirs"], status: "active" }], quests: [{ title: "Unmask the Abbot", visibility: "dm" }, { title: "Find Mara", visibility: "party" }] });

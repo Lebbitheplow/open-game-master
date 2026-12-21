@@ -128,7 +128,7 @@ export function SessionHoldBanner({
           className="session-hold-banner pointer-events-auto w-full max-w-xl shadow-elev-2"
           actions={
             <>
-              {lastReady ? (
+              {lastReady && !last?.unread ? (
                 <button type="button" onClick={() => openSessionRecap(hold.number)} className={bannerButtonClass(false)} data-session-recap-open="">
                   {t("Recap", { context: "session.hold.recap" })}
                 </button>
@@ -202,7 +202,7 @@ function LastSessionCard({ number, leftOff, onDismiss }: { number: number; leftO
   return (
     <span className="reveal mt-2 block rounded-lg border border-amber-500/35 bg-amber-500/[0.07] p-2.5" data-last-session="">
       <span className="eyebrow block text-[10px] text-amber-300/90">{t("Last session: the recap is ready")}</span>
-      {leftOff ? <span className="session-recap-text mt-1 line-clamp-3 block text-sm">{leftOff}</span> : null}
+      {leftOff ? <span className="session-recap-text mt-1 line-clamp-3 text-sm">{leftOff}</span> : null}
       <span className="mt-2 flex flex-wrap gap-1.5">
         <button type="button" onClick={() => openSessionRecap(number)} className={bannerButtonClass(true)} data-last-session-read="">
           {t("Read the recap")}

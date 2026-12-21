@@ -326,47 +326,48 @@ function Bullets({ lines, links }: { lines: string[]; links: RecapLink[] }) {
   );
 }
 
-// The people and places the reader's table knows, drawn as names that open
-// what this reader may see about them.
+// The people and places the reader's table knows, drawn as names. Pressing
+// one opens a card under the passage (inside the dialog on any width, where
+// a floating card ran off a phone's edge) with what the party knows of them.
 function Linked({ text, links }: { text: string; links: RecapLink[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const t = useT();
   if (!links.length) return <>{text}</>;
   const byName = new Map(links.map((link) => [link.name.toLowerCase(), link]));
+  const shown = open ? byName.get(open.toLowerCase()) : undefined;
   return (
     <>
       {splitByLinks(text, links.map((link) => link.name)).map((part, index) => {
         const link = part.link ? byName.get(part.link.toLowerCase()) : undefined;
         if (!link) return <Fragment key={index}>{part.text}</Fragment>;
-        const key = `${index}:${link.name}`;
+        const on = open?.toLowerCase() === link.name.toLowerCase();
         return (
-          <span key={index} className="relative inline">
-            <button
-              type="button"
-              aria-expanded={open === key}
-              onClick={() => setOpen(open === key ? null : key)}
-              className="recap-name rounded-sm text-amber-100 underline decoration-amber-400/50 decoration-dotted underline-offset-4 hover:decoration-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
-            >
-              {part.text}
-            </button>
-            {open === key ? (
-              <span role="note" className="motion-pop absolute left-0 top-full z-20 mt-1 block w-64 rounded-lg border border-stone-600/70 bg-stone-950 p-2.5 text-left text-xs leading-5 text-stone-200 shadow-elev-2">
-                <span className="eyebrow block text-[9px] text-amber-300/80">{link.kind === "person" ? t("Person") : t("Place")}</span>
-                <span className="block font-semibold text-stone-100">{link.name}</span>
-                {link.facts.length ? (
-                  <span className="mt-1 block space-y-0.5">
-                    {link.facts.map((fact, at) => (
-                      <span key={at} className="block">{fact}</span>
-                    ))}
-                  </span>
-                ) : (
-                  <span className="mt-1 block text-stone-400">{t("Nothing on file about them yet.")}</span>
-                )}
-              </span>
-            ) : null}
-          </span>
+          <button
+            key={index}
+            type="button"
+            aria-expanded={on}
+            onClick={() => setOpen(on ? null : link.name)}
+            className="recap-name rounded-sm text-amber-100 underline decoration-amber-400/50 decoration-dotted underline-offset-4 hover:decoration-amber-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400"
+          >
+            {part.text}
+          </button>
         );
       })}
+      {shown ? (
+        <span role="note" className="reveal mt-1.5 block rounded-lg border border-stone-600/60 bg-stone-900/70 p-2.5 text-left font-sans text-xs leading-5 text-stone-200">
+          <span className="eyebrow block text-[9px] text-amber-300/80">{shown.kind === "person" ? t("Person") : t("Place")}</span>
+          <span className="block font-semibold text-stone-100">{shown.name}</span>
+          {shown.facts.length ? (
+            <span className="mt-1 block space-y-0.5">
+              {shown.facts.map((fact, at) => (
+                <span key={at} className="block">{fact}</span>
+              ))}
+            </span>
+          ) : (
+            <span className="mt-1 block text-stone-400">{t("Nothing on file about them yet.")}</span>
+          )}
+        </span>
+      ) : null}
     </>
   );
 }

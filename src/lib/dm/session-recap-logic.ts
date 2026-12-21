@@ -360,8 +360,10 @@ export function recordSeatRecap(input: { deeds: string[]; rolls: string[]; facts
 
 export type ScopedFact = { subject: string; fact: string; knownBy: FactKnownBy; sourceSeq: number | null };
 
+// "Old Mara: she keeps the ferry", but not "Old Mara: Old Mara keeps the ferry".
 function factLine(fact: ScopedFact): string {
-  return `${fact.subject ? `${fact.subject}: ` : ""}${fact.fact}`;
+  const subject = fact.subject.trim();
+  return subject && !fact.fact.toLowerCase().startsWith(subject.toLowerCase()) ? `${subject}: ${fact.fact}` : fact.fact;
 }
 
 function inSpan(fact: ScopedFact, span: { fromSeq: number; toSeq: number }): boolean {
