@@ -358,6 +358,11 @@ const monsterSchema = z.object({
   desc: z.string().max(8_000).default(""),
   stats: z.unknown(),
   extraDamagePerRound: z.number().min(0).max(1_000).default(0),
+  // Where it came from (src/lib/provenance/provenance-logic.ts), read
+  // through its own schema where it lands. Absent in bundles from before
+  // provenance was kept; an item's, a spell's or an option's rides in its
+  // data.
+  provenance: z.unknown().optional(),
 });
 
 // Items, spells and character options travel as the same loose blob the

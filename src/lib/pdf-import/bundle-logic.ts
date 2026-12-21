@@ -1,4 +1,6 @@
 import { matchKey } from "./ai-logic.ts";
+import { importedProvenance } from "../provenance/provenance-logic.ts";
+import { DOCUMENT_FORMAT_LABELS } from "../doc-import/document-logic.ts";
 import type { Draft, DraftRecord } from "./draft-logic.ts";
 import { gridFit, type GridGuess } from "./picture-logic.ts";
 
@@ -133,6 +135,11 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
   const of = (kind: DraftRecord["kind"]) => included.filter((record) => record.kind === kind);
   const renamed = monsterNames(included, draft.title);
   const creature = (name: string) => renamed.get(matchKey(name)) ?? name;
+  // Where each creature and entry came from: this file, in its format, with
+  // the licence the GM gave it (a book's is unknown), and a model's part
+  // where the model found it (src/lib/provenance/provenance-logic.ts).
+  const format = DOCUMENT_FORMAT_LABELS[(draft.format ?? "pdf") as keyof typeof DOCUMENT_FORMAT_LABELS] ?? "PDF";
+  const provenanceOf = (record: DraftRecord) => importedProvenance({ format, file: fileName, licence: draft.licence ?? "unknown", ...(record.from === "model" ? { ai: true } : {}) });
 
   // Maps first: places and fights point at them.
   const maps = of("map").map((record) => {
@@ -188,7 +195,10 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
   // The species' faces first (speciesPortraits), then the people's.
   const faces = speciesPortraits(included);
   const usedArt = new Set<string>([...faces.values()].map((record) => record.key));
-  const species = of("species").filter((record) => !str(record.data.srd)).map((record) => speciesEntry(record, picture(str(faces.get(record.key)?.data.picture))));
+  const species = of("species").filter((record) => !str(record.data.srd)).map((record) => {
+    const entry = speciesEntry(record, picture(str(faces.get(record.key)?.data.picture)));
+    return { ...entry, data: { ...(entry.data as Record<string, unknown>), provenance: provenanceOf(record) } };
+  });
   const npcRecords = of("npc");
   const portraitFor = (record: DraftRecord) => {
     const onPage = art.filter((picture) => !usedArt.has(picture.key) && picture.pages.some((page) => record.pages.includes(page)));
@@ -324,6 +334,7 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
       desc: cut(str(record.data.text), 8_000),
       stats: record.data.stats,
       extraDamagePerRound: 0,
+      provenance: provenanceOf(record),
     }));
 
   // An SRD item or spell is the SRD's: nothing new is made for it.
@@ -332,7 +343,7 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
     .map((record) => ({
       kind: "spell",
       name: cut(record.name, 80),
-      data: { desc: cut(str(record.data.description), 20_000), level: Number(record.data.level) || 0, school: str(record.data.school) },
+      data: { desc: cut(str(record.data.description), 20_000), level: Number(record.data.level) || 0, school: str(record.data.school), provenance: provenanceOf(record) },
     }));
   const homebrew = of("item").filter((record) => !str(record.data.srd)).map((record) => ({
     kind: "item",
@@ -342,6 +353,7 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
       rarity: cut(str(record.data.rarity), 40),
       requiresAttunement: record.data.attunement === true,
       desc: cut(str(record.data.description), 20_000),
+      provenance: provenanceOf(record),
     },
   }));
 
@@ -383,8 +395,10 @@ export function draftToBundle(draft: Draft, fileName: string, picture: PictureLo
       version: "1.0.0",
       author: "",
       homepage: "",
-      inspiredBy: cut(`${draft.title || fileName}, imported from ${fileName} for private use`, 200),
-      rightsHolder: "The publisher of the imported book",
+      // A book is its publisher's; notes and documents are whoever the GM
+      // said they are, the GM's own private use until they say.
+      inspiredBy: cut(`${draft.title || fileName}, imported from ${fileName}${draft.format && draft.licence && draft.licence !== "unknown" ? "" : " for private use"}`, 200),
+      rightsHolder: draft.format ? "" : "The publisher of the imported book",
       shelf: "all",
     },
     genre: "high_fantasy",

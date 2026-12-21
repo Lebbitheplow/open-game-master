@@ -227,10 +227,15 @@ export function mergeProvenance(stored: unknown, incoming: unknown): Provenance 
 // their table, and anything that would hand it on (a bundle, a world pack)
 // is marked for their own use only. The author's own work, an open licence
 // or anything written here is free to share.
+//
+// "Unknown" is said, not assumed: the importers of outside text and files
+// say it (importedProvenance), while an entry from an OGM workshop bundle
+// that carried no provenance is its sharer's deliberate share, already
+// marked when it was private (src/lib/db/private-sources.ts).
 export function isPrivateProvenance(provenance: Provenance | null | undefined): boolean {
   if (!provenance) return false;
   if (provenance.origin !== "imported" && provenance.origin !== "converted") return false;
-  return !provenance.licence || provenance.licence === "unknown";
+  return provenance.licence === "unknown";
 }
 
 // The one plain line that says why.

@@ -1,5 +1,6 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
+import { privateMarkOf } from "@/lib/provenance/provenance-logic";
 import { createHash } from "node:crypto";
 import { compareNames } from "@/lib/language/text-logic";
 import { readFileSync } from "node:fs";
@@ -535,6 +536,7 @@ export function exportWorkshopBundle(
       desc: entry.desc,
       stats: entry.draft.stats,
       extraDamagePerRound: entry.draft.extraDamagePerRound,
+      ...(entry.provenance ? { provenance: entry.provenance } : {}),
     })),
     homebrew: shelf.homebrew.map((entry) => ({
       kind: entry.kind as Exclude<typeof entry.kind, "monster">,
@@ -595,7 +597,12 @@ export function exportWorkshopBundle(
     dependsOn: common ? { name: common.title.slice(0, 80) } : null,
     // The workshop's own mark, or the mark of a book's creature or item
     // it takes along from the shelf.
-    privateSource: privateSourceOf(workshopId) || privateSourceOfEntries([...shelf.monsters.map((monster) => monster.id), ...shelf.homebrew.map((entry) => entry.id)]),
+    // An entry brought in with no known licence makes the bundle its
+    // owner's own too (src/lib/provenance/provenance-logic.ts).
+    privateSource:
+      privateSourceOf(workshopId) ||
+      privateSourceOfEntries([...shelf.monsters.map((monster) => monster.id), ...shelf.homebrew.map((entry) => entry.id)]) ||
+      privateMarkOf(shelf.report.private),
   };
 
   // The region maps, with their anchors as indexes into the places: the

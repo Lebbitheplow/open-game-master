@@ -1,4 +1,5 @@
 import type { Campaign } from "@/lib/db/campaigns";
+import { draftedProvenance } from "@/lib/provenance/provenance-logic";
 import { ask } from "@/lib/dm/world-ai";
 import { replyJson } from "@/lib/worldforge/forge";
 import { outlineMessages, readOutlineReply, type Outline, type OutlineAsset } from "@/lib/worldforge/outline";
@@ -98,7 +99,8 @@ async function makeCreature(campaign: Campaign, userId: string, asset: Pick<Outl
   const checked = checkMonsterDraft(sent);
   if ("error" in checked) return { stage: "check", error: `The Bestiary refused ${asset.name}: ${checked.error}` };
   const desc = read.desc || asset.summary;
-  const monster = createHomebrewMonster(userId, checked.draft, desc);
+  // A model drafted it: the Bestiary says so on it for good.
+  const monster = createHomebrewMonster(userId, checked.draft, desc, {}, draftedProvenance());
   const detail = `${block ? `From the SRD's ${block.name}, ` : ""}${describeMonster(checked.draft)}`;
   return { made: { kind: "creature", name: monster.draft.name, id: monster.id, lands: "Bestiary", detail, ...worldEntryFor(campaign.id, "monster", monster.id, desc) } };
 }
@@ -116,7 +118,7 @@ async function makeItem(campaign: Campaign, userId: string, asset: Pick<OutlineA
   if (!schema.success) return { stage: "check", error: `Homebrew refused ${asset.name}: ${schema.error.issues[0]?.path.join(".") || "its fields"} is not something an item can hold.` };
   const normalized = normalizeHomebrewData("item", schema.data.data, schema.data.name);
   if ("error" in normalized) return { stage: "check", error: `Homebrew refused ${asset.name}: ${normalized.error}` };
-  const entry = createHomebrew(userId, { kind: "item", name: schema.data.name, data: normalized.data });
+  const entry = createHomebrew(userId, { kind: "item", name: schema.data.name, data: normalized.data }, { provenance: draftedProvenance() });
   return {
     made: { kind: "item", name: entry.name, id: entry.id, lands: "Homebrew", detail: describeHomebrew("item", entry.data), ...worldEntryFor(campaign.id, "item", entry.id, String(entry.data.desc ?? "")) },
   };

@@ -25,7 +25,7 @@ import { OutlineView } from "./OutlineView";
 import { TablePrep } from "./TablePrep";
 import type { OpenPrep } from "./PlaceBattleMaps";
 import type { PlaceBindingKind } from "@/lib/worldforge/model";
-import { offersImages, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersImages, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import type { SceneLoss } from "@/lib/worldforge/scenes";
 import { SceneLosses } from "./SceneLosses";
 import { useT } from "@/lib/locale";
@@ -297,7 +297,7 @@ export function WorldForgePanel({
         {/* The book's people, places, factions, lore, ties and story, laid
             into this world; its review card opens below the row. */}
         <div className="w-full">
-          <PdfImportButton campaignId={campaignId} className={ui.btnSmall} label={t("Add an adventure PDF to this world")} onImported={refresh} />
+          <PdfImportButton campaignId={campaignId} className={ui.btnSmall} label={hostOffers(capabilities, "documentImport") ? t("Add an adventure or notes to this world") : t("Add an adventure PDF to this world")} onImported={refresh} />
         </div>
       </div>
       )}

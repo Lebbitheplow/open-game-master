@@ -60,7 +60,8 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
   // Your shelf (hand-built monsters, homebrew items, spells and options):
   // all of it, or only what this workshop uses; and what the export said.
   const [shelfScope, setShelfScope] = useState<"all" | "used">("all");
-  const [shelf, setShelf] = useState<{ included: string[]; unused: string[]; missing: string[] } | null>(null);
+  // `private` and `drafted`: absent from a host older than provenance.
+  const [shelf, setShelf] = useState<{ included: string[]; unused: string[]; missing: string[]; private?: string[]; drafted?: string[] } | null>(null);
 
   const manifest = {
     name: name.trim(),
@@ -344,6 +345,16 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
           {shelf.missing.length ? (
             <p className="text-amber-300">
               {t("Named by its Cast, fights, roll tables, shops or Homebrew but found nowhere, here or in the books: {names}. The importer's table will not find them either.", { names: shelf.missing.join(", ") })}
+            </p>
+          ) : null}
+          {shelf.private?.length ? (
+            <p className="live-in text-amber-200/90" data-testid="bundle-private">
+              {t("Brought in with no known licence, so this bundle is for your own use and cannot become a world pack: {names}. Pick their licence under Credit and licence to share them.", { names: shelf.private.join(", ") })}
+            </p>
+          ) : null}
+          {shelf.drafted?.length ? (
+            <p className="live-in" data-testid="bundle-drafted">
+              {t("A model wrote part of: {names}. The bundle says so on each.", { names: shelf.drafted.join(", ") })}
             </p>
           ) : null}
         </div>

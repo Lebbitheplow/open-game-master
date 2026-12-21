@@ -17,6 +17,7 @@ import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
 import { textKey } from "@/lib/language/text-logic";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
+import { isPrivateProvenance, provenanceOf, readProvenance } from "@/lib/provenance/provenance-logic";
 
 // A workshop bundle's share of its author's shelf (hand-built monsters, and
 // items, spells and options), both ways (docs/workshop-rulebook-audit-
@@ -46,6 +47,11 @@ export type ShelfReport = {
   unused: string[];
   // Monster names the workshop's Cast or fights use that answer to nothing.
   missing: string[];
+  // What went in that was brought in with no known licence, which makes the
+  // bundle its owner's own, and what a model wrote part of
+  // (src/lib/provenance/provenance-logic.ts).
+  private: string[];
+  drafted: string[];
 };
 
 export const PORTABLE_REF = "homebrew:@";
@@ -242,6 +248,14 @@ export function shelfForBundle(input: {
       // Monsters by the name the rows use, as they always were; the rest
       // say what kind of thing they are.
       missing: [...missingMonsters, ...missingSpells.map((name) => label("spell", name)), ...missingItems.map((name) => label("item", name))],
+      private: [
+        ...keepMonsters.filter((monster) => isPrivateProvenance(monster.provenance)).map((monster) => monster.draft.name),
+        ...keepHomebrew.filter((entry) => isPrivateProvenance(provenanceOf(entry.data))).map((entry) => entry.name),
+      ],
+      drafted: [
+        ...keepMonsters.filter((monster) => monster.provenance?.ai).map((monster) => monster.draft.name),
+        ...keepHomebrew.filter((entry) => provenanceOf(entry.data)?.ai).map((entry) => entry.name),
+      ],
     },
   };
 }
@@ -412,7 +426,7 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
       renames.set(`monster:${textKey(monster.name)}`, name);
       renamed.push(`${label("monster", monster.name)} is "${name}" here: your own ${monster.name} has other rules.`);
     }
-    ids.set(`monster:${textKey(monster.name)}`, createHomebrewMonster(userId, { ...draft, name }, monster.desc).id);
+    ids.set(`monster:${textKey(monster.name)}`, createHomebrewMonster(userId, { ...draft, name }, monster.desc, {}, readProvenance(monster.provenance)).id);
     monsterNames.add(textKey(name));
     copied += 1;
   }
