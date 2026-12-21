@@ -224,6 +224,22 @@ async function budgetRow(id, fn) {
       assert.ok(fullSpare >= 3_000, `the full set is ${fullTokens} tokens at a ${label} table: ${fullSpare} spare on a 64K window, under the 3,000 the guard keeps`);
     });
   }
+  // The living world (src/lib/world): a place held, a clock that changes a
+  // place, news untold. It is read by code and offered no tool and no field,
+  // so the busiest table costs the same with it as without (the GAME STATE
+  // line it adds is written only for a place that changed).
+  await budgetRow("budget:lean-48k:every-family-scares-story-living-world", async () => {
+    const before = [larger(scary, true, true), larger(scary, true, false)];
+    const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+    const { insertFaction } = await import("../src/lib/db/factions.ts");
+    const { changePlace } = await import("../src/lib/world/place-changes.ts");
+    const { insertStoryClock } = await import("../src/lib/db/story-clocks.ts");
+    const town = upsertCurrentLocation({ campaignId: plain.id, name: "Millbrook" });
+    const faction = insertFaction(plain.id, { name: "The Iron Hand", goal: "take the valley" });
+    assert.ok(!("error" in changePlace(plain.id, { locationId: town.id, kind: "held", faction: faction.id, why: "the gates opened", by: "gm" })));
+    insertStoryClock(plain.id, { name: "The siege", segments: 4, attachKind: "faction", attachId: faction.id, fills: "the town falls.", pace: "day", placeEffect: { place: "Millbrook", state: "razed", faction: "" } });
+    assert.deepEqual([larger(scary, true, true), larger(scary, true, false)], before, "the living world added tool definitions");
+  });
 }
 
 // The compact windows the docs promise (src/lib/story-window.ts,

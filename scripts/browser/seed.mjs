@@ -1435,6 +1435,38 @@ const storyPrep = {};
   }
 }
 
+// A table the GM runs, with a world that moves (scenario living-world): the
+// party in Millbrook, Fairhaven one road away, and a faction to hold it.
+// One per viewport, since the scenario changes a place and shares news.
+const livingWorld = {};
+{
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { upsertCurrentLocation, insertKnownLocation, setLocationLinks } = await import("../../src/lib/db/locations.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Living World Table (${viewport})`,
+      description: "A table whose world changes while the party is away.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the living world table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "rogue", level: 2 }));
+    const millbrook = upsertCurrentLocation({ campaignId: table.id, name: "Millbrook", connections: ["Fairhaven"] });
+    setLocationLinks(millbrook.id, { ambience: { bed: "town", music: "" } });
+    const fairhaven = insertKnownLocation({ campaignId: table.id, name: "Fairhaven", connections: ["Millbrook"] });
+    setLocationLinks(fairhaven.id, { ambience: { bed: "town", music: "" } });
+    const ironHand = insertFaction(table.id, { name: "The Iron Hand", goal: "Take the river valley" });
+    livingWorld[viewport] = { id: table.id, millbrook: millbrook.id, fairhaven: fairhaven.id, ironHand: ironHand.id };
+  }
+}
+
 // A fight opened from farther off than any board holds, per viewport (issue
 // 741): it threw after the map was written and left a black board.
 const longOpening = {};
@@ -5682,6 +5714,7 @@ const ids = {
   directed,
   gmTools,
   storyPrep,
+  livingWorld,
   longOpening,
   fightInBuilding,
   enemyTurns,
@@ -5809,6 +5842,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(storyPrep).map(([viewport, table]) => [table.id, `Story Prep Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(livingWorld).map(([viewport, table]) => [table.id, `Living World Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
