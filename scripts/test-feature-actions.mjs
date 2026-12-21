@@ -47,9 +47,11 @@ const MEND = {
 };
 
 const failures = [];
+const pending = [];
 function test(name, body) {
   try {
-    body();
+    const ran = body();
+    if (ran instanceof Promise) pending.push(ran.catch((error) => failures.push(`${name}\n  ${error.message}`)));
   } catch (error) {
     failures.push(`${name}\n  ${error.message}`);
   }
@@ -171,6 +173,18 @@ test("The action's spell row has no components, no school and no class, and cast
   assert.deepEqual([data.components, data.casting_time, data.range, data.featureAction], ["", "1 bonus action", "30 feet", true]);
 });
 
+test("In the browser, with no table of the workshop's uses, an action spending its feat's use finds the counter by its id's tag, and the feat's own uses card is left to the action.", async () => {
+  const { actionPrice, countersSpentByActions } = await import("../src/lib/srd/action-cost.ts");
+  const { workshopUseId } = await import("../src/lib/srd/workshop-uses.ts");
+  const id = workshopUseId("Ember Adept", { count: 2, recharge: "short", action: "bonus", effect: { kind: "none" } });
+  const sheet = { name: "Tamsin", resources: { [id]: { max: 2, used: 1 }, second_wind: { max: 1, used: 0 } }, equipment: [] };
+  const held = { action: checkFeatureAction(LASH).ok, source: "Ember Adept", item: false, owner: { kind: "feat" } };
+  assert.deepEqual(actionPrice(sheet, held), { kind: "counter", id, name: "Ember Adept", need: 1, left: 1, max: 2 });
+  assert.deepEqual([...countersSpentByActions(sheet, [held])], [id]);
+  assert.ok("error" in actionPrice(sheet, { ...held, source: "Ember Adepts" }), "another feature's name finds no counter");
+});
+
+await Promise.all(pending);
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);

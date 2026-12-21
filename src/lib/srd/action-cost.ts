@@ -2,7 +2,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { textKey } from "@/lib/language/text-logic";
 import { chargeRuleOf, chargesLeft } from "@/lib/srd/item-charge-rules";
 import { sheetResourceDef } from "@/lib/srd/class-resources";
-import { workshopUseId, workshopUseOf } from "@/lib/srd/workshop-uses";
+import { workshopUseId, workshopUseIdOnSheet, workshopUseOf } from "@/lib/srd/workshop-uses";
 import type { HeldAction } from "@/lib/srd/workshop-actions";
 
 // What a held workshop action costs this character now
@@ -41,8 +41,10 @@ export function actionPrice(sheet: CharacterSheet, held: HeldAction): ActionPric
         if (!row || !rule) return { error: `${action.name} spends a charge of ${held.source}, which holds none.` };
         return { kind: "charges", item: row.name, left: chargesLeft(row, rule), max: typeof rule.max === "number" ? rule.max : null };
       }
+      // The server reads the feature's uses from the table; the browser, which
+      // has no such table, finds the counter by the tag its id carries.
       const found = workshopUseOf(sheet, held.source, held.owner?.kind === "feat");
-      const id = found ? workshopUseId(found.name, found.use) : null;
+      const id = (found ? workshopUseId(found.name, found.use) : null) ?? workshopUseIdOnSheet(sheet.resources, held.source);
       const state = id ? sheet.resources?.[id] : undefined;
       if (!id || !state) return { error: `${action.name} spends a use of ${held.source}, which has no uses on ${sheet.name}'s sheet.` };
       return { kind: "counter", id, name: held.source, need: 1, left: state.max - state.used, max: state.max };

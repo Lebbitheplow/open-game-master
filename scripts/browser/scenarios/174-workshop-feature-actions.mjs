@@ -10,7 +10,7 @@
 //     with its DEX save DC and its dice, raised, aimed at the goblin and sent,
 //     and the feat's use is spent.
 import { request } from "playwright-core";
-import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, untilStill, upTo } from "../lib.mjs";
 
 async function themed(t, scope, name) {
   const { page } = t;
@@ -91,17 +91,29 @@ export default {
       await t.open(`/campaigns/${table.id}`);
       const tab = page.locator(`${root}button, ${root}[role="tab"]`).filter({ hasText: /^\s*table\s*$/i }).locator("visible=true");
       if (await tab.count()) await t.tap(tab.first());
-      const card = page.locator(`${root}.hand-fan button.hand-card[aria-label^="Searing Lash,"]`).locator("visible=true");
-      await eventually(() => card.count(), { timeoutMs: 30_000, label: "the Searing Lash card" });
-      await card.first().scrollIntoViewIfNeeded();
+      // The card where it is dealt: in the fan, or on its row behind More.
+      const inFan = (name) => page.locator(`${root}.hand-fan button.hand-card[aria-label^="${name},"]`).locator("visible=true");
+      const moreButton = page.locator(`${root}button.hand-more`).locator("visible=true");
+      const moreRow = page.locator("li.hand-more-row button").filter({ has: page.locator(".font-display", { hasText: /^Searing Lash$/ }) }).locator("visible=true");
+      const title = page.getByText("Roll initiative", { exact: true }).locator("visible=true");
+      await eventually(async () => (await title.count()) === 0, { timeoutMs: 30_000, label: "the fight's title card gone" });
+      await eventually(async () => (await inFan("Searing Lash").count()) > 0 || (await moreButton.count()) > 0, { timeoutMs: 30_000, label: "the Hand dealt" });
+      let card = inFan("Searing Lash").first();
+      if (!(await upTo(() => inFan("Searing Lash").count(), 5_000))) {
+        await t.tap(moreButton.first());
+        await eventually(() => moreRow.count(), { label: "Searing Lash behind More" });
+        card = moreRow.first();
+      }
+      check((await inFan("Ember Adept").count()) === 0, "the feat's uses are spent on its action's card, not dealt as a card of their own");
+      await card.scrollIntoViewIfNeeded();
       await untilStill(page);
-      const face = (await card.first().textContent()) ?? "";
+      const face = (await card.textContent()) ?? "";
       check(/2d6/.test(face) && /DEX/.test(face), `the card names its dice and its save (${face})`);
-      check(!(await card.first().isDisabled()), "the card can be played");
+      check(!(await card.isDisabled()), "the card can be played");
       await t.shot("action-card");
-      if (t.touch) await t.tap(card.first());
+      if (t.touch) await t.tap(card);
       else {
-        await card.first().focus();
+        await card.focus();
         await page.keyboard.press("Enter");
       }
       const aimBar = page.locator(`${root}.hand-aim`).locator("visible=true").first();

@@ -61,6 +61,9 @@ export function stepTitle(kind: ActionStepKind, t: T): string {
 
 const DIE_SIZES = ["4", "6", "8", "10", "12"] as const;
 
+// A damage type's word starts its pick's label, as the other picks' do.
+const upperFirst = (word: string) => word.charAt(0).toUpperCase() + word.slice(1);
+
 // "2d6+1" as its parts, for the pickers; an expression they cannot show
 // (two kinds of dice) leaves them on the first die.
 function diceParts(dice: string): { count: number; die: string; plus: number } {
@@ -149,7 +152,7 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepP
           <SelectField
             label={t("Damage type")}
             value={String(step.type ?? "fire") as (typeof ACTION_DAMAGE_TYPES)[number]}
-            options={ACTION_DAMAGE_TYPES.map((type) => ({ value: type, label: damageTypeWord(type, locale) }))}
+            options={ACTION_DAMAGE_TYPES.map((type) => ({ value: type, label: upperFirst(damageTypeWord(type, locale)) }))}
             onChange={(type) => field("type", type)}
           />
         ) : null}

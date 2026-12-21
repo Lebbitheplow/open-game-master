@@ -4288,6 +4288,7 @@
     "lib/dm/suggest.ts#str-list": [["english-source", 1, "the READ-ONLY DATA fence the server writes round the data in the coach's prompt, as Ask's prompt has it: written, never matched against anything"]],
     "lib/hints-pref.ts#str-eq": [["key", 1, "the value this device stores for the hints switch (off), compared as stored"]],
     "app/workshop/homebrew/ActionStepFields.tsx#toLowerCase": [["key",2,"a dice expression the author typed, folded as the dice engine reads it"]],
+    "app/workshop/homebrew/ActionStepFields.tsx#toUpperCase": [["display",1,"a damage type's word with its first letter up, as the picker's other labels start"]],
     "lib/battlemap/hand-actions.ts#toUpperCase": [["display",1,"a save ability's id for the card's label"]],
     "lib/dm/feature-action-reaction.ts#toLowerCase": [["key",1,"the readied mark, ODM's own condition token"]],
     "lib/srd/feature-action-words.ts#toLowerCase": [["display",2,"an action's own first lines lowered inside the storyteller's summary"]],
