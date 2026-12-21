@@ -252,6 +252,9 @@ button:hover > .rail-glyph { filter: none; opacity: 1; }
   font-size: 0.95rem;
   line-height: 1.6;
   font-style: normal;
+  /* A recap read from a session's stored recap lists its events one to a
+     line (src/lib/dm/session-recap-logic.ts previouslyFromRecap). */
+  white-space: pre-line;
   /* The stone palette turns over in the day theme, so this reads dark there. */
   color: var(--color-stone-200);
 }

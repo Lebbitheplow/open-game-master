@@ -198,6 +198,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // A session ended and the next one started (issue 586): every seat leaves
   // play together and comes back together.
   session_ended: TABLE,
+  // A session recap's state and its progress in words: no recap text rides
+  // the stream (each seat reads its own through the route).
+  session_recap_updated: TABLE,
+  session_recap_progress: TABLE,
   session_started: TABLE,
   // Media and sound.
   image_ready: TABLE,
