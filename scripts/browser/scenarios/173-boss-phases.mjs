@@ -37,6 +37,10 @@ const scenario = {
           attacks: [claw],
           attacksPerTurn: 1,
           traits: [],
+          specials: [
+            { name: "Fire Breath", recharge: 5, save: "dex", dc: 13, damage: "6d6", damageType: "fire", halfOnSave: true },
+            { name: "Smoke Cloud", perDay: 1, save: "con", dc: 12, condition: "blinded" },
+          ],
           resist: "",
           immune: "",
           vulnerable: "",
@@ -71,8 +75,14 @@ const scenario = {
         // in a phase included (their shared classes are 40px on a phone).
         [...node.querySelectorAll("button, input:not([type=checkbox]), select")]
           // A stepper's target is the whole 40px stepper (kit.css .kit-stepper),
-          // as scenario 167 measures it.
-          .filter((entry) => ((box) => box.height > 0 && box.height < 39.5)((entry.closest(".kit-stepper") ?? entry).getBoundingClientRect()))
+          // as scenario 167 measures it; a glyph with a 40px reach round it
+          // (.tap-reach on an ⓘ, a switch's press area, globals.css) by that
+          // reach, as scenario 92 does.
+          .filter((entry) => {
+            const box = (entry.closest(".kit-stepper") ?? entry).getBoundingClientRect();
+            const reached = ["::after", "::before"].map((pseudo) => getComputedStyle(entry, pseudo)).map((reach) => (reach.content !== "none" && reach.position === "absolute" ? parseFloat(reach.height) || 0 : 0));
+            return box.height > 0 && Math.max(box.height, ...reached) < 39.5;
+          })
           .map((entry) => entry.getAttribute("aria-label") || entry.textContent?.trim() || entry.getAttribute("placeholder") || entry.tagName),
       );
       check(small.length === 0, `every button in ${what} is finger-sized (${small.join(", ")})`);
@@ -109,6 +119,26 @@ const scenario = {
     await untilStill(page);
     await themes("editor-phases", `${root}[data-group="monster-phases"], [role="dialog"] [data-group="monster-phases"]`);
     await fingerSized('[data-group="monster-phases"]', "the Phases group");
+    // The phase's own breath, in place of the block's, through the block's
+    // own special editor; and a block special it loses, picked.
+    const ownSpecials = first.locator('[data-kit-reused="specials"]');
+    await t.tap(ownSpecials.getByRole("button", { name: "Breath, gaze or other action" }));
+    const breathName = ownSpecials.locator('input[placeholder="Fire Breath"]').first();
+    await eventually(() => breathName.isVisible(), { label: "the phase's new special" });
+    check((await breathName.evaluate((node) => node.closest(".live-in")?.getAnimations().length ?? 0)) > 0, "the phase's new special moves in");
+    await breathName.fill("Fire Breath");
+    const loses = first.getByRole("group", { name: /Specials Molten Fury loses/ });
+    await eventually(() => loses.isVisible(), { label: "the specials it loses" });
+    check(/Fire Breath/.test(await loses.innerText()) && /Smoke Cloud/.test(await loses.innerText()), "the block's specials are offered to lose");
+    const smoke = loses.getByRole("button", { name: "Smoke Cloud" });
+    await t.tap(smoke);
+    check((await smoke.getAttribute("aria-pressed")) === "true", "a picked special is marked lost");
+    // The chip's tap ripple ends before the page is read as still: pressed,
+    // the chip re-renders under it.
+    await eventually(() => smoke.evaluate((node) => node.getAnimations({ subtree: true }).every((entry) => entry.playState !== "running")), { label: "the picked chip at rest" });
+    await untilStill(page);
+    await t.shot("editor-phase-specials");
+    await fingerSized('[data-group="monster-phases"]', "the Phases group with a special of its own");
     // The phase's own specials and spellcasting: a picked spellcasting opens
     // the block's spell editor, reused.
     const casting = first.getByRole("combobox", { name: /Spellcasting in/ }).or(first.getByRole("button", { name: /Spellcasting in/ })).first();
@@ -132,6 +162,10 @@ const scenario = {
     await blockAttack.scrollIntoViewIfNeeded();
     await untilStill(page);
     await t.shot("editor-block-attacks");
+    await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
+    await untilStill(page);
+    await t.shot("editor-block-attacks-day");
+    await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
     if (phone) {
       const height = await blockAttack.evaluate((node) => node.getBoundingClientRect().height);
       check(height >= 39.5, `the block's own attack name box is finger-sized on a phone (${height}px)`);
@@ -154,6 +188,8 @@ const scenario = {
     const saved = (await reread()).draft.stats.phases;
     check(saved[1].name === "Last Ember", `the second phase keeps its name (${saved[1].name})`);
     check(saved[1].at < 50, `and starts lower (${saved[1].at})`);
+    check(saved[0].specials?.[0]?.name === "Fire Breath" && saved[0].specials[0].recharge === 5, `the first phase keeps its own breath (${JSON.stringify(saved[0].specials)})`);
+    check(JSON.stringify(saved[0].dropSpecials) === JSON.stringify(["Smoke Cloud"]), `and the special it loses (${JSON.stringify(saved[0].dropSpecials)})`);
 
     // ---- at the table: the tracker ----
     const started = await api.post(`${base}/api/workshops/${workshopId}/test-fight`, { data: { creature: { monster: monster.slug, count: 1 }, runner: "person" } });
@@ -180,6 +216,7 @@ const scenario = {
     check(hurt.ok(), `the GM seat bloodied it (${hurt.status()})`);
     const told = JSON.stringify(await hurt.json());
     check(/fire pours out/.test(told), `the result tells of the change (${told.slice(0, 200)})`);
+    check(/can now use Fire Breath \(ready\)/.test(told) && /can no longer use Smoke Cloud/.test(told), `the result names the breath it now has and the special it lost (${told.slice(0, 400)})`);
     const chip = page.locator(`${root}[data-enemy-phase="Molten Fury"]`).locator("visible=true").first();
     await eventually(() => chip.isVisible(), { timeoutMs: 20_000, label: "the phase on the tracker" });
     const popped = await page.evaluate(() => window.__phaseChips.length);
