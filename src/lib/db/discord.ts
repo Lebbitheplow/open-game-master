@@ -36,8 +36,9 @@ export function recordDiscordPost(campaignId: string, webhookUrl: string, post: 
   if (!link || link.webhookUrl !== webhookUrl) {
     return;
   }
-  const { gone: _gone, ...rest } = link;
-  writeLink(campaignId, { ...rest, ...(post.ok || !link.gone ? {} : { gone: true }), lastPost: post });
+  const next: DiscordLink = { ...link, lastPost: post };
+  if (post.ok) delete next.gone;
+  writeLink(campaignId, next);
 }
 
 // Discord said the webhook no longer exists. Returns true the first time, so
