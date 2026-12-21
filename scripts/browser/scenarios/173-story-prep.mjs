@@ -70,6 +70,7 @@ export default {
     await eventually(async () => /only 1 clue leads to it/.test(((await warnings.textContent()) ?? "").replace(/\s+/g, " ")), { label: "the warning recounted" });
     await t.shot("storyboard-clues");
     await axeBothThemes(t, "[data-story-clues]", "the Storyboard's secrets and clues");
+    await axeBothThemes(t, "[data-compile-warnings]", "the compile preview's warnings");
 
     // A clock beside the board, made from picks.
     const clocks = page.locator(`${root}[data-story-clocks]`).locator("visible=true").first();

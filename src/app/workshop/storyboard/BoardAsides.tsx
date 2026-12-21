@@ -200,14 +200,18 @@ export function CompileWarnings({ warnings }: { warnings: string[] }) {
   const t = useT();
   if (!warnings?.length) return null;
   return (
-    <ul className="stagger mt-1 space-y-1" role="status" aria-label={t("Before you play this")} data-compile-warnings="">
-      {warnings.map((warning) => (
-        <li key={warning} className="flex items-start gap-1.5 text-[11px] leading-snug text-amber-300/90">
-          <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-          <span>{warning}</span>
-        </li>
-      ))}
-    </ul>
+    // A live region around the list, not on it: role="status" on the <ul>
+    // takes away its list role and orphans its items.
+    <div role="status">
+      <ul className="stagger mt-1 space-y-1" aria-label={t("Before you play this")} data-compile-warnings="">
+        {warnings.map((warning) => (
+          <li key={warning} className="flex items-start gap-1.5 text-[11px] leading-snug text-amber-300/90">
+            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+            <span>{warning}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

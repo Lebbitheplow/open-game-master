@@ -130,14 +130,18 @@ export function StoryCluesPanel({
           : t("The secrets still to learn and the clues that teach them. Tick a clue when the party has it and a secret when they have worked it out; the storyteller marks them the same way.")}
       </p>
       {data.warnings.length ? (
-        <ul className="stagger space-y-1" role="status" data-clue-warnings="">
-          {data.warnings.map((warning) => (
-            <li key={warning.id} className="flex items-start gap-1.5 text-[11px] leading-snug text-amber-300/90">
-              <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
-              <span>{warning.message}</span>
-            </li>
-          ))}
-        </ul>
+        // The live region wraps the list: role="status" on the <ul> itself
+        // takes away its list role, and its items are then orphaned.
+        <div role="status">
+          <ul className="stagger space-y-1" data-clue-warnings="">
+            {data.warnings.map((warning) => (
+              <li key={warning.id} className="flex items-start gap-1.5 text-[11px] leading-snug text-amber-300/90">
+                <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                <span>{warning.message}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
       {error ? <PanelError className="text-[11px]">{error}</PanelError> : null}
       {!data.revelations.length && !orphans.length ? (
