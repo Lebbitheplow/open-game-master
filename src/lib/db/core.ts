@@ -2329,6 +2329,9 @@ function ensureSchema(db: SqliteDatabase) {
   addColumns("roll_tables", [
     ["drawn_json", `TEXT NOT NULL DEFAULT '[]'`],
     ["no_replacement", `INTEGER NOT NULL DEFAULT 0`],
+    // Drafted by the GM's own AI client over MCP (src/lib/agents/ai-draft-logic.ts).
+    // Set once and never cleared, so the table says so for good.
+    ["ai_drafted", `INTEGER NOT NULL DEFAULT 0`],
   ]);
 
   // The scene layer (docs/workshop-parity-audit.md phase 13): labels on

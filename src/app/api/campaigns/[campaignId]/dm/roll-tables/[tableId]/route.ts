@@ -23,6 +23,8 @@ const patchSchema = z.object({
   // Draw without replacement, and forget what has been drawn so far.
   noReplacement: z.boolean().optional(),
   reset: z.boolean().optional(),
+  // Sent by the GM's own AI client (src/lib/agents/authoring-tools.ts).
+  aiDrafted: z.literal(true).optional(),
 });
 
 export async function PATCH(
@@ -77,6 +79,7 @@ export async function PATCH(
       entries,
       noReplacement: parsed.data.noReplacement,
       resetDrawn: parsed.data.reset,
+      aiDrafted: parsed.data.aiDrafted,
     }),
   });
 }

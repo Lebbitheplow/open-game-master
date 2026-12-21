@@ -24,6 +24,9 @@ const patchSchema = z.object({
   // there. Left out, the stored ones stay.
   origin: z.unknown().optional(),
   adjust: z.unknown().optional(),
+  // The AI-draft mark (src/lib/agents/ai-draft-logic.ts), kept only in its
+  // own shape.
+  provenance: z.unknown().optional(),
 });
 
 export async function GET(

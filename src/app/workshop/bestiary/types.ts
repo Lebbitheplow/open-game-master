@@ -20,6 +20,8 @@ export type Monster = {
   // them sends neither.
   origin?: MonsterOrigin;
   adjust?: AdjustRecipe;
+  // Drafted by the GM's own AI client over MCP; absent otherwise.
+  aiDrafted?: true;
 };
 
 // A copy that is not kept yet: what the create route answers a preview with.

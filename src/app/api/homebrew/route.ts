@@ -1,3 +1,4 @@
+import { withAiMark } from "@/lib/agents/ai-draft-logic";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { createHomebrew, listHomebrew } from "@/lib/db/homebrew";
 import { normalizeHomebrewForSave } from "@/lib/homebrew/species-choice-server";
@@ -68,7 +69,10 @@ export async function POST(request: Request) {
   if ("error" in normalized) {
     return Response.json({ error: normalized.error }, { status: 400 });
   }
-  const entry = createHomebrew(user.id, { ...parsed.data, data: normalized.data });
+  // A draft from the GM's own AI client carries its mark through the
+  // normalizer, which keeps only the fields it knows (ai-draft-logic.ts).
+  const data = withAiMark(normalized.data as Record<string, unknown>, (parsed.data.data as { provenance?: unknown }).provenance);
+  const entry = createHomebrew(user.id, { ...parsed.data, data: data as typeof normalized.data });
   forgetTableFeats();
   forgetTableHazards();
   return Response.json({ entry }, { status: 201 });

@@ -147,6 +147,9 @@ const bodySchema = z.union([
     desc: z.string().trim().max(8_000).default(""),
     origin: z.unknown().optional(),
     adjust: z.unknown().optional(),
+    // The AI-draft mark (src/lib/agents/ai-draft-logic.ts), kept only in
+    // its own shape.
+    provenance: z.unknown().optional(),
   }),
 ]);
 

@@ -19,6 +19,8 @@ const createSchema = z.object({
   // the point is that a table pasted out of a book works.
   text: z.string().trim().min(1).max(20_000),
   noReplacement: z.boolean().optional(),
+  // Sent by the GM's own AI client (src/lib/agents/authoring-tools.ts).
+  aiDrafted: z.literal(true).optional(),
 });
 
 export async function GET(
@@ -61,6 +63,7 @@ export async function POST(
     name: parsed.data.name,
     entries,
     noReplacement: parsed.data.noReplacement,
+    aiDrafted: parsed.data.aiDrafted,
     createdByUserId: context.user.id,
   });
   return Response.json({ table }, { status: 201 });

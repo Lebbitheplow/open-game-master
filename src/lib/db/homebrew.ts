@@ -1,3 +1,4 @@
+import { keepAiMark } from "@/lib/agents/ai-draft-logic";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { getContentDb } from "@/lib/content/db";
 import { repairedWeight } from "@/lib/content/item-weights";
@@ -229,7 +230,9 @@ export function updateHomebrew(
     .prepare(`UPDATE homebrew_entries SET name = ?, data_json = ?, updated_at = ? WHERE id = ?`)
     .run(
       patch.name ?? existing.name,
-      JSON.stringify(patch.data ?? existing.data),
+      // An AI-drafted entry stays marked through every later save
+      // (src/lib/agents/ai-draft-logic.ts).
+      JSON.stringify(keepAiMark(existing.data, patch.data ?? existing.data)),
       nowIso(),
       id,
     );

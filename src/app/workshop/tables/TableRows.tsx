@@ -1,5 +1,6 @@
 "use client";
 
+import { AiDraftChip } from "@/components/AiDraftChip";
 import { useState } from "react";
 import { Loader2, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -173,6 +174,7 @@ export function TableRows({
                     >
                       {coverageLabel(coverage, t)}
                     </span>
+                    {table.aiDrafted ? <AiDraftChip /> : null}
                     {table.noReplacement ? (
                       <span className="rounded-sm border border-violet-500/40 bg-violet-500/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-violet-300">
                         {t("deck, {count} dealt", { count: table.drawn.length })}
