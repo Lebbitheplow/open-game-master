@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<compendium version="5" auto_indent="NO">
+  <monster>
+    <name>Silt Crab</name>
+    <size>M</size>
+    <type>beast, Shores of Silt</type>
+    <alignment>unaligned</alignment>
+    <ac>15 (natural armor)</ac>
+    <hp>22 (4d8 + 4)</hp>
+    <speed>30 ft., swim 30 ft.</speed>
+    <str>14</str><dex>11</dex><con>13</con><int>1</int><wis>9</wis><cha>3</cha>
+    <save>Con +3</save>
+    <skill>Stealth +2</skill>
+    <resist>cold</resist>
+    <senses>blindsight 30 ft.</senses>
+    <passive>9</passive>
+    <languages></languages>
+    <cr>1/2</cr>
+    <trait><name>Amphibious</name><text>The crab can breathe air and water.</text></trait>
+    <action>
+      <name>Claw</name>
+      <text>The crab snaps at one creature within 5 feet; on a hit the target takes slashing damage &amp; is grappled.</text>
+      <attack>Claw|4|1d8+2</attack>
+    </action>
+  </monster>
+  <monster>
+    <name>Mudscale Shaman</name>
+    <size>M</size>
+    <type>humanoid (mudscale)</type>
+    <alignment>neutral</alignment>
+    <ac>12</ac>
+    <hp>27 (6d8)</hp>
+    <speed>30 ft.</speed>
+    <str>10</str><dex>12</dex><con>11</con><int>10</int><wis>15</wis><cha>11</cha>
+    <cr>2</cr>
+    <action><name>Staff</name><text>Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 3 (1d6) bludgeoning damage.</text></action>
+    <spells>shillelagh, fog cloud, hold person</spells>
+    <slots>4,3</slots>
+  </monster>
+  <spell>
+    <name>Silt Cloud</name>
+    <level>1</level>
+    <school>C</school>
+    <ritual>NO</ritual>
+    <time>1 action</time>
+    <range>60 feet</range>
+    <components>V, S, M (a handful of river silt)</components>
+    <duration>Concentration, up to 1 minute</duration>
+    <classes>Druid, Wizard</classes>
+    <text>A 20-foot-radius sphere of choking silt fills the air.</text>
+    <text>At Higher Levels: The radius increases by 5 feet for each slot level above 1st.</text>
+  </spell>
+  <item>
+    <name>Crab-Claw Mace</name>
+    <type>M</type>
+    <magic>1</magic>
+    <detail>uncommon</detail>
+    <weight>4</weight>
+    <dmg1>1d6</dmg1>
+    <dmgType>B</dmgType>
+    <property>L</property>
+    <text>A mace whose head is a giant crab's claw.</text>
+    <modifier category="bonus">weapon attack +1</modifier>
+  </item>
+  <race><name>Mudscale</name></race>
+</compendium>

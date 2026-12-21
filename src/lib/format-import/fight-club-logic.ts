@@ -1,0 +1,220 @@
+import type { PrintedEntry } from "../pdf-import/statblock-text-logic.ts";
+import {
+  applySaves,
+  applySkills,
+  blankMonster,
+  clean,
+  crNumber,
+  DAMAGE_TYPE_CODES,
+  FILE_LIMITS,
+  FileRefusal,
+  monsterGaps,
+  nameKey,
+  nextTask,
+  numberOf,
+  readSpeed,
+  SIZE_WORDS,
+  type FileRead,
+  type ForeignEntry,
+  type ForeignItem,
+  type ForeignSpell,
+  type Pause,
+} from "./format-logic.ts";
+import { childText, childrenNamed, findAll, parseXml, XmlRefusal, type XmlNode } from "./xml-logic.ts";
+
+// A Fight Club 5e (and Game Master 5e) XML compendium: <compendium> holding
+// flat <monster>, <spell> and <item> elements. A creature's traits and
+// actions are <name> plus one <text> per paragraph, and an action may carry
+// <attack> lines ("Scimitar|4|1d6+2": name, attack bonus, damage), which
+// say the numbers when its words do not. Its classes, races, backgrounds
+// and feats are not read. Pure.
+
+const SCHOOLS: Record<string, string> = { A: "abjuration", C: "conjuration", D: "divination", EN: "enchantment", EV: "evocation", I: "illusion", N: "necromancy", T: "transmutation" };
+
+const textOf = (node: XmlNode) => childrenNamed(node, "text").map((text) => text.text.trim()).filter(Boolean).join("\n");
+
+// "2d6+3" -> 10, as a book prints the average beside the dice.
+function averageOf(dice: string): number | null {
+  const match = /^(\d+)d(\d+)([+-]\d+)?$/i.exec(dice);
+  return match ? Math.floor((Number(match[1]) * (Number(match[2]) + 1)) / 2) + Number(match[3] ?? 0) : null;
+}
+
+// "Scimitar|4|1d6+2" as the words a block prints, for an action whose own
+// text gives no attack roll.
+function attackWords(node: XmlNode, desc: string): string {
+  if (/to hit/i.test(desc)) return desc;
+  const lines = childrenNamed(node, "attack")
+    .map((attack) => attack.text.trim().split("|"))
+    .filter((parts) => parts.length >= 3 && (parts[1] || parts[2]));
+  if (!lines.length) return desc;
+  const type = /\b(acid|bludgeoning|cold|fire|force|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder)\b/i.exec(desc)?.[1]?.toLowerCase() ?? "";
+  const reach = /\b(ranged|range \d+)/i.test(desc) ? "Ranged" : "Melee";
+  const rolls = lines.map(([, bonus, damage]) => {
+    const dice = damage.replace(/\s+/g, "");
+    const hit = bonus ? `${reach} Weapon Attack: ${/^[+-]/.test(bonus) ? bonus : `+${bonus}`} to hit, ${reach === "Melee" ? "reach 5 ft." : "range 30 ft."}, one target.` : "";
+    const average = averageOf(dice);
+    return [hit, dice ? `Hit: ${average !== null ? `${average} ` : ""}(${dice})${type ? ` ${type}` : ""} damage.` : ""].filter(Boolean).join(" ");
+  });
+  return [desc, ...rolls].filter(Boolean).join(" ");
+}
+
+const blocks = (node: XmlNode, name: string): PrintedEntry[] =>
+  childrenNamed(node, name)
+    .map((child) => ({ name: childText(child, "name"), desc: attackWords(child, textOf(child)) }))
+    .filter((entry) => entry.name || entry.desc);
+
+function monsterEntry(node: XmlNode, index: number): ForeignEntry {
+  const unread: string[] = [];
+  const monster = blankMonster(childText(node, "name"));
+  const size = childText(node, "size").toUpperCase();
+  monster.size = SIZE_WORDS[size[0] ?? "M"] ?? "Medium";
+  // "humanoid (goblinoid), monster manual": the book after the comma is a
+  // source, not part of the type.
+  const type = /^([^,(]+?)\s*(?:\(([^)]*)\))?(?:,.*)?$/.exec(childText(node, "type"));
+  monster.type = (type?.[1] ?? "").trim().toLowerCase();
+  monster.subtype = (type?.[2] ?? "").trim();
+  monster.alignment = childText(node, "alignment");
+  const ac = /^(\d+)\s*(?:\((.*)\))?/.exec(childText(node, "ac"));
+  monster.armor_class = ac ? Number(ac[1]) : 0;
+  monster.armor_desc = ac?.[2] ?? "";
+  const hp = /^(\d+)\s*(?:\((.*)\))?/.exec(childText(node, "hp"));
+  monster.hit_points = hp ? Number(hp[1]) : 0;
+  monster.hit_dice = hp?.[2] ?? "";
+  monster.speed = readSpeed(childText(node, "speed"));
+  for (const [short, long] of [["str", "strength"], ["dex", "dexterity"], ["con", "constitution"], ["int", "intelligence"], ["wis", "wisdom"], ["cha", "charisma"]] as const) {
+    const score = numberOf(childText(node, short));
+    if (score !== null) monster[long] = score;
+  }
+  const saves = applySaves(monster, childText(node, "save"));
+  const skills = applySkills(monster, childText(node, "skill"));
+  if (saves.length) unread.push(`These saves could not be read: ${saves.join(", ")}.`);
+  if (skills.length) unread.push(`These skills could not be read: ${skills.join(", ")}.`);
+  monster.damage_vulnerabilities = childText(node, "vulnerable");
+  monster.damage_resistances = childText(node, "resist");
+  monster.damage_immunities = childText(node, "immune");
+  monster.condition_immunities = childText(node, "conditionimmune");
+  const passive = childText(node, "passive");
+  monster.senses = [childText(node, "senses"), passive && !/passive/i.test(childText(node, "senses")) ? `passive Perception ${passive}` : ""].filter(Boolean).join(", ");
+  monster.languages = childText(node, "languages");
+  monster.challenge_rating = childText(node, "cr");
+  monster.cr = crNumber(monster.challenge_rating);
+  monster.special_abilities = blocks(node, "trait");
+  // The spells it casts, when its traits do not list them.
+  const spells = childText(node, "spells");
+  if (spells && !monster.special_abilities.some((entry) => /spellcasting/i.test(entry.name))) {
+    const slots = childText(node, "slots");
+    monster.special_abilities.push({ name: "Spellcasting", desc: [`Spells: ${spells}.`, slots ? `Slots by level: ${slots}.` : ""].filter(Boolean).join(" ") });
+  }
+  monster.actions = blocks(node, "action");
+  monster.bonus_actions = blocks(node, "bonus");
+  monster.reactions = blocks(node, "reaction");
+  monster.legendary_actions = blocks(node, "legendary");
+  monster.desc = childText(node, "description").slice(0, 8_000);
+  return { id: `monster:${index}`, kind: "monster", name: monster.name.slice(0, 120), credit: "", edition: "2014", unread: [...unread, ...monsterGaps(monster)], notes: [], monster };
+}
+
+function spellEntry(node: XmlNode, index: number): ForeignEntry {
+  const components = childText(node, "components");
+  const material = /\bM\s*\(([^)]*)\)/.exec(components)?.[1] ?? "";
+  const duration = childText(node, "duration");
+  const text = textOf(node);
+  const higher = /At Higher Levels[.:]?\s*([\s\S]*)$/i.exec(text);
+  const spell: ForeignSpell = {
+    level: Math.max(0, Math.min(9, numberOf(childText(node, "level")) ?? 0)),
+    school: SCHOOLS[childText(node, "school").toUpperCase()] ?? childText(node, "school").toLowerCase(),
+    classes: childText(node, "classes").split(",").map((klass) => klass.replace(/\(.*\)/, "").trim().toLowerCase()).filter(Boolean),
+    casting_time: childText(node, "time"),
+    range: childText(node, "range"),
+    components: components.replace(/\s*\([^)]*\)/, ""),
+    ...(material ? { material } : {}),
+    duration,
+    concentration: /concentration/i.test(duration),
+    ritual: /^yes$/i.test(childText(node, "ritual")),
+    desc: (higher ? text.slice(0, higher.index) : text).trim(),
+    higher_level: higher?.[1]?.trim() ?? "",
+  };
+  return { id: `spell:${index}`, kind: "spell", name: childText(node, "name").slice(0, 120), credit: "", edition: "2014", unread: spell.desc ? [] : ["It has no description."], notes: [], spell };
+}
+
+const ITEM_TYPES: Record<string, ForeignItem["itemKind"]> = { M: "weapon", R: "weapon", LA: "armor", MA: "armor", HA: "armor", S: "armor" };
+const ARMOR_CATEGORY: Record<string, string> = { LA: "light", MA: "medium", HA: "heavy", S: "shield" };
+const PROPERTIES: Record<string, string> = { A: "ammunition", F: "finesse", H: "heavy", L: "light", LD: "loading", R: "reach", S: "special", T: "thrown", "2H": "two-handed", V: "versatile" };
+
+function itemEntry(node: XmlNode, index: number): ForeignEntry {
+  const unread: string[] = [];
+  const type = childText(node, "type").toUpperCase();
+  const detail = childText(node, "detail").toLowerCase();
+  const magic = childText(node, "magic") === "1" || /\b(common|uncommon|rare|very rare|legendary|artifact)\b/.test(detail);
+  const rarity = /\b(very rare|uncommon|common|rare|legendary|artifact)\b/.exec(detail)?.[1] ?? "";
+  const modifiers = childrenNamed(node, "modifier").map((modifier) => modifier.text.trim().toLowerCase());
+  const bonus = (pattern: RegExp) => numberOf(modifiers.find((line) => pattern.test(line))?.replace(pattern, "") ?? "") ?? 0;
+  const value = numberOf(childText(node, "value"));
+  const item: ForeignItem = {
+    itemKind: magic ? "magic_item" : (ITEM_TYPES[type] ?? "gear"),
+    type: type === "W" ? "Wondrous item" : "",
+    base: "",
+    rarity,
+    requiresAttunement: /attunement/.test(detail),
+    attunedBy: /attunement by ([^)]*)/.exec(detail)?.[1] ?? "",
+    cost: value ? `${value} gp` : "",
+    weight: numberOf(childText(node, "weight")),
+    bonus: bonus(/^weapon (attack|damage) /),
+    acBonus: bonus(/^ac /),
+    saveBonus: bonus(/^saving throw /),
+    resistances: [],
+    desc: textOf(node),
+  };
+  const damage = childText(node, "dmg1");
+  if (ITEM_TYPES[type] === "weapon" && damage) {
+    const [normal, long] = childText(node, "range").split("/").map((part) => numberOf(part));
+    item.weapon = {
+      category: /martial/i.test(childText(node, "property") + detail) ? "martial" : "simple",
+      kind: type === "R" ? "ranged" : "melee",
+      damage: `${damage} ${DAMAGE_TYPE_CODES[childText(node, "dmgtype").toUpperCase()] ?? ""}`.trim(),
+      properties: childText(node, "property").split(",").map((code) => PROPERTIES[code.trim().toUpperCase()]).filter((word): word is string => Boolean(word)),
+      ...(normal ? { rangeFt: normal } : {}),
+      ...(normal && long ? { longRangeFt: long } : {}),
+    };
+  }
+  const ac = numberOf(childText(node, "ac"));
+  if (ARMOR_CATEGORY[type]) {
+    if (ac) item.armor = { category: ARMOR_CATEGORY[type], baseAc: ac, ...(type === "MA" ? { dexCap: 2 } : {}), ...(/^yes$/i.test(childText(node, "stealth")) ? { stealthDisadvantage: true } : {}) };
+    else unread.push("Its armor class was not given.");
+  }
+  if (modifiers.some((line) => !/^(weapon (attack|damage)|ac|saving throw) /.test(line))) unread.push("Some of its modifiers are told in its text only.");
+  return { id: `item:${index}`, kind: "item", name: childText(node, "name").slice(0, 120), credit: "", edition: "2014", unread, notes: [], item };
+}
+
+export async function readFightClub(fileName: string, text: string, pause: Pause = nextTask): Promise<FileRead> {
+  let root: XmlNode;
+  try {
+    root = parseXml(text.replace(/^\uFEFF/, ""));
+  } catch (error) {
+    throw new FileRefusal(error instanceof XmlRefusal ? `That XML could not be read: ${error.message}` : "That XML could not be read.");
+  }
+  await pause();
+  const found = [
+    ...findAll(root, "monster").map((node) => ["monster", node] as const),
+    ...findAll(root, "spell").map((node) => ["spell", node] as const),
+    ...findAll(root, "item").map((node) => ["item", node] as const),
+  ];
+  if (!found.length) throw new FileRefusal("No creatures, spells or items were found in that file: a Fight Club 5e compendium holds <monster>, <spell> and <item> elements.");
+  const notes: string[] = [];
+  const others = ["class", "race", "background", "feat"].map((name) => [name, findAll(root, name).length] as const).filter(([, count]) => count > 0);
+  if (others.length) notes.push(`It also holds ${others.map(([name, count]) => `${count} ${name === "class" ? "classes" : `${name}s`}`).join(", ")}, which this import does not read from Fight Club 5e files.`);
+  const entries: ForeignEntry[] = [];
+  const seen = new Set<string>();
+  for (const [index, [kind, node]] of found.entries()) {
+    if (entries.length >= FILE_LIMITS.entries) {
+      notes.push(`Only the first ${FILE_LIMITS.entries} entries were read; split the file to import the rest.`);
+      break;
+    }
+    const entry = kind === "monster" ? monsterEntry(node, index) : kind === "spell" ? spellEntry(node, index) : itemEntry(node, index);
+    const key = `${entry.kind}:${nameKey(entry.name)}`;
+    if (!entry.name || seen.has(key)) continue;
+    seen.add(key);
+    entries.push(entry);
+    if (entries.length % FILE_LIMITS.chunk === 0) await pause();
+  }
+  return { format: "fight-club", title: fileName.replace(/\.[^.]+$/, "").slice(0, 70) || "Compendium", credits: [], entries, notes };
+}
