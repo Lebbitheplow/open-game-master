@@ -47,40 +47,6 @@ export function verdictOf(value: number | null, spread: Spread | undefined): Ver
   return "typical";
 }
 
-// A straight line through log(power) by level (or rarity step), least
-// squares: what a level's power usually is, read both ways. Levels with no
-// examples are bridged by the line instead of left empty.
-export type LogFit = { a: number; b: number; n: number };
-
-export function fitLog(points: Array<{ x: number; power: number }>): LogFit {
-  const usable = points.filter((point) => point.power > 0);
-  const n = usable.length;
-  if (n < 2) return { a: 0, b: 1, n };
-  const xs = usable.map((point) => point.x);
-  const ys = usable.map((point) => Math.log(point.power));
-  const mx = xs.reduce((sum, x) => sum + x, 0) / n;
-  const my = ys.reduce((sum, y) => sum + y, 0) / n;
-  let top = 0;
-  let bottom = 0;
-  for (let index = 0; index < n; index += 1) {
-    top += (xs[index] - mx) * (ys[index] - my);
-    bottom += (xs[index] - mx) ** 2;
-  }
-  const b = bottom ? top / bottom : 1;
-  return { a: round(my - b * mx, 4), b: round(b, 4), n };
-}
-
-// The level (or step) a power reads as on a fit, unrounded.
-export function readOnFit(fit: LogFit, power: number): number {
-  if (power <= 0 || !fit.b) return 0;
-  return (Math.log(power) - fit.a) / fit.b;
-}
-
-// The power a level usually has on a fit.
-export function powerAt(fit: LogFit, x: number): number {
-  return Math.exp(fit.a + fit.b * x);
-}
-
 // One part of the working, as the readout prints it: what this entry has,
 // what the comparison set usually has, and where this one sits.
 export type BalanceFactor = {

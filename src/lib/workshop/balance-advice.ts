@@ -16,10 +16,6 @@ export const BALANCE_BASELINES = baselines as unknown as { spells: SpellBaseline
 
 export type AdvisedKind = "spell" | "item" | "feat";
 
-export function isAdvisedKind(kind: string): kind is AdvisedKind {
-  return kind === "spell" || kind === "item" || kind === "feat";
-}
-
 export function adviseHomebrew(kind: AdvisedKind, name: string, data: Record<string, unknown>, t?: T): BalanceAdvice {
   if (kind === "spell") return adviseSpell(data, BALANCE_BASELINES.spells, t);
   if (kind === "item") return adviseItem(data, name, BALANCE_BASELINES.items, t);
