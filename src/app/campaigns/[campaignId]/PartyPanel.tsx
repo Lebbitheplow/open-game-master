@@ -4,6 +4,7 @@ import { hasContext } from "@/lib/i18n/translate";
 import { attractionWords, openToMore } from "@/lib/attraction";
 import { TravelFormation } from "@/app/campaigns/[campaignId]/TravelFormation";
 import { PartyStory } from "@/app/campaigns/[campaignId]/PartyStory";
+import { PartyTallies } from "@/app/campaigns/[campaignId]/Tallies";
 import type { PartyState } from "@/lib/dm/party-logic";
 import { ElsewhereBadge, elsewherePlace } from "@/app/campaigns/[campaignId]/ElsewhereBadge";
 import { fieldedOf } from "@/lib/player-characters";
@@ -1029,6 +1030,10 @@ export function PartyPanel({
           />
         </section>
       ) : null}
+
+      {/* Who hit hardest, who healed most (Tallies.tsx): at a table that
+          plays, never in the workshop. */}
+      {partyStory && campaignId ? <PartyTallies campaignId={campaignId} sheets={sheets} onOpen={setViewingSheetId} /> : null}
 
       {buildingCompanion && campaignId ? (
         <CompanionBuilderDialog
