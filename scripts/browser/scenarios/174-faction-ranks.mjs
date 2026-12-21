@@ -68,8 +68,10 @@ export default {
     check((await rows.count()) === 3, "the three ranks are in the editor");
     await t.tap(ranks.getByRole("button", { name: "Add a rank of grievance" }));
     await eventually(async () => (await rows.count()) === 4, { label: "a fourth rank" });
-    // The new rank is the one still asking for a name.
-    const fresh = rows.filter({ hasText: "Name the rank, or it is not kept." }).first();
+    // The new rank is the one still asking for a name; held by its row id,
+    // since the ask goes once it is named.
+    const freshId = await rows.filter({ hasText: "Name the rank, or it is not kept." }).first().getAttribute("data-rank-row");
+    const fresh = ranks.locator(`[data-rank-row="${freshId}"]`);
     await fresh.getByRole("textbox", { name: "Rank name" }).fill("Distrusted");
     await t.tap(fresh.getByRole("button", { name: "25% more" }));
     check((await fresh.getByRole("button", { name: "25% more" }).getAttribute("aria-pressed")) === "true", "the surcharge is picked");
@@ -94,7 +96,7 @@ export default {
     await t.shot("market-rank-goods");
 
     // ---- the sheet: a patron god ----
-    const partyTab = page.locator(`${root}.session-subtab`).filter({ hasText: "Party" }).locator("visible=true").first();
+    const partyTab = page.locator(`${root}.session-subtab`).filter({ hasText: "Roster" }).locator("visible=true").first();
     await t.tap(partyTab);
     const card = page.locator(`${root}[data-party-card="${table.wren}"]`).locator("visible=true").first();
     await eventually(() => card.count(), { timeoutMs: 30_000, label: "Wren's party card" });
