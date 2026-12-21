@@ -8,7 +8,7 @@ import { cn } from "@/lib/cn";
 import { IconChip, ui } from "@/lib/ui";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { JoinConfirmDialog, type JoinHero } from "@/app/campaigns/[campaignId]/JoinConfirmDialog";
-import { chooserSections } from "@/app/campaigns/[campaignId]/hero-chooser";
+import { chooserSections, subclassWords } from "@/app/campaigns/[campaignId]/hero-chooser";
 import { PregenPicker } from "@/app/campaigns/[campaignId]/PregenPicker";
 import { useWorldPack } from "@/app/characters/builder/useBuilderOptions";
 import { settingClassIds } from "@/lib/classes";
@@ -177,7 +177,7 @@ export function HeroChooser({
             {classWordsAfterLevel({ ...character, classes: character.sheet?.classes }, (id) =>
               workshopClassName(id) ?? contentName("classes", titleCase(id), locale),
             )}
-            {character.subclass ? ` (${character.subclass})` : ""}
+            {subclassWords(character.class, character.subclass, locale)}
           </p>
           {from ? <p className="mt-0.5 text-xs text-stone-500">{t("From {from}", { from })}</p> : null}
           {strangers(character).length ? (
@@ -231,7 +231,7 @@ export function HeroChooser({
                   <p className="mt-1 text-sm text-stone-400">
                     {t("Level {level}", { level: pregen.level })} {contentName("species", titleCase(pregen.race), locale)}{" "}
                     {workshopClassName(pregen.class) ?? contentName("classes", titleCase(pregen.class), locale)}
-                    {pregen.subclass ? ` (${pregen.subclass})` : ""}
+                    {subclassWords(pregen.class, pregen.subclass, locale)}
                   </p>
                   {pregen.taken === "mine" ? (
                     <p className="mt-1 text-xs text-amber-200">{t("You play this one here.")}</p>

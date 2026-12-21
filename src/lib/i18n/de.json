@@ -12868,7 +12868,16 @@
     "Turn timer": "Zug-Timer",
     ", taking the place of {name}, who fell": ", anstelle von {name}, im Kampf gefallen",
     " Their backstory: ": " Vorgeschichte: ",
-    "What it asks of travellers (optional)": "Was er von Reisenden verlangt (optional)"
+    "What it asks of travellers (optional)": "Was er von Reisenden verlangt (optional)",
+    "fully restored": "vollständig erholt",
+    "rested": "ausgeruht",
+    "{hp}/{max} hit points": "{hp}/{max} Trefferpunkte",
+    "Select anywhere, or press Esc, to return to the table": "Tippe oder klicke irgendwo oder drücke Esc, um zum Spieltisch zurückzukehren",
+    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "Sende die Zahl der Trefferwürfel, die du verbrauchen willst, 1 oder mehr, und bei Augenzahlen eine ganze Zahl für jeden geworfenen Würfel.",
+    "Hit dice are spent at the end of a short rest, and a fight is going on.": "Trefferwürfel werden am Ende einer kurzen Rast verbraucht, und gerade läuft ein Kampf.",
+    "Hit dice are spent at the end of a short rest. {name} is not resting now; ask the GM for a short rest and spend them when it ends.": "Trefferwürfel werden am Ende einer kurzen Rast verbraucht. {name} rastet gerade nicht; bitte den Spielleiter um eine kurze Rast und verbrauche sie, wenn sie endet.",
+    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "Diese Trefferwürfel wirft der Server: Eingetippte Würfel zählen nur für Spielende, die an einem Tisch, der es erlaubt, echte Würfel werfen. Verbrauche den Trefferwürfel ohne sie.",
+    "Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.": "Würfel {n} ist ein d{sides}: Gib eine ganze Zahl von 1 bis {sides} ein. Es wurde kein Trefferwürfel verbraucht."
   },
   "contexts": {
     "Surface": {
@@ -14851,6 +14860,12 @@
     },
     "Time!": {
       "timer.done": "Zeit abgelaufen!"
+    },
+    "A long rest": {
+      "table.moment.rest": "Eine lange Rast"
+    },
+    "A short rest": {
+      "table.moment.rest": "Eine kurze Rast"
     }
   },
   "plurals": {
@@ -15845,6 +15860,10 @@
     "{count} minute elapsed\u0000{count} minutes elapsed": [
       "{count} Minute vergangen",
       "{count} Minuten vergangen"
+    ],
+    "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
+      "Die Würfel für diesen Trefferwürfel haben sich beim Werfen geändert: Jetzt ist es {expression}, {count} Würfel, und {sent} kamen an. Es wurde kein Trefferwürfel verbraucht; wirf, was der Bogen jetzt zeigt.",
+      "Die Würfel für diesen Trefferwürfel haben sich beim Werfen geändert: Jetzt ist es {expression}, {count} Würfel, und {sent} kamen an. Es wurde kein Trefferwürfel verbraucht; wirf, was der Bogen jetzt zeigt."
     ]
   }
 }

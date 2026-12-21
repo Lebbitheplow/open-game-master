@@ -12868,7 +12868,16 @@
     "Turn timer": "Temporizador de turno",
     ", taking the place of {name}, who fell": ", en lugar de {name}, que cayó",
     " Their backstory: ": " Su trasfondo: ",
-    "What it asks of travellers (optional)": "Lo que pide a los viajeros (opcional)"
+    "What it asks of travellers (optional)": "Lo que pide a los viajeros (opcional)",
+    "fully restored": "recuperación completa",
+    "rested": "descanso terminado",
+    "{hp}/{max} hit points": "{hp}/{max} puntos de golpe",
+    "Select anywhere, or press Esc, to return to the table": "Toca o haz clic en cualquier lugar, o pulsa Esc, para volver a la mesa",
+    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "Envía el número de Dados de Golpe que quieres gastar, 1 o más, y con las caras, un número entero por cada dado tirado.",
+    "Hit dice are spent at the end of a short rest, and a fight is going on.": "Los Dados de Golpe se gastan al final de un descanso corto, y hay un combate en curso.",
+    "Hit dice are spent at the end of a short rest. {name} is not resting now; ask the GM for a short rest and spend them when it ends.": "Los Dados de Golpe se gastan al final de un descanso corto. {name} no está descansando ahora; pide al GM un descanso corto y gástalos cuando termine.",
+    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "Estos Dados de Golpe los tira el servidor: los dados escritos solo cuentan para un jugador que tira dados reales en una mesa que lo permite. Gasta el Dado de Golpe sin ellos.",
+    "Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.": "El dado {n} es un d{sides}: escribe un número entero del 1 al {sides}. No se ha gastado ningún Dado de Golpe."
   },
   "contexts": {
     "Surface": {
@@ -14851,6 +14860,12 @@
     },
     "Time!": {
       "timer.done": "¡Tiempo!"
+    },
+    "A long rest": {
+      "table.moment.rest": "Un descanso largo"
+    },
+    "A short rest": {
+      "table.moment.rest": "Un descanso corto"
     }
   },
   "plurals": {
@@ -15845,6 +15860,10 @@
     "{count} minute elapsed\u0000{count} minutes elapsed": [
       "{count} minuto transcurrido",
       "{count} minutos transcurridos"
+    ],
+    "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
+      "Los dados de este Dado de Golpe cambiaron mientras tirabas: ahora es {expression}, {count} dado, y llegaron {sent}. No se ha gastado ningún Dado de Golpe; tira lo que muestra ahora la hoja.",
+      "Los dados de este Dado de Golpe cambiaron mientras tirabas: ahora es {expression}, {count} dados, y llegaron {sent}. No se ha gastado ningún Dado de Golpe; tira lo que muestra ahora la hoja."
     ]
   }
 }
