@@ -12624,7 +12624,13 @@
     "Reliquary": "Reliquaire",
     "Sprig of mistletoe or totem": "Brin de gui ou totem",
     "Wooden staff": "Bâton de bois",
-    "Yew wand": "Baguette d’if"
+    "Yew wand": "Baguette d’if",
+    "Snow": "Neige",
+    "Sea level": "Niveau de la mer",
+    "Forests": "Forêts",
+    "Aridity": "Aridité",
+    "Coastline": "Littoral",
+    "Cold": "Froid"
   },
   "contexts": {
     "Surface": {

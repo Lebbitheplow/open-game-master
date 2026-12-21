@@ -12905,7 +12905,13 @@
     "Reliquary": "Emanet kutusu",
     "Sprig of mistletoe or totem": "Ökseotu dalı veya totem",
     "Wooden staff": "Tahta asa",
-    "Yew wand": "Porsuk değneği"
+    "Yew wand": "Porsuk değneği",
+    "Snow": "Kar",
+    "Sea level": "Deniz seviyesi",
+    "Forests": "Ormanlar",
+    "Aridity": "Kuraklık",
+    "Coastline": "Kıyı şeridi",
+    "Cold": "Soğuk"
   },
   "contexts": {
     "Surface": {

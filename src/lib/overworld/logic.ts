@@ -1,5 +1,5 @@
 // Pure seeded overworld generation: a value-noise height/moisture field
-// classified into six terrain tiles, genre reskins for the client legend,
+// classified into eight terrain tiles, genre reskins for the client legend,
 // and deterministic anchor placement for locations. No DB access and no
 // "@/" imports so scripts/test-overworld-generate.mjs can load it directly;
 // the impure rim is src/lib/db/overworld.ts.
@@ -12,7 +12,15 @@ export const OVERWORLD_WIDTH = 96;
 export const OVERWORLD_HEIGHT = 72;
 
 // One char per tile, row-major, matching the battle-map encoding style.
-export type OverworldTile = "w" | "p" | "f" | "h" | "m" | "s";
+// Snow is "i" (ice) and desert "d" (issue 1502); a map from before them
+// simply never holds either letter.
+export type OverworldTile = "w" | "p" | "f" | "h" | "m" | "s" | "i" | "d";
+
+export const OVERWORLD_TILES: readonly OverworldTile[] = ["w", "p", "f", "h", "m", "s", "i", "d"];
+
+// Every letter a stored region map may hold, for the boundaries that take
+// a terrain string from outside (a workshop bundle, an import).
+export const OVERWORLD_TERRAIN_PATTERN = /^[wpfhmsid]*$/;
 
 export type XY = { x: number; y: number };
 
@@ -75,8 +83,8 @@ function noiseField(
 //
 // This is the parameter layer the plan asks for, and it is also why free
 // text can steer the overworld at all: the terrain is value noise, so a
-// description cannot become tiles directly, but it can become five numbers
-// (src/lib/overworld/describe.ts).
+// description cannot become tiles directly, but it can become six numbers
+// (src/lib/dm/overworld-describe.ts).
 export type OverworldParams = {
   // Higher drowns more of the map.
   seaLevel: number;
@@ -84,10 +92,15 @@ export type OverworldParams = {
   mountains: number;
   // Higher turns more damp ground to woodland.
   forests: number;
-  // Higher dries the world out: fewer forests, fewer swamps, more plains.
+  // Higher dries the world out: fewer forests, fewer swamps, more plains,
+  // and past the middle the driest open ground turns to desert.
   aridity: number;
   // Higher pulls the shoreline further in from the edge.
   coastline: number;
+  // Higher chills the world: past the middle, snow creeps down from the
+  // north and onto the high ground. A map from before this dial reads it at
+  // 0.5, where there is no snow, so it rerolls the world it always did.
+  cold: number;
 };
 
 export const DEFAULT_OVERWORLD_PARAMS: OverworldParams = {
@@ -96,6 +109,7 @@ export const DEFAULT_OVERWORLD_PARAMS: OverworldParams = {
   forests: 0.5,
   aridity: 0.5,
   coastline: 0.5,
+  cold: 0.5,
 };
 
 export const OVERWORLD_PARAM_LABELS: Record<keyof OverworldParams, string> = {
@@ -104,6 +118,7 @@ export const OVERWORLD_PARAM_LABELS: Record<keyof OverworldParams, string> = {
   forests: "Forests",
   aridity: "Aridity",
   coastline: "Coastline",
+  cold: "Cold",
 };
 
 function dial(value: unknown, fallback: number): number {
@@ -116,7 +131,7 @@ function dial(value: unknown, fallback: number): number {
 
 // Anything at all in, a usable parameter set out. Called at both boundaries
 // (the PATCH body and the model's answer), because neither can be trusted to
-// send five numbers in range.
+// send six numbers in range.
 export function normalizeOverworldParams(raw: unknown): OverworldParams {
   const source = (raw ?? {}) as Partial<Record<keyof OverworldParams, unknown>>;
   return {
@@ -125,6 +140,7 @@ export function normalizeOverworldParams(raw: unknown): OverworldParams {
     forests: dial(source.forests, DEFAULT_OVERWORLD_PARAMS.forests),
     aridity: dial(source.aridity, DEFAULT_OVERWORLD_PARAMS.aridity),
     coastline: dial(source.coastline, DEFAULT_OVERWORLD_PARAMS.coastline),
+    cold: dial(source.cold, DEFAULT_OVERWORLD_PARAMS.cold),
   };
 }
 
@@ -184,6 +200,12 @@ export function parseOverworldPlan(text: string): OverworldPlan | null {
 // Height + moisture, two octaves each, classified into tiles. Deterministic
 // under the seed and the parameters. Edges shade toward water so the region
 // reads as bounded.
+//
+// Desert and snow only appear once their dial passes the middle, so every
+// map rolled at the defaults is the map it was before they existed. Desert
+// takes the driest open ground; snow takes the cold side of a temperature
+// field that falls toward the top of the map and with height, so a cold
+// region freezes from the north and from its peaks down.
 export function generateOverworldTerrain(
   seed: number,
   width = OVERWORLD_WIDTH,
@@ -194,6 +216,7 @@ export function generateOverworldTerrain(
   const elevation2 = noiseField(seed ^ 0x9e3779b9, width, height, 5);
   const moisture1 = noiseField(seed ^ 0x51ed270b, width, height, 10);
   const moisture2 = noiseField(seed ^ 0x2545f491, width, height, 4);
+  const warmth = noiseField(seed ^ 0x6c8e9cf5, width, height, 14);
   // Every threshold is written so the default 0.5 reproduces the constant it
   // replaced: 0.34 water, 0.8 mountain, 0.66 hill, 0.66 swamp, 0.52 forest.
   const water = 0.14 + params.seaLevel * 0.4;
@@ -201,6 +224,9 @@ export function generateOverworldTerrain(
   const hill = mountain - 0.14;
   const swampMoisture = 0.66 + (params.aridity - 0.5) * 0.3;
   const forestMoisture = 0.52 + (0.5 - params.forests) * 0.3 + (params.aridity - 0.5) * 0.3;
+  // Zero at the default dial: no ground is that dry, or that cold.
+  const desertMoisture = Math.max(0, params.aridity - 0.5) * 1.5;
+  const snowLine = Math.max(0, params.cold - 0.5) * 1.6;
   // Coastal rim scales with the map so bigger worlds keep proportional
   // shorelines instead of a thin border strip.
   const rim = Math.max(
@@ -230,6 +256,17 @@ export function generateOverworldTerrain(
         tile = "f";
       } else {
         tile = "p";
+      }
+      if (snowLine > 0 && tile !== "w" && tile !== "m") {
+        // 0 at the top edge, 1 at the bottom, cooled further by height.
+        const temperature = (y / Math.max(1, height - 1)) * 0.55 + warmth(x, y) * 0.45 - Math.max(0, e - water) * 0.5;
+        // Woodland holds out a little longer: a cold region keeps its pines.
+        if (temperature < (tile === "f" ? snowLine * 0.6 : snowLine)) {
+          tile = "i";
+        }
+      }
+      if (tile === "p" && m < desertMoisture) {
+        tile = "d";
       }
       tiles.push(tile);
     }
@@ -353,6 +390,8 @@ export const DEFAULT_SKIN: Record<OverworldTile, TileSkin> = {
   h: { label: "Hills", fill: "#8a7d55" },
   m: { label: "Mountains", fill: "#6e6a66" },
   s: { label: "Swamp", fill: "#55604a" },
+  i: { label: "Snow", fill: "#c9d0d4" },
+  d: { label: "Desert", fill: "#b89a62" },
 };
 
 const GENRE_SKINS: Record<string, Partial<Record<OverworldTile, TileSkin>>> = {

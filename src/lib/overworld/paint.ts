@@ -38,6 +38,8 @@ export const OVERWORLD_BRUSHES = [
   "hills",
   "mountains",
   "swamp",
+  "snow",
+  "desert",
 ] as const;
 export type OverworldBrush = (typeof OVERWORLD_BRUSHES)[number];
 
@@ -52,6 +54,8 @@ const BRUSH_WORDS: Record<OverworldBrush, string> = {
   hills: "Hills",
   mountains: "Mountains",
   swamp: "Swamp",
+  snow: "Snow",
+  desert: "Desert",
 };
 
 export function brushLabel(t: T, brush: OverworldBrush): string {
@@ -67,6 +71,8 @@ export const OVERWORLD_BRUSH_TILES: Record<OverworldBrush, OverworldTile> = {
   hills: "h",
   mountains: "m",
   swamp: "s",
+  snow: "i",
+  desert: "d",
 };
 
 // The two the anchor placer refuses to stand a location on

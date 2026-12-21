@@ -12630,7 +12630,13 @@
     "Reliquary": "圣物匣",
     "Sprig of mistletoe or totem": "槲寄生枝或图腾",
     "Wooden staff": "木杖",
-    "Yew wand": "紫杉魔杖"
+    "Yew wand": "紫杉魔杖",
+    "Snow": "雪原",
+    "Sea level": "海平面",
+    "Forests": "森林",
+    "Aridity": "干旱度",
+    "Coastline": "海岸线",
+    "Cold": "寒冷"
   },
   "contexts": {
     "Surface": {

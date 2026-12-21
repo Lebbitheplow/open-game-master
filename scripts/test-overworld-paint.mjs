@@ -50,6 +50,9 @@ test("every brush has a label a person can read, in every language", () => {
   assert.equal(brushLabel(t, "water"), "Water");
   assert.equal(brushLabel((key, vars) => translate("fr", key, vars), "water"), "Eau");
   assert.equal(brushLabel((key, vars) => translate("de", key, vars), "mountains"), "Berge");
+  assert.equal(brushLabel(t, "snow"), "Snow");
+  assert.equal(brushLabel((key, vars) => translate("fr", key, vars), "snow"), "Neige");
+  assert.equal(brushLabel((key, vars) => translate("de", key, vars), "desert"), "Wüste");
 });
 
 test("water and mountains are the two nothing can settle on", () => {
@@ -59,6 +62,26 @@ test("water and mountains are the two nothing can settle on", () => {
   assert.equal(isSettleable("f"), true);
   assert.equal(isSettleable("h"), true);
   assert.equal(isSettleable("s"), true);
+  // People live in deserts and on the tundra (issue 1502).
+  assert.equal(isSettleable("i"), true);
+  assert.equal(isSettleable("d"), true);
+});
+
+test("snow and desert paint and count like any other ground", () => {
+  const terrain = grid([
+    "pppppppp",
+    "pppppppp",
+    "pppppppp",
+    "pppppppp",
+  ]);
+  const snowed = paint(terrain, [{ x: 1, y: 1, brush: "snow" }, { x: 6, y: 2, brush: "desert", radius: 1 }]);
+  assert.ok(!("error" in snowed));
+  assert.equal(snowed.terrain[W + 1], "i");
+  assert.equal(snowed.terrain[2 * W + 6], "d");
+  const mix = terrainMix(snowed.terrain);
+  assert.equal(mix.snow, 1);
+  assert.ok(mix.desert >= 5);
+  assert.equal(mix.snow + mix.desert + mix.plains, W * H);
 });
 
 // ---- painting ----

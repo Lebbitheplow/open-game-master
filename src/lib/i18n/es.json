@@ -12624,7 +12624,13 @@
     "Reliquary": "Relicario",
     "Sprig of mistletoe or totem": "Ramita de muérdago o tótem",
     "Wooden staff": "Bastón de madera",
-    "Yew wand": "Varita de tejo"
+    "Yew wand": "Varita de tejo",
+    "Snow": "Nieve",
+    "Sea level": "Nivel del mar",
+    "Forests": "Bosques",
+    "Aridity": "Aridez",
+    "Coastline": "Costa",
+    "Cold": "Frío"
   },
   "contexts": {
     "Surface": {

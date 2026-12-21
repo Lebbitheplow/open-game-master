@@ -11,7 +11,7 @@
 // region map itself: a tapped dot offers its own map to everyone and, to the
 // lead, "Part of a bigger place" and its parts; and Add a place puts a new
 // room straight inside a place.
-import { axeViolations, check, eventually, openPanelTab } from "../lib.mjs";
+import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 const visible = (locator) => locator.locator("visible=true").first();
 
@@ -181,5 +181,32 @@ export default {
     await t.tap(visible(shape.getByRole("button", { name: "Put it on the map" })));
     await eventually(async () => (await overworld()).locations.find((place) => place.name === "Duskleaf Shrine Bell Tower")?.parentName === "Duskleaf Shrine", { label: "the bell tower added inside the shrine" });
     await eventually(async () => (await read()).places === 14, { label: "the bell tower folds into the shrine's dot" });
+
+    // Issue 1502: snow and desert paint like any other terrain and name
+    // themselves in the legend.
+    const { width, height } = (await overworld()).map;
+    const strokes = [];
+    for (let x = 4; x < width - 4; x += 3) {
+      strokes.push({ x, y: 5, brush: "snow", radius: 4 });
+      strokes.push({ x, y: height - 6, brush: "desert", radius: 4 });
+    }
+    const painted = await api.patch(`${campaign}/overworld`, { data: { strokes } });
+    check(painted.ok(), `snow and desert painted (${painted.status()})`);
+    const stored = (await overworld()).map.terrain;
+    check(stored.includes("i") && stored.includes("d"), "snow and desert on the stored map");
+    await t.open(`/campaigns/${campaignId}`);
+    await openPanelTab(t, "map");
+    const again = visible(page.locator(`${root}[data-tour="region-canvas"] canvas`));
+    await eventually(async () => Number(await again.getAttribute("data-places")) > 0, { label: "the region map drawn again" });
+    for (const word of ["Snow", "Desert"]) {
+      await eventually(async () => page.locator(`${root}span`, { hasText: new RegExp(`^\\s*${word}\\s*$`) }).locator("visible=true").count().then((n) => n > 0), { label: `the legend names ${word}` });
+    }
+    // The whole region, snow along the top and desert along the bottom.
+    for (let step = 0; step < 4; step += 1) {
+      await t.tap(visible(page.locator(`${root}button[aria-label="Zoom out"]`)));
+    }
+    await again.scrollIntoViewIfNeeded();
+    await untilStill(page);
+    await t.shot("snow-and-desert");
   },
 };

@@ -128,10 +128,14 @@ function featuresOf(text: string): Feature[] | null {
 }
 
 // Azgaar's biome ids. Forests are 5 to 9 (the tropical, temperate and
-// boreal woods), wetland is 12, and the rest are open ground of one kind
-// or another. Sea level in its packed heights is 20.
+// boreal woods), wetland is 12, the hot and cold deserts 1 and 2, tundra 10
+// and glacier 11, and the rest (savanna, grassland) are open ground. Sea
+// level in its packed heights is 20.
 const FOREST_BIOMES = new Set([5, 6, 7, 8, 9]);
 const WETLAND_BIOME = 12;
+const DESERT_BIOMES = new Set([1, 2]);
+const TUNDRA_BIOME = 10;
+const GLACIER_BIOME = 11;
 
 export function tileForCell(height: number, biome: number): OverworldTile {
   if (height < 20) {
@@ -139,6 +143,10 @@ export function tileForCell(height: number, biome: number): OverworldTile {
   }
   if (height >= 70) {
     return "m";
+  }
+  // Ice lies on the high ground too, where a hill would otherwise show.
+  if (biome === GLACIER_BIOME) {
+    return "i";
   }
   if (height >= 50) {
     return "h";
@@ -148,6 +156,12 @@ export function tileForCell(height: number, biome: number): OverworldTile {
   }
   if (FOREST_BIOMES.has(biome)) {
     return "f";
+  }
+  if (biome === TUNDRA_BIOME) {
+    return "i";
+  }
+  if (DESERT_BIOMES.has(biome)) {
+    return "d";
   }
   return "p";
 }

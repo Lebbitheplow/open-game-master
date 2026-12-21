@@ -12624,7 +12624,13 @@
     "Reliquary": "Reliquiar",
     "Sprig of mistletoe or totem": "Mistelzweig oder Totem",
     "Wooden staff": "Holzstab",
-    "Yew wand": "Eibenstab"
+    "Yew wand": "Eibenstab",
+    "Snow": "Schnee",
+    "Sea level": "Meeresspiegel",
+    "Forests": "Wälder",
+    "Aridity": "Trockenheit",
+    "Coastline": "Küstenlinie",
+    "Cold": "Kälte"
   },
   "contexts": {
     "Surface": {

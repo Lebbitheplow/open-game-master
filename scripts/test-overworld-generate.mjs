@@ -3,6 +3,8 @@
 import assert from "node:assert/strict";
 import {
   OVERWORLD_HEIGHT,
+  OVERWORLD_TERRAIN_PATTERN,
+  OVERWORLD_TILES,
   OVERWORLD_WIDTH,
   generateOverworldTerrain,
   placeAnchor,
@@ -29,7 +31,7 @@ test("terrain is deterministic under a seed and differs across seeds", () => {
 test("terrain uses only known tiles and has a sane land/water mix", () => {
   for (const seed of [1, 42, 77777]) {
     const terrain = generateOverworldTerrain(seed);
-    assert.ok(/^[wpfhms]+$/.test(terrain));
+    assert.ok(/^[wpfhmsid]+$/.test(terrain));
     const water = [...terrain].filter((tile) => tile === "w").length;
     const ratio = water / terrain.length;
     assert.ok(ratio > 0.02 && ratio < 0.85, `seed ${seed} water ratio ${ratio}`);
@@ -41,12 +43,21 @@ test("terrain uses only known tiles and has a sane land/water mix", () => {
 test("skinForGenre overrides labels but always covers every tile", () => {
   const base = skinForGenre("high_fantasy");
   const cyber = skinForGenre("cyberpunk");
-  for (const tile of ["w", "p", "f", "h", "m", "s"]) {
+  for (const tile of ["w", "p", "f", "h", "m", "s", "i", "d"]) {
     assert.ok(base[tile].label && base[tile].fill.startsWith("#"));
     assert.ok(cyber[tile].label && cyber[tile].fill.startsWith("#"));
   }
   assert.equal(cyber.m.label, "Arcologies");
   assert.equal(skinForGenre("unknown_genre").p.label, "Plains");
+  assert.equal(base.i.label, "Snow");
+  assert.equal(base.d.label, "Desert");
+});
+
+// Issue 1502: snow and desert are terrains like the rest, and the pattern
+// the import boundaries check holds every letter and nothing else.
+test("the terrain alphabet holds snow and desert", () => {
+  assert.ok(OVERWORLD_TERRAIN_PATTERN.test(OVERWORLD_TILES.join("")));
+  assert.equal(OVERWORLD_TERRAIN_PATTERN.test("wpx"), false);
 });
 
 test("placeAnchor avoids water/mountain, stays in bounds, spreads out", () => {

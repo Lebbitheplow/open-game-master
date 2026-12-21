@@ -21286,7 +21286,13 @@
     "Reliquary": "Реликварий",
     "Sprig of mistletoe or totem": "Веточка омелы или тотем",
     "Wooden staff": "Деревянный посох",
-    "Yew wand": "Тисовая палочка"
+    "Yew wand": "Тисовая палочка",
+    "Snow": "Снег",
+    "Sea level": "Уровень моря",
+    "Forests": "Леса",
+    "Aridity": "Засушливость",
+    "Coastline": "Береговая линия",
+    "Cold": "Холод"
   },
   "contexts": {
     "Home": {
