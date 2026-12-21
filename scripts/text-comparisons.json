@@ -1881,7 +1881,7 @@
     "lib/dm/encounter-tools.ts#str-eq": [["key",10,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary); a zod issue on the building argument"]],
     "lib/dm/encounter-tools.ts#str-includes": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/encounter-tools.ts#toLowerCase": [["key",1,"condition labels (engine vocabulary)"]],
-    "lib/dm/enemy-actions-view.ts#toUpperCase": [["display",2,"ability abbreviation shown"]],
+    "lib/dm/enemy-actions-view.ts#toUpperCase": [["display",3,"ability abbreviation shown"]],
     "lib/dm/enemy-actions-view.ts#str-key": [["key",1,"ability ids to their names, shown"]],
     "lib/dm/enemy-actions.ts#toLowerCase": [["key",1,"condition labels (engine vocabulary)"]],
     "lib/dm/enemy-approach.ts#str-eq": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],

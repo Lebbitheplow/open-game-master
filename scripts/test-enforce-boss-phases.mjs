@@ -240,6 +240,13 @@ await test("A phase replaces a special with its own version, ready to use, drops
   const view = enemyActionsView(world.encounter(), world.enemies().find((entry) => entry.id === hag.id));
   assert.deepEqual(view.abilities.map((ability) => ability.name), ["Thunder Breath"]);
   assert.match(JSON.stringify(view.abilities[0]), /16/);
+  // GAME STATE: the storyteller reads the phase's breath, at its own DC and
+  // whether it is ready, and no lost gaze (a workshop block's specials carry
+  // no printed line of their own, so without this it never knew of them).
+  const block = buildGameStateBlock({ campaign: world.campaign(), members: [], sheets: world.sheets(), encounter: buildEncounterState(world.campaignId, world.sheets()), recentRolls: [], storySummary: "" });
+  // It breathed after the phase began, so it waits on its recharge.
+  assert.match(block, /Thunder Breath \(Recharge 6, not ready\): DEX save DC 16, 4d6 thunder, half on a save/);
+  assert.doesNotMatch(block, /Hex Gaze/);
 });
 
 await test("A creature without phases fights as before.", async () => {

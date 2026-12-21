@@ -427,6 +427,7 @@ import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
 import { suggestEnemies } from "@/lib/bestiary";
 import { extraBlockLines } from "@/lib/bestiary/block-sections";
+import { unprintedAbilityLines } from "@/lib/dm/enemy-actions-view";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { wakeDm } from "@/lib/dm/wake";
@@ -674,7 +675,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       attacks: enemy.stats.attacks,
       // The trait lines, then the printed half of the block (scores,
       // skills, senses, languages, spells) for blocks that carry one.
-      traits: [...enemy.stats.traits, ...extraBlockLines(enemy.stats)],
+      traits: [...enemy.stats.traits, ...unprintedAbilityLines(encounter, enemy), ...extraBlockLines(enemy.stats)],
       // What the engine does not resolve on this block: the DM's to apply
       // (src/lib/dm/monster-traits.ts).
       ...(manualTraits(enemy.stats).length ? { byHand: manualTraits(enemy.stats) } : {}),
