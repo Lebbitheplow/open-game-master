@@ -40,6 +40,7 @@ import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 import { refOf } from "@/lib/worldforge/model";
+import { personStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The NPC forge.
 //
@@ -407,10 +408,12 @@ export function DmNpcForgePanel({
         />
       ) : null}
       <fieldset disabled={locked} className="contents">
-      {selected ? null : (
+      {(
         <StarterPicker
           key={npcs.length}
           kind="person"
+          pickable={!selected}
+          save={{ name: draft.name, build: () => personStarterOf(draft) }}
           hint={t("A personality, wants and a way of talking. The name and the place are yours to give.")}
           draft={draft}
           onChange={setDraft}

@@ -1,5 +1,6 @@
 "use client";
 
+import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { useState } from "react";
 import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -275,6 +276,19 @@ export function OverworldAuthoring({
 
           <div className="space-y-1">
             <span className="text-[11px] uppercase tracking-wide text-stone-500">Add a place</span>
+            <StarterPicker
+              key={data.locations.length}
+              kind="place"
+              hint={t("A name and what a traveller would say. Put it where it belongs on the map after.")}
+              draft={{ name: placeName, blurb: placeBlurb }}
+              onChange={(next) => {
+                setPlaceName(next.name);
+                setPlaceBlurb(next.blurb);
+              }}
+              describe={(starter) => ({ name: starter.name, line: starter.blurb })}
+              fill={(starter) => ({ name: starter.name.slice(0, 80), blurb: starter.blurb.slice(0, 300) })}
+              save={{ name: placeName, build: () => (placeName.trim() ? { blurb: placeBlurb.trim() } : null) }}
+            />
             <input
               value={placeName}
               maxLength={80}

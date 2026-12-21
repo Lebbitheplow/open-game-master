@@ -1,0 +1,283 @@
+// Workshop authoring over MCP: a GM's own AI client (Claude Code, Codex, any
+// MCP client connected under Settings > Connected agents) drafts a monster,
+// a spell, an item, a feat, a roll table, a lore entry or a WorldForge entry
+// into a workshop the GM owns.
+//
+// Each tool is the editor's own route, called as the GM
+// (src/lib/agents/workbench.ts), so it runs the same zod schemas and the
+// same refusals the editors run: a weapon whose dice the engine cannot roll,
+// a name a published entry holds, a list past its cap, a roll table that
+// loops. Nothing here checks a field a second time; the route is the
+// contract. What the tools add is three things the routes leave to a form:
+//   - scope: only a workshop the caller owns (workshopRefusal), checked on
+//     every call, before any route runs;
+//   - the AI-draft mark on whatever is saved (ai-draft-logic.ts), and the
+//     draft state the record has (a WorldForge entry is saved as a draft, a
+//     lore entry as the GM's alone), so nothing is published by a tool;
+//   - answers in the retry-or-refused words an agent acts on
+//     (authoring-logic.ts).
+
+import { getCampaignById } from "@/lib/db/campaigns";
+import { getLoreEntry, listLoreEntries } from "@/lib/db/lore";
+import { worldView } from "@/lib/db/world-forge";
+import { isPublishedGearName, listHomebrew } from "@/lib/db/homebrew";
+import { getNpcByName } from "@/lib/db/npcs";
+import { listRollTables } from "@/lib/db/roll-tables";
+import { resolveMonster } from "@/lib/bestiary";
+import { DAMAGE_TYPES } from "@/lib/bestiary/kit";
+import { matchGear } from "@/lib/srd/adventuring-gear";
+import { workshopClassId } from "@/lib/homebrew/class-data";
+import { textKey } from "@/lib/language/text-logic";
+import { parseRollTable } from "@/lib/dm/roll-table-logic";
+import { CLASS_IDS, SPELL_SCHOOLS } from "@/app/workshop/homebrew/types";
+import {
+  loreCategoryProblem,
+  monsterCatalogProblem,
+  rowsCatalogProblem,
+  spellCatalogProblem,
+  worldTypeProblem,
+  type RowRef,
+} from "@/lib/agents/authoring-catalog-logic";
+import { aiDraftMark, withAiTag } from "@/lib/agents/ai-draft-logic";
+import { refusalText, savedText, workshopRefusal, type DraftKind } from "@/lib/agents/authoring-logic";
+import type { ConnectionGrant } from "@/lib/agents/grants";
+import { WORLD_LORE_CATEGORIES } from "@/lib/dm/world-lore-logic";
+import { ID, pick, seg, type Args, type WorkbenchTool } from "@/lib/agents/workbench-kit";
+
+const OPEN_OBJECT = { type: "object", additionalProperties: true } as const;
+const workshopIdProp = { workshopId: { type: "string", description: "The workshop's id (from odm_list_workshops). Only a workshop you own." } };
+
+// Every call names a workshop the caller owns; a connection pinned to one
+// table drafts nowhere else.
+function ownWorkshop(grant: ConnectionGrant, args: Args): string | null {
+  const id = typeof args.workshopId === "string" ? args.workshopId : "";
+  if (!ID.test(id)) {
+    return JSON.stringify({ error: "Name the workshop with workshopId (from odm_list_workshops).", retry: true, saved: null });
+  }
+  const campaign = getCampaignById(id);
+  return workshopRefusal(
+    { exists: Boolean(campaign), kind: campaign?.kind ?? "", ownerUserId: campaign?.ownerUserId ?? "" },
+    grant.userId,
+    grant.campaignId && grant.campaignId !== id ? grant.campaignId : null,
+  );
+}
+
+// The workshop's own check first, then the names a catalog covers
+// (authoring-catalog-logic.ts), which an agent has no picker for.
+function guarded(catalog: (grant: ConnectionGrant, args: Args, workshopId: string) => string | null) {
+  return (grant: ConnectionGrant, args: Args) => ownWorkshop(grant, args) ?? catalog(grant, args, String(args.workshopId));
+}
+
+function spellClasses(userId: string) {
+  return [
+    ...CLASS_IDS.map((id) => ({ id, name: id })),
+    ...listHomebrew(userId, "class").map((entry) => ({ id: workshopClassId(entry.id), name: entry.name })),
+  ];
+}
+
+// The same lookups "what nothing answers to" makes for a workshop bundle
+// (src/lib/db/workshop-bundle-shelf.ts), per kind of row.
+function rowAnswers(userId: string, workshopId: string, drafting: string) {
+  const campaign = getCampaignById(workshopId);
+  return (ref: RowRef) => {
+    const wanted = textKey(ref.name);
+    switch (ref.kind) {
+      case "table":
+        return wanted === textKey(drafting) || listRollTables(workshopId).some((table) => textKey(table.name) === wanted);
+      case "monster":
+        return Boolean(campaign && resolveMonster(ref.name, campaign.gameSettings, { userIds: [userId] }));
+      case "item":
+        return listHomebrew(userId, "item").some((entry) => textKey(entry.name) === wanted) || isPublishedGearName(ref.name) || Boolean(matchGear(ref.name));
+      case "npc":
+        return Boolean(getNpcByName(workshopId, ref.name));
+      case "lore":
+        return listLoreEntries(workshopId).some((entry) => textKey(entry.title) === wanted);
+      default:
+        return false;
+    }
+  };
+}
+
+const mark = (grant: ConnectionGrant) => aiDraftMark(`${grant.name} (connected agent)`, new Date().toISOString());
+
+// The two answers every authoring tool gives: what was saved, or why not.
+function answers(kind: DraftKind | ((args: Args) => DraftKind), updating: (args: Args) => boolean) {
+  return {
+    shape: (text: string, args: Args) => savedText(typeof kind === "function" ? kind(args) : kind, text, updating(args)),
+    refusal: (status: number, text: string) => refusalText(status, text),
+  };
+}
+
+const HOMEBREW_KINDS = ["spell", "item", "feat"] as const;
+
+export const AUTHORING_TOOLS: WorkbenchTool[] = [
+  {
+    name: "odm_workshop_drafts",
+    scope: "read",
+    description:
+      "Read what a workshop of yours holds, to draft beside it or update it: what is monsters (your bestiary), spells, items or feats (your homebrew shelf), tables (its roll tables), lore (its lore entries) or world (its WorldForge, whose types[].id is the typeId a new entry takes). Entries come back in the shape the drafting tool for their kind sends (odm_draft_monster, odm_draft_homebrew, odm_draft_roll_table, odm_draft_lore, odm_draft_world_entry).",
+    properties: { ...workshopIdProp, what: { type: "string", enum: ["monsters", "spells", "items", "feats", "tables", "lore", "world"] } },
+    required: ["workshopId", "what"],
+    method: "GET",
+    guard: ownWorkshop,
+    path: (a) => {
+      const id = seg(a.workshopId);
+      switch (a.what) {
+        case "monsters":
+          return `/api/campaigns/${id}/dm/bestiary`;
+        case "spells":
+        case "items":
+        case "feats":
+          return `/api/homebrew?kind=${String(a.what).slice(0, -1)}`;
+        case "tables":
+          return `/api/campaigns/${id}/dm/roll-tables`;
+        case "lore":
+          return `/api/campaigns/${id}/lore`;
+        case "world":
+          return `/api/campaigns/${id}/world`;
+        default:
+          throw new Error("what is one of monsters, spells, items, feats, tables, lore or world.");
+      }
+    },
+  },
+  {
+    name: "odm_draft_monster",
+    scope: "campaigns",
+    description:
+      "Create or update a creature in your bestiary, as the bestiary editor saves it. draft is the stat block: name, cr, ac, maxHp, dexMod, speed (\"30 ft., fly 60 ft.\"), attacks [{name, toHit, damage (dice the engine rolls, \"2d6+3\"), type (its damage type)}], traits (sentences), resist, immune, vulnerable, conditionImmune; read one with odm_workshop_drafts what: monsters for the whole shape. With monsterId it replaces that creature's block. The editor's checks run: a damage roll the dice cannot make, or a field past its limit, is refused with what to fix. Saved as an AI draft; nothing is published.",
+    properties: {
+      ...workshopIdProp,
+      monsterId: { type: "string", description: "Update this creature (its id from odm_workshop_drafts). Left out, a new one is made." },
+      draft: OPEN_OBJECT,
+      desc: { type: "string", maxLength: 8000, description: "Its description, in prose." },
+    },
+    required: ["workshopId", "draft"],
+    method: (a) => (a.monsterId ? "PATCH" : "POST"),
+    guard: guarded((_grant, a) => monsterCatalogProblem(a.draft, DAMAGE_TYPES)),
+    path: (a) => `/api/campaigns/${seg(a.workshopId)}/dm/bestiary${a.monsterId ? `/${seg(a.monsterId)}` : ""}`,
+    body: (a, grant) => ({
+      ...(a.monsterId ? {} : { from: "draft" }),
+      draft: a.draft,
+      desc: typeof a.desc === "string" ? a.desc : "",
+      provenance: mark(grant),
+    }),
+    ...answers("monster", (a) => Boolean(a.monsterId)),
+  },
+  {
+    name: "odm_draft_homebrew",
+    scope: "campaigns",
+    description:
+      "Create or update a spell, an item or a feat on your homebrew shelf, as its workshop editor saves it. data holds the kind's fields (desc always; a spell's level, school, classes, ritual, concentration and its mechanics block; an item's itemKind, rarity, cost, tags and weapon or magic fields; a feat's prerequisites and grants); read one with odm_workshop_drafts for the whole shape. With id it replaces that entry's fields. The editor's checks run: damage the dice engine cannot roll, a name a published entry already has, a list past its cap, are refused by field. Saved as an AI draft; nothing is published.",
+    properties: {
+      ...workshopIdProp,
+      kind: { type: "string", enum: [...HOMEBREW_KINDS] },
+      id: { type: "string", description: "Update this entry (its id from odm_workshop_drafts). Left out, a new one is made." },
+      name: { type: "string", maxLength: 80 },
+      data: OPEN_OBJECT,
+    },
+    required: ["workshopId", "kind", "name", "data"],
+    method: (a) => (a.id ? "PATCH" : "POST"),
+    guard: guarded((grant, a) => (a.kind === "spell" ? spellCatalogProblem(a.data, SPELL_SCHOOLS, spellClasses(grant.userId)) : null)),
+    check: (a) =>
+      (HOMEBREW_KINDS as readonly string[]).includes(String(a.kind))
+        ? null
+        : JSON.stringify({ error: "kind is spell, item or feat. Creatures go through odm_draft_monster.", retry: true, saved: null }),
+    path: (a) => (a.id ? `/api/homebrew/${seg(a.id)}` : "/api/homebrew"),
+    body: (a, grant) => {
+      const data = a.data && typeof a.data === "object" && !Array.isArray(a.data) ? (a.data as Args) : {};
+      const fields = { ...data, provenance: mark(grant) };
+      return a.id ? { name: a.name, data: fields } : { kind: a.kind, name: a.name, data: fields };
+    },
+    ...answers((a) => (a.kind === "item" ? "item" : a.kind === "feat" ? "feat" : "spell"), (a) => Boolean(a.id)),
+  },
+  {
+    name: "odm_draft_roll_table",
+    scope: "campaigns",
+    description:
+      "Create or update one of the workshop's roll tables, as the tables editor saves it. rows is one row per line, in the editor's shorthand: \"1-3. A goblin patrol\", a bare line, \"x3 A weighted row\", \"@monster: wolf\", \"@item: Potion of Healing\", \"@table: Gems\" (rolls that table), \"@table: Gems (1d4 times, no repeats)\" (rolls it that many times), and dice in a row such as \"[[1d6]] goblins\". A row that rolls back onto its own table, or a count the dice cannot roll, is refused with the tables named. Saved as an AI draft.",
+    properties: {
+      ...workshopIdProp,
+      tableId: { type: "string", description: "Update this table (its id from odm_workshop_drafts). Left out, a new one is made." },
+      name: { type: "string", maxLength: 80 },
+      rows: { type: "string", maxLength: 20000 },
+      noReplacement: { type: "boolean", description: "Deal each result once until the GM resets it." },
+    },
+    required: ["workshopId", "name", "rows"],
+    method: (a) => (a.tableId ? "PATCH" : "POST"),
+    guard: guarded((grant, a, workshopId) =>
+      rowsCatalogProblem(
+        parseRollTable(typeof a.rows === "string" ? a.rows : "").flatMap((entry) => (entry.ref ? [entry.ref] : [])),
+        rowAnswers(grant.userId, workshopId, typeof a.name === "string" ? a.name : ""),
+      ),
+    ),
+    path: (a) => `/api/campaigns/${seg(a.workshopId)}/dm/roll-tables${a.tableId ? `/${seg(a.tableId)}` : ""}`,
+    body: (a) => ({ name: a.name, text: a.rows, ...pick(a, ["noReplacement"]), aiDrafted: true }),
+    ...answers("table", (a) => Boolean(a.tableId)),
+  },
+  {
+    name: "odm_draft_lore",
+    scope: "campaigns",
+    description:
+      "Create or update a lore entry in the workshop, as the lore editor saves it. A new entry is the GM's alone (visibility dm) until they show it; every entry this tool writes carries the ai-draft tag. Dice written as [[1d6]] in the body are rolled by the engine at the table. Over the body's limit is refused with what would be lost.",
+    properties: {
+      ...workshopIdProp,
+      entryId: { type: "string", description: "Update this entry (its id from odm_workshop_drafts). Left out, a new one is made." },
+      category: { type: "string", enum: [...WORLD_LORE_CATEGORIES] },
+      title: { type: "string", maxLength: 120 },
+      body: { type: "string" },
+      tags: { type: "array", items: { type: "string" } },
+    },
+    required: ["workshopId", "title", "body"],
+    method: (a) => (a.entryId ? "PATCH" : "POST"),
+    guard: guarded((_grant, a) => loreCategoryProblem(a.category, WORLD_LORE_CATEGORIES)),
+    path: (a) => `/api/campaigns/${seg(a.workshopId)}/lore${a.entryId ? `/${seg(a.entryId)}` : ""}`,
+    body: (a) => {
+      // An update keeps the entry's own tags when none are sent, with the
+      // mark added, so a tool's edit never wipes what the GM tagged.
+      const existing = typeof a.entryId === "string" ? getLoreEntry(a.entryId) : null;
+      const sent = Array.isArray(a.tags) ? a.tags.filter((tag): tag is string => typeof tag === "string") : null;
+      const tags = withAiTag(sent ?? existing?.tags ?? []);
+      return a.entryId
+        ? { ...pick(a, ["category", "title", "body"]), tags }
+        : { category: a.category ?? "other", title: a.title, body: a.body, tags, visibility: "dm" };
+    },
+    ...answers("lore", (a) => Boolean(a.entryId)),
+  },
+  {
+    name: "odm_draft_world_entry",
+    scope: "campaigns",
+    description:
+      "Create or update a WorldForge entry in the workshop (a person, a place, a faction, a lore page, or any type the world has), as WorldForge saves it. typeId is one of the world's types (odm_workshop_drafts what: world); article is the entry's prose; fields are its type's fields by id; hiddenTruth is what only the GM knows. Every entry this tool writes is saved as a draft (canon: draft, so the storyteller does not treat it as established until the GM makes it canon) with the ai-draft tag.",
+    properties: {
+      ...workshopIdProp,
+      ref: { type: "string", description: "Update this entry (its ref from odm_workshop_drafts, like \"npc:...\"). Left out, a new one is made." },
+      typeId: { type: "string" },
+      name: { type: "string", maxLength: 80 },
+      article: { type: "string" },
+      aliases: { type: "array", items: { type: "string" } },
+      tags: { type: "array", items: { type: "string" } },
+      fields: OPEN_OBJECT,
+      hiddenTruth: { type: "string" },
+    },
+    required: ["workshopId", "name"],
+    method: (a) => (a.ref ? "PATCH" : "POST"),
+    guard: guarded((_grant, a, workshopId) => worldTypeProblem(a.typeId, worldView(workshopId).doc.types)),
+    check: (a) =>
+      a.ref === undefined || (typeof a.ref === "string" && /^[a-z]+:[A-Za-z0-9_-]{1,64}$/.test(a.ref))
+        ? null
+        : JSON.stringify({ error: "ref is an entry's ref as odm_workshop_drafts lists it, like \"npc:<id>\".", retry: true, saved: null }),
+    path: (a) => `/api/campaigns/${seg(a.workshopId)}/world/entities${a.ref ? `/${encodeURIComponent(String(a.ref))}` : ""}`,
+    body: (a) => {
+      // An update keeps the entry's own tags when none are sent, with the
+      // mark added.
+      const sent = Array.isArray(a.tags) ? a.tags.filter((tag): tag is string => typeof tag === "string") : null;
+      const existing = sent === null && typeof a.ref === "string" ? worldView(String(a.workshopId)).entities.find((entity) => entity.ref === a.ref) : null;
+      return {
+        ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth"]),
+        tags: withAiTag(sent ?? existing?.tags ?? []),
+        canon: "draft",
+      };
+    },
+    ...answers("world", (a) => Boolean(a.ref)),
+  },
+];

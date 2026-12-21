@@ -103,7 +103,7 @@ declare global {
 }
 
 export function isReadTool(name: string): boolean {
-  return /^odm_(list|get|read|recent|whoami|lore|quests|timeline|dm_catalog)/.test(name);
+  return /^odm_(list|get|read|recent|whoami|lore|quests|timeline|dm_catalog|workshop_drafts)/.test(name);
 }
 
 export function throttleAgent(grantId: string, tool: string, now = Date.now()): string | null {

@@ -1,3 +1,6 @@
+import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
+import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
+import { loreAsRolled } from "@/lib/db/inline-rolls";
 import { campaignLanguage } from "@/lib/db/campaigns";
 import { getDatabase } from "@/lib/db/core";
 import { listLoreWithEmbeddings } from "@/lib/db/lore";
@@ -102,6 +105,9 @@ type LoreCandidate = {
   // What a WorldForge record that is not canon is (canonMeaning), shown with
   // the result.
   canon?: string;
+  // A lore entry with [[dice]] in it, rolled only if it is among the results
+  // (src/lib/db/inline-rolls.ts), so the model reads numbers.
+  lore?: WorldLoreEntry;
 };
 
 export async function handleSearchLore(
@@ -154,6 +160,7 @@ export async function handleSearchLore(
         haystack: `${entry.title} ${entry.tags.join(" ")} ${entry.body}`,
         embedding,
         ...(entry.canon ? { canon: canonMeaning(entry.canon) } : {}),
+        ...(hasInlineDice(entry.body) ? { lore: entry } : {}),
       });
     }
   }
@@ -280,7 +287,12 @@ export async function handleSearchLore(
   )
     .map((id) => byId.get(id))
     .filter((candidate): candidate is LoreCandidate => candidate !== undefined)
-    .map(({ source, ref, text, canon }) => ({ source, ref, text, ...(canon ? { canon } : {}) }));
+    .map(({ source, ref, text, canon, lore }) => ({
+      source,
+      ref,
+      text: lore ? passage(loreAsRolled(campaignId, lore).body) : text,
+      ...(canon ? { canon } : {}),
+    }));
   if (!results.length) {
     return {
       results: [],

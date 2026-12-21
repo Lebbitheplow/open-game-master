@@ -41,7 +41,7 @@ const { exportWorkshopBundle, importWorkshopBundle } = await import("../src/lib/
 const { readBundle } = await import("../src/lib/workshop/bundle.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { insertRollTable, listRollTables } = await import("../src/lib/db/roll-tables.ts");
-const { followTableRefs } = await import("../src/lib/dm/roll-table-logic.ts");
+const { rollNested } = await import("../src/lib/dm/roll-table-nest-logic.ts");
 const { runContentImport, planContentImport } = await import("../src/lib/db/content-import.ts");
 const { createHomebrewMonster, listHomebrewMonsters, updateHomebrewMonster } = await import("../src/lib/bestiary/homebrew-monsters.ts");
 const { draftFromCr } = await import("../src/lib/bestiary/monster-draft.ts");
@@ -325,7 +325,7 @@ await test("F04: an imported roll table follows its nested table to the numbered
   const roll = (campaignId, from) => {
     const tables = listRollTables(campaignId);
     const start = tables.find((table) => table.name === from);
-    return followTableRefs({ table: start.name, die: 1, total: 1, entry: start.entries[0] }, tables, () => 1).at(-1).entry.text;
+    return rollNested({ table: start.name, die: 1, total: 1, entry: start.entries[0] }, tables, { die: () => 1, times: () => 1 }).finals.at(-1).text;
   };
   const first = runContentImport({ sourceId: source.id, campaignId: target.id, selection: ["tables"], houseRulesMode: "append" });
   assert.ok(!("error" in first), first.error);

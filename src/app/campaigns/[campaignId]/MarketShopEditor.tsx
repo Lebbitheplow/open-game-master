@@ -16,6 +16,8 @@ import { KIND_KEYS, SIZE_KEYS } from "./MarketPanel";
 import { textKey } from "@/lib/language/text-logic";
 import { useT, useTp } from "@/lib/locale";
 import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { shopStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The translator's shape, for the label helper below: `t` comes in first
 // (src/lib/story-window.ts).
@@ -201,6 +203,16 @@ export function MarketShopEditor({
 
   return (
     <div className="panel reveal space-y-2.5 rounded-lg p-2.5" role="group" aria-label={t("Edit {name}", { name: shop.name })}>
+      <StarterPicker
+        kind="shop"
+        pickable={false}
+        hint=""
+        draft={draft}
+        onChange={() => undefined}
+        describe={(starter) => ({ name: starter.name, line: starter.about })}
+        fill={() => draft}
+        save={{ name: draft.name, build: () => shopStarterOf(draft, lines) }}
+      />
       <SharedRecordNotices
         shared={shared}
         mine={{ ...draft, stock: lines }}

@@ -1,5 +1,7 @@
 "use client";
 
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { rollExpression } from "@/lib/dice";
 import { useRef, useState } from "react";
 import { EyeOff, Image as ImageIcon, Loader2, Trash2, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -138,13 +140,32 @@ export function LoreBody({
   targets,
   onLink,
   dmView = false,
+  campaignId,
 }: {
-  entry: Pick<LoreEntryView, "body" | "imagePath" | "title" | "style" | "attachmentPath">;
+  entry: Pick<LoreEntryView, "body" | "imagePath" | "title" | "style" | "attachmentPath"> & Partial<Pick<LoreEntryView, "id" | "rolled">>;
   targets: LoreLinkTarget[];
   onLink?: (target: LoreLinkTarget) => void;
   dmView?: boolean;
+  // Where a GM at a table rolls a [[die]] for real and keeps it.
+  campaignId?: string;
 }) {
   const t = useT();
+  // At a table the GM's tap rolls on the server's dice, goes on record and
+  // is the number the storyteller reads from then on; during prep it only
+  // tries the roll in the page.
+  const kept = hostOffers(useCapabilities(), "loreDice");
+  const atTable = kept && dmView && campaignId && entry.id && entry.rolled !== undefined;
+  const roll = atTable
+    ? async (_expression: string, index: number) => {
+        const response = await fetch(`/api/campaigns/${campaignId}/lore/${entry.id}/roll`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ index }),
+        }).catch(() => null);
+        const data = (await response?.json().catch(() => ({}))) as { total?: unknown } | undefined;
+        return response?.ok && typeof data?.total === "number" ? data.total : null;
+      }
+    : async (expression: string) => rollExpression(expression).total;
   return (
     <div className="space-y-2">
       {entry.imagePath ? (
@@ -155,7 +176,7 @@ export function LoreBody({
           className="max-h-80 w-full rounded-lg border border-stone-800 object-contain"
         />
       ) : null}
-      <Markdown source={entry.body} targets={targets} onLink={onLink} style={entry.style ?? "plain"} dmView={dmView} />
+      <Markdown source={entry.body} targets={targets} onLink={onLink} style={entry.style ?? "plain"} dmView={dmView} onRoll={roll} totals={entry.rolled} />
       {entry.attachmentPath ? (
         // The PDF's pages in the browser's own viewer (section 5.3). The apps
         // have none to frame it in (the Android WebView draws no PDFs, and

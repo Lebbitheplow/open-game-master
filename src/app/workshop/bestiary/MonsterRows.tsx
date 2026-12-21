@@ -1,5 +1,6 @@
 "use client";
 
+import { AiDraftChip } from "@/components/AiDraftChip";
 import { EmptyState } from "@/components/EmptyState";
 import { cn } from "@/lib/cn";
 import { MonsterTile, ui } from "@/lib/ui";
@@ -147,6 +148,7 @@ export function MonsterRows({
                 <span className="rounded-sm border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-amber-300">
                   {t("CR {cr}", { cr: crLabel(stats.cr) })}
                 </span>
+                {monster.aiDrafted ? <AiDraftChip /> : null}
                 {under && !group.title ? <VariantTag of={under} /> : null}
                 {monster.aiDrafted ? (
                   <span className="rounded-sm border border-sky-400/30 bg-sky-400/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-sky-200" data-testid="monster-ai-drafted">

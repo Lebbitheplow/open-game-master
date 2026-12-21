@@ -3,9 +3,11 @@ import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import {
   deleteRollTable,
   getRollTable,
+  listRollTables,
   tableNameTaken,
   updateRollTable,
 } from "@/lib/db/roll-tables";
+import { nestProblem } from "@/lib/dm/roll-table-nest-logic";
 import {
   parseRollTable,
   TABLE_MAX_ENTRIES,
@@ -22,6 +24,8 @@ const patchSchema = z.object({
   // Draw without replacement, and forget what has been drawn so far.
   noReplacement: z.boolean().optional(),
   reset: z.boolean().optional(),
+  // Sent by the GM's own AI client (src/lib/agents/authoring-tools.ts).
+  aiDrafted: z.literal(true).optional(),
 });
 
 export async function PATCH(
@@ -65,11 +69,24 @@ export async function PATCH(
   if (entries && !entries.length) {
     return Response.json({ error: "No rows found in that." }, { status: 400 });
   }
+  // Checked as the table will be: its new name, its new rows, and the other
+  // tables, so a rename that closes a loop is refused as an edit that does.
+  if (entries || parsed.data.name) {
+    const loop = nestProblem(
+      parsed.data.name ?? table.name,
+      entries ?? table.entries,
+      listRollTables(campaignId).filter((other) => other.id !== tableId),
+    );
+    if (loop) {
+      return Response.json({ error: loop }, { status: 400 });
+    }
+  }
   const updated = updateRollTable(tableId, {
     name: parsed.data.name,
     entries,
     noReplacement: parsed.data.noReplacement,
     resetDrawn: parsed.data.reset,
+    aiDrafted: parsed.data.aiDrafted,
   });
   if (updated && rewrite) recordSaved(campaignId, "table", tableId, context.user.id);
   return Response.json({ table: updated });

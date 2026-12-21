@@ -21,6 +21,10 @@ export type LoreEntryView = {
   aliases?: string[];
   priority?: LorePriority;
   updatedAt?: string;
+  // At a table, the totals already kept for the [[dice]] in the body, by
+  // which die it is (src/lib/db/inline-rolls.ts); absent in a workshop,
+  // where a tap only tries the roll.
+  rolled?: Record<number, number>;
 };
 
 export type LoreDraft = {

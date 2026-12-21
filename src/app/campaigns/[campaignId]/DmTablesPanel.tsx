@@ -14,21 +14,22 @@ import { DeskCard } from "@/app/campaigns/[campaignId]/DmConsoleParts";
 import {
   dieForTable,
   formatRollTable,
-  parseRollTable,
-  tableGaps,
   TABLE_NAME_MAX,
 } from "@/lib/dm/roll-table-logic";
 import type { RollTable } from "@/lib/db/roll-tables";
-import { offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import { Sheet } from "@/components/ui/Sheet";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { appendLine } from "@/lib/workshop/pickers";
 import { RefPicker } from "@/app/workshop/tables/RefPicker";
 import { inputClass, StatblockFinder } from "@/app/workshop/tables/StatblockFinder";
 import { TableRows, type RollResult } from "@/app/workshop/tables/TableRows";
+import { SpreadsheetImport } from "@/app/workshop/tables/SpreadsheetImport";
+import { TableEditorNotes } from "@/app/workshop/tables/TableEditorNotes";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { tableStarterRows } from "@/lib/workshop/starters/saved-logic";
 
 // The DM's random tables, and the monster lookup beside them. Both are the
 // DM's own reference: rolling a table writes an ordinary roll everyone can
@@ -71,7 +72,11 @@ export function DmTablesPanel({
   const [noReplacement, setNoReplacement] = useState(false);
   // Drafting rows is the story model's job; a server without one offers the
   // paste box alone.
-  const canDraft = offersStoryModel(useCapabilities());
+  const capabilities = useCapabilities();
+  const canDraft = offersStoryModel(capabilities);
+  // The spreadsheet reader writes rows an older host reads the same way, but
+  // it ships with the count picker, so one flag says both are here.
+  const tableExtras = hostOffers(capabilities, "tableRepeats");
   const [error, setError] = useState("");
   const [result, setResult] = useState<RollResult | null>(null);
   const rows = layout === "rows";
@@ -187,6 +192,9 @@ export function DmTablesPanel({
         tableId: table.id,
         total: data.total,
         text: data.final?.text ?? data.entry?.text ?? t("Nothing. That result is not on the table."),
+        // Every row a press reached, when a row rolled another table more
+        // than once ("1d4 times on Treasure").
+        finals: Array.isArray(data.finals) && data.finals.length > 1 ? data.finals.map((row: { text?: string }) => String(row.text ?? "")) : [],
         chain: Array.isArray(data.chain) && data.chain.length > 1 ? data.chain : [],
         remaining: typeof data.remaining === "number" ? data.remaining : null,
       });
@@ -289,8 +297,6 @@ export function DmTablesPanel({
     });
   }
 
-  const draftEntries = parseRollTable(text);
-  const gaps = draftEntries.length ? tableGaps(draftEntries) : null;
   const editing = tables.find((table) => table.id === editingId) ?? null;
 
   const editor = (
@@ -311,11 +317,13 @@ export function DmTablesPanel({
         />
       ) : null}
       <fieldset disabled={locked} className="contents">
-      {editing ? null : (
+      {(
         <div className="mb-2">
           <StarterPicker
             key={tables.length}
             kind="table"
+            pickable={!editing}
+            save={{ name, build: () => (text.trim() ? { rows: tableStarterRows(text) } : null) }}
             hint={t("Eight rows each, written to fit any world. Change, add or cut rows before you save.")}
             draft={{ name, text }}
             onChange={(next) => {
@@ -370,25 +378,16 @@ export function DmTablesPanel({
         data-tour="tables-body"
         className={cn(inputClass, "mt-1.5 resize-y font-code text-xs")}
       />
-      <div className="mt-1.5">
+      <div className="mt-1.5 space-y-1.5">
         <RefPicker
           campaignId={campaignId}
           tables={tables}
           editingId={editingId}
           onInsert={(line) => setText((current) => appendLine(current, line))}
         />
+        {tableExtras ? <SpreadsheetImport current={text} onUse={setText} /> : null}
       </div>
-      {draftEntries.length ? (
-        <p className="reveal mt-1 text-[11px] text-stone-500">
-          {t("{count} rows, rolled on a d{sides}.", { count: draftEntries.length, sides: dieForTable(draftEntries) })}
-          {gaps?.uncovered.length
-            ? t(" Nothing on {gaps}.", { gaps: gaps.uncovered.join(", ") })
-            : ""}
-          {gaps?.overlapping.length
-            ? t(" Two rows both cover {gaps}.", { gaps: gaps.overlapping.join(", ") })
-            : ""}
-        </p>
-      ) : null}
+      <TableEditorNotes text={text} />
       <div className="mt-1.5 flex flex-wrap items-center gap-2">
         <span className="flex min-h-10 items-center gap-2 text-xs text-stone-300">
           <Switch on={noReplacement} onChange={setNoReplacement} label={t("Draw without replacement")} />
@@ -404,9 +403,6 @@ export function DmTablesPanel({
           </button>
         ) : null}
       </div>
-      <p className="mt-1 text-[10px] leading-snug text-stone-500">
-        {t("Bare rows can carry a weight (x3 A goblin patrol). A row can be a thing: @table: Gems rolls that table too; @monster: wolf, @item: Potion of Healing, @npc: Marla name what they are. The picker above writes those rows for you.")}
-      </p>
       {error ? <p role="alert" className="motion-shake mt-1 text-xs text-red-400">{error}</p> : null}
       <button
         type="button"
@@ -497,10 +493,10 @@ export function DmTablesPanel({
                   {result?.tableId === table.id ? (
                     <div className="live-in mt-1.5 rounded-lg border border-amber-500/25 bg-stone-950/50 px-2 py-1.5 text-xs text-stone-200">
                       <p>
-                        <span key={result.total} className="count-pop inline-block font-display text-amber-200">{result.total}:</span> {result.text}
+                        <span key={result.total} className="count-pop inline-block font-display text-amber-200">{result.total}:</span> {result.finals.length ? result.finals.join("; ") : result.text}
                       </p>
                       {result.chain.map((line, index) => (
-                        <p key={index} className="text-[11px] text-stone-400">
+                        <p key={index} className="whitespace-pre-wrap text-[11px] text-stone-400">
                           {line}
                         </p>
                       ))}

@@ -5,11 +5,10 @@ import assert from "node:assert/strict";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
+const { describeNested, rollNested } = await import("../src/lib/dm/roll-table-nest-logic.ts");
 
 const {
-  describeRollChain,
   dieForTable,
-  followTableRefs,
   formatRollTable,
   parseRollTable,
   parseRowText,
@@ -64,38 +63,31 @@ test("a row that points at another table rolls it, and a loop stops", () => {
   const gems = { name: "Gems", entries: parseRollTable("1-3. A garnet\n4. @table: Treasure") };
   const treasure = { name: "Treasure", entries: parseRollTable("1. Coins\n2. @table: Gems") };
   const rolls = [2];
-  const roll = () => rolls.shift() ?? 1;
-  const chain = followTableRefs(
-    { table: "Treasure", die: 2, total: 2, entry: treasure.entries[1] },
-    [gems, treasure],
-    roll,
-  );
+  const dice = { die: () => rolls.shift() ?? 1, times: () => 1 };
+  const chain = rollNested({ table: "Treasure", die: 2, total: 2, entry: treasure.entries[1] }, [gems, treasure], dice).steps;
   assert.deepEqual(
     chain.map((step) => `${step.table}:${step.total}`),
     ["Treasure:2", "Gems:2"],
   );
   assert.equal(chain[1].entry.text, "A garnet");
-  const lines = describeRollChain(chain);
+  const lines = describeNested(chain);
   assert.ok(lines[1].includes("A garnet"));
   // Gems -> Treasure -> Gems: the second visit to a table stops the chain.
-  const looped = followTableRefs(
-    { table: "Gems", die: 4, total: 4, entry: gems.entries[1] },
-    [gems, treasure],
-    () => 2,
-  );
+  const looped = rollNested({ table: "Gems", die: 4, total: 4, entry: gems.entries[1] }, [gems, treasure], { die: () => 2, times: () => 1 }).steps;
   assert.deepEqual(
     looped.map((step) => `${step.table}:${step.die}`),
     ["Gems:4", "Treasure:4", "Gems:0"],
   );
-  assert.ok(describeRollChain(looped)[2].includes("no such table"));
+  assert.ok(describeNested(looped)[2].includes("already rolled"));
   // A reference to a table that does not exist says so.
-  const missing = followTableRefs(
+  const missing = rollNested(
     { table: "Treasure", die: 2, total: 2, entry: { min: 2, max: 2, text: "Relics", ref: { kind: "table", name: "Relics" } } },
     [treasure],
-    () => 1,
-  );
+    { die: () => 1, times: () => 1 },
+  ).steps;
   assert.equal(missing.length, 2);
   assert.equal(missing[1].die, 0);
+  assert.ok(describeNested(missing)[1].includes("no such table"));
 });
 
 console.log(`test-roll-table-extras: ${passed} passed`);

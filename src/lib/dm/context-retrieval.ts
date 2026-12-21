@@ -1,3 +1,4 @@
+import { loreAsRolled } from "@/lib/db/inline-rolls";
 import type { TableLanguage } from "@/lib/schemas/game-settings";
 import { realmScope } from "@/lib/realms/realm-here";
 import { inRealm } from "@/lib/realms/realm-scope-logic";
@@ -266,6 +267,10 @@ export async function buildTurnRetrieval(
           keys: buildKeyText(campaign, history),
           queryVector,
           askVector,
+          // Dice written into an entry ([[1d6]]) are rolled by the engine the
+          // first time it is shown and kept, so the model reads the number
+          // (src/lib/db/inline-rolls.ts). Only what is shown is rolled.
+          show: (entry) => loreAsRolled(campaign.id, entry),
           budget: loreBudgetChars(retrievalTokens, houseRulesBlock.length),
           language: campaign.gameSettings.tableLanguage,
         });

@@ -679,6 +679,29 @@ const romanceTables = {};
   }
 }
 
+// A table per viewport for [[dice]] in lore (174-lore-dice-at-table): the
+// lead runs it as its GM, so the storyteller's own search_lore is theirs to
+// call, and the player is seated to read the same numbers.
+const loreDiceTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `Wolf Ferry Table (${viewport})`,
+    description: "A river crossing with a toll.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 3,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if (seated.error) {
+    throw new Error(`the player could not join ${table.title}: ${seated.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Wren Ashford", class: "ranger", level: 3 }));
+  loreDiceTables[viewport] = table.id;
+}
+
 // A table per viewport for the DM's Stop (issue 383): its turn runs against
 // a model the scenario starts and never lets answer.
 const stopTables = {};
@@ -5807,6 +5830,7 @@ const ids = {
   bondTables,
   knownTables,
   romanceTables,
+  loreDiceTables,
   nameTables,
   planTables,
   pacts: pactTables,

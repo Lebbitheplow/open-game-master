@@ -1053,6 +1053,13 @@ const SITES = {
   "lib/db/dice-scripts.ts#takeArmedBefore": "D Cosmic Omen's d6 on a roll set at the watch stop (test-enforce-before-roll.mjs)",
   "lib/db/sheets.ts#capAttunement": "F an item's starting charges, rolled as it is granted (item-charge-rules.ts withStartingCharges): the item's dice, not a throw of the wearer's",
   "lib/dice/tray-rules.ts#trayExpressionProblem": "F reads an expression",
+  // [[1d6]] written into lore and table rows (inline-dice-logic.ts): the
+  // world's dice in a GM's text, never a character's throw.
+  "lib/dm/inline-dice-logic.ts#inlineExpression": "F reads an expression",
+  "lib/dm/inline-dice-logic.ts#rollInlineDice": "F dice written into a roll table's row, rolled as the row comes up",
+  "lib/db/inline-rolls.ts#rollOnRecord": "F dice written into a lore entry, rolled once at a table and kept (test-lore-inline-dice.mjs)",
+  "app/workshop/lore/LoreFields.tsx#LoreBody": "F a lore entry's die tried in the page during prep, at no table",
+  "app/workshop/tables/TableEditorNotes.tsx#TableEditorNotes": "F a table row's die tried in the editor during prep, at no table",
   // The workshop's fight simulator: every die of a fight played out on its
   // own seeded rng, at no table and on nobody's sheet.
   "lib/workshop/fight-sim-logic.ts#roll": "F the fight simulator's seeded dice, at no table (src/lib/workshop/fight-sim-logic.ts)",

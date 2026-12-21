@@ -6,6 +6,7 @@ import {
   TABLE_MAX_ENTRIES,
   TABLE_NAME_MAX,
 } from "@/lib/dm/roll-table-logic";
+import { nestProblem } from "@/lib/dm/roll-table-nest-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,6 +19,8 @@ const createSchema = z.object({
   // the point is that a table pasted out of a book works.
   text: z.string().trim().min(1).max(20_000),
   noReplacement: z.boolean().optional(),
+  // Sent by the GM's own AI client (src/lib/agents/authoring-tools.ts).
+  aiDrafted: z.literal(true).optional(),
 });
 
 export async function GET(
@@ -49,11 +52,18 @@ export async function POST(
   if (!entries.length) {
     return Response.json({ error: "No rows found in that." }, { status: 400 });
   }
+  // A row that rolls back onto this table, or a count the dice cannot roll,
+  // is refused here where the author can fix it (roll-table-nest-logic.ts).
+  const loop = nestProblem(parsed.data.name, entries, listRollTables(campaignId));
+  if (loop) {
+    return Response.json({ error: loop }, { status: 400 });
+  }
   const table = insertRollTable({
     campaignId,
     name: parsed.data.name,
     entries,
     noReplacement: parsed.data.noReplacement,
+    aiDrafted: parsed.data.aiDrafted,
     createdByUserId: context.user.id,
   });
   return Response.json({ table }, { status: 201 });

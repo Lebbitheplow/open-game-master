@@ -16,6 +16,8 @@ export type RollTable = {
   // the table remembers them at all (src/lib/dm/roll-table-logic.ts).
   drawn: number[];
   noReplacement: boolean;
+  // Drafted by the GM's own AI client (src/lib/agents/ai-draft-logic.ts).
+  aiDrafted: boolean;
   createdByUserId: string;
   createdAt: string;
   updatedAt: string;
@@ -28,6 +30,7 @@ type TableRow = {
   entries_json: string;
   drawn_json: string | null;
   no_replacement: number | null;
+  ai_drafted?: number | null;
   created_by_user_id: string;
   created_at: string;
   updated_at: string;
@@ -43,6 +46,7 @@ function mapTable(row: TableRow): RollTable {
     entries: normalizeRollEntries(parseJson<unknown>(row.entries_json, [])),
     drawn: parseJson<number[]>(row.drawn_json ?? "[]", []).filter((value) => Number.isInteger(value)),
     noReplacement: row.no_replacement === 1,
+    aiDrafted: row.ai_drafted === 1,
     createdByUserId: row.created_by_user_id,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -84,6 +88,7 @@ export function insertRollTable(input: {
   name: string;
   entries: RollTableEntry[];
   noReplacement?: boolean;
+  aiDrafted?: boolean;
   createdByUserId: string;
 }): RollTable {
   const id = crypto.randomUUID();
@@ -92,9 +97,9 @@ export function insertRollTable(input: {
     .prepare(
       `
         INSERT INTO roll_tables (
-          id, campaign_id, name, entries_json, drawn_json, no_replacement, created_by_user_id, created_at, updated_at
+          id, campaign_id, name, entries_json, drawn_json, no_replacement, ai_drafted, created_by_user_id, created_at, updated_at
         )
-        VALUES (?, ?, ?, ?, '[]', ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, '[]', ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -103,6 +108,7 @@ export function insertRollTable(input: {
       dedupeName(input.name, tableNames(input.campaignId)),
       JSON.stringify(input.entries),
       input.noReplacement ? 1 : 0,
+      input.aiDrafted ? 1 : 0,
       input.createdByUserId,
       now,
       now,
@@ -115,7 +121,7 @@ export function insertRollTable(input: {
 // always resends its text, and a rename must not put drawn results back in.
 export function updateRollTable(
   tableId: string,
-  patch: { name?: string; entries?: RollTableEntry[]; noReplacement?: boolean; resetDrawn?: boolean },
+  patch: { name?: string; entries?: RollTableEntry[]; noReplacement?: boolean; resetDrawn?: boolean; aiDrafted?: boolean },
 ): RollTable | null {
   const table = getRollTable(tableId);
   if (!table) {
@@ -127,13 +133,15 @@ export function updateRollTable(
   const db = getDatabase();
   db.transaction(() => {
     db.prepare(
-      `UPDATE roll_tables SET name = ?, entries_json = ?, drawn_json = ?, no_replacement = ?, updated_at = ?
+      `UPDATE roll_tables SET name = ?, entries_json = ?, drawn_json = ?, no_replacement = ?, ai_drafted = ?, updated_at = ?
        WHERE id = ?`,
     ).run(
       patch.name ?? table.name,
       JSON.stringify(patch.entries ?? table.entries),
       JSON.stringify(drawn),
       (patch.noReplacement ?? table.noReplacement) ? 1 : 0,
+      // Once a model wrote part of it, it says so for good.
+      table.aiDrafted || patch.aiDrafted ? 1 : 0,
       nowIso(),
       tableId,
     );

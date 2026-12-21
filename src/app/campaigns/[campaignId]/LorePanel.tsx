@@ -487,7 +487,7 @@ export function LorePanel({
             </div>
           ) : reading ? (
             <div className="reveal space-y-1">
-              <LoreBody entry={reading} targets={targets} onLink={followLink} dmView={steersStory} />
+              <LoreBody entry={reading} targets={targets} onLink={followLink} dmView={steersStory} campaignId={campaignId} />
               {reading.tags.length ? (
                 <p className="reveal text-[11px] text-stone-500">{reading.tags.join(" · ")}</p>
               ) : null}

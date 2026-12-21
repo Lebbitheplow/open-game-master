@@ -1,3 +1,4 @@
+import { isAiDrafted, withAiMark } from "@/lib/agents/ai-draft-logic";
 import { createHomebrew, deleteHomebrew, getHomebrew, listHomebrew, type HomebrewEntry, archiveHomebrew } from "@/lib/db/homebrew";
 import { updateHomebrewCarried, type RenameCarried } from "@/lib/db/homebrew-rename";
 import {
@@ -40,7 +41,8 @@ export type HomebrewMonster = {
   // Where it came from (src/lib/provenance/provenance-logic.ts), or absent
   // for a monster saved before that was kept.
   provenance?: Provenance;
-  // A model drafted it (the bestiary's "Draft a creature").
+  // A model drafted it (the bestiary's "Draft a creature", or the GM's own
+  // AI client over MCP).
   aiDrafted?: boolean;
 };
 
@@ -53,12 +55,15 @@ const aiDraftedMark = (on: boolean): Record<string, unknown> => (on ? { aiDrafte
 // What a save says of where the monster came from. Left out, the stored one
 // stays: an app older than this sends neither, and a save from it must not
 // cut a copy off from its original.
-export type MonsterHistory = { origin?: MonsterOrigin | null; adjust?: AdjustRecipe };
+// `provenance` is the mark a draft from the GM's own AI client carries
+// (src/lib/agents/ai-draft-logic.ts); a later save keeps it.
+export type MonsterHistory = { origin?: MonsterOrigin | null; adjust?: AdjustRecipe; provenance?: unknown };
 
-export function historyFrom(raw: { origin?: unknown; adjust?: unknown }): MonsterHistory {
+export function historyFrom(raw: { origin?: unknown; adjust?: unknown; provenance?: unknown }): MonsterHistory {
   return {
     ...(raw.origin === undefined ? {} : { origin: normalizeOrigin(raw.origin) }),
     ...(raw.adjust === undefined ? {} : { adjust: normalizeRecipe(raw.adjust) }),
+    ...(raw.provenance === undefined ? {} : { provenance: raw.provenance }),
   };
 }
 
@@ -84,7 +89,7 @@ function hydrate(entry: HomebrewEntry): HomebrewMonster {
     ...(entry.updatedBy ? { updatedBy: entry.updatedBy } : {}),
     ...(origin ? { origin, adjust: normalizeRecipe(entry.data.adjust) } : {}),
     ...(provenance ? { provenance } : {}),
-    ...(aiDraftedOf(entry.data) ? { aiDrafted: true } : {}),
+    ...(aiDraftedOf(entry.data) || isAiDrafted(entry.data) ? { aiDrafted: true } : {}),
   };
 }
 
@@ -113,7 +118,7 @@ export function createHomebrewMonster(
       {
         kind: "monster",
         name: draft.name,
-        data: { ...draftToData(draft, desc), ...historyData(history), ...aiDraftedMark(marks.aiDrafted === true) },
+        data: withAiMark({ ...draftToData(draft, desc), ...historyData(history), ...aiDraftedMark(marks.aiDrafted === true) }, history.provenance),
       },
       { provenance: readProvenance(provenance) },
     ),
@@ -139,7 +144,7 @@ export function updateHomebrewMonster(
   const updated = updateHomebrewCarried(userId, id, {
     name: draft.name,
     // An edit keeps the mark: the creature was still drafted by a model.
-    data: { ...draftToData(draft, desc), ...historyData(history, existing.data), ...(provenance ? { provenance } : {}), ...aiDraftedMark(aiDraftedOf(existing.data)) },
+    data: withAiMark({ ...draftToData(draft, desc), ...historyData(history, existing.data), ...(provenance ? { provenance } : {}), ...aiDraftedMark(aiDraftedOf(existing.data)) }, history.provenance),
   });
   return updated ? { ...hydrate(updated.entry), carried: updated.carried } : null;
 }

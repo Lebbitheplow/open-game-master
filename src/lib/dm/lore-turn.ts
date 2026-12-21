@@ -68,6 +68,9 @@ export function loreForTurn(input: {
   askVector: Float32Array | null;
   budget: number;
   language: TableLanguage;
+  // The entry as the block shows it, for the ones it shows whole (pinned and
+  // picked): the turn rolls their [[dice]] (src/lib/db/inline-rolls.ts).
+  show?: (entry: WorldLoreEntry) => WorldLoreEntry;
 }): { text: string; trace: LoreTrace } {
   const { lore, moment, language } = input;
   const world = worldKeys(input.campaignId);
@@ -112,10 +115,11 @@ export function loreForTurn(input: {
   // A long body shows the passage nearest the moment, scored against the
   // query's own terms the way search_lore's passages are.
   const query = moment.query;
+  const show = input.show ?? ((entry: WorldLoreEntry) => entry);
   const passageIdf = computeIdf([query], language);
   return renderLoreBlock({
-    pinned: orderPinned(entries.filter((entry) => entry.pinned)),
-    picked: picks.map((pick) => ({ entry: byId.get(pick.id)!, reason: pick.reason })),
+    pinned: orderPinned(entries.filter((entry) => entry.pinned)).map(show),
+    picked: picks.map((pick) => ({ entry: show(byId.get(pick.id)!), reason: pick.reason })),
     held: held.map((entry) => ({ entry: byId.get(entry.id)!, reason: entry.reason, close: entry.close })),
     budget: input.budget,
     excerpt: (entry, max) => loreExcerpt(entry, max, query ? (text) => lexicalScore(query, text, passageIdf, language) : undefined),

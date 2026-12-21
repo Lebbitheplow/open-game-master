@@ -151,7 +151,7 @@ export function LoreEntryRow({
       {shareDialog}
       {expanded ? (
         <div className="reveal mt-2 space-y-2">
-          <LoreBody entry={entry} targets={targets} onLink={onLink} dmView={steersStory} />
+          <LoreBody entry={entry} targets={targets} onLink={onLink} dmView={steersStory} campaignId={campaignId} />
           {entry.tags.length ? (
             <p className="reveal text-[11px] text-stone-500">{entry.tags.join(" · ")}</p>
           ) : null}

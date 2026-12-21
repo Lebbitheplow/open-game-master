@@ -1,5 +1,6 @@
 "use client";
 
+import { AiDraftChip } from "@/components/AiDraftChip";
 import { useState } from "react";
 import { Loader2, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -72,6 +73,9 @@ export type RollResult = {
   tableId: string;
   total: number;
   text: string;
+  // Every row a press reached when a row rolled another table more than
+  // once; empty otherwise, when `text` says it all.
+  finals: string[];
   // Every step when a row rolled another table; empty for a plain roll.
   chain: string[];
   // Results still undealt on a table that draws without replacement.
@@ -170,6 +174,7 @@ export function TableRows({
                     >
                       {coverageLabel(coverage, t)}
                     </span>
+                    {table.aiDrafted ? <AiDraftChip /> : null}
                     {table.noReplacement ? (
                       <span className="rounded-sm border border-violet-500/40 bg-violet-500/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-violet-300">
                         {t("deck, {count} dealt", { count: table.drawn.length })}
@@ -192,13 +197,20 @@ export function TableRows({
               {result?.tableId === table.id ? (
                 <div className="live-in mt-2 rounded-lg border border-amber-500/20 bg-stone-950/50 px-3 py-2 text-sm text-stone-300">
                   <p>
-                    <span className="text-amber-200">{result.total}:</span> {result.text}
+                    <span className="text-amber-200">{result.total}:</span> {result.finals.length ? t("{count} results", { count: result.finals.length }) : result.text}
                     {result.remaining !== null ? (
                       <span className="ml-1 text-stone-500">{t("({count} left)", { count: result.remaining })}</span>
                     ) : null}
                   </p>
+                  {result.finals.length ? (
+                    <ul className="stagger mt-1 list-disc space-y-0.5 pl-5" data-testid="roll-finals">
+                      {result.finals.map((line, index) => (
+                        <li key={index}>{line}</li>
+                      ))}
+                    </ul>
+                  ) : null}
                   {result.chain.map((line, index) => (
-                    <p key={index} className="text-[11px] text-stone-500">
+                    <p key={index} className="whitespace-pre-wrap text-[11px] text-stone-500">
                       {line}
                     </p>
                   ))}
