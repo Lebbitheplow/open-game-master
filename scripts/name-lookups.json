@@ -9,7 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
-    "lib/workshop/save-conflict-logic.ts#whole-single": [["key",2,"an entry's own field keys and stored values compared as stored"]],
+    "lib/workshop/save-conflict-logic.ts#whole-single": [["key",3,"an entry's own field keys and stored values compared as stored, and a record's last-save time against the one its editor opened on"]],
     "lib/workshop/save-conflict-logic.ts#normalizer": [["parse",1,"a field key cut into words for its label"]],
     "lib/workshop/save-conflict-logic.ts#first": [["key",1,"the first letter of a field key's label"]],
     "lib/workshop/save-conflict-logic.ts#keyed": [["key",4,"an entry's own data keys, read from both versions"]],
@@ -21,7 +21,10 @@
     "lib/dm/session-proposals.ts#partial": [["key",2,"a proposal's new-entry ref, ODM's own prefix"]],
     "lib/dm/session-proposals.ts#whole": [["key",5,"proposals, entries, secrets and links by their ids and refs"]],
     "lib/dm/session-proposals.ts#fallback": [["key",1,"a proposal's id when no entry of this apply matches its new ref"]],
-    "app/workshop/coauthors/useEditingHold.ts#whole-single": [["key",2,"a hold's kind and record id, and who holds it, by account id"]],
+    "app/workshop/coauthors/useEditingHold.ts#whole-single": [["key",3,"a hold's kind and record id, who holds it, by account id, and the record a base was taken for"]],
+    "app/workshop/coauthors/SharedRecord.tsx#keyed": [["key",1,"a record row's own name column, read by the field the panel names"]],
+    "app/workshop/coauthors/SharedRecord.tsx#partial": [["key",1,"a record row's own bookkeeping column names, left out of the compare"]],
+    "app/workshop/coauthors/SharedRecord.tsx#whole": [["key",1,"a record row's own column names, the name column left out of the compare"]],
     "app/workshop/world/useWorld.ts#partial": [["key",1,"record_edits keys, ODM's own world: prefix"]],
     "app/workshop/world/SessionProposalsView.tsx#fallback": [["key",2,"a proposal's own fields shown when the GM has not edited them"]],
     "app/workshop/world/SessionProposalsView.tsx#partial": [["key",1,"the reading's own source code (partly)"]],

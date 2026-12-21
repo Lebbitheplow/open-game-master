@@ -48,6 +48,7 @@
     "lib/worldforge/session-proposals-logic.ts#re-affix": [["english-extra",1,"a possessive 's cut off a name the session said, when no model reads it: a miss leaves the 's on a name the GM can edit"]],
     "app/api/campaigns/[campaignId]/world/entities/[ref]/route.ts#re-word": [["key",1,"ODM's own clash message, whose first words are replaced by the other author's name"]],
     "lib/workshop/editing-claims-logic.ts#str-list": [["key",1,"the kinds of record a hold names, a fixed list"]],
+    "app/workshop/coauthors/SharedRecord.tsx#str-list": [["key",1,"a record row's own bookkeeping columns (id, campaignId, createdAt, updatedAt), left out of the side-by-side compare"]],
     "app/workshop/world/SessionProposalsView.tsx#str-eq": [["key",1,"the reading's own source code (names)"]],
     "app/workshop/world/SessionProposalsView.tsx#str-includes": [["key",1,"the reading's own source code (partly)"]],
     "lib/schemas/request-problem-logic.ts#[a-z]": [["key",2,"a schema field's own camelCase key split into words for a refusal; never a person's text"]],
@@ -562,7 +563,7 @@
     "app/campaigns/[campaignId]/DmNpcForgePanel.tsx#toLowerCase": [["display",1,"label in a sentence"]],
     "app/campaigns/[campaignId]/DmSharePanel.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmStoryboardPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/DmTablesPanel.tsx#str-eq": [["key",7,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/DmTablesPanel.tsx#str-eq": [["key",8,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmWhisperPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx#str-key": [
@@ -574,7 +575,7 @@
     ],
     "app/campaigns/[campaignId]/event-log-logic.ts#str-case": [["key",13,"audit row kinds the server writes, and fields its rows store"]],
     "app/campaigns/[campaignId]/event-log-logic.ts#str-eq": [["key",5,"audit row kinds the server writes, and fields its rows store"]],
-    "app/campaigns/[campaignId]/FactionsPanel.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/FactionsPanel.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/FactionsPanel.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/GameSettingsPanel.tsx#toLowerCase": [
       [
@@ -608,7 +609,7 @@
     "app/campaigns/[campaignId]/MapTools.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MarketPanel.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"],["key",2,"the shop kinds that deal in magic"]],
     "app/campaigns/[campaignId]/MarketPanel.tsx#str-list": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/MarketShopEditor.tsx#str-eq": [["key",3,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/MarketShopEditor.tsx#str-eq": [["key",4,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MarketShopEditor.tsx#str-list": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MessageContent.tsx#re-word": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/MessageItem.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -1535,6 +1536,7 @@
     "lib/db/hide-watch.ts#toLowerCase": [["key",1,"ODM's own condition label \"hidden\" (engine vocabulary)"]],
     "lib/db/home-glance.ts#LIKE": [["key",1,"out-of-character marker"]],
     "lib/db/homebrew.ts#toLowerCase": [["key",1,"homebrew slug"]],
+    "lib/db/homebrew.ts#str-eq": [["key",1,"a campaign row's kind (playtest), a fixed column value"]],
     "lib/db/item-proposals.ts#str-eq": [["key",1,"tool names"]],
     "lib/db/item-row-backfill.ts#str-eq": [["key",1,"a stored proposal's action (a tool enum)"]],
     "lib/db/item-row-backfill.ts#str-list": [["english-source",2,"the one-off boot pass replays the old reading of a name's English words (gear that is no weapon, ammunition words) on stored names in any language, kept on purpose so a stored line keeps the row it had"]],
