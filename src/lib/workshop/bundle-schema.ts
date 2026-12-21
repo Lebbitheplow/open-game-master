@@ -38,8 +38,11 @@ export const BUNDLE_LIMITS = {
   tables: 200,
   maps: 100,
   storyboard: 200,
-  monsters: 200,
-  homebrew: 400,
+  // A converted 5etools collection or a whole bestiary file carries a few
+  // hundred creatures (src/lib/format-import); an export of a full shelf
+  // as many.
+  monsters: 1_000,
+  homebrew: 2_000,
   pregens: 12,
   shops: 200,
   // Well past the 40 a workshop's own tool stops at: an import brings more.

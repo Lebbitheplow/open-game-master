@@ -56,6 +56,12 @@ export type Provenance = {
   from?: string;
   // The credit, all optional.
   authors?: string[];
+  // Who converted it into the format it arrived in, and when its source
+  // was released, as another tool's file credits them (5etools
+  // `convertedBy` and `dateReleased`): facts of the source, kept as they
+  // arrived.
+  convertedBy?: string[];
+  released?: string;
   source?: string;
   url?: string;
   version?: string;
@@ -66,7 +72,7 @@ export type Provenance = {
   at?: string;
 };
 
-export const PROVENANCE_LIMITS = { authors: 8, author: 80, source: 160, url: 400, version: 40, format: 60, file: 200, from: 160 } as const;
+export const PROVENANCE_LIMITS = { authors: 8, author: 80, source: 160, url: 400, version: 40, format: 60, file: 200, from: 160, released: 40 } as const;
 
 const text = (value: unknown, max: number): string | undefined => {
   if (typeof value !== "string") return undefined;
@@ -94,9 +100,13 @@ export function readProvenance(raw: unknown): Provenance | null {
   const record = raw as Record<string, unknown>;
   const origin = PROVENANCE_ORIGINS.find((value) => value === record.origin);
   if (!origin) return null;
-  const authors = Array.isArray(record.authors)
-    ? [...new Set(record.authors.map((author) => text(author, PROVENANCE_LIMITS.author)).filter((author): author is string => Boolean(author)))].slice(0, PROVENANCE_LIMITS.authors)
-    : [];
+  const names = (value: unknown) =>
+    Array.isArray(value)
+      ? [...new Set(value.map((author) => text(author, PROVENANCE_LIMITS.author)).filter((author): author is string => Boolean(author)))].slice(0, PROVENANCE_LIMITS.authors)
+      : [];
+  const authors = names(record.authors);
+  const convertedBy = names(record.convertedBy);
+  const released = text(record.released, PROVENANCE_LIMITS.released);
   const licence = LICENCES.find((value) => value === record.licence);
   const out: Provenance = { origin };
   const format = text(record.format, PROVENANCE_LIMITS.format);
@@ -110,6 +120,8 @@ export function readProvenance(raw: unknown): Provenance | null {
   if (file) out.file = file;
   if (from) out.from = from;
   if (authors.length) out.authors = authors;
+  if (convertedBy.length) out.convertedBy = convertedBy;
+  if (released) out.released = released;
   if (source) out.source = source;
   if (url) out.url = url;
   if (version) out.version = version;
@@ -166,7 +178,7 @@ export function importedProvenance(input: { format: string; file?: string; at?: 
   return readProvenance({ origin: "imported", licence: "unknown", ...input }) ?? { origin: "imported", licence: "unknown" };
 }
 
-export function convertedProvenance(input: { format: string; file?: string; at?: string; licence?: Licence; source?: string; authors?: string[]; url?: string; version?: string }): Provenance {
+export function convertedProvenance(input: { format: string; file?: string; at?: string; licence?: Licence; source?: string; authors?: string[]; url?: string; version?: string; convertedBy?: string[]; released?: string }): Provenance {
   return readProvenance({ origin: "converted", licence: "unknown", ...input }) ?? { origin: "converted", licence: "unknown" };
 }
 
@@ -209,10 +221,11 @@ export function mergeProvenance(stored: unknown, incoming: unknown): Provenance 
   if (!before) return after;
   if (!after) return before;
   const merged: Provenance = { origin: before.origin };
-  for (const key of ["format", "file", "from", "at"] as const) {
+  for (const key of ["format", "file", "from", "at", "released"] as const) {
     const value = before[key];
     if (value) merged[key] = value;
   }
+  if (before.convertedBy?.length) merged.convertedBy = before.convertedBy;
   // The credit is the author's to write and to clear: the save's, whole.
   for (const key of ["source", "url", "version", "licence"] as const) {
     const value = after[key];
@@ -279,7 +292,15 @@ export function provenanceParts(provenance: Provenance): ProvenanceParts {
         return { key: "Drafted by a model", vars: {} };
     }
   })();
-  const credit = [provenance.authors?.join(", "), provenance.source, provenance.version ? `v${provenance.version.replace(/^v/i, "")}` : ""].filter(Boolean).join(", ");
+  const credit = [
+    provenance.authors?.join(", "),
+    provenance.source,
+    provenance.version ? `v${provenance.version.replace(/^v/i, "")}` : "",
+    provenance.released ?? "",
+    provenance.convertedBy?.length ? `converted by ${provenance.convertedBy.join(", ")}` : "",
+  ]
+    .filter(Boolean)
+    .join(", ");
   return {
     origin,
     ...(provenance.licence ? { licence: LICENCE_LABELS[provenance.licence] } : {}),

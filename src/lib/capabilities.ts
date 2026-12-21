@@ -575,6 +575,11 @@ export const SERVER_FEATURES = {
   pasteStatBlock: true,
   entryProvenance: true,
   documentImport: true,
+  // Files other tools write (5etools, Improved Initiative, Fight Club 5e,
+  // Fantasy Statblocks) through the workshop's Import from a file, checked
+  // by /api/workshops/import-file. An older host has no such route: the
+  // button stays "Open a bundle" and takes bundles only.
+  fileFormats: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of

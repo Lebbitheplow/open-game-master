@@ -55,7 +55,7 @@ export type PastePreview = {
 // The bestiary's check on numbers read from text; an attack whose dice
 // cannot be rolled is left as words rather than losing the whole block
 // (as the PDF import's equivalents.ts does).
-function playable(name: string, stats: EnemyStats, notes: string[]): MonsterDraft | null {
+export function playable(name: string, stats: EnemyStats, notes: string[]): MonsterDraft | null {
   const first = checkMonsterDraft({ name, ...stats });
   if (!("error" in first)) return first.draft;
   const kept = (stats.attacks ?? []).filter((attack) => attack.name && attack.damage && isValidExpression(attack.damage));
@@ -71,7 +71,7 @@ function playable(name: string, stats: EnemyStats, notes: string[]): MonsterDraf
 
 const ORDINAL = ["cantrip", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
 
-function spellData(spell: PastedSpell, name: string): Record<string, unknown> {
+export function spellData(spell: PastedSpell, name: string): Record<string, unknown> {
   const runsAs = engineSpellNamed(name);
   return {
     desc: spell.desc,
@@ -91,7 +91,7 @@ function spellData(spell: PastedSpell, name: string): Record<string, unknown> {
   };
 }
 
-function itemData(item: PastedItem): Record<string, unknown> {
+export function itemData(item: PastedItem): Record<string, unknown> {
   const data: Record<string, unknown> = {
     desc: item.desc,
     itemKind: item.itemKind,
