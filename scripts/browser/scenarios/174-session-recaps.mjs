@@ -34,31 +34,36 @@ export default {
     await untilStill(page);
     await t.shot("home");
 
-    // The table between sessions: the Last session card in the banner.
+    // The table between sessions. On the website the banner offers the Last
+    // session card; the app opens a table from its home's tile, and a tile
+    // whose recap is unread opens the recap straight over the table (client
+    // src/renderer/home.ts recapDoor), so there the reader is already up.
     await t.open(`/campaigns/${table.id}`);
     const banner = page.locator(`${root}.session-hold-banner`).locator("visible=true").first();
     await eventually(() => banner.count(), { timeoutMs: 30_000, label: "the between-sessions banner" });
     const card = banner.locator("[data-last-session]");
-    await eventually(() => card.count(), { timeoutMs: 20_000, label: "the Last session card" });
-    check(/silver bell from the drowned chapel/.test(await card.textContent()), "the card says where the party left off");
-    // The entrance has run by the time the card is found; what it is drawn
-    // with says it moves in (as 100-party-split.mjs reads its mark).
-    const entrance = await card.evaluate((element) => getComputedStyle(element).animationName);
-    check(entrance && entrance !== "none", `the card moves in (${entrance})`);
-    await untilStill(page);
-    await t.shot("card");
-    for (const theme of ["dark", "light"]) {
-      await inTheme(page, theme);
-      const found = await axeViolations(page, `${root}.session-hold-banner`);
-      check(!found.length, `axe on the banner by ${theme === "dark" ? "night" : "day"}: ${found.map((entry) => `${entry.id}: ${entry.help}`).join("; ").slice(0, 400)}`);
-      await t.shot(`card-${theme}`);
+    const reader = page.getByRole("dialog").filter({ hasText: "Where we left off" }).locator("visible=true").first();
+    if (!app) {
+      await eventually(() => card.count(), { timeoutMs: 20_000, label: "the Last session card" });
+      check(/silver bell from the drowned chapel/.test(await card.textContent()), "the card says where the party left off");
+      // The entrance has run by the time the card is found; what it is drawn
+      // with says it moves in (as 100-party-split.mjs reads its mark).
+      const entrance = await card.evaluate((element) => getComputedStyle(element).animationName);
+      check(entrance && entrance !== "none", `the card moves in (${entrance})`);
+      await untilStill(page);
+      await t.shot("card");
+      for (const theme of ["dark", "light"]) {
+        await inTheme(page, theme);
+        const found = await axeViolations(page, `${root}.session-hold-banner`);
+        check(!found.length, `axe on the banner by ${theme === "dark" ? "night" : "day"}: ${found.map((entry) => `${entry.id}: ${entry.help}`).join("; ").slice(0, 400)}`);
+        await t.shot(`card-${theme}`);
+      }
+      await inTheme(page, "dark");
+      await t.tap(card.locator("[data-last-session-read]"));
     }
-    await inTheme(page, "dark");
 
     // The reader.
-    await t.tap(card.locator("[data-last-session-read]"));
-    const reader = page.getByRole("dialog").filter({ hasText: "Where we left off" }).locator("visible=true").first();
-    await eventually(() => reader.count(), { timeoutMs: 20_000, label: "the recap reader" });
+    await eventually(() => reader.count(), { timeoutMs: 20_000, label: app ? "the recap opened from the app's home tile" : "the recap reader" });
     const words = (await reader.textContent()) ?? "";
     for (const part of ["Where we left off", "What you did", "The rest of the table", "In short", "The full story", "For the GM only"]) {
       check(words.includes(part), `the reader has ${part}`);
