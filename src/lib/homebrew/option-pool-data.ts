@@ -159,3 +159,26 @@ export function checkPoolGrants(raw: unknown): { pools: PoolGrant[] } | { error:
   }
   return { pools };
 }
+
+// The picks a pool's edit renames, by the option's id: "<old noun>: <old
+// name>" (its key) to "<new noun>: <new name>", for every option kept whose
+// held name changed. Empty when none did.
+export function poolPickRenames(before: unknown, after: unknown): Map<string, string> {
+  const out = new Map<string, string>();
+  const read = (raw: unknown) => {
+    const data = isRecord(raw) ? raw : {};
+    const noun = typeof data.noun === "string" ? data.noun.trim() : "";
+    const options = (Array.isArray(data.options) ? data.options : []).filter(isRecord);
+    return { noun, options };
+  };
+  const was = read(before);
+  const now = read(after);
+  if (!was.noun || !now.noun) return out;
+  for (const option of now.options) {
+    const old = was.options.find((entry) => typeof entry.id === "string" && entry.id === option.id);
+    const from = old && typeof old.name === "string" ? `${was.noun}: ${old.name.trim()}` : "";
+    const to = typeof option.name === "string" ? `${now.noun}: ${option.name.trim()}` : "";
+    if (from && to && textKey(from) !== textKey(to)) out.set(textKey(from), to);
+  }
+  return out;
+}

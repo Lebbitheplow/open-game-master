@@ -245,9 +245,15 @@ await test("A character file carries the class's pool, named rather than by this
   assert.notEqual(theirPool.id, pool.id);
 });
 
-await test("An option renamed in the workshop is what the next level-up offers.", async () => {
-  const renamed = await edit(pool.id, { ...pool.data, options: pool.data.options.map((option) => (option.id === "gut-punch" ? { ...option, name: "Kidney Shot" } : option)) });
+await test("An option renamed in the workshop is what the next level-up offers, and a pick of it on a sheet follows the rename.", async () => {
+  const renamed = await edit(pool.id, {
+    ...pool.data,
+    options: pool.data.options.map((option) => (option.id === "gut-punch" ? { ...option, name: "Kidney Shot" } : option.id === "iron-skin" ? { ...option, name: "Stone Skin" } : option)),
+  });
   assert.equal(renamed.status, 200, JSON.stringify(renamed.json));
+  assert.ok(renamed.json.carried.characters >= 1, JSON.stringify(renamed.json.carried));
+  const held = names(world.sheet(alley.id));
+  assert.ok(held.includes("Trick: Stone Skin") && !held.includes("Trick: Iron Skin"), held.join(", "));
   // This pool's own list, the importer's copy aside.
   const listed = optionsOfKind(poolKind(pool.id)).map((option) => option.n);
   assert.ok(listed.includes("Kidney Shot") && !listed.includes("Gut Punch"), listed.join(", "));

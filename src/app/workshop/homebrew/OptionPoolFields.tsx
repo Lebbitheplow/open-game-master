@@ -251,7 +251,7 @@ export function OptionPoolFields({
               onChange={setStarter}
               hint={t("Copies the list's options and their words; each is then yours to change. A copy is words for the GM until you give it uses or effects.")}
             />
-            <button type="button" disabled={!starter} onClick={() => starter && set({ options: starterOptions(starter) })} className={cn(ui.btnSmall, addChip)}>
+            <button type="button" disabled={!starter} onClick={() => starter && set({ options: starterOptions(starter), copiedFrom: { name: POOL_STARTERS.find((entry) => entry.id === starter)?.label ?? starter, source: "bundled" } })} className={cn(ui.btnSmall, addChip)}>
               <BookOpen className="size-3" /> {t("Copy its options")}
             </button>
           </div>
