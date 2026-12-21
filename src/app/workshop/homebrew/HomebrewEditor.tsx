@@ -28,6 +28,8 @@ import { HOMEBREW_DESC_MAX } from "@/lib/schemas/homebrew";
 import { useT } from "@/lib/locale";
 import { SpeciesPictures } from "@/app/workshop/homebrew/SpeciesPictures";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import { madeHere, provenanceOf, type Provenance } from "@/lib/provenance/provenance-logic";
 
 // The class form and the catalog it borrows from load when a class is
 // opened, not with the workshop (scripts/bundle-budget.json).
@@ -111,7 +113,11 @@ export function HomebrewEditor({
 }) {
   const t = useT();
   const sourceReading = usePublishedReading(CONTENT_KIND[draft.kind], draft.data.copiedFrom as CopiedFrom | undefined);
-  const pictures = hostOffers(useCapabilities(), "speciesPictures");
+  const capabilities = useCapabilities();
+  const pictures = hostOffers(capabilities, "speciesPictures");
+  // Where it came from: the stored or declared one as typed, else what its
+  // data says (a catalog copy), else, for a new blank one, made here.
+  const provenance = (draft.data.provenance as Provenance | undefined) ?? provenanceOf(draft.data) ?? (isNew ? madeHere() : null);
   const findings = draftFindings(draft, variantRules, isNew ? undefined : savedName);
   const refused = findings.some((finding) => finding.level === "error");
   const setData = (data: HomebrewDraft["data"]) => onDraft({ ...draft, data });
@@ -139,6 +145,7 @@ export function HomebrewEditor({
         placeholder={t("What this {kind} is called", { kind: ({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard") } as Record<string, string>)[draft.kind] ?? String(KIND_SINGULAR[draft.kind]) })}
         maxLength={80}
       />
+      {hostOffers(capabilities, "entryProvenance") ? <ProvenanceLine provenance={provenance} onChange={(next) => setData({ ...draft.data, provenance: next })} /> : null}
 
       {draft.kind === "race" && pictures && ensureSaved ? (
         <SpeciesPictures

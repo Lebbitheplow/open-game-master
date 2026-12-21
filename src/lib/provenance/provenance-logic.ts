@@ -256,7 +256,7 @@ export type ProvenanceParts = {
 };
 
 export function provenanceParts(provenance: Provenance): ProvenanceParts {
-  const origin = (() => {
+  const origin = ((): ProvenanceParts["origin"] => {
     switch (provenance.origin) {
       case "made":
         return { key: "Made here", vars: {} };

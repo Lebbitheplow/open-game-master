@@ -6,14 +6,19 @@ import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { useCallback, useEffect, useState } from "react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
-import { Plus, Search } from "lucide-react";
+import { ClipboardPaste, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { describeHomebrew } from "@/lib/homebrew/gear";
 import type { VariantRules } from "@/lib/rulesets/logic";
 import { Sheet } from "@/components/ui/Sheet";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { useTourPrepare } from "@/lib/tours/prepare";
+import { requestToolOpen, useTourPrepare } from "@/lib/tours/prepare";
+import { PasteStatBlock } from "@/app/workshop/paste/PasteStatBlock";
+import { parkPaste, takePaste } from "@/app/workshop/paste/handoff";
+import type { PasteKind } from "@/lib/paste-import/paste-logic";
+import type { PastePreview } from "@/lib/paste-import/paste";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { ListTally, sortRows, type RowSort } from "@/app/workshop/ListHead";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { HomebrewEditor } from "@/app/workshop/homebrew/HomebrewEditor";
@@ -84,6 +89,22 @@ export function HomebrewPanel({
   // A refused or failed read of the shelf is said so, with a way to ask
   // again, never shown as "nothing of your own yet" (issue 140).
   const { loaded, loadError, settle } = useLoadStatus();
+  // "Paste a stat block" (src/app/workshop/paste), open on the kind it was
+  // asked for, or null for whatever the text is.
+  const [pasting, setPasting] = useState<{ kind: PasteKind | null } | null>(null);
+  const offersPaste = hostOffers(useCapabilities(), "pasteStatBlock");
+
+  // A pasted spell or item, as an unsaved draft of its kind, saying where
+  // it came from.
+  function landPaste(preview: PastePreview) {
+    if (!preview.entry) return;
+    const pastedKind = preview.entry.kind as EditorKind;
+    setPasting(null);
+    setKind(pastedKind);
+    setError("");
+    setNotice("");
+    setEditing({ id: null, draft: { kind: pastedKind, name: preview.entry.name, data: { ...preview.entry.data, provenance: preview.provenance } } });
+  }
 
   // The tour's "open the editor" step; the Create chooser names the kind
   // ("open-homebrew-editor:spell").
@@ -95,6 +116,17 @@ export function HomebrewPanel({
       setKind(askedKind as EditorKind);
       setEditing(null);
       return true;
+    }
+    // Create's "Paste a stat block", and a spell or item pasted in the
+    // Bestiary and handed here.
+    if (asked === "open-paste" && offersPaste) {
+      setPasting({ kind: askedKind === "spell" || askedKind === "item" ? askedKind : null });
+      return true;
+    }
+    if (asked === "land-paste") {
+      const parked = takePaste("homebrew");
+      if (parked) landPaste(parked);
+      return Boolean(parked);
     }
     if (asked !== "open-homebrew-editor") return;
     if (editing) return true;
@@ -433,6 +465,11 @@ export function HomebrewPanel({
           className={`${ui.input} pl-9`}
         />
       </label>
+      {offersPaste ? (
+        <button type="button" onClick={() => setPasting({ kind: kind === "spell" || kind === "item" ? kind : null })} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid="homebrew-paste">
+          <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
+        </button>
+      ) : null}
       <ListTally shown={shown.length} total={ofKind.length} noun={[t("piece"), t("pieces")]} sort={sort} onSort={setSort} />
 
       <ul className="stagger-up grid gap-2 lg:grid-cols-2">
@@ -533,6 +570,26 @@ export function HomebrewPanel({
         />
       ) : shown.length === 0 ? (
         <p className="live-in text-xs text-stone-500">{t("Nothing by that name.")}</p>
+      ) : null}
+
+      {offersPaste ? (
+        <PasteStatBlock
+          open={pasting !== null}
+          onOpenChange={(next) => !next && setPasting(null)}
+          startKind={pasting?.kind ?? null}
+          family="homebrew"
+          onLand={landPaste}
+          // In a workshop a pasted creature goes to the Bestiary.
+          onElsewhere={
+            campaignId
+              ? (preview) => {
+                  parkPaste(preview);
+                  setPasting(null);
+                  requestToolOpen("bestiary", "land-paste");
+                }
+              : undefined
+          }
+        />
       ) : null}
 
       <Sheet

@@ -546,6 +546,14 @@ export const SERVER_FEATURES = {
   homebrewVersions: true,
   fitEncounter: true,
   describeChange: true,
+  // Paste a stat block (/api/homebrew/paste), where an entry came from
+  // (`provenance` on a homebrew or bestiary entry's data, and its credit
+  // and licence in the editors) and Word, Markdown, text and notes-archive
+  // files through the adventure import (/api/pdf-imports/[id]/blocks). An
+  // older host answers the routes with a 404 and drops the field unread.
+  pasteStatBlock: true,
+  entryProvenance: true,
+  documentImport: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of

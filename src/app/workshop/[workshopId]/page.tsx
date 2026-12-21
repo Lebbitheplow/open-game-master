@@ -21,7 +21,7 @@ import { CommandPalette } from "@/components/CommandPalette";
 import type { TourEnd } from "@/lib/tours/account-logic";
 import { finishTour, useTourFinished } from "@/lib/tours/tour-store";
 import { draftCount, worldPackDraftSchema } from "@/lib/worlds/draft";
-import { requestTourPrepare } from "@/lib/tours/prepare";
+import { requestTourPrepare, useToolOpenRequests } from "@/lib/tours/prepare";
 import { HUB_TOUR, HUB_TOUR_ID, SYSTEM_TOURS, systemTourId } from "@/lib/tours/workshop";
 import type { HelpTour } from "@/components/WorkshopHelpDialog";
 
@@ -261,6 +261,9 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
     }
     setCreating((previous) => ({ prepare, ask: (previous?.ask ?? 0) + 1 }));
   }
+  // A tool asking for another to take over (a creature pasted in Homebrew
+  // is made in the Bestiary, src/app/workshop/paste/handoff.ts).
+  useToolOpenRequests((next, prepare) => createIn(next as SystemId, prepare));
 
   // A way in from the Create chooser (src/lib/workshop/create-choices.ts):
   // the page or tool that makes the thing, with that tool's own editor
