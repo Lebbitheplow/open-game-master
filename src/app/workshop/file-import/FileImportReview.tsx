@@ -346,7 +346,6 @@ function EntryRow({
         {review?.kind === "monster" && options.length ? (
           <div className="w-full sm:w-56">
             <Select
-              size="sm"
               label={t("Match to SRD 5.1 for {name}", { name })}
               value={review.match?.current ?? ""}
               disabled={matching}
