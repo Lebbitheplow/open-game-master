@@ -42,23 +42,38 @@ export function CoauthorsDialog({
   const [error, setError] = useState("");
   const [said, setSaid] = useState("");
 
-  const load = useCallback(async () => {
-    const response = await fetch(`/api/workshops/${workshopId}/coauthors`).catch(() => null);
-    const body = (await response?.json().catch(() => null)) as Listing | null;
-    if (response?.ok && body) {
-      setListing(body);
-      onChanged(body.coauthors.filter((row) => row.status === "active").length);
-    } else setError(t("Who writes here could not be read. Try again."));
-  }, [workshopId, onChanged, t]);
+  const read = useCallback(
+    () =>
+      fetch(`/api/workshops/${workshopId}/coauthors`)
+        .then((response) => (response.ok ? (response.json() as Promise<Listing>) : null))
+        .catch(() => null),
+    [workshopId],
+  );
+  const take = useCallback(
+    (body: Listing | null) => {
+      if (body) {
+        setListing(body);
+        onChanged(body.coauthors.filter((row) => row.status === "active").length);
+      } else setError(t("Who writes here could not be read. Try again."));
+    },
+    [onChanged, t],
+  );
+  const load = useCallback(async () => take(await read()), [read, take]);
 
   useEffect(() => {
     if (!open) return;
-    void load();
+    let live = true;
+    void read().then((body) => {
+      if (live) take(body);
+    });
     void fetch("/api/friends")
       .then((response) => (response.ok ? response.json() : null))
       .then((body: { friends?: Friend[] } | null) => setFriends(body?.friends ?? []))
       .catch(() => setFriends([]));
-  }, [open, load]);
+    return () => {
+      live = false;
+    };
+  }, [open, read, take]);
 
   async function invite(body: { userId: string } | { username: string }, who: string) {
     setBusy(true);
@@ -136,7 +151,6 @@ export function CoauthorsDialog({
               <span className="text-xs text-stone-500">{t("Owner")}</span>
             </li>
             {listing.coauthors.map((row) => {
-              const self = !listing.canManage && row === me;
               return (
                 <li key={row.userId} className="motion-pop flex min-h-11 items-center gap-2 py-1.5" data-testid="coauthor-row">
                   <Users className="size-4 text-stone-500" aria-hidden="true" />
