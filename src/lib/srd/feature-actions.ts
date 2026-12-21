@@ -352,6 +352,13 @@ function checkTarget(raw: unknown): ActionTarget {
   }
 }
 
+function withoutUpcast(step: ActionStep): ActionStep {
+  if (!("perSlot" in step) || !step.perSlot) return step;
+  const copy = { ...step };
+  delete copy.perSlot;
+  return copy;
+}
+
 // One action as stored, or why it cannot be: every pick is one the engine
 // runs, and a block it cannot run is refused whole, never half kept.
 export function checkFeatureAction(raw: unknown, index = 0): Checked<FeatureAction> {
@@ -375,7 +382,7 @@ export function checkFeatureAction(raw: unknown, index = 0): Checked<FeatureActi
     steps.push(checked.ok);
   }
   // A slot's upcast only reads with a slot to pay.
-  const slotless = cost.ok.kind === "slot" ? steps : steps.map((step) => ("perSlot" in step && step.perSlot ? (({ perSlot: _drop, ...rest }) => rest)(step) as ActionStep : step));
+  const slotless = cost.ok.kind === "slot" ? steps : steps.map(withoutUpcast);
   const problem = stepsProblem(where, slotless, target);
   if (problem) return { error: problem };
   // A reaction answers the moment that called it, on one creature or its

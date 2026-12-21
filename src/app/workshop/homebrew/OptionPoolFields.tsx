@@ -12,6 +12,7 @@ import { SelectField, TextArea, TextField } from "@/app/workshop/homebrew/fields
 import { ChoiceOptionList } from "@/app/workshop/homebrew/ChoiceOptionList";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import { FeatureActionsFields } from "@/app/workshop/homebrew/FeatureActionsFields";
 import { withField } from "@/app/workshop/homebrew/SpeciesChoiceFields";
 import { PoolLevelTable } from "@/app/workshop/homebrew/PoolGrantFields";
 import { CLASS_IDS } from "@/app/workshop/homebrew/types";
@@ -189,6 +190,7 @@ function OptionRow({
       <div className="col-span-2 space-y-1.5 sm:col-span-4">
         <FeatureUsesFields value={option.uses} onChange={(uses) => field("uses", uses)} />
         <FeatureEffectsFields value={option.effects} onChange={(effects) => field("effects", effects)} />
+        <FeatureActionsFields value={option.actions} canSpendUses={Boolean(checkWorkshopUse(option.uses))} onChange={(actions) => field("actions", actions)} />
       </div>
       <Prerequisites option={option} options={options} put={(req) => field("req", req)} classes={classes} subclasses={subclasses} />
     </>

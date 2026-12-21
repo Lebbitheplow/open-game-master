@@ -34,6 +34,7 @@ export function ChoiceOptionList({
   attr,
   limits,
   placeholder,
+  labels,
 }: {
   options: Data[];
   putOptions: (next: Data[]) => void;
@@ -42,6 +43,8 @@ export function ChoiceOptionList({
   attr: string;
   limits: { options: number; minOptions: number; name: number };
   placeholder: string;
+  // What one row is called where it is not an option (a feature's actions).
+  labels?: { list: string; newName: string; add: string; first: string };
 }) {
   const t = useT();
   const [newName, setNewName] = useState("");
@@ -88,7 +91,7 @@ export function ChoiceOptionList({
   const rowAttr = (id: string) => ({ [`data-${attr}-option`]: id });
   return (
     <div className="space-y-2" {...{ [`data-${attr}-list`]: "" }}>
-      <ul className="space-y-1.5" aria-label={t("Options")}>
+      <ul className="space-y-1.5" aria-label={labels?.list ?? t("Options")}>
         {options.map((option, index) => {
           const optionName = String(option.name ?? "").trim() || t("Option {index}", { index: index + 1 });
           const key = keyOf(option, index);
@@ -178,7 +181,7 @@ export function ChoiceOptionList({
         })}
       </ul>
       <div className="flex flex-wrap items-end gap-2">
-        <TextField label={t("New option's name")} value={newName} onChange={setNewName} placeholder={placeholder} maxLength={limits.name} className="min-w-48 grow sm:grow-0" />
+        <TextField label={labels?.newName ?? t("New option's name")} value={newName} onChange={setNewName} placeholder={placeholder} maxLength={limits.name} className="min-w-48 grow sm:grow-0" />
         <button
           type="button"
           onClick={(event) => {
@@ -193,12 +196,12 @@ export function ChoiceOptionList({
           disabled={!name || full}
           className={cn(ui.btnSmall, addChip)}
         >
-          <Plus className="size-3" /> {t("Add option")}
+          <Plus className="size-3" /> {labels?.add ?? t("Add option")}
         </button>
         <span className="pb-2 text-[11px] text-stone-400" {...{ [`data-${attr}-option-count`]: "" }}>
           {options.length < limits.minOptions
             ? limits.minOptions === 1
-              ? t("{count} of {total}: add the first option", { count: options.length, total: limits.options })
+              ? labels?.first ?? t("{count} of {total}: add the first option", { count: options.length, total: limits.options })
               : t("{count} of {total}: a choice needs {min}", { count: options.length, total: limits.options, min: limits.minOptions })
             : t("{count} of {total}", { count: options.length, total: limits.options })}
         </span>

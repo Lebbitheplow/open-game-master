@@ -9,6 +9,8 @@ import { SpeciesFields } from "@/app/workshop/homebrew/SpeciesFields";
 import { BackgroundFields } from "@/app/workshop/homebrew/BackgroundFields";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import { FeatureActionsFields } from "@/app/workshop/homebrew/FeatureActionsFields";
+import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
 import { engineFeatNames } from "@/lib/srd/feat-effects";
 import { compareNames } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
@@ -52,6 +54,9 @@ function FeatFields({ data, set }: { data: Data; set: (patch: Data) => void }) {
       </div>
       <div className="sm:col-span-2">
         <FeatureEffectsFields value={data.effects} onChange={(effects) => set({ effects })} />
+      </div>
+      <div className="sm:col-span-2">
+        <FeatureActionsFields value={data.actions} canSpendUses={Boolean(checkWorkshopUse(data.uses))} onChange={(actions) => set({ actions })} />
       </div>
     </div>
   );

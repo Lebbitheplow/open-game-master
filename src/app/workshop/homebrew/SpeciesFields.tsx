@@ -24,6 +24,8 @@ import { speciesHoldsTrait } from "@/lib/srd/race-id";
 import { heldTraitNames, MOVE_MODES, movesByTraits, resistanceTrait, resistedByTraits, speedTrait, traitParagraphs, withTrait, type MoveMode } from "@/lib/workshop/species-traits";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import { FeatureActionsFields } from "@/app/workshop/homebrew/FeatureActionsFields";
+import { workshopCounterPicks } from "@/lib/srd/feature-action-presets";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 import type { WorkshopUse } from "@/lib/srd/workshop-uses";
 import { textKey } from "@/lib/language/text-logic";
@@ -415,6 +417,12 @@ function TraitUses({ data, set }: Props) {
     const rest = heldEffects.filter((entry) => textKey(entry.trait) !== textKey(trait) && named(entry.trait));
     set({ traitEffects: effects ? [...rest, { trait, effects }] : rest.length ? rest : undefined });
   };
+  const heldActions = Array.isArray(data.traitActions) ? (data.traitActions as Array<{ trait: string; actions: Data[] }>) : [];
+  const writeActions = (trait: string, actions: Data[] | undefined) => {
+    const rest = heldActions.filter((entry) => textKey(entry.trait) !== textKey(trait) && named(entry.trait));
+    set({ traitActions: actions ? [...rest, { trait, actions }] : rest.length ? rest : undefined });
+  };
+  const traitCounters = workshopCounterPicks(held.map((entry) => ({ name: entry.trait, uses: entry })));
   return (
     <div className="space-y-1" data-species-trait-uses>
       {names.map((name) => (
@@ -422,6 +430,12 @@ function TraitUses({ data, set }: Props) {
           <span className="text-[11px] text-stone-300">{name}</span>
           <FeatureUsesFields value={held.find((entry) => textKey(entry.trait) === textKey(name))} onChange={(uses) => write(name, uses)} />
           <FeatureEffectsFields value={heldEffects.find((entry) => textKey(entry.trait) === textKey(name))?.effects} onChange={(effects) => writeEffects(name, effects)} />
+          <FeatureActionsFields
+            value={heldActions.find((entry) => textKey(entry.trait) === textKey(name))?.actions}
+            canSpendUses={held.some((entry) => textKey(entry.trait) === textKey(name))}
+            counters={traitCounters.filter((pick) => textKey(pick.label) !== textKey(name))}
+            onChange={(actions) => writeActions(name, actions)}
+          />
         </div>
       ))}
       <p className="text-[11px] text-stone-500">{t("A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.")}</p>
