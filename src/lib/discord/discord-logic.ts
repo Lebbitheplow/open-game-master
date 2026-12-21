@@ -1,8 +1,11 @@
 // Posting to a campaign's Discord channel (docs/sharing.md), the pure half:
-// which addresses the server will post to, the shape of what it posts, the
-// highlights of a session read from rows handed in, and the limits a member's
-// share is held to. src/lib/discord/discord.ts sends; nothing here touches the
-// network or the database, so scripts/test-discord-logic.mjs reads it whole.
+// which addresses the server will post to, what is stored of the channel,
+// the shape of a share and a hello, the highlights of a session read from
+// rows handed in (the session recap reads them), the limits a member's
+// share is held to, and what Discord's refusals mean. A session's recap
+// post has its own pure half (recap-post-logic.ts). discord.ts sends;
+// nothing here touches the network or the database, so
+// scripts/test-discord-logic.mjs reads it whole.
 
 // What Discord itself refuses past (its API's documented limits): a message's
 // text, an embed's parts, and the embed as a whole.
@@ -17,10 +20,6 @@ export const DISCORD_LIMITS = {
   embedTotal: 6000,
 } as const;
 
-// A recap shows at most this many highlight rows: past it the card is a
-// wall, and the story is in the description anyway.
-export const RECAP_FIELDS = 8;
-
 // Discord takes 10 MB a message from a webhook in a server without boosts.
 // The server stays under it with room for the JSON beside the files.
 export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;
@@ -28,7 +27,7 @@ export const MAX_ATTACHMENT_BYTES = 8 * 1024 * 1024;
 export const DISCORD_FOOTER = "Made with Open Game Master · opengamemaster.com";
 
 // The table's gold, so a recap card looks like it came from the same place.
-const EMBED_COLOR = 0xd4ab3a;
+export const EMBED_COLOR = 0xd4ab3a;
 
 // ---- the address ----
 
@@ -89,7 +88,12 @@ export function parseWebhookUrl(raw: unknown): WebhookParse {
 
 export type DiscordPostKind = "recap" | "share" | "test";
 export type DiscordLastPost = { at: string; ok: boolean; kind: DiscordPostKind; error?: string };
-export type DiscordLink = { webhookUrl: string; lastPost?: DiscordLastPost };
+// `name` is what Discord calls the webhook (it is who the posts come from),
+// read when it was saved, so the settings can say which channel this is
+// without ever showing the address. `gone` is set when Discord answers that
+// the webhook no longer exists: nothing is posted to it again on its own
+// until a new one is pasted.
+export type DiscordLink = { webhookUrl: string; name?: string; gone?: boolean; lastPost?: DiscordLastPost };
 
 // The stored column read back, or null for none: a row written by hand or a
 // URL that no longer passes the guard is no channel at all.
@@ -106,7 +110,7 @@ export function readDiscordLink(raw: string | null | undefined): DiscordLink | n
   if (!value || typeof value !== "object") {
     return null;
   }
-  const record = value as { webhookUrl?: unknown; lastPost?: unknown };
+  const record = value as { webhookUrl?: unknown; name?: unknown; gone?: unknown; lastPost?: unknown };
   const parsed = parseWebhookUrl(record.webhookUrl);
   if (!parsed.ok) {
     return null;
@@ -116,7 +120,32 @@ export function readDiscordLink(raw: string | null | undefined): DiscordLink | n
     last && typeof last.at === "string" && typeof last.ok === "boolean" && (last.kind === "recap" || last.kind === "share" || last.kind === "test")
       ? { at: last.at, ok: last.ok, kind: last.kind, ...(typeof last.error === "string" && last.error ? { error: last.error.slice(0, 300) } : {}) }
       : undefined;
-  return { webhookUrl: parsed.url, ...(lastPost ? { lastPost } : {}) };
+  const name = typeof record.name === "string" ? webhookName(record.name) : "";
+  return {
+    webhookUrl: parsed.url,
+    ...(name ? { name } : {}),
+    ...(record.gone === true ? { gone: true } : {}),
+    ...(lastPost ? { lastPost } : {}),
+  };
+}
+
+// A webhook's name as Discord answered it, made safe to show: one line,
+// no mention, short.
+export function webhookName(raw: unknown): string {
+  if (typeof raw !== "string") {
+    return "";
+  }
+  return neutralizeMentions(raw.replace(/\s+/g, " ").trim()).slice(0, 80);
+}
+
+// The address as the settings show it back: the host and the last digits of
+// the webhook's id, never its token. Enough to tell two channels apart.
+export function maskWebhook(url: string): string {
+  const parsed = parseWebhookUrl(url);
+  if (!parsed.ok) {
+    return "";
+  }
+  return `discord.com/api/webhooks/…${parsed.id.slice(-4)}/••••••••`;
 }
 
 // ---- text ----
@@ -166,7 +195,10 @@ export function shareFileName(given: string, kind: "png" | "pdf"): string {
 
 export type DiscordField = { name: string; value: string; inline?: boolean };
 export type DiscordEmbed = {
+  author?: { name: string };
   title?: string;
+  url?: string;
+  timestamp?: string;
   description?: string;
   color?: number;
   fields?: DiscordField[];
@@ -179,75 +211,6 @@ export type DiscordPayload = {
   allowed_mentions: { parse: string[] };
   attachments?: Array<{ id: number; filename: string }>;
 };
-
-export type RecapHighlight = { name: string; lines: string[] };
-
-// Lines under one heading, as many as fit Discord's field, then "and N more".
-function fieldValue(lines: string[]): string {
-  const kept: string[] = [];
-  let used = 0;
-  for (let at = 0; at < lines.length; at += 1) {
-    const line = `• ${neutralizeMentions(lines[at]).replace(/\s+/g, " ").trim()}`.slice(0, 300);
-    const rest = lines.length - at - 1;
-    const tail = rest > 0 ? `\nand ${rest} more` : "";
-    if (used + line.length + 1 + tail.length > DISCORD_LIMITS.fieldValue) {
-      const left = lines.length - at;
-      return `${kept.join("\n")}\nand ${left} more`.trim();
-    }
-    kept.push(line);
-    used += line.length + 1;
-  }
-  return kept.join("\n");
-}
-
-export function recapPayload(input: {
-  sessionNumber: number;
-  campaignTitle: string;
-  recap: string;
-  highlights: RecapHighlight[];
-  pictureNames: string[];
-}): DiscordPayload {
-  const title = cutAtSentence(neutralizeMentions(`Session ${input.sessionNumber} · ${input.campaignTitle}`), DISCORD_LIMITS.title);
-  const recap = input.recap.trim();
-  // The embed's parts together stay under Discord's 6000. The story keeps up
-  // to 3000 of them; the highlight rows take what is left, in order, and the
-  // story then takes back whatever the rows did not use.
-  const fixed = title.length + DISCORD_FOOTER.length + 16;
-  let fieldRoom = DISCORD_LIMITS.embedTotal - fixed - Math.min(recap.length, 3000);
-  const fields: DiscordField[] = [];
-  for (const highlight of input.highlights.filter((entry) => entry.lines.length).slice(0, RECAP_FIELDS)) {
-    const field = {
-      name: cutAtSentence(neutralizeMentions(highlight.name), DISCORD_LIMITS.fieldName),
-      value: fieldValue(highlight.lines),
-    };
-    if (field.name.length + field.value.length > fieldRoom) {
-      break;
-    }
-    fields.push(field);
-    fieldRoom -= field.name.length + field.value.length;
-  }
-  const used = fields.reduce((sum, field) => sum + field.name.length + field.value.length, 0);
-  const room = Math.min(DISCORD_LIMITS.description, DISCORD_LIMITS.embedTotal - fixed - used);
-  const description = recap
-    ? cutAtSentence(neutralizeMentions(recap), room)
-    : fields.length
-      ? ""
-      : "The session has ended.";
-  const pictures = input.pictureNames.slice(0, 10);
-  const embed: DiscordEmbed = {
-    title,
-    ...(description ? { description } : {}),
-    color: EMBED_COLOR,
-    ...(fields.length ? { fields } : {}),
-    ...(pictures.length ? { image: { url: `attachment://${pictures[0]}` } } : {}),
-    footer: { text: DISCORD_FOOTER },
-  };
-  return {
-    embeds: [embed],
-    allowed_mentions: { parse: [] },
-    ...(pictures.length ? { attachments: pictures.map((filename, id) => ({ id, filename })) } : {}),
-  };
-}
 
 // A member's card or PDF from the share dialog, with its caption as the
 // message's text.
@@ -272,6 +235,8 @@ export function helloPayload(campaignTitle: string): DiscordPayload {
     allowed_mentions: { parse: [] },
   };
 }
+
+export type RecapHighlight = { name: string; lines: string[] };
 
 // ---- the session's highlights ----
 
@@ -328,42 +293,6 @@ export function sessionHighlights(input: {
     { name: "Quests completed", lines: quests },
     { name: "Chapters closed", lines: chapters },
   ].filter((highlight) => highlight.lines.length);
-}
-
-// ---- the recap's words ----
-
-// What the model is asked for. The material it reads is the party's own
-// (src/lib/discord/session-recap.ts), and this says the rest: it is read in
-// a group chat by the players, between sessions.
-export function recapInstruction(sessionNumber: number): string {
-  return [
-    `Write a recap of session ${sessionNumber} of a tabletop RPG campaign, for the players' group chat between sessions.`,
-    "Two short paragraphs, past tense, second person plural: what the party did this session, in order, and where they stand now.",
-    "Then one line that starts with \"Next time:\" and names the open hook the party left off on.",
-    "Only what the players saw at the table: no secrets, no hidden plans, nothing the Game Master kept from them, and no dice rolls or game numbers.",
-    "Plain prose, no headings, no lists. Output only the recap.",
-  ].join(" ");
-}
-
-// The model's recap made safe to post: bracketed game markers and stray
-// mentions out, blank runs closed up.
-export function cleanRecap(text: string): string {
-  return neutralizeMentions(
-    text
-      .replace(/\[\[[^\]]*\]\]/g, "")
-      .replace(/\[(?:roll|dice|check|save|attack)[^\]]*\]/gi, "")
-      .replace(/\n{3,}/g, "\n\n")
-      .trim(),
-  );
-}
-
-// When no model is set up or it failed: the chapters closed this session say
-// what happened in the words the table already reads in its Story panel.
-export function fallbackRecap(chapters: Array<{ title: string; summary: string }>): string {
-  return chapters
-    .filter((chapter) => chapter.summary.trim())
-    .map((chapter) => (chapter.title.trim() ? `${chapter.title.trim()}: ${chapter.summary.trim()}` : chapter.summary.trim()))
-    .join("\n\n");
 }
 
 // ---- a member's share ----
@@ -427,10 +356,26 @@ export function discordErrorWords(status: number): string {
   return "Discord did not take the post.";
 }
 
-// How long a 429 asks to wait, in ms, capped so a fire-and-forget post does
-// not hold a request open: Discord sends retry_after in seconds, in the body
-// or the Retry-After header.
-export function retryAfterMs(bodyRetryAfter: unknown, header: string | null, capMs = 5_000): number {
+// What a refusal means for what comes next. A webhook that is gone (401,
+// 403, or 404 with any code but Unknown Message) is never tried again on its
+// own; a message that is gone (Discord's code 10008, after it was deleted in
+// the channel) is posted afresh; a 429, a 5xx or no answer may be tried later.
+export type DiscordFailure = { gone: boolean; unknownMessage: boolean; retryable: boolean };
+
+export function classifyFailure(status: number, code: unknown): DiscordFailure {
+  if (status === 404 && code === 10008) {
+    return { gone: false, unknownMessage: true, retryable: false };
+  }
+  if (status === 401 || status === 403 || status === 404) {
+    return { gone: true, unknownMessage: false, retryable: false };
+  }
+  return { gone: false, unknownMessage: false, retryable: status === 0 || status === 429 || status >= 500 };
+}
+
+// How long a 429 asks to wait, in ms (held to an hour): Discord sends
+// retry_after in seconds, in the body or the Retry-After header. The sender
+// waits a short one out itself and hands a long one back to be tried later.
+export function retryAfterMs(bodyRetryAfter: unknown, header: string | null, capMs = 3_600_000): number {
   const fromBody = typeof bodyRetryAfter === "number" && Number.isFinite(bodyRetryAfter) ? bodyRetryAfter : NaN;
   const fromHeader = header ? Number(header) : NaN;
   const seconds = Number.isFinite(fromBody) ? fromBody : Number.isFinite(fromHeader) ? fromHeader : 1;

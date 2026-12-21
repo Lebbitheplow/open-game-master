@@ -2,26 +2,28 @@
 // whoever may change the campaign's settings sets or tests the webhook, a
 // member learns only whether there is one, the address never reaches the
 // table, a member's share goes to Discord as a PNG or a PDF a few at a time,
-// and ending a session posts its recap once, written from what the party saw,
-// unless the GM said not to this time. Discord itself is a stub on fetch:
+// and ending a session posts its recap once, unless the GM said not to this
+// time (the post itself is scripts/test-discord-recaps.mjs). Discord itself
+// is a stub on fetch:
 // nothing leaves this machine, and every request is checked to go to
 // discord.com only.
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
 import { openWorld } from "./lib/enforce-world.mjs";
-import { fakeModel, reply } from "./lib/enforce-narrator.mjs";
+import { fakeModel } from "./lib/enforce-narrator.mjs";
 
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const model = await fakeModel();
 model.pointAt(world);
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const campaigns = await import("../src/lib/db/campaigns.ts");
-const { insertFact } = await import("../src/lib/db/facts.ts");
-const { insertQuest } = await import("../src/lib/db/quests.ts");
 const { cloneCampaign } = await import("../src/lib/db/campaign-clone.ts");
 const { listEventsSince } = await import("../src/lib/events.ts");
-const { discordRecapsSettled } = await import("../src/lib/discord/session-recap.ts");
+const { discordRecapPostsSettled } = await import("../src/lib/discord/recap-post.ts");
+const { sessionRecapsSettled } = await import("../src/lib/dm/session-recap.ts");
+async function discordRecapsSettled() {
+  await sessionRecapsSettled();
+  await discordRecapPostsSettled();
+}
 const discordRoute = await world.route("campaigns/[campaignId]/discord");
 const shareRoute = await world.route("campaigns/[campaignId]/discord/share");
 const sessionRoute = await world.route("campaigns/[campaignId]/session");
@@ -85,7 +87,7 @@ await test("a member learns only whether there is a channel; whoever runs the st
   world.signIn(player);
   assert.deepEqual((await call(discordRoute.GET, json("GET"))).body, { connected: false });
   world.signIn(owner);
-  assert.deepEqual((await call(discordRoute.GET, json("GET"))).body, { connected: false, canManage: true });
+  assert.deepEqual((await call(discordRoute.GET, json("GET"))).body, { connected: false, canManage: true, reviewFirst: false });
 });
 
 await test("a player cannot set the channel; a bad or unknown webhook is refused in plain words and not saved", async () => {
@@ -110,7 +112,7 @@ await test("a webhook Discord knows is saved after one check that follows no red
   const before = discord.length;
   const saved = await call(discordRoute.PUT, json("PUT", { webhookUrl: `https://discordapp.com/api/webhooks/${ID}/${TOKEN}` }));
   assert.equal(saved.status, 200);
-  assert.deepEqual(saved.body, { connected: true, canManage: true });
+  assert.deepEqual(saved.body, { connected: true, canManage: true, masked: "discord.com/api/webhooks/…5678/••••••••" });
   const check = discord.slice(before);
   assert.equal(check.length, 1);
   assert.equal(check[0].url, WEBHOOK, "rebuilt on discord.com");
@@ -128,7 +130,7 @@ await test("the webhook never reaches the table: not the campaign, its page, its
     const page = await campaignRoute.GET(json("GET"), params);
     assert.equal(page.status, 200);
     assert.doesNotMatch(await page.text(), new RegExp(TOKEN), "the campaign's page");
-    assert.doesNotMatch(JSON.stringify(await (await discordRoute.GET(json("GET"), params)).json()), new RegExp(`${TOKEN}|webhooks`));
+    assert.doesNotMatch(JSON.stringify(await (await discordRoute.GET(json("GET"), params)).json()), new RegExp(`${TOKEN}|${ID}`));
   }
   assert.doesNotMatch(JSON.stringify(listEventsSince(world.campaignId, 0, 5000)), new RegExp(TOKEN));
   const copy = cloneCampaign(owner.id, world.campaignId);
@@ -146,7 +148,7 @@ await test("the test post says hello in the channel and is remembered for the se
   assert.equal(sent.body.lastPost.ok, true);
   assert.equal(sent.body.lastPost.kind, "test");
   const [post] = posts().slice(before);
-  assert.equal(post.url, WEBHOOK);
+  assert.equal(post.url, `${WEBHOOK}?wait=true`);
   assert.equal(post.redirect, "error");
   const payload = payloadOf(post);
   assert.match(payload.content, /Open Game Master is connected to this channel\. Session recaps from Enforcement will appear here\./);
@@ -191,27 +193,9 @@ await test("anything but a PNG or a PDF is refused, and a member is held to one 
   assert.match(again.body.error, /Try again in \d+ seconds/);
 });
 
-await test("ending a session posts its recap once, written from what the party saw", async () => {
-  getDatabase().prepare(`UPDATE campaigns SET story_arc_json = ? WHERE id = ?`).run(
-    JSON.stringify({ worldArcs: [{ name: "The Drowned King", rung: 0, rungs: ["The king wakes beneath the bell"], status: "active" }] }),
-    world.campaignId,
-  );
-  insertFact({ campaignId: world.campaignId, category: "npc", subject: "The abbot", fact: "The abbot is secretly a ghoul.", knownBy: "dm", source: "manual" });
-  insertFact({ campaignId: world.campaignId, category: "location", subject: "The bell", fact: "The bell tower stands over the marsh.", knownBy: "party", source: "manual" });
-  insertQuest({ campaignId: world.campaignId, title: "Unmask the Abbot", visibility: "dm" });
+await test("ending a session posts its recap once it is written, and a repeat press posts nothing", async () => {
   world.say("player", "We climb the bell tower.");
-  const scene = world.say("dm", "You climb the bell tower and ring the drowned bell. The marsh falls silent.");
-  // The session's picture, painted with its 1024-wide copy beside it: the
-  // copy is the one attached.
-  const generated = path.join(process.cwd(), "public", "generated");
-  fs.mkdirSync(generated, { recursive: true });
-  fs.writeFileSync(path.join(generated, "1700000000000-comfyui-bell.png"), Buffer.from("full size"));
-  fs.writeFileSync(path.join(generated, "1700000000000-comfyui-bell.w1024.webp"), Buffer.from("smaller copy"));
-  getDatabase().prepare(`UPDATE campaign_messages SET generated_image_json = ? WHERE id = ?`).run(
-    JSON.stringify({ id: "p1", url: "/generated/1700000000000-comfyui-bell.png", prompt: "", mode: "fast", aspect: "landscape", width: 1, height: 1 }),
-    scene.id,
-  );
-  model.script([reply({ text: "You climbed the bell tower and rang the drowned bell.\n\nThe marsh fell silent around you.\n\nNext time: the stair beneath the bell." })]);
+  world.say("dm", "You climb the bell tower and ring the drowned bell. The marsh falls silent.");
   world.signIn(owner);
   const before = posts().length;
   const ended = await call(sessionRoute.POST, json("POST", { action: "end" }));
@@ -220,24 +204,12 @@ await test("ending a session posts its recap once, written from what the party s
   await discordRecapsSettled();
   const sent = posts().slice(before);
   assert.equal(sent.length, 1, "one recap");
-  assert.equal(sent[0].url, WEBHOOK);
+  assert.equal(sent[0].url, `${WEBHOOK}?wait=true`);
   const [embed] = payloadOf(sent[0]).embeds;
-  assert.equal(embed.title, "Session 1 · Enforcement");
-  assert.match(embed.description, /rang the drowned bell/);
-  assert.match(embed.description, /Next time: the stair beneath the bell\./);
+  assert.equal(embed.title, "Session 1");
+  assert.equal(embed.author.name, "Enforcement");
   assert.match(embed.footer.text, /Open Game Master/);
   assert.deepEqual(payloadOf(sent[0]).allowed_mentions, { parse: [] });
-  assert.deepEqual(embed.image, { url: "attachment://scene-1.webp" });
-  assert.deepEqual(payloadOf(sent[0]).attachments, [{ id: 0, filename: "scene-1.webp" }]);
-  assert.equal(await sent[0].body.get("files[0]").text(), "smaller copy");
-
-  const asked = JSON.stringify(model.requests.at(-1));
-  assert.match(asked, /ring the drowned bell/, "the session's own lines");
-  assert.match(asked, /The bell tower stands over the marsh/, "a fact the party knows");
-  assert.match(asked, /Next time:/);
-  assert.doesNotMatch(asked, /secretly a ghoul/, "never a GM secret");
-  assert.doesNotMatch(asked, /Unmask the Abbot/, "never the GM's quest");
-  assert.doesNotMatch(asked, /Drowned King|king wakes/, "never a world arc");
   assert.equal((await call(discordRoute.GET, json("GET"))).body.lastPost.kind, "recap");
 
   const repeat = await call(sessionRoute.POST, json("POST", { action: "end" }));
@@ -269,7 +241,6 @@ await test("a recap Discord refuses is remembered in plain words, without the ad
   assert.equal((await call(discordRoute.PUT, json("PUT", { webhookUrl: WEBHOOK }))).status, 200);
   assert.equal((await call(sessionRoute.POST, json("POST", { action: "start" }))).status, 200);
   postStatus = 404;
-  model.script([reply({ text: "You rested.\n\nNext time: the road." })]);
   assert.equal((await call(sessionRoute.POST, json("POST", { action: "end" }))).status, 200);
   await discordRecapsSettled();
   postStatus = 204;

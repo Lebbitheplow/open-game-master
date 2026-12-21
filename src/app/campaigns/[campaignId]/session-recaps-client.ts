@@ -67,7 +67,8 @@ export function useSessionRecaps(campaignId: string, enabled = true) {
     if (!enabled) return;
     const onChange = (event: Event) => {
       const { detail } = event as CustomEvent<ChangedDetail>;
-      if (detail.campaignId !== campaignId) return;
+      // A Discord post moving changes nothing the list shows.
+      if (detail.campaignId !== campaignId || detail.type === "session_recap_discord") return;
       if (detail.type === "session_recap_progress" && typeof detail.payload.number === "number") {
         const { number, done = 0, total = 0, step = "" } = detail.payload;
         setSessions((current) =>

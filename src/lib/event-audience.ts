@@ -66,6 +66,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // whole map (an AI table's lead holds the story's secrets, not this
   // route). It used to reach every seat with each hidden value in full.
   attributes_updated: { kind: "dm", right: "fullMap" },
+  // A session recap's Discord post moved (posted, waiting, refused): only
+  // the number rides it, for the post box in the recap of whoever runs the
+  // story, the seats that may post (src/lib/discord/recap-post.ts).
+  session_recap_discord: { kind: "dm", right: "secretStory" },
 
   // ---- the whole table ----
   // Narration and the transcript.

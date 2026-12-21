@@ -1771,7 +1771,16 @@ export function SessionView({
         onStart={startSession}
         recaps={hostOffers(capabilities, "sessionRecaps")}
       />
-      {hostOffers(capabilities, "sessionRecaps") ? <SessionRecapHost campaignId={campaign.id} steersStory={steersStory} /> : null}
+      {hostOffers(capabilities, "sessionRecaps") ? (
+        <SessionRecapHost
+          campaignId={campaign.id}
+          steersStory={steersStory}
+          onOpenDiscordSettings={() => {
+            selectPanelView("settings");
+            revealSettingsRow("discord");
+          }}
+        />
+      ) : null}
       <SafetyPause campaignId={campaign.id} paused={state.safetyPause !== null} steersStory={steersStory} />
       <HandoutStage
         campaignId={campaign.id}

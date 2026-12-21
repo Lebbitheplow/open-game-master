@@ -6,7 +6,7 @@ import { isAgentRequest } from "@/lib/dm/agent-turn";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { runningDmJob } from "@/lib/dm/queue";
 import { endSession, sessionHoldOn, startSession } from "@/lib/dm/session-hold";
-import { queueSessionRecap } from "@/lib/discord/session-recap";
+import { ensureDiscordRecapPosts, skipRecapPost } from "@/lib/discord/recap-post";
 import { returnLentCharacters } from "@/lib/dm/lend-character";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { resumeTable, tableBreakOn } from "@/lib/dm/table-break";
@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
 // a double press or two of them at once never ends or starts twice.
 
 // discordRecap: false ends the session without posting its recap to the
-// campaign's Discord channel this once (the end-session confirm's checkbox).
+// campaign's Discord channel this once.
 const bodySchema = z.object({ action: z.enum(["end", "start"]), discordRecap: z.boolean().optional() });
 
 export async function POST(
@@ -85,10 +85,13 @@ export async function POST(
     }
     // A table waiting for everyone stops its clock until the next session.
     settleTableWait(campaignId);
-    // The channel hears how the session went (docs/sharing.md), once: a
-    // repeat press that changed nothing posts nothing.
-    if (!already && parsed.data.discordRecap !== false) {
-      queueSessionRecap(campaignId, hold.number);
+    // The channel hears how the session went once its recap is written
+    // (src/lib/discord/recap-post.ts), unless asked not to this time. Marked
+    // here, with no await since endSession: the post is decided a tick
+    // after the recap is ready, so this always lands first.
+    ensureDiscordRecapPosts();
+    if (!already && parsed.data.discordRecap === false) {
+      skipRecapPost(campaignId, hold.number);
     }
     return Response.json({ ok: true, sessionHold: hold, ...(already ? { already: true } : {}) });
   }
