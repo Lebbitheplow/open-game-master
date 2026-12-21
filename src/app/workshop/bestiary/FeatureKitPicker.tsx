@@ -67,7 +67,7 @@ export function FeatureKitPicker({ draft, onChange }: Props) {
   if (!offered) return null;
   return (
     <div className="flex flex-col gap-1.5" data-feature-kit>
-      <SectionHead title={t("Actions from a workshop feature")} glyph="system-workshop" className="mb-0" />
+      <SectionHead title={t("Actions from a workshop feature")} glyph="system-homebrew" className="mb-0" />
       {list === null ? (
         <span className="text-[11px] text-stone-500" role="status">
           {t("Reading your shelf...")}
