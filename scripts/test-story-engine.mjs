@@ -10,6 +10,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { register } from "node:module";
+import { removeTempDir } from "./lib/remove-temp-dir.mjs";
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), "odm-story-engine-"));
 process.env.SQLITE_DB_PATH = path.join(dir, "test.sqlite");
@@ -213,4 +214,5 @@ await test("the Next session sheet opens on the filled clock and lists what is o
 });
 
 console.log(`story engine: ${passed} passed`);
-fs.rmSync(dir, { recursive: true, force: true });
+// The database stays open, which Windows will not unlink (remove-temp-dir.mjs).
+removeTempDir(dir);
