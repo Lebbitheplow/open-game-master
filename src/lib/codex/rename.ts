@@ -6,6 +6,7 @@ import { listNotesVisibleTo } from "@/lib/db/notes";
 import { getNpcById, listNpcs, touchCast } from "@/lib/db/npcs";
 import { publishEphemeral } from "@/lib/events";
 import { mergeAliases } from "@/lib/dm/entity-logic";
+import { isStorytellerFact, parseKnownBy } from "@/lib/dm/fact-logic";
 import { forgetCodexScan } from "@/lib/codex/codex";
 import type { CodexKind } from "@/lib/codex/codex-logic";
 import {
@@ -56,10 +57,15 @@ function rows<T>(sql: string, ...args: unknown[]): T[] {
   return getDatabase().prepare(sql).all(...args) as T[];
 }
 
+// Who asked: their own notes are theirs to change, and the storyteller's own
+// secret facts are changed for everyone but quoted only to a seat that may
+// read them (an AI table's lead may not, src/lib/dm/viewer.ts).
+export type RenameViewer = { userId: string; storyteller: boolean };
+
 // Every stored text the rename reads, for the GM who asked. Notes are the
 // ones that GM may read: another player's private notes are their own words,
 // and are left as written.
-function cellsFor(campaignId: string, subject: Subject, viewerUserId: string): RenameCell[] {
+function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): RenameCell[] {
   const cells: RenameCell[] = [];
   const add = (group: RenameGroup, table: string, id: string, column: string, value: string | null, label: string, json = false) => {
     if (value) {
@@ -101,13 +107,20 @@ function cellsFor(campaignId: string, subject: Subject, viewerUserId: string): R
     add("lore", "lore_entries", row.id, "title", row.title, row.title);
     add("lore", "lore_entries", row.id, "body", row.body, row.title);
   }
-  for (const note of listNotesVisibleTo(campaignId, viewerUserId, true)) {
+  for (const note of listNotesVisibleTo(campaignId, viewer.userId, true)) {
     add("notes", "campaign_notes", note.id, "title", note.title, note.title || "");
     add("notes", "campaign_notes", note.id, "body", note.body, note.title || "");
   }
-  for (const row of rows<{ id: string; subject: string; fact: string }>(`SELECT id, subject, fact FROM world_facts WHERE campaign_id = ? AND status = 'active'`, campaignId)) {
-    add("facts", "world_facts", row.id, "subject", row.subject, row.subject);
-    add("facts", "world_facts", row.id, "fact", row.fact, row.subject);
+  for (const row of rows<{ id: string; subject: string; fact: string; known_by: string }>(
+    `SELECT id, subject, fact, known_by FROM world_facts WHERE campaign_id = ? AND status = 'active'`,
+    campaignId,
+  )) {
+    const quiet = !viewer.storyteller && isStorytellerFact(parseKnownBy(row.known_by));
+    for (const column of ["subject", "fact"] as const) {
+      if (row[column]) {
+        cells.push({ group: "facts", table: "world_facts", id: row.id, column, value: row[column], label: row.subject, ...(quiet ? { quiet } : {}) });
+      }
+    }
   }
   for (const row of rows<{ id: string; title: string; objectives_json: string }>(`SELECT id, title, objectives_json FROM quests WHERE campaign_id = ?`, campaignId)) {
     add("quests", "quests", row.id, "title", row.title, row.title);
@@ -173,7 +186,7 @@ export type RenamePreview = {
   total: number;
 };
 
-export function previewRename(campaignId: string, kind: CodexKind, id: string, to: string, viewerUserId: string): RenamePreview | { error: string } {
+export function previewRename(campaignId: string, kind: CodexKind, id: string, to: string, viewer: RenameViewer): RenamePreview | { error: string } {
   const subject = subjectOf(campaignId, kind, id);
   if (!subject) {
     return { error: kind === "person" ? "That person is not in this campaign." : "That place is not in this campaign." };
@@ -182,7 +195,7 @@ export function previewRename(campaignId: string, kind: CodexKind, id: string, t
   if (refusal) {
     return { error: refusal };
   }
-  const plan = planRename(cellsFor(campaignId, subject, viewerUserId), subject.name, to.trim());
+  const plan = planRename(cellsFor(campaignId, subject, viewer), subject.name, to.trim());
   // The name itself is one more change among the entries.
   const entries = plan.groups.find((group) => group.group === "entries");
   const groups = entries
@@ -244,6 +257,7 @@ export function applyRename(input: {
   to: string;
   skip: RenameGroup[];
   userId: string;
+  storyteller: boolean;
 }): RenameResult | { error: string } {
   const subject = subjectOf(input.campaignId, input.kind, input.id);
   if (!subject) {
@@ -256,7 +270,7 @@ export function applyRename(input: {
   const to = input.to.trim();
   const skip = new Set<RenameGroup>(input.skip.filter((group) => group !== "entries"));
   const plan = planRename(
-    cellsFor(input.campaignId, subject, input.userId).filter((cell) => !skip.has(cell.group)),
+    cellsFor(input.campaignId, subject, { userId: input.userId, storyteller: input.storyteller }).filter((cell) => !skip.has(cell.group)),
     subject.name,
     to,
   );

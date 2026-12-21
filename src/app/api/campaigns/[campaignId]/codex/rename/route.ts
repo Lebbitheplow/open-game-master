@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
+import { isErrorResponse, requireStoryAuthority, seesStorytellerSecrets } from "@/lib/campaign-api";
 import { applyRename, previewRename } from "@/lib/codex/rename";
 import { MAX_RENAME, RENAME_GROUPS } from "@/lib/codex/rename-logic";
 
@@ -30,9 +30,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     return Response.json({ error: "Say who or what to rename, and the new name." }, { status: 400 });
   }
   const { kind, id, to, apply, skip } = parsed.data;
+  const storyteller = seesStorytellerSecrets(context);
   const result = apply
-    ? applyRename({ campaignId, kind, id, to, skip, userId: context.user.id })
-    : previewRename(campaignId, kind, id, to, context.user.id);
+    ? applyRename({ campaignId, kind, id, to, skip, userId: context.user.id, storyteller })
+    : previewRename(campaignId, kind, id, to, { userId: context.user.id, storyteller });
   if ("error" in result) {
     return Response.json({ error: result.error }, { status: 400 });
   }

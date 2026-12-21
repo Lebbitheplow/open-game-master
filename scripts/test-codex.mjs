@@ -281,7 +281,7 @@ await check("an entry shows what the reader may know, and a secret never ties lo
 });
 
 await check("the preview counts every record that names them, and writes nothing", () => {
-  const preview = rename.previewRename(campaignId, "person", marla.id, "Mirela Venn", world.owner.id);
+  const preview = rename.previewRename(campaignId, "person", marla.id, "Mirela Venn", { userId: world.owner.id, storyteller: true });
   assert.equal(preview.from, "Marla Venn");
   const by = Object.fromEntries(preview.groups.map((group) => [group.group, group.count]));
   assert.equal(by.story, 2);
@@ -289,12 +289,17 @@ await check("the preview counts every record that names them, and writes nothing
   assert.equal(by.lore, 1);
   assert.ok(by.entries >= 1);
   assert.equal(npcs.getNpcById(marla.id).name, "Marla Venn");
-  assert.match(rename.previewRename(campaignId, "person", marla.id, "Oswin Grey", world.owner.id).error, /already somebody/);
+  // An AI table's lead never reads the storyteller's own secret, even as a sample line.
+  facts.insertFact({ campaignId, category: "npc", subject: "Marla Venn", fact: "Marla Venn will betray the party at the ford.", knownBy: "storyteller", source: "manual" });
+  const lead = rename.previewRename(campaignId, "person", marla.id, "Mirela Venn", { userId: world.owner.id, storyteller: false });
+  assert.ok(!JSON.stringify(lead).includes("betray"), "the storyteller's secret is counted, never quoted");
+  assert.equal(lead.groups.find((group) => group.group === "facts").count, by.facts + 2);
+  assert.match(rename.previewRename(campaignId, "person", marla.id, "Oswin Grey", { userId: world.owner.id, storyteller: true }).error, /already somebody/);
 });
 
 let renameId = "";
 await check("the rename writes everywhere at once and keeps the old name as an alias", () => {
-  const done = rename.applyRename({ campaignId, kind: "person", id: marla.id, to: "Mirela Venn", skip: ["lore"], userId: world.owner.id });
+  const done = rename.applyRename({ campaignId, kind: "person", id: marla.id, to: "Mirela Venn", skip: ["lore"], userId: world.owner.id, storyteller: true });
   renameId = done.rename.id;
   const npc = npcs.getNpcById(marla.id);
   assert.equal(npc.name, "Mirela Venn");
@@ -324,7 +329,7 @@ await check("undo puts every text back except one edited since", () => {
 });
 
 await check("a renamed place keeps its old name, so a move there finds it", () => {
-  const done = rename.applyRename({ campaignId, kind: "place", id: inn.id, to: "The Golden Goose", skip: [], userId: world.owner.id });
+  const done = rename.applyRename({ campaignId, kind: "place", id: inn.id, to: "The Golden Goose", skip: [], userId: world.owner.id, storyteller: true });
   assert.equal(done.rename.to, "The Golden Goose");
   assert.equal(locations.getLocationByName(campaignId, "The Gilded Goose").id, inn.id);
   const moved = locations.upsertCurrentLocation({ campaignId, name: "The Gilded Goose" });
