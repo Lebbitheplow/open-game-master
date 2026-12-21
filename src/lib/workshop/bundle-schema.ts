@@ -9,6 +9,7 @@ import { worldPackDraftSchema } from "@/lib/worlds/draft";
 import { viewDataProblem } from "@/lib/addons/view-data";
 import { MAX_BUNDLE_BYTES, bundleImageSchema } from "@/lib/workshop/bundle-image-schema";
 import { BUNDLE_REALM_LIMITS, bundleCrossingSchema, bundleRealmSchema, overworldSchema } from "@/lib/workshop/bundle-realm-schema";
+import { BUNDLE_CLOCKS_MAX, BUNDLE_CLUES_MAX, bundleClockSchema, bundleClueSchema } from "@/lib/workshop/bundle-story-schema";
 
 // The shape of a workshop bundle: every field, its length and its ceiling.
 // Split from src/lib/workshop/bundle.ts (which re-exports all of it) to keep
@@ -411,6 +412,11 @@ export const workshopBundleSchema = z.object({
   shops: z.array(shopSchema).max(BUNDLE_LIMITS.shops).default([]),
   // Absent in bundles from builds before custom themes.
   themes: z.array(themeSchema).max(BUNDLE_LIMITS.themes).default([]),
+  // The Storyboard's clues and the workshop's progress clocks
+  // (src/lib/workshop/bundle-story-schema.ts). Absent in bundles from builds
+  // before them.
+  clues: z.array(bundleClueSchema).max(BUNDLE_CLUES_MAX).default([]),
+  clocks: z.array(bundleClockSchema).max(BUNDLE_CLOCKS_MAX).default([]),
   // The world pack the workshop is writing (src/lib/worlds/draft.ts), art
   // inline, so a shared workshop arrives with its plugin half-built rather
   // than as a folder of lore somebody has to re-key. Null in bundles from
