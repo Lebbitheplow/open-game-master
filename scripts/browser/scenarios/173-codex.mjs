@@ -8,7 +8,7 @@
 // then Undo puts it back. The player's codex holds only what the table knows,
 // and its payload never carries the secret.
 import { request } from "playwright-core";
-import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, hydrated, newContext, openPanelTab, settle, signIn, untilStill } from "../lib.mjs";
 
 async function openCodex(t) {
   const { page, root } = t;
@@ -45,6 +45,38 @@ export default {
       const playerEntry = await (await playerApi.get(`${codexUrl}/person/${table.marla}`)).json();
       check(!JSON.stringify(playerEntry).includes("Hooded Factor"), "the player's entry never carries the GM's secret");
       check(forPlayer.unit === "session", "the codex counts in sessions once one has ended");
+
+      // The player's own screen: the list and an entry, nothing secret on it.
+      const playerContext = await newContext(page.context().browser(), viewport, { app: false });
+      try {
+        await signIn(playerContext, base, ids.player, ids.password);
+        const playerPage = await playerContext.newPage();
+        await playerPage.goto(`${base}/campaigns/${table.id}`, { waitUntil: "networkidle", timeout: 120_000 });
+        await hydrated(playerPage);
+        await settle(playerPage);
+        const playerTab = playerPage.locator('[data-tour="tab-story"]').locator("visible=true").first();
+        await eventually(() => playerTab.count(), { timeoutMs: 30_000, label: "the player's Story tab" });
+        await (t.touch ? playerTab.tap() : playerTab.click());
+        const playerPill = playerPage.locator("[data-pill-group] button", { hasText: /^\s*Codex\s*$/ }).locator("visible=true").first();
+        await eventually(() => playerPill.count(), { label: "the player's Codex section" });
+        await (t.touch ? playerPill.tap() : playerPill.click());
+        const playerRows = playerPage.locator("[data-codex-panel] [data-codex-row]").locator("visible=true");
+        await eventually(async () => (await playerRows.count()) === 4, { timeoutMs: 20_000, label: "the player's four entries" });
+        check(!/Not met yet|Hooded/.test(await playerPage.locator("[data-codex-panel]").innerText()), "the player's list holds no one the table never met");
+        await untilStill(playerPage);
+        await playerPage.screenshot({ path: t.shotPath("player-list") }).catch(() => {});
+        await (t.touch ? playerRows.filter({ hasText: "Marla Venn" }).first().tap() : playerRows.filter({ hasText: "Marla Venn" }).first().click());
+        const playerSheet = playerPage.getByRole("dialog").filter({ hasText: "What the party knows" }).locator("visible=true").first();
+        await eventually(() => playerSheet.count(), { timeoutMs: 20_000, label: "the player's entry" });
+        const playerText = await playerSheet.innerText();
+        check(/owes the dockside guild/.test(playerText), "the player reads the party's fact");
+        check(!/Hooded Factor|Only you see this|Rename everywhere/.test(playerText), "and nothing the GM keeps");
+        check(/Tamsin Holt: Friendly/.test(playerText), "and their own bond");
+        await untilStill(playerPage);
+        await playerPage.screenshot({ path: t.shotPath("player-entry") }).catch(() => {});
+      } finally {
+        await playerContext.close().catch(() => {});
+      }
 
       // The lead's codex, every entry and its marks.
       await t.open(`/campaigns/${table.id}`);
