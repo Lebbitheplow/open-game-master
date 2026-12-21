@@ -18,6 +18,8 @@ export type AdvisedKind = "spell" | "item" | "feat";
 
 export function adviseHomebrew(kind: AdvisedKind, name: string, data: Record<string, unknown>, t?: T): BalanceAdvice {
   if (kind === "spell") return adviseSpell(data, BALANCE_BASELINES.spells, t);
-  if (kind === "item") return adviseItem(data, name, BALANCE_BASELINES.items, t);
-  return adviseFeat(data, BALANCE_BASELINES.feats, t);
+  // A feat's and an item's feature actions are read as the spells they play
+  // as, against the spells' own comparison set (balance-action-logic.ts).
+  if (kind === "item") return adviseItem(data, name, BALANCE_BASELINES.items, t, BALANCE_BASELINES.spells);
+  return adviseFeat(data, BALANCE_BASELINES.feats, t, BALANCE_BASELINES.spells);
 }

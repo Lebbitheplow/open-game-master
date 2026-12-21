@@ -14,6 +14,9 @@ import {
   type LinearFit,
   type Spread,
 } from "@/lib/workshop/balance-stats-logic";
+import { actionSpellLevel, readActions } from "@/lib/workshop/balance-action-logic";
+import type { SpellBaselines } from "@/lib/workshop/balance-spell-logic";
+import type { FeatureAction } from "@/lib/srd/feature-actions";
 
 // The balance advisor for a workshop item: its bonuses, the dice it adds,
 // its charges, the spells it casts, its defences and whether it asks for
@@ -89,7 +92,10 @@ const diceAverage = (value: unknown) => {
 
 const CONSUMABLE = /\b(potion|scroll|ammunition|arrow|bolt|elixir|oil|dust|philter)\b/i;
 
-export function readItem(data: Data, name = ""): ItemRead {
+// `spells`: the spell advisor's comparison set, which reads the item's
+// feature actions (src/lib/srd/feature-actions.ts) as the spells they play
+// as; left out (the content pack's items, which hold none), they weigh nothing.
+export function readItem(data: Data, name = "", actionBaselines?: SpellBaselines): ItemRead {
   const weapon = (data.weaponRiders ?? {}) as Data;
   const armor = (data.armorRiders ?? {}) as Data;
   const effects = list(data.effects);
@@ -171,7 +177,10 @@ export function readItem(data: Data, name = ""): ItemRead {
     abilityRaise,
     movement,
     spellBonus,
-    spellLevel: spells.reduce((top, spell) => Math.max(top, num(spell.maxLevel) || num(spell.level)), 0),
+    spellLevel: Math.max(
+      spells.reduce((top, spell) => Math.max(top, num(spell.maxLevel) || num(spell.level)), 0),
+      actionBaselines && Array.isArray(data.actions) ? actionSpellLevel(readActions(data.actions as FeatureAction[], actionBaselines)) : 0,
+    ),
     charges: Math.max(chargeMax, spellCharges),
     checks: checkBonus,
     heal: diceAverage(data.heals),
@@ -351,8 +360,8 @@ const PART_LABEL = (t: T): Record<(typeof ITEM_PARTS)[number], string> => ({
   consumable: t("Used up"),
 });
 
-export function adviseItem(data: Data, name: string, baselines: ItemBaselines, t: T = enT): BalanceAdvice {
-  const read = readItem(data, name);
+export function adviseItem(data: Data, name: string, baselines: ItemBaselines, t: T = enT, spells?: SpellBaselines): BalanceAdvice {
+  const read = readItem(data, name, spells);
   const labels = PART_LABEL(t);
   const stated = read.rarity;
   const base = stated ? baselines.rarities[stated] : null;

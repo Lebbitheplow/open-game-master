@@ -71,7 +71,7 @@
     "lib/workshop/balance-feat-logic.ts#\\b": [["english-extra",9,"a feat's words read for the score it raises and the benefits it names, beside the effects and uses its form holds; a miss reads the feat a little lighter, advice only"]],
     "lib/workshop/balance-feat-logic.ts#[a-z]": [["english-extra",3,"a feat's words read for the score it raises and the benefits it names, beside the effects and uses its form holds; a miss reads the feat a little lighter, advice only"]],
     "lib/workshop/balance-feat-logic.ts#re-word": [["english-extra",7,"a feat's words read for the score it raises and the benefits it names, beside the effects and uses its form holds; a miss reads the feat a little lighter, advice only"]],
-    "lib/workshop/balance-feat-logic.ts#str-eq": [["key",5,"effect kinds, recharge and use ids, as stored"]],
+    "lib/workshop/balance-feat-logic.ts#str-eq": [["key",6,"effect kinds, recharge and use ids, as stored"]],
     "lib/workshop/balance-feat-logic.ts#str-key": [["key",2,"effect kinds and part ids"]],
     "lib/workshop/balance-item-logic.ts#toLowerCase": [["key",1,"a rarity, one of five fixed words as the pack and the form store them"]],
     "lib/workshop/balance-item-logic.ts#\\b": [["english-source",4,"the pack's rarity line for a row with versions, and an item's name for something used up; a miss leaves the read without it, advice only"]],

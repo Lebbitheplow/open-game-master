@@ -207,4 +207,34 @@ await test("A safety copy holds the workshop's clues and clocks and puts them ba
   assert.equal(getStoryClue(prep.id, clue.id).text, "Ash on the bishop's sleeve.");
 });
 
+// ---- The balance advisor reads feature actions ----
+
+await test("The balance advisor weighs a feat's and an item's feature actions as the spells they play as", async () => {
+  const { adviseHomebrew, BALANCE_BASELINES } = await import("../src/lib/workshop/balance-advice.ts");
+  const { readFeat, featWorth } = await import("../src/lib/workshop/balance-feat-logic.ts");
+  const { readItem } = await import("../src/lib/workshop/balance-item-logic.ts");
+  const bare = { desc: "Fire answers you.", prerequisite: "", uses: USES };
+  const withActions = { ...bare, actions: [SEAR, WAVE] };
+  const without = featWorth(readFeat(bare, BALANCE_BASELINES.spells));
+  const parts = readFeat(withActions, BALANCE_BASELINES.spells);
+  const actions = parts.find((part) => part.id === "actions");
+  assert.ok(actions && actions.worth > 0 && actions.count === 2, JSON.stringify(parts));
+  assert.ok(featWorth(parts) > without);
+  // An at-will action that hits like a 3rd-level spell is far past a feat.
+  const big = { ...WAVE, steps: [WAVE.steps[0], { kind: "damage", dice: "8d6", type: "fire" }] };
+  const onUses = featWorth(readFeat({ ...bare, actions: [big] }, BALANCE_BASELINES.spells));
+  const atWill = featWorth(readFeat({ ...bare, actions: [{ ...big, cost: { kind: "none" } }] }, BALANCE_BASELINES.spells));
+  assert.ok(atWill > 2 && onUses > without, `${atWill} ${onUses}`);
+  const advice = adviseHomebrew("feat", "Ashborn Adept", withActions);
+  assert.ok(advice.factors.some((factor) => factor.id === "actions" && /Actions it gives/.test(factor.label)), JSON.stringify(advice.factors.map((factor) => factor.id)));
+  // An item: its action is the spell it casts, a level higher at will.
+  const wand = { desc: "A charred wand.", itemKind: "magic_item", rarity: "uncommon", charges: { max: 3, recharge: "dawn" }, actions: [{ ...WAVE, cost: { kind: "use" } }] };
+  const read = readItem(wand, "Charred Wand", BALANCE_BASELINES.spells);
+  assert.ok(read.spellLevel >= 1, JSON.stringify(read));
+  assert.equal(read.weighed, true);
+  const free = readItem({ ...wand, actions: [{ ...WAVE, cost: { kind: "none" } }] }, "Charred Wand", BALANCE_BASELINES.spells);
+  assert.equal(free.spellLevel, read.spellLevel + 1);
+  assert.equal(readItem(wand, "Charred Wand").spellLevel, 0, "the content pack's items, read with no comparison set, are as before");
+});
+
 finish();

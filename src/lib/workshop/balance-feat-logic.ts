@@ -2,6 +2,9 @@ import { featGrantSpec } from "@/lib/srd/feat-grant-text";
 import { averageOf } from "@/lib/srd/odds";
 import { translate } from "@/lib/messages-logic";
 import { barFor, shown, spreadOf, verdictOf, type BalanceAdvice, type BalanceFactor, type Spread } from "@/lib/workshop/balance-stats-logic";
+import { actionsWorth, readActions } from "@/lib/workshop/balance-action-logic";
+import type { SpellBaselines } from "@/lib/workshop/balance-spell-logic";
+import type { FeatureAction } from "@/lib/srd/feature-actions";
 
 // The balance advisor for a workshop feat, in the one unit every feat is
 // measured against: the ability score increase a character gives up to
@@ -74,7 +77,10 @@ function limitedUseWorth(use: Data): number {
   return per * count * (use.recharge === "short" ? 1.5 : 1);
 }
 
-export function readFeat(data: Data): FeatPart[] {
+// `spells`: the spell advisor's comparison set, which reads a feature
+// action (src/lib/srd/feature-actions.ts) as the spell it plays as; left
+// out (the content pack's feats, which hold none), actions weigh nothing.
+export function readFeat(data: Data, spells?: SpellBaselines): FeatPart[] {
   const desc = String(data.desc ?? "");
   const parts: FeatPart[] = [];
   const add = (id: string, worth: number, count = 1) => {
@@ -100,6 +106,11 @@ export function readFeat(data: Data): FeatPart[] {
   }
   const uses = data.uses && typeof data.uses === "object" ? [data.uses as Data] : [];
   for (const use of uses) add("uses", limitedUseWorth(use));
+  const actions = Array.isArray(data.actions) ? (data.actions as FeatureAction[]) : [];
+  if (spells && actions.length) {
+    const use = uses[0];
+    add("actions", actionsWorth(readActions(actions, spells), use ? { count: Number(use.count ?? 1), short: use.recharge === "short" } : null), actions.length);
+  }
   const words = wordBenefits(desc);
   add("words", WORDS_WORTH * words, words);
   return parts.map((part) => ({ ...part, worth: Math.round(part.worth * 100) / 100 }));
@@ -128,11 +139,12 @@ const PART_LABEL = (t: T): Record<string, string> => ({
   spells: t("Spells it teaches"),
   effects: t("Standing effects"),
   uses: t("A limited use"),
+  actions: t("Actions it gives"),
   words: t("Other benefits its words grant"),
 });
 
-export function adviseFeat(data: Data, baselines: FeatBaselines, t: T = enT): BalanceAdvice {
-  const parts = readFeat(data);
+export function adviseFeat(data: Data, baselines: FeatBaselines, t: T = enT, spells?: SpellBaselines): BalanceAdvice {
+  const parts = readFeat(data, spells);
   const worth = featWorth(parts);
   const labels = PART_LABEL(t);
   const factors: BalanceFactor[] = parts.map((part) => ({
