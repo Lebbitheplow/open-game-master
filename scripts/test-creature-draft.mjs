@@ -202,17 +202,28 @@ await test("with a model: it picks, code numbers; an off-catalogue reply is sent
   }
 });
 
-await test("a model's draft kept from the editor is marked AI-drafted, and an edit keeps the mark; a rolled one is not marked", async () => {
+await test("a model's draft kept from the editor carries the drafted-by-a-model provenance every AI entry carries, and an edit keeps it; a rolled one is made here", async () => {
   const rolled = await call(draftRoute, "POST", { mode: "roll", cr: 1 }, params);
   const sent = (draft) => ({ name: draft.name, ...draft.stats, extraDamagePerRound: draft.extraDamagePerRound });
-  const kept = await call(bestiary, "POST", { from: "draft", draft: sent(rolled.json.draft), desc: rolled.json.desc, aiDrafted: true }, params);
+  // What DmBestiaryPanel sends for a draft a model wrote (show(..., drafted)).
+  const kept = await call(bestiary, "POST", { from: "draft", draft: sent(rolled.json.draft), desc: rolled.json.desc, provenance: { origin: "drafted", ai: true } }, params);
   assert.equal(kept.status, 201, JSON.stringify(kept.json));
   assert.equal(kept.json.monster.aiDrafted, true);
-  const edited = await call(monsterRoute, "PATCH", { draft: { ...sent(kept.json.monster.draft), name: "Renamed Thing" }, desc: "changed" }, { ...params, monsterId: kept.json.monster.id });
+  assert.deepEqual(kept.json.monster.provenance, { origin: "drafted", ai: true });
+  // The editor's later save sends the credit it shows, never the model's part:
+  // the stored provenance keeps it (src/lib/provenance/provenance-logic.ts mergeProvenance).
+  const edited = await call(monsterRoute, "PATCH", { draft: { ...sent(kept.json.monster.draft), name: "Renamed Thing" }, desc: "changed", provenance: { origin: "made", source: "My notes" } }, { ...params, monsterId: kept.json.monster.id });
   assert.equal(edited.status, 200, JSON.stringify(edited.json));
   assert.equal(edited.json.monster.aiDrafted, true);
+  assert.equal(edited.json.monster.provenance.origin, "drafted");
+  assert.equal(edited.json.monster.provenance.ai, true);
+  assert.equal(edited.json.monster.provenance.source, "My notes");
   const plain = await call(bestiary, "POST", { from: "draft", draft: sent(rolled.json.draft), desc: "" }, params);
   assert.equal(plain.json.monster.aiDrafted, undefined);
+  assert.equal(plain.json.monster.provenance.origin, "made");
+  // The old separate mark is gone: a body's aiDrafted is not read.
+  const old = await call(bestiary, "POST", { from: "draft", draft: sent(rolled.json.draft), desc: "", aiDrafted: true }, params);
+  assert.equal(old.json.monster.aiDrafted, undefined);
 });
 
 await test("the host says it drafts, so an older one hides the panel", () => {

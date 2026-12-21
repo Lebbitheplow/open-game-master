@@ -3,7 +3,7 @@
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 import { AiDraftChip } from "@/components/AiDraftChip";
-import { isAiDrafted } from "@/lib/agents/ai-draft-logic";
+import { aiWrote } from "@/lib/provenance/provenance-logic";
 import { forgetSpellPools } from "@/components/sheet/spell-pool-cache";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
@@ -536,7 +536,7 @@ export function HomebrewPanel({
               <span className="flex min-w-0 flex-1 flex-col gap-1">
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                   <span className="font-display tracking-wide text-amber-50">{entry.name}</span>
-                  {isAiDrafted(entry.data) ? <AiDraftChip /> : null}
+                  {aiWrote(entry.data) ? <AiDraftChip /> : null}
                 </span>
                 {under && !group.title ? <VariantTag of={under} /> : null}
                 <span className="line-clamp-1 text-[11px] text-stone-400">{describeHomebrew(entry.kind, entry.data)}</span>

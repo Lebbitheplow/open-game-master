@@ -191,10 +191,10 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
       ...IDENTITY,
       created_by_user_id: "the importer",
       drawn_json: "what was drawn is the source table's play",
-      // The mark says the GM's own AI client drafted the rows in this server's
-      // workshop (src/lib/agents/ai-draft-logic.ts); whoever opens a bundle
+      // Where the rows came from in this server's workshop
+      // (src/lib/provenance/provenance-logic.ts); whoever opens a bundle
       // reviews what it brings either way.
-      ai_drafted: "the source server's note of who drafted it, not part of the table",
+      provenance: "the source server's note of where the rows came from, not part of the table",
     },
   },
   factions: {

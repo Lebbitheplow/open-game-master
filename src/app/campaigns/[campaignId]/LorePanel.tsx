@@ -23,6 +23,8 @@ import { LoreLenses } from "@/app/workshop/lore/LoreLenses";
 import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 import { refOf } from "@/lib/worldforge/model";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import { taggedProvenance } from "@/lib/provenance/provenance-logic";
 
 // World lore builder: the lead's world bible. Entries feed the DM prompt
 // (pinned always, the rest retrieved by relevance) and the search_lore
@@ -149,6 +151,7 @@ export function LorePanel({
   useOpenOnArrival(openId, loaded ? entries : null, (entry) => (steersStory ? startEdit(entry) : setReadingId(entry.id)));
   // In the workshop, an editor with changes is asked about before leaving.
   const openEntry = editingId ? entries.find((entry) => entry.id === editingId) ?? null : null;
+  const openProvenance = taggedProvenance(openEntry?.tags);
   // The PDF the open entry has saved (not the draft's): the one the editor
   // may read again for the rules search.
   const savedAttachment = openEntry?.attachmentPath ?? "";
@@ -394,6 +397,9 @@ export function LorePanel({
   // differs.
   const editorForm = (
     <>
+      {/* A model's draft says so in the line every entry's origin takes
+          (ProvenanceLine.tsx): a lore entry keeps it as its ai-draft tag. */}
+      {openProvenance ? <ProvenanceLine provenance={openProvenance} /> : null}
       {editingId ? (
         <SharedRecordNotices
           shared={shared}

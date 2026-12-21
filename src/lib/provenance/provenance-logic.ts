@@ -16,6 +16,8 @@
 // `importedProvenance` or `convertedProvenance`, put it on an entry's data
 // with `withProvenance`, and read any entry's back with `provenanceOf`. Pure.
 
+import { textKey } from "../language/text-logic.ts";
+
 export const PROVENANCE_ORIGINS = ["made", "copied", "imported", "converted", "drafted"] as const;
 export type ProvenanceOrigin = (typeof PROVENANCE_ORIGINS)[number];
 
@@ -182,8 +184,32 @@ export function convertedProvenance(input: { format: string; file?: string; at?:
   return readProvenance({ origin: "converted", licence: "unknown", ...input }) ?? { origin: "converted", licence: "unknown" };
 }
 
-export function draftedProvenance(): Provenance {
-  return { origin: "drafted", ai: true };
+// Drafted by a model: the workshop's own (a creature drafted from an idea,
+// a world outline's monster, a session's proposals) with nothing more to
+// say, or a GM's own AI client over MCP, which names itself and the time
+// (src/lib/agents/authoring-tools.ts).
+export function draftedProvenance(input: { source?: string; at?: string } = {}): Provenance {
+  return readProvenance({ origin: "drafted", ai: true, ...input }) ?? { origin: "drafted", ai: true };
+}
+
+// Records with no data object of their own (a lore entry, a WorldForge
+// entry) say a model drafted them with this tag, which they already keep,
+// show, search and carry in a bundle; `taggedProvenance` reads it back as
+// the same drafted provenance a homebrew entry stores, so one line
+// (src/app/workshop/ProvenanceLine.tsx) shows both.
+export const AI_DRAFT_TAG = "ai-draft";
+
+export function withAiTag(tags: readonly string[]): string[] {
+  return tags.some((tag) => textKey(tag) === textKey(AI_DRAFT_TAG)) ? [...tags] : [...tags, AI_DRAFT_TAG];
+}
+
+export function taggedProvenance(tags: readonly string[] | null | undefined): Provenance | null {
+  return (tags ?? []).some((tag) => textKey(tag) === textKey(AI_DRAFT_TAG)) ? draftedProvenance() : null;
+}
+
+// Whether a model wrote any part of an entry, from its data.
+export function aiWrote(data: Record<string, unknown> | null | undefined): boolean {
+  return provenanceOf(data)?.ai === true;
 }
 
 // The same provenance, saying a model wrote part of it.

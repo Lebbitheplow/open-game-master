@@ -1,4 +1,3 @@
-import { withAiMark } from "@/lib/agents/ai-draft-logic";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { archiveHomebrew, deleteHomebrew, getHomebrew, markHomebrewEditor, restoreHomebrew } from "@/lib/db/homebrew";
 import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
@@ -105,9 +104,10 @@ export async function PATCH(
     if ("error" in normalized) {
       return Response.json({ error: normalized.error }, { status: 400 });
     }
-    // A draft from the GM's own AI client marks the entry for good; a save
-    // from the editor keeps an earlier mark (src/lib/db/homebrew.ts).
-    data = withAiMark(normalized.data as Record<string, unknown>, (parsed.data.data as { provenance?: unknown } | undefined)?.provenance) as typeof normalized.data;
+    // The normalizer keeps the provenance a save sends (a model's draft, the
+    // editor's credit); the save merges it with the stored one, which keeps
+    // a model's part for good (src/lib/db/homebrew.ts).
+    data = normalized.data;
   }
   // A new name is carried to the sheets, entries and tables that held the
   // old one (src/lib/db/homebrew-rename.ts), so a renamed subclass keeps its

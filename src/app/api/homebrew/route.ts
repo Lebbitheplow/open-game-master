@@ -1,4 +1,3 @@
-import { withAiMark } from "@/lib/agents/ai-draft-logic";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { createHomebrew, listHomebrew, markHomebrewEditor } from "@/lib/db/homebrew";
 import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
@@ -90,10 +89,9 @@ export async function POST(request: Request) {
     return Response.json({ error: normalized.error }, { status: 400 });
   }
   // Where it came from: what the maker declared (an import, a duplicate's
-  // inherited chain), a catalog copy's source, else made here. A draft from
-  // the GM's own AI client carries its mark through the normalizer, which
-  // keeps only the fields it knows (ai-draft-logic.ts).
-  const data = withAiMark(normalized.data as Record<string, unknown>, (parsed.data.data as { provenance?: unknown }).provenance) as typeof normalized.data;
+  // inherited chain, a model's draft from the GM's own AI client), a catalog
+  // copy's source, else made here.
+  const data = normalized.data;
   const made = createHomebrew(shelf, { ...parsed.data, data }, { provenance: provenanceForCreate(data) });
   markHomebrewEditor(made.id, user.id);
   const entry = { ...made, updatedBy: user.id };

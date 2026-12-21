@@ -216,9 +216,16 @@ await test("applying the ticked proposals, edited, writes them through the world
   assert.ok(!("error" in outcome), JSON.stringify(outcome));
   const entities = worldView(campaignId).entities;
   assert.ok(entities.some((entity) => entity.name === "Sela Marrow of the Gate"), "the edited name was kept");
+  // A model's proposal is drafted by a model, said the way a WorldForge
+  // entry keeps it: the ai-draft tag, read back as the one drafted provenance.
+  const { taggedProvenance } = await import("../src/lib/provenance/provenance-logic.ts");
+  const sela = entities.find((entity) => entity.name === "Sela Marrow of the Gate");
+  assert.ok(sela.tags.includes("ai-draft"), JSON.stringify(sela.tags));
+  assert.deepEqual(taggedProvenance(sela.tags), { origin: "drafted", ai: true });
   const ivoNow = entities.find((entity) => entity.name === "Captain Ivo");
   assert.match(ivoNow.entry.article, /From session 1: He owes Sela a debt he cannot pay\./);
   assert.equal(ivoNow.tagline, "Keeps the sea wall.", "the GM's own words stay");
+  assert.ok(!ivoNow.tags.includes("ai-draft"), "a note added to the GM's own entry leaves its tags alone");
   const { doc } = worldView(campaignId);
   assert.equal(doc.secrets.find((secret) => secret.id === "sec1").partyKnows, true);
   const party = getParty(campaignId);

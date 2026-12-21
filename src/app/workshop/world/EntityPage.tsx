@@ -30,6 +30,8 @@ import { readWrite } from "@/lib/load-state";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { worldHandoutOf } from "@/lib/book/card-logic";
 import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import { taggedProvenance } from "@/lib/provenance/provenance-logic";
 
 // One entry, read: its picture and names, what the table plays with, its
 // article with every other entry it names linked, its type's fields, its
@@ -99,6 +101,7 @@ export function EntityPage({
   const share = useWorkshopShare();
   const hold = useEditingHold("world", entity.ref, editing);
   const lastEdit = share?.shared ? world.edits?.[entity.ref] : undefined;
+  const drafted = taggedProvenance(entity.tags);
   // Paint's jobs for this entry, kept on the server (PaintJobs.tsx): a
   // picture on its way, waiting for a decision or failed is still there
   // after a reload.
@@ -249,6 +252,10 @@ export function EntityPage({
           {folders.length ? <p className="text-[11px] text-stone-500">{folders.map((folder) => folder.name).join(" / ")}</p> : null}
           {lifeLine ? <p className="text-xs text-stone-400">{lifeLine}</p> : null}
           {lastEdit ? <LastEdited name={lastEdit.username} at={lastEdit.at} /> : null}
+          {/* A model's draft (the GM's own AI client, a session's proposals)
+              says so in the line every entry's origin takes: a WorldForge
+              entry keeps it as its ai-draft tag. */}
+          {drafted ? <ProvenanceLine provenance={drafted} className="mt-1" /> : null}
         </div>
         <div className="flex basis-full flex-wrap gap-1.5 @lg:basis-auto">
           <KitButton tone="small" onClick={() => setEditing(true)} data-tour="world-edit">

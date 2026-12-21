@@ -27,6 +27,7 @@ import { TableRows, type RollResult } from "@/app/workshop/tables/TableRows";
 import { SpreadsheetImport } from "@/app/workshop/tables/SpreadsheetImport";
 import { TableEditorNotes } from "@/app/workshop/tables/TableEditorNotes";
 import { useT } from "@/lib/locale";
+import { draftedProvenance } from "@/lib/provenance/provenance-logic";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 import { tableStarterRows } from "@/lib/workshop/starters/saved-logic";
@@ -70,6 +71,9 @@ export function DmTablesPanel({
   const [editorOpen, setEditorOpen] = useState(false);
   // Draw without replacement: a rumour heard once is not heard again.
   const [noReplacement, setNoReplacement] = useState(false);
+  // The rows in the box were drafted by the story model: the save records
+  // it, as every model-written entry does (src/lib/provenance/provenance-logic.ts).
+  const [modelRows, setModelRows] = useState(false);
   // Drafting rows is the story model's job; a server without one offers the
   // paste box alone.
   const capabilities = useCapabilities();
@@ -121,6 +125,7 @@ export function DmTablesPanel({
         return;
       }
       setText(data.text ?? "");
+      setModelRows(true);
       if (!name.trim()) {
         setName(prompt.trim().slice(0, TABLE_NAME_MAX));
       }
@@ -148,7 +153,7 @@ export function DmTablesPanel({
         {
           method: editingId ? "PATCH" : "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name.trim(), text, noReplacement, ...(editingId ? shared.baseFields(over) : {}) }),
+          body: JSON.stringify({ name: name.trim(), text, noReplacement, ...(modelRows ? { provenance: draftedProvenance() } : {}), ...(editingId ? shared.baseFields(over) : {}) }),
         },
       );
       if (await shared.clashed(response)) return;
@@ -161,6 +166,7 @@ export function DmTablesPanel({
       setText("");
       setPrompt("");
       setNoReplacement(false);
+      setModelRows(false);
       setEditingId("");
       setEditorOpen(false);
       await load();
@@ -248,6 +254,7 @@ export function DmTablesPanel({
 
   function open(table: RollTable | null) {
     setError("");
+    setModelRows(false);
     if (table) {
       setEditingId(table.id);
       setName(table.name);

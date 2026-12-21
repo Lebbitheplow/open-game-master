@@ -10,6 +10,7 @@ import { ask } from "@/lib/dm/world-ai";
 import { handleAdjustReputation } from "@/lib/dm/faction-tools";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { rowHash } from "@/lib/worldforge/ops";
+import { AI_DRAFT_TAG } from "@/lib/provenance/provenance-logic";
 import { parseRef } from "@/lib/worldforge/model";
 import {
   CHUNKS_MAX,
@@ -139,7 +140,11 @@ export function applyProposals(campaign: Campaign, sessionNumber: number, edits:
   const links = picked.filter((proposal) => proposal.kind === "link");
   if (news.length || links.length) {
     const forged = applyForge(campaign.id, {
-      entities: news.map((proposal) => (proposal.kind === "new" ? { key: proposal.id, name: proposal.name, typeId: proposal.typeId, summary: proposal.summary, aliases: [], hiddenTruth: "" } : null)),
+      // One a model proposed carries the ai-draft tag, the drafted-by-a-model
+      // provenance a record with no data of its own keeps
+      // (src/lib/provenance/provenance-logic.ts); one read from the names
+      // alone, with no model, is the GM's own pick.
+      entities: news.map((proposal) => (proposal.kind === "new" ? { key: proposal.id, name: proposal.name, typeId: proposal.typeId, summary: proposal.summary, aliases: [], hiddenTruth: "", tags: proposal.source === "model" ? [AI_DRAFT_TAG] : [] } : null)),
       links: links.map((proposal) => {
         if (proposal.kind !== "link") return null;
         const end = (ref: string) => {

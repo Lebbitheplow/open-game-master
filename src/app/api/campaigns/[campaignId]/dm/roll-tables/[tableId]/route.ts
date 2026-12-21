@@ -24,8 +24,10 @@ const patchSchema = z.object({
   // Draw without replacement, and forget what has been drawn so far.
   noReplacement: z.boolean().optional(),
   reset: z.boolean().optional(),
-  // Sent by the GM's own AI client (src/lib/agents/authoring-tools.ts).
-  aiDrafted: z.literal(true).optional(),
+  // Where the rows came from (src/lib/provenance/provenance-logic.ts): the
+  // table editor's model or the GM's own AI client over MCP. Read through
+  // its schema; a save that sends none keeps the stored one.
+  provenance: z.unknown().optional(),
 });
 
 export async function PATCH(
@@ -86,7 +88,7 @@ export async function PATCH(
     entries,
     noReplacement: parsed.data.noReplacement,
     resetDrawn: parsed.data.reset,
-    aiDrafted: parsed.data.aiDrafted,
+    ...(parsed.data.provenance === undefined ? {} : { provenance: parsed.data.provenance }),
   });
   if (updated && rewrite) recordSaved(campaignId, "table", tableId, context.user.id);
   return Response.json({ table: updated });

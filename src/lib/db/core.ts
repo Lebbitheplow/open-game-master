@@ -2427,9 +2427,10 @@ function ensureSchema(db: SqliteDatabase) {
   addColumns("roll_tables", [
     ["drawn_json", `TEXT NOT NULL DEFAULT '[]'`],
     ["no_replacement", `INTEGER NOT NULL DEFAULT 0`],
-    // Drafted by the GM's own AI client over MCP (src/lib/agents/ai-draft-logic.ts).
-    // Set once and never cleared, so the table says so for good.
-    ["ai_drafted", `INTEGER NOT NULL DEFAULT 0`],
+    // Where the rows came from, as a homebrew entry keeps it
+    // (src/lib/provenance/provenance-logic.ts): JSON, '' for a table written
+    // here. A model's part is never cleared (src/lib/db/roll-tables.ts).
+    ["provenance", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   // The scene layer (docs/workshop-parity-audit.md phase 13): labels on

@@ -30,7 +30,7 @@ const { getRollTable } = await import("../src/lib/db/roll-tables.ts");
 const { getLoreEntry } = await import("../src/lib/db/lore.ts");
 const { worldView } = await import("../src/lib/db/world-forge.ts");
 const logic = await import("../src/lib/agents/authoring-logic.ts");
-const marks = await import("../src/lib/agents/ai-draft-logic.ts");
+const marks = await import("../src/lib/provenance/provenance-logic.ts");
 
 // The routes the tools reach, by the path they answer.
 const ROUTES = [
@@ -175,6 +175,9 @@ try {
     const first = await run("odm_draft_roll_table", { workshopId: workshop.id, name: "Wrecks", rows: "1-2. Driftwood\n3. @table: Cargo (1d4 times)\n4. [[1d6]] gulls" });
     assert.equal(first.isError, false, first.text);
     assert.equal(getRollTable(first.json.saved.id).aiDrafted, true);
+    // The one provenance every model-written entry carries, naming the client.
+    assert.equal(getRollTable(first.json.saved.id).provenance.origin, "drafted");
+    assert.match(getRollTable(first.json.saved.id).provenance.source, /connected agent/);
     const loop = await run("odm_draft_roll_table", { workshopId: workshop.id, tableId: cargo.json.saved.id, name: "Cargo", rows: "1. @table: Wrecks" });
     assert.equal(loop.isError, true);
     assert.equal(loop.json.retry, true);
@@ -342,14 +345,19 @@ try {
     globalThis.__odmAgentThrottle = new Map();
   });
 
-  await test("the words: refusals by kind, and the mark's own shape", () => {
+  await test("the words: refusals by kind, and the mark is the one provenance", () => {
     assert.equal(JSON.parse(logic.refusalText(400, JSON.stringify({ error: "Bad", field: "data.level" }))).field, "data.level");
     assert.equal(JSON.parse(logic.refusalText(404, "{}")).refused, "rules");
     assert.equal(JSON.parse(logic.refusalText(413, "{}")).refused, "limit");
-    assert.equal(marks.readAiDraftMark({ origin: "imported" }), null);
-    assert.deepEqual(marks.keepAiMark({ provenance: { origin: "drafted", ai: true } }, { desc: "x" }).provenance, { origin: "drafted", ai: true });
-    assert.deepEqual(marks.keepAiMark({ provenance: { origin: "drafted", ai: true } }, { provenance: { origin: "imported", format: "PDF" } }).provenance, { origin: "imported", format: "PDF", ai: true });
+    assert.deepEqual(marks.draftedProvenance({ source: "my agent (connected agent)", at: "2026-12-21T10:00:00.000Z" }), { origin: "drafted", source: "my agent (connected agent)", ai: true, at: "2026-12-21T10:00:00.000Z" });
+    assert.equal(marks.aiWrote({ provenance: { origin: "imported" } }), false);
+    // A save that sends none keeps the stored one; one that sends another
+    // keeps the model's part (src/lib/db/homebrew.ts, roll-tables.ts).
+    assert.deepEqual(marks.mergeProvenance({ origin: "drafted", ai: true }, null), { origin: "drafted", ai: true });
+    assert.equal(marks.mergeProvenance({ origin: "drafted", ai: true }, { origin: "imported", format: "PDF" }).ai, true);
     assert.deepEqual(marks.withAiTag(["AI-Draft"]), ["AI-Draft"]);
+    assert.deepEqual(marks.taggedProvenance(["bells", "ai-draft"]), { origin: "drafted", ai: true });
+    assert.equal(marks.taggedProvenance(["bells"]), null);
   });
 
   console.log(`test-mcp-authoring-tools: ${passed} passed`);

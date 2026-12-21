@@ -11,7 +11,9 @@
 // contract. What the tools add is three things the routes leave to a form:
 //   - scope: only a workshop the caller owns (workshopRefusal), checked on
 //     every call, before any route runs;
-//   - the AI-draft mark on whatever is saved (ai-draft-logic.ts), and the
+//   - the drafted-by-a-model provenance on whatever is saved
+//     (src/lib/provenance/provenance-logic.ts; the ai-draft tag on a lore or
+//     WorldForge entry, which keeps no data of its own), and the
 //     draft state the record has (a WorldForge entry is saved as a draft, a
 //     lore entry as the GM's alone), so nothing is published by a tool;
 //   - answers in the retry-or-refused words an agent acts on
@@ -38,7 +40,7 @@ import {
   worldTypeProblem,
   type RowRef,
 } from "@/lib/agents/authoring-catalog-logic";
-import { aiDraftMark, withAiTag } from "@/lib/agents/ai-draft-logic";
+import { draftedProvenance, withAiTag } from "@/lib/provenance/provenance-logic";
 import { refusalText, savedText, workshopRefusal, type DraftKind } from "@/lib/agents/authoring-logic";
 import type { ConnectionGrant } from "@/lib/agents/grants";
 import { WORLD_LORE_CATEGORIES } from "@/lib/dm/world-lore-logic";
@@ -98,7 +100,9 @@ function rowAnswers(userId: string, workshopId: string, drafting: string) {
   };
 }
 
-const mark = (grant: ConnectionGrant) => aiDraftMark(`${grant.name} (connected agent)`, new Date().toISOString());
+// The provenance every model-written entry carries (provenance-logic.ts),
+// naming the client and the time.
+const mark = (grant: ConnectionGrant) => draftedProvenance({ source: `${grant.name} (connected agent)`, at: new Date().toISOString() });
 
 // The two answers every authoring tool gives: what was saved, or why not.
 function answers(kind: DraftKind | ((args: Args) => DraftKind), updating: (args: Args) => boolean) {
@@ -211,7 +215,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       ),
     ),
     path: (a) => `/api/campaigns/${seg(a.workshopId)}/dm/roll-tables${a.tableId ? `/${seg(a.tableId)}` : ""}`,
-    body: (a) => ({ name: a.name, text: a.rows, ...pick(a, ["noReplacement"]), aiDrafted: true }),
+    body: (a, grant) => ({ name: a.name, text: a.rows, ...pick(a, ["noReplacement"]), provenance: mark(grant) }),
     ...answers("table", (a) => Boolean(a.tableId)),
   },
   {

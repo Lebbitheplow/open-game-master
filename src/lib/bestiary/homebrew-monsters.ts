@@ -1,4 +1,3 @@
-import { isAiDrafted, withAiMark } from "@/lib/agents/ai-draft-logic";
 import { createHomebrew, deleteHomebrew, getHomebrew, listHomebrew, type HomebrewEntry, archiveHomebrew } from "@/lib/db/homebrew";
 import { updateHomebrewCarried, type RenameCarried } from "@/lib/db/homebrew-rename";
 import {
@@ -41,29 +40,21 @@ export type HomebrewMonster = {
   // Where it came from (src/lib/provenance/provenance-logic.ts), or absent
   // for a monster saved before that was kept.
   provenance?: Provenance;
-  // A model drafted it (the bestiary's "Draft a creature", or the GM's own
-  // AI client over MCP).
+  // A model wrote part of it (the bestiary's "Draft a creature", the GM's
+  // own AI client over MCP, a world outline): read from its provenance, for
+  // the list's chip.
   aiDrafted?: boolean;
 };
-
-// Where the AI-drafted mark lives on a monster's data: one key, the way a
-// library character keeps its ai_drafted column, until entries carry their
-// provenance, when this is the one line that changes.
-const aiDraftedOf = (data: Record<string, unknown>): boolean => data.aiDrafted === true;
-const aiDraftedMark = (on: boolean): Record<string, unknown> => (on ? { aiDrafted: true } : {});
 
 // What a save says of where the monster came from. Left out, the stored one
 // stays: an app older than this sends neither, and a save from it must not
 // cut a copy off from its original.
-// `provenance` is the mark a draft from the GM's own AI client carries
-// (src/lib/agents/ai-draft-logic.ts); a later save keeps it.
-export type MonsterHistory = { origin?: MonsterOrigin | null; adjust?: AdjustRecipe; provenance?: unknown };
+export type MonsterHistory = { origin?: MonsterOrigin | null; adjust?: AdjustRecipe };
 
-export function historyFrom(raw: { origin?: unknown; adjust?: unknown; provenance?: unknown }): MonsterHistory {
+export function historyFrom(raw: { origin?: unknown; adjust?: unknown }): MonsterHistory {
   return {
     ...(raw.origin === undefined ? {} : { origin: normalizeOrigin(raw.origin) }),
     ...(raw.adjust === undefined ? {} : { adjust: normalizeRecipe(raw.adjust) }),
-    ...(raw.provenance === undefined ? {} : { provenance: raw.provenance }),
   };
 }
 
@@ -89,7 +80,7 @@ function hydrate(entry: HomebrewEntry): HomebrewMonster {
     ...(entry.updatedBy ? { updatedBy: entry.updatedBy } : {}),
     ...(origin ? { origin, adjust: normalizeRecipe(entry.data.adjust) } : {}),
     ...(provenance ? { provenance } : {}),
-    ...(aiDraftedOf(entry.data) || isAiDrafted(entry.data) ? { aiDrafted: true } : {}),
+    ...(provenance?.ai ? { aiDrafted: true } : {}),
   };
 }
 
@@ -109,8 +100,9 @@ export function createHomebrewMonster(
   draft: MonsterDraft,
   desc: string,
   history: MonsterHistory = {},
+  // Where it came from (src/lib/provenance/provenance-logic.ts): made here,
+  // copied, pasted, or drafted by a model, whose part is never forgotten.
   provenance: Provenance | null = null,
-  marks: { aiDrafted?: boolean } = {},
 ): HomebrewMonster {
   return hydrate(
     createHomebrew(
@@ -118,7 +110,7 @@ export function createHomebrewMonster(
       {
         kind: "monster",
         name: draft.name,
-        data: withAiMark({ ...draftToData(draft, desc), ...historyData(history), ...aiDraftedMark(marks.aiDrafted === true) }, history.provenance),
+        data: { ...draftToData(draft, desc), ...historyData(history) },
       },
       { provenance: readProvenance(provenance) },
     ),
@@ -143,8 +135,8 @@ export function updateHomebrewMonster(
   }
   const updated = updateHomebrewCarried(userId, id, {
     name: draft.name,
-    // An edit keeps the mark: the creature was still drafted by a model.
-    data: withAiMark({ ...draftToData(draft, desc), ...historyData(history, existing.data), ...(provenance ? { provenance } : {}), ...aiDraftedMark(aiDraftedOf(existing.data)) }, history.provenance),
+    // A model's part stays through the edit (homebrew.ts mergeProvenance).
+    data: { ...draftToData(draft, desc), ...historyData(history, existing.data), ...(provenance ? { provenance } : {}) },
   });
   return updated ? { ...hydrate(updated.entry), carried: updated.carried } : null;
 }

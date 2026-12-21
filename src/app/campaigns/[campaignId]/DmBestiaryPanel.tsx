@@ -19,7 +19,7 @@ import { ExportDialog } from "@/app/workshop/export/ExportDialog";
 import { PasteStatBlock } from "@/app/workshop/paste/PasteStatBlock";
 import { parkPaste, takePaste } from "@/app/workshop/paste/handoff";
 import type { PastePreview } from "@/lib/paste-import/paste";
-import { withAi, type Provenance } from "@/lib/provenance/provenance-logic";
+import { draftedProvenance, withAi, type Provenance } from "@/lib/provenance/provenance-logic";
 import { LinkedEntries, linkedEntries, useOpenOnArrival } from "@/app/workshop/world/WorldEntryLink";
 import { MonsterBuildControls } from "@/app/workshop/bestiary/MonsterBuildControls";
 import { CreatureDraftPanel, type DraftedCreature } from "@/app/workshop/bestiary/CreatureDraftPanel";
@@ -84,8 +84,6 @@ export function DmBestiaryPanel({
   // "Draft a creature": a host from before it has no route for it.
   const draftOffer = hostOffers(capabilities, "creatureDraft");
   const [drafting, setDrafting] = useState(false);
-  // The editor holds a model's draft not kept yet: its first save marks it.
-  const [aiDraft, setAiDraft] = useState(false);
   const test = useTestFight(testFight && simOffer ? testFight.workshopId : null);
   const [testing, setTesting] = useState<Monster | null>(null);
   const [monsters, setMonsters] = useState<Monster[]>([]);
@@ -241,14 +239,17 @@ export function DmBestiaryPanel({
 
   useOpenOnArrival(openOnArrival, loaded ? monsters : null, open);
 
+  // `drafted`: a model's draft not kept yet ("Draft a creature"), which its
+  // first save keeps as drafted by a model, the same provenance every other
+  // model-written entry carries (src/lib/provenance/provenance-logic.ts).
   function show(id: string | null, next: { draft: MonsterDraft; desc: string; readout: MonsterReadout; provenance?: Provenance | null }, nextPast: MonsterPast, drafted = false) {
-    setAiDraft(drafted);
+    const from = next.provenance ?? (drafted ? draftedProvenance() : null);
     setOpenId(id);
     setFresh(id === null);
     setDraft(next.draft);
     setDesc(next.desc);
-    setProvenance(next.provenance ?? null);
-    setOpened({ draft: next.draft, desc: next.desc, provenance: next.provenance ?? null });
+    setProvenance(from);
+    setOpened({ draft: next.draft, desc: next.desc, provenance: from });
     setReadout(next.readout);
     setPast(nextPast);
     setError("");
@@ -366,7 +367,6 @@ export function DmBestiaryPanel({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...(fresh ? { from: "draft" } : {}),
-          ...(fresh && aiDraft ? { aiDrafted: true } : {}),
           ...past,
           draft: { name: draft.name, ...draft.stats, extraDamagePerRound: draft.extraDamagePerRound },
           desc,
@@ -392,7 +392,6 @@ export function DmBestiaryPanel({
       setBase(saved.updatedAt);
       setOpenId(saved.id);
       setFresh(false);
-      setAiDraft(false);
       setReadout(saved.readout);
       // An edit made while the save was on its way is the author's newest
       // word, so only an untouched form takes the server's copy.

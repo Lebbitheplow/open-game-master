@@ -167,11 +167,10 @@ const bodySchema = z.union([
     origin: z.unknown().optional(),
     adjust: z.unknown().optional(),
     // Where it came from (src/lib/provenance/provenance-logic.ts): a pasted
-    // block's import, a copy's inherited one. Read through its schema; left
+    // block's import, a copy's inherited one, a model's draft ("Draft a
+    // creature", or the GM's own AI client over MCP). Read through its schema; left
     // out, the monster was made here.
     provenance: z.unknown().optional(),
-    // Drafted by a model ("Draft a creature"): kept on the entry as a mark.
-    aiDrafted: z.boolean().optional(),
   }),
 ]);
 
@@ -248,7 +247,7 @@ export async function POST(
     return Response.json({ error: checked.error }, { status: 400 });
   }
   return Response.json(
-    { monster: madeBy(context.user.id, createHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), checked.draft, body.desc, historyFrom(body), readProvenance(body.provenance) ?? madeHere(), { aiDrafted: body.aiDrafted })) },
+    { monster: madeBy(context.user.id, createHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), checked.draft, body.desc, historyFrom(body), readProvenance(body.provenance) ?? madeHere())) },
     { status: 201 },
   );
 }
