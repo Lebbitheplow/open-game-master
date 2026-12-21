@@ -61,3 +61,16 @@ export function actionPriceShort(sheet: CharacterSheet, held: HeldAction, price:
   }
   return null;
 }
+
+// The workshop counters a held action spends one use of: their own card would
+// say "the GM reads its words" for uses the action cards already spend
+// (src/lib/battlemap/hand-spells.ts featureCards leaves them out).
+export function countersSpentByActions(sheet: CharacterSheet, held: readonly HeldAction[]): Set<string> {
+  const out = new Set<string>();
+  for (const entry of held) {
+    if (entry.action.cost.kind !== "use" || entry.item) continue;
+    const price = actionPrice(sheet, entry);
+    if ("kind" in price && price.kind === "counter") out.add(price.id);
+  }
+  return out;
+}

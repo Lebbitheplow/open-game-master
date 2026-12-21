@@ -2,6 +2,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { checkFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
+import creatureNames from "@/lib/srd/srd-creature-names.json";
 
 // Where each kind keeps its features' actions (src/lib/srd/feature-actions.ts),
 // checked at the one save door (gear.ts normalizeHomebrewData) after the
@@ -32,10 +33,38 @@ export function actionNameClash(actions: readonly FeatureAction[], spellNamed?: 
   return null;
 }
 
+// The creatures an action may summon: the bestiary's SRD stat blocks, which
+// the summon tools stand up (src/lib/srd/summon-forms.ts), by the names the
+// browser's pickers hold.
+export const SUMMONABLE: readonly string[] = [...creatureNames.beasts, ...creatureNames.others];
+const SUMMONABLE_KEYS = new Map(SUMMONABLE.map((name) => [textKey(name), name]));
+
 function checked(raw: unknown, where: string): { actions: FeatureAction[] } | { error: string } {
   const result = checkFeatureActions(raw);
   if ("error" in result) return { error: `${where}: ${result.error}` };
-  return { actions: result.ok };
+  const actions: FeatureAction[] = [];
+  for (const action of result.ok) {
+    const summon = action.steps.find((step) => step.kind === "summon");
+    if (summon && summon.kind === "summon") {
+      const named = SUMMONABLE_KEYS.get(textKey(summon.creature));
+      if (!named) return { error: `${where}: ${action.name} summons "${summon.creature}", which is no creature in the bestiary; pick one from the list.` };
+      actions.push({ ...action, steps: action.steps.map((step) => (step === summon ? { ...summon, creature: named } : step)) });
+    } else {
+      actions.push(action);
+    }
+  }
+  return { actions };
+}
+
+// An action that spends one of its feature's uses needs a feature with uses
+// (an item's: charges), or the table has nothing to count it with.
+function usesProblem(actions: readonly FeatureAction[], hasUses: boolean, where: string, item = false): string | null {
+  const spender = hasUses ? null : actions.find((action) => action.cost.kind === "use");
+  return spender
+    ? item
+      ? `${spender.name} spends a charge of ${where}, which has none: give the item charges, or pick another cost.`
+      : `${spender.name} spends a use of ${where}, which has no limited uses: give it uses under "Limited use", or pick another cost.`
+    : null;
 }
 
 const rowsOf = (raw: unknown): Raw[] => (Array.isArray(raw) ? raw.filter((row): row is Raw => Boolean(row) && typeof row === "object") : []);
@@ -53,6 +82,8 @@ function levelsWithActions(raw: Raw, data: Raw): Outcome {
       const source = from.find((entry) => textKey(String(entry.n ?? "")) === textKey(String(row.n ?? "")));
       const result = checked(source?.actions, String(row.n ?? "A feature"));
       if ("error" in result) return result;
+      const noUses = usesProblem(result.actions, Boolean(row.uses), String(row.n ?? "the feature"));
+      if (noUses) return { error: noUses };
       out.push(result.actions.length ? { ...row, actions: result.actions } : row);
     }
     levels[level] = out;
@@ -91,12 +122,16 @@ export function withFeatureActions(kind: HomebrewKind, raw: unknown, data: Raw):
     case "item": {
       const result = checked(source.actions, kind === "feat" ? "The feat" : "The item");
       if ("error" in result) return result;
+      const noUses = usesProblem(result.actions, Boolean(kind === "feat" ? data.uses : data.charges), kind === "feat" ? "the feat" : "the item", kind === "item");
+      if (noUses) return { error: noUses };
       out = { data: result.actions.length ? { ...data, actions: result.actions } : data };
       break;
     }
     case "background": {
       const result = data.feature ? checked(source.featureActions, String(data.feature)) : { actions: [] };
       if ("error" in result) return result;
+      const noUses = usesProblem(result.actions, Boolean(data.featureUses), String(data.feature ?? "the feature"));
+      if (noUses) return { error: noUses };
       out = { data: result.actions.length ? { ...data, featureActions: result.actions } : data };
       break;
     }
@@ -108,6 +143,9 @@ export function withFeatureActions(kind: HomebrewKind, raw: unknown, data: Raw):
         if (!trait || seen.has(textKey(trait))) continue;
         const result = checked(entry.actions, trait);
         if ("error" in result) return result;
+        const withUses = rowsOf(data.traitUses).some((held) => textKey(String(held.trait ?? "")) === textKey(trait));
+        const noUses = usesProblem(result.actions, withUses, trait);
+        if (noUses) return { error: noUses };
         if (result.actions.length) {
           seen.add(textKey(trait));
           traitActions.push({ trait, actions: result.actions });
@@ -127,6 +165,8 @@ export function withFeatureActions(kind: HomebrewKind, raw: unknown, data: Raw):
         const from = sent.find((entry) => (entry.id && entry.id === option.id) || textKey(String(entry.name ?? "")) === textKey(String(option.name ?? "")));
         const result = checked(from?.actions, String(option.name ?? "An option"));
         if ("error" in result) return result;
+        const noUses = usesProblem(result.actions, Boolean(option.uses), String(option.name ?? "the option"));
+        if (noUses) return { error: noUses };
         options.push(result.actions.length ? { ...option, actions: result.actions } : option);
       }
       out = { data: { ...data, options } };

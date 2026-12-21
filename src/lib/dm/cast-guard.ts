@@ -430,7 +430,8 @@ export function castSpell(
   // by any other tool it would spend its slot on nothing.
   // A spell they cannot cast is told so here, as use_reaction would (a cast
   // an item pays for aside), not sent there to hear it.
-  if (facts?.castingTime === "reaction" && via !== "reaction" && !input.storing) {
+  // A workshop reaction action is its own branch's to send there (below).
+  if (facts?.castingTime === "reaction" && via !== "reaction" && !input.storing && !heldActionNamed(sheet, name)) {
     const unheld = takeItemCast(sheet.id, name, { dryRun: true }) ? null : spellHeldProblem(sheet, spell, facts, { extras: subclassExtrasForTable(campaign.id, sheet.userId) });
     return unheld ?? { error: `${name} is cast as a reaction: use_reaction with feature "${name}" when its trigger happens; the server checks the trigger and applies it. Nothing was spent.`, retry: true };
   }

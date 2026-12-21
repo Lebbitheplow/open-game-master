@@ -27,6 +27,7 @@ import { canAct } from "@/lib/dm/can-act";
 import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldActionNumbers } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
+import { answeringReaction } from "@/lib/dm/feature-action-answering";
 
 export type ActionCastInput = { level?: number; dryRun?: boolean; via?: string };
 export type ActionCastHooks = {
@@ -49,6 +50,11 @@ export function castFeatureAction(
   hooks: ActionCastHooks,
 ): ToolResult {
   const { action } = held;
+  // A reaction is taken when its trigger comes, through use_reaction, which
+  // checks the trigger and spends the reaction (feature-action-reaction.ts).
+  if (action.activation === "reaction" && !answeringReaction(sheet.id, action.name)) {
+    return { error: `${action.name} is a reaction: use_reaction with feature "${action.name}" when its trigger comes; the server checks the trigger and applies it. Nothing was spent.`, retry: true };
+  }
   const encounter = getActiveEncounter(campaign.id);
   const inFight = Boolean(encounter && encounter.status === "active" && (encounter.kind ?? "fight") === "fight");
   // A minute or an hour is no part of a fight's turn: SRD 5.1's longer
@@ -59,11 +65,11 @@ export function castFeatureAction(
   // The turn: use_reaction already spent the reaction for one that answers
   // its trigger; out of a fight the user still has to be able to act.
   const turnPart = action.activation === "bonus" ? "bonus" : action.activation === "action" ? "action" : "none";
-  if (!inFight && input.via !== "reaction") {
+  if (!inFight && action.activation !== "reaction") {
     const able = canAct({ sheet, encounter: null, kind: turnPart === "none" ? "free" : turnPart });
     if (!able.ok) return toolError(able);
   }
-  const charge = input.via === "reaction" ? { commit: () => ({}) } : prepareActionCharge(campaign, sheet, action.name, turnPart);
+  const charge = action.activation === "reaction" ? { commit: () => ({}) } : prepareActionCharge(campaign, sheet, action.name, turnPart);
   if ("error" in charge) return charge;
 
   // The price, checked before anything is spent.

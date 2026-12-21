@@ -6,7 +6,8 @@ import { workshopClassId } from "@/lib/homebrew/class-data";
 import { resolvePoolGrants, workshopPoolDef } from "@/lib/srd/workshop-pools";
 import { normalizeSpellMech } from "@/lib/homebrew/gear";
 import { authoredActionNamed } from "@/lib/srd/workshop-actions";
-import { actionLevel, actionSpellData, type FeatureAction } from "@/lib/srd/feature-actions";
+import { actionLevel, actionSpellData, actionSummonSpell, type FeatureAction } from "@/lib/srd/feature-actions";
+import { registerActionSummon } from "@/lib/srd/summon-spells";
 import { describeAction } from "@/lib/srd/feature-action-words";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import { AUTHORED_DOCUMENT, servedSpellRows } from "@/lib/content/spell-overrides";
@@ -442,6 +443,10 @@ export function findSpellByName(name: string, authors?: string | string[]): Spel
 // the level of the slot it costs (0 for none), so nothing that keys a spell
 // by its school or its class list reads it as one.
 export function actionSpellEntry(action: FeatureAction): SpellEntry {
+  const summoning = actionSummonSpell(action);
+  if (summoning) {
+    registerActionSummon(summoning);
+  }
   return {
     slug: `action-${textKey(action.name).replace(/\s+/g, "-")}`,
     name: action.name,

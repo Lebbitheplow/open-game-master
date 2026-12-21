@@ -2,7 +2,8 @@ import { isValidExpression } from "@/lib/dice";
 import { bestRoll } from "@/lib/homebrew/item-uses";
 import { textKey } from "@/lib/language/text-logic";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
-import type { TriggerOn } from "@/lib/srd/trigger-table";
+import type { TriggerOn, TriggerSpec } from "@/lib/srd/trigger-table";
+import type { SummonSpell } from "@/lib/srd/summon-spells";
 
 // A workshop feature's actions (research report "Feature actions composed
 // from engine primitives"): a feat's "Searing Lash", a species trait's breath,
@@ -377,6 +378,13 @@ export function checkFeatureAction(raw: unknown, index = 0): Checked<FeatureActi
   const slotless = cost.ok.kind === "slot" ? steps : steps.map((step) => ("perSlot" in step && step.perSlot ? (({ perSlot: _drop, ...rest }) => rest)(step) as ActionStep : step));
   const problem = stepsProblem(where, slotless, target);
   if (problem) return { error: problem };
+  // A reaction answers the moment that called it, on one creature or its
+  // user: use_reaction resolves it through cast_at_enemy, pc_attack, heal or
+  // cast_buff (src/lib/dm/feature-action-reaction.ts), none of which lays an
+  // area or brings a creature off the user's turn.
+  if (activation === "reaction" && (target.kind === "area" || target.kind === "point" || slotless.some((step) => step.kind === "summon" || step.kind === "end_condition"))) {
+    return { error: `${where} is a reaction: it answers with one creature or on its user. Make the area, the summoning or the cure an action of its own.` };
+  }
   return { ok: { name, activation, ...(trigger ? { trigger } : {}), cost: cost.ok, range, target, steps: slotless } };
 }
 
@@ -542,5 +550,34 @@ export function actionSpellData(action: FeatureAction, desc: string): Record<str
     duration: "Instantaneous",
     mech: actionMech(action),
     featureAction: true,
+  };
+}
+
+// What a reaction action answers, as the trigger table holds a feature's
+// (trigger-table.ts TriggerSpec): the Hand deals its card while one is open,
+// and use_reaction refuses it while none is.
+export function actionTriggerSpec(action: FeatureAction): TriggerSpec | null {
+  if (action.activation !== "reaction" || !action.trigger) return null;
+  const row = ACTION_TRIGGERS[action.trigger];
+  return { on: [row.on], what: ACTION_TRIGGER_WHAT[action.trigger], ...(row.aimsAt ? { aimsAt: true } : {}) };
+}
+
+// The summoning an action makes, in the words the summon tools read
+// (summon-spells.ts SummonSpell): the one creature it names, so many of them,
+// for so long, acting together on a turn of their own. Null for an action
+// that summons nothing.
+export function actionSummonSpell(action: FeatureAction): SummonSpell | null {
+  const summon = stepOf(action, "summon");
+  if (!summon) return null;
+  return {
+    name: action.name,
+    school: "",
+    level: actionLevel(action),
+    concentration: false,
+    rounds: summon.rounds,
+    forms: [summon.creature],
+    countByForm: { [summon.creature]: summon.count },
+    initiative: "group",
+    note: `${action.name} brings ${summon.count === 1 ? "a" : summon.count} ${summon.creature}${summon.count === 1 ? "" : "s"} for ${summon.rounds} rounds.`,
   };
 }

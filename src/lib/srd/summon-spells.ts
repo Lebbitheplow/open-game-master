@@ -205,7 +205,18 @@ export function reassertsControl(spell: SummonSpell, variant: string | undefined
 
 export function summonSpellFor(spell: string): SummonSpell | null {
   const wanted = textKey(spell);
-  return SUMMON_SPELLS.find((entry) => textKey(entry.name) === wanted) ?? null;
+  return SUMMON_SPELLS.find((entry) => textKey(entry.name) === wanted) ?? actionSummons.get(wanted) ?? null;
+}
+
+// A workshop feature's action that summons (src/lib/srd/feature-actions.ts
+// actionSummonSpell), registered by the content layer as it answers the
+// action's name (src/lib/content/index.ts actionSpellEntry), which every
+// summoning path asks before it asks this: a table's own action is the one
+// just read. A published spell's name is never an action's.
+const actionSummons = new Map<string, SummonSpell>();
+
+export function registerActionSummon(spell: SummonSpell): void {
+  actionSummons.set(textKey(spell.name), spell);
 }
 
 

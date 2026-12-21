@@ -51,6 +51,7 @@ import { removeConditions } from "@/lib/dm/condition-logic";
 import { answerKey, answeredBy, attackerFoeId, cutBlow, freshLastHit, heaviestHit, heaviestRaw, hitIdOf, openHitAimed, openHits, plainOfReroll, reactedLate, rerollAttacker, withHitAim, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
 import type { RollAttacker } from "@/lib/db/rolls";
 import { opportunity, reactionSpell } from "@/lib/dm/reaction-spells";
+import { actionReaction } from "@/lib/dm/feature-action-reaction";
 import { mantleMove } from "@/lib/dm/ar-wbf-bard-mantle";
 import { reactionPatch, settleLastHit } from "@/lib/dm/reaction-refund";
 import { unseenRefusal } from "@/lib/dm/authored-saves";
@@ -786,6 +787,11 @@ function useReaction(
   const infused = infusionReaction(ctx);
   if (infused) {
     return infused;
+  }
+  // A workshop feature's reaction action (src/lib/dm/feature-action-reaction.ts).
+  const workshopAction = actionReaction(ctx);
+  if (workshopAction) {
+    return workshopAction;
   }
   // A reaction that is a spell is a cast: the caster must hold it and pay
   // its slot through the one guard (src/lib/dm/cast-guard.ts), which
