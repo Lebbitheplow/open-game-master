@@ -41,8 +41,10 @@ export default {
     const card = banner.locator("[data-last-session]");
     await eventually(() => card.count(), { timeoutMs: 20_000, label: "the Last session card" });
     check(/silver bell from the drowned chapel/.test(await card.textContent()), "the card says where the party left off");
-    const moving = await card.evaluate((element) => element.getAnimations().length + [...element.querySelectorAll("*")].reduce((sum, child) => sum + child.getAnimations().length, 0));
-    check(moving > 0, "the card moves in");
+    // The entrance has run by the time the card is found; what it is drawn
+    // with says it moves in (as 100-party-split.mjs reads its mark).
+    const entrance = await card.evaluate((element) => getComputedStyle(element).animationName);
+    check(entrance && entrance !== "none", `the card moves in (${entrance})`);
     await untilStill(page);
     await t.shot("card");
     for (const theme of ["dark", "light"]) {
