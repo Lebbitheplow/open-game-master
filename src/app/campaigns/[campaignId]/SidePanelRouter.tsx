@@ -203,6 +203,9 @@ export type SidePanelRouterProps = {
   // Bumped when the GM's clues or clocks change (story_clues_updated,
   // story_clocks_updated), for the Secrets and Clocks sections.
   storyVersion?: number;
+  // Bumped on places_updated, news_updated and facts_updated (the living
+  // world): place states and the News read again.
+  livingVersion?: number;
   // Gates the Bonds sub-tab. This used to withhold a top-level tab inside
   // buildPanelTabs; Bonds is a Party section now, so the flag has to reach
   // this component instead.
@@ -292,6 +295,7 @@ export function SidePanelRouter({
   activeSheetId = "",
   questsVersion,
   storyVersion = 0,
+  livingVersion = 0,
   relationshipsEnabled,
   visible = true,
   onOpenTab,
@@ -684,6 +688,7 @@ export function SidePanelRouter({
             .join("|")}
           realmsKey={realmsVersion}
           regionVersions={regionVersions}
+          livingVersion={livingVersion}
         />
         <MapPanel
           campaignId={campaignId}
@@ -694,6 +699,7 @@ export function SidePanelRouter({
           scene={scene ?? null}
           inserts={theatreInserts}
           realmsKey={realmsVersion}
+          livingVersion={livingVersion}
         />
         {/* The Atlas maps the DM has shown to the party (WorldForge). */}
         <PartyAtlasPanel campaignId={campaignId} refreshKey={worldVersion} />
