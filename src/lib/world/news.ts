@@ -9,7 +9,7 @@ import { publishEphemeral } from "@/lib/events";
 import { placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
 import { hearPlaces } from "@/lib/world/place-changes";
-import { arrivalNewsLine, NEWS_FROM_ELSEWHERE, newsFeed, newsHeardOnArrival, type NewsFact, type NewsItem } from "@/lib/world/news-logic";
+import { arrivalNewsLine, NEWS_FROM_ELSEWHERE, newsFeed, newsHeardOnArrival, newsText, type NewsFact, type NewsItem } from "@/lib/world/news-logic";
 
 // Word around town, the rim (src/lib/world/news-logic.ts): what a seat's news
 // view reads, what an arrival lets the party hear, and the GM letting the
@@ -55,11 +55,15 @@ function announce(campaignId: string) {
 // latest pieces. One chronicle line says so, when there was anything.
 // `fromId` is where the party came from: a walk from the inn to the market
 // of the same town is no arrival, and hears nothing new.
-export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation, fromId: string | null): number {
+// Returns what the party heard, in the words the News shows, so move_party's
+// result can hand it to the storyteller the one time it is heard: as party
+// facts alone it waited for a later turn, and a live run's storyteller never
+// told the town's news even when a player asked the barkeep for it.
+export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation, fromId: string | null): string[] {
   const places = listLocations(campaign.id);
   const tree = placeTree(places);
   if (fromId && tree.topOf(fromId) === tree.topOf(location.id)) {
-    return 0;
+    return [];
   }
   const top = places.find((place) => place.id === tree.topOf(location.id)) ?? location;
   const parts = tree.descendantsOf(top.id).flatMap((id) => places.find((place) => place.id === id) ?? []);
@@ -76,7 +80,7 @@ export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation
     tableNote(campaign, arrivalNewsLine(top.name, heard.length), "cue-bell");
     announce(campaign.id);
   }
-  return heard.length;
+  return facts.filter((fact) => heard.includes(fact.id)).map((fact) => newsText(fact.fact).slice(0, 240));
 }
 
 // The GM lets the party hear one piece of news. Refused for anything that is

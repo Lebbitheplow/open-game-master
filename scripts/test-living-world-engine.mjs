@@ -161,7 +161,11 @@ await test("arriving in a town hears its news and the latest from elsewhere, wit
   const before = listMessages(table.id).length;
   const arrived = upsertCurrentLocation({ campaignId: table.id, name: "Fairhaven" });
   const heard = hearNewsOnArrival(getCampaignById(table.id), arrived, millbrook.id);
-  assert.ok(heard >= 2, `heard ${heard}`);
+  assert.ok(heard.length >= 2, `heard ${heard.length}`);
+  // What was heard comes back in the News's own words, for move_party's
+  // result to hand the storyteller once.
+  assert.ok(heard.every((line) => !/^Off-screen/i.test(line)), heard.join(" | "));
+  assert.ok(heard.some((line) => /Greywater/.test(line)), heard.join(" | "));
   const record = getPlaceRecord(table.id, fairhaven.id);
   assert.equal(record.state.heard, true, "the party sees the town it walked into");
   const told = newsForSeat(table.id, false).map((item) => item.subject);
@@ -172,7 +176,7 @@ await test("arriving in a town hears its news and the latest from elsewhere, wit
   // A walk inside the same town is no arrival.
   const inn = upsertCurrentLocation({ campaignId: table.id, name: "Fairhaven Inn" });
   getDatabase().prepare(`UPDATE locations SET parent_name = 'Fairhaven' WHERE id = ?`).run(inn.id);
-  assert.equal(hearNewsOnArrival(getCampaignById(table.id), inn, arrived.id), 0);
+  assert.deepEqual(hearNewsOnArrival(getCampaignById(table.id), inn, arrived.id), []);
 });
 
 await test("arriving in the wild hears what happened there but no news from elsewhere", () => {
@@ -181,7 +185,7 @@ await test("arriving in the wild hears what happened there but no news from else
   changePlace(table.id, { locationId: ruins.id, kind: "abandoned", by: "gm" });
   changePlace(table.id, { locationId: millbrook.id, kind: "besieged", faction: ironHand.id, by: "gm" });
   const arrived = upsertCurrentLocation({ campaignId: table.id, name: "Old Watchtower" });
-  assert.equal(hearNewsOnArrival(getCampaignById(table.id), arrived, fairhaven.id), 1);
+  assert.equal(hearNewsOnArrival(getCampaignById(table.id), arrived, fairhaven.id).length, 1);
   assert.equal(getPlaceRecord(table.id, millbrook.id).state.heard, false);
 });
 

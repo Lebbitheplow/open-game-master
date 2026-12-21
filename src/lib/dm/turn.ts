@@ -5529,6 +5529,8 @@ export function handleLocationCall(
   // What the world simulation just wrote here, so the model narrates it
   // rather than asking generate_settlement for a place already peopled.
   let peopled: string | null = null;
+  // What the party heard walking in (src/lib/world/news.ts), told once here.
+  let heardNews: string[] = [];
   // The places this call made, and the one the party set out from, for
   // where a new place lands on the region map.
   const madeIds: string[] = [];
@@ -5666,7 +5668,7 @@ export function handleLocationCall(
     // where people live, hears the news (src/lib/world/news.ts). By code: the
     // storyteller reads what they heard as party facts, not from this call.
     if (movedToNewLocation && wholeParty && !cutTo) {
-      hearNewsOnArrival(campaign, location, previous?.id ?? null);
+      heardNews = hearNewsOnArrival(campaign, location, previous?.id ?? null);
     }
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.
@@ -5766,6 +5768,7 @@ export function handleLocationCall(
       filedNote +
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
+      (heardNews.length ? ` Word the party hears here, to tell in the scene: ${heardNews.join(" ")}` : "") +
       sceneNote,
     // Consumed by advance() as the chapter-break and inline-map signals,
     // then stripped before the result reaches the model.
