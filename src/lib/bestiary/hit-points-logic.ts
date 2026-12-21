@@ -39,9 +39,9 @@ const averageOf = (dice: HitDice) => (dice.count * (dice.sides + 1)) / 2 + dice.
 // build it from, its size's die with its Constitution modifier on each ("A
 // monster's Constitution modifier also affects the number of hit points it
 // has. Its Constitution modifier is multiplied by the number of Hit Dice it
-// possesses"), as many as come nearest its hit points. The bundled SRD
-// table and a monster made by hand keep hit points and no dice; a block
-// with no size is Medium, as everywhere else, and one with no scores has a
+// possesses"), as many as come nearest its hit points. A monster made by
+// hand from nothing keeps hit points and no dice; a block with no size is
+// Medium, as everywhere else, and one with no scores has a
 // modifier of 0.
 export function hitDiceOf(block: HitPointBlock): HitDice {
   const printed = readHitDice(block.hitDice);

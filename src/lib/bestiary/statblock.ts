@@ -73,8 +73,8 @@ export type EnemyStats = {
   maxHp: number;
   // The dice the book prints beside the hit points ("2d6", "17d10+55"), which
   // each copy rolls when it enters a fight (hit-points-logic.ts). Absent on
-  // the bundled SRD table's blocks, monsters made by hand and old snapshots,
-  // whose dice are worked out from their size.
+  // monsters made by hand from nothing and on old snapshots, whose dice are
+  // worked out from their size.
   hitDice?: string;
   dexMod: number;
   // Saving-throw modifiers per ability. Optional: stat_json rows snapshotted

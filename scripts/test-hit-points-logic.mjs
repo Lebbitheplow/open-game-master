@@ -14,6 +14,7 @@ const { test, finish } = suite("test-hit-points-logic");
 const { readHitDice, hitDiceText, hitDiceOf, hitPointsFromRoll } = await import("../src/lib/bestiary/hit-points-logic.ts");
 const { parseMonster } = await import("../src/lib/bestiary/statblock.ts");
 const { SRD_CREATURES } = await import("../src/lib/srd/srd-creatures.ts");
+const { resolveMonster } = await import("../src/lib/bestiary/index.ts");
 
 await test("a printed run of dice is read, and anything else is not", () => {
   assert.deepEqual(readHitDice("2d6"), { count: 2, sides: 6, bonus: 0 });
@@ -80,22 +81,23 @@ await test("every SRD pack row's dice are read, and average what the row prints"
   }
 });
 
-await test("the dice worked out for the bundled SRD table average each creature's own hit points", () => {
-  // The table keeps hit points and no dice. Worked out from size and
-  // Constitution, most creatures get the dice their book prints; the rest
-  // are scaled, so every one still averages its own number.
-  let exact = 0;
+await test("the bundled SRD table keeps each creature's printed dice, and they reach its block", () => {
+  // A server with no content pack fields these blocks. Worked out from size
+  // and Constitution instead, all but two would come to the same dice (the
+  // horned devil's corrected block and the reef shark's "4d8+1"); the table
+  // keeps what the SRD prints, so the rule for a block with no dice is left
+  // to monsters made by hand.
   for (const creature of SRD_CREATURES) {
-    const block = { maxHp: creature.hp, size: creature.size, abilities: creature.abilities };
-    const dice = hitDiceOf(block);
+    const dice = readHitDice(creature.hitDice);
+    assert.ok(dice, `${creature.slug}: ${creature.hitDice}`);
+    const block = { maxHp: creature.hp, hitDice: creature.hitDice, size: creature.size, abilities: creature.abilities };
+    assert.deepEqual(hitDiceOf(block), dice, creature.slug);
     const average = (dice.count * (dice.sides + 1)) / 2 + dice.bonus;
-    if (Math.floor(average) === creature.hp) {
-      exact += 1;
-    }
-    assert.equal(hitPointsFromRoll(block, Math.floor(average)) <= creature.hp, true, creature.slug);
-    assert.equal(hitPointsFromRoll(block, Math.ceil(average)) >= creature.hp, true, creature.slug);
+    // A group of them still averages the block's own hit points.
+    assert.ok(hitPointsFromRoll(block, Math.floor(average)) <= creature.hp, creature.slug);
+    assert.ok(hitPointsFromRoll(block, Math.ceil(average)) >= creature.hp, creature.slug);
   }
-  assert.ok(exact / SRD_CREATURES.length > 0.9, `${exact} of ${SRD_CREATURES.length} creatures get their printed dice`);
+  assert.equal(resolveMonster("goblin", {}).stats.hitDice, "2d6");
 });
 
 finish();
