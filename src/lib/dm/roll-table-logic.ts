@@ -9,8 +9,6 @@
 //
 // Pure and dependency-free so scripts/test-roll-tables.mjs can import it.
 
-import { textKey } from "../language/text-logic.ts";
-
 export type RollTableEntry = {
   // Inclusive range of die results this row covers.
   min: number;
@@ -248,8 +246,8 @@ export function remainingResults(entries: RollTableEntry[], drawn: number[]): nu
 // ---- nested tables ----
 //
 // A row that points at another table rolls it too, so "roll on Gems" is one
-// press. Depth is capped and a table that points at itself stops after one
-// pass, so a careless loop costs a line of output rather than the server.
+// press, and it can roll it several times (roll-table-nest-logic.ts, which
+// walks the chain and refuses a loop at save).
 
 export type RollStep = {
   table: string;
@@ -259,52 +257,3 @@ export type RollStep = {
 };
 
 export const MAX_NESTED_ROLLS = 4;
-
-// Follows table references from a first result. `roll` is the die roller,
-// so the server can hand in its real dice and a test a fixed one.
-export function followTableRefs(
-  first: RollStep,
-  tables: Array<{ name: string; entries: RollTableEntry[] }>,
-  roll: (sides: number) => number,
-): RollStep[] {
-  const chain: RollStep[] = [first];
-  const visited = new Set<string>([textKey(first.table)]);
-  let current = first;
-  while (chain.length < MAX_NESTED_ROLLS + 1) {
-    const ref = current.entry?.ref;
-    if (!ref || ref.kind !== "table") {
-      break;
-    }
-    const wanted = textKey(ref.name);
-    const next = tables.find((table) => textKey(table.name) === wanted);
-    if (!next || visited.has(wanted)) {
-      chain.push({ table: ref.name, die: 0, total: 0, entry: null });
-      break;
-    }
-    visited.add(wanted);
-    const die = dieForTable(next.entries);
-    if (die < 1) {
-      chain.push({ table: next.name, die: 0, total: 0, entry: null });
-      break;
-    }
-    const total = roll(die);
-    current = { table: next.name, die, total, entry: entryForRoll(next.entries, total) };
-    chain.push(current);
-  }
-  return chain;
-}
-
-// One line per step, for the DM's readout.
-export function describeRollChain(chain: RollStep[]): string[] {
-  return chain.map((step) => {
-    if (!step.die) {
-      return `${step.table}: no such table to roll on.`;
-    }
-    const said = step.entry
-      ? step.entry.ref && step.entry.ref.kind !== "table"
-        ? `${step.entry.ref.kind}: ${step.entry.ref.name}`
-        : step.entry.text
-      : "nothing; that result is not on the table.";
-    return `${step.table} (d${step.die}: ${step.total}): ${said}`;
-  });
-}

@@ -3,9 +3,11 @@ import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import {
   deleteRollTable,
   getRollTable,
+  listRollTables,
   tableNameTaken,
   updateRollTable,
 } from "@/lib/db/roll-tables";
+import { nestProblem } from "@/lib/dm/roll-table-nest-logic";
 import {
   parseRollTable,
   TABLE_MAX_ENTRIES,
@@ -56,6 +58,18 @@ export async function PATCH(
       : parseRollTable(parsed.data.text).slice(0, TABLE_MAX_ENTRIES);
   if (entries && !entries.length) {
     return Response.json({ error: "No rows found in that." }, { status: 400 });
+  }
+  // Checked as the table will be: its new name, its new rows, and the other
+  // tables, so a rename that closes a loop is refused as an edit that does.
+  if (entries || parsed.data.name) {
+    const loop = nestProblem(
+      parsed.data.name ?? table.name,
+      entries ?? table.entries,
+      listRollTables(campaignId).filter((other) => other.id !== tableId),
+    );
+    if (loop) {
+      return Response.json({ error: loop }, { status: 400 });
+    }
   }
   return Response.json({
     table: updateRollTable(tableId, {
