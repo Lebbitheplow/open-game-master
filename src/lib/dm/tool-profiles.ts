@@ -159,7 +159,7 @@ export const TOOL_GROUPS: Record<ToolGroupId, { summary: string; tools: readonly
     tools: ["roll_treasure", "damage_object", "travel", "pass_time", "set_weather", "show_title"],
   },
   explore: { summary: "downtime, lifestyles, lifting, diseases, madness, poisons", tools: ["lift", "set_lifestyle", "downtime", "afflict"] },
-  binder: { summary: "handouts and the quest log", tools: ["show_handout", "dismiss_handout", "set_quest", "tick_objective"] },
+  binder: { summary: "handouts, the quest log, clues and clocks", tools: ["show_handout", "dismiss_handout", "set_quest", "tick_objective", "story_mark"] },
   factions: { summary: "faction standing and notes", tools: ["adjust_reputation", "faction_note"] },
   // Buying and selling is purchase, in the exploring core (issue #471).
   shop: { summary: "opening a shop and haggling over its prices", tools: ["open_shop", "haggle"] },
@@ -287,7 +287,7 @@ const ENGLISH_INTENT: Array<[ToolGroupId, RegExp]> = [
   ["gear", /\b(drops?|dropping|draws?|drawing|sheathes?|unsheathes?|stows?|shield|picks? up|swap(?:s|ped|ping)?|switch(?:es|ed|ing)?|(?:un)?equip(?:s|ped|ping)?|wield(?:s|ed|ing)?|put(?:s|ting)? away|(?:take|takes|taking|took) out|(?:hand|give)(?:s|ed)? (?:it|him|her|them|over|my|the|his|their))\b/i],
   ["relationships", /\b(romance|kiss|flirt|court|befriend|friendship)\b/i],
   ["pets", /\b(familiar|pet|animal companion)\b/i],
-  ["binder", /\b(quest|quests|handout|map of|letter|journal)\b/i],
+  ["binder", /\b(quest|quests|handout|map of|letter|journal|clue|clues)\b/i],
   ["factions", /\b(faction|guild|reputation)\b/i],
   ["effects", /\b(curse|cursed|blessing|boon)\b/i],
   ["scenes", /\b(chase|heist|infiltrat\w*)\b/i],

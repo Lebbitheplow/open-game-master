@@ -312,6 +312,7 @@ import { disguiseNote } from "@/lib/dm/reveal-tools";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
 import { countPrepCards } from "@/lib/db/prep-cards";
+import { handleStoryMark, storyMarkTool, storyPrepHeld } from "@/lib/dm/story-tool";
 import { handleWriteCampaignNote, writeCampaignNoteTool } from "@/lib/dm/note-tools";
 import { buildTurnRetrieval, probeStoryWindow } from "@/lib/dm/context-retrieval";
 import { compactionEvicted, estimateTokens, promptWindowTokens, type ContextTrace } from "@/lib/dm/context-budget";
@@ -468,6 +469,7 @@ export const TURN_RUN_NAMES: ReadonlySet<string> = new Set<string>([
   "recall_story",
   "search_lore",
   "read_card",
+  "story_mark",
   "write_campaign_note",
   "send_whisper",
   ...CHECK_TOOL_NAMES,
@@ -2079,8 +2081,12 @@ function turnToolDefinitions(
     recordEventTool,
     ...(isStageEnabled(campaign.gameSettings.stages, "recall") ? [recallStoryTool] : []),
     searchLoreTool,
-    // Only a campaign with prep cards can answer it (issue #301).
-    ...(countPrepCards(campaign.id) ? [readCardTool] : []),
+    // Only a campaign with prep cards can answer it (issue #301), or one
+    // with the GM's clues and clocks, which it lists by name.
+    ...(countPrepCards(campaign.id) || storyPrepHeld(campaign.id) ? [readCardTool] : []),
+    // Clues, secrets and clocks are marked between fights, and only on a
+    // table that has any: the busiest table without them pays nothing.
+    ...(!inEncounter && storyPrepHeld(campaign.id) ? [storyMarkTool] : []),
     writeCampaignNoteTool,
     sendWhisperTool,
     // A beat is closed and a picture painted between rounds: the trimmed set

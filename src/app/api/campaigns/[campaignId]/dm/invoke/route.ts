@@ -42,6 +42,7 @@ const BREAK_OPEN = new Set([
   "send_whisper",
   "write_campaign_note",
   "faction_note",
+  "story_mark",
   "set_npc",
   "set_quest",
   "generate_settlement",
