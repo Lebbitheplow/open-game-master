@@ -26,8 +26,8 @@ const DEFENCE_MAX = 400;
 // still lands where the author meant when the block's hit points were
 // rolled, scaled by an adjustment or raised by a role. 0 is "when it drops
 // to 0 hit points", which only a phase with a fresh pool may use: without
-// one it would start on a dead creature.
-export const PHASE_STARTS = [75, 50, 25, 0] as const;
+// one it would start on a dead creature. The editor offers 75, 50, 25 and 0
+// (src/app/workshop/bestiary/PhaseFields.tsx).
 
 export type MonsterPhase = {
   // The author's own name for it ("Molten Fury", "Second Form").
