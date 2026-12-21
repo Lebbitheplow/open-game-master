@@ -5,6 +5,9 @@ import { hitDiceFor } from "../entry-export/creature-logic.ts";
 import { featWords, itemLines, itemWords, spellWords } from "../entry-export/entry-text-logic.ts";
 import type { BookStatBlock } from "./book-model.ts";
 import { statBlockOf } from "./book-statblock-logic.ts";
+import { accountOf } from "../worldforge/account.ts";
+import { typeFor, type Calendar, type Entry, type Shelf, type WorldType } from "../worldforge/model.ts";
+import { fieldLines } from "../worldforge/time.ts";
 
 // One entry on one page, set in the adventure book's type (card-pdf.ts): a
 // creature's block, a spell's, an item's or a feat's card, or a handout the
@@ -119,6 +122,35 @@ export function worldHandout(input: {
       facts: input.fields.filter((field) => !field.authorOnly && field.text.trim()).map((field) => ({ label: `${field.name}:`, text: field.text.trim() })),
     },
   };
+}
+
+// A WorldForge entry's handout from the world as it is kept: the page's
+// Handout and the table's Show this now read the entry the same way, so
+// what is printed and what the players are shown are one text.
+export function worldHandoutOf(
+  doc: { types: WorldType[]; calendars: Calendar[] },
+  entity: { name: string; shelf: Shelf; tagline: string; text: string; portrait: string; entry: Entry; table: Record<string, string | number | boolean> },
+  typeName?: string,
+): HandoutVerdict {
+  const type = typeFor(doc, entity.shelf, entity.entry.typeId);
+  return worldHandout({
+    name: entity.name,
+    typeName: typeName ?? type.name,
+    tagline: entity.tagline,
+    article: accountOf(entity),
+    arrival: entity.shelf === "location" && entity.entry.article && entity.text ? entity.text : "",
+    fields: fieldLines(type, entity.entry, doc.calendars, true).map(({ def, text }) => ({ name: def.name, text, authorOnly: def.authorOnly })),
+    visibility: typeof entity.table.visibility === "string" ? entity.table.visibility : undefined,
+    image: entity.portrait,
+  });
+}
+
+// A handout card as the words a table's handout shows: its fields first,
+// as the printed page sets them, then its text.
+export function handoutWords(card: PrintCard): string {
+  if (card.kind !== "handout") return "";
+  const facts = card.facts.map((fact) => `**${fact.label}** ${fact.text}`).join("\n");
+  return [facts, card.body].filter((part) => part.trim()).join("\n\n");
 }
 
 // The file a card saves as.

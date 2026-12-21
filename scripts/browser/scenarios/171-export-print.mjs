@@ -10,20 +10,24 @@
 //     (PNG); the half page picked once is kept for the next card.
 //   - A spell's printed card in Homebrew prints the same way.
 //   - A lore entry's Handout shows only what the players may read and prints.
+//   - At a table, a WorldForge entry's Handout offers Show this now: the
+//     players' screens show its words, never its hidden truth, notes,
+//     secret passage or a field kept for the author.
 import fs from "node:fs";
 import { PDFDocument } from "pdf-lib";
-import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, newContext, openPanelTab, signIn, untilStill } from "../lib.mjs";
 
 export default {
   name: "export-print",
   viewports: ["desktop", "phone"],
   async run(t) {
-    const { page, base, root, api } = t;
+    const { page, base, root, api, ids } = t;
     const stamp = `${t.viewport}${t.app ? "a" : "w"}${Date.now().toString(36).slice(-4)}`;
     const made = await api.post(`${base}/api/workshops`, { data: { title: `Export ${stamp}`, description: "" } });
     check(made.ok(), "a workshop for the check");
     const workshopId = (await made.json()).workshop.id;
     const created = [];
+    const worldRefs = [];
     try {
       const monster = await api.post(`${base}/api/campaigns/${workshopId}/dm/bestiary`, { data: { from: "cr", name: `Ash Hound ${stamp}`, cr: 2 } });
       check(monster.ok(), `a creature (${monster.status()})`);
@@ -190,7 +194,66 @@ export default {
       const handoutPdf = await saved(() => t.tap(page.locator('[data-testid="handout-print-pdf"]').locator("visible=true").first()), "the handout PDF", "application/pdf");
       check((await PDFDocument.load(handoutPdf.bytes)).getPageCount() === 1, "the handout is one page");
       await themed("handout", '[data-testid="handout-dialog"]');
+      await page.keyboard.press("Escape");
+
+      // ---- At a table: a WorldForge entry shown to the players ----
+      const table = `${base}/api/campaigns/${ids.quietId}`;
+      const types = (await (await api.get(`${table}/world`)).json()).doc.types;
+      const npcName = `Old Mother Brine ${stamp}`;
+      const npc = await api.post(`${table}/world/entities`, {
+        data: {
+          typeId: types.find((type) => type.shelf === "npc").id,
+          name: npcName,
+          article: "She sells charms on the quay.\n\n:::secret\nShe drowned the lighthouse keeper.\n:::",
+          hiddenTruth: "She is the sea hag of the reef.",
+          notes: "Reveal at the second visit.",
+        },
+      });
+      check(npc.ok(), `a WorldForge entry at the table (${npc.status()})`);
+      const npcRef = (await npc.json()).entity.ref;
+      worldRefs.push(npcRef);
+      await t.open(`/campaigns/${ids.quietId}`);
+      await openPanelTab(t, "world");
+      const npcRow = page.locator(`${root}button`, { hasText: npcName }).locator("visible=true").first();
+      await eventually(() => npcRow.isVisible(), { timeoutMs: 30_000, label: "the entry in the table's World" });
+      await t.tap(npcRow);
+      const worldHandoutButton = page.locator('[data-testid="world-handout"]').locator("visible=true").first();
+      await eventually(() => worldHandoutButton.isVisible(), { timeoutMs: 15_000, label: "the entry's Handout" });
+      await t.tap(worldHandoutButton);
+      const worldPreview = page.locator('[data-testid="handout-preview"]').locator("visible=true").first();
+      await eventually(() => worldPreview.isVisible(), { timeoutMs: 10_000, label: "the entry's handout preview" });
+      const previewWords = (await worldPreview.textContent()) ?? "";
+      check(/sells charms/.test(previewWords) && !/lighthouse|sea hag|second visit/.test(previewWords), `the preview holds only the players' words (${previewWords.slice(0, 160)})`);
+      const show = page.locator('[data-testid="handout-show"]').locator("visible=true").first();
+      await eventually(() => show.isVisible(), { label: "Show this now at a table" });
+      const showBox = await show.boundingBox();
+      check(showBox && showBox.height >= 40, `Show this now is a finger's size (${JSON.stringify(showBox)})`);
+      await themed("world-handout", '[data-testid="handout-dialog"]');
+      const playerContext = await newContext(page.context().browser(), t.viewport, { app: false });
+      try {
+        await signIn(playerContext, base, ids.player, ids.password);
+        const playerPage = await playerContext.newPage();
+        await playerPage.goto(`${base}/campaigns/${ids.quietId}`, { waitUntil: "networkidle", timeout: 120_000 });
+        await t.tap(show);
+        const said = page.locator('[data-testid="world-handout-shown"]').locator("visible=true").first();
+        await eventually(async () => /on every player's screen/.test((await said.textContent()) ?? ""), { timeoutMs: 15_000, label: "the GM told it is shown" });
+        await eventually(async () => /sells charms on the quay/.test(await playerPage.locator("body").innerText()), { timeoutMs: 30_000, label: "the handout on the player's screen" });
+        const seen = await playerPage.locator("body").innerText();
+        check(seen.includes(npcName), "the player's handout names the entry");
+        for (const kept of ["lighthouse keeper", "sea hag", "second visit", ":::secret"]) {
+          check(!seen.includes(kept), `the player's screen shows "${kept}"`);
+        }
+        await untilStill(playerPage).catch(() => undefined);
+        await playerPage.screenshot({ path: t.shotPath("world-handout-player") }).catch(() => {});
+        await playerPage.evaluate(() => (document.documentElement.dataset.theme = "light"));
+        await untilStill(playerPage).catch(() => undefined);
+        await playerPage.screenshot({ path: t.shotPath("world-handout-player-light") }).catch(() => {});
+      } finally {
+        await playerContext.close().catch(() => {});
+        await api.post(`${table}/dm/invoke`, { data: { name: "dismiss_handout", args: {} } }).catch(() => {});
+      }
     } finally {
+      for (const ref of worldRefs) await api.delete(`${base}/api/campaigns/${ids.quietId}/world/entities/${encodeURIComponent(ref)}`).catch(() => {});
       // Forgotten, then gone for good: the lead's shelf is every scenario's.
       for (const id of created) {
         await api.delete(`${base}/api/homebrew/${id}`).catch(() => {});
