@@ -23,8 +23,6 @@ import { KIND_LABELS, type EntryReview } from "@/lib/format-import/review-logic"
 
 const ORDINAL = ["cantrip", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
 
-const NOT_SRD_2024 = "Written for the 2024 rules: its lines are read as SRD 5.1's. Check its numbers.";
-
 // A spell the table can read by name: SRD 5.1's, the pack's or one on the
 // GM's own shelf. A lookup that fails says nothing rather than sinking the
 // creature that named it.
@@ -65,8 +63,16 @@ function reviewMonster(entry: ForeignEntry, srd: string | null | undefined, user
       notes.push(`Plays as the SRD 5.1 ${chosen}, under its own name.`);
     }
   }
+  // A copy that carries no numbers of its own, of a creature this server
+  // cannot play, is no creature yet: the GM picks what it plays as.
+  if (!draft && !ownNumbers) {
+    const match: EntryReview["match"] = { suggested, how: based ? "based" : named ? "name" : suggested ? "guess" : "none", options: available ? matchOptions(suggested, guesses, srdCreatures(), 6) : [], current: null };
+    const problem = entry.basedOn
+      ? `It has no numbers of its own, and ${entry.basedOn}, which it copies, is not an SRD 5.1 creature on this server. Pick what it plays as under Match to SRD 5.1, or bring in the file that holds ${entry.basedOn}.`
+      : "It has no Armor Class or hit points to play with.";
+    return { id: entry.id, kind: "monster", name, summary: "", ok: false, problem, notes, ticked: false, match };
+  }
   if (!draft) draft = playable(name, parseMonster(printed as unknown as Record<string, unknown>, printed.cr || 0), notes);
-  if (entry.edition === "2024" && !chosen) notes.push(NOT_SRD_2024);
   if (named && !chosen && entry.edition !== "2024") notes.push(`The SRD 5.1 has a ${named}. Keep these numbers, or pick it under Match to SRD 5.1.`);
   // The spells its text names that neither SRD 5.1 nor the GM's shelf has.
   // The page leaves out the spells the same file brings.
@@ -100,14 +106,18 @@ function freeOfPublished(kind: string, name: string, notes: string[]): string {
   return renamed;
 }
 
-function homebrewReview(entry: ForeignEntry, kind: Exclude<HomebrewKind, "monster" | "hazard">, data: Record<string, unknown>, notes: string[], summary: string, published?: string): EntryReview {
+function homebrewReview(entry: ForeignEntry, kind: Exclude<HomebrewKind, "monster" | "hazard">, data: Record<string, unknown>, notes: string[], summary: string, found?: string): EntryReview {
   const name = freeOfPublished(kind, entry.name.slice(0, 80), notes);
+  // The books' own name, found in SRD 5.1 or by the published names a save
+  // refuses: a 2024 printing of it is the books' entry again.
+  const published = found ?? (name !== entry.name.slice(0, 80) ? entry.name : undefined);
   const normalized = normalizeHomebrewData(kind, data, name);
   if ("error" in normalized) {
     return { id: entry.id, kind: entry.kind, name, summary, ok: false, problem: normalized.error, notes, ticked: false, ...(published ? { published } : {}) };
   }
   // A 2024 printing of what the SRD 5.1 already has is left unticked.
   const doubled = entry.edition === "2024" && Boolean(published);
+  if (doubled && !found) notes.push(`The books already have ${published}; this 2024 printing is left unticked. Tick it to keep it as your own.`);
   return { id: entry.id, kind: entry.kind, name, summary, ok: true, notes, ticked: !doubled, homebrew: { kind, name, data: normalized.data }, ...(published ? { published } : {}) };
 }
 
@@ -117,7 +127,6 @@ function reviewSpell(entry: ForeignEntry): EntryReview {
   const hit = srdAvailable() ? matchSpell(entry.name) : null;
   const published = hit && hit.via !== "within" ? hit.entry.name : undefined;
   if (published) notes.push(entry.edition === "2024" ? `The SRD 5.1 has ${published}, which the table already casts. Tick it to keep this printing as your own.` : `This is the SRD 5.1 spell ${published}; the table casts it as the SRD's.`);
-  else if (entry.edition === "2024") notes.push(NOT_SRD_2024);
   const data = {
     ...spellData(spell, entry.name),
     ...(spell.materialCostGp ? { materialCostGp: spell.materialCostGp } : {}),
@@ -134,7 +143,6 @@ function reviewItem(entry: ForeignEntry): EntryReview {
   const hit = srdAvailable() ? matchItem(entry.name) : null;
   const published = hit && hit.via !== "within" && hit.via !== "family" ? hit.entry.name : undefined;
   if (published) notes.push(entry.edition === "2024" ? `The SRD 5.1 has ${published}. Tick it to keep this printing as your own.` : `The SRD 5.1 has ${published}.`);
-  else if (entry.edition === "2024") notes.push(NOT_SRD_2024);
   const data = itemData(item);
   // A weapon or armour of its own, when it is not built on an SRD one.
   if (!data.weapon && item.weapon) data.weapon = { ...item.weapon };
@@ -175,11 +183,9 @@ export function reviewEntry(entry: ForeignEntry, options: { srd?: string | null;
       case "table":
         return reviewTable(entry);
       default: {
-        const notes = entry.edition === "2024" ? [NOT_SRD_2024] : [];
+        const notes: string[] = [];
         const summary = entry.kind === "archetype" ? `subclass of ${String(entry.data?.classSlug ?? "").replace(/^homebrew:@class:/, "")}` : KIND_LABELS[entry.kind].one;
-        const published = serverPublishedNameProblem(entry.kind, entry.name) ? entry.name : undefined;
-        if (published && entry.edition === "2024") notes.push(`The books already have ${published}; this 2024 printing is left unticked. Tick it to keep it as your own.`);
-        return homebrewReview(entry, entry.kind, entry.data ?? {}, notes, summary, published);
+        return homebrewReview(entry, entry.kind, entry.data ?? {}, notes, summary);
       }
     }
   } catch (error) {

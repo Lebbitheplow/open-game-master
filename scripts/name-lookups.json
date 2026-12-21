@@ -4317,6 +4317,7 @@
     "lib/format-import/fantasy-statblocks-logic.ts#number": [["parse",3,"a Fantasy Statblocks block's fields read into the PDF reader's block; a block that extends another of the same file finds it by its whole name through textKey"]],
     "lib/format-import/fantasy-statblocks-logic.ts#keyed": [["key",2,"a Fantasy Statblocks block's fields read into the PDF reader's block; a block that extends another of the same file finds it by its whole name through textKey"]],
     "lib/format-import/fantasy-statblocks-logic.ts#fallback": [["parse",4,"a Fantasy Statblocks block's fields read into the PDF reader's block; a block that extends another of the same file finds it by its whole name through textKey"]],
-    "app/workshop/ImportBundleButton.tsx#partial": [["parse",1,"a picked file's first character tested for JSON, to tell a bundle from a file no reader takes"]]
+    "app/workshop/ImportBundleButton.tsx#partial": [["parse",1,"a picked file's first character tested for JSON, to tell a bundle from a file no reader takes"]],
+    "lib/format-import/review.ts#whole-single": [["key",1,"the kinds' own labels and the review's own fields, read by their fixed ids"]]
   }
 }

@@ -209,7 +209,7 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
       const spells = [...refs.spell];
       const creatures = [...refs.creature];
       if (spells.length || creatures.length) entry.refs = { ...(spells.length ? { spell: spells } : {}), ...(creatures.length ? { creature: creatures } : {}) };
-      if (edition === "2024") entry.notes.unshift("Written for the 2024 rules: read as SRD 5.1, and matched to SRD 5.1 where it can be.");
+      if (edition === "2024") entry.notes.unshift("Written for the 2024 rules: read as SRD 5.1, and matched to SRD 5.1 where it can be. Check its numbers.");
       entries.push(entry);
       worked += 1;
       if (worked % FILE_LIMITS.chunk === 0) await pause();

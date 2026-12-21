@@ -356,6 +356,25 @@ await test("The review checks each entry as the paste does: creatures by the bes
   assert.match(broken.problem, /two saving throws/);
 });
 
+await test("A copy with no numbers of its own never lands as an empty creature: it plays as the SRD 5.1 creature it copies, or waits for a pick; a 2024 printing of a published name is left unticked, with or without the content pack.", () => {
+  const goblin = mireReviews.get(byName(mire, "Mire Goblin").id);
+  if (hasPack) {
+    assert.equal(goblin.ok, true);
+    assert.equal(goblin.match.current, "Goblin");
+  } else {
+    assert.equal(goblin.ok, false);
+    assert.equal(goblin.ticked, false);
+    assert.match(goblin.problem, /no numbers of its own, and Goblin, which it copies/);
+  }
+  const fireball = mireReviews.get(byName(mire, "Fireball").id);
+  assert.equal(fireball.ticked, false);
+  assert.equal(fireball.name, "Fireball Variant");
+  // The 2024 note is said once, by the reader.
+  const stalker = byName(mire, "Reed Stalker");
+  const said = [...stalker.notes, ...mireReviews.get(stalker.id).notes].filter((note) => /2024 rules/.test(note));
+  assert.equal(said.length, 1);
+});
+
 await test("The review is sent no notes and looks up only the spells the file does not bring itself.", () => {
   const request = reviewRequest(byName(mire, "Bog Lurker"), new Set([textKey("mire hex")]));
   assert.equal("notes" in request || "unread" in request, false);
