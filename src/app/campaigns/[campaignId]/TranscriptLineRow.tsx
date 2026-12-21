@@ -56,7 +56,7 @@ function StoryMoment({ campaignId, lineId }: { campaignId: string; lineId: strin
   }
   const row = (line: StoryLine) => (
     <li key={line.seq} className="text-xs leading-relaxed text-stone-400">
-      <span className={cn("mr-1.5 font-semibold", line.kind === "dm" ? "text-amber-300/90" : "text-sky-300/90")}>{line.speaker || t("The story")}</span>
+      <span className={cn("mr-1.5 font-semibold", line.kind === "dm" ? "text-amber-300/90" : "text-sky-300/90")}>{line.speaker || t("Game Master")}</span>
       {line.text}
     </li>
   );

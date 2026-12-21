@@ -55,7 +55,7 @@ export default {
 
       // The story around a line unfolds under it, and moves as it does.
       await t.tap(line(/silver blade/).getByRole("button", { name: "Show the story at this moment" }));
-      const moment = line(/silver blade/).getByLabel("The story at this moment");
+      const moment = line(/silver blade/).locator('div[aria-label="The story at this moment"]');
       await eventually(() => moment.count(), { label: "the story at this moment" });
       await eventually(async () => /rope cut clean/.test((await moment.textContent()) ?? ""), { label: "the narration told before the line" });
       const moving = await moment.evaluate((element) => element.getAnimations().length);
