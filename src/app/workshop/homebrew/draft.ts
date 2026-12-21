@@ -17,6 +17,7 @@ import { engineSpellNamed, materialOf, spellFlagsOf } from "@/lib/srd/spell-fact
 import { readWeightLb } from "@/lib/content/weight";
 import { textKey } from "@/lib/language/text-logic";
 import { blankClassData } from "@/lib/homebrew/class-data";
+import { blankOptionPoolData, checkOptionPool } from "@/lib/homebrew/option-pool-data";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
 import { withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
 
@@ -62,6 +63,8 @@ export function blankDraft(kind: EditorKind): HomebrewDraft {
       };
     case "class":
       return { kind, name: "", data: blankClassData() };
+    case "option_pool":
+      return { kind, name: "", data: blankOptionPoolData() };
     case "archetype":
       return { kind, name: "", data: { desc: "", classSlug: "fighter", levels: {} } };
     case "hazard":
@@ -231,6 +234,11 @@ function kindFindings(draft: HomebrewDraft, variantRules: Partial<VariantRules>)
   if (draft.kind === "archetype") return subclassFindings(draft.data);
   if (draft.kind === "class") return classFindings(draft.data);
   if (draft.kind === "hazard") return hazardFindings(draft.data);
+  if (draft.kind === "option_pool") {
+    // What the save would refuse, said while the pool is written.
+    const checked = checkOptionPool(draft.data);
+    return "error" in checked ? [{ level: "error", text: checked.error }] : [];
+  }
   return [];
 }
 
@@ -451,6 +459,9 @@ export function draftFromCatalog(
           copiedFrom,
         },
       };
+    case "option_pool":
+      // A pool starts from a published list in its own editor (src/lib/workshop/pool-starters.ts).
+      return base;
     case "archetype":
       return {
         kind,

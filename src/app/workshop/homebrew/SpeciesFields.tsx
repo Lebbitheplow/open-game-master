@@ -31,6 +31,8 @@ import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { RACE_LIMITS } from "@/lib/homebrew/race-data";
 import { useT } from "@/lib/locale";
+import { SpeedFields } from "@/app/workshop/homebrew/SpeedFields";
+import { readSpeciesSpeeds, speedWords } from "@/lib/homebrew/species-speeds";
 
 // A species: the numbers the builder reads (scores, speed, size, languages),
 // the structured grants the SRD's races carry (skills, tools, weapon and
@@ -281,7 +283,13 @@ function Spells({ data, set }: Props) {
 export function SpeciesFields({ data, set }: Props) {
   const t = useT();
   const speed = (data.speed as { walk?: number } | undefined)?.walk ?? 30;
-  const spells = hostOffers(useCapabilities(), "speciesSpells");
+  const capabilities = useCapabilities();
+  const spells = hostOffers(capabilities, "speciesSpells");
+  // Flying, swimming and climbing as speeds of their own, on a host that
+  // keeps them (src/lib/homebrew/species-speeds.ts); an older one keeps the
+  // walking speed only, and its speeds stay trait words.
+  const speeds = hostOffers(capabilities, "speciesSpeeds");
+  const speedBlock = (data.speed && typeof data.speed === "object" ? data.speed : {}) as Data;
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -292,7 +300,7 @@ export function SpeciesFields({ data, set }: Props) {
           onChange={(size) => set({ size })}
           hint={t("A Small creature swings a heavy weapon at disadvantage.")}
         />
-        <NumberField label={t("Speed (ft)")} value={speed} min={5} max={120} step={5} onChange={(walk) => set({ speed: { walk: walk === "" ? 30 : walk } })} />
+        <NumberField label={t("Speed (ft)")} value={speed} min={5} max={120} step={5} onChange={(walk) => set({ speed: { ...speedBlock, walk: walk === "" ? 30 : walk } })} />
         <TextField
           label={t("Vision")}
           value={String(data.vision ?? "")}
@@ -311,6 +319,12 @@ export function SpeciesFields({ data, set }: Props) {
           {t("Heavy armor never slows it")}
         </label>
       </div>
+      {speeds ? (
+        <div className="space-y-1">
+          <SpeedFields value={speedBlock} walk={speed} onChange={(picked) => set({ speed: { walk: speed, ...picked } })} />
+          <p className="text-[11px] text-stone-500">{t("Every one of its people moves this way. The board, the swimming and falling rules and the sheet read these as they read a magic item's speeds.")}</p>
+        </div>
+      ) : null}
       <AbilityIncreases data={data} set={set} />
       <Languages data={data} set={set} />
       <Training data={data} set={set} />
@@ -329,7 +343,7 @@ export function SpeciesFields({ data, set }: Props) {
         />
         <TraitsRead traits={String(data.traits ?? "")} />
         <Resistances traits={String(data.traits ?? "")} onChange={(traits) => set({ traits })} />
-        <Moves traits={String(data.traits ?? "")} walk={speed} onChange={(traits) => set({ traits })} />
+        <Moves traits={String(data.traits ?? "")} walk={speed} onChange={(traits) => set({ traits })} fields={speeds ? speedWords(readSpeciesSpeeds(speedBlock)) : null} />
         <TraitUses data={data} set={set} />
         <DraconicNote traits={String(data.traits ?? "")} choice={Boolean(data.variants)} />
       </div>
@@ -353,10 +367,20 @@ function TraitsRead({ traits }: { traits: string }) {
 // How the species moves at the table besides walking, and a pick for
 // another speed, written as a trait the board reads (species-traits.ts
 // speedTrait) at the species' walking speed, where it stays editable.
-function Moves({ traits, walk, onChange }: { traits: string; walk: number; onChange: (traits: string) => void }) {
+// `fields`: the speeds picked above, in words, on a host that keeps them;
+// the traits' own speeds are said beside them, and no trait is written.
+function Moves({ traits, walk, onChange, fields }: { traits: string; walk: number; onChange: (traits: string) => void; fields: string | null }) {
   const t = useT();
   const moves = movesByTraits(traits);
   const words: Record<MoveMode, string> = { fly: t("flies"), swim: t("swims"), climb: t("climbs") };
+  if (fields !== null) {
+    const all = [fields, ...(moves.length ? [t("its traits say it {list}", { list: moves.map((mode) => words[mode]).join(", ") })] : [])].filter(Boolean);
+    return (
+      <p className="live-in text-[11px] text-stone-400" data-species-moves>
+        {all.length ? t("Moves at the table: walks, and {list}.", { list: all.join("; ") }) : t("Only walks at the table.")}
+      </p>
+    );
+  }
   return (
     <div className="flex flex-wrap items-center gap-2 text-[11px] text-stone-400" data-species-moves>
       <span>{moves.length ? t("Moves at the table: walks, and {list}.", { list: moves.map((mode) => words[mode]).join(", ") }) : t("Only walks at the table.")}</span>

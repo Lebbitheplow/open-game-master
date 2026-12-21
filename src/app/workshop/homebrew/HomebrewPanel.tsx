@@ -1,5 +1,7 @@
 "use client";
 
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+
 import { forgetSpellPools } from "@/components/sheet/spell-pool-cache";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
@@ -67,6 +69,8 @@ export function HomebrewPanel({
   const t = useT();
   const [entries, setEntries] = useState<HomebrewEntryView[]>([]);
   const [kind, setKind] = useState<EditorKind>("item");
+  // Option pools on a host that keeps them (src/lib/capabilities.ts optionPools).
+  const offersPools = hostOffers(useCapabilities(), "optionPools");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<RowSort>("made");
   const [editing, setEditing] = useState<{ id: string | null; draft: HomebrewDraft; savedName?: string } | null>(null);
@@ -410,7 +414,7 @@ export function HomebrewPanel({
     <div className="space-y-3">
       <div data-tour="homebrew-kinds" className="w-fit max-w-full">
         <SegmentedControl
-          options={HOMEBREW_EDITOR_KINDS.map((value) => ({
+          options={HOMEBREW_EDITOR_KINDS.filter((value) => value !== "option_pool" || offersPools).map((value) => ({
             value,
             label: `${KIND_LABELS[value]}${entries.some((entry) => entry.kind === value) ? ` ${entries.filter((entry) => entry.kind === value).length}` : ""}`,
           }))}
@@ -478,7 +482,7 @@ export function HomebrewPanel({
               <GameIcon icon={{ kind: "glyph", key: "system-homebrew" }} size="size-10" />
               <Plus className="absolute -bottom-1 -right-1 size-4 rounded-full bg-stone-900 text-amber-300" aria-hidden="true" />
             </span>
-            <span className="font-display tracking-wide">{({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])}</span>
+            <span className="font-display tracking-wide">{({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])}</span>
           </button>
         </li>
       </ul>
@@ -542,7 +546,7 @@ export function HomebrewPanel({
             setEditing(null);
           }
         }}
-        title={editing?.id ? editing.draft.name || (({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])) : (({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard") } as Record<string, string>)[editing?.draft.kind ?? kind] ?? String(KIND_SINGULAR[editing?.draft.kind ?? kind]))}
+        title={editing?.id ? editing.draft.name || (({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard"), "option_pool": t("option pool") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])) : (({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool") } as Record<string, string>)[editing?.draft.kind ?? kind] ?? String(KIND_SINGULAR[editing?.draft.kind ?? kind]))}
         className="top-0 h-dvh max-h-none rounded-none pt-[max(0.5rem,env(safe-area-inset-top))] lg:top-1/2 lg:h-auto lg:max-h-[92vh] lg:w-[min(96vw,56rem)] lg:rounded-xl"
       >
         {editing?.id && editing.draft.kind === "item" && campaignId && onWorldEntry ? (
@@ -575,6 +579,7 @@ export function HomebrewPanel({
                   />
                 ) : null
               }
+              shelf={entries}
               workshopClasses={entries
                 .filter((entry) => entry.kind === "class")
                 .map((entry) => ({ id: workshopClassId(entry.id), name: entry.name, subclassLevel: Number(entry.data.subclassLevel) || 3 }))}
