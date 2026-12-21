@@ -74,7 +74,9 @@ export function levelUpChangeOffers(sheet: ChangeSheet, classId: string, facts: 
     const held = chosenOptions(sheet.features, kind);
     if (!held.length) continue;
     const keep = new Set(held.map(textKey));
-    const open = optionsOfKind(kind).filter((option) => !keep.has(textKey(option.n)));
+    // Only an option the character may take: a workshop pool's
+    // prerequisites hold for a trade as for a new pick.
+    const open = optionsOfKind(kind).filter((option) => !keep.has(textKey(option.n)) && !optionReqProblem(option, { ...facts, features: sheet.features }));
     offers.push({
       kind: "replace",
       label,
