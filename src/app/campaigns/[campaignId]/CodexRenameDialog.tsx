@@ -151,13 +151,13 @@ export function CodexRenameDialog({
           {error ? <PanelError>{error}</PanelError> : null}
           {/* Held at the foot of the sheet, so a long preview on a phone
               never hides the button that applies it. */}
-          <div className="sticky bottom-0 -mx-1 flex flex-wrap justify-end gap-1.5 bg-stone-950/95 px-1 py-2 backdrop-blur-sm">
+          <div className="sticky bottom-0 -mx-1 flex items-center justify-end gap-1.5 bg-stone-950/95 px-1 py-2 backdrop-blur-sm">
             <KitButton className="min-h-10" onClick={() => setPreview(null)} disabled={busy}>
               <ArrowLeft className="size-3.5" aria-hidden="true" /> {t("Back")}
             </KitButton>
             <KitButton tone="primary" className="min-h-10" onClick={() => void apply()} disabled={busy} busy={busy}>
               {busy ? null : <Check className="size-3.5" aria-hidden="true" />}
-              {tp("Rename everywhere ({count} change)", "Rename everywhere ({count} changes)", { count: total })}
+              {tp("Rename ({count} change)", "Rename ({count} changes)", { count: total })}
             </KitButton>
           </div>
         </div>

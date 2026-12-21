@@ -95,7 +95,7 @@ export default {
       await t.shot("rename-preview");
       const unchanged = await (await api.get(`${codexUrl}/person/${table.marla}`)).json();
       check(unchanged.entry.name === "Marla Venn", "the preview wrote nothing");
-      await t.tap(rename.getByRole("button", { name: /^Rename everywhere \(\d+ changes\)$/ }));
+      await t.tap(rename.getByRole("button", { name: /^Rename \(\d+ changes\)$/ }));
       const banner = page.locator("[data-codex-panel] [role=status]").locator("visible=true").first();
       await eventually(async () => /Marla Venn is now Mirela Venn everywhere/.test(await banner.innerText().catch(() => "")), { timeoutMs: 20_000, label: "the renamed banner with Undo" });
       await eventually(async () => (await rows.filter({ hasText: "Mirela Venn" }).count()) === 1, { timeoutMs: 20_000, label: "the list under the new name" });
