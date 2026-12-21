@@ -70,6 +70,7 @@ await test("While it lives its effects are the GM's facts of its home, and cost 
     ["location", "wyrm cave", "Ash falls like snow at dusk.", "dm", "active"],
   ]);
   assert.deepEqual([...away].sort(), made.map((fact) => fact.id).sort());
+  assert.ok(made.every((fact) => fact.pinned), "pinned, so a chapter's extraction does not supersede them");
   // Settling again changes nothing.
   settleRegionalMarks(world.campaign());
   assert.equal(listRegionalMarks(world.campaignId).length, 1);

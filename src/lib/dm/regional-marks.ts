@@ -78,9 +78,12 @@ export function settleRegionalMarks(campaign: Campaign): Set<string> {
     changed = true;
   }
   for (const holder of plan.open) {
+    // Pinned: a chapter's fact extraction supersedes a place's facts by
+    // subject, except pinned ones, and these are the server's to retire. The
+    // GM can still unpin, edit or retire one, and a retired one stays so.
     const factIds = holder.regional.effects.map(
       (effect) =>
-        insertFact({ campaignId: campaign.id, category: "location", subject: holder.place, fact: regionalFactText(effect, false), knownBy: "dm", source: "simulation" }).id,
+        insertFact({ campaignId: campaign.id, category: "location", subject: holder.place, fact: regionalFactText(effect, false), knownBy: "dm", pinned: true, source: "simulation" }).id,
     );
     live.push(insertRegionalMark(campaign.id, { npcId: holder.npcId, place: holder.place, effects: holder.regional.effects, factIds, fadesAt: null, seen: false }));
     changed = true;
