@@ -152,7 +152,7 @@ function PhaseCard({
           size="sm"
         />
       </Field>
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+      <div className="flex flex-wrap items-start gap-x-4 gap-y-2">
         <Field label={t("Armour class")}>
           <NumberStepper
             min={1}
@@ -180,6 +180,7 @@ function PhaseCard({
             onChange={(value) => onPatch({ legendaryActions: value === "same" ? undefined : Number(value) })}
             options={[{ value: "same", label: t("As the block") }, ...[1, 2, 3, 4, 5].map((count) => ({ value: String(count), label: t("{count} a round", { count }) }))]}
             size="sm"
+            className="min-w-36"
           />
         </Field>
         <Field label={t("Fresh hit points")} hint={phase.at === 0 ? t("Needed: it rises with these.") : undefined}>
