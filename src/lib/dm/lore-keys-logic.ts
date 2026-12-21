@@ -26,7 +26,7 @@
 // end): "keep" entries before "normal", "normal" before "spare". Pinned
 // entries still ride every turn; priority orders them too.
 
-import { textKey } from "../language/text-logic.ts";
+import { containsPhrase, textKey } from "../language/text-logic.ts";
 
 export const LORE_PRIORITIES = ["keep", "normal", "spare"] as const;
 export type LorePriority = (typeof LORE_PRIORITIES)[number];
@@ -110,27 +110,17 @@ export type KeyText = { newest: string; scene: string; recent: string };
 function writtenAsName(text: string, word: string): boolean {
   const wanted = textKey(word);
   for (const match of text.matchAll(/\p{L}[\p{L}\p{M}'’-]*/gu)) {
-    if (textKey(match[0]) === wanted && match[0][0] !== match[0][0].toLowerCase()) {
+    if (/^\p{Lu}/u.test(match[0]) && textKey(match[0]) === wanted) {
       return true;
     }
   }
   return false;
 }
 
+// Whole words, by the shared phrase reader (src/lib/language/text-logic.ts).
 function phraseIn(text: string, phrase: string, strict: boolean): boolean {
-  const key = textKey(phrase);
-  if (key.length < KEY_MIN || !text) return false;
-  const haystack = textKey(text);
-  let at = haystack.indexOf(key);
-  while (at >= 0) {
-    const before = at === 0 ? " " : haystack[at - 1];
-    const after = haystack[at + key.length] ?? " ";
-    if (before === " " && after === " ") {
-      return !strict || key.includes(" ") || writtenAsName(text, phrase);
-    }
-    at = haystack.indexOf(key, at + 1);
-  }
-  return false;
+  if (textKey(phrase).length < KEY_MIN || !text || !containsPhrase(text, phrase)) return false;
+  return !strict || textKey(phrase).includes(" ") || writtenAsName(text, phrase);
 }
 
 // The first place a key is found, nearest first, with the key as written.
