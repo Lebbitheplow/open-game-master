@@ -91,6 +91,9 @@ const loreSchema = z.object({
   // The realm it belongs to, by the bundle's realm ref (issue 1352); "" is
   // world-wide. Absent in bundles from before realms.
   realm: z.string().trim().max(64).default(""),
+  // What goes first when the storyteller's lore runs short
+  // (src/lib/dm/lore-keys-logic.ts). Absent in older bundles: normal.
+  priority: z.enum(["keep", "normal", "spare"]).default("normal"),
 });
 
 const locationSchema = z.object({
@@ -107,6 +110,9 @@ const locationSchema = z.object({
   // The realm it lies in, by the bundle's realm ref (issue 1352); "" is the
   // home realm, which every place of a bundle from before realms lands in.
   realm: z.string().trim().max(64).default(""),
+  // Kept off the players' map until the party gets there
+  // (src/lib/overworld/place-visibility.ts). Absent in older bundles: shown.
+  hidden: z.boolean().default(false),
   ref: refSchema,
   shared: sharedSchema,
 });

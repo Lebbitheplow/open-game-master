@@ -72,6 +72,7 @@ export function SafetyCopies({ workshopId }: { workshopId: string }) {
   async function restore(snapshot: Snapshot) {
     const ok = await appConfirm(
       t("Put the whole workshop back as it was on {date}? Everything changed since then is replaced. A safety copy of the workshop as it is now is taken first, so you can come back to it.", { date: when.format(new Date(snapshot.createdAt)) }),
+      { title: t("Restore this safety copy?"), actionLabel: t("Put it back") },
     );
     if (!ok) return;
     setBusy(snapshot.id);
