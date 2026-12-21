@@ -1864,7 +1864,7 @@
     "lib/dm/binder-tools.ts#fallback": [["identity",2,"a lore entry by its whole title or category: title, and a quest by its whole title (textKey on both sides; of two quests with it, the active one, else the first); a miss is refused with the options"]],
     "lib/dm/binder-tools.ts#first": [["identity",1,"of two quests with the same whole title, the active one, else the first"]],
     "lib/dm/binder-tools.ts#partial": [["parse",1,"a list field's lines"],["key",1,"the mark GAME STATE puts before a DM-only quest (DM_ONLY_MARK), stripped as written"]],
-    "lib/dm/binder-tools.ts#whole": [["identity",5,"a lore entry, a quest and an objective by their whole title or text (textKey on both sides), as GAME STATE and search_lore show them, and a new quest's title against the open quests that already hold it"]],
+    "lib/dm/binder-tools.ts#whole": [["identity", 5, "a lore entry, a quest and an objective by their whole title or text (textKey on both sides), as GAME STATE and search_lore show them, and a new quest's title against the open quests that already hold it"], ["key", 1, "a WorldForge entry by the ref its page sends, a miss refused"]],
     "lib/dm/board-logic.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/dm/calendar.ts#fallback": [["key",1,"calendar preset ids and month lists"]],
     "lib/dm/calendar.ts#whole": [["key",2,"calendar preset ids and month lists"]],
