@@ -3,7 +3,7 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, Flag, Heart, History, ListChecks, ScrollText, ShoppingBag, Users } from "lucide-react";
+import { BookMarked, BookOpen, CalendarDays, Flag, Heart, History, ListChecks, ScrollText, ShoppingBag, Users } from "lucide-react";
 import { Suspense, useMemo, useState, type ReactNode } from "react";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -62,7 +62,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 const {
   BattleMapPanel, BondsPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
-  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel,
+  SessionSettings, SessionsPanel, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel,
 } = panels;
 
 // Everything the side panel's content needs. SidePanel adds the rail's own
@@ -326,8 +326,11 @@ export function SidePanelRouter({
     ["factions", t("Factions"), Flag],
     ["market", t("Market"), ShoppingBag],
   ];
+  const capabilities = useCapabilities();
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
+    // Every ended session and its recap (src/lib/dm/session-recap.ts).
+    ...(hostOffers(capabilities, "sessionRecaps") ? ([["sessions", t("Sessions", { context: "table.side.sessions" }), CalendarDays]] as SubTabDef<StorySection>[]) : []),
     ["quests", t("Quests"), ListChecks],
     ["timeline", t("Timeline", { context: "table.side.timeline" }), History],
     ["facts", t("Facts"), BookMarked],
@@ -688,6 +691,8 @@ export function SidePanelRouter({
               />
               <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} />
             </div>
+          ) : storySection === "sessions" ? (
+            <SessionsPanel campaignId={campaignId} steersStory={steersStory} />
           ) : storySection === "quests" ? (
             <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} />
           ) : storySection === "timeline" ? (

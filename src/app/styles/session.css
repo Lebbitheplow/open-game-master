@@ -774,3 +774,9 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
 @media (prefers-reduced-motion: reduce) {
   .tab-more-diamonds > i { transition: none; }
 }
+
+/* A session recap being written (SessionRecapReader.tsx RecapProgressLine):
+   the bar grows to each step as the server reports it. */
+.recap-progress-fill {
+  transition: width var(--dur-move, 420ms) var(--ease-settle, ease-out);
+}

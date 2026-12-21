@@ -74,6 +74,8 @@ export type SessionSummary = {
   progress: RecapProgress | null;
   attendees: Attendee[];
   source: StoredRecap["source"];
+  // The party's "Where we left off", safe for every seat; "" until written.
+  leftOff: string;
 };
 
 type Job = { campaignId: string; number: number; quiet: boolean };
@@ -119,6 +121,7 @@ export function listSessions(campaignId: string): SessionSummary[] {
         progress: row?.progress ?? null,
         attendees: row?.attendees ?? [],
         source: row?.source ?? "",
+        leftOff: row?.party?.leftOff ?? "",
       } satisfies SessionSummary;
     })
     .reverse();

@@ -14,6 +14,8 @@ import {
   type SessionHold,
 } from "@/lib/dm/session-hold-logic";
 import type { ScheduledSession } from "@/lib/db/scheduling";
+import { RecapProgressLine } from "@/app/campaigns/[campaignId]/SessionRecapReader";
+import { markRecapRead, openSessionRecap, useSessionRecaps } from "@/app/campaigns/[campaignId]/session-recaps-client";
 
 // End the session or start the next (issue 586): the header carries it from
 // sm up, the phone's table menu below. Only whoever steers the story or the
@@ -42,6 +44,7 @@ export function SessionHoldBanner({
   scheduleVersion,
   mayStart,
   onStart,
+  recaps = false,
 }: {
   hold: SessionHold | null;
   campaignId: string;
@@ -51,6 +54,8 @@ export function SessionHoldBanner({
   scheduleVersion: number;
   mayStart: boolean;
   onStart: () => Promise<void>;
+  // The host keeps session recaps (SERVER_FEATURES.sessionRecaps).
+  recaps?: boolean;
 }) {
   const [top, setTop] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
@@ -59,6 +64,10 @@ export function SessionHoldBanner({
   const t = useT();
   const locale = useLocale();
   const held = hold !== null;
+  // The session that just ended: its recap, written in the background.
+  const { sessions } = useSessionRecaps(campaignId, held && recaps);
+  const last = hold ? sessions.find((session) => session.number === hold.number) : undefined;
+  const lastReady = last?.status === "ready";
   // Under the session header, whatever its height (TableBreakBanner.tsx).
   useEffect(() => {
     if (!held) {
@@ -119,6 +128,11 @@ export function SessionHoldBanner({
           className="session-hold-banner pointer-events-auto w-full max-w-xl shadow-elev-2"
           actions={
             <>
+              {lastReady ? (
+                <button type="button" onClick={() => openSessionRecap(hold.number)} className={bannerButtonClass(false)} data-session-recap-open="">
+                  {t("Recap", { context: "session.hold.recap" })}
+                </button>
+              ) : null}
               <button
                 type="button"
                 onClick={() => setScheduleOpen(true)}
@@ -147,6 +161,18 @@ export function SessionHoldBanner({
           <span className="block text-xs text-stone-400">
             {t("The story waits where it stopped. Sheets, the chronicle and OOC table talk stay open.")}
           </span>
+          {last && (last.status === "writing" || last.status === "queued") ? (
+            <span className="mt-2 block">
+              <RecapProgressLine progress={last.progress} />
+            </span>
+          ) : null}
+          {last && lastReady && last.unread ? (
+            <LastSessionCard
+              number={hold.number}
+              leftOff={last.leftOff}
+              onDismiss={() => void markRecapRead(campaignId, hold.number)}
+            />
+          ) : null}
         </SessionBanner>
       </div>
       <Dialog
@@ -165,5 +191,26 @@ export function SessionHoldBanner({
         />
       </Dialog>
     </>
+  );
+}
+
+// "Last session": offered to each seat between sessions until they read it.
+// Read the recap opens the whole thing; Not now marks it read, and the
+// banner's Recap button (and Story > Sessions) open it again any time.
+function LastSessionCard({ number, leftOff, onDismiss }: { number: number; leftOff: string; onDismiss: () => void }) {
+  const t = useT();
+  return (
+    <span className="reveal mt-2 block rounded-lg border border-amber-500/35 bg-amber-500/[0.07] p-2.5" data-last-session="">
+      <span className="eyebrow block text-[10px] text-amber-300/90">{t("Last session: the recap is ready")}</span>
+      {leftOff ? <span className="session-recap-text mt-1 line-clamp-3 block text-sm">{leftOff}</span> : null}
+      <span className="mt-2 flex flex-wrap gap-1.5">
+        <button type="button" onClick={() => openSessionRecap(number)} className={bannerButtonClass(true)} data-last-session-read="">
+          {t("Read the recap")}
+        </button>
+        <button type="button" onClick={onDismiss} className={bannerButtonClass(false)} data-last-session-dismiss="">
+          {t("Not now")}
+        </button>
+      </span>
+    </span>
   );
 }

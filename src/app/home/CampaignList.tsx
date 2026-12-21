@@ -117,7 +117,11 @@ function SaveSlot({
   return (
     <ContextMenu items={menu} label={campaign.title} className="h-full">
       <div className={cn("ts-slot motion-card group", ended && "ts-slot-ended")}>
-        <Link href={`/campaigns/${campaign.id}`} className="ts-slot-door" data-no-motion>
+        <Link
+          href={campaign.glance?.sessionRecap?.unread ? `/campaigns/${campaign.id}?recap=${campaign.glance.sessionRecap.number}` : `/campaigns/${campaign.id}`}
+          className="ts-slot-door"
+          data-no-motion
+        >
           <span className="ts-slot-art">
             <CampaignCover
               cover={campaign.cover}
@@ -140,6 +144,12 @@ function SaveSlot({
           </span>
           <span className="ts-slot-title">{campaign.title}</span>
           <span className="ts-slot-line">{slotLine(t, campaign, userId, locale)}</span>
+          {campaign.glance?.sessionRecap?.unread ? (
+            // A session's recap this account has not read (src/lib/dm/session-recap.ts).
+            <span className="ts-slot-recap motion-pop" data-recap-ready="">
+              {t("Recap ready")}
+            </span>
+          ) : null}
           <span className="ts-slot-meta">
             {t("Level {level} start · {difficulty}", { level: campaign.startingLevel, difficulty: campaign.difficulty })}
             {campaign.maxPlayers === 1 ? t(" · solo") : ""}

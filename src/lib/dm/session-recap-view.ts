@@ -24,6 +24,7 @@ export type SessionListEntry = {
   attendees: Array<Pick<Attendee, "name" | "characterName">>;
   source: "model" | "record" | "";
   unread: boolean;
+  leftOff: string;
 };
 
 export type RecapView = {
@@ -63,6 +64,7 @@ export function sessionList(campaignId: string, viewer: Viewer): { sessions: Ses
     attendees: session.attendees.map((entry) => ({ name: entry.name, characterName: entry.characterName })),
     source: session.source,
     unread: session.status === "ready" && unread.has(session.number),
+    leftOff: session.leftOff,
   }));
   return { sessions, missing: viewer.steersStory ? sessionsMissingRecaps(campaignId) : 0 };
 }

@@ -24,6 +24,7 @@ import { SafetyPause } from "@/app/campaigns/[campaignId]/SafetyPause";
 import { TableBreakBanner, type TableBreakControl } from "@/app/campaigns/[campaignId]/TableBreakBanner";
 import { RealmArrival } from "@/app/campaigns/[campaignId]/RealmArrival";
 import { SessionHoldBanner, type SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBanner";
+import { SessionRecapHost } from "@/app/campaigns/[campaignId]/SessionRecapReader";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirmWithCheck } from "@/components/ui/ConfirmDialog";
 import { mayResumeBreak } from "@/lib/dm/table-break-logic";
@@ -1768,7 +1769,9 @@ export function SessionView({
         scheduleVersion={state.scheduleVersion}
         mayStart={Boolean(sessionControl?.held)}
         onStart={startSession}
+        recaps={hostOffers(capabilities, "sessionRecaps")}
       />
+      {hostOffers(capabilities, "sessionRecaps") ? <SessionRecapHost campaignId={campaign.id} steersStory={steersStory} /> : null}
       <SafetyPause campaignId={campaign.id} paused={state.safetyPause !== null} steersStory={steersStory} />
       <HandoutStage
         campaignId={campaign.id}
