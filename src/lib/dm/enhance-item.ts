@@ -44,6 +44,13 @@ export function rowFor(sheet: CharacterSheet, item: { index?: number; name?: str
 }
 
 // Why it cannot be laid there, checked before anything is paid.
+// The carried items an item-borne enhancement fits, by name, each once.
+export function fittingItems(sheet: CharacterSheet, held: Enhancement): string[] {
+  if (isBody(held.def)) return [];
+  const names = sheet.equipment.filter((row) => !enhanceProblem(held.entry.name, held.def, row)).map((row) => row.name);
+  return names.filter((entry, index) => names.findIndex((other) => textKey(other) === textKey(entry)) === index);
+}
+
 export function layProblem(campaignId: string, sheet: CharacterSheet, held: Enhancement, item: { index?: number; name?: string }): ToolError | null {
   const name = held.entry.name;
   if (isBody(held.def)) {
@@ -58,8 +65,8 @@ export function layProblem(campaignId: string, sheet: CharacterSheet, held: Enha
   }
   const found = rowFor(sheet, item);
   if (!found) {
-    const carried = sheet.equipment.map((row) => row.name).slice(0, 12).join(", ") || "nothing";
-    return { error: `${name} goes on an item ${sheet.name} carries; name it (they carry ${carried}).`, retry: true };
+    const fits = fittingItems(sheet, held);
+    return { error: `${name} goes on an item ${sheet.name} carries; name it in subject (${fits.length ? `it fits ${fits.slice(0, 12).join(", ")}` : "nothing they carry fits it"}).`, retry: true };
   }
   const problem = enhanceProblem(name, held.def, found.row);
   return problem ? { error: problem, refused: "rules" } : null;

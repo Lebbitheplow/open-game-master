@@ -338,6 +338,18 @@ await test("Downtime lays an enhancement from its own cost: the coin at the star
   assert.equal(world.sheet(smith.id).gold, goldBefore - 50, "the coin was paid twice");
 });
 
+await test("Downtime reads an srdName that is the enhancement's own name as nothing more, and lays it on the one carried item it fits when no item is named.", async () => {
+  const runesmith = world.addHero({ class: "fighter", level: 3, gold: 200, proficiencies: { ...TRAINED, tools: ["Smith's Tools"] }, equipment: [{ name: "Longsword", qty: 1, equipped: true }, { name: "Shield", qty: 1, equipped: true }] });
+  const started = await world.invoke("downtime", { days: 2, characterId: runesmith.id, activity: "crafting", item: "Ember Rune", srdName: "Ember Rune", tool: "Smith's Tools" });
+  assert.equal(started.ok, true, started.error);
+  assert.deepEqual(rowNamed(runesmith.id, "Longsword").enhancements?.map((entry) => entry.name), ["Ember Rune"]);
+  assert.equal(rowNamed(runesmith.id, "Shield").enhancements, undefined);
+  const twoBlades = world.addHero({ class: "fighter", level: 3, gold: 200, proficiencies: { ...TRAINED, tools: ["Smith's Tools"] }, equipment: [{ name: "Longsword", qty: 1 }, { name: "Dagger", qty: 1 }, { name: "Shield", qty: 1 }] });
+  const which = await world.invoke("downtime", { days: 2, characterId: twoBlades.id, activity: "crafting", item: "Ember Rune" });
+  assert.equal(which.ok, false);
+  assert.match(which.error, /name it in subject \(it fits Longsword, Dagger\)/);
+});
+
 await test("A magic item is made by downtime only from the table's recipe for it.", async () => {
   const noRecipe = await brew("item", "Glimmer Charm", { desc: "A charm.", itemKind: "magic_item", effects: [{ kind: "save_bonus", amount: 1 }] });
   assert.equal(noRecipe.status, 201);
