@@ -1467,6 +1467,68 @@ const livingWorld = {};
   }
 }
 
+// A table the lead runs with a ranked faction and a god (scenario
+// faction-ranks, src/lib/dm/faction-ranks-logic.ts): the party stands at +2
+// with the Reed Court, one step short of Sworn Blade, whose member keeps a
+// smithy; the Morning Lord has nobody worshipping it yet. One per viewport,
+// since the scenario moves standing and names a patron.
+const factionRanks = {};
+{
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { createNpcFromDraft } = await import("../../src/lib/db/npcs.ts");
+  const { blankDraft } = await import("../../src/lib/npcs/forge.ts");
+  const { insertShop } = await import("../../src/lib/db/shops.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Faction Ranks Table (${viewport})`,
+      description: "A table with a ranked faction and a god.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the faction ranks table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "rogue", level: 2 }));
+    const court = insertFaction(table.id, {
+      name: "The Reed Court",
+      blurb: "Ferrymen and toll-keepers of the fens.",
+      goal: "Own every crossing on the river",
+      ranks: [
+        { id: "wanted", at: -3, name: "Wanted", priceShift: 50 },
+        { id: "friend", at: 1, name: "Friend of the Court", priceShift: -10 },
+        {
+          id: "blade",
+          at: 3,
+          name: "Sworn Blade",
+          title: "Blade",
+          priceShift: -20,
+          stock: [{ name: "Reed-court longsword", priceCp: 2000 }],
+          gift: { name: "Reed signet", priceCp: 500 },
+          hook: "The Court asks its Blades to escort a barge through the fens.",
+          blessing: { name: "Reed-blessed", modifiers: [{ field: "save", mode: "add", value: 1 }] },
+        },
+      ],
+    });
+    const god = insertFaction(table.id, {
+      name: "The Morning Lord",
+      blurb: "The sun that rises over the fens.",
+      kind: "deity",
+      values: { honours: ["laid_to_rest", "mercy"], abhors: ["necromancy"] },
+      ranks: [{ id: "devout", at: 2, name: "Devout", title: "Dawnsworn", blessing: { name: "Dawn's Grace", modifiers: [{ field: "save", mode: "add", value: 1 }] } }],
+    });
+    const keeper = createNpcFromDraft(table.id, { ...blankDraft(), name: "Wendel Reedsmith", factionId: court.id });
+    insertShop(table.id, { name: "Reedside Arms", keeperNpcId: keeper.id, kind: "smith", markup: 1, stock: [{ itemName: "Dagger", qty: 3, priceCp: 200, note: "" }] });
+    setParty(table.id, { ...getParty(table.id), reputation: { [court.id]: 2 } });
+    factionRanks[viewport] = { id: table.id, court: court.id, god: god.id, wren: wren.id };
+  }
+}
+
 // A fight opened from farther off than any board holds, per viewport (issue
 // 741): it threw after the map was written and left a black board.
 const longOpening = {};
@@ -5715,6 +5777,7 @@ const ids = {
   gmTools,
   storyPrep,
   livingWorld,
+  factionRanks,
   longOpening,
   fightInBuilding,
   enemyTurns,
@@ -5843,6 +5906,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(storyPrep).map(([viewport, table]) => [table.id, `Story Prep Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(livingWorld).map(([viewport, table]) => [table.id, `Living World Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(factionRanks).map(([viewport, table]) => [table.id, `Faction Ranks Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),

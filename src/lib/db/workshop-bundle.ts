@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { normalizeFactionKind, normalizeRanks, normalizeValues } from "@/lib/dm/faction-ranks-logic";
 import { writeBundleStory } from "@/lib/db/workshop-bundle-story";
 import { arrivingSpeciesPictures, withLandedPictures } from "@/lib/db/species-picture-travel";
 import { markPrivateSource, markShelfArrivals } from "@/lib/db/private-sources";
@@ -450,8 +451,8 @@ function writeBundleRows(
     for (const [index, faction] of bundle.factions.entries()) {
       const factionId = crypto.randomUUID();
       db.prepare(
-        `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         factionId,
         workshop.id,
@@ -464,6 +465,9 @@ function writeBundleRows(
         factionPortraits[index],
         // Only realms that landed: a ref the bundle never defined is no land.
         JSON.stringify([...new Set((faction.realms ?? []).filter((ref) => ref && lands.landed.has(ref)).map(lands.realmFor))]),
+        normalizeFactionKind(faction.kind),
+        JSON.stringify(normalizeRanks(faction.ranks)),
+        JSON.stringify(normalizeValues(faction.values)),
         now,
         now,
       );

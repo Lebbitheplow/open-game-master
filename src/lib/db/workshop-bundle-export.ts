@@ -1,4 +1,5 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { normalizeFactionKind, normalizeRanks, normalizeValues } from "@/lib/dm/faction-ranks-logic";
 import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
 import { createHash } from "node:crypto";
@@ -195,7 +196,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { ...IDENTITY, created_by_user_id: "the importer", drawn_json: "what was drawn is the source table's play" },
   },
   factions: {
-    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json"],
+    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json"],
     left: { ...IDENTITY },
   },
   campaign_themes: {
@@ -342,7 +343,7 @@ export function exportWorkshopBundle(
     workshopId,
   );
   const factionRows = allRows(
-    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json FROM factions WHERE campaign_id = ?`,
+    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json FROM factions WHERE campaign_id = ?`,
     workshopId,
   ).sort(rowsByName);
   const ownIds = (rows: Array<Row & { home?: string }>) => rows.map((row) => (row.home === undefined || row.home === workshopId ? str(row.id) : ""));
@@ -380,7 +381,10 @@ export function exportWorkshopBundle(
     stock: shopRows.flatMap((row) => [
       ...normalizeStock(parseJson<unknown>(str(row.stock_json, "[]"), [])),
       ...normalizeStock(parseJson<unknown>(str(row.prepared_stock_json) || "[]", [])),
-    ]).map((line) => line.itemName),
+    ]).map((line) => line.itemName).concat(
+      // What a faction's ranks sell and give (faction-ranks-logic.ts).
+      factionRows.flatMap((row) => normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])).flatMap((rank) => [...rank.stock, ...(rank.gift ? [rank.gift] : [])].map((item) => item.name))),
+    ),
     // Every word the workshop's prep says, wherever it is written.
     texts: [
       ...beats.map((row) => `${str(row.title)}\n${str(row.body)}`),
@@ -388,7 +392,7 @@ export function exportWorkshopBundle(
       ...locationRows.map((row) => str(row.layout_description)),
       ...loreRows.map((row) => str(row.body)),
       ...npcRows.map((row) => [str(row.trait), str(row.role), ...stringsIn(parseJson<unknown>(str(row.personality_json), str(row.personality_json))), ...stringsIn(parseJson<unknown>(str(row.goals_json), str(row.goals_json)))].join("\n")),
-      ...factionRows.map((row) => `${str(row.blurb)}\n${str(row.goal)}`),
+      ...factionRows.map((row) => `${str(row.blurb)}\n${str(row.goal)}\n${normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])).map((rank) => rank.hook).join("\n")}`),
       ...mapRows.map((row) => str(row.notes)),
       ...allRows(`SELECT notes FROM overworld_maps WHERE campaign_id = ?`, workshopId).map((row) => str(row.notes)),
       getHouseRulesText(workshopId),
@@ -468,6 +472,9 @@ export function exportWorkshopBundle(
       members: allRows(`SELECT name FROM npcs WHERE campaign_id = ? AND faction_id = ?`, workshopId, String(row.id)).map((npc) => str(npc.name)),
       portrait: loadImage(row.portrait_path, budget),
       realms: parseJson<unknown[]>(str(row.realm_ids_json, "[]"), []).filter((id): id is string => typeof id === "string").slice(0, 20),
+      kind: normalizeFactionKind(row.kind),
+      ranks: normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])),
+      values: normalizeValues(parseJson<unknown>(str(row.values_json, "{}"), {})),
     })),
     encounters: encounterRows.map((row) => {
       const map = parseJson<Record<string, unknown>>(str(row.map_json, "{}"), {});

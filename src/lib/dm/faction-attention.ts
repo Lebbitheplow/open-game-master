@@ -7,7 +7,8 @@ import { listFactions } from "@/lib/db/factions";
 import { listRecentMessages } from "@/lib/db/messages";
 import { listNpcs } from "@/lib/db/npcs";
 import { getParty, setParty } from "@/lib/db/party";
-import { factionsNamedSince, factionsToSettle, type FactionMember, type NamedLine } from "@/lib/dm/faction-logic";
+import { listSheets } from "@/lib/db/sheets";
+import { factionsNamedSince, factionsToSettle, renderFactionsForPrompt, type FactionMember, type NamedLine } from "@/lib/dm/faction-logic";
 import { isNarration } from "@/lib/dm/ooc-question";
 
 // The lines of play read for names: about the last few exchanges.
@@ -53,4 +54,19 @@ export function recordFactionReview(campaignId: string, transcript: string, chap
   const party = getParty(campaignId);
   const ids = factionsToSettle(factions, transcript, membersOf(campaignId), party.reputationMovedAt, chapterStartedAt);
   setParty(campaignId, { ...party, factionReview: ids.length ? { ids, at: closedAt } : null });
+}
+
+// The GM's factions block for a turn: every faction with the party's standing
+// and rank, each god with its worshippers' favour, and what play has dealt
+// with lately.
+export function factionsBlockFor(campaignId: string): string {
+  const factions = listFactions(campaignId);
+  if (!factions.length) {
+    return "";
+  }
+  const party = getParty(campaignId);
+  const characters = factions.some((faction) => faction.kind === "deity")
+    ? listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => ({ id: sheet.id, name: sheet.name }))
+    : [];
+  return renderFactionsForPrompt(factions, party.reputation, true, factionAttention(campaignId), { favour: party.favour, patrons: party.patrons, characters });
 }

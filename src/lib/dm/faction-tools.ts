@@ -1,11 +1,14 @@
-import { nowIso } from "@/lib/db/core";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import { findFactionByName, getFaction, listFactions, updateFaction } from "@/lib/db/factions";
 import { insertFact } from "@/lib/db/facts";
-import { getParty, setParty } from "@/lib/db/party";
+import { getParty } from "@/lib/db/party";
+import { listSheets } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
-import { clampReputation, reputationWord } from "@/lib/dm/faction-logic";
+import { clampReputation, reputationWord, type Faction } from "@/lib/dm/faction-logic";
+import { setStanding, worshippersOf } from "@/lib/dm/faction-ranks";
+import { standingWith } from "@/lib/dm/faction-standing";
+import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { fittedText, fittedLine } from "@/lib/dm/fitted-text";
 
@@ -26,7 +29,7 @@ export const factionTools: ToolDef[] = [
     function: {
       name: "adjust_reputation",
       description:
-        "Move the party's standing with a faction by a step or two after something they did in front of that faction's people: kept a bargain, robbed a caravan, saved a member. The server clamps it to the minus five to five ladder. Call it before narrating the faction's reaction.",
+        "Move the party's standing with a faction a step or two for what its people saw or heard them do. The server clamps it to -5..5. Call it before narrating their reaction.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -34,6 +37,7 @@ export const factionTools: ToolDef[] = [
           faction: { type: "string", description: "The faction's name or id from GAME STATE." },
           delta: { type: "integer", minimum: -2, maximum: 2, description: "Plus for regard, minus for grievance." },
           reason: { type: "string", description: "One line on what earned it." },
+          character: { type: "string", description: "A god's worshipper (characterId)." },
         },
         required: ["faction", "delta", "reason"],
       },
@@ -58,6 +62,20 @@ export const factionTools: ToolDef[] = [
   },
 ];
 
+// The tools as a table is offered them. A god's favour is each worshipper's
+// own, so on a table with a god adjust_reputation may name whose; a table
+// without one is not offered the field and pays nothing for it.
+export function factionToolsFor(campaignId: string): ToolDef[] {
+  if (listFactions(campaignId).some((faction) => faction.kind === "deity")) {
+    return factionTools;
+  }
+  return factionTools.map((tool) => {
+    if (tool.function.name !== "adjust_reputation") return tool;
+    const properties = Object.fromEntries(Object.entries((tool.function.parameters as { properties: Record<string, unknown> }).properties).filter(([key]) => key !== "character"));
+    return { ...tool, function: { ...tool.function, parameters: { ...tool.function.parameters, properties } } };
+  });
+}
+
 function resolveFaction(campaignId: string, ref: string) {
   const byId = getFaction(ref);
   if (byId && byId.campaignId === campaignId) {
@@ -70,6 +88,7 @@ const adjustSchema = z.object({
   faction: z.string().trim().min(1),
   delta: z.coerce.number().int().min(-2).max(2),
   reason: fittedText(200).default(""),
+  character: z.string().trim().max(80).optional(),
 });
 
 export function handleAdjustReputation(campaign: Campaign, rawArguments: string): ToolResult {
@@ -87,29 +106,59 @@ export function handleAdjustReputation(campaign: Campaign, rawArguments: string)
   if (args.delta === 0) {
     return { error: "delta is 0, which moves nothing: give +1 or +2 for regard, -1 or -2 for a grievance, or leave the standing alone.", retry: true };
   }
-  const party = getParty(campaign.id);
-  const before = party.reputation[faction.id] ?? 0;
-  const after = clampReputation(before + args.delta);
-  setParty(campaign.id, {
-    ...party,
-    reputation: { ...party.reputation, [faction.id]: after },
-    reputationMovedAt: { ...party.reputationMovedAt, [faction.id]: nowIso() },
-    // Settled: the closed chapter's review no longer asks for this one.
-    factionReview: party.factionReview ? reviewWithout(party.factionReview, faction.id) : null,
-  });
-  if (args.reason) {
-    insertFact({
-      campaignId: campaign.id,
-      category: "world",
-      subject: faction.name,
-      fact: `The party's standing with ${faction.name} ${args.delta > 0 ? "rose" : "fell"}: ${args.reason}`,
-      knownBy: "party",
-      source: "manual",
-    });
-    publishEphemeral(campaign.id, "facts_updated", {});
+  if (faction.kind === "deity") {
+    return adjustFavour(campaign, faction, args.delta, args.reason, args.character);
   }
-  publishEphemeral(campaign.id, "factions_updated", { at: Date.now() });
-  return { ok: true, faction: faction.name, before, after, standing: reputationWord(after) };
+  const before = getParty(campaign.id).reputation[faction.id] ?? 0;
+  const moved = setStanding(campaign, faction, clampReputation(before + args.delta));
+  recordMove(campaign, faction, args.delta, args.reason, "The party's standing");
+  return {
+    ok: true,
+    faction: faction.name,
+    before,
+    after: moved.after,
+    standing: reputationWord(moved.after),
+    ...(moved.notes.length ? { ranks: moved.notes } : {}),
+  };
+}
+
+function recordMove(campaign: Campaign, faction: Faction, delta: number, reason: string, whose: string) {
+  if (!reason) {
+    return;
+  }
+  insertFact({
+    campaignId: campaign.id,
+    category: "world",
+    subject: faction.name,
+    fact: `${whose} with ${faction.name} ${delta > 0 ? "rose" : "fell"}: ${reason}`,
+    knownBy: "party",
+    source: "manual",
+  });
+  publishEphemeral(campaign.id, "facts_updated", {});
+}
+
+// A god's favour moves for one worshipper, or for every worshipper when the
+// call names none: what the party did together, its gods all saw.
+function adjustFavour(campaign: Campaign, faction: Faction, delta: number, reason: string, character: string | undefined): ToolResult {
+  const sheets = listSheets(campaign.id).filter((sheet) => !sheet.isCompanion);
+  const named = character ? resolveSheetRef(character, sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))) : null;
+  if (character && !named) {
+    return unknownSheetRef("character", character, sheets);
+  }
+  const targets = named ? [named] : worshippersOf(campaign.id, faction.id);
+  if (!targets.length) {
+    return {
+      error: `${faction.name} is a god, and its favour is each worshipper's own. Nobody names ${faction.name} as their patron yet: send character with the characterId of whoever earned it.`,
+      retry: true,
+    };
+  }
+  const moves = targets.map((sheet) => {
+    const before = standingWith(campaign.id, faction, sheet.id);
+    const moved = setStanding(campaign, faction, before + delta, sheet.id);
+    recordMove(campaign, faction, delta, reason, `${sheet.name}'s favour`);
+    return { character: sheet.name, before, after: moved.after, standing: reputationWord(moved.after), ...(moved.notes.length ? { ranks: moved.notes } : {}) };
+  });
+  return { ok: true, faction: faction.name, favour: moves };
 }
 
 const noteSchema = z.object({
@@ -151,9 +200,4 @@ export function shiftFactionPower(campaignId: string, factionId: string, power: 
   updateFaction(factionId, { power });
   // A faction's rise or fall is news the party may hear (src/lib/world/news-logic.ts).
   insertFact({ campaignId, category: "world", subject: faction.name, fact, knownBy: "dm", source: "simulation", news: true });
-}
-
-function reviewWithout(review: { ids: string[]; at: string }, factionId: string): { ids: string[]; at: string } | null {
-  const ids = review.ids.filter((id) => id !== factionId);
-  return ids.length ? { ...review, ids } : null;
 }

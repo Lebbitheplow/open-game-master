@@ -3,6 +3,8 @@ import { checkParts, checkSaid, dieParts, dieSaid, npcTarget, saidCheckParts, sh
 import { z } from "zod";
 import { reactionBias } from "@/lib/dm/safety-logic";
 import { reputationDcOffset } from "@/lib/dm/faction-logic";
+import { standingWith } from "@/lib/dm/faction-standing";
+import { getFaction } from "@/lib/db/factions";
 import { getParty } from "@/lib/db/party";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getSheetById, sheetNamesById } from "@/lib/db/sheets";
@@ -490,7 +492,9 @@ export function handleSocialCheck(
   // ride this check like any other, and the carrier is spent by it.
   // A faction's member leans on the party's standing with that faction
   // (docs/vtt-parity-implementation-plan.md section 6).
-  const factionOffset = npc.factionId ? reputationDcOffset(getParty(campaign.id).reputation[npc.factionId] ?? 0) : 0;
+  // A god's priest leans on the speaker's own favour with that god.
+  const order = npc.factionId ? getFaction(npc.factionId) : null;
+  const factionOffset = order && order.campaignId === campaign.id ? reputationDcOffset(standingWith(campaign.id, order, sheet.id)) : 0;
   // The files a mystery character keeps on this person (genre-b-mystery-dossier.ts).
   const edge = socialEdge(campaign.id, sheet, npc.name, args.approach);
   const dc = Math.max(5, socialCheckDc(npc.attitude) + factionOffset + edge.dcShift);

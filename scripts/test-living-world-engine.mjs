@@ -228,4 +228,32 @@ await test("the places a seat may read hold no secret for a player", () => {
   }
 });
 
+// Faction ranks and held places together: a rank's price at the counter
+// holds in a town the faction holds, once the party has heard it does.
+await test("a rank's discount holds at a shop in a place its faction holds, once the party has heard of the holding", async () => {
+  const { insertShop } = await import("../src/lib/db/shops.ts");
+  const { getParty, setParty } = await import("../src/lib/db/party.ts");
+  const { shopPerks } = await import("../src/lib/dm/faction-standing.ts");
+  const { hearPlaces } = await import("../src/lib/world/place-changes.ts");
+  const market = createCampaign(owner.id, { title: "Market Days", description: "", theme: "high-fantasy", maxPlayers: 4, startingLevel: 1, difficulty: "normal", gameSettings: {} });
+  const guild = insertFaction(market.id, { name: "Salt Guild", goal: "own every road", blurb: "merchant lords", power: 3 });
+  updateFaction(guild.id, { ranks: [{ id: "friend", at: 1, name: "Guild Friend", priceShift: -20, stock: [] }] });
+  setParty(market.id, { ...getParty(market.id), reputation: { [guild.id]: 1 } });
+  upsertCurrentLocation({ campaignId: market.id, name: "Oakhollow", connections: ["Stonebridge"] });
+  const stonebridge = insertKnownLocation({ campaignId: market.id, name: "Stonebridge", connections: ["Oakhollow"] });
+  const stall = insertShop(market.id, { name: "Bridge Stall", locationId: stonebridge.id, locationName: "Stonebridge", kind: "general", stock: [] });
+  assert.equal(shopPerks(market.id, stall), null, "a town nobody holds gives no rank its price");
+  const held = changePlace(market.id, { locationId: stonebridge.id, kind: "held", faction: guild.id, why: "the guild bought the bridge tolls", by: "gm" });
+  assert.ok(!("error" in held), JSON.stringify(held));
+  assert.equal(shopPerks(market.id, stall), null, "a holding the party has not heard of showed itself in a price");
+  hearPlaces(market.id, ["Stonebridge"]);
+  const perks = shopPerks(market.id, stall);
+  assert.equal(perks?.shift, -20);
+  assert.equal(perks?.factionName, "Salt Guild");
+  // A town razed since: no holder, no price.
+  changePlace(market.id, { locationId: stonebridge.id, kind: "razed", faction: guild.id, by: "gm" });
+  hearPlaces(market.id, ["Stonebridge"]);
+  assert.equal(shopPerks(market.id, stall), null);
+});
+
 console.log(`living world engine: ${passed} passed`);
