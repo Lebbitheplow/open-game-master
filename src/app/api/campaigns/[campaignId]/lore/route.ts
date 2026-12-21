@@ -49,8 +49,12 @@ export async function GET(
     entries: dm
       ? entries.map((entry) => (table && hasInlineDice(entry.body) ? { ...entry, rolled: keptInlineTotals(campaignId, loreSubject(entry.id), entry.body) } : entry))
       : entries.map((entry) => {
-          const shown = { ...entry, body: stripSecretBlocks(entry.body) };
-          return table && hasInlineDice(shown.body) ? { ...shown, body: loreAsRolled(campaignId, shown).body } : shown;
+          // Rolled on the whole entry, the words the storyteller and the GM
+          // keep the totals against, and only then are the secrets taken
+          // out: rolling the cut text would key the totals to other words,
+          // and every reading would roll them afresh for the other side.
+          const rolled = table && hasInlineDice(entry.body) ? loreAsRolled(campaignId, entry).body : entry.body;
+          return { ...entry, body: stripSecretBlocks(rolled) };
         }),
   });
 }

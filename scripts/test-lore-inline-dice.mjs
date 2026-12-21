@@ -110,6 +110,20 @@ try {
     const seen = (await get(campaign.id)).entries.find((candidate) => candidate.id === entry.id);
     assert.equal(seen.body, `${total} trolls now.`, "the player reads the number the GM kept");
     assert.equal(seen.rolled, undefined);
+    // An entry with a GM's secret in it: the player reads the numbers the
+    // storyteller and the GM read, without the secret, and no reading
+    // rolls them again.
+    await as(lead);
+    const hidden = lore(campaign.id, "[[1d20]] sailors drowned here.\n\n:::secret\nThe captain sank it for [[1d100]] gold.\n:::\n\nTheir bell still rings.");
+    const told = loreAsRolled(campaign.id, hidden).body;
+    const recorded = rollsOnRecord();
+    await as(player);
+    const read = (await get(campaign.id)).entries.find((candidate) => candidate.id === hidden.id);
+    assert.ok(!read.body.includes("captain") && !read.body.includes("[["), read.body);
+    assert.equal(read.body.split("\n")[0], told.split("\n")[0], "the player reads the storyteller's number");
+    assert.equal(loreAsRolled(campaign.id, getLoreEntry(hidden.id)).body, told, "the storyteller's numbers stand after a player read");
+    assert.equal(rollsOnRecord(), recorded, "a player's reading rolls nothing kept already");
+    await as(player);
     // A player cannot roll the GM's lore.
     const refused = await rollRoute.POST(
       new Request(`http://local/api/campaigns/${campaign.id}/lore/${entry.id}/roll`, { method: "POST", body: JSON.stringify({ index: 0 }) }),
