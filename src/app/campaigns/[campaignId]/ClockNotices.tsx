@@ -1,7 +1,6 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { useT } from "@/lib/locale";
 import { overlayRoot } from "@/lib/overlay-root";
@@ -22,9 +21,9 @@ export function ClockNotices({
   onDismiss: (clockId: string) => void;
 }) {
   const t = useT();
-  const [root, setRoot] = useState<HTMLElement | null>(null);
-  useEffect(() => setRoot(overlayRoot()), []);
-  if (!root || !notices.length) return null;
+  // A notice only ever arrives over the live stream, in the browser, so the
+  // overlay root is there to portal into whenever there is one to show.
+  if (!notices.length || typeof document === "undefined") return null;
   return createPortal(
     <div className="pointer-events-none fixed inset-x-2 top-16 z-[60] flex flex-col items-end gap-2 sm:inset-x-auto sm:right-4" aria-live="polite" data-clock-notices="">
       {notices.map((notice) => (
@@ -53,6 +52,6 @@ export function ClockNotices({
         </div>
       ))}
     </div>,
-    root,
+    overlayRoot(),
   );
 }

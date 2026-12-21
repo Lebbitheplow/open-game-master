@@ -1,7 +1,7 @@
 "use client";
 
 import type { LucideIcon } from "lucide-react";
-import { memo, useEffect, useState } from "react";
+import { memo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
@@ -164,6 +164,13 @@ export function tabBadgeClass(tab: PanelTab): string {
   );
 }
 
+// The panel a link named with ?panel=, among those a link may open.
+function linkedPanel(): PanelTab | null {
+  if (typeof window === "undefined") return null;
+  const wanted = new URLSearchParams(window.location.search).get("panel");
+  return wanted === "story" || wanted === "party" || wanted === "dm" || wanted === "world" ? wanted : null;
+}
+
 // Owns which panel tab is active (shared by rail and mobile) and which column
 // shows below lg. The auto-jumps mirror the old SidePanel behavior and pull
 // mobile users onto the panel column too: an incoming chat target opens the
@@ -179,18 +186,12 @@ export function useSessionTabs({
   // stale selection falls back exactly as battle does when the map goes.
   isLead: boolean;
 }) {
-  const [panelTab, setPanelTab] = useState<PanelTab>("party");
-  const [mobileView, setMobileView] = useState<MobileView>("chat");
   // A link that names a panel (the Next session page's lines, a filled
-  // clock's notice: ?panel=story&section=clocks) opens on it, once. Read
-  // after mount so the server's first paint and the browser's agree.
-  useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("panel");
-    if (wanted === "story" || wanted === "party" || wanted === "dm" || wanted === "world") {
-      setPanelTab(wanted);
-      setMobileView("panel");
-    }
-  }, []);
+  // clock's notice: ?panel=story&section=clocks) opens on it. The table is
+  // drawn only in the browser, once its stream has loaded, so the address
+  // is there to read when these first take their values.
+  const [panelTab, setPanelTab] = useState<PanelTab>(() => linkedPanel() ?? "party");
+  const [mobileView, setMobileView] = useState<MobileView>(() => (linkedPanel() ? "panel" : "chat"));
 
   // "Message" on a party card jumps to the chat tab; SideChatPanel opens the
   // 1:1 thread from the same request. State-from-props during render, per

@@ -6,7 +6,7 @@ import { initiativeCharacter } from "@/lib/player-characters";
 import { BookMarked, BookOpen, CalendarClock, Flag, Heart, History, KeyRound, ListChecks, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
 import Link from "next/link";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { Suspense, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Suspense, useMemo, useState, type ReactNode } from "react";
 import type { CampaignMessage } from "@/lib/db/messages";
 import type { DmBeat } from "@/lib/db/dm-beats";
 import { ConsoleOutcomeBanner } from "@/app/campaigns/[campaignId]/ConsoleOutcomeBanner";
@@ -65,6 +65,10 @@ const {
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
   SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel,
 } = panels;
+
+function linkedSection(): string | null {
+  return typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("section");
+}
 
 // Everything the side panel's content needs. SidePanel adds the rail's own
 // props (the tab list, badges, the mobile switch) on top of these.
@@ -307,14 +311,13 @@ export function SidePanelRouter({
   const capabilities = useCapabilities();
   // Which section of Party and Story is showing. Local state: nothing outside
   // this panel reads or sets them.
-  const [partySection, setPartySection] = useState<PartySection>("party");
-  const [storySection, setStorySection] = useState<StorySection>("story");
-  // The section a link named (?section=clocks), after mount, once.
-  useEffect(() => {
-    const wanted = new URLSearchParams(window.location.search).get("section");
-    if (wanted === "quests" || wanted === "secrets" || wanted === "clocks" || wanted === "story") setStorySection(wanted);
-    if (wanted === "factions") setPartySection("factions");
-  }, []);
+  // A link may name the section to open on (?section=clocks); see
+  // SessionTabs.tsx linkedPanel.
+  const [partySection, setPartySection] = useState<PartySection>(() => (linkedSection() === "factions" ? "factions" : "party"));
+  const [storySection, setStorySection] = useState<StorySection>(() => {
+    const wanted = linkedSection();
+    return wanted === "quests" || wanted === "secrets" || wanted === "clocks" ? wanted : "story";
+  });
   // A Browse wares from the chat turns Party to its Market, once per press.
   // State-from-props during render, as useSessionTabs takes a chat target.
   const [seenMarketAt, setSeenMarketAt] = useState(0);
