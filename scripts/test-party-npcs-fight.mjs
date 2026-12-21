@@ -198,4 +198,37 @@ await test("a tracked NPC killed in a fight as a foe is dead in their record, an
   assert.doesNotMatch(npcRosterForPrompt(world.campaignId).find((npc) => npc.name === "Brother Osric").state, /dead/);
 });
 
+// Issue 1466: a magistrate left at the lock workshop (withParty never
+// cleared), her prisoner, and a man the watch cuffed all stood on the party's
+// side of every later fight, because a keeper nobody tracked was taken for a
+// hero and the travellers' places followed the party on every move.
+await test("issue 1466: a prisoner the watch holds, and a keeper set down elsewhere with hers, are at no later fight; the party's own prisoner is", async () => {
+  const { handleSetNpc } = await import("../src/lib/dm/social-tools.ts");
+  assert.ok((await world.invoke("move_party", { name: "Mallowcross" })).ok);
+  for (const name of ["Rusk Vell", "Elin Ward", "Caelan Voss", "Tam the Smuggler"]) {
+    upsertNpc({ campaignId: world.campaignId, name, location: "Mallowcross" });
+  }
+  state({ name: "Rusk Vell", custody: "captive", heldBy: "the Mallowcross watch", restraint: "chained", condition: "unconscious" });
+  state({ name: "Elin Ward", withParty: true });
+  state({ name: "Caelan Voss", custody: "captive", heldBy: "Elin Ward", restraint: "bound" });
+  state({ name: "Tam the Smuggler", custody: "captive", heldBy: "Brakk", restraint: "bound" });
+  assert.ok((await world.invoke("move_party", { name: "the upstream lock workshop" })).ok);
+  assert.ok((await world.invoke("move_party", { name: "Valebridge" })).ok);
+  handleSetNpc(world.campaign(), JSON.stringify({ name: "Elin Ward", location: "the upstream lock workshop" }));
+  assert.ok((await world.invoke("move_party", { name: "Chainhouse Low Landing" })).ok);
+  const fight = await world.beginFight([{ monster: "giant crab" }]);
+  const names = encounters.listEnemies(fight.id).map((row) => row.displayName);
+  for (const absent of ["Rusk Vell", "Elin Ward", "Caelan Voss"]) {
+    assert.ok(!names.includes(absent), `${absent} is not at the landing's fight: ${names.join(", ")}`);
+  }
+  assert.ok(names.includes("Tam the Smuggler"), `the party's own prisoner is: ${names.join(", ")}`);
+  assert.equal(getNpcByName(world.campaignId, "Rusk Vell").location, "Mallowcross");
+  assert.equal(getNpcByName(world.campaignId, "Rusk Vell").state.condition, "unconscious", "his record is untouched");
+  assert.equal(getNpcByName(world.campaignId, "Caelan Voss").state.heldBy, "Elin Ward");
+  for (const row of encounters.listEnemies(fight.id)) {
+    encounters.patchEnemyHp(row.id, 0, "dead");
+  }
+  assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
+});
+
 finish();

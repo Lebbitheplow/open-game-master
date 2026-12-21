@@ -168,6 +168,48 @@ await test("While the party marches at a normal or fast pace no one can use stea
   await world.invoke("pass_time", { amount: 10, unit: "minutes" });
 });
 
+// Play-test 2026-12-19 (campaign 3): the party travelled an hour into the
+// forest at a normal pace and move_party took them to the goblin camp. The
+// player's "Kara schleicht" was refused as stealth on a normal-pace march,
+// and two turns stalled while the model explained the rule. Arriving where
+// the march was going ends it, as a rest or pass_time does.
+await test("Arriving at a new place ends the march: stealth there is no longer refused for the pace, and the next travel sets a pace again", async () => {
+  await at(9);
+  await world.invoke("move_party", { name: "The Forest Road", visionClear: false });
+  await world.invoke("travel", { hours: 1, pace: "normal", characterIds: [walker.id] });
+  const onRoad = await world.invoke("request_roll", { characterId: walker.id, kind: "skill_check", skill: "stealth", reason: "past a patrol" });
+  assert.equal(onRoad.ok, false, "a normal-pace march allowed stealth");
+  // The refusal names the arrival among the ways the march ends.
+  assert.match(onRoad.error, /move_party to the place they have reached, pass_time or a rest/);
+  const arrived = await world.invoke("move_party", { name: "The Goblin Camp", visionClear: false });
+  assert.equal(arrived.ok, true, arrived.error);
+  assert.equal(getClock(world.campaignId).travelPace, undefined);
+  world.dice(10);
+  const sneak = await world.invoke("request_roll", { characterId: walker.id, kind: "skill_check", skill: "stealth", reason: "up to the camp" });
+  world.clearDice();
+  assert.equal(sneak.ok, true, sneak.error);
+  await world.invoke("travel", { hours: 1, pace: "fast", characterIds: [walker.id] });
+  assert.equal(getClock(world.campaignId).travelPace, "fast");
+  await world.invoke("pass_time", { amount: 10, unit: "minutes" });
+});
+
+// So does a fight on the road: the pace outlived it, and a Stealth check
+// once the last goblin fell was refused as stealth on the march. The pace
+// still counts against an ambush as the fight opens (test-audit1116-tactics
+// Q01); it is the march after it that is over.
+await test("A fight on the road ends the march: a Stealth check after it is no longer refused for the pace", async () => {
+  await at(9);
+  await world.invoke("travel", { hours: 1, pace: "normal", characterIds: [walker.id] });
+  assert.equal(getClock(world.campaignId).travelPace, "normal");
+  await kit.fight(1);
+  assert.equal(getClock(world.campaignId).travelPace, undefined, "the fight left the party on the march");
+  await kit.endFight();
+  world.dice(10);
+  const sneak = await world.invoke("request_roll", { characterId: walker.id, kind: "skill_check", skill: "stealth", reason: "on past the bodies" });
+  world.clearDice();
+  assert.equal(sneak.ok, true, sneak.error);
+});
+
 await test("Travel reports the miles covered (4, 3 or 2 an hour, half in difficult terrain), and a journey given in miles takes the hours its pace needs.", async () => {
   await at(8);
   const fast = await world.invoke("travel", { hours: 6, pace: "fast", characterIds: [walker.id] });
@@ -175,7 +217,11 @@ await test("Travel reports the miles covered (4, 3 or 2 an hour, half in difficu
   assert.equal(fast.result.miles, 24);
   // A long march can roll new weather; the rough leg is measured in clear air.
   await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  // Its last four hours are past the day's 8: their saves hold, so no failed
+  // one halts the leg short of its miles.
+  world.dice(20, 20, 20, 20);
   const rough = await world.invoke("travel", { hours: 6, pace: "normal", terrain: "difficult", characterIds: [walker.id] });
+  world.clearDice();
   assert.equal(rough.result.miles, 9);
   await at(8);
   const before = clockOf(world);

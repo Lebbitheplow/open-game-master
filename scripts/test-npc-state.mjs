@@ -12,7 +12,7 @@ const { test, finish } = suite("test-npc-state");
 const logic = await import("../src/lib/dm/npc-state-logic.ts");
 const { handleNpcState, npcStateTools } = await import("../src/lib/dm/npc-state-tools.ts");
 const { rankNpcsForPrompt } = await import("../src/lib/dm/npc-rank-logic.ts");
-const { upsertNpc, getNpcByName } = await import("../src/lib/db/npcs.ts");
+const { upsertNpc, getNpcByName, listNpcs } = await import("../src/lib/db/npcs.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
 
@@ -118,8 +118,32 @@ await test("who follows the party: its travellers, its prisoners, and the prison
     candidate("Held by Nera", { custody: "captive", heldBy: "Nera" }),
     candidate("Loop A", { custody: "captive", heldBy: "Loop B" }),
     candidate("Loop B", { custody: "captive", heldBy: "Loop A" }),
-  ]);
+  ], ["Brakk"]);
   assert.deepEqual(followers.sort(), ["Aldren", "Mara", "Rugo"]);
+});
+
+// Issue 1466: a prisoner the town watch cuffed at Mallowcross was taken for
+// the party's, because nobody tracked "the watch", and stood in every fight
+// after it.
+await test("a prisoner of someone the record does not know stays put; the party's own prisoners go, by any name it goes by", () => {
+  const party = ["Mike Arden", "Ser Veyra"];
+  const followers = logic.partyFollowers([
+    candidate("Rusk", { custody: "captive", heldBy: "the Mallowcross watch", restraint: "chained", condition: "unconscious" }),
+    candidate("By Mike", { custody: "captive", heldBy: "Mike" }),
+    candidate("By both", { custody: "captive", heldBy: "Mike and Veyra" }),
+    candidate("By the party", { custody: "captive", heldBy: "the party" }),
+    candidate("Ser Veyra", {}),
+    candidate("By the companion", { custody: "captive", heldBy: "Ser Veyra" }),
+    candidate("Ward", {}),
+    candidate("Voss", { custody: "captive", heldBy: "Ward" }),
+    candidate("Rusk, taken along", { custody: "captive", heldBy: "the Mallowcross watch", withParty: true }),
+  ], party);
+  assert.deepEqual(followers.sort(), ["By Mike", "By both", "By the companion", "By the party", "Rusk, taken along"].sort());
+  assert.equal(logic.keptByParty("Sergeant Mikel", party), false, "a name that only begins like a hero's is someone else");
+  assert.equal(logic.keptByParty("Ser Aldo of the watch", party), false, "nor one that shares a title");
+  assert.equal(logic.keptByParty("", party), false);
+  assert.equal(logic.keptByParty("il gruppo", []), true);
+  assert.equal(logic.keptByParty("the party's guards", []), true);
 });
 
 await test("when the party moves, its travellers and prisoners are moved with it and nobody else is", async () => {
@@ -192,11 +216,11 @@ const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
 await test("the read is due only when someone named is held or down, a change shows, or the party moves holding someone", () => {
   const free = { name: "Nera", aliases: [], record: "" };
   const held = { name: "Rugo", aliases: [], record: "prisoner of Brakk, bound" };
-  assert.equal(guard.stateGuardDue({ named: [free], narration: "Nera hands out the bread.", partyMoved: false, partyHolds: false }), false);
-  assert.equal(guard.stateGuardDue({ named: [], narration: "The road is empty.", partyMoved: false, partyHolds: true }), false);
-  assert.equal(guard.stateGuardDue({ named: [held], narration: "Rugo stares.", partyMoved: false, partyHolds: true }), true);
-  assert.equal(guard.stateGuardDue({ named: [free], narration: "Nera falls, svenuta.", partyMoved: false, partyHolds: false }), true);
-  assert.equal(guard.stateGuardDue({ named: [], narration: "You set off.", partyMoved: true, partyHolds: true }), true);
+  assert.equal(guard.stateGuardDue({ named: [free], narration: "Nera hands out the bread.", partyMoved: false, partyFollowed: false }), false);
+  assert.equal(guard.stateGuardDue({ named: [], narration: "The road is empty.", partyMoved: false, partyFollowed: true }), false);
+  assert.equal(guard.stateGuardDue({ named: [held], narration: "Rugo stares.", partyMoved: false, partyFollowed: true }), true);
+  assert.equal(guard.stateGuardDue({ named: [free], narration: "Nera falls, svenuta.", partyMoved: false, partyFollowed: false }), true);
+  assert.equal(guard.stateGuardDue({ named: [], narration: "You set off.", partyMoved: true, partyFollowed: true }), true);
   assert.deepEqual(guard.peopleNamed("Rugo grunts.", [held, free]).map((person) => person.name), ["Rugo"]);
 });
 
@@ -258,6 +282,68 @@ await test("taken along with the party, a character left on the record elsewhere
   upsertNpc({ campaignId: world.campaignId, name: "Left at the mill", location: "the mill" });
   assert.equal(state({ name: "Left at the mill", custody: "captive", heldBy: "Brakk", withParty: true }).ok, true);
   assert.equal(placeOf("Left at the mill"), "the crossroads");
+});
+
+await test("issue 1466: a prisoner the watch holds stays where the party leaves him, and npc_state says how to take him along", () => {
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "Mallowcross" });
+  upsertNpc({ campaignId: world.campaignId, name: "Rusk Vell", location: "Mallowcross" });
+  const cuffed = state({ name: "Rusk Vell", custody: "captive", heldBy: "the Mallowcross watch", restraint: "chained", condition: "unconscious" });
+  assert.match(cuffed.note, /stays here with them when the party moves; if the party takes Rusk Vell along, send withParty true/);
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "Valebridge" });
+  assert.equal(placeOf("Rusk Vell"), "Mallowcross");
+  const ours = state({ name: "Rusk Vell", heldBy: "Brakk" });
+  assert.doesNotMatch(ours.note, /withParty true/, "a prisoner of the party needs no word");
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "Ternmarket" });
+  assert.equal(placeOf("Rusk Vell"), "Ternmarket", "handed to Brakk, he goes along");
+});
+
+await test("issue 1466: someone set down at a place the party is not stops travelling with it, and so do their prisoners", async () => {
+  const { handleSetNpc } = await import("../src/lib/dm/social-tools.ts");
+  const setNpc = (args) => handleSetNpc(world.campaign(), JSON.stringify(args));
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "the upstream lock workshop" });
+  for (const name of ["Elin Ward", "Caelan Voss"]) {
+    upsertNpc({ campaignId: world.campaignId, name, location: "the upstream lock workshop" });
+  }
+  state({ name: "Elin Ward", withParty: true });
+  state({ name: "Caelan Voss", custody: "captive", heldBy: "Elin Ward", restraint: "bound" });
+  // Placed where the party stands, or "with the party": nothing changes.
+  assert.doesNotMatch(setNpc({ name: "Elin Ward", location: "the upstream lock workshop" }).note, /no longer travel/);
+  assert.doesNotMatch(setNpc({ name: "Elin Ward", location: "on the road with the party" }).note, /no longer travel/);
+  assert.equal(sheetOf("Elin Ward").withParty, true);
+  // The narrator walks the party on to Valebridge, then remembers she stayed.
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "Valebridge" });
+  assert.equal(placeOf("Caelan Voss"), "Valebridge");
+  const placed = setNpc({ name: "Elin Ward", location: "the upstream lock workshop" });
+  assert.match(placed.note, /no longer travel with the party, and nor do the prisoners they hold/);
+  assert.equal(sheetOf("Elin Ward").withParty, false);
+  assert.equal(placeOf("Caelan Voss"), "the upstream lock workshop", "her prisoner stays in her custody, with her");
+  assert.equal(sheetOf("Caelan Voss").heldBy, "Elin Ward", "custody untouched");
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "Ternmarket" });
+  assert.equal(placeOf("Elin Ward"), "the upstream lock workshop");
+  assert.equal(placeOf("Caelan Voss"), "the upstream lock workshop");
+  // The party's own prisoner set down elsewhere is told, not let go.
+  upsertNpc({ campaignId: world.campaignId, name: "Sedge", location: "Ternmarket" });
+  state({ name: "Sedge", custody: "captive", heldBy: "Brakk" });
+  assert.match(setNpc({ name: "Sedge", location: "the Chainhouse cells" }).note, /still the party's prisoner on the record[\s\S]*heldBy for whoever holds them now/);
+  assert.equal(sheetOf("Sedge").heldBy, "Brakk");
+});
+
+await test("when the party moves, everyone going along is read for, not only its prisoners", async () => {
+  const turn = createDmTurn(world.campaignId, []);
+  upsertCurrentLocation({ campaignId: world.campaignId, name: "the river steps" });
+  upsertNpc({ campaignId: world.campaignId, name: "Old Guide", location: "the river steps" });
+  for (const npc of listNpcs(world.campaignId)) {
+    if (npc.state.custody === "captive" && npc.name !== "Old Guide") state({ name: npc.name, custody: "free" });
+  }
+  state({ name: "Old Guide", withParty: true });
+  let asked = null;
+  const reader = async (messages) => {
+    asked = messages.at(-1).content;
+    return JSON.stringify({ clashes: [], unrecorded: [] });
+  };
+  await readStateGuard(world.campaign(), turn, ["Brakk"], "You leave the steps behind and take the north road.", [{ name: "move_party", args: { name: "the north road" } }], reader);
+  assert.ok(asked, "a free traveller going along is worth the read");
+  assert.match(asked, /- Old Guide: with the party/);
 });
 
 model.close();

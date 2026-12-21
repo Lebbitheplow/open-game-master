@@ -364,7 +364,7 @@ export default function ReferencePage() {
       }
     >
       {/* Four long labels do not fit 360 px: the row scrolls rather than clipping the last mode. */}
-      <div className="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      <div className="-mx-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 pb-1 [scrollbar-width:none]">
         <SegmentedControl
           options={modes}
           value={mode}

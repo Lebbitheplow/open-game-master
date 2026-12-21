@@ -5,12 +5,15 @@
 // weapon table. The server (src/lib/srd/sheet-legality.ts), the builder
 // (src/app/characters/builder) and the engine's companions all resolve a kit
 // here, so the three can never disagree about what a class starts with.
+import { matchGear } from "@/lib/srd/adventuring-gear";
 import { defaultArmor } from "@/lib/srd/armor";
 import { GENRE_KITS } from "@/lib/srd/genre-kits";
 import {
   CLASS_KITS,
+  FOCUS_FORMS,
   INSTRUMENTS,
   type ClassKit,
+  type FocusFilter,
   type KitItem,
   type KitOption,
   type KitSlot,
@@ -19,7 +22,7 @@ import { subclassNamed } from "@/lib/srd/subclass-name";
 import { SRD_WEAPONS, defaultLoadout } from "@/lib/srd/weapons";
 import { textKey } from "@/lib/language/text-logic";
 
-export type { ClassKit, KitItem, KitOption, KitSlot } from "@/lib/srd/starting-kit-data";
+export type { ClassKit, FocusFilter, KitItem, KitOption, KitSlot } from "@/lib/srd/starting-kit-data";
 
 // The choices a request makes, stored on the sheet so the builder reopens
 // with them: for each line of the class's kit, in order, the option taken
@@ -36,8 +39,28 @@ export function classKitFor(classId: string): ClassKit | null {
 // weapon" in an SRD kit means the SRD's.
 const SETTING_SIMPLE = new Set(["Machete", "Crowbar", "Silvered Stake", "Censer Mace", "Hurled Vial"]);
 
-// What a slot may be filled with, in the weapon table's order.
+export function isFocusSlot(slot: KitSlot): slot is KitSlot & { filter: FocusFilter } {
+  return Object.hasOwn(FOCUS_FORMS, slot.filter);
+}
+
+// The builder's word for a focus's form ("Orb", "Wooden staff"), by the gear
+// row the kit hands out; null for anything else.
+export function focusFormOf(item: string): string | null {
+  for (const forms of Object.values(FOCUS_FORMS)) {
+    const found = forms.find((entry) => entry.item === item);
+    if (found) {
+      return found.form;
+    }
+  }
+  return null;
+}
+
+// What a slot may be filled with, in the weapon table's order (a focus's
+// forms in the gear table's).
 export function slotChoices(slot: KitSlot): string[] {
+  if (isFocusSlot(slot)) {
+    return FOCUS_FORMS[slot.filter].map((entry) => entry.item);
+  }
   if (slot.filter === "instrument") {
     return INSTRUMENTS.filter((name) => !(slot.except ?? []).includes(name));
   }
@@ -57,6 +80,9 @@ const SLOT_WORDS: Record<KitSlot["filter"], string> = {
   martial: "a martial weapon",
   "martial-melee": "a martial melee weapon",
   instrument: "a musical instrument",
+  "arcane-focus": "an arcane focus",
+  "druidic-focus": "a druidic focus",
+  "holy-symbol": "a holy symbol",
 };
 
 export function describeSlot(
@@ -135,6 +161,12 @@ export function resolveKit(
   const options: number[] = [];
   const picks: string[] = [];
   const sentPicks = sent?.picks ?? [];
+  // Where the next slot's answer is read: the picks are stored in slot
+  // order, and a focus pick came after characters were saved (issue 1480).
+  // A warlock saved with an arcane focus and a simple weapon has
+  // ["Quarterstaff"], the weapon's: a stored answer that is no form of the
+  // focus's kind is the next slot's, and the focus takes its default.
+  let read = 0;
   let items: KitItem[] = [];
   kit.lines.forEach((line, index) => {
     const asked = sent?.options?.[index];
@@ -154,12 +186,22 @@ export function resolveKit(
     options.push(chosen);
     items = mergeItems(items, option.items);
     for (const slot of option.slots ?? []) {
-      const named = (sentPicks[picks.length] ?? "").trim();
       const allowed = slotChoices(slot);
-      const match = named ? allowed.find((name) => textKey(name) === textKey(named)) : slot.default;
+      const stored = (sentPicks[read] ?? "").trim();
+      // A focus is named by its row or by any spelling the gear table
+      // knows ("orb", "wooden staff", "amulet").
+      const fitting = (text: string) =>
+        allowed.find((name) => textKey(name) === textKey(text)) ??
+        (isFocusSlot(slot) ? allowed.find((name) => name === matchGear(text)?.name) : undefined);
+      const earlier = isFocusSlot(slot) && stored !== "" && !fitting(stored);
+      const named = earlier ? "" : stored;
+      if (!earlier) {
+        read += 1;
+      }
+      const match = named ? fitting(named) : slot.default;
       if (!match) {
         problems.push(
-          `${named} is not ${describeSlot(slot)}, which is what the ${className}'s "${option.label}" gives; choose one from the weapon table.`,
+          `${named} is not ${describeSlot(slot)}, which is what the ${className}'s "${option.label}" gives; choose ${slot.filter === "instrument" ? `one of ${allowed.join(", ")}` : "one from the weapon table"}.`,
         );
       }
       const name = match ?? slot.default;
@@ -211,8 +253,11 @@ export function kitSlotsByLine(kit: ClassKit, options: number[]): Array<{ start:
 }
 
 // The choices after one line takes another option: that line's slots start
-// over at their defaults, and every other line keeps its picks.
-export function chooseKitOption(kit: ClassKit, current: KitChoices, line: number, option: number): KitChoices {
+// over at their defaults, and every other line keeps its picks. The choices
+// are read as resolveKit reads them first, so picks saved before a slot was
+// added (a focus) line up with the slots they answer.
+export function chooseKitOption(kit: ClassKit, stored: KitChoices, line: number, option: number): KitChoices {
+  const current = resolveKit(kit, stored, { armor: [], weapons: [] }).choices;
   const before = kitSlotsByLine(kit, current.options);
   const options = kit.lines.map((_, index) => (index === line ? option : (current.options[index] ?? 0)));
   const picks = kitSlotsByLine(kit, options).flatMap(({ slots }, index) =>

@@ -664,6 +664,7 @@ export function handleEnemyAttack(
   // Martial Advantage is once a turn: this call is the creature's turn.
   let martialSpent = false;
   let dropped = false;
+  let fell: { note: string; dead?: true } | null = null;
   let totalDamage = 0;
   // What the target took of it, past its defenses: Emissary of Redemption
   // answers "half the damage you take from it", not half the blow.
@@ -1089,6 +1090,14 @@ export function handleEnemyAttack(
     if (applied.dropped || (after && after.currentHp <= 0)) {
       dropped = true;
     }
+    // What the blow did to a character at 0 or dropped there (death.ts
+    // applyDamageDeathHook): killed outright, failures on the death track,
+    // knocked out. The routine said only "falls to 0 HP", so a hero killed by
+    // a crit while dying was told to the GM as falling, and the story kept
+    // her unconscious (play test 2026-12-19).
+    if (typeof applied.note === "string" && (applied.dead === true || typeof applied.dying === "string" || applied.knockedOut === true)) {
+      fell = { note: applied.note, ...(applied.dead === true ? { dead: true as const } : {}) };
+    }
     swings.push({
       attack: attack.name,
       rolled: hitOutcome.total,
@@ -1132,6 +1141,8 @@ export function handleEnemyAttack(
     patchEnemyConditions(hider.id, hider.conditions.filter((entry) => !isConditionNamed(entry, "hidden")));
   }
   const names = [...new Set(planned.map((attack) => attack.name))];
+  // Set inside the routine's callback, where the checker cannot follow it.
+  const landed = fell as { note: string; dead?: true } | null;
   return {
     ...(gaveAway ? { gaveAway: `${standing.displayName} attacked from hiding: no longer hidden, and on the players' board now.` } : {}),
     attack: names.join(", "),
@@ -1146,7 +1157,7 @@ export function handleEnemyAttack(
     ...(totalDamage > 0 ? { totalDamage: takenTotal, damageType: [...damageTypes].join("/") } : {}),
     ...(notes.length ? { conditionEffects: notes } : {}),
     ...(targetHp ? { targetHp } : {}),
-    ...(dropped ? { dropped: true, note: `${target.name} falls to 0 HP.` } : {}),
+    ...(landed ? { ...(dropped ? { dropped: true } : {}), ...landed } : dropped ? { dropped: true, note: `${target.name} falls to 0 HP.` } : {}),
     ...(answersLanded.length ? { answersLanded } : {}),
   };
 }

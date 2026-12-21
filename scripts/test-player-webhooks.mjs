@@ -91,6 +91,10 @@ try {
     assert.ok(!JSON.stringify(event).includes("signingSecret"));
     assert.ok(verifySignature(sub.signingSecret, sent.at(-1).options.headers["X-ODM-Timestamp"], sent.at(-1).options.headers["X-ODM-Signature"], sent.at(-1).options.body));
     const count = sent.length; await tick(); await tick(); assert.equal(sent.length, count);
+    // The runner ticks every second: at a table where nothing is happening
+    // it reads, and writes nothing (it rewrote the lifecycle each time).
+    const writes = () => db.prepare(`SELECT total_changes() AS n`).get().n;
+    const before = writes(); await tick(); await tick(); assert.equal(writes(), before, "an idle tick writes nothing to the database");
   });
   await test("a subscription without authorizationHeader sends no Authorization header", () => {
     assert.ok(sent.length > 0 && sent.every((s) => !Object.keys(s.options.headers).some((h) => h.toLowerCase() === "authorization")));

@@ -10,7 +10,7 @@
 import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
 import type { Speaker } from "./speech.ts";
-import { QUOTE, quotedText, speakerMatchers } from "./speech-prose.ts";
+import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers } from "./speech-prose.ts";
 import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
 import type { TableLanguage } from "../schemas/game-settings-options.ts";
 import { DEED_KINDS, type DeedKind } from "./companion-values-logic.ts";
@@ -212,8 +212,13 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
   // minutes is none, nor a rest only planned or broken off.
   rested: `{"kind":"rested","rest":"short"|"long","quote":Q}: the party (or the characters the narration follows) take a rest now, told as done or under way: a night's sleep, or 8 hours of sleep and quiet watch, is "long" ("you sleep until dawn", "ihr schlaft bis zum Morgen"); an hour or so of rest to catch breath, bind wounds or eat is "short". quote is those words. Never for: a breather of minutes; a rest proposed, planned, asked about or only begun ("you lay out your bedrolls. Who takes first watch?"); a rest broken off before it ends; waking from a rest told before this passage; someone outside the party resting.`,
   elapsed: `{"kind":"elapsed","hours":N,"quote":Q}: an hour or more of time passes now with no rest: the narration skips ahead or tells hours spent ("by nightfall", "the afternoon wears on as you search", "drei Stunden später", "the next morning"). hours is how many, your best estimate (a whole night 8, "the next morning" from evening 12, a day 24). quote is those words. Never for: minutes, moments or a while that is not plainly an hour; a rest (that is rested); time remembered, planned or only promised ("it will take a day"); the light or the hour described without time passing.`,
-  hit: '{"kind":"hit","target":REF,"quote":Q}: an attack hits that creature. target is the creature struck, never the attacker.',
-  miss: '{"kind":"miss","target":REF,"quote":Q}: an attack aimed at that creature misses it. target is the creature attacked, never the attacker: "an arrow from the bandit flies past Mira" is a miss on Mira, not on the bandit.',
+  // A blow stopped by a shield, armor or a parry is how a miss is told: read
+  // as a hit, "the orc's axe slams into your shield" on a missed roll was
+  // sent back as a contradiction, DeepSeek V4.1 Flash kept the shield in its
+  // rewrite, and the guard cut the sentence, so the enemy's turn read as
+  // nothing but the orc standing there (a solo player's report, 2026-12-19).
+  hit: '{"kind":"hit","target":REF,"quote":Q}: an attack hits that creature: it wounds them or gets through to them. target is the creature struck, never the attacker. Never for a blow that a shield, armor, a parry or a dodge stops before it wounds ("the axe slams into your shield", "the blade skids off his breastplate"): that is a miss.',
+  miss: '{"kind":"miss","target":REF,"quote":Q}: an attack aimed at that creature misses it, including a blow their shield, armor or parry stops before it wounds. target is the creature attacked, never the attacker: "an arrow from the bandit flies past Mira" and "the bandit\'s sword rings off Mira\'s shield" are misses on Mira, not on the bandit.',
   dies: '{"kind":"dies","target":REF,"quote":Q}: that creature dies, is killed, or is now a corpse.',
   downed: '{"kind":"downed","target":REF,"quote":Q}: that creature falls unconscious or drops.',
   amount: '{"kind":"amount","value":N,"of":"damage"|"healing","quote":Q}: a figure of damage or healing written in digits.',
@@ -801,7 +806,12 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // mark with it. A cut sentence that opens or closes a speech whose other
 // sentences stay leaves its mark behind for them (quote-logic.ts
 // speechMarkLeft and withoutCutSentences, shared with the turn's tidy).
-const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:"|[ \t\u00a0\u202f]?[”»])?/g;
+// A sentence takes the closing mark right after its stop: a German line's “
+// only when nothing stands between ("Gut.“"), since after a space it opens
+// the next English line, and the « of a line set »…« the same way, since
+// after a space it opens a French one. A » with a word straight after it
+// opens such a line and is the next sentence's.
+const CUT_SENTENCE = /[^.!?\n]+[.!?]*(?:["“«]|[ \t\u00a0\u202f]?[”»](?![\p{L}\p{N}]))?/gu;
 
 export function withoutSentences(text: string, quotes: readonly string[]): string {
   if (!text || !quotes.length) {
@@ -895,10 +905,50 @@ export function withoutUntoldTime(text: string, claims: readonly NarrationClaim[
 }
 
 export function withoutAsides(text: string, claims: readonly NarrationClaim[], language: TableLanguage): string {
-  const quotes = [...claims.flatMap((claim) => (claim.kind === "aside" ? [claim.quote] : [])), ...metaQuotes(text, language)];
+  const meta = metaQuotes(text, language);
+  const read = claims.flatMap((claim) => (claim.kind === "aside" && !insideSpeech(text, claim.quote) ? [claim.quote] : []));
+  const asides = read.length && takesTheStory(text, [...read, ...meta]) ? [] : read;
+  const quotes = [...asides, ...meta];
   if (!quotes.length) {
     return words(text).length ? text : "";
   }
   const kept = withoutSentences(text, quotes);
   return words(kept).length ? kept : "";
+}
+
+// The words outside quoted speech, the story a narrator tells around it.
+const outsideSpeech = (text: string) => words(text.replace(QUOTE, " "));
+
+// Whether the reader's asides would take the story itself: the reply holds a
+// character's quoted words, the asides cut at least two sentences of the
+// narration around them, and they leave at most a quarter of its words (a
+// speech tag such as "fragt er"). A plan is no scene and quotes no one, so a
+// reply that is only the model's plan still empties, and a planning line
+// beside a speech is still one sentence cut. Qwen3.6-35B's reader, asked
+// for asides alone after a rewrite, marked every sentence of a scene with
+// dialogue as one, and the table read only a stray „Du...“ or a single line
+// of speech (play-test 2026-12-19); the prompt says never the story itself,
+// and this holds it to that.
+function takesTheStory(text: string, quotes: readonly string[]): boolean {
+  if (!hasQuote(text)) {
+    return false;
+  }
+  const kept = withoutSentences(text, quotes);
+  const keptKey = squash(kept);
+  const told = [...text.matchAll(CUT_SENTENCE)].filter((sentence) => !QUOTE_OPEN.test(sentence[0]) && outsideSpeech(sentence[0]).length);
+  const cut = told.filter((sentence) => !keptKey.includes(squash(sentence[0])));
+  return cut.length >= 2 && outsideSpeech(kept).length * 4 <= outsideSpeech(text).length;
+}
+
+const hasQuote = (text: string) => [...text.matchAll(QUOTE)].length > 0;
+
+// Whether a reader's aside is a character's words: it lies within one quoted
+// line. The prompt says an aside is never any character's words, and a cut
+// there leaves the line's marks orphaned: Qwen3.6-35B quoted a sparring
+// captain's "Aber das war mein Zug im letzten Round. Du bist dran." as an
+// aside, and the table read „„Nicht schlecht“, brummt er.“ (play-test
+// 2026-12-19). The fixed meta patterns already skip quoted sentences.
+function insideSpeech(text: string, quote: string): boolean {
+  const key = squash(quote);
+  return Boolean(key) && [...text.matchAll(QUOTE)].some((match) => squash(match[0]).includes(key));
 }

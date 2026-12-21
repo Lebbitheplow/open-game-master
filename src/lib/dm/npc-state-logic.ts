@@ -10,7 +10,7 @@
 //
 // Dependency-free so scripts/test-npc-state.mjs can drive it.
 
-import { textKey } from "../language/text-logic.ts";
+import { containsPhrase, textKey } from "../language/text-logic.ts";
 
 export const NPC_CUSTODY = ["free", "captive"] as const;
 export const NPC_RESTRAINTS = ["none", "bound", "chained", "locked_up"] as const;
@@ -166,11 +166,60 @@ export function npcStateKeepsInView(state: NpcState): boolean {
 
 export type FollowerCandidate = { id: string; name: string; aliases?: readonly string[]; state: NpcState };
 
+// What a GM writes for the party itself as a prisoner's keeper, in the
+// table languages: "the party", "us". Any keeper with "party" in it is the
+// party's too ("the party's guards").
+const PARTY_KEEPERS = new Set(
+  ["party", "the party", "us", "we", "the heroes", "the group", "the company", "the adventurers", "il gruppo", "noi", "el grupo", "nosotros", "le groupe", "nous"].map(textKey),
+);
+
+// What joins two keepers in a list, in the table languages.
+const KEEPER_JOINS = new Set(["and", "e", "y", "et"]);
+
+// Whether a prisoner's keeper is the party: the party itself, or one or more
+// of its characters, by full name or by one word of it ("Veyra" for Ser
+// Veyra, "Mike and Veyra"). party is every character's name, companions
+// included.
+export function keptByParty(heldBy: string, party: readonly string[]): boolean {
+  const key = textKey(heldBy);
+  if (!key) {
+    return false;
+  }
+  if (PARTY_KEEPERS.has(key) || containsPhrase(heldBy, "party")) {
+    return true;
+  }
+  // Each keeper a list names, whole: "Mike and Veyra" is mike, veyra.
+  const parts: string[] = [];
+  let part: string[] = [];
+  for (const word of key.split(" ")) {
+    if (KEEPER_JOINS.has(word)) {
+      parts.push(part.join(" "));
+      part = [];
+    } else {
+      part.push(word);
+    }
+  }
+  parts.push(part.join(" "));
+  return party.some((name) => {
+    const full = textKey(name);
+    if (!full) {
+      return false;
+    }
+    const words = full.split(" ").filter((word) => word.length >= 3);
+    return containsPhrase(heldBy, name) || parts.some((part) => words.includes(part));
+  });
+}
+
 // Who goes where the party goes, by id: whoever travels with them, and every
-// prisoner whose keeper does (a character of the party, or an NPC who is
-// followed in turn). A prisoner held by someone staying behind stays with
-// them.
-export function partyFollowers(npcs: readonly FollowerCandidate[]): string[] {
+// prisoner whose keeper does (the party, one of its characters, or an NPC
+// who is followed in turn). A prisoner held by someone staying behind stays
+// with them, and so does one held by someone the record does not know (the
+// town watch, a magistrate never registered): being unknown says nothing of
+// being with the party, and taking such a keeper for a hero once marched a
+// prisoner the watch had cuffed at Mallowcross into every fight after it
+// (issue 1466). party is every character's name; a prisoner of no one known
+// who does go along is set withParty.
+export function partyFollowers(npcs: readonly FollowerCandidate[], party: readonly string[] = []): string[] {
   const byName = new Map<string, FollowerCandidate>();
   for (const npc of npcs) {
     for (const name of [npc.name, ...(npc.aliases ?? [])]) {
@@ -179,6 +228,7 @@ export function partyFollowers(npcs: readonly FollowerCandidate[]): string[] {
       }
     }
   }
+  const partyKeys = new Set(party.map(textKey));
   const decided = new Map<string, boolean>();
   const follows = (npc: FollowerCandidate, path: Set<string>): boolean => {
     const known = decided.get(npc.id);
@@ -189,9 +239,15 @@ export function partyFollowers(npcs: readonly FollowerCandidate[]): string[] {
     if (npc.state.withParty) {
       result = true;
     } else if (npc.state.custody === "captive") {
-      const keeper = byName.get(textKey(npc.state.heldBy));
-      // Kept by someone not tracked as an NPC: a hero of the party.
-      result = !keeper ? true : keeper.id !== npc.id && !path.has(keeper.id) && follows(keeper, new Set([...path, npc.id]));
+      const found = byName.get(textKey(npc.state.heldBy));
+      // A companion is tracked as an NPC too, with no withParty of their
+      // own: kept by one is kept by the party.
+      const keeper = found && !partyKeys.has(textKey(found.name)) ? found : undefined;
+      if (keeper) {
+        result = keeper.id !== npc.id && !path.has(keeper.id) && follows(keeper, new Set([...path, npc.id]));
+      } else {
+        result = keptByParty(npc.state.heldBy, party);
+      }
     }
     decided.set(npc.id, result);
     return result;

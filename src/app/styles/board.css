@@ -43,8 +43,8 @@
   100% { opacity: 1; transform: translateX(0) skewX(0deg); }
 }
 @keyframes board-plate-breathe {
-  0%, 100% { box-shadow: 0 0 10px rgba(212, 171, 58, 0.25), 0 0 40px rgba(212, 171, 58, 0.1) inset; }
-  50% { box-shadow: 0 0 18px rgba(212, 171, 58, 0.5), 0 0 40px rgba(212, 171, 58, 0.16) inset; }
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
 }
 @keyframes board-miss-pop {
   0% { opacity: 0; transform: scale(0.5) rotate(-6deg); }
@@ -108,7 +108,26 @@
 .board-plate {
   animation: board-plate-sweep var(--dur-beat) var(--ease-snap) both;
 }
-.board-plate-current {
+/* The plate of whoever's turn it is breathes: a resting glow that stands
+   still, and the swell laid over it and faded in and out. The glow used to be
+   one box-shadow whose size and strength were animated, which is painted
+   again on the main thread on every frame of the whole fight; an opacity is
+   the compositor's. The swell is what the peak adds to the resting glow
+   (18px at 0.5 over 10px at 0.25, and the inner light from 0.1 to 0.16). */
+.board-plate-current::before,
+.board-plate-current::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.board-plate-current::before {
+  box-shadow: 0 0 10px rgba(212, 171, 58, 0.25), 0 0 40px rgba(212, 171, 58, 0.1) inset;
+}
+.board-plate-current::after {
+  box-shadow: 0 0 18px rgba(212, 171, 58, 0.34), 0 0 40px rgba(212, 171, 58, 0.07) inset;
+  opacity: 0;
   animation: board-plate-breathe 2.6s var(--ease-drift) infinite;
 }
 .board-miss {
@@ -742,7 +761,7 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
 [data-effects="low"] .board-brink-in,
 [data-effects="low"] .board-arrow,
 [data-effects="low"] .board-reticle,
-[data-effects="low"] .board-plate-current,
+[data-effects="low"] .board-plate-current::after,
 [data-effects="low"] .intent-badge,
 [data-effects="low"] .check-halo,
 [data-effects="low"] .check-face,
@@ -750,6 +769,8 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
   animation: none;
 }
 [data-effects="low"] .board-mote,
+[data-effects="low"] .board-plate-current::before,
+[data-effects="low"] .board-plate-current::after,
 [data-effects="low"] .check-glow,
 [data-effects="low"] .check-mod {
   display: none;
@@ -762,6 +783,8 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
 
 @media (prefers-reduced-motion: reduce) {
   .board-mote,
+  .board-plate-current::before,
+  .board-plate-current::after,
   .check-glow,
   .check-mod,
   .board-banner,
@@ -772,7 +795,7 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
   .board-unseen-shimmer,
   .board-brink,
   .board-brink-in,
-  .board-plate-current,
+  .board-plate-current::after,
   .intent-badge,
   .check-halo,
   .check-face,

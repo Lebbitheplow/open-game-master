@@ -2,6 +2,7 @@
 // original schema. All readers consume the same source-qualified fields.
 import { publicationReaders, type PublicationLoaders } from "./published-text";
 import type { ReadingRecord } from "./published-reading-logic";
+import { sourcePrint } from "./source-print";
 type Table = Record<string, ReadingRecord>;
 
 // Keep the published translation in the official catalog. Additional source
@@ -14,8 +15,9 @@ export function withCreatureDescriptions(
   const table = { ...supplements };
   for (const [key, description] of Object.entries(descriptions)) {
     const record = supplements[key];
-    const english = record?.witness?.desc ?? description.english;
-    const field = { path: ["desc"], english, translated: description.russian };
+    // A damaged export pins the paragraph the pack really holds.
+    const source = record?.witnessPrints?.desc ?? sourcePrint(description.english);
+    const field = { path: ["desc"], source, translated: description.russian };
     table[key] = { ...record, fields: [field, ...(record?.fields ?? [])] };
   }
   return table;

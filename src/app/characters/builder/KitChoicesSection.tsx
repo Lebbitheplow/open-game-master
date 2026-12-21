@@ -3,7 +3,10 @@
 import { Shield } from "lucide-react";
 import { useId } from "react";
 import { contentSlug } from "@/lib/help";
+import { gearPriceCopper, gearWeightLb } from "@/lib/srd/adventuring-gear";
+import { formatPrice } from "@/lib/srd/currency";
 import {
+  focusFormOf,
   kitSlotsByLine,
   optionAllowed,
   slotChoices,
@@ -29,7 +32,8 @@ const capital = (text: string) => text.replace(/^./, (first) => first.toUpperCas
 
 // The class's starting equipment as the book prints it, one line at a time:
 // an either-or line is a row of pills, an "any simple weapon" a picker over
-// the weapons that qualify, and a line with no choice is simply read out.
+// the weapons that qualify, "a druidic focus" a picker over its forms, and a
+// line with no choice is simply read out.
 // What the choices come to is on the chips below, and the armor class
 // follows from them.
 export default function KitChoicesSection({
@@ -53,6 +57,22 @@ export default function KitChoicesSection({
   const t = useT();
   const locale = useLocale();
   const slotLines = kitSlotsByLine(kit, choices.options);
+  // A row of the picker: a weapon by its name and its damage, a focus by its
+  // form ("Orb", "Wooden staff") and what it costs and weighs, since the
+  // forms differ in nothing else a player would weigh up here.
+  const pickerOption = (name: string) => {
+    const form = focusFormOf(name);
+    const cost = gearPriceCopper(name);
+    const pounds = gearWeightLb(name);
+    return {
+      id: name,
+      name: form ? t(form) : contentName("items", name, locale),
+      meta: form
+        ? [cost === null ? null : formatPrice(cost, " ", locale), pounds ? t("{n} lb.", { n: pounds }) : null].filter(Boolean).join(" · ")
+        : damageWords(damageOf.get(name) ?? "", locale),
+      reference: { kind: "items" as const, slug: contentSlug(name), name },
+    };
+  };
   const captionId = useId();
   return (
     <div className="mb-3 space-y-2.5">
@@ -100,12 +120,7 @@ export default function KitChoicesSection({
                       groups={[
                         {
                           label: null,
-                          options: slotChoices(slot).map((name) => ({
-                            id: name,
-                            name: contentName("items", name, locale),
-                            meta: damageWords(damageOf.get(name) ?? "", locale),
-                            reference: { kind: "items" as const, slug: contentSlug(name), name },
-                          })),
+                          options: slotChoices(slot).map(pickerOption),
                         },
                       ]}
                     />

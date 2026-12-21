@@ -6,7 +6,9 @@
 //     every call goes back through the DM loop and its rules. Loopback only.
 //   - a connection grant: a person's own agent session (Claude Code, Codex,
 //     any MCP client) acting as that person, with exactly the permissions
-//     their account has in the web app (src/lib/agents/workbench.ts).
+//     their account has in the web app (src/lib/agents/workbench.ts). It
+//     holds the connection's fixed token, or an access token from an OAuth
+//     sign-in that made the connection (src/lib/agents/oauth.ts).
 //
 // Stateless: every request builds a fresh server for the grant it carries,
 // so there is nothing to leak between callers and no session to hijack.
@@ -16,6 +18,8 @@ import { bridgeSessionForToken, type BridgeSession } from "@/lib/harness/bridge"
 import { resolveConnectionGrant, type ConnectionGrant } from "@/lib/agents/grants";
 import { workbenchCall, workbenchTools } from "@/lib/agents/workbench";
 import { recordAgentActivity, throttleAgent } from "@/lib/agents/activity";
+import { bearerChallenge } from "@/lib/agents/oauth-logic";
+import { publicOrigin } from "@/lib/discord-oauth";
 
 export const MAX_MCP_BODY_BYTES = 1_000_000;
 
@@ -150,7 +154,9 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
   }
   const token = bearerOf(request);
   if (!token) {
-    return refuse(401, "Missing bearer token.", { "WWW-Authenticate": 'Bearer realm="open-game-master"' });
+    // The challenge names the resource metadata (RFC 9728), which is how an
+    // MCP client given only this address finds where to sign in.
+    return refuse(401, "Missing bearer token.", { "WWW-Authenticate": bearerChallenge(publicOrigin(request)) });
   }
   let grant: Grant | null = null;
   const session = bridgeSessionForToken(token);
@@ -169,7 +175,7 @@ export async function handleMcpRequest(request: Request): Promise<Response> {
     }
   }
   if (!grant) {
-    return refuse(401, "Unknown or expired token.", { "WWW-Authenticate": 'Bearer realm="open-game-master", error="invalid_token"' });
+    return refuse(401, "Unknown or expired token.", { "WWW-Authenticate": bearerChallenge(publicOrigin(request), "invalid_token") });
   }
   const response = await handler().fetch(request, {
     authInfo: {

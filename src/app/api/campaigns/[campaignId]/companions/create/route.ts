@@ -18,6 +18,8 @@ import { publishWithSeq } from "@/lib/events";
 import { classWords, raceWords } from "@/lib/sheet-words";
 import { isPlaytest } from "@/lib/workshop/kind";
 import { companionPersonality } from "@/lib/backgrounds/persona-logic";
+import { requestProblem } from "@/lib/schemas/request-problem-logic";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -68,7 +70,7 @@ export async function POST(
   const parsed = bodySchema.safeParse(raw);
   if (!parsed.success) {
     return Response.json(
-      { error: parsed.error.issues[0]?.message || "Invalid companion sheet." },
+      { error: requestProblem(parsed.error, raw, requestT(request), "Invalid companion sheet.") },
       { status: 400 },
     );
   }

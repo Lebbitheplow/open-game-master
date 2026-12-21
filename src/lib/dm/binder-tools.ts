@@ -219,6 +219,8 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
   // restatement of a quest that has its steps: they stand as they were.
   const garbled = garbledObjectives(args.objectives);
   const unread = (quest: Quest) => garbled && quest.objectives.length > 0;
+  // A quest marked done reads with its steps done wherever it is read
+  // (db/quests.ts mapQuest), so nothing is ticked here.
   const update = (quest: Quest, retitle: boolean) =>
     editQuest(quest.id, {
       ...(args.title && retitle ? { title: args.title } : {}),

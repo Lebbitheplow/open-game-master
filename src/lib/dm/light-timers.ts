@@ -66,8 +66,11 @@ export function lightPlacement(light: CarriedLight, instant: number): { lightRad
 // `instant`: a light already lit is carried as it stands, burning out when
 // its record says (never refilled by the new board), and one not lit is lit
 // now, the record written. A torch or lantern whose light a moonlight or a
-// Radiant Weapon outshines is not lit for nothing.
-export function boardLight(campaignId: string, held: CharacterSheet, instant: number): ReturnType<typeof lightPlacement> {
+// Radiant Weapon outshines is not lit for nothing, and neither is one on a
+// board already in bright light (`bright`: a clear noon sky, a lit hall): a
+// fight at noon on an open road burned an hour of each party torch
+// (play-test 2026-12-18). use_item still lights it there on the player's word.
+export function boardLight(campaignId: string, held: CharacterSheet, instant: number, bright = false): ReturnType<typeof lightPlacement> {
   // One that burned out since the clock last burned it is used up first.
   const sheet = burnOutLight(campaignId, held.id, instant).length ? getSheetById(held.id) ?? held : held;
   const light = carriedLight(sheet);
@@ -80,7 +83,7 @@ export function boardLight(campaignId: string, held: CharacterSheet, instant: nu
   if (lit && lit.endsAt > instant) {
     return { ...lightPlacement(light, instant), burnsUntil: lit.endsAt };
   }
-  const equipment = lightIn(sheet.equipment, instant);
+  const equipment = bright ? null : lightIn(sheet.equipment, instant);
   if (!equipment) {
     return lightPlacement({ radius: 0, dim: 0, minutes: 0 }, instant);
   }
@@ -114,12 +117,15 @@ export function burnOutLight(campaignId: string, sheetId: string, instant: numbe
 // a candle, a lantern or a lamp), and the board's token with it. Null when
 // what is named is not the light they carry.
 export function toggleCarriedLight(campaignId: string, sheet: CharacterSheet, item: EquipmentItem, instant: number): { lit: boolean; minutesLeft: number; name: string } | null {
-  const found = burningSource(sheet.equipment);
-  if (!found || found.source.minutes <= 0 || (found.lamp !== item && found.burns !== item)) {
+  const found = burningSource(sheet.equipment, item);
+  const lit = litLight(sheet.equipment);
+  // A flask of oil names its lantern only to light it. With the lantern
+  // burning, use_item on the flask (oil poured out for a trap) put the
+  // lantern out, left the party in the dark and spent no oil.
+  if (!found || found.source.minutes <= 0 || (found.lamp !== item && (lit || found.burns !== item))) {
     return null;
   }
-  const lit = litLight(sheet.equipment);
-  const equipment = lit ? putOutIn(sheet.equipment, instant) : lightIn(sheet.equipment, instant);
+  const equipment = lit ? putOutIn(sheet.equipment, instant) : lightIn(sheet.equipment, instant, found.lamp);
   if (!equipment) {
     return null;
   }

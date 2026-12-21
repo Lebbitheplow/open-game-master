@@ -30,6 +30,7 @@ const SEGMENT = "[^/]+";
 
 export const BODY_LIMIT_RULES: Rule[] = [
   { pattern: /^\/api\/auth\//, limit: 64 * KIB, why: "a username and a password" },
+  { pattern: /^\/api\/oauth\//, limit: 64 * KIB, why: "an app's registration or a token request" },
   { pattern: /^\/api\/upload\/?$/, limit: 40 * MIB, why: "a 25 MB PDF as base64 in JSON, with its text as the page read it" },
   { pattern: /^\/api\/workshops\/import\/?$/, limit: 80 * MIB, why: "a 64 MB workshop bundle inside a JSON string" },
   {

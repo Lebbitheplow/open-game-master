@@ -3,6 +3,7 @@ import { insertFact } from "@/lib/db/facts";
 import { unrecordedDeedSubject } from "@/lib/dm/beat-landing";
 import type { NarrationClaim } from "@/lib/dm/claims-logic";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
+import { FACT_MAX_CHARS } from "@/lib/dm/fact-logic";
 import { publishEphemeral } from "@/lib/events";
 import { conscienceOn, consciousCompanions } from "@/lib/dm/conscience";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -36,6 +37,19 @@ function recordedDeeds(conversation: readonly GuardMessage[]): Set<string> {
   return recorded;
 }
 
+// The note, whole within a stored fact (fact-logic.ts FACT_MAX_CHARS): the
+// quote takes the room the rest leaves. Quoted at 160 characters whatever
+// the rest came to, a deed told in one long sentence was stored cut at
+// "...record it now with relationship_beat, beat tor", and the GM read no
+// beat to send and no word of witnesses (the item note's own cut,
+// item-claims-logic.ts itemNote, play-test 2026-12-19).
+export function deedNote(deed: Pick<DeedClaim, "name" | "deed" | "quote">): string {
+  const note = (quote: string) =>
+    `The narration showed ${deed.name} commit ${deed.deed.replace(/_/g, " ")} ("${quote}") and no relationship_beat recorded it. If a companion or a tracked NPC saw it, record it now with relationship_beat, beat ${deed.deed}, naming them in witnesses.`;
+  const room = Math.max(0, Math.min(160, FACT_MAX_CHARS - note("").length));
+  return note(deed.quote.length > room ? `${deed.quote.slice(0, Math.max(0, room - 3))}...` : deed.quote);
+}
+
 export function noteUnrecordedDeeds(campaign: Campaign, conversation: readonly GuardMessage[], deeds: readonly DeedClaim[]): number {
   if (!deeds.length) {
     return 0;
@@ -52,7 +66,7 @@ export function noteUnrecordedDeeds(campaign: Campaign, conversation: readonly G
       campaignId: campaign.id,
       category: "party",
       subject: unrecordedDeedSubject(deed.name),
-      fact: `The narration showed ${deed.name} commit ${deed.deed.replace(/_/g, " ")} ("${deed.quote.slice(0, 160)}") and no relationship_beat recorded it. If a companion or a tracked NPC saw it, record it now with relationship_beat, beat ${deed.deed}, naming them in witnesses.`,
+      fact: deedNote(deed),
       knownBy: "dm",
       source: "manual",
     });

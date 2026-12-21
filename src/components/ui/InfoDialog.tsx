@@ -259,7 +259,11 @@ function ItemBody({ reference }: { reference: ContentRef }) {
         const hits = ((search?.results ?? []) as Array<{ name: string; data?: Record<string, unknown> }>)
           .filter((entry) => textKey(entry.name) === wanted)
           .map((entry) => contentReadingData(entry));
-        const sheet = buildItemSheet(name, [contentReadingData(direct?.entry), ...hits], { t, locale: t.locale });
+        // A bundled stand-in (the book's gear row, a kit's keepsake: the
+        // content route's `fallback`) fills only what the pack's rows lack,
+        // so a translated pack row keeps its words.
+        const own = contentReadingData(direct?.entry);
+        const sheet = buildItemSheet(name, direct?.fallback ? [...hits, own] : [own, ...hits], { t, locale: t.locale });
         if (!cancelled) {
           setState({ sheet, loading: false });
         }

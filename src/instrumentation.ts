@@ -96,10 +96,6 @@ export async function register() {
         console.error("[harness] could not sweep old run folders", error);
       }
 
-      // Event loop delay for the admin's metrics (src/lib/metrics.ts).
-      const { startProcessMetrics } = await import("@/lib/metrics");
-      startProcessMetrics();
-
       // Player decision webhooks, when the operator allowed receiver origins
       // in the environment or Admin > Player agents (src/lib/agents/webhooks.ts;
       // an admin's first address also starts it later, without a restart).

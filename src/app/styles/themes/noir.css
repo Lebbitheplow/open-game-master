@@ -208,7 +208,7 @@ html[data-appearance="noir"][data-theme-base="plain"][data-theme] .kit-switch[ar
    left as it is. */
 html[data-appearance="noir"] .cine-stage .cine-header::after { background: linear-gradient(90deg, transparent, var(--appearance-rule) 18%, var(--appearance-rule) 82%, transparent); }
 html[data-appearance="noir"][data-theme] .gold-title { filter: none; }
-html[data-appearance="noir"] .ambient-dust::before { filter: contrast(9) brightness(0.42) grayscale(1); }
+html[data-appearance="noir"] .ambient-dust::before { background-image: url("/assets/ui/dust-motes-grey.webp"); }
 html[data-appearance="noir"][data-theme-ornaments="true"][data-theme] .theme-lobby-shell { box-shadow: inset 0 0 0 2px #8c8c8c80, 0 2px 0 #8c8c8c66, 0 16px 50px #0005; }
 html[data-appearance="noir"] .session-desk::before { background: linear-gradient(90deg, transparent, var(--appearance-rule) 20%, var(--appearance-rule) 80%, transparent); }
 /* The mark that travels to the chosen tab is a selection, so it is the

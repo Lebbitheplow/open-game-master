@@ -169,7 +169,7 @@ function AdminPageInner() {
       </div>
       )}
 
-      <div className="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      <div className="-mx-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 pb-1 [scrollbar-width:none]">
         <SegmentedControl
           // The Android app does not offer addons yet (src/lib/addons/use-addons.ts).
           options={(addonsOfferedHere() ? TABS : TABS.filter((option) => option.value !== "addons")).map((option) => ({

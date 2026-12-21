@@ -420,6 +420,65 @@ test("a hit on an attack the engine refused, and a kill with no call, are caught
   assert.deepEqual(kinds(rule([amount(14)], [], live)), ["number"]);
 });
 
+// Play-test 2026-12-18: Kara's crossbow shot was refused (a shield in her
+// other hand), and the prose fired the bolt anyway: "Ein Pfeil pfeift durch
+// die Luft, aber das Goblin weicht im letzten Moment aus." A refused attack
+// rolled nothing, so a miss told on it is a shot that never happened.
+test("a miss told on an attack the engine refused is caught: no attack was rolled", () => {
+  const live = { enemies: [{ id: "e1", name: "Goblin 1", hp: 7, maxHp: 7, status: "alive" }] };
+  const refused = {
+    name: "pc_attack",
+    args: { characterId: "c1", targetEnemyId: "e1", weapon: "light crossbow" },
+    result: { error: "Kara holds a shield; the Light Crossbow needs two hands." },
+  };
+  const found = rule([about("miss", "goblin")], [refused], live);
+  assert.deepEqual(kinds(found), ["miss"]);
+  assert.match(found[0].detail, /refused/);
+  // A retried shot that missed is the truth then.
+  const missed = {
+    name: "pc_attack",
+    args: { characterId: "c1", targetEnemyId: "e1", weapon: "light crossbow" },
+    result: { attacker: "Kara", target: "Goblin 1", rolled: 6, vsAc: 13, hit: false },
+  };
+  assert.deepEqual(rule([about("miss", "goblin")], [refused, missed], live), []);
+  // The rewrite is told what to tell instead of the shot.
+  assert.match(found[0].detail, /could not be made.*no hit and no miss$/);
+});
+
+// A spell that asks a save answers no hit or miss, so a refusal before it
+// stayed the only fact about its target: the flames the second call rolled
+// were sent back as a blow nothing rolled, hit or miss, and a narrator that
+// cannot unsay what the dice did has the sentence cut.
+test("a refused cast that was then cast, or sent through the other tool, is no refused attack", () => {
+  const live = { enemies: [{ id: "e1", name: "Goblin 1", hp: 2, maxHp: 7, status: "alive" }] };
+  const refused = {
+    name: "cast_at_enemy",
+    args: { characterId: "c1", targetEnemyId: "e1", spell: "Sacred Flame", level: 1 },
+    result: { error: "Sacred Flame is a cantrip: leave level out.", retry: true },
+  };
+  const saved = {
+    name: "cast_at_enemy",
+    args: { characterId: "c1", targetEnemyId: "e1", spell: "Sacred Flame" },
+    result: { spell: "Sacred Flame", caster: "Kara", target: "Goblin 1", dc: 13, saved: true, damage: 0, targetHp: "7/7" },
+  };
+  const burned = {
+    name: "cast_at_enemy",
+    args: { characterId: "c1", targetEnemyId: "e1", spell: "Sacred Flame" },
+    result: { spell: "Sacred Flame", caster: "Kara", target: "Goblin 1", dc: 13, saved: false, damage: 5, targetHp: "2/7" },
+  };
+  assert.deepEqual(rule([about("miss", "goblin")], [refused, saved], live), [], "the goblin that saved was told dodging the flame");
+  assert.deepEqual(rule([about("hit", "goblin")], [refused, burned], live), [], "the goblin that failed its save was told burned");
+  const blast = {
+    name: "aoe_damage",
+    args: { spell: "Burning Hands", enemyIds: ["e1"] },
+    result: { ok: true, damageRolled: 5, dc: 13, saveAbility: "dex", results: [{ target: "Goblin 1", save: 8, success: false, damage: 5, hp: "2/7" }] },
+  };
+  assert.deepEqual(rule([about("hit", "goblin")], [{ ...refused, args: { ...refused.args, spell: "Burning Hands" } }, blast], live), []);
+  // The refusal alone is still the fact, for the spell as for the swing.
+  assert.deepEqual(kinds(rule([about("hit", "goblin")], [refused], live)), ["hit"]);
+  assert.deepEqual(kinds(rule([about("miss", "goblin")], [refused], live)), ["miss"]);
+});
+
 test("a hit on one of two same-named enemies is caught when nothing hit either of them", () => {
   // Qwen3.6-35B at Q2 on a BC-250: Avery's swing at Bandit 2 was refused as
   // out of reach, and the prose drove the shortsword into "his side" anyway.
@@ -712,6 +771,21 @@ test("a hit the prose lands on the hero after the enemy's recorded swing missed 
   assert.deepEqual(kinds(found), ["hit"]);
   assert.match(found[0].detail, /the attack on Jason MISSED, but the narration lands it/);
   assert.deepEqual(rule([about("miss", "jason")], [guardMissedJason], guardFight), [], "the miss told as a miss stands");
+});
+
+// Play test 2026-12-19: move_token's walk drew an opportunity attack, which
+// the server rolled and returned as a line; the prose told the miss, and the
+// guard asked for a correction of "no attack on Lament Greaves was rolled".
+test("an opportunity attack a walk drew is a blow rolled on the walker", () => {
+  const fight = { ...guardFight, party: [{ id: "lament-sheet", name: "Lament Greaves" }] };
+  const walked = {
+    name: "move_token",
+    args: { token: "Lament Greaves", x: 15, y: 9 },
+    result: { ok: true, opportunityAttacks: ["Rogue Guard takes an opportunity attack as Lament Greaves pulls away and misses (8 vs AC 19)."], opportunityNote: "The server already rolled and applied these; narrate them." },
+  };
+  const outcomes = guardOutcomes(conversationOf([walked]), fight, "english");
+  const claims = [about("miss", "lament greaves", "The guard's blade whistles past Lament as he pulls back.")];
+  assert.equal(unrolledBlow(claims, outcomes), null, "the rolled opportunity attack reads as a blow nobody rolled");
 });
 
 test("an enemy's blow on the hero with no enemy call this turn is a blow the prose alone resolved, and its correction sends the model to enemy_attack", () => {

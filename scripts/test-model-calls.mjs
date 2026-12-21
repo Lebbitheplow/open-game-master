@@ -319,6 +319,40 @@ const lastCalls = (n) =>
   console.log("ok: a reply the backend's parser threw away is asked again once, unless its story text already streamed");
 }
 
+// ---- 1d. a call in the history whose arguments are no JSON -------------------------
+// Qwen3.6-35B looped "endTurn":false inside one call until the reply cap cut
+// it. The turn echoed the cut call beside its error, and llama-server, which
+// reads every call of the history back as JSON, answered 500 "Failed to parse
+// tool call arguments as JSON" to each request after it, the Retry too
+// (play-test 2026-12-18): the call goes back with no arguments.
+{
+  behaviour.set("history", "ok");
+  seen.chat.length = 0;
+  const cut = '{"characterId":"pc-1","endTurn":false,"endTurn":false,"endTu';
+  const whole = '{"skill":"perception"}';
+  const sent = await requestDmMessage(settings({ customModel: "history" }), [
+    { role: "system", content: "Rules." },
+    { role: "user", content: "[Avery | attempt] I search the cart." },
+    {
+      role: "assistant",
+      content: "",
+      tool_calls: [
+        { id: "c1", type: "function", function: { name: "end_turn", arguments: cut } },
+        { id: "c2", type: "function", function: { name: "request_roll", arguments: whole } },
+        { id: "c3", type: "function", function: { name: "end_turn", arguments: "[1, 2]" } },
+      ],
+    },
+    { role: "tool", tool_call_id: "c1", content: '{"error":"the arguments are not valid JSON"}' },
+    { role: "tool", tool_call_id: "c2", content: '{"ok":true}' },
+    { role: "tool", tool_call_id: "c3", content: '{"error":"the arguments are not valid JSON"}' },
+  ], { onDelta: () => {} });
+  assert.ok(!sent.error);
+  const calls = seen.chat[0].messages[2].tool_calls;
+  assert.deepEqual(calls.map((call) => call.function.arguments), ["{}", whole, "{}"], "a call that is no JSON object goes back with no arguments, a whole one as it was");
+  assert.deepEqual(calls.map((call) => [call.id, call.function.name]), [["c1", "end_turn"], ["c2", "request_roll"], ["c3", "end_turn"]], "each call keeps its id and its name, so its answer still answers it");
+  console.log("ok: a call in the history whose arguments are no JSON is sent back with none");
+}
+
 // ---- 2. refused before the call on a known window ---------------------------------
 {
   process.env.OPENAI_COMPAT_CONTEXT = "4096";

@@ -41,6 +41,7 @@ import { senseCheckFailure } from "@/lib/srd/sense-checks";
 import { sightRotPenalty } from "@/lib/srd/afflictions";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
+import { namesRoll } from "@/lib/dm/asked-check-logic";
 import { askedParts, checkParts, deathSaveParts, initiativeParts, rollAbility, rollSkill, type RollParts, type RollSaid } from "@/lib/roll-parts";
 import type { StoredRoll } from "@/lib/db/rolls";
 import { authoredCheckFloor } from "@/lib/srd/authored-effects-more";
@@ -305,8 +306,18 @@ export function rollAsksFromClaims(
   // Insight again). Held to the told total alone, never to being the same
   // roll, so a fresh attempt asked in words still rolls.
   recent: readonly MadeRoll[] = [],
+  // The table's language: words that name no roll ask for none
+  // (asked-check-logic.ts namesRoll).
+  language: string = "",
 ): { text: string; calls: ParsedToolCall[] } {
-  const asks = claims.filter((claim) => claim.kind === "roll_ask");
+  // A difficulty the words themselves state is a roll's, however they name
+  // it ("Der Schwierigkeitsgrad liegt bei 15"): the reader gives a dc only
+  // when one is stated, and a closing question states none.
+  const statesDc = (claim: Extract<NarrationClaim, { kind: "roll_ask" }>) =>
+    claim.dc !== undefined && new RegExp(`(?<!\\d)${claim.dc}(?!\\d)`).test(claim.quote);
+  const asks = claims
+    .filter((claim): claim is Extract<NarrationClaim, { kind: "roll_ask" }> => claim.kind === "roll_ask")
+    .filter((claim) => namesRoll(claim.quote, language) || statesDc(claim));
   if (!text || !asks.length) {
     return { text, calls: [] };
   }

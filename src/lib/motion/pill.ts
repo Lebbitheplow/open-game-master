@@ -155,8 +155,21 @@ export function installPills(): void {
   else document.addEventListener("DOMContentLoaded", start, { once: true });
 
   // A row that reflows (a resize, a font landing, a panel opening) moves its
-  // buttons without changing which is chosen.
-  window.addEventListener("resize", () => sweep(document), { passive: true });
+  // buttons without changing which is chosen. Only a change of width reflows
+  // a row: a phone's address bar sliding away as the page scrolls, and its
+  // keyboard opening, are resizes of the height alone, and every one of them
+  // measured every row on the page again (two forced layouts a row) while
+  // the reader was scrolling.
+  let width = window.innerWidth;
+  window.addEventListener(
+    "resize",
+    () => {
+      if (window.innerWidth === width) return;
+      width = window.innerWidth;
+      sweep(document);
+    },
+    { passive: true },
+  );
   if (document.fonts?.ready) void document.fonts.ready.then(() => sweep(document));
 }
 

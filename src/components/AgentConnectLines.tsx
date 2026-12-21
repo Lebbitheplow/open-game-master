@@ -123,7 +123,7 @@ export function AgentConnectLines({
 
   return (
     <div className="space-y-3">
-      <div className="-mx-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]">
+      <div className="-mx-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 pb-1 [scrollbar-width:none]">
         <SegmentedControl
           options={PROGRAMS.map((option) => ({ ...option, label: option.value === "other" ? t("Other", { context: "agents.program.other" }) : option.label }))}
           value={program}

@@ -335,6 +335,10 @@ function ensureSchema(db: SqliteDatabase) {
     );
 
     CREATE INDEX IF NOT EXISTS idx_pending_rolls_turn ON pending_rolls(turn_id, status);
+    -- A table's open rolls are read on every load of the table. Rows are
+    -- kept once answered, so without this the read walked every roll ever
+    -- asked for in every campaign.
+    CREATE INDEX IF NOT EXISTS idx_pending_rolls_campaign ON pending_rolls(campaign_id, status);
 
     -- Audit trail of DM-driven sheet mutations (damage, loot, XP, ...).
     CREATE TABLE IF NOT EXISTS sheet_audit (
@@ -2935,6 +2939,21 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_player_webhook_stops_poll ON player_webhook_stops(poll_token_hash) WHERE poll_token_hash IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_player_webhook_stops_grant ON player_webhook_stops(grant_id, campaign_id);
+    -- A connected GM agent's write sent with a requestId (issue 1462): the
+    -- answer it got, so a retry after a dropped reply returns that answer
+    -- instead of rolling, damaging or narrating twice. result is NULL while
+    -- the call runs or when its outcome is unknown. Kept a day
+    -- (src/lib/agents/call-receipts.ts).
+    CREATE TABLE IF NOT EXISTS agent_call_receipts (
+      grant_id TEXT NOT NULL REFERENCES agent_grants(id) ON DELETE CASCADE,
+      request_id TEXT NOT NULL,
+      tool TEXT NOT NULL,
+      fingerprint TEXT NOT NULL,
+      result TEXT,
+      created_at INTEGER NOT NULL,
+      PRIMARY KEY (grant_id, request_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_call_receipts_created ON agent_call_receipts(created_at);
 
     -- Every call an agent made, from either door: a program narrating a turn
     -- (grant_kind 'turn') or a player's connected session ('connection').
@@ -2951,6 +2970,38 @@ function ensureSchema(db: SqliteDatabase) {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_agent_activity_grant ON agent_activity(grant_id, id);
+
+    -- OAuth sign-in for the MCP endpoint (src/lib/agents/oauth.ts): the
+    -- apps that registered themselves (RFC 7591), which connection grant
+    -- each sign-in made, and the tokens it holds. Only hashes are kept, as
+    -- for every other token. A grant revoked in Settings ends its tokens,
+    -- since every lookup checks the grant; a grant deleted takes them along.
+    CREATE TABLE IF NOT EXISTS agent_oauth_clients (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      redirect_uris_json TEXT NOT NULL,
+      secret_hash TEXT,
+      created_at TEXT NOT NULL,
+      last_used_at TEXT
+    );
+    CREATE TABLE IF NOT EXISTS agent_oauth_grants (
+      grant_id TEXT PRIMARY KEY REFERENCES agent_grants(id) ON DELETE CASCADE,
+      client_id TEXT NOT NULL REFERENCES agent_oauth_clients(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_oauth_grants_client ON agent_oauth_grants(client_id, user_id);
+    CREATE TABLE IF NOT EXISTS agent_oauth_tokens (
+      token_hash TEXT PRIMARY KEY,
+      kind TEXT NOT NULL CHECK (kind IN ('access','refresh')),
+      grant_id TEXT NOT NULL REFERENCES agent_grants(id) ON DELETE CASCADE,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      -- When a refresh token was traded for a new pair. The row is kept,
+      -- not deleted, so the same token shown again is known for a stolen
+      -- copy and ends the connection (oauth.ts refreshOAuthTokens).
+      spent_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_oauth_tokens_grant ON agent_oauth_tokens(grant_id);
 
     -- The usage ledger (src/lib/usage/ledger.ts, issue #137): one row per
     -- AI call, counted from what the backend reported. No prompt or
@@ -3283,6 +3334,9 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_turn_changes_campaign ON turn_changes(campaign_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_dm_turns_campaign ON dm_turns(campaign_id, created_at);
   `);
+  // A database that made the OAuth tokens table before spent refresh tokens
+  // were kept for reuse detection.
+  addColumns("agent_oauth_tokens", [["spent_at", `TEXT`]]);
   // The sanctuary (src/lib/db/sanctuary.ts): the creatures a player's
   // characters gathered at the table, kept for the player across campaigns.
   // A resident outlives the campaign it came from, so its campaign is a

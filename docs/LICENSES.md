@@ -24,6 +24,11 @@ itself, each at a pinned version and checked against its SHA-256 digest:
   [@breezystack/lamejs](https://github.com/shijinyu/lamejs) 1.2.7 from npm
   (LGPL-3.0).
 
+Narration from an OpenAI Realtime model arrives as raw audio and is encoded
+to MP3 with the same pinned lamejs file. A host that never downloaded Kokoro
+fetches that one file, with the same digest check, before its first Realtime
+clip.
+
 Because these copyleft parts are downloaded by the host rather than shipped,
 nothing Open Game Master distributes includes them. The speech worker runs them
 with [ONNX Runtime](https://github.com/microsoft/onnxruntime) (MIT), which the

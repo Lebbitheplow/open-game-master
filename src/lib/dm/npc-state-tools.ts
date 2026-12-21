@@ -5,12 +5,15 @@ import { getNpcByName, listNpcs, nearestNpcName, renameNpc, setNpcPlace, setNpcS
 import { planRename } from "@/lib/dm/entity-review-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { sheetNamesById } from "@/lib/db/sheets";
 import {
   applyNpcStatePatch,
+  keptByParty,
   NPC_CONDITIONS,
   NPC_CUSTODY,
   NPC_RESTRAINTS,
   npcStateWords,
+  type NpcState,
 } from "@/lib/dm/npc-state-logic";
 
 // npc_state: the GM declares what happened to a tracked NPC's body (taken
@@ -38,7 +41,7 @@ export const npcStateTools = [
           heldBy: { type: "string", description: "with captive: who holds them" },
           restraint: { type: "string", enum: [...NPC_RESTRAINTS] },
           condition: { type: "string", enum: [...NPC_CONDITIONS] },
-          withParty: { type: "boolean", description: "travels with the party: goes where they go" },
+          withParty: { type: "boolean", description: "goes and fights where the party goes; false once they part" },
           disarmed: { type: "boolean" },
           revealedName: { type: "string", description: "the name the story just revealed for someone tracked under a description; the old one stays an alias" },
           carries: { type: "array", items: { type: "string" }, description: "replaces the list: only things that matter to the story (proof, a key), not ordinary gear" },
@@ -127,11 +130,32 @@ export function handleNpcState(campaign: Campaign, rawArguments: string): ToolRe
     touchCast(campaign.id);
   }
   const words = npcStateWords(applied.state);
+  // A prisoner whose keeper the record does not know (the watch, a sheriff
+  // never registered) stays where they are when the party moves (issue
+  // 1466): said here, so a prisoner the party does take along is set so.
+  const strange = strangeKeeper(campaign, applied.state);
   return {
     ok: true,
     npc: name,
     ...(renameTo ? { formerly: npc.name } : {}),
     state: words || "free and on their feet",
-    note: `${name} is now ${words || "free and on their feet"} on the record; their roster line says so every turn until npc_state changes it.`,
+    note: `${name} is now ${words || "free and on their feet"} on the record; their roster line says so every turn until npc_state changes it.${
+      strange
+        ? ` ${strange} is neither one of the party nor a tracked NPC, so ${name} stays here with them when the party moves; if the party takes ${name} along, send withParty true.`
+        : ""
+    }`,
   };
+}
+
+// The keeper of a prisoner who goes nowhere with the party because nobody
+// knows them: neither a character nor a tracked NPC. null for anyone else.
+function strangeKeeper(campaign: Campaign, state: NpcState): string | null {
+  if (state.custody !== "captive" || state.withParty || !state.heldBy) {
+    return null;
+  }
+  const party = [...sheetNamesById(campaign.id).values()];
+  if (keptByParty(state.heldBy, party) || getNpcByName(campaign.id, state.heldBy)) {
+    return null;
+  }
+  return state.heldBy;
 }

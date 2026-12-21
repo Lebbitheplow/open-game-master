@@ -66,11 +66,17 @@ export default {
       found.push("Rituals only kept Command"),
     );
     if (!(await tile("Detect Magic").isVisible())) found.push("Rituals only hid Detect Magic");
+    // Issue 1476: a ritual's tile says so beside its name, named for a
+    // screen reader, and the legend explains the mark.
+    if (!(await tile("Detect Magic").locator('[data-ritual][role="img"][aria-label="Ritual"]').count())) found.push("Detect Magic's tile has no ritual mark");
+    const legend = page.locator(`${active} .spellbook > div > span:has(> [data-ritual])`).first();
+    if (!/Ritual/.test((await legend.textContent().catch(() => "")) ?? "")) found.push("the book's legend does not explain the ritual mark");
     await t.shot("rituals");
     const clear = filters.locator("button").filter({ hasText: "Clear filters" }).first();
     await tall(clear, "Clear filters");
     await t.tap(clear);
     await eventually(() => tile("Command").isVisible(), { timeoutMs: 5_000, label: "Command back after Clear filters" });
+    if (await tile("Command").locator("[data-ritual]").count()) found.push("Command, no ritual, carries the ritual mark");
 
     // A full list asks which spell goes.
     const swap = page.locator(`${active} [data-spell-swap]`);

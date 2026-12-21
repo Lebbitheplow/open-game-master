@@ -9,6 +9,8 @@ type Install = { active: boolean; loaded: number; error: string };
 
 declare global {
   var __odmKokoroInstall: Install | undefined;
+  var __odmKokoroDownloads: Map<string, Promise<void>> | undefined;
+  var __odmKokoroRuntime: Map<string, Promise<string>> | undefined;
 }
 
 // Reuse the speech volume that survives a Docker or desktop app update.
@@ -51,8 +53,25 @@ async function verified(file: string, asset: KokoroAsset) {
 
 // Only named, pinned assets. Keep the last complete file until its replacement
 // passes both checks. A retry reuses files that were already verified.
+// One fetch of a file at a time: Realtime narration fetches the MP3 encoder
+// on its own (kokoroRuntimeFile below), and a second fetch would sweep the
+// first one's partial file away as stale.
 export async function downloadKokoroAsset(root: string, asset: KokoroAsset, progress: (bytes: number) => void) {
   const target = path.join(/*turbopackIgnore: true*/ root, asset.file);
+  const downloads = (globalThis.__odmKokoroDownloads ??= new Map());
+  for (let running = downloads.get(target); running; running = downloads.get(target)) {
+    await running.catch(() => undefined);
+  }
+  const job = fetchAsset(target, asset, progress);
+  downloads.set(target, job);
+  try {
+    await job;
+  } finally {
+    if (downloads.get(target) === job) downloads.delete(target);
+  }
+}
+
+async function fetchAsset(target: string, asset: KokoroAsset, progress: (bytes: number) => void) {
   if (await verified(target, asset)) {
     progress(asset.bytes);
     return;
@@ -93,6 +112,25 @@ export async function downloadKokoroAsset(root: string, asset: KokoroAsset, prog
   } finally {
     await rm(partial, { force: true });
   }
+}
+
+// A runtime file of the download, fetched and verified on first use when
+// the full download never ran. Realtime narration encodes its MP3 with the
+// same pinned lamejs, which kokoro-assets.ts keeps out of package.json. A
+// failed fetch is tried again by the next caller.
+export function kokoroRuntimeFile(file: "runtime/lamejs.mjs"): Promise<string> {
+  const ready = (globalThis.__odmKokoroRuntime ??= new Map());
+  const root = kokoroDirectory();
+  const target = path.join(/*turbopackIgnore: true*/ root, file);
+  let job = ready.get(target);
+  if (!job) {
+    const asset = ASSETS.find((entry) => entry.file === file);
+    if (!asset) return Promise.reject(new Error("Unknown runtime file"));
+    job = downloadKokoroAsset(root, asset, () => undefined).then(() => target);
+    job.catch(() => ready.delete(target));
+    ready.set(target, job);
+  }
+  return job;
 }
 
 export function installKokoro() {

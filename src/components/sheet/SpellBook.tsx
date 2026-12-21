@@ -10,7 +10,7 @@ import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
 import { contentSlug, describeContentEntry, spellRowConcentrates, spellSummary } from "@/lib/help";
-import { bundledSpellFacts } from "@/lib/srd/spell-facts";
+import { bundledSpellFacts, spellFlagsOf } from "@/lib/srd/spell-facts";
 import { replayAnimation } from "@/lib/motion/replay";
 import { spellSupportFor, spellSupportWord } from "@/lib/srd/spell-support";
 import { compareNames, nameSearch, textKey } from "@/lib/language/text-logic";
@@ -74,6 +74,10 @@ export type SpellTile = {
   // picking rather than found in the info panel (issue 252). Read from the
   // spell's row when the tile has none.
   concentration?: boolean;
+  // Castable as a ritual: marked beside the concentration mark, so a player
+  // sees which spells need no slot without opening each (issue 1476). Read
+  // from the spell's row when the tile has none.
+  ritual?: boolean;
 };
 
 // Whether a tile's spell takes concentration: what the tile says, else its
@@ -86,6 +90,18 @@ export function tileConcentrates(tile: Pick<SpellTile, "name" | "data" | "concen
     return spellRowConcentrates(tile.data);
   }
   return bundledSpellFacts(tile.name)?.concentration === true;
+}
+
+// Whether a tile's spell can be cast as a ritual, read as tileConcentrates
+// reads concentration: a 2024 row says can_be_cast_as_ritual.
+export function tileRitual(tile: Pick<SpellTile, "name" | "data" | "ritual">): boolean {
+  if (typeof tile.ritual === "boolean") {
+    return tile.ritual;
+  }
+  if (tile.data && ("ritual" in tile.data || "can_be_cast_as_ritual" in tile.data)) {
+    return spellFlagsOf(tile.data).ritual;
+  }
+  return bundledSpellFacts(tile.name)?.ritual === true;
 }
 
 // Whether a tile's button reads as pressed: whether the spell is chosen in
@@ -260,6 +276,7 @@ export function SpellBook({
       : [...shown].sort(byRank);
   const presentStates = new Set(tiles.map((tile) => tile.state));
   const anyConcentration = tiles.some(tileConcentrates);
+  const anyRitual = tiles.some(tileRitual);
   const toggles = (tile: SpellTile) =>
     Boolean(onTile) && (canToggle ? canToggle(tile) : tile.state !== "granted");
 
@@ -446,6 +463,7 @@ export function SpellBook({
                     <span className="line-clamp-2 text-xs leading-tight [overflow-wrap:anywhere]" title={shownName(tile)}>
                       {shownName(tile)}
                       {tileConcentrates(tile) ? <ConcentrationMark /> : null}
+                      {tileRitual(tile) ? <RitualMark /> : null}
                       {tile.suggested ? (
                         <Star className="ml-1 inline size-3 fill-amber-300 text-amber-300" aria-label={t("suggested", { context: "sheet.spells.suggestedAria" })} />
                       ) : null}
@@ -492,6 +510,11 @@ export function SpellBook({
             <ConcentrationMark /> {t("Concentration")}
           </span>
         ) : null}
+        {anyRitual ? (
+          <span className="flex items-center gap-1">
+            <RitualMark /> {t("Ritual")}
+          </span>
+        ) : null}
         {tiles.some((tile) => tile.suggested) ? (
           <span className="flex items-center gap-1">
             <Star className="size-3 fill-amber-300 text-amber-300" aria-hidden="true" /> {t("Suggested", { context: "sheet.spells.suggested" })}
@@ -503,7 +526,11 @@ export function SpellBook({
   );
 }
 
-// The concentration mark: a ringed C, named for a screen reader.
+// The marks after a spell's name: a ringed letter, named for a screen reader.
+const RING_MARK =
+  "ml-1 inline-flex size-3.5 translate-y-[-1px] items-center justify-center rounded-full border align-middle text-[8px] font-bold leading-none";
+
+// The concentration mark: a ringed C.
 function ConcentrationMark() {
   const t = useT();
   return (
@@ -512,9 +539,25 @@ function ConcentrationMark() {
       aria-label={t("Concentration")}
       title={t("Concentration: casting another concentration spell ends this one")}
       data-concentration
-      className="ml-1 inline-flex size-3.5 translate-y-[-1px] items-center justify-center rounded-full border border-sky-300/70 align-middle text-[8px] font-bold leading-none text-sky-200"
+      className={cn(RING_MARK, "border-sky-300/70 text-sky-200")}
     >
       C
+    </span>
+  );
+}
+
+// The ritual mark: a ringed R, in its own colour so it is not read as the C.
+function RitualMark() {
+  const t = useT();
+  return (
+    <span
+      role="img"
+      aria-label={t("Ritual")}
+      title={t("Ritual: can be cast without a spell slot, taking 10 minutes longer")}
+      data-ritual
+      className={cn(RING_MARK, "border-violet-300/70 text-violet-200")}
+    >
+      R
     </span>
   );
 }

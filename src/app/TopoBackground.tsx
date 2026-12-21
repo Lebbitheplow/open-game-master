@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import { backdropCovered, onBackdropCover } from "@/lib/backdrop-cover";
 import { useThemePrefs } from "@/lib/theme-mode";
-import { useReducedMotion } from "@/lib/effects-mode";
+import { useLowEffects, useReducedMotion } from "@/lib/effects-mode";
 
 // Living topographic backdrop: faint gold contour lines traced from a 3D
 // value-noise field whose time axis creeps forward, so the terrain slowly
-// breathes behind the app. Self-contained (no deps), throttled to ~20fps,
-// paused in hidden tabs and behind a screen that covers the whole window
-// (src/lib/backdrop-cover.ts), and static under prefers-reduced-motion.
+// breathes behind the app. Self-contained (no deps), redrawn ten times a
+// second, paused in hidden tabs and behind a screen that covers the whole
+// window (src/lib/backdrop-cover.ts), and static under prefers-reduced-motion
+// and under Lighter motion, as the dust beneath it is.
 
 const CELL = 26; // css px between field samples
 const LEVELS = [0.34, 0.42, 0.5, 0.58, 0.66, 0.74];
@@ -17,7 +18,11 @@ const INDEX_EVERY = 3; // every Nth level draws brighter, like map index contour
 const SPEED = 0.05; // morph rate: terrain visibly reshapes over ~20s of watching
 const DRIFT_X = 1.4; // css px per second the whole field crawls, for legible motion
 const DRIFT_Y = 0.5;
-const FRAME_MS = 50; // redraw cadence (~20fps)
+// Redraw cadence. The field crawls 1.4 css px a second and is drawn soft at
+// three quarters size, so a redraw moves a line a seventh of a pixel: ten a
+// second reads exactly as twenty did, for half the drawing and half the
+// window-sized texture uploads.
+const FRAME_MS = 100;
 const RENDER_SCALE = 0.75; // internal resolution; CSS stretch softens the lines
 
 function hash3(x: number, y: number, z: number): number {
@@ -65,6 +70,8 @@ export default function TopoBackground() {
   const { appearance, mode, custom } = useThemePrefs();
   // Live, so picking Still in Settings stops the contours without a reload.
   const still = useReducedMotion();
+  // Lighter motion drops the decorative half: the contours stand as drawn.
+  const low = useLowEffects();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -73,10 +80,10 @@ export default function TopoBackground() {
       return;
     }
 
-    const reducedMotion = still;
+    const reducedMotion = still || low;
     const contourColor = getComputedStyle(document.documentElement).getPropertyValue("--color-amber-500").trim() || "#d4ab3a";
     let raf = 0;
-    let lastDraw = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     let cols = 0;
     let rows = 0;
     let field = new Float32Array(0);
@@ -135,26 +142,26 @@ export default function TopoBackground() {
 
             const x = col * CELL;
             const y = row * CELL;
-            // Interpolated crossing points on the four cell edges.
-            const top = { x: x + (CELL * (iso - tl)) / (tr - tl), y };
-            const bottom = { x: x + (CELL * (iso - bl)) / (br - bl), y: y + CELL };
-            const left = { x, y: y + (CELL * (iso - tl)) / (bl - tl) };
-            const right = { x: x + CELL, y: y + (CELL * (iso - tr)) / (br - tr) };
+            // Interpolated crossing points on the four cell edges, as plain
+            // numbers: a point object and a segment list for each of a few
+            // thousand cells, every redraw, kept the collector busy for the
+            // whole time a page was open.
+            const topX = x + (CELL * (iso - tl)) / (tr - tl);
+            const bottomX = x + (CELL * (iso - bl)) / (br - bl);
+            const bottomY = y + CELL;
+            const leftY = y + (CELL * (iso - tl)) / (bl - tl);
+            const rightX = x + CELL;
+            const rightY = y + (CELL * (iso - tr)) / (br - tr);
 
-            const segments: Array<[{ x: number; y: number }, { x: number; y: number }]> = [];
             switch (caseIndex) {
-              case 1: case 14: segments.push([left, bottom]); break;
-              case 2: case 13: segments.push([bottom, right]); break;
-              case 3: case 12: segments.push([left, right]); break;
-              case 4: case 11: segments.push([top, right]); break;
-              case 5: segments.push([left, top], [bottom, right]); break;
-              case 6: case 9: segments.push([top, bottom]); break;
-              case 7: case 8: segments.push([left, top]); break;
-              case 10: segments.push([top, right], [left, bottom]); break;
-            }
-            for (const [a, b] of segments) {
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
+              case 1: case 14: ctx.moveTo(x, leftY); ctx.lineTo(bottomX, bottomY); break;
+              case 2: case 13: ctx.moveTo(bottomX, bottomY); ctx.lineTo(rightX, rightY); break;
+              case 3: case 12: ctx.moveTo(x, leftY); ctx.lineTo(rightX, rightY); break;
+              case 4: case 11: ctx.moveTo(topX, y); ctx.lineTo(rightX, rightY); break;
+              case 5: ctx.moveTo(x, leftY); ctx.lineTo(topX, y); ctx.moveTo(bottomX, bottomY); ctx.lineTo(rightX, rightY); break;
+              case 6: case 9: ctx.moveTo(topX, y); ctx.lineTo(bottomX, bottomY); break;
+              case 7: case 8: ctx.moveTo(x, leftY); ctx.lineTo(topX, y); break;
+              case 10: ctx.moveTo(topX, y); ctx.lineTo(rightX, rightY); ctx.moveTo(x, leftY); ctx.lineTo(bottomX, bottomY); break;
             }
           }
         }
@@ -162,33 +169,41 @@ export default function TopoBackground() {
       });
     }
 
-    function tick(nowMs: number) {
+    // One redraw, then a timer to the next: a frame callback asked for on
+    // every frame only to find it was not yet time kept the browser
+    // producing sixty frames a second for a picture that changes ten times.
+    function frame(nowMs: number) {
+      raf = 0;
       // Nothing of it shows behind a table: the loop stops until the screen
       // over it is gone. The field is a function of the time since the page
       // opened, so it comes back where it would have been had it never
       // stopped.
-      if (backdropCovered()) {
-        raf = 0;
+      if (backdropCovered() || document.hidden) {
         return;
       }
-      raf = window.requestAnimationFrame(tick);
-      if (nowMs - lastDraw < FRAME_MS) {
-        return;
-      }
-      lastDraw = nowMs;
       draw(nowMs);
+      timer = setTimeout(() => {
+        timer = undefined;
+        raf = window.requestAnimationFrame(frame);
+      }, FRAME_MS);
     }
 
     function wake() {
-      if (!raf && !reducedMotion && !document.hidden && !backdropCovered()) {
-        raf = window.requestAnimationFrame(tick);
+      if (!raf && timer === undefined && !reducedMotion && !document.hidden && !backdropCovered()) {
+        raf = window.requestAnimationFrame(frame);
       }
+    }
+
+    function sleep() {
+      window.cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      raf = 0;
+      timer = undefined;
     }
 
     function onVisibility() {
       if (document.hidden) {
-        window.cancelAnimationFrame(raf);
-        raf = 0;
+        sleep();
       } else {
         wake();
       }
@@ -207,7 +222,7 @@ export default function TopoBackground() {
     if (reducedMotion) {
       draw(started);
     } else {
-      raf = window.requestAnimationFrame(tick);
+      raf = window.requestAnimationFrame(frame);
       document.addEventListener("visibilitychange", onVisibility);
     }
     window.addEventListener("resize", onResize);
@@ -215,12 +230,12 @@ export default function TopoBackground() {
 
     return () => {
       offCover();
-      window.cancelAnimationFrame(raf);
+      sleep();
       clearTimeout(resizeTimer);
       document.removeEventListener("visibilitychange", onVisibility);
       window.removeEventListener("resize", onResize);
     };
-  }, [appearance, mode, custom, still]);
+  }, [appearance, mode, custom, still, low]);
 
   return (
     <canvas

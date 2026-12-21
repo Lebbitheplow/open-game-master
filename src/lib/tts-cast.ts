@@ -13,8 +13,10 @@ export type VoiceGender = "f" | "m" | "";
 const OPENAI_GENDER: Record<string, VoiceGender> = {
   ash: "m",
   ballad: "m",
+  cedar: "m",
   coral: "f",
   echo: "m",
+  marin: "f",
   nova: "f",
   onyx: "m",
   sage: "f",

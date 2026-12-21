@@ -464,9 +464,16 @@ await test("F:L13: Sunlight Sensitivity: in direct sunlight a drow attacks, and 
   world.dice(5, 15);
   const look = await world.invoke("request_roll", { characterId: drow.id, kind: "skill_check", skill: "perception", reason: "x" });
   world.clearDice();
+  // An overcast noon is bright light with the sun behind cloud: no direct
+  // sunlight falls under it.
+  setClock(world.campaignId, { ...getClock(world.campaignId), weather: { sky: "overcast", temperature: "mild", wind: "calm", precipitation: 0 } });
+  world.dice(5, 15);
+  const clouded = await world.invoke("request_roll", { characterId: drow.id, kind: "skill_check", skill: "perception", reason: "x" });
+  world.clearDice();
   await kit.endFight();
   assert.equal(faces, 2, "the attack rolls two d20s (disadvantage)");
   assert.equal(look.result.dice.find((term) => term.sides === 20)?.dice.length, 2);
+  assert.equal(clouded.result.dice.find((term) => term.sides === 20)?.dice.length, 1, "under an overcast sky the drow's eyes are spared");
 });
 
 await test("F:M15: Mask of the Wild lets a wood elf hide in plain sight when heavy weather lightly obscures an outdoor field", async () => {

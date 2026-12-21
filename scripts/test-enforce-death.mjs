@@ -42,7 +42,12 @@ const kit = conditionsKit(world);
 const messages = await import("../src/lib/db/messages.ts");
 const { minutesSinceDeath } = await import("../src/lib/dm/revival.ts");
 const { listAuditForTurn, listRecentAudit } = await import("../src/lib/db/sheet-audit.ts");
-const { advanceClock, getClock } = await import("../src/lib/db/clock.ts");
+const { advanceClock, getClock, setClock: putClock } = await import("../src/lib/db/clock.ts");
+// The marches here are about the death saves the road's hours roll. Each sets
+// out with no hour of the day behind the marcher, so its length alone says
+// whether it is a forced march: its saves are rolled before the leg moves
+// (world-tools.ts forcedHourSaves) and would take the dice queued for the dying.
+const freshDay = () => putClock(world.campaignId, { ...getClock(world.campaignId), marched: [] });
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { listRecentCampaignEvents } = await import("../src/lib/db/character-events.ts");
 const { afflictionsOf, writeAfflictions } = await import("../src/lib/dm/between-io.ts");
@@ -240,6 +245,31 @@ await test("a critical hit at 0 hit points is two failures", async () => {
   assert.equal(out.outcome.ok, true, out.outcome.error);
   assert.equal(out.result.swings[0].crit, true);
   assert.deepEqual(track(), { ...FRESH, failures: 2 });
+});
+
+// Play test 2026-12-19 (Qwen3.6-35B): a goblin's crit killed a dying hero by
+// massive damage, and enemy_attack told the GM only "falls to 0 HP", so the
+// story kept her unconscious beside the table's death line.
+await test("an enemy's blow at 0 hit points tells the GM what it did: failures, or death", async () => {
+  dying();
+  const failed = await kit.withDice([20, 3, 3], "enemy_attack", { enemyId: goblin.id, targetCharacterId: hero.id });
+  assert.equal(failed.outcome.ok, true, failed.outcome.error);
+  assert.match(failed.result.note, /automatic death-save failure/, "the failures were not told");
+  assert.equal(failed.result.dead, undefined);
+  const maxHp = world.sheet(hero.id).maxHp;
+  dying();
+  // Any hit of the goblin (3 at least) is massive against a maximum of 3.
+  world.patch(hero.id, { maxHp: 3 });
+  try {
+    const killed = await kit.withDice([20, 6, 6], "enemy_attack", { enemyId: goblin.id, targetCharacterId: hero.id });
+    assert.equal(killed.outcome.ok, true, killed.outcome.error);
+    assert.deepEqual(track(), DEAD);
+    assert.equal(killed.result.dead, true, "the death was not told");
+    assert.match(killed.result.note, /killed INSTANTLY/);
+    assert.doesNotMatch(JSON.stringify(killed.result), /falls to 0 HP/);
+  } finally {
+    world.patch(hero.id, { maxHp });
+  }
 });
 
 await test("damage to a stable character starts the dying again", async () => {
@@ -602,6 +632,7 @@ await test("a rest or a march that settles a dying character's saves tells the G
   assert.equal(rest.outcome.ok, true, rest.outcome.error);
   assert.match(String(rest.result.deathSaves?.at(-1)), /dies/, JSON.stringify(rest.result));
   dying({ ...FRESH, failures: 2 });
+  freshDay();
   const march = await kit.withDice([4], "travel", { hours: 2, pace: "normal", characterIds: [ally.id] });
   assert.equal(march.outcome.ok, true, march.outcome.error);
   assert.match(String(march.result.deathSaves?.at(-1)), /dies/, JSON.stringify(march.result));
@@ -612,7 +643,10 @@ await test("a rest or a march that settles a dying character's saves tells the G
 // saves its hours rolled, the clock, and the weather never reached the GM.
 await test("a forced march tells the GM the death saves its hours rolled and the time it is now, as a shorter march does", async () => {
   dying({ ...FRESH, failures: 2 });
-  const march = await kit.withDice([4], "travel", { hours: 10, pace: "normal", characterIds: [ally.id] });
+  // The marcher's two hours past 8 hold (rolled before the leg moves), then
+  // the dying one's death save.
+  freshDay();
+  const march = await kit.withDice([20, 20, 4], "travel", { hours: 10, pace: "normal", characterIds: [ally.id] });
   assert.equal(march.outcome.ok, true, march.outcome.error);
   assert.equal(march.result.forcedMarch, true, JSON.stringify(march.result));
   assert.match(String(march.result.deathSaves?.at(-1)), /dies/, JSON.stringify(march.result));
@@ -624,6 +658,7 @@ await test("a forced march tells the GM the death saves its hours rolled and the
 await test("a death save's line counts its tally in English: 1 success, 2 failures", async () => {
   const name = world.sheet(hero.id).name;
   dying({ ...FRESH, failures: 1 });
+  freshDay();
   await kit.withDice([11, 9, 20], "travel", { hours: 2, pace: "normal", characterIds: [ally.id] });
   const lines = messages.listRecentMessages(world.campaignId, 20).map((row) => row.content);
   assert.ok(lines.includes(`${name} death save: rolled 11, success (1 success, 1 failure).`), lines.slice(-6).join(" | "));
@@ -636,6 +671,7 @@ await test("a death save's line counts its tally in English: 1 success, 2 failur
 await test("a march posts its own line to the chronicle after the death saves it rolled, as a rest does", async () => {
   const name = world.sheet(hero.id).name;
   dying({ ...FRESH, failures: 1 });
+  freshDay();
   const march = await kit.withDice([11, 9, 20], "travel", { hours: 2, pace: "normal", characterIds: [ally.id], reason: "Up the old mill road" });
   assert.equal(march.outcome.ok, true, march.outcome.error);
   assert.equal(hp(), 1, JSON.stringify(march.result));
@@ -728,6 +764,7 @@ await test("a rest and a march that kill on the clock file the saves under their
     "the rest's fatal save is not the rest's",
   );
   dying({ ...FRESH, failures: 2 });
+  freshDay();
   const at = instant();
   const march = await kit.withDice([4], "travel", { hours: 2, pace: "normal", characterIds: [ally.id] });
   assert.equal(march.outcome.ok, true, march.outcome.error);
@@ -1100,9 +1137,9 @@ await test("A hero who dies in the death saves Prayer of Healing's ten minutes r
   assert.match(prayed.result.note, /died while Prayer of Healing was being cast/);
 });
 
-// A forced march rolls its Constitution saves after the road's hours, which
-// rolled the dying's death saves first: one who died on the road was listed
-// among the marchers, holding up.
+// One who died in the death saves the road's hours rolled was listed among
+// the marchers, holding up. One at 0 hit points is carried and rolls no
+// forced-march save at all (world-tools.ts forcedHourSaves).
 await test("A hero who dies in the death saves a long road rolls is left out of its forced march saves.", async () => {
   // The table's seats are taken by now: the owner plays both.
   // The sky a leg of four hours rolls comes from Math.random, which the dice
@@ -1118,8 +1155,9 @@ await test("A hero who dies in the death saves a long road rolls is left out of 
   setClock(world.campaignId, { ...getClock(world.campaignId), weather: { sky: "snow", temperature: "frigid", wind: "calm", precipitation: 2 } });
   const random = Math.random;
   Math.random = () => 0.02;
-  // Her first save on the road fails; the walker's two Constitution saves pass.
-  world.dice(5, 19, 19);
+  // The walker's two Constitution saves pass (rolled before the leg moves,
+  // so a failed one can halt it); her first save on the road fails.
+  world.dice(19, 19, 5);
   const marched = await world.invoke("travel", { hours: 10, characterIds: [walker.id, carried.id] }).finally(() => {
     Math.random = random;
   });

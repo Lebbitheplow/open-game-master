@@ -156,6 +156,11 @@ export const SERVER_FEATURES = {
   // that stopped and why, on Settings > Connected agents (issue 654): the
   // `links` and `stoppedLinks` fields of GET /api/profile/agents.
   agentLinks: true,
+  // OAuth sign-in for /api/mcp (src/lib/agents/oauth.ts): an app given only
+  // the MCP address, such as a Claude custom connector, signs in through
+  // this server's Connect an app page. Settings > Connected agents says so
+  // only on a host that offers it.
+  mcpOAuth: true,
   // take_action's toward (issue #666): a Dash or Disengage walks the mover
   // beside someone in the same call. The console shows the fields only on a host
   // that reads them; an older one drops them unread.

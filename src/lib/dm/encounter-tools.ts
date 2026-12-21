@@ -17,6 +17,7 @@ import { elsewhereBySheet } from "@/lib/dm/party-split";
 import { arriveAtFight } from "@/lib/dm/fight-away";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { sceneIds } from "@/lib/ambience/catalog";
+import { getClock, setTravelPace } from "@/lib/db/clock";
 import { z } from "zod";
 import {
   getCampaignById,
@@ -541,6 +542,13 @@ function handleStartEncounter(
     endEncounter(encounter.id, "the board could not be set");
     throw error;
   }
+  // A fight ends the march, as arriving, a rest or pass_time does: the pace
+  // has had its say on the ambush above, and whoever fights is not walking
+  // the road. Left set, it outlived the fight, and a Stealth check after a
+  // fight on the road was refused as stealth on the march.
+  if (getClock(campaign.id).travelPace) {
+    setTravelPace(campaign.id, null);
+  }
   // A fight where a horror ward still holds is fought in it (genre-gh-wards.ts).
   layStandingWards(campaign.id);
   // The characters named as foes take their side now the board exists.
@@ -619,7 +627,7 @@ function handleStartEncounter(
     ...(allies.length
       ? {
           allies: allies.map((ally) => ({ enemyId: ally.id, name: ally.displayName, ac: ally.ac, hp: `${ally.currentHp}/${ally.maxHp}`, ...(ally.conditions.length ? { conditions: ally.conditions.join(", ") } : {}) })),
-          alliesNote: `${allies.map((ally) => ally.displayName).join(", ")} travel with the party and stand on its side of the board, with initiative and a token: foes may strike them, and on their turns you play them with the enemy tools against the foes (a prisoner in bonds does nothing). Each chooses for themselves whether and whom to strike, as you judge them, heeding orders like a call to hold. A turn you leave unplayed, they hold; the server never swings for them. If one falls, their record follows when the fight ends.`,
+          alliesNote: `${allies.map((ally) => ally.displayName).join(", ")} travel with the party and stand on its side of the board, with initiative and a token: foes may strike them, and on their turns you play them with the enemy tools against the foes (a prisoner in bonds does nothing). Each chooses for themselves whether and whom to strike, as you judge them, heeding orders like a call to hold. A turn you leave unplayed, they hold; the server never swings for them. If one falls, their record follows when the fight ends. One the story left behind earlier is not here: send npc_state withParty false for them (for a prisoner, heldBy whoever holds them now) so no later fight fields them.`,
         }
       : {}),
     difficulty: `${evaluation.verdict} for this party`,
@@ -1839,7 +1847,7 @@ function finishPass(campaign: Campaign, landOn?: string, named: string[] = []): 
   }
   const current = encounter.order[encounter.turnIndex];
   if (current) {
-    tableNote(campaign, `${dyingNote(dying).trim()}${dying.length ? " " : ""}It is now ${current.name}'s turn (round ${encounter.round}).`, "cue-battle");
+    tableNote(campaign, `${dyingNote(stillDying(campaign.id, dying)).trim()}${stillDying(campaign.id, dying).length ? " " : ""}It is now ${current.name}'s turn (round ${encounter.round}).`, "cue-battle");
   }
   for (const characterId of saves) {
     rollDeathSave(campaign, characterId);
@@ -2248,10 +2256,10 @@ function advancePointer(
   if (typeof options?.announce === "function") {
     // The lair's count passed is said as on the plain line, which the
     // console's end_turn posted before it took this one.
-    tableNote(campaign, `${options.announce(landedOn, dyingNote(dyingPassed))}${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, "cue-battle");
+    tableNote(campaign, `${options.announce(landedOn, dyingNote(stillDying(campaign.id, dyingPassed)))}${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, "cue-battle");
   } else if (options?.announce !== false) {
     // A stopped walk's next turn is the next round's.
-    announceTurn(campaign, encounter, `${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, dyingNote(dyingPassed), encounter.round + (stop ? 1 : 0));
+    announceTurn(campaign, encounter, `${lairOpen(encounter) ? LAIR_NOTE : ""}${owedNote}`, dyingNote(stillDying(campaign.id, dyingPassed)), encounter.round + (stop ? 1 : 0));
   }
   if (options?.hold !== false) {
     sayLostTurns(campaign, encounter);
@@ -2453,6 +2461,7 @@ function playSkippedEnemyNow(
           swings: Array.isArray(result.swings) ? (result.swings as Array<Record<string, unknown>>) : [],
           vsAc: result.vsAc,
           fell: Boolean(result.dropped || result.dead || result.down),
+          died: result.dead === true,
           note: result.note,
         }),
       );
@@ -2662,7 +2671,7 @@ function advanceAfterNarration(campaign: Campaign, turn?: DmTurn) {
     // with what waited for the enemies it handed over (issue 713).
     const live = getActiveEncounter(campaign.id);
     if (live && !finishPass(campaign, undefined, handoff.dying ?? [])) {
-      announceTurn(campaign, live, lairOpen(live) ? LAIR_NOTE : "", dyingNote(handoff.dying ?? []));
+      announceTurn(campaign, live, lairOpen(live) ? LAIR_NOTE : "", dyingNote(stillDying(campaign.id, handoff.dying ?? [])));
     }
     // The turn they led to is one its owner cannot take: it is ended below,
     // now. A wake alone could find nothing posted since this turn's
@@ -2904,6 +2913,15 @@ function dyingNames(characterIds: string[]): string[] {
     const track = sheet?.deathSaves;
     return sheet && track && !track.stable && !track.dead && sheet.currentHp <= 0 ? [sheet.name] : [];
   });
+}
+
+// Of the dying a pass walked past, the ones still dying as the line goes
+// out: the enemies' turns between the pass and its line may have killed one,
+// or a natural 20 brought them back, and the table read "Sera is dying"
+// under "Sera is killed outright by massive damage" (play test 2026-12-19).
+function stillDying(campaignId: string, names: readonly string[]): string[] {
+  const dying = new Set(dyingNames(listSheets(campaignId).map((sheet) => sheet.id)));
+  return names.filter((name) => dying.has(name));
 }
 
 function dyingNote(names: string[]): string {

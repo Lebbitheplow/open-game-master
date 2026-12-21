@@ -211,7 +211,7 @@ function scrubCopy(file: string, encrypted: boolean): WorldCounts {
     db.pragma("journal_mode = DELETE");
     db.pragma("foreign_keys = ON");
     db.transaction(() => {
-      for (const table of ["sessions", "player_webhooks", "agent_grants", "account_invites"]) {
+      for (const table of ["sessions", "player_webhooks", "agent_oauth_tokens", "agent_oauth_grants", "agent_oauth_clients", "agent_grants", "account_invites"]) {
         if (hasTable(db, table)) db.exec(`DELETE FROM "${table}"`);
       }
       scrubJsonColumn(db, "app_settings", "key", "value_json");

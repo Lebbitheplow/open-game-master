@@ -17,7 +17,8 @@ import { listSheets } from "@/lib/db/sheets";
 import type { Campaign } from "@/lib/db/campaigns";
 import { guardOutcomes, ruleClaims } from "@/lib/dm/engine-boundary";
 import { liveStateFor, readClaims } from "@/lib/dm/claims";
-import { guardKinds } from "@/lib/dm/narration-guard";
+import { castUntold, guardKinds } from "@/lib/dm/narration-guard";
+import { castDeclared } from "@/lib/dm/slotless-cast-logic";
 import { AGENT_MARK } from "@/lib/dm/agent-mark";
 import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
 import { modelTextLines } from "@/lib/dm/speech-lines";
@@ -129,7 +130,18 @@ export async function readAgentNarration(
     narration,
     claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
   );
-  const found = ruleClaims(claims, outcomes);
+  // A cast the reader filed for a passage with no word of casting is no cast
+  // (narration-guard.ts castUntold), as for the storyteller: the refusal's
+  // way out is to resolve the action with its tool, and a search the reader
+  // took for Detect Thoughts has no tool to resolve. Not when the caster's
+  // player asked for that spell this exchange: the program then owes the cast.
+  const english = campaign.gameSettings.tableLanguage === "english";
+  const asked = exchangeWords(campaign.id, sheets);
+  const found = ruleClaims(claims, outcomes).filter((entry) => {
+    const cast = entry.cast;
+    const declared = cast ? castDeclared(cast.spell, asked.filter((words) => words.characterId === cast.casterId).map((words) => ({ content: words.text })), english) : false;
+    return declared || !castUntold(campaign, entry);
+  });
   if (!found.length) {
     // The narration stands: a deed it showed that no relationship_beat
     // recorded is noted for the agent, as for the storyteller (issue 503,

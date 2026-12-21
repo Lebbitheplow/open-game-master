@@ -155,6 +155,44 @@ check("a reply printed twice in one part keeps one copy, and short lines may rep
   assert.deepEqual(withoutRepeatedSentences([`${paragraph} "Run!" "Run!"\n\n${paragraph}`]), [`${paragraph} "Run!" "Run!"`]);
 });
 
+// Play test 2026-12-19 (Qwen3.6-35B, German table): the forced last call
+// printed the whole reply again, and only its long sentences went, so the
+// table read a second copy made of the short lines between them.
+check("a paragraph a later call prints again whole goes with its short lines; new prose keeps its own", () => {
+  const reply = [
+    "„Gut.“ Die Hauptfrau mustert euch lange, dann zieht sie ein gefaltetes Pergament aus ihrer Tasche.",
+    "„Hier ist der Passierschein.“ Das Siegel der Stadtwache prangt in rotem Wachs auf dem schweren Papier.",
+    "Sie reicht euch das Pergament. „Seid vorsichtig.“ Draußen vor dem Tor warten die Händler schon seit Stunden.",
+    "Sie lehnt sich vor. „Ich vertraue auf euch.“ Bringt es zurück, und die Stadt wird es euch danken.",
+  ].join("\n\n");
+  assert.deepEqual(withoutRepeatedSentences([reply, reply]), [reply]);
+  const more = "„Gut.“ Die Hauptfrau nickt euch noch einmal zu und wendet sich dann wieder ihren Karten zu.";
+  assert.deepEqual(withoutRepeatedSentences([reply, more]), [reply, more], "a short line beside new prose may be said again");
+});
+
+// The same reply from a narrator that sets its lines »…«, as German and
+// Danish books do: its marks were read the French way round, so the copy left
+// "»«" behind, and a sentence cut from inside such a speech left the speech's
+// marks facing outward. A French line said twice left "«»" when new prose
+// followed it: its » stood after a space, and went to the next sentence.
+check("a line set »…« or « … » goes with its marks, and a speech keeps them when one of its sentences goes", () => {
+  const german = [
+    "»Gut.« Die Hauptfrau mustert euch lange, dann zieht sie ein gefaltetes Pergament aus ihrer Tasche.",
+    "Sie reicht euch das Pergament. »Seid vorsichtig.« Draußen vor dem Tor warten die Händler schon seit Stunden.",
+  ].join("\n\n");
+  assert.deepEqual(withoutRepeatedSentences([german, german]), [german]);
+  const bridge = "Mira zeigt auf die Karte. »Die Brücke ist eingestürzt, also gehen wir durch das Moor.«";
+  const cut = (second) => withoutRepeatedSentences([bridge, second])[1];
+  assert.equal(cut("Mira sieht nicht auf. »Die Brücke ist eingestürzt, also gehen wir durch das Moor. Packt leicht.« Pike nickt."), "Mira sieht nicht auf. »Packt leicht.« Pike nickt.", "the speech it opened");
+  assert.equal(cut("Mira sieht nicht auf. »Packt leicht. Die Brücke ist eingestürzt, also gehen wir durch das Moor.« Pike nickt."), "Mira sieht nicht auf. »Packt leicht.« Pike nickt.", "the speech it closed");
+  assert.equal(cut("Mira sieht nicht auf. »Die Brücke ist eingestürzt, also gehen wir durch das Moor.« Pike nickt."), "Mira sieht nicht auf. Pike nickt.", "a whole speech goes with both marks");
+  const pont = "Mira montre la carte. « Le pont est coupé, alors nous passerons par le marais. »";
+  const coupe = (second) => withoutRepeatedSentences([pont, second])[1];
+  assert.equal(coupe("Mira ne lève pas les yeux. « Le pont est coupé, alors nous passerons par le marais. Voyagez léger. » Pike hoche la tête."), "Mira ne lève pas les yeux. « Voyagez léger. » Pike hoche la tête.");
+  assert.equal(coupe("Mira ne lève pas les yeux. « Voyagez léger. Le pont est coupé, alors nous passerons par le marais. » Pike hoche la tête."), "Mira ne lève pas les yeux. « Voyagez léger. » Pike hoche la tête.");
+  assert.equal(coupe("Mira ne lève pas les yeux. « Le pont est coupé, alors nous passerons par le marais. » Pike hoche la tête."), "Mira ne lève pas les yeux. Pike hoche la tête.");
+});
+
 // Audit 2026-12-06, C13: the cut took the mark that opened a speech with the
 // sentence it cut, so the rest of the line was no speech to the page or the
 // voices, and it cut a song's refrain as a sentence said twice.

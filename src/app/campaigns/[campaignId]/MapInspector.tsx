@@ -151,7 +151,7 @@ export function MapStatusLine({
     </span>
   );
   return (
-    <div className="flex shrink-0 items-center gap-4 overflow-x-auto border-t border-stone-800 bg-stone-950/60 px-3 py-1.5 [scrollbar-width:none]">
+    <div className="flex shrink-0 items-center gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain border-t border-stone-800 bg-stone-950/60 px-3 py-1.5 [scrollbar-width:none]">
       {cell("Tile", hover ? `${hover.x}, ${hover.y}` : "·")}
       {cell(t("Under"), brush ? t(BRUSH_LABEL_KEYS[brush]) : "·")}
       {cell("Size", `${width} × ${height} · ${width * TILE_FEET} × ${height * TILE_FEET} ft`)}

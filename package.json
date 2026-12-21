@@ -1,6 +1,6 @@
 {
   "name": "open-game-master",
-  "version": "0.47.3",
+  "version": "0.48.0",
   "private": true,
   "description": "Multiplayer D&D 5e campaigns with an AI Game Master, fully on-device",
   "license": "MIT",
@@ -61,6 +61,7 @@
     "react-dom": "19.3.0",
     "react-easy-crop": "^6.2.4",
     "tailwind-merge": "^3.7.0",
+    "ws": "8.23.4",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -69,6 +70,7 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/ws": "8.18.2",
     "@vitest/coverage-v8": "^5.0.3",
     "axe-core": "4.13.0",
     "eslint": "^9",
