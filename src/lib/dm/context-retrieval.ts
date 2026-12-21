@@ -10,8 +10,9 @@ import { embed, similarityOf } from "@/lib/embeddings";
 import { probeCustomContextWindow, probeCustomModelParams, resolveCustomModel, storyContextTokens } from "@/lib/model-client";
 import { endpointKind } from "@/lib/dm/sampling-logic";
 import { ollamaModelInfo } from "@/lib/model-registry/discovery";
-import { loreExcerpt, renderLoreBlock, type LoreTrace, type WorldLoreEntry } from "@/lib/dm/world-lore-logic";
-import { loreBudgetChars, selectLore, type LoreMoment } from "@/lib/dm/lore-selection";
+import type { LoreTrace, WorldLoreEntry } from "@/lib/dm/world-lore-logic";
+import { loreBudgetChars, type LoreMoment } from "@/lib/dm/lore-selection";
+import { buildKeyText, loreForTurn } from "@/lib/dm/lore-turn";
 import { CHARS_PER_TOKEN, computeBudgets, promptWindowTokens } from "@/lib/dm/context-budget";
 import { selectRuleChunks } from "@/lib/dm/rules-activation-logic";
 import { isNarration } from "@/lib/dm/ooc-question";
@@ -26,7 +27,9 @@ import { computeIdf, fuseRanked, lexicalScore } from "@/lib/dm/fusion-logic";
 // most relevant few ride the prompt. Pinned items skip retrieval entirely.
 // World lore keeps every close match up to a cap, inside a budget measured
 // from the window, and records what it kept and held back for the context
-// inspector (issue #305, src/lib/dm/lore-selection.ts).
+// inspector (issue #305, src/lib/dm/lore-selection.ts); entries the recent
+// turns name by a key, or reach by a WorldForge link, ride beside them
+// (src/lib/dm/lore-keys-logic.ts).
 // Every path tolerates NULL embeddings and an unavailable embedder, so
 // retrieval can never break a turn.
 //
@@ -253,33 +256,18 @@ export async function buildTurnRetrieval(
       rulesTrace = { shown: house.shown, omitted: house.omitted };
 
       if (lore.length) {
-        const language = campaign.gameSettings.tableLanguage;
-        const entries = lore.map(({ entry, embedding }) => ({ entry: entry as WorldLoreEntry, embedding }));
-        const pinnedLore = entries.filter(({ entry }) => entry.pinned).map(({ entry }) => entry);
-        const unpinned = entries.filter(({ entry }) => !entry.pinned);
-        const byId = new Map(unpinned.map(({ entry }) => [entry.id, entry]));
-        const selection = selectLore(
-          unpinned.map(({ entry, embedding }) => ({
-            id: entry.id,
-            title: entry.title,
-            tags: entry.tags,
-            body: entry.body,
-            similarity: similarityOf(queryVector, embedding),
-            askSimilarity: similarityOf(askVector, embedding),
-          })),
+        // Pinned entries, the ones the recent turns name by a key or reach
+        // by a link, and the close matches, by the author's priority
+        // (src/lib/dm/lore-turn.ts).
+        const rendered = loreForTurn({
+          campaignId: campaign.id,
+          lore: lore.map(({ entry, embedding }) => ({ entry: entry as WorldLoreEntry, embedding })),
           moment,
-          language,
-        );
-        // A long body shows the passage nearest the moment, scored against
-        // the query's own terms the way search_lore's passages are.
-        const passageIdf = computeIdf([query], language);
-        const rendered = renderLoreBlock({
-          pinned: pinnedLore,
-          picked: selection.picked.map((pick) => ({ entry: byId.get(pick.id)!, reason: pick.reason })),
-          held: selection.held.map((held) => ({ entry: byId.get(held.id)!, reason: held.reason, close: held.close })),
+          keys: buildKeyText(campaign, history),
+          queryVector,
+          askVector,
           budget: loreBudgetChars(retrievalTokens, houseRulesBlock.length),
-          excerpt: (entry, max) =>
-            loreExcerpt(entry, max, query ? (text) => lexicalScore(query, text, passageIdf, language) : undefined),
+          language: campaign.gameSettings.tableLanguage,
         });
         loreBlock = rendered.text;
         loreTrace = rendered.trace;

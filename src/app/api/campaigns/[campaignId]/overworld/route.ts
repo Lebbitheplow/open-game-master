@@ -15,8 +15,10 @@ import {
   listLocations,
   renameLocation,
   setLocationParent,
+  setLocationHidden,
 } from "@/lib/db/locations";
 import { textKey } from "@/lib/language/text-logic";
+import { placeHiddenFromPlayers } from "@/lib/overworld/place-visibility";
 import {
   overworldView,
   regenerateOverworld,
@@ -58,8 +60,11 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  const secrets = capsFor(context).steersStory;
-  const asked = new URL(request.url).searchParams.get("realm");
+  const url = new URL(request.url);
+  // "View as a player": the story's seat asks for the map as a player
+  // receives it, through the same projection (overworldView with no secrets).
+  const secrets = capsFor(context).steersStory && url.searchParams.get("as") !== "player";
+  const asked = url.searchParams.get("realm");
   if (asked !== null) {
     const realm = getRealm(campaignId, asked);
     if (!realm || (!secrets && !realm.discovered)) {
@@ -111,6 +116,9 @@ const patchSchema = z.object({
   // Files a place under a bigger one, or ("") says it is a place of its own
   // (issue 548). The bigger place is named, as move_party's partOf names it.
   parent: z.object({ locationId: z.string().min(1), parentName: z.string().trim().max(80) }).optional(),
+  // Keeps a place off the players' map until the party gets there, or shows
+  // it now (src/lib/overworld/place-visibility.ts).
+  placeHidden: z.object({ locationId: z.string().min(1), hidden: z.boolean() }).optional(),
   notes: z.string().max(4_000).optional(),
   // Hand-painting the region. Applied before anything else in the handler,
   // because a stroke that widens a lake changes what an anchor drag in the
@@ -140,7 +148,9 @@ const patchSchema = z.object({
 function announcePlaces(campaignId: string, ids: string[]) {
   for (const id of new Set(ids)) {
     const location = getLocation(id);
-    if (location) {
+    // The stream reaches every seat, so a place the players may not see yet
+    // is not announced; the story's seats refetch on records_changed.
+    if (location && !placeHiddenFromPlayers(location)) {
       publishPersisted(campaignId, "location_updated", { location });
     }
   }
@@ -239,6 +249,15 @@ export async function PATCH(
     }
     announcePlaces(campaignId, [filed.id]);
   }
+  if (patch.placeHidden) {
+    const marked = setLocationHidden(campaignId, patch.placeHidden.locationId, patch.placeHidden.hidden);
+    if (!marked) {
+      return Response.json({ error: "That place is not in this campaign." }, { status: 404 });
+    }
+    // Shown now: the players' area list hears of it the way it hears of an
+    // arrival. Hidden: their map refetches below and leaves it out.
+    announcePlaces(campaignId, [marked.id]);
+  }
   if (patch.pins) {
     setOverworldPins(campaignId, patch.pins, realmId);
   }
@@ -268,7 +287,7 @@ export async function PATCH(
   // Reported, never moved: setOverworldAnchor accepts both on the grounds
   // that a DM who puts a lighthouse on a reef means it.
   // Only places and their names are records; paint and pins are the map's.
-  if (patch.places || patch.rename || patch.parent) recordsChanged(campaignId, "location", "world");
+  if (patch.places || patch.rename || patch.parent || patch.placeHidden) recordsChanged(campaignId, "location", "world");
   // Every other seat refetches this realm's map: paint, pins, the party
   // marker and the rest used to reach the table only when a place changed.
   publishEphemeral(campaignId, "region_updated", { realmId });

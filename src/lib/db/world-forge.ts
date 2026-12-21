@@ -628,6 +628,30 @@ export function deleteWorldEntity(campaignId: string, ref: string): boolean {
   return true;
 }
 
+// The other names a lore entry is found by (src/lib/dm/lore-keys-logic.ts),
+// written from the Lore panel. WorldForge keeps a lore entry's aliases on
+// its entry, so the wiki and the Lore panel edit one list. A campaign with
+// no WorldForge yet gets one only when there is a name to keep.
+export function setLoreAliases(campaignId: string, loreId: string, aliases: string[]): void {
+  const ref = refOf("lore", loreId);
+  const doc = getWorldDoc(campaignId);
+  if (!doc.entries[ref] && !aliases.length) return;
+  doc.entries[ref] = nextEntry(doc, ref, { aliases });
+  saveWorldDoc(campaignId, doc);
+}
+
+// Each lore entry's aliases by its id, for the Lore panel and the turn's
+// keys. Empty for a campaign with no WorldForge.
+export function loreAliasesOf(campaignId: string, doc?: WorldDoc): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  if (!doc && !hasWorldDoc(campaignId)) return out;
+  for (const [ref, entry] of Object.entries((doc ?? getWorldDoc(campaignId)).entries)) {
+    const parsed = parseRef(ref);
+    if (parsed?.shelf === "lore" && entry.aliases.length) out.set(parsed.id, entry.aliases);
+  }
+  return out;
+}
+
 // How many things the workshop's WorldForge holds beyond its records, for
 // the hub card.
 export function worldCounts(campaignId: string): { entries: number; links: number; events: number; secrets: number; maps: number } {

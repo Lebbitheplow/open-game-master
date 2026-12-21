@@ -18,6 +18,8 @@ import { loreEntryBodySchema } from "@/lib/schemas/lore-entry";
 import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { LORE_PRIORITIES, normalizeLoreAliases, type LorePriority } from "@/lib/dm/lore-keys-logic";
+import { setLoreAliases } from "@/lib/db/world-forge";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -94,7 +96,13 @@ export async function PATCH(
     }
     patch.attachmentPath = typeof raw.attachmentPath === "string" ? raw.attachmentPath : "";
   }
+  if (LORE_PRIORITIES.includes(raw.priority as LorePriority)) {
+    patch.priority = raw.priority as LorePriority;
+  }
   const updated = updateLoreEntry(entryId, patch);
+  if (raw.aliases !== undefined) {
+    setLoreAliases(campaignId, entryId, normalizeLoreAliases(raw.aliases));
+  }
   if (updated && (patch.attachmentPath !== undefined || patch.tags !== undefined || patch.title !== undefined)) {
     void ingestLoreAttachment(updated).catch((error) => console.error("[lore] pdf ingest failed", error));
   }

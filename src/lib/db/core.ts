@@ -2029,6 +2029,10 @@ function ensureSchema(db: SqliteDatabase) {
     // '' for the campaign's home realm, which is every place made before
     // realms existed and every place of a single-realm table.
     ["realm_id", `TEXT NOT NULL DEFAULT ''`],
+    // Kept off the players' Region map until the party gets there or the GM
+    // shows it (src/lib/overworld/place-visibility.ts). 0 for every place
+    // made before, which is what they always were: shown.
+    ["hidden", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   // The places already on record are filed once, by their names, as a new
   // campaign's are when they are made.
@@ -2554,6 +2558,9 @@ function ensureSchema(db: SqliteDatabase) {
   // A faction's territory is the realms it holds ('[]' for none named).
   // A realm's own world pack, when it is not the campaign's.
   addColumns("lore_entries", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // What goes first when the storyteller's lore block runs out of room:
+  // 1 keep, 0 normal, -1 spare (src/lib/dm/lore-keys-logic.ts).
+  addColumns("lore_entries", [["priority", `INTEGER NOT NULL DEFAULT 0`]]);
   addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);

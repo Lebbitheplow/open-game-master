@@ -18,6 +18,9 @@ import { loreEntryBodySchema } from "@/lib/schemas/lore-entry";
 import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { normalizeLoreAliases, normalizeLorePriority } from "@/lib/dm/lore-keys-logic";
+import { loreAliasesOf, setLoreAliases } from "@/lib/db/world-forge";
+import { playerLore } from "@/lib/worldforge/player-view-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,10 +39,23 @@ export async function GET(
     return context;
   }
   const dm = steersStory(context);
+  // "View as a player" (src/lib/worldforge/player-view-logic.ts): the
+  // story's seat asks for the list exactly as a player who was written
+  // nothing by name receives it, through the same filter the players' own
+  // request takes below.
+  if (dm && new URL(request.url).searchParams.get("as") === "player") {
+    return Response.json(playerLore(listLoreEntries(campaignId)));
+  }
   const entries = loreVisibleTo(listLoreEntries(campaignId), dm, context.user.id);
+  if (dm) {
+    // The other names an entry is found by are the GM's working: an alias
+    // can be the very name a secret hides behind.
+    const aliases = loreAliasesOf(campaignId);
+    return Response.json({ entries: entries.map((entry) => ({ ...entry, aliases: aliases.get(entry.id) ?? [] })) });
+  }
   // A secret passage never crosses the wire to a player's browser.
   return Response.json({
-    entries: dm ? entries : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(entry.body) })),
+    entries: entries.map((entry) => ({ ...entry, body: stripSecretBlocks(entry.body) })),
   });
 }
 
@@ -81,7 +97,11 @@ export async function POST(
     audience: normalizeLoreAudience(raw.audience),
     attachmentPath: typeof raw.attachmentPath === "string" ? raw.attachmentPath : "",
     style: normalizeLoreStyle(raw.style),
+    priority: normalizeLorePriority(raw.priority),
   });
+  if (raw.aliases?.length) {
+    setLoreAliases(campaignId, entry.id, normalizeLoreAliases(raw.aliases));
+  }
   if (entry.attachmentPath) {
     void ingestLoreAttachment(entry).catch((error) => console.error("[lore] pdf ingest failed", error));
   }
