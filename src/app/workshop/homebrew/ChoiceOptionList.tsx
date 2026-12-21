@@ -11,6 +11,7 @@ import { addChip, rowIcon } from "@/app/workshop/kit";
 import { useT } from "@/lib/locale";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { uniqueVariantId } from "@/lib/content/species-variants";
+import { useReducedMotion } from "@/lib/effects-mode";
 
 // The options of a "Let the player choose" section, one row each: its name
 // and grants folded under a header that says what it gives, moved up and
@@ -50,6 +51,8 @@ export function ChoiceOptionList({
   // Each row's top before a move, so it slides from where it was.
   const before = useRef<Map<string, number> | null>(null);
   const [dragging, setDragging] = useState<number | null>(null);
+  // The player's Motion choice (and the system's), as every animation reads it.
+  const still = useReducedMotion();
   const [over, setOver] = useState<number | null>(null);
   const keyOf = (option: Data, index: number) => String(option.id ?? "") || `at-${index}`;
   const moveTo = (from: number, to: number) => {
@@ -64,13 +67,13 @@ export function ChoiceOptionList({
   useLayoutEffect(() => {
     const tops = before.current;
     before.current = null;
-    if (!tops || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    if (!tops || still) return;
     for (const [key, row] of rows.current) {
       const was = tops.get(key);
       const delta = was === undefined ? 0 : was - row.getBoundingClientRect().top;
       if (delta) row.animate([{ transform: `translateY(${delta}px)` }, { transform: "translateY(0)" }], { duration: 220, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" });
     }
-  }, [options]);
+  }, [options, still]);
   const name = newName.trim();
   const full = options.length >= limits.options;
   const add = () => {
