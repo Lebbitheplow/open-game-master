@@ -61,7 +61,7 @@ function StoryMoment({ campaignId, lineId }: { campaignId: string; lineId: strin
     </li>
   );
   return (
-    <div className="reveal mt-2 rounded-md border border-stone-700/60 bg-stone-950/50 p-2" aria-label={t("The story at this moment")}>
+    <div role="group" className="reveal mt-2 rounded-md border border-stone-700/60 bg-stone-950/50 p-2" aria-label={t("The story at this moment")}>
       <ol className="space-y-1.5">
         {story.before.map(row)}
         <li aria-hidden="true" className="flex items-center gap-2 py-0.5 text-[10px] uppercase tracking-wider text-violet-300/80">
