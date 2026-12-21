@@ -93,8 +93,14 @@ export default {
     await leftOff.fill(`The party waits at the ferry for the bell (${viewport}).`);
     await t.shot("reader-edit");
     await t.tap(reader.getByRole("button", { name: "Save" }));
-    await eventually(async () => ((await reader.textContent()) ?? "").includes(`waits at the ferry for the bell (${viewport})`), { label: "the edited recap" });
-    check(/Edited by the GM/.test(await reader.textContent()), "the reader says the GM edited it");
+    // The editor closes on save; until then the textarea's own text holds the
+    // new words (React mirrors a textarea's value into its content), so the
+    // check waits for the editor to go first.
+    await eventually(() => leftOff.count().then((count) => count === 0), { label: "the editor closing on save" });
+    await eventually(async () => {
+      const text = (await reader.textContent()) ?? "";
+      return text.includes(`waits at the ferry for the bell (${viewport})`) && /Edited by the GM/.test(text);
+    }, { label: "the edited recap, marked as edited by the GM" });
 
     // Read: the card goes, the banner keeps a way back.
     await page.keyboard.press("Escape");
