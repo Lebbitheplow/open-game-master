@@ -297,6 +297,74 @@ for (const table of TABLES) {
     assert.ok(spare >= COMPACT_SPARE, `${table.id}: the compact call is ${need} tokens, ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves; under ${COMPACT_SPARE}, the next argument on a core tool sheds tools`);
   });
 }
+// A prepared fight's notes in the game state (issue 1500, step 2): the
+// busiest table of the matrix, every optional family on, in a fight, on the
+// 48K window the trimmed set is promised. Two tables alike but for a note
+// that fills the form. What the note adds to the first call of a turn is
+// its own words and the one line that labels them, and it costs the call no
+// tool.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { fightNote, fightNoteLine, TEMPLATE_NOTES_MAX } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const notes = "Skirmish from the treeline; never close with armoured foes; scatter when the shaman drops. ".repeat(10).slice(0, TEMPLATE_NOTES_MAX);
+  const line = fightNoteLine(fightNote(notes));
+  const measure = async (prepared) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    if (prepared) {
+      // The plan laid on the fight as a GM's Deploy and
+      // run_prepared_encounter lay it, which is where the note is copied.
+      const template = insertEncounterTemplate({
+        campaignId: tableWorld.campaignId,
+        name: "The treeline",
+        enemies: busiest.fight,
+        battlefield: "",
+        map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+        notes,
+        extras: {},
+        createdByUserId: tableWorld.owner.id,
+      });
+      applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, template);
+    }
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      carries: first ? JSON.stringify(first.messages).includes(JSON.stringify(line).slice(1, -1)) : false,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const noted = await measure(true);
+  const added = plain.need === null || noted.need === null ? null : noted.need - plain.need;
+  const spare = noted.need === null ? null : window - REPLY_FLOOR - noted.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight with ${notes.length} characters of notes: call ${noted.need} tokens (${plain.need} without the notes, ${added} added; the line itself is ${estimateTokens(line)}), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:prepared-fight-notes", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(noted.profile, "lean", `a ${window} window plays on the trimmed profile: ${noted.error}`);
+    assert.ok(plain.need !== null && noted.need !== null, `a turn was refused for room: ${plain.error} ${noted.error}`);
+    assert.equal(plain.carries, false, "a fight nobody prepared carries no notes");
+    assert.equal(noted.carries, true, "the prepared fight's notes are in the first call of the turn");
+    assert.deepEqual(noted.offered, plain.offered, "the notes cost the call a tool");
+    assert.ok(added <= estimateTokens(line) + 16, `the notes added ${added} tokens to the call; the line itself is ${estimateTokens(line)}`);
+    assert.ok(spare >= 1_500, `with the notes the call is ${noted.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 

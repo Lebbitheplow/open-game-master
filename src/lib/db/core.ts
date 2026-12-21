@@ -2244,6 +2244,14 @@ function ensureSchema(db: SqliteDatabase) {
     // never by saveEncounter, so a handler holding a stale Encounter cannot
     // send back someone who has arrived.
     ["away_ids_json", `TEXT NOT NULL DEFAULT '[]'`],
+    // A prepared fight's notes, copied when the fight was deployed (issue
+    // 1500, src/lib/dm/template-apply.ts), for the storyteller's game state
+    // while the fight is on. On the fight's own row, so it ends and reverts
+    // with the fight, and a note edited in the workshop since does not
+    // change a fight already running. Read and written only by
+    // getEncounterNote and setEncounterNote: it is never part of the
+    // Encounter a client's view is drawn from.
+    ["prepared_note", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart

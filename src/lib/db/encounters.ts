@@ -554,6 +554,23 @@ export function setEncounterAway(encounterId: string, awayIds: string[]) {
     .run(JSON.stringify(awayIds), nowIso(), encounterId);
 }
 
+// A prepared fight's notes for the storyteller (issue 1500): the GM's prep,
+// so they are kept off the Encounter that the views and the event stream
+// read, and no client is sent them by a field added to a projection later.
+export function setEncounterNote(encounterId: string, note: string) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET prepared_note = ?, updated_at = ? WHERE id = ?`)
+    .run(note, nowIso(), encounterId);
+}
+
+export function getEncounterNote(encounterId: string): string {
+  const row = getDatabase().prepare(`SELECT prepared_note FROM encounters WHERE id = ?`).get(encounterId) as
+    | { prepared_note?: string | null }
+    | undefined;
+  return row?.prepared_note ?? "";
+}
+
 export function setEncounterSummary(encounterId: string, summary: EncounterSummary, line: string) {
   keepRow("encounters", encounterId);
   getDatabase()
