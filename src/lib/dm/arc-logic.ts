@@ -1899,6 +1899,7 @@ function cloneArc(arc: StoryArc): StoryArc {
       ...worldArc,
       rungs: [...worldArc.rungs],
       consequences: [...worldArc.consequences],
+      places: worldArc.places.map((effect) => ({ ...effect })),
     })),
     actRecaps: arc.actRecaps.map((recap) => ({ ...recap })),
   };
