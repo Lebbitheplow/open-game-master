@@ -130,9 +130,11 @@ export default {
     }
     check(/already has the class Fighter/.test((await review.textContent()) ?? ""), "the SRD 5.1 class is not named beside the file's");
     check((await review.getByRole("checkbox", { name: "Import Tidewarden", exact: true }).getAttribute("aria-checked")) === "true", "the file's own class starts unticked");
-    check(/Fighting Style options/.test((await row("Tidewarden").textContent()) ?? ""), "a class does not say where its pick's options went");
-    check(/subclass of Tidewarden/.test((await row("Oath of the Reef").textContent()) ?? ""), "a subclass does not name its class");
-    check(/swim speed/.test((await row("Mudscale").textContent()) ?? ""), "a species does not say the movement it could not keep");
+    // A row by its own name, never a longer name holding it ("Mudscale Shaman").
+    const named = (name) => review.locator('[data-testid="file-import-entry"]').filter({ has: page.getByRole("checkbox", { name: `Import ${name}`, exact: true }) }).first();
+    check(/Fighting Style options/.test((await named("Tidewarden").textContent()) ?? ""), "a class does not say where its pick's options went");
+    check(/subclass of Tidewarden/.test((await named("Oath of the Reef").textContent()) ?? ""), "a subclass does not name its class");
+    check(/swim speed/.test((await named("Mudscale").textContent()) ?? ""), "a species does not say the movement it could not keep");
     await review.locator('[data-testid="file-import-group-class"]').scrollIntoViewIfNeeded();
     await untilStill(page).catch(() => undefined);
     await t.shot("file-import-compendium-options");

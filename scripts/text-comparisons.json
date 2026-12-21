@@ -4352,6 +4352,7 @@
     "lib/format-import/format-logic.ts#re-affix": [["english-source",1,"other tools' file formats and their English stat-block words (sizes, speeds, saves, skills), English by source, read into SRD 5.1 fields"]],
     "lib/format-import/review.ts#str-eq": [["key",3,"the review's own fields and the class ref prefix"]],
     "lib/format-import/review.ts#re-word": [["key",1,"the review's own fields and the class ref prefix"]],
+    "lib/format-import/review.ts#toUpperCase": [["display",1,"an SRD class's id shown as its name in a subclass's one line"]],
     "app/workshop/file-import/FileImportReview.tsx#re-word": [["key",1,"the review's own fields and a credit address tested for http(s)"]],
     "lib/format-import/fivetools-copy-logic.ts#str-eq": [["english-source",2,"5etools copy instructions, which name properties and items in the file's own English, as 5etools reads them"]],
     "lib/format-import/fivetools-copy-logic.ts#str-list": [["english-source",1,"5etools copy instructions, which name properties and items in the file's own English, as 5etools reads them"]],

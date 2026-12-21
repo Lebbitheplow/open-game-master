@@ -259,7 +259,7 @@ export async function readFightClub(fileName: string, text: string, pause: Pause
         const read = classOf(node, name, spellsOf.get(name.toLowerCase()) ?? []);
         add({ ...base, kind: "class", data: read.data, unread: read.unread, notes: read.notes });
         for (const [place, subclass] of read.subclasses.entries()) {
-          add({ ...base, id: `archetype:${index}.${place}`, kind: "archetype", name: subclass.name.slice(0, 120), data: subclass.data, unread: subclass.unread, notes: [`A subclass of the ${name}.`] });
+          add({ ...base, id: `archetype:${index}.${place}`, kind: "archetype", name: subclass.name.slice(0, 120), data: subclass.data, unread: subclass.unread });
         }
         break;
       }
