@@ -345,6 +345,84 @@ try {
     globalThis.__odmAgentThrottle = new Map();
   });
 
+  await test("a co-author's agent drafts into the shared workshop, on its owner's shelf, under the editors' turn-taking and save clash", async () => {
+    const { inviteCoauthor, answerInvite } = await import("../src/lib/db/workshop-coauthors.ts");
+    const { stepClaim } = await import("../src/lib/workshop/editing-claims.ts");
+    const coauthor = createUser("author-coauthor", "x");
+    const sharedPrep = createWorkshop(gm.id, { title: "Shared prep" });
+    assert.ok(!("error" in inviteCoauthor(sharedPrep.id, gm.id, "author-coauthor")));
+    assert.ok(answerInvite(sharedPrep.id, coauthor.id, true));
+    const coGrant = createConnectionGrant({ userId: coauthor.id, name: "co agent", scopes: ["read", "campaigns"] }).grant;
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 15));
+
+    // Scope: a co-author may draft there; their drafts land on the owner's shelf.
+    const made = await run("odm_draft_homebrew", { workshopId: sharedPrep.id, kind: "spell", name: "Tide Call", data: { desc: "The sea answers.", level: 1, school: "evocation", classes: ["wizard"] } }, coGrant);
+    assert.equal(made.isError, false, made.text);
+    const id = made.json.saved.id;
+    assert.ok(getHomebrew(gm.id, id), "on the workshop owner's shelf");
+    assert.equal(getHomebrew(gm.id, id).data.provenance.ai, true);
+
+    // The read gives each entry's savedAt, the base an update sends.
+    const read = await run("odm_workshop_drafts", { workshopId: sharedPrep.id, what: "spells" }, coGrant);
+    const row = read.json.entries.find((entry) => entry.id === id);
+    assert.ok(row && typeof row.savedAt === "string" && row.savedAt.length > 0, JSON.stringify(row));
+
+    // Shared: an update without base is refused before any route runs.
+    const before = calls.length;
+    const noBase = await run("odm_draft_homebrew", { workshopId: sharedPrep.id, kind: "spell", id, name: "Tide Call", data: { desc: "Changed." } }, coGrant);
+    assert.equal(noBase.isError, true);
+    assert.equal(noBase.json.retry, true);
+    assert.match(noBase.json.error, /shared/);
+    // Turn-taking: the owner has it open in the editor.
+    stepClaim(sharedPrep.id, "homebrew", id, { userId: gm.id, name: "author-gm" }, "open");
+    const held = await run("odm_draft_homebrew", { workshopId: sharedPrep.id, kind: "spell", id, base: row.savedAt, name: "Tide Call", data: { desc: "Changed." } }, coGrant);
+    assert.equal(held.isError, true);
+    assert.equal(held.json.retry, true);
+    assert.match(held.json.error, /author-gm has this entry open/);
+    assert.equal(calls.length, before, "neither refusal reached a route");
+    stepClaim(sharedPrep.id, "homebrew", id, { userId: gm.id, name: "author-gm" }, "close");
+
+    // The owner saves after the co-author read it: the co-author's stale
+    // base is refused with the editors' 409, as a retry naming who saved.
+    await pause();
+    const ownerRead = await run("odm_workshop_drafts", { workshopId: sharedPrep.id, what: "spells" });
+    const ownerRow = ownerRead.json.entries.find((entry) => entry.id === id);
+    const ownerSave = await run("odm_draft_homebrew", { workshopId: sharedPrep.id, kind: "spell", id, base: ownerRow.savedAt, name: "Tide Call", data: { desc: "The owner's words.", level: 1, school: "evocation", classes: ["wizard"] } });
+    assert.equal(ownerSave.isError, false, ownerSave.text);
+    const stale = await run("odm_draft_homebrew", { workshopId: sharedPrep.id, kind: "spell", id, base: row.savedAt, name: "Tide Call", data: { desc: "Over their words.", level: 1, school: "evocation", classes: ["wizard"] } }, coGrant);
+    assert.equal(stale.isError, true, stale.text);
+    assert.equal(stale.json.retry, true);
+    assert.equal(stale.json.savedBy, "author-gm");
+    assert.equal(getHomebrew(gm.id, id).data.desc, "The owner's words.", "nothing was written over");
+
+    // Read again, send the new savedAt: saved, by the co-author.
+    await pause();
+    const fresh = (await run("odm_workshop_drafts", { workshopId: sharedPrep.id, what: "spells" }, coGrant)).json.entries.find((entry) => entry.id === id);
+    const kept = await run("odm_draft_homebrew", { workshopId: sharedPrep.id, kind: "spell", id, base: fresh.savedAt, name: "Tide Call", data: { desc: "Both our words.", level: 1, school: "evocation", classes: ["wizard"] } }, coGrant);
+    assert.equal(kept.isError, false, kept.text);
+    assert.equal(getHomebrew(gm.id, id).data.desc, "Both our words.");
+
+    // A record that keeps no author of its own (a roll table) keeps the same
+    // rules through the workshop's record of who saved it last.
+    const tableMade = await run("odm_draft_roll_table", { workshopId: sharedPrep.id, name: "Tides", rows: "1. Low\n2. High" }, coGrant);
+    assert.equal(tableMade.isError, false, tableMade.text);
+    const tableId = tableMade.json.saved.id;
+    const tables = (await run("odm_workshop_drafts", { workshopId: sharedPrep.id, what: "tables" })).json.tables;
+    const tableBase = tables.find((entry) => entry.id === tableId).savedAt;
+    const ownerTable = await run("odm_draft_roll_table", { workshopId: sharedPrep.id, tableId, base: tableBase, name: "Tides", rows: "1. Low\n2. High\n3. Storm" });
+    assert.equal(ownerTable.isError, false, ownerTable.text);
+    const staleTable = await run("odm_draft_roll_table", { workshopId: sharedPrep.id, tableId, base: tableBase, name: "Tides", rows: "1. Calm" }, coGrant);
+    assert.equal(staleTable.isError, true, staleTable.text);
+    assert.equal(staleTable.json.retry, true);
+    assert.equal(getRollTable(tableId).entries.length, 3, "the owner's rows stand");
+
+    // Someone who neither owns nor co-authors it is still refused.
+    const strangerGrant = createConnectionGrant({ userId: stranger.id, name: "their agent", scopes: ["read", "campaigns"] }).grant;
+    const outsider = await run("odm_draft_lore", { workshopId: sharedPrep.id, title: "x", body: "y" }, strangerGrant);
+    assert.equal(outsider.json.refused, "rules");
+    assert.match(outsider.json.error, /own or co-author/);
+  });
+
   await test("the words: refusals by kind, and the mark is the one provenance", () => {
     assert.equal(JSON.parse(logic.refusalText(400, JSON.stringify({ error: "Bad", field: "data.level" }))).field, "data.level");
     assert.equal(JSON.parse(logic.refusalText(404, "{}")).refused, "rules");

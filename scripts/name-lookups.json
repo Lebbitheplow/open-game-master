@@ -111,6 +111,7 @@
     "lib/agents/authoring-tools.ts#switch": [["key",1,"a table row's fixed ref kind chooses which catalog the agent's name is looked up in, by textKey on both sides; a miss is refused with what would do"]],
     "lib/agents/authoring-tools.ts#whole-single": [["key",1,"a table row's fixed ref kind chooses which catalog the agent's name is looked up in, by textKey on both sides; a miss is refused with what would do"]],
     "lib/agents/authoring-tools.ts#partial": [["key",2,"ids, refs and fixed kinds an agent sends back, checked before a route path is built"]],
+    "lib/agents/authoring-tools.ts#keyed": [["key",2,"the list a read's fixed what names, and a listed row's own key, by those fixed words; names no record"]],
     "lib/agents/authoring-tools.ts#whole": [["key",4,"ids, refs and fixed kinds an agent sends back, checked before a route path is built, and the names a table row gives compared whole by textKey with the workshop's tables, shelf items and lore titles"]],
     "lib/agents/workbench-kit.ts#keyed": [["key",4,"ids, codes and fixed choices of the workshop's tables, starters, registry and MCP authoring code; no record is named by a person's text"]],
     "lib/agents/workbench-kit.ts#partial": [["key",1,"ids, codes and fixed choices of the workshop's tables, starters, registry and MCP authoring code; no record is named by a person's text"]],

@@ -9,8 +9,13 @@
 // a name a published entry holds, a list past its cap, a roll table that
 // loops. Nothing here checks a field a second time; the route is the
 // contract. What the tools add is three things the routes leave to a form:
-//   - scope: only a workshop the caller owns (workshopRefusal), checked on
-//     every call, before any route runs;
+//   - scope: only a workshop the caller owns or co-authors (workshopRefusal),
+//     checked on every call, before any route runs; a co-author drafts onto
+//     the owner's shelf, as in the workshop's editors;
+//   - in a shared workshop, the editors' turn-taking and save clash: an
+//     entry another author has open is refused until they close it, and an
+//     update names what it was written over (base), so the route refuses a
+//     save over another author's newer one with the same 409 an editor gets;
 //   - the drafted-by-a-model provenance on whatever is saved
 //     (src/lib/provenance/provenance-logic.ts; the ai-draft tag on a lore or
 //     WorldForge entry, which keeps no data of its own), and the
@@ -41,16 +46,21 @@ import {
   type RowRef,
 } from "@/lib/agents/authoring-catalog-logic";
 import { draftedProvenance, withAiTag } from "@/lib/provenance/provenance-logic";
-import { refusalText, savedText, workshopRefusal, type DraftKind } from "@/lib/agents/authoring-logic";
+import { baseRefusal, refusalText, savedText, turnRefusal, workshopRefusal, type DraftKind } from "@/lib/agents/authoring-logic";
+import { activeCoauthorIds, lastEdit, roleInWorkshop, shelfOwnerFor } from "@/lib/db/workshop-coauthors";
+import { workshopClaims } from "@/lib/workshop/editing-claims";
+import { claimKey, type ClaimKind } from "@/lib/workshop/editing-claims-logic";
+import { boundResultText } from "@/lib/agents/agent-results";
 import type { ConnectionGrant } from "@/lib/agents/grants";
 import { WORLD_LORE_CATEGORIES } from "@/lib/dm/world-lore-logic";
 import { ID, pick, seg, type Args, type WorkbenchTool } from "@/lib/agents/workbench-kit";
 
 const OPEN_OBJECT = { type: "object", additionalProperties: true } as const;
-const workshopIdProp = { workshopId: { type: "string", description: "The workshop's id (from odm_list_workshops). Only a workshop you own." } };
+const workshopIdProp = { workshopId: { type: "string", description: "The workshop's id (from odm_list_workshops). Only a workshop you own or co-author." } };
+const baseProp = { base: { type: "string", description: "With an id, in a shared workshop: the savedAt odm_workshop_drafts gave for this entry when you read it. A newer save by another author is then refused with theirs, never written over." } };
 
-// Every call names a workshop the caller owns; a connection pinned to one
-// table drafts nowhere else.
+// Every call names a workshop the caller owns or co-authors; a connection
+// pinned to one table drafts nowhere else.
 function ownWorkshop(grant: ConnectionGrant, args: Args): string | null {
   const id = typeof args.workshopId === "string" ? args.workshopId : "";
   if (!ID.test(id)) {
@@ -58,16 +68,62 @@ function ownWorkshop(grant: ConnectionGrant, args: Args): string | null {
   }
   const campaign = getCampaignById(id);
   return workshopRefusal(
-    { exists: Boolean(campaign), kind: campaign?.kind ?? "", ownerUserId: campaign?.ownerUserId ?? "" },
-    grant.userId,
+    { exists: Boolean(campaign), kind: campaign?.kind ?? "", role: campaign ? roleInWorkshop(id, grant.userId) : null },
     grant.campaignId && grant.campaignId !== id ? grant.campaignId : null,
   );
 }
 
-// The workshop's own check first, then the names a catalog covers
-// (authoring-catalog-logic.ts), which an agent has no picker for.
-function guarded(catalog: (grant: ConnectionGrant, args: Args, workshopId: string) => string | null) {
-  return (grant: ConnectionGrant, args: Args) => ownWorkshop(grant, args) ?? catalog(grant, args, String(args.workshopId));
+// An update in a shared workshop keeps the editors' rules
+// (src/lib/workshop/editing-claims-logic.ts, record-guard.ts): an entry
+// another author has open now is theirs until they close it, and a save
+// sends what it was written over. `held` names the entry the editors hold.
+function sharedUpdate(held: (args: Args) => { kind: ClaimKind; recordId: string } | null, world = false) {
+  return (grant: ConnectionGrant, args: Args): string | null => {
+    const entry = held(args);
+    if (!entry) return null;
+    const workshopId = String(args.workshopId);
+    const holder = workshopClaims(workshopId).find((claim) => claim.kind === entry.kind && claim.recordId === entry.recordId && claim.holder.userId !== grant.userId)?.holder;
+    if (holder) return turnRefusal(holder.name);
+    const shared = activeCoauthorIds(workshopId).length > 0;
+    const base = world ? args.base && typeof args.base === "object" && !Array.isArray(args.base) : typeof args.base === "string";
+    return shared && !base ? baseRefusal(world) : null;
+  };
+}
+
+// When the entry was last saved, as an update's base: a homebrew entry's
+// own time, or the workshop's note of the last save of a record that keeps
+// no author ("" when nobody saved it since sharing began).
+function savedAtOf(workshopId: string, what: string, row: Record<string, unknown>): string {
+  const id = typeof row.id === "string" ? row.id : "";
+  if (what === "tables") return lastEdit(workshopId, claimKey("table", id))?.at ?? "";
+  if (what === "lore") return lastEdit(workshopId, claimKey("world", `lore:${id}`))?.at ?? "";
+  return typeof row.updatedAt === "string" ? row.updatedAt : "";
+}
+
+const LIST_KEYS: Record<string, string> = { monsters: "monsters", spells: "entries", items: "entries", feats: "entries", tables: "tables", lore: "entries" };
+
+// The read, with each entry's savedAt: what an update sends as its base.
+function withSavedAt(text: string, args: Args): string {
+  const key = LIST_KEYS[String(args.what)];
+  if (!key) return boundResultText(text);
+  try {
+    const body = JSON.parse(text) as Record<string, unknown>;
+    const rows = body[key];
+    if (Array.isArray(rows)) {
+      body[key] = rows.map((row) => (row && typeof row === "object" ? { ...row, savedAt: savedAtOf(String(args.workshopId), String(args.what), row as Record<string, unknown>) } : row));
+    }
+    return boundResultText(JSON.stringify(body));
+  } catch {
+    return boundResultText(text);
+  }
+}
+
+// The workshop's own check first, the shared workshop's rules for an
+// update, then the names a catalog covers (authoring-catalog-logic.ts),
+// which an agent has no picker for.
+function guardedUpdate(held: Parameters<typeof sharedUpdate>[0], catalog: (grant: ConnectionGrant, args: Args, workshopId: string) => string | null, world = false) {
+  const shared = sharedUpdate(held, world);
+  return (grant: ConnectionGrant, args: Args) => ownWorkshop(grant, args) ?? shared(grant, args) ?? catalog(grant, args, String(args.workshopId));
 }
 
 function spellClasses(userId: string) {
@@ -79,8 +135,10 @@ function spellClasses(userId: string) {
 
 // The same lookups "what nothing answers to" makes for a workshop bundle
 // (src/lib/db/workshop-bundle-shelf.ts), per kind of row.
-function rowAnswers(userId: string, workshopId: string, drafting: string) {
+function rowAnswers(caller: string, workshopId: string, drafting: string) {
   const campaign = getCampaignById(workshopId);
+  // The workshop's shelf: its owner's, for a co-author too.
+  const userId = shelfOwnerFor(workshopId, caller);
   return (ref: RowRef) => {
     const wanted = textKey(ref.name);
     switch (ref.kind) {
@@ -119,11 +177,12 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     name: "odm_workshop_drafts",
     scope: "read",
     description:
-      "Read what a workshop of yours holds, to draft beside it or update it: what is monsters (your bestiary), spells, items or feats (your homebrew shelf), tables (its roll tables), lore (its lore entries) or world (its WorldForge, whose types[].id is the typeId a new entry takes). Entries come back in the shape the drafting tool for their kind sends (odm_draft_monster, odm_draft_homebrew, odm_draft_roll_table, odm_draft_lore, odm_draft_world_entry).",
+      "Read what a workshop you own or co-author holds, to draft beside it or update it: what is monsters (your bestiary), spells, items or feats (your homebrew shelf), tables (its roll tables), lore (its lore entries) or world (its WorldForge, whose types[].id is the typeId a new entry takes). Entries come back in the shape the drafting tool for their kind sends (odm_draft_monster, odm_draft_homebrew, odm_draft_roll_table, odm_draft_lore, odm_draft_world_entry), each with its savedAt: in a shared workshop an update sends it as base.",
     properties: { ...workshopIdProp, what: { type: "string", enum: ["monsters", "spells", "items", "feats", "tables", "lore", "world"] } },
     required: ["workshopId", "what"],
     method: "GET",
     guard: ownWorkshop,
+    shape: withSavedAt,
     path: (a) => {
       const id = seg(a.workshopId);
       switch (a.what) {
@@ -132,7 +191,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
         case "spells":
         case "items":
         case "feats":
-          return `/api/homebrew?kind=${String(a.what).slice(0, -1)}`;
+          return `/api/homebrew?kind=${String(a.what).slice(0, -1)}&workshop=${id}`;
         case "tables":
           return `/api/campaigns/${id}/dm/roll-tables`;
         case "lore":
@@ -152,18 +211,20 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     properties: {
       ...workshopIdProp,
       monsterId: { type: "string", description: "Update this creature (its id from odm_workshop_drafts). Left out, a new one is made." },
+      ...baseProp,
       draft: OPEN_OBJECT,
       desc: { type: "string", maxLength: 8000, description: "Its description, in prose." },
     },
     required: ["workshopId", "draft"],
     method: (a) => (a.monsterId ? "PATCH" : "POST"),
-    guard: guarded((_grant, a) => monsterCatalogProblem(a.draft, DAMAGE_TYPES)),
+    guard: guardedUpdate((a) => (typeof a.monsterId === "string" ? { kind: "monster", recordId: a.monsterId } : null), (_grant, a) => monsterCatalogProblem(a.draft, DAMAGE_TYPES)),
     path: (a) => `/api/campaigns/${seg(a.workshopId)}/dm/bestiary${a.monsterId ? `/${seg(a.monsterId)}` : ""}`,
     body: (a, grant) => ({
       ...(a.monsterId ? {} : { from: "draft" }),
       draft: a.draft,
       desc: typeof a.desc === "string" ? a.desc : "",
       provenance: mark(grant),
+      ...(a.monsterId ? pick(a, ["base"]) : {}),
     }),
     ...answers("monster", (a) => Boolean(a.monsterId)),
   },
@@ -176,21 +237,26 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       ...workshopIdProp,
       kind: { type: "string", enum: [...HOMEBREW_KINDS] },
       id: { type: "string", description: "Update this entry (its id from odm_workshop_drafts). Left out, a new one is made." },
+      ...baseProp,
       name: { type: "string", maxLength: 80 },
       data: OPEN_OBJECT,
     },
     required: ["workshopId", "kind", "name", "data"],
     method: (a) => (a.id ? "PATCH" : "POST"),
-    guard: guarded((grant, a) => (a.kind === "spell" ? spellCatalogProblem(a.data, SPELL_SCHOOLS, spellClasses(grant.userId)) : null)),
+    guard: guardedUpdate(
+      (a) => (typeof a.id === "string" ? { kind: "homebrew", recordId: a.id } : null),
+      (grant, a, workshopId) => (a.kind === "spell" ? spellCatalogProblem(a.data, SPELL_SCHOOLS, spellClasses(shelfOwnerFor(workshopId, grant.userId))) : null),
+    ),
     check: (a) =>
       (HOMEBREW_KINDS as readonly string[]).includes(String(a.kind))
         ? null
         : JSON.stringify({ error: "kind is spell, item or feat. Creatures go through odm_draft_monster.", retry: true, saved: null }),
-    path: (a) => (a.id ? `/api/homebrew/${seg(a.id)}` : "/api/homebrew"),
+    // The workshop's shelf: its owner's, which a co-author writes to as well.
+    path: (a) => `${a.id ? `/api/homebrew/${seg(a.id)}` : "/api/homebrew"}?workshop=${seg(a.workshopId)}`,
     body: (a, grant) => {
       const data = a.data && typeof a.data === "object" && !Array.isArray(a.data) ? (a.data as Args) : {};
       const fields = { ...data, provenance: mark(grant) };
-      return a.id ? { name: a.name, data: fields } : { kind: a.kind, name: a.name, data: fields };
+      return a.id ? { name: a.name, data: fields, ...pick(a, ["base"]) } : { kind: a.kind, name: a.name, data: fields };
     },
     ...answers((a) => (a.kind === "item" ? "item" : a.kind === "feat" ? "feat" : "spell"), (a) => Boolean(a.id)),
   },
@@ -202,20 +268,21 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     properties: {
       ...workshopIdProp,
       tableId: { type: "string", description: "Update this table (its id from odm_workshop_drafts). Left out, a new one is made." },
+      ...baseProp,
       name: { type: "string", maxLength: 80 },
       rows: { type: "string", maxLength: 20000 },
       noReplacement: { type: "boolean", description: "Deal each result once until the GM resets it." },
     },
     required: ["workshopId", "name", "rows"],
     method: (a) => (a.tableId ? "PATCH" : "POST"),
-    guard: guarded((grant, a, workshopId) =>
+    guard: guardedUpdate((a) => (typeof a.tableId === "string" ? { kind: "table", recordId: a.tableId } : null), (grant, a, workshopId) =>
       rowsCatalogProblem(
         parseRollTable(typeof a.rows === "string" ? a.rows : "").flatMap((entry) => (entry.ref ? [entry.ref] : [])),
         rowAnswers(grant.userId, workshopId, typeof a.name === "string" ? a.name : ""),
       ),
     ),
     path: (a) => `/api/campaigns/${seg(a.workshopId)}/dm/roll-tables${a.tableId ? `/${seg(a.tableId)}` : ""}`,
-    body: (a, grant) => ({ name: a.name, text: a.rows, ...pick(a, ["noReplacement"]), provenance: mark(grant) }),
+    body: (a, grant) => ({ name: a.name, text: a.rows, ...pick(a, ["noReplacement"]), provenance: mark(grant), ...(a.tableId ? pick(a, ["base"]) : {}) }),
     ...answers("table", (a) => Boolean(a.tableId)),
   },
   {
@@ -226,6 +293,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     properties: {
       ...workshopIdProp,
       entryId: { type: "string", description: "Update this entry (its id from odm_workshop_drafts). Left out, a new one is made." },
+      ...baseProp,
       category: { type: "string", enum: [...WORLD_LORE_CATEGORIES] },
       title: { type: "string", maxLength: 120 },
       body: { type: "string" },
@@ -233,7 +301,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     },
     required: ["workshopId", "title", "body"],
     method: (a) => (a.entryId ? "PATCH" : "POST"),
-    guard: guarded((_grant, a) => loreCategoryProblem(a.category, WORLD_LORE_CATEGORIES)),
+    guard: guardedUpdate((a) => (typeof a.entryId === "string" ? { kind: "world", recordId: `lore:${a.entryId}` } : null), (_grant, a) => loreCategoryProblem(a.category, WORLD_LORE_CATEGORIES)),
     path: (a) => `/api/campaigns/${seg(a.workshopId)}/lore${a.entryId ? `/${seg(a.entryId)}` : ""}`,
     body: (a) => {
       // An update keeps the entry's own tags when none are sent, with the
@@ -242,7 +310,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       const sent = Array.isArray(a.tags) ? a.tags.filter((tag): tag is string => typeof tag === "string") : null;
       const tags = withAiTag(sent ?? existing?.tags ?? []);
       return a.entryId
-        ? { ...pick(a, ["category", "title", "body"]), tags }
+        ? { ...pick(a, ["category", "title", "body", "base"]), tags }
         : { category: a.category ?? "other", title: a.title, body: a.body, tags, visibility: "dm" };
     },
     ...answers("lore", (a) => Boolean(a.entryId)),
@@ -262,10 +330,11 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       tags: { type: "array", items: { type: "string" } },
       fields: OPEN_OBJECT,
       hiddenTruth: { type: "string" },
+      base: { ...OPEN_OBJECT, description: "With ref, in a shared workshop: the entry's fields as odm_workshop_drafts showed them (name, article, aliases, tags, fields, hiddenTruth). A field another author changed since is kept, and a field you both changed is refused with theirs." },
     },
     required: ["workshopId", "name"],
     method: (a) => (a.ref ? "PATCH" : "POST"),
-    guard: guarded((_grant, a, workshopId) => worldTypeProblem(a.typeId, worldView(workshopId).doc.types)),
+    guard: guardedUpdate((a) => (typeof a.ref === "string" ? { kind: "world", recordId: a.ref } : null), (_grant, a, workshopId) => worldTypeProblem(a.typeId, worldView(workshopId).doc.types), true),
     check: (a) =>
       a.ref === undefined || (typeof a.ref === "string" && /^[a-z]+:[A-Za-z0-9_-]{1,64}$/.test(a.ref))
         ? null
@@ -277,7 +346,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       const sent = Array.isArray(a.tags) ? a.tags.filter((tag): tag is string => typeof tag === "string") : null;
       const existing = sent === null && typeof a.ref === "string" ? worldView(String(a.workshopId)).entities.find((entity) => entity.ref === a.ref) : null;
       return {
-        ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth"]),
+        ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth", ...(a.ref ? ["base"] : [])]),
         tags: withAiTag(sent ?? existing?.tags ?? []),
         canon: "draft",
       };
