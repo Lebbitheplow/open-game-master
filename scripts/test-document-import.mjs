@@ -26,6 +26,7 @@ const owner = world.owner;
 const { docxToMarkdown, headingStyles, decodeXml } = await import("../src/lib/doc-import/docx-logic.ts");
 const { DOCUMENT_LORE_FLOOR, documentBlocks, documentFormatOf, isNoteFile, notesAsChapters, stripFrontMatter, documentTitle } = await import("../src/lib/doc-import/document-logic.ts");
 const { readDocument, DocumentRefusal } = await import("../src/lib/doc-import/read-document.ts");
+const { readZipDirectory, readZipText, ZipRefusal } = await import("../src/lib/doc-import/zip-logic.ts");
 const { buildDraftFromBlocksSliced } = await import("../src/lib/pdf-import/draft-logic.ts");
 const { startImportJob } = await import("../src/lib/pdf-import/job.ts");
 const { landImport } = await import("../src/lib/pdf-import/land.ts");
@@ -92,7 +93,9 @@ async function notesZip() {
   zip.file("Places/The Mill.md", `# The Mill\n\nThe mill stands on stilts over the race, its wheel turning with no water behind it at night.\n\n## Under the floor\n\n**${STAT_LINES[0]}**\n${STAT_LINES.slice(1, 8).join("\n")}\n\n**Actions**\n\n**Bite.** Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.\n`);
   zip.file("People/Reeve Hollis.md", "Reeve Hollis is a tired woman of fifty who has run Marrowford since the flood. She wants the mill working before the harvest and will pay forty gold for it.\n");
   zip.file("Tables/River.txt", "What the river gives up\n\n| d4 | Find |\n| --- | --- |\n| 1 | A boot |\n| 2 | A brass key |\n| 3 | A dead fish |\n| 4 | Nothing |\n");
-  return zip.generateAsync({ type: "uint8array" });
+  // Deflated, as a notes app exports one (the page inflates it with the
+  // platform's own DecompressionStream, zip-logic.ts).
+  return zip.generateAsync({ type: "uint8array", compression: "DEFLATE" });
 }
 
 async function settle(id, ms = 30_000) {
@@ -104,6 +107,26 @@ async function settle(id, ms = 30_000) {
     await new Promise((resolve) => setTimeout(resolve, 50));
   }
 }
+
+await test("A zip's directory and entries are read from its bytes, stored or deflated, and a damaged, locked or foreign one is refused by name.", async () => {
+  const zip = new JSZip();
+  zip.file("a.md", "stored words", { compression: "STORE" });
+  zip.file("dir/b.md", "deflated words ".repeat(50), { compression: "DEFLATE" });
+  zip.folder("empty");
+  const bytes = await zip.generateAsync({ type: "uint8array" });
+  const entries = readZipDirectory(bytes);
+  const named = (name) => entries.find((entry) => entry.name === name);
+  assert.deepEqual([named("a.md").method, named("a.md").directory], [0, false]);
+  assert.deepEqual([named("dir/b.md").method, named("dir/b.md").directory], [8, false]);
+  assert.equal(named("empty/").directory, true);
+  const inflate = async (data) => new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer());
+  assert.equal(await readZipText(bytes, named("a.md"), inflate), "stored words");
+  assert.equal(await readZipText(bytes, named("dir/b.md"), inflate), "deflated words ".repeat(50));
+  assert.throws(() => readZipDirectory(new TextEncoder().encode("not a zip at all")), ZipRefusal);
+  await assert.rejects(readZipText(bytes, { ...named("a.md"), encrypted: true }, inflate), /locked with a password/);
+  await assert.rejects(readZipText(bytes, { ...named("a.md"), method: 12 }, inflate), /packed in a way/);
+  await assert.rejects(readZipText(bytes.subarray(0, 40), named("dir/b.md"), inflate), ZipRefusal);
+});
 
 await test("A Word body reads as Markdown: headings by style, even a translated style's name, bold runs, shading as a read-aloud quote, lists and tables.", () => {
   const styles = `<w:styles><w:style w:type="paragraph" w:styleId="berschrift2"><w:name w:val="heading 2"/></w:style></w:styles>`;

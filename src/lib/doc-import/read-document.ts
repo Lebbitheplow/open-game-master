@@ -1,12 +1,13 @@
 import { DOCUMENT_LIMITS, documentFormatOf, documentTitle, isNoteFile, type DocumentFormat, type DocumentPart } from "@/lib/doc-import/document-logic";
 import { docxTitle, docxToMarkdown } from "@/lib/doc-import/docx-logic";
+import { readZipDirectory, readZipEntry, readZipText, ZipRefusal, type ZipEntry } from "@/lib/doc-import/zip-logic";
 
 // A document read in the page, as a PDF is (src/lib/pdf-import/read-pdf.ts):
 // the file never leaves the device, only its words do. A Word document is a
 // zip of XML whose body is read as Markdown (docx-logic.ts); a notes
-// archive is a zip of Markdown, text and Word files, one part each. The zip
-// reader is the one the app already ships (jszip), loaded only when a
-// document is picked.
+// archive is a zip of Markdown, text and Word files, one part each. The
+// zips are read by zip-logic.ts with the platform's own inflate, so the
+// page, and the apps that carry these screens, need no zip library.
 
 export type ReadDocument = {
   head: { fileName: string; title: string; pageCount: number; outline: never[] };
@@ -19,23 +20,37 @@ export type ReadDocument = {
 
 export class DocumentRefusal extends Error {}
 
-type Zip = { files: Record<string, { dir: boolean; async(type: "string"): Promise<string>; async(type: "uint8array"): Promise<Uint8Array> }> };
+// The platform's raw inflate, which every browser the apps run in has.
+async function inflate(deflated: Uint8Array): Promise<Uint8Array> {
+  if (typeof DecompressionStream === "undefined") throw new DocumentRefusal("This browser cannot open zipped files. Update it, or import the notes one file at a time.");
+  const stream = new Blob([deflated as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
 
-async function openZip(data: ArrayBuffer | Uint8Array): Promise<Zip> {
-  const { default: JSZip } = await import("jszip");
+type Zip = { bytes: Uint8Array; entries: Map<string, ZipEntry> };
+
+function openZip(bytes: Uint8Array): Zip {
   try {
-    return (await JSZip.loadAsync(data)) as unknown as Zip;
-  } catch {
-    throw new DocumentRefusal("That file is not a readable zip. Export the notes again and pick the .zip.");
+    return { bytes, entries: new Map(readZipDirectory(bytes).map((entry) => [entry.name, entry])) };
+  } catch (error) {
+    throw new DocumentRefusal(error instanceof ZipRefusal ? error.message : "That file is not a readable zip. Export the notes again and pick the .zip.");
+  }
+}
+
+async function zipText(zip: Zip, name: string): Promise<string> {
+  const entry = zip.entries.get(name);
+  if (!entry) return "";
+  try {
+    return await readZipText(zip.bytes, entry, inflate);
+  } catch (error) {
+    throw new DocumentRefusal(error instanceof ZipRefusal || error instanceof DocumentRefusal ? error.message : `${name} could not be read.`);
   }
 }
 
 async function docxText(zip: Zip): Promise<{ markdown: string; title: string }> {
-  const body = zip.files["word/document.xml"];
-  if (!body) throw new DocumentRefusal("That Word file has no document inside it. Save it again as a .docx and pick it.");
-  const styles = zip.files["word/styles.xml"] ? await zip.files["word/styles.xml"].async("string") : "";
-  const core = zip.files["docProps/core.xml"] ? await zip.files["docProps/core.xml"].async("string") : "";
-  return { markdown: docxToMarkdown(await body.async("string"), styles), title: docxTitle(core) };
+  if (!zip.entries.has("word/document.xml")) throw new DocumentRefusal("That Word file has no document inside it. Save it again as a .docx and pick it.");
+  const [body, styles, core] = await Promise.all([zipText(zip, "word/document.xml"), zipText(zip, "word/styles.xml"), zipText(zip, "docProps/core.xml")]);
+  return { markdown: docxToMarkdown(body, styles), title: docxTitle(core) };
 }
 
 const clip = (text: string, skipped: string[], name: string) => {
@@ -51,15 +66,16 @@ export async function readDocument(file: File): Promise<ReadDocument> {
   let parts: DocumentPart[] = [];
   let metaTitle = "";
   if (format === "docx") {
-    const { markdown, title } = await docxText(await openZip(await file.arrayBuffer()));
+    const { markdown, title } = await docxText(openZip(new Uint8Array(await file.arrayBuffer())));
     metaTitle = title;
     parts = [{ n: 1, name: file.name, format: "markdown", text: clip(markdown, skipped, file.name) }];
   } else if (format === "markdown" || format === "text") {
     parts = [{ n: 1, name: file.name, format, text: clip(await file.text(), skipped, file.name) }];
   } else {
-    const zip = await openZip(await file.arrayBuffer());
-    const names = Object.keys(zip.files)
-      .filter((name) => !zip.files[name].dir && isNoteFile(name))
+    const zip = openZip(new Uint8Array(await file.arrayBuffer()));
+    const names = [...zip.entries.values()]
+      .filter((entry) => !entry.directory && isNoteFile(entry.name))
+      .map((entry) => entry.name)
       .sort((a, b) => a.localeCompare(b));
     let total = 0;
     for (const name of names) {
@@ -67,7 +83,7 @@ export async function readDocument(file: File): Promise<ReadDocument> {
         skipped.push(`Only the first ${DOCUMENT_LIMITS.parts} notes were read; import the rest from a second archive.`);
         break;
       }
-      const text = /\.docx$/i.test(name) ? (await docxText(await openZip(await zip.files[name].async("uint8array")))).markdown : await zip.files[name].async("string");
+      const text = /\.docx$/i.test(name) ? (await docxText(openZip(await readZipEntry(zip.bytes, zip.entries.get(name)!, inflate)))).markdown : await zipText(zip, name);
       if (!text.trim()) continue;
       if (total + text.length > DOCUMENT_LIMITS.totalChars) {
         skipped.push("The archive holds more text than an import reads; the last notes were left out.");

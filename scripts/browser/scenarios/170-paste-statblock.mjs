@@ -84,10 +84,19 @@ export default {
     await t.tap(unread.getByRole("button").first());
     const selected = await dialog().locator('[data-testid="paste-text"]').evaluate((box) => box.value.slice(box.selectionStart, box.selectionEnd));
     check(selected === "Hit Dice 8", `picking the line selected "${selected}"`);
-    await untilStill(page);
-    await t.shot("paste-creature");
-    const violations = await axeViolations(page, '[data-testid="paste-statblock"]');
-    check(violations.length === 0, `axe: ${violations.map((entry) => `${entry.id} ${entry.help}`).join("; ")}`);
+    // Legible and passing axe in the night theme and the day one.
+    const themed = async (step, selector) => {
+      const theme = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+      for (const mode of ["dark", "light"]) {
+        await page.evaluate((value) => (document.documentElement.dataset.theme = value), mode);
+        await untilStill(page).catch(() => undefined);
+        const found = await axeViolations(page, selector);
+        check(found.length === 0, `${step} fails axe in the ${mode} theme: ${found.map((entry) => `${entry.id} ${entry.help}`).join("; ")}`);
+        await t.shot(`${step}-${mode}`);
+      }
+      await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+    };
+    await themed("paste-creature", '[data-testid="paste-statblock"]');
 
     await t.tap(dialog().locator('[data-testid="paste-land"]'));
     const provenance = page.locator('[data-testid="provenance-line"]').locator("visible=true").first();
@@ -123,10 +132,8 @@ export default {
     await t.tap(fields.getByRole("button", { name: /Licence/ }).first());
     await t.tap(page.getByRole("menu").getByText("The author's own work", { exact: true }));
     await eventually(async () => (await page.locator('[data-testid="provenance-private"]').locator("visible=true").count()) === 0, { label: "the private line lifted by a licence" });
-    await untilStill(page);
-    await t.shot("pasted-spell-credit");
-    const fieldViolations = await axeViolations(page, '[data-testid="provenance-fields"]');
-    check(fieldViolations.length === 0, `axe: ${fieldViolations.map((entry) => `${entry.id} ${entry.help}`).join("; ")}`);
+    await page.locator('[data-testid="provenance"]').locator("visible=true").first().scrollIntoViewIfNeeded();
+    await themed("pasted-spell-credit", '[data-testid="provenance"]');
     await page.keyboard.press("Escape");
     const discard = page.getByRole("button", { name: /^(Discard|Throw it away|Leave)/ });
     if (await discard.count()) await t.tap(discard.first());
