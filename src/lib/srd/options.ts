@@ -21,8 +21,19 @@ import { textKey } from "@/lib/language/text-logic";
 import { choiceIn } from "@/lib/srd/feature-names";
 import { sameRulesKey } from "@/lib/srd/name-forms";
 import { checklistSpellsOn } from "@/lib/srd/spell-lists";
+import {
+  isPoolKind,
+  poolOpenerName,
+  taughtPoolKinds,
+  workshopPoolGrants,
+  workshopPoolOf,
+  type PoolKind,
+  type PoolOptionReq,
+} from "@/lib/srd/workshop-pools";
 
-export type OptionKind =
+// The published lists, and a workshop pool's (src/lib/srd/workshop-pools.ts),
+// whose kind is "pool_<entry id>".
+type PublishedKind =
   | "invocation"
   | "maneuver"
   | "metamagic"
@@ -59,6 +70,8 @@ export type OptionKind =
   // gives each pick its use).
   | "gadget";
 
+export type OptionKind = PublishedKind | PoolKind;
+
 export type OptionDef = {
   k: OptionKind;
   n: string;
@@ -67,6 +80,11 @@ export type OptionDef = {
   // Half a pick: a favored enemy's humanoid race, two of which make one
   // (SRD 5.1, Favored Enemy: "two races of humanoid").
   half?: boolean;
+  // A workshop pool's option: its prerequisites, picked from the catalogs
+  // (src/lib/srd/workshop-pools.ts), and its id, which another option's
+  // prerequisite names.
+  wreq?: PoolOptionReq;
+  id?: string;
 };
 
 type KindMeta = {
@@ -101,8 +119,35 @@ type KindMeta = {
   required?: string;
 };
 
-const KINDS = (optionsJson as { kinds: Record<OptionKind, KindMeta> }).kinds;
+const KINDS = (optionsJson as { kinds: Record<PublishedKind, KindMeta> }).kinds;
 const LISTED = (optionsJson as { options: OptionDef[] }).options;
+
+// A kind's label, prefix and rules: a published list's, or a workshop
+// pool's, whose prefix is its noun ("Trick: ") and whose feature is the
+// pool's own name.
+function metaOf(kind: OptionKind): KindMeta | undefined {
+  if (!isPoolKind(kind)) {
+    return KINDS[kind];
+  }
+  const pool = workshopPoolOf(kind);
+  return pool ? { label: pool.name, prefix: `${pool.noun.trim()}: `, grantedBy: poolOpenerName(pool) } : undefined;
+}
+
+// Every kind a sheet may hold picks of: the published ones, then the
+// workshop pools some class or subclass teaches.
+function allKinds(): OptionKind[] {
+  return [...(Object.keys(KINDS) as PublishedKind[]), ...taughtPoolKinds()];
+}
+
+function poolOptions(kind: PoolKind): OptionDef[] {
+  return (workshopPoolOf(kind)?.options ?? []).map((option) => ({
+    k: kind,
+    n: option.name,
+    d: option.d,
+    id: option.id,
+    ...(option.req ? { wreq: option.req } : {}),
+  }));
+}
 
 // What a spell pick does, said once for every spell of its list.
 const SPELL_PICK_TEXT: Partial<Record<OptionKind, string>> = {
@@ -121,8 +166,8 @@ const SPELL_PICK_TEXT: Partial<Record<OptionKind, string>> = {
 
 const spellOptions = new Map<OptionKind, OptionDef[]>();
 function spellOptionsOf(kind: OptionKind): OptionDef[] {
-  const meta = KINDS[kind];
-  if (meta.spellLevel === undefined || !meta.spellList) {
+  const meta = metaOf(kind);
+  if (!meta || meta.spellLevel === undefined || !meta.spellList) {
     return [];
   }
   let list = spellOptions.get(kind);
@@ -141,7 +186,7 @@ function spellOptionsOf(kind: OptionKind): OptionDef[] {
 // is picked under is the same for every one, so a list says it once above
 // the spells rather than on every card.
 export function optionPicksSpells(kind: OptionKind): boolean {
-  return KINDS[kind]?.spellLevel !== undefined;
+  return metaOf(kind)?.spellLevel !== undefined;
 }
 
 // That rule, for a kind that picks spells; null for any other kind.
@@ -150,6 +195,9 @@ export function optionKindRule(kind: OptionKind): string | null {
 }
 
 export function optionsOfKind(kind: OptionKind): OptionDef[] {
+  if (isPoolKind(kind)) {
+    return poolOptions(kind);
+  }
   return KINDS[kind]?.spellLevel !== undefined ? spellOptionsOf(kind) : LISTED.filter((option) => option.k === kind);
 }
 
@@ -161,7 +209,7 @@ export function optionCost(option: Pick<OptionDef, "half">): number {
 // "Invocation: Agonizing Blast". The prefix is what makes a pick findable on
 // a sheet without a new column.
 export function optionFeatureName(kind: OptionKind, name: string): string {
-  return `${KINDS[kind].prefix}${name}`;
+  return `${metaOf(kind)?.prefix ?? ""}${name}`;
 }
 
 function optionOfKind(kind: OptionKind, name: string): OptionDef | null {
@@ -171,7 +219,7 @@ function optionOfKind(kind: OptionKind, name: string): OptionDef | null {
   // the engines read it ("Favored Enemy: orc" is Orcs, name-forms.ts).
   return (
     options.find((option) => textKey(option.n) === wanted) ??
-    (KINDS[kind]?.stored ? (options.find((option) => sameRulesKey(textKey(option.n), wanted)) ?? null) : null)
+    (metaOf(kind)?.stored ? (options.find((option) => sameRulesKey(textKey(option.n), wanted)) ?? null) : null)
   );
 }
 
@@ -182,7 +230,10 @@ function optionOfKind(kind: OptionKind, name: string): OptionDef | null {
 // with another (Spell Mastery's two levels), and every stored kind, counts
 // only its own options.
 function choicesIn(name: string, kind: OptionKind): string[] {
-  const meta = KINDS[kind];
+  const meta = metaOf(kind);
+  if (!meta) {
+    return [];
+  }
   const trimmed = name.trim();
   const bracket = /^(.*?)\s*\(([^()]+)\)\s*$/.exec(trimmed);
   const families = [meta.grantedBy, ...(meta.families ?? [])];
@@ -218,8 +269,10 @@ function usedOf(chosen: string[], kind: OptionKind): number {
 export function isOptionName(name: string): boolean {
   const wanted = textKey(name);
   return (
-    LISTED.some((option) => !KINDS[option.k]?.stored && textKey(option.n) === wanted) ||
-    findOptionByFeatureName(name) !== null
+    LISTED.some((option) => !KINDS[option.k as PublishedKind]?.stored && textKey(option.n) === wanted) ||
+    // A workshop pool's pick is the workshop's own, not a published name: a
+    // pool saved again must not clash with its own picks.
+    !isPoolKind(findOptionByFeatureName(name)?.k ?? "pool_")
   );
 }
 
@@ -227,8 +280,9 @@ export function isOptionName(name: string): boolean {
 // "Invocation: Agonizing Blast" can explain itself. Two kinds may share a
 // prefix (Spell Mastery's 1st and 2nd level): the one holding the option wins.
 export function findOptionByFeatureName(featureName: string): OptionDef | null {
-  for (const [kind, meta] of Object.entries(KINDS) as Array<[OptionKind, KindMeta]>) {
-    const choice = choiceIn(featureName, meta.prefix);
+  for (const kind of allKinds()) {
+    const meta = metaOf(kind);
+    const choice = meta ? choiceIn(featureName, meta.prefix) : null;
     if (choice) {
       const found = optionOfKind(kind, choice);
       if (found) {
@@ -247,7 +301,7 @@ export function findOptionByFeatureName(featureName: string): OptionDef | null {
 // common to mean this subclass alone ("Multiattack") opens them only in the
 // grant's own class (`opensInClass`).
 type Grant = {
-  kind: OptionKind;
+  kind: PublishedKind;
   classId: string;
   subclass?: string;
   opens?: string[];
@@ -456,6 +510,9 @@ export function optionSlotsFor(
   held: ReadonlyArray<{ name: string }> = [],
 ): number {
   const heldKeys = new Set(held.map((feature) => textKey(feature.name)));
+  if (isPoolKind(kind)) {
+    return poolSlotsFor(classId, level, kind, heldKeys);
+  }
   const grant = GRANTS.find(
     (entry) =>
       entry.kind === kind &&
@@ -468,6 +525,19 @@ export function optionSlotsFor(
   }
   const step = grant.steps.find(([atLevel]) => level >= atLevel);
   return step ? step[1] : 0;
+}
+
+// A workshop pool's picks at this class level: the most any of its grants
+// in this class gives, a workshop class's by its id and a subclass's only
+// while the character holds the pool's own feature (workshop-pools.ts).
+function poolSlotsFor(classId: string, level: number, kind: PoolKind, heldKeys: ReadonlySet<string>): number {
+  let best = 0;
+  for (const grant of workshopPoolGrants()) {
+    if (grant.kind !== kind || textKey(grant.classId) !== textKey(classId)) continue;
+    if (grant.viaOpener && !heldKeys.has(textKey(grant.opener))) continue;
+    best = Math.max(best, grant.steps.find(([atLevel]) => level >= atLevel)?.[1] ?? 0);
+  }
+  return best;
 }
 
 // "fighter::Rune: Stone Rune" for every option a class's grant hands out: the
@@ -530,7 +600,7 @@ function optionsFor(kind: OptionKind, spellbook: readonly string[] | undefined):
   const options = optionsOfKind(kind);
   // A known book filters even when it is empty (no spell to master yet), as
   // the route, the level-up and the save judge it (pickInSpellbook).
-  if (KINDS[kind].spellLevel === undefined || KINDS[kind].anyBook || spellbook === undefined) {
+  if (metaOf(kind)?.spellLevel === undefined || metaOf(kind)?.anyBook || spellbook === undefined) {
     return options;
   }
   const book = new Set(spellbook.map(textKey));
@@ -554,7 +624,7 @@ export function openOptionSlots(input: {
   const ownFeatures = input.features.filter(
     (feature) => !(feature as { classId?: string }).classId || textKey((feature as { classId?: string }).classId ?? "") === textKey(input.classId),
   );
-  for (const kind of Object.keys(KINDS) as OptionKind[]) {
+  for (const kind of allKinds()) {
     const total = optionSlotsFor(input.classId, input.subclass, input.level, kind, ownFeatures) + featOptionSlots(input.feats, kind);
     if (total <= 0) {
       continue;
@@ -562,13 +632,13 @@ export function openOptionSlots(input: {
     const chosen = chosenOptions(input.features, kind);
     const remaining = Math.max(0, total - usedOf(chosen, kind));
     const offered = optionsFor(kind, input.spellbook);
-    const required = KINDS[kind].required;
+    const required = metaOf(kind)?.required;
     // The last pick left goes to the option the kind requires, when it is
     // not held yet (a Four Elements monk's Elemental Attunement).
     const mustTake = required && remaining > 0 && remaining <= 1 && !chosen.some((name) => textKey(name) === textKey(required));
     slots.push({
       kind,
-      label: KINDS[kind].label,
+      label: metaOf(kind)?.label ?? kind,
       total,
       chosen,
       remaining,
@@ -581,7 +651,7 @@ export function openOptionSlots(input: {
 // Why a slot's picks are not legal: they fill it without the option the
 // kind requires (two disciplines, neither Elemental Attunement), or null.
 export function requiredPickProblem(slot: Pick<OptionSlot, "kind" | "label" | "chosen" | "remaining" | "total">): string | null {
-  const required = KINDS[slot.kind]?.required;
+  const required = metaOf(slot.kind)?.required;
   if (!required || slot.total <= 0 || slot.remaining > 0 || slot.chosen.some((name) => textKey(name) === textKey(required))) {
     return null;
   }
@@ -590,33 +660,48 @@ export function requiredPickProblem(slot: Pick<OptionSlot, "kind" | "label" | "c
 
 // The kinds whose picks a level of this class may trade for others of
 // their list, with the label the level-up shows.
+// A workshop pool whose grant in this class says so is among them.
 export function kindsSwappedAtLevel(classId: string): Array<{ kind: OptionKind; label: string }> {
-  return (Object.entries(KINDS) as Array<[OptionKind, KindMeta]>)
-    .filter(([, meta]) => meta.swapAtLevel && textKey(meta.swapAtLevel) === textKey(classId))
-    .map(([kind, meta]) => ({ kind, label: meta.label }));
+  const pools = [...new Set(workshopPoolGrants().filter((grant) => grant.swap && textKey(grant.classId) === textKey(classId)).map((grant) => grant.kind))];
+  return [
+    ...(Object.entries(KINDS) as Array<[PublishedKind, KindMeta]>)
+      .filter(([, meta]) => meta.swapAtLevel && textKey(meta.swapAtLevel) === textKey(classId))
+      .map(([kind, meta]) => ({ kind: kind as OptionKind, label: meta.label })),
+    ...pools.flatMap((kind) => {
+      const meta = metaOf(kind);
+      return meta ? [{ kind: kind as OptionKind, label: meta.label }] : [];
+    }),
+  ];
 }
 
 // Whether a pick of this option may be made from this spellbook: a spell
 // kind's option must be written in it (SRD 5.1, Spell Mastery: "a spell in
 // your spellbook"). True for every other kind, and when the book is unknown.
 export function pickInSpellbook(option: OptionDef, spellbook: readonly string[] | undefined): boolean {
-  if (KINDS[option.k]?.spellLevel === undefined || KINDS[option.k]?.anyBook || spellbook === undefined) {
+  if (metaOf(option.k)?.spellLevel === undefined || metaOf(option.k)?.anyBook || spellbook === undefined) {
     return true;
   }
   return spellbook.some((name) => textKey(name) === textKey(option.n));
+}
+
+// Whether a pick written "<noun>: <name>" would be read as a published
+// list's pick ("Maneuver: Trip" is a maneuver), so a workshop pool's noun is
+// refused when it is one of their prefixes.
+export function isPublishedOptionNoun(noun: string): boolean {
+  return Object.values(KINDS).some((meta) => textKey(meta.prefix.replace(/:\s*$/, "")) === textKey(noun));
 }
 
 // The pick-list a feature of this name opens, by the kinds' grantedBy
 // ("Circle Spells" opens the Land druid's terrain), or null.
 export function optionKindOpenedBy(feature: string): OptionKind | null {
   const key = textKey(feature);
-  return (Object.entries(KINDS) as Array<[OptionKind, KindMeta]>).find(([, meta]) => textKey(meta.grantedBy) === key)?.[0] ?? null;
+  return (Object.entries(KINDS) as Array<[PublishedKind, KindMeta]>).find(([, meta]) => textKey(meta.grantedBy) === key)?.[0] ?? null;
 }
 
 // Whether a kind picks spells from the spellbook (Spell Mastery, Signature
 // Spells), so a caller that fills picks waits for the book.
 export function picksFromSpellbook(kind: OptionKind): boolean {
-  return KINDS[kind]?.spellLevel !== undefined && !KINDS[kind]?.anyBook;
+  return metaOf(kind)?.spellLevel !== undefined && !metaOf(kind)?.anyBook;
 }
 
 // What an option's prerequisite ("level 5, Pact of the Blade", "Eldritch
@@ -627,11 +712,25 @@ export function picksFromSpellbook(kind: OptionKind): boolean {
 // level-up both ask (issue #833 review).
 // `cantripsLater`: the builder's class step, whose cantrips are chosen on a
 // later step, leaves a cantrip prerequisite to the save.
+// The facts an option's prerequisite reads. `spells`: the spells known or
+// prepared, and `classes`: each class with its subclass, for a workshop
+// pool's prerequisites; a caller without them leaves those to the save.
+export type OptionReqFacts = {
+  classLevel: (classId: string) => number;
+  features: Array<{ name: string }>;
+  cantrips: readonly string[];
+  spells?: readonly string[];
+  classes?: ReadonlyArray<{ id: string; subclass?: string }>;
+};
+
 export function optionReqProblem(
-  option: Pick<OptionDef, "k" | "n" | "req">,
-  facts: { classLevel: (classId: string) => number; features: Array<{ name: string }>; cantrips: readonly string[] },
+  option: Pick<OptionDef, "k" | "n" | "req" | "wreq">,
+  facts: OptionReqFacts,
   { cantripsLater = false }: { cantripsLater?: boolean } = {},
 ): string | null {
+  if (option.wreq) {
+    return poolReqProblem(option as Pick<OptionDef, "k" | "n"> & { wreq: PoolOptionReq }, facts, cantripsLater);
+  }
   const req = (option.req ?? "").trim();
   if (!req) {
     return null;
@@ -657,4 +756,67 @@ export function optionReqProblem(
     }
   }
   return null;
+}
+
+// A workshop pool option's prerequisites (src/lib/srd/workshop-pools.ts),
+// each said as the level-up and the builder explain a locked option. The
+// level is the one of the class that teaches the pool, the best of them when
+// several do.
+function poolReqProblem(
+  option: Pick<OptionDef, "k" | "n"> & { wreq: PoolOptionReq },
+  facts: OptionReqFacts,
+  later: boolean,
+): string | null {
+  const req = option.wreq;
+  const pool = workshopPoolOf(option.k);
+  if (req.level) {
+    const teachers = [...new Set(workshopPoolGrants().filter((grant) => grant.kind === option.k).map((grant) => grant.classId))];
+    const level = Math.max(0, ...teachers.map((classId) => facts.classLevel(classId)));
+    if (level < req.level) {
+      return `${option.n} needs level ${req.level} in the class that teaches ${pool?.name ?? "it"}.`;
+    }
+  }
+  if (req.classId && facts.classLevel(req.classId) <= 0) {
+    return `${option.n} needs a level in ${req.classId}.`;
+  }
+  if (req.subclass && facts.classes && !facts.classes.some((entry) => textKey(entry.subclass ?? "") === textKey(req.subclass ?? ""))) {
+    return `${option.n} needs the ${req.subclass} subclass.`;
+  }
+  if (req.option) {
+    const needed = pool?.options.find((entry) => entry.id === req.option);
+    if (needed && !chosenOptions(facts.features, option.k).some((name) => textKey(name) === textKey(needed.name))) {
+      return `${option.n} needs ${needed.name} first.`;
+    }
+  }
+  // A caller holding only the cantrips (`spells` left out) leaves a spell
+  // it cannot see to the save, as the builder's class step leaves cantrips.
+  if (req.spell && !later && facts.spells !== undefined) {
+    const known = [...facts.cantrips, ...facts.spells];
+    if (!known.some((name) => textKey(name) === textKey(req.spell ?? ""))) {
+      return `${option.n} needs the ${req.spell} spell.`;
+    }
+  }
+  if (req.feature && !facts.features.some((feature) => textKey(feature.name) === textKey(req.feature ?? ""))) {
+    return `${option.n} needs the ${req.feature} feature.`;
+  }
+  return null;
+}
+
+// A workshop pool option's prerequisites in a few words, for its card:
+// "level 5, Feint, the Fire Bolt spell". Null for none.
+export function optionReqWords(option: Pick<OptionDef, "k" | "req" | "wreq">): string | null {
+  if (!option.wreq) {
+    return option.req?.trim() || null;
+  }
+  const req = option.wreq;
+  const pool = workshopPoolOf(option.k);
+  const parts = [
+    req.level ? `level ${req.level}` : "",
+    req.classId ? `a level in ${req.classId}` : "",
+    req.subclass ? `the ${req.subclass} subclass` : "",
+    req.option ? (pool?.options.find((entry) => entry.id === req.option)?.name ?? "") : "",
+    req.spell ? `the ${req.spell} spell` : "",
+    req.feature ? `the ${req.feature} feature` : "",
+  ].filter(Boolean);
+  return parts.length ? parts.join(", ") : null;
 }

@@ -15,6 +15,8 @@ import { readSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
 import { readSpeciesSpells, resolveSpeciesSpells, type SpeciesSpellLookup } from "@/lib/content/species-spells";
 import { textKey } from "@/lib/language/text-logic";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
+import { isPublishedOptionNoun } from "@/lib/srd/options";
+import { poolOpenerName, poolOptionFeatureName } from "@/lib/srd/workshop-pools";
 
 // A species' choice is written on a character's sheet as a race feature,
 // "<label> (<option>)" (src/lib/content/species-variants.ts), and the table's
@@ -155,6 +157,30 @@ export function subclassChoiceClash(choices: readonly SubclassChoice[]): string 
   return null;
 }
 
+// The same for a workshop option pool (src/lib/srd/workshop-pools.ts): its
+// name is the feature a class grants beside the picks, and each pick is held
+// as "<noun>: <option>". A pool called "Maneuvers" would open the Battle
+// Master's maneuvers too, a noun of "Invocation" make every pick a warlock's
+// invocation, an option called "Rage" a counter.
+export function optionPoolClash(name: string, pool: { noun: string; options: ReadonlyArray<{ name: string }> }): string | null {
+  const opener = poolOpenerName({ name });
+  const openerReading = engineReading(opener);
+  if (openerReading) {
+    return `The table would read the pool's name, "${opener}", as ${openerReading}: every class that teaches it would get that too. Call the pool something else, such as Battle Tricks.`;
+  }
+  if (isPublishedOptionNoun(pool.noun)) {
+    return `"${pool.noun}" is what a published list's picks are called, so the table would read every pick as one of those. Call an option something else, such as Trick or Technique.`;
+  }
+  for (const option of pool.options) {
+    const record = poolOptionFeatureName(pool, option);
+    const reading = engineReading(record);
+    if (reading) {
+      return `The table would read "${record}", the feature ${option.name} writes on a sheet, as ${reading}. Give the option another name.`;
+    }
+  }
+  return null;
+}
+
 // The normalizer the save routes and a bundle's arrivals run: the editor's
 // own (src/lib/homebrew/gear.ts), then for a species or a subclass the
 // clashes above, and for a species, with `spellOf` (the author's catalog:
@@ -171,6 +197,10 @@ export function normalizeHomebrewForSave(
   const normalized = normalizeHomebrewData(kind, data, name);
   if ("error" in normalized) {
     return normalized;
+  }
+  if (kind === "option_pool") {
+    const clash = optionPoolClash(name, normalized.data as unknown as { noun: string; options: Array<{ name: string }> });
+    return clash ? { error: clash } : normalized;
   }
   if (kind === "archetype") {
     const clash = subclassChoiceClash(readSubclassChoices((normalized.data as { choices?: unknown }).choices));

@@ -62,11 +62,13 @@ export function OptionFields({
   data,
   onChange,
   workshopClasses = [],
+  pools = [],
 }: {
-  kind: Exclude<EditorKind, "item" | "spell" | "hazard" | "class">;
+  kind: Exclude<EditorKind, "item" | "spell" | "hazard" | "class" | "option_pool">;
   data: Data;
   onChange: (next: Data) => void;
   workshopClasses?: Array<{ id: string; name: string; subclassLevel?: number }>;
+  pools?: Array<{ id: string; name: string }>;
 }) {
   const set = (patch: Data) => onChange({ ...data, ...patch });
   switch (kind) {
@@ -77,6 +79,6 @@ export function OptionFields({
     case "race":
       return <SpeciesFields data={data} set={set} />;
     case "archetype":
-      return <ArchetypeFields data={data} set={set} workshopClasses={workshopClasses} />;
+      return <ArchetypeFields data={data} set={set} workshopClasses={workshopClasses} pools={pools} />;
   }
 }

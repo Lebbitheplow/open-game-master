@@ -18,6 +18,9 @@ export const HOMEBREW_KINDS = [
   "monster",
   "hazard",
   "class",
+  // A named list of options a class or a subclass teaches a number of
+  // (src/lib/srd/workshop-pools.ts).
+  "option_pool",
 ] as const;
 
 export type HomebrewKind = (typeof HOMEBREW_KINDS)[number];

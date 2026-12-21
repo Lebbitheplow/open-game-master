@@ -193,7 +193,7 @@ export function createHomebrew(userId: string, input: CreateHomebrewInput): Home
   if (!entry) {
     throw new Error("Failed to create homebrew entry.");
   }
-  if (entry.kind === "class") {
+  if (teachesOrHoldsPools(entry.kind)) {
     syncWorkshopClasses();
   }
   return entry;
@@ -212,6 +212,12 @@ export function workshopClassesFor(userIds: string[]): WorkshopClass[] {
 // is read as a bundled class's is. Who may pick one is the catalog's question
 // (src/lib/characters/catalog.ts); a forgotten class still answers for the
 // sheets that hold it. Run at start-up and after any write to a class.
+// The kinds a write to which changes what the engines count: a class, and
+// the option pools and the subclasses that teach them (src/lib/srd/workshop-pools.ts).
+function teachesOrHoldsPools(kind: string): boolean {
+  return kind === "class" || kind === "archetype" || kind === "option_pool";
+}
+
 export function syncWorkshopClasses(): void {
   registerWorkshopClassesFrom(getDatabase());
 }
@@ -233,7 +239,7 @@ export function updateHomebrew(
       nowIso(),
       id,
     );
-  if (existing.kind === "class") {
+  if (teachesOrHoldsPools(existing.kind)) {
     syncWorkshopClasses();
   }
   return getHomebrew(userId, id);
@@ -462,7 +468,7 @@ export function deleteHomebrew(userId: string, id: string): boolean {
   const result = getDatabase()
     .prepare(`DELETE FROM homebrew_entries WHERE id = ? AND user_id = ?`)
     .run(id, userId);
-  if (kind === "class") {
+  if (kind && teachesOrHoldsPools(kind)) {
     syncWorkshopClasses();
   }
   return result.changes > 0;

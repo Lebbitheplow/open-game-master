@@ -3,7 +3,9 @@ import { checkWorkshopUse, type WorkshopUseEntry } from "@/lib/srd/workshop-uses
 import { textKey } from "@/lib/language/text-logic";
 import { normalizeFeatureEffects } from "@/lib/homebrew/feature-effect-data";
 import { workshopClassId } from "@/lib/homebrew/class-data";
-import type { EffectOwner, FeatureEffectEntry } from "@/lib/srd/workshop-effects";
+import { SPECIES_SPEED_KEY, type EffectOwner, type FeatureEffectEntry } from "@/lib/srd/workshop-effects";
+import { poolOptionFeatureName, readPoolDef } from "@/lib/srd/workshop-pools";
+import { speciesSpeedEffects, variantSpeedEffects } from "@/lib/homebrew/species-speeds";
 
 // The workshop features with limited uses a table plays with, by the
 // feature's lower-case name, each with the entry it belongs to
@@ -37,9 +39,18 @@ function ownerOf(row: Row): EffectOwner | null {
       return { kind: "class", ref: workshopClassId(row.id) };
     case "archetype":
       return { kind: "subclass", ref: textKey(row.name) };
+    // A pool's option is held by its pick on the sheet, "<noun>: <option>".
+    case "option_pool":
+      return { kind: "pool", ref: row.id };
     default:
       return null;
   }
+}
+
+// A pool's options, each by the name its pick is held by.
+function poolRows(row: Row, data: Record<string, unknown>) {
+  const def = row.kind === "option_pool" ? readPoolDef(row.id, row.name, data) : null;
+  return def ? def.options.map((option) => ({ name: poolOptionFeatureName(def, option), option })) : [];
 }
 
 // Each named feature an entry gives uses to.
@@ -65,6 +76,8 @@ function usesOfEntry(row: Row): Array<[string, unknown]> {
       return Object.values((data.levels ?? {}) as Record<string, unknown>).flatMap((rows) =>
         Array.isArray(rows) ? rows.map((feature) => [String((feature as { n?: unknown })?.n ?? ""), (feature as { uses?: unknown })?.uses] as [string, unknown]) : [],
       );
+    case "option_pool":
+      return poolRows(row, data).map(({ name, option }) => [name, option.uses] as [string, unknown]);
     default:
       return [];
   }
@@ -72,6 +85,13 @@ function usesOfEntry(row: Row): Array<[string, unknown]> {
 
 // A workshop class's and subclass's feature rows, name and words.
 function rowsOfEntry(row: Row): Array<[string, string]> {
+  if (row.kind === "option_pool") {
+    try {
+      return poolRows(row, JSON.parse(row.data_json) as Record<string, unknown>).map(({ name, option }) => [name, option.d] as [string, string]);
+    } catch {
+      return [];
+    }
+  }
   if (row.kind !== "class" && row.kind !== "archetype") return [];
   try {
     const data = JSON.parse(row.data_json) as { levels?: Record<string, unknown> };
@@ -102,13 +122,25 @@ function effectsOfEntry(row: Row): Array<[string, FeatureEffectEntry]> {
       return entry(row.name, data.effects);
     case "background":
       return entry(data.feature, data.featureEffects);
-    case "race":
-      return Array.isArray(data.traitEffects) ? data.traitEffects.flatMap((held) => entry((held as { trait?: unknown })?.trait, (held as { effects?: unknown })?.effects)) : [];
+    case "race": {
+      // Its flying, swimming and climbing speeds, held by every one of its
+      // people (SPECIES_SPEED_KEY), and the ones an option of its player's
+      // choice gives, held by that pick's record.
+      const own = owner && speciesSpeedEffects(data.speed).length ? [[SPECIES_SPEED_KEY, { owner, effects: speciesSpeedEffects(data.speed) }] as [string, FeatureEffectEntry]] : [];
+      const variants = owner ? variantSpeedEffects(data.variants).map(({ record, effects }) => [record, { owner, effects }] as [string, FeatureEffectEntry]) : [];
+      return [
+        ...own,
+        ...variants,
+        ...(Array.isArray(data.traitEffects) ? data.traitEffects.flatMap((held) => entry((held as { trait?: unknown })?.trait, (held as { effects?: unknown })?.effects)) : []),
+      ];
+    }
     case "class":
     case "archetype":
       return Object.values((data.levels ?? {}) as Record<string, unknown>).flatMap((rows) =>
         Array.isArray(rows) ? rows.flatMap((feature) => entry((feature as { n?: unknown })?.n, (feature as { effects?: unknown })?.effects)) : [],
       );
+    case "option_pool":
+      return poolRows(row, data).flatMap(({ name, option }) => entry(name, option.effects));
     default:
       return [];
   }
@@ -146,7 +178,7 @@ function tableFeaturesFrom(db: SqliteDatabase, campaignId: string) {
     const authors = [...new Set([campaign.owner_user_id, campaign.human_dm_user_id, campaign.assistant_dm_user_id].filter(Boolean))] as string[];
     for (const author of authors) {
       const rows = db
-        .prepare(`SELECT id, kind, name, data_json FROM homebrew_entries WHERE user_id = ? AND kind IN ('feat', 'background', 'race', 'class', 'archetype')`)
+        .prepare(`SELECT id, kind, name, data_json FROM homebrew_entries WHERE user_id = ? AND kind IN ('feat', 'background', 'race', 'class', 'archetype', 'option_pool')`)
         .all(author) as Row[];
       for (const row of rows) {
         const owner = ownerOf(row);
@@ -160,7 +192,9 @@ function tableFeaturesFrom(db: SqliteDatabase, campaignId: string) {
           if (key && words && !texts.has(key)) texts.set(key, words);
         }
         for (const [name, entry] of effectsOfEntry(row)) {
-          const key = textKey(name);
+          // The species' own speeds keep their key as it is: no feature's
+          // name may key to it.
+          const key = name === SPECIES_SPEED_KEY ? name : textKey(name);
           if (key) effects.set(key, [...(effects.get(key) ?? []), entry]);
         }
       }

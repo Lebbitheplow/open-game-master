@@ -3,6 +3,7 @@ import { spellSlugNamed } from "@/lib/content/spell-table-names";
 import { packWeightLb } from "@/lib/content/weight";
 import { listHomebrew } from "@/lib/db/homebrew";
 import { workshopClassId } from "@/lib/homebrew/class-data";
+import { resolvePoolGrants, workshopPoolDef } from "@/lib/srd/workshop-pools";
 import { normalizeSpellMech } from "@/lib/homebrew/gear";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import { AUTHORED_DOCUMENT, servedSpellRows } from "@/lib/content/spell-overrides";
@@ -190,7 +191,9 @@ function homebrewEntries(options: Pick<SearchOptions, "userId" | "userIds" | "in
         source: "homebrew" as const,
         documentSlug: "homebrew",
         document: "Homebrew",
-        data: entry.data,
+        // A class's or a subclass's option pools go with it, so the builder
+        // counts the picks as the server does (src/lib/srd/workshop-pools.ts).
+        data: (kind === "class" || kind === "archetype") && Array.isArray(entry.data.pools) ? { ...entry.data, pools: resolvePoolGrants(entry.data.pools, workshopPoolDef) } : entry.data,
       });
     }
   }
