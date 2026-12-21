@@ -3981,6 +3981,11 @@
         "key",
         3,
         "hand display key lookup tables"
+      ],
+      [
+        "key",
+        1,
+        "a spell effect word a sheet keeps (blessed, hasted), keyed to the spell that lays it so the spells table names it (EFFECT_SPELL)"
       ]
     ],
     "lib/battlemap/hand-summon.ts#str-key": [

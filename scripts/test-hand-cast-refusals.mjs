@@ -183,4 +183,69 @@ test("the English card keeps the engine's word", () => {
   assert.equal(conditionWord("shield of faith", tFor("en"), "en"), "shield of faith");
 });
 
+// Follow-up review of #1517. Untrained armor worn with a shield: the two
+// read joined by the reader's own "and", not a comma.
+test("untrained armor and a shield read joined by the reader's and", () => {
+  assert.ok(castRules.includes('[armor.armorName, armor.shieldName].filter(Boolean).join(" and ")'), "cast-rules.ts still joins the two with \" and \"");
+  const english = `${who} is wearing armor they are not trained in (Plate and Shield) and cannot cast spells in it. They cast again once it is off.`;
+  const key = "{name} is wearing armor they are not trained in ({armor}) and cannot cast spells in it. They cast again once it is off.";
+  for (const locale of LOCALES) {
+    const armor = expected(locale, "{first} and {second}", { first: contentName("items", "Plate", locale), second: contentName("items", "Shield", locale) });
+    assert.equal(castRefusalLine(english, tFor(locale), locale), expected(locale, key, { name: who, armor }), locale);
+  }
+});
+
+// A sheet keeps a buff's word as it was cast (cast-buff.ts), and the party
+// panel reads it with no spell at hand: every word a spell row lays reads as
+// one of the spells that lay it, wherever the spells table names that spell.
+const { SRD_EFFECT_ROWS } = await import("../src/lib/srd/spell-mech-rows.ts");
+const { MECH_OVERRIDES } = await import("../src/lib/srd/spell-mech-overrides.ts");
+const { damageTypeWord } = await import("../src/lib/dm/damage-logic.ts");
+const { CONDITIONS: SRD_CONDITIONS } = await import("../src/lib/bestiary/kit.ts");
+const layers = new Map();
+for (const [spellKey, mech] of [...Object.entries(SRD_EFFECT_ROWS), ...Object.entries(MECH_OVERRIDES)]) {
+  const word = mech?.buff?.condition;
+  if (word) layers.set(word, [...new Set([...(layers.get(word) ?? []), spellKey])]);
+}
+test("a buff word on a sheet reads as its spell with no spell at hand", () => {
+  assert.ok(layers.size > 40, `${layers.size} buff words`);
+  let read = 0;
+  for (const [word, spells] of layers) {
+    for (const locale of LOCALES) {
+      const prints = spells.map((name) => spell(name, locale)).filter((print, index) => print !== spells[index]);
+      if (!prints.length) continue;
+      const line = conditionWord(word, tFor(locale), locale);
+      // An SRD condition reads through the conditions table, and a keyed
+      // engine word through its own catalog line, not as a spell.
+      if (SRD_CONDITIONS.includes(word) || (line !== word && !prints.some((print) => line.startsWith(print)))) continue;
+      assert.ok(prints.some((print) => line.startsWith(print)), `${locale}: "${word}" should read as ${prints.join(" or ")}, read "${line}"`);
+      read += 1;
+    }
+  }
+  assert.ok(read > 100, `${read} words read`);
+});
+
+test("a cast variant rides after its spell's name, on the card and on the sheet", () => {
+  for (const locale of LOCALES) {
+    const fire = spell("Fire Shield", locale);
+    if (fire !== "Fire Shield") {
+      const line = `${fire} (${damageTypeWord("cold", locale)})`;
+      assert.equal(conditionWord("fire shield (cold)", tFor(locale), locale), line, locale);
+      assert.equal(conditionWord("fire shield (cold)", tFor(locale), locale, "Fire Shield"), line, `${locale}: the card's own spell keeps the variant`);
+    }
+    const weapon = spell("Magic Weapon", locale);
+    if (weapon !== "Magic Weapon") assert.equal(conditionWord("magic weapon +1", tFor(locale), locale), `${weapon} +1`, locale);
+  }
+  assert.equal(conditionWord("fire shield (cold)", tFor("en"), "en"), "fire shield (cold)", "English keeps the engine's word");
+});
+
+// The reaction prompt is the Hand's too: its chips name the card and say why
+// one is shut in the reader's words.
+test("the reaction prompt reads a chip's name and its reason in the reader's words", () => {
+  const prompt = fs.readFileSync(new URL("../src/app/campaigns/[campaignId]/HandReactPrompt.tsx", import.meta.url), "utf8");
+  assert.match(prompt, /cardDisplayName\(card, locale\)/);
+  assert.match(prompt, /castRefusalLine\(card\.disabled, t, locale\)/);
+  assert.doesNotMatch(prompt, /\{card\.name\}|content=\{card\.disabled \?\?/);
+});
+
 console.log(`ok - ${passed} hand cast refusal checks`);

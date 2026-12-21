@@ -102,8 +102,13 @@ export function castRefusalLine(error: string, t: T, locale: Locale): string {
     t,
     spell: (name) => contentName("spells", name, locale),
     // cast-rules.ts joins the armor and the shield with " and ", and names
-    // "their armor" when neither is known.
-    armor: (worn) => (worn === "their armor" ? t("their armor") : worn.split(" and ").map((item) => contentName("items", item, locale)).join(", ")),
+    // "their armor" when neither is known. The two read joined by the
+    // reader's own "and".
+    armor: (worn) => {
+      if (worn === "their armor") return t("their armor");
+      const [first, second] = worn.split(" and ").map((item) => contentName("items", item, locale));
+      return second ? t("{first} and {second}", { first, second }) : first;
+    },
     condition: (word) => conditionWord(word, t, locale),
   };
   for (const refusal of REFUSALS) {

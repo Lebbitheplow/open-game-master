@@ -12,6 +12,7 @@ import { nameTables } from "@/lib/i18n/fr-tables";
 import { hasContext } from "@/lib/i18n/translate";
 import type { HandCard } from "@/lib/battlemap/hand-core";
 import { contentName } from "@/lib/content/names";
+import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { frTables } from "@/lib/i18n/fr-tables";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
@@ -97,18 +98,45 @@ export function conditionWord(condition: string, t: T = enT, locale: Locale = "e
 // A spell's own effect ("shield of faith", "blessed") is neither an SRD
 // condition nor a keyed engine word, so the conditions table misses it
 // (issue #1499). It reads as the spell that lays it: the word itself when it
-// is the spell's name ("shield of faith", "mage armor"), else the spell the
-// caller names ("blessed" on Bless's card). The spell mechanics rows are not
-// read here: this module ships to the table page, and the rows would weigh
-// on its first load.
+// is the spell's name ("shield of faith", "mage armor"), the spell an effect
+// word stands for (EFFECT_SPELL), a spell's name with its variant ("fire
+// shield (cold)", "magic weapon +1"), else the spell the caller names. The
+// spell mechanics rows are not read here: this module ships to the table
+// page, and the rows would weigh on its first load.
 function spellEffectWord(word: string, spell: string | undefined, locale: Locale): string | null {
-  for (const name of [word, spell]) {
-    if (!name) continue;
-    const named = contentName("spells", name, locale);
-    if (named !== name) return named;
-  }
-  return null;
+  const named = (name: string | undefined) => {
+    if (!name) return null;
+    const print = contentName("spells", name, locale);
+    return print !== name ? print : null;
+  };
+  const whole = named(word) ?? named(EFFECT_SPELL[word]);
+  if (whole) return whole;
+  // The variant a sheet keeps (the damage type Protection from Energy or
+  // Fire Shield was cast for, Magic Weapon's bonus) rides after the name.
+  const variant = /^(.*\S)\s*(?:\(([^()]*)\)|(\+\d+))$/.exec(word);
+  const head = variant ? named(variant[1]) : null;
+  if (variant && head) return variant[3] ? `${head} ${variant[3]}` : `${head} (${damageTypeWord(variant[2], locale)})`;
+  return named(spell);
 }
+
+// The effect words a spell lays under another word than its name (the spell
+// mechanics rows' buff.condition). A sheet keeps the word as cast
+// (cast-buff.ts), so the party panel reads it with no spell at hand.
+// scripts/test-hand-cast-refusals.mjs checks every row's word against this.
+const EFFECT_SPELL: Record<string, string> = {
+  aided: "Aid",
+  blessed: "Bless",
+  blurred: "Blur",
+  enlarged: "Enlarge/Reduce",
+  ethereal: "Etherealness",
+  hasted: "Haste",
+  hexing: "Hex",
+  jumping: "Jump",
+  polymorphed: "Polymorph",
+  "protected from evil and good": "Protection from Evil and Good",
+  "protected from poison": "Protection from Poison",
+  "resistance (spell)": "Resistance",
+};
 
 // ---- feature and spell chip names ----
 
