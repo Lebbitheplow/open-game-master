@@ -16,6 +16,7 @@ import { applyMatches } from "@/lib/pdf-import/matches";
 import { chooseMatches, optionDetail } from "@/lib/pdf-import/match-logic";
 import { isSrdCreature, srdCreatures } from "@/lib/pdf-import/srd-match";
 import { requestT } from "@/lib/request-locale";
+import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -129,6 +130,12 @@ export async function POST(request: Request, { params }: Params) {
     // import began cannot land a book in it.
     const authority = await requireStoryAuthority(target.id);
     if (isErrorResponse(authority)) return authority;
+  }
+  // A book merged into an existing WorldForge lands beside what it holds; a
+  // safety copy of that workshop comes first (src/lib/db/workshop-snapshots.ts).
+  // A new workshop has nothing to lose.
+  if (destination === "world" && item.campaignId) {
+    takeWorkshopSnapshot(item.campaignId, "pdf-merge", `Before merging in ${item.title || "an adventure PDF"}`);
   }
   const landed = landImport(item, { id: user.id, isAdmin: user.isAdmin }, destination);
   if ("error" in landed) {

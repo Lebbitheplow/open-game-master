@@ -41,6 +41,7 @@ import {
 } from "@/lib/overworld/paint";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { getRealm, partyRealm } from "@/lib/db/realms";
+import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -206,6 +207,9 @@ export async function PATCH(
     stranded = painted.stranded.map((anchor) => ({ id: anchor.id, name: anchor.name }));
   }
   if (patch.regenerate) {
+    // A reroll replaces the ground under every place: a workshop keeps a
+    // safety copy first (src/lib/db/workshop-snapshots.ts).
+    takeWorkshopSnapshot(campaignId, "region-reroll", "Before rolling a new Region map");
     regenerateOverworld(campaignId, {
       seed: patch.seed,
       params: patch.params === undefined ? undefined : normalizeOverworldParams(patch.params),

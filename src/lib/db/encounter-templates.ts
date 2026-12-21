@@ -1,3 +1,4 @@
+import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { byName } from "@/lib/language/text-logic";
 import {
@@ -137,6 +138,10 @@ export function updateEncounterTemplate(
   // the set-up the Workshop describes is then the one a test lays, from
   // every door that edits a roster.
   const before = getEncounterTemplate(id);
+  // The fight as it was, for "Earlier versions" (src/lib/db/record-versions.ts).
+  if (before) {
+    keepRecordVersion("encounter", before.campaignId, id, { name: before.name, data: encounterVersionData(before), savedAt: before.updatedAt }, { name: patch.name, data: encounterVersionData(patch) });
+  }
   const setup = before ? getTemplateSetup(id) : null;
   const fitted = before && setup ? fitSetupToRoster(setup, expandRoster(before.enemies), expandRoster(patch.enemies)) : null;
   if (fitted?.dropped.length) {
@@ -167,10 +172,23 @@ export function setTemplateCued(id: string, cued: boolean) {
   getDatabase().prepare(`UPDATE encounter_templates SET cued = ? WHERE id = ?`).run(cued ? 1 : 0, id);
 }
 
+// What a saved version of a prepared fight holds: the form's own fields.
+export function encounterVersionData(template: Pick<EncounterTemplate, "name" | "enemies" | "battlefield" | "map" | "notes" | "extras">): Record<string, unknown> {
+  return {
+    name: template.name,
+    enemies: template.enemies,
+    battlefield: template.battlefield,
+    map: template.map,
+    notes: template.notes,
+    extras: normalizeTemplateExtras(template.extras),
+  };
+}
+
 export function deleteEncounterTemplate(id: string) {
   const before = getEncounterTemplate(id);
   getDatabase().prepare(`DELETE FROM encounter_templates WHERE id = ?`).run(id);
   if (before) {
+    forgetRecordVersions("encounter", before.campaignId, id);
     globalThis.__odmTurnHeadHook?.(before.campaignId);
   }
 }

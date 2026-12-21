@@ -46,6 +46,13 @@ export function partyAtlasFor(campaignId: string, userId: string, steers: boolea
   return partyAtlas(getWorldDoc(campaignId), labeller(campaignId, steers ? null : userId, false), new Set(), knownRealms(campaignId));
 }
 
+// The Atlas as an ordinary player reads it: one with no lore written for
+// them by name. The GM's "View as a player" (src/lib/worldforge/
+// player-view-logic.ts) shows this.
+export function ordinaryPlayerAtlas(campaignId: string): PartyAtlas {
+  return partyAtlas(getWorldDoc(campaignId), labeller(campaignId, null, false), new Set(), knownRealms(campaignId));
+}
+
 export type ShowPlan = {
   map: { id: string; name: string };
   // The map as an ordinary player would see it, labels included.

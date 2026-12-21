@@ -2134,6 +2134,31 @@ function ensureSchema(db: SqliteDatabase) {
       saved_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_homebrew_versions_entry ON homebrew_versions (entry_id, id);
+    -- A campaign's own record as it was before each save: a lore entry, a
+    -- WorldForge entry, a prepared fight, a Storyboard card
+    -- (src/lib/db/record-versions.ts).
+    CREATE TABLE IF NOT EXISTS record_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      record_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      data_json TEXT NOT NULL,
+      saved_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_record_versions_record ON record_versions (campaign_id, kind, record_id, id);
+    -- The whole workshop as it stood before an import, a merge or a
+    -- delete of many things (src/lib/db/workshop-snapshots.ts).
+    CREATE TABLE IF NOT EXISTS workshop_snapshots (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      reason TEXT NOT NULL,
+      label TEXT NOT NULL,
+      counts_json TEXT NOT NULL,
+      payload_json TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_workshop_snapshots_campaign ON workshop_snapshots (campaign_id, created_at);
     CREATE TABLE IF NOT EXISTS private_homebrew (
       entry_id TEXT PRIMARY KEY REFERENCES homebrew_entries(id) ON DELETE CASCADE,
       source TEXT NOT NULL,
