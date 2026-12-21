@@ -180,7 +180,7 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
   const routines = checkRoutines(source.routines, attacks);
   // The block's phases (phase-logic.ts): an attack in one the table cannot
   // roll is refused here, where the author can still fix it.
-  const phased = checkPhases(source.phases, checkAttack);
+  const phased = checkPhases(source.phases, checkAttack, { specials: checkSpecials, spellcasting: checkSpellcasting });
   if ("error" in phased) {
     return phased;
   }

@@ -5,7 +5,8 @@ import assert from "node:assert/strict";
 import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
-const { checkPhases, enterPhase, phaseShift, phaseLine, phaseChanges, poolAfterPhase, currentPhase } = await import("../src/lib/bestiary/phase-logic.ts");
+const { checkPhases, enterPhase, phaseShift, phaseLine, phaseChanges, poolAfterPhase, currentPhase, specialsAfter, ledgerAfterPhase } = await import("../src/lib/bestiary/phase-logic.ts");
+const { checkSpecials, checkSpellcasting } = await import("../src/lib/bestiary/block-check.ts");
 const { checkMonsterDraft, draftToData, draftFromData } = await import("../src/lib/bestiary/monster-draft.ts");
 const { regionalEffectsOf, regionalFromSection, fadeIn, normalizeRegional } = await import("../src/lib/bestiary/regional-logic.ts");
 const { readStatBlock } = await import("../src/lib/pdf-import/statblock-text-logic.ts");
@@ -214,6 +215,46 @@ If the dragon dies, these effects fade over the course of 1d10 days.`;
   const borrowed = borrowInto(draft, part);
   assert.deepEqual(borrowed.stats.regional, cave.regional);
   assert.equal(monsterFoldSummary("regional", borrowed), "2 effects · fade over 1d10 days");
+}
+
+// A phase's specials and spellcasting: one named as the block's replaces it,
+// one dropped goes with its printed line, new spellcasting replaces the old,
+// and what the phase brings starts ready on the fight's ledger.
+{
+  const breath = { name: "Fire Breath", recharge: 5, save: "dex", dc: 13, damage: "6d6", damageType: "fire", halfOnSave: true };
+  const gaze = { name: "Dread Gaze", perDay: 1, save: "wis", dc: 12, condition: "frightened" };
+  const block = {
+    ac: 15, maxHp: 100, dexMod: 0, speed: "30", attacks: [], traits: ["Fire Breath (Recharge 5-6): DC 13 Dexterity saving throw, 6d6 fire damage.", "Keen Smell. It smells well."],
+    resist: "", immune: "", vulnerable: "", conditionImmune: "", cr: 5, xp: 1800,
+    specials: [breath, gaze],
+    spellcasting: { dc: 13, slots: { 1: 2 }, spells: [{ name: "Burning Hands", level: 1 }] },
+    spells: ["Burning Hands"],
+  };
+  const checked = checkPhases(
+    [{ name: "Inferno", at: 50, specials: [{ ...breath, dc: 17, damage: "10d6" }, { name: "Ash Cloud", recharge: 6, save: "con", dc: 15, condition: "blinded" }], dropSpecials: ["Dread Gaze", "Dread Gaze"], spellcasting: { dc: 16, slots: { 3: 1 }, spells: [{ name: "Fireball", level: 3 }] } }],
+    () => ({ attack: claw }),
+    { specials: checkSpecials, spellcasting: checkSpellcasting },
+  );
+  assert.ok(!("error" in checked), JSON.stringify(checked));
+  const [inferno] = checked.phases;
+  assert.deepEqual(inferno.dropSpecials, ["Dread Gaze"], "a name picked twice is kept once");
+  assert.deepEqual(specialsAfter(block.specials, inferno).map((entry) => [entry.name, entry.dc]), [["Fire Breath", 17], ["Ash Cloud", 15]]);
+  const after = enterPhase({ ...block, phases: [inferno] }, 0);
+  assert.deepEqual(after.specials.map((entry) => entry.name), ["Fire Breath", "Ash Cloud"]);
+  assert.deepEqual(after.traits, ["Keen Smell. It smells well."], "the old breath's printed numbers go with it");
+  assert.deepEqual(after.spellcasting.spells.map((spell) => spell.name), ["Fireball"]);
+  assert.deepEqual(after.spells, ["Fireball"]);
+  const silent = enterPhase({ ...block, phases: [{ name: "Spent", at: 25, dropSpellcasting: true }] }, 0);
+  assert.equal(silent.spellcasting, undefined);
+  assert.equal(silent.spells, undefined);
+  assert.deepEqual(silent.specials.map((entry) => entry.name), ["Fire Breath", "Dread Gaze"], "a phase that names no specials keeps the block's");
+  // The ledger: the replaced breath is ready again, the kept gaze's use
+  // stays spent, and new spellcasting has its slots back.
+  const ledger = { spent: ["fire breath"], uses: { "dread gaze": 1, "spell:burning hands": 1 }, slots: { 1: 2 } };
+  assert.deepEqual(ledgerAfterPhase(ledger, inferno), { spent: [], uses: { "dread gaze": 1 }, slots: {} });
+  assert.equal(ledgerAfterPhase(ledger, { name: "Plain", at: 50 }), ledger);
+  assert.match(phaseChanges(inferno), /can now use Fire Breath, Ash Cloud \(ready\); can no longer use Dread Gaze; now casts Fireball/);
+  assert.match(phaseChanges({ name: "Spent", at: 25, dropSpellcasting: true }), /casts no more spells/);
 }
 
 console.log("test-boss-phases: ok");

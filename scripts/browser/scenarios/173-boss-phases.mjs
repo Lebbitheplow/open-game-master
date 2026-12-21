@@ -67,15 +67,13 @@ const scenario = {
     const fingerSized = async (scope, what) => {
       if (!phone) return;
       const small = await page.locator(scope).first().evaluate((node) =>
-        // The block's own attack editor and defence chips, reused in a phase
-        // as the block's Attacks and Defences show them, are that editor's
-        // to size; the controls the groups add are held to 40px here.
-        [...node.querySelectorAll("button")]
-          .filter((entry) => !entry.closest("[data-kit-reused]"))
+        // Every control, the block's attack editor and defence chips reused
+        // in a phase included (their shared classes are 40px on a phone).
+        [...node.querySelectorAll("button, input:not([type=checkbox]), select")]
           // A stepper's target is the whole 40px stepper (kit.css .kit-stepper),
           // as scenario 167 measures it.
           .filter((entry) => ((box) => box.height > 0 && box.height < 39.5)((entry.closest(".kit-stepper") ?? entry).getBoundingClientRect()))
-          .map((entry) => entry.getAttribute("aria-label") || entry.textContent?.trim()),
+          .map((entry) => entry.getAttribute("aria-label") || entry.textContent?.trim() || entry.getAttribute("placeholder") || entry.tagName),
       );
       check(small.length === 0, `every button in ${what} is finger-sized (${small.join(", ")})`);
       const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -111,6 +109,33 @@ const scenario = {
     await untilStill(page);
     await themes("editor-phases", `${root}[data-group="monster-phases"], [role="dialog"] [data-group="monster-phases"]`);
     await fingerSized('[data-group="monster-phases"]', "the Phases group");
+    // The phase's own specials and spellcasting: a picked spellcasting opens
+    // the block's spell editor, reused.
+    const casting = first.getByRole("combobox", { name: /Spellcasting in/ }).or(first.getByRole("button", { name: /Spellcasting in/ })).first();
+    if (await casting.isVisible().catch(() => false)) {
+      await t.tap(casting);
+      const different = page.locator('[role="menuitemradio"], [role="option"], [role="menuitem"]', { hasText: "Different spells" }).first();
+      if (await different.isVisible().catch(() => false)) {
+        await t.tap(different);
+        await eventually(() => first.locator('[data-kit-reused="spellcasting"]').isVisible(), { label: "the phase's spell editor" });
+        await untilStill(page);
+        await t.shot("editor-phase-spellcasting");
+        await fingerSized('[data-group="monster-phases"]', "the Phases group with its spell editor open");
+      } else {
+        check(false, "the spellcasting picker offers Different spells");
+      }
+    } else {
+      check(false, "a phase offers its spellcasting picker");
+    }
+    // The block's own attack editor, sized the same on a phone.
+    const blockAttack = page.locator('input[placeholder="Bite"]').filter({ hasNot: page.locator("[data-kit-reused]") }).first();
+    await blockAttack.scrollIntoViewIfNeeded();
+    await untilStill(page);
+    await t.shot("editor-block-attacks");
+    if (phone) {
+      const height = await blockAttack.evaluate((node) => node.getBoundingClientRect().height);
+      check(height >= 39.5, `the block's own attack name box is finger-sized on a phone (${height}px)`);
+    }
 
     // ---- the editor: Regional effects ----
     const regional = group("regional");

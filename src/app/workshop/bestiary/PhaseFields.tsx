@@ -6,7 +6,11 @@ import { MonsterTile, ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { ContentPick } from "@/components/ui/ContentPick";
-import { Field } from "@/app/workshop/kit";
+import { Field, chip, chipOn, chipRow } from "@/app/workshop/kit";
+import { AbilitiesEditor } from "@/app/workshop/bestiary/BlockActionFields";
+import { SpellcastingEditor } from "@/app/workshop/bestiary/SpellcastingFields";
+import { abilityFromLine, abilityKey } from "@/lib/dm/monster-abilities";
+import type { MonsterSpellcasting } from "@/lib/dm/monster-spellcasting";
 import { AttackEditor } from "@/app/campaigns/[campaignId]/MonsterFields";
 import { TermPicker } from "@/app/campaigns/[campaignId]/MonsterKitFields";
 import { CONDITIONS, DAMAGE_TYPES } from "@/lib/bestiary/kit";
@@ -28,6 +32,27 @@ import { useT } from "@/lib/locale";
 // actions, which the world makes facts of its home while it lives.
 
 const PHASE_TRAITS = 6;
+
+// The block's specials a phase can take away: those the engine runs, from
+// the specials list and the printed lines it reads the same way.
+function blockSpecialNames(stats: MonsterDraft["stats"]): string[] {
+  const names = [
+    ...(stats.specials ?? []).map((entry) => entry.name),
+    ...(stats.traits ?? [])
+      .map(abilityFromLine)
+      .filter((entry) => entry && (entry.recharge || entry.perDay || entry.perRest || entry.save || entry.damage))
+      .map((entry) => entry?.name ?? ""),
+  ].filter(Boolean);
+  const seen = new Set<string>();
+  return names.filter((name) => {
+    const key = abilityKey(name);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+const FRESH_CASTING: MonsterSpellcasting = { dc: 13, attack: 5, ability: "int", slots: {}, spells: [] };
 
 type Phases = MonsterPhase[];
 
@@ -121,6 +146,9 @@ function PhaseCard({
   // The attack editor works on a block, so it is handed one whose attacks
   // are the phase's.
   const attackDraft: MonsterDraft = { ...draft, stats: { ...stats, attacks: phase.attacks ?? [] } };
+  const blockSpecials = blockSpecialNames(stats);
+  const dropped = new Set((phase.dropSpecials ?? []).map(abilityKey));
+  const castingMode = phase.dropSpellcasting ? "none" : phase.spellcasting ? "new" : "same";
   const traits = phase.traits ?? [];
   const setTraits = (next: string[]) => onPatch({ traits: next.length ? next : undefined });
   const title = t("Phase {count}", { count: index + 2 });
@@ -209,6 +237,74 @@ function PhaseCard({
       <Field label={t("Its attacks from now on")} hint={phase.attacks?.length ? t("These replace the block's attacks.") : t("None added: it keeps the block's attacks.")}>
         <div data-kit-reused="attacks">
           <AttackEditor draft={attackDraft} onChange={(next) => onPatch({ attacks: next.stats.attacks.length ? next.stats.attacks : undefined })} />
+        </div>
+      </Field>
+      <Field
+        label={t("Its specials from now on")}
+        hint={phase.specials?.length ? t("One named as the block's replaces it; the rest are added. Each starts this phase ready.") : t("None added: it keeps the block's.")}
+      >
+        <div data-kit-reused="specials">
+          <AbilitiesEditor
+            draft={{ ...draft, stats: { ...stats, specials: phase.specials } }}
+            onChange={(next) => onPatch({ specials: next.stats.specials?.length ? next.stats.specials : undefined })}
+          />
+        </div>
+      </Field>
+      {blockSpecials.length ? (
+        <Field label={t("Specials it loses")} hint={t("Picked ones it can no longer use from this phase on.")}>
+          <div role="group" aria-label={t("Specials {name} loses", { name: phase.name || title })} className={cn("stagger-pop", chipRow)}>
+            {blockSpecials.map((special) => {
+              const on = dropped.has(abilityKey(special));
+              return (
+                <button
+                  key={special}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    const next = on ? (phase.dropSpecials ?? []).filter((entry) => abilityKey(entry) !== abilityKey(special)) : [...(phase.dropSpecials ?? []), special];
+                    onPatch({ dropSpecials: next.length ? next : undefined });
+                  }}
+                  className={cn(ui.btnSmall, chip, "normal-case", on && chipOn)}
+                >
+                  {special}
+                </button>
+              );
+            })}
+          </div>
+        </Field>
+      ) : null}
+      <Field label={t("Its spellcasting")} hint={castingMode === "new" ? t("Its slots and daily spells start this phase unspent.") : undefined}>
+        <div className="flex flex-col gap-2">
+          <Select
+            label={t("Spellcasting in {name}", { name: phase.name || title })}
+            value={castingMode}
+            onChange={(value) =>
+              onPatch(
+                value === "new"
+                  ? { spellcasting: phase.spellcasting ?? stats.spellcasting ?? FRESH_CASTING, dropSpellcasting: undefined }
+                  : value === "none"
+                    ? { spellcasting: undefined, dropSpellcasting: true }
+                    : { spellcasting: undefined, dropSpellcasting: undefined },
+              )
+            }
+            options={[
+              { value: "same", label: stats.spellcasting ? t("As the block") : t("As the block (no spells)") },
+              { value: "new", label: t("Different spells") },
+              ...(stats.spellcasting ? [{ value: "none", label: t("It casts no more") }] : []),
+            ]}
+            size="sm"
+            className="min-w-44"
+          />
+          {castingMode === "new" ? (
+            <div data-kit-reused="spellcasting" className="reveal">
+              <SpellcastingEditor
+                draft={{ ...draft, stats: { ...stats, spellcasting: phase.spellcasting } }}
+                onChange={(next) =>
+                  onPatch(next.stats.spellcasting ? { spellcasting: next.stats.spellcasting, dropSpellcasting: undefined } : { spellcasting: undefined, dropSpellcasting: stats.spellcasting ? true : undefined })
+                }
+              />
+            </div>
+          ) : null}
         </div>
       </Field>
       <div data-kit-reused="defences" className="grid gap-2 sm:grid-cols-2">

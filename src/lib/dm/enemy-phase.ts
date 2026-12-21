@@ -5,7 +5,7 @@ import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishWithSeq } from "@/lib/events";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { legendaryProfile } from "@/lib/dm/legendary-logic";
-import { phaseChanges, phaseLine, phaseShift, poolAfterPhase } from "@/lib/bestiary/phase-logic";
+import { ledgerAfterPhase, phaseChanges, phaseLine, phaseShift, poolAfterPhase } from "@/lib/bestiary/phase-logic";
 
 // A blow that crosses a phase's line (src/lib/bestiary/phase-logic.ts): the
 // enemy's row takes the new block, its legendary pool the new count, and the
@@ -28,9 +28,21 @@ export function shiftEnemyPhase(
   const before = legendaryProfile(enemy.stats);
   const after = legendaryProfile(shift.stats);
   const live = getActiveEncounter(campaign.id) ?? encounter;
+  let changed = false;
   const pool = live.legendary.pools[enemy.id];
   if (pool && before && after && before.actionsPerRound !== after.actionsPerRound) {
     live.legendary.pools[enemy.id] = { ...pool, actions: poolAfterPhase(pool.actions, before.actionsPerRound, after.actionsPerRound) };
+    changed = true;
+  }
+  // What a phase brings is ready: its specials' recharge and uses, and new
+  // spellcasting's slots, start unspent on the fight's ledger.
+  const ledger = live.legendary.abilities?.[enemy.id];
+  const fresh = shift.entered.reduce((held, phase) => ledgerAfterPhase(held, phase), ledger);
+  if (fresh !== ledger && fresh) {
+    live.legendary.abilities = { ...(live.legendary.abilities ?? {}), [enemy.id]: fresh };
+    changed = true;
+  }
+  if (changed) {
     saveEncounter(live);
   }
   const last = shift.entered[shift.entered.length - 1];

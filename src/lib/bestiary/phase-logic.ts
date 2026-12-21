@@ -1,5 +1,7 @@
 import type { EnemyAttack, EnemyStats } from "@/lib/bestiary/statblock";
 import type { ToolError } from "@/lib/dm/tool-errors";
+import { abilityFromLine, abilityKey, limitKey, type AbilityLedger, type MonsterAbility } from "@/lib/dm/monster-abilities";
+import type { MonsterSpellcasting } from "@/lib/dm/monster-spellcasting";
 
 // Phases: a stat block that changes partway through a fight. A boss that
 // sheds its armour when bloodied, or rises a second time at 0 hit points
@@ -18,6 +20,7 @@ export const PHASE_NAME_MAX = 60;
 export const PHASE_LINE_MAX = 300;
 const PHASE_ATTACKS = 6;
 const PHASE_TRAITS = 6;
+const PHASE_SPECIALS = 6;
 const TRAIT_MAX = 400;
 const DEFENCE_MAX = 400;
 
@@ -54,6 +57,24 @@ export type MonsterPhase = {
   // A creature in the books whose painted plate its token wears from now on
   // (a slug, src/lib/placeholders.ts formPlaceholder).
   look?: string;
+  // Actions and specials the engine runs (a breath weapon, a limited-use
+  // trait), written as the block's own: one named as a block's replaces it,
+  // any other is added. Each starts the phase ready to use.
+  specials?: MonsterAbility[];
+  // The block's specials it loses, by name.
+  dropSpecials?: string[];
+  // Spellcasting in place of the block's, its slots and daily uses fresh.
+  spellcasting?: MonsterSpellcasting;
+  // It casts no more.
+  dropSpellcasting?: boolean;
+};
+
+// The engine's own checks of what a phase carries, the block's
+// (src/lib/bestiary/block-check.ts): a special whose numbers do not hold is
+// refused as it would be on the block.
+export type PhaseChecks = {
+  specials?: (raw: unknown) => { value: MonsterAbility[] } | ToolError;
+  spellcasting?: (raw: unknown) => MonsterSpellcasting | null;
 };
 
 function text(value: unknown, max: number): string {
@@ -71,6 +92,7 @@ function whole(value: unknown, min: number, max: number): number | undefined {
 export function checkPhases(
   raw: unknown,
   checkAttack: (raw: unknown) => { attack: EnemyAttack } | ToolError,
+  checks: PhaseChecks = {},
 ): { phases: MonsterPhase[] } | ToolError {
   const phases: MonsterPhase[] = [];
   for (const [index, entry] of (Array.isArray(raw) ? raw : []).slice(0, MAX_PHASES).entries()) {
@@ -95,6 +117,17 @@ export function checkPhases(
       .map((line) => text(line, TRAIT_MAX))
       .filter(Boolean)
       .slice(0, PHASE_TRAITS);
+    let specials: MonsterAbility[] = [];
+    if (checks.specials && Array.isArray(source.specials)) {
+      const checked = checks.specials(source.specials.slice(0, PHASE_SPECIALS));
+      if ("error" in checked) {
+        return { error: `${name}: ${checked.error}`, retry: true };
+      }
+      specials = checked.value;
+    }
+    const dropSpecials = [...new Set((Array.isArray(source.dropSpecials) ? source.dropSpecials : []).map((entry) => text(entry, 80)).filter(Boolean))].slice(0, PHASE_SPECIALS);
+    const dropSpellcasting = source.dropSpellcasting === true;
+    const spellcasting = !dropSpellcasting && checks.spellcasting ? checks.spellcasting(source.spellcasting) : null;
     const phase: MonsterPhase = {
       name,
       at,
@@ -111,6 +144,10 @@ export function checkPhases(
       ...(typeof source.conditionImmune === "string" ? { conditionImmune: text(source.conditionImmune, DEFENCE_MAX) } : {}),
       ...(whole(source.legendaryActions, 1, 5) !== undefined ? { legendaryActions: whole(source.legendaryActions, 1, 5) } : {}),
       ...(text(source.look, 80) ? { look: text(source.look, 80).toLowerCase() } : {}),
+      ...(specials.length ? { specials } : {}),
+      ...(dropSpecials.length ? { dropSpecials } : {}),
+      ...(spellcasting ? { spellcasting } : {}),
+      ...(dropSpellcasting ? { dropSpellcasting: true } : {}),
     };
     phases.push(phase);
   }
@@ -140,9 +177,27 @@ export function enterPhase(stats: EnemyStats, index: number): EnemyStats {
   if (phase.traits?.length) {
     traits = [...traits, ...phase.traits.filter((line) => !traits.includes(line))];
   }
+  // A special the phase drops or brings anew takes its old printed line with
+  // it: the engine reads trait lines as abilities too (monster-abilities.ts
+  // findMonsterAbility), and an old breath's numbers must not stay readable.
+  const gone = new Set([...(phase.dropSpecials ?? []), ...(phase.specials ?? []).map((entry) => entry.name)].map(abilityKey));
+  if (gone.size) {
+    const stays = (line: string) => {
+      const read = abilityFromLine(line);
+      return !read || !gone.has(abilityKey(read.name));
+    };
+    traits = traits.filter(stays);
+  }
+  const specials = specialsAfter(stats.specials ?? [], phase);
+  const casting = phase.dropSpellcasting ? null : (phase.spellcasting ?? stats.spellcasting ?? null);
   const attacks = phase.attacks?.length ? phase.attacks : stats.attacks;
   return {
     ...stats,
+    ...(gone.size ? { specials: specials.length ? specials : undefined, fullTraits: stats.fullTraits?.filter((line) => {
+      const read = abilityFromLine(line);
+      return !read || !gone.has(abilityKey(read.name));
+    }) } : {}),
+    ...(phase.dropSpellcasting || phase.spellcasting ? { spellcasting: casting ?? undefined, spells: casting?.spells.map((spell) => spell.name) } : {}),
     ...(phase.ac !== undefined ? { ac: phase.ac } : {}),
     ...(phase.freshHp !== undefined ? { maxHp: phase.freshHp } : {}),
     attacks,
@@ -155,6 +210,34 @@ export function enterPhase(stats: EnemyStats, index: number): EnemyStats {
     ...(phase.vulnerable !== undefined ? { vulnerable: phase.vulnerable } : {}),
     ...(phase.conditionImmune !== undefined ? { conditionImmune: phase.conditionImmune } : {}),
     phaseIndex: index,
+  };
+}
+
+// The block's specials as a phase leaves them: those it drops gone, one it
+// names as the block's in that one's place, the rest added.
+export function specialsAfter(specials: MonsterAbility[], phase: Pick<MonsterPhase, "specials" | "dropSpecials">): MonsterAbility[] {
+  const dropped = new Set((phase.dropSpecials ?? []).map(abilityKey));
+  const brought = phase.specials ?? [];
+  const replaced = new Set(brought.map((entry) => abilityKey(entry.name)));
+  return [...specials.filter((entry) => !dropped.has(abilityKey(entry.name)) && !replaced.has(abilityKey(entry.name))), ...brought];
+}
+
+// The fight's ledger for the creature once a phase starts: what the phase
+// brings is ready (its recharge, its daily uses), and new spellcasting comes
+// with its slots and daily spells unspent. What it keeps stays as spent.
+export function ledgerAfterPhase(ledger: AbilityLedger | undefined, phase: Pick<MonsterPhase, "specials" | "spellcasting">): AbilityLedger | undefined {
+  if (!ledger || (!phase.specials?.length && !phase.spellcasting)) {
+    return ledger;
+  }
+  const fresh = new Set((phase.specials ?? []).flatMap((entry) => [limitKey(entry), abilityKey(entry.name)]));
+  const keep = (key: string) => !fresh.has(key) && !(phase.spellcasting && key.startsWith("spell:"));
+  const pick = <T>(record: Record<string, T> | undefined) => (record ? Object.fromEntries(Object.entries(record).filter(([key]) => keep(key))) : undefined);
+  return {
+    ...ledger,
+    ...(ledger.spent ? { spent: ledger.spent.filter(keep) } : {}),
+    ...(ledger.uses ? { uses: pick(ledger.uses) } : {}),
+    ...(ledger.stamps ? { stamps: pick(ledger.stamps) } : {}),
+    ...(phase.spellcasting ? { slots: {} } : {}),
   };
 }
 
@@ -232,6 +315,9 @@ export function phaseChanges(phase: MonsterPhase): string {
     phase.immune !== undefined ? (phase.immune ? `immune to ${phase.immune}` : "no immunities") : "",
     phase.vulnerable !== undefined && phase.vulnerable ? `vulnerable to ${phase.vulnerable}` : "",
     phase.traits?.length ? `gains ${phase.traits.map((line) => line.split(/[.:]/)[0]).join(", ")}` : "",
+    phase.specials?.length ? `can now use ${phase.specials.map((entry) => entry.name).join(", ")} (ready)` : "",
+    phase.dropSpecials?.length ? `can no longer use ${phase.dropSpecials.join(", ")}` : "",
+    phase.dropSpellcasting ? "casts no more spells" : phase.spellcasting ? `now casts ${phase.spellcasting.spells.map((spell) => spell.name).slice(0, 6).join(", ")}${phase.spellcasting.spells.length > 6 ? ", ..." : ""}` : "",
   ]
     .filter(Boolean)
     .join("; ");
