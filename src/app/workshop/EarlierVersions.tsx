@@ -54,7 +54,9 @@ export function EarlierVersions({ entryId, savedAt, onOpen, record }: { entryId?
       return;
     }
     setOpen(true);
-    if (readAt !== null && readAt === (savedAt ?? "")) return;
+    // A campaign's record is read again each time the list opens: its
+    // editors save without handing back a time to compare.
+    if (!record && readAt !== null && readAt === (savedAt ?? "")) return;
     setBusy(true);
     setError("");
     try {

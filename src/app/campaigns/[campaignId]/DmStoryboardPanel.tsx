@@ -285,6 +285,7 @@ export function DmStoryboardPanel({
 
   const editorFor = (beat: Beat, onDelete?: () => void) => (
     <BeatEditor
+      campaignId={campaignId}
       edit={beat}
       onChange={setEdit}
       inventory={data.inventory}

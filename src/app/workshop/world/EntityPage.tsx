@@ -120,6 +120,7 @@ export function EntityPage({
   if (editing) {
     return (
       <EntityEditor
+        campaignId={campaignId}
         doc={doc}
         entity={entity}
         saving={api.saving}

@@ -2,6 +2,7 @@
 
 import { Check, Lock, Sparkles, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
@@ -70,6 +71,7 @@ function rebase(opened: Editable, theirs: Editable, mine: Editable): Editable {
 }
 
 export function EntityEditor({
+  campaignId,
   doc,
   entity,
   saving,
@@ -78,6 +80,8 @@ export function EntityEditor({
   onCancel,
   onDraft,
 }: {
+  // For the entry's earlier versions (src/lib/db/record-versions.ts).
+  campaignId?: string;
   doc: WorldDoc;
   entity: WorldEntity;
   saving: boolean;
@@ -370,6 +374,12 @@ export function EntityEditor({
         )}
       </div>
 
+      {campaignId ? (
+        <EarlierVersions
+          record={{ campaignId, kind: "world", id: entity.ref }}
+          onOpen={(version) => version.data && setDraft((current) => draftOf({ ...valuesOf(current), ...(version.data as Partial<Editable>) }))}
+        />
+      ) : null}
       {error && !rebased ? <PanelError>{error}</PanelError> : null}
       <div className="flex justify-end gap-2">
         <KitButton tone="small" onClick={onCancel}>

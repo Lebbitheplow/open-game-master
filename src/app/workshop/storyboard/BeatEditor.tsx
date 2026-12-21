@@ -29,6 +29,7 @@ import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { checkProseT, overflowLineT } from "@/lib/workshop/prose-check";
 import { useT } from "@/lib/locale";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 
 // One card, open for editing: its kind and title, what happens, who and
 // where it involves, and which cards it leads to and how. Split out of
@@ -54,7 +55,10 @@ export function BeatEditor({
   onDelete,
   broken = [],
   origin,
+  campaignId,
 }: {
+  // For the card's earlier versions (src/lib/db/record-versions.ts).
+  campaignId?: string;
   edit: Beat;
   onChange: (beat: Beat) => void;
   inventory: BoardInventory;
@@ -77,6 +81,12 @@ export function BeatEditor({
   const prose = checkProseT(t, edit.body);
   const [dismissed, setDismissed] = useState("");
   const proseKey = prose.map((warning) => warning.kind).join(",");
+  const versions = campaignId ? (
+    <EarlierVersions
+      record={{ campaignId, kind: "card", id: edit.id }}
+      onOpen={(version) => version.data && onChange(cardFromVersion(version.data, edit))}
+    />
+  ) : null;
   const saveButton = (
     <button
       type="button"
@@ -261,6 +271,7 @@ export function BeatEditor({
         ) : null}
       </div>
 
+      {versions}
       {onDelete ? (
         <div className="reveal flex flex-wrap items-center gap-2 text-sm">
           {saveButton}
@@ -279,4 +290,19 @@ export function BeatEditor({
       )}
     </>
   );
+}
+
+// A saved card as it was (src/lib/db/workshop-beats.ts cardVersionData),
+// where it now sits on the board.
+function cardFromVersion(data: Record<string, unknown>, current: Beat): Beat {
+  const text = (value: unknown, fallback: string) => (typeof value === "string" ? value : fallback);
+  return {
+    ...current,
+    kind: (text(data.kind, current.kind) as Beat["kind"]) || current.kind,
+    title: text(data.title, current.title),
+    body: text(data.body, ""),
+    links: data.links && typeof data.links === "object" ? (data.links as Beat["links"]) : current.links,
+    edges: Array.isArray(data.edges) ? data.edges.filter((edge): edge is string => typeof edge === "string") : current.edges,
+    routes: data.routes && typeof data.routes === "object" ? (data.routes as Beat["routes"]) : current.routes,
+  };
 }
