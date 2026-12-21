@@ -71,7 +71,7 @@ export function factionToolsFor(campaignId: string): ToolDef[] {
   }
   return factionTools.map((tool) => {
     if (tool.function.name !== "adjust_reputation") return tool;
-    const { character: _character, ...properties } = (tool.function.parameters as { properties: Record<string, unknown> }).properties;
+    const properties = Object.fromEntries(Object.entries((tool.function.parameters as { properties: Record<string, unknown> }).properties).filter(([key]) => key !== "character"));
     return { ...tool, function: { ...tool.function, parameters: { ...tool.function.parameters, properties } } };
   });
 }

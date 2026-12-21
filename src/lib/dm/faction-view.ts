@@ -14,9 +14,7 @@ type Sheet = { id: string; name: string };
 export type RankView = Omit<FactionRank, "hook"> & { hook?: string };
 
 function rankView(rank: FactionRank, dm: boolean): RankView {
-  if (dm) return rank;
-  const { hook: _hook, ...open } = rank;
-  return open;
+  return dm ? rank : (Object.fromEntries(Object.entries(rank).filter(([key]) => key !== "hook")) as RankView);
 }
 
 export function factionView(faction: Faction, context: { party: PartyState; npcs: Member[]; sheets: Sheet[]; dm: boolean }) {
