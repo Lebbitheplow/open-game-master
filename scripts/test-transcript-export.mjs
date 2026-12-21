@@ -28,7 +28,11 @@ const { renderStoryMarkdown } = await import("../src/lib/export/markdown.ts");
 const { renderStoryDocx } = await import("../src/lib/export/docx.ts");
 const { renderStoryOdt } = await import("../src/lib/export/odt.ts");
 const { renderStoryPdf } = await import("../src/lib/export/pdf.ts");
-const { loadBookFonts } = await import("../src/lib/export/pdf-fonts.ts");
+// The book's typefaces from the tree, as the adventure book's suite reads
+// them: the server reads them from its own public folder.
+const { readFileSync } = await import("node:fs");
+const font = (name) => new Uint8Array(readFileSync(new URL(`../public/assets/fonts/book/${name}.ttf`, import.meta.url)));
+const bookFonts = { serif: font("book-serif"), bold: font("book-serif-bold"), italic: font("book-serif-italic"), display: font("book-display"), displayBold: font("book-display-bold") };
 const { pickSections, EXPORT_SECTION_IDS } = await import("../src/lib/export/export-model.ts");
 const { startExportJob, getExportJob, exportJobFile } = await import("../src/lib/export/export-jobs.ts");
 const { PDFDocument } = await import("pdf-lib");
@@ -204,7 +208,7 @@ await test("every format writes a file with the credit, and Markdown keeps the t
   assert.ok((await docx.file("word/document.xml").async("string")).includes("Old Tamsin"));
   const odt = await JSZip.loadAsync(await renderStoryOdt(doc));
   assert.ok((await odt.file("content.xml").async("string")).includes("Nobody honest."));
-  const pdf = await renderStoryPdf(doc, { fonts: await loadBookFonts() });
+  const pdf = await renderStoryPdf(doc, { fonts: bookFonts });
   const reread = await PDFDocument.load(pdf.bytes);
   assert.ok(reread.getPageCount() >= 3, "a title page and its sections");
   assert.equal(pdf.missingLetters, false);
