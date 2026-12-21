@@ -265,6 +265,9 @@ const comparable = (kind: HomebrewEntry["kind"], name: string, data: Record<stri
   const normalized = normalizeHomebrewData(kind, data, name);
   const rest = withoutAdjust({ ...("error" in normalized ? data : normalized.data) });
   delete rest.copiedFrom;
+  // Nor where it came from: the same rules arriving from another shelf are
+  // the importer's own entry.
+  delete rest.provenance;
   // A species' faces are pictures, not rules, and land as new files with new
   // paths: the same species arriving again is the importer's own.
   delete rest.pictures;

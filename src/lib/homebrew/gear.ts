@@ -1,4 +1,5 @@
 import { isAdjustKind, normalizeEntryRecipe, withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
+import { readProvenance } from "@/lib/provenance/provenance-logic";
 import type { SrdArmor } from "@/lib/srd/armor";
 import { FEATURE_LIMITS, SUBCLASS_SPELLS_PER_LEVEL, levelOfKey, normalizeClassData } from "@/lib/homebrew/class-data";
 import type { SrdWeapon } from "@/lib/srd/weapons";
@@ -306,10 +307,13 @@ export function normalizeHomebrewData(
 ): Outcome<HomebrewData> {
   const outcome = normalizeHomebrewKind(kind, raw, name);
   const copiedFrom = normalizeCopiedFrom(((raw ?? {}) as Raw).copiedFrom);
+  // Where it came from rides beside where it was copied from: no engine
+  // reads it, and every save and import keeps it (src/lib/provenance).
+  const provenance = readProvenance(((raw ?? {}) as Raw).provenance);
   if (!("data" in outcome)) {
     return outcome;
   }
-  return { data: { ...outcome.data, ...(copiedFrom ? { copiedFrom } : {}), ...adjustmentsOf(kind, (raw ?? {}) as Raw, name) } };
+  return { data: { ...outcome.data, ...(copiedFrom ? { copiedFrom } : {}), ...(provenance ? { provenance } : {}), ...adjustmentsOf(kind, (raw ?? {}) as Raw, name) } };
 }
 
 // An item's or a spell's adjustments, and the entry as it was before them

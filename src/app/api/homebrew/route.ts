@@ -9,6 +9,7 @@ import { forgetTableHazards } from "@/lib/db/table-hazards";
 import { createHomebrewSchema, HOMEBREW_KINDS, type HomebrewKind } from "@/lib/schemas/homebrew";
 import { readSpeciesPictures } from "@/lib/homebrew/species-pictures-logic";
 import { mayReadMedia } from "@/lib/media-access";
+import { provenanceForCreate } from "@/lib/provenance/provenance-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -68,7 +69,9 @@ export async function POST(request: Request) {
   if ("error" in normalized) {
     return Response.json({ error: normalized.error }, { status: 400 });
   }
-  const entry = createHomebrew(user.id, { ...parsed.data, data: normalized.data });
+  // Where it came from: what the maker declared (an import, a duplicate's
+  // inherited chain), a catalog copy's source, else made here.
+  const entry = createHomebrew(user.id, { ...parsed.data, data: normalized.data }, { provenance: provenanceForCreate(normalized.data) });
   forgetTableFeats();
   forgetTableHazards();
   return Response.json({ entry }, { status: 201 });
