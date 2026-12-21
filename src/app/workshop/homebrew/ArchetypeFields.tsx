@@ -4,6 +4,7 @@ import { PublishedInput, PublishedTextArea } from "@/app/workshop/homebrew/field
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { subclassLevelFor } from "@/lib/srd/features";
+import { PoolGrantFields } from "@/app/workshop/homebrew/PoolGrantFields";
 import { Plus, X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -166,11 +167,14 @@ export function ArchetypeFields({
   data,
   set,
   workshopClasses = [],
+  pools = [],
 }: {
   data: Data;
   set: (patch: Data) => void;
   // The author's own classes (homebrew kind "class"), which a subclass can sit under.
   workshopClasses?: Array<{ id: string; name: string; subclassLevel?: number }>;
+  // The author's option pools, which it may teach.
+  pools?: Array<{ id: string; name: string }>;
 }) {
   const t = useT();
   const classId = String(data.classSlug ?? "fighter");
@@ -334,6 +338,7 @@ export function ArchetypeFields({
           #833). An older host drops the field on save, so it waits for the
           flag. */}
       {offersChoices ? <SubclassChoiceFields data={data} set={set} /> : null}
+      <PoolGrantFields data={data} set={set} pools={pools} firstLevel={ownClass?.subclassLevel ?? subclassLevelFor(classId) ?? 3} />
     </div>
   );
 }

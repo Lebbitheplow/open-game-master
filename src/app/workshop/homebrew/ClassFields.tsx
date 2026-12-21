@@ -39,6 +39,7 @@ import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
 import type { WorkshopUse } from "@/lib/srd/workshop-uses";
+import { PoolGrantFields } from "@/app/workshop/homebrew/PoolGrantFields";
 
 // A class: the numbers every class has (hit die, saves, skills, training,
 // how it casts), the level its subclass is picked at, and its features by
@@ -247,7 +248,7 @@ function WeaponTraining({ weapons, onChange }: { weapons: string[]; onChange: (w
   );
 }
 
-export function ClassFields({ data, set }: { data: Data; set: (patch: Data) => void }) {
+export function ClassFields({ data, set, pools = [] }: { data: Data; set: (patch: Data) => void; pools?: Array<{ id: string; name: string }> }) {
   const t = useT();
   const tp = useTp();
   const blank = blankClassData();
@@ -395,6 +396,7 @@ export function ClassFields({ data, set }: { data: Data; set: (patch: Data) => v
       ) : null}
 
       <Features data={data} set={set} />
+      <PoolGrantFields data={data} set={set} pools={pools} firstLevel={1} />
     </div>
   );
 }

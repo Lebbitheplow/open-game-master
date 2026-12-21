@@ -405,6 +405,15 @@ export const SERVER_FEATURES = {
   // (issue #833): the species editor's spell rows, which an older host
   // drops unread on save.
   speciesSpells: true,
+  // A workshop option pool (homebrew kind "option_pool") and the `pools` a
+  // workshop class or subclass teaches (src/lib/srd/workshop-pools.ts).
+  // An older host refuses the kind and drops the field, so the workshop
+  // shows neither.
+  optionPools: true,
+  // A workshop species' flying, swimming and climbing speeds in its `speed`
+  // block and on its choice's options (src/lib/homebrew/species-speeds.ts).
+  // An older host keeps the walking speed only.
+  speciesSpeeds: true,
   // A workshop species' own faces (issue 1375): its `pictures` and
   // `appearance`, /api/homebrew/[id]/pictures and the face route a hero of
   // the species is drawn by. An older host drops the fields unread on save,

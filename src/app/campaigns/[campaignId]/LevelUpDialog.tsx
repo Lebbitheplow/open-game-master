@@ -29,6 +29,8 @@ import {
   optionFeatureName,
   optionKindRule,
   optionPicksSpells,
+  optionReqProblem,
+  optionReqWords,
   optionSlotsFor,
   slotTakes,
   type OptionSlot,
@@ -438,6 +440,16 @@ export function LevelUpDialog({
     // written with this level included (the route checks the same book).
     spellbook: [...sheetSpellbook(sheet), ...spellPicks],
   });
+  // Why an option is not open yet (a level not reached, an option of its
+  // pool not taken, a spell not known), as the level-up's PATCH will judge
+  // it: the option shows locked with its reason rather than being refused
+  // when the level is taken.
+  const reqFacts = {
+    classLevel: (id: string) => nextClasses.find((entry) => textKey(entry.id) === textKey(id))?.level ?? 0,
+    features: [...sheet.features, ...grantedAfter, ...optionPicks.map((name) => ({ name }))],
+    cantrips: sheetCantrips(sheet),
+    classes: nextClasses.map((entry) => ({ id: entry.id, subclass: textKey(entry.id) === textKey(classChoice) ? subclassChoice || entrySubclass : entry.subclass })),
+  };
   // A workshop subclass's own choice due at this class level and not on the
   // sheet (issue #833): a bloodline, an element, one option each.
   const choicesDue = subclassChoiceSlots(
@@ -1578,6 +1590,8 @@ export function LevelUpDialog({
                             const already =
                               picked &&
                               !optionPicks.includes(optionFeatureName(slot.kind, option.n));
+                            const locked = picked ? null : optionReqProblem(option, reqFacts);
+                            const needs = optionReqWords(option);
                             return (
                               <div
                                 key={option.n}
@@ -1586,20 +1600,21 @@ export function LevelUpDialog({
                                   picked
                                     ? "border-amber-600 bg-stone-900 text-amber-100"
                                     : "border-stone-700 hover:border-amber-800 hover:bg-stone-900",
-                                  already && "opacity-60",
+                                  (already || locked) && "opacity-60",
                                 )}
+                                data-option-locked={locked ? "" : undefined}
                               >
                                 <button
                                   type="button"
-                                  disabled={already}
+                                  disabled={already || Boolean(locked)}
                                   onClick={() => toggleOption(slot, option.n)}
                                   className="grow text-left"
                                 >
                                   <span className="block">{option.n}</span>
-                                  {already || option.req || !optionPicksSpells(slot.kind) ? (
+                                  {already || needs || !optionPicksSpells(slot.kind) ? (
                                     <span className="block text-[11px] text-stone-500">
                                       {already ? t("Already known. ") : ""}
-                                      {option.req ? t("Requires {req}. ", { req: option.req }) : ""}
+                                      {locked ? <span className="live-in block text-amber-300/80">{t("Not yet: {reason}", { reason: locked })}</span> : needs ? t("Requires {req}. ", { req: needs }) : ""}
                                       {optionPicksSpells(slot.kind) ? "" : option.d}
                                     </span>
                                   ) : null}
@@ -1609,7 +1624,7 @@ export function LevelUpDialog({
                                 ) : (
                                   <InfoButton
                                     label={option.n}
-                                    meta={option.req ? t("Requires {req}", { req: option.req }) : undefined}
+                                    meta={needs ? t("Requires {req}", { req: needs }) : undefined}
                                     text={option.d}
                                   />
                                 )}
