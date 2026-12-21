@@ -50,9 +50,9 @@ function creditsOf(meta: Json): SourceCredit[] {
 }
 
 // The kinds the workshop takes, in the order a GM reads them.
-const READ_KINDS = ["monster", "spell", "item", "feat", "optionalfeature", "background", "race", "subrace", "class", "subclass", "table"] as const;
+const READ_KINDS = ["monster", "spell", "item", "baseitem", "feat", "optionalfeature", "background", "race", "subrace", "class", "subclass", "table"] as const;
 // Arrays that hold parts of the kinds above, read with them.
-const PART_KINDS = new Set(["classFeature", "subclassFeature", "monsterFluff", "itemFluff", "spellFluff", "raceFluff", "backgroundFluff", "featFluff", "legendaryGroup", "_meta", "$schema", "itemProperty", "itemType", "baseitem"]);
+const PART_KINDS = new Set(["classFeature", "subclassFeature", "monsterFluff", "itemFluff", "spellFluff", "raceFluff", "backgroundFluff", "featFluff", "legendaryGroup", "_meta", "$schema", "itemProperty", "itemType"]);
 
 const KIND_WORDS: Record<string, string> = {
   deity: "gods",
@@ -148,7 +148,9 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
           entry = { ...base, kind: "spell", spell: read.spell, unread: [...base.unread, ...read.unread] };
           break;
         }
-        case "item": {
+        // A new mundane weapon or armour is a "baseitem" in 5etools.
+        case "item":
+        case "baseitem": {
           const read = itemOf(entity, refs);
           entry = { ...base, kind: "item", item: read.item, unread: [...base.unread, ...read.unread] };
           break;

@@ -137,7 +137,7 @@ await test("A 5etools file credits its sources (authors, who converted it, versi
   });
   assert.ok(mire.notes.some((note) => /1 gods/.test(note)));
   const kinds = mire.entries.reduce((count, entry) => ({ ...count, [entry.kind]: (count[entry.kind] ?? 0) + 1 }), {});
-  assert.deepEqual(kinds, { monster: 5, spell: 2, item: 3, feat: 2, background: 1, race: 2, class: 1, archetype: 2, table: 1 });
+  assert.deepEqual(kinds, { monster: 5, spell: 2, item: 4, feat: 2, background: 1, race: 2, class: 1, archetype: 2, table: 1 });
 });
 
 await test("A 5etools creature reads into the PDF reader's block, which the bestiary's own parser turns into attacks the dice can roll.", () => {
@@ -204,6 +204,11 @@ await test("A 5etools spell and items read into the paste's own fields: level, s
   const spike = byName(mire, "Thornspike").item;
   assert.deepEqual(spike.weapon, { category: "martial", kind: "melee", damage: "1d8 piercing", properties: ["versatile"] });
   assert.equal(spike.bonus, 1);
+  // A new mundane weapon, from the file's "baseitem" list.
+  const hook = byName(mire, "Marsh Hook").item;
+  assert.equal(hook.itemKind, "weapon");
+  assert.deepEqual(hook.weapon, { category: "simple", kind: "melee", damage: "1d6 slashing", properties: ["finesse", "light"] });
+  assert.equal(hook.cost, "3 gp");
   const mail = byName(mire, "Reedmail").item;
   assert.equal(mail.itemKind, "armor");
   assert.deepEqual(mail.armor, { category: "medium", baseAc: 14, dexCap: 2 });
@@ -338,7 +343,7 @@ const file = { fileName: "Ada Fenwick; Tales of the Mire.json", format: mire.for
 const mireReviews = new Map(mire.entries.map((entry) => [entry.id, reviewEntry(reviewRequest(entry, new Set(["mire hex", "fireball"].map(textKey))), { userId: "nobody" })]));
 
 await test("The review checks each entry as the paste does: creatures by the bestiary's check, entries by the Homebrew normalizer, tables by the roll-table reader; a class with no saves is refused with why.", () => {
-  for (const name of ["Bog Lurker", "Bog Lurker Elder", "Reed Stalker", "Mire Hex", "Bogwalker Boots", "Thornspike", "Reedmail", "Marsh Strider", "Fen Guide", "Mirefolk", "Bogwarden", "Path of Reeds", "Mire Encounters"]) {
+  for (const name of ["Bog Lurker", "Bog Lurker Elder", "Reed Stalker", "Mire Hex", "Bogwalker Boots", "Thornspike", "Marsh Hook", "Reedmail", "Marsh Strider", "Fen Guide", "Mirefolk", "Bogwarden", "Path of Reeds", "Mire Encounters"]) {
     const review = mireReviews.get(byName(mire, name).id);
     assert.equal(review.ok, true, `${name}: ${review.problem}`);
   }
