@@ -35,8 +35,19 @@ export type PlayedSession = {
   attendees: string[];
 };
 
-// Writes the session in and returns its number.
-export async function addPlayedSession(campaignId: string, by: { id: string; username: string }, session: PlayedSession): Promise<number> {
+// How far an earlier run got, so a restart part of the way through never
+// starts the session twice or writes a beat twice.
+export type CommitProgress = { started: boolean; written: number };
+
+// Writes the session in and returns its number. onProgress is told each
+// step as it lands, for the job to keep.
+export async function addPlayedSession(
+  campaignId: string,
+  by: { id: string; username: string },
+  session: PlayedSession,
+  resume: CommitProgress = { started: false, written: 0 },
+  onProgress: (progress: CommitProgress) => void = () => {},
+): Promise<number> {
   // A storyteller turn under way lands first, as End session waits for one.
   await turnLanded(campaignId);
   pauseDmQueue(campaignId, UPLOAD_REASON);
@@ -45,18 +56,22 @@ export async function addPlayedSession(campaignId: string, by: { id: string; use
     if (!campaign) {
       throw new Error("The campaign is gone.");
     }
-    // A session open at the table and played in is that session: it ends
-    // first, as its own, and this one follows it. An open session nobody
-    // has played in yet (a campaign that never plays here) is this one.
-    if (!sessionHoldOn(campaignId) && openSessionHasPlay(campaignId)) {
-      const ended = endSession(campaignId, by);
-      afterSessionEnded(campaign, by, ended.hold, { already: ended.already });
+    if (!resume.started) {
+      // A session open at the table and played in is that session: it ends
+      // first, as its own, and this one follows it. An open session nobody
+      // has played in yet (a campaign that never plays here) is this one.
+      if (!sessionHoldOn(campaignId) && openSessionHasPlay(campaignId)) {
+        const ended = endSession(campaignId, by);
+        afterSessionEnded(campaign, by, ended.hold, { already: ended.already });
+      }
+      if (sessionHoldOn(campaignId)) {
+        startSession(campaignId, by, { at: session.playedAt, source: "upload", uploadId: session.uploadId, recap: false });
+      }
+      onProgress({ started: true, written: 0 });
     }
-    if (sessionHoldOn(campaignId)) {
-      startSession(campaignId, by, { at: session.playedAt, source: "upload", uploadId: session.uploadId, recap: false });
-    }
-    for (const body of session.beats) {
-      recordBeat(campaign, by.id, { body, kind: "scene", source: "recording" }, { upkeep: "caller" });
+    for (let index = resume.written; index < session.beats.length; index += 1) {
+      recordBeat(campaign, by.id, { body: session.beats[index], kind: "scene", source: "recording" }, { upkeep: "caller" });
+      onProgress({ started: true, written: index + 1 });
       // Chapters close as they do for a GM's beats at the table: each beat
       // is a piece of story finished.
       await maybeCloseChapter(campaignId, { beatCompleted: true }).catch((error) => {

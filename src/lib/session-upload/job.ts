@@ -29,7 +29,7 @@ import { normalizeBeatBody, BEAT_MAX_CHARS } from "@/lib/dm/beat-logic";
 import { addPlayedSession } from "./commit.ts";
 import { decodeRecording, DecodeError, probeRecording, type RecordingInfo } from "./decode.ts";
 import { separateSpeakers } from "./separation.ts";
-import { trackSpeakers } from "./service.ts";
+import { nameSpeakers, trackSpeakers } from "./service.ts";
 import { deleteUploadFiles, isZipFile, storedPath, unpackTracks } from "./storage.ts";
 import { SpeechSegmenter, type SpeechSegment } from "./speech-segments-logic.ts";
 import { TARGET_RATE } from "./resample-logic.ts";
@@ -185,6 +185,7 @@ async function process(start: SessionUpload, campaign: Campaign, signal: AbortSi
   checkCancelled(upload.id, signal);
   const beats = await writeStory(upload, campaign, signal);
   checkCancelled(upload.id, signal);
+  // From here the session goes into the story; a cancel no longer applies.
   upload = save(upload, { stage: "finishing", stageStartedAt: new Date().toISOString() });
   const by = getUserById(upload.createdBy);
   const playedAt = Date.parse(upload.playedAt);
@@ -195,6 +196,10 @@ async function process(start: SessionUpload, campaign: Campaign, signal: AbortSi
     campaign.id,
     { id: upload.createdBy, username: by?.username ?? "The GM" },
     { playedAt, endedAt: playedAt + length, beats, uploadId: upload.id, attendees: upload.attendees },
+    upload.progress.commit,
+    (commit) => {
+      upload = updateUpload(upload.id, { progress: { ...upload.progress, commit } }) ?? upload;
+    },
   );
   setUploadSessionNumber(upload.id, number);
   if (!upload.keepAudio) await deleteUploadFiles(upload.id);
@@ -211,13 +216,15 @@ function storePastedLines(upload: SessionUpload): SessionUpload {
   const pasted = parsePastedText(upload.text);
   if (pasted.kind !== "transcript") return upload;
   const playedAt = Date.parse(upload.playedAt);
-  const remembered = upload.speakers;
+  const campaign = getCampaignById(upload.campaignId);
+  const names = [...new Set(pasted.lines.map((line) => line.speaker))];
+  const known = campaign ? nameSpeakers(campaign, names, upload.speakers) : {};
   insertUploadLines(
     upload.campaignId,
     upload.id,
     pasted.lines.map((line, index) => {
       const offset = line.offsetSeconds ?? index * 10;
-      const who = speakerLabel(remembered[speakerKey(line.speaker)] ?? null, line.speaker);
+      const who = speakerLabel(known[line.speaker] ?? null, line.speaker);
       return {
         userId: who.userId,
         speaker: who.label,

@@ -35,21 +35,32 @@ function candidates(options: SpeakerOption[]): SpeakerCandidate[] {
   return options.flatMap((option) => (option.kind === "member" ? [{ userId: option.userId, names: option.names, label: option.label }] : []));
 }
 
-// Each track's speaker: what the GM picked for this upload, else what the
-// table was told before, else a name match, else nothing yet.
-export function trackSpeakers(campaign: Campaign, upload: SessionUpload, options = speakerOptions(campaign)): Record<string, SpeakerChoice | null> {
+// Who each name is: what the GM picked for this upload, else what the
+// table was told before, else a member or character of that name, else
+// the GM seat's names, else nothing yet.
+export function nameSpeakers(
+  campaign: Campaign,
+  names: string[],
+  picked: Record<string, SpeakerChoice>,
+  options = speakerOptions(campaign),
+): Record<string, SpeakerChoice | null> {
   const remembered = rememberedSpeakers(campaign.id);
-  const out: Record<string, SpeakerChoice | null> = {};
   const gmNames = new Set(options.filter((option) => option.kind === "gm").flatMap((option) => option.names.map(speakerKey)));
-  for (const file of upload.files) {
-    if (!file.track) continue;
-    const key = speakerKey(file.track);
-    out[file.track] =
-      upload.speakers[key] ??
-      guessSpeaker(file.track, remembered, candidates(options)) ??
-      (gmNames.has(key) ? { kind: "gm", label: "GM" } : null);
+  const out: Record<string, SpeakerChoice | null> = {};
+  for (const name of names) {
+    const key = speakerKey(name);
+    out[name] = picked[key] ?? guessSpeaker(name, remembered, candidates(options)) ?? (gmNames.has(key) ? { kind: "gm", label: "GM" } : null);
   }
   return out;
+}
+
+// Each track's speaker, the same way.
+export function trackSpeakers(campaign: Campaign, upload: SessionUpload): Record<string, SpeakerChoice | null> {
+  return nameSpeakers(
+    campaign,
+    upload.files.flatMap((file) => (file.track ? [file.track] : [])),
+    upload.speakers,
+  );
 }
 
 export type UploadView = {

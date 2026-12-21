@@ -15,9 +15,9 @@ export type UploadProgress = {
   // Writing the story: the beats drafted so far, in order.
   beats?: string[];
   parts?: number;
-  // "Record here": the next piece expected, so a piece sent twice is
-  // written once.
-  nextPiece?: number;
+  // Writing the session into the story: whether it was started, and how
+  // many of its beats are in (src/lib/session-upload/commit.ts).
+  commit?: { started: boolean; written: number };
 };
 
 export type SessionUpload = {

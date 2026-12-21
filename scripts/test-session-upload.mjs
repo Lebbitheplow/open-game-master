@@ -357,6 +357,27 @@ await test("a job cut short by a restart carries on from its last stored stretch
   assert.equal(transcript.listSessionLines(t.world.campaignId, done.sessionNumber).length, 3);
 });
 
+await test("a session cut off while it was being written into the story carries on without a second start or a beat twice", async () => {
+  const { addPlayedSession } = await import("../src/lib/session-upload/commit.ts");
+  const t = await table({ human: true });
+  const by = { id: t.world.owner.id, username: "gm" };
+  const session = { playedAt: Date.now() - 3_600_000, endedAt: Date.now() - 600_000, beats: ["The party crossed the ford.", "They camped by the standing stones."], uploadId: "upload-x", attendees: [] };
+  let kept = { started: false, written: 0 };
+  // The server stops right after the first beat lands.
+  await assert.rejects(
+    addPlayedSession(t.world.campaignId, by, session, kept, (progress) => {
+      kept = progress;
+      if (progress.written === 1) throw new Error("the server stopped");
+    }),
+  );
+  assert.deepEqual(kept, { started: true, written: 1 });
+  const number = await addPlayedSession(t.world.campaignId, by, session, kept, (progress) => (kept = progress));
+  assert.equal(number, 1);
+  const beats = storyLines(t.world.campaignId).filter((line) => line.author === "dm").map((line) => line.content);
+  assert.deepEqual(beats, session.beats);
+  assert.deepEqual(sessionEvents(t.world.campaignId).map((event) => event.type), ["session_ended"]);
+});
+
 await test("a speaker separator, when one is registered, names a one-microphone recording's voices before the story is written", async () => {
   // The seam workstream N2 plugs into (src/lib/session-upload/separation.ts).
   const { registerSpeakerSeparator } = await import("../src/lib/session-upload/separation.ts");

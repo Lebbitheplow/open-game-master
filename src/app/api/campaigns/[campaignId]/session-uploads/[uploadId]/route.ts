@@ -63,8 +63,8 @@ export async function POST(request: Request, { params }: Params) {
     return Response.json({ upload: uploadView(campaign, upload) });
   }
   if (action === "cancel") {
-    if (upload.status === "done") {
-      return Response.json({ error: "That session is already in the story. Edit or delete its beats in the chronicle instead." }, { status: 409 });
+    if (upload.status === "done" || upload.stage === "finishing") {
+      return Response.json({ error: "That session is already going into the story. Edit or delete its beats in the chronicle instead." }, { status: 409 });
     }
     upload = updateUpload(upload.id, { status: "cancelled", finishedAt: new Date().toISOString() }) ?? upload;
     if (uploadJobRunning(upload.id)) {

@@ -163,7 +163,7 @@ export function UploadProgress({
             <RefreshCw aria-hidden="true" className="size-4" /> {t("Try again")}
           </button>
         ) : null}
-        {active ? (
+        {active && upload.stage !== "finishing" ? (
           <button type="button" disabled={busy} onClick={() => void act("cancel")} className={ui.btnSecondary}>
             <X aria-hidden="true" className="size-4" /> {t("Cancel this session")}
           </button>
