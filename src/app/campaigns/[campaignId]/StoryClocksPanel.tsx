@@ -113,7 +113,7 @@ export function StoryClocksPanel({
       {compact ? null : (
         <SectionHead
           title={t("Clocks")}
-          glyph="tab-timeline"
+          glyph="cue-gong"
           aside={
             !adding ? (
               <KitButton onClick={() => setAdding(true)}>

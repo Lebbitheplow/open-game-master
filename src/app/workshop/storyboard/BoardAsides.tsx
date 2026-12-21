@@ -230,7 +230,7 @@ export function SecretsCard({ workshopId, refreshKey, onChanged }: { workshopId:
 export function ClocksCard({ workshopId, refreshKey }: { workshopId: string; refreshKey: number }) {
   const t = useT();
   return (
-    <AsideCard title={t("Clocks")} icon={<GameIcon icon={{ kind: "glyph", key: "tab-timeline" }} size="size-7" />} tour="storyboard-clocks">
+    <AsideCard title={t("Clocks")} icon={<GameIcon icon={{ kind: "glyph", key: "cue-gong" }} size="size-7" />} tour="storyboard-clocks">
       <p className="text-[11px] leading-snug text-stone-500">
         {t("A clock fills as a faction, a quest or a threat moves on, and what you wrote happens when it is full. Clocks come into a campaign with the board and the factions.")}
       </p>
