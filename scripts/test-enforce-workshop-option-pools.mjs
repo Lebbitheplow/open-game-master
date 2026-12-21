@@ -28,7 +28,7 @@ const homebrewRoute = await world.route("homebrew");
 const entryRoute = await world.route("homebrew/[id]");
 const sheetRoute = await world.route("campaigns/[campaignId]/sheet");
 const owedRoute = await world.route("campaigns/[campaignId]/sheet/owed");
-const { openOptionSlots, findOptionByFeatureName, optionReqProblem, kindsSwappedAtLevel } = await import("../src/lib/srd/options.ts");
+const { openOptionSlots, findOptionByFeatureName, optionReqProblem, kindsSwappedAtLevel, optionsOfKind } = await import("../src/lib/srd/options.ts");
 const { levelUpOptions } = await import("../src/lib/srd/level-up-options.ts");
 const { levelUpChangeOffers } = await import("../src/lib/srd/level-up-changes.ts");
 const { owedPickLines, owedPickSlots } = await import("../src/lib/srd/owed-picks-logic.ts");
@@ -37,7 +37,7 @@ const { describeFeature } = await import("../src/lib/help/index.ts");
 const { magicItemRiders, itemSpeeds } = await import("../src/lib/srd/magic-items.ts");
 const { forgetTableUses } = await import("../src/lib/db/table-uses.ts");
 const { workshopClassId } = await import("../src/lib/homebrew/class-data.ts");
-const { poolSteps, poolTotalAt } = await import("../src/lib/srd/workshop-pools.ts");
+const { poolKind, poolSteps, poolTotalAt } = await import("../src/lib/srd/workshop-pools.ts");
 
 const owner = world.owner;
 const names = (sheet) => (sheet.features ?? []).map((feature) => feature.name);
@@ -226,11 +226,32 @@ await test("The owed picks make a pool's pick and refuse an option the pool does
   assert.ok(names(world.sheet(knight.id)).includes("Trick: Iron Skin"));
 });
 
-await test("An option renamed in the workshop is what the next level-up offers; a pool forgotten opens no picks.", async () => {
+await test("A character file carries the class's pool, named rather than by this server's id, and the class lands on another shelf teaching the pool that landed with it.", async () => {
+  const { characterFileShelf, landCharacterFile } = await import("../src/lib/db/character-file.ts");
+  const { listHomebrew } = await import("../src/lib/db/homebrew.ts");
+  const file = characterFileShelf(owner.id, world.sheet(alley.id));
+  const carried = file.homebrew.find((entry) => entry.kind === "option_pool");
+  assert.ok(carried, file.homebrew.map((entry) => `${entry.kind}:${entry.name}`).join(", "));
+  assert.equal(carried.name, "Alley Tricks");
+  const classEntry = file.homebrew.find((entry) => entry.kind === "class");
+  assert.equal(classEntry.data.pools[0].pool, "homebrew:@option_pool:Alley Tricks");
+  const other = world.addUser("importer");
+  const landed = landCharacterFile(other.id, { name: "Alley", sheet: file.sheet, homebrew: file.homebrew });
+  assert.equal(landed.arrival.refused.length, 0, landed.arrival.refused.join(" | "));
+  const theirPool = listHomebrew(other.id, "option_pool")[0];
+  const theirClass = listHomebrew(other.id, "class")[0];
+  assert.ok(theirPool && theirClass);
+  assert.equal(theirClass.data.pools[0].pool, theirPool.id);
+  assert.notEqual(theirPool.id, pool.id);
+});
+
+await test("An option renamed in the workshop is what the next level-up offers.", async () => {
   const renamed = await edit(pool.id, { ...pool.data, options: pool.data.options.map((option) => (option.id === "gut-punch" ? { ...option, name: "Kidney Shot" } : option)) });
   assert.equal(renamed.status, 200, JSON.stringify(renamed.json));
+  // This pool's own list, the importer's copy aside.
+  const listed = optionsOfKind(poolKind(pool.id)).map((option) => option.n);
+  assert.ok(listed.includes("Kidney Shot") && !listed.includes("Gut Punch"), listed.join(", "));
   assert.ok(findOptionByFeatureName("Trick: Kidney Shot"));
-  assert.equal(findOptionByFeatureName("Trick: Gut Punch"), null);
 });
 
 await test("A species' flying and swimming speeds, picked as its walking speed or feet, reach the sheet's speeds as a magic item's do; an option of its choice gives its own.", async () => {
