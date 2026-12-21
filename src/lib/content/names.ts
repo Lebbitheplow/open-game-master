@@ -54,7 +54,11 @@ export function partyIdentityName(identity: string, locale: Locale): string {
   for (const [id, label] of Object.entries(names?.classes ?? {}).sort(([a], [b]) => b.length - a.length)) {
     const suffix = ` ${words(id)}`;
     if (!key.endsWith(suffix)) continue;
-    const race = Object.entries(names?.species ?? {}).find(([id]) => words(id) === key.slice(0, -suffix.length));
+    // The species in either word order: "Mountain Dwarf Fighter" meets a
+    // table that keys "dwarf-mountain".
+    const species = key.slice(0, -suffix.length);
+    const orders = [species, ...otherWordOrders(species.replace(/ /g, "-")).map((order) => order.replace(/-/g, " "))];
+    const race = orders.map((order) => Object.entries(names?.species ?? {}).find(([id]) => words(id) === order)).find(Boolean);
     if (race) return `${race[1]}, ${label}`;
   }
   return identity;
@@ -173,6 +177,34 @@ function keysFor(table: FrNamesTable, row: NamedRow): string[] {
   return [...(row.slug ? [slugKey(row.slug)] : []), `name:${slugKey(row.name)}`, slugKey(row.name)];
 }
 
+// A slug with its last word moved to the front and its first word moved to
+// the back: "mountain-dwarf" also reads "dwarf-mountain". The tables spell a
+// subrace both ways (French and Russian key the base species first, Turkish
+// the displayed order, German and Chinese both), while a sheet stores the id
+// in one order and the label in the other. One slug of one word has no other
+// order.
+function otherWordOrders(slug: string): string[] {
+  const words = slug.split("-");
+  if (words.length < 2) {
+    return [];
+  }
+  const lastFirst = [words[words.length - 1], ...words.slice(0, -1)].join("-");
+  const firstLast = [...words.slice(1), words[0]].join("-");
+  return [...new Set([lastFirst, firstLast])].filter((key) => key !== slug);
+}
+
+// The keys a table tries once every key in the stored order missed: the same
+// slugs in the other word orders. Tried only after a miss, so a name the
+// tables carry in its own order reads exactly as before. The gear table keys
+// a gearKey, not a slug, and keeps its own lookup.
+function swappedKeysFor(table: FrNamesTable, row: NamedRow): string[] {
+  if (table === "gear") {
+    return [];
+  }
+  const slugs = [...(row.slug ? [slugKey(row.slug)] : []), slugKey(row.name)];
+  return [...new Set(slugs.flatMap(otherWordOrders))];
+}
+
 // A language a lineage or background teaches, in the reader's words. Only
 // Chinese, Turkish and Russian read it through the catalog: French, Spanish and German showed
 // these English names here before Chinese came, and still do.
@@ -203,6 +235,16 @@ export function contentName(
   const tables: readonly FrNamesTable[] = table === "items" ? ITEM_TABLES : [table];
   for (const each of tables) {
     for (const key of keysFor(each, row)) {
+      const hit = lookup(locale, each, key);
+      if (hit) {
+        return hit;
+      }
+    }
+  }
+  // Every table missed in the stored word order: a subrace stored as
+  // "Mountain Dwarf" meets the "dwarf-mountain" key, in every language.
+  for (const each of tables) {
+    for (const key of swappedKeysFor(each, row)) {
       const hit = lookup(locale, each, key);
       if (hit) {
         return hit;
@@ -251,12 +293,20 @@ function localizeTraitTail(tail: string): string {
     .replace(/\brapier\b/gi, "rapière");
 }
 
+// The species half of a trait key, in the stored word order first and then
+// the others: the tables key "mountain-dwarf:stonecunning" while a sheet may
+// store the species as "dwarf-mountain".
+function speciesKeys(raceId: string): string[] {
+  const species = canonicalKey(srdRaceId(raceId));
+  return [species, ...otherWordOrders(species)];
+}
+
 export function speciesTraitName(raceId: string, traitLine: string, locale: Locale): string {
   if (traitLine && nameTables(locale)?.speciesTraits) {
     const contextual = translateContext(locale, traitLine, "builder.lineage.trait");
     if (contextual !== traitLine) return contextual;
-    const species = canonicalKey(srdRaceId(raceId));
-    const label = nameTables(locale)?.speciesTraits?.[`${species}:${canonicalKey(traitLine)}`];
+    const traits = nameTables(locale)?.speciesTraits ?? {};
+    const label = speciesKeys(raceId).map((species) => traits[`${species}:${canonicalKey(traitLine)}`]).find(Boolean);
     if (label) return label;
   }
   // Chinese reads the trait through its catalog; Spanish and German keep the
@@ -267,10 +317,14 @@ export function speciesTraitName(raceId: string, traitLine: string, locale: Loca
   }
   const traits = (frNames().speciesTraits ?? {});
   const extraTraits = frTranslated().speciesTraits ?? {};
-  const species = canonicalKey(srdRaceId(raceId));
+  const species = speciesKeys(raceId);
   const carries = (name: string) => {
-    const k = `${species}:${canonicalKey(name)}`;
-    return traits[k] ?? extraTraits[k];
+    for (const each of species) {
+      const k = `${each}:${canonicalKey(name)}`;
+      const hit = traits[k] ?? extraTraits[k];
+      if (hit) return hit;
+    }
+    return undefined;
   };
   const whole = carries(traitLine);
   if (whole) {
