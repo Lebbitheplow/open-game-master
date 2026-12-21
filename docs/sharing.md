@@ -134,12 +134,57 @@ does, give it a Share button in the same change:
 
 ## Discord
 
-A GM pastes a Discord channel webhook in the campaign's settings. The
-address is kept on the server only (never in a snapshot, a stream event, a
-report bundle or a cloned campaign), only `discord.com/api/webhooks/...`
-addresses are accepted, and every post allows no mentions. When a session
-ends, the server posts a recap of that session (written by the story model
-from the party-safe recap material, or built from the session's chapters
-and events when there is no model), with its highlights and up to two of its
-pictures. Any member can send a share card or PDF to the channel from the
-share dialog.
+A GM pastes a Discord channel webhook in the campaign's settings (**Post
+recaps to Discord**, under Discord). It is the one setting the posts need,
+and one with no default: only the GM has the channel. The address is kept on
+the server only (never in a snapshot, a stream event, a report bundle, a
+cloned campaign or a world archive), only `discord.com/api/webhooks/...`
+addresses are accepted, and every post allows no mentions. The settings show
+it back masked (the last digits of the webhook's id) beside the name Discord
+gives the webhook, so the GM can tell which channel it is, with **Send a test
+post** and **Remove**. Any member can send a share card or PDF to the channel
+from the share dialog.
+
+### Session recaps
+
+When a session's recap is written (`src/lib/dm/session-recap.ts`, from
+`onSessionRecapReady`), `src/lib/discord/recap-post.ts` takes it to the
+channel. It posts the party's recap, the one every seat reads: never the
+GM's track and never a player's own. It makes no model call of its own.
+
+- **A table the AI runs** posts it at once.
+- **A table a person runs** waits for them: the recap's reader shows
+  "Nothing reaches your players' channel until you send it" and **Post to
+  Discord**. They read it, edit what they like, then post.
+- **After a change** (an edit, or the recap written again) the same button
+  reads **Update the post** and edits the message already in the channel
+  (Discord's `?wait=true` answer gave its id). A message deleted in the
+  channel is posted afresh. **Post again** and **Try again** cover the rest.
+- A recap written quietly (an earlier session's backfill, or one written
+  again) is never posted on its own; neither is a session ended with
+  `discordRecap: false`.
+
+The post is one embed (`src/lib/discord/recap-post-logic.ts`): the campaign
+above "Session N", **Where we left off**, **In short** as bullets, a link
+back to the recap when the server has an address the channel's readers can
+open (a saved public URL or `APP_PUBLIC_URL` that is not a private or local
+address), and the session's last painted scene when there is one. It keeps
+under Discord's limits by dropping bullets ("and 2 more") before anything
+else.
+
+When Discord turns a post away:
+
+- **429**: a wait of up to five seconds is waited out in place; a longer
+  one is stored with the time to try again (`session_discord_posts`), and
+  the post is tried again then, across a restart (`src/instrumentation.ts`
+  re-arms it). A 5xx or no answer is tried again after half a minute and
+  then two. Three tries in all, then it stops and says so in the recap.
+- **The webhook is gone** (401, 403, or 404 with any code but Unknown
+  Message): the link is marked gone, nothing more is posted to it on its
+  own, players are no longer offered "Send to our Discord", and whoever
+  runs the story hears it once in the bell (linking to the recap) and sees
+  it in the settings and the recap's post box. Pasting a new webhook clears
+  it.
+
+There is no email: the server has no mail sender, so the bell, the title
+screen's "Recap ready" and Discord are how a recap reaches people.
