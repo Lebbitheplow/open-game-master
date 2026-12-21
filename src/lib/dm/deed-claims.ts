@@ -45,7 +45,7 @@ function recordedDeeds(conversation: readonly GuardMessage[]): Set<string> {
 // item-claims-logic.ts itemNote, play-test 2026-12-19).
 export function deedNote(deed: Pick<DeedClaim, "name" | "deed" | "quote">): string {
   const note = (quote: string) =>
-    `The narration showed ${deed.name} commit ${deed.deed.replace(/_/g, " ")} ("${quote}") and no relationship_beat recorded it. If a companion or a tracked NPC saw it, record it now with relationship_beat, beat ${deed.deed}, naming them in witnesses.`;
+    `The narration showed ${deed.name} commit ${deed.deed.replace(/_/g, " ")} ("${quote}") and no relationship_beat recorded it. If it touched or was seen by a companion or a tracked NPC, record it now with relationship_beat, beat ${deed.deed}, naming them in victims or witnesses.`;
   const room = Math.max(0, Math.min(160, FACT_MAX_CHARS - note("").length));
   return note(deed.quote.length > room ? `${deed.quote.slice(0, Math.max(0, room - 3))}...` : deed.quote);
 }

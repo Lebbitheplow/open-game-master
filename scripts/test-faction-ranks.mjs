@@ -212,6 +212,22 @@ await test("a deed moves standing with the faction whose people it touched, with
   assert.equal(getParty(world.campaignId).reputation[court.id], -1, "done for the faction the call names");
 });
 
+// The claims reader looked for deeds only where a companion's conscience
+// weighed them, so on a table with factions and no companion a deed the
+// prose showed and nobody recorded moved no standing at all.
+await test("a table with a faction has the narration read for deeds, so an unrecorded one is noted with its victims", async () => {
+  const { guardGate } = await import("../src/lib/dm/claims.ts");
+  const { deedNote } = await import("../src/lib/dm/deed-claims.ts");
+  const outcomes = { attacks: new Map(), creatures: new Map(), numbers: new Set(), damageNumbers: [] };
+  const bare = await openWorld({});
+  const hero = bare.addHero({ name: "Aria" });
+  const sheets = [getSheetById(hero.id)];
+  assert.equal(guardGate(bare.campaign(), outcomes, sheets).deeds, false, "no faction and no companion: nothing a deed could move");
+  insertFaction(bare.campaignId, { name: "The Reed Court" });
+  assert.equal(guardGate(bare.campaign(), outcomes, sheets).deeds, true, "a faction a deed can move");
+  assert.match(deedNote({ name: "Aria", deed: "freed_captives", quote: "Aria cuts the ropes." }), /beat freed_captives, naming them in victims or witnesses\.$/);
+});
+
 await test("a god: favour is each worshipper's, a deed it abhors costs its worshipper, and its blessing follows the favour", async () => {
   const { world, aria, bo } = await table({ companions: "full" });
   assert.ok(!JSON.stringify(factionToolsFor(world.campaignId)).includes("worshipper (characterId)"), "no god, no extra field");
