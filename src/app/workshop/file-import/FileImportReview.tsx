@@ -312,7 +312,7 @@ function EntryRow({
           aria-label={t("Import {name}", { name })}
           disabled={!ok}
           onClick={() => onToggle(!on)}
-          className={cn("motion-press mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md border border-stone-700 sm:size-7", ok && on ? "border-amber-500/70 bg-amber-400/15" : "", !ok && "opacity-50")}
+          className={cn("motion-press mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-md border border-stone-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 sm:size-7", ok && on ? "border-amber-500/70 bg-amber-400/15" : "", !ok && "opacity-50")}
         >
           {review ? <Check className={cn("size-4 transition-opacity duration-200", ok && on ? "text-amber-300" : "opacity-0")} aria-hidden="true" /> : <Loader2 className="size-3.5 animate-spin text-stone-500" aria-hidden="true" />}
         </button>
