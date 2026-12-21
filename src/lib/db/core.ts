@@ -881,6 +881,23 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_world_facts
       ON world_facts(campaign_id, status, category);
 
+    -- A Cast creature's regional effects made facts of its home
+    -- (src/lib/dm/regional-marks.ts): which facts are whose, where, and the
+    -- in-world instant the fading after its death ends (NULL while it lives).
+    CREATE TABLE IF NOT EXISTS regional_marks (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      npc_id TEXT NOT NULL,
+      place TEXT NOT NULL,
+      effects_json TEXT NOT NULL DEFAULT '[]',
+      fact_ids_json TEXT NOT NULL DEFAULT '[]',
+      fades_at INTEGER,
+      seen INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_regional_marks ON regional_marks(campaign_id);
+
     -- Semantic memory index: verbatim transcript spans ("scenes") from
     -- closed chapters with local embeddings (384-dim Float32 BLOBs),
     -- built at chapter close by src/lib/dm/memory-index.ts. Two-phase

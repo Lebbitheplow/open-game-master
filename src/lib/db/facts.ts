@@ -201,6 +201,15 @@ export function setFactStatus(factId: string, status: WorldFactStatus): WorldFac
   return getFactById(factId);
 }
 
+// Who knows a fact, changed: a GM's fact the party has now seen for itself
+// (src/lib/dm/regional-marks.ts).
+export function setFactKnownBy(factId: string, knownBy: FactKnownBy): WorldFact | null {
+  getDatabase()
+    .prepare(`UPDATE world_facts SET known_by = ?, updated_at = ? WHERE id = ?`)
+    .run(serializeKnownBy(knownBy), nowIso(), factId);
+  return getFactById(factId);
+}
+
 export function updateFactText(
   factId: string,
   patch: { fact?: string; subject?: string; category?: FactCategory },

@@ -310,6 +310,7 @@ import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
 import { currentPhase } from "@/lib/bestiary/phase-logic";
+import { settleRegionalMarks } from "@/lib/dm/regional-marks";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
 import { countPrepCards } from "@/lib/db/prep-cards";
@@ -1025,6 +1026,10 @@ async function openTurn(
   }
   const { summary, coveredCount } = getCampaignSummaryState(campaignId);
   const currentLocation = getCurrentLocation(campaignId);
+  // A Cast creature's regional effects, settled on the clock and the party's
+  // place (regional-marks.ts): the facts of a region the party is not in
+  // stay out of this prompt.
+  const regionalAway = settleRegionalMarks(campaign);
   const knownPlaces = listLocations(campaignId);
   // The bigger place the party's area is part of, said or read from its
   // name, so the model files the next room of the same vault under the
@@ -1284,7 +1289,7 @@ async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject))
+        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,
