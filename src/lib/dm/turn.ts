@@ -2062,6 +2062,14 @@ function turnToolDefinitions(
   leanTools: boolean,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
+  // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
+  // between fights, only on a table that has any, and not on the trimmed
+  // set, which had 2 tokens to spare on the busiest table
+  // (scripts/test-enforce-sweep-modelio-schema.mjs, every-family-scares-
+  // story). There, as complete_beat in a trimmed fight, story_mark still runs
+  // when called by name, a filled clock still reaches the arc as a planned
+  // moment, and days still move the clocks that run with time.
+  const storyTools = !inEncounter && !leanTools && storyPrepHeld(campaign.id);
   const tools = [
     requestRollTool,
     requestPlayerInputTool,
@@ -2082,11 +2090,9 @@ function turnToolDefinitions(
     ...(isStageEnabled(campaign.gameSettings.stages, "recall") ? [recallStoryTool] : []),
     searchLoreTool,
     // Only a campaign with prep cards can answer it (issue #301), or one
-    // with the GM's clues and clocks, which it lists by name.
-    ...(countPrepCards(campaign.id) || storyPrepHeld(campaign.id) ? [readCardTool] : []),
-    // Clues, secrets and clocks are marked between fights, and only on a
-    // table that has any: the busiest table without them pays nothing.
-    ...(!inEncounter && storyPrepHeld(campaign.id) ? [storyMarkTool] : []),
+    // the GM's clues and clocks are offered at (below), which it lists.
+    ...(countPrepCards(campaign.id) || storyTools ? [readCardTool] : []),
+    ...(storyTools ? [storyMarkTool] : []),
     writeCampaignNoteTool,
     sendWhisperTool,
     // A beat is closed and a picture painted between rounds: the trimmed set

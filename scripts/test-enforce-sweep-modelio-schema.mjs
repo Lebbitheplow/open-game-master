@@ -200,7 +200,18 @@ async function budgetRow(id, fn) {
   // picture and a startling sting, so it is offered what any other table is
   // and the guard holds there too (issue 1343).
   const scary = { ...every, settings: { ...every.settings, imageGenerationEnabled: true, popScares: true } };
-  for (const [label, campaign, image] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true]]) {
+  // The busiest table with the GM's secrets, clues and clocks on (src/lib/
+  // dm/story-tool.ts): read_card answers "clues" and "clocks" and
+  // story_mark is offered, both only where the table has any, so the row
+  // gives the table some before it is measured.
+  const storyPrep = async () => {
+    const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
+    const { insertStoryClock } = await import("../src/lib/db/story-clocks.ts");
+    insertStoryClue(plain.id, { revelationId: "", text: "A torn page in the reeve's ledger", target: null });
+    insertStoryClock(plain.id, { name: "The ritual at the weir", segments: 6, attachKind: "threat", attachId: "", fills: "the dead rise.", pace: "day" });
+  };
+  for (const [label, campaign, image, before] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true], ["every-family-scares-story", scary, true, storyPrep]]) {
+    if (before) await before();
     const leanTokens = larger(campaign, image, true);
     const fullTokens = larger(campaign, image, false);
     const leanSpare = 48_000 - leanTokens - MIN_LEAN_ROOM_TOKENS;

@@ -11,7 +11,9 @@ import { readStoryList } from "@/lib/dm/story-tool";
 // hold pages. The DM opens it when the scene is there, by the event's id,
 // the beat's number, or the card's title. "clues" and "clocks" list the
 // GM's secrets still to give and the progress clocks (story-tool.ts), so
-// reading them costs the model no tool of their own.
+// reading them costs the model no tool of their own; story_mark's
+// description is where the model learns those two words, so read_card's
+// schema is the same size on a table with prep cards and none of either.
 
 export const readCardTool = {
   type: "function",
@@ -25,7 +27,7 @@ export const readCardTool = {
       properties: {
         ref: {
           type: "string",
-          description: "An event id such as ev3, a beat number such as 7, a card title, or \"clues\" or \"clocks\".",
+          description: "An event id such as ev3, a beat number such as 7, or a card title.",
         },
       },
       required: ["ref"],
