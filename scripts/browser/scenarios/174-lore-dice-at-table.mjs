@@ -17,7 +17,7 @@ export default {
   viewports: ["desktop", "phone"],
   async run(t) {
     const { page, root, ids, api, base } = t;
-    const tableId = ids.quietId;
+    const tableId = ids.loreDiceTables[t.viewport];
     const campaign = `${base}/api/campaigns/${tableId}`;
     const title = `The Wolf Ferry ${t.viewport}`;
     const body = `[[2d6]] wolves circle the ferry ${t.viewport}, and the toll is [[1d4]] silver a head.\n\n:::secret\nThe ferryman feeds them [[1d8]] scraps a night.\n:::\n\nThe far bank is quiet.`;
@@ -64,6 +64,7 @@ export default {
       check(/^1d8 came to \d+\./.test(await label(2)), `the secret's die is kept too (${await label(2)})`);
       const box = await chips.first().boundingBox();
       check(box && box.height >= 28, `a die is a target a finger finds (${JSON.stringify(box)})`);
+      await row.scrollIntoViewIfNeeded();
       await untilStill(page);
       await t.shot("gm-lore-dice");
       const found = await axeViolations(page, `${root}li:has([data-testid="inline-die"])`);
@@ -90,7 +91,9 @@ export default {
       check(read.includes(`${wolves} wolves circle the ferry ${t.viewport}, and the toll is ${toll} silver`), `the player reads ${wolves} and ${toll} (${read.slice(0, 200)})`);
       check(!read.includes("ferryman feeds") && !read.includes("[[") && !read.includes("1d8"), "no secret and no expression reach the player");
       check((await playerRow.locator('[data-testid="inline-die"]').count()) === 0, "the player has nothing to roll");
+      await playerRow.scrollIntoViewIfNeeded();
       await playerPage.evaluate(() => (document.documentElement.dataset.theme = "light"));
+      await untilStill(playerPage).catch(() => undefined);
       await playerPage.screenshot({ path: t.shotPath("player-lore-dice-day") }).catch(() => {});
       await playerPage.evaluate(() => (document.documentElement.dataset.theme = "dark"));
       await playerPage.screenshot({ path: t.shotPath("player-lore-dice") }).catch(() => {});
@@ -102,12 +105,18 @@ export default {
       check(JSON.stringify(numbersIn(await storyteller())) === JSON.stringify([wolves, toll]), "the storyteller reads the same numbers again");
 
       // ---- the GM rerolls one die on purpose, and everyone follows ----
-      const before = await label(1);
+      const recorded = async () => ((await (await api.get(`${campaign}/rolls`)).json()).rolls ?? []).map((roll) => roll.id);
+      const rollsBefore = new Set(await recorded());
       await t.tap(chips.nth(1));
-      await eventually(async () => (await label(1)) !== before || /came to \d/.test(await label(1)), { label: "the reroll landed" });
-      const rerolled = await (await api.get(`${campaign}/lore`)).json();
-      const next = rerolled.entries.find((entry) => entry.id === entryId).rolled[1];
-      check((await label(1)).startsWith(`1d4 came to ${next}.`), `the chip shows the kept reroll ${next} (${await label(1)})`);
+      // The reroll goes on record, then the chip shows the total kept for it
+      // (it may land on the same face again, so the record is what is waited on).
+      await eventually(async () => (await recorded()).some((id) => !rollsBefore.has(id)), { label: "the reroll on record" });
+      let next = 0;
+      await eventually(async () => {
+        const kept = await (await api.get(`${campaign}/lore`)).json();
+        next = kept.entries.find((entry) => entry.id === entryId).rolled[1];
+        return (await label(1)).startsWith(`1d4 came to ${next}.`);
+      }, { label: "the chip shows the kept reroll" });
       check(numbersIn(await storyteller())[1] === next, `the storyteller reads the reroll ${next}`);
       await playerPage.reload({ waitUntil: "networkidle" });
       const again = await (await playerContext.request.get(`${campaign}/lore`)).json();
