@@ -5,12 +5,12 @@
 // voice are kept for the GM to hear until every voice is named, and never
 // longer than thirty days; prints keep no sound.
 
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Campaign } from "@/lib/db/campaigns";
 import { databaseFilePath } from "@/lib/db/core";
 import { notifyUsers } from "@/lib/db/notifications";
-import type { SessionUpload } from "@/lib/db/session-uploads";
+import { getUpload, type SessionUpload } from "@/lib/db/session-uploads";
 import {
   forgetPrints,
   forgetUploadSamples,
@@ -64,12 +64,19 @@ export async function deleteVoiceSamples(uploadId: string): Promise<void> {
 const SAMPLE_DAYS = 30;
 
 // Samples of finished uploads go after thirty days whatever is named, and
-// those of uploads that are gone or stopped go at once.
+// those of uploads that are gone (a deleted campaign takes its uploads
+// with it) or stopped go at once.
 export async function sweepVoiceSamples(now = Date.now()): Promise<void> {
+  const kept = new Set<string>();
   for (const { uploadId, status, finishedAt } of uploadsWithSamples()) {
     const stopped = status === "cancelled" || status === "failed";
     const old = status === "done" && finishedAt !== null && now - Date.parse(finishedAt) > SAMPLE_DAYS * 86_400_000;
     if (stopped || old) await deleteVoiceSamples(uploadId);
+    else kept.add(uploadId);
+  }
+  const folders = await readdir(samplesRoot()).catch(() => [] as string[]);
+  for (const folder of folders) {
+    if (/^[0-9a-f-]{36}$/.test(folder) && !kept.has(folder) && !getUpload(folder)) await deleteVoiceSamples(folder);
   }
 }
 

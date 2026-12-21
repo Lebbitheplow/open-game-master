@@ -471,7 +471,7 @@ await test("one microphone, two voices: each line is one voice, the story waits 
     const gone = await route.GET(new Request("http://test/"), { params: Promise.resolve({ campaignId: t.world.campaignId, uploadId: id, voice: "1" }) });
     assert.equal(gone.status, 404, "every voice named: their samples have done their work");
     const kept = voicePrints.listKeptPrints(t.world.campaignId);
-    assert.deepEqual(kept.map((entry) => entry.owner).sort(), [`member:${t.player.id}`, `member:${t.world.owner.id}`], "the GM seat's print is kept under the GM's own account");
+    assert.deepEqual(kept.map((entry) => entry.owner).sort(), [`member:${t.player.id}`, `member:${t.world.owner.id}`].sort(), "the GM seat's print is kept under the GM's own account");
 
     // The next session, voices the other way round: both are recognised,
     // so nobody is asked and the story is written straight away.
@@ -499,6 +499,17 @@ await test("one microphone, two voices: each line is one voice, the story waits 
     const forgot = await t.send(t.player, "DELETE", "campaigns/[campaignId]/voice-print", { body: {} });
     assert.equal(forgot.json.forgotten, 1);
     assert.ok(!voicePrints.listKeptPrints(t.world.campaignId).some((entry) => entry.owner === `member:${t.player.id}`));
+
+    // A sample left by an upload that is gone (its campaign deleted) is swept.
+    const { sweepVoiceSamples } = await import("../src/lib/speaker-separation/voices.ts");
+    const { databaseFilePath } = await import("../src/lib/db/core.ts");
+    const { mkdirSync, writeFileSync } = await import("node:fs");
+    const path = await import("node:path");
+    const stray = path.join(path.dirname(databaseFilePath()), "session-voices", "00000000-0000-4000-8000-000000000000");
+    mkdirSync(stray, { recursive: true });
+    writeFileSync(path.join(stray, "voice-1.wav"), "x");
+    await sweepVoiceSamples();
+    assert.ok(!existsSync(stray), "a stray sample folder is swept");
   } finally {
     registerSpeakerSeparator(undefined);
   }
