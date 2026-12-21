@@ -395,8 +395,8 @@ function normalizeHomebrewKind(
 export function describeHomebrew(kind: HomebrewKind, data: Raw): string {
   if (kind === "option_pool") {
     const options = Array.isArray(data.options) ? data.options.length : 0;
-    const noun = text(data.noun, 40).toLowerCase() || "option";
-    return `${options} ${noun}${options === 1 ? "" : "s"} to learn`;
+    // The noun as its author wrote it: "12 options of Trick to learn".
+    return `${options} option${options === 1 ? "" : "s"} of ${text(data.noun, 40) || "the pool"} to learn`;
   }
   if (kind === "hazard") {
     const block = (data[String(data.hazardKind)] ?? {}) as { summary?: string };

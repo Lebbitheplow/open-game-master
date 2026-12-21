@@ -18,6 +18,7 @@ import {
   thirdCasterProfileForPackSubclass,
   type ThirdCasterProfile,
 } from "@/lib/srd/third-caster";
+import { textKey } from "@/lib/language/text-logic";
 import { storedSubclassChoices, type SubclassChoice } from "@/lib/content/subclass-choices";
 import { poolOpenerRows, registerPoolGrants, resolvePoolGrants, workshopPoolDef, type ResolvedPoolGrant } from "@/lib/srd/workshop-pools";
 
@@ -320,7 +321,7 @@ export function extraSubclassOf(row: Row, defaultLevel = 3): ExtraSubclass | nul
   const pools = homebrew ? resolvePoolGrants(row.data.pools, workshopPoolDef) : [];
   for (const opener of poolOpenerRows(pools)) {
     const at = (levels[String(opener.level)] ??= []);
-    if (!at.some((feature) => feature.n.toLowerCase() === opener.n.toLowerCase())) at.push({ n: opener.n, d: opener.d });
+    if (!at.some((feature) => textKey(feature.n) === textKey(opener.n))) at.push({ n: opener.n, d: opener.d });
   }
   if (!Object.keys(levels).length && !spells && !expanded && !choices.length && !printed.choiceSpells) {
     if (!castingProfile) return null;
