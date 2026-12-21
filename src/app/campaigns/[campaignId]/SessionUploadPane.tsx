@@ -112,7 +112,9 @@ export function SessionFilePane({
       await sendFile(campaignId, id, upload, from, limits.piece, setReceived, abort.current.signal);
       const now = latest.current;
       const before = sentDetails.current;
-      if (before && (before.playedAt !== now.playedAt || before.attendees.join() !== now.attendees.join())) {
+      // Today reads as "now" on every render, so the day is what is compared.
+      const day = (iso: string) => new Date(iso).toDateString();
+      if (before && (day(before.playedAt) !== day(now.playedAt) || before.attendees.join() !== now.attendees.join())) {
         await patchUpload(campaignId, id, { playedAt: now.playedAt, attendees: now.attendees });
       }
       const { upload: finished } = await uploadAction(campaignId, id, "finish");
