@@ -21,6 +21,8 @@ import { LoreRows } from "@/app/workshop/lore/LoreRows";
 import { blankLoreDraft, CATEGORY_LABELS, draftFromEntry, draftFromVersion, type LoreDraft, type LoreEntryView } from "@/app/workshop/lore/types";
 import { LoreLenses } from "@/app/workshop/lore/LoreLenses";
 import { EarlierVersions } from "@/app/workshop/EarlierVersions";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { refOf } from "@/lib/worldforge/model";
 
 // World lore builder: the lead's world bible. Entries feed the DM prompt
 // (pinned always, the rest retrieved by relevance) and the search_lore
@@ -78,6 +80,10 @@ export function LorePanel({
     null,
   );
   const rows = layout === "rows";
+  // In a shared workshop: a turn on the entry open, one hold with its World
+  // tab page (the same WorldForge entry), and a save over another author's
+  // newer one refused to compare (SharedRecord.tsx). Nothing anywhere else.
+  const shared = useSharedRecord("world", editingId ? refOf("lore", editingId) : null, editingId !== null);
 
   useEffect(() => {
     let cancelled = false;
@@ -158,8 +164,9 @@ export function LorePanel({
     setReadingId(null);
   }
 
-  async function submitDraft() {
-    if (!draft.title.trim() || !draft.body.trim()) {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function submitDraft(over?: string) {
+    if (!draft.title.trim() || !draft.body.trim() || (editingId && shared.locked)) {
       return;
     }
     setBusy(true);
@@ -181,15 +188,16 @@ export function LorePanel({
         // An older host's schema drops these unread.
         aliases: draft.aliases,
         priority: draft.priority,
+        ...(editingId ? shared.baseFields(over) : {}),
       };
-      const sent = await readWrite<{ entry?: LoreEntryView }>(t,
-        fetch(editingId ? `/api/campaigns/${campaignId}/lore/${editingId}` : `/api/campaigns/${campaignId}/lore`, {
-          method: editingId ? "PATCH" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }),
-        t("That entry could not be saved."),
-      );
+      const request = fetch(editingId ? `/api/campaigns/${campaignId}/lore/${editingId}` : `/api/campaigns/${campaignId}/lore`, {
+        method: editingId ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      // Someone else saved it after it was opened: laid beside the form.
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite<{ entry?: LoreEntryView }>(t, request, t("That entry could not be saved."));
       if (sent.error !== null) {
         // A new entry whose answer was lost is looked for before anything is
         // said, so a second press never makes two (WA-05). The form keeps
@@ -386,6 +394,18 @@ export function LorePanel({
   // differs.
   const editorForm = (
     <>
+      {editingId ? (
+        <SharedRecordNotices
+          shared={shared}
+          mine={draft}
+          nameKey="title"
+          project={(theirs) => draftFromEntry(theirs as LoreEntryView)}
+          busy={busy}
+          onKeepTheirs={(theirs) => setDraft(draftFromEntry(theirs as LoreEntryView))}
+          onKeepMine={(base) => void submitDraft(base)}
+        />
+      ) : null}
+      <fieldset disabled={Boolean(editingId) && shared.locked} className="contents">
       <LoreEditorForm
         draft={draft}
         onChange={setDraft}
@@ -403,9 +423,10 @@ export function LorePanel({
           onOpen={(version) => version.data && setDraft((current) => draftFromVersion(version.data!, current))}
         />
       ) : null}
+      </fieldset>
       {saveError ? <PanelError className="text-[11px]">{saveError}</PanelError> : null}
       <div className="flex gap-1.5" data-tour="lore-save">
-        <KitButton tone="primary" onClick={submitDraft} disabled={busy || !draft.title.trim() || !draft.body.trim()} busy={busy}>
+        <KitButton tone="primary" onClick={() => void submitDraft()} disabled={busy || !draft.title.trim() || !draft.body.trim() || (Boolean(editingId) && shared.locked)} busy={busy}>
           {editingId ? t("Save", { context: "table.notes.save" }) : t("Add")}
         </KitButton>
         <KitButton

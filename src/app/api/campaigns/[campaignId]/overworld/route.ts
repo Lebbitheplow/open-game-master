@@ -40,6 +40,7 @@ import {
   OVERWORLD_BRUSHES,
 } from "@/lib/overworld/paint";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
 import { getRealm, partyRealm } from "@/lib/db/realms";
 import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
@@ -180,7 +181,8 @@ export async function PATCH(
   if (isErrorResponse(context)) {
     return context;
   }
-  const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
+  const { base, rest } = takeBase(await request.json().catch(() => ({})));
+  const parsed = patchSchema.safeParse(rest);
   if (!parsed.success) {
     return Response.json({ error: "Invalid overworld update." }, { status: 400 });
   }
@@ -189,6 +191,13 @@ export async function PATCH(
     return Response.json({ error: "There is no such realm in this campaign." }, { status: 400 });
   }
   const realmId = patch.realmId ?? partyRealm(campaignId);
+  // In a shared workshop a realm's region map is held whole: an edit made
+  // over another author's newer one is refused, and the editor reads the
+  // map again (src/lib/workshop/record-guard.ts). Keyed as the editor names
+  // the realm, "home" when it names none.
+  const regionKey = patch.realmId ?? "home";
+  const clash = recordClash(campaignId, "region", regionKey, base, context.user.id, () => overworldView(campaignId, true, realmId));
+  if (clash) return clash;
   // Where the party stands is play, and a workshop has no party (issue 553):
   // an import would leave the marker behind without a word. Clearing an old
   // one stays allowed.
@@ -294,6 +303,7 @@ export async function PATCH(
   if (patch.places || patch.rename || patch.parent || patch.placeHidden) recordsChanged(campaignId, "location", "world");
   // Every other seat refetches this realm's map: paint, pins, the party
   // marker and the rest used to reach the table only when a place changed.
+  recordSaved(campaignId, "region", regionKey, context.user.id);
   publishEphemeral(campaignId, "region_updated", { realmId });
   return Response.json({ ...overworldView(campaignId, true, realmId), stranded, ...(atlas.length ? { atlas } : {}) });
 }

@@ -22,6 +22,9 @@ import {
 } from "@/lib/bestiary/homebrew-monsters";
 import { originOf } from "@/lib/bestiary/origin-logic";
 import { copiedProvenance, madeHere, readProvenance } from "@/lib/provenance/provenance-logic";
+import { markHomebrewEditor } from "@/lib/db/homebrew";
+import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
+import { getUserById } from "@/lib/db/users";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -32,7 +35,15 @@ export const dynamic = "force-dynamic";
 // A monster is owned by the USER, not by this campaign
 // (src/lib/bestiary/homebrew-monsters.ts), so the campaign id in the path is
 // the DM check and nothing else: it decides whether you may use this tool,
-// not which monsters you see.
+// not which monsters you see. The one exception: in a shared workshop a
+// co-author sees and adds to its owner's monsters, the workshop's Bestiary
+// (src/lib/db/workshop-coauthors.ts shelfOwnerFor).
+
+// A new monster says who made it, for a shared workshop's "last edited by".
+function madeBy<T extends { id: string }>(userId: string, monster: T): T & { updatedBy: string } {
+  markHomebrewEditor(monster.id, userId);
+  return { ...monster, updatedBy: userId };
+}
 
 const searchSchema = z.object({
   q: z.string().trim().max(80).optional(),
@@ -96,8 +107,15 @@ export async function GET(
   // monsters (MonsterRosterPicker): the ref when its name would deploy a
   // published monster of the same name.
   const authors = { userIds: tableAuthors(campaignId) };
-  const monsters = listHomebrewMonsters(context.user.id).map((monster) =>
-    query.q ? { ...monster, rosterName: rosterLabel(monster.slug, monster.draft.name, context.campaign.gameSettings, authors) } : monster,
+  // Who saved each monster last, by name, for a shared workshop's list.
+  const names = new Map<string, string>();
+  const named = <T extends { updatedBy?: string }>(monster: T) => {
+    if (!monster.updatedBy) return monster;
+    if (!names.has(monster.updatedBy)) names.set(monster.updatedBy, getUserById(monster.updatedBy)?.username ?? "Someone");
+    return { ...monster, updatedByName: names.get(monster.updatedBy)! };
+  };
+  const monsters = listHomebrewMonsters(shelfOwnerFor(campaignId, context.user.id)).map((monster) =>
+    named(query.q ? { ...monster, rosterName: rosterLabel(monster.slug, monster.draft.name, context.campaign.gameSettings, authors) } : monster),
   );
   return Response.json({
     monsters,
@@ -174,7 +192,7 @@ export async function POST(
 
   if (body.from === "cr") {
     return Response.json(
-      { monster: createHomebrewMonster(context.user.id, draftFromCr(body.name, body.cr), "", {}, madeHere()) },
+      { monster: madeBy(context.user.id, createHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), draftFromCr(body.name, body.cr), "", {}, madeHere())) },
       { status: 201 },
     );
   }
@@ -186,7 +204,7 @@ export async function POST(
     // screen, and copying one of the DM's own monsters is a different button.
     // A preview may start from one of the DM's own too ("Make it yours" in
     // the reference, where their monsters are listed beside the books').
-    const own = body.preview && body.slug.startsWith("homebrew:") ? getHomebrewMonster(context.user.id, body.slug.slice("homebrew:".length)) : null;
+    const own = body.preview && body.slug.startsWith("homebrew:") ? getHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), body.slug.slice("homebrew:".length)) : null;
     if (own) {
       const copy = { ...own.draft, name: body.name ?? own.draft.name };
       // A copy of the DM's own keeps where the original came from.
@@ -220,7 +238,7 @@ export async function POST(
       return Response.json({ preview: { draft, desc: "", readout: readMonster(draft), origin, provenance } });
     }
     return Response.json(
-      { monster: createHomebrewMonster(context.user.id, draft, "", { origin }, provenance) },
+      { monster: madeBy(context.user.id, createHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), draft, "", { origin }, provenance)) },
       { status: 201 },
     );
   }
@@ -230,7 +248,7 @@ export async function POST(
     return Response.json({ error: checked.error }, { status: 400 });
   }
   return Response.json(
-    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body), readProvenance(body.provenance) ?? madeHere(), { aiDrafted: body.aiDrafted }) },
+    { monster: madeBy(context.user.id, createHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), checked.draft, body.desc, historyFrom(body), readProvenance(body.provenance) ?? madeHere(), { aiDrafted: body.aiDrafted })) },
     { status: 201 },
   );
 }

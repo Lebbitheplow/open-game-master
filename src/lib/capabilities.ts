@@ -557,6 +557,14 @@ export const SERVER_FEATURES = {
   // (/dm/describe-change). An older host answers those with a 404.
   homebrewAdjust: true,
   homebrewVersions: true,
+  // Workshop co-authors (/api/workshops/[id]/coauthors, /editing, the
+  // invites route and ?workshop= on the shelf routes): an older host has
+  // none, so the Co-authors button and the shared list stay hidden there.
+  workshopCoauthors: true,
+  // Proposals from a session that ended (/api/campaigns/[id]/world/
+  // proposals): the World tab's "From play" list. An older host has no such
+  // route, so the list stays hidden there.
+  sessionProposals: true,
   fitEncounter: true,
   describeChange: true,
   // Paste a stat block (/api/homebrew/paste), where an entry came from

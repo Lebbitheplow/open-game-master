@@ -2,7 +2,9 @@ import { z } from "zod";
 import { campaignCreationRefusal, canCreateCampaigns } from "@/lib/shared-host";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { publicCampaign, type Campaign } from "@/lib/db/campaigns";
-import { createWorkshop, listWorkshopsForUser } from "@/lib/db/workshops";
+import { createWorkshop, listSharedWorkshops, listWorkshopsForUser } from "@/lib/db/workshops";
+import { listCoauthors, listInvitesFor } from "@/lib/db/workshop-coauthors";
+import { getUserById } from "@/lib/db/users";
 import { readImportSource } from "@/lib/db/content-import";
 import { IMPORT_KINDS, type ImportKind } from "@/lib/workshop/import";
 
@@ -34,14 +36,30 @@ export async function GET() {
   // Each workshop carries how much of each kind it holds, so the list and
   // the import picker can both say "3 lore, 2 tables" without a second
   // round trip per workshop.
+  const counted = (workshop: Campaign) => {
+    const source = readImportSource(workshop.id);
+    return Object.fromEntries(IMPORT_KINDS.map((kind) => [kind, source[kind].length])) as Record<ImportKind, number>;
+  };
+  const coauthorCount = (workshop: Campaign) => listCoauthors(workshop.id).filter((row) => row.status === "active").length;
+  // The user's own first, as before; then the workshops others share with
+  // them (`shared`), marked with whose they are; then the invites waiting on
+  // their answer. The import pickers read `workshops` alone, so a shared
+  // workshop is never offered as the user's own prep to copy.
   return Response.json({
-    workshops: listWorkshopsForUser(user.id).map((workshop) => {
-      const source = readImportSource(workshop.id);
-      const contents = Object.fromEntries(
-        IMPORT_KINDS.map((kind) => [kind, source[kind].length]),
-      ) as Record<ImportKind, number>;
-      return { ...publicCampaign(workshop as Campaign), contents };
-    }),
+    workshops: listWorkshopsForUser(user.id).map((workshop) => ({
+      ...publicCampaign(workshop as Campaign),
+      contents: counted(workshop as Campaign),
+      access: "owner" as const,
+      coauthors: coauthorCount(workshop as Campaign),
+    })),
+    shared: listSharedWorkshops(user.id).map((workshop) => ({
+      ...publicCampaign(workshop),
+      contents: counted(workshop),
+      access: "coauthor" as const,
+      ownerName: getUserById(workshop.ownerUserId)?.username ?? "",
+      coauthors: coauthorCount(workshop),
+    })),
+    invites: listInvitesFor(user.id),
   });
 }
 

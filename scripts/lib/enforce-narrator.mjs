@@ -147,6 +147,7 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
   const partingRequests = [];
   let wordScript = [];
   const wordRequests = [];
+  const proposalRequests = [];
   let scareScript = [];
   const scareRequests = [];
   let partingGate = null;
@@ -330,6 +331,15 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(scareScript.shift() ?? { scare: false, sound: "none", picture: "" }) } }] }));
         return;
       }
+      // The read of an ended session for the World tab's From play
+      // (src/lib/dm/session-proposals.ts): it proposes nothing, so a
+      // scripted turn's replies are never spent on it.
+      if (String(body.messages?.[0]?.content ?? "").startsWith("You read part of a tabletop game session")) {
+        proposalRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "{}" } }] }));
+        return;
+      }
       if (isReaderRequest(body)) {
         readerRequests.push(body);
         // An entry given as { for, claims } answers only the read of a
@@ -419,6 +429,7 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
     counted,
     counts,
     readerRequests,
+    proposalRequests,
     // What the read for hand-offs answers, one list of item claims per read
     // (none once they run out), and the reads it was sent.
     itemRequests,

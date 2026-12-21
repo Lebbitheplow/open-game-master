@@ -37,6 +37,8 @@ import { useT } from "@/lib/locale";
 import { useWorkshopVersions } from "@/app/workshop/[workshopId]/useWorkshopVersions";
 import { mayLeaveDrafts } from "@/app/workshop/unsaved";
 import { CreateChooser } from "@/app/workshop/[workshopId]/CreateChooser";
+import { WorkshopShareProvider, shelfQuery, type WorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { ContentScopeProvider } from "@/lib/content-scope";
 import type { CreateStep } from "@/lib/workshop/create-choices";
 
 // The workshop shell: a hub of system cards, or one system open.
@@ -119,7 +121,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
   // their count comes from their own list route too.
   const loadHomebrew = useCallback(
     () =>
-      fetch("/api/homebrew")
+      fetch(`/api/homebrew${shelfQuery(workshopId)}`)
         .then((response) => (response.ok ? response.json() : null))
         .then((data: { entries?: Array<{ kind: string }> } | null) => {
           if (data?.entries) {
@@ -129,7 +131,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
         .catch(() => {
           // the card simply shows no figure until the next reload
         }),
-    [],
+    [workshopId],
   );
 
   // Pregens are library characters filed under the workshop, counted by
@@ -308,6 +310,11 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
     ],
     [t, system],
   );
+  // Shared or not, for the editors deep in its tools (share-context.tsx).
+  const access = workshop?.access ?? "owner";
+  const shared = access === "coauthor" || Boolean(workshop?.coauthors);
+  const share: WorkshopShare | null = useMemo(() => (workshop ? { workshopId: workshop.id, access, shared } : null), [workshop, access, shared]);
+
   const tourSteps = tour === HUB_TOUR_ID ? HUB_TOUR : tour ? SYSTEM_TOURS[tour.replace(/^workshop-/, "")] ?? [] : [];
 
   if (loading) {
@@ -331,10 +338,14 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
   }
 
   return (
+    <WorkshopShareProvider value={share}>
+    {/* Every picker in a shared workshop reads its shelf, the owner's (src/lib/content-scope.tsx). */}
+    <ContentScopeProvider workshopId={shared ? workshop.id : null}>
     <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
       {system ? null : (
         <WorkshopHeader
           workshop={workshop}
+          onCoauthors={(coauthors) => setWorkshop((current) => (current && current.coauthors !== coauthors ? { ...current, coauthors } : current))}
           onHelp={() => setHelpOpen(true)}
           onCreate={() => setChooserOpen(true)}
           onRestored={() => {
@@ -448,6 +459,8 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
         />
       )}
     </main>
+    </ContentScopeProvider>
+    </WorkshopShareProvider>
   );
 }
 

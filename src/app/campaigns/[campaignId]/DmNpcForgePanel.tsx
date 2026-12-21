@@ -38,6 +38,8 @@ import { NpcEditorFields } from "@/app/workshop/cast/NpcEditorFields";
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { refOf } from "@/lib/worldforge/model";
 
 // The NPC forge.
 //
@@ -171,6 +173,10 @@ export function DmNpcForgePanel({
   }, [campaignId]);
 
   const selected = npcs.find((npc) => npc.id === selectedId) ?? null;
+  // In a shared workshop: a turn on the person open, one hold with their World
+  // tab page, and a save over another author's newer one refused to compare
+  // (SharedRecord.tsx). Nothing at a play table.
+  const shared = useSharedRecord("world", selected ? refOf("npc", selected.id) : null, Boolean(selected) && (!rows || editorOpen));
   useOpenOnArrival(openId, loaded ? npcs : null, open);
   // In the workshop, an editor with changes is asked about before leaving.
   useUnsavedDraft(
@@ -209,21 +215,22 @@ export function DmNpcForgePanel({
     if (sent.unanswered) void load();
   }
 
-  async function save() {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function save(over?: string) {
+    if (selected && shared.locked) return;
     setBusy(true);
     setError("");
     try {
       const url = selected
         ? `/api/campaigns/${campaignId}/dm/npcs/${selected.id}`
         : `/api/campaigns/${campaignId}/dm/npcs`;
-      const sent = await readWrite<{ npc?: { id: string } }>(t,
-        fetch(url, {
-          method: selected ? "PATCH" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ draft }),
-        }),
-        t("That did not save."),
-      );
+      const request = fetch(url, {
+        method: selected ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ draft, ...(selected ? shared.baseFields(over) : {}) }),
+      });
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite<{ npc?: { id: string } }>(t, request, t("That did not save."));
       if (sent.error !== null) {
         failed(sent);
         return;
@@ -244,14 +251,13 @@ export function DmNpcForgePanel({
     setBusy(true);
     setError("");
     try {
-      const sent = await readWrite(t,
-        fetch(`/api/campaigns/${campaignId}/dm/npcs/${selected.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }),
-        t("That did not save."),
-      );
+      const request = fetch(`/api/campaigns/${campaignId}/dm/npcs/${selected.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, ...shared.baseFields() }),
+      });
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite(t, request, t("That did not save."));
       if (sent.error !== null) {
         failed(sent);
         return;
@@ -387,8 +393,20 @@ export function DmNpcForgePanel({
       </button>
     ) : null;
 
+  const locked = Boolean(selected) && shared.locked;
   const editor = (
     <div className="space-y-3">
+      {selected ? (
+        <SharedRecordNotices
+          shared={shared}
+          mine={draft}
+          project={(theirs) => draftFrom(theirs as Parameters<typeof draftFrom>[0])}
+          busy={busy}
+          onKeepTheirs={(theirs) => setDraft(draftFrom(theirs as Parameters<typeof draftFrom>[0]))}
+          onKeepMine={(base) => void save(base)}
+        />
+      ) : null}
+      <fieldset disabled={locked} className="contents">
       {selected ? null : (
         <StarterPicker
           key={npcs.length}
@@ -420,8 +438,10 @@ export function DmNpcForgePanel({
         factions={factions}
         knownBeforeOpen={knownBeforeOpen}
       />
+      </fieldset>
 
       {onWorldEntry && selected ? <WorldEntryLink onOpen={() => onWorldEntry(selected.id)} /> : null}
+      <fieldset disabled={locked} className="contents">
       <div className="flex flex-wrap items-center gap-1.5">
         <button
           type="button"
@@ -519,6 +539,7 @@ export function DmNpcForgePanel({
           </>
         ) : null}
       </div>
+      </fieldset>
 
       {error ? <PanelError className="text-[11px]">{error}</PanelError> : null}
     </div>

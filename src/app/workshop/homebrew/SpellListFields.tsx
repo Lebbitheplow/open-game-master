@@ -14,6 +14,7 @@ import { CUSTOM_LIST_MAX, SPELL_LISTS } from "@/lib/homebrew/class-data";
 import { ordinalOf } from "@/lib/characters/join-changes";
 import { classDisplayNameFor } from "@/lib/characters/class-words";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { scopedParams, useContentScope, type ContentScope } from "@/lib/content-scope";
 
 // A workshop class's list of its own (issue #833): the spells it may learn
 // or prepare, picked from every spell this server knows (the SRD's, the
@@ -33,11 +34,11 @@ type Found = { name: string; level: number; source?: string; document?: string }
 // Every spell a published class's list holds, as this server files them:
 // the checklist's, and the pack's and the author's homebrew tagged with it,
 // names and levels only (`lite=1`).
-async function listSpells(list: string): Promise<Found[]> {
+async function listSpells(list: string, scope: ContentScope): Promise<Found[]> {
   const spells: Found[] = checklistSpellsOn(list);
   try {
     for (let offset = 0; offset < 2000; offset += 200) {
-      const params = new URLSearchParams({ class: list, level: "9", limit: "200", offset: String(offset), lite: "1" });
+      const params = new URLSearchParams(scopedParams({ class: list, level: "9", limit: "200", offset: String(offset), lite: "1" }, scope));
       const response = await fetch(`/api/content/spells?${params}`);
       if (!response.ok) break;
       const page = ((await response.json()) as { results?: Found[] }).results ?? [];
@@ -161,6 +162,9 @@ export function CustomSpellList({
   // A published class's name in the reader's language fills the list-pick
   // labels; English keeps the raw id, byte-identical to upstream's template.
   const classWord = (id: string) => (locale === "fr" ? classDisplayNameFor(id, locale) : id);
+  // A whole list brings the workshop's own spells tagged with it, from its
+  // shelf (in a shared workshop, its owner's: src/lib/content-scope.tsx).
+  const scope = useContentScope();
   const [filling, setFilling] = useState("");
   // Levels of the picked names the checklist does not know (the pack's, the
   // author's homebrew), one lookup each, kept for the page's life.
@@ -246,7 +250,7 @@ export function CustomSpellList({
           options={SPELL_LISTS.map((list) => ({ value: list, label: t("The {list}'s list", { list: classWord(list) }) }))}
           onPick={(list) => {
             setFilling(list);
-            void listSpells(list)
+            void listSpells(list, scope)
               .then((spells) => add(spells.filter((spell) => !noCantrips || spell.level !== 0).map((spell) => spell.name)))
               .finally(() => setFilling(""));
           }}

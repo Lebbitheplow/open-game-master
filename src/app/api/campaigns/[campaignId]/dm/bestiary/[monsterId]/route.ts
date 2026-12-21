@@ -8,6 +8,10 @@ import {
   historyFrom,
   updateHomebrewMonster,
 } from "@/lib/bestiary/homebrew-monsters";
+import { markHomebrewEditor } from "@/lib/db/homebrew";
+import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
+import { getUserById } from "@/lib/db/users";
+import { staleSave, staleSaveMessage } from "@/lib/workshop/save-conflict-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,6 +21,12 @@ export const dynamic = "force-dynamic";
 // PATCH takes the WHOLE block, not a patch of it. A stat block is one thing
 // a person is looking at, and half-saving it is how an armour class and a
 // challenge rating end up describing different monsters.
+//
+// The monster is on the shelf of whoever the campaign path names as its
+// keeper: a co-author of a shared workshop works on its owner's
+// (src/lib/db/workshop-coauthors.ts shelfOwnerFor), everyone else on their
+// own. A save carries `base`, the updatedAt its editor opened; one made over
+// a newer save by someone else is refused with that save, to compare.
 
 const patchSchema = z.object({
   draft: z.unknown(),
@@ -28,6 +38,7 @@ const patchSchema = z.object({
   // The credit and a model's part (src/lib/provenance/provenance-logic.ts).
   // Left out, the stored provenance stays; sent, its origin still does.
   provenance: z.unknown().optional(),
+  base: z.string().max(40).optional(),
 });
 
 export async function GET(
@@ -39,9 +50,9 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  const monster = getHomebrewMonster(context.user.id, monsterId);
+  const monster = getHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), monsterId);
   return monster
-    ? Response.json({ monster })
+    ? Response.json({ monster: { ...monster, ...(monster.updatedBy ? { updatedByName: getUserById(monster.updatedBy)?.username ?? "Someone" } : {}) } })
     : Response.json({ error: "No such monster." }, { status: 404 });
 }
 
@@ -58,20 +69,27 @@ export async function PATCH(
   if (!parsed.success) {
     return Response.json({ error: "That is not a stat block." }, { status: 400 });
   }
+  const shelf = shelfOwnerFor(campaignId, context.user.id);
+  const current = getHomebrewMonster(shelf, monsterId);
+  if (current && staleSave(parsed.data.base, current, context.user.id)) {
+    const name = getUserById(current.updatedBy ?? "")?.username ?? "Someone";
+    return Response.json({ error: staleSaveMessage(name), conflict: { monster: current, savedBy: name, savedAt: current.updatedAt } }, { status: 409 });
+  }
   const checked = checkMonsterDraft(parsed.data.draft);
   if ("error" in checked) {
     return Response.json({ error: checked.error }, { status: 400 });
   }
   const monster = updateHomebrewMonster(
-    context.user.id,
+    shelf,
     monsterId,
     checked.draft,
     parsed.data.desc,
     historyFrom(parsed.data),
     readProvenance(parsed.data.provenance),
   );
+  if (monster) markHomebrewEditor(monster.id, context.user.id);
   return monster
-    ? Response.json({ monster })
+    ? Response.json({ monster: { ...monster, updatedBy: context.user.id, updatedByName: context.user.username } })
     : Response.json({ error: "No such monster." }, { status: 404 });
 }
 
@@ -87,7 +105,7 @@ export async function DELETE(
     return context;
   }
   const purge = new URL(request.url).searchParams.get("purge") === "1";
-  return deleteHomebrewMonster(context.user.id, monsterId, { purge })
+  return deleteHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), monsterId, { purge })
     ? Response.json({ ok: true })
     : Response.json({ error: "No such monster." }, { status: 404 });
 }

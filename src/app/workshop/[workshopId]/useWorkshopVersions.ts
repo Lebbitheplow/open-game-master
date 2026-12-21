@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { RECORD_KINDS, type RecordKind } from "@/lib/workshop/record-events-kinds";
+import { emitEditingChange, type EditingChange } from "@/app/workshop/coauthors/share-context";
 
 // The workshop listening for changes to its records (audit finding WF-21),
 // on the campaign event stream every table page already uses: a workshop is
@@ -72,6 +73,16 @@ export function useWorkshopVersions(workshopId: string): RecordVersions {
       }
     });
     for (const [type, kinds] of Object.entries(TABLE_EVENTS)) source.addEventListener(type, () => bump(kinds));
+    // Who holds which entry open in a shared workshop, for the editors'
+    // turn-taking (src/app/workshop/coauthors/useEditingHold.ts).
+    source.addEventListener("editing_changed", (event) => {
+      try {
+        const change = JSON.parse((event as MessageEvent<string>).data) as EditingChange;
+        if (typeof change?.kind === "string" && typeof change.recordId === "string") emitEditingChange(change);
+      } catch {
+        // A change that cannot be read is caught up by the editor's next beat.
+      }
+    });
     return () => {
       source.close();
       if (timer.current) clearTimeout(timer.current);

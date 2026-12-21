@@ -8,6 +8,8 @@ import {
 import { normalizeTargetParty, type TargetParty } from "@/lib/workshop/kind";
 import type { CampaignSummary } from "@/lib/campaign-types";
 import type { GameSettings } from "@/lib/schemas/game-settings";
+import { roleInWorkshop, sharedWorkshopIds } from "@/lib/db/workshop-coauthors";
+import type { WorkshopRole } from "@/lib/workshop/coauthors-logic";
 
 // The DB rim for workshops. Thin on purpose: a workshop is a campaigns row
 // (docs/workshop-plan.md section 1), so everything a workshop CONTAINS is
@@ -53,8 +55,10 @@ export function createWorkshop(
 }
 
 // Workshops a user owns. Unlike campaigns this does not join
-// campaign_members: a workshop is one person's prep space, and sharing it is
-// Phase 10's job (export a file), not an invite code.
+// campaign_members: a workshop is one person's prep space. A workshop shared
+// with them as a co-author is listed by listSharedWorkshops, apart, so the
+// import pickers and the Share tools that read this list keep offering only
+// what is the user's own.
 export function listWorkshopsForUser(userId: string): CampaignSummary[] {
   const rows = getDatabase()
     .prepare(
@@ -68,6 +72,14 @@ export function listWorkshopsForUser(userId: string): CampaignSummary[] {
     .filter((campaign): campaign is Campaign => Boolean(campaign));
 }
 
+// The workshops other people invited this user to co-author, which they
+// accepted (src/lib/db/workshop-coauthors.ts).
+export function listSharedWorkshops(userId: string): Campaign[] {
+  return sharedWorkshopIds(userId)
+    .map((id) => getCampaignForUser(id, userId))
+    .filter((campaign): campaign is Campaign => Boolean(campaign && campaign.kind === "workshop"));
+}
+
 // Membership plus ownership plus kind, in one call, so a route cannot
 // accidentally accept a campaign id where it meant a workshop id.
 export function getWorkshopForUser(workshopId: string, userId: string): Campaign | null {
@@ -76,6 +88,20 @@ export function getWorkshopForUser(workshopId: string, userId: string): Campaign
     return null;
   }
   return campaign;
+}
+
+// The workshop for whoever may edit it: its owner or an active co-author,
+// with which of the two they are. A route that changes what is IN the
+// workshop asks this; one that changes who has it (delete, co-authors, a
+// shared workshop it draws on) asks getWorkshopForUser, which admits the
+// owner alone (rules: src/lib/workshop/coauthors-logic.ts).
+export function getWorkshopForEditor(workshopId: string, userId: string): (Campaign & { access: WorkshopRole }) | null {
+  const campaign = getCampaignForUser(workshopId, userId);
+  if (!campaign || campaign.kind !== "workshop") {
+    return null;
+  }
+  const access = roleInWorkshop(workshopId, userId);
+  return access ? { ...campaign, access } : null;
 }
 
 export function renameWorkshop(workshopId: string, title: string, description: string) {

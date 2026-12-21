@@ -32,6 +32,8 @@ export type HomebrewMonster = {
   readout: MonsterReadout;
   summary: string;
   updatedAt: string;
+  // Who saved it last, in a shared workshop (src/lib/db/workshop-coauthors.ts).
+  updatedBy?: string;
   // What it was copied from, and the adjustments on it, where it has any.
   origin?: MonsterOrigin;
   adjust?: AdjustRecipe;
@@ -79,6 +81,7 @@ function hydrate(entry: HomebrewEntry): HomebrewMonster {
     readout: readMonster(draft),
     summary: describeMonster(draft),
     updatedAt: entry.updatedAt,
+    ...(entry.updatedBy ? { updatedBy: entry.updatedBy } : {}),
     ...(origin ? { origin, adjust: normalizeRecipe(entry.data.adjust) } : {}),
     ...(provenance ? { provenance } : {}),
     ...(aiDraftedOf(entry.data) ? { aiDrafted: true } : {}),

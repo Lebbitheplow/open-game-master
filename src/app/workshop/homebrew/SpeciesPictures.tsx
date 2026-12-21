@@ -14,6 +14,7 @@ import {
   type SpeciesPictures as Pictures,
 } from "@/lib/homebrew/species-pictures-logic";
 import { useT } from "@/lib/locale";
+import { shelfQuery, useWorkshopShare } from "@/app/workshop/coauthors/share-context";
 import { ui } from "@/lib/ui";
 import { offersImages, useCapabilities } from "@/lib/use-capabilities";
 import { variantUrl } from "@/lib/image-variant-url";
@@ -33,8 +34,8 @@ import { variantUrl } from "@/lib/image-variant-url";
 type Painting = Partial<Record<SpeciesLook, string | null>>;
 type Answer = { pictures?: Pictures; painting?: Painting };
 
-async function readPictures(entryId: string): Promise<Answer | null> {
-  const answer = await fetch(`/api/homebrew/${entryId}/pictures`).catch(() => null);
+async function readPictures(entryId: string, scoped: string): Promise<Answer | null> {
+  const answer = await fetch(`/api/homebrew/${entryId}/pictures${scoped}`).catch(() => null);
   return answer?.ok ? ((await answer.json().catch(() => null)) as Answer | null) : null;
 }
 
@@ -61,6 +62,9 @@ export function SpeciesPictures({
   onStored: () => void;
 }) {
   const t = useT();
+  // From inside a shared workshop, its owner's shelf (share-context.tsx).
+  const share = useWorkshopShare();
+  const scoped = share ? shelfQuery(share.workshopId) : "";
   const paints = offersImages(useCapabilities());
   const pictures = readSpeciesPictures(data.pictures);
   const [cropping, setCropping] = useState<SpeciesLook | null>(null);
@@ -115,22 +119,22 @@ export function SpeciesPictures({
   useEffect(() => {
     if (!entryId) return;
     let live = true;
-    void readPictures(entryId).then((body) => {
+    void readPictures(entryId, scoped).then((body) => {
       if (live) apply(body);
     });
     return () => {
       live = false;
     };
-  }, [entryId, apply]);
+  }, [entryId, apply, scoped]);
 
   const pending = SPECIES_LOOKS.some((look) => painting[look] === "queued" || painting[look] === "generating");
   useEffect(() => {
     if (!pending || !entryId) return;
     const timer = window.setInterval(() => {
-      void readPictures(entryId).then(apply);
+      void readPictures(entryId, scoped).then(apply);
     }, POLL_MS);
     return () => window.clearInterval(timer);
-  }, [pending, entryId, apply]);
+  }, [pending, entryId, apply, scoped]);
 
   async function store(look: SpeciesLook, url: string | null) {
     setError("");
@@ -143,7 +147,7 @@ export function SpeciesPictures({
     }
     setBusyLook(look);
     try {
-      const answer = await fetch(`/api/homebrew/${entryId}/pictures`, {
+      const answer = await fetch(`/api/homebrew/${entryId}/pictures${scoped}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ look, url }),
@@ -169,7 +173,7 @@ export function SpeciesPictures({
         setError(t("Name the species and keep it first: the painter reads the species as it is kept."));
         return;
       }
-      const answer = await fetch(`/api/homebrew/${id}/pictures`, {
+      const answer = await fetch(`/api/homebrew/${id}/pictures${scoped}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ look, ...(campaignId ? { campaignId } : {}) }),

@@ -1,5 +1,7 @@
 import { currentUser, unauthorized } from "@/lib/auth";
-import { createHomebrew, listHomebrew } from "@/lib/db/homebrew";
+import { createHomebrew, listHomebrew, markHomebrewEditor } from "@/lib/db/homebrew";
+import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
+import { getUserById } from "@/lib/db/users";
 import { normalizeHomebrewForSave } from "@/lib/homebrew/species-choice-server";
 import { spellFactsFor } from "@/lib/characters/catalog";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
@@ -19,6 +21,11 @@ export const dynamic = "force-dynamic";
 // normalized per kind (src/lib/homebrew/gear.ts), so a weapon whose damage
 // the dice engine cannot roll is refused here, where a person can fix it,
 // rather than mid-fight.
+//
+// ?workshop=<id> asks from inside a workshop: a co-author of that workshop
+// reads and writes its owner's shelf, which is the workshop's Homebrew
+// (src/lib/db/workshop-coauthors.ts shelfOwnerFor). Anyone else, and any
+// request without it, keeps their own.
 
 export async function GET(request: Request) {
   const user = await currentUser();
@@ -31,7 +38,17 @@ export async function GET(request: Request) {
     : undefined;
   // ?archived=1: the forgotten entries, for the shelf's Forgotten view.
   const archived = new URL(request.url).searchParams.get("archived") === "1";
-  return Response.json({ entries: listHomebrew(user.id, kind, archived ? { archived: "only" } : {}) });
+  const shelf = shelfOwnerFor(new URL(request.url).searchParams.get("workshop"), user.id);
+  // Who saved each entry last, by name, for a shared workshop's list.
+  const names = new Map<string, string>();
+  const nameOf = (id: string) => {
+    if (!names.has(id)) names.set(id, getUserById(id)?.username ?? "Someone");
+    return names.get(id)!;
+  };
+  const entries = listHomebrew(shelf, kind, archived ? { archived: "only" } : {}).map((entry) =>
+    entry.updatedBy ? { ...entry, updatedByName: nameOf(entry.updatedBy) } : entry,
+  );
+  return Response.json({ entries });
 }
 
 export async function POST(request: Request) {
@@ -65,13 +82,16 @@ export async function POST(request: Request) {
     const own = Object.entries(readSpeciesPictures(parsed.data.data.pictures)).filter(([, url]) => mayReadMedia(user, url));
     parsed.data.data.pictures = own.length ? Object.fromEntries(own) : undefined;
   }
-  const normalized = normalizeHomebrewForSave(parsed.data.kind, parsed.data.data, parsed.data.name, (spell) => spellFactsFor(spell, user.id));
+  const shelf = shelfOwnerFor(new URL(request.url).searchParams.get("workshop"), user.id);
+  const normalized = normalizeHomebrewForSave(parsed.data.kind, parsed.data.data, parsed.data.name, (spell) => spellFactsFor(spell, shelf));
   if ("error" in normalized) {
     return Response.json({ error: normalized.error }, { status: 400 });
   }
   // Where it came from: what the maker declared (an import, a duplicate's
   // inherited chain), a catalog copy's source, else made here.
-  const entry = createHomebrew(user.id, { ...parsed.data, data: normalized.data }, { provenance: provenanceForCreate(normalized.data) });
+  const made = createHomebrew(shelf, { ...parsed.data, data: normalized.data }, { provenance: provenanceForCreate(normalized.data) });
+  markHomebrewEditor(made.id, user.id);
+  const entry = { ...made, updatedBy: user.id };
   forgetTableFeats();
   forgetTableHazards();
   return Response.json({ entry }, { status: 201 });

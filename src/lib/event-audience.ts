@@ -161,6 +161,14 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   story_clues_updated: { kind: "dm", right: "secretStory" },
   story_clocks_updated: { kind: "dm", right: "secretStory" },
   story_clock_filled: { kind: "dm", right: "secretStory" },
+  // Who holds which entry of a shared workshop open in an editor
+  // (src/lib/workshop/editing-claims.ts): a name and a record id, for the
+  // workshop's editors alone, like records_changed.
+  editing_changed: { kind: "dm", right: "secretStory" },
+  // A campaign's proposals from a session that ended are ready to review
+  // (src/lib/dm/session-proposals.ts). Only the count travels, to the seats
+  // that curate the world, as world_updated does.
+  world_proposals_ready: { kind: "dm", right: "secretStory" },
   pins_updated: TABLE,
   npc_updated: TABLE,
   location_updated: TABLE,

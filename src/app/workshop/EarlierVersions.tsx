@@ -23,6 +23,8 @@ export type EntryVersion = {
   name: string;
   savedAt: string;
   summary: string;
+  // Who made it, in a shared workshop; absent for one older than co-authors.
+  savedBy?: { userId: string; username: string } | null;
   data?: Record<string, unknown>;
   monster?: { draft: MonsterDraft; desc: string; origin?: MonsterOrigin; adjust?: AdjustRecipe };
 };
@@ -32,14 +34,27 @@ export type EntryVersion = {
 // Without it, `entryId` is a homebrew entry, as it always was.
 export type VersionedRecord = { campaignId: string; kind: "lore" | "world" | "encounter" | "card"; id: string };
 
-export function EarlierVersions({ entryId, savedAt, onOpen, record }: { entryId?: string; savedAt?: string; onOpen: (version: EntryVersion) => void; record?: VersionedRecord }) {
+export function EarlierVersions({
+  entryId,
+  savedAt,
+  onOpen,
+  record,
+  workshopId,
+}: {
+  entryId?: string;
+  savedAt?: string;
+  onOpen: (version: EntryVersion) => void;
+  record?: VersionedRecord;
+  // From inside a shared workshop: its owner's shelf (share-context.tsx).
+  workshopId?: string;
+}) {
   const t = useT();
   const locale = useLocale();
   const capabilities = useCapabilities();
   const offered = hostOffers(capabilities, record ? "recordVersions" : "homebrewVersions");
   const source = record
     ? `/api/campaigns/${record.campaignId}/versions?kind=${record.kind}&id=${encodeURIComponent(record.id)}`
-    : `/api/homebrew/${entryId}/versions`;
+    : `/api/homebrew/${entryId}/versions${workshopId ? `?workshop=${encodeURIComponent(workshopId)}` : ""}`;
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -94,7 +109,8 @@ export function EarlierVersions({ entryId, savedAt, onOpen, record }: { entryId?
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-stone-200">{version.name}</span>
                       <span className="block truncate text-stone-500">
-                        {when.format(new Date(version.savedAt))} · {version.summary}
+                        {when.format(new Date(version.savedAt))}
+                        {version.savedBy ? ` · ${t("by {name}", { name: version.savedBy.username })}` : ""} · {version.summary}
                       </span>
                     </span>
                     <button

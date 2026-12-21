@@ -4161,6 +4161,35 @@ for (const viewport of ["desktop", "phone"]) {
   weekly[viewport] = { id: table.id, title: `The Weekly Road (${viewport})`, rider: rider.id };
 }
 
+// A table whose first session ended (the coauthors-proposals scenario): its
+// World tab's From play lists what the session proposes for the world. The
+// seeded server has no text model, so the list is the names the session
+// said that the world does not have yet, each with its line.
+const { endSession: endSeededSession } = await import("../../src/lib/dm/session-hold.ts");
+const fromPlay = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `The Drowned Bell (${viewport})`,
+    description: "A harbour town where the party spent one evening.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 2,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false },
+  });
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+  for (const content of [
+    "Rain lashes the docks. A hooded woman named Sela Marrow waits by the bell tower.",
+    "Sela Marrow says she serves the Order of the Gilded Gate, and that the harbour master owes her a debt.",
+    "She presses a brass key into your hand: the Tidewarden's Key.",
+  ]) {
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
+  }
+  endSeededSession(table.id, { id: world.owner.id, username: world.owner.username });
+  fromPlay[viewport] = { id: table.id, title: `The Drowned Bell (${viewport})` };
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5588,6 +5617,7 @@ const ids = {
   itemTables,
   bench2,
   weekly,
+  fromPlay,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -5740,6 +5770,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(conduct).map(([viewport, table]) => [table.id, `${CONDUCT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(farScout).map(([viewport, table]) => [table.id, `${FAR_SCOUT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.values(weekly).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(fromPlay).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),

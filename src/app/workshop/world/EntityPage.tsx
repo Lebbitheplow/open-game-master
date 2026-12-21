@@ -23,6 +23,9 @@ import { LinkEditor } from "./LinkEditor";
 import { EntityAvatar, SHELF_SYSTEMS, TypeChip, typeOf } from "./world-ui";
 import { PaintPanel, usePaintJobs } from "./PaintJobs";
 import { useT } from "@/lib/locale";
+import { useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
+import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
 
 // One entry, read: its picture and names, what the table plays with, its
 // article with every other entry it names linked, its type's fields, its
@@ -80,6 +83,11 @@ export function EntityPage({
   const { doc, entities } = world;
   const t = useT();
   const [editing, setEditing] = useState(false);
+  // In a shared workshop: one author edits an entry at a time
+  // (useEditingHold.ts), and the page says who saved it last.
+  const share = useWorkshopShare();
+  const hold = useEditingHold("world", entity.ref, editing);
+  const lastEdit = share?.shared ? world.edits?.[entity.ref] : undefined;
   // Paint's jobs for this entry, kept on the server (PaintJobs.tsx): a
   // picture on its way, waiting for a decision or failed is still there
   // after a reload.
@@ -119,6 +127,9 @@ export function EntityPage({
 
   if (editing) {
     return (
+      <div className="flex flex-col gap-3">
+      <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
+      <fieldset disabled={hold.locked} className="contents">
       <EntityEditor
         campaignId={campaignId}
         doc={doc}
@@ -139,6 +150,8 @@ export function EntityPage({
           return outcome;
         }}
       />
+      </fieldset>
+      </div>
     );
   }
 
@@ -205,6 +218,7 @@ export function EntityPage({
           {entity.aliases.length ? <p className="text-xs text-stone-400">{t("Also called {list}", { list: entity.aliases.join(", ") })}</p> : null}
           {folders.length ? <p className="text-[11px] text-stone-500">{folders.map((folder) => folder.name).join(" / ")}</p> : null}
           {lifeLine ? <p className="text-xs text-stone-400">{lifeLine}</p> : null}
+          {lastEdit ? <LastEdited name={lastEdit.username} at={lastEdit.at} /> : null}
         </div>
         <div className="flex basis-full flex-wrap gap-1.5 @lg:basis-auto">
           <KitButton tone="small" onClick={() => setEditing(true)} data-tour="world-edit">

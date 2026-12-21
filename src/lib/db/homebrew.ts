@@ -27,6 +27,10 @@ export type HomebrewEntry = {
   // When its author forgot it, or null. A forgotten entry is off the shelf
   // and out of every picker; what already carries it keeps its rules.
   archivedAt: string | null;
+  // Who saved it last, when a co-author of a shared workshop did or the
+  // owner did since co-authors could (src/lib/db/workshop-coauthors.ts);
+  // absent for an entry saved before.
+  updatedBy?: string | null;
 };
 
 type HomebrewRow = {
@@ -39,6 +43,7 @@ type HomebrewRow = {
   created_at: string;
   updated_at: string;
   archived_at?: string | null;
+  updated_by?: string | null;
 };
 
 function mapEntry(row: HomebrewRow): HomebrewEntry {
@@ -53,7 +58,14 @@ function mapEntry(row: HomebrewRow): HomebrewEntry {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     archivedAt: row.archived_at ?? null,
+    ...(row.updated_by ? { updatedBy: row.updated_by } : {}),
   };
+}
+
+// Records who made a save, after it: the shelf's owner, or a co-author of a
+// workshop that reads this shelf (src/lib/db/workshop-coauthors.ts).
+export function markHomebrewEditor(id: string, userId: string): void {
+  getDatabase().prepare(`UPDATE homebrew_entries SET updated_by = ? WHERE id = ?`).run(userId, id);
 }
 
 // A copy of a catalog item took the catalog's weight, and packs built before
@@ -331,20 +343,38 @@ export function tableItemEntry(campaignId: string, name: string): HomebrewEntry 
 // Whose workshop counts at a table: whoever runs it. The owner made the
 // campaign and the DM seats referee it; a player's own entries are theirs to
 // write and the table's to admit, which a DM does by keeping the entry.
+//
+// A test fight's table (kind 'playtest', src/lib/workshop/test-fight.ts)
+// plays the workshop it tests, so its authors are that workshop's: a
+// co-author who opens the test owns the table, but the creatures, items and
+// spells it fields are the workshop's shelf, the same ones the workshop's
+// editors and the fight simulator read, never the co-author's own.
+type SeatRow = { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null };
+
 export function tableAuthors(campaignId: string): string[] {
-  const row = getDatabase()
+  const db = getDatabase();
+  const row = db
     .prepare(
-      `SELECT owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
+      `SELECT kind, owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
     )
-    .get(campaignId) as
-    | { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null }
-    | undefined;
+    .get(campaignId) as (SeatRow & { kind: string | null }) | undefined;
   if (!row) {
     return [];
   }
+  const tested =
+    row.kind === "playtest"
+      ? (db
+          .prepare(
+            `SELECT w.owner_user_id, w.human_dm_user_id, w.assistant_dm_user_id
+               FROM campaign_workshops cw JOIN campaigns w ON w.id = cw.workshop_id AND w.kind = 'workshop'
+              WHERE cw.campaign_id = ? LIMIT 1`,
+          )
+          .get(campaignId) as SeatRow | undefined)
+      : undefined;
+  const seats = tested ?? row;
   return [
     ...new Set(
-      [row.owner_user_id, row.human_dm_user_id, row.assistant_dm_user_id].filter(
+      [seats.owner_user_id, seats.human_dm_user_id, seats.assistant_dm_user_id].filter(
         (id): id is string => Boolean(id),
       ),
     ),

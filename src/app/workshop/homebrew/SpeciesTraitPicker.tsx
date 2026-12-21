@@ -11,6 +11,7 @@ import { searchNamed, textKey } from "@/lib/language/text-logic";
 import { contentName } from "@/lib/content/names";
 import type { ContentReading } from "@/lib/content/published-reading-logic";
 import { useT } from "@/lib/locale";
+import { scopeQuery, useContentScope } from "@/lib/content-scope";
 
 // "Add a published trait": a search over every trait the catalog's species
 // print (the content pack's, or with none the bundled SRD's, and the DM's
@@ -26,6 +27,8 @@ export function SpeciesTraitPicker({ traits, onChange }: { traits: string; onCha
 
 function TraitPicker({ traits, onChange }: { traits: string; onChange: (traits: string) => void }) {
   const t = useT();
+  // The species a shared workshop holds are its owner's (src/lib/content-scope.tsx).
+  const scope = useContentScope();
   const [rows, setRows] = useState<Row[]>([]);
   const [catalog, setCatalog] = useState<PublishedTrait[] | null>(null);
   const [loading, setLoading] = useState(false);
@@ -50,7 +53,7 @@ function TraitPicker({ traits, onChange }: { traits: string; onChange: (traits: 
     if (catalog || loading) return;
     setLoading(true);
     setFailed(false);
-    fetch("/api/content/races?mechanics=1&reading=1&limit=500", { headers: { "X-Odm-Locale": t.locale } })
+    fetch(`/api/content/races?mechanics=1&reading=1&limit=500${scopeQuery(scope, "&")}`, { headers: { "X-Odm-Locale": t.locale } })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
       .then((data: { results?: Row[] }) => {
         setRows(data.results ?? []);

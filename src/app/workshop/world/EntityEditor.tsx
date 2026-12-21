@@ -101,6 +101,8 @@ export function EntityEditor({
   const [opened, setOpened] = useState(() => editableOf(doc, entity));
   const [draft, setDraft] = useState<Draft>(() => draftOf(opened));
   const [conflicts, setConflicts] = useState<EntryConflict[]>([]);
+  // Who made the save this one clashed with, in a shared workshop.
+  const [clashedWith, setClashedWith] = useState("");
   const clashRef = useRef<HTMLDivElement>(null);
   // Set by a clash until the next save: the notice says what the error
   // would, and stays quiet once its fields are settled.
@@ -156,6 +158,7 @@ export function EntityEditor({
     setDraft(draftOf(rebase(opened, theirs, mine)));
     setOpened(theirs);
     setConflicts(outcome.conflicts);
+    setClashedWith(outcome.savedBy ?? "");
     setRebased(true);
   }
 
@@ -209,7 +212,11 @@ export function EntityEditor({
     >
       {conflicts.length ? (
         <div className="flex flex-col gap-2 rounded-lg border border-amber-700/50 bg-amber-950/30 p-3 text-sm text-amber-100" role="alert" data-testid="entry-conflicts" ref={clashRef} tabIndex={-1}>
-          <p>{t("Another author saved this entry while you had it open. Their other changes are now in the form. These fields clash with yours:")}</p>
+          <p>
+            {clashedWith
+              ? t("{name} saved this entry while you had it open. Their other changes are now in the form. These fields clash with yours:", { name: clashedWith })
+              : t("Another author saved this entry while you had it open. Their other changes are now in the form. These fields clash with yours:")}
+          </p>
           <ul className="flex flex-col gap-1.5">
             {conflicts.map((conflict) => (
               <li key={conflict.key} className="flex flex-wrap items-center gap-2">
@@ -222,7 +229,12 @@ export function EntityEditor({
               </li>
             ))}
           </ul>
-          <p className="text-xs text-amber-200/80">{t("Save keeps yours for any field you leave as it is.")}</p>
+          <div className="flex flex-wrap items-center gap-2">
+            <KitButton tone="small" onClick={() => conflicts.forEach((conflict) => takeTheirs(conflict))} data-testid="use-all-theirs">
+              {t("Use all of theirs")}
+            </KitButton>
+            <p className="text-xs text-amber-200/80">{t("Save keeps yours for any field you leave as it is.")}</p>
+          </div>
         </div>
       ) : null}
       {kept.length || filled.length ? (
