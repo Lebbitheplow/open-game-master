@@ -130,7 +130,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
       playedAt,
       attendees,
       keepAudio: body.keepAudio,
-      files: [{ name, stored: "upload.bin", bytes: body.bytes, track: "", seconds: null }],
+      files: [{ name, stored: "upload-original", bytes: body.bytes, track: "", seconds: null }],
     });
     return Response.json({ upload: uploadView(campaign, upload) }, { status: 201 });
   }
