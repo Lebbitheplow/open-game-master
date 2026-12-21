@@ -74,6 +74,13 @@ export default {
       return editor;
     };
 
+    // An item kept before the first visit: in the apps, opening the route
+    // already showing does not remount it, so a row made later never shows.
+    const ringName = `Ward Ring ${stamp}`;
+    const ring = await api.post(`${base}/api/homebrew`, {
+      data: { kind: "item", name: ringName, data: { desc: "A plain band.", itemKind: "magic_item", rarity: "common", requiresAttunement: false, effects: [{ kind: "ac_bonus", amount: 2 }, { kind: "save_bonus", amount: 2 }, { kind: "resistance", types: ["fire", "cold"] }] } },
+    });
+    check(ring.status() === 201, `the ring kept (${ring.status()})`);
     // ---- the balance advisor: a spell ----
     await t.open(`/workshop/${workshopId}?system=homebrew`);
     const spell = await editorFor("Spells");
@@ -102,13 +109,7 @@ export default {
     await t.shot("feat-balance");
     await closeDialogs();
 
-    // ---- an item, kept through the API and opened from its row ----
-    const ringName = `Ward Ring ${stamp}`;
-    const ring = await api.post(`${base}/api/homebrew`, {
-      data: { kind: "item", name: ringName, data: { desc: "A plain band.", itemKind: "magic_item", rarity: "common", requiresAttunement: false, effects: [{ kind: "ac_bonus", amount: 2 }, { kind: "save_bonus", amount: 2 }, { kind: "resistance", types: ["fire", "cold"] }] } },
-    });
-    check(ring.status() === 201, `the ring kept (${ring.status()})`);
-    await t.open(`/workshop/${workshopId}?system=homebrew`);
+    // ---- an item, opened from its row ----
     const kinds = page.locator(`${root}[data-tour="homebrew-kinds"]`).locator("visible=true").first();
     await eventually(() => kinds.isVisible(), { timeoutMs: 30_000, label: "the kinds of homebrew" });
     await t.tap(kinds.getByRole("radio", { name: /^Items/ }));
