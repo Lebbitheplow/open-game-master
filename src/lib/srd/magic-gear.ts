@@ -322,8 +322,9 @@ function ownGearDef(item: RowItem & { gear?: unknown }): GearDef | null {
   return gearDefFor(item);
 }
 
-// Two weapon rider blocks as one: a later bonus replaces an earlier one (a
-// +1 blade grown into a +2), dice and saves on a hit add up. A growing item's
+// Two weapon rider blocks as one: the greater bonus holds (a +1 blade grown
+// into a +2 is +2, and a +1 rune on a +2 sword leaves it +2, as magic
+// bonuses of one kind do not stack), dice and saves on a hit add up. A growing item's
 // stages and an item's enhancements fold their riders in with it
 // (src/lib/homebrew/item-growth.ts, enhancement-data.ts).
 export function mergeWeaponRiders(base: WeaponRiders | undefined, added: WeaponRiders): WeaponRiders {

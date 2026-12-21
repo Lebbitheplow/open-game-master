@@ -62,7 +62,7 @@ assert.equal(atOne.def.charges.max, 4);
 assert.deepEqual(atOne.def.base, { kind: "weapon", name: "Longsword" });
 assert.equal(atOne.magic.effects.length, 2, "the stage's effect joins the item's own");
 const atTwo = grownGear(base, growth, 10, true);
-assert.equal(atTwo.def.weapon.bonus, 2, "a later bonus replaces an earlier one");
+assert.equal(atTwo.def.weapon.bonus, 2, "the greater bonus of the stages holds");
 assert.deepEqual(atTwo.def.weapon.extra, [{ dice: "1d6", type: "fire" }], "the dice of an earlier stage stay");
 assert.equal(atTwo.looks, "magic-staff");
 
