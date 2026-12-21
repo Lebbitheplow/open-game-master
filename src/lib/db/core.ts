@@ -1309,6 +1309,35 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_roll_tables_campaign
       ON roll_tables(campaign_id, name);
 
+    -- The totals the dice engine rolled for [[1d6]] written into a text at a
+    -- table (src/lib/db/inline-rolls.ts), so the storyteller and the GM read
+    -- the same number until the text changes. subject names the text
+    -- ("lore:<id>"); text_print is the wording the totals were rolled for.
+    CREATE TABLE IF NOT EXISTS inline_rolls (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      subject TEXT NOT NULL,
+      text_print TEXT NOT NULL,
+      totals_json TEXT NOT NULL DEFAULT '{}',
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, subject)
+    );
+
+    -- A GM's own starters (src/lib/db/user-starters.ts): a shop, fight,
+    -- table, person or place they made, saved to start the next one from.
+    -- starter_json has the shape of a ready-made one of its kind.
+    CREATE TABLE IF NOT EXISTS user_starters (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      name TEXT NOT NULL,
+      starter_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_user_starters_user
+      ON user_starters(user_id, kind);
+
     -- Visual themes a player made (docs/custom-themes.md): a workshop's own,
     -- or the copy a campaign took when its table put one on. The definition
     -- names a built-in theme and what was changed from it: two colours and

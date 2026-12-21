@@ -1,6 +1,7 @@
 "use client";
 
-import { InlineDiceText } from "@/components/InlineDiceText";
+import { Markdown } from "@/components/ui/Markdown";
+import { rollExpression } from "@/lib/dice";
 import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
 import { dieForTable, parseRollTable, tableGaps } from "@/lib/dm/roll-table-logic";
 import { useT } from "@/lib/locale";
@@ -29,9 +30,10 @@ export function TableEditorNotes({ text }: { text: string }) {
           <p className="text-[11px] text-stone-500">{t("Dice in a row are rolled each time it comes up. Tap one to try it.")}</p>
           <ul className="stagger space-y-0.5">
             {rolling.map((entry, index) => (
-              <li key={`${entry.min}-${index}`}>
-                <span className="mr-1.5 font-display text-amber-300/80">{entry.min === entry.max ? entry.min : `${entry.min}-${entry.max}`}</span>
-                <InlineDiceText text={entry.text} />
+              <li key={`${entry.min}-${index}`} className="flex gap-1.5">
+                <span className="font-display text-amber-300/80">{entry.min === entry.max ? entry.min : `${entry.min}-${entry.max}`}</span>
+                {/* A try in the page during prep; the table's roll is the server's. */}
+                <Markdown source={entry.text} onRoll={async (expression) => rollExpression(expression).total} className="min-w-0" />
               </li>
             ))}
           </ul>

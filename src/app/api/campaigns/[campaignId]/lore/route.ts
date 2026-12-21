@@ -1,3 +1,5 @@
+import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
+import { keptInlineTotals, loreAsRolled, loreSubject } from "@/lib/db/inline-rolls";
 import {
   isErrorResponse,
   requireStoryAuthority,
@@ -37,9 +39,19 @@ export async function GET(
   }
   const dm = steersStory(context);
   const entries = loreVisibleTo(listLoreEntries(campaignId), dm, context.user.id);
+  // At a table, [[dice]] in an entry are the engine's: the GM sees each die
+  // with the total kept for it, and a player reads the number the
+  // storyteller read (src/lib/db/inline-rolls.ts). A workshop is prep, where
+  // a tap only tries the roll, so its entries come back as written.
+  const table = context.campaign.kind !== "workshop";
   // A secret passage never crosses the wire to a player's browser.
   return Response.json({
-    entries: dm ? entries : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(entry.body) })),
+    entries: dm
+      ? entries.map((entry) => (table && hasInlineDice(entry.body) ? { ...entry, rolled: keptInlineTotals(campaignId, loreSubject(entry.id), entry.body) } : entry))
+      : entries.map((entry) => {
+          const shown = { ...entry, body: stripSecretBlocks(entry.body) };
+          return table && hasInlineDice(shown.body) ? { ...shown, body: loreAsRolled(campaignId, shown).body } : shown;
+        }),
   });
 }
 

@@ -1,3 +1,4 @@
+import { loreAsRolled } from "@/lib/db/inline-rolls";
 import type { TableLanguage } from "@/lib/schemas/game-settings";
 import { realmScope } from "@/lib/realms/realm-here";
 import { inRealm } from "@/lib/realms/realm-scope-logic";
@@ -273,9 +274,13 @@ export async function buildTurnRetrieval(
         // A long body shows the passage nearest the moment, scored against
         // the query's own terms the way search_lore's passages are.
         const passageIdf = computeIdf([query], language);
+        // Dice written into an entry ([[1d6]]) are rolled by the engine the
+        // first time it is shown and kept, so the model reads the number
+        // (src/lib/db/inline-rolls.ts). Only what is shown is rolled.
+        const rolled = (entry: WorldLoreEntry) => loreAsRolled(campaign.id, entry);
         const rendered = renderLoreBlock({
-          pinned: pinnedLore,
-          picked: selection.picked.map((pick) => ({ entry: byId.get(pick.id)!, reason: pick.reason })),
+          pinned: pinnedLore.map(rolled),
+          picked: selection.picked.map((pick) => ({ entry: rolled(byId.get(pick.id)!), reason: pick.reason })),
           held: selection.held.map((held) => ({ entry: byId.get(held.id)!, reason: held.reason, close: held.close })),
           budget: loreBudgetChars(retrievalTokens, houseRulesBlock.length),
           excerpt: (entry, max) =>
