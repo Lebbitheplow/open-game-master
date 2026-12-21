@@ -4267,6 +4267,7 @@
     "app/campaigns/[campaignId]/SceneSuggest.tsx#whole": [["parse", 1, "a draft whose label is its own words is drawn once: two shown strings compared, naming no record"]],
     "app/api/campaigns/[campaignId]/sheet/item-magic/route.ts#first": [["identity",1,"the award names one row by its place, so its one result is the row's"]],
     "components/sheet/SheetItemMagic.tsx#number": [["identity",1,"the item the GM picked to lay an enhancement on, by its place in the pack"]],
+    "app/campaigns/[campaignId]/event-log-logic.ts#fallback": [["identity",1,"a growth audit row names the items that grew; the line names the first of them"]],
     "app/workshop/homebrew/ItemGrowthFields.tsx#first": [["key",1,"a new feed row starts on the first event the item does not grow from yet"]],
     "lib/dm/recipe-craft.ts#whole": [["identity",1,"a crafter's tools by whole name through textKey"]],
     "lib/dm/recipe-craft.ts#whole-single": [["identity",4,"the work under way by its whole name and the item it goes on, through textKey"]],
