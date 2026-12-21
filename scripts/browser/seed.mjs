@@ -4151,7 +4151,6 @@ const voicesTables = {};
   const uploadsDb = await import("../../src/lib/db/session-uploads.ts");
   const voicePrints = await import("../../src/lib/db/voice-prints.ts");
   const { insertUploadLines } = await import("../../src/lib/db/voice-transcript.ts");
-  const { databaseFilePath } = await import("../../src/lib/db/core.ts");
   const { wavBytes } = await import("../../src/lib/speaker-separation/voices-logic.ts");
   const print = (axis) => Float32Array.from({ length: 8 }, (_, index) => (index === axis ? 1 : 0));
   const voiceSound = (frequency) =>
@@ -4191,7 +4190,9 @@ const voicesTables = {};
       ],
       [[-1, 10]],
     );
-    const folder = path.join(path.dirname(databaseFilePath()), "session-voices", upload.id);
+    // Beside the world.sqlite the server opens, not the seed's scratch copy,
+    // which enforce-world removes on exit.
+    const folder = path.join(out, "session-voices", upload.id);
     fs.mkdirSync(folder, { recursive: true });
     [180, 120, 260].forEach((frequency, index) => fs.writeFileSync(path.join(folder, `voice-${index + 1}.wav`), wavBytes(voiceSound(frequency))));
     voicePrints.setVoiceSamples(upload.id, [1, 2, 3], true);

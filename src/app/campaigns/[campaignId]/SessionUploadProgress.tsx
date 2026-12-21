@@ -192,12 +192,15 @@ export function SpeakerSelect({
   value,
   speakers,
   fallback,
+  unnamed,
   onChange,
 }: {
   label: string;
   value: SpeakerChoice | null;
   speakers: SpeakerChoice[];
   fallback: string;
+  /** What an unnamed pick reads; a track shows its file's name by default. */
+  unnamed?: string;
   onChange: (choice: SpeakerChoice) => void;
 }) {
   const t = useT();
@@ -210,9 +213,9 @@ export function SpeakerSelect({
         const picked = speakers.find((choice) => choiceKey(choice) === event.target.value);
         if (picked) onChange(picked.kind === "guest" ? { kind: "guest", label: fallback } : picked);
       }}
-      className={cn(ui.input, "h-10 w-auto min-w-[10rem] py-0")}
+      className={cn(ui.input, "h-10 w-auto min-w-[10rem] py-0 pr-9")}
     >
-      {!current ? <option value="">{t("Not named yet ({name})", { name: fallback })}</option> : null}
+      {!current ? <option value="">{unnamed ?? t("Not named yet ({name})", { name: fallback })}</option> : null}
       {value?.kind === "guest" ? <option value={current}>{t("Guest: {name}", { name: value.label })}</option> : null}
       {speakers.map((choice) =>
         choice.kind === "guest" && value?.kind === "guest" ? null : (

@@ -136,6 +136,7 @@ export function SessionVoices({
                   value={shown}
                   speakers={speakers}
                   fallback={t("Guest")}
+                  unnamed={t("Not named yet")}
                   onChange={(next) => void name(voice.voice, next)}
                 />
                 {isGuess ? (
