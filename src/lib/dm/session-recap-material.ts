@@ -119,6 +119,9 @@ function seatsFor(campaign: Campaign, messages: Array<{ userId: string | null }>
     if (owner) active.add(owner);
   }
   if (dmUserId) active.add(dmUserId);
+  // Nobody typed or rolled (a table that plays aloud or elsewhere and keeps
+  // its story here): the whole table was there. The job adds every seat
+  // whose character did something.
   const there = seats.filter((seat) => active.has(seat.userId));
   return { seats, attendees: there.length > (dmUserId ? 1 : 0) ? there : seats };
 }

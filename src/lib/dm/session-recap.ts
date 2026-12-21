@@ -218,9 +218,13 @@ function stillWanted(job: Job): boolean {
   return row?.status === "writing" || row?.status === "queued";
 }
 
-function progress(job: Job, value: RecapProgress): void {
+// The step under way, said to the table; false once the job is no longer
+// wanted (stopped or deleted), and then nothing more is written.
+function step(job: Job, value: RecapProgress): boolean {
+  if (!stillWanted(job)) return false;
   setRecapStatus(job.campaignId, job.number, { status: "writing", progress: value });
   publishEphemeral(job.campaignId, "session_recap_progress", { number: job.number, ...value });
+  return true;
 }
 
 async function modelReady(campaign: Campaign): Promise<boolean> {
@@ -250,10 +254,25 @@ async function runJob(job: Job): Promise<void> {
   const useModel = material.lines.length > 0 && (await modelReady(campaign));
   const window = useModel ? await utilityContextTokens(campaign.settings) : 0;
   const plan = planSession({ lines: material.lines, chapters: material.chapters, fromSeq: span.fromSeq, toSeq: span.toSeq, spanTokens: recapSpanTokens(window || 16_000) });
-  const writers = material.seats.filter((seat) => seat.characterId && material.attendees.some((entry) => entry.userId === seat.userId));
+  // A seat's own recap is written for every character who did something this
+  // session (a line, a deed, a roll, a whisper, a fact of their own); a
+  // player who sat it out reads the party's. Whoever did something was there.
+  const owned = new Map(
+    material.seats
+      .filter((seat) => seat.characterId)
+      .map((seat) => [seat.userId, { own: seatMaterial(campaign.id, seat, span, material.lines), facts: ownFactsIn(material.facts, seat.characterId, span) }]),
+  );
+  const writers = material.seats.filter((seat) => {
+    const entry = owned.get(seat.userId);
+    return entry && (entry.own.own.length || entry.own.deeds.length || entry.own.rolls.length || entry.own.whispers.length || entry.facts.length);
+  });
+  const attendees = [...material.attendees];
+  for (const seat of writers) {
+    if (!attendees.some((entry) => entry.userId === seat.userId)) attendees.push(seat);
+  }
   const total = useModel ? recapSteps(plan, writers.length) : 1;
   let done = 0;
-  progress(job, { done, total, step: "Reading the session" });
+  if (!step(job, { done, total, step: "Reading the session" })) return;
 
   const record = () =>
     recordRecap({
@@ -268,14 +287,12 @@ async function runJob(job: Job): Promise<void> {
   if (useModel) {
     const notes: string[] = [];
     for (const [index, part] of plan.spans.entries()) {
-      if (!stillWanted(job)) return;
-      progress(job, { done, total, step: plan.spans.length > 1 ? `Reading part ${index + 1} of ${plan.spans.length}` : "Reading the session" });
+      if (!step(job, { done, total, step: plan.spans.length > 1 ? `Reading part ${index + 1} of ${plan.spans.length}` : "Reading the session" })) return;
       const text = await ask(campaign, PART_SYSTEM, part.join("\n"), PART_REPLY_TOKENS, "session_recap_part");
       notes.push(text ? `Part ${index + 1}: ${text}` : `Part ${index + 1}: ${part.slice(-3).join(" ").slice(0, 600)}`);
       done += 1;
     }
-    if (!stillWanted(job)) return;
-    progress(job, { done, total, step: "Writing the recap" });
+    if (!step(job, { done, total, step: "Writing the recap" })) return;
     party = await writeParty(campaign, job.number, plan.chapterSummaries, notes, material, span, window);
     done += 1;
   }
@@ -287,11 +304,10 @@ async function runJob(job: Job): Promise<void> {
   const seatRecaps = new Map<string, SeatRecap>();
   for (const [index, seat] of writers.entries()) {
     if (!stillWanted(job)) return;
-    const own = seatMaterial(campaign.id, seat, span, material.lines);
-    const facts = ownFactsIn(material.facts, seat.characterId, span);
+    const { own, facts } = owned.get(seat.userId)!;
     let recap: SeatRecap | null = null;
     if (useModel) {
-      progress(job, { done, total, step: `Writing ${seat.characterName}'s recap (${index + 1} of ${writers.length})` });
+      if (!step(job, { done, total, step: `Writing ${seat.characterName}'s recap (${index + 1} of ${writers.length})` })) return;
       const reply = await ask(campaign, seatRecapSystem(seat.characterName), seatPrompt(seat, party, own, facts), SEAT_REPLY_TOKENS, "session_recap_seat");
       recap = reply ? parseSeatReply(reply) : null;
       done += 1;
@@ -304,7 +320,7 @@ async function runJob(job: Job): Promise<void> {
   if (!stillWanted(job)) return;
 
   const gm = gmRecap({ facts: material.facts, span, arcs: campaign.storyArc?.worldArcs ?? [], quests: listQuests(campaign.id) });
-  saveRecapText(campaign.id, job.number, { party, gm, source, attendees: material.attendees });
+  saveRecapText(campaign.id, job.number, { party, gm, source, attendees });
   const existing = new Map(listSeats(campaign.id, job.number).map((seat) => [seat.userId, seat]));
   for (const seat of material.seats) {
     saveSeat({
