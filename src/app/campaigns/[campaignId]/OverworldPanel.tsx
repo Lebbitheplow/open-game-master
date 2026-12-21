@@ -234,7 +234,7 @@ function RegionMap({
     const params = new URLSearchParams();
     if (realmView !== null) params.set("realm", realmView);
     if (viewAs) params.set("as", viewAs);
-    const query = params.size ? `?${params}` : "";
+    const query = params.toString() ? `?${params.toString()}` : "";
     fetch(`/api/campaigns/${campaignId}/overworld${query}`)
       .then((response) => {
         // A realm taken away, or hidden from players again, while it was on

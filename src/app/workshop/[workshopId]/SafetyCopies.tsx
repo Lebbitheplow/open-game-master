@@ -39,7 +39,7 @@ const COUNTED: Array<[table: string, one: string, many: string]> = [
   ["prepared_maps", "{n} battle map", "{n} battle maps"],
 ];
 
-export function SafetyCopies({ workshopId }: { workshopId: string }) {
+export function SafetyCopies({ workshopId, onRestored }: { workshopId: string; onRestored?: () => void }) {
   const t = useT();
   const locale = useLocale();
   const offered = hostOffers(useCapabilities(), "recordVersions");
@@ -88,8 +88,9 @@ export function SafetyCopies({ workshopId }: { workshopId: string }) {
         setError(payload.error ?? t("That safety copy could not be restored."));
         return;
       }
-      // Every tool of the workshop reads what it holds again.
-      window.location.reload();
+      // Every tool of the workshop mounts again and reads what it holds.
+      setOpen(false);
+      onRestored?.();
     } catch {
       setError(t("Could not reach the server. It is not known yet whether the workshop was put back; look at it before trying again."));
     } finally {
