@@ -144,6 +144,11 @@ export function MonsterRows({
                   {t("CR {cr}", { cr: crLabel(stats.cr) })}
                 </span>
                 {under && !group.title ? <VariantTag of={under} /> : null}
+                {monster.aiDrafted ? (
+                  <span className="rounded-sm border border-sky-400/30 bg-sky-400/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-sky-200" data-testid="monster-ai-drafted">
+                    {t("AI-drafted")}
+                  </span>
+                ) : null}
               </div>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-300">
                 <span className="inline-flex items-center gap-1">

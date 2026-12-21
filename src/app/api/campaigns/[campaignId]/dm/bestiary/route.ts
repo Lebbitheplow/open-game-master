@@ -147,6 +147,8 @@ const bodySchema = z.union([
     desc: z.string().trim().max(8_000).default(""),
     origin: z.unknown().optional(),
     adjust: z.unknown().optional(),
+    // Drafted by a model ("Draft a creature"): kept on the entry as a mark.
+    aiDrafted: z.boolean().optional(),
   }),
 ]);
 
@@ -221,7 +223,7 @@ export async function POST(
     return Response.json({ error: checked.error }, { status: 400 });
   }
   return Response.json(
-    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body)) },
+    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body), { aiDrafted: body.aiDrafted }) },
     { status: 201 },
   );
 }

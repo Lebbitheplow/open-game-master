@@ -16,6 +16,7 @@ import { Sheet } from "@/components/ui/Sheet";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { LinkedEntries, linkedEntries, useOpenOnArrival } from "@/app/workshop/world/WorldEntryLink";
 import { MonsterBuildControls } from "@/app/workshop/bestiary/MonsterBuildControls";
+import { CreatureDraftPanel, type DraftedCreature } from "@/app/workshop/bestiary/CreatureDraftPanel";
 import { MonsterEditor } from "@/app/workshop/bestiary/MonsterEditor";
 import { MonsterRows } from "@/app/workshop/bestiary/MonsterRows";
 import type { MonsterPast } from "@/app/workshop/bestiary/OriginBar";
@@ -28,7 +29,7 @@ import { originOf, variantName } from "@/lib/bestiary/origin-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { dropQuery } from "@/lib/navigation";
-import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 
 // The bestiary forge: build a monster, and see what it is actually worth.
 //
@@ -68,7 +69,13 @@ export function DmBestiaryPanel({
   onWorldEntry?: (ref: string) => void;
 }) {
   const t = useT();
-  const simOffer = hostOffers(useCapabilities(), "fightSimulator");
+  const capabilities = useCapabilities();
+  const simOffer = hostOffers(capabilities, "fightSimulator");
+  // "Draft a creature": a host from before it has no route for it.
+  const draftOffer = hostOffers(capabilities, "creatureDraft");
+  const [drafting, setDrafting] = useState(false);
+  // The editor holds a model's draft not kept yet: its first save marks it.
+  const [aiDraft, setAiDraft] = useState(false);
   const test = useTestFight(testFight && simOffer ? testFight.workshopId : null);
   const [testing, setTesting] = useState<Monster | null>(null);
   const [monsters, setMonsters] = useState<Monster[]>([]);
@@ -80,6 +87,10 @@ export function DmBestiaryPanel({
   const [building, setBuilding] = useState(false);
   // The tour's "unfold the builder" step.
   useTourPrepare((name) => {
+    if (name === "open-monster-draft" && draftOffer) {
+      setDrafting(true);
+      return true;
+    }
     if (name !== "open-monster-build") return;
     setBuilding(true);
     return true;
@@ -192,7 +203,8 @@ export function DmBestiaryPanel({
 
   useOpenOnArrival(openOnArrival, loaded ? monsters : null, open);
 
-  function show(id: string | null, next: { draft: MonsterDraft; desc: string; readout: MonsterReadout }, nextPast: MonsterPast) {
+  function show(id: string | null, next: { draft: MonsterDraft; desc: string; readout: MonsterReadout }, nextPast: MonsterPast, drafted = false) {
+    setAiDraft(drafted);
     setOpenId(id);
     setFresh(id === null);
     setDraft(next.draft);
@@ -306,6 +318,7 @@ export function DmBestiaryPanel({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...(fresh ? { from: "draft" } : {}),
+          ...(fresh && aiDraft ? { aiDrafted: true } : {}),
           ...past,
           draft: { name: draft.name, ...draft.stats, extraDamagePerRound: draft.extraDamagePerRound },
           desc,
@@ -322,6 +335,7 @@ export function DmBestiaryPanel({
       const saved = payload.monster;
       setOpenId(saved.id);
       setFresh(false);
+      setAiDraft(false);
       setReadout(saved.readout);
       // An edit made while the save was on its way is the author's newest
       // word, so only an untouched form takes the server's copy.
@@ -426,6 +440,21 @@ export function DmBestiaryPanel({
             </div>
           ) : null}
         </section>
+
+        {draftOffer ? (
+          <section className={`${ui.card} p-3`} data-tour="bestiary-draft">
+            <DisclosureHead open={drafting} onToggle={() => setDrafting((current) => !current)} glyph="system-bestiary" title={t("Draft a creature")} />
+            {drafting ? (
+              <div className="reveal mt-3">
+                <CreatureDraftPanel
+                  campaignId={campaignId}
+                  offersAi={offersStoryModel(capabilities)}
+                  onOpen={(drafted: DraftedCreature) => show(null, drafted, NO_PAST, drafted.drafted === "ai")}
+                />
+              </div>
+            ) : null}
+          </section>
+        ) : null}
 
         <div data-tour="bestiary-list">
           <Listed loaded={loaded} error={loadError} onRetry={() => void load()} loading={t("Opening the bestiary...")}>

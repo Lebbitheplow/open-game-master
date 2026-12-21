@@ -87,7 +87,8 @@ export function CreateChooser({
             {t("Lands in")} <span className="text-amber-200" data-testid="create-lands">{choiceLands(t, choice.id)}</span>
           </p>
           {missingModels(choice, models)
-            .filter((model) => choice.steps.some((step) => !stepUnavailable(step, models) && step.drafts === model))
+            // A step that rolls without the model is still offered, as a roll.
+            .filter((model) => choice.steps.some((step) => !stepUnavailable(step, models) && step.drafts === model && !step.rolls))
             .map((model) => (
               <p key={model} className="text-[11px] text-stone-500" data-testid="create-enable">
                 {t("Draft with AI needs {need}, and this server has none set up, so it is not offered here. The rest works the same.", { need: t(ENABLE_DRAFT_KEYS[model]) })}

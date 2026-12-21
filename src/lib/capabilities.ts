@@ -297,6 +297,10 @@ export const SERVER_FEATURES = {
   // simulator with a 404 and starts every test fresh, from a prepared fight
   // only, so the sheet shows none of the three there.
   fightSimulator: true,
+  // The bestiary's "Draft a creature" (POST .../dm/bestiary/draft): a line,
+  // a rating, a role and a place drafted by a model or rolled from the
+  // catalogue, every number from the rating.
+  creatureDraft: true,
   // The workshop as an adventure book: POST
   // /api/campaigns/[id]/dm/bundle/book and the book's typefaces under
   // /assets/fonts/book. An older host has neither, so the Share panel
