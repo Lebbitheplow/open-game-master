@@ -2,7 +2,8 @@ import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { getWorkshopForEditor } from "@/lib/db/workshops";
 import { stepClaim, workshopClaims } from "@/lib/workshop/editing-claims";
-import { CLAIM_KINDS } from "@/lib/workshop/editing-claims-logic";
+import { CLAIM_KINDS, claimKey } from "@/lib/workshop/editing-claims-logic";
+import { lastEdit } from "@/lib/db/workshop-coauthors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,5 +53,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
   const { kind, recordId, action } = parsed.data;
   const { user, workshop } = resolved;
   const step = stepClaim(workshop.id, kind, recordId, { userId: user.id, name: user.username }, action);
-  return Response.json({ ...step, mine: step.holder?.userId === user.id });
+  // Opening also says when the record was last saved, and by whom: the
+  // editor sends that time back with its save as `base`, so a save over a
+  // newer one by someone else is refused (src/lib/workshop/record-guard.ts).
+  const last = action === "open" ? lastEdit(workshop.id, claimKey(kind, recordId)) : null;
+  const saved = action === "open" ? { saved: last ? { name: last.username, at: last.at } : null } : {};
+  return Response.json({ ...step, mine: step.holder?.userId === user.id, ...saved });
 }

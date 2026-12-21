@@ -16,8 +16,11 @@ export type Holder = { userId: string; name: string; since: number };
 export const CLAIM_BEAT_MS = 20_000;
 export const CLAIM_TTL_MS = 50_000;
 
-// What can be held: a Homebrew or Bestiary entry, a WorldForge entry.
-export const CLAIM_KINDS = ["homebrew", "monster", "world"] as const;
+// What can be held: a Homebrew or Bestiary entry, a WorldForge entry (a cast
+// member, a faction and a lore entry are held as theirs, whichever editor
+// opens them), a storyboard card, a prepared fight, a roll table, a shop, a
+// battle map, and a realm's region map, each held whole.
+export const CLAIM_KINDS = ["homebrew", "monster", "world", "story", "fight", "table", "shop", "map", "region"] as const;
 export type ClaimKind = (typeof CLAIM_KINDS)[number];
 
 export const claimKey = (kind: ClaimKind, recordId: string) => `${kind}:${recordId}`;

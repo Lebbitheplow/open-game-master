@@ -5,6 +5,8 @@ import { clampReputation, normalizeFactionAttitude } from "@/lib/dm/faction-logi
 import { publishEphemeral } from "@/lib/events";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
+import { refOf } from "@/lib/worldforge/model";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,7 +20,7 @@ async function requireFaction(campaignId: string, factionId: string) {
   if (!faction || faction.campaignId !== campaignId) {
     return Response.json({ error: "Faction not found." }, { status: 404 });
   }
-  return { faction, campaign: context.campaign };
+  return { faction, campaign: context.campaign, user: context.user };
 }
 
 export async function PATCH(
@@ -30,10 +32,15 @@ export async function PATCH(
   if (found instanceof Response) {
     return found;
   }
-  const parsed = factionBodySchema.safeParse(await request.json().catch(() => ({})));
+  const { base, rest } = takeBase(await request.json().catch(() => ({})));
+  const parsed = factionBodySchema.safeParse(rest);
   if (!parsed.success) {
     return Response.json({ error: "Invalid faction." }, { status: 400 });
   }
+  // In a shared workshop: a save over another author's newer one is refused
+  // with theirs, under the key its World tab page uses (record-guard.ts).
+  const clash = recordClash(campaignId, "world", refOf("faction", factionId), base, found.user.id, () => getFaction(factionId));
+  if (clash) return clash;
   const raw = parsed.data;
   if (raw.portraitPath !== undefined && raw.portraitPath !== "" && !isUploadedImagePath(raw.portraitPath)) {
     return Response.json({ error: "Not an uploaded file." }, { status: 400 });
@@ -57,6 +64,7 @@ export async function PATCH(
     const party = getParty(campaignId);
     setParty(campaignId, { ...party, reputation: { ...party.reputation, [factionId]: clampReputation(raw.standing) } });
   }
+  recordSaved(campaignId, "world", refOf("faction", factionId), found.user.id);
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
   return Response.json({ faction: updated });
 }

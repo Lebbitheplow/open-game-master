@@ -17,7 +17,9 @@ export type HoldState = "solo" | "asking" | "mine" | "held" | "reading";
 
 type Holder = { userId: string; name: string; since: number };
 type Hold = { key: string; state: Exclude<HoldState, "solo">; holder: Holder | null };
-type Answer = { mine?: boolean; holder?: Holder | null } | null;
+// `saved`: when the record was last saved and by whom, as the editor opened
+// it (only an "open" answers it; an older server never does).
+type Answer = { mine?: boolean; holder?: Holder | null; saved?: { name: string; at: string } | null } | null;
 
 export function useEditingHold(kind: ClaimKind, recordId: string | null | undefined, open: boolean) {
   const share = useWorkshopShare();
@@ -25,6 +27,10 @@ export function useEditingHold(kind: ClaimKind, recordId: string | null | undefi
   const url = share ? `/api/workshops/${share.workshopId}/editing` : "";
   const key = active ? `${kind}:${recordId}` : "";
   const [stored, setStored] = useState<Hold>({ key: "", state: "asking", holder: null });
+  // The save the editor opened on (`base`, sent back with a save so one over
+  // a newer save by someone else is refused: src/lib/workshop/record-guard.ts),
+  // and the save it was moved to after a refused one was settled.
+  const [opened, setOpened] = useState<{ key: string; at: string | undefined }>({ key: "", at: undefined });
   // A hold read for another entry, or none yet, is this one's "asking".
   const hold: Hold = stored.key === key ? stored : { key, state: "asking", holder: null };
   const state: HoldState = active ? hold.state : "solo";
@@ -64,7 +70,9 @@ export function useEditingHold(kind: ClaimKind, recordId: string | null | undefi
     if (!active) return;
     let cancelled = false;
     void send("open").then((answer) => {
-      if (!cancelled) settle(answer, "held");
+      if (cancelled) return;
+      settle(answer, "held");
+      setOpened({ key, at: answer && "saved" in answer ? (answer.saved?.at ?? "") : undefined });
     });
     const close = () => {
       if (stateRef.current !== "mine" || !url) return;
@@ -76,7 +84,7 @@ export function useEditingHold(kind: ClaimKind, recordId: string | null | undefi
       window.removeEventListener("pagehide", close);
       if (stateRef.current === "mine") void send("close");
     };
-  }, [active, send, settle, kind, recordId, url]);
+  }, [active, send, settle, kind, recordId, url, key]);
 
   // Beat while held. A beat answered with another holder turns the form
   // read-only: the stream's word was missed, or the hold lapsed.
@@ -112,6 +120,9 @@ export function useEditingHold(kind: ClaimKind, recordId: string | null | undefi
 
   const holder = hold.holder;
   const readOnly = useCallback(() => setStored({ key, state: "reading", holder }), [key, holder]);
+  // After a refused save: the other save is now the one this form stands on.
+  const rebase = useCallback((at: string) => setOpened({ key, at }), [key]);
+  const base = active && opened.key === key ? opened.at : undefined;
 
-  return { state, holder, takeOver, readOnly, locked: state === "held" || state === "reading" || state === "asking" };
+  return { state, holder, takeOver, readOnly, base, rebase, locked: state === "held" || state === "reading" || state === "asking" };
 }

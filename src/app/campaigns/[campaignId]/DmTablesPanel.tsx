@@ -28,6 +28,7 @@ import { inputClass, StatblockFinder } from "@/app/workshop/tables/StatblockFind
 import { TableRows, type RollResult } from "@/app/workshop/tables/TableRows";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // The DM's random tables, and the monster lookup beside them. Both are the
 // DM's own reference: rolling a table writes an ordinary roll everyone can
@@ -74,6 +75,11 @@ export function DmTablesPanel({
   const [error, setError] = useState("");
   const [result, setResult] = useState<RollResult | null>(null);
   const rows = layout === "rows";
+  // In a shared workshop: a turn on the table open, and a save over another
+  // author's newer one refused to compare (SharedRecord.tsx). Nothing at a
+  // play table, where the editor only ever creates.
+  const shared = useSharedRecord("table", editingId || null, Boolean(editingId) && editorOpen);
+  const locked = Boolean(editingId) && shared.locked;
 
   const load = useCallback(
     () =>
@@ -122,8 +128,9 @@ export function DmTablesPanel({
 
   // Creates a table, or rewrites the one the editor has open. The PATCH
   // takes the same name-and-text shape the POST does.
-  async function save() {
-    if (!name.trim() || !text.trim()) {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function save(over?: string) {
+    if (!name.trim() || !text.trim() || locked) {
       return;
     }
     setBusy("save");
@@ -136,9 +143,10 @@ export function DmTablesPanel({
         {
           method: editingId ? "PATCH" : "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name: name.trim(), text, noReplacement }),
+          body: JSON.stringify({ name: name.trim(), text, noReplacement, ...(editingId ? shared.baseFields(over) : {}) }),
         },
       );
+      if (await shared.clashed(response)) return;
       if (!response.ok) {
         const data = await response.json().catch(() => ({}));
         setError(data.error || t("Could not save that.", { context: "tables.error.save" }));
@@ -287,6 +295,22 @@ export function DmTablesPanel({
 
   const editor = (
     <>
+      {editing ? (
+        <SharedRecordNotices
+          shared={shared}
+          mine={{ name, text, noReplacement }}
+          project={(theirs) => ({ name: theirs.name, text: formatRollTable((theirs as RollTable).entries), noReplacement: theirs.noReplacement })}
+          busy={busy === "save"}
+          onKeepTheirs={(theirs) => {
+            const table = theirs as RollTable;
+            setName(table.name);
+            setText(formatRollTable(table.entries));
+            setNoReplacement(table.noReplacement);
+          }}
+          onKeepMine={(base) => void save(base)}
+        />
+      ) : null}
+      <fieldset disabled={locked} className="contents">
       {editing ? null : (
         <div className="mb-2">
           <StarterPicker
@@ -386,14 +410,15 @@ export function DmTablesPanel({
       {error ? <p role="alert" className="motion-shake mt-1 text-xs text-red-400">{error}</p> : null}
       <button
         type="button"
-        onClick={save}
-        disabled={busy === "save" || !name.trim() || !text.trim()}
+        onClick={() => void save()}
+        disabled={busy === "save" || !name.trim() || !text.trim() || locked}
         aria-busy={busy === "save"}
         data-tour="tables-save"
         className={cn(ui.btnPrimary, "mt-2")}
       >
         {busy === "save" ? t("Saving...", { context: "tables.saving" }) : t("Save table")}
       </button>
+      </fieldset>
     </>
   );
 

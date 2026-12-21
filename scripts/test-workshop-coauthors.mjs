@@ -378,5 +378,120 @@ await test("a test fight a co-author starts fields the workshop's creature, not 
   assert.deepEqual(tableAuthors(own.id), [editor.id]);
 });
 
+await test("the record rule: a base only refuses a newer save by someone else; no base (an older app) never does", () => {
+  const theirs = { userId: "bo", at: "2026-12-21T10:00:00.000Z" };
+  assert.equal(conflict.staleRecordSave(undefined, theirs, "ann"), false);
+  assert.equal(conflict.staleRecordSave("", null, "ann"), false, "nobody saved it since sharing began");
+  assert.equal(conflict.staleRecordSave("", theirs, "ann"), true, "opened before Bo's first save");
+  assert.equal(conflict.staleRecordSave(theirs.at, theirs, "ann"), false, "opened on Bo's save");
+  assert.equal(conflict.staleRecordSave("", { ...theirs, userId: "ann" }, "ann"), false, "Ann's own later save");
+});
+
+// Every other system a co-author edits takes turns and refuses a clashing
+// save the way Homebrew does: the editing route holds it, its open says when
+// it was last saved, and a save sent with that time is refused once someone
+// else has saved since (src/lib/workshop/record-guard.ts).
+const SYSTEMS = [
+  {
+    label: "a storyboard card",
+    create: { route: "campaigns/[campaignId]/dm/storyboard", body: { kind: "hook", title: "The bell tolls" }, id: (json) => json.beat.id },
+    hold: (id) => ["story", id],
+    patch: (id, title) => ({ route: "campaigns/[campaignId]/dm/storyboard/[beatId]", params: { beatId: id }, body: { kind: "hook", title } }),
+  },
+  {
+    label: "a prepared fight",
+    create: { route: "campaigns/[campaignId]/dm/encounter-templates", body: { name: "Bell tower ambush", enemies: "goblin x2" }, id: (json) => json.template.id },
+    hold: (id) => ["fight", id],
+    patch: (id, name) => ({ route: "campaigns/[campaignId]/dm/encounter-templates/[templateId]", params: { templateId: id }, body: { name } }),
+  },
+  {
+    label: "a roll table",
+    create: { route: "campaigns/[campaignId]/dm/roll-tables", body: { name: "Abbey rumours", text: "1. A bell rang at night.\n2. The prior is gone." }, id: (json) => json.table.id },
+    hold: (id) => ["table", id],
+    patch: (id, name) => ({ route: "campaigns/[campaignId]/dm/roll-tables/[tableId]", params: { tableId: id }, body: { name } }),
+  },
+  {
+    label: "a lore entry",
+    create: { route: "campaigns/[campaignId]/lore", body: { category: "history", title: "The Flood", body: "The sea came in." }, id: (json) => json.entry.id },
+    hold: (id) => ["world", `lore:${id}`],
+    patch: (id, title) => ({ route: "campaigns/[campaignId]/lore/[entryId]", params: { entryId: id }, body: { title } }),
+  },
+  {
+    label: "a cast member",
+    create: { route: "campaigns/[campaignId]/dm/npcs", body: { draft: { name: "Sister Moll" } }, id: (json) => json.npc.id },
+    hold: (id) => ["world", `npc:${id}`],
+    patch: (id, name) => ({ route: "campaigns/[campaignId]/dm/npcs/[npcId]", params: { npcId: id }, body: { draft: { name } } }),
+  },
+  {
+    label: "a faction",
+    create: { route: "campaigns/[campaignId]/factions", body: { name: "The Bellwrights" }, id: (json) => json.faction.id },
+    hold: (id) => ["world", `faction:${id}`],
+    patch: (id, name) => ({ route: "campaigns/[campaignId]/factions/[factionId]", params: { factionId: id }, body: { name } }),
+  },
+  {
+    label: "a shop",
+    create: { route: "campaigns/[campaignId]/shops", body: { name: "The Salt Chandler" }, id: (json) => json.shop.id },
+    hold: (id) => ["shop", id],
+    patch: (id, name) => ({ route: "campaigns/[campaignId]/shops/[shopId]", params: { shopId: id }, body: { name } }),
+  },
+  {
+    label: "a battle map",
+    create: { route: "campaigns/[campaignId]/dm/maps", body: { do: "create", name: "Bell tower" }, id: (json) => json.map.id },
+    hold: (id) => ["map", id],
+    patch: (id, name) => ({ route: "campaigns/[campaignId]/dm/maps/[mapId]", params: { mapId: id }, body: { name } }),
+  },
+  {
+    label: "the region map",
+    create: null,
+    hold: () => ["region", "home"],
+    patch: (_id, notes) => ({ route: "campaigns/[campaignId]/overworld", params: {}, body: { notes } }),
+  },
+];
+
+for (const system of SYSTEMS) {
+  await test(`${system.label}: a co-author's turn, and a save over their newer one refused to compare, then kept knowingly`, async () => {
+    const workshop = await shared(`Turns on ${system.label}`);
+    const where = { campaignId: workshop.id };
+    let id = "";
+    if (system.create) {
+      const made = await call(owner, system.create.route, "POST", system.create.body, where);
+      assert.ok(made.status === 200 || made.status === 201, `${system.label}: ${JSON.stringify(made.json)}`);
+      id = system.create.id(made.json);
+    } else {
+      assert.equal((await call(owner, "campaigns/[campaignId]/overworld", "GET", undefined, where)).status, 200);
+    }
+    const [kind, recordId] = system.hold(id);
+    const editing = (user, action) => call(user, "workshops/[workshopId]/editing", "POST", { kind, recordId, action }, { workshopId: workshop.id });
+    const save = (user, value, extra = {}) => {
+      const sent = system.patch(id, value);
+      return call(user, sent.route, "PATCH", { ...sent.body, ...extra }, { ...where, ...sent.params });
+    };
+    // Both open it before anyone saves: the owner holds it, the co-author is told.
+    const mine = await editing(owner, "open");
+    assert.equal(mine.json.mine, true);
+    assert.equal(mine.json.saved, null);
+    const second = await editing(editor, "open");
+    assert.equal(second.json.mine, false);
+    assert.equal(second.json.holder.name, owner.username);
+    // The co-author takes over and saves on the record as they opened it.
+    assert.equal((await editing(editor, "take")).json.mine, true);
+    const theirs = await save(editor, "The editor's version", { base: "" });
+    assert.equal(theirs.status, 200, `${system.label}: ${JSON.stringify(theirs.json)}`);
+    // The owner's save, made on the record as it stood before, is refused with theirs.
+    const refused = await save(owner, "The owner's version", { base: mine.json.saved?.at ?? "" });
+    assert.equal(refused.status, 409, `${system.label}: ${JSON.stringify(refused.json)}`);
+    assert.equal(refused.json.conflict.savedBy, editor.username);
+    assert.ok(refused.json.conflict.record, "their record comes back to compare");
+    assert.match(refused.json.error, new RegExp(editor.username));
+    // Keep mine: saved over theirs knowingly.
+    const kept = await save(owner, "The owner's version", { base: refused.json.conflict.savedAt });
+    assert.equal(kept.status, 200, `${system.label}: ${JSON.stringify(kept.json)}`);
+    // The next open says whose save the record now stands on.
+    assert.equal((await editing(editor, "open")).json.saved.name, owner.username);
+    // An app that sends no base is never refused.
+    assert.equal((await save(editor, "From an older app")).status, 200);
+  });
+}
+
 world.close();
 finish();

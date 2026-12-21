@@ -33,6 +33,7 @@ import { useLocale, useT, useTp } from "@/lib/locale";
 import { DeployOpeningDialog } from "@/app/campaigns/[campaignId]/DeployOpeningDialog";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // Prepared encounters: the roster a DM writes down before the session and
 // deploys in one action.
@@ -69,6 +70,19 @@ function refusedLine(t: (key: string, vars?: Record<string, string | number>) =>
 // The verdict the server prints is its own words ("easy for this party",
 // read by the model too); the band word renders in the reader's language,
 // while English keeps the server's line exactly as it was.
+// A prepared fight as the editor's draft.
+function draftOfTemplate(template: PreparedEncounter): EncounterDraft {
+  return {
+    name: template.name,
+    enemies: formatRoster(template.enemies),
+    battlefield: template.battlefield,
+    scene: template.map.scene ?? "",
+    notes: template.notes,
+    mapId: template.map.mapId ?? "",
+    extras: template.extras,
+  };
+}
+
 const VERDICT_KEYS: Record<string, string> = {
   trivial: "trivial",
   easy: "easy",
@@ -155,6 +169,11 @@ export function DmEncounterPrepPanel({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
+  // In a shared workshop: a turn on the fight open, and a save over another
+  // author's newer one refused to compare (SharedRecord.tsx). Nothing at a
+  // play table.
+  const shared = useSharedRecord("fight", editingId, Boolean(editingId) && editorOpen);
+  const locked = Boolean(editingId) && shared.locked;
   const rows = layout === "rows";
   // A GM's Deploy asks how the fight opens first (DeployOpeningDialog.tsx);
   // the lead's cue and an older host deploy at once.
@@ -223,19 +242,7 @@ export function DmEncounterPrepPanel({
     setError("");
     setNote("");
     setEditingId(template?.id ?? null);
-    setDraft(
-      template
-        ? {
-            name: template.name,
-            enemies: formatRoster(template.enemies),
-            battlefield: template.battlefield,
-            scene: template.map.scene ?? "",
-            notes: template.notes,
-            mapId: template.map.mapId ?? "",
-            extras: template.extras,
-          }
-        : EMPTY_ENCOUNTER_DRAFT,
-    );
+    setDraft(template ? draftOfTemplate(template) : EMPTY_ENCOUNTER_DRAFT);
     setEditorOpen(true);
   }
 
@@ -261,27 +268,29 @@ export function DmEncounterPrepPanel({
     return false;
   }
 
-  async function save() {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function save(over?: string) {
+    if (locked) return;
     setBusy(true);
     setError("");
     setNote("");
     try {
       const base = `/api/campaigns/${campaignId}/dm/encounter-templates`;
-      const sent = await readWrite(t,
-        fetch(editingId ? `${base}/${editingId}` : base, {
-          method: editingId ? "PATCH" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: draft.name,
-            enemies: draft.enemies,
-            battlefield: draft.battlefield,
-            notes: draft.notes,
-            map: { mapId: draft.mapId || null, scene: draft.scene || null },
-            extras: draft.extras,
-          }),
+      const request = fetch(editingId ? `${base}/${editingId}` : base, {
+        method: editingId ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: draft.name,
+          enemies: draft.enemies,
+          battlefield: draft.battlefield,
+          notes: draft.notes,
+          map: { mapId: draft.mapId || null, scene: draft.scene || null },
+          extras: draft.extras,
+          ...(editingId ? shared.baseFields(over) : {}),
         }),
-        t("That could not be saved."),
-      );
+      });
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite(t, request, t("That could not be saved."));
       if (sent.error !== null) {
         if (sent.unanswered && !editingId) {
           const name = draft.name.trim();
@@ -478,11 +487,26 @@ export function DmEncounterPrepPanel({
     </>
   );
 
+  // Whose turn it is on the fight open, and a refused save laid beside the form.
+  const turns = editingId ? (
+    <SharedRecordNotices
+      shared={shared}
+      mine={draft}
+      project={(theirs) => draftOfTemplate(theirs as PreparedEncounter)}
+      busy={busy}
+      onKeepTheirs={(theirs) => setDraft(draftOfTemplate(theirs as PreparedEncounter))}
+      onKeepMine={(base) => void save(base)}
+    />
+  ) : null;
+
   if (only) {
     const editing = templates.find((template) => template.id === editingId) ?? null;
     return (
       <Sheet open={editorOpen} onOpenChange={showEditor} title={editing ? editing.name : t("Encounter")} className="lg:w-[min(92vw,40rem)]">
-        <EncounterForm campaignId={campaignId} value={draft} onChange={setDraft} maps={maps} busy={busy} submitLabel={t("Save", { context: "dm.prep.save" })} onSubmit={() => void save()} variant="sheet" />
+        {turns}
+        <fieldset disabled={locked} className="contents">
+          <EncounterForm campaignId={campaignId} value={draft} onChange={setDraft} maps={maps} busy={busy} submitLabel={t("Save", { context: "dm.prep.save" })} onSubmit={() => void save()} variant="sheet" />
+        </fieldset>
         <div ref={sheetFeedback} className="mt-2">{feedback}</div>
       </Sheet>
     );
@@ -541,6 +565,8 @@ export function DmEncounterPrepPanel({
           title={editing ? editing.name : t("New encounter")}
           className="lg:w-[min(92vw,40rem)]"
         >
+          {turns}
+          <fieldset disabled={locked} className="contents">
           <EncounterForm
             campaignId={campaignId}
             value={draft}
@@ -552,6 +578,7 @@ export function DmEncounterPrepPanel({
             variant="sheet"
             fresh={!editing}
           />
+          </fieldset>
           <div ref={sheetFeedback} className="mt-2">{feedback}</div>
         </Sheet>
       </div>

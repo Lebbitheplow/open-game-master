@@ -19,6 +19,7 @@ import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { textKey } from "@/lib/language/text-logic";
 import { placeRows } from "@/lib/overworld/places";
+import type { SharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // Authoring the region: describe it, roll seeds against it, name what you
 // see, and write down what only you know.
@@ -44,10 +45,16 @@ export function OverworldAuthoring({
   onData,
   realmId,
   onRealmMade,
+  turn,
+  onReread,
 }: {
   campaignId: string;
   data: OverworldData;
   onData: (next: OverworldData) => void;
+  // In a shared workshop: the turn on this map (SharedRecord.tsx), whose save
+  // this sends, and the way to read the map again after a refused one.
+  turn?: SharedRecord;
+  onReread?: () => void;
   // The realm whose map this shapes (issue 1352); undefined on a host from
   // before realms, which takes the change as the party's.
   realmId?: string;
@@ -91,8 +98,12 @@ export function OverworldAuthoring({
       const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(realmId === undefined ? body : { realmId, ...body }),
+        body: JSON.stringify({ ...(realmId === undefined ? body : { realmId, ...body }), ...(turn?.baseFields() ?? {}) }),
       });
+      if (turn && (await turn.clashed(response, true))) {
+        onReread?.();
+        return null;
+      }
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
         setError((payload as { error?: string }).error ?? "That did not work.");

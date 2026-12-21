@@ -15,6 +15,18 @@ export function staleSave(base: string | undefined, current: SavedStamp, userId:
   return Boolean(current.updatedBy && current.updatedBy !== userId);
 }
 
+// The same rule for a workshop's other records (a storyboard beat, a fight,
+// a roll table, a lore entry, a cast member, a faction, a shop, a map), which
+// keep no author of their own: who saved one last, and when, is the record's
+// row in record_edits (src/lib/db/workshop-coauthors.ts noteEdit). `base` is
+// that time as the editor opened the record, "" when nobody had saved it
+// since sharing began; left out by an editor outside a shared workshop or an
+// older app, which is never refused.
+export function staleRecordSave(base: string | undefined, last: { userId: string; at: string } | null, userId: string): boolean {
+  if (base === undefined || !last || last.at === base) return false;
+  return last.userId !== userId;
+}
+
 export type FieldDiff = { key: string; label: string; theirs: unknown; mine: unknown };
 
 // "damageDice" and "damage_dice" read as "Damage dice".

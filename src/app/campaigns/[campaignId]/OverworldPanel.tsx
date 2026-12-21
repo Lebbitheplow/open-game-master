@@ -52,6 +52,7 @@ import { RealmSettings } from "@/app/campaigns/[campaignId]/RealmSettings";
 import { exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
 import { exitAt, exitMarks, spansRealms } from "@/lib/realms/realm-screen-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { SharedMapNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // The overworld region map: seeded terrain canvas (or a picture in its
 // place), known locations as anchors with routes from the connections
@@ -202,6 +203,12 @@ export function OverworldPanel({
   // saved must not land after it with the ground as it was.
   const answerRef = useRef(0);
   const regionVersion = regionVersions?.[realmView ?? shownRealm ?? ""] ?? 0;
+  // In a shared workshop the realm's map is held whole while its author tools
+  // are on screen: whose turn it is, and an edit over another author's newer
+  // save refused, after which the map is read again (SharedRecord.tsx).
+  // Nothing at a play table.
+  const shared = useSharedRecord("region", data ? (shownRealm ?? "home") : null, workshop && steersStory && Boolean(data));
+  const [reread, setReread] = useState(0);
   useEffect(() => {
     let cancelled = false;
     const asked = ++answerRef.current;
@@ -231,7 +238,7 @@ export function OverworldPanel({
     return () => {
       cancelled = true;
     };
-  }, [campaignId, placesKey, realmView, realmsKey, regionVersion]);
+  }, [campaignId, placesKey, realmView, realmsKey, regionVersion, reread]);
 
   // A pin on the Atlas that stands for a realm opens that realm's map here,
   // and brings the map into view.
@@ -433,6 +440,8 @@ export function OverworldPanel({
   // Returns the payload as well as storing it, because a paint answers with
   // more than the new map: it names the places it left in the sea.
   async function patch(body: Record<string, unknown>) {
+    // Read-only while another author holds this map.
+    if (shared.locked) return null;
     setError("");
     const asked = ++answerRef.current;
     const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
@@ -441,8 +450,12 @@ export function OverworldPanel({
       // The realm on screen, so a paint never lands on the map of a realm the
       // party moved to while it was being made. A host from before realms
       // named none and is sent none.
-      body: JSON.stringify(shownRealm === undefined ? body : { realmId: shownRealm, ...body }),
+      body: JSON.stringify({ ...(shownRealm === undefined ? body : { realmId: shownRealm, ...body }), ...shared.baseFields() }),
     });
+    if (await shared.clashed(response, true)) {
+      setReread((current) => current + 1);
+      return null;
+    }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
       setError((payload as { error?: string }).error ?? t("That did not work.", { context: "overworld.error.fallback" }));
@@ -888,6 +901,8 @@ export function OverworldPanel({
       ) : null}
       {steersStory && data ? (
         <>
+          {shared.hold.state !== "solo" ? <SharedMapNotices shared={shared} /> : null}
+          <fieldset disabled={shared.locked} className="contents">
           <ModeBar
             mode={mode}
             onMode={changeMode}
@@ -968,10 +983,11 @@ export function OverworldPanel({
             mapSize={{ width: data.map.width, height: data.map.height }}
           />
           {error ? <PanelError>{error}</PanelError> : null}
-          <OverworldAuthoring key={`shape:${shownRealm ?? ""}`} campaignId={campaignId} data={data} onData={setData} realmId={shownRealm} onRealmMade={viewRealm} />
+          <OverworldAuthoring key={`shape:${shownRealm ?? ""}`} campaignId={campaignId} data={data} onData={setData} realmId={shownRealm} onRealmMade={viewRealm} turn={shared} onReread={() => setReread((current) => current + 1)} />
           {multiRealm && data.realm ? (
             <RealmSettings key={`realm:${data.realm.id}`} campaignId={campaignId} realmId={data.realm.id} realmsKey={realmsKey} placeNames={data.locations.map((location) => location.name)} />
           ) : null}
+          </fieldset>
         </>
       ) : null}
       <p className="text-[11px] text-stone-500">
