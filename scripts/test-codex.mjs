@@ -74,6 +74,19 @@ await check("the preview groups, counts, samples, and never quotes a quiet recor
   assert.match(story.samples[0].after, /Mirela nods/);
 });
 
+await check("a record gives one sample line, from its prose rather than a pointer", () => {
+  const plan = renameLogic.planRename(
+    [
+      { group: "facts", table: "world_facts", id: "f1", column: "subject", value: "marla", label: "marla", pointer: true },
+      { group: "facts", table: "world_facts", id: "f1", column: "fact", value: "Marla owes the guild.", label: "marla" },
+    ],
+    "Marla",
+    "Mirela",
+  );
+  assert.equal(plan.groups[0].count, 2);
+  assert.deepEqual(plan.groups[0].samples.map((sample) => sample.after), ["Mirela owes the guild."]);
+});
+
 await check("an undo writes back only what still reads as the rename left it", () => {
   const changes = [
     { group: "story", table: "t", id: "a", column: "c", before: "Marla", after: "Mirela", count: 1 },

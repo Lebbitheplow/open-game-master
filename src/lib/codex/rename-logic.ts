@@ -108,12 +108,15 @@ export type RenameCell = {
   value: string;
   // Shown as a sample line's heading ("Chapter 3", "The Sunken Archive").
   label: string;
-  // Counted and changed, never quoted: a player's private words the GM may
-  // not read.
+  // Counted and changed, never quoted: a secret this reader may not read, or
+  // a copy of lines already quoted.
   quiet?: boolean;
+  // A pointer rather than prose (a fact's subject, a bond's name): changed,
+  // never chosen as the sample line when the record has prose that changed.
+  pointer?: boolean;
 };
 
-export type RenameChange = Omit<RenameCell, "value" | "label" | "quiet"> & { before: string; after: string; count: number };
+export type RenameChange = Omit<RenameCell, "value" | "label" | "quiet" | "pointer"> & { before: string; after: string; count: number };
 
 export type RenameSample = { label: string; before: string; after: string };
 
@@ -157,6 +160,10 @@ export function planRename(
   const changes: RenameChange[] = [];
   const groups = new Map<RenameGroup, RenameGroupPreview>();
   const records = new Map<RenameGroup, Set<string>>();
+  // One sample line per record, from its prose where it has some: a fact's
+  // subject changing beside its text says nothing the text does not.
+  const sampled = new Set<string>();
+  const prose = new Set(cells.filter((cell) => !cell.pointer && !cell.json && !cell.quiet && replaceName(cell.value, from, to).count).map((cell) => `${cell.table}:${cell.id}`));
   for (const cell of cells) {
     const replaced = cell.json ? replaceInJson(cell.value, from, to) : replaceName(cell.value, from, to);
     if (!replaced.count) {
@@ -174,7 +181,10 @@ export function planRename(
       }
     }
     records.set(cell.group, seen);
-    if (!cell.quiet && preview.samples.length < SAMPLES_PER_GROUP && !cell.json) {
+    const record = `${cell.table}:${cell.id}`;
+    const pointerOnly = cell.pointer && prose.has(record);
+    if (!cell.quiet && !cell.json && !pointerOnly && !sampled.has(record) && preview.samples.length < SAMPLES_PER_GROUP) {
+      sampled.add(record);
       preview.samples.push({ label: cell.label, ...sampleLine(cell.value, replaced.text, from) });
     }
     groups.set(cell.group, preview);

@@ -149,7 +149,9 @@ export function CodexRenameDialog({
             ))}
           </ul>
           {error ? <PanelError>{error}</PanelError> : null}
-          <div className="flex flex-wrap justify-end gap-1.5">
+          {/* Held at the foot of the sheet, so a long preview on a phone
+              never hides the button that applies it. */}
+          <div className="sticky bottom-0 -mx-1 flex flex-wrap justify-end gap-1.5 bg-stone-950/95 px-1 py-2 backdrop-blur-sm">
             <KitButton className="min-h-10" onClick={() => setPreview(null)} disabled={busy}>
               <ArrowLeft className="size-3.5" aria-hidden="true" /> {t("Back")}
             </KitButton>

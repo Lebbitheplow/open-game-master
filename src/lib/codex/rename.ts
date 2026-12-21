@@ -118,7 +118,7 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
     const quiet = !viewer.storyteller && isStorytellerFact(parseKnownBy(row.known_by));
     for (const column of ["subject", "fact"] as const) {
       if (row[column]) {
-        cells.push({ group: "facts", table: "world_facts", id: row.id, column, value: row[column], label: row.subject, ...(quiet ? { quiet } : {}) });
+        cells.push({ group: "facts", table: "world_facts", id: row.id, column, value: row[column], label: row.subject, ...(quiet ? { quiet } : {}), ...(column === "subject" ? { pointer: true } : {}) });
       }
     }
   }
