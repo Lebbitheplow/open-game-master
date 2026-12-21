@@ -65,7 +65,7 @@ export function HandoutDialog({
             <p className="text-xs text-stone-400">{t("Only what the players may read: secret passages, the hidden truth, notes and fields kept for you are left out.")}</p>
             <PrintCardControls card={() => verdict.card} testId="handout-print" printLabel={t("Print handout")} />
             {onShow ? (
-              <button type="button" onClick={onShow} className={cn(ui.btnSecondary, "motion-press min-h-10 w-fit gap-1.5")} data-testid="handout-show">
+              <button type="button" onClick={onShow} className={cn(ui.btnSecondary, "motion-press min-h-[40px] w-fit gap-1.5")} data-testid="handout-show">
                 <Presentation className="size-3.5" aria-hidden="true" /> {t("Show this now")}
               </button>
             ) : null}

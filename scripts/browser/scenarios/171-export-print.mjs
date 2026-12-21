@@ -197,7 +197,10 @@ export default {
       await page.keyboard.press("Escape");
 
       // ---- At a table: a WorldForge entry shown to the players ----
-      const table = `${base}/api/campaigns/${ids.quietId}`;
+      // A table the lead runs as its GM, the player seated: whoever runs an
+      // AI table's story is offered no handouts to show.
+      const gmTable = ids.romanceTables[t.viewport].id;
+      const table = `${base}/api/campaigns/${gmTable}`;
       const types = (await (await api.get(`${table}/world`)).json()).doc.types;
       const npcName = `Old Mother Brine ${stamp}`;
       const npc = await api.post(`${table}/world/entities`, {
@@ -212,7 +215,7 @@ export default {
       check(npc.ok(), `a WorldForge entry at the table (${npc.status()})`);
       const npcRef = (await npc.json()).entity.ref;
       worldRefs.push(npcRef);
-      await t.open(`/campaigns/${ids.quietId}`);
+      await t.open(`/campaigns/${gmTable}`);
       await openPanelTab(t, "world");
       const npcRow = page.locator(`${root}button`, { hasText: npcName }).locator("visible=true").first();
       await eventually(() => npcRow.isVisible(), { timeoutMs: 30_000, label: "the entry in the table's World" });
@@ -228,12 +231,16 @@ export default {
       await eventually(() => show.isVisible(), { label: "Show this now at a table" });
       const showBox = await show.boundingBox();
       check(showBox && showBox.height >= 40, `Show this now is a finger's size (${JSON.stringify(showBox)})`);
+      for (const id of ["handout-print-pdf", "handout-print-png"]) {
+        const box = await page.locator(`[data-testid="${id}"]`).locator("visible=true").first().boundingBox();
+        check(box && box.height >= 40, `${id} is a finger's size (${JSON.stringify(box)})`);
+      }
       await themed("world-handout", '[data-testid="handout-dialog"]');
       const playerContext = await newContext(page.context().browser(), t.viewport, { app: false });
       try {
         await signIn(playerContext, base, ids.player, ids.password);
         const playerPage = await playerContext.newPage();
-        await playerPage.goto(`${base}/campaigns/${ids.quietId}`, { waitUntil: "networkidle", timeout: 120_000 });
+        await playerPage.goto(`${base}/campaigns/${gmTable}`, { waitUntil: "networkidle", timeout: 120_000 });
         await t.tap(show);
         const said = page.locator('[data-testid="world-handout-shown"]').locator("visible=true").first();
         await eventually(async () => /on every player's screen/.test((await said.textContent()) ?? ""), { timeoutMs: 15_000, label: "the GM told it is shown" });
@@ -253,7 +260,7 @@ export default {
         await api.post(`${table}/dm/invoke`, { data: { name: "dismiss_handout", args: {} } }).catch(() => {});
       }
     } finally {
-      for (const ref of worldRefs) await api.delete(`${base}/api/campaigns/${ids.quietId}/world/entities/${encodeURIComponent(ref)}`).catch(() => {});
+      for (const ref of worldRefs) await api.delete(`${base}/api/campaigns/${ids.romanceTables[t.viewport].id}/world/entities/${encodeURIComponent(ref)}`).catch(() => {});
       // Forgotten, then gone for good: the lead's shelf is every scenario's.
       for (const id of created) {
         await api.delete(`${base}/api/homebrew/${id}`).catch(() => {});

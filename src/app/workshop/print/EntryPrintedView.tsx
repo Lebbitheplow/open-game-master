@@ -23,7 +23,7 @@ export function EntryPrintedView({ kind, name, data }: { kind: "spell" | "item" 
   if (card.kind !== "entry") return null;
   return (
     <div className="panel rounded-lg text-xs" data-testid="printed-entry">
-      <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className="motion-press flex min-h-10 w-full items-center gap-2 px-3 py-2 text-left">
+      <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className="motion-press flex min-h-[40px] w-full items-center gap-2 px-3 py-2 text-left">
         <span className="font-display tracking-wide text-amber-200/80">{t("The printed card")}</span>
         <span className="text-stone-500">{t("As a book prints it, to roll and print")}</span>
         <ChevronDown className={cn("ml-auto size-3.5 text-stone-500 transition-transform duration-200", open && "rotate-180")} aria-hidden="true" />
