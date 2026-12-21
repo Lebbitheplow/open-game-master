@@ -118,14 +118,16 @@ test("a clock reads as one line with its state and promise", () => {
   assert.match(clockLine(clock({ filled: 4 })), /\[FULL\]/);
 });
 
-test("findClock takes an id, an exact name in any case, or one partial match, and refuses a guess", () => {
+test("findClock takes an id or a whole name in any case, and offers the near ones back for a word of one", () => {
   const clocks = [clock(), clock({ id: "c2", name: "The guild calls in its debt" })];
   assert.equal(findClock(clocks, "c2").id, "c2");
   assert.equal(findClock(clocks, "the CULT finishes the ritual").id, "c1");
-  assert.equal(findClock(clocks, "guild").id, "c2");
-  const ambiguous = findClock(clocks, "the");
-  assert.equal(ambiguous.retry, true);
-  assert.match(ambiguous.error, /The clocks are/);
+  // A word of a name is never taken: moving the wrong clock changes the world.
+  const partial = findClock(clocks, "guild");
+  assert.equal(partial.retry, true);
+  assert.match(partial.error, /Did you mean "The guild calls in its debt"/);
+  const none = findClock(clocks, "the moon falls");
+  assert.match(none.error, /The clocks are/);
   assert.match(findClock([], "x").error, /no clocks/);
 });
 

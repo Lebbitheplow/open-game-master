@@ -27,6 +27,9 @@ import { stage } from "./lib/sweep-lifecycle-stage.mjs";
 const { test, gap, finish } = suite("test-enforce-sweep-lifecycle-revert");
 const { ADJUDICATIONS } = await import("../src/lib/dm/invoke-catalog.ts");
 const { insertFaction } = await import("../src/lib/db/factions.ts");
+const { insertStoryClock } = await import("../src/lib/db/story-clocks.ts");
+const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
+const { insertBeat } = await import("../src/lib/db/workshop-beats.ts");
 
 const REPORT = process.env.SWEEP_REPORT ?? null;
 const report = [];
@@ -57,6 +60,14 @@ async function must(ctx, name, args, dice = []) {
 
 const guild = (c) => insertFaction(c.world.campaignId, { name: "Millers' Guild", description: "Grain and gossip.", standing: 0 });
 const MILL = { name: "The Old Mill", layoutDescription: "A leaning mill by a slow river.", visionClear: true };
+// The GM's prep story_mark moves: a clock (one about to fill, for the
+// prep card and arc moment a full clock writes) and a hidden card's clue.
+const ritualClock = (filled) => (c) =>
+  insertStoryClock(c.world.campaignId, { name: "The ritual", segments: 4, attachKind: "threat", attachId: "", fills: "the dead rise.", pace: "manual", filled });
+const millClue = (c) => {
+  const secret = insertBeat(c.world.campaignId, { kind: "secret", title: "The miller is the thief", body: "", links: {}, edges: [], routes: {}, x: 0, y: 0 });
+  insertStoryClue(c.world.campaignId, { revelationId: secret.id, text: "Flour on the strongbox", target: null });
+};
 
 const RECIPES = {
   start_encounter: one("calm", () => ({ enemies: goblin }), { dice: [3, 15, 15] }),
@@ -286,6 +297,11 @@ const RECIPES = {
   set_lifestyle: one("calm", (c) => ({ lifestyle: "modest", characterIds: [c.hero.id] })),
   downtime: one("calm", (c) => ({ days: 1, characterId: c.hero.id, activity: "profession" }), { dice: [12] }),
   afflict: one("calm", (c) => ({ characterId: c.hero.id, kind: "disease", name: "Sewer Plague", save: false })),
+  story_mark: [
+    { variant: "clock moves", stage: "calm", args: () => ({ clock: "The ritual", by: 1, why: "the cult took the bell" }), before: ritualClock(1) },
+    { variant: "clock fills", stage: "calm", args: () => ({ clock: "The ritual", by: 1, why: "the bell tolled" }), before: ritualClock(3) },
+    { variant: "clue given", stage: "calm", args: () => ({ clue: "Flour on the strongbox", why: "found in the mill" }), before: millClue },
+  ],
 };
 
 // A row not walked, and why. The suite prints the count.

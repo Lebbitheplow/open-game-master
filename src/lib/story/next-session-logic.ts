@@ -12,6 +12,7 @@
 // Pure by design: the rim (src/lib/db/next-session.ts) reads the rows and
 // hands them in; scripts/test-next-session.mjs drives every choice here.
 
+import { containsPhrase, textKey } from "../language/text-logic.ts";
 import { clockLine } from "./clocks-logic.ts";
 
 // Where a line came from, for the link back: the campaign panel that holds
@@ -54,17 +55,6 @@ export type NextSession = {
 const MAX_NPCS = 8;
 const MAX_THREADS = 10;
 const MAX_ENCOUNTERS = 8;
-
-function key(value: string): string {
-  return value.toLowerCase().replace(/\s+/g, " ").trim();
-}
-
-function mentions(text: string, name: string): boolean {
-  const wanted = key(name);
-  if (wanted.length < 3) return false;
-  const escaped = wanted.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(^|[^\\p{L}])${escaped}([^\\p{L}]|$)`, "u").test(text);
-}
 
 // A strong start, in order of how much it pulls the table in: a clock that
 // filled is the world acting, so the session opens on it; then the beat the
@@ -131,20 +121,18 @@ export function openSecretsOf(input: NextSessionInput): SecretBlock[] {
 // is on and the next ones, an open quest), then a person seen in the last
 // scenes, most recently seen first. Archived people are gone from the story.
 export function likelyNpcsOf(input: NextSessionInput): Line[] {
-  const ahead = [input.activeBeat, ...input.pendingBeats.slice(0, 3)].filter(Boolean).flatMap((beat) => beat!.npcs.map(key));
-  const questText = key(
-    input.quests
-      .filter((quest) => quest.status === "active")
-      .flatMap((quest) => [quest.title, ...quest.objectives.filter((objective) => !objective.done).map((objective) => objective.text)])
-      .join(" \n "),
-  );
-  const recent = key(input.recentText);
+  const ahead = new Set([input.activeBeat, ...input.pendingBeats.slice(0, 3)].filter(Boolean).flatMap((beat) => beat!.npcs.map(textKey)));
+  const questText = input.quests
+    .filter((quest) => quest.status === "active")
+    .flatMap((quest) => [quest.title, ...quest.objectives.filter((objective) => !objective.done).map((objective) => objective.text)])
+    .join(" \n ");
   const scored = input.npcs
     .filter((npc) => !npc.archived)
     .map((npc) => {
-      const named = ahead.includes(key(npc.name));
-      const quest = mentions(questText, npc.name);
-      const seen = mentions(recent, npc.name);
+      const named = ahead.has(textKey(npc.name));
+      // Search, not identity: a person is likely if the words name them.
+      const quest = containsPhrase(questText, npc.name);
+      const seen = containsPhrase(input.recentText, npc.name);
       const why = named ? "The story ahead names them." : quest ? "An open quest names them." : seen ? "Seen in the last scenes." : "";
       return { npc, score: (named ? 4 : 0) + (quest ? 2 : 0) + (seen ? 1 : 0), why };
     })
@@ -172,11 +160,11 @@ export function preparedEncountersOf(input: NextSessionInput): Line[] {
 
 // Treasure the prep names that nobody in the party carries yet.
 export function unfoundTreasureOf(input: NextSessionInput): Line[] {
-  const carried = new Set(input.carried.map(key));
+  const carried = new Set(input.carried.map(textKey));
   const seen = new Set<string>();
   return input.treasure
     .filter((item) => {
-      const name = key(item.name);
+      const name = textKey(item.name);
       if (!name || carried.has(name) || seen.has(name)) return false;
       seen.add(name);
       return true;

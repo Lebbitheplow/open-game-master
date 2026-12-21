@@ -95,11 +95,14 @@ test("open clues leave out the given ones and every clue of a learned secret", (
   assert.deepEqual(openClues(clues, new Set(["secret"])).map((entry) => entry.id), ["c"]);
 });
 
-test("findClue takes an id or words that match one clue, and refuses a guess", () => {
+test("findClue takes an id or a clue's whole words, and offers the near ones back by id", () => {
   const clues = [clue("a", "s", "A torn ledger page"), clue("b", "s", "A ledger of tithes")];
   assert.equal(findClue(clues, "b").id, "b");
-  assert.equal(findClue(clues, "torn").id, "a");
-  assert.equal(findClue(clues, "ledger").retry, true);
+  assert.equal(findClue(clues, "a TORN ledger page").id, "a");
+  // Some of a clue's words are offered back, never taken.
+  const partial = findClue(clues, "ledger");
+  assert.equal(partial.retry, true);
+  assert.match(partial.error, /Did you mean a \("A torn ledger page"\), b \("A ledger of tithes"\)/);
   assert.match(findClue(clues, "nothing like it").error, /read_card "clues"/);
 });
 

@@ -1,3 +1,4 @@
+import { findNamed, namesHolding } from "../language/text-logic.ts";
 import { boardGraph, type Beat, type BoardNode } from "../workshop/board.ts";
 
 // Secrets and clues: what the players need to learn, and the clues that can
@@ -169,17 +170,19 @@ export function openClues(clues: Clue[], learned: ReadonlySet<string>): Clue[] {
   return clues.filter((clue) => !clue.deliveredAt && clue.revelationId && !learned.has(clue.revelationId));
 }
 
-// The clue a call named: by id, or by its words when exactly one matches.
+// The clue a call named: by id, or by its whole words. A clue that only
+// shares some words is offered back, never taken, so a paraphrase cannot
+// mark the wrong clue given.
 export function findClue(clues: Clue[], ref: string): Clue | { error: string; retry: true } {
-  const wanted = ref.trim().toLowerCase();
   const byId = clues.find((clue) => clue.id === ref.trim());
   if (byId) return byId;
-  const matches = clues.filter((clue) => clue.text.toLowerCase().includes(wanted));
-  if (wanted && matches.length === 1) return matches[0];
+  const named = findNamed(clues, ref, (clue) => [clue.text]);
+  if (named) return named;
+  const near = namesHolding(clues, ref, (clue) => [clue.text]).slice(0, 4);
   return {
-    error: matches.length > 1
-      ? `More than one clue reads like "${ref}". Name it by its id from read_card "clues".`
-      : `No clue reads like "${ref}". read_card "clues" lists the ones still to give.`,
+    error: near.length
+      ? `No clue reads "${ref}" exactly. Did you mean ${near.map((clue) => `${clue.id} ("${clue.text}")`).join(", ")}? Name it by its id.`
+      : `No clue reads "${ref}". read_card "clues" lists the ones still to give, with their ids.`,
     retry: true,
   };
 }

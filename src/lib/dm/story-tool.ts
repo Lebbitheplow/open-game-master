@@ -4,6 +4,7 @@ import { countStoryClocks, listStoryClocks } from "@/lib/db/story-clocks";
 import { countStoryClues, listRevelations, listStoryClues } from "@/lib/db/story-clues";
 import { deliverClue, learnRevelation, moveStoryClock } from "@/lib/dm/story-progress";
 import { badArguments, invalidArguments, type ToolResult } from "@/lib/dm/tool-errors";
+import { textKey } from "@/lib/language/text-logic";
 import { clockLine, findClock } from "@/lib/story/clocks-logic";
 import { findClue, openClues } from "@/lib/story/clues-logic";
 
@@ -93,7 +94,7 @@ export function handleStoryMark(campaign: Campaign, rawArguments: string): ToolR
 // wherever the party is, and how the world's clocks stand. Null when the ref
 // is neither, so read_card goes on to the prep cards.
 export function readStoryList(campaign: Campaign, ref: string): ToolResult | null {
-  const wanted = ref.trim().toLowerCase();
+  const wanted = textKey(ref);
   if (wanted === "clues" || wanted === "clue" || wanted === "secrets") {
     const revelations = listRevelations(campaign.id);
     const learned = new Set(revelations.filter((entry) => entry.learnedAt).map((entry) => entry.id));

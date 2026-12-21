@@ -1,4 +1,5 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
+import { textKey } from "@/lib/language/text-logic";
 import {
   MAX_CLOCKS,
   normalizeClock,
@@ -177,10 +178,10 @@ export function copyStoryClocks(
   attach: (clock: StoryClock) => { kind: StoryClock["attachKind"]; id: string } | null,
   only?: (clock: StoryClock) => boolean,
 ): number {
-  const taken = new Set(listStoryClocks(toCampaignId).map((clock) => clock.name.toLowerCase()));
+  const taken = new Set(listStoryClocks(toCampaignId).map((clock) => textKey(clock.name)));
   let copied = 0;
   for (const clock of listStoryClocks(fromCampaignId)) {
-    if ((only && !only(clock)) || taken.has(clock.name.toLowerCase())) {
+    if ((only && !only(clock)) || taken.has(textKey(clock.name))) {
       continue;
     }
     const target = attach(clock);
@@ -197,7 +198,7 @@ export function copyStoryClocks(
       filledAt: clock.filledAt,
     });
     if (!("error" in made)) {
-      taken.add(clock.name.toLowerCase());
+      taken.add(textKey(clock.name));
       copied += 1;
     }
   }

@@ -154,11 +154,15 @@ await test("read_card answers \"clues\" and \"clocks\", and a hidden card comes 
 
 await test("story_mark gives a clue (with a line in the chronicle), refuses it twice, and learns a secret", () => {
   const campaign = getCampaignById(table.id);
-  const given = handleStoryMark(campaign, JSON.stringify({ clue: "torn page", why: "found in the mill office" }));
+  // Words of a clue are offered back with its id; the id or its whole words give it.
+  const near = handleStoryMark(campaign, JSON.stringify({ clue: "torn page" }));
+  assert.equal(near.retry, true);
+  assert.match(near.error, /A torn page in the reeve's ledger/);
+  const given = handleStoryMark(campaign, JSON.stringify({ clue: "a torn page in the reeve's ledger", why: "found in the mill office" }));
   assert.ok(given.ok, JSON.stringify(given));
   const lines = getDatabase().prepare(`SELECT content FROM campaign_messages WHERE campaign_id = ? AND author_type = 'system'`).all(table.id).map((row) => row.content);
   assert.ok(lines.includes("A clue: A torn page in the reeve's ledger"), lines.join(" | "));
-  const again = handleStoryMark(campaign, JSON.stringify({ clue: "torn page" }));
+  const again = handleStoryMark(campaign, JSON.stringify({ clue: "A torn page in the reeve's ledger" }));
   assert.equal(again.refused, "rules");
   assert.equal(handleStoryMark(campaign, JSON.stringify({})).retry, true);
   const learned = handleStoryMark(campaign, JSON.stringify({ learned: secret.title }));
@@ -196,7 +200,7 @@ await test("a filled clock becomes a prep card, a planned moment on the arc, and
   assert.ok(notice, "no story_clock_filled event");
   assert.equal(JSON.parse(notice.payload_json).name, "The ritual at the weir");
   // Full is full: the storyteller is told to play it instead.
-  const more = handleStoryMark(getCampaignById(table.id), JSON.stringify({ clock: "ritual" }));
+  const more = handleStoryMark(getCampaignById(table.id), JSON.stringify({ clock: "The ritual at the weir" }));
   assert.equal(more.refused, "rules");
 });
 

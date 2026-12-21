@@ -8,8 +8,11 @@
 // the GM and the storyteller both move, kept with its history so the GM can
 // see who moved it and why, and so a revert or an argument has a record.
 //
-// Pure by design: no "@/" imports and no I/O, so scripts/test-story-clocks.mjs
-// drives every decision without a database. The rim is src/lib/db/story-clocks.ts.
+// Pure by design: no "@/" imports and no I/O (the one import is the text
+// helpers, themselves pure), so scripts/test-story-clocks.mjs drives every
+// decision without a database. The rim is src/lib/db/story-clocks.ts.
+
+import { findNamed, namesHolding } from "../language/text-logic.ts";
 
 export const CLOCK_NAME_MAX = 80;
 export const CLOCK_FILLS_MAX = 300;
@@ -221,20 +224,19 @@ export function clockLine(clock: Pick<StoryClock, "name" | "filled" | "segments"
   return `${clock.name} [${state}]: when it fills, ${clock.fills.replace(/^when it fills,?\s*/i, "")}`;
 }
 
-// The clock the storyteller named, by id or by its name in any case. A name
-// that matches more than one is refused rather than guessed.
+// The clock the storyteller named, by id or by its whole name. A name that
+// only shares words with a clock is refused with the clocks listed, never
+// guessed: moving the wrong clock changes the world.
 export function findClock(clocks: StoryClock[], ref: string): StoryClock | { error: string; retry: true } {
-  const wanted = ref.trim().toLowerCase();
   const byId = clocks.find((clock) => clock.id === ref.trim());
   if (byId) return byId;
-  const named = clocks.filter((clock) => clock.name.toLowerCase() === wanted);
-  if (named.length === 1) return named[0];
-  const partial = clocks.filter((clock) => clock.name.toLowerCase().includes(wanted));
-  if (wanted && partial.length === 1) return partial[0];
-  const names = clocks.map((clock) => `"${clock.name}"`).join(", ");
+  const named = findNamed(clocks, ref, (clock) => [clock.name]);
+  if (named) return named;
+  const near = namesHolding(clocks, ref, (clock) => [clock.name]);
+  const names = (near.length ? near : clocks).map((clock) => `"${clock.name}"`).join(", ");
   return {
     error: clocks.length
-      ? `No single clock is called "${ref}". The clocks are ${names}.`
+      ? `No clock is called "${ref}". ${near.length ? "Did you mean" : "The clocks are"} ${names}?`
       : "This campaign has no clocks.",
     retry: true,
   };

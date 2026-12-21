@@ -1,3 +1,4 @@
+import { textKey } from "@/lib/language/text-logic";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { listBeats } from "@/lib/db/workshop-beats";
 import { listPrepCards } from "@/lib/db/prep-cards";
@@ -179,7 +180,7 @@ export function copyStoryClues(
   toCampaignId: string,
   options: { keepState: boolean; target: (clue: Clue) => Clue["target"]; only?: (clue: Clue) => boolean },
 ): number {
-  const keyOf = (clue: Clue) => `${clue.revelationId}\u0000${clue.text.toLowerCase()}`;
+  const keyOf = (clue: Clue) => `${clue.revelationId}\u0000${textKey(clue.text)}`;
   const existing = new Map(listStoryClues(toCampaignId).map((clue) => [keyOf(clue), clue.id]));
   let copied = 0;
   for (const clue of listStoryClues(fromCampaignId)) {
