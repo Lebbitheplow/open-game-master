@@ -8,7 +8,7 @@
 //
 // The table is the seed's Living World Table, one per viewport, run by the
 // owner as a human GM with one player seated.
-import { request } from "@playwright/test";
+import { request } from "playwright-core";
 import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 async function axeBothThemes(t, selector, label) {
@@ -24,6 +24,30 @@ async function axeBothThemes(t, selector, label) {
   await page.evaluate(() => {
     document.documentElement.dataset.theme = "dark";
   });
+}
+
+// Records getAnimations() on each element matching `selector` the moment it
+// enters the page: an entrance is short, and checked after the fact it has
+// already finished.
+async function watchEntrances(page, selector) {
+  await page.evaluate((wanted) => {
+    const seen = (window.__entrances ??= {});
+    seen[wanted] = [];
+    new MutationObserver((records) => {
+      for (const record of records) {
+        for (const node of record.addedNodes) {
+          if (!(node instanceof Element)) continue;
+          for (const element of [node, ...node.querySelectorAll(wanted)]) {
+            if (element.matches(wanted)) seen[wanted].push(element.getAnimations().length);
+          }
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }, selector);
+}
+
+async function entrances(page, selector) {
+  return page.evaluate((wanted) => window.__entrances?.[wanted] ?? [], selector);
 }
 
 export default {
@@ -68,12 +92,13 @@ export default {
     await dialog.locator("input").last().fill("Fire took the granaries.");
     await t.shot("place-state-dialog");
     await axeBothThemes(t, "[data-testid='place-state-dialog']", "the What has happened dialog");
+    await watchEntrances(page, "[data-place-state='razed']");
     await t.tap(dialog.getByRole("button", { name: "Save what happened" }));
     await eventually(async () => (await dialog.count()) === 0, { label: "the dialog closed once saved" });
     const razed = card.locator("[data-place-state='razed']").first();
     await eventually(() => razed.count(), { timeoutMs: 20_000, label: "the card shows the razing" });
-    const moving = await razed.evaluate((element) => element.getAnimations().length);
-    check(moving > 0, `the new state plays its entrance (${moving} animations)`);
+    const moving = await entrances(page, "[data-place-state='razed']");
+    check(moving.some((count) => count > 0), `the new state plays its entrance (${moving.join(", ")} animations)`);
     check((await card.locator("[data-place-history]").count()) === 1, "the held state it replaced is in the history");
     await t.shot("place-card-razed");
 
@@ -85,11 +110,12 @@ export default {
     await eventually(() => razing.count(), { label: "the razing as news" });
     await t.shot("news-gm");
     await axeBothThemes(t, "[data-testid='world-news']", "the News section");
+    await watchEntrances(page, "[data-news-item='heard']");
     await t.tap(razing.getByRole("button", { name: /Let the party hear/ }));
     const told = news.locator("[data-news-item='heard']", { hasText: /Fairhaven is now razed/ }).first();
     await eventually(() => told.count(), { timeoutMs: 20_000, label: "the razing, heard" });
-    const entering = await told.evaluate((element) => element.getAnimations().length);
-    check(entering > 0, `the news the party now holds plays its entrance (${entering} animations)`);
+    const entering = await entrances(page, "[data-news-item='heard']");
+    check(entering.some((count) => count > 0), `the news the party now holds plays its entrance (${entering.join(", ")} animations)`);
 
     // ---- what the player may read ----
     const playerApi = await request.newContext();

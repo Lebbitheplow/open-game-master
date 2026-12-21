@@ -25,7 +25,7 @@ export function placeStateLabel(t: T, state: Pick<PlaceState, "kind" | "factionN
   const faction = state.factionName;
   switch (state.kind) {
     case "held":
-      return faction ? t("Held by {faction}", { faction }) : t("Held by another power");
+      return faction ? t("Held by {faction}", { faction }) : t("Held by a faction");
     case "besieged":
       return faction ? t("Besieged by {faction}", { faction }) : t("Besieged");
     case "razed":
