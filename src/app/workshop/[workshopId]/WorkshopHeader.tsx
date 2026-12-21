@@ -6,7 +6,7 @@ import { headIcon } from "@/app/workshop/kit";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { ui } from "@/lib/ui";
 import { ImportBundleButton } from "@/app/workshop/ImportBundleButton";
 import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
@@ -14,8 +14,11 @@ import { AddonImportButton } from "@/app/workshop/AddonImportButton";
 import type { WorkshopSummary } from "@/app/workshop/types";
 import { CreateButton } from "@/app/workshop/[workshopId]/CreateChooser";
 import { useT } from "@/lib/locale";
-import { CoauthorsDialog } from "@/app/workshop/coauthors/CoauthorsDialog";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+
+// The co-authors dialog loads the first time it is opened, and stays
+// mounted after so it animates closed; most workshops are never shared.
+const CoauthorsDialog = lazy(() => import("@/app/workshop/coauthors/CoauthorsDialog").then((module) => ({ default: module.CoauthorsDialog })));
 
 // The hub's masthead: the way back to the shelf, the workshop's name
 // (editable in place), and the four things that act on the workshop as a
@@ -43,6 +46,8 @@ export function WorkshopHeader({
   const [titleDraft, setTitleDraft] = useState("");
   const [cloning, setCloning] = useState(false);
   const [coauthorsOpen, setCoauthorsOpen] = useState(false);
+  const [coauthorsMounted, setCoauthorsMounted] = useState(false);
+  if (coauthorsOpen && !coauthorsMounted) setCoauthorsMounted(true);
   const coauthorsOffered = hostOffers(useCapabilities(), "workshopCoauthors");
   // A co-author edits it; deleting or copying it out stays the owner's
   // (src/lib/workshop/coauthors-logic.ts).
@@ -199,8 +204,10 @@ export function WorkshopHeader({
           ) : null}
         </div>
       </div>
-      {coauthorsOffered ? (
-        <CoauthorsDialog workshopId={workshop.id} title={workshop.title} open={coauthorsOpen} onOpenChange={setCoauthorsOpen} onChanged={onCoauthors} />
+      {coauthorsOffered && coauthorsMounted ? (
+        <Suspense fallback={null}>
+          <CoauthorsDialog workshopId={workshop.id} title={workshop.title} open={coauthorsOpen} onOpenChange={setCoauthorsOpen} onChanged={onCoauthors} />
+        </Suspense>
       ) : null}
       <div className="flex flex-wrap gap-2">
         <CreateButton onClick={onCreate} />
