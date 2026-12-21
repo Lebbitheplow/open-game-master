@@ -223,7 +223,7 @@ function godLine(faction: Faction, gods: GodsView): string {
     .filter((character) => gods.patrons[character.id] === faction.id || favourOf(gods.favour, character.id, faction.id) !== 0)
     .map((character) => {
       const favour = favourOf(gods.favour, character.id, faction.id);
-      const rank = topRank(faction.ranks, favour);
+      const rank = topRank(faction.ranks ?? [], favour);
       return `${character.name}${gods.patrons[character.id] === faction.id ? "" : " (not a worshipper)"} ${favour >= 0 ? "+" : ""}${favour}${rank ? ` ${rank.name}` : ""}`;
     });
   return `- ${faction.name} (a god; favour: ${faithful.length ? faithful.join(", ") : "nobody worships it yet"})`;
@@ -250,7 +250,7 @@ export function renderFactionsForPrompt(
     const standing = reputation[faction.id] ?? 0;
     // A rank part only where the faction has ranks: a table without pays
     // nothing for them.
-    const rank = faction.kind === "deity" ? "" : rankForPrompt(faction.ranks, standing);
+    const rank = faction.kind === "deity" ? "" : rankForPrompt(faction.ranks ?? [], standing);
     const base =
       faction.kind === "deity"
         ? godLine(faction, gods)

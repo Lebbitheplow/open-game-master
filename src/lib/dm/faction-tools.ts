@@ -29,7 +29,7 @@ export const factionTools: ToolDef[] = [
     function: {
       name: "adjust_reputation",
       description:
-        "Move the party's standing with a faction by a step or two after something they did in front of that faction's people: kept a bargain, robbed a caravan, saved a member. The server clamps it to the minus five to five ladder. Call it before narrating the faction's reaction.",
+        "Move the party's standing with a faction a step or two for what its people saw or heard them do. The server clamps it to -5..5. Call it before narrating their reaction.",
       parameters: {
         type: "object",
         additionalProperties: false,
@@ -37,6 +37,7 @@ export const factionTools: ToolDef[] = [
           faction: { type: "string", description: "The faction's name or id from GAME STATE." },
           delta: { type: "integer", minimum: -2, maximum: 2, description: "Plus for regard, minus for grievance." },
           reason: { type: "string", description: "One line on what earned it." },
+          character: { type: "string", description: "A god's worshipper (characterId)." },
         },
         required: ["faction", "delta", "reason"],
       },
@@ -61,26 +62,17 @@ export const factionTools: ToolDef[] = [
   },
 ];
 
-// The tools as a table is offered them. A table with a god gets one more
-// field on adjust_reputation: a god's favour is each worshipper's own, so the
-// call may name whose. A table without one pays nothing for it.
+// The tools as a table is offered them. A god's favour is each worshipper's
+// own, so on a table with a god adjust_reputation may name whose; a table
+// without one is not offered the field and pays nothing for it.
 export function factionToolsFor(campaignId: string): ToolDef[] {
-  if (!listFactions(campaignId).some((faction) => faction.kind === "deity")) {
+  if (listFactions(campaignId).some((faction) => faction.kind === "deity")) {
     return factionTools;
   }
   return factionTools.map((tool) => {
     if (tool.function.name !== "adjust_reputation") return tool;
-    const parameters = tool.function.parameters as { properties: Record<string, unknown> };
-    return {
-      ...tool,
-      function: {
-        ...tool.function,
-        parameters: {
-          ...tool.function.parameters,
-          properties: { ...parameters.properties, character: { type: "string", description: "A god (deity) only: whose favour, by characterId. Unset moves every worshipper's." } },
-        },
-      },
-    };
+    const { character: _character, ...properties } = (tool.function.parameters as { properties: Record<string, unknown> }).properties;
+    return { ...tool, function: { ...tool.function, parameters: { ...tool.function.parameters, properties } } };
   });
 }
 
