@@ -259,8 +259,8 @@ declare global {
 function libav(): Promise<LibAV> {
   const loading = (globalThis.__odmUploadLibav ??= (async () => {
     const entry = await fetched(libavModuleUrl);
-    const module = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ entry)) as { default: { LibAV(options: object): Promise<LibAV> } };
-    const av = await module.default.LibAV({ noworker: true, nothreads: true });
+    const loaded = (await import(/* webpackIgnore: true */ /* turbopackIgnore: true */ entry)) as { default: { LibAV(options: object): Promise<LibAV> } };
+    const av = await loaded.default.LibAV({ noworker: true, nothreads: true });
     // ffmpeg notes every timestamp it rounds; only real errors reach the log.
     await (av.av_log_set_level as (level: number) => Promise<void>)(av.AV_LOG_ERROR as number).catch(() => undefined);
     return av;
