@@ -1,0 +1,189 @@
+"use client";
+
+import { useState } from "react";
+import { Check, X } from "lucide-react";
+import { Select } from "@/components/ui/Select";
+import { cn } from "@/lib/cn";
+import { readWrite } from "@/lib/load-state";
+import { useT } from "@/lib/locale";
+import type { ClockAttachOptions } from "@/lib/db/story-views";
+import {
+  CLOCK_FILLS_MAX,
+  CLOCK_MAX_SEGMENTS,
+  CLOCK_MIN_SEGMENTS,
+  CLOCK_NAME_MAX,
+  CLOCK_PRESETS,
+  DEFAULT_CLOCK_PACE,
+  type ClockAttachKind,
+  type ClockPace,
+  type StoryClock,
+} from "@/lib/story/clocks-logic";
+import { chip, chipOn, chipRow } from "@/app/workshop/kit";
+import { ClockFace } from "./ClockFace";
+import { KitButton, PanelError, panelField } from "./PanelKit";
+
+// Making or changing a clock. Everything that can be picked is picked: its
+// size from the usual four, six and eight (or another number), what it
+// belongs to from the factions and quests this campaign or workshop holds,
+// and what moves it from three plain choices. Only its name and what happens
+// when it fills are written, because nothing could list those.
+
+export type ClockAttachFilter = { kind: Exclude<ClockAttachKind, "threat">; id: string };
+
+export function ClockForm({
+  campaignId,
+  attach,
+  filter,
+  workshop,
+  clock,
+  onDone,
+}: {
+  campaignId: string;
+  attach: ClockAttachOptions;
+  filter?: ClockAttachFilter;
+  workshop: boolean;
+  // The clock being changed; none makes a new one.
+  clock?: StoryClock;
+  onDone: (saved: boolean) => void;
+}) {
+  const t = useT();
+  const [name, setName] = useState(clock?.name ?? "");
+  const [segments, setSegments] = useState(clock?.segments ?? 6);
+  const [attachKind, setAttachKind] = useState<ClockAttachKind>(clock?.attachKind ?? filter?.kind ?? "threat");
+  const [attachId, setAttachId] = useState(clock?.attachId ?? filter?.id ?? "");
+  const [fills, setFills] = useState(clock?.fills ?? "");
+  const [pace, setPace] = useState<ClockPace>(clock?.pace ?? DEFAULT_CLOCK_PACE);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const custom = !(CLOCK_PRESETS as readonly number[]).includes(segments);
+
+  const paceOptions: Array<{ value: ClockPace; label: string; hint: string }> = [
+    { value: "day", label: t("One segment each new day"), hint: t("Rests, travel and downtime move it, so the world goes on while the party is busy.") },
+    { value: "week", label: t("One segment each week"), hint: t("For a slow plan that takes a season to ripen.") },
+    { value: "manual", label: t("Only when someone moves it"), hint: t("You or the storyteller move it when something in the story pushes it.") },
+  ];
+  const kindOptions: Array<{ value: ClockAttachKind; label: string; disabled?: boolean }> = [
+    { value: "faction", label: t("A faction"), disabled: !attach.faction.length },
+    { value: "quest", label: workshop ? t("A quest (a \"reason to go\" card)") : t("A quest"), disabled: !attach.quest.length },
+    { value: "threat", label: t("A threat of its own") },
+  ];
+  const targets = attachKind === "threat" ? [] : attach[attachKind];
+
+  async function save() {
+    setBusy(true);
+    setError("");
+    try {
+      const sent = await readWrite(t,
+        fetch(clock ? `/api/campaigns/${campaignId}/dm/clocks/${clock.id}` : `/api/campaigns/${campaignId}/dm/clocks`, {
+          method: clock ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, segments, attachKind, attachId: attachKind === "threat" ? "" : attachId, fills, pace }),
+        }),
+        t("That clock could not be saved."),
+      );
+      if (sent.error !== null) {
+        setError(sent.unanswered ? `${sent.error} ${t("Your changes are kept here.", { context: "sb.keptHere" })}` : sent.error);
+        return;
+      }
+      onDone(true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="panel reveal space-y-2 rounded-lg p-2.5" data-clock-form="">
+      <div className="flex items-center gap-2.5">
+        <ClockFace segments={segments} filled={Math.min(segments, clock?.filled ?? 0)} size={40} label={t("A clock of {segments} segments", { segments })} />
+        <label className="flex min-w-0 flex-1 flex-col gap-0.5 text-[11px] text-stone-400">
+          {t("Name")}
+          <input
+            value={name}
+            onChange={(event) => setName(event.target.value.slice(0, CLOCK_NAME_MAX))}
+            placeholder={t("The cult finishes the ritual")}
+            className={panelField}
+          />
+        </label>
+      </div>
+      <fieldset className="space-y-1">
+        <legend className="text-[11px] text-stone-400">{t("Segments")}</legend>
+        <div className={chipRow} data-pill-group="">
+          {CLOCK_PRESETS.map((size) => (
+            <button
+              key={size}
+              type="button"
+              aria-pressed={segments === size}
+              data-on={segments === size ? "" : undefined}
+              onClick={() => setSegments(size)}
+              className={cn(chip, "min-h-10 min-w-10 rounded-md border border-stone-700", segments === size && chipOn)}
+            >
+              {size}
+            </button>
+          ))}
+          <label className={cn(chip, "flex min-h-10 items-center gap-1.5 rounded-md border border-stone-700", custom && chipOn)}>
+            {t("Other")}
+            <input
+              type="number"
+              min={CLOCK_MIN_SEGMENTS}
+              max={CLOCK_MAX_SEGMENTS}
+              value={segments}
+              onChange={(event) => setSegments(Math.min(CLOCK_MAX_SEGMENTS, Math.max(CLOCK_MIN_SEGMENTS, Math.round(Number(event.target.value)) || CLOCK_MIN_SEGMENTS)))}
+              aria-label={t("Segments, from {min} to {max}", { min: CLOCK_MIN_SEGMENTS, max: CLOCK_MAX_SEGMENTS })}
+              className="w-12 bg-transparent text-center tabular-nums outline-none"
+            />
+          </label>
+        </div>
+      </fieldset>
+      {filter ? null : (
+        <div className="grid gap-2 sm:grid-cols-2">
+          <label className="flex flex-col gap-0.5 text-[11px] text-stone-400">
+            {t("Belongs to")}
+            <Select<ClockAttachKind>
+              value={attachKind}
+              label={t("Belongs to")}
+              onChange={(kind) => {
+                setAttachKind(kind);
+                setAttachId(kind === "threat" ? "" : attach[kind][0]?.id ?? "");
+              }}
+              options={kindOptions}
+            />
+          </label>
+          {attachKind !== "threat" ? (
+            <label className="reveal flex flex-col gap-0.5 text-[11px] text-stone-400">
+              {attachKind === "faction" ? t("Which faction") : t("Which quest")}
+              <Select
+                value={attachId}
+                label={attachKind === "faction" ? t("Which faction") : t("Which quest")}
+                onChange={setAttachId}
+                options={targets.map((entry) => ({ value: entry.id, label: entry.name }))}
+              />
+            </label>
+          ) : null}
+        </div>
+      )}
+      <label className="flex flex-col gap-0.5 text-[11px] text-stone-400">
+        {t("When it fills")}
+        <textarea
+          value={fills}
+          onChange={(event) => setFills(event.target.value.slice(0, CLOCK_FILLS_MAX))}
+          rows={2}
+          placeholder={t("The dead rise in Millbrook's churchyard.")}
+          className={cn(panelField, "leading-5")}
+        />
+      </label>
+      <label className="flex flex-col gap-0.5 text-[11px] text-stone-400">
+        {t("What moves it")}
+        <Select<ClockPace> value={pace} label={t("What moves it")} onChange={setPace} options={paceOptions} />
+      </label>
+      {error ? <PanelError className="text-[11px]">{error}</PanelError> : null}
+      <div className="flex gap-1.5">
+        <KitButton tone="primary" disabled={busy || !name.trim() || !fills.trim() || (attachKind !== "threat" && !attachId)} busy={busy} onClick={() => void save()} className="min-h-10">
+          {busy ? null : <Check className="size-3.5" />} {clock ? t("Save the clock") : t("Make the clock")}
+        </KitButton>
+        <KitButton onClick={() => onDone(false)} className="min-h-10">
+          <X className="size-3.5" /> {t("Cancel")}
+        </KitButton>
+      </div>
+    </div>
+  );
+}

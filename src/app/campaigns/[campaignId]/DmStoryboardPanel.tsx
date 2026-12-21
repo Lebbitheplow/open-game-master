@@ -30,7 +30,8 @@ import { Sheet } from "@/components/ui/Sheet";
 import { KIND_TONE } from "@/app/workshop/storyboard/beat-fields";
 import { BeatBoard } from "@/app/workshop/storyboard/BeatBoard";
 import { BeatEditor } from "@/app/workshop/storyboard/BeatEditor";
-import { CompileCard, SharedWorkshopCard, SuggestionsCard } from "@/app/workshop/storyboard/BoardAsides";
+import { ClocksCard, CompileCard, CompileWarnings, SecretsCard, SharedWorkshopCard, SuggestionsCard } from "@/app/workshop/storyboard/BoardAsides";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { useT, useTp } from "@/lib/locale";
 import { LoadingBlock } from "@/components/PageSkeleton";
 
@@ -87,6 +88,9 @@ export function DmStoryboardPanel({
   const t = useT();
   const tp = useTp();
   const [data, setData] = useState<Payload | null>(null);
+  // Every fresh read of the board, so the clue and clock cards beside it
+  // read again when a card is added, renamed or deleted.
+  const [reads, setReads] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
   const [edit, setEdit] = useState<Beat | null>(null);
   const [newKind, setNewKind] = useState<BeatKind>("hook");
@@ -95,6 +99,8 @@ export function DmStoryboardPanel({
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const board = layout === "board";
+  // Clues and clocks need a host that keeps them (capabilities storyPrep).
+  const storyPrep = hostOffers(useCapabilities(), "storyPrep");
   // In the card's sheet the sentence sits under a long editor; a new one is
   // scrolled to, so it is seen as well as announced.
   const sheetError = useRef<HTMLDivElement>(null);
@@ -113,6 +119,7 @@ export function DmStoryboardPanel({
       readLoad<Payload>(t, fetch(`/api/campaigns/${campaignId}/dm/storyboard`), t("The storyboard")).then((outcome) => {
         if (outcome.payload) {
           setData(outcome.payload);
+          setReads((current) => current + 1);
         }
         settle(outcome);
         return outcome.payload;
@@ -324,6 +331,16 @@ export function DmStoryboardPanel({
             onAdd={(kind, title) => void add(kind, title)}
           />
           {nodes.length ? <CompileCard summary={data.compiled.summary} /> : null}
+          {storyPrep ? (
+            <>
+              <SecretsCard
+                workshopId={campaignId}
+                refreshKey={reads}
+                onChanged={() => void load()}
+              />
+              <ClocksCard workshopId={campaignId} refreshKey={reads} />
+            </>
+          ) : null}
           {data.shared ? (
             <SharedWorkshopCard
               workshopId={campaignId}
@@ -472,6 +489,7 @@ export function DmStoryboardPanel({
           {data.compiled.summary.arcRefusal ? (
             <p className="reveal text-[10px] text-amber-300/70">{data.compiled.summary.arcRefusal}</p>
           ) : null}
+          <CompileWarnings warnings={data.compiled.summary.warnings} />
         </div>
       ) : null}
     </div>
