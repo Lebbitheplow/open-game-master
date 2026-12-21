@@ -53,7 +53,9 @@ export type BuildBookOptions = {
 
 const color = ([r, g, b]: RGB) => rgb(r, g, b);
 
-function faceOf(font: PDFFont): Face {
+// Shared with the story export (src/lib/export/pdf.ts), which sets its
+// pages with the same flow, type and paper.
+export function faceOf(font: PDFFont): Face {
   const covered = new Set(font.getCharacterSet());
   const widths = new Map<string, number>();
   return {
@@ -70,7 +72,7 @@ function faceOf(font: PDFFont): Face {
   };
 }
 
-type Fonts = Partial<Record<FontName, PDFFont>>;
+export type Fonts = Partial<Record<FontName, PDFFont>>;
 
 function layout(book: AdventureBook, faces: Faces, images: Map<string, PDFImage>, options: BuildBookOptions, refs: Map<string, number>, previous: Writer["contents"]): Writer {
   const flow = new Flow(geometryFor(options.pageSize), faces, (src) => {
@@ -142,7 +144,7 @@ async function drawRaster(page: PDFPage, op: Extract<Op, { k: "text" }>, doc: PD
   page.drawImage(image, { x: op.x, y: op.y - op.size * 0.3, width: rasterizer.widthOf(op.text, op.size), height: op.size * 1.3 });
 }
 
-function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, PDFImage>): void {
+export function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, PDFImage>): void {
   switch (op.k) {
     case "text": {
       const font = fonts[op.font] ?? fonts.serif!;
@@ -178,7 +180,7 @@ function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, PDFImag
 
 // The paper, the rule under the top margin and the folio: what every page
 // but the cover carries.
-function furniture(page: PDFPage, sheet: Page, number: number, fonts: Fonts, width: number, height: number, left: boolean): void {
+export function furniture(page: PDFPage, sheet: Page, number: number, fonts: Fonts, width: number, height: number, left: boolean): void {
   page.drawRectangle({ x: 0, y: 0, width, height, color: color(PAPER) });
   if (sheet.kind !== "body") return;
   page.drawLine({ start: { x: 46, y: height - 38 }, end: { x: width - 46, y: height - 38 }, thickness: 0.5, color: color(GOLD) });

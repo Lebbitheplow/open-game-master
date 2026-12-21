@@ -1,4 +1,4 @@
-import { searchKey, textKey } from "@/lib/language/text-logic";
+import { compareNames, searchKey, textKey } from "@/lib/language/text-logic";
 
 // The transcript view's rules (the Story > Transcript panel and the export's
 // voice transcript), with no database: which session a line belongs to,
@@ -108,15 +108,15 @@ export function summarizeSessions(spans: readonly SessionSpan[], lines: readonly
     .sort((a, b) => b[0] - a[0])
     .map(([number, list]) => {
       const span = spanOf.get(number);
-      const ordered = [...list].sort(byWhenSaid);
+      const said = list.map((line) => line.startedAt).sort();
       return {
         number,
         startedAt: span?.startedAt ?? null,
         endedAt: span?.endedAt ?? null,
         ended: span?.ended ?? true,
         lines: list.length,
-        firstAt: ordered[0]?.startedAt ?? null,
-        lastAt: ordered[ordered.length - 1]?.startedAt ?? null,
+        firstAt: said.length ? said.reduce((a, b) => (a < b ? a : b)) : null,
+        lastAt: said.length ? said.reduce((a, b) => (a > b ? a : b)) : null,
         speakers: speakerCounts(list),
       };
     });
@@ -127,11 +127,13 @@ export function speakerCounts(lines: readonly Pick<ViewLine, "speaker">[]): Arra
   for (const line of lines) {
     counts.set(line.speaker, (counts.get(line.speaker) ?? 0) + 1);
   }
-  return [...counts.entries()].map(([name, count]) => ({ name, lines: count })).sort((a, b) => b.lines - a.lines || a.name.localeCompare(b.name));
+  return [...counts.entries()].map(([name, count]) => ({ name, lines: count })).sort((a, b) => b.lines - a.lines || compareNames(a.name, b.name));
 }
 
 export function byWhenSaid(a: Pick<ViewLine, "startedAt" | "createdAt">, b: Pick<ViewLine, "startedAt" | "createdAt">): number {
-  return a.startedAt.localeCompare(b.startedAt) || a.createdAt.localeCompare(b.createdAt);
+  // ISO times compare as written.
+  const order = (x: string, y: string) => (x < y ? -1 : x > y ? 1 : 0);
+  return order(a.startedAt, b.startedAt) || order(a.createdAt, b.createdAt);
 }
 
 // A search reads the way people type: case, accents and extra spaces aside,

@@ -38,6 +38,15 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "app/api/campaigns/[campaignId]/export/route.ts#str-eq": [["key",1,"a query value read against the export's own copy id"]],
+    "app/api/campaigns/[campaignId]/export/sections/route.ts#str-eq": [["key",1,"a query value read against the export's own copy id"]],
+    "lib/export/export-model.ts#re-word": [["key",1,"a lore body's :::secret fence, the marker world-lore-logic.ts reads"]],
+    "lib/export/export-model.ts#str-list": [["key",2,"the export's own section ids and file formats"]],
+    "lib/export/export-sections-logic.ts#str-case": [["key",3,"stored ids: a fact's category and a quest's status"]],
+    "lib/export/export-sections-logic.ts#str-eq": [["key",7,"stored ids compared: a quest's status and visibility, a lore entry's visibility, a note's visibility and author kind"]],
+    "lib/export/html.ts#str-eq": [["key",1,"the export's own section id"]],
+    "lib/export/pdf.ts#str-eq": [["key",1,"the document's own ids: its locale and which copy it is"]],
+    "lib/export/pdf.ts#str-list": [["key",1,"the book typefaces' own names"]],
     "lib/schemas/request-problem-logic.ts#[a-z]": [["key",2,"a schema field's own camelCase key split into words for a refusal; never a person's text"]],
     "lib/schemas/request-problem-logic.ts#str-key": [["key",1,"a schema field's own key read in the table of the sheet's words for it"]],
     "lib/schemas/request-problem-logic.ts#toLowerCase": [["display",1,"a schema field's own key (featChoices) put in words for a refusal, shown, never compared"]],
@@ -448,7 +457,6 @@
     "lib/battlemap/monster-hand-parts.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
     "lib/dm/enemy-hp-fix.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "lib/dm/enemy-hp-fix.ts#toLowerCase": [["key",1,"condition label (engine vocabulary)"]],
-    "app/api/campaigns/[campaignId]/export/route.ts#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/campaigns/[campaignId]/item-proposals/[proposalId]/route.ts#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/campaigns/[campaignId]/lore-check/route.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/api/campaigns/[campaignId]/messages/[messageId]/renarrate/route.ts#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

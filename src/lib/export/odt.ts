@@ -1,6 +1,7 @@
 import JSZip from "jszip";
 import { OGM_SITE } from "@/lib/share/caption-logic";
-import { escapeXml, type StoryChapter, type StoryDocument } from "@/lib/export/story-document";
+import { ENGLISH_LABELS, paragraphsOf, type ExportItem, type ExportSection } from "@/lib/export/export-model";
+import { documentSections, escapeXml, type StoryDocument } from "@/lib/export/story-document";
 
 // Renders a StoryDocument as an .odt (OpenDocument Text): a ZIP of ODF XML
 // parts. Chapters are outline-level headings, so LibreOffice indexes them into
@@ -40,52 +41,49 @@ function bulletList(items: string[]): string {
 }
 
 function summaryParagraphs(text: string): string {
-  return text
-    .split(/\n{2,}/)
-    .map((block) => block.trim())
-    .filter(Boolean)
+  return paragraphsOf(text)
     .map((block) => paragraph("Standard", block))
     .join("");
 }
 
-function chapterBody(chapter: StoryChapter): string {
-  const highlights = bulletList(chapter.highlights);
-  const summary = chapter.summary.trim() ? summaryParagraphs(chapter.summary) : "";
-  const transcript = chapter.transcript.length
-    ? `<text:h text:style-name="Heading_20_2" text:outline-level="2">Transcript</text:h>` +
-      chapter.transcript
+function heading(level: 1 | 2 | 3 | 4, text: string): string {
+  return `<text:h text:style-name="Heading_20_${level}" text:outline-level="${level}">${escapeXml(text)}</text:h>`;
+}
+
+function itemBody(item: ExportItem, secretLabel: string): string {
+  if (item.level === 1) {
+    return heading(2, item.heading ?? "") + (item.body ? summaryParagraphs(item.body) : "");
+  }
+  const title = item.heading
+    ? `<text:h text:style-name="Heading_20_3" text:outline-level="3">${escapeXml(item.heading)}${
+        item.secret ? ` <text:span text:style-name="Secret">(${escapeXml(secretLabel)})</text:span>` : ""
+      }</text:h>`
+    : "";
+  const lines = item.lines?.length
+    ? (item.linesHeading ? heading(4, item.linesHeading) : "") +
+      item.lines
         .map(
           (line) =>
-            `<text:p text:style-name="Standard"><text:span text:style-name="Speaker">${escapeXml(
+            `<text:p text:style-name="Standard">${line.time ? `<text:span text:style-name="Time">${escapeXml(line.time)}</text:span>  ` : ""}<text:span text:style-name="Speaker">${escapeXml(
               line.speaker,
             )}</text:span>  ${inlineText(line.text)}</text:p>`,
         )
         .join("")
     : "";
-  const act = chapter.actHeading
-    ? `<text:h text:style-name="Heading_20_1" text:outline-level="1">${escapeXml(chapter.actHeading)}</text:h>` +
-      (chapter.actRecap ? summaryParagraphs(chapter.actRecap) : "")
-    : "";
   return (
-    act +
-    `<text:h text:style-name="Heading_20_1" text:outline-level="1">${escapeXml(chapter.heading)}</text:h>` +
-    highlights +
-    summary +
-    transcript
+    title +
+    (item.meta ? paragraph("Subtitle", item.meta) : "") +
+    bulletList(item.bullets ?? []) +
+    (item.body ? summaryParagraphs(item.body) : "") +
+    lines
   );
 }
 
-function tableOfContents(chapters: StoryChapter[]): string {
-  const entries = chapters
-    .map(
-      (chapter) =>
-        (chapter.actHeading ? paragraph("Contents_20_1", chapter.actHeading) : "") +
-        paragraph("Contents_20_1", chapter.heading),
-    )
-    .join("");
+function tableOfContents(sections: ExportSection[], title: string): string {
+  const entries = sections.map((section) => paragraph("Contents_20_1", section.title)).join("");
   return `<text:table-of-content text:style-name="Sect1" text:protected="true" text:name="Table of Contents">
-    <text:table-of-content-source text:outline-level="10" text:use-outline-level="true">
-      <text:index-title-template text:style-name="Contents_20_Heading">Contents</text:index-title-template>
+    <text:table-of-content-source text:outline-level="2" text:use-outline-level="true">
+      <text:index-title-template text:style-name="Contents_20_Heading">${escapeXml(title)}</text:index-title-template>
       <text:table-of-content-entry-template text:outline-level="1" text:style-name="Contents_20_1">
         <text:index-entry-link-start text:style-name="Internet_20_Link"/>
         <text:index-entry-chapter/>
@@ -96,34 +94,33 @@ function tableOfContents(chapters: StoryChapter[]): string {
       </text:table-of-content-entry-template>
     </text:table-of-content-source>
     <text:index-body>
-      <text:index-title text:name="Table of Contents_Head"><text:p text:style-name="Contents_20_Heading">Contents</text:p></text:index-title>
+      <text:index-title text:name="Table of Contents_Head"><text:p text:style-name="Contents_20_Heading">${escapeXml(title)}</text:p></text:index-title>
       ${entries}
     </text:index-body>
   </text:table-of-content>`;
 }
 
 function buildContentXml(doc: StoryDocument): string {
-  const metaBits = [
-    doc.meta.theme,
-    `Level ${doc.meta.startingLevel} start`,
-    doc.meta.difficulty,
-    doc.meta.status,
-  ].filter(Boolean);
-
-  const questLog = doc.questLog.length
-    ? `<text:h text:style-name="Heading_20_1" text:outline-level="1">Quest Log</text:h>` +
-      bulletList(doc.questLog)
-    : "";
+  const labels = doc.labels ?? ENGLISH_LABELS;
+  const sections = documentSections(doc);
+  const metaBits = [doc.scopeLabel ?? "", doc.meta.theme, `Level ${doc.meta.startingLevel} start`, doc.meta.difficulty, doc.meta.status].filter(Boolean);
 
   const body =
     paragraph("Title", doc.title) +
     paragraph("Subtitle", metaBits.join("  ·  ")) +
+    (doc.copy === "gm" ? paragraph("GmCopy", labels.gmCopy) : "") +
     (doc.premise.trim() ? paragraph("Standard", doc.premise) : "") +
-    tableOfContents(doc.chapters) +
-    questLog +
-    doc.chapters.map(chapterBody).join("") +
+    tableOfContents(sections, labels.contents) +
+    sections
+      .map(
+        (section) =>
+          heading(1, section.title) +
+          (section.intro ? paragraph("Subtitle", section.intro) : "") +
+          section.items.map((item) => itemBody(item, labels.secret)).join(""),
+      )
+      .join("") +
     // The quiet credit every export carries (docs/sharing.md), a real link.
-    `<text:p text:style-name="Standard">Made with <text:a xlink:type="simple" xlink:href="${OGM_SITE}">Open Game Master</text:a></text:p>`;
+    `<text:p text:style-name="Standard">${escapeXml(labels.madeWith)} <text:a xlink:type="simple" xlink:href="${OGM_SITE}">Open Game Master</text:a></text:p>`;
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <office:document-content ${OFFICE_NS} office:version="1.3">
@@ -168,6 +165,23 @@ function buildStylesXml(): string {
       <style:paragraph-properties fo:margin-top="0.35cm" fo:margin-bottom="0.15cm"/>
       <style:text-properties fo:font-size="12pt" fo:font-weight="bold" style:text-transform="uppercase" fo:color="#6b6b6b"/>
     </style:style>
+    <style:style style:name="Heading_20_3" style:display-name="Heading 3" style:family="paragraph" style:parent-style-name="Standard" style:default-outline-level="3">
+      <style:paragraph-properties fo:margin-top="0.3cm" fo:margin-bottom="0.1cm"/>
+      <style:text-properties fo:font-size="13pt" fo:font-weight="bold" fo:color="#8a6d1f"/>
+    </style:style>
+    <style:style style:name="Heading_20_4" style:display-name="Heading 4" style:family="paragraph" style:parent-style-name="Standard" style:default-outline-level="4">
+      <style:paragraph-properties fo:margin-top="0.25cm" fo:margin-bottom="0.1cm"/>
+      <style:text-properties fo:font-size="10pt" fo:font-weight="bold" style:text-transform="uppercase" fo:color="#6b6b6b"/>
+    </style:style>
+    <style:style style:name="GmCopy" style:family="paragraph" style:parent-style-name="Standard">
+      <style:text-properties fo:font-weight="bold" fo:color="#b91c1c"/>
+    </style:style>
+    <style:style style:name="Time" style:family="text">
+      <style:text-properties fo:font-size="9pt" fo:color="#808080"/>
+    </style:style>
+    <style:style style:name="Secret" style:family="text">
+      <style:text-properties fo:font-style="italic" fo:color="#b91c1c"/>
+    </style:style>
     <style:style style:name="Contents_20_Heading" style:display-name="Contents Heading" style:family="paragraph" style:parent-style-name="Standard">
       <style:text-properties fo:font-size="15pt" fo:font-weight="bold" fo:color="#8a6d1f"/>
     </style:style>
@@ -188,7 +202,7 @@ function buildMetaXml(doc: StoryDocument): string {
 <office:document-meta ${OFFICE_NS} office:version="1.3">
   <office:meta>
     <meta:generator>Open Game Master</meta:generator>
-    <dc:title>${escapeXml(doc.title)} — Story</dc:title>
+    <dc:title>${escapeXml(doc.scopeLabel ? `${doc.title}: ${doc.scopeLabel}` : doc.title)}</dc:title>
     <dc:creator>Open Game Master</dc:creator>
     <meta:creation-date>${escapeXml(doc.meta.exportedAt)}</meta:creation-date>
     <dc:date>${escapeXml(doc.meta.exportedAt)}</dc:date>

@@ -59,7 +59,8 @@ export function transcriptPage(campaignId: string, viewer: { userId: string; ste
   const spans = campaignSessionSpans(campaignId);
   const all = listAllTranscriptLines(campaignId);
   const sessions = summarizeSessions(spans, all);
-  const session = wanted !== null && sessions.some((entry) => entry.number === wanted) ? wanted : (sessions[0]?.number ?? null);
+  // The session asked for, else the newest one anything was said in.
+  const session = wanted !== null && sessions.some((entry) => entry.number === wanted) ? wanted : sessions.length ? Math.max(...sessions.map((entry) => entry.number)) : null;
   const lines = session === null
     ? []
     : all.filter((line) => sessionOfLine(spans, line) === session).sort(byWhenSaid).map((line) => shown(line, session, viewer));
