@@ -128,4 +128,83 @@ await test("Homebrewery: a feat's actions are lines of words under it, and the e
   assert.ok(result.lost[0].what.some((line) => /rolls none of them/.test(line)));
 });
 
+// ---- Version history and safety copies cover the new kinds ----
+
+const { inviteCoauthor, answerInvite } = await import("../src/lib/db/workshop-coauthors.ts");
+const { takeWorkshopSnapshot, restoreWorkshopSnapshot, SNAPSHOT_REASONS } = await import("../src/lib/db/workshop-snapshots.ts");
+const { getStoryClue } = await import("../src/lib/db/story-clues.ts");
+const cluesRoute = await world.route("campaigns/[campaignId]/dm/clues");
+const clueRoute = await world.route("campaigns/[campaignId]/dm/clues/[clueId]");
+const clocksRoute = await world.route("campaigns/[campaignId]/dm/clocks");
+const clockRoute = await world.route("campaigns/[campaignId]/dm/clocks/[clockId]");
+const versionsRoute = await world.route("campaigns/[campaignId]/versions");
+const entryRoute = await world.route("homebrew/[id]");
+const prep = createWorkshop(owner.id, { title: "Shared ash prep" });
+const partner = world.addUser("partner");
+assert.ok(!("error" in inviteCoauthor(prep.id, owner.id, partner.username)));
+assert.ok(answerInvite(prep.id, partner.id, true));
+const as = (user) => world.signIn(user);
+// The versions route reads its record from the address.
+async function versionsOf(kind, id) {
+  const response = await versionsRoute.GET(new Request(`http://test/?kind=${kind}&id=${encodeURIComponent(id)}`), { params: Promise.resolve({ campaignId: prep.id }) });
+  return { status: response.status, json: await response.json() };
+}
+let clue;
+let clock;
+
+await test("A clue and a clock keep earlier versions, each saying which author wrote it", async () => {
+  as(owner);
+  const madeClue = await call(cluesRoute, "POST", { text: "Soot on the bishop's sleeve." }, { campaignId: prep.id });
+  assert.equal(madeClue.status, 201, JSON.stringify(madeClue.json));
+  clue = madeClue.json.clue;
+  as(partner);
+  const edited = await call(clueRoute, "PATCH", { text: "Soot and ash on the bishop's sleeve." }, { campaignId: prep.id, clueId: clue.id });
+  assert.equal(edited.status, 200, JSON.stringify(edited.json));
+  as(owner);
+  await call(clueRoute, "PATCH", { text: "Ash on the bishop's sleeve." }, { campaignId: prep.id, clueId: clue.id });
+  const listed = await versionsOf("clue", clue.id);
+  assert.equal(listed.status, 200, JSON.stringify(listed.json));
+  const [newest, oldest] = listed.json.versions;
+  assert.equal(newest.data.text, "Soot and ash on the bishop's sleeve.");
+  assert.equal(newest.savedBy.username, partner.username, "the co-author's words, with their name");
+  assert.equal(oldest.data.text, "Soot on the bishop's sleeve.");
+  assert.equal(oldest.savedBy.username, owner.username);
+  assert.match(newest.summary, /bishop/);
+
+  const madeClock = await call(clocksRoute, "POST", { name: "The ash tide", segments: 6, attachKind: "threat", attachId: "", fills: "The coast burns.", pace: "manual" }, { campaignId: prep.id });
+  assert.equal(madeClock.status, 201, JSON.stringify(madeClock.json));
+  clock = madeClock.json.clock;
+  as(partner);
+  await call(clockRoute, "PATCH", { name: "The ash tide rises", segments: 8 }, { campaignId: prep.id, clockId: clock.id });
+  const clockVersions = await versionsOf("clock", clock.id);
+  assert.equal(clockVersions.json.versions[0].data.name, "The ash tide");
+  assert.equal(clockVersions.json.versions[0].data.segments, 6);
+  assert.equal(clockVersions.json.versions[0].savedBy.username, owner.username);
+  assert.match(clockVersions.json.versions[0].summary, /6 segments/);
+});
+
+await test("An option pool keeps earlier versions on the shelf, with the author of each", async () => {
+  as(owner);
+  const changed = await call(entryRoute, "PATCH", { data: { ...pool.data, desc: "Secrets of the ash, revised." } }, { id: pool.id });
+  assert.equal(changed.status, 200, JSON.stringify(changed.json));
+  const { listVersions } = await import("../src/lib/db/homebrew-versions.ts");
+  const versions = listVersions(pool.id);
+  assert.equal(versions[0].data.desc, "Secrets of the ash.");
+  assert.equal(versions[0].data.options.length, 2);
+});
+
+await test("A safety copy holds the workshop's clues and clocks and puts them back; a document merged in has its own reason", async () => {
+  assert.ok(SNAPSHOT_REASONS.includes("document-merge"));
+  const copy = takeWorkshopSnapshot(prep.id, "document-merge", "Before merging in Ash notes");
+  assert.equal(copy.counts.story_clues, 1);
+  assert.equal(copy.counts.story_clocks, 1);
+  as(owner);
+  const gone = await call(clueRoute, "DELETE", undefined, { campaignId: prep.id, clueId: clue.id });
+  assert.equal(gone.status, 200, JSON.stringify(gone.json));
+  assert.equal(getStoryClue(prep.id, clue.id), null);
+  const restored = restoreWorkshopSnapshot(prep.id, copy.id);
+  assert.ok(restored);
+  assert.equal(getStoryClue(prep.id, clue.id).text, "Ash on the bishop's sleeve.");
+});
+
 finish();

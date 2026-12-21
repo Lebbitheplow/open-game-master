@@ -21,6 +21,7 @@ import {
 import { chip, chipOn, chipRow } from "@/app/workshop/kit";
 import { ClockFace } from "./ClockFace";
 import { KitButton, PanelError, panelField } from "./PanelKit";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 
 // Making or changing a clock. Everything that can be picked is picked: its
 // size from the usual four, six and eight (or another number), what it
@@ -175,6 +176,22 @@ export function ClockForm({
         {t("What moves it")}
         <Select<ClockPace> value={pace} label={t("What moves it")} onChange={setPace} options={paceOptions} />
       </label>
+      {/* The clock's own fields before each save, and who wrote them
+          (src/lib/db/record-versions.ts): opening one fills the form. */}
+      {clock ? (
+        <EarlierVersions
+          record={{ campaignId, kind: "clock", id: clock.id }}
+          onOpen={(version) => {
+            const data = version.data ?? {};
+            if (typeof data.name === "string") setName(data.name);
+            if (typeof data.segments === "number") setSegments(data.segments);
+            if (data.attachKind === "faction" || data.attachKind === "quest" || data.attachKind === "threat") setAttachKind(data.attachKind);
+            if (typeof data.attachId === "string") setAttachId(data.attachId);
+            if (typeof data.fills === "string") setFills(data.fills);
+            if (data.pace === "day" || data.pace === "week" || data.pace === "manual") setPace(data.pace);
+          }}
+        />
+      ) : null}
       {error ? <PanelError className="text-[11px]">{error}</PanelError> : null}
       <div className="flex gap-1.5">
         <KitButton tone="primary" disabled={busy || !name.trim() || !fills.trim() || (attachKind !== "threat" && !attachId)} busy={busy} onClick={() => void save()} className="min-h-10">

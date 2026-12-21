@@ -23,6 +23,7 @@ const REASONS: Record<string, string> = {
   "bring-in": "Before prep was brought in",
   "world-file": "Before a WorldForge file was read in",
   "pdf-merge": "Before an adventure PDF was merged in",
+  "document-merge": "Before a document was merged in",
   "region-import": "Before a Region map was read in",
   "region-reroll": "Before the Region map was rolled again",
   "map-delete": "Before an Atlas map was deleted",
@@ -37,6 +38,8 @@ const COUNTED: Array<[table: string, one: string, many: string]> = [
   ["encounter_templates", "{n} fight", "{n} fights"],
   ["workshop_beats", "{n} card", "{n} cards"],
   ["prepared_maps", "{n} battle map", "{n} battle maps"],
+  ["story_clues", "{n} clue", "{n} clues"],
+  ["story_clocks", "{n} clock", "{n} clocks"],
 ];
 
 export function SafetyCopies({ workshopId, onRestored }: { workshopId: string; onRestored?: () => void }) {

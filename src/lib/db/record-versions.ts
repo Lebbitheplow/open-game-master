@@ -1,10 +1,12 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { VERSIONS_KEPT } from "@/lib/db/homebrew-versions";
 import { sameValue } from "@/lib/workshop/merge-logic";
+import { lastEdit } from "@/lib/db/workshop-coauthors";
 
 // The 20 saved versions homebrew entries keep (src/lib/db/homebrew-versions.ts),
 // for the records a workshop or a table keeps of its own: a lore entry, a
-// WorldForge entry, a prepared fight, a Storyboard card. Homebrew belongs to
+// WorldForge entry, a prepared fight, a Storyboard card, a clue and a progress
+// clock (src/lib/story). Homebrew belongs to
 // its author across every workshop and keeps its own table; these belong to
 // one campaign and go with it.
 //
@@ -14,12 +16,31 @@ import { sameValue } from "@/lib/workshop/merge-logic";
 // save like any other, which keeps what it replaced in turn. A record's
 // versions go when the record is deleted for good.
 
-export const RECORD_VERSION_KINDS = ["lore", "world", "encounter", "card"] as const;
+export const RECORD_VERSION_KINDS = ["lore", "world", "encounter", "card", "clue", "clock"] as const;
 export type RecordVersionKind = (typeof RECORD_VERSION_KINDS)[number];
 
-export type RecordVersion = { id: number; name: string; data: Record<string, unknown>; savedAt: string };
+// `savedBy`: who made that version, in a shared workshop's history (the
+// workshop's record of each record's last save, workshop-coauthors.ts);
+// null where nobody was noted, as for every save before co-authors.
+export type RecordVersion = { id: number; name: string; data: Record<string, unknown>; savedAt: string; savedBy: { userId: string; username: string } | null };
 
-type VersionRow = { id: number; name: string; data_json: string; saved_at: string };
+type VersionRow = { id: number; name: string; data_json: string; saved_at: string; saved_by: string | null; username: string | null };
+
+// The key a record's last save is noted under (src/lib/workshop/record-guard.ts
+// recordSaved, the WorldForge route's noteEdit): a lore entry is held as its
+// WorldForge entry, a fight and a card under their claim kinds.
+export function recordEditKey(kind: RecordVersionKind, recordId: string): string {
+  switch (kind) {
+    case "lore":
+      return `world:lore:${recordId}`;
+    case "encounter":
+      return `fight:${recordId}`;
+    case "card":
+      return `story:${recordId}`;
+    default:
+      return `${kind}:${recordId}`;
+  }
+}
 
 // Called by the record's own save, before it writes. `before` is the record
 // as it stands, `after` what the save is about to make it; a save that
@@ -38,6 +59,9 @@ export function keepRecordVersion(
   db.prepare(
     `INSERT INTO record_versions (campaign_id, kind, record_id, name, data_json, saved_at) VALUES (?, ?, ?, ?, ?, ?)`,
   ).run(campaignId, kind, recordId, before.name, JSON.stringify(before.data), before.savedAt || nowIso());
+  // The version is the words of whoever saved last, noted per record.
+  const by = lastEdit(campaignId, recordEditKey(kind, recordId))?.userId ?? null;
+  if (by) db.prepare(`UPDATE record_versions SET saved_by = ? WHERE id = last_insert_rowid()`).run(by);
   db.prepare(
     `DELETE FROM record_versions WHERE campaign_id = ? AND kind = ? AND record_id = ? AND id NOT IN (
        SELECT id FROM record_versions WHERE campaign_id = ? AND kind = ? AND record_id = ? ORDER BY id DESC LIMIT ?
@@ -50,11 +74,17 @@ export function keepRecordVersion(
 export function listRecordVersions(kind: RecordVersionKind, campaignId: string, recordId: string): RecordVersion[] {
   const rows = getDatabase()
     .prepare(
-      `SELECT id, name, data_json, saved_at FROM record_versions
-       WHERE campaign_id = ? AND kind = ? AND record_id = ? ORDER BY id DESC`,
+      `SELECT v.id, v.name, v.data_json, v.saved_at, v.saved_by, u.username FROM record_versions v LEFT JOIN users u ON u.id = v.saved_by
+       WHERE v.campaign_id = ? AND v.kind = ? AND v.record_id = ? ORDER BY v.id DESC`,
     )
     .all(campaignId, kind, recordId) as VersionRow[];
-  return rows.map((row) => ({ id: row.id, name: row.name, data: parseJson<Record<string, unknown>>(row.data_json, {}), savedAt: row.saved_at }));
+  return rows.map((row) => ({
+    id: row.id,
+    name: row.name,
+    data: parseJson<Record<string, unknown>>(row.data_json, {}),
+    savedAt: row.saved_at,
+    savedBy: row.saved_by ? { userId: row.saved_by, username: row.username ?? "Someone" } : null,
+  }));
 }
 
 // A record deleted for good takes its versions with it.

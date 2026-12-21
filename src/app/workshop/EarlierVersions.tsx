@@ -30,9 +30,10 @@ export type EntryVersion = {
 };
 
 // `record` names a campaign's own record (src/lib/db/record-versions.ts): a
-// lore entry, a WorldForge entry, a prepared fight or a Storyboard card.
+// lore entry, a WorldForge entry, a prepared fight, a Storyboard card, a clue
+// or a progress clock.
 // Without it, `entryId` is a homebrew entry, as it always was.
-export type VersionedRecord = { campaignId: string; kind: "lore" | "world" | "encounter" | "card"; id: string };
+export type VersionedRecord = { campaignId: string; kind: "lore" | "world" | "encounter" | "card" | "clue" | "clock"; id: string };
 
 export function EarlierVersions({
   entryId,

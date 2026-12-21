@@ -4,7 +4,9 @@ import { clockAttachOptions } from "@/lib/db/story-views";
 import { moveStoryClock } from "@/lib/dm/story-progress";
 import { publishEphemeral } from "@/lib/events";
 import { clockBodySchema, clockMoveSchema } from "@/lib/schemas/story";
-import { checkClock } from "@/lib/story/clocks-logic";
+import { checkClock, type ClockDraft } from "@/lib/story/clocks-logic";
+import { keepRecordVersion } from "@/lib/db/record-versions";
+import { noteEdit } from "@/lib/db/workshop-coauthors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -51,7 +53,13 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   if (clock.attachKind !== "threat" && !clockAttachOptions(context.campaign)[clock.attachKind].some((entry) => entry.id === clock.attachId)) {
     return Response.json({ error: "What that clock belongs to is not in this campaign. Pick again." }, { status: 400 });
   }
+  // The clock's own fields as they stood are kept as an earlier version
+  // first, with who wrote them (src/lib/db/record-versions.ts); its ticks
+  // are play, kept in its own history.
+  const fields = (draft: ClockDraft) => ({ name: draft.name, segments: draft.segments, attachKind: draft.attachKind, attachId: draft.attachId, fills: draft.fills, pace: draft.pace });
+  keepRecordVersion("clock", campaignId, clockId, { name: current.name, data: fields(current), savedAt: current.updatedAt }, { name: clock.name, data: fields(clock) });
   const updated = updateStoryClockDraft(campaignId, clockId, clock);
+  noteEdit(campaignId, `clock:${clockId}`, context.user.id);
   publishEphemeral(campaignId, "story_clocks_updated", { at: Date.now() });
   return Response.json({ clock: updated });
 }

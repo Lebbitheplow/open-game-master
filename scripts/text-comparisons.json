@@ -38,6 +38,8 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "app/campaigns/[campaignId]/StoryClockForm.tsx#str-eq": [["key",6,"a version's stored clock fields checked against their fixed choices; names no record"]],
+    "app/api/pdf-imports/[importId]/route.ts#re-word": [["key",1,"the import's own file name tested for its .pdf extension, to word its safety copy"]],
     "lib/entry-export/foundry-actions-logic.ts#str-key": [["key",1,"a feature action's stored kinds, shapes and abilities mapped to Foundry's fixed codes; names no record"]],
     "lib/entry-export/action-text-logic.ts#str-key": [["key",1,"a feature action's stored kinds and abilities, worded by their fixed names; names no record"]],
     "lib/entry-export/foundry-actions-logic.ts#str-eq": [["key",2,"a feature action's stored kinds, shapes and abilities mapped to Foundry's fixed codes; names no record"]],
@@ -101,7 +103,7 @@
     "app/workshop/lore/LoreKeyFields.tsx#str-list": [["key", 1, "the Enter key's DOM name, and the three priority values, ODM's own keys"]],
     "app/workshop/lore/LoreKeyFields.tsx#str-eq": [["key", 1, "the Enter key's DOM name, and the three priority values, ODM's own keys"]],
     "app/workshop/lore/types.ts#str-eq": [["key", 5, "stored lore fields (visibility, style, priority), ODM's own keys"]],
-    "lib/workshop/version-summary.ts#str-eq": [["key", 3, "record kinds and the secret fence a lore body is written with, ODM's own syntax"]],
+    "lib/workshop/version-summary.ts#str-eq": [["key",5,"record kinds and the secret fence a lore body is written with, ODM's own syntax"]],
     "lib/workshop/version-summary.ts#re-word": [["key", 1, "record kinds and the secret fence a lore body is written with, ODM's own syntax"]],
     "app/api/campaigns/[campaignId]/overworld/route.ts#str-eq": [["key", 1, "the as=player query value, ODM's own key"]],
     "app/api/campaigns/[campaignId]/lore/route.ts#str-eq": [["key", 1, "the as=player query value, ODM's own key"]],

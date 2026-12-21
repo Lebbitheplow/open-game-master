@@ -24,6 +24,13 @@ export function versionSummary(kind: string, data: Record<string, unknown>): str
   if (kind === "card") {
     return clip(words(data.body), 80) || words(data.kind);
   }
+  if (kind === "clue") {
+    return clip(words(data.text), 80);
+  }
+  if (kind === "clock") {
+    const segments = typeof data.segments === "number" ? data.segments : 0;
+    return `${clip(words(data.name), 60)}${segments ? ` (${segments} segments)` : ""}`;
+  }
   if (kind === "world") {
     return clip(words(data.tagline) || words(data.text) || words(data.article), 80);
   }

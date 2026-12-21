@@ -40,13 +40,16 @@ export const WORKSHOP_SNAPSHOT_TABLES = [
   "calendar_events",
   "content_origins",
   "campaign_notes",
+  // Secrets and clues, and progress clocks (src/lib/story), prep like the rest.
+  "story_clues",
+  "story_clocks",
 ] as const;
 
 // Enough to step back past a few imports in a row; each can hold a whole
 // workshop's maps, so the oldest go.
 export const SNAPSHOTS_KEPT = 6;
 
-export const SNAPSHOT_REASONS = ["bring-in", "world-file", "pdf-merge", "region-import", "region-reroll", "map-delete", "restore"] as const;
+export const SNAPSHOT_REASONS = ["bring-in", "world-file", "pdf-merge", "document-merge", "region-import", "region-reroll", "map-delete", "restore"] as const;
 export type SnapshotReason = (typeof SNAPSHOT_REASONS)[number];
 
 export type WorkshopSnapshotMeta = {

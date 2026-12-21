@@ -3677,6 +3677,9 @@ function ensureSchema(db: SqliteDatabase) {
   `);
   addColumns("homebrew_entries", [["updated_by", "TEXT"]]);
   addColumns("homebrew_versions", [["saved_by", "TEXT"]]);
+  // Who made each earlier version of a campaign's own record, in a shared
+  // workshop's history (src/lib/db/record-versions.ts).
+  addColumns("record_versions", [["saved_by", "TEXT"]]);
   // Sheets written while ODM's Magic Initiate and Telepathic were misread
   // (src/lib/db/feat-spell-repair.ts): the phantom cantrip "It" comes off
   // and Telepathic's free cast goes on. One pass, guarded by a marker.

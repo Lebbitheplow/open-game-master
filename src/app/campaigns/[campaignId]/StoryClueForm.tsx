@@ -9,6 +9,7 @@ import { useT } from "@/lib/locale";
 import type { ClueTargets, RevelationView } from "@/lib/db/story-views";
 import { CLUE_TEXT_MAX, type Clue, type ClueTargetKind } from "@/lib/story/clues-logic";
 import { KitButton, PanelError, panelField } from "./PanelKit";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 
 // Writing a clue: its words, the secret it reveals (picked from the board's
 // hidden cards), and, if the author wants one, who or what it is found with
@@ -127,6 +128,21 @@ export function ClueForm({
       <p className="text-[11px] leading-snug text-stone-500">
         {t("Leave where it turns up to the table: the storyteller gives a clue from wherever the party is.")}
       </p>
+      {/* What the clue said before each save, and who wrote it
+          (src/lib/db/record-versions.ts): opening one fills the form. */}
+      {clue ? (
+        <EarlierVersions
+          record={{ campaignId, kind: "clue", id: clue.id }}
+          onOpen={(version) => {
+            const data = version.data ?? {};
+            const target = data.target as { kind?: ClueTargetKind; id?: string } | null | undefined;
+            setText(typeof data.text === "string" ? data.text : "");
+            if (typeof data.revelationId === "string" && data.revelationId) setReveals(data.revelationId);
+            setKind(target?.kind ?? "");
+            setTargetId(target?.id ?? "");
+          }}
+        />
+      ) : null}
       {error ? <PanelError className="text-[11px]">{error}</PanelError> : null}
       <div className="flex gap-1.5">
         <KitButton tone="primary" disabled={busy || !text.trim()} busy={busy} onClick={() => void save()} className={cn("min-h-10")}>

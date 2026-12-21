@@ -141,7 +141,10 @@ export async function POST(request: Request, { params }: Params) {
   // safety copy of that workshop comes first (src/lib/db/workshop-snapshots.ts).
   // A new workshop has nothing to lose.
   if (destination === "world" && item.campaignId) {
-    takeWorkshopSnapshot(item.campaignId, "pdf-merge", `Before merging in ${item.title || "an adventure PDF"}`);
+    // A Word, Markdown or text document rides the same reader
+    // (src/lib/doc-import), and its copy says so.
+    const pdf = /\.pdf$/i.test(item.fileName);
+    takeWorkshopSnapshot(item.campaignId, pdf ? "pdf-merge" : "document-merge", `Before merging in ${item.title || (pdf ? "an adventure PDF" : "a document")}`);
   }
   const landed = landImport(item, { id: user.id, isAdmin: user.isAdmin }, destination);
   if ("error" in landed) {

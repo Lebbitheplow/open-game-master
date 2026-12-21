@@ -1,3 +1,4 @@
+import { noteEdit } from "@/lib/db/workshop-coauthors";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { insertStoryClue, listRevelations } from "@/lib/db/story-clues";
 import { clueTargetsFor, cluePayload, resolveClueTarget } from "@/lib/db/story-views";
@@ -49,5 +50,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     return Response.json({ error: created.error }, { status: 409 });
   }
   publishEphemeral(campaignId, "story_clues_updated", { at: Date.now() });
+  // Who wrote it, for the first earlier version's line (record-versions.ts).
+  noteEdit(campaignId, `clue:${created.id}`, context.user.id);
   return Response.json({ clue: created }, { status: 201 });
 }

@@ -4,7 +4,9 @@ import { clueTargetsFor, resolveClueTarget } from "@/lib/db/story-views";
 import { deliverClue, undeliverClue } from "@/lib/dm/story-progress";
 import { publishEphemeral } from "@/lib/events";
 import { clueBodySchema, clueStateSchema } from "@/lib/schemas/story";
-import { checkClue } from "@/lib/story/clues-logic";
+import { checkClue, type ClueDraft } from "@/lib/story/clues-logic";
+import { keepRecordVersion } from "@/lib/db/record-versions";
+import { noteEdit } from "@/lib/db/workshop-coauthors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -48,7 +50,14 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   }
   const revelationId = listRevelations(campaignId).some((entry) => entry.id === checked.clue.revelationId) ? checked.clue.revelationId : "";
   const target = parsed.data.target === undefined ? current.target : resolveClueTarget(clueTargetsFor(context.campaign), parsed.data.target);
-  const updated = updateStoryClue(campaignId, clueId, { ...checked.clue, revelationId, target });
+  const next: ClueDraft = { ...checked.clue, revelationId, target };
+  // The clue as it stood is kept as an earlier version first, with who
+  // wrote it (src/lib/db/record-versions.ts), and this save is noted as
+  // this author's.
+  const fields = (clue: ClueDraft) => ({ text: clue.text, revelationId: clue.revelationId, target: clue.target });
+  keepRecordVersion("clue", campaignId, clueId, { name: current.text.slice(0, 80), data: fields(current) }, { name: next.text.slice(0, 80), data: fields(next) });
+  const updated = updateStoryClue(campaignId, clueId, next);
+  noteEdit(campaignId, `clue:${clueId}`, context.user.id);
   publishEphemeral(campaignId, "story_clues_updated", { at: Date.now() });
   return Response.json({ clue: updated });
 }

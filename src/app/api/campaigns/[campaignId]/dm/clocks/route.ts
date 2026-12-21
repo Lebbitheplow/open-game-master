@@ -1,3 +1,4 @@
+import { noteEdit } from "@/lib/db/workshop-coauthors";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { insertStoryClock } from "@/lib/db/story-clocks";
 import { clockAttachOptions, clockPayload } from "@/lib/db/story-views";
@@ -44,5 +45,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     return Response.json({ error: created.error }, { status: 409 });
   }
   publishEphemeral(campaignId, "story_clocks_updated", { at: Date.now() });
+  // Who made it, for the first earlier version's line (record-versions.ts).
+  noteEdit(campaignId, `clock:${created.id}`, context.user.id);
   return Response.json({ clock: created }, { status: 201 });
 }

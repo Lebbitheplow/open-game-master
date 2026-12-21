@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "app/api/pdf-imports/[importId]/route.ts#partial": [["parse",1,"the import's own file name read for its extension, to word its safety copy; names no record"]],
     "lib/entry-export/fivetools-export-logic.ts#first": [["key",1,"the format's own list codes and an option's stored prerequisite fields, by their fixed names; names no record"]],
     "app/workshop/bestiary/FeatureKitPicker.tsx#partial": [["key",1,"an entry's stored kind among the kinds that carry actions"]],
     "app/workshop/bestiary/FeatureKitPicker.tsx#whole": [["key",2,"the picker's own option key, made from the entry's kind and names"]],
