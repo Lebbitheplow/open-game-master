@@ -1,4 +1,5 @@
 import { convertedProvenance, isPrivateProvenance, privateMarkOf, withProvenance, type Licence, type Provenance } from "../provenance/provenance-logic.ts";
+import { textKey } from "../language/text-logic.ts";
 import { FILE_FORMAT_LABELS, type EntryKind, type FileFormat, type ForeignEntry, type SourceCredit, type TableRow } from "./format-logic.ts";
 
 // What the server made of each entry (src/lib/format-import/review.ts), the
@@ -81,13 +82,13 @@ export function entryProvenance(file: ImportedFile, entry: Pick<ForeignEntry, "c
 
 // What the review route is sent of an entry: what it checks, without the
 // reader's own notes, and with the spells the same file brings left out of
-// those it looks up.
+// those it looks up (`fileSpells` holds their textKey).
 export function reviewRequest(entry: ForeignEntry, fileSpells: Set<string>): Omit<ForeignEntry, "unread" | "notes"> {
   const rest: Partial<ForeignEntry> = { ...entry };
   delete rest.unread;
   delete rest.notes;
   delete rest.refs;
-  const spell = (entry.refs?.spell ?? []).filter((name) => !fileSpells.has(name.toLowerCase())).slice(0, 60);
+  const spell = (entry.refs?.spell ?? []).filter((name) => !fileSpells.has(textKey(name))).slice(0, 60);
   const creature = (entry.refs?.creature ?? []).slice(0, 60);
   return { ...(rest as Omit<ForeignEntry, "unread" | "notes">), ...(spell.length || creature.length ? { refs: { ...(spell.length ? { spell } : {}), ...(creature.length ? { creature } : {}) } } : {}) };
 }

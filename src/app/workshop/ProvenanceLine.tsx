@@ -30,7 +30,7 @@ import {
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 
-function licenceLabel(t: T, licence: Licence): string {
+export function licenceLabel(t: T, licence: Licence): string {
   return licence === "own" ? t("The author's own work") : licence === "unknown" ? t("Unknown") : LICENCE_LABELS[licence];
 }
 

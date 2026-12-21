@@ -1,5 +1,6 @@
 import type { PrintedMonster } from "../pdf-import/statblock-text-logic.ts";
 import type { PastedItem, PastedSpell } from "../paste-import/spell-item-text-logic.ts";
+import { textKey } from "../language/text-logic.ts";
 
 // "Import from a file" for the files other tools write: 5etools homebrew
 // JSON, Improved Initiative JSON, Fight Club 5e XML and Fantasy Statblocks
@@ -26,6 +27,9 @@ export const FILE_FORMAT_LABELS: Record<FileFormat, string> = {
   "fight-club": "Fight Club 5e XML",
   "fantasy-statblocks": "Fantasy Statblocks YAML",
 };
+
+// The file types the picker offers, beside a workshop bundle's .json.
+export const FILE_ACCEPT = ".json,.xml,.yaml,.yml,.md,application/json,text/xml,application/xml";
 
 export const ENTRY_KINDS = ["monster", "spell", "item", "feat", "background", "race", "class", "archetype", "table"] as const;
 export type EntryKind = (typeof ENTRY_KINDS)[number];
@@ -265,8 +269,10 @@ export function namedCredit(name: string): SourceCredit {
   return { key: nameKey(name), name: name.slice(0, 160), authors: [], convertedBy: [], version: "", url: "", released: "" };
 }
 
+// Two entries, credits or blocks of one file are the same when their names
+// are, as the app compares every name.
 export function nameKey(name: string): string {
-  return name.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  return textKey(name);
 }
 
 // Pauses for the page between chunks of work: the next task, so a click or

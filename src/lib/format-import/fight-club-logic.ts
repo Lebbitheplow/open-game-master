@@ -3,7 +3,6 @@ import {
   applySaves,
   applySkills,
   blankMonster,
-  clean,
   crNumber,
   DAMAGE_TYPE_CODES,
   FILE_LIMITS,
