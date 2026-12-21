@@ -386,7 +386,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
           ? // A buff with an aura that hurts (Spirit Guardians) names the
             // engine's dice beside it; the card itself aims at no enemy. The
             // effect reads in the reader's word, as a feature card's does.
-            `${conditionWord(mech.buff.condition, t, locale)}${mech.resolution === "buff" && rolled ? `, ${typedDice(rolled.dice, mech, null, t, locale)}` : ""}`
+            `${conditionWord(mech.buff.condition, t, locale, name)}${mech.resolution === "buff" && rolled ? `, ${typedDice(rolled.dice, mech, null, t, locale)}` : ""}`
           : "");
   const roll =
     struck

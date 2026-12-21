@@ -3897,7 +3897,7 @@
         "roll label lookup by roll kind/key"
       ]
     ],
-    "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."],["key",1,"a spell effect word looked up among the words the spell mechanics rows lay (spellEffectWord)"]],
+    "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."]],
     "lib/battlemap/cast-refusal-words.ts#partial": [["parse",2,"the cast guard's refusal sentences read by their whole pattern, to show them in the reader's words; a sentence no pattern reads keeps the engine's English"]],
     "lib/battlemap/hand-display.ts#whole": [["key",1,"whether the name tables gave a word back: contentName returns the word itself on a miss, so the next table is tried (spellEffectWord)"]],
     "lib/battlemap/hand-display.ts#keyed": [
@@ -3905,11 +3905,6 @@
         "key",
         2,
         "hand display label/icon table lookups by key"
-      ],
-      [
-        "key",
-        1,
-        "a spell effect word read in the map of the words the spell mechanics rows lay, keyed by textKey (spellEffectWord)"
       ]
     ],
     "lib/battlemap/hand-display.ts#whole-single": [

@@ -139,11 +139,11 @@ test("an effect named as its spell reads through the spells table", () => {
   assert.equal(conditionWord("shield of faith", tFor("fr"), "fr"), fr);
 });
 
-test("an effect worded for its spell reads as the spell that lays it", () => {
+test("an effect worded for its spell reads as the spell the card names", () => {
   for (const [word, spellName] of [["blessed", "Bless"], ["hasted", "Haste"]]) {
     const fr = spell(spellName, "fr");
     assert.notEqual(fr, spellName);
-    assert.equal(conditionWord(word, tFor("fr"), "fr"), fr, word);
+    assert.equal(conditionWord(word, tFor("fr"), "fr", spellName), fr, word);
   }
 });
 
