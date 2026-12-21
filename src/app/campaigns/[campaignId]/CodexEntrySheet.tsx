@@ -136,7 +136,7 @@ export function CodexEntrySheet({
   };
   // A [[link]] in the lore opens the person or place of that name here.
   const targets: LoreLinkTarget[] = shown
-    ? [...shown.places, ...shown.people].map((link) => ({ kind: link.kind === "person" ? "npc" : "place", id: link.id, name: link.name }))
+    ? [...shown.places, ...shown.people, ...(shown.partOf ? [shown.partOf] : [])].map((link) => ({ kind: link.kind === "person" ? "npc" : "place", id: link.id, name: link.name }))
     : [];
   const followLore = (target: LoreLinkTarget) => openLink({ kind: target.kind === "npc" ? "person" : "place", id: target.id, name: target.name });
 
@@ -237,8 +237,13 @@ export function CodexEntrySheet({
               </Section>
             ) : null}
 
+            {shown.partOf ? (
+              <Section title={t("Part of")}>
+                <LinkChips links={[shown.partOf]} onOpen={openLink} />
+              </Section>
+            ) : null}
             {shown.places.length ? (
-              <Section title={shown.kind === "person" ? t("Seen at") : t("Part of, and its parts")}>
+              <Section title={shown.kind === "person" ? t("Seen at") : t("Places within it")}>
                 <LinkChips links={shown.places} onOpen={openLink} />
               </Section>
             ) : null}

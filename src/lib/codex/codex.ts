@@ -290,9 +290,10 @@ export type CodexDetail = CodexEntry & {
   facts: Array<{ id: string; text: string; secret?: boolean }>;
   lore: Array<{ id: string; title: string; body: string; imagePath: string; style: LoreStyle; attachmentPath: string; main: boolean }>;
   bonds: Array<{ characterName: string; tier: FriendshipTier; romance: RomanceStage; status: string }>;
-  // A person: the places they were seen at. A place: the bigger place and its
-  // parts.
+  // A person: the places they were seen at. A place: its parts.
   places: CodexLink[];
+  // A place: the bigger place it is part of.
+  partOf?: CodexLink;
   // A place: the people the party met there.
   people: CodexLink[];
   // Story seats only.
@@ -309,6 +310,7 @@ export function readCodexEntry(campaign: Campaign, viewer: CodexViewerContext, k
   let names: string[] = [];
   let places: CodexLink[] = [];
   let people: CodexLink[] = [];
+  let partOf: CodexLink | undefined;
   let gm: CodexDetail["gm"];
   if (kind === "person") {
     const npc = listedPeople.find((candidate) => candidate.id === id);
@@ -332,7 +334,8 @@ export function readCodexEntry(campaign: Campaign, viewer: CodexViewerContext, k
     const key = textKey(place.name);
     const parent = place.parentName ? listedPlaces.find((candidate) => textKey(candidate.name) === textKey(place.parentName ?? "")) : undefined;
     const parts = listedPlaces.filter((candidate) => candidate.parentName && textKey(candidate.parentName) === key);
-    places = [...(parent ? [parent] : []), ...parts].map((link) => ({ kind: "place" as const, id: link.id, name: link.name }));
+    places = parts.map((link) => ({ kind: "place" as const, id: link.id, name: link.name }));
+    partOf = parent ? { kind: "place", id: parent.id, name: parent.name } : undefined;
     // Whoever the story named while the party stood here or in one of its parts.
     const here = new Set([place.id, ...parts.map((part) => part.id)]);
     people = listedPeople
@@ -369,6 +372,7 @@ export function readCodexEntry(campaign: Campaign, viewer: CodexViewerContext, k
     bonds: kind === "person" ? (bonds.get(textKey(entry.name)) ?? []).map(({ characterName, tier, romance, status }) => ({ characterName, tier, romance, status })) : [],
     places,
     people,
+    ...(partOf ? { partOf } : {}),
     ...(gm ? { gm } : {}),
   };
 }
