@@ -11,6 +11,7 @@ import { normalizeHazardData } from "@/lib/homebrew/hazard-data";
 import { GEAR_LIMITS, normalizeItemData, type HomebrewData, type Outcome } from "@/lib/homebrew/item-data";
 import { checkSpellMech } from "@/lib/homebrew/spell-mech-schema";
 import { checkSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
+import { checkOptionPool, checkPoolGrants } from "@/lib/homebrew/option-pool-data";
 import { engineFeatNamed } from "@/lib/srd/feat-effects";
 import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
 import { normalizeFeatureEffects } from "@/lib/homebrew/feature-effect-data";
@@ -353,7 +354,16 @@ function normalizeHomebrewKind(
       // has. Its features' standing effects are checked here first, where
       // the item normalizer is to hand, and normalizeClassData keeps them.
       const normalized = normalizeClassData(withRowEffects((raw ?? {}) as Raw));
-      return "error" in normalized ? normalized : { data: normalized.data as unknown as HomebrewData };
+      if ("error" in normalized) return normalized;
+      // The option pools it teaches (src/lib/srd/workshop-pools.ts).
+      const pools = checkPoolGrants(((raw ?? {}) as Raw).pools);
+      if ("error" in pools) return pools;
+      return { data: { ...(normalized.data as unknown as HomebrewData), ...(pools.pools.length ? { pools: pools.pools } : {}) } };
+    }
+    case "option_pool": {
+      // A pool of options a class or subclass teaches (src/lib/homebrew/option-pool-data.ts).
+      const checked = checkOptionPool(raw);
+      return "error" in checked ? checked : { data: checked.data as unknown as HomebrewData };
     }
     case "archetype": {
       // A subclass may be refused: what its player chooses (a bloodline,
@@ -364,7 +374,12 @@ function normalizeHomebrewKind(
       if ("error" in checked) {
         return checked;
       }
-      return { data: checked.choices.length ? { ...data, choices: checked.choices } : data };
+      // And the option pools it teaches, as a class does.
+      const pools = checkPoolGrants(((raw ?? {}) as Raw).pools);
+      if ("error" in pools) {
+        return pools;
+      }
+      return { data: { ...data, ...(checked.choices.length ? { choices: checked.choices } : {}), ...(pools.pools.length ? { pools: pools.pools } : {}) } };
     }
     case "monster": {
       // The bestiary owns monsters (src/lib/bestiary/monster-draft.ts).
@@ -378,6 +393,11 @@ function normalizeHomebrewKind(
 
 // One line for a row in a list: "martial melee, 1d8 slashing, versatile".
 export function describeHomebrew(kind: HomebrewKind, data: Raw): string {
+  if (kind === "option_pool") {
+    const options = Array.isArray(data.options) ? data.options.length : 0;
+    const noun = text(data.noun, 40).toLowerCase() || "option";
+    return `${options} ${noun}${options === 1 ? "" : "s"} to learn`;
+  }
   if (kind === "hazard") {
     const block = (data[String(data.hazardKind)] ?? {}) as { summary?: string };
     return [String(data.hazardKind ?? "hazard"), block.summary ?? ""].filter(Boolean).join(": ").slice(0, 200);
