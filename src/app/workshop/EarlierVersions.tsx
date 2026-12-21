@@ -12,7 +12,8 @@ import { localeTag } from "@/lib/messages-logic";
 import { ui } from "@/lib/ui";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
-// What an entry was before each of its saves (src/lib/db/homebrew-versions.ts),
+// What an entry was before each of its saves (src/lib/db/homebrew-versions.ts,
+// and src/lib/db/record-versions.ts for a campaign's own records),
 // behind one quiet button in its editor. Opening one puts it in the form and
 // saves nothing: the author looks, and presses Save to go back to it, which
 // keeps what it replaced as a version in turn.
@@ -26,10 +27,19 @@ export type EntryVersion = {
   monster?: { draft: MonsterDraft; desc: string; origin?: MonsterOrigin; adjust?: AdjustRecipe };
 };
 
-export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string; savedAt?: string; onOpen: (version: EntryVersion) => void }) {
+// `record` names a campaign's own record (src/lib/db/record-versions.ts): a
+// lore entry, a WorldForge entry, a prepared fight or a Storyboard card.
+// Without it, `entryId` is a homebrew entry, as it always was.
+export type VersionedRecord = { campaignId: string; kind: "lore" | "world" | "encounter" | "card"; id: string };
+
+export function EarlierVersions({ entryId, savedAt, onOpen, record }: { entryId?: string; savedAt?: string; onOpen: (version: EntryVersion) => void; record?: VersionedRecord }) {
   const t = useT();
   const locale = useLocale();
-  const offered = hostOffers(useCapabilities(), "homebrewVersions");
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, record ? "recordVersions" : "homebrewVersions");
+  const source = record
+    ? `/api/campaigns/${record.campaignId}/versions?kind=${record.kind}&id=${encodeURIComponent(record.id)}`
+    : `/api/homebrew/${entryId}/versions`;
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -48,7 +58,7 @@ export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string;
     setBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/homebrew/${entryId}/versions`);
+      const response = await fetch(source);
       const payload = (await response.json().catch(() => ({}))) as { versions?: EntryVersion[]; error?: string };
       if (!response.ok || !payload.versions) {
         setError(payload.error ?? t("The earlier versions could not be read."));

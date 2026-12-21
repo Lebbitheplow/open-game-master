@@ -18,7 +18,9 @@ import { LoreEditorForm } from "@/app/workshop/lore/LoreEditorForm";
 import { LoreEntryRow, MentionedIn } from "@/app/workshop/lore/LoreEntryRow";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import { LoreRows } from "@/app/workshop/lore/LoreRows";
-import { blankLoreDraft, CATEGORY_LABELS, draftFromEntry, type LoreDraft, type LoreEntryView } from "@/app/workshop/lore/types";
+import { blankLoreDraft, CATEGORY_LABELS, draftFromEntry, draftFromVersion, type LoreDraft, type LoreEntryView } from "@/app/workshop/lore/types";
+import { LoreLenses } from "@/app/workshop/lore/LoreLenses";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 
 // World lore builder: the lead's world bible. Entries feed the DM prompt
 // (pinned always, the rest retrieved by relevance) and the search_lore
@@ -176,6 +178,9 @@ export function LorePanel({
         audience: draft.audience && draft.audience.length ? draft.audience : null,
         attachmentPath: draft.attachmentPath,
         style: draft.style,
+        // An older host's schema drops these unread.
+        aliases: draft.aliases,
+        priority: draft.priority,
       };
       const sent = await readWrite<{ entry?: LoreEntryView }>(t,
         fetch(editingId ? `/api/campaigns/${campaignId}/lore/${editingId}` : `/api/campaigns/${campaignId}/lore`, {
@@ -391,6 +396,13 @@ export function LorePanel({
         rows={rows}
         saved={editingId && savedAttachment ? { campaignId, entryId: editingId, attachmentPath: savedAttachment } : undefined}
       />
+      {editingId ? (
+        <EarlierVersions
+          record={{ campaignId, kind: "lore", id: editingId }}
+          savedAt={openEntry?.updatedAt}
+          onOpen={(version) => version.data && setDraft((current) => draftFromVersion(version.data!, current))}
+        />
+      ) : null}
       {saveError ? <PanelError className="text-[11px]">{saveError}</PanelError> : null}
       <div className="flex gap-1.5" data-tour="lore-save">
         <KitButton tone="primary" onClick={submitDraft} disabled={busy || !draft.title.trim() || !draft.body.trim()} busy={busy}>
@@ -420,12 +432,14 @@ export function LorePanel({
         ) : !loaded && loadError ? (
           <LoadFailed error={loadError} onRetry={retry} />
         ) : (
-          <LoreRows
-            entries={entries}
-            steersStory={steersStory}
-            onOpen={(entry) => (steersStory ? startEdit(entry) : setReadingId(entry.id))}
-            onNew={startAdd}
-          />
+          <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={refreshKey + reload}>
+            <LoreRows
+              entries={entries}
+              steersStory={steersStory}
+              onOpen={(entry) => (steersStory ? startEdit(entry) : setReadingId(entry.id))}
+              onNew={startAdd}
+            />
+          </LoreLenses>
         )}
         <Sheet
           open={editorOpen || reading !== null}
@@ -490,6 +504,7 @@ export function LorePanel({
           {editorForm}
         </div>
       ) : null}
+      <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={refreshKey + reload}>
       {categories.map((category) => (
         <div key={category} className="mb-2">
           <SectionHead title={CATEGORY_LABELS[category]} glyph="tab-journal" level="h4" aside={entries.filter((entry) => entry.category === category).length} />
@@ -514,6 +529,7 @@ export function LorePanel({
           </ul>
         </div>
       ))}
+      </LoreLenses>
     </div>
   );
 }
