@@ -144,7 +144,8 @@ export default {
     await dialog().locator('[data-testid="paste-text"]').fill(CREATURE.replace("Hollow Scarecrow", "Field Warden"));
     await eventually(async () => /Open it in the Bestiary/.test((await dialog().locator('[data-testid="paste-land"]').textContent()) ?? ""), { timeoutMs: 15_000, label: "the way to the Bestiary" });
     await t.tap(dialog().locator('[data-testid="paste-land"]'));
-    await eventually(() => page.url().includes("system=bestiary"), { timeoutMs: 15_000, label: "the Bestiary opened" });
+    // The apps route by their own address, so the Bestiary is known by its
+    // editor holding the handed creature.
     await eventually(async () => (await page.getByRole("dialog").locator("input").first().inputValue().catch(() => "")) === "Field Warden", { timeoutMs: 20_000, label: "the handed creature open in the Bestiary's editor" });
     await page.keyboard.press("Escape");
     if (await discard.count()) await t.tap(discard.first());
