@@ -18,6 +18,7 @@
 // the small one, whose answer a speaker is waiting on.
 
 import { existsSync } from "node:fs";
+import { availableParallelism } from "node:os";
 import path from "node:path";
 import { serverEnv } from "./server-env.ts";
 import { builtinSpeechLanguage } from "./stt-logic.ts";
@@ -114,6 +115,14 @@ function pipes(): Map<string, Promise<Transcriber>> {
 
 type ProgressEvent = { status?: string; file?: string; loaded?: number; total?: number };
 
+// The session model runs for hours on a server that is also a table: it
+// gets at most four threads, half the cores on a small machine. Measured on
+// a 16-core host with other work running, four threads wrote down speech
+// twice as fast as all of them, and the table stayed responsive.
+function sessionThreads(): number {
+  return Math.max(1, Math.min(4, Math.floor(availableParallelism() / 2)));
+}
+
 async function loadTranscriber(id: string, onProgress?: (event: ProgressEvent) => void): Promise<Transcriber> {
   const { pipeline } = await import("@huggingface/transformers");
   // cache_dir per call rather than env.cacheDir: the embedder sets the
@@ -122,6 +131,7 @@ async function loadTranscriber(id: string, onProgress?: (event: ProgressEvent) =
     dtype: DTYPE,
     cache_dir: speechCacheDir(),
     progress_callback: onProgress,
+    ...(id === SESSION_STT_MODEL ? { session_options: { intraOpNumThreads: sessionThreads() } } : {}),
   });
   return pipe as unknown as Transcriber;
 }
