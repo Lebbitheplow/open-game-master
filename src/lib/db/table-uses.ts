@@ -6,6 +6,8 @@ import { workshopClassId } from "@/lib/homebrew/class-data";
 import { SPECIES_SPEED_KEY, type EffectOwner, type FeatureEffectEntry } from "@/lib/srd/workshop-effects";
 import { poolOptionFeatureName, readPoolDef } from "@/lib/srd/workshop-pools";
 import { speciesSpeedEffects, variantSpeedEffects } from "@/lib/homebrew/species-speeds";
+import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
+import type { FeatureActionEntry } from "@/lib/srd/workshop-actions";
 
 // The workshop features with limited uses a table plays with, by the
 // feature's lower-case name, each with the entry it belongs to
@@ -21,7 +23,13 @@ import { speciesSpeedEffects, variantSpeedEffects } from "@/lib/homebrew/species
 const TTL_MS = 60_000;
 const cache = new Map<
   string,
-  { at: number; uses: ReadonlyMap<string, WorkshopUseEntry[]>; texts: ReadonlyMap<string, string>; effects: ReadonlyMap<string, FeatureEffectEntry[]> }
+  {
+    at: number;
+    uses: ReadonlyMap<string, WorkshopUseEntry[]>;
+    texts: ReadonlyMap<string, string>;
+    effects: ReadonlyMap<string, FeatureEffectEntry[]>;
+    actions: ReadonlyMap<string, FeatureActionEntry[]>;
+  }
 >();
 
 type Row = { id: string; kind: string; name: string; data_json: string };
@@ -146,6 +154,39 @@ function effectsOfEntry(row: Row): Array<[string, FeatureEffectEntry]> {
   }
 }
 
+// Each named feature an entry gives actions to (src/lib/srd/feature-actions.ts).
+function actionsOfEntry(row: Row): Array<[string, FeatureAction[]]> {
+  let data: Record<string, unknown> = {};
+  try {
+    data = JSON.parse(row.data_json) as Record<string, unknown>;
+  } catch {
+    return [];
+  }
+  const entry = (name: unknown, raw: unknown): Array<[string, FeatureAction[]]> => {
+    const actions = readFeatureActions(raw);
+    return typeof name === "string" && name.trim() && actions.length ? [[name, actions]] : [];
+  };
+  switch (row.kind) {
+    case "feat":
+      return entry(row.name, data.actions);
+    case "background":
+      return entry(data.feature, data.featureActions);
+    case "race":
+      return Array.isArray(data.traitActions) ? data.traitActions.flatMap((held) => entry((held as { trait?: unknown })?.trait, (held as { actions?: unknown })?.actions)) : [];
+    case "class":
+    case "archetype":
+      return Object.values((data.levels ?? {}) as Record<string, unknown>).flatMap((rows) =>
+        Array.isArray(rows) ? rows.flatMap((feature) => entry((feature as { n?: unknown })?.n, (feature as { actions?: unknown })?.actions)) : [],
+      );
+    case "option_pool":
+      return poolRows(row, data).flatMap(({ name, option }) => entry(name, (option as { actions?: unknown }).actions));
+    case "item":
+      return entry(row.name, data.actions);
+    default:
+      return [];
+  }
+}
+
 export function tableUsesFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, WorkshopUseEntry[]> {
   return tableFeaturesFrom(db, campaignId).uses;
 }
@@ -154,6 +195,13 @@ export function tableUsesFrom(db: SqliteDatabase, campaignId: string): ReadonlyM
 // name key: every author's, since each holds only for its own holders.
 export function tableFeatureEffectsFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, FeatureEffectEntry[]> {
   return tableFeaturesFrom(db, campaignId).effects;
+}
+
+// The actions of the table's workshop features, by the feature's name key
+// (src/lib/srd/workshop-actions.ts): every author's, each held only by its
+// own entry's holders.
+export function tableFeatureActionsFrom(db: SqliteDatabase, campaignId: string): ReadonlyMap<string, FeatureActionEntry[]> {
+  return tableFeaturesFrom(db, campaignId).actions;
 }
 
 // The words of the table's workshop class and subclass features, by name.
@@ -169,6 +217,7 @@ function tableFeaturesFrom(db: SqliteDatabase, campaignId: string) {
   const uses = new Map<string, WorkshopUseEntry[]>();
   const texts = new Map<string, string>();
   const effects = new Map<string, FeatureEffectEntry[]>();
+  const actions = new Map<string, FeatureActionEntry[]>();
   const campaign = db
     .prepare(`SELECT owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`)
     .get(campaignId) as { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null } | undefined;
@@ -197,14 +246,48 @@ function tableFeaturesFrom(db: SqliteDatabase, campaignId: string) {
           const key = name === SPECIES_SPEED_KEY ? name : textKey(name);
           if (key) effects.set(key, [...(effects.get(key) ?? []), entry]);
         }
+        for (const [feature, held] of owner ? actionsOfEntry(row) : []) {
+          const key = textKey(feature);
+          if (key && owner) actions.set(key, [...(actions.get(key) ?? []), { owner, feature, actions: held }]);
+        }
       }
     }
   }
-  const made = { at: Date.now(), uses, texts, effects };
+  const made = { at: Date.now(), uses, texts, effects, actions };
   cache.set(campaignId, made);
   return made;
 }
 
 export function forgetTableUses(): void {
   cache.clear();
+  actionIndex.clear();
+}
+
+// Every action the authors wrote, items' too, by the action's name key: the
+// content layer's answer for a name no spell has (src/lib/content/index.ts
+// findSpellByName). An author's own entries first, in the order given.
+const actionIndex = new Map<string, { at: number; index: ReadonlyMap<string, FeatureAction> }>();
+
+export function actionIndexFrom(db: SqliteDatabase, authorIds: readonly string[]): ReadonlyMap<string, FeatureAction> {
+  const cacheKey = authorIds.join("|");
+  const held = actionIndex.get(cacheKey);
+  if (held && Date.now() - held.at < TTL_MS) {
+    return held.index;
+  }
+  const index = new Map<string, FeatureAction>();
+  for (const author of authorIds) {
+    const rows = db
+      .prepare(`SELECT id, kind, name, data_json FROM homebrew_entries WHERE user_id = ? AND kind IN ('feat', 'background', 'race', 'class', 'archetype', 'option_pool', 'item')`)
+      .all(author) as Row[];
+    for (const row of rows) {
+      for (const [, list] of actionsOfEntry(row)) {
+        for (const action of list) {
+          const key = textKey(action.name);
+          if (key && !index.has(key)) index.set(key, action);
+        }
+      }
+    }
+  }
+  actionIndex.set(cacheKey, { at: Date.now(), index });
+  return index;
 }

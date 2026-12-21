@@ -504,7 +504,13 @@ export function actionNumbers(action: FeatureAction, input: ActionNumbersIn): Ac
     if (!out.ability && "from" in save.dc) out.ability = save.dc.from;
   }
   if (damage?.addAbility) out.damageBonus = modOf(damage.addAbility, input);
-  if (heal?.addAbility) out.healBonus = modOf(heal.addAbility, input);
+  if (heal?.addAbility) {
+    out.healBonus = modOf(heal.addAbility, input);
+    // The heal tool reads a spell's modifier back out of its DC
+    // (heal-bonus.ts healModifier), and an action with no save has none:
+    // the DC its healing ability would set stands in, so the modifier lands.
+    out.saveDc ??= 8 + input.proficiencyBonus + out.healBonus;
+  }
   return out;
 }
 

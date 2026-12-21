@@ -34,6 +34,8 @@ import type {
   Proficiencies,
 } from "@/lib/schemas/sheet";
 import { itemCastNumbers, runningItemSpell } from "@/lib/srd/item-cast-credit";
+import { heldActionNamed, type ActionHolder } from "@/lib/srd/workshop-actions";
+import { actionNumbers, type ActionNumbers } from "@/lib/srd/feature-actions";
 
 import type { SrdBackground, SrdClass, SrdRace } from "@/lib/srd/srd-types";
 import { textKey } from "@/lib/language/text-logic";
@@ -790,6 +792,23 @@ export function castsSpells<T extends DerivedSheet>(sheet: T): sheet is CastingS
   return Boolean(sheet.spellcasting);
 }
 
+// A workshop feature's action this character holds (src/lib/srd/
+// feature-actions.ts): its own numbers, read off the holder's scores and
+// proficiency, never a spellcasting class's. Null for any other name.
+export function heldActionNumbers(sheet: DerivedSheet, name: string): ActionNumbers | null {
+  const held = heldActionNamed(sheet as ActionHolder, name);
+  if (!held) {
+    return null;
+  }
+  const derived = computeSheetDerived(sheet);
+  return actionNumbers(held.action, {
+    abilityMods: derived.abilityMods,
+    proficiencyBonus: derived.proficiencyBonus,
+    spellSaveDc: sheet.spellcasting ? derived.spellSaveDc : null,
+    spellAttack: sheet.spellcasting ? derived.spellAttack : null,
+  });
+}
+
 // The save DC a named spell is cast at: the owning caster class's ability
 // on a multiclass sheet, the sheet's single DC otherwise. Falls back to the
 // primary DC for spells no caster entry lists (scrolls, story grants).
@@ -804,6 +823,10 @@ export function spellSaveDcFor(
   const fromItem = itemCastNumbers((sheet as { id?: string }).id, spellName)?.saveDc ?? runningItemSpell(sheet as Parameters<typeof runningItemSpell>[0], spellName)?.saveDc;
   if (fromItem) {
     return fromItem;
+  }
+  const action = heldActionNumbers(sheet, spellName);
+  if (action) {
+    return action.saveDc ?? null;
   }
   const derived = computeSheetDerived(sheet);
   // A race's or a feat's spell is cast with the ability it names, caster
@@ -835,6 +858,10 @@ export function spellAttackFor(
   if (fromItem) {
     return fromItem;
   }
+  const action = heldActionNumbers(sheet, spellName);
+  if (action) {
+    return action.attackBonus ?? null;
+  }
   const derived = computeSheetDerived(sheet);
   const racial = grantedSpellAbility(sheet, spellName);
   if (racial) {
@@ -855,6 +882,13 @@ export function spellAttackFor(
 // wizard's Spiritual Weapon adds Wisdom to its damage, not Intelligence
 // (issue 659). Null with no spellcasting.
 export function spellAbilityFor(sheet: DerivedSheet, spellName: string): "str" | "dex" | "con" | "int" | "wis" | "cha" | null {
+  // A workshop action heals with the ability its healing names, or none.
+  const action = heldActionNamed(sheet as ActionHolder, spellName);
+  if (action) {
+    const heal = action.action.steps.find((step) => step.kind === "heal");
+    const ability = heal && "addAbility" in heal ? heal.addAbility : undefined;
+    return ability && ability !== "spell" ? ability : ability === "spell" && sheet.spellcasting ? sheet.spellcasting.ability : null;
+  }
   const granted = grantedSpellAbility(sheet, spellName);
   if (granted) {
     return granted;

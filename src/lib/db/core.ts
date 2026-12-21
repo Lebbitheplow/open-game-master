@@ -19,7 +19,8 @@ import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import type { WornMagicItem } from "@/lib/srd/magic-items";
 import { featsAsRun, registerTableFeatReader } from "@/lib/srd/feat-effects";
 import { tableFeatsFrom } from "@/lib/db/table-feats";
-import { tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
+import { actionIndexFrom, tableFeatureActionsFrom, tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
+import { registerActionIndexReader, registerFeatureActionReader } from "@/lib/srd/workshop-actions";
 import { registerFeatureEffectReader } from "@/lib/srd/workshop-effects";
 import { registerWorkshopTextReader, registerWorkshopUseReader } from "@/lib/srd/workshop-uses";
 import { registerTableHazardReader } from "@/lib/srd/table-hazards";
@@ -55,6 +56,16 @@ registerWorkshopTextReader((campaignId) => {
 registerFeatureEffectReader((campaignId) => {
   const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
   return db ? tableFeatureEffectsFrom(db, campaignId) : new Map();
+});
+// And the actions they carry (src/lib/srd/workshop-actions.ts), by feature
+// for a sheet's holding and by name for the spell tools.
+registerFeatureActionReader((campaignId) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? tableFeatureActionsFrom(db, campaignId) : new Map();
+});
+registerActionIndexReader((authorIds) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? actionIndexFrom(db, authorIds) : new Map();
 });
 // And its traps, poisons and diseases (src/lib/srd/table-hazards.ts).
 registerTableHazardReader((campaignId) => {

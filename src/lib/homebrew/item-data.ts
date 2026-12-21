@@ -1,3 +1,4 @@
+import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
 import { isValidExpression } from "@/lib/dice";
 import { normalizeSentience, type Sentience } from "@/lib/homebrew/sentience";
 import type { ItemTag } from "@/lib/schemas/item-tags";
@@ -144,6 +145,9 @@ export type HomebrewGear = {
   // What it does when drunk, eaten or used ("When used"), as a potion the
   // engine runs does (src/lib/homebrew/when-used.ts). It is used up by it.
   whenUsed?: WhenUsed;
+  // Its actions, each a card for whoever holds it equipped (attuned, when it
+  // asks for that): src/lib/srd/feature-actions.ts.
+  actions?: FeatureAction[];
 };
 
 // What a stored entry's data blob looks like after normalization: whatever
@@ -489,6 +493,10 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
     gear.wornOn = source.wornOn;
   }
   Object.assign(gear, gearUses(source, Boolean(gear.armor || gear.weapon)));
+  const actions = readFeatureActions(source.actions);
+  if (actions.length) {
+    gear.actions = actions;
+  }
   return Object.keys(gear).length ? gear : null;
 }
 

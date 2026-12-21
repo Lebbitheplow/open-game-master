@@ -9,6 +9,7 @@ import { climbsFrom, flyingSpeedOf, swimsFrom } from "@/lib/battlemap/types";
 import { darkvisionTilesFromText } from "@/lib/battlemap/los";
 import { pcImmunities, pcResistances } from "@/lib/dm/pc-defenses";
 import { normalizeHomebrewData } from "@/lib/homebrew/gear";
+import { actionNameClash, entryActions } from "@/lib/homebrew/feature-action-data";
 import { readSpeciesVariants, type SpeciesVariantGroup } from "@/lib/content/species-variants";
 import { subclassChoicePickName, type SubclassChoice } from "@/lib/content/subclass-choices";
 import { readSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
@@ -197,6 +198,12 @@ export function normalizeHomebrewForSave(
   const normalized = normalizeHomebrewData(kind, data, name);
   if ("error" in normalized) {
     return normalized;
+  }
+  // An action is played by its name as a spell is (src/lib/content/index.ts):
+  // a name the author's catalog gives a spell would cast that spell.
+  const actionClash = spellOf ? actionNameClash(entryActions(kind, normalized.data as Record<string, unknown>), (spell) => spellOf(spell) !== null) : null;
+  if (actionClash) {
+    return { error: actionClash };
   }
   if (kind === "option_pool") {
     const clash = optionPoolClash(name, normalized.data as unknown as { noun: string; options: Array<{ name: string }> });

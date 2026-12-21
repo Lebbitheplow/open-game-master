@@ -116,6 +116,8 @@ import type { SpellMech } from "@/lib/srd/spell-mechanics";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import { casterNumbers, equipmentWithoutRunning, putInRing, storeRefusal } from "@/lib/dm/ring-store";
 import { castFromItem } from "@/lib/dm/item-casts";
+import { castFeatureAction } from "@/lib/dm/feature-action-cast";
+import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { summonSlotProblem } from "@/lib/srd/summon-spells";
 import { spellSupportLine } from "@/lib/srd/spell-support";
 import { wardOnCast } from "@/lib/dm/arcane-ward";
@@ -521,6 +523,24 @@ export function castSpell(
     if (budget && open?.item) {
       return continueOpenCast(encounter, budget, open, name, input);
     }
+  }
+
+  // A workshop feature's action (src/lib/dm/feature-action-cast.ts): its own
+  // turn, cost and numbers, never a spellcaster's slot, list or components.
+  const heldAction = input.storing ? null : heldActionNamed(sheet, name);
+  if (heldAction) {
+    const paid = castFeatureAction(campaign, sheet, heldAction, facts, { level: input.level, dryRun: input.dryRun, via }, hooks);
+    if (typeof paid.error === "string" || input.dryRun) {
+      return paid;
+    }
+    if (via === "attack") {
+      endSanctuaryOnHarm(campaign.id, sheet.id);
+    }
+    // The creatures one use reaches beyond this call (a two-target action),
+    // kept open on the turn as an item's casting keeps them.
+    const live = inFight ? getActiveEncounter(campaign.id) : null;
+    const level = typeof paid.slotLevel === "number" ? paid.slotLevel : 0;
+    return live ? { ...paid, ...openItemShares(live, sheet, name, mech, facts, { spell: name, level, item: heldAction.source }, input, via) } : paid;
   }
 
   // ---- refusals, in the order a person would give them ----

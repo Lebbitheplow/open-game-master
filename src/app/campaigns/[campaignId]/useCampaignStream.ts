@@ -56,6 +56,7 @@ import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/subclass-tables";
 import { registerBrowserTableFeats } from "@/lib/srd/feat-effects";
 import { registerBrowserFeatureEffects } from "@/lib/srd/workshop-effects";
+import { registerBrowserFeatureActions } from "@/lib/srd/workshop-actions";
 import type { TableBreak } from "@/lib/dm/table-break-logic";
 import { timerFrom, type TableTimer } from "@/lib/dm/table-timer-logic";
 import { curtainFrom, type TableCurtain } from "@/lib/dm/table-curtain-logic";
@@ -1560,6 +1561,8 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
       registerBrowserTableFeats(data.feats ?? {}, campaignId, { replace: true });
       // And the standing effects of its workshop features (an older host sends none).
       registerBrowserFeatureEffects(data.featureEffects, campaignId);
+      // And their actions, each a card (an older host sends none).
+      registerBrowserFeatureActions(data.featureActions, campaignId);
       dispatch({
         type: "snapshot",
         payload: {
