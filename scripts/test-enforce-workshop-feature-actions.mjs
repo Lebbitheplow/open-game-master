@@ -411,5 +411,30 @@ await test("An action that spends a spell slot spends the lowest it may, or the 
   assert.equal(world.sheet(knight.id).spellcasting.slots["1"].used, 0);
 });
 
+// ---- the storyteller ----
+
+await test("use_resource sent for an action, or for the uses its actions spend, names the spell tool that plays it and spends nothing.", async () => {
+  const enemy = await stage(hero);
+  void enemy;
+  const byAction = await world.invoke("use_resource", { characterId: hero.id, resource: "Searing Lash" });
+  assert.equal(byAction.ok, false);
+  assert.match(byAction.error, /cast_at_enemy with spell "Searing Lash"/);
+  const byFeature = await world.invoke("use_resource", { characterId: hero.id, resource: "Ember Adept" });
+  assert.equal(byFeature.ok, false);
+  assert.match(byFeature.error, /Searing Lash: cast_at_enemy/);
+  assert.equal(world.sheet(hero.id).resources[workshopUseId("Ember Adept", USES)].used, 0);
+});
+
+await test("A companion who holds the feature plays its action as a hero does, through the same tool.", async () => {
+  const pal = world.addHero({ class: "fighter", level: 5, maxHp: 44, abilities: { str: 16, cha: 16 }, proficiencies: TRAINED, feats: ["Ember Adept"] });
+  world.patch(pal.id, { isCompanion: true });
+  const enemy = await stage(pal);
+  world.dice(2, 3, 3);
+  const out = await world.invoke("cast_at_enemy", { characterId: pal.id, targetEnemyId: enemy.id, spell: "Searing Lash" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.ok(kit.enemy(enemy.id).currentHp < 200);
+});
+
 world.close();
 finish();
