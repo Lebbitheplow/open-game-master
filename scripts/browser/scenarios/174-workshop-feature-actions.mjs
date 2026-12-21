@@ -1,0 +1,137 @@
+// Workshop feature actions (research report "Feature actions composed from
+// engine primitives"), on desktop and phone, on the website and in the app's
+// screens:
+//
+//   - built in the Workshop: a feat's "Actions" block, an action added by
+//     name, started from "A save for half damage", its damage type picked,
+//     and "What the table resolves" reading the block, its lines easing in;
+//     clean under axe by day and night; kept with the entry;
+//   - played at the table: the seeded fighter's "Searing Lash" is a Hand card
+//     with its DEX save DC and its dice, raised, aimed at the goblin and sent,
+//     and the feat's use is spent.
+import { request } from "playwright-core";
+import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
+
+async function themed(t, scope, name) {
+  const { page } = t;
+  for (const theme of ["dark", "light"]) {
+    await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+    await untilStill(page);
+    const serious = (await axeViolations(page, scope)).filter((violation) => violation.impact === "serious" || violation.impact === "critical");
+    check(!serious.length, `axe finds nothing serious on the ${name} by ${theme === "dark" ? "night" : "day"} (${serious.map((violation) => violation.id).join(", ")})`);
+    await t.shot(`${name}-${theme === "dark" ? "night" : "day"}`);
+  }
+  await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
+}
+
+export default {
+  name: "workshop-feature-actions",
+  viewports: ["desktop", "phone"],
+  async run(t) {
+    const { page, base, root, api, ids, viewport } = t;
+    const stamp = `${t.viewport[0]}${t.app ? "a" : "w"}${Date.now().toString(36).slice(-4)}`;
+    const featName = `Cinder Drill ${stamp}`;
+    const made = await api.post(`${base}/api/workshops`, { data: { title: `Actions ${stamp}`, description: "" } });
+    check(made.ok(), "a workshop for the check");
+    const workshopId = (await made.json()).workshop.id;
+    const kept = [];
+    try {
+      // ---- built in the Workshop ----
+      await t.open(`/workshop/${workshopId}?system=homebrew`);
+      const kinds = page.locator(`${root}[data-tour="homebrew-kinds"]`).locator("visible=true").first();
+      await eventually(() => kinds.isVisible(), { timeoutMs: 30_000, label: "the kinds of homebrew" });
+      await t.tap(kinds.getByRole("radio", { name: /^Feats/ }));
+      const fresh = page.locator(`${root}[data-tour="homebrew-new"]`).locator("visible=true").first();
+      await eventually(() => fresh.isVisible(), { timeoutMs: 10_000, label: "New" });
+      await t.tap(fresh);
+      const editor = page.getByRole("dialog").last();
+      const block = editor.locator("[data-feature-actions]");
+      await eventually(() => block.isVisible(), { timeoutMs: 20_000, label: "the Actions block" });
+      await editor.getByLabel("Name", { exact: true }).fill(featName);
+      await block.scrollIntoViewIfNeeded();
+      await t.tap(block.getByRole("button", { name: /^Actions/ }));
+      const newName = block.getByLabel("New action's name");
+      await eventually(() => newName.isVisible(), { timeoutMs: 10_000, label: "the new action's name" });
+      await newName.fill("Ember Snap");
+      await t.tap(block.getByRole("button", { name: "Add action" }));
+      const presets = block.locator("[data-action-presets]");
+      await eventually(() => presets.isVisible(), { timeoutMs: 10_000, label: "the shapes to start from" });
+      await t.tap(presets.getByRole("button", { name: "A save for half damage" }));
+      const preview = block.locator("[data-action-preview]");
+      await eventually(async () => /The target makes a Dexterity save/.test(await preview.innerText()), { timeoutMs: 10_000, label: "the preview reads the save" });
+      check(/Deals 2d6 fire damage/.test(await preview.innerText()), "the preview names the dice and the type");
+      check(await preview.locator("li").first().evaluate((node) => node.getAnimations().length > 0 || getComputedStyle(node).animationName !== "none"), "the preview's lines ease in");
+      // A pick changes the block, and the preview with it.
+      const step = block.locator('[data-action-step="damage"]');
+      const typePick = step.getByRole("button", { name: "Damage type", exact: true });
+      await typePick.scrollIntoViewIfNeeded();
+      await t.tap(typePick);
+      const cold = page.getByRole("menuitemradio", { name: /^Cold/i }).locator("visible=true").first();
+      await eventually(() => cold.count(), { timeoutMs: 10_000, label: "the damage types listed" });
+      await t.tap(cold);
+      await eventually(async () => /Deals 2d6 cold damage/.test(await preview.innerText()), { timeoutMs: 10_000, label: "the preview follows the type" });
+      check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "the block does not push the page sideways");
+      await untilStill(page);
+      await themed(t, "[data-feature-actions]", "action-builder");
+      await t.tap(editor.locator('[data-tour="homebrew-save"]'));
+      const entry = await eventually(
+        async () => {
+          const body = await (await api.get(`${base}/api/homebrew?kind=feat`)).json().catch(() => ({ entries: [] }));
+          return (body.entries ?? []).find((row) => row.name === featName) ?? null;
+        },
+        { timeoutMs: 15_000, label: "the feat on the shelf" },
+      );
+      kept.push(entry.id);
+      const action = entry.data.actions?.[0];
+      check(action?.name === "Ember Snap" && action.steps?.[1]?.type === "cold", `the feat keeps its action (${JSON.stringify(entry.data.actions)})`);
+      for (let attempt = 0; attempt < 3 && (await page.getByRole("dialog").count()); attempt += 1) await page.keyboard.press("Escape");
+
+      // ---- played at the table ----
+      const table = ids.featureActionTables[viewport];
+      await t.open(`/campaigns/${table.id}`);
+      const tab = page.locator(`${root}button, ${root}[role="tab"]`).filter({ hasText: /^\s*table\s*$/i }).locator("visible=true");
+      if (await tab.count()) await t.tap(tab.first());
+      const card = page.locator(`${root}.hand-fan button.hand-card[aria-label^="Searing Lash,"]`).locator("visible=true");
+      await eventually(() => card.count(), { timeoutMs: 30_000, label: "the Searing Lash card" });
+      await card.first().scrollIntoViewIfNeeded();
+      await untilStill(page);
+      const face = (await card.first().textContent()) ?? "";
+      check(/2d6/.test(face) && /DEX/.test(face), `the card names its dice and its save (${face})`);
+      check(!(await card.first().isDisabled()), "the card can be played");
+      await t.shot("action-card");
+      if (t.touch) await t.tap(card.first());
+      else {
+        await card.first().focus();
+        await page.keyboard.press("Enter");
+      }
+      const aimBar = page.locator(`${root}.hand-aim`).locator("visible=true").first();
+      await eventually(() => aimBar.count(), { label: "Searing Lash raised, its aim bar open" });
+      await t.tap(aimBar.getByRole("group", { name: "Targets" }).getByRole("button", { name: /Goblin/ }).first());
+      await untilStill(page);
+      await themed(t, `${root}.hand-aim`, "action-aimed");
+      const send = aimBar.getByRole("button", { name: "Searing Lash", exact: true }).first();
+      await eventually(() => send.isEnabled(), { label: "the send button" });
+      await t.tap(send);
+      const gm = await request.newContext();
+      try {
+        const signed = await gm.post(`${base}/api/auth/login`, { data: { username: ids.player, password: ids.password } });
+        check(signed.ok(), "the GM signed in");
+        await eventually(
+          async () => {
+            const snapshot = await (await gm.get(`${base}/api/campaigns/${table.id}`)).json();
+            const hero = snapshot.sheets?.find((sheet) => sheet.id === table.hero);
+            return Object.values(hero?.resources ?? {}).some((state) => state?.max === 2 && state.used === 1);
+          },
+          { timeoutMs: 30_000, label: "the feat's use spent by the card" },
+        );
+      } finally {
+        await gm.dispose();
+      }
+      await untilStill(page);
+      await t.shot("action-played");
+    } finally {
+      for (const id of kept) await api.delete(`${base}/api/homebrew/${id}?purge=1`).catch(() => {});
+      await api.delete(`${base}/api/workshops/${workshopId}`).catch(() => {});
+    }
+  },
+};

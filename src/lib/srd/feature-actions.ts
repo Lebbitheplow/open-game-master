@@ -146,18 +146,6 @@ export const ACTION_LIMITS = {
 // A minute in rounds, the default lifetime of what an action lays.
 export const MINUTE_ROUNDS = 10;
 
-export const DEFAULT_ACTION: FeatureAction = {
-  name: "",
-  activation: "action",
-  cost: { kind: "none" },
-  range: { kind: "feet", feet: 30 },
-  target: { kind: "creature", count: 1 },
-  steps: [
-    { kind: "save", ability: "dex", dc: { from: "con" }, onSuccess: "half" },
-    { kind: "damage", dice: "2d6", type: "fire" },
-  ],
-};
-
 // ---- checking ----
 
 type Raw = Record<string, unknown>;
