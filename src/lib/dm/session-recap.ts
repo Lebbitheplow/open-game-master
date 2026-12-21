@@ -115,8 +115,10 @@ export function listSessions(campaignId: string): SessionSummary[] {
       const row = recaps.get(span.number);
       return {
         number: span.number,
-        startedAt: span.startedAt,
-        endedAt: span.endedAt,
+        // The recap's own times when it has them: a session added afterwards
+        // (N1's upload) says when it was played, not when it was added.
+        startedAt: row?.startedAt || span.startedAt,
+        endedAt: row?.endedAt || span.endedAt,
         status: row?.status ?? "none",
         progress: row?.progress ?? null,
         attendees: row?.attendees ?? [],

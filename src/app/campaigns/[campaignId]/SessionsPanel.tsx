@@ -126,9 +126,6 @@ function SessionRow({
         aria-label={t("Open the recap of session {n}", { n: session.number })}
         data-session-row={session.number}
       >
-        <span className="font-display text-lg leading-none text-amber-200/90 tabular-nums" aria-hidden="true">
-          {session.number}
-        </span>
         <span className="min-w-0 flex-1">
           <span className="block text-sm text-stone-100">{t("Session {n}", { n: session.number })}</span>
           <span className="block truncate text-[11px] text-stone-400">{meta}</span>
