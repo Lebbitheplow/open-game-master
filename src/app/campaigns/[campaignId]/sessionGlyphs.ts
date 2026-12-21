@@ -27,6 +27,7 @@ export const TABLE_GLYPH = "tab-session";
 // know; the pill then keeps the line icon it was given.
 export const SUBTAB_GLYPHS: Record<string, string> = {
   story: "tab-story",
+  sessions: "tab-session",
   quests: "tab-quests",
   timeline: "tab-timeline",
   facts: "tab-facts",

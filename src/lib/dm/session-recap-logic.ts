@@ -6,7 +6,7 @@
 // scripts/test-session-recaps.mjs reads it whole.
 
 import { clipLine, estimateTokens } from "./context-budget.ts";
-import { SAID_IS_NOT_SHOWN, factVisibleTo, isSecretFact, type FactKnownBy } from "./fact-logic.ts";
+import { SAID_IS_NOT_SHOWN, factVisibleTo, type FactKnownBy } from "./fact-logic.ts";
 
 // ---- the shape ----
 
@@ -310,10 +310,6 @@ export function recapSteps(plan: SessionPlan, seats: number): number {
   return plan.spans.length + 1 + seats;
 }
 
-export function progressWords(progress: RecapProgress): string {
-  return progress.total > 0 ? `${progress.step} (${Math.min(progress.done, progress.total)} of ${progress.total})` : progress.step;
-}
-
 // ---- the recap with no model ----
 
 export type RecordMaterial = {
@@ -405,14 +401,6 @@ export function gmRecap(input: {
   const quests = input.quests.filter((quest) => quest.visibility === "dm").map((quest) => quest.title).slice(0, 8);
   return { secrets, arcs, quests };
 }
-
-export function gmIsEmpty(recap: GmRecap): boolean {
-  return !recap.secrets.length && !recap.arcs.length && !recap.quests.length;
-}
-
-// Whether a fact is one no player view may carry. Re-exported so the module
-// that gathers rows filters with the same rule the Facts panel uses.
-export { isSecretFact };
 
 // A roll worth a line in its roller's recap: a critical, a natural 1, or a
 // save or check against a DC, said without its numbers.
