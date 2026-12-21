@@ -33,7 +33,7 @@ export function monsterCatalogProblem(draft: unknown, damageTypes: readonly stri
   for (const [index, attack] of attacks.entries()) {
     const type = attack && typeof attack === "object" ? (attack as Args).type : undefined;
     if (typeof type === "string" && type.trim() && !known.has(key(type))) {
-      return refusal(`"${type}" is not a damage type the table knows. Use one of ${listed(damageTypes)}.`, `draft.attacks.${index}.type`);
+      return refusal(`"${type}" is not a damage type the table knows. Use one of ${listed(damageTypes)}.`, "draft.attacks." + index + ".type");
     }
   }
   return null;
