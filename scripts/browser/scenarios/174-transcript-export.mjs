@@ -71,7 +71,10 @@ export default {
       await eventually(async () => (await line(/Nobody honest/).count()) > 0 && (await search.inputValue()) === "", { label: "session 1 opened at the line" });
 
       // The lead corrects a misheard line.
-      const wren = line(/Nobody honest/);
+      // Held by its id: while the editor is open the row's words sit in a
+      // textarea, which the app's screens do not count as the row's text.
+      const wrenId = await line(/Nobody honest/).getAttribute("data-line-id");
+      const wren = page.locator(`${root}li[data-line-id="${wrenId}"]`).locator("visible=true").first();
       await t.tap(wren.getByRole("button", { name: "Correct this line" }));
       const editor = wren.locator("textarea");
       await eventually(() => editor.count(), { label: "the line's editor" });
