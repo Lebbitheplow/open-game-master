@@ -7,9 +7,8 @@
 //     open: the picture may be shown to the party, the secret may not.
 //   - The prompt is the entry's open words in the table's scene look
 //     (art-direction.ts), framed for its kind of entry, with no lettering.
-//   - A generic aberration is told to leave out the creatures the project
-//     may not draw (docs/art/creature-art-guidance.md); a named subject is
-//     painted as written.
+//   - Every painted entry is told to leave out the creatures the project may
+//     not draw (docs/art/creature-art-guidance.md), however its words put it.
 //   - The picture is kept onto the lore entry only when the GM accepts it,
 //     and every seat's Lore panel hears of it (lore_updated).
 import assert from "node:assert/strict";
@@ -30,7 +29,6 @@ const { test, finish } = suite("test-lore-pictures");
 
 const {
   ABERRATION_GUARD,
-  creatureGuard,
   lorePictureKind,
   lorePictureNegative,
   lorePicturePrompt,
@@ -76,19 +74,18 @@ await test("The table's look leads the prompt, then the framing for its kind, th
   const prompt = lorePicturePrompt({ kind: "object", title: "The Drowned Bell", text: "A bronze bell.", style: "pen and ink illustration" });
   assert.ok(prompt.startsWith("pen and ink illustration. A single object on its own"), prompt);
   assert.match(prompt, /The Drowned Bell\. A bronze bell\. No text, no letters, no captions$/);
-  assert.equal(lorePictureKind("magic", "Artifact"), "object");
-  assert.equal(lorePictureKind("geography", "Geography"), "landscape");
-  assert.equal(lorePictureKind("factions", "Factions"), "sigil");
-  assert.equal(lorePictureKind("history", "History"), "scene");
+  assert.equal(lorePictureKind("magic", "t_artifact"), "object", "the type's id, not the words of its name");
+  assert.equal(lorePictureKind("magic", "t_magic"), "scene");
+  assert.equal(lorePictureKind("geography", "t_geography"), "landscape");
+  assert.equal(lorePictureKind("factions", "t_lore_factions"), "sigil");
+  assert.equal(lorePictureKind("history", "t_history"), "scene");
 });
 
-await test("A generic aberration is kept from becoming a beholder or a mind flayer; a named subject is the GM's choice", () => {
-  assert.equal(creatureGuard("An aberration from beyond the stars, all tentacles."), ABERRATION_GUARD);
-  assert.equal(creatureGuard("A many-eyed horror floats in the vault."), ABERRATION_GUARD);
-  assert.equal(creatureGuard("The beholder of the deep vault."), "", "named, painted as written");
-  assert.equal(creatureGuard("A goblin war band camps by the river."), "");
-  const negative = lorePictureNegative("tentacles in the dark", "gore, blood");
-  assert.match(negative, /^letters, words, captions, watermark, gore, blood, beholder/);
+await test("Every painted entry leaves out lettering, the table's boundary terms and the creatures the project may not draw", () => {
+  const negative = lorePictureNegative("gore, blood");
+  assert.equal(negative, `letters, words, captions, watermark, gore, blood, ${ABERRATION_GUARD}`);
+  assert.match(ABERRATION_GUARD, /beholder/);
+  assert.match(ABERRATION_GUARD, /mind flayer/);
 });
 
 // ---- through the routes ----

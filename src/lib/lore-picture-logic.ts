@@ -21,7 +21,7 @@ export function lorePictureText(body: string, max = LORE_PICTURE_WORDS): string 
   const open = stripSecretBlocks(body);
   // A secret fence left open (no closing :::) hides the rest of the entry
   // from players, so it hides it from the painter too.
-  const unclosed = open.search(/^[ \t]*:::secret\b/m);
+  const unclosed = open.search(/^[ \t]*:::secret[ \t]*$/m);
   const shown = unclosed >= 0 ? open.slice(0, unclosed) : open;
   const plain = shown
     .replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, "$2")
@@ -35,14 +35,14 @@ export function lorePictureText(body: string, max = LORE_PICTURE_WORDS): string 
   return leadOf(plain, max);
 }
 
-// What kind of picture an entry gets, from its WorldForge type's name
-// ("Artifact", "Deity") and its lore category. A relic is an object on its
-// own; a region is a landscape; a faction's entry is its sigil; anything
-// else is the subject the words describe.
+// What kind of picture an entry gets, from its WorldForge type (the type's
+// id, a field, never the words of its name) and its lore category. A relic
+// is an object on its own; a region is a landscape; a faction's entry is its
+// sigil; anything else is the subject the words describe.
 export type LorePictureKind = "object" | "landscape" | "sigil" | "scene";
 
-export function lorePictureKind(category: string, typeName = ""): LorePictureKind {
-  if (/artifact|item|relic|weapon|object|treasure/i.test(typeName)) return "object";
+export function lorePictureKind(category: string, typeId = ""): LorePictureKind {
+  if (typeId === "t_artifact") return "object";
   if (category === "geography") return "landscape";
   if (category === "factions") return "sigil";
   return "scene";
@@ -69,22 +69,14 @@ export function lorePicturePrompt(input: { kind: LorePictureKind; title: string;
 }
 
 // docs/art/creature-art-guidance.md: a generic word ("an aberration", "a
-// many-eyed horror", "tentacles") lets an image model reach for a
-// beholder or a mind flayer, which are not SRD 5.1 creatures the project
-// may draw. When the words reach that way and name neither, the picture is
-// told to leave both out. An entry that names one is the GM's own choice of
-// subject and is painted as written.
-const ABERRANT = /\b(aberration|aberrant|eldritch|many[- ]eyed|eye[- ]?stalks?|floating eye|tentacle[ds]?|brain[- ]?eat|psionic|psychic horror|far realm|star[- ]?spawn|elder thing|unknowable)\b/i;
-const NAMED = /\b(beholder|mind ?flayer|illithid)\b/i;
-
+// many-eyed horror") lets an image model reach for a beholder or a mind
+// flayer, which are not SRD 5.1 creatures the project may draw. Reading the
+// entry's words for such a hint would miss every other way of saying it and
+// every other language, so every painted entry is told to leave both out.
 export const ABERRATION_GUARD = "beholder, floating eyeball monster with eyestalks, mind flayer, octopus-headed humanoid";
 
-export function creatureGuard(text: string): string {
-  return ABERRANT.test(text) && !NAMED.test(text) ? ABERRATION_GUARD : "";
-}
-
-// What every painted entry leaves out: lettering always, the table's
-// boundary terms, and the creature guard when the words call for it.
-export function lorePictureNegative(text: string, boundary: string): string {
-  return ["letters, words, captions, watermark", boundary.trim(), creatureGuard(text)].filter(Boolean).join(", ");
+// What every painted entry leaves out: lettering, the table's boundary
+// terms, and the creatures the project may not draw.
+export function lorePictureNegative(boundary: string): string {
+  return ["letters, words, captions, watermark", boundary.trim(), ABERRATION_GUARD].filter(Boolean).join(", ");
 }

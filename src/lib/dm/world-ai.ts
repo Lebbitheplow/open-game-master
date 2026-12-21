@@ -177,9 +177,9 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
   const openText = lorePictureText(accountOf(entity), 2_000);
   const about = [who ? `${who}.` : "", entity.tagline, openText].filter(Boolean).join(" ");
   // The table's boundary leaves out what it leaves out of every scene
-  // (images.ts), and a generic aberration is kept from becoming a creature
-  // the project may not draw (docs/art/creature-art-guidance.md).
-  const negative = lorePictureNegative(`${entity.name} ${about}`, boundaryNegativeTerms(campaign.gameSettings.safety?.boundaries ?? "standard"));
+  // (images.ts), and the creatures the project may not draw are left out
+  // (docs/art/creature-art-guidance.md).
+  const negative = lorePictureNegative(boundaryNegativeTerms(campaign.gameSettings.safety?.boundaries ?? "standard"));
   // A lore entry is painted from its own words in the look the table gave
   // its scenes (art-direction.ts), the picture its readers see beside the
   // text, rather than in a genre's name alone.
@@ -218,11 +218,11 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
 // The look a lore entry is painted in: the table's scene style (its pick, or
 // its setting's words), with the words a table typed itself kept apart for
 // the English rewrite, and the framing its kind of entry gets.
-function loreLook(campaign: Campaign, type: { name: string; loreCategory: string }): { style: string; typed: string; kind: LorePictureKind } {
+function loreLook(campaign: Campaign, type: { id: string; loreCategory: string }): { style: string; typed: string; kind: LorePictureKind } {
   const typed = typedStyle(campaign.settings, "scene");
   return {
     style: artDirection(campaign.settings, presetFor(settingHere(campaign))).scene,
     typed,
-    kind: lorePictureKind(type.loreCategory, type.name),
+    kind: lorePictureKind(type.loreCategory, type.id),
   };
 }

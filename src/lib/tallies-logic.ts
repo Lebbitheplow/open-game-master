@@ -1,3 +1,5 @@
+import { textKey } from "./language/text-logic.ts";
+
 // A character's tallies (the notes wave, P1): what the record says they did,
 // counted by code, for the whole campaign and for each session. Pure, so
 // scripts/test-character-tallies.mjs counts without a database; the reader
@@ -112,10 +114,6 @@ export function inSession(at: string, session: TallySession | null | undefined):
 // Rolls of one spell by one caster this close together are one casting.
 const ONE_CASTING_MS = 20_000;
 
-function spellKey(name: string): string {
-  return name.trim().toLowerCase().replace(/\s+/g, " ");
-}
-
 // The counts for each of these characters over the whole record, or only
 // within one session. Rows of anyone else are passed over.
 export function countTallies(input: {
@@ -148,7 +146,7 @@ export function countTallies(input: {
     if (roll.kind === "damage" && roll.landedOn) mine.dealt += Math.max(0, roll.total);
     if (roll.kind === "attack" && roll.crit === "nat20") mine.crits += 1;
     if (roll.crit === "nat1") mine.nat1s += 1;
-    if (roll.spell && (roll.kind === "attack" || roll.kind === "damage")) casts.push({ caster: roll.rollerId!, spell: spellKey(roll.spell), at: Date.parse(roll.at) });
+    if (roll.spell && (roll.kind === "attack" || roll.kind === "damage")) casts.push({ caster: roll.rollerId!, spell: textKey(roll.spell), at: Date.parse(roll.at) });
   }
   for (const audit of input.audits) {
     if (!within(audit.at)) continue;
@@ -160,7 +158,7 @@ export function countTallies(input: {
       const healer = line(audit.by);
       if (healer) healer.healed += amount;
     } else if (audit.kind === "use_spell_slot" && audit.spell && counts.has(audit.characterId)) {
-      casts.push({ caster: audit.characterId, spell: spellKey(audit.spell), at: Date.parse(audit.at) });
+      casts.push({ caster: audit.characterId, spell: textKey(audit.spell), at: Date.parse(audit.at) });
     }
   }
   casts.sort((a, b) => a.at - b.at);
