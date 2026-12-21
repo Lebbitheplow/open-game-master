@@ -21,7 +21,9 @@ export function keepVersion(
   before: { id: string; name: string; data: Record<string, unknown>; updatedAt: string },
   after: { name: string; data: Record<string, unknown> },
 ): void {
-  const words = (data: Record<string, unknown>) => ({ ...data, pictures: undefined });
+  // Nor where it came from: the save keeps that as it was
+  // (homebrew.ts updateHomebrew), so a save that sends none changed nothing.
+  const words = (data: Record<string, unknown>) => ({ ...data, pictures: undefined, provenance: undefined });
   if (before.name === after.name && sameValue(words(before.data), words(after.data))) {
     return;
   }

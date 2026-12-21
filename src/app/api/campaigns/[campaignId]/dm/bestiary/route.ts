@@ -21,6 +21,7 @@ import {
   listHomebrewMonsters,
 } from "@/lib/bestiary/homebrew-monsters";
 import { originOf } from "@/lib/bestiary/origin-logic";
+import { copiedProvenance, madeHere, readProvenance } from "@/lib/provenance/provenance-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -147,6 +148,10 @@ const bodySchema = z.union([
     desc: z.string().trim().max(8_000).default(""),
     origin: z.unknown().optional(),
     adjust: z.unknown().optional(),
+    // Where it came from (src/lib/provenance/provenance-logic.ts): a pasted
+    // block's import, a copy's inherited one. Read through its schema; left
+    // out, the monster was made here.
+    provenance: z.unknown().optional(),
   }),
 ]);
 
@@ -167,7 +172,7 @@ export async function POST(
 
   if (body.from === "cr") {
     return Response.json(
-      { monster: createHomebrewMonster(context.user.id, draftFromCr(body.name, body.cr), "") },
+      { monster: createHomebrewMonster(context.user.id, draftFromCr(body.name, body.cr), "", {}, madeHere()) },
       { status: 201 },
     );
   }
@@ -182,7 +187,8 @@ export async function POST(
     const own = body.preview && body.slug.startsWith("homebrew:") ? getHomebrewMonster(context.user.id, body.slug.slice("homebrew:".length)) : null;
     if (own) {
       const copy = { ...own.draft, name: body.name ?? own.draft.name };
-      return Response.json({ preview: { draft: copy, desc: own.desc, readout: readMonster(copy), origin: originOf(own.draft, { name: own.draft.name, slug: own.slug }) } });
+      // A copy of the DM's own keeps where the original came from.
+      return Response.json({ preview: { draft: copy, desc: own.desc, readout: readMonster(copy), origin: originOf(own.draft, { name: own.draft.name, slug: own.slug }), ...(own.provenance ? { provenance: own.provenance } : {}) } });
     }
     const entry = getEntryDetail("monsters", body.slug);
     if (!entry) {
@@ -207,11 +213,12 @@ export async function POST(
     }
     const draft = checked.draft;
     const origin = originOf(draft, { name: entry.name, document: documentTitle(entry.documentSlug), slug: entry.slug, ...(page ? { rulebook: page } : {}) });
+    const provenance = copiedProvenance({ source: entry.documentSlug === "wotc-srd" ? "bundled" : "published", document: documentTitle(entry.documentSlug) });
     if (body.preview) {
-      return Response.json({ preview: { draft, desc: "", readout: readMonster(draft), origin } });
+      return Response.json({ preview: { draft, desc: "", readout: readMonster(draft), origin, provenance } });
     }
     return Response.json(
-      { monster: createHomebrewMonster(context.user.id, draft, "", { origin }) },
+      { monster: createHomebrewMonster(context.user.id, draft, "", { origin }, provenance) },
       { status: 201 },
     );
   }
@@ -221,7 +228,7 @@ export async function POST(
     return Response.json({ error: checked.error }, { status: 400 });
   }
   return Response.json(
-    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body)) },
+    { monster: createHomebrewMonster(context.user.id, checked.draft, body.desc, historyFrom(body), readProvenance(body.provenance) ?? madeHere()) },
     { status: 201 },
   );
 }

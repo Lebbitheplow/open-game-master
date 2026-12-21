@@ -1,0 +1,7 @@
+Frost Needle
+Level 3 Evocation (Sorcerer, Wizard)
+Casting Time: Action
+Range: 120 feet
+Components: V, S
+Duration: Instantaneous
+A needle of ice flies at a target within range. Make a ranged spell attack. On a hit, the target takes 4d10 cold damage.

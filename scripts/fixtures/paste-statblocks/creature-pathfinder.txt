@@ -1,0 +1,7 @@
+Reed Stalker
+Creature 2
+AC 18; Fort +7, Ref +10, Will +6
+HP 30
+Speed 30 feet, swim 20 feet
+Str +3, Dex +4, Con +2, Int -2, Wis +2, Cha -1
+Melee [one-action] spear +10 (reach 10 feet), Damage 1d8+3 piercing

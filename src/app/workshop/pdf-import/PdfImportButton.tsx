@@ -12,6 +12,9 @@ import type { ImportView, ReviewView } from "@/lib/pdf-import/view";
 import type { MatchChoice } from "./PdfMatches";
 import { PdfReview } from "@/app/workshop/pdf-import/PdfReview";
 import { sendBook, type SendProgress } from "@/app/workshop/pdf-import/send-book";
+import { sendDocument } from "@/app/workshop/pdf-import/send-document";
+import { documentFormatOf } from "@/lib/doc-import/document-logic";
+import type { Licence } from "@/lib/provenance/provenance-logic";
 import { useT } from "@/lib/locale";
 
 // "Import an adventure PDF": the GM picks their own copy of a book, the
@@ -50,9 +53,10 @@ async function json<T>(t: PdfT, url: string, init?: RequestInit): Promise<T> {
   return data;
 }
 
-function sendingLine(t: PdfT, progress: SendProgress): string {
-  if (progress.phase === "opening") return t("Opening the book...");
-  if (progress.phase === "pages") return t("Reading page {done} of {total}", { done: progress.done, total: progress.total });
+function sendingLine(t: PdfT, progress: SendProgress, fileName: string): string {
+  const document = documentFormatOf(fileName) !== "pdf";
+  if (progress.phase === "opening") return document ? t("Opening the file...") : t("Opening the book...");
+  if (progress.phase === "pages") return document ? t("Sending part {done} of {total}", { done: progress.done, total: progress.total }) : t("Reading page {done} of {total}", { done: progress.done, total: progress.total });
   if (progress.phase === "pictures") return t("Keeping its pictures: {done} of {total}", { done: progress.done, total: progress.total });
   return t("Starting the import...");
 }
@@ -74,6 +78,11 @@ export function PdfImportButton({
   const t = useT();
   const capabilities = useCapabilities();
   const offered = hostOffers(capabilities, "pdfImport");
+  // Word, Markdown, text and notes archives go through the same import
+  // (src/lib/doc-import); a host older than that reads PDFs only.
+  const documents = hostOffers(capabilities, "documentImport");
+  // What a file left out (notes past the limits), said once it is in.
+  const [notes, setNotes] = useState<string[]>([]);
   const withModel = offersStoryModel(capabilities);
   const input = useRef<HTMLInputElement>(null);
   const signal = useRef({ cancelled: false });
@@ -152,7 +161,16 @@ export function PdfImportButton({
     setError("");
     signal.current = { cancelled: false };
     setPhase({ kind: "sending", progress: { phase: "opening", done: 0, total: 0 }, fileName: file.name });
+    setNotes([]);
     try {
+      const format = documentFormatOf(file.name);
+      if (documents && format && format !== "pdf") {
+        const sent = await sendDocument(t, file, { campaignId, signal: signal.current, onProgress: (progress) => setPhase({ kind: "sending", progress, fileName: file.name }) });
+        setContinueId("");
+        setNotes(sent.skipped);
+        await follow(sent.item);
+        return;
+      }
       const item = await sendBook(t, file, {
         campaignId,
         continueId: continueId || undefined,
@@ -205,11 +223,11 @@ export function PdfImportButton({
     }
   }
 
-  async function bringIn(item: ImportView, choices: { include: Record<string, boolean>; title: string; destination: "workshop" | "world" }) {
+  async function bringIn(item: ImportView, choices: { include: Record<string, boolean>; title: string; destination: "workshop" | "world"; licence?: Licence }) {
     setBusy(true);
     setError("");
     try {
-      await json(t, `/api/pdf-imports/${item.id}`, { method: "PATCH", body: JSON.stringify({ include: choices.include, ...(choices.title ? { title: choices.title } : {}) }) });
+      await json(t, `/api/pdf-imports/${item.id}`, { method: "PATCH", body: JSON.stringify({ include: choices.include, ...(choices.title ? { title: choices.title } : {}), ...(choices.licence ? { licence: choices.licence } : {}) }) });
       const done = await json<{ workshopId: string; shelf?: { renamed: string[]; refused: string[] } }>(t, `/api/pdf-imports/${item.id}`, {
         method: "POST",
         body: JSON.stringify({ action: "import", destination: choices.destination }),
@@ -244,7 +262,7 @@ export function PdfImportButton({
     // It sits in a row of buttons: allowed to shrink to the row, and the
     // whole row once a book is being read or reviewed.
     <div data-testid="pdf-import" className={cn("min-w-0 max-w-full", phase.kind !== "idle" && "basis-full")}>
-      <input ref={input} type="file" accept="application/pdf,.pdf" className="hidden" aria-hidden="true" tabIndex={-1} onChange={(event) => void pick(event.target.files?.[0])} />
+      <input ref={input} type="file" accept={documents ? "application/pdf,.pdf,.docx,.md,.markdown,.txt,.zip" : "application/pdf,.pdf"} className="hidden" aria-hidden="true" tabIndex={-1} onChange={(event) => void pick(event.target.files?.[0])} />
       <button
         type="button"
         onClick={() => {
@@ -254,10 +272,10 @@ export function PdfImportButton({
         disabled={sending || working || busy}
         // The label may wrap rather than run off a phone at a large Text size.
         className={cn(className, "h-auto min-h-10 max-w-full whitespace-normal text-center")}
-        title={t("Your own copy of an adventure book, read into a workshop")}
+        title={documents ? t("Your own copy of an adventure book, or your notes (PDF, Word, Markdown, text or a .zip of notes), read into a workshop") : t("Your own copy of an adventure book, read into a workshop")}
       >
         {sending || working ? <Loader2 className="size-4 animate-spin" /> : <BookOpen className="size-4" />}
-        {label ?? t("Import an adventure PDF")}
+        {label ?? (documents ? t("Import an adventure or notes") : t("Import an adventure PDF"))}
       </button>
 
       {phase.kind === "idle" && open.length ? (
@@ -304,7 +322,7 @@ export function PdfImportButton({
 
       {sending || working ? (
         <div className={`${ui.card} reveal mt-3 p-4`} role="status" aria-live="polite">
-          <p className="text-sm text-stone-200">{sending ? sendingLine(t, phase.progress) : phase.item.step || t("Reading the book")}</p>
+          <p className="text-sm text-stone-200">{sending ? sendingLine(t, phase.progress, phase.fileName) : phase.item.step || t("Reading the book")}</p>
           <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-800" aria-hidden="true">
             <div
               className={cn("h-full rounded-full bg-amber-400/80 transition-[width] duration-500", percent === null && "w-1/3 animate-pulse")}
@@ -313,7 +331,9 @@ export function PdfImportButton({
           </div>
           <p className="mt-2 text-xs text-stone-500">
             {sending
-              ? t("The PDF stays on this device; only what it says and its pictures go to the server.")
+              ? documentFormatOf(phase.fileName) !== "pdf"
+                ? t("The file stays on this device; only its words go to the server.")
+                : t("The PDF stays on this device; only what it says and its pictures go to the server.")
               : withModel
                 ? t("The story model is reading the book a piece at a time. A long book takes a while on a local model; you can leave this page and come back.")
                 : t("Reading the book's layout. With a story model set up, an import also finds its people, places, factions, treasure and fights.")}
@@ -350,6 +370,15 @@ export function PdfImportButton({
         />
       ) : null}
 
+      {notes.length ? (
+        <ul className="stagger mt-2 space-y-1">
+          {notes.map((note) => (
+            <li key={note} className="text-xs text-amber-200/80">
+              {t(note)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       {error && phase.kind !== "review" ? (
         <p role="alert" className="motion-shake mt-2 text-sm text-red-300">
           {error}

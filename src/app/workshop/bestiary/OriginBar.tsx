@@ -83,6 +83,7 @@ export function OriginBar({
   onChange,
   onLook,
   campaignId,
+  onModelPart,
 }: {
   draft: MonsterDraft;
   past: MonsterPast;
@@ -90,6 +91,8 @@ export function OriginBar({
   onChange: (draft: MonsterDraft, past?: MonsterPast) => void;
   onLook: (look: string) => void;
   campaignId?: string;
+  // A model's suggestion was taken: the entry says so for good.
+  onModelPart?: () => void;
 }) {
   const t = useT();
   const [open, setOpen] = useState<"adjust" | "changes" | null>(null);
@@ -147,9 +150,10 @@ export function OriginBar({
           origin={origin}
           adjust={adjust}
           campaignId={campaignId}
-          onApply={(next, from, recipe, look) => {
+          onApply={(next, from, recipe, look, fromModel) => {
             onChange(next, { origin: from, adjust: recipe });
             if (look) onLook(look);
+            if (fromModel) onModelPart?.();
             setOpen(null);
           }}
           onClose={() => setOpen(null)}

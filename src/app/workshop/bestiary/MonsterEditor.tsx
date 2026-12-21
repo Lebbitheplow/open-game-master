@@ -35,6 +35,9 @@ import { BorrowParts } from "@/app/workshop/bestiary/BorrowParts";
 import { isPlainRecipe } from "@/lib/bestiary/adjust-logic";
 import { changesFrom, type MonsterChange } from "@/lib/bestiary/origin-logic";
 import { useLocale, useT } from "@/lib/locale";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import type { Provenance } from "@/lib/provenance/provenance-logic";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 const CR_OPTIONS = CR_CHOICES.map((cr) => ({ value: String(cr), label: crLabel(cr) }));
 
@@ -75,6 +78,9 @@ export function MonsterEditor({
   onDiscard,
   campaignId,
   versions,
+  provenance,
+  onProvenance,
+  onModelPart,
 }: {
   draft: MonsterDraft;
   desc: string;
@@ -95,8 +101,16 @@ export function MonsterEditor({
   campaignId?: string;
   // The way back to what it was before a save.
   versions?: ReactNode;
+  // Where it came from (src/lib/provenance/provenance-logic.ts), its credit
+  // edited here, and word that a model wrote part of it (a described
+  // change taken).
+  provenance?: Provenance | null;
+  onProvenance?: (next: Provenance) => void;
+  onModelPart?: () => void;
 }) {
   const sheet = layout === "sheet";
+  const offersProvenance = hostOffers(useCapabilities(), "entryProvenance");
+  const provenanceLine = offersProvenance && onProvenance ? <ProvenanceLine provenance={provenance ?? null} onChange={onProvenance} /> : null;
   const t = useT();
   const locale = useLocale();
   const changes = useMemo(() => (past.origin ? changesFrom(draft, past.origin) : []), [draft, past.origin]);
@@ -113,6 +127,7 @@ export function MonsterEditor({
       }}
       onLook={onDesc}
       campaignId={campaignId}
+      onModelPart={onModelPart}
     />
   );
   const printedBlock = <PrintedBlockView draft={draft} sourced={past.origin !== null} adjusted={past.origin !== null && !isPlainRecipe(past.adjust)} />;
@@ -299,6 +314,7 @@ export function MonsterEditor({
     return (
       <div className="flex flex-col gap-4">
         {originBar}
+        {provenanceLine}
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-6">
           <div className="flex flex-col gap-3">
             <SectionHead title={t("The block")} glyph="system-bestiary" className="mb-0" />
@@ -330,6 +346,7 @@ export function MonsterEditor({
   return (
     <div className="flex flex-col gap-3 border-t border-stone-800 p-3">
       {originBar}
+      {provenanceLine}
       <SectionHead title={t("The block")} glyph="system-bestiary" className="mb-0" />
       {coreStats}
       <AbilityScores draft={draft} onChange={onDraft} />

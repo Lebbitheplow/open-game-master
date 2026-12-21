@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { readProvenance } from "@/lib/provenance/provenance-logic";
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { checkMonsterDraft } from "@/lib/bestiary/monster-draft";
 import {
@@ -24,6 +25,9 @@ const patchSchema = z.object({
   // there. Left out, the stored ones stay.
   origin: z.unknown().optional(),
   adjust: z.unknown().optional(),
+  // The credit and a model's part (src/lib/provenance/provenance-logic.ts).
+  // Left out, the stored provenance stays; sent, its origin still does.
+  provenance: z.unknown().optional(),
 });
 
 export async function GET(
@@ -64,6 +68,7 @@ export async function PATCH(
     checked.draft,
     parsed.data.desc,
     historyFrom(parsed.data),
+    readProvenance(parsed.data.provenance),
   );
   return monster
     ? Response.json({ monster })

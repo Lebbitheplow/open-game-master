@@ -5,11 +5,12 @@ import { useState } from "react";
 import { Sheet } from "@/components/ui/Sheet";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
-import { offersImages, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersImages, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import {
   CREATE_CHOICES,
   ENABLE_DRAFT_KEYS,
   GROUP_KEYS,
+  hostSteps,
   WAY_KEYS,
   choiceBlurb,
   choiceLands,
@@ -93,7 +94,7 @@ export function CreateChooser({
                 {t("Draft with AI needs {need}, and this server has none set up, so it is not offered here. The rest works the same.", { need: t(ENABLE_DRAFT_KEYS[model]) })}
               </p>
             ))}
-          {choice.steps.map((step) => {
+          {hostSteps(choice.steps, (feature) => hostOffers(capabilities, feature)).map((step) => {
             const ways = offeredWays(step, models);
             const off = stepUnavailable(step, models);
             return (

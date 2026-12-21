@@ -262,6 +262,51 @@ read by pdf.js in the page, with no scripts run and no password tried; the
 server receives only text, positions and pictures it checks (PNG, JPEG or
 WebP by their bytes), never the PDF.
 
+### Word documents, Markdown, text and notes archives
+
+The same button takes a Word document (`.docx`), Markdown (`.md`), plain
+text (`.txt`) or a `.zip` of notes (an exported notes vault) where the host
+offers `documentImport`. The page reads the file (`src/lib/doc-import/`):
+a Word body is read from its XML as Markdown (headings by paragraph style,
+bold runs, shaded paragraphs as read-aloud text, lists, tables); a notes
+archive's folders become chapters and its notes sections named by their
+files, with front matter and links cleaned. The parts go to
+`/api/pdf-imports/[id]/text`, and the text reader (`src/lib/text-import/`)
+turns them into the blocks a PDF's layout makes, so from step 2 on it is the
+same job, review and Match to SRD 5.1. Pictures inside a document are not
+read yet. The review asks whose words they are: left unknown, the workshop
+is the GM's private copy as a book's is; the GM's own work or an open
+licence lands free to share, with that licence on each creature and entry.
+
+## Paste a stat block
+
+The Bestiary and Homebrew (and Create's creature, item and spell) offer
+"Paste a stat block": one creature, spell or magic item as text from a PDF,
+a forum post, a Homebrewery block or a web page, read with no model
+(`src/lib/paste-import/`, `/api/homebrew/paste`) by the PDF import's own
+stat block readers fed through the text reader. What was read shows beside
+the text, the lines it could not read listed to pick and fix, the kind
+guessed and correctable, a creature set beside its closest SRD 5.1
+creatures (keep the pasted numbers or take one's). "Make the draft" opens
+an ordinary unsaved draft in the editor for its kind. Fixtures and checks:
+`scripts/fixtures/paste-statblocks/`, `scripts/test-paste-statblock.mjs`.
+
+## Where an entry came from
+
+Every homebrew and bestiary entry records its origin in its data under
+`provenance` (`src/lib/provenance/provenance-logic.ts`): made here, copied
+from SRD 5.1 or a pack document, imported (format and file, or pasted
+text), converted from another tool's format, or drafted by a model, with a
+mark kept for good once a model wrote any part of it. The code that makes
+an entry sets it; the author may add a credit (authors, source, address,
+version) and a licence from a fixed list under "Credit and licence". A save
+keeps the origin whatever it sends. It travels in bundles (a monster's
+beside its stats, an entry's in its data), versions and duplicates, and an
+entry brought in with a licence of "unknown" makes a bundle that carries it
+its owner's own (`privateSource`), as a book's creatures do. An importer
+builds one with `importedProvenance` or `convertedProvenance` and
+`withProvenance`; an exporter reads one with `provenanceOf`.
+
 ## Importing again
 
 - **Kept by default.** Rows an earlier import brought from the same source

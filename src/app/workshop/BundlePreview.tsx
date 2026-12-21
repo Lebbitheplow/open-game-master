@@ -1,6 +1,10 @@
 "use client";
 
-import { Check, Loader2 } from "lucide-react";
+import { Check, ChevronDown, Loader2, Lock, Sparkles } from "lucide-react";
+import { useState } from "react";
+import { provenanceWords } from "@/app/workshop/ProvenanceLine";
+import { isPrivateProvenance } from "@/lib/provenance/provenance-logic";
+import type { BundleProvenanceRow } from "@/lib/provenance/bundle-provenance-logic";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import { UnofficialPackNotice } from "@/components/UnofficialPackNotice";
@@ -33,6 +37,10 @@ export type BundlePreviewData = {
   dependencies?: BundleDependency[];
   dependsOn?: { name: string } | null;
   sharedHomes?: SharedHome[];
+  // Where its creatures and entries came from, for those that say
+  // (src/lib/provenance/bundle-provenance-logic.ts); absent from an older
+  // host.
+  provenance?: BundleProvenanceRow[];
   warnings: string[];
 };
 
@@ -166,6 +174,8 @@ export function BundlePreview({
         </div>
       ) : null}
 
+      {preview.provenance?.length ? <BundleProvenance rows={preview.provenance} /> : null}
+
       <UnofficialPackNotice rightsHolder={preview.manifest.rightsHolder} inspiredBy={preview.manifest.inspiredBy} className="mt-3" />
 
       {[...notes, ...preview.warnings].length ? (
@@ -195,6 +205,45 @@ export function BundlePreview({
           {t("Cancel")}
         </button>
       </div>
+    </div>
+  );
+}
+
+// Where the bundle's creatures and entries came from, folded: the count and
+// what needs saying first (brought in with no known licence, a model's
+// part), each entry's own line on opening.
+function BundleProvenance({ rows }: { rows: BundleProvenanceRow[] }) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+  const privateRows = rows.filter((row) => isPrivateProvenance(row.provenance));
+  const drafted = rows.filter((row) => row.provenance.ai);
+  return (
+    <div className="reveal mt-3 space-y-1.5" data-testid="bundle-provenance">
+      <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1 sm:min-h-8")}>
+        {t("Where its entries come from ({count})", { count: rows.length })}
+        <ChevronDown className={cn("size-3.5 transition-transform duration-200", open && "rotate-180")} aria-hidden="true" />
+      </button>
+      {privateRows.length ? (
+        <p className="flex items-start gap-1.5 text-xs text-amber-200/90">
+          <Lock className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+          {t("{count} came in with no known licence: they play at your table, and the new workshop is for your own use.", { count: privateRows.length })}
+        </p>
+      ) : null}
+      {drafted.length ? (
+        <p className="flex items-start gap-1.5 text-xs text-stone-400">
+          <Sparkles className="mt-0.5 size-3.5 shrink-0 text-sky-300/80" aria-hidden="true" />
+          {t("A model wrote part of {count} of them.", { count: drafted.length })}
+        </p>
+      ) : null}
+      {open ? (
+        <ul className="stagger-up max-h-64 space-y-1 overflow-y-auto">
+          {rows.map((row) => (
+            <li key={`${row.kind}:${row.name}`} className="text-xs">
+              <span className="text-stone-200">{row.name}</span> <span className="text-stone-500">{provenanceWords(t, row.provenance)}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </div>
   );
 }

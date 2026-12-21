@@ -15,7 +15,7 @@ import type { MessageKey } from "@/lib/messages-logic";
 // drafted from an idea (WorldForge's Outline view) is reviewed before
 // anything is made, and its creatures and items go through the Bestiary's
 // and Homebrew's own validators.
-export type CreateWay = "blank" | "copy" | "upload" | "draft" | "extract";
+export type CreateWay = "blank" | "copy" | "upload" | "draft" | "extract" | "paste";
 
 // The words live in the dictionaries under `workshop.create.*`, the way the
 // settings page's agent scopes do: this data keeps ids, and the chooser
@@ -27,6 +27,7 @@ export const WAY_KEYS: Record<CreateWay, MessageKey> = {
   upload: "Bring in a picture",
   draft: "Draft with AI",
   extract: "Extract from notes",
+  paste: "Paste a stat block",
 };
 
 export type CreateStep = {
@@ -45,6 +46,9 @@ export type CreateStep = {
   needs?: "story";
   // The model its "draft" way uses; the way is not offered without it.
   drafts?: "story" | "images";
+  // A host feature the step needs (src/lib/capabilities.ts): an older host
+  // lacks it, and the step is not offered there.
+  feature?: "pasteStatBlock";
 };
 
 export type CreateGroup = "world" | "playable" | "picture";
@@ -143,6 +147,15 @@ export const CREATE_CHOICES: CreateChoice[] = [
         system: "bestiary",
         prepare: "open-monster-build",
       },
+      {
+        // Text from a PDF, a forum post or a web page, read with no model
+        // (src/app/workshop/paste).
+        id: "paste",
+        ways: ["paste"],
+        system: "bestiary",
+        prepare: "open-paste:monster",
+        feature: "pasteStatBlock",
+      },
     ],
   },
   {
@@ -154,6 +167,13 @@ export const CREATE_CHOICES: CreateChoice[] = [
         ways: ["blank", "copy"],
         system: "homebrew",
         prepare: "open-homebrew-editor:item",
+      },
+      {
+        id: "paste",
+        ways: ["paste"],
+        system: "homebrew",
+        prepare: "open-paste:item",
+        feature: "pasteStatBlock",
       },
     ],
   },
@@ -180,6 +200,13 @@ export const CREATE_CHOICES: CreateChoice[] = [
         ways: ["blank", "copy"],
         system: "homebrew",
         prepare: "open-homebrew-editor:spell",
+      },
+      {
+        id: "paste",
+        ways: ["paste"],
+        system: "homebrew",
+        prepare: "open-paste:spell",
+        feature: "pasteStatBlock",
       },
     ],
   },
@@ -294,16 +321,22 @@ export function choiceLands(t: Translator, id: string): string {
 }
 
 export function stepLabel(t: Translator, choiceId: string, stepId: string): string {
-  return ({ "outline.draft": t("Draft a world from an idea"), "outline.extract": t("Extract from your notes"), "outline.entry": t("Start with one entry"), "npc.editor": t("Open the NPC editor"), "place.name": t("Name a new place"), "pc.build": t("Build a character"), "pc.pregen": t("A pregen for this party"), "creature.build": t("Build a monster"), "item.editor": t("Open the item editor"), "shop.open": t("Open a shop"), "spell.editor": t("Open the spell editor"), "option.editor": t("Open the option editor"), "region.open": t("Open the Region"), "map.make": t("Make a battle map"), "encounter.editor": t("Open the encounter editor"), "table.editor": t("Open the table editor"), "illustration.portrait": t("An NPC's portrait"), "illustration.species": t("A species' faces"), "illustration.atlas": t("A map of the world"), "illustration.backdrop": t("The Region's backdrop") } as Record<string, string>)[`${choiceId}.${stepId}`] ?? stepId;
+  return ({ "outline.draft": t("Draft a world from an idea"), "outline.extract": t("Extract from your notes"), "outline.entry": t("Start with one entry"), "npc.editor": t("Open the NPC editor"), "place.name": t("Name a new place"), "pc.build": t("Build a character"), "pc.pregen": t("A pregen for this party"), "creature.build": t("Build a monster"), "creature.paste": t("Paste a creature's stat block"), "item.paste": t("Paste a magic item"), "spell.paste": t("Paste a spell"), "item.editor": t("Open the item editor"), "shop.open": t("Open a shop"), "spell.editor": t("Open the spell editor"), "option.editor": t("Open the option editor"), "region.open": t("Open the Region"), "map.make": t("Make a battle map"), "encounter.editor": t("Open the encounter editor"), "table.editor": t("Open the table editor"), "illustration.portrait": t("An NPC's portrait"), "illustration.species": t("A species' faces"), "illustration.atlas": t("A map of the world"), "illustration.backdrop": t("The Region's backdrop") } as Record<string, string>)[`${choiceId}.${stepId}`] ?? stepId;
 }
 
 export function stepDetail(t: Translator, choiceId: string, stepId: string): string {
-  return ({ "outline.draft": t("Write a line or two. A model drafts an outline of people, places, factions and lore, with a few creatures and items, each counted. You tick what to make; creatures and items are built and checked by the Bestiary and Homebrew."), "outline.extract": t("Paste notes and WorldForge lists who and what they name. You keep the ones you want; it does not invent what the notes leave out."), "outline.entry": t("A new World entry of any type, in the wiki."), "npc.editor": t("A new person in the Cast, or a ready-made one to name and change."), "place.name": t("A place in the wiki, which the Region map can then pin."), "pc.build": t("The character builder. It saves to your library."), "pc.pregen": t("The Party tool: put one of your library's characters on this workshop's roster, or build a new one for it."), "creature.build": t("Name it and pick a starting CR, or start from a rulebook monster. From its stat block, give it a World entry; from that entry, add it to a fight."), "item.editor": t("A new item on your Homebrew shelf, or a copy of a rulebook one. Shops and inventories can offer it."), "shop.open": t("Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one."), "spell.editor": t("A new spell on your Homebrew shelf, or a copy of a rulebook one."), "option.editor": t("Starts on feats; the editor's kind picker has backgrounds, species and subclasses."), "region.open": t("Roll the terrain, place locations, and lay art behind it."), "map.make": t("Roll one, start blank, or bring in a drawing."), "encounter.editor": t("Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight."), "table.editor": t("Write the rows, have them drafted from a line, or start from a ready-made table."), "illustration.portrait": t("Open the person in the Cast, then Add a face."), "illustration.species": t("Open the species on the Homebrew shelf, then Faces: upload or paint one for each look."), "illustration.atlas": t("An Atlas map in WorldForge: a picture with places pinned on it."), "illustration.backdrop": t("The art laid behind the Region map.") } as Record<string, string>)[`${choiceId}.${stepId}`] ?? "";
+  return ({ "outline.draft": t("Write a line or two. A model drafts an outline of people, places, factions and lore, with a few creatures and items, each counted. You tick what to make; creatures and items are built and checked by the Bestiary and Homebrew."), "outline.extract": t("Paste notes and WorldForge lists who and what they name. You keep the ones you want; it does not invent what the notes leave out."), "outline.entry": t("A new World entry of any type, in the wiki."), "npc.editor": t("A new person in the Cast, or a ready-made one to name and change."), "place.name": t("A place in the wiki, which the Region map can then pin."), "pc.build": t("The character builder. It saves to your library."), "pc.pregen": t("The Party tool: put one of your library's characters on this workshop's roster, or build a new one for it."), "creature.build": t("Name it and pick a starting CR, or start from a rulebook monster. From its stat block, give it a World entry; from that entry, add it to a fight."), "creature.paste": t("Text copied out of a PDF, a forum post or a web page, read into a draft with no model and matched to SRD 5.1. Lines it cannot read are marked for you to fix."), "item.paste": t("An item's text from a PDF, a forum post or a web page, read into a draft with its rarity, attunement and bonuses."), "spell.paste": t("A spell's text from a PDF, a forum post or a web page, read into a draft with its level, school, range and duration."), "item.editor": t("A new item on your Homebrew shelf, or a copy of a rulebook one. Shops and inventories can offer it."), "shop.open": t("Name the shop, where it stands and who keeps it, then stock its shelf from the content pack or line by line, or open a ready-made one."), "spell.editor": t("A new spell on your Homebrew shelf, or a copy of a rulebook one."), "option.editor": t("Starts on feats; the editor's kind picker has backgrounds, species and subclasses."), "region.open": t("Roll the terrain, place locations, and lay art behind it."), "map.make": t("Roll one, start blank, or bring in a drawing."), "encounter.editor": t("Pick monsters from your Bestiary or the rulebook and a map to fight on, or start from a ready-made fight."), "table.editor": t("Write the rows, have them drafted from a line, or start from a ready-made table."), "illustration.portrait": t("Open the person in the Cast, then Add a face."), "illustration.species": t("Open the species on the Homebrew shelf, then Faces: upload or paint one for each look."), "illustration.atlas": t("An Atlas map in WorldForge: a picture with places pinned on it."), "illustration.backdrop": t("The art laid behind the Region map.") } as Record<string, string>)[`${choiceId}.${stepId}`] ?? "";
 }
 
 // The ways a step offers on this server: drafting only where its model is.
 export function offeredWays(step: CreateStep, models: { story: boolean; images: boolean }): CreateWay[] {
   return step.ways.filter((way) => way !== "draft" || !step.drafts || models[step.drafts]);
+}
+
+// The steps a host offers: one that needs a feature an older host lacks is
+// left out, rather than opening a tool that cannot answer it.
+export function hostSteps(steps: CreateStep[], has: (feature: NonNullable<CreateStep["feature"]>) => boolean): CreateStep[] {
+  return steps.filter((step) => !step.feature || has(step.feature));
 }
 
 // A step the server cannot do at all: every way it has needs a missing model.

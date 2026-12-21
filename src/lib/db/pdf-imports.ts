@@ -6,6 +6,7 @@ import { diskRefusal } from "@/lib/upload-budget";
 import type { Draft } from "@/lib/pdf-import/draft-logic";
 import type { PictureUpload } from "@/lib/pdf-import/picture-logic";
 import type { OutlineItem, ReadFont, ReadPage } from "@/lib/pdf-import/reading";
+import type { DocumentPart } from "@/lib/doc-import/document-logic";
 
 // Adventure PDF imports (src/lib/pdf-import/*): one row per book being
 // brought in, its pages as the page read them, its kept pictures as files
@@ -206,7 +207,29 @@ export function savePages(id: string, fonts: ReadFont[], pages: ReadPage[]): voi
 
 export function readPages(id: string): ReadPage[] {
   const rows = getDatabase().prepare(`SELECT page_blob FROM pdf_import_pages WHERE import_id = ? ORDER BY n`).all(id) as Array<{ page_blob: Buffer }>;
-  return rows.map((row) => unpack<ReadPage | null>(row.page_blob, null)).filter((page): page is ReadPage => Boolean(page));
+  // A document's parts share the table (saveTextParts) and are no pages.
+  return rows.map((row) => unpack<ReadPage | null>(row.page_blob, null)).filter((page): page is ReadPage => Boolean(page) && Array.isArray((page as ReadPage).runs));
+}
+
+// A Word document's, a Markdown file's or a notes archive's parts, as the
+// page read them (src/lib/doc-import/document-logic.ts): kept as the pages
+// of a PDF are, one row a part, so the import's counts, room and clean-up
+// are the same for both. `runs` holds the part's length in hundreds of
+// characters, the measure the import's text cap is held to.
+export function saveTextParts(id: string, parts: DocumentPart[]): void {
+  const db = getDatabase();
+  const insert = db.prepare(`INSERT OR REPLACE INTO pdf_import_pages (import_id, n, page_blob, runs) VALUES (?, ?, ?, ?)`);
+  db.transaction(() => {
+    for (const part of parts) insert.run(id, part.n, pack(part), Math.ceil(part.text.length / 100));
+    db.prepare(`UPDATE pdf_imports SET updated_at = ? WHERE id = ?`).run(nowIso(), id);
+  })();
+}
+
+export function readTextParts(id: string): DocumentPart[] {
+  const rows = getDatabase().prepare(`SELECT page_blob FROM pdf_import_pages WHERE import_id = ? ORDER BY n`).all(id) as Array<{ page_blob: Buffer }>;
+  return rows
+    .map((row) => unpack<DocumentPart | null>(row.page_blob, null))
+    .filter((part): part is DocumentPart => Boolean(part) && typeof (part as DocumentPart).text === "string");
 }
 
 export function readFonts(id: string): ReadFont[] {

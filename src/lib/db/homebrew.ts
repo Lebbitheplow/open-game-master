@@ -13,6 +13,7 @@ import type { CreateHomebrewInput, HomebrewKind } from "@/lib/schemas/homebrew";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { slugOf, textKey } from "@/lib/language/text-logic";
 import { readSpeciesPictures, type SpeciesLook } from "@/lib/homebrew/species-pictures-logic";
+import { mergeProvenance, readProvenance, withProvenance, type Provenance } from "@/lib/provenance/provenance-logic";
 
 export type HomebrewEntry = {
   id: string;
@@ -167,8 +168,13 @@ export function getAuthorsHomebrew(userIds: string[], id: string): HomebrewEntry
   return null;
 }
 
-export function createHomebrew(userId: string, input: CreateHomebrewInput): HomebrewEntry {
+// `provenance`: where the entry came from when its data does not say
+// (src/lib/provenance/provenance-logic.ts). What the data carries is read
+// back through its schema either way, so a bundle cannot store anything
+// else under the key.
+export function createHomebrew(userId: string, input: CreateHomebrewInput, options: { provenance?: Provenance | null } = {}): HomebrewEntry {
   const db = getDatabase();
+  input = { ...input, data: withProvenance(input.data, readProvenance(input.data.provenance) ?? options.provenance ?? null) };
   const id = crypto.randomUUID();
   const base = slugify(input.name);
   // Keep the (user, kind, slug) key unique by suffixing on collision.
@@ -231,11 +237,15 @@ export function updateHomebrew(
   if (!existing) {
     return null;
   }
+  // Where it came from is kept whatever the save sends: the origin stays,
+  // and a model's part, once said, is never unsaid
+  // (provenance-logic.ts mergeProvenance).
+  const data = patch.data ? withProvenance(patch.data, mergeProvenance(existing.data.provenance, patch.data.provenance)) : existing.data;
   getDatabase()
     .prepare(`UPDATE homebrew_entries SET name = ?, data_json = ?, updated_at = ? WHERE id = ?`)
     .run(
       patch.name ?? existing.name,
-      JSON.stringify(patch.data ?? existing.data),
+      JSON.stringify(data),
       nowIso(),
       id,
     );

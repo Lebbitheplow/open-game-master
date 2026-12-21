@@ -91,7 +91,8 @@ export function AdjustPanel({
   origin: MonsterOrigin | null;
   adjust: AdjustRecipe;
   // `look`: words for the creature's description, where some were asked for.
-  onApply: (draft: MonsterDraft, origin: MonsterOrigin, adjust: AdjustRecipe, look: string | null) => void;
+  // `fromModel`: a described change's suggestions were taken.
+  onApply: (draft: MonsterDraft, origin: MonsterOrigin, adjust: AdjustRecipe, look: string | null, fromModel: boolean) => void;
   campaignId?: string;
   onClose: () => void;
 }) {
@@ -240,7 +241,7 @@ export function AdjustPanel({
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => onApply(next, base, picks, describedLook(ticked))}
+          onClick={() => onApply(next, base, picks, describedLook(ticked), ticked.length > 0)}
           disabled={sameValue(picks, adjust) && !ticked.length}
           className={ui.btnPrimary}
           data-testid="adjust-apply"

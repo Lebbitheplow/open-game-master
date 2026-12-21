@@ -11,6 +11,7 @@ import {
 import { isPlainRecipe, type AdjustRecipe } from "@/lib/bestiary/adjust-logic";
 import { normalizeOrigin, normalizeRecipe, type MonsterOrigin } from "@/lib/bestiary/origin-logic";
 import { textKey } from "@/lib/language/text-logic";
+import { provenanceOf, readProvenance, type Provenance } from "@/lib/provenance/provenance-logic";
 
 // The DB rim for hand-built monsters.
 //
@@ -34,6 +35,9 @@ export type HomebrewMonster = {
   // What it was copied from, and the adjustments on it, where it has any.
   origin?: MonsterOrigin;
   adjust?: AdjustRecipe;
+  // Where it came from (src/lib/provenance/provenance-logic.ts), or absent
+  // for a monster saved before that was kept.
+  provenance?: Provenance;
 };
 
 // What a save says of where the monster came from. Left out, the stored one
@@ -58,6 +62,7 @@ function historyData(history: MonsterHistory, stored: Record<string, unknown> = 
 function hydrate(entry: HomebrewEntry): HomebrewMonster {
   const draft = draftFromData(entry.name, entry.data);
   const origin = normalizeOrigin(entry.data.origin);
+  const provenance = provenanceOf(entry.data);
   return {
     id: entry.id,
     slug: `homebrew:${entry.id}`,
@@ -67,6 +72,7 @@ function hydrate(entry: HomebrewEntry): HomebrewMonster {
     summary: describeMonster(draft),
     updatedAt: entry.updatedAt,
     ...(origin ? { origin, adjust: normalizeRecipe(entry.data.adjust) } : {}),
+    ...(provenance ? { provenance } : {}),
   };
 }
 
@@ -86,13 +92,18 @@ export function createHomebrewMonster(
   draft: MonsterDraft,
   desc: string,
   history: MonsterHistory = {},
+  provenance: Provenance | null = null,
 ): HomebrewMonster {
   return hydrate(
-    createHomebrew(userId, {
-      kind: "monster",
-      name: draft.name,
-      data: { ...draftToData(draft, desc), ...historyData(history) },
-    }),
+    createHomebrew(
+      userId,
+      {
+        kind: "monster",
+        name: draft.name,
+        data: { ...draftToData(draft, desc), ...historyData(history) },
+      },
+      { provenance: readProvenance(provenance) },
+    ),
   );
 }
 
@@ -104,6 +115,9 @@ export function updateHomebrewMonster(
   draft: MonsterDraft,
   desc: string,
   history: MonsterHistory = {},
+  // The credit and a model's part as the editor sends them; left out, the
+  // stored provenance stays (homebrew.ts updateHomebrew merges either way).
+  provenance: Provenance | null = null,
 ): (HomebrewMonster & { carried: RenameCarried }) | null {
   const existing = getHomebrew(userId, id);
   if (!existing || existing.kind !== "monster") {
@@ -111,7 +125,7 @@ export function updateHomebrewMonster(
   }
   const updated = updateHomebrewCarried(userId, id, {
     name: draft.name,
-    data: { ...draftToData(draft, desc), ...historyData(history, existing.data) },
+    data: { ...draftToData(draft, desc), ...historyData(history, existing.data), ...(provenance ? { provenance } : {}) },
   });
   return updated ? { ...hydrate(updated.entry), carried: updated.carried } : null;
 }

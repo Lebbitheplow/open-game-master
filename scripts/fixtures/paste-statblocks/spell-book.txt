@@ -1,0 +1,11 @@
+Ember Lance
+2nd-level evocation
+Casting Time: 1 action
+Range: 90 feet
+Components: V, S, M (a scorched iron nail)
+Duration: Instantaneous
+A lance of embers streaks from your hand toward a creature within range.
+Make a ranged spell attack against the target. On a hit, the target takes
+3d8 fire damage.
+At Higher Levels. When you cast this spell using a spell slot of 3rd level
+or higher, the damage increases by 1d8 for each slot level above 2nd.
