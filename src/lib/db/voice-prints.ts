@@ -155,11 +155,6 @@ export function relabelUploadVoice(uploadId: string, voice: number, speaker: { u
     .run(speaker.label.slice(0, 80), speaker.userId, uploadId, voice).changes;
 }
 
-export function setLineVoices(uploadId: string, lineIds: string[], voice: number | null): void {
-  const update = getDatabase().prepare(`UPDATE voice_transcript SET voice = ? WHERE upload_id = ? AND id = ?`);
-  for (const id of lineIds) update.run(voice, uploadId, id);
-}
-
 // The first few things each voice said, for the GM to tell them apart.
 export function voiceQuotes(uploadId: string, perVoice = 2): Map<number, string[]> {
   const rows = getDatabase()
