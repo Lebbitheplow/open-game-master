@@ -33,6 +33,9 @@ export default {
     );
     await untilStill(page);
     await t.shot("home");
+    // The tile's door is the recap itself, not only the table.
+    const door = page.locator(`${root}a[href$="/campaigns/${table.id}?recap=1"]`);
+    check((await door.count()) > 0, "the table's tile opens its unread recap");
 
     // The table between sessions. On the website the banner offers the Last
     // session card; the app opens a table from its home's tile, and a tile
@@ -63,12 +66,13 @@ export default {
     }
 
     if (app && !(await upTo(() => reader.count(), 5_000))) {
-      // The tile opened it and so marked it read (no card, the banner's Recap
-      // button instead); the harness's own Escape for greeters after a
-      // screen opens (lib.mjs settle) closes the topmost dialog. Open it again
-      // the way a player would.
-      check((await card.count()) === 0, "the app's home tile opened the recap: it is read");
-      await t.tap(banner.locator("[data-session-recap-open]"));
+      // The tile opened it, then the harness's own Escape for greeters after
+      // a screen opens (lib.mjs settle) closed the topmost dialog, sometimes
+      // before the reader had marked it read. Open it again the way a player
+      // would: from the Last session card while it is offered, else from the
+      // banner's Recap button.
+      const offered = (await card.count()) > 0;
+      await t.tap(offered ? card.locator("[data-last-session-read]") : banner.locator("[data-session-recap-open]"));
     }
 
     // The reader.
