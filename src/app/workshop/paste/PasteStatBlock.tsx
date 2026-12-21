@@ -37,8 +37,9 @@ export function PasteStatBlock({
 }: {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  // The kind it was opened for (Create's "Paste a stat block" for a spell);
-  // the text still decides until the author picks.
+  // The kind it was opened for (Create's "Paste a spell", Homebrew's Spells
+  // shelf): what the picker shows before anything is pasted. The text
+  // decides once there is some, until the author picks.
   startKind?: PasteKind | null;
   // The tool it is open in. A kind made in the other tool goes there
   // through `onElsewhere`, or is not offered where there is no way there.
@@ -48,7 +49,8 @@ export function PasteStatBlock({
 }) {
   const t = useT();
   const [text, setText] = useState("");
-  const [kind, setKind] = useState<PasteKind | null>(startKind);
+  // The author's own pick of the kind; until they pick, the text decides.
+  const [kind, setKind] = useState<PasteKind | null>(null);
   const [srd, setSrd] = useState<string | null>(null);
   const [answered, setPreview] = useState<PastePreview | null>(null);
   const [reading, setReading] = useState(false);
@@ -61,7 +63,7 @@ export function PasteStatBlock({
   if (openedFor.open !== open || openedFor.kind !== startKind) {
     setOpenedFor({ open, kind: startKind });
     if (open) {
-      setKind(startKind);
+      setKind(null);
       setSrd(null);
     }
   }
