@@ -178,7 +178,9 @@ function reviewTable(entry: ForeignEntry): EntryReview {
 function reviewOption(entry: ForeignEntry, kind: "feat" | "background" | "race" | "class" | "archetype"): EntryReview {
   const notes: string[] = [];
   let data = entry.data ?? {};
-  const summary = kind === "archetype" ? `subclass of ${String(data.classSlug ?? "").replace(/^homebrew:@class:/, "")}` : KIND_LABELS[kind].one;
+  // "subclass of Fighter": an SRD class's id read as its name.
+  const parent = String(data.classSlug ?? "").replace(/^homebrew:@class:/, "");
+  const summary = kind === "archetype" ? `subclass of ${parent.charAt(0).toUpperCase()}${parent.slice(1)}` : KIND_LABELS[kind].one;
   const feat = kind === "feat" ? engineFeatNamed(entry.name) : null;
   const found = feat ?? srdOptionNamed(kind, entry.name) ?? undefined;
   if (feat) {
