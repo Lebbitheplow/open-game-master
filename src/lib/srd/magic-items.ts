@@ -50,6 +50,8 @@ export type WornMagicItem = {
   // Waiting on the short rest attuning takes; holds one of the three places.
   attuning?: boolean;
   gear?: { magic?: { requiresAttunement: boolean; effects: MagicItemEffect[] }; tags?: readonly ItemTag[] };
+  // What the enhancements laid on it add (src/lib/homebrew/enhancement-data.ts).
+  enhanced?: { effects?: MagicItemEffect[] };
 };
 
 export type MagicItemEffect =
@@ -386,6 +388,26 @@ export function magicItemRiders(equipment: WornMagicItem[], wearer?: Wearer): Ma
       contributed = addEffect(riders, effect, item.name, wearer) || contributed;
     }
     if (contributed) {
+      riders.sources.push(item.name);
+    }
+  }
+  // What an item's enhancements add (src/lib/homebrew/enhancement-data.ts):
+  // they work while the item does, worn or wielded, and attuned when the
+  // item asks for that. A plain sword with a rune on it works in hand.
+  for (const item of equipment) {
+    const added = item.enhanced?.effects ?? [];
+    if (!added.length) {
+      continue;
+    }
+    const def = defOf(item);
+    if (!(def ? itemActive(item, def, equipment, wearer) : countsAsWorn(item, equipment) || item.equipped === true)) {
+      continue;
+    }
+    let contributed = false;
+    for (const effect of added) {
+      contributed = addEffect(riders, effect, item.name, wearer) || contributed;
+    }
+    if (contributed && !riders.sources.includes(item.name)) {
       riders.sources.push(item.name);
     }
   }

@@ -15,6 +15,9 @@ import { isWornPlace, type WornPlace } from "@/lib/srd/worn-places";
 import type { WhenUsed } from "@/lib/homebrew/when-used";
 import { HEALS_ROLL_MAX, bestRoll, gearUses, normalizeItemUses } from "@/lib/homebrew/item-uses";
 import { HOMEBREW_DESC_MAX } from "@/lib/schemas/homebrew";
+import { checkItemGrowth, type GrowthView, type ItemGrowth } from "@/lib/homebrew/item-growth";
+import { checkCraftCost } from "@/lib/homebrew/craft-cost";
+import { ENHANCE_LIMITS } from "@/lib/homebrew/enhancement-data";
 
 // A homebrew item as the engine reads it: its weapon block (an SrdWeapon),
 // its armour block (an SrdArmor), its magic effects (the MagicItemEffect
@@ -151,6 +154,14 @@ export type HomebrewGear = {
   // Its actions, each a card for whoever holds it equipped (attuned, when it
   // asks for that): src/lib/srd/feature-actions.ts.
   actions?: FeatureAction[];
+  // A growing item's counter and stage (src/lib/homebrew/item-growth.ts),
+  // the reached stages already folded into the blocks above, and the look
+  // its latest form took (an inventory painting's key).
+  growth?: GrowthView;
+  looks?: string;
+  // How many enhancements it holds (src/lib/homebrew/enhancement-data.ts),
+  // when its author said other than one.
+  enhanceSlots?: number;
 };
 
 // What a stored entry's data blob looks like after normalization: whatever
@@ -437,7 +448,37 @@ export function normalizeItemData(raw: unknown, name: string): Outcome<HomebrewD
   if ((itemKind === "gear" || itemKind === "magic_item") && !data.armor && !data.weapon && isWornPlace(source.wornOn)) {
     data.wornOn = source.wornOn;
   }
+  // A magic item that grows (item-growth.ts); its stages' actions are
+  // checked with the item's own (feature-action-data.ts).
+  if (itemKind === "magic_item") {
+    const grows = checkItemGrowth(source.growth, normalizeEffects);
+    if ("error" in grows) {
+      return grows;
+    }
+    if (grows.growth) {
+      data.growth = grows.growth;
+    }
+  }
+  // What making it by downtime asks (src/lib/dm/lifestyle.ts): the table's
+  // own recipe, which is what lets a magic item be crafted at all.
+  const recipe = checkCraftCost(source.recipe);
+  if (recipe) {
+    data.recipe = recipe;
+  }
+  // How many enhancements it holds, when not the one every item holds.
+  const slots = num(source.enhanceSlots);
+  if (slots !== null && slots >= 0 && Math.round(slots) !== ENHANCE_LIMITS.slotsDefault) {
+    data.enhanceSlots = Math.min(ENHANCE_LIMITS.slotsMax, Math.round(slots));
+  }
   return { data };
+}
+
+// A stored entry's growth, or null for an item that does not grow.
+export function itemGrowthOf(data: unknown): ItemGrowth | null {
+  const source = (data ?? {}) as Raw;
+  if (source.itemKind !== "magic_item") return null;
+  const grows = checkItemGrowth(source.growth, normalizeEffects);
+  return "growth" in grows ? grows.growth : null;
 }
 
 // The snapshot a sheet's equipment line carries for a homebrew item. Null
@@ -507,6 +548,10 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
   const actions = readFeatureActions(source.actions);
   if (actions.length) {
     gear.actions = actions;
+  }
+  const slots = num(source.enhanceSlots);
+  if (slots !== null && slots >= 0) {
+    gear.enhanceSlots = Math.min(ENHANCE_LIMITS.slotsMax, Math.round(slots));
   }
   return Object.keys(gear).length ? gear : null;
 }

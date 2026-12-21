@@ -33,7 +33,14 @@ function tableOf(campaignId: string): FeatureActionTable | null {
 }
 
 export type ActionHolder = EffectHolder & {
-  equipment?: ReadonlyArray<{ name: string; equipped?: boolean; attuned?: boolean; gear?: { actions?: unknown; magic?: { requiresAttunement?: boolean } } | null }>;
+  equipment?: ReadonlyArray<{
+    name: string;
+    equipped?: boolean;
+    attuned?: boolean;
+    gear?: { actions?: unknown; magic?: { requiresAttunement?: boolean } } | null;
+    // What an item's enhancements add (src/lib/homebrew/enhancement-data.ts).
+    enhanced?: { actions?: unknown } | null;
+  }>;
 };
 
 // Where a held action comes from: the feature (or item) by its name as the
@@ -72,6 +79,8 @@ export function heldFeatureActions(holder: ActionHolder): HeldAction[] {
   for (const row of holder.equipment ?? []) {
     if (!itemWorks(row)) continue;
     for (const action of readFeatureActions(row.gear?.actions)) take(action, row.name, true);
+    // A rune's or an enchantment's actions hold while the item it is on does.
+    for (const action of readFeatureActions(row.enhanced?.actions)) take(action, row.name, true);
   }
   return out;
 }

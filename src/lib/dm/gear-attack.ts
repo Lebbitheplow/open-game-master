@@ -42,11 +42,16 @@ export function magicWeaponOfRow(
 ): { srd: SrdWeapon | null; gear: WeaponGear | null } {
   const own = item.gear?.weapon as SrdWeapon | undefined;
   const hasOwn = Boolean(own && typeof own.damage === "string");
-  if (hasOwn && !item.gear?.def && !item.infusion) {
+  if (hasOwn && !item.gear?.def && !item.infusion && !item.enhanced?.weaponRiders) {
     return { srd: own!, gear: null };
   }
   const named = hasOwn ? own! : matchWeapon(item);
-  const def = gearDefOfRow(item);
+  // A plain weapon with a rune or an enchantment on it swings as a magic
+  // weapon of its own base (src/lib/homebrew/enhancement-data.ts).
+  const enhanced = item.enhanced?.weaponRiders;
+  const def =
+    gearDefOfRow(item) ??
+    (enhanced && named ? { name: item.name, match: `enhanced ${item.name}`, requiresAttunement: false, base: { kind: "weapon" as const, name: named.name }, weapon: enhanced } : null);
   if (!def || (def.base ? def.base.kind !== "weapon" : !hasOwn)) {
     return { srd: named, gear: null };
   }
