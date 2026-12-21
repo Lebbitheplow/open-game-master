@@ -561,6 +561,12 @@ export const SERVER_FEATURES = {
   // /api/admin/kokoro. An older host refuses the provider and answers the
   // download with a 404, so the app leaves the choice out there.
   builtinKokoro: true,
+  // Secrets and clues, progress clocks and the Next session page
+  // (/api/campaigns/[id]/dm/clues, /dm/clocks, /dm/next-session, and the
+  // Storyboard's clue and clock cards). An older host has none of those
+  // routes, so the panels, the Story tab's Secrets and Clocks and the link
+  // to the page stay hidden there.
+  storyPrep: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
