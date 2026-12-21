@@ -50,6 +50,8 @@ import { speciesSpellsShown } from "@/lib/srd/species-spell-view";
 import { SummonDoor } from "@/app/campaigns/[campaignId]/SummonDoor";
 import { DefensesLine, HitDiceSpend, StateTags } from "@/components/sheet/SheetState";
 import { SheetBetween } from "@/components/sheet/SheetBetween";
+import { SheetItemMagic } from "@/components/sheet/SheetItemMagic";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { acView, conditionDetail, handsFullOf, handsFullWords, hitDiceLine, itemStatus, maxHpView, otherSpeedsLine, speedView, wearableGear } from "@/components/sheet/sheet-state";
 import { FeatureChoicePicker, OtherSpeeds } from "@/components/sheet/SheetChoices";
 import { OwedPicks } from "@/components/sheet/OwedPicks";
@@ -161,6 +163,9 @@ export function CharacterSheetDialog({
   const derived = computeSheetDerived(sheet);
   const armor = acBreakdownFor(sheet);
   const attunedCount = sheet.equipment.filter((item) => item.attuned).length;
+  // Items that grow and enhancements (src/components/sheet/SheetItemMagic.tsx),
+  // where the host has them.
+  const evolvingItems = hostOffers(useCapabilities(), "evolvingItems");
   // Only gear worth a toggle: armor, shields, magic, weapons (In hand or
   // Packed) and anything with a place on the body
   // (src/components/sheet/sheet-state.ts wearableGear). The paperdoll places
@@ -747,6 +752,8 @@ export function CharacterSheetDialog({
               ) : null}
             </SheetBlock>
           ) : null}
+
+          {evolvingItems ? <SheetItemMagic sheet={sheet} steersStory={steersStory} className="mt-4" /> : null}
 
           {owedChoices(sheet).length ? (
             <SheetBlock className="mt-4" title={t("Choices owed")}>

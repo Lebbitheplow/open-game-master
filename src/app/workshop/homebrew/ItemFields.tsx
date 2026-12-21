@@ -45,6 +45,8 @@ import { WhenUsedField } from "@/app/workshop/homebrew/WhenUsedField";
 import { WeaponBaseField } from "@/app/workshop/homebrew/WeaponBaseField";
 import { DAMAGE_TYPE_BLURBS, WEAPON_PROPERTY_BLURBS, glossaryFor } from "@/lib/help/terms";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { CraftCostFields, EnhanceSlotsField, GrowthBlock } from "@/app/workshop/homebrew/ItemGrowthFields";
 
 // "1d8 slashing" as the two things a DM actually decides. A type the list
 // does not know (a homebrew "1d6 chitin-shredding") stays in the dice box
@@ -267,6 +269,8 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
   const weapon = (data.weapon ?? {}) as Weapon;
   const armor = (data.armor ?? {}) as Armor;
   const effects = Array.isArray(data.effects) ? (data.effects as MagicItemEffect[]) : [];
+  // Growth, a recipe and enhancement slots save only where the host keeps them.
+  const evolving = hostOffers(useCapabilities(), "evolvingItems");
 
   return (
     <div className="space-y-3">
@@ -371,6 +375,13 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
           <ChecksBlock data={data} set={set} />
           <AttunementBlock data={data} set={set} />
           <SentienceBlock data={data} set={set} />
+          {evolving ? (
+            <>
+              <GrowthBlock data={data} set={set} />
+              <CraftCostFields value={data.recipe} onChange={(recipe) => set({ recipe })} title={t("Made by downtime")} empty={t("no recipe: it cannot be crafted")} />
+              <EnhanceSlotsField data={data} set={set} />
+            </>
+          ) : null}
         </div>
       ) : null}
     </div>
