@@ -2029,12 +2029,46 @@ function ensureSchema(db: SqliteDatabase) {
     // '' for the campaign's home realm, which is every place made before
     // realms existed and every place of a single-realm table.
     ["realm_id", `TEXT NOT NULL DEFAULT ''`],
+    // The names a place was known by before a rename everywhere (notes wave
+    // C1, src/lib/codex/rename.ts): a move_party that still says the old name
+    // finds this place instead of founding a second one.
+    ["aliases_json", `TEXT NOT NULL DEFAULT '[]'`],
   ]);
   // The places already on record are filed once, by their names, as a new
   // campaign's are when they are made.
   if (!placesHadParents) {
     fileSubAreasByName(db);
   }
+
+  // The Codex (notes wave C1, src/lib/db/codex.ts). A GM's pin or hide on an
+  // entry, by what it is (an NPC row or a place row), and every rename
+  // everywhere with each text it changed, so the rename can be undone. Not
+  // story state: a rewind leaves both as they are.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS codex_marks (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK (kind IN ('person','place')),
+      subject_id TEXT NOT NULL,
+      pinned INTEGER NOT NULL DEFAULT 0,
+      hidden INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, kind, subject_id)
+    );
+    CREATE TABLE IF NOT EXISTS codex_renames (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK (kind IN ('person','place')),
+      subject_id TEXT NOT NULL,
+      from_name TEXT NOT NULL,
+      to_name TEXT NOT NULL,
+      changes_json TEXT NOT NULL,
+      total INTEGER NOT NULL DEFAULT 0,
+      user_id TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      undone_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_codex_renames ON codex_renames(campaign_id, created_at);
+  `);
 
   addColumns("battle_tokens", [
     // Walking, flying or burrowing (src/lib/battlemap/types.ts). Flying
