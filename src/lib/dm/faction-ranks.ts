@@ -204,8 +204,9 @@ export function settleRanks(campaign: Campaign, faction: Faction, before: number
   }
   for (const rank of gained) {
     const line = rankNote({ faction: faction.name, deity, who, rank, gained: true });
-    tableNote(campaign, `${line}${rankPerks(rank) ? ` ${capitalized(rankPerks(rank))}.` : ""}`, "system-party");
-    notes.push(`${line}${rankPerks(rank) ? ` It brings: ${rankPerks(rank)}.` : ""}`);
+    const said = `${line}${rankPerks(rank) ? ` It brings: ${rankPerks(rank)}.` : ""}`;
+    tableNote(campaign, said, "system-party");
+    notes.push(said);
     if (rank.gift && campaign.kind !== "workshop") {
       for (const sheet of takers) {
         const given = giveGift(campaign, faction, rank, sheet, rank.gift);
@@ -223,8 +224,6 @@ export function settleRanks(campaign: Campaign, faction: Faction, before: number
   }
   return { gained, lost, notes };
 }
-
-const capitalized = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
 // Moves standing (or one worshipper's favour) to `value`, and settles the
 // ranks that moves. The single writer of standing.

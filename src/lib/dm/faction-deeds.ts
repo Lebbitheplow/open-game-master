@@ -64,7 +64,7 @@ export function standingFromDeed(campaign: Campaign, doer: CharacterSheet, beat:
       campaignId: campaign.id,
       category: "world",
       subject: faction.name,
-      fact: `${whose} with ${faction.name} ${delta > 0 ? "rose" : "fell"}: ${DEED_WORDS[beat].toLowerCase()} by ${doer.name}.`,
+      fact: `${whose} with ${faction.name} ${delta > 0 ? "rose" : "fell"} for a deed by ${doer.name}: ${DEED_WORDS[beat]}.`,
       knownBy: "party",
       source: "simulation",
     });
