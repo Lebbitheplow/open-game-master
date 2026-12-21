@@ -28,9 +28,6 @@ export const FILE_FORMAT_LABELS: Record<FileFormat, string> = {
   "fantasy-statblocks": "Fantasy Statblocks YAML",
 };
 
-// The file types the picker offers, beside a workshop bundle's .json.
-export const FILE_ACCEPT = ".json,.xml,.yaml,.yml,.md,application/json,text/xml,application/xml";
-
 export const ENTRY_KINDS = ["monster", "spell", "item", "feat", "background", "race", "class", "archetype", "table"] as const;
 export type EntryKind = (typeof ENTRY_KINDS)[number];
 

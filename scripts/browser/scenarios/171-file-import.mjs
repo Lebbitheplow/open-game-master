@@ -86,11 +86,18 @@ export default {
     await t.tap(confirm);
     // The apps route by their own address: the new workshop is known by
     // its title, on the website by its address too.
-    // The preview card wears the same title, so it must be gone first.
+    // The preview card wears the same title, so it must be gone first. An
+    // arrival kept beside an entry of the same name already on the shelf
+    // (another scenario's) is said in a notice first: it is read and closed.
     await eventually(
-      async () =>
-        (await page.getByRole("button", { name: /^\s*Import it\s*$/ }).count()) === 0 &&
-        (/\/workshop\/[^/?]+/.test(page.url()) || (await page.getByRole("heading", { name: /Tales of the Mire/i }).locator("visible=true").count()) > 0),
+      async () => {
+        const notice = page.getByRole("dialog").getByRole("button", { name: /^OK$/ }).locator("visible=true");
+        if (await notice.count()) await t.tap(notice.first()).catch(() => undefined);
+        return (
+          (await page.getByRole("button", { name: /^\s*Import it\s*$/ }).count()) === 0 &&
+          (/\/workshop\/[^/?]+/.test(page.url()) || (await page.getByRole("heading", { name: /Tales of the Mire/i }).locator("visible=true").count()) > 0)
+        );
+      },
       { timeoutMs: 30_000, label: "the new workshop" },
     );
     await untilStill(page).catch(() => undefined);
@@ -112,5 +119,10 @@ export default {
     check(/Fight Club 5e XML/.test((await review.textContent()) ?? ""), "the checklist does not name the format");
     await t.tap(review.getByRole("button", { name: /^Cancel$/ }));
     await eventually(async () => (await page.locator('[data-testid="file-import-review"]').count()) === 0, { label: "the checklist closed" });
+
+    // What came in leaves the shelf again: the scenarios share one account,
+    // and another counts that account's creatures.
+    const mine = ((await (await api.get(`${base}/api/homebrew`)).json()).entries ?? []).filter((entry) => entry.data?.provenance?.format === "5etools JSON");
+    for (const entry of mine) await api.delete(`${base}/api/homebrew/${entry.id}?purge=1`).catch(() => undefined);
   },
 };

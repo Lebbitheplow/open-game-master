@@ -2,15 +2,21 @@
 
 import { appNotice } from "@/components/ui/ConfirmDialog";
 import { FileUp, Loader2 } from "lucide-react";
-import { useRef, useState } from "react";
+import { lazy, Suspense, useRef, useState } from "react";
 import { ui } from "@/lib/ui";
 import { MAX_BUNDLE_BYTES } from "@/lib/workshop/bundle";
 import { navigateTo } from "@/lib/navigation";
 import { BundlePreview, kindsOf, type BundlePreviewData } from "@/app/workshop/BundlePreview";
-import { FileImportReview } from "@/app/workshop/file-import/FileImportReview";
 import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { FILE_ACCEPT, type FileRead } from "@/lib/format-import/format-logic";
+import type { FileRead } from "@/lib/format-import/format-logic";
+
+// The checklist and the readers load when a file of another tool's is
+// picked, not with the shelf: most visits never open one.
+const FileImportReview = lazy(() => import("@/app/workshop/file-import/FileImportReview").then((module) => ({ default: module.FileImportReview })));
+
+// The file types the picker offers, beside a bundle's .json.
+const FILE_ACCEPT = ".json,.xml,.yaml,.yml,.md,application/json,text/xml,application/xml";
 
 // Opening somebody else's workshop, or a world from WorldForge: its JSON
 // export opens the same way, its world landing in the new workshop's
@@ -201,13 +207,15 @@ export function ImportBundleButton({
       {error ? <p className="motion-shake mt-2 text-sm text-red-300">{error}</p> : null}
 
       {foreign && !preview ? (
-        <FileImportReview
+        <Suspense fallback={<Loader2 className="mt-3 size-4 animate-spin text-stone-500" aria-label={t("Opening the file...")} />}>
+          <FileImportReview
           read={foreign.read}
           fileName={foreign.fileName}
           busy={busy}
           onReady={(bundleText, said) => void previewConverted(bundleText, said)}
           onCancel={() => setForeign(null)}
-        />
+          />
+        </Suspense>
       ) : null}
 
       {preview ? (
