@@ -3,6 +3,7 @@
 import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
@@ -10,6 +11,8 @@ import { CampaignCover } from "@/components/CampaignCover";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { ExportMenu } from "@/app/campaigns/[campaignId]/ExportMenu";
+import { ExportDialog } from "@/app/campaigns/[campaignId]/ExportDialog";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { slotLine, statusLabel, steersStory, type HomeCampaign } from "@/app/home/types";
 
 // "Your tables": every campaign this account sits at, laid out as save
@@ -95,6 +98,8 @@ function SaveSlot({
   const locale = useLocale();
   const ended = campaign.status === "ended";
   const router = useRouter();
+  const exportDialog = hostOffers(useCapabilities(), "transcriptView");
+  const [exporting, setExporting] = useState(false);
   // The same doors as the slot and its three buttons, under a right-click or
   // a long press. The buttons stay: the menu is a second way, not the only one.
   const menu: ContextMenuItem[] = [
@@ -104,9 +109,15 @@ function SaveSlot({
     ...(campaign.status === "active" && steersStory(campaign, userId)
       ? [{ id: "prep", label: t("Open prep"), glyph: "tab-journal", onSelect: () => router.push(`/campaigns/${campaign.id}?view=prep`) }]
       : []),
-    { id: "export-html", label: t("Export story: HTML page"), glyph: "ui-export", separated: true, onSelect: () => downloadStory(campaign.id, "html") },
-    { id: "export-odt", label: t("Export story: OpenDocument (.odt)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "odt") },
-    { id: "export-docx", label: t("Export story: Word (.docx)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "docx") },
+    // A host with the export dialog opens it (every format, what goes in);
+    // an older one keeps its three downloads.
+    ...(exportDialog
+      ? [{ id: "export", label: t("Export story..."), glyph: "ui-export", separated: true, onSelect: () => setExporting(true) }]
+      : [
+          { id: "export-html", label: t("Export story: HTML page"), glyph: "ui-export", separated: true, onSelect: () => downloadStory(campaign.id, "html") },
+          { id: "export-odt", label: t("Export story: OpenDocument (.odt)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "odt") },
+          { id: "export-docx", label: t("Export story: Word (.docx)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "docx") },
+        ]),
     ...(steersStory(campaign, userId)
       ? [{ id: "duplicate", label: t("Duplicate"), glyph: "ui-duplicate", separated: true, disabled: cloning, onSelect: onClone }]
       : []),
@@ -146,7 +157,7 @@ function SaveSlot({
           </span>
         </Link>
         <span className="ts-slot-actions tap-row">
-          <ExportMenu campaignId={campaign.id} variant="tile-icon" />
+          <ExportMenu campaignId={campaign.id} variant="tile-icon" steersStory={steersStory(campaign, userId)} />
           {steersStory(campaign, userId) ? (
             <Tooltip content={t("Copy the world into a new campaign, without the transcript")}>
               <button
@@ -182,6 +193,7 @@ function SaveSlot({
           ) : null}
         </span>
       </div>
+      {exporting ? <ExportDialog open onOpenChange={setExporting} campaignId={campaign.id} steersStory={steersStory(campaign, userId)} /> : null}
     </ContextMenu>
   );
 }

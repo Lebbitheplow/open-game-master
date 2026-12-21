@@ -12,6 +12,6 @@ import type { ExportReader, ExportScope } from "@/lib/export/export-collect";
 // off" then "The full story", bullets "In short". A player's copy reads the
 // recap written for that player (their own deeds, then the table's); the
 // GM's copy reads the GM version. Nothing else in the export changes.
-export function sessionRecapItems(_campaignId: string, _reader: ExportReader, _scope: ExportScope, _t: T): ExportItem[] | null {
-  return null;
-}
+type RecapItems = (campaignId: string, reader: ExportReader, scope: ExportScope, t: T) => ExportItem[] | null;
+
+export const sessionRecapItems: RecapItems = () => null;

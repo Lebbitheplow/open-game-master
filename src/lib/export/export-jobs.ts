@@ -73,8 +73,10 @@ function prune(now: number): void {
 }
 
 export function viewOf(job: ExportJob): ExportJobView {
-  const { bytes, userId: _userId, ...rest } = job;
-  return { ...rest, size: bytes?.byteLength ?? 0 };
+  // The file stays on the server until it is asked for; whose it is stays
+  // there too.
+  const { bytes, ...rest } = job;
+  return { ...Object.fromEntries(Object.entries(rest).filter(([key]) => key !== "userId")), size: bytes?.byteLength ?? 0 } as ExportJobView;
 }
 
 export function getExportJob(jobId: string, userId: string, campaignId: string): ExportJob | null {

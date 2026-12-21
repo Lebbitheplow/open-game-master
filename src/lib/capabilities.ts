@@ -561,6 +561,12 @@ export const SERVER_FEATURES = {
   // /api/admin/kokoro. An older host refuses the provider and answers the
   // download with a 404, so the app leaves the choice out there.
   builtinKokoro: true,
+  // The transcript view and the export dialog (the notes and recordings
+  // wave): Story > Transcript reads /transcript and corrects its lines, and
+  // Export story opens a dialog that starts /export/jobs with Markdown, PDF
+  // and its section checklist. An older host has neither route, so the app
+  // leaves the tab out and keeps the three-format menu there.
+  transcriptView: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

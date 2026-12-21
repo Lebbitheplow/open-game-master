@@ -31,6 +31,7 @@ export const SUBTAB_GLYPHS: Record<string, string> = {
   timeline: "tab-timeline",
   facts: "tab-facts",
   log: "tab-log",
+  transcript: "ui-voice",
   party: "tab-party",
   bonds: "tab-bonds",
   factions: "tab-factions",

@@ -1429,6 +1429,7 @@ export function SessionView({
     factionsVersion: state.factionsVersion,
     worldVersion: state.worldVersion,
     loreVersion: state.loreVersion,
+    transcriptVersion: state.transcriptVersion,
     realmsVersion: state.realmsVersion,
     regionVersions: state.regionVersions,
     shopsVersion: state.shopsVersion,

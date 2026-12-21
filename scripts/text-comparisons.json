@@ -40,6 +40,9 @@
   "sites": {
     "app/api/campaigns/[campaignId]/export/route.ts#str-eq": [["key",1,"a query value read against the export's own copy id"]],
     "app/api/campaigns/[campaignId]/export/sections/route.ts#str-eq": [["key",1,"a query value read against the export's own copy id"]],
+    "app/campaigns/[campaignId]/ExportDialog.tsx#str-eq": [["key",1,"the scope list's own value for the whole campaign"]],
+    "app/campaigns/[campaignId]/TranscriptLineRow.tsx#str-eq": [["key",2,"a story line's stored author kind, and a key's name"]],
+    "lib/export/export-jobs.ts#str-eq": [["key",1,"a job's own field name, left out of what the browser is sent"]],
     "lib/export/export-model.ts#re-word": [["key",1,"a lore body's :::secret fence, the marker world-lore-logic.ts reads"]],
     "lib/export/export-model.ts#str-list": [["key",2,"the export's own section ids and file formats"]],
     "lib/export/export-sections-logic.ts#str-case": [["key",3,"stored ids: a fact's category and a quest's status"]],

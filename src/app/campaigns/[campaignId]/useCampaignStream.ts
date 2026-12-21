@@ -293,6 +293,9 @@ export type CampaignState = {
   // Bumped on lore_updated (a secret revealed to the party, WF-10), so the
   // lore list reads itself again for this seat.
   loreVersion: number;
+  // Bumped on transcript_updated (a line heard, corrected or removed), so an
+  // open Story > Transcript reads its session again.
+  transcriptVersion: number;
   // Bumped on realms_updated (issue 1352): a realm or a crossing was made,
   // changed or removed, so the map's switcher and the area list read again.
   realmsVersion: number;
@@ -467,6 +470,7 @@ const initialState: CampaignState = {
   factionsVersion: 0,
   worldVersion: 0,
   loreVersion: 0,
+  transcriptVersion: 0,
   realmsVersion: 0,
   regionVersions: {},
   shopsVersion: 0,
@@ -908,6 +912,9 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           return next;
         case "lore_updated":
           next.loreVersion = state.loreVersion + 1;
+          return next;
+        case "transcript_updated":
+          next.transcriptVersion = state.transcriptVersion + 1;
           return next;
         case "realms_updated":
           next.realmsVersion = state.realmsVersion + 1;
@@ -1413,6 +1420,9 @@ const EPHEMERAL_EVENTS = [
   // Lore the table reads changed (a secret revealed to the party).
   // Contentless, to every seat: each lore list asks for its own view.
   "lore_updated",
+  // The voice transcript changed: a ring was heard, or a line corrected or
+  // removed. Contentless, to every seat: an open transcript reads again.
+  "transcript_updated",
   // A realm's region map changed ({ realmId }), or the realms and crossings
   // did (issue 1352). Contentless: each seat reads its own view of the map.
   "region_updated",

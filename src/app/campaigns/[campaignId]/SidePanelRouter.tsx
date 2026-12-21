@@ -3,7 +3,7 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, Flag, Heart, History, ListChecks, ScrollText, ShoppingBag, Users } from "lucide-react";
+import { BookMarked, BookOpen, Flag, Heart, History, ListChecks, Mic, ScrollText, ShoppingBag, Users } from "lucide-react";
 import { Suspense, useMemo, useState, type ReactNode } from "react";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -62,7 +62,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 const {
   BattleMapPanel, BondsPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
-  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel,
+  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, TranscriptPanel, WorldForgePanel,
 } = panels;
 
 // Everything the side panel's content needs. SidePanel adds the rail's own
@@ -185,6 +185,8 @@ export type SidePanelRouterProps = {
   worldVersion?: number;
   // Bumped on lore_updated, so the lore list reads itself again.
   loreVersion?: number;
+  // Bumped on transcript_updated, so Story > Transcript reads itself again.
+  transcriptVersion?: number;
   // Bumped on realms_updated, and per realm on region_updated (issue 1352):
   // the region map and the area list read their realms and maps again.
   realmsVersion?: number;
@@ -278,6 +280,7 @@ export function SidePanelRouter({
   factionsVersion = 0,
   worldVersion = 0,
   loreVersion = 0,
+  transcriptVersion = 0,
   realmsVersion = 0,
   regionVersions,
   shopsVersion = 0,
@@ -326,12 +329,15 @@ export function SidePanelRouter({
     ["factions", t("Factions"), Flag],
     ["market", t("Market"), ShoppingBag],
   ];
+  const transcriptView = hostOffers(useCapabilities(), "transcriptView");
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
     ["quests", t("Quests"), ListChecks],
     ["timeline", t("Timeline", { context: "table.side.timeline" }), History],
     ["facts", t("Facts"), BookMarked],
     ["log", t("Log"), ScrollText],
+    // What was said aloud, for every seat: an older host has no such route.
+    ...(transcriptView ? ([["transcript", t("Transcript", { context: "table.side.transcript" }), Mic]] as SubTabDef<StorySection>[]) : []),
   ];
 
   // Who is running the game, in the shape src/lib/dm/viewer.ts asks for. The
@@ -692,6 +698,8 @@ export function SidePanelRouter({
             <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} />
           ) : storySection === "timeline" ? (
             <TimelinePanel campaignId={campaignId} refreshKey={`${chapters.length}:${facts.length}:${questsVersion}`} />
+          ) : storySection === "transcript" ? (
+            <TranscriptPanel campaignId={campaignId} steersStory={steersStory} refreshKey={transcriptVersion} />
           ) : storySection === "log" ? (
             <EventLog
               campaignId={campaignId}
