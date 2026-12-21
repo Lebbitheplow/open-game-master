@@ -46,6 +46,8 @@ const SENTENCE_KEYS = [
   "damageNote", "corrected", "outcome",
   // Where a spell's area was laid and what it does (src/lib/dm/zone-cast.ts).
   "area",
+  // A creature's block switching to its next phase (src/lib/dm/enemy-phase.ts).
+  "phase",
 ];
 
 // Lists of the engine's sentences, one line each: what a walk met on the way
