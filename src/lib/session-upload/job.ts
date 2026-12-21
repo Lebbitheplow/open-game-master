@@ -355,6 +355,10 @@ async function transcribeFile(
     checkCancelled(upload.id, signal);
     for (const segment of segmenter.push(block)) {
       const end = (segment.start + segment.samples.length) / TARGET_RATE;
+      // A format that does not say its length up front is held to the limit here.
+      if (end > MAX_RECORDING_SECONDS + 60) {
+        throw new DecodeError("That recording is longer than 6 hours. Split it into parts and bring each in as its own session.");
+      }
       if (end <= skipUntil) continue;
       pending.push(segment);
       heard = end;
