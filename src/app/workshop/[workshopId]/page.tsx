@@ -72,6 +72,9 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
   const [world, setWorld] = useState<WorldCount | null>(null);
   const [loading, setLoading] = useState(true);
   const [helpOpen, setHelpOpen] = useState(false);
+  // Bumped when a safety copy is restored (SafetyCopies.tsx): every tool on
+  // screen mounts again and reads the workshop as it now is.
+  const [restored, setRestored] = useState(0);
   // The tour on screen: the hub's, or a tool's, by id.
   const [tour, setTour] = useState<string | null>(null);
   const [helpMounted, setHelpMounted] = useState(false);
@@ -334,6 +337,10 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
           workshop={workshop}
           onHelp={() => setHelpOpen(true)}
           onCreate={() => setChooserOpen(true)}
+          onRestored={() => {
+            setRestored((current) => current + 1);
+            void load();
+          }}
           onRenamed={(title) =>
             setWorkshop((current) => (current ? { ...current, title } : current))
           }
@@ -401,6 +408,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
       </div>
       {system ? (
         <SystemView
+          key={restored}
           workshop={workshop}
           system={system}
           bestiary={bestiary}
@@ -425,6 +433,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
         />
       ) : (
         <SystemCards
+          key={restored}
           workshop={workshop}
           bestiary={bestiary}
           homebrew={homebrew}

@@ -26,6 +26,8 @@ import { TablePrep } from "./TablePrep";
 import type { OpenPrep } from "./PlaceBattleMaps";
 import type { PlaceBindingKind } from "@/lib/worldforge/model";
 import { hostOffers, offersImages, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { RegionLensToggle } from "@/app/campaigns/[campaignId]/RegionLens";
+import { PlayerWorldView } from "./PlayerWorldView";
 import type { SceneLoss } from "@/lib/worldforge/scenes";
 import { SceneLosses } from "./SceneLosses";
 import { useT } from "@/lib/locale";
@@ -173,6 +175,10 @@ export function WorldForgePanel({
   const [report, setReport] = useState<ImportReport | null>(null);
   const [reading, setReading] = useState(false);
   const [held, setHeld] = useState<Held | null>(null);
+  // "View as a player" (PlayerWorldView.tsx): the world as the table's
+  // players receive it, in place of the editor's views.
+  const [asPlayer, setAsPlayer] = useState(false);
+  const offersPlayerView = hostOffers(capabilities, "playerView");
   const fileRef = useRef<HTMLInputElement>(null);
   const world = api.world;
 
@@ -393,6 +399,9 @@ export function WorldForgePanel({
         </p>
       ) : null}
 
+      {offersPlayerView ? <RegionLensToggle on={asPlayer} onChange={setAsPlayer} note={t("The world as a player of this table sees it.")} /> : null}
+      {asPlayer && offersPlayerView ? <PlayerWorldView campaignId={campaignId} refreshKey={refreshKey} /> : null}
+      <div hidden={asPlayer && offersPlayerView} className="space-y-3">
       <IconRail
         items={VIEWS.filter((entry) => (canWrite || !AI_VIEWS.has(entry.value)) && !(atTable && WORKSHOP_VIEWS.has(entry.value))).map((entry) => ({ ...entry, label: t(entry.label), badge: counts[entry.value] || undefined, tour: `world-view-${entry.value}` }))}
         value={view}
@@ -422,6 +431,7 @@ export function WorldForgePanel({
           </div>
         ) : null}
       </Listed>
+      </div>
       {tablePrep ? (
         <TablePrep
           campaignId={campaignId}

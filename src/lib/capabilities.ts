@@ -588,6 +588,21 @@ export const SERVER_FEATURES = {
   // routes, so the panels, the Story tab's Secrets and Clocks and the link
   // to the page stay hidden there.
   storyPrep: true,
+  // Lore keys (src/lib/dm/lore-keys-logic.ts): a lore entry's other names and
+  // its priority, saved by the lore routes, and "What the storyteller sees"
+  // (/lore/preview). An older host drops the fields unread and has no
+  // preview route, so the editor leaves both out there.
+  loreKeys: true,
+  // "View as a player" (/world/player-view, /lore?as=player,
+  // /overworld?as=player) and a place hidden from the players' map until the
+  // party gets there (the overworld route's placeHidden). An older host
+  // answers the views with the GM's own and drops the mark unread.
+  playerView: true,
+  // Earlier versions of a lore entry, a WorldForge entry, a prepared fight
+  // and a Storyboard card (/api/campaigns/[id]/versions), and the workshop's
+  // safety copies (/api/workshops/[id]/snapshots). An older host has neither
+  // route.
+  recordVersions: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

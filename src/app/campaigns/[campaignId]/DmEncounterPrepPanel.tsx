@@ -483,7 +483,7 @@ export function DmEncounterPrepPanel({
     const editing = templates.find((template) => template.id === editingId) ?? null;
     return (
       <Sheet open={editorOpen} onOpenChange={showEditor} title={editing ? editing.name : t("Encounter")} className="lg:w-[min(92vw,40rem)]">
-        <EncounterForm campaignId={campaignId} value={draft} onChange={setDraft} maps={maps} busy={busy} submitLabel={t("Save", { context: "dm.prep.save" })} onSubmit={() => void save()} variant="sheet" />
+        <EncounterForm campaignId={campaignId} value={draft} onChange={setDraft} maps={maps} busy={busy} submitLabel={t("Save", { context: "dm.prep.save" })} onSubmit={() => void save()} variant="sheet" recordId={editingId ?? undefined} />
         <div ref={sheetFeedback} className="mt-2">{feedback}</div>
       </Sheet>
     );
@@ -553,6 +553,7 @@ export function DmEncounterPrepPanel({
             onSubmit={() => void save()}
             variant="sheet"
             fresh={!editing}
+            recordId={editing?.id}
           />
           <div ref={sheetFeedback} className="mt-2">{feedback}</div>
         </Sheet>

@@ -53,6 +53,7 @@ import { dedupeName } from "@/lib/workshop/import";
 import { insertBundleOverworld, writeBundleCrossings, writeBundleRealmMaps, writeBundleRealms } from "@/lib/db/workshop-bundle-realms";
 import type { MapAddonView } from "@/lib/addons/map-view";
 import { decodeBundleThemes, decodedThemeImages, saveThemePictures, writeBundleThemes, type ThemePaths } from "@/lib/db/workshop-bundle-themes";
+import { priorityToColumn } from "@/lib/dm/lore-keys-logic";
 
 export { exportWorkshopBundle } from "@/lib/db/workshop-bundle-export";
 
@@ -297,8 +298,8 @@ function writeBundleRows(
     bundle.lore.forEach((entry, index) => {
       ids.lore.push(crypto.randomUUID());
       db.prepare(
-        `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, priority, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         ids.lore[index],
         workshop.id,
@@ -311,6 +312,7 @@ function writeBundleRows(
         loreImages[index],
         entry.style ?? "plain",
         lands.realmFor(entry.realm ?? ""),
+        priorityToColumn(entry.priority ?? "normal"),
         now,
         now,
       );
@@ -362,8 +364,8 @@ function writeBundleRows(
       db.prepare(
         `INSERT INTO locations
            (id, campaign_id, name, layout_description, connections_json, visited, is_current,
-            prepared_map_id, ambience_json, parent_name, realm_id, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, ?, ?)`,
+            prepared_map_id, ambience_json, parent_name, realm_id, hidden, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, 0, 0, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         id,
         workshop.id,
@@ -374,6 +376,7 @@ function writeBundleRows(
         location.ambience ? JSON.stringify(normalizeAmbience(location.ambience)) : null,
         location.partOf ?? null,
         lands.realmFor(location.realm ?? ""),
+        location.hidden ? 1 : 0,
         now,
         now,
       );
