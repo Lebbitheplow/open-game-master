@@ -166,7 +166,7 @@ export function ImportBundleButton({
   }
 
   return (
-    <div>
+    <div data-testid="bundle-import">
       <input
         ref={input}
         type="file"

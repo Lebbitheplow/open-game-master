@@ -13,7 +13,7 @@ are `scripts/test-workshop-dependencies.mjs` (the whole path, end to end) and
 2. **Bundle.** `Share this workshop` writes one `odm.workshop` file. Every
    reference between rows is written as an index into the bundle's own
    arrays, never as a database id.
-3. **Imported workshop.** `Open a bundle` always creates a new workshop. The
+3. **Imported workshop.** `Import from a file` always creates a new workshop. The
    indexes become the ids of the rows that were just written.
 4. **Campaign import.** `Bring it in` copies the ticked kinds into a campaign
    (src/lib/db/content-import.ts). It copies every column of a row except the
@@ -290,6 +290,38 @@ guessed and correctable, a creature set beside its closest SRD 5.1
 creatures (keep the pasted numbers or take one's). "Make the draft" opens
 an ordinary unsaved draft in the editor for its kind. Fixtures and checks:
 `scripts/fixtures/paste-statblocks/`, `scripts/test-paste-statblock.mjs`.
+
+## Files other tools write
+
+`Import from a file` on the workshop shelf (the same button that opens a
+bundle) also takes 5etools homebrew JSON, Improved Initiative JSON (one
+stat block, a list, or its library export), Fight Club 5e XML compendiums
+and Fantasy Statblocks YAML (a .yaml file, a note's statblock fence, or the
+plugin's bestiary as JSON). The format is found from the file
+(`src/lib/format-import/`, read in the page a chunk at a time, no library
+and no model), and each reader turns its entries into the shapes the PDF
+import and the paste read: creatures as printed blocks for the bestiary's
+own parser, spells and items in the paste's fields, and a 5etools feat,
+background, species (with its subspecies), class (its features by level),
+subclass and roll table in the Homebrew editor's fields. 5etools inline
+tags become the words a book prints, `_copy`/`_mod` copies are resolved
+inside the file, and an optional feature comes as a feat (the workshop has
+no option lists yet). `/api/workshops/import-file` checks each entry as the
+paste does, a batch at a time, and sets creatures beside SRD 5.1.
+
+A checklist follows, grouped by kind with counts: every entry ticked
+except a 2024 printing of something the SRD 5.1 already has, what each
+could not read said under it, a creature's Match to SRD 5.1 beside it, and
+one licence for the file (unknown unless the GM knows it). Entries written
+for the 2024 rules (the 2024 core books' sources, `edition: "one"`, that
+printing's attack words) are marked and read as SRD 5.1 entries, never as
+the newer rules. The ticks become an ordinary workshop bundle that goes
+through the same preview and checks as a bundle file. Each creature and
+entry says it was converted from its format, with the source's authors,
+converter, version, address and release date from 5etools `_meta`; with an
+unknown licence it stays its owner's. Fixtures and checks:
+`scripts/fixtures/format-import/`, `scripts/test-format-import.mjs`, and the
+`file-import` browser scenario.
 
 ## Where an entry came from
 
