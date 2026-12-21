@@ -9,6 +9,7 @@ import { useLocale, useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
 import type { UploadView } from "@/lib/session-upload/service";
 import type { UploadKind } from "@/lib/session-upload/upload-logic";
+import { playedDayFor } from "@/lib/session-upload/pick-logic";
 import {
   closeAddSession,
   deleteUpload,
@@ -16,6 +17,7 @@ import {
   openAddSession,
   uploadAction,
   useAddSessionState,
+  type UploadSource,
   type UploadsInfo,
 } from "@/app/campaigns/[campaignId]/session-upload-client";
 import { SessionRecordPane } from "@/app/campaigns/[campaignId]/SessionRecordPane";
@@ -51,7 +53,7 @@ function playedAtFor(day: string): string {
 
 export function AddSessionDialog({ campaignId }: { campaignId: string }) {
   const t = useT();
-  const { open, uploadId, kind } = useAddSessionState();
+  const { open, uploadId, kind, files } = useAddSessionState();
   // Each opening starts afresh, on the way in or upload it was opened on.
   const [opened, setOpened] = useState(0);
   const [wasOpen, setWasOpen] = useState(open);
@@ -67,20 +69,34 @@ export function AddSessionDialog({ campaignId }: { campaignId: string }) {
       icon={<CalendarDays aria-hidden="true" className="size-5 text-amber-300" />}
       width="w-[min(94vw,38rem)]"
     >
-      {open ? <AddSessionContent key={opened} campaignId={campaignId} uploadId={uploadId} kind={kind} /> : null}
+      {open ? <AddSessionContent key={opened} campaignId={campaignId} uploadId={uploadId} kind={kind} files={files} /> : null}
     </Dialog>
   );
 }
 
-function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string; uploadId: string | null; kind: UploadKind | null }) {
+function AddSessionContent({
+  campaignId,
+  uploadId,
+  kind,
+  files,
+}: {
+  campaignId: string;
+  uploadId: string | null;
+  kind: UploadKind | null;
+  files: UploadSource[] | null;
+}) {
   const t = useT();
   const locale = useLocale();
   const recording = useRecording();
   const [info, setInfo] = useState<UploadsInfo | null>(null);
   const [error, setError] = useState("");
-  const [step, setStep] = useState<Step>(() => (uploadId ? "progress" : recordingNow() ? "record" : (kind ?? "choose")));
+  const [step, setStep] = useState<Step>(() => (uploadId ? "progress" : files ? "upload" : recordingNow() ? "record" : (kind ?? "choose")));
   const [current, setCurrent] = useState<string | null>(uploadId);
-  const [day, setDay] = useState(todayInput);
+  // Recordings handed in (shared to the app, dropped on the dialog), and
+  // the day they say they were made: a phone saves a recording when it stops.
+  const [handed, setHanded] = useState<{ files: UploadSource[]; round: number } | null>(files ? { files, round: 0 } : null);
+  const [dragging, setDragging] = useState(false);
+  const [day, setDay] = useState(() => (files ? playedDayFor(files, new Date()) : todayInput()));
   const [absent, setAbsent] = useState<string[]>([]);
   const [editingDetails, setEditingDetails] = useState(false);
 
@@ -153,13 +169,50 @@ function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string;
   // rule); recording is offered where the page can open one.
   const micBlocked = micBlockReason();
 
+  // A recording dropped anywhere on the dialog while it offers the ways in
+  // goes straight to the upload, as if picked there.
+  const takesDrop = step === "choose" && canHear;
+  function dropped(list: File[]) {
+    if (!list.length) return;
+    if (!handed) setDay(playedDayFor(list, new Date()));
+    setHanded((previous) => ({ files: list, round: (previous?.round ?? 0) + 1 }));
+    setStep("upload");
+  }
+
   return (
-    <div className="space-y-4" data-add-session="">
+    <div
+      className={cn("relative space-y-4 rounded-xl", dragging && "ring-2 ring-amber-400/60")}
+      data-add-session=""
+      onDragOver={(event) => {
+        if (!takesDrop || !event.dataTransfer.types.includes("Files")) return;
+        event.preventDefault();
+        if (!dragging) setDragging(true);
+      }}
+      onDragLeave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setDragging(false);
+      }}
+      onDrop={(event) => {
+        setDragging(false);
+        if (!takesDrop) return;
+        event.preventDefault();
+        dropped(Array.from(event.dataTransfer.files));
+      }}
+    >
+      {dragging ? (
+        <div
+          aria-hidden="true"
+          className="live-in pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-xl border-2 border-dashed border-amber-400/70 bg-stone-950/85 font-display text-sm tracking-wide text-amber-100"
+        >
+          {t("Drop the recording to upload it")}
+        </div>
+      ) : null}
       {step !== "choose" && !(step === "record" && recording && recording.state.status !== "error" && recording.state.status !== "refused") ? (
         <button
           type="button"
           onClick={() => {
             clearFailedRecording();
+            // Files handed in were the way in; back at the choice they are let go.
+            setHanded(null);
             setStep("choose");
           }}
           className={cn(ui.btnSmall, "h-10")}
@@ -241,7 +294,7 @@ function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string;
             <WayIn
               icon={<FileAudio className="size-6" />}
               title={t("Upload a recording")}
-              hint={t("A recording from a phone, a recorder or a Discord bot.")}
+              hint={t("A recording from a phone, a recorder or a Discord bot. You can drop it here too.")}
               disabled={!canHear}
               onPick={() => setStep("upload")}
             />
@@ -299,7 +352,15 @@ function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string;
 
       {step === "record" ? <SessionRecordPane campaignId={campaignId} attendees={details.attendees} onAdded={added} onBack={() => setStep("choose")} /> : null}
       {step === "upload" && info ? (
-        <SessionFilePane campaignId={campaignId} details={details} limits={info.limits} resume={shown?.status === "receiving" ? shown : null} onAdded={added} />
+        <SessionFilePane
+          key={handed?.round ?? -1}
+          campaignId={campaignId}
+          details={details}
+          limits={info.limits}
+          resume={shown?.status === "receiving" ? shown : null}
+          initial={handed?.files ?? null}
+          onAdded={added}
+        />
       ) : null}
       {step === "paste" && info ? <SessionPastePane campaignId={campaignId} details={details} maxChars={info.limits.pasteChars} onAdded={added} /> : null}
       {step === "progress" && shown && info ? <UploadProgress campaignId={campaignId} upload={shown} speakers={info.speakers} onChanged={changed} /> : null}

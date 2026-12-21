@@ -24,7 +24,7 @@ import { SafetyPause } from "@/app/campaigns/[campaignId]/SafetyPause";
 import { TableBreakBanner, type TableBreakControl } from "@/app/campaigns/[campaignId]/TableBreakBanner";
 import { RealmArrival } from "@/app/campaigns/[campaignId]/RealmArrival";
 import { SessionHoldBanner, type SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBanner";
-import { AddSessionHost } from "@/app/campaigns/[campaignId]/SessionUploadSurfaces";
+import { AddSessionHost, AddSessionLink } from "@/app/campaigns/[campaignId]/SessionUploadSurfaces";
 import { openAddSession } from "@/app/campaigns/[campaignId]/session-upload-client";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirmWithCheck } from "@/components/ui/ConfirmDialog";
@@ -1794,6 +1794,7 @@ export function SessionView({
         onAddSession={mayAddSession ? () => openAddSession() : undefined}
       />
       {mayAddSession ? <AddSessionHost campaignId={campaign.id} /> : null}
+      {mayAddSession ? <AddSessionLink /> : null}
       <SafetyPause campaignId={campaign.id} paused={state.safetyPause !== null} steersStory={steersStory} />
       <HandoutStage
         campaignId={campaign.id}

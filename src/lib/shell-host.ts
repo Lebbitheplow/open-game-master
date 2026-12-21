@@ -134,6 +134,19 @@ export interface ShellHost {
   // Absent on Android and in apps that do not offer it; the page then shows
   // the view in place (GmTableBar.tsx).
   openTableScreen?(campaignId: string): Promise<boolean>;
+  // Recordings the phone's share sheet handed the app ("Share to Open Game
+  // Master" from a voice recorder), for the campaign the app opened with
+  // ?addSession=shared. Each is read a piece at a time, never whole. Taken
+  // once: a second call answers none. Absent on desktop and in apps that
+  // predate it; the page then opens the upload to pick a file.
+  takeSharedRecordings?(): Promise<ShellSharedRecording[]>;
+}
+
+export interface ShellSharedRecording {
+  name: string;
+  size: number;
+  lastModified: number;
+  slice(start: number, end: number): Promise<Blob>;
 }
 
 export type NativeBoardRect = { x: number; y: number; width: number; height: number };

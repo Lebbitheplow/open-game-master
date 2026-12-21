@@ -3,14 +3,25 @@
 import { useSyncExternalStore } from "react";
 import type { UploadView } from "@/lib/session-upload/service";
 import type { SpeakerChoice, UploadKind } from "@/lib/session-upload/upload-logic";
+import { CRC_START, crcUpdate, crcValue, descriptorBytes, directoryBytes, packLayout, type PackEntry } from "@/lib/session-upload/zip-pack-logic";
 
 // The browser's side of bringing in a session played elsewhere: one place
 // that opens "Add a session" from wherever the table offers it (the header,
 // the phone's menu, the empty chronicle, the between-sessions banner), and
 // the calls the dialog makes.
 
-type OpenState = { open: boolean; uploadId: string | null; kind: UploadKind | null };
-let state: OpenState = { open: false, uploadId: null, kind: null };
+// A recording on its way in: a File the page picked or was dropped, or one
+// the app hands over from the phone's share sheet (src/lib/shell-host.ts,
+// takeSharedRecordings), read a piece at a time without being held whole.
+export type UploadSource = {
+  name: string;
+  size: number;
+  lastModified: number;
+  slice(start: number, end: number): Blob | Promise<Blob>;
+};
+
+type OpenState = { open: boolean; uploadId: string | null; kind: UploadKind | null; files: UploadSource[] | null };
+let state: OpenState = { open: false, uploadId: null, kind: null, files: null };
 const listeners = new Set<() => void>();
 
 function set(next: OpenState) {
@@ -19,13 +30,15 @@ function set(next: OpenState) {
 }
 
 // Opens the dialog, on a way in when one is named, or on an upload's
-// progress.
-export function openAddSession(options: { kind?: UploadKind; uploadId?: string } = {}): void {
-  set({ open: true, uploadId: options.uploadId ?? null, kind: options.kind ?? null });
+// progress. Files given (shared to the app, dropped on the dialog) open
+// the upload with them already chosen.
+export function openAddSession(options: { kind?: UploadKind; uploadId?: string; files?: UploadSource[] } = {}): void {
+  const files = options.files?.length ? options.files : null;
+  set({ open: true, uploadId: options.uploadId ?? null, kind: files ? "upload" : (options.kind ?? null), files });
 }
 
 export function closeAddSession(): void {
-  set({ ...state, open: false });
+  set({ ...state, open: false, files: null });
 }
 
 export function useAddSessionState(): OpenState {
@@ -109,7 +122,7 @@ export async function sendPiece(campaignId: string, uploadId: string, offset: nu
 export async function sendFile(
   campaignId: string,
   uploadId: string,
-  file: File,
+  file: UploadSource,
   from: number,
   piece: number,
   onProgress: (received: number) => void,
@@ -121,7 +134,7 @@ export async function sendFile(
     let tries = 0;
     for (;;) {
       try {
-        offset = await sendPiece(campaignId, uploadId, offset, file.slice(offset, offset + piece));
+        offset = await sendPiece(campaignId, uploadId, offset, await file.slice(offset, Math.min(file.size, offset + piece)));
         break;
       } catch (error) {
         tries += 1;
@@ -132,3 +145,69 @@ export async function sendFile(
     onProgress(offset);
   }
 }
+
+// Several recordings as one zip of tracks (zip-pack-logic.ts), built as it
+// is sent: each piece asked for is cut from the files it covers, and their
+// checksums are reckoned on the way, catching up on any stretch a resumed
+// upload skipped. One recording goes as it is.
+export function uploadSourceFor(files: UploadSource[]): UploadSource {
+  if (files.length === 1) return files[0];
+  const entries: PackEntry[] = files.map((file) => ({ name: file.name, size: file.size, lastModified: file.lastModified }));
+  const layout = packLayout(entries);
+  const sums = files.map(() => ({ state: CRC_START, upTo: 0 }));
+  const READ = 4 * 1024 * 1024;
+
+  async function bytesOf(blob: Blob): Promise<Uint8Array> {
+    return new Uint8Array(await blob.arrayBuffer());
+  }
+  // The checksum of entry `index` carried up to `to`, reading what it has not seen.
+  async function sumTo(index: number, to: number): Promise<void> {
+    const sum = sums[index];
+    while (sum.upTo < to) {
+      const end = Math.min(to, sum.upTo + READ);
+      sum.state = crcUpdate(sum.state, await bytesOf(await files[index].slice(sum.upTo, end)));
+      sum.upTo = end;
+    }
+  }
+  async function crcOf(index: number): Promise<number> {
+    await sumTo(index, files[index].size);
+    return crcValue(sums[index].state);
+  }
+
+  return {
+    name: "tracks.zip",
+    size: layout.size,
+    lastModified: Math.max(...files.map((file) => file.lastModified)),
+    async slice(start, end) {
+      const parts: Uint8Array[] = [];
+      for (const segment of layout.segments) {
+        const length = segment.kind === "header" ? segment.bytes.length : segment.size;
+        const from = Math.max(start, segment.start);
+        const to = Math.min(end, segment.start + length);
+        if (from >= to) continue;
+        const a = from - segment.start;
+        const b = to - segment.start;
+        if (segment.kind === "header") {
+          parts.push(segment.bytes.slice(a, b));
+        } else if (segment.kind === "data") {
+          const sum = sums[segment.entry];
+          await sumTo(segment.entry, a);
+          const bytes = await bytesOf(await files[segment.entry].slice(a, b));
+          if (b > sum.upTo) {
+            sum.state = crcUpdate(sum.state, bytes.subarray(sum.upTo - a));
+            sum.upTo = b;
+          }
+          parts.push(bytes);
+        } else if (segment.kind === "descriptor") {
+          parts.push(descriptorBytes(await crcOf(segment.entry), files[segment.entry].size).slice(a, b));
+        } else {
+          const crcs: number[] = [];
+          for (let index = 0; index < files.length; index += 1) crcs.push(await crcOf(index));
+          parts.push(directoryBytes(layout, entries, crcs).slice(a, b));
+        }
+      }
+      return new Blob(parts as BlobPart[]);
+    },
+  };
+}
+
