@@ -64,10 +64,12 @@ export default {
     await t.tap(court.getByRole("button", { name: "Edit" }).first());
     const ranks = page.locator(`${root}[data-tour="faction-ranks"]`).locator("visible=true").first();
     await eventually(() => ranks.count(), { label: "the ranks editor" });
-    check((await ranks.locator("li").count()) === 3, "the three ranks are in the editor");
+    const rows = ranks.locator("[data-rank-row]");
+    check((await rows.count()) === 3, "the three ranks are in the editor");
     await t.tap(ranks.getByRole("button", { name: "Add a rank of grievance" }));
-    const fresh = ranks.locator("li").last();
-    await eventually(async () => (await ranks.locator("li").count()) === 4, { label: "a fourth rank" });
+    await eventually(async () => (await rows.count()) === 4, { label: "a fourth rank" });
+    // The new rank is the one still asking for a name.
+    const fresh = rows.filter({ hasText: "Name the rank, or it is not kept." }).first();
     await fresh.getByRole("textbox", { name: "Rank name" }).fill("Distrusted");
     await t.tap(fresh.getByRole("button", { name: "25% more" }));
     check((await fresh.getByRole("button", { name: "25% more" }).getAttribute("aria-pressed")) === "true", "the surcharge is picked");

@@ -84,7 +84,7 @@ export function FactionRanksEditor({
       ) : null}
       <ul className="stagger space-y-1.5">
         {ordered.map((rank) => (
-          <li key={rank.id} className={cn("reveal space-y-1.5 rounded-md border p-2", rank.at > 0 ? "border-amber-600/40" : "border-red-700/40")}>
+          <li key={rank.id} data-rank-row={rank.id} className={cn("reveal space-y-1.5 rounded-md border p-2", rank.at > 0 ? "border-amber-600/40" : "border-red-700/40")}>
             <div className="flex flex-wrap items-center gap-1.5">
               <Select
                 size="sm"
