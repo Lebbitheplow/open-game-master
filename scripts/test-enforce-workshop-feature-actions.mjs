@@ -315,5 +315,101 @@ await test("A workshop class's area action spends points of another of its featu
   assert.equal(world.sheet(wright.id).resources[workshopUseId("Ember Pool", POOL)].used, 2);
 });
 
+// ---- an option pool's healing, an item's push, a summoning, a slot ----
+
+await test("An option pool's option heals an ally it touches, adding the ability its author picked.", async () => {
+  const pool = await brew("option_pool", "Ember Rites", {
+    desc: "Rites of the coal.",
+    noun: "Rite",
+    options: [{ name: "Warm Hands", d: "You mend with heat.", actions: [{ name: "Mending Ember", activation: "action", cost: { kind: "none" }, range: { kind: "touch" }, target: { kind: "creature", count: 1 }, steps: [{ kind: "heal", dice: "1d8", addAbility: "wis" }] }] }],
+  });
+  assert.equal(pool.status, 201, JSON.stringify(pool.body));
+  const { poolOptionFeatureName, readPoolDef } = await import("../src/lib/srd/workshop-pools.ts");
+  const def = readPoolDef(pool.body.entry.id, pool.body.entry.name, pool.body.entry.data);
+  const pick = poolOptionFeatureName(def, def.options[0]);
+  const healer = world.addHero({ class: "fighter", level: 3, maxHp: 30, abilities: { wis: 16 }, proficiencies: TRAINED });
+  world.patch(healer.id, { features: [...world.sheet(healer.id).features, { name: pick, source: "choice" }] });
+  assert.deepEqual(heldFeatureActions(world.sheet(healer.id)).map((held) => held.action.name), ["Mending Ember"]);
+  await kit.endFight();
+  world.patch(stranger.id, { currentHp: 20 });
+  world.dice(5);
+  const out = await world.invoke("heal", { characterId: stranger.id, casterId: healer.id, spell: "Mending Ember" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.equal(world.sheet(stranger.id).currentHp, 28, "1d8 (5) + Wisdom (3)");
+});
+
+const GAUNTLET_ACTION = {
+  name: "Thunder Clap",
+  activation: "action",
+  cost: { kind: "use" },
+  range: { kind: "feet", feet: 30 },
+  target: { kind: "creature", count: 1 },
+  steps: [
+    { kind: "save", ability: "con", dc: { fixed: 15 }, onSuccess: "half" },
+    { kind: "damage", dice: "2d8", type: "thunder" },
+    { kind: "move", direction: "push", feet: 10 },
+  ],
+};
+await test("A magic item's action works while it is equipped and attuned, spends a charge and pushes on a failed save.", async () => {
+  const made = await brew("item", "Thunder Gauntlet", { desc: "It booms.", itemKind: "magic_item", rarity: "rare", requiresAttunement: true, charges: { max: 3 }, actions: [GAUNTLET_ACTION] });
+  assert.equal(made.status, 201, JSON.stringify(made.body));
+  const noCharges = await brew("item", "Silent Gauntlet", { desc: "", itemKind: "magic_item", rarity: "rare", actions: [GAUNTLET_ACTION] });
+  assert.equal(noCharges.status, 400);
+  assert.match(noCharges.body.error, /spends a charge of the item, which has none/);
+  const row = { name: "Thunder Gauntlet", qty: 1, slug: `homebrew:${made.body.entry.id}`, equipped: true };
+  world.patch(stranger.id, { equipment: [...world.sheet(stranger.id).equipment, row] });
+  assert.deepEqual(heldFeatureActions(world.sheet(stranger.id)).map((held) => held.action.name), [], "an item asking for attunement worked unattuned");
+  world.patch(stranger.id, { equipment: world.sheet(stranger.id).equipment.map((entry) => (entry.name === "Thunder Gauntlet" ? { ...entry, attuned: true } : entry)) });
+  assert.deepEqual(heldFeatureActions(world.sheet(stranger.id)).map((held) => held.action.name), ["Thunder Clap"]);
+  const enemy = await stage(stranger);
+  world.dice(2, 4, 4);
+  const out = await world.invoke("cast_at_enemy", { characterId: stranger.id, targetEnemyId: enemy.id, spell: "Thunder Clap" });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.equal(out.result.dc, 15);
+  const gauntlet = world.sheet(stranger.id).equipment.find((entry) => entry.name === "Thunder Gauntlet");
+  assert.equal(gauntlet.charges, 2, JSON.stringify(gauntlet));
+  const token = kit.token(enemy.id);
+  assert.equal(token.y, 8, `pushed to ${JSON.stringify(token)}`);
+});
+
+await test("An action that summons brings its bestiary creature, as many as it says.", async () => {
+  const made = await brew("feat", "Packcaller", { desc: "Wolves answer.", prerequisite: "", uses: USES, actions: [{ name: "Call the Pack", activation: "action", cost: { kind: "use" }, range: { kind: "feet", feet: 30 }, target: { kind: "point" }, steps: [{ kind: "summon", creature: "wolf", count: 2, rounds: 100 }] }] });
+  assert.equal(made.status, 201, JSON.stringify(made.body));
+  assert.equal(made.body.entry.data.actions[0].steps[0].creature, "Wolf", "the creature's name as the bestiary spells it");
+  const bad = await brew("feat", "Dragoncaller", { desc: "", prerequisite: "", uses: USES, actions: [{ name: "Call the Dragon", activation: "action", cost: { kind: "use" }, range: { kind: "feet", feet: 30 }, target: { kind: "point" }, steps: [{ kind: "summon", creature: "Shadowfang Drake", count: 1, rounds: 100 }] }] });
+  assert.equal(bad.status, 400);
+  const caller = world.addHero({ class: "fighter", level: 3, maxHp: 30, proficiencies: TRAINED, feats: ["Packcaller"] });
+  const enemy = await stage(caller);
+  void enemy;
+  const before = world.sheets().filter((sheet) => sheet.summon).length;
+  const out = await world.invoke("cast_buff", { characterId: caller.id, spell: "Call the Pack", variant: "Wolf" });
+  assert.equal(out.ok, true, out.error);
+  const wolves = world.sheets().filter((sheet) => sheet.summon && /wolf/i.test(sheet.name));
+  assert.equal(world.sheets().filter((sheet) => sheet.summon).length - before, 2, JSON.stringify(out.result));
+  assert.equal(wolves.length, 2);
+  assert.equal(world.sheet(caller.id).resources[workshopUseId("Packcaller", USES)].used, 1);
+});
+
+await test("An action that spends a spell slot spends the lowest it may, or the one named, and its dice grow with the slot.", async () => {
+  const made = await brew("archetype", "Path of the Arc", { desc: "", classSlug: "fighter", levels: { 3: [{ n: "Arc Surge", d: "Lightning answers your slots.", actions: [{ name: "Arc Lash", activation: "action", cost: { kind: "slot", level: 1 }, range: { kind: "feet", feet: 60 }, target: { kind: "creature", count: 1 }, steps: [{ kind: "save", ability: "dex", dc: { from: "spell" }, onSuccess: "half" }, { kind: "damage", dice: "2d8", type: "lightning", perSlot: "1d8" }] }] }] } });
+  assert.equal(made.status, 201, JSON.stringify(made.body));
+  const knight = world.addHero({
+    class: "fighter", subclass: "Path of the Arc", level: 3, maxHp: 30, abilities: { int: 16 }, proficiencies: TRAINED,
+    spellcasting: { ability: "int", slots: { 1: { max: 2, used: 0 }, 2: { max: 1, used: 0 } }, prepared: [], known: [], cantrips: [] },
+  });
+  world.patch(knight.id, { features: [...world.sheet(knight.id).features, { name: "Arc Surge", source: "subclass" }] });
+  assert.deepEqual(heldFeatureActions(world.sheet(knight.id)).map((held) => held.action.name), ["Arc Lash"]);
+  const enemy = await stage(knight);
+  world.dice(1, 1, 1, 1);
+  const out = await world.invoke("cast_at_enemy", { characterId: knight.id, targetEnemyId: enemy.id, spell: "Arc Lash", level: 2 });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.match(JSON.stringify(out.result), /3d8/, JSON.stringify(out.result));
+  assert.equal(world.sheet(knight.id).spellcasting.slots["2"].used, 1);
+  assert.equal(world.sheet(knight.id).spellcasting.slots["1"].used, 0);
+});
+
 world.close();
 finish();

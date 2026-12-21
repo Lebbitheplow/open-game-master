@@ -178,8 +178,12 @@ function actionsOfEntry(row: Row): Array<[string, FeatureAction[]]> {
       return Object.values((data.levels ?? {}) as Record<string, unknown>).flatMap((rows) =>
         Array.isArray(rows) ? rows.flatMap((feature) => entry((feature as { n?: unknown })?.n, (feature as { actions?: unknown })?.actions)) : [],
       );
-    case "option_pool":
-      return poolRows(row, data).flatMap(({ name, option }) => entry(name, (option as { actions?: unknown }).actions));
+    case "option_pool": {
+      // The pool's reader keeps an option's words, uses and effects; its
+      // actions are read off the stored option of that id.
+      const stored = new Map((Array.isArray(data.options) ? data.options : []).map((option) => [String((option as { id?: unknown })?.id ?? ""), option as { actions?: unknown }]));
+      return poolRows(row, data).flatMap(({ name, option }) => entry(name, stored.get(option.id)?.actions));
+    }
     case "item":
       return entry(row.name, data.actions);
     default:
