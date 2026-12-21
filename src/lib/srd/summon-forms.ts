@@ -12,7 +12,7 @@
 // Data derived from the SRD 5.1, (c) Wizards of the Coast LLC, CC-BY-4.0.
 // See docs/LICENSES.md.
 
-import { findNamed, namesHolding } from "@/lib/language/text-logic";
+import { findNamed, namesHolding, textKey } from "@/lib/language/text-logic";
 import { creatureAttackOf, type CreatureAbility, type CreatureAttack } from "@/lib/srd/creature-attacks";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { SPELL_CREATURES, type SpellCreature } from "@/lib/srd/spell-creatures";
@@ -106,16 +106,16 @@ export function summonFormOfStats(name: string, stats: EnemyStats): SummonForm {
   const abilities = Object.fromEntries(ABILITY_KEYS.map((ability) => [ability, stats.abilities?.[ability] ?? 10])) as Record<CreatureAbility, number>;
   const saves = ABILITY_KEYS.filter((ability) => (stats.saveMods?.[ability] ?? -99) > Math.floor((abilities[ability] - 10) / 2));
   const speeds: Partial<Record<"walk" | "fly" | "swim" | "climb" | "burrow", number>> = {};
-  for (const part of String(stats.speed ?? "").toLowerCase().split(/[,;]/)) {
-    const feet = /(\d+)/.exec(part)?.[1];
-    if (!feet) continue;
-    const mode = (["fly", "swim", "climb", "burrow"] as const).find((entry) => part.includes(entry)) ?? "walk";
-    speeds[mode] ??= Number(feet);
+  for (const part of String(stats.speed ?? "").split(/[,;]/)) {
+    const found = /^\s*(?:(fly|swim|climb|burrow)\s+)?(\d+)/i.exec(part);
+    if (!found) continue;
+    const mode = (found[1] ? textKey(found[1]) : "walk") as keyof typeof speeds;
+    speeds[mode] ??= Number(found[2]);
   }
-  const size = SIZES.find((entry) => entry.toLowerCase() === String(stats.size ?? "").toLowerCase()) ?? "Medium";
+  const size = SIZES.find((entry) => textKey(entry) === textKey(String(stats.size ?? ""))) ?? "Medium";
   return {
     name,
-    type: String(stats.type ?? "monstrosity").toLowerCase(),
+    type: textKey(String(stats.type ?? "monstrosity")),
     size,
     cr: stats.cr,
     ac: stats.ac,

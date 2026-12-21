@@ -427,7 +427,9 @@ await test("use_resource sent for an action, or for the uses its actions spend, 
 
 await test("A companion who holds the feature plays its action as a hero does, through the same tool.", async () => {
   const pal = world.addHero({ class: "fighter", level: 5, maxHp: 44, abilities: { str: 16, cha: 16 }, proficiencies: TRAINED, feats: ["Ember Adept"] });
-  world.patch(pal.id, { isCompanion: true });
+  const { markSheetAsCompanion } = await import("../src/lib/db/sheets.ts");
+  markSheetAsCompanion(pal.id, "party", "steady");
+  assert.equal(world.sheet(pal.id).isCompanion, true);
   const enemy = await stage(pal);
   world.dice(2, 3, 3);
   const out = await world.invoke("cast_at_enemy", { characterId: pal.id, targetEnemyId: enemy.id, spell: "Searing Lash" });

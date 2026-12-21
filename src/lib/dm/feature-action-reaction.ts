@@ -55,9 +55,13 @@ export function actionReaction(ctx: Ctx): ToolResult | null {
         return handleAoeDamage(campaign, ctx.turn, JSON.stringify({ casterCharacterId: sheet.id, spell: name, ...placement, reason }), ctx.sheets, ctx.sheetsById);
       }
       if (!foe) return { error: `${name} acts on the creature it answers, and none is on record. Nothing was spent.`, refused: "rules" };
+      // Several creatures from one use: aoe_damage takes them in one call,
+      // the cost paid once, each rolling its own save.
       const others = encounter ? furtherFoes(encounter, sheet, action, foe) : [];
-      const aim = others.length ? { targets: [foe, ...others].map((targetEnemyId) => ({ targetEnemyId })) } : { targetEnemyId: foe };
-      return handleCastAtEnemy(campaign, ctx.turn, JSON.stringify({ characterId: sheet.id, ...aim, spell: name, reason }), ctx.sheets, ctx.sheetsById, { asReaction: true });
+      if (others.length) {
+        return handleAoeDamage(campaign, ctx.turn, JSON.stringify({ casterCharacterId: sheet.id, spell: name, enemyIds: [foe, ...others], reason }), ctx.sheets, ctx.sheetsById);
+      }
+      return handleCastAtEnemy(campaign, ctx.turn, JSON.stringify({ characterId: sheet.id, targetEnemyId: foe, spell: name, reason }), ctx.sheets, ctx.sheetsById, { asReaction: true });
     } else if (mech.resolution === "attack") {
       if (!foe) return { error: `${name} attacks the creature it answers, and none is on record. Nothing was spent.`, refused: "rules" };
       // The readied mark lets one attack through off the turn, as an

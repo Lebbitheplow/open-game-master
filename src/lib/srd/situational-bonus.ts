@@ -75,7 +75,7 @@ export type SituationalScene = {
 };
 export function situationalHolds(check: SituationalCheck, scene: SituationalScene): boolean {
   const target = scene.target ?? null;
-  const has = (condition: string) => Boolean(target?.conditions.some((entry) => entry.toLowerCase() === condition));
+  const has = (condition: string) => Boolean(target?.conditions.some((entry) => textKey(entry) === condition));
   switch (check) {
     case "self_bloodied":
       return scene.self.currentHp * 2 < scene.self.maxHp;
