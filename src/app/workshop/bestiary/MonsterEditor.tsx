@@ -29,6 +29,7 @@ import {
 } from "@/app/workshop/bestiary/StatBlockFields";
 import { CR_CHOICES } from "@/app/workshop/bestiary/types";
 import { AbilitiesEditor, RegenerationEditor, RoutineEditor } from "@/app/workshop/bestiary/BlockActionFields";
+import { FeatureKitPicker } from "@/app/workshop/bestiary/FeatureKitPicker";
 import { SpellcastingEditor } from "@/app/workshop/bestiary/SpellcastingFields";
 import { OriginBar, Was, type MonsterPast } from "@/app/workshop/bestiary/OriginBar";
 import { BorrowParts } from "@/app/workshop/bestiary/BorrowParts";
@@ -160,6 +161,7 @@ export function MonsterEditor({
     <>
       <RoutineEditor draft={draft} onChange={onDraft} />
       <AbilitiesEditor draft={draft} onChange={onDraft} />
+      <FeatureKitPicker draft={draft} onChange={onDraft} />
       <SectionedTraitEditor draft={draft} onChange={onDraft} />
     </>,
   );

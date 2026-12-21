@@ -24,7 +24,9 @@ import { poolOpenerRows, resolvePoolGrants, workshopPoolDef, type PoolDef, type 
 // (src/lib/srd/workshop-uses.ts). `effects`: its standing effects
 // (src/lib/srd/workshop-effects.ts), checked by the save
 // (src/lib/homebrew/gear.ts) before this module sees them.
-export type ClassFeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[] };
+// `actions`: its actions, each a card (src/lib/srd/feature-actions.ts),
+// checked at the save door (src/lib/homebrew/feature-action-data.ts).
+export type ClassFeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[]; actions?: unknown };
 
 // What the workshop keeps for a class.
 export type WorkshopClassData = {

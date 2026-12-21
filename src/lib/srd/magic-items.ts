@@ -83,7 +83,10 @@ export type MagicItemEffect =
   | { kind: "speed"; mode: "fly" | "swim" | "climb"; feet: number | "walk" }
   // Weapon training and damage the item adds to attacks with these weapons,
   // on a ranged attack only when `ranged` (Bracers of Archery).
-  | { kind: "weapon_rider"; weapons: string[]; ranged?: boolean; attack?: number; damage?: number; proficient?: boolean; unarmed?: UnarmedForm };
+  | { kind: "weapon_rider"; weapons: string[]; ranged?: boolean; attack?: number; damage?: number; proficient?: boolean; unarmed?: UnarmedForm }
+  // A bonus only when something holds, asked of whoever rolls as the roll
+  // happens (src/lib/srd/situational-bonus.ts): never part of a standing sum.
+  | { kind: "situational"; applies: "attack" | "damage" | "save" | "check" | "ac"; amount: string; when: string };
 
 // A worn item's rider on attacks with some weapons, with the item it is from.
 // What an item makes of the unarmed strike itself (SRD 5.1, Demon Armor: "a

@@ -442,6 +442,13 @@ export const SERVER_FEATURES = {
   // drops the fields unread on save, so the editors offer the "Always on"
   // section only here.
   featureEffects: true,
+  // A workshop feature's actions (src/lib/srd/feature-actions.ts): the
+  // `actions` on a class or subclass feature row, a feat, an option pool's
+  // option and a magic item, a background's `featureActions` and a species'
+  // `traitActions`, each a card the table plays through the spell tools. An
+  // older host drops the fields unread on save, so the editors offer the
+  // "Actions" section only here.
+  featureActions: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak

@@ -5,6 +5,12 @@ import { listHomebrew } from "@/lib/db/homebrew";
 import { workshopClassId } from "@/lib/homebrew/class-data";
 import { resolvePoolGrants, workshopPoolDef } from "@/lib/srd/workshop-pools";
 import { normalizeSpellMech } from "@/lib/homebrew/gear";
+import { authoredActionNamed } from "@/lib/srd/workshop-actions";
+import { actionLevel, actionSpellData, actionSummonSpell, type FeatureAction } from "@/lib/srd/feature-actions";
+import { registerActionSummon, type SummonSpell } from "@/lib/srd/summon-spells";
+import { findSummonForm, summonFormOfStats } from "@/lib/srd/summon-forms";
+import { draftFromData } from "@/lib/bestiary/monster-draft";
+import { describeAction } from "@/lib/srd/feature-action-words";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import { AUTHORED_DOCUMENT, servedSpellRows } from "@/lib/content/spell-overrides";
 import { storedNeeds, storedReading } from "@/lib/content/pack-readings";
@@ -423,7 +429,62 @@ export function findSpellByName(name: string, authors?: string | string[]): Spel
   // The name the table's own language prints a published spell under
   // ("Soins" for Cure Wounds, spell-table-names.ts), on a miss alone.
   const slug = spellSlugNamed(trimmed);
-  return slug ? (allPackSpells().find((entry) => entry.slug === slug) ?? null) : null;
+  const named = slug ? (allPackSpells().find((entry) => entry.slug === slug) ?? null) : null;
+  if (named) {
+    return named;
+  }
+  // A workshop feature's action the table's authors wrote: played by its
+  // name through the spell tools, with the action's own block, cost and
+  // numbers (src/lib/srd/feature-actions.ts). A save refuses an action named
+  // like a spell, so a spell always answers first.
+  const action = authoredActionNamed(trimmed, userIds);
+  return action ? actionSpellEntry(action, userIds) : null;
+}
+
+// What an action's summoning brings at this table: an SRD creature by its
+// stat block, else the creature of that name on one of the table's authors'
+// bestiary shelves (src/lib/db/homebrew.ts tableAuthors, read in that order,
+// as resolveMonster reads a fight's), else the refusal saying why not.
+function summoningAt(summoning: SummonSpell, userIds: readonly string[]): SummonSpell {
+  const wanted = summoning.forms?.[0] ?? "";
+  if (!wanted || findSummonForm(wanted)) {
+    return summoning;
+  }
+  for (const userId of userIds) {
+    const own = listHomebrew(userId, "monster", { archived: true }).find((entry) => textKey(entry.name) === textKey(wanted));
+    if (own) {
+      const draft = draftFromData(own.name, own.data);
+      return { ...summoning, blocks: [summonFormOfStats(draft.name, draft.stats)] };
+    }
+  }
+  return {
+    ...summoning,
+    unavailable: `${summoning.name} summons ${wanted}, and no bestiary of this table's GMs holds a creature of that name (it may have been renamed, deleted, or never brought with the action). Nothing was spent: the GM builds ${wanted} in the workshop's Bestiary, or picks another creature in the action.`,
+  };
+}
+
+// The spell row an action plays as: no school, no class, no components, and
+// the level of the slot it costs (0 for none), so nothing that keys a spell
+// by its school or its class list reads it as one.
+export function actionSpellEntry(action: FeatureAction, userIds: readonly string[] = []): SpellEntry {
+  const summoning = actionSummonSpell(action);
+  if (summoning) {
+    registerActionSummon(summoningAt(summoning, userIds));
+  }
+  return {
+    slug: `action-${textKey(action.name).replace(/\s+/g, "-")}`,
+    name: action.name,
+    source: "homebrew",
+    documentSlug: "homebrew",
+    document: "Homebrew",
+    data: actionSpellData(action, describeAction(action, { strike: false }).join(". ") + "."),
+    level: actionLevel(action),
+    school: "",
+    classes: [],
+    ritual: false,
+    concentration: false,
+    aliases: [],
+  };
 }
 
 // The published spell a table's workshop copy runs as, or null for a
@@ -825,7 +886,9 @@ export function spellDamageFor(input: {
     spell: input.spell,
     mech,
     spellLevel,
-    casterLevel: input.casterLevel,
+    // A workshop feature's action rolls its own dice at every level: one
+    // with no slot is no cantrip, whose dice grow at 5th, 11th and 17th.
+    casterLevel: entry?.data.featureAction === true ? 1 : input.casterLevel,
     slotLevel: input.slotLevel,
     darts: input.darts,
     desc: String(entry?.data.desc ?? authored?.desc ?? ""),

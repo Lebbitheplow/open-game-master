@@ -3417,6 +3417,73 @@ const attractionTables = {};
   }
 }
 
+// A workshop feat with actions and a bonus asked at the roll, held by the
+// lead's fighter in a fight with one goblin (scenario workshop-feature-actions):
+// its actions are Hand cards (src/lib/battlemap/hand-actions.ts).
+const FEATURE_ACTION_TITLE = "Ember Lane";
+const featureActionTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { createHomebrew } = await import("../../src/lib/db/homebrew.ts");
+  const { normalizeHomebrewData } = await import("../../src/lib/homebrew/gear.ts");
+  const featData = normalizeHomebrewData("feat", {
+    desc: "Fire answers you.",
+    prerequisite: "",
+    uses: { count: 2, recharge: "short", action: "bonus", effect: { kind: "none" } },
+    effects: [{ kind: "situational", applies: "attack", amount: "2", when: "you moved 20 feet straight toward the target" }],
+    actions: [
+      {
+        name: "Searing Lash",
+        activation: "bonus",
+        cost: { kind: "use" },
+        range: { kind: "feet", feet: 30 },
+        target: { kind: "creature", count: 1 },
+        steps: [
+          { kind: "save", ability: "dex", dc: { from: "cha" }, onSuccess: "half" },
+          { kind: "damage", dice: "2d6", type: "fire" },
+          { kind: "condition", condition: "prone", rounds: 1 },
+        ],
+      },
+    ],
+  }, "Ember Adept");
+  if (!("data" in featData)) throw new Error(`the ember feat did not normalize: ${featData.error}`);
+  createHomebrew(player.id, { kind: "feat", name: "Ember Adept", data: featData.data });
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(player.id, {
+      title: `${FEATURE_ACTION_TITLE} (${viewport})`,
+      description: "One goblin in a lane of embers.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the lead at the ember lane: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Tamsin Reed", class: "fighter", level: 3, feats: ["Ember Adept"], abilities: { str: 14, dex: 12, con: 12, int: 10, wis: 10, cha: 16 }, equipment: [{ name: "Longsword", qty: 1, equipped: true }] }));
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    if (!started.ok) throw new Error(`the ember lane's fight did not start: ${started.error}`);
+    await keepOpeningRolls(table.id);
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    const [goblin] = encounterRows.listEnemies(encounter.id);
+    for (const token of maps.listTokens(board.id)) {
+      maps.moveToken(token.id, 2, token.refId === goblin.id ? 4 : 2, 0);
+    }
+    const place = encounter.order.findIndex((entry) => entry.characterId === hero.id);
+    if (place < 0) throw new Error("the ember lane's fighter has no place in the order");
+    encounterRows.saveEncounter({ ...encounterRows.getActiveEncounter(table.id), orderReady: true, round: Math.max(1, encounter.round), turnIndex: place, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    featureActionTables[viewport] = { id: table.id, hero: hero.id, goblin: goblin.id };
+  }
+}
+
 // Portent's numbers on a real parked roll: a table the player runs, with the
 // lead's hero a School of Divination wizard holding two numbers.
 const PORTENT_TITLE = "Seer's Table";
@@ -5637,6 +5704,7 @@ const ids = {
   allyTables,
   flashTables,
   touchTables,
+  featureActionTables,
   skippedTables,
   attractionTables,
   portentTables,
@@ -5797,6 +5865,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(allyTables).map(([viewport, table]) => [table.id, `${ALLY_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(flashTables).map(([viewport, table]) => [table.id, `${FLASH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(touchTables).map(([viewport, table]) => [table.id, `${TOUCH_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(featureActionTables).map(([viewport, table]) => [table.id, `${FEATURE_ACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(skippedTables).map(([viewport, table]) => [table.id, `${SKIPPED_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(attractionTables).map(([viewport, table]) => [table.id, `${ATTRACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(portentTables).map(([viewport, table]) => [table.id, `${PORTENT_TITLE} (${viewport})`])),

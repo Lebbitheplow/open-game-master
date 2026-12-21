@@ -36,6 +36,7 @@ import { claimHitRiders } from "@/lib/dm/pc-attack-damage";
 import { applyRiderCondition, clearHitSpent, openCurvingShot, spendOnHit } from "@/lib/dm/pc-attack-riders";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { applySpellHitCondition, spellAttackRider } from "@/lib/dm/spell-attack-riders";
+import { landActionHit } from "@/lib/dm/feature-action-hit";
 import { noteSwing, storeBudget } from "@/lib/dm/turn-budget";
 import { weaponDieOf } from "@/lib/dm/orcish-fury-logic";
 import { openLastHit } from "@/lib/dm/last-hit";
@@ -345,6 +346,8 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   if (spellLine) {
     notes.push(spellLine);
   }
+  // A workshop feature's attack action: its condition and its push or pull.
+  notes.push(...landActionHit(campaign, sheet, record.featureAction ?? record.spell, enemy.id));
   // A magic weapon's dice on a natural 20 (gear-attack.ts).
   const critGear = judged.natural20 && record.critGear?.suffix ? record.critGear : null;
   if (critGear) {
@@ -354,6 +357,12 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
   }
   // Touch of Death, chosen on the card the hit waited on and paid for only
   // now the hit stands. Flat, so a critical does not double it.
+  // A situational bonus the roller said held, to this hit's damage, of its
+  // own type: dice a critical doubles, a number it does not.
+  for (const bonus of record.situationalDamage ?? []) {
+    expression = `${expression}+${bonus.amount}`;
+    notes.push(`+${bonus.amount} damage: ${bonus.when}`);
+  }
   if (record.touchOfDeath && spendFeatureUse(campaign, sheet.id, CHANNEL_DIVINITY, "Channel Divinity: Touch of Death", "player")) {
     expression = `${expression}+${record.touchOfDeath}`;
     riders.push({ dice: "", type: "necrotic", flat: record.touchOfDeath });

@@ -31,7 +31,9 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { SubclassChoiceFields } from "@/app/workshop/homebrew/SubclassChoiceFields";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
-import type { WorkshopUse } from "@/lib/srd/workshop-uses";
+import { FeatureActionsFields } from "@/app/workshop/homebrew/FeatureActionsFields";
+import { workshopCounterPicks } from "@/lib/srd/feature-action-presets";
+import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
 
 // A subclass: its class, its features by level and the always-prepared
@@ -40,7 +42,7 @@ import type { MagicItemEffect } from "@/lib/srd/magic-items";
 // feature borrowed from a published subclass keeps the name the engines run
 // it by, and the row says so.
 
-type FeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[] };
+type FeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[]; actions?: unknown };
 type Flat = { level: number; feature: FeatureRow };
 
 // A row with its uses, or without them once switched off.
@@ -48,6 +50,13 @@ function withUses(feature: FeatureRow, uses: WorkshopUse | undefined): FeatureRo
   const rest = { ...feature };
   delete rest.uses;
   return uses ? { ...rest, uses } : rest;
+}
+
+// A row with its actions, or without them once the last is gone.
+function withActions(feature: FeatureRow, actions: Array<Record<string, unknown>> | undefined): FeatureRow {
+  const rest = { ...feature } as FeatureRow & { actions?: unknown };
+  delete rest.actions;
+  return actions?.length ? ({ ...rest, actions } as FeatureRow) : rest;
 }
 
 // A row with its standing effects, or without them once the last is gone.
@@ -300,6 +309,12 @@ export function ArchetypeFields({
                 <FeatureEffectsFields
                   value={row.feature.effects}
                   onChange={(effects) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withEffects(entry.feature, effects) } : entry)))}
+                />
+                <FeatureActionsFields
+                  value={row.feature.actions}
+                  canSpendUses={Boolean(checkWorkshopUse(row.feature.uses))}
+                  counters={workshopCounterPicks(flat.filter((entry) => entry !== row).map((entry) => ({ name: entry.feature.n, uses: entry.feature.uses })))}
+                  onChange={(actions) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withActions(entry.feature, actions) } : entry)))}
                 />
               </div>
               <button type="button" aria-label={t("Remove feature")} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>

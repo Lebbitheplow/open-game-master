@@ -33,7 +33,7 @@ import { breakConcentration, clearSpellConditionsByName } from "@/lib/dm/concent
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
 import { maximumOf } from "@/lib/dm/heal-spell";
-import { pushTokenAway } from "@/lib/dm/map-tools";
+import { pullTokenToward, pushTokenAway } from "@/lib/dm/map-tools";
 import { spellConditionMeta, type SpellSource } from "@/lib/dm/spell-effects";
 import { untilTurnEnd } from "@/lib/dm/turn-end";
 import type { SpellCondition, SpellMech } from "@/lib/srd/spell-mech-types";
@@ -228,6 +228,20 @@ export type SaveAftermath = {
   sheetsById: Map<string, CharacterSheet>;
 };
 
+// Moves a creature a square at a time, straight away from (a push) or toward
+// (a pull) the one moving it, until it is stopped; the feet it went.
+export function forcedMove(campaign: Campaign, encounterId: string, moverId: string, targetId: string, feet: number, way: "push" | "pull"): number {
+  let moved = 0;
+  for (let step = 0; step < Math.floor(feet / FEET_PER_TILE); step += 1) {
+    const done = way === "push" ? pushTokenAway(campaign, encounterId, moverId, targetId) : pullTokenToward(campaign, encounterId, moverId, targetId);
+    if (!done.moved) {
+      break;
+    }
+    moved += FEET_PER_TILE;
+  }
+  return moved;
+}
+
 // What a failed save leaves beyond damage and the condition. Returns lines
 // for the tool result.
 export function afterEnemySave(input: SaveAftermath): string[] {
@@ -256,6 +270,12 @@ export function afterEnemySave(input: SaveAftermath): string[] {
     }
     if (moved) {
       lines.push(`${standing.displayName} is pushed ${moved} feet away from ${input.caster.name}.`);
+    }
+  }
+  if (riders.pullFeet) {
+    const moved = forcedMove(input.campaign, encounter.id, input.caster.id, standing.id, riders.pullFeet, "pull");
+    if (moved) {
+      lines.push(`${standing.displayName} is pulled ${moved} feet toward ${input.caster.name}.`);
     }
   }
   if (riders.shrinksMaxHp && input.taken > 0) {

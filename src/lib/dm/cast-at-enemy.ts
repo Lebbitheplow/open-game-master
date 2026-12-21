@@ -8,6 +8,8 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { heldActionNamed } from "@/lib/srd/workshop-actions";
+import { heldActionNumbers } from "@/lib/srd";
 import { saveSaid } from "@/lib/roll-parts";
 import { sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { READ_THOUGHTS, isSuggestion, thoughtsReadBy } from "@/lib/dm/read-thoughts";
@@ -140,7 +142,10 @@ export function handleCastAtEnemy(
   // an item paid for, as it runs on (a fighter with a wand or a stored spell).
   // So is a later target of a casting an item made this turn (item-casts.ts).
   const itemPaid = paidByItem(sheet, args.spell ?? "") ?? itemCastOpen(campaign.id, sheet, args.spell ?? "");
-  if (!castsSpells(sheet) && !itemPaid && !grantedCastOf(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)))) {
+  // A workshop feature's action is its holder's to use, caster or not
+  // (src/lib/srd/workshop-actions.ts).
+  const heldAction = heldActionNamed(sheet, args.spell ?? "");
+  if (!castsSpells(sheet) && !itemPaid && !heldAction && !grantedCastOf(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)))) {
     return { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
   }
   // Multiclass: the DC follows the class whose list carries the spell; a
@@ -273,7 +278,7 @@ export function handleCastAtEnemy(
   // What the spell rolls from the slot the caller named; checked here so a
   // cast that could not resolve spends nothing. A spell that deals no damage
   // takes none, whatever dice the caller sends.
-  const named = beam
+  const rolled = beam
     ? { dice: beam, note: `${beam} from the beam`, spellLevel: asKnown?.spellLevel ?? 1 }
     : spellDamageFor({
         spell: args.spell,
@@ -282,6 +287,9 @@ export function handleCastAtEnemy(
         slotLevel: args.level,
         ...(args.darts ? { darts: args.darts } : {}),
       });
+  // An action's damage adds the ability its author picked.
+  const actionDamage = heldAction ? heldActionNumbers(sheet, heldAction.action.name)?.damageBonus : undefined;
+  const named = rolled && actionDamage ? { ...rolled, dice: `${rolled.dice}${actionDamage > 0 ? "+" : ""}${actionDamage}` } : rolled;
   const callerDice = mech?.noDamage ? undefined : args.damage;
   // The spell's own condition wins over the model's guess; the caster
   // chooses among a spell's variants (Blindness/Deafness).

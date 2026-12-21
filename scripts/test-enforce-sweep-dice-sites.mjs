@@ -1044,6 +1044,7 @@ await test("every console form has a row or a reason, and a form with a reason t
 // creature's, an NPC's or the world's.
 const SITES = {
   "app/api/campaigns/[campaignId]/dm/roll-tables/[tableId]/roll/route.ts#POST": "F the GM's roll table",
+  "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/after-roll/route.ts#POST": "D a workshop bonus asked at the roll: its dice added to the parked roll from the after-the-roll card (test-enforce-situational-bonus.mjs)",
   "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/portent/route.ts#POST": "S Portent's number on a parked roll",
   "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/route.ts#POST": "S Roll digitally, a held roll let go (test-enforce-sweep-dice-paths.mjs)",
   "app/api/campaigns/[campaignId]/rolls/route.ts#POST": "S the player's own dice tray",

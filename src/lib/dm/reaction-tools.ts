@@ -51,6 +51,8 @@ import { removeConditions } from "@/lib/dm/condition-logic";
 import { answerKey, answeredBy, attackerFoeId, cutBlow, freshLastHit, heaviestHit, heaviestRaw, hitIdOf, openHitAimed, openHits, plainOfReroll, reactedLate, rerollAttacker, withHitAim, type LastHit, type SwingRecord } from "@/lib/dm/last-hit";
 import type { RollAttacker } from "@/lib/db/rolls";
 import { opportunity, reactionSpell } from "@/lib/dm/reaction-spells";
+import { actionReaction } from "@/lib/dm/feature-action-reaction";
+import { situationalAcAnswer } from "@/lib/dm/situational-ac";
 import { mantleMove } from "@/lib/dm/ar-wbf-bard-mantle";
 import { reactionPatch, settleLastHit } from "@/lib/dm/reaction-refund";
 import { unseenRefusal } from "@/lib/dm/authored-saves";
@@ -688,6 +690,12 @@ function useReaction(
   if (spendsNoReaction(feature)) {
     return lucky({ campaign, turn, sheet, args, sheets, sheetsById, encounter });
   }
+  // A situational bonus to AC the player says holds: no reaction spent
+  // (src/lib/dm/situational-ac.ts).
+  const situational = situationalAcAnswer({ campaign, turn, sheet, args, sheets, sheetsById, encounter });
+  if (situational) {
+    return situational;
+  }
   // A pet's own reaction (the drake's Infused Strikes) is judged by the pet,
   // and leaves its owner's reaction theirs (summon-reactions.ts).
   const pets = petReaction({ campaign, turn, sheet, args, sheets, sheetsById, encounter });
@@ -786,6 +794,11 @@ function useReaction(
   const infused = infusionReaction(ctx);
   if (infused) {
     return infused;
+  }
+  // A workshop feature's reaction action (src/lib/dm/feature-action-reaction.ts).
+  const workshopAction = actionReaction(ctx);
+  if (workshopAction) {
+    return workshopAction;
   }
   // A reaction that is a spell is a cast: the caster must hold it and pay
   // its slot through the one guard (src/lib/dm/cast-guard.ts), which

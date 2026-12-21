@@ -7,6 +7,7 @@ import type { ItemSpell } from "@/lib/srd/item-spells";
 import type { AttunementRule } from "@/lib/srd/magic-items";
 import { WORN_PLACES } from "@/lib/srd/worn-places";
 import type { WhenUsed } from "@/lib/homebrew/when-used";
+import type { FeatureAction } from "@/lib/srd/feature-actions";
 
 export const HOMEBREW_KINDS = [
   "spell",
@@ -53,6 +54,7 @@ export const magicItemEffectSchema = z.discriminatedUnion("kind", [
     proficient: z.boolean().optional(),
     unarmed: z.object({ die: z.string(), damageType: z.string() }).optional(),
   }),
+  z.object({ kind: z.literal("situational"), applies: z.enum(["attack", "damage", "save", "check", "ac"]), amount: z.string(), when: z.string() }),
 ]);
 
 // The same shapes as SrdWeapon and SrdArmor (src/lib/srd/weapons.ts,
@@ -109,6 +111,8 @@ export const gearSnapshotShape = z.object({
   runsAs: z.string().optional(),
   // What it does when used (src/lib/homebrew/when-used.ts).
   whenUsed: z.custom<WhenUsed>().optional(),
+  // Its actions (src/lib/srd/feature-actions.ts).
+  actions: z.custom<FeatureAction[]>().optional(),
 });
 export type HomebrewGearSnapshot = z.infer<typeof gearSnapshotShape>;
 

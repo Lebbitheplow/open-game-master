@@ -6,6 +6,7 @@
 // the quiver is only counted, the maneuver's pool and the smite's slot are
 // only looked at, and the budget is a copy until pc-attack.ts stores it.
 
+import { engineSituational } from "@/lib/dm/situational-auto";
 import { silverTideRider } from "@/lib/dm/genre-cc-a-dark-fantasy";
 import { secondSneakKey } from "@/lib/dm/mt-mr-turn";
 import { luckPointsLeft } from "@/lib/srd/class-resources";
@@ -719,6 +720,21 @@ export function planPcAttack(input: {
   if (tide) {
     profile = { ...profile, damageExpression: `${profile.damageExpression}+${tide.dice}`, riderNotes: [...profile.riderNotes, tide.note] };
   }
+  // A bonus that holds only when something does, on a sheet the storyteller
+  // plays: what the engine can read, it settles (situational-auto.ts).
+  const auto = {
+    attack: engineSituational(sheet, "attack", { encounterId: encounter.id, target: enemy }),
+    damage: engineSituational(sheet, "damage", { encounterId: encounter.id, target: enemy }),
+  };
+  if (auto.attack.notes.length || auto.damage.notes.length) {
+    const extra = [...(auto.damage.flat ? [String(auto.damage.flat)] : []), ...auto.damage.dice];
+    profile = {
+      ...profile,
+      toHit: profile.toHit + auto.attack.flat,
+      ...(extra.length ? { damageExpression: `${profile.damageExpression}+${extra.join("+")}` } : {}),
+      riderNotes: [...profile.riderNotes, ...auto.attack.notes, ...auto.damage.notes],
+    };
+  }
   const situation = attackSituation({
     campaign,
     encounter,
@@ -872,7 +888,7 @@ export function planPcAttack(input: {
     atRange,
     context,
     helped: situation.helped,
-    attackRiders: situation.attackRiders,
+    attackRiders: auto.attack.dice.length ? { ...situation.attackRiders, diceSuffix: `${situation.attackRiders.diceSuffix}+${auto.attack.dice.join("+")}` } : situation.attackRiders,
     sight: situation.sight,
     marks,
     // Skulker: a ranged attack from hiding gives them away only when it

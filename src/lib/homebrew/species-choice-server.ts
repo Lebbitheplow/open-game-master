@@ -9,6 +9,7 @@ import { climbsFrom, flyingSpeedOf, swimsFrom } from "@/lib/battlemap/types";
 import { darkvisionTilesFromText } from "@/lib/battlemap/los";
 import { pcImmunities, pcResistances } from "@/lib/dm/pc-defenses";
 import { normalizeHomebrewData } from "@/lib/homebrew/gear";
+import { actionNameClash, entryActions, summonsNamed } from "@/lib/homebrew/feature-action-data";
 import { readSpeciesVariants, type SpeciesVariantGroup } from "@/lib/content/species-variants";
 import { subclassChoicePickName, type SubclassChoice } from "@/lib/content/subclass-choices";
 import { readSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
@@ -193,10 +194,24 @@ export function normalizeHomebrewForSave(
   data: unknown,
   name: string,
   spellOf?: SpeciesSpellLookup,
+  // The author's own workshop bestiary, by name: what an action that
+  // summons may bring besides an SRD creature. Absent: the names are kept,
+  // and the table refuses one none of its GMs holds.
+  monsterOf?: (name: string) => string | null,
 ): ReturnType<typeof normalizeHomebrewData> {
   const normalized = normalizeHomebrewData(kind, data, name);
   if ("error" in normalized) {
     return normalized;
+  }
+  const unsummonable = monsterOf ? summonsNamed(kind, normalized.data as Record<string, unknown>, monsterOf) : null;
+  if (unsummonable) {
+    return { error: unsummonable };
+  }
+  // An action is played by its name as a spell is (src/lib/content/index.ts):
+  // a name the author's catalog gives a spell would cast that spell.
+  const actionClash = spellOf ? actionNameClash(entryActions(kind, normalized.data as Record<string, unknown>), (spell) => spellOf(spell) !== null) : null;
+  if (actionClash) {
+    return { error: actionClash };
   }
   if (kind === "option_pool") {
     const clash = optionPoolClash(name, normalized.data as unknown as { noun: string; options: Array<{ name: string }> });

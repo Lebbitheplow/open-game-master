@@ -16,6 +16,8 @@ import { checkOptionPool, checkPoolGrants } from "@/lib/homebrew/option-pool-dat
 import { engineFeatNamed } from "@/lib/srd/feat-effects";
 import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
 import { normalizeFeatureEffects } from "@/lib/homebrew/feature-effect-data";
+import { withFeatureActions } from "@/lib/homebrew/feature-action-data";
+import { describeSituational } from "@/lib/srd/situational-bonus";
 import { textKey } from "@/lib/language/text-logic";
 import { engineSpellNamed, spellFlagsOf } from "@/lib/srd/spell-facts";
 import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
@@ -306,7 +308,10 @@ export function normalizeHomebrewData(
   raw: unknown,
   name: string,
 ): Outcome<HomebrewData> {
-  const outcome = normalizeHomebrewKind(kind, raw, name);
+  const normalizedKind = normalizeHomebrewKind(kind, raw, name);
+  // Its features' actions (src/lib/homebrew/feature-action-data.ts), after
+  // the kind's own rows, which keep only the keys they name.
+  const outcome = "data" in normalizedKind ? (withFeatureActions(kind, raw, normalizedKind.data) as Outcome<HomebrewData>) : normalizedKind;
   const copiedFrom = normalizeCopiedFrom(((raw ?? {}) as Raw).copiedFrom);
   // Where it came from rides beside where it was copied from: no engine
   // reads it, and every save and import keeps it (src/lib/provenance).
@@ -522,6 +527,8 @@ export function describeEffect(effect: MagicItemEffect): string {
       return `cannot be ${effect.conditions.join(" or ")}`;
     case "speed":
       return `${effect.mode} speed ${effect.feet === "walk" ? "equal to walking" : `${effect.feet} ft`}`;
+    case "situational":
+      return describeSituational(effect);
     case "weapon_rider":
       return `with ${effect.weapons.join(" or ")}${effect.proficient ? ", proficient" : ""}${effect.unarmed ? `, 1${effect.unarmed.die} ${effect.unarmed.damageType}` : ""}${effect.attack ? `, +${effect.attack} to hit${effect.ranged ? " at range" : ""}` : ""}${effect.damage ? `, +${effect.damage} damage${effect.ranged ? " at range" : ""}` : ""}`;
   }

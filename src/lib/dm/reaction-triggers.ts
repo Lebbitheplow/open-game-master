@@ -10,6 +10,8 @@
 // planCounterReaction) and the authored spends that wait for a trigger
 // (authored-spends.ts). The encounter's view projects the same events
 // (triggerRecords), so the Hand deals a card exactly when this door would take it.
+import { heldActionNamed } from "@/lib/srd/workshop-actions";
+import { actionTriggerSpec } from "@/lib/srd/feature-actions";
 import { getActiveEncounter, listEnemies, orderEntryId, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
@@ -118,8 +120,11 @@ export type TriggerAsk = {
 };
 
 // The spec this reaction answers, or null when it is not trigger-shaped.
-export function triggerSpecOf(ask: Pick<TriggerAsk, "name" | "counterId" | "gateCondition">): TriggerSpec | null {
-  return triggerSpecFor(ask.name, { counterId: ask.counterId, gateCondition: ask.gateCondition });
+// A workshop feature's reaction action answers what its author picked
+// (src/lib/srd/feature-actions.ts actionTriggerSpec), when the reactor holds it.
+export function triggerSpecOf(ask: Pick<TriggerAsk, "name" | "counterId" | "gateCondition"> & { reactor?: CharacterSheet }): TriggerSpec | null {
+  const held = ask.reactor ? heldActionNamed(ask.reactor, ask.name) : null;
+  return triggerSpecFor(ask.name, { counterId: ask.counterId, gateCondition: ask.gateCondition }) ?? (held ? actionTriggerSpec(held.action) : null);
 }
 
 // The open events this reaction answers, latest last.

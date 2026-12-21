@@ -16,6 +16,7 @@ import { zoneKey } from "@/lib/battlemap/zones-spells";
 import { SET_TRAP } from "@/lib/battlemap/zones-gear";
 import type { GameSettings } from "@/lib/schemas/game-settings";
 import { poolPickRenames } from "@/lib/homebrew/option-pool-data";
+import { renameSummoned } from "@/lib/homebrew/feature-action-data";
 
 // A rename in the author's own Homebrew or bestiary, carried to everything
 // that names the entry by its old name (workshop import audit F02).
@@ -251,6 +252,17 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
       db.prepare(`UPDATE homebrew_entries SET data_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(data), nowIso(), other.id);
       carried.entries += 1;
       classesCarried ||= other.kind === "class";
+    }
+  }
+  // A creature the author's own actions summon by its name (src/lib/srd/
+  // feature-actions.ts): they follow it, or the table refuses the summoning.
+  if (before.kind === "monster") {
+    for (const other of listHomebrew(userId, undefined, { archived: true })) {
+      if (other.kind === "monster") continue;
+      const data = structuredClone(other.data) as Record<string, unknown>;
+      if (!renameSummoned(other.kind, data, from, to)) continue;
+      db.prepare(`UPDATE homebrew_entries SET data_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(data), nowIso(), other.id);
+      carried.entries += 1;
     }
   }
   // The other authors of a table the author runs whose classes and

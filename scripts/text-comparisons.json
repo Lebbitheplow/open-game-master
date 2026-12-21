@@ -256,7 +256,7 @@
     "lib/srd/workshop-uses.ts#str-eq": [["key",2,"the rest letter of ODM's own workshop counter id (engine vocabulary)"]],
     "app/home/types.ts#str-key": [["key",1,"a campaign's status (lobby, active, ended) to the word its badge says"]],
     "lib/srd/workshop-uses.ts#str-key": [["key",1,"the letter each effect kind takes in ODM's own workshop counter id (engine vocabulary)"]],
-    "lib/db/table-uses.ts#str-case": [["key",5,"a workshop entry's kind, the homebrew schema's own enum"],["key",5,"a workshop entry's kind for its features' standing effects, the homebrew schema's own enum"],["key",5,"a workshop entry's kind for whose its features are, the homebrew schema's own enum"]],
+    "lib/db/table-uses.ts#str-case": [["key",5,"a workshop entry's kind, the homebrew schema's own enum"],["key",5,"a workshop entry's kind for its features' standing effects, the homebrew schema's own enum"],["key",5,"a workshop entry's kind for whose its features are, the homebrew schema's own enum"],["key",6,"a workshop entry's kind for its features' actions, the homebrew schema's own enum"]],
     "lib/hidden-names-logic.ts#str-list": [["key",1,"the kinds of what a roll was made with whose key is one of a closed list of the engine's own ids (an ability, a skill, what nobody named): the engine's vocabulary"],["key",1,"the ids of the check sentences that open with what they name, among the ids of the engine's own sentences: never words a person wrote"],["key",1,"the thirteen damage types (src/lib/dm/damage-logic.ts DAMAGE_TYPES), which a die's kind of harm is left as it is where it is one of: the engine's vocabulary"]],
     "lib/hidden-names-logic.ts#str-eq": [["key",20,"the field that lists whom a roll is against and a target's kind (src/lib/roll-parts.ts RollTarget: an object's, and someone of the story's, whose name is read as text), the fields that hold a saving throw's and a check's own words with the fields in them by their names (RollSave and RollCheck who and of, which name a creature; say, an id left as it is, and the check's field told from the save's by its name; from, read as text), and the fields of a roll's parts that hold the engine's own ids, by their names and their two aims (aim, notes, used, from, key, kind), which are left as they are, a condition's kind among them, whose name is the engine's own word wherever it has a key: the engine's own vocabulary. An object's name is a person's words and keeps its place, a creature kept from the table is replaced whole"],["key",2,"a key made from a name, left out of what a seat is sent where it names a hidden creature: the key the replacement left as it was told from one it rewrote, and the field that is the key told from the others, both ids and field names of a roll's parts, never words a person wrote"],["key",1,"the kind of what a roll used, told as a carried action from every other: the one kind whose key is still read once the name beside it is replaced, an id of a roll's parts and never words a person wrote"],["key",5,"the field that holds the words of a die that is no save and no check (src/lib/roll-parts.ts RollDie), told from a save's and a check's by its name, and the two fields of it that hold the engine's own values (its dice, and a kind of harm that is one of the thirteen): field names of a roll's parts, never words a person wrote"],["key",7,"the field that holds what a roll nobody made threw (src/lib/roll-parts.ts RollThrown), told from a save's, a check's and a die's by its name, where its own dice and kind of harm are left as a die's are, where a kind of harm in other words is read as text after the dice, and where what it names opens its sentence; and the two fields that say what kind of thing a record is and what a source is (kind, hazard), told by their names: field names of a roll's parts and of a roll's source, never words a person wrote"],["key",1,"the field that holds what a roll used, told from the others where it stands beside a die's words and is a second thing the die's sentence names: a field's name of a roll's parts, never words a person wrote"],["key",2,"the field that holds the dice a die says after its sentence (src/lib/roll-parts.ts RollDie plus), told by its name and its roll's field by its own: the engine's own ids, dice and numbers, left as they are, and never words a person wrote"],["key",5,"a roll's own two fields that say a creature by id, told by their names (attacker, targetEnemyId) and the field of the roller that is its id, and the roller a roll's words name told as the one in front of the card by its id and its kind together: field names and ids of a roll, never words a person wrote"]],
     "lib/roll-words.ts#toLocaleUpperCase": [["display",1,"the capital a creature kept from the table takes where its words open a save's or a check's sentence (\"Someone unseen: DEX save ...\"): the engine's own words in the reader's language, shown and never compared"]],
@@ -1348,7 +1348,7 @@
     "lib/battlemap/hand-options.ts#re-word": [["english-source",1,"the engine's own \"Maneuver:\" feature prefix (written by the builder)"]],
     "lib/battlemap/hand-options.ts#toLowerCase": [["key",1,"resource variant from an SRD option name (a tool argument)"]],
     "lib/battlemap/hand-play.ts#re-word": [["english-source",3,"the action line the hand itself writes (\"I attack X with ...\"), read back by the hand"]],
-    "lib/battlemap/hand-play.ts#str-eq": [["english-source",8,"the engine's own weapon name (\"Unarmed strike\"), \"Escape: \" prefix, \"@\" readied marker, spell resource label and SRD feature names"]],
+    "lib/battlemap/hand-play.ts#str-eq": [["english-source",9,"the engine's own weapon name (\"Unarmed strike\"), \"Escape: \" prefix, \"@\" readied marker, spell resource label and SRD feature names"]],
     "lib/battlemap/hand-play.ts#str-includes": [["english-source",2,"reference: SRD weapon properties (fixed vocabulary of the SRD rows and the workshop's property picker)"]],
     "lib/battlemap/hand-play.ts#str-key": [["key",1,"bonus attack ids"],["key",1,"a save ability's engine code to the abbreviation the catalogs key"]],
     "lib/battlemap/hand-react.ts#re-word": [["english-source",1,"the engine's own \"Maneuver:\" feature prefix and reaction amounts"]],
@@ -1465,8 +1465,11 @@
     "lib/bestiary/index.ts#str-key": [["english-source",1,"the section prefix ODM itself writes on the bundled creature table's lines (scripts/generate-srd-creatures.mjs)"]],
     "lib/bestiary/index.ts#toLowerCase": [["key",1,"slug from a monster name"]],
     "lib/bestiary/kit.ts#str-list": [["key",3,"damage types, conditions and movement modes (engine vocabulary)"]],
+    "lib/srd/summon-forms.ts#re-word": [["key",1,"a workshop block's one speed line, as src/lib/bestiary/kit.ts formatSpeed writes it (\"30, fly 60\"), read by the movement modes kit.ts itself names: the engine's vocabulary, never a person's words"]],
     "lib/bestiary/kit.ts#toLowerCase": [["key",1,"damage types, conditions and movement modes (engine vocabulary)"]],
     "lib/bestiary/monster-draft.ts#str-list": [["key",2,"creature sizes and senses (fixed choice)"]],
+    "app/workshop/bestiary/FeatureKitPicker.tsx#str-list": [["key",1,"the homebrew kinds whose entries can carry feature actions (src/lib/schemas/homebrew.ts HOMEBREW_KINDS)"]],
+    "lib/bestiary/feature-kit.ts#re-word": [["key",1,"the \"Action:\" opening of the trait lines this module itself writes for a feature's action, read back to refresh them"]],
     "lib/bestiary/monster-draft.ts#toLowerCase": [["key",4,"sizes, skill names and environment tags in an authored block"],["key",1,"a subtype's tags in an authored block"]],
     "lib/bestiary/pack-corrections.ts#[a-z]": [["english-source",1,"a document's shortened save and duration (Open5e rows: \"DC 13 Con save\", \"for 1 min\"), spelled out when a pack row is read"],["english-source",1,"Tome of Beasts 3's bracketed saves (Open5e rows: \"(DC 16 Con half)\"), spelled out when a pack row is read"]],
     "lib/bestiary/pack-corrections.ts#re-word": [["english-source",2,"a document's shortened save and duration (Open5e rows: \"DC 13 Con save\", \"for 1 min\"), spelled out when a pack row is read"],["english-source",7,"Tome of Beasts 3's bracketed saves (Open5e rows: \"(DC 16 Con half)\"), spelled out when a pack row is read"]],
@@ -2588,7 +2591,7 @@
     "lib/homebrew/gear.ts#toUpperCase": [["display",2,"ability abbreviation shown"]],
     "lib/homebrew/hazard-data.ts#str-key": [["key",1,"hazard kinds"]],
     "lib/homebrew/hazard-data.ts#toLowerCase": [["key",1,"mechanics words written in lower case (condition, damage type)"]],
-    "lib/homebrew/item-data.ts#str-case": [["key",3,"item kinds, categories, properties, rarities, abilities and effect kinds (the workshop's pickers)"]],
+    "lib/homebrew/item-data.ts#str-case": [["key",3,"item kinds, categories, properties, rarities, abilities and effect kinds (the workshop's pickers)"],["key",1,"the situational effect kind, the MagicItemEffect vocabulary"]],
     "lib/homebrew/item-data.ts#str-eq": [["key",1,"a speed equal to walking, the effect's own value (engine vocabulary)"]],
     "lib/homebrew/item-data.ts#str-list": [["key",9,"item kinds, categories, properties, rarities, abilities and effect kinds (the workshop's pickers)"]],
     "lib/homebrew/item-data.ts#toLowerCase": [["key",2,"weapon properties and damage types"]],
@@ -4185,13 +4188,7 @@
         "hero tips key lookup"
       ]
     ],
-    "app/workshop/homebrew/ItemEffectFields.tsx#str-key": [
-      [
-        "key",
-        1,
-        "item effect fields key lookup"
-      ]
-    ],
+    "app/workshop/homebrew/ItemEffectFields.tsx#str-key": [["key",1,"item effect fields key lookup"],["key",1,"a situational bonus's label by its applies pick"]],
     "components/DeviceSettings.tsx#str-key": [
       [
         "key",
@@ -4550,6 +4547,25 @@
     "lib/entry-export/fivetools-export-logic.ts#str-key": [["english-source",8,"the workshop's stored SRD 5.1 English (damage types, schools, rarities, conditions, languages, casting-time, range and duration words, a book's attack and save lines) read to write another tool's file format, whose own vocabulary is that English"]],
     "lib/entry-export/foundry-common-logic.ts#str-key": [["english-source",1,"the workshop's stored SRD 5.1 English (damage types, schools, rarities, conditions, languages, casting-time, range and duration words, a book's attack and save lines) read to write another tool's file format, whose own vocabulary is that English"]],
     "lib/entry-export/foundry-actor-logic.ts#str-key": [["english-source",3,"the workshop's stored SRD 5.1 English (damage types, schools, rarities, conditions, languages, casting-time, range and duration words, a book's attack and save lines) read to write another tool's file format, whose own vocabulary is that English"]],
-    "lib/entry-export/foundry-item-logic.ts#str-key": [["english-source",5,"the workshop's stored SRD 5.1 English (damage types, schools, rarities, conditions, languages, casting-time, range and duration words, a book's attack and save lines) read to write another tool's file format, whose own vocabulary is that English"]]
+    "lib/entry-export/foundry-item-logic.ts#str-key": [["english-source",5,"the workshop's stored SRD 5.1 English (damage types, schools, rarities, conditions, languages, casting-time, range and duration words, a book's attack and save lines) read to write another tool's file format, whose own vocabulary is that English"]],
+    "app/workshop/homebrew/ActionStepFields.tsx#toLowerCase": [["key",2,"a dice expression the author typed, folded as the dice engine reads it"]],
+    "app/workshop/homebrew/ActionStepFields.tsx#toUpperCase": [["display",1,"a damage type's word with its first letter up, as the picker's other labels start"]],
+    "lib/battlemap/hand-actions.ts#toUpperCase": [["display",1,"a save ability's id for the card's label"]],
+    "lib/dm/feature-action-reaction.ts#toLowerCase": [["key",1,"the readied mark, ODM's own condition token"]],
+    "lib/srd/feature-action-words.ts#toLowerCase": [["display",2,"an action's own first lines lowered inside the storyteller's summary"]],
+    "lib/srd/feature-actions.ts#toLowerCase": [["key",1,"a dice expression folded as the dice engine reads it"]],
+    "lib/srd/situational-bonus.ts#toLowerCase": [["key",1,"a bonus's amount folded as the dice engine reads it"]],
+    "lib/srd/situational-bonus.ts#[a-z]": [["key",1,"a bonus's key slugged from its source's words"]],
+    "lib/srd/feature-actions.ts#str-list": [["key",7,"an action's picks, its own enums (abilities, activations, damage types, conditions, shapes)"]],
+    "lib/srd/feature-actions.ts#str-eq": [["key",8,"an action's own stored picks and step kinds"]],
+    "lib/srd/feature-actions.ts#str-case": [["key",13,"an action's own step kinds, activations, costs and targets"]],
+    "lib/srd/situational-bonus.ts#str-list": [["key",2,"a bonus's picks, its own enums"]],
+    "lib/battlemap/hand-actions.ts#re-word": [["key",1,"a card id slugged from an action's name key"]],
+    "app/workshop/homebrew/ActionStepFields.tsx#str-eq": [["key",7,"a step's own stored picks"]],
+    "app/workshop/homebrew/ActionFields.tsx#str-list": [["key",1,"the roll step kinds"]],
+    "app/workshop/homebrew/ActionFields.tsx#str-eq": [["key",10,"an action's own stored picks"]],
+    "lib/srd/feature-actions.ts#str-key": [["key",1,"a trigger's row by its own id"]],
+    "app/workshop/homebrew/ActionStepFields.tsx#str-key": [["key",1,"an ability's label by its id"]],
+    "lib/srd/feature-action-presets.ts#str-key": [["key",1,"a preset by its own id"]]
   }
 }

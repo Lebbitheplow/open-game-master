@@ -3,6 +3,7 @@ import { createHomebrew, listHomebrew, markHomebrewEditor } from "@/lib/db/homeb
 import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
 import { getUserById } from "@/lib/db/users";
 import { normalizeHomebrewForSave } from "@/lib/homebrew/species-choice-server";
+import { findHomebrewMonster } from "@/lib/bestiary/homebrew-monsters";
 import { spellFactsFor } from "@/lib/characters/catalog";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
 import { serverPublishedNameProblem } from "@/lib/homebrew/published-names-server";
@@ -83,7 +84,7 @@ export async function POST(request: Request) {
     parsed.data.data.pictures = own.length ? Object.fromEntries(own) : undefined;
   }
   const shelf = shelfOwnerFor(new URL(request.url).searchParams.get("workshop"), user.id);
-  const normalized = normalizeHomebrewForSave(parsed.data.kind, parsed.data.data, parsed.data.name, (spell) => spellFactsFor(spell, shelf));
+  const normalized = normalizeHomebrewForSave(parsed.data.kind, parsed.data.data, parsed.data.name, (spell) => spellFactsFor(spell, shelf), (name) => findHomebrewMonster(shelf, name)?.draft.name ?? null);
   if ("error" in normalized) {
     return Response.json({ error: normalized.error }, { status: 400 });
   }

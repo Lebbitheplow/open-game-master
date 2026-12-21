@@ -8,6 +8,7 @@
 // Split out of cast-tools.ts, which re-exports it. Imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { recordCast } from "@/lib/dm/last-save";
 import { shareSpell } from "@/lib/dm/pet-command";
 import { rollOwnDice } from "@/lib/dm/character-roll";
@@ -150,7 +151,8 @@ export function handleCastBuff(
   // A species' or feat's own spell (a duergar's Enlarge/Reduce, a tiefling
   // fighter's Darkness) needs none either: cast-rules.ts judges its use.
   const grantedSpell = grantedCastOf(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign)));
-  if (!castsSpells(sheet) && !grantedSpell && !paidByItem(sheet, args.spell ?? "") && !itemCastOpen(campaign.id, sheet, args.spell ?? "")) {
+  // And a workshop feature's action is its holder's (src/lib/srd/workshop-actions.ts).
+  if (!castsSpells(sheet) && !grantedSpell && !heldActionNamed(sheet, args.spell ?? "") && !paidByItem(sheet, args.spell ?? "") && !itemCastOpen(campaign.id, sheet, args.spell ?? "")) {
     // Second Wind sent here is the fighter's own feature (sheet-name-logic.ts).
     const elsewhere = castElsewhere(sheet, args.spell ?? "", spellFactsFor(args.spell ?? "", spellAuthorsFor(campaign))?.name ?? null);
     if (elsewhere) {
