@@ -161,7 +161,9 @@ export function PdfReview({
       ) : null}
       {!review.modelUsed && !review.modelNote ? (
         <p className="mt-2 text-xs text-stone-400">
-          {t("Read from the book's layout. With a story model set up, an import also finds the book's people, places, factions, treasure, fights and how they tie together.")}
+          {review.format
+            ? t("Read from the file's headings, tables and stat blocks. With a story model set up, an import also finds its people, places, factions, treasure, fights and how they tie together.")
+            : t("Read from the book's layout. With a story model set up, an import also finds the book's people, places, factions, treasure, fights and how they tie together.")}
         </p>
       ) : null}
 
@@ -219,7 +221,11 @@ export function PdfReview({
       </div>
 
       <p className="mt-3 text-xs text-stone-500">
-        {t("For your own table. A workshop imported from a book cannot become a world pack or be installed for others: its words and pictures belong to the book's publisher.")}
+        {review.format
+          ? licence === "unknown"
+            ? t("For your own table until you say whose words these are: it cannot become a world pack or be installed for others.")
+            : t("Each creature and entry is marked with the licence you picked, and the workshop can be shared.")
+          : t("For your own table. A workshop imported from a book cannot become a world pack or be installed for others: its words and pictures belong to the book's publisher.")}
       </p>
       {error ? (
         <p role="alert" className="motion-shake mt-2 text-sm text-red-300">

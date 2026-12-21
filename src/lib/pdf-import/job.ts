@@ -117,6 +117,9 @@ async function runImport(id: string): Promise<void> {
       draft = await buildDraftFromBlocksSliced(documentBlocks(laid), { fileName: item.fileName, title: item.title, outline: [], loreFloor: DOCUMENT_LORE_FLOOR });
       draft.format = format;
       draft.licence = "unknown";
+      // Notes that print no stat block say nothing of a system; they are
+      // read as 5e, and the review says nothing about it.
+      if (draft.system === "unknown") draft.system = "5e";
     } else {
       setImportState(id, { step: "Reading the book's layout", done: 0, total: 0 });
       const pages = readPages(id);

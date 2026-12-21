@@ -151,7 +151,8 @@ export default {
     const review = page.locator('[data-testid="pdf-review"]');
     await eventually(() => review.isVisible(), { timeoutMs: 60_000, label: "the notes' review" });
     check(/Whose words are these/.test((await review.textContent()) ?? ""), "the review does not ask whose words they are");
-    check(/River finds/.test((await review.textContent()) ?? ""), "the notes' table was not found");
+    check(/1 Roll table/.test((await review.textContent()) ?? ""), "the notes' table was not found");
+    check(!/book's publisher/.test((await review.textContent()) ?? ""), "the notes' review talks of a book's publisher");
     await untilStill(page);
     await t.shot("notes-review");
     await t.tap(review.getByRole("button", { name: /^Discard/ }).first()).catch(() => {});
