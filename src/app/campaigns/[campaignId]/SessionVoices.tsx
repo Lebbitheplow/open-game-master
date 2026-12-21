@@ -163,7 +163,7 @@ export function SessionVoices({
       ) : null}
       {waiting ? (
         <div className="reveal flex flex-wrap items-center gap-2 border-t border-stone-800 pt-2">
-          <p className="min-w-0 flex-1 text-xs leading-5 text-stone-400">
+          <p className="min-w-0 flex-1 basis-56 text-xs leading-5 text-stone-400">
             {t("Name the last voices and the story gets written. Or write it now: their lines keep Speaker 1, Speaker 2, and you can name them later.")}
           </p>
           <button type="button" disabled={busy} onClick={() => void writeWithout()} className={cn(ui.btnSecondary, "h-10")}>
@@ -222,7 +222,7 @@ export function VoicePrintCard({ campaignId }: { campaignId: string }) {
         </p>
       ) : (
         <div className="flex flex-wrap items-center gap-2">
-          <p className="min-w-0 flex-1 text-xs leading-5 text-stone-500">
+          <p className="min-w-0 flex-1 basis-56 text-xs leading-5 text-stone-500">
             {sessions === 1
               ? t("This table recognises your voice in recordings of its sessions, learnt from the one where the GM named you. It keeps numbers a speaker model gives, never a recording.")
               : t("This table recognises your voice in recordings of its sessions, learnt from {count} where the GM named you. It keeps numbers a speaker model gives, never a recording.", { count: sessions })}

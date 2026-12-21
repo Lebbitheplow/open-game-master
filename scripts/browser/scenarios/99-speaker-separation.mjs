@@ -48,12 +48,19 @@ export default {
     check(breathing > 0, "the playing voice's dot moves");
     await t.tap(stop);
 
-    // One tap confirms the guess.
+    // One tap confirms the guess. The pop is short, so a slow run can find it
+    // already over: its start is caught as it happens as well.
+    await rows.nth(0).evaluate((row) => {
+      row.addEventListener("animationstart", (event) => {
+        if (event.target instanceof Element && event.target.closest(".reveal-pop")) row.dataset.popped = "1";
+      });
+    });
     await t.tap(rows.nth(0).getByRole("button", { name: "That's right" }));
     const named = rows.nth(0).getByText("Named");
     await eventually(() => named.count(), { label: "the first voice named" });
     const pops = await rows.nth(0).locator(".reveal-pop").evaluate((chipEl) => chipEl.getAnimations().length);
-    check(pops > 0, "the named mark animates in");
+    const popped = (await rows.nth(0).getAttribute("data-popped")) === "1";
+    check(pops > 0 || popped, "the named mark animates in");
     // The second is the GM, picked from the list.
     await rows.nth(1).getByRole("combobox", { name: "Who is Speaker 2?" }).selectOption({ label: "GM" });
     await eventually(async () => /Say who one voice is and the story gets written/.test(await dialog.textContent()), { label: "one voice left to name" });
