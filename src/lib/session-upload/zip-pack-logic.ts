@@ -18,8 +18,8 @@ export type PackSegment =
 
 export type PackLayout = { names: string[]; segments: PackSegment[]; size: number; offsets: number[] };
 
-// Archives this server builds stay under the 4 GB a plain zip addresses.
-export const PACK_MAX_BYTES = 0xffff_ffff - 1;
+// The upload's own limit (2 GB) keeps every offset within the 4 GB a plain
+// zip addresses, so no ZIP64 record is written.
 
 const LOCAL = 0x04034b50;
 const DESCRIPTOR = 0x08074b50;
