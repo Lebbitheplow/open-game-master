@@ -119,6 +119,11 @@ export function ChoiceOptionList({
               className={cn("live-in flex items-start gap-1 rounded-lg transition-shadow", dragging === index && "opacity-60", over === index && dragging !== index && "ring-1 ring-amber-400/60")}
               {...rowAttr(String(option.id ?? ""))}
             >
+              <div className="min-w-0 grow">
+                <MechGroup title={optionName} summary={summary(option)} open={fresh === option.id}>
+                  {renderFields(option, (next) => putOptions(options.map((entry, at) => (at === index ? next : entry))))}
+                </MechGroup>
+              </div>
               <button
                 type="button"
                 aria-label={t("Move {name}: drag it, or press the up and down arrows", { name: optionName })}
@@ -139,11 +144,6 @@ export function ChoiceOptionList({
               >
                 <GripVertical className="size-4" />
               </button>
-              <div className="min-w-0 grow">
-                <MechGroup title={optionName} summary={summary(option)} open={fresh === option.id}>
-                  {renderFields(option, (next) => putOptions(options.map((entry, at) => (at === index ? next : entry))))}
-                </MechGroup>
-              </div>
               <button
                 type="button"
                 aria-label={t("Move {name} up", { name: optionName })}

@@ -236,18 +236,15 @@ export type RegisteredPoolGrant = PoolGrantOwner & { kind: PoolKind; opener: str
 
 const POOLS = new Map<string, PoolDef>();
 const GRANTS = new Map<string, RegisteredPoolGrant>();
-let version = 0;
 
 // Every pool and grant forgotten: the server's, before it registers what it keeps.
 export function clearWorkshopPools(): void {
   POOLS.clear();
   GRANTS.clear();
-  version += 1;
 }
 
 export function registerWorkshopPool(def: PoolDef): void {
   POOLS.set(def.id, def);
-  version += 1;
 }
 
 // A class's or a subclass's grants, each with its pool. Registered again on
@@ -266,7 +263,6 @@ export function registerPoolGrants(owner: PoolGrantOwner, grants: readonly Resol
       swap: grant.swap === true,
     });
   }
-  version += 1;
 }
 
 export function workshopPoolOf(kind: string): PoolDef | null {
@@ -285,9 +281,4 @@ export function taughtPoolKinds(): PoolKind[] {
 
 export function workshopPoolGrants(): RegisteredPoolGrant[] {
   return [...GRANTS.values()];
-}
-
-// Bumped by every change, for a reader that keeps a derived table.
-export function workshopPoolsVersion(): number {
-  return version;
 }
