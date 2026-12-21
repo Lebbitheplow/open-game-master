@@ -561,6 +561,12 @@ export const SERVER_FEATURES = {
   // /api/admin/kokoro. An older host refuses the provider and answers the
   // download with a 404, so the app leaves the choice out there.
   builtinKokoro: true,
+  // Add a session (/api/campaigns/[id]/session-uploads, src/lib/session-upload):
+  // a session played elsewhere recorded in the page, uploaded or pasted,
+  // transcribed and written into the story in the background. An older
+  // host has no such route, so the table leaves the button and the "Add
+  // your first session" empty state out there.
+  sessionUpload: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
