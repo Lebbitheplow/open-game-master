@@ -108,6 +108,7 @@ export default {
       await dialog.locator('input[type="file"]').setInputFiles({ name: "friday.zip", mimeType: "application/zip", buffer: bytes });
       const who = dialog.getByRole("heading", { name: "Who is who" });
       await eventually(() => who.count(), { timeoutMs: 60_000, label: "who is who for the zip's tracks" });
+      await untilStill(page);
       await t.shot("who-is-who");
       const ned = dialog.getByRole("combobox", { name: /Who is uncle ned/ });
       await ned.selectOption({ label: "A guest" });
