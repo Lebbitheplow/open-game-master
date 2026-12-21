@@ -84,7 +84,9 @@ export default {
     await untilStill(page);
     await t.shot("file-import-bundle-preview");
     await t.tap(confirm);
-    await eventually(async () => /\/workshop\/[^/?]+/.test(page.url()) || (await page.locator('[data-testid="bundle-import"]').count()) === 0, { timeoutMs: 30_000, label: "the new workshop" });
+    // The apps route by their own address: the new workshop is known by
+    // its title, on the website by its address too.
+    await eventually(async () => /\/workshop\/[^/?]+/.test(page.url()) || (await page.getByRole("heading", { name: /Tales of the Mire/i }).locator("visible=true").count()) > 0, { timeoutMs: 30_000, label: "the new workshop" });
     await eventually(async () => {
       const response = await api.get(`${base}/api/homebrew`);
       const entries = (await response.json()).entries ?? [];
