@@ -11,10 +11,10 @@ const words = (value: unknown) => (typeof value === "string" ? value : "");
 
 export function versionSummary(kind: string, data: Record<string, unknown>): string {
   if (kind === "encounter") {
-    const enemies = Array.isArray(data.enemies) ? (data.enemies as Array<{ name?: unknown; count?: unknown }>) : [];
+    const enemies = Array.isArray(data.enemies) ? (data.enemies as Array<{ monster?: unknown; count?: unknown }>) : [];
     const roster = enemies
       .slice(0, 4)
-      .map((enemy) => `${typeof enemy.count === "number" && enemy.count > 1 ? `${enemy.count} ` : ""}${words(enemy.name)}`)
+      .map((enemy) => `${typeof enemy.count === "number" && enemy.count > 1 ? `${enemy.count} ` : ""}${words(enemy.monster).replace(/-/g, " ")}`)
       .filter((line) => line.trim())
       .join(", ");
     return roster ? `${roster}${enemies.length > 4 ? ", ..." : ""}` : clip(words(data.notes), 80) || "No creatures";
