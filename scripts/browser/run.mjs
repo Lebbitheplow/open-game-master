@@ -77,6 +77,8 @@ if (base) {
       ...process.env,
       CONTENT_DB_PATH: process.env.CONTENT_DB_PATH ?? path.join(tree, "data", "content", "open5e.sqlite"),
       ODM_ENV_FILE: noEnvFile(path.join(outDir, "world.sqlite")),
+      // The seed's fights, as the server's (lib.mjs startServer).
+      ENEMY_HIT_POINTS: "average",
     },
   });
   if (seeded.status !== 0) {

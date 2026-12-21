@@ -6,6 +6,7 @@ import { normalizeCreatureType } from "@/lib/bestiary/creature-type";
 import type { AttackAlternative, OnHitRider, TypedDice } from "@/lib/bestiary/attack-text";
 import { multiattackOf, parseMultiattackCount, type RoutineStep } from "@/lib/bestiary/multiattack-text";
 import { asNumber, asString, formatSpeed, lairOptionsOf, parseBlockExtras, sizeOf, subtypeOf } from "@/lib/bestiary/block-fields";
+import { hitDiceText, readHitDice } from "@/lib/bestiary/hit-points-logic";
 import { parseAttack } from "@/lib/bestiary/attack-parse";
 import {
   ENGINE_TRAIT_NAMES,
@@ -70,6 +71,11 @@ export type EnemySaveMods = Record<SaveAbility, number>;
 export type EnemyStats = {
   ac: number;
   maxHp: number;
+  // The dice the book prints beside the hit points ("2d6", "17d10+55"), which
+  // each copy rolls when it enters a fight (hit-points-logic.ts). Absent on
+  // the bundled SRD table's blocks, monsters made by hand and old snapshots,
+  // whose dice are worked out from their size.
+  hitDice?: string;
   dexMod: number;
   // Saving-throw modifiers per ability. Optional: stat_json rows snapshotted
   // before this field existed lack it; saveModFor() covers the fallback.
@@ -382,9 +388,12 @@ export function parseMonster(raw: Record<string, unknown>, crFromRow: number): E
     ),
   ) as EnemySaveMods;
 
+  const hitDice = readHitDice(data.hit_dice);
+
   return {
     ac: asNumber(data.armor_class) ?? 12,
     maxHp: Math.max(1, asNumber(data.hit_points) ?? 10),
+    ...(hitDice ? { hitDice: hitDiceText(hitDice) } : {}),
     dexMod: Math.floor((dexterity - 10) / 2),
     saveMods,
     speed: formatSpeed(data.speed),

@@ -1,6 +1,7 @@
 import { isValidExpression } from "@/lib/dice";
 import { xpForCr } from "@/lib/srd/encounter-math";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
+import { hitDiceText, readHitDice } from "@/lib/bestiary/hit-points-logic";
 import { crLabel, deriveCr, expectedFor, type DerivedCr } from "@/lib/bestiary/derive-cr";
 import { creatureTypeOf, normalizeCreatureType } from "@/lib/bestiary/creature-type";
 import { normalizePrintedBlock } from "@/lib/bestiary/printed-block";
@@ -186,9 +187,15 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
   // Rows stored before the field existed read as monstrosity, the plate
   // that claims the least, until somebody picks.
   const type = normalizeCreatureType(source.type) ?? "monstrosity";
+  const hitDice = readHitDice(source.hitDice);
   const stats: EnemyStats = {
     ac: clamp(source.ac, 1, 30, 12),
     maxHp: clamp(source.maxHp, 1, 2000, 10),
+    // The dice the creature it started from prints (hit-points-logic.ts).
+    // The form has no field for them: a monster made from nothing has none
+    // and rolls its size's die, and one whose hit points were changed keeps
+    // them as the average of what its dice roll.
+    ...(hitDice ? { hitDice: hitDiceText(hitDice) } : {}),
     dexMod: clamp(source.dexMod, -5, 10, 0),
     saveMods: normalizeSaves(source.saveMods),
     speed: text(source.speed, 120) || "30",
