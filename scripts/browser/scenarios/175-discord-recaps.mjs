@@ -20,8 +20,14 @@ const discordRecaps = {
     const { page, root, ids, base, viewport, app } = t;
     const tables = ids.discordRecaps[viewport];
     const reader = page.getByRole("dialog").filter({ hasText: "Where we left off" }).locator("visible=true").first();
+    // The table, then the banner's Recap button, as the GM opens it between
+    // sessions. (Landing on ?recap=1 opens it too, but the harness's settle
+    // step closes any dialog open at load with Escape.)
     const openRecap = async (table) => {
-      await t.open(`/campaigns/${table.id}?recap=1`);
+      await t.open(`/campaigns/${table.id}`);
+      const door = page.locator(`${root}[data-session-recap-open]`).locator("visible=true").first();
+      await eventually(() => door.count(), { timeoutMs: 30_000, label: `the Recap button at ${table.title}` });
+      await t.tap(door);
       await eventually(() => reader.count(), { timeoutMs: 30_000, label: `the recap of ${table.title}` });
     };
 
@@ -87,6 +93,14 @@ const discordRecaps = {
     await eventually(() => reader.count().then((count) => count === 0), { label: "the recap closing for the settings" });
     const row = page.locator(`${root}[data-settings-row="discord"]`).locator("visible=true").first();
     await eventually(() => row.count(), { timeoutMs: 20_000, label: "the Discord row in the campaign's settings" });
+    // The door lands on the row itself, not the top of the settings.
+    await eventually(
+      () => row.evaluate((element) => {
+        const box = element.getBoundingClientRect();
+        return box.top >= 0 && box.top < window.innerHeight - 40;
+      }),
+      { timeoutMs: 15_000, label: "the Discord row scrolled into view by the door" },
+    );
     const rowWords = (await row.textContent()) ?? "";
     check(/Post recaps to Discord/.test(rowWords), "the row's label");
     check(/Not working/.test(rowWords), "the row says the webhook is not working");
