@@ -226,7 +226,7 @@ export function ExportDialog({
               onChange={setCopy}
               options={[
                 { value: "player", label: t("Players' copy") },
-                { value: "gm", label: t("GM copy, with secrets") },
+                { value: "gm", label: t("GM copy") },
               ]}
               optionClassName="min-h-10"
             />

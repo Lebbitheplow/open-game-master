@@ -89,6 +89,7 @@ export default {
       await t.tap(page.locator(`${root}button[aria-pressed]`).filter({ hasText: /^Speaker/ }).locator("visible=true").first());
       const rename = page.getByRole("group", { name: "Rename a speaker" }).locator("visible=true").first();
       await eventually(() => rename.count(), { label: "the rename form" });
+      await untilStill(page);
       await t.shot("rename");
       await t.tap(rename.getByRole("button", { name: "Rename" }));
       await eventually(async () => !/Speaker/.test((await line(/silver knife/).textContent()) ?? ""), { label: "the voice named across the session" });
