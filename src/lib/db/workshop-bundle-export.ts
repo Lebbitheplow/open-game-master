@@ -184,7 +184,15 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
   roll_tables: {
     carried: ["name", "entries_json", "no_replacement"],
-    left: { ...IDENTITY, created_by_user_id: "the importer", drawn_json: "what was drawn is the source table's play" },
+    left: {
+      ...IDENTITY,
+      created_by_user_id: "the importer",
+      drawn_json: "what was drawn is the source table's play",
+      // The mark says the GM's own AI client drafted the rows in this server's
+      // workshop (src/lib/agents/ai-draft-logic.ts); whoever opens a bundle
+      // reviews what it brings either way.
+      ai_drafted: "the source server's note of who drafted it, not part of the table",
+    },
   },
   factions: {
     carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json"],

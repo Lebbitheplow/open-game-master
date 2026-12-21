@@ -10,6 +10,8 @@
 // a lore entry or a WorldForge entry by a tag, a roll table by its own flag.
 // Pure.
 
+import { textKey } from "../language/text-logic.ts";
+
 export const AI_DRAFT_TAG = "ai-draft";
 
 export type AiDraftMark = { origin: "drafted"; ai: true; source?: string; at?: string };
@@ -51,7 +53,8 @@ export function isAiDrafted(data: Record<string, unknown> | null | undefined): b
   return Boolean(data && readAiDraftMark(data.provenance));
 }
 
-// A tag list with the AI-draft tag on it, once.
+// A tag list with the AI-draft tag on it, once, however the GM wrote it.
 export function withAiTag(tags: readonly string[]): string[] {
-  return tags.some((tag) => tag.trim().toLowerCase() === AI_DRAFT_TAG) ? [...tags] : [...tags, AI_DRAFT_TAG];
+  const mark = textKey(AI_DRAFT_TAG);
+  return tags.some((tag) => textKey(tag) === mark) ? [...tags] : [...tags, AI_DRAFT_TAG];
 }
