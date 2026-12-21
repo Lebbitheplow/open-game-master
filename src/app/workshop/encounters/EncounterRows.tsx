@@ -11,6 +11,7 @@ import { ListHead, useListHead } from "@/app/workshop/ListHead";
 import { GlyphPlate, RowMenu } from "@/app/workshop/kit";
 import { useT, useTp } from "@/lib/locale";
 import type { MapOption, PreparedEncounter, TemplateReadout } from "@/app/workshop/encounters/types";
+import { EncounterWarningList } from "@/app/workshop/encounters/EncounterWarningList";
 
 // The workshop's encounter list: one full-width row per prepared fight with
 // what matters at a glance (the roster, where it happens, which map, and how
@@ -184,6 +185,7 @@ export function EncounterRows({
   onDelete,
   onRemoveSetup,
   onFit,
+  workshopId = null,
 }: {
   encounters: PreparedEncounter[];
   maps: MapOption[];
@@ -200,6 +202,9 @@ export function EncounterRows({
   onFit?: (encounter: PreparedEncounter) => void;
   // Forget the set-up a test saved (issue 685); absent where nothing can.
   onRemoveSetup?: (encounter: PreparedEncounter) => void;
+  // The workshop the rows are in, so a warning's creature opens in its
+  // Bestiary; absent at a table.
+  workshopId?: string | null;
 }) {
   const t = useT();
   const deploy = deployLabel ?? t("Deploy");
@@ -257,6 +262,7 @@ export function EncounterRows({
                 <RowMenu items={items} label={encounter.name} />
               </div>
               <BudgetBar readout={encounter.readout} thresholds={thresholds} />
+              <EncounterWarningList warnings={encounter.readout.warnings} workshopId={workshopId} compact />
               {encounter.setup?.length ? (
                 // The moment a test saved (issue 685): what the next test,
                 // and a live table's foes, start from.

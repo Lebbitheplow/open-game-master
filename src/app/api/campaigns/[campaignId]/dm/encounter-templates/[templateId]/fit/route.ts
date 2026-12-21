@@ -1,3 +1,4 @@
+import { requestT } from "@/lib/request-locale";
 import { z } from "zod";
 import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
 import { getEncounterTemplate } from "@/lib/db/encounter-templates";
@@ -43,5 +44,5 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if ("error" in kept) {
     return Response.json(kept, { status: 409 });
   }
-  return Response.json({ template: { ...kept, readout: templateDifficulty(context.campaign, kept.enemies, kept.extras) } }, { status: 201 });
+  return Response.json({ template: { ...kept, readout: templateDifficulty(context.campaign, kept.enemies, kept.extras, requestT(request)) } }, { status: 201 });
 }

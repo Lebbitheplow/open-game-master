@@ -1,5 +1,6 @@
 import { currentUser, unauthorized } from "@/lib/auth";
 import { getWorkshopForUser } from "@/lib/db/workshops";
+import { requestT } from "@/lib/request-locale";
 import { simulateWorkshopFight } from "@/lib/workshop/fight-sim";
 import { testFightBodySchema } from "@/lib/workshop/test-fight-schema";
 
@@ -33,6 +34,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
     fight: creature ? { creature } : { templateId: templateId ?? "" },
     party: party ?? { kind: "stand-ins" },
     condition: condition ?? "fresh",
+    t: requestT(request),
   });
   if (!outcome.ok) {
     return Response.json({ error: outcome.error }, { status: outcome.status });

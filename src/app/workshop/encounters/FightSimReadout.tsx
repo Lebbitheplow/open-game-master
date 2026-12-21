@@ -4,6 +4,7 @@ import { Info, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { toneFor } from "@/app/workshop/encounters/EncounterRows";
+import { EncounterWarningList } from "@/app/workshop/encounters/EncounterWarningList";
 import { classDisplayNameFor } from "@/lib/characters/class-words";
 import { cn } from "@/lib/cn";
 import { readLoad } from "@/lib/load-state";
@@ -136,6 +137,7 @@ export function FightSimReadout({ workshopId, request }: { workshopId: string; r
                   })}
             </p>
           ) : null}
+          <EncounterWarningList warnings={result?.warnings} workshopId={workshopId} />
           {atRisk.length ? (
             <p className="reveal text-xs text-stone-400" data-testid="fight-sim-risk">
               {t("Most at risk: {list}.", {

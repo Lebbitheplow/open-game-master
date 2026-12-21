@@ -19,6 +19,8 @@ import { normalizeTargetParty, TARGET_PARTY_LIMITS } from "@/lib/workshop/kind";
 import { buildStandIns } from "@/lib/workshop/stand-ins";
 import { TEST_ALLY_LIMIT } from "@/lib/workshop/test-seats-logic";
 import type { TestParty } from "@/lib/workshop/test-fight";
+import { encounterWarnings, type EncounterWarning, type WarnFoe, type WarnHero } from "@/lib/workshop/encounter-warnings-logic";
+import { rulebookPageIdFor } from "@/lib/rulebook/catalog-rows";
 
 // The fight simulator's rim (the pure half is fight-sim-logic.ts): the
 // heroes a test table would seat, as the sheets it would seat them with,
@@ -62,6 +64,10 @@ export type FightSimResult = {
   level: number;
   rows: SimRow[];
   foes: Array<{ name: string; count: number }>;
+  // What makes the fight dangerous for the party the numbers are about, in
+  // plain words, each pinned to the creature or party member it is about
+  // (encounter-warnings-logic.ts). Absent from an older host's answer.
+  warnings?: EncounterWarning[];
 };
 
 export type FightSimOutcome = { ok: true; result: FightSimResult } | { ok: false; status: number; error: string };
@@ -120,7 +126,7 @@ function rosterOf(workshop: Campaign, fight: SimFight): { ok: true; key: string;
 }
 
 // The foes as the deploy would field them, one kit each.
-function foesOf(workshop: Campaign, enemies: TemplateEnemy[]): { ok: true; foes: FoeKit[]; names: FightSimResult["foes"] } | { ok: false; status: number; error: string } {
+function foesOf(workshop: Campaign, enemies: TemplateEnemy[]): { ok: true; foes: FoeKit[]; names: FightSimResult["foes"]; warn: WarnFoe[] } | { ok: false; status: number; error: string } {
   const requests = enemies.map((row) => fightLine(row, (words) => Boolean(storedRace(words))));
   const outcome = resolveEnemyRequests(workshop.gameSettings, requests, spellAuthorsFor(workshop), workshop.id);
   if (!("resolved" in outcome)) {
@@ -130,7 +136,31 @@ function foesOf(workshop: Campaign, enemies: TemplateEnemy[]): { ok: true; foes:
   const foes = outcome.resolved.map((entry, index) => foeKit(`foe-${index}`, entry.name, entry.stats));
   const counts = new Map<string, number>();
   for (const foe of foes) counts.set(foe.name, (counts.get(foe.name) ?? 0) + 1);
-  return { ok: true, foes, names: [...counts].map(([name, count]) => ({ name, count })) };
+  // One line per creature for the warnings, by the reference a link opens:
+  // a hand-built one in the bestiary, a book one at its rulebook page.
+  const warn: WarnFoe[] = outcome.resolved.map((entry) => {
+    const page = entry.slug.startsWith("homebrew:") ? null : rulebookPageIdFor("monster", entry.name);
+    return { ref: entry.slug, name: entry.name, count: 1, stats: entry.stats, ...(page ? { href: `/rulebook?page=${encodeURIComponent(page)}` } : {}) };
+  });
+  return { ok: true, foes, names: [...counts].map(([name, count]) => ({ name, count })), warn };
+}
+
+// A seat as the warnings read it: its hit points and what it deals, as the
+// simulator plays it (fight-sim-kit-logic.ts), and its library page when it
+// has one (a stand-in has none).
+function warnHero(kit: HeroKit, seat: { level: number; library: boolean }): WarnHero {
+  return {
+    id: kit.id,
+    name: kit.name,
+    level: seat.level,
+    maxHp: kit.maxHp,
+    ally: kit.ally,
+    ...(seat.library ? { href: `/characters/${encodeURIComponent(kit.id)}` } : {}),
+    deals: [
+      ...kit.attacks.map((attack) => ({ type: attack.type, magical: attack.magical })),
+      ...[...kit.cantrips, ...kit.spells].map((spell) => ({ type: spell.type, magical: true })),
+    ],
+  };
 }
 
 export function simulateWorkshopFight(input: {
@@ -139,6 +169,8 @@ export function simulateWorkshopFight(input: {
   fight: SimFight;
   party: TestParty;
   condition: FightCondition;
+  // The reader's translator for the warnings' words; English without one.
+  t?: (key: string, vars?: Record<string, string | number>) => string;
 }): FightSimOutcome {
   const { workshop, userId, condition } = input;
   const roster = rosterOf(workshop, input.fight);
@@ -153,9 +185,16 @@ export function simulateWorkshopFight(input: {
   const kits = (seats: Seat[]): HeroKit[] =>
     seats.map((seat) => heroKit(playSheet(workshop, userId, seat, condition), { className: seat.className, ally: seat.ally }));
   const allyKits = kits(allies.seats);
+  const allyLevels = allies.seats.map((seat) => seat.level);
   const crs = foes.foes.map((foe) => foe.stats.cr);
   const row = (size: number, picked: boolean, heroes: HeroKit[], levels: number[]): SimRow => {
-    const budget = evaluateEncounter(levels, crs);
+    // The allies count on the party's side of the budget, as they do when
+    // the test table (or any table) starts the fight: start_encounter
+    // measures it against every character fighting beside the party
+    // (party-budget.ts fightingParty). Left out, a fight written around an
+    // ally read deadlier here, and "a table would refuse" fired for a fight
+    // the test table then started.
+    const budget = evaluateEncounter([...levels, ...allyLevels], crs);
     return {
     size,
     picked,
@@ -180,6 +219,9 @@ export function simulateWorkshopFight(input: {
     const heroes = librarySeats(workshop, userId, ids, false);
     if (!heroes.ok) return { ok: false, status: 422, error: heroes.error };
     const levels = heroes.seats.map((seat) => seat.level);
+    const heroKits = kits(heroes.seats);
+    const only = row(ids.length, true, heroKits, levels);
+    const seated = [...heroes.seats, ...allies.seats];
     return {
       ok: true,
       result: {
@@ -187,8 +229,13 @@ export function simulateWorkshopFight(input: {
         condition,
         party: "characters",
         level: Math.max(...levels),
-        rows: [row(ids.length, true, kits(heroes.seats), levels)],
+        rows: [only],
         foes: foes.names,
+        warnings: encounterWarnings({
+          foes: foes.warn,
+          heroes: [...heroKits, ...allyKits].map((kit, index) => warnHero(kit, { level: seated[index].level, library: true })),
+          sim: only.summary,
+        }, input.t),
       },
     };
   }
@@ -205,6 +252,8 @@ export function simulateWorkshopFight(input: {
   const standIns = kits(
     built.heroes.map((hero, index) => ({ id: `stand-in-${index}`, name: hero.name, className: hero.className, level: hero.level, sheet: hero.sheet, ally: false })),
   );
+  const rows = sizes.map((size) => row(size, size === target.size, standIns.slice(0, size), Array.from({ length: size }, () => target.level)));
+  const picked = rows.find((entry) => entry.picked) ?? rows[0];
   return {
     ok: true,
     result: {
@@ -212,8 +261,16 @@ export function simulateWorkshopFight(input: {
       condition,
       party: "stand-ins",
       level: target.level,
-      rows: sizes.map((size) => row(size, size === target.size, standIns.slice(0, size), Array.from({ length: size }, () => target.level))),
+      rows,
       foes: foes.names,
+      warnings: encounterWarnings({
+        foes: foes.warn,
+        heroes: [
+          ...standIns.slice(0, picked.size).map((kit) => warnHero(kit, { level: target.level, library: false })),
+          ...allyKits.map((kit, index) => warnHero(kit, { level: allies.seats[index].level, library: true })),
+        ],
+        sim: picked.summary,
+      }, input.t),
     },
   };
 }

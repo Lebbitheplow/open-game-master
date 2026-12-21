@@ -4,6 +4,7 @@ import {
   type TemplateExtras,
 } from "@/lib/dm/encounter-template-logic";
 import type { MapLabel, MapProp } from "@/lib/battlemap/scene";
+import type { EncounterWarning } from "@/lib/workshop/encounter-warnings-logic";
 
 // What /api/campaigns/:id/dm/encounter-templates hands the client. Shared by
 // the prep panel and the workshop's rows so a row and the editor behind it
@@ -31,6 +32,9 @@ export type TemplateReadout = {
   // The reinforcement waves the fight would refuse, by event number. Absent
   // from an older host's answer.
   arrivals?: ArrivalProblem[];
+  // What makes it dangerous, in plain words, each pinned to the creature or
+  // party member it is about. Absent from an older host's answer.
+  warnings?: EncounterWarning[];
 };
 
 export type ArrivalProblem =
