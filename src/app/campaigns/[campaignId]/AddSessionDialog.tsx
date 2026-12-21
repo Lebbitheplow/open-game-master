@@ -4,6 +4,7 @@ import { ArrowLeft, CalendarDays, ClipboardList, FileAudio, Mic, Trash2 } from "
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { cn } from "@/lib/cn";
+import { micBlockMessage, micBlockReason } from "@/lib/secure-context";
 import { useLocale, useT } from "@/lib/locale";
 import { ui } from "@/lib/ui";
 import type { UploadView } from "@/lib/session-upload/service";
@@ -148,6 +149,9 @@ function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string;
   );
   const cutOffFile = uploads.find((upload) => upload.kind === "upload" && upload.status === "receiving" && upload.received > 0) ?? null;
   const canHear = info?.canTranscribe ?? true;
+  // A page on a plain http address has no microphone at all (the browser's
+  // rule); recording is offered where the page can open one.
+  const micBlocked = micBlockReason();
 
   return (
     <div className="space-y-4" data-add-session="">
@@ -231,7 +235,7 @@ function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string;
               icon={<Mic className="size-6" />}
               title={t("Record here")}
               hint={t("Record the session as you play, from this device.")}
-              disabled={!canHear}
+              disabled={!canHear || Boolean(micBlocked)}
               onPick={() => setStep("record")}
             />
             <WayIn
@@ -253,6 +257,10 @@ function AddSessionContent({ campaignId, uploadId, kind }: { campaignId: string;
               {t(
                 "This server cannot turn speech into text yet, so recordings wait until an admin installs it under Admin > Speech. Pasting and writing work now.",
               )}
+            </p>
+          ) : micBlocked ? (
+            <p className="text-xs leading-5 text-amber-200/90">
+              {t(micBlockMessage(micBlocked))} {t("Uploading a recording works from here.")}
             </p>
           ) : (
             <p className="text-xs leading-5 text-stone-400">
