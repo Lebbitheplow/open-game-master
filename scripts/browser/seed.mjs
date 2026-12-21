@@ -3439,6 +3439,66 @@ const featureActionTables = {};
   }
 }
 
+// Items that grow and enhancements (scenario evolving-items): a table the
+// lead runs as its GM, the player's hero carrying a growing blade two souls
+// short of its first stage and a longsword with a rune laid on it. The
+// lead's workshop holds the blade, the rune and a body enhancement.
+const EVOLVING_TITLE = "Cinder Barrow";
+const evolvingTables = {};
+{
+  const { createHomebrew } = await import("../../src/lib/db/homebrew.ts");
+  const { normalizeHomebrewData } = await import("../../src/lib/homebrew/gear.ts");
+  const make = (kind, name, raw) => {
+    const made = normalizeHomebrewData(kind, raw, name);
+    if (!("data" in made)) throw new Error(`${name} did not normalize: ${made.error}`);
+    return createHomebrew(world.owner.id, { kind, name, data: made.data });
+  };
+  make("item", "Ashen Brand", {
+    desc: "A blade that drinks the last breath of what it fells.",
+    itemKind: "magic_item",
+    rarity: "uncommon",
+    requiresAttunement: true,
+    weapon: { category: "martial", kind: "melee", damage: "1d8 slashing", base: "Longsword" },
+    effects: [],
+    growth: {
+      counter: "souls",
+      feeds: [{ on: "slay", amount: 1 }],
+      stages: [
+        { at: 3, name: "Ashen Brand, Kindled", desc: "Embers wake along its edge.", effects: [{ kind: "resistance", types: ["fire"] }], weaponRiders: { extra: [{ dice: "1d4", type: "fire" }] } },
+        { at: 8, name: "Cinderheart", rarity: "rare", looks: "magic-staff", weaponRiders: { bonus: 1 } },
+      ],
+    },
+    recipe: { gp: 250, days: 10, tool: "smith's tools", minLevel: 3 },
+  });
+  const sigil = make("enhancement", "Frost Sigil", { desc: "A rune of rime.", noun: "rune", appliesTo: ["melee"], craft: { gp: 50, days: 2, tool: "smith's tools" }, effects: [{ kind: "resistance", types: ["cold"] }], weaponRiders: { extra: [{ dice: "1d4", type: "cold" }] } });
+  make("enhancement", "Tidemark", { desc: "Waves inked down the spine.", noun: "tattoo", appliesTo: ["body"], effects: [{ kind: "speed", mode: "swim", feet: 30 }] });
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${EVOLVING_TITLE} (${viewport})`,
+      description: "A barrow of banked coals.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the player at the barrow: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, player.id, 3, heroInput({
+      name: "Brannoc Vale",
+      class: "fighter",
+      level: 3,
+      abilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 },
+      equipment: [
+        { name: "Ashen Brand", qty: 1, equipped: true, attuned: true, growth: { count: 2, stage: 0 } },
+        { name: "Longsword", qty: 1, enhancements: [{ id: sigil.id, name: "Frost Sigil" }] },
+      ],
+    }));
+    evolvingTables[viewport] = { id: table.id, hero: hero.id };
+  }
+}
+
 // Portent's numbers on a real parked roll: a table the player runs, with the
 // lead's hero a School of Divination wizard holding two numbers.
 const PORTENT_TITLE = "Seer's Table";
@@ -5630,6 +5690,7 @@ const ids = {
   flashTables,
   touchTables,
   featureActionTables,
+  evolvingTables,
   skippedTables,
   attractionTables,
   portentTables,
@@ -5789,6 +5850,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(flashTables).map(([viewport, table]) => [table.id, `${FLASH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(touchTables).map(([viewport, table]) => [table.id, `${TOUCH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(featureActionTables).map(([viewport, table]) => [table.id, `${FEATURE_ACTION_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(evolvingTables).map(([viewport, table]) => [table.id, `${EVOLVING_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(skippedTables).map(([viewport, table]) => [table.id, `${SKIPPED_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(attractionTables).map(([viewport, table]) => [table.id, `${ATTRACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(portentTables).map(([viewport, table]) => [table.id, `${PORTENT_TITLE} (${viewport})`])),

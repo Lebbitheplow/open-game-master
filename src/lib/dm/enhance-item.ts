@@ -88,9 +88,11 @@ export function layEnhancement(
     return { ok: true, line: `${sheet.name} now bears ${name} (${held.def.noun}).` };
   }
   const { row, index } = rowFor(sheet, item)!;
-  const equipment = sheet.equipment.map((entry, at) =>
-    at === index ? { ...entry, enhancements: [...(entry.enhancements ?? []), { id: held.entry.id, name }] } : entry,
-  );
+  const laid = { ...row, enhancements: [...(row.enhancements ?? []), { id: held.entry.id, name }] };
+  // One of a stack takes it (one dagger of three): the rest stay as they were.
+  const equipment = row.qty > 1
+    ? sheet.equipment.flatMap((entry, at) => (at === index ? [{ ...entry, qty: entry.qty - 1 }, { ...laid, qty: 1 }] : [entry]))
+    : sheet.equipment.map((entry, at) => (at === index ? laid : entry));
   patchSheetAudited(campaign.id, sheet.id, { equipment }, {
     kind: "enhance_item",
     reason: record.reason,

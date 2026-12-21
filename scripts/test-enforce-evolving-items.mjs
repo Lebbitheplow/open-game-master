@@ -224,6 +224,15 @@ await test("Laid by the GM on a plain longsword, a rune's dice ride its hits and
   assert.equal(rowNamed(smith.id, "Longsword").enhancements, undefined);
 });
 
+await test("Laid on one of a stack, an enhancement goes on one: the rest stay plain.", async () => {
+  const thrower = world.addHero({ class: "fighter", level: 3, equipment: [{ name: "Dagger", qty: 3, equipped: true }] });
+  const sigil = (await brew("enhancement", "Whisper Sigil", { ...EMBER_RUNE, effects: [] })).body.entry;
+  const laid = await gm({ action: "lay", characterId: thrower.id, enhancementId: sigil.id, itemIndex: 0 });
+  assert.equal(laid.status, 200, JSON.stringify(laid.body));
+  const daggers = world.sheet(thrower.id).equipment.filter((row) => row.name === "Dagger");
+  assert.deepEqual(daggers.map((row) => [row.qty, (row.enhancements ?? []).map((entry) => entry.name)]), [[2, []], [1, ["Whisper Sigil"]]]);
+});
+
 await test("A body enhancement is held as a feature: its speed and its action reach the sheet, and lifting it takes both away.", async () => {
   const tattoo = (await brew("enhancement", "Reef Tattoo", { desc: "Coral inked on the arms.", noun: "tattoo", appliesTo: ["body"], effects: [{ kind: "speed", mode: "swim", feet: 30 }], actions: [{ name: "Reef Pull", activation: "bonus", cost: { kind: "none" }, range: { kind: "feet", feet: 30 }, target: { kind: "creature", count: 1 }, steps: [{ kind: "save", ability: "str", dc: { from: "con" }, onSuccess: "none" }, { kind: "move", direction: "pull", feet: 10 }] }] })).body.entry;
   const laid = await gm({ action: "lay", characterId: smith.id, enhancementId: tattoo.id });
