@@ -365,6 +365,21 @@ await test("Discord's slow down is waited out at its word, a few times at most, 
   assert.equal(stored.retryAt, null);
   assert.match(stored.error, /trouble/);
   assert.equal((await call(postRoute.GET, json("GET"), numbered(stubborn))).body.post.action, "retry");
+
+  // An update that fails leaves the message where it was: the next try
+  // edits it rather than posting the recap twice.
+  const messageId = getRecapPost(world.campaignId, number).messageId;
+  world.signIn(owner);
+  assert.equal((await call(recapRoute.PATCH, json("PATCH", { party: { leftOff: "The caravan stops at the river.", inShort: ["The caravan rolled on."], story: ["It rolled on."] } }), numbered(number))).status, 200);
+  answers.push({ status: 400, body: { code: 50035, message: "Invalid Form Body" } });
+  assert.equal((await call(postRoute.POST, json("POST", { action: "post" }), numbered(number))).status, 502);
+  assert.equal(getRecapPost(world.campaignId, number).state, "failed");
+  const before2 = sent.length;
+  const retried = await call(postRoute.POST, json("POST", { action: "post" }), numbered(number));
+  assert.equal(retried.status, 200);
+  assert.equal(retried.body.mode, "updated");
+  assert.equal(sent[before2].method, "PATCH");
+  assert.equal(sent[before2].url, `${WEBHOOK}/messages/${messageId}`);
 });
 
 await test("a deleted webhook stops the posts, tells whoever runs the story once, and a new one starts them again", async () => {

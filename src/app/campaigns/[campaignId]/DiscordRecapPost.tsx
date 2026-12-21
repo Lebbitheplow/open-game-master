@@ -128,7 +128,7 @@ export function DiscordRecapPost({ campaignId, number, onOpenSettings }: { campa
     tone = "warn";
   } else if (post.state === "queued") {
     line = post.retryAt
-      ? t("Discord asked us to wait. It goes to {channel} at {when}.", { channel, when: when(post.retryAt) })
+      ? t("Not posted yet: {error} It is tried again at {when}.", { error: t(post.error || "Discord did not take the post."), when: when(post.retryAt) })
       : t("Posting to {channel}…", { channel });
   } else if (post.state === "posted") {
     line = post.changedSincePost

@@ -183,7 +183,10 @@ export async function send(campaignId: string, number: number, { manual }: { man
     endedAt: recap.endedAt,
   });
   const id = webhookId(link.webhookUrl);
-  const editable = before?.state === "posted" && before.messageId && before.webhookId === id ? before.messageId : "";
+  // The message already in the channel, through the same webhook, is edited
+  // rather than posted twice: also after an update that failed, which left
+  // the post "failed" but the message where it was.
+  const editable = before?.messageId && before.webhookId === id ? before.messageId : "";
   let result = await postToDiscord(link.webhookUrl, payload, files, editable ? { messageId: editable } : {});
   let mode: "posted" | "updated" = editable ? "updated" : "posted";
   // Deleted in the channel: posted afresh.

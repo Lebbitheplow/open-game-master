@@ -13,7 +13,7 @@ async function inTheme(page, theme) {
   await untilStill(page);
 }
 
-export default {
+const discordRecaps = {
   name: "discord-recaps",
   viewports: ["desktop", "phone"],
   async run(t) {
@@ -123,3 +123,5 @@ export default {
     }
   },
 };
+
+export default discordRecaps;
