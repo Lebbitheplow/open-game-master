@@ -1,4 +1,5 @@
-import { actionSpellData, type ActionCost, type FeatureAction } from "@/lib/srd/feature-actions";
+import { actionSpellData, type ActionCost } from "@/lib/srd/feature-actions";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
 import { readSpell, spellReadLevel, type SpellBaselines } from "@/lib/workshop/balance-spell-logic";
 
 // A workshop feature's actions (src/lib/srd/feature-actions.ts) in the
@@ -11,8 +12,11 @@ import { readSpell, spellReadLevel, type SpellBaselines } from "@/lib/workshop/b
 
 export type ActionReading = { name: string; level: number; cost: ActionCost["kind"] };
 
-export function readActions(actions: readonly FeatureAction[], spells: SpellBaselines): ActionReading[] {
-  return actions.map((action) => {
+// Only a finished action is weighed: the editor holds one the author is
+// still building (a name and nothing else yet), which the table would not
+// play either, so it goes through the same check the save does.
+export function readActions(raw: unknown, spells: SpellBaselines): ActionReading[] {
+  return readFeatureActions(raw).map((action) => {
     // An action with no roll to weigh (a push, a summoning, a condition
     // alone) reads as a 1st-level spell's worth when it spends something,
     // a cantrip's when it is at will.

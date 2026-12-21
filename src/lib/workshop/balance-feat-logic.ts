@@ -4,7 +4,6 @@ import { translate } from "@/lib/messages-logic";
 import { barFor, shown, spreadOf, verdictOf, type BalanceAdvice, type BalanceFactor, type Spread } from "@/lib/workshop/balance-stats-logic";
 import { actionsWorth, readActions } from "@/lib/workshop/balance-action-logic";
 import type { SpellBaselines } from "@/lib/workshop/balance-spell-logic";
-import type { FeatureAction } from "@/lib/srd/feature-actions";
 
 // The balance advisor for a workshop feat, in the one unit every feat is
 // measured against: the ability score increase a character gives up to
@@ -106,10 +105,10 @@ export function readFeat(data: Data, spells?: SpellBaselines): FeatPart[] {
   }
   const uses = data.uses && typeof data.uses === "object" ? [data.uses as Data] : [];
   for (const use of uses) add("uses", limitedUseWorth(use));
-  const actions = Array.isArray(data.actions) ? (data.actions as FeatureAction[]) : [];
-  if (spells && actions.length) {
+  const actions = spells ? readActions(data.actions, spells) : [];
+  if (actions.length) {
     const use = uses[0];
-    add("actions", actionsWorth(readActions(actions, spells), use ? { count: Number(use.count ?? 1), short: use.recharge === "short" } : null), actions.length);
+    add("actions", actionsWorth(actions, use ? { count: Number(use.count ?? 1), short: use.recharge === "short" } : null), actions.length);
   }
   const words = wordBenefits(desc);
   add("words", WORDS_WORTH * words, words);

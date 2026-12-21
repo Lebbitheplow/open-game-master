@@ -235,6 +235,12 @@ await test("The balance advisor weighs a feat's and an item's feature actions as
   const free = readItem({ ...wand, actions: [{ ...WAVE, cost: { kind: "none" } }] }, "Charred Wand", BALANCE_BASELINES.spells);
   assert.equal(free.spellLevel, read.spellLevel + 1);
   assert.equal(readItem(wand, "Charred Wand").spellLevel, 0, "the content pack's items, read with no comparison set, are as before");
+  // An action the author has only named so far (the editor holds it while
+  // they pick its shape) weighs nothing and breaks no readout.
+  const half = { ...withActions, actions: [SEAR, { name: "Ember Snap" }] };
+  assert.equal(readFeat(half, BALANCE_BASELINES.spells).find((part) => part.id === "actions").count, 1);
+  assert.ok(adviseHomebrew("feat", "Ashborn Adept", { ...bare, actions: [{ name: "Ember Snap" }] }));
+  assert.ok(adviseHomebrew("item", "Charred Wand", { ...wand, actions: [{ name: "Ember Snap" }] }));
 });
 
 finish();

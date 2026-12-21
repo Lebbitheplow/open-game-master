@@ -16,7 +16,6 @@ import {
 } from "@/lib/workshop/balance-stats-logic";
 import { actionSpellLevel, readActions } from "@/lib/workshop/balance-action-logic";
 import type { SpellBaselines } from "@/lib/workshop/balance-spell-logic";
-import type { FeatureAction } from "@/lib/srd/feature-actions";
 
 // The balance advisor for a workshop item: its bonuses, the dice it adds,
 // its charges, the spells it casts, its defences and whether it asks for
@@ -179,7 +178,7 @@ export function readItem(data: Data, name = "", actionBaselines?: SpellBaselines
     spellBonus,
     spellLevel: Math.max(
       spells.reduce((top, spell) => Math.max(top, num(spell.maxLevel) || num(spell.level)), 0),
-      actionBaselines && Array.isArray(data.actions) ? actionSpellLevel(readActions(data.actions as FeatureAction[], actionBaselines)) : 0,
+      actionBaselines ? actionSpellLevel(readActions(data.actions, actionBaselines)) : 0,
     ),
     charges: Math.max(chargeMax, spellCharges),
     checks: checkBonus,
