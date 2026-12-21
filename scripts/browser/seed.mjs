@@ -4192,6 +4192,86 @@ const recapReady = {};
   }
 }
 
+// A session recap's Discord post (src/lib/discord/recap-post.ts), at tables a
+// person runs, so every recap waits for the GM: one waiting to be read and
+// posted, one posted and edited since (Update the post), and one whose
+// webhook Discord said is gone. The rows are written as the poster writes
+// them: the run never reaches Discord, and nothing here presses Post.
+const discordRecaps = {};
+{
+  const { publishPersisted } = await import("../../src/lib/events.ts");
+  const recapStore = await import("../../src/lib/db/session-recaps.ts");
+  const discordStore = await import("../../src/lib/db/discord.ts");
+  // A webhook address of the right shape that names no real channel.
+  const webhook = `https://discord.com/api/webhooks/100000000000004321/${"seed".repeat(16)}`;
+  for (const viewport of ["desktop", "phone"]) {
+    discordRecaps[viewport] = {};
+    for (const [kind, name] of [["review", "The Ferry Post"], ["changed", "The Bell Ledger"], ["gone", "The Silent Channel"]]) {
+      const title = `${name} (${viewport})`;
+      const table = campaigns.createCampaign(world.owner.id, {
+        title,
+        description: "A table that plays on Discord and keeps its story here.",
+        theme: "high-fantasy",
+        maxPlayers: 4,
+        startingLevel: 2,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false },
+      });
+      const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in joined) {
+        throw new Error(`could not seat the player at ${title}: ${joined.error}`);
+      }
+      campaigns.setCampaignStatus(table.id, "active");
+      campaigns.setDmMode(table.id, "human", world.owner.id);
+      const hero = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Tamsin Holt", class: "fighter", level: 2 }));
+      const say = (authorType, content, extra = {}) =>
+        messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType, speech: [], content, ...extra });
+      say("dm", "Rain hammers the toll bridge. The keeper wants a coin per boot.");
+      say("player", "I pay for both of us and ask what lies past the bridge.", { userId: player.id, characterId: hero.id });
+      say("dm", "Past the bridge the road climbs to the abbey. The keeper says the bells stopped ringing a week ago. Do you go up tonight?");
+      const ended = Date.now() - 60 * 60 * 1000;
+      publishPersisted(table.id, "session_ended", { at: ended, userId: world.owner.id, name: world.owner.username, number: 1 });
+      say("system", "Session 1 ends.", { glyph: "cue-bell" });
+      const endSeq = getDatabase().prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type = 'session_ended'`).get(table.id).seq;
+      recapStore.upsertRecapJob({
+        campaignId: table.id,
+        number: 1,
+        fromSeq: 1,
+        toSeq: endSeq,
+        startedAt: new Date(ended - 150 * 60 * 1000).toISOString(),
+        endedAt: new Date(ended).toISOString(),
+        boot: "seed",
+      });
+      recapStore.saveRecapText(table.id, 1, {
+        party: {
+          leftOff: "The party stands at the toll bridge in the rain. The abbey bells have been silent for a week, and the road up is dark. Do they climb tonight?",
+          inShort: ["Tamsin paid the toll for both travellers.", "The bridge keeper said the abbey bells stopped a week ago.", "The road to the abbey climbs into the dark."],
+          story: ["Rain hammered the toll bridge. Tamsin Holt paid the keeper and asked what lay beyond, and heard that the abbey bells had stopped ringing a week ago."],
+        },
+        gm: { secrets: ["The abbot rang the bells for the last time the night he died."], arcs: [], quests: [] },
+        source: "model",
+        attendees: [{ userId: player.id, name: player.username, characterId: hero.id, characterName: "Tamsin Holt" }],
+      });
+      discordStore.setDiscordWebhook(table.id, webhook, "Session recaps");
+      if (kind === "review") {
+        discordStore.saveRecapPost(table.id, 1, { state: "review" });
+      } else {
+        discordStore.saveRecapPost(table.id, 1, {
+          state: kind === "gone" ? "failed" : "posted",
+          messageId: "100000000000009999",
+          webhookId: "100000000000004321",
+          postedAt: new Date(ended + 5 * 60 * 1000).toISOString(),
+          // Older than the recap: it changed after it was posted.
+          recapAt: "2000-01-01T00:00:00.000Z",
+          ...(kind === "gone" ? { error: "Discord says this channel's webhook no longer exists. Paste a new one in the campaign's settings." } : {}),
+        });
+        if (kind === "gone") discordStore.markWebhookGone(table.id, webhook);
+      }
+      discordRecaps[viewport][kind] = { id: table.id, title };
+    }
+  }
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5620,6 +5700,7 @@ const ids = {
   bench2,
   weekly,
   recapReady,
+  discordRecaps,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
