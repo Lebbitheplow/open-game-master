@@ -26,6 +26,10 @@ export type HomebrewEntry = {
   // When its author forgot it, or null. A forgotten entry is off the shelf
   // and out of every picker; what already carries it keeps its rules.
   archivedAt: string | null;
+  // Who saved it last, when a co-author of a shared workshop did or the
+  // owner did since co-authors could (src/lib/db/workshop-coauthors.ts);
+  // absent for an entry saved before.
+  updatedBy?: string | null;
 };
 
 type HomebrewRow = {
@@ -38,6 +42,7 @@ type HomebrewRow = {
   created_at: string;
   updated_at: string;
   archived_at?: string | null;
+  updated_by?: string | null;
 };
 
 function mapEntry(row: HomebrewRow): HomebrewEntry {
@@ -52,7 +57,14 @@ function mapEntry(row: HomebrewRow): HomebrewEntry {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     archivedAt: row.archived_at ?? null,
+    ...(row.updated_by ? { updatedBy: row.updated_by } : {}),
   };
+}
+
+// Records who made a save, after it: the shelf's owner, or a co-author of a
+// workshop that reads this shelf (src/lib/db/workshop-coauthors.ts).
+export function markHomebrewEditor(id: string, userId: string): void {
+  getDatabase().prepare(`UPDATE homebrew_entries SET updated_by = ? WHERE id = ?`).run(userId, id);
 }
 
 // A copy of a catalog item took the catalog's weight, and packs built before

@@ -1,5 +1,5 @@
 import { currentUser, unauthorized } from "@/lib/auth";
-import { getWorkshopForUser } from "@/lib/db/workshops";
+import { getWorkshopForEditor } from "@/lib/db/workshops";
 import { simulateWorkshopFight } from "@/lib/workshop/fight-sim";
 import { testFightBodySchema } from "@/lib/workshop/test-fight-schema";
 
@@ -18,7 +18,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
     return unauthorized();
   }
   const { workshopId } = await params;
-  const workshop = getWorkshopForUser(workshopId, user.id);
+  const workshop = getWorkshopForEditor(workshopId, user.id);
   if (!workshop) {
     return Response.json({ error: "Workshop not found." }, { status: 404 });
   }
@@ -29,7 +29,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
   const { templateId, creature, party, condition } = parsed.data;
   const outcome = simulateWorkshopFight({
     workshop,
-    userId: user.id,
+    // The creatures and pregens it fields are the owner's shelf, for a co-author too.
+    userId: workshop.ownerUserId,
     fight: creature ? { creature } : { templateId: templateId ?? "" },
     party: party ?? { kind: "stand-ins" },
     condition: condition ?? "fresh",

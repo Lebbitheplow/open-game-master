@@ -3504,6 +3504,45 @@ function ensureSchema(db: SqliteDatabase) {
       db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)`).run("npc_personality_repair_done", "true", new Date().toISOString());
     })();
   }
+  // Workshop co-authors (src/lib/db/workshop-coauthors.ts): an invite waits
+  // for its answer as 'invited'; an accepted one is 'active' and also seats
+  // the co-author as a member, so the campaign routes admit them. Who saved
+  // a homebrew entry, and who made each kept version of it, so a shared
+  // workshop's history says whose words each one is. Who last saved a
+  // WorldForge entry lives beside the world document (record_edits), so the
+  // document and every file made from it stay as they were.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS workshop_coauthors (
+      workshop_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      status TEXT NOT NULL CHECK (status IN ('invited','active')),
+      invited_by TEXT NOT NULL,
+      invited_at TEXT NOT NULL,
+      answered_at TEXT,
+      PRIMARY KEY (workshop_id, user_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_workshop_coauthors_user ON workshop_coauthors (user_id, status);
+    CREATE TABLE IF NOT EXISTS record_edits (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      record_key TEXT NOT NULL,
+      user_id TEXT NOT NULL,
+      edited_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, record_key)
+    );
+    CREATE TABLE IF NOT EXISTS session_proposals (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      session_number INTEGER NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('running','ready','failed')),
+      source TEXT NOT NULL DEFAULT '',
+      proposals_json TEXT NOT NULL DEFAULT '[]',
+      error TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, session_number)
+    );
+  `);
+  addColumns("homebrew_entries", [["updated_by", "TEXT"]]);
+  addColumns("homebrew_versions", [["saved_by", "TEXT"]]);
   // Sheets written while ODM's Magic Initiate and Telepathic were misread
   // (src/lib/db/feat-spell-repair.ts): the phantom cantrip "It" comes off
   // and Telepathic's free cast goes on. One pass, guarded by a marker.

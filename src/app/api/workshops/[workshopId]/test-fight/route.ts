@@ -1,6 +1,6 @@
 import { currentUser, unauthorized } from "@/lib/auth";
 import { testFightsOf } from "@/lib/db/test-fights";
-import { getWorkshopForUser } from "@/lib/db/workshops";
+import { getWorkshopForEditor } from "@/lib/db/workshops";
 import { canCreateCampaigns, TEST_FIGHT_REFUSED } from "@/lib/shared-host";
 import { standInClasses } from "@/lib/workshop/stand-ins";
 import { testFightBodySchema } from "@/lib/workshop/test-fight-schema";
@@ -21,7 +21,7 @@ async function resolve(workshopId: string) {
   if (!user) {
     return { error: unauthorized() };
   }
-  const workshop = getWorkshopForUser(workshopId, user.id);
+  const workshop = getWorkshopForEditor(workshopId, user.id);
   if (!workshop) {
     return { error: Response.json({ error: "Workshop not found." }, { status: 404 }) };
   }
