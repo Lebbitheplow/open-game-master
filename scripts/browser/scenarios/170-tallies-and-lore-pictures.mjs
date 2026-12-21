@@ -62,6 +62,18 @@ export default {
     check(/Ilsa Brand\s*0\s*0\s*12\s*0/.test(((await clericRow.textContent()) ?? "").replace(/Party best/g, "")), `Ilsa's counts: ${await clericRow.textContent()}`);
     check((await fighterRow.getByLabel("Party best").count()) >= 1, "the fighter's damage wears the trophy");
     check((await clericRow.getByLabel("Party best").count()) >= 1, "the cleric's healing wears the trophy");
+    // A phone mounts the Party tab before it is shown, so its arrival may be
+    // over by now: leaving for another Party sub-tab and coming back mounts
+    // the card again, and that arrival is the one measured.
+    if (!(await page.evaluate(() => window.__partyMotion))) {
+      const pill = (name) => page.locator(`${root}[data-pill-group] button`).filter({ hasText: new RegExp(`^\\s*${name}\\s*$`) }).locator("visible=true").first();
+      await t.tap(pill("Factions"));
+      await eventually(async () => (await party.count()) === 0, { label: "the roster left" });
+      await watchMotion(page, '[data-testid="party-tallies"]', "__partyMotion");
+      await t.tap(pill("Roster"));
+      await eventually(() => party.count(), { timeoutMs: 20_000, label: "the party's tallies again" });
+      await eventually(async () => (await page.evaluate(() => window.__partyMotion)) > 0, { timeoutMs: 5_000, label: "the party's tallies arriving with motion" }).catch(() => undefined);
+    }
     const partyMotion = await page.evaluate(() => window.__partyMotion);
     check(partyMotion > 0, `the party's tallies arrived with motion (${partyMotion} animations)`);
     await party.scrollIntoViewIfNeeded();

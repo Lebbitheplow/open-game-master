@@ -138,8 +138,9 @@ export function SheetTallies({ sheet }: { sheet: { id: string; campaignId: strin
                     <span className="sheet-vital-value">
                       <CountUp value={mine.campaign[key]} />
                     </span>
-                    {during && mine.session[key] ? (
-                      <span className="block text-[11px] leading-4 text-stone-400">{t("+{count} {when}", { count: mine.session[key], when: during })}</span>
+                    {/* On every tile or none, so the four labels sit level. */}
+                    {during ? (
+                      <span className={cn("block text-[11px] leading-4", mine.session[key] ? "text-stone-300" : "text-stone-500")}>{t("+{count} {when}", { count: mine.session[key], when: during })}</span>
                     ) : null}
                   </span>
                 </div>
