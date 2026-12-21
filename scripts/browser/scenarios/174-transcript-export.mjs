@@ -11,6 +11,13 @@
 import { request } from "playwright-core";
 import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
+// The day theme, returning the theme the page had so it can be put back.
+async function dayTheme(page) {
+  const was = await page.evaluate(() => document.documentElement.dataset.theme ?? "");
+  await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
+  return was;
+}
+
 export default {
   name: "transcript-export",
   viewports: ["desktop", "phone"],
@@ -39,6 +46,12 @@ export default {
       await t.shot("transcript");
       const night = await axeViolations(page, `${root}li[data-line-id]`);
       check(!night.length, `a transcript line passes axe at night (${night.map((violation) => violation.id).join(", ")})`);
+      const theme = await dayTheme(page);
+      await untilStill(page);
+      await t.shot("transcript-day");
+      const day = await axeViolations(page, `${root}li[data-line-id]`);
+      check(!day.length, `a transcript line passes axe in the day theme (${day.map((violation) => violation.id).join(", ")})`);
+      await page.evaluate((mode) => (document.documentElement.dataset.theme = mode), theme);
 
       // The story around a line unfolds under it, and moves as it does.
       await t.tap(line(/silver blade/).getByRole("button", { name: "Show the story at this moment" }));
@@ -97,12 +110,12 @@ export default {
       await t.shot("export-dialog");
       const dialogAxe = await axeViolations(page, '[role="dialog"]');
       check(!dialogAxe.length, `the export dialog passes axe (${dialogAxe.map((violation) => violation.id).join(", ")})`);
-      await page.evaluate(() => (document.documentElement.dataset.theme = "light"));
+      const dialogTheme = await dayTheme(page);
       await untilStill(page);
       await t.shot("export-dialog-day");
       const dayAxe = await axeViolations(page, '[role="dialog"]');
       check(!dayAxe.length, `the export dialog passes axe in the day theme (${dayAxe.map((violation) => violation.id).join(", ")})`);
-      await page.evaluate(() => delete document.documentElement.dataset.theme);
+      await page.evaluate((mode) => (document.documentElement.dataset.theme = mode), dialogTheme);
 
       await t.tap(dialog.getByRole("radio", { name: /Markdown/ }));
       if (!t.app) {

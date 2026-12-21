@@ -93,6 +93,11 @@ export function ExportDialog({
   const [off, setOff] = useState<Set<string>>(() => new Set());
   const [job, setJob] = useState<JobView | null>(null);
   const downloaded = useRef<string | null>(null);
+  // The job this dialog saw running: only that one downloads by itself. A
+  // file finished before the dialog opened waits for a press.
+  const watched = useRef<string | null>(null);
+  // Which file this dialog has handed over, for the button's words.
+  const [fetched, setFetched] = useState<string | null>(null);
 
   // Each opening starts from where it was opened and the format last used.
   const [opened, setOpened] = useState(false);
@@ -117,7 +122,9 @@ export function ExportDialog({
         setOffer(outcome.payload);
         // A finished file from before (the dialog was closed while it was
         // written) is offered again; one still running is watched again.
-        setJob((current) => current ?? outcome.payload.latestJob);
+        const latest = outcome.payload.latestJob;
+        if (latest?.state === "running") watched.current = latest.id;
+        setJob((current) => current ?? latest);
       } else {
         setError(outcome.error);
       }
@@ -139,9 +146,10 @@ export function ExportDialog({
     return () => window.clearTimeout(timer);
   }, [campaignId, job, open, t]);
   useEffect(() => {
-    if (job?.state === "done" && downloaded.current !== job.id && Date.now() - job.startedAt < 10 * 60_000 && open) {
+    if (job?.state === "done" && watched.current === job.id && downloaded.current !== job.id && open) {
       downloaded.current = job.id;
       download(campaignId, job.id);
+      setFetched(job.id);
     }
   }, [campaignId, job, open]);
 
@@ -168,6 +176,7 @@ export function ExportDialog({
       return;
     }
     downloaded.current = null;
+    watched.current = outcome.payload.job.id;
     setJob(outcome.payload.job);
   }, [campaignId, copy, format, off, offer, scope, t]);
 
@@ -318,8 +327,14 @@ export function ExportDialog({
 
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-stone-800 pt-3">
           {job?.state === "done" ? (
-            <KitButton tone="secondary" onClick={() => download(campaignId, job.id)}>
-              <Download className="size-3.5" /> {t("Download again")}
+            <KitButton
+              tone="secondary"
+              onClick={() => {
+                download(campaignId, job.id);
+                setFetched(job.id);
+              }}
+            >
+              <Download className="size-3.5" /> {fetched === job.id ? t("Download again") : t("Download")}
             </KitButton>
           ) : null}
           {running ? (
