@@ -27,7 +27,11 @@ import { getHomebrew, tableAuthors } from "@/lib/db/homebrew";
 import { getNpcById } from "@/lib/db/npcs";
 import { npcRoleLabel } from "@/lib/placeholders";
 import { npcIdentity } from "@/lib/portrait-prompt";
-import { portraitDirection } from "@/lib/art-direction";
+import { artDirection, portraitDirection, typedStyle } from "@/lib/art-direction";
+import { settingHere } from "@/lib/realms/realm-here";
+import { boundaryNegativeTerms } from "@/lib/dm/safety-logic";
+import { lorePictureKind, lorePictureNegative, lorePicturePrompt, lorePictureText, type LorePictureKind } from "@/lib/lore-picture-logic";
+import type { AspectPreset } from "@/lib/types";
 import { raceWords } from "@/lib/npc-race";
 import { describeHomebrew } from "@/lib/homebrew/gear";
 
@@ -167,17 +171,37 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
   // and the article were read).
   const npc = entity.shelf === "npc" ? getNpcById(parseRef(ref)?.id ?? "") : null;
   const who = npc ? npcIdentity({ gender: npc.gender, race: raceWords(npc.race), role: npcRoleLabel(npc.role) }) : "";
-  const about = [who ? `${who}.` : "", entity.tagline, accountOf(entity)].filter(Boolean).join(" ");
+  // Only the words the party may read are painted: an article or a lore
+  // body can fence a GM's secret (:::secret), and the picture may be shown
+  // to the table, so the secret never reaches the prompt.
+  const openText = lorePictureText(accountOf(entity), 2_000);
+  const about = [who ? `${who}.` : "", entity.tagline, openText].filter(Boolean).join(" ");
+  // The table's boundary leaves out what it leaves out of every scene
+  // (images.ts), and a generic aberration is kept from becoming a creature
+  // the project may not draw (docs/art/creature-art-guidance.md).
+  const negative = lorePictureNegative(`${entity.name} ${about}`, boundaryNegativeTerms(campaign.gameSettings.safety?.boundaries ?? "standard"));
+  // A lore entry is painted from its own words in the look the table gave
+  // its scenes (art-direction.ts), the picture its readers see beside the
+  // text, rather than in a genre's name alone.
+  const lore = entity.shelf === "lore" ? loreLook(campaign, type) : null;
   const id = opened.job.id;
   void enqueueMediaJob(`world picture ${ref}`, async () => {
     // Cancelled while it waited: nothing to paint.
     if (!startPaintJob(id)) return;
     try {
-      // A face's look may hold the table's own words (its typed style, its
-      // theme), which need English too; the rest is English already.
-      const english = await toEnglishForImage(campaign, { type: type.name, about, look: face?.typed ? style : "" });
-      const prompt = paintPrompt(entity.shelf, english.type, english.about, face?.typed ? english.look : style);
-      const image = await generateStoryImage(configuredDefaultStorySettings(), { prompt, mode: "fast", aspect: entity.shelf === "location" ? "landscape" : "square" });
+      let prompt: string;
+      let aspect: AspectPreset = entity.shelf === "location" ? "landscape" : "square";
+      if (lore) {
+        const english = await toEnglishForImage(campaign, { title: entity.name, text: lorePictureText(openText), look: lore.typed });
+        prompt = lorePicturePrompt({ kind: lore.kind, title: english.title, text: english.text, style: lore.typed ? english.look : lore.style });
+        if (lore.kind === "landscape") aspect = "landscape";
+      } else {
+        // A face's look may hold the table's own words (its typed style, its
+        // theme), which need English too; the rest is English already.
+        const english = await toEnglishForImage(campaign, { type: type.name, about, look: face?.typed ? style : "" });
+        prompt = paintPrompt(entity.shelf, english.type, english.about, face?.typed ? english.look : style);
+      }
+      const image = await generateStoryImage(configuredDefaultStorySettings(), { prompt, mode: "fast", aspect, negative });
       finishPaintJob(id, copyIntoUploads(image.url).url);
     } catch (error) {
       console.error(`[worldforge] picture failed for ${ref}:`, error);
@@ -189,4 +213,16 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
     if (painted) recordsChanged(campaign.id, painted.shelf, "world");
   });
   return opened;
+}
+
+// The look a lore entry is painted in: the table's scene style (its pick, or
+// its setting's words), with the words a table typed itself kept apart for
+// the English rewrite, and the framing its kind of entry gets.
+function loreLook(campaign: Campaign, type: { name: string; loreCategory: string }): { style: string; typed: string; kind: LorePictureKind } {
+  const typed = typedStyle(campaign.settings, "scene");
+  return {
+    style: artDirection(campaign.settings, presetFor(settingHere(campaign))).scene,
+    typed,
+    kind: lorePictureKind(type.loreCategory, type.name),
+  };
 }

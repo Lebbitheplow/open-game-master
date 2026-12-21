@@ -13,6 +13,7 @@ import { WorldEntryLink, useOpenOnArrival } from "@/app/workshop/world/WorldEntr
 import { useUnsavedDraft } from "@/app/workshop/unsaved";
 import { findLostCreate, readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { LoreEntryActions } from "@/app/workshop/lore/LoreEntryActions";
 import { LoreEditorForm } from "@/app/workshop/lore/LoreEditorForm";
 import { LoreEntryRow, MentionedIn } from "@/app/workshop/lore/LoreEntryRow";
@@ -37,6 +38,7 @@ export function LorePanel({
   openId,
   onWorldEntry,
   refreshKey = 0,
+  picturesOn = false,
 }: {
   campaignId: string;
   steersStory: boolean;
@@ -53,7 +55,13 @@ export function LorePanel({
   // record to open on arrival, and the way to its WorldForge entry.
   openId?: string | null;
   onWorldEntry?: (id: string) => void;
+  // The table paints pictures (its Story AI settings): the lore's author is
+  // offered "Paint from this entry". Off, no picture control is drawn.
+  picturesOn?: boolean;
 }) {
+  const capabilities = useCapabilities();
+  // An older host painted a lore entry's secret passages too.
+  const paintable = picturesOn && steersStory && hostOffers(capabilities, "lorePictures");
   const [loading, setLoading] = useState(true);
   const t = useT();
   // Whether a load has landed and what the last one said (issue 140): a
@@ -509,6 +517,7 @@ export function LorePanel({
                   onPin={() => void togglePin(entry)}
                   onDuplicate={() => void duplicate(entry)}
                   onDelete={() => void remove(entry.id)}
+                  onPictureChanged={paintable ? () => setReload((current) => current + 1) : undefined}
                 />
               ))}
           </ul>
