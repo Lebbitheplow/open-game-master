@@ -347,7 +347,7 @@ export function hitSwing(scene: SwingScene, record: AttackRecord, judged: Judged
     notes.push(spellLine);
   }
   // A workshop feature's attack action: its condition and its push or pull.
-  notes.push(...landActionHit(campaign, sheet, record.spell, enemy.id));
+  notes.push(...landActionHit(campaign, sheet, record.featureAction ?? record.spell, enemy.id));
   // A magic weapon's dice on a natural 20 (gear-attack.ts).
   const critGear = judged.natural20 && record.critGear?.suffix ? record.critGear : null;
   if (critGear) {

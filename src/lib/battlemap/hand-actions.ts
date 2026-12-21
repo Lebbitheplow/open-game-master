@@ -7,7 +7,8 @@
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { translate, type Locale } from "@/lib/messages-logic";
 import { heldFeatureActions, type HeldAction } from "@/lib/srd/workshop-actions";
-import { actionLevel, actionMech, rangeWords, type FeatureAction } from "@/lib/srd/feature-actions";
+import { actionLevel, actionMech, actionStrike, rangeWords, type FeatureAction } from "@/lib/srd/feature-actions";
+import { weaponSpellExtra } from "@/lib/srd/weapon-spell";
 import { describeAction } from "@/lib/srd/feature-action-words";
 import { actionPrice, actionPriceShort, type ActionPrice } from "@/lib/srd/action-cost";
 import { heldActionNumbers } from "@/lib/srd";
@@ -119,6 +120,11 @@ export function actionCard(sheet: CharacterSheet, turn: HandTurn, held: HeldActi
         ? { card: "reaction", feature: action.name, spell: action.name, slotLevel: slot?.level ?? null }
         : { card: "spell", spell: action.name, slotLevel: slot?.level ?? null },
   };
+  // Struck with the weapon in hand: deriveHand gives the card that weapon's
+  // swing (hand-weapon-spell.ts), as pc_attack swings it.
+  if (mech.weapon) card.castThrough = { reach: mech.weapon.reach, extra: weaponSpellExtra(mech.weapon, sheet.level), range: null };
+  const strike = actionStrike(action);
+  if (strike === "wielded" || strike === "natural") card.ridden = true;
   // An area laid on the board, as a spell's blast is (hand-area.ts).
   const area = blastAreaFor(action.name, { range: rangeWords(action.range) }, slot?.level ?? null, mech.damageType ?? "", mech);
   if (area) card.area = area;

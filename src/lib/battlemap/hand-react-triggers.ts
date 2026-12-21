@@ -135,8 +135,14 @@ export function triggerCards(
     const spec = actionTriggerSpec(held.action);
     if (!spec) continue;
     for (const event of openFor(spec, events, context(triggerKey(textKey(held.action.name), sheet.id))).slice(-1)) {
-      const base = actionCard(sheet, turn, held, {}, t);
-      const aimed = base.target === "enemy" && Boolean(event.creatureId);
+      // The engine lays a reaction's area, and picks its further creatures,
+      // from the trigger (feature-action-reach.ts): nothing to pick here.
+      const { area: _area, shares: _shares, ...dealt } = actionCard(sheet, turn, held, {}, t);
+      void _area;
+      void _shares;
+      const laid = held.action.target.kind === "area";
+      const base = laid ? { ...dealt, target: "none" as const, targetWords: held.action.range.kind === "self" ? t("Around you, from where you stand") : t("Laid on {creature}", { creature: event.creatureName }) } : dealt;
+      const aimed = (base.target === "enemy" || laid) && Boolean(event.creatureId);
       cards.push({
         ...base,
         id: `reaction:${textKey(held.action.name).replace(/\s+/g, "-")}:${event.id}`,

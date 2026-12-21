@@ -2,6 +2,7 @@ import { translate } from "@/lib/messages-logic";
 import {
   ACTION_TRIGGER_WHAT,
   actionMech,
+  actionStrike,
   rangeWords,
   type ActionNumbers,
   type ActionNumberAbility,
@@ -91,9 +92,12 @@ function targetLine(action: FeatureAction, t: T): string {
 
 const signed = (value: number) => `${value >= 0 ? "+" : ""}${value}`;
 
-function stepLine(step: ActionStep, numbers: ActionNumbers | null, t: T): string {
+function stepLine(step: ActionStep, numbers: ActionNumbers | null, t: T, wielded = false): string {
   switch (step.kind) {
     case "attack": {
+      if (step.wielded) {
+        return step.reach === "melee" ? t("Strikes with its user's melee weapon, at the weapon's own roll and damage") : t("Shoots or throws its user's ranged weapon, at the weapon's own roll and damage");
+      }
       const bonus = numbers?.attackBonus !== undefined ? ` (${signed(numbers.attackBonus)})` : "";
       const kind = step.style === "spell" ? (step.reach === "melee" ? t("a melee spell attack") : t("a ranged spell attack")) : step.reach === "melee" ? t("a melee weapon attack") : t("a ranged weapon attack");
       return t("Rolls {kind} with {ability}{proficient}{bonus}", {
@@ -113,6 +117,7 @@ function stepLine(step: ActionStep, numbers: ActionNumbers | null, t: T): string
     }
     case "damage": {
       const plus = step.addAbility ? (numbers?.damageBonus !== undefined ? ` ${signed(numbers.damageBonus)}` : t(" + {ability}", { ability: abilityWord(step.addAbility, t) })) : "";
+      if (wielded) return t("Adds {dice} {type} damage to the weapon's on a hit", { dice: step.dice, type: t(step.type) });
       return t("Deals {dice}{plus} {type} damage{upcast}", { dice: step.dice, plus, type: t(step.type), upcast: step.perSlot ? t(", +{dice} per slot level above", { dice: step.perSlot }) : "" });
     }
     case "heal": {
@@ -132,6 +137,25 @@ function stepLine(step: ActionStep, numbers: ActionNumbers | null, t: T): string
   }
 }
 
+// Which of the rules that ride a weapon's hit ride this one (SRD 5.1:
+// Sneak Attack wants a finesse or a ranged weapon, Divine Smite a melee
+// weapon attack), said where the author builds it and the player reads it.
+function strikeLine(action: FeatureAction, t: T): string | null {
+  const melee = action.steps.some((step) => step.kind === "attack" && step.reach === "melee");
+  switch (actionStrike(action)) {
+    case "wielded":
+      return t("A weapon attack with the weapon in hand: Sneak Attack (a finesse or ranged weapon) and Divine Smite (a melee hit) ride it as they ride any swing");
+    case "natural":
+      return melee
+        ? t("A melee weapon attack at its own numbers: Divine Smite rides it; Sneak Attack does not, as no finesse or ranged weapon is in it")
+        : t("A ranged weapon attack at its own numbers: Sneak Attack does not ride it, as no ranged weapon is in it, nor Divine Smite, which wants a melee hit");
+    case "spell":
+      return t("A spell attack, not a weapon attack: Sneak Attack and Divine Smite do not ride it");
+    default:
+      return null;
+  }
+}
+
 // When the roll's effects land: "on a hit" or "on a failed save".
 function landsLine(action: FeatureAction, t: T): string | null {
   const mech = actionMech(action);
@@ -143,16 +167,20 @@ function landsLine(action: FeatureAction, t: T): string | null {
 // The lines, in the order the table resolves them. `numbers`: the holder's,
 // when a sheet is known (the Hand, the storyteller); the workshop shows the
 // formula instead.
-export function describeAction(action: FeatureAction, options: { numbers?: ActionNumbers | null; t?: T; resourceName?: (id: string) => string } = {}): string[] {
+// `strike`: the line on what rides a hit; the storyteller's summary leaves
+// it out, as the engine applies those rules without the model.
+export function describeAction(action: FeatureAction, options: { numbers?: ActionNumbers | null; t?: T; resourceName?: (id: string) => string; strike?: boolean } = {}): string[] {
   const t = options.t ?? enT;
   const numbers = options.numbers ?? null;
-  const lines = [activationLine(action, t), costLine(action, t, options.resourceName), targetLine(action, t), ...action.steps.map((step) => stepLine(step, numbers, t))];
+  const wielded = actionStrike(action) === "wielded";
+  const lines = [activationLine(action, t), costLine(action, t, options.resourceName), targetLine(action, t), ...action.steps.map((step) => stepLine(step, numbers, t, wielded))];
   const lands = landsLine(action, t);
-  return lands ? [...lines, lands] : lines;
+  const strike = options.strike === false ? null : strikeLine(action, t);
+  return [...lines, ...(lands ? [lands] : []), ...(strike ? [strike] : [])];
 }
 
 // One line for the storyteller's sheet summary: name, turn, roll and dice.
 export function actionSummary(action: FeatureAction, numbers: ActionNumbers | null): string {
-  const lines = describeAction(action, { numbers });
+  const lines = describeAction(action, { numbers, strike: false });
   return `${action.name}: ${lines.slice(2).join("; ")} (${lines[0].toLowerCase()}; ${lines[1].toLowerCase()})`;
 }

@@ -22,6 +22,8 @@ import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { actionMech } from "@/lib/srd/feature-actions";
 import { textKey } from "@/lib/language/text-logic";
 import { whileAnswering } from "@/lib/dm/feature-action-answering";
+import { handleAoeDamage } from "@/lib/dm/aoe-damage";
+import { furtherAllies, furtherFoes, reactionPlacement } from "@/lib/dm/feature-action-reach";
 
 export function actionReaction(ctx: Ctx): ToolResult | null {
   const held = heldActionNamed(ctx.sheet, ctx.args.feature);
@@ -39,10 +41,23 @@ export function actionReaction(ctx: Ctx): ToolResult | null {
   const [latest] = spec ? openTriggersFor(ask, spec).slice(-1) : [];
   const foe = ctx.args.targetEnemyId?.trim() || latest?.creatureId || null;
   const mech = actionMech(held.action);
+  const action = held.action;
+  const encounter = ctx.encounter;
+  const reason = `${name} (reaction)`;
   const result: ToolResult = whileAnswering(sheet.id, name, (): ToolResult => {
     if (mech.resolution === "save" || mech.resolution === "auto") {
+      // An area is laid where the trigger happened, and catches whoever
+      // stands in it, as aoe_damage catches a spell's (area-casting.ts).
+      if (action.target.kind === "area") {
+        if (!encounter) return { error: `${name} lays an area on the board, and no fight is on. Nothing was spent.`, refused: "rules" };
+        const placement = reactionPlacement(encounter.id, action, foe);
+        if ("error" in placement) return { error: `${placement.error} Nothing was spent.`, refused: "rules" };
+        return handleAoeDamage(campaign, ctx.turn, JSON.stringify({ casterCharacterId: sheet.id, spell: name, ...placement, reason }), ctx.sheets, ctx.sheetsById);
+      }
       if (!foe) return { error: `${name} acts on the creature it answers, and none is on record. Nothing was spent.`, refused: "rules" };
-      return handleCastAtEnemy(campaign, ctx.turn, JSON.stringify({ characterId: sheet.id, targetEnemyId: foe, spell: name, reason: `${name} (reaction)` }), ctx.sheets, ctx.sheetsById, { asReaction: true });
+      const others = encounter ? furtherFoes(encounter, sheet, action, foe) : [];
+      const aim = others.length ? { targets: [foe, ...others].map((targetEnemyId) => ({ targetEnemyId })) } : { targetEnemyId: foe };
+      return handleCastAtEnemy(campaign, ctx.turn, JSON.stringify({ characterId: sheet.id, ...aim, spell: name, reason }), ctx.sheets, ctx.sheetsById, { asReaction: true });
     } else if (mech.resolution === "attack") {
       if (!foe) return { error: `${name} attacks the creature it answers, and none is on record. Nothing was spent.`, refused: "rules" };
       // The readied mark lets one attack through off the turn, as an
@@ -57,12 +72,16 @@ export function actionReaction(ctx: Ctx): ToolResult | null {
       }
       return swung;
     }
+    // Healing or help: the ally named, else the one the trigger struck, else
+    // its user; then, for several creatures or an area, the allies nearest.
+    const struck = latest && ctx.sheetsById.has(latest.characterId) ? latest.characterId : null;
+    const first = ctx.args.targetCharacterId?.trim() || struck || sheet.id;
+    const allies = [first, ...(encounter ? furtherAllies(encounter, sheet, ctx.sheets, action, first) : [])];
     if (mech.resolution === "heal") {
-      const target = ctx.args.targetCharacterId?.trim() || sheet.id;
-      return applyDmMutation(campaign, ctx.turn.id, "heal", JSON.stringify({ characterId: target, casterId: sheet.id, spell: name, reason: `${name} (reaction)` }), ctx.sheets, ctx.sheetsById).result;
+      const aim = allies.length > 1 ? { targets: allies.map((characterId) => ({ characterId })) } : { characterId: first };
+      return applyDmMutation(campaign, ctx.turn.id, "heal", JSON.stringify({ ...aim, casterId: sheet.id, spell: name, reason }), ctx.sheets, ctx.sheetsById).result;
     }
-    const target = ctx.args.targetCharacterId?.trim() || sheet.id;
-    return handleCastBuff(campaign, ctx.turn, JSON.stringify({ characterId: sheet.id, spell: name, targetCharacterIds: [target] }), ctx.sheets, ctx.sheetsById);
+    return handleCastBuff(campaign, ctx.turn, JSON.stringify({ characterId: sheet.id, spell: name, targetCharacterIds: allies }), ctx.sheets, ctx.sheetsById);
   });
   if (typeof result.error === "string") {
     return result;

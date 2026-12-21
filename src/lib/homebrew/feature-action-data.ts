@@ -35,9 +35,14 @@ export function actionNameClash(actions: readonly FeatureAction[], spellNamed?: 
 
 // The creatures an action may summon: the bestiary's SRD stat blocks, which
 // the summon tools stand up (src/lib/srd/summon-forms.ts), by the names the
-// browser's pickers hold.
+// browser's pickers hold, and the author's own workshop bestiary creatures,
+// which only the save route can see (summonsNamed below) and the table
+// finds on its GMs' shelves (src/lib/content/index.ts actionSpellEntry).
 export const SUMMONABLE: readonly string[] = [...creatureNames.beasts, ...creatureNames.others];
 const SUMMONABLE_KEYS = new Map(SUMMONABLE.map((name) => [textKey(name), name]));
+
+// An SRD creature's name as the bestiary spells it, or null for any other.
+export const srdSummonable = (name: string): string | null => SUMMONABLE_KEYS.get(textKey(name)) ?? null;
 
 function checked(raw: unknown, where: string): { actions: FeatureAction[] } | { error: string } {
   const result = checkFeatureActions(raw);
@@ -45,15 +50,40 @@ function checked(raw: unknown, where: string): { actions: FeatureAction[] } | { 
   const actions: FeatureAction[] = [];
   for (const action of result.ok) {
     const summon = action.steps.find((step) => step.kind === "summon");
-    if (summon && summon.kind === "summon") {
-      const named = SUMMONABLE_KEYS.get(textKey(summon.creature));
-      if (!named) return { error: `${where}: ${action.name} summons "${summon.creature}", which is no creature in the bestiary; pick one from the list.` };
-      actions.push({ ...action, steps: action.steps.map((step) => (step === summon ? { ...summon, creature: named } : step)) });
-    } else {
-      actions.push(action);
-    }
+    const named = summon && summon.kind === "summon" ? srdSummonable(summon.creature) : null;
+    actions.push(summon && named ? { ...action, steps: action.steps.map((step) => (step === summon ? { ...summon, creature: named } : step)) } : action);
   }
   return { actions };
+}
+
+// Every summoning in the entry names a creature its author can see: an SRD
+// one, or one of their own workshop bestiary's (`monsterOf`, the name as
+// their shelf spells it, or null), written as it is spelled there. The
+// first creature neither holds is the refusal. Rewrites the entry's steps.
+export function summonsNamed(kind: HomebrewKind, data: Raw, monsterOf: (name: string) => string | null): string | null {
+  for (const action of entryActions(kind, data)) {
+    for (const step of action.steps) {
+      if (step.kind !== "summon" || srdSummonable(step.creature)) continue;
+      const own = monsterOf(step.creature);
+      if (!own) return `${action.name} summons "${step.creature}", which is no creature in the bestiary or in your workshop's Bestiary; pick one from the list.`;
+      step.creature = own;
+    }
+  }
+  return null;
+}
+
+// A workshop creature renamed: the author's actions that summon it follow.
+export function renameSummoned(kind: HomebrewKind, data: Raw, from: string, to: string): boolean {
+  let changed = false;
+  for (const action of entryActions(kind, data)) {
+    for (const step of action.steps) {
+      if (step.kind === "summon" && textKey(step.creature) === textKey(from) && step.creature !== to) {
+        step.creature = to;
+        changed = true;
+      }
+    }
+  }
+  return changed;
 }
 
 // An action that spends one of its feature's uses needs a feature with uses

@@ -30,6 +30,7 @@ import type { ChargeTrait } from "@/lib/dm/charge-logic";
 import type { GearWeapon } from "@/lib/srd/gear-weapons";
 import { damageTypeFeat, poisonerIgnoresResistance, type DamageTypeFeat } from "@/lib/srd/feat-combat";
 import { hasElvenAccuracy } from "@/lib/srd/feature-effects";
+import { heldActionNamed } from "@/lib/srd/workshop-actions";
 
 // The damage roll a hit or a graze asks for, decided once the d20 is known
 // (attack-swing.ts askDamage). The server throws it at once; real dice park it
@@ -114,6 +115,10 @@ export type AttackRecord = PendingAttack & {
   hitSpent?: string[];
   hitClaims?: string[];
   spell?: string;
+  // A workshop feature's action this attack plays (src/lib/srd/
+  // feature-actions.ts), a spell attack or a weapon's: its condition and its
+  // push or pull land on the hit (feature-action-hit.ts).
+  featureAction?: string;
   // The slot that spell attack spent: the level the spell is of for a kill
   // (Grim Harvest, ar-ws-harvest.ts).
   spellSlot?: number;
@@ -245,6 +250,7 @@ export function attackRecord(plan: AttackPlan, strike: { critExtraDice: number; 
     ...(plan.hitSpent.length ? { hitSpent: plan.hitSpent } : {}),
     ...(plan.hitClaims.length ? { hitClaims: plan.hitClaims } : {}),
     ...(plan.kind === "spell" && plan.args.spell ? { spell: plan.args.spell } : {}),
+    ...(plan.args.spell && heldActionNamed(sheet, plan.args.spell) ? { featureAction: plan.args.spell } : {}),
     ...(plan.kind === "spell" && plan.spellSlotLevel ? { spellSlot: plan.spellSlotLevel } : {}),
     ...(critGear.suffix ? { critGear } : {}),
     ...(extras.stunShot ? { stunShot: true } : {}),

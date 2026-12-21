@@ -46,6 +46,20 @@ export const ACTION_PRESETS = {
       ],
     },
   },
+  strike: {
+    label: "A strike with the weapon in hand",
+    action: {
+      activation: "action",
+      cost: { kind: "use" },
+      range: { kind: "touch" },
+      target: { kind: "creature", count: 1 },
+      steps: [
+        { kind: "attack", reach: "melee", style: "weapon", ability: "str", proficient: true, wielded: true },
+        { kind: "damage", dice: "1d6", type: "thunder" },
+        { kind: "move", direction: "push", feet: 10 },
+      ],
+    },
+  },
   bolt: {
     label: "A ranged spell attack",
     action: {

@@ -744,7 +744,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t).map(swung)),
     ...features,
     // A workshop feature's actions (hand-actions.ts).
-    ...actionCards(sheet, turn, options, t, locale),
+    ...actionCards(sheet, turn, options, t, locale).map(swung),
     ...optionCards(sheet, turn, t),
     ...intimidatingPresenceCards(sheet, turn, t),
     ...subclassSpendCards(sheet, turn, taken, options.board, t),

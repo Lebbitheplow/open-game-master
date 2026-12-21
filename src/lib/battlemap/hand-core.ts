@@ -206,6 +206,10 @@ export type HandCard = {
   // its range. deriveHand gives the card the swing of the weapon pc_attack
   // casts it through (hand-weapon-spell.ts). Absent on every other card.
   castThrough?: { reach: "melee" | "ranged"; extra: { dice: string; type: string } | null; range: { kind: string; feet?: number; areaFeet?: number } | null };
+  // A card that is a weapon attack though it is played as a spell (a
+  // workshop action's strike, src/lib/srd/feature-actions.ts actionStrike):
+  // the riders a swing takes ride it (Divine Smite), sent with its call.
+  ridden?: boolean;
   // A cantrip that is one attack of the Attack action (the Bladesinger's
   // Extra Attack, src/lib/dm/ar-ws-cantrip-attack.ts): afterCommit counts it
   // as the engine does.

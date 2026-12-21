@@ -1,6 +1,7 @@
 import { currentUser, unauthorized } from "@/lib/auth";
 import { createHomebrew, listHomebrew } from "@/lib/db/homebrew";
 import { normalizeHomebrewForSave } from "@/lib/homebrew/species-choice-server";
+import { findHomebrewMonster } from "@/lib/bestiary/homebrew-monsters";
 import { spellFactsFor } from "@/lib/characters/catalog";
 import { homebrewLimitProblems } from "@/lib/homebrew/limits";
 import { serverPublishedNameProblem } from "@/lib/homebrew/published-names-server";
@@ -64,7 +65,7 @@ export async function POST(request: Request) {
     const own = Object.entries(readSpeciesPictures(parsed.data.data.pictures)).filter(([, url]) => mayReadMedia(user, url));
     parsed.data.data.pictures = own.length ? Object.fromEntries(own) : undefined;
   }
-  const normalized = normalizeHomebrewForSave(parsed.data.kind, parsed.data.data, parsed.data.name, (spell) => spellFactsFor(spell, user.id));
+  const normalized = normalizeHomebrewForSave(parsed.data.kind, parsed.data.data, parsed.data.name, (spell) => spellFactsFor(spell, user.id), (name) => findHomebrewMonster(user.id, name)?.draft.name ?? null);
   if ("error" in normalized) {
     return Response.json({ error: normalized.error }, { status: 400 });
   }

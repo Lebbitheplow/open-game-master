@@ -7,7 +7,7 @@ import { renamePrepRefs } from "@/lib/db/prep-refs";
 import { createHomebrew, isPublishedGearName, listHomebrew, updateHomebrew, type HomebrewEntry } from "@/lib/db/homebrew";
 import { spellFactsFor } from "@/lib/characters/catalog";
 import { matchGear } from "@/lib/srd/adventuring-gear";
-import { createHomebrewMonster, listHomebrewMonsters, type HomebrewMonster } from "@/lib/bestiary/homebrew-monsters";
+import { createHomebrewMonster, findHomebrewMonster, listHomebrewMonsters, type HomebrewMonster } from "@/lib/bestiary/homebrew-monsters";
 import { draftFromData } from "@/lib/bestiary/monster-draft";
 import { resolveMonster } from "@/lib/bestiary";
 import type { SettingRef } from "@/lib/worlds/preset";
@@ -392,7 +392,7 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
     const entry = { ...arrival, data: renameHomebrewDataRefs(arrival.kind, withParent, asHere).data };
     // A species' spells are named from the importer's own catalog, as a save
     // names them (issue #833): its homebrew spells arrived first.
-    const normalized = normalizeHomebrewForSave(entry.kind, entry.data, entry.name, (spell) => spellFactsFor(spell, [userId]));
+    const normalized = normalizeHomebrewForSave(entry.kind, entry.data, entry.name, (spell) => spellFactsFor(spell, [userId]), (name) => findHomebrewMonster(userId, name)?.draft.name ?? name);
     if ("error" in normalized) {
       // Said, not dropped in silence: the importer learns what to fix.
       refused.push(`${label(entry.kind, entry.name)} did not come: ${normalized.error}`);

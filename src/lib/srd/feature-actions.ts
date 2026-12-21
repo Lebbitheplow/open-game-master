@@ -103,7 +103,12 @@ export type ActionTarget =
   | { kind: "point" };
 
 export type ActionStep =
-  | { kind: "attack"; reach: "melee" | "ranged"; style: "weapon" | "spell"; ability: ActionNumberAbility; proficient: boolean }
+  // `wielded`: a weapon attack made with the weapon the user carries, at
+  // its own roll and damage, the action's damage riding the hit (as
+  // Booming Blade's does): an ordinary weapon attack in every rule, Sneak
+  // Attack and Divine Smite included. Without it a weapon attack is a
+  // natural one at the numbers below (a claw, a bite).
+  | { kind: "attack"; reach: "melee" | "ranged"; style: "weapon" | "spell"; ability: ActionNumberAbility; proficient: boolean; wielded?: true }
   | { kind: "save"; ability: ActionAbility; dc: { from: ActionNumberAbility } | { fixed: number }; onSuccess: "half" | "none" }
   | { kind: "damage"; dice: string; type: ActionDamageType; addAbility?: ActionNumberAbility; perSlot?: string }
   | { kind: "heal"; dice: string; addAbility?: ActionNumberAbility; perSlot?: string }
@@ -194,6 +199,7 @@ function checkStep(raw: Raw, where: string): Checked<ActionStep> {
           style: raw.style === "spell" ? "spell" : "weapon",
           ability,
           proficient: raw.proficient !== false,
+          ...(raw.wielded === true && raw.style !== "spell" ? { wielded: true as const } : {}),
         },
       };
     }
@@ -296,6 +302,8 @@ export function stepsProblem(name: string, steps: ActionStep[], target: ActionTa
   if (target.kind === "point" && !kinds.includes("summon")) return `${name} is aimed at a point, which only a summoning uses.`;
   if (kinds.includes("summon") && target.kind !== "point" && target.kind !== "self") return `${name} summons at a point in range, or beside its user.`;
   if (target.kind === "area" && kinds[0] === "attack") return `${name} attacks one creature at a time: an area takes a saving throw.`;
+  const attack = steps.find((step): step is Extract<ActionStep, { kind: "attack" }> => step.kind === "attack");
+  if (attack?.wielded && target.kind === "creature" && target.count > 1) return `${name} strikes with its user's weapon, at one creature: make the action one attack.`;
   return null;
 }
 
@@ -347,6 +355,12 @@ function withoutUpcast(step: ActionStep): ActionStep {
   return copy;
 }
 
+function withoutAbility(step: Extract<ActionStep, { kind: "damage" }>): ActionStep {
+  const copy = { ...step };
+  delete copy.addAbility;
+  return copy;
+}
+
 // One action as stored, or why it cannot be: every pick is one the engine
 // runs, and a block it cannot run is refused whole, never half kept.
 export function checkFeatureAction(raw: unknown, index = 0): Checked<FeatureAction> {
@@ -369,18 +383,25 @@ export function checkFeatureAction(raw: unknown, index = 0): Checked<FeatureActi
     if ("error" in checked) return checked;
     steps.push(checked.ok);
   }
-  // A slot's upcast only reads with a slot to pay.
-  const slotless = cost.ok.kind === "slot" ? steps : steps.map(withoutUpcast);
+  // A slot's upcast only reads with a slot to pay. A strike with the user's
+  // weapon adds the weapon's own modifier, and its riding dice are fixed.
+  const wielded = steps.some((step) => step.kind === "attack" && step.wielded);
+  const slotless = (cost.ok.kind === "slot" && !wielded ? steps : steps.map(withoutUpcast)).map((step) => (wielded && step.kind === "damage" && step.addAbility ? withoutAbility(step) : step));
   const problem = stepsProblem(where, slotless, target);
   if (problem) return { error: problem };
-  // A reaction answers the moment that called it, on one creature or its
-  // user: use_reaction resolves it through cast_at_enemy, pc_attack, heal or
-  // cast_buff (src/lib/dm/feature-action-reaction.ts), none of which lays an
-  // area or brings a creature off the user's turn.
-  if (activation === "reaction" && (target.kind === "area" || target.kind === "point" || slotless.some((step) => step.kind === "summon" || step.kind === "end_condition"))) {
-    return { error: `${where} is a reaction: it answers with one creature or on its user. Make the area, the summoning or the cure an action of its own.` };
+  // A reaction answers the moment that called it: on the creature it
+  // answers, several creatures nearest it, or an area laid on its user or on
+  // that creature (src/lib/dm/feature-action-reaction.ts, feature-action-
+  // reach.ts). A summoning or a cure has no creature or square to take from
+  // its trigger, so it stays an action of its own.
+  if (activation === "reaction" && (target.kind === "point" || slotless.some((step) => step.kind === "summon" || step.kind === "end_condition"))) {
+    return { error: `${where} is a reaction: it answers on a creature, several creatures or an area, never with a summoning or a cure. Make those an action of their own.` };
   }
-  return { ok: { name, activation, ...(trigger ? { trigger } : {}), cost: cost.ok, range, target, steps: slotless } };
+  if (activation === "reaction" && trigger && target.kind === "area" && range.kind !== "self" && !ACTION_TRIGGERS[trigger].aimsAt) {
+    return { error: `${where} lays its area on the creature it answers, and "${ACTION_TRIGGER_WHAT[trigger]}" names none it could be laid on: make the area start from its user (range Self).` };
+  }
+  // A melee strike with the user's weapon reaches as far as the weapon does.
+  return { ok: { name, activation, ...(trigger ? { trigger } : {}), cost: cost.ok, range: wielded && slotless.some((step) => step.kind === "attack" && step.reach === "melee") ? { kind: "touch" } : range, target, steps: slotless } };
 }
 
 // A feature's actions as stored, or the first one's problem. Two actions of
@@ -464,6 +485,12 @@ export function actionMech(action: FeatureAction): SpellMech {
     }
     return { resolution: "utility", noDamage: true, cures: { conditions: ends!.conditions }, ...targets };
   }
+  if (attack?.wielded) {
+    // Swung through the weapon the user carries (pc-attack-weapon-spell.ts):
+    // the weapon's dice and the action's riding them on a hit.
+    const extra = damage ? { extra: { type: damage.type, tiers: [[1, damage.dice]] as Array<[number, string]> } } : {};
+    return { resolution: "attack", attack: attack.reach, weapon: { reach: attack.reach, ...extra }, noDamage: true, ...(damage ? { damageType: damage.type } : {}), ...laid, ...riders };
+  }
   if (attack) {
     return { resolution: "attack", attack: attack.reach, ...dice, ...laid, ...riders, ...targets };
   }
@@ -471,6 +498,17 @@ export function actionMech(action: FeatureAction): SpellMech {
     return { resolution: "save", save: save.ability, halfOnSave: save.onSuccess === "half" && Boolean(damage), ...dice, ...laid, ...riders, ...shape, ...targets };
   }
   return { resolution: "auto", ...dice, ...riders, ...shape, ...targets };
+}
+
+// What a hit of the action is in the rules that ride hits (SRD 5.1): a
+// weapon attack with the weapon the user carries is one in every rule; a
+// weapon attack at the action's own numbers is a natural weapon's, a melee
+// one a melee weapon attack (Divine Smite rides it) but with no finesse or
+// ranged weapon in it (Sneak Attack does not); a spell attack is neither.
+export type ActionStrike = "wielded" | "natural" | "spell" | null;
+export function actionStrike(action: FeatureAction): ActionStrike {
+  const attack = stepOf(action, "attack");
+  return !attack ? null : attack.wielded ? "wielded" : attack.style === "weapon" ? "natural" : "spell";
 }
 
 // ---- the holder's numbers ----
@@ -498,7 +536,7 @@ export function actionNumbers(action: FeatureAction, input: ActionNumbersIn): Ac
   const save = stepOf(action, "save");
   const damage = stepOf(action, "damage");
   const heal = stepOf(action, "heal");
-  if (attack) {
+  if (attack && !attack.wielded) {
     out.ability = attack.ability;
     out.attackBonus = attack.ability === "spell" && input.spellAttack !== null ? input.spellAttack : modOf(attack.ability, input) + (attack.proficient ? input.proficiencyBonus : 0);
   }

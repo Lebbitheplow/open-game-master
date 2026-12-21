@@ -150,6 +150,7 @@ export function ActionFields({ action, put, context }: { action: Raw; put: (next
             step={step}
             slotCost={cost.kind === "slot"}
             hasSave={has("save")}
+            wielded={steps.some((entry) => entry.kind === "attack" && entry.wielded === true)}
             put={(next) => set({ steps: ordered(steps.map((entry, at) => (at === index ? next : entry))) })}
             remove={() => set({ steps: steps.filter((_, at) => at !== index) })}
           />

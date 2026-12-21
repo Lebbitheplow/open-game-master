@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -95,9 +96,32 @@ export function DiceField({ label, value, onChange, hint }: { label: string; val
   );
 }
 
-type StepProps = { step: Step; put: (next: Step) => void; remove: () => void; slotCost: boolean; hasSave: boolean };
+// The author's own workshop Bestiary, by name, for a summoning: fetched once
+// a page, as the save route reads the same shelf (feature-action-data.ts
+// summonsNamed). An older host or a failed fetch leaves the SRD list alone.
+let ownCreatures: Promise<string[]> | null = null;
+function useOwnCreatureNames(wanted: boolean): string[] {
+  const [names, setNames] = useState<string[]>([]);
+  useEffect(() => {
+    if (!wanted) return;
+    ownCreatures ??= fetch("/api/homebrew?kind=monster")
+      .then((response) => (response.ok ? response.json() : { entries: [] }))
+      .then((body: { entries?: Array<{ name?: unknown }> }) => (body.entries ?? []).map((entry) => String(entry.name ?? "")).filter(Boolean))
+      .catch(() => []);
+    let live = true;
+    void ownCreatures.then((list) => live && setNames(list));
+    return () => {
+      live = false;
+    };
+  }, [wanted]);
+  return names;
+}
 
-export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepProps) {
+// `wielded`: the action strikes with the weapon in hand, whose own modifier
+// its damage already carries and whose dice do not grow with a slot.
+type StepProps = { step: Step; put: (next: Step) => void; remove: () => void; slotCost: boolean; hasSave: boolean; wielded?: boolean };
+
+export function ActionStepFields({ step, put, remove, slotCost, hasSave, wielded = false }: StepProps) {
   const t = useT();
   const locale = useLocale();
   const kind = String(step.kind) as ActionStepKind;
@@ -105,8 +129,9 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepP
   const abilities = abilityOptions(t, true);
   const plainAbilities = abilityOptions(t, false);
   const addAbilityOptions = [{ value: "", label: t("Nothing") }, ...abilities];
-  const perSlot = slotCost && (kind === "damage" || kind === "heal");
+  const perSlot = slotCost && (kind === "heal" || (kind === "damage" && !wielded));
   const conditions = kind === "condition" ? [...ACTION_FOE_CONDITIONS, ...ACTION_ALLY_CONDITIONS] : [];
+  const ownCreatureNames = useOwnCreatureNames(kind === "summon");
   return (
     <div className="live-in col-span-full rounded-lg border border-stone-800/80 bg-stone-950/40 p-2" data-action-step={kind}>
       <div className="mb-1.5 flex items-center justify-between gap-2">
@@ -121,13 +146,27 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepP
             <SelectField label={t("Reach")} value={step.reach === "ranged" ? "ranged" : "melee"} options={[{ value: "melee", label: t("Melee") }, { value: "ranged", label: t("Ranged") }]} onChange={(reach) => field("reach", reach)} />
             <SelectField
               label={t("Kind of attack")}
-              value={step.style === "spell" ? "spell" : "weapon"}
-              options={[{ value: "weapon", label: t("A weapon attack") }, { value: "spell", label: t("A spell attack") }]}
-              onChange={(style) => field("style", style)}
-              hint={t("Both roll with the numbers below. Features that add to a weapon's hit (Sneak Attack, Divine Smite) ride real weapons only.")}
+              value={step.style === "spell" ? "spell" : step.wielded === true ? "wielded" : "weapon"}
+              options={[
+                { value: "wielded", label: t("With the weapon in hand") },
+                { value: "weapon", label: t("A weapon attack of its own (a claw, a bite)") },
+                { value: "spell", label: t("A spell attack") },
+              ]}
+              onChange={(style) => {
+                const { wielded: _wielded, ...rest } = step;
+                void _wielded;
+                put(style === "wielded" ? { ...rest, style: "weapon", wielded: true } : { ...rest, style });
+              }}
+              hint={
+                step.wielded === true
+                  ? t("Rolls the weapon's own attack and damage. Sneak Attack (a finesse or ranged weapon) and Divine Smite (a melee hit) ride it.")
+                  : step.style === "spell"
+                    ? t("A spell attack is no weapon attack: Sneak Attack and Divine Smite never ride it.")
+                    : t("Rolls with the numbers below. Divine Smite rides a melee one; Sneak Attack wants a real finesse or ranged weapon.")
+              }
             />
-            <SelectField label={t("Rolls with")} value={String(step.ability ?? "str") as (typeof abilities)[number]["value"]} options={abilities} onChange={(ability) => field("ability", ability)} />
-            {step.ability !== "spell" ? <CheckField label={t("Adds proficiency")} checked={step.proficient !== false} onChange={(on) => field("proficient", on)} /> : null}
+            {step.wielded !== true ? <SelectField label={t("Rolls with")} value={String(step.ability ?? "str") as (typeof abilities)[number]["value"]} options={abilities} onChange={(ability) => field("ability", ability)} /> : null}
+            {step.wielded !== true && step.ability !== "spell" ? <CheckField label={t("Adds proficiency")} checked={step.proficient !== false} onChange={(on) => field("proficient", on)} /> : null}
           </>
         ) : null}
         {kind === "save" ? (
@@ -156,7 +195,7 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepP
             onChange={(type) => field("type", type)}
           />
         ) : null}
-        {kind === "damage" || kind === "heal" ? (
+        {kind === "heal" || (kind === "damage" && !wielded) ? (
           <SelectField label={t("Adds the modifier of")} value={String(step.addAbility ?? "") as (typeof addAbilityOptions)[number]["value"]} options={addAbilityOptions} onChange={(ability) => field("addAbility", ability || undefined)} />
         ) : null}
         {perSlot ? <TextField label={t("More per slot level above")} value={String(step.perSlot ?? "")} onChange={(dice) => field("perSlot", dice.replace(/\s+/g, "").toLowerCase() || undefined)} placeholder="1d6" maxLength={20} hint={t("Leave empty for none.")} /> : null}
@@ -196,7 +235,7 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave }: StepP
         ) : null}
         {kind === "summon" ? (
           <>
-            <TextField label={t("Creature")} value={String(step.creature ?? "")} onChange={(creature) => field("creature", creature)} suggestions={SUMMONABLE} maxLength={80} hint={t("From the bestiary's stat blocks.")} />
+            <TextField label={t("Creature")} value={String(step.creature ?? "")} onChange={(creature) => field("creature", creature)} suggestions={[...ownCreatureNames, ...SUMMONABLE]} maxLength={80} hint={t("An SRD creature, or one of your own from the workshop's Bestiary. A table finds yours on its GMs' shelves.")} />
             <NumberField label={t("How many")} value={Number(step.count ?? 1)} min={1} max={ACTION_LIMITS.summonCount} onChange={(count) => field("count", count === "" ? 1 : count)} />
             <SelectField
               label={t("For")}
