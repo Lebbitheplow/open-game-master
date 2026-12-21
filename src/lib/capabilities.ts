@@ -561,6 +561,21 @@ export const SERVER_FEATURES = {
   // /api/admin/kokoro. An older host refuses the provider and answers the
   // download with a 404, so the app leaves the choice out there.
   builtinKokoro: true,
+  // A GM's own starters (/api/starters): Save as a starter beside the
+  // ready-made ones, and their "Yours" rows. An older host has no route, so
+  // the picker shows the ready-made ones alone there.
+  savedStarters: true,
+  // Roll tables that roll others a number of times, refuse a loop at save,
+  // and roll [[dice]] in a row; the spreadsheet reader fills the rows box.
+  // An older host would save "(1d4 times)" as part of a table's name, so
+  // the count picker and the spreadsheet button wait for this flag.
+  tableRepeats: true,
+  // [[dice]] in lore kept at a table (/api/campaigns/[id]/lore/[entryId]/roll).
+  // An older host has no route, so the GM's tap only tries the roll there.
+  loreDice: true,
+  // The plugin browser's tags, kinds, licences, sizes and detail view, from
+  // the optional fields a registry index may carry (docs/worlds.md).
+  registryDetails: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

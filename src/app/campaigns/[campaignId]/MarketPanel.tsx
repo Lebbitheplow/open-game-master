@@ -24,6 +24,7 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { shopStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The market (docs/vtt-parity-implementation-plan.md 11.1): the shops at
 // the party's place, stock as tiles with a price chip in coin, a Buy on
@@ -389,6 +390,7 @@ export function MarketPanel({
             <div className="basis-full">
               <StarterPicker
                 kind="shop"
+                save={{ name: draft.name, build: () => shopStarterOf(draft, draft.stock ?? []) }}
                 hint={t("A name and a shelf with prices. Say where it stands and who keeps it.")}
                 draft={draft}
                 onChange={setDraft}

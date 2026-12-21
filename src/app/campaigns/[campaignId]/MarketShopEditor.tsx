@@ -15,6 +15,8 @@ import { KitButton, panelField, SettingToggle } from "./PanelKit";
 import { KIND_KEYS, SIZE_KEYS } from "./MarketPanel";
 import { textKey } from "@/lib/language/text-logic";
 import { useT, useTp } from "@/lib/locale";
+import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { shopStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The translator's shape, for the label helper below: `t` comes in first
 // (src/lib/story-window.ts).
@@ -185,6 +187,16 @@ export function MarketShopEditor({
 
   return (
     <div className="panel reveal space-y-2.5 rounded-lg p-2.5" role="group" aria-label={t("Edit {name}", { name: shop.name })}>
+      <StarterPicker
+        kind="shop"
+        pickable={false}
+        hint=""
+        draft={draft}
+        onChange={() => undefined}
+        describe={(starter) => ({ name: starter.name, line: starter.about })}
+        fill={() => draft}
+        save={{ name: draft.name, build: () => shopStarterOf(draft, lines) }}
+      />
       <div className="flex flex-wrap items-center gap-1.5">
         <input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} maxLength={80} aria-label={t("Shop name")} className={cn(panelField, "min-w-[9rem] flex-1")} />
         <Select size="sm" label={t("Kind of shop")} value={draft.kind} options={KINDS.map((kind) => ({ value: kind as string, label: t(KIND_KEYS[kind]) }))} onChange={(kind) => setDraft({ ...draft, kind })} className="pk-w-28" />

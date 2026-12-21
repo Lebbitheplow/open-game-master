@@ -38,6 +38,7 @@ import { NpcEditorFields } from "@/app/workshop/cast/NpcEditorFields";
 import { compareNames, textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { personStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The NPC forge.
 //
@@ -389,10 +390,12 @@ export function DmNpcForgePanel({
 
   const editor = (
     <div className="space-y-3">
-      {selected ? null : (
+      {(
         <StarterPicker
           key={npcs.length}
           kind="person"
+          pickable={!selected}
+          save={{ name: draft.name, build: () => personStarterOf(draft) }}
           hint={t("A personality, wants and a way of talking. The name and the place are yours to give.")}
           draft={draft}
           onChange={setDraft}

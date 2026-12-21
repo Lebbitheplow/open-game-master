@@ -15,6 +15,7 @@ import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { fightStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The prepared-encounter form: a name, the roster (picked or typed), where it
 // happens, which map, and the notes. Split out of DmEncounterPrepPanel so
@@ -58,16 +59,20 @@ export function EncounterForm({
       )}
     >
       <SectionHead title={t("The fight")} glyph="system-encounters" className="mb-1" />
-      {fresh ? (
+      {(
         <StarterPicker
           kind="fight"
+          pickable={fresh}
+          save={{ name: value.name, build: () => fightStarterOf(value) }}
           hint={t("Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.")}
           draft={value}
           onChange={onChange}
-          describe={(starter) => ({ name: starter.name, line: t("Level {level}: {who}", { level: starter.level, who: rosterSummary(starter.enemies) }) })}
+          // A fight of your own names no level: it was fair for the party you
+          // made it for, which the line cannot know.
+          describe={(starter) => ({ name: starter.name, line: starter.id.startsWith("yours:") ? rosterSummary(starter.enemies) : t("Level {level}: {who}", { level: starter.level, who: rosterSummary(starter.enemies) }) })}
           fill={(starter) => ({ ...value, name: starter.name, enemies: formatRoster(starter.enemies), battlefield: starter.battlefield, scene: starter.scene, notes: starter.notes })}
         />
-      ) : null}
+      )}
       <input
         value={value.name}
         maxLength={TEMPLATE_NAME_MAX}

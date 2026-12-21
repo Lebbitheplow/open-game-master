@@ -17,7 +17,7 @@ import {
   TABLE_NAME_MAX,
 } from "@/lib/dm/roll-table-logic";
 import type { RollTable } from "@/lib/db/roll-tables";
-import { offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 import { Sheet } from "@/components/ui/Sheet";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { appendLine } from "@/lib/workshop/pickers";
@@ -28,6 +28,7 @@ import { SpreadsheetImport } from "@/app/workshop/tables/SpreadsheetImport";
 import { TableEditorNotes } from "@/app/workshop/tables/TableEditorNotes";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { tableStarterRows } from "@/lib/workshop/starters/saved-logic";
 
 // The DM's random tables, and the monster lookup beside them. Both are the
 // DM's own reference: rolling a table writes an ordinary roll everyone can
@@ -70,7 +71,11 @@ export function DmTablesPanel({
   const [noReplacement, setNoReplacement] = useState(false);
   // Drafting rows is the story model's job; a server without one offers the
   // paste box alone.
-  const canDraft = offersStoryModel(useCapabilities());
+  const capabilities = useCapabilities();
+  const canDraft = offersStoryModel(capabilities);
+  // The spreadsheet reader writes rows an older host reads the same way, but
+  // it ships with the count picker, so one flag says both are here.
+  const tableExtras = hostOffers(capabilities, "tableRepeats");
   const [error, setError] = useState("");
   const [result, setResult] = useState<RollResult | null>(null);
   const rows = layout === "rows";
@@ -288,11 +293,13 @@ export function DmTablesPanel({
 
   const editor = (
     <>
-      {editing ? null : (
+      {(
         <div className="mb-2">
           <StarterPicker
             key={tables.length}
             kind="table"
+            pickable={!editing}
+            save={{ name, build: () => (text.trim() ? { rows: tableStarterRows(text) } : null) }}
             hint={t("Eight rows each, written to fit any world. Change, add or cut rows before you save.")}
             draft={{ name, text }}
             onChange={(next) => {
@@ -354,7 +361,7 @@ export function DmTablesPanel({
           editingId={editingId}
           onInsert={(line) => setText((current) => appendLine(current, line))}
         />
-        <SpreadsheetImport current={text} onUse={setText} />
+        {tableExtras ? <SpreadsheetImport current={text} onUse={setText} /> : null}
       </div>
       <TableEditorNotes text={text} />
       <div className="mt-1.5 flex flex-wrap items-center gap-2">

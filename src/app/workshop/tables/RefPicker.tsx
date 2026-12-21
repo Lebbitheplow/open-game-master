@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { refText, ROLL_REF_KINDS, type RollRefKind } from "@/lib/dm/roll-table-logic";
 import { Switch } from "@/components/ui/Switch";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { RollTable } from "@/lib/db/roll-tables";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { ContentPick } from "@/components/ui/ContentPick";
@@ -66,6 +67,8 @@ export function RefPicker({
   const [kind, setKind] = useState<RollRefKind>("table");
   const [times, setTimes] = useState<Times>("1");
   const [unique, setUnique] = useState(false);
+  // An older host would keep "(1d4 times)" as part of the table's name.
+  const counts = hostOffers(useCapabilities(), "tableRepeats");
   const [npcs, setNpcs] = useState<Named[] | null>(null);
   const [lore, setLore] = useState<Named[] | null>(null);
   const [monsters, setMonsters] = useState<Named[] | null>(null);
@@ -155,7 +158,7 @@ export function RefPicker({
         </>
       ) : list && list.length ? (
         <>
-        {kind === "table" ? (
+        {kind === "table" && counts ? (
           <span className="reveal flex flex-wrap items-center gap-1.5">
             <span className="w-36">
               <Select<Times>

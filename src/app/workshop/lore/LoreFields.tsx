@@ -1,5 +1,6 @@
 "use client";
 
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { rollExpression } from "@/lib/dice";
 import { useRef, useState } from "react";
 import { EyeOff, Image as ImageIcon, Loader2, Trash2, Users } from "lucide-react";
@@ -152,7 +153,8 @@ export function LoreBody({
   // At a table the GM's tap rolls on the server's dice, goes on record and
   // is the number the storyteller reads from then on; during prep it only
   // tries the roll in the page.
-  const atTable = dmView && campaignId && entry.id && entry.rolled !== undefined;
+  const kept = hostOffers(useCapabilities(), "loreDice");
+  const atTable = kept && dmView && campaignId && entry.id && entry.rolled !== undefined;
   const roll = atTable
     ? async (_expression: string, index: number) => {
         const response = await fetch(`/api/campaigns/${campaignId}/lore/${entry.id}/roll`, {
