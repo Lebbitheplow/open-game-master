@@ -70,7 +70,7 @@ export function createUpload(campaignId: string, body: Record<string, unknown>):
   );
 }
 
-export function uploadAction(campaignId: string, uploadId: string, action: "finish" | "cancel" | "retry"): Promise<{ upload: UploadView }> {
+export function uploadAction(campaignId: string, uploadId: string, action: "finish" | "cancel" | "retry" | "write"): Promise<{ upload: UploadView }> {
   return fetch(`${base(campaignId)}/${uploadId}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action }) }).then((response) =>
     json<{ upload: UploadView }>(response),
   );

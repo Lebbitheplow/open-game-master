@@ -1,6 +1,6 @@
 "use client";
 
-import { ClipboardList, FileAudio, Loader2, Mic } from "lucide-react";
+import { AudioLines, ClipboardList, FileAudio, Loader2, Mic } from "lucide-react";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
@@ -20,6 +20,8 @@ export function SessionUploadStrip({ campaignId }: { campaignId: string }) {
   const { open } = useAddSessionState();
   const [uploads, setUploads] = useState<UploadView[]>([]);
   const active = uploads.filter((upload) => upload.status === "queued" || upload.status === "working");
+  // Written down, and waiting for the GM to say who its voices are.
+  const waiting = uploads.filter((upload) => upload.status === "waiting");
 
   // Read on arrival and whenever the dialog closes; every five seconds
   // while one is under way.
@@ -48,7 +50,7 @@ export function SessionUploadStrip({ campaignId }: { campaignId: string }) {
 
   const state = recording?.state;
   const taking = state && (state.status === "recording" || state.status === "paused" || state.status === "stopping");
-  if (!taking && !active.length) return null;
+  if (!taking && !active.length && !waiting.length) return null;
   return (
     <div className="stagger flex flex-wrap items-center gap-1.5 px-3 py-1.5" data-session-upload-strip="">
       {taking ? (
@@ -72,6 +74,17 @@ export function SessionUploadStrip({ campaignId }: { campaignId: string }) {
         >
           <Loader2 aria-hidden="true" className="size-3.5 animate-spin text-amber-400/80" />
           {upload.status === "queued" ? t("A session waits its turn") : t("Bringing a session in: {percent}%", { percent: Math.round(progressFraction(upload) * 100) })}
+        </button>
+      ))}
+      {waiting.map((upload) => (
+        <button
+          key={upload.id}
+          type="button"
+          onClick={() => openAddSession({ uploadId: upload.id })}
+          className="reveal-pop inline-flex min-h-10 items-center gap-1.5 rounded-full border border-amber-500/50 bg-amber-950/40 px-3 text-[12px] text-amber-100 hover:border-amber-400/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60 sm:min-h-8"
+        >
+          <AudioLines aria-hidden="true" className="size-3.5 text-amber-300" />
+          {t("Say who is speaking")}
         </button>
       ))}
     </div>

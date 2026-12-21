@@ -10,6 +10,8 @@ import type { UploadView } from "@/lib/session-upload/service";
 import { progressFraction, progressWords, type SpeakerChoice } from "@/lib/session-upload/upload-logic";
 import { patchUpload, uploadAction } from "@/app/campaigns/[campaignId]/session-upload-client";
 import type { UploadLine } from "@/lib/db/voice-transcript";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { SessionVoices } from "@/app/campaigns/[campaignId]/SessionVoices";
 
 // Where an upload stands, in words and a bar, with what the GM can do
 // there: cancel it, try a failed one again, say who each voice is.
@@ -27,6 +29,8 @@ function viewOf(upload: UploadView) {
     part: upload.part,
     parts: upload.parts,
     ahead: upload.ahead,
+    voiceCount: upload.voiceCount,
+    unnamed: upload.unnamed,
   };
 }
 
@@ -77,9 +81,12 @@ export function UploadProgress({
   onChanged: (upload: UploadView) => void;
 }) {
   const t = useT();
+  const capabilities = useCapabilities();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const tracks = Object.entries(upload.tracks);
+  // An older host sends no voices; this one may have none to show yet.
+  const voices = hostOffers(capabilities, "speakerSeparation") && upload.voices?.length ? upload.voices : null;
   const active = upload.status === "working" || upload.status === "queued" || upload.status === "receiving";
 
   async function act(action: "cancel" | "retry") {
@@ -147,6 +154,8 @@ export function UploadProgress({
         </section>
       ) : null}
 
+      {voices ? <SessionVoices campaignId={campaignId} upload={upload} speakers={speakers} onChanged={onChanged} /> : null}
+
       {upload.status === "done" && !tracks.length && upload.kind !== "paste" ? (
         <UnnamedLines campaignId={campaignId} upload={upload} speakers={speakers} />
       ) : null}
@@ -163,7 +172,7 @@ export function UploadProgress({
             <RefreshCw aria-hidden="true" className="size-4" /> {t("Try again")}
           </button>
         ) : null}
-        {active && upload.stage !== "finishing" ? (
+        {(active || upload.status === "waiting") && upload.stage !== "finishing" ? (
           <button type="button" disabled={busy} onClick={() => void act("cancel")} className={ui.btnSecondary}>
             <X aria-hidden="true" className="size-4" /> {t("Cancel this session")}
           </button>
@@ -238,7 +247,8 @@ function UnnamedLines({ campaignId, upload, speakers }: { campaignId: string; up
       body: JSON.stringify({ ids: [line.id], speaker }),
     });
   }
-  const unnamed = lines?.filter((line) => line.speaker === "Speaker").length ?? 0;
+  // "Speaker 2": a voice told apart but never named.
+  const unnamed = lines?.filter((line) => /^Speaker( \d+)?$/.test(line.speaker)).length ?? 0;
   return (
     <section className="space-y-2">
       <button type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open} className={ui.btnSmall}>
@@ -258,7 +268,7 @@ function UnnamedLines({ campaignId, upload, speakers }: { campaignId: string; up
                 <div className="mt-1.5">
                   <SpeakerSelect
                     label={t("Who said: {line}", { line: line.text.slice(0, 60) })}
-                    value={line.speaker === "Speaker" ? null : speakers.find((choice) => choice.label === line.speaker) ?? { kind: "guest", label: line.speaker }}
+                    value={/^Speaker( \d+)?$/.test(line.speaker) ? null : speakers.find((choice) => choice.label === line.speaker) ?? { kind: "guest", label: line.speaker }}
                     speakers={speakers}
                     fallback={line.speaker}
                     onChange={(choice) => void label(line, choice)}
