@@ -296,6 +296,7 @@ export function EncounterPanel({
                 {enemy.phase && enemy.status === "alive" ? (
                   <span
                     key={`phase-${enemy.phase}`}
+                    data-enemy-phase={enemy.phase}
                     title={t("Its stat block has changed: {phase}", { phase: enemy.phase })}
                     className="motion-pop ml-1.5 max-w-[9rem] shrink truncate rounded-full border border-violet-500/50 bg-violet-950/30 px-2 py-0.5 text-[10px] text-violet-200"
                   >

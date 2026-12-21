@@ -1,0 +1,175 @@
+// A creature's phases and regional effects (src/lib/bestiary/phase-logic.ts,
+// regional-logic.ts), on desktop and phone, by night and by day, on the
+// website and in the app's screens: the bestiary editor's Phases group shows
+// a saved phase, adds a second that moves in, and saves it; the Regional
+// effects group shows its lines and the fading; a test fight against the
+// creature, bloodied from the GM seat, puts the phase on the tracker with a
+// chip that pops in. Axe-clean in both themes, finger-sized on a phone.
+import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
+
+const claw = { name: "Claw", toHit: 5, damage: "1d6+3", type: "slashing" };
+const lava = { name: "Lava Spit", toHit: 6, damage: "2d8", type: "fire" };
+
+const scenario = {
+  name: "boss-phases",
+  viewports: ["desktop", "phone"],
+  async run(t) {
+    const { page, root, api, base } = t;
+    const phone = t.viewport === "phone";
+    await api.post(`${base}/api/profile/tours`, { data: { finished: ["bestiary", "homebrew", "world"].map((tool) => ({ id: `workshop-${tool}`, version: 2, how: "ended" })) } });
+    const made = await api.post(`${base}/api/workshops`, { data: { title: `Phases ${Date.now().toString(36)}`, description: "" } });
+    check(made.ok(), "a workshop for the check");
+    const workshopId = (await made.json()).workshop.id;
+    const bestiary = `${base}/api/campaigns/${workshopId}/dm/bestiary`;
+    const name = `Ember Wyrm ${t.viewport}${t.app ? "a" : "w"}`;
+    const created = await api.post(bestiary, {
+      data: {
+        from: "draft",
+        desc: "",
+        draft: {
+          name,
+          ac: 15,
+          maxHp: 100,
+          dexMod: 0,
+          saveMods: {},
+          speed: "40",
+          cr: 2,
+          attacks: [claw],
+          attacksPerTurn: 1,
+          traits: [],
+          resist: "",
+          immune: "",
+          vulnerable: "",
+          conditionImmune: "",
+          type: "dragon",
+          size: "Large",
+          phases: [{ name: "Molten Fury", at: 50, ac: 18, attacks: [lava], resist: "cold", look: "fire-elemental", line: "The wyrm's scales crack and fire pours out." }],
+          regional: { effects: ["Springs within a mile of its lair run hot.", "Ash falls like snow at dusk."], fadeDays: "1d10" },
+        },
+      },
+    });
+    check(created.ok(), `the creature saved (${created.status()})`);
+    const monster = (await created.json()).monster;
+    const reread = async () => (await (await api.get(bestiary)).json()).monsters.find((entry) => entry.id === monster.id);
+
+    const themes = async (shot, scope) => {
+      await page.locator(scope).first().evaluate((node) => node.setAttribute("data-axe-scope", "phases"));
+      for (const theme of ["dark", "light"]) {
+        await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+        await untilStill(page);
+        const found = await axeViolations(page, '[data-axe-scope="phases"]');
+        check(found.length === 0, `axe on ${shot} by ${theme === "dark" ? "night" : "day"}: ${found.map((entry) => `${entry.id} (${entry.impact})`).join(", ")}`);
+        await t.shot(theme === "dark" ? shot : `${shot}-day`);
+      }
+      await page.evaluate(() => (document.documentElement.dataset.theme = "dark"));
+      await page.locator('[data-axe-scope="phases"]').first().evaluate((node) => node.removeAttribute("data-axe-scope"));
+    };
+    const fingerSized = async (scope, what) => {
+      if (!phone) return;
+      const small = await page.locator(scope).first().evaluate((node) =>
+        // The block's own attack editor and defence chips, reused in a phase
+        // as the block's Attacks and Defences show them, are that editor's
+        // to size; the controls the groups add are held to 40px here.
+        [...node.querySelectorAll("button")]
+          .filter((entry) => !entry.closest("[data-kit-reused]"))
+          // A stepper's target is the whole 40px stepper (kit.css .kit-stepper),
+          // as scenario 167 measures it.
+          .filter((entry) => ((box) => box.height > 0 && box.height < 39.5)((entry.closest(".kit-stepper") ?? entry).getBoundingClientRect()))
+          .map((entry) => entry.getAttribute("aria-label") || entry.textContent?.trim()),
+      );
+      check(small.length === 0, `every button in ${what} is finger-sized (${small.join(", ")})`);
+      const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      check(over <= 1, `the page does not scroll sideways (${over}px)`);
+    };
+
+    // ---- the editor: Phases ----
+    await t.open(`/workshop/${workshopId}?system=bestiary&open=${monster.id}`);
+    const group = (id) => page.locator(`${root}[data-group="monster-${id}"], [role="dialog"] [data-group="monster-${id}"]`).locator("visible=true").first();
+    const phases = group("phases");
+    if (!(await phases.isVisible().catch(() => false))) {
+      const row = page.locator(`${root}li button`, { hasText: name }).locator("visible=true").first();
+      await eventually(() => row.isVisible(), { timeoutMs: 30_000, label: "the creature's row" });
+      await t.tap(row);
+    }
+    await eventually(() => phases.isVisible(), { timeoutMs: 30_000, label: "the Phases group" });
+    const toggle = phases.locator(".cc-group-toggle");
+    check(/Molten Fury at 50%/.test(await toggle.innerText()), `the closed group says what it holds (${await toggle.innerText()})`);
+    await t.tap(toggle);
+    const first = phases.locator('[data-phase-card="0"]');
+    await eventually(() => first.isVisible(), { label: "the saved phase" });
+    check((await first.getByRole("textbox").first().inputValue()) === "Molten Fury", "its name reads back");
+    check(await first.evaluate((node) => [...node.querySelectorAll("input")].some((input) => input.value === "Lava Spit")), "its attack reads back");
+    check(/fire elemental/i.test(await first.innerText()), "its look reads back");
+    await t.tap(phases.getByRole("button", { name: "Add a phase" }));
+    const second = phases.locator('[data-phase-card="1"]');
+    await eventually(() => second.isVisible(), { label: "the new phase" });
+    const moving = await second.evaluate((node) => node.getAnimations().length);
+    check(moving > 0, `the new phase moves in (${moving} animations)`);
+    check(/When it falls to a quarter|When it drops to 0/.test(await second.innerText()), "the new phase starts lower than the first");
+    await second.getByRole("textbox").first().fill("Last Ember");
+    await first.scrollIntoViewIfNeeded();
+    await untilStill(page);
+    await themes("editor-phases", `${root}[data-group="monster-phases"], [role="dialog"] [data-group="monster-phases"]`);
+    await fingerSized('[data-group="monster-phases"]', "the Phases group");
+
+    // ---- the editor: Regional effects ----
+    const regional = group("regional");
+    await regional.scrollIntoViewIfNeeded();
+    check(/2 effects · fade over 1d10 days/.test(await regional.locator(".cc-group-toggle").innerText()), "the closed group counts the effects and the fading");
+    await t.tap(regional.locator(".cc-group-toggle"));
+    await eventually(() => regional.locator('[data-regional-line="1"]').isVisible(), { label: "the regional lines" });
+    check((await regional.locator('[data-regional-line="0"] textarea').inputValue()) === "Springs within a mile of its lair run hot.", "the first line reads back");
+    await untilStill(page);
+    await themes("editor-regional", `${root}[data-group="monster-regional"], [role="dialog"] [data-group="monster-regional"]`);
+    await fingerSized('[data-group="monster-regional"]', "the Regional effects group");
+
+    // ---- saved ----
+    await t.tap(page.getByRole("button", { name: "Save the block" }).locator("visible=true").first());
+    await eventually(async () => ((await reread())?.draft.stats.phases?.length ?? 0) === 2, { timeoutMs: 20_000, label: "the second phase saved" });
+    const saved = (await reread()).draft.stats.phases;
+    check(saved[1].name === "Last Ember", `the second phase keeps its name (${saved[1].name})`);
+    check(saved[1].at < 50, `and starts lower (${saved[1].at})`);
+
+    // ---- at the table: the tracker ----
+    const started = await api.post(`${base}/api/workshops/${workshopId}/test-fight`, { data: { creature: { monster: monster.slug, count: 1 }, runner: "person" } });
+    check(started.ok(), `a test fight against it (${started.status()}): ${(await started.text()).slice(0, 200)}`);
+    const tableId = (await started.json()).campaignId;
+    await eventually(async () => (await (await api.get(`${base}/api/campaigns/${tableId}`)).json()).encounter?.orderReady, { timeoutMs: 60_000, label: "the test fight's order" });
+    // A test table is on no home list, so it is followed as its link is,
+    // in the app by the shell's own navigation (as scenario 166 does).
+    if (t.app) {
+      await page.evaluate((to) => window.odmShell.navigation.push(to), `/campaigns/${tableId}`);
+      await eventually(async () => (await t.url()).pathname === `/campaigns/${tableId}`, { timeoutMs: 30_000, label: "the test table in the app" });
+    } else {
+      await t.open(`/campaigns/${tableId}`);
+    }
+    await openPanelTab(t, "party");
+    const enemy = (await (await api.get(`${base}/api/campaigns/${tableId}`)).json()).encounter.enemies[0];
+    await page.evaluate(() => {
+      window.__phaseChips = [];
+      document.addEventListener("animationstart", (event) => {
+        if (event.target instanceof Element && event.target.hasAttribute("data-enemy-phase")) window.__phaseChips.push(event.animationName);
+      }, true);
+    });
+    const hurt = await api.post(`${base}/api/campaigns/${tableId}/dm/invoke`, { data: { name: "damage_enemy", args: { enemyId: enemy.id, amount: 55, type: "slashing", source: "hazard" } } });
+    check(hurt.ok(), `the GM seat bloodied it (${hurt.status()})`);
+    const told = JSON.stringify(await hurt.json());
+    check(/fire pours out/.test(told), `the result tells of the change (${told.slice(0, 200)})`);
+    const chip = page.locator(`${root}[data-enemy-phase="Molten Fury"]`).locator("visible=true").first();
+    await eventually(() => chip.isVisible(), { timeoutMs: 20_000, label: "the phase on the tracker" });
+    const popped = await page.evaluate(() => window.__phaseChips.length);
+    check(popped > 0, `the chip popped in (${popped})`);
+    await chip.scrollIntoViewIfNeeded();
+    await untilStill(page);
+    const tracker = await chip.evaluate((node) => {
+      const row = node.closest("li") ?? node.parentElement;
+      row?.setAttribute("data-phase-row", "1");
+      return Boolean(row);
+    });
+    check(tracker, "the chip sits on the enemy's row");
+    await themes("tracker-phase", `${root}[data-phase-row="1"]`);
+    await api.delete(`${base}/api/workshops/${workshopId}/test-fight`).catch(() => undefined);
+  },
+};
+
+export default scenario;

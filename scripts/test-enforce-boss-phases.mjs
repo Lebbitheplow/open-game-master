@@ -135,6 +135,12 @@ await test("GAME STATE carries the new block and the phase's name, and only once
   const block = buildGameStateBlock({ campaign: world.campaign(), members: [], sheets: world.sheets(), encounter: state, recentRolls: [], storySummary: "" });
   assert.match(block, /Lava Spit \+6 \(2d8 fire\)/);
   assert.match(block, /\| phase: Molten Fury/);
+  // What the phase's name costs the prompt: a few tokens on one enemy's
+  // line, only in a fight where it has changed.
+  const { estimateTokens } = await import("../src/lib/dm/context-budget.ts");
+  const unnamed = buildGameStateBlock({ campaign: world.campaign(), members: [], sheets: world.sheets(), encounter: { ...state, enemies: state.enemies.map(({ phase: _phase, ...rest }) => rest) }, recentRolls: [], storySummary: "" });
+  const cost = estimateTokens(block) - estimateTokens(unnamed);
+  assert.ok(cost > 0 && cost <= 8, `the phase line costs ${cost} tokens`);
   // A fresh fight with the same creature has no phase line.
   await spawn();
   const fresh = buildEncounterState(world.campaignId, world.sheets());

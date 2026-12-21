@@ -6,7 +6,6 @@ import { MonsterTile, ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { ContentPick } from "@/components/ui/ContentPick";
-import { OptionGlossary } from "@/components/ui/OptionGlossary";
 import { Field } from "@/app/workshop/kit";
 import { AttackEditor } from "@/app/campaigns/[campaignId]/MonsterFields";
 import { TermPicker } from "@/app/campaigns/[campaignId]/MonsterKitFields";
@@ -126,7 +125,7 @@ function PhaseCard({
   const setTraits = (next: string[]) => onPatch({ traits: next.length ? next : undefined });
   const title = t("Phase {count}", { count: index + 2 });
   return (
-    <li className="reveal flex flex-col gap-2.5 rounded-lg border border-violet-500/25 bg-violet-950/10 p-3">
+    <li data-phase-card={index} className="reveal flex flex-col gap-2.5 rounded-lg border border-violet-500/25 bg-violet-950/10 p-3">
       <div className="flex items-start justify-between gap-2">
         <Field as="label" label={title} className="flex-1">
           <input
@@ -161,7 +160,6 @@ function PhaseCard({
             value={phase.ac ?? stats.ac}
             onChange={(ac) => onPatch({ ac: ac === stats.ac ? undefined : ac })}
             label={t("Armour class in {name}", { name: phase.name || title })}
-            size="sm"
             className="w-fit"
           />
         </Field>
@@ -172,7 +170,6 @@ function PhaseCard({
             value={phase.attacksPerTurn ?? stats.attacksPerTurn ?? 1}
             onChange={(count) => onPatch({ attacksPerTurn: count === (stats.attacksPerTurn ?? 1) ? undefined : count })}
             label={t("Attacks a turn in {name}", { name: phase.name || title })}
-            size="sm"
             className="w-fit"
           />
         </Field>
@@ -202,7 +199,6 @@ function PhaseCard({
                 value={phase.freshHp}
                 onChange={(freshHp) => onPatch({ freshHp })}
                 label={t("Fresh hit points in {name}", { name: phase.name || title })}
-                size="sm"
                 className="w-fit"
               />
             ) : null}
@@ -210,9 +206,11 @@ function PhaseCard({
         </Field>
       </div>
       <Field label={t("Its attacks from now on")} hint={phase.attacks?.length ? t("These replace the block's attacks.") : t("None added: it keeps the block's attacks.")}>
-        <AttackEditor draft={attackDraft} onChange={(next) => onPatch({ attacks: next.stats.attacks.length ? next.stats.attacks : undefined })} />
+        <div data-kit-reused="attacks">
+          <AttackEditor draft={attackDraft} onChange={(next) => onPatch({ attacks: next.stats.attacks.length ? next.stats.attacks : undefined })} />
+        </div>
       </Field>
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div data-kit-reused="defences" className="grid gap-2 sm:grid-cols-2">
         <TermPicker
           label={t("Resistant to")}
           value={phase.resist ?? stats.resist}
@@ -314,7 +312,7 @@ export function RegionalEditor({ draft, onChange }: { draft: MonsterDraft; onCha
       {effects.length ? (
         <ul className="stagger-up flex flex-col gap-1.5">
           {effects.map((line, at) => (
-            <li key={at} className="reveal flex items-start gap-1.5">
+            <li key={at} data-regional-line={at} className="reveal flex items-start gap-1.5">
               <textarea
                 value={line}
                 rows={2}
@@ -339,10 +337,7 @@ export function RegionalEditor({ draft, onChange }: { draft: MonsterDraft; onCha
         </button>
       ) : null}
       {effects.length ? (
-        <Field
-          label={t("After it dies")}
-          aside={<OptionGlossary title={t("After it dies")} entries={[{ name: t("Fading"), blurb: t("Counted on the table's own calendar: the facts stay, marked as fading, until the days are up, then they are retired.") }]} />}
-        >
+        <Field label={t("After it dies")} hint={t("Counted on the table's own calendar: the facts stay, marked as fading, until the days are up.")}>
           <Select
             label={t("How long its regional effects take to fade")}
             value={fadeDays}
