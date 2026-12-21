@@ -295,6 +295,25 @@ await test("a voice sample is a playable 16 kHz WAV, brought up when the room wa
   assert.ok(Math.abs(loudPeak / 0x7fff - 0.8) < 0.01, "a loud one is left alone");
 });
 
+await test("Admin > Speech says the voice models are missing until both files are there at their full size", async () => {
+  const { mkdtempSync, writeFileSync } = await import("node:fs");
+  const os = await import("node:os");
+  const folder = mkdtempSync(path.join(os.tmpdir(), "voices-"));
+  const before = process.env.SPEAKER_SEPARATION_MODELS;
+  process.env.SPEAKER_SEPARATION_MODELS = folder;
+  try {
+    const models = await import("../src/lib/speaker-separation/models.ts");
+    const empty = models.separationStatus();
+    assert.deepEqual([empty.installed, empty.status, empty.supported, empty.downloadMb], [false, "idle", true, 36]);
+    // A download cut short leaves a file of the wrong size: not installed.
+    for (const asset of models.SEPARATION_ASSETS) writeFileSync(path.join(folder, asset.file), "partial");
+    assert.equal(models.separationInstalled(), false);
+  } finally {
+    if (before === undefined) delete process.env.SPEAKER_SEPARATION_MODELS;
+    else process.env.SPEAKER_SEPARATION_MODELS = before;
+  }
+});
+
 // ---------------------------------------------------------------- the real models (opt-in)
 
 const models = process.env.SPEAKER_SEPARATION_MODELS;
