@@ -185,8 +185,3 @@ export class SpeechSegmenter {
     this.keepPreroll(rest);
   }
 }
-
-// Seconds, from a 16 kHz sample index.
-export function sampleSeconds(sample: number): number {
-  return sample / TARGET_RATE;
-}

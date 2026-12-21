@@ -357,6 +357,36 @@ await test("a job cut short by a restart carries on from its last stored stretch
   assert.equal(transcript.listSessionLines(t.world.campaignId, done.sessionNumber).length, 3);
 });
 
+await test("a speaker separator, when one is registered, names a one-microphone recording's voices before the story is written", async () => {
+  // The seam workstream N2 plugs into (src/lib/session-upload/separation.ts).
+  const { registerSpeakerSeparator } = await import("../src/lib/session-upload/separation.ts");
+  const seen = [];
+  registerSpeakerSeparator({
+    ready: () => true,
+    separate: async (input) => {
+      const { existsSync } = await import("node:fs");
+      seen.push({ audio: existsSync(input.audioPath), lines: input.lines.length });
+      return new Map(input.lines.map((line, index) => [line.id, { label: `Speaker ${(index % 2) + 1}` }]));
+    },
+  });
+  try {
+    const t = await table({ human: true });
+    t.model.script([reply({ text: "Two voices argued at the gate." })]);
+    const upload = uploads.createUpload({ campaignId: t.world.campaignId, createdBy: t.world.owner.id, kind: "record", status: "queued", playedAt: new Date().toISOString(), attendees: [], files: [{ name: "Recording", stored: "recording.pcm", bytes: 0, track: "", seconds: null }] });
+    const { writePiece } = await import("../src/lib/session-upload/storage.ts");
+    const samples = speechAt(20, [[1, 3], [10, 3]]);
+    const pcm = new Int16Array(samples.map((value) => Math.round(value * 0x7fff)));
+    await writePiece(upload.id, "recording.pcm", 0, new Uint8Array(pcm.buffer));
+    kickUploadJobs();
+    const done = await settled(upload.id);
+    assert.equal(done.status, "done", done.error);
+    assert.deepEqual(seen, [{ audio: true, lines: 2 }], "the separator ran once, with the audio still on disk");
+    assert.deepEqual(transcript.listSessionLines(t.world.campaignId, done.sessionNumber).map((line) => line.speaker), ["Speaker 1", "Speaker 2"]);
+  } finally {
+    registerSpeakerSeparator(undefined);
+  }
+});
+
 await test("a cancelled upload leaves nothing behind: no lines, no audio, no session", async () => {
   const t = await table({ human: true });
   const created = await t.send(t.world.owner, "POST", "campaigns/[campaignId]/session-uploads", { body: { kind: "record" } });

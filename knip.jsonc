@@ -38,7 +38,9 @@
   ],
   // Resolved by name at run time (createRequire().resolve), which no import graph sees: src/lib/image-variants.ts and
   // scripts/browser/lib.mjs.
-  "ignoreDependencies": ["@jsquash/.+", "axe-core"],
+  // The session-recording decoders are fetched by the host at run time (src/lib/session-upload/decoder-assets.ts):
+  // copyleft, so never shipped; the dev copies only let scripts/test-session-upload-audio.mjs run offline.
+  "ignoreDependencies": ["@jsquash/.+", "axe-core", "@moq/libav", "@wasm-audio-decoders/.+", "mpg123-decoder"],
   // pdf.js's worker and data, copied from pdfjs-dist at install (scripts/copy-dice-assets.mjs): vendored, not ours.
   "ignore": ["public/pdfjs/**"],
   // An export its own file uses is live code with a needless `export`, not dead code.

@@ -117,7 +117,3 @@ export function audioEntries(entries: ZipEntry[], isAudio: (name: string) => boo
     return !entry.name.endsWith("/") && !entry.name.startsWith("__MACOSX/") && !base.startsWith("._") && isAudio(base) && entry.bytes > 0;
   });
 }
-
-export function looksLikeZip(head: Uint8Array): boolean {
-  return head.length >= 4 && u32(head, 0) === LOCAL;
-}

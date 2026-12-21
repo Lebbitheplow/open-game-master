@@ -96,8 +96,3 @@ export function sniffAudioFormat(head: Uint8Array): AudioFormat | null {
   if (mpegFrameAt(head, at)) return "mp3";
   return null;
 }
-
-// What a refused file reads, in plain words.
-export function unreadableFormatReason(name: string): string {
-  return `${name || "That file"} is not a recording this server can read. Send an MP3, M4A, WAV, OGG, OPUS, WEBM or FLAC file, or a zip of them.`;
-}
