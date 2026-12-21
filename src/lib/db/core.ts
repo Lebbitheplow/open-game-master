@@ -2212,15 +2212,19 @@ function ensureSchema(db: SqliteDatabase) {
   // Lines of an uploaded session carry the upload and, once it is in the
   // story, its session number, so a transcript is read per session even
   // when the session was played weeks before it was brought in. Older
-  // servers ignore the columns.
-  const transcriptColumns = db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>;
-  if (!transcriptColumns.some((column) => column.name === "upload_id")) {
-    db.exec(`ALTER TABLE voice_transcript ADD COLUMN upload_id TEXT`);
-    db.exec(`ALTER TABLE voice_transcript ADD COLUMN session_number INTEGER`);
-    db.exec(`ALTER TABLE voice_transcript ADD COLUMN ended_at TEXT`);
-    db.exec(`ALTER TABLE voice_transcript ADD COLUMN track TEXT NOT NULL DEFAULT ''`);
-    db.exec(`CREATE INDEX IF NOT EXISTS idx_voice_transcript_upload ON voice_transcript(upload_id, started_at)`);
+  // servers ignore the columns. Each is added only when missing, since the
+  // transcript view adds session_number too and either may run first.
+  const uploadColumns = new Set((db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>).map((column) => column.name));
+  const uploadAdds: Array<[string, string]> = [
+    ["upload_id", "TEXT"],
+    ["session_number", "INTEGER"],
+    ["ended_at", "TEXT"],
+    ["track", "TEXT NOT NULL DEFAULT ''"],
+  ];
+  for (const [name, type] of uploadAdds) {
+    if (!uploadColumns.has(name)) db.exec(`ALTER TABLE voice_transcript ADD COLUMN ${name} ${type}`);
   }
+  db.exec(`CREATE INDEX IF NOT EXISTS idx_voice_transcript_upload ON voice_transcript(upload_id, started_at)`);
   // Telling voices apart in a one-microphone recording
   // (src/lib/speaker-separation): which voice said each line (1, 2, ...;
   // NULL when the GM placed the line by hand or nobody could tell), the
@@ -2230,7 +2234,7 @@ function ensureSchema(db: SqliteDatabase) {
   // gives, never sound; each comes from one voice of one upload, so naming
   // that voice again moves it, and a member who forgets theirs deletes the
   // rows. Older servers ignore all of it.
-  if (!transcriptColumns.some((column) => column.name === "voice")) {
+  if (!uploadColumns.has("voice")) {
     db.exec(`ALTER TABLE voice_transcript ADD COLUMN voice INTEGER`);
   }
   db.exec(`
