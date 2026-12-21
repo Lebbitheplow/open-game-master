@@ -19,7 +19,6 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => {
     let stopped = false;
-    setError("");
     fetch(`/api/campaigns/${campaignId}/world/player-view`)
       .then(async (response) => {
         const payload = (await response.json().catch(() => ({}))) as PlayerWorld & { error?: string };
@@ -28,6 +27,7 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
           setError(payload.error ?? t("The players' view could not be read."));
           return;
         }
+        setError("");
         setWorld(payload);
       })
       .catch(() => !stopped && setError(t("Could not reach the server. Try again.")));

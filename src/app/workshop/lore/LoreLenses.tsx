@@ -75,7 +75,6 @@ function PlayerLore({ campaignId, targets, refreshKey }: { campaignId: string; t
   const [open, setOpen] = useState<string | null>(null);
   useEffect(() => {
     let stopped = false;
-    setError("");
     fetch(`/api/campaigns/${campaignId}/lore?as=player`)
       .then(async (response) => {
         const payload = (await response.json().catch(() => ({}))) as Partial<PlayerAnswer> & { error?: string };
@@ -84,6 +83,7 @@ function PlayerLore({ campaignId, targets, refreshKey }: { campaignId: string; t
           setError(payload.error ?? t("The players' view could not be read."));
           return;
         }
+        setError("");
         setAnswer({ entries: payload.entries, forSome: payload.forSome ?? 0, heldBack: payload.heldBack ?? 0 });
       })
       .catch(() => !stopped && setError(t("Could not reach the server. Try again.")));

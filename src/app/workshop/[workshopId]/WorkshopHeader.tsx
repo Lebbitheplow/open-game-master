@@ -13,6 +13,7 @@ import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
 import { AddonImportButton } from "@/app/workshop/AddonImportButton";
 import type { WorkshopSummary } from "@/app/workshop/types";
 import { CreateButton } from "@/app/workshop/[workshopId]/CreateChooser";
+import { SafetyCopies } from "@/app/workshop/[workshopId]/SafetyCopies";
 import { useT } from "@/lib/locale";
 
 // The hub's masthead: the way back to the shelf, the workshop's name
@@ -152,6 +153,7 @@ export function WorkshopHeader({
           >
             {cloning ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}
           </button>
+          <SafetyCopies workshopId={workshop.id} />
           <button
             type="button"
             onClick={() => void remove()}
