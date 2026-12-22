@@ -33,6 +33,7 @@ const {
   lorePictureNegative,
   lorePicturePrompt,
   lorePictureText,
+  codexPictureText,
 } = await import("../src/lib/lore-picture-logic.ts");
 
 const SECRET = "The innkeeper is the cult's ear";
@@ -86,6 +87,17 @@ await test("Every painted entry leaves out lettering, the table's boundary terms
   assert.equal(negative, `letters, words, captions, watermark, gore, blood, ${ABERRATION_GUARD}`);
   assert.match(ABERRATION_GUARD, /beholder/);
   assert.match(ABERRATION_GUARD, /mind flayer/);
+});
+
+await test("A Codex entry is painted from the lore about them and the facts the party knows, never a secret passage", () => {
+  const text = codexPictureText({
+    facts: ["Marla wears a green coat."],
+    lore: [
+      { body: "A tall woman with silver hair.\n:::secret\nShe is the cult's ear.\n:::", main: true },
+      { body: "The harbour, where Marla sometimes trades.", main: false },
+    ],
+  });
+  assert.equal(text, "A tall woman with silver hair. Marla wears a green coat.");
 });
 
 // ---- through the routes ----
@@ -151,6 +163,88 @@ await test("Keeping the picture puts it on the lore entry and tells every seat's
   } finally {
     stop?.();
   }
+});
+
+// ---- Paint from this entry, on the Codex ----
+
+const { upsertNpc, getNpcById } = await import("../src/lib/db/npcs.ts");
+const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+const { insertFact } = await import("../src/lib/db/facts.ts");
+const { getDatabase } = await import("../src/lib/db/core.ts");
+const { readCodexEntry } = await import("../src/lib/codex/codex.ts");
+
+const marla = upsertNpc({ campaignId: id, name: "Marla Venn", trait: "secretly poisons the well", role: "assassin" });
+getDatabase().prepare(`UPDATE npcs SET heard_at = ? WHERE id = ?`).run(new Date().toISOString(), marla.id);
+insertFact({ campaignId: id, category: "npc", subject: "Marla Venn", fact: "Marla Venn wears a green velvet coat.", source: "manual" });
+insertFact({ campaignId: id, category: "npc", subject: "Marla Venn", fact: "Marla Venn carries a vial of nightshade.", knownBy: "dm", source: "manual" });
+insertLoreEntry({ campaignId: id, category: "other", title: "Marla Venn", body: "A tall woman with silver hair.\n:::secret\nShe answers to the drowned cult.\n:::", tags: [] });
+const dock = upsertCurrentLocation({ campaignId: id, name: "Saltmarch Docks" });
+insertFact({ campaignId: id, category: "location", subject: "Saltmarch Docks", fact: "Saltmarch Docks smell of tar and fish.", source: "manual" });
+
+async function paintFromCodex(target) {
+  world.signIn({ id: owner.id });
+  const asked = await aiRoute.POST(
+    new Request("http://local/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ tool: "paint", ref: target, from: "codex" }) }),
+    { params: Promise.resolve({ campaignId: id }) },
+  );
+  return { status: asked.status, body: await asked.json() };
+}
+
+async function keep(target, job) {
+  world.signIn({ id: owner.id });
+  const kept = await paintRoute.POST(
+    new Request("http://local/", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "accept", job }) }),
+    { params: Promise.resolve({ campaignId: id, ref: encodeURIComponent(target) }) },
+  );
+  return { status: kept.status, body: await kept.json() };
+}
+
+await test("Paint on a Codex person sends only what the party knows of them, never the GM's notes, their trade or a secret", async () => {
+  const before = prompts().length;
+  const asked = await paintFromCodex(`npc:${marla.id}`);
+  assert.equal(asked.status, 200, JSON.stringify(asked.body));
+  await queueDrained();
+  const sent = prompts().slice(before).join("\n");
+  assert.match(sent, /green velvet coat/);
+  assert.match(sent, /silver hair/);
+  for (const secret of ["poisons", "nightshade", "drowned cult", "assassin"]) {
+    assert.ok(!sent.toLowerCase().includes(secret), `"${secret}" reached the painter: ${sent}`);
+  }
+  assert.match(sent, /portrait/i, "a person is painted as a portrait");
+  const kept = await keep(`npc:${marla.id}`, asked.body.job.id);
+  assert.equal(kept.status, 200, JSON.stringify(kept.body));
+  assert.match(getNpcById(marla.id).portraitUrl, /^\/uploads\//, "kept, it is their portrait");
+  const gm = { userId: owner.id, steersStory: true, storyteller: true };
+  const entry = readCodexEntry(getCampaignById(id), gm, "person", marla.id);
+  assert.equal(entry.picture, getNpcById(marla.id).portraitUrl);
+  assert.equal(entry.gm.ownPicture, entry.picture, "the Paint button is not offered again");
+});
+
+await test("Paint on a Codex place paints a landscape from what the party knows, kept as its picture, and every seat's Codex hears", async () => {
+  const before = prompts().length;
+  const asked = await paintFromCodex(`location:${dock.id}`);
+  assert.equal(asked.status, 200, JSON.stringify(asked.body));
+  await queueDrained();
+  const sent = prompts().slice(before).join("\n");
+  assert.match(sent, /tar and fish/);
+  assert.match(sent, /landscape/i);
+  const heard = [];
+  const stop = subscribe(id, (chunk) => heard.push(String(chunk)));
+  try {
+    const kept = await keep(`location:${dock.id}`, asked.body.job.id);
+    assert.equal(kept.status, 200, JSON.stringify(kept.body));
+    assert.ok(heard.some((chunk) => chunk.includes("codex_updated")), `codex_updated was not sent: ${heard.join(" | ")}`);
+  } finally {
+    stop?.();
+  }
+  const player = { userId: "", steersStory: false, storyteller: false };
+  const entry = readCodexEntry(getCampaignById(id), player, "place", dock.id);
+  assert.match(entry.picture, /^\/uploads\//, "the party's Codex shows the kept picture");
+});
+
+await test("Paint from the Codex refuses anything but a person or a place", async () => {
+  const asked = await paintFromCodex(ref);
+  assert.equal(asked.status, 400);
 });
 
 await queueDrained();

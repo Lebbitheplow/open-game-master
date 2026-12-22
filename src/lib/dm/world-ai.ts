@@ -148,7 +148,11 @@ export const NO_IMAGE_BACKEND =
 
 export type Painting = { job: PaintJob; already: boolean } | { error: string; status: number; job?: PaintJob };
 
-export async function paintEntry(campaign: Campaign, ref: string, account: { id: string }): Promise<Painting> {
+// `partyWords`: paint a person or a place from these words alone, the ones
+// the party may read of them ("Paint from this entry" on the Codex,
+// src/lib/codex/codex.ts codexPictureWords), not from the GM's article, its
+// one-line note or what the person does, which can be the story's secret.
+export async function paintEntry(campaign: Campaign, ref: string, account: { id: string }, options: { partyWords?: string } = {}): Promise<Painting> {
   const { doc, entities } = worldView(campaign.id);
   const entity = entities.find((entry) => entry.ref === ref);
   if (!entity) return { error: "No such entry.", status: 404 };
@@ -169,13 +173,16 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
   // A face starts from who they are at a glance, which the Cast keeps beside
   // the words (issue 569: a woman painted as a man because only the tagline
   // and the article were read).
+  const party = options.partyWords !== undefined && (entity.shelf === "npc" || entity.shelf === "location") ? options.partyWords : null;
   const npc = entity.shelf === "npc" ? getNpcById(parseRef(ref)?.id ?? "") : null;
-  const who = npc ? npcIdentity({ gender: npc.gender, race: raceWords(npc.race), role: npcRoleLabel(npc.role) }) : "";
+  // What they do is left out of a picture painted from the party's words:
+  // the codex never tells a player their trade (an assassin's).
+  const who = npc ? npcIdentity({ gender: npc.gender, race: raceWords(npc.race), role: party === null ? npcRoleLabel(npc.role) : "" }) : "";
   // Only the words the party may read are painted: an article or a lore
   // body can fence a GM's secret (:::secret), and the picture may be shown
   // to the table, so the secret never reaches the prompt.
-  const openText = lorePictureText(accountOf(entity), 2_000);
-  const about = [who ? `${who}.` : "", entity.tagline, openText].filter(Boolean).join(" ");
+  const openText = party ?? lorePictureText(accountOf(entity), 2_000);
+  const about = [who ? `${who}.` : "", party === null ? entity.tagline : "", openText].filter(Boolean).join(" ");
   // The table's boundary leaves out what it leaves out of every scene
   // (images.ts), and the creatures the project may not draw are left out
   // (docs/art/creature-art-guidance.md).
@@ -183,7 +190,9 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
   // A lore entry is painted from its own words in the look the table gave
   // its scenes (art-direction.ts), the picture its readers see beside the
   // text, rather than in a genre's name alone.
-  const lore = entity.shelf === "lore" ? loreLook(campaign, type) : null;
+  // A place painted from the party's words is a landscape in that same look,
+  // as a lore entry about a region is.
+  const lore = entity.shelf === "lore" ? loreLook(campaign, lorePictureKind(type.loreCategory, type.id)) : party !== null && entity.shelf === "location" ? loreLook(campaign, "landscape") : null;
   const id = opened.job.id;
   void enqueueMediaJob(`world picture ${ref}`, async () => {
     // Cancelled while it waited: nothing to paint.
@@ -218,11 +227,11 @@ export async function paintEntry(campaign: Campaign, ref: string, account: { id:
 // The look a lore entry is painted in: the table's scene style (its pick, or
 // its setting's words), with the words a table typed itself kept apart for
 // the English rewrite, and the framing its kind of entry gets.
-function loreLook(campaign: Campaign, type: { id: string; loreCategory: string }): { style: string; typed: string; kind: LorePictureKind } {
+function loreLook(campaign: Campaign, kind: LorePictureKind): { style: string; typed: string; kind: LorePictureKind } {
   const typed = typedStyle(campaign.settings, "scene");
   return {
     style: artDirection(campaign.settings, presetFor(settingHere(campaign))).scene,
     typed,
-    kind: lorePictureKind(type.loreCategory, type.id),
+    kind,
   };
 }

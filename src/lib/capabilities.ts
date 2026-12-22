@@ -594,6 +594,10 @@ export const SERVER_FEATURES = {
   // scene look, its :::secret passages left out. An older host painted the
   // whole body, secrets and all, so the button is left out there.
   lorePictures: true,
+  // "Paint from this entry" on a Codex person or place with no picture:
+  // world/ai's paint with from "codex", painted from what the party may read
+  // of them. An older host refuses the field, so the button is left out.
+  codexPictures: true,
   // Tallies on the character sheet and the Party tab
   // (/api/campaigns/[id]/tallies): damage, final blows, healing, crits and
   // the rest, counted from the record. An older host has no such route.

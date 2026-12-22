@@ -711,6 +711,7 @@ export function SidePanelRouter({
               campaignId={campaignId}
               steersStory={steersStory}
               refreshKey={`${codexVersion}:${loreVersion}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
+              picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)}
             />
           ) : storySection === "sessions" ? (
             <SessionsPanel campaignId={campaignId} steersStory={steersStory} />

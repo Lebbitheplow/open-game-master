@@ -36,7 +36,8 @@ export type PaintState = {
   reuse: (picture: string) => Promise<void>;
 };
 
-export function usePaintJobs(campaignId: string, ref: string, portrait: string, onPictureChanged: () => void): PaintState {
+// `from` "codex": the Codex's Paint, painted from what the party may read.
+export function usePaintJobs(campaignId: string, ref: string, portrait: string, onPictureChanged: () => void, from?: "codex"): PaintState {
   const t = useT();
   const base = `/api/campaigns/${campaignId}/world/entities/${encodeURIComponent(ref)}/paint`;
   const [status, setStatus] = useState<PaintView | null>(null);
@@ -75,7 +76,7 @@ export function usePaintJobs(campaignId: string, ref: string, portrait: string, 
       const response = await fetch(`/api/campaigns/${campaignId}/world/ai`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tool: "paint", ref }),
+        body: JSON.stringify({ tool: "paint", ref, ...(from ? { from } : {}) }),
       });
       const payload = (await response.json().catch(() => ({}))) as { error?: unknown; job?: unknown };
       // A refusal the server kept as a failed job shows as that job.
@@ -86,7 +87,7 @@ export function usePaintJobs(campaignId: string, ref: string, portrait: string, 
       setBusy(null);
       reread();
     }
-  }, [campaignId, ref, reread, t]);
+  }, [campaignId, ref, reread, t, from]);
 
   const send = useCallback(
     async (body: Record<string, unknown>, key: string): Promise<{ ok: boolean; payload: Record<string, unknown> }> => {

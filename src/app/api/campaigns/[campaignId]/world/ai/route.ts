@@ -2,6 +2,7 @@ import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { applyForge } from "@/lib/db/world-forge-io";
 import { askTheWorld, draftEntry, forgeFromNotes, paintEntry } from "@/lib/dm/world-ai";
+import { codexPictureWords } from "@/lib/codex/codex";
 import { publishEphemeral } from "@/lib/events";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
@@ -20,7 +21,9 @@ const bodySchema = z.discriminatedUnion("tool", [
   z.object({ tool: z.literal("forge"), text: z.string().trim().min(1).max(20_000), hint: z.string().trim().max(300).default("") }),
   z.object({ tool: z.literal("ask"), question: z.string().trim().min(1).max(1_000) }),
   z.object({ tool: z.literal("draft"), ref, hint: z.string().trim().max(300).default("") }),
-  z.object({ tool: z.literal("paint"), ref }),
+  // from "codex": "Paint from this entry" on a Codex person or place,
+  // painted from what the party may read of them alone.
+  z.object({ tool: z.literal("paint"), ref, from: z.literal("codex").optional() }),
   z.object({ tool: z.literal("apply"), entities: z.array(z.unknown()).max(60), links: z.array(z.unknown()).max(120), stubs: z.array(z.string().max(120)).max(60).default([]) }),
 ]);
 
@@ -44,7 +47,15 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     case "draft":
       return answer(await draftEntry(context.campaign, body.ref, body.hint));
     case "paint": {
-      const painted = await paintEntry(context.campaign, body.ref, context.user);
+      let partyWords: string | undefined;
+      if (body.from === "codex") {
+        const target = parseRef(body.ref);
+        if (target?.shelf !== "npc" && target?.shelf !== "location") {
+          return Response.json({ error: "Only a person or a place in the Codex is painted from it." }, { status: 400 });
+        }
+        partyWords = codexPictureWords(context.campaign, target.shelf === "npc" ? "person" : "place", target.id);
+      }
+      const painted = await paintEntry(context.campaign, body.ref, context.user, partyWords === undefined ? {} : { partyWords });
       if ("error" in painted) {
         const { status, ...rest } = painted;
         return Response.json(rest, { status });
