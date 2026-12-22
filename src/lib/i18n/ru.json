@@ -21595,7 +21595,20 @@
     "{when}? {source} adds {amount} to your AC against this hit.": "{when}? {source} добавляет {amount} к вашему КД против этого попадания.",
     "Tap it only if that holds now: a swing the bonus beats misses. It costs no reaction.": "Нажимайте, только если это сейчас верно: удар, который бонус перекрывает, промахивается. Реакция не тратится.",
     "{dice} against a creature missing hit points.": "{dice} против существа, у которого не хватает хитов.",
-    "Not yet: {reason}": "Пока нет: {reason}"
+    "Not yet: {reason}": "Пока нет: {reason}",
+    "I attack recklessly.": "Я атакую безрассудно.",
+    "If it hits, I use Stunning Strike.": "При попадании я применяю Ошеломляющий удар.",
+    "I strike to knock them out, not to kill.": "Я бью, чтобы вырубить, а не убить.",
+    "I spend my Inspiration on it.": "Я трачу на эту атаку своё Вдохновение.",
+    "If it misses, I use Stroke of Luck.": "При промахе я применяю Удачу.",
+    "If it hits, I use Hurl Through Hell.": "При попадании я применяю Бросок сквозь ад.",
+    "I trade its advantage for Rapid Strike.": "Я меняю преимущество этой атаки на Стремительный удар.",
+    "If it hits, Open Hand Technique knocks them prone.": "При попадании Техники открытой ладони сбивают цель с ног.",
+    "If it hits, Open Hand Technique pushes them away.": "При попадании Техники открытой ладони отталкивают цель.",
+    "If it hits, Open Hand Technique takes their reactions.": "При попадании Техники открытой ладони лишают цель реакций.",
+    "as a ritual": "ритуалом",
+    "I begin casting {spell}{slot}.": "Я начинаю накладывать заклинание {spell}{slot}.",
+    "I finish casting {spell}{picked}.": "Я заканчиваю накладывать заклинание {spell}{picked}."
   },
   "contexts": {
     "Home": {

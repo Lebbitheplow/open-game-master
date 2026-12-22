@@ -13172,7 +13172,25 @@
     "{when}? {source} adds {amount} to your AC against this hit.": "{when} ? Si oui, tu gagnes +{amount} à la CA contre l’attaque qui vient de te toucher ({source}).",
     "Tap it only if that holds now: a swing the bonus beats misses. It costs no reaction.": "Joue cette carte seulement si la condition est remplie en ce moment : l’attaque échoue si le bonus suffit à l’éviter. Tu gardes ta réaction.",
     "{dice} against a creature missing hit points.": "{dice} contre une créature à qui il manque des points de vie.",
-    "Not yet: {reason}": "Pas encore disponible : {reason}"
+    "Not yet: {reason}": "Pas encore disponible : {reason}",
+    "I attack recklessly.": "J’utilise Témérité.",
+    "If it hits, I use Stunning Strike.": "Si ça touche, j’utilise Frappe étourdissante.",
+    "I strike to knock them out, not to kill.": "Je frappe pour assommer, pas pour tuer.",
+    "I spend my Inspiration on it.": "Je dépense mon Inspiration sur cette attaque.",
+    "If it misses, I use Stroke of Luck.": "Si ça rate, j’utilise Coup de chance.",
+    "If it hits, I use Hurl Through Hell.": "Si ça touche, j’utilise Traversée des enfers.",
+    "I trade its advantage for Rapid Strike.": "J’échange son avantage contre une Frappe rapide.",
+    "I trade accuracy for damage on it.": "Je vise moins bien pour frapper plus fort.",
+    "I spend a luck point on it.": "Je dépense un point de chance sur cette attaque.",
+    "If it is a critical hit, I stun them instead of doubling the damage.": "Si c’est un coup critique, j’étourdis la cible au lieu de doubler les dégâts.",
+    "If it hits, Open Hand Technique knocks them prone.": "Si ça touche, Technique de la Paume met la cible à terre.",
+    "If it hits, Open Hand Technique pushes them away.": "Si ça touche, Technique de la Paume repousse la cible.",
+    "If it hits, Open Hand Technique takes their reactions.": "Si ça touche, Technique de la Paume prive la cible de ses réactions.",
+    "I try to grapple {who}{bonus}.": "J’essaie d’agripper {who}{bonus}.",
+    "I shove {who}{bonus}.": "Je bouscule {who}{bonus}.",
+    "as a ritual": "sous forme de rituel",
+    "I begin casting {spell}{slot}.": "Je commence à lancer {spell}{slot}.",
+    "I finish casting {spell}{picked}.": "Je finis de lancer {spell}{picked}."
   },
   "contexts": {
     "Surface": {
