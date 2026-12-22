@@ -123,6 +123,14 @@ await test("a session is written up in 15-minute stretches, and a quiet one join
   assert.equal(chunks[1].fromSeconds, 15 * 60);
   assert.ok(chunks[1].lines.length === 14);
   assert.match(logic.plainBeat(chunks[0]), /^\(0:00 to 0:15\) GM: "word/);
+  // Text pasted without times is cut by words, and its stretches count
+  // lines: a beat written from one names no time of the session.
+  const untimed = logic.chunkByWords([
+    { speaker: "GM", text: "The party meets the captain at the gate." },
+    { speaker: "", text: "They take the Ash Road north." },
+  ]);
+  assert.equal(untimed.length, 1);
+  assert.equal(logic.plainBeat(untimed[0]), 'GM: "The party meets the captain at the gate." They take the Ash Road north.');
   assert.ok(logic.nothingHappened("NOTHING."));
   assert.ok(!logic.nothingHappened("Nothing stirred in the mill until Mara knocked."));
   assert.ok(logic.isLikelyHallucination("Thank you for watching!", 2));

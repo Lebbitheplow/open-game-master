@@ -263,8 +263,10 @@ export function parsePastedText(raw: string): PastedText {
 }
 
 // A stretch of the session for one story beat: the lines said in it, and
-// where it sits in the session.
-export type StoryChunk = { fromSeconds: number; toSeconds: number; lines: Array<{ speaker: string; text: string; atSeconds: number }> };
+// where it sits in the session. `untimed` marks a stretch cut by words from
+// text pasted without times (chunkByWords): its from and to count lines,
+// not seconds, so nothing may print them as a time of the session.
+export type StoryChunk = { fromSeconds: number; toSeconds: number; untimed?: true; lines: Array<{ speaker: string; text: string; atSeconds: number }> };
 
 // Lines into 15-minute stretches, each written up as one beat. A stretch
 // with almost nothing said joins the next, so a long silence (a break, a
@@ -307,7 +309,7 @@ export function chunkByWords(lines: Array<{ speaker: string; text: string }>, wo
   let count = 0;
   lines.forEach((line, index) => {
     if (!current || count >= words) {
-      current = { fromSeconds: index, toSeconds: index, lines: [] };
+      current = { fromSeconds: index, toSeconds: index, untimed: true, lines: [] };
       chunks.push(current);
       count = 0;
     }
@@ -342,9 +344,12 @@ export const RECORDING_DRAFT_SYSTEM =
 
 // A beat with no model to write it: the stretch's own lines, said by whom,
 // cut to fit. Plainer than a summary, but the story is in the chronicle
-// and the transcript is whole beside it.
+// and the transcript is whole beside it. It opens with when in the session
+// it was said, unless the text came with no times: notes and a transcript
+// pasted without them read "(0:00 to 0:00)" before every beat, in the
+// chronicle and again as the recap's "Where we left off".
 export function plainBeat(chunk: StoryChunk, maxChars = 1800): string {
-  const header = `(${clockWords(chunk.fromSeconds)} to ${clockWords(chunk.toSeconds)}) `;
+  const header = chunk.untimed ? "" : `(${clockWords(chunk.fromSeconds)} to ${clockWords(chunk.toSeconds)}) `;
   const parts: string[] = [];
   let length = header.length;
   for (const line of chunk.lines) {
