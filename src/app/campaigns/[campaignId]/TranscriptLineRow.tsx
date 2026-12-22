@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Check, Pencil, Trash2, X } from "lucide-react";
+import { BookOpen, Check, LocateFixed, Pencil, Trash2, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Select } from "@/components/ui/Select";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -8,6 +8,8 @@ import { cn } from "@/lib/cn";
 import { readLoad, readWrite } from "@/lib/load-state";
 import { useLocale, useT } from "@/lib/locale";
 import { KitButton, PanelError, panelField } from "./PanelKit";
+import { useChronicleJump } from "./chronicle-jump";
+import { storyJumpSeq } from "@/lib/chronicle-jump-logic";
 
 // One line of the voice transcript: when it was said, who said it, what.
 // Under it, on request, the story told around that moment; for the GM, an
@@ -192,6 +194,33 @@ export function TranscriptLineRow({
   useEffect(() => {
     if (highlighted) rowRef.current?.scrollIntoView({ block: "center" });
   }, [highlighted]);
+  // Into the chronicle itself, at the line told at or before this moment
+  // (chronicle-jump.tsx), where "the story at this moment" only shows a few
+  // lines of it here. Only at a table, where there is a chronicle to go to.
+  const chronicle = useChronicleJump();
+  const [jumping, setJumping] = useState(false);
+  async function jumpToStory() {
+    if (!chronicle || jumping) return;
+    setJumping(true);
+    const outcome = await readLoad<{ before: StoryLine[]; after: StoryLine[] }>(
+      t,
+      fetch(`/api/campaigns/${campaignId}/transcript/story?line=${encodeURIComponent(line.id)}`),
+      t("The story at this moment"),
+    );
+    if (!outcome.payload) {
+      setJumping(false);
+      chronicle.say(outcome.error);
+      return;
+    }
+    const seq = storyJumpSeq(outcome.payload);
+    if (seq === null) {
+      setJumping(false);
+      chronicle.say(t("The story had not begun when this was said."));
+      return;
+    }
+    await chronicle.jump({ seq });
+    setJumping(false);
+  }
 
   async function remove() {
     if (!(await appConfirm(t("Remove this line from the transcript? It cannot be brought back."), { title: t("Remove line"), actionLabel: t("Remove"), tone: "danger" }))) {
@@ -227,6 +256,11 @@ export function TranscriptLineRow({
           <KitButton tone="icon" always aria-expanded={story} aria-label={story ? t("Hide the story at this moment") : t("Show the story at this moment")} title={t("The story at this moment")} onClick={() => setStory((open) => !open)}>
             <BookOpen className="size-4" />
           </KitButton>
+          {chronicle ? (
+            <KitButton tone="icon" always aria-label={t("Jump to the story at this moment")} title={t("Jump to the story at this moment")} onClick={() => void jumpToStory()} disabled={jumping} busy={jumping}>
+              {jumping ? null : <LocateFixed className="size-4" />}
+            </KitButton>
+          ) : null}
           {canEdit && !editing ? (
             <KitButton tone="icon" always aria-label={t("Correct this line")} title={t("Correct this line")} onClick={() => setEditing(true)}>
               <Pencil className="size-4" />

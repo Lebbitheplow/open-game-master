@@ -5,6 +5,7 @@ import { cn } from "@/lib/cn";
 import { offerCorrectionReason } from "@/lib/correction-offer";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import type { ChronicleJumpRequest } from "@/app/campaigns/[campaignId]/chronicle-jump";
 import { MessageList } from "@/app/campaigns/[campaignId]/MessageList";
 import { HaltedTurnBanner } from "@/app/campaigns/[campaignId]/HaltedTurnBanner";
 import { stagedHaltedTurn } from "@/lib/chronicle-logic";
@@ -52,6 +53,8 @@ export function SessionChatColumn({
   keepTranscript = false,
   showTranscript = false,
   sessionUploads,
+  jumpTo = null,
+  onJumpMissed,
   children,
 }: {
   state: CampaignState;
@@ -89,6 +92,9 @@ export function SessionChatColumn({
   // this seat may add one, and whether the chronicle is still waiting for
   // its first ("add" for the GM, "wait" for the players).
   sessionUploads?: { mayAdd: boolean; firstSession: "add" | "wait" | null };
+  // A jump from a pin or the transcript to a line of the story (chronicle-jump.tsx).
+  jumpTo?: ChronicleJumpRequest | null;
+  onJumpMissed?: () => void;
   children: ReactNode;
 }) {
   const { campaign, messages, rolls, sheets, locations, dmStatus, utilityCalls } = state;
@@ -134,6 +140,8 @@ export function SessionChatColumn({
       {!stage || keepTranscript ? (
       <MessageList
         hidden={Boolean(stage) && !showTranscript}
+        jumpTo={jumpTo}
+        onJumpMissed={onJumpMissed}
         empty={sessionUploads?.firstSession ? <FirstSessionCard mayAdd={sessionUploads.firstSession === "add"} /> : undefined}
         messages={messages}
         campaignId={campaignId}

@@ -127,6 +127,8 @@ import { poppedTabs, tabPane } from "@/lib/table-layout";
 import { PanelLoading, panels, preloadSidePanels } from "@/app/campaigns/[campaignId]/side-panel-loaders";
 import { preloadable } from "@/lib/preloadable";
 import { floorExpectOf } from "@/lib/dm/floor-expect-logic";
+import { ChronicleJumpProvider, useChronicleJumper } from "@/app/campaigns/[campaignId]/chronicle-jump";
+import { MapToastStack, useMapToasts } from "@/app/campaigns/[campaignId]/MapToasts";
 
 // The level-up dialog carries the class feature and resource tables of the
 // whole SRD; it loads the first time a character actually levels rather
@@ -244,6 +246,7 @@ export function SessionView({
   markTitleCardShown = NOOP_ID,
   markScareDone = NOOP_ID,
   playSting = NOOP_CUE,
+  addOlderMessages,
   prep,
 }: {
   state: CampaignState;
@@ -260,6 +263,9 @@ export function SessionView({
   markTitleCardShown?: (id: string) => void;
   markScareDone?: (id: string) => void;
   playSting?: (cue: string) => void;
+  // Lines from before the snapshot, brought in for a jump into the story
+  // from a pin or the transcript (chronicle-jump.tsx).
+  addOlderMessages?: (messages: CampaignMessage[]) => void;
   // The campaign's prep while the adventure runs (issue 530, page.tsx): for
   // whoever steers the story, the header's way there and back, and the
   // lobby's panels laid over this table while it is open.
@@ -1208,6 +1214,27 @@ export function SessionView({
   const boardInPanel = sessionLayout && stageView === "story" && hasBattleMap && !battlePane;
   const boardStaged = docked && (sessionLayout || stageView === "board") && hasBattleMap && !battlePane;
   const boardInTab = hasBattleMap && !boardStaged;
+  // A jump into the story from a pin or a transcript line: the chronicle is
+  // brought forward (the chat view on a phone, where the panel covers it;
+  // the story in place of a staged board), then MessageList lands on the
+  // line. Not kept as the stage's choice: the reader's toggle stays theirs.
+  const { toasts: jumpToasts, push: pushJumpToast } = useMapToasts();
+  const showChronicle = useCallback(() => {
+    setMobileView("chat");
+    if (sessionLayout) {
+      setAddonStageView("story");
+    } else if (boardStaged) {
+      setStageView("story");
+    }
+  }, [setMobileView, sessionLayout, boardStaged]);
+  const sayJump = useCallback((text: string) => pushJumpToast(text), [pushJumpToast]);
+  const { value: chronicleJump, request: jumpRequest, missed: jumpMissed } = useChronicleJumper({
+    campaignId: state.campaign?.id ?? "",
+    messages: state.messages,
+    addOlder: addOlderMessages,
+    show: showChronicle,
+    say: sayJump,
+  });
   const prepareTourStep = useCallback(
     (name: string) => {
       switch (name) {
@@ -1473,6 +1500,7 @@ export function SessionView({
 
   return (
     <ShareCampaignProvider value={shareWhere}>
+    <ChronicleJumpProvider value={chronicleJump}>
     <EquipmentArtProvider genre={campaign.genre}>
     <GmDeskProvider value={gmDesk}>
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
@@ -1624,6 +1652,8 @@ export function SessionView({
                 onConfirm={confirm}
                 onTakenBack={setInput}
                 sessionUploads={{ mayAdd: Boolean(mayAddSession), firstSession }}
+                jumpTo={jumpRequest}
+                onJumpMissed={jumpMissed}
               >
                 {needsCharacter ? (
                   <Suspense fallback={<PanelLoading />}>
@@ -1758,6 +1788,8 @@ export function SessionView({
       />
 
       <RollToast staged={stagedRoll} sheets={sheets} />
+      {/* What a jump into the story could not show, said over whatever is open. */}
+      <MapToastStack toasts={jumpToasts} className="fixed bottom-20 z-50 lg:bottom-6" />
 
       {mobileView !== "chat" && (embeddingBanner || narrationHeld > 0 || ambienceWaiting) ? (
         <div className="px-2 pb-1 lg:hidden">
@@ -1939,6 +1971,7 @@ export function SessionView({
     </main>
     </GmDeskProvider>
     </EquipmentArtProvider>
+    </ChronicleJumpProvider>
     </ShareCampaignProvider>
   );
 }
