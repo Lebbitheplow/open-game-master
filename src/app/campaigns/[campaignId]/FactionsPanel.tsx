@@ -1,5 +1,6 @@
 "use client";
 
+import { AttachedClocks, useStoryClocks } from "./AttachedClocks";
 import { EmptyState } from "@/components/EmptyState";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -31,6 +32,8 @@ import { FACTION_ATTITUDES, REPUTATION_MAX, REPUTATION_MIN, attitudeLabel, reput
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { refOf } from "@/lib/worldforge/model";
 
 // Factions (docs/vtt-parity-implementation-plan.md section 6): a card per
 // faction with its crest, its stance, the party's standing on a ladder
@@ -66,10 +69,13 @@ export function FactionsPanel({
   openId,
   onWorldEntry,
   workshop = false,
+  storyVersion = 0,
 }: {
   campaignId: string;
   steersStory: boolean;
   refreshKey?: number;
+  // Bumped when the GM's clocks change, so each faction's clocks read again.
+  storyVersion?: number;
   // In the workshop only (src/app/workshop/world/WorldEntryLink.tsx): the
   // record to open on arrival, and the way to its WorldForge entry.
   openId?: string | null;
@@ -90,6 +96,15 @@ export function FactionsPanel({
   // A refused list is shown in the server's words, never as "no factions
   // yet" (issue 140); the rows stay up when a later read fails.
   const { loaded, loadError, settle } = useLoadStatus();
+  // Each faction's progress clocks, for whoever steers the story.
+  const [clockReads, setClockReads] = useState(0);
+  const clocks = useStoryClocks(campaignId, storyVersion + clockReads, steersStory);
+  // In a shared workshop: a turn on the faction open, one hold with its World
+  // tab page, and a save over another author's newer one refused to compare
+  // (SharedRecord.tsx). Nothing at a play table.
+  const editingId = editing && editing !== "new" ? editing : null;
+  const shared = useSharedRecord("world", editingId ? refOf("faction", editingId) : null, editingId !== null);
+  const locked = editingId !== null && shared.locked;
 
   useEffect(() => {
     let cancelled = false;
@@ -125,23 +140,23 @@ export function FactionsPanel({
   // (WA-05); a refused save used to close nothing and say nothing. With no
   // answer a change may have landed, so the list is read again, and the
   // editor keeps the draft.
-  async function save() {
-    if (!draft.name.trim()) {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function save(over?: string) {
+    if (!draft.name.trim() || locked) {
       return;
     }
     setBusy(true);
     setError("");
     try {
-      const body = { ...draft, tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean) };
       const creating = editing === "new";
-      const sent = await readWrite(t,
-        fetch(creating ? `/api/campaigns/${campaignId}/factions` : `/api/campaigns/${campaignId}/factions/${editing}`, {
-          method: creating ? "POST" : "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }),
-        t("That faction could not be saved."),
-      );
+      const body = { ...draft, tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean), ...(creating ? {} : shared.baseFields(over)) };
+      const request = fetch(creating ? `/api/campaigns/${campaignId}/factions` : `/api/campaigns/${campaignId}/factions/${editing}`, {
+        method: creating ? "POST" : "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite(t, request, t("That faction could not be saved."));
       if (sent.error !== null) {
         // A new faction whose answer was lost is looked for first: the
         // server takes a second one of the same name, so a blind second
@@ -227,6 +242,17 @@ export function FactionsPanel({
       {error ? <PanelError>{error}</PanelError> : null}
       {editing !== null ? (
         <div className="panel reveal space-y-1.5 rounded-lg p-2.5">
+          {editingId ? (
+            <SharedRecordNotices
+              shared={shared}
+              mine={draft}
+              project={(theirs) => draftOf(theirs as FactionView)}
+              busy={busy}
+              onKeepTheirs={(theirs) => setDraft(draftOf(theirs as FactionView))}
+              onKeepMine={(base) => void save(base)}
+            />
+          ) : null}
+          <fieldset disabled={locked} className="contents">
           <input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} maxLength={80} placeholder={t("The Reed Court")} aria-label={t("Faction name")} className={panelField} />
           <DictateField label={t("What the table knows of them")} onTranscript={(text) => setDraft((current) => ({ ...current, blurb: appendDictation(current.blurb, text, 400) }))}>
             <textarea value={draft.blurb} onChange={(event) => setDraft({ ...draft, blurb: event.target.value })} rows={2} maxLength={400} placeholder={t("What the table knows of them")} aria-label={t("What the table knows of them")} className={panelField} />
@@ -249,8 +275,9 @@ export function FactionsPanel({
           </div>
           <input value={draft.tags} onChange={(event) => setDraft({ ...draft, tags: event.target.value })} placeholder={t("Tags, comma separated")} aria-label={t("Tags, comma separated")} className={panelField} />
           <LoreImageField imagePath={draft.portraitPath} onChange={(portraitPath) => setDraft({ ...draft, portraitPath })} />
+          </fieldset>
           <div className="flex gap-1.5">
-            <KitButton tone="primary" disabled={busy || !draft.name.trim()} busy={busy} onClick={() => void save()}>
+            <KitButton tone="primary" disabled={busy || !draft.name.trim() || locked} busy={busy} onClick={() => void save()}>
               {editing === "new" ? t("Add") : t("Save", { context: "faction.save" })}
             </KitButton>
             <KitButton
@@ -333,6 +360,17 @@ export function FactionsPanel({
                   ) : null}
                   {faction.members.length ? (
                     <p className="reveal mt-1 text-[11px] text-stone-500">Members: {faction.members.map((member) => member.name).join(", ")}</p>
+                  ) : null}
+                  {clocks ? (
+                    <AttachedClocks
+                      campaignId={campaignId}
+                      clocks={clocks}
+                      filter={{ kind: "faction", id: faction.id }}
+                      name={faction.name}
+                      workshop={workshop}
+                      refreshKey={storyVersion}
+                      onChanged={() => setClockReads((current) => current + 1)}
+                    />
                   ) : null}
                 </div>
                 {steersStory ? (

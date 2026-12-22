@@ -363,7 +363,10 @@ export const MAX_SUGGESTIONS = 8;
 // "you have written four factions and no reason for the party to care about
 // any of them" is arithmetic, not insight. The model is offered on top, for
 // the prose of a card once a DM has decided to write it.
-export function suggestTopics(beats: Beat[], inventory: BoardInventory): Suggestion[] {
+// `clued` holds the hidden cards that have clues written for them
+// (src/lib/story/clues-logic.ts): a clue is a way in, so such a secret is not
+// "one the table never learns".
+export function suggestTopics(beats: Beat[], inventory: BoardInventory, clued: ReadonlySet<string> = new Set()): Suggestion[] {
   const board = boardGraph(beats);
   const suggestions: Suggestion[] = [];
   const has = (kind: BeatKind) => board.nodes.some((node) => node.kind === kind);
@@ -429,7 +432,7 @@ export function suggestTopics(beats: Beat[], inventory: BoardInventory): Suggest
       });
     }
     // A secret nothing reveals stays secret forever, which makes it scenery.
-    if (node.kind === "secret" && node.in.length === 0) {
+    if (node.kind === "secret" && node.in.length === 0 && !clued.has(node.id)) {
       add({
         id: `reveal:${node.id}`,
         kind: "event",

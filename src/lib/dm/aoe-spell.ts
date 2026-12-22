@@ -15,6 +15,7 @@
 //
 // Imports mutations (for the slot spend) and must never be imported by it.
 
+import { heldActionNumbers } from "@/lib/srd";
 import { spendRealityRend } from "@/lib/dm/genre-a-cyberpunk-spends";
 import { markAffinityCast } from "@/lib/dm/affinity-cast";
 import { areaProblem, spellAreaShape } from "@/lib/dm/aoe-shape";
@@ -289,7 +290,10 @@ export function planAoeSpell(
     if (mech.noDamage) {
       damage = null;
     } else if (scaled) {
-      damage = scaled.dice;
+      // An action's damage adds the ability its author picked
+      // (src/lib/srd/feature-actions.ts).
+      const actionDamage = heldActionNumbers(caster, input.spell)?.damageBonus;
+      damage = actionDamage ? `${scaled.dice}${actionDamage > 0 ? "+" : ""}${actionDamage}` : scaled.dice;
       corrections.push(scaled.note);
     }
     if (mech.save && mech.save !== saveAbility) {

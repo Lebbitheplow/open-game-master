@@ -198,7 +198,7 @@ export function AfterRollCard({
           {myShifts.map((option) => {
             const text = afterRollText(option, t);
             return (
-              <button key={`${option.id}:${option.by}`} type="button" disabled={busy} aria-describedby={timed} title={text.note} onClick={() => void choose({ use: option.id, by: option.by })} className={OPTION}>
+              <button key={`${option.id}:${option.by}:${option.pick ?? ""}`} type="button" disabled={busy} aria-describedby={timed} title={text.note} onClick={() => void choose({ use: option.id, by: option.by, ...(option.pick ? { pick: option.pick } : {}) })} className={OPTION}>
                 {text.label}
               </button>
             );
@@ -254,6 +254,13 @@ export function AfterRollCard({
           <span className="check-well check-dim px-2 py-0.5 font-mono text-[11px]">{t("Difficulty Class: {dc}", { dc: pending.dc })}</span>
         ) : null}
       </div>
+      {thrown.gmSettles ? (
+        // A sheet the storyteller plays (src/lib/dm/situational-auto.ts):
+        // the GM says whether its bonus holds, as its player would.
+        <p className="live-in check-dim mt-1 text-xs" data-gm-settles>
+          {t("{name} is played by the storyteller. Say whether the bonus below holds right now.", { name: character?.name ?? t("This character") })}
+        </p>
+      ) : null}
       <p className="mt-1 text-sm">
         {character?.name ? `${character.name} ${t("rolled")}` : t("You rolled")} <strong>{thrown.outcome.total}</strong>
         {thrown.outcome.natural !== undefined ? ` ${t("(the die shows {value})", { value: thrown.outcome.natural })}` : ""}.{" "}
@@ -303,12 +310,12 @@ export function AfterRollCard({
               const text = afterRollText(option, t);
               return (
                 <button
-                  key={`${option.id}:${option.by ?? ""}`}
+                  key={`${option.id}:${option.by ?? ""}:${option.pick ?? ""}`}
                   type="button"
                   disabled={busy}
                   title={text.note}
                   aria-describedby={timed}
-                  onClick={() => void choose(option.by ? { use: option.id, by: option.by } : { use: option.id })}
+                  onClick={() => void choose(option.by ? { use: option.id, by: option.by } : { use: option.id, ...(option.pick ? { pick: option.pick } : {}) })}
                   className={OPTION}
                 >
                   {text.label}

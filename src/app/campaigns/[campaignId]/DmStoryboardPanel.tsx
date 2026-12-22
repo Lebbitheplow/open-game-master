@@ -30,9 +30,11 @@ import { Sheet } from "@/components/ui/Sheet";
 import { KIND_TONE } from "@/app/workshop/storyboard/beat-fields";
 import { BeatBoard } from "@/app/workshop/storyboard/BeatBoard";
 import { BeatEditor } from "@/app/workshop/storyboard/BeatEditor";
-import { CompileCard, SharedWorkshopCard, SuggestionsCard } from "@/app/workshop/storyboard/BoardAsides";
+import { ClocksCard, CompileCard, CompileWarnings, SecretsCard, SharedWorkshopCard, SuggestionsCard } from "@/app/workshop/storyboard/BoardAsides";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { useT, useTp } from "@/lib/locale";
 import { LoadingBlock } from "@/components/PageSkeleton";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // The storyboard: cards for the things that are going to happen, and arrows
 // between them.
@@ -87,6 +89,9 @@ export function DmStoryboardPanel({
   const t = useT();
   const tp = useTp();
   const [data, setData] = useState<Payload | null>(null);
+  // Every fresh read of the board, so the clue and clock cards beside it
+  // read again when a card is added, renamed or deleted.
+  const [reads, setReads] = useState(0);
   const [openId, setOpenId] = useState<string | null>(null);
   const [edit, setEdit] = useState<Beat | null>(null);
   const [newKind, setNewKind] = useState<BeatKind>("hook");
@@ -95,6 +100,12 @@ export function DmStoryboardPanel({
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
   const board = layout === "board";
+  // Clues and clocks need a host that keeps them (capabilities storyPrep).
+  const storyPrep = hostOffers(useCapabilities(), "storyPrep");
+  // In a shared workshop: a turn on the card open, and a save over another
+  // author's newer one (a rewrite or a move) refused to compare
+  // (SharedRecord.tsx). Nothing at a play table.
+  const shared = useSharedRecord("story", edit?.id ?? null, edit !== null);
   // In the card's sheet the sentence sits under a long editor; a new one is
   // scrolled to, so it is seen as well as announced.
   const sheetError = useRef<HTMLDivElement>(null);
@@ -113,6 +124,7 @@ export function DmStoryboardPanel({
       readLoad<Payload>(t, fetch(`/api/campaigns/${campaignId}/dm/storyboard`), t("The storyboard")).then((outcome) => {
         if (outcome.payload) {
           setData(outcome.payload);
+          setReads((current) => current + 1);
         }
         settle(outcome);
         return outcome.payload;
@@ -174,18 +186,19 @@ export function DmStoryboardPanel({
     }
   }
 
-  async function save(beat: Beat) {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function save(beat: Beat, over?: string) {
+    if (shared.locked) return;
     setBusy(true);
     setError("");
     try {
-      const sent = await readWrite(t,
-        fetch(`/api/campaigns/${campaignId}/dm/storyboard/${beat.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(beat),
-        }),
-        t("That card could not be saved."),
-      );
+      const request = fetch(`/api/campaigns/${campaignId}/dm/storyboard/${beat.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...beat, ...shared.baseFields(over) }),
+      });
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite(t, request, t("That card could not be saved."));
       if (sent.error !== null) {
         setError(sent.unanswered ? `${sent.error} ${t("Your changes are kept here.", { context: "sb.keptHere" })}` : sent.error);
         return;
@@ -284,7 +297,18 @@ export function DmStoryboardPanel({
   );
 
   const editorFor = (beat: Beat, onDelete?: () => void) => (
+    <>
+      <SharedRecordNotices
+        shared={shared}
+        mine={beat}
+        nameKey="title"
+        busy={busy}
+        onKeepTheirs={(theirs) => setEdit(theirs as Beat)}
+        onKeepMine={(base) => void save(beat, base)}
+      />
+      <fieldset disabled={shared.locked} className="contents">
     <BeatEditor
+      campaignId={campaignId}
       edit={beat}
       onChange={setEdit}
       inventory={data.inventory}
@@ -295,6 +319,8 @@ export function DmStoryboardPanel({
       onSave={() => void save(beat)}
       onDelete={onDelete}
     />
+      </fieldset>
+    </>
   );
 
   if (board) {
@@ -324,6 +350,16 @@ export function DmStoryboardPanel({
             onAdd={(kind, title) => void add(kind, title)}
           />
           {nodes.length ? <CompileCard summary={data.compiled.summary} /> : null}
+          {storyPrep ? (
+            <>
+              <SecretsCard
+                workshopId={campaignId}
+                refreshKey={reads}
+                onChanged={() => void load()}
+              />
+              <ClocksCard workshopId={campaignId} refreshKey={reads} />
+            </>
+          ) : null}
           {data.shared ? (
             <SharedWorkshopCard
               workshopId={campaignId}
@@ -472,6 +508,7 @@ export function DmStoryboardPanel({
           {data.compiled.summary.arcRefusal ? (
             <p className="reveal text-[10px] text-amber-300/70">{data.compiled.summary.arcRefusal}</p>
           ) : null}
+          <CompileWarnings warnings={data.compiled.summary.warnings} />
         </div>
       ) : null}
     </div>

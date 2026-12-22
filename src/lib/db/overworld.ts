@@ -28,6 +28,7 @@ import { isUploadedImagePath } from "@/lib/uploads";
 import { translate } from "@/lib/messages-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { drawnAnchors, placeTree } from "@/lib/overworld/places";
+import { placesShownToPlayers } from "@/lib/overworld/place-visibility";
 import { HOME_REALM } from "@/lib/realms/realm-logic";
 import { crossingsFrom, getRealm, listRealms, partyRealm } from "@/lib/db/realms";
 
@@ -502,6 +503,12 @@ export function overworldView(campaignId: string, secrets: boolean, realmId?: st
   const shown = realms.filter((realm) => secrets || realm.discovered);
   const shownIds = new Set(shown.map((realm) => realm.id));
   const realmName = (id: string) => realms.find((realm) => realm.id === id)?.name ?? "";
+  // A place the GM keeps from the players until the party gets there is
+  // left out of their map, with its routes (src/lib/overworld/place-visibility.ts).
+  const everyPlace = listLocations(campaignId);
+  const shownPlaces = secrets ? everyPlace : placesShownToPlayers(everyPlace);
+  const shownPlaceIds = new Set(shownPlaces.map((place) => place.id));
+  const unseen = new Set(everyPlace.filter((place) => !shownPlaceIds.has(place.id)).map((place) => textKey(place.name)));
   // The ways off this map, each drawn at its place's edge rather than as a
   // road across the sea. A player sees a way only when they know it or know
   // where it goes.
@@ -520,8 +527,11 @@ export function overworldView(campaignId: string, secrets: boolean, realmId?: st
         known: crossing.known,
       };
     })
-    .filter((exit) => secrets || exit.known || shownIds.has(exit.toRealm));
-  const locations = listLocations(campaignId).filter((location) => location.realmId === map.realmId).map((location) => ({
+    .filter((exit) => secrets || exit.known || shownIds.has(exit.toRealm))
+    // A way off the map from a place the players cannot see yet would draw
+    // the place's edge; it waits with the place.
+    .filter((exit) => secrets || (!unseen.has(textKey(exit.place)) && !unseen.has(textKey(exit.toPlace))));
+  const locations = shownPlaces.filter((location) => location.realmId === map.realmId).map((location) => ({
     id: location.id,
     name: location.name,
     visited: location.visited,
@@ -529,6 +539,7 @@ export function overworldView(campaignId: string, secrets: boolean, realmId?: st
     connections: location.connections,
     parentName: location.parentName,
     anchor: map.anchors[location.id] ?? null,
+    ...(secrets && location.hidden ? { hidden: true as const } : {}),
   }));
   return {
     map: {

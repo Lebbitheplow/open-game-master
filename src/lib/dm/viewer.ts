@@ -34,6 +34,10 @@ export type CampaignSeats = {
   humanDmUserId: string | null;
   // A co-DM with the same in-game powers. Null when unused.
   assistantDmUserId: string | null;
+  // A workshop's co-authors (src/lib/db/workshop-coauthors.ts): the owner
+  // invited them to edit it, so they hold its DM seat as the owner does.
+  // Absent for every campaign that is not a shared workshop.
+  coAuthorUserIds?: readonly string[];
   dmMode: DmMode;
 };
 
@@ -43,7 +47,7 @@ export type CampaignSeats = {
 // that has the whole thing keeps passing it; callers that only hold the DM
 // columns (the session's side panels) no longer have to invent an owner and a
 // lead to ask.
-export type DmSeats = Pick<CampaignSeats, "dmMode" | "humanDmUserId" | "assistantDmUserId">;
+export type DmSeats = Pick<CampaignSeats, "dmMode" | "humanDmUserId" | "assistantDmUserId" | "coAuthorUserIds">;
 
 export type ViewerCaps = {
   role: ViewerRole;
@@ -90,7 +94,7 @@ export function isDmSeat(seats: DmSeats, userId: string): boolean {
   if (seats.dmMode === "ai") {
     return false;
   }
-  return userId === seats.humanDmUserId || userId === seats.assistantDmUserId;
+  return userId === seats.humanDmUserId || userId === seats.assistantDmUserId || Boolean(userId && seats.coAuthorUserIds?.includes(userId));
 }
 
 // The DM proper, as distinct from a co-DM. Both hold every in-game power

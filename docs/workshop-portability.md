@@ -13,7 +13,7 @@ are `scripts/test-workshop-dependencies.mjs` (the whole path, end to end) and
 2. **Bundle.** `Share this workshop` writes one `odm.workshop` file. Every
    reference between rows is written as an index into the bundle's own
    arrays, never as a database id.
-3. **Imported workshop.** `Open a bundle` always creates a new workshop. The
+3. **Imported workshop.** `Import from a file` always creates a new workshop. The
    indexes become the ids of the rows that were just written.
 4. **Campaign import.** `Bring it in` copies the ticked kinds into a campaign
    (src/lib/db/content-import.ts). It copies every column of a row except the
@@ -261,6 +261,102 @@ like any other import. One book at a time is read per account. The PDF is
 read by pdf.js in the page, with no scripts run and no password tried; the
 server receives only text, positions and pictures it checks (PNG, JPEG or
 WebP by their bytes), never the PDF.
+
+### Word documents, Markdown, text and notes archives
+
+The same button takes a Word document (`.docx`), Markdown (`.md`), plain
+text (`.txt`) or a `.zip` of notes (an exported notes vault) where the host
+offers `documentImport`. The page reads the file (`src/lib/doc-import/`):
+a Word body is read from its XML as Markdown (headings by paragraph style,
+bold runs, shaded paragraphs as read-aloud text, lists, tables); a notes
+archive's folders become chapters and its notes sections named by their
+files, with front matter and links cleaned. The parts go to
+`/api/pdf-imports/[id]/text`, and the text reader (`src/lib/text-import/`)
+turns them into the blocks a PDF's layout makes, so from step 2 on it is the
+same job, review and Match to SRD 5.1. Pictures inside a document are not
+read yet. The review asks whose words they are: left unknown, the workshop
+is the GM's private copy as a book's is; the GM's own work or an open
+licence lands free to share, with that licence on each creature and entry.
+
+## Paste a stat block
+
+The Bestiary and Homebrew (and Create's creature, item and spell) offer
+"Paste a stat block": one creature, spell or magic item as text from a PDF,
+a forum post, a Homebrewery block or a web page, read with no model
+(`src/lib/paste-import/`, `/api/homebrew/paste`) by the PDF import's own
+stat block readers fed through the text reader. What was read shows beside
+the text, the lines it could not read listed to pick and fix, the kind
+guessed and correctable, a creature set beside its closest SRD 5.1
+creatures (keep the pasted numbers or take one's). "Make the draft" opens
+an ordinary unsaved draft in the editor for its kind. Fixtures and checks:
+`scripts/fixtures/paste-statblocks/`, `scripts/test-paste-statblock.mjs`.
+
+## Files other tools write
+
+`Import from a file` on the workshop shelf (the same button that opens a
+bundle) also takes 5etools homebrew JSON, Improved Initiative JSON (one
+stat block, a list, or its library export), Fight Club 5e XML compendiums
+and Fantasy Statblocks YAML (a .yaml file, a note's statblock fence, or the
+plugin's bestiary as JSON). The format is found from the file
+(`src/lib/format-import/`, read in the page a chunk at a time, no library
+and no model), and each reader turns its entries into the shapes the PDF
+import and the paste read: creatures as printed blocks for the bestiary's
+own parser, spells and items in the paste's fields, and a 5etools feat,
+background, species (with its subspecies), class (its features by level),
+subclass and roll table in the Homebrew editor's fields. A Fight Club 5e
+`<class>` reads its features by `<autolevel>`, an ASI at each
+`scoreImprovement` level, a `<counter>` as its feature's uses and how it
+casts from its `<slots>` (full, half or pact; the file's spells that name
+it become its own list); its optional "Martial Archetype: Champion"
+features become subclasses of their own, and a pick's options ("Fighting
+Style: Archery") become an option pool the class teaches, one pick at the
+level the file offers it. A `<race>`,
+`<background>` and `<feat>` read their grants from the paragraphs the
+format names (`fight-club-options-logic.ts`). 5etools inline tags become
+the words a book prints, `_copy`/`_mod` copies are resolved inside the
+file, a creature's lair group comes into its lore under "Lair Actions" and
+"Regional Effects" (where the bestiary reads a lair's options), and
+optional features become an option pool for each list (`featureType`) they
+name, taught by each class or subclass whose `optionalfeatureProgression`
+names that list, with the new picks at each level
+(`fivetools-pools-logic.ts`); an optional feature that names no list comes
+as a feat. A species' flying, swimming and climbing (5etools `speed`, a
+Fight Club speed line or its traits' words) are its own speeds.
+`/api/workshops/import-file` checks each entry as the paste does, a batch
+at a time, and sets each beside SRD 5.1: creatures by Match to SRD 5.1,
+and a spell, item, class, subclass, species, background or feat the SRD
+5.1 (or the engines, for a feat) already has under its name starts
+unticked; a kept feat runs as the published one.
+
+A checklist follows, grouped by kind with counts: every entry ticked
+except what the SRD 5.1 already has under its name, what each
+could not read said under it, a creature's Match to SRD 5.1 beside it, and
+one licence for the file (unknown unless the GM knows it). Entries written
+for the 2024 rules (the 2024 core books' sources, `edition: "one"`, that
+printing's attack words) are marked and read as SRD 5.1 entries, never as
+the newer rules. The ticks become an ordinary workshop bundle that goes
+through the same preview and checks as a bundle file. Each creature and
+entry says it was converted from its format, with the source's authors,
+converter, version, address and release date from 5etools `_meta`; with an
+unknown licence it stays its owner's. Fixtures and checks:
+`scripts/fixtures/format-import/`, `scripts/test-format-import.mjs`, and the
+`file-import` browser scenario.
+
+## Where an entry came from
+
+Every homebrew and bestiary entry records its origin in its data under
+`provenance` (`src/lib/provenance/provenance-logic.ts`): made here, copied
+from SRD 5.1 or a pack document, imported (format and file, or pasted
+text), converted from another tool's format, or drafted by a model, with a
+mark kept for good once a model wrote any part of it. The code that makes
+an entry sets it; the author may add a credit (authors, source, address,
+version) and a licence from a fixed list under "Credit and licence". A save
+keeps the origin whatever it sends. It travels in bundles (a monster's
+beside its stats, an entry's in its data), versions and duplicates, and an
+entry brought in with a licence of "unknown" makes a bundle that carries it
+its owner's own (`privateSource`), as a book's creatures do. An importer
+builds one with `importedProvenance` or `convertedProvenance` and
+`withProvenance`; an exporter reads one with `provenanceOf`.
 
 ## Importing again
 

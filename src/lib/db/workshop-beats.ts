@@ -1,3 +1,4 @@
+import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import {
   MAX_BEATS,
@@ -121,9 +122,15 @@ export function updateBeat(
   beatId: string,
   beat: Omit<Beat, "id">,
 ): Beat | null {
-  if (!getBeatIn(campaignId, beatId)) {
+  const before = getBeatIn(campaignId, beatId);
+  if (!before) {
     return null;
   }
+  // The card as it was, for "Earlier versions" (src/lib/db/record-versions.ts).
+  // Where it sits on the board is not part of it: dragging a card is not an
+  // edit worth a version.
+  const savedAt = (getDatabase().prepare(`SELECT updated_at FROM workshop_beats WHERE id = ?`).get(beatId) as { updated_at: string } | undefined)?.updated_at;
+  keepRecordVersion("card", campaignId, beatId, { name: before.title, data: cardVersionData(before), savedAt }, { name: beat.title, data: cardVersionData(beat) });
   getDatabase()
     .prepare(
       `UPDATE workshop_beats SET kind = ?, title = ?, body = ?, links_json = ?,
@@ -149,8 +156,15 @@ export function updateBeat(
 // edges to missing cards), but leaving them would mean the brokenEdges count
 // grew every time a DM changed their mind, and a warning that fires
 // constantly is a warning nobody reads.
+// What a saved version of a card holds: its words, its kind, what it picks
+// and where its arrows go.
+export function cardVersionData(beat: Omit<Beat, "id">): Record<string, unknown> {
+  return { kind: beat.kind, title: beat.title, body: beat.body, links: beat.links, edges: beat.edges, routes: beat.routes ?? {} };
+}
+
 export function deleteBeat(campaignId: string, beatId: string): boolean {
   const db = getDatabase();
+  forgetRecordVersions("card", campaignId, beatId);
   return db.transaction(() => {
     const result = db
       .prepare(`DELETE FROM workshop_beats WHERE id = ? AND campaign_id = ?`)

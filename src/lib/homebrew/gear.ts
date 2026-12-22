@@ -1,4 +1,5 @@
 import { isAdjustKind, normalizeEntryRecipe, withoutAdjust } from "@/lib/workshop/adjust-recipe-logic";
+import { readProvenance } from "@/lib/provenance/provenance-logic";
 import type { SrdArmor } from "@/lib/srd/armor";
 import { FEATURE_LIMITS, SUBCLASS_SPELLS_PER_LEVEL, levelOfKey, normalizeClassData } from "@/lib/homebrew/class-data";
 import type { SrdWeapon } from "@/lib/srd/weapons";
@@ -11,9 +12,12 @@ import { normalizeHazardData } from "@/lib/homebrew/hazard-data";
 import { GEAR_LIMITS, normalizeItemData, type HomebrewData, type Outcome } from "@/lib/homebrew/item-data";
 import { checkSpellMech } from "@/lib/homebrew/spell-mech-schema";
 import { checkSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
+import { checkOptionPool, checkPoolGrants } from "@/lib/homebrew/option-pool-data";
 import { engineFeatNamed } from "@/lib/srd/feat-effects";
 import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
 import { normalizeFeatureEffects } from "@/lib/homebrew/feature-effect-data";
+import { withFeatureActions } from "@/lib/homebrew/feature-action-data";
+import { describeSituational } from "@/lib/srd/situational-bonus";
 import { textKey } from "@/lib/language/text-logic";
 import { engineSpellNamed, spellFlagsOf } from "@/lib/srd/spell-facts";
 import { HOMEBREW_NAME_MAX, type HomebrewKind } from "@/lib/schemas/homebrew";
@@ -304,12 +308,18 @@ export function normalizeHomebrewData(
   raw: unknown,
   name: string,
 ): Outcome<HomebrewData> {
-  const outcome = normalizeHomebrewKind(kind, raw, name);
+  const normalizedKind = normalizeHomebrewKind(kind, raw, name);
+  // Its features' actions (src/lib/homebrew/feature-action-data.ts), after
+  // the kind's own rows, which keep only the keys they name.
+  const outcome = "data" in normalizedKind ? (withFeatureActions(kind, raw, normalizedKind.data) as Outcome<HomebrewData>) : normalizedKind;
   const copiedFrom = normalizeCopiedFrom(((raw ?? {}) as Raw).copiedFrom);
+  // Where it came from rides beside where it was copied from: no engine
+  // reads it, and every save and import keeps it (src/lib/provenance).
+  const provenance = readProvenance(((raw ?? {}) as Raw).provenance);
   if (!("data" in outcome)) {
     return outcome;
   }
-  return { data: { ...outcome.data, ...(copiedFrom ? { copiedFrom } : {}), ...adjustmentsOf(kind, (raw ?? {}) as Raw, name) } };
+  return { data: { ...outcome.data, ...(copiedFrom ? { copiedFrom } : {}), ...(provenance ? { provenance } : {}), ...adjustmentsOf(kind, (raw ?? {}) as Raw, name) } };
 }
 
 // An item's or a spell's adjustments, and the entry as it was before them
@@ -353,7 +363,16 @@ function normalizeHomebrewKind(
       // has. Its features' standing effects are checked here first, where
       // the item normalizer is to hand, and normalizeClassData keeps them.
       const normalized = normalizeClassData(withRowEffects((raw ?? {}) as Raw));
-      return "error" in normalized ? normalized : { data: normalized.data as unknown as HomebrewData };
+      if ("error" in normalized) return normalized;
+      // The option pools it teaches (src/lib/srd/workshop-pools.ts).
+      const pools = checkPoolGrants(((raw ?? {}) as Raw).pools);
+      if ("error" in pools) return pools;
+      return { data: { ...(normalized.data as unknown as HomebrewData), ...(pools.pools.length ? { pools: pools.pools } : {}) } };
+    }
+    case "option_pool": {
+      // A pool of options a class or subclass teaches (src/lib/homebrew/option-pool-data.ts).
+      const checked = checkOptionPool(raw);
+      return "error" in checked ? checked : { data: checked.data as unknown as HomebrewData };
     }
     case "archetype": {
       // A subclass may be refused: what its player chooses (a bloodline,
@@ -364,7 +383,12 @@ function normalizeHomebrewKind(
       if ("error" in checked) {
         return checked;
       }
-      return { data: checked.choices.length ? { ...data, choices: checked.choices } : data };
+      // And the option pools it teaches, as a class does.
+      const pools = checkPoolGrants(((raw ?? {}) as Raw).pools);
+      if ("error" in pools) {
+        return pools;
+      }
+      return { data: { ...data, ...(checked.choices.length ? { choices: checked.choices } : {}), ...(pools.pools.length ? { pools: pools.pools } : {}) } };
     }
     case "monster": {
       // The bestiary owns monsters (src/lib/bestiary/monster-draft.ts).
@@ -378,6 +402,11 @@ function normalizeHomebrewKind(
 
 // One line for a row in a list: "martial melee, 1d8 slashing, versatile".
 export function describeHomebrew(kind: HomebrewKind, data: Raw): string {
+  if (kind === "option_pool") {
+    const options = Array.isArray(data.options) ? data.options.length : 0;
+    // The noun as its author wrote it: "12 options of Trick to learn".
+    return `${options} option${options === 1 ? "" : "s"} of ${text(data.noun, 40) || "the pool"} to learn`;
+  }
   if (kind === "hazard") {
     const block = (data[String(data.hazardKind)] ?? {}) as { summary?: string };
     return [String(data.hazardKind ?? "hazard"), block.summary ?? ""].filter(Boolean).join(": ").slice(0, 200);
@@ -498,6 +527,8 @@ export function describeEffect(effect: MagicItemEffect): string {
       return `cannot be ${effect.conditions.join(" or ")}`;
     case "speed":
       return `${effect.mode} speed ${effect.feet === "walk" ? "equal to walking" : `${effect.feet} ft`}`;
+    case "situational":
+      return describeSituational(effect);
     case "weapon_rider":
       return `with ${effect.weapons.join(" or ")}${effect.proficient ? ", proficient" : ""}${effect.unarmed ? `, 1${effect.unarmed.die} ${effect.unarmed.damageType}` : ""}${effect.attack ? `, +${effect.attack} to hit${effect.ranged ? " at range" : ""}` : ""}${effect.damage ? `, +${effect.damage} damage${effect.ranged ? " at range" : ""}` : ""}`;
   }

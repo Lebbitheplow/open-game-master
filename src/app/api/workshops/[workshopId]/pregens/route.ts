@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { listPregens, setCharacterWorkshop, setPregenOffered } from "@/lib/db/characters";
-import { getWorkshopForUser } from "@/lib/db/workshops";
+import { getWorkshopForEditor } from "@/lib/db/workshops";
 import { publicPregen } from "@/lib/workshop/pregen-roster";
 
 export const runtime = "nodejs";
@@ -20,11 +20,13 @@ async function resolve(workshopId: string) {
   if (!user) {
     return { error: unauthorized() };
   }
-  const workshop = getWorkshopForUser(workshopId, user.id);
+  const workshop = getWorkshopForEditor(workshopId, user.id);
   if (!workshop) {
     return { error: Response.json({ error: "Workshop not found." }, { status: 404 }) };
   }
-  return { user, workshop };
+  // Pregens are library characters filed under the workshop, kept on its
+  // owner's shelf: a co-author works on the owner's, as with Homebrew.
+  return { user, workshop, shelfId: workshop.ownerUserId };
 }
 
 export async function GET(
@@ -37,7 +39,7 @@ export async function GET(
     return resolved.error;
   }
   return Response.json({
-    pregens: listPregens(resolved.user.id, resolved.workshop.id).map(publicPregen),
+    pregens: listPregens(resolved.shelfId, resolved.workshop.id).map(publicPregen),
   });
 }
 
@@ -57,7 +59,7 @@ export async function POST(
     return Response.json({ error: "Pick a character." }, { status: 400 });
   }
   const character = setCharacterWorkshop(
-    resolved.user.id,
+    resolved.shelfId,
     parsed.data.characterId,
     resolved.workshop.id,
   );
@@ -65,7 +67,7 @@ export async function POST(
     return Response.json({ error: "That character is not in your library." }, { status: 404 });
   }
   return Response.json({
-    pregens: listPregens(resolved.user.id, resolved.workshop.id).map(publicPregen),
+    pregens: listPregens(resolved.shelfId, resolved.workshop.id).map(publicPregen),
   });
 }
 
@@ -85,7 +87,7 @@ export async function PATCH(
   if (!parsed.success) {
     return Response.json({ error: "Pick a pregen and whether to offer it." }, { status: 400 });
   }
-  const listed = listPregens(resolved.user.id, resolved.workshop.id).find(
+  const listed = listPregens(resolved.shelfId, resolved.workshop.id).find(
     (character) => character.id === parsed.data.characterId,
   );
   if (!listed) {
@@ -94,9 +96,9 @@ export async function PATCH(
   if (parsed.data.offered && listed.role === "companion") {
     return Response.json({ error: `${listed.name} is an ally the GM plays, so players cannot take them.` }, { status: 400 });
   }
-  setPregenOffered(resolved.user.id, listed.id, parsed.data.offered);
+  setPregenOffered(resolved.shelfId, listed.id, parsed.data.offered);
   return Response.json({
-    pregens: listPregens(resolved.user.id, resolved.workshop.id).map(publicPregen),
+    pregens: listPregens(resolved.shelfId, resolved.workshop.id).map(publicPregen),
   });
 }
 
@@ -114,14 +116,14 @@ export async function DELETE(
   if (!parsed.success) {
     return Response.json({ error: "Pick a character." }, { status: 400 });
   }
-  const listed = listPregens(resolved.user.id, resolved.workshop.id).some(
+  const listed = listPregens(resolved.shelfId, resolved.workshop.id).some(
     (character) => character.id === parsed.data.characterId,
   );
   if (!listed) {
     return Response.json({ error: "That character is not on this roster." }, { status: 404 });
   }
-  setCharacterWorkshop(resolved.user.id, parsed.data.characterId, "");
+  setCharacterWorkshop(resolved.shelfId, parsed.data.characterId, "");
   return Response.json({
-    pregens: listPregens(resolved.user.id, resolved.workshop.id).map(publicPregen),
+    pregens: listPregens(resolved.shelfId, resolved.workshop.id).map(publicPregen),
   });
 }

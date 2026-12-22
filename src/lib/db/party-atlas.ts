@@ -1,6 +1,7 @@
 import type { Failure } from "@/lib/db/atlas-region";
 import { publishEphemeral } from "@/lib/events";
 import { listLocations } from "@/lib/db/locations";
+import { placesShownToPlayers } from "@/lib/overworld/place-visibility";
 import { listLoreEntries } from "@/lib/db/lore";
 import { listRealms } from "@/lib/db/realms";
 import { getWorldDoc, saveWorldDoc } from "@/lib/db/world-forge";
@@ -13,10 +14,13 @@ import { isShown, partyAtlas, type PartyAtlas, type PartyMap } from "@/lib/world
 // to the party after a review of exactly what they will see.
 
 // A pin's fallback label for one reader: a place's name (the Region already
-// shows every place to every member), or a lore entry's title when this
+// shows the place to that member), or a lore entry's title when this
 // reader may open it. Cast members and factions are never named this way.
 function labeller(campaignId: string, userId: string | null, steers: boolean): (ref: string) => string {
-  const places = new Map(listLocations(campaignId).map((location) => [location.id, location.name]));
+  // A place hidden from the players until they get there is not named on
+  // their Atlas either (src/lib/overworld/place-visibility.ts).
+  const all = listLocations(campaignId);
+  const places = new Map((steers ? all : placesShownToPlayers(all)).map((location) => [location.id, location.name]));
   const lore = new Map(
     listLoreEntries(campaignId)
       .filter((entry) => loreReadableBy(entry, steers, userId))
@@ -40,6 +44,13 @@ function knownRealms(campaignId: string): Map<string, string> {
 // as the party sees it, never the DM's own fields.
 export function partyAtlasFor(campaignId: string, userId: string, steers: boolean): PartyAtlas {
   return partyAtlas(getWorldDoc(campaignId), labeller(campaignId, steers ? null : userId, false), new Set(), knownRealms(campaignId));
+}
+
+// The Atlas as an ordinary player reads it: one with no lore written for
+// them by name. The GM's "View as a player" (src/lib/worldforge/
+// player-view-logic.ts) shows this.
+export function ordinaryPlayerAtlas(campaignId: string): PartyAtlas {
+  return partyAtlas(getWorldDoc(campaignId), labeller(campaignId, null, false), new Set(), knownRealms(campaignId));
 }
 
 export type ShowPlan = {

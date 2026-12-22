@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<compendium version="5" auto_indent="NO">
+  <monster>
+    <name>Silt Crab</name>
+    <size>M</size>
+    <type>beast, Shores of Silt</type>
+    <alignment>unaligned</alignment>
+    <ac>15 (natural armor)</ac>
+    <hp>22 (4d8 + 4)</hp>
+    <speed>30 ft., swim 30 ft.</speed>
+    <str>14</str><dex>11</dex><con>13</con><int>1</int><wis>9</wis><cha>3</cha>
+    <save>Con +3</save>
+    <skill>Stealth +2</skill>
+    <resist>cold</resist>
+    <senses>blindsight 30 ft.</senses>
+    <passive>9</passive>
+    <languages></languages>
+    <cr>1/2</cr>
+    <trait><name>Amphibious</name><text>The crab can breathe air and water.</text></trait>
+    <action>
+      <name>Claw</name>
+      <text>The crab snaps at one creature within 5 feet; on a hit the target takes slashing damage &amp; is grappled.</text>
+      <attack>Claw|4|1d8+2</attack>
+    </action>
+  </monster>
+  <monster>
+    <name>Mudscale Shaman</name>
+    <size>M</size>
+    <type>humanoid (mudscale)</type>
+    <alignment>neutral</alignment>
+    <ac>12</ac>
+    <hp>27 (6d8)</hp>
+    <speed>30 ft.</speed>
+    <str>10</str><dex>12</dex><con>11</con><int>10</int><wis>15</wis><cha>11</cha>
+    <cr>2</cr>
+    <action><name>Staff</name><text>Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 3 (1d6) bludgeoning damage.</text></action>
+    <spells>shillelagh, fog cloud, hold person</spells>
+    <slots>4,3</slots>
+  </monster>
+  <spell>
+    <name>Silt Cloud</name>
+    <level>1</level>
+    <school>C</school>
+    <ritual>NO</ritual>
+    <time>1 action</time>
+    <range>60 feet</range>
+    <components>V, S, M (a handful of river silt)</components>
+    <duration>Concentration, up to 1 minute</duration>
+    <classes>Druid, Wizard, Tidewarden</classes>
+    <text>A 20-foot-radius sphere of choking silt fills the air.</text>
+    <text>At Higher Levels: The radius increases by 5 feet for each slot level above 1st.</text>
+  </spell>
+  <item>
+    <name>Crab-Claw Mace</name>
+    <type>M</type>
+    <magic>1</magic>
+    <detail>uncommon</detail>
+    <weight>4</weight>
+    <dmg1>1d6</dmg1>
+    <dmgType>B</dmgType>
+    <property>L</property>
+    <text>A mace whose head is a giant crab's claw.</text>
+    <modifier category="bonus">weapon attack +1</modifier>
+  </item>
+  <race>
+    <name>Mudscale</name>
+    <size>M</size>
+    <speed>30</speed>
+    <ability>Con 2, Wis 1</ability>
+    <proficiency>Survival</proficiency>
+    <trait><name>Description</name><text>Mudscales are broad, slow-spoken folk of the river deltas.</text></trait>
+    <trait><name>Age</name><text>Mudscales reach adulthood at fifteen and live about a century.</text></trait>
+    <trait><name>Darkvision</name><text>You can see in dim light within 60 feet of you as if it were bright light.</text></trait>
+    <trait><name>Mudborn</name><text>You can hold your breath for 15 minutes, and you have a swimming speed of 30 feet.</text></trait>
+    <trait><name>Languages</name><text>You can speak, read, and write Common and Draconic, and one extra language of your choice.</text></trait>
+    <modifier category="bonus">hp +1</modifier>
+  </race>
+  <race>
+    <name>Dwarf, Hill</name>
+    <size>M</size>
+    <speed>25</speed>
+    <ability>Con 2, Wis 1</ability>
+    <trait><name>Dwarven Toughness</name><text>Your hit point maximum increases by 1, and it increases by 1 every time you gain a level.</text></trait>
+  </race>
+  <background>
+    <name>Silt Diver</name>
+    <proficiency>Athletics, Survival</proficiency>
+    <trait><name>Description</name><text>You dove the brown rivers for lost cargo and stranger things.</text></trait>
+    <trait><name>Skill Proficiencies</name><text>Athletics, Survival</text></trait>
+    <trait><name>Tool Proficiencies</name><text>Navigator's tools</text></trait>
+    <trait><name>Languages</name><text>One of your choice</text></trait>
+    <trait><name>Equipment</name><text>A diving knife, a weighted belt, a set of common clothes, and a pouch containing 10 gp</text></trait>
+    <trait><name>Feature: Silt Sense</name><text>You can tell how deep murky water runs and where its current pulls, at a glance.</text></trait>
+    <trait><name>Suggested Characteristics</name><text>Divers are patient and keep their own counsel.</text></trait>
+  </background>
+  <background>
+    <name>Acolyte</name>
+    <proficiency>Insight, Religion</proficiency>
+    <trait><name>Feature: Shelter of the Faithful</name><text>Your temple shelters you.</text></trait>
+  </background>
+  <feat>
+    <name>Reedrunner</name>
+    <prerequisite>Dexterity 13 or higher</prerequisite>
+    <text>You move through reeds and shallow water without slowing.</text>
+    <text>Increase your Dexterity score by 1, to a maximum of 20.</text>
+    <modifier category="ability score">dexterity +1</modifier>
+  </feat>
+  <feat>
+    <name>Grappler</name>
+    <prerequisite>Strength 13 or higher</prerequisite>
+    <text>You have advantage on attack rolls against a creature you are grappling.</text>
+  </feat>
+  <feat>
+    <name>Bog Sense (2024)</name>
+    <text>You notice the ground giving way before you step on it.</text>
+  </feat>
+  <class>
+    <name>Tidewarden</name>
+    <hd>10</hd>
+    <proficiency>Strength, Wisdom, Athletics, Nature, Perception, Survival</proficiency>
+    <numSkills>2</numSkills>
+    <armor>Light Armor, Medium Armor, Shields</armor>
+    <weapons>Simple Weapons, Martial Weapons</weapons>
+    <tools>None</tools>
+    <spellAbility>Wisdom</spellAbility>
+    <trait><name>Tidewarden</name><text>Wardens keep the river mouths against what the tide brings in.</text></trait>
+    <autolevel level="1">
+      <feature><name>Tidal Surge</name><text>As a bonus action, you pull a wave of force around you; creatures within 5 feet must succeed on a Strength saving throw or be pushed 10 feet.</text></feature>
+      <counter><name>Tidal Surge</name><value>2</value><reset>L</reset></counter>
+    </autolevel>
+    <autolevel level="2">
+      <slots>0,2</slots>
+      <feature><name>Fighting Style</name><text>You adopt a style of fighting suited to the shore.</text></feature>
+      <feature optional="YES"><name>Fighting Style: Shoremaster</name><text>You have a +1 bonus to attack rolls while standing in water.</text></feature>
+      <feature optional="YES"><name>Fighting Style: Undertow</name><text>When you hit a creature, you can pull it 5 feet toward you.</text></feature>
+    </autolevel>
+    <autolevel level="3">
+      <slots>0,3</slots>
+      <feature><name>Warden's Oath</name><text>At 3rd level, you swear the oath your warden order keeps.</text></feature>
+      <feature optional="YES"><name>Warden's Oath: Oath of the Reef</name><text>You swear to keep the reefs whole.</text></feature>
+      <feature optional="YES"><name>Coral Skin</name><text>Your skin hardens like coral: your AC increases by 1 while you wear no heavy armor.</text></feature>
+      <feature optional="YES"><name>Warden's Oath: Oath of the Storm</name><text>You swear to ride out every storm.</text></feature>
+      <feature optional="YES"><name>Storm Step (Oath of the Storm)</name><text>As a bonus action, you teleport up to 15 feet to a space you can see.</text></feature>
+    </autolevel>
+    <autolevel level="4" scoreImprovement="YES"/>
+    <autolevel level="5">
+      <slots>0,4,2</slots>
+      <feature><name>Extra Attack</name><text>You can attack twice, instead of once, whenever you take the Attack action on your turn.</text></feature>
+      <feature optional="YES"><name>Oath of the Reef: Living Reef</name><text>Allies within 10 feet of you have resistance to piercing damage.</text></feature>
+      <counter><name>Tidal Surge</name><value>3</value><reset>L</reset></counter>
+    </autolevel>
+  </class>
+  <class>
+    <name>Fighter</name>
+    <hd>10</hd>
+    <proficiency>Strength, Constitution, Acrobatics, Athletics</proficiency>
+    <numSkills>2</numSkills>
+    <autolevel level="1"><feature><name>Second Wind</name><text>You have a limited well of stamina.</text></feature></autolevel>
+    <autolevel level="3">
+      <feature optional="YES"><name>Martial Archetype: Champion</name><text>The archetype of raw physical power.</text></feature>
+      <feature optional="YES"><name>Martial Archetype: Shieldbreaker</name><text>Shieldbreakers learn to take a defence apart.</text></feature>
+    </autolevel>
+    <autolevel level="7">
+      <feature optional="YES"><name>Shieldbreaker: Splinter Guard</name><text>When a creature you hit is holding a shield, its AC drops by 1 until the start of your next turn.</text></feature>
+    </autolevel>
+  </class>
+</compendium>

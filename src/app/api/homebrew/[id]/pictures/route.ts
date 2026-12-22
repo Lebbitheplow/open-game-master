@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
+import { shelfOwnerFor } from "@/lib/db/workshop-coauthors";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { imagesAvailable } from "@/lib/capabilities";
 import { getHomebrew, setSpeciesPicture } from "@/lib/db/homebrew";
@@ -33,21 +34,23 @@ function painting(entryId: string): Record<SpeciesLook, string | null> {
   return Object.fromEntries(SPECIES_LOOKS.map((look) => [look, speciesPortraitStatus(entryId, look)])) as Record<SpeciesLook, string | null>;
 }
 
-async function ownSpecies(id: string) {
+async function ownSpecies(id: string, request: Request) {
   const user = await currentUser();
   if (!user) {
     return { response: unauthorized() } as const;
   }
-  const entry = getHomebrew(user.id, id);
+  // From inside a shared workshop, its owner's shelf (workshop-coauthors.ts).
+  const shelf = shelfOwnerFor(new URL(request.url).searchParams.get("workshop"), user.id);
+  const entry = getHomebrew(shelf, id);
   if (!entry || entry.kind !== "race") {
     return { response: Response.json({ error: "That is not one of your species." }, { status: 404 }) } as const;
   }
-  return { user, entry } as const;
+  return { user, entry, shelf } as const;
 }
 
 // The pictures it has and where each look's painting is.
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const own = await ownSpecies((await params).id);
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
+  const own = await ownSpecies((await params).id, request);
   if ("response" in own) {
     return own.response;
   }
@@ -55,7 +58,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
 }
 
 export async function PUT(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const own = await ownSpecies((await params).id);
+  const own = await ownSpecies((await params).id, request);
   if ("response" in own) {
     return own.response;
   }
@@ -70,7 +73,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
   if (url !== null && (!isUploadedImagePath(url) || !mayReadMedia(own.user, url))) {
     return Response.json({ error: t("That picture was not uploaded here. Upload it again.") }, { status: 400 });
   }
-  const updated = setSpeciesPicture(own.user.id, own.entry.id, look, url);
+  const updated = setSpeciesPicture(own.shelf, own.entry.id, look, url);
   if (!updated) {
     return Response.json({ error: "That is not one of your species." }, { status: 404 });
   }
@@ -80,7 +83,7 @@ export async function PUT(request: Request, { params }: { params: Promise<{ id: 
 // Paints one look from what the species says of itself; the picture is set
 // on the species when it lands.
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
-  const own = await ownSpecies((await params).id);
+  const own = await ownSpecies((await params).id, request);
   if ("response" in own) {
     return own.response;
   }
@@ -102,6 +105,6 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   if (state === "queued" || state === "generating") {
     return Response.json({ ok: true, status: state }, { status: 202 });
   }
-  queueSpeciesPortrait(own.user.id, own.entry.id, look, context?.campaign);
+  queueSpeciesPortrait(own.shelf, own.entry.id, look, context?.campaign);
   return Response.json({ ok: true, status: "queued" }, { status: 202 });
 }

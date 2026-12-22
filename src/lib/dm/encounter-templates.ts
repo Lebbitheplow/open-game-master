@@ -1,6 +1,10 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { partyLevelsFor, rosterBudget } from "@/lib/dm/party-budget";
+import { fightingParty, partyLevelsFor, rosterBudget } from "@/lib/dm/party-budget";
+import { baselineFor } from "@/lib/dm/encounter-workbench";
+import { rulebookPageIdFor } from "@/lib/rulebook/catalog-rows";
+import { translate } from "@/lib/messages-logic";
+import { encounterWarnings, type EncounterWarning, type WarnHero } from "@/lib/workshop/encounter-warnings-logic";
 import { preparedFit } from "@/lib/dm/prepared-fit";
 import { resolveEnemyRequests } from "@/lib/dm/encounter-spawn";
 import { resolveMonster } from "@/lib/bestiary";
@@ -42,7 +46,25 @@ export type TemplateReadout = {
   // refuse, by the event's place in the list (1 for the first). Costed with
   // the whole roster still standing, the most the engine can face.
   arrivals: ArrivalProblem[];
+  // What makes it dangerous, in plain words (encounter-warnings-logic.ts),
+  // measured against the party the budget is: a table's own characters, or
+  // a workshop's stand-in party by its baseline hit points.
+  warnings: EncounterWarning[];
 };
+
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
+
+// The party the warnings measure a roster against, the one the budget
+// counts: the characters fighting at a table, companions included; a
+// workshop's declared party, by the baseline hit points of its level.
+function readoutParty(campaign: Campaign, levels: number[], t: T): WarnHero[] {
+  const sheets = fightingParty(campaign);
+  if (sheets.length) {
+    return sheets.map((sheet) => ({ id: sheet.id, name: sheet.name, level: sheet.level, maxHp: sheet.maxHp, ally: sheet.isCompanion }));
+  }
+  return levels.map((level, index) => ({ id: `party-${index}`, name: t("A level {level} character", { level }), level, maxHp: baselineFor(level).hp, ally: false, typical: true }));
+}
 
 export type ArrivalProblem =
   | { event: number; kind: "unknown"; name: string }
@@ -56,6 +78,7 @@ export function templateDifficulty(
   campaign: Campaign,
   enemies: TemplateEnemy[],
   extras?: Pick<TemplateExtras, "events">,
+  t: T = enT,
 ): TemplateReadout {
   const levels = partyLevelsFor(campaign);
   const authors = spellAuthorsFor(campaign);
@@ -91,6 +114,7 @@ export function templateDifficulty(
       count: 0,
       names,
       arrivals: [],
+      warnings: [],
     };
   }
   // The same rails start_encounter reads (src/lib/dm/party-budget.ts).
@@ -108,6 +132,16 @@ export function templateDifficulty(
     count: outcome.resolved.length,
     names,
     arrivals: arrivalProblems(campaign, levels, authors, requests, outcome.resolved, extras?.events ?? []),
+    warnings: encounterWarnings(
+      {
+        foes: outcome.resolved.map((entry) => {
+          const page = entry.slug.startsWith("homebrew:") ? null : rulebookPageIdFor("monster", entry.name);
+          return { ref: entry.slug, name: entry.name, count: 1, stats: entry.stats, ...(page ? { href: `/rulebook?page=${encodeURIComponent(page)}` } : {}) };
+        }),
+        heroes: readoutParty(campaign, levels, t),
+      },
+      t,
+    ),
   };
 }
 

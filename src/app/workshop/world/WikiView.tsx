@@ -39,6 +39,7 @@ export function WikiView({
   canWrite,
   canPaint,
   campaignId,
+  canShowHandouts = false,
 }: {
   api: WorldApi;
   world: WorldState;
@@ -54,6 +55,8 @@ export function WikiView({
   onDraftWorld?: () => void;
   // The play table's World tab: the campaign's world, with no files to open.
   atTable?: boolean;
+  // Whoever may put a handout in front of the players at this table.
+  canShowHandouts?: boolean;
   // Whether there is a text model to draft with and an image backend to
   // paint with (src/lib/use-capabilities.ts).
   canWrite: boolean;
@@ -259,7 +262,7 @@ export function WikiView({
 
       <div className={cn("min-w-0", !open && "hidden @2xl:block")}>
         {open ? (
-          <EntityPage key={open.ref} campaignId={campaignId} api={api} world={world} entity={open} onFocus={onFocus} onBack={() => onFocus(null)} onOpenSystem={onOpenSystem} onOpenPrep={onOpenPrep} canWrite={canWrite} canPaint={canPaint} />
+          <EntityPage key={open.ref} campaignId={campaignId} api={api} world={world} entity={open} onFocus={onFocus} onBack={() => onFocus(null)} onOpenSystem={onOpenSystem} onOpenPrep={onOpenPrep} canWrite={canWrite} canPaint={canPaint} canShowHandouts={atTable && canShowHandouts} />
         ) : (
           <div className="panel flex min-h-48 flex-col items-center justify-center gap-2 rounded-xl p-6 text-center animate-fade-up">
             <p className="font-display text-lg text-amber-100">{t("The world, entry by entry")}</p>

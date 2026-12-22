@@ -475,11 +475,12 @@ async function appNavigate(page, route, ids, touch) {
     await tile.waitFor({ state: "visible", timeout: 30_000 });
     await tap(tile);
     await eventually(async () => (await shellPath(page))?.startsWith(`/campaigns/${campaign}`), { timeoutMs: 30_000, label: `the app in campaign ${campaign}` });
-    // A page under the campaign (its character chooser, its table): once the
-    // campaign is open, push the full route on the shell's router, the way
-    // the lobby's own links do.
+    // A page under the campaign (its character chooser, its table), or the
+    // table opened on a panel (?panel=story&section=clocks, the Next session
+    // page's links): once the campaign is open, push the full route on the
+    // shell's router, the way the lobby's and the sheet's own links do.
     const rest = route.slice(`/campaigns/${campaign}`.length);
-    if (rest && !rest.startsWith("?")) {
+    if (rest) {
       await push(route);
     }
   } else {

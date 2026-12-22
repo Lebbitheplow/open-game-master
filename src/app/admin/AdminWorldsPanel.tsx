@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Loader2, Upload } from "lucide-react";
+import { Loader2, Upload } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
@@ -8,13 +8,13 @@ import { EmptyState } from "@/components/EmptyState";
 import { PageSkeleton } from "@/components/PageSkeleton";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { SectionHead } from "@/components/ui/SectionHead";
-import { UnofficialPackNotice } from "@/components/UnofficialPackNotice";
-import { filterPlugins, genresOf, isFiltering, NO_PLUGIN_FILTER, type PluginFilter } from "@/lib/worlds/plugin-filter";
+import { filterPlugins, genresOf, isFiltering, NO_PLUGIN_FILTER, showsKind, tagsOf, type PluginFilter } from "@/lib/worlds/plugin-filter";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { PluginDetailSheet, type PluginDetail } from "./PluginDetailSheet";
 import type { RegistryBundle, RegistryEntry, WorldPackSummary } from "@/lib/worlds/types";
 import { forgetPackArt } from "@/lib/worlds/use-pack-art";
-import { AvailablePluginCard, InstalledPluginRow } from "./PluginCards";
+import { AvailableBundleCard, AvailablePluginCard, InstalledPluginRow } from "./PluginCards";
 import { PluginFilterBar } from "./PluginFilterBar";
-import { PluginThumb } from "./PluginThumb";
 import { useT } from "@/lib/locale";
 
 // The campaign plugin browser.
@@ -53,6 +53,11 @@ export function AdminWorldsPanel() {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [filter, setFilter] = useState<PluginFilter>(NO_PLUGIN_FILTER);
+  // The registry entry read in full before installing, if one is open.
+  const [detail, setDetail] = useState<PluginDetail | null>(null);
+  // A host from before the detail fields sends none, so there is nothing
+  // for a Details sheet to add there.
+  const details = hostOffers(useCapabilities(), "registryDetails");
   const fileInput = useRef<HTMLInputElement>(null);
   // Uncontrolled, seeded from whatever registry is in force and re-keyed when
   // that changes, so an admin edits the live value rather than typing over a
@@ -220,11 +225,14 @@ export function AdminWorldsPanel() {
     const installed = state?.installed ?? [];
     const installedIds = new Set(installed.map((pack) => pack.id));
     const available = (state?.packs ?? []).filter((entry) => !installedIds.has(entry.id));
+    const bundles = state?.bundles ?? [];
     return {
       available,
       shownAvailable: filterPlugins(available, filter),
       shownInstalled: filterPlugins(installed, filter),
+      shownBundles: filterPlugins(bundles, filter),
       genres: genresOf([...available, ...installed]),
+      tags: tagsOf([...available, ...bundles]),
     };
   }, [state, filter]);
 
@@ -233,11 +241,12 @@ export function AdminWorldsPanel() {
   }
 
   const registryById = new Map(state.packs.map((entry) => [entry.id, entry]));
-  const { available, shownAvailable, shownInstalled, genres } = lists;
+  const { available, shownAvailable, shownInstalled, shownBundles, genres, tags } = lists;
+  const bundles = state.bundles ?? [];
   const filtering = isFiltering(filter);
   // A filter row over a list of one is clutter; it appears once there is a
   // choice to narrow.
-  const showFilter = available.length + state.installed.length > 1;
+  const showFilter = available.length + state.installed.length + bundles.length > 1;
   const clearFilter = (
     <button type="button" onClick={() => setFilter(NO_PLUGIN_FILTER)} className={cn(ui.btnSmall, "text-xs")}>
       {t("Clear the filter")}
@@ -271,35 +280,31 @@ export function AdminWorldsPanel() {
       {error ? <p role="alert" className="motion-shake text-xs text-red-400">{error}</p> : null}
       {notice ? <p role="status" className="live-in text-xs text-amber-200">{notice}</p> : null}
 
-      {state.bundles?.length ? (
-        <section className={cn(ui.card, "texture-noise p-5")}>
-          <SectionHead title={t("Prepared worlds")} glyph="system-region" aside={<span className="tabular-nums">{state.bundles.length}</span>} />
+      {bundles.length && showsKind(filter, "world") ? (
+        <section className={cn(ui.card, "texture-noise p-5")} data-testid="prepared-worlds">
+          <SectionHead
+            title={t("Prepared worlds")}
+            glyph="system-region"
+            aside={<span className="tabular-nums">{filtering ? `${shownBundles.length} of ${bundles.length}` : bundles.length}</span>}
+          />
           <p className="mb-2 text-[11px] text-stone-500">
             {t("A workshop someone else built: cast, places, maps, encounters and lore, ready to run. Installing one creates a workshop of your own from it.")}
           </p>
-          <ul className="stagger-up grid gap-2 sm:grid-cols-2">
-            {state.bundles.map((bundle) => (
-              <li key={bundle.id} className="plate-row" data-layout="stack">
-                <PluginThumb src={bundle.thumbnail} seed={bundle.id} className="w-full" />
-                <p className="font-display text-sm text-amber-100">{bundle.name}</p>
-                <p className="text-[11px] leading-4 text-stone-400">{bundle.blurb}</p>
-                <p className="text-[10px] text-stone-500">
-                  {bundle.author ? t("by {name}", { name: bundle.author, context: "admin.worlds.by" }) : t("community work")}
-                  {bundle.version ? `, v${bundle.version}` : ""}
-                </p>
-                {bundle.inspiredBy ? <UnofficialPackNotice inspiredBy={bundle.inspiredBy} rightsHolder={bundle.rightsHolder} /> : null}
-                <button
-                  type="button"
-                  disabled={busyId === `bundle:${bundle.id}`}
-                  onClick={() => void installBundle(bundle)}
-                  className={cn(ui.btnSmall, "text-xs")}
-                >
-                  {busyId === `bundle:${bundle.id}` ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
-                  {t("Install as a workshop")}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {shownBundles.length ? (
+            <ul className="stagger-up grid gap-2 sm:grid-cols-2">
+              {shownBundles.map((bundle) => (
+                <AvailableBundleCard
+                  key={bundle.id}
+                  bundle={bundle}
+                  busy={busyId === `bundle:${bundle.id}`}
+                  onInstall={() => void installBundle(bundle)}
+                  onDetails={details ? () => setDetail({ kind: "world", entry: bundle }) : undefined}
+                />
+              ))}
+            </ul>
+          ) : (
+            <EmptyState art="scrolls" size="sm" title={t("No prepared world matches that filter.")} action={clearFilter} />
+          )}
         </section>
       ) : null}
 
@@ -369,10 +374,11 @@ export function AdminWorldsPanel() {
 
       {showFilter ? (
         <section className={cn(ui.card, "texture-noise p-3")}>
-          <PluginFilterBar filter={filter} onChange={setFilter} genres={genres} />
+          <PluginFilterBar filter={filter} onChange={setFilter} genres={genres} tags={details ? tags : []} kinds={bundles.length > 0 && available.length + state.installed.length > 0} />
         </section>
       ) : null}
 
+      {showsKind(filter, "pack") ? (
       <section className={cn(ui.card, "texture-noise p-5")}>
         <SectionHead
           title={t("Available to download")}
@@ -410,11 +416,13 @@ export function AdminWorldsPanel() {
                 entry={entry}
                 busy={busyId === entry.id}
                 onInstall={() => install({ packId: entry.id }, entry.id)}
+                onDetails={details ? () => setDetail({ kind: "pack", entry }) : undefined}
               />
             ))}
           </ul>
         )}
       </section>
+      ) : null}
 
       <section className={cn(ui.card, "texture-noise p-5")}>
         <SectionHead
@@ -445,6 +453,16 @@ export function AdminWorldsPanel() {
           </ul>
         )}
       </section>
+      <PluginDetailSheet
+        detail={detail}
+        busy={detail ? busyId === (detail.kind === "pack" ? detail.entry.id : `bundle:${detail.entry.id}`) : false}
+        onClose={() => setDetail(null)}
+        onInstall={(open) => {
+          setDetail(null);
+          if (open.kind === "pack") void install({ packId: open.entry.id }, open.entry.id);
+          else void installBundle(open.entry);
+        }}
+      />
     </div>
   );
 }

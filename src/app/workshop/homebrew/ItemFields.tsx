@@ -26,6 +26,7 @@ import {
 } from "@/app/workshop/homebrew/fields";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
 import { ItemEffectsBlock } from "@/app/workshop/homebrew/EffectListFields";
+import { FeatureActionsFields } from "@/app/workshop/homebrew/FeatureActionsFields";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Select } from "@/components/ui/Select";
 import type { Data } from "@/app/workshop/homebrew/draft";
@@ -348,6 +349,7 @@ export function ItemFields({ data, onChange }: { data: Data; onChange: (next: Da
             />
           </div>
           <ItemEffectsBlock effects={effects} onChange={(next) => set({ effects: next })} />
+          <FeatureActionsFields value={data.actions} item canSpendUses={Boolean(data.charges)} onChange={(actions) => set({ actions })} />
           <div className="flex flex-wrap gap-3">
             <CheckField
               label={t("It is also a weapon")}

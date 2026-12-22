@@ -36,6 +36,7 @@ import { keptAfterWrite, keptList, patchFor, type KeptEntity, type KeptImport } 
 import { originKey } from "@/lib/worldforge/import-merge";
 import { entriesBoundTo, resolveBinding, type BoundRecord } from "@/lib/db/world-bindings";
 import { byName, textKey } from "@/lib/language/text-logic";
+import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 
 // The workshop's WorldForge: one document beside the records it describes
 // (src/lib/worldforge/model.ts says why). Everything that writes a record
@@ -184,7 +185,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     const own = entry(ref);
     out.push({
       ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: own.aliases, tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
-      table: { visited: place.visited, here: place.isCurrent, connections: place.connections.join(", ") },
+      table: { visited: place.visited, here: place.isCurrent, connections: place.connections.join(", "), ...(place.hidden ? { hidden: true } : {}) },
     });
   }
   for (const faction of listFactions(campaignId)) {
@@ -572,6 +573,10 @@ function writeEntity(campaignId: string, doc: WorldDoc, ref: string, patch: Enti
   const origin = doc.origins?.[originKey("entries", ref)];
   const before = origin?.kept ? keptEntity(campaignId, doc, ref) : undefined;
   const lore = patch.typeId ? doc.types.find((type) => type.id === patch.typeId && type.shelf === "lore") : undefined;
+  // The entry as the editor last saved it, for "Earlier versions"
+  // (src/lib/db/record-versions.ts), read before the record is written.
+  const was = worldEntities(campaignId, doc).find((entity) => entity.ref === ref);
+  const wasSavedAt = recordSavedAt(ref);
   const failed = writeRecord(campaignId, ref, patch, lore);
   if (failed) return failed;
   doc.entries[ref] = nextEntry(doc, ref, patch);
@@ -583,7 +588,22 @@ function writeEntity(campaignId: string, doc: WorldDoc, ref: string, patch: Enti
     else delete origin.kept;
   }
   saveWorldDoc(campaignId, doc);
-  return entityOf(campaignId, doc, ref);
+  const result = entityOf(campaignId, doc, ref);
+  const now = "entity" in result ? result.entity : undefined;
+  if (was && now) {
+    keepRecordVersion("world", campaignId, ref, { name: was.name, data: editableOf(doc, was), savedAt: wasSavedAt }, { name: now.name, data: editableOf(doc, now) });
+  }
+  return result;
+}
+
+// When the record behind an entry was last saved: the time an earlier
+// version is listed under.
+function recordSavedAt(ref: string): string | undefined {
+  const parsed = parseRef(ref);
+  if (!parsed) return undefined;
+  const table = { npc: "npcs", location: "locations", faction: "factions", lore: "lore_entries" }[parsed.shelf];
+  const row = getDatabase().prepare(`SELECT updated_at FROM ${table} WHERE id = ?`).get(parsed.id) as { updated_at?: string } | undefined;
+  return row?.updated_at;
 }
 
 // The author's choice on a value a reimport kept (import-kept.ts): "use"
@@ -625,7 +645,32 @@ export function deleteWorldEntity(campaignId: string, ref: string): boolean {
   const doc = getWorldDoc(campaignId);
   const live = new Set(worldEntities(campaignId, doc).map((entity) => entity.ref));
   saveWorldDoc(campaignId, pruneDoc(doc, live));
+  forgetRecordVersions("world", campaignId, ref);
   return true;
+}
+
+// The other names a lore entry is found by (src/lib/dm/lore-keys-logic.ts),
+// written from the Lore panel. WorldForge keeps a lore entry's aliases on
+// its entry, so the wiki and the Lore panel edit one list. A campaign with
+// no WorldForge yet gets one only when there is a name to keep.
+export function setLoreAliases(campaignId: string, loreId: string, aliases: string[]): void {
+  const ref = refOf("lore", loreId);
+  const doc = getWorldDoc(campaignId);
+  if (!doc.entries[ref] && !aliases.length) return;
+  doc.entries[ref] = nextEntry(doc, ref, { aliases });
+  saveWorldDoc(campaignId, doc);
+}
+
+// Each lore entry's aliases by its id, for the Lore panel and the turn's
+// keys. Empty for a campaign with no WorldForge.
+export function loreAliasesOf(campaignId: string, doc?: WorldDoc): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  if (!doc && !hasWorldDoc(campaignId)) return out;
+  for (const [ref, entry] of Object.entries((doc ?? getWorldDoc(campaignId)).entries)) {
+    const parsed = parseRef(ref);
+    if (parsed?.shelf === "lore" && entry.aliases.length) out.set(parsed.id, entry.aliases);
+  }
+  return out;
 }
 
 // How many things the workshop's WorldForge holds beyond its records, for

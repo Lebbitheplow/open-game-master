@@ -1,5 +1,6 @@
 "use client";
 
+import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { useState } from "react";
 import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -19,6 +20,7 @@ import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { textKey } from "@/lib/language/text-logic";
 import { placeRows } from "@/lib/overworld/places";
+import type { SharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // Authoring the region: describe it, roll seeds against it, name what you
 // see, and write down what only you know.
@@ -44,10 +46,16 @@ export function OverworldAuthoring({
   onData,
   realmId,
   onRealmMade,
+  turn,
+  onReread,
 }: {
   campaignId: string;
   data: OverworldData;
   onData: (next: OverworldData) => void;
+  // In a shared workshop: the turn on this map (SharedRecord.tsx), whose save
+  // this sends, and the way to read the map again after a refused one.
+  turn?: SharedRecord;
+  onReread?: () => void;
   // The realm whose map this shapes (issue 1352); undefined on a host from
   // before realms, which takes the change as the party's.
   realmId?: string;
@@ -91,8 +99,12 @@ export function OverworldAuthoring({
       const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(realmId === undefined ? body : { realmId, ...body }),
+        body: JSON.stringify({ ...(realmId === undefined ? body : { realmId, ...body }), ...(turn?.baseFields() ?? {}) }),
       });
+      if (turn && (await turn.clashed(response, true))) {
+        onReread?.();
+        return null;
+      }
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
         setError((payload as { error?: string }).error ?? "That did not work.");
@@ -264,6 +276,19 @@ export function OverworldAuthoring({
 
           <div className="space-y-1">
             <span className="text-[11px] uppercase tracking-wide text-stone-500">Add a place</span>
+            <StarterPicker
+              key={data.locations.length}
+              kind="place"
+              hint={t("A name and what a traveller would say. Put it where it belongs on the map after.")}
+              draft={{ name: placeName, blurb: placeBlurb }}
+              onChange={(next) => {
+                setPlaceName(next.name);
+                setPlaceBlurb(next.blurb);
+              }}
+              describe={(starter) => ({ name: starter.name, line: starter.blurb })}
+              fill={(starter) => ({ name: starter.name.slice(0, 80), blurb: starter.blurb.slice(0, 300) })}
+              save={{ name: placeName, build: () => (placeName.trim() ? { blurb: placeBlurb.trim() } : null) }}
+            />
             <input
               value={placeName}
               maxLength={80}

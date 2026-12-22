@@ -29,12 +29,16 @@ import {
 } from "@/app/workshop/bestiary/StatBlockFields";
 import { CR_CHOICES } from "@/app/workshop/bestiary/types";
 import { AbilitiesEditor, RegenerationEditor, RoutineEditor } from "@/app/workshop/bestiary/BlockActionFields";
+import { FeatureKitPicker } from "@/app/workshop/bestiary/FeatureKitPicker";
 import { SpellcastingEditor } from "@/app/workshop/bestiary/SpellcastingFields";
 import { OriginBar, Was, type MonsterPast } from "@/app/workshop/bestiary/OriginBar";
 import { BorrowParts } from "@/app/workshop/bestiary/BorrowParts";
 import { isPlainRecipe } from "@/lib/bestiary/adjust-logic";
 import { changesFrom, type MonsterChange } from "@/lib/bestiary/origin-logic";
 import { useLocale, useT } from "@/lib/locale";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import type { Provenance } from "@/lib/provenance/provenance-logic";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 const CR_OPTIONS = CR_CHOICES.map((cr) => ({ value: String(cr), label: crLabel(cr) }));
 
@@ -75,6 +79,9 @@ export function MonsterEditor({
   onDiscard,
   campaignId,
   versions,
+  provenance,
+  onProvenance,
+  onModelPart,
 }: {
   draft: MonsterDraft;
   desc: string;
@@ -95,8 +102,16 @@ export function MonsterEditor({
   campaignId?: string;
   // The way back to what it was before a save.
   versions?: ReactNode;
+  // Where it came from (src/lib/provenance/provenance-logic.ts), its credit
+  // edited here, and word that a model wrote part of it (a described
+  // change taken).
+  provenance?: Provenance | null;
+  onProvenance?: (next: Provenance) => void;
+  onModelPart?: () => void;
 }) {
   const sheet = layout === "sheet";
+  const offersProvenance = hostOffers(useCapabilities(), "entryProvenance");
+  const provenanceLine = offersProvenance && onProvenance ? <ProvenanceLine provenance={provenance ?? null} onChange={onProvenance} /> : null;
   const t = useT();
   const locale = useLocale();
   const changes = useMemo(() => (past.origin ? changesFrom(draft, past.origin) : []), [draft, past.origin]);
@@ -113,9 +128,10 @@ export function MonsterEditor({
       }}
       onLook={onDesc}
       campaignId={campaignId}
+      onModelPart={onModelPart}
     />
   );
-  const printedBlock = <PrintedBlockView draft={draft} sourced={past.origin !== null} adjusted={past.origin !== null && !isPlainRecipe(past.adjust)} />;
+  const printedBlock = <PrintedBlockView draft={draft} sourced={past.origin !== null} adjusted={past.origin !== null && !isPlainRecipe(past.adjust)} desc={desc} provenance={provenance ?? null} />;
   const setStats = (patch: Partial<MonsterDraft["stats"]>) =>
     onDraft({ ...draft, stats: { ...draft.stats, ...patch } });
   const [openFolds, setOpenFolds] = useState<ReadonlySet<MonsterFold>>(new Set());
@@ -145,6 +161,7 @@ export function MonsterEditor({
     <>
       <RoutineEditor draft={draft} onChange={onDraft} />
       <AbilitiesEditor draft={draft} onChange={onDraft} />
+      <FeatureKitPicker draft={draft} onChange={onDraft} />
       <SectionedTraitEditor draft={draft} onChange={onDraft} />
     </>,
   );
@@ -299,6 +316,7 @@ export function MonsterEditor({
     return (
       <div className="flex flex-col gap-4">
         {originBar}
+        {provenanceLine}
         <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:gap-6">
           <div className="flex flex-col gap-3">
             <SectionHead title={t("The block")} glyph="system-bestiary" className="mb-0" />
@@ -330,6 +348,7 @@ export function MonsterEditor({
   return (
     <div className="flex flex-col gap-3 border-t border-stone-800 p-3">
       {originBar}
+      {provenanceLine}
       <SectionHead title={t("The block")} glyph="system-bestiary" className="mb-0" />
       {coreStats}
       <AbilityScores draft={draft} onChange={onDraft} />

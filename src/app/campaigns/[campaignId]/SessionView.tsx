@@ -1437,6 +1437,7 @@ export function SessionView({
     coins: state.coins,
     activeSheetId: state.activeSheetId,
     questsVersion: state.questsVersion,
+    storyVersion: state.storyVersion,
     cast: state.cast,
     relationshipsEnabled,
     beats: state.beats,

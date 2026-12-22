@@ -294,6 +294,9 @@ const CLASSIFIED = {
   "src/lib/dm/suggest.ts": { prose: 1, machine: 0 },
   // A new name, a look and a trait for something in the workshop.
   "src/lib/dm/describe-change.ts": { prose: 1, machine: 0 },
+  // A drafted creature's name, look and trait, read by the GM; the picks
+  // beside them are checked against the catalogue.
+  "src/lib/bestiary/creature-draft.ts": { prose: 1, machine: 0 },
   "src/lib/dm/overworld-describe.ts": { prose: 1, machine: 0 },
   "src/lib/dm/recap.ts": { prose: 1, machine: 0 },
   // The Discord session recap: the players read it in their channel.

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brush, ExternalLink, EyeOff, Lock, Pencil, Plus, Theater, Trash2, X } from "lucide-react";
+import { ArrowLeft, Brush, ExternalLink, EyeOff, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -23,6 +23,15 @@ import { LinkEditor } from "./LinkEditor";
 import { EntityAvatar, SHELF_SYSTEMS, TypeChip, typeOf } from "./world-ui";
 import { PaintPanel, usePaintJobs } from "./PaintJobs";
 import { useT } from "@/lib/locale";
+import { useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
+import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
+import { readWrite } from "@/lib/load-state";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { worldHandoutOf } from "@/lib/book/card-logic";
+import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import { taggedProvenance } from "@/lib/provenance/provenance-logic";
 
 // One entry, read: its picture and names, what the table plays with, its
 // article with every other entry it names linked, its type's fields, its
@@ -62,8 +71,15 @@ export function EntityPage({
   canWrite,
   canPaint,
   campaignId,
+  canShowHandouts = false,
 }: {
   campaignId: string;
+  // At a table, for whoever may show handouts: the Handout also puts the
+  // entry in front of the players, through the same show_handout the Lore
+  // panel's Show this now calls. The server builds the players' words from
+  // the entry itself, the way the Handout's preview does, so nothing the
+  // page holds of the GM's crosses to them.
+  canShowHandouts?: boolean;
   api: WorldApi;
   world: WorldState;
   entity: WorldEntity;
@@ -80,11 +96,36 @@ export function EntityPage({
   const { doc, entities } = world;
   const t = useT();
   const [editing, setEditing] = useState(false);
+  // In a shared workshop: one author edits an entry at a time
+  // (useEditingHold.ts), and the page says who saved it last.
+  const share = useWorkshopShare();
+  const hold = useEditingHold("world", entity.ref, editing);
+  const lastEdit = share?.shared ? world.edits?.[entity.ref] : undefined;
+  const drafted = taggedProvenance(entity.tags);
   // Paint's jobs for this entry, kept on the server (PaintJobs.tsx): a
   // picture on its way, waiting for a decision or failed is still there
   // after a reload.
   const paint = usePaintJobs(campaignId, entity.ref, entity.portrait, api.refresh);
   const [linking, setLinking] = useState<WorldLink | "new" | null>(null);
+  const [handout, setHandout] = useState(false);
+  const [shown, setShown] = useState<{ ok: boolean; text: string } | null>(null);
+  const showsWorldHandouts = hostOffers(useCapabilities(), "worldHandouts");
+  async function showNow() {
+    setShown(null);
+    const sent = await readWrite(t,
+      fetch(`/api/campaigns/${campaignId}/dm/invoke`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "show_handout", args: { world: entity.ref } }),
+      }),
+      t("That handout could not be shown."),
+    );
+    setShown(
+      sent.error === null
+        ? { ok: true, text: t("{name} is on every player's screen.", { name: entity.name }) }
+        : { ok: false, text: sent.unanswered ? `${sent.error} ${t("The party may have it already; look at the table before showing it again.")}` : sent.error },
+    );
+  }
   const type = typeOf(doc, entity);
   const byRef = useMemo(() => new Map(entities.map((entry) => [entry.ref, entry])), [entities]);
   const named = useMemo(() => entities.map((entry) => ({ ref: entry.ref, name: entry.name, aliases: entry.aliases })), [entities]);
@@ -119,7 +160,11 @@ export function EntityPage({
 
   if (editing) {
     return (
+      <div className="flex flex-col gap-3">
+      <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
+      <fieldset disabled={hold.locked} className="contents">
       <EntityEditor
+        campaignId={campaignId}
         doc={doc}
         entity={entity}
         saving={api.saving}
@@ -138,6 +183,8 @@ export function EntityPage({
           return outcome;
         }}
       />
+      </fieldset>
+      </div>
     );
   }
 
@@ -204,6 +251,11 @@ export function EntityPage({
           {entity.aliases.length ? <p className="text-xs text-stone-400">{t("Also called {list}", { list: entity.aliases.join(", ") })}</p> : null}
           {folders.length ? <p className="text-[11px] text-stone-500">{folders.map((folder) => folder.name).join(" / ")}</p> : null}
           {lifeLine ? <p className="text-xs text-stone-400">{lifeLine}</p> : null}
+          {lastEdit ? <LastEdited name={lastEdit.username} at={lastEdit.at} /> : null}
+          {/* A model's draft (the GM's own AI client, a session's proposals)
+              says so in the line every entry's origin takes: a WorldForge
+              entry keeps it as its ai-draft tag. */}
+          {drafted ? <ProvenanceLine provenance={drafted} className="mt-1" /> : null}
         </div>
         <div className="flex basis-full flex-wrap gap-1.5 @lg:basis-auto">
           <KitButton tone="small" onClick={() => setEditing(true)} data-tour="world-edit">
@@ -225,11 +277,37 @@ export function EntityPage({
               <ExternalLink className="size-3.5" /> {home.label}
             </KitButton>
           ) : null}
+          <KitButton tone="small" onClick={() => setHandout(true)} title={t("Print or save what the players may read of {name}", { name: entity.name })} data-testid="world-handout">
+            <ScrollText className="size-3.5" /> {t("Handout")}
+          </KitButton>
           <KitButton tone="iconDanger" always aria-label={t("Delete {name}", { name: entity.name })} onClick={remove}>
             <Trash2 className="size-4" />
           </KitButton>
         </div>
       </header>
+
+      {handout ? (
+        <HandoutDialog
+          open
+          onOpenChange={setHandout}
+          // Only what the players read: never the hidden truth, the notes,
+          // the secrets or the links (card-logic.ts worldHandout).
+          verdict={worldHandoutOf(doc, entity, type.name)}
+          onShow={
+            canShowHandouts && showsWorldHandouts
+              ? () => {
+                  setHandout(false);
+                  void showNow();
+                }
+              : undefined
+          }
+        />
+      ) : null}
+      {shown ? (
+        <p role={shown.ok ? "status" : "alert"} className={cn("motion-pop text-xs", shown.ok ? "text-emerald-300" : "text-amber-300")} data-testid="world-handout-shown">
+          {shown.text}
+        </p>
+      ) : null}
 
       <PaintPanel entity={entity} paint={paint} canPaint={canPaint} />
 

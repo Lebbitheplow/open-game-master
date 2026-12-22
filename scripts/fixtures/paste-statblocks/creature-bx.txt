@@ -1,0 +1,2 @@
+Barrow Gaunt
+AC 5 [14], HD 3* (13hp), Att 2 × claw (1d4), THAC0 17 [+2], MV 90' (30'), SV D12 W13 P14 B15 S16 (3), ML 9, AL Chaotic, XP 65

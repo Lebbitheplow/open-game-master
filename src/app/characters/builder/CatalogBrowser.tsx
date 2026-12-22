@@ -1,7 +1,7 @@
 "use client";
 
 import { contentReadingData } from "@/lib/content/published-reading-logic";
-import { scopedParams, useContentCampaign } from "@/lib/content-scope";
+import { scopedParams, useContentScope } from "@/lib/content-scope";
 import { Check, ChevronDown, ChevronRight, Loader2, Plus } from "lucide-react";
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { InfoButton } from "@/components/ui/InfoDialog";
@@ -109,7 +109,7 @@ export default function CatalogBrowser({
   const [failedKeys, setFailedKeys] = useState<string[]>([]);
   const [filter, setFilter] = useState("");
   // The table the browse is for (src/lib/content-scope.tsx).
-  const campaignId = useContentCampaign();
+  const scope = useContentScope();
   // Sections already fetched must not refetch when the component re-renders
   // with new props (a spell level change rewrites `sections` every keystroke
   // elsewhere in the step).
@@ -123,7 +123,7 @@ export default function CatalogBrowser({
 
   const load = useCallback(
     async (section: CatalogSection) => {
-      const cacheKey = JSON.stringify([locale, campaignId, kind, section.key]);
+      const cacheKey = JSON.stringify([locale, scope, kind, section.key]);
       if (fetched.current.has(cacheKey)) {
         return;
       }
@@ -135,7 +135,7 @@ export default function CatalogBrowser({
       try {
         for (let offset = 0; offset < MAX_ROWS; offset += PAGE) {
           const params = new URLSearchParams(
-            scopedParams({ limit: String(PAGE), offset: String(offset), ...(section.params ?? {}) }, campaignId),
+            scopedParams({ limit: String(PAGE), offset: String(offset), ...(section.params ?? {}) }, scope),
           );
           const response = await fetch(`/api/content/${kind}?${params}`, { headers: { "X-Odm-Locale": locale } });
           if (!response.ok) {
@@ -174,7 +174,7 @@ export default function CatalogBrowser({
         setLoading((current) => current.filter((key) => key !== cacheKey));
       }
     },
-    [kind, campaignId, locale],
+    [kind, scope, locale],
   );
 
   // Sections open from the start fetch from the start. `load` remembers what
@@ -296,7 +296,7 @@ export default function CatalogBrowser({
 
           {sections.map((section) => {
             const isOpen = expanded.includes(section.key);
-            const cacheKey = JSON.stringify([locale, campaignId, kind, section.key]);
+            const cacheKey = JSON.stringify([locale, scope, kind, section.key]);
             const isLoading = loading.includes(cacheKey);
             const rows = loaded[cacheKey]?.rows ?? [];
             const visible = needle ? rows.filter((entry) => found(entry.name, rowName(entry)) !== null) : rows;

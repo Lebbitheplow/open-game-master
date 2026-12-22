@@ -81,6 +81,7 @@ const conditionBase = {
 
 const riders = z.object({
   pushFeet: feet.optional(),
+  pullFeet: feet.optional(),
   hpFloor: int(0, 1_000).optional(),
   shrinksMaxHp: z.boolean().optional(),
   concentrationSave: z.literal("con").optional(),

@@ -10,6 +10,7 @@ import { terrainDiffStrokes } from "@/lib/overworld/undo";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT, useTp } from "@/lib/locale";
+import { PlaceHiddenSwitch, RegionLensToggle } from "@/app/campaigns/[campaignId]/RegionLens";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { KitButton, PanelError } from "./PanelKit";
 import { skinForGenre, type XY } from "@/lib/overworld/logic";
@@ -52,6 +53,7 @@ import { RealmSettings } from "@/app/campaigns/[campaignId]/RealmSettings";
 import { exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
 import { exitAt, exitMarks, spansRealms } from "@/lib/realms/realm-screen-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { SharedMapNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // The overworld region map: seeded terrain canvas (or a picture in its
 // place), known locations as anchors with routes from the connections
@@ -93,7 +95,26 @@ type PinsFollowed = { locationId: string; name: string; pins: string[]; before: 
 // is precise, a finger is not.
 const REACH = { mouse: 12, touch: 22 };
 
-export function OverworldPanel({
+type OverworldPanelProps = Parameters<typeof RegionMap>[0];
+
+// The story's seat may look at the map as a player receives it ("View as a
+// player", RegionLens.tsx): the same map, read through the players'
+// projection, with no authoring tools.
+export function OverworldPanel(props: OverworldPanelProps) {
+  const offers = hostOffers(useCapabilities(), "playerView");
+  const [asPlayer, setAsPlayer] = useState(false);
+  if (!props.steersStory || !offers || props.viewAs) {
+    return <RegionMap {...props} />;
+  }
+  return (
+    <div className="space-y-2">
+      <RegionLensToggle on={asPlayer} onChange={setAsPlayer} />
+      {asPlayer ? <RegionMap key="player" {...props} steersStory={false} viewAs="player" /> : <RegionMap key="story" {...props} />}
+    </div>
+  );
+}
+
+function RegionMap({
   campaignId,
   genre,
   steersStory,
@@ -102,8 +123,12 @@ export function OverworldPanel({
   workshop = false,
   realmsKey = 0,
   regionVersions,
+  viewAs,
 }: {
   campaignId: string;
+  // "View as a player" (RegionLens.tsx): the map as a player receives it,
+  // read through the same projection (the overworld route's ?as=player).
+  viewAs?: "player";
   genre: string;
   steersStory: boolean;
   // A workshop's region map has no party on it (issue 553): where the party
@@ -160,7 +185,9 @@ export function OverworldPanel({
   const [chosenExit, setChosenExit] = useState<string | null>(null);
   const offersRealms = hostOffers(useCapabilities(), "realms");
   // An older host drops a pin's hidden flag unread, so it is not offered.
-  const offersHiddenPins = hostOffers(useCapabilities(), "mapSecrets");
+  const capabilities = useCapabilities();
+  const offersHiddenPins = hostOffers(capabilities, "mapSecrets");
+  const offersPlayerView = hostOffers(capabilities, "playerView");
   // The dot under a mouse, and the one last tapped or clicked.
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
@@ -202,10 +229,19 @@ export function OverworldPanel({
   // saved must not land after it with the ground as it was.
   const answerRef = useRef(0);
   const regionVersion = regionVersions?.[realmView ?? shownRealm ?? ""] ?? 0;
+  // In a shared workshop the realm's map is held whole while its author tools
+  // are on screen: whose turn it is, and an edit over another author's newer
+  // save refused, after which the map is read again (SharedRecord.tsx).
+  // Nothing at a play table.
+  const shared = useSharedRecord("region", data ? (shownRealm ?? "home") : null, workshop && steersStory && Boolean(data));
+  const [reread, setReread] = useState(0);
   useEffect(() => {
     let cancelled = false;
     const asked = ++answerRef.current;
-    const query = realmView === null ? "" : `?realm=${encodeURIComponent(realmView)}`;
+    const params = new URLSearchParams();
+    if (realmView !== null) params.set("realm", realmView);
+    if (viewAs) params.set("as", viewAs);
+    const query = params.toString() ? `?${params.toString()}` : "";
     fetch(`/api/campaigns/${campaignId}/overworld${query}`)
       .then((response) => {
         // A realm taken away, or hidden from players again, while it was on
@@ -231,7 +267,7 @@ export function OverworldPanel({
     return () => {
       cancelled = true;
     };
-  }, [campaignId, placesKey, realmView, realmsKey, regionVersion]);
+  }, [campaignId, placesKey, realmView, realmsKey, regionVersion, viewAs, reread]);
 
   // A pin on the Atlas that stands for a realm opens that realm's map here,
   // and brings the map into view.
@@ -433,6 +469,8 @@ export function OverworldPanel({
   // Returns the payload as well as storing it, because a paint answers with
   // more than the new map: it names the places it left in the sea.
   async function patch(body: Record<string, unknown>) {
+    // Read-only while another author holds this map.
+    if (shared.locked) return null;
     setError("");
     const asked = ++answerRef.current;
     const response = await fetch(`/api/campaigns/${campaignId}/overworld`, {
@@ -441,8 +479,12 @@ export function OverworldPanel({
       // The realm on screen, so a paint never lands on the map of a realm the
       // party moved to while it was being made. A host from before realms
       // named none and is sent none.
-      body: JSON.stringify(shownRealm === undefined ? body : { realmId: shownRealm, ...body }),
+      body: JSON.stringify({ ...(shownRealm === undefined ? body : { realmId: shownRealm, ...body }), ...shared.baseFields() }),
     });
+    if (await shared.clashed(response, true)) {
+      setReread((current) => current + 1);
+      return null;
+    }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok) {
       setError((payload as { error?: string }).error ?? t("That did not work.", { context: "overworld.error.fallback" }));
@@ -712,6 +754,10 @@ export function OverworldPanel({
         return part ? [{ id: part.id, name: part.name, label: nameWithin(part.name, focusedPlace.name) }] : [];
       })
     : [];
+  // The place's own row (a dot may stand for a place and its parts): the
+  // GM's mark that keeps it off the players' map until the party gets there.
+  const focusedLocation = focusedPlace ? (data?.locations.find((location) => location.id === focusedPlace.id) ?? null) : null;
+  const focusedHidden = Boolean(focusedLocation?.hidden);
   const skin = data ? skinForGenre(genre) : null;
   const heldName = data?.locations.find((entry) => entry.id === held)?.name ?? "";
   const ask = askCopy(t, asking, labelSize, heldName);
@@ -803,6 +849,7 @@ export function OverworldPanel({
               : focusedPlace.visited
                 ? t("visited")
                 : t("not reached yet")}
+            {steersStory && focusedHidden ? ` · ${t("hidden from the players")}` : ""}
             {focusedPlace.parts.length ? (
               <span className="block text-stone-400">{t("Inside: {names}", { names: focusedPlace.parts.join(", ") })}</span>
             ) : null}
@@ -869,6 +916,14 @@ export function OverworldPanel({
               <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" className="shrink-0" /> {t("Part of a bigger place")}
             </KitButton>
           ) : null}
+          {steersStory && offersPlayerView && focusedLocation ? (
+            <PlaceHiddenSwitch
+              name={focusedPlace.name}
+              hidden={focusedHidden}
+              reached={focusedPlace.visited || focusedPlace.isCurrent}
+              onChange={(hidden) => void patch({ placeHidden: { locationId: focusedLocation.id, hidden } })}
+            />
+          ) : null}
           {steersStory && focusedParts.length ? (
             <span className="flex flex-wrap items-center gap-1.5" role="group" aria-label={t("The parts of {name}", { name: focusedPlace.name })}>
               <span className="text-stone-500">{t("Inside:", { context: "region.parts" })}</span>
@@ -888,6 +943,8 @@ export function OverworldPanel({
       ) : null}
       {steersStory && data ? (
         <>
+          {shared.hold.state !== "solo" ? <SharedMapNotices shared={shared} /> : null}
+          <fieldset disabled={shared.locked} className="contents">
           <ModeBar
             mode={mode}
             onMode={changeMode}
@@ -968,10 +1025,11 @@ export function OverworldPanel({
             mapSize={{ width: data.map.width, height: data.map.height }}
           />
           {error ? <PanelError>{error}</PanelError> : null}
-          <OverworldAuthoring key={`shape:${shownRealm ?? ""}`} campaignId={campaignId} data={data} onData={setData} realmId={shownRealm} onRealmMade={viewRealm} />
+          <OverworldAuthoring key={`shape:${shownRealm ?? ""}`} campaignId={campaignId} data={data} onData={setData} realmId={shownRealm} onRealmMade={viewRealm} turn={shared} onReread={() => setReread((current) => current + 1)} />
           {multiRealm && data.realm ? (
             <RealmSettings key={`realm:${data.realm.id}`} campaignId={campaignId} realmId={data.realm.id} realmsKey={realmsKey} placeNames={data.locations.map((location) => location.name)} />
           ) : null}
+          </fieldset>
         </>
       ) : null}
       <p className="text-[11px] text-stone-500">

@@ -18,12 +18,15 @@ import { textKey } from "@/lib/language/text-logic";
 import { HOMEBREW_DESC_MAX, HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
 import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
 import type { MagicItemEffect } from "@/lib/srd/magic-items";
+import { poolOpenerRows, resolvePoolGrants, workshopPoolDef, type PoolDef, type ResolvedPoolGrant } from "@/lib/srd/workshop-pools";
 
 // `uses`: the feature's limited uses, a card at the table
 // (src/lib/srd/workshop-uses.ts). `effects`: its standing effects
 // (src/lib/srd/workshop-effects.ts), checked by the save
 // (src/lib/homebrew/gear.ts) before this module sees them.
-export type ClassFeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[] };
+// `actions`: its actions, each a card (src/lib/srd/feature-actions.ts),
+// checked at the save door (src/lib/homebrew/feature-action-data.ts).
+export type ClassFeatureRow = { n: string; d: string; uses?: WorkshopUse; effects?: MagicItemEffect[]; actions?: unknown };
 
 // What the workshop keeps for a class.
 export type WorkshopClassData = {
@@ -261,10 +264,18 @@ export type WorkshopClass = {
   features: CustomFeatureTable;
   // Each feature's words, by its name (the sheet's help and the DM's prompt).
   text: Record<string, string>;
+  // The option pools it teaches, each with its pool, so a page sent the
+  // class counts the picks as the server does (src/lib/srd/workshop-pools.ts).
+  pools?: ResolvedPoolGrant[];
 };
 
 // A kept entry as the engines read it, or null when it is not a class.
-export function workshopClassFrom(entry: { id: string; name: string; data: Record<string, unknown> }): WorkshopClass | null {
+// `poolOf`: the pools its grants name, the server's registered ones unless
+// the caller holds them (a grant a page was sent carries its own).
+export function workshopClassFrom(
+  entry: { id: string; name: string; data: Record<string, unknown> },
+  poolOf: (id: string) => PoolDef | null = workshopPoolDef,
+): WorkshopClass | null {
   const normalized = normalizeClassData(entry.data);
   if ("error" in normalized) {
     return null;
@@ -283,6 +294,15 @@ export function workshopClassFrom(entry: { id: string; name: string; data: Recor
     for (const row of rows) {
       text[textKey(row.n)] ??= row.d;
     }
+  }
+  // Each pool it teaches gives a feature of the pool's name at the level its
+  // first pick arrives, which says on the sheet what is learned and when.
+  const pools = resolvePoolGrants(entry.data.pools, poolOf);
+  for (const row of poolOpenerRows(pools)) {
+    if (!(levels[String(row.level)] ?? []).some((name) => textKey(name) === textKey(row.n))) {
+      levels[String(row.level)] = [...(levels[String(row.level)] ?? []), row.n];
+    }
+    text[textKey(row.n)] ??= row.d;
   }
   return {
     klass: {
@@ -310,5 +330,6 @@ export function workshopClassFrom(entry: { id: string; name: string; data: Recor
     },
     features: { subclassLevel: data.subclassLevel, levels, subclasses: [] },
     text,
+    ...(pools.length ? { pools } : {}),
   };
 }

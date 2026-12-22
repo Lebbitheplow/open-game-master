@@ -1,19 +1,25 @@
 "use client";
 
-import { ArrowLeft, CircleHelp, Copy, Loader2, Pencil, Trash2 } from "lucide-react";
+import { ArrowLeft, CircleHelp, Copy, Loader2, Pencil, Trash2, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { headIcon } from "@/app/workshop/kit";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { ui } from "@/lib/ui";
 import { ImportBundleButton } from "@/app/workshop/ImportBundleButton";
 import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
 import { AddonImportButton } from "@/app/workshop/AddonImportButton";
 import type { WorkshopSummary } from "@/app/workshop/types";
 import { CreateButton } from "@/app/workshop/[workshopId]/CreateChooser";
+import { SafetyCopies } from "@/app/workshop/[workshopId]/SafetyCopies";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+
+// The co-authors dialog loads the first time it is opened, and stays
+// mounted after so it animates closed; most workshops are never shared.
+const CoauthorsDialog = lazy(() => import("@/app/workshop/coauthors/CoauthorsDialog").then((module) => ({ default: module.CoauthorsDialog })));
 
 // The hub's masthead: the way back to the shelf, the workshop's name
 // (editable in place), and the four things that act on the workshop as a
@@ -25,8 +31,14 @@ export function WorkshopHeader({
   onRenamed,
   onHelp,
   onCreate,
+  onRestored,
+  onCoauthors,
 }: {
   workshop: WorkshopSummary;
+  // A safety copy was restored (SafetyCopies.tsx).
+  onRestored?: () => void;
+  // How many write in it beside the owner, after the co-author list changed.
+  onCoauthors: (count: number) => void;
   onRenamed: (title: string) => void;
   onHelp: () => void;
   // The Create chooser (CreateChooser.tsx).
@@ -37,6 +49,13 @@ export function WorkshopHeader({
   const [renaming, setRenaming] = useState(false);
   const [titleDraft, setTitleDraft] = useState("");
   const [cloning, setCloning] = useState(false);
+  const [coauthorsOpen, setCoauthorsOpen] = useState(false);
+  const [coauthorsMounted, setCoauthorsMounted] = useState(false);
+  if (coauthorsOpen && !coauthorsMounted) setCoauthorsMounted(true);
+  const coauthorsOffered = hostOffers(useCapabilities(), "workshopCoauthors");
+  // A co-author edits it; deleting or copying it out stays the owner's
+  // (src/lib/workshop/coauthors-logic.ts).
+  const owner = (workshop.access ?? "owner") === "owner";
 
   // Inline rename over the PATCH that has existed since the shelf shipped;
   // the title is merged locally rather than replaced with the response so
@@ -118,6 +137,11 @@ export function WorkshopHeader({
         ) : (
           <>
             <h1 className="gold-title font-display text-xl tracking-wide">{workshop.title}</h1>
+            {!owner && workshop.ownerName ? (
+              <span className="motion-pop rounded-md border border-sky-700/50 bg-sky-950/30 px-2 py-0.5 text-xs text-sky-200" data-testid="shared-by">
+                {t("Shared with you by {name}", { name: workshop.ownerName })}
+              </span>
+            ) : null}
             <button
               type="button"
               aria-label={t("Rename this workshop")}
@@ -142,6 +166,25 @@ export function WorkshopHeader({
           >
             <CircleHelp className="size-4" />
           </button>
+          {coauthorsOffered ? (
+            <button
+              type="button"
+              onClick={() => setCoauthorsOpen(true)}
+              aria-label={owner ? t("Co-authors: invite someone to edit this workshop") : t("Co-authors: who writes in this workshop")}
+              title={t("Co-authors")}
+              data-testid="open-coauthors"
+              className={cn(ui.iconAction, headIcon, "relative")}
+            >
+              <Users className="size-4" />
+              {workshop.coauthors ? (
+                <span key={workshop.coauthors} className="motion-pop absolute -right-0.5 -top-0.5 grid min-w-4 place-items-center rounded-full bg-sky-600 px-1 text-[10px] text-white" aria-hidden="true">
+                  {workshop.coauthors}
+                </span>
+              ) : null}
+            </button>
+          ) : null}
+          {owner ? (
+          <>
           <button
             type="button"
             disabled={cloning}
@@ -152,6 +195,7 @@ export function WorkshopHeader({
           >
             {cloning ? <Loader2 className="size-4 animate-spin" /> : <Copy className="size-4" />}
           </button>
+          <SafetyCopies workshopId={workshop.id} onRestored={onRestored} />
           <button
             type="button"
             onClick={() => void remove()}
@@ -161,8 +205,15 @@ export function WorkshopHeader({
           >
             <Trash2 className="size-4" />
           </button>
+          </>
+          ) : null}
         </div>
       </div>
+      {coauthorsOffered && coauthorsMounted ? (
+        <Suspense fallback={null}>
+          <CoauthorsDialog workshopId={workshop.id} title={workshop.title} open={coauthorsOpen} onOpenChange={setCoauthorsOpen} onChanged={onCoauthors} />
+        </Suspense>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         <CreateButton onClick={onCreate} />
         <div data-tour="hub-import" className="flex w-fit flex-wrap items-start gap-2">

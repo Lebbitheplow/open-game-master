@@ -47,12 +47,13 @@ const bodySchema = z.object({
 function withReadout(
   campaign: Parameters<typeof templateDifficulty>[0],
   templates: ReturnType<typeof listEncounterTemplates>,
+  t: Parameters<typeof templateDifficulty>[3],
 ) {
   return templates.map((template) => {
     const setup = getTemplateSetup(template.id);
     return {
       ...template,
-      readout: templateDifficulty(campaign, template.enemies, template.extras),
+      readout: templateDifficulty(campaign, template.enemies, template.extras, t),
       setup: setup ? describeFightSetup(setup) : null,
       // A party from another table is no party a test here can seat again
       // (fight-setup-logic.ts portableSetup): the Test sheet offers none.
@@ -71,7 +72,7 @@ export async function GET(
     return context;
   }
   return Response.json({
-    templates: withReadout(context.campaign, listEncounterTemplates(campaignId)),
+    templates: withReadout(context.campaign, listEncounterTemplates(campaignId), requestT(request)),
   });
 }
 
@@ -117,7 +118,7 @@ export async function POST(
     createdByUserId: context.user.id,
   });
   return Response.json(
-    { template: { ...template, readout: templateDifficulty(context.campaign, template.enemies, template.extras) } },
+    { template: { ...template, readout: templateDifficulty(context.campaign, template.enemies, template.extras, requestT(request)) } },
     { status: 201 },
   );
 }

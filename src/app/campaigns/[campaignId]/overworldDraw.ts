@@ -32,6 +32,9 @@ export type OverworldLocation = {
   // an older server, where a name can still file a place under another.
   parentName?: string | null;
   anchor: { x: number; y: number } | null;
+  // Kept off the players' map until the party gets there
+  // (src/lib/overworld/place-visibility.ts). Sent to the GM's seat only.
+  hidden?: boolean;
 };
 
 export type OverworldData = {

@@ -6,6 +6,7 @@
 // a card never promises something pc_attack or the cast tools would refuse.
 // Pure and database-free: scripts/test-hand.mjs drives every branch. What a
 // card says once it is played lives next door in hand-play.ts.
+import { actionCards } from "@/lib/battlemap/hand-actions";
 import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
 import { translate, type Locale } from "@/lib/messages-logic";
@@ -742,6 +743,8 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...ringSpellCards(sheet, turn, riders, options).map(swung),
     ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t).map(swung)),
     ...features,
+    // A workshop feature's actions (hand-actions.ts).
+    ...actionCards(sheet, turn, options, t, locale).map(swung),
     ...optionCards(sheet, turn, t),
     ...intimidatingPresenceCards(sheet, turn, t),
     ...subclassSpendCards(sheet, turn, taken, options.board, t),

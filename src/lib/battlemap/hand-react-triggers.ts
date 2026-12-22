@@ -17,6 +17,9 @@ import { gateHolds, heldAuthored } from "@/lib/srd/authored-effects";
 import { findNamed, textKey } from "@/lib/language/text-logic";
 import type { Gate } from "@/lib/battlemap/hand-core";
 import { translate } from "@/lib/messages-logic";
+import { heldFeatureActions } from "@/lib/srd/workshop-actions";
+import { actionTriggerSpec } from "@/lib/srd/feature-actions";
+import { actionCard } from "@/lib/battlemap/hand-actions";
 
 // Like hand-react.ts, the card's own words (table.hand.trigger.*) are read
 // with the translator of the component that draws the hand, so a language
@@ -123,6 +126,29 @@ export function triggerCards(
         resource: def.atWill ? "" : t("Uses {left}/{max}", { left: state.max - state.used, max: state.max }),
         onAlly,
       }, t));
+    }
+  }
+  // A workshop feature's reaction action (src/lib/srd/feature-actions.ts):
+  // its own card, with its numbers and cost, aimed at the creature the
+  // trigger puts before it.
+  for (const held of heldFeatureActions(sheet)) {
+    const spec = actionTriggerSpec(held.action);
+    if (!spec) continue;
+    for (const event of openFor(spec, events, context(triggerKey(textKey(held.action.name), sheet.id))).slice(-1)) {
+      // The engine lays a reaction's area, and picks its further creatures,
+      // from the trigger (feature-action-reach.ts): nothing to pick here.
+      const { area: _area, shares: _shares, ...dealt } = actionCard(sheet, turn, held, {}, t);
+      void _area;
+      void _shares;
+      const laid = held.action.target.kind === "area";
+      const base = laid ? { ...dealt, target: "none" as const, targetWords: held.action.range.kind === "self" ? t("Around you, from where you stand") : t("Laid on {creature}", { creature: event.creatureName }) } : dealt;
+      const aimed = (base.target === "enemy" || laid) && Boolean(event.creatureId);
+      cards.push({
+        ...base,
+        id: `reaction:${textKey(held.action.name).replace(/\s+/g, "-")}:${event.id}`,
+        prompt: t("{name}: {what}", { name: event.creatureName, what: spec.what }),
+        ...(aimed ? { answers: { characterId: event.characterId || sheet.id, attackerId: event.creatureId!, attacker: event.creatureName } } : {}),
+      });
     }
   }
   for (const held of heldAuthored(sheet)) {

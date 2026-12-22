@@ -1,4 +1,5 @@
 import { studiedRecords } from "@/lib/srd/studied-books";
+import { actionDoorRefusal } from "@/lib/dm/feature-action-doors";
 import { componentWorthFor } from "@/lib/dm/component-worth";
 import { ABILITIES } from "@/lib/schemas/abilities";
 import { markPaidOption } from "@/lib/dm/mt-srd-metamagic";
@@ -1585,6 +1586,12 @@ function dmMutation(
       const resourceName = (args.resource ?? "").trim();
       if (!resourceName) {
         return { result: { error: "use_resource needs a resource name.", retry: true } };
+      }
+      // A workshop feature's action, or the uses its actions spend: played
+      // through the spell tools (src/lib/dm/feature-action-doors.ts).
+      const actionDoor = actionDoorRefusal(sheet, resourceName);
+      if (actionDoor) {
+        return { result: actionDoor };
       }
       const target = args.targetCharacterId ? resolve(args.targetCharacterId) : sheet;
       if (!target) {

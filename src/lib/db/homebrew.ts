@@ -13,6 +13,7 @@ import type { CreateHomebrewInput, HomebrewKind } from "@/lib/schemas/homebrew";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { slugOf, textKey } from "@/lib/language/text-logic";
 import { readSpeciesPictures, type SpeciesLook } from "@/lib/homebrew/species-pictures-logic";
+import { mergeProvenance, readProvenance, withProvenance, type Provenance } from "@/lib/provenance/provenance-logic";
 
 export type HomebrewEntry = {
   id: string;
@@ -26,6 +27,10 @@ export type HomebrewEntry = {
   // When its author forgot it, or null. A forgotten entry is off the shelf
   // and out of every picker; what already carries it keeps its rules.
   archivedAt: string | null;
+  // Who saved it last, when a co-author of a shared workshop did or the
+  // owner did since co-authors could (src/lib/db/workshop-coauthors.ts);
+  // absent for an entry saved before.
+  updatedBy?: string | null;
 };
 
 type HomebrewRow = {
@@ -38,6 +43,7 @@ type HomebrewRow = {
   created_at: string;
   updated_at: string;
   archived_at?: string | null;
+  updated_by?: string | null;
 };
 
 function mapEntry(row: HomebrewRow): HomebrewEntry {
@@ -52,7 +58,14 @@ function mapEntry(row: HomebrewRow): HomebrewEntry {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     archivedAt: row.archived_at ?? null,
+    ...(row.updated_by ? { updatedBy: row.updated_by } : {}),
   };
+}
+
+// Records who made a save, after it: the shelf's owner, or a co-author of a
+// workshop that reads this shelf (src/lib/db/workshop-coauthors.ts).
+export function markHomebrewEditor(id: string, userId: string): void {
+  getDatabase().prepare(`UPDATE homebrew_entries SET updated_by = ? WHERE id = ?`).run(userId, id);
 }
 
 // A copy of a catalog item took the catalog's weight, and packs built before
@@ -167,8 +180,13 @@ export function getAuthorsHomebrew(userIds: string[], id: string): HomebrewEntry
   return null;
 }
 
-export function createHomebrew(userId: string, input: CreateHomebrewInput): HomebrewEntry {
+// `provenance`: where the entry came from when its data does not say
+// (src/lib/provenance/provenance-logic.ts). What the data carries is read
+// back through its schema either way, so a bundle cannot store anything
+// else under the key.
+export function createHomebrew(userId: string, input: CreateHomebrewInput, options: { provenance?: Provenance | null } = {}): HomebrewEntry {
   const db = getDatabase();
+  input = { ...input, data: withProvenance(input.data, readProvenance(input.data.provenance) ?? options.provenance ?? null) };
   const id = crypto.randomUUID();
   const base = slugify(input.name);
   // Keep the (user, kind, slug) key unique by suffixing on collision.
@@ -193,7 +211,7 @@ export function createHomebrew(userId: string, input: CreateHomebrewInput): Home
   if (!entry) {
     throw new Error("Failed to create homebrew entry.");
   }
-  if (entry.kind === "class") {
+  if (teachesOrHoldsPools(entry.kind)) {
     syncWorkshopClasses();
   }
   return entry;
@@ -212,6 +230,12 @@ export function workshopClassesFor(userIds: string[]): WorkshopClass[] {
 // is read as a bundled class's is. Who may pick one is the catalog's question
 // (src/lib/characters/catalog.ts); a forgotten class still answers for the
 // sheets that hold it. Run at start-up and after any write to a class.
+// The kinds a write to which changes what the engines count: a class, and
+// the option pools and the subclasses that teach them (src/lib/srd/workshop-pools.ts).
+function teachesOrHoldsPools(kind: string): boolean {
+  return kind === "class" || kind === "archetype" || kind === "option_pool";
+}
+
 export function syncWorkshopClasses(): void {
   registerWorkshopClassesFrom(getDatabase());
 }
@@ -225,15 +249,19 @@ export function updateHomebrew(
   if (!existing) {
     return null;
   }
+  // Where it came from is kept whatever the save sends: the origin stays,
+  // and a model's part, once said, is never unsaid
+  // (provenance-logic.ts mergeProvenance).
+  const data = patch.data ? withProvenance(patch.data, mergeProvenance(existing.data.provenance, patch.data.provenance)) : existing.data;
   getDatabase()
     .prepare(`UPDATE homebrew_entries SET name = ?, data_json = ?, updated_at = ? WHERE id = ?`)
     .run(
       patch.name ?? existing.name,
-      JSON.stringify(patch.data ?? existing.data),
+      JSON.stringify(data),
       nowIso(),
       id,
     );
-  if (existing.kind === "class") {
+  if (teachesOrHoldsPools(existing.kind)) {
     syncWorkshopClasses();
   }
   return getHomebrew(userId, id);
@@ -315,20 +343,38 @@ export function tableItemEntry(campaignId: string, name: string): HomebrewEntry 
 // Whose workshop counts at a table: whoever runs it. The owner made the
 // campaign and the DM seats referee it; a player's own entries are theirs to
 // write and the table's to admit, which a DM does by keeping the entry.
+//
+// A test fight's table (kind 'playtest', src/lib/workshop/test-fight.ts)
+// plays the workshop it tests, so its authors are that workshop's: a
+// co-author who opens the test owns the table, but the creatures, items and
+// spells it fields are the workshop's shelf, the same ones the workshop's
+// editors and the fight simulator read, never the co-author's own.
+type SeatRow = { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null };
+
 export function tableAuthors(campaignId: string): string[] {
-  const row = getDatabase()
+  const db = getDatabase();
+  const row = db
     .prepare(
-      `SELECT owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
+      `SELECT kind, owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
     )
-    .get(campaignId) as
-    | { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null }
-    | undefined;
+    .get(campaignId) as (SeatRow & { kind: string | null }) | undefined;
   if (!row) {
     return [];
   }
+  const tested =
+    row.kind === "playtest"
+      ? (db
+          .prepare(
+            `SELECT w.owner_user_id, w.human_dm_user_id, w.assistant_dm_user_id
+               FROM campaign_workshops cw JOIN campaigns w ON w.id = cw.workshop_id AND w.kind = 'workshop'
+              WHERE cw.campaign_id = ? LIMIT 1`,
+          )
+          .get(campaignId) as SeatRow | undefined)
+      : undefined;
+  const seats = tested ?? row;
   return [
     ...new Set(
-      [row.owner_user_id, row.human_dm_user_id, row.assistant_dm_user_id].filter(
+      [seats.owner_user_id, seats.human_dm_user_id, seats.assistant_dm_user_id].filter(
         (id): id is string => Boolean(id),
       ),
     ),
@@ -462,7 +508,7 @@ export function deleteHomebrew(userId: string, id: string): boolean {
   const result = getDatabase()
     .prepare(`DELETE FROM homebrew_entries WHERE id = ? AND user_id = ?`)
     .run(id, userId);
-  if (kind === "class") {
+  if (kind && teachesOrHoldsPools(kind)) {
     syncWorkshopClasses();
   }
   return result.changes > 0;

@@ -19,7 +19,10 @@ import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import type { WornMagicItem } from "@/lib/srd/magic-items";
 import { featsAsRun, registerTableFeatReader } from "@/lib/srd/feat-effects";
 import { tableFeatsFrom } from "@/lib/db/table-feats";
-import { tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
+import { actionIndexFrom, tableFeatureActionsFrom, tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
+import { registerActionIndexReader, registerFeatureActionReader } from "@/lib/srd/workshop-actions";
+import { registerGearActionReader } from "@/lib/srd/workshop-actions-registry";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
 import { registerFeatureEffectReader } from "@/lib/srd/workshop-effects";
 import { registerWorkshopTextReader, registerWorkshopUseReader } from "@/lib/srd/workshop-uses";
 import { registerTableHazardReader } from "@/lib/srd/table-hazards";
@@ -55,6 +58,18 @@ registerWorkshopTextReader((campaignId) => {
 registerFeatureEffectReader((campaignId) => {
   const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
   return db ? tableFeatureEffectsFrom(db, campaignId) : new Map();
+});
+// And the actions they carry (src/lib/srd/workshop-actions.ts), by feature
+// for a sheet's holding and by name for the spell tools.
+registerFeatureActionReader((campaignId) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? tableFeatureActionsFrom(db, campaignId) : new Map();
+});
+// An item's actions as its gear carries them, checked whole on the server.
+registerGearActionReader(readFeatureActions);
+registerActionIndexReader((authorIds) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? actionIndexFrom(db, authorIds) : new Map();
 });
 // And its traps, poisons and diseases (src/lib/srd/table-hazards.ts).
 registerTableHazardReader((campaignId) => {
@@ -229,7 +244,7 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE TABLE IF NOT EXISTS homebrew_entries (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      kind TEXT NOT NULL CHECK (kind IN ('spell','feat','item','race','background','archetype','monster','hazard','class')),
+      kind TEXT NOT NULL CHECK (kind IN ('spell','feat','item','race','background','archetype','monster','hazard','class','option_pool')),
       slug TEXT NOT NULL,
       name TEXT NOT NULL,
       data_json TEXT NOT NULL,
@@ -971,6 +986,64 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_factions ON factions(campaign_id, name);
 
+    -- Secrets and clues (src/lib/story/clues-logic.ts): a clue the
+    -- storyteller may give from wherever the party is, pointing at the
+    -- "Something hidden" card it reveals. The same rows serve a workshop
+    -- (prep, never delivered) and a campaign (delivered_at set when the
+    -- party has it). revelation_id is a storyboard card id: a beat in this
+    -- board, or the source card a prep card keeps (campaign_prep_cards).
+    CREATE TABLE IF NOT EXISTS story_clues (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      revelation_id TEXT NOT NULL DEFAULT '',
+      text TEXT NOT NULL,
+      target_kind TEXT NOT NULL DEFAULT '',
+      target_id TEXT NOT NULL DEFAULT '',
+      target_name TEXT NOT NULL DEFAULT '',
+      delivered_at TEXT,
+      delivered_how TEXT NOT NULL DEFAULT '',
+      sort INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_story_clues ON story_clues(campaign_id, revelation_id);
+
+    -- The revelations a campaign's party has learned, by card id, with the
+    -- title as it read then, so the chronicle and the next-session page can
+    -- still name one whose card was since edited away.
+    CREATE TABLE IF NOT EXISTS story_learned (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      revelation_id TEXT NOT NULL,
+      title TEXT NOT NULL DEFAULT '',
+      learned_how TEXT NOT NULL DEFAULT '',
+      learned_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, revelation_id)
+    );
+
+    -- Progress clocks (src/lib/story/clocks-logic.ts): a named circle of
+    -- segments that fills as a faction, quest or threat moves on. In a
+    -- workshop attach_id is a faction row or a "reason to go" card; in a
+    -- campaign it is a faction row or a quest. history_json is the clock's
+    -- own record of every move, which travels with it in a bundle.
+    CREATE TABLE IF NOT EXISTS story_clocks (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      segments INTEGER NOT NULL DEFAULT 6,
+      filled INTEGER NOT NULL DEFAULT 0,
+      attach_kind TEXT NOT NULL DEFAULT 'threat',
+      attach_id TEXT NOT NULL DEFAULT '',
+      fills TEXT NOT NULL DEFAULT '',
+      pace TEXT NOT NULL DEFAULT 'day',
+      carry INTEGER NOT NULL DEFAULT 0,
+      history_json TEXT NOT NULL DEFAULT '[]',
+      filled_at TEXT,
+      sort INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_story_clocks ON story_clocks(campaign_id, attach_kind);
+
     -- House-rules chunks: campaigns.house_rules_text split into retrievable
     -- pieces (src/lib/dm/rules-logic.ts). Rechunked on every save; enabled and
     -- pinned flags survive by fuzzy match. Pinned chunks always reach the
@@ -1308,6 +1381,35 @@ function ensureSchema(db: SqliteDatabase) {
 
     CREATE INDEX IF NOT EXISTS idx_roll_tables_campaign
       ON roll_tables(campaign_id, name);
+
+    -- The totals the dice engine rolled for [[1d6]] written into a text at a
+    -- table (src/lib/db/inline-rolls.ts), so the storyteller and the GM read
+    -- the same number until the text changes. subject names the text
+    -- ("lore:<id>"); text_print is the wording the totals were rolled for.
+    CREATE TABLE IF NOT EXISTS inline_rolls (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      subject TEXT NOT NULL,
+      text_print TEXT NOT NULL,
+      totals_json TEXT NOT NULL DEFAULT '{}',
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, subject)
+    );
+
+    -- A GM's own starters (src/lib/db/user-starters.ts): a shop, fight,
+    -- table, person or place they made, saved to start the next one from.
+    -- starter_json has the shape of a ready-made one of its kind.
+    CREATE TABLE IF NOT EXISTS user_starters (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      name TEXT NOT NULL,
+      starter_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_user_starters_user
+      ON user_starters(user_id, kind);
 
     -- Visual themes a player made (docs/custom-themes.md): a workshop's own,
     -- or the copy a campaign took when its table put one on. The definition
@@ -2029,6 +2131,10 @@ function ensureSchema(db: SqliteDatabase) {
     // '' for the campaign's home realm, which is every place made before
     // realms existed and every place of a single-realm table.
     ["realm_id", `TEXT NOT NULL DEFAULT ''`],
+    // Kept off the players' Region map until the party gets there or the GM
+    // shows it (src/lib/overworld/place-visibility.ts). 0 for every place
+    // made before, which is what they always were: shown.
+    ["hidden", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   // The places already on record are filed once, by their names, as a new
   // campaign's are when they are made.
@@ -2130,6 +2236,31 @@ function ensureSchema(db: SqliteDatabase) {
       saved_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_homebrew_versions_entry ON homebrew_versions (entry_id, id);
+    -- A campaign's own record as it was before each save: a lore entry, a
+    -- WorldForge entry, a prepared fight, a Storyboard card
+    -- (src/lib/db/record-versions.ts).
+    CREATE TABLE IF NOT EXISTS record_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      record_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      data_json TEXT NOT NULL,
+      saved_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_record_versions_record ON record_versions (campaign_id, kind, record_id, id);
+    -- The whole workshop as it stood before an import, a merge or a
+    -- delete of many things (src/lib/db/workshop-snapshots.ts).
+    CREATE TABLE IF NOT EXISTS workshop_snapshots (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      reason TEXT NOT NULL,
+      label TEXT NOT NULL,
+      counts_json TEXT NOT NULL,
+      payload_json TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_workshop_snapshots_campaign ON workshop_snapshots (campaign_id, created_at);
     CREATE TABLE IF NOT EXISTS private_homebrew (
       entry_id TEXT PRIMARY KEY REFERENCES homebrew_entries(id) ON DELETE CASCADE,
       source TEXT NOT NULL,
@@ -2300,6 +2431,10 @@ function ensureSchema(db: SqliteDatabase) {
   addColumns("roll_tables", [
     ["drawn_json", `TEXT NOT NULL DEFAULT '[]'`],
     ["no_replacement", `INTEGER NOT NULL DEFAULT 0`],
+    // Where the rows came from, as a homebrew entry keeps it
+    // (src/lib/provenance/provenance-logic.ts): JSON, '' for a table written
+    // here. A model's part is never cleared (src/lib/db/roll-tables.ts).
+    ["provenance", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   // The scene layer (docs/workshop-parity-audit.md phase 13): labels on
@@ -2554,6 +2689,9 @@ function ensureSchema(db: SqliteDatabase) {
   // A faction's territory is the realms it holds ('[]' for none named).
   // A realm's own world pack, when it is not the campaign's.
   addColumns("lore_entries", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // What goes first when the storyteller's lore block runs out of room:
+  // 1 keep, 0 normal, -1 spare (src/lib/dm/lore-keys-logic.ts).
+  addColumns("lore_entries", [["priority", `INTEGER NOT NULL DEFAULT 0`]]);
   addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
@@ -3504,6 +3642,48 @@ function ensureSchema(db: SqliteDatabase) {
       db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)`).run("npc_personality_repair_done", "true", new Date().toISOString());
     })();
   }
+  // Workshop co-authors (src/lib/db/workshop-coauthors.ts): an invite waits
+  // for its answer as 'invited'; an accepted one is 'active' and also seats
+  // the co-author as a member, so the campaign routes admit them. Who saved
+  // a homebrew entry, and who made each kept version of it, so a shared
+  // workshop's history says whose words each one is. Who last saved a
+  // WorldForge entry lives beside the world document (record_edits), so the
+  // document and every file made from it stay as they were.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS workshop_coauthors (
+      workshop_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      status TEXT NOT NULL CHECK (status IN ('invited','active')),
+      invited_by TEXT NOT NULL,
+      invited_at TEXT NOT NULL,
+      answered_at TEXT,
+      PRIMARY KEY (workshop_id, user_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_workshop_coauthors_user ON workshop_coauthors (user_id, status);
+    CREATE TABLE IF NOT EXISTS record_edits (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      record_key TEXT NOT NULL,
+      user_id TEXT NOT NULL,
+      edited_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, record_key)
+    );
+    CREATE TABLE IF NOT EXISTS session_proposals (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      session_number INTEGER NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('running','ready','failed')),
+      source TEXT NOT NULL DEFAULT '',
+      proposals_json TEXT NOT NULL DEFAULT '[]',
+      error TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, session_number)
+    );
+  `);
+  addColumns("homebrew_entries", [["updated_by", "TEXT"]]);
+  addColumns("homebrew_versions", [["saved_by", "TEXT"]]);
+  // Who made each earlier version of a campaign's own record, in a shared
+  // workshop's history (src/lib/db/record-versions.ts).
+  addColumns("record_versions", [["saved_by", "TEXT"]]);
   // Sheets written while ODM's Magic Initiate and Telepathic were misread
   // (src/lib/db/feat-spell-repair.ts): the phantom cantrip "It" comes off
   // and Telepathic's free cast goes on. One pass, guarded by a marker.
@@ -3524,22 +3704,25 @@ function ensureSchema(db: SqliteDatabase) {
 // battle_tokens, so no cascade is being suppressed here. The pragma is a
 // no-op inside a transaction, which is why the copy is not wrapped in one;
 // the guard above makes a half-finished run safe to repeat instead.
-// Widens homebrew_entries.kind to take 'hazard' and then 'class' (a class
-// made in the workshop). The new table is the stored DDL with the kind list
+// Widens homebrew_entries.kind to take 'hazard', then 'class' (a class
+// made in the workshop), then 'option_pool' (a list of options a class
+// teaches, src/lib/srd/workshop-pools.ts). An older server reads a pool's
+// row as a kind it does not list and passes over it. The new table is the stored DDL with the kind list
 // widened, so every column the table has gained arrives as it is; detected
 // from that DDL, so it runs once and is idempotent if interrupted.
 function rebuildHomebrewKinds(db: SqliteDatabase) {
   const ddl = db
     .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'homebrew_entries'`)
     .get() as { sql: string } | undefined;
-  if (!ddl || ddl.sql.includes("'class'")) {
+  if (!ddl || ddl.sql.includes("'option_pool'")) {
     return;
   }
   const widened = ddl.sql
     .replace(/CREATE TABLE\s+(?:IF NOT EXISTS\s+)?"?homebrew_entries"?/i, "CREATE TABLE homebrew_entries_rebuilt")
     .replace("'archetype','monster')", "'archetype','monster','hazard')")
-    .replace("'monster','hazard')", "'monster','hazard','class')");
-  if (!widened.includes("'class'")) {
+    .replace("'monster','hazard')", "'monster','hazard','class')")
+    .replace("'hazard','class')", "'hazard','class','option_pool')");
+  if (!widened.includes("'option_pool'")) {
     return;
   }
   db.pragma("foreign_keys = OFF");

@@ -297,6 +297,10 @@ export const SERVER_FEATURES = {
   // simulator with a 404 and starts every test fresh, from a prepared fight
   // only, so the sheet shows none of the three there.
   fightSimulator: true,
+  // The bestiary's "Draft a creature" (POST .../dm/bestiary/draft): a line,
+  // a rating, a role and a place drafted by a model or rolled from the
+  // catalogue, every number from the rating.
+  creatureDraft: true,
   // The workshop as an adventure book: POST
   // /api/campaigns/[id]/dm/bundle/book and the book's typefaces under
   // /assets/fonts/book. An older host has neither, so the Share panel
@@ -405,6 +409,15 @@ export const SERVER_FEATURES = {
   // (issue #833): the species editor's spell rows, which an older host
   // drops unread on save.
   speciesSpells: true,
+  // A workshop option pool (homebrew kind "option_pool") and the `pools` a
+  // workshop class or subclass teaches (src/lib/srd/workshop-pools.ts).
+  // An older host refuses the kind and drops the field, so the workshop
+  // shows neither.
+  optionPools: true,
+  // A workshop species' flying, swimming and climbing speeds in its `speed`
+  // block and on its choice's options (src/lib/homebrew/species-speeds.ts).
+  // An older host keeps the walking speed only.
+  speciesSpeeds: true,
   // A workshop species' own faces (issue 1375): its `pictures` and
   // `appearance`, /api/homebrew/[id]/pictures and the face route a hero of
   // the species is drawn by. An older host drops the fields unread on save,
@@ -429,6 +442,13 @@ export const SERVER_FEATURES = {
   // drops the fields unread on save, so the editors offer the "Always on"
   // section only here.
   featureEffects: true,
+  // A workshop feature's actions (src/lib/srd/feature-actions.ts): the
+  // `actions` on a class or subclass feature row, a feat, an option pool's
+  // option and a magic item, a background's `featureActions` and a species'
+  // `traitActions`, each a card the table plays through the spell tools. An
+  // older host drops the fields unread on save, so the editors offer the
+  // "Actions" section only here.
+  featureActions: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak
@@ -544,8 +564,34 @@ export const SERVER_FEATURES = {
   // (/dm/describe-change). An older host answers those with a 404.
   homebrewAdjust: true,
   homebrewVersions: true,
+  // Workshop co-authors (/api/workshops/[id]/coauthors, /editing, the
+  // invites route and ?workshop= on the shelf routes): an older host has
+  // none, so the Co-authors button and the shared list stay hidden there.
+  workshopCoauthors: true,
+  // Proposals from a session that ended (/api/campaigns/[id]/world/
+  // proposals): the World tab's "From play" list. An older host has no such
+  // route, so the list stays hidden there.
+  sessionProposals: true,
   fitEncounter: true,
   describeChange: true,
+  // Paste a stat block (/api/homebrew/paste), where an entry came from
+  // (`provenance` on a homebrew or bestiary entry's data, and its credit
+  // and licence in the editors) and Word, Markdown, text and notes-archive
+  // files through the adventure import (/api/pdf-imports/[id]/blocks). An
+  // older host answers the routes with a 404 and drops the field unread.
+  pasteStatBlock: true,
+  entryProvenance: true,
+  documentImport: true,
+  // Files other tools write (5etools, Improved Initiative, Fight Club 5e,
+  // Fantasy Statblocks) through the workshop's Import from a file, checked
+  // by /api/workshops/import-file. An older host has no such route: the
+  // button stays "Open a bundle" and takes bundles only.
+  fileFormats: true,
+  // show_handout's `world` (a WorldForge entry's ref), the server building
+  // the players' words from the entry, and the handout's `body` the stage
+  // shows. An older host drops `world` and refuses the call, so a page on
+  // it offers no Show this now on a WorldForge entry.
+  worldHandouts: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of
@@ -561,6 +607,42 @@ export const SERVER_FEATURES = {
   // /api/admin/kokoro. An older host refuses the provider and answers the
   // download with a 404, so the app leaves the choice out there.
   builtinKokoro: true,
+  // Secrets and clues, progress clocks and the Next session page
+  // (/api/campaigns/[id]/dm/clues, /dm/clocks, /dm/next-session, and the
+  // Storyboard's clue and clock cards). An older host has none of those
+  // routes, so the panels, the Story tab's Secrets and Clocks and the link
+  // to the page stay hidden there.
+  storyPrep: true,
+  // Lore keys (src/lib/dm/lore-keys-logic.ts): a lore entry's other names and
+  // its priority, saved by the lore routes, and "What the storyteller sees"
+  // (/lore/preview). An older host drops the fields unread and has no
+  // preview route, so the editor leaves both out there.
+  loreKeys: true,
+  // "View as a player" (/world/player-view, /lore?as=player,
+  // /overworld?as=player) and a place hidden from the players' map until the
+  // party gets there (the overworld route's placeHidden). An older host
+  // answers the views with the GM's own and drops the mark unread.
+  playerView: true,
+  // Earlier versions of a lore entry, a WorldForge entry, a prepared fight
+  // and a Storyboard card (/api/campaigns/[id]/versions), and the workshop's
+  // safety copies (/api/workshops/[id]/snapshots). An older host has neither
+  // route.
+  recordVersions: true,
+  // A GM's own starters (/api/starters): Save as a starter beside the
+  // ready-made ones, and their "Yours" rows. An older host has no route, so
+  // the picker shows the ready-made ones alone there.
+  savedStarters: true,
+  // Roll tables that roll others a number of times, refuse a loop at save,
+  // and roll [[dice]] in a row; the spreadsheet reader fills the rows box.
+  // An older host would save "(1d4 times)" as part of a table's name, so
+  // the count picker and the spreadsheet button wait for this flag.
+  tableRepeats: true,
+  // [[dice]] in lore kept at a table (/api/campaigns/[id]/lore/[entryId]/roll).
+  // An older host has no route, so the GM's tap only tries the roll there.
+  loreDice: true,
+  // The plugin browser's tags, kinds, licences, sizes and detail view, from
+  // the optional fields a registry index may carry (docs/worlds.md).
+  registryDetails: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

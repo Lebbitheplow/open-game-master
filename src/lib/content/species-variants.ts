@@ -4,6 +4,7 @@ import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { variantBreathFeatureName } from "@/lib/srd/racial-grants";
 import { checkSpeciesSpells, speciesSpellsSummary, type SpeciesSpellGroup } from "@/lib/content/species-spells";
+import { checkSpeedsOf, speedWords, type SpeciesSpeeds } from "@/lib/homebrew/species-speeds";
 
 // A species whose player picks one of several packages: a Half-Dragon's
 // ancestry, an elf's lineage, a sorcerous bloodline (issue #538). Each option
@@ -38,6 +39,9 @@ export type SpeciesVariantOption = {
   breath?: SpeciesBreath;
   // Spells the option gives (src/lib/content/species-spells.ts, issue #833).
   spells?: SpeciesSpellGroup;
+  // Flying, swimming and climbing speeds a winged or webbed lineage has,
+  // each its walking speed or feet (src/lib/homebrew/species-speeds.ts).
+  speeds?: SpeciesSpeeds;
   // Trait lines in the bundled lineages' words the option writes on the
   // sheet, which the engines read by name: a content pack species' choice
   // read from its text ("Tentacle (1d4 bludgeoning unarmed strike)",
@@ -248,6 +252,10 @@ function checkOption(
   const spells = checkSpeciesSpells(row.spells, where);
   if ("error" in spells) return spells;
   if (spells.group) option.spells = spells.group;
+
+  const speeds = checkSpeedsOf(row.speeds, where);
+  if ("error" in speeds) return speeds;
+  if (speeds.speeds) option.speeds = speeds.speeds;
 
   // A copied pack species' option keeps the trait lines its text was read
   // into; an author could as well type them into the species' traits.
@@ -483,6 +491,7 @@ export function variantSummary(option: SpeciesVariantOption, baseAsi?: Partial<R
   if (option.tools?.length) parts.push(`proficient with ${listed(option.tools)}`);
   if (option.languages?.length) parts.push(`speaks ${listed(option.languages)}`);
   if (option.spells?.spells.length) parts.push(`spells: ${speciesSpellsSummary(option.spells)}`);
+  if (option.speeds && speedWords(option.speeds)) parts.push(speedWords(option.speeds));
   if (option.lines?.length) parts.push(option.lines.join("; "));
   return parts.length ? parts.join("; ") : "nothing beyond its words";
 }

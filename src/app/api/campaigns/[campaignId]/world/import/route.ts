@@ -8,6 +8,7 @@ import { publishEphemeral } from "@/lib/events";
 import { uploadRefusalResponse } from "@/lib/upload-budget";
 import { MAX_BUNDLE_BYTES } from "@/lib/workshop/bundle";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,6 +53,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if ((losses.length || read.sceneLosses.length) && !parsed.data.accept) {
     return Response.json({ preview: true, losses, scenes: read.sceneLosses, notes: read.notes });
   }
+  // A file merged into this WorldForge updates entries it already has; a
+  // workshop keeps a safety copy of itself first (src/lib/db/workshop-snapshots.ts).
+  takeWorkshopSnapshot(campaignId, "world-file", "Before reading in a WorldForge file");
   const result = applyWorldImport(campaignId, { id: context.user.id, isAdmin: context.user.isAdmin }, read);
   if ("error" in result) {
     return result.refusal ? uploadRefusalResponse(result.refusal) : Response.json({ error: result.error }, { status: 400 });

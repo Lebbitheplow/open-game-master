@@ -1,0 +1,33 @@
+# Two creatures, as the plugin's 5e layout writes them.
+name: Thorn Hound
+size: Medium
+type: plant
+alignment: unaligned
+ac: 13 (natural armor)
+hp: 26
+hit_dice: 4d8 + 8
+speed: 40 ft.
+stats: [15, 14, 14, 3, 12, 5]
+saves:
+  - dexterity: 4
+skillsaves:
+  - perception: 3
+  - stealth: 4
+damage_vulnerabilities: fire
+senses: blindsight 60 ft. (blind beyond this radius), passive Perception 13
+languages: "-"
+cr: 1
+traits:
+  - name: Keen Smell
+    desc: The hound has advantage on Wisdom (Perception) checks that rely on smell.
+actions:
+  - name: Bite
+    desc: >-
+      Melee Weapon Attack: +4 to hit, reach 5 ft., one target.
+      Hit: 7 (2d4 + 2) piercing damage. If the target is a creature,
+      it must succeed on a DC 12 Strength saving throw or be knocked prone.
+---
+name: Thorn Hound Alpha
+extends: Thorn Hound
+hp: 45
+cr: 2

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { bundleProvenance } from "@/lib/provenance/bundle-provenance-logic";
 import { campaignCreationRefusal, canCreateCampaigns } from "@/lib/shared-host";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { importWorkshopBundle } from "@/lib/db/workshop-bundle";
@@ -109,6 +110,9 @@ export async function POST(request: Request) {
       // and the importer's workshops that hold its shared rows.
       dependsOn: bundle.dependsOn,
       sharedHomes: sharedHomesFor(user.id, bundle),
+      // Where each of its creatures and entries came from, for the ones
+      // that say (src/lib/provenance/provenance-logic.ts).
+      provenance: bundleProvenance(bundle),
       // A WorldForge file names what it would not bring in whole, and what
       // it brings in differently, before the workshop is made.
       warnings: [

@@ -86,7 +86,7 @@ export function HandoutStage({
   }
   const style = handout.style;
   const image = handout.imagePath ?? entry?.imagePath ?? "";
-  const body = loreId ? entry?.body ?? "" : "";
+  const body = loreId ? entry?.body ?? "" : handout.body ?? "";
   const roll = async (expression: string) => {
     const response = await fetch(`/api/campaigns/${campaignId}/rolls`, {
       method: "POST",

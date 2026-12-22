@@ -1,0 +1,665 @@
+{
+ "spells": {
+  "source": "the content pack",
+  "levels": {
+   "0": {
+    "n": 24,
+    "damage": {
+     "median": 4.5,
+     "low": 3.4,
+     "high": 5.6,
+     "n": 10
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "targets": {
+     "median": 1,
+     "low": 1,
+     "high": 1.1,
+     "n": 10
+    },
+    "range": {
+     "median": 30,
+     "low": 5,
+     "high": 120,
+     "n": 24
+    },
+    "rounds": {
+     "median": 1,
+     "low": 0,
+     "high": 73,
+     "n": 24
+    },
+    "concentration": 0.17,
+    "save": 0.17,
+    "attack": 0.25,
+    "condition": 0
+   },
+   "1": {
+    "n": 49,
+    "damage": {
+     "median": 10.75,
+     "low": 9.75,
+     "high": 15.25,
+     "n": 6
+    },
+    "heal": {
+     "median": 3.5,
+     "low": 2.7,
+     "high": 4.3,
+     "n": 2
+    },
+    "targets": {
+     "median": 1,
+     "low": 1,
+     "high": 3.6,
+     "n": 15
+    },
+    "range": {
+     "median": 10,
+     "low": 0,
+     "high": 90,
+     "n": 49
+    },
+    "rounds": {
+     "median": 10,
+     "low": 0,
+     "high": 600,
+     "n": 49
+    },
+    "concentration": 0.33,
+    "save": 0.22,
+    "attack": 0.04,
+    "condition": 0.14
+   },
+   "2": {
+    "n": 54,
+    "damage": {
+     "median": 10.5,
+     "low": 8,
+     "high": 17.25,
+     "n": 6
+    },
+    "heal": {
+     "median": 9,
+     "low": 9,
+     "high": 9,
+     "n": 1
+    },
+    "targets": {
+     "median": 1,
+     "low": 1,
+     "high": 4.2,
+     "n": 10
+    },
+    "range": {
+     "median": 17.5,
+     "low": 0,
+     "high": 81,
+     "n": 54
+    },
+    "rounds": {
+     "median": 10,
+     "low": 0,
+     "high": 3540,
+     "n": 54
+    },
+    "concentration": 0.48,
+    "save": 0.2,
+    "attack": 0.06,
+    "condition": 0.06
+   },
+   "3": {
+    "n": 42,
+    "damage": {
+     "median": 16.5,
+     "low": 11.7,
+     "high": 28,
+     "n": 5
+    },
+    "heal": {
+     "median": 2.5,
+     "low": 2.5,
+     "high": 2.5,
+     "n": 1
+    },
+    "targets": {
+     "median": 4,
+     "low": 1,
+     "high": 8,
+     "n": 9
+    },
+    "range": {
+     "median": 30,
+     "low": 0,
+     "high": 147,
+     "n": 42
+    },
+    "rounds": {
+     "median": 10,
+     "low": 0,
+     "high": 600,
+     "n": 42
+    },
+    "concentration": 0.43,
+    "save": 0.24,
+    "attack": 0.02,
+    "condition": 0.07
+   },
+   "4": {
+    "n": 31,
+    "damage": {
+     "median": 22.5,
+     "low": 9.6,
+     "high": 30.8,
+     "n": 5
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "targets": {
+     "median": 1,
+     "low": 1,
+     "high": 4,
+     "n": 8
+    },
+    "range": {
+     "median": 30,
+     "low": 5,
+     "high": 300,
+     "n": 31
+    },
+    "rounds": {
+     "median": 10,
+     "low": 0,
+     "high": 4800,
+     "n": 31
+    },
+    "concentration": 0.55,
+    "save": 0.35,
+    "attack": 0,
+    "condition": 0.13
+   },
+   "5": {
+    "n": 37,
+    "damage": {
+     "median": 22.5,
+     "low": 19.6,
+     "high": 32.8,
+     "n": 5
+    },
+    "heal": {
+     "median": 13.5,
+     "low": 13.5,
+     "high": 13.5,
+     "n": 1
+    },
+    "targets": {
+     "median": 1,
+     "low": 1,
+     "high": 5.6,
+     "n": 13
+    },
+    "range": {
+     "median": 30,
+     "low": 0,
+     "high": 120,
+     "n": 36
+    },
+    "rounds": {
+     "median": 10,
+     "low": 0,
+     "high": 4800,
+     "n": 37
+    },
+    "concentration": 0.43,
+    "save": 0.22,
+    "attack": 0.05,
+    "condition": 0.19
+   },
+   "6": {
+    "n": 31,
+    "damage": {
+     "median": 35,
+     "low": 27.8,
+     "high": 54.2,
+     "n": 9
+    },
+    "heal": {
+     "median": 70,
+     "low": 70,
+     "high": 70,
+     "n": 1
+    },
+    "targets": {
+     "median": 1.5,
+     "low": 1,
+     "high": 8,
+     "n": 12
+    },
+    "range": {
+     "median": 30,
+     "low": 0,
+     "high": 120,
+     "n": 31
+    },
+    "rounds": {
+     "median": 10,
+     "low": 0,
+     "high": 14400,
+     "n": 31
+    },
+    "concentration": 0.35,
+    "save": 0.42,
+    "attack": 0,
+    "condition": 0.1
+   },
+   "7": {
+    "n": 20,
+    "damage": {
+     "median": 42,
+     "low": 39.2,
+     "high": 57.6,
+     "n": 3
+    },
+    "heal": {
+     "median": 18,
+     "low": 18,
+     "high": 18,
+     "n": 1
+    },
+    "targets": {
+     "median": 1.5,
+     "low": 1,
+     "high": 3.4,
+     "n": 4
+    },
+    "range": {
+     "median": 45,
+     "low": 4.5,
+     "high": 300,
+     "n": 20
+    },
+    "rounds": {
+     "median": 5,
+     "low": 0,
+     "high": 14400,
+     "n": 20
+    },
+    "concentration": 0.25,
+    "save": 0.3,
+    "attack": 0.05,
+    "condition": 0
+   },
+   "8": {
+    "n": 16,
+    "damage": {
+     "median": 42,
+     "low": 19.6,
+     "high": 44.4,
+     "n": 3
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "targets": {
+     "median": 1,
+     "low": 1,
+     "high": 8,
+     "n": 7
+    },
+    "range": {
+     "median": 60,
+     "low": 0,
+     "high": 150,
+     "n": 16
+    },
+    "rounds": {
+     "median": 350,
+     "low": 0,
+     "high": 14400,
+     "n": 16
+    },
+    "concentration": 0.5,
+    "save": 0.5,
+    "attack": 0,
+    "condition": 0.31
+   },
+   "9": {
+    "n": 15,
+    "damage": {
+     "median": 73.5,
+     "low": 20.3,
+     "high": 126.7,
+     "n": 2
+    },
+    "heal": {
+     "median": 700,
+     "low": 700,
+     "high": 700,
+     "n": 1
+    },
+    "targets": {
+     "median": 5,
+     "low": 1,
+     "high": 8,
+     "n": 6
+    },
+    "range": {
+     "median": 30,
+     "low": 0,
+     "high": 228,
+     "n": 15
+    },
+    "rounds": {
+     "median": 0,
+     "low": 0,
+     "high": 600,
+     "n": 15
+    },
+    "concentration": 0.33,
+    "save": 0.33,
+    "attack": 0,
+    "condition": 0.27
+   }
+  },
+  "fit": {
+   "intercept": 3.6935,
+   "weights": [
+    2.2712,
+    0.6574,
+    -1.2392,
+    1.698,
+    0.7665,
+    0.2519,
+    1.1189,
+    -1.1294,
+    2.7717
+   ],
+   "means": [
+    2.4964,
+    0.6476,
+    0.7606,
+    0.3701,
+    0.1319,
+    1.1852,
+    0.3065,
+    0.1935,
+    0.129
+   ],
+   "n": 62
+  }
+ },
+ "items": {
+  "source": "the content pack",
+  "rarities": {
+   "common": {
+    "n": 17,
+    "weaponBonus": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "armorBonus": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "extraDamage": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "charges": {
+     "median": 3,
+     "low": 3,
+     "high": 6.5,
+     "n": 16
+    },
+    "spellLevel": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "attunement": 0.18
+   },
+   "uncommon": {
+    "n": 114,
+    "weaponBonus": {
+     "median": 1,
+     "low": 1,
+     "high": 1,
+     "n": 15
+    },
+    "armorBonus": {
+     "median": 1,
+     "low": 1,
+     "high": 1,
+     "n": 5
+    },
+    "extraDamage": {
+     "median": 2,
+     "low": 2,
+     "high": 2,
+     "n": 1
+    },
+    "charges": {
+     "median": 3,
+     "low": 2,
+     "high": 8.25,
+     "n": 46
+    },
+    "spellLevel": {
+     "median": 2,
+     "low": 1,
+     "high": 3.6,
+     "n": 13
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "attunement": 0.56
+   },
+   "rare": {
+    "n": 172,
+    "weaponBonus": {
+     "median": 1,
+     "low": 1,
+     "high": 2,
+     "n": 34
+    },
+    "armorBonus": {
+     "median": 1,
+     "low": 1,
+     "high": 1,
+     "n": 20
+    },
+    "extraDamage": {
+     "median": 5.75,
+     "low": 0.47,
+     "high": 8.05,
+     "n": 8
+    },
+    "charges": {
+     "median": 5,
+     "low": 1.4,
+     "high": 10,
+     "n": 93
+    },
+    "spellLevel": {
+     "median": 4.5,
+     "low": 1.7,
+     "high": 6,
+     "n": 18
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "attunement": 0.61
+   },
+   "very rare": {
+    "n": 97,
+    "weaponBonus": {
+     "median": 2,
+     "low": 1,
+     "high": 3,
+     "n": 14
+    },
+    "armorBonus": {
+     "median": 1,
+     "low": 1,
+     "high": 2,
+     "n": 15
+    },
+    "extraDamage": {
+     "median": 2.25,
+     "low": 0.79,
+     "high": 7.35,
+     "n": 4
+    },
+    "charges": {
+     "median": 7,
+     "low": 1,
+     "high": 10,
+     "n": 56
+    },
+    "spellLevel": {
+     "median": 5,
+     "low": 2,
+     "high": 6,
+     "n": 11
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "attunement": 0.62
+   },
+   "legendary": {
+    "n": 36,
+    "weaponBonus": {
+     "median": 3,
+     "low": 1,
+     "high": 3,
+     "n": 8
+    },
+    "armorBonus": {
+     "median": 3,
+     "low": 3,
+     "high": 3,
+     "n": 3
+    },
+    "extraDamage": {
+     "median": 11,
+     "low": 11,
+     "high": 11,
+     "n": 1
+    },
+    "charges": {
+     "median": 6,
+     "low": 1.1,
+     "high": 20,
+     "n": 23
+    },
+    "spellLevel": {
+     "median": 9,
+     "low": 7.4,
+     "high": 9,
+     "n": 5
+    },
+    "heal": {
+     "median": 0,
+     "low": 0,
+     "high": 0,
+     "n": 0
+    },
+    "attunement": 0.64
+   }
+  },
+  "fit": {
+   "intercept": 0,
+   "weights": [
+    0.9706,
+    1.4376,
+    0.2294,
+    0.4003,
+    0.305,
+    0.1976,
+    1.071,
+    0.9956,
+    0.537,
+    0.5189,
+    0.4886,
+    0.1224,
+    0.7231,
+    0.4758,
+    0,
+    0.727,
+    -0.415
+   ],
+   "means": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "n": 436
+  }
+ },
+ "feats": {
+  "source": "the content pack",
+  "worth": {
+   "median": 0.82,
+   "low": 0.32,
+   "high": 1.52,
+   "n": 86
+  },
+  "srd": [
+   {
+    "name": "Grappler",
+    "worth": 0.64
+   }
+  ]
+ }
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, Minus, Plus } from "lucide-react";
+import { provenanceOf, withAi } from "@/lib/provenance/provenance-logic";
 import { useMemo, useState } from "react";
 import { AdjustFigure } from "@/app/workshop/AdjustFigure";
 import { DescribeChange } from "@/app/workshop/DescribeChange";
@@ -241,7 +242,12 @@ export function EntryAdjustPanel({
         <button
           type="button"
           disabled={!changed}
-          onClick={() => onApply({ ...draft, name, data: look ? { ...data, desc: `${look}\n\n${String(data.desc ?? "")}`.trim() } : data })}
+          onClick={() => {
+            const described = look ? { ...data, desc: `${look}\n\n${String(data.desc ?? "")}`.trim() } : data;
+            // A model's suggestion taken is a part a model wrote, said for
+            // good on the entry (src/lib/provenance/provenance-logic.ts).
+            onApply({ ...draft, name, data: ticked.length ? { ...described, provenance: withAi(provenanceOf(described)) } : described });
+          }}
           className={ui.btnPrimary}
           data-testid="adjust-apply"
         >

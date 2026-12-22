@@ -18,4 +18,8 @@ export const loreEntryBodySchema = z.object({
   audience: z.array(z.string()).nullable().optional(),
   attachmentPath: z.string().optional(),
   style: z.string().optional(),
+  // What goes first when the storyteller's lore runs short, and the other
+  // names the entry is found by (src/lib/dm/lore-keys-logic.ts).
+  priority: z.string().optional(),
+  aliases: z.array(z.string()).max(40).optional(),
 });

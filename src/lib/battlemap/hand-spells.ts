@@ -83,6 +83,8 @@ import { compareNames, textKey } from "@/lib/language/text-logic";
 import { featureSpellReachFeet } from "@/lib/dm/ar-wbf-bard-casting-logic";
 import { forPlayers } from "@/lib/language/player-text";
 import { INFUSE_COUNTER, infusionPicks } from "@/lib/srd/infusion-picks";
+import { countersSpentByActions } from "@/lib/srd/action-cost";
+import { heldFeatureActions } from "@/lib/srd/workshop-actions";
 
 // ---- spells ----
 
@@ -213,7 +215,7 @@ export function castingCost(castingTime: string): HandCost | null {
 // How many darts, rays, beams or creatures one casting holds at this slot
 // and caster level, when more than one (castShares, the count the cast
 // tools hold the casting to).
-function spellShares(mech: SpellMech, spellLevel: number, slotLevel: number | null, casterLevel: number): HandShares | null {
+export function spellShares(mech: SpellMech, spellLevel: number, slotLevel: number | null, casterLevel: number): HandShares | null {
   if (!mech.darts && !mech.attacks && !mech.targets) return null;
   const count = castShares(mech, { spellLevel, slotLevel, casterLevel });
   if (count < 2) return null;
@@ -702,6 +704,9 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
   // does (resource-tools.ts): Healing Hands' d4s, a Chef's treat.
   const fxMods = formulaMods(derived);
   const cards: HandCard[] = [];
+  // A workshop feature's uses its actions spend are dealt on the action cards
+  // (hand-actions.ts), each saying what it does.
+  const spentByActions = countersSpentByActions(sheet, heldFeatureActions(sheet));
   // An at-will feature (One with Shadows) has no counter on the sheet: its
   // card comes from the feature held, and reads no uses.
   for (const [id, state] of [...Object.entries(sheet.resources), ...heldAtWill(sheet)]) {
@@ -709,7 +714,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
     const def = sheetResourceDef(id, sheet);
     // A spell's free uses (a race's, a feat's free cast) ride the spell's
     // own card, which spends them (spellCard).
-    if (id.startsWith(RACIAL_COUNTER_PREFIX) || isFreeCastResource(id)) continue;
+    if (id.startsWith(RACIAL_COUNTER_PREFIX) || isFreeCastResource(id) || spentByActions.has(id)) continue;
     // Superiority dice ride attacks (riderCards); recoveries belong to a rest.
     // Ki is spent through its techniques, each a card of its own (hand-class.ts
     // Flurry of Blows, and the bonus-action moves in hand.ts).

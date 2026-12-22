@@ -10,6 +10,7 @@ import type { WorldEntity } from "@/lib/db/world-forge";
 import type { WorldApi } from "./useWorld";
 import type { OpenSystem } from "./WorldForgePanel";
 import { useT } from "@/lib/locale";
+import { shelfQuery, useWorkshopShare } from "@/app/workshop/coauthors/share-context";
 
 // "Use at the table": the playable records a World entry stands for (audit
 // finding WF-17). A creature's stat block in the Bestiary, an artifact's
@@ -52,6 +53,10 @@ export function BoundRecords({
   const [fight, setFight] = useState("__new");
   const [added, setAdded] = useState("");
   const t = useT();
+  // A shared workshop's shelf is its owner's (share-context.tsx).
+  const share = useWorkshopShare();
+  const scopedAnd = share ? shelfQuery(share.workshopId, "&") : "";
+  const scoped = share ? shelfQuery(share.workshopId) : "";
   const bindings = entity.entry.bindings;
   const full = bindings.length >= BINDINGS_MAX;
 
@@ -60,7 +65,7 @@ export function BoundRecords({
   useEffect(() => {
     if (!adding) return;
     let cancelled = false;
-    const url = adding === "monster" ? `/api/campaigns/${campaignId}/dm/bestiary` : `/api/homebrew?kind=item`;
+    const url = adding === "monster" ? `/api/campaigns/${campaignId}/dm/bestiary` : `/api/homebrew?kind=item${scopedAnd}`;
     fetch(url)
       .then((response) => (response.ok ? response.json() : {}))
       .then((data: { monsters?: Array<{ id: string; draft: { name: string } }>; entries?: Array<{ id: string; name: string }> }) => {
@@ -72,7 +77,7 @@ export function BoundRecords({
     return () => {
       cancelled = true;
     };
-  }, [adding, campaignId]);
+  }, [adding, campaignId, scopedAnd]);
 
   // The workshop's fights, for "Add to a fight".
   useEffect(() => {
@@ -116,7 +121,7 @@ export function BoundRecords({
     const response =
       kind === "monster"
         ? await fetch(`/api/campaigns/${campaignId}/dm/bestiary`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ from: "cr", name: entity.name, cr: 1 }) })
-        : await fetch(`/api/homebrew`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "item", name: entity.name, data: {} }) });
+        : await fetch(`/api/homebrew${scoped}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: "item", name: entity.name, data: {} }) });
     const data = (await response.json().catch(() => ({}))) as { monster?: { id: string }; entry?: { id: string }; error?: string };
     setBusy(false);
     const id = data.monster?.id ?? data.entry?.id;

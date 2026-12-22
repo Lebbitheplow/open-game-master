@@ -285,7 +285,9 @@ export function directCardCall(intent: MessageIntent, characterId: string, conte
           if (context.beam && inFight && atEnemy(intent)) {
             return { name: "cast_at_enemy", args: { characterId, targetEnemyId: intent.targetId, spell } };
           }
-          return inFight && atEnemy(intent) ? { name: "pc_attack", args: { characterId, targetEnemyId: intent.targetId, spell, ...level } } : null;
+          // A workshop action's weapon strike carries Divine Smite as a
+          // swing does (hand-actions.ts ridden); any other rider is no call.
+          return inFight && atEnemy(intent) && riderArgs(intent) ? { name: "pc_attack", args: { characterId, targetEnemyId: intent.targetId, spell, ...level, ...riderArgs(intent) } } : null;
         case "save":
         case "auto":
           return inFight && atEnemy(intent)

@@ -179,6 +179,59 @@ passives, spell DC). `odm_dm_invoke` and `odm_dm_narrate` take a
 `requestId` returns the first answer instead of running twice. A refusal
 frees the `requestId`; a new call takes a new one.
 
+### Drafting into your workshop
+
+With the campaigns scope, your agent can draft into a workshop you own,
+through the same routes and checks as the workshop's editors
+(`src/lib/agents/authoring-tools.ts`):
+
+| Tool | What it saves | Through |
+|---|---|---|
+| `odm_draft_monster` | A creature in your bestiary (new, or `monsterId` to replace its block) | the bestiary editor's route and its stat-block check |
+| `odm_draft_homebrew` | A spell, an item or a feat on your homebrew shelf (new, or `id`) | the homebrew route and its per-kind normalizers |
+| `odm_draft_roll_table` | A roll table, in the tables editor's shorthand | the tables route and its loop and count checks |
+| `odm_draft_lore` | A lore entry | the lore route |
+| `odm_draft_world_entry` | A WorldForge entry of any of the world's types | the WorldForge route |
+
+`odm_workshop_drafts` (read) lists what a workshop holds of each kind, in
+the shape those tools send, and the world's types for a new WorldForge
+entry.
+
+The rules every call keeps:
+
+- **Only your workshops.** Every call names a `workshopId`, and it is
+  refused before any route runs unless that workshop is yours. A table is
+  play, not prep, and is refused too, as is a connection limited to one
+  campaign.
+- **The editors' refusals.** Nothing is checked a second way: a weapon or
+  an attack whose dice the engine cannot roll, a name a published entry
+  already holds, a list past its cap, a roll table that would roll back onto
+  itself, a lore body past its limit are refused exactly as the editor
+  refuses them.
+- **Names a picker would offer.** The editors offer some fields only as
+  picks, so their routes take what they are sent; an agent has no picker,
+  so those names are checked against the same catalogs before the route
+  runs (`src/lib/agents/authoring-catalog-logic.ts`): an attack's damage
+  type, a spell's school and the classes that learn it, a WorldForge
+  entry's type, a lore entry's category, and what a roll table row names
+  (`@monster:`, `@item:`, `@table:`, `@npc:`, `@lore:`), which must be in
+  your bestiary, shelf, workshop or the books. A miss is refused with
+  `retry: true`, the `field`, and the names that would do. Free text the
+  editors keep free (a condition immunity, a resistance note) stays free.
+- **A draft, marked, never published.** A spell, item, feat or creature
+  carries an AI-draft mark in its data (`provenance: {origin: "drafted",
+  ai: true}`, the per-entry provenance shape), a roll table its own flag,
+  a lore or WorldForge entry the `ai-draft` tag. Each shows as **AI draft**
+  where it is listed, and a later save from the editor keeps the mark. A
+  new lore entry is the GM's alone, and a WorldForge entry is saved as a
+  draft rather than canon, so the storyteller does not treat it as
+  established until you make it so. No tool shares, exports or publishes.
+- **Answers an agent acts on.** A save answers `{saved: {kind, id, name},
+  aiDrafted: true, published: false}`. A refusal answers `{error, retry:
+  true}` (fix the call: the field, when the editor named one, is in
+  `field`), `{error, refused: "rules"}` (not yours, not found) or `{error,
+  refused: "limit"}`, with `saved: null`.
+
 ### Signing in with OAuth (Claude custom connectors and other apps)
 
 An app that adds an MCP server by its address alone, such as a custom

@@ -11,6 +11,9 @@ import type { MatchOption } from "@/lib/pdf-import/match-logic";
 import type { RecordView, ReviewView } from "@/lib/pdf-import/view";
 import { PdfMatches, type MatchChoice } from "./PdfMatches";
 import { useT, useTp } from "@/lib/locale";
+import { Select } from "@/components/ui/Select";
+import { Field } from "@/app/workshop/kit";
+import { LICENCES, LICENCE_LABELS, type Licence } from "@/lib/provenance/provenance-logic";
 
 // The book, read, before anything is written: every record the import
 // found, grouped by what it becomes, each with the pages it came from, the
@@ -83,13 +86,17 @@ export function PdfReview({
   matchError: string;
   onChoose: (choices: Record<string, MatchChoice>) => void;
   onReread: () => void;
-  onImport: (choices: { include: Record<string, boolean>; title: string; destination: "workshop" | "world" }) => void;
+  onImport: (choices: { include: Record<string, boolean>; title: string; destination: "workshop" | "world"; licence?: Licence }) => void;
   onDiscard: () => void;
 }) {
   const t = useT();
   const tp = useTp();
   const [include, setInclude] = useState<Record<string, boolean>>(() => Object.fromEntries(review.records.map((record) => [record.key, record.include])));
   const [title, setTitle] = useState(review.title);
+  // A document's licence (a PDF has none to give: it is a book's). Unknown
+  // until the GM says, which keeps what it holds their own.
+  const [licence, setLicence] = useState<Licence>((LICENCES as readonly string[]).includes(review.licence ?? "") ? (review.licence as Licence) : "unknown");
+  const licenced = review.format ? { licence } : {};
   const [open, setOpen] = useState<RecordKind | null>(null);
   const groups = useMemo(() => {
     const byKind = new Map<RecordKind, RecordView[]>();
@@ -109,7 +116,7 @@ export function PdfReview({
 
   return (
     <div className={`${ui.card} reveal mt-3 p-4`} data-testid="pdf-review">
-      <SectionHead title={destination === "world" ? t("Bring this book into the world") : t("Your book, read")} glyph={destination === "world" ? "system-world" : "system-share"} />
+      <SectionHead title={destination === "world" ? (review.format ? t("Bring this into the world") : t("Bring this book into the world")) : review.format ? t("Your file, read") : t("Your book, read")} glyph={destination === "world" ? "system-world" : "system-share"} />
       {destination === "workshop" ? (
         <label className="mt-1 block text-xs text-stone-400">
           {t("Workshop name")}
@@ -119,6 +126,16 @@ export function PdfReview({
         <p className="text-sm text-stone-300">{review.title}</p>
       )}
       {review.premise ? <p className="mt-2 line-clamp-3 text-sm text-stone-400">{review.premise}</p> : null}
+      {review.format ? (
+        <Field label={t("Whose words are these?")} hint={licence === "unknown" ? t("Unknown keeps what it holds yours: it plays at your table and cannot become a world pack. Your own notes, or ones under an open licence, can be shared.") : t("What it holds is marked with this licence, and the workshop can be shared.")} className="mt-3 max-w-md" >
+          <Select
+            label={t("Whose words are these?")}
+            value={licence}
+            onChange={(value) => setLicence(value as Licence)}
+            options={LICENCES.map((value) => ({ value, label: value === "own" ? t("My own work") : value === "unknown" ? t("Not known (keep it mine)") : LICENCE_LABELS[value] }))}
+          />
+        </Field>
+      ) : null}
       {review.system ? (
         <p className="mt-1 text-xs text-stone-400">
           {t("Written for {system}. Its creatures, items and spells are matched to their SRD 5.1 equivalents; the ones that have none are converted and marked to check.", { system: review.system })}
@@ -144,7 +161,9 @@ export function PdfReview({
       ) : null}
       {!review.modelUsed && !review.modelNote ? (
         <p className="mt-2 text-xs text-stone-400">
-          {t("Read from the book's layout. With a story model set up, an import also finds the book's people, places, factions, treasure, fights and how they tie together.")}
+          {review.format
+            ? t("Read from the file's headings, tables and stat blocks. With a story model set up, an import also finds its people, places, factions, treasure, fights and how they tie together.")
+            : t("Read from the book's layout. With a story model set up, an import also finds the book's people, places, factions, treasure, fights and how they tie together.")}
         </p>
       ) : null}
 
@@ -202,7 +221,11 @@ export function PdfReview({
       </div>
 
       <p className="mt-3 text-xs text-stone-500">
-        {t("For your own table. A workshop imported from a book cannot become a world pack or be installed for others: its words and pictures belong to the book's publisher.")}
+        {review.format
+          ? licence === "unknown"
+            ? t("For your own table until you say whose words these are: it cannot become a world pack or be installed for others.")
+            : t("Each creature and entry is marked with the licence you picked, and the workshop can be shared.")
+          : t("For your own table. A workshop imported from a book cannot become a world pack or be installed for others: its words and pictures belong to the book's publisher.")}
       </p>
       {error ? (
         <p role="alert" className="motion-shake mt-2 text-sm text-red-300">
@@ -215,12 +238,12 @@ export function PdfReview({
         </p>
       ) : null}
       <div className="mt-3 flex flex-wrap gap-2">
-        <button type="button" disabled={blocked} aria-describedby={toMatch ? "pdf-import-blocked" : undefined} onClick={() => onImport({ include, title: title.trim() || review.title, destination })} className={ui.btnPrimary}>
+        <button type="button" disabled={blocked} aria-describedby={toMatch ? "pdf-import-blocked" : undefined} onClick={() => onImport({ include, title: title.trim() || review.title, destination, ...licenced })} className={ui.btnPrimary}>
           {busy ? <Loader2 className="size-4 animate-spin" /> : null}
           {destination === "world" ? t("Bring it into this world") : tp("Make the workshop ({count} things)", "Make the workshop ({count} things)", { count: taken })}
         </button>
         {destination === "world" ? (
-          <button type="button" disabled={blocked} onClick={() => onImport({ include, title: title.trim() || review.title, destination: "workshop" })} className={ui.btnSecondary}>
+          <button type="button" disabled={blocked} onClick={() => onImport({ include, title: title.trim() || review.title, destination: "workshop", ...licenced })} className={ui.btnSecondary}>
             {t("Make a new workshop with everything instead")}
           </button>
         ) : null}

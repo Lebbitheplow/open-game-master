@@ -13,6 +13,7 @@ import { resumeTable, tableBreakOn } from "@/lib/dm/table-break";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { onlineUserIds } from "@/lib/events";
 import { isWorkshop, isPlaytest } from "@/lib/workshop/kind";
+import { queueSessionProposals } from "@/lib/dm/session-proposals";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -89,6 +90,12 @@ export async function POST(
     // repeat press that changed nothing posts nothing.
     if (!already && parsed.data.discordRecap !== false) {
       queueSessionRecap(campaignId, hold.number);
+    }
+    // What the session added to the world is read now, apart from any turn,
+    // and waits in the World tab for the GM to tick (src/lib/dm/
+    // session-proposals.ts).
+    if (!already) {
+      queueSessionProposals(campaignId, hold.number);
     }
     return Response.json({ ok: true, sessionHold: hold, ...(already ? { already: true } : {}) });
   }

@@ -1,0 +1,32 @@
+{
+  "Id": "cinder-imp-1",
+  "Name": "Cinder Imp",
+  "Path": "",
+  "Source": "Ember Hollow",
+  "Type": "Tiny fiend (devil), lawful evil",
+  "HP": { "Value": 14, "Notes": "(4d4 + 4)" },
+  "AC": { "Value": 13, "Notes": "" },
+  "InitiativeModifier": 3,
+  "InitiativeAdvantage": false,
+  "Speed": ["20 ft.", "fly 40 ft."],
+  "Abilities": { "Str": 6, "Dex": 17, "Con": 13, "Int": 11, "Wis": 12, "Cha": 14 },
+  "DamageVulnerabilities": [],
+  "DamageResistances": ["cold"],
+  "DamageImmunities": ["fire", "poison"],
+  "ConditionImmunities": ["poisoned"],
+  "Saves": [{ "Name": "Dex", "Modifier": 5 }],
+  "Skills": [{ "Name": "Stealth", "Modifier": 5 }, { "Name": "Sleight of Hand", "Modifier": 5 }],
+  "Senses": ["darkvision 120 ft.", "passive Perception 11"],
+  "Languages": ["Infernal", "Common"],
+  "Challenge": "1",
+  "Traits": [{ "Name": "Ember Body", "Content": "A creature that touches the imp takes 2 (1d4) fire damage.", "Usage": "" }],
+  "Actions": [
+    { "Name": "Sting", "Content": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 5 (1d4 + 3) piercing damage plus 3 (1d6) fire damage.", "Usage": "" },
+    { "Name": "Cinder Burst", "Content": "Each creature within 10 feet of the imp must succeed on a DC 11 Dexterity saving throw or take 7 (2d6) fire damage.", "Usage": "1/Day" }
+  ],
+  "Reactions": [],
+  "LegendaryActions": [],
+  "Description": "A coal-black imp that smells of smoke.",
+  "Player": "",
+  "ImageURL": ""
+}

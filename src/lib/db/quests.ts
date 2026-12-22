@@ -124,6 +124,8 @@ export function updateQuest(
 }
 
 export function deleteQuest(questId: string): void {
+  // Its clocks stay, as threats of their own (see factions.ts deleteFaction).
+  getDatabase().prepare(`UPDATE story_clocks SET attach_kind = 'threat', attach_id = '' WHERE attach_kind = 'quest' AND attach_id = ?`).run(questId);
   getDatabase().prepare(`DELETE FROM quests WHERE id = ?`).run(questId);
 }
 

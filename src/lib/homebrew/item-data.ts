@@ -1,3 +1,6 @@
+import { type FeatureAction } from "@/lib/srd/feature-actions";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
+import { checkSituational } from "@/lib/srd/situational-bonus";
 import { isValidExpression } from "@/lib/dice";
 import { normalizeSentience, type Sentience } from "@/lib/homebrew/sentience";
 import type { ItemTag } from "@/lib/schemas/item-tags";
@@ -53,6 +56,8 @@ export const EFFECT_KINDS = [
   "spell_save_advantage",
   "speed",
   "weapon_rider",
+  // A bonus asked at the roll (src/lib/srd/situational-bonus.ts).
+  "situational",
 ] as const;
 export const SPEED_MODES = ["fly", "swim", "climb"] as const;
 const UNARMED_DICE = ["d4", "d6", "d8", "d10", "d12"] as const;
@@ -144,6 +149,9 @@ export type HomebrewGear = {
   // What it does when drunk, eaten or used ("When used"), as a potion the
   // engine runs does (src/lib/homebrew/when-used.ts). It is used up by it.
   whenUsed?: WhenUsed;
+  // Its actions, each a card for whoever holds it equipped (attuned, when it
+  // asks for that): src/lib/srd/feature-actions.ts.
+  actions?: FeatureAction[];
 };
 
 // What a stored entry's data blob looks like after normalization: whatever
@@ -292,6 +300,14 @@ export function normalizeEffects(raw: unknown): MagicItemEffect[] {
         const classes = words(source.classes, 12);
         if (amount !== 0) {
           out.push({ kind: "spell_attack_bonus", amount, ...(classes.length ? { classes } : {}) });
+        }
+        break;
+      }
+      case "situational": {
+        // Asked at the roll (src/lib/srd/situational-bonus.ts); one it cannot read is dropped.
+        const bonus = checkSituational(source);
+        if (bonus) {
+          out.push(bonus);
         }
         break;
       }
@@ -489,6 +505,10 @@ export function gearFromHomebrewData(name: string, data: unknown): HomebrewGear 
     gear.wornOn = source.wornOn;
   }
   Object.assign(gear, gearUses(source, Boolean(gear.armor || gear.weapon)));
+  const actions = readFeatureActions(source.actions);
+  if (actions.length) {
+    gear.actions = actions;
+  }
   return Object.keys(gear).length ? gear : null;
 }
 

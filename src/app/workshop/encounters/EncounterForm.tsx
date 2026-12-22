@@ -15,6 +15,9 @@ import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
+import { normalizeTemplateExtras, parseRoster } from "@/lib/dm/encounter-template-logic";
+import { fightStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The prepared-encounter form: a name, the roster (picked or typed), where it
 // happens, which map, and the notes. Split out of DmEncounterPrepPanel so
@@ -35,6 +38,7 @@ export function EncounterForm({
   onSubmit,
   variant = "card",
   fresh = false,
+  recordId,
 }: {
   campaignId: string;
   value: EncounterDraft;
@@ -46,6 +50,9 @@ export function EncounterForm({
   variant?: "card" | "sheet";
   // A fight not prepared yet, which can start from a ready-made one.
   fresh?: boolean;
+  // A saved fight: its earlier versions open into the form
+  // (src/lib/db/record-versions.ts).
+  recordId?: string;
 }) {
   const t = useT();
   const set = (patch: Partial<EncounterDraft>) => onChange({ ...value, ...patch });
@@ -58,16 +65,20 @@ export function EncounterForm({
       )}
     >
       <SectionHead title={t("The fight")} glyph="system-encounters" className="mb-1" />
-      {fresh ? (
+      {(
         <StarterPicker
           kind="fight"
+          pickable={fresh}
+          save={{ name: value.name, build: () => fightStarterOf(value) }}
           hint={t("Each is a fair fight for four heroes of the level it names. Change anything before you prepare it.")}
           draft={value}
           onChange={onChange}
-          describe={(starter) => ({ name: starter.name, line: t("Level {level}: {who}", { level: starter.level, who: rosterSummary(starter.enemies) }) })}
+          // A fight of your own names no level: it was fair for the party you
+          // made it for, which the line cannot know.
+          describe={(starter) => ({ name: starter.name, line: starter.id.startsWith("yours:") ? rosterSummary(starter.enemies) : t("Level {level}: {who}", { level: starter.level, who: rosterSummary(starter.enemies) }) })}
           fill={(starter) => ({ ...value, name: starter.name, enemies: formatRoster(starter.enemies), battlefield: starter.battlefield, scene: starter.scene, notes: starter.notes })}
         />
-      ) : null}
+      )}
       <input
         value={value.name}
         maxLength={TEMPLATE_NAME_MAX}
@@ -150,6 +161,9 @@ export function EncounterForm({
         />
       </DictateField>
       {value.notes.length >= TEMPLATE_NOTES_MAX ? <p role="status" className="text-[11px] text-amber-400">{t("Up to {max} characters.", { max: TEMPLATE_NOTES_MAX })}</p> : null}
+      {recordId ? (
+        <EarlierVersions record={{ campaignId, kind: "encounter", id: recordId }} onOpen={(version) => version.data && onChange(draftFromVersion(version.data, value))} />
+      ) : null}
       <button
         type="button"
         disabled={busy || !value.name.trim() || !value.enemies.trim()}
@@ -162,4 +176,21 @@ export function EncounterForm({
       </button>
     </section>
   );
+}
+
+// A saved fight as it was (src/lib/db/encounter-templates.ts
+// encounterVersionData), in the form's own shape.
+function draftFromVersion(data: Record<string, unknown>, current: EncounterDraft): EncounterDraft {
+  const text = (value: unknown) => (typeof value === "string" ? value : "");
+  const map = data.map && typeof data.map === "object" ? (data.map as { scene?: unknown; mapId?: unknown }) : {};
+  return {
+    ...current,
+    name: text(data.name) || current.name,
+    enemies: formatRoster(parseRoster(data.enemies)),
+    battlefield: text(data.battlefield),
+    scene: text(map.scene),
+    notes: text(data.notes),
+    mapId: text(map.mapId),
+    extras: normalizeTemplateExtras(data.extras ?? {}),
+  };
 }

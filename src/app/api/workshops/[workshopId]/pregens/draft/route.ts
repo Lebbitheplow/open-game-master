@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { listPregens } from "@/lib/db/characters";
-import { getWorkshopForUser } from "@/lib/db/workshops";
+import { getWorkshopForEditor } from "@/lib/db/workshops";
 import { draftPregens, draftReadiness } from "@/lib/dm/pregen-draft";
 import { DRAFT_COUNT_MAX } from "@/lib/dm/pregen-draft-logic";
 import { normalizeTargetParty } from "@/lib/workshop/kind";
@@ -42,11 +42,13 @@ async function resolve(workshopId: string) {
   if (!user) {
     return { error: unauthorized() };
   }
-  const workshop = getWorkshopForUser(workshopId, user.id);
+  const workshop = getWorkshopForEditor(workshopId, user.id);
   if (!workshop) {
     return { error: Response.json({ error: "Workshop not found." }, { status: 404 }) };
   }
-  return { user, workshop };
+  // Pregens are library characters filed under the workshop, kept on its
+  // owner's shelf: a co-author works on the owner's, as with Homebrew.
+  return { user, workshop, shelfId: workshop.ownerUserId };
 }
 
 export async function GET(_request: Request, { params }: { params: Promise<{ workshopId: string }> }) {
@@ -65,7 +67,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
   if (resolved.error) {
     return resolved.error;
   }
-  const { user, workshop } = resolved;
+  const { workshop, shelfId } = resolved;
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
     return Response.json({ error: `Draft between 1 and ${DRAFT_COUNT_MAX} pregens.` }, { status: 400 });
@@ -82,7 +84,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
   }
   drafting().add(workshop.id);
   try {
-    const outcome = await draftPregens({ workshop, userId: user.id, count, level });
+    const outcome = await draftPregens({ workshop, userId: shelfId, count, level });
     if (!outcome.ok) {
       return Response.json({ error: outcome.error }, { status: outcome.status });
     }
@@ -91,7 +93,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ wor
         drafted: outcome.characters.map((character) => character.id),
         changes: outcome.changes,
         level,
-        pregens: listPregens(user.id, workshop.id).map(publicPregen),
+        pregens: listPregens(shelfId, workshop.id).map(publicPregen),
       },
       { status: 201 },
     );
