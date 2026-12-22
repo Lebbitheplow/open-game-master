@@ -254,7 +254,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     const ref = refOf("location", place.id);
     const own = entry(ref);
     out.push({
-      ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: own.aliases, tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
+      ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: placeAliases(place, own), tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
       table: { visited: place.visited, here: place.isCurrent, connections: place.connections.join(", "), ...(place.hidden ? { hidden: true } : {}) },
     });
   }
@@ -300,6 +300,19 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
       kept: keptList(doc, entity, doc.origins?.[originKey("entries", entity.ref)], (binding) => resolveBinding(campaignId, binding).name || "a record no longer here"),
     }))
     .sort(byName);
+}
+
+// A place's other names, as one list. Its row keeps the names the table
+// finds it by (getLocationByName; "Rename everywhere" leaves the old name
+// there), and its entry kept the ones typed in the wiki before the row had a
+// column. Both are shown, and a save here writes the list to the row
+// (writeRecord), so the wiki and the table go by the same names.
+function placeAliases(place: { name: string; aliases: string[] }, entry: Entry): string[] {
+  const seen = new Set([textKey(place.name)]);
+  return [...place.aliases, ...entry.aliases].filter((alias) => {
+    const key = textKey(alias);
+    return key && !seen.has(key) && Boolean(seen.add(key));
+  });
 }
 
 // One entry's own values, read from its record alone the way worldEntities
@@ -434,6 +447,14 @@ export function writeRecord(campaignId: string, ref: string, patch: EntityPatch,
   } else if (shelf === "location") {
     if (name && !renameLocation(campaignId, id, name)) return { error: `There is already a place called ${name}.`, status: 409 };
     if (patch.text !== undefined) setLocationLayout(id, clean(patch.text, 2_000) ?? "");
+    if (aliases) {
+      // Never a name another place already answers to: the table finds a
+      // place by its names, and two places must not share one.
+      const others = new Set(listLocations(campaignId).filter((place) => place.id !== id).flatMap((place) => [place.name, ...place.aliases]).map(textKey));
+      const own = textKey(getLocation(id)?.name ?? "");
+      const kept = aliases.filter((alias) => textKey(alias) !== own && !others.has(textKey(alias)));
+      getDatabase().prepare(`UPDATE locations SET aliases_json = ? WHERE id = ? AND campaign_id = ?`).run(JSON.stringify(kept), id, campaignId);
+    }
   } else if (shelf === "faction") {
     updateFaction(id, {
       ...(name ? { name } : {}),

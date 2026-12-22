@@ -158,4 +158,22 @@ await test("a god made in Factions reads as a god, with its ranks, on its WorldF
   assert.equal("ranks" in table(guild.id), false);
 });
 
+await test("a place has one list of other names: the wiki's and the table's", async () => {
+  const { getLocationByName } = await import("../src/lib/db/locations.ts");
+  const entitiesRoute = await world.route("campaigns/[campaignId]/world/entities");
+  const entityRoute = await world.route("campaigns/[campaignId]/world/entities/[ref]");
+  const made = await call(entitiesRoute, "POST", { typeId: "t_location", name: "Saltmarsh Light" }, { campaignId: id });
+  assert.equal(made.status, 200, JSON.stringify(made.json));
+  const ref = made.json.entity.ref;
+  const placeId = ref.slice("location:".length);
+  // What "Rename everywhere" leaves on the row: the name the place went by.
+  getDatabase().prepare(`UPDATE locations SET aliases_json = ? WHERE id = ?`).run(JSON.stringify(["The Old Light"]), placeId);
+  const shown = () => worldView(id).entities.find((entity) => entity.ref === ref).aliases;
+  assert.deepEqual(shown(), ["The Old Light"], "WorldForge shows the name the table already goes by");
+  const saved = await call(entityRoute, "PATCH", { aliases: ["The Old Light", "The Lantern"] }, { campaignId: id, ref });
+  assert.equal(saved.status, 200, JSON.stringify(saved.json));
+  assert.deepEqual(shown(), ["The Old Light", "The Lantern"]);
+  assert.equal(getLocationByName(id, "the lantern")?.id, placeId, "and the table finds the place by a name typed in the wiki");
+});
+
 await finish();
