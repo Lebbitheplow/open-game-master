@@ -4127,6 +4127,7 @@ const transcriptTables = {};
   const loreRows = await import("../../src/lib/db/lore.ts");
   const questRows = await import("../../src/lib/db/quests.ts");
   const npcRows = await import("../../src/lib/db/npcs.ts");
+  const pinRows = await import("../../src/lib/db/pins.ts");
   const pause = () => new Promise((resolve) => setTimeout(resolve, 5));
   for (const viewport of ["desktop", "phone"]) {
     const table = campaigns.createCampaign(world.owner.id, {
@@ -4145,7 +4146,7 @@ const transcriptTables = {};
     sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Mira Holt", class: "rogue", level: 2 }));
     const narrate = (content) =>
       messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
-    narrate("The bell of Saltmere tolls at midnight, and the harbour falls silent.");
+    const bell = narrate("The bell of Saltmere tolls at midnight, and the harbour falls silent.");
     voiceLines.insertTranscriptLines(table.id, player.id, [
       { speaker: "Mira Holt", text: "Who rings a bell at midnight?", startedAt: "2026-12-01T20:00:00.000Z", clockLabel: "" },
     ]);
@@ -4157,7 +4158,16 @@ const transcriptTables = {};
     await pause();
     publishPersisted(table.id, "session_started", { at: Date.now(), userId: world.owner.id, name: "owner", number: 2 });
     await pause();
-    narrate("In the tower you find the bell rope cut clean, and salt on the stair.");
+    // A long night on the harbour: more lines than the table's snapshot of a
+    // hundred, so a jump back to session 1's bell brings in older lines
+    // first, and a memory pinned on an early hour is out of the snapshot too.
+    const hours = [];
+    for (let hour = 1; hour <= 110; hour += 1) {
+      hours.push(narrate(`Hour ${hour} of the watch: the tide turns along the harbour wall.`));
+    }
+    const pinned = hours[2];
+    pinRows.createPin({ campaignId: table.id, messageId: pinned.id, text: pinned.content, isFullMessage: true, pinnedByUserId: world.owner.id });
+    const rope = narrate("In the tower you find the bell rope cut clean, and salt on the stair.");
     voiceLines.insertTranscriptLines(table.id, player.id, [
       { speaker: "Mira Holt", text: "The rope was cut with a silver blade.", startedAt: "2026-12-08T20:00:00.000Z", clockLabel: "" },
     ]);
@@ -4171,7 +4181,7 @@ const transcriptTables = {};
     questRows.insertQuest({ campaignId: table.id, title: "Find who rings the bell", visibility: "party", objectives: [{ id: "o1", text: "Climb the tower", done: true }] });
     const tamsin = npcRows.upsertNpc({ campaignId: table.id, name: "Old Tamsin", role: "bell-keeper" });
     npcRows.markNpcMet(tamsin.id);
-    transcriptTables[viewport] = { id: table.id, title: `The Saltmere Bell (${viewport})` };
+    transcriptTables[viewport] = { id: table.id, title: `The Saltmere Bell (${viewport})`, bellId: bell.id, ropeId: rope.id, pinnedId: pinned.id };
   }
 }
 

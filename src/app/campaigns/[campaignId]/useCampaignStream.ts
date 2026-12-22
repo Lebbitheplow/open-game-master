@@ -66,6 +66,7 @@ import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-cla
 import { revealIsNews, STAGE_HEARD_MAX } from "@/lib/dice/roll-stage-logic";
 import type { WorkshopClass } from "@/lib/homebrew/class-data";
 import { useCampaignAppearance } from "@/lib/theme-mode";
+import { mergeOlder } from "@/lib/chronicle-jump-logic";
 
 export type DmStatus =
   | "idle"
@@ -540,6 +541,7 @@ type Action =
   | { type: "cameraDone" }
   | { type: "encounter"; encounter: PublicEncounter | null }
   | { type: "rolls"; rolls: StoredRoll[] }
+  | { type: "olderMessages"; messages: CampaignMessage[] }
   | { type: "error"; error: string; answeredBy?: string }
   | { type: "event"; eventType: string; seq: number | null; payload: Record<string, unknown> };
 
@@ -601,6 +603,10 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
     case "encounter":
       return { ...state, encounter: action.encounter, ...summaryAfter(state, action.encounter) };
     // The seat-visible list, whole, so a wholesale replace is right.
+    case "olderMessages":
+      // Lines from before the snapshot's hundred, brought in so a jump from
+      // a pin or the transcript can land on one (chronicle-jump.tsx).
+      return action.messages.length ? { ...state, messages: mergeOlder(state.messages, action.messages) } : state;
     case "rolls":
       return { ...state, rolls: action.rolls };
     case "asks":
@@ -661,7 +667,9 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           // reload window is 100, so 200 keeps scrollback beyond it).
           // In seq order, not arrival order: a narration a player answered
           // mid-stream arrives after that reply but sits before it (issue 68).
-          next.messages = placeBySeq(upsertBy(state.messages, message, (entry) => entry.id)).slice(-200);
+          // Older lines a jump brought in (olderMessages) stay while the
+          // reader is among them: the window is as long as what is held.
+          next.messages = placeBySeq(upsertBy(state.messages, message, (entry) => entry.id)).slice(-Math.max(200, state.messages.length));
           // A halted-turn notice (system, linked to its dm_turns row) ends the
           // turn just like narration does. The stream handler clears the
           // draft store on the same event (endsDmTurn), so an abandoned
@@ -2045,6 +2053,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
   );
   const markScareDone = useCallback((id: string) => dispatch({ type: "scareDone", id }), []);
   const markCameraDone = useCallback(() => dispatch({ type: "cameraDone" }), []);
+  const addOlderMessages = useCallback((messages: CampaignMessage[]) => dispatch({ type: "olderMessages", messages }), []);
   // A sting this client decided to play (your-turn chime); goes through the
   // same channel as the server's so volume and muting apply.
   const playSting = useCallback((cue: string) => dispatch({ type: "sting", cue }), []);
@@ -2055,6 +2064,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
     markTitleCardShown,
     markScareDone,
     markCameraDone,
+    addOlderMessages,
     playSting,
     refresh,
     refreshNotes,

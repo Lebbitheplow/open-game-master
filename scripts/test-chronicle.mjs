@@ -102,6 +102,58 @@ test("the reader follows within the slack and is left alone above it", () => {
   assert.equal(at(0), false);
 });
 
+// Jumping into the chronicle from a pin or a transcript line (notes wave
+// I1): which line to land on, when to bring in older lines, where to stop.
+const { JUMP_REACH, anchorFor, centeredTop, jumpWhere, mergeOlder, storyJumpSeq } = await import("../src/lib/chronicle-jump-logic.ts");
+const held = [
+  { id: "m10", seq: 10 },
+  { id: "m12", seq: 12 },
+  { id: "m15", seq: 15 },
+];
+
+test("a jump lands on a held line, looks further back for an older one, and knows a taken-back one", () => {
+  assert.equal(jumpWhere(held, { messageId: "m12", seq: 12 }), "here");
+  assert.equal(jumpWhere(held, { messageId: "m4", seq: 4 }), "older");
+  assert.equal(jumpWhere(held, { messageId: "m4" }), "older", "an id alone is looked for further back");
+  assert.equal(jumpWhere(held, { messageId: "m11", seq: 11 }), "missing", "inside the held stretch and not there: gone");
+  assert.equal(jumpWhere(held, { seq: 11 }), "here", "a moment between held lines lands among them");
+  assert.equal(jumpWhere(held, { seq: 99 }), "here");
+  assert.equal(jumpWhere(held, { seq: 3 }), "older");
+  assert.equal(jumpWhere([], { seq: 3 }), "older", "an empty chronicle asks the server");
+  assert.ok(JUMP_REACH >= 500, "a jump reaches well past the snapshot's hundred");
+});
+
+test("the line landed on is the message, or the last told at or before the moment", () => {
+  assert.equal(anchorFor(held, { messageId: "m15", seq: 15 }), "m15");
+  assert.equal(anchorFor(held, { seq: 14 }), "m12");
+  assert.equal(anchorFor(held, { seq: 12 }), "m12");
+  assert.equal(anchorFor(held, { seq: 2 }), "m10", "before every line: the story's start");
+  assert.equal(anchorFor(held, { messageId: "gone", seq: 13 }), null, "a pin never lands on a stand-in");
+  assert.equal(anchorFor(held, { messageId: "gone" }), null);
+  assert.equal(anchorFor([], { seq: 5 }), null);
+});
+
+test("older lines join the held ones once each, in order", () => {
+  const merged = mergeOlder(held, [{ id: "m8", seq: 8 }, { id: "m10", seq: 10 }, { id: "m9", seq: 9 }]);
+  assert.deepEqual(merged.map((line) => line.id), ["m8", "m9", "m10", "m12", "m15"]);
+});
+
+test("a transcript moment jumps to the line told at or before it, else the first after", () => {
+  assert.equal(storyJumpSeq({ before: [{ seq: 3 }, { seq: 5 }], after: [{ seq: 9 }] }), 5);
+  assert.equal(storyJumpSeq({ before: [], after: [{ seq: 9 }, { seq: 11 }] }), 9);
+  assert.equal(storyJumpSeq({ before: [], after: [] }), null);
+});
+
+test("the scroller stops with the line in its middle, inside what it can scroll", () => {
+  const view = { scrollTop: 1_000, scrollHeight: 5_000, paneTop: 100, paneHeight: 600 };
+  // A 100px line 1,500px down the pane's content sits 250px from the top.
+  assert.equal(centeredTop({ ...view, lineTop: 1_600, lineHeight: 100 }), 2_250);
+  assert.equal(centeredTop({ ...view, lineTop: -900, lineHeight: 100 }), 0, "never above the top");
+  assert.equal(centeredTop({ ...view, lineTop: 5_000, lineHeight: 100 }), 4_400, "never past the end");
+  // A passage taller than the pane shows its first words.
+  assert.equal(centeredTop({ ...view, lineTop: 1_600, lineHeight: 900 }), 2_484);
+});
+
 console.log(`test-chronicle: ${passed} passed`);
 
 test("a system line is shown whole, with the transcript's card prefixes as words", () => {

@@ -134,6 +134,66 @@ export default {
       }
       await page.keyboard.press("Escape");
 
+      // Jumps into the chronicle (I1). A line of the story there carries its
+      // id and seq; a jump lands on it inside the story's own scroller, in
+      // view and flashing, bringing in lines older than the table's hundred
+      // when it has to. On a phone the panel covers the story, so a jump
+      // brings the story back first.
+      const landed = async (label, messageId) => {
+        const anchor = page.locator(`${root}.session-transcript [data-message-id="${messageId}"]`).first();
+        await eventually(
+          async () =>
+            (await anchor.count()) > 0 &&
+            (await anchor.evaluate((element) => {
+              const pane = element.closest(".session-transcript").getBoundingClientRect();
+              const box = element.getBoundingClientRect();
+              const shown = pane.height > 0 && box.height > 0 && box.bottom > pane.top + 8 && box.top < pane.bottom - 8;
+              return shown && element.getAnimations().length > 0;
+            })),
+          { timeoutMs: 20_000, label: `${label}: the line in view and flashing` },
+        );
+        check(Number(await anchor.getAttribute("data-seq")) > 0, `${label}: the line carries its seq`);
+      };
+      const transcriptTab = async () => {
+        await openPanelTab(t, "story");
+        await t.tap(page.locator(`${root}button.session-subtab`).filter({ hasText: /^\s*Transcript\s*$/ }).locator("visible=true").first());
+      };
+
+      // A memory pinned on an early hour, out of the snapshot's hundred.
+      check(
+        (await page.locator(`${root}.session-transcript [data-message-id="${table.pinnedId}"]`).count()) === 0,
+        "the pinned hour is older than the lines the table holds",
+      );
+      await openPanelTab(t, "story");
+      await t.tap(page.locator(`${root}button.session-subtab`).filter({ hasText: /^\s*Facts\s*$/ }).locator("visible=true").first());
+      const pinRow = page.locator(`${root}li`).filter({ hasText: /Hour 3 of the watch/ }).locator("visible=true").first();
+      await eventually(() => pinRow.count(), { label: "the pinned memory" });
+      await t.tap(pinRow.getByRole("button", { name: "Jump to message" }));
+      await landed("Jump to message", table.pinnedId);
+      await untilStill(page);
+      await t.shot("jump-pin");
+
+      // A line of session 2 jumps to the story told just before it.
+      await transcriptTab();
+      await eventually(() => line(/silver knife/).count(), { label: "session 2's lines again" });
+      const jumpButton = line(/silver knife/).getByRole("button", { name: "Jump to the story at this moment" });
+      const size = await jumpButton.boundingBox();
+      check(size && size.height >= (viewport === "phone" ? 40 : 24), `the jump is a finger's size on a phone (${size?.height})`);
+      await jumpButton.focus();
+      await page.keyboard.press("Enter");
+      await landed("Jump to the story", table.ropeId);
+      await t.shot("jump-transcript");
+
+      // Session 1's line jumps back past the snapshot, to the bell.
+      await transcriptTab();
+      await t.tap(page.locator(`${root}button[aria-label="Which session"]`).locator("visible=true").first());
+      await t.tap(page.getByRole("menuitemradio", { name: /^Session 1/ }).first());
+      await eventually(() => line(/bell tower/).count(), { label: "session 1's lines" });
+      await t.tap(line(/bell tower/).getByRole("button", { name: "Jump to the story at this moment" }));
+      await landed("Jump to the story, further back", table.bellId);
+      await untilStill(page);
+      await t.shot("jump-transcript-older");
+
       // A player reads it all and changes only their own.
       const read = await (await playerApi.get(`${base}/api/campaigns/${table.id}/transcript?session=1`)).json();
       check(read.canEdit === false && read.lines.length === 2, "the player reads session 1 and may not correct it");
