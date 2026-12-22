@@ -372,4 +372,19 @@ for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], [
   assert.equal(translate("fr", "No cookies or tracking technologies."), "No cookies or tracking technologies.", "a language without the line reads English");
 }
 
+// The encounter tracker's health words (healthy, wounded, bloodied, near
+// death) went through t(enemy.health), a key no catalog had, so a French
+// table read them in English beside a translated "dead" and "fled" (issue
+// 1494). Each state reads in every catalog's language.
+{
+  const { healthState, healthStateLabel } = await import("../src/lib/bestiary/health.ts");
+  for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
+    for (const hp of [100, 60, 40, 10, 0]) {
+      const state = healthState(hp, 100);
+      assert.notEqual(healthStateLabel((key) => translate(locale, key), state), state, `${locale} reads "${state}" in English`);
+    }
+  }
+  assert.equal(healthStateLabel((key) => translate("en", key), "near death"), "near death");
+}
+
 console.log("test-i18n-gettext: all assertions and catalog placeholder checks passed");

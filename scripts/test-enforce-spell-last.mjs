@@ -345,7 +345,12 @@ await test("Prismatic Spray's violet ray blinds; a failed WIS save at the start 
   // gone (issue 713).
   handOnDue(world);
   world.clearDice();
-  assert.equal(enemyOf(world, goblin.id).status, "fled", "the creature stayed after failing its WIS save");
+  // Read from its own row: its only foe gone, the fight ended (enemies_fled),
+  // and stays ended. The pointer's walk used to write the fight it began
+  // with back as running (issue 1492).
+  const { getEnemy } = await import("../src/lib/db/encounters.ts");
+  assert.equal(getEnemy(goblin.id)?.status, "fled", "the creature stayed after failing its WIS save");
+  assert.equal(world.encounter(), null, "the fight its last foe left was set running again");
 });
 
 // ---- Forcecage, Antilife Shell ----

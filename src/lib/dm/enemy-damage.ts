@@ -12,7 +12,7 @@ import { endFightEffects, endFoeEffects } from "@/lib/db/active-effects";
 import { getFloor, setFloor, type Campaign } from "@/lib/db/campaigns";
 import { burnWebUnder } from "@/lib/dm/zone-cast";
 import { lightOil } from "@/lib/dm/gear-zones";
-import { endEncounter, getActiveEncounter, getEnemy, listEnemies, patchEnemyHp, saveEncounter, setEnemyConcentration, type Encounter, type EncounterEnemy, patchEnemyConditions } from "@/lib/db/encounters";
+import { endEncounter, getActiveEncounter, getEncounter, getEnemy, listEnemies, patchEnemyHp, saveEncounter, setEnemyConcentration, type Encounter, type EncounterEnemy, patchEnemyConditions } from "@/lib/db/encounters";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { settleDying } from "@/lib/dm/death";
@@ -127,9 +127,27 @@ export function finishEncounter(
   turn: DmTurn,
   encounter: Encounter,
   outcome: string,
-  sheets: CharacterSheet[],
-  sheetsById: Map<string, CharacterSheet>,
+  given: CharacterSheet[],
+  givenById: Map<string, CharacterSheet>,
 ): Record<string, unknown> {
+  // A fight ends once. A handler holding a copy read before the fight ended
+  // (issue 1492: the narrator's end_encounter after a fight a companion's
+  // swing had already won) paid its XP and told its end a second time.
+  const stored = getEncounter(encounter.id);
+  if (stored && stored.status !== "active") {
+    return { encounterOver: true, alreadyEnded: true, outcome: stored.outcome };
+  }
+  // The whole table, whoever's call ended the fight: the earners are read
+  // from it, and a call handed only the sheet that struck (a companion's
+  // automatic turn) gave that one the fight's XP alone (issue 1491). The
+  // copies the call was handed stand for their own sheets.
+  const sheets = listSheets(campaign.id).map((sheet) => givenById.get(sheet.id) ?? sheet);
+  for (const sheet of given) {
+    if (!sheets.some((each) => each.id === sheet.id)) {
+      sheets.push(sheet);
+    }
+  }
+  const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
   // An answer still waiting on the reaction to a hit lands before the fight
   // ends (retort-wait.ts): the creature dies as the hit stood. Ended first,
   // the answer was dropped and the creature left the fight alive.
