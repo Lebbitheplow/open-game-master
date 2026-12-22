@@ -748,6 +748,67 @@ const lastCalls = (n) =>
   console.log("ok: a helper call on an effort template asks for low; a turn's call and a switch template never do");
 }
 
+// ---- 11. a template that opens the prompt with the thinking switch ------------------
+// Qwen4's template writes "Reasoning effort is set to high." or "off." ahead of
+// the first message, so a turn whose calls differed in the switch had its whole
+// prompt read again at each change. Its calls with tools keep the switch on and
+// ask for no thinking by budget; a template that only changes how the reply
+// opens (Qwen3.6) is called as it always was.
+{
+  const bodies = [];
+  const fake = http.createServer((req, res) => {
+    const chunks = [];
+    req.on("data", (chunk) => chunks.push(chunk));
+    req.on("end", () => {
+      const send = (value) => res.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify(value));
+      const body = chunks.length ? JSON.parse(Buffer.concat(chunks).toString("utf8")) : {};
+      const leads = req.url.includes("/leads/");
+      if (req.url.includes("/props")) return send({ n_ctx: 65_536, chat_template: "{% if enable_thinking %}...{% endif %}<tool_call>" });
+      if (req.url.endsWith("/apply-template")) {
+        const on = body.chat_template_kwargs?.enable_thinking;
+        const text = body.messages.map((message) => message.content).join("\n");
+        return send({ prompt: leads ? `Reasoning effort is set to ${on ? "high" : "off"}.\n${text}` : `${text}\n${on ? "<think>" : "<think></think>"}` });
+      }
+      if (req.url.endsWith("/tokenize")) return send({ tokens: leads ? [248058] : [27, 14172, 62] });
+      if (req.url.endsWith("/chat/completions")) {
+        bodies.push(body);
+        return send({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: "Done." } }], usage: { prompt_tokens: 9, completion_tokens: 2 } });
+      }
+      res.writeHead(404).end();
+    });
+  });
+  await new Promise((resolve) => fake.listen(0, "127.0.0.1", resolve));
+  const at = (kind) => `http://127.0.0.1:${fake.address().port}/${kind}/v1`;
+  const read = [{ role: "system", content: "Narrate." }, { role: "user", content: "I open the door." }];
+  const tools = [{ type: "function", function: { name: "request_roll", description: "Roll.", parameters: { type: "object", properties: {} } } }];
+  const ask = async (kind, options) => {
+    await requestDmMessage(settings({ customBaseUrl: at(kind), customModel: `narrator-${kind}` }), read, { meta: { task: "turn" }, ...options });
+    return bodies.at(-1);
+  };
+  forgetContextWindows();
+  for (const kind of ["leads", "tail"]) await probeCustomContextWindow(at(kind), "", `narrator-${kind}`);
+
+  const thinks = await ask("leads", { tools, toolChoice: "auto", thinking: true });
+  assert.equal(thinks.chat_template_kwargs.enable_thinking, true);
+  assert.equal(thinks.reasoning_budget_tokens, undefined, "a call that thinks has no budget put on it");
+  assert.equal(thinks.logit_bias, undefined, "a call that may use a tool is not kept from one");
+  const tells = await ask("leads", { tools, toolChoice: "none", thinking: false });
+  assert.equal(tells.chat_template_kwargs.enable_thinking, true, "the prompt opens as the turn's other calls had it");
+  assert.equal(tells.reasoning_budget_tokens, 0, "and it does not think");
+  assert.deepEqual(tells.logit_bias, [[248058, false]], "a call told to use no tool cannot open one");
+  const bare = await ask("leads", { tools: [], toolChoice: "none", thinking: false });
+  assert.equal(bare.chat_template_kwargs.enable_thinking, false, "a call without tools shares no prompt with the turn");
+  assert.equal(bare.reasoning_budget_tokens, undefined);
+  assert.equal(bare.logit_bias, undefined);
+  const tail = await ask("tail", { tools, toolChoice: "none", thinking: false });
+  assert.equal(tail.chat_template_kwargs.enable_thinking, false, "a template whose prompt opens the same either way keeps its switch");
+  assert.equal(tail.reasoning_budget_tokens, undefined);
+  assert.equal(tail.logit_bias, undefined, "a tag of several tokens is not banned: they open other words too");
+  fake.close();
+  forgetContextWindows();
+  console.log("ok: a template that opens with the thinking switch gets one opening for the whole turn");
+}
+
 server.close();
 removeTempDir(dir);
 console.log("model-calls: all passed");

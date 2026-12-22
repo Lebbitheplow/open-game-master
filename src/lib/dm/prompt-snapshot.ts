@@ -32,6 +32,7 @@ import {
   turnSlotFor,
   withEntry,
   withoutFile,
+  type HelperHold,
   type SnapshotEntry,
 } from "@/lib/dm/prompt-snapshot-logic";
 import { endpointKind } from "@/lib/dm/sampling-logic";
@@ -64,6 +65,8 @@ type Narrator = {
   // What each slot was last sent as a first message, as far as the app
   // knows; null after a call that may have taken it.
   holds: Map<number, string | null>;
+  // The same for the slots that take everything else.
+  helpers: Map<number, HelperHold>;
   // The tables, in the order they first called.
   tables: string[];
   saving: Set<string>;
@@ -153,6 +156,7 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
     totalSlots: 1,
     checkedAt: 0,
     holds: new Map(),
+    helpers: new Map(),
     tables: [],
     saving: new Set(),
     restored: new Map(),
@@ -174,6 +178,7 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
   }
   if (!narrator.offered) {
     narrator.holds.clear();
+    narrator.helpers.clear();
     narrator.restored.clear();
   }
   narrator.checkedAt = Date.now();
@@ -373,10 +378,14 @@ export function slotForOtherCall(address: NarratorAddress, first: unknown, tools
       }
     }
   }
-  const helper = helperSlotFor(narrator.totalSlots);
+  const long = typeof first === "string" ? { key: promptHeadKey(address, first, tools), chars: first.length } : undefined;
+  const helper = helperSlotFor(narrator.totalSlots, long, narrator.helpers);
   if (helper === null) {
     narrator.holds.clear();
     return undefined;
+  }
+  if (long) {
+    narrator.helpers.set(helper, { key: long.key, at: Date.now() });
   }
   return helper;
 }

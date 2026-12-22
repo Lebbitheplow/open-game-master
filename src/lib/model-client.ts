@@ -36,6 +36,10 @@ import {
   readContextWindow,
   readRememberedWindows,
   readReasoningKnob,
+  CALL_OPENING_TAG,
+  THINKING_HEAD_MARK,
+  singleToken,
+  thinkingLeadsPrompt,
   readModelParams,
   rememberWindow,
   type RememberedWindow,
@@ -510,6 +514,7 @@ export function forgetContextWindows(): void {
   propsAnswered.clear();
   probeGeneration += 1;
   reasoningKnobs.clear();
+  templateFacts.clear();
   probedModelParams.clear();
   soleModelNames.clear();
 }
@@ -547,6 +552,50 @@ export function contextOverflowWindow(text: string): number | null {
 // How each probed model's template is told to think less (readReasoningKnob),
 // keyed like the windows above.
 const reasoningKnobs = new Map<string, "effort" | "switch" | null>();
+// What else a llama-server's template says of each probed model: whether it
+// writes that switch at the prompt's start (thinkingLeadsPrompt), and the one
+// token its tool calls open with, null when they open with none.
+type TemplateFacts = { thinkingLeads: boolean; callToken: number | null };
+const templateFacts = new Map<string, TemplateFacts>();
+
+// Asked once a probe: two short messages rendered with thinking on and off,
+// and the call's opening tag as a token. A server that will not say is taken
+// to have neither, and is called as before.
+async function askTemplateFacts(baseUrl: string, key: string, model: string, props: { chat_template?: unknown } | null): Promise<TemplateFacts> {
+  const root = normalizeBaseUrl(baseUrl);
+  const template = typeof props?.chat_template === "string" ? props.chat_template : "";
+  const ask = async (path: string, body: Record<string, unknown>): Promise<Record<string, unknown> | null> => {
+    try {
+      const response = await fetch(`${root}${path}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...(key ? { Authorization: `Bearer ${key}` } : {}) },
+        body: JSON.stringify({ model, ...body }),
+        signal: AbortSignal.timeout(2_000),
+        redirect: "error",
+      });
+      const read = response.ok ? await readBody(response, MAX_BACKEND_ERROR_BYTES) : null;
+      return read?.complete ? (JSON.parse(read.text) as Record<string, unknown>) : null;
+    } catch {
+      return null;
+    }
+  };
+  const render = async (thinking: boolean) =>
+    (
+      await ask("/apply-template", {
+        messages: [
+          { role: "system", content: THINKING_HEAD_MARK },
+          { role: "user", content: "Hello." },
+        ],
+        chat_template_kwargs: { enable_thinking: thinking },
+      })
+    )?.prompt;
+  const [on, off, opened] = await Promise.all([
+    template.includes("enable_thinking") ? render(true) : null,
+    template.includes("enable_thinking") ? render(false) : null,
+    template.includes(CALL_OPENING_TAG) ? ask("/tokenize", { content: CALL_OPENING_TAG, add_special: false, parse_special: true }) : null,
+  ]);
+  return { thinkingLeads: thinkingLeadsPrompt(on, off), callToken: singleToken(opened?.tokens) };
+}
 
 // What a backend taught us about a model, keyed like the windows above and
 // kept for the process: the route its tools run on when its 400 named one
@@ -625,6 +674,9 @@ export async function probeCustomContextWindow(
         propsAnswered.add(cacheKey);
       }
       reasoningKnobs.set(cacheKey, readReasoningKnob(props));
+      if (window) {
+        templateFacts.set(cacheKey, await askTemplateFacts(trimmedBase, key, model, props));
+      }
       if (window) {
         saveRememberedWindow(cacheKey, window);
       }
@@ -1349,6 +1401,8 @@ async function requestCustomMessageNow(
     allowLocalOnly: caps.allowLocalOnlySamplers,
     thinking: options.thinking,
   });
+  const facts = templateFacts.get(routeKey);
+  const steadyThinking = Boolean(tools?.length) && facts?.thinkingLeads === true;
   const requestPayload: Record<string, unknown> = viaResponses
     ? responsesPayload({
         model: resolvedModel,
@@ -1378,7 +1432,15 @@ async function requestCustomMessageNow(
         // it from config. Skipped on backends with no preset to override, where
         // 0 is already the default and reasoning models reject the field.
         ...(caps.sendZeroPresencePenalty ? { presence_penalty: 0 } : {}),
-        ...(caps.allowTemplateKwargs ? { chat_template_kwargs: { enable_thinking: options.thinking === true } } : {}),
+        // Where the template opens the prompt with the switch, every call that
+        // carries tools (a turn's calls, its rescue, the guard's rewrite)
+        // says it the same way, so the prompt the server read holds; one that
+        // wants no thought is given a budget of none, which closes it at once.
+        ...(caps.allowTemplateKwargs
+          ? steadyThinking
+            ? { chat_template_kwargs: { enable_thinking: true }, ...(options.thinking === true ? {} : { reasoning_budget_tokens: 0 }) }
+            : { chat_template_kwargs: { enable_thinking: options.thinking === true } }
+          : {}),
         // The last chunk of a stream carries the token counts only when
         // asked (OpenAI, llama-server, vLLM, LM Studio and OpenRouter all
         // honour it); a backend that rejects the field names it in its 400
@@ -1417,6 +1479,13 @@ async function requestCustomMessageNow(
       reasoningKnobs.get(routeKey) === "effort"
     ) {
       requestPayload.reasoning_effort = options.reasoningEffort;
+    }
+    // A call that may only narrate keeps the tools in its prompt, so the
+    // server's reading of them holds, and a model that wants one more writes
+    // the call into the story: the turn is then asked again. Where the tag is
+    // one token of the model's own, it is not offered that token.
+    if (toolChoice === "none" && tools?.length && facts?.callToken != null) {
+      requestPayload.logit_bias = [[facts.callToken, false]];
     }
     if (options.slot !== undefined) {
       requestPayload.id_slot = options.slot;

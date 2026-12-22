@@ -69,7 +69,9 @@ async function exercise({input, language="german", rolls=0, prefix, kind="say", 
     }
     if(!allowLook) {
       assert.ok(!dm.content.includes("greift nach") && !chunks.some(c=>c.includes("greift nach")), "unasked PC narration never appears, even in a streamed draft");
-      assert.ok(!model.requests.some(r=>r.tools?.length));
+      // A local narrator may be shown the turn's list, so it keeps the prompt
+      // it has read; it is told to call nothing, and the roll above went unmade.
+      assert.ok(!model.requests.some(r=>r.tools?.length && r.tool_choice!=="none"));
     }
   } finally { stop(); world.close(); }
 }

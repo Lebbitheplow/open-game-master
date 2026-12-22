@@ -1988,10 +1988,18 @@ async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question:
     : party
     ? `Answer the player's request for advice in ${language}, using only these companions' own spoken opinions, in this order: ${JSON.stringify(advisers)}. Use each voice as a personality cue, never as evidence about this scene. The companions can weigh different priorities and disagree. A previousReply is only there to avoid repeating an earlier line, not as evidence. When the player gives alternatives, choose or compare them before adding a reason. Give a new, specific reason rather than repeating the same priority. If the question presumes clues but gives none, say you do not know which and suggest one way to find out. Every line is advice in terms of what the party could or should do, not an announcement of what the speaker starts doing. One short line per companion, speaking directly in the first person, as in a conversation. Do not write names or report what a companion might say. Suggestions or possibilities only. Use only what the player's line says, do not claim new facts or what already happened, and admit uncertainty. If a clue, object, or risk was not specified, suggest how to check instead of claiming it exists or what it means. Do not speak for any other character or the Game Master. Do not perform or narrate any action, check, spell, or movement. Return only a JSON array of strings. The question: ${JSON.stringify(question.question)}`
     : `Answer this as ${JSON.stringify(question.speaker.name)} in the table language, speech only. This is a question, not an action. Do not narrate a player character doing, thinking, or saying anything. No checks, saving throws, actions, spells, or movement. Say what this NPC already knows and admit uncertainty. Return only {"answer":"the NPC’s words"}, with no attribution line or other narration. The question: ${JSON.stringify(question.question)}`;
+  // An answer from the turn's whole prompt keeps the tools its narrator read
+  // it with, none of which it may call (proseOnlyTools): without them a local
+  // narrator reads the prompt again, here and on the next turn.
+  const tuning = dmTurnTuning(campaign);
+  const heldTools =
+    !party && narratorKeepsPromptStart(campaign.settings) && tuning.toolProfile !== "compact"
+      ? dmTurnTools(campaign, false, campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools)
+      : [];
   const reply = await requestDmMessage(campaign.settings, [...(party ? [] : turn.conversation), {
     role: "user", content: prompt,
-  }], { ...turnCallOptions(campaign, turn, "turn"), tools: [], toolChoice: "none", thinking: false });
-  noteTurnCall(turn, "turn", [], reply);
+  }], { ...turnCallOptions(campaign, turn, "turn"), tools: heldTools, toolChoice: "none", thinking: false });
+  noteTurnCall(turn, "turn", heldTools, reply);
   assertJobLive();
   turn.callIndex += 1;
   const raw = typeof reply.message?.content === "string" && !reply.error ? stripReasoningArtifacts(reply.message.content) : "";
@@ -5330,6 +5338,8 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
   const owed = unanswered()
     .map((whisper) => `- ${whisper.characterName}: "${whisper.content}"`)
     .join("\n");
+  const turnTools = narratorKeepsPromptStart(campaign.settings) ? proseOnlyTools(turn.id) : [];
+  const whisperTools = turnTools.length ? turnTools : [sendWhisperTool];
   const backstop = await requestDmMessage(
     campaign.settings,
     [
@@ -5340,7 +5350,10 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
       },
     ],
     {
-      tools: [sendWhisperTool],
+      // Only a whisper is read out of the reply, below; the turn's own list
+      // goes along where the narrator holds it (proseOnlyTools), since one
+      // tool in its place has the whole prompt read again.
+      tools: whisperTools,
       toolChoice: "auto",
       thinking: true,
       // The program that ran the turn answers it, and one started here is
@@ -5349,7 +5362,7 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
       ...turnCallOptions(campaign, turn, "whisper_backstop"),
     },
   );
-  noteTurnCall(turn, "whisper_backstop", [sendWhisperTool], backstop);
+  noteTurnCall(turn, "whisper_backstop", whisperTools, backstop);
   const { message } = backstop;
   const xmlSalvage = salvageXmlToolCalls(extractReplyText(message?.content));
   const writtenSalvage = salvageWrittenCalls(xmlSalvage.text, [sendWhisperTool]);

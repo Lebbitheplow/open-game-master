@@ -35,7 +35,23 @@ await test("A table's turns take one slot and everything else the server's last;
   assert.equal(turnSlotFor(1, 0), 0);
   assert.equal(helperSlotFor(1), null);
   assert.deepEqual([turnSlotFor(2, 0), turnSlotFor(2, 1), helperSlotFor(2)], [0, 0, 1]);
-  assert.deepEqual([turnSlotFor(4, 0), turnSlotFor(4, 1), turnSlotFor(4, 2), turnSlotFor(4, 3), helperSlotFor(4)], [0, 1, 2, 0, 3]);
+  assert.deepEqual([turnSlotFor(3, 0), turnSlotFor(3, 1), turnSlotFor(3, 2), helperSlotFor(3)], [0, 1, 0, 2]);
+  assert.deepEqual([turnSlotFor(4, 0), turnSlotFor(4, 1), turnSlotFor(4, 2), helperSlotFor(4)], [0, 1, 0, 3]);
+});
+
+await test("With slots to spare each reader's instructions keep a slot of their own, and a short call takes the last.", () => {
+  const long = (key) => ({ key, chars: 9_000 });
+  const holds = new Map();
+  assert.equal(helperSlotFor(6, long("claims"), holds), 2);
+  holds.set(2, { key: "claims", at: 1 });
+  assert.equal(helperSlotFor(6, long("items"), holds), 3, "the item reader took the claims reader's slot");
+  holds.set(3, { key: "items", at: 2 });
+  assert.equal(helperSlotFor(6, long("speakers"), holds), 4);
+  holds.set(4, { key: "speakers", at: 3 });
+  assert.equal(helperSlotFor(6, long("claims"), holds), 2, "a reader is sent back to the slot that holds its instructions");
+  assert.equal(helperSlotFor(6, { key: "parting", chars: 1_500 }, holds), 5, "a short call takes the last slot");
+  assert.equal(helperSlotFor(6, long("fourth"), holds), 2, "with every slot held, the one used longest ago");
+  assert.equal(helperSlotFor(2, long("claims"), new Map()), 1);
 });
 
 await test("A first message is saved to the file that holds it, else an unused name, else the one used longest ago; one entry per file and per first message.", () => {
