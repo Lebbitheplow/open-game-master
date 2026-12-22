@@ -137,6 +137,23 @@ await test("A bundle written before realms imports as it always did: one map, ev
   assert.equal(home.terrain, bundle.overworld.terrain, "the old bundle's map is the home map");
 });
 
+// Issue 1502. The importer held terrain to the six letters the region map
+// had, and quietly dropped a map holding anything else, so a workshop's snow
+// and desert would have arrived as a missing map.
+await test("A region painted with snow and desert arrives with its snow and desert.", () => {
+  const wintry = JSON.parse(text);
+  const isles = wintry.realms.find((realm) => realm.ref === isle.id);
+  isles.map.terrain = isles.map.terrain.replace(/p/g, "i").replace(/f/g, "d");
+  wintry.overworld.terrain = wintry.overworld.terrain.replace(/h/g, "i");
+  assert.match(isles.map.terrain, /i/);
+  const read = readBundle(JSON.stringify(wintry));
+  assert.ok(!("error" in read), read.error);
+  const result = importWorkshopBundle(owner, read.bundle);
+  assert.ok("workshopId" in result, result.error);
+  assert.equal(getOverworld(result.workshopId, isle.id).terrain, isles.map.terrain, "the isle's map kept its snow and desert");
+  assert.equal(getOverworld(result.workshopId).terrain, wintry.overworld.terrain, "the home map kept its snow");
+});
+
 await test("Leaving the region maps out keeps the realms the places lie in, without their maps.", () => {
   const picked = pickBundleKinds(bundle, ["locations", "lore"]);
   assert.equal(picked.overworld, null);

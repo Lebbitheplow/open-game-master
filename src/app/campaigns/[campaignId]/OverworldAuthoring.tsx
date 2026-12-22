@@ -208,13 +208,13 @@ export function OverworldAuthoring({
 
           {(Object.keys(OVERWORLD_PARAM_LABELS) as Array<keyof OverworldParams>).map((key) => (
             <label key={key} className="flex items-center gap-2 text-[11px] text-stone-500">
-              <span className="w-20 shrink-0">{OVERWORLD_PARAM_LABELS[key]}</span>
+              <span className="w-20 shrink-0">{t(OVERWORLD_PARAM_LABELS[key])}</span>
               <Slider
                 min={0}
                 max={100}
                 value={Math.round(params[key] * 100)}
                 onChange={(next) => setParams({ ...params, [key]: next / 100 })}
-                label={OVERWORLD_PARAM_LABELS[key]}
+                label={t(OVERWORLD_PARAM_LABELS[key])}
                 bubble={(percent) => `${percent}%`}
                 className="min-w-0 flex-1"
               />

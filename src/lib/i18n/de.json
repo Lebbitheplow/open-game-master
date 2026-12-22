@@ -12895,7 +12895,13 @@
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name} hat in diesem Zug mit der Bonusaktion einen Zauber gewirkt, also ist der einzige andere mögliche Zauber ein Zaubertrick mit einer Aktion Zauberzeit. {spell} wartet auf einen anderen Zug.",
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name} hat in diesem Zug mit der Bonusaktion einen Zauber gewirkt, also ist der einzige andere mögliche Zauber darin ein Zaubertrick mit einer Aktion Zauberzeit; {spell} im eigenen Zug ist keiner.",
     "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name} hat die Bonusaktion in diesem Zug schon genutzt; {spell} zu wirken braucht eine.",
-    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} hat die Aktion in diesem Zug schon genutzt; {spell} zu wirken braucht eine. Zusätzlicher Angriff gibt mehr Waffenangriffe, kein zweites Wirken."
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} hat die Aktion in diesem Zug schon genutzt; {spell} zu wirken braucht eine. Zusätzlicher Angriff gibt mehr Waffenangriffe, kein zweites Wirken.",
+    "Snow": "Schnee",
+    "Sea level": "Meeresspiegel",
+    "Forests": "Wälder",
+    "Aridity": "Trockenheit",
+    "Coastline": "Küstenlinie",
+    "Cold": "Kälte"
   },
   "contexts": {
     "Surface": {

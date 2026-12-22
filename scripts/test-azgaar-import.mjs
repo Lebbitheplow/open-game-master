@@ -90,6 +90,13 @@ test("a cell's height and biome pick its tile", () => {
   assert.equal(tileForCell(30, 12), "s");
   assert.equal(tileForCell(30, 6), "f");
   assert.equal(tileForCell(30, 4), "p");
+  // Issue 1502: hot and cold desert, tundra, and glacier even on the heights.
+  assert.equal(tileForCell(30, 1), "d");
+  assert.equal(tileForCell(30, 2), "d");
+  assert.equal(tileForCell(30, 10), "i");
+  assert.equal(tileForCell(55, 11), "i");
+  assert.equal(tileForCell(85, 11), "m");
+  assert.equal(tileForCell(55, 10), "h");
 });
 
 test("cells become tiles by nearest centroid at the size asked for", () => {

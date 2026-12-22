@@ -21352,7 +21352,13 @@
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name} наложил заклинание бонусным действием в этот ход, поэтому единственное другое доступное заклинание это заговор со временем накладывания в одно действие. {spell} ждёт другого хода.",
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name} наложил заклинание бонусным действием в этот ход, поэтому единственное другое заклинание в этот ход это заговор со временем накладывания в одно действие; {spell} в свой собственный ход таким не является.",
     "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name} уже использует бонусное действие в этот ход; для заклинания {spell} оно нужно.",
-    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} уже использует действие в этот ход; для заклинания {spell} оно нужно. Дополнительная атака даёт больше атак оружием, а не второе заклинание."
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} уже использует действие в этот ход; для заклинания {spell} оно нужно. Дополнительная атака даёт больше атак оружием, а не второе заклинание.",
+    "Snow": "Снег",
+    "Sea level": "Уровень моря",
+    "Forests": "Леса",
+    "Aridity": "Засушливость",
+    "Coastline": "Береговая линия",
+    "Cold": "Холод"
   },
   "contexts": {
     "Home": {

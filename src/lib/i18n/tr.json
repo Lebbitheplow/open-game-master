@@ -13175,7 +13175,13 @@
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name} bu tur bonus eylemiyle bir büyü yaptı, bu yüzden yapabileceği tek diğer büyü, büyü süresi bir eylem olan bir hiledir. {spell} başka bir turu bekler.",
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name} bu tur bonus eylemiyle bir büyü yaptı, bu yüzden bu turda yapabileceği tek diğer büyü, büyü süresi bir eylem olan bir hiledir; kendi turunda {spell} böyle değildir.",
     "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name} bu tur bonus eylemini zaten kullandı; {spell} yapmak bir tane gerektirir.",
-    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} bu tur eylemini zaten kullandı; {spell} yapmak bir tane gerektirir. Ekstra Saldırı daha fazla silah saldırısı verir, ikinci bir büyü değil."
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} bu tur eylemini zaten kullandı; {spell} yapmak bir tane gerektirir. Ekstra Saldırı daha fazla silah saldırısı verir, ikinci bir büyü değil.",
+    "Snow": "Kar",
+    "Sea level": "Deniz seviyesi",
+    "Forests": "Ormanlar",
+    "Aridity": "Kuraklık",
+    "Coastline": "Kıyı şeridi",
+    "Cold": "Soğuk"
   },
   "contexts": {
     "Surface": {

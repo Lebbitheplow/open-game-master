@@ -12901,7 +12901,13 @@
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name}本回合已用附赠动作施放了一个法术，因此唯一能施放的另一个法术是施法时间为一个动作的戏法。{spell}需等到其他回合。",
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name}本回合已用附赠动作施放了一个法术，因此本回合唯一能施放的另一个法术是施法时间为一个动作的戏法；在自己回合施放的{spell}不属于此类。",
     "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name}本回合已用过附赠动作；施放{spell}需要一个附赠动作。",
-    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name}本回合已用过动作；施放{spell}需要一个动作。额外攻击提供更多武器攻击，而不是第二次施法。"
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name}本回合已用过动作；施放{spell}需要一个动作。额外攻击提供更多武器攻击，而不是第二次施法。",
+    "Snow": "雪原",
+    "Sea level": "海平面",
+    "Forests": "森林",
+    "Aridity": "干旱度",
+    "Coastline": "海岸线",
+    "Cold": "寒冷"
   },
   "contexts": {
     "Surface": {

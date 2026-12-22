@@ -14,7 +14,7 @@ import {
 //
 // The overworld is seeded value noise, so a sentence cannot become terrain
 // directly: there is no place in the generator for "a chain of islands off a
-// storm coast" to go. What a sentence CAN become is the five dials the
+// storm coast" to go. What a sentence CAN become is the six dials the
 // classifier reads (src/lib/overworld/logic.ts) plus a list of names, and
 // that is what this asks for. The DM then rerolls seeds against those dials
 // until the coastline falls somewhere they like, which is the honest version
@@ -22,8 +22,8 @@ import {
 
 const SYSTEM = [
   "You turn a description of a fantasy region into generator settings for a tile map.",
-  'Return STRICT JSON only, no code fences, shaped: {"params": {"seaLevel": number, "mountains": number, "forests": number, "aridity": number, "coastline": number}, "places": [{"name": string, "blurb": string}], "note": string}.',
-  "Every parameter is 0 to 1, where 0.5 is ordinary. seaLevel raises the water. mountains raises the peaks. forests spreads woodland. aridity dries the land out, thinning forests and swamps. coastline pulls the shore further inland.",
+  'Return STRICT JSON only, no code fences, shaped: {"params": {"seaLevel": number, "mountains": number, "forests": number, "aridity": number, "coastline": number, "cold": number}, "places": [{"name": string, "blurb": string}], "note": string}.',
+  "Every parameter is 0 to 1, where 0.5 is ordinary. seaLevel raises the water. mountains raises the peaks. forests spreads woodland. aridity dries the land out, thinning forests and swamps, and above 0.5 turns the driest ground to desert. coastline pulls the shore further inland. cold above 0.5 lays snow from the north and the high ground down; leave it at 0.5 for a region with no snow.",
   "places lists up to six settlements or landmarks the description implies, each with a blurb under 20 words. Invent nothing the description does not suggest; an empty list is a fine answer.",
   "note is one short clause naming the kind of region you built.",
 ].join(" ");

@@ -12895,7 +12895,13 @@
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name} ha lanzado un conjuro con su acción adicional este turno, así que el único otro conjuro que puede lanzar es un truco con un tiempo de lanzamiento de una acción. {spell} espera a otro turno.",
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name} ha lanzado un conjuro con su acción adicional este turno, así que el único otro conjuro que puede lanzar en él es un truco con un tiempo de lanzamiento de una acción; {spell} en su propio turno no lo es.",
     "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name} ya ha usado su acción adicional este turno; lanzar {spell} necesita una.",
-    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} ya ha usado su acción este turno; lanzar {spell} necesita una. Ataque adicional da más ataques con arma, no un segundo lanzamiento."
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} ya ha usado su acción este turno; lanzar {spell} necesita una. Ataque adicional da más ataques con arma, no un segundo lanzamiento.",
+    "Snow": "Nieve",
+    "Sea level": "Nivel del mar",
+    "Forests": "Bosques",
+    "Aridity": "Aridez",
+    "Coastline": "Costa",
+    "Cold": "Frío"
   },
   "contexts": {
     "Surface": {

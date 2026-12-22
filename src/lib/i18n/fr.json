@@ -12895,7 +12895,13 @@
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name} a lancé un sort par une action bonus ce tour-ci : le seul autre sort possible est un sort mineur dont le temps d’incantation est d’une action. {spell} attendra un autre tour.",
     "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name} a lancé un sort par une action bonus ce tour-ci : le seul autre sort possible pendant ce tour est un sort mineur dont le temps d’incantation est d’une action. {spell}, lancé par une réaction, n’en est pas un.",
     "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name} a déjà utilisé son action bonus ce tour-ci ; lancer {spell} nécessite une action bonus.",
-    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} a déjà utilisé son action ce tour-ci ; lancer {spell} nécessite une action. Attaque supplémentaire donne des attaques supplémentaires avec une arme, pas un second sort."
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} a déjà utilisé son action ce tour-ci ; lancer {spell} nécessite une action. Attaque supplémentaire donne des attaques supplémentaires avec une arme, pas un second sort.",
+    "Snow": "Neige",
+    "Sea level": "Niveau de la mer",
+    "Forests": "Forêts",
+    "Aridity": "Aridité",
+    "Coastline": "Littoral",
+    "Cold": "Froid"
   },
   "contexts": {
     "Surface": {

@@ -231,7 +231,7 @@ export function TileLegend({ skin }: { skin: Record<OverworldTile, TileSkin> }) 
           <span className="inline-block size-3 rounded-sm border border-black/30" style={{ backgroundColor: skin[tile].fill }} />
           {/* A genre's own skin names its tiles (Black water, Moors); the
               default skin's words are the interface's to translate. */}
-          {skin[tile] === DEFAULT_SKIN[tile] ? ({ "w": t("Water"), "p": t("Plains"), "f": t("Forest"), "h": t("Hills"), "m": t("Mountains"), "s": t("Swamp") } as Record<string, string>)[tile] ?? String(tile) : skin[tile].label}
+          {skin[tile] === DEFAULT_SKIN[tile] ? ({ "w": t("Water"), "p": t("Plains"), "f": t("Forest"), "h": t("Hills"), "m": t("Mountains"), "s": t("Swamp"), "i": t("Snow"), "d": t("Desert") } as Record<string, string>)[tile] ?? String(tile) : skin[tile].label}
         </span>
       ))}
     </div>
