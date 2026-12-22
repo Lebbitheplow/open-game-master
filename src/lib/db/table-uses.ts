@@ -7,7 +7,7 @@ import { SPECIES_SPEED_KEY, type EffectOwner, type FeatureEffectEntry } from "@/
 import { poolOptionFeatureName, readPoolDef } from "@/lib/srd/workshop-pools";
 import { speciesSpeedEffects, variantSpeedEffects } from "@/lib/homebrew/species-speeds";
 import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
-import type { FeatureActionEntry } from "@/lib/srd/workshop-actions";
+import type { FeatureActionEntry } from "@/lib/srd/workshop-action-table";
 
 // The workshop features with limited uses a table plays with, by the
 // feature's lower-case name, each with the entry it belongs to

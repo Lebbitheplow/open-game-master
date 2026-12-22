@@ -1,6 +1,7 @@
 import { textKey } from "@/lib/language/text-logic";
 import { readFeatureActions, type FeatureAction } from "@/lib/srd/feature-actions";
 import { heldEntries, type EffectHolder, type EffectOwner } from "@/lib/srd/workshop-effects";
+import { featureActionTableOf as tableOf } from "@/lib/srd/workshop-action-table";
 
 // The workshop features' actions a character holds (src/lib/srd/
 // feature-actions.ts): the table's species traits, class and subclass
@@ -11,26 +12,6 @@ import { heldEntries, type EffectHolder, type EffectOwner } from "@/lib/srd/work
 // entries (src/lib/db/table-uses.ts, registered by src/lib/db/core.ts); the
 // browser is handed the same in the campaign snapshot (`featureActions`).
 // Pure and client-safe.
-
-export type FeatureActionEntry = { owner: EffectOwner; feature: string; actions: FeatureAction[] };
-// By the feature's name key (textKey).
-export type FeatureActionTable = ReadonlyMap<string, readonly FeatureActionEntry[]>;
-
-let actionsReader: ((campaignId: string) => FeatureActionTable) | null = null;
-const browserTables = new Map<string, FeatureActionTable>();
-
-export function registerFeatureActionReader(reader: (campaignId: string) => FeatureActionTable): void {
-  actionsReader = reader;
-}
-
-// The snapshot's table, as the route sends it: a plain object by name key.
-export function registerBrowserFeatureActions(table: Record<string, FeatureActionEntry[]> | null | undefined, campaignId: string): void {
-  browserTables.set(campaignId, new Map(Object.entries(table ?? {})));
-}
-
-function tableOf(campaignId: string): FeatureActionTable | null {
-  return browserTables.get(campaignId) ?? actionsReader?.(campaignId) ?? null;
-}
 
 export type ActionHolder = EffectHolder & {
   equipment?: ReadonlyArray<{
