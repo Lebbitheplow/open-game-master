@@ -13,6 +13,11 @@ const index = z.number().int().min(0).nullable().default(null);
 export const bundleClueSchema = z.object({
   // The "Something hidden" card it reveals, as an index into `storyboard`.
   revelation: index,
+  // Or the WorldForge secret it reveals, by the secret's own id: the
+  // bundle's `world` document carries its secrets under the ids they had.
+  // Absent for a clue on a card, and in bundles from before secrets took
+  // clues.
+  secret: z.string().trim().max(80).optional(),
   text: z.string().trim().min(1).max(CLUE_TEXT_MAX),
   // A person, place or faction by its index; an item by its name alone,
   // since the items are the author's shelf rather than the workshop's rows.

@@ -4,7 +4,7 @@ import { beatOrigins, insertBeat, listBeats } from "@/lib/db/workshop-beats";
 import { chaptersOf, commonChoices, storyboardInventory } from "@/lib/db/workshop-common";
 import { boardGraph, brokenLinks, checkBeat, linksWithin, suggestTopics } from "@/lib/workshop/board";
 import { compileBoard, summarizeCompile } from "@/lib/workshop/board-compile";
-import { listStoryClues } from "@/lib/db/story-clues";
+import { listRevelations, listStoryClues } from "@/lib/db/story-clues";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,7 +35,7 @@ export async function GET(
   const beats = listBeats(campaignId);
   const { inventory, common } = storyboardInventory(context.campaign);
   const clues = listStoryClues(campaignId);
-  const compiled = compileBoard(beats, clues);
+  const compiled = compileBoard(beats, clues, new Set(listRevelations(campaignId).map((revelation) => revelation.id)));
   // Links a card holds that no longer resolve, by card, so the board can
   // say "missing" instead of drawing a card with nothing picked.
   const broken = Object.fromEntries(

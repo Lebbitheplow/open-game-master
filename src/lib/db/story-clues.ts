@@ -2,6 +2,7 @@ import { textKey } from "@/lib/language/text-logic";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { listBeats } from "@/lib/db/workshop-beats";
 import { listPrepCards } from "@/lib/db/prep-cards";
+import { forgetWorldSecret, getWorldDoc, hasWorldDoc, worldDocSavedAt } from "@/lib/db/world-forge";
 import { MAX_CLUES, normalizeClueTarget, type Clue, type ClueDraft } from "@/lib/story/clues-logic";
 
 // Secrets and clues, stored. What a clue accepts and what the board warns
@@ -120,12 +121,16 @@ export function deleteStoryClue(campaignId: string, clueId: string): boolean {
 
 export type Revelation = {
   // The storyboard card id: a hidden card on this campaign's own board, or
-  // the source card an imported prep card keeps.
+  // the source card an imported prep card keeps. For a WorldForge secret,
+  // the secret's own id.
   id: string;
   title: string;
   body: string;
   learnedAt: string | null;
   learnedHow: string;
+  // Where its words live and are edited: the Storyboard, a card kept from a
+  // workshop import, or the world's WorldForge.
+  source: "board" | "import" | "world";
 };
 
 type LearnedRow = { revelation_id: string; title: string; learned_how: string; learned_at: string };
@@ -138,23 +143,38 @@ export function learnedRevelations(campaignId: string): Map<string, LearnedRow> 
 }
 
 // Every revelation a campaign or workshop holds: the hidden cards on its own
-// board, then the hidden cards a workshop import kept as prep cards. A card
-// on both (a board imported into itself) is listed once.
+// board, then the hidden cards a workshop import kept as prep cards, then
+// the secrets of its WorldForge. A card on both (a board imported into
+// itself) is listed once.
+//
+// A WorldForge secret (src/lib/worldforge/model.ts Secret) is the same idea
+// as a hidden card, written in the world's own tool with whom it is about
+// and who keeps it. It is listed here rather than typed a second time on the
+// board: clues hang on it by its id, and "the party knows" is one answer,
+// its own switch or a mark of play (src/lib/db/world-forge.ts
+// withPlayLearned).
 export function listRevelations(campaignId: string): Revelation[] {
   const learned = learnedRevelations(campaignId);
   const seen = new Set<string>();
   const out: Revelation[] = [];
-  const add = (id: string, title: string, body: string) => {
+  const add = (id: string, title: string, body: string, source: Revelation["source"], known: string | null = null) => {
     if (seen.has(id)) return;
     seen.add(id);
     const row = learned.get(id);
-    out.push({ id, title, body, learnedAt: row?.learned_at ?? null, learnedHow: row?.learned_how ?? "" });
+    out.push({ id, title, body, learnedAt: row?.learned_at ?? known, learnedHow: row?.learned_how ?? "", source });
   };
   for (const beat of listBeats(campaignId)) {
-    if (beat.kind === "secret") add(beat.id, beat.title, beat.body);
+    if (beat.kind === "secret") add(beat.id, beat.title, beat.body, "board");
   }
   for (const card of listPrepCards(campaignId)) {
-    if (card.kind === "secret") add(card.cardId, card.title, card.body);
+    if (card.kind === "secret") add(card.cardId, card.title, card.body, "import");
+  }
+  if (hasWorldDoc(campaignId)) {
+    const secrets = getWorldDoc(campaignId).secrets;
+    const savedAt = secrets.some((secret) => secret.partyKnows && !secret.revealedAt) ? worldDocSavedAt(campaignId) : null;
+    for (const secret of secrets) {
+      add(secret.id, secret.title, secret.notes, "world", secret.partyKnows ? secret.revealedAt ?? savedAt : null);
+    }
   }
   return out;
 }
@@ -163,6 +183,10 @@ export function setRevelationLearned(campaignId: string, revelation: Pick<Revela
   const db = getDatabase();
   if (how === null) {
     db.prepare(`DELETE FROM story_learned WHERE campaign_id = ? AND revelation_id = ?`).run(campaignId, revelation.id);
+    // A WorldForge secret's own switch goes off with the mark. Only the GM's
+    // panel takes a mark back, never a turn, so the document is not written
+    // from inside one.
+    forgetWorldSecret(campaignId, revelation.id);
     return;
   }
   db.prepare(

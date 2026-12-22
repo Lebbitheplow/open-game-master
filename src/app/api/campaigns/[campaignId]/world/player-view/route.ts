@@ -4,7 +4,7 @@ import { listLocations } from "@/lib/db/locations";
 import { listLoreEntries } from "@/lib/db/lore";
 import { listNpcs } from "@/lib/db/npcs";
 import { ordinaryPlayerAtlas } from "@/lib/db/party-atlas";
-import { getWorldDoc } from "@/lib/db/world-forge";
+import { getWorldDoc, withPlayLearned } from "@/lib/db/world-forge";
 import { playerWorld } from "@/lib/worldforge/player-view-logic";
 
 export const runtime = "nodejs";
@@ -20,7 +20,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cam
   if (isErrorResponse(context)) {
     return context;
   }
-  const doc = getWorldDoc(campaignId);
+  // A secret worked out in play is one the party knows, as everywhere else.
+  const doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
   return Response.json(
     playerWorld({
       lore: listLoreEntries(campaignId),

@@ -58,8 +58,9 @@ export type RevelationView = {
   delivered: number;
   scenes: number;
   neededBy: string[];
-  // On this board, or kept from a workshop import (its arrows stayed there).
-  source: "board" | "import";
+  // On this board, kept from a workshop import (its arrows stayed there), or
+  // a secret of the world's WorldForge, whose words are edited there.
+  source: "board" | "import" | "world";
 };
 
 export type CluePayload = {
@@ -85,7 +86,7 @@ export function cluePayload(campaign: Pick<Campaign, "id" | "ownerUserId" | "kin
       delivered: own.filter((clue) => clue.deliveredAt).length,
       scenes: check?.scenes ?? 0,
       neededBy: check?.neededBy ?? [],
-      source: check ? "board" : "import",
+      source: revelation.source === "world" ? "world" : check ? "board" : "import",
     };
   });
   // The board's warnings, plus an orphan check against every revelation the

@@ -12,7 +12,7 @@ import { addPlannedEvents } from "@/lib/dm/arc-logic";
 import { tableNote } from "@/lib/dm/between-io";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
-import { findNamed } from "@/lib/language/text-logic";
+import { findNamed, textKey } from "@/lib/language/text-logic";
 import { clockPlaceFaction, dawnTicks, moveClock, type ClockMover, type StoryClock } from "@/lib/story/clocks-logic";
 import { changePlace } from "@/lib/world/place-changes";
 import type { Clue } from "@/lib/story/clues-logic";
@@ -154,6 +154,11 @@ function revelationById(campaignId: string, id: string): Revelation | null {
   return listRevelations(campaignId).find((revelation) => revelation.id === id) ?? null;
 }
 
+// The other revelations that say the same thing by the same whole title.
+function sameSecret(revelations: Revelation[], revelation: Revelation): Revelation[] {
+  return revelations.filter((entry) => entry.id !== revelation.id && textKey(entry.title) === textKey(revelation.title));
+}
+
 export function deliverClue(campaign: Campaign, clueId: string, how: string): Clue | ToolError {
   const clue = getStoryClue(campaign.id, clueId);
   if (!clue) {
@@ -197,6 +202,12 @@ export function learnRevelation(campaign: Campaign, ref: string, how: string): R
     return { error: `The party already knows "${revelation.title}".`, refused: "rules" };
   }
   setRevelationLearned(campaign.id, revelation, how);
+  // The same secret written twice, as a hidden card and in WorldForge, is
+  // one thing the party now knows: both are marked, so neither goes on
+  // being told to the storyteller as unlearned.
+  for (const twin of sameSecret(revelations, revelation)) {
+    if (!twin.learnedAt) setRevelationLearned(campaign.id, twin, how);
+  }
   tableNote(campaign, `Pieced together: ${revelation.title}`, "cue-bell");
   announceClues(campaign.id);
   return { ...revelation, learnedAt: new Date().toISOString(), learnedHow: how };
@@ -208,6 +219,9 @@ export function forgetRevelation(campaign: Campaign, id: string): ToolError | nu
     return { error: "That secret is not in this campaign.", retry: true };
   }
   setRevelationLearned(campaign.id, revelation, null);
+  for (const twin of sameSecret(listRevelations(campaign.id), revelation)) {
+    setRevelationLearned(campaign.id, twin, null);
+  }
   announceClues(campaign.id);
   return null;
 }
