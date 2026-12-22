@@ -51,6 +51,7 @@
     "lib/workshop/pool-starters.ts#re-word": [["english-source",3,"options.json's own prerequisite words (level N, a cantrip, a pact boon)"]],
     "lib/workshop/pool-starters.ts#str-list": [["english-source",2,"the SRD 5.1 eldritch invocations and metamagic a starter copies, by their SRD names"]],
     "app/workshop/homebrew/SpeedFields.tsx#str-eq": [["key",1,"a speed of \"walk\", ODM's own stored token"]],
+    "app/workshop/world/ForgeInterview.tsx#str-eq": [["key",1,"the Enter key's name"]],
     "app/workshop/homebrew/ChoiceOptionList.tsx#str-eq": [["key",2,"arrow key names"]],
     "lib/db/homebrew.ts#str-eq": [["key",2,"homebrew kinds"],["key",1,"a campaign row's kind (playtest), a fixed column value"]],
     "lib/db/workshop-class-sync.ts#str-eq": [["key",2,"homebrew kinds"]],

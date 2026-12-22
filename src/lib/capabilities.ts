@@ -724,6 +724,10 @@ export const SERVER_FEATURES = {
   // the pick, and faction_note's place fields in the console. An older host
   // reads none of them, so the "Who did it" picks stay hidden there.
   placeCredit: true,
+  // The forge's interview (src/lib/worldforge/interview.ts): the `interview`
+  // and `forge_interview` tools of /world/ai. An older host answers them
+  // with a 400, so the forge shows only its notes box there.
+  forgeInterview: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
