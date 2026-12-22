@@ -205,7 +205,7 @@ export function EntryAdjustPanel({
                     options={AREA_SHAPES.map((shape) => ({ value: shape, label: capital(SHAPE_WORDS[shape](t)) }))}
                     className="min-w-0 flex-1"
                   />
-                  <NumberStepper label={t("Size in feet")} value={shown.feet} min={5} max={300} step={5} onChange={(feet) => put({ area: feet === area.feet && shown.shape === area.shape ? undefined : { shape: shown.shape, feet } })} suffix={t("ft")} />
+                  <NumberStepper distance label={t("Size in feet")} value={shown.feet} min={5} max={300} step={5} onChange={(feet) => put({ area: feet === area.feet && shown.shape === area.shape ? undefined : { shape: shown.shape, feet } })} suffix={t("ft")} />
                 </div>
               </Field>
             ) : null}

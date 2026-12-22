@@ -1,5 +1,10 @@
 {
   "messages": {
+    "{feet} ft dragging": "{feet} фт волоком",
+    "out of reach": "вне досягаемости",
+    "{feet} ft jump": "прыжок {feet} фт",
+    "{feet} ft around you": "{feet} фт вокруг тебя",
+    "{feet}-ft {shape}": "{shape}, {feet} фт",
     "The GM ran into a problem: {reason}": "У Мастера возникла проблема: {reason}",
     "GM halted, context preserved": "Мастер остановлен, ход сохранён",
     "Retry the turn": "Повторить ход",

@@ -106,6 +106,26 @@ The catalogs carry the same keys: `fr.json` is the reference set, and the
 tests fail when Spanish, German, Chinese, Turkish or Russian lacks a line French has.
 That keeps a screen from reading half in English.
 
+### Distances
+
+The rules count in feet, and the game shows each reader the unit their
+rulebook uses: metres in French, German and Spanish, feet everywhere else
+(`src/lib/i18n/distance.ts`). The convention is the translated SRDs': 1.5 m
+to each 5 ft, so 30 ft is 9 m.
+
+- **A placeholder before `ft`, `feet` or `-foot` in the English** is a
+  distance. In a French, German or Spanish line, write `m` after it
+  (`"{feet} ft"` is `"{feet} m"`): the game converts the number itself, with
+  the reader's decimal comma.
+- **A number written in the English** (`"push them 15 ft"`) is yours to
+  convert in those three languages (`"4,5 m"`).
+- **Every other language keeps feet**, in its own word for them.
+- A field that asks for a distance shows metres to those readers and stores
+  feet; its label says metres (`"Range (ft)"` is `"Portée (m)"`).
+
+`scripts/test-reader-distances.mjs` fails on a French, German or Spanish
+line that still counts in feet.
+
 ### Correcting a line
 
 1. Find the English text you see on screen in your language's catalog (or

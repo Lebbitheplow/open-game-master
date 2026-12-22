@@ -106,14 +106,14 @@ export function spellAttackLines(sheet: CharacterSheet, toHit: number, melee: bo
 // long range ("5 ft / 20/60 ft"), a ranged one shoots to its long range
 // ("80/320 ft"). The card printed the normal range alone, and pc_attack took
 // a dagger thrown 30 feet that the card said reached 20.
-export function attackReach(profile: AttackProfile): Pick<HandCard, "range" | "shot"> {
+export function attackReach(profile: AttackProfile, t: T = enT): Pick<HandCard, "range" | "shot"> {
   const reachFt = profile.reachTiles * 5;
-  if (!profile.ranged && !profile.thrown) return { range: `${reachFt} ft` };
+  if (!profile.ranged && !profile.thrown) return { range: t("{feet} ft", { feet: reachFt }) };
   const normalFt = profile.rangeTiles * 5;
   const longFt = longRangeTilesOf(profile) * 5;
-  const span = longFt > normalFt ? `${normalFt}/${longFt} ft` : `${normalFt} ft`;
+  const span = longFt > normalFt ? t("{range}/{long} ft", { range: normalFt, long: longFt }) : t("{feet} ft", { feet: normalFt });
   return {
-    range: profile.ranged ? span : `${reachFt} ft / ${span}`,
+    range: profile.ranged ? span : t("{reach} ft / {span}", { reach: reachFt, span }),
     shot: { reachFt: profile.ranged ? 0 : reachFt, normalFt, longFt, thrown: !profile.ranged },
   };
 }

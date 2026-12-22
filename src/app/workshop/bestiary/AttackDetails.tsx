@@ -101,7 +101,8 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
           <Switch label={t("Made as a bonus action, beside the action's attacks")} on={attack.bonusAction === true} onChange={(on) => set({ bonusAction: on || undefined })} />
         </Field>
         <Field label={t("Reach")}>
-          <OptionalStepper label={t("Reach in feet (0 for a creature in its space)")} min={0} max={60} step={5} suffix="ft" fallback={5} value={attack.reach} onChange={(reach) => set({ reach: reach === "" ? undefined : reach })} />
+          <OptionalStepper label={t("Reach in feet (0 for a creature in its space)")} min={0} max={60} step={5} suffix={t("ft")}
+              distance fallback={5} value={attack.reach} onChange={(reach) => set({ reach: reach === "" ? undefined : reach })} />
         </Field>
         <Field label={t("Range")}>
           <span className="flex items-center gap-1">
@@ -110,7 +111,8 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
               min={5}
               max={1000}
               step={5}
-              suffix="ft"
+              suffix={t("ft")}
+              distance
               fallback={30}
               value={attack.range?.normal}
               onChange={(normal) =>
@@ -125,7 +127,8 @@ export function AttackDetails({ attack, onChange }: { attack: EnemyAttack; onCha
                   min={attack.range.normal}
                   max={2000}
                   step={5}
-                  suffix="ft"
+                  suffix={t("ft")}
+              distance
                   fallback={attack.range.normal}
                   value={attack.range.long}
                   onChange={(long) => set({ range: { normal: attack.range!.normal, long: long === "" ? attack.range!.normal : long } })}

@@ -182,6 +182,7 @@ export function SpeedPicker({
               onChange={(feet) => set(mode, feet)}
               label={t("{mode} speed in feet", { mode: movementModeWord(mode, locale) })}
               size="sm"
+              distance
             />
           </div>
         ))}

@@ -1,5 +1,10 @@
 {
   "messages": {
+    "{feet} ft dragging": "sürüklerken {feet} fit",
+    "out of reach": "erişim dışında",
+    "{feet} ft jump": "{feet} fit sıçrama",
+    "{feet} ft around you": "çevrende {feet} fit",
+    "{feet}-ft {shape}": "{feet} fitlik {shape}",
     "The GM ran into a problem: {reason}": "OY bir sorunla karşılaştı: {reason}",
     "GM halted, context preserved": "OY durdu, tur korundu",
     "Retry the turn": "Turu tekrar dene",

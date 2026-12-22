@@ -4703,6 +4703,11 @@
     "lib/dm/session-recap-logic.ts#re-word": [["english-source",6,"the three headings the recap prompts ask the model to keep in English whatever language it writes (partyRecapSystem, seatRecapSystem), and the bracketed game markers ODM's own prompts use; ODM's own format"]],
     "lib/dm/session-recap-logic.ts#str-eq": [["key",9,"a fact's knownBy, a roll's kind and crit, an arc's status, a quest's visibility, a session event's type: stored values and the engine's own vocabulary"]],
     "lib/db/session-recaps.ts#str-eq": [["key",2,"a recap's stored source, model or record"]],
-    "app/campaigns/[campaignId]/SessionsPanel.tsx#str-eq": [["key",2,"a recap's stored status and the action busy, fixed choices"]]
+    "app/campaigns/[campaignId]/SessionsPanel.tsx#str-eq": [["key",2,"a recap's stored status and the action busy, fixed choices"]],
+    "lib/i18n/distance.ts#\\b": [["key",4,"the interface's own English catalog keys (developer-written source lines) and the metres languages' codes, read to find a line's distance placeholders; never a record's name or words a person wrote"]],
+    "lib/i18n/distance.ts#\\w": [["key",3,"the interface's own English catalog keys (developer-written source lines) and the metres languages' codes, read to find a line's distance placeholders; never a record's name or words a person wrote"]],
+    "lib/i18n/distance.ts#re-word": [["key",1,"the unit words ft, feet and foot in the English catalog keys, which every line is keyed by: a distance placeholder is the one before them"]],
+    "lib/i18n/distance.ts#str-key": [["key",1,"the metres languages' codes (fr, es, de), a fixed table, never a record's name"]],
+    "lib/battlemap/spell-glyph-logic.ts#str-key": [["key",1,"an area's engine shape (cone, cube, line, sphere, cylinder) read to its catalog word, the engine's own vocabulary"]]
   }
 }

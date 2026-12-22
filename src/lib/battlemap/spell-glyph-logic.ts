@@ -18,6 +18,13 @@ import type { HandCard } from "@/lib/battlemap/hand-core";
 import type { IconRef } from "@/lib/icons";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { textKey } from "@/lib/language/text-logic";
+import { translate } from "@/lib/messages-logic";
+
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
+
+// The area shapes whose words the catalogs carry; any other reads as it is.
+const SHAPE_KEYS: Record<string, string> = { cone: "cone", cube: "cube", line: "line", sphere: "sphere", cylinder: "cylinder" };
 
 export const DAMAGE_GLYPHS = [
   "acid",
@@ -130,16 +137,18 @@ export function spellGlyph(spell: GlyphSpell): SpellGlyph {
 // how many creatures or missiles the casting shares out, or whom it takes.
 // "" for a spell that aims at nothing (Mage Hand, a ritual): an empty well
 // beats a word that says nothing.
-export function spellTargetWords(card: Pick<HandCard, "target" | "area" | "shares">): string {
+// The distance in the reader's unit (issue 1493): the caller passes its t.
+export function spellTargetWords(card: Pick<HandCard, "target" | "area" | "shares">, t: T = enT): string {
+  const shaped = (feet: number, shape: string) => t("{feet}-ft {shape}", { feet, shape: SHAPE_KEYS[shape] ? t(SHAPE_KEYS[shape]) : shape });
   const blast = card.area?.blast;
   if (blast) {
-    if (blast.self && (blast.shape === "sphere" || blast.shape === "cylinder")) return `${blast.feet} ft around you`;
-    return `${blast.feet}-ft ${blast.shape}`;
+    if (blast.self && (blast.shape === "sphere" || blast.shape === "cylinder")) return t("{feet} ft around you", { feet: blast.feet });
+    return shaped(blast.feet, blast.shape);
   }
   const area = card.area;
   if (area && area.feet) {
-    if (area.shape === "aura") return `${area.feet} ft around you`;
-    return `${area.feet}-ft ${area.shape}`;
+    if (area.shape === "aura") return t("{feet} ft around you", { feet: area.feet });
+    return shaped(area.feet, area.shape);
   }
   const shares = card.shares;
   if (shares && shares.count > 1) {
