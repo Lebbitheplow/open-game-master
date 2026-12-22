@@ -52,11 +52,11 @@
 @keyframes board-shift-slide {
   0% { transform: none; opacity: 1; }
   85% { opacity: 1; }
-  100% { transform: translateX(var(--slide-x)); opacity: 0; }
+  100% { transform: translate(var(--slide-x), var(--slide-y, 0px)); opacity: 0; }
 }
 .board-shift-slide { animation: board-shift-slide 720ms cubic-bezier(0.6, 0, 0.3, 1) both; }
 @keyframes board-shift-slide-shut {
-  0% { transform: translateX(var(--slide-x)); opacity: 1; }
+  0% { transform: translate(var(--slide-x), var(--slide-y, 0px)); opacity: 1; }
   80% { transform: none; opacity: 1; }
   100% { transform: none; opacity: 0; }
 }
@@ -112,7 +112,11 @@
 .board-part-crack { animation: board-part-crack 1.5s linear infinite; }
 @keyframes board-part-ready { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 .board-part-ready { animation: board-part-ready 1.8s var(--ease-drift) infinite; }
-[data-effects="low"] .board-part-crack, [data-effects="low"] .board-part-ready { animation: none; }
+/* A bridge that has just come down draws in as its slide ends. */
+@keyframes board-part-deck { from { opacity: 0; } to { opacity: 1; } }
+.board-part-deck { animation: board-part-deck 260ms ease-out both; }
+svg:has([data-board-shift="slide"]) .board-part-deck { animation-delay: 460ms; }
+[data-effects="low"] .board-part-deck, [data-effects="low"] .board-part-crack, [data-effects="low"] .board-part-ready { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .board-part-crack, .board-part-ready { animation: none; }
+  .board-part-deck, .board-part-crack, .board-part-ready { animation: none; }
 }

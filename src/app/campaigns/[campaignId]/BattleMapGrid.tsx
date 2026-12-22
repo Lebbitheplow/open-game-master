@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import {
@@ -10,8 +10,7 @@ import {
   TILE,
 } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { BrinkStep } from "@/app/campaigns/[campaignId]/battleMapCanyon";
-import { BoardPartMarks } from "@/app/campaigns/[campaignId]/BoardPartMarks";
-import { BoardShift } from "@/app/campaigns/[campaignId]/BoardShift";
+import type { PitLook } from "@/app/campaigns/[campaignId]/usePitPicture";
 import {
   AuraLayer,
   DrawingLayer,
@@ -41,6 +40,12 @@ import type { PlayerMapView } from "@/lib/battlemap/view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { sheetFormFace } from "@/lib/form-face-logic";
 import { textKey } from "@/lib/language/text-logic";
+
+// The ground that moves is drawn by code of its own, fetched beside the board
+// rather than before it. The change player is mounted with every board: a
+// hidden floor gives no sign of itself until the moment it opens.
+const BoardShift = lazy(() => import("@/app/campaigns/[campaignId]/BoardShift").then((module) => ({ default: module.BoardShift })));
+const BoardPartMarks = lazy(() => import("@/app/campaigns/[campaignId]/BoardPartMarks").then((module) => ({ default: module.BoardPartMarks })));
 
 const NO_FX: FxEvent[] = [];
 const NOOP = () => {};
@@ -116,6 +121,8 @@ export const BattleMapGrid = memo(
     onFxPlayed = NOOP,
     onLabelClick,
     painted = null,
+    pits = null,
+    genre,
     faces,
     onTokenHover,
   }: {
@@ -125,6 +132,10 @@ export const BattleMapGrid = memo(
     // null while the drawn terrain stands in for it (usePaintedMap.ts).
     // Never set on a map that carries its own backdrop.
     painted?: HTMLCanvasElement | null;
+    // The pits, painted apart from it (usePitPicture.ts).
+    pits?: PitLook;
+    // The campaign's setting, for what a bridge or a trapdoor is made of.
+    genre?: string | null;
     // A face for every token that has one, by the token's refId: a portrait,
     // a placeholder plate, a monster's art. A token without one falls back to
     // its initial (docs/visual-overhaul-plan.md 5.1).
@@ -322,7 +333,7 @@ export const BattleMapGrid = memo(
       });
     }
     const revealed = reveal.mapId === view.mapId ? reveal.found : NO_FOUND;
-    const cells = useMemo(() => buildCells(view, palette, isPainted, revealed), [view, palette, isPainted, revealed]);
+    const cells = useMemo(() => buildCells(view, palette, isPainted, revealed, pits), [view, palette, isPainted, revealed, pits]);
 
     // A transparent grid that makes every tile a click and hover target.
     // It sits UNDER the tokens so that clicking a figure still reaches the
@@ -509,8 +520,14 @@ export const BattleMapGrid = memo(
           </foreignObject>
         ) : null}
         {cells}
-        <BoardShift view={view} painted={isPainted ? painted : null} />
-        <BoardPartMarks moving={view.moving} all={view.movingParts} width={width} />
+        <Suspense fallback={null}>
+          <BoardShift view={view} painted={isPainted ? painted : null} pits={pits} genre={genre} />
+        </Suspense>
+        {view.moving || view.movingParts?.length ? (
+          <Suspense fallback={null}>
+            <BoardPartMarks moving={view.moving} all={view.movingParts} terrain={view.terrain} width={width} genre={genre} />
+          </Suspense>
+        ) : null}
         {overlay?.brink ? <BrinkStep key={`brink-${overlay.brink.x}-${overlay.brink.y}`} x={overlay.brink.x} y={overlay.brink.y} /> : null}
         {/* The DM's overlay, the annotated picture, in the backdrop's
             register. Only the DM's projection carries it. */}
@@ -760,6 +777,8 @@ export const BattleMapGrid = memo(
     prev.view === next.view &&
     prev.sheets === next.sheets &&
     prev.painted === next.painted &&
+    prev.pits === next.pits &&
+    prev.genre === next.genre &&
     prev.faces === next.faces &&
     // The overlay is compared by reference, so a parent that rebuilds it
     // every render would defeat the memo. BattleMapPanel memoizes it.

@@ -22,7 +22,8 @@ import { getPreparedMap, listPreparedMaps } from "@/lib/db/prepared-maps";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { heldAloft } from "@/lib/battlemap/drop-logic";
 import { footprintIndexes } from "@/lib/battlemap/footprint";
-import { goesBySquare, type MovingPart, type PartState } from "@/lib/battlemap/moving-parts";
+import type { MovingPart, PartState } from "@/lib/battlemap/moving-parts";
+import { goesBySquare } from "@/lib/battlemap/part-state";
 import { partSquares } from "@/lib/battlemap/view-parts";
 import { overOpening, partTargets, planBack, planPart, rideOf, type PartBoard, type PartPlan, type PartStanding } from "@/lib/battlemap/moving-parts-plan";
 import { tileIndex } from "@/lib/battlemap/types";
@@ -30,7 +31,7 @@ import { footprintLookup } from "@/lib/battlemap/view";
 import { fallIntoPit, settleDrops } from "@/lib/dm/drops";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { springOnEnemy } from "@/lib/dm/enemy-trap";
-import { applyExtraEncounterCall } from "@/lib/dm/encounter-tools-extra";
+import { handleAddEnemies } from "@/lib/dm/encounter-spawn";
 import { groundLine, listWords, type GroundKind } from "@/lib/dm/fight-ground-logic";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
 import { closeScene } from "@/lib/dm/map-studio";
@@ -219,7 +220,7 @@ const withArticle = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${
 // The object was a creature: it is gone, and the creature stands in its
 // place. In a fight it joins as reinforcements do; on a scene its fight
 // begins there and then, on the board everyone is standing on.
-function wakeCreature(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, monster: string, turn: DmTurn): Did {
+function wakeCreature(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, monster: string): Did {
   const was = propOn(map, part);
   const what = was ? `the ${was.name.toLowerCase()}` : "something here";
   if (encounter.kind === "scene") {
@@ -228,9 +229,9 @@ function wakeCreature(campaign: Campaign, encounter: Encounter, map: BattleMap, 
   }
   const before = new Set(listEnemies(encounter.id).map((enemy) => enemy.id));
   const sheets = listSheets(campaign.id);
-  const result = applyExtraEncounterCall(campaign, turn, "add_enemies", JSON.stringify({ enemies: [{ monster, count: 1 }] }), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])))?.result;
-  if (!result || typeof result.error === "string") {
-    return { refused: String(result?.error ?? `${monster} could not join the fight.`) };
+  const result = handleAddEnemies(campaign, JSON.stringify({ enemies: [{ monster, count: 1 }] }), sheets);
+  if (typeof result.error === "string") {
+    return { refused: result.error };
   }
   if (was) {
     deleteToken(was.id);
@@ -314,7 +315,7 @@ export function firePart(campaign: Campaign, partId: string, cause: Cause = {}, 
       case "prop":
         return changeObject(campaign, map, part, part.does);
       case "creature":
-        return wakeCreature(campaign, encounter, map, part, part.does.monster, rolls);
+        return wakeCreature(campaign, encounter, map, part, part.does.monster);
       case "trap":
         return springTrap(campaign, encounter, map, part, part.does.trap, rolls, cause.by ?? null);
       case "map":

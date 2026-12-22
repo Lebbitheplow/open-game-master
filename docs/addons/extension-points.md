@@ -617,7 +617,7 @@ latest state when `active` becomes true. Older views may ignore the hint.
   reachable,        // squares this viewer's figure can reach this turn
   moveAim,          // { x, y } a first tap aimed this viewer's walk at, or null
   zones,            // spell areas: [{ id, spell, caster, tone, look, cells, hot, label, untilRound }]
-  labels,           // [{ x, y, text, dmOnly }] pinned to squares
+  labels,           // [{ x, y, text, dmOnly }] pinned to squares, the known levers, plates and hidden ways among them
   marks,            // what people drew: [{ id, kind: "stroke" | "arrow" | "rect" | "ellipse", tone, points: [{ x, y }] }]
   intents,          // what each enemy means to do: [{ tokenId, verb, targetTokenId, expected, stale }]
   targets,          // who attacked whom this round: { tokenId: [tokenId, ...] }

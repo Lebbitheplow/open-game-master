@@ -1,4 +1,5 @@
-import { goesBySquare, padsOf, partKnown, type MovingPart } from "@/lib/battlemap/moving-parts";
+import { padsOf, type MovingPart } from "@/lib/battlemap/moving-parts";
+import { goesBySquare, partKnown } from "@/lib/battlemap/part-state";
 import type { Brush } from "@/lib/battlemap/paint";
 import type { XY } from "@/lib/battlemap/types";
 

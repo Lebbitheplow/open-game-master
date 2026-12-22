@@ -4,6 +4,8 @@
 // Pure rules first, then on a table: walks, pushes, levers, searches, rounds,
 // the GM's hand, the AI GM's tools, and what each viewer's board gives away.
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { FIGHTER, closeTables } from "./lib/enforce-spell-kit.mjs";
@@ -14,6 +16,7 @@ const { test, finish } = suite("test-moving-parts");
 
 const { TERRAIN, tileIndex } = await import("../src/lib/battlemap/types.ts");
 const parts = await import("../src/lib/battlemap/moving-parts.ts");
+const { canGoOff } = await import("../src/lib/battlemap/part-state.ts");
 const plan = await import("../src/lib/battlemap/moving-parts-plan.ts");
 const presets = await import("../src/lib/battlemap/moving-parts-presets.ts");
 const { viewParts } = await import("../src/lib/battlemap/view-parts.ts");
@@ -21,6 +24,7 @@ const { describeParts } = await import("../src/lib/battlemap/parts-describe.ts")
 const { describeDrop } = await import("../src/lib/battlemap/serialize.ts");
 const { shiftPlay } = await import("../src/lib/battlemap/shift-play.ts");
 const editing = await import("../src/lib/battlemap/part-edit-logic.ts");
+const { laid, plankTile, spans } = await import("../src/lib/battlemap/plank-lay.ts");
 const { pitShapes } = await import("../src/app/campaigns/[campaignId]/pitLook.ts");
 const { movingPartsSchema } = await import("../src/lib/schemas/map-paint.ts");
 
@@ -71,10 +75,10 @@ await test("Two parts sent with one id each keep their own.", () => {
 
 await test("A part that went off once is spent; one that toggles or returns is not.", () => {
   const fired = (after) => ({ ...preset("lever", { tiles: [{ x: 2, y: 2 }] }), after, state: { ...parts.FRESH_STATE, on: false, fired: 1 } });
-  assert.equal(parts.canGoOff(fired("once")), false);
-  assert.equal(parts.canGoOff(fired("toggles")), true);
-  assert.equal(parts.canGoOff(fired("returns")), true);
-  assert.equal(parts.canGoOff({ ...fired("toggles"), state: { ...parts.FRESH_STATE, off: true } }), false);
+  assert.equal(canGoOff(fired("once")), false);
+  assert.equal(canGoOff(fired("toggles")), true);
+  assert.equal(canGoOff(fired("returns")), true);
+  assert.equal(canGoOff({ ...fired("toggles"), state: { ...parts.FRESH_STATE, off: true } }), false);
 });
 
 // ---- what it does to the board ----
@@ -224,6 +228,33 @@ await test("A platform's trip and a room's turn say where the squares came from,
   assert.deepEqual(ride(out, new Set([at(1, 1)])).from, [at(1, 1)]);
   const room = preset("turning", { tiles: [{ x: 2, y: 2 }, { x: 3, y: 3 }] });
   assert.deepEqual(ride({ ...room, state: { ...room.state, on: true, fired: 1, turn: 1 } }), { from: [at(2, 2), at(3, 2), at(2, 3), at(3, 3)], dx: 0, dy: 0, turn: 1 });
+});
+
+await test("A drawbridge that came down is told as a deck, while it is down and only where it was seen.", () => {
+  const g = grid(Array.from({ length: 8 }, () => "........"));
+  const at = (x) => tileIndex(8, x, 3);
+  const lever = preset("lever", { tiles: [{ x: 3, y: 3 }, { x: 4, y: 3 }, { x: 5, y: 3 }], pads: [{ x: 1, y: 1 }] });
+  const down = { ...lever.state, on: true, fired: 1, turn: 1, squares: [[at(3), "~", "."], [at(4), "~", "."], [at(5), "#", "."]] };
+  const bridge = (over = {}) => ({ ...lever, does: { kind: "ground", to: "floor", each: false }, style: "slide", state: down, ...over });
+  const decks = (part, explored = new Set(Array.from({ length: 64 }, (_, k) => k))) => viewParts({ parts: [part], board: g, explored, mine: null })?.decks;
+  assert.deepEqual(decks(bridge()), [at(3), at(4)], "a gate that slid out of a wall is no deck");
+  assert.deepEqual(decks(bridge(), new Set([at(4)])), [at(4)]);
+  assert.deepEqual(decks(bridge({ state: { ...down, on: false } })), []);
+  assert.deepEqual(decks(bridge({ style: "fade" })), [], "ground an illusion hid is no bridge");
+});
+
+await test("A bridge's boards lie across the way it is walked, and two bridges are two.", () => {
+  const rows = ["...~~...", "........", "...~~...", "...~~...", "...~~..."];
+  const [one] = spans([11, 12], rows.join(""), 8);
+  assert.deepEqual([one.x, one.y, one.width, one.height, one.across], [3, 1, 2, 1, true]);
+  const south = ["....", "~~.~", "~~.~", "...."];
+  assert.equal(spans([6, 10], south.join(""), 4)[0].across, false);
+  assert.equal(spans([11, 12, 27, 28], rows.join(""), 8).length, 2);
+  // Coming down, it runs out as one piece from the bank it is walked off.
+  assert.deepEqual([...laid([11, 12], rows.join(""), 8)], [[11, { across: true, dx: -2, dy: 0 }], [12, { across: true, dx: -2, dy: 0 }]]);
+  for (const genre of [null, "high_fantasy", "cyberpunk", "steampunk", "post_apocalyptic", "horror"]) {
+    assert.ok(fs.existsSync(path.join(import.meta.dirname, "..", "public", plankTile(genre))), `${genre}: its planks are not in the set`);
+  }
 });
 
 await test("Pit squares side by side are one hole: walls only round the rim, and rungs to climb out by.", () => {
@@ -544,6 +575,8 @@ await test("The tool is offered while a board is up, to small and large windows;
   assert.ok(!names(dmTurnTools(campaign, false, false, true)).includes("shift_ground"));
   const bare = await openWorld();
   assert.ok(!names(dmTurnTools(bare.campaign(), false, false, false)).includes("shift_ground"));
+  // The one list a wide window gets for both sides of a fight does not change as a map comes up.
+  assert.ok(names(dmTurnTools(bare.campaign(), false, false, false, true)).includes("shift_ground"));
 });
 
 await test("A pit trap the GM set on a square leaves its pit on the board; a Locking Pit shuts again.", async () => {

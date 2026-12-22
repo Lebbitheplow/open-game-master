@@ -29,6 +29,7 @@ export async function mapShareCanvas(view: PlayerMapView, genre: string | null |
     genre,
     seedKey: view.mapId,
     quality: "full",
+    pits: true,
     skin: view.skin,
   });
   if (!painted) return null;

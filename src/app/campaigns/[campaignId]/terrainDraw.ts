@@ -169,10 +169,10 @@ export function drawPaintedGround(
   context.drawImage(picture, 0, 0, width * tile, height * tile);
   // The picture never paints an unseen platform or wall (render/painted.ts:
   // one picture serves the GM and the players), so their slabs and panes go
-  // on top, where the GM painting them can see them. Nor does it paint a pit.
+  // on top, where the GM painting them can see them.
   const canyon = /[=*]/.test(terrain);
   const under = canyon ? canyonGround(terrain, width, height) : new Map<number, string>();
-  if (paintedFrom === terrain && !canyon && !terrain.includes(TERRAIN.pit)) {
+  if (paintedFrom === terrain && !canyon) {
     return;
   }
   for (let index = 0; index < terrain.length; index += 1) {
@@ -187,7 +187,7 @@ export function drawPaintedGround(
     if (changed || ch === TERRAIN.platform || ch === TERRAIN.unseenwall) {
       drawCanyonMarks(context, { terrain, width, height, x, y, tile, under, overPicture: !changed });
     }
-    drawPit(context, { terrain, width, height, x, y, tile });
+    if (changed) drawPit(context, { terrain, width, height, x, y, tile });
   }
 }
 

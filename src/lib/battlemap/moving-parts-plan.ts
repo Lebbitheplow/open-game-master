@@ -3,7 +3,8 @@ import { footprintIndexes, footprintTiles, type Footprint } from "@/lib/battlema
 import { nearestStand, restandOn, type Standing } from "@/lib/battlemap/ground-change";
 import { doorKey, parseDoorKey, type DoorStates } from "@/lib/battlemap/scene";
 import { BRUSH_CHARS } from "@/lib/battlemap/paint";
-import { FRESH_STATE, goesBySquare, type MovingPart, type PartState } from "@/lib/battlemap/moving-parts";
+import { FRESH_STATE, type MovingPart, type PartState } from "@/lib/battlemap/moving-parts";
+import { goesBySquare } from "@/lib/battlemap/part-state";
 
 // What a moving part does to the board when it goes off, and when it goes
 // back: the squares' new ground, the doors on them, and where everyone who

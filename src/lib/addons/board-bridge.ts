@@ -4,6 +4,8 @@ import type { OptionField } from "@/lib/addons/manifest";
 import type { FxEvent } from "@/lib/battlemap/fx-plan";
 import type { TokenIntent } from "@/lib/battlemap/intent";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
+import { partKnown } from "@/lib/battlemap/part-state";
+import type { ViewPart } from "@/lib/battlemap/view-parts";
 import type { Gender } from "@/lib/gender";
 import { storedSex, type Sex } from "@/lib/actor-sex-logic";
 import type { Ruler } from "@/lib/battlemap/board-move";
@@ -150,6 +152,20 @@ const LEGEND = {
   " ": "unexplored",
 };
 
+// Where the levers, plates and ways this viewer knows of lie, as labels: a
+// view that has no art for them still says what is there. Squares side by side
+// carry one label between them. The GM's hidden ones are labelled for the GM.
+function partLabels(view: PlayerMapView, nameOf: (part: ViewPart) => string): BoardSnapshot["labels"] {
+  const at = (pads: ReadonlyArray<BoardPoint>, text: string, dmOnly: boolean) =>
+    pads
+      .filter((pad) => !pads.some((other) => (other.x === pad.x - 1 && other.y === pad.y) || (other.x === pad.x && other.y === pad.y - 1)))
+      .map((pad) => ({ x: pad.x, y: pad.y, text, dmOnly }));
+  return [
+    ...(view.moving?.parts ?? []).filter((part) => part.mark !== "ground").flatMap((part) => at(part.pads, nameOf(part), false)),
+    ...(view.movingParts ?? []).filter((part) => !partKnown(part)).flatMap((part) => at(part.pads, part.name, true)),
+  ];
+}
+
 export function boardSnapshot(
   view: PlayerMapView,
   addonId: string,
@@ -166,6 +182,8 @@ export function boardSnapshot(
     parts?: string[];
     // The view's option fields and what this device chose for them.
     viewOptions?: { fields: OptionField[]; values: unknown };
+    // What this viewer calls a moving part, in their language.
+    partName?: (part: ViewPart) => string;
   },
 ): BoardSnapshot {
   const styles = options.boardView?.addonId === addonId ? stylesFor(view, options.boardView) : undefined;
@@ -238,7 +256,10 @@ export function boardSnapshot(
       label: zone.label,
       untilRound: zone.untilRound,
     })),
-    labels: view.labels.map((label) => ({ x: label.x, y: label.y, text: label.text, dmOnly: label.dmOnly })),
+    labels: [
+      ...view.labels.map((label) => ({ x: label.x, y: label.y, text: label.text, dmOnly: label.dmOnly })),
+      ...(options.partName ? partLabels(view, options.partName) : []),
+    ],
     marks: view.drawings.map((mark) => ({ id: mark.id, kind: mark.kind, tone: mark.tone, points: mark.points.map((point) => ({ x: point.x, y: point.y })) })),
     // Only about figures this viewer can see, like the flat board's layer.
     intents: (options.intents ?? view.intents ?? [])

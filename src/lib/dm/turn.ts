@@ -2063,9 +2063,9 @@ export function dmTurnTools(
 // (relationship_beat, add_companion) goes in its shape out of a fight, the
 // larger one; its handler holds a fight to the smaller.
 function steadyTurnTools(campaign: Campaign, imageEnabled: boolean): unknown[] {
-  const outside = turnToolDefinitions(campaign, false, imageEnabled, false);
+  const outside = turnToolDefinitions(campaign, false, imageEnabled, false, true);
   const named = new Set(outside.map((tool) => tool.function.name));
-  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false).filter((tool) => !named.has(tool.function.name));
+  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false, true).filter((tool) => !named.has(tool.function.name));
   return shareSceneChoices([...outside, ...fightOnly]);
 }
 
@@ -2074,6 +2074,7 @@ function turnToolDefinitions(
   inEncounter: boolean,
   imageEnabled: boolean,
   leanTools: boolean,
+  steady = false,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
   // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
@@ -2120,8 +2121,10 @@ function turnToolDefinitions(
     ...hazardTools,
     // The map itself changing, while one is up (shift-ground.ts). The trimmed
     // set has no room for it: there a part of the map is worked by its name
-    // through apply_hazard, and a named pit trap opens a pit.
-    ...(leanTools || !getActiveBoard(campaign.id) ? [] : [shiftGroundTool]),
+    // through apply_hazard, and a named pit trap opens a pit. The one list for
+    // both sides of a fight always has it: a fight brings its map with it, and
+    // the list would change with that. Off a map it refuses itself.
+    ...(leanTools || !(steady || getActiveBoard(campaign.id)) ? [] : [shiftGroundTool]),
     ...petTools,
     ...socialTools,
     // What has happened to an NPC's body (src/lib/dm/npc-state-tools.ts).

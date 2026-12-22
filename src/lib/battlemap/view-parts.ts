@@ -1,6 +1,7 @@
 import { partTargets, turningBlock } from "@/lib/battlemap/moving-parts-plan";
-import { goesBySquare, padsOf, partKnown, partUsable, type MovingPart, type PartStyle } from "@/lib/battlemap/moving-parts";
-import { chebyshev, tileIndex, type XY } from "@/lib/battlemap/types";
+import { padsOf, type MovingPart, type PartStyle } from "@/lib/battlemap/moving-parts";
+import { goesBySquare, partKnown, partUsable } from "@/lib/battlemap/part-state";
+import { TERRAIN, chebyshev, tileIndex, type XY } from "@/lib/battlemap/types";
 import type { DoorStates } from "@/lib/battlemap/scene";
 
 // What a board's moving parts look like to one viewer (the parts themselves:
@@ -28,6 +29,8 @@ export type ViewParts = {
   parts: ViewPart[];
   // Squares about to change: cracked ground everyone can see.
   cracks: number[];
+  // Squares of open water or drop that a sliding part bridges now.
+  decks: number[];
   // The newest change, for its look: the board draws it over the squares that
   // became something else.
   shift: PartShift | null;
@@ -45,6 +48,8 @@ export type PartShift = {
 // has gone off in front of them; a lever in plain sight is named, unless what
 // it hides is a creature or a trap.
 export const nameShown = (part: MovingPart) => part.state.seen || part.state.found || (part.shown && !["creature", "trap", "map"].includes(part.does.kind));
+
+const BRIDGED = new Set<string>([TERRAIN.water, TERRAIN.chasm]);
 
 // Every square a part has a hand in: where it lies, what it changed, and
 // where a platform goes.
@@ -98,12 +103,18 @@ export function viewParts(input: {
     .filter((part) => part.state.turn > 0 && partSquares(part, board.width).some((index) => explored.has(index)))
     .reduce<MovingPart | null>((best, part) => (part.state.turn > (best?.state.turn ?? 0) ? part : best), null);
   const known = [...cracks].filter((index) => explored.has(index)).sort((a, b) => a - b);
-  if (!shown.length && !known.length && !newest) {
+  const decks = parts
+    .filter((part) => part.style === "slide" && part.does.kind === "ground" && part.state.on)
+    .flatMap((part) => part.state.squares)
+    .filter(([index, was, now]) => BRIDGED.has(was) && now === TERRAIN.floor && board.drawn[index] === now && explored.has(index))
+    .map(([index]) => index);
+  if (!shown.length && !known.length && !decks.length && !newest) {
     return null;
   }
   return {
     parts: shown,
     cracks: known,
+    decks,
     shift: newest ? { n: newest.state.turn, style: newest.style, ride: rideNow(newest, board.width, explored) } : null,
   };
 }

@@ -1,44 +1,53 @@
-import { PIT_FADES, pitShapes, type PitFadeName } from "@/app/campaigns/[campaignId]/pitLook";
+import { lazy, Suspense, useId } from "react";
+import { HostSvgImage } from "@/components/ui/HostSvgImage";
+import type { PitImage, PitLook } from "@/app/campaigns/[campaignId]/usePitPicture";
 
-// A pit on the play board, in SVG (the shapes: pitLook.ts). The defs carry a
-// prefix, so the map key's swatch never leans on a hidden board's.
+// The pits of a play board: one painted picture of them, or, without the
+// painted sets, drawn ones, whose shapes are fetched when a board needs them.
+const DrawnPits = lazy(() => import("@/app/campaigns/[campaignId]/battleMapPitDrawn").then((module) => ({ default: module.DrawnPits })));
 
-const ENDS = {
-  down: { x1: 0, y1: 0, x2: 0, y2: 1 },
-  up: { x1: 0, y1: 1, x2: 0, y2: 0 },
-  right: { x1: 0, y1: 0, x2: 1, y2: 0 },
-  left: { x1: 1, y1: 0, x2: 0, y2: 0 },
-} as const;
-
-export function PitDefs({ prefix = "odm-pit" }: { prefix?: string }) {
-  return (
-    <defs>
-      {(Object.keys(PIT_FADES) as PitFadeName[]).map((name) => (
-        <linearGradient key={name} id={`${prefix}-${name}`} {...ENDS[PIT_FADES[name].way]}>
-          {PIT_FADES[name].stops.map(([at, colour, opacity]) => (
-            <stop key={at} offset={at} stopColor={colour} stopOpacity={opacity} />
-          ))}
-        </linearGradient>
-      ))}
-    </defs>
+export function BoardPits({ look, pits, terrain, width, side }: { look: PitLook; pits: readonly number[]; terrain: string; width: number; side: number }) {
+  return look ? (
+    <PitPainting look={look} pits={pits} width={width} side={side} />
+  ) : (
+    <Suspense fallback={<PitPainting look="soon" pits={pits} width={width} side={side} />}>
+      <DrawnPits pits={pits} terrain={terrain} width={width} side={side} />
+    </Suspense>
   );
 }
 
-export function PitTile({ x, y, px, py, near, prefix = "odm-pit" }: { x: number; y: number; px: number; py: number; near: (dx: number, dy: number) => string; prefix?: string }) {
+// The painted pits over the board's picture, shown only where the ground is
+// still a pit: the board may be a change ahead of the painting. A pit it has
+// not painted yet is plain dark for that moment.
+function PitPainting({ look, pits, width, side }: { look: Exclude<PitLook, null>; pits: readonly number[]; width: number; side: number }) {
+  const clip = useId();
+  const painted = look === "soon" ? null : look;
+  const at = (index: number) => ({ x: (index % width) * side, y: Math.floor(index / width) * side });
   return (
-    <g transform={`translate(${px} ${py})`} pointerEvents="none" data-pit="">
-      {pitShapes(x, y, near).map((shape, index) => {
-        switch (shape.kind) {
-          case "box":
-            return <rect key={index} x={shape.x} y={shape.y} width={shape.w} height={shape.h} fill={shape.fill} />;
-          case "fade":
-            return <rect key={index} x={shape.x} y={shape.y} width={shape.w} height={shape.h} fill={`url(#${prefix}-${shape.fade})`} />;
-          case "dot":
-            return <ellipse key={index} cx={shape.cx} cy={shape.cy} rx={shape.rx} ry={shape.ry} fill={shape.fill} opacity={shape.opacity} />;
-          case "line":
-            return <line key={index} x1={shape.x1} y1={shape.y1} x2={shape.x2} y2={shape.y2} stroke={shape.stroke} strokeOpacity={shape.opacity} strokeWidth={shape.width} />;
-        }
-      })}
+    <g pointerEvents="none" data-pit={painted ? "painted" : "soon"}>
+      {pits.filter((index) => !painted?.squares.has(index)).map((index) => <rect key={index} {...at(index)} width={side} height={side} fill="#120e0a" />)}
+      {painted ? (
+        <>
+          <clipPath id={clip}>
+            {pits.filter((index) => painted.squares.has(index)).map((index) => <rect key={index} {...at(index)} width={side} height={side} />)}
+          </clipPath>
+          <g clipPath={`url(#${clip})`}>
+            <HostSvgImage {...place(painted, side)} />
+          </g>
+        </>
+      ) : null}
     </g>
+  );
+}
+
+const place = (look: PitImage, side: number) => ({ href: look.href, x: look.x * side, y: look.y * side, width: look.width * side, height: look.height * side, preserveAspectRatio: "none" });
+
+// One square's own part of the painting, at the origin.
+export function PitCrop({ look, index, width, side }: { look: PitImage; index: number; width: number; side: number }) {
+  const from = `${(index % width) * side} ${Math.floor(index / width) * side} ${side} ${side}`;
+  return (
+    <svg width={side} height={side} viewBox={from}>
+      <HostSvgImage {...place(look, side)} />
+    </svg>
   );
 }

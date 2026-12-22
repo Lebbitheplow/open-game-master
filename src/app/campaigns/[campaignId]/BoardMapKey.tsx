@@ -8,7 +8,9 @@ import { TERRAIN } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
 import { PALETTES } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { CanyonSwatch, type SwatchKind } from "@/app/campaigns/[campaignId]/battleMapCanyon";
-import { PitDefs, PitTile } from "@/app/campaigns/[campaignId]/battleMapPit";
+import { BoardPits, PitCrop } from "@/app/campaigns/[campaignId]/battleMapPit";
+import { usePitPicture } from "@/app/campaigns/[campaignId]/usePitPicture";
+import type { MapSkin } from "@/lib/battlemap/skins";
 
 // The map key: what the canyon's ground means, on the board itself
 // (docs/mirror-canyon-audit-2026-12-13.md). A gorge, a floating slab, a pane
@@ -75,16 +77,25 @@ export function mapKeyKinds(terrain: string, gm: boolean): KeyKind[] {
   return kinds;
 }
 
-function PitSwatch() {
+// One square of pit in the middle of a floor, as this board shows it.
+const PIT_SAMPLE = "....&....";
+
+function PitSwatch({ theme, genre, skin }: { theme: MapTheme; genre: string | null | undefined; skin: MapSkin | null | undefined }) {
+  const look = usePitPicture({ terrain: PIT_SAMPLE, width: 3, height: 3, theme, skin }, genre);
   return (
     <svg viewBox="0 0 32 32" className="board-map-key-swatch" aria-hidden="true" focusable="false">
-      <PitDefs prefix="odm-key-pit" />
-      <PitTile x={3} y={5} px={0} py={0} near={() => TERRAIN.floor} prefix="odm-key-pit" />
+      {look === "soon" ? null : look ? (
+        <PitCrop look={look} index={PIT_SAMPLE.indexOf(TERRAIN.pit)} width={3} side={32} />
+      ) : (
+        <svg width={32} height={32} viewBox="32 32 32 32">
+          <BoardPits look={null} pits={[PIT_SAMPLE.indexOf(TERRAIN.pit)]} terrain={PIT_SAMPLE} width={3} side={32} />
+        </svg>
+      )}
     </svg>
   );
 }
 
-export function BoardMapKey({ terrain, gm, theme, raised = false }: { terrain: string; gm: boolean; theme: MapTheme; raised?: boolean }) {
+export function BoardMapKey({ terrain, gm, theme, genre, skin, raised = false }: { terrain: string; gm: boolean; theme: MapTheme; genre?: string | null; skin?: MapSkin | null; raised?: boolean }) {
   const t = useT();
   const cardId = useId();
   const choice = useSyncExternalStore(subscribe, readChoice, () => null);
@@ -127,7 +138,7 @@ export function BoardMapKey({ terrain, gm, theme, raised = false }: { terrain: s
         <ul>
           {kinds.map((kind) => (
             <li key={kind}>
-              {kind === "pit" ? <PitSwatch /> : <CanyonSwatch kind={kind} floor={palette.floor} wall={palette.wall} />}
+              {kind === "pit" ? <PitSwatch theme={theme} genre={genre} skin={skin} /> : <CanyonSwatch kind={kind} floor={palette.floor} wall={palette.wall} />}
               <span>
                 <strong>{rows[kind].name}</strong>
                 <span>{rows[kind].says}</span>

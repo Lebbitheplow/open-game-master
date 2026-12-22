@@ -12,7 +12,8 @@ import { getActiveBoard, listEnemies, type Encounter } from "@/lib/db/encounters
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getSheetById } from "@/lib/db/sheets";
 import { stepsToRest, type Footprint } from "@/lib/battlemap/footprint";
-import { canGoOff, goesBySquare, padsOf, partKnown, partsDue, tickWalk, whoCounts, type MovingPart } from "@/lib/battlemap/moving-parts";
+import { padsOf, partsDue, tickWalk, whoCounts, type MovingPart } from "@/lib/battlemap/moving-parts";
+import { canGoOff, goesBySquare, partKnown } from "@/lib/battlemap/part-state";
 import { landsUnder, padsCovered, treads } from "@/lib/battlemap/moving-parts-plan";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { partSquares } from "@/lib/battlemap/view-parts";

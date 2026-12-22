@@ -3,8 +3,10 @@
 import { Cog, Hand } from "lucide-react";
 import { useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { canGoOff, type MovingPart } from "@/lib/battlemap/moving-parts";
+import type { MovingPart } from "@/lib/battlemap/moving-parts";
+import { canGoOff } from "@/lib/battlemap/part-state";
 import type { ViewPart } from "@/lib/battlemap/view-parts";
+import { usePartName } from "@/app/campaigns/[campaignId]/usePartName";
 
 // What can be worked on this board, as buttons under it: for a player, the
 // levers and ways their character stands beside; for a GM, every moving part
@@ -14,12 +16,6 @@ import type { ViewPart } from "@/lib/battlemap/view-parts";
 
 const BUTTON =
   "motion-press inline-flex min-h-8 max-w-full items-center gap-1.5 rounded-md border px-2.5 py-1 text-left disabled:opacity-50 pointer-coarse:min-h-10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60";
-
-export function usePartName(): (part: ViewPart) => string {
-  const t = useT();
-  // A part whose name the players have not earned (view-parts.ts).
-  return (part) => part.name || (part.mark === "way" ? t("the hidden way") : part.mark === "lever" ? t("the lever") : t("the mechanism"));
-}
 
 export function BoardPartsBar({ inReach, all, busy, onUse, onDeed }: { inReach: readonly ViewPart[]; all: readonly MovingPart[] | null; busy: boolean; onUse: (partId: string) => void; onDeed: (partId: string, deed: "go" | "back") => void }) {
   const t = useT();

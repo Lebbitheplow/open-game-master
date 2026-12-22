@@ -3,8 +3,11 @@
 import { memo } from "react";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import { TILE, hashNoise } from "@/app/campaigns/[campaignId]/battleMapCells";
-import { partKnown, type MovingPart } from "@/lib/battlemap/moving-parts";
+import type { MovingPart } from "@/lib/battlemap/moving-parts";
+import { partKnown } from "@/lib/battlemap/part-state";
+import type { MapGenre } from "@/lib/battlemap/plank-lay";
 import type { ViewParts } from "@/lib/battlemap/view-parts";
+import { BoardDecks } from "@/app/campaigns/[campaignId]/BoardPlanks";
 
 // A board's moving parts, marked on the ground under the figures: the levers,
 // plates and ways this viewer knows of, the squares about to give way, and
@@ -52,12 +55,13 @@ function outline(squares: ReadonlyArray<{ x: number; y: number }>): string {
     .join(" ");
 }
 
-export const BoardPartMarks = memo(function BoardPartMarks({ moving, all, width }: { moving: ViewParts | undefined; all: readonly MovingPart[] | undefined; width: number }) {
+export const BoardPartMarks = memo(function BoardPartMarks({ moving, all, terrain, width, genre }: { moving: ViewParts | undefined; all: readonly MovingPart[] | undefined; terrain: string; width: number; genre?: MapGenre }) {
   if (!moving && !all?.length) {
     return null;
   }
   return (
     <g pointerEvents="none">
+      {moving?.decks?.length ? <BoardDecks decks={moving.decks} terrain={terrain} width={width} genre={genre} /> : null}
       {moving?.cracks.map((index) => <Crack key={index} index={index} width={width} />)}
       {all?.map((part) => (
         <g key={part.id} opacity={part.state.off ? 0.4 : 1} data-part-outline={part.id}>

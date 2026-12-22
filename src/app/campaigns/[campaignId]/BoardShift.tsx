@@ -3,12 +3,16 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { HostSvgImage } from "@/components/ui/HostSvgImage";
 import { PALETTES, TILE, hashNoise, shade } from "@/app/campaigns/[campaignId]/battleMapCells";
-import { PitDefs, PitTile } from "@/app/campaigns/[campaignId]/battleMapPit";
+import { PitCrop } from "@/app/campaigns/[campaignId]/battleMapPit";
+import { PitDefs, PitTile } from "@/app/campaigns/[campaignId]/battleMapPitDrawn";
+import type { PitLook } from "@/app/campaigns/[campaignId]/usePitPicture";
+import { PlankSquare } from "@/app/campaigns/[campaignId]/BoardPlanks";
 import { calmMotion } from "@/app/campaigns/[campaignId]/terrainCanvasParts";
 import { backdropRect } from "@/lib/battlemap/backdrop";
 import { SHIFT_MS, borrowFrom, shiftPlay, type ShiftCell, type ShiftPlay } from "@/lib/battlemap/shift-play";
 import type { PartStyle } from "@/lib/battlemap/moving-parts";
 import { TERRAIN } from "@/lib/battlemap/types";
+import { laid, type Laid, type MapGenre } from "@/lib/battlemap/plank-lay";
 import type { PlayerMapView } from "@/lib/battlemap/view-types";
 
 // The ground changing, played once over the squares it changed on
@@ -65,20 +69,28 @@ function toneOf(ch: string, palette: (typeof PALETTES)[keyof typeof PALETTES]): 
   }
 }
 
+// One of each, so a board without a bridge is handed the same one every time.
+const NO_DECKS: readonly number[] = [];
+const NO_PLANKS: ReadonlyMap<number, Laid> = new Map();
+
 const vars = (values: Record<string, string>) => values as CSSProperties;
 // Three pieces a square of floor breaks into, in a square of 32.
 const SHARDS = ["M0 0 L20 0 L12 14 L0 19 Z", "M20 0 L32 0 L32 22 L17 32 L12 14 Z", "M0 19 L12 14 L17 32 L0 32 Z"];
 
-export function BoardShift({ view, painted }: { view: PlayerMapView; painted: HTMLCanvasElement | null }) {
+export function BoardShift({ view, painted, pits, genre }: { view: PlayerMapView; painted: HTMLCanvasElement | null; pits: PitLook; genre?: MapGenre }) {
   const n = view.moving?.shift?.n ?? 0;
-  const [seen, setSeen] = useState<{ mapId: string; terrain: string; n: number; play: ShiftPlay | null }>({ mapId: view.mapId, terrain: view.terrain, n, play: null });
+  const decks = view.moving?.decks ?? NO_DECKS;
+  const [seen, setSeen] = useState<{ mapId: string; terrain: string; n: number; decks: readonly number[]; play: ShiftPlay | null; planks: ReadonlyMap<number, Laid> }>({ mapId: view.mapId, terrain: view.terrain, n, decks, play: null, planks: NO_PLANKS });
   // Read from one terrain to the next while rendering, the way the grid finds
   // the squares that were just found (BattleMapGrid.tsx).
   if (seen.mapId !== view.mapId || seen.terrain !== view.terrain || seen.n !== n) {
-    const play = seen.mapId === view.mapId && !calmMotion() ? shiftPlay(seen, { terrain: view.terrain, width: view.width, shift: view.moving?.shift ?? null }) : null;
-    setSeen({ mapId: view.mapId, terrain: view.terrain, n, play: play ?? (seen.mapId === view.mapId ? seen.play : null) });
+    const same = seen.mapId === view.mapId;
+    const play = same && !calmMotion() ? shiftPlay(seen, { terrain: view.terrain, width: view.width, shift: view.moving?.shift ?? null }) : null;
+    // The bridges on either side of the change: one that comes down, one that lifts.
+    const planks = play ? new Map([...laid(seen.decks, seen.terrain, view.width), ...laid(decks, view.terrain, view.width)]) : seen.planks;
+    setSeen({ mapId: view.mapId, terrain: view.terrain, n, decks, play: play ?? (same ? seen.play : null), planks });
   }
-  const { play } = seen;
+  const { play, planks } = seen;
   const playing = play?.key;
   useEffect(() => {
     if (!playing) {
@@ -92,6 +104,9 @@ export function BoardShift({ view, painted }: { view: PlayerMapView; painted: HT
   // Taken once a play begins, before the new picture is painted.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const copy = useMemo(() => (play && painted && !backdrop ? copyOf(painted, [...play.cells.map((cell) => cell.index), ...(play.ride?.from ?? [])], width, height) : null), [play]);
+  // The pits as they were: the hook that paints them is a change behind.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const holes = useMemo(() => pits, [play]);
   // What each square became, off the nearest square that already was that: the
   // painted picture catches up a beat later, and flat tones would flash.
   const borrowed = useMemo(() => {
@@ -125,7 +140,10 @@ export function BoardShift({ view, painted }: { view: PlayerMapView; painted: HT
     const y = Math.floor((lent?.from ?? index) / width);
     const shown = lent?.picture ?? (pictured ? picture : null);
     if (ch === TERRAIN.pit) {
-      return <PitTile x={x} y={y} px={0} py={0} near={() => TERRAIN.pit} prefix="odm-shift-pit" />;
+      if (holes && holes !== "soon" && holes.squares.has(index)) {
+        return <PitCrop look={holes} index={index} width={width} side={TILE} />;
+      }
+      return holes ? <rect width={TILE} height={TILE} fill="#120e0a" /> : <PitTile x={x} y={y} px={0} py={0} near={() => TERRAIN.pit} prefix="odm-shift-pit" />;
     }
     return (
       <>
@@ -162,9 +180,10 @@ export function BoardShift({ view, painted }: { view: PlayerMapView; painted: HT
       {picture && !backdrop
         ? play.cells
             .filter(({ now }) => now !== TERRAIN.pit)
-            .map(({ index, now }) => (
+            .map(({ index, was, now }) => (
               <g key={index} transform={spot(index)} className="board-shift-under">
-                {face(index, now, false)}
+                {/* A bridge comes down over what it crosses. */}
+                {planks.has(index) && now === TERRAIN.floor ? face(index, was, true) : face(index, now, false)}
               </g>
             ))
         : null}
@@ -174,7 +193,7 @@ export function BoardShift({ view, painted }: { view: PlayerMapView; painted: HT
         <g clipPath={play.style === "slide" ? "url(#odm-shift-area)" : undefined}>
           {play.cells.map((cell) => (
             <g key={cell.index} transform={spot(cell.index)}>
-              <Square cell={cell} style={play.style} width={width} face={face} palette={palette} />
+              <Square cell={cell} style={play.style} width={width} face={face} palette={palette} under={pits ? <PlankSquare genre={genre} /> : null} plank={planks.get(cell.index)} genre={genre} />
             </g>
           ))}
         </g>
@@ -185,7 +204,7 @@ export function BoardShift({ view, painted }: { view: PlayerMapView; painted: HT
 
 type Face = (index: number, ch: string, pictured: boolean) => ReactNode;
 
-function Square({ cell, style, width, face, palette }: { cell: ShiftCell; style: PartStyle; width: number; face: Face; palette: (typeof PALETTES)[keyof typeof PALETTES] }) {
+function Square({ cell, style, width, face, palette, under, plank, genre }: { under: ReactNode; plank: Laid | undefined; genre: MapGenre; cell: ShiftCell; style: PartStyle; width: number; face: Face; palette: (typeof PALETTES)[keyof typeof PALETTES] }) {
   const { index, was, now, shuts, delay } = cell;
   const wait = vars({ "--shift-wait": `${delay}ms` });
   // The board's picture of a pit is the floor that opened, so the same
@@ -199,10 +218,9 @@ function Square({ cell, style, width, face, palette }: { cell: ShiftCell; style:
             {ground}
           </g>
           <g className={shuts ? "board-shift-back-shut" : "board-shift-back"} style={wait}>
-            {/* The underside: dark boards on an iron pin. */}
-            <rect width={TILE} height={TILE} fill="#2a2018" />
-            <path d="M0 8 H32 M0 16 H32 M0 24 H32" stroke="#120d09" strokeWidth={1.2} />
-            <rect y={14.5} width={TILE} height={3} fill="#6f6a63" />
+            {/* The underside: the painted set's boards, in shade. */}
+            {under}
+            <rect width={TILE} height={TILE} fill="#120d09" fillOpacity={under ? 0.4 : 1} stroke="#0d0b09" strokeWidth={2} />
           </g>
         </>
       );
@@ -230,6 +248,15 @@ function Square({ cell, style, width, face, palette }: { cell: ShiftCell; style:
         </>
       );
     case "slide": {
+      // A bridge runs out from its bank in one piece; a floor parts.
+      if (plank) {
+        const bank = vars({ "--slide-x": `${plank.dx * TILE}px`, "--slide-y": `${plank.dy * TILE}px` });
+        return (
+          <g className={shuts ? "board-shift-slide-shut" : "board-shift-slide"} style={{ ...wait, ...bank }}>
+            <PlankSquare genre={genre} turned={plank.across} />
+          </g>
+        );
+      }
       const away = vars({ "--slide-x": `${(index % width) % 2 ? TILE : -TILE}px` });
       return <g className={shuts ? "board-shift-slide-shut" : "board-shift-slide"} style={{ ...wait, ...away }}>{ground}</g>;
     }

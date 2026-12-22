@@ -256,7 +256,7 @@
     "app/campaigns/[campaignId]/mapToolState.ts#fallback": [["key",1,"the same key in the other case: a brush letter picks its brush with or without Shift"]],
     "app/campaigns/[campaignId]/canyonDraw.ts#partial": [["key",1,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
     "app/campaigns/[campaignId]/battleMapCanyon.tsx#partial": [["key",1,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
-    "lib/battlemap/render/painted.ts#partial": [["key",2,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
+    "lib/battlemap/render/painted.ts#partial": [["key",3,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
     "lib/battlemap/drop-logic.ts#partial": [["key",1,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
     "lib/battlemap/unseen.ts#partial": [["key",9,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
     "app/campaigns/[campaignId]/DmInitiativePanel.tsx#whole-single": [["key",1,"the round:index key of the turn a row was opened in (UI state, not a name)"]],
@@ -922,7 +922,7 @@
       ]
     ],
     "app/campaigns/[campaignId]/terrainDraw.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
-    "app/campaigns/[campaignId]/terrainDraw.ts#partial": [["key",4,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
+    "app/campaigns/[campaignId]/terrainDraw.ts#partial": [["key",3,"UI keys, ids, refs, view choices and documented defaults (a palette, a tile, a peer volume, the first sheet)"]],
     "app/campaigns/[campaignId]/useAmbienceAudio.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "app/campaigns/[campaignId]/useBoardCamera.ts#keyed": [["key",3,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "app/campaigns/[campaignId]/useBoardCamera.ts#number": [["key",6,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
@@ -4703,6 +4703,10 @@
     "lib/battlemap/moving-parts-presets.ts#first": [["key",1,"the one part a preset makes, back from the check every part passes"]],
     "app/campaigns/[campaignId]/MovingPartFields.tsx#whole": [["identity",1,"a trap of the rules or the workshop picked in the list, by its whole name as listed"]],
     "app/campaigns/[campaignId]/MovingPartsPanel.tsx#whole-single": [["key",1,"a part's name as just typed against the one it had: the same is no change"]],
-    "lib/battlemap/part-edit-logic.ts#partial": [["key",1,"a square or token taken by its place in a list of squares, never a record a text names"]]
+    "lib/battlemap/part-edit-logic.ts#partial": [["key",1,"a square or token taken by its place in a list of squares, never a record a text names"]],
+    "lib/battlemap/render/pits.ts#fallback": [["key",1,"a tile set's pit by the set's own id (scripts/test-map-painted.mjs holds every set to an entry); a set made later digs plain earth"]],
+    "lib/battlemap/render/pits.ts#partial": [["key",2,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
+    "app/campaigns/[campaignId]/usePitPicture.ts#partial": [["key",2,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
+    "app/campaigns/[campaignId]/BoardMapKey.tsx#partial": [["key",2,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]]
   }
 }
