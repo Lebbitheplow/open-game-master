@@ -14,6 +14,8 @@ import { ENTRY_NAME_MAX, MAX_INITIATIVE, MIN_INITIATIVE } from "@/lib/dm/initiat
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { TokenFace, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
+import { TakenOutStrip, useTakeOut } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
+import { useLeaving } from "@/app/campaigns/[campaignId]/useLeaving";
 import { useT } from "@/lib/locale";
 
 // The quick buttons open the console's own forms, which carry the Hand's
@@ -48,6 +50,12 @@ const ROW_ICON =
 const HEAD_ICON =
   "inline-flex size-9 items-center justify-center rounded-md border border-stone-700 text-stone-400 hover:text-stone-200 disabled:opacity-40 motion-press";
 
+// How long a row that left the order takes to fold away (--dur-quick).
+const ROW_LEAVES_MS = 200;
+
+// A row by who stands in it: somebody with a second turn has a second row.
+const rowKey = (entry: { id: string; reflex?: unknown }) => `${entry.id}${entry.reflex ? ":again" : ""}`;
+
 export function DmInitiativePanel({
   campaignId,
   encounter,
@@ -65,6 +73,8 @@ export function DmInitiativePanel({
   const [adding, setAdding] = useState(false);
   const [name, setName] = useState("");
   const [initiative, setInitiative] = useState(12);
+  const takeOut = useTakeOut(campaignId);
+  const order = useLeaving(encounter.order, rowKey, ROW_LEAVES_MS, encounter.id);
   // The fight tracker (GmDesk.tsx): every row's hit points, conditions and
   // quick buttons, where the table handed this panel the party's sheets.
   const desk = useGmDesk();
@@ -141,6 +151,7 @@ export function DmInitiativePanel({
             {t("In so far: {list}", { list: encounter.staged.map((entry) => `${entry.name} ${entry.initiative}`).join(", ") })}
           </p>
         ) : null}
+        <TakenOutStrip creatures={encounter.takenOut} takeOut={takeOut} />
         {error ? <p className="text-red-300">{error}</p> : null}
       </div>
     );
@@ -265,7 +276,16 @@ export function DmInitiativePanel({
         </div>
       ) : null}
       <ol className="space-y-1">
-        {encounter.order.map((entry, index) => {
+        {order.map(({ row: entry, key, index, leaving }) => {
+          if (leaving) {
+            return (
+              <li key={`gone-${key}`} aria-hidden="true" data-leaving="" className="reveal-height">
+                <div>
+                  <p className="truncate rounded-md border border-stone-800 px-2 py-3 text-xs text-stone-500">{entry.name}</p>
+                </div>
+              </li>
+            );
+          }
           // A combatant on the side its kind does not fight on wears that
           // side's colour down the row's edge and says it (SideBadge.tsx).
           const side = offSide(encounter, entry.id, entry.kind);
@@ -373,7 +393,13 @@ export function DmInitiativePanel({
                   type="button"
                   disabled={busy}
                   onClick={async () => {
-                    if (await appConfirm(t("Take {name} out of the order? They get no more turns in this fight.", { name: entry.name }), { actionLabel: t("Take out") })) {
+                    // A foe out of the order is still in the fight, which is not
+                    // what somebody wants who fielded one too many.
+                    const stays = entry.kind === "enemy" && takeOut.offered;
+                    const question = stays
+                      ? t("Take {name} out of the order? They get no more turns, but stay on the board and in the fight. For a creature that should not be here at all, use Take out of the fight in its quick actions.", { name: entry.name })
+                      : t("Take {name} out of the order? They get no more turns in this fight.", { name: entry.name });
+                    if (await appConfirm(question, { actionLabel: stays ? t("Out of the order") : t("Take out") })) {
                       void send({ op: "remove", id: entry.id });
                     }
                   }}
@@ -402,6 +428,7 @@ export function DmInitiativePanel({
                   sheets={desk.sheets}
                   variantRules={desk.variantRules}
                   onBoard={desk.onBoard.has(entry.id)}
+                  takeOut={takeOut}
                 />
                 </Suspense>
               ) : null}
@@ -409,6 +436,7 @@ export function DmInitiativePanel({
           );
         })}
       </ol>
+      <TakenOutStrip creatures={encounter.takenOut} takeOut={takeOut} />
       {adding ? (
         <div className="reveal flex flex-wrap items-center gap-1">
           <input

@@ -57,7 +57,7 @@ import { turncoatsAfterTheFight } from "@/lib/dm/departure";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { unknownRef, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
-import { textKey } from "@/lib/language/text-logic";
+import { findNamed, textKey } from "@/lib/language/text-logic";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { sheetSide, standingOn } from "@/lib/dm/combatant";
 import { applySheetFoeDamage, type SheetFoeBlow } from "@/lib/dm/sheet-foe-damage";
@@ -112,7 +112,7 @@ export function unknownEnemyRef(encounterId: string, field: string, ref: string 
   const living = listEnemies(encounterId).filter((enemy) => enemy.status === "alive");
   // A name the storyteller read before a person took the creature out of the
   // fight (fight-removal.ts): told so, or it looks for the typo.
-  const gone = ref?.trim() ? listRemovals(encounterId).find((removal) => removal.enemyId === ref.trim() || textKey(removal.name) === textKey(ref)) : undefined;
+  const gone = findNamed(listRemovals(encounterId), ref ?? "", (removal) => [removal.name, removal.enemyId]);
   const words = gone ? [`${gone.name} was taken out of this fight and is not in it: go on without it.`, tail].filter(Boolean).join(" ") : tail;
   return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), words);
 }

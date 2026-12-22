@@ -2,7 +2,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { effectsUpdate } from "@/lib/db/active-effects";
 import { getBattleMapForEncounter, getTokenByRef, insertToken, listTokens, type BattleMap } from "@/lib/db/battle-maps";
 import { getDatabase, parseJson } from "@/lib/db/core";
-import { getActiveEncounter, getEnemy, listEnemies, turnKey, type Encounter, type EncounterEnemy, type OrderEntry } from "@/lib/db/encounters";
+import { getActiveEncounter, getEnemy, listEnemies, saveEncounter, turnKey, type Encounter, type EncounterEnemy, type OrderEntry } from "@/lib/db/encounters";
 import { forgetRemoval, getRemoval, type FightRemoval } from "@/lib/db/fight-removals";
 import { getSheetById } from "@/lib/db/sheets";
 import { deleteRow, insertRow, readRow, writeRow, type KeptRow, type Row } from "@/lib/db/turn-rows";
@@ -15,7 +15,7 @@ import { holdForEnemies, personRunsTable } from "@/lib/dm/enemies-due";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { instancesOf, removeConditionInstances, type ConditionMetaMap } from "@/lib/dm/condition-logic";
-import { freeName, heldRowsBack, ownRow, seatBack, type HeldPlan } from "@/lib/dm/fight-removal-logic";
+import { freeName, heldRowsBack, ownRow, owedInTurn, seatBack, type HeldPlan } from "@/lib/dm/fight-removal-logic";
 import { nameForTheTable, saveFight, sayAtTheFight, spellsHeld, tellWaitingTurn } from "@/lib/dm/fight-removal";
 import { releaseGrapplesOutOfReach } from "@/lib/dm/grapple";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
@@ -180,7 +180,10 @@ export function putBackInFight(campaign: Campaign, enemyId: string): { name: str
   // the creature acts when its count comes round.
   const now = getActiveEncounter(campaign.id);
   if (now && sameTurn && traces.due && !(traces.acted?.took && traces.acted.round === now.round) && personRunsTable(campaign)) {
-    holdForEnemies(campaign, now, [enemyId]);
+    if (holdForEnemies(campaign, now, [enemyId]).length) {
+      now.legendary.due = owedInTurn(now.legendary.due ?? [], enemyId, traces.due);
+      saveEncounter(now);
+    }
   }
   // A grip on it, or of its, whose two no longer stand within reach.
   releaseGrapplesOutOfReach(campaign);

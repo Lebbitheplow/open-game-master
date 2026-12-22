@@ -32,8 +32,9 @@ export type FightTraces = {
   acted?: { round: number; took: boolean; owed: boolean };
   bonus?: number;
   turn?: { round: number; entry: NonNullable<LegendaryState["turns"]>["byId"][string] };
-  // It was still owed its turn before the player the pointer rests on.
-  due?: true;
+  // It was still owed its turn before the player the pointer rests on: who
+  // was owed theirs after it, nearest first.
+  due?: string[];
   lostSaid?: true;
   // The round it lost its turn in, with the line that says so still owed.
   lost?: number;
@@ -117,7 +118,7 @@ export function tracesOf(fight: Fight, id: string): FightTraces {
     ...(legendary.acted && (took || owed) ? { acted: { round: legendary.acted.round, took, owed } } : {}),
     ...(legendary.bonus?.ids.includes(id) ? { bonus: legendary.bonus.round } : {}),
     ...(legendary.turns && turn ? { turn: { round: legendary.turns.round, entry: turn } } : {}),
-    ...(legendary.due?.includes(id) ? { due: true as const } : {}),
+    ...(legendary.due?.includes(id) ? { due: legendary.due.slice(legendary.due.indexOf(id) + 1) } : {}),
     ...(legendary.lostSaid?.includes(id) ? { lostSaid: true as const } : {}),
     ...(legendary.lost?.includes(id) ? { lost: fight.round } : {}),
     ...(intent ? { intent: { round: fight.intents.round, intent } } : {}),
@@ -172,6 +173,13 @@ function seatInOrder(fight: Fight, entry: OrderEntry, after: readonly string[]) 
     order: [...fight.order.slice(0, at), entry, ...fight.order.slice(at)],
     turnIndex: at <= fight.turnIndex && fight.order.length ? fight.turnIndex + 1 : fight.turnIndex,
   };
+}
+
+// The turns owed, with the creature's own before whoever was owed one after it.
+export function owedInTurn(due: readonly string[], id: string, after: readonly string[]): string[] {
+  const others = due.filter((other) => other !== id);
+  const at = others.findIndex((other) => after.includes(other));
+  return at < 0 ? [...others, id] : [...others.slice(0, at), id, ...others.slice(at)];
 }
 
 // The creature's records back in the fight as it stands now. `entry` is its

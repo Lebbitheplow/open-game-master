@@ -102,6 +102,9 @@ await test("On their turn, the goblins due before Bram: one taken out leaves the
   assert.equal((await takeOut(world, foes[0].id)).status, 200);
   assert.deepEqual(world.encounter().legendary.due, [foes[1].id, foes[2].id]);
   assert.equal(getFloor(world.campaignId).mode, "hold", "the floor opened with goblins still due");
+  assert.equal((await putBack(world, foes[0].id)).status, 200);
+  assert.deepEqual(world.encounter().legendary.due, foes.map((foe) => foe.id), "it is owed its turn in its own place, not last");
+  await takeOut(world, foes[0].id);
   await takeOut(world, foes[1].id);
   const last = await takeOut(world, foes[2].id);
   assert.equal(last.lastFoe, true);

@@ -76,6 +76,17 @@
     transform var(--dur-move) var(--ease-settle),
     opacity var(--dur-move) var(--ease-settle);
 }
+/* A figure set down on the board fades in; one lifted off it fades out and up
+   (BoardStage.tsx LeavingFigures keeps it that long). */
+.token-figure { animation: token-in var(--dur-move) var(--ease-settle) backwards; }
+.token-out { animation: token-out var(--dur-move) var(--ease-settle) both; }
+.token-out .token-figure { animation: none; }
+@keyframes token-in {
+  from { opacity: 0; }
+}
+@keyframes token-out {
+  to { opacity: 0; transform: translateY(-10px); }
+}
 /* Aiming: the cone of attention, the flowing arc and the turning reticle. The
    loops travel a whole number of dash periods so they never visibly skip, at
    the mockup's pace (40 px in 700 ms, 24 px in 1200 ms). */
@@ -776,6 +787,11 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
   display: none;
 }
 [data-effects="low"] .token-lift,
+[data-effects="low"] .token-figure,
+[data-effects="low"] .token-out {
+  animation: none;
+}
+[data-effects="low"] .token-out { opacity: 0; }
 [data-effects="low"] .token-move.token-figure,
 [data-effects="low"] .board-spot {
   transition: none;
@@ -791,6 +807,9 @@ html[data-theme="light"] .check-card[data-crit="nat20"] {
   .board-banner-rule {
     display: none;
   }
+  .token-out { opacity: 0; }
+  .token-figure,
+  .token-out,
   .board-torch,
   .board-unseen-shimmer,
   .board-brink,

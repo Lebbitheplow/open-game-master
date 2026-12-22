@@ -9,6 +9,11 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dm/fight-return.ts#whole-single": [["identity", 3, "the spell a caster holds now against the one it held when the creature left, whole and folded by textKey, to drop a hold whose spell ended"], ["key", 1, "a kept column's value against the row's, both the database's own"]],
+    "lib/dm/fight-return.ts#keyed": [["key", 1, "the spells held read by the caster's own id; decides no record"]],
+    "app/campaigns/[campaignId]/useLeaving.ts#partial": [["key", 4, "a list's own row keys, to tell which rows just left it; decides no record"]],
+    "app/campaigns/[campaignId]/useLeaving.ts#whole": [["key", 1, "a list's own row key against the one a leaving row stood after; decides no record"]],
+    "lib/dm/fight-removal-logic.ts#whole-single": [["key", 1, "a creature's own id among the ids still owed a turn"]],
     "lib/dm/fight-removal-logic.ts#keyed": [["key", 1, "names already taken in this fight, to pick the next free number; decides no record"]],
     "lib/dm/fight-removal-logic.ts#partial": [["key", 3, "the engine's own keys cut at their marks to find a creature's id in them, and a numbered foe's count taken off its name to count on from it; decides no record"]],
     "lib/srd/target-dice-logic.ts#whole": [["key",1,"digits a regex already captured (a die's size and count in a spell's text)"]],
