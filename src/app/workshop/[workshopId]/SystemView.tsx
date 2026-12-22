@@ -153,6 +153,9 @@ export function SystemView({
           value={current.id}
           onChange={onChange}
           orientation="horizontal"
+          // Every tool on screen: a strip that only scrolled hid Rules,
+          // Plugin and Share from anyone with a mouse (issue 1543).
+          wrap
           className="mb-4 border-b border-stone-800/80 pb-1"
         />
       </div>

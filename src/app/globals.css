@@ -1783,6 +1783,15 @@ html[data-theme="light"] [data-state="checked"] > .kit-switch[data-menu-switch] 
   width: calc(var(--iw, 0px) - 16px);
   transform: translateX(calc(var(--ix, 0px) + 8px));
 }
+/* A sideways rail that wraps: the mark sits under its cell on whichever row
+   that is, so it is placed from the top by the cell's own row. */
+.rail-mark-rows {
+  left: 0;
+  top: 0;
+  height: 3px;
+  width: calc(var(--iw, 0px) - 16px);
+  transform: translate(calc(var(--ix, 0px) + 8px), calc(var(--iy, 0px) + var(--ih, 0px) + 1px));
+}
 @media (prefers-reduced-motion: reduce) {
   .rail-mark { transition: none; }
 }
