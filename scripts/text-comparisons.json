@@ -68,6 +68,7 @@
     "lib/codex/rename.ts#str-list": [["key", 7, "the tables and columns a rename may write (WRITABLE) and a fact's two columns, ODM's own schema names"]],
     "lib/codex/rename.ts#str-key": [["key", 1, "a table's writable columns by the table's own name"]],
     "app/campaigns/[campaignId]/CodexEntrySheet.tsx#str-eq": [["key", 10, "an entry's kind, a bond's status and stage, a busy action's id and a link's kind, ODM's own vocabulary compared as stored"]],
+    "app/campaigns/[campaignId]/CodexPaint.tsx#str-eq": [["key", 2, "an entry's kind and the busy action's id, ODM's own vocabulary compared as stored"]],
     "lib/codex/rename-logic.ts#str-list": [["key",1,"the rename preview's own group ids (RENAME_GROUPS), compared as stored"]],
     "lib/codex/rename-logic.ts#toUpperCase": [["display",4,"rename everywhere keeps the case a passage wrote a name in (caseLike): whether the old name stood in capitals, and the new name written in capitals there; the match itself is namesPattern's, never this"]],
     "lib/codex/rename-logic.ts#toLowerCase": [["display",4,"rename everywhere keeps the case a passage wrote a name in (caseLike): whether the old name stood in lower case, and the new name written in lower case there; the match itself is namesPattern's, never this"]],
