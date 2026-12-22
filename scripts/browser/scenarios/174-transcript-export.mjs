@@ -11,7 +11,7 @@
 // whole story's export offers Session recaps, and a player's file holds the
 // party's recap and their own part only.
 import { request } from "playwright-core";
-import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, openPanelTab, untilStill } from "../lib.mjs";
 
 // The day theme, returning the theme the page had so it can be put back.
 async function dayTheme(page) {
@@ -112,7 +112,7 @@ export default {
       check((await dialog.getByRole("radio", { name: /Players' copy/ }).count()) === 1, "the lead is offered the GM's copy beside the players'");
       check(/Voice transcript/.test((await dialog.textContent()) ?? ""), "the voice transcript is a section");
       for (const box of await boxes.all()) {
-        const size = await box.boundingBox();
+        const size = await laidOutBox(box);
         check(size && size.height >= 40, `a checklist row is a finger's height (${size?.height})`);
       }
       await untilStill(page);

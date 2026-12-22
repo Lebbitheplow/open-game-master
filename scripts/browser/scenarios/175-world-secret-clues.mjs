@@ -6,7 +6,7 @@
 // beside "Clues" moves. The Storyboard's Secrets and clues then lists that
 // secret, marked as a WorldForge secret, with the same clue under it, and no
 // warning calls the clue an orphan.
-import { axeViolations, check, eventually, settle, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, settle, untilStill } from "../lib.mjs";
 
 async function axeBothThemes(t, selector, label) {
   const { page } = t;
@@ -50,7 +50,7 @@ export default {
       await eventually(() => under.count(), { label: "the secret's clues, under it" });
       check((await under.locator("[data-secret-clue-count]").getAttribute("data-secret-clue-count")) === "0", "no clue leads here yet");
       const add = under.getByRole("button", { name: "Add a clue" });
-      const box = await add.boundingBox();
+      const box = await laidOutBox(add);
       check(box && box.height >= 40, `Add a clue is a finger-sized target (${box?.height})`);
       await t.tap(add);
       const words = under.getByPlaceholder("The ferryman's ledger has a page torn out").first();

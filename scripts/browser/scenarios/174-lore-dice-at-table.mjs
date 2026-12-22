@@ -10,7 +10,7 @@
 //   - a reload rolls nothing new; the GM's tap rerolls one die on record,
 //     and the storyteller and the player follow it.
 // Night and day, desktop and phone, axe on the GM's entry.
-import { axeViolations, check, eventually, newContext, openPanelTab, signIn, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, newContext, openPanelTab, signIn, untilStill } from "../lib.mjs";
 
 export default {
   name: "lore-dice-at-table",
@@ -62,7 +62,7 @@ export default {
       check((await label(0)).startsWith(`2d6 came to ${wolves}.`), `the GM's 2d6 is the storyteller's ${wolves} (${await label(0)})`);
       check((await label(1)).startsWith(`1d4 came to ${toll}.`), `the GM's 1d4 is the storyteller's ${toll} (${await label(1)})`);
       check(/^1d8 came to \d+\./.test(await label(2)), `the secret's die is kept too (${await label(2)})`);
-      const box = await chips.first().boundingBox();
+      const box = await laidOutBox(chips.first());
       check(box && box.height >= 28, `a die is a target a finger finds (${JSON.stringify(box)})`);
       await row.scrollIntoViewIfNeeded();
       await untilStill(page);

@@ -7,7 +7,7 @@
 // last, and session 1 lands. The GM's own voice print is then forgotten
 // from the table's settings. Phone and desktop, day and night, axe on the
 // dialog and the settings card, motion proved with getAnimations.
-import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, openPanelTab, untilStill } from "../lib.mjs";
 
 export default {
   name: "speaker-separation",
@@ -39,7 +39,7 @@ export default {
 
     // Hear the first voice: the button says it is playing and the dot breathes.
     const hear = rows.nth(0).getByRole("button", { name: "Hear Speaker 1" });
-    const box = await hear.boundingBox();
+    const box = await laidOutBox(hear);
     check(box && box.height >= 40 && box.width >= 40, `the play button is finger-sized (${box?.width}x${box?.height})`);
     await t.tap(hear);
     const stop = rows.nth(0).getByRole("button", { name: "Stop Speaker 1" });

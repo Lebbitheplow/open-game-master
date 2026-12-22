@@ -15,7 +15,7 @@
 //     secret passage or a field kept for the author.
 import fs from "node:fs";
 import { PDFDocument } from "pdf-lib";
-import { axeViolations, check, eventually, newContext, openPanelTab, signIn, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, newContext, openPanelTab, signIn, untilStill } from "../lib.mjs";
 
 export default {
   name: "export-print",
@@ -94,7 +94,7 @@ export default {
       await t.open(`/workshop/${workshopId}?system=bestiary`);
       const exportButton = page.locator(`${root}[data-testid="bestiary-export"]`).locator("visible=true").first();
       await eventually(() => exportButton.isVisible(), { timeoutMs: 30_000, label: "the Bestiary's Export for another tool" });
-      const box = await exportButton.boundingBox();
+      const box = await laidOutBox(exportButton);
       check(box && box.height >= 40, `a finger-sized button (${box?.height})`);
       await t.tap(exportButton);
       const dialog = page.locator('[data-testid="export-dialog"]').locator("visible=true").first();
@@ -240,10 +240,10 @@ export default {
       // Measured once the dialog has finished opening: it grows in from a
       // little smaller, and a box read mid-way is that much short.
       await untilStill(page);
-      const showBox = await show.boundingBox();
+      const showBox = await laidOutBox(show);
       check(showBox && showBox.height >= 40, `Show this now is a finger's size (${JSON.stringify(showBox)})`);
       for (const id of ["handout-print-pdf", "handout-print-png"]) {
-        const box = await page.locator(`[data-testid="${id}"]`).locator("visible=true").first().boundingBox();
+        const box = await laidOutBox(page.locator(`[data-testid="${id}"]`).locator("visible=true").first());
         check(box && box.height >= 40, `${id} is a finger's size (${JSON.stringify(box)})`);
       }
       await themed("world-handout", '[data-testid="handout-dialog"]');

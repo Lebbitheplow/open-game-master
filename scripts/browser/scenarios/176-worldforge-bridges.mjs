@@ -7,7 +7,7 @@
 // the region map uses, and its "located in" link beside the region map's
 // Part of, applied with one press. In a workshop: saving a WorldForge file
 // says what that file has no place for.
-import { axeViolations, check, eventually, openPanelTab, settle, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, openPanelTab, settle, untilStill } from "../lib.mjs";
 
 async function axeBothThemes(t, selector, label) {
   const { page } = t;
@@ -73,7 +73,7 @@ export default {
       const toWorld = sheet.locator('[data-testid="codex-open-world"]');
       await eventually(() => toWorld.count(), { label: "the door to her World page" });
       await toWorld.scrollIntoViewIfNeeded();
-      const doorBox = await toWorld.boundingBox();
+      const doorBox = await laidOutBox(toWorld);
       check(doorBox && doorBox.height >= 40, `Open in World is a finger-sized target (${doorBox?.height})`);
       await untilStill(page);
       await t.shot("codex-entry-door");
@@ -93,7 +93,7 @@ export default {
       const toCodex = entry.locator('[data-testid="world-open-codex"]');
       check((await toCodex.count()) === 1, "the World page has a door to the Codex");
       if (viewport === "phone") {
-        const box = await toCodex.boundingBox();
+        const box = await laidOutBox(toCodex);
         check(box && box.height >= 40, `Codex is a finger-sized target on a phone (${box?.height})`);
       }
       await toCodex.focus();

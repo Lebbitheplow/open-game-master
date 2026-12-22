@@ -631,3 +631,16 @@ export async function axeViolations(page, selector) {
       }));
   }, selector);
 }
+
+// A control's laid-out size, for the finger-size checks. Its rectangle read
+// while it, or the dialog it sits in, is still moving in is scaled by the
+// entrance (38px of 40 on a CI runner), and can fall a fraction of a pixel
+// short by rounding (27.99993 of 28); the layout's own numbers do neither.
+export async function laidOutBox(locator) {
+  return locator
+    .evaluate((node) => {
+      const rect = node.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: node.offsetWidth ?? rect.width, height: node.offsetHeight ?? rect.height };
+    })
+    .catch(() => null);
+}

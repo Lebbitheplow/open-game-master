@@ -9,7 +9,7 @@
 //     AI-run table with pictures on) is offered "Paint from this entry",
 //     told how it is painted, and pressing it shows where the picture is:
 //     waiting, painting, ready, or refused with why and Retry.
-import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, openPanelTab, untilStill } from "../lib.mjs";
 
 async function axeClean(page, selector, where) {
   const found = await axeViolations(page, selector);
@@ -120,7 +120,7 @@ export default {
     await eventually(() => start.count(), { label: "Paint from this entry" });
     check(/Paint from this entry/.test((await start.textContent()) ?? ""), "the button says what it does");
     check(/Secret passages are left out/.test((await entry.textContent()) ?? ""), "the hint says secrets stay out");
-    const box = await start.boundingBox();
+    const box = await laidOutBox(start);
     check(box && box.height >= 36, `a finger-sized button (${box?.height})`);
     await start.scrollIntoViewIfNeeded();
     await untilStill(page);

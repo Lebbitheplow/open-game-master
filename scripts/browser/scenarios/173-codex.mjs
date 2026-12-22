@@ -11,7 +11,7 @@
 // which has no portrait. The player's codex holds only what the table knows,
 // and its payload never carries the secret.
 import { request } from "playwright-core";
-import { axeViolations, check, eventually, hydrated, newContext, openPanelTab, settle, signIn, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, hydrated, laidOutBox, newContext, openPanelTab, settle, signIn, untilStill } from "../lib.mjs";
 
 async function openCodex(t) {
   const { page, root } = t;
@@ -121,7 +121,7 @@ export default {
       await eventually(() => paintStart.count(), { timeoutMs: 20_000, label: "Paint from this entry on her entry" });
       check(/Paint from this entry/.test((await paintStart.textContent()) ?? ""), "the button says what it does");
       check(/what the party knows of them/.test(await sheet.locator('[data-testid="codex-paint"]').innerText()), "and how she is painted");
-      const paintBox = await paintStart.boundingBox();
+      const paintBox = await laidOutBox(paintStart);
       check(paintBox && paintBox.height >= 40, `the Paint button is a finger-sized target (${paintBox?.height}px)`);
       await paintStart.scrollIntoViewIfNeeded();
       await untilStill(page);

@@ -13,7 +13,7 @@
 // The table is the seed's Living World Table, one per viewport, run by the
 // owner as a human GM with one player seated.
 import { request } from "playwright-core";
-import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, laidOutBox, openPanelTab, untilStill } from "../lib.mjs";
 
 async function axeBothThemes(t, selector, label) {
   const { page } = t;
@@ -160,7 +160,7 @@ export default {
     const pick = cause.getByRole("button", { name: "Who did it" });
     check((await pick.count()) === 1, "the dialog asks who did it, with a pick");
     check(/The world on its own/.test((await pick.textContent()) ?? ""), `the world is the answer already picked (${await pick.textContent()})`);
-    const target = await pick.boundingBox();
+    const target = await laidOutBox(pick);
     check(Boolean(target) && target.height >= 40, `the pick is a finger-sized target (${Math.round(target?.height ?? 0)}px)`);
     await pick.focus();
     await page.keyboard.press("Enter");
@@ -206,7 +206,7 @@ export default {
     await fell.scrollIntoViewIfNeeded();
     await axeBothThemes(t, "[data-testid='faction-fell-by']", "the who brought it down pick");
     const fellPick = fell.getByRole("button", { name: "Who brought it down" });
-    const fellTarget = await fellPick.boundingBox();
+    const fellTarget = await laidOutBox(fellPick);
     check(Boolean(fellTarget) && fellTarget.height >= 40, `that pick is a finger-sized target (${Math.round(fellTarget?.height ?? 0)}px)`);
     await t.tap(fellPick);
     await t.tap(page.getByRole("menuitemradio", { name: "The party" }).first());
