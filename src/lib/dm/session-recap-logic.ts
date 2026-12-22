@@ -8,6 +8,7 @@
 import { clipLine, estimateTokens } from "./context-budget.ts";
 import { SAID_IS_NOT_SHOWN, factVisibleTo, type FactKnownBy } from "./fact-logic.ts";
 import { phraseOffsets } from "../language/text-logic.ts";
+import { capitalized } from "../share/specs-logic.ts";
 
 // ---- the shape ----
 
@@ -336,8 +337,12 @@ export function recordRecap(material: RecordMaterial): PartyRecap {
   const story = material.chapterSummaries.length
     ? material.chapterSummaries
     : sampleEvenly(material.narration, 12).map((line) => firstSentences(line, 2));
-  if (!inShort.length) {
-    inShort.push(...story.slice(0, 5).map((paragraph) => firstSentences(paragraph, 1)));
+  // A session that recorded little still reads as a short list: its story's
+  // opening sentences fill in, never repeating a line already there.
+  for (const paragraph of story) {
+    if (inShort.length >= 3) break;
+    const line = firstSentences(paragraph, 1);
+    if (line && !inShort.includes(line)) inShort.push(line);
   }
   return normalizeParty({ leftOff: leftOffParts.filter(Boolean).join(" "), inShort, story });
 }
@@ -348,12 +353,23 @@ function sampleEvenly<T>(items: T[], count: number): T[] {
   return Array.from({ length: count }, (_, index) => items[Math.floor(index * step)]);
 }
 
-// One seat's recap from the record: their deeds, the rolls that mattered and
-// the facts only they learned, then the party's own short list.
-export function recordSeatRecap(input: { deeds: string[]; rolls: string[]; facts: string[]; partyInShort: string[] }): SeatRecap {
+// One seat's recap from the record: what they said they did (their own
+// lines, quoted as they wrote them), their deeds, the rolls that mattered and
+// the facts only they learned; then what the other characters said they did,
+// or the party's short list when nobody else spoke.
+export function recordSeatRecap(input: {
+  lines?: string[];
+  deeds: string[];
+  rolls: string[];
+  facts: string[];
+  others?: Array<{ name: string; lines: string[] }>;
+  partyInShort: string[];
+}): SeatRecap {
+  const quoted = (input.lines ?? []).slice(-3).map((line) => `\u201c${clip(line, 220)}\u201d`);
+  const others = (input.others ?? []).flatMap((other) => other.lines.slice(-2).map((line) => `${other.name}: \u201c${clip(line, 200)}\u201d`));
   return normalizeSeat({
-    did: [...input.deeds, ...input.rolls, ...input.facts.map((fact) => `You learned: ${fact}`)],
-    rest: input.partyInShort.slice(0, 4),
+    did: [...quoted, ...input.deeds, ...input.rolls, ...input.facts.map((fact) => `You learned: ${fact}`)],
+    rest: (others.length ? others : input.partyInShort).slice(0, 4),
   });
 }
 
@@ -361,10 +377,13 @@ export function recordSeatRecap(input: { deeds: string[]; rolls: string[]; facts
 
 export type ScopedFact = { subject: string; fact: string; knownBy: FactKnownBy; sourceSeq: number | null };
 
-// "Old Mara: she keeps the ferry", but not "Old Mara: Old Mara keeps the ferry".
+// "Old Mara: she keeps the ferry", but not "Old Mara: Old Mara keeps the
+// ferry", nor "the sunken archive: a tunnel leads toward the Sunken Archive":
+// a fact that names its subject anywhere is said as written. A subject is
+// stored lower case (normalizeSubject), so the label gets its capital back.
 function factLine(fact: ScopedFact): string {
   const subject = fact.subject.trim();
-  return subject && phraseOffsets(fact.fact, subject)[0] !== 0 ? `${subject}: ${fact.fact}` : fact.fact;
+  return subject && !phraseOffsets(fact.fact, subject).length ? `${capitalized(subject)}: ${fact.fact}` : fact.fact;
 }
 
 function inSpan(fact: ScopedFact, span: { fromSeq: number; toSeq: number }): boolean {
