@@ -10,6 +10,8 @@ import {
   TILE,
 } from "@/app/campaigns/[campaignId]/battleMapCells";
 import { BrinkStep } from "@/app/campaigns/[campaignId]/battleMapCanyon";
+import { BoardPartMarks } from "@/app/campaigns/[campaignId]/BoardPartMarks";
+import { BoardShift } from "@/app/campaigns/[campaignId]/BoardShift";
 import {
   AuraLayer,
   DrawingLayer,
@@ -161,10 +163,19 @@ export const BattleMapGrid = memo(
     const paintedSlotRef = useRef<HTMLDivElement | null>(null);
     useLayoutEffect(() => {
       const slot = paintedSlotRef.current;
-      if (!slot || slot.firstChild === painted) {
+      if (!slot || slot.lastChild === painted) {
         return;
       }
+      // The old picture stays under the new one while that rises in
+      // (usePaintedMap.ts takes it away), or the whole board would dip to its bare tiles
+      // each time a square of it changed.
+      const previous = painted ? slot.lastElementChild : null;
       slot.textContent = "";
+      if (previous instanceof HTMLCanvasElement) {
+        previous.style.animation = "none";
+        delete previous.dataset.paintedMap;
+        slot.appendChild(previous);
+      }
       if (painted) {
         slot.appendChild(painted);
       }
@@ -494,10 +505,12 @@ export const BattleMapGrid = memo(
           // so it needs no register and no tint (render/painted.ts). The
           // canvas goes into the slot above, not through an image URL.
           <foreignObject x={0} y={0} width={width * TILE} height={height * TILE} pointerEvents="none">
-            <div ref={paintedSlotRef} style={{ width: "100%", height: "100%" }} />
+            <div ref={paintedSlotRef} style={{ width: "100%", height: "100%", display: "grid" }} />
           </foreignObject>
         ) : null}
         {cells}
+        <BoardShift view={view} painted={isPainted ? painted : null} />
+        <BoardPartMarks moving={view.moving} all={view.movingParts} width={width} />
         {overlay?.brink ? <BrinkStep key={`brink-${overlay.brink.x}-${overlay.brink.y}`} x={overlay.brink.x} y={overlay.brink.y} /> : null}
         {/* The DM's overlay, the annotated picture, in the backdrop's
             register. Only the DM's projection carries it. */}

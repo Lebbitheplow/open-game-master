@@ -6,8 +6,9 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { FIGHTER, closeTables, table } from "./lib/enforce-spell-kit.mjs";
-import { layMap, onTurnOf } from "./lib/enforce-spells.mjs";
+import { FIGHTER, closeTables } from "./lib/enforce-spell-kit.mjs";
+import { onTurnOf } from "./lib/enforce-spells.mjs";
+import { HALL, ROOM, boardOf, charAt, fight, grid, maps, on, partNow, partRoute, post, preset, scene, spotOf, studioRoute, tokenOf, walk } from "./lib/moving-parts-world.mjs";
 
 const { test, finish } = suite("test-moving-parts");
 
@@ -18,12 +19,12 @@ const presets = await import("../src/lib/battlemap/moving-parts-presets.ts");
 const { viewParts } = await import("../src/lib/battlemap/view-parts.ts");
 const { describeParts } = await import("../src/lib/battlemap/parts-describe.ts");
 const { describeDrop } = await import("../src/lib/battlemap/serialize.ts");
+const { shiftPlay } = await import("../src/lib/battlemap/shift-play.ts");
+const editing = await import("../src/lib/battlemap/part-edit-logic.ts");
+const { pitShapes } = await import("../src/app/campaigns/[campaignId]/pitLook.ts");
 const { movingPartsSchema } = await import("../src/lib/schemas/map-paint.ts");
 
-const grid = (rows) => ({ drawn: rows.join(""), ground: rows.join(""), width: rows[0].length, height: rows.length, doors: {} });
-const ROOM = ["########", "#......#", "#......#", "#......#", "#......#", "#......#", "#......#", "########"];
 const rowsOf = (terrain, width) => terrain.match(new RegExp(`.{${width}}`, "g"));
-const preset = (name, input, g = grid(ROOM)) => presets.partFromPreset(name, { id: name, name, ...input }, g.width, g.height);
 const someone = (id, x, y, extra = {}) => ({ id, x, y, footprint: 1, falls: true, kind: "pc", ...extra });
 const ok = (outcome) => {
   assert.ok(!("error" in outcome) && !("nothing" in outcome), JSON.stringify(outcome));
@@ -166,7 +167,7 @@ await test("A board saved to the library is the map as drawn, whatever has gone 
   const g = grid(ROOM);
   const part = preset("trapdoor", { tiles: [{ x: 3, y: 3 }] });
   const out = ok(plan.planPart(part, g, []));
-  const saved = parts.asDrawn([{ ...part, state: { ...part.state, on: true, fired: 1, turn: 1, squares: out.squares } }], out.terrain);
+  const saved = plan.asDrawn([{ ...part, state: { ...part.state, on: true, fired: 1, turn: 1, squares: out.squares } }], { ...g, drawn: out.terrain, ground: out.terrain }, []);
   assert.equal(saved.terrain, g.drawn);
   assert.deepEqual(saved.parts[0].state, parts.FRESH_STATE);
 });
@@ -180,9 +181,11 @@ await test("The players' board carries nothing of a hidden part, a lever in sigh
   const lever = { ...preset("lever", { tiles: [{ x: 5, y: 5 }], pads: [{ x: 1, y: 1 }] }), id: "l", name: "Rusty lever" };
   const mimic = { ...preset("mimic", { tiles: [{ x: 6, y: 6 }] }), id: "m", name: "Mimic chest" };
   const view = viewParts({ parts: [hidden, lever, mimic], board: g, explored: all, mine: { x: 2, y: 2 } });
-  assert.deepEqual(view.parts.map((part) => [part.id, part.name, part.reach]), [["l", "Rusty lever", true], ["m", "", false]]);
+  assert.deepEqual(view.parts.map((part) => [part.id, part.name, part.reach]), [["l", "Rusty lever", true]]);
   assert.ok(!JSON.stringify(view).includes("Mimic"));
-  assert.equal(viewParts({ parts: [hidden, lever], board: g, explored: new Set(), mine: null }).parts.length, 0, "a lever nobody has seen");
+  const seenMimic = { ...mimic, state: { ...mimic.state, found: true } };
+  assert.deepEqual(viewParts({ parts: [seenMimic], board: g, explored: all, mine: null }).parts.map((part) => [part.name, part.mark]), [["Mimic chest", "ground"]]);
+  assert.equal(viewParts({ parts: [hidden, lever], board: g, explored: new Set(), mine: null }), null, "a lever nobody has seen, and that anything here can move");
 });
 
 await test("The AI GM reads one line a part, told which the players do not know, and nothing on a board without any.", () => {
@@ -193,61 +196,75 @@ await test("The AI GM reads one line a part, told which the players do not know,
   assert.match(describeDrop({ width: 3, terrain: ".&." }).join(" "), /& pit: 10 ft deep/);
 });
 
+await test("The board plays only what changed on the viewer's own ground: outward from the middle, a hole opening always, painting and finding never.", () => {
+  const before = { terrain: "..........", n: 3 };
+  const went = shiftPlay(before, { terrain: ".&&&......", width: 5, shift: { n: 4, style: "crumble", ride: null } });
+  assert.equal(went.style, "crumble");
+  assert.deepEqual(went.cells.map((cell) => [cell.index, cell.was, cell.now, cell.shuts]), [[1, ".", "&", false], [2, ".", "&", false], [3, ".", "&", false]]);
+  assert.ok(went.cells[0].delay > went.cells[1].delay && went.cells[1].delay === 0);
+  const shut = shiftPlay({ terrain: ".&........", n: 4 }, { terrain: "..........", width: 5, shift: { n: 5, style: "flip", ride: null } });
+  assert.deepEqual(shut.cells.map((cell) => [cell.was, cell.now, cell.shuts]), [["&", ".", true]]);
+  // A trap somebody set opens a pit with no part behind it; it still opens.
+  assert.equal(shiftPlay(before, { terrain: "....&.....", width: 5, shift: null }).style, "flip");
+  // The GM's brush, a square just explored and a step without a change.
+  assert.equal(shiftPlay(before, { terrain: "....#.....", width: 5, shift: { n: 3, style: "rise", ride: null } }), null);
+  assert.equal(shiftPlay({ terrain: "     .....", n: 3 }, { terrain: "#####.....", width: 5, shift: { n: 4, style: "rise", ride: null } }), null);
+  assert.equal(shiftPlay(before, { terrain: before.terrain, width: 5, shift: { n: 4, style: "rise", ride: null } }), null);
+});
+
+await test("A platform's trip and a room's turn say where the squares came from, and only the squares the viewer has explored.", () => {
+  const g = grid(ROOM);
+  const all = new Set(Array.from({ length: 64 }, (_, i) => i));
+  const at = (x, y) => tileIndex(8, x, y);
+  const ride = (part, explored = all) => viewParts({ parts: [part], board: g, explored, mine: null }).shift.ride;
+  const platform = preset("platform", { tiles: [{ x: 1, y: 1 }, { x: 2, y: 1 }] });
+  const out = { ...platform, state: { ...platform.state, on: true, fired: 1, turn: 1 } };
+  assert.deepEqual(ride(out), { from: [at(1, 1), at(2, 1)], dx: 3, dy: 0, turn: 0 });
+  assert.deepEqual(ride({ ...out, state: { ...out.state, on: false, fired: 2, turn: 2 } }), { from: [at(4, 1), at(5, 1)], dx: -3, dy: 0, turn: 0 });
+  assert.deepEqual(ride(out, new Set([at(1, 1)])).from, [at(1, 1)]);
+  const room = preset("turning", { tiles: [{ x: 2, y: 2 }, { x: 3, y: 3 }] });
+  assert.deepEqual(ride({ ...room, state: { ...room.state, on: true, fired: 1, turn: 1 } }), { from: [at(2, 2), at(3, 2), at(2, 3), at(3, 3)], dx: 0, dy: 0, turn: 1 });
+});
+
+await test("Pit squares side by side are one hole: walls only round the rim, and rungs to climb out by.", () => {
+  const walls = (near) => pitShapes(1, 1, near).filter((shape) => shape.kind === "fade").map((shape) => shape.fade).sort();
+  assert.deepEqual(walls(() => TERRAIN.floor), ["east", "foot", "north", "south", "west"]);
+  assert.deepEqual(walls(() => TERRAIN.pit), []);
+  // Unexplored beside it gives no rim away.
+  assert.deepEqual(walls((dx) => (dx < 0 ? " " : TERRAIN.pit)), []);
+  const lines = (near) => pitShapes(1, 1, near).filter((shape) => shape.kind === "line").length;
+  assert.ok(lines(() => TERRAIN.floor) > lines((dx) => (dx < 0 ? TERRAIN.pit : TERRAIN.floor)));
+});
+
+await test("The editor's tool: a drag makes a part inside the border, a lever asks for its square, and a drag over picked squares takes them away.", () => {
+  const drag = editing.dragSquares({ x: 0, y: 0 }, { x: 2, y: 1 }, 8, 8, false);
+  assert.deepEqual(drag, [{ x: 1, y: 1 }, { x: 2, y: 1 }]);
+  assert.equal(editing.dragSquares({ x: 0, y: 0 }, { x: 0, y: 0 }, 8, 8, true).length, 1, "a lever may be set in the border");
+  const made = editing.addPart([], { preset: "lever", name: "Gate", id: "a", tiles: drag }, 8, 8);
+  assert.equal(editing.wantsPads(made.part), true);
+  assert.equal(editing.wantsPads({ ...made.part, pads: [{ x: 5, y: 5 }] }), false);
+  assert.equal(editing.wantsPads(editing.addPart([], { preset: "trapdoor", name: "Trapdoor", id: "b", tiles: drag }, 8, 8).part), false);
+  assert.equal(editing.wantsPads(editing.addPart([], { preset: "plates", name: "Plates", id: "c", tiles: drag }, 8, 8).part), true);
+  assert.equal(editing.addPart(made.parts, { preset: "lever", name: "Gate", id: "d", tiles: drag }, 8, 8).part.name, "Gate 2");
+  assert.deepEqual(editing.addPart([], { preset: "way", name: "Way", id: "e", tiles: drag }, 8, 8), { error: "answer" });
+  assert.deepEqual(editing.addPart([], { preset: "trapdoor", name: "T", id: "f", tiles: [] }, 8, 8), { error: "squares" });
+  assert.deepEqual(editing.addPart(Array(parts.PART_LIMITS.parts).fill(made.part), { preset: "trapdoor", name: "T", id: "g", tiles: drag }, 8, 8), { error: "full" });
+  assert.deepEqual(editing.pickSquares(drag, [{ x: 2, y: 1 }], 8), [{ x: 1, y: 1 }]);
+  assert.equal(editing.pickSquares(drag, [{ x: 2, y: 1 }, { x: 3, y: 1 }], 8).length, 3);
+  assert.equal(editing.partAt(made.parts, { x: 2, y: 1 }).id, "a");
+  assert.equal(editing.partAt(made.parts, { x: 6, y: 6 }), null);
+});
+
 // ---- on a table ----
 
-const moveRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/move/route.ts");
-const partRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/part/route.ts");
-const studioRoute = await import("../src/app/api/campaigns/[campaignId]/dm/map-studio/route.ts");
-const { mintSession } = await import("../src/lib/auth.ts");
-const maps = await import("../src/lib/db/battle-maps.ts");
 const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
 const { getActiveBoard, getActiveEncounter, listEnemies, saveEncounter } = await import("../src/lib/db/encounters.ts");
-const { createPreparedMap, getPreparedMap, copyPreparedMaps, listPreparedMaps } = await import("../src/lib/db/prepared-maps.ts");
-const { openSceneOnPreparedMap, captureBoardIntoLibrary } = await import("../src/lib/dm/map-library.ts");
+const { getPreparedMap, copyPreparedMaps, listPreparedMaps } = await import("../src/lib/db/prepared-maps.ts");
+const { captureBoardIntoLibrary } = await import("../src/lib/dm/map-library.ts");
 const { zonesAfterMove } = await import("../src/lib/dm/zone-triggers.ts");
 const { fireFightEvents } = await import("../src/lib/dm/fight-events.ts");
 const { compactTurnTools, dmTurnTools, profileSignals } = await import("../src/lib/dm/turn.ts");
 const { sceneSecretsLine } = await import("../src/lib/dm/board-secrets.ts");
-
-const HALL = ["############", "#..........#", "#..........#", "#..........#", "#..........#", "############"];
-
-async function post(world, userId, route, path, body) {
-  globalThis.__odmTestToken = mintSession(userId).token;
-  const response = await route.POST(
-    new Request(`http://odm.test/api/campaigns/${world.campaignId}/${path}`, { method: "POST", body: JSON.stringify(body) }),
-    { params: Promise.resolve({ campaignId: world.campaignId }) },
-  );
-  return { status: response.status, body: await response.json().catch(() => ({})) };
-}
-const boardOf = (world) => maps.getBattleMapForEncounter(getActiveBoard(world.campaignId).id);
-const tokenOf = (world, refId) => maps.getTokenByRef(boardOf(world).id, refId);
-const spotOf = (world, refId) => ({ x: tokenOf(world, refId).x, y: tokenOf(world, refId).y });
-const charAt = (world, x, y) => boardOf(world).drawnTerrain[tileIndex(boardOf(world).width, x, y)];
-const walk = (world, hero, to) => onTurnOf(world, hero.id, () => post(world, world.sheet(hero.id).userId, moveRoute, "battle-map/move", to));
-const partNow = (world, id) => boardOf(world).movingParts.find((part) => part.id === id);
-
-// A fight on a map of our own with these parts on it.
-async function fight(list, spots = {}, rows = HALL) {
-  const seated = await table([FIGHTER]);
-  const { world, sheets: [hero], enemies: [foe] } = seated;
-  const map = await layMap(world, rows, { [hero.id]: spots.hero ?? { x: 2, y: 2 }, [foe.id]: spots.foe ?? { x: 10, y: 4 } });
-  maps.setBattleMapMovingParts(map.id, parts.normalizeMovingParts(list, rows[0].length, rows.length));
-  return { world, hero, foe, map };
-}
-// A scene opened on a library map with these parts on it.
-async function scene(list, { props = [], rows = HALL, others = [], gameSettings = {} } = {}) {
-  const world = await openWorld({ gameSettings });
-  const hero = world.addHero(FIGHTER);
-  const make = (name, movingParts, more = {}) => createPreparedMap({ campaignId: world.campaignId, name, width: rows[0].length, height: rows.length, terrain: rows.join(""), ambient: "bright", theme: "dungeon", seed: 3, movingParts, ...more });
-  const extra = others.map((name) => make(name, []));
-  const prepared = make("The hall", typeof list === "function" ? list(extra) : list, { scene: { props } });
-  const opened = openSceneOnPreparedMap(world.campaign(), prepared.id, "The hall");
-  assert.ok(!("error" in opened), JSON.stringify(opened));
-  maps.placeToken(tokenOf(world, hero.id).id, 2, 2);
-  return { world, hero, prepared, extra };
-}
-const HALL_GRID = grid(HALL);
-const on = (name, input) => preset(name, input, HALL_GRID);
 
 await test("A character who steps on a hidden trapdoor falls ten feet, prone, and stays down there; the players' board never hinted at it.", async () => {
   const { world, hero } = await fight([on("trapdoor", { tiles: [{ x: 4, y: 2 }] })]);
@@ -403,7 +420,7 @@ await test("A trap from the rules springs from the board by its own numbers.", a
 
 await test("A chest that was a mimic joins the fight where it stood; on a scene its fight begins on that board, everyone where they were.", async () => {
   const chest = { x: 4, y: 2, name: "Chest", kind: "prop", stamp: "chest" };
-  const mimic = on("mimic", { tiles: [{ x: 4, y: 2 }], pads: [{ x: 4, y: 2 }] });
+  const mimic = on("mimic", { tiles: [{ x: 4, y: 2 }], pads: [{ x: 4, y: 2 }], on: { kind: "use", check: null }, shown: true });
   const { world, hero } = await scene([mimic], { props: [chest, { x: 9, y: 4, name: "Barrel", kind: "prop" }] });
   maps.placeToken(tokenOf(world, hero.id).id, 3, 2);
   const touched = await post(world, world.sheet(hero.id).userId, partRoute, "battle-map/part", { partId: "mimic" });
@@ -451,7 +468,7 @@ await test("A smashed door is open.", async () => {
   const rows = HALL.map((row, y) => (y > 0 && y < 5 ? `${row.slice(0, 5)}${y === 2 ? "+" : "#"}${row.slice(6)}` : row));
   const { world, hero } = await fight([], { hero: { x: 4, y: 2 } }, rows);
   maps.setBattleMapScene(boardOf(world).id, { doors: { "5,2": "locked" } });
-  const { boardAfterBreaking } = await import("../src/lib/dm/moving-parts.ts");
+  const { boardAfterBreaking } = await import("../src/lib/dm/moving-parts-worked.ts");
   assert.deepEqual(boardAfterBreaking(world.campaign(), "a clay jug", hero.id, null), []);
   assert.equal(boardAfterBreaking(world.campaign(), "the oak door", hero.id, null).length, 1);
   assert.equal(boardOf(world).terrain[tileIndex(12, 5, 2)], "+");

@@ -62,8 +62,10 @@ export function BrushPalette({
   swatches?: Record<string, string>;
 }) {
   const t = useT();
-  const chasms = hostOffers(useCapabilities(), "chasmTerrain");
-  const brushes = chasms ? BRUSHES : BRUSHES.filter((option) => !CHASM_BRUSHES.includes(option));
+  const capabilities = useCapabilities();
+  const chasms = hostOffers(capabilities, "chasmTerrain");
+  const pits = hostOffers(capabilities, "movingParts");
+  const brushes = BRUSHES.filter((option) => (chasms || !CHASM_BRUSHES.includes(option)) && (pits || option !== "pit"));
   return (
     <div className="space-y-2">
       <ul data-pill-group="" className="space-y-1">

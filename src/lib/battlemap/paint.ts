@@ -10,7 +10,7 @@ import { TERRAIN, blocksMove, inBounds, isDrop, sealsPassage, tileIndex, type XY
 // Pure by design: no DB and no "@/" imports beyond the shared tile
 // primitives, so scripts/test-map-paint.mjs can drive it directly.
 
-export const BRUSHES = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "pit", "chasm", "platform", "unseenwall", "mirrorwall", "mirrorpool"] as const;
+export const BRUSHES = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "chasm", "platform", "pit", "unseenwall", "mirrorwall", "mirrorpool"] as const;
 export type Brush = (typeof BRUSHES)[number];
 
 // The brushes of the mirror canyon (types.ts TERRAIN.chasm onward): a

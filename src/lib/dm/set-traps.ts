@@ -28,6 +28,9 @@ import { getActiveBoard, getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { MAX_ZONES, type SpellZone } from "@/lib/battlemap/zones";
 import { TERRAIN, type XY } from "@/lib/battlemap/types";
+import { stepsToRest } from "@/lib/battlemap/footprint";
+import { occupiedTiles } from "@/lib/battlemap/view";
+import { tokenFootprint } from "@/lib/dm/board-reach";
 import { insideBorder } from "@/lib/dm/fight-ground-logic";
 import { zoneKey } from "@/lib/battlemap/zones-spells";
 import { SET_TRAP } from "@/lib/battlemap/zones-gear";
@@ -137,6 +140,14 @@ function openPit(map: BattleMap, at: XY): boolean {
 
 type Mover = { kind: "pc" | "enemy"; id: string };
 
+// The last of these squares nobody else stands on: a walk may pass through a
+// friend's square and may not end there.
+function restAt(map: BattleMap, mover: Mover, start: XY, steps: XY[]): XY {
+  const token = getTokenByRef(map.id, mover.id);
+  const kept = token ? stepsToRest(map.width, steps, tokenFootprint(token), occupiedTiles(map, listTokens(map.id), token, tokenFootprint)) : steps.length;
+  return kept > 0 ? steps[kept - 1] : start;
+}
+
 // The first creature to step on the trap's square (zone-triggers.ts): a
 // character who notices a hidden trap in passing stops short of it, and it
 // is no longer hidden; anyone else springs it, and it is spent. `stopAt` is
@@ -167,7 +178,7 @@ export function enterSetTrap(
       zone.hidden = false;
       return {
         lines: [`${sheet.name} notices the ${found.name} in passing (passive Perception ${passive} against DC ${spot.dc}) and stops short of it.`],
-        stopAt: at > 0 ? steps[at - 1] : start,
+        stopAt: restAt(map, mover, start, steps.slice(0, at)),
       };
     }
   }
@@ -194,7 +205,7 @@ export function enterSetTrap(
   // again (Locking Pit) leaves the floor as it was.
   const opened = Boolean(found.trap.fallFeet) && !found.trap.conditionsAlways?.length && openPit(map, zone.origin);
   const note = typeof outcome.note === "string" && outcome.note ? ` ${outcome.note}` : "";
-  return { lines: [`${name} steps on the ${found.name} at (${zone.origin.x},${zone.origin.y}) and springs it.${note}`], stopAt: held || opened ? steps[at] : null };
+  return { lines: [`${name} steps on the ${found.name} at (${zone.origin.x},${zone.origin.y}) and springs it.${note}`], stopAt: held || opened ? restAt(map, mover, start, steps.slice(0, at + 1)) : null };
 }
 
 // A Search that meets a hidden set trap's DC with the skill its text names

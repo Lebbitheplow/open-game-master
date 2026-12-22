@@ -171,6 +171,7 @@ Result:
   | `\|` | low wall | blocks movement, not sight; half cover behind it |
   | `^` | climb | climbing (doubled cost without a climb speed) |
   | `_` | chasm | a drop: flyers cross it, anyone else who ends up there falls the map's drop depth and leaves the board |
+  | `&` | pit | a hole 10 feet deep: flyers cross it, anyone else who ends up there falls in and stands on its floor |
   | `=` | unseen platform | open ground over the drop; players see the drop until the party finds it |
   | `*` | unseen wall | blocks movement, flying and attacks, not sight; players see the ground around it until found |
   | `%` | mirror wall | a wall that shows players every unseen square in its line of sight |

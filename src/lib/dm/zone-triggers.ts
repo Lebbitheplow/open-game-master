@@ -23,9 +23,10 @@ import { forcedEnemyMove } from "@/lib/dm/enemy-rider-falls";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
-import { overDrop } from "@/lib/battlemap/drop-logic";
-import { pushedIntoPit, settleDrops } from "@/lib/dm/drops";
+import { pushedOnto } from "@/lib/battlemap/drop-logic";
+import { pushedIntoPit } from "@/lib/dm/drops";
 import { partsAfterMove } from "@/lib/dm/moving-parts";
+import { landPush } from "@/lib/dm/push-landing";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import type { RollAttacker } from "@/lib/db/rolls";
@@ -134,15 +135,18 @@ function pushAlong(map: BattleMap, zone: SpellZone, token: BattleToken, feet: nu
   const taken = occupiedTiles(map, listTokens(map.id), token, tokenFootprint);
   const wide = saddle || (enemy?.ridesEnemyId && token.refId === enemy.id) ? 1 : tokenFootprint(token);
   let at: XY = { x: token.x, y: token.y };
+  const path: XY[] = [];
   for (let step = 0; step < Math.floor(feet / 5); step += 1) {
     const next = { x: at.x + ux, y: at.y + uy };
-    if (spaceRefusal(map, taken, next, wide, true)) {
+    const onto = pushedOnto(map.terrain, map.width, map.height, at, next, wide);
+    if (spaceRefusal(map, taken, next, wide, true) || onto === "wall") {
       break;
     }
     at = next;
-    // Pushed out over the drop, it goes no farther: it falls there, once
-    // the push is done (drops.ts settleDrops, asked by every area's strike).
-    if (overDrop(map.terrain, map.width, map.height, at, wide)) {
+    path.push(at);
+    // Pushed out over the drop or into a pit, it goes no farther: it falls
+    // there, once the push is done (push-landing.ts).
+    if (onto === "falls") {
       break;
     }
   }
@@ -151,13 +155,9 @@ function pushAlong(map: BattleMap, zone: SpellZone, token: BattleToken, feet: nu
   }
   const from = { x: token.x, y: token.y };
   const moved = pushedTo(map, token, at, enemy, saddle);
-  // Pushed out over the drop or a pit, it falls there (drops.ts); pushed onto
-  // a plate or a trapdoor, it sets it off (moving-parts.ts).
   const campaign = moved ? getCampaignById(map.campaignId) : null;
   if (campaign) {
-    pushedIntoPit(campaign, enemy?.id ?? token.refId, from);
-    partsAfterMove(campaign, { kind: enemy ? "enemy" : token.kind, refId: enemy?.id ?? token.refId }, from, [at], { forced: true });
-    settleDrops(campaign);
+    landPush(campaign, enemy?.id ?? token.refId, from, path);
   }
   return moved;
 }

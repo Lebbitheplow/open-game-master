@@ -44,7 +44,7 @@ import { buildingSkin, drawBuilding, holdsBuilding, type BuildingPlan } from "@/
 import { generateBattleMap, fnv1a, spotsBesideParty, spotsForTokens, tilesBetweenSides } from "@/lib/battlemap/generate";
 import { findPath, squeezedAt, walkPathWithBudget } from "@/lib/battlemap/movement";
 import { coverBetweenSpaces, hasLineOfSightBetween } from "@/lib/battlemap/los";
-import { footprintLookup, getActiveBattleMap, occupiedTiles } from "@/lib/battlemap/view";
+import { footprintLookup, occupiedTiles } from "@/lib/battlemap/view";
 import { seatMountedParty } from "@/lib/dm/mount-space";
 import { enemyFootprint, spaceRefusal } from "@/lib/battlemap/footprint";
 import { openSquaresBeside } from "@/lib/dm/companion-approach";
@@ -107,8 +107,9 @@ import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/
 import { echoStrikeFrom, moveEcho } from "@/lib/dm/mt-fb-echo";
 import { moveMind } from "@/lib/dm/scribe-mind";
 import { findNamed, textKey } from "@/lib/language/text-logic";
-import { pushedIntoPit, settleDrops } from "@/lib/dm/drops";
-import { partsAfterMove } from "@/lib/dm/moving-parts";
+import { pushedOnto } from "@/lib/battlemap/drop-logic";
+import { settleDrops } from "@/lib/dm/drops";
+import { landPush } from "@/lib/dm/push-landing";
 
 export { landTheFlightless } from "@/lib/dm/token-state";
 
@@ -1202,12 +1203,7 @@ function overTheEdge(campaign: Campaign, outcome: ForcedMove, refId: string, fro
   if (!outcome.moved) {
     return outcome;
   }
-  // Pushed onto a plate, a rotten floor or over a trapdoor sets it off as a
-  // step does, and a pit pushed into is fallen into.
-  const map = getActiveBattleMap(campaign.id);
-  const token = map ? getTokenByRef(map.id, refId) : null;
-  const sprung = map && token ? partsAfterMove(campaign, { kind: token.kind, refId }, from, [{ x: token.x, y: token.y }], { forced: true }) : [];
-  const fell = [...pushedIntoPit(campaign, refId, from), ...sprung, ...settleDrops(campaign)];
+  const fell = landPush(campaign, refId, from);
   return fell.length ? { ...outcome, fell } : outcome;
 }
 
@@ -1255,6 +1251,9 @@ export function pushTokenAway(
   }
   if (refused === "taken") {
     return { moved: false, reason: "someone stands behind it" };
+  }
+  if (pushedOnto(map.terrain, map.width, map.height, target, at, saddle ? 1 : tokenFootprint(target)) === "wall") {
+    return { moved: false, reason: "it is down in the pit, and the pit's wall is behind it" };
   }
   if (saddle) {
     return overTheEdge(campaign, "rider" in saddle ? leavesSaddle(campaign, saddle.rider, at) : characterLeavesSaddle(campaign, map, saddle.riderId, at), targetRef, { x: target.x, y: target.y });

@@ -26,7 +26,7 @@ import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { characterEscape } from "@/lib/dm/grapple";
 import { callsManacles, foesManacles, manaclesUse } from "@/lib/dm/manacles";
 import { setCarriedTrap } from "@/lib/dm/set-traps";
-import { workNamedPart } from "@/lib/dm/moving-parts";
+import { workNamedPart } from "@/lib/dm/moving-parts-worked";
 import { squeezeSlip } from "@/lib/dm/ar-ws-squeeze";
 import { handleEnemyTakeAction } from "@/lib/dm/enemy-actions";
 import { pin } from "@/lib/dm/grappler-pin";

@@ -3,12 +3,12 @@ import { footprintIndexes, footprintTiles, type Footprint } from "@/lib/battlema
 import { nearestStand, restandOn, type Standing } from "@/lib/battlemap/ground-change";
 import { doorKey, parseDoorKey, type DoorStates } from "@/lib/battlemap/scene";
 import { BRUSH_CHARS } from "@/lib/battlemap/paint";
-import { goesBySquare, type MovingPart, type PartState } from "@/lib/battlemap/moving-parts";
+import { FRESH_STATE, goesBySquare, type MovingPart, type PartState } from "@/lib/battlemap/moving-parts";
 
 // What a moving part does to the board when it goes off, and when it goes
 // back: the squares' new ground, the doors on them, and where everyone who
 // was standing there ends up. Pure, and it writes nothing: the runner
-// (src/lib/dm/moving-parts.ts) asks who leapt clear, applies the plan and
+// (src/lib/dm/moving-parts-run.ts) asks who leapt clear, applies the plan and
 // drops whoever is left over the opening.
 
 export type PartBoard = {
@@ -63,7 +63,8 @@ export function quarterTurn(block: { x: number; y: number; size: number }, at: X
 }
 
 // Where something standing `at` rides when the part travels or turns (`back`:
-// as it returns), or null when the part leaves it where it is.
+// as it returns, a room that turned three times all three), or null when the
+// part leaves it where it is.
 export function rideOf(part: MovingPart, width: number, back = false): (at: XY, footprint: Footprint) => XY | null {
   const does = part.does;
   if (does.kind === "move") {
@@ -73,9 +74,10 @@ export function rideOf(part: MovingPart, width: number, back = false): (at: XY, 
   }
   if (does.kind === "turn") {
     const block = turningBlock(part);
+    const turns = back ? part.state.fired % 4 : 1;
     return (at, footprint) =>
       at.x >= block.x && at.y >= block.y && at.x + footprint <= block.x + block.size && at.y + footprint <= block.y + block.size
-        ? quarterTurn(block, at, footprint, back)
+        ? Array.from({ length: turns }).reduce<XY>((spot) => quarterTurn(block, spot, footprint, back), at)
         : null;
   }
   return () => null;
@@ -148,8 +150,9 @@ export function partTargets(part: MovingPart, board: PartBoard, only?: readonly 
         return { error: "The turning block does not fit on the map." };
       }
       for (const from of footprintTiles(block, block.size as Footprint)) {
+        // Every square, alike or not: a bare room turns whoever stands in it.
         const to = quarterTurn(block, from, 1);
-        put(tileIndex(width, to.x, to.y), drawn[tileIndex(width, from.x, from.y)]);
+        out.set(tileIndex(width, to.x, to.y), drawn[tileIndex(width, from.x, from.y)]);
       }
       return out;
     }
@@ -230,6 +233,24 @@ export function planBack(part: MovingPart, board: PartBoard, standing: PartStand
   }
   Object.assign(doors, part.state.doors);
   return finish(board, targets, doors, {}, [], standing, rideOf(part, width, true));
+}
+
+// The parts of a board as they were drawn, and the ground, the locks and the
+// lights they moved put back: a board saved to the library is the map, not
+// the moment.
+export function asDrawn<Light extends XY>(parts: readonly MovingPart[], board: PartBoard, lights: readonly Light[]): { parts: MovingPart[]; terrain: string; doors: DoorStates; lights: Light[] } {
+  let now = board;
+  let lit = [...lights];
+  // Newest first, so squares two parts changed come back in order.
+  for (const part of parts.filter((entry) => entry.state.on).sort((a, b) => b.state.turn - a.state.turn)) {
+    const back = planBack(part, now, []);
+    if (!("error" in back) && !("nothing" in back)) {
+      now = { ...now, drawn: back.terrain, doors: back.doors };
+    }
+    const ride = rideOf(part, board.width, true);
+    lit = lit.map((light) => ({ ...light, ...(ride(light, 1) ?? {}) }));
+  }
+  return { parts: parts.map((part) => ({ ...part, state: { ...FRESH_STATE } })), terrain: now.drawn, doors: now.doors, lights: lit };
 }
 
 function finish(

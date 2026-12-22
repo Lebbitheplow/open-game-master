@@ -182,14 +182,16 @@ function seedOf(key: string): number {
 // party finds them (unseen.ts shownTerrain). So the picture, and the dressing
 // laid from these rows, are the same before a square is found and after, and
 // for the GM's board too. The play board draws the found slabs and panes
-// over it (battleMapCanyon.tsx).
+// over it (battleMapCanyon.tsx). A pit is painted as the floor it opened in:
+// the board draws the hole over it (battleMapPit.tsx), at once, without
+// waiting for a new picture.
 function terrainRows({ terrain, width, height }: Pick<PaintRequest, "terrain" | "width" | "height">): string[] {
   const shown = paintedGround(terrain, width, height);
   return Array.from({ length: height }, (_, y) => shown.slice(y * width, (y + 1) * width).padEnd(width, " "));
 }
 
 function paintedGround(terrain: string, width: number, height: number): string {
-  if (!terrain.includes(TERRAIN.platform) && !terrain.includes(TERRAIN.unseenwall)) {
+  if (![TERRAIN.platform, TERRAIN.unseenwall, TERRAIN.pit].some((ch) => terrain.includes(ch))) {
     return terrain;
   }
   const looks = apparentWalls(terrain, width, height);
@@ -203,6 +205,8 @@ function paintedGround(terrain: string, width: number, height: number): string {
       // reads a wall with nothing to vote for.
       const ground = looks.get(index) ?? TERRAIN.floor;
       out += ground === " " ? TERRAIN.floor : ground;
+    } else if (ch === TERRAIN.pit) {
+      out += TERRAIN.floor;
     } else {
       out += ch;
     }

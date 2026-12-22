@@ -23,6 +23,7 @@ import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { heldAloft } from "@/lib/battlemap/drop-logic";
 import { footprintIndexes } from "@/lib/battlemap/footprint";
 import { goesBySquare, type MovingPart, type PartState } from "@/lib/battlemap/moving-parts";
+import { partSquares } from "@/lib/battlemap/view-parts";
 import { overOpening, partTargets, planBack, planPart, rideOf, type PartBoard, type PartPlan, type PartStanding } from "@/lib/battlemap/moving-parts-plan";
 import { tileIndex } from "@/lib/battlemap/types";
 import { footprintLookup } from "@/lib/battlemap/view";
@@ -36,6 +37,7 @@ import { closeScene } from "@/lib/dm/map-studio";
 import { openSceneOnPreparedMap } from "@/lib/dm/map-library";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { fightOnSceneBoard } from "@/lib/dm/moving-parts-fight";
+import { partySight } from "@/lib/dm/party-sight";
 import { placeArrivals } from "@/lib/dm/place-arrivals";
 import { springTrapOn } from "@/lib/dm/trap-run";
 import { saveSaid, trapUsed } from "@/lib/roll-parts";
@@ -56,7 +58,11 @@ export type Cause = {
   // The squares stepped on, for a part that goes one at a time.
   only?: number[];
 };
-export type Ran = { lines: string[] } | { refused: string };
+// `open`: it happened where the party could see it, so the table is told
+// (moving-parts.ts tell); otherwise only the GM is.
+export type Ran = { lines: string[]; open: boolean } | { refused: string };
+// What one kind of part did, before anyone asks who saw it.
+type Did = { lines: string[] } | { refused: string };
 
 const mapNow = (campaign: Campaign): { encounter: Encounter; map: BattleMap } | null => {
   const encounter = getActiveBoard(campaign.id);
@@ -110,13 +116,12 @@ function leapers(campaign: Campaign, encounter: Encounter, part: MovingPart, boa
     return { ids, lines };
   }
   for (const token of standing.filter((entry) => overOpening(targets, board.width, entry))) {
-    const said = saveSaid("against", trapUsed(part.name));
     const sheet = token.kind === "pc" ? getSheetById(token.refId) : null;
     const enemy = token.kind === "enemy" ? getEnemy(token.refId) : null;
     const save = sheet && sheet.currentHp > 0
-      ? rollCharacterSave(campaign, turn, sheet, "dex", part.leap as number, said)
+      ? rollCharacterSave(campaign, turn, sheet, "dex", part.leap as number, saveSaid("against", trapUsed(part.name)))
       : enemy
-        ? rollEnemySave(campaign.id, enemy, "dex", part.leap as number, { record: { turn, save: said } })
+        ? rollEnemySave(campaign.id, enemy, "dex", part.leap as number, { record: { turn, save: saveSaid("against", trapUsed(part.name)) } })
         : null;
     if (save?.success) {
       ids.add(token.id);
@@ -149,7 +154,7 @@ function writePlan(campaign: Campaign, map: BattleMap, part: MovingPart, plan: P
   forgetExplored(map.id, plan.changed);
 }
 
-function changeSquares(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, turn: DmTurn, only?: number[]): Ran {
+function changeSquares(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, turn: DmTurn, only?: number[]): Did {
   const board = boardOf(map);
   const standing = standingOn(encounter, map);
   const leapt = leapers(campaign, encounter, part, board, standing, turn, only);
@@ -192,7 +197,7 @@ const propOn = (map: BattleMap, part: MovingPart) => {
   return listTokens(map.id).find((token) => token.kind === "prop" && own.has(tileIndex(map.width, token.x, token.y))) ?? null;
 };
 
-function changeObject(campaign: Campaign, map: BattleMap, part: MovingPart, look: { name: string; stamp: string }): Ran {
+function changeObject(campaign: Campaign, map: BattleMap, part: MovingPart, look: { name: string; stamp: string }): Did {
   const was = propOn(map, part);
   if (was) {
     setTokenLook(was.id, look);
@@ -214,7 +219,7 @@ const withArticle = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${
 // The object was a creature: it is gone, and the creature stands in its
 // place. In a fight it joins as reinforcements do; on a scene its fight
 // begins there and then, on the board everyone is standing on.
-function wakeCreature(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, monster: string, turn: DmTurn): Ran {
+function wakeCreature(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, monster: string, turn: DmTurn): Did {
   const was = propOn(map, part);
   const what = was ? `the ${was.name.toLowerCase()}` : "something here";
   if (encounter.kind === "scene") {
@@ -237,7 +242,7 @@ function wakeCreature(campaign: Campaign, encounter: Encounter, map: BattleMap, 
 
 // A trap goes off on whoever set it off and whoever stands on its squares,
 // by its own numbers, through the engines apply_hazard runs.
-function springTrap(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, name: string, turn: DmTurn, by: Who | null): Ran {
+function springTrap(campaign: Campaign, encounter: Encounter, map: BattleMap, part: MovingPart, name: string, turn: DmTurn, by: Who | null): Did {
   const found = trapAt(name, campaign.id);
   if (!found) {
     return { refused: `No trap is named "${name}".` };
@@ -267,7 +272,7 @@ function springTrap(campaign: Campaign, encounter: Encounter, map: BattleMap, pa
   return { lines };
 }
 
-function goToMap(campaign: Campaign, encounter: Encounter, part: MovingPart, to: { mapId: string; name: string }): Ran {
+function goToMap(campaign: Campaign, encounter: Encounter, part: MovingPart, to: { mapId: string; name: string }): Did {
   if (encounter.kind !== "scene") {
     return { refused: "The party cannot leave for another map in the middle of a fight." };
   }
@@ -282,6 +287,8 @@ function goToMap(campaign: Campaign, encounter: Encounter, part: MovingPart, to:
 
 // ---- going off, going back ----
 
+const turnAfter = (all: readonly MovingPart[]) => Math.max(0, ...all.map((entry) => entry.state.turn)) + 1;
+
 export function firePart(campaign: Campaign, partId: string, cause: Cause = {}, turn?: DmTurn): Ran {
   const now = mapNow(campaign);
   const part = now?.map.movingParts.find((entry) => entry.id === partId);
@@ -291,12 +298,18 @@ export function firePart(campaign: Campaign, partId: string, cause: Cause = {}, 
   if (part.after === "toggles" && part.state.on) {
     return restorePart(campaign, partId, turn);
   }
+  // Set off twice, a platform would travel on from where it was drawn and a
+  // changed chest would forget what it had been.
+  if (part.state.on && part.after !== "again" && !goesBySquare(part.does)) {
+    return { refused: `${part.name} has gone off already. Put it back first.` };
+  }
   const { encounter, map } = now;
+  const sight = partySight(map);
   // Off its wait before it runs, so a part that fails halfway is not run
   // again by the same round.
   const only = goesBySquare(part.does) ? cause.only : undefined;
   savePart(map.id, part.id, (state) => ({ due: null, lastRound: encounter.round, waiting: only ? state.waiting.filter(([index]) => !only.includes(index)) : state.waiting }));
-  const done = withTurn(campaign, turn, (rolls): Ran => {
+  const done = withTurn(campaign, turn, (rolls): Did => {
     switch (part.does.kind) {
       case "prop":
         return changeObject(campaign, map, part, part.does);
@@ -313,18 +326,25 @@ export function firePart(campaign: Campaign, partId: string, cause: Cause = {}, 
   if ("refused" in done) {
     return done;
   }
+  // The party is on another map: nothing there is this part, whatever its id.
+  if (part.does.kind === "map") {
+    return { ...done, open: true };
+  }
   // On the board that is up now: a fight begun on a scene carried the part over.
   const after = mapNow(campaign);
+  const changed = after?.map.movingParts.find((entry) => entry.id === part.id);
+  const open = Boolean(after && after.map.id !== map.id) || partSquares(changed ?? part, map.width).some((index) => sight.has(index));
   if (after) {
     savePart(after.map.id, part.id, (state, all) => ({
       on: true,
       fired: state.fired + 1,
-      turn: Math.max(0, ...all.map((entry) => entry.state.turn)) + 1,
+      turn: turnAfter(all),
+      seen: state.seen || open,
       back: part.after === "returns" ? encounter.round + part.rounds : null,
     }));
   }
   publishBattleMapUpdate(campaign.id);
-  return done;
+  return { ...done, open };
 }
 
 export function restorePart(campaign: Campaign, partId: string, turn?: DmTurn): Ran {
@@ -333,15 +353,13 @@ export function restorePart(campaign: Campaign, partId: string, turn?: DmTurn): 
   if (!now || !part) {
     return { refused: "That part is not on this board." };
   }
+  if (!part.state.on && part.state.due === null && !part.state.waiting.length) {
+    return { refused: `${part.name} is as it was drawn: there is nothing to put back.` };
+  }
   const { encounter, map } = now;
   const prop = part.state.prop;
-  if (prop) {
-    if (prop.made) {
-      deleteToken(prop.id);
-    } else {
-      setTokenLook(prop.id, prop);
-    }
-  }
+  const sight = partySight(map);
+  const open = partSquares(part, map.width).some((index) => sight.has(index));
   const plan = planBack(part, boardOf(map), standingOn(encounter, map));
   if ("error" in plan) {
     return { refused: plan.error };
@@ -349,8 +367,14 @@ export function restorePart(campaign: Campaign, partId: string, turn?: DmTurn): 
   if (!("nothing" in plan)) {
     writePlan(campaign, map, part, plan, true);
   }
-  savePart(map.id, part.id, (state, all) => ({ on: false, back: null, due: null, waiting: [], squares: [], doors: {}, prop: null, lastRound: encounter.round, turn: Math.max(0, ...all.map((entry) => entry.state.turn)) + 1 }));
+  if (prop?.made) {
+    deleteToken(prop.id);
+  } else if (prop) {
+    setTokenLook(prop.id, prop);
+  }
+  // As it was drawn, ready to go off again from the start.
+  savePart(map.id, part.id, (_, all) => ({ on: false, fired: 0, back: null, due: null, waiting: [], squares: [], doors: {}, prop: null, lastRound: encounter.round, turn: turnAfter(all) }));
   const fell = settleDrops(campaign, turn);
   publishBattleMapUpdate(campaign.id);
-  return { lines: [`${part.name}: ${part.does.kind === "move" ? "it slides back." : "it goes back to how it was."}`, ...fell] };
+  return { lines: [`${part.name}: ${part.does.kind === "move" ? "it slides back." : "it goes back to how it was."}`, ...fell], open };
 }

@@ -92,6 +92,7 @@ import {
   type TurnHudBudget,
 } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { IntentLayer } from "@/app/campaigns/[campaignId]/BoardIntent";
+import { BoardPartsBar } from "@/app/campaigns/[campaignId]/BoardPartsBar";
 import { BoardMapKey } from "@/app/campaigns/[campaignId]/BoardMapKey";
 import { BoardCameraControls, BoardKeyStrip, BoardOrderDialog, BoardOrderStrip, boardHintText, PlayAsStrip } from "@/app/campaigns/[campaignId]/BoardPanelParts";
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
@@ -616,6 +617,16 @@ export function BattleMapPanel({
       setHover(null);
       const feet = (done.undone as { feet?: unknown } | undefined)?.feet;
       moveNotes.push([{ text: typeof feet === "number" ? t("Back where you stood: {feet} feet of movement returned.", { feet }) : t("Back where you stood."), tone: "move" }]);
+    }
+    await refreshBattleMap();
+  }
+
+  // A lever or a way beside the character, worked by its player; or any part
+  // of the map, worked by the GM (src/lib/dm/moving-parts.ts).
+  async function workPart(partId: string, deed: "go" | "back" | null) {
+    const done = await (deed ? post("/dm/map-studio", { do: "part", partId, deed }) : post("/battle-map/part", { partId }));
+    if (done && typeof done.note === "string" && done.note) {
+      moveNotes.push([{ text: done.note, tone: "move" }]);
     }
     await refreshBattleMap();
   }
@@ -1867,6 +1878,13 @@ export function BattleMapPanel({
           })}
         </p>
       </div>
+      <BoardPartsBar
+        inReach={canDirect ? [] : (view.moving?.parts.filter((part) => part.use && part.reach) ?? [])}
+        all={canDirect ? (view.movingParts ?? null) : null}
+        busy={busy}
+        onUse={(partId) => void workPart(partId, null)}
+        onDeed={(partId, deed) => void workPart(partId, deed)}
+      />
       {error ? <p className="text-[11px] text-red-400">{error}</p> : null}
       {pairAsk ? (
         <TargetChips

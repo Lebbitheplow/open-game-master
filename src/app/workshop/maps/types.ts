@@ -1,6 +1,7 @@
 import type { MapTheme } from "@/lib/battlemap/generate";
 import type { Backdrop } from "@/lib/battlemap/backdrop";
 import type { DoorStates, LightZone, MapDrawing, MapLabel, MapProp, SceneAmbience } from "@/lib/battlemap/scene";
+import type { MovingPart } from "@/lib/battlemap/moving-parts";
 import type { MapSkin } from "@/lib/battlemap/skins";
 import type { AmbientLight, MapLight } from "@/lib/battlemap/types";
 
@@ -40,6 +41,8 @@ export type PreparedMap = {
   drawings?: MapDrawing[];
   // How deep its chasm is, in feet; null is the default depth.
   dropFeet?: number | null;
+  // Trapdoors, gates on levers and the rest of what changes in play.
+  movingParts?: MovingPart[];
   // What it is painted with; empty means the setting and theme decide.
   skin?: MapSkin;
 };

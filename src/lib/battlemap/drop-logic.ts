@@ -49,6 +49,18 @@ export function inPit(terrain: string, width: number, height: number, at: XY, fo
   return mostlyOver(terrain, width, height, at, footprint, (ch) => ch === TERRAIN.pit);
 }
 
+// What the next square of a push does to a creature: it goes no farther once
+// it is out over the drop or in a pit it was not in, and one already down a
+// pit is only shoved along its floor, held by the wall.
+export function pushedOnto(terrain: string, width: number, height: number, at: XY, next: XY, footprint: Footprint): "wall" | "falls" | "on" {
+  const down = inPit(terrain, width, height, at, footprint);
+  const below = inPit(terrain, width, height, next, footprint);
+  if (down) {
+    return below ? "on" : "wall";
+  }
+  return below || overDrop(terrain, width, height, next, footprint) ? "falls" : "on";
+}
+
 function mostlyOver(terrain: string, width: number, height: number, at: XY, footprint: Footprint, is: (ch: string) => boolean): boolean {
   let squares = 0;
   let open = 0;

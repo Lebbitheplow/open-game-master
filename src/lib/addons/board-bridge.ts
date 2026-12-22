@@ -139,6 +139,7 @@ const LEGEND = {
   "+": "door",
   "|": "lowwall",
   "^": "climb",
+  "&": "pit",
   // The mirror canyon (src/lib/battlemap/unseen.ts). A player's board shows an
   // unseen platform or wall only once the party has found it.
   _: "chasm",

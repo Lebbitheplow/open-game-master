@@ -4,7 +4,7 @@ import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getActiveBoard } from "@/lib/db/encounters";
 import { buildPlayerMapView } from "@/lib/battlemap/view";
 import { dominatedRefusal } from "@/lib/dm/companion-command";
-import { workPart } from "@/lib/dm/moving-parts";
+import { workPart } from "@/lib/dm/moving-parts-worked";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { requestT } from "@/lib/request-locale";
 
@@ -14,7 +14,7 @@ export const dynamic = "force-dynamic";
 const partSchema = z.object({ partId: z.string().min(1).max(40) });
 
 // A player's character works a lever, a wheel or a lock on the board beside
-// them (src/lib/dm/moving-parts.ts workPart, which holds every rule of it).
+// them (src/lib/dm/moving-parts-worked.ts workPart, which holds every rule of it).
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
   const context = await requireMember(campaignId);

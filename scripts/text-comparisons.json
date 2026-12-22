@@ -4724,6 +4724,25 @@
     "lib/i18n/distance.ts#str-key": [["key",1,"the metres languages' codes (fr, es, de), a fixed table, never a record's name"]],
     "lib/battlemap/spell-glyph-logic.ts#str-key": [["key",1,"an area's engine shape (cone, cube, line, sphere, cylinder) read to its catalog word, the engine's own vocabulary"]],
     "lib/world/place-credit.ts#str-eq": [["key",1,"a faction's stored kind (deity) and a cause's kind"]],
-    "lib/world/place-credit-logic.ts#str-list": [["key",1,"the fixed place states and a deed's fixed kinds"]]
+    "lib/world/place-credit-logic.ts#str-list": [["key",1,"the fixed place states and a deed's fixed kinds"]],
+    "lib/dm/moving-parts-run.ts#toLowerCase": [["display",4,"an object's, a creature's or a trap's name inside a sentence, shown, never compared"]],
+    "lib/battlemap/moving-parts.ts#str-list": [["key",4,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "lib/battlemap/moving-parts.ts#str-eq": [["key",3,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "lib/battlemap/moving-parts-plan.ts#str-list": [["key",1,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "lib/battlemap/moving-parts-plan.ts#str-eq": [["key",1,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "lib/battlemap/view-parts.ts#str-list": [["key",1,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "lib/dm/moving-parts-run.ts#str-eq": [["key",7,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "lib/dm/moving-parts-worked.ts#toUpperCase": [["display",1,"the first letter of a sentence the table reads, never compared"]],
+    "lib/dm/moving-parts.ts#str-eq": [["key",5,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "lib/dm/moving-parts-worked.ts#str-list": [["english-extra",1,"what a smashed door is called: another language's leaves the door as it was drawn for the GM to open, as every smashed door did before"]],
+    "lib/dm/shift-ground.ts#str-list": [["key",1,"the tool's fixed choices of ground and deed"]],
+    "lib/dm/shift-ground.ts#str-eq": [["key",1,"a tool argument that may arrive as the text true"]],
+    "lib/battlemap/moving-parts-presets.ts#str-list": [["key",1,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "app/campaigns/[campaignId]/MovingPartFields.tsx#str-eq": [["key",1,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "app/campaigns/[campaignId]/MovingPartFields.tsx#str-list": [["key",2,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "app/campaigns/[campaignId]/MovingPartsPanel.tsx#str-eq": [["key",1,"a moving part's own fixed kinds (what it does, what sets it off, what follows), compared as stored"]],
+    "app/campaigns/[campaignId]/battleMapPit.tsx#str-key": [["key",1,"the pit's own shades by name"]],
+    "app/campaigns/[campaignId]/pitLook.ts#str-key": [["key",1,"the pit's own shades by name"]],
+    "app/campaigns/[campaignId]/BoardPartMarks.tsx#str-key": [["key",2,"how a part is marked on the board (lever, plate, way), the engine's own words"]]
   }
 }

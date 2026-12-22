@@ -238,6 +238,10 @@ export function forcedMove(campaign: Campaign, encounterId: string, moverId: str
       break;
     }
     moved += FEET_PER_TILE;
+    // It fell, and goes no farther.
+    if (done.fell) {
+      break;
+    }
   }
   return moved;
 }
@@ -261,15 +265,20 @@ export function afterEnemySave(input: SaveAftermath): string[] {
   }
   if (riders.pushFeet) {
     let moved = 0;
+    let fell: string[] = [];
     for (let step = 0; step < Math.floor(riders.pushFeet / FEET_PER_TILE); step += 1) {
       const pushed = pushTokenAway(input.campaign, encounter.id, input.caster.id, standing.id);
       if (!pushed.moved) {
         break;
       }
       moved += FEET_PER_TILE;
+      if (pushed.fell) {
+        fell = pushed.fell;
+        break;
+      }
     }
     if (moved) {
-      lines.push(`${standing.displayName} is pushed ${moved} feet away from ${input.caster.name}.`);
+      lines.push(`${standing.displayName} is pushed ${moved} feet away from ${input.caster.name}.`, ...fell);
     }
   }
   if (riders.pullFeet) {

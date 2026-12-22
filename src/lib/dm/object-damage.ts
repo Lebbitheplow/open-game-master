@@ -14,7 +14,7 @@
 // turn the iron gate into the default wooden one. A broken object stays
 // broken, so a blow at its splinters breaks nothing a second time.
 
-import { boardAfterBreaking } from "@/lib/dm/moving-parts";
+import { boardAfterBreaking } from "@/lib/dm/moving-parts-worked";
 import { z } from "zod";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
@@ -298,7 +298,7 @@ export function damageObject(
     recordObject(campaign.id, kept, { taken: broken ? hp : taken, ac, hp, ...(threshold ? { threshold } : {}), ...(broken ? { broken: true } : {}) });
   }
   // What it does to the board: a smashed door is a way through, a smashed
-  // chain drops the bridge (moving-parts.ts).
+  // chain drops the bridge (moving-parts-worked.ts).
   if (campaign && args.name && broken && kept === args.name) {
     notes.push(...boardAfterBreaking(campaign, args.name, sheet?.id ?? null, turn));
   }

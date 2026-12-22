@@ -14,7 +14,7 @@ import {
   setStudioMovingParts,
   studioState,
 } from "@/lib/dm/map-studio";
-import { workPartAsGm } from "@/lib/dm/moving-parts";
+import { workPartAsGm } from "@/lib/dm/moving-parts-worked";
 import { movingPartsSchema } from "@/lib/schemas/map-paint";
 
 export const runtime = "nodejs";
@@ -125,7 +125,7 @@ export async function POST(
     const outcome = workPartAsGm(context.campaign, partId, deed);
     return "error" in outcome
       ? Response.json({ error: outcome.error }, { status: 409 })
-      : Response.json({ ...studioState(context.campaign), ok: true, note: outcome.note });
+      : Response.json({ ...studioState(context.campaign), ok: true, note: outcome.full });
   }
   if (action === "close-scene") {
     const outcome = closeScene(context.campaign);

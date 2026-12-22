@@ -39,13 +39,14 @@ const LEDGER = [
   ["label", "A", "scene"],
   ["prop", "P", "scene"],
   ["zone", "Z", "scene"],
+  ["part", "C", "scene"],
   ["pan", "M", "other"],
   ["backdrop", "K", "other"],
   ["roll", "N", "other"],
 ];
 
-test("all fifteen tool modes and Roll are on the rail, with the app's keys and not the mockup's", () => {
-  assert.equal(state.MODES.length, 16);
+test("all sixteen tool modes and Roll are on the rail, with the app's keys and not the mockup's", () => {
+  assert.equal(state.MODES.length, 17);
   for (const [mode, key, group] of LEDGER) {
     const entry = state.MODES.find((candidate) => candidate.mode === mode);
     assert.ok(entry, `${mode} is gone`);
@@ -53,18 +54,19 @@ test("all fifteen tool modes and Roll are on the rail, with the app's keys and n
     assert.equal(entry.group, group, mode);
     assert.ok(entry.hint.length > 10 && entry.label.length > 0, mode);
   }
-  assert.equal(new Set(state.MODES.map((entry) => entry.key)).size, 16, "two tools share a key");
+  assert.equal(new Set(state.MODES.map((entry) => entry.key)).size, 17, "two tools share a key");
   assert.ok(!state.MODES.some((entry) => entry.key === "G"), "the mockup's G is not a mode here");
 });
 
 // Seven since the climbable tile (TERRAIN.climb "^", which the engine charges
 // double to cross without a climbing speed) got its brush; twelve since the
-// mirror canyon's five (docs/mirror-canyon-audit-2026-12-13.md). 0, - and =
-// move the board's camera, so the last three take letters no tool holds.
-test("digits one to nine and three free letters pick the twelve brushes", () => {
-  assert.deepEqual(Object.keys(state.BRUSH_KEYS), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "U", "W", "O"]);
+// mirror canyon's five (docs/mirror-canyon-audit-2026-12-13.md); thirteen with
+// the pit. 0, - and = move the board's camera, so the last four take letters
+// no tool holds.
+test("digits one to nine and four free letters pick the thirteen brushes", () => {
+  assert.deepEqual(Object.keys(state.BRUSH_KEYS), ["1", "2", "3", "4", "5", "6", "7", "8", "9", "Q", "U", "W", "O"]);
   assert.deepEqual(Object.values(state.BRUSH_KEYS), [...BRUSHES]);
-  assert.equal(BRUSHES.length, 12);
+  assert.equal(BRUSHES.length, 13);
   assert.equal(STAMPS.length, 6);
   const toolKeys = new Set(state.MODES.map((entry) => entry.key.toUpperCase()));
   for (const key of Object.keys(state.BRUSH_KEYS)) {
@@ -77,10 +79,14 @@ test("digits one to nine and three free letters pick the twelve brushes", () => 
 
 test("the live board hides lights and props, the library holds everything", () => {
   const shown = (caps) => state.MODES.filter((entry) => !entry.needs || caps[entry.needs]).map((entry) => entry.mode);
-  assert.equal(shown(state.LIBRARY_CAPS).length, 16);
+  assert.equal(shown(state.LIBRARY_CAPS).length, 17);
   const board = shown(state.BOARD_CAPS);
   assert.ok(!board.includes("light") && !board.includes("prop"));
-  assert.equal(board.length, 14);
+  assert.equal(board.length, 15);
+  // A host from before moving parts offers neither editor the tool.
+  assert.ok(board.includes("part") && !shown(state.surfaceCaps("board", false)).includes("part"));
+  assert.ok(!shown(state.surfaceCaps("library", false)).includes("part"));
+  assert.equal(state.surfaceCaps("library", true), state.LIBRARY_CAPS);
   const held = (mode) => state.canvasToolFor({ ...state.DEFAULT_MAP_TOOLS, mode }, state.BOARD_CAPS);
   assert.equal(held("light"), null);
   assert.equal(held("prop"), null);
@@ -109,13 +115,13 @@ test("every mode means something to the canvas, except Roll, which holds nothing
 test("the keys sheet lists every tool, every brush, and the editing keys", () => {
   const groups = state.mapHotkeyGroups(state.LIBRARY_CAPS);
   assert.deepEqual(groups.map((group) => group.title), ["Tools", "Brushes", "Editing"]);
-  assert.equal(groups[0].rows.length, 16);
+  assert.equal(groups[0].rows.length, 17);
   assert.equal(groups[1].rows.length, BRUSHES.length);
   const editing = groups[2].rows.map((row) => row.does).join("|");
   for (const word of ["Undo", "Redo", "Put the tool down", "Delete", "This sheet"]) {
     assert.ok(editing.includes(word), word);
   }
-  assert.equal(state.mapHotkeyGroups(state.BOARD_CAPS)[0].rows.length, 14);
+  assert.equal(state.mapHotkeyGroups(state.BOARD_CAPS)[0].rows.length, 15);
 });
 
 // ---- the pickers ----

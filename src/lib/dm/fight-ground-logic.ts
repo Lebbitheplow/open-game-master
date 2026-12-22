@@ -19,7 +19,7 @@ export const GROUND_LIMITS = {
 // (src/lib/battlemap/paint.ts BRUSHES), named again here because this module
 // stays free of "@/" imports. scripts/test-fight-events.mjs holds the two
 // lists equal, so a brush added there fails until it is added here.
-export const GROUND_KINDS = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "pit", "chasm", "platform", "unseenwall", "mirrorwall", "mirrorpool"] as const;
+export const GROUND_KINDS = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "chasm", "platform", "pit", "unseenwall", "mirrorwall", "mirrorpool"] as const;
 export type GroundKind = (typeof GROUND_KINDS)[number];
 
 export type GroundTile = { x: number; y: number };

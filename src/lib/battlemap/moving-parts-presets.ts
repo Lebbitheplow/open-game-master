@@ -44,7 +44,9 @@ const SHAPES: Record<PartPreset, Shape> = {
   turning: { does: { kind: "turn" }, on: lever, after: "again", shown: true, style: "slide" },
   water: { does: { kind: "grow", to: "water" }, on: { kind: "round", round: 2, every: 1 }, after: "again", style: "flood" },
   walls: { does: { kind: "close", to: "wall" }, on: { kind: "round", round: 2, every: 1 }, after: "again", style: "rise" },
-  mimic: { does: { kind: "creature", monster: "Mimic" }, on: lever, shown: true, spot: 15, style: "fade" },
+  // Kept from the players: a chest that offered them a button no other chest
+  // has would give itself away. The storyteller springs it on a touch.
+  mimic: { does: { kind: "creature", monster: "Mimic" }, on: { kind: "hand" }, spot: 15, style: "fade" },
   statue: { does: { kind: "creature", monster: "Animated Armor" }, on: step("party"), style: "fade" },
   trap: { does: { kind: "trap", trap: "Poison Darts" }, on: step("party"), style: "fade" },
   way: { does: { kind: "map", mapId: "", name: "" }, on: lever, spot: 15, style: "fade" },
@@ -84,7 +86,7 @@ export const PRESET_HINTS: Record<PartPreset, string> = {
   turning: "The room makes a quarter turn, with everyone in it, each time the lever is pulled.",
   water: "It spreads one square further every round.",
   walls: "The room closes in from its edges, one square every round.",
-  mimic: "The object is a monster. It shows itself when someone touches it.",
+  mimic: "The object is a monster. When someone touches it, choose Do it now.",
   statue: "The object comes alive when a hero comes near.",
   trap: "A trap from the rules or your workshop goes off under whoever steps on it.",
   way: "Hidden stairs, a hatch, a portal: once found, it takes the party to another of your maps.",
@@ -97,8 +99,6 @@ export const PRESET_HINTS: Record<PartPreset, string> = {
 export function partFromPreset(preset: PartPreset, input: { id: string; name: string; tiles: XY[]; pads?: XY[]; set?: Partial<MovingPart> }, width: number, height: number): MovingPart | null {
   return normalizeMovingParts([{ ...SHAPES[preset], ...input, ...input.set }], width, height)[0] ?? null;
 }
-
-export const presetShape = (preset: PartPreset): Shape => SHAPES[preset];
 
 // What the second pick of squares is for this trigger: nothing, a handle to
 // stand beside, or the squares that set it off.

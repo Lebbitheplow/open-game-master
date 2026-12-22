@@ -98,7 +98,7 @@ export type PartStyle = (typeof PART_STYLES)[number];
 export type PartState = {
   // Away from how it was drawn.
   on: boolean;
-  // How often it has gone off, and the order it last did among the board's
+  // How often it has gone off since it last lay as it was drawn, and the order it last did among the board's
   // parts (the board plays the newest one's look).
   fired: number;
   turn: number;
@@ -120,6 +120,8 @@ export type PartState = {
   // Its pads were covered the last time anyone moved.
   covered: boolean;
   found: boolean;
+  // The party saw it go off, so it is no secret to them any more.
+  seen: boolean;
   // The GM has switched it off (a jammed lever, a trap disarmed).
   off: boolean;
 };
@@ -162,6 +164,7 @@ export const FRESH_STATE: PartState = {
   prop: null,
   covered: false,
   found: false,
+  seen: false,
   off: false,
 };
 
@@ -288,6 +291,7 @@ function stateOf(raw: unknown, area: number): PartState {
     prop: prop ? { id: words(prop.id, 80), name: words(prop.name, PART_LIMITS.name), stamp: isStampId(prop.stamp) ? prop.stamp : "", made: prop.made === true } : null,
     covered: source.covered === true,
     found: source.found === true,
+    seen: source.seen === true,
     off: source.off === true,
   };
 }
@@ -387,21 +391,6 @@ export function normalizeMovingParts(raw: unknown, width: number, height: number
   return out;
 }
 
-// The parts of a board as they were drawn, and the ground under them put
-// back: a board saved to the library is the map, not the moment.
-export function asDrawn(parts: readonly MovingPart[], drawn: string): { parts: MovingPart[]; terrain: string } {
-  const tiles = drawn.split("");
-  // Newest first, so squares two parts changed come back in order.
-  for (const part of [...parts].sort((a, b) => b.state.turn - a.state.turn)) {
-    for (const [index, was, now] of part.state.squares) {
-      if (tiles[index] === now) {
-        tiles[index] = was;
-      }
-    }
-  }
-  return { parts: parts.map((part) => ({ ...part, state: { ...FRESH_STATE } })), terrain: tiles.join("") };
-}
-
 // ---- reading a part ----
 
 export const padsOf = (part: MovingPart): XY[] => (part.pads.length ? part.pads : part.tiles);
@@ -421,17 +410,11 @@ export function canGoOff(part: MovingPart): boolean {
   return !part.state.on && (part.after !== "once" || part.state.fired === 0);
 }
 
-// Whether the players know of it: in plain sight, found, or seen going off
-// (what a floor did once is no secret).
-export const partKnown = (part: MovingPart): boolean => part.shown || part.state.found || part.state.fired > 0;
+// Whether the players know of it: in plain sight, found, or seen going off.
+export const partKnown = (part: MovingPart): boolean => part.shown || part.state.found || part.state.seen;
 
 // Whether someone at the table can work it by hand.
 export const partUsable = (part: MovingPart): boolean => part.on.kind === "use" && partKnown(part) && canGoOff(part);
-
-// The board has something only the fight's rounds move along.
-export function partsWait(parts: readonly MovingPart[]): boolean {
-  return parts.some((part) => !part.state.off && (part.state.due !== null || part.state.back !== null || part.state.waiting.length > 0 || part.on.kind === "round"));
-}
 
 // A walk on a scene, which has no rounds: every wait is one shorter. The
 // waits are kept as rounds from the board's own, so a fight reads them too.

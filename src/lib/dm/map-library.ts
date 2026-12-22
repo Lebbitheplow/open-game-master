@@ -1,4 +1,4 @@
-import { asDrawn } from "@/lib/battlemap/moving-parts";
+import { asDrawn } from "@/lib/battlemap/moving-parts-plan";
 import { seatMountedParty } from "@/lib/dm/mount-space";
 import { isOnePageDungeon, parseOnePageDungeon } from "@/lib/battlemap/watabou";
 import { getParty } from "@/lib/db/party";
@@ -382,7 +382,7 @@ export function captureBoardIntoLibrary(
     return { error: "Give the map a name you will recognise in three weeks." };
   }
   // As it was drawn: a floor that fell in during the fight is whole again.
-  const drawn = asDrawn(map.movingParts, map.drawnTerrain);
+  const drawn = asDrawn(map.movingParts, { drawn: map.drawnTerrain, ground: map.terrain, width: map.width, height: map.height, doors: map.doors }, map.lights);
   return {
     ok: true,
     map: createPreparedMap({
@@ -395,10 +395,10 @@ export function captureBoardIntoLibrary(
       terrain: drawn.terrain,
       ambient: map.ambient,
       theme: map.theme,
-      lights: map.lights,
+      lights: drawn.lights,
       seed: map.seed,
       backdrop: map.backdrop,
-      scene: { doors: map.doors, labels: map.labels, zones: map.zones, overlayPath: map.overlayPath },
+      scene: { doors: drawn.doors, labels: map.labels, zones: map.zones, overlayPath: map.overlayPath },
       skin: map.skin,
       addonView: map.addonView,
       dropFeet: map.dropFeet,

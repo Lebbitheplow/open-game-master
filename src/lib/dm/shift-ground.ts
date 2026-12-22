@@ -4,8 +4,9 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMapForEncounter, setBattleMapMovingParts } from "@/lib/db/battle-maps";
 import { getActiveBoard } from "@/lib/db/encounters";
 import { PART_LIMITS, normalizeMovingParts } from "@/lib/battlemap/moving-parts";
+import { freshName } from "@/lib/battlemap/part-edit-logic";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
-import { partNamed, workPartAsGm } from "@/lib/dm/moving-parts";
+import { partNamed, workPartAsGm } from "@/lib/dm/moving-parts-worked";
 import { invalidArguments, type ToolResult } from "@/lib/dm/tool-errors";
 
 // The AI GM's hand on the ground itself: a floor that opens, a hall that
@@ -87,7 +88,7 @@ export function handleShiftGround(campaign: Campaign, turn: DmTurn, rawArguments
     return { error: "There is no battle map up, so there is no ground on one to change. Narrate it instead.", retry: true };
   }
   if (args.part) {
-    const part = partNamed(campaign, args.part);
+    const part = partNamed(campaign, args.part, { back: args.undo });
     if (!part) {
       const names = map.movingParts.map((entry) => `"${entry.name}"`).join(", ");
       return { error: `No moving part of this map is called "${args.part}". ${names ? `It has: ${names}.` : "It has none."} To change squares instead, leave part out: ${EXAMPLE}`, retry: true };
@@ -107,13 +108,15 @@ export function handleShiftGround(campaign: Campaign, turn: DmTurn, rawArguments
     return { error: `That is ${tiles.length} squares; one change takes at most ${PART_LIMITS.tiles}.`, retry: true };
   }
   const opens = args.to === "pit" || args.to === "chasm";
+  // Its own name, so putting one back never puts back another.
+  const name = freshName(args.name ?? "The ground", map.movingParts);
   const id = `gm-${crypto.randomUUID().slice(0, 8)}`;
   const next = normalizeMovingParts(
     [
       ...map.movingParts,
       {
         id,
-        name: args.name ?? "The ground",
+        name,
         tiles,
         does: { kind: "ground", to: args.to, each: false },
         on: args.hidden ? { kind: "step", who: "any", all: false } : { kind: "hand" },
@@ -131,7 +134,7 @@ export function handleShiftGround(campaign: Campaign, turn: DmTurn, rawArguments
   setBattleMapMovingParts(map.id, next);
   if (args.hidden) {
     publishBattleMapUpdate(campaign.id);
-    return { ok: true, note: `${args.name ?? "The ground"} is set, hidden from the players: the server springs it under the first to step there and tells you. Do not hint at it.` };
+    return { ok: true, note: `${name} is set, hidden from the players: the server springs it under the first to step there and tells you. Do not hint at it.` };
   }
   const done = worked(campaign, id, "go", turn);
   if ("error" in done) {
@@ -148,5 +151,5 @@ function worked(campaign: Campaign, partId: string, deed: "go" | "back", turn: D
   const outcome = workPartAsGm(campaign, partId, deed, turn);
   return "error" in outcome
     ? { error: outcome.error, refused: "rules" }
-    : { ok: true, note: `${outcome.note} The board shows it: narrate it, and do not roll its harm again.` };
+    : { ok: true, note: `${outcome.full} The board shows it: narrate it, and do not roll its harm again.` };
 }
