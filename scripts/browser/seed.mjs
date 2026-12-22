@@ -4175,6 +4175,64 @@ const transcriptTables = {};
   }
 }
 
+// A table whose party has met people and places over two sessions (the
+// codex scenario, notes wave C1): a fence named in the story and a monk the
+// party dealt with, a factor nobody has heard of yet, an inn and its cellar
+// reached, an archive only rumoured, a party fact and a GM secret, lore that
+// [[links]] the fence, and a bond. The lead steers this AI-run table; the
+// player reads the codex as a player. One per viewport, since the scenario
+// renames the fence.
+const codexTables = {};
+{
+  const npcs = await import("../../src/lib/db/npcs.ts");
+  const bonds = await import("../../src/lib/db/relationships.ts");
+  const places = await import("../../src/lib/db/locations.ts");
+  const facts = await import("../../src/lib/db/facts.ts");
+  const events = await import("../../src/lib/events.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Lantern Coast (${viewport})`,
+      description: "Smugglers, a drowned library and the people who keep its secrets.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the codex table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+    const tamsin = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Tamsin Holt", class: "fighter", level: 2 }));
+    const say = (content, extra = {}) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content, ...extra });
+    const inn = places.upsertCurrentLocation({ campaignId: table.id, name: "The Gilded Goose" });
+    places.insertKnownLocation({ campaignId: table.id, name: "The Sunken Archive" });
+    const marla = npcs.upsertNpc({ campaignId: table.id, name: "Marla Venn", trait: "Fences cult coin.", gender: "Female" });
+    const oswin = npcs.upsertNpc({ campaignId: table.id, name: "Brother Oswin", gender: "Male" });
+    npcs.markNpcMet(oswin.id);
+    npcs.upsertNpc({ campaignId: table.id, name: "The Hooded Factor" });
+    say("Rain hammers the shutters of the Gilded Goose as you shoulder inside.", { locationId: inn.id });
+    say("Marla Venn waves you over to a corner table and slides a sealed letter across.");
+    events.publishPersisted(table.id, "session_ended", { at: Date.now(), userId: world.owner.id, name: "Lead", number: 1 });
+    events.publishPersisted(table.id, "session_started", { at: Date.now(), userId: world.owner.id, name: "Lead", number: 2 });
+    const cellar = places.upsertCurrentLocation({ campaignId: table.id, name: "Goose Cellar" });
+    places.setLocationParent(table.id, cellar.id, "The Gilded Goose");
+    say("Below the inn, Brother Oswin is counting crates by candlelight.", { locationId: cellar.id });
+    say("Brother Oswin swears Marla Venn has never set foot in the cellar.");
+    facts.insertFact({ campaignId: table.id, category: "npc", subject: "Marla Venn", fact: "Marla Venn owes the dockside guild a great deal of silver.", source: "manual" });
+    facts.insertFact({ campaignId: table.id, category: "npc", subject: "Marla Venn", fact: "Marla Venn reports to the Hooded Factor.", knownBy: "dm", source: "manual" });
+    getDatabase()
+      .prepare(`INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, created_at, updated_at) VALUES (?, ?, 'culture', ?, ?, '[]', 0, 'party', ?, ?)`)
+      .run(crypto.randomUUID(), table.id, "The Lantern Coast", "Smugglers' coves line the coast. [[Marla Venn]] knows most of them.", new Date().toISOString(), new Date().toISOString());
+    const bond = bonds.ensureRelationship({ campaignId: table.id, characterId: tamsin.id, characterName: tamsin.name, subjectKind: "npc", subjectName: "Marla Venn" });
+    bonds.patchRelationship(bond.id, { approval: 30 });
+    codexTables[viewport] = { id: table.id, title: `The Lantern Coast (${viewport})`, marla: marla.id, inn: inn.id };
+  }
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5603,6 +5661,7 @@ const ids = {
   bench2,
   weekly,
   transcriptTables,
+  codexTables,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -5755,6 +5814,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(farScout).map(([viewport, table]) => [table.id, `${FAR_SCOUT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.values(weekly).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(transcriptTables).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(codexTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),

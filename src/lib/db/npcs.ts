@@ -529,6 +529,14 @@ export function markNpcMet(id: string): Npc | null {
   return touchedRow(id);
 }
 
+// The table now knows their name because whoever runs the story said so
+// (the Codex's Show to players, for a person introduced at a table that
+// plays outside the app). The first hearing is kept.
+export function markNpcHeard(id: string): Npc | null {
+  getDatabase().prepare(`UPDATE npcs SET heard_at = ? WHERE id = ? AND heard_at = ''`).run(nowIso(), id);
+  return touchedRow(id);
+}
+
 // The row as it stands after a write, with the cast told of it.
 function touchedRow(id: string): Npc | null {
   const row = getDatabase().prepare(`SELECT * FROM npcs WHERE id = ?`).get(id) as NpcRow | undefined;

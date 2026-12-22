@@ -69,6 +69,10 @@ export const SERVER_FEATURES = {
   // no such page, so the home menu, the account menu and the friends list
   // leave out their ways in.
   sanctuary: true,
+  // The Codex (notes wave C1, /api/campaigns/[id]/codex): the people and
+  // places the party has met, and the GM's rename everywhere. An older host
+  // has no such route, so the Story tab leaves its Codex section out.
+  codex: true,
   // Themes players make in a workshop (src/lib/db/custom-themes.ts).
   customThemes: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,

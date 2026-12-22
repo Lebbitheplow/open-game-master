@@ -3,7 +3,7 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, Flag, Heart, History, ListChecks, Mic, ScrollText, ShoppingBag, Users } from "lucide-react";
+import { BookMarked, BookOpen, Contact, Flag, Heart, History, ListChecks, Mic, ScrollText, ShoppingBag, Users } from "lucide-react";
 import { Suspense, useMemo, useState, type ReactNode } from "react";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -60,7 +60,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 // browser is idle after the table is up (side-panel-loaders.ts). Each waits
 // behind its own Suspense, so a section's tabs stay put while it arrives.
 const {
-  BattleMapPanel, BondsPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
+  BattleMapPanel, BondsPanel, CodexPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
   SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, TranscriptPanel, WorldForgePanel,
 } = panels;
@@ -187,6 +187,9 @@ export type SidePanelRouterProps = {
   loreVersion?: number;
   // Bumped on transcript_updated, so Story > Transcript reads itself again.
   transcriptVersion?: number;
+  // Bumped when a codex entry was pinned or hidden, or the people this seat
+  // knows changed, so the Codex reads itself again (notes wave C1).
+  codexVersion?: number;
   // Bumped on realms_updated, and per realm on region_updated (issue 1352):
   // the region map and the area list read their realms and maps again.
   realmsVersion?: number;
@@ -281,6 +284,7 @@ export function SidePanelRouter({
   worldVersion = 0,
   loreVersion = 0,
   transcriptVersion = 0,
+  codexVersion = 0,
   realmsVersion = 0,
   regionVersions,
   shopsVersion = 0,
@@ -330,8 +334,13 @@ export function SidePanelRouter({
     ["market", t("Market"), ShoppingBag],
   ];
   const transcriptView = hostOffers(useCapabilities(), "transcriptView");
+  // The Codex sits beside the chapters (notes wave C1): who and where the
+  // party has met is what a player who missed a session looks up first. An
+  // older host has no codex route, so the section is left out there.
+  const offersCodex = hostOffers(useCapabilities(), "codex");
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
+    ...(offersCodex ? ([["codex", t("Codex"), Contact]] as SubTabDef<StorySection>[]) : []),
     ["quests", t("Quests"), ListChecks],
     ["timeline", t("Timeline", { context: "table.side.timeline" }), History],
     ["facts", t("Facts"), BookMarked],
@@ -694,6 +703,12 @@ export function SidePanelRouter({
               />
               <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} />
             </div>
+          ) : storySection === "codex" && offersCodex ? (
+            <CodexPanel
+              campaignId={campaignId}
+              steersStory={steersStory}
+              refreshKey={`${codexVersion}:${loreVersion}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
+            />
           ) : storySection === "quests" ? (
             <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} />
           ) : storySection === "timeline" ? (

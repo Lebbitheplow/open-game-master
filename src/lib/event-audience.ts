@@ -136,6 +136,12 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   facts_updated: TABLE,
   quests_updated: TABLE,
   lore_updated: TABLE,
+  // The GM pinned or hid a codex entry (src/lib/codex): carries nothing, so
+  // each seat asks for its own view.
+  codex_updated: TABLE,
+  // A rename everywhere rewrote the record (src/lib/codex/rename.ts): carries
+  // nothing, and every seat reads its snapshot again.
+  names_rewritten: TABLE,
   // The party's Atlas changed (src/lib/db/party-atlas.ts): sent only when
   // what players see did, and carrying nothing, so each seat asks for its
   // own view.
