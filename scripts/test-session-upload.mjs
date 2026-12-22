@@ -540,6 +540,85 @@ await test("a GM who would rather not name the voices writes the story without t
   }
 });
 
+// Story > Transcript (X1) and the upload's review (N1) read the same lines.
+await test("an upload's lines reach Story > Transcript and the export only once it is in the story, under its session, and both places correct them alike", async () => {
+  const { collectExport } = await import("../src/lib/export/export-collect.ts");
+  const t = await table({ human: true });
+  const told = [];
+  const previousHook = globalThis.__odmVoiceEventHook;
+  globalThis.__odmVoiceEventHook = (campaignId, type) => {
+    if (campaignId === t.world.campaignId && type === "transcript_updated") told.push(type);
+    previousHook?.(campaignId, type);
+  };
+  try {
+    const view = async (user, query = "") => (await t.send(user, "GET", "campaigns/[campaignId]/transcript", { query })).json;
+    const line = (method, user, lineId, body) => t.send(user, method, "campaigns/[campaignId]/transcript/[lineId]", { body, params: { lineId } });
+    const exported = async () =>
+      JSON.stringify(
+        await collectExport({ campaignId: t.world.campaignId, reader: { userId: t.world.owner.id, steersStory: true, gmCopy: true, storytellerSecrets: true, fullMap: true }, scope: { kind: "campaign" }, sections: ["transcript"] }),
+      );
+
+    // Still in its review, played weeks back: in no session, and out of reach.
+    const pending = uploads.createUpload({ campaignId: t.world.campaignId, createdBy: t.world.owner.id, kind: "record", status: "waiting", playedAt: "2026-11-02T19:00:00.000Z", attendees: [], files: [] });
+    transcript.insertUploadLines(t.world.campaignId, pending.id, [
+      { userId: "", speaker: "Speaker 1", track: "", text: "A voice from weeks ago.", startedAt: "2026-11-02T19:00:10.000Z", endedAt: null, voice: 1 },
+      { userId: t.player.id, speaker: "Tobin", track: "", text: "Tobin, weeks ago.", startedAt: "2026-11-02T19:00:20.000Z", endedAt: null, voice: 2 },
+    ]);
+    const [early, tobinsEarly] = transcript.listUploadLines(pending.id);
+    assert.deepEqual((await view(t.player)).sessions, [], "nothing said yet as far as the transcript knows");
+    assert.equal((await view(t.player, "?q=weeks")).search.lines.length, 0);
+    assert.ok(!(await exported()).includes("weeks ago"), "nor in the export");
+    assert.equal((await line("PATCH", t.world.owner, early.id, { text: "Changed" })).status, 404);
+    await line("DELETE", t.player, tobinsEarly.id);
+    assert.equal(transcript.countUploadLines(pending.id), 2, "the transcript cannot remove a line still in review");
+
+    // A pasted session reaches the story: its lines show under its session.
+    t.model.script([reply({ text: "Mara and Tobin found the ferry gone." })]);
+    const created = await t.send(t.world.owner, "POST", "campaigns/[campaignId]/session-uploads", {
+      body: { kind: "paste", text: "[00:00:05] GM: The ferry is gone.\n[00:01:00] Mara: Then we swim.\n[00:02:00] Tobin: I am not swimming.", playedAt: "2026-12-07T19:00:00.000Z" },
+    });
+    const done = await settled(created.json.upload.id);
+    assert.equal(done.status, "done", done.error);
+    assert.ok(told.length >= 1, "open transcripts are told to read themselves again when it lands");
+    const page = await view(t.player, `?session=${done.sessionNumber}`);
+    assert.equal(page.session, done.sessionNumber);
+    assert.deepEqual(page.lines.map((entry) => [entry.speaker, entry.removable]), [["GM", false], ["Mara", false], ["Tobin", true]]);
+    const file = await exported();
+    assert.ok(file.includes("I am not swimming.") && !file.includes("weeks ago"), file.slice(0, 400));
+
+    // A player removes only their own line, in the transcript as in the review.
+    const [gmLine, maraLine, tobinLine] = page.lines;
+    assert.equal((await line("DELETE", t.player, maraLine.id)).status, 403);
+    assert.equal((await t.send(t.player, "DELETE", "campaigns/[campaignId]/session-uploads/[uploadId]/lines", { body: { ids: [maraLine.id] }, params: { uploadId: done.id } })).status, 403);
+    assert.equal((await line("DELETE", t.player, tobinLine.id)).status, 200);
+    assert.equal(transcript.listUploadLines(done.id).length, 2, "gone from the review too");
+
+    // A correction in the review shows as edited in the transcript, and tells it.
+    const before = told.length;
+    const fixed = await t.send(t.world.owner, "PATCH", "campaigns/[campaignId]/session-uploads/[uploadId]/lines", { body: { ids: [gmLine.id], text: "The ferry is gone, and so is the ferryman." }, params: { uploadId: done.id } });
+    assert.equal(fixed.status, 200, JSON.stringify(fixed.json));
+    assert.ok(told.length > before, "the review's correction tells open transcripts");
+    const afterReview = (await view(t.player, `?session=${done.sessionNumber}`)).lines.find((entry) => entry.id === gmLine.id);
+    assert.deepEqual([afterReview.text, afterReview.edited], ["The ferry is gone, and so is the ferryman.", true]);
+    // And one in the transcript shows in the review.
+    assert.equal((await line("PATCH", t.world.owner, maraLine.id, { speaker: "Tobin" })).status, 200);
+    const reviewed = transcript.listUploadLines(done.id).find((entry) => entry.id === maraLine.id);
+    assert.deepEqual([reviewed.speaker, reviewed.userId], ["Tobin", t.player.id]);
+
+    // N2's voices: a line corrected by hand leaves its voice; the rest follow it.
+    transcript.setUploadSessionNumber(pending.id, done.sessionNumber);
+    assert.equal((await line("PATCH", t.world.owner, early.id, { text: "A voice, words fixed." })).status, 200);
+    assert.equal((await line("PATCH", t.world.owner, tobinsEarly.id, { speaker: "GM" })).status, 200);
+    const { relabelUploadVoice } = await import("../src/lib/db/voice-prints.ts");
+    relabelUploadVoice(pending.id, 1, { userId: "", label: "Ferryman" });
+    relabelUploadVoice(pending.id, 2, { userId: t.player.id, label: "Tobin" });
+    const voiced = transcript.listUploadLines(pending.id);
+    assert.deepEqual(voiced.map((entry) => entry.speaker), ["Ferryman", "GM"], "the words fixed kept the voice; the speaker set by hand did not");
+  } finally {
+    globalThis.__odmVoiceEventHook = previousHook;
+  }
+});
+
 await test("a cancelled upload leaves nothing behind: no lines, no audio, no session", async () => {
   const t = await table({ human: true });
   const created = await t.send(t.world.owner, "POST", "campaigns/[campaignId]/session-uploads", { body: { kind: "record" } });

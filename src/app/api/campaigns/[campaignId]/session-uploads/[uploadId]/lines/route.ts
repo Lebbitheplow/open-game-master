@@ -3,6 +3,7 @@ import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
 import { getCampaignUpload } from "@/lib/db/session-uploads";
 import { deleteUploadLine, listUploadLines, updateUploadLine } from "@/lib/db/voice-transcript";
+import { announceTranscriptChange } from "@/lib/voice/transcript-view";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -59,6 +60,7 @@ export async function PATCH(request: Request, { params }: Params) {
       changed += 1;
     }
   }
+  if (changed) announceTranscriptChange(loaded.campaign.id);
   return Response.json({ changed });
 }
 
@@ -75,5 +77,6 @@ export async function DELETE(request: Request, { params }: Params) {
   for (const id of parsed.data.ids) {
     if (deleteUploadLine(loaded.upload.id, id)) deleted += 1;
   }
+  if (deleted) announceTranscriptChange(loaded.campaign.id);
   return Response.json({ deleted });
 }

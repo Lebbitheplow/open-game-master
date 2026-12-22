@@ -21,7 +21,21 @@ export type ViewLine = {
   // The session an upload named for it; null for a line heard live.
   sessionNumber: number | null;
   editedAt: string | null;
+  // The session upload it came in with (src/lib/session-upload); null for a
+  // line heard live.
+  uploadId: string | null;
 };
+
+// Whether a line is in the transcript yet. An upload's lines wait in its
+// review until the upload reaches the story and names their session: they
+// were said when the session was played, often weeks back, so placed by time
+// they would land in some old session. IN_TRANSCRIPT_SQL is the same rule
+// for the queries that read voice_transcript.
+export function inTranscript(line: Pick<ViewLine, "uploadId" | "sessionNumber">): boolean {
+  return line.uploadId === null || line.sessionNumber !== null;
+}
+
+export const IN_TRANSCRIPT_SQL = "(upload_id IS NULL OR session_number IS NOT NULL)";
 
 // A session_started or session_ended event, as campaign_events stores it.
 export type SessionMark = { type: "session_started" | "session_ended"; number: number; at: string; seq: number };

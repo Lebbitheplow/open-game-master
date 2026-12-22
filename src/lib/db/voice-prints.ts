@@ -148,11 +148,13 @@ export function forgetPrints(campaignId: string, owner: string): number {
   return getDatabase().prepare(`DELETE FROM voice_prints WHERE campaign_id = ? AND owner = ?`).run(campaignId, owner).changes;
 }
 
-// A line's voice, as the separator placed it (null: placed by hand).
+// A line's voice, as the separator placed it (null: placed by hand). Named
+// by a person, so marked edited as a track named in the review is.
 export function relabelUploadVoice(uploadId: string, voice: number, speaker: { userId: string; label: string }): number {
+  const label = speaker.label.slice(0, 80);
   return getDatabase()
-    .prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ? WHERE upload_id = ? AND voice = ?`)
-    .run(speaker.label.slice(0, 80), speaker.userId, uploadId, voice).changes;
+    .prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ?, edited_at = ? WHERE upload_id = ? AND voice = ? AND (speaker != ? OR user_id != ?)`)
+    .run(label, speaker.userId, nowIso(), uploadId, voice, label, speaker.userId).changes;
 }
 
 // The first few things each voice said, for the GM to tell them apart.

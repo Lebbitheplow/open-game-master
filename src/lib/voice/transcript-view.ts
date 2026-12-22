@@ -3,6 +3,7 @@ import { getDatabase } from "@/lib/db/core";
 import { listMessagesInSeqRange, type CampaignMessage } from "@/lib/db/messages";
 import { campaignSessionSpans, listAllTranscriptLines } from "@/lib/db/voice-transcript";
 import type { Campaign } from "@/lib/db/campaigns";
+import { publishEphemeral } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import {
   byWhenSaid,
@@ -41,6 +42,12 @@ export type TranscriptPage = {
 };
 
 const SEARCH_LIMIT = 200;
+
+// Every open Story > Transcript reads itself again: a line heard, corrected
+// or removed there or in an upload's review, or an uploaded session landing.
+export function announceTranscriptChange(campaignId: string): void {
+  publishEphemeral(campaignId, "transcript_updated", { at: Date.now() });
+}
 
 function shown(line: ViewLine, session: number, viewer: { userId: string; steersStory: boolean }): ShownLine {
   return {
