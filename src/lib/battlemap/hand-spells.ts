@@ -629,7 +629,7 @@ export function freeUseOf(sheet: CharacterSheet, name: string, facts: ReturnType
       // A cast priced in a shared pool (a monk's ki) says its price.
       if (uses && grant.cost && grant.counter) {
         const pool = resourceDisplayName(grant.counter, (t as { locale?: Locale }).locale ?? "en") ?? resourceName(grant.counter);
-        return { free: true, castAt, line: `${grant.cost} ${pool}`, note: t("No slot: {cost} {resource} a cast, {left} more until a {rest} rest.", { cost: grant.cost, resource: pool, left: uses.left, rest: t(grant.rest === "short" ? "short" : "long") }) };
+        return { free: true, castAt, line: `${grant.cost} ${pool}`, note: t(grant.rest === "short" ? "No slot: {cost} {resource} a cast, {left} more until a short rest." : "No slot: {cost} {resource} a cast, {left} more until a long rest.", { cost: grant.cost, resource: pool, left: uses.left }) };
       }
       return uses
         ? { free: true, castAt, line: t("Free {left}/{max}", { left: uses.left, max: uses.max }), note: t("No slot: {left} of {max} free uses left until a {rest} rest.", { left: uses.left, max: uses.max, rest: t(grant.rest === "short" ? "short" : "long") }) }

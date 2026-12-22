@@ -21610,7 +21610,8 @@
     "I begin casting {spell}{slot}.": "Я начинаю накладывать заклинание {spell}{slot}.",
     "I finish casting {spell}{picked}.": "Я заканчиваю накладывать заклинание {spell}{picked}.",
     "Extra Attack: this cantrip can take the place of one attack of your Attack action.": "Дополнительная атака: этот заговор может заменить одну атаку вашего действия Атака.",
-    "No slot: {cost} {resource} a cast, {left} more until a {rest} rest.": "Без ячейки: {cost} {resource} за накладывание, ещё {left} до отдыха ({rest})."
+    "No slot: {cost} {resource} a cast, {left} more until a short rest.": "Без ячейки: {cost} {resource} за накладывание, ещё {left} до короткого отдыха.",
+    "No slot: {cost} {resource} a cast, {left} more until a long rest.": "Без ячейки: {cost} {resource} за накладывание, ещё {left} до продолжительного отдыха."
   },
   "contexts": {
     "Home": {
