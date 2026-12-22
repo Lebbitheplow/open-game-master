@@ -72,7 +72,7 @@ export function healOne(ctx: SpendContext, heals: Heals): string {
   const dice = resolveFormula(heals.formula, ctx.held.level, ctx.mods);
   // The holder's own dice (character-roll.ts rollOwnDice), whoever is healed.
   const rolled = rollOwnDice(ctx.campaign, ctx.sheet, healingParts(ctx.spend.name, healedTarget(ctx.sheet, target)), dice, { turn: ctx.turn }).total;
-  const gained = regainHitPoints(ctx.campaign, ctx.turnId, target, rolled, `${ctx.spend.name} (${ctx.sheet.name})`);
+  const gained = regainHitPoints(ctx.campaign, ctx.turnId, target, rolled, `${ctx.spend.name} (${ctx.sheet.name})`, ctx.sheet.id);
   return `${target.name} regains ${gained} hit points (${dice}: ${rolled}).`;
 }
 

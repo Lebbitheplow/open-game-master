@@ -663,7 +663,7 @@ export function Lobby({
               steersStory={steersStory}
               isDm={adjudicates}
             />
-            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} />
+            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
             {/* Prep keeps happening after session one, so the import is not only
                 a creation-time step. Gated on story authority rather than on the
                 lead, because in a human-DM campaign the lead is a player and the

@@ -10,6 +10,7 @@ import { useEffect, useState } from "react";
 import type { LoreLinkTarget, LoreMention } from "@/lib/dm/world-lore-logic";
 import { LoreEntryActions } from "@/app/workshop/lore/LoreEntryActions";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
+import { LorePaint } from "@/app/workshop/lore/LorePaint";
 import type { LoreEntryView } from "@/app/workshop/lore/types";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
@@ -78,6 +79,7 @@ export function LoreEntryRow({
   onPin,
   onDuplicate,
   onDelete,
+  onPictureChanged,
 }: {
   entry: LoreEntryView;
   steersStory: boolean;
@@ -89,6 +91,10 @@ export function LoreEntryRow({
   onPin: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
+  // Given where the lore's author may paint the entry (pictures on for the
+  // table, a host that paints lore from its open words): read the list again
+  // once a painted picture is kept.
+  onPictureChanged?: () => void;
 }) {
   const t = useT();
   const [expanded, setExpanded] = useState(false);
@@ -165,6 +171,7 @@ export function LoreEntryRow({
               <Presentation className="size-3.5" /> Show this now
             </button>
           ) : null}
+          {steersStory && onPictureChanged ? <LorePaint campaignId={campaignId} entry={entry} onPictureChanged={onPictureChanged} /> : null}
           {steersStory ? (
             <LoreEntryActions
               entry={entry}

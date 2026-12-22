@@ -4436,6 +4436,96 @@ const discordRecaps = {};
   }
 }
 
+// A table with a record to count and lore to paint (the notes wave, P1: the
+// tallies and lore-pictures scenario). Two sessions played: the fighter
+// landed most of the blows and the last on a bandit, the cleric healed him
+// and spent her slots, one natural 20 and one natural 1. Pictures are on, and
+// the lore holds an entry with a secret passage. One per viewport.
+const TALLIES_TITLE = "The Counted Road";
+const talliesTables = {};
+{
+  const { insertRoll, markRollApplied } = await import("../../src/lib/db/rolls.ts");
+  const { insertSheetAudit } = await import("../../src/lib/db/sheet-audit.ts");
+  const { insertLoreEntry } = await import("../../src/lib/db/lore.ts");
+  const { createEncounter, endEncounter } = await import("../../src/lib/db/encounters.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${TALLIES_TITLE} (${viewport})`,
+      description: "Bandits on the old salt road.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joinedTallies = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joinedTallies) {
+      throw new Error(`could not seat the player at the tallies table: ${joinedTallies.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    campaigns.updateStorySettings(table.id, { imageGenerationEnabled: true });
+    const cleric = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilsa Brand", class: "cleric", level: 3 }));
+    const fighter = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Dorn Vale", class: "fighter", level: 3 }));
+    const db = getDatabase();
+    const hour = 60 * 60 * 1000;
+    const when = (msAgo) => new Date(Date.now() - msAgo).toISOString();
+    const encounter = createEncounter(table.id, "Bandits at the ford");
+    const bandit = crypto.randomUUID();
+    const brute = crypto.randomUUID();
+    for (const [id, name, status] of [[bandit, "Bandit", "dead"], [brute, "Bandit Captain", "fled"]]) {
+      db.prepare(
+        `INSERT INTO encounter_enemies (id, encounter_id, campaign_id, slug, display_name, max_hp, current_hp, ac, status, stat_json, created_at, updated_at)
+         VALUES (?, ?, ?, 'bandit', ?, 11, 0, 12, ?, '{}', ?, ?)`,
+      ).run(id, encounter.id, table.id, name, status, when(3 * hour), when(3 * hour));
+    }
+    endEncounter(encounter.id, "victory");
+    const rolled = (sheet, kind, total, msAgo, extra = {}) => {
+      const stored = insertRoll({
+        campaignId: table.id,
+        characterId: sheet.id,
+        requestedBy: "player",
+        kind,
+        attacker: { kind: "sheet", id: sheet.id, name: sheet.name },
+        result: { expression: kind === "damage" ? "1d8+3" : "1d20+5", total, terms: [], ...(extra.crit ? { crit: extra.crit } : {}) },
+        detail: extra.detail ?? "Longsword",
+        ...(extra.parts ? { parts: extra.parts } : {}),
+      });
+      if (extra.landOn) markRollApplied(stored.id, extra.landOn);
+      db.prepare(`UPDATE rolls SET created_at = ? WHERE id = ?`).run(when(msAgo), stored.id);
+    };
+    const changed = (sheet, kind, delta, msAgo) => {
+      const entry = insertSheetAudit({ campaignId: table.id, characterId: sheet.id, kind, delta, reason: "seeded", seq: campaigns.allocateSeq(table.id) });
+      db.prepare(`UPDATE sheet_audit SET created_at = ? WHERE id = ?`).run(when(msAgo), entry.id);
+    };
+    // Session 1, three hours ago.
+    rolled(fighter, "attack", 25, 3 * hour, { crit: "nat20" });
+    rolled(fighter, "damage", 14, 3 * hour - 1000, { landOn: brute });
+    rolled(fighter, "damage", 9, 3 * hour - 60_000, { landOn: bandit });
+    rolled(cleric, "saving_throw", 3, 3 * hour - 90_000, { crit: "nat1", detail: "WIS save" });
+    changed(fighter, "apply_damage", { amount: 8, currentHp: 20 }, 3 * hour - 120_000);
+    changed(cleric, "use_spell_slot", { level: 1, spell: "Cure Wounds" }, 3 * hour - 150_000);
+    changed(fighter, "heal", { amount: 7, restored: 7, newHp: 27, by: cleric.id }, 3 * hour - 150_000);
+    // Between them, the session's end and the next one's start.
+    const { endSession, startSession } = await import("../../src/lib/dm/session-hold.ts");
+    endSession(table.id, { id: world.owner.id, username: "Lead" });
+    startSession(table.id, { id: world.owner.id, username: "Lead" });
+    db.prepare(`UPDATE campaign_events SET created_at = ? WHERE campaign_id = ? AND type = 'session_ended'`).run(when(2 * hour), table.id);
+    db.prepare(`UPDATE campaign_events SET created_at = ? WHERE campaign_id = ? AND type = 'session_started'`).run(when(hour), table.id);
+    // Session 2, under way.
+    rolled(fighter, "damage", 11, 30 * 60_000, { landOn: brute });
+    changed(cleric, "use_spell_slot", { level: 1, spell: "Bless" }, 20 * 60_000);
+    changed(fighter, "heal", { amount: 5, restored: 5, newHp: 30, by: cleric.id }, 10 * 60_000);
+    insertLoreEntry({
+      campaignId: table.id,
+      category: "history",
+      title: "The Drowned Bell",
+      body: "A bronze bell hangs under the ford's chain, green with age. Fishers say it rings before a storm.\n\n:::secret\nThe ferryman rings it to call the bandits.\n:::",
+      tags: [],
+    });
+    talliesTables[viewport] = { id: table.id, title: `${TALLIES_TITLE} (${viewport})`, fighter: fighter.id, cleric: cleric.id };
+  }
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5869,6 +5959,7 @@ const ids = {
   sharedIn,
   recapReady,
   discordRecaps,
+  tallies: talliesTables,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -6024,6 +6115,7 @@ const ids = {
     ...Object.fromEntries(Object.values(codexTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(elsewhere).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(sharedIn).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(talliesTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),

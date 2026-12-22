@@ -164,7 +164,10 @@ function Picture({ src, alt, wide }: { src: string; alt: string; wide: boolean }
   );
 }
 
-export function PaintPanel({ entity, paint, canPaint }: { entity: WorldEntity; paint: PaintState; canPaint: boolean }) {
+// Shown on a WorldForge entry's page, and under a lore entry in the table's
+// Lore panel (src/app/workshop/lore/LorePaint.tsx), which has no WorldEntity
+// to hand: only what the panel draws is asked for.
+export function PaintPanel({ entity, paint, canPaint }: { entity: Pick<WorldEntity, "shelf" | "portrait" | "name">; paint: PaintState; canPaint: boolean }) {
   const t = useT();
   const tp = useTp();
   const { status, running, error, busy } = paint;
@@ -177,7 +180,7 @@ export function PaintPanel({ entity, paint, canPaint }: { entity: WorldEntity; p
   if (!shown) return null;
 
   return (
-    <section className="flex flex-col gap-2 rounded-lg border border-stone-700/70 bg-stone-900/40 p-3" aria-label={t("Paint")} data-testid="world-paint">
+    <section className="reveal flex flex-col gap-2 rounded-lg border border-stone-700/70 bg-stone-900/40 p-3" aria-label={t("Paint")} data-testid="world-paint">
       <h4 className="eyebrow flex items-center gap-1 text-[10px] text-amber-400/80">
         <Brush className="size-3" aria-hidden="true" /> {t("Paint")}
       </h4>

@@ -704,7 +704,7 @@ export function SidePanelRouter({
                 steersStory={steersStory}
                 refreshFacts={refreshFacts}
               />
-              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} />
+              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
             </div>
           ) : storySection === "codex" && offersCodex ? (
             <CodexPanel

@@ -589,6 +589,15 @@ export const SERVER_FEATURES = {
   // host has no such route, so the table leaves the button and the "Add
   // your first session" empty state out there.
   sessionUpload: true,
+  // "Paint from this entry" in the table's Lore panel: WorldForge's Paint
+  // jobs on a lore entry, painted from the entry's open words in the table's
+  // scene look, its :::secret passages left out. An older host painted the
+  // whole body, secrets and all, so the button is left out there.
+  lorePictures: true,
+  // Tallies on the character sheet and the Party tab
+  // (/api/campaigns/[id]/tallies): damage, final blows, healing, crits and
+  // the rest, counted from the record. An older host has no such route.
+  characterTallies: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

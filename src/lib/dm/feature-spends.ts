@@ -588,7 +588,7 @@ function preserveLife(
     }
     const amount = Math.min(pool, room(target));
     pool -= amount;
-    const gained = regainHitPoints(campaign, turnId, target, amount, reason || "Preserve Life");
+    const gained = regainHitPoints(campaign, turnId, target, amount, reason || "Preserve Life", sheet.id);
     healed.push(`${target.name} +${gained} (${(getSheetById(target.id) ?? target).currentHp}/${effectiveMaxHp(target)})`);
   }
   return { result: { healed } };

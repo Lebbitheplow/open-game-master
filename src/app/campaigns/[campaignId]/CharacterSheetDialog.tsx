@@ -67,6 +67,7 @@ import { namesLookup } from "@/lib/battlemap/condition-notes";
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { StoryHopes } from "@/app/campaigns/[campaignId]/StoryHopes";
 import { SheetPersonality } from "@/app/campaigns/[campaignId]/SheetPersonality";
+import { SheetTallies } from "@/app/campaigns/[campaignId]/Tallies";
 import { classWordsAfterLevel, isSplit } from "@/lib/characters/class-words";
 import { alignmentLabel } from "@/lib/characters/alignment-labels";
 import { contentName, subclassName } from "@/lib/content/names";
@@ -789,6 +790,8 @@ export function CharacterSheetDialog({
           <SheetPersonality sheet={sheet} mine={mine} />
 
           {sheet.isCompanion ? null : <StoryHopes sheet={sheet} mine={mine} />}
+
+          <SheetTallies sheet={sheet} />
 
           {mine && sheet.notes ? (
             <SheetBlock className="mt-4" title={t("Notes")} aside={t("only you see these")}>
