@@ -39,6 +39,8 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/srd/target-dice-logic.ts#re-word": [["table-language",2,"meaning reader: a spell's description (content-pack rows, and homebrew spells' free text) read for the die it rolls at a creature missing hit points"]],
+    "lib/srd/target-dice-logic.ts#\\b": [["table-language",5,"meaning reader: a spell's description (content-pack rows, and homebrew spells' free text) read for the die it rolls at a creature missing hit points"]],
     "app/campaigns/[campaignId]/StoryClockForm.tsx#str-eq": [["key",6,"a version's stored clock fields checked against their fixed choices; names no record"]],
     "app/api/pdf-imports/[importId]/route.ts#re-word": [["key",1,"the import's own file name tested for its .pdf extension, to word its safety copy"]],
     "lib/entry-export/foundry-actions-logic.ts#str-key": [["key",1,"a feature action's stored kinds, shapes and abilities mapped to Foundry's fixed codes; names no record"]],

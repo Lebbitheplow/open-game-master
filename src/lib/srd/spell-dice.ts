@@ -41,7 +41,7 @@ export function mechSpellDamage(input: SpellDiceInput): { dice: string; note: st
     return plain;
   }
   return missingHitPoints(input.target)
-    ? { dice: wounded, note: `${plain.note.replace(plain.dice, wounded)}, the target is missing hit points`, wounded }
+    ? { dice: wounded, note: `${plain.note}; ${wounded} at a creature missing hit points`, wounded }
     : { ...plain, wounded };
 }
 

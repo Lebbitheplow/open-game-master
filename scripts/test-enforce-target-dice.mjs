@@ -86,6 +86,20 @@ for (const [level, count] of [[1, 1], [5, 2], [11, 3], [17, 4]]) {
   }
 }
 
+await test("The damage card of a casting at a wounded creature is rolled as 2d12", async () => {
+  const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
+  const { world, sheets: [cleric], enemies: [wolf] } = await table([caster("cleric", "wis", [], [SPELL], 5)], 1, { maxHp: 200 });
+  setEnemyHp(wolf.id, 150);
+  const before = new Set(listRecentRolls(world.campaignId, 200).map((roll) => roll.id));
+  world.dice(1, 5, 5);
+  const out = await world.invoke("cast_at_enemy", { characterId: cleric.id, targetEnemyId: wolf.id, spell: SPELL });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  const cards = JSON.stringify(listRecentRolls(world.campaignId, 200).filter((roll) => !before.has(roll.id)));
+  assert.match(cards, /2d12/);
+  assert.doesNotMatch(cards, /2d8/);
+});
+
 await test("The Hand's card shows the plain dice and says what a wounded creature takes", async () => {
   const { world, sheets: [cleric] } = await table([caster("cleric", "wis", [], [SPELL], 5)]);
   const card = deriveHand(world.sheet(cleric.id), FRESH_TURN, {}).find((entry) => entry.name === SPELL);
@@ -109,6 +123,62 @@ await test("Two creatures of one turn each take their own die: the wounded one d
   };
   assert.deepEqual(await sidesAt(hurt.id), [12, 12]);
   assert.deepEqual(await sidesAt(whole.id), [8, 8]);
+});
+
+await test("One casting at a wounded creature and a whole one (a Death cleric's Reaper): the second creature rolls its own d8s, not the first one's d12s", async () => {
+  const reaper = { subclass: "Death Domain", features: [{ name: "Reaper", source: "subclass", description: "" }] };
+  const { world, sheets: [cleric], enemies: [hurt, whole] } = await table([caster("cleric", "wis", [], [SPELL], 5, reaper)], 2, { maxHp: 200 });
+  setEnemyHp(hurt.id, 150);
+  // One casting at both: each creature's save, then its own dice. Sharing
+  // the first creature's roll gave the whole one 10 from d12s and no dice.
+  world.diceLog();
+  world.dice(1, 5, 5, 1, 6, 6);
+  const out = await world.invoke("cast_at_enemy", { characterId: cleric.id, targets: [{ targetEnemyId: hurt.id }, { targetEnemyId: whole.id }], spell: SPELL });
+  const log = world.diceLog();
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(damageSides(log), [12, 12, 8, 8]);
+  assert.equal(enemyOf(world, hurt.id).currentHp, 140);
+  assert.equal(enemyOf(world, whole.id).currentHp, 188);
+});
+
+await test("Twinned Spell at a wounded creature and a whole one, cast by the storyteller: the second creature rolls its own d8s", async () => {
+  const { world, sheets: [sorcerer], enemies: [hurt, whole] } = await table([caster("sorcerer", "cha", [], [SPELL], 5)], 2, { maxHp: 200 });
+  getDatabase().prepare("UPDATE character_sheets SET is_companion = 1 WHERE id = ?").run(sorcerer.id);
+  world.patch(sorcerer.id, {
+    features: [...world.sheet(sorcerer.id).features, { name: "Metamagic: Twinned Spell", source: "choice", description: "" }],
+    resources: { ...world.sheet(sorcerer.id).resources, sorcery_points: { max: 5, used: 0 } },
+  });
+  setEnemyHp(hurt.id, 150);
+  const twinned = await invokeAsAi(world, "use_resource", { characterId: sorcerer.id, resource: "Sorcery Points", variant: "Twinned Spell", amount: 1 });
+  assert.equal(twinned.ok, true, twinned.error);
+  const castAt = async (enemyId, faces) => {
+    world.diceLog();
+    world.dice(...faces);
+    const out = await invokeAsAi(world, "cast_at_enemy", { characterId: sorcerer.id, targetEnemyId: enemyId, spell: SPELL });
+    const log = world.diceLog();
+    world.clearDice();
+    assert.equal(out.ok, true, out.error);
+    return { out: out.result ?? out, sides: damageSides(log) };
+  };
+  assert.deepEqual((await castAt(hurt.id, [1, 5, 5])).sides, [12, 12]);
+  // The casting's second creature, on the same turn with no new action.
+  const second = await castAt(whole.id, [1, 6, 6]);
+  assert.ok(second.out.continuing, "the second creature is the same casting's");
+  assert.deepEqual(second.sides, [8, 8]);
+  assert.equal(enemyOf(world, whole.id).currentHp, 188);
+});
+
+await test("The one-creature spell sent through aoe_damage with its one creature still follows that creature", async () => {
+  const { world, sheets: [cleric], enemies: [hurt] } = await table([caster("cleric", "wis", [], [SPELL], 5)], 1, { maxHp: 200 });
+  setEnemyHp(hurt.id, 150);
+  world.diceLog();
+  world.dice(5, 5, 1);
+  const out = await world.invoke("aoe_damage", { casterCharacterId: cleric.id, enemyIds: [hurt.id], spell: SPELL });
+  const log = world.diceLog();
+  world.clearDice();
+  assert.equal(out.ok, true, JSON.stringify(out).slice(0, 400));
+  assert.deepEqual(damageSides(log), [12, 12]);
 });
 
 await test("An enemy caster's Toll the Dead: d8s at a hero at full hit points behind temporary ones, d12s at a wounded hero", async () => {

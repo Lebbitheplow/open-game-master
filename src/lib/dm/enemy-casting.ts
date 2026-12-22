@@ -125,9 +125,17 @@ type Input = {
 function woundedTarget(targetIds: string[]): DiceTarget | null {
   const targets = targetIds.map((id): DiceTarget | null => {
     const sheet = getSheetById(id);
-    return sheet ? { currentHp: sheet.currentHp, maxHp: effectiveMaxHp(sheet) } : (getEnemy(id) ?? null);
+    if (sheet) {
+      return { currentHp: sheet.currentHp, maxHp: effectiveMaxHp(sheet) };
+    }
+    const foe = getEnemy(id);
+    return foe ? { currentHp: foe.currentHp, maxHp: foe.maxHp } : null;
   });
-  return targets.length && targets.every((target) => missingHitPoints(target)) ? targets[0] : null;
+  if (!targets.length || targets.some((target) => !missingHitPoints(target))) {
+    return null;
+  }
+  // Each has lost hit points, so any of them stands for the one roll.
+  return targets[targets.length - 1];
 }
 
 function describe(enemy: EncounterEnemy): string {
