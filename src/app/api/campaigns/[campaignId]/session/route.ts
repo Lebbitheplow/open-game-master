@@ -11,7 +11,6 @@ import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { onlineUserIds } from "@/lib/events";
 import { isWorkshop, isPlaytest } from "@/lib/workshop/kind";
-import { queueSessionProposals } from "@/lib/dm/session-proposals";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

@@ -8,7 +8,6 @@ import { normalizeHomebrewData } from "@/lib/homebrew/gear";
 import { serverPublishedNameProblem } from "@/lib/homebrew/published-names-server";
 import { spellFactsFor } from "@/lib/characters/catalog";
 import { dieForTable, normalizeRollEntries } from "@/lib/dm/roll-table-logic";
-import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import type { PrintedMonster } from "@/lib/pdf-import/statblock-text-logic";
 import type { ForeignEntry } from "@/lib/format-import/format-logic";
 import { KIND_LABELS, type EntryReview } from "@/lib/format-import/review-logic";
