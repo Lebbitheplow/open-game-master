@@ -41,9 +41,20 @@ export default {
     await eventually(async () => (await held.getAttribute("data-rank-held")) === "friend", { label: "the rank the party holds at +2" });
     check(/Friend of the Court/.test((await held.textContent()) ?? ""), "the card names the rank held");
 
+    // The pop is counted as it starts: read from getAnimations() the moment
+    // the rank shows, a busy machine found it not yet begun or already over.
+    await page.evaluate(() => {
+      window.__rankPops = 0;
+      document.addEventListener("animationstart", (event) => {
+        if (event.target instanceof Element && event.target.closest("[data-rank-held]")) window.__rankPops += 1;
+      }, true);
+    });
     await t.tap(court.getByRole("button", { name: "Standing +3: Sworn Blade" }));
     await eventually(async () => (await court.locator("[data-rank-held]").first().getAttribute("data-rank-held")) === "blade", { label: "the rank reached" });
-    const popping = await court.locator("[data-rank-held]").first().evaluate((node) => node.getAnimations().length);
+    const popping = await eventually(
+      async () => (await page.evaluate(() => window.__rankPops)) + (await court.locator("[data-rank-held]").first().evaluate((node) => node.getAnimations().length)),
+      { timeoutMs: 5_000, label: "the new rank's pop" },
+    ).catch(() => 0);
     check(popping > 0, `the new rank pops in (${popping} animations)`);
     const line = page.locator(`${root}.session-sysline`).filter({ hasText: "The party is now Sworn Blade of The Reed Court" }).locator("visible=true");
     if (viewport === "desktop") {
