@@ -1,4 +1,5 @@
 import { keepPartyFields } from "@/lib/worldforge/party-atlas";
+import { secretsSaved, usedSecrets } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { createNpcFromDraft, deleteNpc, getNpcById, listNpcs, renameNpc, setNpcPlace, setNpcPortrait, updateNpcFromDraft } from "@/lib/db/npcs";
 import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout, setLocationParent } from "@/lib/db/locations";
@@ -90,12 +91,16 @@ export function hasWorldDoc(campaignId: string): boolean {
 }
 
 export function saveWorldDoc(campaignId: string, doc: WorldDoc) {
+  const used = usedSecrets(campaignId);
   getDatabase()
     .prepare(
       `INSERT INTO world_forge (campaign_id, doc_json, updated_at) VALUES (?, ?, ?)
        ON CONFLICT(campaign_id) DO UPDATE SET doc_json = excluded.doc_json, updated_at = excluded.updated_at`,
     )
     .run(campaignId, JSON.stringify(doc), nowIso());
+  // A secret's words and clues are also those of the Storyboard card that
+  // uses it (src/lib/db/card-secrets.ts).
+  if (used) secretsSaved(campaignId, used);
 }
 
 // Changes the slices given, each read through its floor. Entries are not a

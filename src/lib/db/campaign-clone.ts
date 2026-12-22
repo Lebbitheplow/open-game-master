@@ -1,8 +1,9 @@
 import { keepThemeOrigins } from "@/lib/db/custom-themes";
+import { secretsIn } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso } from "@/lib/db/core";
 import { copyPrivateSource } from "@/lib/db/private-sources";
 import { copyPrepCards } from "@/lib/db/prep-cards";
-import { cloneStoryPrep } from "@/lib/db/story-import";
+import { arrivedSecrets, cloneStoryPrep } from "@/lib/db/story-import";
 import { copyQuests } from "@/lib/db/quests";
 import { createCampaign, listCampaignsForUser, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
 import { customThemeChoice, customThemeIdOf, isCustomThemeChoice } from "@/lib/custom-themes/client";
@@ -145,7 +146,9 @@ export function cloneCampaign(
   if (common) {
     setCommonWorkshop(created, common.id);
   }
+  const secrets = arrivedSecrets(source.id, created.id);
   const inCommon = (kind: string, id: string) => {
+    if (kind === "secrets") return Boolean(common && secretsIn(common.id).has(id));
     const table = { npcs: "npcs", maps: "prepared_maps", encounters: "encounter_templates", locations: "locations" }[kind];
     return Boolean(
       common &&
@@ -159,7 +162,7 @@ export function cloneCampaign(
   const copied =
     result.copied +
     (source.kind === "workshop"
-      ? copyBeats(source.id, created.id, result.idMap, inCommon) +
+      ? copyBeats(source.id, created.id, new Map([...result.idMap, ...[...secrets].map(([from, to]): [string, string] => [`secrets:${from}`, to])]), inCommon) +
         (copyPackDraft(source.id, created.id) ? 1 : 0)
       : 0);
 

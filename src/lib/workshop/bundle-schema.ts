@@ -311,9 +311,10 @@ const beatSchema = z.object({
     .max(8)
     .default([]),
   // What the card picked (#155), as indexes into npcs, maps, encounters and
-  // locations.
+  // locations. The WorldForge secret it uses travels by its id, as a clue's
+  // does: the bundle's World keeps those.
   links: z
-    .object({ npc: indexSchema, map: indexSchema, encounter: indexSchema, location: indexSchema })
+    .object({ npc: indexSchema, map: indexSchema, encounter: indexSchema, location: indexSchema, secret: z.string().max(64) })
     .partial()
     .default({}),
   x: z.number().default(0),

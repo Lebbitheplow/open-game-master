@@ -1,9 +1,12 @@
 import { listQuests } from "@/lib/db/quests";
 import { copyStoryClocks } from "@/lib/db/story-clocks";
+import { linkPrepCards, placesUsing, sharedWorkshopOf } from "@/lib/db/card-secrets";
 import { copiesFrom } from "@/lib/db/content-origins";
+import { listPrepCards } from "@/lib/db/prep-cards";
 import { copyLearned, copyStoryClues } from "@/lib/db/story-clues";
 import { listBeats } from "@/lib/db/workshop-beats";
-import { getWorldDoc } from "@/lib/db/world-forge";
+import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
+import { revelationIdOf } from "@/lib/workshop/board";
 import { originFrom, originKey } from "@/lib/worldforge/import-merge";
 import { textKey } from "@/lib/language/text-logic";
 
@@ -20,7 +23,9 @@ import { textKey } from "@/lib/language/text-logic";
 //
 // A clue keeps its revelation's card id: the import keeps every card as a
 // prep card under that same id (src/lib/db/workshop-storyboard.ts), so the
-// clue still points at its secret. What a clue is found with, and what a
+// clue still points at its secret. The clues of a card that uses a WorldForge
+// secret hang on that secret, and follow it here; when the secret stayed
+// behind they come to the card, which then stands on its own. What a clue is found with, and what a
 // clock belongs to, is mapped to the campaign's copy; a pick whose row did
 // not travel is dropped and the clue or clock kept.
 
@@ -30,13 +35,12 @@ export function importStoryPrep(input: {
   sourceId: string;
   campaignId: string;
   storyboard: boolean;
-  // The WorldForge secrets that arrived with this import (arrivedSecrets).
-  // Absent when the World was not brought in.
-  secrets?: ReadonlyMap<string, string>;
+  // Whether the World was brought in.
+  world: boolean;
   resolve: Resolve;
 }): number {
-  const { sourceId, campaignId, storyboard, resolve } = input;
-  const secrets = input.secrets ?? new Map<string, string>();
+  const { sourceId, campaignId, storyboard, world, resolve } = input;
+  const secrets = storyboard || world ? linkArrivedCards(sourceId, campaignId, storyboard) : new Map<string, string>();
   let copied = 0;
   if (storyboard || secrets.size) {
     copied += copyStoryClues(sourceId, campaignId, {
@@ -79,6 +83,35 @@ export function importStoryPrep(input: {
   return copied;
 }
 
+// The kept cards joined to the secrets their board cards use, for whichever
+// of the two came last: the Storyboard after the World, the World after the
+// Storyboard, or a shared workshop's World after a chapter's board. Returns
+// where each secret's clues belong here, by the secret's id at the source.
+function linkArrivedCards(sourceId: string, campaignId: string, storyboard: boolean): Map<string, string> {
+  const links = new Map<string, string>();
+  let arrived = new Map<string, string>();
+  for (const place of placesUsing(sourceId)) {
+    const shared = sharedWorkshopOf(place);
+    const secrets = new Map([...(shared ? arrivedSecrets(shared, campaignId) : []), ...arrivedSecrets(place, campaignId)]);
+    if (place === sourceId) arrived = secrets;
+    for (const beat of listBeats(place)) {
+      if (beat.kind !== "secret") continue;
+      const here = secrets.get(beat.links.secretId ?? "");
+      if (here) links.set(beat.id, here);
+      // Brought in again after its author unlinked it.
+      else if (place === sourceId && storyboard) links.set(beat.id, "");
+    }
+  }
+  linkPrepCards(campaignId, links);
+  if (storyboard) {
+    for (const beat of listBeats(sourceId)) {
+      const secretId = beat.kind === "secret" ? beat.links.secretId : undefined;
+      if (secretId && !arrived.has(secretId)) arrived.set(secretId, beat.id);
+    }
+  }
+  return arrived;
+}
+
 // A whole campaign or workshop copied (src/lib/db/campaign-clone.ts): every
 // clue and clock comes along. A workshop's board is copied under new card
 // ids, which the copy recorded (src/lib/db/content-origins.ts); a campaign's
@@ -92,10 +125,24 @@ export function cloneStoryPrep(input: {
 }): number {
   const { sourceId, campaignId, workshop, idMap } = input;
   const cards = workshop ? copiesFrom(campaignId, sourceId) : new Map<string, string>();
+  const reveals = arrivedSecrets(sourceId, campaignId);
+  if (workshop) {
+    const copies = new Map(listBeats(campaignId).map((beat) => [beat.id, beat]));
+    for (const beat of listBeats(sourceId)) {
+      const copy = copies.get(cards.get(`beats:${beat.id}`) ?? "");
+      // Under the secret the copied card uses, or the card itself.
+      if (copy) reveals.set(revelationIdOf(beat), revelationIdOf(copy));
+    }
+  } else {
+    linkPrepCards(campaignId, new Map(listPrepCards(sourceId).flatMap((card): Array<[string, string]> => {
+      const here = reveals.get(card.secretId);
+      return here ? [[card.cardId, here]] : [];
+    })));
+  }
   const mapped = (kind: string, id: string) => idMap.get(`${kind}:${id}`) ?? null;
   let copied = copyStoryClues(sourceId, campaignId, {
     keepState: !workshop,
-    revelation: (clue) => cards.get(`beats:${clue.revelationId}`) ?? clue.revelationId,
+    revelation: (clue) => reveals.get(clue.revelationId) ?? clue.revelationId,
     target: (clue) => {
       if (!clue.target || clue.target.kind === "item") return clue.target;
       const kind = clue.target.kind === "npc" ? "npcs" : clue.target.kind === "location" ? "locations" : "factions";
@@ -130,6 +177,7 @@ export function cloneStoryPrep(input: {
 // record rather than assumed equal.
 export function arrivedSecrets(sourceId: string, campaignId: string): Map<string, string> {
   const out = new Map<string, string>();
+  if (!hasWorldDoc(sourceId) || !hasWorldDoc(campaignId)) return out;
   const doc = getWorldDoc(campaignId);
   const from = new Map(getWorldDoc(sourceId).secrets.map((secret) => [originFrom(`campaign:${sourceId}`, "secrets", secret.id), secret.id]));
   for (const secret of doc.secrets) {

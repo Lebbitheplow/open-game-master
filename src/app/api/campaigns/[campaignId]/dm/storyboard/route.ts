@@ -2,6 +2,7 @@ import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { storyboardBeatBodySchema } from "@/lib/schemas/storyboard-beat";
 import { beatOrigins, insertBeat, listBeats } from "@/lib/db/workshop-beats";
 import { chaptersOf, commonChoices, storyboardInventory } from "@/lib/db/workshop-common";
+import { worldSecretSaved } from "@/lib/workshop/card-secret-guard";
 import { boardGraph, brokenLinks, checkBeat, linksWithin, suggestTopics } from "@/lib/workshop/board";
 import { compileBoard, summarizeCompile } from "@/lib/workshop/board-compile";
 import { listRevelations, listStoryClues } from "@/lib/db/story-clues";
@@ -33,7 +34,7 @@ export async function GET(
     return context;
   }
   const beats = listBeats(campaignId);
-  const { inventory, common } = storyboardInventory(context.campaign);
+  const { inventory, common } = storyboardInventory(context.campaign, context.user.id);
   const clues = listStoryClues(campaignId);
   const compiled = compileBoard(beats, clues, new Set(listRevelations(campaignId).map((revelation) => revelation.id)));
   // Links a card holds that no longer resolve, by card, so the board can
@@ -82,7 +83,7 @@ export async function POST(
   if ("error" in checked) {
     return Response.json({ error: checked.error }, { status: 400 });
   }
-  const { inventory } = storyboardInventory(context.campaign);
+  const { inventory } = storyboardInventory(context.campaign, context.user.id);
   const created = insertBeat(campaignId, {
     ...checked.beat,
     links: linksWithin(checked.beat.links, inventory),
@@ -90,5 +91,6 @@ export async function POST(
   if ("error" in created) {
     return Response.json({ error: created.error }, { status: 409 });
   }
+  if (created.links.secretId) worldSecretSaved(campaignId, created.links.secretId);
   return Response.json({ beat: created }, { status: 201 });
 }

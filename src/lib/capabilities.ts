@@ -724,6 +724,11 @@ export const SERVER_FEATURES = {
   // the pick, and faction_note's place fields in the console. An older host
   // reads none of them, so the "Who did it" picks stay hidden there.
   placeCredit: true,
+  // A "Something hidden" Storyboard card that uses a WorldForge secret
+  // (src/lib/db/card-secrets.ts): `secrets` in the board's inventory and
+  // `secretId` in a card's links. An older host sends no secrets and drops
+  // the link, so the card's editor leaves the pick out there.
+  cardSecrets: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

@@ -678,9 +678,10 @@ export function exportWorkshopBundle(
       routes: Object.entries(routes)
         .map(([to, route]) => ({ to: indexById.get(to) ?? -1, kind: route.kind, label: route.label }))
         .filter((route) => route.to >= 0),
-      links: Object.fromEntries(
-        Object.entries(picks).filter(([, index]) => typeof index === "number"),
-      ) as WorkshopBundle["storyboard"][number]["links"],
+      links: {
+        ...Object.fromEntries(Object.entries(picks).filter(([, index]) => typeof index === "number")),
+        ...(typeof links.secretId === "string" ? { secret: links.secretId } : {}),
+      } as WorkshopBundle["storyboard"][number]["links"],
       x: Number(row.x) || 0,
       y: Number(row.y) || 0,
       ref: refFor(workshopId, "beats", str(row.id)),
@@ -688,10 +689,13 @@ export function exportWorkshopBundle(
   });
   // The clues and clocks after the board, since they point into it.
   const factionIndex = indexOf(factionRows);
+  // A clue on a secret a card uses names both: the card is what a server
+  // from before the link finds it by.
+  const cardOfSecret = new Map(bundle.storyboard.flatMap((beat, index): Array<[string, number]> => (beat.links.secret ? [[beat.links.secret, index]] : [])));
   Object.assign(
     bundle,
     storyForBundle(workshopId, {
-      beat: (id) => indexById.get(id) ?? null,
+      beat: (id) => indexById.get(id) ?? cardOfSecret.get(id) ?? null,
       npc: (id) => at(npcIndex, id),
       location: (id) => at(locationIndex, id),
       faction: (id) => at(factionIndex, id),

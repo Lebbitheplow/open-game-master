@@ -64,6 +64,6 @@ export function handleReadCard(campaign: Campaign, rawArguments: string): ToolRe
   const rendered = renderPrepCard(card, placementOf(campaign.storyArc, card.cardId));
   // A hidden card comes with the clues it still has to give, so the
   // storyteller reading the secret also reads how the party may find it.
-  const clues = card.kind === "secret" ? listStoryClues(campaign.id).filter((clue) => clue.revelationId === card.cardId && !clue.deliveredAt) : [];
+  const clues = card.kind === "secret" ? listStoryClues(campaign.id).filter((clue) => clue.revelationId === (card.secretId || card.cardId) && !clue.deliveredAt) : [];
   return clues.length ? { ...rendered, cluesToGive: clues.map((clue) => ({ id: clue.id, clue: clue.text, ...(clue.target ? { with: clue.target.name || clue.target.kind } : {}) })) } : rendered;
 }

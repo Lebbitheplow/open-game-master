@@ -1,3 +1,4 @@
+import { settleCardSecrets } from "@/lib/db/card-secrets";
 import { backfillNpcHeard } from "@/lib/db/npc-heard-backfill";
 import { repairSkewedPersonalities } from "@/lib/db/npc-personality-repair";
 import { repairFeatSpellMisreadings } from "@/lib/db/feat-spell-repair";
@@ -265,4 +266,8 @@ export function restoreSnapshot(campaignId: string, payload: SnapshotPayload) {
   // the skewed name hash; they move onto the corrected spread again.
   repairSkewedPersonalities(db, campaignId);
   repairFeatSpellMisreadings(db, campaignId);
+  // Clues and marks from before a hidden card was linked to its WorldForge
+  // secret come back on the card; the board and the world are not rewound,
+  // so the two are still one.
+  settleCardSecrets(campaignId);
 }
