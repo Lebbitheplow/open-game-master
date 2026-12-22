@@ -25,14 +25,20 @@ export default {
     const board = async () => await (await api.get(`${shop}/dm/storyboard`)).json();
     const stored = async () => (await board()).board.nodes.find((node) => node.id === cardId);
     let cardId = "";
-    const openCard = async (title) => {
+    // Read again each time: the app stays on a screen it is already on.
+    const freshBoard = async () => {
       await t.open(`/workshop/${shopId}?system=storyboard`);
+      await t.reload();
+    };
+    const openCard = async (title) => {
+      await freshBoard();
       const card = page.locator(`${root}button[aria-label="Open ${title}"]`).locator("visible=true").first();
       await eventually(() => card.count(), { timeoutMs: 30_000, label: `the card "${title}"` });
+      // Before the tap: settle closes whatever dialog is open, the card's too.
+      await settle(page);
       await t.tap(card);
       const body = page.getByRole("textbox", { name: "What happens" }).locator("visible=true").first();
       await eventually(() => body.count(), { label: "the card's editor" });
-      await settle(page);
       await untilStill(page);
       return body;
     };
@@ -43,7 +49,7 @@ export default {
       const option = page.getByRole("menuitemradio", { name }).locator("visible=true").first();
       await eventually(() => option.count(), { label: `the option ${name}` });
       await t.tap(option);
-      await settle(page);
+      await untilStill(page);
     };
     try {
       const card = await api.post(`${shop}/dm/storyboard`, { data: { kind: "secret", title: typed, body: "Decide later." } });
@@ -51,8 +57,8 @@ export default {
       cardId = (await card.json()).beat.id;
       await api.post(`${shop}/dm/clues`, { data: { revelationId: cardId, text: `A torn ledger page ${stamp}` } });
 
-      await openCard(typed);
-      check((await page.locator('[data-testid="secret-pick"]').count()) === 0, "a world with no secrets offers no pick");
+      const plain = await openCard(typed);
+      check((await plain.count()) === 1 && (await page.locator('[data-testid="secret-pick"]').count()) === 0, "a world with no secrets offers no pick");
 
       const seeded = await api.patch(`${shop}/world`, { data: { secrets: [secret, other] } });
       check(seeded.ok(), `two secrets in the world (${seeded.status()})`);
@@ -87,13 +93,19 @@ export default {
         await page.keyboard.press("Enter");
         const option = page.getByRole("menuitemradio", { name: new RegExp(secret.title) }).locator("visible=true").first();
         await eventually(() => option.count(), { label: "the options, opened by keyboard" });
-        for (let step = 0; step < 6; step += 1) {
-          if (await page.evaluate((words) => document.activeElement?.getAttribute("role") === "menuitemradio" && document.activeElement.textContent.includes(words), secret.title)) break;
+        // The rows spring in one after another, and a key before them lands on
+        // nothing (scenario 128): an arrow, a look, until the row is lit.
+        const lit = page.locator('[role="menuitemradio"][data-highlighted]').filter({ hasText: secret.title });
+        await eventually(async () => {
+          if (await lit.count()) return true;
           await page.keyboard.press("ArrowDown");
-        }
+          await page.waitForTimeout(150);
+          return (await lit.count()) > 0;
+        }, { label: "the secret's row, lit by the arrows" });
         await page.keyboard.press("Enter");
-        await settle(page);
+        await untilStill(page);
         check((await title.inputValue()) === secret.title, "the pick works from the keyboard");
+        await eventually(() => trigger().evaluate((node) => node === document.activeElement), { timeoutMs: 3_000, label: "the focus back on the pick, not on the dialog" });
       } else {
         await choose(new RegExp(secret.title));
       }
@@ -128,7 +140,7 @@ export default {
 
       // On the board it says where its words live, and Secrets and clues has
       // it once.
-      await t.open(`/workshop/${shopId}?system=storyboard`);
+      await freshBoard();
       const chip = page.locator(`${root}button[aria-label="Open ${reworded}"]`).locator("visible=true").first();
       await eventually(() => chip.count(), { timeoutMs: 30_000, label: "the renamed card" });
       check(/WorldForge secret/.test(await chip.innerText()), "the board marks the card as a WorldForge secret");
