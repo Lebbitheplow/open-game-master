@@ -12910,7 +12910,25 @@
     "Forests": "Wälder",
     "Aridity": "Trockenheit",
     "Coastline": "Küstenlinie",
-    "Cold": "Kälte"
+    "Cold": "Kälte",
+    "I attack recklessly.": "Ich greife tollkühn an.",
+    "If it hits, I use Stunning Strike.": "Wenn es trifft, setze ich Betäubender Schlag ein.",
+    "I strike to knock them out, not to kill.": "Ich schlage zu, um bewusstlos zu schlagen, nicht um zu töten.",
+    "I spend my Inspiration on it.": "Ich gebe meine Inspiration dafür aus.",
+    "If it misses, I use Stroke of Luck.": "Wenn es verfehlt, setze ich Glückstreffer ein.",
+    "If it hits, I use Hurl Through Hell.": "Wenn es trifft, setze ich Durch die Hölle schleudern ein.",
+    "I trade its advantage for Rapid Strike.": "Ich tausche den Vorteil dieses Angriffs gegen Schneller Schlag.",
+    "I trade accuracy for damage on it.": "Ich tausche bei diesem Angriff Genauigkeit gegen Schaden.",
+    "I spend a luck point on it.": "Ich gebe dafür einen Glückspunkt aus.",
+    "If it is a critical hit, I stun them instead of doubling the damage.": "Wenn es ein kritischer Treffer ist, betäube ich das Ziel, statt den Schaden zu verdoppeln.",
+    "If it hits, Open Hand Technique knocks them prone.": "Wenn es trifft, wirft Technik der offenen Hand das Ziel zu Boden.",
+    "If it hits, Open Hand Technique pushes them away.": "Wenn es trifft, stößt Technik der offenen Hand das Ziel weg.",
+    "If it hits, Open Hand Technique takes their reactions.": "Wenn es trifft, nimmt Technik der offenen Hand dem Ziel seine Reaktionen.",
+    "I try to grapple {who}{bonus}.": "Ich versuche, {who}{bonus} zu packen.",
+    "I shove {who}{bonus}.": "Ich schubse {who}{bonus}.",
+    "as a ritual": "als Ritual",
+    "I begin casting {spell}{slot}.": "Ich beginne, {spell}{slot} zu wirken.",
+    "I finish casting {spell}{picked}.": "Ich wirke {spell}{picked} zu Ende."
   },
   "contexts": {
     "Transcript": {
@@ -15900,6 +15918,18 @@
     "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
       "Die Würfel für diesen Trefferwürfel haben sich beim Werfen geändert: Jetzt ist es {expression}, {count} Würfel, und {sent} kamen an. Es wurde kein Trefferwürfel verbraucht; wirf, was der Bogen jetzt zeigt.",
       "Die Würfel für diesen Trefferwürfel haben sich beim Werfen geändert: Jetzt ist es {expression}, {count} Würfel, und {sent} kamen an. Es wurde kein Trefferwürfel verbraucht; wirf, was der Bogen jetzt zeigt."
+    ],
+    "{count} dart\u0000{count} darts": [
+      "{count} Pfeil",
+      "{count} Pfeile"
+    ],
+    "{count} ray\u0000{count} rays": [
+      "{count} Strahl",
+      "{count} Strahlen"
+    ],
+    "{count} beam\u0000{count} beams": [
+      "{count} Strahl",
+      "{count} Strahlen"
     ]
   }
 }

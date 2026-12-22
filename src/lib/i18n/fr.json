@@ -12910,7 +12910,25 @@
     "Forests": "Forêts",
     "Aridity": "Aridité",
     "Coastline": "Littoral",
-    "Cold": "Froid"
+    "Cold": "Froid",
+    "I attack recklessly.": "J’utilise Témérité.",
+    "If it hits, I use Stunning Strike.": "Si ça touche, j’utilise Frappe étourdissante.",
+    "I strike to knock them out, not to kill.": "Je frappe pour assommer, pas pour tuer.",
+    "I spend my Inspiration on it.": "J’utilise mon Inspiration sur cette attaque.",
+    "If it misses, I use Stroke of Luck.": "Si ça rate, j’utilise Coup de chance.",
+    "If it hits, I use Hurl Through Hell.": "Si ça touche, j’utilise Traversée des enfers.",
+    "I trade its advantage for Rapid Strike.": "J’échange son avantage contre une Frappe rapide.",
+    "I trade accuracy for damage on it.": "Je vise moins bien pour frapper plus fort.",
+    "I spend a luck point on it.": "Je dépense un point de chance sur cette attaque.",
+    "If it is a critical hit, I stun them instead of doubling the damage.": "Si c’est un coup critique, j’étourdis la cible au lieu de doubler les dégâts.",
+    "If it hits, Open Hand Technique knocks them prone.": "Si ça touche, Technique de la Paume met la cible à terre.",
+    "If it hits, Open Hand Technique pushes them away.": "Si ça touche, Technique de la Paume repousse la cible.",
+    "If it hits, Open Hand Technique takes their reactions.": "Si ça touche, Technique de la Paume prive la cible de ses réactions.",
+    "I try to grapple {who}{bonus}.": "J’essaie d’agripper {who}{bonus}.",
+    "I shove {who}{bonus}.": "Je bouscule {who}{bonus}.",
+    "as a ritual": "sous forme de rituel",
+    "I begin casting {spell}{slot}.": "Je commence à incanter {spell}{slot}.",
+    "I finish casting {spell}{picked}.": "Je finis de lancer {spell}{picked}."
   },
   "contexts": {
     "Surface": {
@@ -15898,6 +15916,18 @@
     "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
       "Le jet de ce dé de vie a changé pendant que tu lançais : c’est maintenant {expression}, soit {count} dé, et tu en as envoyé {sent}. Aucun dé de vie n’a été dépensé ; lance ce que la fiche affiche maintenant.",
       "Le jet de ce dé de vie a changé pendant que tu lançais : c’est maintenant {expression}, soit {count} dés, et tu en as envoyé {sent}. Aucun dé de vie n’a été dépensé ; lance ce que la fiche affiche maintenant."
+    ],
+    "{count} dart\u0000{count} darts": [
+      "{count} projectile",
+      "{count} projectiles"
+    ],
+    "{count} ray\u0000{count} rays": [
+      "{count} rayon",
+      "{count} rayons"
+    ],
+    "{count} beam\u0000{count} beams": [
+      "{count} rayon",
+      "{count} rayons"
     ]
   }
 }

@@ -21,6 +21,7 @@ import { useFaceChain } from "@/app/campaigns/[campaignId]/useFaceChain";
 import { useFaceSize } from "@/app/campaigns/[campaignId]/useFaceSize";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
+import { playedSentenceWords } from "@/lib/battlemap/played-sentence-words";
 import { TURN_CHANGE_WORDS } from "@/lib/dm/turn-rows-logic";
 import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
@@ -491,6 +492,14 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   return out;
 }
 
+// A player's line as it is shown: the sentence a played card wrote reads in
+// the reader's language (played-sentence-words.ts); table talk and anything
+// the player typed stay theirs.
+export function playerLineWords(t: T, locale: Locale, message: Pick<CampaignMessage, "content" | "intent">): string {
+  if (message.content.startsWith("(ooc)")) return message.content;
+  return playedSentenceWords(t, locale, message.content, message.intent) ?? translatePlayerAction(t, locale, message.content);
+}
+
 // Translates engine-bound English sentences emitted by `composeSentence` at
 // display time so the campaign chat log renders in the user's locale without
 // changing the stored English action prose that the DM engine parses.
@@ -567,6 +576,9 @@ function translateActionTail(t: T, locale: Locale, tail: string): string {
     "If it misses, I use Stroke of Luck.",
     "If it hits, I use Hurl Through Hell.",
     "I trade its advantage for Rapid Strike.",
+    "I trade accuracy for damage on it.",
+    "I spend a luck point on it.",
+    "If it is a critical hit, I stun them instead of doubling the damage.",
     "If it hits, Open Hand Technique knocks them prone.",
     "If it hits, Open Hand Technique pushes them away.",
     "If it hits, Open Hand Technique takes their reactions.",
@@ -741,7 +753,7 @@ export function PlayerMessage({
   // eslint-disable-next-line @next/next/no-img-element
   const face = portraitUrl ? <img src={variantUrl(portraitUrl, 256)} alt="" onError={onFaceError} /> : null;
   const ooc = message.content.startsWith("(ooc)");
-  const body = ooc ? message.content : translatePlayerAction(t, locale, message.content);
+  const body = playerLineWords(t, locale, message);
   // The portrait as tall as the name and bubble beside it (useFaceSize).
   const [faceStyle, textColumn] = useFaceSize<HTMLDivElement>();
   return (
