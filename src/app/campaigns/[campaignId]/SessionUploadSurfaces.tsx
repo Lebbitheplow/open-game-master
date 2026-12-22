@@ -1,9 +1,12 @@
 "use client";
 
 import { ClipboardList, FileAudio, Loader2, Mic } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
+import { currentPathname, currentQuery, replaceAddress } from "@/lib/navigation";
+import { shellHost } from "@/lib/shell-host";
 import { ui } from "@/lib/ui";
 import type { UploadView } from "@/lib/session-upload/service";
 import { progressFraction, timerWords } from "@/lib/session-upload/upload-logic";
@@ -120,4 +123,31 @@ export function AddSessionHost({ campaignId }: { campaignId: string }) {
       <AddSessionDialog campaignId={campaignId} />
     </Suspense>
   ) : null;
+}
+
+const WAYS = new Set(["record", "upload", "paste"]);
+
+// A link that opens Add a session: ?addSession=record, upload or paste
+// from anywhere, and ?addSession=shared from the apps, whose share sheet
+// handed them recordings for this campaign (src/lib/shell-host.ts,
+// takeSharedRecordings). The word is taken out of the address once read,
+// so a reload or Back does not open the dialog again.
+export function AddSessionLink() {
+  const wanted = useSearchParams().get("addSession");
+  useEffect(() => {
+    if (!wanted) return;
+    const query = currentQuery();
+    query.delete("addSession");
+    const path = currentPathname();
+    replaceAddress(query.size ? `${path}?${query}` : path);
+    if (wanted === "shared") {
+      const take = shellHost()?.takeSharedRecordings;
+      void (take ? take() : Promise.resolve([]))
+        .catch(() => [])
+        .then((files) => openAddSession(files.length ? { files } : { kind: "upload" }));
+    } else if (WAYS.has(wanted)) {
+      openAddSession({ kind: wanted as "record" | "upload" | "paste" });
+    }
+  }, [wanted]);
+  return null;
 }

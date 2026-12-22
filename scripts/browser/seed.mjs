@@ -4257,6 +4257,29 @@ for (const viewport of ["desktop", "phone"]) {
   elsewhere[viewport] = { id: table.id, title: `The Kitchen Table (${viewport})` };
 }
 
+// The same kind of table for the scenario that brings recordings in from
+// outside the dialog (a link, the apps' share sheet, a drop), so it never
+// meets the sessions the session-upload scenario adds.
+const sharedIn = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `The Long Table (${viewport})`,
+    description: "A campaign played on Discord, recorded by a bot.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 1,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const joinedShared = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if ("error" in joinedShared) {
+    throw new Error(`could not seat the player at the long table: ${joinedShared.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Iven Ash", class: "fighter", level: 1 }));
+  sharedIn[viewport] = { id: table.id, title: `The Long Table (${viewport})` };
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5687,6 +5710,7 @@ const ids = {
   transcriptTables,
   codexTables,
   elsewhere,
+  sharedIn,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -5841,6 +5865,7 @@ const ids = {
     ...Object.fromEntries(Object.values(transcriptTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(codexTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(elsewhere).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(sharedIn).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
