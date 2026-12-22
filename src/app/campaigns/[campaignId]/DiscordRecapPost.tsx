@@ -112,7 +112,7 @@ export function DiscordRecapPost({ campaignId, number, onOpenSettings }: { campa
         <DiscordBadge />
         <span className="min-w-0 flex-1">{t("Want recaps in your group's Discord? Add the channel once and each recap can go there.")}</span>
         {onOpenSettings ? (
-          <KitButton onClick={onOpenSettings}>
+          <KitButton className="min-h-10" onClick={onOpenSettings}>
             <Settings className="size-3.5" aria-hidden="true" /> {t("Add a Discord channel")}
           </KitButton>
         ) : null}
@@ -180,13 +180,14 @@ export function DiscordRecapPost({ campaignId, number, onOpenSettings }: { campa
             disabled={busy}
             onClick={() => void press()}
             data-discord-action={post.action}
+            className="min-h-10"
           >
             {busy ? null : post.action === "post" ? <Send className="size-3.5" aria-hidden="true" /> : <RefreshCw className="size-3.5" aria-hidden="true" />}
             {t(ACTION_LABELS[post.action])}
           </KitButton>
         ) : null}
         {post.gone && onOpenSettings ? (
-          <KitButton tone="primary" onClick={onOpenSettings}>
+          <KitButton tone="primary" className="min-h-10" onClick={onOpenSettings}>
             <Settings className="size-3.5" aria-hidden="true" /> {t("Open Discord settings")}
           </KitButton>
         ) : null}
