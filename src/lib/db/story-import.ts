@@ -1,6 +1,7 @@
 import { listQuests } from "@/lib/db/quests";
 import { copyStoryClocks } from "@/lib/db/story-clocks";
-import { copyLearned, copyStoryClues, repointClues } from "@/lib/db/story-clues";
+import { copiesFrom } from "@/lib/db/content-origins";
+import { copyLearned, copyStoryClues } from "@/lib/db/story-clues";
 import { listBeats } from "@/lib/db/workshop-beats";
 import { getWorldDoc } from "@/lib/db/world-forge";
 import { originFrom, originKey } from "@/lib/worldforge/import-merge";
@@ -80,7 +81,7 @@ export function importStoryPrep(input: {
 
 // A whole campaign or workshop copied (src/lib/db/campaign-clone.ts): every
 // clue and clock comes along. A workshop's board is copied under new card
-// ids, so a clue finds its secret again by the card's title; a campaign's
+// ids, which the copy recorded (src/lib/db/content-origins.ts); a campaign's
 // kept cards keep their ids. A campaign's copy keeps what its party was
 // given and learned, because a copy of a table is a copy of its story so far.
 export function cloneStoryPrep(input: {
@@ -90,12 +91,11 @@ export function cloneStoryPrep(input: {
   idMap: ReadonlyMap<string, string>;
 }): number {
   const { sourceId, campaignId, workshop, idMap } = input;
-  const secretsAt = (id: string) => new Map(listBeats(id).filter((beat) => beat.kind === "secret").map((beat) => [textKey(beat.title), beat.id]));
-  const sourceSecretTitle = new Map(listBeats(sourceId).filter((beat) => beat.kind === "secret").map((beat) => [beat.id, textKey(beat.title)]));
-  const copiedSecrets = secretsAt(campaignId);
+  const cards = workshop ? copiesFrom(campaignId, sourceId) : new Map<string, string>();
   const mapped = (kind: string, id: string) => idMap.get(`${kind}:${id}`) ?? null;
   let copied = copyStoryClues(sourceId, campaignId, {
     keepState: !workshop,
+    revelation: (clue) => cards.get(`beats:${clue.revelationId}`) ?? clue.revelationId,
     target: (clue) => {
       if (!clue.target || clue.target.kind === "item") return clue.target;
       const kind = clue.target.kind === "npc" ? "npcs" : clue.target.kind === "location" ? "locations" : "factions";
@@ -103,29 +103,19 @@ export function cloneStoryPrep(input: {
       return id ? { ...clue.target, id } : null;
     },
   });
-  if (workshop) {
-    // The copies were written with the source's card ids; point each at the
-    // copied board's card of the same title.
-    for (const [sourceCard, title] of sourceSecretTitle) {
-      const copy = copiedSecrets.get(title);
-      if (copy) repointClues(campaignId, sourceCard, copy);
-    }
-  } else {
+  if (!workshop) {
     copyLearned(sourceId, campaignId);
   }
-  const questTitle = workshop
-    ? new Map(listBeats(sourceId).filter((beat) => beat.kind === "hook").map((beat) => [beat.id, textKey(beat.title)]))
-    : new Map(listQuests(sourceId).map((quest) => [quest.id, textKey(quest.title)]));
-  const questByTitle = workshop
-    ? new Map(listBeats(campaignId).filter((beat) => beat.kind === "hook").map((beat) => [textKey(beat.title), beat.id]))
-    : new Map(listQuests(campaignId).map((quest) => [textKey(quest.title), quest.id]));
+  // A workshop's quest is its "reason to go" card.
+  const questTitle = new Map(listQuests(sourceId).map((quest) => [quest.id, textKey(quest.title)]));
+  const questByTitle = new Map(listQuests(campaignId).map((quest) => [textKey(quest.title), quest.id]));
   copied += copyStoryClocks(sourceId, campaignId, (clock) => {
     if (clock.attachKind === "faction") {
       const id = mapped("factions", clock.attachId);
       return id ? { kind: "faction", id } : null;
     }
     if (clock.attachKind === "quest") {
-      const id = questByTitle.get(questTitle.get(clock.attachId) ?? "");
+      const id = workshop ? cards.get(`beats:${clock.attachId}`) : questByTitle.get(questTitle.get(clock.attachId) ?? "");
       return id ? { kind: "quest", id } : null;
     }
     return null;

@@ -146,6 +146,28 @@ await test("a clue on a secret travels with its workshop in a bundle", async () 
   assert.deepEqual(listStoryClues(arrived).map((clue) => clue.revelationId), ["sec_codes"], "and its clue still points at it");
 });
 
+await test("in a copied workshop two hidden cards, or two hooks, of one title keep what is theirs", async () => {
+  const { cloneCampaign } = await import("../src/lib/db/campaign-clone.ts");
+  const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
+  const { insertStoryClock, listStoryClocks } = await import("../src/lib/db/story-clocks.ts");
+  const { normalizeClock } = await import("../src/lib/story/clocks-logic.ts");
+  const { listBeats } = await import("../src/lib/db/workshop-beats.ts");
+  const workshop = createWorkshop(seat.dm.id, { title: "Two doors" });
+  const add = (kind, title) => insertBeat(workshop.id, { kind, title, body: "", links: {}, edges: [], routes: {}, x: 0, y: 0 });
+  for (const words of ["Scratches on the sill", "Cold air"]) {
+    insertStoryClue(workshop.id, { revelationId: add("secret", "A sealed door").id, text: words, target: null });
+  }
+  const hooks = [add("hook", "The bell tolls"), add("hook", "The bell tolls")];
+  insertStoryClock(workshop.id, normalizeClock({ name: "The tide", segments: 4, fills: "The road floods.", attachKind: "quest", attachId: hooks[0].id }, new Date().toISOString()));
+  const made = cloneCampaign(seat.dm.id, workshop.id);
+  assert.ok(!("error" in made), made.error);
+  const copy = made.campaign.id;
+  const cards = listBeats(copy);
+  const words = (card) => listStoryClues(copy).filter((clue) => clue.revelationId === card.id).map((clue) => clue.text);
+  assert.deepEqual(cards.filter((card) => card.kind === "secret").map(words), [["Scratches on the sill"], ["Cold air"]]);
+  assert.equal(listStoryClocks(copy)[0].attachId, cards.find((card) => card.kind === "hook").id, "the clock is on the first hook's copy");
+});
+
 await test("a god made in Factions reads as a god, with its ranks, on its WorldForge entry", async () => {
   const { insertFaction } = await import("../src/lib/db/factions.ts");
   const god = insertFaction(id, { name: "The Drowned Queen", blurb: "She keeps what the sea takes.", kind: "deity", ranks: [{ id: "r1", at: 2, name: "Tide-sworn" }, { id: "r2", at: 4, name: "Voice of the Deep" }] });

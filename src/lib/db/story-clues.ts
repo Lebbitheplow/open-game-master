@@ -234,13 +234,6 @@ export function copyStoryClues(
   return copied;
 }
 
-// Every clue pointing at one card pointed at another (a copied board's card).
-export function repointClues(campaignId: string, fromRevelationId: string, toRevelationId: string): void {
-  getDatabase()
-    .prepare(`UPDATE story_clues SET revelation_id = ? WHERE campaign_id = ? AND revelation_id = ?`)
-    .run(toRevelationId, campaignId, fromRevelationId);
-}
-
 export function copyLearned(fromCampaignId: string, toCampaignId: string): void {
   getDatabase()
     .prepare(
