@@ -252,6 +252,9 @@ button:hover > .rail-glyph { filter: none; opacity: 1; }
   font-size: 0.95rem;
   line-height: 1.6;
   font-style: normal;
+  /* A recap read from a session's stored recap lists its events one to a
+     line (src/lib/dm/session-recap-logic.ts previouslyFromRecap). */
+  white-space: pre-line;
   /* The stone palette turns over in the day theme, so this reads dark there. */
   color: var(--color-stone-200);
 }
@@ -770,4 +773,19 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
 [aria-expanded="true"] > .tab-more-diamonds > i:nth-child(2) { scale: 1.35; }
 @media (prefers-reduced-motion: reduce) {
   .tab-more-diamonds > i { transition: none; }
+}
+
+/* A session recap being written (SessionRecapReader.tsx RecapProgressLine):
+   the bar grows to each step as the server reports it. */
+.recap-progress-fill {
+  transition: width var(--dur-move, 420ms) var(--ease-settle, ease-out);
+}
+
+/* Between sessions the "Session N is over" banner floats over the top of the
+   page; where it overlaps the side panel (always on a phone), the panel's
+   content starts below it, so its tabs stay in reach (SessionHoldBanner.tsx
+   sets the variable). */
+.side-panel-body {
+  padding-top: calc(0.75rem + var(--session-hold-clear, 0px));
+  transition: padding-top var(--dur-move, 260ms) var(--ease-settle, ease-out);
 }

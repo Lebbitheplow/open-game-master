@@ -39,6 +39,29 @@ const PARTING_PROMPT_START = "You read what the players at a tabletop RPG table 
 // The read of a turn for a pop scare (src/lib/dm/scare-judge.ts
 // SCARE_PROMPT_START), spelled here as the parting read's is.
 const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrator just told the players";
+// The session recap's reads (src/lib/dm/session-recap-logic.ts PART_SYSTEM,
+// partyRecapSystem, seatRecapSystem), spelled here as the others are. A
+// session ending starts them in the background, so they are answered apart
+// from a test's script.
+const RECAP_PART_START = "You condense one part of a tabletop RPG session";
+const RECAP_PARTY_START = "Write the recap of session ";
+const RECAP_SEAT_PATTERN = /^Write .+'s own recap of a tabletop RPG session/;
+
+export function isRecapRead(body) {
+  const system = String(body?.messages?.[0]?.content ?? "");
+  return system.startsWith(RECAP_PART_START) || system.startsWith(RECAP_PARTY_START) || RECAP_SEAT_PATTERN.test(system);
+}
+
+// What the recap reads answer when a test scripts none: a short recap in the
+// shape each read asks for.
+function defaultRecapAnswer(body) {
+  const system = String(body?.messages?.[0]?.content ?? "");
+  if (system.startsWith(RECAP_PART_START)) return "The party met at the inn and set out.";
+  if (system.startsWith(RECAP_PARTY_START)) {
+    return "WHERE WE LEFT OFF:\nThe party stands at the gate, deciding whether to enter.\nIN SHORT:\n- The party met at the inn.\n- They set out for the gate.\nTHE FULL STORY:\nThe party met at the inn and set out for the gate.";
+  }
+  return "WHAT YOU DID:\n- You led the way to the gate.\nTHE REST OF THE TABLE:\n- The others followed.";
+}
 
 // The AI's door into the engine: an AI turn and actor kind "ai", the way a
 // delegated turn or an AI share of an assisted session reaches it.
@@ -149,6 +172,8 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
   const wordRequests = [];
   let scareScript = [];
   const scareRequests = [];
+  let recapScript = [];
+  const recapRequests = [];
   let partingGate = null;
   const fallback = reply({ text: "The moment settles, and the table waits on the next move." });
 
@@ -330,6 +355,24 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(scareScript.shift() ?? { scare: false, sound: "none", picture: "" }) } }] }));
         return;
       }
+      // The session recap's reads: a default recap, unless the test says what
+      // each read answers with model.recaps([...]) (text, or a failure()).
+      if (isRecapRead(body)) {
+        recapRequests.push(body);
+        const entry = recapScript.shift();
+        if (entry?.fail) {
+          res.writeHead(entry.fail.status, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: { message: entry.fail.message, type: "server_error" } }));
+          return;
+        }
+        const answer = typeof entry === "string" ? entry : defaultRecapAnswer(body);
+        if (body.stream) {
+          sse(res, reply({ text: answer }));
+          return;
+        }
+        completion(res, reply({ text: answer }));
+        return;
+      }
       if (isReaderRequest(body)) {
         readerRequests.push(body);
         // An entry given as { for, claims } answers only the read of a
@@ -448,6 +491,13 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
       scareRequests.length = 0;
     },
     scareRequests,
+    // What the session recap's reads answer, in order (a string, or
+    // failure(status) for a read that fails), and the reads it was sent.
+    recapRequests,
+    recaps: (entries) => {
+      recapScript = [...entries];
+      recapRequests.length = 0;
+    },
     words: (entries) => {
       wordScript = [...entries];
       wordRequests.length = 0;

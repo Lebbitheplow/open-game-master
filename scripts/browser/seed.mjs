@@ -4280,6 +4280,82 @@ for (const viewport of ["desktop", "phone"]) {
   sharedIn[viewport] = { id: table.id, title: `The Long Table (${viewport})` };
 }
 
+// Session recaps (src/lib/dm/session-recap.ts): a weekly table whose first
+// session has ended and whose recap is written, unread by the player: the
+// Last session card in the between-sessions banner, Story > Sessions, the
+// reader with the player's own part, and "Recap ready" on the home. The
+// rows are written as the job writes them, so the run never waits on a
+// model. One per viewport so each run starts unread.
+const recapReady = {};
+{
+  const { publishPersisted } = await import("../../src/lib/events.ts");
+  const recapStore = await import("../../src/lib/db/session-recaps.ts");
+  const { insertFact } = await import("../../src/lib/db/facts.ts");
+  const npcStore = await import("../../src/lib/db/npcs.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const title = `The Lantern Road (${viewport})`;
+    const table = campaigns.createCampaign(world.owner.id, {
+      title,
+      description: "A table that meets on Thursdays.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) {
+      throw new Error(`could not seat the player at ${title}: ${joined.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const lead = sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+    const hero = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Tamsin Holt", class: "fighter", level: 2 }));
+    const say = (authorType, content, extra = {}) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType, speech: [], content, ...extra });
+    say("dm", "The ferry lantern swings over the black water. Old Mara waits on the far bank.");
+    say("player", "I hail the ferrywoman and ask her price.", { userId: player.id, characterId: hero.id });
+    say("dm", "Old Mara names her price: a silver bell from the drowned chapel. The ferry stays moored until you bring it. What do you do?");
+    npcStore.upsertNpc({ campaignId: table.id, name: "Old Mara", attitude: "indifferent", gender: "Female" });
+    npcStore.markNpcMet(npcStore.getNpcByName(table.id, "Old Mara").id);
+    insertFact({ campaignId: table.id, category: "npc", subject: "Old Mara", fact: "Old Mara keeps the only ferry across the Blackwater.", knownBy: "party", source: "manual" });
+    insertFact({ campaignId: table.id, category: "npc", subject: "Old Mara", fact: "Old Mara drowned the chapel's priest.", knownBy: "dm", source: "manual" });
+    const ended = Date.now() - 2 * 60 * 60 * 1000;
+    publishPersisted(table.id, "session_ended", { at: ended, userId: world.owner.id, name: world.owner.username, number: 1 });
+    say("system", "Session 1 ends.", { glyph: "cue-bell" });
+    const endSeq = getDatabase().prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type = 'session_ended'`).get(table.id).seq;
+    const startedAt = new Date(ended - (3 * 60 + 10) * 60 * 1000).toISOString();
+    recapStore.upsertRecapJob({ campaignId: table.id, number: 1, fromSeq: 1, toSeq: endSeq, startedAt, endedAt: new Date(ended).toISOString(), boot: "seed" });
+    const attendees = [
+      { userId: world.owner.id, name: world.owner.username, characterId: lead.id, characterName: "Wren Ashby" },
+      { userId: player.id, name: player.username, characterId: hero.id, characterName: "Tamsin Holt" },
+    ];
+    recapStore.saveRecapText(table.id, 1, {
+      party: {
+        leftOff: "The party stands on the ferry landing at dusk. Old Mara will not cast off until someone brings her the silver bell from the drowned chapel, and the chapel lies under the Blackwater.",
+        inShort: ["The party reached the Blackwater ferry.", "Tamsin hailed Old Mara and asked her price.", "Old Mara asked for the silver bell from the drowned chapel."],
+        story: [
+          "The caravan road ended at the Blackwater, where a single lantern swung over the ferry. Old Mara waited on the far bank.",
+          "Tamsin Holt hailed the ferrywoman and asked her price. Old Mara named it: the silver bell from the drowned chapel, and the ferry would stay moored until it was brought.",
+        ],
+      },
+      gm: { secrets: ["Old Mara drowned the chapel's priest. (the party does not know this)"], arcs: [], quests: [] },
+      source: "model",
+      attendees,
+    });
+    recapStore.saveSeat({ campaignId: table.id, number: 1, userId: world.owner.id, characterId: lead.id, characterName: "Wren Ashby", seat: { did: ["You scouted the landing for tracks."], rest: ["Tamsin bargained with Old Mara."] }, read: false });
+    recapStore.saveSeat({
+      campaignId: table.id,
+      number: 1,
+      userId: player.id,
+      characterId: hero.id,
+      characterName: "Tamsin Holt",
+      seat: { did: ["You hailed Old Mara and asked the ferry's price.", "You learned she wants the silver bell from the drowned chapel."], rest: ["Wren scouted the landing for tracks."] },
+      read: false,
+    });
+    recapReady[viewport] = { id: table.id, title, hero: hero.id };
+  }
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5711,6 +5787,7 @@ const ids = {
   codexTables,
   elsewhere,
   sharedIn,
+  recapReady,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,

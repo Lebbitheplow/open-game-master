@@ -3,7 +3,7 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, Contact, Flag, Heart, History, ListChecks, Mic, ScrollText, ShoppingBag, Users } from "lucide-react";
+import { BookMarked, BookOpen, CalendarDays, Contact, Flag, Heart, History, ListChecks, Mic, ScrollText, ShoppingBag, Users } from "lucide-react";
 import { Suspense, useMemo, useState, type ReactNode } from "react";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -62,7 +62,7 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 const {
   BattleMapPanel, BondsPanel, CodexPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
-  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, TranscriptPanel, WorldForgePanel,
+  SessionSettings, SessionsPanel, SideChatPanel, StoryPanel, TimelinePanel, TranscriptPanel, WorldForgePanel,
 } = panels;
 
 // Everything the side panel's content needs. SidePanel adds the rail's own
@@ -333,13 +333,16 @@ export function SidePanelRouter({
     ["factions", t("Factions"), Flag],
     ["market", t("Market"), ShoppingBag],
   ];
-  const transcriptView = hostOffers(useCapabilities(), "transcriptView");
+  const capabilities = useCapabilities();
+  const transcriptView = hostOffers(capabilities, "transcriptView");
   // The Codex sits beside the chapters (notes wave C1): who and where the
   // party has met is what a player who missed a session looks up first. An
   // older host has no codex route, so the section is left out there.
-  const offersCodex = hostOffers(useCapabilities(), "codex");
+  const offersCodex = hostOffers(capabilities, "codex");
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
+    // Every ended session and its recap (src/lib/dm/session-recap.ts).
+    ...(hostOffers(capabilities, "sessionRecaps") ? ([["sessions", t("Sessions", { context: "table.side.sessions" }), CalendarDays]] as SubTabDef<StorySection>[]) : []),
     ...(offersCodex ? ([["codex", t("Codex"), Contact]] as SubTabDef<StorySection>[]) : []),
     ["quests", t("Quests"), ListChecks],
     ["timeline", t("Timeline", { context: "table.side.timeline" }), History],
@@ -709,6 +712,8 @@ export function SidePanelRouter({
               steersStory={steersStory}
               refreshKey={`${codexVersion}:${loreVersion}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
             />
+          ) : storySection === "sessions" ? (
+            <SessionsPanel campaignId={campaignId} steersStory={steersStory} />
           ) : storySection === "quests" ? (
             <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} />
           ) : storySection === "timeline" ? (

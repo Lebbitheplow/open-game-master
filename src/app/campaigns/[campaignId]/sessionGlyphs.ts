@@ -28,6 +28,7 @@ export const TABLE_GLYPH = "tab-session";
 export const SUBTAB_GLYPHS: Record<string, string> = {
   story: "tab-story",
   codex: "system-cast",
+  sessions: "tab-session",
   quests: "tab-quests",
   timeline: "tab-timeline",
   facts: "tab-facts",

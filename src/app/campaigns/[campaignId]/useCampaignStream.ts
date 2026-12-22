@@ -51,6 +51,7 @@ import { DEPARTING_KEPT_MS, type DepartingSheet } from "@/app/campaigns/[campaig
 import type { DmJobView } from "@/lib/dm/job-stage-logic";
 import type { VoiceRosterEntry } from "@/lib/voice/types";
 import { navigateTo } from "@/lib/navigation";
+import { announceRecapEvent } from "@/app/campaigns/[campaignId]/session-recaps-client";
 import { announceDmStatus } from "@/lib/dm-status-event";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/subclass-tables";
@@ -1303,6 +1304,9 @@ const PERSISTED_EVENTS = [
   "note_updated",
   "note_deleted",
   "note_suggested",
+  // A session recap's state (src/lib/dm/session-recap.ts); its text is read
+  // per seat through the route, never from the stream.
+  "session_recap_updated",
   "character_event",
   "audit_reverted",
   "encounter_updated",
@@ -1385,6 +1389,8 @@ const EPHEMERAL_EVENTS = [
   "media_status",
   "side_activity",
   "whisper_activity",
+  // How far along a session recap is, in words.
+  "session_recap_progress",
   "ask_activity",
   "facts_updated",
   "relationships_updated",
@@ -1917,6 +1923,12 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           }
           if (eventType === "note_suggested") {
             void refreshNotes();
+          }
+          // The recap reader, the Sessions list and the between-sessions
+          // card hear their own events (session-recaps-client.ts).
+          if (eventType === "session_recap_updated" || eventType === "session_recap_progress") {
+            announceRecapEvent(campaignId, eventType, payload);
+            if (eventType === "session_recap_updated") void refreshNotes();
           }
           // A rewind, imported prep (a dozen tables at once), or a change in
           // who holds authority: everything again from the snapshot endpoint.

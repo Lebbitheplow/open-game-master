@@ -740,6 +740,50 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_world_paint_jobs_entry ON world_paint_jobs (campaign_id, ref, created_at);
 
+    -- Session recaps (src/lib/dm/session-recap.ts): one row per ended
+    -- session, written in the background when it ends. party_json is the
+    -- recap every seat reads (where we left off, in short, the full story),
+    -- gm_json the GM's track of secrets and arcs. status runs queued,
+    -- writing, ready (or failed, cancelled); boot is the process that took
+    -- the job, so a restart's lost job is taken up again.
+    CREATE TABLE IF NOT EXISTS session_recaps (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      status TEXT NOT NULL,
+      progress_json TEXT NOT NULL DEFAULT '{}',
+      from_seq INTEGER NOT NULL,
+      to_seq INTEGER NOT NULL,
+      started_at TEXT NOT NULL DEFAULT '',
+      ended_at TEXT NOT NULL DEFAULT '',
+      attendees_json TEXT NOT NULL DEFAULT '[]',
+      party_json TEXT NOT NULL DEFAULT '',
+      gm_json TEXT NOT NULL DEFAULT '',
+      source TEXT NOT NULL DEFAULT '',
+      error TEXT NOT NULL DEFAULT '',
+      edited_by TEXT NOT NULL DEFAULT '',
+      edited_at TEXT,
+      boot TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, number)
+    );
+
+    -- Each member's own recap of a session ("What you did", then "The rest
+    -- of the table") and whether they have read it. A member with no row
+    -- (joined later) reads the party's recap and is never nagged about it.
+    CREATE TABLE IF NOT EXISTS session_recap_seats (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      character_id TEXT NOT NULL DEFAULT '',
+      character_name TEXT NOT NULL DEFAULT '',
+      seat_json TEXT NOT NULL DEFAULT '',
+      note_id TEXT NOT NULL DEFAULT '',
+      read_at TEXT,
+      PRIMARY KEY (campaign_id, number, user_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_session_recap_seats_user ON session_recap_seats (user_id, read_at);
+
     CREATE TABLE IF NOT EXISTS battle_tokens (
       id TEXT PRIMARY KEY,
       map_id TEXT NOT NULL REFERENCES battle_maps(id) ON DELETE CASCADE,
@@ -1482,6 +1526,10 @@ function ensureSchema(db: SqliteDatabase) {
 
   // A database that made the table before the seat was kept with it.
   addColumns("table_departures", [["seat_json", `TEXT`]]);
+
+  // Where a bell row leads when it is pressed (a session's recap), a path on
+  // this server; empty for the rows that lead nowhere.
+  addColumns("notifications", [["href", `TEXT NOT NULL DEFAULT ''`]]);
 
   addColumns("campaign_members", [
     // Party-lead mute: the member stays at the table and can read, but the

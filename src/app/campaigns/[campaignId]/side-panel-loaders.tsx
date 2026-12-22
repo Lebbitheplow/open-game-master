@@ -32,6 +32,7 @@ export const panels = {
   SessionSettings: preloadable(() => import("@/app/campaigns/[campaignId]/SessionSettings").then((module) => module.SessionSettings)),
   SideChatPanel: preloadable(() => import("@/app/campaigns/[campaignId]/SideChatPanel").then((module) => module.SideChatPanel)),
   StoryPanel: preloadable(() => import("@/app/campaigns/[campaignId]/StoryPanel").then((module) => module.StoryPanel)),
+  SessionsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/SessionsPanel").then((module) => module.SessionsPanel)),
   QuestsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/QuestsPanel").then((module) => module.QuestsPanel)),
   TranscriptPanel: preloadable(() => import("@/app/campaigns/[campaignId]/TranscriptPanel").then((module) => module.TranscriptPanel)),
   TimelinePanel: preloadable(() => import("@/app/campaigns/[campaignId]/TimelinePanel").then((module) => module.TimelinePanel)),

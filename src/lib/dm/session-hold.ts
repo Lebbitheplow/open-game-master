@@ -15,6 +15,8 @@ import {
 import { latestEventOfType, publishPersisted, publishWithSeq } from "@/lib/events";
 import { translate } from "@/lib/messages-logic";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { getSessionRecap, queueSessionRecapWrite } from "@/lib/dm/session-recap";
+import { partyIsEmpty, previouslyFromRecap } from "@/lib/dm/session-recap-logic";
 
 // Between sessions (src/lib/dm/session-hold-logic.ts has the rules). The DM
 // queue is held at its gate under its own reason, beside a break or a
@@ -89,6 +91,10 @@ export function endSession(
   pauseDmQueue(campaignId, SESSION_REASON);
   publishPersisted(campaignId, "session_ended", { ...hold, ...origin });
   chronicleLine(campaignId, sessionEndedLineT(chronicleT(campaignId), hold.number));
+  // The session's recap is written now, in the background, for every way a
+  // session ends (End the session, or a session played elsewhere and added
+  // afterwards), so the table finds it waiting rather than asking for it.
+  queueSessionRecapWrite(campaignId, hold.number);
   return { hold, already: false };
 }
 
@@ -119,7 +125,13 @@ export function startSession(
   // start does not ask for a second recap of the same gap.
   if (recap && recapOnStart(current.at, Date.now()) && claimRecap(campaignId, seq)) {
     const span = lastSessionSpan(campaignId, current.number);
-    enqueueDmJobFirst(campaignId, () => runResumeRecap(campaignId, span ?? undefined));
+    // The session's stored recap says where the party left off in the words
+    // the table already read, at no cost; the model writes one only for a
+    // session with none (one ended before recaps were kept, or still being
+    // written).
+    const stored = getSessionRecap(campaignId, current.number);
+    const previously = stored?.status === "ready" && stored.party && !partyIsEmpty(stored.party) ? previouslyFromRecap(stored.party) : "";
+    enqueueDmJobFirst(campaignId, () => runResumeRecap(campaignId, span ?? undefined, previously || undefined));
   }
   return { number };
 }

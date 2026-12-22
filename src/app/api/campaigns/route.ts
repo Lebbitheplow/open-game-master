@@ -4,6 +4,7 @@ import { currentUser, unauthorized } from "@/lib/auth";
 import { createCampaign, listCampaignsForUser, publicCampaign, type Campaign } from "@/lib/db/campaigns";
 import { playingAsByCampaign } from "@/lib/db/sheets";
 import { homeGlanceFor, partyFacesByCampaign, sessionGlances } from "@/lib/db/home-glance";
+import { latestRecapsFor } from "@/lib/db/session-recaps";
 import { isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { gameSettingsSchema } from "@/lib/schemas/game-settings";
 import { ttsBackend } from "@/lib/tts-backend";
@@ -70,12 +71,19 @@ export async function GET() {
   );
   // Between sessions and the next meeting, for the whole list in one pass.
   const sessions = sessionGlances(campaigns);
+  // Each table's newest session recap and whether this account has read it:
+  // the tile's "Recap ready" and the title screen's "Where we left off".
+  const recaps = latestRecapsFor(user.id, campaigns.map((campaign) => campaign.id));
   return Response.json({
-    campaigns: campaigns.map((campaign) => ({
-      ...publicCampaign(campaign as Campaign),
-      playingAs: playingAs.get(campaign.id) ?? null,
-      glance: homeGlanceFor(campaign.id, faces.get(campaign.id) ?? [], sessions.get(campaign.id)),
-    })),
+    campaigns: campaigns.map((campaign) => {
+      const glance = homeGlanceFor(campaign.id, faces.get(campaign.id) ?? [], sessions.get(campaign.id));
+      const recap = recaps.get(campaign.id);
+      return {
+        ...publicCampaign(campaign as Campaign),
+        playingAs: playingAs.get(campaign.id) ?? null,
+        glance: recap ? { ...glance, sessionRecap: recap } : glance,
+      };
+    }),
     // The shells' home menus offer New campaign and Quick start only where
     // this account may start one (src/lib/shared-host.ts).
     canCreateCampaigns: canCreateCampaigns(user),
