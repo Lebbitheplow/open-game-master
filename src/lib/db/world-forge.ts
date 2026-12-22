@@ -1,7 +1,7 @@
 import { keepPartyFields } from "@/lib/worldforge/party-atlas";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { createNpcFromDraft, deleteNpc, getNpcById, listNpcs, renameNpc, setNpcPlace, setNpcPortrait, updateNpcFromDraft } from "@/lib/db/npcs";
-import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout } from "@/lib/db/locations";
+import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout, setLocationParent } from "@/lib/db/locations";
 import { deleteFaction, getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
 import { deleteLoreEntry, getLoreEntry, insertLoreEntry, listLoreEntries, updateLoreEntry } from "@/lib/db/lore";
 import { draftFrom, normalizeNpcDraft } from "@/lib/npcs/forge";
@@ -30,7 +30,7 @@ import {
   type WorldDoc,
   type WorldType,
 } from "@/lib/worldforge/model";
-import { playAdapters, playLink, type PlayAdapter, type PlayField } from "@/lib/worldforge/play-fields";
+import { PLACE_FIELDS, playAdapters, playLink, type PlayAdapter, type PlayField } from "@/lib/worldforge/play-fields";
 import { editableOf, mergeAgainst, type Editable, type EntryConflict } from "@/lib/worldforge/entry-merge";
 import { keptAfterWrite, keptList, patchFor, type KeptEntity, type KeptImport } from "@/lib/worldforge/import-kept";
 import { originKey } from "@/lib/worldforge/import-merge";
@@ -63,9 +63,10 @@ export type WorldEntity = {
   // The playable records the entry links to, resolved for this table
   // (src/lib/db/world-bindings.ts). Empty for an entry with no links.
   bound: BoundRecord[];
-  // A Cast member's faction and home as play reads them, beside the World
-  // links that speak to them (src/lib/worldforge/play-fields.ts). Empty for
-  // every other shelf, and for a Cast member no such link starts at.
+  // A Cast member's faction and home as play reads them, and the bigger
+  // place a place is part of, beside the World links that speak to them
+  // (src/lib/worldforge/play-fields.ts). Empty for every other shelf, and
+  // for an entry no such link starts at.
   inPlay: PlayAdapter[];
   // What a reimport kept as this campaign has it, with the import's version
   // beside it (src/lib/worldforge/import-kept.ts). The DM's, like the hidden
@@ -236,7 +237,8 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   const places = listLocations(campaignId);
   const out: Array<Omit<WorldEntity, "bound" | "inPlay" | "kept">> = [];
   // What play holds for each Cast member, as records where it can.
-  const held = new Map<string, Record<PlayField, { ref: string; name: string } | null>>();
+  const held = new Map<string, Partial<Record<PlayField, { ref: string; name: string } | null>>>();
+  const placeByName = new Map(places.map((place) => [textKey(place.name), place]));
   for (const npc of listNpcs(campaignId)) {
     const ref = refOf("npc", npc.id);
     const own = entry(ref);
@@ -255,8 +257,19 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     const own = entry(ref);
     out.push({
       ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: placeAliases(place, own), tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
-      table: { visited: place.visited, here: place.isCurrent, connections: place.connections.join(", "), ...(place.hidden ? { hidden: true } : {}) },
+      // The region map's "Part of" (the place's own column) and the places
+      // filed under this one, so nesting set on the map reads on the entry.
+      table: {
+        visited: place.visited,
+        here: place.isCurrent,
+        connections: place.connections.join(", "),
+        ...(place.hidden ? { hidden: true } : {}),
+        partOf: place.parentName ?? "",
+        parts: places.filter((other) => other.id !== place.id && other.parentName && textKey(other.parentName) === textKey(place.name)).map((other) => other.name).join(", "),
+      },
     });
+    const parent = place.parentName ? placeByName.get(textKey(place.parentName)) : undefined;
+    held.set(ref, { parent: place.parentName ? { ref: parent ? refOf("location", parent.id) : "", name: parent?.name ?? place.parentName } : null });
   }
   for (const faction of listFactions(campaignId)) {
     const ref = refOf("faction", faction.id);
@@ -296,7 +309,10 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     .map((entity) => ({
       ...entity,
       bound: entity.entry.bindings.map((binding) => resolveBinding(campaignId, binding)),
-      inPlay: entity.shelf === "npc" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names) : [],
+      inPlay:
+        entity.shelf === "npc" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names)
+        : entity.shelf === "location" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names, PLACE_FIELDS)
+        : [],
       kept: keptList(doc, entity, doc.origins?.[originKey("entries", entity.ref)], (binding) => resolveBinding(campaignId, binding).name || "a record no longer here"),
     }))
     .sort(byName);
@@ -574,6 +590,22 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
 // `truth`. The link and the rest of the record are left as they are.
 export function applyPlayLink(campaignId: string, ref: string, field: PlayField, linkId: string, truth: boolean): EntityResult {
   const parsed = parseRef(ref);
+  // A place's "located in" link becomes the bigger place it is part of, by
+  // the same step and the same checks as the region map's "Part of"
+  // (setLocationParent: another place of this realm, never one of its own
+  // parts).
+  if (field === "parent") {
+    const place = parsed?.shelf === "location" ? getLocation(parsed.id) : null;
+    if (!place || place.campaignId !== campaignId) return { error: "Only a place is part of a bigger place.", status: 404 };
+    const doc = getWorldDoc(campaignId);
+    const chosen = playLink(doc, ref, field, linkId, truth);
+    if ("error" in chosen) return { error: chosen.error, status: 400 };
+    const bigger = getLocation(parseRef(chosen.link.to)!.id);
+    if (!bigger || bigger.campaignId !== campaignId) return { error: "That place is not in this world any more.", status: 404 };
+    const filed = setLocationParent(campaignId, place.id, bigger.name);
+    if ("error" in filed) return { error: filed.error, status: 400 };
+    return entityOf(campaignId, doc, ref);
+  }
   const npc = parsed?.shelf === "npc" ? getNpcById(parsed.id) : null;
   if (!npc || npc.campaignId !== campaignId) return { error: "Only a Cast member has a faction and a home in play.", status: 404 };
   const doc = getWorldDoc(campaignId);

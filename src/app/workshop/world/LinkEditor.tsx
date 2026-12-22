@@ -120,6 +120,11 @@ export function LinkEditor({
               {t("Play keeps its own {field} for {name}. This link changes it only when you choose it under In play on this entry.", { field: playFieldOf(label, target.shelf) ?? "", name: from.name })}
             </p>
           ) : null}
+          {from.shelf === "location" && playFieldOf(label, target.shelf, "location") ? (
+            <p className="text-[11px] text-stone-500 @lg:col-span-2" data-testid="world-link-play-note">
+              {t("The region map keeps its own Part of for {name}. This link sets it when you choose it under In play on this entry.", { name: from.name })}
+            </p>
+          ) : null}
           <label className="flex items-center gap-2 text-xs text-stone-400">
             <input type="checkbox" checked={oneway} onChange={(event) => setOneway(event.target.checked)} className="accent-amber-400" />
             {t("One way: how {name} sees it, not returned", { name: from.name })}
