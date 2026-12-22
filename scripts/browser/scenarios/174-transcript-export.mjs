@@ -7,7 +7,9 @@
 // every format, a checklist all ticked, the GM's copy offered and the
 // players' chosen; the file downloads and holds the session's words and
 // none of the secrets. A player reads the same transcript and cannot change
-// another's line or take the GM's copy.
+// another's line or take the GM's copy. At a table with a written recap, the
+// whole story's export offers Session recaps, and a player's file holds the
+// party's recap and their own part only.
 import { request } from "playwright-core";
 import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
@@ -146,6 +148,37 @@ export default {
       const leadCopy = await api.get(`${base}/api/campaigns/${table.id}/export?format=md&copy=gm&sections=facts,lore`);
       const leadText = await leadCopy.text();
       check(leadText.includes("smugglers") && leadText.includes("drowned crown") && /\\\[Secret\\\]/.test(leadText), "the GM's copy holds the secrets, marked");
+
+      // A table whose first session has its recap: the whole story's export
+      // offers Session recaps, ticked, and the player's file holds the
+      // party's recap and their own part, never the GM's track or another
+      // seat's. People and places come from the player's Codex.
+      const recapTable = ids.recapReady[viewport];
+      await t.open(`/campaigns/${recapTable.id}`);
+      await eventually(() => page.locator(`${root}.cine-stage`).count(), { timeoutMs: 30_000, label: "the recap table's stage" });
+      await openPanelTab(t, "story");
+      const exportStory = page.locator(`${root}button`).filter({ hasText: /^\s*Export story\s*$/ }).locator("visible=true").first();
+      await eventually(() => exportStory.count(), { timeoutMs: 30_000, label: "Story's Export story button" });
+      await t.tap(exportStory);
+      const whole = page.getByRole("dialog").filter({ hasText: "Export the story" }).locator("visible=true").first();
+      const recapRow = whole.getByRole("checkbox").filter({ hasText: /Session recaps/ });
+      await eventually(() => recapRow.count(), { timeoutMs: 30_000, label: "the Session recaps row" });
+      const recapRowText = (await recapRow.textContent()) ?? "";
+      check((await recapRow.getAttribute("aria-checked")) === "true" && /Session recaps\s*1/.test(recapRowText), `Session recaps is offered, ticked, with its one session: ${recapRowText}`);
+      await untilStill(page);
+      await t.shot("export-recaps");
+      await page.keyboard.press("Escape");
+      const offered = await (await playerApi.get(`${base}/api/campaigns/${recapTable.id}/export/sections`)).json();
+      check(offered.sections.find((row) => row.id === "recaps")?.count === 1, "the player is offered the recap too");
+      const playerRecap = await (await playerApi.get(`${base}/api/campaigns/${recapTable.id}/export?format=md&sections=recaps,people`)).text();
+      check(
+        playerRecap.includes("Where we left off") && playerRecap.includes("silver bell from the drowned chapel") && playerRecap.includes("You hailed Old Mara"),
+        "the player's file holds the party's recap and their own part",
+      );
+      check(!playerRecap.includes("drowned the chapel's priest") && !playerRecap.includes("scouted the landing"), "and neither the GM's track nor another seat's");
+      check(/#### Old Mara/.test(playerRecap), "people and places as the player's Codex lists them");
+      const gmRecap = await (await api.get(`${base}/api/campaigns/${recapTable.id}/export?format=md&copy=gm&sections=recaps`)).text();
+      check(gmRecap.includes("drowned the chapel") && gmRecap.includes("For the GM"), "the GM's copy carries the GM's track");
     } finally {
       await playerApi.dispose().catch(() => {});
     }

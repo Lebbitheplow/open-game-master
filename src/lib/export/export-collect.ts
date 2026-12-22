@@ -13,7 +13,7 @@ import { sessionRecapItems } from "@/lib/export/recap-section";
 import { buildChapters, storySection, type StoryDocument } from "@/lib/export/story-document";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { pluralOf, translate } from "@/lib/messages-logic";
-import { readCodexBook } from "@/lib/codex/codex";
+import { readCodex, readCodexBook, type CodexViewerContext } from "@/lib/codex/codex";
 import { hiddenFromSeat } from "@/lib/table-delivery";
 import { byWhenSaid, sessionOfLine, type SessionSpan } from "@/lib/voice/transcript-view-logic";
 
@@ -58,6 +58,14 @@ function ownedCharacterIds(campaignId: string, userId: string): string[] {
   return listSheets(campaignId)
     .filter((sheet) => sheet.userId === userId)
     .map((sheet) => sheet.id);
+}
+
+function codexViewer(reader: ExportReader, gm: boolean): CodexViewerContext {
+  return { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets };
+}
+
+function inScope(unit: "session" | "chapter", seen: { numbers: number[] } | null, scope: ExportScope): boolean {
+  return scope.kind !== "session" || (unit === "session" && Boolean(seen?.numbers.includes(scope.span.number)));
 }
 
 function windowOf(scope: ExportScope): { from: string | null; to: string | null } | null {
@@ -136,8 +144,8 @@ export function collectSection(request: ExportRequest, id: ExportSectionId, camp
       // where it has been, with what that player may know; the GM's lists
       // everyone, as the GM's Codex does. One session's copy holds whoever
       // turned up in that session.
-      const book = readCodexBook(campaign, { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets });
-      const entries = book.entries.filter((entry) => scope.kind !== "session" || (book.unit === "session" && Boolean(entry.seen?.numbers.includes(scope.span.number))));
+      const book = readCodexBook(campaign, codexViewer(reader, gm));
+      const entries = book.entries.filter((entry) => inScope(book.unit, entry.seen, scope));
       return section(codexItems(t, pluralOf({ locale }), { entries, unit: book.unit, gmCopy: gm }));
     }
     case "facts":
@@ -246,6 +254,13 @@ export function sectionCounts(request: Omit<ExportRequest, "sections">): Array<{
   const ids: ExportSectionId[] = ["recaps", "story", "quests", "people", "facts", "lore", "notes", "transcript"];
   const out: Array<{ id: ExportSectionId; title: string; hint: string; count: number }> = [];
   for (const id of ids) {
+    if (id === "people") {
+      // The Codex's own list counts its entries; their detail (facts, lore,
+      // links) is read only when the file is built.
+      const codex = readCodex(campaign, codexViewer(request.reader, gm));
+      out.push({ id, ...sectionText(t, id, gm), count: codex.entries.filter((entry) => inScope(codex.unit, entry.seen, request.scope)).length });
+      continue;
+    }
     const built = collectSection({ ...request, sections: id === "story" ? ["story"] : [id] }, id, campaign, t);
     const count = built ? built.items.filter((item) => item.level !== 1).length : 0;
     out.push({ id, ...sectionText(t, id, gm), count });
