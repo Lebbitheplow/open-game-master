@@ -15176,6 +15176,12 @@
     },
     "Surge": {
       "table.hand.pick.surge": "Woge"
+    },
+    "in hand": {
+      "table.hand.wield.spoken": "in der Hand"
+    },
+    "packed away": {
+      "table.hand.wield.spoken": "verstaut"
     }
   },
   "plurals": {

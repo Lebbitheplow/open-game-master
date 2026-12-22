@@ -16176,6 +16176,12 @@
     },
     "Surge": {
       "table.hand.pick.surge": "Dalgalanma"
+    },
+    "in hand": {
+      "table.hand.wield.spoken": "elde"
+    },
+    "packed away": {
+      "table.hand.wield.spoken": "kaldırılmış"
     }
   },
   "plurals": {

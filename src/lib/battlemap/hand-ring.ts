@@ -64,7 +64,7 @@ function gatesFor(sheet: CharacterSheet, turn: HandTurn, row: RingSpell, cost: H
     barrier,
     standingGate(sheet, turn, cost === "bonus" ? "bonus" : "action", t),
     casting,
-    paid ? null : costGate(cost, turn, sheet, `casting ${entry.spell} from ${ring.name}`, t, t("casting {spell} from {item}", { spell: shown, item: ring.name })),
+    paid ? null : costGate(cost, turn, sheet, `casting ${entry.spell} from ${ring.name}`, t, t("casting {spell} from {item}", { spell: shown, item: contentName("items", ring.name, (t as { locale?: Locale }).locale ?? "en") })),
   ];
 }
 

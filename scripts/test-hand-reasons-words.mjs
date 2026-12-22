@@ -29,6 +29,9 @@ const { FEAT_BONUS_ATTACK_RULES } = await import("../src/lib/srd/feat-combat.ts"
 const { entryRerollNotes } = await import("../src/lib/dice.ts");
 const { secretAudience } = await import("../src/lib/dice/secret-audience.ts");
 const { DICE_HAND_HINTS, DICE_HAND_SHORT, DICE_HAND_WORDS, ROLL_GROUP_HINTS, ROLL_GROUP_WORDS } = await import("../src/lib/dice/dice-choice-words.ts");
+const { guessDrawNote } = await import("../src/lib/battlemap/hand-gear.ts");
+const { contentName } = await import("../src/lib/content/names.ts");
+const { deriveMonsterHand } = await import("../src/lib/battlemap/monster-hand.ts");
 const { ringSpellCards } = await import("../src/lib/battlemap/hand-ring.ts");
 const { combatRiders } = await import("../src/lib/srd/feature-effects.ts");
 const { conditionWord } = await import("../src/lib/battlemap/hand-display.ts");
@@ -105,6 +108,19 @@ test("a foe's shut card reads in the GM's language", () => {
   readsAs(enemyRefusalLine, dear.error, "{action} costs {cost}, and the legendary actions left this round are {left}. Pick a cheaper one, or wait for the next round.", { action: "Wing Attack", cost: 2, left: 1 });
 });
 
+test("the foe's cards carry the reason in the GM's language on their face, not only once pressed", () => {
+  const refusal = spentOnSentence("Gnarl", "dash");
+  const attack = { name: "Claw", kind: "melee", toHit: 4, damage: "1d6+2", damageType: "slashing", range: "5 ft", type: "slashing", swings: [] };
+  const foe = { id: "e1", name: "Gnarl", status: "alive", actions: { attacks: [attack], abilities: [], manual: [], swings: [], acted: true, refusal, movement: { speedFeet: 30, leftFeet: 60, disengaged: false } } };
+  for (const locale of LOCALES) {
+    const cards = deriveMonsterHand(tFor(locale), foe, { enemyActions: true });
+    const shut = cards.filter((card) => card.disabled);
+    assert.equal(shut.length, 3, "the attack, Dash and Dodge are shut");
+    for (const card of shut) assert.equal(card.disabled, expected(locale, refusal.replace("Gnarl", "{name}"), { name: "Gnarl" }));
+  }
+  assert.equal(deriveMonsterHand(tFor("en"), foe)[0].disabled, refusal);
+});
+
 test("the Hand's own reasons take the reader's language", () => {
   for (const locale of LOCALES) {
     const t = tFor(locale);
@@ -142,6 +158,15 @@ test("a hasted hero's Dash, Disengage and Hide stay open in every language once 
     }
     const dodge = card({ ...spent, extraActions: 1 }, "dodge", locale).disabled;
     assert.ok(dodge.includes(translate(locale, "Dodge")), `${locale}: Haste does not pay for a Dodge, and the reason names it as the reader does: ${dodge}`);
+  }
+});
+
+test("a packed weapon's note names what it puts away as the reader does", () => {
+  const archer = { ...hero, equipment: [{ name: "Shortsword", qty: 1, equipped: true, heldGuess: true }, { name: "Longbow", qty: 1, equipped: false, heldGuess: true }] };
+  for (const locale of LOCALES) {
+    const items = contentName("items", "Shortsword", locale);
+    if (locale === "fr") assert.notEqual(items, "Shortsword");
+    assert.equal(guessDrawNote(archer, "Longbow", tFor(locale)), expected(locale, "Packed away: playing it puts away {items} and takes it up, free this once, as nobody has said which weapon is out.", { items }));
   }
 });
 

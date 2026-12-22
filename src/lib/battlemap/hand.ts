@@ -9,6 +9,7 @@
 import { actionCards } from "@/lib/battlemap/hand-actions";
 import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
+import { contentName } from "@/lib/content/names";
 import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
@@ -307,7 +308,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       const opened: Gate = rule
         ? { reason: offHandProblemReason(rule.error, name, sheet.name, shieldName, dualWielder, t), spent: false }
         : null;
-      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t, t("an off-hand attack with {weapon}", { weapon: name })), opened, undrawnGate(sheet, turn, name, t));
+      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t, t("an off-hand attack with {weapon}", { weapon: contentName("items", name, (t as { locale?: Locale }).locale ?? "en") })), opened, undrawnGate(sheet, turn, name, t));
     }
     // The Auto-Loader Harness's extra firearm attack keeps its card open
     // (src/lib/srd/genre-b-steampunk-attacks.ts, as pc_attack spends it).

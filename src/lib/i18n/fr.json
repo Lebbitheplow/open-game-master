@@ -15174,6 +15174,12 @@
     },
     "Surge": {
       "table.hand.pick.surge": "Afflux"
+    },
+    "in hand": {
+      "table.hand.wield.spoken": "en main"
+    },
+    "packed away": {
+      "table.hand.wield.spoken": "rangé"
     }
   },
   "plurals": {

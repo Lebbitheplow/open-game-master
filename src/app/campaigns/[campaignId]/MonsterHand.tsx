@@ -177,7 +177,7 @@ function MonsterHandInner({
 
   function pick(card: HandCard) {
     if (card.disabled) {
-      say(enemyRefusalLine(card.disabled, t, locale));
+      say(card.disabled);
       return;
     }
     setNotice("");

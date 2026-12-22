@@ -6,7 +6,8 @@ import { lairCard, legendaryCard } from "@/lib/battlemap/monster-hand-legendary"
 export type { MonsterHandEnemy } from "@/lib/battlemap/monster-hand-parts";
 export { lairTitle } from "@/lib/battlemap/monster-hand-legendary";
 import { monsterAttackIcon } from "@/lib/battlemap/attack-art";
-import { translate } from "@/lib/messages-logic";
+import { enemyRefusalLine } from "@/lib/battlemap/enemy-refusal-words";
+import { translate, type Locale } from "@/lib/messages-logic";
 import { pluralOf } from "@/lib/messages-logic";
 
 // The DM's hand: a monster's turn as cards (issue #108). A person running
@@ -207,6 +208,9 @@ export function deriveMonsterHand(
     return [];
   }
   const legendary = options.legendaryCards ? actions.legendary : undefined;
+  // The engine's refusals arrive in its English: every card says them in the
+  // reader's words, on its face and to a screen reader, not only once pressed.
+  const locale = (t as { locale?: Locale }).locale ?? "en";
   return [
     ...actions.attacks.map((attack) => attackCard(t, enemy, actions, attack)),
     ...actions.abilities.map((ability) => abilityCard(t, enemy, actions, ability)),
@@ -216,7 +220,7 @@ export function deriveMonsterHand(
       : []),
     ...(options.legendaryCards ? (actions.lair ?? []).map((option) => lairCard(enemy, option, t)) : []),
     fleeCard(t, enemy),
-  ];
+  ].map((card) => (card.disabled ? { ...card, disabled: enemyRefusalLine(card.disabled, t, locale) } : card));
 }
 
 // Whether the card takes several targets at once (a breath weapon catches

@@ -15173,6 +15173,12 @@
     },
     "Surge": {
       "table.hand.pick.surge": "Oleada"
+    },
+    "in hand": {
+      "table.hand.wield.spoken": "en la mano"
+    },
+    "packed away": {
+      "table.hand.wield.spoken": "guardado"
     }
   },
   "plurals": {

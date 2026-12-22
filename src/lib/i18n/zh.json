@@ -15903,6 +15903,12 @@
     },
     "Surge": {
       "table.hand.pick.surge": "涌动"
+    },
+    "in hand": {
+      "table.hand.wield.spoken": "手持"
+    },
+    "packed away": {
+      "table.hand.wield.spoken": "已收起"
     }
   },
   "plurals": {

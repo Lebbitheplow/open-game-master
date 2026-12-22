@@ -11,10 +11,13 @@
 // Dismounting costs half the rider's speed.
 //
 // Pure and database-free: scripts/test-hand-gear.mjs drives it.
-import { translate } from "@/lib/messages-logic";
+import { contentName } from "@/lib/content/names";
+import { translate, type Locale } from "@/lib/messages-logic";
 
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
+// An item as the reader names it, inside a sentence.
+const itemWord = (name: string, t: T) => contentName("items", name, (t as { locale?: Locale }).locale ?? "en");
 import { guessedRehand, guessStands, handsFullError, handsFullFor, rehandIsAChoice, spendInteraction, gearKindOf, inHand } from "@/lib/dm/gear-hands";
 import type { SpendResult } from "@/lib/dm/action-budget";
 import { dualWields } from "@/lib/dm/attack-rules";
@@ -214,7 +217,7 @@ export function gearCards(sheet: CharacterSheet, turn: HandTurn, context: HandGe
           t,
         ),
         standing,
-        costGate("action", turn, sheet, worn ? `taking off ${shield.name}` : `strapping on ${shield.name}`, t, worn ? t("taking off {item}", { item: shield.name }) : t("strapping on {item}", { item: shield.name })),
+        costGate("action", turn, sheet, worn ? `taking off ${shield.name}` : `strapping on ${shield.name}`, t, worn ? t("taking off {item}", { item: itemWord(shield.name, t) }) : t("strapping on {item}", { item: itemWord(shield.name, t) })),
       ),
     );
   }
@@ -450,7 +453,7 @@ export function guessDrawNote(sheet: CharacterSheet, weapon: string, t: T = enT)
   const guessed = row && row.equipped !== true ? guessedRehand(sheet.equipment, row) : null;
   if (!row || !guessed) return null;
   return guessed.putAway.length
-    ? t("Packed away: playing it puts away {items} and takes it up, free this once, as nobody has said which weapon is out.", { items: guessed.putAway.join(t(" and ")) })
+    ? t("Packed away: playing it puts away {items} and takes it up, free this once, as nobody has said which weapon is out.", { items: guessed.putAway.map((name) => itemWord(name, t)).join(t(" and ")) })
     : t("Packed away: playing it takes it up, free this once, as nobody has said which weapon is out.");
 }
 

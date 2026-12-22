@@ -32079,6 +32079,12 @@
     },
     "Surge": {
       "table.hand.pick.surge": "Всплеск"
+    },
+    "in hand": {
+      "table.hand.wield.spoken": "в руке"
+    },
+    "packed away": {
+      "table.hand.wield.spoken": "убрано"
     }
   },
   "plurals": {
