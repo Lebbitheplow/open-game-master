@@ -136,7 +136,7 @@ export function MoreEffectFields({ effect, update }: { effect: MagicItemEffect; 
             onChange={(on) => update({ ...effect, feet: on ? "walk" : 30 })}
           />
           {effect.feet === "walk" ? null : (
-            <EffectStepper label={t("Feet")} value={effect.feet} min={5} max={120} step={5} onChange={(feet) => update({ ...effect, feet })} />
+            <EffectStepper distance label={t("Speed (ft)")} value={effect.feet} min={5} max={120} step={5} onChange={(feet) => update({ ...effect, feet })} />
           )}
         </>
       );

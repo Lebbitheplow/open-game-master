@@ -117,7 +117,7 @@ export function ActionFields({ action, put, context }: { action: Raw; put: (next
           ]}
           onChange={(kind) => set({ range: kind === "feet" ? { kind, feet: 30 } : { kind } })}
         />
-        {range.kind === "feet" ? <NumberField label={t("Feet")} value={Number(range.feet ?? 30)} min={5} max={600} step={5} onChange={(feet) => set({ range: { kind: "feet", feet: feet === "" ? 30 : feet } })} /> : null}
+        {range.kind === "feet" ? <NumberField distance label={t("Range (ft)")} value={Number(range.feet ?? 30)} min={5} max={600} step={5} onChange={(feet) => set({ range: { kind: "feet", feet: feet === "" ? 30 : feet } })} /> : null}
         <SelectField
           label={t("Target")}
           value={String(target.kind ?? "creature") as "creature"}
@@ -133,7 +133,7 @@ export function ActionFields({ action, put, context }: { action: Raw; put: (next
         {target.kind === "area" ? (
           <>
             <SelectField label={t("Shape")} value={String(target.shape ?? "sphere") as (typeof ACTION_SHAPES)[number]} options={ACTION_SHAPES.map((shape) => ({ value: shape, label: t(shape) }))} onChange={(shape) => set({ target: { ...target, shape } })} />
-            <NumberField label={t("Size in feet")} value={Number(target.feet ?? 15)} min={5} max={120} step={5} onChange={(feet) => set({ target: { ...target, feet: feet === "" ? 15 : feet } })} />
+            <NumberField distance label={t("Size in feet")} value={Number(target.feet ?? 15)} min={5} max={120} step={5} onChange={(feet) => set({ target: { ...target, feet: feet === "" ? 15 : feet } })} />
           </>
         ) : null}
       </div>
