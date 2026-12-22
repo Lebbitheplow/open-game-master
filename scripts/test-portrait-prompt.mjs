@@ -192,7 +192,7 @@ await test("every painter reads the shared prompt and the fields it needs", () =
   for (const route of ["src/app/api/campaigns/[campaignId]/dm/npcs/route.ts", "src/app/api/campaigns/[campaignId]/dm/npcs/[npcId]/route.ts"]) {
     assert.match(read(route), /gender: (npc|outcome\.draft|saved)\.gender,\n\s+race: (npc|outcome\.draft|saved)\.race( \?\? "")?,\n\s+role: (npc|outcome\.draft|saved)\.role,/, route);
   }
-  assert.match(read("src/lib/dm/world-ai.ts"), /npcIdentity\(\{ gender: npc\.gender, race: raceWords\(npc\.race\), role: npcRoleLabel\(npc\.role\) \}\)/);
+  assert.match(read("src/lib/dm/world-ai.ts"), /npcIdentity\(\{ gender: npc\.gender, race: raceWords\(npc\.race\), role: party === null \? npcRoleLabel\(npc\.role\) : "" \}\)/);
 });
 
 await test("a companion's portrait can be painted again by whoever runs the story, and only for a companion", async () => {

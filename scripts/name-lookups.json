@@ -4656,7 +4656,6 @@
     "app/campaigns/[campaignId]/TranscriptPanel.tsx#number": [["parse",1,"the session number picked in the session list"]],
     "lib/db/notifications.ts#partial": [["key",2,"a bell row's stored link checked to be a path on this server (one leading slash, not two) before it is offered; a path, never a name"]],
     "lib/dm/session-recap-logic.ts#partial": [["parse",9,"a session recap's model reply read into its headed parts, bullets, sentences and paragraphs, and a roll's detail trimmed; formats, never a record's name"]],
-    "lib/dm/session-recap-logic.ts#first": [["parse",1,"the first offset of a fact's subject in its own line, to say the name once; an offset, no record is chosen"]],
     "lib/dm/session-recap-logic.ts#helper": [["search",1,"whether a fact's line starts with its subject's name (phraseOffsets), so the recap does not say it twice; a miss only repeats the name"]],
     "lib/dm/session-recap-material.ts#partial": [["parse",2,"a session's lines flattened to one line each and its spoken transcript cut on line breaks, and table talk told by its (ooc) mark; formats, never a name"]],
     "lib/dm/session-recap-material.ts#first": [["key",1,"the session's first message, for when its story began; a row by position, not by name"]],
