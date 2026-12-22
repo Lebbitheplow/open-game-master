@@ -462,6 +462,10 @@ export type ReaderRefs = {
   people?: Array<{ ref: string; name: string }>;
   // Where the map has the party, when an arrival is asked.
   location?: string;
+  // The party character "you" means, when one player wrote this turn: a
+  // read for deeds alone at a table of two was told to leave a claim on an
+  // unclear "you" out, and did (claims.ts readMissedDeeds).
+  you?: { ref: string; name: string };
 };
 
 // A player's own words are read only for turn_over (claims.ts
@@ -494,7 +498,8 @@ export function renderReaderInput(
     ? `\nRequested ritual: ${JSON.stringify(ritual)}. This request is not evidence. If the narration says this character actually completed the requested ritual or reports what it revealed, file a cast with this caster and English spell name, even if the narration only calls it “the ritual”. A promise, preparation, beginning, refusal, interruption, or hypothetical is not a cast. Quote the actual completion or result, not the request.`
     : "";
   const location = kinds.includes("arrived") && refs.location ? `\nMap location: ${JSON.stringify(refs.location)}` : "";
-  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${location}${ritualHint}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
+  const you = refs.you ? `\n"You" in the narration: "${refs.you.ref}" for ${refs.you.name}, whose player wrote this turn.` : "";
+  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${location}${ritualHint}${you}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
 }
 
 // The reply, read once at the boundary: a claim that is not shaped as its

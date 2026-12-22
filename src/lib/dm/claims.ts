@@ -32,6 +32,7 @@ import { soundsLikeCombatResult, textKey, words } from "@/lib/language/text-logi
 import { turnEndInWords } from "@/lib/dm/turn-end-words-logic";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { bondRefs, exchangeWords, type ExchangeWords } from "@/lib/dm/story-moves";
+import { namedPeople } from "@/lib/dm/story-moves-logic";
 import {
   checkClaims,
   claimKindsFor,
@@ -384,6 +385,8 @@ export async function readClaims(
     ritual?: RitualReadingHint;
     // Where the map has the party, for an arrival (issue 1315).
     location?: string;
+    // The party character the narration's "you" means (readMissedDeeds).
+    you?: string;
   },
 ): Promise<NarrationClaim[]> {
   if (!input.kinds.length || !input.text.trim()) {
@@ -447,6 +450,7 @@ export async function readClaims(
           spent,
           people: bonds ? [...bonds.people].map(([ref, name]) => ({ ref, name })) : [],
           location: input.location,
+          ...(input.you && party.has(input.you) ? { you: { ref: input.you, name: party.get(input.you) as string } } : {}),
         },
         input.text,
         input.heading,
@@ -612,7 +616,50 @@ export async function readReply(
       claims.push(...blow);
     }
   }
+  if (!unread) {
+    const words = kinds.includes("deed") ? exchangeWords(campaign.id, sheets, turn.createdAt) : [];
+    claims.push(...(await readMissedDeeds(campaign, sheets, { label: `turn ${turn.id}`, text, kinds, claims, outcomes, words })));
+  }
   return { kinds, claims, outcomes, ...(unread ? { unread: true } : {}) };
+}
+
+// Whether the passage or the players' words this exchange name a tracked NPC
+// who belongs to a faction: someone a deed moves a faction's standing through
+// (faction-deeds.ts).
+export function namesFactionMember(campaignId: string, text: string, words: readonly ExchangeWords[]): boolean {
+  const members = new Map<string, Speaker>(
+    listCastNpcs(campaignId)
+      .filter((npc) => !npc.archived && npc.factionId)
+      .map((npc) => [npc.id, { kind: "npc", id: npc.id, name: npc.name, aliases: npc.aliases }]),
+  );
+  return members.size > 0 && namedPeople(`${words.map((entry) => entry.text).join("\n")}\n${text}`, members).size > 0;
+}
+
+// A deed read on its own, once the wide read found none, where a faction's
+// member is named. Among a turn's other kinds (cast, roll_ask, aside, speaker,
+// deed, bond...) gpt-oss-20b walked the list, stopped at the quoted line and
+// wrote "Aria's actions but not a claim": freeing two captive members of the
+// Reed Court was read as nothing on every read, so standing never moved
+// (live run 2026-12-21). Asked for deeds alone, the same model filed
+// freed_captives on every read, in a few seconds, once it was told who
+// "you" is: the narration said "you grab the gags that bind Ferryman Tull
+// and Mira", the party had two heroes, and the rule to leave an unclear
+// "you" out won on every read. Only where a named member can make the deed
+// count, so other tables make no call more.
+export async function readMissedDeeds(
+  campaign: Campaign,
+  sheets: readonly CharacterSheet[],
+  input: { label: string; text: string; kinds: readonly ClaimKind[]; claims: readonly NarrationClaim[]; outcomes: ResolvedOutcomes; words: readonly ExchangeWords[] },
+): Promise<NarrationClaim[]> {
+  if (!input.kinds.includes("deed") || input.kinds.length === 1 || input.claims.some((claim) => claim.kind === "deed")) {
+    return [];
+  }
+  if (!namesFactionMember(campaign.id, input.text, input.words)) {
+    return [];
+  }
+  const players = sheets.filter((sheet) => !sheet.isCompanion && !sheet.summon).map((sheet) => sheet.id);
+  const wrote = [...new Set(input.words.map((entry) => entry.characterId))].filter((id) => players.includes(id));
+  return readClaims(campaign, { label: input.label, text: input.text, kinds: ["deed"], outcomes: input.outcomes, sheets, ...(wrote.length === 1 ? { you: wrote[0] } : {}) });
 }
 
 // The turn passed no hour on the clock, by a tool or otherwise, and the

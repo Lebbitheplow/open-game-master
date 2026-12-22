@@ -22,7 +22,7 @@ import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
 import { castInWords } from "@/lib/dm/cast-words-logic";
 import { contentName } from "@/lib/content/names";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
-import { guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
+import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
@@ -109,18 +109,27 @@ async function readNarration(
   // A reading that failed, here or when the part was read in the loop,
   // checked nothing: with kinds to rule on, the guard says so (issue #460).
   let failedRead = parts.some((part) => covered(part)?.unread);
+  const words = exchangeWords(campaign.id, sheets, turn.createdAt);
+  const readKinds = [...new Set(unread.flatMap(wanted))];
+  let readFailed = false;
   const read = await readClaims(campaign, {
     label: `turn ${turn.id}`,
     text: unread.join("\n\n"),
-    kinds: [...new Set(unread.flatMap(wanted))],
+    kinds: readKinds,
     outcomes,
     sheets,
     onUnread: () => {
+      readFailed = true;
       failedRead = true;
     },
-    words: exchangeWords(campaign.id, sheets, turn.createdAt),
+    words,
     ritual,
   });
+  // A deed the wide read missed where a faction's member is named, as the
+  // loop's reads do (claims.ts readMissedDeeds).
+  if (!readFailed) {
+    read.push(...(await readMissedDeeds(campaign, sheets, { label: `turn ${turn.id}`, text: unread.join("\n\n"), kinds: readKinds, claims: read, outcomes, words })));
+  }
   // Words that tell the waiting character the turn is theirs ("It is your
   // turn.") hand nothing on and stay in the story (claims-logic.ts
   // englishOwnTurn).
