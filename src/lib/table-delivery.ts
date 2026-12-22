@@ -56,6 +56,9 @@ import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { hideNames, namesToHide } from "@/lib/hidden-names-logic";
 import { seatSentences } from "@/lib/roll-words";
+import type { FxEvent } from "@/lib/battlemap/fx-plan";
+import { projectAreaFx } from "@/lib/battlemap/area-fx-view";
+import { buildPlayerMapView } from "@/lib/battlemap/view";
 import { getLocation, listLocations } from "@/lib/db/locations";
 import { placeHiddenFromPlayers, placesShownToPlayers } from "@/lib/overworld/place-visibility";
 
@@ -185,6 +188,9 @@ export function isSeatOnly(type: string, payload: unknown): boolean {
 // The payload as the whole table may hold it, which is what the log stores
 // and what the fast path sends every seat.
 export function tablePayload(type: string, payload: unknown): unknown {
+  // Area templates contain map geometry and aligned private results. There
+  // is no table-wide safe original: project live for each authenticated seat.
+  if (type === "fx" && asPayload(payload)?.kind === "template") return null;
   const offer = ownerOnlyOfferOf(type, payload);
   if (offer) {
     return { proposal: { id: offer.id, ownerOnly: true } };
@@ -357,6 +363,15 @@ export function payloadForViewer(
   viewer: Viewer | null,
   original?: unknown,
 ): unknown | null {
+  if (type === "fx" && asPayload(original)?.kind === "template") {
+    const campaign = viewer?.campaign();
+    if (!viewer || !campaign) return null;
+    const caps = capsFor(campaign, viewer.userId);
+    const view = buildPlayerMapView(campaign.id, viewer.userId, {
+      fullVision: caps.fullMap, enemyNumbers: caps.enemyNumbers, readOnly: true,
+    });
+    return projectAreaFx(original as FxEvent, view, caps.enemyNumbers);
+  }
   const audience = audienceOf(type);
   if (!audience) {
     return null;

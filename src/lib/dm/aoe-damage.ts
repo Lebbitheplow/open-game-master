@@ -71,6 +71,7 @@ import { swallowCover } from "@/lib/dm/swallow";
 import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
+import { captureAreaFx, publishResolvedAreaFx } from "@/lib/dm/resolved-area-fx";
 
 export { aoeDamageTool } from "@/lib/dm/aoe-damage-tool";
 const aoeArgsSchema = z.object({
@@ -653,6 +654,19 @@ export function handleAoeDamage(
   // Dexterity save, unless the spell says it does not (SRD 5.1, Cover).
   const origin = zonePlacement(args).at;
   const originRef = plan?.caster.id ?? enemyUse?.enemy.id;
+  // Snapshot the validated placement and token anchors before resolving harm.
+  // The results below retain enemy and character order, before echo rows.
+  const areaFx = args.spell && originRef && !repeating
+    ? captureAreaFx({
+        encounterId: encounter.id,
+        casterId: originRef,
+        spell: args.spell,
+        authors: spellAuthorsFor(campaign),
+        placement: zonePlacement(args),
+        boardPlaced: Boolean(onBoard?.blast && onBoard.caught && !("error" in onBoard.caught)),
+        refs: [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)],
+      })
+    : null;
   const saveCover = (refId: string): number =>
     plan?.mech?.ignoresCover ? 0 : origin ? coverFromPoint(encounter.id, origin, refId) : originRef ? coverFor(encounter.id, originRef, refId) : 0;
 
@@ -972,6 +986,8 @@ export function handleAoeDamage(
   if (plan?.mech?.repeat === "free") {
     markRepeatStruck(campaign, plan.spell, plan.caster.id, [...enemyTargets.map((enemy) => enemy.id), ...pcTargets.map((sheet) => sheet.id)]);
   }
+
+  publishResolvedAreaFx(campaign.id, areaFx, results, halfOnSave, args.type);
 
   return {
     ok: true,
