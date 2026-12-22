@@ -5,7 +5,10 @@
 // last seen, what the party knows (the lead's secret under a lock), bonds and
 // the lore that links them. The lead renames the fence everywhere: a grouped
 // preview with counts and sample lines, one press, the story text changed,
-// then Undo puts it back. The player's codex holds only what the table knows,
+// then Undo puts it back. The preview lists the session recaps that name her,
+// and her stand-in face stays the face the table knows under the new name.
+// With pictures on, the lead is offered Paint from this entry on her entry,
+// which has no portrait. The player's codex holds only what the table knows,
 // and its payload never carries the secret.
 import { request } from "playwright-core";
 import { axeViolations, check, eventually, hydrated, newContext, openPanelTab, settle, signIn, untilStill } from "../lib.mjs";
@@ -113,6 +116,29 @@ export default {
       await untilStill(page);
       await t.shot("lead-entry");
 
+      // Paint from this entry: she has no portrait and the table paints.
+      const paintStart = sheet.locator('[data-testid="codex-paint-start"]');
+      await eventually(() => paintStart.count(), { timeoutMs: 20_000, label: "Paint from this entry on her entry" });
+      check(/Paint from this entry/.test((await paintStart.textContent()) ?? ""), "the button says what it does");
+      check(/what the party knows of them/.test(await sheet.locator('[data-testid="codex-paint"]').innerText()), "and how she is painted");
+      const paintBox = await paintStart.boundingBox();
+      check(paintBox && paintBox.height >= 40, `the Paint button is a finger-sized target (${paintBox?.height}px)`);
+      await paintStart.scrollIntoViewIfNeeded();
+      await untilStill(page);
+      await t.shot("paint-offer");
+      await t.tap(paintStart);
+      const paintState = sheet.locator('[data-testid="world-paint"] [data-paint-state]');
+      await eventually(async () => (await paintState.count()) > 0, { timeoutMs: 20_000, label: "where her picture is: waiting, painting, ready or refused" });
+      if ((await paintState.first().getAttribute("data-paint-state")) === "failed") {
+        check((await sheet.locator('[data-testid="world-paint"]').getByRole("button", { name: /Retry/ }).count()) === 1, "a refusal offers Retry");
+      }
+      const paintAxe = await axeViolations(page, '[data-testid="codex-paint"]');
+      check(!paintAxe.length, `Paint on the codex entry passes axe (${paintAxe.map((violation) => violation.id).join(", ")})`);
+      await sheet.locator('[data-testid="world-paint"]').scrollIntoViewIfNeeded();
+      await untilStill(page);
+      await t.shot("paint-state");
+      const faceBefore = await rows.filter({ hasText: "Marla Venn" }).first().locator("img").first().getAttribute("src");
+
       // Rename everywhere: the preview first.
       await t.tap(sheet.getByRole("button", { name: "Rename everywhere" }));
       const rename = page.getByRole("dialog").filter({ hasText: "Rename Marla Venn everywhere" }).locator("visible=true").first();
@@ -123,6 +149,8 @@ export default {
       const preview = await rename.innerText();
       check(/Mirela Venn waves you over/.test(preview), "a sample line shows the story text as it will read");
       check(/What players wrote stays as they wrote it/.test(preview), "the preview says a player's words are kept");
+      check(/Recaps/.test(preview), "the session recaps are a group of their own");
+      check(/Session 1/.test(preview) && /Mirela Venn slid a sealed letter/.test(preview), "with a sample line from session 1's recap as it will read");
       await untilStill(page);
       await t.shot("rename-preview");
       const unchanged = await (await api.get(`${codexUrl}/person/${table.marla}`)).json();
@@ -131,6 +159,10 @@ export default {
       const banner = page.locator("[data-codex-panel] [role=status]").locator("visible=true").first();
       await eventually(async () => /Marla Venn is now Mirela Venn everywhere/.test(await banner.innerText().catch(() => "")), { timeoutMs: 20_000, label: "the renamed banner with Undo" });
       await eventually(async () => (await rows.filter({ hasText: "Mirela Venn" }).count()) === 1, { timeoutMs: 20_000, label: "the list under the new name" });
+      const faceAfter = await rows.filter({ hasText: "Mirela Venn" }).first().locator("img").first().getAttribute("src");
+      check(faceBefore && faceAfter === faceBefore, `her stand-in face stays the one the table knows (${faceBefore} then ${faceAfter})`);
+      const recap = await (await api.get(`${base}/api/campaigns/${table.id}/session-recaps/1`)).json();
+      check(/Mirela Venn slid a sealed letter/.test(JSON.stringify(recap)), "session 1's recap reads the new name");
       const state = await (await api.get(`${base}/api/campaigns/${table.id}`)).json();
       check(state.messages.some((message) => /Mirela Venn waves you over/.test(message.content)), "the story text reads the new name");
       renameId = (await (await api.get(`${codexUrl}/person/${table.marla}`)).json()).entry.gm.lastRename.id;

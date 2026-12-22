@@ -106,7 +106,7 @@ function AdvanceOfferCard({
   // an NPC's carries a role, and their race and gender pick its plate.
   const face = look?.class
     ? characterPlaceholder({ race: look.race, class: look.class, gender: look.gender })
-    : npcPlaceholder(look?.role, suitor, { race: look?.race, gender: look?.gender });
+    : look?.plate || npcPlaceholder(look?.role, suitor, { race: look?.race, gender: look?.gender });
   const characterName = character?.name ?? t("a character");
 
   async function answer(action: "approve" | "decline" | "cancel") {

@@ -35,6 +35,20 @@ export function lorePictureText(body: string, max = LORE_PICTURE_WORDS): string 
   return leadOf(plain, max);
 }
 
+// A Codex entry painted from what the party may read of it ("Paint from
+// this entry" on the Codex, for a person or a place with no picture): the
+// lore entry about them first (one that only mentions them is about
+// something else), read as a lore entry is (no secret passage), then the
+// facts the party knows.
+// The caller hands over the party's copy of the entry, never the GM's; the
+// secret passages are cut here again so a GM's copy handed by mistake still
+// paints nothing secret.
+export function codexPictureText(input: { facts: readonly string[]; lore: ReadonlyArray<{ body: string; main: boolean }> }, max = LORE_PICTURE_WORDS): string {
+  const lore = input.lore.filter((entry) => entry.main).map((entry) => lorePictureText(entry.body, max));
+  const words = [...lore, ...input.facts.map((fact) => fact.replace(/\s+/g, " ").trim())].filter(Boolean).join(" ");
+  return leadOf(words, max);
+}
+
 // What kind of picture an entry gets, from its WorldForge type (the type's
 // id, a field, never the words of its name) and its lore category. A relic
 // is an object on its own; a region is a landscape; a faction's entry is its

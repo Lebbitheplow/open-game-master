@@ -87,6 +87,24 @@ await check("a record gives one sample line, from its prose rather than a pointe
   assert.deepEqual(plan.groups[0].samples.map((sample) => sample.after), ["Mirela owes the guild."]);
 });
 
+await check("a recap's paragraphs are quoted from inside their JSON; other JSON is counted, never quoted", () => {
+  const recap = JSON.stringify({ leftOff: "The road was quiet.", inShort: ["You met Marla at the ford."], story: [] });
+  const plan = renameLogic.planRename(
+    [
+      { group: "recaps", table: "session_recaps", id: "r1", column: "party_json", value: recap, label: "Session 1", json: true, readable: true },
+      { group: "quests", table: "quests", id: "q1", column: "objectives_json", value: JSON.stringify(["Find Marla"]), label: "Find her", json: true },
+    ],
+    "Marla",
+    "Mirela",
+  );
+  const recaps = plan.groups.find((group) => group.group === "recaps");
+  assert.equal(recaps.count, 1);
+  assert.deepEqual(recaps.samples, [{ label: "Session 1", before: "You met Marla at the ford.", after: "You met Mirela at the ford." }]);
+  assert.equal(plan.groups.find((group) => group.group === "quests").samples.length, 0);
+  assert.deepEqual(renameLogic.firstChangedString(recap, "Marla", "Mirela"), { before: "You met Marla at the ford.", after: "You met Mirela at the ford." });
+  assert.equal(renameLogic.firstChangedString(recap, "Oswin", "Osric"), null);
+});
+
 await check("an undo writes back only what still reads as the rename left it", () => {
   const changes = [
     { group: "story", table: "t", id: "a", column: "c", before: "Marla", after: "Mirela", count: 1 },
@@ -293,6 +311,44 @@ await check("an entry shows what the reader may know, and a secret never ties lo
   assert.deepEqual(goose.people.map((person) => person.name), ["Marla Venn"]);
 });
 
+// Session 1's recap (notes wave R1), already posted to Discord (R2): the
+// party's, one seat's own and the GM's track all name her.
+const recapsDb = await import("../src/lib/db/session-recaps.ts");
+const discordDb = await import("../src/lib/db/discord.ts");
+const recapPost = await import("../src/lib/discord/recap-post.ts");
+const { npcPlaceholder } = await import("../src/lib/placeholders.ts");
+recapsDb.upsertRecapJob({ campaignId, number: 1, fromSeq: 0, toSeq: 3, startedAt: "", endedAt: "", boot: "" });
+recapsDb.saveRecapText(campaignId, 1, {
+  party: { leftOff: "Marla Venn waved you over at the inn.", inShort: ["You met Marla Venn."], story: ["At the Gilded Goose, Marla Venn sold you a map."] },
+  gm: { secrets: ["Marla Venn reports to the cult in secret."], arcs: [], quests: [] },
+  source: "record",
+  attendees: [],
+});
+recapsDb.saveSeat({ campaignId, number: 1, userId: hero.userId, characterId: "c1", characterName: "Brakka", seat: { did: ["You shook Marla Venn's hand."], rest: [] }, read: false });
+discordDb.saveRecapPost(campaignId, 1, { state: "posted", messageId: "m1", webhookId: "w1", postedAt: new Date().toISOString(), recapAt: recapsDb.getRecapRow(campaignId, 1).updatedAt });
+const faceOf = (id) => codex.readCodex(world.campaign(), gm).entries.find((entry) => entry.id === id).picture;
+const marlaFace = faceOf(marla.id);
+
+await check("the preview groups the session recaps, quotes the party's and each seat's lines, and keeps the GM's track quiet for a lead", () => {
+  const preview = rename.previewRename(campaignId, "person", marla.id, "Mirela Venn", { userId: world.owner.id, storyteller: true });
+  const recaps = preview.groups.find((group) => group.group === "recaps");
+  assert.ok(recaps, "the recaps are a group of their own");
+  assert.equal(recaps.count, 5, "three in the party's recap, one in the GM's track, one in a seat's");
+  assert.equal(recaps.records, 2, "the session's recap and one seat");
+  assert.deepEqual(recaps.samples.map((sample) => sample.label), ["Session 1", "Session 1, Brakka"]);
+  assert.equal(recaps.samples[0].after, "Mirela Venn waved you over at the inn.");
+  assert.equal(recaps.samples[1].after, "You shook Mirela Venn's hand.");
+  assert.deepEqual(
+    preview.groups.map((group) => group.group).filter((group) => group === "chapters" || group === "recaps" || group === "story"),
+    ["recaps", "story"],
+    "listed between the chapters and the story text",
+  );
+  const lead = rename.previewRename(campaignId, "person", marla.id, "Mirela Venn", { userId: world.owner.id, storyteller: false });
+  assert.ok(!JSON.stringify(lead).includes("reports to the cult"), "the GM's track is counted, never quoted, for an AI table's lead");
+  assert.equal(lead.groups.find((group) => group.group === "recaps").count, 5);
+  assert.equal(recapsDb.getRecapRow(campaignId, 1).party.leftOff, "Marla Venn waved you over at the inn.", "a preview writes nothing");
+});
+
 await check("the preview counts every record that names them, and writes nothing", () => {
   const preview = rename.previewRename(campaignId, "person", marla.id, "Mirela Venn", { userId: world.owner.id, storyteller: true });
   assert.equal(preview.from, "Marla Venn");
@@ -329,6 +385,24 @@ await check("the rename writes everywhere at once and keeps the old name as an a
   assert.ok(codex.readCodex(world.campaign(), player).entries.some((entry) => entry.name === "Mirela Venn"));
 });
 
+await check("the rename rewrites every recap in the same pass, and a posted recap offers an update without posting again", () => {
+  const row = recapsDb.getRecapRow(campaignId, 1);
+  assert.equal(row.party.leftOff, "Mirela Venn waved you over at the inn.");
+  assert.deepEqual(row.party.inShort, ["You met Mirela Venn."]);
+  assert.deepEqual(row.gm.secrets, ["Mirela Venn reports to the cult in secret."]);
+  assert.deepEqual(recapsDb.getSeat(campaignId, 1, hero.userId).seat.did, ["You shook Mirela Venn's hand."]);
+  const post = discordDb.getRecapPost(campaignId, 1);
+  assert.equal(post.state, "posted", "nothing is queued: the channel is not posted to again");
+  const view = recapPost.recapPostView(world.campaign(), 1);
+  assert.equal(view.changedSincePost, true, "the GM is offered the update");
+});
+
+await check("a person with no portrait keeps the face the table knows when renamed", () => {
+  assert.notEqual(npcPlaceholder(null, "Mirela Venn"), marlaFace, "the new name alone would draw another face");
+  assert.equal(faceOf(marla.id), marlaFace);
+  assert.equal(npcs.getNpcById(marla.id).faceSeed, "Marla Venn");
+});
+
 await check("undo puts every text back except one edited since", () => {
   const edited = messages.listAllMessages(campaignId).find((message) => message.content.includes("letter"));
   getDatabase().prepare(`UPDATE campaign_messages SET content = ? WHERE id = ?`).run("Mirela Venn's letter, reworded.", edited.id);
@@ -339,6 +413,25 @@ await check("undo puts every text back except one edited since", () => {
   assert.match(story, /Marla Venn waves you over/);
   assert.match(story, /Mirela Venn's letter, reworded\./);
   assert.match(rename.undoRename(campaignId, renameId).error, /already undone/);
+});
+
+await check("undo puts the recaps back too, and the face stays", () => {
+  assert.equal(recapsDb.getRecapRow(campaignId, 1).party.leftOff, "Marla Venn waved you over at the inn.");
+  assert.deepEqual(recapsDb.getRecapRow(campaignId, 1).gm.secrets, ["Marla Venn reports to the cult in secret."]);
+  assert.deepEqual(recapsDb.getSeat(campaignId, 1, hero.userId).seat.did, ["You shook Marla Venn's hand."]);
+  assert.equal(faceOf(marla.id), marlaFace);
+});
+
+await check("a rename from the Cast or the merge review keeps the face too, once pinned", () => {
+  const plain = npcs.upsertNpc({ campaignId, name: "Tobin Reed" });
+  const face = (npc) => npcPlaceholder(npc.role, npc.faceSeed || npc.name, { race: npc.race, gender: npc.gender });
+  const before = face(npcs.getNpcById(plain.id));
+  assert.equal(npcs.getNpcById(plain.id).faceSeed, "", "an existing person draws from their name, as before");
+  npcs.renameNpc(plain.id, "Tobias Reed", ["Tobin Reed"]);
+  assert.equal(face(npcs.getNpcById(plain.id)), before);
+  npcs.renameNpc(plain.id, "Toby Reed", ["Tobin Reed", "Tobias Reed"]);
+  assert.equal(npcs.getNpcById(plain.id).faceSeed, "Tobin Reed", "the first name it was picked from stays");
+  assert.equal(face(npcs.getNpcById(plain.id)), before);
 });
 
 await check("a renamed place keeps its old name, so a move there finds it", () => {

@@ -20,7 +20,19 @@ import { KitButton, LoadFailed, PanelLoading } from "./PanelKit";
 // the table has not met or reached, and the ones they hid, each marked, and
 // can pin, hide and rename from the entry.
 
-export function CodexPanel({ campaignId, steersStory, refreshKey = 0 }: { campaignId: string; steersStory: boolean; refreshKey?: number | string }) {
+// picturesOn: the table paints pictures (its Story AI settings), so whoever
+// runs the story is offered "Paint from this entry" on an entry with none.
+export function CodexPanel({
+  campaignId,
+  steersStory,
+  refreshKey = 0,
+  picturesOn = false,
+}: {
+  campaignId: string;
+  steersStory: boolean;
+  refreshKey?: number | string;
+  picturesOn?: boolean;
+}) {
   const t = useT();
   const words = useSpanWords();
   const { loaded, loadError, settle } = useLoadStatus();
@@ -166,6 +178,7 @@ export function CodexPanel({ campaignId, steersStory, refreshKey = 0 }: { campai
       <CodexEntrySheet
         campaignId={campaignId}
         steersStory={steersStory}
+        picturesOn={picturesOn}
         open={open}
         onOpen={setOpen}
         refreshKey={`${refreshKey}:${reload}`}

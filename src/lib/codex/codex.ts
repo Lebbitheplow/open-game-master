@@ -12,7 +12,10 @@ import { bondTruthFor } from "@/lib/dm/scheme-logic";
 import { isSecretFact } from "@/lib/dm/fact-logic";
 import { loreLinkNames, loreVisibleTo, stripSecretBlocks, type LoreStyle } from "@/lib/dm/world-lore-logic";
 import { textKey } from "@/lib/language/text-logic";
-import { mapPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { mapPlaceholder, npcFaceSeed, npcPlaceholder } from "@/lib/placeholders";
+import { getWorldDoc } from "@/lib/db/world-forge";
+import { refOf } from "@/lib/worldforge/model";
+import { codexPictureText } from "@/lib/lore-picture-logic";
 import {
   appearances,
   chapterSpans,
@@ -143,12 +146,16 @@ type World = {
   unit: CodexUnit;
   spans: CodexSpan[];
   ownedCharacterIds: string[];
+  // A place's own picture from WorldForge (its Paint, or an upload), by id.
+  placeImages: Map<string, string>;
 };
 
 function readWorld(campaign: Campaign, viewer: CodexViewerContext): World {
   const npcs = listCastNpcs(campaign.id);
   const places = listLocations(campaign.id);
   const { unit, spans } = codexSpans(campaign.id);
+  const doc = getWorldDoc(campaign.id);
+  const placeImages = new Map(places.map((place) => [place.id, doc.entries[refOf("location", place.id)]?.image ?? ""] as const).filter(([, image]) => image));
   return {
     campaign,
     viewer,
@@ -161,7 +168,18 @@ function readWorld(campaign: Campaign, viewer: CodexViewerContext): World {
     ownedCharacterIds: listSheets(campaign.id)
       .filter((sheet) => sheet.userId === viewer.userId)
       .map((sheet) => sheet.id),
+    placeImages,
   };
+}
+
+// The picture an entry has of its own, "" while it shows a stand-in: a
+// person's portrait, a place's map, else the picture WorldForge keeps of it.
+function ownPicture(world: World, kind: CodexKind, id: string): string {
+  if (kind === "person") {
+    return world.npcs.find((npc) => npc.id === id)?.portraitUrl ?? "";
+  }
+  const place = world.places.find((candidate) => candidate.id === id);
+  return place ? place.mapImage?.url || world.placeImages.get(place.id) || "" : "";
 }
 
 function personKnown(npc: Npc): boolean {
@@ -218,7 +236,7 @@ function personEntry(world: World, npc: Npc, bonds: ReturnType<typeof bondsFor>)
     kind: "person",
     id: npc.id,
     name: npc.name,
-    picture: npc.portraitUrl || npcPlaceholder(npc.role, npc.name, { race: npc.race, gender: npc.gender }),
+    picture: npc.portraitUrl || npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender }),
     // What they do can be the story's secret (an assassin's trade): the
     // cast a player is sent has no role, and neither has this.
     subtitle: world.viewer.steersStory ? npc.role : "",
@@ -244,7 +262,7 @@ function placeEntry(world: World, place: CampaignLocation, stays: ReturnType<typ
     kind: "place",
     id: place.id,
     name: place.name,
-    picture: place.mapImage?.url || mapPlaceholder({ scene: place.ambience?.bed, genre: world.campaign.gameSettings.genre }, place.id),
+    picture: ownPicture(world, "place", place.id) || mapPlaceholder({ scene: place.ambience?.bed, genre: world.campaign.gameSettings.genre }, place.id),
     subtitle: parent && (world.viewer.steersStory || world.reached.has(parent.id)) ? parent.name : "",
     seen,
     lastPlace: "",
@@ -296,8 +314,9 @@ export type CodexDetail = CodexEntry & {
   partOf?: CodexLink;
   // A place: the people the party met there.
   people: CodexLink[];
-  // Story seats only.
-  gm?: { trait: string; whereabouts: string; lastRename: Pick<CodexRename, "id" | "from" | "to" | "total" | "createdAt"> | null };
+  // Story seats only. ownPicture: the entry's own picture, "" while it
+  // shows a stand-in (Paint from this entry is offered then).
+  gm?: { trait: string; whereabouts: string; lastRename: Pick<CodexRename, "id" | "from" | "to" | "total" | "createdAt"> | null; ownPicture: string };
 };
 
 type Shared = {
@@ -364,7 +383,7 @@ function entryDetail(world: World, shared: Shared, kind: CodexKind, id: string):
     const seenAt = new Set(personMentions(world, npc).map((mention) => mention.placeId).filter((placeId): placeId is string => Boolean(placeId)));
     places = listedPlaces.filter((place) => seenAt.has(place.id)).map((place) => ({ kind: "place" as const, id: place.id, name: place.name }));
     if (viewer.steersStory) {
-      gm = { trait: npc.trait, whereabouts: npc.location, lastRename: renameView(latestRename(campaign.id, "person", npc.id)) };
+      gm = { trait: npc.trait, whereabouts: npc.location, lastRename: renameView(latestRename(campaign.id, "person", npc.id)), ownPicture: ownPicture(world, "person", npc.id) };
     }
   } else {
     const place = listedPlaces.find((candidate) => candidate.id === id);
@@ -384,7 +403,7 @@ function entryDetail(world: World, shared: Shared, kind: CodexKind, id: string):
       .filter((npc) => personMentions(world, npc).some((mention) => mention.placeId && here.has(mention.placeId)))
       .map((npc) => ({ kind: "person" as const, id: npc.id, name: npc.name }));
     if (viewer.steersStory) {
-      gm = { trait: "", whereabouts: "", lastRename: renameView(latestRename(campaign.id, "place", place.id)) };
+      gm = { trait: "", whereabouts: "", lastRename: renameView(latestRename(campaign.id, "place", place.id)), ownPicture: ownPicture(world, "place", place.id) };
     }
   }
   const index = nameIndex([{ id: "this", keys: names }]);
@@ -414,6 +433,19 @@ function entryDetail(world: World, shared: Shared, kind: CodexKind, id: string):
     ...(partOf ? { partOf } : {}),
     ...(gm ? { gm } : {}),
   };
+}
+
+// The words a person or place is painted from (Paint from this entry): the
+// entry as the party reads it, whoever asks, so the picture the party will
+// see never shows a GM's secret. A seat with no character reads it, so one
+// player's own knowledge is not painted for the whole table either. An
+// entry the party has not met yet gives no words, and is painted from who
+// they are at a glance alone.
+const PARTY: CodexViewerContext = { userId: "", steersStory: false, storyteller: false };
+
+export function codexPictureWords(campaign: Campaign, kind: CodexKind, id: string): string {
+  const entry = readCodexEntry(campaign, PARTY, kind, id);
+  return entry ? codexPictureText({ facts: entry.facts.filter((fact) => !fact.secret).map((fact) => fact.text), lore: entry.lore }) : "";
 }
 
 function renameView(rename: CodexRename | null) {

@@ -1,6 +1,7 @@
 import { allocateSeq, campaignSeats, type Campaign } from "@/lib/db/campaigns";
 import { getSheetById } from "@/lib/db/sheets";
 import { getNpcByName, type Npc } from "@/lib/db/npcs";
+import { npcFaceSeed, npcPlaceholder } from "@/lib/placeholders";
 import { companionAttraction, companionNpcFor } from "@/lib/db/companion-npcs";
 import { getRelationshipById, listRelationships, patchRelationship, type Relationship } from "@/lib/db/relationships";
 import { insertItemProposal, resolveItemProposal, type ItemProposal } from "@/lib/db/item-proposals";
@@ -139,7 +140,15 @@ export function suitorIdentity(campaign: Campaign, subject: Subject, sheets: rea
     warmth: subject.personality?.warmth ?? 0,
     companionKind: null,
     portraitUrl: npc?.portraitUrl ?? "",
-    look: { gender: String(npc?.gender ?? ""), role: npc?.role ?? "", race: npc?.race ?? "" } as Record<string, string>,
+    // plate: their stand-in face, picked here by the name it was first
+    // picked from (npcFaceSeed), so a rename keeps it and the old name never
+    // reaches a player's device.
+    look: {
+      gender: String(npc?.gender ?? ""),
+      role: npc?.role ?? "",
+      race: npc?.race ?? "",
+      ...(npc ? { plate: npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender }) } : {}),
+    } as Record<string, string>,
   };
 }
 

@@ -422,6 +422,14 @@ export function npcRoleLabel(role: string | null | undefined): string {
 // one of the enemy roles (a bandit, an archer) draws its plate for their race
 // and presentation (enemyNpcPlaceholder), and a recorded race with no role
 // plate draws that race's portrait, so an elf ally on the board is an elf.
+// The name a person's stand-in face is picked by: the one it was first
+// picked from, kept through a rename (npcs.face_seed), so renaming someone
+// never swaps the face the table knows. Absent (an older server's roster),
+// their name, as before.
+export function npcFaceSeed(npc: { name: string; faceSeed?: string | null }): string {
+  return npc.faceSeed || npc.name;
+}
+
 export function npcPlaceholder(
   role: string | null | undefined,
   seed = "",

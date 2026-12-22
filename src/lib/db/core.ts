@@ -2834,6 +2834,11 @@ function ensureSchema(db: SqliteDatabase) {
     // 0.1): their personality axes, kept when the sheet is dismissed so a
     // deed still weighs by who they are. '' for every ordinary NPC.
     ["companion_sheet_id", `TEXT NOT NULL DEFAULT ''`],
+    // The name their stand-in face was picked from (src/lib/placeholders.ts
+    // npcFaceSeed), written when they are first renamed: '' while it is
+    // still their name. Kept so a rename never swaps the face the table
+    // knows, and so an existing campaign keeps every face it shows today.
+    ["face_seed", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   addColumns("relationships", [

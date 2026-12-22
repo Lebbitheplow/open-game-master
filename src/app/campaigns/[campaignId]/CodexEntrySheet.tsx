@@ -13,6 +13,8 @@ import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import { ROMANCE_KEY, TIER_KEY, TIER_STYLES } from "./BondsPanel";
 import { useSpanWords, type RenameDone } from "./codex-words";
 import { CodexRenameDialog } from "./CodexRenameDialog";
+import { CodexPaint } from "./CodexPaint";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { KitButton, LoadFailed, PanelError, PanelLoading } from "./PanelKit";
 
 // One codex entry, opened from the list: a sheet from the bottom on a phone,
@@ -50,6 +52,7 @@ function LinkChips({ links, onOpen }: { links: CodexLink[]; onOpen: (link: Codex
 export function CodexEntrySheet({
   campaignId,
   steersStory,
+  picturesOn = false,
   open,
   onOpen,
   refreshKey,
@@ -58,6 +61,7 @@ export function CodexEntrySheet({
 }: {
   campaignId: string;
   steersStory: boolean;
+  picturesOn?: boolean;
   open: { kind: CodexKind; id: string } | null;
   onOpen: (next: { kind: CodexKind; id: string } | null) => void;
   refreshKey: string;
@@ -66,6 +70,9 @@ export function CodexEntrySheet({
 }) {
   const t = useT();
   const words = useSpanWords();
+  const capabilities = useCapabilities();
+  // An older host paints a person from the GM's article and their trade.
+  const paintable = picturesOn && steersStory && hostOffers(capabilities, "codexPictures");
   const [entry, setEntry] = useState<CodexDetail | null>(null);
   const [error, setError] = useState("");
   const [reload, setReload] = useState(0);
@@ -156,7 +163,7 @@ export function CodexEntrySheet({
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={shown.picture}
-                alt={shown.kind === "person" ? t("Portrait of {name}", { name: shown.name }) : t("Map of {name}", { name: shown.name })}
+                alt={shown.kind === "person" ? t("Portrait of {name}", { name: shown.name }) : t("Picture of {name}", { name: shown.name })}
                 className={cn("shrink-0 border border-amber-500/30 object-cover", shown.kind === "person" ? "size-20 rounded-full" : "h-20 w-32 rounded-lg")}
               />
               <div className="min-w-0 space-y-1">
@@ -324,6 +331,16 @@ export function CodexEntrySheet({
                   </KitButton>
                 </div>
                 {actionError ? <PanelError>{actionError}</PanelError> : null}
+                {paintable && !shown.gm.ownPicture ? (
+                  <CodexPaint
+                    campaignId={campaignId}
+                    entry={{ kind: shown.kind, id: shown.id, name: shown.name }}
+                    onPictureChanged={() => {
+                      setReload((current) => current + 1);
+                      onChanged();
+                    }}
+                  />
+                ) : null}
               </Section>
             ) : null}
           </div>
