@@ -6,8 +6,9 @@ import { renderStoryDocx } from "@/lib/export/docx";
 import { renderStoryHtml } from "@/lib/export/html";
 import { renderStoryMarkdown } from "@/lib/export/markdown";
 import { renderStoryOdt } from "@/lib/export/odt";
-import { renderStoryPdf } from "@/lib/export/pdf";
-import { loadBookFonts } from "@/lib/export/pdf-fonts";
+import { renderStoryPdf, storyPdfText } from "@/lib/export/pdf";
+import { fallbackFontsFor, loadBookFonts } from "@/lib/export/pdf-fonts";
+import { downloadSize, missingWritingWarnings, SCRIPT_NAMES } from "@/lib/export/pdf-fonts-logic";
 import { exportFilename, type StoryDocument } from "@/lib/export/story-document";
 import { translate } from "@/lib/messages-logic";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
@@ -102,7 +103,7 @@ export function cancelExportJob(job: ExportJob): void {
   }
 }
 
-async function render(doc: StoryDocument, job: ExportJob, t: (key: string) => string): Promise<Uint8Array | null> {
+async function render(doc: StoryDocument, job: ExportJob, t: (key: string, vars?: Record<string, string | number>) => string): Promise<Uint8Array | null> {
   switch (job.format) {
     case "html":
       return new TextEncoder().encode(renderStoryHtml(doc));
@@ -113,17 +114,25 @@ async function render(doc: StoryDocument, job: ExportJob, t: (key: string) => st
     case "odt":
       return renderStoryOdt(doc);
     case "pdf": {
+      // The first PDF with Korean or Thai in it may wait on a download: the
+      // dialog says what it fetches and how much, then sets the pages.
+      const fallback = await fallbackFontsFor(storyPdfText(doc), {
+        onFetch: (download) => {
+          job.step = t("Fetching a typeface for {writing} ({size}), once for this server", { writing: t(SCRIPT_NAMES[download.scripts[0]]), size: downloadSize(download.bytes) });
+        },
+      });
+      if (job.state !== "running") return null;
+      job.step = t("Setting the pages");
       const pdf = await renderStoryPdf(doc, {
         fonts: await loadBookFonts(),
+        fallbacks: fallback.fonts,
         onProgress: (done, total) => {
           job.done = Math.round(done);
           job.total = total;
         },
         cancelled: () => job.state !== "running",
       });
-      if (pdf?.missingLetters) {
-        job.warnings.push(t("Some writing uses letters the PDF's typefaces do not have, so those words are missing from it. The web page and Word exports keep every letter."));
-      }
+      if (pdf) job.warnings.push(...missingWritingWarnings(pdf.missing, t));
       return pdf?.bytes ?? null;
     }
   }

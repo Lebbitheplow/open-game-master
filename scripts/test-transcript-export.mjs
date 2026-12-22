@@ -35,7 +35,7 @@ const font = (name) => new Uint8Array(readFileSync(new URL(`../public/assets/fon
 const bookFonts = { serif: font("book-serif"), bold: font("book-serif-bold"), italic: font("book-serif-italic"), display: font("book-display"), displayBold: font("book-display-bold") };
 const { pickSections, EXPORT_SECTION_IDS } = await import("../src/lib/export/export-model.ts");
 const { startExportJob, getExportJob, exportJobFile } = await import("../src/lib/export/export-jobs.ts");
-const { PDFDocument } = await import("pdf-lib");
+const { PDFDocument, PDFName } = await import("pdf-lib");
 
 // ---- pure rules ----
 
@@ -325,6 +325,220 @@ await test("an export runs as a job that ends with the file and a name that says
   assert.ok(file, getExportJob(job.id, gmUser.id, id).error);
   assert.match(file.filename, /session_1-gm\.md$/);
   assert.equal(getExportJob(job.id, playerA.id, id), null, "another reader cannot fetch it");
+});
+
+// ---- writing the book's typefaces lack (pdf-fonts-logic.ts) ----
+
+const fontsLogic = await import("../src/lib/export/pdf-fonts-logic.ts");
+const { fallbackFontsFor } = await import("../src/lib/export/pdf-fonts.ts");
+const { storyPdfText } = await import("../src/lib/export/pdf.ts");
+const fontkit = (await import("@pdf-lib/fontkit")).default;
+
+await test("each letter is told by its writing, and only writing the PDF can shape counts as settable", () => {
+  const of = (char) => fontsLogic.scriptOf(char.codePointAt(0));
+  assert.deepEqual(["竜", "あ", "ｱ", "한", "ก", "א", "ب", "न", "ខ", "😀", "，"].map(of), ["han", "kana", "kana", "hangul", "thai", "hebrew", "arabic", "indic", "khmer", "emoji", "han"]);
+  assert.ok(["竜", "あ", "한", "ก", "א", "ب"].every((char) => fontsLogic.isSettable(char.codePointAt(0))));
+  assert.ok(!["न", "ខ", "😀", "ꦗ"].some((char) => fontsLogic.isSettable(char.codePointAt(0))), "Indic, Khmer, Javanese and emoji throw or misprint in pdf-lib's shaper");
+});
+
+await test("the letters a document needs beyond the book's faces are each counted once, spaces and joiners aside", () => {
+  const latin = (codePoint) => codePoint < 0x250;
+  const letters = fontsLogic.lettersBeyond("Mira 竜の竜\u200d 👍\ufe0f\u3000", latin);
+  assert.deepEqual(letters.map((codePoint) => String.fromCodePoint(codePoint)), ["竜", "の", "👍"]);
+  assert.deepEqual(fontsLogic.scriptsOf(letters), ["han", "kana", "emoji"]);
+});
+
+await test("the fewest faces are picked, in the order offered, and none past the limit", () => {
+  const face = (id, from, to) => ({ id, covers: (codePoint) => codePoint >= from && codePoint <= to });
+  const letters = [0x3042, 0x7adc, 0xd55c, 0x0e01];
+  const candidates = [face("thai-only", 0x0e00, 0x0e7f), face("cjk", 0x3000, 0x9fff), face("cjk-again", 0x3000, 0x9fff), face("korean", 0xac00, 0xd7a3)];
+  assert.deepEqual(fontsLogic.pickFallbacks(letters, candidates, 6), { chosen: ["thai-only", "cjk", "korean"], uncovered: [] });
+  assert.deepEqual(fontsLogic.pickFallbacks(letters, candidates, 2), { chosen: ["thai-only", "cjk"], uncovered: [0xd55c] });
+});
+
+await test("a host font in the book's spirit comes first: a regular serif before a sans, a bold or a monospace", () => {
+  const ranked = [
+    { family: "Noto Sans Mono CJK JP", style: "Regular" },
+    { family: "Droid Sans Fallback", style: "Regular" },
+    { family: "Noto Serif CJK JP", style: "Bold" },
+    { family: "IPAMincho", style: "Regular" },
+  ].sort((a, b) => fontsLogic.hostFontRank(a) - fontsLogic.hostFontRank(b));
+  assert.deepEqual(ranked.map((font) => font.family), ["IPAMincho", "Droid Sans Fallback", "Noto Serif CJK JP", "Noto Sans Mono CJK JP"]);
+});
+
+await test("kana puts the Japanese download first so kanji keep Japanese forms; each download is pinned", () => {
+  const ids = (scripts, skip) => fontsLogic.downloadsFor(scripts, skip).map((download) => download.id);
+  assert.deepEqual(ids(["han", "kana"]), ["noto-serif-jp", "noto-serif-sc"]);
+  assert.deepEqual(ids(["han"]), ["noto-serif-sc"]);
+  assert.deepEqual(ids(["hangul", "thai", "hebrew", "arabic", "indic"]), ["noto-serif-kr", "noto-serif-thai", "noto-serif-hebrew", "vazirmatn"]);
+  assert.deepEqual(ids(["han", "kana"], new Set(["noto-serif-jp"])), ["noto-serif-sc"]);
+  for (const download of fontsLogic.FONT_DOWNLOADS) {
+    assert.match(download.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(download.url.startsWith("https://fonts.gstatic.com/") && download.bytes > 0);
+  }
+  assert.equal(fontsLogic.downloadSize(14058936), "14 MB");
+  assert.equal(fontsLogic.downloadSize(59704), "60 KB");
+});
+
+await test("a face whose Arabic splits into base and dot glyphs is not asked to set Arabic", () => {
+  const letters = [...fontsLogic.ARABIC_PROBE].length;
+  assert.equal(fontsLogic.setsArabicWhole(letters), true);
+  assert.equal(fontsLogic.setsArabicWhole(letters + 9), false);
+});
+
+await test("the warning names writing with no typeface apart from writing the PDF cannot set yet, and says nothing otherwise", () => {
+  const t = (key, vars) => key.replace(/\{(\w+)\}/g, (_, name) => vars?.[name] ?? "");
+  assert.deepEqual(fontsLogic.missingWritingWarnings([], t), []);
+  const [unfound, unset] = fontsLogic.missingWritingWarnings(["한", "न", "😀"].map((char) => char.codePointAt(0)), t);
+  assert.match(unfound, /^No typeface for Korean was found/);
+  assert.match(unset, /^The PDF cannot set Indic, emoji yet/);
+  assert.equal(fontsLogic.missingWritingWarnings(["ก".codePointAt(0)], t).length, 1);
+});
+
+// A TrueType collection holding the book's serif, the way a host keeps
+// several faces in one .ttc.
+function collectionOf(font) {
+  const view = new DataView(font.buffer, font.byteOffset, font.byteLength);
+  const count = view.getUint16(4);
+  const shift = 16;
+  const out = new Uint8Array(shift + font.byteLength);
+  const outView = new DataView(out.buffer);
+  out.set([0x74, 0x74, 0x63, 0x66], 0);
+  outView.setUint32(4, 0x00010000);
+  outView.setUint32(8, 1);
+  outView.setUint32(12, shift);
+  out.set(font, shift);
+  for (let index = 0; index < count; index += 1) outView.setUint32(shift + 12 + index * 16 + 8, view.getUint32(12 + index * 16 + 8) + shift);
+  return out;
+}
+
+await test("one face of a font collection comes out as a font of its own that reads the same", () => {
+  const serif = bookFonts.serif;
+  const ttc = collectionOf(serif);
+  assert.deepEqual(fontsLogic.faceOffsets(ttc), [16]);
+  assert.deepEqual(fontsLogic.faceOffsets(serif), [0]);
+  assert.ok(fontsLogic.tableTags(ttc.subarray(16)).includes("glyf"));
+  const face = fontkit.create(fontsLogic.faceFromCollection(ttc, 16));
+  const original = fontkit.create(serif);
+  assert.equal(face.postscriptName, original.postscriptName);
+  assert.equal(face.characterSet.length, original.characterSet.length);
+  assert.equal(face.layout("Dragon").advanceWidth, original.layout("Dragon").advanceWidth);
+});
+
+// The smallest font evenGlyphs reads: head (long offsets), maxp, loca and
+// glyf, with glyphs 3, 4 and 5 bytes long.
+function oddGlyphFont() {
+  const glyphs = [new Uint8Array([1, 2, 3]), new Uint8Array([4, 5, 6, 7]), new Uint8Array([8, 9, 10, 11, 12])];
+  const head = new Uint8Array(54);
+  new DataView(head.buffer).setInt16(50, 1);
+  const maxp = new Uint8Array(6);
+  new DataView(maxp.buffer).setUint16(4, glyphs.length);
+  const loca = new Uint8Array((glyphs.length + 1) * 4);
+  let at = 0;
+  glyphs.forEach((glyph, index) => {
+    new DataView(loca.buffer).setUint32(index * 4, at);
+    at += glyph.length;
+  });
+  new DataView(loca.buffer).setUint32(glyphs.length * 4, at);
+  const glyf = new Uint8Array(at);
+  let cursor = 0;
+  for (const glyph of glyphs) {
+    glyf.set(glyph, cursor);
+    cursor += glyph.length;
+  }
+  const tables = [["glyf", glyf], ["head", head], ["loca", loca], ["maxp", maxp]];
+  const out = new Uint8Array(12 + tables.length * 16 + tables.reduce((sum, [, body]) => sum + Math.ceil(body.length / 4) * 4, 0));
+  const view = new DataView(out.buffer);
+  view.setUint16(4, tables.length);
+  let offset = 12 + tables.length * 16;
+  tables.forEach(([tag, body], index) => {
+    out.set([...tag].map((char) => char.charCodeAt(0)), 12 + index * 16);
+    view.setUint32(12 + index * 16 + 8, offset);
+    view.setUint32(12 + index * 16 + 12, body.length);
+    out.set(body, offset);
+    offset += Math.ceil(body.length / 4) * 4;
+  });
+  return { font: out, glyphs };
+}
+
+await test("glyphs of odd length are padded to even ones, so fontkit's short offsets land on each glyph", () => {
+  const { font, glyphs } = oddGlyphFont();
+  const even = fontsLogic.evenGlyphs(font);
+  const view = new DataView(even.buffer, even.byteOffset, even.byteLength);
+  const table = (tag) => {
+    for (let index = 0; index < view.getUint16(4); index += 1) {
+      const at = 12 + index * 16;
+      if (String.fromCharCode(...even.subarray(at, at + 4)) === tag) return { start: view.getUint32(at + 8), length: view.getUint32(at + 12) };
+    }
+    return null;
+  };
+  const loca = table("loca");
+  const glyf = table("glyf");
+  const offsets = Array.from({ length: glyphs.length + 1 }, (_, index) => view.getUint32(loca.start + index * 4));
+  assert.deepEqual(offsets, [0, 4, 8, 14]);
+  glyphs.forEach((glyph, index) => assert.deepEqual([...even.subarray(glyf.start + offsets[index], glyf.start + offsets[index] + glyph.length)], [...glyph]));
+  assert.equal(fontsLogic.evenGlyphs(even), even, "an already even font is left as it is");
+  assert.equal(fontsLogic.evenGlyphs(bookFonts.serif), bookFonts.serif, "a font with short offsets is even already");
+});
+
+const storyIn = (samples) => ({
+  title: samples.map(([, title]) => title).join(" · "),
+  premise: "",
+  meta: { theme: "", difficulty: "", startingLevel: 1, status: "active", exportedAt: "2026-12-21" },
+  questLog: [],
+  chapters: [],
+  locale: "en",
+  sections: [{ id: "story", title: "The story", items: samples.map(([, heading, body]) => ({ heading, body })) }],
+});
+
+await test("writing no face here can set is reported letter by letter, and nothing else is", async () => {
+  const pdf = await renderStoryPdf(storyIn([["hi", "ड्रैगन Rest", "Mira found the map."]]), { fonts: bookFonts });
+  assert.ok(pdf.missing.length > 0 && pdf.missing.every((codePoint) => fontsLogic.scriptOf(codePoint) === "indic"));
+  const latin = await renderStoryPdf(storyIn([["en", "Dragon's Rest", "Mira found the map."]]), { fonts: bookFonts });
+  assert.deepEqual(latin.missing, []);
+});
+
+// Integration: a PDF in four writings, set with the host's fonts or ones
+// fetched into a cache that outlives the run (about 37 MB, once).
+async function pdfText(bytes) {
+  const { getDocument } = await import("pdfjs-dist/legacy/build/pdf.mjs");
+  const doc = await getDocument({ data: new Uint8Array(bytes), isEvalSupported: false, verbosity: 0, useSystemFonts: false }).promise;
+  let text = "";
+  for (let number = 1; number <= doc.numPages; number += 1) {
+    const content = await (await doc.getPage(number)).getTextContent();
+    text += content.items.map((item) => item.str).join("") + "\n";
+  }
+  return text;
+}
+
+await test("a Japanese, a Chinese, a Korean and a Thai title and paragraph print every letter, and Latin keeps the book's serif", async () => {
+  const samples = [
+    ["ja", "竜の眠る山", "古い灯台の下で、勇者たちは失われた地図を見つけた。"],
+    ["zh", "龙之归宿", "在古老的灯塔下，英雄们找到了失落的地图。"],
+    ["ko", "용의 안식처", "오래된 등대 아래에서 영웅들은 잃어버린 지도를 찾았다."],
+    ["th", "ที่พักของมังกร", "ใต้ประภาคารเก่าแก่ เหล่าวีรบุรุษพบแผนที่ที่หายไป"],
+  ];
+  const doc = storyIn(samples.map(([lang, title, body]) => [lang, `${title} Dragon's Rest`, body]));
+  const { mkdirSync } = await import("node:fs");
+  const os = await import("node:os");
+  const folder = `${os.tmpdir()}/ogm-test-pdf-fonts`;
+  mkdirSync(folder, { recursive: true });
+  const fallback = await fallbackFontsFor(storyPdfText(doc), { folder, book: bookFonts });
+  if (fallback.unfound.length) {
+    console.log(`  skipped: this host has no font for ${fallback.unfound.join(", ")} and could not fetch one (offline?)`);
+    return;
+  }
+  const pdf = await renderStoryPdf(doc, { fonts: bookFonts, fallbacks: fallback.fonts });
+  assert.deepEqual(pdf.missing, [], "every letter has a face");
+  const text = (await pdfText(pdf.bytes)).replace(/\s+/g, "");
+  for (const [, title, body] of samples) {
+    assert.ok(text.includes(title.replace(/\s+/g, "")), `the PDF reads back ${title}`);
+    assert.ok(text.includes(body.replace(/\s+/g, "")), `the PDF reads back ${body}`);
+  }
+  const reread = await PDFDocument.load(pdf.bytes);
+  const fontNames = reread.context.enumerateIndirectObjects().map(([, object]) => object?.get?.(PDFName.of("BaseFont"))?.toString() ?? "").filter(Boolean);
+  assert.ok(fontNames.some((name) => /SourceSerif4/.test(name)), "Latin is set in the book's serif");
+  console.log(`  faces: ${fallback.families.join(", ")}; PDF ${pdf.bytes.byteLength} bytes`);
 });
 
 // ---- the routes ----

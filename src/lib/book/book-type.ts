@@ -3,7 +3,17 @@
 // breaks lines in the browser and in scripts/test-adventure-book.mjs, and
 // it never touches a page.
 
-export type FontName = "serif" | "bold" | "italic" | "display" | "displayBold" | "cjk";
+export type BaseFont = "serif" | "bold" | "italic" | "display" | "displayBold";
+
+// Typefaces for writing the book's own lack (Chinese, Thai, Hebrew), tried
+// in this order after them: the story export finds them on the host or
+// fetches them (src/lib/export/pdf-fonts.ts). "cjk" is the browser's last
+// resort, the words drawn as a picture (book-pdf.ts), which covers anything.
+export const FALLBACK_FACES = ["fallback1", "fallback2", "fallback3", "fallback4", "fallback5", "fallback6"] as const;
+
+export type FontName = BaseFont | (typeof FALLBACK_FACES)[number] | "cjk";
+
+const BASE_FONTS: ReadonlySet<FontName> = new Set<BaseFont>(["serif", "bold", "italic", "display", "displayBold"]);
 
 export type Face = {
   widthOf(text: string, size: number): number;
@@ -26,20 +36,21 @@ export type Line = { pieces: PlacedPiece[]; width: number; size: number };
 // it: the capitals of the display face have no Cyrillic, the serif has no
 // Chinese. The last resort is the serif, whose missing glyph is at least
 // visible.
-const FALLBACK: Record<FontName, FontName[]> = {
-  display: ["display", "bold", "cjk"],
-  displayBold: ["displayBold", "bold", "cjk"],
-  serif: ["serif", "cjk"],
-  italic: ["italic", "serif", "cjk"],
-  bold: ["bold", "cjk"],
-  cjk: ["cjk", "serif"],
+const AFTER: FontName[] = [...FALLBACK_FACES, "cjk"];
+const FALLBACK: Record<BaseFont, FontName[]> = {
+  display: ["display", "bold", ...AFTER],
+  displayBold: ["displayBold", "bold", ...AFTER],
+  serif: ["serif", ...AFTER],
+  italic: ["italic", "serif", ...AFTER],
+  bold: ["bold", ...AFTER],
 };
 
 function faceFor(faces: Faces, wanted: FontName, codePoint: number): FontName {
-  for (const name of FALLBACK[wanted]) {
+  const base = BASE_FONTS.has(wanted) ? (wanted as BaseFont) : "serif";
+  for (const name of FALLBACK[base]) {
     if (faces[name]?.covers(codePoint)) return name;
   }
-  return wanted === "cjk" ? "serif" : wanted;
+  return base;
 }
 
 // A span cut where its characters need another face.
@@ -57,6 +68,41 @@ export function splitByCoverage(faces: Faces, span: Span): Span[] {
 // Characters a line may break after without a space: Chinese, Japanese and
 // Korean are written without spaces between words.
 const CJK = /[⺀-鿿가-힯豈-﫿＀-￯　-〿]/u;
+
+const CJK_PART = new RegExp(`(${CJK.source})`, "u");
+
+// Thai and Lao leave no space between words either, but a line may not
+// break inside a word: the runtime's dictionary finds the words.
+const THAI = /[\u0e00-\u0eff]/u;
+
+// Hebrew and Arabic read right to left: the shaper turns each word round,
+// and visualOrder below turns round the order of the words.
+const RTL = /[\u0590-\u08ff\ufb1d-\ufdff\ufe70-\ufeff]/u;
+const LETTER = /\p{L}/u;
+
+const segmenters = new Map<string, Intl.Segmenter | null>();
+function segmenter(granularity: "word" | "grapheme"): Intl.Segmenter | null {
+  if (!segmenters.has(granularity)) {
+    segmenters.set(granularity, typeof Intl.Segmenter === "function" ? new Intl.Segmenter("th", { granularity }) : null);
+  }
+  return segmenters.get(granularity) ?? null;
+}
+
+// A token cut where a line may break inside it: around each CJK character,
+// and between Thai words.
+function breakableParts(token: string): string[] {
+  const parts = token.split(CJK_PART).filter(Boolean);
+  const words = THAI.test(token) ? segmenter("word") : null;
+  if (!words) return parts;
+  return parts.flatMap((part) => (THAI.test(part) ? [...words.segment(part)].map((piece) => piece.segment) : [part]));
+}
+
+// A word's letters as the reader sees them: a Thai vowel or tone mark, or an
+// accent, stays with the letter it sits on.
+function lettersOf(text: string): string[] {
+  const graphemes = segmenter("grapheme");
+  return graphemes ? [...graphemes.segment(text)].map((piece) => piece.segment) : [...text];
+}
 
 type Word = { pieces: Piece[]; width: number; spaceBefore: number; spaceSpan: Span | null };
 
@@ -82,13 +128,15 @@ function wordsOf(faces: Faces, spans: Span[]): Word[] {
         pendingSpace = { ...span, text: " " };
         continue;
       }
-      // Each CJK character is its own word, with no space between.
-      for (const part of token.split(/([⺀-鿿가-힯豈-﫿＀-￯　-〿])/u)) {
-        if (!part) continue;
-        if (CJK.test(part) || (current && CJK.test(current.pieces[current.pieces.length - 1]?.text.slice(-1) ?? ""))) flush();
+      // Each CJK character, and each Thai word, is its own word, with no
+      // space between.
+      const parts = breakableParts(token);
+      for (const [index, part] of parts.entries()) {
+        const lastChar = current?.pieces[current.pieces.length - 1]?.text.slice(-1) ?? "";
+        if (CJK.test(part) || CJK.test(lastChar) || (index > 0 && THAI.test(part) && THAI.test(parts[index - 1]))) flush();
         if (!current) {
           const space: Span | null = pendingSpace;
-          current = { pieces: [], width: 0, spaceBefore: space ? faces[space.font === "cjk" ? "serif" : space.font]!.widthOf(" ", space.size) : 0, spaceSpan: space };
+          current = { pieces: [], width: 0, spaceBefore: space ? faces[BASE_FONTS.has(space.font) ? space.font : "serif"]!.widthOf(" ", space.size) : 0, spaceSpan: space };
           pendingSpace = null;
         }
         for (const piece of measure(faces, { ...span, text: part })) {
@@ -107,7 +155,7 @@ function cutWord(faces: Faces, word: Word, width: number): Word[] {
   const out: Word[] = [];
   let current: Word = { pieces: [], width: 0, spaceBefore: word.spaceBefore, spaceSpan: word.spaceSpan };
   for (const piece of word.pieces) {
-    for (const char of piece.text) {
+    for (const char of lettersOf(piece.text)) {
       const charWidth = faces[piece.font]!.widthOf(char, piece.size);
       if (current.width + charWidth > width && current.pieces.length) {
         out.push(current);
@@ -124,6 +172,38 @@ function cutWord(faces: Faces, word: Word, width: number): Word[] {
     }
   }
   if (current.pieces.length) out.push(current);
+  return out;
+}
+
+// A line's words left to right as they are seen: each stretch of
+// right-to-left words (with the numbers and marks between them) turned
+// round, and inside each such word its pieces too, so a full stop set in
+// the serif after a Hebrew word lands at its left. The gap before each word
+// moves with the word it followed.
+function visualOrder(words: Word[]): Word[] {
+  const rtl = (word: Word) => word.pieces.some((piece) => RTL.test(piece.text));
+  const neutral = (word: Word) => !word.pieces.some((piece) => LETTER.test(piece.text));
+  if (!words.some(rtl)) return words;
+  const out: Word[] = [];
+  let index = 0;
+  while (index < words.length) {
+    if (!rtl(words[index])) {
+      out.push(words[index]);
+      index += 1;
+      continue;
+    }
+    let end = index + 1;
+    for (let next = index + 1; next < words.length && (rtl(words[next]) || neutral(words[next])); next += 1) {
+      if (rtl(words[next])) end = next + 1;
+    }
+    const run = words.slice(index, end);
+    run.forEach((_, at) => {
+      const word = run[run.length - 1 - at];
+      const gap = at === 0 ? run[0].spaceBefore : run[run.length - at].spaceBefore;
+      out.push({ ...word, pieces: rtl(word) ? [...word.pieces].reverse() : word.pieces, spaceBefore: gap });
+    });
+    index = end;
+  }
   return out;
 }
 
@@ -172,14 +252,17 @@ export function breakLines(faces: Faces, spans: Span[], options: BreakOptions): 
     const extra = justify ? slack / gaps : 0;
     let x = line.indent + (options.align === "center" ? slack / 2 : options.align === "right" ? slack : 0);
     const pieces: PlacedPiece[] = [];
-    line.words.forEach((word, wordIndex) => {
+    visualOrder(line.words).forEach((word, wordIndex) => {
       if (wordIndex > 0) x += word.spaceBefore + extra;
       word.pieces.forEach((piece, pieceIndex) => {
         const previous = pieces[pieces.length - 1];
         const joiner = pieceIndex === 0 && wordIndex > 0 && word.spaceBefore > 0 ? " " : "";
         // Neighbours in one face on a ragged line are drawn as one run, so
-        // the text copies and reads back as words.
-        if (!justify && previous && previous.font === piece.font && previous.size === piece.size && previous.color === piece.color) {
+        // the text copies and reads back as words. Not across a space in a
+        // fallback face: its space is not the width the line measured with
+        // (the book's own), and a right-to-left run would turn round whole.
+        const joins = joiner === "" || BASE_FONTS.has(piece.font);
+        if (!justify && joins && previous && previous.font === piece.font && previous.size === piece.size && previous.color === piece.color) {
           previous.text += joiner + piece.text;
           previous.width = x + piece.width - previous.x;
         } else {
