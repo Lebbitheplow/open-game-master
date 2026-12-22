@@ -94,5 +94,81 @@ await test("ENEMY_HIT_POINTS=average fields every copy at the block's number", a
   }
 });
 
+// Rolled hit points meet phases (src/lib/bestiary/phase-logic.ts): a phase
+// starts at a share of the hit points this creature rolled, the pool a phase
+// brings is the number its author wrote, and a Cast NPC with phases keeps
+// the block's own.
+await test("a phase starts at a share of the creature's own rolled hit points, and its fresh pool is the authored number", async () => {
+  const campaigns = await import("../src/lib/db/campaigns.ts");
+  const route = await world.route("campaigns/[campaignId]/dm/bestiary");
+  campaigns.setDmMode(world.campaignId, "human", world.owner.id);
+  world.signIn(world.owner);
+  const made = await route.POST(
+    new Request("http://test/x", {
+      method: "POST",
+      body: JSON.stringify({
+        from: "draft",
+        desc: "",
+        draft: {
+          name: "Ember Wyrm", ac: 15, maxHp: 100, dexMod: 0, saveMods: {}, speed: "40", cr: 2, size: "Large", type: "dragon",
+          attacks: [{ name: "Claw", toHit: 5, damage: "1d6+3", type: "slashing" }], attacksPerTurn: 1, traits: [],
+          resist: "", immune: "", vulnerable: "", conditionImmune: "",
+          phases: [{ name: "Molten Fury", at: 50, ac: 18 }, { name: "Last Ember", at: 0, freshHp: 30 }],
+        },
+      }),
+    }),
+    { params: Promise.resolve({ campaignId: world.campaignId }) },
+  );
+  assert.equal(made.status, 201, await made.clone().text());
+  const slug = `homebrew:${(await made.json()).monster.id}`;
+  campaigns.setDmMode(world.campaignId, "ai", world.owner.id);
+
+  await world.invoke("end_encounter", { summary: "The fight is over." });
+  // A Large creature of 100 hit points with no dice printed rolls 18d10
+  // (hit-points-logic.ts hitDiceOf); eighteen 3s are 54, scaled to its block.
+  clearDice();
+  dice(10, ...new Array(18).fill(3));
+  const started = await world.invoke("start_encounter", { enemies: [{ monster: slug }] });
+  assert.equal(started.ok, true, started.error);
+  const wyrm = () => enemies().find((enemy) => enemy.displayName.startsWith("Ember Wyrm"));
+  assert.equal(wyrm().maxHp, 55);
+  const hit = async (amount) => {
+    const out = await world.invoke("damage_enemy", { enemyId: wyrm().id, amount, type: "slashing", source: "hazard" });
+    assert.equal(out.ok, true, out.error);
+    return out.result;
+  };
+  // 28 of 55 is over half of its own hit points, though far under half of
+  // the block's 100: no phase yet.
+  assert.equal((await hit(27)).phase, undefined);
+  assert.equal(wyrm().stats.phaseIndex, undefined);
+  assert.match((await hit(1)).phase, /Molten Fury/);
+  assert.equal(wyrm().ac, 18);
+  // The blow that drops it brings the pool its author wrote, and no die.
+  clearDice();
+  diceLog();
+  assert.match((await hit(40)).phase, /Last Ember/);
+  assert.equal(wyrm().currentHp, 30);
+  assert.equal(wyrm().maxHp, 30);
+  assert.deepEqual(diceLog().filter((die) => die.sides === 10), []);
+  {
+    const ended = await world.invoke("end_encounter", { summary: "The fight is over." });
+    assert.equal(ended.ok, true, ended.error);
+  }
+
+  // The same block as one of the Cast: the block's own 100, half of it 50.
+  npcs.upsertNpc({ campaignId: world.campaignId, name: "Vharr the Ember" });
+  clearDice();
+  diceLog();
+  const cast = await world.invoke("start_encounter", { enemies: [{ monster: slug, name: "Vharr the Ember" }] });
+  assert.equal(cast.ok, true, cast.error);
+  const vharr = () => named("Vharr the Ember");
+  assert.equal(vharr().maxHp, 100);
+  assert.deepEqual(diceLog().filter((die) => die.sides === 10), []);
+  const first = await world.invoke("damage_enemy", { enemyId: vharr().id, amount: 49, type: "slashing", source: "hazard" });
+  assert.equal(first.result.phase, undefined);
+  const second = await world.invoke("damage_enemy", { enemyId: vharr().id, amount: 1, type: "slashing", source: "hazard" });
+  assert.match(second.result.phase, /Molten Fury/);
+});
+
 world.close();
 finish();
