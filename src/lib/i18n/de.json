@@ -12913,6 +12913,9 @@
     "Cold": "Kälte"
   },
   "contexts": {
+    "Transcript": {
+      "table.side.transcript": "Mitschrift"
+    },
     "Surface": {
       "workshop.themes.slot": "Oberfläche"
     },

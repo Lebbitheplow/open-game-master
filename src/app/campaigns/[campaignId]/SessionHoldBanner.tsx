@@ -97,13 +97,17 @@ export function SessionHoldBanner({
   // Floating over the top of the side panel, the banner hid its tabs on a
   // phone (Story > Sessions among them, wanted most between sessions), so
   // the panel leaves room under it wherever the two overlap
-  // (--session-hold-clear in session.css).
+  // (--session-hold-clear in session.css). The chronicle does the same
+  // (--session-hold-clear-story): a short one, a table's first session
+  // brought in from elsewhere above all, lay wholly under the banner and
+  // its Last session card, with nothing to scroll into the clear.
   const floatRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = document.documentElement;
     const float = floatRef.current;
     if (!held || !float) {
       root.style.removeProperty("--session-hold-clear");
+      root.style.removeProperty("--session-hold-clear-story");
       return;
     }
     const measure = () => {
@@ -112,6 +116,9 @@ export function SessionHoldBanner({
       const area = panel?.getBoundingClientRect();
       const overlaps = Boolean(box && area && box.right > area.left && box.left < area.right && box.bottom > area.top);
       root.style.setProperty("--session-hold-clear", overlaps && box && area ? `${Math.max(0, Math.round(box.bottom - area.top) + 8)}px` : "0px");
+      const story = [...document.querySelectorAll<HTMLElement>(".session-transcript")].find((element) => element.getBoundingClientRect().width > 0)?.getBoundingClientRect();
+      const covers = Boolean(box && story && box.right > story.left && box.left < story.right && box.bottom > story.top);
+      root.style.setProperty("--session-hold-clear-story", covers && box && story ? `${Math.max(0, Math.round(box.bottom - story.top) + 8)}px` : "0px");
     };
     measure();
     const observer = new ResizeObserver(measure);
@@ -124,6 +131,7 @@ export function SessionHoldBanner({
       window.removeEventListener("resize", measure);
       window.clearInterval(timer);
       root.style.removeProperty("--session-hold-clear");
+      root.style.removeProperty("--session-hold-clear-story");
     };
   }, [held]);
   // The next meeting, read again whenever the schedule changes.

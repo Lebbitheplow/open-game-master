@@ -90,6 +90,21 @@ export default {
       // Gone before the next press: a click on a dialog still fading out lands on its overlay.
       await eventually(() => dialog.count().then((count) => count === 0), { label: "the dialog closing" });
       await eventually(() => card.count().then((count) => count === 0), { timeoutMs: 20_000, label: "the first-session card giving way to the story" });
+      // The story just added can be read clear of the floating Session over
+      // banner: scrolled to its top, its first line starts below the banner
+      // (a chronicle this short had nothing to scroll out from under it).
+      await eventually(
+        () =>
+          page.evaluate((root) => {
+            const shown = (selector) => [...document.querySelectorAll(`${root}${selector}`)].find((element) => element.getBoundingClientRect().width > 0);
+            const over = shown(".session-hold-banner");
+            const pane = shown(".session-transcript");
+            if (pane) pane.scrollTop = 0;
+            const first = shown(".session-transcript .chronicle-line");
+            return Boolean(over && first && first.getBoundingClientRect().top >= over.getBoundingClientRect().bottom);
+          }, root),
+        { timeoutMs: 15_000, label: "the story's first line clear of the Session over banner" },
+      );
       const state = await (await api.get(`${base}/api/campaigns/${table.id}`)).json();
       check(state.messages.some((message) => message.content === "Session 1 ends."), "the chronicle reads Session 1 ends");
       check(state.sessionHold?.number === 1, "the table is between sessions after it");

@@ -4427,7 +4427,7 @@
     "lib/dm/suggest.ts#whole-single": [["key", 1, "the state a player was last answered for, by its hash"]],
     "app/campaigns/[campaignId]/SceneSuggest.tsx#whole": [["parse", 1, "a draft whose label is its own words is drawn once: two shown strings compared, naming no record"]],
     "lib/session-upload/upload-logic.ts#keyed": [["identity",3,"a track's speaker by the whole name through textKey (speakerKey): what the table was told before, and a member whose account or character carries that name, only when exactly one does"]],
-    "lib/session-upload/upload-logic.ts#partial": [["parse",10,"a track's file name cut to its person (folder, extension, bot prefix and tag), a pasted transcript cut into lines with their times and names, and lines cut into words for their length: formats, naming no record"]],
+    "lib/session-upload/upload-logic.ts#partial": [["parse",11,"a track's file name cut to its person (folder, extension, bot prefix and tag), a pasted transcript cut into lines with their times and names, a pasted paragraph kept only when it holds a letter or a digit, and lines cut into words for their length: formats, naming no record"]],
     "lib/session-upload/upload-logic.ts#whole": [["identity",1,"a member by the whole name through textKey on both sides; two members of one name are no match and the GM is asked"]],
     "lib/session-upload/upload-logic.ts#first": [["key",2,"the one member a track's name matched, after checking there is exactly one"]],
     "lib/session-upload/upload-logic.ts#number": [["parse",3,"the hours, minutes and seconds of a pasted line's timestamp"]],
