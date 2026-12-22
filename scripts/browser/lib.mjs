@@ -71,6 +71,10 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     // scenario that dictates stands in the device's own recognizer, the same
     // here as on CI.
     STT_URL: "off",
+    // Enemies at their block's own hit points, not a roll of its hit dice
+    // (src/lib/dm/encounter-spawn.ts fieldedStats): a scenario reads the
+    // numbers a fight shows.
+    ENEMY_HIT_POINTS: "average",
     // Nor this machine's .env.server (its models, utility models and keys):
     // an empty value above falls back to that file, so OPENAI_API_KEY ""
     // could not keep a key out. The server reads no file at all.

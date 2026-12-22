@@ -56,6 +56,11 @@ process.env.TTS_PROVIDER ??= "off";
 // (src/lib/dm/turn-warmup.ts): a scripted model answers in request order,
 // and the warm-up would take the reply written for the next turn.
 process.env.DM_TURN_WARMUP ??= "0";
+// Nor hit points rolled for each enemy as it enters a fight
+// (src/lib/dm/encounter-spawn.ts fieldedStats): the suites queue their dice
+// in the order the engine throws them and count a block's own hit points
+// down. A suite about the roll sets ENEMY_HIT_POINTS to "rolled".
+process.env.ENEMY_HIT_POINTS ??= "average";
 // Nor a storyteller dialled by accident (issue 414): with nothing named, a
 // campaign copies the shipped default backend, the llama-server address
 // 127.0.0.1:8001, so a suite that queued a DM turn without a fake model of

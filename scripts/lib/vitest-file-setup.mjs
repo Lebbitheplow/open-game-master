@@ -6,6 +6,9 @@ import { makeFileDir, pointTempAt, sweepDeadFileDirs } from "./test-temp-root.mj
 // No warm-up of the next turn's prompt (src/lib/dm/turn-warmup.ts) unless a
 // suite asks for one: scripted models answer requests in order.
 process.env.DM_TURN_WARMUP ??= "0";
+// Enemies at their block's own hit points unless a suite asks for the dice
+// (src/lib/dm/encounter-spawn.ts fieldedStats), for the same reason.
+process.env.ENEMY_HIT_POINTS ??= "average";
 
 const root = process.env.ODM_TEST_RUN_ROOT;
 if (root) {
