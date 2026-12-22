@@ -385,6 +385,8 @@ export async function readClaims(
     ritual?: RitualReadingHint;
     // Where the map has the party, for an arrival (issue 1315).
     location?: string;
+    // The party character the narration's "you" means (readMissedDeeds).
+    you?: string;
   },
 ): Promise<NarrationClaim[]> {
   if (!input.kinds.length || !input.text.trim()) {
@@ -448,6 +450,7 @@ export async function readClaims(
           spent,
           people: bonds ? [...bonds.people].map(([ref, name]) => ({ ref, name })) : [],
           location: input.location,
+          ...(input.you && party.has(input.you) ? { you: { ref: input.you, name: party.get(input.you) as string } } : {}),
         },
         input.text,
         input.heading,
@@ -638,8 +641,11 @@ export function namesFactionMember(campaignId: string, text: string, words: read
 // wrote "Aria's actions but not a claim": freeing two captive members of the
 // Reed Court was read as nothing on every read, so standing never moved
 // (live run 2026-12-21). Asked for deeds alone, the same model filed
-// freed_captives on every read, in a few seconds. Only where a named member
-// can make the deed count, so other tables make no call more.
+// freed_captives on every read, in a few seconds, once it was told who
+// "you" is: the narration said "you grab the gags that bind Ferryman Tull
+// and Mira", the party had two heroes, and the rule to leave an unclear
+// "you" out won on every read. Only where a named member can make the deed
+// count, so other tables make no call more.
 export async function readMissedDeeds(
   campaign: Campaign,
   sheets: readonly CharacterSheet[],
@@ -651,7 +657,9 @@ export async function readMissedDeeds(
   if (!namesFactionMember(campaign.id, input.text, input.words)) {
     return [];
   }
-  return readClaims(campaign, { label: input.label, text: input.text, kinds: ["deed"], outcomes: input.outcomes, sheets });
+  const players = sheets.filter((sheet) => !sheet.isCompanion && !sheet.summon).map((sheet) => sheet.id);
+  const wrote = [...new Set(input.words.map((entry) => entry.characterId))].filter((id) => players.includes(id));
+  return readClaims(campaign, { label: input.label, text: input.text, kinds: ["deed"], outcomes: input.outcomes, sheets, ...(wrote.length === 1 ? { you: wrote[0] } : {}) });
 }
 
 // The turn passed no hour on the clock, by a tool or otherwise, and the

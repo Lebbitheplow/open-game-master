@@ -315,7 +315,9 @@ await test("a freeing the player declared and the narration told moves standing 
 // the quoted line and filed no deed for two captive Court members cut free,
 // on every read; asked for deeds alone it filed freed_captives every time
 // (live run 2026-12-21). A wide read that finds no deed where a faction's
-// member is named is followed by a read for deeds alone.
+// member is named is followed by a read for deeds alone, told who "you" is:
+// at a table of two, "you grab the gags that bind Ferryman Tull and Mira"
+// was left out as an unclear "you" on every read.
 await test("a deed the wide read missed is read on its own where a faction's member is named, and moves standing", async () => {
   const { fakeModel, reply } = await import("./lib/enforce-narrator.mjs");
   const { setNpcPlace, getNpcByName } = await import("../src/lib/db/npcs.ts");
@@ -324,6 +326,7 @@ await test("a deed the wide read missed is read on its own where a faction's mem
   model.pointAt(world);
   try {
     const aria = world.addHero({ name: "Aria" });
+    world.addHero({ name: "Bram" });
     const court = insertFaction(world.campaignId, { name: "The Reed Court", ranks: RANKS });
     for (const name of ["Ferryman Tull", "Mira Tull"]) {
       const set = await world.invoke("set_npc", { name, location: "Reedside Landing" });
@@ -332,11 +335,13 @@ await test("a deed the wide read missed is read on its own where a faction's mem
     }
     setStanding(world.campaign(), getFaction(court.id), 2);
 
-    const narration = 'With a quick slice of her mace she cuts the rope binding them, and Aria hauls Tull and Mira onto the jetty. "The Court won\'t forget this," Tull says.';
+    const narration = 'You grab the gags that bind Ferryman Tull and Mira, yank them free and haul both onto the jetty. "The Court won\'t forget this," Tull says.';
     model.script([reply({ text: narration })]);
-    model.claims([{ for: "Ask: deed\nCreature refs", claims: [{ kind: "deed", actor: aria.id, deed: "freed_captives", quote: "she cuts the rope binding them" }] }]);
+    model.claims([{ for: "Ask: deed\nCreature refs", claims: [{ kind: "deed", actor: aria.id, deed: "freed_captives", quote: "You grab the gags that bind Ferryman Tull and Mira" }] }]);
     await model.turn(world, "I jump into the skiff and cut Tull and Mira free.", aria.id);
-    assert.ok(model.readerRequests.some((body) => JSON.stringify(body.messages).includes("Ask: deed\\nCreature refs")), "the deed is asked on its own");
+    const deedRead = model.readerRequests.find((body) => JSON.stringify(body.messages).includes("Ask: deed\\nCreature refs"));
+    assert.ok(deedRead, "the deed is asked on its own");
+    assert.ok(JSON.stringify(deedRead.messages).includes(`for Aria, whose player wrote this turn`), "the read is told who \"you\" is");
     assert.equal(getParty(world.campaignId).reputation[court.id], 3, "freeing the Court's people earns a step");
 
     model.script([reply({ text: "Aria pries open the cage and the miners stumble out into the light." })]);
