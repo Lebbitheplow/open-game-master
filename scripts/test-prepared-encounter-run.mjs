@@ -74,9 +74,61 @@ await test("the plan lands on the fight: the override, and what it is worth", as
 
 await test("running it takes the cue down, and a second fight is refused while this one is on", async () => {
   assert.equal(getEncounterTemplate(template.id).cued, false);
-  assert.equal(preparedFightsBlock(world.campaign()), "", "the list should wait while a fight is on");
+  assert.doesNotMatch(preparedFightsBlock(world.campaign()), /Prepared fights \(secret/, "the list should wait while a fight is on");
   const again = await run({ name: "Goblins at the ford" });
   assert.match(again.error, /already active/);
+});
+
+// Issue 1500, step 2: the notes an author wrote for a fight ("Tactics, what
+// they want, when they run") go with it. Before, the storyteller saw their
+// first line, cut to 120 characters, in the list of fights not yet run, and
+// nothing at all once the fight had begun.
+await test("while the fight is on, the storyteller's game state holds its notes", async () => {
+  const block = preparedFightsBlock(world.campaign());
+  assert.match(block, /^The table's prep for this fight \(secret: play the enemies by it, and never read it out\): They want the toll, not a fight\.$/);
+  assert.equal(result.notes, block, "the call that began it carries them too: that turn's game state was built before the fight");
+});
+
+// The fight row's "summary" is another thing: the line start_encounter takes
+// for the fight's title card (fight-opening.ts gives a prepared fight's). The
+// whole note is kept apart from it, with no field on the fight to ride out on.
+await test("the whole note is kept off the fight a client is sent", async () => {
+  const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
+  assert.equal("preparedNote" in world.encounter(), false);
+  const view = activePublicEncounter(world.campaignId);
+  assert.ok(view, "the fight has a view");
+  assert.doesNotMatch(JSON.stringify(view), /toll|prep for this fight/);
+});
+
+await test("the notes end with the fight, and a fight nobody prepared has none", async () => {
+  endEncounter(world.encounter().id, "test");
+  assert.doesNotMatch(preparedFightsBlock(world.campaign()), /The table's prep for this fight/);
+  await world.beginFight([{ monster: "goblin", count: 1 }]);
+  assert.equal(preparedFightsBlock(world.campaign()), "");
+});
+
+await test("a note longer than the form allows, as a bundle may bring, is cut to its length; one edited since leaves the fight its own", async () => {
+  endEncounter(world.encounter().id, "test");
+  const { updateEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const long = `Hold the bridge.\n${"The archers keep to the far bank and never cross. ".repeat(40)}`;
+  const made = insertEncounterTemplate({
+    campaignId: world.campaignId,
+    name: "The long bridge",
+    enemies: [{ monster: "goblin", count: 2 }],
+    battlefield: "",
+    map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+    notes: long,
+    extras: {},
+    createdByUserId: world.owner.id,
+  });
+  const out = await run({ name: "The long bridge" });
+  assert.equal(out.error, undefined, JSON.stringify(out));
+  const block = preparedFightsBlock(world.campaign());
+  assert.match(block, /: Hold the bridge\. The archers keep to the far bank/);
+  assert.ok(block.endsWith("..."), block.slice(-40));
+  assert.ok(block.length <= 600 + 3 + 100, `${block.length} characters`);
+  updateEncounterTemplate(made.id, { ...getEncounterTemplate(made.id), notes: "Changed after it began." });
+  assert.equal(preparedFightsBlock(world.campaign()), block);
 });
 
 // Issue 743: a prepared fight the story opens with the party barricaded in
