@@ -150,6 +150,10 @@ export type ActiveEffect = {
   // Shown to the players. Off means only the DM and the AI see it, which is
   // the right default for a curse nobody has noticed yet.
   visible: boolean;
+  // A god's blessing or curse (faction-ranks.ts): kept from the party like
+  // any effect with visible off, and shown to the character's own player,
+  // who knows how their god regards them.
+  ownerOnly?: boolean;
   createdAt: string;
   // In a fight, whose turn it was when it began: its rounds are counted as
   // that combatant's turns start, as a condition's are counted at its
@@ -430,7 +434,8 @@ export function describeEffect(effect: ActiveEffect): string {
 }
 
 // What one seat may see. Same rule as everywhere else in ODM: the projection
-// asks rather than the call site branching on isDm.
-export function visibleEffects(effects: ActiveEffect[], secretsAllowed: boolean): ActiveEffect[] {
-  return secretsAllowed ? effects : effects.filter((effect) => effect.visible);
+// asks rather than the call site branching on isDm. `owned`: the viewer's own
+// characters, whose gods' blessings they read.
+export function visibleEffects(effects: ActiveEffect[], secretsAllowed: boolean, owned: readonly string[] = []): ActiveEffect[] {
+  return secretsAllowed ? effects : effects.filter((effect) => effect.visible || (effect.ownerOnly === true && owned.includes(effect.targetId)));
 }

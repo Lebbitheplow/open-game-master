@@ -1212,12 +1212,14 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   // Lasting effects riding on anyone, and who is mounted. Both are state the
   // model would otherwise narrate around: a blessed character rolling +2 and
   // a rider moving at 60 feet are facts it has to be able to see.
-  const effectLines = listEffects(campaign.id).map((effect) => {
+  // An out-of-character answer is read by everyone, so it is given no
+  // blessing a god laid on one worshipper; a scene is, marked as theirs.
+  const effectLines = listEffects(campaign.id).filter((effect) => !effect.ownerOnly || !state.withholdStorytellerSecrets).map((effect) => {
     const who =
       sheets.find((sheet) => sheet.id === effect.targetId)?.name ??
       state.encounter?.enemies.find((enemy) => enemy.enemyId === effect.targetId)?.name ??
       "someone";
-    return `- ${who}: ${describeEffect(effect)}`;
+    return `- ${who}: ${describeEffect(effect)}${effect.ownerOnly ? ` (${effect.source}; private to them)` : ""}`;
   });
   if (effectLines.length) {
     moment.push(`Active effects (the server applies these to the rolls they name):\n${effectLines.join("\n")}`);

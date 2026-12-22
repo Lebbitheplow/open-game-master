@@ -27,6 +27,9 @@
 //   the list of active effects is stored and sent without the ones the party
 //   cannot tell are there; the seats that read every effect through
 //   GET /dm/effects are sent them all, live;
+//   a blessing or curse a god's rank laid is among those left out, and its
+//   own player is sent it back; the party is stored and sent without anyone's
+//   favour with a god (src/lib/dm/party-logic.ts publicParty);
 //   a sheet's audit row is stored and sent with the character's notes and
 //   opt-ins blanked in its delta; the owner and the DM seats are sent it
 //   whole, as they are the sheet;
@@ -51,6 +54,8 @@ import { redactRoll, rollAccessFor, type RollView } from "@/lib/dm/viewer";
 import { audienceOf, type SeatRight } from "@/lib/event-audience";
 import { offerVisibleTo, publicItemProposal, readProposal } from "@/lib/dm/proposal-view";
 import { knownCast } from "@/lib/dm/cast-logic";
+import { publicParty, type PartyState } from "@/lib/dm/party-logic";
+import { listEffects } from "@/lib/db/active-effects";
 import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib/db/battle-maps";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
@@ -63,7 +68,7 @@ type Payload = Record<string, unknown>;
 type SheetLike = { id: string; userId: string; notes?: string; hopes?: string; openToAdvances?: boolean; openToPacts?: boolean };
 type RollLike = RollView & { id?: string; total?: number | null };
 type AuditLike = { id?: string; characterId: string; delta: Record<string, unknown> };
-type EffectLike = { visible?: boolean; targetId?: string };
+type EffectLike = { id?: string; visible?: boolean; targetId?: string; ownerOnly?: boolean };
 
 function asPayload(payload: unknown): Payload | null {
   return payload && typeof payload === "object" && !Array.isArray(payload)
@@ -206,6 +211,10 @@ export function tablePayload(type: string, payload: unknown): unknown {
     const hidden = new Set(Array.isArray(rest.hiddenTargets) ? (rest.hiddenTargets as unknown[]).map(String) : []);
     delete rest.hiddenTargets;
     return { ...rest, effects: effects.filter((effect) => effect.visible === true && !hidden.has(String(effect.targetId ?? ""))) };
+  }
+  if (type === "party_updated") {
+    const party = asPayload(asPayload(payload)?.party);
+    return party ? { ...(payload as Payload), party: publicParty(party as unknown as PartyState) } : payload;
   }
   const cast = castOf(type, payload);
   if (cast) {
@@ -370,7 +379,9 @@ export function payloadForViewer(
     return holds(viewer, audience.right) ? stored : null;
   }
   if (audience.kind === "table") {
-    return stored;
+    // A party logged before its favour was kept out of the log is filtered
+    // on the way out as well.
+    return type === "party_updated" ? tablePayload(type, stored) : stored;
   }
 
   if (type === "location_updated" || type === "location_map_ready") {
@@ -460,8 +471,18 @@ export function payloadForViewer(
       return original;
     }
     // The table's list, filtered again on the way out: one logged before it
-    // was filtered when stored holds the hidden effects too.
-    return tablePayload(type, stored);
+    // was filtered when stored holds the hidden effects too. A blessing its
+    // god laid on the viewer's own character is added back, live from the
+    // event and on replay from the database as it stands.
+    const shown = tablePayload(type, stored) as Payload;
+    const owned = viewer?.owned() ?? [];
+    const campaignId = viewer?.campaign()?.id;
+    if (!owned.length || !campaignId) {
+      return shown;
+    }
+    const all = effectsOf(type, original) ?? (listEffects(campaignId) as EffectLike[]);
+    const own = all.filter((effect) => effect.ownerOnly === true && owned.includes(String(effect.targetId ?? "")));
+    return own.length ? { ...shown, effects: [...(effectsOf(type, shown) ?? []), ...own] } : shown;
   }
 
   // The whole cast rides only live: cast_updated is ephemeral, and a fresh

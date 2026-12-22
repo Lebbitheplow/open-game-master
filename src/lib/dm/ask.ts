@@ -169,6 +169,8 @@ export type AskRequest = {
   // answered from. "plan" is the planning talk: the story's evidence and the
   // secret plan, for the seat that may read it (refused for any other).
   scope: AskScope | "auto" | typeof PLAN_SCOPE;
+  // The answer is shown to every member, not to the asker alone.
+  forTable?: boolean;
 };
 
 // A planning record carries the plan as well, so the latest exchanges take
@@ -359,7 +361,9 @@ async function assembleEvidence(
     // includeDmSecrets and must stay false. DM-only facts are off-screen
     // developments the party has not learned. (A planning ask reads them in
     // ask-plan.ts, for the seat that keeps them.)
-    const facts = listFactsVisibleTo(campaignId, ownedCharacterIds, false);
+    // An answer the whole table will read is not given what only the asker's
+    // own characters know either.
+    const facts = listFactsVisibleTo(campaignId, request.forTable ? [] : ownedCharacterIds, false);
     if (facts.length) {
       evidence.push(
         `Established facts on the record:\n${facts

@@ -5,6 +5,7 @@ import { getParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
 import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
 import { factionView } from "@/lib/dm/faction-view";
+import { whisperReaders } from "@/lib/dm/whispers";
 import { publishEphemeral } from "@/lib/events";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -14,7 +15,8 @@ export const dynamic = "force-dynamic";
 
 // Factions (docs/vtt-parity-implementation-plan.md section 6). Everyone
 // reads the table's view: name, blurb, attitude, standing in words and the
-// members they know of. Goal and power are the DM's.
+// members they know of. Goal and power are the DM's. A god's favour and
+// ranks go to the player of the character they are about (faction-view.ts).
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
@@ -28,7 +30,9 @@ export async function GET(
   const party = getParty(campaignId);
   const npcs = listNpcs(campaignId).filter((npc) => !npc.archived);
   const sheets = listSheets(campaignId).filter((sheet) => !sheet.isCompanion);
-  const factions = listFactions(campaignId).map((faction) => factionView(faction, { party, npcs, sheets, dm }));
+  // The reader's own characters, and one lent to them to play.
+  const mine = new Set(sheets.filter((sheet) => whisperReaders(sheet).includes(context.user.id)).map((sheet) => sheet.id));
+  const factions = listFactions(campaignId).map((faction) => factionView(faction, { party, npcs, sheets, dm, mine }));
   return Response.json({ factions });
 }
 

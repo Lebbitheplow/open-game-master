@@ -18,7 +18,9 @@ export async function factsOnFileFor(
   campaignId: string,
   messages: ChunkableMessage[],
 ): Promise<{ text: string; shown: ShownFact[] }> {
-  const facts = listActiveFacts(campaignId);
+  // What one character alone knows stays off the list: the call writes facts
+  // the whole party reads, and would be handed it to reword as one.
+  const facts = listActiveFacts(campaignId).filter((fact) => !Array.isArray(fact.knownBy));
   if (!facts.length) {
     return { text: "", shown: [] };
   }

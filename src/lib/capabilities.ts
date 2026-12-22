@@ -724,6 +724,11 @@ export const SERVER_FEATURES = {
   // the pick, and faction_note's place fields in the console. An older host
   // reads none of them, so the "Who did it" picks stay hidden there.
   placeCredit: true,
+  // A god's favour, rank and gifts are sent to its worshipper's own player
+  // and the GM alone, and `faithful` on /factions names who worships whom.
+  // An older host shows them to the whole table, so the line that says only
+  // you see this stays off there.
+  privateFavour: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
