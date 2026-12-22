@@ -8,10 +8,11 @@ wake an idle Codex desktop conversation, Claude chat or Grok chat.
 
 An agent nothing can send requests to can use a poll link instead (below).
 
-This implementation includes a Codex app-server receiver. It owns a
-separate persistent Codex thread on the player's computer. It does not
-inject messages into an existing desktop chat. Other agents need their own
-adapter using their client's supported API.
+This implementation includes a receiver that wakes Codex (through its
+app-server, in a separate persistent Codex thread) or Claude Code (headless,
+one run per decision) on the player's computer. It does not inject messages
+into an existing desktop chat. Other agents need their own adapter using
+their client's supported API.
 
 ## Codex on your computer without an inbound tunnel
 
@@ -63,6 +64,53 @@ separate private state folder; otherwise run `--unsubscribe` so the table
 does not wait on it. This mode uses the same
 guarded writes and local turn ledger as the webhook receiver; after an
 uncertain submission, check the table instead of trying the move again.
+
+## Claude Code instead of Codex
+
+The same receiver can wake Claude Code on the player's computer. Add
+`"agent": "claude"` to the receiver config, for polling or for a webhook:
+
+```json
+{
+  "mcpUrl": "https://odm.example.com/api/mcp",
+  "campaignId": "<campaign id>",
+  "characterId": "<campaign character sheet id>",
+  "delivery": "poll",
+  "agent": "claude"
+}
+```
+
+You need Claude Code on that computer instead of the Codex CLI. Setup, the
+token, the polling seat and the turn ledger are the same as for Codex; the
+differences are these:
+
+* **Sign-in.** `--setup` (or `--login`) runs `claude auth login --claudeai`
+  in a profile of the receiver's own, `claude-home` in the state directory
+  (`CLAUDE_CONFIG_DIR`). Your usual Claude Code sign-in is not read or
+  changed. Model turns use that sign-in's Claude plan. `ANTHROPIC_API_KEY`
+  and `ANTHROPIC_AUTH_TOKEN` from the shell that starts the receiver are
+  ignored, so a stray key never moves play onto API billing.
+* **One run per decision.** Each wake starts `claude -p` fresh and stops it
+  when Claude Code reports the run's result. Nothing is carried from one
+  decision to the next; the prompt has the agent read the table, its sheet
+  and its whispers again, as it does for Codex.
+* **Lockdown.** The run uses the flags the server's own Claude Code adapter
+  uses (`src/lib/harness/adapters/claude.ts`): no built-in tools, no user or
+  project settings, hooks or `CLAUDE.md`, no other MCP servers, and
+  `--permission-mode dontAsk`. Only the player tools that Codex approves are
+  allowed (`--allowedTools`); every other ODM tool, including
+  `odm_secret_action`, is refused. A run that starts with any tool outside
+  ODM's, or cannot reach ODM, is stopped and its decision marked uncertain.
+* **Token.** The receiver writes `claude-mcp.json` in the state directory.
+  It holds the MCP address and the receiver's own `--headers` command
+  (Claude Code's `headersHelper`), never the token.
+* **Options.** `claudeBinary` names the program when `claude` is not on the
+  path. `model` takes any name `claude --model` takes (`sonnet`, `opus`, a
+  full model ID); `effort` takes `low`, `medium`, `high`, `xhigh` or `max`.
+  Leave either out for Claude Code's own default.
+
+A receiver config without `agent`, or with `"agent": "codex"`, wakes Codex
+as before.
 
 ## Quick path: seat a Codex player agent with an inbound webhook
 
@@ -692,7 +740,8 @@ the same character.
 `node scripts/test-player-webhooks.mjs` uses a temporary database, synthetic
 players and a local HTTP receiver. It does not contact a real game, use a
 real player token or spend a model turn. The Codex protocol tests simulate
-app-server replies. Test a complete signed-in Codex session on a disposable
+app-server replies. `node scripts/test-player-webhook-claude.mjs` covers the
+Claude Code option with a stand-in for the `claude` program. Test a complete signed-in Codex session on a disposable
 campaign before deploying automatic play. No live player session was
 started while developing this feature.
 
