@@ -407,6 +407,12 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // (src/lib/language/player-text.ts). The player's part goes through t() so
   // a catalog can carry it; none does yet, so it reads in English until a
   // translation pass covers the spell notes (issue #1499).
+  // A die that follows the target (Toll the Dead, issue 1539): the card is
+  // drawn before a target is picked, so it shows the plain dice and says
+  // what a creature missing hit points takes; the engine rolls the right one.
+  if (rolled?.wounded && damage && !beam) {
+    notes.push(t("{dice} against a creature missing hit points.", { dice: rolled.wounded }));
+  }
   const note = mech.note ? t(forPlayers(mech.note)) : "";
   if (note) notes.push(note);
   if (slot && slot.level > fact.level) notes.push(t("Cast with a level {level} slot.", { level: slot.level }));

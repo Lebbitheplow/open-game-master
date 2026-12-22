@@ -286,6 +286,8 @@ export function handleCastAtEnemy(
         casterLevel: sheet.level,
         slotLevel: args.level,
         ...(args.darts ? { darts: args.darts } : {}),
+        // Toll the Dead's d12 at a creature missing hit points (issue 1539).
+        target: enemy,
       });
   // An action's damage adds the ability its author picked.
   const actionDamage = heldAction ? heldActionNumbers(sheet, heldAction.action.name)?.damageBonus : undefined;
@@ -454,6 +456,7 @@ export function handleCastAtEnemy(
           casterLevel: sheet.level,
           slotLevel,
           ...(darts ? { darts } : {}),
+          target: enemy,
         });
   const base: Record<string, unknown> = {
     spell: spellName,
@@ -588,8 +591,11 @@ export function handleCastAtEnemy(
   // The dice, the riders, the save's share and the kill (cast-at-enemy-damage.ts).
   // A later creature of one area casting takes its one roll.
   const openShare = cast.continuing ? openAreaCast(getActiveEncounter(campaign.id) ?? encounter, sheet.id, spellName) : null;
-  const sharedRoll = openShare?.roll;
-  const sharedSecond = openShare?.rollSecond;
+  // A spell whose die follows its target (Toll the Dead twinned at a wounded
+  // creature and a whole one) rolls each creature its own dice: the first
+  // one's roll may be of another die.
+  const sharedRoll = scaled?.wounded ? undefined : openShare?.roll;
+  const sharedSecond = scaled?.wounded ? undefined : openShare?.rollSecond;
   const landed = damageExpression
     ? landSpellDamage({
         campaign,

@@ -26,6 +26,7 @@ import { getSheetById } from "@/lib/db/sheets";
 import { spellSaveDcFor } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor, spellSchoolFor } from "@/lib/content";
+import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import { castShares, type SpellMech } from "@/lib/srd/spell-mechanics";
 import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
 import { applyDmMutation, canonicalCondition, castBarred } from "@/lib/dm/mutations";
@@ -286,7 +287,15 @@ export function planAoeSpell(
   if (mech && (mech.resolution === "save" || mech.resolution === "auto")) {
     const scaled = mech.noDamage
       ? null
-      : spellDamageFor({ spell: input.spell, userIds: authors, casterLevel: caster.level, slotLevel: slotLevel ?? undefined });
+      : spellDamageFor({
+          spell: input.spell,
+          userIds: authors,
+          casterLevel: caster.level,
+          slotLevel: slotLevel ?? undefined,
+          // A one-creature spell sent here with its one creature: the die
+          // follows that creature's hit points (issue 1539).
+          target: caught === 1 ? (input.enemies[0] ?? { currentHp: input.characters[0].currentHp, maxHp: effectiveMaxHp(input.characters[0]) }) : null,
+        });
     if (mech.noDamage) {
       damage = null;
     } else if (scaled) {
