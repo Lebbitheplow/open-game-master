@@ -195,7 +195,11 @@ await test("an ended session is found with its stretch of the table, and read th
   assert.ok(outcome.proposals.length >= 5, JSON.stringify(outcome.proposals.map((proposal) => proposal.kind)));
   assert.ok(outcome.proposals.every((proposal) => proposal.quote.text.length > 0));
   assert.equal(worldView(campaignId).entities.length, before, "reading wrote nothing to the world");
-  const prompt = JSON.stringify(requests.at(-1).messages);
+  // The proposals' own read, by its opening words: a session's end also
+  // starts its recap (src/lib/dm/session-recap.ts), whose read can reach the
+  // stand-in model after this one (it did on the Windows runners).
+  const asked = requests.findLast((body) => String(body.messages?.[0]?.content ?? "").startsWith("You read part of a tabletop game session"));
+  const prompt = JSON.stringify(asked?.messages ?? []);
   assert.match(prompt, /Sela Marrow/);
   assert.match(prompt, /1\. Ivo is in debt to the Order/, "the secrets are offered by number");
   claimProposalRun(campaignId, 1);

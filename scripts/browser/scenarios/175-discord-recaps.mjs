@@ -42,7 +42,9 @@ const discordRecaps = {
     check((await post.count()) === 1 && /Post to Discord/.test(await post.textContent()), "one Post to Discord button");
     const entrance = await box.evaluate((element) => getComputedStyle(element).animationName);
     check(entrance && entrance !== "none", `the box moves in (${entrance})`);
-    const height = await post.evaluate((element) => element.getBoundingClientRect().height);
+    // Its laid-out height: the box is still moving in, and a rectangle read
+    // mid-entrance is scaled by it (39.07px of 40 on a CI runner).
+    const height = await post.evaluate((element) => element.offsetHeight);
     if (viewport === "phone") check(height >= 40, `a finger-sized Post button (${height}px)`);
     await box.scrollIntoViewIfNeeded();
     await untilStill(page);
