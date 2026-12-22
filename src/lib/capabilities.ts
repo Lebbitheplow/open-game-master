@@ -734,6 +734,10 @@ export const SERVER_FEATURES = {
   // the field and shows every row to every player, so the mark is not
   // offered there.
   hiddenFactions: true,
+  // A lore entry about a god made the god itself (world/entities/[ref]/god,
+  // src/lib/db/lore-god.ts). An older host has no such route, so the button
+  // is not shown there.
+  godFromLore: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
