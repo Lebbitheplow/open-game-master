@@ -125,6 +125,13 @@ await test("a session is written up in 15-minute stretches, and a quiet one join
   assert.match(logic.plainBeat(chunks[0]), /^\(0:00 to 0:15\) GM: "word/);
   // Text pasted without times is cut by words, and its stretches count
   // lines: a beat written from one names no time of the session.
+  // Notes keep their paragraphs and drop a rule of dashes between them;
+  // text with no word in it holds nothing to add.
+  assert.deepEqual(
+    logic.parsePastedText("The party crossed the ford.\n\n---\n\nThey camped at the mill.").lines.map((line) => line.text),
+    ["The party crossed the ford.", "They camped at the mill."],
+  );
+  assert.equal(logic.parsePastedText("...\n---\n").lines.length, 0);
   const untimed = logic.chunkByWords([
     { speaker: "GM", text: "The party meets the captain at the gate." },
     { speaker: "", text: "They take the Ash Road north." },

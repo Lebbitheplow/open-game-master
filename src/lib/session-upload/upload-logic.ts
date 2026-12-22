@@ -254,11 +254,13 @@ export function parsePastedText(raw: string): PastedText {
     }
     return { kind: "transcript", lines };
   }
-  // Notes: paragraphs, as written.
+  // Notes: paragraphs, as written. One with no letter or digit in it (a
+  // rule of dashes between scenes, a stray "...") is not a paragraph: alone,
+  // it became a session whose whole story read "---".
   const paragraphs = text
     .split(/\n\s*\n/)
     .map((paragraph) => paragraph.replace(/\s*\n\s*/g, " ").trim())
-    .filter(Boolean);
+    .filter((paragraph) => /[\p{L}\p{N}]/u.test(paragraph));
   return { kind: "notes", lines: paragraphs.map((paragraph) => ({ speaker: "", text: paragraph, offsetSeconds: null })) };
 }
 
