@@ -11,10 +11,11 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 register("./lib/register-alias.mjs", import.meta.url);
+const { fileURLToPath } = await import("node:url");
 // The decoders a host fetches on first use, from the copies the dev
 // dependencies keep, so the suite runs offline.
 const devModules = new URL("../node_modules/", import.meta.url);
-process.env.SESSION_AUDIO_DECODERS = devModules.pathname;
+process.env.SESSION_AUDIO_DECODERS = fileURLToPath(devModules);
 
 const { sniffAudioFormat, looksLikeAudioName } = await import("../src/lib/session-upload/audio-format-logic.ts");
 const { readWavLayout, wavFramesToFloat, pcm16ToFloat } = await import("../src/lib/session-upload/wav-logic.ts");
@@ -29,7 +30,7 @@ const { createHash } = await import("node:crypto");
 
 const fixtures = new URL("./fixtures/audio/", import.meta.url);
 const fixture = (name) => new Uint8Array(readFileSync(new URL(name, fixtures)));
-const fixturePath = (name) => path.join(new URL(fixtures).pathname, name);
+const fixturePath = (name) => path.join(fileURLToPath(fixtures), name);
 
 let passed = 0;
 async function test(name, fn) {
