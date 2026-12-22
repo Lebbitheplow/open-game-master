@@ -4543,8 +4543,8 @@ const voicesTables = {};
     Float32Array.from({ length: 16_000 * 3 }, (_, index) => 0.25 * Math.sin((2 * Math.PI * frequency * index) / 16_000) * (0.55 + 0.45 * Math.sin((2 * Math.PI * 4 * index) / 16_000)));
   for (const viewport of ["desktop", "phone"]) {
     const table = campaigns.createCampaign(world.owner.id, {
-      title: `The Long Table (${viewport})`,
-      description: "A campaign played around a long table, recorded on one phone.",
+      title: `The Oak Table (${viewport})`,
+      description: "A campaign played around an oak table, recorded on one phone.",
       theme: "high-fantasy",
       maxPlayers: 4,
       startingLevel: 1,
@@ -4552,7 +4552,7 @@ const voicesTables = {};
       gameSettings: { ttsEnabled: false, dmMode: "human" },
     });
     const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
-    if ("error" in joined) throw new Error(`could not seat the player at the long table: ${joined.error}`);
+    if ("error" in joined) throw new Error(`could not seat the player at the oak table: ${joined.error}`);
     campaigns.setCampaignStatus(table.id, "active");
     sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Mara Quill", class: "rogue", level: 1 }));
     const playedAt = new Date(Date.now() - 2 * 86_400_000).toISOString();
@@ -4592,7 +4592,7 @@ const voicesTables = {};
     ]);
     // The GM was named in an earlier session at this table.
     voicePrints.keepPrint(table.id, "earlier-session", 2, { owner: `member:${world.owner.id}`, userId: world.owner.id }, print(1), 1800);
-    voicesTables[viewport] = { id: table.id, title: `The Long Table (${viewport})`, uploadId: upload.id };
+    voicesTables[viewport] = { id: table.id, title: `The Oak Table (${viewport})`, uploadId: upload.id };
   }
 }
 
