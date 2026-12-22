@@ -1,20 +1,25 @@
+import { getCampaignById } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { insertFact, type WorldFact } from "@/lib/db/facts";
 import { getFaction, listFactions } from "@/lib/db/factions";
 import { getCurrentLocation, getLocation, getLocationByName, insertKnownLocation, listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { getPlaceRecord, listPlaceRecords, savePlaceRecord, type PlaceRecord } from "@/lib/db/place-states";
+import { listSheets } from "@/lib/db/sheets";
 import { formatDate } from "@/lib/dm/calendar";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import { placeTree } from "@/lib/overworld/places";
+import { creditPlaceChange } from "@/lib/world/place-credit";
 import {
   applyPlaceChange,
+  byTheParty,
   checkPlaceChange,
   hearPlaceState,
   placeNewsText,
   placesThatMatter,
   placeStateLine,
   sameState,
+  type PlaceCause,
   type PlaceChangeBy,
   type PlaceStateKind,
 } from "@/lib/world/place-state-logic";
@@ -28,8 +33,16 @@ import {
 //
 // The party hears of a change at once only when it is there to see it (it
 // stands in the place, or in a part of it, or in the bigger place it is part
-// of). Otherwise the change is the GM's secret until word reaches them
-// (src/lib/world/news.ts).
+// of) or did it itself. Otherwise the change is the GM's secret until word
+// reaches them (src/lib/world/news.ts).
+//
+// A change says who did it (the party, characters of it, a faction, the world
+// on its own). The party's doing moves its standing with the factions that
+// had a stake in the place, by code (src/lib/world/place-credit.ts).
+
+// Who did it, as a caller names them: characters by id, a faction by id or
+// name. Left out, it is the faction the change names, or the world.
+export type PlaceCauseRequest = { kind: "party" } | { kind: "world" } | { kind: "characters"; ids: readonly string[] } | { kind: "faction"; faction: string };
 
 export type PlaceChangeRequest = {
   // The place, by id or by name.
@@ -40,9 +53,12 @@ export type PlaceChangeRequest = {
   faction?: string;
   why?: string;
   by: PlaceChangeBy;
+  cause?: PlaceCauseRequest;
 };
 
-export type PlaceChanged = { record: PlaceRecord; news: WorldFact | null; changed: boolean };
+// `standing`: what the change did to the party's standing and its gods'
+// favour, in the storyteller's words. Empty unless the party caused it.
+export type PlaceChanged = { record: PlaceRecord; news: WorldFact | null; changed: boolean; standing: string[] };
 
 function announce(campaignId: string) {
   publishEphemeral(campaignId, "places_updated", { at: Date.now() });
@@ -80,13 +96,32 @@ function findFaction(campaignId: string, ref: string | undefined): { id: string;
   return byName ? { id: byName.id, name: byName.name } : { id: "", name: wanted.slice(0, 80) };
 }
 
+// The cause as it is kept: characters by the names they have now, so the
+// history still reads once one has left the table.
+function readCause(campaignId: string, request: PlaceCauseRequest | undefined): PlaceCause | undefined | { error: string } {
+  if (!request) return undefined;
+  if (request.kind === "characters") {
+    const sheets = listSheets(campaignId).filter((sheet) => !sheet.isCompanion && request.ids.includes(sheet.id));
+    if (!sheets.length) return { error: "Whoever did it is not a character of this campaign. Pick again." };
+    return { kind: "characters", ids: sheets.map((sheet) => sheet.id), names: sheets.map((sheet) => sheet.name) };
+  }
+  if (request.kind === "faction") {
+    const faction = findFaction(campaignId, request.faction);
+    return faction.id || faction.name ? { kind: "faction", ...faction } : { kind: "world" };
+  }
+  return { kind: request.kind };
+}
+
 export function changePlace(campaignId: string, request: PlaceChangeRequest): PlaceChanged | { error: string } {
   const location = request.locationId ? getLocation(request.locationId) : request.place ? getLocationByName(campaignId, request.place) : null;
   if (!location || location.campaignId !== campaignId) {
     return { error: request.place ? `There is no place called ${request.place} in this campaign.` : "That place is not in this campaign." };
   }
   const faction = findFaction(campaignId, request.faction);
-  const heard = partyIsAt(campaignId, location);
+  const cause = readCause(campaignId, request.cause);
+  if (cause && "error" in cause) return cause;
+  // What the party did, the party knows: it was there, wherever it stands now.
+  const heard = partyIsAt(campaignId, location) || byTheParty(cause);
   const checked = checkPlaceChange({
     kind: request.kind,
     factionId: faction.id,
@@ -96,11 +131,12 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
     when: worldDate(campaignId),
     at: new Date().toISOString(),
     heard,
+    ...(cause ? { cause } : {}),
   });
   if ("error" in checked) return checked;
   const record = getPlaceRecord(campaignId, location.id)!;
   if (sameState(record.state, checked.change)) {
-    return { record, news: null, changed: false };
+    return { record, news: null, changed: false, standing: [] };
   }
   const next = applyPlaceChange(record.state, record.history, checked.change);
   savePlaceRecord(campaignId, location.id, next.state, next.history);
@@ -113,8 +149,10 @@ export function changePlace(campaignId: string, request: PlaceChangeRequest): Pl
     source: request.by === "gm" ? "manual" : "simulation",
     news: true,
   });
+  const campaign = cause && byTheParty(cause) ? getCampaignById(campaignId) : null;
+  const standing = campaign && cause ? creditPlaceChange(campaign, { place: location.name, before: record.state, history: record.history, change: checked.change, cause }) : [];
   announce(campaignId);
-  return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true };
+  return { record: getPlaceRecord(campaignId, location.id)!, news, changed: true, standing };
 }
 
 // A rung that brings a place onto the map (the drowned city surfaces): it is

@@ -68,4 +68,13 @@ export const factionBodySchema = z.object({
   values: valuesSchema.optional(),
   standing: z.number().optional(),
   characterId: z.string().trim().max(80).optional(),
+  // With power 0: who brought the faction down (the party, characters of it
+  // by id, or the world on its own). Read only as its power is spent.
+  fellBy: z
+    .discriminatedUnion("kind", [
+      z.object({ kind: z.literal("party") }),
+      z.object({ kind: z.literal("world") }),
+      z.object({ kind: z.literal("characters"), ids: z.array(z.string().min(1).max(64)).min(1).max(8) }),
+    ])
+    .optional(),
 });

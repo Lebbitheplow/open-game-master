@@ -517,6 +517,7 @@ export function MapPanel({
           place={statingPlace}
           record={placeStateOf(placeStates, statingPlace.id)}
           factions={placeStates.factions}
+          characters={placeStates.characters ?? []}
           open
           onOpenChange={(open) => {
             if (!open) {

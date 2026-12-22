@@ -1,11 +1,14 @@
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { deleteFaction, getFaction, updateFaction } from "@/lib/db/factions";
-import { getSheetById } from "@/lib/db/sheets";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
 import { reconcileRankEffects, setStanding } from "@/lib/dm/faction-ranks";
 import { publishEphemeral } from "@/lib/events";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
+import { factionFell } from "@/lib/world/place-credit";
+import { hasFallen } from "@/lib/world/place-credit-logic";
+import type { PlaceCause } from "@/lib/world/place-state-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -68,12 +71,24 @@ export async function PATCH(
     const moved = setStanding(found.campaign, updated, raw.standing, kind === "deity" ? worshipper?.id : undefined);
     return Response.json({ faction: updated, ranks: moved.notes });
   }
+  // Its power spent to nothing by this save: the faction has fallen, and the
+  // GM said who brought it down. The party's doing moves its standing with
+  // what is left of the faction, its enemies and its allies.
+  let fall: string[] = [];
+  if (updated && raw.fellBy && !hasFallen(found.faction.power) && hasFallen(updated.power) && found.campaign.kind !== "workshop") {
+    const sheets = raw.fellBy.kind === "characters" ? listSheets(campaignId).filter((sheet) => !sheet.isCompanion && raw.fellBy?.kind === "characters" && raw.fellBy.ids.includes(sheet.id)) : [];
+    if (raw.fellBy.kind === "characters" && !sheets.length) {
+      return Response.json({ error: "Whoever brought it down is not a character of this campaign. Pick again." }, { status: 400 });
+    }
+    const cause: PlaceCause = raw.fellBy.kind === "characters" ? { kind: "characters", ids: sheets.map((sheet) => sheet.id), names: sheets.map((sheet) => sheet.name) } : { kind: raw.fellBy.kind };
+    fall = factionFell(found.campaign, updated, cause);
+  }
   // A rank's blessing edited, added or taken out reaches whoever holds it now.
   if (raw.ranks && found.campaign.kind !== "workshop") {
     reconcileRankEffects(campaignId);
   }
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
-  return Response.json({ faction: updated });
+  return Response.json({ faction: updated, ...(fall.length ? { standing: fall } : {}) });
 }
 
 export async function DELETE(

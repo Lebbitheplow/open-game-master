@@ -578,6 +578,11 @@ export const SERVER_FEATURES = {
   // older host stores none of them, so the ranks editor, the god pick, the
   // sheet's Faith row and the Market's rank goods stay hidden there.
   factionRanks: true,
+  // Who did it (src/lib/world/place-credit-logic.ts): `cause` on the place
+  // route, `fellBy` on the faction route, the characters /places lists for
+  // the pick, and faction_note's place fields in the console. An older host
+  // reads none of them, so the "Who did it" picks stay hidden there.
+  placeCredit: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

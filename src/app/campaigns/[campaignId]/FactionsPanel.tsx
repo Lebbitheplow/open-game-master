@@ -9,6 +9,7 @@ import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { LoreImageField } from "@/app/workshop/lore/LoreFields";
 import { GlyphChip, KitButton, LoadFailed, PanelError, PanelLoading, panelField, panelRow } from "./PanelKit";
@@ -102,6 +103,9 @@ export function FactionsPanel({
   const t = useT();
   const showsStanding = !workshop;
   const ranksOffered = hostOffers(useCapabilities(), "factionRanks");
+  const creditOffered = hostOffers(useCapabilities(), "placeCredit");
+  // Asked only as a faction's power is spent to nothing: who brought it down.
+  const [fellBy, setFellBy] = useState<"world" | "party">("world");
   const [factions, setFactions] = useState<FactionView[] | null>(null);
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [draft, setDraft] = useState<Draft>(blank());
@@ -132,6 +136,7 @@ export function FactionsPanel({
   }, [ campaignId, refreshKey, reload, settle, t ]);
   function startEdit(faction: FactionView) {
     setError("");
+    setFellBy("world");
     setDraft(draftOf(faction));
     setEditing(faction.id);
   }
@@ -144,6 +149,11 @@ export function FactionsPanel({
   );
 
   useOpenOnArrival(openId, steersStory ? factions : null, startEdit);
+
+  // This save spends the faction's power to nothing: it falls, and the GM
+  // says who brought it down (src/lib/world/place-credit.ts). A god does not
+  // fall, and a workshop has no party to credit.
+  const falls = creditOffered && showsStanding && draft.kind !== "deity" && draft.power === 0 && (openFaction?.power ?? 0) > 0;
 
   // Every write says what the server refused, or that it was not reached
   // (WA-05); a refused save used to close nothing and say nothing. With no
@@ -162,6 +172,7 @@ export function FactionsPanel({
         ...rest,
         tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
         ...(ranksOffered ? { kind, ranks: ranks.filter((rank) => rank.name.trim()).map((rank) => ({ ...rank, blessing: rank.blessing?.name.trim() ? rank.blessing : null })), values } : {}),
+        ...(falls ? { fellBy: { kind: fellBy } } : {}),
       };
       const creating = editing === "new";
       const sent = await readWrite(t,
@@ -287,6 +298,27 @@ export function FactionsPanel({
             <Slider min={0} max={5} value={draft.power} onChange={(power) => setDraft({ ...draft, power })} label={t("Power", { context: "faction.powerLabel" })} className="min-w-0 flex-1" />
             <span key={draft.power} className="count-pop w-4 text-right tabular-nums text-stone-200">{draft.power}</span>
           </div>
+          {falls ? (
+            <div className="reveal flex flex-col gap-0.5 text-[11px] text-stone-400" data-testid="faction-fell-by">
+              <label className="flex flex-col gap-0.5">
+                {t("With no power left it has fallen. Who brought it down?")}
+                <Select
+                  value={fellBy}
+                  label={t("Who brought it down")}
+                  onChange={(value) => setFellBy(value === "party" ? "party" : "world")}
+                  options={[
+                    { value: "world", label: t("The world on its own") },
+                    { value: "party", label: t("The party") },
+                  ]}
+                />
+              </label>
+              <p key={fellBy} className="reveal text-stone-500">
+                {fellBy === "party"
+                  ? t("The party's standing moves by itself: down with what is left of them and their allies, up with their enemies.")
+                  : t("Pick the party when it was their doing: their standing with its enemies and allies then moves by itself.")}
+              </p>
+            </div>
+          ) : null}
           <input value={draft.tags} onChange={(event) => setDraft({ ...draft, tags: event.target.value })} placeholder={t("Tags, comma separated")} aria-label={t("Tags, comma separated")} className={panelField} />
           <LoreImageField imagePath={draft.portraitPath} onChange={(portraitPath) => setDraft({ ...draft, portraitPath })} />
           {ranksOffered ? (

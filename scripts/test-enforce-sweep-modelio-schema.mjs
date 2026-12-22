@@ -232,10 +232,27 @@ async function budgetRow(id, fn) {
       assert.ok(fullSpare >= 3_000, `the full set is ${fullTokens} tokens at a ${label} table: ${fullSpare} spare on a 64K window, under the 3,000 the guard keeps`);
     });
   }
+  // Who did it (src/lib/dm/faction-tools.ts PLACE_NOTE): a table with a
+  // faction is offered faction_note's place, state and by, paid for with the
+  // two sentences of adjust_reputation the factions block already says. The
+  // gods row above measured the busiest table with them on; this one holds
+  // that they were on, and that the trimmed set did not grow past what the
+  // sentences gave back by more than the 8 tokens the row had to spare.
+  await budgetRow("budget:lean-48k:every-family-scares-story-gods-place-fields", () => {
+    const tools = turnModule.dmTurnTools(scary, false, true, true);
+    const note = tools.find((tool) => tool.function.name === "faction_note");
+    assert.deepEqual(Object.keys(note.function.parameters.properties), ["faction", "note", "secret", "place", "state", "by"]);
+    assert.deepEqual(note.function.parameters.properties.by.enum, ["party", "world"]);
+    const spare = 48_000 - larger(scary, true, true) - MIN_LEAN_ROOM_TOKENS;
+    budgetLines.push(`48K trimmed with faction_note's place fields on: ${spare} spare (1,508 before them)`);
+    assert.ok(spare >= 1_500, `${spare} spare with the place fields on`);
+  });
   // The living world (src/lib/world): a place held, a clock that changes a
-  // place, news untold. It is read by code and offered no tool and no field,
-  // so the busiest table costs the same with it as without (the GAME STATE
-  // line it adds is written only for a place that changed).
+  // place, news untold. It is read by code, so once the table has a faction
+  // (and with it faction_note's place fields, measured above) a place that
+  // changes adds no tool and no field: the busiest table costs the same with
+  // a changed place as without (the GAME STATE line it adds is written only
+  // for a place that changed).
   await budgetRow("budget:lean-48k:every-family-scares-story-living-world", async () => {
     const before = [larger(scary, true, true), larger(scary, true, false)];
     const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");

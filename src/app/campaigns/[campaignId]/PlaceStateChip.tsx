@@ -3,7 +3,7 @@
 import { Biohazard, DoorOpen, EyeOff, Flag, Flame, Landmark, Swords, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
-import { factionHue, type PlaceHistoryEntry, type PlaceState, type PlaceStateKind } from "@/lib/world/place-state-logic";
+import { byTheParty, factionHue, placeCauseWords, type PlaceCause, type PlaceHistoryEntry, type PlaceState, type PlaceStateKind } from "@/lib/world/place-state-logic";
 
 // What has happened to a place, as the place card, the region map's key and
 // the GM's dialog show it: one icon and one plain phrase, the faction's
@@ -39,6 +39,13 @@ export function placeStateLabel(t: T, state: Pick<PlaceState, "kind" | "factionN
   }
 }
 
+// "The party's doing", "Brakka's doing": said only of the party's own acts,
+// which is all a player's seat is sent of a cause.
+export function partyDoing(t: T, cause: PlaceCause | undefined): string {
+  if (!byTheParty(cause)) return "";
+  return cause?.kind === "characters" ? t("The doing of {who}", { who: placeCauseWords(cause) }) : t("The party's doing");
+}
+
 // The faction's colour, the same hue the region map rings the place with.
 export function factionColour(state: Pick<PlaceState, "factionId" | "factionName">): string | null {
   if (!state.factionId && !state.factionName) return null;
@@ -64,6 +71,11 @@ export function PlaceStateChip({ state, className }: { state: PlaceState; classN
           {state.when ? <span className="ml-1.5 font-normal text-stone-400">{t("since {when}", { when: state.when })}</span> : null}
         </p>
         {state.why ? <p className="text-stone-400">{state.why}</p> : null}
+        {partyDoing(t, state.cause) ? (
+          <p className="text-stone-400" data-place-cause="">
+            {partyDoing(t, state.cause)}
+          </p>
+        ) : null}
         {!state.heard ? (
           <p className="mt-0.5 flex items-center gap-1 text-[11px] text-violet-300" data-place-secret="">
             <EyeOff className="size-3" aria-hidden="true" /> {t("Only you know this. The party hears it when word reaches them.")}
@@ -89,6 +101,7 @@ export function PlaceHistory({ history }: { history: PlaceHistoryEntry[] }) {
             <span className="text-stone-200">{entry.kind ? placeStateLabel(t, { kind: entry.kind, factionName: entry.factionName }) : t("At peace again")}</span>
             {entry.when ? <span className="ml-1 text-stone-500">{entry.when}</span> : null}
             {entry.why ? <span className="block text-stone-500">{entry.why}</span> : null}
+            {partyDoing(t, entry.cause) ? <span className="block text-stone-500">{partyDoing(t, entry.cause)}</span> : null}
           </li>
         ))}
       </ol>

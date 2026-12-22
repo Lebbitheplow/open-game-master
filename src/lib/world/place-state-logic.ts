@@ -22,6 +22,41 @@ export type PlaceStateKind = (typeof PLACE_STATES)[number];
 // a progress clock filling.
 export type PlaceChangeBy = "gm" | "arc" | "clock";
 
+// Who did it, as the story has it: the party as a whole, the characters named,
+// a faction, or the world on its own (a fever, a flood, time). Apart from
+// `by`, which is only the hand that wrote the change down. A change the party
+// or its characters caused moves standing with the factions that had a stake
+// in the place (src/lib/world/place-credit-logic.ts).
+export type PlaceCause =
+  | { kind: "party" }
+  | { kind: "characters"; ids: string[]; names: string[] }
+  | { kind: "faction"; id: string; name: string }
+  | { kind: "world" };
+
+export const PLACE_CAUSE_CHARACTERS_MAX = 8;
+
+export function byTheParty(cause: PlaceCause | null | undefined): boolean {
+  return cause?.kind === "party" || cause?.kind === "characters";
+}
+
+// A cause as stored or sent, kept sound. An entry written before causes were
+// kept reads as its faction's doing when it names one, the world's otherwise.
+export function normalizePlaceCause(raw: unknown, faction: { id: string; name: string }): PlaceCause {
+  const source = raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
+  if (source.kind === "party") return { kind: "party" };
+  if (source.kind === "characters") {
+    const list = (value: unknown, cap: number) =>
+      (Array.isArray(value) ? value : []).map((entry) => text(entry, cap)).filter(Boolean).slice(0, PLACE_CAUSE_CHARACTERS_MAX);
+    const ids = list(source.ids, 64);
+    return ids.length ? { kind: "characters", ids, names: list(source.names, 80) } : { kind: "party" };
+  }
+  if (source.kind === "faction" && (text(source.id, 64) || text(source.name, 80))) {
+    return { kind: "faction", id: text(source.id, 64), name: text(source.name, 80) };
+  }
+  if (source.kind === "world") return { kind: "world" };
+  return faction.id || faction.name ? { kind: "faction", id: faction.id, name: faction.name } : { kind: "world" };
+}
+
 export type PlaceState = {
   kind: PlaceStateKind;
   // The faction holding it or behind it, by id and by name as it was then
@@ -35,6 +70,9 @@ export type PlaceState = {
   at: string;
   // The party knows it.
   heard: boolean;
+  // Who did it. Left off what a player seat is sent unless it was the party's
+  // own doing: who is behind a thing is the GM's to reveal.
+  cause?: PlaceCause;
 };
 
 // A history entry: a state the place had, or its return to peace (kind null).
@@ -91,15 +129,17 @@ function normalizeEntry(raw: unknown, allowPeace: boolean): PlaceHistoryEntry | 
   const by: PlaceChangeBy = source.by === "arc" || source.by === "clock" ? source.by : "gm";
   const at = text(source.at, 40);
   if (!at) return null;
+  const faction = { id: text(source.factionId, 64), name: text(source.factionName, 80) };
   return {
     kind,
-    factionId: text(source.factionId, 64),
-    factionName: text(source.factionName, 80),
+    factionId: faction.id,
+    factionName: faction.name,
     why: text(source.why, PLACE_WHY_MAX),
     by,
     when: text(source.when, 60),
     at,
     heard: source.heard === true,
+    cause: normalizePlaceCause(source.cause, faction),
   };
 }
 
@@ -136,6 +176,7 @@ export type PlaceChange = {
   when: string;
   at: string;
   heard: boolean;
+  cause?: PlaceCause;
 };
 
 export type PlaceChangeCheck = { error: string } | { change: PlaceChange };
@@ -175,6 +216,7 @@ export function applyPlaceChange(
     when: text(change.when, 60),
     at: change.at,
     heard: change.heard,
+    cause: normalizePlaceCause(change.cause, { id: change.factionId ?? "", name: change.factionName ?? "" }),
   };
   const kept = current ? [...history, current] : history;
   // The return to peace is history in its own right ("the siege lifted on
@@ -196,13 +238,44 @@ export function placeStateForSeat(
   secrets: boolean,
 ): { state: PlaceState | null; history: PlaceHistoryEntry[] } {
   if (secrets) return { state, history };
-  const heardHistory = history.filter((entry) => entry.heard);
-  if (!state || state.heard) return { state, history: heardHistory };
+  const heardHistory = history.filter((entry) => entry.heard).map(withoutSecretCause);
+  if (!state || state.heard) return { state: state ? withoutSecretCause(state) : null, history: heardHistory };
   const last = heardHistory[heardHistory.length - 1];
   return {
     state: last && last.kind ? (last as PlaceState) : null,
     history: last && last.kind ? heardHistory.slice(0, -1) : heardHistory,
   };
+}
+
+// What a player may read of an entry: the party's own doing stays on it (they
+// were there), any other cause is taken off. That a faction is behind a siege
+// already reads in the state's own words once the party has heard of it; who
+// set a plague loose is the GM's secret.
+function withoutSecretCause<Entry extends { cause?: PlaceCause }>(entry: Entry): Entry {
+  if (byTheParty(entry.cause)) return entry;
+  const rest = { ...entry };
+  delete rest.cause;
+  return rest;
+}
+
+// Who has the place: the faction holding it now, or the one that held it
+// before a siege, a plague or a razing came over it. Peace recorded since, or
+// no holder ever, is nobody.
+export function ownerOf(state: PlaceState | null, history: readonly PlaceHistoryEntry[]): { id: string; name: string } | null {
+  for (const entry of [...(state ? [state] : []), ...[...history].reverse()]) {
+    if (!entry.kind) return null;
+    if (entry.kind === "held") return entry.factionId || entry.factionName ? { id: entry.factionId, name: entry.factionName } : null;
+  }
+  return null;
+}
+
+// "the party", "Brakka and Tam", "Iron Hand", "" for the world on its own.
+export function placeCauseWords(cause: PlaceCause | null | undefined): string {
+  if (!cause || cause.kind === "world") return "";
+  if (cause.kind === "party") return "the party";
+  if (cause.kind === "faction") return cause.name;
+  const names = cause.names.filter(Boolean);
+  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] ?? "the party";
 }
 
 // Marks the current state and every history entry as heard.

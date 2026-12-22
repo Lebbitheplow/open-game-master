@@ -26,7 +26,7 @@ import { stage } from "./lib/sweep-lifecycle-stage.mjs";
 
 const { test, gap, finish } = suite("test-enforce-sweep-lifecycle-revert");
 const { ADJUDICATIONS } = await import("../src/lib/dm/invoke-catalog.ts");
-const { insertFaction } = await import("../src/lib/db/factions.ts");
+const { insertFaction, updateFaction } = await import("../src/lib/db/factions.ts");
 const { insertStoryClock } = await import("../src/lib/db/story-clocks.ts");
 const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
 const { insertBeat } = await import("../src/lib/db/workshop-beats.ts");
@@ -286,7 +286,22 @@ const RECIPES = {
     before: (c) => must(c, "set_quest", { title: "Find the miller", objectives: "Ask at the inn\nSearch the mill", status: "active" }),
   }),
   adjust_reputation: one("calm", () => ({ faction: "Millers' Guild", delta: 1, reason: "returned the ledger" }), { before: guild }),
-  faction_note: one("calm", () => ({ faction: "Millers' Guild", note: "They keep two sets of books." }), { before: guild }),
+  faction_note: [
+    { variant: "", stage: "calm", args: () => ({ faction: "Millers' Guild", note: "They keep two sets of books." }), before: guild },
+    // What has become of a place, by the party's hand: the place's state and
+    // history, the news, the standing it moves and the rank that lands.
+    {
+      variant: "a place the party took from its holder",
+      stage: "calm",
+      before: async (c) => {
+        const millers = guild(c);
+        updateFaction(millers.id, { ranks: [{ id: "foe", at: -2, name: "Foe of the Guild" }] });
+        await must(c, "move_party", MILL);
+        await must(c, "faction_note", { place: "The Old Mill", state: "held", faction: "Millers' Guild", by: "world", note: "the guild bought it" });
+      },
+      args: () => ({ place: "The Old Mill", state: "normal", by: "party", note: "they drove the guild's men out" }),
+    },
+  ],
   generate_settlement: one("calm", () => ({ size: "village" }), { before: (c) => must(c, "move_party", MILL) }),
   open_shop: one("calm", () => ({ name: "Marta's Goods", kind: "general" })),
   haggle: one("calm", (c) => ({ characterId: c.hero.id, shop: "Marta's Goods" }), {
