@@ -3,7 +3,7 @@
 import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { EmptyState } from "@/components/EmptyState";
 import { Pin, Save } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -145,9 +145,17 @@ export function RulesPanel({
   settings,
   steersStory,
   isDm,
+  refreshKey = 0,
+  onSettingsChanged,
 }: {
   campaignId: string;
   settings: GameSettings;
+  // Moved when prep was brought in (the stream's prepVersion): the house
+  // rules are read again, since a bring-in may have replaced them.
+  refreshKey?: number;
+  // What the server kept after a variant rule changed. A table hears it on
+  // its stream; a workshop has none, so its page takes it from here.
+  onSettingsChanged?: (gameSettings: GameSettings) => void;
   steersStory: boolean;
   // Holds the DM seat. The calendar's routes are DM-only, so the AI
   // campaign's lead steers the story but does not get the almanac.
@@ -166,6 +174,25 @@ export function RulesPanel({
   const [settingsBusy, setSettingsBusy] = useState(false);
   // A refused change says why, instead of the switch quietly snapping back.
   const [settingsError, setSettingsError] = useState("");
+  // The switches show the change at once and settle on the server's answer.
+  // They used to read the page's copy alone, which a workshop never renews:
+  // a switch stayed as it was until the tool was left, and each change was
+  // sent over that old copy, so only the last one pressed was kept (issue
+  // 1543). A newer copy from the page (the table's stream, a ruleset
+  // applied) still wins.
+  const [variant, setVariant] = useState(settings.variantRules);
+  const sentRules = JSON.stringify(settings.variantRules);
+  const [seenRules, setSeenRules] = useState(sentRules);
+  if (seenRules !== sentRules) {
+    setSeenRules(sentRules);
+    setVariant(settings.variantRules);
+  }
+  // Only the newest change's answer settles the switches: an older answer
+  // arriving late would blink a later press off.
+  const variantAsk = useRef(0);
+  // The text as the server last gave it, for the read after a bring-in.
+  const savedRef = useRef("");
+  const loadedOnce = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -176,16 +203,25 @@ export function RulesPanel({
       settle(outcome);
       const data = outcome.payload;
       if (data) {
-        setText(String(data.text ?? ""));
-        setSavedText(String(data.text ?? ""));
-        setChunks(Array.isArray(data.chunks) ? (data.chunks as RuleChunkView[]) : []);
+        const kept = String(data.text ?? "");
+        // Read again after a bring-in: text the server did not change leaves
+        // a draft being typed alone.
+        if (loadedOnce.current && kept === savedRef.current) {
+          setChunks(Array.isArray(data.chunks) ? (data.chunks as RuleChunkView[]) : []);
+        } else {
+          setText(kept);
+          setSavedText(kept);
+          savedRef.current = kept;
+          setChunks(Array.isArray(data.chunks) ? (data.chunks as RuleChunkView[]) : []);
+        }
+        loadedOnce.current = true;
       }
       setLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, [ campaignId, reloads, settle, t ]);
+  }, [ campaignId, reloads, refreshKey, settle, t ]);
   async function saveText() {
     setSaving(true);
     try {
@@ -197,6 +233,7 @@ export function RulesPanel({
       if (response.ok) {
         const data = await response.json();
         setSavedText(String(data.text ?? text));
+        savedRef.current = String(data.text ?? text);
         setChunks(Array.isArray(data.chunks) ? data.chunks : []);
       }
     } finally {
@@ -219,26 +256,36 @@ export function RulesPanel({
   }
 
   async function patchVariant(update: Partial<GameSettings["variantRules"]>) {
+    const ask = ++variantAsk.current;
+    const next = { ...variant, ...update };
+    // What the changed rules were, to put back alone if this is refused: a
+    // later change that went through keeps its place.
+    const before = Object.fromEntries(Object.entries(variant).filter(([key]) => key in update)) as Partial<GameSettings["variantRules"]>;
+    const undo = () => setVariant((current) => ({ ...current, ...before }));
+    setVariant(next);
     setSettingsBusy(true);
     setSettingsError("");
     try {
       const response = await fetch(`/api/campaigns/${campaignId}/settings`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ variantRules: { ...settings.variantRules, ...update } }),
+        body: JSON.stringify({ variantRules: next }),
       });
+      const data = (await response.json().catch(() => ({}))) as { error?: string; gameSettings?: GameSettings };
       if (!response.ok) {
-        const data = (await response.json().catch(() => ({}))) as { error?: string };
+        undo();
         setSettingsError(data.error ?? t("That rule could not be changed."));
+      } else if (data.gameSettings?.variantRules) {
+        if (ask === variantAsk.current) setVariant(data.gameSettings.variantRules);
+        onSettingsChanged?.(data.gameSettings);
       }
     } catch {
+      undo();
       setSettingsError(t("Could not reach the server.", { context: "table.errors.unreachable" }));
     } finally {
-      setSettingsBusy(false);
+      if (ask === variantAsk.current) setSettingsBusy(false);
     }
   }
-
-  const variant = settings.variantRules;
 
   return (
     <div className="space-y-3">

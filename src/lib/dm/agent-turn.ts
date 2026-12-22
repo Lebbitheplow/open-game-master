@@ -16,8 +16,10 @@ import { createDmTurn, getDmTurn, saveDmTurn, type DmTurn } from "@/lib/db/dm-tu
 import { listSheets } from "@/lib/db/sheets";
 import type { Campaign } from "@/lib/db/campaigns";
 import { guardOutcomes, ruleClaims } from "@/lib/dm/engine-boundary";
-import { liveStateFor, readClaims } from "@/lib/dm/claims";
-import { guardKinds } from "@/lib/dm/narration-guard";
+import { liveStateFor, readClaims, readMissedDeeds } from "@/lib/dm/claims";
+import type { ClaimKind } from "@/lib/dm/claims-logic";
+import { castUntold, guardKinds } from "@/lib/dm/narration-guard";
+import { castDeclared } from "@/lib/dm/slotless-cast-logic";
 import { AGENT_MARK } from "@/lib/dm/agent-mark";
 import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
 import { modelTextLines } from "@/lib/dm/speech-lines";
@@ -116,20 +118,28 @@ export async function readAgentNarration(
   const sheets = listSheets(campaign.id);
   const outcomes = guardOutcomes(turn?.conversation ?? [], liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const guarded = guardKinds(campaign, outcomes, sheets);
-  const claims = await readClaims(campaign, {
-    label: `agent turn ${turn?.id ?? "(none yet)"}`,
-    text: narration,
-    kinds: hasQuotedLine(narration) ? [...guarded, "speaker"] : guarded,
-    outcomes,
-    sheets,
-    words: exchangeWords(campaign.id, sheets),
-  });
+  const kinds: ClaimKind[] = hasQuotedLine(narration) ? [...guarded, "speaker"] : guarded;
+  const words = exchangeWords(campaign.id, sheets);
+  const label = `agent turn ${turn?.id ?? "(none yet)"}`;
+  const claims = await readClaims(campaign, { label, text: narration, kinds, outcomes, sheets, words });
+  claims.push(...(await readMissedDeeds(campaign, sheets, { label, text: narration, kinds, claims, outcomes, words })));
   const lines = modelTextLines(
     campaign,
     narration,
     claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
   );
-  const found = ruleClaims(claims, outcomes);
+  // A cast the reader filed for a passage with no word of casting is no cast
+  // (narration-guard.ts castUntold), as for the storyteller: the refusal's
+  // way out is to resolve the action with its tool, and a search the reader
+  // took for Detect Thoughts has no tool to resolve. Not when the caster's
+  // player asked for that spell this exchange: the program then owes the cast.
+  const english = campaign.gameSettings.tableLanguage === "english";
+  const asked = exchangeWords(campaign.id, sheets);
+  const found = ruleClaims(claims, outcomes).filter((entry) => {
+    const cast = entry.cast;
+    const declared = cast ? castDeclared(cast.spell, asked.filter((words) => words.characterId === cast.casterId).map((words) => ({ content: words.text })), english) : false;
+    return declared || !castUntold(campaign, entry);
+  });
   if (!found.length) {
     // The narration stands: a deed it showed that no relationship_beat
     // recorded is noted for the agent, as for the storyteller (issue 503,

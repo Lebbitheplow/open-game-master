@@ -3,7 +3,7 @@ import { currentUser, unauthorized } from "@/lib/auth";
 import { customThemeDefinitionSchema, customThemeNameSchema, customThemePictures, type CustomThemeDefinition } from "@/lib/custom-themes/definition";
 import { customThemeLook } from "@/lib/custom-themes/look";
 import { getCustomTheme, type CustomTheme } from "@/lib/db/custom-themes";
-import { getWorkshopForUser } from "@/lib/db/workshops";
+import { getWorkshopForEditor } from "@/lib/db/workshops";
 import { mayReadMedia } from "@/lib/media-access";
 
 // What the theme routes share: whose workshop it is, what may be written and
@@ -14,7 +14,7 @@ export const themeWriteSchema = z.object({ name: customThemeNameSchema, definiti
 export async function ownWorkshop(workshopId: string) {
   const user = await currentUser();
   if (!user) return { response: unauthorized() } as const;
-  const workshop = getWorkshopForUser(workshopId, user.id);
+  const workshop = getWorkshopForEditor(workshopId, user.id);
   if (!workshop) return { response: Response.json({ error: "Workshop not found." }, { status: 404 }) } as const;
   return { user, workshop } as const;
 }

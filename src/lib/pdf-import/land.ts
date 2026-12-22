@@ -49,6 +49,10 @@ export function landImport(item: PdfImport, account: { id: string; isAdmin: bool
   const waiting = unconfirmed(draft.matches, (key) => taken.has(key));
   if (waiting) return { error: `Confirm the SRD 5.1 match for ${waiting === 1 ? "one creature" : `${waiting} creatures`} first.`, status: 409 };
   const source = `${draft.title || item.fileName} (${item.fileName})`.slice(0, 200);
+  // A book is always its publisher's, so its workshop stays its GM's own.
+  // Notes and documents are too until the GM says whose they are: their
+  // own work, or an open licence (src/lib/provenance/provenance-logic.ts).
+  const mark = !draft.format || !draft.licence || draft.licence === "unknown";
   const pictures = pictureLookup(item.id);
 
   if (destination === "world") {
@@ -65,20 +69,20 @@ export function landImport(item: PdfImport, account: { id: string; isAdmin: bool
       // GM's own upload before the shelf names it.
       const arrivals = { ...shelfOnly.data, homebrew: landSpeciesPictures(account, shelfOnly.data.homebrew).homebrew };
       const landed = writeShelfArrivals(account.id, item.campaignId, arrivals);
-      markShelfArrivals(shelfOnly.data, landed.entryFor, source);
+      if (mark) markShelfArrivals(shelfOnly.data, landed.entryFor, source);
       shelf = { renamed: landed.renamed, refused: landed.refused };
     }
-    markPrivateSource(item.campaignId, source);
+    if (mark) markPrivateSource(item.campaignId, source);
     finish(item.id, item.campaignId);
     return { workshopId: item.campaignId, ...(shelf ? { shelf } : {}) };
   }
 
-  const bundle = { ...draftToBundle(draft, item.fileName, pictures), privateSource: source };
+  const bundle = { ...draftToBundle(draft, item.fileName, pictures), privateSource: mark ? source : "" };
   const read = readBundle(JSON.stringify(bundle), { maxBytes: MAX_ADDON_BUNDLE_BYTES });
   if ("error" in read) return { error: `The import could not be written as a workshop: ${read.error}`, status: 400 };
   const result = importWorkshopBundle(account.id, read.bundle, { isAdmin: account.isAdmin });
   if ("error" in result) return { error: result.error, status: result.refusal ? 413 : 400, ...(result.refusal ? { refusal: result.refusal } : {}) };
-  markPrivateSource(result.workshopId, source);
+  if (mark) markPrivateSource(result.workshopId, source);
   finish(item.id, result.workshopId);
   return { workshopId: result.workshopId, shelf: { renamed: result.shelf.renamed, refused: result.shelf.refused } };
 }

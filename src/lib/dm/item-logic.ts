@@ -10,6 +10,7 @@ import { lineNamed, linesNamed, magicItemBonus, usedAsName, type RowItem } from 
 import type { ItemTag } from "@/lib/schemas/item-tags";
 import { compositeGearNamed } from "@/lib/srd/magic-gear";
 import { gearWeaponFor } from "@/lib/srd/gear-weapons";
+import { isKeepsake } from "@/lib/srd/keepsakes";
 
 // Pure consumable knowledge for the use_item tool: healing potion tiers,
 // generic consumable detection, and ammunition lookup. Database-free so
@@ -62,6 +63,13 @@ const USED_UP: readonly ItemTag[] = ["potion", "healing_potion", "scroll"];
 export function itemUseProblem(item: TaggedItem & { attuned?: boolean }): ToolError | null {
   const tags = itemTags(item);
   const own = item.identified === false ? undefined : item.gear;
+  // A background's keepsake (the Entertainer's favor of an admirer) is in no
+  // table, and a name no table knows was spent like a potion: it is kept
+  // (src/lib/srd/keepsakes.ts, issue 1480). Only here: a lucky charm bought
+  // at a market is still goods no list has, and the purchase asks what it is.
+  if (!tags.length && isKeepsake(item.name)) {
+    return { error: "it is a keepsake, kept and never used up, with no rules of its own. Narrate it without use_item.", retry: true };
+  }
   if (tags.includes("kept")) {
     return { error: tags.includes("water")
       ? "a waterskin is drunk from and refilled, never used up; narrate the drink without use_item."
@@ -145,6 +153,58 @@ export function notCarried(who: string, carried: string[], name: string, known: 
         } Send the one meant, by the name on the sheet.`,
         retry: true,
       };
+}
+
+// A grant whose item is only money: the purse holds coin, never the pack.
+// Qwen3.6-35B, sent back for "Vex gains Gold coins", granted
+// {"item":"3 Goldmünzen","srdName":"Goldmünze"} (play-test 2026-12-19), and
+// the refusal named only the srdName, so a retry without it would have put
+// "3 Goldmünzen" in the pack and none in the purse. A name that is only a
+// count and coin in English, German, French or Spanish is refused toward
+// modify_gold. A coin with a name of its own ("Lucky Coin", "Ancient gold
+// coin (keepsake)") is a thing and stays one: only counting words, and the
+// plain words money is found under ("ein paar alte Münzen", play-test
+// 2026-12-19), may stand before the coin.
+const COUNTING = String.raw`\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten|twelve|twenty|some|several|few|handful|of|ein|eine|einen|einige|paar|handvoll|zwei|drei|vier|fünf|zehn|zwanzig|un|une|deux|trois|quatre|cinq|dix|vingt|quelques|des|poignée|uno|una|unos|unas|dos|tres|cuatro|cinco|diez|veinte|algunas|algunos|puñado|de`;
+const AGED = String.raw`old|ancient|tarnished|loose|scattered|alte|alten|alter|altes|antike|antiken|lose|losen|verstreute|verstreuten|vieilles|anciennes|viejas|antiguas|sueltas`;
+const CODES = "pp|gp|ep|sp|cp";
+const ENGLISH = "gold|silver|copper|electrum|platinum";
+const GERMAN = "gold|silber|kupfer|elektrum|platin";
+const FRENCH = String.raw`(?:d['’]|de\s+)(?:or|argent|cuivre|[ée]lectrum|platine)`;
+const SPANISH = String.raw`de\s+(?:oro|plata|cobre|electro|platino)`;
+// The ways a name is money and nothing else. The first is the play-test's
+// own; the other two are how a model writes an amount without a coin word,
+// which were granted as things: "50 gold" and "15 Silber", "20gp" and
+// "12 gp 30 sp".
+const MONEY_NAMES = [
+  new RegExp(
+    String.raw`^(?:(?:${COUNTING}|${AGED})\s+){0,4}(?:(?:(?:${ENGLISH})\s+)?coins?|(?:${ENGLISH})\s+pieces?|${CODES}|(?:${GERMAN})stücke?n?|(?:${GERMAN})?münzen?|pièces?(?:\s+${FRENCH})?|pieces?\s+${FRENCH}|monedas?(?:\s+${SPANISH})?|piezas?\s+${SPANISH})$`,
+    "iu",
+  ),
+  new RegExp(String.raw`^\d+\s*(?:${ENGLISH}|${GERMAN}|${SPANISH})$`, "iu"),
+  new RegExp(String.raw`^(?:\d+\s*(?:${CODES})(?:\s*(?:,|\+|&|and|und|et|y)\s*|\s+|$))+$`, "iu"),
+];
+// One coin under such a word, with no count, is a thing somebody found:
+// "Ancient Coin", "Alte Münze", "Tarnished coin". Refused as money, a
+// keepsake cost the turn a call to name again. Many of them are money
+// still ("old coins", "alte Münzen").
+const AGED_NAME = new RegExp(String.raw`^(?:(?:a|an|ein|eine|une|una)\s+)?(?:${AGED})\s`, "iu");
+const MANY_COINS = /\d|(?:coins|pieces|stücken?|münzen|pièces|monedas|piezas)(?![\p{L}])/iu;
+
+function isMoneyName(text: string): boolean {
+  const name = text.trim();
+  return MONEY_NAMES.some((money) => money.test(name)) && !(AGED_NAME.test(name) && !MANY_COINS.test(name));
+}
+
+export function coinGrantProblem(name: string, srdName: string | undefined, what: string): ToolError | null {
+  const coin = [name, srdName ?? ""].find(isMoneyName);
+  if (!coin) {
+    return null;
+  }
+  return {
+    error: `${what}: "${coin.trim()}" is money, which is kept in the purse, not the pack. Move it with modify_gold (delta in gp, or coins such as "+3 gp" or "+12 sp"), and send any other items in a grant_item of their own. If it is a keepsake rather than money, name what it is ("Ancient coin (keepsake)"). Nothing changed.`,
+    retry: true,
+  };
 }
 
 // The row a tool names an item by (srdName), as the lists spell it, or why

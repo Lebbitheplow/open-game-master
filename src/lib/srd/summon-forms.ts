@@ -12,8 +12,9 @@
 // Data derived from the SRD 5.1, (c) Wizards of the Coast LLC, CC-BY-4.0.
 // See docs/LICENSES.md.
 
-import { findNamed, namesHolding } from "@/lib/language/text-logic";
-import type { CreatureAbility, CreatureAttack } from "@/lib/srd/creature-attacks";
+import { findNamed, namesHolding, textKey } from "@/lib/language/text-logic";
+import { creatureAttackOf, type CreatureAbility, type CreatureAttack } from "@/lib/srd/creature-attacks";
+import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { SPELL_CREATURES, type SpellCreature } from "@/lib/srd/spell-creatures";
 import { SRD_CREATURES, traitLine, type CreatureSize, type SrdCreature } from "@/lib/srd/srd-creatures";
 
@@ -94,3 +95,44 @@ export function summonFormsOf(types: string[], maxCr: number): SummonForm[] {
   return SUMMON_FORMS.filter((form) => types.includes(form.type) && form.cr <= maxCr);
 }
 
+const SIZES: readonly CreatureSize[] = ["Tiny", "Small", "Medium", "Large", "Huge", "Gargantuan"];
+const ABILITY_KEYS: readonly CreatureAbility[] = ["str", "dex", "con", "int", "wis", "cha"];
+
+// A workshop bestiary creature's block as a summoning brings it (a feature
+// action's summon of the table's own creature): its numbers as its author
+// wrote them, its saves proficient where the block's modifier passes the
+// score's own, and the speeds its one printed line holds ("30, fly 60").
+export function summonFormOfStats(name: string, stats: EnemyStats): SummonForm {
+  const abilities = Object.fromEntries(ABILITY_KEYS.map((ability) => [ability, stats.abilities?.[ability] ?? 10])) as Record<CreatureAbility, number>;
+  const saves = ABILITY_KEYS.filter((ability) => (stats.saveMods?.[ability] ?? -99) > Math.floor((abilities[ability] - 10) / 2));
+  const speeds: Partial<Record<"walk" | "fly" | "swim" | "climb" | "burrow", number>> = {};
+  for (const part of String(stats.speed ?? "").split(/[,;]/)) {
+    const found = /^\s*(?:(fly|swim|climb|burrow)\s+)?(\d+)/i.exec(part);
+    if (!found) continue;
+    const mode = (found[1] ? textKey(found[1]) : "walk") as keyof typeof speeds;
+    speeds[mode] ??= Number(found[2]);
+  }
+  const size = SIZES.find((entry) => textKey(entry) === textKey(String(stats.size ?? ""))) ?? "Medium";
+  return {
+    name,
+    type: textKey(String(stats.type ?? "monstrosity")),
+    size,
+    cr: stats.cr,
+    ac: stats.ac,
+    hp: Math.max(1, stats.maxHp),
+    speed: speeds.walk ?? 30,
+    ...(speeds.fly ? { fly: speeds.fly } : {}),
+    ...(speeds.swim ? { swim: speeds.swim } : {}),
+    ...(speeds.climb ? { climb: speeds.climb } : {}),
+    ...(speeds.burrow ? { burrow: speeds.burrow } : {}),
+    abilities,
+    ...(saves.length ? { saves } : {}),
+    attacks: stats.attacks.map(creatureAttackOf),
+    ...((stats.attacksPerTurn ?? 1) > 1 ? { attacksPerTurn: stats.attacksPerTurn } : {}),
+    ...(stats.resist ? { resist: stats.resist } : {}),
+    ...(stats.immune ? { immune: stats.immune } : {}),
+    ...(stats.vulnerable ? { vulnerable: stats.vulnerable } : {}),
+    ...(stats.conditionImmune ? { conditionImmune: stats.conditionImmune } : {}),
+    ...(stats.traits.length ? { traits: traitLine(stats.traits) } : {}),
+  };
+}

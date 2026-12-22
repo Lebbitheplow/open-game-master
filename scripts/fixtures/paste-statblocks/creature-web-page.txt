@@ -1,0 +1,30 @@
+Lantern Moth
+
+Large beast, unaligned
+
+Armor Class: 12
+Hit Points: 26 (4d10 + 4)
+Speed: 10 ft., fly 40 ft.
+
+STR
+11 (+0)
+DEX
+14 (+2)
+CON
+12 (+1)
+INT
+3 (-4)
+WIS
+12 (+1)
+CHA
+5 (-3)
+
+Senses: blindsight 30 ft., passive Perception 11
+Languages: -
+Challenge: 1/2 (100 XP)
+
+Dazzling Wings. A creature that starts its turn within 10 feet of the moth must succeed on a DC 11 Constitution saving throw or be blinded until the start of its next turn.
+
+Actions
+
+Proboscis. Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8 + 2) piercing damage.

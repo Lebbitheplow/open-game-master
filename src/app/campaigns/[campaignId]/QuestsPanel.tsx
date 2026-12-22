@@ -1,5 +1,6 @@
 "use client";
 
+import { AttachedClocks, useStoryClocks } from "./AttachedClocks";
 import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { EmptyState } from "@/components/EmptyState";
 import { Check, EyeOff, Plus, Trash2, X } from "lucide-react";
@@ -35,8 +36,11 @@ const statusOptionsOf = (t: (key: string, vars?: Record<string, string | number>
     icon: { kind: "glyph" as const, key: STATUS_GLYPH[status] },
   }));
 
-export function QuestsPanel({ campaignId, steersStory, refreshKey }: { campaignId: string; steersStory: boolean; refreshKey: number }) {
+export function QuestsPanel({ campaignId, steersStory, refreshKey, storyVersion = 0 }: { campaignId: string; steersStory: boolean; refreshKey: number; storyVersion?: number }) {
   const t = useT();
+  // Each quest's progress clocks, for whoever steers the story.
+  const [clockReads, setClockReads] = useState(0);
+  const clocks = useStoryClocks(campaignId, storyVersion + clockReads, steersStory);
   const [quests, setQuests] = useState<Quest[] | null>(null);
   // A refused or failed read is shown in the server's words with a way to
   // ask again, never as "nothing here yet" (issue 140).
@@ -173,23 +177,45 @@ export function QuestsPanel({ campaignId, steersStory, refreshKey }: { campaignI
       ) : null}
       <ul className="stagger space-y-1.5">
         {[...active, ...settled].map((quest) => (
-          <QuestRow key={quest.id} quest={quest} steersStory={steersStory} onPatch={(body) => void patch(quest.id, body)} onRemove={() => void remove(quest)} />
+          <QuestRow
+            key={quest.id}
+            quest={quest}
+            steersStory={steersStory}
+            onPatch={(body) => void patch(quest.id, body)}
+            onRemove={() => void remove(quest)}
+            clocks={
+              clocks ? (
+                <AttachedClocks
+                  campaignId={campaignId}
+                  clocks={clocks}
+                  filter={{ kind: "quest", id: quest.id }}
+                  name={quest.title}
+                  refreshKey={storyVersion}
+                  onChanged={() => setClockReads((current) => current + 1)}
+                />
+              ) : null
+            }
+          />
         ))}
       </ul>
     </div>
   );
 }
 
-function QuestRow({
+// Exported for scripts/test-quests-panel.mjs, which reads the row's markup.
+export function QuestRow({
   quest,
   steersStory,
   onPatch,
   onRemove,
+  clocks = null,
 }: {
   quest: Quest;
   steersStory: boolean;
   onPatch: (body: Record<string, unknown>) => void;
   onRemove: () => void;
+  // The quest's progress clocks (AttachedClocks), for whoever steers.
+  clocks?: React.ReactNode;
 }) {
   const t = useT();
   const done = quest.objectives.filter((objective) => objective.done).length;
@@ -242,7 +268,11 @@ function QuestRow({
         <ul className="reveal mt-1.5 space-y-1">
           {quest.objectives.map((objective) => (
             <li key={objective.id} className="flex items-center gap-2 text-xs">
-              {steersStory ? (
+              {/* A done quest reads with every step done (db/quests.ts
+                  mapQuest), so its ticks are marks, not switches: one
+                  unticked there read ticked again at once. Marked Active
+                  again, it shows the steps it had reached, to tick as before. */}
+              {steersStory && quest.status !== "done" ? (
                 <Tick
                   checked={objective.done}
                   label={t("Done: {text}", { text: objective.text })}
@@ -261,6 +291,7 @@ function QuestRow({
         </ul>
       ) : null}
       {quest.source === "arc" && quest.sourceRef ? <p className="reveal mt-1 text-[11px] text-stone-500">{t("From the story")}</p> : null}
+      {clocks}
     </ContextMenu>
   );
 }

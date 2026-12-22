@@ -1,17 +1,18 @@
 import { noteMarkFell } from "@/lib/dm/attack-marks";
+import { feedItemGrowth } from "@/lib/dm/item-growth";
 import { settleDroppedOnFightEnd } from "@/lib/db/dropped-items";
 import { gatherFallenGear } from "@/lib/dm/fallen-gear";
 import { layFlamesOnDeath } from "@/lib/dm/cauterizing-flames";
 import { recordTrigger } from "@/lib/dm/last-save";
 import { darkFantasyOnDeath } from "@/lib/dm/genre-a-dark-fantasy-deaths";
-import { currentActor } from "@/lib/dm/acting-party";
+import { currentActor, currentStriker } from "@/lib/dm/acting-party";
 import { thunderboltPush } from "@/lib/dm/thunderbolt-strike";
 import { disarmFightEvents } from "@/lib/db/fight-events";
 import { endFightEffects, endFoeEffects } from "@/lib/db/active-effects";
 import { getFloor, setFloor, type Campaign } from "@/lib/db/campaigns";
 import { burnWebUnder } from "@/lib/dm/zone-cast";
 import { lightOil } from "@/lib/dm/gear-zones";
-import { endEncounter, getActiveEncounter, getEnemy, listEnemies, patchEnemyHp, saveEncounter, setEnemyConcentration, type Encounter, type EncounterEnemy, patchEnemyConditions } from "@/lib/db/encounters";
+import { endEncounter, getActiveEncounter, getEncounter, getEnemy, listEnemies, patchEnemyHp, saveEncounter, setEnemyConcentration, type Encounter, type EncounterEnemy, patchEnemyConditions } from "@/lib/db/encounters";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { settleDying } from "@/lib/dm/death";
@@ -69,6 +70,8 @@ import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/sw
 import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
+import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
+import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -92,12 +95,15 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
   if (direct && direct.encounterId === encounterId) {
     return direct;
   }
-  return (
-    listEnemies(encounterId).find(
-      (enemy) => textKey(enemy.displayName) === textKey(trimmed),
-    ) ?? null
-  );
+  const enemies = listEnemies(encounterId);
+  const named = enemies.find((enemy) => textKey(enemy.displayName) === textKey(trimmed));
+  if (named) {
+    return named;
+  }
+  const copied = enemies.filter((enemy) => idWithBlockDropped(trimmed, enemy.id));
+  return copied.length === 1 ? copied[0] : null;
 }
+
 
 // The refusal of an enemy ref resolveEnemyRef found nothing for, listing the
 // enemies still standing in the fight.
@@ -125,9 +131,27 @@ export function finishEncounter(
   turn: DmTurn,
   encounter: Encounter,
   outcome: string,
-  sheets: CharacterSheet[],
-  sheetsById: Map<string, CharacterSheet>,
+  given: CharacterSheet[],
+  givenById: Map<string, CharacterSheet>,
 ): Record<string, unknown> {
+  // A fight ends once. A handler holding a copy read before the fight ended
+  // (issue 1492: the narrator's end_encounter after a fight a companion's
+  // swing had already won) paid its XP and told its end a second time.
+  const stored = getEncounter(encounter.id);
+  if (stored && stored.status !== "active") {
+    return { encounterOver: true, alreadyEnded: true, outcome: stored.outcome };
+  }
+  // The whole table, whoever's call ended the fight: the earners are read
+  // from it, and a call handed only the sheet that struck (a companion's
+  // automatic turn) gave that one the fight's XP alone (issue 1491). The
+  // copies the call was handed stand for their own sheets.
+  const sheets = listSheets(campaign.id).map((sheet) => givenById.get(sheet.id) ?? sheet);
+  for (const sheet of given) {
+    if (!sheets.some((each) => each.id === sheet.id)) {
+      sheets.push(sheet);
+    }
+  }
+  const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
   // An answer still waiting on the reaction to a hit lands before the fight
   // ends (retort-wait.ts): the creature dies as the hit stood. Ended first,
   // the answer was dropped and the creature left the fight alive.
@@ -564,6 +588,13 @@ export function applyEnemyDamage(
       relentless = `${enemy.displayName}'s Relentless holds: ${adjusted.amount} damage would have dropped it, and it stays up at 1 hit point (once until it rests).`;
     }
   }
+  // A phase the author set on the block (phase-logic.ts): crossing its line
+  // switches the block, and one with a fresh pool keeps the creature up.
+  // Death outright and a creature already lying at 0 cross nothing.
+  const phase = options?.death === true || knockedOut ? null : shiftEnemyPhase(campaign, encounter, enemy, math);
+  if (phase) {
+    math = { currentHp: phase.currentHp, dropped: false };
+  }
   const knockout = options?.nonlethal === true && math.dropped && !knockedOut;
   // A troll dies only at its turn start (src/lib/dm/regeneration.ts): 0 hit
   // points leaves it down.
@@ -594,6 +625,7 @@ export function applyEnemyDamage(
     ...(adjusted.note ? { damageApplied: adjusted.amount, damageNote: adjusted.note } : {}),
     ...(fortitude ? { undeadFortitude: fortitude } : {}),
     ...(relentless ? { relentless } : {}),
+    ...(phase ? { phase: phase.result } : {}),
   };
   // The damage that stops Regeneration (a troll's acid or fire) holds it off
   // at the creature's next turn start (legendary-tools.ts). Kept as a
@@ -646,6 +678,9 @@ export function applyEnemyDamage(
     // And with the square it died on: its token is about to leave the board.
     const diedAt = tokenPosition(campaign.id, enemy.id)?.at ?? null;
     recordTrigger(campaign.id, { kind: "death", forcer: { id: enemy.id, name: enemy.displayName }, creatureType: String(enemy.stats.type ?? ""), killerId: currentActor()?.ref ?? null, ...(diedAt ? { square: diedAt } : {}) });
+    // The growing item that struck counts the kill, or every one its killer
+    // wields where the path does not say which (src/lib/dm/item-growth.ts).
+    feedItemGrowth(campaign, currentActor()?.ref, { on: "slay", creatureType: String(enemy.stats.type ?? ""), size: typeof enemy.stats.size === "string" ? enemy.stats.size : null }, { struck: currentStriker() });
     // A Wildfire druid near it gains a spectral flame in its space (cauterizing-flames.ts).
     layFlamesOnDeath(campaign.id, { id: enemy.id, size: typeof enemy.stats.size === "string" ? enemy.stats.size : null });
     const darkFantasy = darkFantasyOnDeath(campaign, enemy.id);

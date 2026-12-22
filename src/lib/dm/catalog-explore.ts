@@ -72,11 +72,11 @@ export const EXPLORE_ADJUDICATIONS: CatalogEntry[] = [
           { value: "training", label: "Training" },
         ],
       },
-      { name: "item", label: "Item to craft", kind: "text", help: "Crafting: a nonmagical item; 5 gp of its value a day per crafter." },
+      { name: "item", label: "Item to craft", kind: "text", help: "Crafting: a nonmagical item; 5 gp of its value a day per crafter. Or a workshop recipe or enhancement, made by its own cost and days." },
       { name: "srdName", label: "SRD item it is", kind: "text", placeholder: "Longsword", help: "Crafting an item named in the table's language: the SRD or pack item it is, by its English name, which prices it and says what it is." },
       { name: "tool", label: "Tools", kind: "text", help: "Crafting: the artisan's tools; every crafter must be proficient." },
       { name: "helperIds", label: "Helping crafters", kind: "characters" },
-      { name: "subject", label: "Language or tool to learn", kind: "text", help: "Training: 250 days at 1 gp a day." },
+      { name: "subject", label: "Language or tool to learn", kind: "text", help: "Training: 250 days at 1 gp a day. Crafting an enhancement: the carried item it goes on." },
       {
         name: "kind",
         label: "Training in",

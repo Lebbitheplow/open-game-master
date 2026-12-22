@@ -5,6 +5,7 @@
 // For the narrator's prompt (src/lib/dm/prompt.ts), which owns where it is
 // shown.
 
+import { describeSituational } from "@/lib/srd/situational-bonus";
 import { searchItems } from "@/lib/content";
 import { bundledItemRows } from "@/lib/rulebook/catalog-rows";
 import { chargeMax, chargeRuleOf, chargesLeft } from "@/lib/dm/item-charges";
@@ -44,6 +45,8 @@ function effectWords(effect: MagicItemEffect): string {
       return `immune to ${effect.conditions.join(", ")}`;
     case "speed":
       return `${effect.mode} ${effect.feet === "walk" ? "= walking" : `${effect.feet} ft`}`;
+    case "situational":
+      return describeSituational(effect);
     case "weapon_rider":
       return `${effect.weapons.join(", ")}${effect.proficient ? ": proficient" : ""}${effect.unarmed ? `, 1${effect.unarmed.die} ${effect.unarmed.damageType}` : ""}${effect.attack ? `, +${effect.attack} to hit${effect.ranged ? " at range" : ""}` : ""}${effect.damage ? `, +${effect.damage} damage${effect.ranged ? " at range" : ""}` : ""}`;
   }

@@ -8,6 +8,9 @@ import { cn } from "@/lib/cn";
 import { readWrite } from "@/lib/load-state";
 import { ui } from "@/lib/ui";
 import { PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
+import { StoryCluesPanel } from "@/app/campaigns/[campaignId]/StoryCluesPanel";
+import { StoryClocksPanel } from "@/app/campaigns/[campaignId]/StoryClocksPanel";
+import { AlertTriangle } from "lucide-react";
 import { beatLabel, type BeatKind, type Suggestion } from "@/lib/workshop/board";
 import type { CompileSummary } from "@/lib/workshop/board-compile";
 import { useT, useTp } from "@/lib/locale";
@@ -185,6 +188,53 @@ export function CompileCard({ summary }: { summary: CompileSummary }) {
       {summary.arcRefusal ? (
         <p className="reveal text-[11px] text-amber-300/70">{summary.arcRefusal}</p>
       ) : null}
+      <CompileWarnings warnings={summary.warnings} />
+    </AsideCard>
+  );
+}
+
+// What the clue checks found (src/lib/story/clues-logic.ts), said before the
+// board is brought into a campaign: a secret the story waits on with fewer
+// than three clues, a clue that reveals nothing.
+export function CompileWarnings({ warnings }: { warnings: string[] }) {
+  const t = useT();
+  if (!warnings?.length) return null;
+  return (
+    // A live region around the list, not on it: role="status" on the <ul>
+    // takes away its list role and orphans its items.
+    <div role="status">
+      <ul className="stagger mt-1 space-y-1" aria-label={t("Before you play this")} data-compile-warnings="">
+        {warnings.map((warning) => (
+          <li key={warning} className="flex items-start gap-1.5 text-[11px] leading-snug text-amber-300/90">
+            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+            <span>{warning}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+// The board's secrets and clues, and the workshop's clocks, folded beside it
+// like the rest. `refreshKey` moves with the board, so a hidden card added
+// above shows up here as a secret to give clues to.
+export function SecretsCard({ workshopId, refreshKey, onChanged }: { workshopId: string; refreshKey: number; onChanged: () => void }) {
+  const t = useT();
+  return (
+    <AsideCard title={t("Secrets and clues")} icon={<GameIcon icon={{ kind: "glyph", key: "quest-hidden" }} size="size-7" />} tour="storyboard-secrets">
+      <StoryCluesPanel campaignId={workshopId} refreshKey={refreshKey} workshop compact onChanged={onChanged} />
+    </AsideCard>
+  );
+}
+
+export function ClocksCard({ workshopId, refreshKey }: { workshopId: string; refreshKey: number }) {
+  const t = useT();
+  return (
+    <AsideCard title={t("Clocks")} icon={<GameIcon icon={{ kind: "glyph", key: "cue-gong" }} size="size-7" />} tour="storyboard-clocks">
+      <p className="text-[11px] leading-snug text-stone-500">
+        {t("A clock fills as a faction, a quest or a threat moves on, and what you wrote happens when it is full. Clocks come into a campaign with the board and the factions.")}
+      </p>
+      <StoryClocksPanel campaignId={workshopId} refreshKey={refreshKey} workshop compact />
     </AsideCard>
   );
 }

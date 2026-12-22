@@ -15,6 +15,8 @@ import { textKey } from "@/lib/language/text-logic";
 import { zoneKey } from "@/lib/battlemap/zones-spells";
 import { SET_TRAP } from "@/lib/battlemap/zones-gear";
 import type { GameSettings } from "@/lib/schemas/game-settings";
+import { poolPickRenames } from "@/lib/homebrew/option-pool-data";
+import { renameSummoned } from "@/lib/homebrew/feature-action-data";
 
 // A rename in the author's own Homebrew or bestiary, carried to everything
 // that names the entry by its old name (workshop import audit F02).
@@ -252,6 +254,17 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
       classesCarried ||= other.kind === "class";
     }
   }
+  // A creature the author's own actions summon by its name (src/lib/srd/
+  // feature-actions.ts): they follow it, or the table refuses the summoning.
+  if (before.kind === "monster") {
+    for (const other of listHomebrew(userId, undefined, { archived: true })) {
+      if (other.kind === "monster") continue;
+      const data = structuredClone(other.data) as Record<string, unknown>;
+      if (!renameSummoned(other.kind, data, from, to)) continue;
+      db.prepare(`UPDATE homebrew_entries SET data_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(data), nowIso(), other.id);
+      carried.entries += 1;
+    }
+  }
   // The other authors of a table the author runs whose classes and
   // subclasses list this spell by name: theirs follow too, where the name
   // meant this spell (they keep no spell of that name themselves), or a
@@ -304,6 +317,49 @@ function carry(userId: string, before: HomebrewEntry, to: string): { carried: Re
   return { carried, announce };
 }
 
+// A workshop pool's options are held on a sheet as "<noun>: <option>"
+// (src/lib/srd/workshop-pools.ts): an option renamed, or the noun changed,
+// left every pick on the old name, found by nothing, owed again at the next
+// level. Each pick follows, by the option's id, in the author's library and
+// at every table they run. Returns how many characters changed.
+function carryPoolRenames(userId: string, renames: Map<string, string>, announce: Array<{ campaignId: string; sheetId: string }>): number {
+  if (!renames.size) return 0;
+  const db = getDatabase();
+  const renamed = (features: unknown): { features: unknown; changed: boolean } => {
+    if (!Array.isArray(features)) return { features, changed: false };
+    let changed = false;
+    const next = features.map((feature) => {
+      const name = typeof (feature as { name?: unknown })?.name === "string" ? (feature as { name: string }).name : "";
+      const to = renames.get(textKey(name));
+      if (!to) return feature;
+      changed = true;
+      return { ...(feature as Record<string, unknown>), name: to };
+    });
+    return { features: next, changed };
+  };
+  let characters = 0;
+  for (const row of db.prepare(`SELECT id, sheet_json FROM library_characters WHERE user_id = ?`).all(userId) as Array<{ id: string; sheet_json: string }>) {
+    const sheet = parseJson<Record<string, unknown>>(row.sheet_json, {});
+    const out = renamed(sheet.features);
+    if (!out.changed) continue;
+    db.prepare(`UPDATE library_characters SET sheet_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify({ ...sheet, features: out.features }), nowIso(), row.id);
+    characters += 1;
+  }
+  const tables = db
+    .prepare(`SELECT id FROM campaigns WHERE owner_user_id = ? OR human_dm_user_id = ? OR assistant_dm_user_id = ?`)
+    .all(userId, userId, userId) as Array<{ id: string }>;
+  for (const table of tables) {
+    for (const row of db.prepare(`SELECT id, features_json FROM character_sheets WHERE campaign_id = ?`).all(table.id) as Array<{ id: string; features_json: string }>) {
+      const out = renamed(parseJson<unknown>(row.features_json, []));
+      if (!out.changed) continue;
+      db.prepare(`UPDATE character_sheets SET features_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(out.features), nowIso(), row.id);
+      announce.push({ campaignId: table.id, sheetId: row.id });
+      characters += 1;
+    }
+  }
+  return characters;
+}
+
 // The rename-aware update every writer of a Homebrew entry goes through
 // (the Homebrew route and the bestiary's): the entry, and what its new name
 // was carried to. Null when the entry is not the author's.
@@ -321,7 +377,10 @@ export function updateHomebrewCarried(
     keepVersion(before, { name: patch.name ?? before.name, data: patch.data ?? before.data });
     const entry = updateHomebrew(userId, id, patch);
     if (!entry) return null;
-    const moved = patch.name !== undefined ? carry(userId, before, entry.name) : { carried: NOTHING, announce: [] };
+    const moved = patch.name !== undefined ? carry(userId, before, entry.name) : { carried: { ...NOTHING }, announce: [] as Array<{ campaignId: string; sheetId: string }> };
+    if (before.kind === "option_pool" && patch.data) {
+      moved.carried = { ...moved.carried, characters: moved.carried.characters + carryPoolRenames(userId, poolPickRenames(before.data, entry.data), moved.announce) };
+    }
     return { entry, ...moved };
   })();
   if (!result) {

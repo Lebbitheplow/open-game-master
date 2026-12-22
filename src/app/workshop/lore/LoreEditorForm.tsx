@@ -13,6 +13,7 @@ import { Markdown } from "@/components/ui/Markdown";
 import { LORE_BODY_MAX, LORE_STYLES, WORLD_LORE_CATEGORIES, loreBodyOverflow, type LoreLinkTarget, type LoreStyle, type WorldLoreCategory } from "@/lib/dm/world-lore-logic";
 import { checkProseT } from "@/lib/workshop/prose-check";
 import { LoreImageField, VisibilitySelect } from "@/app/workshop/lore/LoreFields";
+import { LoreKeyFields } from "@/app/workshop/lore/LoreKeyFields";
 import { CATEGORY_LABELS, type LoreDraft } from "@/app/workshop/lore/types";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
@@ -374,6 +375,12 @@ export function LoreEditorForm({
         />
         <AddFromList prompt={t("Add a tag you already use")} options={knownTags} onPick={(tag) => onChange({ ...draft, tags: appendTerm(draft.tags, tag) })} />
       </div>
+      <LoreKeyFields
+        aliases={draft.aliases}
+        priority={draft.priority}
+        onAliases={(aliases) => onChange({ ...draft, aliases })}
+        onPriority={(priority) => onChange({ ...draft, priority })}
+      />
     </>
   );
 }

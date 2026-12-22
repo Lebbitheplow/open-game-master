@@ -1,6 +1,7 @@
 "use client";
 
 import { Bell } from "lucide-react";
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { EmptyState } from "@/components/EmptyState";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -21,12 +22,15 @@ type BellNotification = {
   body: string;
   createdAt: string;
   readAt: string | null;
+  // Where pressing it leads (a session's recap); absent from an older host.
+  href?: string;
 };
 
 // The glyph a notification leads with, read off its kind. Kinds are free
 // strings on the server, so this matches on what the word says.
 function glyphFor(kind: string): string {
   if (/friend|invite/.test(kind)) return "tab-friends";
+  if (/recap/.test(kind)) return "tab-journal";
   if (/remind|soon|starts/.test(kind)) return "daypart-dusk";
   if (/cancel|called_off|absent|cant/.test(kind)) return "quest-failed";
   if (/session|schedule|moved|planned/.test(kind)) return "tab-session";
@@ -226,11 +230,25 @@ export function NotificationBell() {
                     !item.readAt && "bg-amber-400/[0.06] ring-1 ring-inset ring-amber-400/20",
                   )}
                 >
-                  <GameIcon icon={{ kind: "glyph", key: glyphFor(item.kind) }} size="size-8" className="shrink-0" />
-                  <span className="min-w-0">
-                    <span className="block">{item.body}</span>
-                    <span className="block text-xs text-stone-600">{ago(item.createdAt)}</span>
-                  </span>
+                  {item.href ? (
+                    // A row that leads somewhere (a session's recap) is a
+                    // link the whole width of the row, and closes the bell.
+                    <Link href={item.href} onClick={() => setOpen(false)} className="pk-tap -m-2 flex min-w-0 flex-1 items-start gap-2 rounded-lg p-2 hover:bg-stone-800/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400">
+                      <GameIcon icon={{ kind: "glyph", key: glyphFor(item.kind) }} size="size-8" className="shrink-0" />
+                      <span className="min-w-0">
+                        <span className="block">{item.body}</span>
+                        <span className="block text-xs text-amber-300/80">{t("Read it")} · {ago(item.createdAt)}</span>
+                      </span>
+                    </Link>
+                  ) : (
+                    <>
+                      <GameIcon icon={{ kind: "glyph", key: glyphFor(item.kind) }} size="size-8" className="shrink-0" />
+                      <span className="min-w-0">
+                        <span className="block">{item.body}</span>
+                        <span className="block text-xs text-stone-600">{ago(item.createdAt)}</span>
+                      </span>
+                    </>
+                  )}
                 </li>
               ))}
             </ul>

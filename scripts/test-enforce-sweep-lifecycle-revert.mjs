@@ -26,7 +26,10 @@ import { stage } from "./lib/sweep-lifecycle-stage.mjs";
 
 const { test, gap, finish } = suite("test-enforce-sweep-lifecycle-revert");
 const { ADJUDICATIONS } = await import("../src/lib/dm/invoke-catalog.ts");
-const { insertFaction } = await import("../src/lib/db/factions.ts");
+const { insertFaction, updateFaction } = await import("../src/lib/db/factions.ts");
+const { insertStoryClock } = await import("../src/lib/db/story-clocks.ts");
+const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
+const { insertBeat } = await import("../src/lib/db/workshop-beats.ts");
 
 const REPORT = process.env.SWEEP_REPORT ?? null;
 const report = [];
@@ -57,6 +60,14 @@ async function must(ctx, name, args, dice = []) {
 
 const guild = (c) => insertFaction(c.world.campaignId, { name: "Millers' Guild", description: "Grain and gossip.", standing: 0 });
 const MILL = { name: "The Old Mill", layoutDescription: "A leaning mill by a slow river.", visionClear: true };
+// The GM's prep story_mark moves: a clock (one about to fill, for the
+// prep card and arc moment a full clock writes) and a hidden card's clue.
+const ritualClock = (filled) => (c) =>
+  insertStoryClock(c.world.campaignId, { name: "The ritual", segments: 4, attachKind: "threat", attachId: "", fills: "the dead rise.", pace: "manual", filled });
+const millClue = (c) => {
+  const secret = insertBeat(c.world.campaignId, { kind: "secret", title: "The miller is the thief", body: "", links: {}, edges: [], routes: {}, x: 0, y: 0 });
+  insertStoryClue(c.world.campaignId, { revelationId: secret.id, text: "Flour on the strongbox", target: null });
+};
 
 const RECIPES = {
   start_encounter: one("calm", () => ({ enemies: goblin }), { dice: [3, 15, 15] }),
@@ -275,7 +286,22 @@ const RECIPES = {
     before: (c) => must(c, "set_quest", { title: "Find the miller", objectives: "Ask at the inn\nSearch the mill", status: "active" }),
   }),
   adjust_reputation: one("calm", () => ({ faction: "Millers' Guild", delta: 1, reason: "returned the ledger" }), { before: guild }),
-  faction_note: one("calm", () => ({ faction: "Millers' Guild", note: "They keep two sets of books." }), { before: guild }),
+  faction_note: [
+    { variant: "", stage: "calm", args: () => ({ faction: "Millers' Guild", note: "They keep two sets of books." }), before: guild },
+    // What has become of a place, by the party's hand: the place's state and
+    // history, the news, the standing it moves and the rank that lands.
+    {
+      variant: "a place the party took from its holder",
+      stage: "calm",
+      before: async (c) => {
+        const millers = guild(c);
+        updateFaction(millers.id, { ranks: [{ id: "foe", at: -2, name: "Foe of the Guild" }] });
+        await must(c, "move_party", MILL);
+        await must(c, "faction_note", { place: "The Old Mill", state: "held", faction: "Millers' Guild", by: "world", note: "the guild bought it" });
+      },
+      args: () => ({ place: "The Old Mill", state: "normal", by: "party", note: "they drove the guild's men out" }),
+    },
+  ],
   generate_settlement: one("calm", () => ({ size: "village" }), { before: (c) => must(c, "move_party", MILL) }),
   open_shop: one("calm", () => ({ name: "Marta's Goods", kind: "general" })),
   haggle: one("calm", (c) => ({ characterId: c.hero.id, shop: "Marta's Goods" }), {
@@ -286,6 +312,11 @@ const RECIPES = {
   set_lifestyle: one("calm", (c) => ({ lifestyle: "modest", characterIds: [c.hero.id] })),
   downtime: one("calm", (c) => ({ days: 1, characterId: c.hero.id, activity: "profession" }), { dice: [12] }),
   afflict: one("calm", (c) => ({ characterId: c.hero.id, kind: "disease", name: "Sewer Plague", save: false })),
+  story_mark: [
+    { variant: "clock moves", stage: "calm", args: () => ({ clock: "The ritual", by: 1, why: "the cult took the bell" }), before: ritualClock(1) },
+    { variant: "clock fills", stage: "calm", args: () => ({ clock: "The ritual", by: 1, why: "the bell tolled" }), before: ritualClock(3) },
+    { variant: "clue given", stage: "calm", args: () => ({ clue: "Flour on the strongbox", why: "found in the mill" }), before: millClue },
+  ],
 };
 
 // A row not walked, and why. The suite prints the count.

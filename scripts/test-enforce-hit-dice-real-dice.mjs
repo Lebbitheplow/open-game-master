@@ -150,6 +150,48 @@ await test("dice that do not fit the roll spend nothing: one die too many, and a
   assert.equal(world.sheet(hero.id).hitDice.spent, 0);
 });
 
+// Issue #1499: the sheet shows these refusals as they come, and they came in
+// English at a French table. The expected words are the French catalog's.
+async function spendIn(locale, user, sheet, body) {
+  world.signIn(user);
+  const request = new Request("http://test/", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-odm-locale": locale },
+    body: JSON.stringify({ characterId: sheet.id, ...body }),
+  });
+  const response = await hitDice.POST(request, { params: Promise.resolve(params) });
+  return { status: response.status, json: await response.json() };
+}
+
+await test("the sheet's own hit dice refusals read in the player's language", async () => {
+  const { translate, translatePlural } = await import("../src/lib/i18n/translate.ts");
+  const french = (key, vars) => {
+    const words = translate("fr", key, vars);
+    assert.notEqual(words, translate("en", key, vars), `the French catalog carries "${key}"`);
+    return words;
+  };
+  const bad = await spendIn("fr", roller, hero, { dice: 0 });
+  assert.equal(bad.status, 400);
+  assert.equal(bad.json.error, french("Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled."));
+  await rest();
+  const typed = await spendIn("fr", tapper, digital, { dice: 1, faces: [10] });
+  assert.equal(typed.status, 403);
+  assert.equal(typed.json.error, french("These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them."));
+  const high = await spendIn("fr", roller, hero, { dice: 1, faces: [11] });
+  assert.equal(high.status, 400);
+  assert.equal(high.json.error, french("Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.", { n: 1, sides: 10 }));
+  const many = await spendIn("fr", roller, hero, { dice: 1, faces: [7, 3] });
+  assert.equal(many.status, 409);
+  const one = "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.";
+  const vars = { count: 1, expression: "1d10+2", sent: 2 };
+  const changed = translatePlural("fr", one, one.replace("{count} die", "{count} dice"), vars);
+  assert.notEqual(changed, translatePlural("en", one, one.replace("{count} die", "{count} dice"), vars));
+  assert.equal(many.json.error, changed);
+  const english = await spendIn("en", roller, hero, { dice: 1, faces: [11] });
+  assert.equal(english.json.error, "Die 1 is a d10: enter a whole number from 1 to 10. No hit die was spent.", "the English screen does not change");
+  assert.equal(world.sheet(hero.id).hitDice.spent, 0);
+});
+
 await test("the GM at the console spending for a player at the table waits for their dice; the server rolls for one who is away", async () => {
   hurt();
   const before = getClock(world.campaignId).instant;

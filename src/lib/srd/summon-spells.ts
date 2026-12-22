@@ -21,6 +21,12 @@ export type SummonSpell = {
   // The creature types it may call, or the named forms it makes.
   types?: string[];
   forms?: string[];
+  // The stat blocks of forms the SRD table does not hold: a workshop
+  // action's creature from its table's bestiary shelves (src/lib/content/
+  // index.ts actionSpellEntry). `unavailable`: why the form it names is at
+  // no shelf of this table, the refusal it answers with.
+  blocks?: SummonForm[];
+  unavailable?: string;
   // How many creatures of a challenge rating one casting brings (Conjure
   // Animals: [2, 1], [1, 2], [0.5, 4], [0.25, 8]).
   byCr?: Array<[number, number]>;
@@ -203,9 +209,26 @@ export function reassertsControl(spell: SummonSpell, variant: string | undefined
   return reassertKind(spell, variant) !== null;
 }
 
+// A form the spell names: its own block (a workshop creature) first, as an
+// author's "Wolf" of their own is the one their action meant, then the SRD's.
+function formOf(spell: SummonSpell, name: string): SummonForm | null {
+  return spell.blocks?.find((block) => textKey(block.name) === textKey(name)) ?? findSummonForm(name);
+}
+
 export function summonSpellFor(spell: string): SummonSpell | null {
   const wanted = textKey(spell);
-  return SUMMON_SPELLS.find((entry) => textKey(entry.name) === wanted) ?? null;
+  return SUMMON_SPELLS.find((entry) => textKey(entry.name) === wanted) ?? actionSummons.get(wanted) ?? null;
+}
+
+// A workshop feature's action that summons (src/lib/srd/feature-actions.ts
+// actionSummonSpell), registered by the content layer as it answers the
+// action's name (src/lib/content/index.ts actionSpellEntry), which every
+// summoning path asks before it asks this: a table's own action is the one
+// just read. A published spell's name is never an action's.
+const actionSummons = new Map<string, SummonSpell>();
+
+export function registerActionSummon(spell: SummonSpell): void {
+  actionSummons.set(textKey(spell.name), spell);
 }
 
 
@@ -268,8 +291,11 @@ export function summonPlan(
   formName: string,
   wanted?: number,
 ): SummonPlan | ToolError {
+  if (spell.unavailable) {
+    return { error: spell.unavailable, refused: "rules" };
+  }
   const { kind, rest: named } = chosenKind(spell, formName.trim());
-  const found = named ? findSummonForm(named) : spell.forms?.length === 1 ? findSummonForm(spell.forms[0]) : null;
+  const found = named ? formOf(spell, named) : spell.forms?.length === 1 ? formOf(spell, spell.forms[0]) : null;
   if (!found) {
     const asked = named ? `${spell.name} has no stat block here for "${named}"; it calls` : `${spell.name} needs the creature in variant`;
     const hint = named ? holdingHint(named, summonFormsHolding(named)) : "";
@@ -494,7 +520,7 @@ export function summonMixPlan(spell: SummonSpell, slotLevel: number, mix: readon
 
 export function summonCatalogue(spell: SummonSpell): SummonCatalogue {
   const candidates = spell.forms
-    ? spell.forms.map((name) => findSummonForm(name)).filter((form): form is SummonForm => form !== null)
+    ? spell.forms.map((name) => formOf(spell, name)).filter((form): form is SummonForm => form !== null)
     : summonFormsOf(spell.types ?? [], crCeiling(spell, 9) ?? Infinity).sort((a, b) => b.cr - a.cr || compareNames(a.name, b.name));
   const forms: SummonCatalogueForm[] = [];
   for (const form of candidates) {

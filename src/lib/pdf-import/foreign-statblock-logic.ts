@@ -218,7 +218,10 @@ export function readBxLine(name: string, line: string, after: Block[] = []): Pri
 // Damage 1d6 slashing", ability modifiers "Str +0, Dex +3".
 
 export function readPathfinder(name: string, lines: string[]): PrintedMonster | null {
-  const text = minus(lines.map(plain).join(" "));
+  // A block copied from a web page writes the action icons as words
+  // ("Melee [one-action] spear +10"), whose hyphen the strike reader below
+  // took for a sign.
+  const text = minus(lines.map(plain).join(" ")).replace(/\[(?:one|two|three)-actions?\]|\[(?:free-action|reaction)\]/gi, " ");
   const ac = /\bAC\s*(\d+)[;,]/.exec(text);
   const hp = /\b(?:HP|hp)\s*(\d+)/.exec(text);
   if (!ac || !hp) return null;

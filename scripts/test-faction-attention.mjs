@@ -34,7 +34,7 @@ const adjust = (faction, delta) => handleAdjustReputation(world.campaign(), JSON
 
 await test("The GM's block says when standing moves; the players' view does not carry it.", () => {
   assert.match(block(), new RegExp(`^FACTIONS\\. ${FACTION_RULE.slice(0, 40).replace(/[()+-]/g, "\\$&")}`));
-  assert.match(FACTION_RULE, /keeps or breaks a bargain/);
+  assert.match(FACTION_RULE, /a bargain kept or broken/);
   assert.match(FACTION_RULE, /ordinary talk moves nothing/);
   const players = renderFactionsForPrompt(listFactions(world.campaignId), {}, false);
   assert.doesNotMatch(players, /ordinary talk/);

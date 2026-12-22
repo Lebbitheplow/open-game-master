@@ -2,7 +2,9 @@ import { isErrorResponse, requireMember, requireStoryAuthority, steersStory } fr
 import { insertFaction, listFactions } from "@/lib/db/factions";
 import { listNpcs } from "@/lib/db/npcs";
 import { getParty } from "@/lib/db/party";
+import { listSheets } from "@/lib/db/sheets";
 import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
+import { factionView } from "@/lib/dm/faction-view";
 import { publishEphemeral } from "@/lib/events";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -23,23 +25,10 @@ export async function GET(
     return context;
   }
   const dm = steersStory(context);
-  const reputation = getParty(campaignId).reputation;
+  const party = getParty(campaignId);
   const npcs = listNpcs(campaignId).filter((npc) => !npc.archived);
-  const factions = listFactions(campaignId).map((faction) => {
-    const standing = reputation[faction.id] ?? 0;
-    const members = npcs.filter((npc) => npc.factionId === faction.id).map((npc) => ({ id: npc.id, name: npc.name, portraitUrl: npc.portraitUrl }));
-    const base = {
-      id: faction.id,
-      name: faction.name,
-      blurb: faction.blurb,
-      attitude: faction.attitude,
-      tags: faction.tags,
-      portraitPath: faction.portraitPath,
-      standing,
-      members,
-    };
-    return dm ? { ...base, goal: faction.goal, power: faction.power } : base;
-  });
+  const sheets = listSheets(campaignId).filter((sheet) => !sheet.isCompanion);
+  const factions = listFactions(campaignId).map((faction) => factionView(faction, { party, npcs, sheets, dm }));
   return Response.json({ factions });
 }
 
@@ -72,6 +61,9 @@ export async function POST(
     power: typeof raw.power === "number" ? raw.power : 1,
     tags: Array.isArray(raw.tags) ? raw.tags.filter((tag): tag is string => typeof tag === "string") : [],
     portraitPath: typeof raw.portraitPath === "string" ? raw.portraitPath : "",
+    ...(raw.kind ? { kind: raw.kind } : {}),
+    ...(raw.ranks ? { ranks: raw.ranks } : {}),
+    ...(raw.values ? { values: raw.values } : {}),
   });
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
   return Response.json({ faction });

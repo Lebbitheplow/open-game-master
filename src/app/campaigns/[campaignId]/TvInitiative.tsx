@@ -7,6 +7,7 @@ import { TokenFace } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { orderFaceLookup } from "@/app/campaigns/[campaignId]/order-faces";
 import { litOrderRows, pointerOrderIndex } from "@/lib/battlemap/initiative-rows";
 import { hpTone } from "@/lib/dm/gm-tracker-logic";
+import { healthStateLabel } from "@/lib/bestiary/health";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -116,7 +117,7 @@ export function TvInitiative({
                     <span className={cn("transition-[width,background-color] duration-[420ms] ease-settle", BAR[hpTone(hp)])} style={{ width: `${Math.max(0, Math.min(100, (hp.current / Math.max(1, hp.max)) * 100))}%` }} />
                   </span>
                 ) : health ? (
-                  <span className="tv-plate-health">{t(health)}</span>
+                  <span className="tv-plate-health">{healthStateLabel(t, health)}</span>
                 ) : null}
               </li>
             );

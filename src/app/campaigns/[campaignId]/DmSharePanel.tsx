@@ -1,7 +1,7 @@
 "use client";
 
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { BookOpen, Download, Loader2, Package } from "lucide-react";
+import { BookOpen, Download, FileOutput, Loader2, Package } from "lucide-react";
 import { useState } from "react";
 import { ui } from "@/lib/ui";
 import { SectionHead } from "@/components/ui/SectionHead";
@@ -13,6 +13,7 @@ import type { PackOmission } from "@/lib/workshop/to-pack";
 import { useLocale, useT } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { OmissionReport } from "@/app/workshop/plugin/OmissionReport";
+import { ExportDialog } from "@/app/workshop/export/ExportDialog";
 
 // Handing a workshop to somebody else.
 //
@@ -44,6 +45,7 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
   const locale = useLocale();
   const offersBook = hostOffers(useCapabilities(), "adventureBook");
   const [bookNote, setBookNote] = useState("");
+  const [exporting, setExporting] = useState(false);
   const [name, setName] = useState("");
   const [blurb, setBlurb] = useState("");
   const [author, setAuthor] = useState("");
@@ -60,7 +62,8 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
   // Your shelf (hand-built monsters, homebrew items, spells and options):
   // all of it, or only what this workshop uses; and what the export said.
   const [shelfScope, setShelfScope] = useState<"all" | "used">("all");
-  const [shelf, setShelf] = useState<{ included: string[]; unused: string[]; missing: string[] } | null>(null);
+  // `private` and `drafted`: absent from a host older than provenance.
+  const [shelf, setShelf] = useState<{ included: string[]; unused: string[]; missing: string[]; private?: string[]; drafted?: string[] } | null>(null);
 
   const manifest = {
     name: name.trim(),
@@ -299,7 +302,13 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
             {t("Download a PDF book")}
           </button>
         ) : null}
+        {/* The shelf's creatures, spells, items and feats in another tool's files. */}
+        <button type="button" onClick={() => setExporting(true)} className={ui.btnSecondary} data-testid="share-export">
+          <FileOutput className="size-4" aria-hidden="true" />
+          {t("Export for another tool")}
+        </button>
       </div>
+      {exporting ? <ExportDialog open onOpenChange={setExporting} preselect={() => true} title={name.trim()} author={author.trim()} /> : null}
       {offersBook ? (
         <p className="mt-2 text-xs text-stone-500">
           {t("The PDF book lays this workshop out like a published adventure, with its pictures: a cover, the story as numbered scenes, the cast, handouts, tables, every creature's statistics, pregens and maps. Anyone can read or print it without this app.")}
@@ -344,6 +353,16 @@ export function DmSharePanel({ campaignId }: { campaignId: string }) {
           {shelf.missing.length ? (
             <p className="text-amber-300">
               {t("Named by its Cast, fights, roll tables, shops or Homebrew but found nowhere, here or in the books: {names}. The importer's table will not find them either.", { names: shelf.missing.join(", ") })}
+            </p>
+          ) : null}
+          {shelf.private?.length ? (
+            <p className="live-in text-amber-200/90" data-testid="bundle-private">
+              {t("Brought in with no known licence, so this bundle is for your own use and cannot become a world pack: {names}. Pick their licence under Credit and licence to share them.", { names: shelf.private.join(", ") })}
+            </p>
+          ) : null}
+          {shelf.drafted?.length ? (
+            <p className="live-in" data-testid="bundle-drafted">
+              {t("A model wrote part of: {names}. The bundle says so on each.", { names: shelf.drafted.join(", ") })}
             </p>
           ) : null}
         </div>

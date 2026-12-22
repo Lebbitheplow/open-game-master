@@ -227,7 +227,8 @@ export function SkillsAndSenses({ draft, onChange }: { draft: MonsterDraft; onCh
               min={0}
               max={600}
               step={5}
-              suffix="ft"
+              suffix={t("ft")}
+              distance
               fallback={0}
               value={senses[name]}
               onChange={(next) => setSense(name, next)}

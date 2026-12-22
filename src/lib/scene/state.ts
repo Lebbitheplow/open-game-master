@@ -67,6 +67,10 @@ export type HandoutShown = {
   imagePath?: string;
   title: string;
   caption?: string;
+  // A WorldForge entry's words as the players may read them, built on the
+  // server from the entry (card-logic.ts worldHandoutOf); a lore handout
+  // reads its entry instead.
+  body?: string;
   // Parchment for lore, notice for a poster, image for a bare picture.
   style: "parchment" | "notice" | "image";
   // User ids allowed to see it, or null for the table. The server already

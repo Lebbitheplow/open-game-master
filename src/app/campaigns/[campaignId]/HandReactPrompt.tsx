@@ -4,8 +4,10 @@ import { Zap } from "lucide-react";
 import type { CSSProperties } from "react";
 import { cn } from "@/lib/cn";
 import { Tooltip } from "@/components/ui/Tooltip";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
 import type { HandCard } from "@/lib/battlemap/hand";
+import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import { cardDisplayName } from "@/lib/battlemap/hand-display";
 
 // The reaction prompt: an attack the engine recorded against this player's
 // character (or an ally, for Cutting Words and Protection) that a reaction
@@ -23,6 +25,7 @@ export function HandReactPrompt({
   onPick: (card: HandCard) => void;
 }) {
   const t = useT();
+  const locale = useLocale();
   if (!cards.length) return null;
   // One line per attack answered: the reason is the same for its reactions.
   const prompt = cards[0].prompt ?? "";
@@ -49,12 +52,14 @@ export function HandReactPrompt({
                   : "border-sky-400/60 bg-sky-500/15 text-sky-50 hover:border-sky-300",
               )}
             >
-              {card.name}
+              {cardDisplayName(card, locale)}
               {card.resource ? <span className="font-mono text-[10px] text-sky-300/80">{card.resource}</span> : null}
             </button>
           );
           return card.disabled || card.rules ? (
-            <Tooltip key={card.id} content={card.disabled ?? card.rules}>
+            // A shut chip says why in the reader's words, as the Hand's other
+            // cards do (issue #1499): a reaction spell the turn has no room for.
+            <Tooltip key={card.id} content={card.disabled ? castRefusalLine(card.disabled, t, locale) : card.rules}>
               {chip}
             </Tooltip>
           ) : (

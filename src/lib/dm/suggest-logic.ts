@@ -107,7 +107,9 @@ Rules:
 - A "Gear only" move just puts an item in the character's hand. Choose one only when they need that item for a better move; an attack already draws its own weapon.
 - "End turn" finishes the turn. While the action is unused, leave it out unless nothing else on the list can help. Once the action is used, put first any bonus action or free move that still helps, then End turn last; when nothing else helps, choose End turn alone.
 - "why" is one short sentence said to the player as "you". It tells them what the move gets them right now and names the creature it is for, like "The bandit beside you is nearly down, so one more hit should finish it." Plain words, no dice math, no rules terms a newcomer would not know. Say only what the move's own line says it does: a move marked "Deals no damage" does not hurt or finish anyone, and only a move marked "Heals" heals. Add nothing that is not in the data.
-- Moving is not on the list: the player walks their own token. When they have movement left you may say in a "why" where to step (away from an enemy next to them, closer to a hurt ally). For End turn, the "why" says they have done what they can this turn, and where to step first if that would help.
+- Each "why" is shown alone on its own card, and stays after the other picks are played or gone. Never refer to another pick or to doing something "first", "then" or "after".
+- Moving is not on the list: the player walks their own token. When they have movement left you may say in a "why" where to step, such as closer to a hurt ally. Walking away from an enemy next to them gives that enemy a free swing, so say to step away from one only in the "why" of a move that stops that swing, such as Disengage.
+- For End turn, the "why" says they have done what they can this turn. It may say they still have movement to use, but never tells them to step away from an enemy next to them.
 
 Reply with ONLY a strict JSON object, no code fences, shaped exactly:
 {"picks": [{"move": number, "target": number or null, "why": string}]}`;

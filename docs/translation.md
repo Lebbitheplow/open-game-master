@@ -52,7 +52,7 @@ table, and your name joins it with your first translation.
 | The rulebook | `src/lib/rulebook/srd-5.1-<code>.json` | The whole SRD 5.1, page by page, read at `/rulebook`. |
 | Names of game things | `src/lib/content/names-<code>.json` (Russian, Turkish, Chinese) or `names-<code>.ts` (French, German) | Spells, classes, species, backgrounds, items, monsters and class resources, by their English id. Shown on sheets, pickers and cards. |
 | Creature descriptions | `src/lib/content/creature-descriptions-<code>.json` | Optional. Russian has one today. |
-| Content pack readings | `src/lib/content/reading-<code>/` | Optional: the pack's spells, items, classes and the rest, each pinned to its English source. Russian has one today; its README says how a record matches. |
+| Content pack readings | `src/lib/content/reading-<code>/` | Optional: the pack's spells, items, classes and the rest, each pinned to a print of its English source (`node scripts/reading-prints.mjs` makes the prints). Russian has one today; its README says how a record matches. |
 | The apps' own screens | `src/renderer/shell-language.ts` in [open-game-master-client](https://github.com/Lebbitheplow/open-game-master-client) | The few lines the desktop and phone apps draw before a server answers. |
 
 The story itself is not translated: the AI GM writes it in the table's
@@ -105,6 +105,26 @@ text the code shows:
 The catalogs carry the same keys: `fr.json` is the reference set, and the
 tests fail when Spanish, German, Chinese, Turkish or Russian lacks a line French has.
 That keeps a screen from reading half in English.
+
+### Distances
+
+The rules count in feet, and the game shows each reader the unit their
+rulebook uses: metres in French, German and Spanish, feet everywhere else
+(`src/lib/i18n/distance.ts`). The convention is the translated SRDs': 1.5 m
+to each 5 ft, so 30 ft is 9 m.
+
+- **A placeholder before `ft`, `feet` or `-foot` in the English** is a
+  distance. In a French, German or Spanish line, write `m` after it
+  (`"{feet} ft"` is `"{feet} m"`): the game converts the number itself, with
+  the reader's decimal comma.
+- **A number written in the English** (`"push them 15 ft"`) is yours to
+  convert in those three languages (`"4,5 m"`).
+- **Every other language keeps feet**, in its own word for them.
+- A field that asks for a distance shows metres to those readers and stores
+  feet; its label says metres (`"Range (ft)"` is `"Portée (m)"`).
+
+`scripts/test-reader-distances.mjs` fails on a French, German or Spanish
+line that still counts in feet.
 
 ### Correcting a line
 

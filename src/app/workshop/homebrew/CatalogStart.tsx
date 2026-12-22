@@ -29,6 +29,10 @@ export const CONTENT_KIND: Record<EditorKind, string> = {
   class: "classes",
   archetype: "archetypes",
   hazard: "hazards",
+  // A pool starts from a published list in its own editor (pool-starters.ts).
+  option_pool: "",
+  // An enhancement is the table's own: no book has one to start from.
+  enhancement: "",
 };
 
 export function CatalogStart({

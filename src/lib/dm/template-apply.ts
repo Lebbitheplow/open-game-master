@@ -3,7 +3,7 @@ import { deployPreparedMap } from "@/lib/dm/map-library";
 import { applyStudioMap } from "@/lib/dm/map-studio";
 import type { EncounterTemplate } from "@/lib/db/encounter-templates";
 import { allocateSeq } from "@/lib/db/campaigns";
-import { getActiveEncounter, patchEnemyIdentity, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveEncounter, patchEnemyIdentity, setEncounterNote, type EncounterEnemy } from "@/lib/db/encounters";
 import {
   getBattleMapForEncounter,
   getTokenByRef,
@@ -20,7 +20,7 @@ import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import type { MapTheme } from "@/lib/battlemap/generate";
 import { tileIndex, type AmbientLight } from "@/lib/battlemap/types";
-import { describeExtras } from "@/lib/dm/encounter-template-logic";
+import { describeExtras, fightNote } from "@/lib/dm/encounter-template-logic";
 import { armTemplateEvents, matchTemplateSlots } from "@/lib/dm/fight-events";
 
 // What a prepared fight brings to the board once the fight exists: its
@@ -75,6 +75,13 @@ export function applyTemplateExtras(campaign: Campaign, userId: string, template
   // Which enemy is which slot, read before an override renames one: the
   // match goes by the roster's own labels.
   const matched = encounter ? matchTemplateSlots(template, encounter.id) : new Map<number, EncounterEnemy>();
+  // The notes go with the fight (issue 1500): the storyteller's game state
+  // holds them while it is on (prepared-encounter-tool.ts). Copied here, so
+  // a GM's Deploy and run_prepared_encounter carry them alike.
+  const note = fightNote(template.notes);
+  if (encounter && note) {
+    setEncounterNote(encounter.id, note);
+  }
   if (encounter && hasBoardWork) {
     const map = getBattleMapForEncounter(encounter.id);
     for (const override of extras.overrides) {

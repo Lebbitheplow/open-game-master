@@ -9,6 +9,7 @@
 // Pure: the sheet, the spell's facts and the turn budget come in as values,
 // so scripts/test-cast-rules.mjs walks every branch without a database.
 
+import { heldActionNamed, type ActionHolder } from "@/lib/srd/workshop-actions";
 import { resourceName } from "@/lib/srd/class-resources";
 import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 import { castsWithHandsFull } from "@/lib/srd/feat-combat";
@@ -103,6 +104,11 @@ export function spellHeldProblem(
   // The table's workshop and pack subclasses, for their always-prepared lists.
   options: { ritual?: boolean; extras?: SubclassExtras } = {},
 ): ToolError | null {
+  // A workshop feature's action the sheet holds is its own to play, with no
+  // Spellcasting feature or list (src/lib/srd/workshop-actions.ts).
+  if (heldActionNamed(sheet as ActionHolder, spell)) {
+    return null;
+  }
   const casting = sheet.spellcasting;
   const names = namesOf(spell, facts);
   if (!casting) {
@@ -573,6 +579,27 @@ export function ritualProblem(
     return { error: `${sheet.name}'s class does not cast rituals (bards, clerics, druids and wizards do); ${facts.name} needs a slot.`, refused: "rules" };
   }
   return null;
+}
+
+// The ritual a refusal points to (no slot left, or a wizard's spell only in
+// the book), when the spell is one this caster could cast as a ritual right
+// now: the same two checks a ritual cast is put through (ritualProblem and
+// spellHeldProblem's ritual hold). Without it a storyteller told a player
+// with Detect Magic and no slot left that the spell was out of reach
+// (issue 1476).
+export function ritualInsteadLine(
+  sheet: Caster,
+  spell: string,
+  facts: SpellFacts | null,
+  extras?: SubclassExtras,
+): string | null {
+  if (!facts?.ritual || facts.level < 1) {
+    return null;
+  }
+  if (ritualProblem(sheet, spell, facts) || spellHeldProblem(sheet, spell, facts, { ritual: true, extras })) {
+    return null;
+  }
+  return `${facts.name} is a ritual ${sheet.name} can cast as one now: no slot, ten minutes longer. Offer the player that; if they take it, send ritual true.`;
 }
 
 // ---- the turn ----

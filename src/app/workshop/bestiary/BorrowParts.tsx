@@ -23,6 +23,7 @@ const KIND_KEYS: Record<BorrowPart["kind"], string> = {
   trait: "Trait",
   spellcasting: "Spells",
   regeneration: "Regeneration",
+  regional: "Regional effects",
 };
 
 function statsOf(entry: { source: string; name: string; data: Record<string, unknown> }): EnemyStats {

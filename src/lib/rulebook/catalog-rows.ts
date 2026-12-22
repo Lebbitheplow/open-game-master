@@ -1,7 +1,7 @@
 import bookJson from "@/lib/rulebook/srd-5.1.json";
 import type { RulebookData, RulebookPage } from "@/lib/rulebook/types";
 import { bundledSpellFacts } from "@/lib/srd/spell-facts";
-import { searchNamed } from "@/lib/language/text-logic";
+import { searchNamed, textKey } from "@/lib/language/text-logic";
 
 // The bundled book's spells and magic items as catalog rows, in the shape
 // the content pack serves them (src/lib/content/index.ts): what the
@@ -170,15 +170,51 @@ function racePageFor(raceName: string): RulebookPage | null {
 // page that is the race ("Dwarf") or holds it as a subrace ("## Hill
 // Dwarf"), every "***Darkvision***. You can see..." paragraph on it.
 export function bundledRaceTraitText(raceName: string): Map<string, string> {
-  const page = racePageFor(raceName);
+  return headedParagraphs(racePageFor(raceName)?.md ?? "");
+}
+
+// Every "***Name***. text" paragraph of a page, by its name, the first of a
+// name kept.
+function headedParagraphs(md: string): Map<string, string> {
   const out = new Map<string, string>();
-  for (const block of (page?.md ?? "").split(/\n\n+/)) {
+  for (const block of md.split(/\n\n+/)) {
     const head = /^\*\*\*([^*]+?)\*\*\*\.?\s*([\s\S]*)$/.exec(block.trim());
-    if (head) {
-      out.set(head[1].replace(/\.$/, "").trim(), head[2].trim());
+    const name = head?.[1].replace(/\.$/, "").trim();
+    if (head && name && !out.has(name)) {
+      out.set(name, head[2].trim());
     }
   }
   return out;
+}
+
+let gearText: Map<string, string> | null = null;
+
+// The equipment chapter's paragraph on a piece of gear, in the book's words
+// ("***Druidic Focus***. A druidic focus might be a sprig of mistletoe..."),
+// under the first of `names` the book heads one with; "" when it writes
+// none (a backpack is only a row of the table). The Adventuring Gear and
+// Tools pages head a paragraph per item, a pack's with its price
+// ("Explorer's Pack (10 gp)"), which the match leaves off. The ⓘ card of a
+// kit's gear reads it (src/lib/workshop/bundled-gear-rows.ts).
+export function bundledGearText(names: readonly string[]): string {
+  if (!gearText) {
+    gearText = new Map();
+    for (const page of PAGES.filter((entry) => entry.id === "adventuring-gear" || entry.id === "tools")) {
+      for (const [name, text] of headedParagraphs(page.md)) {
+        const key = textKey(name.replace(/\s*\(\d[\d,]*\s*gp\)\s*$/i, ""));
+        if (!gearText.has(key)) {
+          gearText.set(key, text);
+        }
+      }
+    }
+  }
+  for (const name of names) {
+    const text = gearText.get(textKey(name));
+    if (text) {
+      return text;
+    }
+  }
+  return "";
 }
 
 // A page whose title is not the catalog's name for it (an animated object,

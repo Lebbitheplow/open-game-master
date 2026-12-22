@@ -10,6 +10,9 @@ export type HomebrewEntryView = {
   name: string;
   data: Record<string, unknown>;
   updatedAt: string;
+  // Who saved it last, in a shared workshop (src/lib/db/workshop-coauthors.ts).
+  updatedBy?: string;
+  updatedByName?: string;
 };
 
 export const HOMEBREW_EDITOR_KINDS = [
@@ -21,6 +24,8 @@ export const HOMEBREW_EDITOR_KINDS = [
   "class",
   "archetype",
   "hazard",
+  "option_pool",
+  "enhancement",
 ] as const satisfies ReadonlyArray<HomebrewKind>;
 
 export type EditorKind = (typeof HOMEBREW_EDITOR_KINDS)[number];
@@ -34,6 +39,8 @@ export const KIND_LABELS: Record<EditorKind, string> = {
   class: "Classes",
   archetype: "Subclasses",
   hazard: "Hazards",
+  option_pool: "Option pools",
+  enhancement: "Enhancements",
 };
 
 export const KIND_SINGULAR: Record<EditorKind, string> = {
@@ -45,6 +52,8 @@ export const KIND_SINGULAR: Record<EditorKind, string> = {
   class: "class",
   archetype: "subclass",
   hazard: "hazard",
+  option_pool: "option pool",
+  enhancement: "enhancement",
 };
 
 // One sentence per kind for the empty state, saying what the engine does
@@ -54,7 +63,7 @@ export function kindBlurbT(
   t: (key: string, vars?: Record<string, string | number>) => string,
   kind: EditorKind,
 ): string {
-  return ({ "item": t("Weapons the attack roll reads, armour the AC engine wears, magic items whose effects apply while attuned."), "spell": t("Spells the cast tools resolve: the save, the damage and the condition come from the block, not from memory."), "feat": t("Feats the character builder offers beside the SRD ones."), "background": t("Backgrounds the builder offers, with the skills it grants."), "race": t("Species the builder offers, with their speed and ability bonuses."), "class": t("Classes the builder offers beside the SRD's: the hit die, saves, training and spellcasting the engines read, and features by level."), "archetype": t("Subclasses the builder offers under a class, with their features by level."), "hazard": t("Traps, poisons and diseases the hazard and afflict tools run by name: the save, the damage and what lingers come from the block.") } as Record<string, string>)[kind] ?? String(kind);
+  return ({ "item": t("Weapons the attack roll reads, armour the AC engine wears, magic items whose effects apply while attuned."), "spell": t("Spells the cast tools resolve: the save, the damage and the condition come from the block, not from memory."), "feat": t("Feats the character builder offers beside the SRD ones."), "background": t("Backgrounds the builder offers, with the skills it grants."), "race": t("Species the builder offers, with their speed and ability bonuses."), "class": t("Classes the builder offers beside the SRD's: the hit die, saves, training and spellcasting the engines read, and features by level."), "archetype": t("Subclasses the builder offers under a class, with their features by level."), "hazard": t("Traps, poisons and diseases the hazard and afflict tools run by name: the save, the damage and what lingers come from the block."), "option_pool": t("Lists of options a class or subclass teaches a number of, as the warlock learns invocations: each option's uses and effects play at the table, and its prerequisites lock it until met."), "enhancement": t("Runes, enchantments, tattoos: laid on an item a character owns, or on the character, by downtime or by the GM, adding effects, weapon magic and actions.") } as Record<string, string>)[kind] ?? String(kind);
 }
 
 // The SRD class ids a subclass can sit under, so the picker is a list rather

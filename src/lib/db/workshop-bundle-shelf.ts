@@ -7,7 +7,7 @@ import { renamePrepRefs } from "@/lib/db/prep-refs";
 import { createHomebrew, isPublishedGearName, listHomebrew, updateHomebrew, type HomebrewEntry } from "@/lib/db/homebrew";
 import { spellFactsFor } from "@/lib/characters/catalog";
 import { matchGear } from "@/lib/srd/adventuring-gear";
-import { createHomebrewMonster, listHomebrewMonsters, type HomebrewMonster } from "@/lib/bestiary/homebrew-monsters";
+import { createHomebrewMonster, findHomebrewMonster, listHomebrewMonsters, type HomebrewMonster } from "@/lib/bestiary/homebrew-monsters";
 import { draftFromData } from "@/lib/bestiary/monster-draft";
 import { resolveMonster } from "@/lib/bestiary";
 import type { SettingRef } from "@/lib/worlds/preset";
@@ -17,6 +17,7 @@ import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
 import { textKey } from "@/lib/language/text-logic";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
+import { isPrivateProvenance, provenanceOf, readProvenance } from "@/lib/provenance/provenance-logic";
 
 // A workshop bundle's share of its author's shelf (hand-built monsters, and
 // items, spells and options), both ways (docs/workshop-rulebook-audit-
@@ -46,6 +47,11 @@ export type ShelfReport = {
   unused: string[];
   // Monster names the workshop's Cast or fights use that answer to nothing.
   missing: string[];
+  // What went in that was brought in with no known licence, which makes the
+  // bundle its owner's own, and what a model wrote part of
+  // (src/lib/provenance/provenance-logic.ts).
+  private: string[];
+  drafted: string[];
 };
 
 export const PORTABLE_REF = "homebrew:@";
@@ -84,13 +90,35 @@ export function portableClassRef(classId: string, byId: Map<string, HomebrewEntr
 // rather than by this server's ids. A tagged spell lost its class on the way
 // and fell off that class's list.
 export function portableEntryData(entry: Pick<HomebrewEntry, "kind" | "data">, byId: Map<string, HomebrewEntry>): Record<string, unknown> {
+  // The option pools a class or a subclass teaches, by name
+  // (src/lib/srd/workshop-pools.ts).
+  const pools =
+    (entry.kind === "class" || entry.kind === "archetype") && Array.isArray(entry.data.pools)
+      ? {
+          pools: entry.data.pools.map((grant) => {
+            const pool = byId.get(String((grant as { pool?: unknown })?.pool ?? ""));
+            return pool?.kind === "option_pool" ? { ...(grant as Record<string, unknown>), pool: `${PORTABLE_REF}option_pool:${pool.name}` } : grant;
+          }),
+        }
+      : {};
   if (entry.kind === "archetype" && typeof entry.data.classSlug === "string") {
-    return { ...entry.data, classSlug: portableClassRef(entry.data.classSlug, byId) };
+    return { ...entry.data, ...pools, classSlug: portableClassRef(entry.data.classSlug, byId) };
+  }
+  if (entry.kind === "class") {
+    return { ...entry.data, ...pools };
   }
   if (entry.kind === "spell" && Array.isArray(entry.data.classes)) {
     return { ...entry.data, classes: entry.data.classes.map((classId) => portableClassRef(String(classId ?? ""), byId)) };
   }
   return entry.data;
+}
+
+// The option pools a class or a subclass of `shelf` teaches: kept with it,
+// since its picks are theirs.
+export function poolsTaughtBy(shelf: HomebrewEntry[], entry: HomebrewEntry): HomebrewEntry[] {
+  if ((entry.kind !== "class" && entry.kind !== "archetype") || !Array.isArray(entry.data.pools)) return [];
+  const ids = new Set(entry.data.pools.map((grant) => String((grant as { pool?: unknown })?.pool ?? "")));
+  return shelf.filter((other) => other.kind === "option_pool" && ids.has(other.id));
 }
 
 // The spells of `shelf` tagged with a workshop class: kept with it, since
@@ -215,6 +243,7 @@ export function shelfForBundle(input: {
     // has the choice to make on the other side.
     const parent = entry.kind === "archetype" ? String(entry.data.classSlug ?? "") : "";
     if (isWorkshopClassId(parent)) keep(homebrew.find((other) => other.kind === "class" && workshopClassId(other.id) === parent));
+    for (const pool of poolsTaughtBy(homebrew, entry)) keep(pool);
     if (entry.kind === "class") {
       for (const subclass of homebrew.filter((other) => other.kind === "archetype" && String(other.data.classSlug ?? "") === workshopClassId(entry.id))) keep(subclass);
       for (const spell of spellsTaggedWith(homebrew, entry)) keep(spell);
@@ -242,6 +271,14 @@ export function shelfForBundle(input: {
       // Monsters by the name the rows use, as they always were; the rest
       // say what kind of thing they are.
       missing: [...missingMonsters, ...missingSpells.map((name) => label("spell", name)), ...missingItems.map((name) => label("item", name))],
+      private: [
+        ...keepMonsters.filter((monster) => isPrivateProvenance(monster.provenance)).map((monster) => monster.draft.name),
+        ...keepHomebrew.filter((entry) => isPrivateProvenance(provenanceOf(entry.data))).map((entry) => entry.name),
+      ],
+      drafted: [
+        ...keepMonsters.filter((monster) => monster.provenance?.ai).map((monster) => monster.draft.name),
+        ...keepHomebrew.filter((entry) => provenanceOf(entry.data)?.ai).map((entry) => entry.name),
+      ],
     },
   };
 }
@@ -265,6 +302,9 @@ const comparable = (kind: HomebrewEntry["kind"], name: string, data: Record<stri
   const normalized = normalizeHomebrewData(kind, data, name);
   const rest = withoutAdjust({ ...("error" in normalized ? data : normalized.data) });
   delete rest.copiedFrom;
+  // Nor where it came from: the same rules arriving from another shelf are
+  // the importer's own entry.
+  delete rest.provenance;
   // A species' faces are pictures, not rules, and land as new files with new
   // paths: the same species arriving again is the importer's own.
   delete rest.pictures;
@@ -295,7 +335,8 @@ export function freeName(taken: Set<string>, name: string, bundleName: string, m
 // and names it as it is called here: spells before the subclasses, items and
 // monsters that cast them, items before the backgrounds that hand them out,
 // classes before their subclasses.
-const ARRIVAL_ORDER: HomebrewEntry["kind"][] = ["spell", "item", "feat", "race", "background", "hazard", "class", "archetype"];
+// Option pools before the classes and subclasses that teach them.
+const ARRIVAL_ORDER: HomebrewEntry["kind"][] = ["spell", "item", "feat", "race", "background", "hazard", "option_pool", "class", "archetype"];
 
 export type ShelfLanding = ShelfArrival & {
   entryFor: (kind: string, name: string) => string | null;
@@ -339,6 +380,21 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
     return id ? workshopClassId(id) : null;
   };
   const isClassRef = (value: unknown) => typeof value === "string" && value.toLowerCase().startsWith(`${PORTABLE_REF}class:`);
+  // A class's or a subclass's pools, written by name, to their ids here: one
+  // that landed from this bundle, else the importer's own of that name; a
+  // grant whose pool is neither is dropped rather than left pointing nowhere.
+  const poolPrefix = `${PORTABLE_REF}option_pool:`;
+  const withPoolsHere = (data: Record<string, unknown>): Record<string, unknown> => {
+    if (!Array.isArray(data.pools)) return data;
+    const pools = data.pools.flatMap((grant) => {
+      const ref = String((grant as { pool?: unknown })?.pool ?? "");
+      if (!ref.toLowerCase().startsWith(poolPrefix.toLowerCase())) return [grant];
+      const name = ref.slice(poolPrefix.length);
+      const id = ids.get(`option_pool:${textKey(name)}`) ?? byKey.get(`option_pool:${textKey(name)}`)?.id;
+      return id ? [{ ...(grant as Record<string, unknown>), pool: id }] : [];
+    });
+    return { ...data, pools };
+  };
   // Spells land before the classes they are tagged with: the ones still
   // naming a class by name are pointed at it once it has landed.
   const taggedLater: Array<{ id: string; userId: string; data: Record<string, unknown>; name: string }> = [];
@@ -349,11 +405,11 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
       arrival.kind === "spell" && Array.isArray(arrival.data.classes)
         ? { ...arrival.data, classes: arrival.data.classes.map((classId) => (isClassRef(classId) ? (classHere(String(classId)) ?? classId) : classId)) }
         : arrival.data;
-    const withParent = parentId ? { ...withClasses, classSlug: workshopClassId(parentId) } : withClasses;
+    const withParent = withPoolsHere(parentId ? { ...withClasses, classSlug: workshopClassId(parentId) } : withClasses);
     const entry = { ...arrival, data: renameHomebrewDataRefs(arrival.kind, withParent, asHere).data };
     // A species' spells are named from the importer's own catalog, as a save
     // names them (issue #833): its homebrew spells arrived first.
-    const normalized = normalizeHomebrewForSave(entry.kind, entry.data, entry.name, (spell) => spellFactsFor(spell, [userId]));
+    const normalized = normalizeHomebrewForSave(entry.kind, entry.data, entry.name, (spell) => spellFactsFor(spell, [userId]), (name) => findHomebrewMonster(userId, name)?.draft.name ?? name);
     if ("error" in normalized) {
       // Said, not dropped in silence: the importer learns what to fix.
       refused.push(`${label(entry.kind, entry.name)} did not come: ${normalized.error}`);
@@ -409,7 +465,7 @@ export function writeShelfArrivals(userId: string, workshopId: string, bundle: W
       renames.set(`monster:${textKey(monster.name)}`, name);
       renamed.push(`${label("monster", monster.name)} is "${name}" here: your own ${monster.name} has other rules.`);
     }
-    ids.set(`monster:${textKey(monster.name)}`, createHomebrewMonster(userId, { ...draft, name }, monster.desc).id);
+    ids.set(`monster:${textKey(monster.name)}`, createHomebrewMonster(userId, { ...draft, name }, monster.desc, {}, readProvenance(monster.provenance)).id);
     monsterNames.add(textKey(name));
     copied += 1;
   }

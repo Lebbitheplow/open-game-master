@@ -8,6 +8,7 @@ import { preloadable } from "@/lib/preloadable";
 // panel already here and draws it at once (src/lib/preloadable.tsx).
 
 export const panels = {
+  CodexPanel: preloadable(() => import("@/app/campaigns/[campaignId]/CodexPanel").then((module) => module.CodexPanel)),
   FactionsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/FactionsPanel").then((module) => module.FactionsPanel)),
   MarketPanel: preloadable(() => import("@/app/campaigns/[campaignId]/MarketPanel").then((module) => module.MarketPanel)),
   DmConsolePanel: preloadable(() => import("@/app/campaigns/[campaignId]/DmConsolePanel").then((module) => module.DmConsolePanel)),
@@ -31,7 +32,12 @@ export const panels = {
   SessionSettings: preloadable(() => import("@/app/campaigns/[campaignId]/SessionSettings").then((module) => module.SessionSettings)),
   SideChatPanel: preloadable(() => import("@/app/campaigns/[campaignId]/SideChatPanel").then((module) => module.SideChatPanel)),
   StoryPanel: preloadable(() => import("@/app/campaigns/[campaignId]/StoryPanel").then((module) => module.StoryPanel)),
+  SessionsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/SessionsPanel").then((module) => module.SessionsPanel)),
   QuestsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/QuestsPanel").then((module) => module.QuestsPanel)),
+  StoryCluesPanel: preloadable(() => import("@/app/campaigns/[campaignId]/StoryCluesPanel").then((module) => module.StoryCluesPanel)),
+  StoryClocksPanel: preloadable(() => import("@/app/campaigns/[campaignId]/StoryClocksPanel").then((module) => module.StoryClocksPanel)),
+  WorldNewsPanel: preloadable(() => import("@/app/campaigns/[campaignId]/WorldNewsPanel").then((module) => module.WorldNewsPanel)),
+  TranscriptPanel: preloadable(() => import("@/app/campaigns/[campaignId]/TranscriptPanel").then((module) => module.TranscriptPanel)),
   TimelinePanel: preloadable(() => import("@/app/campaigns/[campaignId]/TimelinePanel").then((module) => module.TimelinePanel)),
   // The campaign's world, the workshop's WorldForge at the table (World tab).
   WorldForgePanel: preloadable(() => import("@/app/workshop/world/WorldForgePanel").then((module) => module.WorldForgePanel)),

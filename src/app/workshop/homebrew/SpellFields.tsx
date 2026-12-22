@@ -23,6 +23,7 @@ import { bundledSpellNames, materialCostFrom } from "@/lib/srd/spell-facts";
 import { useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { BalanceReadout } from "@/app/workshop/homebrew/BalanceReadout";
 
 // The spell form. The description is the part the engine reads its damage
 // out of, the same way it reads the SRD's, unless the block underneath says
@@ -192,6 +193,7 @@ export function SpellFields({
           <p key={conflict} className="text-amber-300">{conflict}</p>
         ))}
       </div>
+      <BalanceReadout kind="spell" name="" data={data} />
 
       <SpellMechFields data={data} onChange={onChange} />
     </div>

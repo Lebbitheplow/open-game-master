@@ -66,6 +66,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // whole map (an AI table's lead holds the story's secrets, not this
   // route). It used to reach every seat with each hidden value in full.
   attributes_updated: { kind: "dm", right: "fullMap" },
+  // A session recap's Discord post moved (posted, waiting, refused): only
+  // the number rides it, for the post box in the recap of whoever runs the
+  // story, the seats that may post (src/lib/discord/recap-post.ts).
+  session_recap_discord: { kind: "dm", right: "secretStory" },
 
   // ---- the whole table ----
   // Narration and the transcript.
@@ -136,6 +140,12 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   facts_updated: TABLE,
   quests_updated: TABLE,
   lore_updated: TABLE,
+  // The GM pinned or hid a codex entry (src/lib/codex): carries nothing, so
+  // each seat asks for its own view.
+  codex_updated: TABLE,
+  // A rename everywhere rewrote the record (src/lib/codex/rename.ts): carries
+  // nothing, and every seat reads its snapshot again.
+  names_rewritten: TABLE,
   // The party's Atlas changed (src/lib/db/party-atlas.ts): sent only when
   // what players see did, and carrying nothing, so each seat asks for its
   // own view.
@@ -154,11 +164,37 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // the workshop's tools to refetch. Only the kinds travel, and only to DM
   // seats, like world_updated.
   records_changed: { kind: "dm", right: "secretStory" },
+  // The GM's clues and progress clocks (src/lib/dm/story-progress.ts):
+  // contentless pings for the panels that show them, and the notice that a
+  // clock filled, whose sentence is a spoiler until it happens. A clue the
+  // party is given reaches them as a chronicle line, not through these.
+  story_clues_updated: { kind: "dm", right: "secretStory" },
+  story_clocks_updated: { kind: "dm", right: "secretStory" },
+  story_clock_filled: { kind: "dm", right: "secretStory" },
+  // Who holds which entry of a shared workshop open in an editor
+  // (src/lib/workshop/editing-claims.ts): a name and a record id, for the
+  // workshop's editors alone, like records_changed.
+  editing_changed: { kind: "dm", right: "secretStory" },
+  // A campaign's proposals from a session that ended are ready to review
+  // (src/lib/dm/session-proposals.ts). Only the count travels, to the seats
+  // that curate the world, as world_updated does.
+  world_proposals_ready: { kind: "dm", right: "secretStory" },
   pins_updated: TABLE,
   npc_updated: TABLE,
-  location_updated: TABLE,
+  // A place's row. Every seat is sent the places the players' map shows; one
+  // the GM keeps hidden until the party gets there, and its parts, go to the
+  // seats holding the story's secrets alone (table-delivery.ts keptPlaceOf).
+  // A dozen sites publish a place, and the lair used to reach every player's
+  // device by name from any of them that did not ask.
+  location_updated: SEAT,
+  // The living world (src/lib/world/place-changes.ts, news.ts): contentless
+  // pings. Each seat refetches its own scoped view, so a place razed in
+  // secret or news the party has not heard never rides the stream.
+  places_updated: TABLE,
+  news_updated: TABLE,
   location_removed: TABLE,
-  location_map_ready: TABLE,
+  // The map painted for a place: kept with the place while it is hidden.
+  location_map_ready: SEAT,
   calendar_updated: TABLE,
   schedule_updated: TABLE,
   clock_changed: TABLE,
@@ -170,6 +206,9 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   side_activity: TABLE,
   ask_activity: TABLE,
   transcript_updated: TABLE,
+  // A session being brought in moved on (src/lib/session-upload/job.ts):
+  // its id, status and stage, no words of it; the GM's list reads the rest.
+  session_upload: TABLE,
   // The director's arm is published already redacted.
   director_armed: TABLE,
   // Members and seats.
@@ -198,6 +237,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // A session ended and the next one started (issue 586): every seat leaves
   // play together and comes back together.
   session_ended: TABLE,
+  // A session recap's state and its progress in words: no recap text rides
+  // the stream (each seat reads its own through the route).
+  session_recap_updated: TABLE,
+  session_recap_progress: TABLE,
   session_started: TABLE,
   // Media and sound.
   image_ready: TABLE,

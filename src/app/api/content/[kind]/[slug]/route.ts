@@ -6,7 +6,8 @@ import { publicationCatalog } from "@/lib/content/publication-catalogs";
 import { bookLocaleOf as readerLocaleOf } from "@/lib/request-locale";
 import { bookLocaleOf } from "@/lib/rulebook/book";
 import { bundledItemRows, bundledSpellRows } from "@/lib/rulebook/catalog-rows";
-import { bundledGearRow } from "@/lib/workshop/bundled-gear-rows";
+import { bundledGearRow, bundledGearRowNamed } from "@/lib/workshop/bundled-gear-rows";
+import { kitGearCard } from "@/lib/srd/kit-gear-card";
 import { hazardCatalog } from "@/lib/workshop/hazard-catalog";
 import { bundledClassRows } from "@/lib/workshop/class-catalog";
 import { bundledArchetypeRows, bundledBackgroundRows, bundledRaceRows } from "@/lib/workshop/catalog-mechanics";
@@ -102,5 +103,26 @@ export async function GET(
     return Response.json({ entry: homebrewKind === "item" && french ? localizeItemEntryFr(bundled as { name: string; source?: "srd"; data?: unknown }) : await inReadersWords(bundled) });
   }
   const brewed = homebrewKind ? findHomebrewBySlug(scope.userIds, homebrewKind, decoded) : null;
-  return brewed ? asEntry(brewed) : Response.json({ error: "Not found." }, { status: 404 });
+  if (brewed) {
+    return asEntry(brewed);
+  }
+  // A carried item's chip asks by the slug of the name on the sheet. A kit
+  // writes the book's words ("Druidic Focus", "Oil (flask)"), which the pack
+  // files under other names or not at all, and a background's keepsake
+  // ("Favor of an admirer") no table lists: the bundled gear row, with the
+  // book's paragraph, or the kit's own card answers (issue 1480). A row the
+  // book neither prices, weighs nor describes (a priest's pack's vestments)
+  // gives way to the kit's card, which at least says where it came from.
+  const carried = kind === "items" && !decoded.includes(":");
+  const gearRow = carried ? bundledGearRowNamed(decoded) : null;
+  const kitGear = !carried
+    ? null
+    : gearRow && (gearRow.cost || gearRow.weight || gearRow.data.desc)
+      ? gearRow
+      : (kitGearCard(decoded) ?? gearRow);
+  // `fallback`: the card puts the pack's own rows for the name (a translated
+  // reading among them) before this one, which only fills what they lack.
+  return kitGear
+    ? Response.json({ entry: homebrewKind === "item" && french ? localizeItemEntryFr(kitGear) : await inReadersWords(kitGear), fallback: true })
+    : Response.json({ error: "Not found." }, { status: 404 });
 }

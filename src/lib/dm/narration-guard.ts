@@ -4,12 +4,14 @@ import { buildLinePrompt } from "@/lib/dm/safety-logic";
 import { lineViolations } from "@/lib/dm/safety-lines-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
+import { getLatestEndedEncounter } from "@/lib/db/encounters";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { requestDmMessage } from "@/lib/dm/model";
 import { extractStoryText } from "@/lib/story-prompt";
 import { stripToolText } from "@/lib/dm/tool-text";
 import {
   buildCorrectionPrompt,
+  fightStartOwed,
   guardOutcomes,
   ruleClaims,
   type Contradiction,
@@ -17,7 +19,10 @@ import {
 } from "@/lib/dm/engine-boundary";
 import { claimKindsFor, englishOwnTurn, withoutSentences, type ClaimKind, type NarrationClaim, type PartRead, type RitualReadingHint } from "@/lib/dm/claims-logic";
 import { hasQuotedLine, type SpokenLine } from "@/lib/dm/speech";
-import { guardGate, liveStateFor, readClaims, turnOverFor } from "@/lib/dm/claims";
+import { castInWords } from "@/lib/dm/cast-words-logic";
+import { contentName } from "@/lib/content/names";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { guardGate, liveStateFor, readClaims, readMissedDeeds, turnOverFor } from "@/lib/dm/claims";
 import { exchangeWords } from "@/lib/dm/story-moves";
 import type { GuardKind, GuardOutcome, GuardReport } from "@/lib/narrator-quality";
 
@@ -56,6 +61,14 @@ export function guardKinds(
   });
 }
 
+// Whether a fight closed while this turn ran: the one that ended last, by
+// when its row was closed (encounter-tools.ts handleEndEncounter reads it the
+// same way).
+function foughtThisTurn(campaignId: string, turn: Pick<DmTurn, "createdAt">): boolean {
+  const ended = getLatestEndedEncounter(campaignId);
+  return Boolean(ended && ended.updatedAt >= turn.createdAt);
+}
+
 // What the narration contradicts, who speaks its quoted lines, and whose
 // waiting turn it hands on (claims.ts turnOverFor): the claims already read
 // with each part (the turn loop reads every reply it keeps), plus one read
@@ -75,7 +88,13 @@ async function readNarration(
   // While a fight runs, whether the narration that stands ends it or takes a
   // foe out of it, guard or no guard: the turn carries out what it told when
   // no call was left to make it (issue 1316, src/lib/dm/fight-told.ts).
-  const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : [];
+  // Out of one, whether it starts a fight the turn could no longer start
+  // (engine-boundary.ts fightStartOwed): the next turn's GM reads a note.
+  // Never of a turn whose own fight is over: its blows were told while it
+  // ran, in passages read then for the fight's kinds, so each was read a
+  // second time here, and "the goblin lunges at him" left a note to start
+  // the fight the party had just won.
+  const fightKinds: ClaimKind[] = outcomes.liveFight ? ["fight_end", "flees"] : !foughtThisTurn(campaign.id, turn) && fightStartOwed(turn.conversation) ? ["fight_start"] : [];
   const asked: ClaimKind[] = [...kinds, ...fightKinds, ...(waiting ? (["turn_over"] as const) : [])];
   const wanted = (part: string): ClaimKind[] => (hasQuotedLine(part) ? [...asked, "speaker"] : asked);
   // A part read before this turn's outcomes gave the guard more to check (an
@@ -90,18 +109,27 @@ async function readNarration(
   // A reading that failed, here or when the part was read in the loop,
   // checked nothing: with kinds to rule on, the guard says so (issue #460).
   let failedRead = parts.some((part) => covered(part)?.unread);
+  const words = exchangeWords(campaign.id, sheets, turn.createdAt);
+  const readKinds = [...new Set(unread.flatMap(wanted))];
+  let readFailed = false;
   const read = await readClaims(campaign, {
     label: `turn ${turn.id}`,
     text: unread.join("\n\n"),
-    kinds: [...new Set(unread.flatMap(wanted))],
+    kinds: readKinds,
     outcomes,
     sheets,
     onUnread: () => {
+      readFailed = true;
       failedRead = true;
     },
-    words: exchangeWords(campaign.id, sheets, turn.createdAt),
+    words,
     ritual,
   });
+  // A deed the wide read missed where a faction's member is named, as the
+  // loop's reads do (claims.ts readMissedDeeds).
+  if (!readFailed) {
+    read.push(...(await readMissedDeeds(campaign, sheets, { label: `turn ${turn.id}`, text: unread.join("\n\n"), kinds: readKinds, claims: read, outcomes, words })));
+  }
   // Words that tell the waiting character the turn is theirs ("It is your
   // turn.") hand nothing on and stay in the story (claims-logic.ts
   // englishOwnTurn).
@@ -122,11 +150,21 @@ async function readNarration(
     // A deed is no contradiction: the turn notes the ones nothing recorded
     // (src/lib/dm/deed-claims.ts).
     deeds: claims.flatMap((claim) => (claim.kind === "deed" ? [claim] : [])),
-    fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" ? [claim] : [])),
+    fight: claims.flatMap((claim) => (claim.kind === "fight_end" || claim.kind === "flees" || (claim.kind === "fight_start" && fightKinds.includes("fight_start")) ? [claim] : [])),
     // And the romantic moves and kindnesses (src/lib/dm/story-moves-settle.ts).
     bonds: claims.flatMap((claim) => (claim.kind === "bond" ? [claim] : [])),
     unread: failedRead && kinds.length > 0,
   };
+}
+
+// Whether a cast the reader filed is told in no word of casting, nor of the
+// spell's own name in English or as the table's language prints it
+// (cast-words-logic.ts): such a passage casts nothing, for the storyteller's
+// narration and for an agent program's (agent-turn.ts).
+export function castUntold(campaign: Campaign, entry: Contradiction): boolean {
+  const named = entry.cast?.spell ?? "";
+  const language = campaign.gameSettings.tableLanguage;
+  return entry.kind === "spell" && castInWords(entry.clause, named, language, named ? contentName("spells", named, localeOfTableLanguage(language)) : "") === false;
 }
 
 // A false handoff must not be persisted even when it was all the model
@@ -163,7 +201,7 @@ function kindsOf(contradictions: readonly Contradiction[], crossed: readonly str
 }
 
 type DeedClaim = Extract<NarrationClaim, { kind: "deed" }>;
-type FightClaim = Extract<NarrationClaim, { kind: "fight_end" | "flees" }>;
+type FightClaim = Extract<NarrationClaim, { kind: "fight_start" | "fight_end" | "flees" }>;
 type BondClaim = Extract<NarrationClaim, { kind: "bond" }>;
 
 // When the rewrite cannot be used, the sentences that contradict the results
@@ -233,6 +271,14 @@ export async function enforceEngineBoundary(
   const contradictions: Contradiction[] = [];
   for (const entry of read.contradictions) {
     const cast = entry.kind === "spell" && entry.cast && castSlotless ? await castSlotless(entry.cast) : null;
+    // A passage with no word of casting casts nothing the player did not ask
+    // for, whatever the reader filed for it (cast-words-logic.ts): rewritten
+    // or cut, it took a found heirloom out of the story. A spell the player
+    // asked for is cast above however the prose tells it.
+    if (!cast && castUntold(campaign, entry)) {
+      console.warn(`[engine-boundary] turn ${turn.id}: a cast read in words of no casting, left standing (${entry.detail})`);
+      continue;
+    }
     if (!cast || !entry.cast) {
       contradictions.push(entry);
       continue;

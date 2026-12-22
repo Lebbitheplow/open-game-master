@@ -776,7 +776,7 @@ export function resolveSpendEffect(ctx: SpendContext, spec: SpendDoes): Resoluti
           return reachRefusal;
         }
         const rolled = rollOwnDice(campaign, sheet, healingParts(ctx.spend.name, healedTarget(sheet, ally)), formula(ctx, does.formula), { turn: ctx.turn }).total;
-        const gained = regainHitPoints(campaign, ctx.turnId, ally, rolled, `${ctx.spend.name} (${sheet.name})`);
+        const gained = regainHitPoints(campaign, ctx.turnId, ally, rolled, `${ctx.spend.name} (${sheet.name})`, sheet.id);
         return { result: { healed: `${ally.name} regains ${gained} hit points (${rolled} rolled).` } };
       }
       if (wanted !== "burn") {

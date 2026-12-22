@@ -286,7 +286,7 @@ export function guardianSpiritHeal(campaign: Campaign, turnId: string | null, dr
     if (map && point && !standsWithin(map, summon.id, point, AURA_FEET)) {
       continue;
     }
-    const gained = regainHitPoints(campaign, turnId, summon, amount, `Guardian Spirit (${druid.name})`);
+    const gained = regainHitPoints(campaign, turnId, summon, amount, `Guardian Spirit (${druid.name})`, druid.id);
     if (gained > 0) {
       lines.push(`${summon.name} regains ${gained} hit points in ${druid.name}'s spirit aura (Guardian Spirit).`);
     }
@@ -310,7 +310,7 @@ export function unicornHealing(campaign: Campaign, turnId: string | null, druid:
     if (now.currentHp >= now.maxHp) {
       continue;
     }
-    const gained = regainHitPoints(campaign, turnId, now, amount, `Spirit Totem: Unicorn (${druid.name})`);
+    const gained = regainHitPoints(campaign, turnId, now, amount, `Spirit Totem: Unicorn (${druid.name})`, druid.id);
     if (gained > 0) {
       lines.push(`${now.name} regains ${gained} hit points from the unicorn spirit.`);
     }

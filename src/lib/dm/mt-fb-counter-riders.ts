@@ -78,7 +78,7 @@ function rallyingCry(ride: CounterRide, sheet: CharacterSheet): Record<string, u
     .filter((ally) => !encounter || withinFeet(encounter.id, sheet.id, ally.id, 60))
     .sort((a, b) => Number(b.id === ride.args.targetCharacterId) - Number(a.id === ride.args.targetCharacterId) || missing(b) - missing(a))
     .slice(0, 3);
-  const lines = allies.map((ally) => `${ally.name} regains ${regainHitPoints(ride.campaign, ride.turnId || null, ally, amount, `Rallying Cry (${sheet.name})`)} hit points.`);
+  const lines = allies.map((ally) => `${ally.name} regains ${regainHitPoints(ride.campaign, ride.turnId || null, ally, amount, `Rallying Cry (${sheet.name})`, sheet.id)} hit points.`);
   return { rallyingCry: lines.length ? lines : `No wounded ally stands within 60 feet of ${sheet.name}.` };
 }
 

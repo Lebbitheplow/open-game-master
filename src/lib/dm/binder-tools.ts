@@ -12,6 +12,8 @@ import type { WorldLoreEntry } from "@/lib/dm/world-lore-logic";
 import { badArguments, noneNamed, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { fittedText } from "@/lib/dm/fitted-text";
+import { worldView } from "@/lib/db/world-forge";
+import { handoutWords, worldHandoutOf } from "@/lib/book/card-logic";
 
 // The binder's tools (docs/vtt-parity-implementation-plan.md sections 5.2
 // and 5.7): put a handout in front of the table and take it away again,
@@ -97,6 +99,10 @@ export const binderTools: ToolDef[] = [
 // "category: title"); the binder's Show this now button sends its id.
 const handoutSchema = z.object({
   lore: z.string().trim().min(1).optional(),
+  // A WorldForge entry by its ref ("npc:<id>"), sent by the entry's own
+  // Show this now at a table. Not in the model's schema: the model shows
+  // lore by its title.
+  world: z.string().trim().min(1).max(100).optional(),
   imagePath: z.string().trim().optional(),
   caption: fittedText(200).optional(),
 });
@@ -127,6 +133,9 @@ export function handleShowHandout(campaign: Campaign, turn: DmTurn | null, rawAr
     return badArguments("Invalid arguments: show_handout needs lore: the lore entry's title.", error, rawArguments);
   }
   const human = turn?.actor === "human_dm";
+  if (args.world) {
+    return showWorldEntry(campaign.id, args.world, args.caption, human);
+  }
   const entry = loreEntryFor(campaign.id, args);
   if (entry) {
     if ("error" in entry) {
@@ -162,6 +171,37 @@ export function handleShowHandout(campaign: Campaign, turn: DmTurn | null, rawAr
     return { ok: true, shown: handout.title, handoutId: handout.id };
   }
   return { error: "show_handout needs lore: the lore entry's title.", retry: true };
+}
+
+// A WorldForge entry handed to the table: its words are built here from the
+// entry, as its printed Handout builds them (card-logic.ts worldHandoutOf),
+// so the hidden truth, the notes, the secrets, the links and the fields the
+// author keeps never reach a player, whatever the page that asked holds. An
+// entry for the GM's eyes alone is refused, and a draft too unless a person
+// shows it, as with lore.
+function showWorldEntry(campaignId: string, ref: string, caption: string | undefined, human: boolean): ToolResult {
+  const world = worldView(campaignId);
+  const entity = world.entities.find((candidate) => candidate.ref === ref);
+  if (!entity) {
+    return { error: "No entry of this world has that ref.", retry: true };
+  }
+  if (entity.entry.canon !== "canon" && !human) {
+    return { error: "That entry is not canon yet; it cannot be shown to the table.", retry: true };
+  }
+  const verdict = worldHandoutOf(world.doc, entity);
+  if ("refused" in verdict) {
+    return { error: verdict.refused, retry: true };
+  }
+  const image = entity.portrait && isUploadedImagePath(entity.portrait) ? entity.portrait : "";
+  const handout = publishHandout(campaignId, {
+    ...(image ? { imagePath: image } : {}),
+    title: entity.name,
+    body: handoutWords(verdict.card),
+    ...(caption ? { caption } : {}),
+    style: "parchment",
+    audience: null,
+  });
+  return { ok: true, shown: entity.name, handoutId: handout.id };
 }
 
 export function handleDismissHandout(campaign: Campaign, rawArguments: string): Record<string, unknown> {
@@ -219,6 +259,8 @@ export function handleSetQuest(campaign: Campaign, rawArguments: string): ToolRe
   // restatement of a quest that has its steps: they stand as they were.
   const garbled = garbledObjectives(args.objectives);
   const unread = (quest: Quest) => garbled && quest.objectives.length > 0;
+  // A quest marked done reads with its steps done wherever it is read
+  // (db/quests.ts mapQuest), so nothing is ticked here.
   const update = (quest: Quest, retitle: boolean) =>
     editQuest(quest.id, {
       ...(args.title && retitle ? { title: args.title } : {}),

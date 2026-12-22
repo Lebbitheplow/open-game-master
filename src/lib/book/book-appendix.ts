@@ -164,7 +164,8 @@ export function writeTables(w: Writer, book: AdventureBook, locale: Locale): voi
   }
 }
 
-function statBlock(w: Writer, block: BookStatBlock): void {
+// Also the printed card's (card-pdf.ts): one creature on one page.
+export function statBlock(w: Writer, block: BookStatBlock): void {
   w.flow.box({ fill: STAT_FILL, pad: 7, rule: [0.6, 0.18, 0.1], ruleWidth: 2.6 }, () => {
     w.flow.advance(3);
     w.flow.text([span(block.name, "displayBold", 13, RED)], 15.5, { align: "left", keep: 1 });

@@ -1,11 +1,12 @@
 "use client";
 
-import { Download, Loader2, Trash2 } from "lucide-react";
+import { Download, Info, Loader2, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { UnofficialPackNotice } from "@/components/UnofficialPackNotice";
 import { genreName } from "@/lib/worlds/plugin-filter";
-import type { RegistryEntry, WorldPackSummary } from "@/lib/worlds/types";
+import type { RegistryBundle, RegistryEntry, WorldPackSummary } from "@/lib/worlds/types";
+import { PluginFacts, PluginTags } from "./PluginDetailSheet";
 import { PluginThumb } from "./PluginThumb";
 import { useT } from "@/lib/locale";
 
@@ -32,14 +33,28 @@ function GenreLine({ genre, edition }: { genre: string; edition?: string }) {
   );
 }
 
+// The Details button every registry card carries: the whole entry in a
+// sheet, read before installing (PluginDetailSheet.tsx).
+function DetailsButton({ name, onDetails }: { name: string; onDetails: () => void }) {
+  const t = useT();
+  return (
+    <button type="button" onClick={onDetails} aria-label={t("Details of {name}", { name })} className={cn(ui.btnSmall, "min-h-10 text-xs")} data-testid="plugin-details">
+      <Info className="size-3.5" aria-hidden="true" />
+      {t("Details")}
+    </button>
+  );
+}
+
 export function AvailablePluginCard({
   entry,
   busy,
   onInstall,
+  onDetails,
 }: {
   entry: RegistryEntry;
   busy: boolean;
   onInstall: () => void;
+  onDetails?: () => void;
 }) {
   const t = useT();
   return (
@@ -51,12 +66,51 @@ export function AvailablePluginCard({
       </div>
       <GenreLine genre={entry.baseGenre} edition={entry.edition} />
       <p className="text-xs text-stone-400">{entry.blurb}</p>
+      {onDetails ? <PluginFacts entry={entry} /> : null}
+      {onDetails ? <PluginTags tags={entry.tags} /> : null}
       <UnofficialPackNotice rightsHolder={entry.rightsHolder} inspiredBy={entry.inspiredBy} variant="inline" />
-      <div className="mt-auto flex items-center gap-2 pt-1">
-        <button type="button" onClick={onInstall} disabled={busy} className={cn(ui.btnSmall, "text-xs")}>
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" onClick={onInstall} disabled={busy} className={cn(ui.btnSmall, "min-h-10 text-xs")}>
           {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
           {t("Install")}
         </button>
+        {onDetails ? <DetailsButton name={entry.name} onDetails={onDetails} /> : null}
+      </div>
+    </li>
+  );
+}
+
+// A prepared world the registry offers: a whole workshop to run.
+export function AvailableBundleCard({
+  bundle,
+  busy,
+  onInstall,
+  onDetails,
+}: {
+  bundle: RegistryBundle;
+  busy: boolean;
+  onInstall: () => void;
+  onDetails?: () => void;
+}) {
+  const t = useT();
+  return (
+    <li className="plate-row" data-layout="stack">
+      <PluginThumb src={bundle.thumbnail} seed={bundle.id} className="w-full" />
+      <p className="font-display text-sm text-amber-100">{bundle.name}</p>
+      <p className="text-[11px] leading-4 text-stone-400">{bundle.blurb}</p>
+      <p className="text-[10px] text-stone-500">
+        {bundle.author ? t("by {name}", { name: bundle.author, context: "admin.worlds.by" }) : t("community work")}
+        {bundle.version ? `, v${bundle.version}` : ""}
+      </p>
+      {onDetails ? <PluginFacts entry={bundle} /> : null}
+      {onDetails ? <PluginTags tags={bundle.tags} /> : null}
+      {bundle.inspiredBy ? <UnofficialPackNotice inspiredBy={bundle.inspiredBy} rightsHolder={bundle.rightsHolder} /> : null}
+      <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
+        <button type="button" disabled={busy} onClick={onInstall} className={cn(ui.btnSmall, "min-h-10 text-xs")}>
+          {busy ? <Loader2 className="size-3.5 animate-spin" /> : <Download className="size-3.5" />}
+          {t("Install as a workshop")}
+        </button>
+        {onDetails ? <DetailsButton name={bundle.name} onDetails={onDetails} /> : null}
       </div>
     </li>
   );

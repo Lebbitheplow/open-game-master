@@ -4,7 +4,7 @@ import { contentReadingData } from "@/lib/content/published-reading-logic";
 import { registerBrowserSubclassExtras, subclassLevelFor } from "@/lib/srd/features";
 import { extraSubclassOf } from "@/lib/srd/subclass-tables";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { scopeQuery, useContentCampaign } from "@/lib/content-scope";
+import { scopeQuery, useContentScope } from "@/lib/content-scope";
 import { useLocale, odmLocaleHeaders } from "@/lib/locale";
 import { packRaceOptions, speciesRulesOf } from "@/lib/content/race-options";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
@@ -67,7 +67,7 @@ const NO_UNADMITTED: Record<OptionListKind, string[]> = { races: [], classes: []
 // bundled options alone, and says so, without taking the others with it.
 export function useBuilderOptions(keepRaceId?: string) {
   const locale = useLocale();
-  const campaignId = useContentCampaign();
+  const scope = useContentScope();
   const [races, setRaces] = useState<RaceOption[]>(srdRaceOptions);
   const [classes, setClasses] = useState<ClassOption[]>(srdClassOptions);
   const [backgrounds, setBackgrounds] = useState<BackgroundOption[]>(srdBackgroundOptions);
@@ -85,7 +85,7 @@ export function useBuilderOptions(keepRaceId?: string) {
   useEffect(() => {
     let cancelled = false;
     async function list(kind: OptionListKind, limit: number): Promise<{ results?: ContentRow[]; packInstalled?: boolean; unadmitted?: string[] }> {
-      const response = await fetch(`/api/content/${kind}?limit=${limit}${scopeQuery(campaignId, "&")}`, {
+      const response = await fetch(`/api/content/${kind}?limit=${limit}${scopeQuery(scope, "&")}`, {
         headers: odmLocaleHeaders(),
       });
       if (!response.ok) {
@@ -167,7 +167,7 @@ export function useBuilderOptions(keepRaceId?: string) {
     return () => {
       cancelled = true;
     };
-  }, [keepRaceId, campaignId, attempt, locale]);
+  }, [keepRaceId, scope, attempt, locale]);
 
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
   return useMemo(
@@ -213,7 +213,7 @@ export function useWorldPack(packId?: string): WorldPack | null {
 export function useArchetypeOptions(classId: string): {
   archetypes: ArchetypeOption[]; unadmitted: string[]; failed: boolean; retry: () => void } {
   const locale = useLocale();
-  const campaignId = useContentCampaign();
+  const scope = useContentScope();
   const [archetypes, setArchetypes] = useState<ArchetypeOption[]>([]);
   const [unadmitted, setUnadmitted] = useState<string[]>([]);
   const [failed, setFailed] = useState(false);
@@ -230,7 +230,7 @@ export function useArchetypeOptions(classId: string): {
     if (!classId) {
       return;
     }
-    fetch(`/api/content/archetypes?class=${encodeURIComponent(classId)}&limit=100${scopeQuery(campaignId, "&")}`, { headers: odmLocaleHeaders() })
+    fetch(`/api/content/archetypes?class=${encodeURIComponent(classId)}&limit=100${scopeQuery(scope, "&")}`, { headers: odmLocaleHeaders() })
       .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
       .then((data) => {
         if (cancelled) {
@@ -283,7 +283,7 @@ export function useArchetypeOptions(classId: string): {
     return () => {
       cancelled = true;
     };
-  }, [classId, campaignId, attempt, locale]);
+  }, [classId, scope, attempt, locale]);
   const retry = useCallback(() => setAttempt((value) => value + 1), []);
   return { archetypes, unadmitted, failed, retry };
 }

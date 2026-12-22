@@ -24,6 +24,7 @@ import {
 } from "@/lib/dm/map-library";
 import { SKIN_CHARS, isMaterialId, skinById } from "@/lib/battlemap/skins";
 import { isWorkshop } from "@/lib/workshop/kind";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -97,7 +98,8 @@ export async function PATCH(
   if (isErrorResponse(context)) {
     return context;
   }
-  const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
+  const { base, rest } = takeBase(await request.json().catch(() => ({})));
+  const parsed = patchSchema.safeParse(rest);
   if (!parsed.success) {
     return Response.json({ error: "Invalid map edit." }, { status: 400 });
   }
@@ -106,6 +108,11 @@ export async function PATCH(
   if (!current) {
     return Response.json({ error: "That map is not in this library." }, { status: 404 });
   }
+  // In a shared workshop the map is held whole: an edit made over another
+  // author's newer one is refused, and the editor reads the map again
+  // (src/lib/workshop/record-guard.ts).
+  const clash = recordClash(campaignId, "map", mapId, base, context.user.id, () => current);
+  if (clash) return clash;
 
   // Terrain first, because it is the edit that can be refused. A rename that
   // landed alongside a rejected stroke would leave the DM guessing which
@@ -183,6 +190,7 @@ export async function PATCH(
     ambient: body.ambient,
     dropFeet: body.dropFeet,
   });
+  if (updated) recordSaved(campaignId, "map", mapId, context.user.id);
   return updated
     ? Response.json({ ok: true, map: updated, ...(door !== undefined ? { door } : {}) })
     : Response.json({ error: "That map is not in this library." }, { status: 404 });

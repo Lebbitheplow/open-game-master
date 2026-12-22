@@ -7,6 +7,7 @@ import { keptNotes } from "@/lib/db/world-forge-io";
 import { listOfferedPregens } from "@/lib/db/pregen-offers";
 import { IMPORT_KINDS, PREP_KINDS } from "@/lib/workshop/import";
 import { publishEphemeral } from "@/lib/events";
+import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -128,6 +129,9 @@ export async function POST(
     return Response.json({ error: "Choose what to bring in." }, { status: 400 });
   }
 
+  // A workshop keeps a safety copy before prep lands over what it holds
+  // (src/lib/db/workshop-snapshots.ts); a table's play has its own rewinds.
+  takeWorkshopSnapshot(campaignId, "bring-in", `Before bringing in prep from ${source.title}`);
   const result = runContentImport({
     sourceId: source.id,
     campaignId,

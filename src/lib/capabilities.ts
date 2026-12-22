@@ -69,6 +69,10 @@ export const SERVER_FEATURES = {
   // no such page, so the home menu, the account menu and the friends list
   // leave out their ways in.
   sanctuary: true,
+  // The Codex (notes wave C1, /api/campaigns/[id]/codex): the people and
+  // places the party has met, and the GM's rename everywhere. An older host
+  // has no such route, so the Story tab leaves its Codex section out.
+  codex: true,
   // Themes players make in a workshop (src/lib/db/custom-themes.ts).
   customThemes: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
@@ -76,6 +80,12 @@ export const SERVER_FEATURES = {
   // answer. An older host has one region map, so the realm switcher and the
   // "New realm" control hide there.
   realms: true,
+  // A place moved to another realm from the region map and from its
+  // WorldForge entry (issue 1536): GET /realms/place-move, the `moved` answer
+  // and `putBack` of PATCH /realms/[id], and `realmId` on a WorldForge place.
+  // An older host has neither the review nor the Undo, so the two buttons
+  // hide there and the area list's picker moves a place as it always did.
+  placeRealmMove: true,
   // Pop scares: story-settings' `popScares`, the Illustrate form's scare
   // fields and the `scare` event (src/lib/dm/scare-logic.ts). An older host
   // drops the field unread, so its switch would never stay on.
@@ -124,6 +134,11 @@ export const SERVER_FEATURES = {
   // /api/campaigns/[id]/session, `sessionHold` in the table's snapshot, and
   // `nextSession` on the home list.
   sessions: true,
+  // Session recaps (src/lib/dm/session-recap.ts): GET/POST
+  // /api/campaigns/[id]/session-recaps and .../[number], Story > Sessions,
+  // the "Last session" card, `sessionRecap` on the home list, and `href` on
+  // a bell row. An older host shows none of them.
+  sessionRecaps: true,
   // "Bring in a new hero" for a player whose heroes have all fallen: the
   // seat doors let them in at a table that plays one character each, and
   // GET /sheet answers the level the replacement joins at
@@ -134,6 +149,13 @@ export const SERVER_FEATURES = {
   // server posts when a session ends. An older host has no channel to post to,
   // so the share dialog's "Send to our Discord" and the settings row hide.
   discordPosts: true,
+  // A session's recap in the campaign's Discord channel, from the session
+  // recaps (src/lib/discord/recap-post.ts): GET/POST
+  // /api/campaigns/[id]/session-recaps/[number]/discord, the post box in the
+  // GM's recap ("Post to Discord", "Update the post"), and the webhook's
+  // name, mask and "gone" in GET /discord. An older host posts its own
+  // recap at the session's end and shows no post box.
+  discordRecaps: true,
   // An enemy's Dash, Disengage and Dodge (issue #621): take_action with
   // enemyId for any of them, the Monster Hand's cards for them, and
   // `movement` on an enemy's actions in the GM's view of the fight. An older
@@ -156,6 +178,11 @@ export const SERVER_FEATURES = {
   // that stopped and why, on Settings > Connected agents (issue 654): the
   // `links` and `stoppedLinks` fields of GET /api/profile/agents.
   agentLinks: true,
+  // OAuth sign-in for /api/mcp (src/lib/agents/oauth.ts): an app given only
+  // the MCP address, such as a Claude custom connector, signs in through
+  // this server's Connect an app page. Settings > Connected agents says so
+  // only on a host that offers it.
+  mcpOAuth: true,
   // take_action's toward (issue #666): a Dash or Disengage walks the mover
   // beside someone in the same call. The console shows the fields only on a host
   // that reads them; an older one drops them unread.
@@ -292,6 +319,10 @@ export const SERVER_FEATURES = {
   // simulator with a 404 and starts every test fresh, from a prepared fight
   // only, so the sheet shows none of the three there.
   fightSimulator: true,
+  // The bestiary's "Draft a creature" (POST .../dm/bestiary/draft): a line,
+  // a rating, a role and a place drafted by a model or rolled from the
+  // catalogue, every number from the rating.
+  creatureDraft: true,
   // The workshop as an adventure book: POST
   // /api/campaigns/[id]/dm/bundle/book and the book's typefaces under
   // /assets/fonts/book. An older host has neither, so the Share panel
@@ -400,6 +431,15 @@ export const SERVER_FEATURES = {
   // (issue #833): the species editor's spell rows, which an older host
   // drops unread on save.
   speciesSpells: true,
+  // A workshop option pool (homebrew kind "option_pool") and the `pools` a
+  // workshop class or subclass teaches (src/lib/srd/workshop-pools.ts).
+  // An older host refuses the kind and drops the field, so the workshop
+  // shows neither.
+  optionPools: true,
+  // A workshop species' flying, swimming and climbing speeds in its `speed`
+  // block and on its choice's options (src/lib/homebrew/species-speeds.ts).
+  // An older host keeps the walking speed only.
+  speciesSpeeds: true,
   // A workshop species' own faces (issue 1375): its `pictures` and
   // `appearance`, /api/homebrew/[id]/pictures and the face route a hero of
   // the species is drawn by. An older host drops the fields unread on save,
@@ -424,6 +464,20 @@ export const SERVER_FEATURES = {
   // drops the fields unread on save, so the editors offer the "Always on"
   // section only here.
   featureEffects: true,
+  // A workshop feature's actions (src/lib/srd/feature-actions.ts): the
+  // `actions` on a class or subclass feature row, a feat, an option pool's
+  // option and a magic item, a background's `featureActions` and a species'
+  // `traitActions`, each a card the table plays through the spell tools. An
+  // older host drops the fields unread on save, so the editors offer the
+  // "Actions" section only here.
+  featureActions: true,
+  // Items that grow and items that take enhancements (the living world
+  // build-out): a workshop magic item's `growth` and `recipe`, the
+  // "enhancement" entry kind, a sheet row's `growth` and `enhancements`, and
+  // POST /api/campaigns/[id]/sheet/item-magic for the GM's award and laying
+  // on. An older host drops the fields unread on save and has no route, so
+  // the editors and the sheet offer them only here.
+  evolvingItems: true,
   // The light on the viewer's own square in the board view
   // (`PlayerMapView.self.bright`, src/lib/battlemap/view-tactics.ts): the Hand
   // shuts a card that works only in dim light or darkness (Shadow Step, Cloak
@@ -539,8 +593,34 @@ export const SERVER_FEATURES = {
   // (/dm/describe-change). An older host answers those with a 404.
   homebrewAdjust: true,
   homebrewVersions: true,
+  // Workshop co-authors (/api/workshops/[id]/coauthors, /editing, the
+  // invites route and ?workshop= on the shelf routes): an older host has
+  // none, so the Co-authors button and the shared list stay hidden there.
+  workshopCoauthors: true,
+  // Proposals from a session that ended (/api/campaigns/[id]/world/
+  // proposals): the World tab's "From play" list. An older host has no such
+  // route, so the list stays hidden there.
+  sessionProposals: true,
   fitEncounter: true,
   describeChange: true,
+  // Paste a stat block (/api/homebrew/paste), where an entry came from
+  // (`provenance` on a homebrew or bestiary entry's data, and its credit
+  // and licence in the editors) and Word, Markdown, text and notes-archive
+  // files through the adventure import (/api/pdf-imports/[id]/blocks). An
+  // older host answers the routes with a 404 and drops the field unread.
+  pasteStatBlock: true,
+  entryProvenance: true,
+  documentImport: true,
+  // Files other tools write (5etools, Improved Initiative, Fight Club 5e,
+  // Fantasy Statblocks) through the workshop's Import from a file, checked
+  // by /api/workshops/import-file. An older host has no such route: the
+  // button stays "Open a bundle" and takes bundles only.
+  fileFormats: true,
+  // show_handout's `world` (a WorldForge entry's ref), the server building
+  // the players' words from the entry, and the handout's `body` the stage
+  // shows. An older host drops `world` and refuses the call, so a page on
+  // it offers no Show this now on a WorldForge entry.
+  worldHandouts: true,
   // Hidden things on the map (src/lib/dm/board-secrets.ts): the console's
   // "hidden" word on a fight's enemy lines, hidden props on a prepared map,
   // hidden pins on the region map. An older host reads "hidden" as part of
@@ -556,6 +636,94 @@ export const SERVER_FEATURES = {
   // /api/admin/kokoro. An older host refuses the provider and answers the
   // download with a 404, so the app leaves the choice out there.
   builtinKokoro: true,
+  // Secrets and clues, progress clocks and the Next session page
+  // (/api/campaigns/[id]/dm/clues, /dm/clocks, /dm/next-session, and the
+  // Storyboard's clue and clock cards). An older host has none of those
+  // routes, so the panels, the Story tab's Secrets and Clocks and the link
+  // to the page stay hidden there.
+  storyPrep: true,
+  // Lore keys (src/lib/dm/lore-keys-logic.ts): a lore entry's other names and
+  // its priority, saved by the lore routes, and "What the storyteller sees"
+  // (/lore/preview). An older host drops the fields unread and has no
+  // preview route, so the editor leaves both out there.
+  loreKeys: true,
+  // "View as a player" (/world/player-view, /lore?as=player,
+  // /overworld?as=player) and a place hidden from the players' map until the
+  // party gets there (the overworld route's placeHidden). An older host
+  // answers the views with the GM's own and drops the mark unread.
+  playerView: true,
+  // Earlier versions of a lore entry, a WorldForge entry, a prepared fight
+  // and a Storyboard card (/api/campaigns/[id]/versions), and the workshop's
+  // safety copies (/api/workshops/[id]/snapshots). An older host has neither
+  // route.
+  recordVersions: true,
+  // A GM's own starters (/api/starters): Save as a starter beside the
+  // ready-made ones, and their "Yours" rows. An older host has no route, so
+  // the picker shows the ready-made ones alone there.
+  savedStarters: true,
+  // Roll tables that roll others a number of times, refuse a loop at save,
+  // and roll [[dice]] in a row; the spreadsheet reader fills the rows box.
+  // An older host would save "(1d4 times)" as part of a table's name, so
+  // the count picker and the spreadsheet button wait for this flag.
+  tableRepeats: true,
+  // [[dice]] in lore kept at a table (/api/campaigns/[id]/lore/[entryId]/roll).
+  // An older host has no route, so the GM's tap only tries the roll there.
+  loreDice: true,
+  // The plugin browser's tags, kinds, licences, sizes and detail view, from
+  // the optional fields a registry index may carry (docs/worlds.md).
+  registryDetails: true,
+  // The living world: what has happened to places (/api/campaigns/[id]/places),
+  // word around town (/api/campaigns/[id]/news) and a clock's place effect.
+  // An older host has none of those routes, so the place states, the News
+  // section, an NPC's Lately and the clock form's place pick stay hidden.
+  livingWorld: true,
+  // Faction ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's
+  // kind, ranks and values on the faction routes, a god's per-worshipper
+  // favour, /api/campaigns/[id]/factions/patron, and a shop's rankStock. An
+  // older host stores none of them, so the ranks editor, the god pick, the
+  // sheet's Faith row and the Market's rank goods stay hidden there.
+  factionRanks: true,
+  // A bestiary block's phases and regional effects (src/lib/bestiary/
+  // phase-logic.ts, regional-logic.ts): an older host's block check drops
+  // both fields unread, so the monster editor leaves their groups out there.
+  bossPhases: true,
+  // The transcript view and the export dialog (the notes and recordings
+  // wave): Story > Transcript reads /transcript and corrects its lines, and
+  // Export story opens a dialog that starts /export/jobs with Markdown, PDF
+  // and its section checklist. An older host has neither route, so the app
+  // leaves the tab out and keeps the three-format menu there.
+  transcriptView: true,
+  // Add a session (/api/campaigns/[id]/session-uploads, src/lib/session-upload):
+  // a session played elsewhere recorded in the page, uploaded or pasted,
+  // transcribed and written into the story in the background. An older
+  // host has no such route, so the table leaves the button and the "Add
+  // your first session" empty state out there.
+  sessionUpload: true,
+  // "Paint from this entry" in the table's Lore panel: WorldForge's Paint
+  // jobs on a lore entry, painted from the entry's open words in the table's
+  // scene look, its :::secret passages left out. An older host painted the
+  // whole body, secrets and all, so the button is left out there.
+  lorePictures: true,
+  // "Paint from this entry" on a Codex person or place with no picture:
+  // world/ai's paint with from "codex", painted from what the party may read
+  // of them. An older host refuses the field, so the button is left out.
+  codexPictures: true,
+  // Tallies on the character sheet and the Party tab
+  // (/api/campaigns/[id]/tallies): damage, final blows, healing, crits and
+  // the rest, counted from the record. An older host has no such route.
+  characterTallies: true,
+  // Telling voices apart in a one-microphone session (src/lib/speaker-separation):
+  // an upload's voices, their samples (/session-uploads/[id]/voices/[n]),
+  // naming them (PATCH voices, POST write), the voice print a member keeps
+  // (/api/campaigns/[id]/voice-print) and Admin > Speech's "voices" model.
+  // An older host has none of these, so the upload screen, the table's
+  // settings and the admin card leave them out there.
+  speakerSeparation: true,
+  // Who did it (src/lib/world/place-credit-logic.ts): `cause` on the place
+  // route, `fellBy` on the faction route, the characters /places lists for
+  // the pick, and faction_note's place fields in the console. An older host
+  // reads none of them, so the "Who did it" picks stay hidden there.
+  placeCredit: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

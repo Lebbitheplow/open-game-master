@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { ROLL_REF_KINDS, type RollRefKind } from "@/lib/dm/roll-table-logic";
+import { refText, ROLL_REF_KINDS, type RollRefKind } from "@/lib/dm/roll-table-logic";
+import { Switch } from "@/components/ui/Switch";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import type { RollTable } from "@/lib/db/roll-tables";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { ContentPick } from "@/components/ui/ContentPick";
@@ -42,6 +44,11 @@ const KIND_OPTIONS = ROLL_REF_KINDS.map((option) => ({
 
 type Named = { name: string };
 
+// How many times a row rolls the table it names: picked, never typed, from
+// the counts the books use. "Once" writes the plain row it always did.
+const TIMES = ["1", "2", "3", "1d4", "1d6", "2d4", "1d4+1", "2d6"] as const;
+type Times = (typeof TIMES)[number];
+
 export function RefPicker({
   campaignId,
   tables,
@@ -58,6 +65,10 @@ export function RefPicker({
 }) {
   const t = useT();
   const [kind, setKind] = useState<RollRefKind>("table");
+  const [times, setTimes] = useState<Times>("1");
+  const [unique, setUnique] = useState(false);
+  // An older host would keep "(1d4 times)" as part of the table's name.
+  const counts = hostOffers(useCapabilities(), "tableRepeats");
   const [npcs, setNpcs] = useState<Named[] | null>(null);
   const [lore, setLore] = useState<Named[] | null>(null);
   const [monsters, setMonsters] = useState<Named[] | null>(null);
@@ -97,7 +108,8 @@ export function RefPicker({
     setRetries((current) => current + 1);
   };
 
-  const insert = (name: string) => onInsert(`@${kind}: ${name}`);
+  const insert = (name: string) =>
+    onInsert(kind === "table" && times !== "1" ? refText({ kind, name, times, unique }) : `@${kind}: ${name}`);
 
   const listFor = (): Named[] | null => {
     switch (kind) {
@@ -145,12 +157,33 @@ export function RefPicker({
           />
         </>
       ) : list && list.length ? (
+        <>
+        {kind === "table" && counts ? (
+          <span className="reveal flex flex-wrap items-center gap-1.5">
+            <span className="w-36">
+              <Select<Times>
+                value={times}
+                label={t("How many times the row rolls that table")}
+                onChange={setTimes}
+                size="sm"
+                options={TIMES.map((value) => ({ value, label: value === "1" ? t("Once") : t("{count} times", { count: value }) }))}
+              />
+            </span>
+            {times !== "1" ? (
+              <span className="reveal flex min-h-10 items-center gap-2 text-xs text-stone-300">
+                <Switch on={unique} onChange={setUnique} label={t("No repeats")} />
+                {t("No repeats")}
+              </span>
+            ) : null}
+          </span>
+        ) : null}
         <AddFromList
           prompt={t("Add a row for")}
           options={list.map((entry) => entry.name)}
           onPick={insert}
           className={cn("min-w-44")}
         />
+        </>
       ) : list === null && loadErrors[kind] ? (
         <LoadFailed error={loadErrors[kind] ?? ""} onRetry={retry} className="min-w-44" />
       ) : (

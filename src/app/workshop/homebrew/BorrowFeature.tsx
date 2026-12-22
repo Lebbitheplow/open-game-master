@@ -5,7 +5,7 @@ import { Check, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { addChip } from "@/app/workshop/kit";
-import { scopedParams, useContentCampaign } from "@/lib/content-scope";
+import { scopedParams, useContentScope } from "@/lib/content-scope";
 import { textKey } from "@/lib/language/text-logic";
 import { contentName, classFeatureName, subclassName } from "@/lib/content/names";
 import { useLocale, useT } from "@/lib/locale";
@@ -32,7 +32,7 @@ const capital = (value: string) => value.charAt(0).toUpperCase() + value.slice(1
 // search (capabilities.ts featureSearch) and the browser's tables answer
 // alone, as they do while a request is on its way or the network is gone.
 function useServedFeatures(query: string): CatalogFeature[] {
-  const campaignId = useContentCampaign();
+  const scope = useContentScope();
   const locale = useLocale();
   const offered = hostOffers(useCapabilities(), "featureSearch");
   const [served, setServed] = useState<CatalogFeature[]>([]);
@@ -43,7 +43,7 @@ function useServedFeatures(query: string): CatalogFeature[] {
     }
     const controller = new AbortController();
     const timer = setTimeout(() => {
-      const params = new URLSearchParams(scopedParams({ q: asked, limit: "200" }, campaignId));
+      const params = new URLSearchParams(scopedParams({ q: asked, limit: "200" }, scope));
       fetch(`/api/content/features?${params}`, { signal: controller.signal, headers: { "X-Odm-Locale": locale } })
         .then((response) => (response.ok ? response.json() : null))
         .then((payload: { results?: unknown } | null) => {
@@ -63,7 +63,7 @@ function useServedFeatures(query: string): CatalogFeature[] {
       controller.abort();
       clearTimeout(timer);
     };
-  }, [asked, campaignId, offered, locale]);
+  }, [asked, scope, offered, locale]);
   return served;
 }
 

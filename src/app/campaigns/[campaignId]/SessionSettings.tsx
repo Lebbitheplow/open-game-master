@@ -22,6 +22,7 @@ import { RulesPanel } from "@/app/campaigns/[campaignId]/RulesPanel";
 import { StoryAiPanel } from "@/app/campaigns/[campaignId]/StoryAiPanel";
 import { DiscordPanel, useDiscordSettings } from "@/app/campaigns/[campaignId]/DiscordPanel";
 import { prefersReducedMotion } from "@/lib/effects-mode";
+import { VoicePrintCard } from "@/app/campaigns/[campaignId]/SessionVoices";
 
 // Settings tab of the session side panel. Two authorities meet here: campaign
 // details belong to the lead (the PATCH /api/campaigns/[id] gate), while game
@@ -39,6 +40,7 @@ export function SessionSettings({
   isDm,
   canEnd = false,
   lastingCompanions = false,
+  prepVersion = 0,
 }: {
   campaign: {
     id: string;
@@ -57,6 +59,8 @@ export function SessionSettings({
   isLead: boolean;
   steersStory: boolean;
   isDm: boolean;
+  // The stream's count of prep brought in: the house rules read again.
+  prepVersion?: number;
   // The campaign owner or the DM proper: who the PATCH route lets end it.
   canEnd?: boolean;
   // A lasting AI companion can travel with this party (issue 503).
@@ -128,8 +132,11 @@ export function SessionSettings({
         ) : null}
       </div>
 
-      {/* Every seat at the table reloads when this lands (the import
-          route's prep_imported ping), so nothing here needs refreshing. */}
+      <VoicePrintCard campaignId={campaign.id} />
+
+      {/* Every seat at the table reloads its snapshot when this lands (the
+          import route's prep_imported ping); the house rules below fetch
+          their own and read again by prepVersion. */}
       {steersStory && !ended ? (
         <div id="ss-prep" data-setup-prep className="reveal mb-3 scroll-mt-2 rounded-lg border border-stone-800 bg-stone-950/40 p-3">
           <p className="mb-1 text-xs font-medium text-stone-400">{t("Bring in prep", { context: "creator.prep.bringIn" })}</p>
@@ -168,6 +175,7 @@ export function SessionSettings({
             settings={campaign.gameSettings}
             steersStory={steersStory}
             isDm={isDm}
+            refreshKey={prepVersion}
           />
         </div>
       ) : null}

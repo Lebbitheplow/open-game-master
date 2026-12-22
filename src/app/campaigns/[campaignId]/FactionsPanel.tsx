@@ -1,5 +1,6 @@
 "use client";
 
+import { AttachedClocks, useStoryClocks } from "./AttachedClocks";
 import { EmptyState } from "@/components/EmptyState";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -8,11 +9,16 @@ import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import { LoreImageField } from "@/app/workshop/lore/LoreFields";
 import { GlyphChip, KitButton, LoadFailed, PanelError, PanelLoading, panelField, panelRow } from "./PanelKit";
 import { WorldEntryLink, useOpenOnArrival } from "@/app/workshop/world/WorldEntryLink";
 import { useUnsavedDraft } from "@/app/workshop/unsaved";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import type { FactionKind, FactionRank, FactionValues } from "@/lib/dm/faction-ranks-logic";
+import { FactionRanksEditor, FactionValuesField } from "./FactionRanksEditor";
+import { FactionRankLadder, StandingSteps, WorshipperFavour, type RankView, type Worshipper } from "./FactionRankLadder";
 
 // A faction as the editor's draft.
 function draftOf(faction: FactionView): Draft {
@@ -24,6 +30,9 @@ function draftOf(faction: FactionView): Draft {
     power: faction.power ?? 1,
     tags: faction.tags.join(", "),
     portraitPath: faction.portraitPath,
+    kind: faction.kind ?? "faction",
+    ranks: (faction.ranks ?? []).map((rank) => ({ ...rank, hook: rank.hook ?? "" })),
+    values: faction.values ?? { honours: [], abhors: [] },
   };
 }
 import { findLostCreate, readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
@@ -31,6 +40,8 @@ import { FACTION_ATTITUDES, REPUTATION_MAX, REPUTATION_MIN, attitudeLabel, reput
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { useT } from "@/lib/locale";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { refOf } from "@/lib/worldforge/model";
 
 // Factions (docs/vtt-parity-implementation-plan.md section 6): a card per
 // faction with its crest, its stance, the party's standing on a ladder
@@ -48,11 +59,20 @@ export type FactionView = {
   members: Array<{ id: string; name: string; portraitUrl: string }>;
   goal?: string;
   power?: number;
+  // A host with faction ranks (capabilities factionRanks): a god or a
+  // faction, its ranks, where the party stands among them, and a god's
+  // worshippers. The values are the GM's.
+  kind?: FactionKind;
+  ranks?: RankView[];
+  rankId?: string | null;
+  nextRankId?: string | null;
+  worshippers?: Worshipper[];
+  values?: FactionValues;
 };
 
-type Draft = { name: string; blurb: string; goal: string; attitude: FactionAttitude; power: number; tags: string; portraitPath: string };
+type Draft = { name: string; blurb: string; goal: string; attitude: FactionAttitude; power: number; tags: string; portraitPath: string; kind: FactionKind; ranks: FactionRank[]; values: FactionValues };
 
-const blank = (): Draft => ({ name: "", blurb: "", goal: "", attitude: "neutral", power: 1, tags: "", portraitPath: "" });
+const blank = (): Draft => ({ name: "", blurb: "", goal: "", attitude: "neutral", power: 1, tags: "", portraitPath: "", kind: "faction", ranks: [], values: { honours: [], abhors: [] } });
 
 // The attitude ladder has five painted faces; anything a pack adds beyond
 // them reads as neutral rather than as a broken image.
@@ -66,10 +86,13 @@ export function FactionsPanel({
   openId,
   onWorldEntry,
   workshop = false,
+  storyVersion = 0,
 }: {
   campaignId: string;
   steersStory: boolean;
   refreshKey?: number;
+  // Bumped when the GM's clocks change, so each faction's clocks read again.
+  storyVersion?: number;
   // In the workshop only (src/app/workshop/world/WorldEntryLink.tsx): the
   // record to open on arrival, and the way to its WorldForge entry.
   openId?: string | null;
@@ -81,6 +104,10 @@ export function FactionsPanel({
 }) {
   const t = useT();
   const showsStanding = !workshop;
+  const ranksOffered = hostOffers(useCapabilities(), "factionRanks");
+  const creditOffered = hostOffers(useCapabilities(), "placeCredit");
+  // Asked only as a faction's power is spent to nothing: who brought it down.
+  const [fellBy, setFellBy] = useState<"world" | "party">("world");
   const [factions, setFactions] = useState<FactionView[] | null>(null);
   const [editing, setEditing] = useState<string | "new" | null>(null);
   const [draft, setDraft] = useState<Draft>(blank());
@@ -90,6 +117,15 @@ export function FactionsPanel({
   // A refused list is shown in the server's words, never as "no factions
   // yet" (issue 140); the rows stay up when a later read fails.
   const { loaded, loadError, settle } = useLoadStatus();
+  // Each faction's progress clocks, for whoever steers the story.
+  const [clockReads, setClockReads] = useState(0);
+  const clocks = useStoryClocks(campaignId, storyVersion + clockReads, steersStory);
+  // In a shared workshop: a turn on the faction open, one hold with its World
+  // tab page, and a save over another author's newer one refused to compare
+  // (SharedRecord.tsx). Nothing at a play table.
+  const editingId = editing && editing !== "new" ? editing : null;
+  const shared = useSharedRecord("world", editingId ? refOf("faction", editingId) : null, editingId !== null);
+  const locked = editingId !== null && shared.locked;
 
   useEffect(() => {
     let cancelled = false;
@@ -108,6 +144,7 @@ export function FactionsPanel({
   }, [ campaignId, refreshKey, reload, settle, t ]);
   function startEdit(faction: FactionView) {
     setError("");
+    setFellBy("world");
     setDraft(draftOf(faction));
     setEditing(faction.id);
   }
@@ -121,27 +158,40 @@ export function FactionsPanel({
 
   useOpenOnArrival(openId, steersStory ? factions : null, startEdit);
 
+  // This save spends the faction's power to nothing: it falls, and the GM
+  // says who brought it down (src/lib/world/place-credit.ts). A god does not
+  // fall, and a workshop has no party to credit.
+  const falls = creditOffered && showsStanding && draft.kind !== "deity" && draft.power === 0 && (openFaction?.power ?? 0) > 0;
+
   // Every write says what the server refused, or that it was not reached
   // (WA-05); a refused save used to close nothing and say nothing. With no
   // answer a change may have landed, so the list is read again, and the
   // editor keeps the draft.
-  async function save() {
-    if (!draft.name.trim()) {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function save(over?: string) {
+    if (!draft.name.trim() || locked) {
       return;
     }
     setBusy(true);
     setError("");
     try {
-      const body = { ...draft, tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean) };
+      const { kind, ranks, values, ...rest } = draft;
       const creating = editing === "new";
-      const sent = await readWrite(t,
-        fetch(creating ? `/api/campaigns/${campaignId}/factions` : `/api/campaigns/${campaignId}/factions/${editing}`, {
-          method: creating ? "POST" : "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }),
-        t("That faction could not be saved."),
-      );
+      // An older host stores no ranks; a rank left unnamed is not kept.
+      const body = {
+        ...rest,
+        tags: draft.tags.split(",").map((tag) => tag.trim()).filter(Boolean),
+        ...(ranksOffered ? { kind, ranks: ranks.filter((rank) => rank.name.trim()).map((rank) => ({ ...rank, blessing: rank.blessing?.name.trim() ? rank.blessing : null })), values } : {}),
+        ...(creating ? {} : shared.baseFields(over)),
+        ...(falls ? { fellBy: { kind: fellBy } } : {}),
+      };
+      const request = fetch(creating ? `/api/campaigns/${campaignId}/factions` : `/api/campaigns/${campaignId}/factions/${editing}`, {
+        method: creating ? "POST" : "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite(t, request, t("That faction could not be saved."));
       if (sent.error !== null) {
         // A new faction whose answer was lost is looked for first: the
         // server takes a second one of the same name, so a blind second
@@ -184,13 +234,13 @@ export function FactionsPanel({
     setReload((current) => current + 1);
   }
 
-  async function setStanding(faction: FactionView, standing: number) {
+  async function setStanding(faction: FactionView, standing: number, characterId?: string) {
     setError("");
     const sent = await readWrite(t,
       fetch(`/api/campaigns/${campaignId}/factions/${faction.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ standing }),
+        body: JSON.stringify({ standing, ...(characterId ? { characterId } : {}) }),
       }),
       t("The standing could not be changed."),
     );
@@ -227,7 +277,28 @@ export function FactionsPanel({
       {error ? <PanelError>{error}</PanelError> : null}
       {editing !== null ? (
         <div className="panel reveal space-y-1.5 rounded-lg p-2.5">
-          <input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} maxLength={80} placeholder={t("The Reed Court")} aria-label={t("Faction name")} className={panelField} />
+          {editingId ? (
+            <SharedRecordNotices
+              shared={shared}
+              mine={draft}
+              project={(theirs) => draftOf(theirs as FactionView)}
+              busy={busy}
+              onKeepTheirs={(theirs) => setDraft(draftOf(theirs as FactionView))}
+              onKeepMine={(base) => void save(base)}
+            />
+          ) : null}
+          <fieldset disabled={locked} className="contents">
+          {ranksOffered ? (
+            <div data-pill-group="" role="group" aria-label={t("What it is")} className="flex flex-wrap items-center gap-1">
+              {(["faction", "deity"] as const).map((kind) => (
+                <button data-on={draft.kind === kind ? "" : undefined} key={kind} type="button" aria-pressed={draft.kind === kind} onClick={() => setDraft({ ...draft, kind })} className="pk-pill pk-tap motion-press">
+                  <GameIcon icon={{ kind: "glyph", key: kind === "deity" ? "cue-heal" : "system-factions" }} size="size-4" />
+                  {kind === "deity" ? t("A god") : t("A power of the world")}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          <input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} maxLength={80} placeholder={draft.kind === "deity" ? t("The Morning Lord") : t("The Reed Court")} aria-label={draft.kind === "deity" ? t("God's name") : t("Faction name")} className={panelField} />
           <DictateField label={t("What the table knows of them")} onTranscript={(text) => setDraft((current) => ({ ...current, blurb: appendDictation(current.blurb, text, 400) }))}>
             <textarea value={draft.blurb} onChange={(event) => setDraft({ ...draft, blurb: event.target.value })} rows={2} maxLength={400} placeholder={t("What the table knows of them")} aria-label={t("What the table knows of them")} className={panelField} />
           </DictateField>
@@ -243,14 +314,42 @@ export function FactionsPanel({
             ))}
           </div>
           <div className="flex items-center gap-2 text-xs text-stone-400">
-            <span>Power</span>
+            <span>{t("Power", { context: "faction.powerLabel" })}</span>
             <Slider min={0} max={5} value={draft.power} onChange={(power) => setDraft({ ...draft, power })} label={t("Power", { context: "faction.powerLabel" })} className="min-w-0 flex-1" />
             <span key={draft.power} className="count-pop w-4 text-right tabular-nums text-stone-200">{draft.power}</span>
           </div>
+          {falls ? (
+            <div className="reveal flex flex-col gap-0.5 text-[11px] text-stone-400" data-testid="faction-fell-by">
+              <label className="flex flex-col gap-0.5">
+                {t("With no power left it has fallen. Who brought it down?")}
+                <Select
+                  value={fellBy}
+                  label={t("Who brought it down")}
+                  onChange={(value) => setFellBy(value === "party" ? "party" : "world")}
+                  options={[
+                    { value: "world", label: t("The world on its own") },
+                    { value: "party", label: t("The party") },
+                  ]}
+                />
+              </label>
+              <p key={fellBy} className="reveal text-stone-500">
+                {fellBy === "party"
+                  ? t("The party's standing moves by itself: down with what is left of them and their allies, up with their enemies.")
+                  : t("Pick the party when it was their doing: their standing with its enemies and allies then moves by itself.")}
+              </p>
+            </div>
+          ) : null}
           <input value={draft.tags} onChange={(event) => setDraft({ ...draft, tags: event.target.value })} placeholder={t("Tags, comma separated")} aria-label={t("Tags, comma separated")} className={panelField} />
           <LoreImageField imagePath={draft.portraitPath} onChange={(portraitPath) => setDraft({ ...draft, portraitPath })} />
+          {ranksOffered ? (
+            <>
+              <FactionRanksEditor campaignId={campaignId} ranks={draft.ranks} deity={draft.kind === "deity"} onChange={(ranks) => setDraft((current) => ({ ...current, ranks }))} />
+              <FactionValuesField values={draft.values} deity={draft.kind === "deity"} onChange={(values) => setDraft((current) => ({ ...current, values }))} />
+            </>
+          ) : null}
+          </fieldset>
           <div className="flex gap-1.5">
-            <KitButton tone="primary" disabled={busy || !draft.name.trim()} busy={busy} onClick={() => void save()}>
+            <KitButton tone="primary" disabled={busy || !draft.name.trim() || locked} busy={busy} onClick={() => void save()}>
               {editing === "new" ? t("Add") : t("Save", { context: "faction.save" })}
             </KitButton>
             <KitButton
@@ -259,7 +358,7 @@ export function FactionsPanel({
                 setError("");
               }}
             >
-              <X className="size-3.5" /> Cancel
+              <X className="size-3.5" /> {t("Cancel")}
             </KitButton>
             {onWorldEntry && editing !== "new" ? <WorldEntryLink onOpen={() => onWorldEntry(editing)} /> : null}
           </div>
@@ -282,7 +381,7 @@ export function FactionsPanel({
           const items: ContextMenuItem[] = steersStory
             ? [
                 { id: "edit", label: t("Edit"), glyph: "ui-edit", onSelect: () => startEdit(faction) },
-                ...(showsStanding ? Array.from({ length: REPUTATION_MAX - REPUTATION_MIN + 1 }, (_, index) => REPUTATION_MIN + index) : []).map((step, index) => ({
+                ...(showsStanding && faction.kind !== "deity" ? Array.from({ length: REPUTATION_MAX - REPUTATION_MIN + 1 }, (_, index) => REPUTATION_MIN + index) : []).map((step, index) => ({
                   id: `standing-${step}`,
                   label: t("Standing {step}: {word}", { step: `${step > 0 ? "+" : ""}${step}`, word: reputationLabel(t, step) }),
                   glyph: step < 0 ? "attitude-hostile" : step === 0 ? "attitude-neutral" : "attitude-friendly",
@@ -307,32 +406,47 @@ export function FactionsPanel({
                 <div className="min-w-0 flex-1">
                   <p className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-sm font-medium text-stone-100">
                     <span className="min-w-0 truncate">{faction.name}</span>
+                    {faction.kind === "deity" ? <GlyphChip glyph="cue-heal">{t("God")}</GlyphChip> : null}
                     <GlyphChip glyph={attitudeGlyph(faction.attitude)} className="capitalize">{attitudeLabel(t, faction.attitude)}</GlyphChip>
                     {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300">power {faction.power}</span> : null}
                   </p>
                   {faction.blurb ? <p className="reveal text-xs leading-5 text-stone-400">{faction.blurb}</p> : null}
                   {faction.goal ? <p className="reveal text-xs italic leading-5 text-violet-300/80">Goal: {faction.goal}</p> : null}
-                  {showsStanding ? (
-                    <div className="mt-1 flex items-center gap-1" title={t("The party is {word} to them", { word: reputationLabel(t, faction.standing) })}>
-                      {Array.from({ length: REPUTATION_MAX - REPUTATION_MIN + 1 }, (_, index) => REPUTATION_MIN + index).map((step) => (
-                        <button
-                          key={step}
-                          type="button"
-                          disabled={!steersStory}
-                          onClick={() => void setStanding(faction, step)}
-                          aria-label={`Standing ${step}`}
-                          aria-pressed={step === faction.standing}
-                          className={cn(
-                            "bar-ease h-2.5 w-3.5 rounded-sm enabled:hover:brightness-125 motion-press",
-                            step === 0 ? "bg-stone-600" : step < 0 ? (step >= faction.standing ? "bg-red-500/80" : "bg-stone-800") : step <= faction.standing ? "bg-amber-400" : "bg-stone-800",
-                          )}
-                        />
-                      ))}
-                      <span key={faction.standing} className="count-pop ml-1 text-[11px] text-stone-400">{reputationLabel(t, faction.standing)}</span>
-                    </div>
+                  {showsStanding && faction.kind === "deity" ? (
+                    <WorshipperFavour
+                      worshippers={faction.worshippers ?? []}
+                      ranks={faction.ranks ?? []}
+                      steersStory={steersStory}
+                      onSet={(characterId, step) => void setStanding(faction, step, characterId)}
+                    />
+                  ) : showsStanding ? (
+                    <StandingSteps
+                      standing={faction.standing}
+                      ranks={faction.ranks ?? []}
+                      enabled={steersStory}
+                      label={t("The party's standing with {name}", { name: faction.name })}
+                      onSet={(step) => void setStanding(faction, step)}
+                    />
                   ) : null}
+                  {/* A god's rank is each worshipper's, shown on their row. */}
+                  <FactionRankLadder
+                    ranks={faction.ranks ?? []}
+                    rankId={showsStanding && faction.kind !== "deity" ? faction.rankId ?? null : null}
+                    nextRankId={showsStanding && faction.kind !== "deity" ? faction.nextRankId ?? null : null}
+                  />
                   {faction.members.length ? (
                     <p className="reveal mt-1 text-[11px] text-stone-500">Members: {faction.members.map((member) => member.name).join(", ")}</p>
+                  ) : null}
+                  {clocks ? (
+                    <AttachedClocks
+                      campaignId={campaignId}
+                      clocks={clocks}
+                      filter={{ kind: "faction", id: faction.id }}
+                      name={faction.name}
+                      workshop={workshop}
+                      refreshKey={storyVersion}
+                      onChanged={() => setClockReads((current) => current + 1)}
+                    />
                   ) : null}
                 </div>
                 {steersStory ? (

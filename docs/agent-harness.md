@@ -164,6 +164,127 @@ improvements, subclass, expertise, fighting styles and invocations, spells.
 from them, refusing an unearned level or an illegal pick with the reason.
 A pick left out stays owed, and the next read lists it.
 
+A Game Master agent (the Game Master scope, at a table where you hold the
+GM seat) runs the same rules engine the AI storyteller does, on its rails.
+`odm_dm_catalog` lists every engine action in one short index, or one
+category's; asked for an action by `name` (or up to five by `names`), it
+returns that action's fields whole: kind, required, options and what the
+server does with each. Checks, saves, attacks and damage a character rolls
+are all `request_roll`. `odm_get_table_sheets` reads the table's sheets
+whole, as the party panel shows them: scores, saves, skills, gear,
+features, spells and slots, resources and effects, with the numbers the
+sheet works out (modifiers, save and skill bonuses, proficiency bonus,
+passives, spell DC). `odm_dm_invoke` and `odm_dm_narrate` take a
+`requestId`: sent again after a lost reply, the same call under the same
+`requestId` returns the first answer instead of running twice. A refusal
+frees the `requestId`; a new call takes a new one.
+
+### Drafting into your workshop
+
+With the campaigns scope, your agent can draft into a workshop you own,
+through the same routes and checks as the workshop's editors
+(`src/lib/agents/authoring-tools.ts`):
+
+| Tool | What it saves | Through |
+|---|---|---|
+| `odm_draft_monster` | A creature in your bestiary (new, or `monsterId` to replace its block) | the bestiary editor's route and its stat-block check |
+| `odm_draft_homebrew` | A spell, an item or a feat on your homebrew shelf (new, or `id`) | the homebrew route and its per-kind normalizers |
+| `odm_draft_roll_table` | A roll table, in the tables editor's shorthand | the tables route and its loop and count checks |
+| `odm_draft_lore` | A lore entry | the lore route |
+| `odm_draft_world_entry` | A WorldForge entry of any of the world's types | the WorldForge route |
+
+`odm_workshop_drafts` (read) lists what a workshop holds of each kind, in
+the shape those tools send, and the world's types for a new WorldForge
+entry.
+
+The rules every call keeps:
+
+- **Only your workshops.** Every call names a `workshopId`, and it is
+  refused before any route runs unless that workshop is yours. A table is
+  play, not prep, and is refused too, as is a connection limited to one
+  campaign.
+- **The editors' refusals.** Nothing is checked a second way: a weapon or
+  an attack whose dice the engine cannot roll, a name a published entry
+  already holds, a list past its cap, a roll table that would roll back onto
+  itself, a lore body past its limit are refused exactly as the editor
+  refuses them.
+- **Names a picker would offer.** The editors offer some fields only as
+  picks, so their routes take what they are sent; an agent has no picker,
+  so those names are checked against the same catalogs before the route
+  runs (`src/lib/agents/authoring-catalog-logic.ts`): an attack's damage
+  type, a spell's school and the classes that learn it, a WorldForge
+  entry's type, a lore entry's category, and what a roll table row names
+  (`@monster:`, `@item:`, `@table:`, `@npc:`, `@lore:`), which must be in
+  your bestiary, shelf, workshop or the books. A miss is refused with
+  `retry: true`, the `field`, and the names that would do. Free text the
+  editors keep free (a condition immunity, a resistance note) stays free.
+- **A draft, marked, never published.** A spell, item, feat or creature
+  carries an AI-draft mark in its data (`provenance: {origin: "drafted",
+  ai: true}`, the per-entry provenance shape), a roll table its own flag,
+  a lore or WorldForge entry the `ai-draft` tag. Each shows as **AI draft**
+  where it is listed, and a later save from the editor keeps the mark. A
+  new lore entry is the GM's alone, and a WorldForge entry is saved as a
+  draft rather than canon, so the storyteller does not treat it as
+  established until you make it so. No tool shares, exports or publishes.
+- **Answers an agent acts on.** A save answers `{saved: {kind, id, name},
+  aiDrafted: true, published: false}`. A refusal answers `{error, retry:
+  true}` (fix the call: the field, when the editor named one, is in
+  `field`), `{error, refused: "rules"}` (not yours, not found) or `{error,
+  refused: "limit"}`, with `saved: null`.
+
+### Signing in with OAuth (Claude custom connectors and other apps)
+
+An app that adds an MCP server by its address alone, such as a custom
+connector in Claude (claude.ai and the Claude apps), signs in with OAuth
+instead of a pasted token. Give it `<public-url>/api/mcp`. It finds where to
+sign in from that endpoint's 401 and sends you to this server's **Connect an
+app** page. There you sign in if you are not already, see the app's name and
+the site it returns to, tick what it may do and pick a campaign, as in
+Settings > Connected agents, and approve. The page starts with only reading
+and playing ticked, even when the app asked for everything, so Game Master
+powers are never handed over by one click. Settings > Connected agents
+shows the address to give such an app. The app then holds a connection
+like any other: it is listed in Settings > Connected agents under the app's
+name, and Revoke, the connection's 90 days, a password change or deleting
+the account end it there and then. Connecting the same app again replaces
+its old connection. The app never sees a fixed token, and none passes
+through a chat.
+
+The server needs an https address the app can reach (its public URL, or
+`APP_PUBLIC_URL`); a device world's assistant link carries a fixed token
+and does not take part. Set the public URL behind a tunnel or a reverse
+proxy: the metadata's addresses and the issuer come from it, and without it
+they come from the request's host headers, which an app checks against the
+address it was given. What the server offers, for anyone writing a client
+or checking one:
+
+- Resource metadata (RFC 9728) at
+  `/.well-known/oauth-protected-resource/api/mcp`, named in the endpoint's
+  `WWW-Authenticate` header, and at `/.well-known/oauth-protected-resource`.
+- Authorization server metadata (RFC 8414) at
+  `/.well-known/oauth-authorization-server`. The issuer is the server's
+  public origin.
+- Dynamic client registration (RFC 7591) at `/api/oauth/register`, open as
+  the MCP spec expects. Redirect addresses are https, or http to
+  127.0.0.1, localhost or [::1]. A client that asks for
+  `client_secret_basic` or `client_secret_post` gets a secret; one that asks
+  for `none` is public and relies on PKCE.
+- Authorization code with PKCE (S256 only) at `/api/oauth/authorize`, with
+  the `resource` parameter (RFC 8707) checked against `/api/mcp`. Scopes
+  are the connection's own: `read`, `play`, `characters`, `campaigns` and
+  `dm`, with `read play` when none are asked for. The player can approve
+  fewer than the app asked for, never more.
+- Tokens at `/api/oauth/token`: access tokens (`odmo_`) last an hour,
+  refresh tokens (`odmr_`) last as long as the connection and are spent on
+  use. A code traded twice ends the connection it made, and so does a
+  refresh token traded twice: one of the two holding it is a thief.
+- Revocation (RFC 7009) at `/api/oauth/revoke` ends the whole connection.
+
+Tokens are kept only as hashes. Registered apps, waiting sign-ins and codes
+are capped so open registration cannot fill the database or memory, one
+address may register 60 apps an hour, and a server restart forgets
+sign-ins still waiting, which costs one more click.
+
 For a connected player agent that should wake when its character has a
 decision, see [Player webhooks](player-webhooks.md). This opt-in server
 feature includes a Codex receiver on the player's computer. Other clients

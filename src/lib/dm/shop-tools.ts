@@ -10,6 +10,7 @@ import { getClock } from "@/lib/db/clock";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { getNpcById, getNpcByName } from "@/lib/db/npcs";
+import { perkPrice, shelfWithRanks, shopPerks } from "@/lib/dm/faction-standing";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { getSheetById, listSheets, patchSheet } from "@/lib/db/sheets";
 import { findShopNear, getShop, insertShop, listShops, listShopsAt, shopStandsAt, updateShop } from "@/lib/db/shops";
@@ -444,7 +445,10 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   if (refused) {
     return refused;
   }
-  const line = findStockLine(shop.stock, args.item);
+  // What the buyer's standing with the keeper's faction does here: a price
+  // change, and goods only a rank is sold (src/lib/dm/faction-standing.ts).
+  const perks = shopPerks(campaign.id, shop, sheet.id);
+  const line = findStockLine(shelfWithRanks(shop, perks), args.item);
   if (!line) {
     // The GM's call is told where else the goods come from (issue 1317): a
     // peddler's wares were sent at the one shop standing here, refused, and
@@ -457,7 +461,7 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   }
   // The buyer's own price: the shop's, moved by a haggle they were at the
   // counter for.
-  const each = askingPriceCp(line.priceCp, markupFor(shop, sheet.id));
+  const each = perkPrice(askingPriceCp(line.priceCp, markupFor(shop, sheet.id)), perks);
   const total = each * args.qty;
   const purse = { gold: sheet.gold, copper: sheet.copper };
   if (purse.gold * 100 + purse.copper < total) {
@@ -472,7 +476,10 @@ export function handleBuyItem(campaign: Campaign, rawArguments: string, at: Trad
   }
   const patch = { gold: paid.purse.gold, copper: paid.purse.copper, equipment: items.equipment };
   patchSheet(sheet.id, patch);
-  updateShop(shop.id, { stock: takeStock(shop.stock, line.itemName, args.qty) ?? shop.stock });
+  // A rank's goods are the faction's own supply, never the shop's shelf.
+  if (!("forRank" in line)) {
+    updateShop(shop.id, { stock: takeStock(shop.stock, line.itemName, args.qty) ?? shop.stock });
+  }
   ledger(campaign, sheet, "purchase", { item: line.itemName, qty: args.qty, action: "buy", priceCp: each, shop: shop.name }, `Bought at ${shop.name}`, patch, `Bought ${line.itemName}${args.qty > 1 ? ` x${args.qty}` : ""} for ${formatPrice(total)} at ${shop.name}.`);
   publishSheet(campaign, sheet.id);
   publishShops(campaign.id);
@@ -688,7 +695,16 @@ export function shopsBlock(campaign: Campaign): string {
     const due = restockDue(shop, instant, MINUTES_PER_DAY);
     restocked ||= due;
     const fresh = due ? restockShop(shop, instant) : shop;
-    return { ...fresh, keeperName: fresh.keeperNpcId ? getNpcById(fresh.keeperNpcId)?.name ?? "" : "" };
+    // The party's standing with the keeper's faction, as the storyteller
+    // reads the shelf: its goods and its prices (a god's favour is each
+    // worshipper's, so a temple's counter is read at the market's own price).
+    const perks = shopPerks(campaign.id, fresh);
+    return {
+      ...fresh,
+      stock: shelfWithRanks(fresh, perks).map((line) => ({ ...line, priceCp: perkPrice(line.priceCp, perks) })),
+      keeperName: fresh.keeperNpcId ? getNpcById(fresh.keeperNpcId)?.name ?? "" : "",
+      ...(perks?.shift ? { standing: `${perks.shift < 0 ? `${-perks.shift}% off` : `${perks.shift}% more`} for the party (${perks.rankName}, ${perks.factionName})` } : {}),
+    };
   });
   // An open Market shows the full shelf, not the one the party emptied.
   if (restocked) {
@@ -721,7 +737,9 @@ export function tradeCall(campaign: Campaign, args: ToolArgs): EngineCall {
     return { name: "sell_item", args: { ...common, ...(priceCp !== undefined ? { priceCp } : {}) } };
   };
   const srdName = typeof args.srdName === "string" ? args.srdName.trim() : "";
-  const shelved = (shop: Shop) => findStockLine(shop.stock, item) ?? (srdName ? findStockLine(shop.stock, srdName) : null);
+  const sheetRef = typeof args.characterId === "string" ? args.characterId : null;
+  const shelfOf = (shop: Shop) => shelfWithRanks(shop, shopPerks(campaign.id, shop, sheetRef ? resolveSheet(campaign, sheetRef)?.id : null));
+  const shelved = (shop: Shop) => findStockLine(shelfOf(shop), item) ?? (srdName ? findStockLine(shelfOf(shop), srdName) : null);
   if (named) {
     // The shelf's own name, by the item or its English name, as below: an
     // item in the table's language was refused at a shop the call named.

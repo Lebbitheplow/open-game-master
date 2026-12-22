@@ -1,0 +1,4 @@
+Lantern of the Patient Watch
+Wondrous item, uncommon (requires attunement)
+While this lantern is lit, you have a +1 bonus to saving throws and resistance
+to cold damage. The flame never goes out in wind or rain.

@@ -1,7 +1,8 @@
 import { useEffect } from "react";
 
 // Whether a screen that paints over the whole window is up, so the layout's
-// living backdrop (src/app/TopoBackground.tsx) can rest behind it.
+// living backdrop (src/app/TopoBackground.tsx and the dust under it) can
+// rest behind it.
 //
 // The contour canvas redraws twenty times a second on every page. Behind a
 // table, a lobby or the table view none of it shows (shot with the canvas
@@ -17,6 +18,12 @@ let covering = 0;
 const listeners = new Set<() => void>();
 
 function changed() {
+  // The stylesheet reads it too: the drifting dust under the contours is a
+  // CSS layer (furniture.css, .ambient-dust), and it rests with them.
+  if (typeof document !== "undefined") {
+    if (covering > 0) document.documentElement.dataset.backdrop = "covered";
+    else delete document.documentElement.dataset.backdrop;
+  }
   for (const listener of listeners) {
     listener();
   }

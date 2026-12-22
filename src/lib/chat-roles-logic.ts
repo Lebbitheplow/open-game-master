@@ -36,3 +36,50 @@ export function withAlternatingRoles<T extends RoleMessage>(messages: readonly T
   }
   return joined;
 }
+
+// A call's arguments as a backend can read them back from the history. One
+// the model wrote that is no JSON object already failed on its own, and the
+// turn echoes it beside its error; echoed as written, it sank every request
+// after it. Qwen3.6-35B looped "endTurn":false some hundreds of times inside
+// one call until the reply cap cut it, and llama-server, which reads each
+// call of the history back as JSON for a template that takes arguments as an
+// object (common/chat.cpp func_args_not_string), answered 500 "Failed to
+// parse tool call arguments as JSON" to the turn's next call and to its
+// Retry, since the stored conversation held the same text (play-test
+// 2026-12-18). Asking again cannot help: the fault is in what is sent. Such
+// a call goes back with no arguments, as Ollama is sent it
+// (model-client.ts ollamaToolCalls), which also keeps a loop's thousands of
+// tokens out of the window.
+export function readableCallArguments(text: string): string {
+  try {
+    const read: unknown = JSON.parse(text || "{}");
+    return read !== null && typeof read === "object" && !Array.isArray(read) ? text || "{}" : "{}";
+  } catch {
+    return "{}";
+  }
+}
+
+// The messages with every call's arguments readable (readableCallArguments).
+// A message that needs no change is the one sent, so a conversation with no
+// such call is handed back as it came.
+export function withReadableCalls<T extends RoleMessage>(messages: readonly T[]): T[] {
+  return messages.map((message) => {
+    if (!Array.isArray(message.tool_calls)) {
+      return message;
+    }
+    let changed = false;
+    const calls = (message.tool_calls as unknown[]).map((call) => {
+      const fn = (call as { function?: { arguments?: unknown } } | null)?.function;
+      if (!fn || typeof fn.arguments !== "string") {
+        return call;
+      }
+      const readable = readableCallArguments(fn.arguments);
+      if (readable === fn.arguments) {
+        return call;
+      }
+      changed = true;
+      return { ...(call as object), function: { ...fn, arguments: readable } };
+    });
+    return changed ? { ...message, tool_calls: calls } : message;
+  });
+}

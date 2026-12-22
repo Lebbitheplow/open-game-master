@@ -14,6 +14,14 @@ import { READIED, READIED_WORDS, readiedHeld, type ReadiedHeld } from "@/lib/dm/
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 
+// Whether a creature on the roster is still on its feet in the fight: alive,
+// and not knocked out. A creature knocked out is alive at 0 hit points
+// (src/lib/dm/knockout.ts), so a count of the living alone called two
+// senseless raiders "2 of 2 standing" (issue 1544).
+export function enemyStanding(enemy: { status: string; knockedOut?: boolean }): boolean {
+  return enemy.status === "alive" && !enemy.knockedOut;
+}
+
 type OrderEntry = { kind: "pc" | "enemy" | "npc"; id: string; name: string; hidden: boolean; initiative?: number };
 
 type TrackerEnemy = {

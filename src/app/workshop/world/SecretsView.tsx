@@ -9,7 +9,9 @@ import { newId, type Secret } from "@/lib/worldforge/model";
 import type { WorldEntity } from "@/lib/db/world-forge";
 import type { WorldApi, WorldState } from "./useWorld";
 import { EntityAvatar, EntityPicker, typeOf } from "./world-ui";
+import { SecretClues, useSecretClues } from "./SecretClues";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 // Secrets, after WorldForge's knowledge tracker, turned to the table: what
 // the secret is, whom it is about, who in the world keeps it, and whether
@@ -22,16 +24,22 @@ import { useT } from "@/lib/locale";
 // into a lore entry every player reads, marks the secret learned, and keeps
 // the record of when and where (world/secrets/[secretId]/reveal). The
 // secret's own notes and keepers stay here.
+//
+// A secret is also what the Secrets and clues panel calls a revelation: its
+// clues are written under it here (SecretClues.tsx) and "the party knows"
+// is the same answer in both places.
 
 const blank = (): Secret => ({ id: "", title: "", subject: "", notes: "", knownBy: [], partyKnows: false });
 
 export function SecretsView({
+  campaignId,
   api,
   world,
   onOpen,
   atTable = false,
   canShowHandouts = false,
 }: {
+  campaignId: string;
   api: WorldApi;
   world: WorldState;
   onOpen: (ref: string) => void;
@@ -46,6 +54,8 @@ export function SecretsView({
   const [revealing, setRevealing] = useState<string | null>(null);
   const [told, setTold] = useState("");
   const byRef = useMemo(() => new Map(entities.map((entity) => [entity.ref, entity])), [entities]);
+  // The clues that lead to each secret, on a host that keeps clues.
+  const clues = useSecretClues(campaignId, hostOffers(useCapabilities(), "storyPrep"));
   const open = doc.secrets.filter((secret) => !secret.partyKnows);
   const learned = doc.secrets.filter((secret) => secret.partyKnows);
 
@@ -138,6 +148,7 @@ export function SecretsView({
             }}
           />
         ) : null}
+        {clues.data ? <SecretClues campaignId={campaignId} secretId={secret.id} data={clues.data} atTable={atTable} onChanged={clues.reload} /> : null}
       </li>
     );
 
@@ -146,6 +157,7 @@ export function SecretsView({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="min-w-0 flex-1 basis-[14rem] text-sm text-stone-400">
           {t("{count} secrets the party does not know, {learned} learned. The AI GM is told the ones not yet learned, and who keeps each.", { count: open.length, learned: learned.length })}
+          {clues.data ? ` ${t("Give a secret clues here; the Secrets and clues panel lists the same ones.")}` : ""}
         </p>
         <KitButton tone="primary" onClick={() => setEditing(blank())} data-tour="world-new-secret">
           <Plus className="size-3.5" /> {t("New secret")}

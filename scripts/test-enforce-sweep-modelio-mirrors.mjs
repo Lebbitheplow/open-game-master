@@ -103,7 +103,10 @@ for (const fight of [false, true]) {
 
 {
   // A tool a group names that no table of this suite offers, with the reason.
-  const GATED = { relationship_scheme: "offered only at a table where a scheme could run (src/lib/dm/scheme-tools.ts); reached by name through invoke-dispatch.ts" };
+  const GATED = {
+    relationship_scheme: "offered only at a table where a scheme could run (src/lib/dm/scheme-tools.ts); reached by name through invoke-dispatch.ts",
+    story_mark: "offered only at a table whose GM prepared clues or clocks (src/lib/dm/story-tool.ts storyPrepHeld); reached by name through invoke-dispatch.ts",
+  };
   const sourceNames = new Set([...universe.byName.keys(), ...Object.keys(GATED)]);
   for (const [group, entry] of Object.entries(profiles.TOOL_GROUPS)) {
     rows += 1;

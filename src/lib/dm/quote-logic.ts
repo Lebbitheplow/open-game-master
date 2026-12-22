@@ -32,6 +32,41 @@ export function quotedText(match: RegExpMatchArray): string {
 // block quotes and code.
 export const UNSPOKEN_MARKS = /[*_#>`]/g;
 
+// A passage as a speech server is sent it (issue 1541): every language's
+// quotation marks as the keyboard's two, and the characters nobody sees
+// (soft hyphen, zero-width space, word joiner, byte order mark) gone. A
+// speech engine reads no quotation mark aloud, but a strict one answers a
+// mark it does not know with an error: one „ (the low opening quote of
+// Russian and German prose) had a whole passage refused as unsupported text
+// and left unread. The apostrophe inside a word becomes the plain one, which
+// engines read as the same word ("don’t", "l’elfe").
+//
+// The last step before the request, not part of speechText
+// (src/lib/tts-segments.ts): until the passage is cut into its voices, the
+// marks as written are what finds each quoted line its speaker (QUOTE above).
+// The text the table reads and the server stores is never touched.
+const DOUBLE_QUOTE_MARKS = /[“”„‟«»〝〞＂]/g;
+const SINGLE_QUOTE_MARKS = /[‘’‚‛‹›＇]/g;
+const UNSEEN_CHARACTERS = /[\u00ad\u200b\u2060\ufeff]/g;
+
+export function plainSpeechMarks(text: string): string {
+  return text.replace(UNSEEN_CHARACTERS, "").replace(DOUBLE_QUOTE_MARKS, '"').replace(SINGLE_QUOTE_MARKS, "'");
+}
+
+// The same passage down to what every speech engine knows: letters, digits,
+// spaces and the plain punctuation that paces a sentence. Asked for only
+// after a server has refused the passage as it was (requestSpeech in
+// src/lib/tts-backend.ts), so that one symbol an engine has no sound for (an
+// arrow, an emoji, a rune) costs the table that symbol and not the passage.
+export function barestSpeechText(text: string): string {
+  return plainSpeechMarks(text)
+    .replace(/[\u2012-\u2015\u2212]/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/[^\p{L}\p{M}\p{N}\s.,!?;:'"()-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 // A paragraph inside one pair of quotation marks of any table language, with
 // no other speech mark between them, set in emphasis or not: a letter read
 // out, an inscription.
@@ -73,8 +108,23 @@ const count = (text: string, pattern: RegExp) => text.match(pattern)?.length ?? 
 // +1 when the sentence opens a speech it does not close, -1 when it closes
 // one an earlier sentence opened, 0 otherwise. A straight quote cannot say
 // which it is, so an odd one at the sentence's end closes and any other opens.
+//
+// A German line opens on „ and closes on “ (or ”): in a sentence that holds
+// „, a “ closes, and so does a “ that ends a sentence after its stop
+// ("Gut.“), which never opens anything. Read as an English opener, it left a
+// stray “ where a German line was cut (play-test 2026-12-19).
+//
+// German and Danish books also set a line the other way round, »…«: there »
+// opens and « closes. It is told from the French «…» by how the marks sit on
+// the words, a » straight before a letter or a « straight after a letter or
+// a stop. Read the French way, a »Gut.« cut with a paragraph said twice left
+// "»«" on the page, and a sentence cut from inside such a speech left its
+// marks facing outward.
 function speechBalance(sentence: string): number {
-  const curly = count(sentence, /[«“]/g) - count(sentence, /[»”]/g);
+  const german = count(sentence, /„/g) > 0 || GERMAN_CLOSE_END.test(sentence);
+  const [opens, closes] = REVERSED_GUILLEMETS.test(sentence) ? [/»/g, /«/g] : [/«/g, /»/g];
+  const guillemets = count(sentence, opens) - count(sentence, closes);
+  const curly = guillemets + (german ? count(sentence, /„/g) - count(sentence, /[”“]/g) : count(sentence, /“/g) - count(sentence, /”/g));
   if (curly) {
     return Math.sign(curly);
   }
@@ -85,16 +135,19 @@ function speechBalance(sentence: string): number {
 }
 
 // What a cut sentence leaves of the speech marks it held: the opening mark
-// (with the sentence's leading space and a French no-break space after it)
-// or the closing one (with the no-break space before it).
+// (with the sentence's leading space and the space French sets after it,
+// no-break or plain) or the closing one (with that space before it).
+const GERMAN_CLOSE_END = /[.!?,…]\s*“\s*$/;
+const REVERSED_GUILLEMETS = /»(?=[\p{L}\p{N}])|[\p{L}\p{N}.!?,…]«/u;
+
 export function speechMarkLeft(sentence: string): { open?: string; close?: string } {
   const balance = speechBalance(sentence);
   if (balance > 0) {
-    const mark = /([«“"])([\u00a0\u202f]?)/.exec(sentence);
+    const mark = /([«»„“"])([ \u00a0\u202f]?)/.exec(sentence);
     return mark ? { open: `${/^\s*/.exec(sentence)?.[0] ?? ""}${mark[1]}${mark[2]}` } : {};
   }
   if (balance < 0) {
-    const mark = /([\u00a0\u202f]?)([»”"])[^»”"]*$/.exec(sentence);
+    const mark = /([ \u00a0\u202f]?)([«»”“"])[^«»”“"]*$/.exec(sentence);
     return mark ? { close: `${mark[1]}${mark[2]}` } : {};
   }
   return {};

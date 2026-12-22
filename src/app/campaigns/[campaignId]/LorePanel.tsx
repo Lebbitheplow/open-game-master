@@ -13,12 +13,19 @@ import { WorldEntryLink, useOpenOnArrival } from "@/app/workshop/world/WorldEntr
 import { useUnsavedDraft } from "@/app/workshop/unsaved";
 import { findLostCreate, readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { LoreEntryActions } from "@/app/workshop/lore/LoreEntryActions";
 import { LoreEditorForm } from "@/app/workshop/lore/LoreEditorForm";
 import { LoreEntryRow, MentionedIn } from "@/app/workshop/lore/LoreEntryRow";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import { LoreRows } from "@/app/workshop/lore/LoreRows";
-import { blankLoreDraft, CATEGORY_LABELS, draftFromEntry, type LoreDraft, type LoreEntryView } from "@/app/workshop/lore/types";
+import { blankLoreDraft, CATEGORY_LABELS, draftFromEntry, draftFromVersion, type LoreDraft, type LoreEntryView } from "@/app/workshop/lore/types";
+import { LoreLenses } from "@/app/workshop/lore/LoreLenses";
+import { EarlierVersions } from "@/app/workshop/EarlierVersions";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { refOf } from "@/lib/worldforge/model";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import { taggedProvenance } from "@/lib/provenance/provenance-logic";
 
 // World lore builder: the lead's world bible. Entries feed the DM prompt
 // (pinned always, the rest retrieved by relevance) and the search_lore
@@ -37,6 +44,7 @@ export function LorePanel({
   openId,
   onWorldEntry,
   refreshKey = 0,
+  picturesOn = false,
 }: {
   campaignId: string;
   steersStory: boolean;
@@ -53,7 +61,13 @@ export function LorePanel({
   // record to open on arrival, and the way to its WorldForge entry.
   openId?: string | null;
   onWorldEntry?: (id: string) => void;
+  // The table paints pictures (its Story AI settings): the lore's author is
+  // offered "Paint from this entry". Off, no picture control is drawn.
+  picturesOn?: boolean;
 }) {
+  const capabilities = useCapabilities();
+  // An older host painted a lore entry's secret passages too.
+  const paintable = picturesOn && steersStory && hostOffers(capabilities, "lorePictures");
   const [loading, setLoading] = useState(true);
   const t = useT();
   // Whether a load has landed and what the last one said (issue 140): a
@@ -76,6 +90,10 @@ export function LorePanel({
     null,
   );
   const rows = layout === "rows";
+  // In a shared workshop: a turn on the entry open, one hold with its World
+  // tab page (the same WorldForge entry), and a save over another author's
+  // newer one refused to compare (SharedRecord.tsx). Nothing anywhere else.
+  const shared = useSharedRecord("world", editingId ? refOf("lore", editingId) : null, editingId !== null);
 
   useEffect(() => {
     let cancelled = false;
@@ -141,6 +159,7 @@ export function LorePanel({
   useOpenOnArrival(openId, loaded ? entries : null, (entry) => (steersStory ? startEdit(entry) : setReadingId(entry.id)));
   // In the workshop, an editor with changes is asked about before leaving.
   const openEntry = editingId ? entries.find((entry) => entry.id === editingId) ?? null : null;
+  const openProvenance = taggedProvenance(openEntry?.tags);
   // The PDF the open entry has saved (not the draft's): the one the editor
   // may read again for the rules search.
   const savedAttachment = openEntry?.attachmentPath ?? "";
@@ -156,8 +175,9 @@ export function LorePanel({
     setReadingId(null);
   }
 
-  async function submitDraft() {
-    if (!draft.title.trim() || !draft.body.trim()) {
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  async function submitDraft(over?: string) {
+    if (!draft.title.trim() || !draft.body.trim() || (editingId && shared.locked)) {
       return;
     }
     setBusy(true);
@@ -176,15 +196,19 @@ export function LorePanel({
         audience: draft.audience && draft.audience.length ? draft.audience : null,
         attachmentPath: draft.attachmentPath,
         style: draft.style,
+        // An older host's schema drops these unread.
+        aliases: draft.aliases,
+        priority: draft.priority,
+        ...(editingId ? shared.baseFields(over) : {}),
       };
-      const sent = await readWrite<{ entry?: LoreEntryView }>(t,
-        fetch(editingId ? `/api/campaigns/${campaignId}/lore/${editingId}` : `/api/campaigns/${campaignId}/lore`, {
-          method: editingId ? "PATCH" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }),
-        t("That entry could not be saved."),
-      );
+      const request = fetch(editingId ? `/api/campaigns/${campaignId}/lore/${editingId}` : `/api/campaigns/${campaignId}/lore`, {
+        method: editingId ? "PATCH" : "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      // Someone else saved it after it was opened: laid beside the form.
+      if (await shared.clashed(await request.catch(() => null))) return;
+      const sent = await readWrite<{ entry?: LoreEntryView }>(t, request, t("That entry could not be saved."));
       if (sent.error !== null) {
         // A new entry whose answer was lost is looked for before anything is
         // said, so a second press never makes two (WA-05). The form keeps
@@ -381,6 +405,21 @@ export function LorePanel({
   // differs.
   const editorForm = (
     <>
+      {/* A model's draft says so in the line every entry's origin takes
+          (ProvenanceLine.tsx): a lore entry keeps it as its ai-draft tag. */}
+      {openProvenance ? <ProvenanceLine provenance={openProvenance} /> : null}
+      {editingId ? (
+        <SharedRecordNotices
+          shared={shared}
+          mine={draft}
+          nameKey="title"
+          project={(theirs) => draftFromEntry(theirs as LoreEntryView)}
+          busy={busy}
+          onKeepTheirs={(theirs) => setDraft(draftFromEntry(theirs as LoreEntryView))}
+          onKeepMine={(base) => void submitDraft(base)}
+        />
+      ) : null}
+      <fieldset disabled={Boolean(editingId) && shared.locked} className="contents">
       <LoreEditorForm
         draft={draft}
         onChange={setDraft}
@@ -391,9 +430,17 @@ export function LorePanel({
         rows={rows}
         saved={editingId && savedAttachment ? { campaignId, entryId: editingId, attachmentPath: savedAttachment } : undefined}
       />
+      {editingId ? (
+        <EarlierVersions
+          record={{ campaignId, kind: "lore", id: editingId }}
+          savedAt={openEntry?.updatedAt}
+          onOpen={(version) => version.data && setDraft((current) => draftFromVersion(version.data!, current))}
+        />
+      ) : null}
+      </fieldset>
       {saveError ? <PanelError className="text-[11px]">{saveError}</PanelError> : null}
       <div className="flex gap-1.5" data-tour="lore-save">
-        <KitButton tone="primary" onClick={submitDraft} disabled={busy || !draft.title.trim() || !draft.body.trim()} busy={busy}>
+        <KitButton tone="primary" onClick={() => void submitDraft()} disabled={busy || !draft.title.trim() || !draft.body.trim() || (Boolean(editingId) && shared.locked)} busy={busy}>
           {editingId ? t("Save", { context: "table.notes.save" }) : t("Add")}
         </KitButton>
         <KitButton
@@ -420,12 +467,14 @@ export function LorePanel({
         ) : !loaded && loadError ? (
           <LoadFailed error={loadError} onRetry={retry} />
         ) : (
-          <LoreRows
-            entries={entries}
-            steersStory={steersStory}
-            onOpen={(entry) => (steersStory ? startEdit(entry) : setReadingId(entry.id))}
-            onNew={startAdd}
-          />
+          <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={refreshKey + reload}>
+            <LoreRows
+              entries={entries}
+              steersStory={steersStory}
+              onOpen={(entry) => (steersStory ? startEdit(entry) : setReadingId(entry.id))}
+              onNew={startAdd}
+            />
+          </LoreLenses>
         )}
         <Sheet
           open={editorOpen || reading !== null}
@@ -452,7 +501,7 @@ export function LorePanel({
             </div>
           ) : reading ? (
             <div className="reveal space-y-1">
-              <LoreBody entry={reading} targets={targets} onLink={followLink} dmView={steersStory} />
+              <LoreBody entry={reading} targets={targets} onLink={followLink} dmView={steersStory} campaignId={campaignId} />
               {reading.tags.length ? (
                 <p className="reveal text-[11px] text-stone-500">{reading.tags.join(" · ")}</p>
               ) : null}
@@ -490,6 +539,7 @@ export function LorePanel({
           {editorForm}
         </div>
       ) : null}
+      <LoreLenses campaignId={campaignId} steersStory={steersStory} targets={targets} refreshKey={refreshKey + reload}>
       {categories.map((category) => (
         <div key={category} className="mb-2">
           <SectionHead title={CATEGORY_LABELS[category]} glyph="tab-journal" level="h4" aside={entries.filter((entry) => entry.category === category).length} />
@@ -509,11 +559,13 @@ export function LorePanel({
                   onPin={() => void togglePin(entry)}
                   onDuplicate={() => void duplicate(entry)}
                   onDelete={() => void remove(entry.id)}
+                  onPictureChanged={paintable ? () => setReload((current) => current + 1) : undefined}
                 />
               ))}
           </ul>
         </div>
       ))}
+      </LoreLenses>
     </div>
   );
 }

@@ -21,7 +21,7 @@ import { CommandPalette } from "@/components/CommandPalette";
 import type { TourEnd } from "@/lib/tours/account-logic";
 import { finishTour, useTourFinished } from "@/lib/tours/tour-store";
 import { draftCount, worldPackDraftSchema } from "@/lib/worlds/draft";
-import { requestTourPrepare } from "@/lib/tours/prepare";
+import { requestTourPrepare, useToolOpenRequests } from "@/lib/tours/prepare";
 import { HUB_TOUR, HUB_TOUR_ID, SYSTEM_TOURS, systemTourId } from "@/lib/tours/workshop";
 import type { HelpTour } from "@/components/WorkshopHelpDialog";
 
@@ -37,6 +37,8 @@ import { useT } from "@/lib/locale";
 import { useWorkshopVersions } from "@/app/workshop/[workshopId]/useWorkshopVersions";
 import { mayLeaveDrafts } from "@/app/workshop/unsaved";
 import { CreateChooser } from "@/app/workshop/[workshopId]/CreateChooser";
+import { WorkshopShareProvider, shelfQuery, type WorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { ContentScopeProvider } from "@/lib/content-scope";
 import type { CreateStep } from "@/lib/workshop/create-choices";
 
 // The workshop shell: a hub of system cards, or one system open.
@@ -72,6 +74,9 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
   const [world, setWorld] = useState<WorldCount | null>(null);
   const [loading, setLoading] = useState(true);
   const [helpOpen, setHelpOpen] = useState(false);
+  // Bumped when a safety copy is restored (SafetyCopies.tsx): every tool on
+  // screen mounts again and reads the workshop as it now is.
+  const [restored, setRestored] = useState(0);
   // The tour on screen: the hub's, or a tool's, by id.
   const [tour, setTour] = useState<string | null>(null);
   const [helpMounted, setHelpMounted] = useState(false);
@@ -116,7 +121,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
   // their count comes from their own list route too.
   const loadHomebrew = useCallback(
     () =>
-      fetch("/api/homebrew")
+      fetch(`/api/homebrew${shelfQuery(workshopId)}`)
         .then((response) => (response.ok ? response.json() : null))
         .then((data: { entries?: Array<{ kind: string }> } | null) => {
           if (data?.entries) {
@@ -126,7 +131,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
         .catch(() => {
           // the card simply shows no figure until the next reload
         }),
-    [],
+    [workshopId],
   );
 
   // Pregens are library characters filed under the workshop, counted by
@@ -261,6 +266,9 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
     }
     setCreating((previous) => ({ prepare, ask: (previous?.ask ?? 0) + 1 }));
   }
+  // A tool asking for another to take over (a creature pasted in Homebrew
+  // is made in the Bestiary, src/app/workshop/paste/handoff.ts).
+  useToolOpenRequests((next, prepare) => createIn(next as SystemId, prepare));
 
   // A way in from the Create chooser (src/lib/workshop/create-choices.ts):
   // the page or tool that makes the thing, with that tool's own editor
@@ -302,6 +310,11 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
     ],
     [t, system],
   );
+  // Shared or not, for the editors deep in its tools (share-context.tsx).
+  const access = workshop?.access ?? "owner";
+  const shared = access === "coauthor" || Boolean(workshop?.coauthors);
+  const share: WorkshopShare | null = useMemo(() => (workshop ? { workshopId: workshop.id, access, shared } : null), [workshop, access, shared]);
+
   const tourSteps = tour === HUB_TOUR_ID ? HUB_TOUR : tour ? SYSTEM_TOURS[tour.replace(/^workshop-/, "")] ?? [] : [];
 
   if (loading) {
@@ -325,12 +338,20 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
   }
 
   return (
+    <WorkshopShareProvider value={share}>
+    {/* Every picker in a shared workshop reads its shelf, the owner's (src/lib/content-scope.tsx). */}
+    <ContentScopeProvider workshopId={shared ? workshop.id : null}>
     <main className="mx-auto w-full max-w-5xl flex-1 p-4 sm:p-6">
       {system ? null : (
         <WorkshopHeader
           workshop={workshop}
+          onCoauthors={(coauthors) => setWorkshop((current) => (current && current.coauthors !== coauthors ? { ...current, coauthors } : current))}
           onHelp={() => setHelpOpen(true)}
           onCreate={() => setChooserOpen(true)}
+          onRestored={() => {
+            setRestored((current) => current + 1);
+            void load();
+          }}
           onRenamed={(title) =>
             setWorkshop((current) => (current ? { ...current, title } : current))
           }
@@ -398,6 +419,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
       </div>
       {system ? (
         <SystemView
+          key={restored}
           workshop={workshop}
           system={system}
           bestiary={bestiary}
@@ -415,6 +437,9 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
           versions={versions}
           onHelp={() => setHelpOpen(true)}
           onRulesApplied={() => void load()}
+          // No stream carries a workshop's settings, so the Rules tool hands
+          // back what the server kept and Homebrew reads the same rules.
+          onSettingsChanged={(gameSettings) => setWorkshop((current) => (current ? { ...current, gameSettings } : current))}
           onHomebrewChanged={() => void loadHomebrew()}
           onPregensChanged={() => void loadPregens()}
           onThemesChanged={() => void load()}
@@ -422,6 +447,7 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
         />
       ) : (
         <SystemCards
+          key={restored}
           workshop={workshop}
           bestiary={bestiary}
           homebrew={homebrew}
@@ -436,6 +462,8 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
         />
       )}
     </main>
+    </ContentScopeProvider>
+    </WorkshopShareProvider>
   );
 }
 

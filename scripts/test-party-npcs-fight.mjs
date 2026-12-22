@@ -198,4 +198,119 @@ await test("a tracked NPC killed in a fight as a foe is dead in their record, an
   assert.doesNotMatch(npcRosterForPrompt(world.campaignId).find((npc) => npc.name === "Brother Osric").state, /dead/);
 });
 
+// Issue 1466: a magistrate left at the lock workshop (withParty never
+// cleared), her prisoner, and a man the watch cuffed all stood on the party's
+// side of every later fight, because a keeper nobody tracked was taken for a
+// hero and the travellers' places followed the party on every move.
+await test("issue 1466: a prisoner the watch holds, and a keeper set down elsewhere with hers, are at no later fight; the party's own prisoner is", async () => {
+  const { handleSetNpc } = await import("../src/lib/dm/social-tools.ts");
+  assert.ok((await world.invoke("move_party", { name: "Mallowcross" })).ok);
+  for (const name of ["Rusk Vell", "Elin Ward", "Caelan Voss", "Tam the Smuggler"]) {
+    upsertNpc({ campaignId: world.campaignId, name, location: "Mallowcross" });
+  }
+  state({ name: "Rusk Vell", custody: "captive", heldBy: "the Mallowcross watch", restraint: "chained", condition: "unconscious" });
+  state({ name: "Elin Ward", withParty: true });
+  state({ name: "Caelan Voss", custody: "captive", heldBy: "Elin Ward", restraint: "bound" });
+  state({ name: "Tam the Smuggler", custody: "captive", heldBy: "Brakk", restraint: "bound" });
+  assert.ok((await world.invoke("move_party", { name: "the upstream lock workshop" })).ok);
+  assert.ok((await world.invoke("move_party", { name: "Valebridge" })).ok);
+  handleSetNpc(world.campaign(), JSON.stringify({ name: "Elin Ward", location: "the upstream lock workshop" }));
+  assert.ok((await world.invoke("move_party", { name: "Chainhouse Low Landing" })).ok);
+  const fight = await world.beginFight([{ monster: "giant crab" }]);
+  const names = encounters.listEnemies(fight.id).map((row) => row.displayName);
+  for (const absent of ["Rusk Vell", "Elin Ward", "Caelan Voss"]) {
+    assert.ok(!names.includes(absent), `${absent} is not at the landing's fight: ${names.join(", ")}`);
+  }
+  assert.ok(names.includes("Tam the Smuggler"), `the party's own prisoner is: ${names.join(", ")}`);
+  assert.equal(getNpcByName(world.campaignId, "Rusk Vell").location, "Mallowcross");
+  assert.equal(getNpcByName(world.campaignId, "Rusk Vell").state.condition, "unconscious", "his record is untouched");
+  assert.equal(getNpcByName(world.campaignId, "Caelan Voss").state.heldBy, "Elin Ward");
+  for (const row of encounters.listEnemies(fight.id)) {
+    encounters.patchEnemyHp(row.id, 0, "dead");
+  }
+  assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
+});
+
+// Issue 1544: three senseless, bound captives were handed to the Sharia city
+// watch and left there, and still rolled initiative on the party's side of a
+// wolf fight and a harpy fight hours down the road, each posting "is
+// incapacitated and loses its turn" every round. The watch was no tracked NPC.
+await test("issue 1544: captives handed to a watch nobody tracks are at neither of the next two fights; the party's own prisoner and a travelling keeper's are at both", async () => {
+  const tools = await import("../src/lib/dm/encounter-tools.ts");
+  const { onPersonsTurn } = await import("../src/lib/dm/invoke.ts");
+  const { listRecentMessages } = await import("../src/lib/db/messages.ts");
+  const npc = (name) => getNpcByName(world.campaignId, name);
+  assert.ok((await world.invoke("move_party", { name: "Sharia" })).ok);
+  const captives = ["Bram Kessel", "Freight-yard raider 2", "Freight-yard raider 3"];
+  for (const name of [...captives, "Sergeant Odo", "Pell", "Warden Ysolt", "Nim", "Dace"]) {
+    upsertNpc({ campaignId: world.campaignId, name, location: "Sharia" });
+  }
+  // Taken on the road and dragged along: the party's own, travelling with it.
+  for (const name of captives) {
+    assert.ok(state({ name, custody: "captive", heldBy: "the party", restraint: "bound", condition: "unconscious", withParty: true }).ok);
+  }
+  // The record the reporter's backup held: a keeper nobody tracks, withParty false.
+  assert.ok(state({ name: "Bram Kessel", heldBy: "Sharia city watch", withParty: false }).ok);
+  // And the handover as a GM sends it, the new keeper and nothing else:
+  // parting from the party goes with it.
+  for (const name of captives.slice(1)) {
+    const handed = state({ name, heldBy: "Sharia city watch" });
+    assert.ok(handed.ok, JSON.stringify(handed));
+    assert.equal(npc(name).state.withParty, false, `${name} was handed over and still travels with the party`);
+    assert.match(handed.note, /stays here with them when the party moves/, handed.note);
+  }
+  // A tracked keeper who travels with the party, and her prisoner.
+  state({ name: "Sergeant Odo", withParty: true });
+  state({ name: "Pell", custody: "captive", heldBy: "Sergeant Odo", restraint: "bound" });
+  // A tracked keeper who stays in Sharia, and hers: handed to her off the road.
+  state({ name: "Nim", custody: "captive", heldBy: "Brakk", restraint: "chained", withParty: true });
+  const toWarden = state({ name: "Nim", heldBy: "Warden Ysolt" });
+  assert.equal(npc("Nim").state.withParty, false, "handed to a keeper who stays behind");
+  assert.match(toWarden.note, /Warden Ysolt does not travel with the party/, toWarden.note);
+  // The party's own prisoner, senseless and bound, and one handed from hero
+  // to travelling keeper, who goes on with the party.
+  state({ name: "Dace", custody: "captive", heldBy: "Brakk", restraint: "bound", condition: "unconscious", withParty: true });
+  assert.ok(state({ name: "Dace", heldBy: "Sergeant Odo" }).ok);
+  assert.equal(npc("Dace").state.withParty, true, "a keeper who travels with the party keeps them with it");
+
+  let lostLines = [];
+  for (const [place, monster] of [["the wolf road", "wolf"], ["the harpy cliffs", "giant crab"]]) {
+    assert.ok((await world.invoke("move_party", { name: place })).ok);
+    const fight = await world.beginFight([{ monster }]);
+    const rows = encounters.listEnemies(fight.id);
+    const names = rows.map((row) => row.displayName);
+    for (const absent of [...captives, "Warden Ysolt", "Nim"]) {
+      assert.ok(!names.includes(absent), `${absent} is not at the fight at ${place}: ${names.join(", ")}`);
+      assert.equal(npc(absent).location, "Sharia", `${absent} stayed in Sharia`);
+    }
+    for (const present of ["Sergeant Odo", "Pell", "Dace"]) {
+      assert.ok(names.includes(present), `${present} is at the fight at ${place}: ${names.join(", ")}`);
+      assert.equal(npc(present).location, place);
+    }
+    const live = encounters.getActiveEncounter(world.campaignId);
+    const dace = rows.find((row) => row.displayName === "Dace");
+    const pell = rows.find((row) => row.displayName === "Pell");
+    assert.ok(live.order.some((entry) => entry.enemyId === dace.id), "one senseless with the party keeps a place in the order");
+    assert.ok(dace.conditions.includes("unconscious") && dace.currentHp === 0);
+    // Two rounds walk past the two who cannot act: each is said once.
+    const sheets = world.sheets();
+    for (let round = 0; round < 2; round += 1) {
+      const now = encounters.getActiveEncounter(world.campaignId);
+      now.legendary.lost = [dace.id, pell.id];
+      encounters.saveEncounter(now);
+      onPersonsTurn(world.campaign(), (turn) => tools.autoActSkippedEnemies(world.campaign(), turn, encounters.getActiveEncounter(world.campaignId), [], sheets, new Map(sheets.map((sheet) => [sheet.id, sheet]))));
+    }
+    lostLines = listRecentMessages(world.campaignId, 200).map((message) => message.content).filter((content) => /loses its turn/.test(content));
+    for (const row of rows.filter((each) => live.sides[each.id] !== "party")) {
+      encounters.patchEnemyHp(row.id, 0, "dead");
+    }
+    assert.ok((await world.invoke("end_encounter", { outcome: "victory" })).ok);
+  }
+  // One line each per fight, where every round of both fights posted them.
+  const said = (name) => lostLines.join(" ").split(`${name} is `).length - 1;
+  assert.equal(said("Dace"), 2, `Dace's lost turn is said once a fight: ${lostLines.join(" | ")}`);
+  assert.equal(said("Pell"), 2, `Pell's lost turn is said once a fight: ${lostLines.join(" | ")}`);
+  assert.equal(npc("Bram Kessel").state.condition, "unconscious", "the watch's prisoner is as the record had him");
+});
+
 finish();

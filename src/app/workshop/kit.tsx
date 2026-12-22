@@ -86,6 +86,7 @@ export function OptionalStepper({
   suffix,
   disabled,
   className,
+  distance,
 }: {
   value: number | undefined | null;
   onChange: (next: number | "") => void;
@@ -98,6 +99,8 @@ export function OptionalStepper({
   suffix?: string;
   disabled?: boolean;
   className?: string;
+  // A distance in feet, shown in the reader's unit (NumberStepper).
+  distance?: boolean;
 }) {
   const t = useT();
   const set = typeof value === "number" && Number.isFinite(value);
@@ -113,6 +116,7 @@ export function OptionalStepper({
         size={size}
         suffix={suffix}
         disabled={disabled}
+        distance={distance}
       />
       {set && !disabled ? (
         <button type="button" aria-label={t("Clear {name}", { name: label })} title={t("Leave unset")} onClick={() => onChange("")} className={cn(ui.iconAction, "shrink-0 opacity-100 pointer-coarse:grid pointer-coarse:size-10 pointer-coarse:place-items-center")}>

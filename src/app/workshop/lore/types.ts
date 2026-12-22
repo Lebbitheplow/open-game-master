@@ -1,4 +1,5 @@
 import type { LoreStyle, LoreVisibility, WorldLoreCategory } from "@/lib/dm/world-lore-logic";
+import type { LorePriority } from "@/lib/dm/lore-keys-logic";
 
 // What the lore panel shows of an entry, and the words it uses for the
 // categories. Shared by the campaign's list and the workshop's rows so both
@@ -16,6 +17,14 @@ export type LoreEntryView = {
   audience?: string[] | null;
   attachmentPath?: string;
   style?: LoreStyle;
+  // The story's seat only (src/lib/dm/lore-keys-logic.ts).
+  aliases?: string[];
+  priority?: LorePriority;
+  updatedAt?: string;
+  // At a table, the totals already kept for the [[dice]] in the body, by
+  // which die it is (src/lib/db/inline-rolls.ts); absent in a workshop,
+  // where a tap only tries the roll.
+  rolled?: Record<number, number>;
 };
 
 export type LoreDraft = {
@@ -28,10 +37,12 @@ export type LoreDraft = {
   audience: string[] | null;
   attachmentPath: string;
   style: LoreStyle;
+  aliases: string[];
+  priority: LorePriority;
 };
 
 export function blankLoreDraft(): LoreDraft {
-  return { category: "geography", title: "", body: "", tags: "", visibility: "party", imagePath: "", audience: null, attachmentPath: "", style: "plain" };
+  return { category: "geography", title: "", body: "", tags: "", visibility: "party", imagePath: "", audience: null, attachmentPath: "", style: "plain", aliases: [], priority: "normal" };
 }
 
 export function draftFromEntry(entry: LoreEntryView): LoreDraft {
@@ -45,6 +56,28 @@ export function draftFromEntry(entry: LoreEntryView): LoreDraft {
     audience: entry.audience ?? null,
     attachmentPath: entry.attachmentPath ?? "",
     style: entry.style ?? "plain",
+    aliases: entry.aliases ?? [],
+    priority: entry.priority ?? "normal",
+  };
+}
+
+// An earlier save (src/lib/db/record-versions.ts loreVersionData) as the
+// form's draft. Its other names are not part of a version: WorldForge keeps
+// them, so the ones the entry has now stay.
+export function draftFromVersion(data: Record<string, unknown>, current: LoreDraft): LoreDraft {
+  const text = (value: unknown, fallback: string) => (typeof value === "string" ? value : fallback);
+  return {
+    ...current,
+    category: (text(data.category, current.category) as LoreDraft["category"]) || current.category,
+    title: text(data.title, current.title),
+    body: text(data.body, current.body),
+    tags: Array.isArray(data.tags) ? data.tags.filter((tag): tag is string => typeof tag === "string").join(", ") : current.tags,
+    visibility: data.visibility === "dm" ? "dm" : "party",
+    imagePath: text(data.imagePath, ""),
+    audience: Array.isArray(data.audience) ? data.audience.filter((id): id is string => typeof id === "string") : null,
+    attachmentPath: text(data.attachmentPath, ""),
+    style: data.style === "parchment" || data.style === "notice" ? data.style : "plain",
+    priority: data.priority === "keep" || data.priority === "spare" ? data.priority : "normal",
   };
 }
 

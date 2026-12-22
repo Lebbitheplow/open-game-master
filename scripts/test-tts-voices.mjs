@@ -28,6 +28,7 @@ const { enqueueNarrationAudio, narrationAudioPath, listNarrationAudio } = await 
 const { voiceRoster, setRosterVoice, castUnvoiced } = await import("../src/lib/tts-roster.ts");
 const { listCampaignVoices } = await import("../src/lib/db/voices.ts");
 const { voiceGender } = await import("../src/lib/tts-cast.ts");
+const { resolveTtsBackend } = await import("../src/lib/tts-backend.ts");
 const { subscribe } = await import("../src/lib/events.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign } = await import("../src/lib/db/campaigns.ts");
@@ -170,6 +171,20 @@ await test("casting the whole table gives everyone left a different voice", asyn
   assert.equal(new Set(voices).size, voices.length, "four speakers, four voices");
   assert.equal(voiceGender(entry("Wren").voice.voiceId), "f");
   assert.equal(await castUnvoiced(CAMP, voiceRoster(CAMP), "af_heart"), 0, "and nobody already cast is recast");
+});
+
+await test("on an OpenAI Realtime model a narrator saved with a voice it lacks keeps the default it is heard in", async () => {
+  const SIDE = createCampaign(owner.id, { title: "Realtime", description: "", theme: "high-fantasy", maxPlayers: 4, startingLevel: 1, difficulty: "normal" }).id;
+  // Ten speakers of no stated gender for nine voices: every voice but the
+  // narrator's is cast, so the narrator's would be too were it in the pool.
+  for (const name of ["Ivo", "Jory", "Kell", "Lune", "Moss", "Nell", "Orrin", "Pell", "Quill", "Rook"]) upsertNpc({ campaignId: SIDE, name });
+  const backend = resolveTtsBackend({ provider: "openai", openaiUrl: "", kokoroUrl: "", apiKey: "", sharedOpenAiKey: "", model: "gpt-realtime-2.1-mini", voice: "cedar" });
+  assert.equal(await castUnvoiced(SIDE, voiceRoster(SIDE), "nova", { backend }), 10);
+  const voices = voiceRoster(SIDE).map((member) => member.voice.voiceId);
+  assert.ok(!voices.includes("cedar"), "nova is read as cedar, the narrator's voice");
+  assert.equal(new Set(voices).size, 9);
+  assert.equal(voiceGender("marin"), "f");
+  assert.equal(voiceGender("cedar"), "m");
 });
 
 await test("a long passage asks for a short first clip and loses nothing", async () => {

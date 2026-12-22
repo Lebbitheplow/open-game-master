@@ -551,6 +551,12 @@ const travelSchema = z.object({
   // kind, a new one is a sea route, and a pass or a portal is charted from
   // the realms screen. Kept for a caller that knows the way it means.
   by: z.enum(["sea", "road", "portal"]).optional(),
+  // The players chose to march on past 8 hours in a day (unaskedForcedMarch
+  // below). Offered to nobody, as `by` is (the 48K tool budget), and named to
+  // nobody either: a model on llama-server can send only the fields its
+  // schema lists, so the players' word is taken from the turn it comes in.
+  // Kept for a caller that knows the table chose (the dice sweep).
+  forcedMarch: z.boolean().optional(),
 });
 
 // A system line in the transcript, the same shape every other engine uses to
@@ -756,7 +762,8 @@ function travelDays(
     legs.push(leg);
     // Something that finds the party on the road or in camp stops the
     // journey there: the table plays it out before the road goes on.
-    if (typeof leg.error === "string" || typeof leg.disturbed === "string" || count === args.days) {
+    // So does a forced march a failed save halted: the players choose there.
+    if (typeof leg.error === "string" || typeof leg.disturbed === "string" || leg.halted === true || count === args.days) {
       break;
     }
     // The evening in camp, then the night's rest to the next morning. The
@@ -782,7 +789,9 @@ function travelDays(
   if (legs.length === 1 && typeof legs[0].error === "string") {
     return legs[0];
   }
-  const travelled = legs.filter((leg) => typeof leg.error !== "string").length;
+  // A day a failed save halted was not travelled whole.
+  const haltedLeg = legs.find((leg) => leg.halted === true);
+  const travelled = legs.filter((leg) => typeof leg.error !== "string" && leg.halted !== true).length;
   const stopped = [...legs, ...nights].find((result) => typeof result.error === "string");
   const disturbed = [...legs, ...nights].map((result) => result.disturbed).find((note): note is string => typeof note === "string");
   // "1 night", never "1 nights".
@@ -793,7 +802,10 @@ function travelDays(
     legs,
     nights,
     ...(disturbed ? { disturbed } : {}),
-    note: disturbed
+    ...(haltedLeg ? { halted: true } : {}),
+    note: haltedLeg && !disturbed
+      ? `The journey stopped on day ${legs.length} of ${args.days}: ${typeof haltedLeg.note === "string" ? haltedLeg.note : "a failed save halted the forced march."} The rest of the road is a new travel call once the players have chosen.`
+      : disturbed
       ? `The journey stopped after ${travelled} of ${args.days} days, ${nights.length} ${nights.length === 1 ? "night" : "nights"} in camp: something found the party (disturbed). Narrate what was travelled up to it, then play it out; the rest of the road is a new travel call afterwards.`
       : typeof stopped?.error === "string"
         ? `The journey stopped after ${travelled} of ${args.days} days: ${stopped.error} Narrate what was travelled.`
@@ -801,6 +813,137 @@ function travelDays(
           ? `${args.days} days aboard the ${args.aboard}, under way day and night: ${nightsTold} with a ${night} rest aboard while she sailed on ${nightMiles} miles more. Narrate the voyage from the legs and the nights.`
           : `${args.days} days on the road, ${nightsTold} in camp with a ${night} rest. Narrate the journey from the legs and the nights.`,
   };
+}
+
+// A leg the AI sends past a traveller's 8 hours of marching today, with no
+// word that the players chose it, is refused before anything moves: a
+// forced march costs a Constitution save each hour and a level of
+// exhaustion on each failure. Qwen3.6-35B, told "marschiert zurück" at
+// 17:00 after a day's 8 hours on the road, sent another 8: seven saves,
+// six failed, exhaustion 6, and the hero died with no one asked
+// (play-test 2026-12-19). A person running the table is not held, nor a
+// leg ridden aboard.
+//
+// The players' word is the turn that follows: a leg refused here goes
+// through when it comes again in a later turn with the clock where it
+// stood, since the table has spoken in between. It was first a field the
+// model was to send back (forcedMarch), which the default local model
+// cannot do: llama-server holds a call to the fields its schema lists, and
+// gpt-oss-20b answered the players' "we push on" three times of three with
+// the same leg and no field, so the march the table chose was refused for
+// good. A restart forgets the question, and it is asked once more.
+//
+// The answer stays on record until the clock moves: a leg held for a
+// player's own dice is run again from its start (held-call.ts), and with
+// the answer struck off as it passed, the march the player had just rolled
+// for was refused on that second run. A march halted by a failed save
+// (forcedHourSaves) is the same question put by the road itself, so it is
+// recorded here too and the players' "we push on" is not asked twice.
+const marchesAsked = new Map<string, { instant: number; turnId: string }>();
+
+function unaskedForcedMarch(
+  campaignId: string,
+  turn: DmTurn,
+  args: z.infer<typeof travelSchema>,
+  travellers: readonly CharacterSheet[],
+  before: ReturnType<typeof getClock>,
+  legHours: number,
+  legMinutes: number,
+): ToolResult | null {
+  if (turn.actor !== "ai" || args.aboard || args.forcedMarch === true) {
+    return null;
+  }
+  const end = before.instant + legMinutes;
+  let past = 0;
+  let marched = 0;
+  for (const sheet of travellers) {
+    const span = forcedMarchSpan((before.marched ?? []).filter((earlier) => earlier.ids.includes(sheet.id)), end, legHours, before.longRests?.[sheet.id]);
+    if (span.to >= span.from && span.to - span.from + 1 > past) {
+      past = span.to - span.from + 1;
+      // The hours behind them today: those past 8 after this leg, less the leg.
+      marched = Math.max(0, span.to + NORMAL_TRAVEL_HOURS - legHours);
+    }
+  }
+  if (!past) {
+    return null;
+  }
+  const asked = marchesAsked.get(campaignId);
+  if (asked && asked.instant === before.instant && asked.turnId !== turn.id) {
+    return null;
+  }
+  marchesAsked.set(campaignId, { instant: before.instant, turnId: turn.id });
+  const left = Math.max(0, legHours - past);
+  // With the day's 8 hours already marched there is no shorter leg to offer
+  // ("stop after no more marching"). Naming a destination is not the choice,
+  // which is what the play-test's "marschiert zurück" was, so a table that
+  // did say it would push on is told the price once and asked to confirm,
+  // as a GM would before a march that can kill.
+  const choices = left ? `camp first (take_rest), stop after ${left} hour${left === 1 ? "" : "s"}, or push on` : "camp first (take_rest) or push on";
+  return {
+    error: `This leg is a forced march: the travellers have marched ${marched} hours today, and ${legHours} more would take ${past} hour${past === 1 ? "" : "s"} past 8, each a Constitution save that costs a level of exhaustion on a failure, and the march halts at the first one failed. Nothing moved: the clock and the march are as they were. Tell the players that price and ask whether they ${choices}; the choice is theirs, so end this reply on the question. Once they answer that they push on, send this call again and it goes through.`,
+    retry: true,
+  };
+}
+
+// The saves of a leg's hours past 8, rolled hour by hour before the leg
+// moves anything, so the march halts at the first hour anyone fails: the
+// travellers stop there and the players choose again, as a table does when
+// the GM calls for the ninth hour's save. Rolled all at once, one "we push
+// on" was seven saves in a row, six failed, and a hero dead of exhaustion
+// with no chance to stop (play-test 2026-12-19). A traveller who had
+// marched less of the day rolls only for their own hours past 8, the last
+// of the leg. One at 0 hit points is carried, not marching, and rolls none:
+// their death saves are the road's hours to roll (clock.ts), after these.
+// Null for a leg that adds no hour past 8.
+function forcedHourSaves(
+  campaign: Campaign,
+  turn: DmTurn,
+  travellers: readonly CharacterSheet[],
+  before: ReturnType<typeof getClock>,
+  legHours: number,
+  legMinutes: number,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+): { saves: Map<string, HourSave[]>; hours: number; halted: boolean } | null {
+  const end = before.instant + legMinutes;
+  const spans = travellers.map((sheet) => ({
+    sheet,
+    span: forcedMarchSpan((before.marched ?? []).filter((earlier) => earlier.ids.includes(sheet.id)), end, legHours, before.longRests?.[sheet.id]),
+  }));
+  const most = Math.max(0, ...spans.map(({ span }) => span.to - span.from + 1));
+  if (!most) {
+    return null;
+  }
+  const saves = new Map<string, HourSave[]>();
+  for (let step = 1; step <= most; step += 1) {
+    let failed = false;
+    for (const { sheet: stale, span } of spans) {
+      // Their own hour past 8 at this hour of the leg, if they have reached one.
+      const hour = span.to - (most - step);
+      const sheet = getSheetById(stale.id) ?? stale;
+      if (hour < span.from || sheet.deathSaves?.dead || sheet.currentHp <= 0) {
+        continue;
+      }
+      const [save] = hourlyConSaves({
+        campaign,
+        turn,
+        sheet,
+        hours: [{ hour, dc: forcedMarchSaveDc(hour) }],
+        said: (at) => saveSaid("at_hour", effectUsed("forced_march"), { named: true, at: 8 + at }),
+        reason: "forced march",
+        sheets,
+        sheetsById,
+      });
+      if (save) {
+        saves.set(sheet.id, [...(saves.get(sheet.id) ?? []), save]);
+        failed ||= save.failed;
+      }
+    }
+    if (failed && step < most) {
+      return { saves, hours: legHours - (most - step), halted: true };
+    }
+  }
+  return { saves, hours: legHours, halted: false };
 }
 
 // One stretch of marching: the hours or miles of one leg.
@@ -838,10 +981,28 @@ function travelStretch(
   if ("error" in leg) {
     return leg;
   }
+  let legHours = leg.hours;
+  // Asked before the water is set, so a refused leg moves nothing: its
+  // ration stayed on the clock though the refusal said nothing had moved,
+  // and "plenty" on a leg that never happened cleared a shortage.
+  const asked = unaskedForcedMarch(campaign.id, turn, args, travellers, before, legHours, leg.minutes);
+  if (asked) {
+    return asked;
+  }
+  // The hours past 8 are rolled before the leg moves anything, and a failed
+  // save halts it there: the leg is then the hours marched up to that one.
+  const hoursAsked = legHours;
+  const march = args.aboard ? null : forcedHourSaves(campaign, turn, travellers, before, legHours, leg.minutes, sheets, sheetsById);
+  if (march?.halted) {
+    const marched = travelLeg({ pace, terrain, hours: march.hours, weatherFactor, paceFactor });
+    if (!("error" in marched)) {
+      leg = marched;
+      legHours = marched.hours;
+    }
+  }
   if (args.water) {
     setWaterRation(campaign.id, args.water);
   }
-  const legHours = leg.hours;
 
   // A journey is a timeskip: the off-screen world moves roughly once per
   // four hours on the road (world arcs, NPC goals; zero model calls).
@@ -970,31 +1131,16 @@ function travelStretch(
   // level of exhaustion through the real exhaustion track.
   const dc = forcedMarchSaveDc(forced.to);
   const results: Array<{ name: string; saves: HourSave[]; failed: boolean; exhaustion?: number }> = [];
-  for (const { sheet: stale, span } of marchers) {
-    const sheet = getSheetById(stale.id) ?? stale;
-    // The road's hours rolled the dying's death saves before these (clock.ts):
-    // one who died in them was listed holding up, saves and all. A traveller
-    // whose own day is within 8 hours rolls none.
-    if (sheet.deathSaves?.dead || span.to < span.from) {
+  for (const { sheet: stale } of marchers) {
+    // Rolled before the leg moved (forcedHourSaves): a traveller whose own
+    // day is within 8 hours rolled none, nor one carried at 0 hit points.
+    const saves = march?.saves.get(stale.id) ?? [];
+    if (!saves.length) {
       continue;
     }
-    const hours = Array.from({ length: span.to - span.from + 1 }, (_, index) => ({
-      hour: span.from + index,
-      dc: forcedMarchSaveDc(span.from + index),
-    }));
-    const saves = hourlyConSaves({
-      campaign,
-      turn,
-      sheet,
-      hours,
-      said: (hour) => saveSaid("at_hour", effectUsed("forced_march"), { named: true, at: 8 + hour }),
-      reason: "forced march",
-      sheets,
-      sheetsById,
-    });
     const failures = saves.filter((entry) => entry.failed);
     results.push({
-      name: sheet.name,
+      name: (getSheetById(stale.id) ?? stale).name,
       saves,
       failed: failures.length > 0,
       ...(failures.length ? { exhaustion: failures[failures.length - 1].exhaustion } : {}),
@@ -1007,20 +1153,30 @@ function travelStretch(
   // weather and its exposure, the companions, the death saves the hours
   // rolled), with the forced march's saves on top: the GM narrates the march
   // from this result, and a long day left a hero's death unsaid.
+  const halted = Boolean(march?.halted);
+  const left = hoursAsked - legHours;
+  if (halted) {
+    // The halt is the road asking what the refusal of an unasked march asks:
+    // the players' answer in a later turn is their word (unaskedForcedMarch).
+    marchesAsked.set(campaign.id, { instant: end, turnId: turn.id });
+  }
   return {
     ok: true,
     pace,
     hours: legHours,
     forcedMarch: true,
     forcedMarchHours: extra,
+    ...(halted ? { halted: true, hoursAsked } : {}),
     dc,
     results,
     ...(now ? { now } : {}),
     ...weatherOutcome,
     ...(disturbed ? { disturbed } : {}),
     note:
-      (worn.length
-        ? `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): ${worn.join(", ")} failed and gained a level of exhaustion for each failed hour (server-applied).${exhaustionDeaths(results)}`
-        : `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): everyone holds up.`) + ` ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}`,
+      (halted
+        ? `Forced march halted: at hour ${8 + forced.to} of the day's march (DC ${dc}) ${worn.join(", ")} failed the save and gained a level of exhaustion (server-applied).${exhaustionDeaths(results)} The march stopped there, after ${legHours} of the ${hoursAsked} hours asked for: ${left} hour${left === 1 ? "" : "s"} of the road ${left === 1 ? "is" : "are"} left. Narrate the march up to the halt, then ask the players whether they camp (take_rest) or push on; the choice is theirs, so end this reply on the question. Once they answer that they push on, a new travel call goes through.`
+        : worn.length
+          ? `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): ${worn.join(", ")} failed and gained a level of exhaustion for each failed hour (server-applied).${exhaustionDeaths(results)}`
+          : `Forced march (the day's march reaches ${8 + forced.to} hours, one save for each hour past 8, up to DC ${dc}): everyone holds up.`) + ` ${paceNote}${weatherNotes.length ? ` ${weatherNotes.join(" ")}` : ""}`,
   };
 }

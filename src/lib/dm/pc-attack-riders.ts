@@ -37,6 +37,8 @@ export const MANEUVER_RIDERS: Array<{ maneuver: string; condition: string; save:
   { maneuver: "Goading Attack", condition: "goaded", save: "wis" },
 ];
 
+const NO_MANEUVER = new Set(["none", "no", "n/a", "null", "no maneuver"].map(textKey));
+
 // A Battle Master maneuver named on the swing: known, with a Superiority Die
 // left, on a weapon attack. The pool is only looked at; the die is spent on
 // the roll for Precision Attack and on the hit for every other maneuver.
@@ -45,7 +47,9 @@ export function pickManeuver(
   asked: string | undefined,
   weaponAttack: boolean,
 ): { refused: ToolError } | { maneuver: ManeuverPick | null } {
-  if (!asked?.trim()) {
+  // A small model fills every field it sees: "none" there means no maneuver,
+  // not one to look up (gpt-oss-20b sent it on a plain swing).
+  if (!asked?.trim() || NO_MANEUVER.has(textKey(asked))) {
     return { maneuver: null };
   }
   if (!weaponAttack) {

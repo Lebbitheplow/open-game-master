@@ -13,7 +13,9 @@ export type Op =
   // `rotate`: the picture is turned a quarter to the left to fill the box
   // (a wide map on an upright page); `round`: cut to a circle with a gold ring.
   | { k: "image"; src: string; x: number; y: number; w: number; h: number; fit: "contain" | "cover"; round?: boolean; rotate?: boolean }
-  | { k: "path"; d: string; x: number; y: number; fill: RGB; opacity?: number };
+  // `scale`: the path drawn larger or smaller about its origin (a printed
+  // card shrunk to fit its page, card-pdf.ts).
+  | { k: "path"; d: string; x: number; y: number; fill: RGB; opacity?: number; scale?: number };
 
 export type PageKind = "cover" | "body" | "plate";
 

@@ -200,7 +200,44 @@ async function budgetRow(id, fn) {
   // picture and a startling sting, so it is offered what any other table is
   // and the guard holds there too (issue 1343).
   const scary = { ...every, settings: { ...every.settings, imageGenerationEnabled: true, popScares: true } };
-  for (const [label, campaign, image] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true]]) {
+  // The busiest table with the GM's secrets, clues and clocks on (src/lib/
+  // dm/story-tool.ts): read_card answers "clues" and "clocks" and
+  // story_mark is offered, both only where the table has any, so the row
+  // gives the table some before it is measured.
+  const storyPrep = async () => {
+    const { insertStoryClue } = await import("../src/lib/db/story-clues.ts");
+    const { insertStoryClock } = await import("../src/lib/db/story-clocks.ts");
+    insertStoryClue(plain.id, { revelationId: "", text: "A torn page in the reeve's ledger", target: null });
+    insertStoryClock(plain.id, { name: "The ritual at the weir", segments: 6, attachKind: "threat", attachId: "", fills: "the dead rise.", pace: "day" });
+  };
+  // Every workshop feature at once on that table (the workshop build-out):
+  // its clues and clocks (above), a hero whose homebrew feat holds feature
+  // actions and whose class teaches an option pool (src/lib/srd/feature-
+  // actions.ts, workshop-pools.ts), and lore found by its other names
+  // (src/lib/dm/lore-keys-logic.ts). The actions and pools ride the tools a
+  // table already has and lore keys pick what the lore block already holds,
+  // so the row proves the whole set costs the model what story_mark does.
+  const everything = async () => {
+    const { createHomebrew } = await import("../src/lib/db/homebrew.ts");
+    const { insertLoreEntry } = await import("../src/lib/db/lore.ts");
+    const { setLoreAliases } = await import("../src/lib/db/world-forge.ts");
+    const wave = { name: "Cinder Wave", activation: "action", cost: { kind: "use" }, range: { kind: "self" }, target: { kind: "area", shape: "cone", feet: 15 }, steps: [{ kind: "save", ability: "dex", dc: { from: "cha" }, onSuccess: "half" }, { kind: "damage", dice: "3d6", type: "fire" }] };
+    createHomebrew(world.owner.id, { kind: "feat", name: "Ashborn Adept", data: { desc: "Fire answers you.", prerequisite: "", uses: { count: 2, recharge: "short", action: "bonus", effect: { kind: "none" } }, actions: [wave] } });
+    createHomebrew(world.owner.id, { kind: "option_pool", name: "Ember Secrets", data: { desc: "Secrets of the ash.", noun: "Secret", options: [{ id: "ash-sight", name: "Ash Sight", d: "You see through smoke.", actions: [{ ...wave, name: "Ash Gout" }] }] } });
+    world.addHero({ class: "warlock", level: 5, feats: ["Ashborn Adept"], features: [{ name: "Secret: Ash Sight", source: "Ember Secrets", description: "You see through smoke." }] });
+    const lore = insertLoreEntry({ campaignId: plain.id, category: "other", title: "The weir", body: "Where the ritual waits.", tags: [] });
+    setLoreAliases(plain.id, lore.id, ["the old dam", "Millbrook weir"]);
+  };
+  // And with ranked factions and a god (src/lib/dm/faction-ranks-logic.ts):
+  // adjust_reputation names whose favour only on a table with a god, so the
+  // row gives the table one before it is measured.
+  const gods = async () => {
+    const { insertFaction } = await import("../src/lib/db/factions.ts");
+    insertFaction(plain.id, { name: "The Reed Court", ranks: [{ at: 2, name: "Friend", priceShift: -10 }, { at: 4, name: "Sworn Blade", gift: { name: "Reed signet" } }] });
+    insertFaction(plain.id, { name: "The Morning Lord", kind: "deity", values: { honours: ["laid_to_rest"], abhors: ["necromancy"] }, ranks: [{ at: 2, name: "Devout", blessing: { name: "Dawn's Grace", modifiers: [{ field: "save", mode: "add", value: 1 }] } }] });
+  };
+  for (const [label, campaign, image, before] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true], ["every-family-scares-story", scary, true, storyPrep], ["every-workshop-feature", scary, true, everything], ["every-family-scares-story-gods", scary, true, gods]]) {
+    if (before) await before();
     const leanTokens = larger(campaign, image, true);
     const fullTokens = larger(campaign, image, false);
     const leanSpare = 48_000 - leanTokens - MIN_LEAN_ROOM_TOKENS;
@@ -213,6 +250,39 @@ async function budgetRow(id, fn) {
       assert.ok(fullSpare >= 3_000, `the full set is ${fullTokens} tokens at a ${label} table: ${fullSpare} spare on a 64K window, under the 3,000 the guard keeps`);
     });
   }
+  // Who did it (src/lib/dm/faction-tools.ts PLACE_NOTE): a table with a
+  // faction is offered faction_note's place, state and by, paid for with the
+  // two sentences of adjust_reputation the factions block already says. The
+  // gods row above measured the busiest table with them on; this one holds
+  // that they were on, and that the trimmed set did not grow past what the
+  // sentences gave back by more than the 8 tokens the row had to spare.
+  await budgetRow("budget:lean-48k:every-family-scares-story-gods-place-fields", () => {
+    const tools = turnModule.dmTurnTools(scary, false, true, true);
+    const note = tools.find((tool) => tool.function.name === "faction_note");
+    assert.deepEqual(Object.keys(note.function.parameters.properties), ["faction", "note", "secret", "place", "state", "by"]);
+    assert.deepEqual(note.function.parameters.properties.by.enum, ["party", "world"]);
+    const spare = 48_000 - larger(scary, true, true) - MIN_LEAN_ROOM_TOKENS;
+    budgetLines.push(`48K trimmed with faction_note's place fields on: ${spare} spare (1,508 before them)`);
+    assert.ok(spare >= 1_500, `${spare} spare with the place fields on`);
+  });
+  // The living world (src/lib/world): a place held, a clock that changes a
+  // place, news untold. It is read by code, so once the table has a faction
+  // (and with it faction_note's place fields, measured above) a place that
+  // changes adds no tool and no field: the busiest table costs the same with
+  // a changed place as without (the GAME STATE line it adds is written only
+  // for a place that changed).
+  await budgetRow("budget:lean-48k:every-family-scares-story-living-world", async () => {
+    const before = [larger(scary, true, true), larger(scary, true, false)];
+    const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
+    const { insertFaction } = await import("../src/lib/db/factions.ts");
+    const { changePlace } = await import("../src/lib/world/place-changes.ts");
+    const { insertStoryClock } = await import("../src/lib/db/story-clocks.ts");
+    const town = upsertCurrentLocation({ campaignId: plain.id, name: "Millbrook" });
+    const faction = insertFaction(plain.id, { name: "The Iron Hand", goal: "take the valley" });
+    assert.ok(!("error" in changePlace(plain.id, { locationId: town.id, kind: "held", faction: faction.id, why: "the gates opened", by: "gm" })));
+    insertStoryClock(plain.id, { name: "The siege", segments: 4, attachKind: "faction", attachId: faction.id, fills: "the town falls.", pace: "day", placeEffect: { place: "Millbrook", state: "razed", faction: "" } });
+    assert.deepEqual([larger(scary, true, true), larger(scary, true, false)], before, "the living world added tool definitions");
+  });
 }
 
 // The compact windows the docs promise (src/lib/story-window.ts,
@@ -295,6 +365,79 @@ for (const table of TABLES) {
     assert.ok(first, `${table.id}: the turn was refused for room on a ${window} window: ${String(turn?.error ?? "").slice(0, 200)}`);
     assert.deepEqual(shed, [], `${table.id}: the first call of the turn gave up ${shed.length} of the ${richest.length} tools its compact set offers (the call needs ${need} tokens of the ${window - REPLY_FLOOR} a ${window} window leaves)`);
     assert.ok(spare >= COMPACT_SPARE, `${table.id}: the compact call is ${need} tokens, ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves; under ${COMPACT_SPARE}, the next argument on a core tool sheds tools`);
+  });
+}
+// A prepared fight's notes in the game state (issue 1500, step 2): the
+// busiest table of the matrix, every optional family on, in a fight, on the
+// 48K window the trimmed set is promised. Two tables alike but for a note
+// that fills the form. What the note adds to the first call of a turn is
+// its own words and the one line that labels them, and it costs the call no
+// tool.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { insertEncounterTemplate } = await import("../src/lib/db/encounter-templates.ts");
+  const { applyTemplateExtras } = await import("../src/lib/dm/template-apply.ts");
+  const { fightNote, fightNoteLine, TEMPLATE_NOTES_MAX } = await import("../src/lib/dm/encounter-template-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const notes = "Skirmish from the treeline; never close with armoured foes; scatter when the shaman drops. ".repeat(10).slice(0, TEMPLATE_NOTES_MAX);
+  const line = fightNoteLine(fightNote(notes));
+  const measure = async (prepared) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    if (prepared) {
+      // The plan laid on the fight as a GM's Deploy and
+      // run_prepared_encounter lay it, which is where the note is copied.
+      const template = insertEncounterTemplate({
+        campaignId: tableWorld.campaignId,
+        name: "The treeline",
+        enemies: busiest.fight,
+        battlefield: "",
+        map: { mapId: null, scene: null, seed: null, theme: null, ambient: null, width: null, height: null },
+        notes,
+        extras: {},
+        createdByUserId: tableWorld.owner.id,
+      });
+      applyTemplateExtras(tableWorld.campaign(), tableWorld.owner.id, template);
+    }
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      carries: first ? JSON.stringify(first.messages).includes(JSON.stringify(line).slice(1, -1)) : false,
+      // The same call with the note's line taken out: what the note costs is
+      // read off one table. Two tables' fights differ by chance (the board
+      // generated, who rolled what for initiative), which moved the count
+      // between them by up to 25 tokens and failed this row one run in five.
+      needWithoutNote: first ? requestTokens(JSON.parse(JSON.stringify(first.messages).split(JSON.stringify(line).slice(1, -1)).join("")), first.tools) : null,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const noted = await measure(true);
+  const added = noted.need === null || noted.needWithoutNote === null ? null : noted.need - noted.needWithoutNote;
+  const spare = noted.need === null ? null : window - REPLY_FLOOR - noted.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a prepared fight with ${notes.length} characters of notes: call ${noted.need} tokens (${plain.need} without the notes, ${added} added; the line itself is ${estimateTokens(line)}), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:prepared-fight-notes", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(noted.profile, "lean", `a ${window} window plays on the trimmed profile: ${noted.error}`);
+    assert.ok(plain.need !== null && noted.need !== null, `a turn was refused for room: ${plain.error} ${noted.error}`);
+    assert.equal(plain.carries, false, "a fight nobody prepared carries no notes");
+    assert.equal(noted.carries, true, "the prepared fight's notes are in the first call of the turn");
+    assert.deepEqual(noted.offered, plain.offered, "the notes cost the call a tool");
+    assert.ok(added <= estimateTokens(line) + 16, `the notes added ${added} tokens to the call; the line itself is ${estimateTokens(line)}`);
+    assert.ok(spare >= 1_500, `with the notes the call is ${noted.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
 model.close();

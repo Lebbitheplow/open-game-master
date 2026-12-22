@@ -517,6 +517,37 @@ export const AFTER_ROLL_ROWS = [
     note: "Use your reaction: {name} rolls that d20 again and must use the new roll. Your own Lucky does nothing until the end of your next turn.",
   },
   {
+    // A workshop feature's or magic item's bonus that holds only when
+    // something does, asked of the roller as the roll lands
+    // (src/lib/srd/situational-bonus.ts): free, each once a roll, and only
+    // where it could turn the roll.
+    id: "situational",
+    feature: "A bonus when something holds",
+    cost: "own",
+    reaction: false,
+    kinds: ["check", "save", "attack"],
+    whose: "own",
+    effect: "own",
+    module: "situational-bonus.ts",
+    when: "short",
+    label: "{name}",
+    note: "Take it only if that holds now.",
+  },
+  {
+    // The same bonus to the damage of a hit that stands.
+    id: "situational_hit",
+    feature: "A damage bonus when something holds",
+    cost: "own",
+    reaction: false,
+    kinds: ["attack"],
+    whose: "own",
+    effect: "own",
+    module: "situational-bonus.ts",
+    when: "hit",
+    label: "{name}",
+    note: "Take it only if that holds now.",
+  },
+  {
     // The Storm Rune's prophetic state (Rune Knight 7): a reaction gives a
     // roll of the knight or a creature in sight within 60 feet advantage
     // (mt-fb-runes.ts).

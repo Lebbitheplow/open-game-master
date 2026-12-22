@@ -40,7 +40,11 @@ await row("796-march-crosses-a-dawn-fed-free", {
   setClockInstant(fed.campaignId, 10 * DAY + 20 * 60);
   const townie = fed.addHero({ class: "fighter", level: 3, maxHp: 30, abilities: { con: 30 }, gold: 50, equipment: [{ name: "Rations (1 day)", qty: 3 }, { name: "Waterskin", qty: 1 }] });
   assert.equal((await fed.invoke("set_lifestyle", { characterIds: [townie.id], lifestyle: "modest" })).ok, true);
+  // The four hours past 8 hold: a save failed on chance halts the march
+  // short of the dawn.
+  fed.dice(20, 20, 20, 20);
   const marched = await fed.invoke("travel", { hours: 12 });
+  fed.clearDice();
   assert.equal(marched.ok, true, marched.error);
   const paid = 50 - fed.sheet(townie.id).gold;
   const eaten = 3 - qty(fed, townie.id, "Rations (1 day)");

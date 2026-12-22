@@ -1,5 +1,6 @@
 "use client";
 
+import { inlineExpression } from "@/lib/dm/inline-dice-logic";
 import { Dices } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
@@ -90,50 +91,63 @@ function blocks(source: string): Block[] {
 }
 
 const INLINE = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g;
-// [[1d6]] in a handout or a house rule is a die to roll, not a link
-// (docs/vtt-parity-implementation-plan.md 5.6).
-const DICE = /^\s*(\d{0,2}d\d{1,3}(?:\s*[+-]\s*\d{1,3})?)\s*$/i;
 
-function RollChip({ expression, onRoll }: { expression: string; onRoll?: (expression: string) => Promise<number | null> }) {
+// [[1d6]] in a handout, a house rule or a lore entry is a die to roll, not
+// a link (docs/vtt-parity-implementation-plan.md 5.6), read by the same rule
+// the server rolls them by (inline-dice-logic.ts), so the chips count the
+// dice the way the kept totals do.
+function RollChip({ expression, index, kept, onRoll }: { expression: string; index: number; kept?: number; onRoll?: (expression: string, index: number) => Promise<number | null> }) {
   const [result, setResult] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  const shown = result ?? kept ?? null;
   return (
     <button
       type="button"
       disabled={!onRoll || busy}
+      aria-busy={busy}
       onClick={async () => {
         if (!onRoll) {
           return;
         }
         setBusy(true);
         try {
-          setResult(await onRoll(expression));
+          setResult(await onRoll(expression, index));
         } finally {
           setBusy(false);
         }
       }}
-      title={onRoll ? `Roll ${expression}` : expression}
-      className="inline-flex items-center gap-1 rounded-md border border-amber-700/60 bg-amber-950/40 px-1.5 py-0 align-baseline font-mono text-[0.85em] text-amber-100 hover:bg-amber-900/40 disabled:opacity-70"
+      title={onRoll ? (shown !== null ? `${expression} came to ${shown}. Roll it again` : `Roll ${expression}`) : expression}
+      aria-label={onRoll ? (shown !== null ? `${expression} came to ${shown}. Roll it again` : `Roll ${expression}`) : expression}
+      data-testid="inline-die"
+      className="motion-press inline-flex min-h-7 items-center gap-1 rounded-md border border-amber-700/60 bg-amber-950/40 px-1.5 py-0 align-baseline font-mono text-[0.85em] text-amber-100 hover:bg-amber-900/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400 disabled:opacity-70"
     >
-      <Dices className="size-3" />
+      <Dices className="size-3" aria-hidden="true" />
       {expression}
-      {result !== null ? <span className="fx-pop font-semibold text-amber-300">{result}</span> : null}
+      {shown !== null ? <span key={shown} className="fx-pop font-semibold text-amber-300">{shown}</span> : null}
     </button>
   );
 }
 
-type InlineOptions = { onRoll?: (expression: string) => Promise<number | null> };
+type InlineOptions = {
+  onRoll?: (expression: string, index: number) => Promise<number | null>;
+  totals?: Record<number, number>;
+  // Counts the dice in reading order across blocks, so each chip knows its
+  // place in the text and the kept total that goes with it.
+  dice: { next: number };
+};
 
 function inline(
   text: string,
   targets: LoreLinkTarget[],
   onLink?: (target: LoreLinkTarget) => void,
-  options: InlineOptions = {},
+  options: InlineOptions = { dice: { next: 0 } },
 ): ReactNode[] {
   const nodes: ReactNode[] = [];
   splitLoreLinks(text, targets).forEach((segment, index) => {
-    if (segment.kind === "link" && DICE.test(segment.name)) {
-      nodes.push(<RollChip key={`roll-${index}`} expression={segment.name.replace(/\s+/g, "")} onRoll={options.onRoll} />);
+    const expression = segment.kind === "link" ? inlineExpression(segment.name) : null;
+    if (expression) {
+      const at = options.dice.next++;
+      nodes.push(<RollChip key={`roll-${index}`} expression={expression} index={at} kept={options.totals?.[at]} onRoll={options.onRoll} />);
       return;
     }
     if (segment.kind === "link") {
@@ -195,6 +209,7 @@ export function Markdown({
   style = "plain",
   dmView = false,
   onRoll,
+  totals,
 }: {
   source: string;
   // Names the [[links]] may resolve to.
@@ -204,12 +219,15 @@ export function Markdown({
   style?: LoreStyle;
   // Renders :::secret blocks in a marked box instead of dropping them.
   dmView?: boolean;
-  // Rolls a [[1d6]] chip; without it the chip is only a label.
-  onRoll?: (expression: string) => Promise<number | null>;
+  // Rolls a [[1d6]] chip; without it the chip is only a label. `index` is
+  // which die in the text it is.
+  onRoll?: (expression: string, index: number) => Promise<number | null>;
+  // The totals already kept for the text's dice at a table, by index.
+  totals?: Record<number, number>;
 }) {
   const rendered = blocks(source);
   const look = STYLE_CLASS[style];
-  const options: InlineOptions = { onRoll };
+  const options: InlineOptions = { onRoll, totals, dice: { next: 0 } };
   const renderBlocks = (list: Block[], keyPrefix = ""): ReactNode[] =>
     list.map((block, index) => {
       const key = `${keyPrefix}${index}`;

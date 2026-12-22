@@ -57,3 +57,28 @@ export function chatShapeErrors(messages) {
   closeRun((messages ?? []).length);
   return errors;
 }
+
+// The calls in `messages` whose arguments are text that is no JSON, in plain
+// words, or none. llama-server refuses a request that carries one whenever
+// the model's template takes a call's arguments as an object (common/chat.cpp
+// func_args_not_string: 500 "Failed to parse tool call arguments as JSON"),
+// and a hosted API that turns the call into its own shape has nothing to
+// turn. The model client sends such a call back with no arguments
+// (src/lib/chat-roles-logic.ts readableCallArguments).
+export function unreadableCallArguments(messages) {
+  const errors = [];
+  for (const [at, message] of (messages ?? []).entries()) {
+    for (const call of Array.isArray(message?.tool_calls) ? message.tool_calls : []) {
+      const sent = call?.function?.arguments;
+      if (typeof sent !== "string") {
+        continue;
+      }
+      try {
+        JSON.parse(sent);
+      } catch {
+        errors.push(`message ${at}: the arguments of the call ${call?.id ?? call?.function?.name} are not JSON`);
+      }
+    }
+  }
+  return errors;
+}

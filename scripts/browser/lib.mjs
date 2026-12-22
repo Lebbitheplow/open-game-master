@@ -71,6 +71,10 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     // scenario that dictates stands in the device's own recognizer, the same
     // here as on CI.
     STT_URL: "off",
+    // Enemies at their block's own hit points, not a roll of its hit dice
+    // (src/lib/dm/encounter-spawn.ts fieldedStats): a scenario reads the
+    // numbers a fight shows.
+    ENEMY_HIT_POINTS: "average",
     // Nor this machine's .env.server (its models, utility models and keys):
     // an empty value above falls back to that file, so OPENAI_API_KEY ""
     // could not keep a key out. The server reads no file at all.
@@ -475,11 +479,12 @@ async function appNavigate(page, route, ids, touch) {
     await tile.waitFor({ state: "visible", timeout: 30_000 });
     await tap(tile);
     await eventually(async () => (await shellPath(page))?.startsWith(`/campaigns/${campaign}`), { timeoutMs: 30_000, label: `the app in campaign ${campaign}` });
-    // A page under the campaign (its character chooser, its table): once the
-    // campaign is open, push the full route on the shell's router, the way
-    // the lobby's own links do.
+    // A page under the campaign (its character chooser, its table), or the
+    // table opened on a panel (?panel=story&section=clocks, the Next session
+    // page's links): once the campaign is open, push the full route on the
+    // shell's router, the way the lobby's and the sheet's own links do.
     const rest = route.slice(`/campaigns/${campaign}`.length);
-    if (rest && !rest.startsWith("?")) {
+    if (rest) {
       await push(route);
     }
   } else {
@@ -625,4 +630,17 @@ export async function axeViolations(page, selector) {
         nodes: violation.nodes.slice(0, 3).map((node) => node.target.join(" ")),
       }));
   }, selector);
+}
+
+// A control's laid-out size, for the finger-size checks. Its rectangle read
+// while it, or the dialog it sits in, is still moving in is scaled by the
+// entrance (38px of 40 on a CI runner), and can fall a fraction of a pixel
+// short by rounding (27.99993 of 28); the layout's own numbers do neither.
+export async function laidOutBox(locator) {
+  return locator
+    .evaluate((node) => {
+      const rect = node.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: node.offsetWidth ?? rect.width, height: node.offsetHeight ?? rect.height };
+    })
+    .catch(() => null);
 }

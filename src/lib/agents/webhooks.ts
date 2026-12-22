@@ -762,7 +762,12 @@ export async function runPlayerWebhooksOnce(now = Date.now(), send: typeof fetch
         const revision = randomUUID();
         enqueue(sub, grant, { type: state.lifecycle === "ended" ? "campaign_ended" : state.lifecycle === "paused" ? "campaign_paused" : "campaign_resumed", opportunityId: `lifecycle:${state.lifecycle}:${revision}` }, now);
       }
-      db.prepare(`UPDATE player_webhooks SET lifecycle = ? WHERE id = ?`).run(state.lifecycle, sub.id);
+      // Written only when it moved: this runs every second for every
+      // subscription, and an unconditional write was a disk write a second
+      // at a table where nothing was happening.
+      if (current.lifecycle !== state.lifecycle) {
+        db.prepare(`UPDATE player_webhooks SET lifecycle = ? WHERE id = ?`).run(state.lifecycle, sub.id);
+      }
       for (const o of state.opportunities) enqueue(sub, grant, o, now);
     })();
     const due = db.prepare(`SELECT * FROM player_webhook_deliveries WHERE subscription_id = ? AND state = 'pending'

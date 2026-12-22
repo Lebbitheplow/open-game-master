@@ -233,6 +233,55 @@ test("reopening an arc quest reopens its thread, and the arc's own refresh still
   assert.equal(setStoryArc(arcTable.id, arcLive().storyArc), false, "a write that changes no quest says so");
 });
 
+// Play-test 2026-12-19: quests the story finished stood on the log as done
+// with every step still open, since nothing but tick_objective ticks a step
+// and the storyteller seldom calls it. A quest settled done has done its
+// steps; one failed keeps the steps it got to.
+test("a quest settled done shows its steps done, whether the arc or set_quest settled it", () => {
+  editQuest(arcRow("sa1").id, { status: "active", objectives: arcRow("sa1").objectives.map((objective) => ({ ...objective, done: false })) });
+  const arc = arcLive().storyArc;
+  setStoryArc(arcTable.id, { ...arc, subArcs: arc.subArcs.map((subArc) => (subArc.id === "sa1" ? { ...subArc, status: "resolved" } : subArc)) });
+  assert.equal(arcRow("sa1").status, "done");
+  assert.ok(arcRow("sa1").objectives.every((objective) => objective.done), "the arc closing the thread ticks its goal");
+  handleSetQuest(arcLive(), JSON.stringify({ title: "Escort the cart", objectives: ["Meet at the gate", "Reach Holt"] }));
+  const finished = handleSetQuest(arcLive(), JSON.stringify({ quest: "Escort the cart", status: "done" }));
+  assert.equal(finished.ok, true, finished.error);
+  assert.deepEqual(finished.quest.objectives.map((objective) => objective.done), [true, true], "set_quest done ticks the steps");
+  const restated = handleSetQuest(arcLive(), JSON.stringify({ title: "Guard the well", objectives: ["Watch at dusk", "Catch the thief"], status: "done" }));
+  assert.deepEqual(restated.quest.objectives.map((objective) => objective.done), [true, true], "and so does a quest written done");
+  handleSetQuest(arcLive(), JSON.stringify({ title: "Save the mill", objectives: ["Reach the mill", "Put out the fire"] }));
+  handleTickObjective(arcLive(), JSON.stringify({ quest: "Save the mill", objective: "Reach the mill" }));
+  const lost = handleSetQuest(arcLive(), JSON.stringify({ quest: "Save the mill", status: "failed" }));
+  assert.deepEqual(lost.quest.objectives.map((objective) => objective.done), [true, false], "a failed quest keeps the steps it got to");
+});
+
+// The rule is how a done quest reads, not ticks written when it is settled:
+// written then, a person's Done in the Quests panel (the quests route calls
+// editQuest with the status alone) still read 1 of 2, so did every quest a
+// table had settled before, and a quest opened again stood open with every
+// step done, an arc quest's goal among them.
+test("a done quest reads with its steps done however it was settled, and opened again shows the steps it had reached", () => {
+  const steps = (quest) => quest.objectives.map((objective) => objective.done);
+  const { quest: ferry } = handleSetQuest(arcLive(), JSON.stringify({ title: "Find the ferryman", objectives: ["Ask at the docks", "Cross at dusk"] }));
+  handleTickObjective(arcLive(), JSON.stringify({ quest: "Find the ferryman", objective: "Ask at the docks" }));
+  assert.deepEqual(steps(editQuest(ferry.id, { status: "done" })), [true, true], "the panel's Done reads as the storyteller's does");
+  assert.deepEqual(steps(listQuests(arcTable.id).find((quest) => quest.id === ferry.id)), [true, true], "and so on the log every screen loads");
+  assert.deepEqual(steps(editQuest(ferry.id, { title: "Find the old ferryman" })), [true, true]);
+  assert.deepEqual(steps(editQuest(ferry.id, { status: "active" })), [true, false], "marked Active again, it shows the steps the party had reached");
+  handleSetQuest(arcLive(), JSON.stringify({ quest: "Find the old ferryman", status: "done" }));
+  const reopened = handleSetQuest(arcLive(), JSON.stringify({ quest: "Find the old ferryman", status: "active" }));
+  assert.deepEqual(steps(reopened.quest), [true, false], "and so when set_quest settles it and opens it again");
+  assert.match(renderQuestsForPrompt(listQuests(arcTable.id)), /Find the old ferryman \(\[x\] Ask at the docks; \[ \] Cross at dusk\)/, "the storyteller reads the open step as open");
+  // The arc closed sa1 above with its goal never ticked: reopened, the goal is open.
+  assert.deepEqual(steps(arcRow("sa1")), [true]);
+  assert.deepEqual(steps(editQuest(arcRow("sa1").id, { status: "active" })), [false], "a reopened arc quest's goal is open again");
+  // A row as a table settled it before the rule: done, its steps open.
+  const old = insertQuest({ campaignId: arcTable.id, title: "Clear the cellar", status: "done", objectives: [{ id: "o1", text: "Kill the rats", done: false }, { id: "o2", text: "Tell the innkeeper", done: false }] });
+  assert.deepEqual(steps(old), [true, true], "a quest settled before reads done with no migration");
+  assert.deepEqual(steps(editQuest(old.id, { status: "failed" })), [false, false], "a failed quest never reads its steps done");
+  assert.deepEqual(steps(editQuest(old.id, { status: "hidden" })), [false, false]);
+});
+
 test("ticking an arc quest's last step closes the thread too", () => {
   editQuest(arcRow("sa1").id, { status: "active", objectives: arcRow("sa1").objectives.map((objective) => ({ ...objective, done: false })) });
   heard.length = 0;

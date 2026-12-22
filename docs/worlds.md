@@ -261,10 +261,48 @@ so a browser never contacts the registry's host. An entry without one, or
 whose picture fails to load, is shown with its genre's cover plate. Prepared
 worlds under `bundles` take a `thumbnail` the same way.
 
-The browser filters both its lists, what can be downloaded and what is
-installed, by a search over the name, blurb, franchise, edition, author and
-`inspiredBy`, by base genre, and by original world against fan work (whether
+The browser filters its lists (the packs to download, the prepared worlds
+and what is installed) by a search over the name, blurb, franchise, edition,
+author, `inspiredBy`, tags and licence, by base genre, by tag, by kind (world
+packs or prepared worlds), and by original world against fan work (whether
 `rightsHolder` is set) (`src/lib/worlds/plugin-filter.ts`).
+
+### Browsing details
+
+Every entry, under `packs` or `bundles`, may carry these optional fields for
+the browser. None is required, an index without them lists exactly as before,
+and a field the server cannot read (a tag that is not a word, a size that is
+not a number) is shown as absent rather than refusing the whole index:
+
+| Field | What it is |
+|---|---|
+| `tags` | Up to 12 short words to filter by (`"horror"`, `"coastal"`), each up to 30 letters. Read in lower case; repeats are dropped. |
+| `licence` | The terms the work is shared under: `"CC-BY-4.0"`, `"CC0"`, `"OGL-1.0a"`, `"ORC"`, `"MIT"`, `"own"` (the author's own terms), or any words of up to 60 letters. `license` is read the same. |
+| `size` | The download's size in bytes. |
+| `description` | A longer account, up to 2,000 letters, shown in the entry's detail view. `blurb` stays the one line on the card. |
+| `updated` | When it last changed, as the index writes it (`"2026-12-01"`). |
+
+```json
+{
+  "id": "your_world",
+  "tags": ["coastal", "horror"],
+  "licence": "CC-BY-4.0",
+  "size": 48213,
+  "description": "A drowned coast where the lighthouses keep more than ships away.",
+  "updated": "2026-12-01"
+}
+```
+
+Each card then says whether the entry is an original world or a fan work,
+its licence and its size, and a Details button opens the whole entry
+(description, version, author, licence, size, the author's page and the
+unofficial notice) before anything is installed. Installing is unchanged:
+only an admin can, from the card or the detail view.
+
+`scripts/build-world-registry.mjs` writes `size` for every pack, and copies
+`tags`, `licence` and `description` from a pack's manifest when the author
+put them there; the installer drops those three from an installed pack, so
+they cost it nothing.
 
 ### No registry is built in
 

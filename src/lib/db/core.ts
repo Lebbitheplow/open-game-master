@@ -19,7 +19,10 @@ import { proficiencyBonusOf } from "@/lib/srd/proficiency";
 import type { WornMagicItem } from "@/lib/srd/magic-items";
 import { featsAsRun, registerTableFeatReader } from "@/lib/srd/feat-effects";
 import { tableFeatsFrom } from "@/lib/db/table-feats";
-import { tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
+import { actionIndexFrom, tableFeatureActionsFrom, tableFeatureEffectsFrom, tableFeatureTextsFrom, tableUsesFrom } from "@/lib/db/table-uses";
+import { registerActionIndexReader, registerFeatureActionReader } from "@/lib/srd/workshop-actions";
+import { registerGearActionReader } from "@/lib/srd/workshop-actions-registry";
+import { readFeatureActions } from "@/lib/srd/feature-actions-check";
 import { registerFeatureEffectReader } from "@/lib/srd/workshop-effects";
 import { registerWorkshopTextReader, registerWorkshopUseReader } from "@/lib/srd/workshop-uses";
 import { registerTableHazardReader } from "@/lib/srd/table-hazards";
@@ -55,6 +58,18 @@ registerWorkshopTextReader((campaignId) => {
 registerFeatureEffectReader((campaignId) => {
   const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
   return db ? tableFeatureEffectsFrom(db, campaignId) : new Map();
+});
+// And the actions they carry (src/lib/srd/workshop-actions.ts), by feature
+// for a sheet's holding and by name for the spell tools.
+registerFeatureActionReader((campaignId) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? tableFeatureActionsFrom(db, campaignId) : new Map();
+});
+// An item's actions as its gear carries them, checked whole on the server.
+registerGearActionReader(readFeatureActions);
+registerActionIndexReader((authorIds) => {
+  const db = resyncingDb ?? globalThis.__localRoleplayDb ?? null;
+  return db ? actionIndexFrom(db, authorIds) : new Map();
 });
 // And its traps, poisons and diseases (src/lib/srd/table-hazards.ts).
 registerTableHazardReader((campaignId) => {
@@ -229,7 +244,7 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE TABLE IF NOT EXISTS homebrew_entries (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      kind TEXT NOT NULL CHECK (kind IN ('spell','feat','item','race','background','archetype','monster','hazard','class')),
+      kind TEXT NOT NULL CHECK (kind IN ('spell','feat','item','race','background','archetype','monster','hazard','class','option_pool','enhancement')),
       slug TEXT NOT NULL,
       name TEXT NOT NULL,
       data_json TEXT NOT NULL,
@@ -335,6 +350,10 @@ function ensureSchema(db: SqliteDatabase) {
     );
 
     CREATE INDEX IF NOT EXISTS idx_pending_rolls_turn ON pending_rolls(turn_id, status);
+    -- A table's open rolls are read on every load of the table. Rows are
+    -- kept once answered, so without this the read walked every roll ever
+    -- asked for in every campaign.
+    CREATE INDEX IF NOT EXISTS idx_pending_rolls_campaign ON pending_rolls(campaign_id, status);
 
     -- Audit trail of DM-driven sheet mutations (damage, loot, XP, ...).
     CREATE TABLE IF NOT EXISTS sheet_audit (
@@ -736,6 +755,71 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_world_paint_jobs_entry ON world_paint_jobs (campaign_id, ref, created_at);
 
+    -- Session recaps (src/lib/dm/session-recap.ts): one row per ended
+    -- session, written in the background when it ends. party_json is the
+    -- recap every seat reads (where we left off, in short, the full story),
+    -- gm_json the GM's track of secrets and arcs. status runs queued,
+    -- writing, ready (or failed, cancelled); boot is the process that took
+    -- the job, so a restart's lost job is taken up again.
+    CREATE TABLE IF NOT EXISTS session_recaps (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      status TEXT NOT NULL,
+      progress_json TEXT NOT NULL DEFAULT '{}',
+      from_seq INTEGER NOT NULL,
+      to_seq INTEGER NOT NULL,
+      started_at TEXT NOT NULL DEFAULT '',
+      ended_at TEXT NOT NULL DEFAULT '',
+      attendees_json TEXT NOT NULL DEFAULT '[]',
+      party_json TEXT NOT NULL DEFAULT '',
+      gm_json TEXT NOT NULL DEFAULT '',
+      source TEXT NOT NULL DEFAULT '',
+      error TEXT NOT NULL DEFAULT '',
+      edited_by TEXT NOT NULL DEFAULT '',
+      edited_at TEXT,
+      boot TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, number)
+    );
+
+    -- Each member's own recap of a session ("What you did", then "The rest
+    -- of the table") and whether they have read it. A member with no row
+    -- (joined later) reads the party's recap and is never nagged about it.
+    CREATE TABLE IF NOT EXISTS session_recap_seats (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      character_id TEXT NOT NULL DEFAULT '',
+      character_name TEXT NOT NULL DEFAULT '',
+      seat_json TEXT NOT NULL DEFAULT '',
+      note_id TEXT NOT NULL DEFAULT '',
+      read_at TEXT,
+      PRIMARY KEY (campaign_id, number, user_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_session_recap_seats_user ON session_recap_seats (user_id, read_at);
+
+    -- A session's recap in the campaign's Discord channel
+    -- (src/lib/discord/recap-post.ts): where its post stands (review,
+    -- queued, posted, failed, skipped), the message to edit when the recap
+    -- changes and the webhook it was posted through, the recap's version it
+    -- carries (recap_at, its updated_at then), and when to try again after
+    -- Discord asked to wait. Never the webhook's address.
+    CREATE TABLE IF NOT EXISTS session_discord_posts (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      state TEXT NOT NULL,
+      message_id TEXT NOT NULL DEFAULT '',
+      webhook_id TEXT NOT NULL DEFAULT '',
+      posted_at TEXT,
+      recap_at TEXT NOT NULL DEFAULT '',
+      attempts INTEGER NOT NULL DEFAULT 0,
+      retry_at TEXT,
+      error TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, number)
+    );
+
     CREATE TABLE IF NOT EXISTS battle_tokens (
       id TEXT PRIMARY KEY,
       map_id TEXT NOT NULL REFERENCES battle_maps(id) ON DELETE CASCADE,
@@ -877,6 +961,23 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_world_facts
       ON world_facts(campaign_id, status, category);
 
+    -- A Cast creature's regional effects made facts of its home
+    -- (src/lib/dm/regional-marks.ts): which facts are whose, where, and the
+    -- in-world instant the fading after its death ends (NULL while it lives).
+    CREATE TABLE IF NOT EXISTS regional_marks (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      npc_id TEXT NOT NULL,
+      place TEXT NOT NULL,
+      effects_json TEXT NOT NULL DEFAULT '[]',
+      fact_ids_json TEXT NOT NULL DEFAULT '[]',
+      fades_at INTEGER,
+      seen INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_regional_marks ON regional_marks(campaign_id);
+
     -- Semantic memory index: verbatim transcript spans ("scenes") from
     -- closed chapters with local embeddings (384-dim Float32 BLOBs),
     -- built at chapter close by src/lib/dm/memory-index.ts. Two-phase
@@ -966,6 +1067,64 @@ function ensureSchema(db: SqliteDatabase) {
       updated_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_factions ON factions(campaign_id, name);
+
+    -- Secrets and clues (src/lib/story/clues-logic.ts): a clue the
+    -- storyteller may give from wherever the party is, pointing at the
+    -- "Something hidden" card it reveals. The same rows serve a workshop
+    -- (prep, never delivered) and a campaign (delivered_at set when the
+    -- party has it). revelation_id is a storyboard card id: a beat in this
+    -- board, or the source card a prep card keeps (campaign_prep_cards).
+    CREATE TABLE IF NOT EXISTS story_clues (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      revelation_id TEXT NOT NULL DEFAULT '',
+      text TEXT NOT NULL,
+      target_kind TEXT NOT NULL DEFAULT '',
+      target_id TEXT NOT NULL DEFAULT '',
+      target_name TEXT NOT NULL DEFAULT '',
+      delivered_at TEXT,
+      delivered_how TEXT NOT NULL DEFAULT '',
+      sort INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_story_clues ON story_clues(campaign_id, revelation_id);
+
+    -- The revelations a campaign's party has learned, by card id, with the
+    -- title as it read then, so the chronicle and the next-session page can
+    -- still name one whose card was since edited away.
+    CREATE TABLE IF NOT EXISTS story_learned (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      revelation_id TEXT NOT NULL,
+      title TEXT NOT NULL DEFAULT '',
+      learned_how TEXT NOT NULL DEFAULT '',
+      learned_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, revelation_id)
+    );
+
+    -- Progress clocks (src/lib/story/clocks-logic.ts): a named circle of
+    -- segments that fills as a faction, quest or threat moves on. In a
+    -- workshop attach_id is a faction row or a "reason to go" card; in a
+    -- campaign it is a faction row or a quest. history_json is the clock's
+    -- own record of every move, which travels with it in a bundle.
+    CREATE TABLE IF NOT EXISTS story_clocks (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name TEXT NOT NULL,
+      segments INTEGER NOT NULL DEFAULT 6,
+      filled INTEGER NOT NULL DEFAULT 0,
+      attach_kind TEXT NOT NULL DEFAULT 'threat',
+      attach_id TEXT NOT NULL DEFAULT '',
+      fills TEXT NOT NULL DEFAULT '',
+      pace TEXT NOT NULL DEFAULT 'day',
+      carry INTEGER NOT NULL DEFAULT 0,
+      history_json TEXT NOT NULL DEFAULT '[]',
+      filled_at TEXT,
+      sort INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_story_clocks ON story_clocks(campaign_id, attach_kind);
 
     -- House-rules chunks: campaigns.house_rules_text split into retrievable
     -- pieces (src/lib/dm/rules-logic.ts). Rechunked on every save; enabled and
@@ -1305,6 +1464,35 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_roll_tables_campaign
       ON roll_tables(campaign_id, name);
 
+    -- The totals the dice engine rolled for [[1d6]] written into a text at a
+    -- table (src/lib/db/inline-rolls.ts), so the storyteller and the GM read
+    -- the same number until the text changes. subject names the text
+    -- ("lore:<id>"); text_print is the wording the totals were rolled for.
+    CREATE TABLE IF NOT EXISTS inline_rolls (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      subject TEXT NOT NULL,
+      text_print TEXT NOT NULL,
+      totals_json TEXT NOT NULL DEFAULT '{}',
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, subject)
+    );
+
+    -- A GM's own starters (src/lib/db/user-starters.ts): a shop, fight,
+    -- table, person or place they made, saved to start the next one from.
+    -- starter_json has the shape of a ready-made one of its kind.
+    CREATE TABLE IF NOT EXISTS user_starters (
+      id TEXT PRIMARY KEY,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      name TEXT NOT NULL,
+      starter_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_user_starters_user
+      ON user_starters(user_id, kind);
+
     -- Visual themes a player made (docs/custom-themes.md): a workshop's own,
     -- or the copy a campaign took when its table put one on. The definition
     -- names a built-in theme and what was changed from it: two colours and
@@ -1478,6 +1666,10 @@ function ensureSchema(db: SqliteDatabase) {
 
   // A database that made the table before the seat was kept with it.
   addColumns("table_departures", [["seat_json", `TEXT`]]);
+
+  // Where a bell row leads when it is pressed (a session's recap), a path on
+  // this server; empty for the rows that lead nowhere.
+  addColumns("notifications", [["href", `TEXT NOT NULL DEFAULT ''`]]);
 
   addColumns("campaign_members", [
     // Party-lead mute: the member stays at the table and can read, but the
@@ -2025,12 +2217,52 @@ function ensureSchema(db: SqliteDatabase) {
     // '' for the campaign's home realm, which is every place made before
     // realms existed and every place of a single-realm table.
     ["realm_id", `TEXT NOT NULL DEFAULT ''`],
+    // Kept off the players' Region map until the party gets there or the GM
+    // shows it (src/lib/overworld/place-visibility.ts). 0 for every place
+    // made before, which is what they always were: shown.
+    ["hidden", `INTEGER NOT NULL DEFAULT 0`],
+    // The names a place was known by before a rename everywhere (notes wave
+    // C1, src/lib/codex/rename.ts): a move_party that still says the old name
+    // finds this place instead of founding a second one.
+    ["aliases_json", `TEXT NOT NULL DEFAULT '[]'`],
   ]);
   // The places already on record are filed once, by their names, as a new
   // campaign's are when they are made.
   if (!placesHadParents) {
     fileSubAreasByName(db);
   }
+
+  // The Codex (notes wave C1, src/lib/db/codex.ts). A GM's pin or hide on an
+  // entry, by what it is (an NPC row or a place row), and every rename
+  // everywhere with each text it changed, so the rename can be undone. Not
+  // story state: a rewind leaves both as they are.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS codex_marks (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK (kind IN ('person','place')),
+      subject_id TEXT NOT NULL,
+      pinned INTEGER NOT NULL DEFAULT 0,
+      hidden INTEGER NOT NULL DEFAULT 0,
+      -- A place the GM put in the players' codex before the party reached it.
+      shown INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, kind, subject_id)
+    );
+    CREATE TABLE IF NOT EXISTS codex_renames (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK (kind IN ('person','place')),
+      subject_id TEXT NOT NULL,
+      from_name TEXT NOT NULL,
+      to_name TEXT NOT NULL,
+      changes_json TEXT NOT NULL,
+      total INTEGER NOT NULL DEFAULT 0,
+      user_id TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      undone_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_codex_renames ON codex_renames(campaign_id, created_at);
+  `);
 
   addColumns("battle_tokens", [
     // Walking, flying or burrowing (src/lib/battlemap/types.ts). Flying
@@ -2126,6 +2358,31 @@ function ensureSchema(db: SqliteDatabase) {
       saved_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_homebrew_versions_entry ON homebrew_versions (entry_id, id);
+    -- A campaign's own record as it was before each save: a lore entry, a
+    -- WorldForge entry, a prepared fight, a Storyboard card
+    -- (src/lib/db/record-versions.ts).
+    CREATE TABLE IF NOT EXISTS record_versions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL,
+      record_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      data_json TEXT NOT NULL,
+      saved_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_record_versions_record ON record_versions (campaign_id, kind, record_id, id);
+    -- The whole workshop as it stood before an import, a merge or a
+    -- delete of many things (src/lib/db/workshop-snapshots.ts).
+    CREATE TABLE IF NOT EXISTS workshop_snapshots (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      reason TEXT NOT NULL,
+      label TEXT NOT NULL,
+      counts_json TEXT NOT NULL,
+      payload_json TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
+    CREATE INDEX IF NOT EXISTS idx_workshop_snapshots_campaign ON workshop_snapshots (campaign_id, created_at);
     CREATE TABLE IF NOT EXISTS private_homebrew (
       entry_id TEXT PRIMARY KEY REFERENCES homebrew_entries(id) ON DELETE CASCADE,
       source TEXT NOT NULL,
@@ -2162,6 +2419,114 @@ function ensureSchema(db: SqliteDatabase) {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_voice_transcript_campaign ON voice_transcript(campaign_id, started_at);
+
+    -- A session played somewhere else and brought in (src/lib/session-upload):
+    -- recorded in the page, uploaded as audio, or pasted as text. The row is
+    -- the job's whole state, so a restart picks it up where it stood. Older
+    -- servers ignore the table, so it needs no schema revision.
+    CREATE TABLE IF NOT EXISTS session_uploads (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      created_by TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      status TEXT NOT NULL,
+      stage TEXT NOT NULL DEFAULT '',
+      done_seconds REAL NOT NULL DEFAULT 0,
+      total_seconds REAL NOT NULL DEFAULT 0,
+      stage_started_at TEXT,
+      engine TEXT NOT NULL DEFAULT '',
+      error TEXT NOT NULL DEFAULT '',
+      played_at TEXT NOT NULL,
+      attendees_json TEXT NOT NULL DEFAULT '[]',
+      files_json TEXT NOT NULL DEFAULT '[]',
+      speakers_json TEXT NOT NULL DEFAULT '{}',
+      text TEXT NOT NULL DEFAULT '',
+      keep_audio INTEGER NOT NULL DEFAULT 0,
+      progress_json TEXT NOT NULL DEFAULT '{}',
+      session_number INTEGER,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      finished_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_session_uploads_campaign ON session_uploads(campaign_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_session_uploads_status ON session_uploads(status);
+
+    -- Who a name on a recording's track is at this table ("Alice" on a
+    -- Discord bot's track is the player of Mara), kept so the next upload
+    -- asks nothing it was told before.
+    CREATE TABLE IF NOT EXISTS session_speaker_names (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name_key TEXT NOT NULL,
+      speaker_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, name_key)
+    );
+  `);
+  // The transcript view (src/lib/voice/transcript-view-logic.ts): a line the
+  // GM corrected says so, and a session uploaded afterwards names its own
+  // session, since its lines are stored long after the time they were said.
+  const transcriptColumns = db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>;
+  if (!transcriptColumns.some((column) => column.name === "session_number")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN session_number INTEGER`);
+  }
+  if (!transcriptColumns.some((column) => column.name === "edited_at")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN edited_at TEXT`);
+  }
+  // Lines of an uploaded session carry the upload and, once it is in the
+  // story, its session number, so a transcript is read per session even
+  // when the session was played weeks before it was brought in. Older
+  // servers ignore the columns. Each is added only when missing, since the
+  // transcript view adds session_number too and either may run first.
+  const uploadColumns = new Set((db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>).map((column) => column.name));
+  const uploadAdds: Array<[string, string]> = [
+    ["upload_id", "TEXT"],
+    ["session_number", "INTEGER"],
+    ["ended_at", "TEXT"],
+    ["track", "TEXT NOT NULL DEFAULT ''"],
+  ];
+  for (const [name, type] of uploadAdds) {
+    if (!uploadColumns.has(name)) db.exec(`ALTER TABLE voice_transcript ADD COLUMN ${name} ${type}`);
+  }
+  db.exec(`CREATE INDEX IF NOT EXISTS idx_voice_transcript_upload ON voice_transcript(upload_id, started_at)`);
+  // Telling voices apart in a one-microphone recording
+  // (src/lib/speaker-separation): which voice said each line (1, 2, ...;
+  // NULL when the GM placed the line by hand or nobody could tell), the
+  // voices an upload heard and who the GM said each is, where in the
+  // recording each voice spoke, and the voice prints a table keeps so a
+  // later session recognises its people. A print is numbers a speaker model
+  // gives, never sound; each comes from one voice of one upload, so naming
+  // that voice again moves it, and a member who forgets theirs deletes the
+  // rows. Older servers ignore all of it.
+  if (!uploadColumns.has("voice")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN voice INTEGER`);
+  }
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS session_upload_voices (
+      upload_id TEXT NOT NULL REFERENCES session_uploads(id) ON DELETE CASCADE,
+      voice INTEGER NOT NULL,
+      print BLOB NOT NULL,
+      seconds REAL NOT NULL,
+      guess_json TEXT,
+      choice_json TEXT,
+      has_sample INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (upload_id, voice)
+    );
+    CREATE TABLE IF NOT EXISTS session_upload_timelines (
+      upload_id TEXT PRIMARY KEY REFERENCES session_uploads(id) ON DELETE CASCADE,
+      runs_json TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS voice_prints (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      owner TEXT NOT NULL,
+      user_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+      upload_id TEXT NOT NULL,
+      voice INTEGER NOT NULL,
+      print BLOB NOT NULL,
+      seconds REAL NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (upload_id, voice)
+    );
+    CREATE INDEX IF NOT EXISTS idx_voice_prints_campaign ON voice_prints(campaign_id, owner);
   `);
 
   // Read-aloud voices for speakers who are not NPCs (issue 97): a character
@@ -2240,6 +2605,14 @@ function ensureSchema(db: SqliteDatabase) {
     // never by saveEncounter, so a handler holding a stale Encounter cannot
     // send back someone who has arrived.
     ["away_ids_json", `TEXT NOT NULL DEFAULT '[]'`],
+    // A prepared fight's notes, copied when the fight was deployed (issue
+    // 1500, src/lib/dm/template-apply.ts), for the storyteller's game state
+    // while the fight is on. On the fight's own row, so it ends and reverts
+    // with the fight, and a note edited in the workshop since does not
+    // change a fight already running. Read and written only by
+    // getEncounterNote and setEncounterNote: it is never part of the
+    // Encounter a client's view is drawn from.
+    ["prepared_note", `TEXT NOT NULL DEFAULT ''`],
     // Once-a-turn and once-a-round marks of features off the turn budget
     // (Grim Harvest, Keeper of Souls, Form of the Beast's bite), as
     // {key: stamp} (src/lib/dm/turn-marks.ts). In the database, so a restart
@@ -2296,6 +2669,10 @@ function ensureSchema(db: SqliteDatabase) {
   addColumns("roll_tables", [
     ["drawn_json", `TEXT NOT NULL DEFAULT '[]'`],
     ["no_replacement", `INTEGER NOT NULL DEFAULT 0`],
+    // Where the rows came from, as a homebrew entry keeps it
+    // (src/lib/provenance/provenance-logic.ts): JSON, '' for a table written
+    // here. A model's part is never cleared (src/lib/db/roll-tables.ts).
+    ["provenance", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   // The scene layer (docs/workshop-parity-audit.md phase 13): labels on
@@ -2550,11 +2927,55 @@ function ensureSchema(db: SqliteDatabase) {
   // A faction's territory is the realms it holds ('[]' for none named).
   // A realm's own world pack, when it is not the campaign's.
   addColumns("lore_entries", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // What goes first when the storyteller's lore block runs out of room:
+  // 1 keep, 0 normal, -1 spare (src/lib/dm/lore-keys-logic.ts).
+  addColumns("lore_entries", [["priority", `INTEGER NOT NULL DEFAULT 0`]]);
   addColumns("world_facts", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("quests", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("calendar_events", [["realm_id", `TEXT NOT NULL DEFAULT ''`]]);
   addColumns("factions", [["realm_ids_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  // Ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's kind
+  // ('faction', or 'deity' for a god whose standing is each worshipper's
+  // own), the ranks its standing earns, and the deeds it holds dear and
+  // abhors.
+  addColumns("factions", [
+    ["kind", `TEXT NOT NULL DEFAULT 'faction'`],
+    ["ranks_json", `TEXT NOT NULL DEFAULT '[]'`],
+    ["values_json", `TEXT NOT NULL DEFAULT '{}'`],
+  ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
+
+  // The living world (src/lib/world/place-state-logic.ts): what has happened
+  // to a place (held by a faction, besieged, razed, ruined, plagued,
+  // abandoned) and the states it had before, each marked heard when the
+  // party knows it. '' is a place at peace. On the place's own row, so a
+  // turn revert, a chapter rewind and a copy of the campaign carry it.
+  addColumns("locations", [
+    ["state_json", `TEXT NOT NULL DEFAULT ''`],
+    ["state_history_json", `TEXT NOT NULL DEFAULT '[]'`],
+  ]);
+  // Word around town (src/lib/world/news-logic.ts): a fact the world wrote as
+  // news (an arc's rung, an NPC's deed, a faction's move, a place changing
+  // hands), which the party hears on arriving somewhere word has reached,
+  // and when it heard it. The world's off-screen lines written before this
+  // column were news too, and are marked so once.
+  const factsHadNews = (db.prepare(`PRAGMA table_info(world_facts)`).all() as Array<{ name: string }>).some((column) => column.name === "news");
+  addColumns("world_facts", [
+    ["news", `INTEGER NOT NULL DEFAULT 0`],
+    ["heard_at", `TEXT NOT NULL DEFAULT ''`],
+  ]);
+  if (!factsHadNews) {
+    db.prepare(
+      `UPDATE world_facts SET news = 1
+       WHERE source = 'simulation' AND known_by IN ('dm', 'party')
+         AND (fact LIKE 'Off-screen, "%' OR fact LIKE 'Off-screen, % achieved what they were working toward:%'
+              OR fact LIKE 'Off-screen, % outmaneuvered %' OR fact LIKE '% gained ground toward: %'
+              OR fact LIKE '% suffered a setback in: %' OR fact LIKE '% grew stronger as "%')`,
+    ).run();
+  }
+  // What a progress clock does to a place when it fills
+  // (src/lib/story/clocks-logic.ts ClockPlaceEffect): '' for nothing.
+  addColumns("story_clocks", [["place_effect_json", `TEXT NOT NULL DEFAULT ''`]]);
 
   addColumns("npcs", [
     // Their own voice for read-aloud (docs/vtt-parity-implementation-plan.md
@@ -2617,6 +3038,11 @@ function ensureSchema(db: SqliteDatabase) {
     // 0.1): their personality axes, kept when the sheet is dismissed so a
     // deed still weighs by who they are. '' for every ordinary NPC.
     ["companion_sheet_id", `TEXT NOT NULL DEFAULT ''`],
+    // The name their stand-in face was picked from (src/lib/placeholders.ts
+    // npcFaceSeed), written when they are first renamed: '' while it is
+    // still their name. Kept so a rename never swaps the face the table
+    // knows, and so an existing campaign keeps every face it shows today.
+    ["face_seed", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   addColumns("relationships", [
@@ -2935,6 +3361,21 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE UNIQUE INDEX IF NOT EXISTS idx_player_webhook_stops_poll ON player_webhook_stops(poll_token_hash) WHERE poll_token_hash IS NOT NULL;
     CREATE INDEX IF NOT EXISTS idx_player_webhook_stops_grant ON player_webhook_stops(grant_id, campaign_id);
+    -- A connected GM agent's write sent with a requestId (issue 1462): the
+    -- answer it got, so a retry after a dropped reply returns that answer
+    -- instead of rolling, damaging or narrating twice. result is NULL while
+    -- the call runs or when its outcome is unknown. Kept a day
+    -- (src/lib/agents/call-receipts.ts).
+    CREATE TABLE IF NOT EXISTS agent_call_receipts (
+      grant_id TEXT NOT NULL REFERENCES agent_grants(id) ON DELETE CASCADE,
+      request_id TEXT NOT NULL,
+      tool TEXT NOT NULL,
+      fingerprint TEXT NOT NULL,
+      result TEXT,
+      created_at INTEGER NOT NULL,
+      PRIMARY KEY (grant_id, request_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_call_receipts_created ON agent_call_receipts(created_at);
 
     -- Every call an agent made, from either door: a program narrating a turn
     -- (grant_kind 'turn') or a player's connected session ('connection').
@@ -2951,6 +3392,38 @@ function ensureSchema(db: SqliteDatabase) {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_agent_activity_grant ON agent_activity(grant_id, id);
+
+    -- OAuth sign-in for the MCP endpoint (src/lib/agents/oauth.ts): the
+    -- apps that registered themselves (RFC 7591), which connection grant
+    -- each sign-in made, and the tokens it holds. Only hashes are kept, as
+    -- for every other token. A grant revoked in Settings ends its tokens,
+    -- since every lookup checks the grant; a grant deleted takes them along.
+    CREATE TABLE IF NOT EXISTS agent_oauth_clients (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      redirect_uris_json TEXT NOT NULL,
+      secret_hash TEXT,
+      created_at TEXT NOT NULL,
+      last_used_at TEXT
+    );
+    CREATE TABLE IF NOT EXISTS agent_oauth_grants (
+      grant_id TEXT PRIMARY KEY REFERENCES agent_grants(id) ON DELETE CASCADE,
+      client_id TEXT NOT NULL REFERENCES agent_oauth_clients(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_oauth_grants_client ON agent_oauth_grants(client_id, user_id);
+    CREATE TABLE IF NOT EXISTS agent_oauth_tokens (
+      token_hash TEXT PRIMARY KEY,
+      kind TEXT NOT NULL CHECK (kind IN ('access','refresh')),
+      grant_id TEXT NOT NULL REFERENCES agent_grants(id) ON DELETE CASCADE,
+      expires_at TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      -- When a refresh token was traded for a new pair. The row is kept,
+      -- not deleted, so the same token shown again is known for a stolen
+      -- copy and ends the connection (oauth.ts refreshOAuthTokens).
+      spent_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_agent_oauth_tokens_grant ON agent_oauth_tokens(grant_id);
 
     -- The usage ledger (src/lib/usage/ledger.ts, issue #137): one row per
     -- AI call, counted from what the backend reported. No prompt or
@@ -3283,6 +3756,9 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_turn_changes_campaign ON turn_changes(campaign_id, created_at);
     CREATE INDEX IF NOT EXISTS idx_dm_turns_campaign ON dm_turns(campaign_id, created_at);
   `);
+  // A database that made the OAuth tokens table before spent refresh tokens
+  // were kept for reuse detection.
+  addColumns("agent_oauth_tokens", [["spent_at", `TEXT`]]);
   // The sanctuary (src/lib/db/sanctuary.ts): the creatures a player's
   // characters gathered at the table, kept for the player across campaigns.
   // A resident outlives the campaign it came from, so its campaign is a
@@ -3450,6 +3926,48 @@ function ensureSchema(db: SqliteDatabase) {
       db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)`).run("npc_personality_repair_done", "true", new Date().toISOString());
     })();
   }
+  // Workshop co-authors (src/lib/db/workshop-coauthors.ts): an invite waits
+  // for its answer as 'invited'; an accepted one is 'active' and also seats
+  // the co-author as a member, so the campaign routes admit them. Who saved
+  // a homebrew entry, and who made each kept version of it, so a shared
+  // workshop's history says whose words each one is. Who last saved a
+  // WorldForge entry lives beside the world document (record_edits), so the
+  // document and every file made from it stay as they were.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS workshop_coauthors (
+      workshop_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      status TEXT NOT NULL CHECK (status IN ('invited','active')),
+      invited_by TEXT NOT NULL,
+      invited_at TEXT NOT NULL,
+      answered_at TEXT,
+      PRIMARY KEY (workshop_id, user_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_workshop_coauthors_user ON workshop_coauthors (user_id, status);
+    CREATE TABLE IF NOT EXISTS record_edits (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      record_key TEXT NOT NULL,
+      user_id TEXT NOT NULL,
+      edited_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, record_key)
+    );
+    CREATE TABLE IF NOT EXISTS session_proposals (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      session_number INTEGER NOT NULL,
+      status TEXT NOT NULL CHECK (status IN ('running','ready','failed')),
+      source TEXT NOT NULL DEFAULT '',
+      proposals_json TEXT NOT NULL DEFAULT '[]',
+      error TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, session_number)
+    );
+  `);
+  addColumns("homebrew_entries", [["updated_by", "TEXT"]]);
+  addColumns("homebrew_versions", [["saved_by", "TEXT"]]);
+  // Who made each earlier version of a campaign's own record, in a shared
+  // workshop's history (src/lib/db/record-versions.ts).
+  addColumns("record_versions", [["saved_by", "TEXT"]]);
   // Sheets written while ODM's Magic Initiate and Telepathic were misread
   // (src/lib/db/feat-spell-repair.ts): the phantom cantrip "It" comes off
   // and Telepathic's free cast goes on. One pass, guarded by a marker.
@@ -3470,22 +3988,28 @@ function ensureSchema(db: SqliteDatabase) {
 // battle_tokens, so no cascade is being suppressed here. The pragma is a
 // no-op inside a transaction, which is why the copy is not wrapped in one;
 // the guard above makes a half-finished run safe to repeat instead.
-// Widens homebrew_entries.kind to take 'hazard' and then 'class' (a class
-// made in the workshop). The new table is the stored DDL with the kind list
+// Widens homebrew_entries.kind to take 'hazard', then 'class' (a class
+// made in the workshop), then 'option_pool' (a list of options a class
+// teaches, src/lib/srd/workshop-pools.ts), then 'enhancement' (a rune or an
+// enchantment laid on an owned item, src/lib/homebrew/enhancement-data.ts).
+// An older server reads a pool's
+// row as a kind it does not list and passes over it. The new table is the stored DDL with the kind list
 // widened, so every column the table has gained arrives as it is; detected
 // from that DDL, so it runs once and is idempotent if interrupted.
 function rebuildHomebrewKinds(db: SqliteDatabase) {
   const ddl = db
     .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'homebrew_entries'`)
     .get() as { sql: string } | undefined;
-  if (!ddl || ddl.sql.includes("'class'")) {
+  if (!ddl || ddl.sql.includes("'enhancement'")) {
     return;
   }
   const widened = ddl.sql
     .replace(/CREATE TABLE\s+(?:IF NOT EXISTS\s+)?"?homebrew_entries"?/i, "CREATE TABLE homebrew_entries_rebuilt")
     .replace("'archetype','monster')", "'archetype','monster','hazard')")
-    .replace("'monster','hazard')", "'monster','hazard','class')");
-  if (!widened.includes("'class'")) {
+    .replace("'monster','hazard')", "'monster','hazard','class')")
+    .replace("'hazard','class')", "'hazard','class','option_pool')")
+    .replace("'class','option_pool')", "'class','option_pool','enhancement')");
+  if (!widened.includes("'enhancement'")) {
     return;
   }
   db.pragma("foreign_keys = OFF");

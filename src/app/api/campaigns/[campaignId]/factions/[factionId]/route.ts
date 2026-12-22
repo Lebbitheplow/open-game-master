@@ -1,10 +1,16 @@
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { deleteFaction, getFaction, updateFaction } from "@/lib/db/factions";
-import { getParty, setParty } from "@/lib/db/party";
-import { clampReputation, normalizeFactionAttitude } from "@/lib/dm/faction-logic";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
+import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
+import { reconcileRankEffects, setStanding } from "@/lib/dm/faction-ranks";
 import { publishEphemeral } from "@/lib/events";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
+import { refOf } from "@/lib/worldforge/model";
+import { factionFell } from "@/lib/world/place-credit";
+import { hasFallen } from "@/lib/world/place-credit-logic";
+import type { PlaceCause } from "@/lib/world/place-state-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,7 +24,7 @@ async function requireFaction(campaignId: string, factionId: string) {
   if (!faction || faction.campaignId !== campaignId) {
     return Response.json({ error: "Faction not found." }, { status: 404 });
   }
-  return { faction, campaign: context.campaign };
+  return { faction, campaign: context.campaign, user: context.user };
 }
 
 export async function PATCH(
@@ -30,10 +36,15 @@ export async function PATCH(
   if (found instanceof Response) {
     return found;
   }
-  const parsed = factionBodySchema.safeParse(await request.json().catch(() => ({})));
+  const { base, rest } = takeBase(await request.json().catch(() => ({})));
+  const parsed = factionBodySchema.safeParse(rest);
   if (!parsed.success) {
     return Response.json({ error: "Invalid faction." }, { status: 400 });
   }
+  // In a shared workshop: a save over another author's newer one is refused
+  // with theirs, under the key its World tab page uses (record-guard.ts).
+  const clash = recordClash(campaignId, "world", refOf("faction", factionId), base, found.user.id, () => getFaction(factionId));
+  if (clash) return clash;
   const raw = parsed.data;
   if (raw.portraitPath !== undefined && raw.portraitPath !== "" && !isUploadedImagePath(raw.portraitPath)) {
     return Response.json({ error: "Not an uploaded file." }, { status: 400 });
@@ -43,6 +54,12 @@ export async function PATCH(
   if (typeof raw.standing === "number" && found.campaign.kind === "workshop") {
     return Response.json({ error: "A workshop has no party to stand with a faction. Set its attitude instead." }, { status: 400 });
   }
+  // A god's favour is each worshipper's own: the ladder names whose.
+  const kind = raw.kind ?? found.faction.kind;
+  const worshipper = raw.characterId ? getSheetById(raw.characterId) : null;
+  if (typeof raw.standing === "number" && kind === "deity" && (!worshipper || worshipper.campaignId !== campaignId)) {
+    return Response.json({ error: "A god's favour belongs to one character: say whose." }, { status: 400 });
+  }
   const updated = updateFaction(factionId, {
     ...(typeof raw.name === "string" && raw.name.trim() ? { name: raw.name } : {}),
     ...(typeof raw.blurb === "string" ? { blurb: raw.blurb } : {}),
@@ -51,14 +68,35 @@ export async function PATCH(
     ...(typeof raw.power === "number" ? { power: raw.power } : {}),
     ...(Array.isArray(raw.tags) ? { tags: raw.tags.filter((tag): tag is string => typeof tag === "string") } : {}),
     ...(raw.portraitPath !== undefined ? { portraitPath: typeof raw.portraitPath === "string" ? raw.portraitPath : "" } : {}),
+    ...(raw.kind ? { kind: raw.kind } : {}),
+    ...(raw.ranks ? { ranks: raw.ranks } : {}),
+    ...(raw.values ? { values: raw.values } : {}),
   });
   // The DM may set standing directly; the tools move it a step at a time.
-  if (typeof raw.standing === "number") {
-    const party = getParty(campaignId);
-    setParty(campaignId, { ...party, reputation: { ...party.reputation, [factionId]: clampReputation(raw.standing) } });
+  // Either way a rank reached or lost settles the same way.
+  if (typeof raw.standing === "number" && updated) {
+    const moved = setStanding(found.campaign, updated, raw.standing, kind === "deity" ? worshipper?.id : undefined);
+    return Response.json({ faction: updated, ranks: moved.notes });
   }
+  // Its power spent to nothing by this save: the faction has fallen, and the
+  // GM said who brought it down. The party's doing moves its standing with
+  // what is left of the faction, its enemies and its allies.
+  let fall: string[] = [];
+  if (updated && raw.fellBy && !hasFallen(found.faction.power) && hasFallen(updated.power) && found.campaign.kind !== "workshop") {
+    const sheets = raw.fellBy.kind === "characters" ? listSheets(campaignId).filter((sheet) => !sheet.isCompanion && raw.fellBy?.kind === "characters" && raw.fellBy.ids.includes(sheet.id)) : [];
+    if (raw.fellBy.kind === "characters" && !sheets.length) {
+      return Response.json({ error: "Whoever brought it down is not a character of this campaign. Pick again." }, { status: 400 });
+    }
+    const cause: PlaceCause = raw.fellBy.kind === "characters" ? { kind: "characters", ids: sheets.map((sheet) => sheet.id), names: sheets.map((sheet) => sheet.name) } : { kind: raw.fellBy.kind };
+    fall = factionFell(found.campaign, updated, cause);
+  }
+  // A rank's blessing edited, added or taken out reaches whoever holds it now.
+  if (raw.ranks && found.campaign.kind !== "workshop") {
+    reconcileRankEffects(campaignId);
+  }
+  recordSaved(campaignId, "world", refOf("faction", factionId), found.user.id);
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
-  return Response.json({ faction: updated });
+  return Response.json({ faction: updated, ...(fall.length ? { standing: fall } : {}) });
 }
 
 export async function DELETE(
@@ -71,6 +109,8 @@ export async function DELETE(
     return faction;
   }
   deleteFaction(factionId);
+  // Its blessings and curses go with it.
+  reconcileRankEffects(campaignId);
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
   return Response.json({ ok: true });
 }

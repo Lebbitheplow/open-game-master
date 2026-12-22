@@ -4,6 +4,7 @@ import { checkSpeciesVariants } from "@/lib/content/species-variants";
 import { checkSpeciesSpells } from "@/lib/content/species-spells";
 import { speciesHoldsTrait } from "@/lib/srd/race-id";
 import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
+import { readSpeciesSpeeds } from "@/lib/homebrew/species-speeds";
 import { textKey } from "@/lib/language/text-logic";
 import { hasSpeciesPictures, readSpeciesPictures, SPECIES_APPEARANCE_MAX } from "@/lib/homebrew/species-pictures-logic";
 
@@ -67,7 +68,9 @@ export function normalizeRaceData(source: Raw, data: Raw & { desc: string }): { 
   data.traits = text(source.traits, RACE_LIMITS.traits);
   data.size = raceSizeOf(source.size) ?? "Medium";
   if (source.heavyArmorSpeed === true) data.heavyArmorSpeed = true;
-  data.speed = { walk: clamp((source.speed as Raw | undefined)?.walk ?? source.speed, 5, 120, 30) };
+  // Walking, and flying, swimming and climbing each its walking speed or
+  // feet (src/lib/homebrew/species-speeds.ts).
+  data.speed = { walk: clamp((source.speed as Raw | undefined)?.walk ?? source.speed, 5, 120, 30), ...readSpeciesSpeeds(source.speed) };
   // A list is the structured form (["Common", "Elvish"]); text is parsed.
   const languageList = words(source.languages, 12, 30);
   data.languages = languageList ?? text(source.languages, 300);

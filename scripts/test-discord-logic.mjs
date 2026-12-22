@@ -1,7 +1,9 @@
 // Posting to a campaign's Discord channel, the pure half
 // (src/lib/discord/discord-logic.ts): the only addresses the server will
-// post to, the shape and limits of what it posts, the session's highlights,
-// and the limits on a member's share. Pure: no database, no network.
+// post to, what is kept of the channel and how it is shown back, the shape
+// of a share and a hello, the session's highlights, the limits on a
+// member's share, and what Discord's refusals mean. A session's recap post
+// is scripts/test-discord-recaps.mjs. Pure: no database, no network.
 import assert from "node:assert/strict";
 import { register } from "node:module";
 
@@ -15,19 +17,17 @@ const {
   cutAtSentence,
   safeFileName,
   shareFileName,
-  recapPayload,
   sharePayload,
   helloPayload,
   sessionHighlights,
-  recapInstruction,
-  cleanRecap,
-  fallbackRecap,
+  maskWebhook,
+  webhookName,
+  classifyFailure,
   sniffShareFile,
   shareAllowed,
   discordErrorWords,
   retryAfterMs,
   DISCORD_LIMITS,
-  DISCORD_FOOTER,
 } = logic;
 
 let passed = 0;
@@ -91,6 +91,22 @@ test("a stored row reads back only while its address still passes the guard", ()
   const lastPost = { at: "2026-12-16T00:00:00.000Z", ok: false, kind: "recap", error: "Discord did not take the post." };
   assert.deepEqual(readDiscordLink(JSON.stringify({ webhookUrl: GOOD, lastPost })), { webhookUrl: GOOD, lastPost });
   assert.deepEqual(readDiscordLink(JSON.stringify({ webhookUrl: GOOD, lastPost: { at: 1 } })), { webhookUrl: GOOD });
+  assert.deepEqual(
+    readDiscordLink(JSON.stringify({ webhookUrl: GOOD, name: " Recap  bot @everyone ", gone: true })),
+    { webhookUrl: GOOD, name: "Recap bot @\u200beveryone", gone: true },
+    "the webhook's name is one safe line, and gone is kept",
+  );
+  assert.deepEqual(readDiscordLink(JSON.stringify({ webhookUrl: GOOD, gone: "yes" })), { webhookUrl: GOOD }, "only true is gone");
+});
+
+test("the address is shown back masked: the last digits of its id, never its token", () => {
+  const masked = maskWebhook(GOOD);
+  assert.equal(masked, "discord.com/api/webhooks/…5678/••••••••");
+  assert.doesNotMatch(masked, new RegExp(TOKEN));
+  assert.doesNotMatch(masked, new RegExp(ID));
+  assert.equal(maskWebhook("https://evil.example/x"), "");
+  assert.equal(webhookName("x".repeat(200)).length, 80);
+  assert.equal(webhookName(7), "");
 });
 
 test("@everyone, @here and <@id> mentions are broken so nothing pings", () => {
@@ -120,59 +136,6 @@ test("file names are safe for attachment:// and keep their extension", () => {
   assert.equal(shareFileName("Iris card.PNG", "png"), "Iris-card.png", "the extension is what the bytes are");
   assert.equal(shareFileName("sheet.png", "pdf"), "sheet.pdf");
   assert.equal(shareFileName("", "png"), "share.png");
-});
-
-test("a recap is one embed with the story, the highlights, a picture and the footer, and pings nobody", () => {
-  const payload = recapPayload({
-    sessionNumber: 4,
-    campaignTitle: "The Hollow @everyone Crown",
-    recap: "You reached the bell tower. @here it rang.\n\nNext time: the drowned stair.",
-    highlights: [
-      { name: "Fights", lines: ["Victory in 3 rounds, 4 foes down"] },
-      { name: "Empty", lines: [] },
-    ],
-    pictureNames: ["scene-1.webp", "scene-2.png"],
-  });
-  assert.deepEqual(payload.allowed_mentions, { parse: [] });
-  assert.equal(payload.embeds.length, 1);
-  const [embed] = payload.embeds;
-  assert.match(embed.title, /^Session 4 · The Hollow/);
-  assert.doesNotMatch(JSON.stringify(payload), /@everyone|@here/);
-  assert.match(embed.description, /Next time: the drowned stair\./);
-  assert.deepEqual(embed.fields, [{ name: "Fights", value: "• Victory in 3 rounds, 4 foes down" }]);
-  assert.deepEqual(embed.image, { url: "attachment://scene-1.webp" });
-  assert.deepEqual(embed.footer, { text: DISCORD_FOOTER });
-  assert.deepEqual(payload.attachments, [{ id: 0, filename: "scene-1.webp" }, { id: 1, filename: "scene-2.png" }]);
-  assert.doesNotMatch(JSON.stringify(payload), /\u2014/, "no em dash in what is posted");
-});
-
-test("a recap keeps under every Discord limit", () => {
-  const lines = Array.from({ length: 80 }, (_, at) => `Line ${at} ${"x".repeat(60)}`);
-  const payload = recapPayload({
-    sessionNumber: 12,
-    campaignTitle: "T".repeat(400),
-    recap: "A sentence of the story. ".repeat(600),
-    highlights: Array.from({ length: 12 }, (_, at) => ({ name: `Heading ${at} ${"h".repeat(300)}`, lines })),
-    pictureNames: [],
-  });
-  const [embed] = payload.embeds;
-  assert.ok(embed.title.length <= DISCORD_LIMITS.title);
-  assert.ok(embed.description.length <= DISCORD_LIMITS.description);
-  assert.ok(embed.fields.length <= 8, "at most eight highlight rows");
-  for (const field of embed.fields) {
-    assert.ok(field.name.length <= DISCORD_LIMITS.fieldName);
-    assert.ok(field.value.length <= DISCORD_LIMITS.fieldValue, `${field.value.length}`);
-    assert.match(field.value, /and \d+ more$/);
-  }
-  const total = embed.title.length + embed.description.length + embed.footer.text.length + embed.fields.reduce((sum, field) => sum + field.name.length + field.value.length, 0);
-  assert.ok(total <= DISCORD_LIMITS.embedTotal, `${total}`);
-  assert.equal(embed.image, undefined, "no picture, no image");
-  assert.equal(payload.attachments, undefined);
-});
-
-test("a session with nothing to say still posts that it ended", () => {
-  const payload = recapPayload({ sessionNumber: 1, campaignTitle: "X", recap: "", highlights: [], pictureNames: [] });
-  assert.equal(payload.embeds[0].description, "The session has ended.");
 });
 
 test("a share is its caption as the message text, one attachment, and pings nobody", () => {
@@ -223,18 +186,6 @@ test("the highlights are the session's fights, deeds, party quests and closed ch
   assert.equal(sessionHighlights({ fights: [], deeds: [], quests: [], chapters: [], span: { fromSeq: 1, toSeq: 2, startedAt: "" } }).length, 0);
 });
 
-test("the recap is asked for in the players' terms, and cleaned before it is posted", () => {
-  const ask = recapInstruction(4);
-  assert.match(ask, /session 4/);
-  assert.match(ask, /Two short paragraphs/);
-  assert.match(ask, /"Next time:"/);
-  assert.match(ask, /no secrets/);
-  assert.match(ask, /no dice rolls/);
-  assert.doesNotMatch(ask, /\u2014/);
-  assert.equal(cleanRecap("You won [roll: 1d20+5 = 17]. @everyone cheered.\n\n\n\nNext time: more."), "You won . @\u200beveryone cheered.\n\nNext time: more.");
-  assert.equal(fallbackRecap([{ title: "The Bell Tower", summary: "You rang it." }, { title: "", summary: "  " }]), "The Bell Tower: You rang it.");
-});
-
 test("a share is a PNG or a PDF by its first bytes, nothing else", () => {
   assert.equal(sniffShareFile(new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0])), "png");
   assert.equal(sniffShareFile(new TextEncoder().encode("%PDF-1.7\n")), "pdf");
@@ -263,8 +214,22 @@ test("Discord's refusals are said plainly, and a 429 is waited out a few seconds
   assert.match(discordErrorWords(500), /trouble/);
   assert.equal(retryAfterMs(1.5, null), 1500);
   assert.equal(retryAfterMs(undefined, "2"), 2000);
-  assert.equal(retryAfterMs(60, null), 5000, "capped");
+  assert.equal(retryAfterMs(60, null), 60_000, "a long wait is handed back whole");
+  assert.equal(retryAfterMs(99_999, null), 3_600_000, "held to an hour");
+  assert.equal(retryAfterMs(60, null, 5_000), 5_000, "capped where asked");
   assert.equal(retryAfterMs("x", null), 1000);
+});
+
+test("a refusal says whether the webhook is gone, the message is gone, or it may be tried later", () => {
+  for (const status of [401, 403, 404]) {
+    assert.deepEqual(classifyFailure(status, 10015), { gone: true, unknownMessage: false, retryable: false });
+  }
+  assert.deepEqual(classifyFailure(404, undefined), { gone: true, unknownMessage: false, retryable: false });
+  assert.deepEqual(classifyFailure(404, 10008), { gone: false, unknownMessage: true, retryable: false }, "deleted in the channel: post afresh");
+  for (const status of [0, 429, 500, 502, 503]) {
+    assert.equal(classifyFailure(status, null).retryable, true, String(status));
+  }
+  assert.deepEqual(classifyFailure(400, 50035), { gone: false, unknownMessage: false, retryable: false }, "a bad payload is not tried again as it is");
 });
 
 console.log(`\n${passed} Discord logic checks passed.`);

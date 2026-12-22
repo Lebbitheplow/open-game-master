@@ -11,6 +11,13 @@
 import { findPath } from "@/lib/battlemap/movement";
 import { chebyshev, moveCost, tileAt, tileIndex, TILE_FEET, type XY } from "@/lib/battlemap/types";
 import { jumpLine } from "@/lib/srd/jump";
+import { translate } from "@/lib/messages-logic";
+
+// The board's caller passes its reader's t; the English line otherwise. The
+// figures go through it so a reader who counts in metres reads metres
+// (src/lib/i18n/distance.ts, issue 1493).
+type T = (key: string, vars?: Record<string, string | number>) => string;
+const enT: T = (key, vars) => translate("en", key, vars);
 
 export type Ruler = { path: XY[]; label: string; overBudget: boolean };
 
@@ -64,7 +71,7 @@ function descend(costs: Map<number, number>, width: number, height: number, from
 // for a player measuring their own walk (the DM moves pieces for free);
 // `factor` is 2 while dragging a grappled creature that costs double
 // (PlayerMapView.moves.drag), as the move route charges it.
-export function rulerFor(view: RulerView, fromId: string, hover: XY, spends: boolean, factor: 1 | 2 = 1): Ruler | null {
+export function rulerFor(view: RulerView, fromId: string, hover: XY, spends: boolean, factor: 1 | 2 = 1, t: T = enT): Ruler | null {
   const from = view.tokens.find((token) => token.id === fromId);
   if (!from || (from.x === hover.x && from.y === hover.y)) return null;
   const occupied = new Set(
@@ -82,7 +89,8 @@ export function rulerFor(view: RulerView, fromId: string, hover: XY, spends: boo
         return walked ? [{ x: from.x, y: from.y }, ...walked] : [{ x: from.x, y: from.y }, hover];
       })();
       const spend = cost * factor;
-      return { path, label: `${spend * TILE_FEET} ft${factor > 1 ? " dragging" : ""}`, overBudget: spend > view.budgetLeft };
+      const feet = spend * TILE_FEET;
+      return { path, label: factor > 1 ? t("{feet} ft dragging", { feet }) : t("{feet} ft", { feet }), overBudget: spend > view.budgetLeft };
     }
     // Not lit: out of this turn's reach, by the server's count. The line
     // still shows the way; the terrain's price is a floor, so a square the
@@ -93,7 +101,7 @@ export function rulerFor(view: RulerView, fromId: string, hover: XY, spends: boo
     const floor = walked.reduce((total, step) => total + moveCost(tileAt(view.terrain, view.width, step.x, step.y)), 0);
     return {
       path: [{ x: from.x, y: from.y }, ...walked],
-      label: floor > view.budgetLeft ? `${floor * TILE_FEET} ft` : "out of reach",
+      label: floor > view.budgetLeft ? t("{feet} ft", { feet: floor * TILE_FEET }) : t("out of reach"),
       overBudget: true,
     };
   }
@@ -102,7 +110,7 @@ export function rulerFor(view: RulerView, fromId: string, hover: XY, spends: boo
   const cost = walked.reduce((total, step) => total + moveCost(tileAt(view.terrain, view.width, step.x, step.y)), 0);
   return {
     path: [{ x: from.x, y: from.y }, ...walked],
-    label: `${cost * TILE_FEET} ft`,
+    label: t("{feet} ft", { feet: cost * TILE_FEET }),
     overBudget: spends && cost > view.budgetLeft,
   };
 }
@@ -145,13 +153,13 @@ export function dragReach<T extends RulerView>(view: T, factor: 1 | 2): T {
 // over, its length, and whether it is past the jumper's reach this turn or
 // the movement left (each foot jumped costs a foot of movement). The move
 // route plans the jump itself and refuses in its own words; this only draws.
-export function jumpRulerFor(view: RulerView, fromId: string, hover: XY, jumpFeet: number): Ruler | null {
+export function jumpRulerFor(view: RulerView, fromId: string, hover: XY, jumpFeet: number, t: T = enT): Ruler | null {
   const from = view.tokens.find((token) => token.id === fromId);
   if (!from || (from.x === hover.x && from.y === hover.y)) return null;
   const feet = chebyshev(from.x, from.y, hover.x, hover.y) * TILE_FEET;
   return {
     path: [{ x: from.x, y: from.y }, ...jumpLine(from, hover)],
-    label: `${feet} ft jump`,
+    label: t("{feet} ft jump", { feet }),
     overBudget: feet > jumpFeet || feet > view.budgetLeft * TILE_FEET,
   };
 }

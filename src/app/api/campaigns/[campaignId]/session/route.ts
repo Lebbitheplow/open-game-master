@@ -6,10 +6,8 @@ import { isAgentRequest } from "@/lib/dm/agent-turn";
 import { requestDmTurn } from "@/lib/dm/loop";
 import { runningDmJob } from "@/lib/dm/queue";
 import { endSession, sessionHoldOn, startSession } from "@/lib/dm/session-hold";
-import { queueSessionRecap } from "@/lib/discord/session-recap";
-import { returnLentCharacters } from "@/lib/dm/lend-character";
+import { afterSessionEnded } from "@/lib/dm/session-end";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
-import { resumeTable, tableBreakOn } from "@/lib/dm/table-break";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { onlineUserIds } from "@/lib/events";
 import { isWorkshop, isPlaytest } from "@/lib/workshop/kind";
@@ -24,7 +22,7 @@ export const dynamic = "force-dynamic";
 // a double press or two of them at once never ends or starts twice.
 
 // discordRecap: false ends the session without posting its recap to the
-// campaign's Discord channel this once (the end-session confirm's checkbox).
+// campaign's Discord channel this once.
 const bodySchema = z.object({ action: z.enum(["end", "start"]), discordRecap: z.boolean().optional() });
 
 export async function POST(
@@ -72,24 +70,9 @@ export async function POST(
       );
     }
     const { hold, already } = endSession(campaignId, user);
-    // A break gives way to the end of the session: the hold above already
-    // keeps play stopped, and the table should not come back to a break
-    // nobody is on. Lifted after, so the queue is never open between.
-    if (!already && tableBreakOn(campaignId)) {
-      resumeTable(campaignId, user);
-    }
-    // Whoever played a character for its own player tonight gives it back
-    // (issue 997): nobody is still playing somebody else's hero next week.
-    if (!already) {
-      returnLentCharacters(campaign);
-    }
-    // A table waiting for everyone stops its clock until the next session.
-    settleTableWait(campaignId);
-    // The channel hears how the session went (docs/sharing.md), once: a
-    // repeat press that changed nothing posts nothing.
-    if (!already && parsed.data.discordRecap !== false) {
-      queueSessionRecap(campaignId, hold.number);
-    }
+    // The break, lent characters, the table's wait and the Discord recap,
+    // as for a session brought in from elsewhere (src/lib/dm/session-end.ts).
+    afterSessionEnded(campaign, user, hold, { already, discordRecap: parsed.data.discordRecap });
     return Response.json({ ok: true, sessionHold: hold, ...(already ? { already: true } : {}) });
   }
 

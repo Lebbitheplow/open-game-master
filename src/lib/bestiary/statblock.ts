@@ -6,6 +6,7 @@ import { normalizeCreatureType } from "@/lib/bestiary/creature-type";
 import type { AttackAlternative, OnHitRider, TypedDice } from "@/lib/bestiary/attack-text";
 import { multiattackOf, parseMultiattackCount, type RoutineStep } from "@/lib/bestiary/multiattack-text";
 import { asNumber, asString, formatSpeed, lairOptionsOf, parseBlockExtras, sizeOf, subtypeOf } from "@/lib/bestiary/block-fields";
+import { hitDiceText, readHitDice } from "@/lib/bestiary/hit-points-logic";
 import { parseAttack } from "@/lib/bestiary/attack-parse";
 import {
   ENGINE_TRAIT_NAMES,
@@ -19,6 +20,8 @@ import {
 } from "@/lib/dm/monster-abilities";
 import { abilitiesOfEntries, legendaryCountOf } from "@/lib/dm/ability-entries";
 import { REGENERATION_NAME } from "@/lib/dm/regeneration-text";
+import { regionalEffectsOf, type RegionalEffects } from "@/lib/bestiary/regional-logic";
+import type { MonsterPhase } from "@/lib/bestiary/phase-logic";
 
 // Compacts a raw Open5e monster blob into the snapshot an encounter stores
 // per enemy (stat_json). Snapshotting at spawn means a live fight never
@@ -70,6 +73,11 @@ export type EnemySaveMods = Record<SaveAbility, number>;
 export type EnemyStats = {
   ac: number;
   maxHp: number;
+  // The dice the book prints beside the hit points ("2d6", "17d10+55"), which
+  // each copy rolls when it enters a fight (hit-points-logic.ts). Absent on
+  // monsters made by hand from nothing and on old snapshots, whose dice are
+  // worked out from their size.
+  hitDice?: string;
   dexMod: number;
   // Saving-throw modifiers per ability. Optional: stat_json rows snapshotted
   // before this field existed lack it; saveModFor() covers the fallback.
@@ -155,6 +163,16 @@ export type EnemyStats = {
   // in the lair; never a reason to call a fight a lair fight. Absent on
   // blocks without them and on old snapshots.
   lairOptions?: string[];
+  // What the creature's presence does to the land around its home, kept
+  // apart from the lair's actions (src/lib/bestiary/regional-logic.ts): the
+  // world makes them facts of its home while it lives (regional-marks.ts).
+  // Absent on blocks without them.
+  regional?: RegionalEffects;
+  // The changes the block goes through as it is hurt, in order
+  // (src/lib/bestiary/phase-logic.ts), and the one it is in once a fight
+  // has switched it (an index into phases). Absent on blocks without them.
+  phases?: MonsterPhase[];
+  phaseIndex?: number;
   // The whole printed block, word for word (src/lib/bestiary/printed-block.ts):
   // the lines above are the compact view the fights read. Blocks made by
   // hand and old snapshots lack it.
@@ -347,6 +365,7 @@ export function parseMonster(raw: Record<string, unknown>, crFromRow: number): E
 
   const printed = printedBlockOf(data, actions, specials, bonusActions);
   const lair = lairOptionsOf(data, specials);
+  const regional = regionalEffectsOf(asString(data.desc));
   const defences = readDefences(data, specials);
 
   const dexterity = asNumber(data.dexterity) ?? 10;
@@ -382,9 +401,12 @@ export function parseMonster(raw: Record<string, unknown>, crFromRow: number): E
     ),
   ) as EnemySaveMods;
 
+  const hitDice = readHitDice(data.hit_dice);
+
   return {
     ac: asNumber(data.armor_class) ?? 12,
     maxHp: Math.max(1, asNumber(data.hit_points) ?? 10),
+    ...(hitDice ? { hitDice: hitDiceText(hitDice) } : {}),
     dexMod: Math.floor((dexterity - 10) / 2),
     saveMods,
     speed: formatSpeed(data.speed),
@@ -407,6 +429,7 @@ export function parseMonster(raw: Record<string, unknown>, crFromRow: number): E
     ...parseBlockExtras(data, abilityFields),
     ...(spellcasting?.spells.length ? { spells: [...new Set(spellcasting.spells.map((spell) => spell.name))] } : {}),
     ...(lair.length ? { lairOptions: lair } : {}),
+    ...(regional ? { regional } : {}),
     ...(printed ? { printed } : {}),
   };
 }

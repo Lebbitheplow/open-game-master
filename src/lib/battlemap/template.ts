@@ -231,7 +231,7 @@ export function tokensInTemplate<T extends { x: number; y: number }>(
 
 // One line a DM can read back before they commit: "Cone, 15 ft, 6 tiles".
 export function describeTemplate(t: T, spec: TemplateSpec, tileCount: number): string {
-  return `${shapeLabel(t, spec.shape)}, ${spec.sizeFeet} ft ${t(SHAPE_MEASURE_KEYS[spec.shape])}, ${tileCount} ${
+  return `${shapeLabel(t, spec.shape)}, ${t("{feet} ft", { feet: spec.sizeFeet })} ${t(SHAPE_MEASURE_KEYS[spec.shape])}, ${tileCount} ${
     tileCount === 1 ? t("tile") : t("tiles")
   }`;
 }

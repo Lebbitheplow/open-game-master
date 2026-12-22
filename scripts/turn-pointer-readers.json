@@ -146,8 +146,8 @@
       "why": "asks heldTurnRefusal and releasesReadiedOffTurn beside it; the other read only asks whether a fight's order is running"
     },
     "lib/dm/player-word.ts": {
-      "count": 3,
-      "why": "the character whose player's word the AI's call waits on: the floor's slot (the GM is shown the enemies due beside it)"
+      "count": 4,
+      "why": "the character whose player's word the AI's call waits on: the floor's slot (the GM is shown the enemies due beside it); and turnCameRound, the slot the pointer came round to after this DM turn's own hand-off, held or not, since a call for that character spends a turn their player never asked for"
     },
     "lib/dm/quiet-handoff.ts": {
       "count": 1,

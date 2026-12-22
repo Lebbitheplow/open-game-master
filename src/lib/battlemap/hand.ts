@@ -6,6 +6,7 @@
 // a card never promises something pc_attack or the cast tools would refuse.
 // Pure and database-free: scripts/test-hand.mjs drives every branch. What a
 // card says once it is played lives next door in hand-play.ts.
+import { actionCards } from "@/lib/battlemap/hand-actions";
 import { hasMessage } from "@/lib/i18n/translate";
 import { racialNaturalWeapon } from "@/lib/srd/racial-weapons";
 import { translate, type Locale } from "@/lib/messages-logic";
@@ -251,7 +252,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       id: `${offHand ? "offhand" : "attack"}:${textKey(name)}`,
       name: offHand ? t("Off-hand {name}", { name }) : name,
       cost: offHand ? "bonus" : "action",
-      ...attackReach(profile),
+      ...attackReach(profile, t),
       range: weaponRange(profile, t),
       dice: dmgWithType(damage, profile.damageType, t),
       roll: t("{bonus} to hit", { bonus: `${(rolled.toHit ?? 0) >= 0 ? "+" : ""}${rolled.toHit ?? 0}${rolled.toHitDice ?? ""}` }),
@@ -729,7 +730,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
   const attacks = attackCards(sheet, turn, riders, options, t);
   // A spell cast through a weapon shows that weapon's swing (hand-weapon-spell.ts).
   const swung = (card: HandCard) => throughWeapon(card, sheet, attacks, t);
-  const spells = spellCards(sheet, turn, riders, options, t).map(swung);
+  const spells = spellCards(sheet, turn, riders, options, t, locale).map(swung);
   // Arcane Abeyance's and Master Scrivener's counters are the door cards'
   // (hand-feature-doors.ts), which name the spell their engines need.
   const features = featureCards(sheet, turn, t, locale).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
@@ -742,6 +743,8 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...ringSpellCards(sheet, turn, riders, options).map(swung),
     ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t).map(swung)),
     ...features,
+    // A workshop feature's actions (hand-actions.ts).
+    ...actionCards(sheet, turn, options, t, locale).map(swung),
     ...optionCards(sheet, turn, t),
     ...intimidatingPresenceCards(sheet, turn, t),
     ...subclassSpendCards(sheet, turn, taken, options.board, t),

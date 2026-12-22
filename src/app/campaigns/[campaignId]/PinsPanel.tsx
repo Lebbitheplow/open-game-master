@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { KitButton, LoadFailed, panelRow, RowMenu } from "./PanelKit";
 import { PIN_TOKEN_CAP, pinTokens, totalPinTokens } from "@/lib/dm/pin-logic";
 import { useT } from "@/lib/locale";
+import { useChronicleJump } from "./chronicle-jump";
 
 // Pinned memories: excerpts that ride in every prompt, unconditionally.
 //
@@ -24,6 +25,9 @@ type PinRow = {
   text: string;
   isFullMessage: boolean;
   createdAt: string;
+  // Where its message sits in the story; null once that message is gone. An
+  // older host sends none.
+  messageSeq?: number | null;
 };
 
 const COLLAPSE_AT = 160;
@@ -34,12 +38,20 @@ function PinItem({ pin, onUnpin }: { pin: PinRow; onUnpin: (id: string) => void 
   const long = pin.text.length > COLLAPSE_AT;
   const shown = !expanded && long ? `${pin.text.slice(0, COLLAPSE_AT)}...` : pin.text;
 
+  // The table's jump (chronicle-jump.tsx): it brings in older lines, shows
+  // the chronicle and lands on the message, or says why it cannot.
+  const chronicle = useChronicleJump();
   const jump = () => {
-    document.querySelector(`[data-message-id="${pin.messageId}"]`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (!chronicle) return;
+    if (pin.messageSeq === null) {
+      chronicle.say(t("That message is no longer in the story. It was taken back or removed."));
+      return;
+    }
+    void chronicle.jump({ messageId: pin.messageId, seq: pin.messageSeq });
   };
   const label = pin.isFullMessage ? t("Full message") : t("Excerpt");
   const items: ContextMenuItem[] = [
-    { id: "jump", label: t("Jump to message"), glyph: "tab-log", onSelect: jump },
+    ...(chronicle ? [{ id: "jump", label: t("Jump to message"), glyph: "tab-log", onSelect: jump }] : []),
     ...(long ? [{ id: "expand", label: expanded ? t("Show less") : t("Show more"), glyph: "ui-zoom", onSelect: () => setExpanded((value) => !value) }] : []),
     { id: "unpin", label: t("Unpin"), glyph: "ui-pin", tone: "danger", separated: true, onSelect: () => onUnpin(pin.id) },
   ];
@@ -68,9 +80,11 @@ function PinItem({ pin, onUnpin }: { pin: PinRow; onUnpin: (id: string) => void 
             {expanded ? t("Show less") : t("Show more")}
           </KitButton>
         ) : null}
-        <KitButton tone="link" onClick={jump}>
-          {t("Jump to message")}
-        </KitButton>
+        {chronicle ? (
+          <KitButton tone="link" onClick={jump}>
+            {t("Jump to message")}
+          </KitButton>
+        ) : null}
       </div>
     </ContextMenu>
   );

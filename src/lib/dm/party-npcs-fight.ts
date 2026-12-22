@@ -14,6 +14,7 @@ import { groupInitiatives, resolveEnemyRequests, type ResolvedEnemyRequest } fro
 import { arrivalsFor } from "@/lib/dm/foe-return";
 import { KNOCKED_OUT } from "@/lib/dm/knockout";
 import { partyFollowers } from "@/lib/dm/npc-state-logic";
+import { sheetNamesById } from "@/lib/db/sheets";
 import { allyField, foeStateAfterFight, stateAfterFight } from "@/lib/dm/party-npcs-fight-logic";
 import { MAX_COMBATANTS } from "@/lib/dm/party-budget";
 
@@ -23,7 +24,10 @@ import { MAX_COMBATANTS } from "@/lib/dm/party-budget";
 export function fieldPartyNpcs(campaign: Campaign, encounter: Encounter, taken: ReadonlySet<string>): EncounterEnemy[] {
   const npcs = listNpcs(campaign.id).filter((npc) => !npc.archived && !npc.companionSheetId);
   const following = new Set(
-    partyFollowers(npcs.map((npc) => ({ id: npc.id, name: npc.name, aliases: npc.aliases, state: npc.state }))),
+    partyFollowers(
+      npcs.map((npc) => ({ id: npc.id, name: npc.name, aliases: npc.aliases, state: npc.state })),
+      [...sheetNamesById(campaign.id).values()],
+    ),
   );
   // Only who is where the fight is: one left behind when the party split
   // does not take the board.

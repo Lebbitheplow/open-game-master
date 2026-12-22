@@ -40,6 +40,7 @@ const root = path.join(import.meta.dirname, "..");
 const PINNED = new Map([
   ["kokoro", "Kokoro-FastAPI's model name, the narration server ODM sets up (src/lib/tts-backend.ts)"],
   ["onnx-community/whisper-base", "the built-in speech engine's Whisper (src/lib/stt-builtin.ts)"],
+  ["onnx-community/whisper-small", "the built-in engine's larger Whisper for whole sessions, an Admin > Speech download (src/lib/stt-builtin.ts)"],
   ["onnx/encoder_model_quantized.onnx", "the built-in Whisper's encoder file"],
   ["onnx/decoder_model_merged_quantized.onnx", "the built-in Whisper's decoder file"],
   ["Xenova/all-MiniLM-L6-v2", "the CPU embedding model retrieval runs on (src/lib/embeddings.ts)"],
@@ -49,6 +50,7 @@ const PINNED = new Map([
 // Folders whose names are all such dependencies.
 const PINNED_PATHS = new Map([
   ["src/lib/image-models/", "the curated ComfyUI catalog: the files ODM downloads into ComfyUI and paints with on this machine"],
+  ["src/lib/speaker-separation", "telling voices apart: the two pinned model files (pyannote segmentation, CAM++ voice prints) ODM downloads into models/speech/voices-1 and runs itself (src/lib/speaker-separation/models.ts)"],
   ["src/lib/kokoro", "built-in Kokoro: the pinned model and voice files ODM downloads into models/speech/kokoro and runs itself (src/lib/kokoro-assets.ts, src/lib/kokoro.ts)"],
 ]);
 

@@ -1,0 +1,14 @@
+Ashen Sentinel
+Large construct, unaligned
+AC 16
+Initiative +0 (10)
+HP 60 (8d10 + 16)
+Speed 25 ft.
+Str 18 +4 +4 Dex 10 +0 +0 Con 14 +2 +2
+Int 3 -4 -4 Wis 10 +0 +0 Cha 1 -5 -5
+Immunities poison, psychic
+Senses darkvision 60 ft., Passive Perception 10
+Languages —
+CR 4 (XP 1,100; PB +2)
+Actions
+Slam. Melee Attack Roll: +6, reach 5 ft. Hit: 15 (2d10 + 4) bludgeoning damage.

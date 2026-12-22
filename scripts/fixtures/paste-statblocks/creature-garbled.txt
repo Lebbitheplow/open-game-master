@@ -1,0 +1,12 @@
+Hollow Scarecrow
+Medium construct, chaotic evil
+Armor Class 11
+Hit Points 36 (8d8)
+Speed 20 ft.
+STR DEX CON INT WIS CHA
+11 (+0) 13 (+1) 11 (+0) 10 (+0) 10 (+0) 13 (+1)
+Hit Dice 8
+@@ 77 %% ##
+Challenge 1 (200 XP)
+Actions
+Claw. Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (2d4 + 1) slashing damage.

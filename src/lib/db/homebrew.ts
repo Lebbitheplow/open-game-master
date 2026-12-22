@@ -1,7 +1,9 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { getContentDb } from "@/lib/content/db";
 import { repairedWeight } from "@/lib/content/item-weights";
-import { gearFromHomebrewData } from "@/lib/homebrew/gear";
+import { gearFromHomebrewData, itemGrowthOf } from "@/lib/homebrew/gear";
+import { grownGear } from "@/lib/homebrew/item-growth";
+import { enhancedSnapshot, readEnhancement } from "@/lib/homebrew/enhancement-data";
 import { workshopClassFrom, type WorkshopClass } from "@/lib/homebrew/class-data";
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { registerWorkshopClassesFrom } from "@/lib/db/workshop-class-sync";
@@ -13,6 +15,7 @@ import type { CreateHomebrewInput, HomebrewKind } from "@/lib/schemas/homebrew";
 import type { EquipmentItem } from "@/lib/schemas/sheet";
 import { slugOf, textKey } from "@/lib/language/text-logic";
 import { readSpeciesPictures, type SpeciesLook } from "@/lib/homebrew/species-pictures-logic";
+import { mergeProvenance, readProvenance, withProvenance, type Provenance } from "@/lib/provenance/provenance-logic";
 
 export type HomebrewEntry = {
   id: string;
@@ -26,6 +29,10 @@ export type HomebrewEntry = {
   // When its author forgot it, or null. A forgotten entry is off the shelf
   // and out of every picker; what already carries it keeps its rules.
   archivedAt: string | null;
+  // Who saved it last, when a co-author of a shared workshop did or the
+  // owner did since co-authors could (src/lib/db/workshop-coauthors.ts);
+  // absent for an entry saved before.
+  updatedBy?: string | null;
 };
 
 type HomebrewRow = {
@@ -38,6 +45,7 @@ type HomebrewRow = {
   created_at: string;
   updated_at: string;
   archived_at?: string | null;
+  updated_by?: string | null;
 };
 
 function mapEntry(row: HomebrewRow): HomebrewEntry {
@@ -52,7 +60,14 @@ function mapEntry(row: HomebrewRow): HomebrewEntry {
     createdAt: row.created_at,
     updatedAt: row.updated_at,
     archivedAt: row.archived_at ?? null,
+    ...(row.updated_by ? { updatedBy: row.updated_by } : {}),
   };
+}
+
+// Records who made a save, after it: the shelf's owner, or a co-author of a
+// workshop that reads this shelf (src/lib/db/workshop-coauthors.ts).
+export function markHomebrewEditor(id: string, userId: string): void {
+  getDatabase().prepare(`UPDATE homebrew_entries SET updated_by = ? WHERE id = ?`).run(userId, id);
 }
 
 // A copy of a catalog item took the catalog's weight, and packs built before
@@ -167,8 +182,13 @@ export function getAuthorsHomebrew(userIds: string[], id: string): HomebrewEntry
   return null;
 }
 
-export function createHomebrew(userId: string, input: CreateHomebrewInput): HomebrewEntry {
+// `provenance`: where the entry came from when its data does not say
+// (src/lib/provenance/provenance-logic.ts). What the data carries is read
+// back through its schema either way, so a bundle cannot store anything
+// else under the key.
+export function createHomebrew(userId: string, input: CreateHomebrewInput, options: { provenance?: Provenance | null } = {}): HomebrewEntry {
   const db = getDatabase();
+  input = { ...input, data: withProvenance(input.data, readProvenance(input.data.provenance) ?? options.provenance ?? null) };
   const id = crypto.randomUUID();
   const base = slugify(input.name);
   // Keep the (user, kind, slug) key unique by suffixing on collision.
@@ -193,7 +213,7 @@ export function createHomebrew(userId: string, input: CreateHomebrewInput): Home
   if (!entry) {
     throw new Error("Failed to create homebrew entry.");
   }
-  if (entry.kind === "class") {
+  if (teachesOrHoldsPools(entry.kind)) {
     syncWorkshopClasses();
   }
   return entry;
@@ -212,6 +232,12 @@ export function workshopClassesFor(userIds: string[]): WorkshopClass[] {
 // is read as a bundled class's is. Who may pick one is the catalog's question
 // (src/lib/characters/catalog.ts); a forgotten class still answers for the
 // sheets that hold it. Run at start-up and after any write to a class.
+// The kinds a write to which changes what the engines count: a class, and
+// the option pools and the subclasses that teach them (src/lib/srd/workshop-pools.ts).
+function teachesOrHoldsPools(kind: string): boolean {
+  return kind === "class" || kind === "archetype" || kind === "option_pool";
+}
+
 export function syncWorkshopClasses(): void {
   registerWorkshopClassesFrom(getDatabase());
 }
@@ -225,15 +251,19 @@ export function updateHomebrew(
   if (!existing) {
     return null;
   }
+  // Where it came from is kept whatever the save sends: the origin stays,
+  // and a model's part, once said, is never unsaid
+  // (provenance-logic.ts mergeProvenance).
+  const data = patch.data ? withProvenance(patch.data, mergeProvenance(existing.data.provenance, patch.data.provenance)) : existing.data;
   getDatabase()
     .prepare(`UPDATE homebrew_entries SET name = ?, data_json = ?, updated_at = ? WHERE id = ?`)
     .run(
       patch.name ?? existing.name,
-      JSON.stringify(patch.data ?? existing.data),
+      JSON.stringify(data),
       nowIso(),
       id,
     );
-  if (existing.kind === "class") {
+  if (teachesOrHoldsPools(existing.kind)) {
     syncWorkshopClasses();
   }
   return getHomebrew(userId, id);
@@ -312,23 +342,69 @@ export function tableItemEntry(campaignId: string, name: string): HomebrewEntry 
   return null;
 }
 
+// The workshop item entry a carried row is at this table, as
+// hydrateHomebrewGear finds it: by its `homebrew:` slug, else by its name.
+export function tableRowEntry(campaignId: string, row: Pick<EquipmentItem, "name" | "slug">): HomebrewEntry | null {
+  const slugId = row.slug?.startsWith("homebrew:") ? row.slug.slice("homebrew:".length) : null;
+  if (!slugId) {
+    return tableItemEntry(campaignId, row.name);
+  }
+  for (const author of tableAuthors(campaignId)) {
+    const entry = listHomebrew(author, "item", { archived: true }).find((candidate) => candidate.id === slugId);
+    if (entry) {
+      return entry;
+    }
+  }
+  return null;
+}
+
+// The table's enhancement entry of that id, or by name, the live one first.
+export function tableEnhancement(campaignId: string, idOrName: string): HomebrewEntry | null {
+  const wanted = textKey(idOrName);
+  for (const author of tableAuthors(campaignId)) {
+    const entry = listHomebrew(author, "enhancement").find((candidate) => candidate.id === idOrName || textKey(candidate.name) === wanted);
+    if (entry) {
+      return entry;
+    }
+  }
+  return null;
+}
+
 // Whose workshop counts at a table: whoever runs it. The owner made the
 // campaign and the DM seats referee it; a player's own entries are theirs to
 // write and the table's to admit, which a DM does by keeping the entry.
+//
+// A test fight's table (kind 'playtest', src/lib/workshop/test-fight.ts)
+// plays the workshop it tests, so its authors are that workshop's: a
+// co-author who opens the test owns the table, but the creatures, items and
+// spells it fields are the workshop's shelf, the same ones the workshop's
+// editors and the fight simulator read, never the co-author's own.
+type SeatRow = { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null };
+
 export function tableAuthors(campaignId: string): string[] {
-  const row = getDatabase()
+  const db = getDatabase();
+  const row = db
     .prepare(
-      `SELECT owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
+      `SELECT kind, owner_user_id, human_dm_user_id, assistant_dm_user_id FROM campaigns WHERE id = ?`,
     )
-    .get(campaignId) as
-    | { owner_user_id: string; human_dm_user_id: string | null; assistant_dm_user_id: string | null }
-    | undefined;
+    .get(campaignId) as (SeatRow & { kind: string | null }) | undefined;
   if (!row) {
     return [];
   }
+  const tested =
+    row.kind === "playtest"
+      ? (db
+          .prepare(
+            `SELECT w.owner_user_id, w.human_dm_user_id, w.assistant_dm_user_id
+               FROM campaign_workshops cw JOIN campaigns w ON w.id = cw.workshop_id AND w.kind = 'workshop'
+              WHERE cw.campaign_id = ? LIMIT 1`,
+          )
+          .get(campaignId) as SeatRow | undefined)
+      : undefined;
+  const seats = tested ?? row;
   return [
     ...new Set(
-      [row.owner_user_id, row.human_dm_user_id, row.assistant_dm_user_id].filter(
+      [seats.owner_user_id, seats.human_dm_user_id, seats.assistant_dm_user_id].filter(
         (id): id is string => Boolean(id),
       ),
     ),
@@ -399,12 +475,12 @@ export function hydrateHomebrewGear(
     return equipment;
   }
   let items: HomebrewEntry[] | null = null;
+  let enhancements: HomebrewEntry[] | null = null;
+  const authors = () => (table.campaignId ? tableAuthors(table.campaignId) : [userId]);
   // Forgotten entries too: a sheet that carries one keeps its rules
   // (archiveHomebrew), the live one of a name first.
-  const load = () =>
-    (items ??= (table.campaignId ? tableAuthors(table.campaignId) : [userId]).flatMap((author) =>
-      listHomebrew(author, "item", { archived: true }),
-    ));
+  const load = () => (items ??= authors().flatMap((author) => listHomebrew(author, "item", { archived: true })));
+  const loadEnhancements = () => (enhancements ??= authors().flatMap((author) => listHomebrew(author, "enhancement", { archived: true })));
   return equipment.map((item) => {
     const slugId = item.slug?.startsWith("homebrew:") ? item.slug.slice("homebrew:".length) : null;
     const wanted = textKey(item.name);
@@ -413,14 +489,28 @@ export function hydrateHomebrewGear(
       : isPublishedGearName(item.name)
         ? undefined
         : load().find((candidate) => textKey(candidate.name) === wanted);
-    const gear = entry ? gearFromHomebrewData(entry.name, entry.data) : null;
+    // An item the party cannot name yet carries no snapshot: every engine
+    // already reads it as a plain thing (src/lib/dm/item-logic.ts), and the
+    // sheet is sent to its player, who would read what it does and the form
+    // it grows into before the reveal.
+    const made = entry && item.identified !== false ? gearFromHomebrewData(entry.name, entry.data) : null;
+    // A growing item's reached stages folded in (src/lib/homebrew/item-growth.ts).
+    const growth = entry ? itemGrowthOf(entry.data) : null;
+    const gear = made && growth ? grownGear(made, growth, item.growth?.count ?? 0, entry?.data.requiresAttunement === true) : made;
+    // Its enhancements, each found by its entry (enhancement-data.ts); one
+    // since deleted gives nothing, and the row keeps its name.
+    const laid = item.enhancements?.length
+      ? item.enhancements.flatMap((held) => {
+          const found = loadEnhancements().find((candidate) => candidate.id === held.id);
+          return found ? [{ name: found.name, def: readEnhancement(found.data) }] : [];
+        })
+      : [];
+    const enhanced = enhancedSnapshot(laid);
+    const bare = { ...item };
+    delete bare.gear;
+    delete bare.enhanced;
     if (!gear) {
-      if (item.gear === undefined) {
-        return item;
-      }
-      const bare = { ...item };
-      delete bare.gear;
-      return bare;
+      return enhanced ? { ...bare, enhanced } : item.gear === undefined && item.enhanced === undefined ? item : bare;
     }
     // The line took the entry's weight when it was first carried; a copy's
     // old-pack weight (issue #205) is replaced by the entry's repaired one.
@@ -430,8 +520,9 @@ export function hydrateHomebrewGear(
       typeof copied === "string" &&
       repairedWeight(copied, item.weight) !== item.weight;
     return {
-      ...item,
+      ...bare,
       gear,
+      ...(enhanced ? { enhanced } : {}),
       ...((item.weight === undefined || stale) && gear.weight !== undefined ? { weight: gear.weight } : {}),
     };
   });
@@ -462,7 +553,7 @@ export function deleteHomebrew(userId: string, id: string): boolean {
   const result = getDatabase()
     .prepare(`DELETE FROM homebrew_entries WHERE id = ? AND user_id = ?`)
     .run(id, userId);
-  if (kind === "class") {
+  if (kind && teachesOrHoldsPools(kind)) {
     syncWorkshopClasses();
   }
   return result.changes > 0;

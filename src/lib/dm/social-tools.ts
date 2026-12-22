@@ -3,17 +3,23 @@ import { checkParts, checkSaid, dieParts, dieSaid, npcTarget, saidCheckParts, sh
 import { z } from "zod";
 import { reactionBias } from "@/lib/dm/safety-logic";
 import { reputationDcOffset } from "@/lib/dm/faction-logic";
+import { standingWith } from "@/lib/dm/faction-standing";
+import { getFaction } from "@/lib/db/factions";
 import { getParty } from "@/lib/db/party";
 import type { Campaign } from "@/lib/db/campaigns";
-import { getSheetById } from "@/lib/db/sheets";
+import { getSheetById, sheetNamesById } from "@/lib/db/sheets";
+import { getCurrentLocation } from "@/lib/db/locations";
 import { listActiveFacts } from "@/lib/db/facts";
 import { renderWitnessNote } from "@/lib/dm/witness-logic";
 import {
   getNpcByName,
   listCastNpcs,
+  listNpcs,
   nearestNpcName,
   patchNpcAgency,
   setNpcAttitude,
+  setNpcPlace,
+  setNpcState,
   upsertNpc,
   type Attitude,
   type Npc,
@@ -53,10 +59,10 @@ import type { RollArgs } from "@/lib/dm/rolls";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
-import { textKey } from "@/lib/language/text-logic";
+import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import { stepTakenThisExchange } from "@/lib/dm/step-exchange";
 import { fittedText } from "@/lib/dm/fitted-text";
-import { npcStateKeepsInView, npcStateWords } from "@/lib/dm/npc-state-logic";
+import { keptByParty, npcStateKeepsInView, npcStateWords } from "@/lib/dm/npc-state-logic";
 import { noteBelievedLie, socialEdge } from "@/lib/dm/genre-b-mystery-dossier";
 
 // The social-interaction engine: NPC disposition was pure narration with no
@@ -296,17 +302,54 @@ export function handleSetNpc(campaign: Campaign, rawArguments: string): ToolResu
     publishRelationshipsUpdated(campaign.id);
   }
   const npc = met.npc;
+  const parted = before && args.location ? partedFromParty(campaign, before, args.location) : "";
   return {
     ok: true,
     npc: npc.name,
     attitude: npc.attitude,
     ...(npc.agency.goals.session ? { goal: npc.agency.goals.session.text } : {}),
-    note: `${npc.name} is tracked as ${npc.attitude}. Their attitude persists until the story or a social_check changes it.${
+    note: `${npc.name} is tracked as ${npc.attitude}. Their attitude persists until the story or a social_check changes it.${parted}${
       shifted ? ` The party has met them now, and how ${npc.name} feels about each character is tracked from here.` : ""
     }${untold ? " Their gender is not recorded: pass gender on a set_npc for them (Unknown if the story has not shown it)." : ""}${
       unknownRace ? ` "${args.race}" is not a race the server knows, so none is recorded; give one of the SRD races (human, elf, dwarf, half-orc...) or omit it.` : ""
     }`,
   };
+}
+
+// Someone set down at a place the party is not, while the record had them
+// travelling with it: they stay there. withParty kept would walk them to
+// the party's next place on its next move and stand them in its fights
+// there, which is how a magistrate left at the lock workshop, and the
+// prisoner she held, turned up at every fight after it (issue 1466). A
+// prisoner of the party goes where it goes all the same: what to send
+// for them is said. "" when nothing changes.
+function partedFromParty(campaign: Campaign, before: Npc, location: string): string {
+  const party = [...sheetNamesById(campaign.id).values()];
+  // "With the party", "on the road with Mike": a place that says it is
+  // the party's own.
+  if (!textKey(location) || containsPhrase(location, "party") || party.some((name) => containsPhrase(location, name))) {
+    return "";
+  }
+  const partyPlaces = [getCurrentLocation(campaign.id)?.name ?? "", ...getParty(campaign.id).away.map((group) => group.place)].filter((place) => textKey(place));
+  if (!partyPlaces.length || partyPlaces.some((place) => containsPhrase(location, place) || containsPhrase(place, location))) {
+    return "";
+  }
+  if (before.state.withParty) {
+    setNpcState(before.id, { ...before.state, withParty: false });
+    // Their own prisoners are where they are: the magistrate's prisoner
+    // stays in her custody at the workshop.
+    const names = new Set([before.name, ...before.aliases].map(textKey));
+    for (const held of listNpcs(campaign.id)) {
+      if (held.id !== before.id && held.state.custody === "captive" && !held.state.withParty && names.has(textKey(held.state.heldBy))) {
+        setNpcPlace(held.id, { location });
+      }
+    }
+    return ` They no longer travel with the party, and nor do the prisoners they hold: they stay at ${location.trim()} when it moves on, and are in no fight of its elsewhere. If they do go along, send npc_state withParty true.`;
+  }
+  if (before.state.custody === "captive" && keptByParty(before.state.heldBy, party)) {
+    return ` They are still the party's prisoner on the record and go where it goes: if they were handed over or left at ${location.trim()}, send npc_state with heldBy for whoever holds them now, or custody free.`;
+  }
+  return "";
 }
 
 // ---- npc_reaction ----
@@ -449,7 +492,9 @@ export function handleSocialCheck(
   // ride this check like any other, and the carrier is spent by it.
   // A faction's member leans on the party's standing with that faction
   // (docs/vtt-parity-implementation-plan.md section 6).
-  const factionOffset = npc.factionId ? reputationDcOffset(getParty(campaign.id).reputation[npc.factionId] ?? 0) : 0;
+  // A god's priest leans on the speaker's own favour with that god.
+  const order = npc.factionId ? getFaction(npc.factionId) : null;
+  const factionOffset = order && order.campaignId === campaign.id ? reputationDcOffset(standingWith(campaign.id, order, sheet.id)) : 0;
   // The files a mystery character keeps on this person (genre-b-mystery-dossier.ts).
   const edge = socialEdge(campaign.id, sheet, npc.name, args.approach);
   const dc = Math.max(5, socialCheckDc(npc.attitude) + factionOffset + edge.dcShift);

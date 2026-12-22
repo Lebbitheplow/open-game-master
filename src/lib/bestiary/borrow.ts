@@ -22,7 +22,8 @@ export type BorrowPart =
   | { kind: "ability"; key: string; label: string; ability: MonsterAbility; line: string | null }
   | { kind: "trait"; key: string; label: string; line: string }
   | { kind: "spellcasting"; key: string; label: string; casting: NonNullable<EnemyStats["spellcasting"]> }
-  | { kind: "regeneration"; key: string; label: string; regeneration: NonNullable<EnemyStats["regeneration"]> };
+  | { kind: "regeneration"; key: string; label: string; regeneration: NonNullable<EnemyStats["regeneration"]> }
+  | { kind: "regional"; key: string; label: string; regional: NonNullable<EnemyStats["regional"]> };
 
 // The trait line that belongs to an ability: the one whose name is the
 // ability's, tags aside ("Fire Breath (Recharge 5-6): ...").
@@ -88,6 +89,16 @@ export function borrowParts(stats: EnemyStats): BorrowPart[] {
       regeneration: stats.regeneration,
     });
   }
+  // A book creature's regional effects (Tome of Beasts' dragons), whole:
+  // the lines and the fading together (regional-logic.ts).
+  if (stats.regional) {
+    parts.push({
+      kind: "regional",
+      key: "regional",
+      label: `Regional effects: ${stats.regional.effects.join(" ")}`,
+      regional: stats.regional,
+    });
+  }
   for (const line of stats.traits) {
     if (!claimed.has(line) && !/^(spellcasting|innate spellcasting|regeneration)\b/i.test(line)) {
       parts.push({ kind: "trait", key: `trait:${line}`, label: line, line });
@@ -145,5 +156,7 @@ export function borrowInto(draft: MonsterDraft, part: BorrowPart): MonsterDraft 
       };
     case "regeneration":
       return { ...draft, stats: { ...stats, regeneration: part.regeneration } };
+    case "regional":
+      return { ...draft, stats: { ...stats, regional: part.regional } };
   }
 }

@@ -97,7 +97,14 @@ export function preparedOpening(
       // wolf", "Sludge Wraith cr 2"): sent whole, start_encounter took the
       // shorthand the roster's form offers for part of the monster's name.
       enemies: roster.map((row) => fightLine(row, (words) => Boolean(storedRace(words)))),
-      summary: template.notes.split("\n")[0]?.slice(0, 200) || template.name,
+      // The fight's name, never its notes. start_encounter puts the summary
+      // on the title card the whole table is shown (encounter-tools.ts), and
+      // the notes are the GM's prep: the form asks for "Tactics, what they
+      // want, when they run". Their first line went here, so a note that
+      // opened "Scatter when the shaman drops" was on every player's screen
+      // as the fight began. A fight with no notes was already titled by its
+      // name.
+      summary: template.name,
       ...rest,
       ...(lyingInWait ? { ambush: "enemies" } : {}),
       ...(scene ? { scene } : {}),

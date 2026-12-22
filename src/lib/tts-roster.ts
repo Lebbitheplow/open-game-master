@@ -7,7 +7,7 @@ import type { NpcVoice } from "@/lib/npcs/forge";
 import { castingPool, pickVoice, type VoiceGender } from "@/lib/tts-cast";
 import { genderMark } from "@/lib/gender";
 import { baseCreatureName } from "@/lib/tts-segments";
-import { serverVoices, ttsBackend, type TtsBackend } from "@/lib/tts-backend";
+import { effectiveVoice, serverVoices, speechVoice, ttsBackend, type TtsBackend } from "@/lib/tts-backend";
 import { textKey } from "@/lib/language/text-logic";
 
 // Everyone at a table who may be given a voice (issue 97): the characters
@@ -119,8 +119,13 @@ export async function castUnvoiced(
   }
   const backend = options.backend ?? ttsBackend();
   const { ids } = await serverVoices(backend);
-  const pool = castingPool(ids, narratorVoice || backend.defaultVoice);
-  const taken = roster.flatMap((entry) => (entry.voice ? [entry.voice.voiceId] : []));
+  // Voices as they are heard: a server without the voice asked for reads it
+  // in its default (synthesizeSpeech), so a narrator saved as "nova" speaks
+  // as an OpenAI Realtime model's default, and that voice is the narrator's.
+  const fallback = { ...backend, defaultVoice: backend.defaultVoice || ids[0] || "" };
+  const heard = (voice: string) => effectiveVoice(speechVoice(voice, backend), fallback, ids);
+  const pool = castingPool(ids, heard(narratorVoice || backend.defaultVoice));
+  const taken = roster.flatMap((entry) => (entry.voice ? [heard(entry.voice.voiceId)] : []));
   let cast = 0;
   let npcChanged = false;
   for (const entry of waiting) {

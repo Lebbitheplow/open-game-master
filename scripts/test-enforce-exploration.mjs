@@ -31,17 +31,17 @@ const savesOf = (id) =>
 // A clear, mild sky, so the weather adds nothing a case did not ask for.
 await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
 
-await test("A 12-hour march is four forced-march hours: four Constitution saves at DC 11, 12, 13 and 14, each failure a level of exhaustion.", async () => {
-  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
-  // Set out at six in the morning: a march that crossed a dawn would roll a
-  // new sky, and a cold one adds its own saves to the count.
+// A 12-hour march, set out at six in the morning: a march that crossed a
+// dawn would roll a new sky, and a cold one adds its own saves to the count.
+// A leg of four hours or more rolls a new sky too (src/lib/dm/sky.ts), and a
+// frigid or hot one adds an exposure save for every hour on the road. Its
+// rolls come from Math.random: 0.5 keeps the clear sky with no drift.
+const twelveHours = async (walker, faces) => {
   const { getClock: clockNow, setClockInstant: setInstant } = await import("../src/lib/db/clock.ts");
   setInstant(world.campaignId, (Math.floor(clockNow(world.campaignId).instant / 1440) + 1) * 1440 + 6 * 60);
   await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
-  world.dice(1, 1, 1, 1);
-  // A leg of four hours or more rolls a new sky too (src/lib/dm/sky.ts), and
-  // a frigid or hot one adds an exposure save for every hour on the road.
-  // Its rolls come from Math.random: 0.5 keeps the clear sky with no drift.
+  const start = clockNow(world.campaignId).instant;
+  world.dice(...faces);
   const random = Math.random;
   Math.random = () => 0.5;
   let out;
@@ -52,8 +52,59 @@ await test("A 12-hour march is four forced-march hours: four Constitution saves 
   }
   world.clearDice();
   assert.equal(out.ok, true, out.error);
+  return { out, minutes: clockNow(world.campaignId).instant - start };
+};
+
+await test("A 12-hour march is four forced-march hours: four Constitution saves at DC 11, 12, 13 and 14, and a failure at the last is a level of exhaustion.", async () => {
+  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const { out, minutes } = await twelveHours(walker, [20, 20, 20, 1]);
   assert.deepEqual(savesOf(walker.id), [11, 12, 13, 14]);
-  assert.equal(world.sheet(walker.id).exhaustion, 4);
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
+  assert.equal(minutes, 12 * 60);
+  assert.equal(out.result.halted, undefined, "the road was done: nothing was left to halt");
+});
+
+// Rolled all at once, one "we push on" was seven saves in a row and a hero
+// dead of exhaustion with no chance to stop (play-test 2026-12-19). A table
+// rolls the ninth hour, and the players stop when it goes badly.
+await test("A forced march halts at the first hour a save is failed: the hours marched pass, one level of exhaustion is gained, and the hours left wait on the players.", async () => {
+  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const { out, minutes } = await twelveHours(walker, [20, 1, 1, 1]);
+  assert.deepEqual(savesOf(walker.id), [11, 12], "the eleventh and twelfth hours were never marched");
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
+  assert.equal(minutes, 10 * 60, "the clock moves the ten hours marched");
+  assert.equal(out.result.halted, true, JSON.stringify(out.result));
+  assert.equal(out.result.hours, 10);
+  assert.equal(out.result.hoursAsked, 12);
+  assert.equal(out.result.forcedMarchHours, 2);
+  // 24 miles for the day's 8 hours and 3 for each hour past it.
+  assert.equal(out.result.miles, 30);
+  assert.match(out.result.note, /^Forced march halted: at hour 10 of the day's march \(DC 12\)/);
+  assert.match(out.result.note, /after 10 of the 12 hours asked for: 2 hours of the road are left/);
+  // Pushing on from there counts the day's hours on: the eleventh, at DC 13.
+  world.dice(20, 20);
+  const on = await world.invoke("travel", { hours: 2, pace: "normal", characterIds: [walker.id] });
+  world.clearDice();
+  assert.equal(on.ok, true, on.error);
+  assert.deepEqual(savesOf(walker.id), [11, 12, 13, 14]);
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
+});
+
+// One at 0 hit points is carried: the road's hours roll their death saves,
+// and no hour of it is theirs to march.
+await test("A traveller carried at 0 hit points rolls no forced-march save.", async () => {
+  const walker = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  const carried = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40 });
+  world.patch(carried.id, { currentHp: 0, deathSaves: { successes: 3, failures: 0, stable: true, dead: false } });
+  const { getClock: clockNow, setClockInstant: setInstant } = await import("../src/lib/db/clock.ts");
+  setInstant(world.campaignId, (Math.floor(clockNow(world.campaignId).instant / 1440) + 1) * 1440 + 6 * 60);
+  await world.invoke("set_weather", { sky: "clear", temperature: "mild", wind: "calm" });
+  world.dice(20);
+  const out = await world.invoke("travel", { hours: 9, pace: "normal", characterIds: [walker.id, carried.id] });
+  world.clearDice();
+  assert.equal(out.ok, true, out.error);
+  assert.deepEqual(savesOf(walker.id), [11]);
+  assert.deepEqual(savesOf(carried.id), [], "the one carried rolled a forced-march save");
 });
 
 // A march that named no one at the table found out only on its forced
@@ -130,7 +181,8 @@ await test("Hours ridden aboard add nothing to the day's march and are no halt i
   const last = await steadySky(async () => {
     await world.invoke("travel", { hours: 6, pace: "normal", characterIds: [walker.id] });
     await world.invoke("travel", { hours: 9, pace: "normal", aboard: "carriage", characterIds: [walker.id] });
-    world.dice(1, 1);
+    // The ninth hour holds and the tenth, the leg's last, does not.
+    world.dice(20, 1);
     try {
       return await world.invoke("travel", { hours: 4, pace: "normal", characterIds: [walker.id] });
     } finally {
@@ -140,7 +192,7 @@ await test("Hours ridden aboard add nothing to the day's march and are no halt i
   assert.equal(last.ok, true, last.error);
   assert.equal(last.result.forcedMarch, true, JSON.stringify(last.result));
   assert.deepEqual(savesOf(walker.id), [11, 12]);
-  assert.equal(world.sheet(walker.id).exhaustion, 2);
+  assert.equal(world.sheet(walker.id).exhaustion, 1);
   // The clock keeps the ride as a carried leg (src/lib/dm/march-state.ts).
   assert.deepEqual(clockNow(world.campaignId).marched.filter((leg) => leg.ids.includes(walker.id)).map((leg) => leg.carried === true), [false, true, false]);
 });
@@ -281,6 +333,8 @@ await test("Two hours of extreme cold are two Constitution saves at DC 10; cold 
 const bearer = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Torch", qty: 1 }, { name: "Rope", qty: 1 }] });
 
 await test("A lit torch burns for an hour and is then used up: the pack loses the torch, and the next board gives no light.", async () => {
+  // At night, so the board lights the torch as it is laid.
+  await nextDayAt(23);
   const fight = await world.beginFight([{ monster: "goblin", count: 1 }]);
   const { getTokenByRef, getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
   const token = () => getTokenByRef(getBattleMapForEncounter(fight.id).id, bearer.id);
@@ -294,10 +348,147 @@ await test("A lit torch burns for an hour and is then used up: the pack loses th
   assert.equal(carriedLight(world.sheet(bearer.id)).radius, 0);
 });
 
+// Play-test 2026-12-18: a fight at noon on an open road lit the party's
+// torches as the board was laid, an hour of each burned for nothing. Under a
+// bright sky a torch not yet lit stays in the pack; one already lit is
+// carried as it burns.
+await test("At noon under a clear sky, an outdoor board lights no torch: the token sheds nothing and the torch is still unlit in the pack.", async () => {
+  const carrier = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Torch", qty: 1 }] });
+  await nextDayAt(12);
+  const fight = await world.beginFight([{ monster: "goblin", count: 1 }]);
+  const { getTokenByRef, getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
+  const map = getBattleMapForEncounter(fight.id);
+  assert.equal(map.outdoors, true, "the board is not under the sky");
+  assert.equal(getTokenByRef(map.id, carrier.id).lightRadius, 0, "the torch was lit at noon");
+  const { unlitLightNote } = await import("../src/lib/dm/light-timers.ts");
+  assert.match(unlitLightNote(world.sheet(carrier.id)) ?? "", /Torch not lit/);
+  await world.invoke("end_encounter", { outcome: "truce" });
+});
+
+// A cloudy noon is bright light too ("Even gloomy days provide bright
+// light", SRD 5.1): read as dim, it lit the torch and burned its hour.
+await test("At noon under an overcast sky, an outdoor board lights no torch either.", async () => {
+  const carrier = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Torch", qty: 1 }] });
+  await nextDayAt(12);
+  await world.invoke("set_weather", { sky: "overcast", temperature: "mild", wind: "calm" });
+  const fight = await world.beginFight([{ monster: "goblin", count: 1 }]);
+  const { getTokenByRef, getBattleMapForEncounter } = await import("../src/lib/db/battle-maps.ts");
+  const map = getBattleMapForEncounter(fight.id);
+  assert.equal(map.outdoors, true, "the board is not under the sky");
+  assert.equal(getTokenByRef(map.id, carrier.id).lightRadius, 0, "the torch was lit under a cloudy noon");
+  await world.invoke("end_encounter", { outcome: "truce" });
+  await clear();
+});
+
 await test("a lantern burns on its flask of oil: with none carried it gives no light", async () => {
   const { carriedLight } = await import("../src/lib/dm/light-timers.ts");
   assert.equal(carriedLight({ equipment: [{ name: "Hooded Lantern", qty: 1 }] }).radius, 0);
   assert.ok(carriedLight({ equipment: [{ name: "Hooded Lantern", qty: 1 }, { name: "Flask of Oil", qty: 2 }] }).radius > 0);
+});
+
+// Play-test 2026-12-19 (campaign 2): a rogue carrying a hooded lantern and
+// two flasks of oil could not light it: use_item refused the lantern as gear
+// that is "kept, not consumed" before it reached the light, though the
+// lantern's own note says use_item lights it. A turn later use_item on a
+// candle spent the candle and lit nothing, because the lighting picked the
+// pack's first light (the oiled lantern), not the candle named. Two
+// darkness failures on Investigation followed.
+await test("use_item lights the light it names: a lantern with oil, or a candle beside a lantern; a lantern with no oil says so", async () => {
+  const { carriedLight } = await import("../src/lib/dm/light-timers.ts");
+  const rogue = world.addHero({ user: world.owner, class: "rogue", level: 3, maxHp: 24 });
+  const pack = () => world.sheet(rogue.id).equipment;
+  const row = (name) => pack().find((item) => item.name === name);
+  world.patch(rogue.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 2 }, { name: "Candle", qty: 5 }] });
+  const lantern = await world.invoke("use_item", { characterId: rogue.id, item: "Lantern, Hooded" });
+  assert.equal(lantern.ok, true, lantern.error);
+  assert.equal(lantern.result.lit, true);
+  assert.ok(row("Lantern, Hooded").litAt !== undefined, "the lantern is not lit");
+  assert.equal(row("Flask of Oil").qty, 2, "the oil burns down on the clock, not at once");
+  assert.ok(carriedLight(world.sheet(rogue.id)).radius > 0);
+  // Put out again, then the candle beside it: the candle is what is lit.
+  assert.equal((await world.invoke("use_item", { characterId: rogue.id, item: "Lantern, Hooded" })).result.lit, false);
+  const candle = await world.invoke("use_item", { characterId: rogue.id, item: "Candle" });
+  assert.equal(candle.ok, true, candle.error);
+  assert.equal(candle.result.used, "Candle");
+  assert.equal(candle.result.lit, true);
+  assert.equal(row("Candle").qty, 5, "the candle burns down on the clock, not at once");
+  assert.ok(row("Candle").litAt !== undefined, "the candle is not lit");
+  assert.equal(row("Lantern, Hooded").litAt, undefined, "the lantern was lit instead");
+  // A lantern with no oil cannot be lit, and the refusal says why.
+  world.patch(rogue.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }] });
+  const dry = await world.invoke("use_item", { characterId: rogue.id, item: "Lantern, Hooded" });
+  assert.equal(dry.ok, false);
+  assert.match(dry.error, /oil/i);
+  assert.deepEqual(pack().map((item) => item.name), ["Lantern, Hooded"]);
+});
+
+// The same two failures with a light already burning: a pack burns one light
+// at a time, so a second one named was passed over. With the lantern lit, a
+// candle or a torch was used up and nothing was lit; with a torch lit, the
+// lantern was refused as gear that is kept, to be narrated.
+await test("use_item on a second light while one burns spends nothing and says which one is lit", async () => {
+  const bearer = world.addHero({ user: world.owner, class: "rogue", level: 3, maxHp: 24 });
+  const row = (name) => world.sheet(bearer.id).equipment.find((item) => item.name === name);
+  world.patch(bearer.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 2 }, { name: "Candle", qty: 5 }, { name: "Torch", qty: 3 }] });
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" })).result.lit, true);
+  for (const second of ["Candle", "Torch"]) {
+    const qty = row(second).qty;
+    const out = await world.invoke("use_item", { characterId: bearer.id, item: second });
+    assert.equal(out.ok, false, `${second} was used beside the lit lantern`);
+    assert.equal(out.refused, "rules");
+    assert.match(out.error, /lit Lantern, Hooded/);
+    assert.equal(row(second).qty, qty, `a ${second} was used up`);
+    assert.equal(row(second).litAt, undefined);
+  }
+  assert.ok(row("Lantern, Hooded").litAt !== undefined, "the lantern went out");
+  // The other way round: the lantern named while a torch burns.
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" })).result.lit, false);
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Torch" })).result.lit, true);
+  const lantern = await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" });
+  assert.equal(lantern.ok, false);
+  assert.equal(lantern.refused, "rules", lantern.error);
+  assert.match(lantern.error, /lit Torch/);
+  // Put out, the lantern lights.
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Torch" })).result.lit, false);
+  assert.equal((await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" })).result.lit, true);
+});
+
+// A flask of oil names its lantern to light it (the one way to light one
+// before the lantern itself could be named). With the lantern already
+// burning, the same call put it out: oil poured out for a trap left the
+// party in the dark and spent no oil.
+await test("use_item on a flask of oil lights an unlit lantern, and beside a lit one the flask is used and the lantern burns on", async () => {
+  const bearer = world.addHero({ user: world.owner, class: "rogue", level: 3, maxHp: 24 });
+  const row = (name) => world.sheet(bearer.id).equipment.find((item) => item.name === name);
+  world.patch(bearer.id, { equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 2 }] });
+  const lit = await world.invoke("use_item", { characterId: bearer.id, item: "Flask of Oil" });
+  assert.equal(lit.result?.lit, true, lit.error);
+  assert.equal(row("Flask of Oil").qty, 2);
+  const poured = await world.invoke("use_item", { characterId: bearer.id, item: "Flask of Oil" });
+  assert.equal(poured.ok, true, poured.error);
+  assert.ok(row("Lantern, Hooded").litAt !== undefined, "the lantern was put out");
+  assert.equal(row("Flask of Oil").qty, 1, "the flask was not used");
+});
+
+// In a fight the same lantern sent to take_action use_object spent the
+// action and lit nothing: a lantern is gear that is kept, so Use an Object
+// took it as a lever or a rope is taken. It is sent to use_item, as a torch is.
+await test("take_action use_object on an unlit lantern is sent to use_item, with the action unspent and the lantern still to light", async () => {
+  const bearer = world.addHero({ user: world.owner, class: "fighter", level: 3, maxHp: 40, equipment: [{ name: "Lantern, Hooded", qty: 1 }, { name: "Flask of Oil", qty: 1 }] });
+  const lantern = () => world.sheet(bearer.id).equipment.find((item) => item.name === "Lantern, Hooded");
+  // At noon, so the board lights nothing as it is laid.
+  await nextDayAt(12);
+  await world.beginFight([{ monster: "goblin", count: 1 }], { heroFaces: { [bearer.id]: 20 } });
+  assert.equal(lantern().litAt, undefined);
+  const object = await world.invoke("take_action", { characterId: bearer.id, action: "use_object", item: "Lantern, Hooded" });
+  assert.equal(object.ok, false, "Use an Object took the lantern");
+  assert.equal(object.retry, true);
+  assert.match(object.error, /use_item/);
+  const lit = await world.invoke("use_item", { characterId: bearer.id, item: "Lantern, Hooded" });
+  assert.equal(lit.ok, true, lit.error);
+  assert.equal(lit.result.lit, true);
+  assert.ok(lantern().litAt !== undefined);
+  await world.invoke("end_encounter", { outcome: "truce" });
 });
 
 // Fork PR 1019 (2026-11-17): a storm set at noon held through every short

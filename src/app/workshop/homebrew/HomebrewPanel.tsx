@@ -1,19 +1,27 @@
 "use client";
 
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+
+import { AiDraftChip } from "@/components/AiDraftChip";
+import { aiWrote } from "@/lib/provenance/provenance-logic";
 import { forgetSpellPools } from "@/components/sheet/spell-pool-cache";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadFailed } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { useCallback, useEffect, useState } from "react";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
-import { Plus, Search } from "lucide-react";
+import { ClipboardPaste, FileOutput, Plus, Search } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { describeHomebrew } from "@/lib/homebrew/gear";
 import type { VariantRules } from "@/lib/rulesets/logic";
 import { Sheet } from "@/components/ui/Sheet";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
-import { useTourPrepare } from "@/lib/tours/prepare";
+import { requestToolOpen, useTourPrepare } from "@/lib/tours/prepare";
+import { PasteStatBlock } from "@/app/workshop/paste/PasteStatBlock";
+import { parkPaste, takePaste } from "@/app/workshop/paste/handoff";
+import type { PasteKind } from "@/lib/paste-import/paste-logic";
+import type { PastePreview } from "@/lib/paste-import/paste";
 import { ListTally, sortRows, type RowSort } from "@/app/workshop/ListHead";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { HomebrewEditor } from "@/app/workshop/homebrew/HomebrewEditor";
@@ -42,6 +50,12 @@ import { pluralOf } from "@/lib/messages-logic";
 import { EarlierVersions } from "@/app/workshop/EarlierVersions";
 import { VariantTag, VariantTitle } from "@/app/workshop/VariantTitle";
 import { groupVariants } from "@/lib/workshop/variants-logic";
+import { shelfQuery, useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { scopedParams, useContentScope, type ContentScope } from "@/lib/content-scope";
+import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
+import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
+import { SaveConflict } from "@/app/workshop/coauthors/SaveConflict";
+import { ExportDialog } from "@/app/workshop/export/ExportDialog";
 
 // The Homebrew system: the user's items, spells and character options, one
 // kind at a time, with the editor in a sheet. User-scoped like the bestiary,
@@ -67,9 +81,25 @@ export function HomebrewPanel({
   const t = useT();
   const [entries, setEntries] = useState<HomebrewEntryView[]>([]);
   const [kind, setKind] = useState<EditorKind>("item");
+  // Option pools on a host that keeps them (src/lib/capabilities.ts optionPools).
+  const offersPools = hostOffers(useCapabilities(), "optionPools");
+  // An older host has no enhancement kind to save (src/lib/capabilities.ts).
+  const offersEnhancements = hostOffers(useCapabilities(), "evolvingItems");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<RowSort>("made");
-  const [editing, setEditing] = useState<{ id: string | null; draft: HomebrewDraft; savedName?: string } | null>(null);
+  // `base`: when the entry the editor opened was last saved, sent with a
+  // save so one made over another author's newer save is refused to compare
+  // (src/lib/workshop/save-conflict-logic.ts).
+  const [editing, setEditing] = useState<{ id: string | null; draft: HomebrewDraft; savedName?: string; base?: string } | null>(null);
+  // In a shared workshop: the owner's shelf, a turn on the entry open, and
+  // the other author's save a refused one is compared with.
+  const share = useWorkshopShare();
+  const scoped = share ? shelfQuery(share.workshopId) : "";
+  const scopedAnd = share ? shelfQuery(share.workshopId, "&") : "";
+  // The catalog lookups ("start from", "Make it yours") read the same shelf.
+  const contentScope = useContentScope();
+  const hold = useEditingHold("homebrew", editing?.id, editing !== null);
+  const [conflict, setConflict] = useState<{ savedBy: string; savedAt: string; theirs: HomebrewEntryView } | null>(null);
   // The forgotten entries (archived: off the shelf and the pickers, still
   // running wherever they are carried), shown on asking.
   const [forgotten, setForgotten] = useState<HomebrewEntryView[] | null>(null);
@@ -84,6 +114,24 @@ export function HomebrewPanel({
   // A refused or failed read of the shelf is said so, with a way to ask
   // again, never shown as "nothing of your own yet" (issue 140).
   const { loaded, loadError, settle } = useLoadStatus();
+  // "Paste a stat block" (src/app/workshop/paste), open on the kind it was
+  // asked for, or null for whatever the text is.
+  const [pasting, setPasting] = useState<{ kind: PasteKind | null } | null>(null);
+  // "Export for another tool", opened on this shelf's kind or on one entry.
+  const [exporting, setExporting] = useState<{ id: string | null } | null>(null);
+  const offersPaste = hostOffers(useCapabilities(), "pasteStatBlock");
+
+  // A pasted spell or item, as an unsaved draft of its kind, saying where
+  // it came from.
+  function landPaste(preview: PastePreview) {
+    if (!preview.entry) return;
+    const pastedKind = preview.entry.kind as EditorKind;
+    setPasting(null);
+    setKind(pastedKind);
+    setError("");
+    setNotice("");
+    setEditing({ id: null, draft: { kind: pastedKind, name: preview.entry.name, data: { ...preview.entry.data, provenance: preview.provenance } } });
+  }
 
   // The tour's "open the editor" step; the Create chooser names the kind
   // ("open-homebrew-editor:spell").
@@ -96,6 +144,17 @@ export function HomebrewPanel({
       setEditing(null);
       return true;
     }
+    // Create's "Paste a stat block", and a spell or item pasted in the
+    // Bestiary and handed here.
+    if (asked === "open-paste" && offersPaste) {
+      setPasting({ kind: askedKind === "spell" || askedKind === "item" ? askedKind : null });
+      return true;
+    }
+    if (asked === "land-paste") {
+      const parked = takePaste("homebrew");
+      if (parked) landPaste(parked);
+      return Boolean(parked);
+    }
     if (asked !== "open-homebrew-editor") return;
     if (editing) return true;
     const editorKind = HOMEBREW_EDITOR_KINDS.includes(askedKind as EditorKind) ? (askedKind as EditorKind) : kind;
@@ -107,21 +166,21 @@ export function HomebrewPanel({
 
   const load = useCallback(
     () =>
-      readLoad<{ entries?: HomebrewEntryView[] }>(t, fetch("/api/homebrew"), t("Your homebrew")).then((outcome) => {
+      readLoad<{ entries?: HomebrewEntryView[] }>(t, fetch(`/api/homebrew${scoped}`), t("Your homebrew")).then((outcome) => {
         settle(outcome);
         if (outcome.payload?.entries) {
           setEntries(outcome.payload.entries.filter((entry) => entry.kind !== "monster"));
         }
       }),
-    [ settle, t ],  );
+    [ settle, t, scoped ],  );
 
   const loadForgotten = useCallback(
     () =>
-      fetch("/api/homebrew?archived=1")
+      fetch(`/api/homebrew?archived=1${scopedAnd}`)
         .then((response) => (response.ok ? response.json() : null))
         .then((body: { entries?: HomebrewEntryView[] } | null) => setForgotten((body?.entries ?? []).filter((entry) => entry.kind !== "monster")))
         .catch(() => setForgotten([])),
-    [],
+    [scopedAnd],
   );
 
   useEffect(() => {
@@ -158,7 +217,7 @@ export function HomebrewPanel({
         return;
       }
       const wanted = page.crosswalk?.catalogName ?? page.page.title;
-      const rows = await catalogRows(editorKind, wanted, { book: "1" });
+      const rows = await catalogRows(editorKind, wanted, { book: "1" }, contentScope);
       if (!live) return;
       const row =
         rows?.find((entry) => entry.rulebook === pageId) ??
@@ -191,7 +250,7 @@ export function HomebrewPanel({
     if (!asked) return;
     let live = true;
     void (async () => {
-      const rows = await catalogRows(asked.kind, asked.name || asked.slug, {});
+      const rows = await catalogRows(asked.kind, asked.name || asked.slug, {}, contentScope);
       if (!live) return;
       const row = rows?.find((entry) => entry.slug === asked.slug) ?? rows?.find((entry) => textKey(entry.name) === textKey(asked.name));
       setKind(asked.kind);
@@ -251,13 +310,14 @@ export function HomebrewPanel({
   function open(entry: HomebrewEntryView) {
     setError("");
     setNotice("");
-    setEditing({ id: entry.id, draft: { kind: entry.kind as EditorKind, name: entry.name, data: entry.data }, savedName: entry.name });
+    setConflict(null);
+    setEditing({ id: entry.id, draft: { kind: entry.kind as EditorKind, name: entry.name, data: entry.data }, savedName: entry.name, base: entry.updatedAt });
   }
 
   // Answers with the stored entry's id, or null when nothing was kept: a
   // species' Paint keeps the form first (SpeciesPictures.tsx).
-  async function save(): Promise<string | null> {
-    if (!editing) {
+  async function save(over?: string): Promise<string | null> {
+    if (!editing || hold.locked) {
       return null;
     }
     setBusy(true);
@@ -265,14 +325,21 @@ export function HomebrewPanel({
     setNotice("");
     try {
       const { id, draft } = editing;
-      const response = await fetch(id ? `/api/homebrew/${id}` : "/api/homebrew", {
+      const base = over ?? editing.base;
+      const response = await fetch(id ? `/api/homebrew/${id}${scoped}` : `/api/homebrew${scoped}`, {
         method: id ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(
-          id ? { name: draft.name.trim(), data: draft.data } : { kind: draft.kind, name: draft.name.trim(), data: draft.data },
+          id ? { name: draft.name.trim(), data: draft.data, ...(base ? { base } : {}) } : { kind: draft.kind, name: draft.name.trim(), data: draft.data },
         ),
       });
       const payload = await response.json().catch(() => ({}));
+      const clash = (payload as { conflict?: { entry: HomebrewEntryView; savedBy: string; savedAt: string } }).conflict;
+      if (response.status === 409 && clash) {
+        setConflict({ savedBy: clash.savedBy, savedAt: clash.savedAt, theirs: clash.entry });
+        return null;
+      }
+      setConflict(null);
       if (!response.ok) {
         setError((payload as { error?: string }).error ?? t("That was refused."));
         return null;
@@ -291,9 +358,9 @@ export function HomebrewPanel({
       // untouched form takes the server's normalized copy.
       setEditing((current) =>
         saved && current && current.draft !== draft
-          ? { ...current, id: saved.id, savedName: saved.name }
+          ? { ...current, id: saved.id, savedName: saved.name, base: saved.updatedAt }
           : saved
-            ? { id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name }
+            ? { id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name, base: saved.updatedAt }
             : null,
       );
       return saved?.id ?? null;
@@ -313,7 +380,7 @@ export function HomebrewPanel({
     setError("");
     try {
       const { draft } = editing;
-      const response = await fetch("/api/homebrew", {
+      const response = await fetch(`/api/homebrew${scoped}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ kind: draft.kind, name: copyName(draft.name), data: { ...withoutAdjust(draft.data), copiedFrom: { name: draft.name, source: "homebrew", slug: `homebrew:${editing.id}` } } }),
@@ -327,7 +394,7 @@ export function HomebrewPanel({
       onChanged?.();
       const saved = (payload as { entry?: HomebrewEntryView }).entry;
       if (saved) {
-        setEditing({ id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name });
+        setEditing({ id: saved.id, draft: { kind: saved.kind as EditorKind, name: saved.name, data: saved.data }, savedName: saved.name, base: saved.updatedAt });
       }
     } catch {
       setError(t("Could not reach the server. No copy was made; try again."));
@@ -351,7 +418,7 @@ export function HomebrewPanel({
     setBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/homebrew/${editing.id}`, { method: "DELETE" }).catch(() => null);
+      const response = await fetch(`/api/homebrew/${editing.id}${scoped}`, { method: "DELETE" }).catch(() => null);
       if (!response?.ok) {
         const payload = (await response?.json().catch(() => ({}))) as { error?: string } | undefined;
         setError(payload?.error ?? t("Could not reach the server. It is still on your shelf; try again."));
@@ -369,7 +436,7 @@ export function HomebrewPanel({
     setBusy(true);
     setListError("");
     try {
-      const response = await fetch(`/api/homebrew/${entry.id}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ restore: true }) }).catch(() => null);
+      const response = await fetch(`/api/homebrew/${entry.id}${scoped}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ restore: true }) }).catch(() => null);
       if (!response?.ok) {
         setListError(t("{name} did not come back. Check the connection and try again.", { name: entry.name }));
         return;
@@ -393,7 +460,7 @@ export function HomebrewPanel({
     setBusy(true);
     setListError("");
     try {
-      const response = await fetch(`/api/homebrew/${entry.id}?purge=1`, { method: "DELETE" }).catch(() => null);
+      const response = await fetch(`/api/homebrew/${entry.id}?purge=1${scopedAnd}`, { method: "DELETE" }).catch(() => null);
       if (!response?.ok) {
         setListError(t("{name} was not deleted. Check the connection and try again.", { name: entry.name }));
         return;
@@ -410,7 +477,7 @@ export function HomebrewPanel({
     <div className="space-y-3">
       <div data-tour="homebrew-kinds" className="w-fit max-w-full">
         <SegmentedControl
-          options={HOMEBREW_EDITOR_KINDS.map((value) => ({
+          options={HOMEBREW_EDITOR_KINDS.filter((value) => (value !== "option_pool" || offersPools) && (value !== "enhancement" || offersEnhancements)).map((value) => ({
             value,
             label: `${KIND_LABELS[value]}${entries.some((entry) => entry.kind === value) ? ` ${entries.filter((entry) => entry.kind === value).length}` : ""}`,
           }))}
@@ -433,6 +500,25 @@ export function HomebrewPanel({
           className={`${ui.input} pl-9`}
         />
       </label>
+      <div className="flex flex-wrap gap-2">
+        {offersPaste ? (
+          <button type="button" onClick={() => setPasting({ kind: kind === "spell" || kind === "item" ? kind : null })} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid="homebrew-paste">
+            <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
+          </button>
+        ) : null}
+        {kind === "spell" || kind === "item" || kind === "feat" ? (
+          <button type="button" onClick={() => setExporting({ id: null })} className={cn(ui.btnSmall, "motion-press min-h-10 gap-1.5")} data-testid="homebrew-export">
+            <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export for another tool")}
+          </button>
+        ) : null}
+      </div>
+      {exporting ? (
+        <ExportDialog
+          open
+          onOpenChange={(open) => !open && setExporting(null)}
+          preselect={(entry) => (exporting.id ? entry.id === exporting.id : entry.kind === kind)}
+        />
+      ) : null}
       <ListTally shown={shown.length} total={ofKind.length} noun={[t("piece"), t("pieces")]} sort={sort} onSort={setSort} />
 
       <ul className="stagger-up grid gap-2 lg:grid-cols-2">
@@ -450,7 +536,10 @@ export function HomebrewPanel({
             >
               <HomebrewPlate kind={entry.kind} name={entry.name} data={entry.data} />
               <span className="flex min-w-0 flex-1 flex-col gap-1">
-                <span className="font-display tracking-wide text-amber-50">{entry.name}</span>
+                <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="font-display tracking-wide text-amber-50">{entry.name}</span>
+                  {aiWrote(entry.data) ? <AiDraftChip /> : null}
+                </span>
                 {under && !group.title ? <VariantTag of={under} /> : null}
                 <span className="line-clamp-1 text-[11px] text-stone-400">{describeHomebrew(entry.kind, entry.data)}</span>
                 {entry.data.desc ? (
@@ -478,7 +567,7 @@ export function HomebrewPanel({
               <GameIcon icon={{ kind: "glyph", key: "system-homebrew" }} size="size-10" />
               <Plus className="absolute -bottom-1 -right-1 size-4 rounded-full bg-stone-900 text-amber-300" aria-hidden="true" />
             </span>
-            <span className="font-display tracking-wide">{({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])}</span>
+            <span className="font-display tracking-wide">{({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool"), "enhancement": t("New enhancement") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])}</span>
           </button>
         </li>
       </ul>
@@ -502,14 +591,20 @@ export function HomebrewPanel({
                   <button type="button" disabled={busy} onClick={() => void restore(entry)} className={cn(ui.btnSmall, "motion-press")}>
                     {t("Bring back")}
                   </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => void purge(entry)}
-                    className={cn(ui.btnSmall, "motion-press hover:border-red-500/50 hover:text-red-300")}
-                  >
-                    {t("Delete for good")}
-                  </button>
+                  {share?.access === "coauthor" ? (
+                    // The server refuses a co-author's purge (the shelf is
+                    // the owner's own), so the row says who can instead.
+                    <span className="text-[11px] text-stone-500">{t("Only the workshop's owner can delete it for good")}</span>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void purge(entry)}
+                      className={cn(ui.btnSmall, "motion-press hover:border-red-500/50 hover:text-red-300")}
+                    >
+                      {t("Delete for good")}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>
@@ -535,14 +630,35 @@ export function HomebrewPanel({
         <p className="live-in text-xs text-stone-500">{t("Nothing by that name.")}</p>
       ) : null}
 
+      {offersPaste ? (
+        <PasteStatBlock
+          open={pasting !== null}
+          onOpenChange={(next) => !next && setPasting(null)}
+          startKind={pasting?.kind ?? null}
+          family="homebrew"
+          onLand={landPaste}
+          // In a workshop a pasted creature goes to the Bestiary.
+          onElsewhere={
+            campaignId
+              ? (preview) => {
+                  parkPaste(preview);
+                  setPasting(null);
+                  requestToolOpen("bestiary", "land-paste");
+                }
+              : undefined
+          }
+        />
+      ) : null}
+
       <Sheet
         open={editing !== null}
         onOpenChange={(open) => {
           if (!open) {
             setEditing(null);
+            setConflict(null);
           }
         }}
-        title={editing?.id ? editing.draft.name || (({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])) : (({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard") } as Record<string, string>)[editing?.draft.kind ?? kind] ?? String(KIND_SINGULAR[editing?.draft.kind ?? kind]))}
+        title={editing?.id ? editing.draft.name || (({ "item": t("item"), "spell": t("spell"), "feat": t("feat"), "background": t("background"), "race": t("species"), "class": t("class"), "archetype": t("subclass"), "hazard": t("hazard"), "option_pool": t("option pool"), "enhancement": t("enhancement") } as Record<string, string>)[kind] ?? String(KIND_SINGULAR[kind])) : (({ "item": t("New item"), "spell": t("New spell"), "feat": t("New feat"), "background": t("New background"), "race": t("New species"), "class": t("New class"), "archetype": t("New subclass"), "hazard": t("New hazard"), "option_pool": t("New option pool"), "enhancement": t("New enhancement") } as Record<string, string>)[editing?.draft.kind ?? kind] ?? String(KIND_SINGULAR[editing?.draft.kind ?? kind]))}
         className="top-0 h-dvh max-h-none rounded-none pt-[max(0.5rem,env(safe-area-inset-top))] lg:top-1/2 lg:h-auto lg:max-h-[92vh] lg:w-[min(96vw,56rem)] lg:rounded-xl"
       >
         {editing?.id && editing.draft.kind === "item" && campaignId && onWorldEntry ? (
@@ -550,6 +666,29 @@ export function HomebrewPanel({
         ) : null}
         {editing ? (
           <div className="reveal overflow-y-auto pb-2">
+            <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
+            {share?.shared && editing.id
+              ? (() => {
+                  const shown = entries.find((entry) => entry.id === editing.id);
+                  return shown?.updatedByName ? <LastEdited name={shown.updatedByName} at={shown.updatedAt} className="mb-2 text-[11px] text-stone-500" /> : null;
+                })()
+              : null}
+            {conflict ? (
+              <SaveConflict
+                savedBy={conflict.savedBy}
+                savedAt={conflict.savedAt}
+                theirs={{ name: conflict.theirs.name, data: conflict.theirs.data }}
+                mine={{ name: editing.draft.name, data: editing.draft.data }}
+                busy={busy}
+                onKeepTheirs={() => {
+                  const theirs = conflict.theirs;
+                  setConflict(null);
+                  setEditing((current) => (current ? { ...current, draft: { ...current.draft, name: theirs.name, data: theirs.data }, savedName: theirs.name, base: theirs.updatedAt } : current));
+                }}
+                onKeepMine={() => void save(conflict.theirs.updatedAt)}
+              />
+            ) : null}
+            <fieldset disabled={hold.locked} className="contents">
             <HomebrewEditor
               draft={editing.draft}
               isNew={editing.id === null}
@@ -562,6 +701,7 @@ export function HomebrewPanel({
               onSave={() => void save()}
               onDuplicate={() => void duplicate()}
               onDelete={() => void remove()}
+              onExport={editing.id ? () => setExporting({ id: editing.id }) : undefined}
               entryId={editing.id}
               campaignId={campaignId}
               ensureSaved={save}
@@ -570,15 +710,18 @@ export function HomebrewPanel({
                 editing.id ? (
                   <EarlierVersions
                     entryId={editing.id}
+                    workshopId={share?.workshopId}
                     savedAt={entries.find((entry) => entry.id === editing.id)?.updatedAt}
                     onOpen={(version) => setEditing((current) => (current && version.data ? { ...current, draft: { ...current.draft, name: version.name, data: version.data } } : current))}
                   />
                 ) : null
               }
+              shelf={entries}
               workshopClasses={entries
                 .filter((entry) => entry.kind === "class")
                 .map((entry) => ({ id: workshopClassId(entry.id), name: entry.name, subclassLevel: Number(entry.data.subclassLevel) || 3 }))}
             />
+            </fieldset>
           </div>
         ) : null}
       </Sheet>
@@ -588,8 +731,8 @@ export function HomebrewPanel({
 
 // The catalog's rows under a name, with what the engine runs for each, or
 // null when the server could not be asked.
-async function catalogRows(kind: EditorKind, wanted: string, extra: Record<string, string>): Promise<PickerEntry[] | null> {
-  const query = new URLSearchParams({ q: wanted, mechanics: "1", limit: "20", ...(kind === "archetype" ? { anyClass: "1" } : {}), ...extra });
+async function catalogRows(kind: EditorKind, wanted: string, extra: Record<string, string>, scope: ContentScope): Promise<PickerEntry[] | null> {
+  const query = new URLSearchParams(scopedParams({ q: wanted, mechanics: "1", limit: "20", ...(kind === "archetype" ? { anyClass: "1" } : {}), ...extra }, scope));
   const answer = await fetch(`/api/content/${CONTENT_KIND[kind]}?${query}`).catch(() => null);
   if (!answer?.ok) return null;
   const body = (await answer.json().catch(() => null)) as { results?: PickerEntry[] } | null;

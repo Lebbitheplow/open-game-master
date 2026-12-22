@@ -15,7 +15,8 @@ import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { contentName } from "@/lib/content/names";
 import { useLocale, useT } from "@/lib/locale";
 import type { Locale } from "@/lib/messages-logic";
-import { CheckField, ToggleChips } from "@/app/workshop/homebrew/fields";
+import { CheckField, TextField, ToggleChips } from "@/app/workshop/homebrew/fields";
+import { SITUATIONAL_APPLIES, SITUATIONAL_WHEN_PICKS } from "@/lib/srd/situational-bonus";
 import { DAMAGE_TYPES } from "@/app/workshop/homebrew/types";
 import { FieldLabel } from "@/app/workshop/kit";
 import { NumberStepper } from "@/components/ui/NumberStepper";
@@ -51,6 +52,7 @@ export const MORE_EFFECT_LABELS = {
   spell_save_advantage: "Advantage on saves against spells",
   speed: "A speed",
   weapon_rider: "Training and bonuses with weapons",
+  situational: "A bonus only when something holds",
 } as const;
 
 // What a newly picked kind starts as, each the SRD's commonest.
@@ -72,6 +74,8 @@ export function startingEffect(kind: MagicItemEffect["kind"]): MagicItemEffect {
       return { kind, mode: "fly", feet: "walk" };
     case "weapon_rider":
       return { kind, weapons: ["longbow", "shortbow"], ranged: true, damage: 2, proficient: true };
+    case "situational":
+      return { kind, applies: "attack", amount: "2", when: SITUATIONAL_WHEN_PICKS[0] };
     default:
       return { kind, amount: 1 };
   }
@@ -132,7 +136,7 @@ export function MoreEffectFields({ effect, update }: { effect: MagicItemEffect; 
             onChange={(on) => update({ ...effect, feet: on ? "walk" : 30 })}
           />
           {effect.feet === "walk" ? null : (
-            <EffectStepper label={t("Feet")} value={effect.feet} min={5} max={120} step={5} onChange={(feet) => update({ ...effect, feet })} />
+            <EffectStepper distance label={t("Speed (ft)")} value={effect.feet} min={5} max={120} step={5} onChange={(feet) => update({ ...effect, feet })} />
           )}
         </>
       );
@@ -149,7 +153,40 @@ export function MoreEffectFields({ effect, update }: { effect: MagicItemEffect; 
           )}
         </>
       );
+    case "situational":
+      return (
+        <>
+          <span className="w-40">
+            <Select
+              value={effect.applies}
+              label={t("Adds to")}
+              options={SITUATIONAL_APPLIES.map((applies) => ({ value: applies, label: t(SITUATIONAL_LABELS[applies]) }))}
+              onChange={(applies) => update({ ...effect, applies, amount: applies === "ac" && !/^\d+$/.test(effect.amount) ? "1" : effect.amount })}
+            />
+          </span>
+          <span className="w-28">
+            <Select
+              value={effect.amount}
+              label={t("By")}
+              options={(effect.applies === "ac" ? ["1", "2", "3", "5"] : ["1", "2", "3", "5", "1d4", "1d6", "1d8", "2d6"]).map((amount) => ({ value: amount, label: `+${amount}` }))}
+              onChange={(amount) => update({ ...effect, amount })}
+            />
+          </span>
+          <span className="min-w-56 grow">
+            <TextField
+              label={t("When")}
+              value={effect.when}
+              onChange={(when) => update({ ...effect, when })}
+              suggestions={SITUATIONAL_WHEN_PICKS.map((value) => t(value))}
+              maxLength={80}
+              hint={t("Whoever rolls is asked, with one tap, whether this holds when the roll happens.")}
+            />
+          </span>
+        </>
+      );
     default:
       return null;
   }
 }
+
+const SITUATIONAL_LABELS = { attack: "Attack rolls", damage: "Damage", save: "Saving throws", check: "Ability checks", ac: "AC" } as const;

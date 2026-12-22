@@ -12,7 +12,7 @@
 // A second server then starts from nothing: its own empty database, its own
 // public/uploads (a tree of its own whose code is the run's build), and its
 // first account made through setup with the setup code. The three bundles
-// come in through the workshop shelf's Open a bundle, the chapter linked to
+// come in through the workshop shelf's Import from a file, the chapter linked to
 // the shared workshop that arrived first, and a new campaign there brings
 // all three in through the lobby's Start from picker. The finish:
 //   - the two worlds' same-named entries stay two: two Captain Maras, two
@@ -245,17 +245,17 @@ async function freshServer(dir, setupCode) {
   };
 }
 
-// Open a bundle on the workshop shelf, by keyboard: Tab to the button,
+// Import from a file on the workshop shelf, by keyboard: Tab to the button,
 // Enter for the file, Tab to Import it, Enter. Returns the new workshop's id.
 async function importBundle(page, base, file, { before } = {}) {
   await openOn(page, `${base}/workshop`);
-  await eventually(() => page.getByRole("button", { name: "Open a bundle" }).locator("visible=true").count(), { timeoutMs: 30_000, label: "the shelf's Open a bundle" });
+  await eventually(() => page.getByRole("button", { name: "Import from a file" }).locator("visible=true").count(), { timeoutMs: 30_000, label: "the shelf's Import from a file" });
   await page.locator("body").focus();
-  await tabTo(page, (element) => element.tag === "BUTTON" && element.text.includes("Open a bundle"), "Open a bundle", 80);
+  await tabTo(page, (element) => element.tag === "BUTTON" && element.text.includes("Import from a file"), "Import from a file", 80);
   const waiting = page.waitForEvent("filechooser", { timeout: 7_500 }).catch(() => null);
   await page.keyboard.press("Enter");
   const chooser = await waiting;
-  check(Boolean(chooser), `Enter on Open a bundle opens the file picker (focus: ${JSON.stringify(await focused(page))})`);
+  check(Boolean(chooser), `Enter on Import from a file opens the file picker (focus: ${JSON.stringify(await focused(page))})`);
   await chooser.setFiles(file);
   const confirm = page.getByRole("button", { name: /^\s*Import it\s*$/ }).locator("visible=true").first();
   await eventually(() => confirm.count(), { timeoutMs: 30_000, label: "the bundle's preview" });

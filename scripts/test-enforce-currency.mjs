@@ -87,6 +87,89 @@ await test("coins written in a language's words are asked for again, never moved
   }
 });
 
+// Play-test 2026-12-18: Qwen found "drei Kupfermünzen" and sent
+// modify_gold delta 3 with the reason "Kara findet 3 Kupfermünzen": three
+// gold went into the purse. A whole-gold delta whose reason names only a
+// smaller (or larger) coin is asked for again in the coins' codes.
+await test("a gold delta whose reason counts the same number in another coin is asked for again in that coin, and nothing moves", async () => {
+  for (const [delta, reason, hint] of [
+    [3, "Kara findet 3 Kupfermünzen", "+3 cp"],
+    [3, "found 3 copper pieces", "+3 cp"],
+    [3, "trouve 3 pièces d’argent", "+3 sp"],
+    [3, "encuentra 3 monedas de plata", "+3 sp"],
+    [-2, "2 Silberstücke als Trinkgeld", "-2 sp"],
+    [1, "1 platinum coin from the altar", "+1 pp"],
+    [5, "5 sp tip from the innkeeper", "+5 sp"],
+    [-4, "pays the ferryman 4 silver.", "-4 sp"],
+    [12, "12 alte Kupfermünzen aus dem Brunnen", "+12 cp"],
+    [2, "2 Elektrumstücke", "+2 ep"],
+  ]) {
+    purse(hero.id, 10, 0);
+    const refused = await act("modify_gold", { delta, reason });
+    assert.equal(refused.retry, true, reason);
+    assert.ok(refused.error.includes(`"${hint}"`), `${reason}: ${refused.error}`);
+    assert.equal(copperOf(hero.id), 1000, `${reason}: nothing moved`);
+  }
+  for (const reason of ["Kara findet 3 Goldmünzen", "3 gold and 4 copper", "trouve 3 pièces d'or", "3 monedas de oro", "Belohnung des Hauptmanns", "test"]) {
+    purse(hero.id, 10, 0);
+    assert.equal((await act("modify_gold", { delta: 3, reason })).ok, true, reason);
+    assert.equal(copperOf(hero.id), 1300, reason);
+  }
+  purse(hero.id, 10, 0);
+  assert.equal((await act("modify_gold", { coins: "+3 cp", reason: "Kara findet 3 Kupfermünzen" })).ok, true);
+  assert.equal(copperOf(hero.id), 1003);
+});
+
+// Read as any word of another metal anywhere in the reason, the check sent
+// back gold that was right: a silver dagger bought for gold, "de l'argent"
+// (French for money), and ten silver pieces sent as the one gold they are
+// worth, with a hint of "+1 sp" that would have paid a tenth of it.
+await test("a gold delta stands when its reason names another metal as a thing, a price or money: only the delta's own number counted in that coin is asked for again", async () => {
+  for (const [delta, reason] of [
+    [-2, "Bought a silver dagger"],
+    [-3, "Silberschwert gekauft"],
+    [-1, "Zimmer im Gasthaus zum Kupferkessel"],
+    [3, "Kara trouve de l'argent sous le lit"],
+    [5, "donne de l'argent au mendiant"],
+    [1, "10 silver pieces from the purse"],
+    [-1, "toll for two, 5 sp each"],
+    [4, "sold the platinum ring"],
+    [2, "paga con plata"],
+    [3, "3 silver rings sold to the jeweller"],
+    [13, "found 3 sp"],
+  ]) {
+    purse(hero.id, 10, 0);
+    const moved = await act("modify_gold", { delta, reason });
+    assert.equal(moved.ok, true, `${reason}: ${moved.error}`);
+    assert.equal(copperOf(hero.id), 1000 + delta * 100, reason);
+  }
+});
+
+// The same slip by the other door: party_award's purse is whole gold too.
+await test("a party purse whose reason counts it in another coin is refused whole, the experience with it, and sent to modify_gold", async () => {
+  const [first, second] = heroes;
+  const xpOf = (id) => world.sheet(id).xp;
+  for (const [gold, reason, hint] of [
+    [3, "Die Gruppe findet 3 Kupfermünzen", '"+3 cp"'],
+    [30, "each of them finds 15 silver pieces", '"+15 sp"'],
+  ]) {
+    purse(first.id, 10, 0);
+    purse(second.id, 10, 0);
+    const before = [xpOf(first.id), xpOf(second.id)];
+    const refused = await world.invoke("party_award", { characterIds: [first.id, second.id], xp: 20, gold, reason });
+    assert.equal(refused.retry, true, reason);
+    assert.match(refused.error, /modify_gold/);
+    assert.ok(refused.error.includes(hint), refused.error);
+    assert.deepEqual([copperOf(first.id), copperOf(second.id)], [1000, 1000], "no coin moved");
+    assert.deepEqual([xpOf(first.id), xpOf(second.id)], before, "and no experience was left awarded behind it");
+  }
+  purse(first.id, 10, 0);
+  purse(second.id, 10, 0);
+  const paid = await world.invoke("party_award", { characterIds: [first.id, second.id], gold: 30, reason: "the bandits' strongbox: 30 gold and a silver ring" });
+  assert.equal(paid.ok, true, paid.error);
+  assert.deepEqual([copperOf(first.id), copperOf(second.id)], [2500, 2500]);
+});
+
 await test("signed coins need no delta, and coins with no direction move nothing", async () => {
   purse(hero.id, 3, 40);
   assert.equal((await act("modify_gold", { coins: "-5 sp" })).ok, true);
@@ -117,6 +200,19 @@ await test("an offer of coins says the coins, and accepting it moves those coins
   assert.match(offer({ coins: "5 sp" }).error, /does not say gain or spend/, "refused when offered, not when accepted");
   assert.match(offer({ delta: -1, coins: "5 silver" }).error, /pp, gp, ep, sp and cp/);
   assert.equal(offer({ delta: -1, coins: "5 sp" }).proposed, "Take 5 sp from Nysa");
+});
+
+// The check sat where the change is applied, so under item offers the player
+// was shown "Give 3 gp to Nysa" for three copper, and accepting it was refused.
+await test("a gold delta counted in another coin is refused when it is offered, not when the player accepts it", async () => {
+  const sheets = new Map(world.sheets().map((entry) => [entry.id, entry]));
+  const offer = (args) =>
+    maybeProposeItemChange({ ...world.campaign(), gameSettings: { ...world.campaign().gameSettings, inventoryApprovals: true } }, "", "modify_gold", JSON.stringify({ characterId: playerHero.id, ...args }), sheets);
+  const refused = offer({ delta: 3, reason: "Nysa findet 3 Kupfermünzen" });
+  assert.equal(refused.retry, true, JSON.stringify(refused));
+  assert.match(refused.error, /"\+3 cp".*No offer was made\.$/);
+  assert.match(offer({ coins: "+3 cp", reason: "Nysa findet 3 Kupfermünzen" }).proposed, /3 cp/);
+  assert.equal(offer({ delta: 3, reason: "Nysa findet 3 Goldmünzen" }).proposed, "Give 3 gold to Nysa");
 });
 
 await test("the lead's three coin fields read the purse and write back what they add up to", async () => {

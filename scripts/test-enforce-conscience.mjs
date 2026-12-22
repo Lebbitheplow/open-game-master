@@ -332,6 +332,20 @@ await test("a deed the narration showed and nothing recorded is noted for the DM
   assert.ok(!listActiveFacts(world.campaignId).some((fact) => fact.subject === "unrecorded deed kael"), "recording it settles the note");
 });
 
+// The note quoted the narration at up to 160 characters whatever the rest
+// came to, and a fact stores 300: a deed told in one long sentence was kept
+// as "...record it now with relationship_beat, beat tor", with no beat to
+// send and no word of witnesses.
+await test("a deed's note is stored whole, its beat and its witnesses included, however long the sentence that showed it", async () => {
+  const { world, pc } = await table();
+  const quote = "Kael heats the blade again over the brazier and presses it slowly to the bound prisoner's forearm while the others look away and the smell of it fills the cellar";
+  assert.equal(noteUnrecordedDeeds(world.campaign(), [], [{ kind: "deed", character: pc.id, name: "Kael", deed: "torture", quote }]), 1);
+  const note = listActiveFacts(world.campaignId).find((fact) => fact.subject === "unrecorded deed kael");
+  assert.ok(note.fact.length <= 300, `${note.fact.length} characters`);
+  assert.match(note.fact, /^The narration showed Kael commit torture \("Kael heats the blade again over the brazier .*\.\.\."\) and no relationship_beat recorded it\./);
+  assert.match(note.fact, /record it now with relationship_beat, beat torture, naming them in victims or witnesses\.$/);
+});
+
 // ---- said at the table (issue 615) ----
 
 // A table a person runs (the owner, as its GM) with two players: Kael and

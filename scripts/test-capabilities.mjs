@@ -211,7 +211,7 @@ check("the DM's maps and scene pictures are gated on imagesAvailable", () => {
   assert.match(turn, /export function handleLocationCall\([^)]*picturesAvailable: boolean[,\s)]/);
   assert.match(turn, /mapsEnabled &&\s*picturesAvailable &&/);
   assert.match(turn, /await imagesAvailable\(campaign\.settings\)\)/);
-  assert.match(turn, /handleLocationCall\(campaign, locationCall\.name, locationCall\.rawArguments, picturesAvailable\)/);
+  assert.match(turn, /handleLocationCall\(campaign, locationCall\.name, rawArguments, picturesAvailable\)/);
   assert.match(dispatch, /await imagesAvailable\(campaign\.settings\)\)/);
   assert.match(dispatch, /handleLocationCall\(campaign, name, rawArguments, pictures[,)]/);
   // Scene pictures: the turn's own picture goes through the gated door, and a

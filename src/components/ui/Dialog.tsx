@@ -39,7 +39,7 @@ export function Dialog({
             width,
           )}
         >
-          <div className="sticky -top-6 z-10 -mx-6 -mt-6 mb-2 flex items-center justify-between gap-3 bg-stone-950/95 px-6 pb-2 pt-6">
+          <div className="sticky -top-6 z-10 -mx-6 -mt-6 mb-2 flex items-center justify-between gap-3 bg-stone-950 px-6 pb-2 pt-6">
             <RadixDialog.Title className="flex items-center gap-2 font-display text-lg tracking-wide text-amber-100">
               {icon}
               <span className="gold-title">{title}</span>

@@ -162,6 +162,123 @@ await test("Inside the short rest just taken, the AI spends the hit dice the pla
   assert.match(roll.expression, /^1d10\b/, "a d10, never a d20");
 });
 
+// Play-test 2026-12-18: the GM asked "Wie viele Trefferwürfel gibt Kara
+// aus?", the player answered "Einen Trefferwürfel.", and the GM narrated on
+// without take_rest: nothing was spent. The turn's end spends what the
+// player's words name, once, when the turn itself did not.
+await test("Inside the short rest just taken, the hit dice the player named in words are spent at the turn's end when the GM spent none, and only once.", async () => {
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { spendHitDiceInWords } = await import("../src/lib/dm/rest-tools.ts");
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { tableLanguage: "german" });
+  world.patch(hero.id, { currentHp: 10, hitDice: { die: "d10", total: 4, spent: 0 } });
+  const rested = await world.invoke("take_rest", { kind: "short" });
+  assert.equal(rested.ok, true, rested.error);
+  world.say("dm", "Die Stunde vergeht. Wie viele Trefferwürfel gibt sie aus?");
+  world.say("player", "Einen Trefferwürfel.", sheet());
+  const turn = createDmTurn(world.campaignId, [], "ai");
+  world.dice(7);
+  const spent = spendHitDiceInWords(world.campaign(), turn);
+  world.clearDice();
+  assert.deepEqual(spent.map((row) => [row.name, row.diceSpent]), [[sheet().name, 1]]);
+  assert.equal(sheet().hitDice.spent, 1);
+  assert.equal(sheet().currentHp, 10 + 7 + 2);
+  assert.deepEqual(spendHitDiceInWords(world.campaign(), turn), [], "the same words spend nothing twice");
+  assert.equal(sheet().hitDice.spent, 1);
+  // Words that name no count spend nothing.
+  world.say("dm", "Sie ruht.");
+  world.say("player", "Kara verbindet ihre Wunden (Trefferwürfel ausgeben).", sheet());
+  assert.deepEqual(spendHitDiceInWords(world.campaign(), createDmTurn(world.campaignId, [], "ai")), []);
+  assert.equal(sheet().hitDice.spent, 1);
+  // A count said alone answers the GM's question about hit dice ("Zwei."),
+  // and answers nothing when the GM asked about something else.
+  world.say("dm", "Der Händler zählt seine Kisten. Wie viele Rationen kauft ihr?");
+  world.say("player", "Zwei.", sheet());
+  assert.deepEqual(spendHitDiceInWords(world.campaign(), createDmTurn(world.campaignId, [], "ai")), [], "two rations are no hit dice");
+  world.say("dm", "Wie viele Trefferwürfel gibt sie noch aus?");
+  world.say("player", "Zwei.", sheet());
+  world.dice(3, 4);
+  const answered = spendHitDiceInWords(world.campaign(), createDmTurn(world.campaignId, [], "ai"));
+  world.clearDice();
+  assert.deepEqual(answered.map((row) => row.diceSpent), [2]);
+  assert.equal(sheet().hitDice.spent, 3);
+  updateGameSettings(world.campaignId, { tableLanguage: "english" });
+});
+
+// Dice are spent on the player's words alone here, so only a spend is read
+// as one. Each of these spent hit dice the player never asked to spend.
+await test("At the turn's end, words that only tell of hit dice spend none: what is left, what was spent on the sheet, another character's, a line the turn never read.", async () => {
+  const { createDmTurn } = await import("../src/lib/db/dm-turns.ts");
+  const { spendHitDiceInWords } = await import("../src/lib/dm/rest-tools.ts");
+  const { spendHitDice } = await import("../src/lib/dm/hit-dice.ts");
+  const second = world.addUser("second-rester");
+  const friend = world.addHero({ user: second, name: "Bram", class: "fighter", level: 4, maxHp: 40, abilities: { con: 14 } });
+  const stay = subscribe(world.campaignId, () => {}, second.id);
+  const fresh = async () => {
+    world.patch(hero.id, { currentHp: 10, hitDice: { die: "d10", total: 4, spent: 0 } });
+    world.patch(friend.id, { currentHp: 10, hitDice: { die: "d10", total: 4, spent: 0 } });
+    const rested = await world.invoke("take_rest", { kind: "short" });
+    assert.equal(rested.ok, true, rested.error);
+    world.say("dm", "The hour passes in the quiet of the ruin.");
+  };
+  const atTurnEnd = (ownDice) => spendHitDiceInWords(world.campaign(), createDmTurn(world.campaignId, [], "ai"), ownDice);
+
+  await fresh();
+  world.say("player", "I have two hit dice left. What is down the stairs?", sheet());
+  assert.deepEqual(atTurnEnd(), [], "what they have left is no spend");
+  assert.equal(sheet().hitDice.spent, 0);
+
+  // Another player's advice spends neither the speaker's dice nor the
+  // other's: the count is each player's own.
+  world.say("dm", "The fire burns low.");
+  world.say("player", `${world.sheet(friend.id).name} should spend two hit dice.`, sheet());
+  assert.deepEqual(atTurnEnd(), []);
+  assert.deepEqual([sheet().hitDice.spent, world.sheet(friend.id).hitDice.spent], [0, 0]);
+
+  // Spent on their own sheet, then told: the telling spends no second die.
+  world.say("dm", "Embers drift up the chimney.");
+  world.dice(6);
+  const own = spendHitDice({ campaign: world.campaign(), turnId: null, sheetId: hero.id, requested: 1, songDie: null, reason: "short rest", requestedBy: "player" });
+  world.clearDice();
+  assert.equal(own.diceSpent, 1, own.error);
+  world.say("player", "I spend a hit die and bind my arm.", sheet());
+  assert.deepEqual(atTurnEnd(), [], "the die their sheet spent was spent again");
+  assert.equal(sheet().hitDice.spent, 1);
+
+  // A line posted while the turn runs is the next turn's to answer.
+  await fresh();
+  const running = createDmTurn(world.campaignId, [], "ai");
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  world.say("player", "I spend two hit dice.", sheet());
+  assert.deepEqual(spendHitDiceInWords(world.campaign(), running), [], "a line the turn never read was spent by it");
+  world.dice(4, 4);
+  assert.deepEqual(atTurnEnd().map((row) => row.diceSpent), [2], "the turn that answers it spends it");
+  world.clearDice();
+
+  // A seat that rolls its own dice: nothing here can wait on them, so the
+  // server leaves the spend to their sheet instead of rolling for them.
+  await fresh();
+  world.say("player", "I spend two hit dice.", sheet());
+  assert.deepEqual(atTurnEnd(new Set([player.id])), [], "the server rolled the hit dice of a seat on its own dice");
+  assert.equal(sheet().hitDice.spent, 0);
+  // Lent to another player, the dice are that stand-in's to roll, not the
+  // owner's: the stand-in's seat is the one asked.
+  const { setSheetBorrower } = await import("../src/lib/db/sheets.ts");
+  setSheetBorrower(hero.id, second.id);
+  assert.deepEqual(atTurnEnd(new Set([second.id])), [], "the server rolled the hit dice of a stand-in on their own dice");
+  assert.equal(sheet().hitDice.spent, 0);
+  setSheetBorrower(hero.id, null);
+
+  // No hit die is spent in a fight, as take_rest and the sheet refuse there.
+  await world.beginFight([{ monster: "goblin", count: 1 }]);
+  const { inShortRestWindow } = await import("../src/lib/db/clock.ts");
+  assert.equal(inShortRestWindow(world.campaignId, hero.id), true, "the window is still open as the fight starts");
+  assert.deepEqual(atTurnEnd(), [], "hit dice were spent in a fight");
+  assert.equal(sheet().hitDice.spent, 0);
+  await world.invoke("end_encounter", { outcome: "truce" });
+  stay();
+});
+
 await test("The AI's request_roll for a hit die is refused before anything is rolled, pointing at take_rest.", async () => {
   const { createDmTurn, getDmTurn } = await import("../src/lib/db/dm-turns.ts");
   const { handleRequestRoll } = await import("../src/lib/dm/invoke-roll.ts");
@@ -181,6 +298,28 @@ await test("The AI's request_roll for a hit die is refused before anything is ro
   assert.equal(refused.retry, true, JSON.stringify(refused));
   assert.match(refused.error, /through take_rest, never request_roll/);
   assert.equal(getDatabase().prepare(`SELECT COUNT(*) AS n FROM rolls`).get().n, before, "nothing was rolled");
+});
+
+// The whole turn, as the play-test ran it: the GM asks, the player answers,
+// the model narrates on with no call, and the turn's end spends the dice.
+await test("A turn whose reply spends no hit dice spends the ones the player named as it ends.", async () => {
+  const { fakeModel, reply, settleQueue } = await import("./lib/enforce-narrator.mjs");
+  const { updateGameSettings } = await import("../src/lib/db/campaigns.ts");
+  updateGameSettings(world.campaignId, { ttsEnabled: false });
+  const model = await fakeModel();
+  model.pointAt(world);
+  world.patch(hero.id, { currentHp: 10, hitDice: { die: "d10", total: 4, spent: 0 } });
+  const rested = await world.invoke("take_rest", { kind: "short" });
+  assert.equal(rested.ok, true, rested.error);
+  world.say("dm", "The hour passes. How many hit dice does she spend?");
+  model.script([reply({ text: "She binds her wounds by the fire and breathes easier." })]);
+  world.dice(6, 3);
+  await model.turn(world, "Two hit dice.", hero.id, player.id);
+  await settleQueue(world.campaignId);
+  world.clearDice();
+  assert.equal(sheet().hitDice.spent, 2, "the dice the player named were not spent");
+  assert.equal(sheet().currentHp, 10 + 6 + 2 + 3 + 2);
+  model.close();
 });
 
 leave();

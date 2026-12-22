@@ -132,17 +132,25 @@
 /* The gold foil travelling across the face, and the light that follows the
    cursor (the pointer module writes --mx, --my and --sheen). */
 .hand-card-foil { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; pointer-events: none; transition: opacity var(--dur-beat) var(--ease-snap); }
+/* The band is painted once on a strip 2.2 cards wide and the strip slides
+   across the face by transform. It used to be a background whose position
+   moved, which no browser can hand to its compositor: every card in the Hand
+   was repainted on every frame for as long as the Hand was open. The strip
+   travels the same path the background did (its left edge from -2.16 to
+   +0.96 card widths). */
 .hand-card-foil::after {
   content: "";
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 220%;
   background: linear-gradient(105deg, transparent 38%, rgba(249, 236, 200, 0.12) 48%, transparent 58%);
-  background-size: 220% 100%;
   animation: hand-edge-shimmer 5.5s linear infinite;
 }
 @keyframes hand-edge-shimmer {
-  from { background-position: 180% 0; }
-  to { background-position: -80% 0; }
+  from { transform: translateX(-98.18%); }
+  to { transform: translateX(43.64%); }
 }
 .hand-card-sheen {
   position: absolute;
@@ -525,6 +533,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
     height: auto;
     padding: 10px 0 12px;
     overflow-x: auto;
+    overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
@@ -648,7 +657,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
      not have: the Hand went to 0 px, and on a 360 by 640 phone the box went
      under the tab bar too. While that row shows, the five buttons take one
      row that scrolls sideways. */
-  .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; }
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner::-webkit-scrollbar { display: none; }
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > *,
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > .session-banner-actions > * { flex-shrink: 0; white-space: nowrap; }
@@ -769,7 +778,7 @@ html[data-theme="light"] .hand-card[aria-pressed="true"] .hand-card-frame {
 }
 html[data-theme="light"] .hand-art { box-shadow: 0 2px 8px rgba(60, 40, 10, 0.25) inset; }
 html[data-theme="light"] .hand-card[aria-disabled="true"] .hand-art { filter: none; box-shadow: 0 1px 4px rgba(60, 40, 10, 0.18) inset; }
-html[data-theme="light"] .hand-card-foil::after { background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.5) 48%, transparent 58%); background-size: 220% 100%; }
+html[data-theme="light"] .hand-card-foil::after { background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.5) 48%, transparent 58%); }
 html[data-theme="light"] .hand-card-sheen { background: radial-gradient(170px circle at var(--mx, 50%) var(--my, 110%), rgba(255, 255, 255, 0.55), transparent 62%); }
 html[data-theme="light"] .hand-dice { color: #a3461a; }
 html[data-theme="light"] .hand-dice[data-heals="true"] { color: #166534; }

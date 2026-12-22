@@ -19,6 +19,7 @@ const {
   openCastOf,
   QUICKENED,
   reactionSpellOnOwnTurn,
+  ritualInsteadLine,
   ritualProblem,
   slotPlan,
   spellHeldProblem,
@@ -228,6 +229,19 @@ test("a ritual is a named, ritual-tagged spell, cast by a class with Ritual Cast
   assert.match(ritualProblem(iris, "Fireball", facts("Fireball"))?.error, /no ritual tag/);
   assert.match(ritualProblem(caster({ class: "sorcerer" }), "Detect Magic", facts("Detect Magic"))?.error, /does not cast rituals/);
   assert.equal(ritualProblem(iris, "Detect Magic", facts("Detect Magic")), null);
+});
+
+// Issue 1476: a refusal for a spell the caster could cast as a ritual says
+// so, and only then: the same checks the ritual casting itself is put to.
+test("a refusal names the ritual only when this caster could cast it as one", () => {
+  const iris = caster();
+  assert.match(ritualInsteadLine(iris, "Detect Magic", facts("Detect Magic")) ?? "", /Detect Magic is a ritual Iris can cast as one now: no slot, ten minutes longer\. .*send ritual true\./);
+  assert.equal(ritualInsteadLine(iris, "Fireball", facts("Fireball")), null, "no ritual tag");
+  assert.equal(ritualInsteadLine(iris, "Detect Magic", null), null, "a spell the server does not know");
+  assert.equal(ritualInsteadLine(caster({ class: "sorcerer" }), "Detect Magic", facts("Detect Magic")), null, "a class with no Ritual Casting");
+  // A wizard's ritual not in the book (nor prepared) is no ritual of theirs.
+  const unwritten = caster({ spellcasting: { ...caster().spellcasting, spellbook: [] } });
+  assert.equal(ritualInsteadLine(unwritten, "Detect Magic", facts("Detect Magic")), null);
 });
 
 // F11 (docs/dnd-rules-audit-2026-10-09-extent.md): a ritual is cast through

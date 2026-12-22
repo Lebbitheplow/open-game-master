@@ -17,6 +17,7 @@ register("./lib/register-alias.mjs", import.meta.url);
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { insertLoreEntry } = await import("../src/lib/db/lore.ts");
+const awaitedLore = await import("../src/lib/db/lore.ts");
 const { handleDismissHandout, handleShowHandout } = await import("../src/lib/dm/binder-tools.ts");
 const { subscribe } = await import("../src/lib/events.ts");
 
@@ -70,6 +71,66 @@ test("a bare picture must be an uploaded file, and dismissing names the handout"
 test("a stranger's entry is not shown", () => {
   const other = createCampaign(dm.id, { title: "O", description: "", theme: "", maxPlayers: 4, startingLevel: 1, difficulty: "normal" });
   assert.ok("error" in handleShowHandout(getCampaignById(other.id), humanTurn, JSON.stringify({ lore: letter.id })));
+});
+
+// A WorldForge entry shown from its page at a table: the server builds the
+// players' words from the entry itself, so its hidden truth, its notes, a
+// secret passage in its article and a field kept for the author never reach
+// the table, whatever the page that asked holds.
+const { createWorldEntity, getWorldDoc, saveWorldDoc, worldView } = await import("../src/lib/db/world-forge.ts");
+const { worldHandoutOf } = await import("../src/lib/book/card-logic.ts");
+
+test("a WorldForge entry shows the players' words and nothing the GM keeps", () => {
+  const doc = getWorldDoc(campaign.id);
+  const npcType = doc.types.find((type) => type.shelf === "npc");
+  npcType.fields.push(
+    { id: "trade", name: "Trade", kind: "text", options: [], authorOnly: false, role: "" },
+    { id: "master", name: "True master", kind: "text", options: [], authorOnly: true, role: "" },
+  );
+  saveWorldDoc(campaign.id, doc);
+  const made = createWorldEntity(campaign.id, {
+    typeId: npcType.id,
+    name: "Old Mother Brine",
+    article: "She sells charms on the quay.\n\n:::secret\nShe drowned the lighthouse keeper.\n:::",
+    hiddenTruth: "She is the sea hag of the reef.",
+    notes: "Reveal at the second visit.",
+    fields: { trade: "Charm-seller", master: "The Reef Hag" },
+  });
+  assert.ok("entity" in made, JSON.stringify(made));
+  const ref = made.entity.ref;
+  const before = events.length;
+  const shown = handleShowHandout(live(), humanTurn, JSON.stringify({ world: ref }));
+  assert.equal(shown.ok, true, JSON.stringify(shown));
+  assert.equal(shown.shown, "Old Mother Brine");
+  const event = events.slice(before).find((chunk) => chunk.includes("handout_shown"));
+  assert.ok(event, "a handout_shown event went out to the table");
+  assert.ok(event.includes("She sells charms on the quay."), "the article the players read");
+  assert.ok(event.includes("Charm-seller"), "a field everyone sees");
+  assert.ok(event.includes('"audience":null'), "to every seat");
+  for (const kept of ["lighthouse keeper", "sea hag", "second visit", "Reef Hag", "True master", ":::secret"]) {
+    assert.ok(!event.includes(kept), `"${kept}" reached the players: ${event}`);
+  }
+  // What is shown is what the page's Handout previews and prints.
+  const world = worldView(campaign.id);
+  const verdict = worldHandoutOf(world.doc, world.entities.find((entity) => entity.ref === ref));
+  assert.ok(verdict.card.body.includes("She sells charms") && !verdict.card.body.includes("lighthouse"));
+});
+
+test("a WorldForge entry the GM alone reads, a draft from the model, and an unknown ref are refused", () => {
+  const doc = getWorldDoc(campaign.id);
+  const loreType = doc.types.find((type) => type.shelf === "lore");
+  const hidden = createWorldEntity(campaign.id, { typeId: loreType.id, name: "The Drowned Bell", text: "It rings before a death." });
+  assert.ok("entity" in hidden);
+  // A lore record read by the GM alone.
+  const { updateLoreEntry } = awaitedLore;
+  updateLoreEntry(hidden.entity.id, { visibility: "dm" });
+  const before = events.length;
+  assert.match(handleShowHandout(live(), humanTurn, JSON.stringify({ world: hidden.entity.ref })).error, /GM's eyes only/);
+  const draft = createWorldEntity(campaign.id, { typeId: doc.types.find((type) => type.shelf === "npc").id, name: "Rumoured Smuggler", article: "Nobody has seen him.", canon: "draft" });
+  assert.match(handleShowHandout(live(), aiTurn, JSON.stringify({ world: draft.entity.ref })).error, /not canon/);
+  assert.equal(handleShowHandout(live(), humanTurn, JSON.stringify({ world: draft.entity.ref })).ok, true, "a person may show a draft");
+  assert.match(handleShowHandout(live(), humanTurn, JSON.stringify({ world: "npc:nobody" })).error, /No entry/);
+  assert.ok(!events.slice(before).some((chunk) => chunk.includes("It rings before a death.")), "the GM's own lore never went out");
 });
 
 console.log(`test-show-handout: ${passed} passed`);

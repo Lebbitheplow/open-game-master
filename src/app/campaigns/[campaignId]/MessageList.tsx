@@ -1,6 +1,6 @@
 "use client";
 
-import { memo, useCallback, useEffect, useMemo, useRef } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { D20Spinner } from "@/components/ui/D20Spinner";
 import type { CampaignMember } from "@/lib/campaign-types";
@@ -16,6 +16,10 @@ import { dmStatusPhrase } from "@/app/campaigns/[campaignId]/dmStatusPhrases";
 import { useDmDraft, useDmDraftSeq } from "@/app/campaigns/[campaignId]/liveStore";
 import { useLocale, useT } from "@/lib/locale";
 import { isNarration, voicedByServer } from "@/lib/dm/ooc-question";
+import { anchorFor, centeredTop } from "@/lib/chronicle-jump-logic";
+import { prefersReducedMotion } from "@/lib/effects-mode";
+import { flashArrival } from "@/lib/motion/replay";
+import type { ChronicleJumpRequest } from "@/app/campaigns/[campaignId]/chronicle-jump";
 import type {
   CampaignLocation,
   DmStatus,
@@ -98,6 +102,9 @@ export function MessageList({
   hidden = false,
   departing = NO_DEPARTING,
   goneRefreshKey = 0,
+  empty,
+  jumpTo = null,
+  onJumpMissed,
 }: {
   messages: CampaignMessage[];
   hidden?: boolean;
@@ -141,10 +148,18 @@ export function MessageList({
   onSelectVariant?: (message: CampaignMessage, index: number) => void;
   // A shop's "is open" line opens the Market on that shop.
   onBrowseShop?: (shopId: string) => void;
+  // What the chronicle says before anything is in it (a campaign whose
+  // sessions are played elsewhere and brought in, FirstSessionCard).
+  empty?: ReactNode;
+  // A line to scroll to and flash: a pin's message or a transcript moment
+  // (chronicle-jump.tsx). A new key is a new jump.
+  jumpTo?: ChronicleJumpRequest | null;
+  onJumpMissed?: () => void;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const nearBottomRef = useRef(true);
   const lastTopRef = useRef(0);
+  const lastHeightRef = useRef(0);
   const scrollPendingRef = useRef(false);
   // The flavor line follows the interface's language, pool and all.
   const locale = useLocale();
@@ -326,6 +341,7 @@ export function MessageList({
       if (!el || !nearBottomRef.current) return;
       el.scrollTo({ top: el.scrollHeight, behavior });
       lastTopRef.current = el.scrollTop;
+      lastHeightRef.current = el.scrollHeight;
     });
   }, []);
   // Keyed on the newest message and its length as well as the count: the
@@ -337,6 +353,56 @@ export function MessageList({
   useEffect(() => {
     follow("smooth");
   }, [messages.length, newestKey, dmStatus, follow]);
+  // A jump from a pin or the transcript. The reader is leaving the end, so
+  // the follow and the resize snap stand down before anything paints (the
+  // pane may have just been shown, which reads as a resize). Then, once the
+  // line is drawn and the pane has a size, this pane alone scrolls to it,
+  // never scrollIntoView (issue 760, as follow() above), and it flashes.
+  const jumpMissedRef = useRef(onJumpMissed);
+  useEffect(() => {
+    jumpMissedRef.current = onJumpMissed;
+  });
+  useLayoutEffect(() => {
+    if (!jumpTo) return;
+    nearBottomRef.current = false;
+    let frames = 0;
+    let frame = 0;
+    const land = () => {
+      const el = containerRef.current;
+      const anchors = el ? Array.from(el.querySelectorAll<HTMLElement>("[data-message-id]")) : [];
+      const id = anchorFor(
+        anchors.map((anchor) => ({ id: anchor.dataset.messageId ?? "", seq: Number(anchor.dataset.seq) })),
+        jumpTo,
+      );
+      const line = id ? anchors.find((anchor) => anchor.dataset.messageId === id) : undefined;
+      if (!el || !line || el.clientHeight === 0) {
+        // A view switch or a page of older lines may be a frame or two from
+        // drawn; past a second it is not coming.
+        if (frames++ < 60) {
+          frame = requestAnimationFrame(land);
+        } else {
+          jumpMissedRef.current?.();
+        }
+        return;
+      }
+      const pane = el.getBoundingClientRect();
+      const box = line.getBoundingClientRect();
+      const top = centeredTop({
+        scrollTop: el.scrollTop,
+        scrollHeight: el.scrollHeight,
+        paneTop: pane.top,
+        paneHeight: el.clientHeight,
+        lineTop: box.top,
+        lineHeight: box.height,
+      });
+      nearBottomRef.current = false;
+      el.scrollTo({ top, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      lastTopRef.current = top;
+      flashArrival(line);
+    };
+    frame = requestAnimationFrame(land);
+    return () => cancelAnimationFrame(frame);
+  }, [jumpTo]);
   // The pane changed size (a phone's keyboard, the Hand dealt under it, the
   // Table tab shown again): a reader at the end stays there.
   useEffect(() => {
@@ -372,22 +438,32 @@ export function MessageList({
     const el = containerRef.current;
     if (el) {
       const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
-      if (el.scrollTop < lastTopRef.current - 1 && gap > 1) {
+      // What is in the pane got shorter (the empty chronicle's card gave way
+      // to the first line): the browser pulled the scroll up, the reader did
+      // not. Read as leaving the end, it stopped the follow for good while
+      // the new line was still growing in, and the next line sent on a phone
+      // in a fight landed under the fold.
+      const shrank = el.scrollHeight < lastHeightRef.current - 1;
+      if (!shrank && el.scrollTop < lastTopRef.current - 1 && gap > 1) {
         nearBottomRef.current = false;
       } else if (gap < 120) {
         nearBottomRef.current = true;
       }
       lastTopRef.current = el.scrollTop;
+      lastHeightRef.current = el.scrollHeight;
     }
   }
 
   return (
     <div ref={containerRef} hidden={hidden} onScroll={handleScroll} className="session-transcript flex-1 overflow-y-auto">
       <div className="mx-auto max-w-3xl space-y-8 px-4 py-6 sm:px-6">
+      {empty && dmStatus === "idle" && !messages.some((message) => message.authorType !== "system") ? empty : null}
       {messages.flatMap((message, index) => [
         ...(index === draftAt ? [draftBubble] : []),
+        // Each line's anchor: a pin or a transcript moment jumps to it by
+        // id or by seq, and it is what flashes when one lands.
+        <div key={message.id} data-message-id={message.id} data-seq={message.seq} className="chronicle-line rounded-xl">
         <MessageItem
-          key={message.id}
           mine={Boolean(message.userId) && message.userId === meUserId}
           blocked={Boolean(message.userId && blockedSet.has(message.userId))}
           onReport={stableReport}
@@ -431,6 +507,7 @@ export function MessageList({
           onSelectVariant={stableSelectVariant}
           onBrowseShop={stableBrowseShop}
         />
+        </div>,
       ])}
       {draftAt === -1 ? draftBubble : null}
 

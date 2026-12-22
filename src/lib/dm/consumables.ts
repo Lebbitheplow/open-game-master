@@ -162,8 +162,15 @@ export function scrollSpellFor(
     return { error: `${what}: spell is for a spell scroll; give "${item.name}" the tag scroll, or leave spell out. Nothing changed.`, retry: true };
   }
   const known = findSpellByName(spell, spellAuthorsFor(campaign)) ?? checklistSpell(spell);
+  // A spell is read as making the item a scroll (sentItemTags), so loot a
+  // model misfiled there ("art_object" on a gilded figurine, play-test
+  // 2026-12-19) lands here: the refusal names the way out as well, or the
+  // model gives up and the item paid for never reaches the sheet.
   if (!known) {
-    return { error: `${what}: no spell called "${spell}" is known; name it as the spell lists do. Nothing changed.`, retry: true };
+    return {
+      error: `${what}: no spell called "${spell}" is known; name it as the spell lists do. spell is only for a spell scroll: if "${item.name}" is none, leave spell out and send tags naming what it is (tags [] when none fits). Nothing changed.`,
+      retry: true,
+    };
   }
   return { spell: known.name };
 }

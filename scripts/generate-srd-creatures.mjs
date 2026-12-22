@@ -89,6 +89,7 @@ function fromPack(row, data) {
     cr: typeof data.cr === "number" ? data.cr : row.cr,
     ac: Number(data.armor_class),
     hp: Number(data.hit_points),
+    hitDice: String(data.hit_dice ?? "").replace(/\s+/g, ""),
     speeds: packSpeeds(data.speed),
     abilities: {
       str: data.strength,
@@ -219,6 +220,7 @@ function finished(block) {
     cr: block.cr,
     ac: block.ac,
     hp: block.hp,
+    ...(block.hitDice ? { hitDice: block.hitDice } : {}),
     speeds: block.speeds,
     abilities: block.abilities,
     ...(block.saves.length ? { saves: block.saves } : {}),

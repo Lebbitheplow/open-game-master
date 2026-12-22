@@ -42,11 +42,12 @@ import { magicItemNamed } from "@/lib/srd/magic-items";
 import { rowName } from "@/lib/srd/item-row";
 import { grantItemMath } from "@/lib/dm/mutation-math";
 import { alreadyInPack } from "@/lib/dm/item-logic";
-import type { CharacterSheet } from "@/lib/schemas/sheet";
+import { TRAINING_LIST_MAX, type CharacterSheet } from "@/lib/schemas/sheet";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { pluralOf } from "@/lib/messages-logic";
+import { spendWork, tableWork, workProblem } from "@/lib/dm/recipe-craft";
 
 export const LIFESTYLE_COST_CP: Record<Lifestyle, number> = {
   wretched: 0,
@@ -146,6 +147,12 @@ export function downtimeProblem(campaign: Campaign, sheet: CharacterSheet, entry
     // doors-16; src/lib/dm/tool-errors.ts), not a mistake in the call.
     return { error: `${sheet.name} is dead and spends no downtime.`, refused: "rules" };
   }
+  // The table's own recipe or enhancement (src/lib/dm/recipe-craft.ts):
+  // what it asks is the author's, and a magic item may be made by one.
+  const work = entry.activity === "crafting" ? tableWork(campaign.id, entry.item) : null;
+  if (work) {
+    return workProblem(campaign, sheet, work, entry, downtimeOf(campaign.id, sheet.id).crafting);
+  }
   if (entry.activity === "crafting") {
     if (!entry.item?.trim() || !entry.tool?.trim()) {
       return { error: `Crafting needs the item to make (item) and the tools it is made with (tool: smith's tools, leatherworker's tools...).`, retry: true };
@@ -228,7 +235,16 @@ export function spendDowntime(campaign: Campaign, turnId: string, entry: Downtim
     lines.push(`${sheet.name}'s work keeps them for ${days} day${days === 1 ? "" : "s"}.`);
   }
   const progress: DowntimeProgress = { ...downtimeOf(campaign.id, sheet.id) };
-  if (entry.activity === "crafting" && entry.item && entry.tool) {
+  const work = entry.activity === "crafting" ? tableWork(campaign.id, entry.item) : null;
+  if (work) {
+    const done = spendWork(campaign, getSheetById(sheet.id) ?? sheet, work, entry, progress.crafting, days);
+    lines.push(...done.lines);
+    if (done.crafting) {
+      progress.crafting = done.crafting;
+    } else {
+      delete progress.crafting;
+    }
+  } else if (entry.activity === "crafting" && entry.item && entry.tool) {
     const item = entry.item.trim();
     const srdName = entry.srdName;
     const valueCp = packListCp(rowName({ name: item, srdName })) ?? 0;
@@ -272,8 +288,8 @@ export function spendDowntime(campaign: Campaign, turnId: string, entry: Downtim
     if (total >= 250) {
       const fresh = getSheetById(sheet.id) ?? sheet;
       const proficiencies = kind === "tool"
-        ? { ...fresh.proficiencies, tools: [...(fresh.proficiencies.tools ?? []), subject].slice(0, 12) }
-        : { ...fresh.proficiencies, languages: [...(fresh.proficiencies.languages ?? []), subject].slice(0, 12) };
+        ? { ...fresh.proficiencies, tools: [...(fresh.proficiencies.tools ?? []), subject].slice(0, TRAINING_LIST_MAX) }
+        : { ...fresh.proficiencies, languages: [...(fresh.proficiencies.languages ?? []), subject].slice(0, TRAINING_LIST_MAX) };
       patchSheetAudited(campaign.id, fresh.id, { proficiencies }, {
         kind: "training",
         reason: "250 days of training",
@@ -348,7 +364,13 @@ export function lifestyleLine(
             : `lifestyle ${lifestyle} (${formatPrice(LIFESTYLE_COST_CP[lifestyle])} a day, paid at each dawn in town)`,
         ]
       : []),
-    ...(progress.crafting
+    ...(progress.crafting?.recipe
+      ? [
+          t
+            ? t("crafting {item} {done} of {days} days", { item: progress.crafting.recipe.on ? `${progress.crafting.item} (${progress.crafting.recipe.on})` : progress.crafting.item, done: progress.crafting.recipe.done, days: progress.crafting.recipe.days })
+            : `crafting ${progress.crafting.item} ${progress.crafting.recipe.done} of ${progress.crafting.recipe.days} days`,
+        ]
+      : progress.crafting
       ? [
           t
             ? t("crafting {item} {progress} of {value}", {

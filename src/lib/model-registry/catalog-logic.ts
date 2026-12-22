@@ -348,11 +348,17 @@ export function isImageModelId(id: string): boolean {
   return /(gpt-image|dall-e|imagen|flux|stable-diffusion|sdxl|image-\d|-image\b|seedream|ideogram|recraft|hidream|kandinsky|qwen-image|z-image)/i.test(id);
 }
 
+// Audio-generating Realtime aliases and dated snapshots. Transcription
+// and translation models cannot read a text passage.
+export function isRealtimeNarrationModel(id: string): boolean {
+  return /^gpt-realtime(?:-(?:mini|\d+(?:\.\d+)?))*$/.test(id);
+}
+
 // A speech model by its name, for the speech pickers: only what is shown
 // first, with every listed model one click away, and never what is sent.
 export function isSpeechModelId(id: string, role: "narration" | "dictation"): boolean {
   return role === "narration"
-    ? /(tts|speech|voice|kokoro|orpheus|piper|sesame)/i.test(id)
+    ? isRealtimeNarrationModel(id) || /(tts|speech|voice|kokoro|orpheus|piper|sesame)/i.test(id)
     : /(whisper|transcri|stt|asr|parakeet|canary|voxtral)/i.test(id);
 }
 

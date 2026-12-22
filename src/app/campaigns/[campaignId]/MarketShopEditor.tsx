@@ -15,6 +15,9 @@ import { KitButton, panelField, SettingToggle } from "./PanelKit";
 import { KIND_KEYS, SIZE_KEYS } from "./MarketPanel";
 import { textKey } from "@/lib/language/text-logic";
 import { useT, useTp } from "@/lib/locale";
+import { SharedRecordNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { shopStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The translator's shape, for the label helper below: `t` comes in first
 // (src/lib/story-window.ts).
@@ -98,6 +101,24 @@ function CoinField({ value, onChange, label }: { value: number; onChange: (cp: n
   );
 }
 
+// A shop as the editor's fields, and its shelf as the editor's lines.
+function draftOfShop(shop: EditableShop) {
+  return {
+    name: shop.name,
+    kind: shop.kind,
+    size: shop.size,
+    locationId: shop.locationId,
+    keeperNpcId: shop.keeperNpcId,
+    buys: shop.buys,
+    restockDays: shop.restockDays,
+    markup: String(MARKUP_STEPS.reduce((best, step) => (Math.abs(step - shop.markup) < Math.abs(best - shop.markup) ? step : best), 1)),
+  };
+}
+
+function linesOfShop(shop: EditableShop): StockLine[] {
+  return shop.stock.map(({ itemName, qty, priceCp, note, srdName }) => ({ itemName, qty, priceCp, note, ...(srdName ? { srdName } : {}) }));
+}
+
 export function MarketShopEditor({
   campaignId,
   shop,
@@ -115,17 +136,12 @@ export function MarketShopEditor({
 }) {
   const t = useT();
   const tp = useTp();
-  const [draft, setDraft] = useState({
-    name: shop.name,
-    kind: shop.kind,
-    size: shop.size,
-    locationId: shop.locationId,
-    keeperNpcId: shop.keeperNpcId,
-    buys: shop.buys,
-    restockDays: shop.restockDays,
-    markup: String(MARKUP_STEPS.reduce((best, step) => (Math.abs(step - shop.markup) < Math.abs(best - shop.markup) ? step : best), 1)),
-  });
-  const [lines, setLines] = useState<StockLine[]>(shop.stock.map(({ itemName, qty, priceCp, note, srdName }) => ({ itemName, qty, priceCp, note, ...(srdName ? { srdName } : {}) })));
+  const [draft, setDraft] = useState(() => draftOfShop(shop));
+  const [lines, setLines] = useState<StockLine[]>(() => linesOfShop(shop));
+  // In a shared workshop: a turn on the shop open, and a save over another
+  // author's newer one refused to compare (SharedRecord.tsx). Nothing at a
+  // play table.
+  const shared = useSharedRecord("shop", shop.id, true);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
 
@@ -141,20 +157,20 @@ export function MarketShopEditor({
       return current.length >= MAX_LINES ? current : [...current, line];
     });
 
-  async function send(body: Record<string, unknown>, what: string) {
+  async function send(body: Record<string, unknown>, what: string, over?: string) {
+    if (shared.locked) return false;
     setBusy(what);
     setError("");
     try {
       // A PATCH sent twice lands the same, so a lost answer is only said,
       // and the shelf stays as typed to send again (audit WA-05).
-      const sent = await readWrite(t,
-        fetch(`/api/campaigns/${campaignId}/shops/${shop.id}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }),
-        t("The shop could not be saved."),
-      );
+      const request = fetch(`/api/campaigns/${campaignId}/shops/${shop.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, ...shared.baseFields(over) }),
+      });
+      if (await shared.clashed(await request.catch(() => null))) return false;
+      const sent = await readWrite(t, request, t("The shop could not be saved."));
       if (sent.error !== null) {
         setError(sent.unanswered ? `${sent.error} ${t("The shelf is kept here; save again.")}` : sent.error);
         return false;
@@ -166,7 +182,8 @@ export function MarketShopEditor({
     }
   }
 
-  const save = () =>
+  // `over`: the other author's save that "Keep mine" knowingly replaces.
+  const save = (over?: string) =>
     send(
       {
         name: draft.name.trim() || shop.name,
@@ -181,10 +198,33 @@ export function MarketShopEditor({
         stock: lines.map((line) => ({ ...line, itemName: line.itemName.trim() })),
       },
       "save",
+      over,
     );
 
   return (
     <div className="panel reveal space-y-2.5 rounded-lg p-2.5" role="group" aria-label={t("Edit {name}", { name: shop.name })}>
+      <StarterPicker
+        kind="shop"
+        pickable={false}
+        hint=""
+        draft={draft}
+        onChange={() => undefined}
+        describe={(starter) => ({ name: starter.name, line: starter.about })}
+        fill={() => draft}
+        save={{ name: draft.name, build: () => shopStarterOf(draft, lines) }}
+      />
+      <SharedRecordNotices
+        shared={shared}
+        mine={{ ...draft, stock: lines }}
+        project={(theirs) => ({ ...draftOfShop(theirs as EditableShop), stock: linesOfShop(theirs as EditableShop) })}
+        busy={busy === "save"}
+        onKeepTheirs={(theirs) => {
+          setDraft(draftOfShop(theirs as EditableShop));
+          setLines(linesOfShop(theirs as EditableShop));
+        }}
+        onKeepMine={(base) => void save(base)}
+      />
+      <fieldset disabled={shared.locked} className="contents">
       <div className="flex flex-wrap items-center gap-1.5">
         <input value={draft.name} onChange={(event) => setDraft({ ...draft, name: event.target.value })} maxLength={80} aria-label={t("Shop name")} className={cn(panelField, "min-w-[9rem] flex-1")} />
         <Select size="sm" label={t("Kind of shop")} value={draft.kind} options={KINDS.map((kind) => ({ value: kind as string, label: t(KIND_KEYS[kind]) }))} onChange={(kind) => setDraft({ ...draft, kind })} className="pk-w-28" />
@@ -292,20 +332,21 @@ export function MarketShopEditor({
         <p className="text-[11px] text-stone-500">{t("A shelf holds {n} lines.", { n: MAX_LINES })}</p>
       )}
 
+      </fieldset>
       {error ? <p role="alert" className="live-in motion-shake text-xs text-red-300">{error}</p> : null}
       {unnamed ? <p className="live-in text-[11px] text-amber-300/90">{t("Name every line, or take it off the shelf.")}</p> : null}
       <div className="flex flex-wrap items-center gap-1.5">
-        <KitButton tone="primary" disabled={Boolean(busy) || unnamed} busy={busy === "save"} onClick={() => void save()}>
+        <KitButton tone="primary" disabled={Boolean(busy) || unnamed || shared.locked} busy={busy === "save"} onClick={() => void save()}>
           {t("Save the shop")}
         </KitButton>
         <KitButton onClick={onCancel}>{t("Cancel")}</KitButton>
         <span className="flex-1" />
         {shop.preparedStock ? (
-          <KitButton tone="link" disabled={Boolean(busy)} onClick={() => void send({ stockFromPack: true }, "pack")}>
+          <KitButton tone="link" disabled={Boolean(busy) || shared.locked} onClick={() => void send({ stockFromPack: true }, "pack")}>
             {t("Let the pack restock it")}
           </KitButton>
         ) : null}
-        <KitButton disabled={Boolean(busy)} busy={busy === "restock"} onClick={() => void send({ restock: true }, "restock")} title={t("Refill the shelf now, as a restock day would")}>
+        <KitButton disabled={Boolean(busy) || shared.locked} busy={busy === "restock"} onClick={() => void send({ restock: true }, "restock")} title={t("Refill the shelf now, as a restock day would")}>
           <RotateCw className="size-3.5" /> {t("Restock now")}
         </KitButton>
       </div>

@@ -24,11 +24,15 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 // over it). Two editors in two tabs keep each other's rows; a row both
 // changed is kept as the first saved it and named in `error`.
 
-export type WorldState = { doc: WorldDoc; entities: WorldEntity[] };
+// `edits`: who last saved each entry, by ref, once anyone has (a shared
+// workshop's "Last edited by", src/lib/db/workshop-coauthors.ts).
+export type WorldState = { doc: WorldDoc; entities: WorldEntity[]; edits?: Record<string, { userId: string; username: string; at: string }> };
 // A realm the Atlas may stand a map over or open from a pin (issue 1352):
 // "" is the home realm, whose name may be "".
-export type RealmChoice = { id: string; name: string; kind: string };
-export type UpdateOutcome = { entity: WorldEntity } | { conflicts: EntryConflict[]; entity: WorldEntity } | null;
+// `parentId`: the realm it is part of, for a picker that shows the tree.
+export type RealmChoice = { id: string; name: string; kind: string; parentId?: string };
+// `savedBy`: who made the other save, in a shared workshop.
+export type UpdateOutcome = { entity: WorldEntity } | { conflicts: EntryConflict[]; entity: WorldEntity; savedBy?: string } | null;
 
 export type EntryInput = Partial<Omit<WorldEntity["entry"], "wfId">> & {
   name?: string;
@@ -42,8 +46,9 @@ export type EntryInput = Partial<Omit<WorldEntity["entry"], "wfId">> & {
 // A world route's answer carries each entry's WorldForge data once, on its
 // entity, when asked with ?lean=1 (src/lib/db/world-forge.ts
 // worldAnswerFor); the document's entries are put back from there.
-function fromAnswer(payload: { doc: Omit<WorldDoc, "entries">; entities: WorldEntity[] }): WorldState {
-  return { doc: { ...payload.doc, entries: Object.fromEntries(payload.entities.map((entity) => [entity.ref, entity.entry])) } as WorldDoc, entities: payload.entities };
+function fromAnswer(payload: { doc: Omit<WorldDoc, "entries">; entities: WorldEntity[]; edits?: WorldState["edits"] }): WorldState {
+  const edits = payload.edits ? Object.fromEntries(Object.entries(payload.edits).filter(([key]) => key.startsWith("world:")).map(([key, edit]) => [key.slice("world:".length), edit])) : undefined;
+  return { doc: { ...payload.doc, entries: Object.fromEntries(payload.entities.map((entity) => [entity.ref, entity.entry])) } as WorldDoc, entities: payload.entities, ...(edits ? { edits } : {}) };
 }
 type Answer = Parameters<typeof fromAnswer>[0];
 
@@ -95,7 +100,7 @@ export function useWorld(campaignId: string) {
       .then((response) => (response.ok ? (response.json() as Promise<{ realms?: RealmChoice[] }>) : null))
       .catch(() => null)
       .then((answer) => {
-        if (!cancelled) setRealms(Array.isArray(answer?.realms) ? answer.realms.map(({ id, name, kind }) => ({ id, name, kind })) : []);
+        if (!cancelled) setRealms(Array.isArray(answer?.realms) ? answer.realms.map(({ id, name, kind, parentId }) => ({ id, name, kind, parentId })) : []);
       });
     return () => {
       cancelled = true;
@@ -200,7 +205,7 @@ export function useWorld(campaignId: string) {
       const entity = payload?.entity as WorldEntity | undefined;
       if (payload?.conflicted && entity) {
         placeEntity(entity);
-        return { conflicts: payload.conflicts as EntryConflict[], entity };
+        return { conflicts: payload.conflicts as EntryConflict[], entity, ...(typeof payload.savedBy === "string" ? { savedBy: payload.savedBy } : {}) };
       }
       if (entity) placeEntity(entity);
       return entity ? { entity } : null;

@@ -13,7 +13,10 @@ import { partialWrittenCallStart, withoutWrittenCalls, writtenCallStart } from "
 
 // The vocabulary, as regular-expression sources. A token's pipes are optional
 // on either side, since templates drop them.
-const TAG_NAMES = "think|thinking|thought|reasoning";
+// "antThinking": Qwen3.6-35B wrote one mid-sentence into a fight's last
+// narration, and the table read "<antThinking> Wait, the fight ended. ..."
+// (play test 2026-12-19).
+const TAG_NAMES = "think|thinking|thought|reasoning|antthinking";
 const HIDDEN_CHANNEL_NAMES = "analysis|commentary|thought|thinking";
 const CONTROL_NAMES = "start|end|message|channel|return|constrain|call|im_start|im_end";
 const token = (names: string) => `<\\|?(?:${names})\\|?>`;

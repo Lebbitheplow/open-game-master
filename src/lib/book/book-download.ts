@@ -26,7 +26,8 @@ const FONT_FILES: Record<Exclude<keyof BookFonts, "cjk">, string> = {
 // six and a half inches, and a portrait needs far less.
 const MAX_SIDE = 2000;
 
-async function fonts(t: T): Promise<BookFonts> {
+// Also the printed card's (card-download.ts).
+export async function fonts(t: T): Promise<BookFonts> {
   const entries = await Promise.all(
     Object.entries(FONT_FILES).map(async ([name, file]) => {
       const response = await fetch(`/assets/fonts/book/${file}.ttf`);
@@ -62,7 +63,7 @@ function hasTransparency(context: CanvasRenderingContext2D, width: number, heigh
   return false;
 }
 
-async function redraw(src: string): Promise<BookAsset | null> {
+export async function redraw(src: string): Promise<BookAsset | null> {
   try {
     const image = await new Promise<HTMLImageElement>((resolve, reject) => {
       const element = new Image();
@@ -95,7 +96,7 @@ const RASTER_SCALE = 4;
 
 // What the book's typefaces cannot set, measured and drawn by the browser
 // with whatever fonts the system has for it (book-pdf.ts Rasterizer).
-function systemRasterizer(): Rasterizer | undefined {
+export function systemRasterizer(): Rasterizer | undefined {
   const canvas = document.createElement("canvas");
   const context = canvas.getContext("2d");
   if (!context) return undefined;

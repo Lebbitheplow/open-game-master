@@ -5,7 +5,7 @@ import type { SystemGlyph } from "@/lib/system-glyphs";
 import { z } from "zod";
 import { type Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
-import { getSheetById } from "@/lib/db/sheets";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
@@ -24,7 +24,10 @@ import { advanceClock, getClock, inShortRestWindow, openShortRestWindow, recordR
 import { meanwhileMinutes, spendMeanwhile } from "@/lib/dm/party-split";
 import { getDmTurn } from "@/lib/db/dm-turns";
 import { claimWindowRestDice, partyChefDie, partySongOfRestDie, playerChoosesHitDice, spendHitDice, windowRestDice } from "@/lib/dm/hit-dice";
-import { declaredThisTurn } from "@/lib/dm/player-word";
+import { declaredThisTurn, firstWordThisTurnAt, lastNarration, wordsThisTurn } from "@/lib/dm/player-word";
+import { asksAboutHitDice, hitDiceInWords } from "@/lib/dm/hit-dice-words-logic";
+import { playerIdOf } from "@/lib/lent-character-logic";
+import { listAuditSince } from "@/lib/db/sheet-audit";
 import { MEAL_PROPERTY, MEAL_REFUSAL, mealArg, mealRefused } from "@/lib/dm/supplies-logic";
 import { chargeLifestyle } from "@/lib/dm/lifestyle";
 import { dawnsBetween } from "@/lib/dm/item-charges";
@@ -186,6 +189,69 @@ function spendInRestWindow(
     results,
     note: "Spent inside the short rest just taken: no more time passed and nothing else came back. Narrate each one's healing exactly as reported.",
   };
+}
+
+// The hit dice each player named in their own words this turn, inside the
+// short rest just taken, spent at the turn's end when nothing spent hit dice
+// for that character since they spoke: not the GM's take_rest, not their own
+// sheet (hit-dice-words-logic.ts says why). Returns what was spent, for the
+// debug line.
+//
+// `began`: when the turn began. A line posted while it ran is the next
+// turn's to answer, and spent here it was spent again there.
+// `ownDice`: the seats whose rolls wait on the player (their own dice, or
+// their hand on the button). No call holds the turn here, so nothing can
+// wait on them (character-roll.ts rollAtDoor) and the server would roll a
+// seat's hit dice that was told it rolls its own (issue 902): theirs are left
+// to their sheet, which takes the faces they roll.
+export function spendHitDiceInWords(
+  campaign: Campaign,
+  turn: { id: string; createdAt: string },
+  ownDice: ReadonlySet<string> = new Set(),
+): Array<{ name: string; diceSpent: number; hp: string }> {
+  const ids = getClock(campaign.id).shortRest?.ids ?? [];
+  // No hit die is spent in a fight: take_rest refuses there, and so does the
+  // sheet's own spend (the hit-dice route).
+  if (!ids.length || getActiveEncounter(campaign.id)) {
+    return [];
+  }
+  const language = campaign.gameSettings.tableLanguage ?? "english";
+  const narration = lastNarration(campaign.id);
+  const asked = narration ? asksAboutHitDice(narration.content, language) : false;
+  const party = listSheets(campaign.id);
+  const spent: Array<{ name: string; diceSpent: number; hp: string }> = [];
+  for (const id of ids) {
+    const sheet = getSheetById(id);
+    const since = firstWordThisTurnAt(campaign.id, id, turn.createdAt);
+    // Whoever plays them now rolls: their stand-in while one holds them
+    // (issue 997), as the dice door reads it (character-roll.ts seatParks).
+    if (!sheet || !since || !inShortRestWindow(campaign.id, id) || ownDice.has(playerIdOf(sheet))) {
+      continue;
+    }
+    // A sentence that names someone else of the party is about their dice.
+    const others = party.filter((other) => other.id !== id).map((other) => other.name.trim().split(/\s+/)[0]);
+    const dice = hitDiceInWords(wordsThisTurn(campaign.id, id, turn.createdAt), language, { others, asked });
+    if (!dice) {
+      continue;
+    }
+    // Spent already: by anyone since they spoke, or on their own sheet since
+    // the GM last did. A player who spends there and then writes "Kara
+    // spends a hit die" has told what they did, and was charged a second.
+    const already = listAuditSince(campaign.id, narration && narration.createdAt < since ? narration.createdAt : since).some(
+      (entry) => entry.characterId === id && entry.kind === "rest_short" && entry.delta.hitDice !== undefined && (entry.actor === "player" || entry.createdAt >= since),
+    );
+    if (already) {
+      continue;
+    }
+    const extra = windowRestDice(campaign.id, sheet);
+    const outcome = spendHitDice({ campaign, turnId: turn.id, sheetId: id, requested: dice, ...extra, reason: "Hit dice the player named", requestedBy: "dm", mayWait: true });
+    if ("error" in outcome) {
+      continue;
+    }
+    claimWindowRestDice(campaign.id, id, extra);
+    spent.push({ name: outcome.name, diceSpent: outcome.diceSpent, hp: outcome.hp });
+  }
+  return spent;
 }
 
 export function handleTakeRest(

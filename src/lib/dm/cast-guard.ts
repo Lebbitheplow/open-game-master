@@ -80,6 +80,7 @@ import {
   materialComponents,
   materialPlan,
   openCastOf,
+  ritualInsteadLine,
   ritualProblem,
   slotPlan,
   spellHeldProblem,
@@ -115,6 +116,8 @@ import type { SpellMech } from "@/lib/srd/spell-mechanics";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import { casterNumbers, equipmentWithoutRunning, putInRing, storeRefusal } from "@/lib/dm/ring-store";
 import { castFromItem } from "@/lib/dm/item-casts";
+import { castFeatureAction } from "@/lib/dm/feature-action-cast";
+import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { summonSlotProblem } from "@/lib/srd/summon-spells";
 import { spellSupportLine } from "@/lib/srd/spell-support";
 import { wardOnCast } from "@/lib/dm/arcane-ward";
@@ -427,7 +430,8 @@ export function castSpell(
   // by any other tool it would spend its slot on nothing.
   // A spell they cannot cast is told so here, as use_reaction would (a cast
   // an item pays for aside), not sent there to hear it.
-  if (facts?.castingTime === "reaction" && via !== "reaction" && !input.storing) {
+  // A workshop reaction action is its own branch's to send there (below).
+  if (facts?.castingTime === "reaction" && via !== "reaction" && !input.storing && !heldActionNamed(sheet, name)) {
     const unheld = takeItemCast(sheet.id, name, { dryRun: true }) ? null : spellHeldProblem(sheet, spell, facts, { extras: subclassExtrasForTable(campaign.id, sheet.userId) });
     return unheld ?? { error: `${name} is cast as a reaction: use_reaction with feature "${name}" when its trigger happens; the server checks the trigger and applies it. Nothing was spent.`, retry: true };
   }
@@ -522,6 +526,24 @@ export function castSpell(
     }
   }
 
+  // A workshop feature's action (src/lib/dm/feature-action-cast.ts): its own
+  // turn, cost and numbers, never a spellcaster's slot, list or components.
+  const heldAction = input.storing ? null : heldActionNamed(sheet, name);
+  if (heldAction) {
+    const paid = castFeatureAction(campaign, sheet, heldAction, facts, { level: input.level, dryRun: input.dryRun, via }, hooks);
+    if (typeof paid.error === "string" || input.dryRun) {
+      return paid;
+    }
+    if (via === "attack") {
+      endSanctuaryOnHarm(campaign.id, sheet.id);
+    }
+    // The creatures one use reaches beyond this call (a two-target action),
+    // kept open on the turn as an item's casting keeps them.
+    const live = inFight ? getActiveEncounter(campaign.id) : null;
+    const level = typeof paid.slotLevel === "number" ? paid.slotLevel : 0;
+    return live ? { ...paid, ...openItemShares(live, sheet, name, mech, facts, { spell: name, level, item: heldAction.source }, input, via) } : paid;
+  }
+
   // ---- refusals, in the order a person would give them ----
   // A reaction spell is asked through the one reaction gate, with the
   // spell's own timing (src/lib/dm/reaction-kinds.ts, issue 233): Shield cast
@@ -559,7 +581,10 @@ export function castSpell(
     }
     // Or a companion who offered it does (issue 1214, companion-question.ts).
     const offered = turnId ? heldByCompanion(campaign, turnId, sheet, spell, facts, held) : null;
-    return offered ?? held;
+    // Or a wizard's ritual only written in the book, which a ritual casting
+    // reads from there unprepared.
+    const ritualInstead = offered || input.ritual || completing || input.storing ? null : ritualInsteadLine(sheet, spell, facts, extras);
+    return offered ?? (ritualInstead ? { ...held, error: `${held.error} ${ritualInstead}` } : held);
   }
   // A spell an invocation or the race casts, which no class list holds
   // (src/lib/srd/granted-casts.ts): its own slot rule, level and counter.
@@ -727,7 +752,13 @@ export function castSpell(
     // to spend is moot when the action is gone. A completing casting paid
     // for its turns already.
     const barred = completing ? null : planTurn(sheet, encounter, turnFacts, spell, input.level ?? facts?.level ?? null, via);
-    return barred && "error" in barred ? barred : slot;
+    if (barred && "error" in barred) {
+      return barred;
+    }
+    // A ritual they could cast instead is named with the refusal, so the
+    // storyteller offers it rather than saying the spell is out of reach.
+    const ritualInstead = completing || input.storing ? null : ritualInsteadLine(sheet, spell, facts, extras);
+    return ritualInstead ? { ...slot, error: `${slot.error} ${ritualInstead}` } : slot;
   }
   // Infernal Legacy's hellish rebuke is cast as a 2nd-level spell, with no slot.
   const slotLevel = slowHeld ? slowHeld.slotLevel : slot.kind === "none" ? (pointsPaid ? pointsPaid.level : grantPaid ? grant?.castAt ?? null : genreFree ? genreFree.level : null) : slot.level;

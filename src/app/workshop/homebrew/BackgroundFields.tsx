@@ -18,6 +18,8 @@ import { BACKGROUND_LIMITS, type BackgroundGrants } from "@/lib/homebrew/backgro
 import { englishToolEntry, OPEN_TOOL_PICKS } from "@/lib/srd/tool-choices";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
+import { FeatureActionsFields } from "@/app/workshop/homebrew/FeatureActionsFields";
+import { checkWorkshopUse } from "@/lib/srd/workshop-uses";
 import type { Data } from "@/app/workshop/homebrew/draft";
 import { useT, useTp } from "@/lib/locale";
 
@@ -152,6 +154,7 @@ export function BackgroundFields({ data, set }: Props) {
           <div className="space-y-2 sm:col-span-2">
             <FeatureUsesFields value={data.featureUses} onChange={(featureUses) => set({ featureUses })} />
             <FeatureEffectsFields value={data.featureEffects} onChange={(featureEffects) => set({ featureEffects })} />
+            <FeatureActionsFields value={data.featureActions} canSpendUses={Boolean(checkWorkshopUse(data.featureUses))} onChange={(featureActions) => set({ featureActions })} />
           </div>
         ) : null}
       </div>

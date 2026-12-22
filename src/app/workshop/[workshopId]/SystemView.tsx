@@ -68,6 +68,7 @@ export function SystemView({
   onCreate,
   onHelp,
   onRulesApplied,
+  onSettingsChanged,
   onHomebrewChanged,
   onPregensChanged,
   onThemesChanged,
@@ -92,6 +93,8 @@ export function SystemView({
   // The guide for this tool and its tour.
   onHelp: () => void;
   onRulesApplied: () => void;
+  // A variant rule switched in the Rules tool, as the server keeps it.
+  onSettingsChanged: (gameSettings: WorkshopSummary["gameSettings"]) => void;
   onHomebrewChanged: () => void;
   onPregensChanged: () => void;
   onThemesChanged: () => void;
@@ -153,6 +156,9 @@ export function SystemView({
           value={current.id}
           onChange={onChange}
           orientation="horizontal"
+          // Every tool on screen: a strip that only scrolled hid Rules,
+          // Plugin and Share from anyone with a mouse (issue 1543).
+          wrap
           className="mb-4 border-b border-stone-800/80 pb-1"
         />
       </div>
@@ -235,6 +241,7 @@ export function SystemView({
               key={workshop.updatedAt}
               campaignId={workshop.id}
               settings={workshop.gameSettings}
+              onSettingsChanged={onSettingsChanged}
               steersStory
               isDm
             />

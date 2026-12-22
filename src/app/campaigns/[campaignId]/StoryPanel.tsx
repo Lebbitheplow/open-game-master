@@ -976,7 +976,7 @@ export function StoryPanel({
     <div className="space-y-2">
       {steersStory ? <ArcCard campaignId={campaignId} /> : null}
       {steersStory ? <NpcReviewCard campaignId={campaignId} /> : null}
-      <ExportMenu campaignId={campaignId} />
+      <ExportMenu campaignId={campaignId} steersStory={steersStory} />
       {closed.length ? (
         <KitButton tone="secondary" onClick={() => setReading(true)} title={t("Read the closed chapters as a book, one spread each")} className="h-10 w-full border-amber-500/50 text-amber-100">
           <GameIcon icon={{ kind: "glyph", key: "tab-story" }} size="size-6" /> {t("Open the chronicle")}

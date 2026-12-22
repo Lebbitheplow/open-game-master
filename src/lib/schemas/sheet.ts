@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { homebrewGearSchema } from "@/lib/schemas/homebrew";
+import { enhancedSnapshotSchema, homebrewGearSchema } from "@/lib/schemas/homebrew";
 import { ITEM_TAGS } from "@/lib/schemas/item-tags";
 import { summonAttackSchema, type SheetSummon } from "@/lib/schemas/summon";
 import { ABILITIES } from "@/lib/schemas/abilities";
@@ -74,6 +74,16 @@ export const HOPES_MAX = 500;
 export const LANGUAGE_NAME_MAX = 40;
 export const TOOL_NAME_MAX = 60;
 export const TRAINING_NAME_MAX = 40;
+
+// How many languages, tools, weapons or armor a sheet holds. It only bounds
+// a request's size: the legality check (src/lib/srd/legality/proficiencies.ts)
+// holds each list to what the race, classes, background and feats grant. It
+// was 12 languages, 12 tools, 16 weapons and 8 armor, room for SRD content
+// only, and the workshop grants more: a race names up to 12 languages and 4
+// to choose, a background 8 more and 8 tools, a class 24 weapons by name, so
+// a homebrew hero was refused at creation with "expected array to have <=12
+// items".
+export const TRAINING_LIST_MAX = 60;
 
 // A name within `max`, cut at a word with an ellipsis when it runs longer.
 // The same text always comes to the same name and a fitted name fits to
@@ -177,10 +187,10 @@ export const proficienciesSchema = z.object({
   // characters, a tool grant left unanswered is kept in its own words), and
   // an app built before the builder read the bundled class's training sends
   // the content pack's sentence.
-  languages: z.array(clippedName(LANGUAGE_NAME_MAX)).max(12),
-  tools: z.array(clippedName(TOOL_NAME_MAX)).max(12),
-  armor: z.array(trainingName).max(8),
-  weapons: z.array(trainingName).max(16),
+  languages: z.array(clippedName(LANGUAGE_NAME_MAX)).max(TRAINING_LIST_MAX),
+  tools: z.array(clippedName(TOOL_NAME_MAX)).max(TRAINING_LIST_MAX),
+  armor: z.array(trainingName).max(TRAINING_LIST_MAX),
+  weapons: z.array(trainingName).max(TRAINING_LIST_MAX),
 });
 export type Proficiencies = z.infer<typeof proficienciesSchema>;
 
@@ -349,6 +359,23 @@ export const equipmentItemSchema = z.object({
   // (src/lib/homebrew/gear.ts). Refreshed on every sheet read; absent for
   // anything that is not homebrew.
   gear: homebrewGearSchema.optional(),
+  // A growing workshop item's count (src/lib/homebrew/item-growth.ts) and
+  // the stage it last reached, so a stage is announced once. Written by the
+  // server as the engine counts (src/lib/dm/item-growth.ts).
+  growth: z
+    .object({
+      count: z.number().int().min(0).max(100_000),
+      stage: z.number().int().min(0).max(6),
+    })
+    .optional(),
+  // The enhancements laid on this item (src/lib/homebrew/enhancement-data.ts),
+  // by workshop entry: what downtime or the GM laid, nothing a player types.
+  enhancements: z
+    .array(z.object({ id: z.string().trim().min(1).max(60), name: z.string().trim().min(1).max(80) }))
+    .max(6)
+    .optional(),
+  // What those add, rebuilt on every read as `gear` is.
+  enhanced: enhancedSnapshotSchema.optional(),
 });
 export type EquipmentItem = z.infer<typeof equipmentItemSchema>;
 

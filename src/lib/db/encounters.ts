@@ -502,6 +502,10 @@ export function timedTurnKey(encounter: Pick<Encounter, "round" | "order" | "tur
   return `${turnKey(encounter)}${encounter.legendary.due?.length ? ":enemies" : ""}`;
 }
 
+// An ended fight is never written back: a copy read while it ran (a handler
+// that held it across the blow that ended it) set it running again, and the
+// fight moved on to an empty turn and paid its XP twice (issue 1492). Ending
+// is endEncounter's, and an ended fight is not reopened.
 export function saveEncounter(encounter: Encounter) {
   // The fight as the GM turn found it, kept for its revert (issue 685).
   keepRow("encounters", encounter.id);
@@ -512,7 +516,7 @@ export function saveEncounter(encounter: Encounter) {
        order_json = ?, waiting_seq = ?, turn_budget_json = ?, surprised_ids_json = ?,
        reactions_used_json = ?, ammo_spent_json = ?, legendary_json = ?, outcome = ?, updated_at = ?,
        turn_since = CASE WHEN turn_key IS ? AND turn_since IS NOT NULL THEN turn_since ELSE ? END,
-       turn_key = ? WHERE id = ?`,
+       turn_key = ? WHERE id = ? AND status <> 'ended'`,
     )
     .run(
       encounter.status,
@@ -552,6 +556,23 @@ export function setEncounterAway(encounterId: string, awayIds: string[]) {
   getDatabase()
     .prepare(`UPDATE encounters SET away_ids_json = ?, updated_at = ? WHERE id = ?`)
     .run(JSON.stringify(awayIds), nowIso(), encounterId);
+}
+
+// A prepared fight's notes for the storyteller (issue 1500): the GM's prep,
+// so they are kept off the Encounter that the views and the event stream
+// read, and no client is sent them by a field added to a projection later.
+export function setEncounterNote(encounterId: string, note: string) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET prepared_note = ?, updated_at = ? WHERE id = ?`)
+    .run(note, nowIso(), encounterId);
+}
+
+export function getEncounterNote(encounterId: string): string {
+  const row = getDatabase().prepare(`SELECT prepared_note FROM encounters WHERE id = ?`).get(encounterId) as
+    | { prepared_note?: string | null }
+    | undefined;
+  return row?.prepared_note ?? "";
 }
 
 export function setEncounterSummary(encounterId: string, summary: EncounterSummary, line: string) {

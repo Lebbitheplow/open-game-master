@@ -1,6 +1,7 @@
 import { isValidExpression } from "@/lib/dice";
 import { xpForCr } from "@/lib/srd/encounter-math";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
+import { hitDiceText, readHitDice } from "@/lib/bestiary/hit-points-logic";
 import { crLabel, deriveCr, expectedFor, type DerivedCr } from "@/lib/bestiary/derive-cr";
 import { creatureTypeOf, normalizeCreatureType } from "@/lib/bestiary/creature-type";
 import { normalizePrintedBlock } from "@/lib/bestiary/printed-block";
@@ -14,6 +15,8 @@ import {
 } from "@/lib/bestiary/block-check";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { HOMEBREW_NAME_MAX } from "@/lib/schemas/homebrew";
+import { checkPhases } from "@/lib/bestiary/phase-logic";
+import { normalizeRegional } from "@/lib/bestiary/regional-logic";
 
 // The monster a person writes, and the rules for turning it into the stat
 // block the engine fights with.
@@ -176,6 +179,13 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
   const spellcasting = checkSpellcasting(source.spellcasting);
   const regeneration = checkRegeneration(source.regeneration);
   const routines = checkRoutines(source.routines, attacks);
+  // The block's phases (phase-logic.ts): an attack in one the table cannot
+  // roll is refused here, where the author can still fix it.
+  const phased = checkPhases(source.phases, checkAttack, { specials: checkSpecials, spellcasting: checkSpellcasting });
+  if ("error" in phased) {
+    return phased;
+  }
+  const regional = normalizeRegional(source.regional);
 
   const printed = normalizePrintedBlock(source.printed);
   const cr = Math.min(30, Math.max(0, Number(source.cr) || 0));
@@ -186,9 +196,15 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
   // Rows stored before the field existed read as monstrosity, the plate
   // that claims the least, until somebody picks.
   const type = normalizeCreatureType(source.type) ?? "monstrosity";
+  const hitDice = readHitDice(source.hitDice);
   const stats: EnemyStats = {
     ac: clamp(source.ac, 1, 30, 12),
     maxHp: clamp(source.maxHp, 1, 2000, 10),
+    // The dice the creature it started from prints (hit-points-logic.ts).
+    // The form has no field for them: a monster made from nothing has none
+    // and rolls its size's die, and one whose hit points were changed keeps
+    // them as the average of what its dice roll.
+    ...(hitDice ? { hitDice: hitDiceText(hitDice) } : {}),
     dexMod: clamp(source.dexMod, -5, 10, 0),
     saveMods: normalizeSaves(source.saveMods),
     speed: text(source.speed, 120) || "30",
@@ -226,6 +242,8 @@ export function checkMonsterDraft(raw: unknown): DraftCheck {
     ...(Array.isArray(source.lairOptions) && source.lairOptions.some((line) => text(line, FULL_TRAIT_MAX))
       ? { lairOptions: source.lairOptions.map((line) => text(line, FULL_TRAIT_MAX)).filter(Boolean).slice(0, 8) }
       : {}),
+    ...(regional ? { regional } : {}),
+    ...(phased.phases.length ? { phases: phased.phases } : {}),
     // Black Flag's condition resistances, kept by a copy (forced-save.ts).
     ...(text(source.conditionResist, RESIST_MAX) ? { conditionResist: text(source.conditionResist, RESIST_MAX) } : {}),
     ...(text(source.conditionVulnerable, RESIST_MAX) ? { conditionVulnerable: text(source.conditionVulnerable, RESIST_MAX) } : {}),

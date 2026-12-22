@@ -16,6 +16,7 @@ import { tickClockConditions } from "@/lib/dm/condition-tick";
 import { commandedHourlySaves } from "@/lib/dm/ar-ws-command-hours";
 import { settleInfusions } from "@/lib/dm/infuse-item";
 import { oathsAtDawn } from "@/lib/dm/oathbow";
+import { tickStoryClocksAtDawn } from "@/lib/dm/story-progress";
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { getSheetById } from "@/lib/db/sheets";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
@@ -156,6 +157,9 @@ export function advanceClock(
   // An Oathbow's oath ends at a dawn (oathbow.ts).
   if (dawns) {
     oathsAtDawn(campaignId);
+    // The GM's progress clocks that run with time (story-progress.ts): the
+    // world moves on while the party rests, travels or spends downtime.
+    tickStoryClocksAtDawn(campaignId, dawns);
   }
   const hunger = upkeepAtDawns(campaignId, dawns, clock.supplies ?? {}, clock.mealAtDawn === true, options.lifestyle);
   if (hunger || (dawns && clock.mealAtDawn)) {

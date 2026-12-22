@@ -73,6 +73,11 @@ export type LegendaryState = {
   // held by a spell): owed no turn, and owed a line saying they lost it, in
   // the backstop's note (src/lib/dm/encounter-tools.ts, issue #666).
   lost?: string[];
+  // Of those, the ones out for as long as the fight can see (knocked out, or
+  // a bound prisoner on the party's side) whose lost turn has been said: it
+  // is said once, not every round (issue 1544). Cleared for one who can act
+  // again.
+  lostSaid?: string[];
   // What the last pass left for once the enemies it walked past have gone
   // (issue 713, src/lib/dm/encounter-logic.ts passWaits): the death saves
   // of the dying after them, and, with `wrap`, the rest of the walk from
@@ -220,6 +225,7 @@ export function normalizeLegendaryState(raw: unknown): LegendaryState {
     ...(bonus ? { bonus: { round: Number(bonus.round) || 0, ids: stringList(bonus.ids) } } : {}),
     ...(stringList(record.due).length ? { due: stringList(record.due) } : {}),
     ...(stringList(record.lost).length ? { lost: stringList(record.lost) } : {}),
+    ...(stringList(record.lostSaid).length ? { lostSaid: stringList(record.lostSaid) } : {}),
     ...(rest && (rest.wrap === true || stringList(rest.dying).length)
       ? { rest: { ...(rest.wrap === true ? { wrap: true as const } : {}), ...(stringList(rest.dying).length ? { dying: stringList(rest.dying) } : {}) } }
       : {}),

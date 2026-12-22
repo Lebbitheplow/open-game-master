@@ -1,13 +1,16 @@
 import { getCampaignForUser } from "@/lib/db/campaigns";
 import { listHomebrew, tableAuthors } from "@/lib/db/homebrew";
+import { roleInWorkshop, shelfOwnerFor } from "@/lib/db/workshop-coauthors";
 import type { HomebrewKind } from "@/lib/schemas/homebrew";
 import { nameSearch, textKey } from "@/lib/language/text-logic";
 
 // Whose homebrew a content request reads, the one rule every picker, the
 // builder, the Hand and play agree on.
 //
-//   - Outside a table (the workshop, the library, a character made on its
-//     own): the asker's own shelf.
+//   - Outside a table (the library, a character made on its own): the
+//     asker's own shelf.
+//   - Inside a workshop (`?workshop=<id>`): the workshop's shelf, its
+//     owner's, which is what a co-author edits there.
 //   - At a table (`?campaign=<id>`, which the asker must belong to): the
 //     shelves of whoever runs it, its owner and its DM and assistant DM
 //     seats (src/lib/db/homebrew.ts tableAuthors). That is the same list the
@@ -28,6 +31,16 @@ export type ContentScope = {
 
 export function contentScopeFor(url: URL, userId: string): ContentScope | { error: string; status: number } {
   const campaignId = (url.searchParams.get("campaign") ?? "").trim();
+  const workshopId = (url.searchParams.get("workshop") ?? "").trim();
+  if (!campaignId && workshopId) {
+    // Inside a workshop (`?workshop=<id>`): its shelf, which is its owner's,
+    // for the owner and for a co-author alike (src/lib/db/workshop-coauthors.ts),
+    // so a picker offers what the workshop's own Homebrew and Bestiary hold.
+    if (!roleInWorkshop(workshopId, userId)) {
+      return { error: "Workshop not found.", status: 404 };
+    }
+    return { userIds: [shelfOwnerFor(workshopId, userId)], campaignId: null, admitted: true };
+  }
   if (!campaignId) {
     return { userIds: [userId], campaignId: null, admitted: true };
   }

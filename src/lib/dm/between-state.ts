@@ -13,7 +13,16 @@ export const LIFESTYLES = ["wretched", "squalid", "poor", "modest", "comfortable
 export type Lifestyle = (typeof LIFESTYLES)[number];
 
 export type DowntimeProgress = {
-  crafting?: { item: string; srdName?: string; valueCp: number; progressCp: number; tool: string };
+  crafting?: {
+    item: string;
+    srdName?: string;
+    valueCp: number;
+    progressCp: number;
+    tool: string;
+    // Work from the table's own recipe or enhancement (src/lib/dm/
+    // recipe-craft.ts), counted in days, and the item an enhancement goes on.
+    recipe?: { kind: "item" | "enhancement"; id: string; days: number; done: number; on?: string };
+  };
   training?: { subject: string; kind: "language" | "tool"; days: number };
   recuperating?: { days: number };
   research?: { topic: string; days: number };
@@ -135,11 +144,23 @@ export function normalizeBetween(record: Record<string, unknown>): BetweenState 
       .map(([key, value]): [string, DowntimeProgress] => {
         const progress: DowntimeProgress = {};
         if (value.crafting && typeof value.crafting.item === "string") {
+          const recipe = value.crafting.recipe as Record<string, unknown> | undefined;
           progress.crafting = {
             item: text(value.crafting.item, 80),
             valueCp: num(value.crafting.valueCp, 1e9),
             progressCp: num(value.crafting.progressCp, 1e9),
             tool: text(value.crafting.tool, 60),
+            ...(recipe && typeof recipe === "object" && typeof recipe.id === "string"
+              ? {
+                  recipe: {
+                    kind: recipe.kind === "enhancement" ? ("enhancement" as const) : ("item" as const),
+                    id: text(recipe.id, 60),
+                    days: Math.max(1, num(recipe.days, 365)),
+                    done: num(recipe.done, 365),
+                    ...(typeof recipe.on === "string" && recipe.on ? { on: text(recipe.on, 80) } : {}),
+                  },
+                }
+              : {}),
           };
         }
         if (value.training && typeof value.training.subject === "string") {

@@ -51,7 +51,14 @@ await test("a journey of days stops where something found the party", async () =
   assert.match(String(trip.disturbed), /On the road/);
   assert.equal(trip.days, 1, "the first day's road found them: the journey stopped there");
   assert.match(trip.note, /journey stopped after 1 of 3 days/);
+  // Setting out again the same day, the first of the two days is eight hours
+  // past the day's 8: its saves hold, so no failed one halts the journey.
+  // Enough dice for a sky that turned bitter on the road before (its sky is
+  // rolled outside the pinned calls): the cold's own saves, and the second
+  // d20 each save takes once exhaustion gives it disadvantage.
+  world.dice(...new Array(48).fill(20));
   const calm = await rolled(0.999, () => world.invoke("travel", { days: 2 }));
+  world.clearDice();
   assert.equal(calm.days, 2);
   assert.equal(calm.disturbed, undefined);
 });

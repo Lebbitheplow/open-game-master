@@ -492,8 +492,19 @@
       "src": "/assets/ui/dust-motes.webp",
       "width": 512,
       "height": 512,
-      "bytes": 100492,
+      "bytes": 12686,
       "seed": 1695764953
+    },
+    {
+      "id": "dust-motes-grey",
+      "use": "ambient",
+      "shape": "flat",
+      "tiling": true,
+      "src": "/assets/ui/dust-motes-grey.webp",
+      "width": 512,
+      "height": 512,
+      "bytes": 12310,
+      "seed": 1527390345
     }
   ]
 }

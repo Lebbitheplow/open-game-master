@@ -362,6 +362,7 @@ function summarizeMonsterCall(
       swings: Array.isArray(result.swings) ? (result.swings as Array<Record<string, unknown>>) : [],
       vsAc: result.vsAc,
       fell: Boolean(result.dropped || result.dead || result.down),
+      died: result.dead === true,
       note: result.note,
     })}${why}`;
   }

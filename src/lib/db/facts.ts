@@ -43,6 +43,9 @@ export type WorldFact = {
   // for world-wide, which every fact made before realms is. A fact of a
   // realm reaches the GM only while the party is there. Absent when "".
   realmId?: string;
+  // News the world wrote, and when the party heard it (src/lib/world/news-logic.ts).
+  // Absent when it is no news.
+  news?: { heardAt: string };
   createdAt: string;
   updatedAt: string;
 };
@@ -60,6 +63,8 @@ type WorldFactRow = {
   source: WorldFactSource;
   source_seq: number | null;
   realm_id?: string;
+  news?: number;
+  heard_at?: string;
   created_at: string;
   updated_at: string;
 };
@@ -78,13 +83,14 @@ function mapFact(row: WorldFactRow): WorldFact {
     source: row.source,
     sourceSeq: row.source_seq,
     ...(row.realm_id ? { realmId: row.realm_id } : {}),
+    ...(row.news ? { news: { heardAt: row.heard_at ?? "" } } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
 }
 
 const FACT_COLUMNS =
-  "id, campaign_id, category, subject, fact, known_by, witnessed_by, pinned, status, source, source_seq, realm_id, created_at, updated_at";
+  "id, campaign_id, category, subject, fact, known_by, witnessed_by, pinned, status, source, source_seq, realm_id, news, heard_at, created_at, updated_at";
 
 export function getFactById(factId: string): WorldFact | null {
   const row = getDatabase()
@@ -143,6 +149,32 @@ export function listFactsVisibleTo(
   );
 }
 
+// The world's news, heard or not, newest first: superseded items too, since
+// news that was true when it was told stays news (a town held, then razed).
+export function listNewsFacts(campaignId: string, limit = 200): WorldFact[] {
+  const rows = getDatabase()
+    .prepare(
+      `SELECT ${FACT_COLUMNS} FROM world_facts
+       WHERE campaign_id = ? AND news = 1 AND status != 'retired'
+       ORDER BY created_at DESC, id DESC LIMIT ?`,
+    )
+    .all(campaignId, limit) as WorldFactRow[];
+  return rows.map(mapFact);
+}
+
+// The party hears these: a GM secret of the world's becomes the party's,
+// stamped with when. Only news the GM held; a fact one character alone knows
+// or the storyteller keeps is never told this way. The ids it changed.
+export function markNewsHeard(campaignId: string, ids: readonly string[]): string[] {
+  const db = getDatabase();
+  const hear = db.prepare(
+    `UPDATE world_facts SET known_by = 'party', heard_at = ?, updated_at = ?
+     WHERE campaign_id = ? AND id = ? AND news = 1 AND known_by = 'dm'`,
+  );
+  const now = nowIso();
+  return db.transaction(() => ids.filter((id) => hear.run(now, now, campaignId, id).changes > 0))();
+}
+
 export function insertFact(input: {
   campaignId: string;
   category: FactCategory;
@@ -154,6 +186,8 @@ export function insertFact(input: {
   source: WorldFactSource;
   sourceSeq?: number | null;
   realmId?: string;
+  // News the party may hear of later (src/lib/world/news-logic.ts).
+  news?: boolean;
 }): WorldFact {
   const id = crypto.randomUUID();
   const now = nowIso();
@@ -162,9 +196,9 @@ export function insertFact(input: {
       `
         INSERT INTO world_facts (
           id, campaign_id, category, subject, fact, known_by, witnessed_by, pinned,
-          status, source, source_seq, realm_id, created_at, updated_at
+          status, source, source_seq, realm_id, news, heard_at, created_at, updated_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -181,6 +215,9 @@ export function insertFact(input: {
       // rollback tooling can reason about when a fact entered the world.
       input.sourceSeq ?? latestSeq(input.campaignId),
       input.realmId ?? "",
+      input.news ? 1 : 0,
+      // News the party is told as it happens is heard then.
+      input.news && serializeKnownBy(input.knownBy ?? "party") === "party" ? now : "",
       now,
       now,
     );
@@ -198,6 +235,15 @@ export function setFactStatus(factId: string, status: WorldFactStatus): WorldFac
   getDatabase()
     .prepare(`UPDATE world_facts SET status = ?, updated_at = ? WHERE id = ?`)
     .run(status, nowIso(), factId);
+  return getFactById(factId);
+}
+
+// Who knows a fact, changed: a GM's fact the party has now seen for itself
+// (src/lib/dm/regional-marks.ts).
+export function setFactKnownBy(factId: string, knownBy: FactKnownBy): WorldFact | null {
+  getDatabase()
+    .prepare(`UPDATE world_facts SET known_by = ?, updated_at = ? WHERE id = ?`)
+    .run(serializeKnownBy(knownBy), nowIso(), factId);
   return getFactById(factId);
 }
 
@@ -253,6 +299,7 @@ export function recordExtractedFacts(
     sourceSeq?: number | null;
     witnessedBy?: string[];
     shownIds?: string[];
+    news?: boolean;
   } = {},
 ): WorldFact[] {
   const inserted: WorldFact[] = [];
@@ -288,6 +335,7 @@ export function recordExtractedFacts(
         // party is in belongs to that realm (src/lib/realms/realm-here.ts
         // realmTagFor); everything else stays world-wide.
         realmId: realmTagFor(campaignId, candidate.subject),
+        news: options.news,
       }),
     );
   }

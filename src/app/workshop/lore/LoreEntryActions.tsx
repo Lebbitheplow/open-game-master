@@ -1,8 +1,12 @@
 "use client";
 
-import { Copy, Pencil, Pin, Trash2 } from "lucide-react";
+import { useState } from "react";
+import { Copy, Pencil, Pin, ScrollText, Trash2 } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
+import { useT } from "@/lib/locale";
+import { loreHandout } from "@/lib/book/card-logic";
+import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
 
 const action = "px-2.5 py-1.5";
 import type { LoreEntryView } from "@/app/workshop/lore/types";
@@ -13,7 +17,8 @@ import type { LoreEntryView } from "@/app/workshop/lore/types";
 // an expanded entry, unchanged.
 //
 // Edit is optional because inside the editor it would be a button that opens
-// what is already open.
+// what is already open. Handout prints or saves what the players may read of
+// it, and at a table (`onShow`) puts it in front of them.
 
 export function LoreEntryActions({
   entry,
@@ -21,15 +26,34 @@ export function LoreEntryActions({
   onPin,
   onDuplicate,
   onDelete,
+  onShow,
 }: {
   entry: LoreEntryView;
   onEdit?: () => void;
   onPin: () => void;
   onDuplicate: () => void;
   onDelete: () => void;
+  onShow?: () => void;
 }) {
+  const t = useT();
+  const [handout, setHandout] = useState(false);
   return (
     <div className="flex flex-wrap items-center gap-1.5 text-xs">
+      {handout ? (
+        <HandoutDialog
+          open
+          onOpenChange={setHandout}
+          verdict={loreHandout(entry, entry.imagePath)}
+          onShow={
+            onShow
+              ? () => {
+                  setHandout(false);
+                  onShow();
+                }
+              : undefined
+          }
+        />
+      ) : null}
       {onEdit ? (
         <button
           type="button"
@@ -57,6 +81,9 @@ export function LoreEntryActions({
         className={cn(ui.btnSmall, action)}
       >
         <Copy className="size-3" /> Duplicate
+      </button>
+      <button type="button" onClick={() => setHandout(true)} className={cn(ui.btnSmall, action)} data-testid="lore-handout">
+        <ScrollText className="size-3" /> {t("Handout")}
       </button>
       <button
         type="button"

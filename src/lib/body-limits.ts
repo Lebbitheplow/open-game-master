@@ -30,6 +30,7 @@ const SEGMENT = "[^/]+";
 
 export const BODY_LIMIT_RULES: Rule[] = [
   { pattern: /^\/api\/auth\//, limit: 64 * KIB, why: "a username and a password" },
+  { pattern: /^\/api\/oauth\//, limit: 64 * KIB, why: "an app's registration or a token request" },
   { pattern: /^\/api\/upload\/?$/, limit: 40 * MIB, why: "a 25 MB PDF as base64 in JSON, with its text as the page read it" },
   { pattern: /^\/api\/workshops\/import\/?$/, limit: 80 * MIB, why: "a 64 MB workshop bundle inside a JSON string" },
   {
@@ -59,6 +60,16 @@ export const BODY_LIMIT_RULES: Rule[] = [
     pattern: new RegExp(`^/api/campaigns/${SEGMENT}/voice/transcript/?$`),
     limit: 7 * MIB,
     why: "a 6 MB ring of call audio as a form",
+  },
+  {
+    pattern: new RegExp(`^/api/campaigns/${SEGMENT}/session-uploads/${SEGMENT}/pieces/?$`),
+    limit: 9 * MIB,
+    why: "an 8 MB piece of a session recording",
+  },
+  {
+    pattern: new RegExp(`^/api/campaigns/${SEGMENT}/session-uploads/?$`),
+    limit: 1 * MIB,
+    why: "a pasted transcript of a long session (400,000 characters)",
   },
   {
     pattern: new RegExp(`^/api/campaigns/${SEGMENT}/voice/mesh/signal/?$`),

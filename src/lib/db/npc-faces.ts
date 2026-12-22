@@ -9,7 +9,7 @@
 //
 // The roster is read once per projection, not once per figure.
 import { getNpcById, listNpcs, npcNamedIn, type Npc } from "@/lib/db/npcs";
-import { npcPlaceholder } from "@/lib/placeholders";
+import { npcFaceSeed, npcPlaceholder } from "@/lib/placeholders";
 
 export type CastLookup = {
   byId(npcId: string | undefined): Npc | null;
@@ -32,5 +32,5 @@ export function castLookup(campaignId: string): CastLookup {
 
 // Their portrait, or the plate their role, race and gender pick.
 export function npcFace(npc: Npc): string {
-  return npc.portraitUrl || npcPlaceholder(npc.role, npc.name, { race: npc.race, gender: npc.gender });
+  return npc.portraitUrl || npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender });
 }

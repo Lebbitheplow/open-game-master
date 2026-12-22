@@ -85,6 +85,7 @@ const TOOL_SOURCES = [
   "src/lib/dm/note-tools.ts",
   "src/lib/dm/lore-search.ts",
   "src/lib/dm/prep-card-tool.ts",
+  "src/lib/dm/story-tool.ts",
   "src/lib/dm/binder-tools.ts",
   "src/lib/dm/faction-tools.ts",
   "src/lib/dm/shop-tools.ts",
@@ -547,6 +548,10 @@ const FOR_A_PERSON_ONLY = {
   // the server makes its scare from a picture and a startling sting, so the
   // fields cost a local model's window nothing (src/lib/dm/scare-logic.ts).
   generate_image: ["scare", "sting"],
+  // The console's pick of the one character who changed a place. A model
+  // sends that characterId as `by`: a second field would cost the 48K window
+  // tokens it does not have (src/lib/dm/faction-tools.ts).
+  faction_note: ["character"],
 };
 
 // A tool that takes a declaration's parts as a list (pc_attack's attacks,

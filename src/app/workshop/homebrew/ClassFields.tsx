@@ -38,7 +38,10 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { CustomSpellList } from "@/app/workshop/homebrew/SpellListFields";
 import { FeatureUsesFields } from "@/app/workshop/homebrew/FeatureUsesFields";
 import { FeatureEffectsFields } from "@/app/workshop/homebrew/EffectListFields";
-import type { WorkshopUse } from "@/lib/srd/workshop-uses";
+import { FeatureActionsFields } from "@/app/workshop/homebrew/FeatureActionsFields";
+import { workshopCounterPicks } from "@/lib/srd/feature-action-presets";
+import { checkWorkshopUse, type WorkshopUse } from "@/lib/srd/workshop-uses";
+import { PoolGrantFields } from "@/app/workshop/homebrew/PoolGrantFields";
 
 // A class: the numbers every class has (hit die, saves, skills, training,
 // how it casts), the level its subclass is picked at, and its features by
@@ -55,6 +58,13 @@ function withUses(feature: ClassFeatureRow, uses: WorkshopUse | undefined): Clas
   const rest = { ...feature };
   delete rest.uses;
   return uses ? { ...rest, uses } : rest;
+}
+
+// A row with its actions, or without them once the last is gone.
+function withActions(feature: ClassFeatureRow, actions: Array<Record<string, unknown>> | undefined): ClassFeatureRow {
+  const rest = { ...feature } as ClassFeatureRow & { actions?: unknown };
+  delete rest.actions;
+  return actions?.length ? ({ ...rest, actions } as ClassFeatureRow) : rest;
 }
 
 // A row with its standing effects, or without them once the last is gone.
@@ -160,6 +170,12 @@ function Features({ data, set }: { data: Data; set: (patch: Data) => void }) {
                 value={row.feature.effects}
                 onChange={(effects) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withEffects(entry.feature, effects) } : entry)))}
               />
+              <FeatureActionsFields
+                value={row.feature.actions}
+                canSpendUses={Boolean(checkWorkshopUse(row.feature.uses))}
+                counters={workshopCounterPicks(flat.filter((entry) => entry !== row).map((entry) => ({ name: entry.feature.n, uses: entry.feature.uses })))}
+                onChange={(actions) => write(flat.map((entry, at) => (at === index ? { ...entry, feature: withActions(entry.feature, actions) } : entry)))}
+              />
             </div>
             <button type="button" aria-label={t("Remove {name}", { name: row.feature.n || t("feature") })} onClick={() => write(flat.filter((_, at) => at !== index))} className={cn(ui.iconAction, rowIcon, "hover:text-red-300")}>
               <X className="size-3.5" />
@@ -247,7 +263,7 @@ function WeaponTraining({ weapons, onChange }: { weapons: string[]; onChange: (w
   );
 }
 
-export function ClassFields({ data, set }: { data: Data; set: (patch: Data) => void }) {
+export function ClassFields({ data, set, pools = [] }: { data: Data; set: (patch: Data) => void; pools?: Array<{ id: string; name: string }> }) {
   const t = useT();
   const tp = useTp();
   const blank = blankClassData();
@@ -395,6 +411,7 @@ export function ClassFields({ data, set }: { data: Data; set: (patch: Data) => v
       ) : null}
 
       <Features data={data} set={set} />
+      <PoolGrantFields data={data} set={set} pools={pools} firstLevel={1} />
     </div>
   );
 }

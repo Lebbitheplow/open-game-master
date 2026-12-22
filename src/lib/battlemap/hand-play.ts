@@ -300,7 +300,7 @@ export function previewRows(
         tone: "plain",
       });
       if (range === "long" && !edge?.blocked) {
-        rows.push({ key: t("Range"), value: t("{feet} ft, past {normal}: disadvantage", { feet: edge?.feet ?? 0, normal: card.shot?.normalFt ?? 0 }), tone: "muted" });
+        rows.push({ key: t("Range"), value: t("{feet} ft, past {normal}: disadvantage", { feet: edge?.feet ?? 0, normal: t("{feet} ft", { feet: card.shot?.normalFt ?? 0 }) }), tone: "muted" });
       }
       if (cover && !edge?.blocked) {
         rows.push({ key: t("Cover", { context: "table.hand.preview.cover" }), value: t(cover === 2 ? "half +{cover} AC" : "three-quarters +{cover} AC", { cover }), tone: "muted" });
@@ -399,7 +399,7 @@ export function composeSentence(
     const picked = chosenLabel(card, choices, true);
     // The square the player picked on the board, in the engine's (x,y).
     const laid = card.area && hasPick(card.area, choices.area) ? ` ${describePick(card.area, choices.area ?? {})}` : "";
-    return `I cast ${intent.spell}${ring}${picked ? ` (${picked})` : ""}${where}${laid}${how}${slot}.`;
+    return `I cast ${intent.spell}${ring}${picked ? ` (${picked})` : ""}${where}${laid}${how}${slot}.${card.ridden ? riders.map(riderClause).join("") : ""}`;
   }
   if (intent.card === "feature") {
     // The creatures of the player's choice, every one named (CHOSEN_CREATURES).
@@ -539,15 +539,18 @@ export function composeDisplaySentence(
     const how = card.cost === "bonus" ? ` ${t("as a bonus action")}` : card.cost === "reaction" ? ` ${t("as a reaction")}` : "";
     const picked = chosenLabel(card, choices);
     const laid = card.area && hasPick(card.area, choices.area) ? ` ${pickWords(t, card.area, choices.area ?? {})}` : "";
-    return t("I cast {spell}{ring}{picked}{where}{laid}{how}{slot}.", {
-      spell,
-      ring,
-      picked: picked ? ` (${picked})` : "",
-      where,
-      laid,
-      how,
-      slot,
-    });
+    const smiting = card.ridden && riders.some((rider) => rider.intent.card === "rider" && rider.intent.rider === "Divine Smite") ? ` ${t("If it hits, I use Divine Smite.")}` : "";
+    return (
+      t("I cast {spell}{ring}{picked}{where}{laid}{how}{slot}.", {
+        spell,
+        ring,
+        picked: picked ? ` (${picked})` : "",
+        where,
+        laid,
+        how,
+        slot,
+      }) + smiting
+    );
   }
   if (intent.card === "reaction") {
     const at = !who ? "" : aim?.kind === "enemy" ? ` ${t("at {who}", { who })}` : ` ${t("for {who}", { who })}`;
@@ -674,8 +677,8 @@ export function intentBody(
   const smiting = riders.find((rider) => rider.intent.card === "rider" && rider.intent.rider === "Divine Smite")?.intent;
   const smite = smiting?.card === "rider" ? smiting.slotLevel : undefined;
   const attack =
-    card.intent.card === "attack" && (chosen.length || card.intent.attack || smite)
-      ? { attack: { ...card.intent.attack, ...args, ...(smite ? { smite } : {}) } }
+    (card.intent.card === "attack" || card.ridden) && (chosen.length || (card.intent.card === "attack" && card.intent.attack) || smite)
+      ? { attack: { ...(card.intent.card === "attack" ? card.intent.attack : {}), ...args, ...(smite ? { smite } : {}) } }
       : {};
   const trigger = card.asks === "trigger" && choices.trigger?.trim() ? { trigger: choices.trigger.trim() } : {};
   const value = chosenValue(card, choices);

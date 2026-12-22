@@ -6,6 +6,7 @@ import { partyAtlasChanged } from "@/lib/db/party-atlas";
 import { getWorldDoc } from "@/lib/db/world-forge";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { z } from "zod";
+import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -40,6 +41,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     return Response.json({ error: "Name the map, pin or region." }, { status: 400 });
   }
   const before = getWorldDoc(campaignId);
+  // A map goes with its pins and the maps drawn inside them: a workshop keeps
+  // a safety copy beside the editor's own undo (src/lib/db/workshop-snapshots.ts).
+  if (raw.apply === true && target.kind === "map") {
+    takeWorkshopSnapshot(campaignId, "map-delete", "Before deleting an Atlas map");
+  }
   const result = deleteFromAtlas(campaignId, target, raw.apply === true);
   if ("error" in result) {
     return Response.json({ error: result.error }, { status: result.status });

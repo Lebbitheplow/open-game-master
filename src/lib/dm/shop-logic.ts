@@ -341,7 +341,7 @@ export function restockDue(shop: Pick<Shop, "restockDays" | "restockedAt">, inst
 // The prompt's line per shop at the party's place: name, keeper, and what
 // is on the shelves with the asking price in coin, then who has haggled
 // there and what it came to, so the DM narrates each buyer's own price.
-export function renderShopsForPrompt(shops: Array<Shop & { keeperName: string }>, nameOf: (characterId: string) => string = (id) => id): string {
+export function renderShopsForPrompt(shops: Array<Shop & { keeperName: string; standing?: string }>, nameOf: (characterId: string) => string = (id) => id): string {
   if (!shops.length) {
     return "";
   }
@@ -358,7 +358,7 @@ export function renderShopsForPrompt(shops: Array<Shop & { keeperName: string }>
           : `pay these prices (${dealInWords(shop.markup, deal.steps)})`;
       return `${deal.ids.map(nameOf).join(" and ")} ${paid}`;
     });
-    return `- ${shop.name}${shop.keeperName ? ` (kept by ${shop.keeperName})` : ""}, ${shop.kind}${shop.buys ? ", buys at half" : ", does not buy"}: ${shelf || "bare shelves"}${haggled.length ? `. Haggled: ${haggled.join("; ")}` : ""}`;
+    return `- ${shop.name}${shop.keeperName ? ` (kept by ${shop.keeperName})` : ""}, ${shop.kind}${shop.buys ? ", buys at half" : ", does not buy"}${shop.standing ? `, ${shop.standing}` : ""}: ${shelf || "bare shelves"}${haggled.length ? `. Haggled: ${haggled.join("; ")}` : ""}`;
   });
   // A seller who is none of these is still a purchase (issue 1317): a live
   // narrator told a peddler's sale was impossible, she "isn't a shop".

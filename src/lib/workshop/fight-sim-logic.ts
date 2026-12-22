@@ -5,7 +5,8 @@ import { damageAdjust } from "@/lib/dm/damage-logic";
 import { averageOf } from "@/lib/srd/odds";
 import type { EncounterVerdict } from "@/lib/srd/encounter-math";
 import type { EnemyAttack } from "@/lib/bestiary/statblock";
-import type { FoeKit, HeroAttack, HeroKit, HeroSpell } from "@/lib/workshop/fight-sim-kit-logic";
+import { phaseShift } from "@/lib/bestiary/phase-logic";
+import { foeKit, type FoeKit, type HeroAttack, type HeroKit, type HeroSpell } from "@/lib/workshop/fight-sim-kit-logic";
 
 // The workshop's fight simulator: a prepared fight played out many times by
 // the rules, with no model and no table (the workshop's Test fight sheet).
@@ -91,6 +92,28 @@ function weakest(foes: Foe[]): Foe | null {
 function hurtFoe(foe: Foe, amount: number, type: string, magical: boolean, spell = false) {
   const adjusted = damageAdjust(amount, type, foe.resist, foe.immune, foe.vulnerable, { magical: magical || spell, spell }).amount;
   foe.hp -= adjusted;
+  enterPhases(foe);
+}
+
+// A blow that crosses a phase's line switches the block, as the table's
+// damage code does (src/lib/dm/enemy-phase.ts): from here it fights with the
+// phase's armour, attacks and defences, stands again on a fresh pool where
+// the phase gives one, and what the phase brings is ready. Without this a
+// boss with a second form was played as its first alone, and the readout
+// called the fight easier than it is.
+function enterPhases(foe: Foe) {
+  const shift = phaseShift(foe.stats, { currentHp: Math.max(0, foe.hp), maxHp: foe.maxHp, dropped: foe.hp <= 0 });
+  if (!shift) return;
+  const next = foeKit(foe.id, foe.name, shift.stats);
+  const had = new Set(foe.specials.map((special) => special.name));
+  const brought = new Set(shift.entered.flatMap((phase) => (phase.specials ?? []).map((special) => special.name)));
+  // Its place in the order and whom it is pressing are the fight's, not the block's.
+  Object.assign(foe, next, { initiative: foe.initiative, maxHp: shift.maxHp, hp: shift.currentHp });
+  for (const special of next.specials) {
+    if (had.has(special.name) && !brought.has(special.name)) continue;
+    foe.ready.add(special.name);
+    foe.usesLeft.set(special.name, special.uses);
+  }
 }
 
 function hurtHero(hero: Hero, amount: number, type: string, crit: boolean) {

@@ -30,6 +30,8 @@ export const FEATURE_EFFECT_KINDS = [
   "spell_dc_bonus",
   "spell_save_advantage",
   "weapon_rider",
+  // Asked at the roll (src/lib/srd/situational-bonus.ts).
+  "situational",
 ] as const;
 
 // Whose feature it is, so a workshop copy of a published class or species
@@ -37,7 +39,11 @@ export const FEATURE_EFFECT_KINDS = [
 // with an AC bonus is not every published dwarf's at the table. `ref` is
 // what the sheet holds it by: a class's id, a subclass's name key, a
 // species' or a background's "homebrew:<entry id>".
-export type EffectOwner = { kind: "feat" } | { kind: "class" | "subclass" | "race" | "background"; ref: string };
+// A workshop option pool's option (src/lib/srd/workshop-pools.ts) is held by
+// its pick on the sheet, whoever taught it: `ref` is the pool's entry id.
+// An enhancement laid on the body (src/lib/homebrew/enhancement-data.ts) is
+// held as a feature of its name, as a pool's pick is.
+export type EffectOwner = { kind: "feat" } | { kind: "mark" } | { kind: "class" | "subclass" | "race" | "background" | "pool"; ref: string };
 export type FeatureEffectEntry = { owner: EffectOwner; effects: MagicItemEffect[] };
 // By the feature's name key (textKey).
 export type FeatureEffectTable = ReadonlyMap<string, readonly FeatureEffectEntry[]>;
@@ -63,6 +69,9 @@ export type EffectHolder = {
 function ownerHeld(owner: EffectOwner, holder: EffectHolder, asFeat: boolean): boolean {
   if (owner.kind === "feat") {
     return asFeat;
+  }
+  if (owner.kind === "pool" || owner.kind === "mark") {
+    return !asFeat;
   }
   if (owner.kind === "class") {
     return holder.class === owner.ref || (holder.classes ?? []).some((entry) => entry.id === owner.ref);
@@ -99,6 +108,11 @@ export function heldEntries<T extends { owner: EffectOwner }>(
   if (!asFeat && bare && bare !== key) take(bare, table.get(bare), true);
   return out;
 }
+
+// The key a workshop species' own speeds are kept under (src/lib/homebrew/
+// species-speeds.ts): no feature's name keys to it, and every one of the
+// species' people holds them, whatever their traits are called.
+export const SPECIES_SPEED_KEY = "\u0000species speeds";
 
 // ---- the table's workshop features with effects ----
 
@@ -141,6 +155,12 @@ export function heldFeatureEffects(holder: EffectHolder): Array<{ name: string; 
         seen.add(mark);
         out.push({ name, effects: entry.effects });
       }
+    }
+  }
+  // The species' own speeds, held by its people with no feature to name.
+  for (const entry of table.get(SPECIES_SPEED_KEY) ?? []) {
+    if (entry.owner.kind === "race" && entry.owner.ref === holder.race) {
+      out.push({ name: "Species speed", effects: entry.effects });
     }
   }
   return out;

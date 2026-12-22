@@ -11,14 +11,20 @@
 // directive, so their prompts are unchanged.
 
 import { TABLE_LANGUAGE_NAMES, type TableLanguage } from "../schemas/game-settings-options.ts";
+import { tableReadsMetres } from "../i18n/distance.ts";
 
 export function languageDirective(language: TableLanguage): string {
   if (language === "english") {
     return "";
   }
   const name = TABLE_LANGUAGE_NAMES[language].english;
-  return `TABLE LANGUAGE: The players read ${name}. Write everything they will read in ${name}: narration, dialogue, and any new text you put in a tool argument or a reply field (a name you invent, a summary, a reason, a note). Never translate what the game matches exactly: names it already knows (characters, spells, items, conditions, creatures, skills), copied as the game writes them, or by their English rules name if it has not listed them yet; and every listed value and JSON key, written exactly as listed. If unsure whether the game matches a name, use English. In narration, call things by their ${name} names.`;
+  return `TABLE LANGUAGE: The players read ${name}. Write everything they will read in ${name}: narration, dialogue, and any new text you put in a tool argument or a reply field (a name you invent, a summary, a reason, a note). Never translate what the game matches exactly: names it already knows (characters, spells, items, conditions, creatures, skills), copied as the game writes them, or by their English rules name if it has not listed them yet; and every listed value and JSON key, written exactly as listed. If unsure whether the game matches a name, use English. In narration, call things by their ${name} names.${tableReadsMetres(language) ? ` ${METRES}` : ""}`;
 }
+
+// A table whose rulebook counts in metres hears them (issue 1493): the
+// translated SRDs' 1.5 m to each 5 ft. The engine, the map and every tool
+// keep feet, so the model converts only what it says to the table.
+const METRES = "Say distances in metres, as this language's rulebook does: 1.5 m for every 5 feet (30 ft is 9 m, 60 ft is 18 m). Every tool argument, GAME STATE and the map stay in feet: send feet to the tools, and turn what they tell you into metres only in what you write for the table.";
 
 // A prose call's system prompt with the directive appended: unchanged for an
 // English table.

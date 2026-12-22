@@ -126,7 +126,7 @@ function SidePanelInner({
       {/* The rail sits on the outer edge, away from the chat, so the eye
           reads chat, context, then the switch between contexts. It scrolls
           on a short window rather than clipping the last tabs. */}
-      <div className="cine-rail hidden w-[4.75rem] shrink-0 flex-col items-stretch gap-1 overflow-y-auto border-l border-amber-500/15 bg-gradient-to-b from-stone-950/60 to-transparent px-1 py-2 [scrollbar-width:none] lg:flex">
+      <div className="cine-rail hidden w-[4.75rem] shrink-0 flex-col items-stretch gap-1 overflow-y-auto overflow-x-hidden overscroll-y-contain border-l border-amber-500/15 bg-gradient-to-b from-stone-950/60 to-transparent px-1 py-2 [scrollbar-width:none] lg:flex">
         {layout?.canWiden ? (
           <Tooltip content={wide ? t("Narrow the panel") : t("Widen the panel")} side="left">
             <button

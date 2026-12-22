@@ -1,4 +1,5 @@
 import { studiedRecords } from "@/lib/srd/studied-books";
+import { actionDoorRefusal } from "@/lib/dm/feature-action-doors";
 import { componentWorthFor } from "@/lib/dm/component-worth";
 import { ABILITIES } from "@/lib/schemas/abilities";
 import { markPaidOption } from "@/lib/dm/mt-srd-metamagic";
@@ -41,6 +42,7 @@ import { capacityProblem } from "@/lib/dm/load-rules";
 import {
   addCopper,
   coinMove,
+  otherCoinCounted,
   COPPER_PER_GOLD,
   formatPrice,
   formatPurse,
@@ -129,7 +131,7 @@ import { subclassSpellsFor } from "@/lib/srd/features";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { badArguments, invalidArguments, toolError, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { worthProblem } from "@/lib/dm/trade-value";
-import { findCarriedItem, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
+import { coinGrantProblem, findCarriedItem, notCarried, sentItemTags, srdNameFor } from "@/lib/dm/item-logic";
 import { lightCarriedLight } from "@/lib/dm/light-timers";
 import { isTableGearName } from "@/lib/db/homebrew";
 import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
@@ -651,6 +653,23 @@ export function castBarred(
   return typeof check.error === "string" ? toolError(check) : null;
 }
 
+// A whole-gold delta whose reason counts the same number in another coin is
+// that coin's amount, asked for again in the codes (currency.ts
+// otherCoinCounted): for the call, and for the offer made of it under
+// inventory approvals (offerArgsRefusal below).
+function goldInAnotherCoin(args: { delta?: unknown; coins?: unknown; reason?: unknown }, undone: string): ToolError | null {
+  const move = coinMove(args.delta, args.coins);
+  const amount = Math.abs(Number(args.delta) || 0);
+  const coin = String(args.coins ?? "").trim() || "problem" in move ? null : otherCoinCounted(args.reason, amount);
+  if (!coin || "problem" in move) {
+    return null;
+  }
+  return {
+    error: `modify_gold: delta counts whole gold pieces, but the reason counts ${amount} ${coin}. Send the amount as coins in their code instead, like "${move.copper < 0 ? "-" : "+"}${amount} ${coin}", or name the gold in the reason. ${undone}`,
+    retry: true,
+  };
+}
+
 // What applyDmMutation would refuse in a call stored to run later, before any
 // sheet is read: an offer under inventoryApprovals is replayed through it on
 // approval, and one made from arguments it refuses could never be accepted.
@@ -664,9 +683,18 @@ export function offerArgsRefusal(campaign: Campaign, toolName: string, input: un
     return invalidArguments("Invalid arguments. No offer was made.", parsed.error, input);
   }
   const args = parsed.data;
+  // A gold delta counted in another coin: offered, the player was shown
+  // "Give 3 gp" for three copper, and accepting it was refused.
+  if (toolName === "modify_gold") {
+    return goldInAnotherCoin(args, "No offer was made.");
+  }
   const name = (args.item ?? "").trim().slice(0, 80);
   if (!name || !(toolName === "grant_item" || (toolName === "purchase" && args.action === "buy"))) {
     return null;
+  }
+  const coin = toolName === "grant_item" ? coinGrantProblem(name, args.srdName, toolName) : null;
+  if (coin) {
+    return coin;
   }
   const listed = srdNameFor(args.srdName, toolName, name);
   if ("error" in listed) {
@@ -795,6 +823,21 @@ function dmMutation(
       ((args.item ?? "").trim() ? quantityProblem(args.qty, "party_award") : null);
     if (bounds) {
       return { result: bounds };
+    }
+    // A purse whose reason counts it in another coin, in all or for each of
+    // them, is that coin's (modify_gold's own check below, currency.ts
+    // otherCoinCounted): "gold: 3, the party finds 3 Kupfermünzen" paid
+    // three gold. Judged here, before the experience is handed out, and
+    // sent to modify_gold, since this call's purse is whole gold only.
+    const purse = Math.abs(args.gold ?? 0);
+    const counted = [purse, Math.trunc(purse / targets.length)].map((count) => ({ count, coin: otherCoinCounted(args.reason, count) })).find((entry) => entry.coin);
+    if (counted) {
+      return {
+        result: {
+          error: `party_award: gold counts whole gold pieces, but the reason counts ${counted.count} ${counted.coin}. Send that coin with modify_gold and coins in their code, like "${(args.gold ?? 0) < 0 ? "-" : "+"}${counted.count} ${counted.coin}", to each character who takes it, and send party_award again without gold for the rest; or name the gold in the reason. Nothing changed.`,
+          retry: true,
+        },
+      };
     }
     const awarded: string[] = [];
     // What a share's own call refused (a purse cap, a pack past capacity):
@@ -1014,12 +1057,17 @@ function dmMutation(
       let amount = args.amount ?? 0;
       let healNote: string | null = null;
       const healSpell = (args.spell ?? "").trim();
+      // Whose healing it is, kept on the record for the healer's Tallies
+      // (src/lib/tallies-logic.ts): the spell's caster, or the healer named
+      // for healing that is no spell. Plain healing nobody gave names nobody.
+      let healerId: string | null = args.casterId ? (resolve(args.casterId)?.id ?? null) : null;
       if (healSpell) {
         const named = args.casterId ? resolve(args.casterId) : null;
         if (args.casterId && !named) {
           return { result: unknownSheetRef("casterId", args.casterId, sheets) };
         }
         const caster = named ?? sheet;
+        healerId = caster.id;
         // Everything a healing spell asks is asked before the slot is spent
         // (src/lib/dm/heal-spell.ts): its healing can be derived, the target
         // is in reach, the dead are reached only by a revival spell inside
@@ -1123,7 +1171,7 @@ function dmMutation(
         const beast = healMath(shape.beastHp, shape.beastMaxHp, Math.min(amount, 200));
         const patch: FullPatchSheetInput = { wildShape: { ...shape, beastHp: beast.currentHp } };
         patchSheet(target.id, patch);
-        audit(campaign, turnId, target, "heal", { amount, form: shape.form, beastHp: beast.currentHp }, reason, patch);
+        audit(campaign, turnId, target, "heal", { amount, restored: beast.currentHp - shape.beastHp, form: shape.form, beastHp: beast.currentHp, ...(healerId ? { by: healerId } : {}) }, reason, patch);
         publishSheet(campaign, target.id);
         return {
           result: {
@@ -1147,7 +1195,7 @@ function dmMutation(
       // A regained hit point ends a caltrops wound in patchSheet itself
       // (condition-logic.ts endedByRegain), whichever path healed.
       patchSheet(target.id, { currentHp: math.currentHp });
-      audit(campaign, turnId, target, "heal", { amount, newHp: math.currentHp }, reason, {
+      audit(campaign, turnId, target, "heal", { amount, restored, newHp: math.currentHp, ...(healerId ? { by: healerId } : {}) }, reason, {
         currentHp: math.currentHp,
       });
       publishSheet(campaign, target.id);
@@ -1195,6 +1243,10 @@ function dmMutation(
     case "modify_gold": {
       // Coins sent and unread are asked for again, never taken as the delta.
       const move = coinMove(args.delta, args.coins);
+      const otherCoin = goldInAnotherCoin(args, "Nothing changed.");
+      if (otherCoin) {
+        return { result: otherCoin };
+      }
       if ("problem" in move) {
         return { result: { error: `modify_gold: ${move.problem}. Nothing changed.`, retry: true } };
       }
@@ -1251,6 +1303,10 @@ function dmMutation(
       const badQty = quantityProblem(args.qty, "grant_item");
       if (badQty) {
         return { result: badQty };
+      }
+      const coin = coinGrantProblem(name, args.srdName, "grant_item");
+      if (coin) {
+        return { result: coin };
       }
       const listed = srdNameFor(args.srdName, "grant_item", name);
       if ("error" in listed) {
@@ -1535,6 +1591,12 @@ function dmMutation(
       const resourceName = (args.resource ?? "").trim();
       if (!resourceName) {
         return { result: { error: "use_resource needs a resource name.", retry: true } };
+      }
+      // A workshop feature's action, or the uses its actions spend: played
+      // through the spell tools (src/lib/dm/feature-action-doors.ts).
+      const actionDoor = actionDoorRefusal(sheet, resourceName);
+      if (actionDoor) {
+        return { result: actionDoor };
       }
       const target = args.targetCharacterId ? resolve(args.targetCharacterId) : sheet;
       if (!target) {

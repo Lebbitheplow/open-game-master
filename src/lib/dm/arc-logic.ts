@@ -1899,6 +1899,7 @@ function cloneArc(arc: StoryArc): StoryArc {
       ...worldArc,
       rungs: [...worldArc.rungs],
       consequences: [...worldArc.consequences],
+      places: worldArc.places.map((effect) => ({ ...effect })),
     })),
     actRecaps: arc.actRecaps.map((recap) => ({ ...recap })),
   };
@@ -2073,6 +2074,18 @@ function appendEvents(arc: StoryArc, raws: Array<Omit<ArcEvent, "id" | "status">
     added += 1;
   }
   return added;
+}
+
+// Planned moments the engine itself raises mid-campaign (a progress clock
+// that filled, src/lib/dm/story-progress.ts), joining the arc the table is
+// playing with the arc's own caps and its one-of-each-name rule.
+export function addPlannedEvents(arc: StoryArc, events: Array<Omit<ArcEvent, "id" | "status">>): { arc: StoryArc; added: number } {
+  const next = cloneArc(arc);
+  const added = appendEvents(next, events.map((event) => ({ ...event, name: str(event.name, 80), detail: str(event.detail, 300), trigger: str(event.trigger, 200) })));
+  if (added) {
+    next.updatedAt = new Date().toISOString();
+  }
+  return { arc: added ? next : arc, added };
 }
 
 // Appends a whole new act when the party has played past the current one.

@@ -58,7 +58,7 @@ export function LightDial({
           min={LIGHT_LIMITS.minRadius}
           max={LIGHT_LIMITS.maxRadius}
           value={value[side]}
-          readout={`${value[side] * TILE_FEET}ft`}
+          readout={t("{feet} ft", { feet: value[side] * TILE_FEET })}
           onChange={(radius) => {
             const light = { ...value, [side]: radius };
             // The dim ring can never sit inside the bright one.
@@ -402,6 +402,7 @@ export function DropDepthControl({
         label={t("Drop depth")}
         size="sm"
         suffix={t("ft")}
+        distance
         className="w-full"
       />
       <FinePrint>{t("Anyone who falls into the chasm takes {dice} and leaves the fight.", { dice: fallingDamageDice(feet) })}</FinePrint>

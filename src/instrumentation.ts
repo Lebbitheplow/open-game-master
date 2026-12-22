@@ -75,6 +75,16 @@ export async function register() {
         console.error("[dm] could not recover what the restart interrupted", error);
       }
 
+      // Session recaps go to a campaign's Discord channel when they are
+      // written, and a post Discord asked to wait for is tried again
+      // (src/lib/discord/recap-post.ts). A failure must not stop the server.
+      try {
+        const { ensureDiscordRecapPosts } = await import("@/lib/discord/recap-post");
+        ensureDiscordRecapPosts();
+      } catch (error) {
+        console.error("[discord] could not listen for session recaps", error);
+      }
+
       // Tables waiting for everyone lost their timers with the process
       // (src/lib/dm/table-wait.ts). The loop is loaded first so a deadline
       // that passed while the server was down can wake the DM.
@@ -95,10 +105,6 @@ export async function register() {
       } catch (error) {
         console.error("[harness] could not sweep old run folders", error);
       }
-
-      // Event loop delay for the admin's metrics (src/lib/metrics.ts).
-      const { startProcessMetrics } = await import("@/lib/metrics");
-      startProcessMetrics();
 
       // Player decision webhooks, when the operator allowed receiver origins
       // in the environment or Admin > Player agents (src/lib/agents/webhooks.ts;

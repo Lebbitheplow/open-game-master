@@ -211,7 +211,7 @@ function scrubCopy(file: string, encrypted: boolean): WorldCounts {
     db.pragma("journal_mode = DELETE");
     db.pragma("foreign_keys = ON");
     db.transaction(() => {
-      for (const table of ["sessions", "player_webhooks", "agent_grants", "account_invites"]) {
+      for (const table of ["sessions", "player_webhooks", "agent_oauth_tokens", "agent_oauth_grants", "agent_oauth_clients", "agent_grants", "account_invites"]) {
         if (hasTable(db, table)) db.exec(`DELETE FROM "${table}"`);
       }
       scrubJsonColumn(db, "app_settings", "key", "value_json");
@@ -220,8 +220,11 @@ function scrubCopy(file: string, encrypted: boolean): WorldCounts {
       scrubJsonColumn(db, "campaigns", "id", "game_settings_json");
       // A campaign's Discord webhook is a password to its channel
       // (src/lib/db/discord.ts): a world handed on does not post there. The
-      // copy is of this server's own database, so the column is there.
+      // copy is of this server's own database, so the column is there. Its
+      // recap posts go with it: one waiting to be tried again would have no
+      // channel to go to.
       db.prepare(`UPDATE campaigns SET discord_json = ''`).run();
+      if (hasTable(db, "session_discord_posts")) db.exec(`DELETE FROM session_discord_posts`);
     })();
     if (db.encrypted && encrypted) db.pragma("rekey=''");
     if (!integrityOk(db)) throw new WorldArchiveError("The database copy failed its integrity check.", 500);

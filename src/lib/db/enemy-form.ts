@@ -49,3 +49,15 @@ export function restoreOwnForm(enemyId: string, own: EnemyOwnForm) {
     enemyId,
   );
 }
+
+// The block a phase leaves (src/lib/bestiary/phase-logic.ts): its armor
+// class and maximum hit points with it. The current hit points are the
+// damage path's to write, after this (enemy-damage.ts), so a fresh pool and
+// the blow's own number go through the one write that ends conditions on a
+// regain.
+export function writeEnemyPhase(enemyId: string, stats: EnemyStats, maxHp: number) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET stat_json = ?, ac = ?, max_hp = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify(stats), stats.ac, maxHp, nowIso(), enemyId);
+}

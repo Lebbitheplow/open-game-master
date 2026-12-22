@@ -108,7 +108,7 @@ function TrapBlock({ block, put }: { block: Mech; put: (patch: Mech) => void }) 
         {block.attackBonus !== undefined ? (
           <NumberField label={t("Missiles")} value={num(block.volley, 0) || ""} min={1} max={20} onChange={(value) => put({ volley: optional(value) })} hint={t("Each attacks a creature caught, at random. Empty: one at each. Poison Darts looses 4.")} />
         ) : null}
-        <NumberField label={t("Fall (ft)")} value={num(block.fallFeet, 0) || ""} min={0} max={500} step={5} onChange={(value) => put({ fallFeet: optional(value) || undefined })} />
+        <NumberField distance label={t("Fall (ft)")} value={num(block.fallFeet, 0) || ""} min={0} max={500} step={5} onChange={(value) => put({ fallFeet: optional(value) || undefined })} />
         <DamageParts title={t("Damage nobody saves against")} parts={Array.isArray(block.hit) ? (block.hit as Mech[]) : []} onChange={(hit) => put({ hit: hit.length ? hit : undefined })} />
         <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(save.ability ?? "")} options={[{ value: "", label: t("none", { context: "workshop.homebrew.hazard.none" }) }, ...ABILITIES]} onChange={(ability) => {
             const out = ability ? { patch: { save: { ability, dc: num(save.dc, 13), halfOnSave: save.halfOnSave !== false } } } : trapWithoutSave(block);

@@ -118,6 +118,22 @@ export function prepareResourceCharge(
   if (action === "none") {
     return FREE;
   }
+  // Entering a rage marks the turn, so what answers "when you enter your
+  // rage" (Call the Hunt) finds it on record (trigger-table.ts own_rage_entered).
+  const raging = def.effect.kind === "condition" && def.effect.condition === RAGING;
+  return turnPartCharge(campaign, encounter, sheet, def.displayName, action, { replacesAttack: def.replacesAttack, raging });
+}
+
+// The action or bonus action a use takes, held against the live budget and
+// written on commit.
+function turnPartCharge(
+  campaign: Campaign,
+  encounter: NonNullable<ReturnType<typeof getActiveEncounter>>,
+  sheet: CharacterSheet,
+  label: string,
+  action: "action" | "bonus",
+  options: { replacesAttack?: boolean; raging?: boolean } = {},
+): ResourceCharge {
   const budget = budgetFor(
     encounter,
     sheet.id,
@@ -129,19 +145,16 @@ export function prepareResourceCharge(
   }
   // One attack of the Attack action, not the whole action (Breath of the
   // Dragon): a monk with Extra Attack still has the other swing.
-  const spent = def.replacesAttack && action === "action" ? spendAttack(budget, sheet.name) : spendAction(budget, action, def.displayName, sheet.name);
+  const spent = options.replacesAttack && action === "action" ? spendAttack(budget, sheet.name) : spendAction(budget, action, label, sheet.name);
   if (!spent.ok) {
     return toolError(spent);
   }
-  // Entering a rage marks the turn, so what answers "when you enter your
-  // rage" (Call the Hunt) finds it on record (trigger-table.ts own_rage_entered).
-  const raging = def.effect.kind === "condition" && def.effect.condition === RAGING;
   return {
     commit: () => {
       // Read again: the spend itself may have written to the encounter.
       const live = getActiveEncounter(campaign.id);
       if (live) {
-        storeBudget(live, raging && !spent.budget.oncePerTurn.includes(RAGE_ENTERED) ? { ...spent.budget, oncePerTurn: [...spent.budget.oncePerTurn, RAGE_ENTERED] } : spent.budget);
+        storeBudget(live, options.raging && !spent.budget.oncePerTurn.includes(RAGE_ENTERED) ? { ...spent.budget, oncePerTurn: [...spent.budget.oncePerTurn, RAGE_ENTERED] } : spent.budget);
       }
       return {
         cost: action === "bonus" ? "their bonus action" : "their action",
@@ -149,6 +162,34 @@ export function prepareResourceCharge(
       };
     },
   };
+}
+
+// What a workshop feature's action costs of the turn
+// (src/lib/dm/feature-action-cast.ts): the gates a counter's use meets, for
+// an action with no counter of its own. A reaction is use_reaction's to
+// spend, which plays the action's trigger.
+export function prepareActionCharge(campaign: Campaign, sheet: CharacterSheet, label: string, action: "action" | "bonus" | "none"): ResourceCharge {
+  const encounter = getActiveEncounter(campaign.id);
+  if (!encounter || (encounter.kind ?? "fight") !== "fight") {
+    return FREE;
+  }
+  const kind = action === "none" ? "free" : action;
+  const readied = kind === "action" ? readiedReleaseFor(sheet, encounter, "feature") : null;
+  if (readied && "error" in readied) {
+    return toolError(readied);
+  }
+  if (readied) {
+    return { commit: () => readied.release() };
+  }
+  const able = canAct({ sheet, encounter, kind });
+  if (!able.ok) {
+    return toolError(able);
+  }
+  const heldOff = heldTurnRefusal(encounter, sheet);
+  if (heldOff) {
+    return heldOff;
+  }
+  return action === "none" ? FREE : turnPartCharge(campaign, encounter, sheet, label, action);
 }
 
 // A use that moves the turn's next spell to the bonus action (issue 233):

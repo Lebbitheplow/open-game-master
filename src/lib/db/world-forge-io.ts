@@ -641,8 +641,11 @@ export function applyForge(campaignId: string, input: { entities: unknown; links
       continue;
     }
     const aliases = Array.isArray(row.aliases) ? row.aliases.map((alias) => text(alias, 80)).filter(Boolean) : [];
-    writeRecord(campaignId, created.ref, { aliases });
-    doc.entries[created.ref] = nextEntry(doc, created.ref, { typeId: type.id, article: short ? summary : "", hiddenTruth: text(row.hiddenTruth, 1_000), aliases });
+    // Tags land where the entry keeps them: its own row (a lore entry, a
+    // faction) or the world doc (a person, a place).
+    const tags = Array.isArray(row.tags) ? row.tags.map((tag) => text(tag, 40)).filter(Boolean) : [];
+    writeRecord(campaignId, created.ref, { aliases, ...(tags.length ? { tags } : {}) });
+    doc.entries[created.ref] = nextEntry(doc, created.ref, { typeId: type.id, article: short ? summary : "", hiddenTruth: text(row.hiddenTruth, 1_000), aliases, ...(tags.length ? { tags } : {}) });
     if (key) refs.set(key, created.ref);
     names.set(created.ref, name);
     made.push({ key, name, ref: created.ref });

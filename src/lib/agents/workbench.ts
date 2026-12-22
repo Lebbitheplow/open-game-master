@@ -15,7 +15,7 @@
 import { listAssignmentsForCharacter } from "@/lib/db/characters";
 import { WORLD_LORE_CATEGORIES, type WorldLoreCategory } from "@/lib/dm/world-lore-logic";
 import { harnessMcpUrl } from "@/lib/harness/bridge";
-import { grantSessionToken, grantUser, type AgentScope, type ConnectionGrant } from "@/lib/agents/grants";
+import { grantSessionToken, grantUser, type ConnectionGrant } from "@/lib/agents/grants";
 import type { McpToolDefinition } from "@/lib/harness/types";
 import { createHash } from "node:crypto";
 import {
@@ -33,8 +33,12 @@ import { isWebhookTool, WEBHOOK_GUARD_PROPS, webhookToolCall, webhookTools } fro
 import { ASK_SCOPES, ASK_VISIBILITIES, QUESTION_MAX_CHARS } from "@/lib/dm/ask-logic";
 import { APPROACH_CHOICES, SECRET_KINDS, SECRET_SKILLS } from "@/lib/dm/pact-logic";
 import { DICE_KINDS, DICE_ROLLERS } from "@/lib/dice-script-logic";
-
-const ID = /^[A-Za-z0-9_-]{1,64}$/;
+import { ADJUDICATION_NAMES } from "@/lib/dm/invoke-catalog";
+import { askedNames, CATALOG_CATEGORIES, CATALOG_NAMES_MAX, catalogForAgent } from "@/lib/agents/dm-catalog-logic";
+import { tableSheetsForAgent } from "@/lib/agents/table-sheets";
+import { finishCallReceipt, releaseCallReceipt, REQUEST_ID, reserveCallReceipt } from "@/lib/agents/call-receipts";
+import { ID, pick, requestIdProp, seg, without, type Args, type WorkbenchTool } from "@/lib/agents/workbench-kit";
+import { AUTHORING_TOOLS } from "@/lib/agents/authoring-tools";
 
 // An object argument declares the fields its route's zod schema reads, so a
 // connecting agent is told them and a client that converts MCP tools for a
@@ -48,56 +52,7 @@ const ID = /^[A-Za-z0-9_-]{1,64}$/;
 const ABILITY_IDS = ["str", "dex", "con", "int", "wis", "cha"];
 const OPEN_OBJECT = { type: "object", additionalProperties: true } as const;
 
-type Args = Record<string, unknown>;
-
-type ToolMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | ((args: Args) => "GET" | "POST" | "PUT" | "PATCH" | "DELETE");
-
-type WorkbenchTool = {
-  name: string;
-  scope: AgentScope;
-  description: string;
-  properties: Record<string, unknown>;
-  required?: string[];
-  // Extra body fields are passed through to the route, which validates them.
-  open?: boolean;
-  // A function here lets one tool cover related verbs (create/patch/delete).
-  method: ToolMethod;
-  path: (args: Args) => string;
-  body?: (args: Args) => unknown;
-  // Guard evaluated before the call, e.g. an explicit confirm.
-  check?: (args: Args) => string | null;
-  // Reshapes a successful answer for an agent, under the result cap
-  // (src/lib/agents/agent-results.ts). Others are only bounded.
-  shape?: (text: string, args: Args) => string;
-};
-
 const campaignIdProp = { campaignId: { type: "string", description: "The campaign's id (from odm_list_campaigns)." } };
-
-function pick(args: Args, keys: string[]): Args {
-  const out: Args = {};
-  for (const key of keys) {
-    if (args[key] !== undefined) {
-      out[key] = args[key];
-    }
-  }
-  return out;
-}
-
-function without(args: Args, keys: string[]): Args {
-  const out: Args = { ...args };
-  for (const key of keys) {
-    delete out[key];
-  }
-  return out;
-}
-
-function seg(value: unknown): string {
-  const text = String(value ?? "");
-  if (!ID.test(text)) {
-    throw new Error("That id is not valid.");
-  }
-  return encodeURIComponent(text);
-}
 
 const needConfirm = (args: Args) => (args.confirm === true ? null : "This cannot be undone. Call again with confirm: true.");
 
@@ -114,7 +69,7 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
   {
     name: "odm_get_campaign",
     scope: "read",
-    description: "The live table, current to the newest message: call this first to see what is happening now and what you may do. Read one campaign as you see it at the table (secrets only if you hold the GM seat or steer the story). First the state that decides what you may do now: safety pause, table break, GM status, floor, your caps, pending rolls, encounter, disputes; then the party (with campaign.party.backstory, the table's shared party backstory, which may be empty), then the newest messages that fit, then recent rolls, notes and chapters. history.olderBefore pages back with odm_get_messages. Whispers the GM sent you alone are not here: odm_get_whispers reads them. To read less: view 'status' (may I act, and the newest message), 'recent' (status and the newest messages), 'sheet' (status and your sheets whole) or 'encounter' (status and the fight); sinceSeq returns only messages after a seq you have read (latestSeq from your last read), in the slimmer status shape (no rolls, notes, chapters or campaign details); maxChars caps the reply. Every view keeps the state that decides whether you may act.",
+    description: "The live table, current to the newest message: call this first to see what is happening now and what you may do. Read one campaign as you see it at the table (secrets only if you hold the GM seat or steer the story). First the state that decides what you may do now: safety pause, table break, GM status, floor, your caps, pending rolls, encounter, disputes; then the party (with campaign.party.backstory, the table's shared party backstory, which may be empty; your own sheets whole and the others summarized, which odm_get_table_sheets reads whole), then the newest messages that fit, then recent rolls, notes and chapters. history.olderBefore pages back with odm_get_messages. Whispers the GM sent you alone are not here: odm_get_whispers reads them. To read less: view 'status' (may I act, and the newest message), 'recent' (status and the newest messages), 'sheet' (status and your sheets whole) or 'encounter' (status and the fight); sinceSeq returns only messages after a seq you have read (latestSeq from your last read), in the slimmer status shape (no rolls, notes, chapters or campaign details); maxChars caps the reply. Every view keeps the state that decides whether you may act.",
     properties: {
       ...campaignIdProp,
       view: { type: "string", enum: [...CAMPAIGN_VIEWS], description: "How much to read (default full)." },
@@ -164,6 +119,20 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
     required: ["campaignId"],
     method: "GET",
     path: (a) => `/api/campaigns/${seg(a.campaignId)}/sheet`,
+  },
+  {
+    name: "odm_get_table_sheets",
+    scope: "read",
+    description: "Read the sheets at a table whole, every character's or one by sheetId, as the party panel shows them to you: scores, saves, skills, gear, features, spells and slots, resources, conditions and active effects, with derived holding the numbers the sheet shows (ability modifiers, save and skill bonuses, proficiency bonus, initiative, passives, spell DC). A player's private notes come only to its owner and the GM seat. sheetId is sheets[].id in odm_get_campaign, the id the rules engine's characterId fields take. odm_get_character reads your library instead.",
+    properties: {
+      ...campaignIdProp,
+      sheetId: { type: "string", description: "One sheet's id; leave out for every sheet at the table." },
+    },
+    required: ["campaignId"],
+    method: "GET",
+    path: (a) => `/api/campaigns/${seg(a.campaignId)}`,
+    check: (a) => (a.sheetId === undefined || (typeof a.sheetId === "string" && ID.test(a.sheetId)) ? null : "That sheetId is not valid."),
+    shape: (text, a) => tableSheetsForAgent(text, String(a.campaignId), typeof a.sheetId === "string" ? a.sheetId : undefined),
   },
   {
     name: "odm_level_up_options",
@@ -702,18 +671,37 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
   {
     name: "odm_dm_catalog",
     scope: "dm",
-    description: "List the rules-engine actions the Game Master can take (only in a campaign where you hold the GM seat).",
-    properties: campaignIdProp,
+    description: `The rules-engine actions the Game Master can take (only in a campaign where you hold the GM seat). With no name, an index of every action (name, label, one line each), or one category's; with name, or names (up to ${CATALOG_NAMES_MAX}), those actions' fields whole: each field's kind, whether it is required, its options and what the server does with it. Read an action's fields before its first odm_dm_invoke. Checks, saves, attacks and damage a character rolls are request_roll.`,
+    properties: {
+      ...campaignIdProp,
+      category: { type: "string", enum: [...CATALOG_CATEGORIES], description: "Only this category's actions in the index." },
+      name: { type: "string", description: "One action's name, for its fields." },
+      names: { type: "array", items: { type: "string" }, maxItems: CATALOG_NAMES_MAX, description: "Several actions' names, for their fields." },
+    },
     required: ["campaignId"],
     method: "GET",
     path: (a) => `/api/campaigns/${seg(a.campaignId)}/dm/invoke`,
+    check: (a) => {
+      const names = askedNames(a);
+      if (names.length > CATALOG_NAMES_MAX) {
+        return `Ask for at most ${CATALOG_NAMES_MAX} actions at a time.`;
+      }
+      const unknown = names.filter((name) => !ADJUDICATION_NAMES.includes(name));
+      return unknown.length ? `No action named ${unknown.join(", ")}. Call odm_dm_catalog with no name for the list of every action.` : null;
+    },
+    shape: (text, a) =>
+      catalogForAgent(text, {
+        ...(typeof a.category === "string" ? { category: a.category } : {}),
+        names: askedNames(a),
+      }),
   },
   {
     name: "odm_dm_invoke",
     scope: "dm",
-    description: "Take one rules-engine action as the Game Master (damage, conditions, encounters, rolls...). It runs on the AI storyteller's rails, not the console's: the same refusals and per-turn limits, until odm_dm_narrate ends your turn.",
-    properties: { ...campaignIdProp, name: { type: "string" }, args: OPEN_OBJECT },
+    description: "Take one rules-engine action as the Game Master (damage, conditions, encounters, rolls...): name is the action's name and args its fields, as odm_dm_catalog with that name lists them. It runs on the AI storyteller's rails, not the console's: the same refusals and per-turn limits, until odm_dm_narrate ends your turn.",
+    properties: { ...campaignIdProp, ...requestIdProp, name: { type: "string" }, args: OPEN_OBJECT },
     required: ["campaignId", "name"],
+    receipt: true,
     method: "POST",
     path: (a) => `/api/campaigns/${seg(a.campaignId)}/dm/invoke`,
     body: (a) => ({ name: a.name, args: a.args ?? {} }),
@@ -724,6 +712,7 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
     description: "Post narration to the table as the Game Master. It ends your turn; prose that contradicts what the engine resolved is refused with what to fix.",
     properties: {
       ...campaignIdProp,
+      ...requestIdProp,
       content: { type: "string", maxLength: 8000 },
       speaker: {
         type: "object",
@@ -732,10 +721,14 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
       },
     },
     required: ["campaignId", "content"],
+    receipt: true,
     method: "POST",
     path: (a) => `/api/campaigns/${seg(a.campaignId)}/dm/narrate`,
     body: (a) => pick(a, ["content", "speaker"]),
   },
+  // workshop authoring (src/lib/agents/authoring-tools.ts): a GM's own AI
+  // client drafting into the workshops they own, through the editors' routes
+  ...AUTHORING_TOOLS,
 ];
 
 const WHOAMI: McpToolDefinition = {
@@ -825,7 +818,7 @@ export async function workbenchCall(grant: ConnectionGrant, name: string, args: 
   ) {
     return { text: "This connection is limited to one campaign, and that character is not in it.", isError: true };
   }
-  const refusal = tool.check?.(args);
+  const refusal = tool.check?.(args) ?? tool.guard?.(grant, args);
   if (refusal) {
     return { text: refusal, isError: true, campaignId };
   }
@@ -835,7 +828,7 @@ export async function workbenchCall(grant: ConnectionGrant, name: string, args: 
   } catch (error) {
     return { text: error instanceof Error ? error.message : "Bad arguments.", isError: true, campaignId };
   }
-  let body = tool.body?.(args);
+  let body = tool.body?.(args, grant);
   let guarded = false;
   // Table talk is not acting (the opportunities never count it as an
   // answer), so an out-of-character line keeps a reservation of its own and
@@ -856,6 +849,20 @@ export async function workbenchCall(grant: ConnectionGrant, name: string, args: 
       if (cached) return cached;
       guarded = true;
     } catch (error) { return { text: error instanceof Error ? error.message : "Submission refused.", isError: true, campaignId }; }
+  }
+  let receipt: string | null = null;
+  if (tool.receipt && args.requestId !== undefined) {
+    if (typeof args.requestId !== "string" || !REQUEST_ID.test(args.requestId)) {
+      return { text: "requestId takes 1 to 100 letters, digits or _ - . : characters.", isError: true, campaignId };
+    }
+    try {
+      const fingerprint = createHash("sha256").update(JSON.stringify([path, body])).digest("hex");
+      const kept = reserveCallReceipt(grant.id, args.requestId, name, fingerprint);
+      if (kept) return kept;
+      receipt = args.requestId;
+    } catch (error) {
+      return { text: error instanceof Error ? error.message : "Submission refused.", isError: true, campaignId };
+    }
   }
   let response: Response;
   try {
@@ -904,8 +911,18 @@ export async function workbenchCall(grant: ConnectionGrant, name: string, args: 
   // and keeps the fields that matter (src/lib/agents/agent-results.ts).
   text = response.ok && tool.shape ? tool.shape(text, args) : boundResultText(text);
   let result = !response.ok
-    ? { text: `HTTP ${response.status}: ${text || response.statusText}`, isError: true, campaignId }
+    ? { text: tool.refusal ? tool.refusal(response.status, text, args) : `HTTP ${response.status}: ${text || response.statusText}`, isError: true, campaignId }
     : { text: text || "{}", isError: false, campaignId };
+  if (receipt) {
+    // A refusal changed nothing, so the requestId is free for the corrected
+    // call; anything else is the answer a retry gets. A call whose reply
+    // never came back (the fetch above threw) keeps its requestId unknown.
+    if (response.status >= 400 && response.status < 500) {
+      releaseCallReceipt(grant.id, receipt);
+    } else {
+      finishCallReceipt(grant.id, receipt, result);
+    }
+  }
   if (guarded) {
     const subscriptionId = args.subscriptionId as string;
     const opportunityId = baseOpportunityId(args.opportunityId as string);

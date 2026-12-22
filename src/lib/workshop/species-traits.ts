@@ -1,4 +1,4 @@
-import { PLAIN_TRAIT_LINE, traitHeading } from "@/lib/content/mechanics";
+import { PLAIN_TRAIT_LINE, traitHeading, traitParagraphs } from "@/lib/content/mechanics";
 import { DAMAGE_TYPES } from "@/lib/dm/damage-logic";
 import { pcResistances } from "@/lib/dm/pc-defenses";
 import { byName, textKey } from "@/lib/language/text-logic";
@@ -14,25 +14,9 @@ import { climbsFrom, flyingSpeedOf, swimsFrom } from "@/lib/battlemap/types";
 
 export type PublishedTrait = { name: string; text: string; from: string[] };
 
-// A trait paragraph per name, out of a race's markdown: "**_Keen Senses._**
-// You have proficiency...", "***Brave.*** You have advantage..." and a
-// hand-typed "**Ember Blood.** You have resistance..." alike, each heading
-// read the way the table reads it (src/lib/content/mechanics.ts
-// traitHeading).
-export function traitParagraphs(markdown: string): Map<string, string> {
-  const out = new Map<string, string>();
-  let current: string | null = null;
-  for (const line of String(markdown ?? "").split("\n")) {
-    const head = traitHeading(line);
-    if (head) {
-      current = head.name;
-      out.set(current, head.rest);
-    } else if (current && line.trim()) {
-      out.set(current, `${out.get(current)} ${line.trim()}`.trim());
-    }
-  }
-  return out;
-}
+// A trait paragraph per name lives beside the heading it reads
+// (src/lib/content/mechanics.ts), where the sheet's trait card reads it too.
+export { traitParagraphs };
 
 // A paragraph whose name is marked some other way than the table reads a
 // trait ("**Breath Weapon** You...", "**Breath Weapon:**", "*Breath

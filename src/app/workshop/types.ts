@@ -12,7 +12,16 @@ export type WorkshopSummary = CampaignSummary & {
   // How much of each importable kind this workshop holds. Served by
   // /api/workshops so a picker never has to fetch per workshop.
   contents: Record<ImportKind, number>;
+  // Whether the reader owns it or co-authors it (src/lib/db/workshop-
+  // coauthors.ts), whose it is, and how many write in it beside the owner.
+  // Absent from a server older than co-authors: the reader owns it.
+  access?: "owner" | "coauthor";
+  ownerName?: string;
+  coauthors?: number;
 };
+
+// A co-author invite waiting on the reader's answer.
+export type WorkshopInviteSummary = { workshopId: string; title: string; ownerName: string; invitedAt: string };
 
 // What /api/import-sources hands the client: a workshop or a campaign this
 // user may copy prep out of. Kept here rather than imported from

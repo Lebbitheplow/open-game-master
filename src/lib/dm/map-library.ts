@@ -556,7 +556,7 @@ export function openSceneOnPreparedMap(
       refId: sheet.id,
       name: sheet.name,
       spot: spots.get(sheet.id) ?? fallback,
-      ...carriedLightFields(campaign.id, sheet),
+      ...carriedLightFields(campaign.id, sheet, map),
     })),
   );
   placeProps(map.id, campaign.id, prepared);

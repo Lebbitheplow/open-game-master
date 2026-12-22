@@ -133,10 +133,29 @@ function agentUserIds(campaignId: string): string[] {
 // window opened. Null when there is no narration to answer yet.
 function windowFor(campaignId: string): { since: number; openedAt: number } | null {
   const narration = getLatestDmMessage(campaignId);
-  if (!narration) {
-    return null;
-  }
   const readSeq = memory(campaignId).readSeq;
+  if (!narration) {
+    // No narration yet: the table's first turn halted (a backend timeout on
+    // the opening, play test 2026-12-20) and wrote only its notice. The
+    // first post is never held (isFirstAction), but every post after it was,
+    // with no window to gather in, so nothing ever fired and the table sat
+    // silent until Retry. The window opens after what the halted turn read,
+    // with its clock from the newest notice.
+    // What the turn read is kept in memory only. After a restart, or when the
+    // halted turn was a Retry (which re-enters its own turn and starts no new
+    // one), it is not known, and the window opens at the notice instead:
+    // counted from the start of the transcript, the post the halted turn had
+    // already read passed for a fresh answer, a second turn started by
+    // itself, and Retry was refused because the story had "moved on".
+    const notice = getDatabase()
+      .prepare(`SELECT seq, created_at AS createdAt FROM campaign_messages WHERE campaign_id = ? AND author_type = 'system' ORDER BY seq DESC LIMIT 1`)
+      .get(campaignId) as { seq: number; createdAt: string } | undefined;
+    if (!notice && readSeq === undefined) {
+      return null;
+    }
+    const noticedAt = notice ? new Date(notice.createdAt).getTime() : 0;
+    return { since: readSeq ?? notice?.seq ?? 0, openedAt: Number.isFinite(noticedAt) ? noticedAt : 0 };
+  }
   // A break taken since the narration spent none of the table's time: the
   // clock counts from the latest Resume when that came later.
   const resumed = Number((latestEventOfType(campaignId, ["table_resumed"])?.payload as { at?: unknown } | null)?.at);

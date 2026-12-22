@@ -7,6 +7,7 @@ import { rosterMonsters } from "@/lib/db/workshop-bundle-shelf";
 import { getCampaignById, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
 import { embedPendingLore, listLoreEntriesWithAttachments } from "@/lib/db/lore";
 import { getBeat, listBeats } from "@/lib/db/workshop-beats";
+import { arrivedSecrets, importStoryPrep } from "@/lib/db/story-import";
 import { compileBoard, summarizeCompile, type CompiledBoard } from "@/lib/workshop/board-compile";
 import {
   writeStoryboardColumns,
@@ -680,6 +681,15 @@ export function runContentImport(input: {
     counts.copied += columns.written;
     beatsAdded = columns.beatsAdded;
   }
+  // The board's clues and the clocks, once the quests and factions they
+  // point at are here (src/lib/db/story-import.ts).
+  counts.copied += importStoryPrep({
+    sourceId,
+    campaignId,
+    storyboard: Boolean(storyboard),
+    secrets: travelled ? arrivedSecrets(sourceId, campaignId) : undefined,
+    resolve: (kind, id) => main.resolve(kind, id) ?? shared?.resolve(kind, id) ?? null,
+  });
   const unresolved = unresolvedMonsters(campaignId);
   return {
     plan,

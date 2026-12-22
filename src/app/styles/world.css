@@ -1202,6 +1202,7 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
   padding: 8px 6px 4px;
   list-style: none;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
 }
 .cine-ribbon-order::-webkit-scrollbar { display: none; }
@@ -1316,6 +1317,8 @@ html[data-theme="light"] .ts-below .ts-ghost:hover { background: var(--color-sto
     flex: none;
     padding: 12px 0 12px 12px;
     overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior-y: contain;
     scrollbar-width: none;
   }
   .cine-party::-webkit-scrollbar { display: none; }
@@ -1690,6 +1693,7 @@ html[data-theme="light"] :is(.text-amber-300\/70, .text-amber-300\/80, .text-amb
 :is(.cine-board-frame, .board-fill, .board-dock) .board-tools {
   flex-wrap: nowrap;
   overflow-x: auto;
+  overflow-y: hidden;
   scrollbar-width: none;
   /* The last tool fades at the edge, so a row that runs on says so. */
   mask-image: linear-gradient(90deg, #000 calc(100% - 1.25rem), transparent);
@@ -3181,4 +3185,56 @@ button.cine-chronicle-earlier:focus-visible { outline: 2px solid #f4e0a6; outlin
 }
 @media (prefers-reduced-motion: reduce) {
   .ts-menu-tag { animation: none; }
+}
+
+/* ------------------------------------------------------------------------
+   Session recaps on the title screen (src/lib/dm/session-recap.ts): a save
+   slot whose newest recap this account has not read says "Recap ready",
+   and "When last we left" ends on the door to the whole recap.
+   ------------------------------------------------------------------------ */
+
+.ts-slot-recap {
+  align-self: flex-start;
+  margin: 2px 2px 0;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--theme-night-stone-950, #0c0a14);
+  background: linear-gradient(180deg, var(--theme-night-amber-200, #f3e1a9), var(--theme-night-amber-400, #e0bf5c));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--theme-night-amber-500, #d4ab3a) 40%, transparent);
+}
+.ts-recap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 40px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--theme-night-amber-200, #f3e1a9);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--theme-night-amber-400, #e0bf5c) 50%, transparent);
+  text-underline-offset: 4px;
+  border-radius: 6px;
+}
+.ts-recap-link:hover { color: var(--theme-night-amber-100, #f9ecc8); text-decoration-color: currentColor; }
+.ts-recap-link:focus-visible { outline: 2px solid var(--theme-night-amber-400, #e0bf5c); outline-offset: 3px; }
+.ts-recap-new {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--theme-night-amber-300, #ecd287);
+  box-shadow: 0 0 10px var(--theme-night-amber-400, #e0bf5c);
+  animation: ts-recap-pulse 1800ms var(--ease-settle) infinite;
+}
+@keyframes ts-recap-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.8); }
+}
+html[data-theme="light"] .ts-below .ts-recap-link { color: var(--color-amber-400); }
+@media (prefers-reduced-motion: reduce) {
+  .ts-recap-new { animation: none; }
 }

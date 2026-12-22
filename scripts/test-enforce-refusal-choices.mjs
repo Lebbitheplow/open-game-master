@@ -19,7 +19,7 @@ import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 import { call, fakeModel, reply } from "./lib/enforce-narrator.mjs";
-import { TRAINED } from "./lib/enforce-combat.mjs";
+import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
 import { cleric } from "./lib/enforce-spells.mjs";
 
 const { test, finish } = suite("test-enforce-refusal-choices");
@@ -163,6 +163,33 @@ await test("cast_at_enemy with an empty targets list and set_effect on an enemy 
   );
   refusedWith(cast, enemies(), "cast_at_enemy with no targets");
   refusedWith(effect, enemies(), 'set_effect on "goblin"');
+});
+
+// Play test 2026-12-20 (L#10): Qwen3.6-35B copied Goblin 2's id with one of
+// its blocks left out, was refused, and told the attack as never made.
+await test("An enemy's id copied with one block left out is that enemy; an id that lost part of a block, or another's id, is still refused.", async () => {
+  const [, second] = world.enemies();
+  const blocks = second.id.split("-");
+  assert.equal(blocks.length, 5, `enemy ids are uuids here: ${second.id}`);
+  const dropped = [...blocks.slice(0, 3), blocks[4]].join("-");
+  const kit = await combatKit(world);
+  kit.giveTurn(bram.id);
+  kit.place(bram.id, 5, 5);
+  kit.place(second.id, 5, 6);
+  kit.setEnemy(second.id, { maxHp: 400 });
+  world.dice(15, 4);
+  const [hit] = await answersTo([["pc_attack", { characterId: bram.id, attacks: [{ targetEnemyId: dropped, weapon: "Longsword" }] }]]);
+  world.clearDice();
+  assert.equal(hit.error, undefined, `the attack on ${dropped} was refused: ${hit.error}`);
+  kit.giveTurn(bram.id);
+  const cut = [...blocks.slice(0, 3), blocks[3].slice(0, 2), blocks[4]].join("-");
+  const wrong = [...blocks.slice(0, 3), blocks[4].replace(/.$/, (last) => (last === "0" ? "1" : "0"))].join("-");
+  const [refusedCut, refusedWrong] = await answersTo([
+    ["pc_attack", { characterId: bram.id, attacks: [{ targetEnemyId: cut, weapon: "Longsword" }] }],
+    ["pc_attack", { characterId: bram.id, attacks: [{ targetEnemyId: wrong, weapon: "Longsword" }] }],
+  ]);
+  refusedWith(refusedCut, enemies(), "pc_attack at an id with part of a block cut");
+  refusedWith(refusedWrong, enemies(), "pc_attack at an id with a block dropped and a letter changed");
 });
 
 model.close();

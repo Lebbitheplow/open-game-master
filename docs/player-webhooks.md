@@ -8,12 +8,111 @@ wake an idle Codex desktop conversation, Claude chat or Grok chat.
 
 An agent nothing can send requests to can use a poll link instead (below).
 
-This implementation includes a Codex app-server receiver. It owns a
-separate persistent Codex thread on the player's computer. It does not
-inject messages into an existing desktop chat. Other agents need their own
-adapter using their client's supported API.
+This implementation includes a receiver that wakes Codex (through its
+app-server, in a separate persistent Codex thread) or Claude Code (headless,
+one run per decision) on the player's computer. It does not inject messages
+into an existing desktop chat. Other agents need their own adapter using
+their client's supported API.
 
-## Quick path: seat a Codex player agent
+## Codex on your computer without an inbound tunnel
+
+If your computer can already reach your OGM server over HTTPS, it can check
+for turns by making outbound requests instead of listening for webhooks.
+You still need the repository, Node 22.18 or newer and Codex CLI 0.159.2 or
+newer on the player's computer. Keep the companion running for the session.
+
+1. The server operator turns on **Allow poll links** under **Admin > Player agents**.
+   On the character's player account, create a dedicated **Read** and **Play**
+   connection limited to this campaign and choose **Make a poll link**.
+   Do not copy the link: the companion checks the same seat through the
+   authenticated MCP connection. Do not reuse another agent's connection.
+2. In a private folder outside the repository, save a receiver config as
+   below. Use the campaign sheet ID for the character, not its library ID.
+   Give each character its own state directory. No receiver URL, port or
+   inbound tunnel is needed.
+
+   ```json
+   {
+     "mcpUrl": "https://odm.example.com/api/mcp",
+     "campaignId": "<campaign id>",
+     "characterId": "<campaign character sheet id>",
+     "delivery": "poll"
+   }
+   ```
+
+3. From the repository on this computer, run:
+
+   ```bash
+   node scripts/player-webhook-receiver.mjs --setup PATH/receiver.json
+   node scripts/player-webhook-receiver.mjs --listen PATH/receiver.json
+   ```
+
+   Setup keeps the MCP token in your operating system credential store,
+   prompts for Codex sign-in if needed, and attaches to the existing polling
+   seat on that connection without creating or replacing a seat. The
+   companion normally checks every five seconds during active play and less
+   often while paused. Codex uses its own player thread, not an open chat.
+
+Press Ctrl+C to stop the companion. When finished, remove the subscription
+with `--unsubscribe` or revoke the dedicated connection in **Connected
+agents**, so a table set to wait for players no longer counts it as present.
+The companion stops if the campaign ends, the seat is removed or revoked,
+or the assigned character changes. When the character changes (your hero
+fell and the seat followed you to your next one), the seat stays and still
+counts you as present: to play the new character, pair it explicitly with a
+separate private state folder; otherwise run `--unsubscribe` so the table
+does not wait on it. This mode uses the same
+guarded writes and local turn ledger as the webhook receiver; after an
+uncertain submission, check the table instead of trying the move again.
+
+## Claude Code instead of Codex
+
+The same receiver can wake Claude Code on the player's computer. Add
+`"agent": "claude"` to the receiver config, for polling or for a webhook:
+
+```json
+{
+  "mcpUrl": "https://odm.example.com/api/mcp",
+  "campaignId": "<campaign id>",
+  "characterId": "<campaign character sheet id>",
+  "delivery": "poll",
+  "agent": "claude"
+}
+```
+
+You need Claude Code on that computer instead of the Codex CLI. Setup, the
+token, the polling seat and the turn ledger are the same as for Codex; the
+differences are these:
+
+* **Sign-in.** `--setup` (or `--login`) runs `claude auth login --claudeai`
+  in a profile of the receiver's own, `claude-home` in the state directory
+  (`CLAUDE_CONFIG_DIR`). Your usual Claude Code sign-in is not read or
+  changed. Model turns use that sign-in's Claude plan. `ANTHROPIC_API_KEY`
+  and `ANTHROPIC_AUTH_TOKEN` from the shell that starts the receiver are
+  ignored, so a stray key never moves play onto API billing.
+* **One run per decision.** Each wake starts `claude -p` fresh and stops it
+  when Claude Code reports the run's result. Nothing is carried from one
+  decision to the next; the prompt has the agent read the table, its sheet
+  and its whispers again, as it does for Codex.
+* **Lockdown.** The run uses the flags the server's own Claude Code adapter
+  uses (`src/lib/harness/adapters/claude.ts`): no built-in tools, no user or
+  project settings, hooks or `CLAUDE.md`, no other MCP servers, and
+  `--permission-mode dontAsk`. Only the player tools that Codex approves are
+  allowed (`--allowedTools`); every other ODM tool, including
+  `odm_secret_action`, is refused. A run that starts with any tool outside
+  ODM's, or cannot reach ODM, is stopped and its decision marked uncertain.
+* **Token.** The receiver writes `claude-mcp.json` in the state directory.
+  It holds the MCP address and the receiver's own `--headers` command
+  (Claude Code's `headersHelper`), never the token.
+* **Options.** `claudeBinary` names the program when `claude` is not on the
+  path. `model` takes any name `claude --model` takes (`sonnet`, `opus`, a
+  full model ID); `effort` takes `low`, `medium`, `high`, `xhigh` or `max`.
+  Leave either out for Claude Code's own default.
+
+A receiver config without `agent`, or with `"agent": "codex"`, wakes Codex
+as before.
+
+## Quick path: seat a Codex player agent with an inbound webhook
 
 On the agent's computer you need this repository, Node 22.18 or newer,
 Codex CLI 0.159.2 or newer, and an HTTPS address the ODM server can reach
@@ -366,8 +465,8 @@ no longer matches.
   file with `"headers": { "Authorization": "Bearer ${ODM_TOKEN}" }`, and
   allow the ODM host under Custom network access. Anyone who uses that
   environment can read its variables. A claude.ai custom connector is the
-  other way in, but Anthropic does not document whether one accepts a
-  fixed `Authorization` header instead of an OAuth sign-in. Without MCP
+  other way in: it signs in with OAuth, so no token is pasted anywhere
+  (see [Signing in with OAuth](agent-harness.md#signing-in-with-oauth-claude-custom-connectors-and-other-apps)). Without MCP
   access the session wakes but cannot play. None of this has been run
   against a live routine yet; check it with **Run now** before
   subscribing.
@@ -641,7 +740,8 @@ the same character.
 `node scripts/test-player-webhooks.mjs` uses a temporary database, synthetic
 players and a local HTTP receiver. It does not contact a real game, use a
 real player token or spend a model turn. The Codex protocol tests simulate
-app-server replies. Test a complete signed-in Codex session on a disposable
+app-server replies. `node scripts/test-player-webhook-claude.mjs` covers the
+Claude Code option with a stand-in for the `claude` program. Test a complete signed-in Codex session on a disposable
 campaign before deploying automatic play. No live player session was
 started while developing this feature.
 

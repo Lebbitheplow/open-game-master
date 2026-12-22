@@ -26,6 +26,7 @@ import { MAP_THEMES } from "@/lib/battlemap/generate";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
 import { requestT } from "@/lib/request-locale";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -57,7 +58,11 @@ export async function PATCH(
   if (!template || template.campaignId !== campaignId) {
     return Response.json({ error: t("No such prepared encounter.") }, { status: 404 });
   }
-  const body: unknown = await request.json().catch(() => ({}));
+  const { base, rest: body } = takeBase(await request.json().catch(() => ({})));
+  // In a shared workshop: a save over another author's newer one is refused
+  // with theirs to compare (src/lib/workshop/record-guard.ts).
+  const clash = recordClash(campaignId, "fight", templateId, base, context.user.id, () => template);
+  if (clash) return clash;
   const parsed = patchSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json(
@@ -113,9 +118,10 @@ export async function PATCH(
     notes: parsed.data.notes ?? template.notes,
     extras,
   });
+  if (updated) recordSaved(campaignId, "fight", templateId, context.user.id);
   return Response.json({
     template: updated
-      ? { ...updated, readout: templateDifficulty(context.campaign, updated.enemies, updated.extras) }
+      ? { ...updated, readout: templateDifficulty(context.campaign, updated.enemies, updated.extras, requestT(request)) }
       : null,
     ...(dropped.length
       ? { setupNote: t("Saved. Its set-up no longer holds {names}: the roster has no such creature now. The rest of the set-up is kept.", { names: dropped.join(", ") }) }

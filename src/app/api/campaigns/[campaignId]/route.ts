@@ -29,6 +29,7 @@ import { listOpenItemProposals } from "@/lib/db/item-proposals";
 import { offerVisibleTo } from "@/lib/dm/proposal-view";
 import { listOpenDisputes, publicDispute } from "@/lib/db/disputes";
 import { publicItemProposal } from "@/lib/dm/proposal-intercept";
+import { placesShownToPlayers } from "@/lib/overworld/place-visibility";
 import { listLocations } from "@/lib/db/locations";
 import { listRecentAuditChanges } from "@/lib/db/sheet-audit";
 import { listLiveClockTurns } from "@/lib/db/clock-moves";
@@ -41,7 +42,7 @@ import { speciesAtTable } from "@/lib/characters/species-rules";
 import { subclassExtrasAtTable } from "@/lib/db/subclass-extras";
 import { packClassTables } from "@/lib/classes/pack-class-registry";
 import { tableFeatsFrom } from "@/lib/db/table-feats";
-import { tableFeatureEffectsFrom } from "@/lib/db/table-uses";
+import { tableFeatureActionsFrom, tableFeatureEffectsFrom } from "@/lib/db/table-uses";
 import { getDatabase } from "@/lib/db/core";
 import { campaignThemeLook } from "@/lib/db/custom-themes";
 import { requestDmTurn } from "@/lib/dm/loop";
@@ -200,13 +201,17 @@ export async function GET(
     // sheet's AC, saves and defences add up in the browser as on the server
     // (src/lib/srd/workshop-effects.ts).
     featureEffects: Object.fromEntries(tableFeatureEffectsFrom(getDatabase(), campaignId)),
+    // And their actions, each a Hand card (src/lib/srd/workshop-actions.ts).
+    featureActions: Object.fromEntries(tableFeatureActionsFrom(getDatabase(), campaignId)),
     // The character this user is playing when they have several (11.3).
     activeSheetId: getSheetForUser(campaignId, user.id)?.id ?? "",
     messages: record.messages,
     rolls: record.rolls,
     pendingRolls: record.pendingRolls,
     auditLog: record.auditLog,
-    locations: listLocations(campaignId),
+    // A place hidden until the party gets there is the story's alone
+    // (src/lib/overworld/place-visibility.ts).
+    locations: caps.steersStory ? listLocations(campaignId) : placesShownToPlayers(listLocations(campaignId)),
     chapters: listChaptersForSnapshot(campaignId),
     notes: listNotesVisibleTo(campaignId, user.id, caps.steersStory),
     characterEvents: listRecentCampaignEvents(campaignId, 30),
