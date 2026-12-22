@@ -2,13 +2,19 @@
 
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { ChevronDown, FileCode, FileDown, FileText, FileType, type LucideIcon } from "lucide-react";
-import { forwardRef, useState, type ButtonHTMLAttributes } from "react";
+import { Suspense, forwardRef, useState, type ButtonHTMLAttributes } from "react";
 import { useT } from "@/lib/locale";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
-import { ExportDialog } from "./ExportDialog";
+import { preloadable } from "@/lib/preloadable";
+
+// The dialog is its own download: the home page shows this button on every
+// campaign tile, and the dialog (formats, sections, sessions, the job's
+// progress) would otherwise ride on the home page's first load. Pointing at
+// or focusing the button fetches it, so it is here by the click.
+export const ExportDialog = preloadable(() => import("./ExportDialog").then((module) => module.ExportDialog));
 
 // The story export, shared by the campaign Story tab and the homepage
 // campaign tile. On a host with the export dialog it opens that dialog
@@ -79,11 +85,27 @@ export function ExportMenu({
   const t = useT();
   const dialog = hostOffers(useCapabilities(), "transcriptView");
   const [open, setOpen] = useState(false);
+  // Mounted from the first open on, so closing still plays its way out.
+  const [opened, setOpened] = useState(false);
   if (dialog) {
+    const preload = () => void ExportDialog.preload().catch(() => undefined);
     return (
       <>
-        <Trigger variant={variant} chevron={false} onClick={() => setOpen(true)} />
-        <ExportDialog open={open} onOpenChange={setOpen} campaignId={campaignId} steersStory={steersStory} />
+        <Trigger
+          variant={variant}
+          chevron={false}
+          onPointerEnter={preload}
+          onFocus={preload}
+          onClick={() => {
+            setOpened(true);
+            setOpen(true);
+          }}
+        />
+        {opened ? (
+          <Suspense fallback={null}>
+            <ExportDialog open={open} onOpenChange={setOpen} campaignId={campaignId} steersStory={steersStory} />
+          </Suspense>
+        ) : null}
       </>
     );
   }
