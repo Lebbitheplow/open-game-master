@@ -264,6 +264,7 @@ export const SRD_EFFECT_ROWS: Record<string, SpellMech> = {
     area: true,
     areaFeet: 5,
     repeat: "action",
+    stormDice: "1d10",
     note: "Each later turn the caster's action calls another bolt with no slot: aoe_damage with the spell again.",
   },
   moonbeam: {

@@ -187,6 +187,9 @@ export type SpellMech = {
   // Dice the prose cannot be read for (a garbled upcast line): the base
   // expression at `baseLevel` and what each slot level above it adds.
   dice?: { base: string; perSlotLevel?: string; baseLevel: number };
+  // Dice added when the spell is cast outdoors in a storm, and kept by its
+  // later bolts (Call Lightning: 1d10).
+  stormDice?: string;
   // Magic Missile: so many darts, one more for each slot level above the
   // spell's own, each dealing `each`. They hit without a roll.
   darts?: { count: number; perSlotLevel: number; each: string };
