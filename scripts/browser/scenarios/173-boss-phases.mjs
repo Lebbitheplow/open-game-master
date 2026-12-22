@@ -219,6 +219,10 @@ const scenario = {
     check(/can now use Fire Breath \(ready\)/.test(told) && /can no longer use Smoke Cloud/.test(told), `the result names the breath it now has and the special it lost (${told.slice(0, 400)})`);
     const chip = page.locator(`${root}[data-enemy-phase="Molten Fury"]`).locator("visible=true").first();
     await eventually(() => chip.isVisible(), { timeoutMs: 20_000, label: "the phase on the tracker" });
+    // The chip is in the page a frame before its animation starts, and the
+    // event is told a frame after that: on a busy machine a read made the
+    // moment the chip shows comes before both. Wait for the event itself.
+    await eventually(() => page.evaluate(() => window.__phaseChips.length > 0), { timeoutMs: 5_000, label: "the chip's pop" }).catch(() => undefined);
     const popped = await page.evaluate(() => window.__phaseChips.length);
     check(popped > 0, `the chip popped in (${popped})`);
     await chip.scrollIntoViewIfNeeded();
