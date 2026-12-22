@@ -110,6 +110,10 @@ export function PrintedBlockView({
   const total = printed ? SECTIONS.reduce((sum, section) => sum + entries(section.key).length, 0) : 0;
   const unrun = printed ? SECTIONS.reduce((sum, section) => sum + entries(section.key).filter((ability) => ability.engine === "text").length, 0) : 0;
   const legendaryDesc = printed ? printed.legendaryDesc : built?.legendaryDesc;
+  // The workshop's own sections, which a copied block's printed words never
+  // hold: its phases and regional effects, as the card prints them
+  // (book-statblock-logic.ts).
+  const own = open ? statBlockOf(draft.name, draft.stats).sections.filter((section) => section.title === "Phases" || section.title === "Regional Effects") : [];
   // The book's typefaces the card is set in came with the adventure book.
   const prints = hostOffers(capabilities, "adventureBook");
   return (
@@ -155,6 +159,17 @@ export function PrintedBlockView({
               <ul className="stagger space-y-2">
                 {entries(section.key).map((ability) => (
                   <AbilityRow key={`${section.key}:${ability.name}`} ability={ability} />
+                ))}
+              </ul>
+            </section>
+          ))}
+          {own.map((section) => (
+            <section key={section.title} className="space-y-1.5" data-printed-own={section.title}>
+              <h4 className="text-[11px] uppercase tracking-wider text-stone-500">{t(section.title)}</h4>
+              {section.intro ? <p className="text-stone-400">{section.intro}</p> : null}
+              <ul className="stagger space-y-2">
+                {section.entries.map((entry, index) => (
+                  <AbilityRow key={`${section.title}:${index}`} ability={{ name: entry.name || t(section.title), desc: entry.text }} />
                 ))}
               </ul>
             </section>
