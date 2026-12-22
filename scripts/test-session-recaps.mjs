@@ -58,12 +58,39 @@ await test("with no model, the record still gives all three parts", () => {
   });
   assert.match(recap.leftOff, /stand at the gate/);
   assert.match(recap.leftOff, /The party is at the Sunken Gate\./);
-  assert.deepEqual(recap.inShort, ["Fight: Victory in 3 rounds, 2 foes down", "Old Mara: she owes the party a favour."]);
+  assert.deepEqual(recap.inShort, ["Fight: Victory in 3 rounds, 2 foes down", "Old Mara: she owes the party a favour.", "The Marsh: the party crossed the marsh and met Old Mara."]);
   assert.deepEqual(recap.story, ["The Marsh: the party crossed the marsh and met Old Mara."]);
   // No chapter closed: the narration's opening lines tell it.
   const bare = logic.recordRecap({ chapterSummaries: [], highlights: [], partyFacts: [], narration: ["One. Two. Three.", "Four."], location: "" });
   assert.deepEqual(bare.story, ["One. Two.", "Four."]);
   assert.ok(bare.inShort.length > 0, "something in short even then");
+});
+
+await test("with no model, a seat reads its own lines, the other characters' lines, and facts said once with their subject's capital", () => {
+  const seat = logic.recordSeatRecap({
+    lines: ["I hail the ferrywoman.", "I pick the lock on the cask."],
+    deeds: [],
+    rolls: [],
+    facts: [],
+    others: [{ name: "Ilsa Brand", lines: ["I ask Brother Oswin who the crates are for."] }],
+    partyInShort: ["The party reached the ferry."],
+  });
+  assert.deepEqual(seat.did, ["\u201cI hail the ferrywoman.\u201d", "\u201cI pick the lock on the cask.\u201d"]);
+  assert.deepEqual(seat.rest, ["Ilsa Brand: \u201cI ask Brother Oswin who the crates are for.\u201d"]);
+  // Nobody else spoke: the party's short list stands in.
+  assert.deepEqual(logic.recordSeatRecap({ deeds: [], rolls: [], facts: [], partyInShort: ["The party reached the ferry."] }).rest, ["The party reached the ferry."]);
+  const span = { fromSeq: 1, toSeq: 10 };
+  const facts = logic.partyFactsIn(
+    [
+      { subject: "the sunken archive", fact: "A tunnel under the Goose Cellar leads toward the Sunken Archive.", knownBy: "party", sourceSeq: 2 },
+      { subject: "old mara", fact: "She keeps the only ferry.", knownBy: "party", sourceSeq: 3 },
+    ],
+    span,
+  );
+  assert.deepEqual(facts, ["A tunnel under the Goose Cellar leads toward the Sunken Archive.", "Old mara: She keeps the only ferry."]);
+  // A thin session still reads as a short list, from its own story.
+  const thin = logic.recordRecap({ chapterSummaries: [], highlights: [], partyFacts: facts.slice(0, 1), narration: ["Below the inn, a door. Oswin counts crates.", "The boss surrenders."], location: "" });
+  assert.equal(thin.inShort.length, 3);
 });
 
 await test("a long session is read in parts that fit a 48K local model with room to spare, and chapters it closed are read as their summaries", () => {
@@ -108,10 +135,10 @@ await test("each seat is told only its own: party facts for all, a character's o
     { subject: "Old", fact: "Learned last session.", knownBy: "party", sourceSeq: 5 },
   ];
   assert.deepEqual(logic.partyFactsIn(facts, span), ["Mara is a witch."]);
-  assert.deepEqual(logic.ownFactsIn(facts, "kara", span), ["Key: The key opens the vault."]);
+  assert.deepEqual(logic.ownFactsIn(facts, "kara", span), ["The key opens the vault."]);
   assert.deepEqual(logic.ownFactsIn(facts, "brann", span), []);
   const gm = logic.gmRecap({ facts, span, arcs: [{ name: "The Drowned King", rung: 0, rungs: ["The king stirs"], status: "active" }], quests: [{ title: "Unmask the Abbot", visibility: "dm" }, { title: "Find Mara", visibility: "party" }] });
-  assert.deepEqual(gm.secrets, ["Key: The key opens the vault. (only some of the party know this)", "Abbot: The abbot is a ghoul. (the party does not know this)"]);
+  assert.deepEqual(gm.secrets, ["The key opens the vault. (only some of the party know this)", "The abbot is a ghoul. (the party does not know this)"]);
   assert.deepEqual(gm.arcs, ["The Drowned King: The king stirs"]);
   assert.deepEqual(gm.quests, ["Unmask the Abbot"]);
 });
