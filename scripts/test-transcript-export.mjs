@@ -187,15 +187,117 @@ await test("one session's export holds that session's story and talk only", asyn
   assert.equal(two.scopeLabel, "Session 2");
 });
 
-await test("the checklist counts what each section holds for this reader and leaves out recaps the server lacks", () => {
+await test("the checklist counts what each section holds for this reader, the recaps row included before any recap is written", () => {
   const player = sectionCounts({ campaignId: id, reader: reader(playerB), scope: { kind: "campaign" } });
   const gm = sectionCounts({ campaignId: id, reader: gmReader, scope: { kind: "campaign" } });
   const count = (list, key) => list.find((entry) => entry.id === key)?.count;
-  assert.ok(!player.some((entry) => entry.id === "recaps"));
+  assert.equal(count(player, "recaps"), 0, "offered, with nothing in it yet");
   assert.equal(count(player, "quests"), 1);
   assert.equal(count(gm, "quests"), 2);
   assert.equal(count(player, "transcript"), 2, "two sessions with talk");
   assert.ok(player.every((entry) => entry.title && entry.hint));
+});
+
+// ---- the session recaps and the Codex in the export ----
+
+const recapStore = await import("../src/lib/db/session-recaps.ts");
+const { setCodexMark } = await import("../src/lib/db/codex.ts");
+const { forgetCodexScan } = await import("../src/lib/codex/codex.ts");
+const { recapItems, codexItems } = await import("../src/lib/export/export-sections-logic.ts");
+const RECAP_GM_SECRET = "The harbourmaster cut the rope himself.";
+const MIRA_DEED = "Mira climbed the sea tower alone.";
+const BRANN_DEED = "Brann pocketed a silver blade.";
+
+function writeRecap() {
+  const span = spans.find((entry) => entry.number === 1);
+  recapStore.upsertRecapJob({ campaignId: id, number: 1, fromSeq: span.fromSeq, toSeq: span.toSeq ?? span.fromSeq, startedAt: "2026-12-01T19:00:00.000Z", endedAt: "2026-12-01T22:00:00.000Z", boot: "test" });
+  recapStore.saveRecapText(id, 1, {
+    party: { leftOff: "The bell rope hangs cut and the tower is dark.", inShort: ["The bell tolled with no ringer."], story: ["At midnight the bell of Saltmere tolled.", "The party climbed to look."] },
+    gm: { secrets: [RECAP_GM_SECRET], arcs: ["The smugglers' landing: the boats gather"], quests: ["Unmask the harbourmaster"] },
+    source: "record",
+    attendees: [
+      { userId: playerA.id, name: "alice", characterId: mira.id, characterName: "Mira" },
+      { userId: playerB.id, name: "bram", characterId: brann.id, characterName: "Brann" },
+    ],
+  });
+  recapStore.saveSeat({ campaignId: id, number: 1, userId: playerA.id, characterId: mira.id, characterName: "Mira", seat: { did: [MIRA_DEED, "This session: 9 damage, 1 foe down"], rest: [] }, read: false });
+  recapStore.saveSeat({ campaignId: id, number: 1, userId: playerB.id, characterId: brann.id, characterName: "Brann", seat: { did: [BRANN_DEED], rest: [] }, read: false });
+}
+
+await test("a recap reads as one session: when, who, in short, what you did, where the party left off, the full story; the GM's track only in the GM's copy", () => {
+  const session = {
+    number: 2,
+    playedAt: "2026-12-08T19:00:00.000Z",
+    attendees: ["Mira"],
+    party: { leftOff: "At the gate.", inShort: ["A gate."], story: ["One.", "Two."] },
+    mine: { characterName: "Mira", did: ["Picked the lock.", "This session: 4 damage"] },
+    gm: null,
+  };
+  const t = (key, vars = {}) => key.replace(/\{(\w+)\}/g, (_, name) => String(vars[name]));
+  const [first, second] = recapItems(t, [session, { ...session, number: 1, mine: null }], "en");
+  assert.equal(first.heading, "Session 1", "oldest first");
+  assert.equal(second.heading, "Session 2");
+  assert.match(second.meta, /2026/);
+  assert.match(second.meta, /With Mira/);
+  assert.deepEqual(second.bullets, ["A gate."]);
+  assert.equal(second.body, "What Mira did\n• Picked the lock.\n• This session: 4 damage\n\nWhere we left off\nAt the gate.\n\nThe full story\nOne.\n\nTwo.");
+  const gm = recapItems(t, [{ ...session, mine: null, gm: { secrets: ["S"], arcs: ["A"], quests: ["Q"] } }], "en")[0];
+  assert.match(gm.body, /\[Secret\] For the GM\n• S\n• World arc: A\n• Quest kept from the party: Q$/);
+});
+
+await test("a player's export holds the session's recap and their own seat's, never another seat's or the GM's track; the GM's holds the track", async () => {
+  writeRecap();
+  const forA = renderStoryMarkdown(await collectExport({ campaignId: id, reader: reader(playerA), scope: { kind: "campaign" }, sections: everything }));
+  for (const shown of ["Session recaps", "The bell rope hangs cut", "The bell tolled with no ringer", "At midnight the bell of Saltmere tolled", "Mira climbed the sea tower alone", "This session: 9 damage, 1 foe down", "With Mira, Brann"]) {
+    assert.ok(forA.includes(shown), `missing: ${shown}`);
+  }
+  for (const leaked of [RECAP_GM_SECRET, BRANN_DEED, "smugglers' landing", "For the GM", "Unmask the harbourmaster"]) {
+    assert.ok(!forA.includes(leaked), `leaked: ${leaked}`);
+  }
+  const forB = renderStoryHtml(await collectExport({ campaignId: id, reader: reader(playerB), scope: { kind: "campaign" }, sections: ["recaps"] }));
+  assert.ok(forB.includes(BRANN_DEED) && !forB.includes(MIRA_DEED) && !forB.includes("9 damage"));
+  // The lead of an AI table steers the story but asked for a player's copy.
+  const lead = renderStoryMarkdown(await collectExport({ campaignId: id, reader: reader(gmUser, { steersStory: true }), scope: { kind: "campaign" }, sections: ["recaps"] }));
+  assert.ok(!lead.includes(RECAP_GM_SECRET));
+  const gm = renderStoryMarkdown(await collectExport({ campaignId: id, reader: gmReader, scope: { kind: "campaign" }, sections: ["recaps"] }));
+  assert.ok(gm.includes(RECAP_GM_SECRET) && gm.includes("For the GM") && gm.includes("World arc: The smugglers"));
+  assert.ok(!gm.includes(MIRA_DEED) && !gm.includes(BRANN_DEED), "a seat's own recap stays with its player");
+  // The checklist offers the row with the sessions it holds.
+  const count = sectionCounts({ campaignId: id, reader: reader(playerA), scope: { kind: "campaign" } }).find((entry) => entry.id === "recaps").count;
+  assert.equal(count, 1);
+  // One session's export holds that session's recap; the next, none yet.
+  const one = renderStoryMarkdown(await collectExport({ campaignId: id, reader: reader(playerA), scope: { kind: "session", span: spans[0] }, sections: ["recaps"] }));
+  assert.ok(one.includes("The bell rope hangs cut"));
+  const two = await collectExport({ campaignId: id, reader: reader(playerA), scope: { kind: "session", span: spans[1] }, sections: ["recaps"] });
+  assert.equal(two.sections.length, 0, "a session with no recap is skipped cleanly");
+});
+
+await test("people and places are the reader's Codex: an entry the GM hid is in no player's copy, and the GM's copy marks it", async () => {
+  const keeper = npcs.upsertNpc({ campaignId: id, name: "Widow Pell", trait: "Counts the smugglers' boats by lamplight." });
+  npcs.markNpcMet(keeper.id);
+  world.say("dm", "Widow Pell lights the harbour lamps and says nothing.");
+  forgetCodexScan(id);
+  const before = renderStoryMarkdown(await collectExport({ campaignId: id, reader: reader(playerA), scope: { kind: "campaign" }, sections: ["people"] }));
+  assert.ok(before.includes("Widow Pell"));
+  assert.ok(before.includes("Last seen: Session 2"), "when the Codex last saw her");
+  assert.ok(!before.includes("Counts the smugglers"), "what only the GM reads of her stays out of a player's copy");
+  setCodexMark(id, "person", keeper.id, { hidden: true });
+  const after = renderStoryMarkdown(await collectExport({ campaignId: id, reader: reader(playerA), scope: { kind: "campaign" }, sections: ["people"] }));
+  assert.ok(!after.includes("Widow Pell"), "hidden from the players' Codex, hidden from their export");
+  const gm = renderStoryMarkdown(await collectExport({ campaignId: id, reader: gmReader, scope: { kind: "campaign" }, sections: ["people"] }));
+  assert.match(gm, /Widow Pell \*\(Secret\)\*/);
+  assert.ok(gm.includes("Hidden from players") && gm.includes("Counts the smugglers"));
+  // The section keeps its id, so a saved checklist still names it.
+  const counts = sectionCounts({ campaignId: id, reader: reader(playerA), scope: { kind: "campaign" } });
+  assert.ok(counts.some((entry) => entry.id === "people" && entry.count >= 2));
+  // Only what the reader's Codex says: the pure builder never adds a GM line to a player's item.
+  const t = (key, vars = {}) => key.replace(/\{(\w+)\}/g, (_, name) => String(vars[name]));
+  const tp = (one, many, vars) => t(vars.count === 1 ? one : many, vars);
+  const entry = { kind: "person", name: "X", subtitle: "", seen: null, lastPlace: "", facts: [{ text: "F", secret: true }], lore: [], places: [], people: [], gm: { trait: "T", whereabouts: "W" } };
+  const [, playerItem] = codexItems(t, tp, { entries: [entry], unit: "session", gmCopy: false });
+  assert.deepEqual(playerItem.bullets, ["F"]);
+  assert.equal(playerItem.body, undefined);
+  assert.equal(playerItem.secret, false);
 });
 
 await test("every format writes a file with the credit, and Markdown keeps the table's words from turning into markup", async () => {
