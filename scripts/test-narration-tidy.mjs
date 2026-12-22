@@ -639,4 +639,25 @@ check("the narrator planning its reply in the table's language goes; the story a
   assert.deepEqual(tableNarrationParts([leaked], [], "german"), ["Grima knurrt und bleibt an der Mauer stehen."]);
 });
 
+// The words the cut reads are also a tavern's: a gambler at a table is "der
+// Spieler", and someone promising a tale says "Ich werde euch ... erzählen".
+check("a passage with a game in it keeps its gamblers, and a tale promised to the heroes is not the narrator planning", () => {
+  const dice = "Am Würfeltisch schiebt ein Mann seine Münzen vor. Der Spieler hat schon drei Runden gewonnen.";
+  assert.equal(withoutTableSelfTalk(dice, "german"), dice);
+  const cards = "Ein Spieler mit Narbe winkt euch heran. Der Spieler will seinen Einsatz verdoppeln.";
+  assert.equal(withoutTableSelfTalk(cards, "german"), cards);
+  const cheat = "Der Falschspieler lächelt dünn. Die Spielerin sagt nichts und mischt weiter.";
+  assert.equal(withoutTableSelfTalk(cheat, "german"), cheat);
+  const tale = "Ich werde euch alles erzählen, verspricht der Alte und setzt sich ans Feuer.";
+  assert.equal(withoutTableSelfTalk(tale, "german"), tale);
+  // Planning stays cut in a passage with a game in it.
+  assert.equal(withoutTableSelfTalk(`${dice} Ich muss dem Spieler erklären, dass er nicht mitspielen kann.`, "german"), dice);
+  assert.equal(withoutTableSelfTalk("Ich muss jetzt die Szene beschreiben. Der Nebel lichtet sich.", "german"), "Der Nebel lichtet sich.");
+  const french = "Un joueur aux doigts bagués bat les cartes. Le joueur a déjà gagné trois manches.";
+  assert.equal(withoutTableSelfTalk(french, "french"), french);
+  const spanish = "En la mesa de juego ruedan los dados. El jugador ha ganado tres rondas seguidas.";
+  assert.equal(withoutTableSelfTalk(spanish, "spanish"), spanish);
+  assert.equal(withoutTableSelfTalk("El jugador quiere correr. El goblin ríe.", "spanish"), "El goblin ríe.");
+});
+
 console.log(`narration tidy: ${passed} checks passed`);

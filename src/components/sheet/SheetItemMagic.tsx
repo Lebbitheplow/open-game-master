@@ -151,6 +151,10 @@ export function SheetItemMagic({ sheet, steersStory, className }: { sheet: Chara
         </ul>
       ) : null}
       {steersStory && offered.length ? (
+        <div className="space-y-1">
+        {/* The picker's own name is for screen readers (Select.tsx): without
+            these words the GM read a bare dropdown and a button "Lay it". */}
+        <p className="text-[11px] text-stone-400">{t("Lay an enhancement")}</p>
         <div className="grid gap-2 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
           <Select
             value={picked}
@@ -187,6 +191,7 @@ export function SheetItemMagic({ sheet, steersStory, className }: { sheet: Chara
           >
             {t("Lay it")}
           </button>
+        </div>
         </div>
       ) : null}
       {note ? (

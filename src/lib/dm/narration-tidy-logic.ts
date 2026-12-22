@@ -122,20 +122,46 @@ export function withoutToolTalk(text: string): string {
 // the narrator must tell them, so a sentence that does either goes. A
 // sentence with a quote mark in it is someone speaking and stays. A language
 // with no entry keeps its text.
-const TABLE_SELF_TALK: Partial<Record<TableLanguage, RegExp>> = {
+const TABLE_SELF_TALK: Partial<Record<TableLanguage, { ofPlayer: RegExp; planning: RegExp }>> = {
+  german: {
+    ofPlayer: /\b(?:der|die)\s+spieler(?:in)?\s+(?:hat|will|möchte|wollte|versucht|fragt|schreibt|sagt)\b/iu,
+    // "Ich werde euch alles erzählen, sagt der Alte" is someone in the story
+    // telling the heroes something: a sentence that tells it to "euch" or
+    // "dir" is not the narrator planning.
+    planning:
+      /\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|soll|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:dem|den|der)\s+spieler(?:in|s|n)?\b|\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:(?!(?:euch|dir|ihm|ihr|ihnen|uns|mir)\b)\p{L}+\s+){0,3}?(?:erzählen|beschreiben|schildern)\s*[,.:]/iu,
+  },
+  french: {
+    ofPlayer: /\b(?:le|la)\s+joueu(?:r|se)\s+(?:a|veut|voulait|essaie|demande|écrit|dit)\b/iu,
+    planning: /\b(?:je|nous)\s+(?:dois|devons|devrais|vais|allons)\s+(?:maintenant\s+)?(?:expliquer|dire|répondre)\s+(?:au|à\s+la)\s+joueu(?:r|se)\b/iu,
+  },
+  spanish: {
+    ofPlayer: /\b(?:el|la)\s+jugador(?:a)?\s+(?:ha|quiere|quería|intenta|pregunta|escribe|dice)\b/iu,
+    planning: /\b(?:debo|tengo\s+que|voy\s+a|debemos|vamos\s+a)\s+(?:ahora\s+)?(?:explicar|decir|responder)(?:le)?\s+al\s+jugador(?:a)?\b/iu,
+  },
+};
+// The story's own players: a passage with a game in it (a gambler brought in
+// as "ein Spieler", a card table, a dice cup, a game of chance) speaks of
+// "der Spieler" in the very words the third-person rule reads, as in "Am
+// Würfeltisch sitzt ein Mann. Der Spieler hat schon drei Runden gewonnen."
+// That passage keeps its sentences. What the narrator must tell "dem
+// Spieler" is never the story's, game or no game.
+const TABLE_GAME: Partial<Record<TableLanguage, RegExp>> = {
   german:
-    /\b(?:der|die)\s+spieler(?:in)?\s+(?:hat|will|möchte|wollte|versucht|fragt|schreibt|sagt)\b|\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|soll|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:dem|den|der)\s+spieler(?:in|s|n)?\b|\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:\p{L}+\s+){0,3}?(?:erzählen|beschreiben|schildern)\s*[,.:]/iu,
-  french:
-    /\b(?:le|la)\s+joueu(?:r|se)\s+(?:a|veut|voulait|essaie|demande|écrit|dit)\b|\b(?:je|nous)\s+(?:dois|devons|devrais|vais|allons)\s+(?:maintenant\s+)?(?:expliquer|dire|répondre)\s+(?:au|à\s+la)\s+joueu(?:r|se)\b/iu,
-  spanish:
-    /\b(?:el|la)\s+jugador(?:a)?\s+(?:ha|quiere|quería|intenta|pregunta|escribe|dice)\b|\b(?:debo|tengo\s+que|voy\s+a|debemos|vamos\s+a)\s+(?:ahora\s+)?(?:explicar|decir|responder)(?:le)?\s+al\s+jugador(?:a)?\b/iu,
+    /\b(?:ein(?:e[mnrs]?)?\s+(?:\p{L}+\s+)?spieler(?:in|s|n)?|\p{L}+spieler(?:in|s|n)?|(?:karten|würfel)(?:spiel|tisch|becher|runde)\p{L}*|spielkarten|spieltisch\p{L}*|glücksspiel\p{L}*)\b/iu,
+  french: /\b(?:une?\s+(?:\p{L}+\s+)?joueu(?:r|se)|joueu(?:r|se)s?\s+de\s+(?:cartes|dés)|(?:jeu|partie)\s+de\s+(?:cartes|dés)|table\s+de\s+jeu|jeu\s+de\s+hasard)\b/iu,
+  spanish: /\b(?:una?\s+(?:\p{L}+\s+)?jugador(?:a)?|jugador(?:a|es|as)?\s+de\s+(?:cartas|dados)|(?:juego|partida)\s+de\s+(?:cartas|dados)|mesa\s+de\s+juego|juego\s+de\s+azar)\b/iu,
 };
 const SPEECH_MARK = /["“”„«»‚‘’]/;
 
 export function withoutTableSelfTalk(text: string, language: TableLanguage): string {
   const talk = TABLE_SELF_TALK[language];
-  const said = (piece: string) => Boolean(talk?.test(piece)) && !SPEECH_MARK.test(piece);
-  if (!talk || !(text.match(SENTENCE) ?? []).some(said)) {
+  if (!talk) {
+    return text;
+  }
+  const game = Boolean(TABLE_GAME[language]?.test(text));
+  const said = (piece: string) => (talk.planning.test(piece) || (!game && talk.ofPlayer.test(piece))) && !SPEECH_MARK.test(piece);
+  if (!(text.match(SENTENCE) ?? []).some(said)) {
     return text;
   }
   let out = "";
