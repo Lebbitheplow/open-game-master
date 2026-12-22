@@ -105,7 +105,12 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
   const notes: string[] = [];
   for (const [key, value] of Object.entries(root)) {
     if (!Array.isArray(value) || !value.length || PART_KINDS.has(key) || (READ_KINDS as readonly string[]).includes(key)) continue;
-    notes.push(`It also holds ${value.length} ${KIND_WORDS[key] ?? key}, which the workshop does not import.`);
+    // One of a kind is said as one: "1 god", not "1 gods". Every word in
+    // KIND_WORDS is a plain plural but "statuses"; a kind with no word is the
+    // file's own key, kept as written.
+    const words = KIND_WORDS[key];
+    const one = words === "statuses" ? "status" : words?.replace(/s$/, "");
+    notes.push(`It also holds ${value.length} ${value.length === 1 ? (one ?? key) : (words ?? key)}, which the workshop does not import.`);
   }
   // Lair groups, by name and source and by name alone, which the creatures
   // that point at them take into their lore.
