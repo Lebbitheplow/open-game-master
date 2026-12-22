@@ -5,7 +5,9 @@
 // the GM's ladder), then reads the server as another player: every GET a
 // campaign has, every message, fact and offer, the event log replayed and
 // the stream as it went out live. Not one may hold the favour, the rank or
-// what the rank brings. The worshipper's own player and the GM read it all.
+// what the rank brings. The worshipper's own player reads it all; the GM reads
+// it in Factions and in the private note, and a character's private facts stay
+// their player's, whoever asks.
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -169,7 +171,24 @@ for (const human of [false, true]) {
     forEachEventSince(world.campaignId, 0, (event) => replayed.push(event), 500, aria.userId);
     assert.ok(replayed.some((event) => event.type === "effects_updated" && JSON.stringify(event).includes("Quazgrace")), "and on a reconnect");
     assert.match((await read(world, aria.userId, "facts")).text, /Aria's favour with The Morning Lord rose/);
-    assert.match((await read(world, lead, "facts", "?secrets=1")).text, /Aria's favour with The Morning Lord rose/);
+  });
+
+  await test(`${shape}: a fact only one character knows stays their player's, with the GM's secrets asked for`, async () => {
+    const made = await table({ human });
+    const { world, aria, bo, lead, stop } = made;
+    await moveEveryWay(made);
+    stop();
+    insertFact({ campaignId: world.campaignId, category: "lore", subject: "Aria", fact: "Aria burned the Wexford letter.", knownBy: [aria.id], source: "manual" });
+    insertFact({ campaignId: world.campaignId, category: "lore", subject: "The mill", fact: "The miller is the Wexford spy.", knownBy: "dm", source: "manual" });
+    assert.match((await read(world, aria.userId, "facts")).text, /burned the Wexford letter/, "their own player reads it");
+    for (const [route, query] of [["facts", "?secrets=1"], ["timeline", "?secrets=1"], ["codex", ""], ["export", "?format=md&copy=gm"]]) {
+      for (const userId of [lead, bo.userId]) {
+        const out = await read(world, userId, route, query);
+        assert.doesNotMatch(out.text, /burned the Wexford letter/, `GET ${route}${query}`);
+        assert.doesNotMatch(out.text, /'s favour with The Morning Lord/, `GET ${route}${query}`);
+      }
+    }
+    assert.match((await read(world, lead, "facts", "?secrets=1")).text, /miller is the Wexford spy/, "the GM's own secrets are still theirs");
   });
 }
 

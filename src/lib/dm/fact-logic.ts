@@ -252,7 +252,5 @@ export function factVisibleTo(
   if (isStorytellerFact(knownBy)) {
     return includeDmSecrets && includeStorytellerSecrets;
   }
-  // Whoever reads the GM's secrets reads what one character alone knows too:
-  // it is kept from the other players, never from the person running the game.
-  return includeDmSecrets || knownBy.some((id) => ownedCharacterIds.includes(id));
+  return knownBy.some((id) => ownedCharacterIds.includes(id));
 }
