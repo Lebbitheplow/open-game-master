@@ -755,6 +755,71 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_world_paint_jobs_entry ON world_paint_jobs (campaign_id, ref, created_at);
 
+    -- Session recaps (src/lib/dm/session-recap.ts): one row per ended
+    -- session, written in the background when it ends. party_json is the
+    -- recap every seat reads (where we left off, in short, the full story),
+    -- gm_json the GM's track of secrets and arcs. status runs queued,
+    -- writing, ready (or failed, cancelled); boot is the process that took
+    -- the job, so a restart's lost job is taken up again.
+    CREATE TABLE IF NOT EXISTS session_recaps (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      status TEXT NOT NULL,
+      progress_json TEXT NOT NULL DEFAULT '{}',
+      from_seq INTEGER NOT NULL,
+      to_seq INTEGER NOT NULL,
+      started_at TEXT NOT NULL DEFAULT '',
+      ended_at TEXT NOT NULL DEFAULT '',
+      attendees_json TEXT NOT NULL DEFAULT '[]',
+      party_json TEXT NOT NULL DEFAULT '',
+      gm_json TEXT NOT NULL DEFAULT '',
+      source TEXT NOT NULL DEFAULT '',
+      error TEXT NOT NULL DEFAULT '',
+      edited_by TEXT NOT NULL DEFAULT '',
+      edited_at TEXT,
+      boot TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, number)
+    );
+
+    -- Each member's own recap of a session ("What you did", then "The rest
+    -- of the table") and whether they have read it. A member with no row
+    -- (joined later) reads the party's recap and is never nagged about it.
+    CREATE TABLE IF NOT EXISTS session_recap_seats (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+      character_id TEXT NOT NULL DEFAULT '',
+      character_name TEXT NOT NULL DEFAULT '',
+      seat_json TEXT NOT NULL DEFAULT '',
+      note_id TEXT NOT NULL DEFAULT '',
+      read_at TEXT,
+      PRIMARY KEY (campaign_id, number, user_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_session_recap_seats_user ON session_recap_seats (user_id, read_at);
+
+    -- A session's recap in the campaign's Discord channel
+    -- (src/lib/discord/recap-post.ts): where its post stands (review,
+    -- queued, posted, failed, skipped), the message to edit when the recap
+    -- changes and the webhook it was posted through, the recap's version it
+    -- carries (recap_at, its updated_at then), and when to try again after
+    -- Discord asked to wait. Never the webhook's address.
+    CREATE TABLE IF NOT EXISTS session_discord_posts (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      state TEXT NOT NULL,
+      message_id TEXT NOT NULL DEFAULT '',
+      webhook_id TEXT NOT NULL DEFAULT '',
+      posted_at TEXT,
+      recap_at TEXT NOT NULL DEFAULT '',
+      attempts INTEGER NOT NULL DEFAULT 0,
+      retry_at TEXT,
+      error TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, number)
+    );
+
     CREATE TABLE IF NOT EXISTS battle_tokens (
       id TEXT PRIMARY KEY,
       map_id TEXT NOT NULL REFERENCES battle_maps(id) ON DELETE CASCADE,
@@ -1602,6 +1667,10 @@ function ensureSchema(db: SqliteDatabase) {
   // A database that made the table before the seat was kept with it.
   addColumns("table_departures", [["seat_json", `TEXT`]]);
 
+  // Where a bell row leads when it is pressed (a session's recap), a path on
+  // this server; empty for the rows that lead nowhere.
+  addColumns("notifications", [["href", `TEXT NOT NULL DEFAULT ''`]]);
+
   addColumns("campaign_members", [
     // Party-lead mute: the member stays at the table and can read, but the
     // server refuses their actions, asks and side chats until it is lifted.
@@ -2152,12 +2221,48 @@ function ensureSchema(db: SqliteDatabase) {
     // shows it (src/lib/overworld/place-visibility.ts). 0 for every place
     // made before, which is what they always were: shown.
     ["hidden", `INTEGER NOT NULL DEFAULT 0`],
+    // The names a place was known by before a rename everywhere (notes wave
+    // C1, src/lib/codex/rename.ts): a move_party that still says the old name
+    // finds this place instead of founding a second one.
+    ["aliases_json", `TEXT NOT NULL DEFAULT '[]'`],
   ]);
   // The places already on record are filed once, by their names, as a new
   // campaign's are when they are made.
   if (!placesHadParents) {
     fileSubAreasByName(db);
   }
+
+  // The Codex (notes wave C1, src/lib/db/codex.ts). A GM's pin or hide on an
+  // entry, by what it is (an NPC row or a place row), and every rename
+  // everywhere with each text it changed, so the rename can be undone. Not
+  // story state: a rewind leaves both as they are.
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS codex_marks (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK (kind IN ('person','place')),
+      subject_id TEXT NOT NULL,
+      pinned INTEGER NOT NULL DEFAULT 0,
+      hidden INTEGER NOT NULL DEFAULT 0,
+      -- A place the GM put in the players' codex before the party reached it.
+      shown INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, kind, subject_id)
+    );
+    CREATE TABLE IF NOT EXISTS codex_renames (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      kind TEXT NOT NULL CHECK (kind IN ('person','place')),
+      subject_id TEXT NOT NULL,
+      from_name TEXT NOT NULL,
+      to_name TEXT NOT NULL,
+      changes_json TEXT NOT NULL,
+      total INTEGER NOT NULL DEFAULT 0,
+      user_id TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL,
+      undone_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_codex_renames ON codex_renames(campaign_id, created_at);
+  `);
 
   addColumns("battle_tokens", [
     // Walking, flying or burrowing (src/lib/battlemap/types.ts). Flying
@@ -2314,6 +2419,114 @@ function ensureSchema(db: SqliteDatabase) {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_voice_transcript_campaign ON voice_transcript(campaign_id, started_at);
+
+    -- A session played somewhere else and brought in (src/lib/session-upload):
+    -- recorded in the page, uploaded as audio, or pasted as text. The row is
+    -- the job's whole state, so a restart picks it up where it stood. Older
+    -- servers ignore the table, so it needs no schema revision.
+    CREATE TABLE IF NOT EXISTS session_uploads (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      created_by TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      status TEXT NOT NULL,
+      stage TEXT NOT NULL DEFAULT '',
+      done_seconds REAL NOT NULL DEFAULT 0,
+      total_seconds REAL NOT NULL DEFAULT 0,
+      stage_started_at TEXT,
+      engine TEXT NOT NULL DEFAULT '',
+      error TEXT NOT NULL DEFAULT '',
+      played_at TEXT NOT NULL,
+      attendees_json TEXT NOT NULL DEFAULT '[]',
+      files_json TEXT NOT NULL DEFAULT '[]',
+      speakers_json TEXT NOT NULL DEFAULT '{}',
+      text TEXT NOT NULL DEFAULT '',
+      keep_audio INTEGER NOT NULL DEFAULT 0,
+      progress_json TEXT NOT NULL DEFAULT '{}',
+      session_number INTEGER,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      finished_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_session_uploads_campaign ON session_uploads(campaign_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_session_uploads_status ON session_uploads(status);
+
+    -- Who a name on a recording's track is at this table ("Alice" on a
+    -- Discord bot's track is the player of Mara), kept so the next upload
+    -- asks nothing it was told before.
+    CREATE TABLE IF NOT EXISTS session_speaker_names (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name_key TEXT NOT NULL,
+      speaker_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, name_key)
+    );
+  `);
+  // The transcript view (src/lib/voice/transcript-view-logic.ts): a line the
+  // GM corrected says so, and a session uploaded afterwards names its own
+  // session, since its lines are stored long after the time they were said.
+  const transcriptColumns = db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>;
+  if (!transcriptColumns.some((column) => column.name === "session_number")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN session_number INTEGER`);
+  }
+  if (!transcriptColumns.some((column) => column.name === "edited_at")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN edited_at TEXT`);
+  }
+  // Lines of an uploaded session carry the upload and, once it is in the
+  // story, its session number, so a transcript is read per session even
+  // when the session was played weeks before it was brought in. Older
+  // servers ignore the columns. Each is added only when missing, since the
+  // transcript view adds session_number too and either may run first.
+  const uploadColumns = new Set((db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>).map((column) => column.name));
+  const uploadAdds: Array<[string, string]> = [
+    ["upload_id", "TEXT"],
+    ["session_number", "INTEGER"],
+    ["ended_at", "TEXT"],
+    ["track", "TEXT NOT NULL DEFAULT ''"],
+  ];
+  for (const [name, type] of uploadAdds) {
+    if (!uploadColumns.has(name)) db.exec(`ALTER TABLE voice_transcript ADD COLUMN ${name} ${type}`);
+  }
+  db.exec(`CREATE INDEX IF NOT EXISTS idx_voice_transcript_upload ON voice_transcript(upload_id, started_at)`);
+  // Telling voices apart in a one-microphone recording
+  // (src/lib/speaker-separation): which voice said each line (1, 2, ...;
+  // NULL when the GM placed the line by hand or nobody could tell), the
+  // voices an upload heard and who the GM said each is, where in the
+  // recording each voice spoke, and the voice prints a table keeps so a
+  // later session recognises its people. A print is numbers a speaker model
+  // gives, never sound; each comes from one voice of one upload, so naming
+  // that voice again moves it, and a member who forgets theirs deletes the
+  // rows. Older servers ignore all of it.
+  if (!uploadColumns.has("voice")) {
+    db.exec(`ALTER TABLE voice_transcript ADD COLUMN voice INTEGER`);
+  }
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS session_upload_voices (
+      upload_id TEXT NOT NULL REFERENCES session_uploads(id) ON DELETE CASCADE,
+      voice INTEGER NOT NULL,
+      print BLOB NOT NULL,
+      seconds REAL NOT NULL,
+      guess_json TEXT,
+      choice_json TEXT,
+      has_sample INTEGER NOT NULL DEFAULT 0,
+      PRIMARY KEY (upload_id, voice)
+    );
+    CREATE TABLE IF NOT EXISTS session_upload_timelines (
+      upload_id TEXT PRIMARY KEY REFERENCES session_uploads(id) ON DELETE CASCADE,
+      runs_json TEXT NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS voice_prints (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      owner TEXT NOT NULL,
+      user_id TEXT REFERENCES users(id) ON DELETE CASCADE,
+      upload_id TEXT NOT NULL,
+      voice INTEGER NOT NULL,
+      print BLOB NOT NULL,
+      seconds REAL NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (upload_id, voice)
+    );
+    CREATE INDEX IF NOT EXISTS idx_voice_prints_campaign ON voice_prints(campaign_id, owner);
   `);
 
   // Read-aloud voices for speakers who are not NPCs (issue 97): a character
@@ -2817,6 +3030,11 @@ function ensureSchema(db: SqliteDatabase) {
     // 0.1): their personality axes, kept when the sheet is dismissed so a
     // deed still weighs by who they are. '' for every ordinary NPC.
     ["companion_sheet_id", `TEXT NOT NULL DEFAULT ''`],
+    // The name their stand-in face was picked from (src/lib/placeholders.ts
+    // npcFaceSeed), written when they are first renamed: '' while it is
+    // still their name. Kept so a rename never swaps the face the table
+    // knows, and so an existing campaign keeps every face it shows today.
+    ["face_seed", `TEXT NOT NULL DEFAULT ''`],
   ]);
 
   addColumns("relationships", [

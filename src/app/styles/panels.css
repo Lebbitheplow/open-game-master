@@ -87,7 +87,9 @@
       inset: -0.7rem;
     }
   }
-  [data-theme="light"] .pk-tick {
+  /* An empty box only: the day theme's paper ground came after the ticked
+     gold at the same weight, so every ticked box read as empty by day. */
+  [data-theme="light"] .pk-tick:not([aria-checked="true"]):not([data-checked]) {
     background: rgba(255, 252, 240, 0.7);
   }
 

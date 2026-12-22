@@ -3,7 +3,10 @@ import { isErrorResponse, requireMember, requireStoryAuthority, steersStory } fr
 import { getDiscordLink, recordDiscordPost, setDiscordWebhook } from "@/lib/db/discord";
 import { isAgentRequest } from "@/lib/dm/agent-turn";
 import { checkWebhook, postToDiscord } from "@/lib/discord/discord";
-import { helloPayload, parseWebhookUrl } from "@/lib/discord/discord-logic";
+import { helloPayload, maskWebhook, parseWebhookUrl } from "@/lib/discord/discord-logic";
+import { webhookGone } from "@/lib/discord/recap-post";
+import { campaignSeats } from "@/lib/db/campaigns";
+import { hasHumanDm } from "@/lib/dm/viewer";
 import { isPlaytest, isWorkshop } from "@/lib/workshop/kind";
 
 export const runtime = "nodejs";
@@ -14,6 +17,9 @@ export const dynamic = "force-dynamic";
 // channel's webhook, tests it or removes it; every member may ask whether
 // there is one, so the share dialog can offer "Send to our Discord". The
 // webhook address is answered to nobody: it is a password to the channel.
+// Whoever manages it is shown it masked (the last digits of its id, never
+// its token) with the name Discord gives it, and whether Discord has said
+// it is gone.
 
 const NOT_HERE = "Only a campaign posts to Discord, not a workshop or a test fight.";
 
@@ -29,9 +35,19 @@ export async function GET(
   const prep = isWorkshop(context.campaign) || isPlaytest(context.campaign);
   const link = prep ? null : getDiscordLink(campaignId);
   if (prep || !steersStory(context)) {
-    return Response.json({ connected: Boolean(link) });
+    // A webhook Discord no longer knows offers nobody "Send to our Discord".
+    return Response.json({ connected: Boolean(link && !link.gone) });
   }
-  return Response.json({ connected: Boolean(link), canManage: true, ...(link?.lastPost ? { lastPost: link.lastPost } : {}) });
+  return Response.json({
+    connected: Boolean(link),
+    canManage: true,
+    // A person runs this table: each recap waits for them to post it.
+    reviewFirst: hasHumanDm(campaignSeats(context.campaign)),
+    ...(link
+      ? { masked: maskWebhook(link.webhookUrl), ...(link.name ? { name: link.name } : {}), ...(link.gone ? { gone: true } : {}) }
+      : {}),
+    ...(link?.lastPost ? { lastPost: link.lastPost } : {}),
+  });
 }
 
 // null or "" removes the channel. The address must be a Discord webhook
@@ -71,8 +87,8 @@ export async function PUT(
   if (!checked.ok) {
     return Response.json({ error: checked.error }, { status: 400 });
   }
-  setDiscordWebhook(campaignId, webhook.url);
-  return Response.json({ connected: true, canManage: true });
+  setDiscordWebhook(campaignId, webhook.url, checked.name);
+  return Response.json({ connected: true, canManage: true, masked: maskWebhook(webhook.url), ...(checked.name ? { name: checked.name } : {}) });
 }
 
 const postSchema = z.object({ action: z.literal("test") });
@@ -106,7 +122,10 @@ export async function POST(
   const lastPost = { at: new Date().toISOString(), ok: sent.ok, kind: "test" as const, ...(sent.ok ? {} : { error: sent.error }) };
   recordDiscordPost(campaignId, link.webhookUrl, lastPost);
   if (!sent.ok) {
-    return Response.json({ error: sent.error, lastPost }, { status: 502 });
+    if (sent.gone) {
+      webhookGone(context.campaign, link.webhookUrl, null);
+    }
+    return Response.json({ error: sent.error, lastPost, ...(sent.gone ? { gone: true } : {}) }, { status: 502 });
   }
   return Response.json({ ok: true, lastPost });
 }

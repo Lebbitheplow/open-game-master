@@ -27,6 +27,8 @@ import { restoreXCardPauses } from "@/lib/dm/safety";
 import { restoreTableBreaks, tableBreakOn } from "@/lib/dm/table-break";
 import { waitsForTable } from "@/lib/dm/table-wait";
 import { restoreSessionHolds, sessionHoldOn } from "@/lib/dm/session-hold";
+import { resumeSessionUploads } from "@/lib/session-upload/job";
+import { resumeSessionRecaps } from "@/lib/dm/session-recap";
 import { rearmAfterRollKeeps } from "@/lib/dm/after-roll-timer";
 import { rearmOpportunityAsks } from "@/lib/dm/opportunity-ask-timer";
 import { haltDmTurn, resumeDmTurn } from "@/lib/dm/turn";
@@ -74,6 +76,8 @@ export type RestartRecovery = {
   maps: number;
   // Tables whose newest line had lost the turn it asked for, asked again.
   asked: number;
+  // Session recaps the last process had queued or under way, started again.
+  recaps: number;
 };
 
 export function recoverDmAfterRestart(): RestartRecovery | null {
@@ -122,7 +126,13 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
   // Last, so a table with a turn halted, resumed or still parked above is
   // read as it now stands.
   const asked = askForLostTurns();
-  const recovery = { xCards, breaks, sessions, halted, resumed, closed, maps, asked };
+  // A session recap the last process was writing is written again from its
+  // start: its model calls died with it.
+  const recaps = resumeSessionRecaps();
+  const recovery = { xCards, breaks, sessions, halted, resumed, closed, maps, asked, recaps };
+  // Sessions being brought in from elsewhere carry on from their last
+  // stored step (src/lib/session-upload/job.ts), after the holds above.
+  const uploads = resumeSessionUploads();
   const done = [
     xCards ? `${xCards} raised X-card(s) raised again` : "",
     breaks ? `${breaks} table break(s) paused again` : "",
@@ -132,6 +142,8 @@ export function recoverDmAfterRestart(): RestartRecovery | null {
     closed ? `${closed} parked turn(s) the story has moved past closed` : "",
     maps ? `${maps} interrupted map render(s) marked failed` : "",
     asked ? `${asked} table(s) with a line still waiting on the GM asked for its turn again` : "",
+    uploads ? `${uploads} session upload(s) resumed` : "",
+    recaps ? `${recaps} session recap(s) taken up again` : "",
   ].filter(Boolean);
   if (done.length) {
     console.log(`[dm] after the restart: ${done.join("; ")}`);

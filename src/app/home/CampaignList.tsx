@@ -3,13 +3,17 @@
 import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
 import { CampaignCover } from "@/components/CampaignCover";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
-import { ExportMenu } from "@/app/campaigns/[campaignId]/ExportMenu";
+// ExportDialog here is the on-demand one ExportMenu exports, so the dialog
+// stays out of the home page's first load.
+import { ExportDialog, ExportMenu } from "@/app/campaigns/[campaignId]/ExportMenu";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { slotLine, statusLabel, steersStory, type HomeCampaign } from "@/app/home/types";
 
 // "Your tables": every campaign this account sits at, laid out as save
@@ -95,6 +99,8 @@ function SaveSlot({
   const locale = useLocale();
   const ended = campaign.status === "ended";
   const router = useRouter();
+  const exportDialog = hostOffers(useCapabilities(), "transcriptView");
+  const [exporting, setExporting] = useState(false);
   // The same doors as the slot and its three buttons, under a right-click or
   // a long press. The buttons stay: the menu is a second way, not the only one.
   const menu: ContextMenuItem[] = [
@@ -104,9 +110,15 @@ function SaveSlot({
     ...(campaign.status === "active" && steersStory(campaign, userId)
       ? [{ id: "prep", label: t("Open prep"), glyph: "tab-journal", onSelect: () => router.push(`/campaigns/${campaign.id}?view=prep`) }]
       : []),
-    { id: "export-html", label: t("Export story: HTML page"), glyph: "ui-export", separated: true, onSelect: () => downloadStory(campaign.id, "html") },
-    { id: "export-odt", label: t("Export story: OpenDocument (.odt)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "odt") },
-    { id: "export-docx", label: t("Export story: Word (.docx)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "docx") },
+    // A host with the export dialog opens it (every format, what goes in);
+    // an older one keeps its three downloads.
+    ...(exportDialog
+      ? [{ id: "export", label: t("Export story..."), glyph: "ui-export", separated: true, onSelect: () => setExporting(true) }]
+      : [
+          { id: "export-html", label: t("Export story: HTML page"), glyph: "ui-export", separated: true, onSelect: () => downloadStory(campaign.id, "html") },
+          { id: "export-odt", label: t("Export story: OpenDocument (.odt)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "odt") },
+          { id: "export-docx", label: t("Export story: Word (.docx)"), glyph: "ui-export", onSelect: () => downloadStory(campaign.id, "docx") },
+        ]),
     ...(steersStory(campaign, userId)
       ? [{ id: "duplicate", label: t("Duplicate"), glyph: "ui-duplicate", separated: true, disabled: cloning, onSelect: onClone }]
       : []),
@@ -117,7 +129,11 @@ function SaveSlot({
   return (
     <ContextMenu items={menu} label={campaign.title} className="h-full">
       <div className={cn("ts-slot motion-card group", ended && "ts-slot-ended")}>
-        <Link href={`/campaigns/${campaign.id}`} className="ts-slot-door" data-no-motion>
+        <Link
+          href={campaign.glance?.sessionRecap?.unread ? `/campaigns/${campaign.id}?recap=${campaign.glance.sessionRecap.number}` : `/campaigns/${campaign.id}`}
+          className="ts-slot-door"
+          data-no-motion
+        >
           <span className="ts-slot-art">
             <CampaignCover
               cover={campaign.cover}
@@ -140,13 +156,19 @@ function SaveSlot({
           </span>
           <span className="ts-slot-title">{campaign.title}</span>
           <span className="ts-slot-line">{slotLine(t, campaign, userId, locale)}</span>
+          {campaign.glance?.sessionRecap?.unread ? (
+            // A session's recap this account has not read (src/lib/dm/session-recap.ts).
+            <span className="ts-slot-recap motion-pop" data-recap-ready="">
+              {t("Recap ready")}
+            </span>
+          ) : null}
           <span className="ts-slot-meta">
             {t("Level {level} start · {difficulty}", { level: campaign.startingLevel, difficulty: campaign.difficulty })}
             {campaign.maxPlayers === 1 ? t(" · solo") : ""}
           </span>
         </Link>
         <span className="ts-slot-actions tap-row">
-          <ExportMenu campaignId={campaign.id} variant="tile-icon" />
+          <ExportMenu campaignId={campaign.id} variant="tile-icon" steersStory={steersStory(campaign, userId)} />
           {steersStory(campaign, userId) ? (
             <Tooltip content={t("Copy the world into a new campaign, without the transcript")}>
               <button
@@ -182,6 +204,11 @@ function SaveSlot({
           ) : null}
         </span>
       </div>
+      {exporting ? (
+        <Suspense fallback={null}>
+          <ExportDialog open onOpenChange={setExporting} campaignId={campaign.id} steersStory={steersStory(campaign, userId)} />
+        </Suspense>
+      ) : null}
     </ContextMenu>
   );
 }

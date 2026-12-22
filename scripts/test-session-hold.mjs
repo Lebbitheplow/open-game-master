@@ -224,12 +224,22 @@ await test("each session's recap tells that session from its start, not the one 
       .prepare(`UPDATE campaign_events SET payload_json = json_set(payload_json, '$.at', ?) WHERE campaign_id = ? AND type = 'session_ended'`)
       .run(Date.now() - 7 * 24 * 60 * 60 * 1000, t.world.campaignId);
   const recapAsked = () => JSON.stringify(model.requests.filter((body) => JSON.stringify(body).includes("Previously, on")).at(-1) ?? {});
+  // The model writes "Previously" only for a session with no stored recap
+  // (an old campaign's): a session's own recap, written when it ends, is
+  // read back instead (scripts/test-session-recaps.mjs). So this table's are
+  // let finish and taken away, as if these sessions ended before recaps.
+  const { sessionRecapsSettled } = await import("../src/lib/dm/session-recap.ts");
+  const asBeforeRecaps = async () => {
+    await sessionRecapsSettled();
+    getDatabase().prepare(`DELETE FROM session_recaps WHERE campaign_id = ?`).run(t.world.campaignId);
+  };
 
   say("You board the ferry at dawn.");
   for (let at = 0; at < 30; at += 1) say(`The river winds on, bend ${at}.`);
   say("You reach the drowned gate.");
   await t.post(t.lead, { action: "end" });
   aWeekPasses();
+  await asBeforeRecaps();
   model.script([reply({ text: "Last time, you rode the ferry to the drowned gate." })]);
   await t.post(t.lead, { action: "start" });
   await settleQueue(t.world.campaignId);
@@ -241,6 +251,7 @@ await test("each session's recap tells that session from its start, not the one 
   say("Beyond the gate stands a lighthouse with no keeper.");
   await t.post(t.lead, { action: "end" });
   aWeekPasses();
+  await asBeforeRecaps();
   model.script([reply({ text: "Last time, you found the empty lighthouse." })]);
   await t.post(t.lead, { action: "start" });
   await settleQueue(t.world.campaignId);

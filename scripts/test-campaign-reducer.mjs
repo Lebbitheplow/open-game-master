@@ -382,4 +382,20 @@ test("a revealed roll is staged for a seat that never held it, not for its rolle
   assert.deepEqual(shown.recentRolls.map((entry) => entry.seq), [11, 12], "news to a seat that held it hidden");
 });
 
+test("older lines brought in for a jump stay in seq order and survive the next line", () => {
+  const line = (seq) => ({ id: `m${seq}`, seq, authorType: "dm", content: `line ${seq}`, createdAt: "" });
+  const recent = Array.from({ length: 200 }, (_, index) => line(300 + index));
+  const held = campaignReducer(loaded, { type: "snapshot", payload: { lastSeq: 499, messages: recent } });
+  const older = [line(120), line(121), line(299)];
+  const joined = campaignReducer(held, { type: "olderMessages", messages: [...older, line(300)] });
+  assert.equal(joined.messages.length, 203, "one copy of a line already held");
+  assert.deepEqual(joined.messages.slice(0, 3).map((message) => message.seq), [120, 121, 299]);
+  assert.equal(campaignReducer(held, { type: "olderMessages", messages: [] }), held);
+  // A new line no longer cuts back to two hundred under the reader.
+  const next = campaignReducer(joined, event("message_added", { message: line(500) }, 500));
+  assert.equal(next.messages.length, 203);
+  assert.equal(next.messages[0].seq, 121, "the oldest makes room, the rest stay");
+  assert.equal(next.messages.at(-1).seq, 500);
+});
+
 console.log(`\n${passed} campaign reducer tests passed.`);

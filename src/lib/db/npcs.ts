@@ -71,6 +71,9 @@ export type Npc = {
   arcCastId: string;
   // A face, as a /uploads/ path, or "". Shown, never read by any rule.
   portraitUrl: string;
+  // The name their stand-in face is picked from once they were renamed, ""
+  // while it is still their name (npcFaceSeed in src/lib/placeholders.ts).
+  faceSeed: string;
   // Their own read-aloud voice, or null for the narrator's.
   voice: NpcVoice | null;
   // The faction they belong to (src/lib/db/factions.ts); "" for none.
@@ -131,6 +134,7 @@ type NpcRow = {
   pressure_json: string;
   arc_cast_id: string;
   portrait_url: string | null;
+  face_seed?: string | null;
   role: string | null;
   gender: string | null;
   race?: string | null;
@@ -174,6 +178,7 @@ function mapNpc(row: NpcRow): Npc {
     // Refused rather than trusted, the same belt and braces a map backdrop
     // gets: a path that is not one this app wrote reads back as no face.
     portraitUrl: isUploadedImagePath(row.portrait_url) ? row.portrait_url : "",
+    faceSeed: row.face_seed ?? "",
     voice: normalizeNpcVoice(parseJson<unknown>(row.voice_json ?? "null", null)),
     factionId: row.faction_id ?? "",
     statBlock: row.stat_block ?? "",
@@ -412,6 +417,12 @@ export function createNpcFromDraft(campaignId: string, draft: NpcDraft): Npc {
   return mapNpc(db.prepare(`SELECT * FROM npcs WHERE id = ?`).get(id) as NpcRow);
 }
 
+// A person with no portrait draws a stand-in face picked from their name
+// (npcFaceSeed). Renamed, they keep the face the table knows: the first
+// rename pins it to the name it was picked from. Its one value is the new
+// name; SQLite reads every right-hand side from the row as it was.
+const PIN_FACE_SEED = `face_seed = CASE WHEN face_seed = '' AND name != ? THEN name ELSE face_seed END`;
+
 // The whole record at once. The pressure meter and the arc cast link are
 // deliberately absent: pressure is a counter the chapter engine owns, and
 // the cast link is name-matched, so a form that wrote either would be
@@ -431,10 +442,11 @@ export function updateNpcFromDraft(campaignId: string, npcId: string, draft: Npc
   const aliases = normalizeName(row.name) && normalizeName(row.name) !== normalizeName(draft.name) && !known ? mergeAliases(draft.aliases.slice(-11), row.name) : draft.aliases;
   db.prepare(
     `UPDATE npcs
-     SET name = ?, attitude = ?, trait = ?, location = ?, role = ?, gender = ?, race = ?, attraction_json = ?, aliases_json = ?,
+     SET ${PIN_FACE_SEED}, name = ?, attitude = ?, trait = ?, location = ?, role = ?, gender = ?, race = ?, attraction_json = ?, aliases_json = ?,
          personality_json = ?, goals_json = ?, relations_json = ?, voice_json = ?, faction_id = ?, stat_block = ?, updated_at = ?
      WHERE id = ?`,
   ).run(
+    draft.name,
     draft.name,
     draft.attitude,
     draft.trait,
@@ -526,6 +538,14 @@ export function setNpcAttitude(id: string, attitude: Attitude, turnId: string): 
 export function markNpcMet(id: string): Npc | null {
   const db = getDatabase();
   db.prepare(`UPDATE npcs SET met_at = ? WHERE id = ? AND met_at = ''`).run(nowIso(), id);
+  return touchedRow(id);
+}
+
+// The table now knows their name because whoever runs the story said so
+// (the Codex's Show to players, for a person introduced at a table that
+// plays outside the app). The first hearing is kept.
+export function markNpcHeard(id: string): Npc | null {
+  getDatabase().prepare(`UPDATE npcs SET heard_at = ? WHERE id = ? AND heard_at = ''`).run(nowIso(), id);
   return touchedRow(id);
 }
 
@@ -628,9 +648,11 @@ export function renameNpc(npcId: string, name: string, aliases: string[]): Npc |
   if (!npc) {
     return null;
   }
+  // The right-hand sides read the row as it was: the face is pinned to the
+  // name it was picked from before the name changes (pinFaceSeed).
   db.prepare(
-    `UPDATE npcs SET name = ?, aliases_json = ?, updated_at = ? WHERE id = ?`,
-  ).run(name, JSON.stringify(aliases), nowIso(), npcId);
+    `UPDATE npcs SET ${PIN_FACE_SEED}, name = ?, aliases_json = ?, updated_at = ? WHERE id = ?`,
+  ).run(name, name, JSON.stringify(aliases), nowIso(), npcId);
   // Facts are indexed BY subject, so a rename that left them behind would
   // split one NPC's record in two for retrieval. This is a structured
   // pointer, not narration, which is why it is safe to update.

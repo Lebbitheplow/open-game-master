@@ -66,6 +66,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // whole map (an AI table's lead holds the story's secrets, not this
   // route). It used to reach every seat with each hidden value in full.
   attributes_updated: { kind: "dm", right: "fullMap" },
+  // A session recap's Discord post moved (posted, waiting, refused): only
+  // the number rides it, for the post box in the recap of whoever runs the
+  // story, the seats that may post (src/lib/discord/recap-post.ts).
+  session_recap_discord: { kind: "dm", right: "secretStory" },
 
   // ---- the whole table ----
   // Narration and the transcript.
@@ -136,6 +140,12 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   facts_updated: TABLE,
   quests_updated: TABLE,
   lore_updated: TABLE,
+  // The GM pinned or hid a codex entry (src/lib/codex): carries nothing, so
+  // each seat asks for its own view.
+  codex_updated: TABLE,
+  // A rename everywhere rewrote the record (src/lib/codex/rename.ts): carries
+  // nothing, and every seat reads its snapshot again.
+  names_rewritten: TABLE,
   // The party's Atlas changed (src/lib/db/party-atlas.ts): sent only when
   // what players see did, and carrying nothing, so each seat asks for its
   // own view.
@@ -190,6 +200,9 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   side_activity: TABLE,
   ask_activity: TABLE,
   transcript_updated: TABLE,
+  // A session being brought in moved on (src/lib/session-upload/job.ts):
+  // its id, status and stage, no words of it; the GM's list reads the rest.
+  session_upload: TABLE,
   // The director's arm is published already redacted.
   director_armed: TABLE,
   // Members and seats.
@@ -218,6 +231,10 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // A session ended and the next one started (issue 586): every seat leaves
   // play together and comes back together.
   session_ended: TABLE,
+  // A session recap's state and its progress in words: no recap text rides
+  // the stream (each seat reads its own through the route).
+  session_recap_updated: TABLE,
+  session_recap_progress: TABLE,
   session_started: TABLE,
   // Media and sound.
   image_ready: TABLE,

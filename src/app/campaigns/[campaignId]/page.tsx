@@ -59,6 +59,7 @@ export default function CampaignPage({
     markCameraDone,
     markTitleCardShown,
     markScareDone,
+    addOlderMessages,
     playSting,
     dismissClockNotice,
   } = useCampaignStream(campaignId);
@@ -143,6 +144,7 @@ export default function CampaignPage({
             markCameraDone,
             markTitleCardShown,
             markScareDone,
+            addOlderMessages,
             playSting,
           }}
         />

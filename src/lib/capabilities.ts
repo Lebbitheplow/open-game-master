@@ -69,6 +69,10 @@ export const SERVER_FEATURES = {
   // no such page, so the home menu, the account menu and the friends list
   // leave out their ways in.
   sanctuary: true,
+  // The Codex (notes wave C1, /api/campaigns/[id]/codex): the people and
+  // places the party has met, and the GM's rename everywhere. An older host
+  // has no such route, so the Story tab leaves its Codex section out.
+  codex: true,
   // Themes players make in a workshop (src/lib/db/custom-themes.ts).
   customThemes: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
@@ -124,6 +128,11 @@ export const SERVER_FEATURES = {
   // /api/campaigns/[id]/session, `sessionHold` in the table's snapshot, and
   // `nextSession` on the home list.
   sessions: true,
+  // Session recaps (src/lib/dm/session-recap.ts): GET/POST
+  // /api/campaigns/[id]/session-recaps and .../[number], Story > Sessions,
+  // the "Last session" card, `sessionRecap` on the home list, and `href` on
+  // a bell row. An older host shows none of them.
+  sessionRecaps: true,
   // "Bring in a new hero" for a player whose heroes have all fallen: the
   // seat doors let them in at a table that plays one character each, and
   // GET /sheet answers the level the replacement joins at
@@ -134,6 +143,13 @@ export const SERVER_FEATURES = {
   // server posts when a session ends. An older host has no channel to post to,
   // so the share dialog's "Send to our Discord" and the settings row hide.
   discordPosts: true,
+  // A session's recap in the campaign's Discord channel, from the session
+  // recaps (src/lib/discord/recap-post.ts): GET/POST
+  // /api/campaigns/[id]/session-recaps/[number]/discord, the post box in the
+  // GM's recap ("Post to Discord", "Update the post"), and the webhook's
+  // name, mask and "gone" in GET /discord. An older host posts its own
+  // recap at the session's end and shows no post box.
+  discordRecaps: true,
   // An enemy's Dash, Disengage and Dodge (issue #621): take_action with
   // enemyId for any of them, the Monster Hand's cards for them, and
   // `movement` on an enemy's actions in the GM's view of the fight. An older
@@ -665,6 +681,38 @@ export const SERVER_FEATURES = {
   // phase-logic.ts, regional-logic.ts): an older host's block check drops
   // both fields unread, so the monster editor leaves their groups out there.
   bossPhases: true,
+  // The transcript view and the export dialog (the notes and recordings
+  // wave): Story > Transcript reads /transcript and corrects its lines, and
+  // Export story opens a dialog that starts /export/jobs with Markdown, PDF
+  // and its section checklist. An older host has neither route, so the app
+  // leaves the tab out and keeps the three-format menu there.
+  transcriptView: true,
+  // Add a session (/api/campaigns/[id]/session-uploads, src/lib/session-upload):
+  // a session played elsewhere recorded in the page, uploaded or pasted,
+  // transcribed and written into the story in the background. An older
+  // host has no such route, so the table leaves the button and the "Add
+  // your first session" empty state out there.
+  sessionUpload: true,
+  // "Paint from this entry" in the table's Lore panel: WorldForge's Paint
+  // jobs on a lore entry, painted from the entry's open words in the table's
+  // scene look, its :::secret passages left out. An older host painted the
+  // whole body, secrets and all, so the button is left out there.
+  lorePictures: true,
+  // "Paint from this entry" on a Codex person or place with no picture:
+  // world/ai's paint with from "codex", painted from what the party may read
+  // of them. An older host refuses the field, so the button is left out.
+  codexPictures: true,
+  // Tallies on the character sheet and the Party tab
+  // (/api/campaigns/[id]/tallies): damage, final blows, healing, crits and
+  // the rest, counted from the record. An older host has no such route.
+  characterTallies: true,
+  // Telling voices apart in a one-microphone session (src/lib/speaker-separation):
+  // an upload's voices, their samples (/session-uploads/[id]/voices/[n]),
+  // naming them (PATCH voices, POST write), the voice print a member keeps
+  // (/api/campaigns/[id]/voice-print) and Admin > Speech's "voices" model.
+  // An older host has none of these, so the upload screen, the table's
+  // settings and the admin card leave them out there.
+  speakerSeparation: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

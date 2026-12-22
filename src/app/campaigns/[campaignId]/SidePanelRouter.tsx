@@ -3,7 +3,7 @@
 import type { TableTimer } from "@/lib/dm/table-timer-logic";
 import { playingSheet, turnCharacterId, turnFromEncounter, turnHudBudget } from "@/lib/battlemap/hand-table";
 import { initiativeCharacter } from "@/lib/player-characters";
-import { BookMarked, BookOpen, CalendarClock, Flag, Heart, History, KeyRound, ListChecks, Megaphone, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
+import { BookMarked, BookOpen, CalendarClock, CalendarDays, Contact, Flag, Heart, History, KeyRound, ListChecks, Megaphone, Mic, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
@@ -62,9 +62,9 @@ import { scaresOn } from "@/lib/dm/scare-logic";
 // browser is idle after the table is up (side-panel-loaders.ts). Each waits
 // behind its own Suspense, so a section's tabs stay put while it arrives.
 const {
-  BattleMapPanel, BondsPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
+  BattleMapPanel, BondsPanel, CodexPanel, ContextPanel, DmConsolePanel, DmInboxPanel, DmWhisperPanel, EventLog, FactionsPanel,
   FactsPanel, LeadPanel, LorePanel, MapPanel, MarketPanel, NotesPanel, OverworldPanel, PartyAtlasPanel, PinsPanel, QuestsPanel,
-  SessionSettings, SideChatPanel, StoryPanel, TimelinePanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel, WorldNewsPanel,
+  SessionSettings, SessionsPanel, SideChatPanel, StoryPanel, TimelinePanel, TranscriptPanel, WorldForgePanel, StoryCluesPanel, StoryClocksPanel, WorldNewsPanel,
 } = panels;
 
 // Everything the side panel's content needs. SidePanel adds the rail's own
@@ -187,6 +187,11 @@ export type SidePanelRouterProps = {
   worldVersion?: number;
   // Bumped on lore_updated, so the lore list reads itself again.
   loreVersion?: number;
+  // Bumped on transcript_updated, so Story > Transcript reads itself again.
+  transcriptVersion?: number;
+  // Bumped when a codex entry was pinned or hidden, or the people this seat
+  // knows changed, so the Codex reads itself again (notes wave C1).
+  codexVersion?: number;
   // Bumped on realms_updated, and per realm on region_updated (issue 1352):
   // the region map and the area list read their realms and maps again.
   realmsVersion?: number;
@@ -286,6 +291,8 @@ export function SidePanelRouter({
   factionsVersion = 0,
   worldVersion = 0,
   loreVersion = 0,
+  transcriptVersion = 0,
+  codexVersion = 0,
   realmsVersion = 0,
   regionVersions,
   shopsVersion = 0,
@@ -354,8 +361,16 @@ export function SidePanelRouter({
   // Secrets, clues and clocks are the story's own prep: only the seat that
   // steers it sees them, and only on a host that keeps them.
   const storyPrep = steersStory && hostOffers(capabilities, "storyPrep");
+  const transcriptView = hostOffers(capabilities, "transcriptView");
+  // The Codex sits beside the chapters (notes wave C1): who and where the
+  // party has met is what a player who missed a session looks up first. An
+  // older host has no codex route, so the section is left out there.
+  const offersCodex = hostOffers(capabilities, "codex");
   const storySubTabs: SubTabDef<StorySection>[] = [
     ["story", t("Chapters"), BookOpen],
+    // Every ended session and its recap (src/lib/dm/session-recap.ts).
+    ...(hostOffers(capabilities, "sessionRecaps") ? ([["sessions", t("Sessions", { context: "table.side.sessions" }), CalendarDays]] as SubTabDef<StorySection>[]) : []),
+    ...(offersCodex ? ([["codex", t("Codex"), Contact]] as SubTabDef<StorySection>[]) : []),
     ["quests", t("Quests"), ListChecks],
     // Word around town (the living world): every seat, on a host that keeps it.
     ...(hostOffers(capabilities, "livingWorld") ? ([["news", t("News", { context: "table.side.news" }), Megaphone]] as SubTabDef<StorySection>[]) : []),
@@ -368,6 +383,8 @@ export function SidePanelRouter({
     ["timeline", t("Timeline", { context: "table.side.timeline" }), History],
     ["facts", t("Facts"), BookMarked],
     ["log", t("Log"), ScrollText],
+    // What was said aloud, for every seat: an older host has no such route.
+    ...(transcriptView ? ([["transcript", t("Transcript", { context: "table.side.transcript" }), Mic]] as SubTabDef<StorySection>[]) : []),
   ];
 
   // Who is running the game, in the shape src/lib/dm/viewer.ts asks for. The
@@ -741,12 +758,23 @@ export function SidePanelRouter({
                 steersStory={steersStory}
                 refreshFacts={refreshFacts}
               />
-              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} />
+              <LorePanel campaignId={campaignId} steersStory={steersStory} isDm={adjudicates} members={members} refreshKey={loreVersion} picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)} />
             </div>
+          ) : storySection === "codex" && offersCodex ? (
+            <CodexPanel
+              campaignId={campaignId}
+              steersStory={steersStory}
+              refreshKey={`${codexVersion}:${loreVersion}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
+              picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)}
+            />
+          ) : storySection === "sessions" ? (
+            <SessionsPanel campaignId={campaignId} steersStory={steersStory} />
           ) : storySection === "quests" ? (
             <QuestsPanel campaignId={campaignId} steersStory={steersStory} refreshKey={questsVersion} storyVersion={storyVersion} />
           ) : storySection === "timeline" ? (
             <TimelinePanel campaignId={campaignId} refreshKey={`${chapters.length}:${facts.length}:${questsVersion}`} />
+          ) : storySection === "transcript" ? (
+            <TranscriptPanel campaignId={campaignId} steersStory={steersStory} refreshKey={transcriptVersion} />
           ) : storySection === "log" ? (
             <EventLog
               campaignId={campaignId}

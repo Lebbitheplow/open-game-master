@@ -22,6 +22,7 @@ import { RulesPanel } from "@/app/campaigns/[campaignId]/RulesPanel";
 import { StoryAiPanel } from "@/app/campaigns/[campaignId]/StoryAiPanel";
 import { DiscordPanel, useDiscordSettings } from "@/app/campaigns/[campaignId]/DiscordPanel";
 import { prefersReducedMotion } from "@/lib/effects-mode";
+import { VoicePrintCard } from "@/app/campaigns/[campaignId]/SessionVoices";
 
 // Settings tab of the session side panel. Two authorities meet here: campaign
 // details belong to the lead (the PATCH /api/campaigns/[id] gate), while game
@@ -127,6 +128,8 @@ export function SessionSettings({
           <p className="reveal mt-1 line-clamp-2 text-xs text-stone-500">{t("Setting: {theme}", { theme: campaign.theme })}</p>
         ) : null}
       </div>
+
+      <VoicePrintCard campaignId={campaign.id} />
 
       {/* Every seat at the table reloads when this lands (the import
           route's prep_imported ping), so nothing here needs refreshing. */}

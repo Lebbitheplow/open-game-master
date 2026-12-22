@@ -68,6 +68,7 @@ const REGISTRY = {
   "cast.ts:__odmCastNames": { kind: PLUMBING, what: "the cast's names as last seen: empty, the next table open records them and the backfill reads the transcript again" },
   "fight-portraits.ts:__odmFightPortraits": { kind: PLUMBING, what: "Cast members sent to the painter at a fight: empty, one still without a face is asked for again at their next fight" },
   "speech-reread.ts:__odmSpeechBackfilled": { kind: PLUMBING, what: "campaigns whose transcript was read again this start: empty, the next table open reads it again, and a line already given keeps its speaker" },
+  "session-recap.ts:__odmSessionRecaps": { kind: PLUMBING, what: "the recap jobs queued and running: each one's row is stored, and a restart takes up every recap left queued or half written (resumeSessionRecaps)" },
   "chapter-close.ts:__odmChapterPacing": { kind: PLUMBING, what: "chapter pacing counters, rebuilt from the transcript" },
   "chronal-shift.ts:__odmArmedShifts": { kind: PLUMBING, what: "armed only while one call runs" },
   "claims.ts:__odmReaderReplies": { kind: PLUMBING, what: "a cache of reader replies" },

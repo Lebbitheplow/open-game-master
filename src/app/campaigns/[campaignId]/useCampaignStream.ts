@@ -51,6 +51,7 @@ import { DEPARTING_KEPT_MS, type DepartingSheet } from "@/app/campaigns/[campaig
 import type { DmJobView } from "@/lib/dm/job-stage-logic";
 import type { VoiceRosterEntry } from "@/lib/voice/types";
 import { navigateTo } from "@/lib/navigation";
+import { announceRecapEvent } from "@/app/campaigns/[campaignId]/session-recaps-client";
 import { announceDmStatus } from "@/lib/dm-status-event";
 import { registerBrowserSpecies } from "@/lib/srd/race-id";
 import { registerBrowserSubclassExtras, type SubclassExtras } from "@/lib/srd/subclass-tables";
@@ -66,6 +67,7 @@ import { registerPackClasses, type PackClassTable } from "@/lib/classes/pack-cla
 import { revealIsNews, STAGE_HEARD_MAX } from "@/lib/dice/roll-stage-logic";
 import type { WorkshopClass } from "@/lib/homebrew/class-data";
 import { useCampaignAppearance } from "@/lib/theme-mode";
+import { mergeOlder } from "@/lib/chronicle-jump-logic";
 
 export type DmStatus =
   | "idle"
@@ -161,7 +163,8 @@ export type ItemProposal = {
   toCharacterId?: string;
   offer?: { toCharacterId: string; give: Array<{ name: string; qty: number }>; giveCp: number; want: Array<{ name: string; qty: number }>; wantCp: number } | null;
   // An NPC's romantic advance (issue 501): who makes it, and their face.
-  advance?: { suitor: string; portraitUrl: string; look: { gender: string; race: string; class: string; role: string } };
+  // look.plate: an NPC's stand-in face, kept through a rename (absent from an older server).
+  advance?: { suitor: string; portraitUrl: string; look: { gender: string; race: string; class: string; role: string; plate?: string } };
   // Only its own player is sent it and answers it (issue 503: a pact's
   // approach); the apps notify on it.
   ownerOnly?: boolean;
@@ -305,6 +308,12 @@ export type CampaignState = {
   // Bumped on lore_updated (a secret revealed to the party, WF-10), so the
   // lore list reads itself again for this seat.
   loreVersion: number;
+  // Bumped on transcript_updated (a line heard, corrected or removed), so an
+  // open Story > Transcript reads its session again.
+  transcriptVersion: number;
+  // Bumped on codex_updated (a GM pinned or hid an entry), so the Codex
+  // reads itself again (notes wave C1).
+  codexVersion: number;
   // Bumped on realms_updated (issue 1352): a realm or a crossing was made,
   // changed or removed, so the map's switcher and the area list read again.
   realmsVersion: number;
@@ -482,6 +491,8 @@ const initialState: CampaignState = {
   livingVersion: 0,
   worldVersion: 0,
   loreVersion: 0,
+  transcriptVersion: 0,
+  codexVersion: 0,
   realmsVersion: 0,
   regionVersions: {},
   shopsVersion: 0,
@@ -547,6 +558,7 @@ type Action =
   | { type: "cameraDone" }
   | { type: "encounter"; encounter: PublicEncounter | null }
   | { type: "rolls"; rolls: StoredRoll[] }
+  | { type: "olderMessages"; messages: CampaignMessage[] }
   | { type: "error"; error: string; answeredBy?: string }
   | { type: "event"; eventType: string; seq: number | null; payload: Record<string, unknown> };
 
@@ -608,6 +620,10 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
     case "encounter":
       return { ...state, encounter: action.encounter, ...summaryAfter(state, action.encounter) };
     // The seat-visible list, whole, so a wholesale replace is right.
+    case "olderMessages":
+      // Lines from before the snapshot's hundred, brought in so a jump from
+      // a pin or the transcript can land on one (chronicle-jump.tsx).
+      return action.messages.length ? { ...state, messages: mergeOlder(state.messages, action.messages) } : state;
     case "rolls":
       return { ...state, rolls: action.rolls };
     case "asks":
@@ -670,7 +686,9 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           // reload window is 100, so 200 keeps scrollback beyond it).
           // In seq order, not arrival order: a narration a player answered
           // mid-stream arrives after that reply but sits before it (issue 68).
-          next.messages = placeBySeq(upsertBy(state.messages, message, (entry) => entry.id)).slice(-200);
+          // Older lines a jump brought in (olderMessages) stay while the
+          // reader is among them: the window is as long as what is held.
+          next.messages = placeBySeq(upsertBy(state.messages, message, (entry) => entry.id)).slice(-Math.max(200, state.messages.length));
           // A halted-turn notice (system, linked to its dm_turns row) ends the
           // turn just like narration does. The stream handler clears the
           // draft store on the same event (endsDmTurn), so an abandoned
@@ -946,6 +964,12 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           return next;
         case "lore_updated":
           next.loreVersion = state.loreVersion + 1;
+          return next;
+        case "transcript_updated":
+          next.transcriptVersion = state.transcriptVersion + 1;
+          return next;
+        case "codex_updated":
+          next.codexVersion = state.codexVersion + 1;
           return next;
         case "realms_updated":
           next.realmsVersion = state.realmsVersion + 1;
@@ -1328,6 +1352,9 @@ const PERSISTED_EVENTS = [
   "note_updated",
   "note_deleted",
   "note_suggested",
+  // A session recap's state (src/lib/dm/session-recap.ts); its text is read
+  // per seat through the route, never from the stream.
+  "session_recap_updated",
   "character_event",
   "audit_reverted",
   "encounter_updated",
@@ -1414,6 +1441,10 @@ const EPHEMERAL_EVENTS = [
   "media_status",
   "side_activity",
   "whisper_activity",
+  // How far along a session recap is, in words.
+  "session_recap_progress",
+  // A session recap's Discord post moved (the GM's post box).
+  "session_recap_discord",
   "ask_activity",
   "facts_updated",
   "relationships_updated",
@@ -1456,6 +1487,15 @@ const EPHEMERAL_EVENTS = [
   // Lore the table reads changed (a secret revealed to the party).
   // Contentless, to every seat: each lore list asks for its own view.
   "lore_updated",
+  // The voice transcript changed: a ring was heard, or a line corrected or
+  // removed. Contentless, to every seat: an open transcript reads again.
+  "transcript_updated",
+  // A GM pinned or hid a codex entry (notes wave C1). Contentless: each seat
+  // reads its own codex.
+  "codex_updated",
+  // A rename everywhere rewrote the record (src/lib/codex/rename.ts): the
+  // snapshot is read again (reloadsSnapshot).
+  "names_rewritten",
   // A realm's region map changed ({ realmId }), or the realms and crossings
   // did (issue 1352). Contentless: each seat reads its own view of the map.
   "region_updated",
@@ -1528,12 +1568,13 @@ export function refreshesEncounter(eventType: string, enemyNumbers: boolean): bo
 
 // Events the stream cannot apply by itself, after which the snapshot is read
 // again. A rewind and imported prep change more rows than an event carries.
+// A rename everywhere rewrote past messages, chapters and places in place.
 // A seat change and a new party lead change what each seat may see and do:
 // the caps come from the seats (src/lib/dm/viewer.ts viewerCaps) and only
 // the snapshot route works them out per seat, so the seat that gains the
 // DM's tools and the seat that loses them both read it again (audit WA-11).
 export function reloadsSnapshot(eventType: string, payload: unknown): boolean {
-  if (eventType === "campaign_rewound" || eventType === "prep_imported" || eventType === "dm_seat_changed") {
+  if (eventType === "campaign_rewound" || eventType === "prep_imported" || eventType === "dm_seat_changed" || eventType === "names_rewritten") {
     return true;
   }
   return eventType === "campaign_updated" && typeof (payload as { leadUserId?: unknown } | null)?.leadUserId === "string";
@@ -1939,6 +1980,12 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           if (eventType === "note_suggested") {
             void refreshNotes();
           }
+          // The recap reader, the Sessions list and the between-sessions
+          // card hear their own events (session-recaps-client.ts).
+          if (eventType === "session_recap_updated" || eventType === "session_recap_progress" || eventType === "session_recap_discord") {
+            announceRecapEvent(campaignId, eventType, payload);
+            if (eventType === "session_recap_updated") void refreshNotes();
+          }
           // A rewind, imported prep (a dozen tables at once), or a change in
           // who holds authority: everything again from the snapshot endpoint.
           if (reloadsSnapshot(eventType, payload)) {
@@ -2053,6 +2100,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
   const markScareDone = useCallback((id: string) => dispatch({ type: "scareDone", id }), []);
   const markCameraDone = useCallback(() => dispatch({ type: "cameraDone" }), []);
   const dismissClockNotice = useCallback((clockId: string) => dispatch({ type: "clockNoticeDone", clockId }), []);
+  const addOlderMessages = useCallback((messages: CampaignMessage[]) => dispatch({ type: "olderMessages", messages }), []);
   // A sting this client decided to play (your-turn chime); goes through the
   // same channel as the server's so volume and muting apply.
   const playSting = useCallback((cue: string) => dispatch({ type: "sting", cue }), []);
@@ -2064,6 +2112,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
     markScareDone,
     markCameraDone,
     dismissClockNotice,
+    addOlderMessages,
     playSting,
     refresh,
     refreshNotes,

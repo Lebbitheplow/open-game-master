@@ -15,6 +15,9 @@ export type Notification = {
   body: string;
   createdAt: string;
   readAt: string | null;
+  // Where pressing it leads, a path on this server ("" for nowhere): a
+  // session's recap opens straight from the bell.
+  href: string;
 };
 
 type NotificationRow = {
@@ -25,6 +28,7 @@ type NotificationRow = {
   body: string;
   created_at: string;
   read_at: string | null;
+  href?: string | null;
 };
 
 const KEEP_PER_USER = 200;
@@ -38,20 +42,21 @@ function mapRow(row: NotificationRow): Notification {
     body: row.body,
     createdAt: row.created_at,
     readAt: row.read_at,
+    href: typeof row.href === "string" && row.href.startsWith("/") && !row.href.startsWith("//") ? row.href : "",
   };
 }
 
 export function notifyUsers(
   userIds: string[],
-  input: { campaignId?: string; kind: string; body: string },
+  input: { campaignId?: string; kind: string; body: string; href?: string },
 ): void {
   if (userIds.length === 0) {
     return;
   }
   const db = getDatabase();
   const insert = db.prepare(
-    `INSERT INTO notifications (id, user_id, campaign_id, kind, body, created_at)
-     VALUES (?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO notifications (id, user_id, campaign_id, kind, body, created_at, href)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
   );
   const prune = db.prepare(
     `DELETE FROM notifications WHERE user_id = ? AND id NOT IN (
@@ -60,7 +65,7 @@ export function notifyUsers(
   );
   const all = db.transaction((ids: string[]) => {
     for (const userId of ids) {
-      insert.run(randomUUID(), userId, input.campaignId ?? "", input.kind, input.body, nowIso());
+      insert.run(randomUUID(), userId, input.campaignId ?? "", input.kind, input.body, nowIso(), input.href ?? "");
       prune.run(userId, userId, KEEP_PER_USER);
     }
   });

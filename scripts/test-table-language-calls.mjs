@@ -300,7 +300,9 @@ const CLASSIFIED = {
   "src/lib/dm/overworld-describe.ts": { prose: 1, machine: 0 },
   "src/lib/dm/recap.ts": { prose: 1, machine: 0 },
   // The Discord session recap: the players read it in their channel.
-  "src/lib/discord/session-recap.ts": { prose: 1, machine: 0 },
+  // The session recap (its parts, the party's recap and each player's own),
+  // read by the table in its own language.
+  "src/lib/dm/session-recap.ts": { prose: 1, machine: 0 },
   "src/lib/dm/setup.ts": { prose: 1, machine: 0 },
   // The party backstory's draft button: a draft the players edit.
   "src/lib/dm/party-draft.ts": { prose: 1, machine: 0 },
@@ -332,6 +334,9 @@ const CLASSIFIED = {
   // SRD 5.1 equivalent picked from a list. Both are read by the importer,
   // and what lands keeps the book's language, not the table's.
   "src/lib/pdf-import/job.ts": { prose: 0, machine: 2 },
+  // A played session written up from its recording or notes, one story
+  // beat a stretch: prose the table reads in the story.
+  "src/lib/session-upload/job.ts": { prose: 1, machine: 0 },
   // The routers themselves.
   "src/lib/dm/model.ts": { prose: 0, machine: 0, router: true },
 };
