@@ -39,6 +39,8 @@
     "lib/roll-parts.ts": [7,"the one reader: a roll that has no parts is read by the sentence the engine wrote for it"]
   },
   "sites": {
+    "lib/dm/fight-removal-logic.ts#str-eq": [["key", 1, "a stored row column (active_effects target_kind) compared with its own fixed word"]],
+    "lib/dm/fight-removal-logic.ts#str-list": [["key", 1, "creature ids and table names looked up in the fight's own lists; never a person's words"]],
     "lib/srd/target-dice-logic.ts#re-word": [["table-language",2,"meaning reader: a spell's description (content-pack rows, and homebrew spells' free text) read for the die it rolls at a creature missing hit points"]],
     "lib/srd/target-dice-logic.ts#\\b": [["table-language",5,"meaning reader: a spell's description (content-pack rows, and homebrew spells' free text) read for the die it rolls at a creature missing hit points"]],
     "app/campaigns/[campaignId]/StoryClockForm.tsx#str-eq": [["key",6,"a version's stored clock fields checked against their fixed choices; names no record"]],

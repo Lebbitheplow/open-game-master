@@ -62,14 +62,19 @@ function heldNames(before: readonly { name: string; equipped?: boolean }[], afte
 
 function creatureLetsGo(enemyId: string) {
   const enemy = getEnemy(enemyId);
-  if (!enemy || enemy.status !== "alive") {
-    return;
+  if (enemy?.status === "alive") {
+    releaseGearHeldBy(enemy);
   }
-  const held = listDroppedItems(enemy.campaignId).filter((entry) => entry.heldByEnemy === enemyId);
+}
+
+// What a creature had taken up lies in its square: it fell, or it was taken
+// out of the fight and carries nobody's gear away (fight-removal-holds.ts).
+export function releaseGearHeldBy(enemy: { id: string; campaignId: string }) {
+  const held = listDroppedItems(enemy.campaignId).filter((entry) => entry.heldByEnemy === enemy.id);
   if (!held.length) {
     return;
   }
-  const { map, token } = standing(enemy.campaignId, enemyId);
+  const { map, token } = standing(enemy.campaignId, enemy.id);
   for (const entry of held) {
     moveDroppedItem(entry.id, { mapId: map && token ? map.id : null, x: token?.x ?? null, y: token?.y ?? null, heldByEnemy: null });
   }

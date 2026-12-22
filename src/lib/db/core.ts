@@ -3712,6 +3712,22 @@ function ensureSchema(db: SqliteDatabase) {
 
     CREATE INDEX IF NOT EXISTS idx_fight_events_encounter ON fight_events(encounter_id, position);
 
+    -- A creature a person took out of a running fight, as if it had never been
+    -- fielded, with what its going took away, for the Undo
+    -- (src/lib/db/fight-removals.ts). Older servers ignore it, so it needs no
+    -- schema revision.
+    CREATE TABLE IF NOT EXISTS fight_removals (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      encounter_id TEXT NOT NULL REFERENCES encounters(id) ON DELETE CASCADE,
+      enemy_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      hidden INTEGER NOT NULL DEFAULT 0,
+      snapshot_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      UNIQUE (encounter_id, enemy_id)
+    );
+
     -- What a turn changed beyond the sheets and the clock, kept so "Revert
     -- this turn" takes it back with them (issue 685,
     -- src/lib/db/turn-changes.ts): a prepared fight's event that fired, a test

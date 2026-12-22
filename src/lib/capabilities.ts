@@ -724,6 +724,11 @@ export const SERVER_FEATURES = {
   // the pick, and faction_note's place fields in the console. An older host
   // reads none of them, so the "Who did it" picks stay hidden there.
   placeCredit: true,
+  // Take out of the fight and its Undo (/encounter/take-out,
+  // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
+  // the fight's `takenOut`. An older host has no such route, so its entries
+  // in the tracker and on the tokens are left out there.
+  takeOutOfFight: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

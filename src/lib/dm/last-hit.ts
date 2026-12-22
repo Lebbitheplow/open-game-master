@@ -705,12 +705,22 @@ export function closeHitsAtTurnEnd(campaignId: string, encounter: Pick<Encounter
 // damage the revert had already given back and healed the hero on top of
 // it, and they still closed the hits of the turns before them.
 export function forgetTurnHits(campaignId: string, turnId: string) {
+  dropHits(campaignId, (record) => record.dmTurn === turnId);
+}
+
+// The hits of a creature taken out of the fight go with it
+// (src/lib/dm/fight-removal.ts): nothing is left to answer them against.
+export function forgetHitsOf(campaignId: string, attackerId: string) {
+  dropHits(campaignId, (record) => record.attacker?.id === attackerId);
+}
+
+function dropHits(campaignId: string, drop: (record: LastHit) => boolean) {
   const rows = db()
     .prepare(`SELECT character_id, payload_json FROM last_hits WHERE campaign_id = ?`)
     .all(campaignId) as Array<{ character_id: string; payload_json: string }>;
   for (const row of rows) {
     const hits = hitsIn(row.payload_json);
-    const kept = hits.filter((record) => record.dmTurn !== turnId);
+    const kept = hits.filter((record) => !drop(record));
     if (kept.length === hits.length) {
       continue;
     }

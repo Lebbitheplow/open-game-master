@@ -12,6 +12,7 @@ import { restandOn } from "@/lib/battlemap/ground-change";
 import { footprintLookup } from "@/lib/battlemap/view";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { takeBackFightEvent } from "@/lib/dm/fight-event-undo";
+import { withoutTakenOut } from "@/lib/dm/fight-removal-revert";
 import { cardRevertWarnings, takeBackCardResolution } from "@/lib/dm/resolve-card";
 import { removeSummon } from "@/lib/dm/summon-store";
 import { initiativeFloorFight, isFightTable, planRowsRevert, type FightState, type RowPlan, type RowState } from "@/lib/dm/turn-rows-logic";
@@ -69,10 +70,13 @@ function hiddenRefs(campaignId: string): Set<string> {
 }
 
 function rowsPlan(turnId: string, hidden?: ReadonlySet<string>): { plan: RowPlan; rows: RowState[] } | null {
-  const kept = listKeptRows(turnId);
-  if (!kept.length) {
+  const all = listKeptRows(turnId);
+  if (!all.length) {
     return null;
   }
+  const turn = getDatabase().prepare(`SELECT campaign_id FROM dm_turns WHERE id = ?`).get(turnId) as { campaign_id: string } | undefined;
+  // A creature taken out of the fight since stays out (fight-removal-revert.ts).
+  const kept = turn ? withoutTakenOut(turn.campaign_id, all) : all;
   const boards = new Map<string, string | null>();
   for (const row of kept) {
     if (row.table === "battle_maps") {
@@ -84,7 +88,6 @@ function rowsPlan(turnId: string, hidden?: ReadonlySet<string>): { plan: RowPlan
     return { ...row, now, encounterId: fightOf(row, now, boards) };
   });
   const fights = new Map<string, FightState>();
-  const turn = getDatabase().prepare(`SELECT campaign_id FROM dm_turns WHERE id = ?`).get(turnId) as { campaign_id: string } | undefined;
   // The fights the turn's rows belong to, and the one a floor it changed
   // names, so the plan knows whether that floor's fight is on.
   const floorFights = rows.flatMap((row) => {

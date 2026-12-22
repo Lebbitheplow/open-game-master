@@ -9,6 +9,8 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dm/fight-removal-logic.ts#keyed": [["key", 1, "names already taken in this fight, to pick the next free number; decides no record"]],
+    "lib/dm/fight-removal-logic.ts#partial": [["key", 3, "the engine's own keys cut at their marks to find a creature's id in them, and a numbered foe's count taken off its name to count on from it; decides no record"]],
     "lib/srd/target-dice-logic.ts#whole": [["key",1,"digits a regex already captured (a die's size and count in a spell's text)"]],
     "lib/srd/target-dice-logic.ts#number": [["key",2,"digits a regex already captured (a die's size and count in a spell's text)"]],
     "lib/srd/target-dice-logic.ts#partial": [["pattern",6,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],

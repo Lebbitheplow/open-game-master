@@ -549,6 +549,24 @@ export function setEncounterSides(encounterId: string, sides: SideExceptions) {
     .run(JSON.stringify(sides), nowIso(), encounterId);
 }
 
+// The target lines and declared intents as a creature leaves them that was
+// taken out of the fight, or put back in it (fight-removal.ts). Everything
+// else adds to them one at a time (recordEncounterTarget,
+// recordEncounterIntent), and saveEncounter never writes them.
+export function setEncounterDeclarations(encounterId: string, declared: Pick<Encounter, "targets" | "intents">) {
+  keepRow("encounters", encounterId);
+  getDatabase()
+    .prepare(`UPDATE encounters SET targets_json = ?, intents_json = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify(declared.targets), JSON.stringify(declared.intents), nowIso(), encounterId);
+}
+
+// A creature's own row, gone from the fight (fight-removal.ts keeps what
+// puts it back). A death or a flight keeps its row: it was there.
+export function deleteEnemy(enemyId: string) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase().prepare(`DELETE FROM encounter_enemies WHERE id = ?`).run(enemyId);
+}
+
 // The one writer of who a fight goes on without, apart from saveEncounter for
 // the reason setEncounterSides is.
 export function setEncounterAway(encounterId: string, awayIds: string[]) {
