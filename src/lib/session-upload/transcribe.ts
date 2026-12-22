@@ -14,6 +14,7 @@ import { currentSttBackend } from "@/lib/stt-backend";
 import { sessionSpeechModel, transcribeBuiltin } from "@/lib/stt-builtin";
 import type { SttBackend } from "@/lib/stt-logic";
 import { recordUsage } from "@/lib/usage/ledger";
+import { sessionBackend } from "@/lib/session-upload/upload-logic";
 
 export type SessionEngine = {
   backend: Exclude<SttBackend, "none">;
@@ -62,7 +63,7 @@ async function postWav(url: string, samples: Float32Array, model: string, langua
 // The engine for this session, or null when the server has no ears at all
 // (the dialog says so before anything is uploaded).
 export async function sessionEngine(): Promise<SessionEngine | null> {
-  const backend = await currentSttBackend();
+  const backend = sessionBackend(await currentSttBackend(), sessionSpeechModel() !== null);
   if (backend === "whisper") {
     const base = whisperUrl();
     const model = await whisperModelFor(base);
