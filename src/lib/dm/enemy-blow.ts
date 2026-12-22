@@ -11,6 +11,8 @@ import { listSheets } from "@/lib/db/sheets";
 import { getDmTurn, type DmTurn, type PendingRoll } from "@/lib/db/dm-turns";
 import { landRoll, type StoredRoll } from "@/lib/db/rolls";
 import { healthState } from "@/lib/bestiary/health";
+import { withActor } from "@/lib/dm/acting-party";
+import { fallLines } from "@/lib/dm/foe-falls";
 import { resistsAllDamage } from "@/lib/dm/condition-logic";
 import type { WeaponMaterial } from "@/lib/dm/damage-logic";
 import { damageParts, type TypedRider } from "@/lib/dm/damage-parts";
@@ -278,8 +280,11 @@ export function autoApplyDamageRoll(
       warning: `targetEnemyId "${targetEnemyRef}" matched no living enemy; the damage was NOT applied. Call apply_damage with an exact enemyId from GAME STATE.`,
     };
   }
+  // Whose dice they are, for what a fall pays its killer (foe-falls.ts). A
+  // pet's are not its owner's own.
+  const roller = roll.attacker?.kind === "sheet" ? { kind: "sheet" as const, ref: roll.attacker.id } : null;
   const result = landRoll(roll.id, enemy.id, () =>
-    applyBlow(campaign, turn, encounter, enemy, roll, sheets, sheetsById, damageType, blow),
+    withActor(roller, () => applyBlow(campaign, turn, encounter, enemy, roll, sheets, sheetsById, damageType, blow)),
   );
   if (!("error" in result)) {
     result.note = result.dead
@@ -336,6 +341,7 @@ export function applyPendingDamageRoll(pending: PendingRoll, roll: StoredRoll): 
       applied.dead ? "SLAIN" : String(applied.health)
     }).`,
   ];
+  parts.push(...fallLines(applied));
   if (applied.encounterOver) {
     parts.push(`The encounter ended: ${String(applied.outcome)}. XP was awarded automatically.`);
   }

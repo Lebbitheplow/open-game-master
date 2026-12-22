@@ -70,6 +70,24 @@ export function withStriker<T>(next: Striker | null, run: () => T): T {
   }
 }
 
+// Whether the blow landing now is a melee one, for what asks how near the
+// striker stood where no board can say (foe-falls.ts, Touch of Death).
+let inMelee = false;
+
+export function withMeleeBlow<T>(melee: boolean, run: () => T): T {
+  const before = inMelee;
+  inMelee = melee;
+  try {
+    return run();
+  } finally {
+    inMelee = before;
+  }
+}
+
+export function struckInMelee(): boolean {
+  return inMelee;
+}
+
 // For the rest of the tool call running now: the cast guard pays for an
 // item's action before the spell tool that plays it lands its damage. Outside
 // any tool call there is no scope to end it, so nothing is kept.
@@ -154,7 +172,11 @@ const ENEMY_FIELDS: Record<string, string> = {
 // Read before the tool validates its arguments, so anything JSON can hold
 // (null, an array, a number) names no one here and the tool's own schema
 // refuses it.
-export function actorOfCall(name: string, rawArguments: string): ActingParty | null {
+//
+// `sheetIdOf` turns a character's name into their sheet id, as the handlers
+// read it (rolls.ts resolveSheetRef): a call may name either, and what a fall
+// pays its killer needs the sheet.
+export function actorOfCall(name: string, rawArguments: string, sheetIdOf: (ref: string) => string | undefined = () => undefined): ActingParty | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(rawArguments || "{}");
@@ -168,7 +190,7 @@ export function actorOfCall(name: string, rawArguments: string): ActingParty | n
   const text = (field: string | undefined) => (field && typeof args[field] === "string" && (args[field] as string).trim() ? (args[field] as string).trim() : null);
   const sheet = text(SHEET_FIELDS[name]);
   if (sheet) {
-    return { kind: "sheet", ref: sheet };
+    return { kind: "sheet", ref: sheetIdOf(sheet) ?? sheet };
   }
   const enemy = text(ENEMY_FIELDS[name]);
   return enemy ? { kind: "enemy", ref: enemy } : null;

@@ -288,7 +288,7 @@ function blowSentences(scene: SwingScene, ask: DamageAsk, out: Record<string, un
 
 // What the blow left, said in the order the server's dice answer says it.
 function outcomeLines(out: Record<string, unknown>): string[] {
-  const keys = ["maneuver", "stunningStrike", "tempHp", "poison", "onHit", "openHand", "hurlThroughHell", "darkOnesBlessing", "subclassFeatures", "spellEffect", "mote"];
+  const keys = ["maneuver", "stunningStrike", "tempHp", "poison", "onHit", "openHand", "hurlThroughHell", "subclassFeatures", "spellEffect", "mote"];
   return keys.flatMap((key) => {
     const value = out[key];
     const lines = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];

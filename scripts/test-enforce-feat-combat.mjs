@@ -156,7 +156,7 @@ await test("a melee critical hit opens Great Weapon Master's bonus-action attack
   const [enemy] = await stage(greatWeapon);
   const early = await kit.swing(greatWeapon.id, enemy.id, [10, 3, 3], { weapon: "Greatsword", bonusAttack: "feature" });
   assert.equal(early.ok, false, "a bonus attack before any crit or kill");
-  assert.match(early.error ?? "", /critical hit or a kill/);
+  assert.match(early.error ?? "", /critical hit, or dropping a creature to 0 hit points/);
   const crit = await kit.swing(greatWeapon.id, enemy.id, [20, 3, 3, 3, 3], { weapon: "Greatsword" });
   assert.equal(crit.ok, true, crit.error);
   assert.equal(crit.result.crit, true);

@@ -1,5 +1,6 @@
 import { noteMarkFell } from "@/lib/dm/attack-marks";
 import { feedItemGrowth } from "@/lib/dm/item-growth";
+import { foeFell } from "@/lib/dm/foe-falls";
 import { settleDroppedOnFightEnd } from "@/lib/db/dropped-items";
 import { gatherFallenGear } from "@/lib/dm/fallen-gear";
 import { layFlamesOnDeath } from "@/lib/dm/cauterizing-flames";
@@ -391,6 +392,10 @@ export function applySheetFoeBlow(
   if (vows.length) {
     landed.vowEnded = vows;
   }
+  const fell = foeFell(campaign, encounter, view, landed);
+  if (fell.length) {
+    landed.subclassFeatures = fell;
+  }
   if ((landed.down || landed.dead) && !holdVictory) {
     Object.assign(landed, autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
   }
@@ -727,6 +732,12 @@ export function applyEnemyDamage(
   const spellEffects = math.dropped ? [] : spellEffectsOnEnemyDamage(enemy.id);
   if (spellEffects.length) {
     base.spellEffects = spellEffects;
+  }
+  // What its fall sets off for the party, while its token still says where it
+  // stood and before the fight's end is settled (foe-falls.ts).
+  const fell = math.dropped ? foeFell(campaign, encounter, enemy, { dead: !knockout && !regenerating, down: regenerating, knockedOut: knockout }) : [];
+  if (fell.length) {
+    base.subclassFeatures = fell;
   }
   // Down but on the board: a rider lies beside its mount, a mount under its
   // rider's feet (issue 1055, enemy-riders.ts). The rider of a mount that

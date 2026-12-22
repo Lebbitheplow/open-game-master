@@ -19,7 +19,7 @@ import { spellKill } from "@/lib/dm/ar-ws-harvest";
 import { splitDamageExpression, typedRollExpression, typedShares, type SpellDicePart } from "@/lib/dm/aoe-parts";
 import { landTypedParts } from "@/lib/dm/enemy-blow";
 import { applyEnemyDamage } from "@/lib/dm/enemy-damage";
-import { darkOnesBlessing } from "@/lib/dm/feature-hooks";
+import { fallLines } from "@/lib/dm/foe-falls";
 import { empoweredLine, empoweredRoll } from "@/lib/dm/mt-srd-metamagic";
 import { flooredDamage, maximizedDamage } from "@/lib/dm/spell-riders";
 import { spendWrath, wrathApplies, WRATH_NOTE } from "@/lib/dm/destructive-wrath";
@@ -216,12 +216,7 @@ export function landSpellDamage(input: {
     });
     // Bestow Curse's necrotic on its caster's spell (spell-retort.ts).
     Object.assign(base, applied.dead ? {} : { curse: curseBurn(campaign, turn, enemy.id, sheet.id, sheets, sheetsById) ?? undefined });
-    // Dark One's Blessing: a kill gives a Fiend warlock temporary hit points.
-    const blessing = applied.dead ? darkOnesBlessing(campaign, sheet.id) : null;
-    if (blessing) {
-      base.darkOnesBlessing = blessing;
-    }
-    // Grim Harvest, Keeper of Souls on the kill (ar-ws-harvest.ts).
+    // Grim Harvest on the kill (ar-ws-harvest.ts).
     const onKill = applied.dead && encounter ? spellKill(campaign, encounter, enemy, sheet.id, { spell, spellLevel, slotLevel: input.slotLevel }) : [];
     // A cyberpunk caster's once-a-turn rider on the program that struck
     // (genre-a-cyberpunk-spell-hits.ts).
@@ -235,7 +230,7 @@ export function landSpellDamage(input: {
       base.genreFeatures = genre;
     }
     if (onKill.length) {
-      base.subclassFeatures = onKill;
+      base.subclassFeatures = [...fallLines(base), ...onKill];
     }
   } else {
     base.damage = 0;

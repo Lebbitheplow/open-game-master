@@ -47,6 +47,7 @@ import { castParts, foeTarget, hitterTarget, ownDieParts, saveSaid, sheetTarget,
 import { textKey } from "@/lib/language/text-logic";
 import { withActor } from "@/lib/dm/acting-party";
 import { runningSpellKill } from "@/lib/dm/ar-ws-harvest";
+import { fallLines } from "@/lib/dm/foe-falls";
 import { runningItemSpell } from "@/lib/srd/item-cast-credit";
 
 const FEET_PER_TILE = 5;
@@ -87,7 +88,7 @@ export function hurtEnemy(campaign: Campaign, encounter: Encounter, enemy: Encou
   }
   const took = `${before.displayName} takes ${dealt}${type ? ` ${type}` : ""} damage from ${why}`;
   const fell = out.dead ? " and falls." : out.down ? " and falls at 0 hit points, not dead: it regenerates at the start of its turn unless what stops it has landed." : ".";
-  const extras = [out.formEnded, out.undeadFortitude, out.concentrationBroken, out.concentration, out.swallowedFreed].filter((line): line is string => typeof line === "string" && line.length > 0);
+  const extras = [out.formEnded, out.undeadFortitude, out.concentrationBroken, out.concentration, out.swallowedFreed, ...fallLines(out)].filter((line): line is string => typeof line === "string" && line.length > 0);
   return [`${took}${fell}`, ...extras].join(" ");
 }
 

@@ -10,7 +10,7 @@
 //   a character's attack (authoredAttackSituation): Assassinate, Avenging
 //     Angel, Versatile Trickster, Mortal Bulwark, the wolf totem; and its hit
 //     (authoredOnHit): the marks, Order's Wrath's curse, Emissary of
-//     Redemption set aside, Touch of Death and Keeper of Souls on a kill;
+//     Redemption set aside;
 //   a turn's start and end (authoredTurnStart, authoredTurnEnd): Elder
 //     Champion, Aura of Conquest, Dread Lord, Protective Spirit;
 //   a rest (authoredRestTempHp): Celestial Resilience;
@@ -23,6 +23,7 @@
 
 import { featureParts, foeTarget } from "@/lib/roll-parts";
 import { regainHitPoints } from "@/lib/dm/regain";
+import { withActor } from "@/lib/dm/acting-party";
 import { packHunting } from "@/lib/dm/genre-cc-a-vermin";
 import { defenderDodging } from "@/lib/dm/defender-dodge";
 import { darkVeil } from "@/lib/dm/ar-ws-lunar-empowerment";
@@ -30,8 +31,6 @@ import { enemyNotActed } from "@/lib/dm/genre-a-strikes";
 import { darkFantasyAttackEdge } from "@/lib/dm/genre-a-dark-fantasy-edges";
 import { darkFantasyOnHit } from "@/lib/dm/genre-a-dark-fantasy-hits";
 import { horrorAfterEnemyHit, horrorAttackSituation } from "@/lib/dm/genre-a-horror-hits";
-import { endHorrorMarks } from "@/lib/dm/genre-a-horror-marks";
-import { fightMarked, markFight } from "@/lib/dm/turn-marks";
 import { textKey, words } from "@/lib/language/text-logic";
 import { isConditionNamed } from "@/lib/srd/feature-names";
 import { UNWAVERING_STRIKE } from "@/lib/dm/feature-bonus-attacks";
@@ -57,13 +56,12 @@ import { computeSheetDerived } from "@/lib/srd";
 import { formulaMods } from "@/lib/srd/proficiency";
 import { activeAuthored, resolveFormula } from "@/lib/srd/authored-effects";
 import { hitSavesOnHit } from "@/lib/dm/hit-save";
-import { effectiveMaxHp, isIncapacitated, removeConditions, type ConditionMetaMap } from "@/lib/dm/condition-logic";
+import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { hurtEnemy } from "@/lib/dm/spell-aura";
 import { waitLine, wouldDrop } from "@/lib/dm/spell-retort";
 import type { WaitingAnswer } from "@/lib/dm/retort-logic";
 import { withinFeet } from "@/lib/dm/authored-saves";
 import { besideDownedAlly } from "@/lib/dm/genre-a-cyberpunk-defenses";
-import { genreBOnKill } from "@/lib/dm/genre-b-kills";
 import { packOnHit, packTactics } from "@/lib/dm/genre-b-post-apocalyptic-pack";
 import { spendRetaliateMark } from "@/lib/dm/genre-b-steampunk-ends";
 import { vowedFoe } from "@/lib/srd/vow-of-enmity";
@@ -73,9 +71,8 @@ import { weaponNamed } from "@/lib/srd/weapons";
 import { authoredNaturalWeapon } from "@/lib/srd/authored-effects-more";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { castersWordedDamage, sheetAttacker, wordedCard } from "@/lib/dm/roll-card";
-import { noteCurseHeal } from "@/lib/dm/master-of-hexes";
 
-function fielded(campaignId: string): CharacterSheet[] {
+export function fielded(campaignId: string): CharacterSheet[] {
   return listSheets(campaignId)
     .map((stale) => getSheetById(stale.id) ?? stale)
     .filter((sheet) => !sheet.deathSaves?.dead && sheet.currentHp > 0);
@@ -83,7 +80,7 @@ function fielded(campaignId: string): CharacterSheet[] {
 
 // The modifiers and the character's proficiency bonus a feature's formula
 // reads (srd/proficiency.ts formulaMods).
-function modsOf(sheet: CharacterSheet): Record<string, number> {
+export function modsOf(sheet: CharacterSheet): Record<string, number> {
   return formulaMods(computeSheetDerived(sheet));
 }
 
@@ -91,14 +88,14 @@ function metaOf(enemy: EncounterEnemy, condition: string) {
   return (enemy.conditionMeta as ConditionMetaMap)[condition];
 }
 
-function publishSheet(campaign: Campaign, sheetId: string) {
+export function publishSheet(campaign: Campaign, sheetId: string) {
   const updated = patchSheet(sheetId, {});
   if (updated) {
     publishPersisted(campaign.id, "sheet_updated", { sheet: updated });
   }
 }
 
-function setTempHp(campaign: Campaign, sheet: CharacterSheet, amount: number): boolean {
+export function setTempHp(campaign: Campaign, sheet: CharacterSheet, amount: number): boolean {
   if (amount <= sheet.tempHp) {
     return false;
   }
@@ -111,7 +108,7 @@ function setTempHp(campaign: Campaign, sheet: CharacterSheet, amount: number): b
 // Harvest, a death's heal and the Hexblade's Curse wrote currentHp straight,
 // so a mummy-rotted or Chill-Touched hero regained hit points the rules
 // deny, and the ceiling skipped exhaustion 4 and Pale Tincture.
-function heal(campaign: Campaign, sheet: CharacterSheet, amount: number): number {
+export function heal(campaign: Campaign, sheet: CharacterSheet, amount: number): number {
   return regainHitPoints(campaign, null, sheet, Math.max(0, amount), "a feature's healing");
 }
 
@@ -325,7 +322,8 @@ function retaliate(campaign: Campaign, input: { encounter: Encounter; waiting?: 
     input.waiting.push({ by: feature, enemyId: live.id, holderId: target.id, amount, type, spell: true });
     return waitLine(target.name, feature, live.displayName, amount, type);
   }
-  return hurtEnemy(campaign, input.encounter, live, amount, type, feature);
+  // Dealt by the one it was laid on, in the attacker's own call.
+  return withActor({ kind: "sheet", ref: target.id }, () => hurtEnemy(campaign, input.encounter, live, amount, type, feature));
 }
 
 // ---- a character attacks ----
@@ -428,14 +426,13 @@ export function authoredAttackSituation(input: {
   return { sources, notes, autoCrit, spent };
 }
 
-// A character's attack has hit (and may have killed). Returns the lines for
-// the tool result.
+// A character's attack has hit (and may have killed: what a fall sets off is
+// foe-falls.ts's). Returns the lines for the tool result.
 export function authoredOnHit(
   campaign: Campaign,
   // `melee` unknown (a parked roll): read off the board. `weapon` false for
   // a spell attack, which lays no mark.
-  // `spell`: the spell a spell attack killed with (ar-ws-harvest.ts killingSpell).
-  input: { encounter: Encounter; sheet: CharacterSheet; enemy: EncounterEnemy; melee?: boolean; weapon?: boolean; weaponName?: string; dead: boolean; spell?: { level: number; school?: string | null } },
+  input: { encounter: Encounter; sheet: CharacterSheet; enemy: EncounterEnemy; melee?: boolean; weapon?: boolean; weaponName?: string; dead: boolean },
 ): string[] {
   const lines: string[] = [];
   const sheet = getSheetById(input.sheet.id) ?? input.sheet;
@@ -469,7 +466,8 @@ export function authoredOnHit(
       const amount = castersWordedDamage(campaign, null, cleric, featureParts("Order's Wrath", foeTarget(enemy)), "Order's Wrath", { dice: curse.dice ?? "2d8", type: curse.type ?? "psychic" }).total;
       const fresh = getEnemy(enemy.id);
       if (fresh) {
-        lines.push(hurtEnemy(campaign, encounter, fresh, amount, curse.type ?? "psychic", "Order's Wrath"));
+        // The cleric's damage, whoever's hit called it down.
+        lines.push(withActor({ kind: "sheet", ref: curse.source }, () => hurtEnemy(campaign, encounter, fresh, amount, curse.type ?? "psychic", "Order's Wrath")));
       }
     }
     if (input.weapon !== false) {
@@ -483,9 +481,6 @@ export function authoredOnHit(
   }
   // A packmaster and their beast: One Blood's wound, the takedown, the monstrous beast's fear.
   lines.push(...packOnHit(campaign, encounter, sheet, input.enemy));
-  if (input.dead) {
-    lines.push(...authoredOnKill(campaign, encounter, input.enemy, sheet.id, input.melee ?? false, input.spell));
-  }
   return lines;
 }
 
@@ -542,102 +537,6 @@ function markEnemy(encounter: Encounter, sheet: CharacterSheet, target: Encounte
     patchEnemyConditions(fresh.id, [...kept, effect.condition], meta as typeof fresh.conditionMeta);
     lines.push(`${held.feature}: ${fresh.displayName} is marked (${effect.condition}).`);
   }
-  return lines;
-}
-
-// Grim Harvest works once a turn (the turn it last worked, per holder), and
-// Keeper of Souls once until the start of the cleric's next turn (the round
-// it last worked): marks the fight's row keeps (turn-marks.ts), which a
-// restart remembers.
-const harvestKey = (holderId: string) => `grim harvest:${holderId}`;
-const keeperKey = (holderId: string) => `keeper of souls:${holderId}`;
-
-// A creature dropped to 0: Touch of Death for a monk within 5 feet (the
-// killer off the board), Keeper of Souls for a Grave cleric within 60.
-export function authoredOnKill(
-  campaign: Campaign,
-  encounter: Encounter,
-  enemy: EncounterEnemy,
-  killerId: string | null,
-  killerMelee = false,
-  // The spell that killed it (Grim Harvest).
-  spell?: { level: number; school?: string | null },
-): string[] {
-  const lines: string[] = [];
-  // Grim Harvest: a spell of 1st level or higher heals its caster twice its
-  // level (three times for necromancy), once a turn, unless the creature was
-  // a construct or undead.
-  const killer = killerId ? getSheetById(killerId) : null;
-  const creature = textKey(enemy.stats.type ?? "");
-  if (killer && spell && spell.level >= 1 && !/construct|undead/.test(creature)) {
-    const harvest = activeAuthored(killer, "grim_harvest")[0];
-    const stamp = `${encounter.id}:${turnKey(encounter)}`;
-    if (harvest && !fightMarked(encounter.id, harvestKey(killer.id), stamp)) {
-      const amount = spell.level * (textKey(spell.school ?? "") === "necromancy" ? 3 : 2);
-      const given = heal(campaign, killer, amount);
-      markFight(encounter.id, harvestKey(killer.id), stamp);
-      if (given > 0) {
-        lines.push(`${harvest.held.feature}: ${killer.name} regains ${given} hit points from the life the spell took.`);
-      }
-    }
-  }
-  const board = getBattleMapForEncounter(encounter.id) !== null;
-  // The fallen creature's token is already gone from the board, so its place
-  // is read from the one who felled it: within 5 feet is the killer's own
-  // melee blow; a wider reach is measured from the killer.
-  const near = (holder: CharacterSheet, feet: number) =>
-    feet <= 5
-      ? holder.id === killerId && killerMelee
-      : !board || !killerId || holder.id === killerId || withinFeet(encounter.id, holder.id, killerId, feet);
-  const stamp = `${encounter.id}:${encounter.round}`;
-  for (const holder of fielded(campaign.id)) {
-    for (const { effect, held } of activeAuthored(holder, "kill_temp_hp")) {
-      if (!near(holder, 5)) {
-        continue;
-      }
-      const amount = Math.max(1, Number(resolveFormula(effect.formula, held.level, modsOf(holder))) || 1);
-      if (setTempHp(campaign, getSheetById(holder.id) ?? holder, amount)) {
-        lines.push(`${held.feature}: ${holder.name} gains ${amount} temporary hit points.`);
-      }
-    }
-    for (const { effect, held } of activeAuthored(holder, "death_heal")) {
-      if (!near(holder, effect.rangeFt) || fightMarked(encounter.id, keeperKey(holder.id), stamp) || isIncapacitated(holder.conditions)) {
-        continue;
-      }
-      const party = fielded(campaign.id).filter((ally) => !board || withinFeet(encounter.id, holder.id, ally.id, effect.rangeFt));
-      const hurt = party.sort((a, b) => a.currentHp / effectiveMaxHp(a) - b.currentHp / effectiveMaxHp(b))[0];
-      if (!hurt || hurt.currentHp >= effectiveMaxHp(hurt)) {
-        continue;
-      }
-      const given = heal(campaign, hurt, hitDiceOf(enemy));
-      if (given > 0) {
-        markFight(encounter.id, keeperKey(holder.id), stamp);
-        lines.push(`${held.feature}: ${hurt.name} regains ${given} hit points from the fallen creature's life.`);
-      }
-    }
-  }
-  // Hexblade's Curse: the cursed creature died, and the warlock regains
-  // warlock level + Charisma modifier hit points (minimum 1); the curse ends.
-  for (const holder of fielded(campaign.id)) {
-    for (const condition of holder.conditions.filter((entry) => isConditionNamed(entry, "hexblade's curse"))) {
-      const meta = (holder.conditionMeta as ConditionMetaMap)[condition];
-      if (meta?.quarry !== enemy.id) {
-        continue;
-      }
-      const level = Math.max(1, (holder.classes ?? []).find((entry) => textKey(entry.id) === "warlock")?.level ?? holder.level);
-      const given = heal(campaign, holder, Math.max(1, level + modsOf(holder).cha));
-      const fresh = getSheetById(holder.id) ?? holder;
-      const cleared = removeConditions(fresh.conditions, fresh.conditionMeta as ConditionMetaMap, [condition]);
-      patchSheet(holder.id, { conditions: cleared.conditions, conditionMeta: cleared.meta });
-      publishSheet(campaign, holder.id);
-      // Master of Hexes may move the curse and give these back (master-of-hexes.ts).
-      noteCurseHeal(campaign, holder.id, given, enemy.id);
-      lines.push(`Hexblade's Curse: ${enemy.displayName} dies cursed, and ${holder.name} regains ${given} hit points.`);
-    }
-  }
-  lines.push(...endHorrorMarks(campaign, fielded(campaign.id), enemy));
-  // Message Sent, Skull Takers (src/lib/dm/genre-b-kills.ts).
-  lines.push(...genreBOnKill(campaign, encounter, enemy, killerId));
   return lines;
 }
 

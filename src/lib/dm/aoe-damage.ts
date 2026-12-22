@@ -70,6 +70,7 @@ import { badArguments, unknownRef, type ToolResult } from "@/lib/dm/tool-errors"
 import { swallowCover } from "@/lib/dm/swallow";
 import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
+import { fallLines } from "@/lib/dm/foe-falls";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
 
 export { aoeDamageTool } from "@/lib/dm/aoe-damage-tool";
@@ -763,6 +764,10 @@ export function handleAoeDamage(
       if (applied.dead) {
         row.dead = true;
       }
+      // What its fall set off (foe-falls.ts).
+      if (fallLines(applied).length) {
+        row.subclassFeatures = fallLines(applied);
+      }
       if (applied.encounterOver) {
         encounterOver = {
           encounterOver: true,
@@ -812,11 +817,10 @@ export function handleAoeDamage(
         ),
       );
     }
-    // A character's spell killed it: Grim Harvest and the features that answer
-    // any kill (ar-ws-harvest.ts).
+    // A character's spell killed it: Grim Harvest (ar-ws-harvest.ts).
     const onKill = plan && row.dead ? spellKill(campaign, encounter, enemy, plan.caster.id, { spell: plan.spell, spellLevel: plan.spellLevel, slotLevel: plan.slotLevel }) : [];
     if (onKill.length) {
-      row.subclassFeatures = onKill;
+      row.subclassFeatures = [...fallLines(row), ...onKill];
     }
     // What the failure cost, so legendary_resist can settle it as a success
     // (src/lib/dm/legendary-tools.ts): the conditions and the hit points a

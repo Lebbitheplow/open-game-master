@@ -146,7 +146,7 @@ export function checkAttackOptions(input: {
       }
     } else if (args.bonusAttack === "feature") {
       // Great Weapon Master: a melee weapon attack as a bonus action on the
-      // turn a melee crit or a kill was scored (src/lib/srd/feat-combat.ts).
+      // turn a melee crit was scored or a creature dropped to 0 hit points (src/lib/srd/feat-combat.ts).
       const greatWeapon =
         meleeWeapon && holdsFeat(sheet, "Great Weapon Master") && budget.oncePerTurn.includes(GREAT_WEAPON_MASTER_READY);
       // Polearm Master, Crossbow Expert, Charger (src/lib/srd/feat-combat.ts).

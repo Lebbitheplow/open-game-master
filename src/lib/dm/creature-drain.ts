@@ -22,6 +22,7 @@ import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { partPair } from "@/lib/dm/enemy-riders";
 import { pairWhenDown } from "@/lib/dm/enemy-rider-falls";
+import { foeFell } from "@/lib/dm/foe-falls";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { drainConditionName, drainOf } from "@/lib/srd/ability-drain-logic";
 import { abilityUsed, actionUsed, besideParts, dieParts, dieSaid, foeTarget } from "@/lib/roll-parts";
@@ -59,9 +60,11 @@ export function drainCreature(campaign: Campaign, turn: DmTurn, attacker: Encoun
     // and a rider whose mount dies under it lands on its feet with its
     // reaction or falls prone (enemy-rider-falls.ts), as under a mount slain.
     const encounter = getActiveEncounter(campaign.id);
+    // What answers its death (Hexblade's Curse on it), as for a death by damage.
+    const fell = encounter && encounter.id === target.encounterId ? foeFell(campaign, encounter, target, { dead: true }) : [];
     const parted = encounter && encounter.id === target.encounterId ? pairWhenDown(campaign, encounter, target, true) : partPair(campaign, target, true);
     publishEncounter(campaign.id);
-    return `${target.displayName}'s ${label} is drained by ${rolled} to 0: it dies.${parted ? ` ${parted}` : ""}`;
+    return `${target.displayName}'s ${label} is drained by ${rolled} to 0: it dies.${[...(parted ? [parted] : []), ...fell].map((line) => ` ${line}`).join("")}`;
   }
   publishEncounter(campaign.id);
   return typeof score === "number"
