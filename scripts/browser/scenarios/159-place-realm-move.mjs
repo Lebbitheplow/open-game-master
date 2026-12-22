@@ -149,7 +149,7 @@ export default {
         await page.keyboard.press("Enter");
       }
       await eventually(async () => /Hollowmere is now in The Ashlands, with the place inside it\./.test((await moved.textContent().catch(() => "")) ?? ""), { label: "the picker says what it moved" });
-      check((await entryMotion).includes("fade-up"), `the line saying what moved fades in (${JSON.stringify(await entryMotion)})`);
+      check((await entryMotion).some((name) => name.replace(/^odm-game-/, "") === "fade-up"), `the line saying what moved fades in (${JSON.stringify(await entryMotion)})`);
       check((await pick("The Ashlands").getAttribute("aria-checked")) === "true", "the Ashlands is now the realm picked");
       const there = await (await api.get(`${shop}/overworld?realm=${ashlands.id}`)).json();
       check(["Hollowmere", "Hollowmere Hall", "Cinder Harbour"].every((name) => there.locations.some((place) => place.name === name)), "the town and its hall are in the Ashlands");
@@ -183,7 +183,7 @@ export default {
       const mapMotion = watchMotion();
       await t.tap(pick("The Ashlands"));
       await eventually(async () => /Millbrook is now in The Ashlands\./.test((await moved.textContent().catch(() => "")) ?? ""), { label: "Millbrook moved" });
-      check((await mapMotion).includes("fade-up"), `the line saying what moved fades in on the map too (${JSON.stringify(await mapMotion)})`);
+      check((await mapMotion).some((name) => name.replace(/^odm-game-/, "") === "fade-up"), `the line saying what moved fades in on the map too (${JSON.stringify(await mapMotion)})`);
       await t.tap(moved.getByRole("button", { name: "Show the map of The Ashlands" }));
       await eventually(async () => (await title.textContent().catch(() => "")) === "The Ashlands", { label: "the Ashlands' map opened from the picker" });
       await eventually(async () => Number(await canvas.getAttribute("data-places")) === 3, { label: "the port, the town and Millbrook on the Ashlands' map" });

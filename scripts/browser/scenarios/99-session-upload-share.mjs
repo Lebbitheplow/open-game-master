@@ -83,7 +83,16 @@ export default {
       // harness's settle() closes whatever dialog greets a fresh page.
       await t.open(`/campaigns/${table.id}`);
       await eventually(() => page.locator(`${root}[data-first-session]`).locator("visible=true").count(), { timeoutMs: 60_000, label: "the table" });
-      await page.evaluate((id) => window.history.pushState(null, "", `/campaigns/${id}?addSession=upload`), table.id);
+      // In the apps the screens keep a history of their own, which a write
+      // to the window's never reaches: the link goes through the shell's
+      // navigation there, as the share sheet's does.
+      const follow = (url) =>
+        page.evaluate((to) => {
+          const navigation = window.odmShell?.navigation;
+          if (navigation) navigation.push(to);
+          else window.history.pushState(null, "", to);
+        }, url);
+      await follow(`/campaigns/${table.id}?addSession=upload`);
       await eventually(() => dialog.count(), { timeoutMs: 30_000, label: "the dialog from ?addSession=upload" });
       await eventually(async () => /Choose a recording/.test(await dialog.textContent()), { label: "the upload way in" });
       check(!/addSession/.test(page.url()), `the address lets the word go once read (${page.url()})`);
@@ -107,9 +116,7 @@ export default {
       // Each piece held a moment, so the upload is seen going up.
       const slow = (route) => setTimeout(() => void route.continue().catch(() => undefined), 1200);
       await page.route("**/session-uploads/*/pieces*", slow);
-      await page.evaluate((id) => {
-        window.history.pushState(null, "", `/campaigns/${id}?addSession=shared`);
-      }, table.id);
+      await follow(`/campaigns/${table.id}?addSession=shared`);
       await eventually(() => dialog.count(), { timeoutMs: 20_000, label: "the dialog from the share sheet" });
       const listed = page.locator(`${root}[data-upload-files]`).locator("visible=true").first();
       await eventually(() => listed.count(), { label: "the shared tracks listed" });
