@@ -489,7 +489,11 @@ export function hydrateHomebrewGear(
       : isPublishedGearName(item.name)
         ? undefined
         : load().find((candidate) => textKey(candidate.name) === wanted);
-    const made = entry ? gearFromHomebrewData(entry.name, entry.data) : null;
+    // An item the party cannot name yet carries no snapshot: every engine
+    // already reads it as a plain thing (src/lib/dm/item-logic.ts), and the
+    // sheet is sent to its player, who would read what it does and the form
+    // it grows into before the reveal.
+    const made = entry && item.identified !== false ? gearFromHomebrewData(entry.name, entry.data) : null;
     // A growing item's reached stages folded in (src/lib/homebrew/item-growth.ts).
     const growth = entry ? itemGrowthOf(entry.data) : null;
     const gear = made && growth ? grownGear(made, growth, item.growth?.count ?? 0, entry?.data.requiresAttunement === true) : made;
