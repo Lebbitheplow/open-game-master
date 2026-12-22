@@ -1,20 +1,19 @@
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { listFactsVisibleTo } from "@/lib/db/facts";
-import { listLocations } from "@/lib/db/locations";
 import { listLoreEntries } from "@/lib/db/lore";
 import { listNotesVisibleTo } from "@/lib/db/notes";
-import { listCastNpcs } from "@/lib/db/npcs";
 import { listQuests } from "@/lib/db/quests";
 import { listSheets } from "@/lib/db/sheets";
 import { campaignSessionSpans, listAllTranscriptLines } from "@/lib/db/voice-transcript";
 import { questsVisibleTo } from "@/lib/dm/quest-logic";
 import { loreVisibleTo } from "@/lib/dm/world-lore-logic";
 import { withinWindow, type ExportLabels, type ExportSection, type ExportSectionId } from "@/lib/export/export-model";
-import { factItems, loreItems, noteItems, peopleItems, questItems, transcriptItems, type T } from "@/lib/export/export-sections-logic";
+import { codexItems, factItems, loreItems, noteItems, questItems, transcriptItems, type T } from "@/lib/export/export-sections-logic";
 import { sessionRecapItems } from "@/lib/export/recap-section";
 import { buildChapters, storySection, type StoryDocument } from "@/lib/export/story-document";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
-import { translate } from "@/lib/messages-logic";
+import { pluralOf, translate } from "@/lib/messages-logic";
+import { readCodex, readCodexBook, type CodexViewerContext } from "@/lib/codex/codex";
 import { hiddenFromSeat } from "@/lib/table-delivery";
 import { byWhenSaid, sessionOfLine, type SessionSpan } from "@/lib/voice/transcript-view-logic";
 
@@ -23,8 +22,9 @@ import { byWhenSaid, sessionOfLine, type SessionSpan } from "@/lib/voice/transcr
 // knows them (listFactsVisibleTo), lore by visibility and audience with the
 // secret passages taken out (loreVisibleTo, stripSecretBlocks), the party's
 // quests (questsVisibleTo), the notes the reader can open
-// (listNotesVisibleTo), the people the table has met or heard of, and the
-// places it has reached. The GM's copy is asked for, never assumed.
+// (listNotesVisibleTo), and the people and places as the reader's own Codex
+// lists them (src/lib/codex/codex.ts). The GM's copy is asked for, never
+// assumed.
 
 export type ExportReader = {
   userId: string;
@@ -60,6 +60,14 @@ function ownedCharacterIds(campaignId: string, userId: string): string[] {
     .map((sheet) => sheet.id);
 }
 
+function codexViewer(reader: ExportReader, gm: boolean): CodexViewerContext {
+  return { userId: reader.userId, steersStory: gm, storyteller: gm && reader.storytellerSecrets };
+}
+
+function inScope(unit: "session" | "chapter", seen: { numbers: number[] } | null, scope: ExportScope): boolean {
+  return scope.kind !== "session" || (unit === "session" && Boolean(seen?.numbers.includes(scope.span.number)));
+}
+
 function windowOf(scope: ExportScope): { from: string | null; to: string | null } | null {
   return scope.kind === "session" ? { from: scope.span.startedAt, to: scope.span.endedAt } : null;
 }
@@ -91,8 +99,7 @@ export function sectionText(t: T, id: ExportSectionId, gmCopy: boolean): { title
   }
 }
 
-// One section, or null when the reader may see nothing of it (or, for the
-// recaps, while this server has none to give).
+// One section, or null when the reader may see nothing of it.
 export function collectSection(request: ExportRequest, id: ExportSectionId, campaign: Campaign, t: T): ExportSection | null {
   const { campaignId, reader, scope } = request;
   const gm = reader.gmCopy && reader.steersStory;
@@ -109,8 +116,7 @@ export function collectSection(request: ExportRequest, id: ExportSectionId, camp
 
   switch (id) {
     case "recaps": {
-      const items = sessionRecapItems(campaignId, reader, scope, t);
-      return items ? section(items) : null;
+      return section(sessionRecapItems(campaignId, reader, scope, t, locale));
     }
     case "story":
     case "chronicle": {
@@ -134,14 +140,13 @@ export function collectSection(request: ExportRequest, id: ExportSectionId, camp
       return section(questItems(t, quests));
     }
     case "people": {
-      const known = (npc: { metAt: string; heardAt: string }) => Boolean(npc.metAt || npc.heardAt);
-      const people = listCastNpcs(campaignId)
-        .filter((npc) => !npc.archived && (gm || known(npc)))
-        .filter((npc) => !window || withinWindow(npc.metAt || npc.heardAt || npc.createdAt, window));
-      const places = listLocations(campaignId)
-        .filter((place) => gm || place.visited || place.isCurrent)
-        .filter((place) => !window || withinWindow(place.createdAt, window));
-      return section(peopleItems(t, { people, places, facts: facts(), gmCopy: gm, locale }));
+      // The reader's own Codex: a player's lists who the party has met and
+      // where it has been, with what that player may know; the GM's lists
+      // everyone, as the GM's Codex does. One session's copy holds whoever
+      // turned up in that session.
+      const book = readCodexBook(campaign, codexViewer(reader, gm));
+      const entries = book.entries.filter((entry) => inScope(book.unit, entry.seen, scope));
+      return section(codexItems(t, pluralOf({ locale }), { entries, unit: book.unit, gmCopy: gm }));
     }
     case "facts":
       return section(factItems(t, facts(), gm));
@@ -249,8 +254,11 @@ export function sectionCounts(request: Omit<ExportRequest, "sections">): Array<{
   const ids: ExportSectionId[] = ["recaps", "story", "quests", "people", "facts", "lore", "notes", "transcript"];
   const out: Array<{ id: ExportSectionId; title: string; hint: string; count: number }> = [];
   for (const id of ids) {
-    if (id === "recaps" && sessionRecapItems(request.campaignId, request.reader, request.scope, t) === null) {
-      // No recaps on this server yet: the checklist leaves the row out.
+    if (id === "people") {
+      // The Codex's own list counts its entries; their detail (facts, lore,
+      // links) is read only when the file is built.
+      const codex = readCodex(campaign, codexViewer(request.reader, gm));
+      out.push({ id, ...sectionText(t, id, gm), count: codex.entries.filter((entry) => inScope(codex.unit, entry.seen, request.scope)).length });
       continue;
     }
     const built = collectSection({ ...request, sections: id === "story" ? ["story"] : [id] }, id, campaign, t);

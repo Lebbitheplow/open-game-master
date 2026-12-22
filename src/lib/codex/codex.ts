@@ -300,12 +300,54 @@ export type CodexDetail = CodexEntry & {
   gm?: { trait: string; whereabouts: string; lastRename: Pick<CodexRename, "id" | "from" | "to" | "total" | "createdAt"> | null };
 };
 
+type Shared = {
+  listedPeople: Npc[];
+  listedPlaces: CampaignLocation[];
+  bonds: ReturnType<typeof bondsFor>;
+  facts: ReturnType<typeof listFactsVisibleTo>;
+  lore: ReturnType<typeof listLoreEntries>;
+};
+
+// What every entry's detail reads, read once: one entry opened, or the whole
+// codex for an export.
+function sharedOf(world: World): Shared {
+  const { viewer, campaign } = world;
+  const marks = marksOf(world);
+  return {
+    listedPeople: world.npcs.filter((npc) => personListed({ known: personKnown(npc) }, marks.get(markKey("person", npc.id)), viewer)),
+    listedPlaces: world.places.filter((place) => placeListed({ reached: world.reached.has(place.id) }, marks.get(markKey("place", place.id)), viewer)),
+    bonds: bondsFor(world),
+    facts: listFactsVisibleTo(campaign.id, world.ownedCharacterIds, viewer.steersStory, viewer.storyteller).filter((fact) => fact.status === "active"),
+    // A player's copy is read without its secret passages before it is
+    // matched, so a name inside a secret never ties an entry to this one.
+    lore: loreVisibleTo(listLoreEntries(campaign.id), viewer.steersStory, viewer.userId).map((lore) => ({
+      ...lore,
+      body: viewer.steersStory ? lore.body : stripSecretBlocks(lore.body),
+    })),
+  };
+}
+
 export function readCodexEntry(campaign: Campaign, viewer: CodexViewerContext, kind: CodexKind, id: string): CodexDetail | null {
   const world = readWorld(campaign, viewer);
-  const marks = marksOf(world);
-  const listedPeople = world.npcs.filter((npc) => personListed({ known: personKnown(npc) }, marks.get(markKey("person", npc.id)), viewer));
-  const listedPlaces = world.places.filter((place) => placeListed({ reached: world.reached.has(place.id) }, marks.get(markKey("place", place.id)), viewer));
-  const bonds = bondsFor(world);
+  return entryDetail(world, sharedOf(world), kind, id);
+}
+
+// Every entry this seat's Codex lists, each with its detail, in the Codex's
+// order: the export's People and places, so a printed copy holds what the
+// reader's Codex shows them and nothing more.
+export function readCodexBook(campaign: Campaign, viewer: CodexViewerContext): { unit: CodexUnit; entries: CodexDetail[] } {
+  const world = readWorld(campaign, viewer);
+  const shared = sharedOf(world);
+  const entries = [
+    ...shared.listedPeople.map((npc) => entryDetail(world, shared, "person", npc.id)),
+    ...shared.listedPlaces.map((place) => entryDetail(world, shared, "place", place.id)),
+  ].filter((entry): entry is CodexDetail => entry !== null);
+  return { unit: world.unit, entries: orderEntries(entries) };
+}
+
+function entryDetail(world: World, shared: Shared, kind: CodexKind, id: string): CodexDetail | null {
+  const { campaign, viewer } = world;
+  const { listedPeople, listedPlaces, bonds } = shared;
   let entry: CodexEntry | null = null;
   let names: string[] = [];
   let places: CodexLink[] = [];
@@ -348,13 +390,10 @@ export function readCodexEntry(campaign: Campaign, viewer: CodexViewerContext, k
   const index = nameIndex([{ id: "this", keys: names }]);
   const wanted = new Set(names.map(textKey));
   const mentions = (text: string) => namedIn(index, text).has("this");
-  const facts = listFactsVisibleTo(campaign.id, world.ownedCharacterIds, viewer.steersStory, viewer.storyteller)
-    .filter((fact) => fact.status === "active" && (wanted.has(textKey(fact.subject)) || mentions(fact.fact)))
+  const facts = shared.facts
+    .filter((fact) => wanted.has(textKey(fact.subject)) || mentions(fact.fact))
     .map((fact) => ({ id: fact.id, text: fact.fact, ...(isSecretFact(fact.knownBy) ? { secret: true } : {}) }));
-  // A player's copy is read without its secret passages before it is
-  // matched, so a name inside a secret never ties an entry to this one.
-  const lore = loreVisibleTo(listLoreEntries(campaign.id), viewer.steersStory, viewer.userId)
-    .map((lore) => ({ ...lore, body: viewer.steersStory ? lore.body : stripSecretBlocks(lore.body) }))
+  const lore = shared.lore
     .map((lore) => ({
       lore,
       main: wanted.has(textKey(lore.title)),

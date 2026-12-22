@@ -21,6 +21,9 @@ const { listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { estimateTokens } = await import("../src/lib/dm/context-budget.ts");
 const { RECAP_PREFIX } = await import("../src/lib/campaign-types.ts");
+const { pluralOf, translate } = await import("../src/lib/messages-logic.ts");
+const { emptyCounts } = await import("../src/lib/tallies-logic.ts");
+const { insertRoll, markRollApplied } = await import("../src/lib/db/rolls.ts");
 
 // ---- the pure half ----
 
@@ -147,6 +150,20 @@ await test("names the reader's table knows are linked, whole words only, with th
   assert.ok(!links.some((link) => link.name === "Marsh"), "no match inside 'marshland'");
   const parts = logic.splitByLinks("Old Mara and Mara", ["Mara", "Old Mara"]);
   assert.deepEqual(parts, [{ text: "Old Mara", link: "Old Mara" }, { text: " and " }, { text: "Mara", link: "Mara" }]);
+});
+
+await test("a seat's tallies close what it did, worded by code, and keep their place when the list is full", () => {
+  const t = (key, vars) => translate("en", key, vars);
+  const tp = pluralOf({ locale: "en" });
+  const sentence = logic.sessionTallySentence(t, tp, { ...emptyCounts(), dealt: 42, downed: 2 });
+  assert.equal(sentence, "This session: 42 damage, 2 foes down");
+  assert.equal(logic.sessionTallySentence(t, tp, emptyCounts()), "", "nothing counted, nothing said");
+  const full = { did: Array.from({ length: logic.MAX_BULLETS }, (_, index) => `Deed ${index + 1}.`), rest: ["Brann held the door."] };
+  const closed = logic.withTallyLine(full, sentence);
+  assert.equal(closed.did.length, logic.MAX_BULLETS);
+  assert.equal(closed.did.at(-1), sentence);
+  assert.deepEqual(closed.rest, full.rest);
+  assert.deepEqual(logic.withTallyLine(full, ""), full);
 });
 
 await test("a roll worth a line is said without its numbers", () => {
@@ -365,6 +382,60 @@ await test("another feature hears when a recap is ready, with the party's recap 
   assert.equal(heard[0].number, 1);
   assert.deepEqual(Object.keys(heard[0].recap).sort(), ["inShort", "leftOff", "story"]);
   assert.equal(hold.sessionHoldOn(t.world.campaignId)?.number, 1);
+});
+
+// A damage roll the server landed on an enemy: the tallies' "dealt".
+function landedDamage(world, sheet, total) {
+  const roll = insertRoll({
+    campaignId: world.campaignId,
+    characterId: sheet.id,
+    requestedBy: "player",
+    kind: "damage",
+    attacker: { kind: "sheet", id: sheet.id, name: sheet.name },
+    result: { expression: "1d10", total, terms: [] },
+    detail: "Longsword",
+  });
+  markRollApplied(roll.id, "enemy-row-1");
+}
+
+await test("with no model, a character who only fought still gets their own recap, closed by the session's tallies, and their note carries it", async () => {
+  const t = await table();
+  const id = t.world.campaignId;
+  t.world.say("dm", "The bandits charge across the ford.");
+  landedDamage(t.world, t.brann, 9);
+  await t.end();
+  await recaps.sessionRecapsSettled();
+  const seat = store.getSeat(id, 1, t.player.id);
+  assert.equal(seat.seat.did.at(-1), "This session: 9 damage");
+  assert.equal(store.getSeat(id, 1, t.lead.id).seat, null, "Kara did nothing this session and reads the party's recap");
+  const note = listNotesVisibleTo(id, t.player.id, false).find((entry) => entry.characterId === t.brann.id && /^Session 1/.test(entry.title));
+  assert.match(note.body, /This session: 9 damage/);
+  const seen = await t.recap(t.player);
+  assert.equal(seen.json.recap.mine.did.at(-1), "This session: 9 damage");
+});
+
+await test("a model-written seat recap ends with the tallies too, and no model is ever asked for them", async () => {
+  const model = await fakeModel();
+  const t = await table({ model });
+  const id = t.world.campaignId;
+  t.world.say("player", "I swing at the bandit captain.", t.brann);
+  t.world.say("dm", "Your blade bites deep. The captain staggers back to the water.");
+  landedDamage(t.world, t.brann, 7);
+  const full = Array.from({ length: 8 }, (_, index) => `- Brann did deed ${index + 1}.`).join("\n");
+  model.recaps([
+    "Brann fought the captain.",
+    "WHERE WE LEFT OFF:\nThe captain is wounded at the ford.\nIN SHORT:\n- A fight at the ford.\nTHE FULL STORY:\nBrann fought the captain.",
+    `WHAT YOU DID:\n${full}\nTHE REST OF THE TABLE:\n- Kara watched.`,
+  ]);
+  await t.end();
+  await recaps.sessionRecapsSettled();
+  assert.equal(recaps.getSessionRecap(id, 1).source, "model");
+  const did = store.getSeat(id, 1, t.player.id).seat.did;
+  assert.equal(did.length, 8);
+  assert.equal(did[0], "Brann did deed 1.");
+  assert.equal(did.at(-1), "This session: 7 damage");
+  assert.ok(!model.recapRequests.some((request) => JSON.stringify(request).includes("This session")), "the tallies are counted, never asked for");
+  model.close();
 });
 
 finish();

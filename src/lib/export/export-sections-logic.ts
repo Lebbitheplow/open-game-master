@@ -1,4 +1,3 @@
-import { textKey } from "@/lib/language/text-logic";
 import { isSecretFact, type FactCategory, type FactKnownBy } from "@/lib/dm/fact-logic";
 import { stripSecretBlocks } from "@/lib/dm/world-lore-logic";
 import { calendarDate, clockTime, markSecretFences, MAX_ITEM_BODY, type ExportItem, type ExportLine } from "@/lib/export/export-model";
@@ -73,63 +72,86 @@ export function questItems(t: T, quests: readonly QuestLike[]): ExportItem[] {
     }));
 }
 
-type PersonLike = { name: string; aliases: string[]; role: string; trait: string; location: string; attitude: string; metAt: string; heardAt: string };
-type PlaceLike = { name: string; layoutDescription: string; parentName: string | null; visited: boolean; isCurrent: boolean };
+type Tp = (one: string, many: string, vars: Record<string, string | number> & { count: number }) => string;
 
-function factsAbout(name: string, aliases: readonly string[], facts: readonly FactLike[], categories: FactCategory[]): FactLike[] {
-  const keys = new Set([name, ...aliases].map(textKey).filter(Boolean));
-  return facts.filter((fact) => categories.includes(fact.category) && keys.has(textKey(fact.subject)));
-}
+type CodexLink = { id: string; name: string };
 
-// Everyone the party has met or heard of, then every place it has been.
-// A player's copy holds only who the table knows and the places reached,
-// with what the party learned about each; the GM's copy holds the whole
-// cast and map, with each one's role and mood, and marks who the party has
-// not met or where it has not been.
-export function peopleItems(
-  t: T,
-  input: { people: readonly PersonLike[]; places: readonly PlaceLike[]; facts: readonly FactLike[]; gmCopy: boolean; locale: string },
-): ExportItem[] {
-  const { gmCopy, locale } = input;
-  const people = input.people.map((person): ExportItem => {
-    const known = Boolean(person.metAt || person.heardAt);
-    const firstSeen = person.metAt || person.heardAt;
+// One Codex entry with its detail (src/lib/codex/codex.ts readCodexBook), as
+// the reader's own Codex already cut it.
+export type CodexLike = {
+  kind: "person" | "place";
+  name: string;
+  subtitle: string;
+  seen: { count: number; numbers: number[]; first: { number: number | null; placeId: string | null }; last: { number: number | null } } | null;
+  lastPlace: string;
+  hidden?: boolean;
+  unknown?: boolean;
+  aliases?: string[];
+  facts: ReadonlyArray<{ text: string; secret?: boolean }>;
+  lore: ReadonlyArray<{ title: string }>;
+  places: readonly CodexLink[];
+  people: readonly CodexLink[];
+  partOf?: CodexLink;
+  gm?: { trait: string; whereabouts: string };
+};
+
+// The Codex on paper: everyone the reader's Codex lists, then every place,
+// each with when it was first and last seen, what the reader knows of it and
+// where it ties in. A player's copy is their Codex as it stands. The GM's
+// copy is the GM's Codex: the whole cast and map, with each one's role, mood
+// and whereabouts, an entry hidden from the players or not yet met marked as
+// kept from them (it is printed, not left out, so the GM's copy stays the one
+// complete reference), and the secrets among the facts marked.
+export function codexItems(t: T, tp: Tp, input: { entries: readonly CodexLike[]; unit: "session" | "chapter"; gmCopy: boolean }): ExportItem[] {
+  const { gmCopy, unit } = input;
+  const span = (n: number) => (unit === "session" ? t("Session {n}", { n }) : t("Chapter {n}", { n }));
+  const spans = (count: number) => (unit === "session" ? tp("{count} session", "{count} sessions", { count }) : tp("{count} chapter", "{count} chapters", { count }));
+  const item = (entry: CodexLike): ExportItem => {
+    const seen = entry.seen;
+    const firstPlace = seen?.first.placeId ? (entry.places.find((place) => place.id === seen.first.placeId)?.name ?? "") : "";
+    const marks = gmCopy
+      ? [
+          entry.hidden ? t("Hidden from players") : "",
+          entry.unknown ? (entry.kind === "person" ? t("The party has not met them") : t("The party has not been here")) : "",
+        ]
+      : [];
     const meta = [
-      known
-        ? person.metAt
-          ? t("Met {date}", { date: calendarDate(person.metAt, locale) })
-          : t("Heard of {date}", { date: calendarDate(firstSeen, locale) })
-        : t("The party has not met them"),
-      ...(gmCopy && person.role ? [person.role] : []),
+      entry.kind === "place" && entry.partOf ? t("Part of {place}", { place: entry.partOf.name }) : entry.kind === "person" ? entry.subtitle : "",
+      seen?.last.number != null
+        ? entry.lastPlace
+          ? t("Last seen: {when}, {place}", { when: span(seen.last.number), place: entry.lastPlace })
+          : t("Last seen: {when}", { when: span(seen.last.number) })
+        : "",
+      ...marks,
     ].filter(Boolean);
-    const gmBody = gmCopy
-      ? [person.trait, person.location ? t("Last placed at {place}.", { place: person.location }) : "", person.attitude ? t("Attitude toward the party: {attitude}.", { attitude: person.attitude }) : ""]
-          .filter(Boolean)
-          .join("\n")
-      : "";
-    const facts = factsAbout(person.name, person.aliases, input.facts, ["npc", "party", "promise"]);
+    const list = (links: ReadonlyArray<{ name: string }>) => links.map((link) => link.name).join(", ");
+    const body = [
+      seen?.first.number != null && seen.first.number !== seen.last.number
+        ? firstPlace
+          ? t("First seen: {when}, {place}", { when: span(seen.first.number), place: firstPlace })
+          : t("First seen: {when}", { when: span(seen.first.number) })
+        : "",
+      seen?.count ? t("Turned up in {spans}: {list}", { spans: spans(seen.count), list: seen.numbers.join(", ") }) : "",
+      gmCopy && entry.aliases?.length ? t("Also known as: {names}", { names: entry.aliases.join(", ") }) : "",
+      gmCopy ? (entry.gm?.trait ?? "") : "",
+      gmCopy && entry.gm?.whereabouts ? t("Last placed at {place}.", { place: entry.gm.whereabouts }) : "",
+      entry.places.length ? (entry.kind === "person" ? t("Seen at: {places}", { places: list(entry.places) }) : t("Places within it: {places}", { places: list(entry.places) })) : "",
+      entry.people.length ? t("Met here: {people}", { people: list(entry.people) }) : "",
+      entry.lore.length ? t("In the lore: {titles}", { titles: list(entry.lore.map((lore) => ({ name: lore.title }))) }) : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    const facts = entry.facts.map((fact) => (gmCopy && fact.secret ? `[${t("Secret")}] ${fact.text}` : fact.text));
     return {
-      heading: person.name,
-      meta: meta.join(" · "),
-      ...(gmBody ? { body: gmBody } : {}),
-      ...(facts.length ? { bullets: facts.map((fact) => factLine(t, fact, gmCopy)) } : {}),
-      secret: gmCopy && !known,
-    };
-  });
-  const places = input.places.map((place): ExportItem => {
-    const facts = factsAbout(place.name, [], input.facts, ["location", "world"]);
-    const meta = [
-      place.parentName ? t("Part of {place}", { place: place.parentName }) : "",
-      place.isCurrent ? t("The party is here now") : !place.visited ? t("The party has not been here") : "",
-    ].filter(Boolean);
-    return {
-      heading: place.name,
+      heading: entry.name,
       ...(meta.length ? { meta: meta.join(" · ") } : {}),
-      ...(place.layoutDescription.trim() ? { body: place.layoutDescription.trim().slice(0, MAX_ITEM_BODY) } : {}),
-      ...(facts.length ? { bullets: facts.map((fact) => factLine(t, fact, gmCopy)) } : {}),
-      secret: gmCopy && !place.visited && !place.isCurrent,
+      ...(body ? { body: body.slice(0, MAX_ITEM_BODY) } : {}),
+      ...(facts.length ? { bullets: facts } : {}),
+      secret: gmCopy && Boolean(entry.hidden || entry.unknown),
     };
-  });
+  };
+  const people = input.entries.filter((entry) => entry.kind === "person").map(item);
+  const places = input.entries.filter((entry) => entry.kind === "place").map(item);
   return [
     ...(people.length ? [{ level: 1 as const, heading: t("People") }, ...people] : []),
     ...(places.length ? [{ level: 1 as const, heading: t("Places") }, ...places] : []),
@@ -186,6 +208,48 @@ export function transcriptItems(t: T, sessions: ReadonlyArray<{ number: number; 
         heading: t("Session {n}", { n: session.number }),
         meta: [date, t("{count} lines", { count: lines.length })].filter(Boolean).join(" · "),
         lines,
+      };
+    });
+}
+
+// A session's recap as this reader may read it (src/lib/export/recap-section.ts
+// picks the parts): the party's, safe at every seat; the reader's own seat's,
+// in a player's copy; the GM's track, in the GM's copy only.
+export type RecapForReader = {
+  number: number;
+  playedAt: string;
+  attendees: readonly string[];
+  party: { leftOff: string; inShort: readonly string[]; story: readonly string[] };
+  mine: { characterName: string; did: readonly string[] } | null;
+  gm: { secrets: readonly string[]; arcs: readonly string[]; quests: readonly string[] } | null;
+};
+
+// One item per session, oldest first: "Session N", when it was played and who
+// was there, the session in short, then what the reader's own character did,
+// where the party left off and the full story. The GM's track closes the
+// GM's copy, marked as kept from the players.
+export function recapItems(t: T, sessions: readonly RecapForReader[], locale: string): ExportItem[] {
+  return [...sessions]
+    .sort((a, b) => a.number - b.number)
+    .map((session) => {
+      const { party, mine, gm } = session;
+      const block = (label: string, lines: readonly string[]) => (lines.length ? [label, ...lines].join("\n") : "");
+      const story = party.story.length ? [`${t("The full story")}\n${party.story[0]}`, ...party.story.slice(1)] : [];
+      const gmLines = gm ? [...gm.secrets, ...gm.arcs.map((arc) => t("World arc: {arc}", { arc })), ...gm.quests.map((quest) => t("Quest kept from the party: {quest}", { quest }))] : [];
+      const body = [
+        mine ? block(t("What {name} did", { name: mine.characterName }), mine.did.map((line) => `• ${line}`)) : "",
+        party.leftOff ? block(t("Where we left off"), [party.leftOff]) : "",
+        ...story,
+        gmLines.length ? block(`[${t("Secret")}] ${t("For the GM")}`, gmLines.map((line) => `• ${line}`)) : "",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+      const meta = [calendarDate(session.playedAt, locale), session.attendees.length ? t("With {names}", { names: session.attendees.join(", ") }) : ""].filter(Boolean);
+      return {
+        heading: t("Session {n}", { n: session.number }),
+        ...(meta.length ? { meta: meta.join(" · ") } : {}),
+        ...(party.inShort.length ? { bullets: [...party.inShort] } : {}),
+        ...(body ? { body: body.slice(0, MAX_ITEM_BODY) } : {}),
       };
     });
 }
