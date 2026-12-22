@@ -57,6 +57,7 @@ const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign } = await import("../src/lib/db/campaigns.ts");
 const { speechProbeUrl, backendPlace } = await import("../src/lib/capabilities.ts");
 const { forgetSoleModelsForTests } = await import("../src/lib/model-registry/discovery.ts");
+const { plainSpeechMarks, barestSpeechText } = await import("../src/lib/dm/quote-logic.ts");
 
 let passed = 0;
 async function test(name, fn) {
@@ -240,6 +241,23 @@ const server = http.createServer((request, response) => {
           response.writeHead(200, { "Content-Type": "audio/mpeg" });
           response.end(Buffer.from("ID3-fake-mpeg"));
         }, 300);
+        return;
+      }
+      // A strict engine, as the Silero bridge of issue 1541 answers: a low
+      // opening quote, or any symbol it has no sound for, refuses the lot.
+      const input = String(JSON.parse(body).input ?? "");
+      const unknown = [...input].find((char) => char === "\u201e" || !/[\p{L}\p{N}\s.,!?;:'"()-]/u.test(char));
+      if (mode === "strict-deaf" || (mode === "strict" && unknown)) {
+        response.writeHead(422, { "Content-Type": "application/json" });
+        response.end(
+          JSON.stringify({
+            detail: {
+              code: "unsupported_text",
+              message: "Text contains unsupported characters after preparation; supply lexicon pronunciations",
+              issues: [{ offset: 0, codepoint: `U+${(unknown ?? "?").codePointAt(0).toString(16).toUpperCase()}` }],
+            },
+          }),
+        );
         return;
       }
       if (mode === "refuse") {
@@ -434,6 +452,99 @@ await test("a refusal is not retried", async () => {
   await assert.rejects(synthesizeSpeech("No.", "narrator_one", 1, ttsBackend()), SpeechHttpError);
   assert.equal(speechCalls() - before, 1);
   mode = "ok";
+});
+
+// ---- issue 1541: quotation marks a strict speech engine refuses ----
+
+const speechInputs = (since) => seen.filter((entry) => entry.url === "/v1/audio/speech").slice(since).map((entry) => entry.body.input);
+
+await test("every language's quotation marks are sent as the two plain ones, apostrophes kept inside their words", () => {
+  assert.equal(plainSpeechMarks("\u201eПривет\u201c, сказал он."), '"Привет", сказал он.', "Russian low-high");
+  assert.equal(plainSpeechMarks("«Привет», сказал он."), '"Привет", сказал он.', "Russian guillemets");
+  assert.equal(plainSpeechMarks("\u201eGut\u201c, sagt sie. »Nein«, sagt er. \u201aSo\u2018."), "\"Gut\", sagt sie. \"Nein\", sagt er. 'So'.", "German");
+  assert.equal(plainSpeechMarks("« Tenez », dit l\u2019elfe. \u2039 Non \u203a"), "\" Tenez \", dit l'elfe. ' Non '", "French");
+  assert.equal(plainSpeechMarks("\u201cDon\u2019t,\u201d she says. \u2018Now.\u2019"), "\"Don't,\" she says. 'Now.'", "English curly");
+  assert.equal(plainSpeechMarks("don't, l'elfe, \"plain\""), "don't, l'elfe, \"plain\"", "plain marks are left as they are");
+  assert.equal(plainSpeechMarks("Wald\u00adrand\u200b und\ufeff Meer"), "Waldrand und Meer", "characters nobody sees are not sent");
+  // Dashes and the ellipsis pace a sentence: they stay until a server refuses.
+  assert.equal(plainSpeechMarks("Wait \u2014 no\u2026"), "Wait \u2014 no\u2026");
+  assert.equal(barestSpeechText("\u201eИди \u2192 туда\u201c \u2014 сказал он\u2026 ☠ 3 шага!"), '"Иди туда" - сказал он... 3 шага!');
+  assert.equal(barestSpeechText("→ ☠"), "", "nothing left to read is nothing to ask for");
+});
+
+await test("a low opening quote never reaches the speech server, so a strict one reads the passage", async () => {
+  mode = "strict";
+  const before = speechCalls();
+  const audio = await synthesizeSpeech("\u201eПривет\u201c, сказал он.", "narrator_one", 1, ttsBackend());
+  assert.equal(audio.toString(), "ID3-fake-mpeg");
+  assert.deepEqual(speechInputs(before), ['"Привет", сказал он.'], "one request, without the mark");
+  // The whole path a passage takes at the table, with a voice of its own for
+  // the speaker: the quoted line still finds her, and nothing is refused.
+  events.length = 0;
+  const from = speechCalls();
+  await enqueueNarrationAudio(CAMP, "msg-ru", "Марла кивает. \u201eИдём, don\u2019t wait\u201c, говорит она.", [], "narrator_one");
+  assert.ok(fs.existsSync(narrationAudioPath(CAMP, "msg-ru")), "the passage was read");
+  assert.equal(takeNarrationFailure("msg-ru"), null);
+  for (const input of speechInputs(from)) {
+    assert.ok(!/[\u201e\u201c\u2019]/.test(input), `sent plain: ${input}`);
+  }
+  assert.ok(speechInputs(from).join(" ").includes("don't wait"), "the apostrophe stays in its word");
+  mode = "ok";
+});
+
+await test("a passage refused for another symbol is asked once more in plain characters, and read", async () => {
+  mode = "strict";
+  const before = speechCalls();
+  const audio = await synthesizeSpeech("Go north \u2192 then wait \u2014 quietly.", "narrator_one", 1, ttsBackend());
+  assert.equal(audio.toString(), "ID3-fake-mpeg");
+  assert.deepEqual(speechInputs(before), ["Go north \u2192 then wait \u2014 quietly.", "Go north then wait - quietly."]);
+  mode = "ok";
+});
+
+await test("a passage refused twice is reported after exactly one retry, in the server's own sentence", async () => {
+  mode = "strict-deaf";
+  const before = speechCalls();
+  const backend = ttsBackend();
+  await assert.rejects(synthesizeSpeech("Go north \u2192 now.", "narrator_one", 1, backend), (error) => {
+    assert.ok(error instanceof SpeechHttpError);
+    assert.equal(
+      describeSpeechFailure(error, backend),
+      "The speech server answered HTTP 422: Text contains unsupported characters after preparation; supply lexicon pronunciations.",
+    );
+    return true;
+  });
+  assert.equal(speechCalls() - before, 2, "one try and one retry");
+  // Words already plain are not sent twice: the same request, the same answer.
+  const plain = speechCalls();
+  await assert.rejects(synthesizeSpeech("Plain words.", "narrator_one", 1, backend), SpeechHttpError);
+  assert.equal(speechCalls() - plain, 1);
+  // And the table is told, with the reason.
+  events.length = 0;
+  await enqueueNarrationAudio(CAMP, "msg-deaf", "Go north \u2192 now.", [], "narrator_one");
+  assert.ok(!fs.existsSync(narrationAudioPath(CAMP, "msg-deaf")));
+  assert.match(takeNarrationFailure("msg-deaf") ?? "", /^The speech server answered HTTP 422: Text contains unsupported characters/);
+  assert.ok(events.some((event) => event.type === "media_status" && event.payload.targetId === "msg-deaf" && event.payload.state === "failed"));
+  mode = "ok";
+});
+
+await test("a refused key or a missing endpoint is not asked twice, whatever the words", async () => {
+  const realFetch = globalThis.fetch;
+  for (const status of [401, 404, 429]) {
+    let asked = 0;
+    globalThis.fetch = async (url, init) => {
+      if (String(url).endsWith("/audio/speech")) {
+        asked += 1;
+        return new Response("{}", { status });
+      }
+      return realFetch(url, init);
+    };
+    try {
+      await assert.rejects(synthesizeSpeech("Go north \u2192 now.", "narrator_one", 1, ttsBackend()), SpeechHttpError);
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+    assert.equal(asked, 1, `HTTP ${status} is final`);
+  }
 });
 
 await test("a passage whose speech times out twice still tells the table why", async () => {

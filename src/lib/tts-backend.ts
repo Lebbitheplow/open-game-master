@@ -1,4 +1,5 @@
 import { configValue, getGlobalConfig } from "@/lib/app-config";
+import { barestSpeechText, plainSpeechMarks } from "@/lib/dm/quote-logic";
 import { isRealtimeNarrationModel } from "@/lib/model-registry/catalog-logic";
 import { soleListedModel } from "@/lib/model-registry/discovery";
 import { openAiSpeechConfig } from "@/lib/openai-images";
@@ -292,8 +293,13 @@ export function upstreamDetail(body: string): string {
     const parsed = JSON.parse(body) as { error?: { message?: unknown } | string; detail?: unknown; message?: unknown };
     const found =
       (typeof parsed.error === "object" && parsed.error ? parsed.error.message : parsed.error) ?? parsed.detail ?? parsed.message;
+    // FastAPI servers answer { detail: { code, message, ... } }: the message
+    // is the sentence, the rest is the server's own bookkeeping.
+    const inner = found && typeof found === "object" ? (found as { message?: unknown }).message : undefined;
     if (typeof found === "string") {
       text = found;
+    } else if (typeof inner === "string") {
+      text = inner;
     } else if (found !== undefined) {
       text = JSON.stringify(found);
     }
@@ -348,15 +354,8 @@ async function requestSpeechOnce(backend: TtsBackend, input: string, voice: stri
 }
 
 // A request that timed out is asked once more: a provider that stalls on one
-// request usually answers the next in seconds. Any other failure is final.
-async function requestSpeech(
-  backend: TtsBackend,
-  input: string,
-  voice: string,
-  speed: number,
-  options: SpeechRequestOptions = {},
-): Promise<Buffer> {
-  const timeoutMs = options.timeoutMs ?? speechTimeoutMs(input.length);
+// request usually answers the next in seconds.
+async function requestSpeechPatiently(backend: TtsBackend, input: string, voice: string, speed: number, timeoutMs: number): Promise<Buffer> {
   try {
     return await requestSpeechOnce(backend, input, voice, speed, timeoutMs);
   } catch (error) {
@@ -365,6 +364,30 @@ async function requestSpeech(
     }
     console.warn(`[tts] speech request timed out after ${timeoutMs} ms; asking once more`);
     return requestSpeechOnce(backend, input, voice, speed, timeoutMs);
+  }
+}
+
+// The answers that judge what was sent, not who sent it (401, 403), where
+// (404) or how often (429): only these are worth asking again in plainer words.
+const REFUSED_CONTENT = new Set([400, 415, 422]);
+
+// A passage the server refuses is asked once more, cut down to letters,
+// digits and plain punctuation (issue 1541): a strict engine refuses a whole
+// passage for one character it has no sound for, and the first failure stops
+// the passage (renderSpeech), so the table heard nothing at all. Words already
+// that plain are not sent twice: the same request would get the same answer.
+// A second refusal is final and is the one the table is told.
+async function requestSpeech(backend: TtsBackend, input: string, voice: string, speed: number, options: SpeechRequestOptions = {}): Promise<Buffer> {
+  const timeoutMs = options.timeoutMs ?? speechTimeoutMs(input.length);
+  try {
+    return await requestSpeechPatiently(backend, input, voice, speed, timeoutMs);
+  } catch (error) {
+    const barest = error instanceof SpeechHttpError && REFUSED_CONTENT.has(error.status) ? barestSpeechText(input) : "";
+    if (!barest || barest === input) {
+      throw error;
+    }
+    console.warn(`[tts] the speech server refused a passage (HTTP ${(error as SpeechHttpError).status}); asking once more in plain characters`);
+    return requestSpeechPatiently(backend, barest, voice, speed, timeoutMs);
   }
 }
 
@@ -388,14 +411,11 @@ export async function withNarrationModel(backend: TtsBackend): Promise<TtsBacken
   return model === backend.model ? backend : { ...backend, model };
 }
 
-// One clip of speech from the configured server.
-export async function synthesizeSpeech(
-  input: string,
-  voice: string,
-  speed = 1,
-  configured: TtsBackend = ttsBackend(),
-  options: SpeechRequestOptions = {},
-): Promise<Buffer> {
+// One clip of speech from the configured server. Every kind of server is
+// handed the words with plain quotation marks (plainSpeechMarks): this is
+// the one door narration, previews and the admin's test all go through.
+export async function synthesizeSpeech(text: string, voice: string, speed = 1, configured: TtsBackend = ttsBackend(), options: SpeechRequestOptions = {}): Promise<Buffer> {
+  const input = plainSpeechMarks(text);
   if (configured.builtin) {
     return speakKokoro(input, builtinVoice(voice.trim(), configured.defaultVoice), speed);
   }
