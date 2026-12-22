@@ -20,6 +20,7 @@ import { KitButton, PanelError, Tick } from "./PanelKit";
 
 const GROUP_WORDS: Record<RenameGroup, [string, string]> = {
   entries: ["Names, bonds and the story plan", "The entry itself, the people and places that mention it, bonds, factions and the GM's plan."],
+  world: ["WorldForge", "What the world's own pages say: articles, hidden truths and notes, secrets, dated events, stubs and the names on the atlas."],
   lore: ["Lore", "Titles and text of the world's lore entries."],
   notes: ["Notes", "Party notes and your own. Another player's private notes stay as they wrote them."],
   facts: ["Facts", "The facts the story has recorded."],
@@ -60,7 +61,7 @@ export function CodexRenameDialog({
       fetch(`/api/campaigns/${campaignId}/codex/rename`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind, id, to, apply, skip: [...skip] }),
+        body: JSON.stringify({ kind, id, to, apply, skip: [...skip], worldGroup: true }),
       }),
       apply ? t("The rename could not be written, and nothing was changed.") : t("The changes could not be listed."),
     );
