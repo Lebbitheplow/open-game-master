@@ -58,7 +58,7 @@ function linkedCards(campaignId: string): LinkedCard[] {
   const db = getDatabase();
   const board = (
     db
-      .prepare(`SELECT id, links_json FROM workshop_beats WHERE campaign_id = ? AND kind = 'secret' AND links_json LIKE '%"secretId"%' ORDER BY created_at, rowid`)
+      .prepare(`SELECT id, links_json FROM workshop_beats WHERE campaign_id = ? AND kind = 'secret' ORDER BY created_at, rowid`)
       .all(campaignId) as Array<{ id: string; links_json: string }>
   ).map((row): LinkedCard => ({ store: "board", id: row.id, secretId: normalizeLinks(parseJson<unknown>(row.links_json, {})).secretId ?? "" }));
   const prep = db
