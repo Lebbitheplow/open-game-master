@@ -15,6 +15,7 @@ import {
   tableNarrationParts,
   withoutLineLabels,
   withoutCombatBookkeeping,
+  withoutCompanionLabel,
   withoutEarlierPassages,
   withoutOrphanClosers,
   withoutRepeatedSentences,
@@ -602,6 +603,24 @@ check("a line said aloud again in the newest passages is found, nearly word for 
   );
   assert.equal(repeatedSpeech([first, "The wind howls.", "Nothing moves.", second]), null, "only the newest passages count");
   assert.match(speechVarietyNote("Hier liegt eine Falle."), /^\[Variety\] "Hier liegt eine Falle\." has now been said more than once/);
+});
+
+// Play test 2026-12-20 (G#1, G#5): Qwen3.6-35B copied the Party list's label
+// for a companion into the story, and the table read "Rhazul Kaldrex [AI
+// companion under your control] schüttelt den Kopf".
+check("the Party list's companion label copied into the story goes, and the sentence around it stays", () => {
+  assert.equal(
+    withoutCompanionLabel("Rhazul Kaldrex [AI companion under your control] schüttelt den Kopf."),
+    "Rhazul Kaldrex schüttelt den Kopf.",
+  );
+  assert.equal(
+    withoutCompanionLabel("Rhazul (nobody: AI companion under your control (party member)) grinst."),
+    "Rhazul grinst.",
+  );
+  assert.equal(withoutCompanionLabel("Ember [ai companion under your control; party member], hebt den Bogen."), "Ember, hebt den Bogen.");
+  const story = "Ember [softly] says nothing. The companion is under your control (as ever).";
+  assert.equal(withoutCompanionLabel(story), story, "a story's own brackets stay");
+  assert.deepEqual(tableNarrationParts(["Rhazul Kaldrex [AI companion under your control] nickt."], [], "german"), ["Rhazul Kaldrex nickt."]);
 });
 
 console.log(`narration tidy: ${passed} checks passed`);
