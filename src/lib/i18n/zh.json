@@ -12916,7 +12916,20 @@
     "Forests": "森林",
     "Aridity": "干旱度",
     "Coastline": "海岸线",
-    "Cold": "寒冷"
+    "Cold": "寒冷",
+    "{attacker} takes an opportunity attack as {walker} pulls away and misses ({roll} vs AC {ac}).": "{walker}离开时，{attacker}发动借机攻击，未命中（{roll} 对 AC {ac}）。",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).": "{walker}带着{owner}离开时，{attacker}发动借机攻击，未命中（{roll} 对 AC {ac}）。",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: a critical hit for {damage} damage.": "{walker}带着{owner}离开时，{attacker}发动借机攻击：重击，造成 {damage} 点伤害。",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: hit for {damage} damage.": "{walker}带着{owner}离开时，{attacker}发动借机攻击：命中，造成 {damage} 点伤害。",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage ({detail}).": "{walker}离开时，{attacker}发动借机攻击：重击，造成 {damage} 点伤害（{detail}）。",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage ({detail}).": "{walker}离开时，{attacker}发动借机攻击：命中，造成 {damage} 点伤害（{detail}）。",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage.": "{walker}离开时，{attacker}发动借机攻击：重击，造成 {damage} 点伤害。",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage.": "{walker}离开时，{attacker}发动借机攻击：命中，造成 {damage} 点伤害。",
+    "Jumped {feet} feet and landed on their feet.": "跳了 {feet} 尺，双脚落地。",
+    "Jumped {feet} feet and landed on their feet (Acrobatics {roll} against DC 10).": "跳了 {feet} 尺，双脚落地（特技 {roll} 对 DC 10）。",
+    "Jumped {feet} feet and landed prone (Acrobatics {roll} against DC 10 in difficult terrain).": "跳了 {feet} 尺，落地时倒地（特技 {roll} 对 DC 10，困难地形）。",
+    "A high jump reaches {feet} feet.": "跳高可达 {feet} 尺。",
+    "A high jump reaches {feet} feet, plus 1d{die} for a high jump of its own.": "跳高可达 {feet} 尺，另一次跳高可再加 1d{die}。"
   },
   "contexts": {
     "Surface": {

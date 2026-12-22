@@ -1438,6 +1438,8 @@
     ],
     "lib/battlemap/intent.ts#str-list": [["key",1,"intent kinds (a fixed choice)"]],
     "lib/battlemap/los.ts#re-word": [["table-language",2,"meaning reader: \"darkvision\" and its range read in feature and trait text (SRD species traits, and homebrew species' free-text vision and traits)"]],
+    "lib/battlemap/move-note-words.ts#re-word": [["display",3,"display-only translation of the engine's own lines about a walk (an opportunity attack, a jump's landing); a wording it does not know shows as written, and no engine fact is read from it"]],
+    "lib/battlemap/move-note-words.ts#str-eq": [["key",2,"the engine's own fixed words in its line about a walk: a critical hit, a jump landed on their feet"]],
     "lib/battlemap/monster-hand.ts#str-eq": [["key",2,"ability ids and enemy status"]],
     "lib/battlemap/paint.ts#str-list": [["key",1,"brush ids"]],
     "lib/battlemap/passage.ts#str-list": [["key",1,"creature sizes (engine vocabulary)"]],

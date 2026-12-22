@@ -12910,7 +12910,20 @@
     "Forests": "Bosques",
     "Aridity": "Aridez",
     "Coastline": "Costa",
-    "Cold": "Frío"
+    "Cold": "Frío",
+    "{attacker} takes an opportunity attack as {walker} pulls away and misses ({roll} vs AC {ac}).": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja y falla ({roll} contra CA {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja con {owner} y falla ({roll} contra CA {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: a critical hit for {damage} damage.": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja con {owner}: golpe crítico, {damage} de daño.",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: hit for {damage} damage.": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja con {owner}: impacto, {damage} de daño.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage ({detail}).": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja: golpe crítico, {damage} de daño ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage ({detail}).": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja: impacto, {damage} de daño ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage.": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja: golpe crítico, {damage} de daño.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage.": "{attacker} realiza un ataque de oportunidad cuando {walker} se aleja: impacto, {damage} de daño.",
+    "Jumped {feet} feet and landed on their feet.": "Saltó {feet} m y cayó de pie.",
+    "Jumped {feet} feet and landed on their feet (Acrobatics {roll} against DC 10).": "Saltó {feet} m y cayó de pie (Acrobacias {roll} contra CD 10).",
+    "Jumped {feet} feet and landed prone (Acrobatics {roll} against DC 10 in difficult terrain).": "Saltó {feet} m y cayó derribado (Acrobacias {roll} contra CD 10 en terreno difícil).",
+    "A high jump reaches {feet} feet.": "Un salto de altura alcanza {feet} m.",
+    "A high jump reaches {feet} feet, plus 1d{die} for a high jump of its own.": "Un salto de altura alcanza {feet} m, más 1d{die} × 0,3 m para un salto de altura aparte."
   },
   "contexts": {
     "Surface": {

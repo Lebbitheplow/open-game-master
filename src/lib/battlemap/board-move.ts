@@ -11,6 +11,7 @@
 import { findPath } from "@/lib/battlemap/movement";
 import { chebyshev, moveCost, tileAt, tileIndex, TILE_FEET, type XY } from "@/lib/battlemap/types";
 import { jumpLine } from "@/lib/srd/jump";
+import { jumpNoteLine, type JumpReport } from "@/lib/battlemap/move-note-words";
 import { translate } from "@/lib/messages-logic";
 
 // The board's caller passes its reader's t; the English line otherwise. The
@@ -164,20 +165,26 @@ export function jumpRulerFor(view: RulerView, fromId: string, hover: XY, jumpFee
   };
 }
 
-export type MoveNote = { text: string; tone: "struck" | "ground" | "move" };
+export type MoveNote = { text: string; tone: "struck" | "ground" | "move"; jump?: JumpReport };
 
 // What the move route said happened on the way: an enemy's opportunity
-// attack, a spell area's spikes or hold. The engine's own lines, unchanged.
+// attack, a spell area's spikes or hold. The engine's own lines, unchanged;
+// the board translates them as it shows them (move-note-words.ts). A jump
+// keeps its facts too, so its sentence is written in the reader's language.
 export function moveNotesFrom(body: unknown): MoveNote[] {
   const source = (body ?? {}) as { opportunityAttacks?: unknown; zoneEffects?: unknown; jump?: unknown };
   const jump = (source.jump ?? null) as { feet?: unknown; landed?: unknown; highJumpFeet?: unknown; highJumpDie?: unknown } | null;
-  // A jump die (Mirthful Leaps) is added to a high jump too.
-  const die = jump && typeof jump.highJumpDie === "number" ? `, plus 1d${jump.highJumpDie} for a high jump of its own` : "";
-  const high = jump && typeof jump.highJumpFeet === "number" ? ` A high jump reaches ${jump.highJumpFeet} feet${die}.` : "";
-  const leapt =
+  const report: JumpReport | null =
     jump && typeof jump.feet === "number"
-      ? [{ text: `Jumped ${jump.feet} feet and landed ${typeof jump.landed === "string" ? jump.landed : "on their feet"}.${high}`, tone: "move" as const }]
-      : [];
+      ? {
+          feet: jump.feet,
+          landed: typeof jump.landed === "string" ? jump.landed : "on their feet",
+          ...(typeof jump.highJumpFeet === "number" ? { highJumpFeet: jump.highJumpFeet } : {}),
+          // A jump die (Mirthful Leaps) is added to a high jump too.
+          ...(typeof jump.highJumpFeet === "number" && typeof jump.highJumpDie === "number" ? { highJumpDie: jump.highJumpDie } : {}),
+        }
+      : null;
+  const leapt = report ? [{ text: jumpNoteLine(enT, report), tone: "move" as const, jump: report }] : [];
   const lines = (raw: unknown) =>
     Array.isArray(raw) ? raw.filter((line): line is string => typeof line === "string" && line.trim() !== "") : [];
   return [

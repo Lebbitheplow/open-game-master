@@ -12910,7 +12910,20 @@
     "Forests": "Forêts",
     "Aridity": "Aridité",
     "Coastline": "Littoral",
-    "Cold": "Froid"
+    "Cold": "Froid",
+    "{attacker} takes an opportunity attack as {walker} pulls away and misses ({roll} vs AC {ac}).": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne, et rate ({roll} c/ CA {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne avec {owner}, et rate ({roll} c/ CA {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: a critical hit for {damage} damage.": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne avec {owner} : coup critique, {damage} points de dégâts.",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: hit for {damage} damage.": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne avec {owner} : touché, {damage} points de dégâts.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage ({detail}).": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne : coup critique, {damage} points de dégâts ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage ({detail}).": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne : touché, {damage} points de dégâts ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage.": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne : coup critique, {damage} points de dégâts.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage.": "{attacker} fait une attaque d’opportunité alors que {walker} s’éloigne : touché, {damage} points de dégâts.",
+    "Jumped {feet} feet and landed on their feet.": "Saut de {feet} m, réception sur les pieds.",
+    "Jumped {feet} feet and landed on their feet (Acrobatics {roll} against DC 10).": "Saut de {feet} m, réception sur les pieds (Acrobaties {roll} c/ DD 10).",
+    "Jumped {feet} feet and landed prone (Acrobatics {roll} against DC 10 in difficult terrain).": "Saut de {feet} m, mais chute à l’arrivée (terrain difficile, test d’Acrobaties raté : {roll} c/ DD 10).",
+    "A high jump reaches {feet} feet.": "Saut en hauteur possible : jusqu’à {feet} m.",
+    "A high jump reaches {feet} feet, plus 1d{die} for a high jump of its own.": "Saut en hauteur possible : jusqu’à {feet} m, plus un bonus de 1d{die} × 0,3 m à lancer au moment du saut."
   },
   "contexts": {
     "Surface": {

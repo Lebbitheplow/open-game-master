@@ -13190,7 +13190,20 @@
     "Forests": "Ormanlar",
     "Aridity": "Kuraklık",
     "Coastline": "Kıyı şeridi",
-    "Cold": "Soğuk"
+    "Cold": "Soğuk",
+    "{attacker} takes an opportunity attack as {walker} pulls away and misses ({roll} vs AC {ac}).": "{walker} uzaklaşırken {attacker} fırsat saldırısı yapar ve ıskalar ({roll}, ZS {ac} karşısında).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).": "{walker}, {owner} ile uzaklaşırken {attacker} fırsat saldırısı yapar ve ıskalar ({roll}, ZS {ac} karşısında).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: a critical hit for {damage} damage.": "{walker}, {owner} ile uzaklaşırken {attacker} fırsat saldırısı yapar: kritik vuruş, {damage} hasar.",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: hit for {damage} damage.": "{walker}, {owner} ile uzaklaşırken {attacker} fırsat saldırısı yapar: isabet, {damage} hasar.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage ({detail}).": "{walker} uzaklaşırken {attacker} fırsat saldırısı yapar: kritik vuruş, {damage} hasar ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage ({detail}).": "{walker} uzaklaşırken {attacker} fırsat saldırısı yapar: isabet, {damage} hasar ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage.": "{walker} uzaklaşırken {attacker} fırsat saldırısı yapar: kritik vuruş, {damage} hasar.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage.": "{walker} uzaklaşırken {attacker} fırsat saldırısı yapar: isabet, {damage} hasar.",
+    "Jumped {feet} feet and landed on their feet.": "{feet} fit atladı ve ayakları üzerine indi.",
+    "Jumped {feet} feet and landed on their feet (Acrobatics {roll} against DC 10).": "{feet} fit atladı ve ayakları üzerine indi (Akrobasi {roll}, ZD 10 karşısında).",
+    "Jumped {feet} feet and landed prone (Acrobatics {roll} against DC 10 in difficult terrain).": "{feet} fit atladı ve yere düşmüş olarak indi (Akrobasi {roll}, zorlu arazide ZD 10 karşısında).",
+    "A high jump reaches {feet} feet.": "Yüksek atlama {feet} fite ulaşır.",
+    "A high jump reaches {feet} feet, plus 1d{die} for a high jump of its own.": "Yüksek atlama {feet} fite ulaşır, ayrı bir yüksek atlama için artı 1d{die}."
   },
   "contexts": {
     "Surface": {
