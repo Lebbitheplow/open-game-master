@@ -4257,6 +4257,8 @@
     "lib/session-upload/service.ts#fallback": [["identity",1,"a track's speaker: the GM's pick, else what the table was told before or a member of that whole name (textKey), else the GM by name, else nobody (the GM is asked)"]],
     "lib/session-upload/job.ts#first": [["key",2,"the next upload in the queue, and the one file of a single-microphone recording"]],
     "lib/session-upload/job.ts#keyed": [["key",3,"a track's progress by its stored file name, and its speaker by the speakerKey of the track (textKey)"]],
+    "lib/session-upload/pick-logic.ts#partial": [["parse",1,"a picked file's .zip extension, so a zip of tracks is not read as one recording; a file name, never a record's name"]],
+    "lib/session-upload/zip-pack-logic.ts#partial": [["parse",3,"a track's file name held to 180 characters and cut into its stem and extension for a numbered copy; file names, never a record's name"]],
     "app/api/campaigns/[campaignId]/session-uploads/[uploadId]/route.ts#fallback": [["key",1,"a member choice by user id among the table's options, else the choice as sent, already held to the table's members"]],
     "app/api/campaigns/[campaignId]/session-uploads/[uploadId]/route.ts#keyed": [["key",1,"a track by its stored name, as the upload lists it"]],
     "app/api/campaigns/[campaignId]/session-uploads/route.ts#partial": [["key",1,"companion ids by their comp_ prefix"]],
