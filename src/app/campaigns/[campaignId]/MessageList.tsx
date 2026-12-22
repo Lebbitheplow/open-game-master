@@ -160,6 +160,7 @@ export function MessageList({
   const nearBottomRef = useRef(true);
   const lastTopRef = useRef(0);
   const lastHeightRef = useRef(0);
+  const lastPaneRef = useRef(0);
   const scrollPendingRef = useRef(false);
   // The flavor line follows the interface's language, pool and all.
   const locale = useLocale();
@@ -410,6 +411,7 @@ export function MessageList({
     if (!el || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(() => {
       if (nearBottomRef.current) el.scrollTop = el.scrollHeight;
+      lastPaneRef.current = el.clientHeight;
     });
     observer.observe(el);
     return () => observer.disconnect();
@@ -433,24 +435,28 @@ export function MessageList({
   // clear the 120px band, so the reader was pulled back to the input (issue
   // 760). follow() records where it put the pane, so a move up from there is
   // the reader's, and a pane that grew and clamped the scroll is still at the
-  // end.
+  // end. The pane's own height is read too: as a phone's keyboard closes, the
+  // pane grows with the window and shrinks again when the bars come back, all
+  // in one frame, and the scroll that leaves behind is not the reader's.
   function handleScroll() {
     const el = containerRef.current;
     if (el) {
       const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
+      const paneMoved = el.clientHeight !== lastPaneRef.current;
       // What is in the pane got shorter (the empty chronicle's card gave way
       // to the first line): the browser pulled the scroll up, the reader did
       // not. Read as leaving the end, it stopped the follow for good while
       // the new line was still growing in, and the next line sent on a phone
       // in a fight landed under the fold.
       const shrank = el.scrollHeight < lastHeightRef.current - 1;
-      if (!shrank && el.scrollTop < lastTopRef.current - 1 && gap > 1) {
+      if (!paneMoved && !shrank && el.scrollTop < lastTopRef.current - 1 && gap > 1) {
         nearBottomRef.current = false;
       } else if (gap < 120) {
         nearBottomRef.current = true;
       }
       lastTopRef.current = el.scrollTop;
       lastHeightRef.current = el.scrollHeight;
+      lastPaneRef.current = el.clientHeight;
     }
   }
 

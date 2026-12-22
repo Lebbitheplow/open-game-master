@@ -638,6 +638,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
      they were ever there. */
   .session-desk:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { min-height: 1.25rem; }
   /* The newest line sits on the bottom edge, not 2rem above it. */
+  .cine-chat:has(.hand) > .session-transcript > div { padding-bottom: 0.5rem; }
   .cine-chat:has(.hand) > .session-transcript > div > :nth-last-child(2) { margin-bottom: 0; }
   .cine-chat:has(.hand) .test-fight-say { display: none; }
 }
@@ -661,6 +662,26 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner::-webkit-scrollbar { display: none; }
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > *,
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > .session-banner-actions > * { flex-shrink: 0; white-space: nowrap; }
+}
+/* With a phone's keyboard up in a fight (data-keyboard, useSoftKeyboard.ts)
+   there was no room left: at 412 by 892 the box, Send and the X-card lay
+   under the tab bar, and at 360 by 740 the chronicle was 0 px tall, since the
+   floor above stops under 560 px. The tab bar, the Ask dock, the header and
+   the strips over the box stand down; the round and the modes stay over the
+   box, the Hand goes down to its name, and the chronicle has the room.
+   Direct adds a row of its own, and nothing less makes room for it. */
+@media (max-width: 639px), (max-width: 63.98rem) and (max-height: 500px) {
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) :is(.cine-bottombar, .session-controls, [data-ask-dock]) { display: none; }
+  .theme-table.cine-stage:has(.session-desk[data-keyboard] .hand) :is(.cine-header, .session-compose-support) { display: none; }
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-transcript > div { padding-bottom: 0.5rem; }
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-transcript > div > :nth-last-child(2) { margin-bottom: 0; }
+  .session-desk[data-keyboard]:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { max-height: 1.25rem; }
+}
+/* With no fight there is room for the title and the strips over the box until
+   the keyboard leaves 500 px or less. */
+@media (max-width: 63.98rem) and (max-height: 500px) {
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .cine-header,
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-compose-support { display: none; }
 }
 @keyframes hand-rail-in {
   from { opacity: 0; transform: translateX(28px); }
