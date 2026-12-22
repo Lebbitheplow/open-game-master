@@ -3,6 +3,7 @@
 // case and the browser shows the same words the server would.
 
 import { textKey } from "@/lib/language/text-logic";
+import type { SttBackend } from "@/lib/stt-logic";
 
 export const UPLOAD_KINDS = ["record", "upload", "paste"] as const;
 export type UploadKind = (typeof UPLOAD_KINDS)[number];
@@ -373,4 +374,15 @@ export function timerWords(seconds: number): string {
   const hours = Math.floor(total / 3600);
   const minutes = Math.floor((total % 3600) / 60);
   return `${hours}:${String(minutes).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+}
+
+// Who hears a session brought in afterwards. Dictation's own pick
+// (pickSttBackend) counts the built-in engine only when its small model is
+// there, but Admin > Speech offers the larger session model on its own, and
+// a server with only that one installed still has ears for sessions. Free
+// and on this machine, it goes before a paid OpenAI key, as the built-in
+// engine does for dictation; a Whisper service the admin named still wins.
+export function sessionBackend(dictation: SttBackend, sessionModelInstalled: boolean): SttBackend {
+  if (sessionModelInstalled && (dictation === "none" || dictation === "openai")) return "builtin";
+  return dictation;
 }

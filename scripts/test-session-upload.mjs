@@ -69,6 +69,14 @@ await test("the progress line says what is happening, how far, and about how lon
   assert.equal(logic.durationWords(7200), "2 h");
 });
 
+await test("the larger session model alone is enough to hear a session, ahead of a paid key but not a named Whisper service", () => {
+  assert.equal(logic.sessionBackend("none", true), "builtin", "Admin > Speech installs it without the dictation model");
+  assert.equal(logic.sessionBackend("openai", true), "builtin");
+  assert.equal(logic.sessionBackend("whisper", true), "whisper");
+  assert.equal(logic.sessionBackend("none", false), "none");
+  assert.equal(logic.sessionBackend("builtin", false), "builtin");
+});
+
 await test("a Discord bot's track names read as the people on them", () => {
   assert.equal(logic.speakerFromTrackName("1-alice.flac"), "alice");
   assert.equal(logic.speakerFromTrackName("2-Bob_1234.ogg"), "Bob");
