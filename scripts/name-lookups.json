@@ -339,7 +339,7 @@
     "lib/dm/npc-state-guard-logic.ts#whole": [["identity",2,"the reader's name held to the people it was asked about by whole name or alias through textKey"]],
     "lib/dm/npc-state-guard-logic.ts#partial": [["search",2,"a fixed list of change words in the narration: a prefilter deciding whether to read, no record chosen"],["parse",2,"a quote the reader returned held to words really in the narration: no record chosen"]],
     "lib/dm/npc-state-guard-logic.ts#helper": [["search",1,"the tracked people a narration names, by whole name or alias through containsPhrase: a reader's scope, no record chosen for a call"]],
-    "lib/dm/npc-state-tools.ts#whole-single": [["identity",2,"a revealed name against the NPC's own and a clash's whole name through textKey"]],
+    "lib/dm/npc-state-tools.ts#whole-single": [["identity",2,"a revealed name against the NPC's own and a clash's whole name through textKey"],["identity",1,"a handover's new keeper against the one on the record through textKey: whether heldBy changed"]],
     "lib/dm/npc-state-tools.ts#whole": [["identity",1,"another NPC already answering to the revealed name, by whole name or alias through textKey; a clash is refused"]],
     "lib/dm/full-duration-settle.ts#keyed": [["key", 1, "a creature's conditionMeta by the condition key it was written under"]],
     "lib/dm/full-duration-settle.ts#partial": [["identity", 1, "a spell's condition instances by the spell's textKey, both sides (as concentration.ts settles them)"]],
