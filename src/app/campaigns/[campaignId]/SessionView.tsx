@@ -963,6 +963,9 @@ export function SessionView({
   const firstSession: "add" | "wait" | null =
     capabilities !== null &&
     hostOffers(capabilities, "sessionUpload") &&
+    // Never at a workshop's test fight: it has no sessions, and the card took
+    // the chronicle's few lines on a phone.
+    !state.testFight &&
     (campaign?.gameSettings?.dmMode === "human" || campaign?.gameSettings?.dmMode === "assisted") &&
     !state.messages.some((message) => message.authorType !== "system")
       ? mayAddSession

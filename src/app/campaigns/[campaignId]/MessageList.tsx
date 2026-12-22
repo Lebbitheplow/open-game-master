@@ -159,6 +159,7 @@ export function MessageList({
   const containerRef = useRef<HTMLDivElement>(null);
   const nearBottomRef = useRef(true);
   const lastTopRef = useRef(0);
+  const lastHeightRef = useRef(0);
   const scrollPendingRef = useRef(false);
   // The flavor line follows the interface's language, pool and all.
   const locale = useLocale();
@@ -340,6 +341,7 @@ export function MessageList({
       if (!el || !nearBottomRef.current) return;
       el.scrollTo({ top: el.scrollHeight, behavior });
       lastTopRef.current = el.scrollTop;
+      lastHeightRef.current = el.scrollHeight;
     });
   }, []);
   // Keyed on the newest message and its length as well as the count: the
@@ -436,12 +438,19 @@ export function MessageList({
     const el = containerRef.current;
     if (el) {
       const gap = el.scrollHeight - el.scrollTop - el.clientHeight;
-      if (el.scrollTop < lastTopRef.current - 1 && gap > 1) {
+      // What is in the pane got shorter (the empty chronicle's card gave way
+      // to the first line): the browser pulled the scroll up, the reader did
+      // not. Read as leaving the end, it stopped the follow for good while
+      // the new line was still growing in, and the next line sent on a phone
+      // in a fight landed under the fold.
+      const shrank = el.scrollHeight < lastHeightRef.current - 1;
+      if (!shrank && el.scrollTop < lastTopRef.current - 1 && gap > 1) {
         nearBottomRef.current = false;
       } else if (gap < 120) {
         nearBottomRef.current = true;
       }
       lastTopRef.current = el.scrollTop;
+      lastHeightRef.current = el.scrollHeight;
     }
   }
 
