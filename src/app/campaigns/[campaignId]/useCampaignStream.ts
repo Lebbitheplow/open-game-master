@@ -308,6 +308,11 @@ export type CampaignState = {
   // Bumped on lore_updated (a secret revealed to the party, WF-10), so the
   // lore list reads itself again for this seat.
   loreVersion: number;
+  // Bumped on prep_imported. The snapshot is read again for what it carries;
+  // the panels that fetch their own (house rules, lore) read again by this
+  // (issue 1543: brought-in house rules showed only after the screen was
+  // left and opened again).
+  prepVersion: number;
   // Bumped on transcript_updated (a line heard, corrected or removed), so an
   // open Story > Transcript reads its session again.
   transcriptVersion: number;
@@ -491,6 +496,7 @@ const initialState: CampaignState = {
   livingVersion: 0,
   worldVersion: 0,
   loreVersion: 0,
+  prepVersion: 0,
   transcriptVersion: 0,
   codexVersion: 0,
   realmsVersion: 0,
@@ -964,6 +970,9 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
           return next;
         case "lore_updated":
           next.loreVersion = state.loreVersion + 1;
+          return next;
+        case "prep_imported":
+          next.prepVersion = state.prepVersion + 1;
           return next;
         case "transcript_updated":
           next.transcriptVersion = state.transcriptVersion + 1;

@@ -1481,7 +1481,9 @@ export function SessionView({
     departingSheets: state.departingSheets,
     factionsVersion: state.factionsVersion,
     worldVersion: state.worldVersion,
-    loreVersion: state.loreVersion,
+    // Brought-in prep carries lore too, and no lore_updated of its own.
+    loreVersion: state.loreVersion + state.prepVersion,
+    prepVersion: state.prepVersion,
     transcriptVersion: state.transcriptVersion,
     codexVersion: state.codexVersion + state.castVersion,
     realmsVersion: state.realmsVersion,

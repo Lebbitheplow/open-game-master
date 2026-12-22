@@ -188,6 +188,8 @@ export type SidePanelRouterProps = {
   worldVersion?: number;
   // Bumped on lore_updated, so the lore list reads itself again.
   loreVersion?: number;
+  // Bumped when prep was brought in, so Setup's house rules read again.
+  prepVersion?: number;
   // Bumped on transcript_updated, so Story > Transcript reads itself again.
   transcriptVersion?: number;
   // Bumped when a codex entry was pinned or hidden, or the people this seat
@@ -292,6 +294,7 @@ export function SidePanelRouter({
   factionsVersion = 0,
   worldVersion = 0,
   loreVersion = 0,
+  prepVersion = 0,
   transcriptVersion = 0,
   codexVersion = 0,
   realmsVersion = 0,
@@ -891,6 +894,7 @@ export function SidePanelRouter({
           isLead={isLead}
           steersStory={steersStory}
           isDm={adjudicates}
+          prepVersion={prepVersion}
           canEnd={canEndCampaign}
           lastingCompanions={
             campaign.gameSettings
