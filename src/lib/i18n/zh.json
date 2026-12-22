@@ -13198,7 +13198,7 @@
     "I begin casting {spell}{slot}.": "我开始施展 {spell}{slot}。",
     "I finish casting {spell}{picked}.": "我完成施展 {spell}{picked}。",
     "Extra Attack: this cantrip can take the place of one attack of your Attack action.": "额外攻击：这个戏法可以替代你攻击动作中的一次攻击。",
-    "No slot: {cost} {resource} a cast, {left} more until a {rest} rest.": "无法术位：每次施展消耗 {cost} {resource}，在{rest}休之前还可施展 {left} 次。"
+    "No slot: {cost} {resource} a cast, {left} more until a {rest} rest.": "无法术位：每次施展消耗 {cost} {resource}，在{rest}之前还可施展 {left} 次。"
   },
   "contexts": {
     "Surface": {
