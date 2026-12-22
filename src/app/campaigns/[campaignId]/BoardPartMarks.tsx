@@ -16,24 +16,20 @@ import { BoardDecks } from "@/app/campaigns/[campaignId]/BoardPlanks";
 
 const OBJECTS = "/assets/props/objects";
 const ART = { lever: `${OBJECTS}/lever.webp`, plate: `${OBJECTS}/pressure-plate.webp`, way: `${OBJECTS}/trapdoor-open.webp` } as const;
-const GROWN = { lever: 7, plate: -2, way: -1 } as const;
+const CRACK = "/assets/props/marks/cracked-ground.webp";
+const GROWN = { lever: 0, plate: -1, way: -1 } as const;
 
+// One painted crack, turned and mirrored by its square so a whole floor about
+// to go does not repeat itself.
 function Crack({ index, width }: { index: number; width: number }) {
-  const x = (index % width) * TILE;
-  const y = Math.floor(index / width) * TILE;
-  const at = (salt: number, span: number) => (hashNoise(index % width, Math.floor(index / width), salt) - 0.5) * span;
-  const cx = x + TILE / 2 + at(81, 8);
-  const cy = y + TILE / 2 + at(82, 8);
-  const arms = [0, 1, 2, 3, 4].map((k) => {
-    const turn = ((k + at(83 + k, 0.7)) / 5) * Math.PI * 2;
-    const reach = TILE * (0.36 + Math.abs(at(90 + k, 0.24)));
-    const bend = turn + at(96 + k, 0.9);
-    return `M ${cx} ${cy} l ${Math.cos(bend) * reach * 0.5} ${Math.sin(bend) * reach * 0.5} L ${cx + Math.cos(turn) * reach} ${cy + Math.sin(turn) * reach}`;
-  });
+  const [col, row] = [index % width, Math.floor(index / width)];
+  const at = (salt: number) => hashNoise(col, row, salt);
+  const turn = Math.floor(at(81) * 4) * 90 + Math.round((at(82) - 0.5) * 24);
   return (
-    <g className="board-part-crack" style={{ animationDelay: `${-Math.round(Math.abs(at(99, 1400)))}ms` }}>
-      <path d={arms.join(" ")} stroke="#e9d9b4" strokeOpacity={0.35} strokeWidth={2.6} fill="none" strokeLinecap="round" />
-      <path d={arms.join(" ")} stroke="#0b0806" strokeOpacity={0.9} strokeWidth={1.5} fill="none" strokeLinecap="round" />
+    <g className="board-part-crack" style={{ animationDelay: `${-Math.round(at(99) * 700)}ms` }}>
+      <g transform={`translate(${(col + 0.5) * TILE} ${(row + 0.5) * TILE}) rotate(${turn}) scale(${at(83) < 0.5 ? -1 : 1} 1)`}>
+        <HostSvgImage href={CRACK} x={-TILE / 2} y={-TILE / 2} width={TILE} height={TILE} />
+      </g>
     </g>
   );
 }
@@ -84,7 +80,6 @@ export const BoardPartMarks = memo(function BoardPartMarks({ moving, all, terrai
                     transform={mark === "lever" && part.on ? `translate(${(2 * pad.x + 1) * TILE} 0) scale(-1 1)` : undefined}
                     opacity={mark === "plate" && part.on ? 0.75 : 1}
                   >
-                    {/* The lever is small on its slab, so it is drawn past its square. */}
                     <HostSvgImage href={ART[mark]} x={pad.x * TILE - GROWN[mark]} y={pad.y * TILE - GROWN[mark]} width={TILE + 2 * GROWN[mark]} height={TILE + 2 * GROWN[mark]} />
                   </g>
                 </g>

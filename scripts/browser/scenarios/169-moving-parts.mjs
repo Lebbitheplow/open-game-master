@@ -1,7 +1,7 @@
 // Moving parts of a map (src/lib/battlemap/moving-parts.ts) as the table sees
 // them. A player: the drawbridge comes down by the button for the lever beside
 // them, the floor flips over a pit under a walk nobody warned them of, and the
-// map key says what a pit is; nothing on their board gave the flipping floor
+// map key says what a pit is; rotten boards crack under them; nothing on their board gave the flipping floor
 // away before. A GM: every part under the board with a Do it now, and in the
 // editor a kind picked by name, dragged onto the map and set off from there.
 import { axeViolations, check, eventually, openPanelTab, sleep, untilStill } from "../lib.mjs";
@@ -85,6 +85,22 @@ export default {
     }
     check(/Pit/.test(await key.innerText()), "the map key names the pit");
     await t.shot("key");
+
+    // Out of the pit, over the bridge and along the rotten boards: each cracks
+    // underfoot, and the cracks are the painted mark, not a missing picture.
+    const over = await api.post(`${base}/api/campaigns/${player.id}/battle-map/move`, { data: { x: 18, y: 3 } });
+    check(over.ok(), `the walk over the bridge was allowed (${over.status()})`);
+    const cracks = page.locator(`${root}.board-part-crack image`);
+    await eventually(async () => (await cracks.count()) >= 3, { label: "the cracks behind the walker" });
+    const drawn = await cracks.first().evaluate(async (image) => {
+      const picture = new Image();
+      picture.src = image.href.baseVal;
+      await picture.decode();
+      return picture.naturalWidth;
+    });
+    check(drawn > 0, "the painted crack loads");
+    await sleep(1200);
+    await t.shot("cracks");
 
     // ---- the GM's hall ----
     await t.open(`/campaigns/${gm.id}`);

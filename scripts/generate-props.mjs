@@ -12,7 +12,7 @@
 //
 //   node scripts/generate-props.mjs --dry-run
 //   node scripts/generate-props.mjs --only barrel,tree-oak,shore-foam
-//   node scripts/generate-props.mjs --only objects        (or edges, scatters)
+//   node scripts/generate-props.mjs --only objects        (or edges, scatters, marks)
 //   node scripts/generate-props.mjs --reencode
 //   node scripts/generate-props.mjs --sheet                (contact sheets only)
 //   node scripts/generate-props.mjs
@@ -21,8 +21,8 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, existsSync, writeFileSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { OBJECT_LIST } from "./prop-set.mjs";
-import { DECAL_LIST } from "./decal-set.mjs";
-import { renderCutout, seedFor, comfyReachable, requireNodes, DEFAULT_COMFY_URL } from "./lib/comfy-render.mjs";
+import { DECAL_LIST, MARK_LIST } from "./decal-set.mjs";
+import { renderCutout, renderImage, seedFor, comfyReachable, requireNodes, DEFAULT_COMFY_URL } from "./lib/comfy-render.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC_DIR = path.join(ROOT, "data", "prop-src");
@@ -56,20 +56,22 @@ const review = existsSync(REVIEW) ? JSON.parse(readFileSync(REVIEW, "utf8")) : {
 const ALL = [
   ...OBJECT_LIST.map((o) => ({ ...o, shape: "object", width: 1024, height: 1024 })),
   ...DECAL_LIST,
+  ...MARK_LIST,
 ];
 const terms = only ? only.split(",").map((t) => t.trim()).filter(Boolean) : [];
-const GROUP_TERMS = { objects: "object", edges: "edge", scatters: "scatter" };
+const GROUP_TERMS = { objects: "object", edges: "edge", scatters: "scatter", marks: "mark" };
 const selected = terms.length
   ? ALL.filter((a) => terms.some((term) => a.id.includes(term) || GROUP_TERMS[term] === a.shape || (a.sets || []).includes(term)))
   : ALL;
 
 if (!selected.length) {
-  console.error(`--only ${only} matched nothing. Groups: objects, edges, scatters; or an object set, or part of an id.`);
+  console.error(`--only ${only} matched nothing. Groups: objects, edges, scatters, marks; or an object set, or part of an id.`);
   process.exit(1);
 }
 
+// A picture chosen from several candidates keeps the seed it was painted with.
 function seedOf(asset) {
-  return seedFor(asset.id + seedSalt + (review.rejected[asset.id] ?? ""));
+  return review.picked?.[asset.id] ?? seedFor(asset.id + seedSalt + (review.rejected[asset.id] ?? ""));
 }
 
 if (dryRun) {
@@ -124,6 +126,14 @@ function cutOut(rawPath, maskPath, cutPath, shape) {
   for (const tmp of [bin, solid, holes, alpha]) {
     execFileSync("rm", ["-f", tmp]);
   }
+}
+
+// A mark is ink on white: how dark the render is, is how solid the mark is.
+function cutInk(rawPath, cutPath) {
+  execFileSync("magick", [
+    rawPath, "-colorspace", "gray", "-negate", "-level", "12%,80%", "-write", "mpr:ink", "+delete",
+    "-size", "1024x1024", "xc:#0b0806", "mpr:ink", "-alpha", "off", "-compose", "CopyAlpha", "-composite", cutPath,
+  ]);
 }
 
 function encode(cutPath, target, shape) {
@@ -191,29 +201,35 @@ for (const [index, asset] of selected.entries()) {
     const salt = review.rejected[asset.id] ?? "";
     const saltFile = `${raw}.salt`;
     const saltMatches = (existsSync(saltFile) ? readFileSync(saltFile, "utf8") : "") === salt;
-    if (existsSync(raw) && existsSync(mask) && (reencode || (!force && saltMatches))) {
+    if (existsSync(raw) && (asset.shape === "mark" || existsSync(mask)) && (reencode || (!force && saltMatches))) {
       reused += 1;
     } else if (reencode) {
       console.log(`${label} no original to re-encode, skipped`);
       continue;
     } else {
-      const out = await renderCutout({
+      const options = {
         model: "flux",
         prompt: asset.prompt,
         width: asset.width,
         height: asset.height,
         seed: seedOf(asset),
         prefix: `odm-${asset.shape}`,
-      });
-      writeFileSync(raw, out.image);
-      writeFileSync(mask, out.mask);
+      };
+      if (asset.shape === "mark") {
+        writeFileSync(raw, await renderImage(options));
+      } else {
+        const out = await renderCutout(options);
+        writeFileSync(raw, out.image);
+        writeFileSync(mask, out.mask);
+      }
       writeFileSync(saltFile, salt);
       rendered += 1;
       const each = (Date.now() - startedAt) / 1000 / Math.max(1, rendered);
       const left = ((selected.length - index - 1) * each) / 60;
       console.log(`${label} rendered (${each.toFixed(0)}s each, ~${left.toFixed(0)} min left)`);
     }
-    cutOut(raw, mask, cut, asset.shape);
+    if (asset.shape === "mark") cutInk(raw, cut);
+    else cutOut(raw, mask, cut, asset.shape);
     encode(cut, shippedPath(asset), asset.shape);
   } catch (error) {
     failures.push(`${asset.shape}/${asset.id}: ${error.message}`);
@@ -227,6 +243,7 @@ const manifestPath = path.join(OUT_DIR, "manifest.json");
 const existing = existsSync(manifestPath) ? JSON.parse(readFileSync(manifestPath, "utf8")) : { objects: [], decals: [] };
 const known = new Map([...existing.objects, ...existing.decals].map((e) => [e.id, e]));
 for (const asset of ALL) {
+  if (asset.shape === "mark") continue;
   const file = shippedPath(asset);
   if (!existsSync(file)) {
     known.delete(asset.id);

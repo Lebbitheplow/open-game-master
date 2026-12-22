@@ -6376,7 +6376,7 @@ const partsTables = {};
     part("lever", "drawbridge", "Drawbridge", box(11, 5, 12, 6), { pads: [{ x: 3, y: 4 }] }),
     part("flipping", "flip", "False floor", box(6, 5, 7, 6), { set: { spot: 30, leap: 25 } }),
     part("plates", "vault", "Vault gate", [{ x: 16, y: 8 }, { x: 16, y: 9 }], { pads: [{ x: 14, y: 8 }, { x: 14, y: 10 }] }),
-    part("crumbling", "ledge", "Rotten boards", box(14, 2, 17, 3)),
+    part("crumbling", "ledge", "Rotten boards", box(14, 1, 17, 6)),
     part("ice", "ice", "Thin ice", box(2, 9, 5, 10)),
     part("mimic", "chest", "Old chest", [{ x: 9, y: 2 }]),
   ];
