@@ -499,11 +499,13 @@ export function InfoChipList({
   }
   return (
     <div className="stagger-pop flex flex-wrap gap-1.5">
-      {items.map((item) => {
+      {items.map((item, index) => {
         const line = firstLine(item.text);
         return (
           <span
-            key={item.name}
+            // Two of one name (Elemental Adept, taken for two types) are two
+            // chips.
+            key={items.findIndex((other) => other.name === item.name) === index ? item.name : `${item.name} ${index}`}
             className={cn("info-chip", item.grab && "cursor-grab select-none")}
             data-chip={item.id}
             data-grab={item.grab ? "" : undefined}

@@ -101,8 +101,11 @@ export function SegmentedControl<T extends string>({
       )}
     >
       <span ref={pill} className="seg-pill" aria-hidden="true" />
-      {options.map((o) => {
+      {options.map((o, index) => {
         const active = o.value === value;
+        // A question not answered yet has no chosen option; its first one
+        // takes the group's place in the Tab order until it has.
+        const stop = active || (index === 0 && !options.some((option) => option.value === value));
         const Icon = o.icon;
         return (
           <button
@@ -110,7 +113,7 @@ export function SegmentedControl<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
-            tabIndex={active ? 0 : -1}
+            tabIndex={stop ? 0 : -1}
             onClick={() => onChange(o.value)}
             className={cn(
               "relative inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md font-display uppercase transition-colors duration-150 ease-snap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/40",
