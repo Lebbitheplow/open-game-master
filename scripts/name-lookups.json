@@ -2403,6 +2403,7 @@
     "lib/dm/pc-attack-profile.ts#whole": [["identity",1,"the resolved line by its own name"]],
     "lib/dm/pc-attack-riders.ts#partial": [["identity",2,"a mark by whole name, its \"(note)\" dropped"],["key",1,"turn-budget keys"],["key",1,"ODM's own \"Maneuver: \" feature names"]],
     "lib/dm/pc-attack-riders.ts#whole": [["identity",1,"a mark by whole name, its \"(note)\" dropped"],["identity",1,"condition instances by whole name or key"],["identity",1,"a refused maneuver by whole name"]],
+    "lib/dm/pc-attack-riders.ts#keyed": [["identity",1,"a placeholder for no maneuver by whole word through textKey, never a maneuver"]],
     "lib/dm/pc-attack-spend.ts#whole": [["key",2,"once-per-turn keys"]],
     "lib/dm/pc-damage.ts#partial": [["key",4,"damage types"]],
     "lib/dm/pc-defenses.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],

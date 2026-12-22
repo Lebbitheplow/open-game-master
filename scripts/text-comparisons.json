@@ -2403,6 +2403,7 @@
     "lib/dm/refused-calls-logic.ts#str-list": [["key",1,"the argument keys a tool call names its actor under (characterId, casterId, healerId, enemyId): the tools' own field names, the same at every table"]],
     "lib/dm/trade-value.ts#str-eq": [["key",1,"the content pack's item category field: a shield takes a shield's rarity for its bonus"]],
     "lib/dm/trap-escape.ts#toLowerCase": [["key",4,"condition labels (engine vocabulary)"]],
+    "lib/dm/pc-attack-riders.ts#str-list": [["english-extra",1,"the placeholder words a model fills an unused maneuver field with; a miss only refuses the swing to be sent again"]],
     "lib/dm/manacles.ts#toUpperCase": [["display",1,"a reply sentence's first letter, shown"]],
     "lib/dm/manacles.ts#str-list": [["display",1,"the size names, shown in a refusal"]],
     "lib/dm/manacles.ts#str-eq": [["key",4,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary); the catalogue row's own name"]],

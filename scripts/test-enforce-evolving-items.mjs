@@ -204,7 +204,7 @@ await test("A kill feeds the weapon or item that dealt it: another weapon, a fis
   assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [0, 0], "a dagger's kill fed the blade or the torc");
   await killWith((enemy) => kit.swing(bearer.id, enemy.id, [15, 3], { weapon: "Unarmed strike" }));
   assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [0, 0], "a fist's kill fed an item");
-  await killWith((enemy) => kit.swing(bearer.id, enemy.id, [15, 5], { weapon: "Soulreaver" }));
+  await killWith((enemy) => kit.swing(bearer.id, enemy.id, [15, 5], { weapon: "Soulreaver", maneuver: "none" }));
   assert.deepEqual([count("Soulreaver"), count("Hungering Torc")], [1, 0], "the blade's kill fed the torc too, or not the blade");
   await killWith(async (enemy) => {
     world.dice(2, 4, 4);
