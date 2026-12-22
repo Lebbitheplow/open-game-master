@@ -13192,7 +13192,8 @@
     "I begin casting {spell}{slot}.": "Je commence à lancer {spell}{slot}.",
     "I finish casting {spell}{picked}.": "Je finis de lancer {spell}{picked}.",
     "Extra Attack: this cantrip can take the place of one attack of your Attack action.": "Attaque supplémentaire : ce sort mineur peut remplacer une attaque de ton action Attaquer.",
-    "No slot: {cost} {resource} a cast, {left} more until a {rest} rest.": "Sans emplacement : {cost} {resource} par lancement. Lancements restants avant un repos {rest} : {left}."
+    "No slot: {cost} {resource} a cast, {left} more until a short rest.": "Sans emplacement : {cost} {resource} par lancement. Encore {left} avant un repos court.",
+    "No slot: {cost} {resource} a cast, {left} more until a long rest.": "Sans emplacement : {cost} {resource} par lancement. Encore {left} avant un repos long."
   },
   "contexts": {
     "Surface": {

@@ -13192,7 +13192,8 @@
     "I begin casting {spell}{slot}.": "Ich beginne, {spell}{slot} zu wirken.",
     "I finish casting {spell}{picked}.": "Ich wirke {spell}{picked} zu Ende.",
     "Extra Attack: this cantrip can take the place of one attack of your Attack action.": "Zusätzlicher Angriff: Dieser Zaubertrick kann einen Angriff deiner Angriffsaktion ersetzen.",
-    "No slot: {cost} {resource} a cast, {left} more until a {rest} rest.": "Kein Platz: {cost} {resource} pro Wirken, noch {left}-mal bis zu einer {rest} Rast."
+    "No slot: {cost} {resource} a cast, {left} more until a short rest.": "Kein Platz: {cost} {resource} pro Wirken, noch {left}-mal bis zu einer kurzen Rast.",
+    "No slot: {cost} {resource} a cast, {left} more until a long rest.": "Kein Platz: {cost} {resource} pro Wirken, noch {left}-mal bis zu einer langen Rast."
   },
   "contexts": {
     "Transcript": {

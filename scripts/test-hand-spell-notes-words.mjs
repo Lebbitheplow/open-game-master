@@ -34,8 +34,10 @@ assert.deepEqual([paid(undefined).line, paid(undefined).note], ["2 Ki Points", "
 for (const locale of LOCALES) {
   const resource = resourceDisplayName("ki", locale) ?? "Ki Points";
   assert.equal(paid(tFor(locale)).line, `2 ${resource}`);
-  assert.equal(paid(tFor(locale)).note, lineOf(locale, "No slot: {cost} {resource} a cast, {left} more until a {rest} rest.", { cost: 2, resource, left: 2, rest: lineOf(locale, "short") }));
+  assert.equal(paid(tFor(locale)).note, lineOf(locale, "No slot: {cost} {resource} a cast, {left} more until a short rest.", { cost: 2, resource, left: 2 }));
 }
+
+for (const locale of LOCALES) lineOf(locale, "No slot: {cost} {resource} a cast, {left} more until a long rest.");
 
 const reader = hero({ class: "wizard", features: [feature(freeCastFeatureName("Detect Magic", "Eldritch Adept", "at will"))] });
 const willing = (t) => freeUseOf(reader, "Detect Magic", bundledSpellFacts("Detect Magic"), t).line;
