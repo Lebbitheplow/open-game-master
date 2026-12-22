@@ -25,9 +25,10 @@ try {
   assert.deepEqual(quickStatblock(campaign, { ref: "guard" }).sounds, { movement: "armor_steps" });
   assert.deepEqual(arrivalSounds(campaign, [{ slug: "guard", displayName: "Clockwork courier" }]), {});
   const added = handleAddEnemies(campaign, JSON.stringify({ enemies: [
-    { monster: "skeleton" }, { monster: "wolf", name: "Clockwork courier" },
+    { monster: "skeleton" }, { monster: "wolf", name: "Clockwork courier" }, { monster: "guard", hidden: true },
   ] }), sheets);
   assert.equal(added.error, undefined);
+  assert.ok(world.enemies().some((enemy) => enemy.slug === "guard" && enemy.conditions.includes("hidden")));
   assert.deepEqual(added.optionalStings, [{ name: "Skeleton", movement: "bones_rattle" }]);
 
   const quiet = { ...campaign, gameSettings: { ...campaign.gameSettings, ambienceEnabled: false } };

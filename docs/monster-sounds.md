@@ -4,7 +4,7 @@
 
 ## How the GM uses the tags
 
-With sound enabled, **Look up a monster** shows suggestions for arrival, threat and movement. Choose a cue from the Sound panel when it fits the scene. The AI GM receives optional suggestions as enemies enter combat. Identical arrivals share one set of suggestions. A blank slot lets the GM skip that moment.
+With sound enabled, **Look up a monster** shows suggestions for arrival, threat and movement. Choose a cue from the Sound panel when it fits the scene. The AI GM receives optional suggestions as enemies enter combat. Identical arrivals share one set of suggestions. Hidden arrivals stay quiet. A blank slot lets the GM skip that moment.
 
 Use the short quadcopter pass for small drones and the heavier rotor and jet mix for Strike Drone Heavy. Arena Champion uses a stadium roar. Rats squeak, spiders skitter and ghouls drag their feet. The general scratching, missed swing and crowd cheer remain available in the library.
 

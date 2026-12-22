@@ -710,7 +710,7 @@ export function handleAddEnemies(
 
   return {
     ok: true,
-    ...arrivalSounds(campaign, [...inserted, ...back]),
+    ...arrivalSounds(campaign, [...inserted, ...back].filter((enemy) => !unseenIds.has(enemy.id))),
     added: [
       ...[...inserted, ...back].map((enemy) => {
         const carry = arriving.find((_, index) => inserted[index]?.id === enemy.id)?.carry ?? rejoining.find((entry) => entry.id === enemy.id)?.carry;

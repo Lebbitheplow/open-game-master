@@ -606,7 +606,7 @@ function handleStartEncounter(
   return {
     ok: true,
     encounterId: encounter.id,
-    ...arrivalSounds(campaign, enemies),
+    ...arrivalSounds(campaign, enemies.filter((_, index) => !rows[index]?.hidden)),
     enemies: enemies.map((enemy, index) => {
       const carry = arrivals.carries[index];
       return {
