@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brush, ExternalLink, EyeOff, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
+import { ArrowLeft, Brush, Contact, ExternalLink, EyeOff, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -18,6 +18,8 @@ import { EntityEditor } from "./EntityEditor";
 import { BoundRecords } from "./BoundRecords";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
 import { PlayFields } from "./PlayFields";
+import { PlaceStanding } from "./PlaceStanding";
+import type { CodexAsk } from "./table-place";
 import type { OpenSystem } from "./WorldForgePanel";
 import { LinkEditor } from "./LinkEditor";
 import { EntityAvatar, SHELF_SYSTEMS, TypeChip, typeOf } from "./world-ui";
@@ -47,6 +49,9 @@ const TABLE_WORDS: Record<string, string> = {
   visited: "Visited",
   here: "Party is here",
   connections: "Roads to",
+  // The region map's "Part of", and the places filed under this one there.
+  partOf: "Part of",
+  parts: "Places within it",
   power: "Power",
   goal: "Goal",
   // A god the characters can worship, and the ranks a faction or a god
@@ -81,8 +86,16 @@ export function EntityPage({
   canPaint,
   campaignId,
   canShowHandouts = false,
+  atTable = false,
+  livingKey = 0,
+  onOpenCodex,
 }: {
   campaignId: string;
+  // The play table's World tab: a place also shows what has happened to it
+  // there, and a person or place opens in the Codex.
+  atTable?: boolean;
+  livingKey?: number;
+  onOpenCodex?: (ask: CodexAsk) => void;
   // At a table, for whoever may show handouts: the Handout also puts the
   // entry in front of the players, through the same show_handout the Lore
   // panel's Show this now calls. The server builds the players' words from
@@ -286,6 +299,17 @@ export function EntityPage({
               <ExternalLink className="size-3.5" /> {home.label}
             </KitButton>
           ) : null}
+          {onOpenCodex && (entity.shelf === "npc" || entity.shelf === "location") ? (
+            <KitButton
+              tone="small"
+              className="min-h-10 @2xl:min-h-0"
+              onClick={() => onOpenCodex({ kind: entity.shelf === "npc" ? "person" : "place", id: entity.id })}
+              title={t("Open {name} in the Codex: what the table has seen and knows of them", { name: entity.name })}
+              data-testid="world-open-codex"
+            >
+              <Contact className="size-3.5" /> {t("Codex")}
+            </KitButton>
+          ) : null}
           <KitButton tone="small" onClick={() => setHandout(true)} title={t("Print or save what the players may read of {name}", { name: entity.name })} data-testid="world-handout">
             <ScrollText className="size-3.5" /> {t("Handout")}
           </KitButton>
@@ -321,6 +345,8 @@ export function EntityPage({
       <PaintPanel entity={entity} paint={paint} canPaint={canPaint} />
 
       <ImportKept key={entity.ref} kept={entity.kept ?? []} onChoose={(key, choice) => api.settleKept(entity.ref, key, choice)} />
+
+      {atTable && entity.shelf === "location" ? <PlaceStanding campaignId={campaignId} placeId={entity.id} names={[entity.name, ...entity.aliases]} refreshKey={livingKey} /> : null}
 
       {facts.length ? (
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("At the table")}>

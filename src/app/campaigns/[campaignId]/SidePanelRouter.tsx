@@ -6,6 +6,7 @@ import { initiativeCharacter } from "@/lib/player-characters";
 import { BookMarked, BookOpen, CalendarClock, CalendarDays, Contact, Flag, Heart, History, KeyRound, ListChecks, Megaphone, Mic, ScrollText, ShoppingBag, Timer, Users } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { askCodexEntry, codexAsked, keepWorldEntry } from "@/app/workshop/world/table-place";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { Suspense, useMemo, useState, type ReactNode } from "react";
 import type { CampaignMessage } from "@/lib/db/messages";
@@ -325,7 +326,8 @@ export function SidePanelRouter({
   const linkedSection = query?.get("section") ?? null;
   const [partySection, setPartySection] = useState<PartySection>(() => (linkedSection === "factions" ? "factions" : "party"));
   const [storySection, setStorySection] = useState<StorySection>(() =>
-    linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news" ? linkedSection : "story",
+    // The World tab asked for a Codex entry (table-place.ts): open on it.
+    codexAsked(campaignId) ? "codex" : linkedSection === "quests" || linkedSection === "secrets" || linkedSection === "clocks" || linkedSection === "news" ? linkedSection : "story",
   );
   // The same link followed while this panel is mounted; see useSessionTabs.
   const linkKey = query?.toString() ?? "";
@@ -766,6 +768,16 @@ export function SidePanelRouter({
               steersStory={steersStory}
               refreshKey={`${codexVersion}:${loreVersion}:${relationshipsVersion}:${facts.length}:${chapters.length}:${locations.length}`}
               picturesOn={Boolean(campaign?.settings?.imageGenerationEnabled)}
+              // The World tab is the story's seat alone, on a table whose
+              // layout can turn to it.
+              onOpenWorld={
+                steersStory && onOpenTab
+                  ? (ref) => {
+                      keepWorldEntry(campaignId, ref);
+                      onOpenTab("world");
+                    }
+                  : undefined
+              }
             />
           ) : storySection === "sessions" ? (
             <SessionsPanel campaignId={campaignId} steersStory={steersStory} />
@@ -845,7 +857,22 @@ export function SidePanelRouter({
     // factions_updated, so that count refreshes it too.
     return (
       <Suspense fallback={<PanelLoading />}>
-        <WorldForgePanel campaignId={campaignId} at="table" canShowHandouts={adjudicates} refreshKey={worldVersion + factionsVersion} />
+        <WorldForgePanel
+          campaignId={campaignId}
+          at="table"
+          canShowHandouts={adjudicates}
+          refreshKey={worldVersion + factionsVersion}
+          livingKey={livingVersion}
+          onOpenCodex={
+            offersCodex && onOpenTab
+              ? (ask) => {
+                  askCodexEntry(campaignId, ask);
+                  setStorySection("codex");
+                  onOpenTab("story");
+                }
+              : undefined
+          }
+        />
       </Suspense>
     );
   }
