@@ -143,6 +143,15 @@ await test("a file or a bundle carries the feat and not the tables that let it i
 const g = await import("../src/lib/characters/gift-draft-logic.ts");
 const draftOf = (over) => ({ ...g.NO_GIFTS, ...over });
 
+await test("a feat held for two damage types is never taken back by a guess.", () => {
+  const both = give(give(hero(), "Elemental Adept", { picks: { damageType: "fire" } }), "Elemental Adept", { picks: { damageType: "cold" } });
+  const asked = x.changeExtraFeats(both, 5, { take: [{ feat: "Elemental Adept" }] }, gm, context);
+  assert.equal(asked.ok, false);
+  assert.match(asked.problems.join(), /fire, cold/);
+  // Held once, its name is enough.
+  assert.deepEqual(take(take(both, "Elemental Adept", "cold"), "Elemental Adept").feats, []);
+});
+
 await test("an editor's draft sends only what changed, with blank picks left out.", () => {
   assert.equal(g.giftChangeOf(g.NO_GIFTS), null);
   const draft = draftOf({

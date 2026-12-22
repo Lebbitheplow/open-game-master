@@ -512,9 +512,15 @@ export type Giver = {
   campaignId: string | null;
 };
 
+// The entries a reference names. A feat held for two damage types is two
+// entries, and only the type says which.
+const heldBy = (sheet: Pick<FeatHolder, "extraFeats">, ref: GiftRef): ExtraFeat[] =>
+  (sheet.extraFeats ?? []).filter(
+    (entry) => same(entry.feat, ref.feat) && (!ref.damageType || textKey(entry.picks?.damageType ?? "") === textKey(ref.damageType)),
+  );
 const byRef = (sheet: Pick<FeatHolder, "extraFeats">, ref: GiftRef): ExtraFeat | undefined => {
-  const named = (sheet.extraFeats ?? []).filter((entry) => same(entry.feat, ref.feat));
-  return named.find((entry) => textKey(entry.picks?.damageType ?? "") === textKey(ref.damageType ?? "")) ?? (ref.damageType ? undefined : named[0]);
+  const [only, another] = heldBy(sheet, ref);
+  return another ? undefined : only;
 };
 
 // The changes made in order: what goes first, then what comes, so a feat
@@ -526,6 +532,13 @@ export function changeExtraFeats<T extends FeatHolder>(
   giver: Giver,
   context: ExtraFeatContext,
 ): Given<T> {
+  for (const ref of [...(change.take ?? []), ...(change.leaveOut ?? []), ...(change.allow ?? [])]) {
+    const held = heldBy(sheet, ref);
+    if (held.length > 1) {
+      const types = held.map((entry) => entry.picks?.damageType ?? "no type").join(", ");
+      return { ok: false, problems: [`${sheet.name} has ${ref.feat} ${held.length} times (${types}). Say which damage type is meant.`] };
+    }
+  }
   let next = sheet;
   const lose = (entry: ExtraFeat, leaveOut: boolean) => {
     next = takeExtraFeat(next, level, entry, context);
