@@ -116,3 +116,10 @@ export function lately(items: readonly NewsItem[], names: readonly string[], lim
 export function arrivalNewsLine(place: string, count: number): string {
   return count === 1 ? `Word reaches you in ${place}: one piece of news.` : `Word reaches you in ${place}: ${count} pieces of news.`;
 }
+
+// The table's line when the GM lets the party hear one piece: the news in
+// its own words, since no tool result carries it to the storyteller the way
+// move_party's carries an arrival's.
+export function sharedNewsLine(text: string): string {
+  return `Word reaches you: ${text}`;
+}

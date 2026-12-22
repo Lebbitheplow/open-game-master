@@ -192,7 +192,10 @@ await test("arriving in the wild hears what happened there but no news from else
 await test("the GM lets the party hear one piece early", () => {
   const untold = newsForSeat(table.id, true).find((item) => !item.heard && item.subject === "Millbrook");
   assert.ok(untold);
+  const before = listMessages(table.id).length;
   assert.equal(shareNews(getCampaignById(table.id), untold.id), null);
+  // Said at the table in its own words, where the storyteller reads it.
+  assert.deepEqual(listMessages(table.id).slice(before).map((message) => message.content), [`Word reaches you: ${untold.text}`]);
   assert.equal(getPlaceRecord(table.id, millbrook.id).state.heard, true, "news of a place tells its state");
   assert.ok(shareNews(getCampaignById(table.id), untold.id).error);
   const notNews = listActiveFacts(table.id).find((fact) => !fact.news);

@@ -9,7 +9,7 @@ import { publishEphemeral } from "@/lib/events";
 import { placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
 import { hearPlaces } from "@/lib/world/place-changes";
-import { arrivalNewsLine, NEWS_FROM_ELSEWHERE, newsFeed, newsHeardOnArrival, newsText, type NewsFact, type NewsItem } from "@/lib/world/news-logic";
+import { arrivalNewsLine, NEWS_FROM_ELSEWHERE, sharedNewsLine, newsFeed, newsHeardOnArrival, newsText, type NewsFact, type NewsItem } from "@/lib/world/news-logic";
 
 // Word around town, the rim (src/lib/world/news-logic.ts): what a seat's news
 // view reads, what an arrival lets the party hear, and the GM letting the
@@ -96,6 +96,11 @@ export function shareNews(campaign: Campaign, factId: string): { error: string }
   if (fact.category === "location") {
     hearPlaces(campaign.id, [fact.subject]);
   }
+  // Said at the table, where the storyteller reads it next turn: marked
+  // heard alone, it waited in GAME STATE, and on the default local model the
+  // storyteller made up other news at the tavern and never told it, even
+  // when a player asked about that very place (live run 2026-12-21).
+  tableNote(campaign, sharedNewsLine(newsText(fact.fact).slice(0, 240)), "cue-bell");
   announce(campaign.id);
   return null;
 }
