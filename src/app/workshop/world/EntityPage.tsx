@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brush, ExternalLink, EyeOff, Lock, Pencil, Plus, Theater, Trash2, X } from "lucide-react";
+import { ArrowLeft, Brush, Contact, ExternalLink, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -18,11 +18,26 @@ import { EntityEditor } from "./EntityEditor";
 import { BoundRecords } from "./BoundRecords";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
 import { PlayFields } from "./PlayFields";
+import { PlaceStanding } from "./PlaceStanding";
+import type { CodexAsk } from "./table-place";
 import type { OpenSystem } from "./WorldForgePanel";
 import { LinkEditor } from "./LinkEditor";
 import { EntityAvatar, SHELF_SYSTEMS, TypeChip, typeOf } from "./world-ui";
 import { PaintPanel, usePaintJobs } from "./PaintJobs";
 import { useT } from "@/lib/locale";
+import { useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
+import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
+import { readWrite } from "@/lib/load-state";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { worldHandoutOf } from "@/lib/book/card-logic";
+import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
+import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
+import { taggedProvenance } from "@/lib/provenance/provenance-logic";
+import { PlaceRealmDialog } from "@/app/campaigns/[campaignId]/PlaceRealmDialog";
+import { realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
+import { REALM_KINDS, type RealmKind } from "@/lib/realms/realm-logic";
+import type { RealmEntry } from "@/lib/realms/realm-screen-logic";
 
 // One entry, read: its picture and names, what the table plays with, its
 // article with every other entry it names linked, its type's fields, its
@@ -38,15 +53,27 @@ const TABLE_WORDS: Record<string, string> = {
   visited: "Visited",
   here: "Party is here",
   connections: "Roads to",
+  // The region map's "Part of", and the places filed under this one there.
+  partOf: "Part of",
+  parts: "Places within it",
   power: "Power",
   goal: "Goal",
+  // A god the characters can worship, and the ranks a faction or a god
+  // keeps: both are edited in Factions.
+  god: "A god",
+  ranks: "Ranks",
+  // A place the GM keeps off the players' map until they reach it.
+  hidden: "Hidden until reached",
   category: "Lore shelf",
   visibility: "Read by",
   pinned: "Pinned: included in every GM turn",
 };
 
+// Facts whose label says it all: "A god", not "A god yes".
+const LABEL_ALONE = new Set(["god", "hidden"]);
+
 function tableValue(key: string, value: string | number | boolean, t: (k: string) => string): string {
-  if (typeof value === "boolean") return value ? t("yes") : "";
+  if (typeof value === "boolean") return value ? (LABEL_ALONE.has(key) ? " " : t("yes")) : "";
   if (key === "visibility") return value === "dm" ? t("the GM only") : t("the party");
   return String(value);
 }
@@ -62,8 +89,23 @@ export function EntityPage({
   canWrite,
   canPaint,
   campaignId,
+  canShowHandouts = false,
+  atTable = false,
+  livingKey = 0,
+  onOpenCodex,
 }: {
   campaignId: string;
+  // The play table's World tab: a place also shows what has happened to it
+  // there, and a person or place opens in the Codex.
+  atTable?: boolean;
+  livingKey?: number;
+  onOpenCodex?: (ask: CodexAsk) => void;
+  // At a table, for whoever may show handouts: the Handout also puts the
+  // entry in front of the players, through the same show_handout the Lore
+  // panel's Show this now calls. The server builds the players' words from
+  // the entry itself, the way the Handout's preview does, so nothing the
+  // page holds of the GM's crosses to them.
+  canShowHandouts?: boolean;
   api: WorldApi;
   world: WorldState;
   entity: WorldEntity;
@@ -80,11 +122,46 @@ export function EntityPage({
   const { doc, entities } = world;
   const t = useT();
   const [editing, setEditing] = useState(false);
+  // In a shared workshop: one author edits an entry at a time
+  // (useEditingHold.ts), and the page says who saved it last.
+  const share = useWorkshopShare();
+  const hold = useEditingHold("world", entity.ref, editing);
+  const lastEdit = share?.shared ? world.edits?.[entity.ref] : undefined;
+  const drafted = taggedProvenance(entity.tags);
   // Paint's jobs for this entry, kept on the server (PaintJobs.tsx): a
   // picture on its way, waiting for a decision or failed is still there
   // after a reload.
   const paint = usePaintJobs(campaignId, entity.ref, entity.portrait, api.refresh);
   const [linking, setLinking] = useState<WorldLink | "new" | null>(null);
+  const [handout, setHandout] = useState(false);
+  const [shown, setShown] = useState<{ ok: boolean; text: string } | null>(null);
+  const showsWorldHandouts = hostOffers(useCapabilities(), "worldHandouts");
+  // A place says which realm it lies in and offers to move it (issue 1536),
+  // only where there is a second realm, and only on a host that says which
+  // realm a place is in.
+  const offersPlaceMove = hostOffers(useCapabilities(), "placeRealmMove");
+  const [movingRealm, setMovingRealm] = useState(false);
+  const realms = useMemo<RealmEntry[]>(
+    () => api.realms.map((realm) => ({ id: realm.id, name: realm.name, kind: (REALM_KINDS as readonly string[]).includes(realm.kind) ? (realm.kind as RealmKind) : "realm", parentId: realm.parentId ?? "" })),
+    [api.realms],
+  );
+  const placeRealm = entity.shelf === "location" && offersPlaceMove && realms.length > 1 && typeof entity.realmId === "string" ? entity.realmId : null;
+  async function showNow() {
+    setShown(null);
+    const sent = await readWrite(t,
+      fetch(`/api/campaigns/${campaignId}/dm/invoke`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: "show_handout", args: { world: entity.ref } }),
+      }),
+      t("That handout could not be shown."),
+    );
+    setShown(
+      sent.error === null
+        ? { ok: true, text: t("{name} is on every player's screen.", { name: entity.name }) }
+        : { ok: false, text: sent.unanswered ? `${sent.error} ${t("The party may have it already; look at the table before showing it again.")}` : sent.error },
+    );
+  }
   const type = typeOf(doc, entity);
   const byRef = useMemo(() => new Map(entities.map((entry) => [entry.ref, entry])), [entities]);
   const named = useMemo(() => entities.map((entry) => ({ ref: entry.ref, name: entry.name, aliases: entry.aliases })), [entities]);
@@ -119,7 +196,11 @@ export function EntityPage({
 
   if (editing) {
     return (
+      <div className="flex flex-col gap-3">
+      <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
+      <fieldset disabled={hold.locked} className="contents">
       <EntityEditor
+        campaignId={campaignId}
         doc={doc}
         entity={entity}
         saving={api.saving}
@@ -138,6 +219,8 @@ export function EntityPage({
           return outcome;
         }}
       />
+      </fieldset>
+      </div>
     );
   }
 
@@ -204,6 +287,11 @@ export function EntityPage({
           {entity.aliases.length ? <p className="text-xs text-stone-400">{t("Also called {list}", { list: entity.aliases.join(", ") })}</p> : null}
           {folders.length ? <p className="text-[11px] text-stone-500">{folders.map((folder) => folder.name).join(" / ")}</p> : null}
           {lifeLine ? <p className="text-xs text-stone-400">{lifeLine}</p> : null}
+          {lastEdit ? <LastEdited name={lastEdit.username} at={lastEdit.at} /> : null}
+          {/* A model's draft (the GM's own AI client, a session's proposals)
+              says so in the line every entry's origin takes: a WorldForge
+              entry keeps it as its ai-draft tag. */}
+          {drafted ? <ProvenanceLine provenance={drafted} className="mt-1" /> : null}
         </div>
         <div className="flex basis-full flex-wrap gap-1.5 @lg:basis-auto">
           <KitButton tone="small" onClick={() => setEditing(true)} data-tour="world-edit">
@@ -225,15 +313,54 @@ export function EntityPage({
               <ExternalLink className="size-3.5" /> {home.label}
             </KitButton>
           ) : null}
+          {onOpenCodex && (entity.shelf === "npc" || entity.shelf === "location") ? (
+            <KitButton
+              tone="small"
+              className="min-h-10 @2xl:min-h-0"
+              onClick={() => onOpenCodex({ kind: entity.shelf === "npc" ? "person" : "place", id: entity.id })}
+              title={t("Open {name} in the Codex: what the table has seen and knows of them", { name: entity.name })}
+              data-testid="world-open-codex"
+            >
+              <Contact className="size-3.5" /> {t("Codex")}
+            </KitButton>
+          ) : null}
+          <KitButton tone="small" onClick={() => setHandout(true)} title={t("Print or save what the players may read of {name}", { name: entity.name })} data-testid="world-handout">
+            <ScrollText className="size-3.5" /> {t("Handout")}
+          </KitButton>
           <KitButton tone="iconDanger" always aria-label={t("Delete {name}", { name: entity.name })} onClick={remove}>
             <Trash2 className="size-4" />
           </KitButton>
         </div>
       </header>
 
+      {handout ? (
+        <HandoutDialog
+          open
+          onOpenChange={setHandout}
+          // Only what the players read: never the hidden truth, the notes,
+          // the secrets or the links (card-logic.ts worldHandout).
+          verdict={worldHandoutOf(doc, entity, type.name)}
+          onShow={
+            canShowHandouts && showsWorldHandouts
+              ? () => {
+                  setHandout(false);
+                  void showNow();
+                }
+              : undefined
+          }
+        />
+      ) : null}
+      {shown ? (
+        <p role={shown.ok ? "status" : "alert"} className={cn("motion-pop text-xs", shown.ok ? "text-emerald-300" : "text-amber-300")} data-testid="world-handout-shown">
+          {shown.text}
+        </p>
+      ) : null}
+
       <PaintPanel entity={entity} paint={paint} canPaint={canPaint} />
 
       <ImportKept key={entity.ref} kept={entity.kept ?? []} onChoose={(key, choice) => api.settleKept(entity.ref, key, choice)} />
+
+      {atTable && entity.shelf === "location" ? <PlaceStanding campaignId={campaignId} placeId={entity.id} names={[entity.name, ...entity.aliases]} refreshKey={livingKey} /> : null}
 
       {facts.length ? (
         <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("At the table")}>
@@ -243,6 +370,31 @@ export function EntityPage({
             </span>
           ))}
         </div>
+      ) : null}
+
+      {placeRealm !== null ? (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm" data-testid="world-place-realm">
+          <span className="text-stone-500">{t("Realm", { context: "workshop.world.place.realm" })}</span>
+          <span key={placeRealm} className="motion-pop text-stone-100" data-testid="world-place-realm-name">
+            {realmLabel(t, realms.find((realm) => realm.id === placeRealm))}
+          </span>
+          <KitButton tone="small" onClick={() => setMovingRealm(true)} aria-label={t("Move {name} to another realm", { name: entity.name })} title={t("Put {name} on another realm's Region map, with everything inside it", { name: entity.name })}>
+            <Globe2 className="size-3.5" /> {t("Move to another realm")}
+          </KitButton>
+        </div>
+      ) : null}
+      {placeRealm !== null && movingRealm ? (
+        <PlaceRealmDialog
+          campaignId={campaignId}
+          place={{ id: entity.id, name: entity.name, realmId: placeRealm }}
+          realms={realms}
+          open
+          // The workshop has no table stream: the entry is read again.
+          onMoved={api.refresh}
+          onOpenChange={(open) => {
+            if (!open) setMovingRealm(false);
+          }}
+        />
       ) : null}
 
       {entity.tagline && !article.startsWith(entity.tagline.replace(/\.\.\.$/, "")) ? <p className="text-sm italic text-stone-300">{entity.tagline}</p> : null}

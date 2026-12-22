@@ -334,6 +334,20 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
     }
     case "dawn_recharge":
       return t("{name}'s items regain charges at dawn", { name });
+    // A growing item counted an event or the GM's award (src/lib/dm/item-growth.ts).
+    case "item_growth": {
+      const first = Array.isArray(delta.items) ? (delta.items[0] as { item?: unknown } | undefined) : undefined;
+      const grown = itemName(word(first?.item));
+      return grown ? t("{name}'s {item} grows", { name, item: grown }) : t("{name}'s items grow", { name });
+    }
+    // An enhancement laid on an item or the body, or taken off (src/lib/dm/enhance-item.ts).
+    case "enhance_item": {
+      const laid = word(delta.enhancement);
+      const removed = word(delta.removed);
+      if (laid) return t("{name} now bears {enhancement}", { name, enhancement: laid });
+      if (removed) return t("{enhancement} is taken off {name}'s gear", { name, enhancement: removed });
+      return t("{name}'s gear is changed", { name });
+    }
     case "set_condition": {
       if (delta.inspiration) return t("{name} gains Inspiration", { name });
       // A swallowed creature's running count toward its swallower's

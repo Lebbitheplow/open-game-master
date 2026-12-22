@@ -4,6 +4,7 @@ import { Info, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { toneFor } from "@/app/workshop/encounters/EncounterRows";
+import { EncounterWarningList } from "@/app/workshop/encounters/EncounterWarningList";
 import { classDisplayNameFor } from "@/lib/characters/class-words";
 import { cn } from "@/lib/cn";
 import { readLoad } from "@/lib/load-state";
@@ -136,6 +137,7 @@ export function FightSimReadout({ workshopId, request }: { workshopId: string; r
                   })}
             </p>
           ) : null}
+          <EncounterWarningList warnings={result?.warnings} workshopId={workshopId} />
           {atRisk.length ? (
             <p className="reveal text-xs text-stone-400" data-testid="fight-sim-risk">
               {t("Most at risk: {list}.", {
@@ -147,24 +149,26 @@ export function FightSimReadout({ workshopId, request }: { workshopId: string; r
             <table className="reveal w-full text-left text-xs" data-testid="fight-sim-sizes">
               <caption className="pb-1 text-left text-[11px] text-stone-500">{t("If fewer or more heroes turn up")}</caption>
               <thead>
+                {/* Each column keeps a gap to the next: at phone width the
+                    spaced capitals ran together as "WINSDROPSDEATHS". */}
                 <tr className="text-[10px] uppercase tracking-[0.12em] text-stone-500">
-                  <th scope="col" className="py-0.5 font-normal">{t("Party")}</th>
-                  <th scope="col" className="py-0.5 font-normal">{t("Wins")}</th>
-                  <th scope="col" className="py-0.5 font-normal">{t("Drops")}</th>
-                  <th scope="col" className="py-0.5 font-normal">{t("Deaths")}</th>
+                  <th scope="col" className="py-0.5 pr-2 font-normal">{t("Party")}</th>
+                  <th scope="col" className="py-0.5 pr-2 font-normal">{t("Wins")}</th>
+                  <th scope="col" className="py-0.5 pr-2 font-normal">{t("Drops")}</th>
+                  <th scope="col" className="py-0.5 pr-2 font-normal">{t("Deaths")}</th>
                   <th scope="col" className="py-0.5 font-normal">{t("Plays as")}</th>
                 </tr>
               </thead>
               <tbody>
                 {result.rows.map((row) => (
                   <tr key={row.size} className={cn("border-t border-stone-800/80", row.picked ? "text-amber-100" : "text-stone-300")} data-sim-size={row.size}>
-                    <th scope="row" className="py-1 font-normal">
+                    <th scope="row" className="py-1 pr-2 font-normal">
                       {tp("{count} hero", "{count} heroes", { count: row.size })}
                       {row.picked ? <span className="text-stone-500"> {t("(this workshop's)")}</span> : null}
                     </th>
-                    <td className="py-1">{percent(row.summary.won, row.summary.runs)}</td>
-                    <td className="py-1">{percent(row.summary.someoneDowned, row.summary.runs)}</td>
-                    <td className="py-1">{percent(row.summary.someoneDied, row.summary.runs)}</td>
+                    <td className="py-1 pr-2">{percent(row.summary.won, row.summary.runs)}</td>
+                    <td className="py-1 pr-2">{percent(row.summary.someoneDowned, row.summary.runs)}</td>
+                    <td className="py-1 pr-2">{percent(row.summary.someoneDied, row.summary.runs)}</td>
                     <td className="py-1">
                       <span className={cn("rounded-sm border px-1 font-display text-[10px] tracking-wider", toneFor(row.summary.verdict.replace(/_/g, " ")).pill)}>
                         {words[row.summary.verdict]}

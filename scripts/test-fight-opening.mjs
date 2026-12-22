@@ -38,5 +38,25 @@ await test("the Deploy body is read with the same shapes, and a bad one is refus
   assert.equal(openingOptionsSchema.safeParse({ building: { enemySide: "up" } }).success, false);
 });
 
+// The notes are the GM's prep ("Tactics, what they want, when they run"), and
+// start_encounter shows its summary to the whole table as the fight's title
+// card. Before, a prepared fight's summary was its notes' first line.
+await test("a prepared fight is titled by its name, and its notes stay out of the opening", () => {
+  const { args } = preparedOpening(make(null), ROSTER, {});
+  assert.equal(args.summary, "Gate bare");
+  assert.doesNotMatch(JSON.stringify(args), /hold the gate/);
+});
+
+await test("the title card the table is shown carries the fight's name, not a word of its notes", async () => {
+  const { latestEventOfType } = await import("../src/lib/events.ts");
+  world.addHero({ class: "fighter", level: 3, name: "Sword" });
+  const { enemies, ...rest } = preparedOpening(make(null), ROSTER, {}).args;
+  await world.beginFight(enemies, rest);
+  const card = latestEventOfType(world.campaignId, ["title_card"]);
+  assert.equal(card?.payload?.title, "Gate bare", JSON.stringify(card));
+  assert.doesNotMatch(JSON.stringify(card), /hold the gate/);
+  assert.equal(world.encounter().summary, "Gate bare");
+});
+
 world.close();
 finish();

@@ -30,14 +30,55 @@ let inAHit = 0;
 
 export function withActor<T>(party: ActingParty | null, run: () => T): T {
   const before = acting;
+  const outermost = depth === 0;
+  const strikerBefore = striker;
   acting = party ?? before;
+  // A tool call reached from outside starts knowing nothing of what struck.
+  // One called inside it shares its caller's: cast_at_enemy pays for an
+  // item's action through the cast guard's own call, and the damage lands
+  // after that inner call has returned.
+  if (outermost) striker = null;
   depth += 1;
   try {
     return run();
   } finally {
     acting = before;
+    if (outermost) striker = strikerBefore;
     depth -= 1;
   }
+}
+
+// What the acting character struck with, where the engine path knows it: a
+// weapon attack's weapon (attack-blow.ts, opportunity-strike.ts), the item
+// whose action is being played (feature-action-cast.ts). `item: null` means
+// it is known that no item struck (an unarmed strike, a natural weapon, a
+// class feature's action). A kill credits only that item's growth
+// (src/lib/dm/item-growth.ts); where nothing is known (a spell from the
+// character's own slots, an area, a reaction), every growing item they wield
+// is credited, since a focus or wand may have carried it.
+export type Striker = { sheetId: string; item: string | null };
+
+let striker: Striker | null = null;
+
+export function withStriker<T>(next: Striker | null, run: () => T): T {
+  const before = striker;
+  striker = next ?? before;
+  try {
+    return run();
+  } finally {
+    striker = before;
+  }
+}
+
+// For the rest of the tool call running now: the cast guard pays for an
+// item's action before the spell tool that plays it lands its damage. Outside
+// any tool call there is no scope to end it, so nothing is kept.
+export function noteStriker(next: Striker): void {
+  if (depth > 0) striker = next;
+}
+
+export function currentStriker(): Striker | null {
+  return striker;
 }
 
 // The apply_damage run inside this lands damage that is part of a hit some

@@ -36,7 +36,8 @@ export type PaintState = {
   reuse: (picture: string) => Promise<void>;
 };
 
-export function usePaintJobs(campaignId: string, ref: string, portrait: string, onPictureChanged: () => void): PaintState {
+// `from` "codex": the Codex's Paint, painted from what the party may read.
+export function usePaintJobs(campaignId: string, ref: string, portrait: string, onPictureChanged: () => void, from?: "codex"): PaintState {
   const t = useT();
   const base = `/api/campaigns/${campaignId}/world/entities/${encodeURIComponent(ref)}/paint`;
   const [status, setStatus] = useState<PaintView | null>(null);
@@ -75,7 +76,7 @@ export function usePaintJobs(campaignId: string, ref: string, portrait: string, 
       const response = await fetch(`/api/campaigns/${campaignId}/world/ai`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ tool: "paint", ref }),
+        body: JSON.stringify({ tool: "paint", ref, ...(from ? { from } : {}) }),
       });
       const payload = (await response.json().catch(() => ({}))) as { error?: unknown; job?: unknown };
       // A refusal the server kept as a failed job shows as that job.
@@ -86,7 +87,7 @@ export function usePaintJobs(campaignId: string, ref: string, portrait: string, 
       setBusy(null);
       reread();
     }
-  }, [campaignId, ref, reread, t]);
+  }, [campaignId, ref, reread, t, from]);
 
   const send = useCallback(
     async (body: Record<string, unknown>, key: string): Promise<{ ok: boolean; payload: Record<string, unknown> }> => {
@@ -164,7 +165,10 @@ function Picture({ src, alt, wide }: { src: string; alt: string; wide: boolean }
   );
 }
 
-export function PaintPanel({ entity, paint, canPaint }: { entity: WorldEntity; paint: PaintState; canPaint: boolean }) {
+// Shown on a WorldForge entry's page, and under a lore entry in the table's
+// Lore panel (src/app/workshop/lore/LorePaint.tsx), which has no WorldEntity
+// to hand: only what the panel draws is asked for.
+export function PaintPanel({ entity, paint, canPaint }: { entity: Pick<WorldEntity, "shelf" | "portrait" | "name">; paint: PaintState; canPaint: boolean }) {
   const t = useT();
   const tp = useTp();
   const { status, running, error, busy } = paint;
@@ -177,7 +181,7 @@ export function PaintPanel({ entity, paint, canPaint }: { entity: WorldEntity; p
   if (!shown) return null;
 
   return (
-    <section className="flex flex-col gap-2 rounded-lg border border-stone-700/70 bg-stone-900/40 p-3" aria-label={t("Paint")} data-testid="world-paint">
+    <section className="reveal flex flex-col gap-2 rounded-lg border border-stone-700/70 bg-stone-900/40 p-3" aria-label={t("Paint")} data-testid="world-paint">
       <h4 className="eyebrow flex items-center gap-1 text-[10px] text-amber-400/80">
         <Brush className="size-3" aria-hidden="true" /> {t("Paint")}
       </h4>

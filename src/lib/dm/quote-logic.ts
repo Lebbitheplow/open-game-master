@@ -32,6 +32,41 @@ export function quotedText(match: RegExpMatchArray): string {
 // block quotes and code.
 export const UNSPOKEN_MARKS = /[*_#>`]/g;
 
+// A passage as a speech server is sent it (issue 1541): every language's
+// quotation marks as the keyboard's two, and the characters nobody sees
+// (soft hyphen, zero-width space, word joiner, byte order mark) gone. A
+// speech engine reads no quotation mark aloud, but a strict one answers a
+// mark it does not know with an error: one „ (the low opening quote of
+// Russian and German prose) had a whole passage refused as unsupported text
+// and left unread. The apostrophe inside a word becomes the plain one, which
+// engines read as the same word ("don’t", "l’elfe").
+//
+// The last step before the request, not part of speechText
+// (src/lib/tts-segments.ts): until the passage is cut into its voices, the
+// marks as written are what finds each quoted line its speaker (QUOTE above).
+// The text the table reads and the server stores is never touched.
+const DOUBLE_QUOTE_MARKS = /[“”„‟«»〝〞＂]/g;
+const SINGLE_QUOTE_MARKS = /[‘’‚‛‹›＇]/g;
+const UNSEEN_CHARACTERS = /[\u00ad\u200b\u2060\ufeff]/g;
+
+export function plainSpeechMarks(text: string): string {
+  return text.replace(UNSEEN_CHARACTERS, "").replace(DOUBLE_QUOTE_MARKS, '"').replace(SINGLE_QUOTE_MARKS, "'");
+}
+
+// The same passage down to what every speech engine knows: letters, digits,
+// spaces and the plain punctuation that paces a sentence. Asked for only
+// after a server has refused the passage as it was (requestSpeech in
+// src/lib/tts-backend.ts), so that one symbol an engine has no sound for (an
+// arrow, an emoji, a rune) costs the table that symbol and not the passage.
+export function barestSpeechText(text: string): string {
+  return plainSpeechMarks(text)
+    .replace(/[\u2012-\u2015\u2212]/g, "-")
+    .replace(/\u2026/g, "...")
+    .replace(/[^\p{L}\p{M}\p{N}\s.,!?;:'"()-]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 // A paragraph inside one pair of quotation marks of any table language, with
 // no other speech mark between them, set in emphasis or not: a letter read
 // out, an inscription.

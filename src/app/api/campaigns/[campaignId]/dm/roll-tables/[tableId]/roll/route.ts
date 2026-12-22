@@ -6,12 +6,13 @@ import { rollExpression } from "@/lib/dice";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { namedUsed, ownDieParts } from "@/lib/roll-parts";
 import {
-  describeRollChain,
   dieForTable,
   entryForRoll,
-  followTableRefs,
   remainingResults,
+  type RollTableEntry,
 } from "@/lib/dm/roll-table-logic";
+import { describeNested, rollNested } from "@/lib/dm/roll-table-nest-logic";
+import { hasInlineDice, rollInlineDice, withInlineTotals } from "@/lib/dm/inline-dice-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -85,21 +86,42 @@ export async function POST(
     landing: null,
   });
   const entry = entryForRoll(table.entries, total);
-  const chain = followTableRefs(
-    { table: table.name, die, total, entry },
-    listRollTables(campaignId),
-    (sides) => rollExpression(`1d${sides}`).total,
-  );
+  // A row may roll other tables, some of them more than once ("1d4 times on
+  // Treasure"), each on the server's dice (roll-table-nest-logic.ts).
+  const tables = listRollTables(campaignId);
+  const nested = rollNested({ table: table.name, die, total, entry }, tables, {
+    die: (sides) => rollExpression(`1d${sides}`).total,
+    times: (expression) => rollExpression(expression).total,
+  });
+  // A deck reached through another table remembers what it dealt too.
+  for (const [name, results] of Object.entries(nested.drawn)) {
+    const deck = tables.find((candidate) => candidate.name === name);
+    for (const result of deck ? results : []) {
+      markDrawn(deck!.id, result);
+    }
+  }
+  // Dice written into a row ("[[1d6]] goblins") are rolled here, so what
+  // comes back says "4 goblins" (inline-dice-logic.ts).
+  const rolled = new Map<RollTableEntry, RollTableEntry>();
+  const said = (row: RollTableEntry | null) => {
+    if (!row || !hasInlineDice(row.text)) return row;
+    if (!rolled.has(row)) rolled.set(row, { ...row, text: withInlineTotals(row.text, rollInlineDice(row.text)) });
+    return rolled.get(row)!;
+  };
+  const steps = nested.steps.map((step) => ({ ...step, entry: said(step.entry) }));
+  const finals = nested.finals.map((row) => said(row)!);
   return Response.json({
     roll,
     total,
     die,
     // Null when the roll landed in a gap the table never covered, which
     // tableGaps warns about at edit time.
-    entry,
-    chain: describeRollChain(chain),
-    // The last step: what the whole chain finally landed on.
-    final: chain[chain.length - 1]?.entry ?? null,
+    entry: said(entry),
+    chain: describeNested(steps),
+    // What the whole press finally landed on: the last row reached, and
+    // every row reached when a row rolled more than once.
+    final: finals.at(-1) ?? null,
+    finals,
     remaining,
   });
 }

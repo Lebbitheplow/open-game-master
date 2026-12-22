@@ -34,6 +34,12 @@ export type CampaignLocation = {
   // The realm the place lies in (issue 1352, src/lib/realms/realm-logic.ts):
   // "" for the campaign's home realm. A part lies in its place's realm.
   realmId: string;
+  // Kept off the players' Region map until the party reaches it or the GM
+  // shows it (src/lib/overworld/place-visibility.ts).
+  hidden: boolean;
+  // The names it had before a rename everywhere (src/lib/codex/rename.ts),
+  // which still find it.
+  aliases: string[];
   createdAt: string;
   updatedAt: string;
 };
@@ -51,6 +57,8 @@ type LocationRow = {
   ambience_json: string | null;
   parent_name: string | null;
   realm_id?: string | null;
+  hidden?: number | null;
+  aliases_json?: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -87,6 +95,8 @@ function mapLocation(row: LocationRow): CampaignLocation {
     ambience: parseJson<{ bed: string; music: string } | null>(row.ambience_json ?? "", null),
     parentName: typeof row.parent_name === "string" ? row.parent_name : null,
     realmId: row.realm_id ?? "",
+    hidden: Boolean(row.hidden),
+    aliases: parseJson<string[]>(row.aliases_json ?? "[]", []),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -101,9 +111,19 @@ export function getLocation(id: string): CampaignLocation | null {
 
 // Compared in JavaScript, by Unicode case and form (src/lib/language): SQLite's
 // NOCASE folds ASCII only, so "église" after "Église" would be a second place.
+// A name the place had before a rename everywhere finds it too, after every
+// place's own name: the story that still says the old name means this place,
+// never a second one of that name.
 export function getLocationByName(campaignId: string, name: string): CampaignLocation | null {
   const wanted = textKey(name);
-  return listLocations(campaignId).find((location) => textKey(location.name) === wanted) ?? null;
+  const places = listLocations(campaignId);
+  // Every place's own name is listed before any former one, so a name a
+  // place has now wins over the same name another place used to have.
+  const names = [
+    ...places.map((location) => ({ name: location.name, location })),
+    ...places.flatMap((location) => location.aliases.map((alias) => ({ name: alias, location }))),
+  ];
+  return names.find((entry) => textKey(entry.name) === wanted)?.location ?? null;
 }
 
 export function listLocations(campaignId: string): CampaignLocation[] {
@@ -365,6 +385,20 @@ export function setLocationParent(
     .prepare(`UPDATE locations SET parent_name = ?, updated_at = ? WHERE id = ?`)
     .run(stored, nowIso(), location.id);
   return getLocation(location.id)!;
+}
+
+// The GM's word on whether players see a place before the party gets
+// there. Showing it clears the mark for good: a place the party has seen on
+// their map does not vanish again when the party leaves it.
+export function setLocationHidden(campaignId: string, locationId: string, hidden: boolean): CampaignLocation | null {
+  const location = getLocation(locationId);
+  if (!location || location.campaignId !== campaignId) {
+    return null;
+  }
+  getDatabase()
+    .prepare(`UPDATE locations SET hidden = ?, updated_at = ? WHERE id = ?`)
+    .run(hidden ? 1 : 0, nowIso(), location.id);
+  return getLocation(location.id);
 }
 
 // The DM named the bigger place an area is part of (move_party or

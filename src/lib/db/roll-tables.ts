@@ -2,6 +2,7 @@ import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { normalizeRollEntries, type RollTableEntry } from "@/lib/dm/roll-table-logic";
 import { dedupeName } from "@/lib/workshop/import";
+import { mergeProvenance, readProvenance, type Provenance } from "@/lib/provenance/provenance-logic";
 
 // DM-authored random tables. Owned by the campaign, written by whoever holds
 // the DM seat, and never shown to players (the ROLL is public if the DM says
@@ -16,6 +17,12 @@ export type RollTable = {
   // the table remembers them at all (src/lib/dm/roll-table-logic.ts).
   drawn: number[];
   noReplacement: boolean;
+  // Where its rows came from (src/lib/provenance/provenance-logic.ts): drafted
+  // by the table editor's model or the GM's own AI client over MCP, or null
+  // for a table written here. A model's part is never forgotten.
+  provenance: Provenance | null;
+  // provenance.ai, for the list's chip.
+  aiDrafted: boolean;
   createdByUserId: string;
   createdAt: string;
   updatedAt: string;
@@ -28,10 +35,13 @@ type TableRow = {
   entries_json: string;
   drawn_json: string | null;
   no_replacement: number | null;
+  provenance?: string | null;
   created_by_user_id: string;
   created_at: string;
   updated_at: string;
 };
+
+const provenanceText = (provenance: Provenance | null): string => (provenance ? JSON.stringify(provenance) : "");
 
 function mapTable(row: TableRow): RollTable {
   return {
@@ -43,6 +53,8 @@ function mapTable(row: TableRow): RollTable {
     entries: normalizeRollEntries(parseJson<unknown>(row.entries_json, [])),
     drawn: parseJson<number[]>(row.drawn_json ?? "[]", []).filter((value) => Number.isInteger(value)),
     noReplacement: row.no_replacement === 1,
+    provenance: readProvenance(parseJson<unknown>(row.provenance || "null", null)),
+    aiDrafted: readProvenance(parseJson<unknown>(row.provenance || "null", null))?.ai === true,
     createdByUserId: row.created_by_user_id,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -84,6 +96,7 @@ export function insertRollTable(input: {
   name: string;
   entries: RollTableEntry[];
   noReplacement?: boolean;
+  provenance?: Provenance | null;
   createdByUserId: string;
 }): RollTable {
   const id = crypto.randomUUID();
@@ -92,9 +105,9 @@ export function insertRollTable(input: {
     .prepare(
       `
         INSERT INTO roll_tables (
-          id, campaign_id, name, entries_json, drawn_json, no_replacement, created_by_user_id, created_at, updated_at
+          id, campaign_id, name, entries_json, drawn_json, no_replacement, provenance, created_by_user_id, created_at, updated_at
         )
-        VALUES (?, ?, ?, ?, '[]', ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, '[]', ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -103,6 +116,7 @@ export function insertRollTable(input: {
       dedupeName(input.name, tableNames(input.campaignId)),
       JSON.stringify(input.entries),
       input.noReplacement ? 1 : 0,
+      provenanceText(readProvenance(input.provenance)),
       input.createdByUserId,
       now,
       now,
@@ -115,7 +129,7 @@ export function insertRollTable(input: {
 // always resends its text, and a rename must not put drawn results back in.
 export function updateRollTable(
   tableId: string,
-  patch: { name?: string; entries?: RollTableEntry[]; noReplacement?: boolean; resetDrawn?: boolean },
+  patch: { name?: string; entries?: RollTableEntry[]; noReplacement?: boolean; resetDrawn?: boolean; provenance?: unknown },
 ): RollTable | null {
   const table = getRollTable(tableId);
   if (!table) {
@@ -127,13 +141,16 @@ export function updateRollTable(
   const db = getDatabase();
   db.transaction(() => {
     db.prepare(
-      `UPDATE roll_tables SET name = ?, entries_json = ?, drawn_json = ?, no_replacement = ?, updated_at = ?
+      `UPDATE roll_tables SET name = ?, entries_json = ?, drawn_json = ?, no_replacement = ?, provenance = ?, updated_at = ?
        WHERE id = ?`,
     ).run(
       patch.name ?? table.name,
       JSON.stringify(patch.entries ?? table.entries),
       JSON.stringify(drawn),
       (patch.noReplacement ?? table.noReplacement) ? 1 : 0,
+      // The origin stays the stored one, and once a model wrote part of it,
+      // it says so for good (mergeProvenance).
+      provenanceText(patch.provenance === undefined ? table.provenance : mergeProvenance(table.provenance, patch.provenance)),
       nowIso(),
       tableId,
     );

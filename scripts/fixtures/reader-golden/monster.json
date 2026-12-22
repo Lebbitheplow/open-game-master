@@ -83,6 +83,7 @@
         "mechanics": {
           "ac": 15,
           "maxHp": 7,
+          "hitDice": "2d6",
           "dexMod": 2,
           "saveMods": {
             "str": -1,
@@ -231,6 +232,7 @@
         "mechanics": {
           "ac": 13,
           "maxHp": 59,
+          "hitDice": "7d10+21",
           "dexMod": 1,
           "saveMods": {
             "str": 5,
@@ -373,6 +375,7 @@
         "mechanics": {
           "ac": 11,
           "maxHp": 1,
+          "hitDice": "1d4-1",
           "dexMod": 1,
           "saveMods": {
             "str": -5,
@@ -507,6 +510,7 @@
         "mechanics": {
           "ac": 12,
           "maxHp": 40,
+          "hitDice": "9d8",
           "dexMod": 2,
           "saveMods": {
             "str": -1,
@@ -749,6 +753,7 @@
         "mechanics": {
           "ac": 18,
           "maxHp": 178,
+          "hitDice": "17d10+85",
           "dexMod": 0,
           "saveMods": {
             "str": 6,
@@ -932,6 +937,7 @@
         "mechanics": {
           "ac": 15,
           "maxHp": 84,
+          "hitDice": "8d10+40",
           "dexMod": 1,
           "saveMods": {
             "str": 4,
@@ -1085,6 +1091,7 @@
         "mechanics": {
           "ac": 13,
           "maxHp": 13,
+          "hitDice": "2d8+4",
           "dexMod": 2,
           "saveMods": {
             "str": 0,
@@ -1240,6 +1247,7 @@
         "mechanics": {
           "ac": 15,
           "maxHp": 82,
+          "hitDice": "11d8+33",
           "dexMod": 5,
           "saveMods": {
             "str": -2,

@@ -7,6 +7,9 @@ import type { SpellCondition, SpellMech } from "@/lib/srd/spell-mech-types";
 import type { SaveEffect, TurnTie } from "@/lib/dm/save-effect";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
+import { getSheetById } from "@/lib/db/sheets";
+import { effectiveMaxHp } from "@/lib/dm/condition-logic";
+import { missingHitPoints, type DiceTarget } from "@/lib/srd/target-dice-logic";
 import { canEnemyAct, markEnemyBonus } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { enemyTurnEntry, recordEnemyTurn, routineUseLeft } from "@/lib/dm/enemy-turn-logic";
@@ -116,6 +119,24 @@ type Input = {
   // What the caller sent, compared with the block for the corrections line.
   sent: { save?: string; dc?: number; damage?: string };
 };
+
+// The creature a one-target spell's dice are rolled at. One roll serves every
+// target of a use, so several count as missing hit points only when each is.
+function woundedTarget(targetIds: string[]): DiceTarget | null {
+  const targets = targetIds.map((id): DiceTarget | null => {
+    const sheet = getSheetById(id);
+    if (sheet) {
+      return { currentHp: sheet.currentHp, maxHp: effectiveMaxHp(sheet) };
+    }
+    const foe = getEnemy(id);
+    return foe ? { currentHp: foe.currentHp, maxHp: foe.maxHp } : null;
+  });
+  if (!targets.length || targets.some((target) => !missingHitPoints(target))) {
+    return null;
+  }
+  // Each has lost hit points, so any of them stands for the one roll.
+  return targets[targets.length - 1];
+}
 
 function describe(enemy: EncounterEnemy): string {
   const names = abilityNames(enemy.stats);
@@ -230,6 +251,8 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       userIds: authors,
       casterLevel: casting?.casterLevel ?? Math.max(1, Math.ceil(enemy.cr)),
       ...(slot ? { slotLevel: slot } : {}),
+      // A lich's Toll the Dead at a wounded hero rolls d12s (issue 1539).
+      target: woundedTarget(input.targetIds),
     });
     if (dice) {
       use.damage = dice.dice;

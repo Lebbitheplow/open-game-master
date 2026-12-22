@@ -1,6 +1,6 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
 import { createCrossing, createRealm, listRealms, updateRealm } from "@/lib/db/realms";
-import { normalizeOverworldParams } from "@/lib/overworld/logic";
+import { OVERWORLD_TERRAIN_PATTERN, normalizeOverworldParams } from "@/lib/overworld/logic";
 import { normalizeLabels as normalizeOverworldLabels, normalizePaths, normalizeSize } from "@/lib/overworld/features";
 import { HOME_REALM, crossingKindOf, realmKindOf } from "@/lib/realms/realm-logic";
 import { dedupeName } from "@/lib/workshop/import";
@@ -50,8 +50,6 @@ export function regionForBundle(row: Row, locationIndex: Map<string, number>, lo
   };
 }
 
-const OVERWORLD_TILES = /^[wpfhms]*$/;
-
 // The region map. Its size is held to what the map tools accept, its
 // terrain to that size and to the tile alphabet, and everything drawn over
 // it is normalised against it; an anchor names a place by index, and one
@@ -72,7 +70,7 @@ export function insertBundleOverworld(
     size.width !== region.width ||
     size.height !== region.height ||
     region.terrain.length !== size.width * size.height ||
-    !OVERWORLD_TILES.test(region.terrain)
+    !OVERWORLD_TERRAIN_PATTERN.test(region.terrain)
   ) {
     return false;
   }

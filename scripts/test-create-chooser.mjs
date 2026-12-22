@@ -12,7 +12,7 @@ import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
 
 const { test, finish } = suite("test-create-chooser");
-const { CREATE_CHOICES, offeredWays, stepUnavailable, choiceLabel, choiceBlurb, choiceLands } = await import("../src/lib/workshop/create-choices.ts");
+const { CREATE_CHOICES, WAY_KEYS, offeredWays, stepUnavailable, choiceLabel, choiceBlurb, choiceLands } = await import("../src/lib/workshop/create-choices.ts");
 const { isSystemId, systemCount } = await import("../src/app/workshop/[workshopId]/systems.ts");
 const { translate } = await import("../src/lib/messages-logic.ts");
 const { typeFor, defaultTypes } = await import("../src/lib/worldforge/model.ts");
@@ -86,13 +86,25 @@ await test("NPC and player-character choices lead to their own editors and store
   assert.ok(pc.some((step) => step.href === "/characters/new?as=pc"), "the player-character door leaves the role to the builder");
   assert.ok(pc.some((step) => step.system === "party"), "a player character cannot become this party's pregen");
   assert.ok(pc.every((step) => step.system !== "cast"), "a player character was sent to the NPC Cast");
-  assert.deepEqual(choice("creature").steps.map((step) => [step.system, step.prepare]), [["bestiary", "open-monster-build"]]);
+  assert.deepEqual(choice("creature").steps.map((step) => [step.system, step.prepare]), [["bestiary", "open-monster-build"], ["bestiary", "open-monster-draft"], ["bestiary", "open-paste:monster"]]);
   assert.equal(choice("item").steps[0].prepare, "open-homebrew-editor:item");
   assert.equal(choice("spell").steps[0].prepare, "open-homebrew-editor:spell");
   for (const entry of CREATE_CHOICES.filter((candidate) => candidate.group === "playable")) {
     assert.ok(entry.steps.every((step) => step.system !== "world"), `${entry.id} stops at WorldForge, which makes no playable thing`);
   }
   assert.deepEqual(choice("place").steps.map((step) => step.prepare), ["open-world-entry:location"]);
+});
+
+await test("Paste a stat block is a way in for a creature, an item and a spell, each in the tool that makes it, and a host older than it is not offered it.", async () => {
+  const { hostSteps } = await import("../src/lib/workshop/create-choices.ts");
+  for (const [id, system, kind] of [["creature", "bestiary", "monster"], ["item", "homebrew", "item"], ["spell", "homebrew", "spell"]]) {
+    const paste = choice(id).steps.find((step) => step.ways.includes("paste"));
+    assert.ok(paste, `${id} has no paste way`);
+    assert.deepEqual([paste.system, paste.prepare], [system, `open-paste:${kind}`]);
+    assert.equal(translate("en", "Paste a stat block"), "Paste a stat block");
+    assert.equal(hostSteps(choice(id).steps, () => false).some((step) => step.ways.includes("paste")), false, `${id} offers paste on a host without it`);
+    assert.ok(hostSteps(choice(id).steps, () => true).includes(paste));
+  }
 });
 
 await test("Extracting from notes is its own way in, and drafting is offered only where the server has the model.", () => {
@@ -108,6 +120,18 @@ await test("Extracting from notes is its own way in, and drafting is offered onl
   assert.deepEqual(offeredWays(npc, all), ["blank", "copy", "draft"]);
   const portrait = choice("illustration").steps.find((step) => step.drafts === "images");
   assert.deepEqual(offeredWays(portrait, { story: true, images: false }), ["upload"]);
+});
+
+await test("A creature is drafted from an idea with a model, and rolled from the catalogue without one, so the way is never dead.", () => {
+  const draft = choice("creature").steps.find((step) => step.id === "draft");
+  assert.equal(draft.prepare, "open-monster-draft");
+  assert.deepEqual(offeredWays(draft, { story: true, images: true }), ["draft"]);
+  assert.deepEqual(offeredWays(draft, { story: false, images: false }), ["roll"]);
+  assert.equal(stepUnavailable(draft, { story: false, images: false }), false);
+  const t = (key, vars) => translate("en", key, vars);
+  assert.equal(t(WAY_KEYS.roll), "Roll a draft");
+  // The panel answers the step's request, and only on a host that drafts.
+  assert.match(source("src/app/campaigns/[campaignId]/DmBestiaryPanel.tsx"), /name === "open-monster-draft" && draftOffer/);
 });
 
 await test("An untyped lore entry reads as the plain Other type, not as an Artifact.", () => {

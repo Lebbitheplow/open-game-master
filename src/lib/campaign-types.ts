@@ -87,6 +87,11 @@ export type HomeGlance = {
   // says "between sessions" and the date instead of a bare "active". Absent
   // from a host older than the sessions feature.
   session?: { between: boolean; next: NextSession | null };
+  // The newest session recap for the account reading the list, and whether
+  // they have read it (src/lib/dm/session-recap.ts): the tile says "Recap
+  // ready" and the title screen reads where the party left off. Absent when
+  // no session has a recap, and from an older host.
+  sessionRecap?: { number: number; unread: boolean; leftOff: string };
 };
 
 // What a player is doing when they hit send. Shared by the composer and the

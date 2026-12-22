@@ -27,10 +27,16 @@ export const TABLE_GLYPH = "tab-session";
 // know; the pill then keeps the line icon it was given.
 export const SUBTAB_GLYPHS: Record<string, string> = {
   story: "tab-story",
+  codex: "system-cast",
+  sessions: "tab-session",
   quests: "tab-quests",
+  secrets: "ui-key",
+  // The gong, not Timeline's hourglass, so the two read apart side by side.
+  clocks: "cue-gong",
   timeline: "tab-timeline",
   facts: "tab-facts",
   log: "tab-log",
+  transcript: "ui-voice",
   party: "tab-party",
   bonds: "tab-bonds",
   factions: "tab-factions",

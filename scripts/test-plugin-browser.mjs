@@ -297,6 +297,8 @@ await test("build-world-registry lists a thumbnail for each pack with a tile, in
   assert.equal(tiled.thumbnail, "https://packs.invalid/worlds/thumbnails/tiled_world.webp");
   assert.equal(tiled.downloadUrl, "https://packs.invalid/worlds/tiled_world.json");
   assert.equal(plain.thumbnail, undefined);
+  // The size the browser shows is the manifest's own, in bytes.
+  assert.equal(tiled.size, fs.statSync(path.join(dir, "tiled_world.json")).size);
 
   const mapping = path.join(scratch, "urls.json");
   fs.writeFileSync(

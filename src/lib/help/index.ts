@@ -17,16 +17,17 @@ import starterSpellsJson from "@/lib/help/starter-spells.json";
 import skillsJson from "@/lib/srd/skills.json";
 import { describeBackgroundFeature } from "@/lib/backgrounds";
 import { classFeatureDescription, spellClassFor } from "@/lib/classes";
+import { traitParagraphs } from "@/lib/content/mechanics";
 import { srdRaceFor } from "@/lib/content/race-options";
 import { normalizeRulesText } from "@/lib/help/rules-text";
-import { textKey } from "@/lib/language/text-logic";
+import { findNamed, textKey } from "@/lib/language/text-logic";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { translate, type Locale } from "@/lib/messages-logic";
 import { translateContext } from "@/lib/i18n/translate";
 import { guidanceFor } from "@/lib/srd/feature-effects";
 import { subclassFeatureDescription } from "@/lib/srd/features";
-import { findOptionByFeatureName } from "@/lib/srd/options";
+import { findOptionByFeatureName, optionReqWords } from "@/lib/srd/options";
 import { subclassChoicePickDescription } from "@/lib/srd/subclass-choice-picks";
 import { choiceDamageTypeOf } from "@/lib/srd/chosen-element";
 
@@ -106,7 +107,8 @@ export function describeFeature(classId: string, subclass: string, name: string,
   // option list, before any of the feature tables are consulted.
   const option = findOptionByFeatureName(name);
   if (option) {
-    return option.req ? `${option.d} (Requires ${option.req}.)` : option.d;
+    const req = optionReqWords(option);
+    return req ? `${option.d} (Requires ${req}.)` : option.d;
   }
   // A workshop subclass's pick ("Bloodline (Storm)") from the subclasses the
   // page registered (issue #833).
@@ -152,6 +154,38 @@ export function backgroundFeatureReference(
     return null;
   }
   return { kind: "backgrounds", slug, name: baseName(feature.name) };
+}
+
+// Where a sheet's species trait finds its words (issue 1540). The bundled
+// lineages' lines describe themselves, but a workshop species' trait, or a
+// content pack's, sits on the sheet as its bare name ("Ember Blood") while
+// the paragraph its author wrote is on the species' own row: the chip opens
+// that row at the trait, the way a pack background's feature opens its
+// background. Null for a bundled lineage, or when the bundled text answers.
+export function speciesTraitReference(
+  feature: { name: string; source?: string },
+  raceId: string | null | undefined,
+  classId = "",
+  subclass = "",
+): { kind: "races"; slug: string; name: string } | null {
+  const slug = (raceId ?? "").trim();
+  if (feature.source !== "race" || !slug || srdRaceFor(slug) || describeFeature(classId, subclass, feature.name)) {
+    return null;
+  }
+  return { kind: "races", slug, name: feature.name };
+}
+
+// One trait's words out of a species' row, by the name the sheet holds: the
+// paragraph under that heading, or, for the pick of the species' own choice
+// ("Heritage (Storm)"), the words its author gave that option. Null when the
+// row has neither, and the card shows the species whole.
+function speciesTraitWords(data: Record<string, unknown>, name: string): string | null {
+  const paragraph = findNamed([...traitParagraphs(textOf(data.traits))], name, ([trait]) => [trait]);
+  if (paragraph?.[1].trim()) return paragraph[1].trim();
+  const group = data.variants as { label?: unknown; options?: unknown } | undefined;
+  const options = Array.isArray(group?.options) ? (group.options as Array<{ name?: unknown; description?: unknown }>) : [];
+  const picked = findNamed(options, name, (option) => [`${String(group?.label ?? "")} (${String(option?.name ?? "")})`]);
+  return typeof picked?.description === "string" && picked.description.trim() ? picked.description.trim() : null;
 }
 
 // The bundled lineage lines. Racial traits are written to describe themselves
@@ -232,6 +266,12 @@ export function describeContentEntry(data: Record<string, unknown> | undefined, 
   const focusText = textOf(data.feature_desc).trim();
   if (focus && focusFeature && focusText && textKey(focus) === textKey(focusFeature)) {
     return normalizeRulesText(`**${t ? t("Feature: {feature}", { feature: focusFeature }) : `Feature: ${focusFeature}`}.** ${focusText}`) || null;
+  }
+  // A species' trait asked by name: that trait's words alone, under a card
+  // already titled with its name.
+  const trait = focus ? speciesTraitWords(data, focus) : null;
+  if (trait) {
+    return normalizeRulesText(trait) || null;
   }
   const parts: string[] = [];
   for (const key of ["desc", "description", "traits", "benefits"]) {

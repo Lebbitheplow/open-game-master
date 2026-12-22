@@ -2,7 +2,7 @@
 
 import { hasPublicationCatalog } from "@/lib/content/publication-locales";
 import { readingField, contentReadingData } from "@/lib/content/published-reading-logic";
-import { scopeQuery, useContentCampaign } from "@/lib/content-scope";
+import { scopeQuery, useContentScope } from "@/lib/content-scope";
 import { MakeItYours, useCopyOffer } from "@/components/MakeItYours";
 import { Info, Loader2 } from "lucide-react";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -112,7 +112,7 @@ export function renderRules(text: string): ReactNode {
 // with forty spells on it costs nothing until one is actually inspected.
 function ContentBody({ reference, fallbackText }: { reference: ContentRef; fallbackText?: string | null }) {
   // The table the dialog opened at reads its DMs' homebrew.
-  const campaignId = useContentCampaign();
+  const scope = useContentScope();
   const t = useT();
   const [state, setState] = useState<{ text: string | null; loading: boolean }>({
     text: null,
@@ -135,13 +135,15 @@ function ContentBody({ reference, fallbackText }: { reference: ContentRef; fallb
           return text && notes.length ? `${notes.join("\n\n")}\n\n${text}` : text;
         };
         const response = await fetch(
-          `/api/content/${reference.kind}/${encodeURIComponent(reference.slug)}${scopeQuery(campaignId)}`,
+          `/api/content/${reference.kind}/${encodeURIComponent(reference.slug)}${scopeQuery(scope)}`,
           { headers },
         );
         if (response.ok) {
           const data = await response.json();
-          // A background's feature asked by name opens that feature.
-          const text = withNote(data?.entry, describeContentEntry(contentReadingData(data?.entry), reference.kind === "backgrounds" && reference.name ? readingField(data?.entry?.reading, "feature", reference.name) : undefined, t));
+          // A background's feature asked by name opens that feature, and a
+          // species' trait asked by name opens that trait (issue 1540).
+          const focus = reference.kind === "backgrounds" && reference.name ? readingField(data?.entry?.reading, "feature", reference.name) : reference.kind === "races" ? reference.name : undefined;
+          const text = withNote(data?.entry, describeContentEntry(contentReadingData(data?.entry), focus, t));
           if (text) {
             if (!cancelled) {
               setState({ text, loading: false });
@@ -156,7 +158,7 @@ function ContentBody({ reference, fallbackText }: { reference: ContentRef; fallb
           // mechanics=1 brings in the bundled rows a plain search leaves out
           // (backgrounds, classes, and with no pack races and subclasses);
           // reading=1 still attaches the reader's translation beside them.
-          `/api/content/${reference.kind}?q=${encodeURIComponent(wanted)}&limit=20&mechanics=1&reading=1${scopeQuery(campaignId, "&")}`,
+          `/api/content/${reference.kind}?q=${encodeURIComponent(wanted)}&limit=20&mechanics=1&reading=1${scopeQuery(scope, "&")}`,
           { headers },
         );
         const results = search.ok ? ((await search.json()).results ?? []) : [];
@@ -176,7 +178,7 @@ function ContentBody({ reference, fallbackText }: { reference: ContentRef; fallb
     return () => {
       cancelled = true;
     };
-  }, [reference.kind, reference.slug, reference.name, campaignId, t]);
+  }, [reference.kind, reference.slug, reference.name, scope, t]);
 
   if (state.loading) {
     return (
@@ -236,7 +238,7 @@ function RuleList({ rows }: { rows: Array<{ label: string; text: string | null }
 // (src/lib/help/item-sheet.ts), so a v1 table row with no prose, a v2 gear
 // row with no stats and a genre item the pack lacks all get a full card.
 function ItemBody({ reference }: { reference: ContentRef }) {
-  const campaignId = useContentCampaign();
+  const scope = useContentScope();
   const t = useT();
   const [state, setState] = useState<{ sheet: ItemSheet | null; loading: boolean }>({
     sheet: null,
@@ -253,8 +255,8 @@ function ItemBody({ reference }: { reference: ContentRef }) {
       try {
         const [{ buildItemSheet }, direct, search] = await Promise.all([
           import("@/lib/help/item-sheet"),
-          fetch(`/api/content/items/${encodeURIComponent(reference.slug)}${scopeQuery(campaignId)}`, { headers }).then(readJson).catch(() => null),
-          fetch(`/api/content/items?q=${encodeURIComponent(wanted)}&limit=20${scopeQuery(campaignId, "&")}`, { headers }).then(readJson).catch(() => null),
+          fetch(`/api/content/items/${encodeURIComponent(reference.slug)}${scopeQuery(scope)}`, { headers }).then(readJson).catch(() => null),
+          fetch(`/api/content/items?q=${encodeURIComponent(wanted)}&limit=20${scopeQuery(scope, "&")}`, { headers }).then(readJson).catch(() => null),
         ]);
         const hits = ((search?.results ?? []) as Array<{ name: string; data?: Record<string, unknown> }>)
           .filter((entry) => textKey(entry.name) === wanted)
@@ -277,7 +279,7 @@ function ItemBody({ reference }: { reference: ContentRef }) {
     return () => {
       cancelled = true;
     };
-  }, [reference.slug, reference.name, campaignId, t]);
+  }, [reference.slug, reference.name, scope, t]);
 
   if (state.loading) {
     return (

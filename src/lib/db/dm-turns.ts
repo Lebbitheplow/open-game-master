@@ -521,6 +521,9 @@ export type PendingRollStatus = "pending" | "submitted" | "fallback";
 export type PendingAttack = {
   // Touch of Death's necrotic, chosen on the hit (after-roll.ts).
   touchOfDeath?: number;
+  // Situational bonuses to the hit's damage the roller said held
+  // (src/lib/srd/situational-bonus.ts).
+  situationalDamage?: Array<{ amount: string; when: string }>;
   // Another character's choice on the hit (Violent Attraction's 1d10),
   // paid for when the hit stands (attack-swing.ts).
   helperHits?: Array<{ by: string; use: AfterRollId }>;

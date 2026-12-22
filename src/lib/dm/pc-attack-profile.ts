@@ -4,6 +4,9 @@
 // module describes. Nothing is spent here and nothing is rolled: every
 // return is either a refusal or a profile.
 
+import { heldActionNamed } from "@/lib/srd/workshop-actions";
+import { actionStrike } from "@/lib/srd/feature-actions";
+import { heldActionNumbers } from "@/lib/srd";
 import { hookReachTiles } from "@/lib/dm/genre-gb-hook";
 import { activeAuthored } from "@/lib/srd/authored-effects";
 import { isPactWeapon } from "@/lib/srd/pact-weapon";
@@ -118,6 +121,8 @@ export function buildAttackProfile(
   let profile: AttackProfile;
   let scalingNote: string | null = null;
   let kind: AttackKind = "weapon";
+  // A workshop action struck as a natural weapon (below): its casting, not a swing.
+  let actionSwing: string | null = null;
   let special: BuiltAttack["special"] = null;
   // An attack option a condition grants (Starry Form's Archer, Spiritual
   // Weapon): the server owns its dice and it rides a bonus action.
@@ -219,7 +224,10 @@ export function buildAttackProfile(
     // (src/lib/srd/granted-casts.ts), so this check reads it too. It read
     // only the class lists, and refused a cantrip the Hand dealt.
     const grant = grantedCastOf(sheet, spellName, spellFactsFor(spellName, sheetSpellAuthors(sheet)));
-    if (!castsSpells(sheet) && !fromItem && !grant) {
+    // A workshop feature's action (src/lib/srd/workshop-actions.ts) rolls
+    // through here with its own numbers, caster or not.
+    const heldAction = heldActionNamed(sheet, spellName);
+    if (!castsSpells(sheet) && !fromItem && !grant && !heldAction) {
       return { error: `${sheet.name} cannot cast spells.`, refused: "rules" };
     }
     // The content pack knows how a known spell resolves; a save or buff
@@ -232,7 +240,7 @@ export function buildAttackProfile(
     const mechDamageType = resolvedMech?.mech.damageType;
     const spellList = allSpellNames(sheet.spellcasting);
     const spellNames = namesOf(spellName, spellFactsFor(spellName, sheetSpellAuthors(sheet)));
-    const onList = Boolean(fromItem) || Boolean(grant) || hasName(spellList, spellNames);
+    const onList = Boolean(fromItem) || Boolean(grant) || Boolean(heldAction) || hasName(spellList, spellNames);
     if (!onList) {
       // A spell the rules know is one they lack; a name nobody knows is the
       // call's to fix, from their list.
@@ -333,6 +341,20 @@ export function buildAttackProfile(
     // two differ, and the card read in English.
     profile = { ...(melee ? { ...spellProfile, ranged: false, reachTiles: 1, rangeTiles: 1 } : spellProfile), ...(facts ? { named: { kind: "spell" as const, name: spellName } } : {}) };
     kind = "spell";
+    // An action's damage adds the ability its author picked (a claw's
+    // Strength), as a weapon's does.
+    const actionDamage = heldAction ? heldActionNumbers(sheet, spellName)?.damageBonus : undefined;
+    if (actionDamage) {
+      profile = { ...profile, damageExpression: `${profile.damageExpression}${actionDamage > 0 ? "+" : ""}${actionDamage}` };
+    }
+    // A weapon attack at the action's own numbers is a natural weapon's
+    // (SRD 5.1: a claw or a bite is a melee weapon attack): the rules that
+    // ride a weapon attack's hit ride it, Divine Smite on a melee one, and
+    // its use spends the action's own turn, not a swing of the Attack action.
+    if (heldAction && actionStrike(heldAction.action) === "natural") {
+      kind = "natural";
+      actionSwing = spellName;
+    }
     // Option riders on named attack spells (Agonizing Blast: +CHA per
     // Eldritch Blast beam).
     for (const rider of riders.cantripAbilityRiders) {
@@ -572,7 +594,7 @@ export function buildAttackProfile(
       riderNotes: [...profile.riderNotes, `${infusion.feature}: ${infusion.type} damage, thrown ${infusion.rangeFt}/${infusion.longRangeFt} ft, returning to the hand`],
     };
   }
-  return { profile, derived, riders, scalingNote, grantedBonusAction, grantedWholeAction: granted?.attack.wholeAction === true, grantedWithActivation, grantedActivation: granted?.attack.activation ?? "bonus", kind, special, conjured, grantedSpell };
+  return { profile, derived, riders, scalingNote, grantedBonusAction, grantedWholeAction: granted?.attack.wholeAction === true, grantedWithActivation, grantedActivation: granted?.attack.activation ?? "bonus", kind, special, conjured, grantedSpell, ...(actionSwing ? { weaponSpell: actionSwing } : {}) };
 }
 
 // The natural attacks a beast form fights with: the record's own, or for a

@@ -158,6 +158,7 @@ export function NumberField({
   step,
   hint,
   className,
+  distance,
 }: {
   label: string;
   value: number | "";
@@ -167,6 +168,8 @@ export function NumberField({
   step?: number;
   hint?: string;
   className?: string;
+  // A distance in feet, shown in the reader's unit (NumberStepper).
+  distance?: boolean;
 }) {
   return (
     <Field label={label} hint={hint} className={className} plain>
@@ -179,6 +182,7 @@ export function NumberField({
         step={step}
         size="md"
         onChange={onChange}
+        distance={distance}
       />
     </Field>
   );

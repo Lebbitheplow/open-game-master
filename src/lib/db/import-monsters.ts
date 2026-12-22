@@ -1,4 +1,5 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
+import { readProvenance } from "@/lib/provenance/provenance-logic";
 import { resolveMonster } from "@/lib/bestiary";
 import { createHomebrewMonster, listHomebrewMonsters, type HomebrewMonster } from "@/lib/bestiary/homebrew-monsters";
 import { draftFromData } from "@/lib/bestiary/monster-draft";
@@ -268,7 +269,8 @@ export function bringMonsters(
       name = base;
       for (let attempt = 2; mine.has(textKey(name)); attempt += 1) name = `${base.slice(0, 74)} ${attempt}`;
     }
-    const made = createHomebrewMonster(owner, { ...draft, name }, desc);
+    // Where it came from comes with it (src/lib/provenance).
+    const made = createHomebrewMonster(owner, { ...draft, name }, desc, {}, readProvenance((entry.data as { provenance?: unknown }).provenance));
     mine.set(textKey(name), made);
     moved.set(textKey(ref), byName ? name : made.slug);
     brought.push(name);

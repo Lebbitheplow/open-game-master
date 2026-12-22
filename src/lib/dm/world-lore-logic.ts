@@ -7,6 +7,7 @@ import { bestPassage } from "./passage.ts";
 import { canonMeaning } from "../worldforge/canon.ts";
 import type { Canon } from "../worldforge/model.ts";
 import { textKey } from "../language/text-logic.ts";
+import type { LorePriority } from "./lore-keys-logic.ts";
 
 export const WORLD_LORE_CATEGORIES = [
   "geography",
@@ -65,6 +66,9 @@ export type WorldLoreEntry = {
   // of the whole world, which every entry made before realms is.
   realmId?: string;
   style: LoreStyle;
+  // What goes first when the lore block runs out of room
+  // (src/lib/dm/lore-keys-logic.ts). Absent reads as "normal".
+  priority?: LorePriority;
   createdAt: string;
   updatedAt: string;
 };
@@ -314,6 +318,11 @@ export type LorePickTrace = {
   // A near match that was not close enough to ride: shown for the record,
   // not as something the turn missed.
   weak?: true;
+  // Held back because the block ran out of room, which is what the author's
+  // priority decides (src/lib/dm/lore-keys-logic.ts).
+  overBudget?: true;
+  // The author's priority, when it is not "normal".
+  priority?: "keep" | "spare";
 };
 
 export type LoreTrace = {
@@ -389,7 +398,7 @@ export function renderLoreBlock(input: {
   const pinned = input.pinned.filter((entry) => firstTime(entry.id));
   const picked = input.picked.filter(({ entry }) => firstTime(entry.id));
   const traces: LorePickTrace[] = [];
-  const trace = (entry: WorldLoreEntry, included: boolean, reason: string, flags: { pinned?: boolean; weak?: boolean } = {}): LorePickTrace => ({
+  const trace = (entry: WorldLoreEntry, included: boolean, reason: string, flags: { pinned?: boolean; weak?: boolean; overBudget?: boolean } = {}): LorePickTrace => ({
     id: entry.id,
     title: entry.title,
     included,
@@ -397,6 +406,8 @@ export function renderLoreBlock(input: {
     ...(flags.pinned ? { pinned: true as const } : {}),
     ...(entry.visibility === "dm" || entry.unpublished ? { secret: true as const } : {}),
     ...(flags.weak ? { weak: true as const } : {}),
+    ...(flags.overBudget ? { overBudget: true as const } : {}),
+    ...(entry.priority === "keep" || entry.priority === "spare" ? { priority: entry.priority } : {}),
   });
 
   // Lays the block out with `room` characters for the entry lines.
@@ -410,7 +421,7 @@ export function renderLoreBlock(input: {
     for (const entry of pinned) {
       const line = entryLine(entry, clipBody(markSecretBlocks(entry.body), LORE_EXCERPT_STEPS[0]));
       if (used + line.length + 1 > room) {
-        out.push(trace(entry, false, "pinned; held back: over the lore budget", { pinned: true }));
+        out.push(trace(entry, false, "pinned; held back: over the lore budget", { pinned: true, overBudget: true }));
         left.push(entry.title);
         continue;
       }
@@ -432,7 +443,7 @@ export function renderLoreBlock(input: {
     for (const [index, { entry, reason }] of picked.entries()) {
       const line = entryLine(entry, excerptOf(entry, step));
       if (used + line.length + 1 > room) {
-        out.push(trace(entry, false, `held back: over the lore budget (rank ${index + 1}, ${reason})`));
+        out.push(trace(entry, false, `held back: over the lore budget (rank ${index + 1}, ${reason})`, { overBudget: true }));
         left.push(entry.title);
         continue;
       }

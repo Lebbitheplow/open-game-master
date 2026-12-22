@@ -38,6 +38,12 @@ export const SNAPSHOT_TABLES = [
   // Lasting effects sit on the sheets and enemies above; an effect laid in
   // the chapter being unwound must not outlive it.
   "active_effects",
+  // The GM's clues and clocks (src/lib/dm/story-progress.ts): a clue given,
+  // a secret learned or a clock moved in the chapter being unwound is taken
+  // back with it, as a quest ticked there is.
+  "story_clues",
+  "story_learned",
+  "story_clocks",
 ] as const;
 
 // Embedding BLOBs are dropped from snapshots: they are bulky and the

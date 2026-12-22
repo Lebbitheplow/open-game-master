@@ -3,7 +3,8 @@
 import { Minus, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
-import { useT } from "@/lib/locale";
+import { feetFromMetres, metresFromFeet, readsMetres } from "@/lib/i18n/distance";
+import { useLocale, useT } from "@/lib/locale";
 import { replayAnimation } from "@/lib/motion/replay";
 
 // The kit's number field (docs/visual-overhaul-plan.md 8c.4): a real number
@@ -17,7 +18,33 @@ import { replayAnimation } from "@/lib/motion/replay";
 // to 3 would turn the 15 into 35. A figure inside the limits goes out at once;
 // one outside them is brought to the nearest limit when the field is left (or
 // on Enter), so the owner never hears a number it did not allow.
-export function NumberStepper({
+//
+// `distance`: the value is a distance in feet. A reader whose rulebook
+// counts in metres (src/lib/i18n/distance.ts) sees, steps and types it in
+// metres, a 5 ft step as 1.5 m, and the owner still hears feet: a typed
+// figure lands on the nearest square, as the rules keep the grid (issue 1493).
+export function NumberStepper(props: Parameters<typeof Stepper>[0] & { distance?: boolean }) {
+  const locale = useLocale();
+  const { distance, value, onChange, min, max, step, ...rest } = props;
+  if (!distance || !readsMetres(locale)) {
+    return <Stepper value={value} onChange={onChange} min={min} max={max} step={step} {...rest} />;
+  }
+  const feetStep = step ?? 1;
+  const shown = (feet: number | undefined) => (feet === undefined || !Number.isFinite(feet) ? feet : metresFromFeet(feet));
+  return (
+    <Stepper
+      {...rest}
+      decimal
+      value={shown(value) ?? Number.NaN}
+      onChange={(metres) => onChange(Number.isFinite(metres) ? feetFromMetres(metres, feetStep) : metres)}
+      min={shown(min)}
+      max={shown(max)}
+      step={metresFromFeet(feetStep)}
+    />
+  );
+}
+
+function Stepper({
   value,
   onChange,
   min = Number.NEGATIVE_INFINITY,
@@ -28,6 +55,7 @@ export function NumberStepper({
   size = "md",
   suffix,
   className,
+  decimal = false,
 }: {
   value: number;
   onChange: (next: number) => void;
@@ -40,6 +68,9 @@ export function NumberStepper({
   // A unit shown after the figure ("ft", "gp").
   suffix?: string;
   className?: string;
+  // Steps that are not whole numbers (1.5 m): the figures are rounded to
+  // the tenth, so adding 1.5 three times is 4.5 and not 4.499999.
+  decimal?: boolean;
 }) {
   const t = useT();
   const figure = useRef<HTMLInputElement | null>(null);
@@ -56,7 +87,7 @@ export function NumberStepper({
     [],
   );
 
-  const clamp = (next: number) => Math.min(max, Math.max(min, next));
+  const clamp = (next: number) => Math.min(max, Math.max(min, decimal ? Math.round(next * 10) / 10 : next));
   const bump = (direction: 1 | -1) => {
     // An unset field (NaN) has nothing to add to: the first press lands on the
     // floor when there is one, else on zero, and steps from there.
@@ -112,7 +143,7 @@ export function NumberStepper({
       <input
         ref={figure}
         type="number"
-        inputMode="numeric"
+        inputMode={decimal ? "decimal" : "numeric"}
         aria-label={label}
         value={draft ?? (Number.isFinite(value) ? value : "")}
         min={Number.isFinite(min) ? min : undefined}

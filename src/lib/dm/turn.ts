@@ -252,7 +252,7 @@ import { agendaLinesForPrompt } from "@/lib/dm/companion-agenda";
 import { pactLinesForPrompt } from "@/lib/dm/pacts";
 import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
-import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
+import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
@@ -309,9 +309,12 @@ import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
+import { currentPhase } from "@/lib/bestiary/phase-logic";
+import { settleRegionalMarks } from "@/lib/dm/regional-marks";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
 import { countPrepCards } from "@/lib/db/prep-cards";
+import { storyMarkTool, storyPrepHeld } from "@/lib/dm/story-tool";
 import { handleWriteCampaignNote, writeCampaignNoteTool } from "@/lib/dm/note-tools";
 import { buildTurnRetrieval, probeStoryWindow } from "@/lib/dm/context-retrieval";
 import { compactionEvicted, estimateTokens, promptWindowTokens, type ContextTrace } from "@/lib/dm/context-budget";
@@ -337,6 +340,8 @@ import { placeArrival } from "@/lib/db/overworld-arrival";
 import { filePlace } from "@/lib/dm/place-filing";
 import { normalizeDirection, normalizeDistance, placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
+import { hearNewsOnArrival } from "@/lib/world/news";
+import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { compactHistoryInBackground } from "@/lib/dm/compaction";
 import { createDeltaBatcher } from "@/lib/dm/delta-buffer";
@@ -398,17 +403,14 @@ import { worldTools, WORLD_TOOL_NAMES } from "@/lib/dm/world-tools";
 import { exploreTools, EXPLORE_TOOL_NAMES } from "@/lib/dm/explore-tools";
 import { betweenLinesBySheet } from "@/lib/dm/between-lines";
 import { BINDER_TOOL_NAMES, binderTools } from "@/lib/dm/binder-tools";
-import { FACTION_TOOL_NAMES, factionTools } from "@/lib/dm/faction-tools";
+import { FACTION_TOOL_NAMES, factionToolsFor } from "@/lib/dm/faction-tools";
 import { actionTools } from "@/lib/dm/action-tools";
 import { SHOP_TOOL_NAMES, shopTools, shopsBlock } from "@/lib/dm/shop-tools";
 import { preparedEncounterTools, preparedFightsBlock, runPreparedEncounterTool } from "@/lib/dm/prepared-encounter-tool";
 import { fireFightEvents, firedEventsNote } from "@/lib/dm/fight-events";
 import { SETTLEMENT_TOOL_NAMES, settlementTools } from "@/lib/dm/settlement-tools";
 import { placeIsWritten, populateSettlement } from "@/lib/dm/settlement";
-import { listFactions } from "@/lib/db/factions";
-import { factionAttention, factionsInPlay } from "@/lib/dm/faction-attention";
-import { getParty } from "@/lib/db/party";
-import { renderFactionsForPrompt } from "@/lib/dm/faction-logic";
+import { factionsBlockFor, factionsInPlay } from "@/lib/dm/faction-attention";
 import {
   applyCompanionCall,
   COMPANION_TOOL_NAMES,
@@ -425,6 +427,7 @@ import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
 import { suggestEnemies } from "@/lib/bestiary";
 import { extraBlockLines } from "@/lib/bestiary/block-sections";
+import { unprintedAbilityLines } from "@/lib/dm/enemy-actions-view";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { wakeDm } from "@/lib/dm/wake";
@@ -468,6 +471,7 @@ export const TURN_RUN_NAMES: ReadonlySet<string> = new Set<string>([
   "recall_story",
   "search_lore",
   "read_card",
+  "story_mark",
   "write_campaign_note",
   "send_whisper",
   ...CHECK_TOOL_NAMES,
@@ -672,7 +676,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       attacks: enemy.stats.attacks,
       // The trait lines, then the printed half of the block (scores,
       // skills, senses, languages, spells) for blocks that carry one.
-      traits: [...enemy.stats.traits, ...extraBlockLines(enemy.stats)],
+      traits: [...enemy.stats.traits, ...unprintedAbilityLines(encounter, enemy), ...extraBlockLines(enemy.stats)],
       // What the engine does not resolve on this block: the DM's to apply
       // (src/lib/dm/monster-traits.ts).
       ...(manualTraits(enemy.stats).length ? { byHand: manualTraits(enemy.stats) } : {}),
@@ -684,6 +688,9 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       ...(enemy.ridesEnemyId ? {} : enemyMoving(encounter, enemy, board)),
       ...pairNote(enemies, enemy),
       ...(genre ? disguiseNote({ genre }, enemy) : {}),
+      // Only once its block has switched (phase-logic.ts): a fight without
+      // phases costs the prompt nothing.
+      ...(currentPhase(enemy.stats) ? { phase: currentPhase(enemy.stats)!.name } : {}),
     })),
     ...sidesForState(encounter),
     map: buildMapText(encounter.id, sheets),
@@ -1021,6 +1028,10 @@ async function openTurn(
   }
   const { summary, coveredCount } = getCampaignSummaryState(campaignId);
   const currentLocation = getCurrentLocation(campaignId);
+  // A Cast creature's regional effects, settled on the clock and the party's
+  // place (regional-marks.ts): the facts of a region the party is not in
+  // stay out of this prompt.
+  const regionalAway = settleRegionalMarks(campaign);
   const knownPlaces = listLocations(campaignId);
   // The bigger place the party's area is part of, said or read from its
   // name, so the model files the next room of the same vault under the
@@ -1192,7 +1203,7 @@ async function openTurn(
       loreBlock: retrieval.loreBlock,
       loreTrace: retrieval.loreTrace,
       rulesTrace: retrieval.rulesTrace,
-      factionsBlock: renderFactionsForPrompt(listFactions(campaign.id), getParty(campaign.id).reputation, true, factionAttention(campaign.id)),
+      factionsBlock: factionsBlockFor(campaign.id),
       worldBlock: world.block,
       shopsBlock: shopsBlock(campaign),
       preparedFightsBlock: preparedFightsBlock(campaign),
@@ -1239,6 +1250,9 @@ async function openTurn(
             connections: currentLocation.connections,
             partOf: currentPartOf,
             ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
+            // What has happened here and where the routes lead (the living
+            // world): only places that have a state, so most tables send none.
+            placeLines: placeStateLinesFor(campaignId),
           }
         : null,
       ...(scope !== null ? { setting: settingHere(campaign) } : {}),
@@ -1280,7 +1294,7 @@ async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject))
+        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,
@@ -2060,6 +2074,14 @@ function turnToolDefinitions(
   leanTools: boolean,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
+  // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
+  // between fights, only on a table that has any, and not on the trimmed
+  // set, which had 2 tokens to spare on the busiest table
+  // (scripts/test-enforce-sweep-modelio-schema.mjs, every-family-scares-
+  // story). There, as complete_beat in a trimmed fight, story_mark still runs
+  // when called by name, a filled clock still reaches the arc as a planned
+  // moment, and days still move the clocks that run with time.
+  const storyTools = !inEncounter && !leanTools && storyPrepHeld(campaign.id);
   const tools = [
     requestRollTool,
     requestPlayerInputTool,
@@ -2079,8 +2101,10 @@ function turnToolDefinitions(
     recordEventTool,
     ...(isStageEnabled(campaign.gameSettings.stages, "recall") ? [recallStoryTool] : []),
     searchLoreTool,
-    // Only a campaign with prep cards can answer it (issue #301).
-    ...(countPrepCards(campaign.id) ? [readCardTool] : []),
+    // Only a campaign with prep cards can answer it (issue #301), or one
+    // the GM's clues and clocks are offered at (below), which it lists.
+    ...(countPrepCards(campaign.id) || storyTools ? [readCardTool] : []),
+    ...(storyTools ? [storyMarkTool] : []),
     writeCampaignNoteTool,
     sendWhisperTool,
     // A beat is closed and a picture painted between rounds: the trimmed set
@@ -2109,7 +2133,7 @@ function turnToolDefinitions(
     ...(inEncounter ? exploreTools.filter((tool) => tool.function.name !== "downtime") : exploreTools),
     // Handouts and the quest log are read at the table's pace, not mid-round.
     ...(inEncounter ? [] : binderTools),
-    ...(inEncounter ? [] : factionTools),
+    ...(inEncounter ? [] : factionToolsFor(campaign.id)),
     ...(inEncounter ? [] : shopTools),
     ...(inEncounter || !campaign.gameSettings.worldSimulation ? [] : settlementTools),
     // The party's shared pack and common purse. Out of combat only, like
@@ -4336,6 +4360,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     // A deed the narration showed that no relationship_beat recorded is
     // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).
+    // One the player declared, naming who it touched, the server records
+    // first (src/lib/dm/story-moves-settle.ts recordDeclaredDeeds).
+    recordDeclaredDeeds(campaign, { turn, sheets, deeds: guarded.deeds });
     noteUnrecordedDeeds(campaign, turn.conversation, guarded.deeds);
     // A romantic move or a kindness the story showed and no call recorded:
     // the engine records a declared one, or the GM reads a note next turn
@@ -5515,6 +5542,8 @@ export function handleLocationCall(
   // What the world simulation just wrote here, so the model narrates it
   // rather than asking generate_settlement for a place already peopled.
   let peopled: string | null = null;
+  // What the party heard walking in (src/lib/world/news.ts), told once here.
+  let heardNews: string[] = [];
   // The places this call made, and the one the party set out from, for
   // where a new place lands on the region map.
   const madeIds: string[] = [];
@@ -5648,6 +5677,12 @@ export function handleLocationCall(
         peopled = terrain ? `Nobody lives at ${location.name} by the server's record: it is ${kind} country. If a village or a town stands here, call generate_settlement (terrain "${terrain}") before you narrate its people.` : null;
       }
     }
+    // The whole party walking in sees what has happened to the place, and
+    // where people live, hears the news (src/lib/world/news.ts). By code: the
+    // storyteller reads what they heard as party facts, not from this call.
+    if (movedToNewLocation && wholeParty && !cutTo) {
+      heardNews = hearNewsOnArrival(campaign, location, previous?.id ?? null);
+    }
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.
     if (previous && previous.id !== location.id && !cutTo) {
@@ -5746,6 +5781,7 @@ export function handleLocationCall(
       filedNote +
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
+      (heardNews.length ? ` Word the party hears here, to tell in the scene: ${heardNews.join(" ")}` : "") +
       sceneNote,
     // Consumed by advance() as the chapter-break and inline-map signals,
     // then stripped before the result reaches the model.

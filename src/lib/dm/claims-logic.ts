@@ -462,6 +462,10 @@ export type ReaderRefs = {
   people?: Array<{ ref: string; name: string }>;
   // Where the map has the party, when an arrival is asked.
   location?: string;
+  // The party character "you" means, when one player wrote this turn: a
+  // read for deeds alone at a table of two was told to leave a claim on an
+  // unclear "you" out, and did (claims.ts readMissedDeeds).
+  you?: { ref: string; name: string };
 };
 
 // A player's own words are read only for turn_over (claims.ts
@@ -494,7 +498,8 @@ export function renderReaderInput(
     ? `\nRequested ritual: ${JSON.stringify(ritual)}. This request is not evidence. If the narration says this character actually completed the requested ritual or reports what it revealed, file a cast with this caster and English spell name, even if the narration only calls it “the ritual”. A promise, preparation, beginning, refusal, interruption, or hypothetical is not a cast. Quote the actual completion or result, not the request.`
     : "";
   const location = kinds.includes("arrived") && refs.location ? `\nMap location: ${JSON.stringify(refs.location)}` : "";
-  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${location}${ritualHint}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
+  const you = refs.you ? `\n"You" in the narration: "${refs.you.ref}" for ${refs.you.name}, whose player wrote this turn.` : "";
+  return `Ask: ${kinds.join(", ")}\nCreature refs: ${creatures}\nParty refs: ${party}${spent}${speakers}${people}${location}${ritualHint}${you}\n\n${said}${heading}:\n<<<\n${text}\n>>>`;
 }
 
 // The reply, read once at the boundary: a claim that is not shaped as its
@@ -629,6 +634,20 @@ function soleHeroAddressed(actor: string, party: ReadonlyMap<string, string>): s
   return party.size === 1 && SECOND_PERSON.has(textKey(actor)) ? [...party.keys()][0] : null;
 }
 
+// Whether the quote gives the figure as experience points ("je 25
+// Erfahrungspunkte", "40 XP", "30 points d'expérience"): a reward, never
+// damage or healing. At a German table Qwen3.6-35B as the reader filed "Die
+// Gruppe erhält je 25 Erfahrungspunkte" as 25 healing, no roll had healed 25,
+// and the sentence was cut from the story (play test 2026-12-20). The words
+// are the reward's name in the table languages and English, up to two words
+// after the figure; a figure of harm in the same quote is still read.
+const EXPERIENCE_WORDS = "(?:ep|xp|exp|px)(?!\\p{L})";
+const EXPERIENCE_STEMS = "(?:erfahrung|experien|expérien)";
+export function experienceFigure(quote: string, value: number): boolean {
+  const after = new RegExp(`(?<!\\d)${value}\\s*(?:\\p{L}+['’]?\\s*){0,2}?(?:${EXPERIENCE_STEMS}|${EXPERIENCE_WORDS})`, "iu");
+  return after.test(quote);
+}
+
 // The claims that may act: shaped as their kind, asked for, quoting the
 // narration word for word, and naming only refs, spells, skills and
 // abilities the engine knows. Anything else is dropped, so an invented
@@ -684,6 +703,10 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         }
         break;
       case "amount":
+        if (!experienceFigure(claim.quote, claim.value)) {
+          kept.push(claim);
+        }
+        break;
       case "fight_start":
       case "aside":
         kept.push(claim);

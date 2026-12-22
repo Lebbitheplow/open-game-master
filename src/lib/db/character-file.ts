@@ -5,7 +5,7 @@ import { featFactsFor, spellFactsFor, subclassIsOffered } from "@/lib/characters
 import { matchGear } from "@/lib/srd/adventuring-gear";
 import { isWorkshopClassId, workshopClassId } from "@/lib/homebrew/class-data";
 import { homebrewDataRefs } from "@/lib/homebrew/data-refs";
-import { landedSheet, portableEntryData, portableSheet, sheetUses, spellsTaggedWith, writeShelfArrivals, PORTABLE_REF } from "@/lib/db/workshop-bundle-shelf";
+import { landedSheet, poolsTaughtBy, portableEntryData, portableSheet, sheetUses, spellsTaggedWith, writeShelfArrivals, PORTABLE_REF } from "@/lib/db/workshop-bundle-shelf";
 import type { CharacterBundle } from "@/lib/character-bundle";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import type { WorkshopBundle } from "@/lib/workshop/bundle";
@@ -78,6 +78,8 @@ export function characterFileShelf(userId: string, sheet: CreateSheetInput): { s
     for (const item of refs.item) if (!published("item", item)) keep(named("item", item));
     const parent = entry.kind === "archetype" ? String(entry.data.classSlug ?? "") : "";
     if (isWorkshopClassId(parent)) keep(byId.get(parent.slice("homebrew-".length)));
+    // The option pools it teaches travel with it (src/lib/srd/workshop-pools.ts).
+    for (const pool of poolsTaughtBy(shelf, entry)) keep(pool);
     if (entry.kind === "class") {
       for (const subclass of shelf.filter((other) => other.kind === "archetype" && String(other.data.classSlug ?? "") === workshopClassId(entry.id))) keep(subclass);
       // The spells tagged with it are on its list (issue #833).

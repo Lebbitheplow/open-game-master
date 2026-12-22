@@ -5,6 +5,7 @@ import { publishEphemeral } from "@/lib/events";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged, worldEntryChanged } from "@/lib/workshop/record-events";
 import { z } from "zod";
+import { lastEdit, noteEdit } from "@/lib/db/workshop-coauthors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,12 +40,17 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   const result = updateWorldEntity(campaignId, ref, parsed.data);
   if ("error" in result) {
     // A conflict carries the fields and the entry as it is now, so the
-    // editor can show what changed and keep the author's draft.
+    // editor can show what changed and keep the author's draft. In a shared
+    // workshop it also names who made the other save (record_edits).
+    const other = result.conflicts ? lastEdit(campaignId, `world:${ref}`) : null;
+    const by = other && other.userId !== context.user.id ? { savedBy: other.username, savedAt: other.at } : {};
+    const error = "savedBy" in by ? result.error.replace(/^Someone else/, by.savedBy!) : result.error;
     return Response.json(
-      result.conflicts ? { error: result.error, conflicts: result.conflicts, entity: result.entity } : { error: result.error },
+      result.conflicts ? { error, conflicts: result.conflicts, entity: result.entity, ...by } : { error },
       { status: result.status ?? 400 },
     );
   }
+  noteEdit(campaignId, `world:${ref}`, context.user.id);
   publishEphemeral(campaignId, result.entity.shelf === "faction" ? "factions_updated" : "world_updated", { at: Date.now() });
   recordsChanged(campaignId, result.entity.shelf, "world");
   worldEntryChanged(campaignId, ref);

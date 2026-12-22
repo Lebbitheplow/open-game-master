@@ -223,7 +223,7 @@ export function StampPalette({
               min={STAMP_SIZE.min}
               max={STAMP_SIZE.max}
               value={size[side]}
-              readout={`${size[side] * TILE_FEET}ft`}
+              readout={t("{feet} ft", { feet: size[side] * TILE_FEET })}
               onChange={(value) => onResize({ ...size, [side]: value })}
             />
           ))}

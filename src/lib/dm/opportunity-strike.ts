@@ -49,6 +49,7 @@ import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { coverFor } from "@/lib/dm/attack-spatial";
 import { isPactWeapon } from "@/lib/srd/pact-weapon";
 import { textKey } from "@/lib/language/text-logic";
+import { withStriker } from "@/lib/dm/acting-party";
 import { attackSenses, attackSight, characterSenses, enemySenses, fearAsRolled, lightOnAttack } from "@/lib/dm/attack-light";
 import { adjudicateHit, weaponAttackProfile, type AttackProfile, type ResolvedWeapon } from "@/lib/dm/attack-logic";
 import { landNaturalOnHit } from "@/lib/dm/natural-onhit";
@@ -422,22 +423,25 @@ export function pcOpportunitySwing(input: {
   });
   const swing = withOpportunityTurn(campaign.id, (turn) => {
     const sheets = listSheets(campaign.id);
-    const applied = landBlow({
-      campaign,
-      turn,
-      encounter,
-      enemy,
-      sheets,
-      sheetsById: new Map(sheets.map((entry) => [entry.id, entry])),
-      profile,
-      typedRiders,
-      damageOutcome,
-      dealt,
-      crit,
-      critExtraDice: riders.critExtraDice,
-      magical: strikesAsMagic({ kind, profile, riders, sheet }),
-      holdVictory: true,
-    });
+    // What struck, for a kill's growth (src/lib/dm/item-growth.ts).
+    const applied = withStriker({ sheetId: sheet.id, item: kind === "natural" || textKey(profile.weapon) === "unarmed strike" ? null : profile.weapon }, () =>
+      landBlow({
+        campaign,
+        turn,
+        encounter,
+        enemy,
+        sheets,
+        sheetsById: new Map(sheets.map((entry) => [entry.id, entry])),
+        profile,
+        typedRiders,
+        damageOutcome,
+        dealt,
+        crit,
+        critExtraDice: riders.critExtraDice,
+        magical: strikesAsMagic({ kind, profile, riders, sheet }),
+        holdVictory: true,
+      }),
+    );
     if (!("error" in applied)) {
       markRollApplied(damageRoll.id, enemy.id);
     }

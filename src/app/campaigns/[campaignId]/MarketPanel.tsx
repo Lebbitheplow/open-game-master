@@ -24,6 +24,7 @@ import { GameTerm } from "@/components/ui/GameTerm";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { useT } from "@/lib/locale";
 import { StarterPicker } from "@/app/workshop/StarterPicker";
+import { shopStarterOf } from "@/lib/workshop/starters/saved-logic";
 
 // The market (docs/vtt-parity-implementation-plan.md 11.1): the shops at
 // the party's place, stock as tiles with a price chip in coin, a Buy on
@@ -35,7 +36,9 @@ import { StarterPicker } from "@/app/workshop/StarterPicker";
 // name opens the item card (src/components/ui/InfoDialog.tsx): its damage,
 // armour class, properties and text, so a buyer knows what the coin gets.
 
-type StockView = { itemName: string; qty: number; priceCp: number; askingCp: number; note: string };
+// forRank: goods a faction sells only to holders of a rank (src/lib/dm/
+// faction-standing.ts), named by that rank; its supply never runs out.
+type StockView = { itemName: string; qty: number; priceCp: number; askingCp: number; note: string; forRank?: string };
 type ShopView = {
   id: string;
   name: string;
@@ -60,6 +63,10 @@ type ShopView = {
   // Where that haggle left the viewer's prices, in the server's words.
   yourPrices: string | null;
   haggleDc: number;
+  // The viewer's standing with the keeper's faction (capabilities
+  // factionRanks): its price change, and the goods a rank opens here.
+  yourStanding?: { shift: number; rank: string; faction: string } | null;
+  rankStock?: StockView[];
   // Whether the shop is where the party is now, which is where its counter
   // trades (the trade route asks the same). False only for a shop shown to
   // whoever steers the story, to prep it; absent from an older server.
@@ -389,6 +396,7 @@ export function MarketPanel({
             <div className="basis-full">
               <StarterPicker
                 kind="shop"
+                save={{ name: draft.name, build: () => shopStarterOf(draft, draft.stock ?? []) }}
                 hint={t("A name and a shelf with prices. Say where it stands and who keeps it.")}
                 draft={draft}
                 onChange={setDraft}
@@ -557,11 +565,18 @@ export function MarketPanel({
                 {haggledLine(t, shop.yourHaggle, shop.yourPrices ?? "")}
               </p>
             ) : null}
+            {shop.yourStanding ? (
+              <p key={`${shop.yourStanding.rank}:${shop.yourStanding.shift}`} data-shop-standing="" className="count-pop text-[11px] leading-snug text-amber-200/90">
+                {shop.yourStanding.shift < 0
+                  ? t("{rank} of {faction}: {n}% off here.", { rank: shop.yourStanding.rank, faction: shop.yourStanding.faction, n: -shop.yourStanding.shift })
+                  : t("{rank} of {faction}: {n}% more here.", { rank: shop.yourStanding.rank, faction: shop.yourStanding.faction, n: shop.yourStanding.shift })}
+              </p>
+            ) : null}
             {/* Columns follow the panel, not the window: the side panel is
                 narrow on the widest screen, and three columns there left
                 no room for a price. */}
             <ul className="stagger-up grid grid-cols-2 gap-1.5 @lg:grid-cols-3">
-              {shop.stock.map((line) => {
+              {[...shop.stock, ...(shop.rankStock ?? [])].map((line) => {
                 const buying = busy === `${shop.id}:buy:${line.itemName}`;
                 const cannotBuy = Boolean(busy) || purse < line.askingCp;
                 return (
@@ -590,7 +605,13 @@ export function MarketPanel({
                         <GameIcon icon={{ kind: "glyph", key: coinGlyph(line.askingCp) }} size="size-4" />
                         {formatPrice(line.askingCp)}
                       </span>
-                      <span className="text-[11px] tabular-nums text-stone-500">x{line.qty}</span>
+                      {line.forRank ? (
+                        <span className="text-[11px] text-amber-300/80" title={t("Sold only to {rank}", { rank: line.forRank })}>
+                          {t("For {rank}", { rank: line.forRank })}
+                        </span>
+                      ) : (
+                        <span className="text-[11px] tabular-nums text-stone-500">x{line.qty}</span>
+                      )}
                     </span>
                     {trades ? (
                       <KitButton disabled={cannotBuy} busy={buying} onClick={() => void counter(shop, "buy", line.itemName)} className="mt-1.5 w-full justify-center border-amber-500/30 text-amber-100">

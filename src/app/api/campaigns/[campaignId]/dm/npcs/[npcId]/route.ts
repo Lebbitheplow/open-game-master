@@ -14,6 +14,8 @@ import { describePersonality, normalizeNpcDraft } from "@/lib/npcs/forge";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { queueNpcPortrait } from "@/lib/portrait";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
+import { refOf } from "@/lib/worldforge/model";
 import { textKey } from "@/lib/language/text-logic";
 
 export const runtime = "nodejs";
@@ -54,11 +56,17 @@ export async function PATCH(
   if (!existing || existing.campaignId !== campaignId) {
     return Response.json({ error: "That NPC is not at this table." }, { status: 404 });
   }
-  const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
+  const { base, rest } = takeBase(await request.json().catch(() => ({})));
+  const parsed = patchSchema.safeParse(rest);
   if (!parsed.success) {
     return Response.json({ error: "Invalid NPC." }, { status: 400 });
   }
   const body = parsed.data;
+  // In a shared workshop: a rewrite over another author's newer save is
+  // refused with theirs, under the key its World tab page uses
+  // (src/lib/workshop/record-guard.ts).
+  const turn = recordClash(campaignId, "world", refOf("npc", npcId), base, context.user.id, () => existing);
+  if (turn && body.draft) return turn;
 
   if (body.draft) {
     const outcome = normalizeNpcDraft(body.draft);
@@ -81,6 +89,7 @@ export async function PATCH(
     if (!saved) {
       return Response.json({ error: "That NPC is not at this table." }, { status: 404 });
     }
+    recordSaved(campaignId, "world", refOf("npc", npcId), context.user.id);
     // Someone the party knew before the story, marked before the GM's first
     // narration, is known from now (issue 731).
     openMarkedAtBegunTable(context.campaign, saved);

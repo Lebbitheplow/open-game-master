@@ -662,8 +662,11 @@ export function Lobby({
               settings={campaign.gameSettings}
               steersStory={steersStory}
               isDm={adjudicates}
+              refreshKey={state.prepVersion}
             />
-            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} />
+            {/* Brought-in lore and house rules show at once: both panels
+                fetch their own, so they read again when prep lands. */}
+            <LorePanel campaignId={campaign.id} steersStory={steersStory} isDm={adjudicates} refreshKey={state.loreVersion + state.prepVersion} picturesOn={Boolean(campaign.settings?.imageGenerationEnabled)} />
             {/* Prep keeps happening after session one, so the import is not only
                 a creation-time step. Gated on story authority rather than on the
                 lead, because in a human-DM campaign the lead is a player and the

@@ -58,7 +58,7 @@ export function BoardMoveModes({
   if (!moves) return null;
   const options: Array<{ id: MoveMode; label: string; note: string }> = [
     { id: "walk", label: t("Walk"), note: t("Move square by square.") },
-    { id: "jump", label: t("Jump"), note: moves.jumpDie ? `A long jump of up to ${moves.jumpFeet} feet; a high jump of ${moves.highJumpFeet} (each plus 1d${moves.jumpDie}).` : t("A long jump of up to {feet} feet; a high jump of {high}.", { feet: moves.jumpFeet, high: moves.highJumpFeet }) },
+    { id: "jump", label: t("Jump"), note: moves.jumpDie ? `A long jump of up to ${moves.jumpFeet} feet; a high jump of ${moves.highJumpFeet} (each plus 1d${moves.jumpDie}).` : t("A long jump of up to {feet} feet; a high jump of {high}.", { feet: moves.jumpFeet, high: t("{feet} ft", { feet: moves.highJumpFeet }) }) },
     ...(moves.drag ? [{ id: "drag" as const, label: t("Drag"), note: t("Take {names} with you.", { names: moves.drag.names.join(" and ") }) }] : []),
   ];
   return (

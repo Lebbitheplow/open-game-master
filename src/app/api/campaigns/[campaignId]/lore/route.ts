@@ -1,3 +1,5 @@
+import { hasInlineDice } from "@/lib/dm/inline-dice-logic";
+import { keptInlineTotals, loreAsRolled, loreSubject } from "@/lib/db/inline-rolls";
 import {
   isErrorResponse,
   requireStoryAuthority,
@@ -18,6 +20,9 @@ import { loreEntryBodySchema } from "@/lib/schemas/lore-entry";
 import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { normalizeLoreAliases, normalizeLorePriority } from "@/lib/dm/lore-keys-logic";
+import { loreAliasesOf, setLoreAliases } from "@/lib/db/world-forge";
+import { playerLore } from "@/lib/worldforge/player-view-logic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -36,10 +41,37 @@ export async function GET(
     return context;
   }
   const dm = steersStory(context);
+  // "View as a player" (src/lib/worldforge/player-view-logic.ts): the
+  // story's seat asks for the list exactly as a player who was written
+  // nothing by name receives it, through the same filter the players' own
+  // request takes below.
+  // At a table, [[dice]] in an entry are the engine's: the GM sees each die
+  // with the total kept for it, and a player reads the number the
+  // storyteller read (src/lib/db/inline-rolls.ts). A workshop is prep, where
+  // a tap only tries the roll, so its entries come back as written.
+  const table = context.campaign.kind !== "workshop";
+  // Rolled on the whole entry, the words the storyteller and the GM keep the
+  // totals against, and only then are the secrets taken out: rolling the cut
+  // text would key the totals to other words, and every reading would roll
+  // them afresh for the other side.
+  const asRolled = (entry: ReturnType<typeof listLoreEntries>[number]) => (table && hasInlineDice(entry.body) ? loreAsRolled(campaignId, entry) : entry);
+  if (dm && new URL(request.url).searchParams.get("as") === "player") {
+    // The player's view reads the numbers the players read.
+    return Response.json(playerLore(listLoreEntries(campaignId).map(asRolled)));
+  }
   const entries = loreVisibleTo(listLoreEntries(campaignId), dm, context.user.id);
+  const aliases = dm ? loreAliasesOf(campaignId) : new Map<string, string[]>();
   // A secret passage never crosses the wire to a player's browser.
   return Response.json({
-    entries: dm ? entries : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(entry.body) })),
+    entries: dm
+      ? entries.map((entry) => ({
+          ...entry,
+          // The other names an entry is found by are the GM's working: an
+          // alias can be the very name a secret hides behind.
+          aliases: aliases.get(entry.id) ?? [],
+          ...(table && hasInlineDice(entry.body) ? { rolled: keptInlineTotals(campaignId, loreSubject(entry.id), entry.body) } : {}),
+        }))
+      : entries.map((entry) => ({ ...entry, body: stripSecretBlocks(asRolled(entry).body) })),
   });
 }
 
@@ -81,7 +113,11 @@ export async function POST(
     audience: normalizeLoreAudience(raw.audience),
     attachmentPath: typeof raw.attachmentPath === "string" ? raw.attachmentPath : "",
     style: normalizeLoreStyle(raw.style),
+    priority: normalizeLorePriority(raw.priority),
   });
+  if (raw.aliases?.length) {
+    setLoreAliases(campaignId, entry.id, normalizeLoreAliases(raw.aliases));
+  }
   if (entry.attachmentPath) {
     void ingestLoreAttachment(entry).catch((error) => console.error("[lore] pdf ingest failed", error));
   }

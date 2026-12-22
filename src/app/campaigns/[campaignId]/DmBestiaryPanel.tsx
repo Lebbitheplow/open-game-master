@@ -13,14 +13,25 @@ import { readLoad, useLoadStatus } from "@/lib/load-state";
 import { DisclosureHead, quietRow } from "@/app/campaigns/[campaignId]/DmConsoleParts";
 import { MONSTER_NAME_MAX, type MonsterDraft, type MonsterReadout } from "@/lib/bestiary/monster-draft";
 import { Sheet } from "@/components/ui/Sheet";
-import { useTourPrepare } from "@/lib/tours/prepare";
+import { requestToolOpen, useTourPrepare } from "@/lib/tours/prepare";
+import { ClipboardPaste, FileOutput } from "lucide-react";
+import { ExportDialog } from "@/app/workshop/export/ExportDialog";
+import { PasteStatBlock } from "@/app/workshop/paste/PasteStatBlock";
+import { parkPaste, takePaste } from "@/app/workshop/paste/handoff";
+import type { PastePreview } from "@/lib/paste-import/paste";
+import { draftedProvenance, withAi, type Provenance } from "@/lib/provenance/provenance-logic";
 import { LinkedEntries, linkedEntries, useOpenOnArrival } from "@/app/workshop/world/WorldEntryLink";
 import { MonsterBuildControls } from "@/app/workshop/bestiary/MonsterBuildControls";
+import { CreatureDraftPanel, type DraftedCreature } from "@/app/workshop/bestiary/CreatureDraftPanel";
 import { MonsterEditor } from "@/app/workshop/bestiary/MonsterEditor";
 import { MonsterRows } from "@/app/workshop/bestiary/MonsterRows";
 import type { MonsterPast } from "@/app/workshop/bestiary/OriginBar";
 import type { Found, Monster, MonsterPreview } from "@/app/workshop/bestiary/types";
 import { EarlierVersions } from "@/app/workshop/EarlierVersions";
+import { useWorkshopShare } from "@/app/workshop/coauthors/share-context";
+import { useEditingHold } from "@/app/workshop/coauthors/useEditingHold";
+import { EditingNotice, LastEdited } from "@/app/workshop/coauthors/EditingNotice";
+import { SaveConflict } from "@/app/workshop/coauthors/SaveConflict";
 import { useTestFight } from "@/app/workshop/encounters/OpenTestFight";
 import { TestFightSheet } from "@/app/workshop/encounters/TestFightSheet";
 import { mayLeaveDrafts, useUnsavedDraft } from "@/app/workshop/unsaved";
@@ -28,7 +39,7 @@ import { originOf, variantName } from "@/lib/bestiary/origin-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { useT } from "@/lib/locale";
 import { dropQuery } from "@/lib/navigation";
-import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersStoryModel, useCapabilities } from "@/lib/use-capabilities";
 
 // The bestiary forge: build a monster, and see what it is actually worth.
 //
@@ -68,7 +79,11 @@ export function DmBestiaryPanel({
   onWorldEntry?: (ref: string) => void;
 }) {
   const t = useT();
-  const simOffer = hostOffers(useCapabilities(), "fightSimulator");
+  const capabilities = useCapabilities();
+  const simOffer = hostOffers(capabilities, "fightSimulator");
+  // "Draft a creature": a host from before it has no route for it.
+  const draftOffer = hostOffers(capabilities, "creatureDraft");
+  const [drafting, setDrafting] = useState(false);
   const test = useTestFight(testFight && simOffer ? testFight.workshopId : null);
   const [testing, setTesting] = useState<Monster | null>(null);
   const [monsters, setMonsters] = useState<Monster[]>([]);
@@ -78,8 +93,29 @@ export function DmBestiaryPanel({
   const [openId, setOpenId] = useState<string | null>(null);
   const [editorOpen, setEditorOpen] = useState(false);
   const [building, setBuilding] = useState(false);
-  // The tour's "unfold the builder" step.
+  // "Paste a stat block" (src/app/workshop/paste), open or shut.
+  const [pasting, setPasting] = useState(false);
+  const [exporting, setExporting] = useState<{ id: string | null } | null>(null);
+  const offersPaste = hostOffers(useCapabilities(), "pasteStatBlock");
+  // The tour's "unfold the builder" step; Create's "Paste a stat block";
+  // and a creature pasted in Homebrew, handed here to be made.
   useTourPrepare((name) => {
+    // "open-paste:monster": the kind is the Bestiary's own either way.
+    const [asked] = name.split(":");
+    if (asked === "open-paste") {
+      if (!offersPaste) return;
+      setPasting(true);
+      return true;
+    }
+    if (name === "land-paste") {
+      const parked = takePaste("bestiary");
+      if (parked) landPaste(parked);
+      return Boolean(parked);
+    }
+    if (name === "open-monster-draft" && draftOffer) {
+      setDrafting(true);
+      return true;
+    }
     if (name !== "open-monster-build") return;
     setBuilding(true);
     return true;
@@ -87,19 +123,30 @@ export function DmBestiaryPanel({
   const [draft, setDraft] = useState<MonsterDraft | null>(null);
   const [desc, setDesc] = useState("");
   const [past, setPast] = useState<MonsterPast>(NO_PAST);
+  // Where the open monster came from (src/lib/provenance/provenance-logic.ts):
+  // the stored one, a copy's, a paste's. Sent with a save; the server keeps
+  // its origin whatever is sent.
+  const [provenance, setProvenance] = useState<Provenance | null>(null);
   // A copy opened and not kept yet: it has no id, and is on nobody's shelf.
   const [fresh, setFresh] = useState(false);
   // What the editor opened with, or last saved: a draft that is no longer it
   // has something to lose.
-  const [opened, setOpened] = useState<{ draft: MonsterDraft; desc: string } | null>(null);
+  const [opened, setOpened] = useState<{ draft: MonsterDraft; desc: string; provenance?: Provenance | null } | null>(null);
   const [readout, setReadout] = useState<MonsterReadout | null>(null);
+  // In a shared workshop (share-context.tsx): a turn on the monster open,
+  // when the block it opened was last saved (sent with a save, so one made
+  // over another author's newer save is refused), and that other save.
+  const share = useWorkshopShare();
+  const [base, setBase] = useState<string | undefined>(undefined);
+  const [conflict, setConflict] = useState<{ savedBy: string; savedAt: string; theirs: Monster } | null>(null);
+  const hold = useEditingHold("monster", fresh ? null : openId, Boolean(draft && openId && !fresh && (layout !== "rows" || editorOpen)));
   const [query, setQuery] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const rows = layout === "rows";
   // A host from before previews copies only what the books hold that way.
   const previews = hostOffers(useCapabilities(), "homebrewAdjust");
-  const dirty = draft !== null && opened !== null && (draft !== opened.draft || desc !== opened.desc);
+  const dirty = draft !== null && opened !== null && (draft !== opened.draft || desc !== opened.desc || provenance !== (opened.provenance ?? null));
   useUnsavedDraft(rows && editorOpen && dirty);
 
   // A refused or failed list is settled, not dropped (issue 140), so the
@@ -192,12 +239,17 @@ export function DmBestiaryPanel({
 
   useOpenOnArrival(openOnArrival, loaded ? monsters : null, open);
 
-  function show(id: string | null, next: { draft: MonsterDraft; desc: string; readout: MonsterReadout }, nextPast: MonsterPast) {
+  // `drafted`: a model's draft not kept yet ("Draft a creature"), which its
+  // first save keeps as drafted by a model, the same provenance every other
+  // model-written entry carries (src/lib/provenance/provenance-logic.ts).
+  function show(id: string | null, next: { draft: MonsterDraft; desc: string; readout: MonsterReadout; provenance?: Provenance | null }, nextPast: MonsterPast, drafted = false) {
+    const from = next.provenance ?? (drafted ? draftedProvenance() : null);
     setOpenId(id);
     setFresh(id === null);
     setDraft(next.draft);
     setDesc(next.desc);
-    setOpened({ draft: next.draft, desc: next.desc });
+    setProvenance(from);
+    setOpened({ draft: next.draft, desc: next.desc, provenance: from });
     setReadout(next.readout);
     setPast(nextPast);
     setError("");
@@ -207,7 +259,16 @@ export function DmBestiaryPanel({
     }
   }
 
+  // A pasted creature, as an unsaved draft saying where it came from.
+  function landPaste(preview: PastePreview) {
+    if (!preview.monster) return;
+    setPasting(false);
+    show(null, { ...preview.monster, provenance: preview.provenance }, NO_PAST);
+  }
+
   function open(monster: Monster) {
+    setBase(monster.updatedAt);
+    setConflict(null);
     show(monster.id, monster, { origin: monster.origin ?? null, adjust: monster.adjust ?? {} });
   }
 
@@ -293,8 +354,8 @@ export function DmBestiaryPanel({
   // The whole block goes at once. A stat block is one thing a person is
   // looking at, and half-saving it is how an armour class and a rating end
   // up describing different monsters.
-  async function save() {
-    if (!draft || (!openId && !fresh)) {
+  async function save(over?: string) {
+    if (!draft || (!openId && !fresh) || hold.locked) {
       return;
     }
     const sent = { draft, desc };
@@ -309,24 +370,34 @@ export function DmBestiaryPanel({
           ...past,
           draft: { name: draft.name, ...draft.stats, extraDamagePerRound: draft.extraDamagePerRound },
           desc,
+          ...(provenance ? { provenance } : {}),
+          ...(!fresh && (over ?? base) ? { base: over ?? base } : {}),
         }),
       });
       const payload = (await response.json().catch(() => ({}))) as {
         monster?: Monster;
         error?: string;
+        conflict?: { monster: Monster; savedBy: string; savedAt: string };
       };
+      if (response.status === 409 && payload.conflict) {
+        setConflict({ savedBy: payload.conflict.savedBy, savedAt: payload.conflict.savedAt, theirs: payload.conflict.monster });
+        return;
+      }
+      setConflict(null);
       if (!response.ok || !payload.monster) {
         setError(payload.error ?? t("That could not be saved."));
         return;
       }
       const saved = payload.monster;
+      setBase(saved.updatedAt);
       setOpenId(saved.id);
       setFresh(false);
       setReadout(saved.readout);
       // An edit made while the save was on its way is the author's newest
       // word, so only an untouched form takes the server's copy.
       setDraft((current) => (current === sent.draft ? saved.draft : current));
-      setOpened({ draft: saved.draft, desc: sent.desc });
+      setOpened({ draft: saved.draft, desc: sent.desc, provenance: saved.provenance ?? provenance });
+      if (saved.provenance) setProvenance(saved.provenance);
       if (saved.origin) setPast({ origin: saved.origin, adjust: saved.adjust ?? {} });
       await load(query || undefined);
     } finally {
@@ -365,8 +436,37 @@ export function DmBestiaryPanel({
     await load(query || undefined);
   }
 
+  const opener = openId ? monsters.find((monster) => monster.id === openId) : undefined;
+  const sharedBits =
+    draft && openId && !fresh ? (
+      <>
+        <EditingNotice state={hold.state} holder={hold.holder} onRead={hold.readOnly} onTake={() => void hold.takeOver()} />
+        {share?.shared && opener?.updatedByName && opener.updatedAt ? <LastEdited name={opener.updatedByName} at={opener.updatedAt} className="px-3 text-[11px] text-stone-500" /> : null}
+        {conflict ? (
+          <SaveConflict
+            savedBy={conflict.savedBy}
+            savedAt={conflict.savedAt}
+            theirs={{ name: conflict.theirs.draft.name, data: { ...conflict.theirs.draft.stats, description: conflict.theirs.desc } }}
+            mine={{ name: draft.name, data: { ...draft.stats, description: desc } }}
+            busy={busy}
+            onKeepTheirs={() => {
+              const theirs = conflict.theirs;
+              setConflict(null);
+              setBase(theirs.updatedAt);
+              setDraft(theirs.draft);
+              setDesc(theirs.desc);
+              setReadout(theirs.readout);
+              setOpened({ draft: theirs.draft, desc: theirs.desc });
+            }}
+            onKeepMine={() => void save(conflict.theirs.updatedAt)}
+          />
+        ) : null}
+      </>
+    ) : null;
   const editor =
     draft && (openId || fresh) ? (
+      <fieldset disabled={hold.locked} className="contents">
+      {sharedBits}
       <MonsterEditor
         draft={draft}
         desc={desc}
@@ -381,10 +481,14 @@ export function DmBestiaryPanel({
         fresh={fresh}
         onDiscard={close}
         campaignId={campaignId}
+        provenance={provenance}
+        onProvenance={setProvenance}
+        onModelPart={() => setProvenance((current) => withAi(current))}
         versions={
           openId && !fresh ? (
             <EarlierVersions
               entryId={openId}
+              workshopId={share?.workshopId}
               savedAt={monsters.find((monster) => monster.id === openId)?.updatedAt}
               onOpen={(version) => {
                 if (!version.monster) return;
@@ -397,11 +501,50 @@ export function DmBestiaryPanel({
         }
         layout={rows ? "sheet" : "inline"}
       />
+      </fieldset>
     ) : null;
+
+  const pasteButton = offersPaste ? (
+    <button type="button" onClick={() => setPasting(true)} className={cn(ui.btnSmall, "motion-press min-h-10 w-fit gap-1.5")} data-testid="bestiary-paste">
+      <ClipboardPaste className="size-3.5" aria-hidden="true" /> {t("Paste a stat block")}
+    </button>
+  ) : null;
+  // "Export for another tool": every creature ticked, or the one asked for.
+  const exportButton = (
+    <button type="button" onClick={() => setExporting({ id: null })} className={cn(ui.btnSmall, "motion-press min-h-10 w-fit gap-1.5")} data-testid="bestiary-export">
+      <FileOutput className="size-3.5" aria-hidden="true" /> {t("Export for another tool")}
+    </button>
+  );
+  const exportDialog = exporting ? (
+    <ExportDialog open onOpenChange={(next) => !next && setExporting(null)} preselect={(entry) => (exporting.id ? entry.id === exporting.id : entry.kind === "monster")} />
+  ) : null;
+  const pasteDialog = offersPaste ? (
+    <PasteStatBlock
+      open={pasting}
+      onOpenChange={setPasting}
+      family="bestiary"
+      onLand={landPaste}
+      // In a workshop a pasted spell or item goes to Homebrew.
+      onElsewhere={
+        rows
+          ? (preview) => {
+              parkPaste(preview);
+              setPasting(false);
+              requestToolOpen("homebrew", "land-paste");
+            }
+          : undefined
+      }
+    />
+  ) : null;
 
   if (rows) {
     return (
       <div className="space-y-3">
+        <div className="flex flex-wrap gap-2">
+          {pasteButton}
+          {monsters.length ? exportButton : null}
+        </div>
+        {exportDialog}
         <section className={`${ui.card} p-3`}>
           <DisclosureHead
             open={building}
@@ -427,6 +570,21 @@ export function DmBestiaryPanel({
           ) : null}
         </section>
 
+        {draftOffer ? (
+          <section className={`${ui.card} p-3`} data-tour="bestiary-draft">
+            <DisclosureHead open={drafting} onToggle={() => setDrafting((current) => !current)} glyph="system-bestiary" title={t("Draft a creature")} />
+            {drafting ? (
+              <div className="reveal mt-3">
+                <CreatureDraftPanel
+                  campaignId={campaignId}
+                  offersAi={offersStoryModel(capabilities)}
+                  onOpen={(drafted: DraftedCreature) => show(null, drafted, NO_PAST, drafted.drafted === "ai")}
+                />
+              </div>
+            ) : null}
+          </section>
+        ) : null}
+
         <div data-tour="bestiary-list">
           <Listed loaded={loaded} error={loadError} onRetry={() => void load()} loading={t("Opening the bestiary...")}>
             <MonsterRows
@@ -436,6 +594,7 @@ export function DmBestiaryPanel({
               onOpen={open}
               onDuplicate={(monster) => void duplicate(monster)}
               onDelete={(monster) => void remove(monster)}
+              onExport={(monster) => setExporting({ id: monster.id })}
               onTest={
                 testFight && simOffer
                   ? (monster) => {
@@ -457,6 +616,7 @@ export function DmBestiaryPanel({
           />
         ) : null}
 
+        {pasteDialog}
         <Sheet
           open={editorOpen && editor !== null}
           onOpenChange={(next) => void leaveEditor(next)}
@@ -472,6 +632,8 @@ export function DmBestiaryPanel({
 
   return (
     <div className="flex flex-col gap-4">
+      {pasteButton}
+      {pasteDialog}
       <MonsterBuildControls
         busy={busy}
         found={found}

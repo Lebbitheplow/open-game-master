@@ -14,6 +14,7 @@ import { spendRollCarriers } from "@/lib/dm/forced-save";
 import { attackTurnOver, recordTargetAc, type AttackRecord } from "@/lib/dm/attack-record";
 import {
   afterAttackOptions,
+  gmSituationalOptions,
   afterRollOptions,
   CHANNEL_DIVINITY,
   extraD20Expression,
@@ -87,12 +88,19 @@ export function optionsForPending(
   pending: PendingRoll,
   outcome: RollResult,
   spent: readonly AfterRollId[] = [],
-  done: Pick<ThrownRoll, "shiftedBy" | "declined" | "kept"> = {},
+  done: Pick<ThrownRoll, "shiftedBy" | "declined" | "kept" | "gmSettles"> = {},
 ): AfterRollOption[] {
   if (pending.visibility !== "public" || !pending.characterId || (pending.attack && pending.kind !== "attack")) {
     return [];
   }
   const sheet = getSheetById(pending.characterId);
+  // A sheet the storyteller plays waits on its GM's tap for a situational
+  // bonus the engine could not read (situational-auto.ts), and for nothing else.
+  if (sheet && !rollsCanWait(sheet) && done.gmSettles) {
+    const record = pending.attack as AttackRecord | null;
+    if (record && attackTurnOver(pending.campaignId, record, pending.characterId)) return [];
+    return gmSituationalOptions(sheet, { kind: pending.kind, outcome, ...(record ? { ac: recordTargetAc(pending.campaignId, record) } : { dc: pending.dc }), spent });
+  }
   if (!sheet || !rollsCanWait(sheet)) {
     return [];
   }

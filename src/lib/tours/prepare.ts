@@ -30,3 +30,26 @@ export function useTourPrepare(handler: (name: string) => boolean | void): void 
     return () => window.removeEventListener(EVENT, listen);
   }, [handler]);
 }
+
+// A panel asking the workshop to open another tool and pass it a prepare
+// name (a pasted creature made in the Bestiary from Homebrew's paste). The
+// workshop page answers it with its own Create step (createIn); outside a
+// workshop nothing listens, and the request answers false.
+const TOOL_EVENT = "odm-workshop-tool";
+
+export function requestToolOpen(system: string, prepare: string): boolean {
+  const event = new CustomEvent<{ system: string; prepare: string }>(TOOL_EVENT, { detail: { system, prepare }, cancelable: true });
+  return !window.dispatchEvent(event);
+}
+
+export function useToolOpenRequests(handler: (system: string, prepare: string) => void): void {
+  useEffect(() => {
+    const listen = (event: Event) => {
+      const { system, prepare } = (event as CustomEvent<{ system: string; prepare: string }>).detail;
+      handler(system, prepare);
+      event.preventDefault();
+    };
+    window.addEventListener(TOOL_EVENT, listen);
+    return () => window.removeEventListener(TOOL_EVENT, listen);
+  }, [handler]);
+}

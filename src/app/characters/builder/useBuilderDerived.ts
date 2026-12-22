@@ -1011,6 +1011,8 @@ export function useBuilderDerived({
       classLevel: (id: string) => classList.find((entry) => textKey(entry.id) === textKey(id))?.level ?? 0,
       features: [...grantedFeatures, ...optionPicks.map((optionName) => ({ name: optionName }))],
       cantrips: [] as string[],
+      // A workshop pool's option may need a subclass.
+      classes: classList.map((entry) => ({ id: entry.id, subclass: entry.subclass ?? "" })),
     };
     const out: Record<string, string> = {};
     for (const slot of optionSlots) {

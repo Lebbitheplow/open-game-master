@@ -189,7 +189,10 @@ export default {
       await typeInto(page, picker, ARTIFACT);
       const shopEditor = page.locator(`[aria-label="Edit ${SHOP}"]`);
       const match = shopEditor.getByRole("button", { name: new RegExp(`^${ARTIFACT}`) }).first();
-      await eventually(() => match.isVisible(), { timeoutMs: 15_000, label: "the item among the catalog's matches" });
+      // The typed search's own answer, not the list the empty box shows first:
+      // the seed's other workshop items lead that one, so Tab would land on them.
+      const firstRow = shopEditor.locator("ul.panel li > button").first();
+      await eventually(async () => (await match.isVisible()) && (await firstRow.evaluate((row, name) => (row.textContent ?? "").startsWith(name), ARTIFACT)), { timeoutMs: 15_000, label: "the item first among the catalog's matches" });
       await page.keyboard.press("Tab");
       check(await match.evaluate((element) => element === document.activeElement), "Tab reaches the match");
       await page.keyboard.press("Enter");

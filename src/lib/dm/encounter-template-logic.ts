@@ -15,6 +15,33 @@ export type TemplateEnemy = { monster: string; count: number };
 export const TEMPLATE_NAME_MAX = 80;
 export const TEMPLATE_NOTES_MAX = 600;
 export const TEMPLATE_HINT_MAX = 200;
+
+// A prepared fight's notes as the storyteller is given them while that fight
+// is on (issue 1500, step 2). The form asks for "Tactics, what they want,
+// when they run", and until now the storyteller saw the first line cut to
+// 120 characters, in the list of fights not yet run, and nothing once the
+// fight had begun. One line: an author's own line breaks cannot then pass
+// for another block of the game state. Held to the length the form allows,
+// so a longer note that came in a bundle costs the prompt no more than one
+// written here.
+export function fightNote(notes: string): string {
+  const line = String(notes ?? "").replace(/\s+/g, " ").trim();
+  if (line.length <= TEMPLATE_NOTES_MAX) {
+    return line;
+  }
+  // Cut at a word where one is near, so the last word is not half a word.
+  const cut = line.slice(0, TEMPLATE_NOTES_MAX).replace(/\s\S{0,40}$/, "");
+  return `${cut.trimEnd()}...`;
+}
+
+// The note as the storyteller reads it, in the game state and in the result
+// of the call that began the fight. It says whose words these are and that
+// the table must not hear them: a note is the GM's prep, like the list of
+// prepared fights it used to be a line of.
+export function fightNoteLine(note: string): string {
+  return `The table's prep for this fight (secret: play the enemies by it, and never read it out): ${note}`;
+}
+
 // start_encounter refuses more than 8 combatants, so a roster that saved
 // more would be a template that can never be deployed.
 export const TEMPLATE_MAX_ENEMIES = 8;

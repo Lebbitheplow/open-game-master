@@ -11,6 +11,7 @@
 // first load (scripts/bundle-budget.json).
 
 import type { WorkshopClass } from "@/lib/homebrew/class-data";
+import { registerPoolGrants } from "@/lib/srd/workshop-pools";
 
 const WORKSHOP_CLASSES = new Map<string, WorkshopClass>();
 
@@ -22,6 +23,11 @@ export function registerWorkshopClasses(defs: readonly WorkshopClass[], options:
   }
   for (const def of defs) {
     WORKSHOP_CLASSES.set(def.klass.id, def);
+    // The option pools it teaches, counted for every member of the class
+    // (src/lib/srd/workshop-pools.ts).
+    if (def.pools?.length) {
+      registerPoolGrants({ classId: def.klass.id, viaOpener: false }, def.pools);
+    }
   }
 }
 

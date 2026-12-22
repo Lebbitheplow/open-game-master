@@ -51,6 +51,17 @@ export default {
       await eventually(() => readout.locator("[data-sim-verdict]").count(), { timeoutMs: 30_000, label: "the played-out numbers" });
       const sizes = readout.locator('[data-testid="fight-sim-sizes"] tbody tr');
       check((await sizes.count()) === 3, `three party sizes (${await sizes.count()})`);
+      // The column heads read as separate words at every width: at phone
+      // width they ran together as "WINSDROPSDEATHS".
+      const headGaps = await readout.locator('[data-testid="fight-sim-sizes"] thead th').evaluateAll((cells) => {
+        const words = cells.map((cell) => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return range.getBoundingClientRect();
+        });
+        return words.slice(1).map((rect, index) => Math.round(rect.left - words[index].right));
+      });
+      check(headGaps.length === 4 && headGaps.every((gap) => gap >= 6), `the party-size table's column heads keep a gap (${headGaps.join(", ")} px)`);
       const fresh = (await readout.innerText()).replace(/\s+/g, " ");
       check(/the party wins/.test(fresh) && /someone drops/.test(fresh) && /By the XP budget/.test(fresh), `the readout says what it found (${fresh.slice(0, 300)})`);
       // The tiles rise in, one after another (animate-everything).

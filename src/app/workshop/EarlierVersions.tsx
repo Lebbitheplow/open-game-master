@@ -12,7 +12,8 @@ import { localeTag } from "@/lib/messages-logic";
 import { ui } from "@/lib/ui";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
-// What an entry was before each of its saves (src/lib/db/homebrew-versions.ts),
+// What an entry was before each of its saves (src/lib/db/homebrew-versions.ts,
+// and src/lib/db/record-versions.ts for a campaign's own records),
 // behind one quiet button in its editor. Opening one puts it in the form and
 // saves nothing: the author looks, and presses Save to go back to it, which
 // keeps what it replaced as a version in turn.
@@ -22,14 +23,39 @@ export type EntryVersion = {
   name: string;
   savedAt: string;
   summary: string;
+  // Who made it, in a shared workshop; absent for one older than co-authors.
+  savedBy?: { userId: string; username: string } | null;
   data?: Record<string, unknown>;
   monster?: { draft: MonsterDraft; desc: string; origin?: MonsterOrigin; adjust?: AdjustRecipe };
 };
 
-export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string; savedAt?: string; onOpen: (version: EntryVersion) => void }) {
+// `record` names a campaign's own record (src/lib/db/record-versions.ts): a
+// lore entry, a WorldForge entry, a prepared fight, a Storyboard card, a clue
+// or a progress clock.
+// Without it, `entryId` is a homebrew entry, as it always was.
+export type VersionedRecord = { campaignId: string; kind: "lore" | "world" | "encounter" | "card" | "clue" | "clock"; id: string };
+
+export function EarlierVersions({
+  entryId,
+  savedAt,
+  onOpen,
+  record,
+  workshopId,
+}: {
+  entryId?: string;
+  savedAt?: string;
+  onOpen: (version: EntryVersion) => void;
+  record?: VersionedRecord;
+  // From inside a shared workshop: its owner's shelf (share-context.tsx).
+  workshopId?: string;
+}) {
   const t = useT();
   const locale = useLocale();
-  const offered = hostOffers(useCapabilities(), "homebrewVersions");
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, record ? "recordVersions" : "homebrewVersions");
+  const source = record
+    ? `/api/campaigns/${record.campaignId}/versions?kind=${record.kind}&id=${encodeURIComponent(record.id)}`
+    : `/api/homebrew/${entryId}/versions${workshopId ? `?workshop=${encodeURIComponent(workshopId)}` : ""}`;
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -44,11 +70,13 @@ export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string;
       return;
     }
     setOpen(true);
-    if (readAt !== null && readAt === (savedAt ?? "")) return;
+    // A campaign's record is read again each time the list opens: its
+    // editors save without handing back a time to compare.
+    if (!record && readAt !== null && readAt === (savedAt ?? "")) return;
     setBusy(true);
     setError("");
     try {
-      const response = await fetch(`/api/homebrew/${entryId}/versions`);
+      const response = await fetch(source);
       const payload = (await response.json().catch(() => ({}))) as { versions?: EntryVersion[]; error?: string };
       if (!response.ok || !payload.versions) {
         setError(payload.error ?? t("The earlier versions could not be read."));
@@ -82,7 +110,8 @@ export function EarlierVersions({ entryId, savedAt, onOpen }: { entryId: string;
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-stone-200">{version.name}</span>
                       <span className="block truncate text-stone-500">
-                        {when.format(new Date(version.savedAt))} · {version.summary}
+                        {when.format(new Date(version.savedAt))}
+                        {version.savedBy ? ` · ${t("by {name}", { name: version.savedBy.username })}` : ""} · {version.summary}
                       </span>
                     </span>
                     <button

@@ -65,6 +65,24 @@ export default {
     }
     await t.shot("prep");
 
+    // Issue 1543: house rules brought in from a workshop show on this screen
+    // at once. The panel read them when it opened and never again, so the old
+    // text stayed until the prep was left and opened again.
+    const made = await api.post(`${base}/api/workshops`, { data: { title: `Rules source ${Date.now().toString(36)}`, description: "" } });
+    check(made.ok(), "a workshop to bring house rules from");
+    const sourceId = (await made.json()).workshop.id;
+    const brought = `Potions: drinking one is a bonus action at this table (${Date.now().toString(36)}).`;
+    check((await api.put(`${base}/api/campaigns/${sourceId}/rules`, { data: { text: brought } })).ok(), "the workshop's house rules");
+    const house = visible(screen.locator('[data-tour="rules-house"] textarea')).first();
+    await eventually(() => house.count(), { timeoutMs: 20_000, label: "the prep's house rules" });
+    check(!(await house.inputValue()).includes(brought), "the campaign does not hold the workshop's rules yet");
+    const imported = await api.post(`${base}/api/campaigns/${campaignId}/import`, { data: { sourceId, select: ["houseRules"], houseRules: "replace" } });
+    check(imported.ok(), `the bring-in (${imported.status()})`);
+    await eventually(async () => (await house.inputValue()).includes(brought), { timeoutMs: 15_000, label: "the brought-in house rules on the prep screen, with no reload" });
+    check((await status()) === "active", "still active after the bring-in");
+    await house.scrollIntoViewIfNeeded();
+    await t.shot("prep-rules-brought");
+
     // Back to the table: the draft is where it was left.
     await t.tap(visible(screen.locator("[data-prep-resume]")).first());
     await eventually(async () => (await page.locator(`${root}[data-campaign-prep-screen]`).count()) === 0, { label: "the prep fading away" });

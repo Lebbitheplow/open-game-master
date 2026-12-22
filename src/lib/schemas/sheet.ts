@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { homebrewGearSchema } from "@/lib/schemas/homebrew";
+import { enhancedSnapshotSchema, homebrewGearSchema } from "@/lib/schemas/homebrew";
 import { ITEM_TAGS } from "@/lib/schemas/item-tags";
 import { summonAttackSchema, type SheetSummon } from "@/lib/schemas/summon";
 import { ABILITIES } from "@/lib/schemas/abilities";
@@ -359,6 +359,23 @@ export const equipmentItemSchema = z.object({
   // (src/lib/homebrew/gear.ts). Refreshed on every sheet read; absent for
   // anything that is not homebrew.
   gear: homebrewGearSchema.optional(),
+  // A growing workshop item's count (src/lib/homebrew/item-growth.ts) and
+  // the stage it last reached, so a stage is announced once. Written by the
+  // server as the engine counts (src/lib/dm/item-growth.ts).
+  growth: z
+    .object({
+      count: z.number().int().min(0).max(100_000),
+      stage: z.number().int().min(0).max(6),
+    })
+    .optional(),
+  // The enhancements laid on this item (src/lib/homebrew/enhancement-data.ts),
+  // by workshop entry: what downtime or the GM laid, nothing a player types.
+  enhancements: z
+    .array(z.object({ id: z.string().trim().min(1).max(60), name: z.string().trim().min(1).max(80) }))
+    .max(6)
+    .optional(),
+  // What those add, rebuilt on every read as `gear` is.
+  enhanced: enhancedSnapshotSchema.optional(),
 });
 export type EquipmentItem = z.infer<typeof equipmentItemSchema>;
 

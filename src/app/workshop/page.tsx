@@ -26,7 +26,8 @@ import { GuidedTour } from "@/components/ui/GuidedTour";
 import type { TourEnd } from "@/lib/tours/account-logic";
 import { SHELF_TOUR, SHELF_TOUR_ID } from "@/lib/tours/workshop";
 import { finishTour, useTourFinished } from "@/lib/tours/tour-store";
-import type { WorkshopSummary } from "@/app/workshop/types";
+import type { WorkshopInviteSummary, WorkshopSummary } from "@/app/workshop/types";
+import { SharedWorkshopList, WorkshopInvites } from "@/app/workshop/coauthors/SharedWorkshops";
 import { navigateTo } from "@/lib/navigation";
 import { useT } from "@/lib/locale";
 
@@ -41,6 +42,9 @@ import { useT } from "@/lib/locale";
 export default function WorkshopListPage() {
   const t = useT();
   const [workshops, setWorkshops] = useState<WorkshopSummary[]>([]);
+  // Other people's workshops the reader co-authors, and invites to.
+  const [shared, setShared] = useState<WorkshopSummary[]>([]);
+  const [invites, setInvites] = useState<WorkshopInviteSummary[]>([]);
   const [loading, setLoading] = useState(true);
   // A refused or failed read is shown in the server's words with a way to
   // ask again, never as "nothing here yet" (issue 140).
@@ -73,13 +77,15 @@ export default function WorkshopListPage() {
 
   useEffect(() => {
     let cancelled = false;
-    readLoad<{ workshops?: WorkshopSummary[] }>(t, fetch("/api/workshops"), t("Your workshops")).then((outcome) => {
+    readLoad<{ workshops?: WorkshopSummary[]; shared?: WorkshopSummary[]; invites?: WorkshopInviteSummary[] }>(t, fetch("/api/workshops"), t("Your workshops")).then((outcome) => {
       if (cancelled) {
         return;
       }
       settle(outcome);
       if (outcome.payload) {
         setWorkshops(outcome.payload.workshops ?? []);
+        setShared(outcome.payload.shared ?? []);
+        setInvites(outcome.payload.invites ?? []);
       }
       setLoading(false);
     });
@@ -255,6 +261,8 @@ export default function WorkshopListPage() {
         )}
       </section>
 
+      <WorkshopInvites invites={invites} onAnswered={() => setReloads((current) => current + 1)} />
+
       {listError ? (
         <p role="alert" className="motion-shake mb-3 text-sm text-red-400">
           {listError}
@@ -342,6 +350,7 @@ export default function WorkshopListPage() {
           ) : null}
         </div>
       )}
+      <SharedWorkshopList workshops={shared} />
     </main>
   );
 }

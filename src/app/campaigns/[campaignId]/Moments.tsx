@@ -5,13 +5,14 @@ import { PortraitMedallion } from "@/components/sheet/SheetParts";
 import { FxSprite } from "@/components/ui/FxSprite";
 import { GameIcon } from "@/components/ui/GameIcon";
 import type { AuditEntry, CampaignLocation } from "@/app/campaigns/[campaignId]/useCampaignStream";
-import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import { prefersReducedMotion, useLowEffects } from "@/lib/effects-mode";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
 import type { CharacterSheet, EquipmentItem } from "@/lib/schemas/sheet";
 import { magicItemBonus } from "@/lib/srd/item-row";
 import { isMagicItem } from "@/lib/srd/magic-items";
 import { Face, useEscapeToSkip } from "@/app/campaigns/[campaignId]/moment-parts";
+import { translateAuditReason } from "@/app/campaigns/[campaignId]/MessageParts";
+import { restLine } from "@/app/campaigns/[campaignId]/moments-logic";
 import { Share2 } from "lucide-react";
 import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
@@ -51,6 +52,7 @@ export function LevelUpMoment({ sheet, level, onDone }: { sheet: CharacterSheet;
     return () => window.clearTimeout(timer);
   }, [onDone, still]);
   useEscapeToSkip(true, onDone);
+  const t = useT();
 
   return (
     <div className="moment-stage" data-still={still || undefined}>
@@ -64,31 +66,23 @@ export function LevelUpMoment({ sheet, level, onDone }: { sheet: CharacterSheet;
       </div>
       <div role="status">
         <p className="moment-kicker">
-          <GameIcon icon={{ kind: "glyph", key: "rest-level-up" }} size="size-7" /> Level up
+          <GameIcon icon={{ kind: "glyph", key: "rest-level-up" }} size="size-7" /> {t("Level up")}
         </p>
         <p className="gold-title moment-title">
-          {sheet.name} reaches level {level}
+          {t("{name} reaches level {level}", { name: sheet.name, level })}
         </p>
       </div>
       <button ref={dismiss} type="button" className="moment-dismiss" onClick={onDone}>
-        Dismiss
+        {t("Dismiss")}
       </button>
     </div>
   );
 }
 
 const REST_MS = 7000;
-
-function restLine(entry: AuditEntry, sheet: CharacterSheet | undefined): string {
-  if (entry.kind === "rest_long") {
-    return "fully restored";
-  }
-  const hp = typeof entry.delta.currentHp === "number" ? entry.delta.currentHp : null;
-  if (hp !== null && sheet) {
-    return `${hp}/${effectiveMaxHp(sheet)} hit points`;
-  }
-  return entry.reason || "rested";
-}
+// The moment's title: "A long rest" is also a recharge choice in the
+// workshop (FeatureUsesFields.tsx), worded otherwise in some languages.
+const REST_TITLE = "table.moment.rest";
 
 // Watches the audit log for a rest the engine just recorded and gathers the
 // party around the fire: a medallion each, and what the rest gave them, which
@@ -110,6 +104,8 @@ export function RestMoment({ auditLog, sheets }: { auditLog: AuditEntry[]; sheet
   }, [fresh.length, stamp]);
   const skipRest = useCallback(() => setSeen(stamp), [stamp]);
   useEscapeToSkip(fresh.length > 0, skipRest);
+  const t = useT();
+  const locale = useLocale();
 
   if (!fresh.length) {
     return null;
@@ -122,7 +118,7 @@ export function RestMoment({ auditLog, sheets }: { auditLog: AuditEntry[]; sheet
     <div className="moment-stage" role="status" onClick={() => setSeen(stamp)}>
       <p className="moment-kicker">
         <GameIcon icon={{ kind: "glyph", key: long ? "rest-long" : "rest-short" }} size="size-7" />
-        {long ? "A long rest" : "A short rest"}
+        {long ? t("A long rest", { context: REST_TITLE }) : t("A short rest", { context: REST_TITLE })}
       </p>
       <div className="moment-rest">
         <FxSprite sheetId="loop-campfire" loop className="moment-rest-fire" />
@@ -137,12 +133,12 @@ export function RestMoment({ auditLog, sheets }: { auditLog: AuditEntry[]; sheet
                 <Face sheet={sheet} />
               </PortraitMedallion>
               <span className="font-display text-sm text-amber-50">{sheet.name}</span>
-              <span className="text-[11px] text-amber-200/80">{entry ? restLine(entry, sheet) : ""}</span>
+              <span className="text-[11px] text-amber-200/80">{entry ? restLine(entry, sheet, t, (reason) => translateAuditReason(t, locale, reason)) : ""}</span>
             </li>
           );
         })}
       </ul>
-      <p className="mt-4 text-[11px] text-stone-400">Select anywhere, or press Esc, to return to the table</p>
+      <p className="mt-4 text-[11px] text-stone-400">{t("Select anywhere, or press Esc, to return to the table")}</p>
     </div>
   );
 }

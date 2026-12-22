@@ -1081,7 +1081,7 @@ await test("a zone that shakes: the save against the quake, the save to keep a s
     const on = fall.characterId ? asSheet(aria) : asEnemy(goblin);
     assert.deepEqual(fall.parts, { thrown: { say: "fall_fissure", at: 10, dice: "1d6", type: "bludgeoning" }, targets: [on], aim: "on", worded: THROWN_WORDS_VERSION });
     assert.equal(rollSentence({ parts: fall.parts }), fall.detail);
-    assert.equal(rollCardLabel(fr, fall, fall.characterId ? aria.name : undefined), `La chute · Dégâts (10 pieds dans une fissure, 1d6 contondant sur ${on.name})`);
+    assert.equal(rollCardLabel(fr, fall, fall.characterId ? aria.name : undefined), `La chute · Dégâts (3 m dans une fissure, 1d6 contondant sur ${on.name})`);
   }
 });
 

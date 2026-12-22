@@ -135,4 +135,21 @@ test("a model call at any creature the card shared its casting with answers it",
   assert.equal(callMismatch(ray, { name: "pc_attack", args: { characterId: "s1", attacks: [{ targetEnemyId: "g2", spell: "Fire Bolt" }] }, result: { ok: true } }), "spell");
 });
 
+
+// Issue #1499: a spell's mechanics note (Bless: "Up to three creatures, ...")
+// went onto the card past t(), so no catalog could ever carry it. No catalog
+// line yet: the note reads in English until a translation pass, but it is
+// asked for.
+test("a card asks the translator for the player's part of a spell's mechanics note", () => {
+  const asked = [];
+  const t = (key, vars) => {
+    asked.push(key);
+    return key.replace(/\{(\w+)\}/g, (_, name) => String(vars?.[name] ?? ""));
+  };
+  const bless = deriveHand(sheet(), FRESH_TURN, {}, t, "fr").find((entry) => entry.name === "Bless");
+  const note = asked.find((key) => key.startsWith("Up to three creatures"));
+  assert.ok(note, asked.join(" | "));
+  assert.ok(JSON.stringify(bless).includes(note), "the card carries what the translator gave back");
+});
+
 console.log(`hand-shares: ${passed} tests passed`);

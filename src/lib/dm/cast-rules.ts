@@ -9,6 +9,7 @@
 // Pure: the sheet, the spell's facts and the turn budget come in as values,
 // so scripts/test-cast-rules.mjs walks every branch without a database.
 
+import { heldActionNamed, type ActionHolder } from "@/lib/srd/workshop-actions";
 import { resourceName } from "@/lib/srd/class-resources";
 import type { SubclassExtras } from "@/lib/srd/subclass-tables";
 import { castsWithHandsFull } from "@/lib/srd/feat-combat";
@@ -103,6 +104,11 @@ export function spellHeldProblem(
   // The table's workshop and pack subclasses, for their always-prepared lists.
   options: { ritual?: boolean; extras?: SubclassExtras } = {},
 ): ToolError | null {
+  // A workshop feature's action the sheet holds is its own to play, with no
+  // Spellcasting feature or list (src/lib/srd/workshop-actions.ts).
+  if (heldActionNamed(sheet as ActionHolder, spell)) {
+    return null;
+  }
   const casting = sheet.spellcasting;
   const names = namesOf(spell, facts);
   if (!casting) {

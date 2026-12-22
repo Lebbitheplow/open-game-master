@@ -172,6 +172,28 @@ const leaveA = subscribe(campaign.id, () => {}, alice.id);
 const leaveB = subscribe(campaign.id, () => {}, bob.id);
 
 try {
+  // Play test 2026-12-20: the opening turn timed out (504) and wrote only its
+  // halted notice; every post after the first was held for a window that
+  // needs a narration to open, so none of them ever woke the GM.
+  await test("before any narration, a post after a halted first turn is answered, not held for ever", () => {
+    const lone = createCampaign(alice.id, { title: "Halted opening", description: "", theme: "", difficulty: "normal", startingLevel: 1, maxPlayers: 4 });
+    db.prepare(`INSERT INTO character_sheets (id, campaign_id, user_id, name, race, class, abilities_json, max_hp, current_hp, ac, hit_dice_json, proficiencies_json, created_at, updated_at)
+      VALUES ('halted-sheet', ?, ?, 'Arden', 'human', 'fighter', '{}', 10, 10, 12, '{}', '{}', ?, ?)`).run(lone.id, alice.id, nowIso(), nowIso());
+    setCampaignStatus(lone.id, "active");
+    updateGameSettings(lone.id, { waitForTable: true, waitForTableSeconds: 120 });
+    const leave = subscribe(lone.id, () => {}, alice.id);
+    try {
+      const say = (content) => insertCampaignMessage({ campaignId: lone.id, seq: allocateSeq(lone.id), authorType: "player", userId: alice.id, characterId: "halted-sheet", content });
+      say("I look around.");
+      tableWaitTurnStarted(lone.id, db.prepare(`SELECT next_seq - 1 AS seq FROM campaigns WHERE id = ?`).get(lone.id).seq);
+      insertCampaignMessage({ campaignId: lone.id, seq: allocateSeq(lone.id), authorType: "system", content: "The GM ran into a problem: Backend request failed (504)." });
+      say("I walk to the edge of the wood.");
+      assert.equal(settleTableWait(lone.id), true, "the lone player's post after the halted opening woke nothing");
+    } finally {
+      leave();
+    }
+  });
+
   await test("with the setting off nothing waits and a pass is refused", () => {
     updateGameSettings(campaign.id, { waitForTable: false });
     narrate();

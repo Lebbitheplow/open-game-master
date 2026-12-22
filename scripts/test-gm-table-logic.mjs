@@ -252,6 +252,20 @@ test("the TV shows the table's view of a GM's encounter: no hidden creature, no 
   assert.deepEqual(tableTokens([{ id: "a", hidden: true }, { id: "b", hidden: false }]).map((token) => token.id), ["b"]);
 });
 
+// Issue 1544: the roster counted everyone alive as standing, and a creature
+// knocked out is alive at 0 hit points, so two senseless raiders read
+// "2 of 2 standing".
+test("a mob's standing count leaves out the knocked out as well as the dead and fled", () => {
+  const { enemyStanding } = tracker;
+  const count = (members) => members.filter(enemyStanding).length;
+  const up = { status: "alive" };
+  const out = { status: "alive", knockedOut: true };
+  assert.equal(count([out, out]), 0, "two knocked out: none standing");
+  assert.equal(count([up, out]), 1, "one up, one knocked out");
+  assert.equal(count([up, { status: "dead" }, { status: "fled" }, out]), 1);
+  assert.equal(count([up, up]), 2);
+});
+
 if (failed) {
   console.log(`${failed} failed`);
   process.exit(1);

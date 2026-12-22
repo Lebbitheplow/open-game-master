@@ -1,0 +1,7 @@
+Ring of Quiet Steps
+Type: Ring
+Rarity: Uncommon
+Attunement: Yes
+Cost: 400 gp
+Weight: 0 lb.
+While wearing this ring you leave no footprints on soft ground, and you have a +1 bonus to AC.

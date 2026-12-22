@@ -15,6 +15,8 @@ import {
 import { latestEventOfType, publishPersisted, publishWithSeq } from "@/lib/events";
 import { translate } from "@/lib/messages-logic";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { getSessionRecap, queueSessionRecapWrite } from "@/lib/dm/session-recap";
+import { partyIsEmpty, previouslyFromRecap } from "@/lib/dm/session-recap-logic";
 
 // Between sessions (src/lib/dm/session-hold-logic.ts has the rules). The DM
 // queue is held at its gate under its own reason, beside a break or a
@@ -70,15 +72,29 @@ function chronicleT(campaignId: string): (key: string, vars?: Record<string, str
 // Ending an ended session changes nothing: the first end stands, with its
 // name and its number, so a second press or a co-GM's at the same moment
 // never counts a session twice.
-export function endSession(campaignId: string, by: { id: string; username: string }): { hold: SessionHold; already: boolean } {
+// A session played elsewhere and brought in (src/lib/session-upload) ends
+// at the time it really ended, and says where it came from, so whatever
+// reads session_ended (the recap, the sessions list) treats it as any other.
+export type SessionEndExtra = { at?: number; source?: "upload"; uploadId?: string; attendees?: string[] };
+
+export function endSession(
+  campaignId: string,
+  by: { id: string; username: string },
+  extra: SessionEndExtra = {},
+): { hold: SessionHold; already: boolean } {
   const current = sessionHoldOn(campaignId);
   if (current) {
     return { hold: current, already: true };
   }
-  const hold: SessionHold = { at: Date.now(), userId: by.id, name: by.username, number: sessionsEnded(campaignId) + 1 };
+  const { at = Date.now(), ...origin } = extra;
+  const hold: SessionHold = { at, userId: by.id, name: by.username, number: sessionsEnded(campaignId) + 1 };
   pauseDmQueue(campaignId, SESSION_REASON);
-  publishPersisted(campaignId, "session_ended", hold);
+  publishPersisted(campaignId, "session_ended", { ...hold, ...origin });
   chronicleLine(campaignId, sessionEndedLineT(chronicleT(campaignId), hold.number));
+  // The session's recap is written now, in the background, for every way a
+  // session ends (End the session, or a session played elsewhere and added
+  // afterwards), so the table finds it waiting rather than asking for it.
+  queueSessionRecapWrite(campaignId, hold.number);
   return { hold, already: false };
 }
 
@@ -86,20 +102,36 @@ export function endSession(campaignId: string, by: { id: string; username: strin
 // "Previously, on..." goes first on the queue, ahead of any turn that was
 // waiting at the gate, so the table reads where it stands before the story
 // moves. Null when no session was ended.
-export function startSession(campaignId: string, by: { id: string; username: string }): { number: number } | null {
+// A session brought in from elsewhere starts at the time it was played and
+// opens with no "Previously, on...": nobody is at the table to read it, and
+// the upload's own story follows at once.
+export type SessionStartOptions = { at?: number; source?: "upload"; uploadId?: string; recap?: boolean };
+
+export function startSession(
+  campaignId: string,
+  by: { id: string; username: string },
+  options: SessionStartOptions = {},
+): { number: number } | null {
   const current = sessionHoldOn(campaignId);
   if (!current) {
     return null;
   }
   const number = current.number + 1;
   resumeDmQueue(campaignId, SESSION_REASON);
-  publishPersisted(campaignId, "session_started", { at: Date.now(), userId: by.id, name: by.username, number });
+  const { recap = true, at = Date.now(), ...origin } = options;
+  publishPersisted(campaignId, "session_started", { at, userId: by.id, name: by.username, number, ...origin });
   const seq = chronicleLine(campaignId, sessionStartedLineT(chronicleT(campaignId), number));
   // The claim is the actions route's own, so the first action after the
   // start does not ask for a second recap of the same gap.
-  if (recapOnStart(current.at, Date.now()) && claimRecap(campaignId, seq)) {
+  if (recap && recapOnStart(current.at, Date.now()) && claimRecap(campaignId, seq)) {
     const span = lastSessionSpan(campaignId, current.number);
-    enqueueDmJobFirst(campaignId, () => runResumeRecap(campaignId, span ?? undefined));
+    // The session's stored recap says where the party left off in the words
+    // the table already read, at no cost; the model writes one only for a
+    // session with none (one ended before recaps were kept, or still being
+    // written).
+    const stored = getSessionRecap(campaignId, current.number);
+    const previously = stored?.status === "ready" && stored.party && !partyIsEmpty(stored.party) ? previouslyFromRecap(stored.party) : "";
+    enqueueDmJobFirst(campaignId, () => runResumeRecap(campaignId, span ?? undefined, previously || undefined));
   }
   return { number };
 }
@@ -139,4 +171,23 @@ export function restoreSessionHolds(): string[] {
     pauseDmQueue(campaignId, SESSION_REASON);
   }
   return held;
+}
+
+// The number the next session to end will carry.
+export function nextSessionNumber(campaignId: string): number {
+  return sessionsEnded(campaignId) + 1;
+}
+
+// Whether the session open now has had any play in it: a line from the
+// storyteller or a player since it began (or since the campaign began, for
+// the first). A session brought in from elsewhere while one is open and
+// played ends that one first; an empty open session is the one it fills.
+export function openSessionHasPlay(campaignId: string): boolean {
+  const started = getDatabase()
+    .prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type IN ('session_started', 'session_ended')`)
+    .get(campaignId) as { seq: number | null };
+  const row = getDatabase()
+    .prepare(`SELECT COUNT(*) AS n FROM campaign_messages WHERE campaign_id = ? AND seq > ? AND author_type IN ('dm', 'player')`)
+    .get(campaignId, started.seq ?? 0) as { n: number };
+  return row.n > 0;
 }

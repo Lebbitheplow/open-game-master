@@ -1,7 +1,7 @@
 import { keepPartyFields } from "@/lib/worldforge/party-atlas";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { createNpcFromDraft, deleteNpc, getNpcById, listNpcs, renameNpc, setNpcPlace, setNpcPortrait, updateNpcFromDraft } from "@/lib/db/npcs";
-import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout } from "@/lib/db/locations";
+import { getLocation, getLocationByName, insertKnownLocation, listLocations, renameLocation, setLocationLayout, setLocationParent } from "@/lib/db/locations";
 import { deleteFaction, getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
 import { deleteLoreEntry, getLoreEntry, insertLoreEntry, listLoreEntries, updateLoreEntry } from "@/lib/db/lore";
 import { draftFrom, normalizeNpcDraft } from "@/lib/npcs/forge";
@@ -30,12 +30,13 @@ import {
   type WorldDoc,
   type WorldType,
 } from "@/lib/worldforge/model";
-import { playAdapters, playLink, type PlayAdapter, type PlayField } from "@/lib/worldforge/play-fields";
+import { PLACE_FIELDS, playAdapters, playLink, type PlayAdapter, type PlayField } from "@/lib/worldforge/play-fields";
 import { editableOf, mergeAgainst, type Editable, type EntryConflict } from "@/lib/worldforge/entry-merge";
 import { keptAfterWrite, keptList, patchFor, type KeptEntity, type KeptImport } from "@/lib/worldforge/import-kept";
 import { originKey } from "@/lib/worldforge/import-merge";
 import { entriesBoundTo, resolveBinding, type BoundRecord } from "@/lib/db/world-bindings";
 import { byName, textKey } from "@/lib/language/text-logic";
+import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 
 // The workshop's WorldForge: one document beside the records it describes
 // (src/lib/worldforge/model.ts says why). Everything that writes a record
@@ -59,12 +60,16 @@ export type WorldEntity = {
   // What the table plays with, shown beside the article and edited in the
   // record's own tool.
   table: Record<string, string | number | boolean>;
+  // A place's realm (issue 1352): "" for the home realm. Places only, so the
+  // entry can say where it lies and offer to move it (issue 1536).
+  realmId?: string;
   // The playable records the entry links to, resolved for this table
   // (src/lib/db/world-bindings.ts). Empty for an entry with no links.
   bound: BoundRecord[];
-  // A Cast member's faction and home as play reads them, beside the World
-  // links that speak to them (src/lib/worldforge/play-fields.ts). Empty for
-  // every other shelf, and for a Cast member no such link starts at.
+  // A Cast member's faction and home as play reads them, and the bigger
+  // place a place is part of, beside the World links that speak to them
+  // (src/lib/worldforge/play-fields.ts). Empty for every other shelf, and
+  // for an entry no such link starts at.
   inPlay: PlayAdapter[];
   // What a reimport kept as this campaign has it, with the import's version
   // beside it (src/lib/worldforge/import-kept.ts). The DM's, like the hidden
@@ -102,7 +107,11 @@ export function saveWorldDoc(campaignId: string, doc: WorldDoc) {
 // stored one. `moveFolder` re-homes the entries of a deleted folder.
 export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>): { doc: WorldDoc; conflicts: string[]; before: WorldDoc } {
   const before = getWorldDoc(campaignId);
-  let doc = getWorldDoc(campaignId);
+  // The editor saw secrets worked out in play as known (withPlayLearned), so
+  // its row operations are read against that same view, and the marks of
+  // play are settled again before the document is kept.
+  const inPlay = playLearnedSecrets(campaignId, before);
+  let doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
   let conflicts: string[] = [];
   if (patch.ops && typeof patch.ops === "object" && !Array.isArray(patch.ops)) {
     const applied = applyRowOps(doc, patch.ops as DocOps);
@@ -126,6 +135,7 @@ export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>
   // reviewed step (src/lib/db/party-atlas.ts); a save may still hide one.
   doc = keepPartyFields(before, doc);
   moveFiledLore(campaignId, before, doc);
+  doc = settlePlayLearned(campaignId, doc, inPlay);
   saveWorldDoc(campaignId, doc);
   return { doc, conflicts, before };
 }
@@ -149,6 +159,71 @@ function moveFiledLore(campaignId: string, before: WorldDoc, doc: WorldDoc) {
   }
 }
 
+// ---- secrets worked out in play ----
+
+// A secret is also a revelation the Secrets and clues panel hangs clues on
+// (src/lib/db/story-clues.ts listRevelations), so the storyteller and the GM
+// can mark one worked out at the table. That mark is kept where every other
+// mark of play is, in story_learned, because a reverted turn and a rewound
+// chapter take that table back and never this document (src/lib/db/
+// turn-journal.ts lists world_forge as the editor's own). So "the party
+// knows" is the secret's own switch or a mark of play, and every reader that
+// goes through worldView sees the two as one.
+
+// The secrets whose only "known" is a mark of play: the switch is off in the
+// document and story_learned holds their id.
+function playLearnedSecrets(campaignId: string, doc: WorldDoc): Set<string> {
+  const off = doc.secrets.filter((secret) => !secret.partyKnows);
+  if (!off.length) return new Set();
+  const rows = getDatabase().prepare(`SELECT revelation_id FROM story_learned WHERE campaign_id = ?`).all(campaignId) as Array<{ revelation_id: string }>;
+  const marked = new Set(rows.map((row) => row.revelation_id));
+  return new Set(off.filter((secret) => marked.has(secret.id)).map((secret) => secret.id));
+}
+
+// The document as its readers see it: a secret worked out in play reads as
+// one the party knows. Never saved as such (settlePlayLearned), so a rewind
+// that takes the mark back takes the knowing back with it.
+export function withPlayLearned(campaignId: string, doc: WorldDoc): WorldDoc {
+  const inPlay = playLearnedSecrets(campaignId, doc);
+  if (!inPlay.size) return doc;
+  return { ...doc, secrets: doc.secrets.map((secret) => (inPlay.has(secret.id) ? { ...secret, partyKnows: true } : secret)) };
+}
+
+// After an edit read against that view: a secret still known keeps its mark
+// of play and its switch stays off in the document; one the editor switched
+// off loses the mark, which is how "The party does not know" is said of a
+// secret the table marked.
+function settlePlayLearned(campaignId: string, doc: WorldDoc, inPlay: ReadonlySet<string>): WorldDoc {
+  if (!inPlay.size) return doc;
+  const forget = getDatabase().prepare(`DELETE FROM story_learned WHERE campaign_id = ? AND revelation_id = ?`);
+  return {
+    ...doc,
+    secrets: doc.secrets.map((secret) => {
+      if (!inPlay.has(secret.id)) return secret;
+      if (secret.partyKnows) return { ...secret, partyKnows: false };
+      forget.run(campaignId, secret.id);
+      return secret;
+    }),
+  };
+}
+
+// The Secrets and clues panel's "Worked out" tick taken off a secret: the
+// switch goes off with it, so the two never disagree. The mark of play is
+// the panel's own to delete (src/lib/db/story-clues.ts).
+export function forgetWorldSecret(campaignId: string, secretId: string): void {
+  if (!hasWorldDoc(campaignId)) return;
+  const doc = getWorldDoc(campaignId);
+  if (!doc.secrets.some((secret) => secret.id === secretId && secret.partyKnows)) return;
+  saveWorldDoc(campaignId, { ...doc, secrets: doc.secrets.map((secret) => (secret.id === secretId ? { ...secret, partyKnows: false } : secret)) });
+}
+
+// When the document was last kept: the latest a secret switched to known
+// there can have become known.
+export function worldDocSavedAt(campaignId: string): string | null {
+  const row = getDatabase().prepare(`SELECT updated_at FROM world_forge WHERE campaign_id = ?`).get(campaignId) as { updated_at: string } | undefined;
+  return row?.updated_at ?? null;
+}
+
 // ---- the records, as entries ----
 
 // A lore entry's overlay with the type it files under for its row's
@@ -165,7 +240,18 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   const places = listLocations(campaignId);
   const out: Array<Omit<WorldEntity, "bound" | "inPlay" | "kept">> = [];
   // What play holds for each Cast member, as records where it can.
-  const held = new Map<string, Record<PlayField, { ref: string; name: string } | null>>();
+  const held = new Map<string, Partial<Record<PlayField, { ref: string; name: string } | null>>>();
+  const placeByName = new Map(places.map((place) => [textKey(place.name), place]));
+  // The places filed under each place, found once: asking every place for
+  // its parts by reading the whole list was a place squared in a big world.
+  const partsOf = new Map<string, string[]>();
+  for (const place of places) {
+    if (!place.parentName) continue;
+    const key = textKey(place.parentName);
+    const list = partsOf.get(key);
+    if (list) list.push(place.name);
+    else partsOf.set(key, [place.name]);
+  }
   for (const npc of listNpcs(campaignId)) {
     const ref = refOf("npc", npc.id);
     const own = entry(ref);
@@ -183,16 +269,37 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     const ref = refOf("location", place.id);
     const own = entry(ref);
     out.push({
-      ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: own.aliases, tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
-      table: { visited: place.visited, here: place.isCurrent, connections: place.connections.join(", ") },
+      ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: placeAliases(place, own), tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
+      // The region map's "Part of" (the place's own column) and the places
+      // filed under this one, so nesting set on the map reads on the entry.
+      table: {
+        visited: place.visited,
+        here: place.isCurrent,
+        connections: place.connections.join(", "),
+        ...(place.hidden ? { hidden: true } : {}),
+        partOf: place.parentName ?? "",
+        parts: (partsOf.get(textKey(place.name)) ?? []).join(", "),
+      },
+      realmId: place.realmId ?? "",
     });
+    const parent = place.parentName ? placeByName.get(textKey(place.parentName)) : undefined;
+    held.set(ref, { parent: place.parentName ? { ref: parent ? refOf("location", parent.id) : "", name: parent?.name ?? place.parentName } : null });
   }
   for (const faction of listFactions(campaignId)) {
     const ref = refOf("faction", faction.id);
     const own = entry(ref);
     out.push({
       ref, shelf: "faction", id: faction.id, name: faction.name, tagline: faction.blurb, text: "", aliases: own.aliases, tags: faction.tags, portrait: faction.portraitPath, entry: own, createdAt: faction.createdAt,
-      table: { attitude: faction.attitude, power: faction.power, goal: faction.goal },
+      // A god (a faction of kind "deity", src/lib/dm/faction-ranks-logic.ts)
+      // and the ranks either keeps are edited in Factions; the entry says
+      // they are there, so the world's own page of a god reads as one.
+      table: {
+        attitude: faction.attitude,
+        power: faction.power,
+        goal: faction.goal,
+        ...(faction.kind === "deity" ? { god: true } : {}),
+        ...(faction.ranks.length ? { ranks: faction.ranks.map((rank) => rank.name).join(", ") } : {}),
+      },
     });
   }
   for (const lore of listLoreEntries(campaignId)) {
@@ -216,10 +323,26 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     .map((entity) => ({
       ...entity,
       bound: entity.entry.bindings.map((binding) => resolveBinding(campaignId, binding)),
-      inPlay: entity.shelf === "npc" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names) : [],
+      inPlay:
+        entity.shelf === "npc" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names)
+        : entity.shelf === "location" ? playAdapters({ links: linksFrom.get(entity.ref) ?? [] }, entity.ref, held.get(entity.ref)!, names, PLACE_FIELDS)
+        : [],
       kept: keptList(doc, entity, doc.origins?.[originKey("entries", entity.ref)], (binding) => resolveBinding(campaignId, binding).name || "a record no longer here"),
     }))
     .sort(byName);
+}
+
+// A place's other names, as one list. Its row keeps the names the table
+// finds it by (getLocationByName; "Rename everywhere" leaves the old name
+// there), and its entry kept the ones typed in the wiki before the row had a
+// column. Both are shown, and a save here writes the list to the row
+// (writeRecord), so the wiki and the table go by the same names.
+function placeAliases(place: { name: string; aliases: string[] }, entry: Entry): string[] {
+  const seen = new Set([textKey(place.name)]);
+  return [...place.aliases, ...entry.aliases].filter((alias) => {
+    const key = textKey(alias);
+    return key && !seen.has(key) && Boolean(seen.add(key));
+  });
 }
 
 // One entry's own values, read from its record alone the way worldEntities
@@ -248,7 +371,7 @@ function keptEntity(campaignId: string, doc: WorldDoc, ref: string): KeptEntity 
 // The document with whatever points at a deleted record dropped, and the
 // records it describes.
 export function worldView(campaignId: string): { doc: WorldDoc; entities: WorldEntity[] } {
-  const doc = getWorldDoc(campaignId);
+  const doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
   const entities = worldEntities(campaignId, doc);
   // Where imported rows came from is the server's to merge with, not the
   // editor's to carry.
@@ -354,6 +477,14 @@ export function writeRecord(campaignId: string, ref: string, patch: EntityPatch,
   } else if (shelf === "location") {
     if (name && !renameLocation(campaignId, id, name)) return { error: `There is already a place called ${name}.`, status: 409 };
     if (patch.text !== undefined) setLocationLayout(id, clean(patch.text, 2_000) ?? "");
+    if (aliases) {
+      // Never a name another place already answers to: the table finds a
+      // place by its names, and two places must not share one.
+      const others = new Set(listLocations(campaignId).filter((place) => place.id !== id).flatMap((place) => [place.name, ...place.aliases]).map(textKey));
+      const own = textKey(getLocation(id)?.name ?? "");
+      const kept = aliases.filter((alias) => textKey(alias) !== own && !others.has(textKey(alias)));
+      getDatabase().prepare(`UPDATE locations SET aliases_json = ? WHERE id = ? AND campaign_id = ?`).run(JSON.stringify(kept), id, campaignId);
+    }
   } else if (shelf === "faction") {
     updateFaction(id, {
       ...(name ? { name } : {}),
@@ -473,6 +604,22 @@ export function createWorldEntity(campaignId: string, sent: { typeId?: unknown; 
 // `truth`. The link and the rest of the record are left as they are.
 export function applyPlayLink(campaignId: string, ref: string, field: PlayField, linkId: string, truth: boolean): EntityResult {
   const parsed = parseRef(ref);
+  // A place's "located in" link becomes the bigger place it is part of, by
+  // the same step and the same checks as the region map's "Part of"
+  // (setLocationParent: another place of this realm, never one of its own
+  // parts).
+  if (field === "parent") {
+    const place = parsed?.shelf === "location" ? getLocation(parsed.id) : null;
+    if (!place || place.campaignId !== campaignId) return { error: "Only a place is part of a bigger place.", status: 404 };
+    const doc = getWorldDoc(campaignId);
+    const chosen = playLink(doc, ref, field, linkId, truth);
+    if ("error" in chosen) return { error: chosen.error, status: 400 };
+    const bigger = getLocation(parseRef(chosen.link.to)!.id);
+    if (!bigger || bigger.campaignId !== campaignId) return { error: "That place is not in this world any more.", status: 404 };
+    const filed = setLocationParent(campaignId, place.id, bigger.name);
+    if ("error" in filed) return { error: filed.error, status: 400 };
+    return entityOf(campaignId, doc, ref);
+  }
   const npc = parsed?.shelf === "npc" ? getNpcById(parsed.id) : null;
   if (!npc || npc.campaignId !== campaignId) return { error: "Only a Cast member has a faction and a home in play.", status: 404 };
   const doc = getWorldDoc(campaignId);
@@ -572,6 +719,10 @@ function writeEntity(campaignId: string, doc: WorldDoc, ref: string, patch: Enti
   const origin = doc.origins?.[originKey("entries", ref)];
   const before = origin?.kept ? keptEntity(campaignId, doc, ref) : undefined;
   const lore = patch.typeId ? doc.types.find((type) => type.id === patch.typeId && type.shelf === "lore") : undefined;
+  // The entry as the editor last saved it, for "Earlier versions"
+  // (src/lib/db/record-versions.ts), read before the record is written.
+  const was = worldEntities(campaignId, doc).find((entity) => entity.ref === ref);
+  const wasSavedAt = recordSavedAt(ref);
   const failed = writeRecord(campaignId, ref, patch, lore);
   if (failed) return failed;
   doc.entries[ref] = nextEntry(doc, ref, patch);
@@ -583,7 +734,22 @@ function writeEntity(campaignId: string, doc: WorldDoc, ref: string, patch: Enti
     else delete origin.kept;
   }
   saveWorldDoc(campaignId, doc);
-  return entityOf(campaignId, doc, ref);
+  const result = entityOf(campaignId, doc, ref);
+  const now = "entity" in result ? result.entity : undefined;
+  if (was && now) {
+    keepRecordVersion("world", campaignId, ref, { name: was.name, data: editableOf(doc, was), savedAt: wasSavedAt }, { name: now.name, data: editableOf(doc, now) });
+  }
+  return result;
+}
+
+// When the record behind an entry was last saved: the time an earlier
+// version is listed under.
+function recordSavedAt(ref: string): string | undefined {
+  const parsed = parseRef(ref);
+  if (!parsed) return undefined;
+  const table = { npc: "npcs", location: "locations", faction: "factions", lore: "lore_entries" }[parsed.shelf];
+  const row = getDatabase().prepare(`SELECT updated_at FROM ${table} WHERE id = ?`).get(parsed.id) as { updated_at?: string } | undefined;
+  return row?.updated_at;
 }
 
 // The author's choice on a value a reimport kept (import-kept.ts): "use"
@@ -625,7 +791,32 @@ export function deleteWorldEntity(campaignId: string, ref: string): boolean {
   const doc = getWorldDoc(campaignId);
   const live = new Set(worldEntities(campaignId, doc).map((entity) => entity.ref));
   saveWorldDoc(campaignId, pruneDoc(doc, live));
+  forgetRecordVersions("world", campaignId, ref);
   return true;
+}
+
+// The other names a lore entry is found by (src/lib/dm/lore-keys-logic.ts),
+// written from the Lore panel. WorldForge keeps a lore entry's aliases on
+// its entry, so the wiki and the Lore panel edit one list. A campaign with
+// no WorldForge yet gets one only when there is a name to keep.
+export function setLoreAliases(campaignId: string, loreId: string, aliases: string[]): void {
+  const ref = refOf("lore", loreId);
+  const doc = getWorldDoc(campaignId);
+  if (!doc.entries[ref] && !aliases.length) return;
+  doc.entries[ref] = nextEntry(doc, ref, { aliases });
+  saveWorldDoc(campaignId, doc);
+}
+
+// Each lore entry's aliases by its id, for the Lore panel and the turn's
+// keys. Empty for a campaign with no WorldForge.
+export function loreAliasesOf(campaignId: string, doc?: WorldDoc): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  if (!doc && !hasWorldDoc(campaignId)) return out;
+  for (const [ref, entry] of Object.entries((doc ?? getWorldDoc(campaignId)).entries)) {
+    const parsed = parseRef(ref);
+    if (parsed?.shelf === "lore" && entry.aliases.length) out.set(parsed.id, entry.aliases);
+  }
+  return out;
 }
 
 // How many things the workshop's WorldForge holds beyond its records, for

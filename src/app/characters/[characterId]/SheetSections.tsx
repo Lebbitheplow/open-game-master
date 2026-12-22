@@ -103,7 +103,7 @@ export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; l
               {
                 glyph: "rest-speed",
                 label: t("Speed"),
-                value: `${speedFor(sheet)} ft`,
+                value: t("{speed} ft", { speed: speedFor(sheet) }),
                 title: speedFor(sheet) === sheet.speed ? t("Their walking speed.", { context: "characters.sheet.speedTitle" }) : t("Base {speed} ft, changed by what they wear and their features.", { speed: sheet.speed }),
               },
               { glyph: "coin-gp", label: t("Coin"), value: formatPrice(purseCopper(sheet), " ", locale) },

@@ -14,8 +14,13 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { tableAuthors } from "@/lib/db/homebrew";
 
 export function spellAuthorsFor(
-  campaign: Pick<Campaign, "ownerUserId" | "dmUserId" | "assistantDmUserId">,
+  campaign: Pick<Campaign, "ownerUserId" | "dmUserId" | "assistantDmUserId"> & Partial<Pick<Campaign, "id" | "kind">>,
 ): string[] {
+  // A test fight's table plays the shelf of the workshop it tests, whoever
+  // opened it (tableAuthors says how).
+  if (campaign.kind === "playtest" && campaign.id) {
+    return tableAuthors(campaign.id);
+  }
   return [
     ...new Set(
       [campaign.ownerUserId, campaign.dmUserId, campaign.assistantDmUserId].filter(

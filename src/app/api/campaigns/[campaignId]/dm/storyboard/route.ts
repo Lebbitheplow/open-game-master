@@ -4,6 +4,7 @@ import { beatOrigins, insertBeat, listBeats } from "@/lib/db/workshop-beats";
 import { chaptersOf, commonChoices, storyboardInventory } from "@/lib/db/workshop-common";
 import { boardGraph, brokenLinks, checkBeat, linksWithin, suggestTopics } from "@/lib/workshop/board";
 import { compileBoard, summarizeCompile } from "@/lib/workshop/board-compile";
+import { listRevelations, listStoryClues } from "@/lib/db/story-clues";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -33,7 +34,8 @@ export async function GET(
   }
   const beats = listBeats(campaignId);
   const { inventory, common } = storyboardInventory(context.campaign);
-  const compiled = compileBoard(beats);
+  const clues = listStoryClues(campaignId);
+  const compiled = compileBoard(beats, clues, new Set(listRevelations(campaignId).map((revelation) => revelation.id)));
   // Links a card holds that no longer resolve, by card, so the board can
   // say "missing" instead of drawing a card with nothing picked.
   const broken = Object.fromEntries(
@@ -47,7 +49,7 @@ export async function GET(
     broken,
     // Where each card came from, by card; a card made here has none.
     origins: beatOrigins(campaignId),
-    suggestions: suggestTopics(beats, inventory),
+    suggestions: suggestTopics(beats, inventory, new Set(clues.map((clue) => clue.revelationId))),
     // What this board would become, computed against a campaign with no arc
     // of its own. The import screen recomputes it against the real target.
     compiled: { ...compiled, summary: summarizeCompile(compiled, false) },

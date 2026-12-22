@@ -7,6 +7,7 @@ import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, useSync
 import type { CSSProperties, Dispatch, RefObject, SetStateAction } from "react";
 import { cn } from "@/lib/cn";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { askConcentrationSwap, isConcentrationQuestion } from "@/components/concentration-prompt";
 import type { ConcentrationSwap } from "@/lib/dm/concentration-confirm-logic";
@@ -522,7 +523,8 @@ function HandInner({
     [picked, aim, defaultAim, conditions, t],
   );
 
-  const attachedRiders = picked?.intent.card === "attack" && !picked.intent.offHand ? riders : EMPTY_CARDS;
+  // A workshop action's strike takes Divine Smite as a swing does (hand-actions.ts).
+  const attachedRiders = (picked?.intent.card === "attack" && !picked.intent.offHand) || picked?.ridden ? (picked?.ridden ? riders.filter((rider) => rider.id === "rider:divine smite") : riders) : EMPTY_CARDS;
   // The options, trigger, choice and area the card carries; the board hears
   // of the raised card from here too (useHandChoices.ts).
   const { choices, resetChoices, barProps } = useHandChoices(raised, aim);
@@ -677,7 +679,7 @@ function HandInner({
   const pick = useCallback(
     (card: HandCard, native = false) => {
       if (card.disabled) {
-        say(card.disabled);
+        say(castRefusalLine(card.disabled, t, locale));
         // Not while another card is aimed: its bar keeps the place, and the
         // panel would only open unasked once that card is let go.
         if (!native && !picked) setReadId(card.id);
@@ -703,7 +705,7 @@ function HandInner({
       resetChoices();
       setPickedId((current) => (!native && current === card.id ? null : card.id));
     },
-    [say, resetChoices, picked, suggestAsking, clearSuggest, marks],
+    [say, resetChoices, picked, suggestAsking, clearSuggest, marks, t, locale],
   );
 
   // The read panel closed (its Close, or Escape): the keyboard goes back to
@@ -883,7 +885,7 @@ function HandInner({
     return { title: pickedName, boardInput: true, lines: [picked.description ?? picked.rules, ...rows.map(row => `${row.key}: ${row.value}`), ...(picked.area ? [pickHint(t, picked.area, barProps.areaPick), ...(hasPick(picked.area, barProps.areaPick) ? [describePick(picked.area, barProps.areaPick)] : [])] : []), t("Sends: {sentence}", { sentence: displaySentence }), ...(notice ? [notice] : [])], controls: [
       ...(offered.length ? [{ id: "hand-target" as const, label: t("Target"), value: aim?.id, disabled: null, options: offered.map(target => option(target.id, `${target.name}${target.note ? ` · ${target.note}` : ""}`)) }] : []),
       ...(barProps.options.length ? [{ id: "hand-option" as const, label: t("Attack options (choose to toggle)"), disabled: null, options: barProps.options.map(entry => option(entry.id, `${barProps.chosen.includes(entry.id) ? "✓ " : ""}${entry.label}`, entry.disabled ?? null)) }] : []),
-      ...(picked.intent.card === "attack" && cards.some(card => card.type === "rider") ? [{ id: "hand-rider" as const, label: t("Riders (choose to toggle)"), disabled: null, options: cards.filter(card => card.type === "rider").map(card => option(card.id, `${attachedRiders.some(rider => rider.id === card.id) ? "✓ " : ""}${cardDisplayName(card, locale)}`, card.disabled)) }] : []),
+      ...((picked.intent.card === "attack" || picked.ridden) && cards.some(card => card.type === "rider" && (!picked.ridden || card.id === "rider:divine smite")) ? [{ id: "hand-rider" as const, label: t("Riders (choose to toggle)"), disabled: null, options: cards.filter(card => card.type === "rider" && (!picked.ridden || card.id === "rider:divine smite")).map(card => option(card.id, `${attachedRiders.some(rider => rider.id === card.id) ? "✓ " : ""}${cardDisplayName(card, locale)}`, card.disabled)) }] : []),
       ...(picked.choice && !picked.summon?.mix ? [{ id: "hand-choice" as const, label: picked.choice.label, value: barProps.choice ?? picked.choice.fallback ?? picked.choice.options[0]?.value, disabled: null, options: picked.choice.options.map(entry => option(entry.value, entry.label)) }] : []),
       // A summoning card's number and each target's form (issue 685).
       ...summonBoardControls(picked, { form: barProps.choice, ...(barProps.count !== null ? { count: barProps.count } : {}), mix: barProps.mix }, t),
@@ -979,7 +981,7 @@ function HandInner({
       }
       const card = cards.find(card => card.intent.card === "basic" && card.intent.action === detail.action && card.cost === "action");
       if (!card) { say(t("That action is not available in your hand.")); return; }
-      if (card.disabled) { say(card.disabled); return; }
+      if (card.disabled) { say(castRefusalLine(card.disabled, t, locale)); return; }
       setRiderIds([]);
       resetChoices();
       setPickedId(card.id);
@@ -992,7 +994,7 @@ function HandInner({
     };
     window.addEventListener(HAND_BOARD_ACTION_EVENT, receive);
     return () => window.removeEventListener(HAND_BOARD_ACTION_EVENT, receive);
-  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t]);
+  }, [campaignId, sending, inputBlocked, blockedReason, targets, cards, signature, resetChoices, say, sheet?.id, t, locale]);
 
   useEffect(() => {
     if (!boardCommit) return;

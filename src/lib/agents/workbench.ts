@@ -15,7 +15,7 @@
 import { listAssignmentsForCharacter } from "@/lib/db/characters";
 import { WORLD_LORE_CATEGORIES, type WorldLoreCategory } from "@/lib/dm/world-lore-logic";
 import { harnessMcpUrl } from "@/lib/harness/bridge";
-import { grantSessionToken, grantUser, type AgentScope, type ConnectionGrant } from "@/lib/agents/grants";
+import { grantSessionToken, grantUser, type ConnectionGrant } from "@/lib/agents/grants";
 import type { McpToolDefinition } from "@/lib/harness/types";
 import { createHash } from "node:crypto";
 import {
@@ -37,8 +37,8 @@ import { ADJUDICATION_NAMES } from "@/lib/dm/invoke-catalog";
 import { askedNames, CATALOG_CATEGORIES, CATALOG_NAMES_MAX, catalogForAgent } from "@/lib/agents/dm-catalog-logic";
 import { tableSheetsForAgent } from "@/lib/agents/table-sheets";
 import { finishCallReceipt, releaseCallReceipt, REQUEST_ID, reserveCallReceipt } from "@/lib/agents/call-receipts";
-
-const ID = /^[A-Za-z0-9_-]{1,64}$/;
+import { ID, pick, requestIdProp, seg, without, type Args, type WorkbenchTool } from "@/lib/agents/workbench-kit";
+import { AUTHORING_TOOLS } from "@/lib/agents/authoring-tools";
 
 // An object argument declares the fields its route's zod schema reads, so a
 // connecting agent is told them and a client that converts MCP tools for a
@@ -52,69 +52,7 @@ const ID = /^[A-Za-z0-9_-]{1,64}$/;
 const ABILITY_IDS = ["str", "dex", "con", "int", "wis", "cha"];
 const OPEN_OBJECT = { type: "object", additionalProperties: true } as const;
 
-type Args = Record<string, unknown>;
-
-type ToolMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | ((args: Args) => "GET" | "POST" | "PUT" | "PATCH" | "DELETE");
-
-type WorkbenchTool = {
-  name: string;
-  scope: AgentScope;
-  description: string;
-  properties: Record<string, unknown>;
-  required?: string[];
-  // Extra body fields are passed through to the route, which validates them.
-  open?: boolean;
-  // A function here lets one tool cover related verbs (create/patch/delete).
-  method: ToolMethod;
-  path: (args: Args) => string;
-  body?: (args: Args) => unknown;
-  // Guard evaluated before the call, e.g. an explicit confirm.
-  check?: (args: Args) => string | null;
-  // Reshapes a successful answer for an agent, under the result cap
-  // (src/lib/agents/agent-results.ts). Others are only bounded.
-  shape?: (text: string, args: Args) => string;
-  // Takes a requestId: a retry under it returns the first answer instead of
-  // running the write again (src/lib/agents/call-receipts.ts).
-  receipt?: boolean;
-};
-
 const campaignIdProp = { campaignId: { type: "string", description: "The campaign's id (from odm_list_campaigns)." } };
-
-function pick(args: Args, keys: string[]): Args {
-  const out: Args = {};
-  for (const key of keys) {
-    if (args[key] !== undefined) {
-      out[key] = args[key];
-    }
-  }
-  return out;
-}
-
-function without(args: Args, keys: string[]): Args {
-  const out: Args = { ...args };
-  for (const key of keys) {
-    delete out[key];
-  }
-  return out;
-}
-
-function seg(value: unknown): string {
-  const text = String(value ?? "");
-  if (!ID.test(text)) {
-    throw new Error("That id is not valid.");
-  }
-  return encodeURIComponent(text);
-}
-
-// A connected GM agent's retry key (issue 1462), on the writes that roll,
-// change the table or post.
-const requestIdProp = {
-  requestId: {
-    type: "string",
-    maxLength: 100,
-    description: "Your own id for this call (letters, digits, _ - . :). Sent again after a lost reply, the same requestId with the same call returns the first answer and does not run it twice. A new call takes a new requestId.",
-  },
-};
 
 const needConfirm = (args: Args) => (args.confirm === true ? null : "This cannot be undone. Call again with confirm: true.");
 
@@ -788,6 +726,9 @@ export const WORKBENCH_TOOLS: WorkbenchTool[] = [
     path: (a) => `/api/campaigns/${seg(a.campaignId)}/dm/narrate`,
     body: (a) => pick(a, ["content", "speaker"]),
   },
+  // workshop authoring (src/lib/agents/authoring-tools.ts): a GM's own AI
+  // client drafting into the workshops they own, through the editors' routes
+  ...AUTHORING_TOOLS,
 ];
 
 const WHOAMI: McpToolDefinition = {
@@ -877,7 +818,7 @@ export async function workbenchCall(grant: ConnectionGrant, name: string, args: 
   ) {
     return { text: "This connection is limited to one campaign, and that character is not in it.", isError: true };
   }
-  const refusal = tool.check?.(args);
+  const refusal = tool.check?.(args) ?? tool.guard?.(grant, args);
   if (refusal) {
     return { text: refusal, isError: true, campaignId };
   }
@@ -887,7 +828,7 @@ export async function workbenchCall(grant: ConnectionGrant, name: string, args: 
   } catch (error) {
     return { text: error instanceof Error ? error.message : "Bad arguments.", isError: true, campaignId };
   }
-  let body = tool.body?.(args);
+  let body = tool.body?.(args, grant);
   let guarded = false;
   // Table talk is not acting (the opportunities never count it as an
   // answer), so an out-of-character line keeps a reservation of its own and
@@ -970,7 +911,7 @@ export async function workbenchCall(grant: ConnectionGrant, name: string, args: 
   // and keeps the fields that matter (src/lib/agents/agent-results.ts).
   text = response.ok && tool.shape ? tool.shape(text, args) : boundResultText(text);
   let result = !response.ok
-    ? { text: `HTTP ${response.status}: ${text || response.statusText}`, isError: true, campaignId }
+    ? { text: tool.refusal ? tool.refusal(response.status, text, args) : `HTTP ${response.status}: ${text || response.statusText}`, isError: true, campaignId }
     : { text: text || "{}", isError: false, campaignId };
   if (receipt) {
     // A refusal changed nothing, so the requestId is free for the corrected

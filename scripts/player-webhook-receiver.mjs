@@ -12,6 +12,7 @@ import { LockRefused, PlayerInbox, atomicJson, playerPrompt, receiverServer, sti
 import { promptSecret, saveToken, tokenStore } from "./lib/player-token-store.mjs";
 
 import { runCodexPlayerTurn, playerCodexEnvironment, playerMcpOverride } from "./lib/player-webhook-codex.mjs";
+import { claudePlayerArgs, playerClaudeEnvironment, runClaudePlayerTurn, writeClaudeMcpConfig } from "./lib/player-webhook-claude.mjs";
 
 register("./lib/register-alias.mjs", import.meta.url);
 const MODES = ["--setup", "--save-token", "--login", "--subscribe", "--listen", "--headers", "--unsubscribe"];
@@ -25,6 +26,10 @@ const config = JSON.parse(readFileSync(configPath, "utf8"));
 const directory = path.resolve(path.dirname(configPath), config.stateDirectory ?? "player-webhook-state");
 const subscriptionFile = path.join(directory, "subscription.json");
 const receiverCodexHome = path.join(directory, "codex-home");
+const receiverClaudeHome = path.join(directory, "claude-home");
+// The agent this receiver wakes: Codex unless the file says "claude".
+const agent = config.agent ?? "codex";
+const agentName = agent === "claude" ? "Claude Code" : "Codex";
 // Without an authCommand, the token lives in the operating system's store.
 const store = tokenStore(directory);
 
@@ -98,38 +103,55 @@ function checkMcpUrl() {
 // A bare name, like the receiver file's "codex", is looked up the way the
 // server finds its programs: on Windows npm installs codex.cmd, and spawn()
 // does not find that by its bare name.
-async function codexBinary() {
-  const name = config.codexBinary ?? "codex";
+async function agentBinary() {
+  const name = agent === "claude" ? config.claudeBinary ?? "claude" : config.codexBinary ?? "codex";
   if (os.platform() !== "win32" || /[\\/]/.test(name) || path.extname(name)) return name;
   const { findBinary } = await import("../src/lib/harness/discover.ts");
   return (await findBinary([name])) ?? name;
 }
 
-async function codexShim() {
+async function agentShim() {
   const { resolveWindowsShim } = await import("../src/lib/harness/discover.ts");
-  return resolveWindowsShim(await codexBinary());
+  return resolveWindowsShim(await agentBinary());
 }
 
-// Codex handles its own device sign-in in the player's terminal. No
-// credentials are read, copied from their normal profile, or logged here.
+async function agentEnvironment() {
+  if (agent !== "claude") return playerCodexEnvironment(directory);
+  const { CLAUDE_ENV } = await import("../src/lib/harness/adapters/claude.ts");
+  return playerClaudeEnvironment(directory, CLAUDE_ENV);
+}
+
+// The agent handles its own sign-in in the player's terminal: Codex by
+// device code, Claude Code with its subscription sign-in. Either goes into
+// the receiver's own profile folder. No credentials are read, copied from
+// their normal profile, or logged here.
 async function login() {
-  mkdirSync(receiverCodexHome, { recursive: true, mode: 0o700 });
-  const { command, prefix } = await codexShim();
+  mkdirSync(agent === "claude" ? receiverClaudeHome : receiverCodexHome, { recursive: true, mode: 0o700 });
+  const { command, prefix } = await agentShim();
+  const args = agent === "claude" ? ["auth", "login", "--claudeai"] : ["login", "--device-auth"];
+  const env = await agentEnvironment();
   const exitCode = await new Promise((resolve, reject) => {
-    const child = spawn(command, [...prefix, "login", "--device-auth"], {
-      env: playerCodexEnvironment(directory), stdio: "inherit", windowsHide: true,
-    });
-    child.on("error", () => reject(new Plain("Codex could not be started. Install the Codex CLI, or set codexBinary in the config to its path.")));
+    const child = spawn(command, [...prefix, ...args], { env, stdio: "inherit", windowsHide: true });
+    child.on("error", () => reject(new Plain(agent === "claude"
+      ? "Claude Code could not be started. Install Claude Code, or set claudeBinary in the config to its path."
+      : "Codex could not be started. Install the Codex CLI, or set codexBinary in the config to its path.")));
     child.on("exit", resolve);
   });
-  if (exitCode !== 0) throw new Plain("Codex sign-in did not finish.");
+  if (exitCode !== 0) throw new Plain(`${agentName} sign-in did not finish.`);
 }
 
 async function signedIn() {
-  if (!existsSync(receiverCodexHome)) return false;
-  const { command, prefix } = await codexShim();
-  const result = spawnSync(command, [...prefix, "login", "status"], { env: playerCodexEnvironment(directory), stdio: "ignore", windowsHide: true, timeout: 30_000 });
-  return result.status === 0;
+  if (!existsSync(agent === "claude" ? receiverClaudeHome : receiverCodexHome)) return false;
+  const { command, prefix } = await agentShim();
+  const env = await agentEnvironment();
+  if (agent !== "claude") {
+    const result = spawnSync(command, [...prefix, "login", "status"], { env, stdio: "ignore", windowsHide: true, timeout: 30_000 });
+    return result.status === 0;
+  }
+  // `claude auth status` prints JSON; only a profile that says it is signed
+  // in counts.
+  const result = spawnSync(command, [...prefix, "auth", "status", "--json"], { env, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"], windowsHide: true, timeout: 30_000 });
+  try { return result.status === 0 && JSON.parse(result.stdout).loggedIn === true; } catch { return false; }
 }
 
 async function askForToken() {
@@ -179,7 +201,8 @@ function savedSubscription() {
 }
 
 // Everything before --listen, in one run: the token once, ODM's answer to
-// it, the receiver's own Codex sign-in, and the webhook registration. Steps
+// it, the receiver's own Codex or Claude Code sign-in, and the webhook
+// registration. Steps
 // already done are kept, after asking ODM whether they still hold: a
 // connection that expired or was revoked takes its webhook with it.
 async function setup() {
@@ -199,9 +222,9 @@ async function setup() {
       : "ODM did not accept this connection. Check mcpUrl, and that the connection still exists with Read and Play.");
   }
   console.log("ODM accepted the connection.");
-  if (await signedIn()) console.log("The receiver's Codex profile is already signed in.");
+  if (await signedIn()) console.log(`The receiver's ${agentName} profile is already signed in.`);
   else {
-    console.log("Sign the receiver's own Codex profile in (your usual Codex sign-in is not touched):");
+    console.log(`Sign the receiver's own ${agentName} profile in (your usual ${agentName} sign-in is not touched):`);
     await login();
   }
   if (existsSync(subscriptionFile)) {
@@ -225,6 +248,7 @@ async function setup() {
 
 try {
   if (config.delivery !== undefined && !["push", "poll"].includes(config.delivery)) throw new Plain('Delivery must be "push" or "poll".');
+  if (!["codex", "claude"].includes(agent)) throw new Plain('Agent must be "codex" or "claude".');
   if (mode === "--setup") {
     await setup();
   } else if (mode === "--save-token") {
@@ -260,24 +284,38 @@ try {
       }
       process.once("exit", release);
       const inbox = new PlayerInbox(directory);
-      const { startJsonRpc } = await import("../src/lib/harness/jsonrpc-stdio.ts");
-      const { codexArgs } = await import("../src/lib/harness/adapters/codex.ts");
-      mkdirSync(receiverCodexHome, { recursive: true, mode: 0o700 });
       const helper = [process.execPath, fileURLToPath(import.meta.url), "--headers", configPath].map(quoteCommand).join(" ");
-      const args = [...codexArgs({ mcpUrl: null, images: false, disableServers: [], catalogPath: null }), "-c",
-        playerMcpOverride(config.mcpUrl, helper)];
       const scratch = path.join(directory, "scratch");
       mkdirSync(scratch, { recursive: true, mode: 0o700 });
-      const binary = await codexBinary();
+      const binary = await agentBinary();
+      const env = await agentEnvironment();
+      const prompt = (event) => playerPrompt(event, config.playerInstructions ?? "Play only your assigned character, helpfully and concisely.",
+        config.delivery === "poll" ? "An authenticated ODM status check" : undefined);
       let activePeer;
-      const wake = (event) => runCodexPlayerTurn(startJsonRpc, args, {
-        binary, cwd: scratch, env: playerCodexEnvironment(directory),
-        threadId: inbox.state.threadId, model: config.model, effort: config.effort,
-        prompt: playerPrompt(event, config.playerInstructions ?? "Play only your assigned character, helpfully and concisely.",
-          config.delivery === "poll" ? "An authenticated ODM status check" : undefined),
-        onThreadId(threadId) { inbox.state.threadId = threadId; inbox.save(); },
-        onPeer(peer) { activePeer = peer; },
-      });
+      let wake;
+      if (agent === "claude") {
+        const { spawnProgram } = await import("../src/lib/harness/process.ts");
+        const { claudeArgs } = await import("../src/lib/harness/adapters/claude.ts");
+        mkdirSync(receiverClaudeHome, { recursive: true, mode: 0o700 });
+        const args = claudePlayerArgs(claudeArgs, { model: config.model, effort: config.effort, mcpConfigPath: writeClaudeMcpConfig(directory, config.mcpUrl, helper) });
+        wake = (event) => runClaudePlayerTurn(spawnProgram, args, {
+          binary, cwd: scratch, env, prompt: prompt(event),
+          onPeer(peer) { activePeer = peer; },
+        });
+      } else {
+        const { startJsonRpc } = await import("../src/lib/harness/jsonrpc-stdio.ts");
+        const { codexArgs } = await import("../src/lib/harness/adapters/codex.ts");
+        mkdirSync(receiverCodexHome, { recursive: true, mode: 0o700 });
+        const args = [...codexArgs({ mcpUrl: null, images: false, disableServers: [], catalogPath: null }), "-c",
+          playerMcpOverride(config.mcpUrl, helper)];
+        wake = (event) => runCodexPlayerTurn(startJsonRpc, args, {
+          binary, cwd: scratch, env,
+          threadId: inbox.state.threadId, model: config.model, effort: config.effort,
+          prompt: prompt(event),
+          onThreadId(threadId) { inbox.state.threadId = threadId; inbox.save(); },
+          onPeer(peer) { activePeer = peer; },
+        });
+      }
       const abort = new AbortController();
       const readState = () => tool("odm_get_player_webhook_opportunities", { subscriptionId: subscription.id });
       const check = async (event) => {

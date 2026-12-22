@@ -215,6 +215,8 @@ export const NOT_AN_ACTOR = {
   check_notice: "the quiet matrix",
   social_check: "the quiet matrix",
   relationship_beat: "the story's record",
+  adjust_reputation: "the picker names whose favour with a god moves: the story's record, not an act anyone takes",
+  faction_note: "the picker names the character whose doing a place's change was: the story's record, not an act anyone takes",
   romance_advance: "the story's record",
   relationship_end: "the story's record",
   relationship_scheme: "the story's record",

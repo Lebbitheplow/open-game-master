@@ -9,6 +9,7 @@ import { worldPackDraftSchema } from "@/lib/worlds/draft";
 import { viewDataProblem } from "@/lib/addons/view-data";
 import { MAX_BUNDLE_BYTES, bundleImageSchema } from "@/lib/workshop/bundle-image-schema";
 import { BUNDLE_REALM_LIMITS, bundleCrossingSchema, bundleRealmSchema, overworldSchema } from "@/lib/workshop/bundle-realm-schema";
+import { BUNDLE_CLOCKS_MAX, BUNDLE_CLUES_MAX, bundleClockSchema, bundleClueSchema } from "@/lib/workshop/bundle-story-schema";
 
 // The shape of a workshop bundle: every field, its length and its ceiling.
 // Split from src/lib/workshop/bundle.ts (which re-exports all of it) to keep
@@ -37,8 +38,11 @@ export const BUNDLE_LIMITS = {
   tables: 200,
   maps: 100,
   storyboard: 200,
-  monsters: 200,
-  homebrew: 400,
+  // A converted 5etools collection or a whole bestiary file carries a few
+  // hundred creatures (src/lib/format-import); an export of a full shelf
+  // as many.
+  monsters: 1_000,
+  homebrew: 2_000,
   pregens: 12,
   shops: 200,
   // Well past the 40 a workshop's own tool stops at: an import brings more.
@@ -91,6 +95,9 @@ const loreSchema = z.object({
   // The realm it belongs to, by the bundle's realm ref (issue 1352); "" is
   // world-wide. Absent in bundles from before realms.
   realm: z.string().trim().max(64).default(""),
+  // What goes first when the storyteller's lore runs short
+  // (src/lib/dm/lore-keys-logic.ts). Absent in older bundles: normal.
+  priority: z.enum(["keep", "normal", "spare"]).default("normal"),
 });
 
 const locationSchema = z.object({
@@ -107,6 +114,9 @@ const locationSchema = z.object({
   // The realm it lies in, by the bundle's realm ref (issue 1352); "" is the
   // home realm, which every place of a bundle from before realms lands in.
   realm: z.string().trim().max(64).default(""),
+  // Kept off the players' map until the party gets there
+  // (src/lib/overworld/place-visibility.ts). Absent in older bundles: shown.
+  hidden: z.boolean().default(false),
   ref: refSchema,
   shared: sharedSchema,
 });
@@ -169,6 +179,12 @@ const factionSchema = z.object({
   portrait: bundleImageSchema,
   // The realms it holds, by the bundle's realm refs (issue 1352).
   realms: z.array(z.string().trim().max(64)).max(20).default([]),
+  // A god or a faction, the ranks its standing earns and the deeds it
+  // judges (src/lib/dm/faction-ranks-logic.ts). The importer normalizes
+  // them; a bundle written before them has none.
+  kind: z.enum(["faction", "deity"]).default("faction"),
+  ranks: z.array(z.unknown()).max(16).default([]),
+  values: z.unknown().optional(),
 });
 
 const encounterSchema = z.object({
@@ -358,6 +374,11 @@ const monsterSchema = z.object({
   desc: z.string().max(8_000).default(""),
   stats: z.unknown(),
   extraDamagePerRound: z.number().min(0).max(1_000).default(0),
+  // Where it came from (src/lib/provenance/provenance-logic.ts), read
+  // through its own schema where it lands. Absent in bundles from before
+  // provenance was kept; an item's, a spell's or an option's rides in its
+  // data.
+  provenance: z.unknown().optional(),
 });
 
 // Items, spells and character options travel as the same loose blob the
@@ -366,7 +387,7 @@ const monsterSchema = z.object({
 // hand the engine a weapon it cannot roll. A character file carries the
 // entries its sheet depends on in the same shape (src/lib/character-bundle.ts).
 export const homebrewSchema = z.object({
-  kind: z.enum(["spell", "feat", "item", "race", "background", "archetype", "hazard", "class"]),
+  kind: z.enum(["spell", "feat", "item", "race", "background", "archetype", "hazard", "class", "option_pool", "enhancement"]),
   name: z.string().trim().min(1).max(80),
   data: z.record(z.string(), z.unknown()).default({}),
 });
@@ -411,6 +432,11 @@ export const workshopBundleSchema = z.object({
   shops: z.array(shopSchema).max(BUNDLE_LIMITS.shops).default([]),
   // Absent in bundles from builds before custom themes.
   themes: z.array(themeSchema).max(BUNDLE_LIMITS.themes).default([]),
+  // The Storyboard's clues and the workshop's progress clocks
+  // (src/lib/workshop/bundle-story-schema.ts). Absent in bundles from builds
+  // before them.
+  clues: z.array(bundleClueSchema).max(BUNDLE_CLUES_MAX).default([]),
+  clocks: z.array(bundleClockSchema).max(BUNDLE_CLOCKS_MAX).default([]),
   // The world pack the workshop is writing (src/lib/worlds/draft.ts), art
   // inline, so a shared workshop arrives with its plugin half-built rather
   // than as a folder of lore somebody has to re-key. Null in bundles from

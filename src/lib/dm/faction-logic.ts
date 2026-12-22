@@ -4,6 +4,7 @@
 // to five, that leans every social check with one of its members.
 
 import { containsPhrase, textKey } from "../language/text-logic.ts";
+import { favourOf, rankForPrompt, topRank, type FactionKind, type FactionRank, type FactionValues, type FavourBook } from "./faction-ranks-logic.ts";
 
 export const FACTION_ATTITUDES = ["hostile", "wary", "neutral", "friendly", "allied"] as const;
 export type FactionAttitude = (typeof FACTION_ATTITUDES)[number];
@@ -20,6 +21,13 @@ export type Faction = {
   power: number;
   tags: string[];
   portraitPath: string;
+  // A god is a faction whose standing each worshipper holds alone
+  // (src/lib/dm/faction-ranks-logic.ts).
+  kind: FactionKind;
+  // What standing earns, lowest step first. Empty for a faction without.
+  ranks: FactionRank[];
+  // The deeds its people (or a god's worshippers) are judged by.
+  values: FactionValues;
   createdAt: string;
   updatedAt: string;
 };
@@ -198,8 +206,28 @@ export const NAMED_MARK_AT = 2;
 
 // When standing moves, in the GM's block: the tool's description alone said
 // how, never when, and a 589-turn campaign called it 0 times (issue 870).
+// A deed relationship_beat records moves standing by itself (faction-
+// deeds.ts), so the rule leaves those out and the tool is for the rest.
 export const FACTION_RULE =
-  "Standing (-5 to +5) moves only through adjust_reputation, and a member's social checks lean on it. Move it when the party does something a faction's people see or hear of: helps or harms a member, keeps or breaks a bargain, finishes or fails a job for them, works for or against their goal. +1 or -1 for a deed, +2 or -2 for one they will remember. Call it when it happens, before narrating their reaction; ordinary talk moves nothing.";
+  "Standing (-5 to +5) moves through adjust_reputation, and a member's social checks lean on it; a deed recorded with relationship_beat moves it by itself. Call it for the rest a faction's people see or hear of: a bargain kept or broken, a job finished or failed for them, work for or against their goal. +1 or -1, +2 or -2 for one they will remember, before narrating their reaction; ordinary talk moves nothing.";
+
+// Said only on a table with a god: its favour is each worshipper's own.
+const GOD_RULE = " A god's favour is each worshipper's own: adjust_reputation names the character.";
+
+// Each god's worshippers, for a god's line: who names it patron, and anyone
+// whose favour with it has moved.
+export type GodsView = { favour: FavourBook; patrons: Readonly<Record<string, string>>; characters: ReadonlyArray<{ id: string; name: string }> };
+
+function godLine(faction: Faction, gods: GodsView): string {
+  const faithful = gods.characters
+    .filter((character) => gods.patrons[character.id] === faction.id || favourOf(gods.favour, character.id, faction.id) !== 0)
+    .map((character) => {
+      const favour = favourOf(gods.favour, character.id, faction.id);
+      const rank = topRank(faction.ranks ?? [], favour);
+      return `${character.name}${gods.patrons[character.id] === faction.id ? "" : " (not a worshipper)"} ${favour >= 0 ? "+" : ""}${favour}${rank ? ` ${rank.name}` : ""}`;
+    });
+  return `- ${faction.name} (a god; favour: ${faithful.length ? faithful.join(", ") : "nobody worships it yet"})`;
+}
 
 // The factions block for the prompt: the DM's version carries power and
 // goal, the player's carries only how each faction stands.
@@ -210,6 +238,7 @@ export function renderFactionsForPrompt(
   // The GM's view only: how often each faction was named since its standing
   // last moved, and the ones a chapter that just closed dealt with.
   attention: { named: ReadonlyMap<string, number>; settle: readonly string[] } = { named: new Map(), settle: [] },
+  gods: GodsView = { favour: {}, patrons: {}, characters: [] },
 ): string {
   if (!factions.length) {
     return "";
@@ -219,7 +248,13 @@ export function renderFactionsForPrompt(
   const ordered = dmView ? [...factions].sort((a, b) => inPlay(b) - inPlay(a)) : factions;
   const lines = ordered.slice(0, 12).map((faction) => {
     const standing = reputation[faction.id] ?? 0;
-    const base = `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing})`;
+    // A rank part only where the faction has ranks: a table without pays
+    // nothing for them.
+    const rank = faction.kind === "deity" ? "" : rankForPrompt(faction.ranks ?? [], standing);
+    const base =
+      faction.kind === "deity"
+        ? godLine(faction, gods)
+        : `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing}${rank ? `; ${rank}` : ""})`;
     if (!dmView) {
       return `${base}${faction.blurb ? `: ${faction.blurb}` : ""}`;
     }
@@ -234,5 +269,5 @@ export function renderFactionsForPrompt(
   const settleLine = settle.length
     ? `\nThe chapter that just closed dealt with ${settle.join(", ")}, and the party's standing with ${settle.length === 1 ? "it" : "them"} did not move. Settle each once now with adjust_reputation if what the party did there earned regard or a grievance; leave it if nothing did.`
     : "";
-  return `FACTIONS. ${FACTION_RULE}\n${lines.join("\n")}${settleLine}`;
+  return `FACTIONS. ${FACTION_RULE}${factions.some((faction) => faction.kind === "deity") ? GOD_RULE : ""}\n${lines.join("\n")}${settleLine}`;
 }

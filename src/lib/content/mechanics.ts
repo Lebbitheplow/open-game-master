@@ -304,6 +304,25 @@ export function traitHeading(line: string): { name: string; rest: string } | nul
   return null;
 }
 
+// A trait paragraph per name, out of a race's markdown: "**_Keen Senses._**
+// You have proficiency...", "***Brave.*** You have advantage..." and a
+// hand-typed "**Ember Blood.** You have resistance..." alike, each heading
+// read the way the table reads it (traitHeading).
+export function traitParagraphs(markdown: string): Map<string, string> {
+  const out = new Map<string, string>();
+  let current: string | null = null;
+  for (const line of String(markdown ?? "").split("\n")) {
+    const head = traitHeading(line);
+    if (head) {
+      current = head.name;
+      out.set(current, head.rest);
+    } else if (current && line.trim()) {
+      out.set(current, `${out.get(current)} ${line.trim()}`.trim());
+    }
+  }
+  return out;
+}
+
 // The heading forms only the packs and "Add a published trait" write. A
 // text holding one is a pack's, whose other paragraphs are its traits' words.
 const PACK_HEADING = /^(?:\*\*\*|\*\*_)/;

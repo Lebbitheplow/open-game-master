@@ -114,6 +114,63 @@ export function withoutToolTalk(text: string): string {
   return tidyBlankLines(out);
 }
 
+// The narrator planning its reply in the table's own language, with no tag
+// around it: Qwen3.6-35B at a German table wrote "Der Spieler hat versucht,
+// Grima auf den Goblin zulaufen zu lassen ... Ich muss dem Spieler erklären,
+// dass ..." into the story (play test 2026-12-20, J#10). The story speaks to
+// the heroes, never of "the player" in the third person, and never of what
+// the narrator must tell them, so a sentence that does either goes. A
+// sentence with a quote mark in it is someone speaking and stays. A language
+// with no entry keeps its text.
+const TABLE_SELF_TALK: Partial<Record<TableLanguage, { ofPlayer: RegExp; planning: RegExp }>> = {
+  german: {
+    ofPlayer: /\b(?:der|die)\s+spieler(?:in)?\s+(?:hat|will|möchte|wollte|versucht|fragt|schreibt|sagt)\b/iu,
+    // "Ich werde euch alles erzählen, sagt der Alte" is someone in the story
+    // telling the heroes something: a sentence that tells it to "euch" or
+    // "dir" is not the narrator planning.
+    planning:
+      /\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|soll|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:dem|den|der)\s+spieler(?:in|s|n)?\b|\b(?:ich|wir)\s+(?:muss|müssen|sollte|sollten|werde|werden)\s+(?:jetzt\s+|nun\s+)?(?:(?!(?:euch|dir|ihm|ihr|ihnen|uns|mir)\b)\p{L}+\s+){0,3}?(?:erzählen|beschreiben|schildern)\s*[,.:]/iu,
+  },
+  french: {
+    ofPlayer: /\b(?:le|la)\s+joueu(?:r|se)\s+(?:a|veut|voulait|essaie|demande|écrit|dit)\b/iu,
+    planning: /\b(?:je|nous)\s+(?:dois|devons|devrais|vais|allons)\s+(?:maintenant\s+)?(?:expliquer|dire|répondre)\s+(?:au|à\s+la)\s+joueu(?:r|se)\b/iu,
+  },
+  spanish: {
+    ofPlayer: /\b(?:el|la)\s+jugador(?:a)?\s+(?:ha|quiere|quería|intenta|pregunta|escribe|dice)\b/iu,
+    planning: /\b(?:debo|tengo\s+que|voy\s+a|debemos|vamos\s+a)\s+(?:ahora\s+)?(?:explicar|decir|responder)(?:le)?\s+al\s+jugador(?:a)?\b/iu,
+  },
+};
+// The story's own players: a passage with a game in it (a gambler brought in
+// as "ein Spieler", a card table, a dice cup, a game of chance) speaks of
+// "der Spieler" in the very words the third-person rule reads, as in "Am
+// Würfeltisch sitzt ein Mann. Der Spieler hat schon drei Runden gewonnen."
+// That passage keeps its sentences. What the narrator must tell "dem
+// Spieler" is never the story's, game or no game.
+const TABLE_GAME: Partial<Record<TableLanguage, RegExp>> = {
+  german:
+    /\b(?:ein(?:e[mnrs]?)?\s+(?:\p{L}+\s+)?spieler(?:in|s|n)?|\p{L}+spieler(?:in|s|n)?|(?:karten|würfel)(?:spiel|tisch|becher|runde)\p{L}*|spielkarten|spieltisch\p{L}*|glücksspiel\p{L}*)\b/iu,
+  french: /\b(?:une?\s+(?:\p{L}+\s+)?joueu(?:r|se)|joueu(?:r|se)s?\s+de\s+(?:cartes|dés)|(?:jeu|partie)\s+de\s+(?:cartes|dés)|table\s+de\s+jeu|jeu\s+de\s+hasard)\b/iu,
+  spanish: /\b(?:una?\s+(?:\p{L}+\s+)?jugador(?:a)?|jugador(?:a|es|as)?\s+de\s+(?:cartas|dados)|(?:juego|partida)\s+de\s+(?:cartas|dados)|mesa\s+de\s+juego|juego\s+de\s+azar)\b/iu,
+};
+const SPEECH_MARK = /["“”„«»‚‘’]/;
+
+export function withoutTableSelfTalk(text: string, language: TableLanguage): string {
+  const talk = TABLE_SELF_TALK[language];
+  if (!talk) {
+    return text;
+  }
+  const game = Boolean(TABLE_GAME[language]?.test(text));
+  const said = (piece: string) => (talk.planning.test(piece) || (!game && talk.ofPlayer.test(piece))) && !SPEECH_MARK.test(piece);
+  if (!(text.match(SENTENCE) ?? []).some(said)) {
+    return text;
+  }
+  let out = "";
+  for (const piece of text.match(SENTENCE) ?? [text]) {
+    out += said(piece) ? (/\s*$/.exec(piece)?.[0] ?? "") : piece;
+  }
+  return tidyBlankLines(out);
+}
+
 // A line of nothing but the closers of an aside or a quote nobody opened:
 // ")*", "]*", ")_", ")*_" (issue 744). The table read a stray ")*" above the
 // paragraph. A model can clip its own aside this way, and withoutSentences
@@ -208,8 +265,20 @@ export function createOrphanCloserFilter() {
 // on (withoutLineLabels).
 export function tableNarrationParts(parts: readonly string[], names: readonly string[], language: TableLanguage, party: readonly string[] = []): string[] {
   return withoutRepeatedSentences(
-    parts.map((part) => withoutOrphanClosers(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutOocLabels(withoutWithdrawnPassage(part)), party)), names, language)))),
+    parts.map((part) => withoutOrphanClosers(withoutTableSelfTalk(withoutToolTalk(withoutCombatBookkeeping(withoutRollMarkers(withoutLineLabels(withoutCompanionLabel(withoutOocLabels(withoutWithdrawnPassage(part))), party)), names, language)), language))),
   );
+}
+
+// The label the Party list gives a companion (prompt.ts: "nobody: AI
+// companion under your control (party member)"), copied into the story after
+// the companion's name. Qwen3.6-35B wrote "Rhazul Kaldrex [AI companion under
+// your control] schüttelt den Kopf" twice in one German play (2026-12-20).
+// The label is the server's own English words, so only those, in brackets or
+// parentheses, go; the name and the sentence stay.
+const COMPANION_LABEL = /[ \t]*[[(][ \t]*(?:nobody:[ \t]*)?AI companion under your control(?:[ \t]*\([^()\n]{0,80}\))?[^\]()\n]{0,80}[\])]/gi;
+
+export function withoutCompanionLabel(text: string): string {
+  return text.replace(COMPANION_LABEL, "");
 }
 
 // The label the transcript gives a player's line ("[Avery] ...", "[Bram |

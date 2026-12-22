@@ -40,6 +40,10 @@ export default {
       const banner = page.locator(`${root}.session-hold-banner`).locator("visible=true").first();
       await eventually(() => banner.count(), { timeoutMs: 20_000, label: "the between-sessions banner" });
       check(/Session 1 is over/.test(await banner.textContent()), `the banner names the session: ${await banner.textContent()}`);
+      // It floats over the chronicle, so the story behind it must not show
+      // through its words: the plate under its wash is solid.
+      const backing = await banner.evaluate((element) => getComputedStyle(element).backgroundImage);
+      check(!/rgba/.test(backing.slice(backing.lastIndexOf("linear-gradient"))), `the floating banner's backing is solid (${backing.slice(-90)})`);
       await eventually(async () => /No next session is set yet/.test(await banner.textContent()), { label: "the banner's next-session line" });
       check((await banner.locator("[data-session-start]").count()) === 1, "the lead is offered Start session 2");
       const state = await (await api.get(`${base}/api/campaigns/${table.id}`)).json();

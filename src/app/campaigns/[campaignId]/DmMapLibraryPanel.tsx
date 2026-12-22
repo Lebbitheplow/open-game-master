@@ -11,7 +11,7 @@ import { readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
 import { useTourPrepare } from "@/lib/tours/prepare";
 import { DEFAULT_MAP_TOOLS, type MapTools } from "@/app/campaigns/[campaignId]/MapToolbox";
 import { useMapToasts } from "@/app/campaigns/[campaignId]/MapToasts";
-import { Listed, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
+import { KitButton, Listed, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { MapCreateControls } from "@/app/workshop/maps/MapCreateControls";
 import { AddonMapGenerator } from "@/app/workshop/maps/AddonMapGenerator";
 import { MapEditor } from "@/app/workshop/maps/MapEditor";
@@ -19,6 +19,7 @@ import { MapGallery } from "@/app/workshop/maps/MapGallery";
 import type { LibraryState, PreparedMap } from "@/app/workshop/maps/types";
 import { useOpenOnArrival } from "@/app/workshop/world/WorldEntryLink";
 import { useT } from "@/lib/locale";
+import { SharedMapNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
 
 // The map library: maps built before anybody needed them.
 //
@@ -117,6 +118,15 @@ export function DmMapLibraryPanel({
 
   const selected = state.maps.find((map) => map.id === selectedId) ?? null;
   const gallery = layout === "gallery" || only;
+  // In a shared workshop a map is held whole while its editor is open: whose
+  // turn it is, and an edit over another author's newer save refused
+  // (SharedRecord.tsx). Nothing at a play table. The patch callback is
+  // stable for the painter, so it reads the turn through a ref.
+  const shared = useSharedRecord("map", selected?.id ?? null, Boolean(selected) && (!gallery || editorOpen));
+  const turn = useRef(shared);
+  useEffect(() => {
+    turn.current = shared;
+  }, [shared]);
   useOpenOnArrival(openOnArrival, loaded ? state.maps : null, (map) => select(map.id));
 
   function showEditor(open: boolean) {
@@ -189,15 +199,23 @@ export function DmMapLibraryPanel({
       if (!mapId) {
         return false;
       }
+      // Read-only while another author holds the map (SharedRecord.tsx).
+      if (turn.current.locked) {
+        return false;
+      }
       setError("");
-      const sent = await readWrite(t,
-        fetch(`/api/campaigns/${campaignId}/dm/maps/${mapId}`, {
-          method: "PATCH",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }),
-        t("That change was not saved."),
-      );
+      const request = fetch(`/api/campaigns/${campaignId}/dm/maps/${mapId}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...body, ...turn.current.baseFields() }),
+      });
+      // Someone else saved the map after it was opened: it is read again,
+      // and the notice over it says the change is to be made again.
+      if (await turn.current.clashed(await request.catch(() => null), true)) {
+        await load();
+        return false;
+      }
+      const sent = await readWrite(t, request, t("That change was not saved."));
       if (sent.error !== null) {
         // The server's own sentence, over the canvas where the eyes are.
         push(sent.error);
@@ -376,6 +394,21 @@ export function DmMapLibraryPanel({
   }
 
   const editor = selected ? (
+    <div className="flex h-full flex-col">
+      {shared.hold.state !== "solo" ? (
+        <div className="flex flex-col gap-2 px-3 pt-2">
+          <SharedMapNotices shared={shared} />
+          {shared.locked && gallery ? (
+            // The editor's own bar, with its close, is read-only with the rest.
+            <div>
+              <KitButton onClick={() => showEditor(false)} className="min-h-10" data-testid="map-close-reading">
+                {t("Close the map")}
+              </KitButton>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      <fieldset disabled={shared.locked} aria-readonly={shared.locked || undefined} className={cn("m-0 min-h-0 min-w-0 flex-1 border-0 p-0", shared.locked && "pointer-events-none select-none")}>
     <MapEditor
       // Keyed so another map starts from its own words, selection and history.
       key={selected.id}
@@ -392,6 +425,8 @@ export function DmMapLibraryPanel({
       toasts={toasts}
       inSheet={gallery}
     />
+      </fieldset>
+    </div>
   ) : null;
 
   const feedback = (

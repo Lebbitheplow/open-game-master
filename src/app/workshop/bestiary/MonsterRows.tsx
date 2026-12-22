@@ -1,5 +1,6 @@
 "use client";
 
+import { AiDraftChip } from "@/components/AiDraftChip";
 import { EmptyState } from "@/components/EmptyState";
 import { cn } from "@/lib/cn";
 import { MonsterTile, ui } from "@/lib/ui";
@@ -41,6 +42,7 @@ export function MonsterRows({
   onDuplicate,
   onDelete,
   onTest,
+  onExport,
 }: {
   monsters: Monster[];
   busy: boolean;
@@ -53,6 +55,8 @@ export function MonsterRows({
   // against a party with no prepared fight written for it
   // (src/app/workshop/encounters/TestFightSheet.tsx).
   onTest?: (monster: Monster) => void;
+  // "Export for another tool" with this creature ticked.
+  onExport?: (monster: Monster) => void;
 }) {
   const head = useListHead(monsters, readMonster);
   const groups = groupVariants(head.shown, (monster) => ({ slug: monster.slug, base: monster.origin && !monster.origin.own ? { slug: monster.origin.slug, name: monster.origin.name } : null }));
@@ -111,6 +115,7 @@ export function MonsterRows({
           { id: "open", label: t("Open", { context: "action.open" }), glyph: "system-bestiary", onSelect: () => onOpen(monster) },
           ...(onTest ? [{ id: "test", label: t("Test fight"), glyph: "tab-battle", onSelect: () => onTest(monster) } satisfies ContextMenuItem] : []),
           { id: "share", label: t("Share"), glyph: "system-share", onSelect: () => shareMonster(monster) },
+          ...(onExport ? [{ id: "export", label: t("Export for another tool"), glyph: "system-share", onSelect: () => onExport(monster) } satisfies ContextMenuItem] : []),
           { id: "duplicate", label: t("Make a variant"), glyph: "ui-duplicate", disabled: busy, onSelect: () => onDuplicate(monster) },
           { id: "delete", label: t("Delete"), glyph: "ui-delete", tone: "danger", separated: true, onSelect: () => onDelete(monster) },
         ];
@@ -143,7 +148,13 @@ export function MonsterRows({
                 <span className="rounded-sm border border-amber-400/30 bg-amber-400/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-amber-300">
                   {t("CR {cr}", { cr: crLabel(stats.cr) })}
                 </span>
+                {monster.aiDrafted ? <AiDraftChip /> : null}
                 {under && !group.title ? <VariantTag of={under} /> : null}
+                {monster.aiDrafted ? (
+                  <span className="rounded-sm border border-sky-400/30 bg-sky-400/10 px-1.5 py-0.5 font-display text-[10px] tracking-wider text-sky-200" data-testid="monster-ai-drafted">
+                    {t("AI-drafted")}
+                  </span>
+                ) : null}
               </div>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-stone-300">
                 <span className="inline-flex items-center gap-1">

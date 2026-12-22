@@ -13,6 +13,8 @@ import { getCampaignById } from "@/lib/db/campaigns";
 import { castLookup, npcFace, type CastLookup } from "@/lib/db/npc-faces";
 import { foeLook } from "@/lib/actor-sex-logic";
 import { castPortraitFor } from "@/lib/enemy-face-logic";
+import { formPlaceholder } from "@/lib/placeholders";
+import { currentPhase } from "@/lib/bestiary/phase-logic";
 import { seatIdentity } from "@/lib/enemy-identity-logic";
 import { dmPlaysTurn } from "@/lib/dm/companion-command";
 import { aiRunsTestTable } from "@/lib/workshop/test-seats-logic";
@@ -128,6 +130,10 @@ export type PublicEncounter = {
     // own form, and from an older server. Nothing a seat did not have: the
     // polymorphed condition and the form's creature type are already here.
     form?: string;
+    // The phase its block is in (src/lib/bestiary/phase-logic.ts), by the
+    // author's name for it, so every seat sees the change the table was told
+    // of. Absent before the first, and from an older server.
+    phase?: string;
     // The enemy this one rides (issue 1055): the two stand on one token, the
     // rider's, so a tap on it has to ask which of them is meant. Absent on
     // foot, and when the mount is not in this viewer's list.
@@ -479,6 +485,12 @@ export function publicEncounter(
       .map((enemy) => {
       const look = lookOf(cast, enemy, showNumbers);
       const type = creatureTypeOf(enemy.stats);
+      // A phase that changes how it looks draws the creature it picked,
+      // under a Cast portrait, which is who the table knows it as.
+      const phase = currentPhase(enemy.stats);
+      if (phase?.look && !look.face) {
+        look.face = formPlaceholder(phase.look, type, { genre: campaign?.genre ?? undefined, seed: enemy.displayName });
+      }
       // What this seat is told the enemy is: the stat block for the person
       // running the fight, and for anyone else only what its card shows.
       const known = showNumbers
@@ -495,6 +507,7 @@ export function publicEncounter(
       ...(known.slug ? { slug: known.slug } : {}),
       ...look,
       ...(known.face ? { face: known.face } : {}),
+      ...(phase ? { phase: phase.name } : {}),
       ...(enemy.ridesEnemyId && (showNumbers || !hidden.has(enemy.ridesEnemyId)) ? { ridesEnemyId: enemy.ridesEnemyId } : {}),
       groupKey: known.groupKey,
       // Knocked out by a nonlethal blow (src/lib/dm/knockout.ts): alive at

@@ -51,7 +51,9 @@ export function storyLines(campaignId: string, messages: CampaignMessage[]) {
     .map((message) => ({ speaker: transcriptSpeaker(message, names), text: message.content }));
 }
 
-export async function runResumeRecap(campaignId: string, session?: RecapSession) {
+// `stored` is the session's own recap, already written (src/lib/dm/session-recap.ts):
+// it stands in for the model's call, and the GM's whisper is sent as ever.
+export async function runResumeRecap(campaignId: string, session?: RecapSession, stored?: string) {
   const campaign = getCampaignById(campaignId);
   if (!campaign || campaign.status !== "active") {
     return;
@@ -82,7 +84,7 @@ export async function runResumeRecap(campaignId: string, session?: RecapSession)
   // have few (a sequel's first recap, issue 1352).
   const events = [...eventsForPrompt(campaignId, listSheets(campaignId), 2).values()].flat().slice(0, 8);
 
-  const { message, error } = await requestDmMessage(
+  const { message, error } = stored ? { message: { content: stored }, error: null } : await requestDmMessage(
     campaign.settings,
     [
       {

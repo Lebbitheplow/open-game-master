@@ -59,6 +59,42 @@ function lineEntry(line: string): { section: string; entry: BookStatEntry } {
   return { section, entry };
 }
 
+type Phase = NonNullable<EnemyStats["phases"]>[number];
+
+// One phase as a book would print it: when it starts, then what the block
+// becomes (src/lib/bestiary/phase-logic.ts says what each field does). Its
+// new attacks and traits are written whole, since the printed page is all a
+// GM at another table has of them.
+function phaseEntry(phase: Phase): BookStatEntry {
+  const when = phase.at <= 0 ? "When it drops to 0 hit points" : `When it has ${phase.at}% of its hit points or fewer`;
+  const cast = phase.spellcasting;
+  const changes = [
+    phase.freshHp !== undefined ? `it rises with ${phase.freshHp} hit points` : "",
+    phase.ac !== undefined ? `its AC becomes ${phase.ac}` : "",
+    phase.attacksPerTurn !== undefined ? `it makes ${phase.attacksPerTurn} attacks a turn` : "",
+    phase.legendaryActions !== undefined ? `it takes ${phase.legendaryActions} legendary actions a round` : "",
+    phase.resist !== undefined ? (phase.resist ? `it resists ${phase.resist}` : "it loses its resistances") : "",
+    phase.immune !== undefined ? (phase.immune ? `it is immune to ${phase.immune}` : "it loses its immunities") : "",
+    phase.vulnerable ? `it is vulnerable to ${phase.vulnerable}` : "",
+    phase.conditionImmune ? `its condition immunities become ${phase.conditionImmune}` : "",
+    phase.attacks?.length ? "it attacks as written below, in place of its other attacks" : "",
+    phase.specials?.length ? `it can use ${phase.specials.map((entry) => entry.name).join(", ")}` : "",
+    phase.dropSpecials?.length ? `it can no longer use ${phase.dropSpecials.join(", ")}` : "",
+    phase.dropSpellcasting ? "it casts no more spells" : cast?.spells.length ? `it casts ${cast.spells.map((spell) => spell.name).join(", ")}${cast.dc ? ` (spell save DC ${cast.dc})` : ""}` : "",
+  ].filter(Boolean);
+  const written = [
+    ...(phase.attacks ?? []).map(attackEntry).map((entry) => `${entry.name}. ${entry.text}`),
+    ...(phase.traits ?? []).map((line) => line.trim()).filter(Boolean),
+  ];
+  const sentence = changes.length ? `${when}, ${changes.join("; ")}.` : `${when}.`;
+  return { name: phase.name, text: [phase.line ?? "", sentence, ...written].filter(Boolean).join(" ") };
+}
+
+// When a creature's regional effects end, as the books say it.
+function fadeText(fadeDays: string): string {
+  return fadeDays === "0" ? "These effects end the moment it dies." : `When it dies, these effects fade over ${fadeDays} days.`;
+}
+
 export function statBlockOf(name: string, stats: EnemyStats, options: { hitDice?: string } = {}): BookStatBlock {
   const kind = [stats.size, stats.type].filter(Boolean).join(" ") + (stats.subtype ? ` (${stats.subtype})` : "");
   const subtitle = capitalize([kind.trim(), stats.alignment ?? ""].filter(Boolean).join(", "));
@@ -136,6 +172,15 @@ export function statBlockOf(name: string, stats: EnemyStats, options: { hitDice?
     push("Reactions", grouped.reaction);
     push("Legendary Actions", grouped.legendary);
     push("Lair Actions", grouped.lair);
+  }
+  // The workshop's own two sections, on a copied block and a built one
+  // alike: a printed card or a file for another tool that left them out
+  // would lose the fight's turning points and what the creature does to
+  // the land without saying so.
+  if (stats.phases?.length) sections.push({ title: "Phases", intro: "", entries: stats.phases.map(phaseEntry) });
+  const regional = stats.regional;
+  if (regional?.effects.length) {
+    sections.push({ title: "Regional Effects", intro: fadeText(regional.fadeDays), entries: regional.effects.map((effect) => ({ name: "", text: effect })) });
   }
   return {
     name,

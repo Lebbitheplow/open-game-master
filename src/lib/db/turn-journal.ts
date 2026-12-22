@@ -71,6 +71,8 @@ export const OUTSIDE_TABLES: Readonly<Record<string, string>> = {
   user_blocks: "accounts",
   homebrew_entries: "the homebrew library",
   homebrew_versions: "the homebrew library",
+  record_versions: "an author's earlier saves of a record, kept for them to reopen",
+  workshop_snapshots: "a workshop's safety copies, taken before an import or a delete of many things",
   private_homebrew: "the homebrew library",
   library_characters: "a player's library",
   library_personalities: "a player's library",

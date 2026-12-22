@@ -1,0 +1,368 @@
+{
+  "_meta": {
+    "sources": [
+      {
+        "json": "MireBrew",
+        "abbreviation": "TotM",
+        "full": "Tales of the Mire",
+        "authors": ["Ada Fenwick"],
+        "convertedBy": ["Pip Marsh"],
+        "version": "1.2.0",
+        "url": "https://example.com/tales-of-the-mire",
+        "dateReleased": "2024-03-01"
+      }
+    ],
+    "dateAdded": 1709251200,
+    "dateLastModified": 1709251200
+  },
+  "monster": [
+    {
+      "name": "Bog Lurker",
+      "source": "MireBrew",
+      "size": ["L"],
+      "type": "monstrosity",
+      "alignment": ["U"],
+      "ac": [{ "ac": 14, "from": ["natural armor"] }],
+      "hp": { "average": 52, "formula": "7d10 + 14" },
+      "speed": { "walk": 20, "swim": 40 },
+      "str": 17, "dex": 12, "con": 15, "int": 3, "wis": 12, "cha": 5,
+      "save": { "con": "+4" },
+      "skill": { "stealth": "+5", "perception": "+3" },
+      "senses": ["darkvision 60 ft."],
+      "passive": 13,
+      "resist": ["cold", { "resist": ["bludgeoning", "piercing"], "note": "from nonmagical attacks", "cond": true }],
+      "conditionImmune": ["prone"],
+      "languages": [],
+      "cr": "3",
+      "trait": [
+        { "name": "Hold Breath", "entries": ["The lurker can hold its breath for 1 hour."] },
+        { "name": "Mud Camouflage", "entries": ["The lurker has advantage on Dexterity ({@skill Stealth}) checks made to hide in {@condition difficult terrain|phb|muddy ground}."] }
+      ],
+      "spellcasting": [
+        {
+          "name": "Innate Spellcasting",
+          "headerEntries": ["The lurker's innate spellcasting ability is Wisdom (spell save {@dc 11})."],
+          "will": ["{@spell fog cloud}"],
+          "daily": { "1e": ["{@spell mire hex|MireBrew}", "{@spell glimmerburst|OtherBrew}"] },
+          "ability": "wis"
+        }
+      ],
+      "action": [
+        { "name": "Multiattack", "entries": ["The lurker makes two Bite attacks."] },
+        { "name": "Bite", "entries": ["{@atk mw} {@hit 5} to hit, reach 5 ft., one target. {@h}12 ({@damage 2d8 + 3}) piercing damage, and the target is {@condition grappled} (escape {@dc 13})."] },
+        { "name": "Mud Spray {@recharge 5}", "entries": ["The lurker sprays mud in a 15-foot cone. Each creature in that area must make a {@dc 12} Dexterity saving throw, taking 14 ({@damage 4d6}) bludgeoning damage on a failed save, or half as much on a successful one."] }
+      ],
+      "fluff": { "entries": ["Lurkers wait under the reeds for whatever wades too close."] }
+    },
+    {
+      "name": "Bog Lurker Elder",
+      "legendaryGroup": { "name": "Bog Lurker Elder", "source": "MireBrew" },
+      "source": "MireBrew",
+      "_copy": {
+        "name": "Bog Lurker",
+        "source": "MireBrew",
+        "_mod": {
+          "*": { "mode": "replaceTxt", "replace": "the lurker", "with": "the elder", "flags": "i" },
+          "action": { "mode": "appendArr", "items": { "name": "Tail Lash", "entries": ["{@atk mw} {@hit 6} to hit, reach 10 ft., one target. {@h}10 ({@damage 2d6 + 3}) bludgeoning damage."] } },
+          "trait": { "mode": "removeArr", "names": "Hold Breath" }
+        }
+      },
+      "hp": { "average": 85, "formula": "10d10 + 30" },
+      "cr": "5"
+    },
+    {
+      "name": "Mire Goblin",
+      "source": "MireBrew",
+      "_copy": {
+        "name": "Goblin",
+        "source": "MM",
+        "_mod": { "*": { "mode": "replaceTxt", "replace": "goblin", "with": "mire goblin", "flags": "i" } }
+      },
+      "speed": { "walk": 30, "swim": 30 }
+    },
+    {
+      "name": "Reed Stalker",
+      "source": "MireBrew",
+      "edition": "one",
+      "size": ["M"],
+      "type": { "type": "fey", "tags": ["reedborn"] },
+      "alignment": ["C", "N"],
+      "ac": [13],
+      "hp": { "average": 27, "formula": "6d8" },
+      "speed": { "walk": 30 },
+      "str": 10, "dex": 16, "con": 11, "int": 10, "wis": 13, "cha": 9,
+      "cr": "1",
+      "action": [
+        { "name": "Reed Spear", "entries": ["{@atkr m} {@hit 5}, reach 5 ft. {@h}6 ({@damage 1d6 + 3}) piercing damage."] }
+      ]
+    },
+    {
+      "name": "Owlbear",
+      "source": "MireBrew",
+      "edition": "one",
+      "size": ["L"],
+      "type": "monstrosity",
+      "alignment": ["U"],
+      "ac": [13],
+      "hp": { "average": 59, "formula": "7d10 + 21" },
+      "speed": { "walk": 40 },
+      "str": 20, "dex": 12, "con": 17, "int": 3, "wis": 12, "cha": 7,
+      "cr": "3",
+      "action": [
+        { "name": "Rend", "entries": ["{@atkr m} {@hit 7}, reach 5 ft. {@h}14 ({@damage 2d8 + 5}) slashing damage."] }
+      ]
+    }
+  ],
+  "spell": [
+    {
+      "name": "Mire Hex",
+      "source": "MireBrew",
+      "level": 2,
+      "school": "N",
+      "time": [{ "number": 1, "unit": "action" }],
+      "range": { "type": "point", "distance": { "type": "feet", "amount": 60 } },
+      "components": { "v": true, "s": true, "m": { "text": "a pinch of bog peat worth 25 gp", "cost": 2500 } },
+      "duration": [{ "type": "timed", "duration": { "type": "minute", "amount": 1 }, "concentration": true }],
+      "entries": ["The ground under one creature you can see turns to sucking mud. It must succeed on a {@dc 13} Strength saving throw or be {@condition restrained} and take {@damage 2d6} necrotic damage at the start of each of its turns."],
+      "entriesHigherLevel": [{ "type": "entries", "name": "At Higher Levels", "entries": ["The damage increases by {@scaledamage 2d6|2-9|1d6} for each slot level above 2nd."] }],
+      "classes": { "fromClassList": [{ "name": "Wizard", "source": "PHB" }, { "name": "Bogwarden", "source": "MireBrew" }] }
+    },
+    {
+      "name": "Fireball",
+      "source": "XPHB",
+      "level": 3,
+      "school": "V",
+      "time": [{ "number": 1, "unit": "action" }],
+      "range": { "type": "point", "distance": { "type": "feet", "amount": 150 } },
+      "components": { "v": true, "s": true, "m": "a ball of bat guano and sulfur" },
+      "duration": [{ "type": "instant" }],
+      "entries": ["A bright streak flashes to a point you choose and blossoms into flame."]
+    }
+  ],
+  "item": [
+    {
+      "name": "Bogwalker Boots",
+      "source": "MireBrew",
+      "type": "OTH",
+      "wondrous": true,
+      "rarity": "uncommon",
+      "reqAttune": true,
+      "weight": 1,
+      "entries": ["While you wear these boots, mud and shallow water are not {@quickref difficult terrain||3} for you."]
+    },
+    {
+      "name": "Thornspike",
+      "source": "MireBrew",
+      "type": "M",
+      "rarity": "rare",
+      "weaponCategory": "martial",
+      "dmg1": "1d8",
+      "dmgType": "P",
+      "property": ["V"],
+      "dmg2": "1d10",
+      "bonusWeapon": "+1",
+      "weight": 3,
+      "entries": ["A spear of fused bog thorns. You have a +1 bonus to attack and damage rolls made with it."]
+    },
+    {
+      "name": "Reedmail",
+      "source": "MireBrew",
+      "type": "MA",
+      "rarity": "none",
+      "ac": 14,
+      "weight": 20,
+      "value": 4000,
+      "entries": ["Woven and lacquered reeds."]
+    }
+  ],
+  "baseitem": [
+    {
+      "name": "Marsh Hook",
+      "source": "MireBrew",
+      "type": "M",
+      "rarity": "none",
+      "weaponCategory": "simple",
+      "dmg1": "1d6",
+      "dmgType": "S",
+      "property": ["F", "L"],
+      "weight": 2,
+      "value": 300,
+      "entries": ["A hooked blade for cutting reeds."]
+    }
+  ],
+  "feat": [
+    {
+      "name": "Marsh Strider",
+      "source": "MireBrew",
+      "prerequisite": [{ "level": 4, "ability": [{ "dex": 13 }] }],
+      "ability": [{ "dex": 1 }],
+      "entries": ["You move through mud without slowing.", { "type": "list", "items": ["Difficult terrain made of mud costs you no extra movement.", "You can hold your breath for 10 minutes."] }]
+    }
+  ],
+  "optionalfeature": [
+    {
+      "name": "Eyes of the Fen",
+      "source": "MireBrew",
+      "featureType": ["EI"],
+      "prerequisite": [{ "level": { "level": 5, "class": { "name": "Warlock" } } }],
+      "entries": ["You can see through fog and mist as if it were clear air."]
+    },
+    {
+      "name": "Mudwalk",
+      "source": "MireBrew",
+      "featureType": ["EI"],
+      "prerequisite": [{ "spell": ["mire hex|MireBrew"] }],
+      "entries": ["You can walk across mud and shallow water as if it were firm ground."]
+    },
+    {
+      "name": "Reed Whistle (Fen)",
+      "source": "MireBrew",
+      "featureType": ["EI"],
+      "prerequisite": [{ "level": 2, "pact": "Chain" }],
+      "entries": ["You can call a heron to carry a message across the marsh."]
+    },
+    {
+      "name": "Bog Feint",
+      "source": "MireBrew",
+      "featureType": ["MV:B"],
+      "entries": ["When you hit a creature standing in mud, you can knock it {@condition prone}."]
+    },
+    {
+      "name": "Marsh Stance",
+      "source": "MireBrew",
+      "featureType": ["FS:R"],
+      "entries": ["You have a +1 bonus to AC while you stand in water."]
+    },
+    {
+      "name": "Swamp Lore",
+      "source": "MireBrew",
+      "entries": ["You know the names of every plant in the marsh."]
+    }
+  ],
+  "background": [
+    {
+      "name": "Fen Guide",
+      "source": "MireBrew",
+      "skillProficiencies": [{ "survival": true, "nature": true }],
+      "toolProficiencies": [{ "herbalism kit": true }],
+      "languageProficiencies": [{ "anyStandard": 1 }],
+      "startingEquipment": [{ "_": [{ "item": "herbalism kit|phb" }, "a walking pole", { "item": "torch|phb", "quantity": 2 }, { "value": 1000 }] }],
+      "entries": [
+        { "type": "list", "style": "list-hang-notitle", "items": [{ "type": "item", "name": "Skill Proficiencies:", "entry": "Nature, Survival" }, { "type": "item", "name": "Tool Proficiencies:", "entry": "Herbalism kit" }] },
+        "You have led travellers through the worst of the marshes.",
+        { "type": "entries", "name": "Feature: Safe Paths", "data": { "isFeature": true }, "entries": ["You can always find a dry path through a marsh for yourself and up to five companions."] }
+      ]
+    }
+  ],
+  "race": [
+    {
+      "name": "Mirefolk",
+      "source": "MireBrew",
+      "size": ["M"],
+      "speed": { "walk": 30, "swim": 30, "climb": true },
+      "ability": [{ "dex": 2, "wis": 1 }],
+      "darkvision": 60,
+      "languageProficiencies": [{ "common": true, "anyStandard": 1 }],
+      "skillProficiencies": [{ "stealth": true }],
+      "entries": [
+        { "type": "entries", "name": "Age", "entries": ["Mirefolk live about as long as humans."] },
+        { "type": "entries", "name": "Webbed Feet", "entries": ["You can breathe air and water."] },
+        { "type": "entries", "name": "Reed Sense", "entries": ["You know when a creature enters water within 30 feet of you."] }
+      ]
+    }
+  ],
+  "subrace": [
+    {
+      "name": "Deep",
+      "source": "MireBrew",
+      "raceName": "Mirefolk",
+      "raceSource": "MireBrew",
+      "ability": [{ "con": 1 }],
+      "entries": [{ "type": "entries", "name": "Pressure Hardened", "entries": ["You have resistance to cold damage."] }]
+    }
+  ],
+  "class": [
+    {
+      "name": "Bogwarden",
+      "source": "MireBrew",
+      "hd": { "number": 1, "faces": 10 },
+      "proficiency": ["str", "con"],
+      "spellcastingAbility": "wis",
+      "casterProgression": "1/2",
+      "startingProficiencies": {
+        "armor": ["light", "medium", "{@item shield|phb|shields}"],
+        "weapons": ["simple", "martial"],
+        "skills": [{ "choose": { "from": ["athletics", "nature", "perception", "survival"], "count": 2 } }]
+      },
+      "classFeatures": [
+        "Mire Sense|Bogwarden|MireBrew|1",
+        "Fen Strike|Bogwarden|MireBrew|2",
+        { "classFeature": "Warden Path|Bogwarden|MireBrew|3", "gainSubclassFeature": true }
+      ],
+      "subclassTitle": "Warden Path",
+      "optionalfeatureProgression": [{ "name": "Fen Secrets", "featureType": ["EI"], "progression": { "2": 1, "5": 2, "9": 3 } }]
+    }
+  ],
+  "classFeature": [
+    { "name": "Mire Sense", "source": "MireBrew", "className": "Bogwarden", "classSource": "MireBrew", "level": 1, "entries": ["You sense any creature standing in water or mud within 30 feet of you."] },
+    { "name": "Fen Strike", "source": "MireBrew", "className": "Bogwarden", "classSource": "MireBrew", "level": 2, "entries": ["Once per turn, when you hit a creature standing in mud, it takes an extra {@damage 1d6} damage."] },
+    { "name": "Warden Path", "source": "MireBrew", "className": "Bogwarden", "classSource": "MireBrew", "level": 3, "entries": ["You choose the path you guard."] }
+  ],
+  "subclass": [
+    {
+      "name": "Path of Reeds",
+      "shortName": "Reeds",
+      "source": "MireBrew",
+      "className": "Bogwarden",
+      "classSource": "MireBrew",
+      "subclassFeatures": ["Path of Reeds|Bogwarden|MireBrew|Reeds|MireBrew|3"],
+      "optionalfeatureProgression": [{ "name": "Reed Tricks", "featureType": ["MV:B"], "progression": [0, 0, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 4] }]
+    },
+    {
+      "name": "Circle of Silt",
+      "shortName": "Silt",
+      "source": "MireBrew",
+      "className": "Druid",
+      "classSource": "PHB",
+      "subclassFeatures": ["Circle of Silt|Druid|PHB|Silt|MireBrew|2"],
+      "additionalSpells": [{ "prepared": { "3": ["fog cloud", "mire hex|MireBrew"] } }]
+    }
+  ],
+  "subclassFeature": [
+    {
+      "name": "Path of Reeds", "source": "MireBrew", "className": "Bogwarden", "classSource": "MireBrew", "subclassShortName": "Reeds", "subclassSource": "MireBrew", "level": 3,
+      "entries": ["Wardens of the reeds hide where others drown.", { "type": "refSubclassFeature", "subclassFeature": "Reed Step|Bogwarden|MireBrew|Reeds|MireBrew|3" }]
+    },
+    { "name": "Reed Step", "source": "MireBrew", "className": "Bogwarden", "classSource": "MireBrew", "subclassShortName": "Reeds", "subclassSource": "MireBrew", "level": 3, "entries": ["As a bonus action, you step from one patch of reeds to another within 30 feet."] },
+    { "name": "Circle of Silt", "source": "MireBrew", "className": "Druid", "classSource": "PHB", "subclassShortName": "Silt", "subclassSource": "MireBrew", "level": 2, "entries": ["Your circle keeps the deep places of the marsh."] }
+  ],
+  "table": [
+    {
+      "name": "Mire Encounters",
+      "source": "MireBrew",
+      "colLabels": ["d6", "Encounter"],
+      "rows": [["1", "A {@creature Bog Lurker|MireBrew} under the reeds"], ["2-3", "Two fen guides arguing"], ["4-6", "Nothing but the croak of frogs"]]
+    }
+  ],
+  "legendaryGroup": [
+    {
+      "name": "Bog Lurker Elder",
+      "source": "MireBrew",
+      "lairActions": [
+        "On initiative count 20 (losing initiative ties), the elder takes a lair action to cause one of the following effects:",
+        {
+          "type": "list",
+          "items": [
+            "The mud within 30 feet of the elder turns to sucking mire until initiative count 20 on the next round; it is {@quickref difficult terrain||3}.",
+            "Reeds burst up around one creature the elder can see within 60 feet. It must succeed on a {@dc 13} Strength saving throw or be {@condition restrained} until the start of its next turn."
+          ]
+        }
+      ],
+      "regionalEffects": [
+        "The marsh within 1 mile of the elder's lair is changed by its presence:",
+        { "type": "list", "items": ["Fog lies over the water from dusk until noon.", "Frogs and herons fall silent within 100 feet of the lair."] }
+      ]
+    }
+  ],
+  "deity": [{ "name": "The Drowned Mother", "source": "MireBrew" }]
+}

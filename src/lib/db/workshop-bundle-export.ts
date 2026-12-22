@@ -1,5 +1,8 @@
 import { parseFightSetup, portableSetup } from "@/lib/workshop/fight-setup-logic";
+import { normalizeFactionKind, normalizeRanks, normalizeValues } from "@/lib/dm/faction-ranks-logic";
+import { storyForBundle } from "@/lib/db/workshop-bundle-story";
 import { privateSourceOf, privateSourceOfEntries } from "@/lib/db/private-sources";
+import { privateMarkOf } from "@/lib/provenance/provenance-logic";
 import { createHash } from "node:crypto";
 import { compareNames } from "@/lib/language/text-logic";
 import { readFileSync } from "node:fs";
@@ -40,6 +43,7 @@ import { travellingEntryData } from "@/lib/db/species-picture-travel";
 import { portableLabels, portableRoster, stringsIn } from "@/lib/db/workshop-bundle-refs";
 import { realmsForBundle, regionForBundle } from "@/lib/db/workshop-bundle-realms";
 import { themesForBundle } from "@/lib/db/workshop-bundle-themes";
+import { priorityFromColumn } from "@/lib/dm/lore-keys-logic";
 
 // Reading a workshop out to a bundle. Split from src/lib/db/workshop-bundle.ts
 // (the import half, which re-exports this) to keep both under the project's
@@ -148,8 +152,16 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { ...IDENTITY, created_by_user_id: "the importer", cued: "a lead's cue is the source table's play" },
   },
   locations: {
-    carried: ["name", "layout_description", "connections_json", "prepared_map_id", "ambience_json", "parent_name", "realm_id"],
-    left: { ...IDENTITY, visited: "play", is_current: "play", map_image_json: "a legacy column nothing reads" },
+    carried: ["name", "layout_description", "connections_json", "prepared_map_id", "ambience_json", "parent_name", "realm_id", "hidden"],
+    left: {
+      ...IDENTITY,
+      visited: "play",
+      is_current: "play",
+      map_image_json: "a legacy column nothing reads",
+      state_json: "what has happened to a place is the source table's play: a new table starts with every place as written",
+      state_history_json: "a place's past states are the source table's play",
+      aliases_json: "the names a place had before a rename everywhere at the source table are that table's play",
+    },
   },
   npcs: {
     carried: ["name", "attitude", "trait", "location", "role", "gender", "race", "attraction_json", "aliases_json", "personality_json", "goals_json", "relations_json", "portrait_url", "voice_json", "faction_id", "stat_block", "known_before_json"],
@@ -157,6 +169,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
       ...IDENTITY,
       last_shift_turn: "the source table's clock",
       met_at: "who the party has met is the source table's play: a new table meets everyone fresh",
+      face_seed: "the stand-in face a rename kept at the source table: a new table picks a face from the name it is given",
       heard_at: "whose name the party has heard is the source table's play: a new table hears every name fresh",
       companion_sheet_id: "a companion's sheet is the source table's play",
       values_json: "a companion's convictions, seeded again from its class when one joins a party",
@@ -174,7 +187,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     },
   },
   lore_entries: {
-    carried: ["category", "title", "body", "tags_json", "pinned", "visibility", "image_path", "style", "realm_id"],
+    carried: ["category", "title", "body", "tags_json", "pinned", "visibility", "image_path", "style", "realm_id", "priority"],
     left: {
       ...IDENTITY,
       embedding: "recomputed on import",
@@ -184,10 +197,18 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
   roll_tables: {
     carried: ["name", "entries_json", "no_replacement"],
-    left: { ...IDENTITY, created_by_user_id: "the importer", drawn_json: "what was drawn is the source table's play" },
+    left: {
+      ...IDENTITY,
+      created_by_user_id: "the importer",
+      drawn_json: "what was drawn is the source table's play",
+      // Where the rows came from in this server's workshop
+      // (src/lib/provenance/provenance-logic.ts); whoever opens a bundle
+      // reviews what it brings either way.
+      provenance: "the source server's note of where the rows came from, not part of the table",
+    },
   },
   factions: {
-    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json"],
+    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json"],
     left: { ...IDENTITY },
   },
   campaign_themes: {
@@ -197,6 +218,15 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   workshop_beats: {
     carried: ["kind", "title", "body", "links_json", "edges_json", "routes_json", "x", "y"],
     left: { ...IDENTITY },
+  },
+  // src/lib/db/workshop-bundle-story.ts
+  story_clues: {
+    carried: ["revelation_id", "text", "target_kind", "target_id", "target_name"],
+    left: { ...IDENTITY, delivered_at: "giving a clue is play, and a workshop is prep", delivered_how: "giving a clue is play", sort: "the order they arrive in" },
+  },
+  story_clocks: {
+    carried: ["name", "segments", "filled", "attach_kind", "attach_id", "fills", "pace", "history_json", "place_effect_json"],
+    left: { ...IDENTITY, carry: "days toward a weekly tick are the source's own calendar", filled_at: "the moment of import, for a clock that arrives full", sort: "the order they arrive in" },
   },
   overworld_maps: {
     carried: ["seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
@@ -321,11 +351,11 @@ export function exportWorkshopBundle(
   });
 
   const loreRows = allRows(
-    `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
+    `SELECT id, category, title, body, tags_json, pinned, visibility, image_path, style, realm_id, priority FROM lore_entries WHERE campaign_id = ? ORDER BY created_at, rowid`,
     workshopId,
   );
   const factionRows = allRows(
-    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json FROM factions WHERE campaign_id = ?`,
+    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json FROM factions WHERE campaign_id = ?`,
     workshopId,
   ).sort(rowsByName);
   const ownIds = (rows: Array<Row & { home?: string }>) => rows.map((row) => (row.home === undefined || row.home === workshopId ? str(row.id) : ""));
@@ -363,7 +393,10 @@ export function exportWorkshopBundle(
     stock: shopRows.flatMap((row) => [
       ...normalizeStock(parseJson<unknown>(str(row.stock_json, "[]"), [])),
       ...normalizeStock(parseJson<unknown>(str(row.prepared_stock_json) || "[]", [])),
-    ]).map((line) => line.itemName),
+    ]).map((line) => line.itemName).concat(
+      // What a faction's ranks sell and give (faction-ranks-logic.ts).
+      factionRows.flatMap((row) => normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])).flatMap((rank) => [...rank.stock, ...(rank.gift ? [rank.gift] : [])].map((item) => item.name))),
+    ),
     // Every word the workshop's prep says, wherever it is written.
     texts: [
       ...beats.map((row) => `${str(row.title)}\n${str(row.body)}`),
@@ -371,7 +404,7 @@ export function exportWorkshopBundle(
       ...locationRows.map((row) => str(row.layout_description)),
       ...loreRows.map((row) => str(row.body)),
       ...npcRows.map((row) => [str(row.trait), str(row.role), ...stringsIn(parseJson<unknown>(str(row.personality_json), str(row.personality_json))), ...stringsIn(parseJson<unknown>(str(row.goals_json), str(row.goals_json)))].join("\n")),
-      ...factionRows.map((row) => `${str(row.blurb)}\n${str(row.goal)}`),
+      ...factionRows.map((row) => `${str(row.blurb)}\n${str(row.goal)}\n${normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])).map((rank) => rank.hook).join("\n")}`),
       ...mapRows.map((row) => str(row.notes)),
       ...allRows(`SELECT notes FROM overworld_maps WHERE campaign_id = ?`, workshopId).map((row) => str(row.notes)),
       getHouseRulesText(workshopId),
@@ -400,6 +433,7 @@ export function exportWorkshopBundle(
       // How it is dressed (docs/vtt-parity-implementation-plan.md 5.6).
       style: (str(row.style) === "parchment" || str(row.style) === "notice" ? str(row.style) : "plain") as "plain" | "parchment" | "notice",
       realm: str(row.realm_id),
+      priority: priorityFromColumn(Number(row.priority)),
     })),
     locations: locationRows.map((row) => ({
       name: str(row.name),
@@ -412,6 +446,7 @@ export function exportWorkshopBundle(
       // this bundle does not carry: it lands at home.
       realm: row.home === workshopId ? str(row.realm_id) : "",
       ref: refFor(row.home, "locations", str(row.id)),
+      hidden: Number(row.hidden) === 1,
       shared: row.home !== workshopId,
     })),
     npcs: npcRows.map((row) => ({
@@ -451,6 +486,9 @@ export function exportWorkshopBundle(
       members: allRows(`SELECT name FROM npcs WHERE campaign_id = ? AND faction_id = ?`, workshopId, String(row.id)).map((npc) => str(npc.name)),
       portrait: loadImage(row.portrait_path, budget),
       realms: parseJson<unknown[]>(str(row.realm_ids_json, "[]"), []).filter((id): id is string => typeof id === "string").slice(0, 20),
+      kind: normalizeFactionKind(row.kind),
+      ranks: normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])),
+      values: normalizeValues(parseJson<unknown>(str(row.values_json, "{}"), {})),
     })),
     encounters: encounterRows.map((row) => {
       const map = parseJson<Record<string, unknown>>(str(row.map_json, "{}"), {});
@@ -526,6 +564,8 @@ export function exportWorkshopBundle(
       };
     }),
     storyboard: [],
+    clues: [],
+    clocks: [],
     // The shelf: hand-built monsters, and items, spells and options, so a
     // prepared encounter or a pregen that names one finds it on the other
     // side; the whole shelf, or only what this workshop uses
@@ -535,6 +575,7 @@ export function exportWorkshopBundle(
       desc: entry.desc,
       stats: entry.draft.stats,
       extraDamagePerRound: entry.draft.extraDamagePerRound,
+      ...(entry.provenance ? { provenance: entry.provenance } : {}),
     })),
     homebrew: shelf.homebrew.map((entry) => ({
       kind: entry.kind as Exclude<typeof entry.kind, "monster">,
@@ -595,7 +636,12 @@ export function exportWorkshopBundle(
     dependsOn: common ? { name: common.title.slice(0, 80) } : null,
     // The workshop's own mark, or the mark of a book's creature or item
     // it takes along from the shelf.
-    privateSource: privateSourceOf(workshopId) || privateSourceOfEntries([...shelf.monsters.map((monster) => monster.id), ...shelf.homebrew.map((entry) => entry.id)]),
+    // An entry brought in with no known licence makes the bundle its
+    // owner's own too (src/lib/provenance/provenance-logic.ts).
+    privateSource:
+      privateSourceOf(workshopId) ||
+      privateSourceOfEntries([...shelf.monsters.map((monster) => monster.id), ...shelf.homebrew.map((entry) => entry.id)]) ||
+      privateMarkOf(shelf.report.private),
   };
 
   // The region maps, with their anchors as indexes into the places: the
@@ -640,6 +686,17 @@ export function exportWorkshopBundle(
       ref: refFor(workshopId, "beats", str(row.id)),
     };
   });
+  // The clues and clocks after the board, since they point into it.
+  const factionIndex = indexOf(factionRows);
+  Object.assign(
+    bundle,
+    storyForBundle(workshopId, {
+      beat: (id) => indexById.get(id) ?? null,
+      npc: (id) => at(npcIndex, id),
+      location: (id) => at(locationIndex, id),
+      faction: (id) => at(factionIndex, id),
+    }),
+  );
 
   return { bundle, skippedImages: budget.skipped, shelf: shelf.report };
 }

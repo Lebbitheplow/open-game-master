@@ -92,7 +92,7 @@ function handOfHealing(ctx: SpendContext, flurry: boolean, reachFt: number): Res
   const dice = `1${martialArtsDie(ctx.held.level)}+${ctx.mods.wis ?? 0}`.replace("+-", "-");
   // The monk's own dice (character-roll.ts rollOwnDice), whoever is healed.
   const rolled = rollOwnDice(campaign, sheet, healingParts(name, healedTarget(sheet, ally)), dice, { turn: ctx.turn }).total;
-  const gained = regainHitPoints(campaign, ctx.turnId, ally, rolled, `${name} (${sheet.name})`);
+  const gained = regainHitPoints(campaign, ctx.turnId, ally, rolled, `${name} (${sheet.name})`, sheet.id);
   const ended = physiciansTouch(ctx, ally);
   if (flurry && encounter && budget) {
     storeBudget(encounter, { ...budget, flurryStrikes: (budget.flurryStrikes ?? 1) - 1, oncePerTurn: [...budget.oncePerTurn, FLURRY_HEALED] });

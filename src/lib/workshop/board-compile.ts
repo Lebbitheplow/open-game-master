@@ -1,4 +1,5 @@
 import { BEAT_KINDS, boardGraph, routeOf, type BeatLinks, type Beat, type BeatKind, type BoardNode } from "./board.ts";
+import { clueWarnings, type Clue, type ClueWarning } from "../story/clues-logic.ts";
 
 // Compiling a storyboard into campaign structure.
 //
@@ -13,7 +14,9 @@ import { BEAT_KINDS, boardGraph, routeOf, type BeatLinks, type Beat, type BeatKi
 //   hook                -> the quest log
 //   encounter           -> encounter_templates, and a beat when the arrows
 //                          put the fight in the story's path
-//   secret              -> DM-only campaign notes
+//   secret              -> DM-only campaign notes, and a revelation the
+//                          board's clues point at (src/lib/story/clues-
+//                          logic.ts); the clues travel beside the board
 //
 // Arrows decide which scenes the party MUST play. A card reached by plain
 // arrows from the start of the board is on the spine and becomes a beat. A
@@ -80,6 +83,10 @@ export type CompiledBoard = {
   // Every kind that produced nothing, so the import can say what a board
   // does NOT contain before it is pressed.
   emptyKinds: BeatKind[];
+  // The clues written beside the board, and what the Three Clue check and
+  // the orphan check found, in plain words for the compile preview.
+  clueCount: number;
+  clueWarnings: ClueWarning[];
 };
 
 // An arc beat is one line of what happens. The body is folded in behind the
@@ -189,7 +196,10 @@ function triggerFor(node: BoardNode, byId: Map<string, BoardNode>): string {
   return `After "${routed.title}".`;
 }
 
-export function compileBoard(beats: Beat[]): CompiledBoard {
+// `elsewhere` is the revelations a clue may point at that are not cards on
+// this board (a card kept from an import, a WorldForge secret): a clue on
+// one of them is not an orphan.
+export function compileBoard(beats: Beat[], clues: Clue[] = [], elsewhere: ReadonlySet<string> = new Set()): CompiledBoard {
   const board = boardGraph(beats);
   const byId = new Map(board.nodes.map((node) => [node.id, node]));
   // Reading order, so the arc beats come out in the order the DM's arrows
@@ -209,6 +219,10 @@ export function compileBoard(beats: Beat[]): CompiledBoard {
     notes: [],
     premise: "",
     emptyKinds: [],
+    clueCount: clues.length,
+    clueWarnings: clueWarnings(beats, clues).filter(
+      (warning) => warning.kind !== "orphan" || !elsewhere.has(clues.find((clue) => clue.id === warning.aboutId)?.revelationId ?? ""),
+    ),
   };
 
   for (const node of ordered) {
@@ -289,6 +303,9 @@ export function compileBoard(beats: Beat[]): CompiledBoard {
 export type CompileSummary = {
   // One line per thing the import will create, for the confirmation screen.
   lines: string[];
+  // What the author should fix before play, in plain words: a revelation the
+  // story waits on with fewer than three clues, a clue that reveals nothing.
+  warnings: string[];
   // Why the arc will not be written, or "" when it will be.
   arcRefusal: string;
   total: number;
@@ -326,6 +343,9 @@ export function summarizeCompile(
       `${compiled.moments.length} planned moment${compiled.moments.length === 1 ? "" : "s"} on routes that may not be taken`,
     );
   }
+  if (compiled.clueCount) {
+    lines.push(`${compiled.clueCount} clue${compiled.clueCount === 1 ? "" : "s"} the storyteller can give from anywhere`);
+  }
 
   let arcRefusal = "";
   if (targetHasArc && arcMode === "append") {
@@ -346,5 +366,5 @@ export function summarizeCompile(
     lines.push(`a story arc of ${compiled.arcBeats.length} beats`);
   }
 
-  return { lines, arcRefusal, total: lines.length };
+  return { lines, warnings: compiled.clueWarnings.map((warning) => warning.message), arcRefusal, total: lines.length };
 }

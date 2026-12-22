@@ -1,6 +1,7 @@
 import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { storyboardBeatBodySchema } from "@/lib/schemas/storyboard-beat";
-import { deleteBeat, updateBeat } from "@/lib/db/workshop-beats";
+import { deleteBeat, getBeatIn, updateBeat } from "@/lib/db/workshop-beats";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
 import { checkBeat, linksWithin } from "@/lib/workshop/board";
 import { storyboardInventory } from "@/lib/db/workshop-common";
 
@@ -20,10 +21,15 @@ export async function PATCH(
   if (isErrorResponse(context)) {
     return context;
   }
-  const parsed = storyboardBeatBodySchema.safeParse(await request.json().catch(() => ({})));
+  const { base, rest } = takeBase(await request.json().catch(() => ({})));
+  const parsed = storyboardBeatBodySchema.safeParse(rest);
   if (!parsed.success) {
     return Response.json({ error: "That card could not be read." }, { status: 400 });
   }
+  // In a shared workshop: a save over another author's newer one (a rewrite
+  // or a move of the card) is refused with theirs (record-guard.ts).
+  const clash = recordClash(campaignId, "story", beatId, base, context.user.id, () => getBeatIn(campaignId, beatId));
+  if (clash) return clash;
   const checked = checkBeat(parsed.data);
   if ("error" in checked) {
     return Response.json({ error: checked.error }, { status: 400 });
@@ -38,6 +44,7 @@ export async function PATCH(
     ...checked.beat,
     links: linksWithin(checked.beat.links, inventory),
   });
+  if (beat) recordSaved(campaignId, "story", beatId, context.user.id);
   return beat
     ? Response.json({ beat })
     : Response.json({ error: "No such card." }, { status: 404 });

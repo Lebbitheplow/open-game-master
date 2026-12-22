@@ -62,6 +62,31 @@ export function abilityAreaShape(stats: { traits?: string[] }, ability: string):
 
 type Creature = { id: string; name: string };
 
+// The squares one placement of an area covers: from `origin`, pointed at
+// `target`, for a caster filling `casterSpace`. areaProblem judges a named
+// list against these, and the turn the server plays for a creature aims its
+// breath over the same ones (enemy-special.ts), so what it picks is never a
+// placement the check below refuses.
+export function placementCells(map: { terrain: string; width: number; height: number }, area: AreaShape, casterSpace: XY[], origin: XY, target: XY): number[] {
+  const shape: TemplateShape = area.shape === "cylinder" ? "sphere" : area.shape;
+  // A burst around a creature larger than a square spreads from its whole
+  // space: every square within reach of any square it fills.
+  const around = area.self && shape === "sphere" && casterSpace.length > 1 ? casterSpace : null;
+  // A cube from its caster (Thunderwave) sits against the caster's side, the
+  // caster outside it, as the Hand's aim lays it (area-shape.ts
+  // blastTemplate). Laid from the caster's own square it reached two
+  // squares out, and a creature 15 feet off was refused.
+  const fromSide = area.self && shape === "cube";
+  const laid = (from: XY) => {
+    if (fromSide) {
+      const spec = blastTemplate(area, { caster: from, toward: target });
+      return spec ? templateTiles(map, spec) : [];
+    }
+    return templateTiles(map, { shape, origin: from, target: around ? from : target, sizeFeet: area.feet });
+  };
+  return (around ?? [origin]).flatMap(laid);
+}
+
 // Feet from the nearest square a caster fills to a point (SRD 5.1, Range), as
 // every other range on the board is measured. From a Large caster's top-left
 // square a point 60 feet from its side read 65 and was refused.
@@ -105,23 +130,11 @@ export function areaProblem(input: {
   const casterSpace = caster
     ? footprintTiles({ x: caster.x, y: caster.y }, tokenFootprint(caster))
     : [];
-  // A burst around a creature larger than a square spreads from its whole
-  // space: every square within reach of any square it fills.
+  // A burst around a creature larger than a square is laid once, from its
+  // whole space (placementCells).
   const around = input.area.self && shape === "sphere" && casterSpace.length > 1 ? casterSpace : null;
-  // A cube from its caster (Thunderwave) sits against the caster's side, the
-  // caster outside it, as the Hand's aim lays it (area-shape.ts
-  // blastTemplate). Laid from the caster's own square it reached two
-  // squares out, and a creature 15 feet off was refused.
-  const fromSide = input.area.self && shape === "cube";
   const holds = (origin: XY, target: XY) => {
-    const laid = (from: XY) =>
-      fromSide
-        ? (() => {
-            const spec = blastTemplate(input.area, { caster: from, toward: target });
-            return spec ? templateTiles(map, spec) : [];
-          })()
-        : templateTiles(map, { shape, origin: from, target: around ? from : target, sizeFeet: input.area.feet });
-    const cells = new Set((around ?? [origin]).flatMap(laid));
+    const cells = new Set(placementCells(map, input.area, casterSpace, origin, target));
     return placed.every((creature) => creature.cells.some((cell) => cells.has(cell)));
   };
   const reach = Math.max(1, Math.round(input.area.feet / FEET_PER_TILE));
@@ -220,7 +233,7 @@ export function creaturesInBlast(input: {
 
 // The creatures with a square among `cells`: an enemy by every square of
 // its size, a character by its own.
-function standingIn(
+export function standingIn(
   width: number,
   tokens: ReturnType<typeof listStandings>,
   cells: ReadonlySet<number>,

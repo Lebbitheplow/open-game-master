@@ -75,6 +75,16 @@ export async function register() {
         console.error("[dm] could not recover what the restart interrupted", error);
       }
 
+      // Session recaps go to a campaign's Discord channel when they are
+      // written, and a post Discord asked to wait for is tried again
+      // (src/lib/discord/recap-post.ts). A failure must not stop the server.
+      try {
+        const { ensureDiscordRecapPosts } = await import("@/lib/discord/recap-post");
+        ensureDiscordRecapPosts();
+      } catch (error) {
+        console.error("[discord] could not listen for session recaps", error);
+      }
+
       // Tables waiting for everyone lost their timers with the process
       // (src/lib/dm/table-wait.ts). The loop is loaded first so a deadline
       // that passed while the server was down can wake the DM.

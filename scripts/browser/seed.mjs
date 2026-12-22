@@ -679,6 +679,29 @@ const romanceTables = {};
   }
 }
 
+// A table per viewport for [[dice]] in lore (174-lore-dice-at-table): the
+// lead runs it as its GM, so the storyteller's own search_lore is theirs to
+// call, and the player is seated to read the same numbers.
+const loreDiceTables = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `Wolf Ferry Table (${viewport})`,
+    description: "A river crossing with a toll.",
+    theme: "high-fantasy",
+    maxPlayers: 6,
+    startingLevel: 3,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if (seated.error) {
+    throw new Error(`the player could not join ${table.title}: ${seated.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Wren Ashford", class: "ranger", level: 3 }));
+  loreDiceTables[viewport] = table.id;
+}
+
 // A table per viewport for the DM's Stop (issue 383): its turn runs against
 // a model the scenario starts and never lets answer.
 const stopTables = {};
@@ -1387,6 +1410,146 @@ const gmTools = {};
     }
     const encounter = encounterRows.getActiveEncounter(table.id);
     gmTools[viewport] = { id: table.id, hero: hero.id, goblins: encounterRows.listEnemies(encounter.id).map((enemy) => enemy.id) };
+  }
+}
+
+// A table the lead runs, with the GM's prep on it (scenario story-prep):
+// a hidden card the story waits on with one clue, a faction with a clock
+// half full, and a quest with a clock of its own. One per viewport, since
+// the scenario fills a clock and gives a clue.
+const storyPrep = {};
+{
+  const { insertBeat } = await import("../../src/lib/db/workshop-beats.ts");
+  const { insertStoryClue } = await import("../../src/lib/db/story-clues.ts");
+  const { insertStoryClock } = await import("../../src/lib/db/story-clocks.ts");
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { insertQuest } = await import("../../src/lib/db/quests.ts");
+  const { getDatabase: storyDb } = await import("../../src/lib/db/core.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Story Prep Table (${viewport})`,
+      description: "A table its GM prepared with secrets, clues and clocks.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the story prep table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "rogue", level: 2 }));
+    const card = (kind, title) => {
+      const made = insertBeat(table.id, { kind, title, body: "", links: {}, edges: [], routes: {}, x: 0, y: 0 });
+      if ("error" in made) throw new Error(made.error);
+      return made;
+    };
+    const secret = card("secret", "The reeve sold the miller's daughter");
+    const confront = card("event", "Confront the reeve");
+    storyDb().prepare(`UPDATE workshop_beats SET edges_json = ? WHERE id = ?`).run(JSON.stringify([confront.id]), secret.id);
+    insertStoryClue(table.id, { revelationId: secret.id, text: "A torn page in the reeve's ledger", target: null });
+    const cult = insertFaction(table.id, { name: "The River Cult", goal: "Wake the drowned god" });
+    const quest = insertQuest({ campaignId: table.id, title: "Find the miller's daughter" });
+    const ritual = insertStoryClock(table.id, { name: "The ritual at the weir", segments: 4, attachKind: "faction", attachId: cult.id, fills: "the dead rise in the churchyard.", pace: "manual", filled: 2 });
+    insertStoryClock(table.id, { name: "The trail goes cold", segments: 6, attachKind: "quest", attachId: quest.id, fills: "she is taken downriver.", pace: "day" });
+    storyPrep[viewport] = { id: table.id, secret: secret.id, ritual: ritual.id };
+  }
+}
+
+// A table the GM runs, with a world that moves (scenario living-world): the
+// party in Millbrook, Fairhaven one road away, and a faction to hold it.
+// One per viewport, since the scenario changes a place and shares news.
+const livingWorld = {};
+{
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { upsertCurrentLocation, insertKnownLocation, setLocationLinks } = await import("../../src/lib/db/locations.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Living World Table (${viewport})`,
+      description: "A table whose world changes while the party is away.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the living world table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "rogue", level: 2 }));
+    const millbrook = upsertCurrentLocation({ campaignId: table.id, name: "Millbrook", connections: ["Fairhaven"] });
+    setLocationLinks(millbrook.id, { ambience: { bed: "town", music: "" } });
+    const fairhaven = insertKnownLocation({ campaignId: table.id, name: "Fairhaven", connections: ["Millbrook"] });
+    setLocationLinks(fairhaven.id, { ambience: { bed: "town", music: "" } });
+    // A rank of grievance, so the party's doing lands one (who did it).
+    const ironHand = insertFaction(table.id, { name: "The Iron Hand", goal: "Take the river valley", power: 3, ranks: [{ id: "wanted", at: -2, name: "Wanted" }] });
+    livingWorld[viewport] = { id: table.id, millbrook: millbrook.id, fairhaven: fairhaven.id, ironHand: ironHand.id };
+  }
+}
+
+// A table the lead runs with a ranked faction and a god (scenario
+// faction-ranks, src/lib/dm/faction-ranks-logic.ts): the party stands at +2
+// with the Reed Court, one step short of Sworn Blade, whose member keeps a
+// smithy; the Morning Lord has nobody worshipping it yet. One per viewport,
+// since the scenario moves standing and names a patron.
+const factionRanks = {};
+{
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { createNpcFromDraft } = await import("../../src/lib/db/npcs.ts");
+  const { blankDraft } = await import("../../src/lib/npcs/forge.ts");
+  const { insertShop } = await import("../../src/lib/db/shops.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Faction Ranks Table (${viewport})`,
+      description: "A table with a ranked faction and a god.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the faction ranks table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "rogue", level: 2 }));
+    const court = insertFaction(table.id, {
+      name: "The Reed Court",
+      blurb: "Ferrymen and toll-keepers of the fens.",
+      goal: "Own every crossing on the river",
+      ranks: [
+        { id: "wanted", at: -3, name: "Wanted", priceShift: 50 },
+        { id: "friend", at: 1, name: "Friend of the Court", priceShift: -10 },
+        {
+          id: "blade",
+          at: 3,
+          name: "Sworn Blade",
+          title: "Blade",
+          priceShift: -20,
+          stock: [{ name: "Reed-court longsword", priceCp: 2000 }],
+          gift: { name: "Reed signet", priceCp: 500 },
+          hook: "The Court asks its Blades to escort a barge through the fens.",
+          blessing: { name: "Reed-blessed", modifiers: [{ field: "save", mode: "add", value: 1 }] },
+        },
+      ],
+    });
+    const god = insertFaction(table.id, {
+      name: "The Morning Lord",
+      blurb: "The sun that rises over the fens.",
+      kind: "deity",
+      values: { honours: ["laid_to_rest", "mercy"], abhors: ["necromancy"] },
+      ranks: [{ id: "devout", at: 2, name: "Devout", title: "Dawnsworn", blessing: { name: "Dawn's Grace", modifiers: [{ field: "save", mode: "add", value: 1 }] } }],
+    });
+    const keeper = createNpcFromDraft(table.id, { ...blankDraft(), name: "Wendel Reedsmith", factionId: court.id });
+    insertShop(table.id, { name: "Reedside Arms", keeperNpcId: keeper.id, kind: "smith", markup: 1, stock: [{ itemName: "Dagger", qty: 3, priceCp: 200, note: "" }] });
+    setParty(table.id, { ...getParty(table.id), reputation: { [court.id]: 2 } });
+    factionRanks[viewport] = { id: table.id, court: court.id, god: god.id, wren: wren.id };
   }
 }
 
@@ -3372,6 +3535,133 @@ const attractionTables = {};
   }
 }
 
+// A workshop feat with actions and a bonus asked at the roll, held by the
+// lead's fighter in a fight with one goblin (scenario workshop-feature-actions):
+// its actions are Hand cards (src/lib/battlemap/hand-actions.ts).
+const FEATURE_ACTION_TITLE = "Ember Lane";
+const featureActionTables = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { createHomebrew } = await import("../../src/lib/db/homebrew.ts");
+  const { normalizeHomebrewData } = await import("../../src/lib/homebrew/gear.ts");
+  const featData = normalizeHomebrewData("feat", {
+    desc: "Fire answers you.",
+    prerequisite: "",
+    uses: { count: 2, recharge: "short", action: "bonus", effect: { kind: "none" } },
+    effects: [{ kind: "situational", applies: "attack", amount: "2", when: "you moved 20 feet straight toward the target" }],
+    actions: [
+      {
+        name: "Searing Lash",
+        activation: "bonus",
+        cost: { kind: "use" },
+        range: { kind: "feet", feet: 30 },
+        target: { kind: "creature", count: 1 },
+        steps: [
+          { kind: "save", ability: "dex", dc: { from: "cha" }, onSuccess: "half" },
+          { kind: "damage", dice: "2d6", type: "fire" },
+          { kind: "condition", condition: "prone", rounds: 1 },
+        ],
+      },
+    ],
+  }, "Ember Adept");
+  if (!("data" in featData)) throw new Error(`the ember feat did not normalize: ${featData.error}`);
+  createHomebrew(player.id, { kind: "feat", name: "Ember Adept", data: featData.data });
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(player.id, {
+      title: `${FEATURE_ACTION_TITLE} (${viewport})`,
+      description: "One goblin in a lane of embers.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(world.owner.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the lead at the ember lane: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Tamsin Reed", class: "fighter", level: 3, feats: ["Ember Adept"], abilities: { str: 14, dex: 12, con: 12, int: 10, wis: 10, cha: 16 }, equipment: [{ name: "Longsword", qty: 1, equipped: true }] }));
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    if (!started.ok) throw new Error(`the ember lane's fight did not start: ${started.error}`);
+    await keepOpeningRolls(table.id);
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    const [goblin] = encounterRows.listEnemies(encounter.id);
+    for (const token of maps.listTokens(board.id)) {
+      maps.moveToken(token.id, 2, token.refId === goblin.id ? 4 : 2, 0);
+    }
+    const place = encounter.order.findIndex((entry) => entry.characterId === hero.id);
+    if (place < 0) throw new Error("the ember lane's fighter has no place in the order");
+    encounterRows.saveEncounter({ ...encounterRows.getActiveEncounter(table.id), orderReady: true, round: Math.max(1, encounter.round), turnIndex: place, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    featureActionTables[viewport] = { id: table.id, hero: hero.id, goblin: goblin.id };
+  }
+}
+
+// Items that grow and enhancements (scenario evolving-items): a table the
+// lead runs as its GM, the player's hero carrying a growing blade two souls
+// short of its first stage and a longsword with a rune laid on it. The
+// lead's workshop holds the blade, the rune and a body enhancement.
+const EVOLVING_TITLE = "Cinder Barrow";
+const evolvingTables = {};
+{
+  const { createHomebrew } = await import("../../src/lib/db/homebrew.ts");
+  const { normalizeHomebrewData } = await import("../../src/lib/homebrew/gear.ts");
+  const make = (kind, name, raw) => {
+    const made = normalizeHomebrewData(kind, raw, name);
+    if (!("data" in made)) throw new Error(`${name} did not normalize: ${made.error}`);
+    return createHomebrew(world.owner.id, { kind, name, data: made.data });
+  };
+  make("item", "Ashen Brand", {
+    desc: "A blade that drinks the last breath of what it fells.",
+    itemKind: "magic_item",
+    rarity: "uncommon",
+    requiresAttunement: true,
+    weapon: { category: "martial", kind: "melee", damage: "1d8 slashing", base: "Longsword" },
+    effects: [],
+    growth: {
+      counter: "souls",
+      feeds: [{ on: "slay", amount: 1 }],
+      stages: [
+        { at: 3, name: "Ashen Brand, Kindled", desc: "Embers wake along its edge.", effects: [{ kind: "resistance", types: ["fire"] }], weaponRiders: { extra: [{ dice: "1d4", type: "fire" }] } },
+        { at: 8, name: "Cinderheart", rarity: "rare", looks: "magic-staff", weaponRiders: { bonus: 1 } },
+      ],
+    },
+    recipe: { gp: 250, days: 10, tool: "smith's tools", minLevel: 3 },
+  });
+  const sigil = make("enhancement", "Frost Sigil", { desc: "A rune of rime.", noun: "rune", appliesTo: ["melee"], craft: { gp: 50, days: 2, tool: "smith's tools" }, effects: [{ kind: "resistance", types: ["cold"] }], weaponRiders: { extra: [{ dice: "1d4", type: "cold" }] } });
+  make("enhancement", "Tidemark", { desc: "Waves inked down the spine.", noun: "tattoo", appliesTo: ["body"], effects: [{ kind: "speed", mode: "swim", feet: 30 }] });
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${EVOLVING_TITLE} (${viewport})`,
+      description: "A barrow of banked coals.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) throw new Error(`could not seat the player at the barrow: ${seated.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, player.id, 3, heroInput({
+      name: "Brannoc Vale",
+      class: "fighter",
+      level: 3,
+      abilities: { str: 16, dex: 12, con: 14, int: 10, wis: 10, cha: 10 },
+      equipment: [
+        { name: "Ashen Brand", qty: 1, equipped: true, attuned: true, growth: { count: 2, stage: 0 } },
+        { name: "Longsword", qty: 1, enhancements: [{ id: sigil.id, name: "Frost Sigil" }] },
+      ],
+    }));
+    evolvingTables[viewport] = { id: table.id, hero: hero.id };
+  }
+}
+
 // Portent's numbers on a real parked roll: a table the player runs, with the
 // lead's hero a School of Divination wizard holding two numbers.
 const PORTENT_TITLE = "Seer's Table";
@@ -4114,6 +4404,540 @@ for (const viewport of ["desktop", "phone"]) {
     content: "The caravan stops at the toll bridge as the sun goes down. The bridge-warden wants a word.",
   });
   weekly[viewport] = { id: table.id, title: `The Weekly Road (${viewport})`, rider: rider.id };
+}
+
+// A table whose first session ended (the coauthors-proposals scenario): its
+// World tab's From play lists what the session proposes for the world. The
+// seeded server has no text model, so the list is the names the session
+// said that the world does not have yet, each with its line.
+const { endSession: endSeededSession } = await import("../../src/lib/dm/session-hold.ts");
+const fromPlay = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `The Drowned Bell (${viewport})`,
+    description: "A harbour town where the party spent one evening.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 2,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false },
+  });
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+  for (const content of [
+    "Rain lashes the docks. A hooded woman named Sela Marrow waits by the bell tower.",
+    "Sela Marrow says she serves the Order of the Gilded Gate, and that the harbour master owes her a debt.",
+    "She presses a brass key into your hand: the Tidewarden's Key.",
+  ]) {
+    messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
+  }
+  endSeededSession(table.id, { id: world.owner.id, username: world.owner.username });
+  fromPlay[viewport] = { id: table.id, title: `The Drowned Bell (${viewport})` };
+}
+
+// A table that talks in the voice room (the transcript-export scenario): two
+// sessions of what was said aloud, the second in play, and secrets the GM
+// keeps from the player's export. One per viewport so each run edits its own.
+const transcriptTables = {};
+{
+  const voiceLines = await import("../../src/lib/db/voice-transcript.ts");
+  const { publishPersisted } = await import("../../src/lib/events.ts");
+  const factRows = await import("../../src/lib/db/facts.ts");
+  const loreRows = await import("../../src/lib/db/lore.ts");
+  const questRows = await import("../../src/lib/db/quests.ts");
+  const npcRows = await import("../../src/lib/db/npcs.ts");
+  const pinRows = await import("../../src/lib/db/pins.ts");
+  const pause = () => new Promise((resolve) => setTimeout(resolve, 5));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Saltmere Bell (${viewport})`,
+      description: "A harbour town whose bell tolls at midnight, though nobody rings it.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) throw new Error(`could not seat the player at the Saltmere table: ${joined.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+    sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Mira Holt", class: "rogue", level: 2 }));
+    const narrate = (content) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content });
+    const bell = narrate("The bell of Saltmere tolls at midnight, and the harbour falls silent.");
+    voiceLines.insertTranscriptLines(table.id, player.id, [
+      { speaker: "Mira Holt", text: "Who rings a bell at midnight?", startedAt: "2026-12-01T20:00:00.000Z", clockLabel: "" },
+    ]);
+    voiceLines.insertTranscriptLines(table.id, world.owner.id, [
+      { speaker: "Wren Ashby", text: "Nobody honest. I climb the tower to look.", startedAt: "2026-12-01T20:00:20.000Z", clockLabel: "" },
+    ]);
+    await pause();
+    publishPersisted(table.id, "session_ended", { at: Date.now(), userId: world.owner.id, name: "owner", number: 1 });
+    await pause();
+    publishPersisted(table.id, "session_started", { at: Date.now(), userId: world.owner.id, name: "owner", number: 2 });
+    await pause();
+    // A long night on the harbour: more lines than the table's snapshot of a
+    // hundred, so a jump back to session 1's bell brings in older lines
+    // first, and a memory pinned on an early hour is out of the snapshot too.
+    const hours = [];
+    for (let hour = 1; hour <= 110; hour += 1) {
+      hours.push(narrate(`Hour ${hour} of the watch: the tide turns along the harbour wall.`));
+    }
+    const pinned = hours[2];
+    pinRows.createPin({ campaignId: table.id, messageId: pinned.id, text: pinned.content, isFullMessage: true, pinnedByUserId: world.owner.id });
+    const rope = narrate("In the tower you find the bell rope cut clean, and salt on the stair.");
+    voiceLines.insertTranscriptLines(table.id, player.id, [
+      { speaker: "Mira Holt", text: "The rope was cut with a silver blade.", startedAt: "2026-12-08T20:00:00.000Z", clockLabel: "" },
+    ]);
+    voiceLines.insertTranscriptLines(table.id, world.owner.id, [
+      { speaker: "Speaker", text: "Then someone in this town owns a silver knife.", startedAt: "2026-12-08T20:00:30.000Z", clockLabel: "" },
+      { speaker: "Speaker", text: "Let us ask the harbourmaster.", startedAt: "2026-12-08T20:01:00.000Z", clockLabel: "" },
+    ]);
+    factRows.insertFact({ campaignId: table.id, category: "world", subject: "The bell", fact: "It tolls at midnight.", source: "manual" });
+    factRows.insertFact({ campaignId: table.id, category: "world", subject: "The harbourmaster", fact: "The harbourmaster rings the bell for the smugglers.", knownBy: "dm", source: "manual" });
+    loreRows.insertLoreEntry({ campaignId: table.id, category: "history", title: "The Saltmere Bell", body: "Cast a century ago.\n:::secret\nCast from a drowned crown.\n:::", tags: [] });
+    questRows.insertQuest({ campaignId: table.id, title: "Find who rings the bell", visibility: "party", objectives: [{ id: "o1", text: "Climb the tower", done: true }] });
+    const tamsin = npcRows.upsertNpc({ campaignId: table.id, name: "Old Tamsin", role: "bell-keeper" });
+    npcRows.markNpcMet(tamsin.id);
+    transcriptTables[viewport] = { id: table.id, title: `The Saltmere Bell (${viewport})`, bellId: bell.id, ropeId: rope.id, pinnedId: pinned.id };
+  }
+}
+
+// A table whose party has met people and places over two sessions (the
+// codex scenario, notes wave C1): a fence named in the story and a monk the
+// party dealt with, a factor nobody has heard of yet, an inn and its cellar
+// reached, an archive only rumoured, a party fact and a GM secret, lore that
+// [[links]] the fence, and a bond. The lead steers this AI-run table; the
+// player reads the codex as a player. One per viewport, since the scenario
+// renames the fence. Pictures are on, so the lead is offered Paint on an
+// entry with no picture, and session 1 has a recap naming the fence, so the
+// rename's preview lists it under Recaps.
+const codexTables = {};
+{
+  const codexRecaps = await import("../../src/lib/db/session-recaps.ts");
+  const npcs = await import("../../src/lib/db/npcs.ts");
+  const bonds = await import("../../src/lib/db/relationships.ts");
+  const places = await import("../../src/lib/db/locations.ts");
+  const facts = await import("../../src/lib/db/facts.ts");
+  const events = await import("../../src/lib/events.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Lantern Coast (${viewport})`,
+      description: "Smugglers, a drowned library and the people who keep its secrets.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the codex table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+    const tamsin = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Tamsin Holt", class: "fighter", level: 2 }));
+    const say = (content, extra = {}) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType: "dm", speech: [], content, ...extra });
+    const inn = places.upsertCurrentLocation({ campaignId: table.id, name: "The Gilded Goose" });
+    places.insertKnownLocation({ campaignId: table.id, name: "The Sunken Archive" });
+    const marla = npcs.upsertNpc({ campaignId: table.id, name: "Marla Venn", trait: "Fences cult coin.", gender: "Female" });
+    const oswin = npcs.upsertNpc({ campaignId: table.id, name: "Brother Oswin", gender: "Male" });
+    npcs.markNpcMet(oswin.id);
+    npcs.upsertNpc({ campaignId: table.id, name: "The Hooded Factor" });
+    say("Rain hammers the shutters of the Gilded Goose as you shoulder inside.", { locationId: inn.id });
+    say("Marla Venn waves you over to a corner table and slides a sealed letter across.");
+    events.publishPersisted(table.id, "session_ended", { at: Date.now(), userId: world.owner.id, name: "Lead", number: 1 });
+    events.publishPersisted(table.id, "session_started", { at: Date.now(), userId: world.owner.id, name: "Lead", number: 2 });
+    const cellar = places.upsertCurrentLocation({ campaignId: table.id, name: "Goose Cellar" });
+    places.setLocationParent(table.id, cellar.id, "The Gilded Goose");
+    say("Below the inn, Brother Oswin is counting crates by candlelight.", { locationId: cellar.id });
+    say("Brother Oswin swears Marla Venn has never set foot in the cellar.");
+    facts.insertFact({ campaignId: table.id, category: "npc", subject: "Marla Venn", fact: "Marla Venn owes the dockside guild a great deal of silver.", source: "manual" });
+    facts.insertFact({ campaignId: table.id, category: "npc", subject: "Marla Venn", fact: "Marla Venn reports to the Hooded Factor.", knownBy: "dm", source: "manual" });
+    getDatabase()
+      .prepare(`INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, created_at, updated_at) VALUES (?, ?, 'culture', ?, ?, '[]', 0, 'party', ?, ?)`)
+      .run(crypto.randomUUID(), table.id, "The Lantern Coast", "Smugglers' coves line the coast. [[Marla Venn]] knows most of them.", new Date().toISOString(), new Date().toISOString());
+    const bond = bonds.ensureRelationship({ campaignId: table.id, characterId: tamsin.id, characterName: tamsin.name, subjectKind: "npc", subjectName: "Marla Venn" });
+    bonds.patchRelationship(bond.id, { approval: 30 });
+    campaigns.updateStorySettings(table.id, { imageGenerationEnabled: true });
+    codexRecaps.upsertRecapJob({ campaignId: table.id, number: 1, fromSeq: 1, toSeq: 2, startedAt: "", endedAt: new Date().toISOString(), boot: "seed" });
+    codexRecaps.saveRecapText(table.id, 1, {
+      party: {
+        leftOff: "Marla Venn slid a sealed letter across the table at the Gilded Goose, and nobody has opened it yet.",
+        inShort: ["You sheltered from the rain at the Gilded Goose.", "Marla Venn found you before you found her."],
+        story: ["Rain drove you into the Gilded Goose, where Marla Venn was waiting with a letter."],
+      },
+      gm: { secrets: ["Marla Venn reports to the Hooded Factor."], arcs: [], quests: [] },
+      source: "record",
+      attendees: [],
+    });
+    codexTables[viewport] = { id: table.id, title: `The Lantern Coast (${viewport})`, marla: marla.id, inn: inn.id };
+  }
+}
+
+// A campaign a person runs that plays at a kitchen table or on Discord and
+// keeps its sessions here (the session-upload scenario): the owner holds the
+// GM seat, one player has a hero, and nothing has been played in the page,
+// so the chronicle offers the first session. One per viewport.
+const elsewhere = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `The Kitchen Table (${viewport})`,
+    description: "A campaign played around a kitchen table on Fridays.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 1,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const joinedElsewhere = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if ("error" in joinedElsewhere) {
+    throw new Error(`could not seat the player at the kitchen table: ${joinedElsewhere.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Mara Quill", class: "rogue", level: 1 }));
+  elsewhere[viewport] = { id: table.id, title: `The Kitchen Table (${viewport})` };
+}
+
+// The same kind of table for the scenario that brings recordings in from
+// outside the dialog (a link, the apps' share sheet, a drop), so it never
+// meets the sessions the session-upload scenario adds.
+const sharedIn = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `The Long Table (${viewport})`,
+    description: "A campaign played on Discord, recorded by a bot.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 1,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const joinedShared = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if ("error" in joinedShared) {
+    throw new Error(`could not seat the player at the long table: ${joinedShared.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Iven Ash", class: "fighter", level: 1 }));
+  sharedIn[viewport] = { id: table.id, title: `The Long Table (${viewport})` };
+}
+
+// Session recaps (src/lib/dm/session-recap.ts): a weekly table whose first
+// session has ended and whose recap is written, unread by the player: the
+// Last session card in the between-sessions banner, Story > Sessions, the
+// reader with the player's own part, and "Recap ready" on the home. The
+// rows are written as the job writes them, so the run never waits on a
+// model. One per viewport so each run starts unread.
+const recapReady = {};
+{
+  const { publishPersisted } = await import("../../src/lib/events.ts");
+  const recapStore = await import("../../src/lib/db/session-recaps.ts");
+  const { insertFact } = await import("../../src/lib/db/facts.ts");
+  const npcStore = await import("../../src/lib/db/npcs.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const title = `The Lantern Road (${viewport})`;
+    const table = campaigns.createCampaign(world.owner.id, {
+      title,
+      description: "A table that meets on Thursdays.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) {
+      throw new Error(`could not seat the player at ${title}: ${joined.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const lead = sheets.createSheet(table.id, world.owner.id, 2, heroInput({ name: "Wren Ashby", class: "ranger", level: 2 }));
+    const hero = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Tamsin Holt", class: "fighter", level: 2 }));
+    const say = (authorType, content, extra = {}) =>
+      messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType, speech: [], content, ...extra });
+    say("dm", "The ferry lantern swings over the black water. Old Mara waits on the far bank.");
+    say("player", "I hail the ferrywoman and ask her price.", { userId: player.id, characterId: hero.id });
+    say("dm", "Old Mara names her price: a silver bell from the drowned chapel. The ferry stays moored until you bring it. What do you do?");
+    npcStore.upsertNpc({ campaignId: table.id, name: "Old Mara", attitude: "indifferent", gender: "Female" });
+    npcStore.markNpcMet(npcStore.getNpcByName(table.id, "Old Mara").id);
+    insertFact({ campaignId: table.id, category: "npc", subject: "Old Mara", fact: "Old Mara keeps the only ferry across the Blackwater.", knownBy: "party", source: "manual" });
+    insertFact({ campaignId: table.id, category: "npc", subject: "Old Mara", fact: "Old Mara drowned the chapel's priest.", knownBy: "dm", source: "manual" });
+    const ended = Date.now() - 2 * 60 * 60 * 1000;
+    publishPersisted(table.id, "session_ended", { at: ended, userId: world.owner.id, name: world.owner.username, number: 1 });
+    say("system", "Session 1 ends.", { glyph: "cue-bell" });
+    const endSeq = getDatabase().prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type = 'session_ended'`).get(table.id).seq;
+    const startedAt = new Date(ended - (3 * 60 + 10) * 60 * 1000).toISOString();
+    recapStore.upsertRecapJob({ campaignId: table.id, number: 1, fromSeq: 1, toSeq: endSeq, startedAt, endedAt: new Date(ended).toISOString(), boot: "seed" });
+    const attendees = [
+      { userId: world.owner.id, name: world.owner.username, characterId: lead.id, characterName: "Wren Ashby" },
+      { userId: player.id, name: player.username, characterId: hero.id, characterName: "Tamsin Holt" },
+    ];
+    recapStore.saveRecapText(table.id, 1, {
+      party: {
+        leftOff: "The party stands on the ferry landing at dusk. Old Mara will not cast off until someone brings her the silver bell from the drowned chapel, and the chapel lies under the Blackwater.",
+        inShort: ["The party reached the Blackwater ferry.", "Tamsin hailed Old Mara and asked her price.", "Old Mara asked for the silver bell from the drowned chapel."],
+        story: [
+          "The caravan road ended at the Blackwater, where a single lantern swung over the ferry. Old Mara waited on the far bank.",
+          "Tamsin Holt hailed the ferrywoman and asked her price. Old Mara named it: the silver bell from the drowned chapel, and the ferry would stay moored until it was brought.",
+        ],
+      },
+      gm: { secrets: ["Old Mara drowned the chapel's priest. (the party does not know this)"], arcs: [], quests: [] },
+      source: "model",
+      attendees,
+    });
+    recapStore.saveSeat({ campaignId: table.id, number: 1, userId: world.owner.id, characterId: lead.id, characterName: "Wren Ashby", seat: { did: ["You scouted the landing for tracks."], rest: ["Tamsin bargained with Old Mara."] }, read: false });
+    recapStore.saveSeat({
+      campaignId: table.id,
+      number: 1,
+      userId: player.id,
+      characterId: hero.id,
+      characterName: "Tamsin Holt",
+      seat: { did: ["You hailed Old Mara and asked the ferry's price.", "You learned she wants the silver bell from the drowned chapel."], rest: ["Wren scouted the landing for tracks."] },
+      read: false,
+    });
+    recapReady[viewport] = { id: table.id, title, hero: hero.id };
+  }
+}
+
+// A session recap's Discord post (src/lib/discord/recap-post.ts), at tables a
+// person runs, so every recap waits for the GM: one waiting to be read and
+// posted, one posted and edited since (Update the post), and one whose
+// webhook Discord said is gone. The rows are written as the poster writes
+// them: the run never reaches Discord, and nothing here presses Post.
+const discordRecaps = {};
+{
+  const { publishPersisted } = await import("../../src/lib/events.ts");
+  const recapStore = await import("../../src/lib/db/session-recaps.ts");
+  const discordStore = await import("../../src/lib/db/discord.ts");
+  // A webhook address of the right shape that names no real channel.
+  const webhook = `https://discord.com/api/webhooks/100000000000004321/${"seed".repeat(16)}`;
+  for (const viewport of ["desktop", "phone"]) {
+    discordRecaps[viewport] = {};
+    for (const [kind, name] of [["review", "The Ferry Post"], ["changed", "The Bell Ledger"], ["gone", "The Silent Channel"]]) {
+      const title = `${name} (${viewport})`;
+      const table = campaigns.createCampaign(world.owner.id, {
+        title,
+        description: "A table that plays on Discord and keeps its story here.",
+        theme: "high-fantasy",
+        maxPlayers: 4,
+        startingLevel: 2,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false },
+      });
+      const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in joined) {
+        throw new Error(`could not seat the player at ${title}: ${joined.error}`);
+      }
+      campaigns.setCampaignStatus(table.id, "active");
+      campaigns.setDmMode(table.id, "human", world.owner.id);
+      const hero = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Tamsin Holt", class: "fighter", level: 2 }));
+      const say = (authorType, content, extra = {}) =>
+        messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), authorType, speech: [], content, ...extra });
+      say("dm", "Rain hammers the toll bridge. The keeper wants a coin per boot.");
+      say("player", "I pay for both of us and ask what lies past the bridge.", { userId: player.id, characterId: hero.id });
+      say("dm", "Past the bridge the road climbs to the abbey. The keeper says the bells stopped ringing a week ago. Do you go up tonight?");
+      const ended = Date.now() - 60 * 60 * 1000;
+      publishPersisted(table.id, "session_ended", { at: ended, userId: world.owner.id, name: world.owner.username, number: 1 });
+      say("system", "Session 1 ends.", { glyph: "cue-bell" });
+      const endSeq = getDatabase().prepare(`SELECT MAX(seq) AS seq FROM campaign_events WHERE campaign_id = ? AND type = 'session_ended'`).get(table.id).seq;
+      recapStore.upsertRecapJob({
+        campaignId: table.id,
+        number: 1,
+        fromSeq: 1,
+        toSeq: endSeq,
+        startedAt: new Date(ended - 150 * 60 * 1000).toISOString(),
+        endedAt: new Date(ended).toISOString(),
+        boot: "seed",
+      });
+      recapStore.saveRecapText(table.id, 1, {
+        party: {
+          leftOff: "The party stands at the toll bridge in the rain. The abbey bells have been silent for a week, and the road up is dark. Do they climb tonight?",
+          inShort: ["Tamsin paid the toll for both travellers.", "The bridge keeper said the abbey bells stopped a week ago.", "The road to the abbey climbs into the dark."],
+          story: ["Rain hammered the toll bridge. Tamsin Holt paid the keeper and asked what lay beyond, and heard that the abbey bells had stopped ringing a week ago."],
+        },
+        gm: { secrets: ["The abbot rang the bells for the last time the night he died."], arcs: [], quests: [] },
+        source: "model",
+        attendees: [{ userId: player.id, name: player.username, characterId: hero.id, characterName: "Tamsin Holt" }],
+      });
+      discordStore.setDiscordWebhook(table.id, webhook, "Session recaps");
+      if (kind === "review") {
+        discordStore.saveRecapPost(table.id, 1, { state: "review" });
+      } else {
+        discordStore.saveRecapPost(table.id, 1, {
+          state: kind === "gone" ? "failed" : "posted",
+          messageId: "100000000000009999",
+          webhookId: "100000000000004321",
+          postedAt: new Date(ended + 5 * 60 * 1000).toISOString(),
+          // Older than the recap: it changed after it was posted.
+          recapAt: "2000-01-01T00:00:00.000Z",
+          ...(kind === "gone" ? { error: "Discord says this channel's webhook no longer exists. Paste a new one in the campaign's settings." } : {}),
+        });
+        if (kind === "gone") discordStore.markWebhookGone(table.id, webhook);
+      }
+      discordRecaps[viewport][kind] = { id: table.id, title };
+    }
+  }
+}
+
+// A table with a record to count and lore to paint (the notes wave, P1: the
+// tallies and lore-pictures scenario). Two sessions played: the fighter
+// landed most of the blows and the last on a bandit, the cleric healed him
+// and spent her slots, one natural 20 and one natural 1. Pictures are on, and
+// the lore holds an entry with a secret passage. One per viewport.
+const TALLIES_TITLE = "The Counted Road";
+const talliesTables = {};
+{
+  const { insertRoll, markRollApplied } = await import("../../src/lib/db/rolls.ts");
+  const { insertSheetAudit } = await import("../../src/lib/db/sheet-audit.ts");
+  const { insertLoreEntry } = await import("../../src/lib/db/lore.ts");
+  const { createEncounter, endEncounter } = await import("../../src/lib/db/encounters.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${TALLIES_TITLE} (${viewport})`,
+      description: "Bandits on the old salt road.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joinedTallies = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joinedTallies) {
+      throw new Error(`could not seat the player at the tallies table: ${joinedTallies.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    campaigns.updateStorySettings(table.id, { imageGenerationEnabled: true });
+    const cleric = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Ilsa Brand", class: "cleric", level: 3 }));
+    const fighter = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Dorn Vale", class: "fighter", level: 3 }));
+    const db = getDatabase();
+    const hour = 60 * 60 * 1000;
+    const when = (msAgo) => new Date(Date.now() - msAgo).toISOString();
+    const encounter = createEncounter(table.id, "Bandits at the ford");
+    const bandit = crypto.randomUUID();
+    const brute = crypto.randomUUID();
+    for (const [id, name, status] of [[bandit, "Bandit", "dead"], [brute, "Bandit Captain", "fled"]]) {
+      db.prepare(
+        `INSERT INTO encounter_enemies (id, encounter_id, campaign_id, slug, display_name, max_hp, current_hp, ac, status, stat_json, created_at, updated_at)
+         VALUES (?, ?, ?, 'bandit', ?, 11, 0, 12, ?, '{}', ?, ?)`,
+      ).run(id, encounter.id, table.id, name, status, when(3 * hour), when(3 * hour));
+    }
+    endEncounter(encounter.id, "victory");
+    const rolled = (sheet, kind, total, msAgo, extra = {}) => {
+      const stored = insertRoll({
+        campaignId: table.id,
+        characterId: sheet.id,
+        requestedBy: "player",
+        kind,
+        attacker: { kind: "sheet", id: sheet.id, name: sheet.name },
+        result: { expression: kind === "damage" ? "1d8+3" : "1d20+5", total, terms: [], ...(extra.crit ? { crit: extra.crit } : {}) },
+        detail: extra.detail ?? "Longsword",
+        ...(extra.parts ? { parts: extra.parts } : {}),
+      });
+      if (extra.landOn) markRollApplied(stored.id, extra.landOn);
+      db.prepare(`UPDATE rolls SET created_at = ? WHERE id = ?`).run(when(msAgo), stored.id);
+    };
+    const changed = (sheet, kind, delta, msAgo) => {
+      const entry = insertSheetAudit({ campaignId: table.id, characterId: sheet.id, kind, delta, reason: "seeded", seq: campaigns.allocateSeq(table.id) });
+      db.prepare(`UPDATE sheet_audit SET created_at = ? WHERE id = ?`).run(when(msAgo), entry.id);
+    };
+    // Session 1, three hours ago.
+    rolled(fighter, "attack", 25, 3 * hour, { crit: "nat20" });
+    rolled(fighter, "damage", 14, 3 * hour - 1000, { landOn: brute });
+    rolled(fighter, "damage", 9, 3 * hour - 60_000, { landOn: bandit });
+    rolled(cleric, "saving_throw", 3, 3 * hour - 90_000, { crit: "nat1", detail: "WIS save" });
+    changed(fighter, "apply_damage", { amount: 8, currentHp: 20 }, 3 * hour - 120_000);
+    changed(cleric, "use_spell_slot", { level: 1, spell: "Cure Wounds" }, 3 * hour - 150_000);
+    changed(fighter, "heal", { amount: 7, restored: 7, newHp: 27, by: cleric.id }, 3 * hour - 150_000);
+    // Between them, the session's end and the next one's start.
+    const { endSession, startSession } = await import("../../src/lib/dm/session-hold.ts");
+    endSession(table.id, { id: world.owner.id, username: "Lead" });
+    startSession(table.id, { id: world.owner.id, username: "Lead" });
+    db.prepare(`UPDATE campaign_events SET created_at = ? WHERE campaign_id = ? AND type = 'session_ended'`).run(when(2 * hour), table.id);
+    db.prepare(`UPDATE campaign_events SET created_at = ? WHERE campaign_id = ? AND type = 'session_started'`).run(when(hour), table.id);
+    // Session 2, under way.
+    rolled(fighter, "damage", 11, 30 * 60_000, { landOn: brute });
+    changed(cleric, "use_spell_slot", { level: 1, spell: "Bless" }, 20 * 60_000);
+    changed(fighter, "heal", { amount: 5, restored: 5, newHp: 30, by: cleric.id }, 10 * 60_000);
+    insertLoreEntry({
+      campaignId: table.id,
+      category: "history",
+      title: "The Drowned Bell",
+      body: "A bronze bell hangs under the ford's chain, green with age. Fishers say it rings before a storm.\n\n:::secret\nThe ferryman rings it to call the bandits.\n:::",
+      tags: [],
+    });
+    talliesTables[viewport] = { id: table.id, title: `${TALLIES_TITLE} (${viewport})`, fighter: fighter.id, cleric: cleric.id };
+  }
+}
+
+// A kitchen-table campaign whose second session was recorded with one
+// microphone and told apart into voices (the speaker-separation scenario):
+// written down, and waiting for the GM to say who the voices are. The first
+// sounds like the player, named in an earlier session; nobody knows the
+// second. The GM's own voice print is kept from that earlier session, so
+// the table's settings offer to forget it. One per viewport.
+const voicesTables = {};
+{
+  const uploadsDb = await import("../../src/lib/db/session-uploads.ts");
+  const voicePrints = await import("../../src/lib/db/voice-prints.ts");
+  const { insertUploadLines } = await import("../../src/lib/db/voice-transcript.ts");
+  const { wavBytes } = await import("../../src/lib/speaker-separation/voices-logic.ts");
+  const print = (axis) => Float32Array.from({ length: 8 }, (_, index) => (index === axis ? 1 : 0));
+  const voiceSound = (frequency) =>
+    Float32Array.from({ length: 16_000 * 3 }, (_, index) => 0.25 * Math.sin((2 * Math.PI * frequency * index) / 16_000) * (0.55 + 0.45 * Math.sin((2 * Math.PI * 4 * index) / 16_000)));
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `The Oak Table (${viewport})`,
+      description: "A campaign played around an oak table, recorded on one phone.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 1,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) throw new Error(`could not seat the player at the oak table: ${joined.error}`);
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Mara Quill", class: "rogue", level: 1 }));
+    const playedAt = new Date(Date.now() - 2 * 86_400_000).toISOString();
+    const upload = uploadsDb.createUpload({
+      campaignId: table.id,
+      createdBy: world.owner.id,
+      kind: "upload",
+      status: "waiting",
+      playedAt,
+      attendees: [world.owner.id, player.id],
+      files: [{ name: "friday.m4a", stored: "upload.audio", bytes: 0, track: "", seconds: 9000 }],
+    });
+    uploadsDb.updateUpload(upload.id, { totalSeconds: 9000, doneSeconds: 9000, engine: "Whisper", progress: { heard: true, askedNames: true } });
+    const mara = { kind: "member", userId: player.id, label: "Mara Quill" };
+    voicePrints.storeUploadVoices(
+      upload.id,
+      [
+        { voice: 1, print: print(0), seconds: 2460, guess: { choice: mara, likeness: 0.84 } },
+        { voice: 2, print: print(1), seconds: 3720, guess: null },
+        { voice: 3, print: print(2), seconds: 410, guess: null },
+      ],
+      [[-1, 10]],
+    );
+    // Beside the world.sqlite the server opens, not the seed's scratch copy,
+    // which enforce-world removes on exit.
+    const folder = path.join(out, "session-voices", upload.id);
+    fs.mkdirSync(folder, { recursive: true });
+    [180, 120, 260].forEach((frequency, index) => fs.writeFileSync(path.join(folder, `voice-${index + 1}.wav`), wavBytes(voiceSound(frequency))));
+    voicePrints.setVoiceSamples(upload.id, [1, 2, 3], true);
+    const at = (seconds) => new Date(Date.parse(playedAt) + seconds * 1000).toISOString();
+    insertUploadLines(table.id, upload.id, [
+      { userId: player.id, speaker: "Mara Quill", track: "", voice: 1, text: "I pick the lock on the cellar door, quietly.", startedAt: at(40), endedAt: at(44) },
+      { userId: "", speaker: "Speaker 2", track: "", voice: 2, text: "The lock clicks open, and something below stops moving.", startedAt: at(46), endedAt: at(51) },
+      { userId: "", speaker: "Speaker 3", track: "", voice: 3, text: "Wait, are we sure we want to go down there?", startedAt: at(53), endedAt: at(56) },
+      { userId: player.id, speaker: "Mara Quill", track: "", voice: 1, text: "Too late now. I light the lantern and go first.", startedAt: at(58), endedAt: at(62) },
+      { userId: "", speaker: "Speaker 2", track: "", voice: 2, text: "Roll me a Dexterity saving throw as the stairs give way.", startedAt: at(64), endedAt: at(69) },
+    ]);
+    // The GM was named in an earlier session at this table.
+    voicePrints.keepPrint(table.id, "earlier-session", 2, { owner: `member:${world.owner.id}`, userId: world.owner.id }, print(1), 1800);
+    voicesTables[viewport] = { id: table.id, title: `The Oak Table (${viewport})`, uploadId: upload.id };
+  }
 }
 
 // A table that plays one character each, in play, where the lead's level 4
@@ -5543,6 +6367,15 @@ const ids = {
   itemTables,
   bench2,
   weekly,
+  fromPlay,
+  transcriptTables,
+  codexTables,
+  elsewhere,
+  sharedIn,
+  recapReady,
+  discordRecaps,
+  tallies: talliesTables,
+  voicesTables,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -5562,6 +6395,8 @@ const ids = {
   allyTables,
   flashTables,
   touchTables,
+  featureActionTables,
+  evolvingTables,
   skippedTables,
   attractionTables,
   portentTables,
@@ -5636,6 +6471,9 @@ const ids = {
   spotlightTables,
   directed,
   gmTools,
+  storyPrep,
+  livingWorld,
+  factionRanks,
   longOpening,
   fightInBuilding,
   enemyTurns,
@@ -5663,6 +6501,7 @@ const ids = {
   bondTables,
   knownTables,
   romanceTables,
+  loreDiceTables,
   nameTables,
   planTables,
   pacts: pactTables,
@@ -5694,6 +6533,13 @@ const ids = {
     ...Object.fromEntries(Object.entries(conduct).map(([viewport, table]) => [table.id, `${CONDUCT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(farScout).map(([viewport, table]) => [table.id, `${FAR_SCOUT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.values(weekly).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(fromPlay).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(transcriptTables).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(codexTables).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(elsewhere).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(sharedIn).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(talliesTables).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(voicesTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),
@@ -5720,6 +6566,8 @@ const ids = {
     ...Object.fromEntries(Object.entries(allyTables).map(([viewport, table]) => [table.id, `${ALLY_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(flashTables).map(([viewport, table]) => [table.id, `${FLASH_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(touchTables).map(([viewport, table]) => [table.id, `${TOUCH_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(featureActionTables).map(([viewport, table]) => [table.id, `${FEATURE_ACTION_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(evolvingTables).map(([viewport, table]) => [table.id, `${EVOLVING_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(skippedTables).map(([viewport, table]) => [table.id, `${SKIPPED_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(attractionTables).map(([viewport, table]) => [table.id, `${ATTRACTION_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(portentTables).map(([viewport, table]) => [table.id, `${PORTENT_TITLE} (${viewport})`])),
@@ -5762,6 +6610,9 @@ const ids = {
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(storyPrep).map(([viewport, table]) => [table.id, `Story Prep Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(livingWorld).map(([viewport, table]) => [table.id, `Living World Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(factionRanks).map(([viewport, table]) => [table.id, `Faction Ranks Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),

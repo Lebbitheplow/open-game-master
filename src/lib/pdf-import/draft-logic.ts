@@ -3,6 +3,7 @@ import type { Block } from "./layout-logic.ts";
 import { layoutWork } from "./layout-logic.ts";
 import { finish, finishSliced } from "./slices-logic.ts";
 import type { Reading } from "./reading.ts";
+import type { Licence } from "../provenance/provenance-logic.ts";
 import { descendants, sectionsOf, sectionText, type Section } from "./sections-logic.ts";
 import { findStatBlocks, type FoundStatBlock, type PrintedMonster } from "./statblock-text-logic.ts";
 import { detectSystem, findCreatureTables, findForeignStatBlocks, type BookSystem } from "./foreign-statblock-logic.ts";
@@ -49,6 +50,12 @@ export type KeptPicture = {
 
 export type Draft = {
   title: string;
+  // What it was read from when not a PDF ("docx", "markdown", "text",
+  // "notes"; src/lib/doc-import/document-logic.ts), and the licence the GM
+  // says its words are under ("unknown" until they say;
+  // src/lib/provenance/provenance-logic.ts). A PDF is a published book's.
+  format?: string;
+  licence?: Licence;
   // The system the book's stat blocks are written for; everything lands in
   // SRD 5.1 terms either way (equivalents.ts).
   system?: BookSystem;
@@ -194,6 +201,23 @@ export function isNamedPerson(monster: PrintedMonster, printed = ""): boolean {
 
 export function* draftWork(reading: Reading, pictures: KeptPicture[]): Generator<void, Draft> {
   const blocks = yield* layoutWork(reading.pages, reading.fonts);
+  return yield* draftFromBlocksWork(blocks, reading, pictures);
+}
+
+// What a draft is read from besides its blocks: the file's name, its own
+// title and its bookmarks.
+export type DraftHead = Pick<Reading, "fileName" | "title" | "outline"> & {
+  // The fewest letters a section needs to be kept as lore: a book's
+  // headings over a line or two are its furniture (160), a note of a few
+  // lines in someone's notes is a note.
+  loreFloor?: number;
+};
+
+// The draft of blocks already laid out: a PDF's, from its layout, or a
+// Word document's, Markdown's or a notes archive's, read as text
+// (src/lib/doc-import/document-logic.ts). Everything after the layout is
+// the same for both.
+export function* draftFromBlocksWork(blocks: Block[], reading: DraftHead, pictures: KeptPicture[]): Generator<void, Draft> {
   const sections = sectionsOf(blocks, reading.outline);
   const system = detectSystem(blocks, reading.fileName);
   const records: DraftRecord[] = [];
@@ -285,7 +309,7 @@ export function* draftWork(reading: Reading, pictures: KeptPicture[]): Generator
     // ("Rooms and Locations") or else the book itself.
     const firstArea = section.blocks.indexOf(areas[0].blocks[0]);
     const titleAbove = firstArea > 0 ? [...section.blocks.slice(0, firstArea)].reverse().find((block) => block.kind === "heading") : undefined;
-    const siteName = titleCase(section.id !== 0 ? section.title : titleAbove ? plain(titleAbove.text) : reading.title || reading.fileName.replace(/\.pdf$/i, "").replace(/[_-]+/g, " "));
+    const siteName = titleCase(section.id !== 0 ? section.title : titleAbove ? plain(titleAbove.text) : reading.title || withoutExtension(reading.fileName).replace(/[_-]+/g, " "));
     const siteKey = uniqueKey(`location:${slug(siteName)}`);
     siteOfSection.set(section.id, siteKey);
     for (const child of children) siteOfSection.set(child.id, siteKey);
@@ -328,7 +352,7 @@ export function* draftWork(reading: Reading, pictures: KeptPicture[]): Generator
     const text = sectionText(section, lifted);
     sectionsOut.push({ id: section.id, title: section.title, path: section.path, level: section.level, pageStart: section.pageStart, pageEnd: section.pageEnd, text });
     // A keyed room is a place now; its words are the place's.
-    if (plain(text).length < 160 || areaSections.has(section.id)) continue;
+    if (plain(text).length < (reading.loreFloor ?? 160) || areaSections.has(section.id)) continue;
     const pieces = parts(text, LORE_MAX);
     const chapter = section.path[0] ?? section.title;
     pieces.forEach((piece, index) => {
@@ -444,12 +468,18 @@ export function buildDraftSliced(reading: Reading, pictures: KeptPicture[]): Pro
   return finishSliced(draftWork(reading, pictures));
 }
 
+export function buildDraftFromBlocksSliced(blocks: Block[], head: DraftHead): Promise<Draft> {
+  return finishSliced(draftFromBlocksWork(blocks, head, []));
+}
+
+// A file's name without the kind it is ("Lost Mine.pdf", "notes.zip").
+export const withoutExtension = (fileName: string) => fileName.replace(/\.(pdf|docx|md|markdown|mdown|txt|zip)$/i, "");
+
 // The book's name: its own metadata, else the cover's biggest words when
 // they read as words (a scanned cover's text layer can spell "TALES FROM
 // THEYAWfflffGPORTAL"), else the file's name.
-function bookTitle(reading: Reading, blocks: Block[]): string {
-  const fromFile = reading.fileName
-    .replace(/\.pdf$/i, "")
+function bookTitle(reading: DraftHead, blocks: Block[]): string {
+  const fromFile = withoutExtension(reading.fileName)
     .replace(/[_-]+/g, " ")
     .replace(/\s+v?\d+(\.\d+)+$/i, "")
     .replace(/\s+/g, " ")

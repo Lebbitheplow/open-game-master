@@ -1,48 +1,62 @@
 import { z } from "zod";
 import { isErrorResponse, requireMember } from "@/lib/campaign-api";
-import { buildStoryDocument, exportFilename } from "@/lib/export/story-document";
+import { collectExport } from "@/lib/export/export-collect";
+import { CONTENT_TYPES, EXPORT_FORMATS, pickSections } from "@/lib/export/export-model";
+import { exportReaderFor, exportScopeFor } from "@/lib/export/export-request";
+import { exportFilename } from "@/lib/export/story-document";
 import { renderStoryHtml } from "@/lib/export/html";
+import { renderStoryMarkdown } from "@/lib/export/markdown";
 import { renderStoryOdt } from "@/lib/export/odt";
 import { renderStoryDocx } from "@/lib/export/docx";
+import { renderStoryPdf, storyPdfText } from "@/lib/export/pdf";
+import { fallbackFontsFor, loadBookFonts } from "@/lib/export/pdf-fonts";
+import { requestT } from "@/lib/request-locale";
 import { attachmentDisposition } from "@/lib/serve-file";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const formatSchema = z.enum(["html", "odt", "docx"]).catch("html");
+const formatSchema = z.enum(EXPORT_FORMATS).catch("html");
 
-const CONTENT_TYPES = {
-  html: "text/html; charset=utf-8",
-  odt: "application/vnd.oasis.opendocument.text",
-  docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-} as const;
-
-// Exports a campaign's player-safe story (premise, chapters, transcript) as a
-// stylized, indexed document. Any campaign member may export; DM secrets are
-// never included (see buildStoryDocument).
-export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ campaignId: string }> },
-) {
+// The story export in one request: what an older app and a plain link ask
+// for. The table's own export dialog starts a job instead (./jobs), which
+// says how far it got and never runs into a timeout on a long campaign.
+// Any member may export; their copy holds only what they may see, and the
+// GM's copy (copy=gm) only reaches whoever steers the story.
+export async function GET(request: Request, { params }: { params: Promise<{ campaignId: string }> }) {
   const { campaignId } = await params;
-  const context = await requireMember(campaignId);
+  const context = await requireMember(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
-
-  const format = formatSchema.parse(new URL(request.url).searchParams.get("format") ?? "html");
-
-  const doc = buildStoryDocument(campaignId);
+  const t = requestT(request);
+  const search = new URL(request.url).searchParams;
+  const format = formatSchema.parse(search.get("format") ?? "html");
+  const sections = pickSections((search.get("sections") ?? "").split(",").filter(Boolean));
+  const rawSession = Number(search.get("session") ?? "");
+  const scope = exportScopeFor(campaignId, Number.isInteger(rawSession) && rawSession > 0 ? rawSession : null);
+  if (!scope) {
+    return Response.json({ error: t("This table has not had that session.") }, { status: 404 });
+  }
+  const reader = exportReaderFor(context, search.get("copy") === "gm");
+  const doc = await collectExport({ campaignId, reader, scope, sections });
   if (!doc) {
-    return Response.json({ error: "Campaign not found." }, { status: 404 });
+    return Response.json({ error: t("Campaign not found.") }, { status: 404 });
   }
 
-  const body: string | Uint8Array =
+  const body: string | Uint8Array | null =
     format === "html"
       ? renderStoryHtml(doc)
-      : format === "odt"
-        ? await renderStoryOdt(doc)
-        : await renderStoryDocx(doc);
+      : format === "md"
+        ? renderStoryMarkdown(doc)
+        : format === "odt"
+          ? await renderStoryOdt(doc)
+          : format === "docx"
+            ? await renderStoryDocx(doc)
+            : ((await renderStoryPdf(doc, { fonts: await loadBookFonts(), fallbacks: (await fallbackFontsFor(storyPdfText(doc))).fonts }))?.bytes ?? null);
+  if (body === null) {
+    return Response.json({ error: t("The export could not be written.") }, { status: 500 });
+  }
 
   return new Response(body as BodyInit, {
     headers: {

@@ -56,6 +56,10 @@ export type ReviewView = {
   secrets: number;
   // The creatures to confirm against SRD 5.1, each with its options.
   matches: MatchView[];
+  // A document's kind ("docx", "markdown", "text", "notes") and the licence
+  // the GM gave it; absent for a PDF, which is a published book's.
+  format?: string;
+  licence?: string;
 };
 
 export type MatchView = {
@@ -158,6 +162,7 @@ export function reviewView(draft: Draft): ReviewView {
   const faces = speciesPortraits(takenRecords(draft));
   return {
     title: draft.title,
+    ...(draft.format ? { format: draft.format, licence: draft.licence ?? "unknown" } : {}),
     system: draft.system && draft.system !== "5e" ? SYSTEM_LABELS[draft.system] : "",
     premise: draft.premise,
     party: draft.party,

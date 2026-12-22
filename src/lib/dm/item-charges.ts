@@ -14,6 +14,7 @@
 // the generated table (src/lib/srd/magic-gear.ts) or a homebrew entry's own
 // charges.
 
+import { feedItemGrowth } from "@/lib/dm/item-growth";
 import { allocateSeq } from "@/lib/db/campaigns";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
 import { recordRoll } from "@/lib/dm/roll-record";
@@ -331,4 +332,20 @@ export function writeCharges(
   if (updated) {
     publishPersisted(campaignId, "sheet_updated", { sheet: updated });
   }
+  // Charges spent feed a growing item that counts them (item-growth.ts).
+  if (kind === "use_item" || kind === "use_spell_slot") {
+    feedSpentCharges(campaignId, sheet, equipment);
+  }
+}
+
+// Each row whose charges went down between two lists, by its place.
+export function feedSpentCharges(campaignId: string, before: Pick<CharacterSheet, "id" | "equipment">, after: readonly EquipmentItem[]) {
+  before.equipment.forEach((row, index) => {
+    const next = after[index];
+    // A row never spent from holds all its charges (chargesLeft): the
+    // first spend from it counts too.
+    const rule = next && next.name === row.name && typeof next.charges === "number" ? chargeRuleOf(row) : null;
+    const spent = rule && typeof next.charges === "number" ? chargesLeft(row, rule) - next.charges : 0;
+    if (spent > 0) feedItemGrowth(campaignId, before.id, { on: "charge", spent }, { onlyIndex: index });
+  });
 }

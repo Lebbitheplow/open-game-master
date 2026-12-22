@@ -49,6 +49,13 @@
   0% { background-color: rgba(212, 171, 58, 0.22); }
   100% { background-color: transparent; }
 }
+/* A line a jump landed on (flashArrival in src/lib/motion/replay.ts): a
+   ring as well as the warmth, so it reads on a busy passage in either theme. */
+@keyframes app-arrive {
+  0% { background-color: rgba(212, 171, 58, 0.24); box-shadow: 0 0 0 2px rgba(212, 171, 58, 0.7); }
+  60% { background-color: rgba(212, 171, 58, 0.12); box-shadow: 0 0 0 2px rgba(212, 171, 58, 0.35); }
+  100% { background-color: transparent; box-shadow: 0 0 0 2px transparent; }
+}
 
 @layer components {
   /* A block that appears: an opened editor, a panel section, a notice card. */

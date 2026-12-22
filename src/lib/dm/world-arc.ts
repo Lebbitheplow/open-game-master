@@ -7,6 +7,8 @@ import { trackUtilityCall } from "@/lib/dm/call-tracker";
 import { renderArcForPrompt, type StoryArc } from "@/lib/dm/arc-logic";
 import { parseWorldArcsJson, type WorldArc } from "@/lib/dm/world-arc-logic";
 import { tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
+import { listLocations } from "@/lib/db/locations";
+import { listFactions } from "@/lib/db/factions";
 
 // World-arc generation: the one model call the world-simulation engine ever
 // makes. It runs when a campaign has no unresolved world arcs (at arc
@@ -16,13 +18,30 @@ import { tableTermsLines, TABLE_LIMITS_RULE } from "@/lib/dm/table-terms-logic";
 
 const GENERATE_SYSTEM = `You are planning the OFF-SCREEN side of an AI GM's secret story arc for a D&D 5e campaign: 1 or 2 world arcs, storylines that advance on their own whether or not the party engages (a cult's summoning nearing completion, a warlord's march, a plague's spread, a rival expedition closing in). Keep it brief and answer quickly.
 
-Reply with ONLY a strict JSON array, no code fences, shaped exactly: [{"name": string, "driver": string, "rungs": string[]}]
+Reply with ONLY a strict JSON array, no code fences, shaped exactly: [{"name": string, "driver": string, "rungs": string[], "places": [{"rung": int, "place": string, "state": "held"|"besieged"|"razed"|"ruined"|"plagued"|"abandoned"|null, "faction": string, "reveal": boolean}]}]
 
 name: the arc's short name. driver: who or what pushes it forward (a faction or figure, not the party). rungs: 5 to 7 ordered escalation stages, each ONE sentence describing a world change observable in play (rumors, prices, refugees, omens, troop movements), from first whisper to full catastrophe or triumph. The last rung is what happens if nobody ever stops it.
+places (optional, at most 3 per arc, [] when no rung changes a place): what reaching rung number "rung" (0 is the first) does to a place. "place" is one of the known places listed below, or a new place's name with "reveal": true when that rung brings a place onto the map (a ruin unearthed, a camp raised). "state" is what the place becomes, or null for a reveal alone; "held" needs "faction", the name of who holds it (one of the known factions when one fits).
 
 Rules: grow the arcs out of the campaign's own antagonist, factions, and unfinished threads rather than inventing an unrelated world; at most one arc may belong to the main antagonist. Do not include the party in any rung; these are what the WORLD does. Every string under 220 characters. Players never see this.
 
 ${TABLE_LIMITS_RULE} An arc can be a harvest, a festival, a trade war or a rival's ambition as well as a threat.`;
+
+function knownPlacesLine(campaignId: string): string {
+  const places = listLocations(campaignId)
+    .filter((location) => !location.parentName)
+    .slice(0, 20)
+    .map((location) => location.name);
+  const factions = listFactions(campaignId)
+    .slice(0, 12)
+    .map((faction) => faction.name);
+  return [
+    places.length ? `Known places: ${places.join(", ")}` : "",
+    factions.length ? `Known factions: ${factions.join(", ")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
 
 export async function generateWorldArcs(
   campaignId: string,
@@ -47,6 +66,9 @@ export async function generateWorldArcs(
           content: [
             `The story arc these world arcs orbit:\n${renderArcForPrompt(arc)}`,
             chapters ? `Chapters played so far:\n${chapters}` : "",
+            // Named so a rung's place effect lands on a place the map has
+            // (src/lib/world/place-changes.ts); a bounded list, newest first.
+            knownPlacesLine(campaignId),
             // The clocks ran on the arc alone, and a peaceful table's off-screen
             // world still marched toward catastrophe (issue 1321).
             tableTermsLines(campaign),

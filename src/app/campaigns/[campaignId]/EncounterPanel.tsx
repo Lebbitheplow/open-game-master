@@ -5,12 +5,13 @@ import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { MonsterTile } from "@/lib/ui";
-import { HEALTH_COLORS } from "@/lib/bestiary/health";
+import { HEALTH_COLORS, healthStateLabel } from "@/lib/bestiary/health";
 import { useT } from "@/lib/locale";
 import { DmInitiativePanel } from "@/app/campaigns/[campaignId]/DmInitiativePanel";
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { enemyFace } from "@/lib/enemy-face-logic";
+import { enemyStanding } from "@/lib/dm/gm-tracker-logic";
 import { orderFaceLookup } from "@/app/campaigns/[campaignId]/order-faces";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -138,7 +139,8 @@ export function EncounterPanel({
       </header>
       <ul className="space-y-1.5">
         {groups.flatMap((group) => {
-          const standing = group.members.filter((member) => member.status === "alive");
+          // On their feet, not merely alive: one knocked out is neither.
+          const standing = group.members.filter(enemyStanding);
           // One of a kind, or a mob the DM has opened up: show the members.
           if (group.members.length === 1 || openGroups.includes(group.key)) {
             const header =
@@ -275,7 +277,7 @@ export function EncounterPanel({
                         ? enemy.regenerating.stopped
                           ? t("down, burning")
                           : t("down, regenerating")
-                        : t(enemy.health)}
+                        : healthStateLabel(t, enemy.health)}
                 </span>
                 {enemy.regenerating ? (
                   <span
@@ -289,6 +291,18 @@ export function EncounterPanel({
                     )}
                   >
                     {enemy.regenerating.stopped ? t("dies at its turn") : t("regenerates at its turn")}
+                  </span>
+                ) : null}
+                {/* The block switched (src/lib/bestiary/phase-logic.ts): keyed by
+                    the phase so each change pops in afresh. */}
+                {enemy.phase && enemy.status === "alive" ? (
+                  <span
+                    key={`phase-${enemy.phase}`}
+                    data-enemy-phase={enemy.phase}
+                    title={t("Its stat block has changed: {phase}", { phase: enemy.phase })}
+                    className="motion-pop ml-1.5 max-w-[9rem] shrink truncate rounded-full border border-violet-500/50 bg-violet-950/30 px-2 py-0.5 text-[10px] text-violet-200"
+                  >
+                    {enemy.phase}
                   </span>
                 ) : null}
                 {/* DM only: publicEncounter attaches these for the seat that

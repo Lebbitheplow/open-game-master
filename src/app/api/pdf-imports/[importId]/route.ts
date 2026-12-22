@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LICENCES } from "@/lib/provenance/provenance-logic";
 import { currentUser, unauthorized } from "@/lib/auth";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { getCampaignById } from "@/lib/db/campaigns";
@@ -16,6 +17,7 @@ import { applyMatches } from "@/lib/pdf-import/matches";
 import { chooseMatches, optionDetail } from "@/lib/pdf-import/match-logic";
 import { isSrdCreature, srdCreatures } from "@/lib/pdf-import/srd-match";
 import { requestT } from "@/lib/request-locale";
+import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -56,6 +58,10 @@ const patchSchema = z.object({
   include: z.record(z.string().max(120), z.boolean()).default({}),
   // The workshop's name.
   title: z.string().trim().min(1).max(70).optional(),
+  // A document's licence, as the GM says it (src/lib/provenance): its
+  // creatures and entries carry it, and a known one keeps the workshop
+  // free to share. A book's stays its publisher's.
+  licence: z.enum(LICENCES).optional(),
   // A creature's SRD 5.1 match, by its ask's key: an SRD creature's name,
   // or null for the book's own numbers; confirmed or not yet.
   matches: z.record(z.string().max(160), z.object({ srd: z.string().max(120).nullable(), confirmed: z.boolean() })).default({}),
@@ -75,6 +81,7 @@ export async function PATCH(request: Request, { params }: Params) {
     if (include !== undefined) record.include = include;
   }
   if (parsed.data.title) draft.title = parsed.data.title;
+  if (parsed.data.licence && draft.format) draft.licence = parsed.data.licence;
   const choices = parsed.data.matches;
   if (Object.keys(choices).length) {
     // Only an SRD 5.1 creature's own name is a match.
@@ -129,6 +136,15 @@ export async function POST(request: Request, { params }: Params) {
     // import began cannot land a book in it.
     const authority = await requireStoryAuthority(target.id);
     if (isErrorResponse(authority)) return authority;
+  }
+  // A book merged into an existing WorldForge lands beside what it holds; a
+  // safety copy of that workshop comes first (src/lib/db/workshop-snapshots.ts).
+  // A new workshop has nothing to lose.
+  if (destination === "world" && item.campaignId) {
+    // A Word, Markdown or text document rides the same reader
+    // (src/lib/doc-import), and its copy says so.
+    const pdf = /\.pdf$/i.test(item.fileName);
+    takeWorkshopSnapshot(item.campaignId, pdf ? "pdf-merge" : "document-merge", `Before merging in ${item.title || (pdf ? "an adventure PDF" : "a document")}`);
   }
   const landed = landImport(item, { id: user.id, isAdmin: user.isAdmin }, destination);
   if ("error" in landed) {

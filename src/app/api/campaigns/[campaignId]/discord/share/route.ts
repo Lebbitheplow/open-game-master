@@ -3,6 +3,7 @@ import { isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { getDiscordLink, recordDiscordPost } from "@/lib/db/discord";
 import { isAgentRequest } from "@/lib/dm/agent-turn";
 import { postToDiscord } from "@/lib/discord/discord";
+import { webhookGone } from "@/lib/discord/recap-post";
 import { MAX_ATTACHMENT_BYTES, shareAllowed, shareFileName, sharePayload, sniffShareFile } from "@/lib/discord/discord-logic";
 import { isPlaytest, isWorkshop } from "@/lib/workshop/kind";
 
@@ -41,7 +42,7 @@ export async function POST(
     return Response.json({ error: "Only a campaign posts to Discord, not a workshop or a test fight." }, { status: 400 });
   }
   const link = getDiscordLink(campaignId);
-  if (!link) {
+  if (!link || link.gone) {
     return Response.json(
       { error: "This campaign has no Discord channel. Whoever runs the game can add one in the campaign's settings." },
       { status: 409 },
@@ -96,6 +97,9 @@ export async function POST(
     ...(sent.ok ? {} : { error: sent.error }),
   });
   if (!sent.ok) {
+    if (sent.gone) {
+      webhookGone(context.campaign, link.webhookUrl, null);
+    }
     return Response.json({ error: sent.error }, { status: 502 });
   }
   return Response.json({ ok: true });

@@ -10,7 +10,10 @@ const {
   checkRoster,
   normalizeTemplateMap,
   addToRoster,
+  fightNote,
+  fightNoteLine,
   EMPTY_TEMPLATE_MAP,
+  TEMPLATE_NOTES_MAX,
   TEMPLATE_MAX_ENEMIES,
   TEMPLATE_MAX_ROWS,
 } = await import("../src/lib/dm/encounter-template-logic.ts");
@@ -180,6 +183,31 @@ test("picking cannot push the roster past the row limit or an empty name in", ()
   // A row already there still counts up, because that adds no row.
   assert.equal(addToRoster(full, "Thing 0")[0].count, 2);
   assert.deepEqual(addToRoster([], "   "), []);
+});
+
+// ---- the notes the storyteller is given while the fight is on (issue 1500) ----
+
+test("a note the form could hold reaches the storyteller whole, on one line", () => {
+  const note = "Skirmish from the treeline.\n\nNever close with armoured foes;\tscatter when the shaman drops.  ";
+  assert.equal(fightNote(note), "Skirmish from the treeline. Never close with armoured foes; scatter when the shaman drops.");
+  const full = "a".repeat(TEMPLATE_NOTES_MAX);
+  assert.equal(fightNote(full), full);
+  assert.equal(fightNote("   \n "), "");
+});
+
+test("a longer note, as a bundle may carry, is cut at a word and says it was cut", () => {
+  const long = Array.from({ length: 300 }, (_, index) => `word${index}`).join(" ");
+  const cut = fightNote(long);
+  assert.ok(cut.length <= TEMPLATE_NOTES_MAX + 3, `${cut.length} characters`);
+  assert.ok(cut.endsWith("..."));
+  const words = cut.slice(0, -3).split(" ");
+  assert.ok(long.split(" ").includes(words.at(-1)), `the last word is whole: ${words.at(-1)}`);
+  // One unbroken run has no word to cut at, and is still held to the length.
+  assert.equal(fightNote("x".repeat(TEMPLATE_NOTES_MAX + 50)), `${"x".repeat(TEMPLATE_NOTES_MAX)}...`);
+});
+
+test("the line says the note is the table's prep, and not to be read out", () => {
+  assert.match(fightNoteLine("They want the toll."), /secret[^:]*: play the enemies by it, and never read it out\): They want the toll\.$/);
 });
 
 console.log(`encounter-templates: ${passed} tests passed`);

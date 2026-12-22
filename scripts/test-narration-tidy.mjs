@@ -15,10 +15,12 @@ import {
   tableNarrationParts,
   withoutLineLabels,
   withoutCombatBookkeeping,
+  withoutCompanionLabel,
   withoutEarlierPassages,
   withoutOrphanClosers,
   withoutRepeatedSentences,
   withoutToolTalk,
+  withoutTableSelfTalk,
   withoutPlayerEchoes,
 } from "../src/lib/dm/narration-tidy-logic.ts";
 
@@ -602,6 +604,60 @@ check("a line said aloud again in the newest passages is found, nearly word for 
   );
   assert.equal(repeatedSpeech([first, "The wind howls.", "Nothing moves.", second]), null, "only the newest passages count");
   assert.match(speechVarietyNote("Hier liegt eine Falle."), /^\[Variety\] "Hier liegt eine Falle\." has now been said more than once/);
+});
+
+// Play test 2026-12-20 (G#1, G#5): Qwen3.6-35B copied the Party list's label
+// for a companion into the story, and the table read "Rhazul Kaldrex [AI
+// companion under your control] schüttelt den Kopf".
+check("the Party list's companion label copied into the story goes, and the sentence around it stays", () => {
+  assert.equal(
+    withoutCompanionLabel("Rhazul Kaldrex [AI companion under your control] schüttelt den Kopf."),
+    "Rhazul Kaldrex schüttelt den Kopf.",
+  );
+  assert.equal(
+    withoutCompanionLabel("Rhazul (nobody: AI companion under your control (party member)) grinst."),
+    "Rhazul grinst.",
+  );
+  assert.equal(withoutCompanionLabel("Ember [ai companion under your control; party member], hebt den Bogen."), "Ember, hebt den Bogen.");
+  const story = "Ember [softly] says nothing. The companion is under your control (as ever).";
+  assert.equal(withoutCompanionLabel(story), story, "a story's own brackets stay");
+  assert.deepEqual(tableNarrationParts(["Rhazul Kaldrex [AI companion under your control] nickt."], [], "german"), ["Rhazul Kaldrex nickt."]);
+});
+
+// Play test 2026-12-20 (J#10): Qwen3.6-35B planned its reply in German, with
+// no tag around it, and the table read it as the story.
+check("the narrator planning its reply in the table's language goes; the story and anyone speaking of a player stay", () => {
+  const leaked =
+    "Der Spieler hat versucht, Grima auf den Goblin zulaufen zu lassen. Ich muss dem Spieler erklären, dass der Weg versperrt ist. Grima knurrt und bleibt an der Mauer stehen.";
+  assert.equal(withoutTableSelfTalk(leaked, "german"), "Grima knurrt und bleibt an der Mauer stehen.");
+  assert.equal(withoutTableSelfTalk("Ich muss jetzt die Szene beschreiben. Der Nebel lichtet sich.", "german"), "Der Nebel lichtet sich.");
+  const story = "Der Spieler am Kartentisch grinst. „Der Spieler hat gewonnen!“, ruft der Wirt. Ich muss gehen, sagt Grima.";
+  assert.equal(withoutTableSelfTalk(story, "german"), story);
+  assert.equal(withoutTableSelfTalk("Le joueur a essayé de courir. Le gobelin rit.", "french"), "Le gobelin rit.");
+  assert.equal(withoutTableSelfTalk("Debo explicarle al jugador que no llega. El goblin ríe.", "spanish"), "El goblin ríe.");
+  assert.equal(withoutTableSelfTalk("Der Spieler hat versucht zu laufen.", "italian"), "Der Spieler hat versucht zu laufen.");
+  assert.deepEqual(tableNarrationParts([leaked], [], "german"), ["Grima knurrt und bleibt an der Mauer stehen."]);
+});
+
+// The words the cut reads are also a tavern's: a gambler at a table is "der
+// Spieler", and someone promising a tale says "Ich werde euch ... erzählen".
+check("a passage with a game in it keeps its gamblers, and a tale promised to the heroes is not the narrator planning", () => {
+  const dice = "Am Würfeltisch schiebt ein Mann seine Münzen vor. Der Spieler hat schon drei Runden gewonnen.";
+  assert.equal(withoutTableSelfTalk(dice, "german"), dice);
+  const cards = "Ein Spieler mit Narbe winkt euch heran. Der Spieler will seinen Einsatz verdoppeln.";
+  assert.equal(withoutTableSelfTalk(cards, "german"), cards);
+  const cheat = "Der Falschspieler lächelt dünn. Die Spielerin sagt nichts und mischt weiter.";
+  assert.equal(withoutTableSelfTalk(cheat, "german"), cheat);
+  const tale = "Ich werde euch alles erzählen, verspricht der Alte und setzt sich ans Feuer.";
+  assert.equal(withoutTableSelfTalk(tale, "german"), tale);
+  // Planning stays cut in a passage with a game in it.
+  assert.equal(withoutTableSelfTalk(`${dice} Ich muss dem Spieler erklären, dass er nicht mitspielen kann.`, "german"), dice);
+  assert.equal(withoutTableSelfTalk("Ich muss jetzt die Szene beschreiben. Der Nebel lichtet sich.", "german"), "Der Nebel lichtet sich.");
+  const french = "Un joueur aux doigts bagués bat les cartes. Le joueur a déjà gagné trois manches.";
+  assert.equal(withoutTableSelfTalk(french, "french"), french);
+  const spanish = "En la mesa de juego ruedan los dados. El jugador ha ganado tres rondas seguidas.";
+  assert.equal(withoutTableSelfTalk(spanish, "spanish"), spanish);
+  assert.equal(withoutTableSelfTalk("El jugador quiere correr. El goblin ríe.", "spanish"), "El goblin ríe.");
 });
 
 console.log(`narration tidy: ${passed} checks passed`);

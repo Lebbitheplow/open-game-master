@@ -207,6 +207,40 @@ await test("one creature from the bestiary is played out with no prepared fight,
   assert.ok(three.json.rows[1].summary.won < one.json.rows[1].summary.won || three.json.rows[1].summary.someoneDowned > one.json.rows[1].summary.someoneDowned);
 });
 
+await test("a companion seated as an ally counts on the party's side of the budget, as start_encounter counts it at the table", async () => {
+  const { evaluateEncounter, encounterCeiling } = await import("../src/lib/srd/encounter-math.ts");
+  const sidekick = createCharacter(author.id, 5, { ...LEGAL_FIGHTER, name: "Mara", portrait: PORTRAIT }, "companion");
+  const alone = await call(route.sim, "POST", { creature: { monster: brute.slug, count: 2 }, party: { kind: "stand-ins" } }, at);
+  const allied = await call(route.sim, "POST", { creature: { monster: brute.slug, count: 2 }, party: { kind: "stand-ins", allyIds: [sidekick.id] } }, at);
+  assert.equal(allied.status, 200, JSON.stringify(allied.json));
+  const crs = [4, 4];
+  const withAlly = evaluateEncounter([3, 3, 3, 3, 5], crs);
+  assert.equal(allied.json.rows[1].budget, withAlly.verdict);
+  assert.equal(allied.json.rows[1].refused, withAlly.adjustedXp > encounterCeiling(workshop.difficulty, withAlly.thresholds.deadly));
+  // The ally fights in the played-out fights too, beside every party size.
+  assert.ok(allied.json.rows.every((row) => row.summary.heroes.some((line) => line.name === "Mara" && line.ally)));
+  // Before, the budget left the ally out: two brutes read past the ceiling
+  // with Mara there, and the test table then started the fight.
+  assert.equal(alone.json.rows[1].refused, true);
+  assert.equal(allied.json.rows[1].refused, false);
+});
+
+await test("the played-out fight says why it is dangerous, naming the creature and the party member", async () => {
+  const out = await call(route.sim, "POST", { creature: { monster: brute.slug, count: 3 }, party: { kind: "stand-ins" } }, at);
+  const warnings = out.json.warnings;
+  assert.ok(Array.isArray(warnings) && warnings.length, JSON.stringify(out.json));
+  for (const warning of warnings) {
+    assert.ok(warning.text.length > 20, warning.text);
+    assert.ok(warning.about.length, `${warning.cause} names nobody`);
+  }
+  const creature = warnings.flatMap((warning) => warning.about).find((about) => about.kind === "creature");
+  assert.equal(creature.ref, brute.slug);
+  // A book creature links to its rulebook page.
+  const ogre = await call(route.sim, "POST", { templateId: ogres.id, party: { kind: "stand-ins" }, condition: "fresh" }, at);
+  const page = ogre.json.warnings.flatMap((warning) => warning.about).find((about) => about.kind === "creature");
+  if (page) assert.match(page.href ?? "", /^\/rulebook\?page=/);
+});
+
 await test("what the simulator refuses: no fight or two, a fight of another workshop, a creature nobody knows, a stranger", async () => {
   assert.equal((await call(route.sim, "POST", { party: { kind: "stand-ins" } }, at)).status, 400);
   assert.equal((await call(route.sim, "POST", { templateId: goblins.id, creature: { monster: "goblin", count: 1 } }, at)).status, 400);
@@ -277,6 +311,21 @@ await test("a boss made in Adjust swings its legendary actions in the simulator,
   const plain = foeKit("f1", "Plain", stats);
   assert.equal(plain.legendary, null);
   assert.equal(plain.legendaryUses, 0);
+});
+
+await test("a creature with phases is played through them: a second form with a fresh pool fights on with the phase's block", () => {
+  const rat = synthesizeStats(0);
+  const titan = synthesizeStats(15);
+  const plain = simulateFights({ heroes, foes: [foeKit("f0", "Rat", rat)], runs: 60, rng: mulberry32(5) });
+  assert.equal(plain.won, 60);
+  const second = { name: "Second Form", at: 0, freshHp: titan.maxHp, ac: titan.ac, attacks: titan.attacks, attacksPerTurn: titan.attacksPerTurn };
+  const risen = simulateFights({ heroes, foes: [foeKit("f0", "Rat", { ...rat, phases: [second] })], runs: 60, rng: mulberry32(5) });
+  assert.ok(risen.lost > 50, `the form it rises in is the titan's: ${JSON.stringify(risen)}`);
+  // A phase at half its hit points changes the block and gives no new pool.
+  const hard = { name: "Stone Skin", at: 50, ac: 30, immune: "bludgeoning, piercing, slashing, fire, cold, lightning, thunder, acid, poison, necrotic, radiant, force, psychic" };
+  const walled = simulateFights({ heroes, foes: [foeKit("f0", "Rat", { ...rat, maxHp: 40, phases: [hard] })], runs: 20, rng: mulberry32(5) });
+  // Only a blow that takes it from over half to nothing at once wins.
+  assert.ok(walled.stalemates >= 15, `past the line nothing hurts it: ${JSON.stringify(walled)}`);
 });
 
 finish();

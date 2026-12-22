@@ -68,6 +68,7 @@ const REGISTRY = {
   "cast.ts:__odmCastNames": { kind: PLUMBING, what: "the cast's names as last seen: empty, the next table open records them and the backfill reads the transcript again" },
   "fight-portraits.ts:__odmFightPortraits": { kind: PLUMBING, what: "Cast members sent to the painter at a fight: empty, one still without a face is asked for again at their next fight" },
   "speech-reread.ts:__odmSpeechBackfilled": { kind: PLUMBING, what: "campaigns whose transcript was read again this start: empty, the next table open reads it again, and a line already given keeps its speaker" },
+  "session-recap.ts:__odmSessionRecaps": { kind: PLUMBING, what: "the recap jobs queued and running: each one's row is stored, and a restart takes up every recap left queued or half written (resumeSessionRecaps)" },
   "chapter-close.ts:__odmChapterPacing": { kind: PLUMBING, what: "chapter pacing counters, rebuilt from the transcript" },
   "chronal-shift.ts:__odmArmedShifts": { kind: PLUMBING, what: "armed only while one call runs" },
   "claims.ts:__odmReaderReplies": { kind: PLUMBING, what: "a cache of reader replies" },
@@ -126,6 +127,7 @@ const REGISTRY = {
   "ar-ws-after-call.ts:waiting": { kind: PLUMBING, what: "one call's scratch: what a held call left for its own end, landed or dropped inside that call's transaction, never across calls" },
   "turn.ts:toolsSentByTurn": { kind: PLUMBING, what: "the tools a running turn was sent" },
   "turn.ts:toolFieldsByName": { kind: PLUMBING, what: "a cache of each tool's parameter shapes for the argument door, built again from the tool catalogue when empty" },
+  "feature-action-answering.ts:answering": { kind: PLUMBING, what: "one call's scratch: the workshop reaction use_reaction is answering, marked and cleared inside that call, so the cast guard lets only it through" },
   "turn.ts:refusedCalls": { kind: PLUMBING, what: "the calls one run of a turn answered with an error, so the same call sent again is not run again: after a restart the copy runs once more and is refused as before" },
 };
 

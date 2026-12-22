@@ -445,7 +445,7 @@ export function knownSoFarRows({
           {
             id: "speed",
             label: say("Speed", {}, "Speed"),
-            value: locale === "zh" ? `${race.speed} 英尺` : `${race.speed} ft`,
+            value: say("{speed} ft", { speed: race.speed }, `${race.speed} ft`),
             working: locale === "zh" ? contentName("species", race.name, locale) : race.name,
           },
         ]

@@ -1,4 +1,5 @@
 import { skinForGenre, tileJitter, type OverworldTile, type XY } from "@/lib/overworld/logic";
+import type { DrawnPlaceState } from "@/app/campaigns/[campaignId]/placeStateDraw";
 import type { OverworldLabel, OverworldPath, PathKind } from "@/lib/overworld/features";
 import type { CrossingKind, RealmKind } from "@/lib/realms/realm-logic";
 import type { RealmEntry, RealmExit } from "@/lib/realms/realm-screen-logic";
@@ -32,6 +33,9 @@ export type OverworldLocation = {
   // an older server, where a name can still file a place under another.
   parentName?: string | null;
   anchor: { x: number; y: number } | null;
+  // Kept off the players' map until the party gets there
+  // (src/lib/overworld/place-visibility.ts). Sent to the GM's seat only.
+  hidden?: boolean;
 };
 
 export type OverworldData = {
@@ -87,6 +91,9 @@ export type DrawOptions = {
   // The ways to other realms, and the one last chosen.
   exits?: DrawnExit[];
   chosenExitId?: string | null;
+  // What has happened to the places on it, by location id (the living
+  // world, placeStateDraw.ts), as this seat may know it.
+  placeStates?: Record<string, DrawnPlaceState>;
 };
 
 const EXIT_COLOURS: Record<CrossingKind, string> = {

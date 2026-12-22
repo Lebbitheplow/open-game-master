@@ -750,7 +750,7 @@ export function VoiceChatGroup({ settings, patch, transcribes }: Base & { transc
                 />
               </span>
             </Tooltip>
-            <Tooltip content={transcribes ? t("Transcription: each speaker's microphone is written down with their name, for the beat drafter and the chapter summary. Never read by the GM prompt. The lobby says out loud that the table is being transcribed while this is on.") : t("This server has no transcription service, so nothing said on the call can be written down. An admin sets up a Whisper service (STT_URL, or Admin > Speech) to switch it on.")}>
+            <Tooltip content={transcribes ? t("Transcription: each speaker's microphone is written down with their name, for the beat drafter, the chapter summary and Story, Transcript, where everyone at the table can read it. Never read by the GM prompt. The lobby says out loud that the table is being transcribed while this is on.") : t("This server has no transcription service, so nothing said on the call can be written down. An admin sets up a Whisper service (STT_URL, or Admin > Speech) to switch it on.")}>
               <SettingToggle
                 on={settings.voice.transcribe && transcribes}
                 disabled={!transcribes}

@@ -50,6 +50,8 @@ export type WornMagicItem = {
   // Waiting on the short rest attuning takes; holds one of the three places.
   attuning?: boolean;
   gear?: { magic?: { requiresAttunement: boolean; effects: MagicItemEffect[] }; tags?: readonly ItemTag[] };
+  // What the enhancements laid on it add (src/lib/homebrew/enhancement-data.ts).
+  enhanced?: { effects?: MagicItemEffect[] };
 };
 
 export type MagicItemEffect =
@@ -83,7 +85,10 @@ export type MagicItemEffect =
   | { kind: "speed"; mode: "fly" | "swim" | "climb"; feet: number | "walk" }
   // Weapon training and damage the item adds to attacks with these weapons,
   // on a ranged attack only when `ranged` (Bracers of Archery).
-  | { kind: "weapon_rider"; weapons: string[]; ranged?: boolean; attack?: number; damage?: number; proficient?: boolean; unarmed?: UnarmedForm };
+  | { kind: "weapon_rider"; weapons: string[]; ranged?: boolean; attack?: number; damage?: number; proficient?: boolean; unarmed?: UnarmedForm }
+  // A bonus only when something holds, asked of whoever rolls as the roll
+  // happens (src/lib/srd/situational-bonus.ts): never part of a standing sum.
+  | { kind: "situational"; applies: "attack" | "damage" | "save" | "check" | "ac"; amount: string; when: string };
 
 // A worn item's rider on attacks with some weapons, with the item it is from.
 // What an item makes of the unarmed strike itself (SRD 5.1, Demon Armor: "a
@@ -383,6 +388,26 @@ export function magicItemRiders(equipment: WornMagicItem[], wearer?: Wearer): Ma
       contributed = addEffect(riders, effect, item.name, wearer) || contributed;
     }
     if (contributed) {
+      riders.sources.push(item.name);
+    }
+  }
+  // What an item's enhancements add (src/lib/homebrew/enhancement-data.ts):
+  // they work while the item does, worn or wielded, and attuned when the
+  // item asks for that. A plain sword with a rune on it works in hand.
+  for (const item of equipment) {
+    const added = item.enhanced?.effects ?? [];
+    if (!added.length) {
+      continue;
+    }
+    const def = defOf(item);
+    if (!(def ? itemActive(item, def, equipment, wearer) : countsAsWorn(item, equipment) || item.equipped === true)) {
+      continue;
+    }
+    let contributed = false;
+    for (const effect of added) {
+      contributed = addEffect(riders, effect, item.name, wearer) || contributed;
+    }
+    if (contributed && !riders.sources.includes(item.name)) {
       riders.sources.push(item.name);
     }
   }

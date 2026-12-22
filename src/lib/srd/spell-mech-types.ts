@@ -71,6 +71,9 @@ export type SpellCondition = {
 export type SpellSaveRiders = {
   // Pushed this many feet straight away from the caster, on a battle map.
   pushFeet?: number;
+  // Pulled this many feet straight toward the caster: a workshop feature's
+  // action that pulls (src/lib/srd/feature-actions.ts).
+  pullFeet?: number;
   // The damage cannot take the creature below 1 hit point (Harm).
   hpFloor?: number;
   // A failed save shrinks the hit point maximum by the damage taken (Harm).

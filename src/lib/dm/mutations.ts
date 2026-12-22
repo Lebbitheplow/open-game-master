@@ -1,4 +1,5 @@
 import { studiedRecords } from "@/lib/srd/studied-books";
+import { actionDoorRefusal } from "@/lib/dm/feature-action-doors";
 import { componentWorthFor } from "@/lib/dm/component-worth";
 import { ABILITIES } from "@/lib/schemas/abilities";
 import { markPaidOption } from "@/lib/dm/mt-srd-metamagic";
@@ -1056,12 +1057,17 @@ function dmMutation(
       let amount = args.amount ?? 0;
       let healNote: string | null = null;
       const healSpell = (args.spell ?? "").trim();
+      // Whose healing it is, kept on the record for the healer's Tallies
+      // (src/lib/tallies-logic.ts): the spell's caster, or the healer named
+      // for healing that is no spell. Plain healing nobody gave names nobody.
+      let healerId: string | null = args.casterId ? (resolve(args.casterId)?.id ?? null) : null;
       if (healSpell) {
         const named = args.casterId ? resolve(args.casterId) : null;
         if (args.casterId && !named) {
           return { result: unknownSheetRef("casterId", args.casterId, sheets) };
         }
         const caster = named ?? sheet;
+        healerId = caster.id;
         // Everything a healing spell asks is asked before the slot is spent
         // (src/lib/dm/heal-spell.ts): its healing can be derived, the target
         // is in reach, the dead are reached only by a revival spell inside
@@ -1165,7 +1171,7 @@ function dmMutation(
         const beast = healMath(shape.beastHp, shape.beastMaxHp, Math.min(amount, 200));
         const patch: FullPatchSheetInput = { wildShape: { ...shape, beastHp: beast.currentHp } };
         patchSheet(target.id, patch);
-        audit(campaign, turnId, target, "heal", { amount, form: shape.form, beastHp: beast.currentHp }, reason, patch);
+        audit(campaign, turnId, target, "heal", { amount, restored: beast.currentHp - shape.beastHp, form: shape.form, beastHp: beast.currentHp, ...(healerId ? { by: healerId } : {}) }, reason, patch);
         publishSheet(campaign, target.id);
         return {
           result: {
@@ -1189,7 +1195,7 @@ function dmMutation(
       // A regained hit point ends a caltrops wound in patchSheet itself
       // (condition-logic.ts endedByRegain), whichever path healed.
       patchSheet(target.id, { currentHp: math.currentHp });
-      audit(campaign, turnId, target, "heal", { amount, newHp: math.currentHp }, reason, {
+      audit(campaign, turnId, target, "heal", { amount, restored, newHp: math.currentHp, ...(healerId ? { by: healerId } : {}) }, reason, {
         currentHp: math.currentHp,
       });
       publishSheet(campaign, target.id);
@@ -1585,6 +1591,12 @@ function dmMutation(
       const resourceName = (args.resource ?? "").trim();
       if (!resourceName) {
         return { result: { error: "use_resource needs a resource name.", retry: true } };
+      }
+      // A workshop feature's action, or the uses its actions spend: played
+      // through the spell tools (src/lib/dm/feature-action-doors.ts).
+      const actionDoor = actionDoorRefusal(sheet, resourceName);
+      if (actionDoor) {
+        return { result: actionDoor };
       }
       const target = args.targetCharacterId ? resolve(args.targetCharacterId) : sheet;
       if (!target) {

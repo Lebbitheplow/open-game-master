@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Search, UserPlus } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
-import { npcPlaceholder, npcRoleLabel } from "@/lib/placeholders";
+import { npcFaceSeed, npcPlaceholder, npcRoleLabel } from "@/lib/placeholders";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { ListTally, sortRows, type RowSort } from "@/app/workshop/ListHead";
@@ -33,6 +33,9 @@ export type Npc = {
   gender?: string;
   aliases: string[];
   portraitUrl: string;
+  // The name their stand-in face is picked from once renamed (absent from
+  // an older server, which picked it from the name).
+  faceSeed?: string;
   // The faction they belong to, or "" (optional for older servers).
   factionId?: string;
   archived: boolean;
@@ -82,7 +85,7 @@ export function CastChips({ npcs, selectedId, onOpen }: ListProps) {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={npc.portraitUrl || npcPlaceholder(npc.role, npc.name, { race: npc.race, gender: npc.gender })}
+              src={npc.portraitUrl || npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender })}
               alt=""
               className="size-5 rounded-full object-cover"
             />
@@ -162,7 +165,7 @@ export function CastRows({ npcs, onOpen, factionNames }: Omit<ListProps, "select
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={npc.portraitUrl || npcPlaceholder(npc.role, npc.name, { race: npc.race, gender: npc.gender })}
+                  src={npc.portraitUrl || npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender })}
                   alt=""
                   className="size-11 shrink-0 rounded-full border border-amber-400/25 bg-stone-950 object-cover"
                 />

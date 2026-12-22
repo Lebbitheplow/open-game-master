@@ -8,6 +8,8 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { PanelLoading } from "./PanelKit";
+import { NpcLately, useWorldNews } from "./WorldNewsPanel";
+import type { NewsItem } from "@/lib/world/news-logic";
 import { ADVANCES_CONSENT, ConsentSwitch, PACTS_CONSENT } from "./ConsentSwitch";
 import { OwnPacts } from "./PactPanel";
 import { ConscienceLadder, type ConscienceView } from "./ConscienceLadder";
@@ -179,7 +181,8 @@ function useUnmasking(bond: RelationshipView): { unmasking: boolean; shownApprov
   return { unmasking, shownApproval: counted ?? bond.approval };
 }
 
-function BondRow({ bond }: { bond: RelationshipView }) {
+// `news` is word around town this seat may read: the card's "Lately".
+function BondRow({ bond, news }: { bond: RelationshipView; news?: NewsItem[] | null }) {
   const { unmasking, shownApproval } = useUnmasking(bond);
   const t = useT();
   return (
@@ -240,6 +243,7 @@ function BondRow({ bond }: { bond: RelationshipView }) {
       </div>
       {bond.romance !== "none" ? <RomanceRung stage={bond.romance} ended={bond.status === "ended"} /> : null}
       {bond.conscience ? <ConscienceLadder name={bond.subjectName} conscience={bond.conscience} /> : null}
+      <NpcLately items={news} names={[bond.subjectName]} />
       {bond.seenThrough || bond.unmasked ? (
         <p
           className="bond-unmask-chip mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs leading-5 text-violet-300"
@@ -300,13 +304,17 @@ export function BondsPanel({
   refreshKey,
   sheets = [],
   meUserId = "",
+  livingVersion = 0,
 }: {
   campaignId: string;
   refreshKey: number;
   // The player's own characters carry the advances switch.
   sheets?: CharacterSheet[];
   meUserId?: string;
+  // Bumped when the news changes (the living world): each card's "Lately".
+  livingVersion?: number;
 }) {
+  const news = useWorldNews(campaignId, livingVersion);
   const [bonds, setBonds] = useState<RelationshipView[]>([]);
   const [enabled, setEnabled] = useState(true);
   const [advances, setAdvances] = useState(false);
@@ -374,7 +382,7 @@ export function BondsPanel({
             {group.bonds.length ? (
               <ul className="stagger space-y-1">
                 {group.bonds.map((bond) => (
-                  <BondRow key={bond.id} bond={bond} />
+                  <BondRow key={bond.id} bond={bond} news={news?.items} />
                 ))}
               </ul>
             ) : (

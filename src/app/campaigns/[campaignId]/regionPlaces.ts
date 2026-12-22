@@ -2,6 +2,7 @@ import type { XY } from "@/lib/overworld/logic";
 import { nameWithin, placeTree, regionRoutes, type PlaceTree } from "@/lib/overworld/places";
 import { layoutLabels, type Box, type LabelRequest } from "@/lib/overworld/label-layout";
 import type { DrawOptions, OverworldData, OverworldLocation } from "@/app/campaigns/[campaignId]/overworldDraw";
+import { drawPlaceState } from "@/app/campaigns/[campaignId]/placeStateDraw";
 
 // The region map's places (issue 548), lifted out of overworldDraw.ts: which
 // dots it draws (places of their own, each standing for the parts filed
@@ -156,6 +157,10 @@ export function drawPlaceMarks(
     context.strokeStyle = "rgba(30, 25, 15, 0.8)";
     context.lineWidth = 1 * px;
     context.stroke();
+    const stated = options.placeStates?.[place.id];
+    if (stated) {
+      drawPlaceState(context, at, stated, px, DOT);
+    }
   }
 
   return { places, lit, px };

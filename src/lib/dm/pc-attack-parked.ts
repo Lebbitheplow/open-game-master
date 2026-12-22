@@ -21,8 +21,9 @@ import { applyPendingDamageRoll } from "@/lib/dm/enemy-blow";
 import type { AttackPlan } from "@/lib/dm/pc-attack-plan";
 import { serverBlow, shiftedThrow, type Strike } from "@/lib/dm/pc-attack-resolve";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
+import { gmOf, gmSettles } from "@/lib/dm/situational-auto";
 import { afterRollDeadline, armAfterRollKeep } from "@/lib/dm/after-roll-timer";
-import { afterAttackOptions } from "@/lib/dm/after-roll-logic";
+import { afterAttackOptions, gmSituationalOptions } from "@/lib/dm/after-roll-logic";
 import { rollsWrathDice } from "@/lib/dm/destructive-wrath-logic";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { entryDice, type RollResult } from "@/lib/dice";
@@ -78,14 +79,17 @@ export function parkPcAttack(plan: AttackPlan, strike: Strike, toolCallId: strin
 export function throwForChoice(plan: AttackPlan, strike: Strike, toolCallId: string | null, mote: HeldMote | null): { parked: PendingRoll } | { thrown: RollResult } | null {
   const { campaign, turn, sheet } = plan;
   const fresh = getSheetById(sheet.id) ?? sheet;
-  if (!rollsCanWait(fresh)) {
+  // A sheet the storyteller plays waits only on its GM, for a situational
+  // bonus the engine cannot read (situational-auto.ts).
+  const gm = !rollsCanWait(fresh) && gmSettles(fresh, ["attack", "damage"]) ? gmOf(campaign) : null;
+  if (!rollsCanWait(fresh) && !gm) {
     return null;
   }
   const record = attackRecord(plan, strike, mote);
   const ac = recordTargetAc(campaign.id, record);
   const critRange = record.critRange ?? 20;
   const thrown = shiftedThrow(plan, strike, ac, critRange);
-  const options = [
+  const options = gm ? gmSituationalOptions(fresh, { kind: "attack", outcome: thrown, ac, spent: [] }) : [
     ...afterAttackOptions(fresh, { outcome: thrown, ac, critRange, spent: record.luck ? ["lucky"] : [], reactionFree: reactionFreeFor(campaign.id, fresh.id), melee: record.melee === true && record.ranged !== true, weapon: record.weaponAttack === true, wrathDice: rollsWrathDice(record.damageExpression, record.damageType, record.riders), swing: swingFacts(campaign.id, fresh, record) }),
     // A wizard or a War cleric beside them may answer the miss, a
     // graviturgist a weapon's hit (after-roll.ts).
@@ -98,7 +102,7 @@ export function throwForChoice(plan: AttackPlan, strike: Strike, toolCallId: str
     campaignId: campaign.id,
     turnId: turn.id,
     toolCallId,
-    userId: sheet.userId,
+    userId: gm ?? sheet.userId,
     characterId: sheet.id,
     kind: "attack",
     parts: strike.parts,
@@ -108,7 +112,7 @@ export function throwForChoice(plan: AttackPlan, strike: Strike, toolCallId: str
     line: { steps: [] },
     attack: { ...record, serverDice: true } as AttackRecord,
     parkedFor: "after_roll",
-    thrown: { outcome: thrown, options, choosing: false, landing: { status: "fallback", physical: false, source: "digital" }, deadline: afterRollDeadline(campaign.id, sheet.userId) },
+    thrown: { outcome: thrown, options, choosing: false, landing: { status: "fallback", physical: false, source: "digital" }, deadline: afterRollDeadline(campaign.id, gm ?? sheet.userId), ...(gm ? { gmSettles: true } : {}) },
   });
   publishPersisted(campaign.id, "roll_pending", { pendingRoll: publicPendingRoll(parked) });
   armAfterRollKeep(parked.id, parked.thrown?.deadline);

@@ -32,7 +32,7 @@ export function RidersGroup({ mech, setMech }: MechProps) {
   ].filter(Boolean).join(", ");
   return (
     <MechGroup title={t("A failed save also")} summary={summary || t("nothing more")} open={Object.keys(riders).length > 0}>
-      <NumberField label={t("Pushed (feet)")} value={riders.pushFeet === undefined ? "" : num(riders.pushFeet)} min={0} max={120} step={5} onChange={(pushFeet) => set({ pushFeet: pushFeet === "" ? undefined : pushFeet })} />
+      <NumberField distance label={t("Pushed (feet)")} value={riders.pushFeet === undefined ? "" : num(riders.pushFeet)} min={0} max={120} step={5} onChange={(pushFeet) => set({ pushFeet: pushFeet === "" ? undefined : pushFeet })} />
       <NumberField label={t("Cannot drop below HP")} value={riders.hpFloor === undefined ? "" : num(riders.hpFloor)} min={0} max={1000} onChange={(hpFloor) => set({ hpFloor: hpFloor === "" ? undefined : hpFloor })} hint={t("Harm: 1.")} />
       <div className="col-span-2 flex flex-wrap items-end gap-3 pb-1">
         <CheckField label={t("Loses its next action")} checked={riders.losesAction === true} onChange={(on) => set({ losesAction: on || undefined })} />
@@ -139,7 +139,7 @@ export function AuraGroup({ mech, setMech }: MechProps) {
       </div>
       {mech.aura ? (
         <>
-          <NumberField label={t("Radius (feet)")} value={num(aura.radiusFeet, 15)} min={5} max={120} step={5} onChange={(radiusFeet) => set({ radiusFeet: radiusFeet === "" ? 15 : radiusFeet })} />
+          <NumberField distance label={t("Radius (feet)")} value={num(aura.radiusFeet, 15)} min={5} max={120} step={5} onChange={(radiusFeet) => set({ radiusFeet: radiusFeet === "" ? 15 : radiusFeet })} />
           <SelectField label={t("Save", { context: "workshop.bestiary.attack.save" })} value={String(aura.save ?? "wis")} options={ABILITY_OPTIONS.filter((option) => option.value)} onChange={(save) => set({ save })} />
           <TextField label={t("Dice")} value={String(aura.dice ?? "")} onChange={(dice) => set({ dice })} maxLength={40} />
           <TextField label={t("Per slot level")} value={String(aura.perSlotLevel ?? "")} onChange={(perSlotLevel) => set({ perSlotLevel: perSlotLevel || undefined })} maxLength={40} />

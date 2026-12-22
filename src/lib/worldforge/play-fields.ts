@@ -6,19 +6,32 @@ import { parseRef, type Shelf, type Veracity, type WorldDoc, type WorldLink } fr
 // the Cast's columns, not the links, so a link alone changes nothing at the
 // table. Here each such link is set beside the column as a proposal, with
 // what applying it would do; nothing is copied until the author picks one
-// (src/lib/db/world-play.ts). Every other link stays story only. Pure.
+// (src/lib/db/world-forge.ts applyPlayLink). Every other link stays story
+// only. Pure.
+//
+// A place has the same two voices for the bigger place it lies in: the
+// region map's "Part of" (the place's own column, which the map, the Codex
+// and the storyteller read) and a "located in" link from the place to
+// another place. They are adapted the same way ("parent"): play's value is
+// shown on the place's entry beside what the link says, a link that agrees
+// says so, one that differs says which of the two play goes by, and the
+// author sets the link into play with one press. Nothing stored is moved.
 
-export type PlayField = "faction" | "home";
+export type PlayField = "faction" | "home" | "parent";
 
+// A Cast member's columns, and a place's.
 export const PLAY_FIELDS: PlayField[] = ["faction", "home"];
+export const PLACE_FIELDS: PlayField[] = ["parent"];
+export const ALL_PLAY_FIELDS: PlayField[] = [...PLAY_FIELDS, ...PLACE_FIELDS];
 
 // The link words each column reads, and the shelf the link must reach.
 export const PLAY_WORDS: Record<PlayField, readonly string[]> = {
   faction: ["member of"],
   home: ["lives in", "located in"],
+  parent: ["located in"],
 };
 
-const TARGET: Record<PlayField, Shelf> = { faction: "faction", home: "location" };
+const TARGET: Record<PlayField, Shelf> = { faction: "faction", home: "location", parent: "location" };
 
 // A link set beside the column:
 // - "same": the column already says it.
@@ -44,28 +57,32 @@ export type PlayAdapter = {
   candidates: PlayCandidate[];
 };
 
-// The column a link from a Cast member speaks to, or null for a link that
-// stays story only.
-export function playFieldOf(label: string, shelf: Shelf | undefined): PlayField | null {
-  return PLAY_FIELDS.find((field) => PLAY_WORDS[field].includes(label) && TARGET[field] === shelf) ?? null;
+// The column a link speaks to, or null for a link that stays story only.
+// `from` is the shelf the link starts on: a Cast member's by default, or a
+// place's.
+export function playFieldOf(label: string, shelf: Shelf | undefined, from: Shelf = "npc"): PlayField | null {
+  const fields = from === "npc" ? PLAY_FIELDS : from === "location" ? PLACE_FIELDS : [];
+  return fields.find((field) => PLAY_WORDS[field].includes(label) && TARGET[field] === shelf) ?? null;
 }
 
-// The links from one Cast member that could set this column.
-export function linksFor(doc: Pick<WorldDoc, "links">, npcRef: string, field: PlayField): WorldLink[] {
-  return doc.links.filter((link) => link.from === npcRef && playFieldOf(link.label, parseRef(link.to)?.shelf) === field);
+// The links from one Cast member or place that could set this column.
+function linksFor(doc: Pick<WorldDoc, "links">, fromRef: string, field: PlayField): WorldLink[] {
+  return doc.links.filter((link) => link.from === fromRef && PLAY_WORDS[field].includes(link.label) && parseRef(link.to)?.shelf === TARGET[field]);
 }
 
-// Both columns, for an entry page. A column no link speaks to is left out:
-// there is nothing to review, and the Cast's value shows with the rest.
+// The columns of one entry (a Cast member's two by default, a place's one
+// with PLACE_FIELDS), for its page. A column no link speaks to is left out:
+// there is nothing to review, and play's value shows with the rest.
 export function playAdapters(
   doc: Pick<WorldDoc, "links">,
   npcRef: string,
-  current: Record<PlayField, { ref: string; name: string } | null>,
+  current: Partial<Record<PlayField, { ref: string; name: string } | null>>,
   names: ReadonlyMap<string, string>,
+  fields: readonly PlayField[] = PLAY_FIELDS,
 ): PlayAdapter[] {
   const out: PlayAdapter[] = [];
-  for (const field of PLAY_FIELDS) {
-    const now = current[field];
+  for (const field of fields) {
+    const now = current[field] ?? null;
     const candidates = linksFor(doc, npcRef, field)
       .filter((link) => names.has(link.to))
       .map((link): PlayCandidate => ({
@@ -85,7 +102,14 @@ export function playAdapters(
 // hidden truth only when the author says to use the truth (`truth`).
 export function playLink(doc: Pick<WorldDoc, "links">, npcRef: string, field: PlayField, linkId: string, truth: boolean): { link: WorldLink } | { error: string } {
   const link = linksFor(doc, npcRef, field).find((entry) => entry.id === linkId);
-  if (!link) return { error: field === "faction" ? "That is not one of their \"member of\" links to a faction." : "That is not one of their links to a place they live." };
+  if (!link) {
+    return {
+      error:
+        field === "faction" ? "That is not one of their \"member of\" links to a faction."
+        : field === "parent" ? "That is not one of this place's \"located in\" links to a place."
+        : "That is not one of their links to a place they live.",
+    };
+  }
   if (link.veracity === "believed") return { error: "That link is a false belief, so play does not take it." };
   if (link.veracity === "hidden" && !truth) return { error: "That link is a hidden truth. Say to use the truth in play to apply it." };
   return { link };

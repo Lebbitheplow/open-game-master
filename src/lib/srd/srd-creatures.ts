@@ -28,6 +28,9 @@ export type SrdCreature = {
   cr: number;
   ac: number;
   hp: number;
+  // The dice the SRD prints beside them ("2d6"), which each one fielded as
+  // an enemy rolls (src/lib/bestiary/hit-points-logic.ts).
+  hitDice?: string;
   speeds: CreatureSpeeds;
   abilities: Record<CreatureAbility, number>;
   // Saving throws the block lists as proficient.

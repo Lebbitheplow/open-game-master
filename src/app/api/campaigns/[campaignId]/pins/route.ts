@@ -29,7 +29,14 @@ export async function GET(
   if (isErrorResponse(context)) {
     return context;
   }
-  return Response.json({ pins: listPins(campaignId) });
+  // Each pin carries its message's place in the story, so "Jump to message"
+  // brings in older lines as far as it and no further, and knows at once a
+  // message that was taken back (null) instead of searching the whole story.
+  const pins = listPins(campaignId).map((pin) => {
+    const message = getCampaignMessage(pin.messageId);
+    return { ...pin, messageSeq: message && message.campaignId === campaignId ? message.seq : null };
+  });
+  return Response.json({ pins });
 }
 
 export async function POST(

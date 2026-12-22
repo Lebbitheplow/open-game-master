@@ -1655,6 +1655,33 @@ await test("A pass that walks past only a stunned goblin says at once that it lo
   assert.equal(world.encounter().legendary.lost, undefined, "and cleared once said");
 });
 
+// Issue 1544: a creature knocked out keeps its place in the order and loses
+// every turn after; the same line every round buried the fight's own.
+await test("A goblin knocked out is said to lose its turn once, not every round; one only stunned is said each round", async () => {
+  const world = await openWorld({ campaign: { maxPlayers: 8, difficulty: "deadly" } });
+  const kit = await combatKit(world);
+  const kara = world.addHero({ name: "Kara", level: 5, abilities: { dex: 10, con: 10, wis: 10 } });
+  await kit.fight(3, { heroFaces: { [kara.id]: 19 }, enemyFace: 1 });
+  model.pointAt(world);
+  kit.openField();
+  world.patch(kara.id, { maxHp: 300, currentHp: 300 });
+  const [awake, out, stunned] = world.enemies();
+  kit.place(kara.id, 5, 5);
+  kit.place(awake.id, 4, 6);
+  kit.place(out.id, 6, 6);
+  kit.place(stunned.id, 8, 8);
+  kit.setEnemy(out.id, { currentHp: 0, conditions: ["unconscious", "prone"], conditionMeta: { unconscious: { source: "knocked out" } } });
+  for (let round = 0; round < 3; round += 1) {
+    kit.setEnemy(stunned.id, { conditions: ["stunned"] });
+    assert.equal(kit.endTurn(userOf(world, kara.id)), true);
+    await wokenTurn(world);
+  }
+  const notes = listRecentMessages(world.campaignId, 400).map((message) => message.content).join(" ");
+  assert.equal(notes.split(`${out.displayName} is unconscious and loses its turn.`).length - 1, 1, `the knocked out goblin, once: ${notes}`);
+  assert.equal(notes.split(`${stunned.displayName} is stunned and loses its turn.`).length - 1, 3, `the stunned goblin, each round: ${notes}`);
+  assert.ok(world.encounter().order.some((entry) => entry.enemyId === out.id), "it keeps its place in the order");
+});
+
 // SRD 5.1, Sanctuary: a creature turned away "must choose a new target or
 // lose the attack"; the backstop used to lose it in silence.
 await test("A goblin Sanctuary turns away from the nearest hero attacks the next one", async () => {

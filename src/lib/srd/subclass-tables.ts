@@ -18,7 +18,9 @@ import {
   thirdCasterProfileForPackSubclass,
   type ThirdCasterProfile,
 } from "@/lib/srd/third-caster";
+import { textKey } from "@/lib/language/text-logic";
 import { storedSubclassChoices, type SubclassChoice } from "@/lib/content/subclass-choices";
+import { poolOpenerRows, registerPoolGrants, resolvePoolGrants, workshopPoolDef, type ResolvedPoolGrant } from "@/lib/srd/workshop-pools";
 
 export type SubclassFeatureRow = { n: string; d: string };
 
@@ -41,6 +43,9 @@ export type ExtraSubclass = {
   // What its player picks at a class level: a bloodline, an element (src/lib/
   // content/subclass-choices.ts, issue #833). A workshop subclass's only.
   choices?: SubclassChoice[];
+  // The option pools it teaches, each with its pool (src/lib/srd/
+  // workshop-pools.ts); its table carries each pool's own feature.
+  pools?: ResolvedPoolGrant[];
   source: "homebrew" | "pack";
 };
 
@@ -62,6 +67,12 @@ export function registerBrowserSubclassExtras(classId: string, tables: SubclassE
     return;
   }
   browserExtras[classId] = tables;
+  // A workshop subclass's option pools, opened by the pool's own feature.
+  for (const table of tables) {
+    if (table.pools?.length) {
+      registerPoolGrants({ classId, viaOpener: true }, table.pools);
+    }
+  }
 }
 
 export function browserSubclassExtras(): SubclassExtras {
@@ -305,6 +316,13 @@ export function extraSubclassOf(row: Row, defaultLevel = 3): ExtraSubclass | nul
   const expanded = homebrew ? spellLevels(row.data.expanded) : printed.expanded;
   const castingProfile = homebrew ? castingProfileOf(row.data, levels) : (thirdCasterProfileForPackSubclass(row.name) ?? undefined);
   const choices = homebrew ? storedSubclassChoices(row.data.choices) : [];
+  // Its pools, each giving a feature of the pool's name at the level the
+  // first pick arrives: the subclass's grant opens through it.
+  const pools = homebrew ? resolvePoolGrants(row.data.pools, workshopPoolDef) : [];
+  for (const opener of poolOpenerRows(pools)) {
+    const at = (levels[String(opener.level)] ??= []);
+    if (!at.some((feature) => textKey(feature.n) === textKey(opener.n))) at.push({ n: opener.n, d: opener.d });
+  }
   if (!Object.keys(levels).length && !spells && !expanded && !choices.length && !printed.choiceSpells) {
     if (!castingProfile) return null;
   }
@@ -315,6 +333,7 @@ export function extraSubclassOf(row: Row, defaultLevel = 3): ExtraSubclass | nul
     ...(expanded ? { expanded } : {}),
     ...(castingProfile ? { castingProfile } : {}),
     ...(choices.length ? { choices } : {}),
+    ...(pools.length ? { pools } : {}),
     ...(printed.choiceSpells ? { choiceSpells: printed.choiceSpells } : {}),
     source: homebrew ? "homebrew" : "pack",
   };

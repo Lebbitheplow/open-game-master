@@ -24,6 +24,9 @@ import { SafetyPause } from "@/app/campaigns/[campaignId]/SafetyPause";
 import { TableBreakBanner, type TableBreakControl } from "@/app/campaigns/[campaignId]/TableBreakBanner";
 import { RealmArrival } from "@/app/campaigns/[campaignId]/RealmArrival";
 import { SessionHoldBanner, type SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBanner";
+import { AddSessionHost, AddSessionLink } from "@/app/campaigns/[campaignId]/SessionUploadSurfaces";
+import { openAddSession } from "@/app/campaigns/[campaignId]/session-upload-client";
+import { SessionRecapHost } from "@/app/campaigns/[campaignId]/SessionRecapReader";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirmWithCheck } from "@/components/ui/ConfirmDialog";
 import { mayResumeBreak } from "@/lib/dm/table-break-logic";
@@ -124,6 +127,8 @@ import { poppedTabs, tabPane } from "@/lib/table-layout";
 import { PanelLoading, panels, preloadSidePanels } from "@/app/campaigns/[campaignId]/side-panel-loaders";
 import { preloadable } from "@/lib/preloadable";
 import { floorExpectOf } from "@/lib/dm/floor-expect-logic";
+import { ChronicleJumpProvider, useChronicleJumper } from "@/app/campaigns/[campaignId]/chronicle-jump";
+import { MapToastStack, useMapToasts } from "@/app/campaigns/[campaignId]/MapToasts";
 
 // The level-up dialog carries the class feature and resource tables of the
 // whole SRD; it loads the first time a character actually levels rather
@@ -241,6 +246,7 @@ export function SessionView({
   markTitleCardShown = NOOP_ID,
   markScareDone = NOOP_ID,
   playSting = NOOP_CUE,
+  addOlderMessages,
   prep,
 }: {
   state: CampaignState;
@@ -257,6 +263,9 @@ export function SessionView({
   markTitleCardShown?: (id: string) => void;
   markScareDone?: (id: string) => void;
   playSting?: (cue: string) => void;
+  // Lines from before the snapshot, brought in for a jump into the story
+  // from a pin or the transcript (chronicle-jump.tsx).
+  addOlderMessages?: (messages: CampaignMessage[]) => void;
   // The campaign's prep while the adventure runs (issue 530, page.tsx): for
   // whoever steers the story, the header's way there and back, and the
   // lobby's panels laid over this table while it is open.
@@ -928,6 +937,14 @@ export function SessionView({
     // Only once the host has said it has sessions: an older one has no route.
     capabilities !== null &&
     hostOffers(capabilities, "sessions");
+  // Add a session played elsewhere (src/lib/session-upload): whoever keeps
+  // the story's record, the GM, or the lead where the AI runs the story.
+  const mayAddSession =
+    campaign?.status === "active" &&
+    !state.testFight &&
+    (caps.role === "dm" || caps.steersStory) &&
+    capabilities !== null &&
+    hostOffers(capabilities, "sessionUpload");
   const sessionControl = useMemo<SessionControl | undefined>(
     () =>
       offersSessions
@@ -936,10 +953,25 @@ export function SessionView({
             next: (sessionHold?.number ?? 0) + 1,
             onEnd: () => void endSession(),
             onStart: () => void startSession(),
+            ...(mayAddSession ? { onAdd: () => openAddSession() } : {}),
           }
         : undefined,
-    [offersSessions, sessionHold, endSession, startSession],
+    [offersSessions, sessionHold, endSession, startSession, mayAddSession],
   );
+  // A campaign a person runs that has not played here yet: its chronicle
+  // offers the first session instead of a page waiting for input.
+  const firstSession: "add" | "wait" | null =
+    capabilities !== null &&
+    hostOffers(capabilities, "sessionUpload") &&
+    // Never at a workshop's test fight: it has no sessions, and the card took
+    // the chronicle's few lines on a phone.
+    !state.testFight &&
+    (campaign?.gameSettings?.dmMode === "human" || campaign?.gameSettings?.dmMode === "assisted") &&
+    !state.messages.some((message) => message.authorType !== "system")
+      ? mayAddSession
+        ? "add"
+        : "wait"
+      : null;
   // What a move reads between sessions: only table talk goes through.
   const heldPlaceholder =
     sessionHold && kind !== "ooc" ? t("Session {number} is over: use OOC for table talk until the next one starts.", { number: sessionHold.number }) : null;
@@ -1185,6 +1217,27 @@ export function SessionView({
   const boardInPanel = sessionLayout && stageView === "story" && hasBattleMap && !battlePane;
   const boardStaged = docked && (sessionLayout || stageView === "board") && hasBattleMap && !battlePane;
   const boardInTab = hasBattleMap && !boardStaged;
+  // A jump into the story from a pin or a transcript line: the chronicle is
+  // brought forward (the chat view on a phone, where the panel covers it;
+  // the story in place of a staged board), then MessageList lands on the
+  // line. Not kept as the stage's choice: the reader's toggle stays theirs.
+  const { toasts: jumpToasts, push: pushJumpToast } = useMapToasts();
+  const showChronicle = useCallback(() => {
+    setMobileView("chat");
+    if (sessionLayout) {
+      setAddonStageView("story");
+    } else if (boardStaged) {
+      setStageView("story");
+    }
+  }, [setMobileView, sessionLayout, boardStaged]);
+  const sayJump = useCallback((text: string) => pushJumpToast(text), [pushJumpToast]);
+  const { value: chronicleJump, request: jumpRequest, missed: jumpMissed } = useChronicleJumper({
+    campaignId: state.campaign?.id ?? "",
+    messages: state.messages,
+    addOlder: addOlderMessages,
+    show: showChronicle,
+    say: sayJump,
+  });
   const prepareTourStep = useCallback(
     (name: string) => {
       switch (name) {
@@ -1428,7 +1481,11 @@ export function SessionView({
     departingSheets: state.departingSheets,
     factionsVersion: state.factionsVersion,
     worldVersion: state.worldVersion,
-    loreVersion: state.loreVersion,
+    // Brought-in prep carries lore too, and no lore_updated of its own.
+    loreVersion: state.loreVersion + state.prepVersion,
+    prepVersion: state.prepVersion,
+    transcriptVersion: state.transcriptVersion,
+    codexVersion: state.codexVersion + state.castVersion,
     realmsVersion: state.realmsVersion,
     regionVersions: state.regionVersions,
     shopsVersion: state.shopsVersion,
@@ -1437,6 +1494,8 @@ export function SessionView({
     coins: state.coins,
     activeSheetId: state.activeSheetId,
     questsVersion: state.questsVersion,
+    storyVersion: state.storyVersion,
+    livingVersion: state.livingVersion,
     cast: state.cast,
     relationshipsEnabled,
     beats: state.beats,
@@ -1448,6 +1507,7 @@ export function SessionView({
 
   return (
     <ShareCampaignProvider value={shareWhere}>
+    <ChronicleJumpProvider value={chronicleJump}>
     <EquipmentArtProvider genre={campaign.genre}>
     <GmDeskProvider value={gmDesk}>
     <main className="theme-table cine-stage flex h-dvh flex-col" data-session-view={sessionLayout ? shownStageView : undefined} data-side-board={boardInPanel ? "" : undefined}
@@ -1598,6 +1658,9 @@ export function SessionView({
                 onPinned={bumpPins}
                 onConfirm={confirm}
                 onTakenBack={setInput}
+                sessionUploads={{ mayAdd: Boolean(mayAddSession), firstSession }}
+                jumpTo={jumpRequest}
+                onJumpMissed={jumpMissed}
               >
                 {needsCharacter ? (
                   <Suspense fallback={<PanelLoading />}>
@@ -1732,6 +1795,8 @@ export function SessionView({
       />
 
       <RollToast staged={stagedRoll} sheets={sheets} />
+      {/* What a jump into the story could not show, said over whatever is open. */}
+      <MapToastStack toasts={jumpToasts} className="fixed bottom-20 z-50 lg:bottom-6" />
 
       {mobileView !== "chat" && (embeddingBanner || narrationHeld > 0 || ambienceWaiting) ? (
         <div className="px-2 pb-1 lg:hidden">
@@ -1768,7 +1833,23 @@ export function SessionView({
         scheduleVersion={state.scheduleVersion}
         mayStart={Boolean(sessionControl?.held)}
         onStart={startSession}
+        onAddSession={mayAddSession ? () => openAddSession() : undefined}
+        recaps={hostOffers(capabilities, "sessionRecaps")}
       />
+      {mayAddSession ? <AddSessionHost campaignId={campaign.id} /> : null}
+      {mayAddSession ? <AddSessionLink /> : null}
+      {hostOffers(capabilities, "sessionRecaps") ? (
+        <SessionRecapHost
+          campaignId={campaign.id}
+          steersStory={steersStory}
+          onOpenDiscordSettings={() => {
+            selectPanelView("settings");
+            // The row appears once the settings have asked the server about
+            // the channel, which can take longer than another row's 2 s.
+            revealSettingsRow("discord", 160);
+          }}
+        />
+      ) : null}
       <SafetyPause campaignId={campaign.id} paused={state.safetyPause !== null} steersStory={steersStory} />
       <HandoutStage
         campaignId={campaign.id}
@@ -1897,6 +1978,7 @@ export function SessionView({
     </main>
     </GmDeskProvider>
     </EquipmentArtProvider>
+    </ChronicleJumpProvider>
     </ShareCampaignProvider>
   );
 }

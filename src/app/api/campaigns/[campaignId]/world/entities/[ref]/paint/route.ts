@@ -85,6 +85,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (body.action === "accept" || body.action === "reuse") {
     const shelf = parseRef(ref)!.shelf;
     publishEphemeral(campaignId, shelf === "faction" ? "factions_updated" : "world_updated", { at: Date.now() });
+    // The Lore panel at every seat reads lore_updated (as the lore routes
+    // send it): a picture kept from the table's Lore panel reaches the
+    // party's copy of the entry now, not at their next reload.
+    if (shelf === "lore") publishEphemeral(campaignId, "lore_updated", {});
+    // A person's portrait or a place's picture is what their Codex entry
+    // shows: every seat's Codex reads it again (Paint from this entry).
+    if (shelf === "npc" || shelf === "location") publishEphemeral(campaignId, "codex_updated", {});
     recordsChanged(campaignId, shelf, "world");
   }
   return Response.json({ ...("job" in result ? { job: result.job } : {}), status: withQueue(result.status) });

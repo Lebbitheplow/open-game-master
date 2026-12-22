@@ -9,8 +9,9 @@
 import { bakedSpellDamage } from "@/lib/content/baked-spells";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import { addDice, scaledSpellDice } from "@/lib/srd/spell-scaling";
+import { missingHitPoints, woundedDice, woundedDieOf, type DiceTarget } from "@/lib/srd/target-dice-logic";
 
-export function mechSpellDamage(input: {
+type SpellDiceInput = {
   spell: string;
   mech: SpellMech | null;
   spellLevel: number;
@@ -21,7 +22,30 @@ export function mechSpellDamage(input: {
   // The spell's own text, when a pack or the authored layer has it.
   desc: string;
   higherLevel: string;
-}): { dice: string; note: string } | null {
+  // The creature the dice are rolled at, when the caller has one.
+  target?: DiceTarget | null;
+};
+
+// `wounded`: the dice against a creature missing hit points, on a spell
+// whose text swaps its die for one (Toll the Dead, issue 1539). `dice` is
+// what this target takes: the same when it has lost any, the spell's plain
+// dice when it has not or when no target is in hand (a card, a preview).
+export function mechSpellDamage(input: SpellDiceInput): { dice: string; note: string; wounded?: string } | null {
+  const plain = plainSpellDamage(input);
+  const swap = plain ? woundedDieOf(input.desc) : null;
+  if (!plain || !swap) {
+    return plain;
+  }
+  const wounded = woundedDice(plain.dice, swap);
+  if (wounded === plain.dice) {
+    return plain;
+  }
+  return missingHitPoints(input.target)
+    ? { dice: wounded, note: `${plain.note}; ${wounded} at a creature missing hit points`, wounded }
+    : { ...plain, wounded };
+}
+
+function plainSpellDamage(input: SpellDiceInput): { dice: string; note: string } | null {
   const { mech, spellLevel } = input;
   const slotLevel = Math.max(spellLevel, Math.floor(input.slotLevel ?? spellLevel));
   if (mech?.hitPointPool) {

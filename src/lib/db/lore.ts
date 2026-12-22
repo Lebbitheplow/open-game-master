@@ -12,6 +12,8 @@ import {
 import { isUploadedImagePath, isUploadedPdfPath } from "@/lib/uploads";
 import { heldBackLore } from "@/lib/db/world-publication";
 import type { Canon } from "@/lib/worldforge/model";
+import { priorityFromColumn, priorityToColumn, type LorePriority } from "@/lib/dm/lore-keys-logic";
+import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
 
 // World lore builder storage (lore_entries): lead-authored world bible
 // entries the DM prompt samples from and search_lore queries. Embeddings
@@ -31,12 +33,13 @@ type LoreRow = {
   attachment_path: string | null;
   style: string | null;
   realm_id?: string;
+  priority?: number;
   created_at: string;
   updated_at: string;
 };
 
 const LORE_COLUMNS =
-  "id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, realm_id, created_at, updated_at";
+  "id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, realm_id, priority, created_at, updated_at";
 
 function mapEntry(row: LoreRow): WorldLoreEntry {
   const image = row.image_path ?? "";
@@ -56,6 +59,7 @@ function mapEntry(row: LoreRow): WorldLoreEntry {
     attachmentPath: isUploadedPdfPath(row.attachment_path) ? row.attachment_path : "",
     style: normalizeLoreStyle(row.style),
     ...(row.realm_id ? { realmId: row.realm_id } : {}),
+    priority: priorityFromColumn(row.priority),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -116,13 +120,14 @@ export function insertLoreEntry(input: {
   style?: LoreStyle;
   // The realm it belongs to (issue 1352), "" or absent for the whole world.
   realmId?: string;
+  priority?: LorePriority;
 }): WorldLoreEntry {
   const now = nowIso();
   const id = crypto.randomUUID();
   getDatabase()
     .prepare(
-      `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, realm_id, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO lore_entries (id, campaign_id, category, title, body, tags_json, pinned, visibility, image_path, audience_json, attachment_path, style, realm_id, priority, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -137,6 +142,7 @@ export function insertLoreEntry(input: {
       input.attachmentPath && isUploadedPdfPath(input.attachmentPath) ? input.attachmentPath : "",
       normalizeLoreStyle(input.style),
       input.realmId ?? "",
+      priorityToColumn(input.priority ?? "normal"),
       now,
       now,
     );
@@ -160,6 +166,7 @@ export function updateLoreEntry(
     // "" takes the PDF away.
     attachmentPath?: string;
     style?: LoreStyle;
+    priority?: LorePriority;
   },
 ): WorldLoreEntry | null {
   const entry = getLoreEntry(entryId);
@@ -182,11 +189,27 @@ export function updateLoreEntry(
       : isUploadedPdfPath(patch.attachmentPath)
         ? patch.attachmentPath
         : "";
+  const next: WorldLoreEntry = {
+    ...entry,
+    category: patch.category ?? entry.category,
+    title: patch.title ?? entry.title,
+    body: patch.body ?? entry.body,
+    tags: patch.tags ?? entry.tags,
+    visibility: patch.visibility ?? entry.visibility,
+    imagePath,
+    audience,
+    attachmentPath,
+    style: normalizeLoreStyle(patch.style ?? entry.style),
+    priority: patch.priority ?? entry.priority ?? "normal",
+  };
+  // The entry as it was, for "Earlier versions" (src/lib/db/record-versions.ts).
+  // Pinning is a switch beside the entry, not an edit of it, and keeps none.
+  keepRecordVersion("lore", entry.campaignId, entry.id, { name: entry.title, data: loreVersionData(entry), savedAt: entry.updatedAt }, { name: next.title, data: loreVersionData(next) });
   getDatabase()
     .prepare(
       `UPDATE lore_entries
        SET category = ?, title = ?, body = ?, tags_json = ?, pinned = ?, visibility = ?, image_path = ?,
-           audience_json = ?, attachment_path = ?, style = ?, updated_at = ?
+           audience_json = ?, attachment_path = ?, style = ?, priority = ?, updated_at = ?
        WHERE id = ?`,
     )
     .run(
@@ -200,6 +223,7 @@ export function updateLoreEntry(
       audience ? JSON.stringify(audience) : null,
       attachmentPath,
       normalizeLoreStyle(patch.style ?? entry.style),
+      priorityToColumn(patch.priority ?? entry.priority ?? "normal"),
       nowIso(),
       entryId,
     );
@@ -210,7 +234,28 @@ export function updateLoreEntry(
 }
 
 export function deleteLoreEntry(entryId: string) {
+  const entry = getLoreEntry(entryId);
   getDatabase().prepare(`DELETE FROM lore_entries WHERE id = ?`).run(entryId);
+  if (entry) {
+    forgetRecordVersions("lore", entry.campaignId, entryId);
+  }
+}
+
+// What a saved version of an entry holds: the editor's own fields, so
+// opening one fills the form (src/app/workshop/lore/LoreEditorForm.tsx).
+export function loreVersionData(entry: WorldLoreEntry): Record<string, unknown> {
+  return {
+    category: entry.category,
+    title: entry.title,
+    body: entry.body,
+    tags: entry.tags,
+    visibility: entry.visibility,
+    audience: entry.audience,
+    style: entry.style,
+    priority: entry.priority ?? "normal",
+    imagePath: entry.imagePath,
+    attachmentPath: entry.attachmentPath,
+  };
 }
 
 // Retrieval view: entries with their embedding buffers (NULL = not yet

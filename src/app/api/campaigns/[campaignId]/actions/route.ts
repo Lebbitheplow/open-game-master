@@ -5,6 +5,8 @@ import { questLogReadScope } from "@/lib/language/text-logic";
 import { z } from "zod";
 import { ACTION_MAX_CHARS, formatCount, textLength } from "@/lib/text-limits";
 import { requestT } from "@/lib/request-locale";
+import { castRefusalLine } from "@/lib/battlemap/cast-refusal-words";
+import type { Locale } from "@/lib/messages-logic";
 import { resolveActionCharacter } from "@/lib/player-characters";
 import { currentPcId } from "@/lib/character-seat";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -154,12 +156,12 @@ function kindOfIntent(intent: MessageIntent): ActKind {
 //   not_your_turn                    → table.hand.gate.notYourTurn
 //   the reaction spent (action-budget, what = the feature or "The reaction")
 //                                    → table.hand.gate.reactionSpent
-// The cast guard's own refusals (the spell not held, a raging or polymorphed
-// caster, untrained armor, the components, the slot and the turn's room for
-// the casting) keep the engine's English: no reader key exists for them, the
-// Hand's cards show them as written too (hand-spells.ts passes them through),
-// and they are the AI protocol's words.
-function engineRefusalKey(error: string, kind: ActKind, name: string, what: string, t: T): string {
+// The cast guard's own refusals (a raging caster, untrained armor, the
+// components, the slot and the turn's room for the casting) are read by
+// castRefusalLine (src/lib/battlemap/cast-refusal-words.ts), which the Hand's
+// cards read them through too; the ones worded for the model (the spell not
+// held, a ritual) keep the engine's English.
+function engineRefusalKey(error: string, kind: ActKind, name: string, what: string, t: T, locale: Locale): string {
   const act = KIND_WORDS[kind] ?? KIND_WORDS.free;
   const doing = ({ "action": t("take an action"), "bonus": t("take a bonus action"), "reaction": t("take a reaction"), "attack": t("attack"), "cast": t("cast a spell"), "move": t("move"), "free": t("act") } as Record<string, string>)[kind] ?? String(kind);
   if (error === `${name} is dead and cannot ${act}. Only magic that raises the dead brings them back.`) {
@@ -205,7 +207,7 @@ function engineRefusalKey(error: string, kind: ActKind, name: string, what: stri
   if (error === reactionSpent) {
     return t("{name} has already used their reaction; it comes back at the start of their next turn. {what} does not happen.", { name, what: intentFeature(what, t) });
   }
-  return error;
+  return castRefusalLine(error, t, locale);
 }
 
 // The spend the reaction refusal names: a feature's own name, else the word.
@@ -517,7 +519,7 @@ export async function POST(
     const refusal = intentRefusal(campaign, sheet, intent);
     if (refusal) {
       return Response.json(
-        { error: engineRefusalKey(refusal, kindOfIntent(intent), sheet.name, intent.feature ?? "The reaction", t) },
+        { error: engineRefusalKey(refusal, kindOfIntent(intent), sheet.name, intent.feature ?? "The reaction", t, t.locale) },
         { status: 409 },
       );
     }

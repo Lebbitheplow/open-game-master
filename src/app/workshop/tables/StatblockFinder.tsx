@@ -130,7 +130,7 @@ export function StatblockFinder({
             ) : null}
           </p>
           <p className="text-stone-500">
-            {t("AC {ac} · {hp} hp · CR {cr} · speed {speed}", { ac: stats.ac, hp: stats.maxHp, cr: stats.cr, speed: stats.speed })}
+            {t("AC {ac} · {hp} hp · CR {cr} · speed {speed}", { ac: stats.ac, hp: stats.maxHp, cr: stats.cr, speed: typeof stats.speed === "number" ? t("{feet} ft", { feet: stats.speed }) : stats.speed })}
           </p>
           {stats.attacks.map((attack) => (
             <p key={attack.name} className="text-stone-400">

@@ -490,6 +490,30 @@ await test("A cantrip cast, an unknown skill or a save with no ability is droppe
   assert.deepEqual(kept, [{ kind: "roll_ask", character: "all", check: "skill", skill: "perception", quote: "roll Perception" }]);
 });
 
+// Play test 2026-12-20 (G#20): at a German table Qwen3.6-35B as the reader
+// filed "Die Gruppe erhält je 25 Erfahrungspunkte" as 25 healing; no roll had
+// healed 25, the rewrite came back empty, and the sentence was cut.
+await test("A figure the narration gives as experience points is no damage or healing, in any language.", () => {
+  const lines = [
+    ["Die Gruppe erhält je 25 Erfahrungspunkte.", "25"],
+    ["Ihr bekommt 50 EP für den Sieg.", "50"],
+    ["Each of you earns 120 experience points.", "120"],
+    ["You gain 40 XP.", "40"],
+    ["Chacun gagne 30 points d'expérience.", "30"],
+    ["Cada uno recibe 75 puntos de experiencia.", "75"],
+  ];
+  for (const [text, figure] of lines) {
+    const quote = text.replace(/\.$/, "");
+    for (const of of ["healing", "damage"]) {
+      assert.deepEqual(checkClaims([{ kind: "amount", value: Number(figure), of, quote }], context(text, ALL)), [], text);
+    }
+  }
+  // A figure of harm or healing beside one of experience is still read.
+  const both = "Mira heals 25 hit points and earns 25 XP.";
+  assert.equal(checkClaims([{ kind: "amount", value: 25, of: "healing", quote: "Mira heals 25 hit points" }], context(both, ALL)).length, 1);
+  assert.equal(checkClaims([{ kind: "amount", value: 8, of: "damage", quote: "The goblin takes 8 damage" }], context("The goblin takes 8 damage.", ALL)).length, 1);
+});
+
 await test("A roll ask whose empty fields the reader wrote as null is kept as if they were left out.", () => {
   const text = "Mira, roll Perception. Mira, make a Wisdom saving throw, DC 13.";
   const ctx = context(text, ALL);

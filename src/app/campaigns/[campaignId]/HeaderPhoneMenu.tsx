@@ -73,6 +73,8 @@ export function HeaderPhoneMenu({
   const prepPending = useRef(false);
   // The same for ending the session: its confirm is a dialog of its own.
   const sessionPending = useRef(false);
+  // And Add a session: its dialog takes the focus once the menu is gone.
+  const addPending = useRef(false);
   const notePress = () => {
     enablingRef.current = !narration.unlocked && !narration.muted;
   };
@@ -104,6 +106,12 @@ export function HeaderPhoneMenu({
             sideOffset={4}
             className="panel z-50 w-[min(18rem,calc(100vw-1.5rem))] rounded-lg p-1"
             onCloseAutoFocus={(event) => {
+              if (addPending.current) {
+                addPending.current = false;
+                event.preventDefault();
+                session?.onAdd?.();
+                return;
+              }
               if (sessionPending.current) {
                 sessionPending.current = false;
                 // Ending opens its confirm, which takes the focus; starting
@@ -151,6 +159,21 @@ export function HeaderPhoneMenu({
                     {hint(session.held ? t("Pick the story up where it stopped") : t("Stop for tonight: play waits until the next session"))}
                   </span>
                 </DropdownMenu.Item>
+                {session.onAdd ? (
+                  <DropdownMenu.Item
+                    className={row}
+                    onSelect={() => {
+                      addPending.current = true;
+                    }}
+                    data-session-add-row=""
+                  >
+                    <HeaderGlyph glyph="tab-journal" />
+                    <span>
+                      {t("Add a session")}
+                      {hint(t("One played elsewhere: record, upload or paste it"))}
+                    </span>
+                  </DropdownMenu.Item>
+                ) : null}
                 <DropdownMenu.Separator className="my-1 h-px bg-stone-700/60" />
               </>
             ) : null}

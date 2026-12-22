@@ -176,6 +176,7 @@ function tableStats(creature: SrdCreature): EnemyStats {
     type: creature.type,
     armor_class: creature.ac,
     hit_points: creature.hp,
+    hit_dice: creature.hitDice ?? "",
     speed: creature.speeds,
     senses: senseWords(creature.senses),
     damage_resistances: creature.resist ?? "",

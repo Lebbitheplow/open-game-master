@@ -37,8 +37,9 @@ export function beatKindLabel(t: T, kind: BeatKind): string {
 
 // How the text got here. Kept because "the DM wrote this" and "a model wrote
 // this and the DM accepted it" are different provenance, and a later pass over
-// the campaign's memory should be able to tell them apart.
-export const BEAT_SOURCES = ["typed", "drafted", "voice"] as const;
+// the campaign's memory should be able to tell them apart. "recording" is
+// written from a session brought in afterwards (src/lib/session-upload).
+export const BEAT_SOURCES = ["typed", "drafted", "voice", "recording"] as const;
 export type BeatSource = (typeof BEAT_SOURCES)[number];
 
 export const BEAT_MAX_CHARS = 2_000;

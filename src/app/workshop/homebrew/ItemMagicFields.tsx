@@ -114,8 +114,8 @@ export function WeaponRidersBlock({ data, set }: Props) {
     <MechGroup title={t("What the weapon's magic adds")} summary={summary || t("nothing yet")} open={Object.keys(riders).length > 0}>
       <NumberField label={t("Bonus to hit and damage")} value={num(riders.bonus)} min={0} max={3} onChange={(bonus) => put({ bonus: optional(bonus) })} />
       <SelectField label={t("Damage type becomes")} value={String(riders.damageType ?? "")} options={[{ value: "", label: t("unchanged") }, ...DAMAGE_TYPES.map((value) => ({ value, label: value }))]} onChange={(damageType) => put({ damageType: damageType || undefined })} />
-      <NumberField label={t("Thrown range (ft)")} value={num(riders.rangeFt)} min={0} max={600} step={5} onChange={(rangeFt) => put({ rangeFt: optional(rangeFt) })} />
-      <NumberField label={t("Long range (ft)")} value={num(riders.longRangeFt)} min={0} max={1200} step={5} onChange={(longRangeFt) => put({ longRangeFt: optional(longRangeFt) })} />
+      <NumberField distance label={t("Thrown range (ft)")} value={num(riders.rangeFt)} min={0} max={600} step={5} onChange={(rangeFt) => put({ rangeFt: optional(rangeFt) })} />
+      <NumberField distance label={t("Long range (ft)")} value={num(riders.longRangeFt)} min={0} max={1200} step={5} onChange={(longRangeFt) => put({ longRangeFt: optional(longRangeFt) })} />
       <DiceRows title={t("Extra dice on every hit")} rows={extra} onChange={(next) => put({ extra: next.length ? next : undefined })} />
       <DiceRows title={t("Extra dice on a critical hit")} rows={crit} onChange={(next) => put({ critExtra: next.length ? next : undefined })} />
       {offersOnHit ? <OnHitRows rows={onHit} onChange={(next) => put({ onHit: next.length ? next : undefined })} /> : null}

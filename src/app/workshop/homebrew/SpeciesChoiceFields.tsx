@@ -19,6 +19,8 @@ import { DAMAGE_TYPES, damageTypeWord } from "@/lib/dm/damage-logic";
 import { raceMechanics } from "@/lib/content/mechanics";
 import { readSpeciesSpells } from "@/lib/content/species-spells";
 import { SpeciesSpellFields } from "@/app/workshop/homebrew/SpeciesSpellFields";
+import { SpeedFields } from "@/app/workshop/homebrew/SpeedFields";
+import { readSpeciesSpeeds } from "@/lib/homebrew/species-speeds";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { ABILITIES, type Ability } from "@/lib/schemas/abilities";
 import { useLocale, useT } from "@/lib/locale";
@@ -65,6 +67,7 @@ function readOption(raw: Data): SpeciesVariantOption {
     tools: list(raw.tools),
     languages: list(raw.languages),
     ...(readSpeciesSpells(raw.spells) ? { spells: readSpeciesSpells(raw.spells) } : {}),
+    ...(Object.keys(readSpeciesSpeeds(raw.speeds)).length ? { speeds: readSpeciesSpeeds(raw.speeds) } : {}),
     ...(breath.damageType
       ? { breath: { damageType: String(breath.damageType), save: (breath.save ?? "dex") as Ability, shape: (breath.shape ?? "cone") as BreathShape } }
       : {}),
@@ -132,7 +135,7 @@ function Increases({ option, put }: { option: Data; put: (asi: Data | undefined)
   );
 }
 
-function OptionFields({ option, put, spells }: { option: Data; put: (next: Data) => void; spells: boolean }) {
+function OptionFields({ option, put, spells, speeds }: { option: Data; put: (next: Data) => void; spells: boolean; speeds: boolean }) {
   const t = useT();
   const locale = useLocale();
   const field = (key: string, value: unknown) => put(withField(option, key, value));
@@ -203,6 +206,13 @@ function OptionFields({ option, put, spells }: { option: Data; put: (next: Data)
           />
         </>
       ) : null}
+      {/* The speeds the option gives (a winged lineage), on a host that keeps them. */}
+      {speeds ? (
+        <div className="col-span-2 space-y-1 sm:col-span-4">
+          <span className="text-[11px] text-stone-400">{t("How it moves besides walking")}</span>
+          <SpeedFields value={option.speeds} onChange={(picked) => field("speeds", Object.keys(picked).length ? picked : undefined)} />
+        </div>
+      ) : null}
       {/* Spells the option gives (issue #833), on a host that keeps them. */}
       {spells ? (
         <SpeciesSpellFields
@@ -219,7 +229,9 @@ function OptionFields({ option, put, spells }: { option: Data; put: (next: Data)
 
 export function SpeciesChoiceFields({ data, set }: Props) {
   const t = useT();
-  const spells = hostOffers(useCapabilities(), "speciesSpells");
+  const capabilities = useCapabilities();
+  const spells = hostOffers(capabilities, "speciesSpells");
+  const speeds = hostOffers(capabilities, "speciesSpeeds");
   const raw = data.variants;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     return (
@@ -255,7 +267,7 @@ export function SpeciesChoiceFields({ data, set }: Props) {
       <ChoiceOptionList
         options={options}
         putOptions={(next) => putGroup({ options: next })}
-        renderFields={(option, put) => <OptionFields option={option} spells={spells} put={put} />}
+        renderFields={(option, put) => <OptionFields option={option} spells={spells} speeds={speeds} put={put} />}
         summary={(option) => variantSummary(readOption(option))}
         attr="species"
         limits={{ options: L.options, minOptions: L.minOptions, name: L.name }}

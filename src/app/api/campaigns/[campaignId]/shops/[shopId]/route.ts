@@ -6,6 +6,7 @@ import { deleteShop, getShop, normalizeStock, shopRefProblem, stockLineSchema, u
 import { restockShop } from "@/lib/dm/shop-tools";
 import { publishEphemeral } from "@/lib/events";
 import { shopView } from "@/lib/db/shop-view";
+import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -39,10 +40,15 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   if (!shop || shop.campaignId !== campaignId) {
     return Response.json({ error: "No such shop." }, { status: 404 });
   }
-  const parsed = patchSchema.safeParse(await request.json().catch(() => ({})));
+  const { base, rest: body } = takeBase(await request.json().catch(() => ({})));
+  const parsed = patchSchema.safeParse(body);
   if (!parsed.success) {
     return Response.json({ error: "That is not a change a shop can take." }, { status: 400 });
   }
+  // In a shared workshop: a save over another author's newer one is refused
+  // with theirs to compare (src/lib/workshop/record-guard.ts).
+  const clash = recordClash(campaignId, "shop", shopId, base, context.user.id, () => shopView(shop));
+  if (clash) return clash;
   const { stock, stockFromPack, restock, locationId, ...rest } = parsed.data;
   const problem = shopRefProblem(campaignId, { locationId, keeperNpcId: rest.keeperNpcId });
   if (problem) {
@@ -64,6 +70,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   if (updated && restock) {
     updated = restockShop(updated, getClock(campaignId).instant);
   }
+  if (updated) recordSaved(campaignId, "shop", shopId, context.user.id);
   publishEphemeral(campaignId, "shops_updated", { at: Date.now() });
   return Response.json({ shop: updated ? shopView(updated) : null });
 }

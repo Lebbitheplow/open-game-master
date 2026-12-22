@@ -1,3 +1,5 @@
+import type { GrowthView } from "@/lib/homebrew/item-growth";
+import type { EnhancedSnapshot } from "@/lib/homebrew/enhancement-data";
 import { z } from "zod";
 import { ITEM_TAGS } from "@/lib/schemas/item-tags";
 import type { Sentience } from "@/lib/homebrew/sentience";
@@ -7,6 +9,7 @@ import type { ItemSpell } from "@/lib/srd/item-spells";
 import type { AttunementRule } from "@/lib/srd/magic-items";
 import { WORN_PLACES } from "@/lib/srd/worn-places";
 import type { WhenUsed } from "@/lib/homebrew/when-used";
+import type { FeatureAction } from "@/lib/srd/feature-actions";
 
 export const HOMEBREW_KINDS = [
   "spell",
@@ -18,6 +21,12 @@ export const HOMEBREW_KINDS = [
   "monster",
   "hazard",
   "class",
+  // A named list of options a class or a subclass teaches a number of
+  // (src/lib/srd/workshop-pools.ts).
+  "option_pool",
+  // Something laid on an item a character owns, or on the character: a
+  // rune, an enchantment, a tattoo (src/lib/homebrew/enhancement-data.ts).
+  "enhancement",
 ] as const;
 
 export type HomebrewKind = (typeof HOMEBREW_KINDS)[number];
@@ -50,6 +59,7 @@ export const magicItemEffectSchema = z.discriminatedUnion("kind", [
     proficient: z.boolean().optional(),
     unarmed: z.object({ die: z.string(), damageType: z.string() }).optional(),
   }),
+  z.object({ kind: z.literal("situational"), applies: z.enum(["attack", "damage", "save", "check", "ac"]), amount: z.string(), when: z.string() }),
 ]);
 
 // The same shapes as SrdWeapon and SrdArmor (src/lib/srd/weapons.ts,
@@ -106,6 +116,14 @@ export const gearSnapshotShape = z.object({
   runsAs: z.string().optional(),
   // What it does when used (src/lib/homebrew/when-used.ts).
   whenUsed: z.custom<WhenUsed>().optional(),
+  // Its actions (src/lib/srd/feature-actions.ts).
+  actions: z.custom<FeatureAction[]>().optional(),
+  // A growing item's counter and stage, its latest form's look, and how
+  // many enhancements it holds (src/lib/homebrew/item-growth.ts,
+  // enhancement-data.ts).
+  growth: z.custom<GrowthView>().optional(),
+  looks: z.string().optional(),
+  enhanceSlots: z.number().optional(),
 });
 export type HomebrewGearSnapshot = z.infer<typeof gearSnapshotShape>;
 
@@ -168,3 +186,8 @@ export const patchHomebrewSchema = z.object({
 });
 
 export type CreateHomebrewInput = z.infer<typeof createHomebrewSchema>;
+
+// What an equipment row's `enhanced` reads as when it arrives from outside:
+// as nothing, as `gear` does. It is rebuilt from the row's enhancements and
+// the table's entries on every read (src/lib/db/homebrew.ts).
+export const enhancedSnapshotSchema = z.unknown().transform((): EnhancedSnapshot | undefined => undefined);

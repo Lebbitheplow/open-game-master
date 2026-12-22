@@ -14,7 +14,10 @@ import {
   type OrderEntry,
 } from "@/lib/db/encounters";
 import { getBattleMapForEncounter, getTokenByRef, insertToken, listTokens, renameTokenByRef } from "@/lib/db/battle-maps";
-import { d20Expression } from "@/lib/dice";
+import { d20Expression, rollExpression } from "@/lib/dice";
+import { hitDiceOf, hitDiceText, hitPointsFromRoll } from "@/lib/bestiary/hit-points-logic";
+import type { EnemyStats } from "@/lib/bestiary/statblock";
+import { serverEnv } from "@/lib/server-env";
 import { resolveMonster } from "@/lib/bestiary";
 import { listNpcs } from "@/lib/db/npcs";
 import { storedRace } from "@/lib/npc-race";
@@ -133,6 +136,25 @@ function toldLook(request: EnemyRequest): { race?: string; gender?: Gender } {
   const told = textKey(String(request.gender ?? ""));
   const gender = GENDERS.find((entry) => textKey(entry) === told);
   return { ...(race ? { race } : {}), ...(gender ? { gender } : {}) };
+}
+
+// The block a fresh creature fights with: its own roll of the block's hit
+// dice for its hit points (issue 1500; src/lib/bestiary/hit-points-logic.ts),
+// so the copies of one creature are no longer clones. Rolled silently, as
+// its initiative is, and written into its own block, so its row and its
+// block agree and it keeps that maximum if a later fight finds it again.
+// Two kinds keep the block's own number: one come back from an earlier
+// fight, which is as that fight left it, and a Cast NPC, who is one person
+// and the same person in every fight.
+// ENEMY_HIT_POINTS=average fields everyone at the block's number, as before
+// (the test suites, which queue their dice in the order the engine throws
+// them and count a goblin's 7 hit points down).
+export function fieldedStats(entry: ResolvedEnemyRequest, carried: boolean): EnemyStats {
+  if (carried || entry.npcId || entry.sheetFoe || serverEnv("ENEMY_HIT_POINTS") === "average") {
+    return entry.stats;
+  }
+  const total = rollExpression(hitDiceText(hitDiceOf(entry.stats))).total;
+  return { ...entry.stats, maxHp: hitPointsFromRoll(entry.stats, total) };
 }
 
 // One initiative roll for each group of identical creatures: "The GM makes
@@ -579,7 +601,7 @@ export function handleAddEnemies(
       slug: arrival.entry.slug,
       displayName: nameOf(arrival),
       initiative: initiatives[index],
-      stats: arrival.entry.stats,
+      stats: fieldedStats(arrival.entry, Boolean(arrival.carry)),
       ...(arrival.entry.npcId ? { npcId: arrival.entry.npcId } : {}),
       race: arrival.entry.race,
       gender: arrival.entry.gender,

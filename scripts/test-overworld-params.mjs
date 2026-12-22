@@ -1,4 +1,4 @@
-// The overworld's parameter layer: the five dials a description turns into,
+// The overworld's parameter layer: the six dials a description turns into,
 // and the promise that leaving them alone changes nothing.
 import assert from "node:assert/strict";
 
@@ -96,13 +96,39 @@ test("the forest dial spreads woodland and aridity thins it", () => {
   assert.ok(share(dry, "s") <= share(generateOverworldTerrain(11), "s"));
 });
 
+// Issue 1502. Past the middle, aridity turns the driest open ground to desert
+// and cold lays snow from the north and the heights; at the middle neither
+// appears, which the hashes above already hold.
+test("aridity makes desert and cold makes snow, only past the middle", () => {
+  const plain = generateOverworldTerrain(11);
+  assert.equal(share(plain, "d"), 0);
+  assert.equal(share(plain, "i"), 0);
+  const dry = generateOverworldTerrain(11, OVERWORLD_WIDTH, OVERWORLD_HEIGHT, { ...DEFAULT_OVERWORLD_PARAMS, aridity: 0.9 });
+  assert.ok(share(dry, "d") > 0.1, `desert ${share(dry, "d")}`);
+  assert.equal(share(dry, "i"), 0);
+  const cold = generateOverworldTerrain(11, OVERWORLD_WIDTH, OVERWORLD_HEIGHT, { ...DEFAULT_OVERWORLD_PARAMS, cold: 0.85 });
+  assert.ok(share(cold, "i") > 0.1, `snow ${share(cold, "i")}`);
+  assert.equal(share(cold, "d"), 0);
+  // Snow comes from the north: the top rows freeze before the bottom ones.
+  const rows = (terrain, from, to) => terrain.slice(from * OVERWORLD_WIDTH, to * OVERWORLD_WIDTH);
+  assert.ok(share(rows(cold, 0, 24), "i") > share(rows(cold, 48, 72), "i"));
+  // Water and peaks are never painted over.
+  assert.equal(share(cold, "w"), share(plain, "w"));
+  assert.equal(share(cold, "m"), share(plain, "m"));
+});
+
+test("a plan without the cold dial reads it at the middle", () => {
+  assert.equal(normalizeOverworldParams({ aridity: 0.8 }).cold, 0.5);
+  assert.equal(parseOverworldPlan('{"params": {"cold": 0.9}}').params.cold, 0.9);
+});
+
 test("every dialled world still uses only the known tiles", () => {
   for (const dials of [
-    { seaLevel: 0, mountains: 0, forests: 0, aridity: 0, coastline: 0 },
-    { seaLevel: 1, mountains: 1, forests: 1, aridity: 1, coastline: 1 },
+    { seaLevel: 0, mountains: 0, forests: 0, aridity: 0, coastline: 0, cold: 0 },
+    { seaLevel: 1, mountains: 1, forests: 1, aridity: 1, coastline: 1, cold: 1 },
   ]) {
     const terrain = generateOverworldTerrain(3, OVERWORLD_WIDTH, OVERWORLD_HEIGHT, dials);
-    assert.ok(/^[wpfhms]+$/.test(terrain));
+    assert.ok(/^[wpfhmsid]+$/.test(terrain));
     assert.equal(terrain.length, OVERWORLD_WIDTH * OVERWORLD_HEIGHT);
   }
 });

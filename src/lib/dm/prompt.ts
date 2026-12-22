@@ -111,6 +111,7 @@ import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
 import { rollerName } from "@/lib/roll-labels";
 import { tableHazards } from "@/lib/srd/table-hazards";
+import { tableWorkLine } from "@/lib/dm/recipe-craft";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { languageDirective } from "@/lib/dm/table-language-logic";
 import { OFFER_NOTE_PREFIX, renderOffersBlock, type OfferLine } from "@/lib/dm/proposal-logic";
@@ -262,6 +263,8 @@ export type DmEncounterState = {
     // On an enemy the genre draws in disguise, until it is revealed: how to
     // say the mask is off (src/lib/dm/reveal-tools.ts disguiseNote).
     disguise?: string;
+    // The phase its block is in, by the author's name (phase-logic.ts).
+    phase?: string;
   }>;
   // Combatants fighting on the side their kind does not (issue 503): a
   // character turned against the party, a creature the party dominates.
@@ -319,6 +322,9 @@ export type DmGameState = {
     // On a table of several realms only (issue 1352): the realm the party
     // is in and the ways out of it (src/lib/realms/realm-scope-logic.ts).
     realmLine?: string;
+    // What has happened to this place and the places its routes lead to
+    // (src/lib/world/place-changes.ts placeStateLinesFor); none on most tables.
+    placeLines?: string[];
   } | null;
   // The setting the party plays in now, when a realm of several gives it one
   // of its own (src/lib/realms/realm-here.ts settingHere); else the
@@ -1254,6 +1260,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     if (location.connections.length) {
       lines.push(`Exits/known routes: ${location.connections.join(", ")}`);
     }
+    if (location.placeLines?.length) {
+      lines.push(`What has happened to places here:\n${location.placeLines.map((line) => `- ${line}`).join("\n")}`);
+    }
     const others = (state.visitedLocationNames ?? []).filter(
       (name) => textKey(name) !== textKey(location.name),
     );
@@ -1384,6 +1393,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       }
       if (enemy.pair) {
         parts.push(enemy.pair);
+      }
+      if (enemy.phase) {
+        parts.push(`phase: ${enemy.phase}`);
       }
       if (enemy.disguise) {
         parts.push(enemy.disguise);
@@ -1672,6 +1684,13 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   const hazards = tableHazardLine(campaign.id);
   if (hazards) {
     sections.push(hazards);
+  }
+  // The table's own recipes and enhancements, which the downtime tool makes
+  // by name (src/lib/dm/recipe-craft.ts): only between fights, and only
+  // when the workshop has some.
+  const work = state.encounter ? "" : tableWorkLine(campaign.id);
+  if (work) {
+    sections.push(work);
   }
   return [...sections, THIS_MOMENT_HEADING, ...moment, "=== END GAME STATE ==="].join("\n\n");
 }

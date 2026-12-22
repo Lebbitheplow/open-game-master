@@ -41,7 +41,7 @@ function ReachGroup({ mech, setMech }: MechProps) {
   const has = Boolean(mech.attack || mech.targets || mech.area || mech.areaFeet || mech.areaShape || mech.repeat || mech.targetTypes || mech.immuneTypes || mech.immuneIfImmuneTo);
   const summary = [
     mech.attack ? t("{attack} spell attack", { attack: String(mech.attack) }) : "",
-    mech.area ? t("area {feet}", { feet: `${num(mech.areaFeet) ? `${num(mech.areaFeet)} ft` : ""}${mech.areaShape ? ` ${String(mech.areaShape)}` : ""}`.trim() }) : "",
+    mech.area ? t("area {feet}", { feet: `${num(mech.areaFeet) ? t("{feet} ft", { feet: num(mech.areaFeet) }) : ""}${mech.areaShape ? ` ${String(mech.areaShape)}` : ""}`.trim() }) : "",
     targets.count ? tp("{count} target", "{count} targets", { count: num(targets.count) as number }) : "",
     mech.repeat ? t("again as {repeat}", { repeat: String(mech.repeat) }) : "",
   ].filter(Boolean).join(", ");
@@ -55,7 +55,7 @@ function ReachGroup({ mech, setMech }: MechProps) {
       <div className="flex items-end pb-1">
         <CheckField label={t("Fills an area")} checked={mech.area === true} onChange={(area) => setMech({ area: area || undefined })} />
       </div>
-      <NumberField label={t("Area size (feet)")} value={mech.areaFeet === undefined ? "" : num(mech.areaFeet)} min={0} max={5280} step={5} onChange={(areaFeet) => setMech({ areaFeet: areaFeet === "" ? undefined : areaFeet })} hint={t("Radius, cube side, or cone/line length.")} />
+      <NumberField distance label={t("Area size (feet)")} value={mech.areaFeet === undefined ? "" : num(mech.areaFeet)} min={0} max={5280} step={5} onChange={(areaFeet) => setMech({ areaFeet: areaFeet === "" ? undefined : areaFeet })} hint={t("Radius, cube side, or cone/line length.")} />
       {/* Only an area has a shape, and an older host would drop it on save. */}
       {mech.area === true && offersShape ? (
         <SelectField

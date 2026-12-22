@@ -137,7 +137,11 @@ export function worldForPrompt(campaignId: string, context: WorldPromptContext =
     const fields = fieldsLine(doc, entity);
     const picked = pickEvents(doc.events.filter((event) => event.refs.includes(entity.ref)), doc.calendars, "play", 2);
     const events = picked.map((event) => `${eventLine(event, doc.calendars)}${event.body ? ` (${cut(event.body, 100)})` : ""}`);
-    const status = canonTag(entity.entry.canon);
+    // A place the GM keeps off the players' map until they get there
+    // (src/lib/overworld/place-visibility.ts) is one the party has not found:
+    // the narrator may lead them to it, not speak of it as known.
+    const unfound = entity.shelf === "location" && entity.table.hidden === true && entity.table.visited !== true && entity.table.here !== true;
+    const status = `${canonTag(entity.entry.canon)}${unfound ? " (the party has not found this place yet)" : ""}`;
     const parts = [
       article ? cut(article.replace(/\s+/g, " "), ARTICLE_MAX) : "",
       fields,

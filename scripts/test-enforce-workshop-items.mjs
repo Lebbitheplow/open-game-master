@@ -191,7 +191,7 @@ await test("Every stepper in a standing effect's row says what it sets, in words
   const raised = effect({ kind: "increase_ability", ability: "con", amount: 2, max: 20 });
   assert.ok(captioned(raised, translate("en", "Raised by", { context: "workshop.homebrew.itemEffect.raisedBy" })), "the raised score's amount has no caption");
   assert.ok(captioned(raised, translate("en", "To at most")), "the raised score's ceiling has no caption");
-  assert.ok(captioned(effect({ kind: "speed", mode: "fly", feet: 30 }), translate("en", "Feet")), "the speed's feet have no caption");
+  assert.ok(captioned(effect({ kind: "speed", mode: "fly", feet: 30 }), translate("en", "Speed (ft)")), "the speed's feet have no caption");
   const rider = effect({ kind: "weapon_rider", weapons: ["longbow"], damage: 2 });
   assert.ok(captioned(rider, translate("en", "Extra damage")), "the weapon's extra damage has no caption");
   assert.ok(captioned(rider, translate("en", "Bonus to hit")), "the weapon's bonus to hit has no caption");

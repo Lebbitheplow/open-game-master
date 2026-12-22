@@ -130,6 +130,19 @@ await test("A move is told with what it does, the creatures its roll meets at a 
   }
 });
 
+// The second report on issue 1410: with the action spent, End turn's reason
+// said "try stepping away from the cultist first", leaning on the Disengage
+// pick above it. The marks outlive the picks played beside them, so once
+// Disengage is gone that reason reads alone, and stepping away without it
+// draws the cultist's free swing.
+await test("Each reason is told to read alone on its card, and End turn's never says to step away from an enemy at the elbow.", () => {
+  assert.match(logic.FIGHT_COACH_SYSTEM, /Each "why" is shown alone on its own card/);
+  assert.match(logic.FIGHT_COACH_SYSTEM, /Never refer to another pick or to doing something "first"/);
+  assert.match(logic.FIGHT_COACH_SYSTEM, /gives that enemy a free swing/);
+  assert.match(logic.FIGHT_COACH_SYSTEM, /For End turn, the "why" [^\n]*never tells them to step away from an enemy next to them/);
+  assert.doesNotMatch(logic.FIGHT_COACH_SYSTEM, /where to step first/, "the old invitation to lean on another pick is gone");
+});
+
 await test("End turn is held to its place: dropped beside a real move while the action is unused, kept alone, and kept wherever it was ranked once the action is spent.", () => {
   const moves = [...MOVES, { id: "basic:end-turn", name: "End turn", detail: "", aim: "none", reaches: [], kind: "end" }];
   const raw = JSON.stringify({ picks: [{ move: 4, target: null, why: "You are done." }, { move: 1, target: 1, why: "Hit the boss." }] });

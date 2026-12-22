@@ -27,6 +27,7 @@ import { dropDmQueue } from "@/lib/dm/queue";
 import { forgetDiceTable } from "@/lib/db/dice-scripts";
 import type { PartyState } from "@/lib/dm/party-logic";
 import { partyFromJson } from "@/lib/db/party";
+import { activeCoauthorIds } from "@/lib/db/workshop-coauthors";
 import type { CustomThemeLook } from "@/lib/custom-themes/look";
 import {
   partySlotCount,
@@ -977,6 +978,7 @@ export function campaignSeats(campaign: Campaign): CampaignSeats {
     leadUserId: campaign.leadUserId,
     humanDmUserId: campaign.dmUserId,
     assistantDmUserId: campaign.assistantDmUserId,
+    ...(campaign.kind === "workshop" ? { coAuthorUserIds: activeCoauthorIds(campaign.id) } : {}),
     dmMode: campaign.gameSettings.dmMode,
   };
 }

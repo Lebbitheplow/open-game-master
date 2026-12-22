@@ -8,6 +8,7 @@ import { getOverworld } from "@/lib/db/overworld";
 import { getRealm, partyRealm } from "@/lib/db/realms";
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { takeWorkshopSnapshot } from "@/lib/db/workshop-snapshots";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -62,6 +63,9 @@ export async function POST(
     publishEphemeral(campaignId, "region_updated", { realmId });
     return Response.json({ ...overworldView(campaignId, true, realmId), summary });
   };
+  // What it makes replaces the ground and adds places: a workshop keeps a
+  // safety copy first (src/lib/db/workshop-snapshots.ts).
+  takeWorkshopSnapshot(campaignId, "region-import", "Before reading in a Region map");
   // A Watabou city (docs/vtt-parity-implementation-plan.md 12.2) is not a
   // region: it lands as roads and district names around the party's spot
   // (or the map's centre) and becomes a known place there.

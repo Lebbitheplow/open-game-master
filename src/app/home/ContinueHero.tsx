@@ -97,7 +97,10 @@ export function RecapPanel({ campaign }: { campaign: HomeCampaign }) {
   const locale = useLocale();
   const glance = campaign.glance;
   const floor = (campaign as HomeCampaign & { floor?: { mode?: string; round?: number; currentName?: string } }).floor;
-  const recap = glance?.recap?.trim() || "";
+  // The newest session's recap says where the party left off better than
+  // the last line the GM said; the last line stands in before there is one.
+  const sessionRecap = glance?.sessionRecap;
+  const recap = sessionRecap?.leftOff?.trim() || glance?.recap?.trim() || "";
   const head = recap.charAt(0);
   const tail = recap.slice(1);
   const bits: string[] = [];
@@ -131,6 +134,12 @@ export function RecapPanel({ campaign }: { campaign: HomeCampaign }) {
         <p className="ts-recap-text ts-recap-quiet">{fallback}</p>
       )}
       {bits.length ? <span className="ts-mono">{bits.join(" · ")}</span> : null}
+      {sessionRecap ? (
+        <Link href={`/campaigns/${campaign.id}?recap=${sessionRecap.number}`} className="ts-recap-link motion-press" data-recap-link="">
+          {sessionRecap.unread ? <span className="ts-recap-new" aria-hidden="true" /> : null}
+          {sessionRecap.unread ? t("Read the session {n} recap (new)", { n: sessionRecap.number }) : t("Read the session {n} recap", { n: sessionRecap.number })}
+        </Link>
+      ) : null}
     </aside>
   );
 }

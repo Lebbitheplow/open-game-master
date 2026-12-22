@@ -53,8 +53,12 @@ export type BuildBookOptions = {
 
 const color = ([r, g, b]: RGB) => rgb(r, g, b);
 
-function faceOf(font: PDFFont): Face {
-  const covered = new Set(font.getCharacterSet());
+// Shared with the story export (src/lib/export/pdf.ts), which sets its
+// pages with the same flow, type and paper. `settable` narrows what a face
+// is asked to set: a host's font may hold writing the PDF's shaper cannot
+// lay out (src/lib/export/pdf-fonts-logic.ts).
+export function faceOf(font: PDFFont, settable: (codePoint: number) => boolean = () => true): Face {
+  const covered = new Set(font.getCharacterSet().filter(settable));
   const widths = new Map<string, number>();
   return {
     widthOf(text, size) {
@@ -70,7 +74,7 @@ function faceOf(font: PDFFont): Face {
   };
 }
 
-type Fonts = Partial<Record<FontName, PDFFont>>;
+export type Fonts = Partial<Record<FontName, PDFFont>>;
 
 function layout(book: AdventureBook, faces: Faces, images: Map<string, PDFImage>, options: BuildBookOptions, refs: Map<string, number>, previous: Writer["contents"]): Writer {
   const flow = new Flow(geometryFor(options.pageSize), faces, (src) => {
@@ -135,14 +139,14 @@ function drawImage(page: PDFPage, image: PDFImage, op: Extract<Op, { k: "image" 
 
 // The words drawn as a picture sit 0.3 of their size below the baseline and
 // rise a size above it (book-download.ts draws them so).
-async function drawRaster(page: PDFPage, op: Extract<Op, { k: "text" }>, doc: PDFDocument, rasterizer: Rasterizer): Promise<void> {
+export async function drawRaster(page: PDFPage, op: Extract<Op, { k: "text" }>, doc: PDFDocument, rasterizer: Rasterizer): Promise<void> {
   const asset = await rasterizer.draw(op.text, op.size, op.color);
   if (!asset) return;
   const image = asset.format === "png" ? await doc.embedPng(asset.bytes) : await doc.embedJpg(asset.bytes);
   page.drawImage(image, { x: op.x, y: op.y - op.size * 0.3, width: rasterizer.widthOf(op.text, op.size), height: op.size * 1.3 });
 }
 
-function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, PDFImage>): void {
+export function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, PDFImage>): void {
   switch (op.k) {
     case "text": {
       const font = fonts[op.font] ?? fonts.serif!;
@@ -166,7 +170,7 @@ function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, PDFImag
       page.drawLine({ start: { x: op.x1, y: op.y1 }, end: { x: op.x2, y: op.y2 }, thickness: op.width, color: color(op.color), opacity: op.opacity });
       return;
     case "path":
-      page.drawSvgPath(op.d, { x: op.x, y: op.y, color: color(op.fill), opacity: op.opacity });
+      page.drawSvgPath(op.d, { x: op.x, y: op.y, color: color(op.fill), opacity: op.opacity, scale: op.scale });
       return;
     case "image": {
       const image = images.get(op.src);
@@ -178,7 +182,7 @@ function drawOp(page: PDFPage, op: Op, fonts: Fonts, images: Map<string, PDFImag
 
 // The paper, the rule under the top margin and the folio: what every page
 // but the cover carries.
-function furniture(page: PDFPage, sheet: Page, number: number, fonts: Fonts, width: number, height: number, left: boolean): void {
+export function furniture(page: PDFPage, sheet: Page, number: number, fonts: Fonts, width: number, height: number, left: boolean): void {
   page.drawRectangle({ x: 0, y: 0, width, height, color: color(PAPER) });
   if (sheet.kind !== "body") return;
   page.drawLine({ start: { x: 46, y: height - 38 }, end: { x: width - 46, y: height - 38 }, thickness: 0.5, color: color(GOLD) });

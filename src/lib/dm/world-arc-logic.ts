@@ -1,4 +1,6 @@
 import { stripReasoningArtifacts } from "../story-prompt.ts";
+import { readPlaceStateKind, type PlaceStateKind } from "../world/place-state-logic.ts";
+import { textKey } from "../language/text-logic.ts";
 
 // Pure world-arc logic, kept free of alias imports so node test scripts
 // (scripts/test-world-arcs.mjs) can load it directly.
@@ -33,6 +35,21 @@ export type WorldArc = {
   // Permanent record of what ignoring or fleeing this arc cost the world.
   consequences: string[];
   status: WorldArcStatus;
+  // Place effects of its rungs; empty for an arc that touches no place.
+  places: RungPlace[];
+};
+
+// What reaching a rung does to a place (the living world, Dec 2026): written
+// with the arc at generation time, so reaching it costs no model call. A rung
+// may change a place's state (the town falls to the warlord), reveal a place
+// not yet on the map (the drowned city surfaces), or both. Names, not ids:
+// the place may not exist yet, and a faction is found by its name.
+export type RungPlace = {
+  rung: number;
+  place: string;
+  state: PlaceStateKind | null;
+  faction: string;
+  reveal: boolean;
 };
 
 export type WorldArcUpdate = {
@@ -50,6 +67,8 @@ const NAME_CAP = 80;
 const DRIVER_CAP = 200;
 const CONSEQUENCE_CAP = 240;
 const MAX_CONSEQUENCES = 8;
+const MAX_RUNG_PLACES = 4;
+const PLACE_NAME_CAP = 80;
 export const DEFAULT_CADENCE = 12;
 
 const STANCES: WorldArcStance[] = ["unaware", "ignoring", "opposing", "aiding", "fleeing"];
@@ -64,6 +83,33 @@ function nextId(existing: WorldArc[]): string {
     index += 1;
   }
   return `wa${index}`;
+}
+
+// A rung's place effect as the generation pass or a stored arc wrote it.
+// Dropped when it names no place, a rung the arc does not have, or neither a
+// state nor a reveal; a state word outside the six is read as none.
+export function normalizeRungPlaces(raw: unknown, rungCount: number): RungPlace[] {
+  const out: RungPlace[] = [];
+  for (const entry of Array.isArray(raw) ? raw : []) {
+    const record = entry as Record<string, unknown> | null;
+    if (!record || typeof record !== "object") continue;
+    const rung = Math.floor(Number(record.rung));
+    const place = str(record.place, PLACE_NAME_CAP);
+    const state = readPlaceStateKind(record.state);
+    const reveal = record.reveal === true;
+    if (!place || !Number.isFinite(rung) || rung < 0 || rung >= rungCount || (!state && !reveal)) continue;
+    // One effect per place per rung: the first wins.
+    if (out.some((existing) => existing.rung === rung && textKey(existing.place) === textKey(place))) continue;
+    out.push({ rung, place, state, faction: str(record.faction, NAME_CAP), reveal });
+    if (out.length >= MAX_RUNG_PLACES) break;
+  }
+  return out;
+}
+
+// The effects of the rung an arc has just reached.
+export function rungPlaceEffects(arc: WorldArc): RungPlace[] {
+  // An arc built by hand in a test or an older store may carry none.
+  return (arc.places ?? []).filter((effect) => effect.rung === arc.rung);
 }
 
 function normalizeWorldArc(raw: unknown, id: string): WorldArc | null {
@@ -102,6 +148,7 @@ function normalizeWorldArc(raw: unknown, id: string): WorldArc | null {
       .filter(Boolean)
       .slice(0, MAX_CONSEQUENCES),
     status,
+    places: normalizeRungPlaces(record.places, rungs.length),
   };
 }
 
@@ -119,7 +166,8 @@ export function normalizeWorldArcs(raw: unknown): WorldArc[] {
   return arcs;
 }
 
-// Parses the generation pass's JSON (an array of {name, driver, rungs}).
+// Parses the generation pass's JSON (an array of {name, driver, rungs,
+// places?}).
 export function parseWorldArcsJson(raw: string): WorldArc[] {
   const cleaned = stripReasoningArtifacts(raw || "")
     .replace(/^```(?:json)?\s*/i, "")
