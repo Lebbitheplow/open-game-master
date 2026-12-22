@@ -4329,6 +4329,45 @@ for (const viewport of ["desktop", "phone"]) {
   voiceBuilderTables[viewport] = table.id;
 }
 
+// Issue 1542 (scenario extra-feats), one set per viewport, because the
+// scenario gives and takes: a lobby whose lead is asked about the feat the
+// player's hero brings from their library, and a hero in the lead's own
+// library to give one to.
+const EXTRA_FEATS_TITLE = "Gift Table";
+const extraFeatTables = {};
+{
+  const { changeExtraFeats } = await import("../../src/lib/srd/extra-feats.ts");
+  const { extraFeatContextFor } = await import("../../src/lib/characters/extra-feats.ts");
+  const { instantiateIntoCampaign } = await import("../../src/lib/db/characters.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${EXTRA_FEATS_TITLE} (${viewport})`,
+      description: "A table where the old king leaves everyone something.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, table.inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the gift table: ${seated.error}`);
+    }
+    const plain = { ...brann.sheet, name: "Orla Venn", portrait: null };
+    const given = changeExtraFeats(plain, 3, { give: [{ feat: "Tough" }] }, { by: player.username, campaignId: null }, extraFeatContextFor([player.id]));
+    if (!given.ok) {
+      throw new Error(`could not give Orla her feat: ${given.problems.join(" ")}`);
+    }
+    const orla = createCharacter(player.id, 3, given.sheet);
+    const sheet = instantiateIntoCampaign(orla.id, table.id, player.id, 3);
+    if ("error" in sheet) {
+      throw new Error(`could not seat Orla at the gift table: ${sheet.error}`);
+    }
+    const mine = createCharacter(world.owner.id, 3, { ...brann.sheet, name: `Hask Emberlow (${viewport})`, portrait: null });
+    extraFeatTables[viewport] = { id: table.id, hero: sheet.id, heroName: sheet.name, maxHp: sheet.maxHp, library: mine.id, libraryName: mine.name };
+  }
+}
+
 // Audit 2026-10-26 K01: a quiet table whose music, takes and stings are
 // heard one after another (scenario ambience-takes).
 const SOUND_TITLE = "Sound Table";
@@ -6436,6 +6475,7 @@ const ids = {
   lobbyTitle: LOBBY_TITLE,
   campaignId: world.campaignId,
   lobbyId: lobby.id,
+  extraFeats: extraFeatTables,
   tavi: tavi.id,
   bree: bree.id,
   goblin: goblin.id,
@@ -6588,6 +6628,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(prepReturn).map(([viewport, id]) => [id, `${PREP_RETURN_TITLE} (${viewport})`])),
     [world.campaignId]: TITLE,
     [lobby.id]: LOBBY_TITLE,
+    ...Object.fromEntries(Object.entries(extraFeatTables).map(([viewport, table]) => [table.id, `${EXTRA_FEATS_TITLE} (${viewport})`])),
     [quiet.id]: QUIET_TITLE,
     [marketTable.id]: MARKET_TITLE,
     ...Object.fromEntries(Object.entries(regionTables).map(([viewport, id]) => [id, `${REGION_TITLE} (${viewport})`])),

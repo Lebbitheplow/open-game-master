@@ -140,4 +140,50 @@ await test("a file or a bundle carries the feat and not the tables that let it i
   assert.deepEqual(x.travellingExtras(sheet).extraFeats, [{ feat: "Tough", by: "Mara", gave: {} }]);
 });
 
+const g = await import("../src/lib/characters/gift-draft-logic.ts");
+const draftOf = (over) => ({ ...g.NO_GIFTS, ...over });
+
+await test("an editor's draft sends only what changed, with blank picks left out.", () => {
+  assert.equal(g.giftChangeOf(g.NO_GIFTS), null);
+  const draft = draftOf({
+    give: [
+      { id: "1", feat: "Linguist", picks: { languages: ["", "Elvish"], tools: [] } },
+      { id: "2", feat: "Resilient", ability: "wis" },
+    ],
+    take: [{ feat: "Elemental Adept", by: "Mara", picks: { damageType: "fire" } }],
+  });
+  assert.deepEqual(g.giftChangeOf(draft), {
+    give: [{ feat: "Linguist", picks: { languages: ["Elvish"] } }, { feat: "Resilient", ability: "wis" }],
+    take: [{ feat: "Elemental Adept", damageType: "fire" }],
+  });
+});
+
+await test("Allow and Leave out answer one question: one mark lifts the other.", () => {
+  const entry = { feat: "Tough", by: "Ada", state: "waiting" };
+  const allowed = g.markExtra(g.NO_GIFTS, "allow", entry, true);
+  assert.equal(g.isMarked(allowed, "allow", entry), true);
+  const out = g.markExtra(allowed, "leaveOut", entry, true);
+  assert.deepEqual([g.isMarked(out, "allow", entry), g.isMarked(out, "leaveOut", entry)], [false, true]);
+  assert.deepEqual(g.markExtra(out, "leaveOut", entry, false), g.NO_GIFTS);
+});
+
+await test("a choosing half-feat starts on a score it can still raise, and any other on none.", () => {
+  const abilities = { str: 20, dex: 14, con: 14, int: 10, wis: 12, cha: 9 };
+  assert.equal(g.giveDraftOf("1", "Athlete", abilities, "").ability, "dex");
+  assert.equal(g.giveDraftOf("1", "Tough", abilities, "").ability, undefined);
+});
+
+await test("each new feat is weighed against the hero the ones above it leave.", () => {
+  const before = give(hero(), "Tough");
+  const draft = draftOf({ give: [{ id: "1", feat: "Resilient", ability: "wis" }, { id: "2", feat: "Alert" }], take: [before.extraFeats[0]] });
+  const { steps, last } = g.sheetsMet(before, 5, draft, context);
+  assert.deepEqual(steps.map(({ met, after }) => [met.feats, after.feats]), [[[], ["Resilient"]], [["Resilient"], ["Resilient", "Alert"]]]);
+  assert.deepEqual([last.maxHp, last.abilities.wis], [before.maxHp - 10, 13]);
+});
+
+await test("a prerequisite is read against the sheet as it stands.", () => {
+  assert.equal(g.giftPrerequisite(hero(), 5, "Strength 13 or higher").state, "met");
+  assert.equal(g.giftPrerequisite(hero({ abilities: { ...hero().abilities, str: 8 } }), 5, "Strength 13 or higher").state, "unmet");
+});
+
 finish();

@@ -45,6 +45,7 @@ import { hostOffers, offersImages, useCapabilities } from "@/lib/use-capabilitie
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { MyDiceButton } from "@/app/campaigns/[campaignId]/MyDiceDialog";
 import { DiceLookButton } from "@/components/DiceLookEditor";
+import { ExtraFeatAsk } from "@/app/campaigns/[campaignId]/ExtraFeatAsk";
 import { LeadEditDialog } from "@/app/campaigns/[campaignId]/LeadEditDialog";
 import type { CampaignMember } from "@/lib/campaign-types";
 import type { Note } from "@/lib/db/notes";
@@ -670,6 +671,7 @@ export function PartyPanel({
               />
             </div>
 
+            {campaignId ? <ExtraFeatAsk campaignId={campaignId} sheet={sheet} steersStory={steersStory} className="mt-2" /> : null}
             {romanceNotes ? <RomanceNote sheet={sheet} /> : null}
             {sheet.isCompanion ? <CompanionBondLine name={sheet.name} bonds={bonds} /> : null}
 

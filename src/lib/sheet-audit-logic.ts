@@ -53,6 +53,8 @@ const FIELD_WORDS: Record<string, string> = {
   spellSlots: "spell slots",
   hitDiceRemaining: "hit dice",
   wildShape: "Wild Shape",
+  featChoices: "feat choices",
+  extraFeats: "extra feats",
 };
 
 export function fieldWords(key: string): string {
