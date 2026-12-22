@@ -71,6 +71,12 @@ function cookieValue(cookieHeader: string | null, name: string): string | null {
   return null;
 }
 
+// The language a reader picked for their menus, as the cookie carries it, or
+// null when they left it to their browser.
+export function savedLocaleOf(cookieHeader: string | null): Locale | null {
+  return parseLocale(cookieValue(cookieHeader, LOCALE_COOKIE));
+}
+
 // Server-side locale resolution (per @mcerina's design in #919):
 // 1. User's saved profile setting (when signed in)
 // 2. `odm_locale` cookie (set by the client when switching language / pre-login)

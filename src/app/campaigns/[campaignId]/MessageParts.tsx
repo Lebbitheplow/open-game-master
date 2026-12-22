@@ -48,13 +48,15 @@ import { translateHaltedReason } from "@/lib/halted-reason-logic";
 import { kitButtonClass } from "@/app/campaigns/[campaignId]/PanelKit";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import { variantUrl } from "@/lib/image-variant-url";
+import { TranslationNote, useShownWords } from "@/app/campaigns/[campaignId]/translated-words";
 
 // The transcript's smaller voices: the table's own notices and what the
 // players say. The DM's passage, the hero of the screen, is MessageItem.tsx.
 
 type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
-export function copyAction(t: T, message: CampaignMessage): MessageAction {
+// `text`: the words the reader has in front of them, a translation included.
+export function copyAction(t: T, message: CampaignMessage, text = message.content): MessageAction {
   return {
     id: "copy",
     name: t("Copy text"),
@@ -63,7 +65,7 @@ export function copyAction(t: T, message: CampaignMessage): MessageAction {
     glyph: "ui-duplicate",
     icon: <Copy className="size-3.5" />,
     onSelect: () => {
-      void copyText(message.content);
+      void copyText(text);
     },
   };
 }
@@ -697,6 +699,7 @@ export function PlayerMessage({
   const { share, dialog: shareDialog } = useShare();
   const where = useShareCampaign();
   const fallbackName = t("Player");
+  const shown = useShownWords(message);
   const sheet: TranscriptSheet | undefined = message.characterId
     ? sheetsById.get(message.characterId)
     : message.userId
@@ -718,7 +721,7 @@ export function PlayerMessage({
         campaignId: where?.campaignId,
       });
     }),
-    copyAction(t, message),
+    copyAction(t, message, shown.text),
   ];
   if (onReport && !mine && message.userId) {
     actions.push(reportAction(t, message, onReport, false));
@@ -741,7 +744,7 @@ export function PlayerMessage({
   // eslint-disable-next-line @next/next/no-img-element
   const face = portraitUrl ? <img src={variantUrl(portraitUrl, 256)} alt="" onError={onFaceError} /> : null;
   const ooc = message.content.startsWith("(ooc)");
-  const body = ooc ? message.content : translatePlayerAction(t, locale, message.content);
+  const body = ooc || !shown.isTable ? shown.text : translatePlayerAction(t, locale, shown.text);
   // The portrait as tall as the name and bubble beside it (useFaceSize).
   const [faceStyle, textColumn] = useFaceSize<HTMLDivElement>();
   return (
@@ -770,6 +773,7 @@ export function PlayerMessage({
         <div className={cn("session-bubble", ooc && "session-bubble-ooc")}>
           <p className="whitespace-pre-wrap text-pretty">{body}</p>
         </div>
+        <TranslationNote message={message} shown={shown} className="justify-end" />
         {message.cardReturned ? <CardReturnedNote message={message} mine={mine} name={sheet?.name ?? t("the player")} /> : null}
       </div>
     </ContextMenu>

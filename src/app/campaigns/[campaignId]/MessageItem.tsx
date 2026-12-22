@@ -51,6 +51,7 @@ import { useShare } from "@/components/share/useShare";
 import { useShareCampaign } from "@/components/share/share-context";
 import { selectedTextIn, shareAction } from "@/components/share/share-action";
 import { passageCard } from "@/lib/share/specs-logic";
+import { TranslationNote, dropSelection, useShownWords } from "@/app/campaigns/[campaignId]/translated-words";
 
 // A right-click on the prose opens the passage's menu, but a long press must
 // stay the phone's way to select text: pinning and lore checks act on the
@@ -137,6 +138,16 @@ export const MessageItem = memo(function MessageItem({
   onBrowseShop?: (shopId: string) => void;
 }) {
   const t = useT();
+  // The passage in this seat's language, or the table's own words.
+  const shown = useShownWords(message);
+  // What the GM remembers and the record holds is the table's words: these
+  // actions take the reader's selection only out of those.
+  const fromTable = (action: () => void) => () => {
+    if (!shown.isTable) {
+      dropSelection();
+    }
+    action();
+  };
   // Local to the row: only one narration is ever being corrected at a time,
   // and the draft should not survive the row unmounting.
   const [editing, setEditing] = useState(false);
@@ -232,7 +243,7 @@ export const MessageItem = memo(function MessageItem({
     // The DM's out-of-character answer to table talk put to it
     // (src/lib/dm/ooc-question.ts): an aside, not a passage, so none of a
     // passage's actions and none of its type.
-    const asideActions: MessageAction[] = [copyAction(t, message)];
+    const asideActions: MessageAction[] = [copyAction(t, message, shown.text)];
     if (onReport) {
       asideActions.push(reportAction(t, message, onReport, true));
     }
@@ -243,8 +254,9 @@ export const MessageItem = memo(function MessageItem({
           <MessageActions actions={asideActions} menuLabel={t("Game Master: message actions")} quiet />
         </p>
         <div className="session-bubble session-bubble-ooc session-bubble-dm">
-          <p className="whitespace-pre-wrap text-pretty">{message.content}</p>
+          <p className="whitespace-pre-wrap text-pretty">{shown.text}</p>
         </div>
+        <TranslationNote message={message} shown={shown} />
       </ContextMenu>
     );
   }
@@ -295,7 +307,7 @@ export const MessageItem = memo(function MessageItem({
         hint: t("Pin to memory: keep your selected text (or this whole message) in front of the GM every turn"),
         glyph: "ui-pin",
         icon: <Pin className="size-3.5" />,
-        onSelect: () => onPinMemory(message),
+        onSelect: fromTable(() => onPinMemory(message)),
       });
     }
     if (onLoreCheck) {
@@ -306,7 +318,7 @@ export const MessageItem = memo(function MessageItem({
         hint: t("Lore check: flag this passage (or your selected text) against the campaign record"),
         glyph: "system-lore",
         icon: <ShieldQuestion className="size-3.5" />,
-        onSelect: () => onLoreCheck(message),
+        onSelect: fromTable(() => onLoreCheck(message)),
       });
     }
     if (onPinCanon) {
@@ -319,7 +331,7 @@ export const MessageItem = memo(function MessageItem({
         hint: t("Add to Facts (lead only): save this passage, or your selected text, as established fact"),
         glyph: "tab-facts",
         icon: <BookMarked className="size-3.5" />,
-        onSelect: () => onPinCanon(message),
+        onSelect: fromTable(() => onPinCanon(message)),
       });
     }
     if (canIllustrate) {
@@ -366,7 +378,7 @@ export const MessageItem = memo(function MessageItem({
           label: speakerName,
           spec: passageCard({
             t,
-            text: selectedTextIn(bodyRef.current) || message.content,
+            text: selectedTextIn(bodyRef.current) || shown.text,
             speaker: speakerName,
             portraitUrl,
             pictureUrl,
@@ -377,7 +389,7 @@ export const MessageItem = memo(function MessageItem({
         });
       }),
     );
-    actions.push(copyAction(t, message));
+    actions.push(copyAction(t, message, shown.text));
     if (onDispute) {
       actions.push(disputeAction(t, message, onDispute));
     }
@@ -505,7 +517,10 @@ export const MessageItem = memo(function MessageItem({
               }}
             />
           ) : (
-            <DmContent content={message.content} rollsById={rollsById} sheetsById={sheetsById} cast={cast} lines={message.speech} speaker={message.speaker} />
+            <>
+              <DmContent content={shown.text} rollsById={rollsById} sheetsById={sheetsById} cast={cast} lines={shown.lines} speaker={message.speaker} />
+              <TranslationNote message={message} shown={shown} />
+            </>
           )}
           {message.ritualOutcomes?.map((outcome, index) => (
             <RitualOutcomeCard key={index} outcome={outcome} />

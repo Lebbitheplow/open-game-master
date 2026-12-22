@@ -269,6 +269,33 @@ test("a realm's map changed reaches the seats viewing that realm, and a realm li
   assert.equal(listed.realmsVersion, home.realmsVersion + 1);
 });
 
+test("a seat keeps the translations into its own language, and only while the words are the same", () => {
+  const line = { id: "m1", seq: 1, authorType: "dm", content: "The gate opens." };
+  const snapshot = {
+    lastSeq: 10,
+    dmStatus: "idle",
+    messages: [line],
+    campaign: { id: "c1", gameSettings: { tableLanguage: "english" } },
+    storyLanguage: { reader: { locale: "zh", chosen: true, browser: ["zh"] }, cost: "free", languages: [] },
+  };
+  const seat = campaignReducer(loaded, { type: "snapshot", payload: snapshot });
+  const working = campaignReducer(seat, event("message_translating", { messageId: "m1", locale: "zh", state: "working" }));
+  assert.deepEqual(working.translating, { m1: "working" });
+  assert.deepEqual(campaignReducer(seat, event("message_translating", { messageId: "m1", locale: "ru", state: "working" })).translating, {});
+  const translation = { locale: "zh", content: "门开了。" };
+  const told = campaignReducer(working, event("message_translated", { messageId: "m1", ...translation }, 11));
+  assert.deepEqual([told.messages[0].translation, told.messages[0].content, told.translating], [translation, "The gate opens.", {}]);
+  const other = campaignReducer(told, event("message_translated", { messageId: "m1", locale: "ru", content: "Ворота открываются." }, 12));
+  assert.deepEqual([other.messages[0].translation, other.lastSeq], [translation, 12], "another seat's language is let pass");
+  const pictured = campaignReducer(told, event("message_updated", { message: { ...line, imageUrl: "/x.webp" } }, 12));
+  assert.deepEqual(pictured.messages[0].translation, translation, "a picture landing keeps it");
+  const edited = campaignReducer(told, event("message_updated", { message: { ...line, content: "The gate stays shut." } }, 12));
+  assert.equal(edited.messages[0].translation, undefined, "new words wait for their own");
+  const english = campaignReducer(loaded, { type: "snapshot", payload: { ...snapshot, storyLanguage: { ...snapshot.storyLanguage, reader: { locale: "en", chosen: true, browser: ["en"] } } } });
+  assert.equal(campaignReducer(english, event("message_translated", { messageId: "m1", ...translation }, 11)).messages[0].translation, undefined);
+  assert.deepEqual(campaignReducer(seat, event("story_languages", { languages: ["ru", "zh"] })).storyLanguage.languages, ["ru", "zh"]);
+});
+
 test("every table event the reducer handles is one the stream listens for", () => {
   // A case for a type the EventSource never subscribes to is dead: the
   // travel formation (issue 230) saved but showed nothing until a reload.

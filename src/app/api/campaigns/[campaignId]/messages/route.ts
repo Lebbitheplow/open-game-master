@@ -2,6 +2,9 @@ import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
 import { listMessagesBefore } from "@/lib/db/messages";
 import { listSheets } from "@/lib/db/sheets";
+import { withTranslations } from "@/lib/dm/story-translation";
+import { storyReaderOf } from "@/lib/request-locale";
+import { storyLocaleFor } from "@/lib/story-language-logic";
 import { hiddenFromSeat } from "@/lib/table-delivery";
 
 export const runtime = "nodejs";
@@ -38,7 +41,9 @@ export async function GET(
       { status: 400 },
     );
   }
-  const { messages, hasOlder } = listMessagesBefore(campaignId, before, limit);
+  const page = listMessagesBefore(campaignId, before, limit);
+  const { hasOlder } = page;
+  const messages = withTranslations(page.messages, storyLocaleFor(storyReaderOf(request), context.campaign.gameSettings.tableLanguage));
   // Who each line is from, so a page reads on its own without the snapshot.
   const names: Record<string, string> = {};
   for (const member of listMembers(campaignId)) {

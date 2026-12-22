@@ -27,6 +27,10 @@ declare global {
   // down at it, so the next turn's first message is checked against what
   // the narrator holds (src/lib/dm/turn-warmup.ts scheduleNextTurnCheck).
   var __odmTurnHeadHook: ((campaignId: string) => void) | undefined;
+  // Set by src/lib/dm/story-translation.ts: a message was added or its words
+  // changed, so the players who read another language are owed it in theirs.
+  // Here rather than at the eighty places that publish a message.
+  var __odmStoryTranslationHook: ((campaignId: string, type: string, payload: unknown) => void) | undefined;
   // Deliveries waiting on a held call's first run (src/lib/dm/held-call.ts):
   // sent if the run stands, dropped with it if it waits for a player's dice.
   var __odmHeldDeliveries: Array<() => void> | null | undefined;
@@ -180,7 +184,11 @@ export function publishWithSeq(campaignId: string, seq: number, type: string, pa
   send(() => {
     deliver(campaignId, seq, type, stored, payload);
     globalThis.__odmVoiceEventHook?.(campaignId, type);
-    globalThis.__odmTurnHeadHook?.(campaignId);
+    globalThis.__odmStoryTranslationHook?.(campaignId, type, payload);
+    // A translation is a view for its reader; the narrator never reads it.
+    if (type !== "message_translated") {
+      globalThis.__odmTurnHeadHook?.(campaignId);
+    }
   });
   return seq;
 }
@@ -264,7 +272,7 @@ export function publishEphemeral(campaignId: string, type: string, payload: unkn
     globalThis.__odmVoiceEventHook?.(campaignId, type);
     // A roster or world change is ephemeral too; the narration's own stream
     // and the DM's status are not table changes.
-    if (type !== "dm_delta" && type !== "dm_status") {
+    if (type !== "dm_delta" && type !== "dm_status" && type !== "message_translating") {
       globalThis.__odmTurnHeadHook?.(campaignId);
     }
   });

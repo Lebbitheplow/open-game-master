@@ -1585,6 +1585,51 @@ const longOpening = {};
   }
 }
 
+// One table in two languages, per viewport: the lead reads English and the
+// player Chinese, on a paid model the lead has not yet let translate
+// (src/lib/dm/story-translation.ts). One passage and one of the player's own
+// lines are already in both languages; the older passage is not. The model's
+// address is a name that can never resolve, so nothing leaves the machine.
+const storyLanguages = {};
+{
+  const { saveTranslation, setStoryReader } = await import("../../src/lib/db/message-translations.ts");
+  const { contentHash } = await import("../../src/lib/story-translation-logic.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Two Languages (${viewport})`,
+      description: "A gate, a cold hall, and two languages at the table.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the two languages table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Orla Fenn", class: "ranger", level: 3 }));
+    const wei = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Li Wei", class: "fighter", level: 3 }));
+    const { settings_json: stored } = getDatabase().prepare(`SELECT settings_json FROM campaigns WHERE id = ?`).get(table.id);
+    getDatabase()
+      .prepare(`UPDATE campaigns SET settings_json = ? WHERE id = ?`)
+      .run(JSON.stringify({ ...JSON.parse(stored), textProvider: "custom", customBaseUrl: "https://models.invalid/v1", customApiKey: "none" }), table.id);
+    setStoryReader(table.id, player.id, { locale: "zh", chosen: true, browser: ["zh"] });
+    const tell = (content, extra) => messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), content, ...extra });
+    tell("Rain has fallen on the pass since noon.", { authorType: "dm", speech: [] });
+    const passage = tell("The gate groans open. Beyond it lies a cold hall.", { authorType: "dm", speech: [] });
+    saveTranslation(passage.id, "zh", contentHash(passage.content), "大门吱呀一声打开了，门后是一座寒冷的大厅。");
+    tell("I raise my lantern and step inside.", {
+      authorType: "player",
+      userId: player.id,
+      characterId: wei.id,
+      original: { content: "我举起提灯，走了进去。", locale: "zh" },
+    });
+    storyLanguages[viewport] = { id: table.id };
+  }
+}
+
 // A fight opened inside a building, per viewport (issue 743): the table's own
 // ground is a field, the hero stands in a house with a door and two windows,
 // and the goblins are in the yard to the east.
@@ -6475,6 +6520,7 @@ const ids = {
   livingWorld,
   factionRanks,
   longOpening,
+  storyLanguages,
   fightInBuilding,
   enemyTurns,
   revealTables,
@@ -6584,6 +6630,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(healingDiceTables).map(([viewport, table]) => [table.id, `${HEALING_DICE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(hitDiceTables).map(([viewport, table]) => [table.id, `${HIT_DICE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(recapTables).map(([viewport, id]) => [id, `${RECAP_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(storyLanguages).map(([viewport, table]) => [table.id, `Two Languages (${viewport})`])),
     ...Object.fromEntries(Object.entries(splitLineTables).map(([viewport, id]) => [id, `${SPLIT_LINE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(prepReturn).map(([viewport, id]) => [id, `${PREP_RETURN_TITLE} (${viewport})`])),
     [world.campaignId]: TITLE,
