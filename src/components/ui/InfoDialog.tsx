@@ -140,8 +140,10 @@ function ContentBody({ reference, fallbackText }: { reference: ContentRef; fallb
         );
         if (response.ok) {
           const data = await response.json();
-          // A background's feature asked by name opens that feature.
-          const text = withNote(data?.entry, describeContentEntry(contentReadingData(data?.entry), reference.kind === "backgrounds" && reference.name ? readingField(data?.entry?.reading, "feature", reference.name) : undefined, t));
+          // A background's feature asked by name opens that feature, and a
+          // species' trait asked by name opens that trait (issue 1540).
+          const focus = reference.kind === "backgrounds" && reference.name ? readingField(data?.entry?.reading, "feature", reference.name) : reference.kind === "races" ? reference.name : undefined;
+          const text = withNote(data?.entry, describeContentEntry(contentReadingData(data?.entry), focus, t));
           if (text) {
             if (!cancelled) {
               setState({ text, loading: false });
