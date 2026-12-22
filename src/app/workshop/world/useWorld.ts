@@ -29,7 +29,8 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 export type WorldState = { doc: WorldDoc; entities: WorldEntity[]; edits?: Record<string, { userId: string; username: string; at: string }> };
 // A realm the Atlas may stand a map over or open from a pin (issue 1352):
 // "" is the home realm, whose name may be "".
-export type RealmChoice = { id: string; name: string; kind: string };
+// `parentId`: the realm it is part of, for a picker that shows the tree.
+export type RealmChoice = { id: string; name: string; kind: string; parentId?: string };
 // `savedBy`: who made the other save, in a shared workshop.
 export type UpdateOutcome = { entity: WorldEntity } | { conflicts: EntryConflict[]; entity: WorldEntity; savedBy?: string } | null;
 
@@ -99,7 +100,7 @@ export function useWorld(campaignId: string) {
       .then((response) => (response.ok ? (response.json() as Promise<{ realms?: RealmChoice[] }>) : null))
       .catch(() => null)
       .then((answer) => {
-        if (!cancelled) setRealms(Array.isArray(answer?.realms) ? answer.realms.map(({ id, name, kind }) => ({ id, name, kind })) : []);
+        if (!cancelled) setRealms(Array.isArray(answer?.realms) ? answer.realms.map(({ id, name, kind, parentId }) => ({ id, name, kind, parentId })) : []);
       });
     return () => {
       cancelled = true;

@@ -45,6 +45,7 @@ import {
 } from "@/app/campaigns/[campaignId]/overworldDraw";
 import { regionPlaceAt, regionPlaces } from "@/app/campaigns/[campaignId]/regionPlaces";
 import { PlacePartOfDialog } from "@/app/campaigns/[campaignId]/PlacePartOfDialog";
+import { PlaceRealmDialog } from "@/app/campaigns/[campaignId]/PlaceRealmDialog";
 import { nameWithin, placeRows, placeTree, SHOW_PLACE_EVENT, type ShowPlaceDetail } from "@/lib/overworld/places";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { useOverworldView } from "@/app/campaigns/[campaignId]/useOverworldView";
@@ -195,6 +196,11 @@ function RegionMap({
   const capabilities = useCapabilities();
   const offersHiddenPins = hostOffers(capabilities, "mapSecrets");
   const offersPlayerView = hostOffers(capabilities, "playerView");
+  const offersPlaceMove = hostOffers(capabilities, "placeRealmMove");
+  // The place "Move to another realm" was opened for (issue 1536), held whole:
+  // once it has moved it is no longer among this map's places, and the dialog
+  // stays open on what it did, with its Undo.
+  const [movingPlace, setMovingPlace] = useState<{ id: string; name: string; realmId: string } | null>(null);
   // The dot under a mouse, and the one last tapped or clicked.
   const [hovered, setHovered] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
@@ -967,6 +973,16 @@ function RegionMap({
               <GameIcon icon={{ kind: "glyph", key: "system-region" }} size="size-4" className="shrink-0" /> {t("Part of a bigger place")}
             </KitButton>
           ) : null}
+          {/* Only where there is another realm to move it to (issue 1536). */}
+          {steersStory && multiRealm && offersPlaceMove && data?.realm ? (
+            <KitButton
+              onClick={() => setMovingPlace({ id: focusedPlace.id, name: focusedPlace.name, realmId: data.realm!.id })}
+              aria-label={t("Move {name} to another realm", { name: focusedPlace.name })}
+              data-testid="region-place-realm"
+            >
+              <GameIcon icon={{ kind: "glyph", key: "system-world" }} size="size-4" className="shrink-0" /> {t("Move to another realm")}
+            </KitButton>
+          ) : null}
           {steersStory && offersPlayerView && focusedLocation ? (
             <PlaceHiddenSwitch
               name={focusedPlace.name}
@@ -1104,6 +1120,27 @@ function RegionMap({
           onOpenChange={(open) => {
             if (!open) {
               setFilingId(null);
+            }
+          }}
+        />
+      ) : null}
+      {movingPlace && steersStory && data?.realms ? (
+        <PlaceRealmDialog
+          campaignId={campaignId}
+          place={movingPlace}
+          realms={data.realms}
+          open
+          onMoved={() => {
+            // The dot leaves this map, or comes back to it on an Undo: the
+            // map is read again, and the caption of a place no longer here
+            // is put away.
+            setFocused(null);
+            setReread((current) => current + 1);
+          }}
+          onShowRealm={viewRealm}
+          onOpenChange={(open) => {
+            if (!open) {
+              setMovingPlace(null);
             }
           }}
         />

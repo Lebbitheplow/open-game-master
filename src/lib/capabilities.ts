@@ -80,6 +80,12 @@ export const SERVER_FEATURES = {
   // answer. An older host has one region map, so the realm switcher and the
   // "New realm" control hide there.
   realms: true,
+  // A place moved to another realm from the region map and from its
+  // WorldForge entry (issue 1536): GET /realms/place-move, the `moved` answer
+  // and `putBack` of PATCH /realms/[id], and `realmId` on a WorldForge place.
+  // An older host has neither the review nor the Undo, so the two buttons
+  // hide there and the area list's picker moves a place as it always did.
+  placeRealmMove: true,
   // Pop scares: story-settings' `popScares`, the Illustrate form's scare
   // fields and the `scare` event (src/lib/dm/scare-logic.ts). An older host
   // drops the field unread, so its switch would never stay on.

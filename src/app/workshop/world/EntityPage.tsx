@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Brush, ExternalLink, EyeOff, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
+import { ArrowLeft, Brush, ExternalLink, EyeOff, Globe2, Lock, Pencil, Plus, ScrollText, Theater, Trash2, X } from "lucide-react";
 import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
@@ -32,6 +32,10 @@ import { worldHandoutOf } from "@/lib/book/card-logic";
 import { HandoutDialog } from "@/app/workshop/print/HandoutDialog";
 import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
 import { taggedProvenance } from "@/lib/provenance/provenance-logic";
+import { PlaceRealmDialog } from "@/app/campaigns/[campaignId]/PlaceRealmDialog";
+import { realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
+import { REALM_KINDS, type RealmKind } from "@/lib/realms/realm-logic";
+import type { RealmEntry } from "@/lib/realms/realm-screen-logic";
 
 // One entry, read: its picture and names, what the table plays with, its
 // article with every other entry it names linked, its type's fields, its
@@ -119,6 +123,16 @@ export function EntityPage({
   const [handout, setHandout] = useState(false);
   const [shown, setShown] = useState<{ ok: boolean; text: string } | null>(null);
   const showsWorldHandouts = hostOffers(useCapabilities(), "worldHandouts");
+  // A place says which realm it lies in and offers to move it (issue 1536),
+  // only where there is a second realm, and only on a host that says which
+  // realm a place is in.
+  const offersPlaceMove = hostOffers(useCapabilities(), "placeRealmMove");
+  const [movingRealm, setMovingRealm] = useState(false);
+  const realms = useMemo<RealmEntry[]>(
+    () => api.realms.map((realm) => ({ id: realm.id, name: realm.name, kind: (REALM_KINDS as readonly string[]).includes(realm.kind) ? (realm.kind as RealmKind) : "realm", parentId: realm.parentId ?? "" })),
+    [api.realms],
+  );
+  const placeRealm = entity.shelf === "location" && offersPlaceMove && realms.length > 1 && typeof entity.realmId === "string" ? entity.realmId : null;
   async function showNow() {
     setShown(null);
     const sent = await readWrite(t,
@@ -330,6 +344,31 @@ export function EntityPage({
             </span>
           ))}
         </div>
+      ) : null}
+
+      {placeRealm !== null ? (
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm" data-testid="world-place-realm">
+          <span className="text-stone-500">{t("Realm", { context: "workshop.world.place.realm" })}</span>
+          <span key={placeRealm} className="motion-pop text-stone-100" data-testid="world-place-realm-name">
+            {realmLabel(t, realms.find((realm) => realm.id === placeRealm))}
+          </span>
+          <KitButton tone="small" onClick={() => setMovingRealm(true)} aria-label={t("Move {name} to another realm", { name: entity.name })} title={t("Put {name} on another realm's Region map, with everything inside it", { name: entity.name })}>
+            <Globe2 className="size-3.5" /> {t("Move to another realm")}
+          </KitButton>
+        </div>
+      ) : null}
+      {placeRealm !== null && movingRealm ? (
+        <PlaceRealmDialog
+          campaignId={campaignId}
+          place={{ id: entity.id, name: entity.name, realmId: placeRealm }}
+          realms={realms}
+          open
+          // The workshop has no table stream: the entry is read again.
+          onMoved={api.refresh}
+          onOpenChange={(open) => {
+            if (!open) setMovingRealm(false);
+          }}
+        />
       ) : null}
 
       {entity.tagline && !article.startsWith(entity.tagline.replace(/\.\.\.$/, "")) ? <p className="text-sm italic text-stone-300">{entity.tagline}</p> : null}
