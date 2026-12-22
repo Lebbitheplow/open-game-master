@@ -7,11 +7,12 @@
 import { createReadStream, createWriteStream } from "node:fs";
 import { mkdir, open, rm, stat, statfs } from "node:fs/promises";
 import path from "node:path";
+import { Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { createInflateRaw } from "node:zlib";
 import { databaseFilePath } from "@/lib/db/core";
 import { looksLikeAudioName } from "./audio-format-logic.ts";
-import { MAX_TRACKS, speakerFromTrackName, type UploadFile } from "./upload-logic.ts";
+import { MAX_TRACKS, MAX_UPLOAD_BYTES, speakerFromTrackName, type UploadFile } from "./upload-logic.ts";
 import { audioEntries, dataOffset, findDirectory, readDirectory, ZipError } from "./zip-logic.ts";
 
 export function uploadsRoot(): string {
@@ -91,6 +92,25 @@ export async function isZipFile(uploadId: string, stored: string): Promise<boole
   return head.length === 4 && head[0] === 0x50 && head[1] === 0x4b && head[2] === 0x03 && head[3] === 0x04;
 }
 
+// What a zip's tracks may unpack to, all told. Recordings barely compress
+// (MP3, FLAC) or halve at best (WAV), so four times the largest upload is
+// room for any real session and a wall for a zip built to fill the disk.
+export const MAX_UNPACKED_BYTES = 4 * MAX_UPLOAD_BYTES;
+
+// Passes a track through and stops it at the size the zip said it has. The
+// size in a zip's directory is the uploader's word: a few kilobytes of
+// zeros packed tight say "10 bytes" and unpack to gigabytes, and the write
+// used to follow them to the end of the disk.
+function noLargerThan(limit: number, name: string): Transform {
+  let seen = 0;
+  return new Transform({
+    transform(chunk: Buffer, _encoding, done) {
+      seen += chunk.length;
+      done(seen > limit ? new ZipError(`${name} is larger than the zip says it is. Zip the tracks again.`) : null, chunk);
+    },
+  });
+}
+
 // A zip of one track per person, unpacked into the upload's folder track by
 // track. The zip itself is deleted once its tracks are out. Throws
 // ZipError with words for the GM.
@@ -110,6 +130,13 @@ export async function unpackTracks(uploadId: string, stored: string): Promise<Up
   if (entries.length > MAX_TRACKS) {
     throw new ZipError(`That zip has ${entries.length} tracks; a session can have at most ${MAX_TRACKS}.`);
   }
+  const unpacked = entries.reduce((sum, entry) => sum + entry.bytes, 0);
+  if (unpacked > MAX_UNPACKED_BYTES) {
+    throw new ZipError("Those tracks unpack to more than 8 GB. Save them as MP3 or FLAC and zip them again.");
+  }
+  if ((await roomFor(unpacked)) === false) {
+    throw new ZipError("The server's disk does not have room to unpack those tracks right now.");
+  }
   const files: UploadFile[] = [];
   for (const [index, entry] of entries.entries()) {
     if (entry.method !== 0 && entry.method !== 8) {
@@ -122,7 +149,13 @@ export async function unpackTracks(uploadId: string, stored: string): Promise<Up
     const target = storedPath(uploadId, name);
     const source = createReadStream(zip, { start, end: start + entry.compressedBytes - 1 });
     if (entry.method === 8) {
-      await pipeline(source, createInflateRaw(), createWriteStream(target));
+      try {
+        await pipeline(source, createInflateRaw(), noLargerThan(entry.bytes, entry.name), createWriteStream(target));
+      } catch (error) {
+        // What was written of it goes: a refused track leaves nothing behind.
+        await rm(target, { force: true });
+        throw error;
+      }
     } else {
       await pipeline(source, createWriteStream(target));
     }
