@@ -1,5 +1,5 @@
 import { getDatabase } from "@/lib/db/core";
-import { getFaction, insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
+import { insertFaction, listFactions, updateFaction } from "@/lib/db/factions";
 import { deleteLoreEntry, getLoreEntry } from "@/lib/db/lore";
 import { forgetRecordVersions } from "@/lib/db/record-versions";
 import { getWorldDoc, saveWorldDoc, worldEntities, type EntityResult, type WorldEntity } from "@/lib/db/world-forge";
@@ -36,6 +36,10 @@ export type GodMove = {
   // What stays behind with the lore entry.
   pdf: boolean;
   labels: number;
+  // Its picture, where the god has one or the table would see a secret one;
+  // its tags, where the table would see them.
+  picture: boolean;
+  tags: boolean;
 };
 
 function secrecyOf(lore: WorldLoreEntry): GodSecrecy {
@@ -76,9 +80,11 @@ export function godMove(campaignId: string, ref: string): GodMove | Failure {
   const found = findGodLore(campaignId, ref);
   if ("error" in found) return found;
   const { doc, entity, lore, god } = found;
+  const secrecy = secrecyOf(lore);
+  const shut = Boolean(god && !god.hidden && secrecy);
   return {
     name: entity.name,
-    secrecy: secrecyOf(lore),
+    secrecy,
     joins: god ? { id: god.id, name: god.name, hidden: god.hidden } : null,
     links: doc.links.filter((link) => link.from === ref || link.to === ref).length,
     events: doc.events.filter((event) => event.refs.includes(ref)).length,
@@ -86,20 +92,22 @@ export function godMove(campaignId: string, ref: string): GodMove | Failure {
     pins: doc.pins.filter((pin) => pin.ref === ref).length + doc.maps.reduce((sum, atlas) => sum + atlas.regions.filter((region) => region.ref === ref).length, 0),
     pdf: Boolean(lore.attachmentPath),
     labels: labelsOn(campaignId, lore.id),
+    picture: Boolean(god && entity.portrait && entity.portrait !== god.portraitPath && (shut || god.portraitPath)),
+    tags: shut && entity.tags.length > 0,
   };
 }
 
 // The lore entry's own fields, as the god's type keeps them: the field of the
-// same name and kind, or one added for it, so nothing the author filled in is
-// dropped for want of a place.
-function carryFields(from: WorldType, to: WorldType, fields: Entry["fields"]): Entry["fields"] {
+// same name and kind, or one added for it. Null when that type has no room for
+// another, so nothing the author filled in is dropped for want of a place.
+function carryFields(from: WorldType, to: WorldType, fields: Entry["fields"]): Entry["fields"] | null {
   const out: Entry["fields"] = {};
   for (const def of from.fields) {
     const value = fields[def.id];
     if (value === undefined) continue;
     let own = to.fields.find((entry) => entry.kind === def.kind && textKey(entry.name) === textKey(def.name));
     if (!own) {
-      if (to.fields.length >= LIMITS.fieldsPerType) continue;
+      if (to.fields.length >= LIMITS.fieldsPerType) return null;
       own = { ...def, options: [...def.options], id: to.fields.some((entry) => entry.id === def.id) ? newId("f") : def.id };
       to.fields.push(own);
     }
@@ -110,10 +118,13 @@ function carryFields(from: WorldType, to: WorldType, fields: Entry["fields"]): E
 }
 
 const joined = (own: string, more: string) => (!more.trim() || own.includes(more.trim()) ? own : own.trim() ? `${own.trim()}\n\n${more.trim()}` : more.trim());
-const union = (own: readonly string[], more: readonly string[], max: number) => {
+const union = (own: readonly string[], more: readonly string[]) => {
   const seen = new Set<string>();
-  return [...own, ...more].filter((name) => !seen.has(textKey(name)) && Boolean(seen.add(textKey(name)))).slice(0, max);
+  return [...own, ...more].filter((name) => !seen.has(textKey(name)) && Boolean(seen.add(textKey(name))));
 };
+// What one entry (readEntry) and one faction row (db/factions.ts) keep.
+const ALIASES_MAX = 12;
+const TAGS_MAX = 8;
 
 // `join`: the id of the god of the same name to join, which the author was
 // shown. Without it a god of that name is refused, so a second one is never
@@ -135,6 +146,15 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
   if (article.length > LIMITS.article || hiddenTruth.length > LIMITS.note || notes.length > LIMITS.note) {
     return { error: `Together their text is longer than one entry holds. Shorten ${entity.name} first.`, status: 409 };
   }
+  const carried = carryFields(type, to, entity.entry.fields);
+  if (!carried) return { error: `The type ${to.name} has no room for another field. Remove one it does not need first.`, status: 409 };
+  const aliases = union(before.aliases, [...entity.aliases, ...(!god || textKey(entity.name) === textKey(god.name) ? [] : [entity.name])]);
+  if (aliases.length > ALIASES_MAX) return { error: `Together they have more than ${ALIASES_MAX} other names. Remove some first.`, status: 409 };
+  // The table sees a known god's tags and picture, so a secret entry adds
+  // neither, and the author is told so first (GodMove).
+  const open = !god || god.hidden || !secret;
+  const tags = open ? union(god?.tags ?? [], entity.tags) : (god?.tags ?? []);
+  if (tags.length > TAGS_MAX) return { error: `Together they have more than ${TAGS_MAX} tags. Remove some first.`, status: 409 };
   // What the table reads of a god is its line in Factions, so it is written
   // only from what every player could read already: never a :::secret
   // passage, and nothing at all from an entry they could not open.
@@ -142,13 +162,10 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
   return getDatabase().transaction((): EntityResult => {
     const id = god
       ? god.id
-      : insertFaction(campaignId, { name: entity.name, blurb: line, kind: "deity", hidden: secret, tags: entity.tags, portraitPath: entity.portrait }).id;
+      : insertFaction(campaignId, { name: entity.name, blurb: line, kind: "deity", hidden: secret, tags, portraitPath: entity.portrait }).id;
     if (god) {
-      // The table sees a known god's tags and picture, so a secret entry adds
-      // neither.
-      const open = god.hidden || !secret;
       updateFaction(god.id, {
-        ...(open ? { tags: union(god.tags, entity.tags, 8) } : {}),
+        tags,
         ...(god.portraitPath || !open ? {} : { portraitPath: entity.portrait }),
         ...(god.blurb || !line ? {} : { blurb: line }),
       });
@@ -156,7 +173,6 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
       getDatabase().prepare(`UPDATE factions SET realm_ids_json = ? WHERE id = ?`).run(JSON.stringify([lore.realmId]), id);
     }
     const now = refOf("faction", id);
-    const carried = carryFields(type, to, entity.entry.fields);
     const entry = readEntry({
       ...entity.entry,
       ...(god ? { canon: before.canon, wfId: before.wfId || entity.entry.wfId } : {}),
@@ -166,7 +182,7 @@ export function godFromLore(campaignId: string, ref: string, join = ""): EntityR
       hiddenTruth,
       notes,
       fields: { ...carried, ...before.fields },
-      aliases: union(before.aliases, [...entity.aliases, ...(textKey(entity.name) === textKey(getFaction(id)!.name) ? [] : [entity.name])], 12),
+      aliases,
       tags: [],
       bindings: [...before.bindings, ...entity.entry.bindings.filter((binding) => !before.bindings.some((own) => own.kind === binding.kind && own.ref === binding.ref))],
     });

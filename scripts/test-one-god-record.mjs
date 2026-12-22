@@ -221,6 +221,7 @@ await test("a god of that name in Factions is joined, never doubled and never ov
   updateWorldEntity(shop, `faction:${own.id}`, { article: "Her own article.", fields: { f_domains: "Light" } });
   const ref = loreGod(shop, "Asterelle", "What the lore says.", { visibility: "dm", imagePath: "/uploads/secret.webp", tags: ["traitor"] }, { aliases: ["The Counter"], fields: { f_domains: "Knowledge", f_alignment: "neutral good" } });
   assert.deepEqual(godMove(shop, ref).joins, { id: own.id, name: "Asterelle", hidden: false });
+  assert.deepEqual([godMove(shop, ref).picture, godMove(shop, ref).tags], [true, true], "what stays behind is said first");
   const refused = godFromLore(shop, ref);
   assert.equal(refused.status, 409);
   assert.match(refused.error, /already has a god called Asterelle/);
@@ -233,6 +234,37 @@ await test("a god of that name in Factions is joined, never doubled and never ov
   assert.deepEqual([god.portraitPath, god.tags], ["", []], "a secret entry's picture and tags are not put before the table");
   assert.equal(joined.entry.article, "Her own article.\n\nWhat the lore says.");
   assert.deepEqual([joined.entry.fields.f_domains, joined.entry.fields.f_alignment, joined.entry.aliases], ["Light", "neutral good", ["The Counter"]]);
+});
+
+await test("what one god cannot hold is refused before anything moves, never cut", () => {
+  const shop = createWorkshop(author.id, { title: "Full" }).id;
+  const own = insertFaction(shop, { name: "Asterelle", kind: "deity", tags: ["a", "b", "c", "d", "e", "f"], portraitPath: "/uploads/own.webp" });
+  const names = (from, count) => Array.from({ length: count }, (_, index) => `${from} ${index}`);
+  updateWorldEntity(shop, `faction:${own.id}`, { aliases: names("Star", 8) });
+  const refusals = [
+    [{ tags: ["g", "h", "i"] }, {}, /more than 8 tags/],
+    [{}, { aliases: names("Lantern", 5) }, /more than 12 other names/],
+  ];
+  for (const [row, entry, why] of refusals) {
+    const ref = loreGod(shop, "Asterelle", "What the lore says.", row, entry);
+    const refused = godFromLore(shop, ref, own.id);
+    assert.equal(refused.status, 409);
+    assert.match(refused.error, why);
+    assert.ok(getLoreEntry(ref.slice(5)), "the lore stands");
+    assert.deepEqual(getFaction(own.id).tags, ["a", "b", "c", "d", "e", "f"]);
+  }
+  const doc = getWorldDoc(shop);
+  const god = doc.types.find((type) => type.god);
+  while (god.fields.length < 30) god.fields.push({ id: `x${god.fields.length}`, name: `Extra ${god.fields.length}`, kind: "text", options: [], authorOnly: false, role: "" });
+  doc.types.find((type) => type.id === LORE_DEITY_ID).fields.push({ id: "f_symbol", name: "Symbol", kind: "text", options: [], authorOnly: false, role: "" });
+  saveWorldDoc(shop, doc);
+  const ref = loreGod(shop, "Umber", "Dusk.", { imagePath: "/uploads/umber.webp" }, { fields: { f_symbol: "A lamp" } });
+  assert.deepEqual([godMove(shop, ref).picture, godMove(shop, ref).tags], [false, false], "a new god keeps both");
+  assert.match(godFromLore(shop, ref).error, /no room for another field/);
+  assert.ok(getLoreEntry(ref.slice(5)));
+  assert.equal(listFactions(shop).length, 1);
+  const pictured = loreGod(shop, "Asterelle", "Again.", { imagePath: "/uploads/lore.webp" });
+  assert.equal(godMove(shop, pictured).picture, true, "the god has a picture of its own");
 });
 
 await test("only an entry about a god, only by whoever writes the world, and only when nothing would be lost", async () => {

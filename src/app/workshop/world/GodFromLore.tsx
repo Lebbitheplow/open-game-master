@@ -94,6 +94,8 @@ export function GodFromLore({ campaignId, entity, onMade }: { campaignId: string
                   : t("The players will see its name in Factions and in the patron god pick, with the start of its text as the line they read. The full text becomes the article, which only you read.")}
             </li>
             <li>{t("The lore entry itself is gone afterwards: there is one {name}, not two. This cannot be undone.", { name: move.name })}</li>
+            {move.picture ? <li className="text-amber-200">{move.secrecy && !move.joins?.hidden ? t("Its picture does not come along: the players would see it. Save it first if you want to keep it.") : t("Its picture does not come along: that god has one. Save it first if you want to keep it.")}</li> : null}
+            {move.tags ? <li className="text-amber-200">{t("Its tags do not come along: the players would see them.")}</li> : null}
             {move.pdf ? <li className="text-amber-200">{t("Its attached PDF does not come along. Save the file first if you want to keep it.")}</li> : null}
             {move.labels ? <li className="text-amber-200">{tp("{n} label on a prepared battle map opens this entry. It keeps its words and stops opening anything.", "{n} labels on prepared battle maps open this entry. They keep their words and stop opening anything.", { count: move.labels, n: move.labels })}</li> : null}
           </ul>

@@ -27,6 +27,8 @@ const { blankDraft } = await import("../src/lib/npcs/forge.ts");
 const { setStanding } = await import("../src/lib/dm/faction-ranks.ts");
 const { shopPerks } = await import("../src/lib/dm/faction-standing.ts");
 const { factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
+const { shiftFactionPower } = await import("../src/lib/dm/faction-tools.ts");
+const { hearNewsOnArrival } = await import("../src/lib/world/news.ts");
 const { changePlace, hearPlaces } = await import("../src/lib/world/place-changes.ts");
 const { forEachEventSince, subscribe, publishPersisted } = await import("../src/lib/events.ts");
 
@@ -144,6 +146,21 @@ await test("a fact the party holds, and news it hears, tell of it too", async ()
   assert.equal(getFaction(hand.id).hidden, false);
   insertFact({ campaignId: world.campaignId, category: "world", subject: "the shrine", fact: `The shrine is ${GOD}'s.`, knownBy: "party", source: "manual" });
   assert.equal(getFaction(god.id).hidden, false);
+});
+
+await test("walking into a town does not tell the party of one by what the simulation moved off-screen", async () => {
+  const { world, known, god, hand, stop } = await table();
+  stop();
+  const town = { ...insertKnownLocation({ campaignId: world.campaignId, name: "Millbrook" }), ambience: { bed: "town", music: "" } };
+  shiftFactionPower(world.campaignId, god.id, 2, `Off-screen, ${GOD} grew stronger.`);
+  insertFact({ campaignId: world.campaignId, category: "npc", subject: "Quiet Ona", fact: `Quiet Ona left the Reed Court for the ${FACTION}.`, knownBy: "dm", source: "simulation", news: true });
+  shiftFactionPower(world.campaignId, known.id, 2, "Off-screen, The Reed Court grew stronger.");
+  const heard = hearNewsOnArrival(world.campaign(), town, null);
+  assert.deepEqual(heard, ["The Reed Court grew stronger."]);
+  assert.deepEqual([getFaction(god.id).hidden, getFaction(hand.id).hidden], [true, true]);
+  // Kept for the GM, and told like any other once the party knows of it.
+  updateFaction(god.id, { hidden: false });
+  assert.deepEqual(hearNewsOnArrival(world.campaign(), town, null), [`${GOD} grew stronger.`]);
 });
 
 await test("a place it holds reads as held, and by whom is not said until the party hears", async () => {

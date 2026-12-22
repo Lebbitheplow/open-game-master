@@ -4694,7 +4694,7 @@
     "lib/world/place-state-logic.ts#str-eq": [["key",2,"the stored change source (arc, clock) a row was written by"],["key",4,"a stored cause's kind (party, characters, faction, world)"]],
     "lib/world/place-state-logic.ts#str-key": [["key",1,"a faction id hashed into the hue the map draws it in"]],
     "lib/db/facts.ts#str-eq": [["key",2,"the stored known_by value \"party\""]],
-    "lib/world/news.ts#str-eq": [["key",1,"the fact category \"location\""]],
+    "lib/world/news.ts#str-eq": [["key",2,"the fact category \"location\""]],
     "app/api/campaigns/[campaignId]/export/route.ts#str-eq": [["key",1,"a query value read against the export's own copy id"]],
     "app/api/campaigns/[campaignId]/export/sections/route.ts#str-eq": [["key",1,"a query value read against the export's own copy id"]],
     "app/campaigns/[campaignId]/ExportDialog.tsx#str-eq": [["key",1,"the scope list's own value for the whole campaign"]],
