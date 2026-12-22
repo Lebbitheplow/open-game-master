@@ -2312,23 +2312,60 @@ function advancePointer(
 // paralyzed, held when it came: enemies-due.ts holdForEnemies), cleared as
 // they are said. One the backstop plays anyway (in `playing`) is left to
 // its own line.
+//
+// One who is out for as long as the fight can see is said once and keeps its
+// place in the order in silence after that: a creature knocked out, or a
+// tracked NPC on the party's side who cannot act (a prisoner in bonds). It
+// still has its turn each round (SRD 5.1: an incapacitated creature takes no
+// actions, and is not out of the order), but three senseless captives each
+// posting the same line every round buried the fight's own lines (issue
+// 1544). A foe stunned or held for a few rounds is still said each round:
+// the table is waiting on that one.
 function lostTurnLines(campaignId: string, playing: string[], hidden: Set<string>): string[] {
   const encounter = getActiveEncounter(campaignId);
-  const lost = encounter?.legendary.lost ?? [];
-  if (!encounter || !lost.length) {
+  if (!encounter) {
     return [];
   }
-  delete encounter.legendary.lost;
-  saveEncounter(encounter);
+  const lost = encounter.legendary.lost ?? [];
+  const before = encounter.legendary.lostSaid ?? [];
+  if (!lost.length && !before.length) {
+    return [];
+  }
+  const rows = new Map(listEnemies(encounter.id).map((enemy) => [enemy.id, enemy]));
+  const lasting = (enemy: EncounterEnemy) =>
+    enemy.status === "alive" &&
+    Boolean(incapacitatedBy(enemy.conditions)) &&
+    (isKnockedOut(enemy) || (Boolean(enemy.npcId) && encounter.sides[enemy.id] === "party"));
+  // One who came to, or was cut loose, is said again the next time.
+  const said = before.filter((id) => {
+    const enemy = rows.get(id);
+    return Boolean(enemy && lasting(enemy));
+  });
+  if (!lost.length && said.length === before.length) {
+    return [];
+  }
   const lines: string[] = [];
   for (const id of lost.filter((entry) => !playing.includes(entry))) {
     const enemy = resolveEnemyRef(encounter.id, id);
     if (!enemy || enemy.status !== "alive") {
       continue;
     }
+    if (lasting(enemy)) {
+      if (said.includes(enemy.id)) {
+        continue;
+      }
+      said.push(enemy.id);
+    }
     const by = incapacitatedBy(enemy.conditions) ?? spellTurnHold(enemy.conditions, "action") ?? "held";
     lines.push(standStillLine(tableName(enemy.displayName, hidden.has(enemy.id)), { why: "incapacitated", by }));
   }
+  delete encounter.legendary.lost;
+  if (said.length) {
+    encounter.legendary.lostSaid = said;
+  } else {
+    delete encounter.legendary.lostSaid;
+  }
+  saveEncounter(encounter);
   return lines;
 }
 
