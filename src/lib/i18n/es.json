@@ -13190,7 +13190,9 @@
     "I shove {who}{bonus}.": "Empujo a {who}{bonus}.",
     "as a ritual": "como ritual",
     "I begin casting {spell}{slot}.": "Empiezo a lanzar {spell}{slot}.",
-    "I finish casting {spell}{picked}.": "Termino de lanzar {spell}{picked}."
+    "I finish casting {spell}{picked}.": "Termino de lanzar {spell}{picked}.",
+    "Extra Attack: this cantrip can take the place of one attack of your Attack action.": "Ataque adicional: este truco puede sustituir a un ataque de tu acción de Atacar.",
+    "No slot: {cost} {resource} a cast, {left} more until a {rest} rest.": "Sin espacio: {cost} {resource} por lanzamiento, quedan {left} más hasta un descanso {rest}."
   },
   "contexts": {
     "Surface": {
