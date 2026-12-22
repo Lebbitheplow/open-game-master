@@ -1,5 +1,6 @@
 import { insertStoryClock, listStoryClocks } from "@/lib/db/story-clocks";
 import { insertStoryClue, listStoryClues } from "@/lib/db/story-clues";
+import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
 import { normalizeClock } from "@/lib/story/clocks-logic";
 import type { WorkshopBundle } from "@/lib/workshop/bundle-schema";
 
@@ -20,8 +21,10 @@ export function storyForBundle(
   workshopId: string,
   index: { beat: IndexOf; npc: IndexOf; location: IndexOf; faction: IndexOf },
 ): Pick<WorkshopBundle, "clues" | "clocks"> {
+  const secrets = new Set(hasWorldDoc(workshopId) ? getWorldDoc(workshopId).secrets.map((secret) => secret.id) : []);
   const clues = listStoryClues(workshopId).map((clue) => ({
     revelation: clue.revelationId ? index.beat(clue.revelationId) : null,
+    ...(secrets.has(clue.revelationId) ? { secret: clue.revelationId } : {}),
     text: clue.text,
     target: clue.target
       ? {
@@ -56,6 +59,9 @@ export function writeBundleStory(
   workshopId: string,
   bundle: Pick<WorkshopBundle, "clues" | "clocks">,
   ids: { beats: string[]; npcs: string[]; locations: string[]; factions: string[] },
+  // The ids of the secrets the bundle's WorldForge document carries: a clue
+  // on one of them keeps pointing at it.
+  secrets: ReadonlySet<string> = new Set(),
 ): number {
   const at = (list: string[], index: number | null) => (index === null ? "" : list[index] ?? "");
   let written = 0;
@@ -71,7 +77,8 @@ export function writeBundleStory(
             return id ? { kind: clue.target.kind, id, name: clue.target.name } : null;
           })()
       : null;
-    const made = insertStoryClue(workshopId, { revelationId: at(ids.beats, clue.revelation), text: clue.text, target });
+    const revelationId = at(ids.beats, clue.revelation) || (clue.secret && secrets.has(clue.secret) ? clue.secret : "");
+    const made = insertStoryClue(workshopId, { revelationId, text: clue.text, target });
     if (!("error" in made)) written += 1;
   }
   const now = new Date().toISOString();

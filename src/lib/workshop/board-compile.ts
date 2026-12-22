@@ -196,7 +196,10 @@ function triggerFor(node: BoardNode, byId: Map<string, BoardNode>): string {
   return `After "${routed.title}".`;
 }
 
-export function compileBoard(beats: Beat[], clues: Clue[] = []): CompiledBoard {
+// `elsewhere` is the revelations a clue may point at that are not cards on
+// this board (a card kept from an import, a WorldForge secret): a clue on
+// one of them is not an orphan.
+export function compileBoard(beats: Beat[], clues: Clue[] = [], elsewhere: ReadonlySet<string> = new Set()): CompiledBoard {
   const board = boardGraph(beats);
   const byId = new Map(board.nodes.map((node) => [node.id, node]));
   // Reading order, so the arc beats come out in the order the DM's arrows
@@ -217,7 +220,9 @@ export function compileBoard(beats: Beat[], clues: Clue[] = []): CompiledBoard {
     premise: "",
     emptyKinds: [],
     clueCount: clues.length,
-    clueWarnings: clueWarnings(beats, clues),
+    clueWarnings: clueWarnings(beats, clues).filter(
+      (warning) => warning.kind !== "orphan" || !elsewhere.has(clues.find((clue) => clue.id === warning.aboutId)?.revelationId ?? ""),
+    ),
   };
 
   for (const node of ordered) {

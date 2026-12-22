@@ -103,7 +103,11 @@ export function saveWorldDoc(campaignId: string, doc: WorldDoc) {
 // stored one. `moveFolder` re-homes the entries of a deleted folder.
 export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>): { doc: WorldDoc; conflicts: string[]; before: WorldDoc } {
   const before = getWorldDoc(campaignId);
-  let doc = getWorldDoc(campaignId);
+  // The editor saw secrets worked out in play as known (withPlayLearned), so
+  // its row operations are read against that same view, and the marks of
+  // play are settled again before the document is kept.
+  const inPlay = playLearnedSecrets(campaignId, before);
+  let doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
   let conflicts: string[] = [];
   if (patch.ops && typeof patch.ops === "object" && !Array.isArray(patch.ops)) {
     const applied = applyRowOps(doc, patch.ops as DocOps);
@@ -127,6 +131,7 @@ export function patchWorldDoc(campaignId: string, patch: Record<string, unknown>
   // reviewed step (src/lib/db/party-atlas.ts); a save may still hide one.
   doc = keepPartyFields(before, doc);
   moveFiledLore(campaignId, before, doc);
+  doc = settlePlayLearned(campaignId, doc, inPlay);
   saveWorldDoc(campaignId, doc);
   return { doc, conflicts, before };
 }
@@ -148,6 +153,71 @@ function moveFiledLore(campaignId: string, before: WorldDoc, doc: WorldDoc) {
     const type = moved.get(filed.id);
     if (type) updateLoreEntry(lore.id, { category: type.loreCategory });
   }
+}
+
+// ---- secrets worked out in play ----
+
+// A secret is also a revelation the Secrets and clues panel hangs clues on
+// (src/lib/db/story-clues.ts listRevelations), so the storyteller and the GM
+// can mark one worked out at the table. That mark is kept where every other
+// mark of play is, in story_learned, because a reverted turn and a rewound
+// chapter take that table back and never this document (src/lib/db/
+// turn-journal.ts lists world_forge as the editor's own). So "the party
+// knows" is the secret's own switch or a mark of play, and every reader that
+// goes through worldView sees the two as one.
+
+// The secrets whose only "known" is a mark of play: the switch is off in the
+// document and story_learned holds their id.
+function playLearnedSecrets(campaignId: string, doc: WorldDoc): Set<string> {
+  const off = doc.secrets.filter((secret) => !secret.partyKnows);
+  if (!off.length) return new Set();
+  const rows = getDatabase().prepare(`SELECT revelation_id FROM story_learned WHERE campaign_id = ?`).all(campaignId) as Array<{ revelation_id: string }>;
+  const marked = new Set(rows.map((row) => row.revelation_id));
+  return new Set(off.filter((secret) => marked.has(secret.id)).map((secret) => secret.id));
+}
+
+// The document as its readers see it: a secret worked out in play reads as
+// one the party knows. Never saved as such (settlePlayLearned), so a rewind
+// that takes the mark back takes the knowing back with it.
+export function withPlayLearned(campaignId: string, doc: WorldDoc): WorldDoc {
+  const inPlay = playLearnedSecrets(campaignId, doc);
+  if (!inPlay.size) return doc;
+  return { ...doc, secrets: doc.secrets.map((secret) => (inPlay.has(secret.id) ? { ...secret, partyKnows: true } : secret)) };
+}
+
+// After an edit read against that view: a secret still known keeps its mark
+// of play and its switch stays off in the document; one the editor switched
+// off loses the mark, which is how "The party does not know" is said of a
+// secret the table marked.
+function settlePlayLearned(campaignId: string, doc: WorldDoc, inPlay: ReadonlySet<string>): WorldDoc {
+  if (!inPlay.size) return doc;
+  const forget = getDatabase().prepare(`DELETE FROM story_learned WHERE campaign_id = ? AND revelation_id = ?`);
+  return {
+    ...doc,
+    secrets: doc.secrets.map((secret) => {
+      if (!inPlay.has(secret.id)) return secret;
+      if (secret.partyKnows) return { ...secret, partyKnows: false };
+      forget.run(campaignId, secret.id);
+      return secret;
+    }),
+  };
+}
+
+// The Secrets and clues panel's "Worked out" tick taken off a secret: the
+// switch goes off with it, so the two never disagree. The mark of play is
+// the panel's own to delete (src/lib/db/story-clues.ts).
+export function forgetWorldSecret(campaignId: string, secretId: string): void {
+  if (!hasWorldDoc(campaignId)) return;
+  const doc = getWorldDoc(campaignId);
+  if (!doc.secrets.some((secret) => secret.id === secretId && secret.partyKnows)) return;
+  saveWorldDoc(campaignId, { ...doc, secrets: doc.secrets.map((secret) => (secret.id === secretId ? { ...secret, partyKnows: false } : secret)) });
+}
+
+// When the document was last kept: the latest a secret switched to known
+// there can have become known.
+export function worldDocSavedAt(campaignId: string): string | null {
+  const row = getDatabase().prepare(`SELECT updated_at FROM world_forge WHERE campaign_id = ?`).get(campaignId) as { updated_at: string } | undefined;
+  return row?.updated_at ?? null;
 }
 
 // ---- the records, as entries ----
@@ -249,7 +319,7 @@ function keptEntity(campaignId: string, doc: WorldDoc, ref: string): KeptEntity 
 // The document with whatever points at a deleted record dropped, and the
 // records it describes.
 export function worldView(campaignId: string): { doc: WorldDoc; entities: WorldEntity[] } {
-  const doc = getWorldDoc(campaignId);
+  const doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
   const entities = worldEntities(campaignId, doc);
   // Where imported rows came from is the server's to merge with, not the
   // editor's to carry.

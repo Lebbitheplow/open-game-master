@@ -126,7 +126,7 @@ export function StoryCluesPanel({
       {compact ? null : <SectionHead title={t("Secrets and clues")} glyph="quest-hidden" />}
       <p className="text-[11px] leading-snug text-stone-500">
         {workshop
-          ? t("Each \"Something hidden\" card is a secret the party can learn. Give it clues that are not tied to a scene; the storyteller hands them out from wherever the party is. Anything the story waits on wants at least three, so one missed clue never stalls it.")
+          ? t("Each \"Something hidden\" card, and each secret written in WorldForge, is a secret the party can learn. Give it clues that are not tied to a scene; the storyteller hands them out from wherever the party is. Anything the story waits on wants at least three, so one missed clue never stalls it.")
           : t("The secrets still to learn and the clues that teach them. Tick a clue when the party has it and a secret when they have worked it out; the storyteller marks them the same way.")}
       </p>
       {data.warnings.length ? (
@@ -148,7 +148,7 @@ export function StoryCluesPanel({
         <EmptyState
           size="sm"
           art="scrolls"
-          title={workshop ? t("No secrets yet. Add a \"Something hidden\" card to the board, then give it clues here.") : t("No prepared secrets at this table.")}
+          title={workshop ? t("No secrets yet. Add a \"Something hidden\" card to the board, or a secret in WorldForge, then give it clues here.") : t("No prepared secrets at this table.")}
         />
       ) : null}
       <ul className="stagger space-y-1.5">
@@ -215,6 +215,13 @@ function RevelationRow({
           {open ? <ChevronDown className="size-3.5 shrink-0 text-stone-500" /> : <ChevronRight className="size-3.5 shrink-0 text-stone-500" />}
           <span className="text-sm font-medium leading-5 text-stone-100">{revelation.title}</span>
         </button>
+        {/* Its words, whom it is about and who keeps it are edited in the
+            world's own tool; only its clues are written here. */}
+        {revelation.source === "world" ? (
+          <span className="rounded-full border border-stone-700 px-2 py-0.5 text-[10px] text-stone-400" data-revelation-source="world">
+            {t("WorldForge secret")}
+          </span>
+        ) : null}
         {workshop || !needed ? (
           <ClueMeter ways={ways} needed={needed} />
         ) : (

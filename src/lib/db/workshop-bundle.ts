@@ -45,6 +45,7 @@ import {
 } from "@/lib/workshop/bundle";
 import { removeUnreferencedFiles } from "@/lib/image-files";
 import { worldFromBundle } from "@/lib/db/world-forge-bundle";
+import { readSlice } from "@/lib/worldforge/model";
 import { admitUpload, type UploadRefusal } from "@/lib/upload-budget";
 import { recordMediaFile } from "@/lib/media-access";
 import { decodeBundleAddonView, landAddonView } from "@/lib/db/map-addon-view-bundle";
@@ -611,7 +612,12 @@ function writeBundleRows(
     }
     // The board's clues and the clocks, which point into the board and the
     // factions (src/lib/db/workshop-bundle-story.ts).
-    copied += writeBundleStory(workshop.id, bundle, { beats: beatIds, npcs: ids.npcs, locations: ids.locations, factions: ids.factions });
+    copied += writeBundleStory(
+      workshop.id,
+      bundle,
+      { beats: beatIds, npcs: ids.npcs, locations: ids.locations, factions: ids.factions },
+      new Set(bundle.world ? readSlice("secrets", bundle.world.doc.secrets).map((secret) => secret.id) : []),
+    );
 
     if (bundle.overworld && insertBundleOverworld(workshop.id, bundle.overworld, ids.locations, regionBackdrop, now)) {
       copied += 1;
