@@ -338,6 +338,8 @@ import { placeArrival } from "@/lib/db/overworld-arrival";
 import { filePlace } from "@/lib/dm/place-filing";
 import { normalizeDirection, normalizeDistance, placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
+import { hearNewsOnArrival } from "@/lib/world/news";
+import { placeStateLinesFor } from "@/lib/world/place-changes";
 import { sceneIds } from "@/lib/ambience/catalog";
 import { compactHistoryInBackground } from "@/lib/dm/compaction";
 import { createDeltaBatcher } from "@/lib/dm/delta-buffer";
@@ -1238,6 +1240,9 @@ async function openTurn(
             connections: currentLocation.connections,
             partOf: currentPartOf,
             ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
+            // What has happened here and where the routes lead (the living
+            // world): only places that have a state, so most tables send none.
+            placeLines: placeStateLinesFor(campaignId),
           }
         : null,
       ...(scope !== null ? { setting: settingHere(campaign) } : {}),
@@ -5527,6 +5532,8 @@ export function handleLocationCall(
   // What the world simulation just wrote here, so the model narrates it
   // rather than asking generate_settlement for a place already peopled.
   let peopled: string | null = null;
+  // What the party heard walking in (src/lib/world/news.ts), told once here.
+  let heardNews: string[] = [];
   // The places this call made, and the one the party set out from, for
   // where a new place lands on the region map.
   const madeIds: string[] = [];
@@ -5660,6 +5667,12 @@ export function handleLocationCall(
         peopled = terrain ? `Nobody lives at ${location.name} by the server's record: it is ${kind} country. If a village or a town stands here, call generate_settlement (terrain "${terrain}") before you narrate its people.` : null;
       }
     }
+    // The whole party walking in sees what has happened to the place, and
+    // where people live, hears the news (src/lib/world/news.ts). By code: the
+    // storyteller reads what they heard as party facts, not from this call.
+    if (movedToNewLocation && wholeParty && !cutTo) {
+      heardNews = hearNewsOnArrival(campaign, location, previous?.id ?? null);
+    }
     // Keep the old area linked to the new one so routes stay consistent. A
     // cut is no route: the two groups may be a day's ride apart.
     if (previous && previous.id !== location.id && !cutTo) {
@@ -5758,6 +5771,7 @@ export function handleLocationCall(
       filedNote +
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
+      (heardNews.length ? ` Word the party hears here, to tell in the scene: ${heardNews.join(" ")}` : "") +
       sceneNote,
     // Consumed by advance() as the chapter-break and inline-map signals,
     // then stripped before the result reaches the model.

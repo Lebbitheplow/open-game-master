@@ -2707,6 +2707,38 @@ function ensureSchema(db: SqliteDatabase) {
   ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
 
+  // The living world (src/lib/world/place-state-logic.ts): what has happened
+  // to a place (held by a faction, besieged, razed, ruined, plagued,
+  // abandoned) and the states it had before, each marked heard when the
+  // party knows it. '' is a place at peace. On the place's own row, so a
+  // turn revert, a chapter rewind and a copy of the campaign carry it.
+  addColumns("locations", [
+    ["state_json", `TEXT NOT NULL DEFAULT ''`],
+    ["state_history_json", `TEXT NOT NULL DEFAULT '[]'`],
+  ]);
+  // Word around town (src/lib/world/news-logic.ts): a fact the world wrote as
+  // news (an arc's rung, an NPC's deed, a faction's move, a place changing
+  // hands), which the party hears on arriving somewhere word has reached,
+  // and when it heard it. The world's off-screen lines written before this
+  // column were news too, and are marked so once.
+  const factsHadNews = (db.prepare(`PRAGMA table_info(world_facts)`).all() as Array<{ name: string }>).some((column) => column.name === "news");
+  addColumns("world_facts", [
+    ["news", `INTEGER NOT NULL DEFAULT 0`],
+    ["heard_at", `TEXT NOT NULL DEFAULT ''`],
+  ]);
+  if (!factsHadNews) {
+    db.prepare(
+      `UPDATE world_facts SET news = 1
+       WHERE source = 'simulation' AND known_by IN ('dm', 'party')
+         AND (fact LIKE 'Off-screen, "%' OR fact LIKE 'Off-screen, % achieved what they were working toward:%'
+              OR fact LIKE 'Off-screen, % outmaneuvered %' OR fact LIKE '% gained ground toward: %'
+              OR fact LIKE '% suffered a setback in: %' OR fact LIKE '% grew stronger as "%')`,
+    ).run();
+  }
+  // What a progress clock does to a place when it fills
+  // (src/lib/story/clocks-logic.ts ClockPlaceEffect): '' for nothing.
+  addColumns("story_clocks", [["place_effect_json", `TEXT NOT NULL DEFAULT ''`]]);
+
   addColumns("npcs", [
     // Their own voice for read-aloud (docs/vtt-parity-implementation-plan.md
     // 8.2): { voiceId, speed }. NULL reads in the narrator's voice.

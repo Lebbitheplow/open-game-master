@@ -294,6 +294,10 @@ export type CampaignState = {
   // A clock that filled while this GM seat watched or was away
   // (story_clock_filled, persisted): shown until dismissed.
   clockNotices: Array<{ clockId: string; name: string; fills: string }>;
+  // Bumped on places_updated, news_updated and facts_updated (the living
+  // world): what has happened to places and the news view read again, each
+  // seat its own scoped view (src/lib/world).
+  livingVersion: number;
   // Bumped when the campaign's world or a record it describes changed
   // (world_updated, records_changed: both reach only the seats holding the
   // story's secrets), so the World tab reads it again.
@@ -475,6 +479,7 @@ const initialState: CampaignState = {
   factionsVersion: 0,
   storyVersion: 0,
   clockNotices: [],
+  livingVersion: 0,
   worldVersion: 0,
   loreVersion: 0,
   realmsVersion: 0,
@@ -862,6 +867,11 @@ export function campaignReducer(state: CampaignState, action: Action): CampaignS
         case "story_clues_updated":
         case "story_clocks_updated":
           next.storyVersion = state.storyVersion + 1;
+          return next;
+        case "places_updated":
+        case "news_updated":
+        case "facts_updated":
+          next.livingVersion = state.livingVersion + 1;
           return next;
         case "story_clock_filled": {
           const notice = payload as { clockId?: unknown; name?: unknown; fills?: unknown };
@@ -1386,6 +1396,8 @@ const EPHEMERAL_EVENTS = [
   "quests_updated",
   "story_clues_updated",
   "story_clocks_updated",
+  "places_updated",
+  "news_updated",
   "cast_updated",
   "tts_stream",
   "dm_status",

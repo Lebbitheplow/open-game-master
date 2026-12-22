@@ -4528,6 +4528,17 @@
     "lib/dm/faction-ranks.ts#first": [["key",1,"a god's holder: the one worshipper whose sheet id the move named, reading no name"]],
     "lib/dm/faction-ranks.ts#partial": [["key",2,"a rank gift's key and a live effect's id among those kept (ids, no name)"]],
     "lib/dm/faction-ranks.ts#whole": [["key",2,"sheets and gods by id (ids, no name)"]],
-    "lib/dm/faction-standing.ts#partial": [["authoring",1,"a rank's goods left off a member's shelf view when the shop already shelves them, by whole name (textKey on both sides)"]]
+    "lib/dm/faction-standing.ts#partial": [["authoring",1,"a rank's goods left off a member's shelf view when the shop already shelves them, by whole name (textKey on both sides)"]],
+    "lib/world/place-state-logic.ts#keyed": [["parse",1,"a state word from an arc's JSON or a form read into one of six fixed states (held, besieged...) through textKey; an unknown word is no state"]],
+    "lib/world/place-state-logic.ts#whole-single": [["identity",1,"the faction a place is held by, by its whole name (textKey on both sides) when no id was kept"]],
+    "lib/world/place-state-logic.ts#whole": [["identity",2,"the places a GAME STATE line is written for: the current place, its bigger place and its routes, each found among the places with a state by its whole name (textKey)"]],
+    "lib/dm/world-arc-logic.ts#whole": [["key",1,"one place effect per place per rung: a duplicate in the arc's own JSON is the same place by its whole name"]],
+    "lib/dm/npc-allegiance-logic.ts#partial": [["search",1,"how well an NPC's goals fit a faction's purpose: shared stemmed words score a fit, a miss only keeps them where they are"],["identity",1,"a grudge against a comrade: the relation's NPC by whole name (textKey) among their own faction's members"]],
+    "lib/world/place-changes.ts#whole": [["identity",3,"a place by whole name (getLocationByName, textKey), a faction by whole name or with a leading \"the\" (an arc's JSON writes either), and the places the party heard of by whole name"]],
+    "lib/world/place-changes.ts#partial": [["identity",1,"the place records the party now knows, each looked up by its whole name's key in the set of names heard"]],
+    "lib/world/news-logic.ts#whole-single": [["identity",1,"news about a place or a person, by the fact's subject and the whole name (textKey on both sides)"]],
+    "lib/world/news-logic.ts#keyed": [["identity",1,"a fact's subject read as a faction by the whole name's key"]],
+    "lib/world/news.ts#partial": [["key",1,"the ids of news the party just heard, read back from the facts listed"]],
+    "lib/world/news.ts#fallback": [["key",1,"display: a stored folded subject shown as the table spells the name, or as stored when nothing on record spells it"]]
   }
 }

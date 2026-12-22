@@ -34,6 +34,11 @@ export const clockBodySchema = z.object({
   attachId: z.string().max(64).optional(),
   fills: z.string().max(2_000).optional(),
   pace: z.enum(["day", "week", "manual"]).optional(),
+  // What it does to a place when it fills (src/lib/story/clocks-logic.ts).
+  placeEffect: z
+    .object({ place: z.string().max(80), state: z.string().max(20), faction: z.string().max(80).optional() })
+    .nullable()
+    .optional(),
 });
 
 export const clockMoveSchema = z.object({

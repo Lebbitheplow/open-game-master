@@ -172,6 +172,11 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   pins_updated: TABLE,
   npc_updated: TABLE,
   location_updated: TABLE,
+  // The living world (src/lib/world/place-changes.ts, news.ts): contentless
+  // pings. Each seat refetches its own scoped view, so a place razed in
+  // secret or news the party has not heard never rides the stream.
+  places_updated: TABLE,
+  news_updated: TABLE,
   location_removed: TABLE,
   location_map_ready: TABLE,
   calendar_updated: TABLE,

@@ -643,6 +643,11 @@ export const SERVER_FEATURES = {
   // The plugin browser's tags, kinds, licences, sizes and detail view, from
   // the optional fields a registry index may carry (docs/worlds.md).
   registryDetails: true,
+  // The living world: what has happened to places (/api/campaigns/[id]/places),
+  // word around town (/api/campaigns/[id]/news) and a clock's place effect.
+  // An older host has none of those routes, so the place states, the News
+  // section, an NPC's Lately and the clock form's place pick stay hidden.
+  livingWorld: true,
   // Faction ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's
   // kind, ranks and values on the faction routes, a god's per-worshipper
   // favour, /api/campaigns/[id]/factions/patron, and a shop's rankStock. An

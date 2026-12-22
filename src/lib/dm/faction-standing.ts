@@ -5,6 +5,9 @@ import type { Faction } from "@/lib/dm/faction-logic";
 import { favourOf, priceShiftFor, rankShelf, shiftedPrice } from "@/lib/dm/faction-ranks-logic";
 import type { Shop, StockLine } from "@/lib/dm/shop-logic";
 import { textKey } from "@/lib/language/text-logic";
+import { getPlaceRecord } from "@/lib/db/place-states";
+import { getLocationByName } from "@/lib/db/locations";
+import { placeStateForSeat } from "@/lib/world/place-state-logic";
 
 // Where a character stands with a faction, and what that does at a member's
 // counter (src/lib/dm/faction-ranks-logic.ts). Read-only, with no engine
@@ -32,14 +35,35 @@ export type ShopPerks = {
   lines: Array<StockLine & { forRank: string }>;
 };
 
-// What standing does at a shop whose keeper belongs to a faction: its price
-// change and the goods only a rank is sold, for the buyer (a god's favour is
-// theirs) or the party. null when the keeper belongs to none, or the faction
-// has no rank that touches a counter.
-export function shopPerks(campaignId: string, shop: Pick<Shop, "keeperNpcId">, buyerId?: string | null): ShopPerks | null {
+const touchesCounter = (faction: Faction | null, campaignId: string): faction is Faction =>
+  Boolean(faction && faction.campaignId === campaignId && faction.ranks.some((rank) => rank.priceShift || rank.stock.length));
+
+// The faction holding the shop's place, or the bigger place it is part of
+// (src/lib/world/place-state-logic.ts), as the party has heard it: a town a
+// faction holds trades on its masters' terms, and a holding the party has not
+// heard of must not show itself in a price.
+function holderOfShopPlace(campaignId: string, shop: Pick<Shop, "locationId">): string | null {
+  const record = shop.locationId ? getPlaceRecord(campaignId, shop.locationId) : null;
+  if (!record) return null;
+  const held = (place: typeof record | null) => {
+    const state = place ? placeStateForSeat(place.state, place.history, false).state : null;
+    return state?.kind === "held" && state.factionId ? state.factionId : null;
+  };
+  const parent = record.parentName ? getLocationByName(campaignId, record.parentName) : null;
+  return held(record) ?? (parent ? held(getPlaceRecord(campaignId, parent.id)) : null);
+}
+
+// What standing does at a shop whose keeper belongs to a faction, or that
+// stands in a place a faction holds: its price change and the goods only a
+// rank is sold, for the buyer (a god's favour is theirs) or the party. The
+// keeper's own faction comes first. null when neither has a rank that
+// touches a counter.
+export function shopPerks(campaignId: string, shop: Pick<Shop, "keeperNpcId" | "locationId">, buyerId?: string | null): ShopPerks | null {
   const keeper = shop.keeperNpcId ? getNpcById(shop.keeperNpcId) : null;
-  const faction = keeper?.factionId ? getFaction(keeper.factionId) : null;
-  if (!faction || faction.campaignId !== campaignId || !faction.ranks.some((rank) => rank.priceShift || rank.stock.length)) {
+  const own = keeper?.factionId ? getFaction(keeper.factionId) : null;
+  const holder = touchesCounter(own, campaignId) ? null : holderOfShopPlace(campaignId, shop);
+  const faction = touchesCounter(own, campaignId) ? own : holder ? getFaction(holder) : null;
+  if (!touchesCounter(faction, campaignId)) {
     return null;
   }
   const standing = standingWith(campaignId, faction, buyerId);

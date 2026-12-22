@@ -13,6 +13,7 @@
 // decision without a database. The rim is src/lib/db/story-clocks.ts.
 
 import { findNamed, namesHolding } from "../language/text-logic.ts";
+import { isPlaceStateKind, type PlaceStateKind } from "../world/place-state-logic.ts";
 
 export const CLOCK_NAME_MAX = 80;
 export const CLOCK_FILLS_MAX = 300;
@@ -51,6 +52,13 @@ export type ClockTick = {
   reason: string;
 };
 
+// What a clock does to a place when it fills (the living world, Dec 2026):
+// the town falls, the mine is abandoned. By names, as places and factions are
+// found everywhere else, so the effect survives a copy, an import and a
+// bundle without remapping. The faction may be an id as well; the rim
+// (src/lib/world/place-changes.ts) finds either.
+export type ClockPlaceEffect = { place: string; state: PlaceStateKind; faction: string };
+
 export type StoryClock = {
   id: string;
   name: string;
@@ -62,6 +70,8 @@ export type StoryClock = {
   // What happens when it fills, in one plain sentence.
   fills: string;
   pace: ClockPace;
+  // What it does to a place when it fills; null for nothing.
+  placeEffect: ClockPlaceEffect | null;
   // Days counted toward a weekly tick, so a week is seven dawns however the
   // days arrive (one long rest at a time, or a ten-day journey at once).
   carry: number;
@@ -71,7 +81,7 @@ export type StoryClock = {
   updatedAt: string;
 };
 
-export type ClockDraft = Pick<StoryClock, "name" | "segments" | "attachKind" | "attachId" | "fills" | "pace">;
+export type ClockDraft = Pick<StoryClock, "name" | "segments" | "attachKind" | "attachId" | "fills" | "pace" | "placeEffect">;
 
 function text(value: unknown, max: number): string {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "";
@@ -93,6 +103,27 @@ export function normalizeAttachKind(raw: unknown): ClockAttachKind {
 
 export type ClockCheck = { clock: ClockDraft } | { error: string };
 
+// The faction behind a filled clock's place effect: the one it names, else
+// the faction the clock belongs to.
+export function clockPlaceFaction(clock: Pick<StoryClock, "placeEffect" | "attachKind" | "attachId">): string {
+  return clock.placeEffect?.faction || (clock.attachKind === "faction" ? clock.attachId : "");
+}
+
+// A clock's place effect as a form or a stored row sends it. A held place
+// with no faction named is held by the faction the clock belongs to, read
+// when it fills (clockPlaceFaction), so a copy whose faction was remapped
+// still names the right one.
+function readPlaceEffect(raw: unknown, attachKind: ClockAttachKind): ClockPlaceEffect | null | { error: string } {
+  const source = raw as Record<string, unknown> | null;
+  if (!source || typeof source !== "object") return null;
+  const place = text(source.place, 80);
+  if (!place) return null;
+  if (!isPlaceStateKind(source.state)) return { error: "Pick what happens to the place when the clock fills." };
+  const faction = text(source.faction, 80);
+  if (source.state === "held" && !faction && attachKind !== "faction") return { error: "Pick who holds the place when the clock fills." };
+  return { place, state: source.state, faction };
+}
+
 // A clock needs a name and something that happens when it fills: a clock
 // with no consequence is a progress bar, and the storyteller has nothing to
 // do with it when it is full.
@@ -111,6 +142,8 @@ export function checkClock(raw: unknown): ClockCheck {
   if (attachKind !== "threat" && !attachId) {
     return { error: attachKind === "faction" ? "Pick the faction this clock belongs to." : "Pick the quest this clock belongs to." };
   }
+  const placeEffect = readPlaceEffect(source.placeEffect, attachKind);
+  if (placeEffect && "error" in placeEffect) return placeEffect;
   return {
     clock: {
       name,
@@ -119,6 +152,7 @@ export function checkClock(raw: unknown): ClockCheck {
       attachId,
       fills,
       pace: normalizePace(source.pace),
+      placeEffect,
     },
   };
 }

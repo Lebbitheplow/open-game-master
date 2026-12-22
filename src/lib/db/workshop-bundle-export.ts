@@ -153,7 +153,14 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
   },
   locations: {
     carried: ["name", "layout_description", "connections_json", "prepared_map_id", "ambience_json", "parent_name", "realm_id", "hidden"],
-    left: { ...IDENTITY, visited: "play", is_current: "play", map_image_json: "a legacy column nothing reads" },
+    left: {
+      ...IDENTITY,
+      visited: "play",
+      is_current: "play",
+      map_image_json: "a legacy column nothing reads",
+      state_json: "what has happened to a place is the source table's play: a new table starts with every place as written",
+      state_history_json: "a place's past states are the source table's play",
+    },
   },
   npcs: {
     carried: ["name", "attitude", "trait", "location", "role", "gender", "race", "attraction_json", "aliases_json", "personality_json", "goals_json", "relations_json", "portrait_url", "voice_json", "faction_id", "stat_block", "known_before_json"],
@@ -216,7 +223,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { ...IDENTITY, delivered_at: "giving a clue is play, and a workshop is prep", delivered_how: "giving a clue is play", sort: "the order they arrive in" },
   },
   story_clocks: {
-    carried: ["name", "segments", "filled", "attach_kind", "attach_id", "fills", "pace", "history_json"],
+    carried: ["name", "segments", "filled", "attach_kind", "attach_id", "fills", "pace", "history_json", "place_effect_json"],
     left: { ...IDENTITY, carry: "days toward a weekly tick are the source's own calendar", filled_at: "the moment of import, for a clock that arrives full", sort: "the order they arrive in" },
   },
   overworld_maps: {

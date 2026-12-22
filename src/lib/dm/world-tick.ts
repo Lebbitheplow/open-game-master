@@ -13,6 +13,8 @@ import { listFactions } from "@/lib/db/factions";
 import { clampPower, factionsNamedBy } from "@/lib/dm/faction-logic";
 import { shiftFactionPower } from "@/lib/dm/faction-tools";
 import { dangerHere } from "@/lib/realms/realm-here";
+import { rungPlaceEffects } from "@/lib/dm/world-arc-logic";
+import { changePlace, revealPlace } from "@/lib/world/place-changes";
 import {
   DEFAULT_TICK_CONFIG,
   dangerTickConfig,
@@ -92,10 +94,23 @@ function persistTickResult(campaignId: string, result: TickResult) {
         fact: `Off-screen, "${reached.arc.name}" advanced: ${reached.rung}`,
       })),
       "simulation",
-      { knownBy: "dm" },
+      { knownBy: "dm", news: true },
     );
     if (inserted.length) {
       publishEphemeral(campaignId, "facts_updated", {});
+    }
+    // A rung written with a place effect changes that place, or brings it
+    // onto the map, as it is reached: by code, from what the arc's one
+    // generation call wrote (src/lib/dm/world-arc-logic.ts RungPlace).
+    for (const reached of result.reachedRungs) {
+      for (const effect of rungPlaceEffects(reached.arc)) {
+        if (effect.reveal) {
+          revealPlace(campaignId, effect.place);
+        }
+        if (effect.state) {
+          changePlace(campaignId, { place: effect.place, kind: effect.state, faction: effect.faction, why: reached.rung, by: "arc" });
+        }
+      }
     }
     // An arc that names a faction moves that faction's power when a rung
     // is reached (docs/vtt-parity-implementation-plan.md section 6).

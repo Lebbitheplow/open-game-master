@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { NpcLately, useWorldNews } from "@/app/campaigns/[campaignId]/WorldNewsPanel";
 import type { Genre, TableLanguage } from "@/lib/schemas/game-settings-options";
 import { Listed, PanelError } from "@/app/campaigns/[campaignId]/PanelKit";
 import { readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
@@ -117,6 +118,9 @@ export function DmNpcForgePanel({
   const canSuggest = offersStoryModel(capabilities);
   const canPaint = offersImages(capabilities);
   const rows = layout === "rows";
+  // What the world has said of them lately (the living world), the GM's
+  // untold news marked: read again with the cast.
+  const news = useWorldNews(campaignId, refreshKey ?? 0);
 
   // The state lands in a .then callback rather than after an await, so the
   // refetch reads as "subscribe to an external system" to React and to the
@@ -178,6 +182,7 @@ export function DmNpcForgePanel({
   // tab page, and a save over another author's newer one refused to compare
   // (SharedRecord.tsx). Nothing at a play table.
   const shared = useSharedRecord("world", selected ? refOf("npc", selected.id) : null, Boolean(selected) && (!rows || editorOpen));
+  const lately = selected ? <NpcLately items={news?.items} names={[selected.name, ...(selected.aliases ?? [])]} /> : null;
   useOpenOnArrival(openId, loaded ? npcs : null, open);
   // In the workshop, an editor with changes is asked about before leaving.
   useUnsavedDraft(
@@ -591,6 +596,7 @@ export function DmNpcForgePanel({
           title={selected ? selected.name : t("Someone new")}
           className="lg:w-[min(92vw,40rem)]"
         >
+          {lately}
           {editor}
         </Sheet>
       </div>
@@ -604,6 +610,7 @@ export function DmNpcForgePanel({
       <Listed loaded={loaded} error={loadError} onRetry={() => void load()} loading="Calling the cast...">
         <CastChips npcs={npcs} selectedId={selectedId} onOpen={open} />
       </Listed>
+      {lately}
       {editor}
     </div>
   );

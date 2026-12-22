@@ -97,7 +97,7 @@
     "lib/dm/prep-card-tool.ts#str-eq": [["key",1,"a prep card's stored kind"]],
     "lib/db/next-session.ts#str-eq": [["key",1,"a waypoint's stored kind"]],
     "app/campaigns/[campaignId]/SessionTabs.tsx#str-eq": [["key",4,"the panel names a link's ?panel= may open"]],
-    "app/campaigns/[campaignId]/SidePanelRouter.tsx#str-eq": [["key",8,"the section names a link's ?section= may open"]],
+    "app/campaigns/[campaignId]/SidePanelRouter.tsx#str-eq": [["key",8,"the section names a link's ?section= may open"],["key",2,"the News section a ?section= link may open"]],
     "app/workshop/[workshopId]/SafetyCopies.tsx#str-key": [["key", 1, "a safety copy's stored reason and the table names it counted, ODM's own keys, read to pick the line shown"]],
     "app/workshop/lore/StorytellerSees.tsx#re-word": [["key", 2, "the turn trace's own reasons, written in English by src/lib/dm/lore-keys-logic.ts and lore-selection.ts, read back to label a chip"]],
     "app/workshop/lore/LoreKeyFields.tsx#str-list": [["key", 1, "the Enter key's DOM name, and the three priority values, ODM's own keys"]],
@@ -1597,9 +1597,9 @@
     "lib/db/content-import.ts#str-list": [["key",1,"world record kinds"]],
     "lib/db/coordination.ts#LIKE": [["key",1,"out-of-character marker"]],
     "lib/db/core.ts#COLLATE NOCASE": [["human",3,"UNIQUE constraints on usernames, location and map names; lookups key in code first (a table rebuild to change); UNIQUE constraints on usernames, location and map names; lookups key in code first (a table rebuild to change); UNIQUE constraints on usernames, location and map names; lookups key in code first (a table rebuild to change)"]],
-    "lib/db/core.ts#LIKE": [["key",1,"JSON sheets"]],
+    "lib/db/core.ts#LIKE": [["key",1,"JSON sheets"],["english-source",6,"the world's own off-screen fact lines (world arcs, NPC goals and rivalries, faction power), marked as news once when the news column arrives"]],
     "lib/db/core.ts#re-word": [["key",4,"SQL column names, types, DDL, provider ids and NODE_ENV values"]],
-    "lib/db/core.ts#str-eq": [["key",3,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"the stored dmMode values and seat user ids (companion command backfill)"],["key",1,"the columns a migration looks for (pdf_import_pages.runs)"]],
+    "lib/db/core.ts#str-eq": [["key",3,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"the stored dmMode values and seat user ids (companion command backfill)"],["key",1,"the columns a migration looks for (pdf_import_pages.runs)"],["key",1,"the column a migration looks for (world_facts.news)"]],
     "lib/db/core.ts#str-includes": [["key",3,"SQL column names, types, DDL, provider ids and NODE_ENV values"]],
     "lib/db/core.ts#str-list": [["key",31,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"SQL column names for the NPC and enemy race and gender columns"],["key",1,"the SQL column for Cosmic Omen's omen"],["key",1,"the SQL columns for a faction's kind, ranks and values"]],
     "lib/db/core.ts#toLowerCase": [["key",1,"class slug"]],
@@ -4600,6 +4600,15 @@
     "lib/format-import/fivetools-pools-logic.ts#str-key": [["key",1,"5etools optional feature lists, prerequisite keys (level, spell, pact, patron) and printed names, English by source, read into option pools"]],
     "app/campaigns/[campaignId]/SheetFaith.tsx#str-eq": [["key",1,"a faction's kind (deity) and the picker's own no-patron value"]],
     "app/campaigns/[campaignId]/FactionRanksEditor.tsx#str-list": [["key",1,"the two lists of deed kinds (honours, abhors), engine vocabulary"]],
-    "lib/dm/faction-view.ts#str-eq": [["key",1,"a faction's kind (deity), engine vocabulary"]]
+    "lib/dm/faction-view.ts#str-eq": [["key",1,"a faction's kind (deity), engine vocabulary"]],
+    "lib/world/news-logic.ts#localeCompare": [["key",3,"ISO timestamps and fact ids ordered newest first"]],
+    "lib/world/news-logic.ts#toUpperCase": [["display",1,"the first letter of a news line once \"Off-screen, \" is cut from it"]],
+    "lib/world/news-logic.ts#re-word": [["english-source",1,"the world's own \"Off-screen, \" prefix on the facts ODM writes, cut before the party reads them"]],
+    "lib/world/news-logic.ts#str-eq": [["key",9,"stored known_by values (party, dm), fact categories (location, npc) and news status values"]],
+    "lib/world/place-state-logic.ts#str-list": [["key",1,"the six fixed place states"]],
+    "lib/world/place-state-logic.ts#str-eq": [["key",2,"the stored change source (arc, clock) a row was written by"]],
+    "lib/world/place-state-logic.ts#str-key": [["key",1,"a faction id hashed into the hue the map draws it in"]],
+    "lib/db/facts.ts#str-eq": [["key",1,"the stored known_by value \"party\""]],
+    "lib/world/news.ts#str-eq": [["key",1,"the fact category \"location\""]]
   }
 }

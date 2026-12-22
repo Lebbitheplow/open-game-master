@@ -319,6 +319,9 @@ export type DmGameState = {
     // On a table of several realms only (issue 1352): the realm the party
     // is in and the ways out of it (src/lib/realms/realm-scope-logic.ts).
     realmLine?: string;
+    // What has happened to this place and the places its routes lead to
+    // (src/lib/world/place-changes.ts placeStateLinesFor); none on most tables.
+    placeLines?: string[];
   } | null;
   // The setting the party plays in now, when a realm of several gives it one
   // of its own (src/lib/realms/realm-here.ts settingHere); else the
@@ -1253,6 +1256,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     }
     if (location.connections.length) {
       lines.push(`Exits/known routes: ${location.connections.join(", ")}`);
+    }
+    if (location.placeLines?.length) {
+      lines.push(`What has happened to places here:\n${location.placeLines.map((line) => `- ${line}`).join("\n")}`);
     }
     const others = (state.visitedLocationNames ?? []).filter(
       (name) => textKey(name) !== textKey(location.name),

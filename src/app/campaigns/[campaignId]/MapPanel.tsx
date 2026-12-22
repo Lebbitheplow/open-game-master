@@ -18,6 +18,9 @@ import { SkyLayer } from "@/components/SkyLayer";
 import { TheatreInserts } from "@/app/campaigns/[campaignId]/TheatreInserts";
 import { PlacePartOfDialog } from "@/app/campaigns/[campaignId]/PlacePartOfDialog";
 import { PlaceRealmDialog } from "@/app/campaigns/[campaignId]/PlaceRealmDialog";
+import { PlaceStateDialog } from "@/app/campaigns/[campaignId]/PlaceStateDialog";
+import { PLACE_STATE_ICONS, PlaceHistory, PlaceStateChip, placeStateLabel } from "@/app/campaigns/[campaignId]/PlaceStateChip";
+import { placeStateOf, usePlaceStates } from "@/app/campaigns/[campaignId]/usePlaceStates";
 import { realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
 import { useRealms } from "@/app/campaigns/[campaignId]/useRealms";
 import { groupByRealm, spansRealms } from "@/lib/realms/realm-screen-logic";
@@ -56,6 +59,7 @@ export function MapPanel({
   scene = null,
   inserts = null,
   realmsKey = 0,
+  livingVersion = 0,
 }: {
   campaignId: string;
   locations: CampaignLocation[];
@@ -70,6 +74,9 @@ export function MapPanel({
   inserts?: { speakers: Speaker[]; cast: CastMember[]; messageId: string } | null;
   // Bumped on realms_updated, so the realm groups read their names again.
   realmsKey?: number;
+  // Bumped on places_updated (the living world), so what has happened to
+  // each place is read again.
+  livingVersion?: number;
 }) {
   const current = locations.find((location) => location.isCurrent) ?? null;
   const t = useT();
@@ -132,6 +139,11 @@ export function MapPanel({
   // so an arrival that changes the shown area while it is open does not
   // change which area it files.
   const [filingId, setFilingId] = useState<string | null>(null);
+  // What has happened to each place, as this seat may know it, and the place
+  // whose "What has happened here" dialog is open.
+  const placeStates = usePlaceStates(campaignId, livingVersion);
+  const [statingId, setStatingId] = useState<string | null>(null);
+  const statingPlace = statingId ? (locations.find((location) => location.id === statingId) ?? null) : null;
   const filingPlace = filingId ? (locations.find((location) => location.id === filingId) ?? null) : null;
   const filingParentId = filingPlace ? (tree.parentOf.get(filingPlace.id) ?? null) : null;
 
@@ -228,6 +240,7 @@ export function MapPanel({
           { id: "populate", label: t("Populate"), glyph: "system-party", separated: true, disabled: populating, onSelect: () => void populate(shown.id) },
           { id: "part-of", label: parentOfShown ? t("Part of another place") : t("Part of a bigger place"), glyph: "system-region", onSelect: () => setFilingId(shown.id) },
           ...(severalRealms ? [{ id: "realm", label: t("Move to another realm"), glyph: "system-world", onSelect: () => setMovingId(shown.id) }] : []),
+          ...(placeStates?.canChange ? [{ id: "state", label: t("What has happened here"), glyph: "system-factions", onSelect: () => setStatingId(shown.id) }] : []),
         ]
       : shown?.mapImage
         ? [{ id: "enlarge", label: t("Enlarge the map"), glyph: "ui-zoom", onSelect: () => setEnlarged(true) }]
@@ -262,6 +275,17 @@ export function MapPanel({
         {label}
         {location.isCurrent ? ` ${t("(here)")}` : ""}
         {location.mapImage ? "" : ` · ${t("unmapped")}`}
+        {(() => {
+          const stated = placeStateOf(placeStates, location.id)?.state;
+          if (!stated) return null;
+          const Icon = PLACE_STATE_ICONS[stated.kind];
+          return (
+            <span key={`${stated.kind}:${stated.at}`} className="live-in inline-flex items-center text-amber-300" title={placeStateLabel(t, stated)}>
+              <Icon className="size-3.5" aria-hidden="true" />
+              <span className="sr-only">{placeStateLabel(t, stated)}</span>
+            </span>
+          );
+        })()}
         {!depth && tree.childrenOf.get(location.id)?.length ? (
           <span className="ml-auto shrink-0 rounded-full border border-stone-700 px-1.5 text-[10px] text-stone-500">
             {tp("{n} inside", "{n} inside", { count: tree.descendantsOf(location.id).length, n: tree.descendantsOf(location.id).length })}
@@ -351,6 +375,15 @@ export function MapPanel({
               </button>
             </p>
           ) : null}
+          {(() => {
+            const record = placeStateOf(placeStates, shown.id);
+            return record ? (
+              <div className="mb-1.5" data-testid="place-state">
+                {record.state ? <PlaceStateChip state={record.state} /> : null}
+                <PlaceHistory history={record.history} />
+              </div>
+            ) : null;
+          })()}
           {regenerateError ? <PanelError className="mb-1.5">{regenerateError}</PanelError> : null}
 
           {shown.mapImage ? (
@@ -472,6 +505,22 @@ export function MapPanel({
           onOpenChange={(open) => {
             if (!open) {
               setMovingId(null);
+            }
+          }}
+        />
+      ) : null}
+
+      {statingPlace && placeStates?.canChange ? (
+        <PlaceStateDialog
+          key={statingPlace.id}
+          campaignId={campaignId}
+          place={statingPlace}
+          record={placeStateOf(placeStates, statingPlace.id)}
+          factions={placeStates.factions}
+          open
+          onOpenChange={(open) => {
+            if (!open) {
+              setStatingId(null);
             }
           }}
         />

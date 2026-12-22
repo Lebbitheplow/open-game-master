@@ -54,6 +54,9 @@ import { exitLabel, realmLabel } from "@/app/campaigns/[campaignId]/realmWords";
 import { exitAt, exitMarks, spansRealms } from "@/lib/realms/realm-screen-logic";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { SharedMapNotices, useSharedRecord } from "@/app/workshop/coauthors/SharedRecord";
+import { factionColour, PLACE_STATE_ICONS, placeStateLabel } from "@/app/campaigns/[campaignId]/PlaceStateChip";
+import { usePlaceStates } from "@/app/campaigns/[campaignId]/usePlaceStates";
+import type { DrawnPlaceState } from "@/app/campaigns/[campaignId]/placeStateDraw";
 
 // The overworld region map: seeded terrain canvas (or a picture in its
 // place), known locations as anchors with routes from the connections
@@ -124,6 +127,7 @@ function RegionMap({
   realmsKey = 0,
   regionVersions,
   viewAs,
+  livingVersion = 0,
 }: {
   campaignId: string;
   // "View as a player" (RegionLens.tsx): the map as a player receives it,
@@ -144,6 +148,9 @@ function RegionMap({
   // changes that realm's map (issue 1352), so this seat reads it again.
   realmsKey?: number;
   regionVersions?: Record<string, number>;
+  // Bumped on places_updated (the living world): what has happened to the
+  // places on this map is read again.
+  livingVersion?: number;
 }) {
   const t = useT();
   const tp = useTp();
@@ -286,6 +293,23 @@ function RegionMap({
   }, [campaignId]);
 
   const places = useMemo(() => (data ? regionPlaces(data.locations) : []), [data]);
+  // What has happened to the places of this map, as this seat may know it:
+  // drawn round their dots, and listed in words under the map. A workshop's
+  // map is prep, with nothing happening to it yet.
+  const placeStates = usePlaceStates(campaignId, livingVersion);
+  const drawnStates = useMemo(() => {
+    const out: Record<string, DrawnPlaceState> = {};
+    for (const place of workshop ? [] : (placeStates?.places ?? [])) {
+      if (place.state) {
+        out[place.locationId] = { kind: place.state.kind, colour: factionColour(place.state), secret: !place.state.heard };
+      }
+    }
+    return out;
+  }, [placeStates, workshop]);
+  const placeKey = useMemo(() => {
+    const here = new Set((data?.locations ?? []).map((location) => location.id));
+    return (workshop ? [] : (placeStates?.places ?? [])).flatMap((place) => (place.state && here.has(place.locationId) ? [{ place, state: place.state }] : []));
+  }, [data, placeStates, workshop]);
   // The places nested as the area list shows them, for the "Where is it?"
   // picker, and the place it was opened for (held by id, so a reload under
   // it does not change which place it files).
@@ -354,6 +378,7 @@ function RegionMap({
       focusedLocationId: focused,
       exits,
       chosenExitId: chosenExit,
+      placeStates: drawnStates,
       visible: {
         x: -view.x / view.zoom,
         y: -view.y / view.zoom,
@@ -368,7 +393,7 @@ function RegionMap({
     canvas.dataset.namesHidden = String(names.hidden.length);
     canvas.dataset.places = String(places.length);
     canvas.dataset.view = `${view.x},${view.y},${view.zoom}`;
-  }, [backdropImage, chosenExit, data, exits, focused, genre, held, hovered, pathKind, pending, places.length, view]);
+  }, [backdropImage, chosenExit, data, drawnStates, exits, focused, genre, held, hovered, pathKind, pending, places.length, view]);
 
   useEffect(() => {
     draw();
@@ -899,6 +924,32 @@ function RegionMap({
           </span>
         ) : null}
       </div>
+      {/* What has happened to the places on this map (the living world):
+          the canvas rings each one, and this key says it in words, for a
+          screen reader and for a phone too small to read a ring on. */}
+      {placeKey.length ? (
+        <section className="reveal space-y-1" aria-label={t("What has changed on this map")} data-testid="region-place-states">
+          <h4 className="text-[11px] font-semibold uppercase tracking-wide text-stone-500">{t("What has changed on this map")}</h4>
+          <ul className="flex flex-wrap gap-1.5">
+            {placeKey.map(({ place, state }) => {
+              const Icon = PLACE_STATE_ICONS[state.kind];
+              const colour = factionColour(state);
+              return (
+                <li
+                  key={`${place.locationId}:${state.kind}:${state.at}`}
+                  className="live-in flex min-h-8 items-center gap-1.5 rounded-full border border-stone-700/70 bg-stone-950/50 px-2 py-1 text-xs text-stone-300"
+                  style={colour ? { borderColor: colour } : undefined}
+                >
+                  <Icon className="size-3.5 shrink-0 text-amber-300" aria-hidden="true" />
+                  <span className="font-semibold text-stone-100">{place.name}</span>
+                  <span>{placeStateLabel(t, state)}</span>
+                  {!state.heard ? <span className="text-violet-300">{t("(only you know)")}</span> : null}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
       {focusedPlace && mode === "look" && (steersStory || !workshop) ? (
         <div key={focusedPlace.id} className="reveal flex flex-wrap items-center gap-1.5 text-xs" data-testid="region-place-actions">
           {!workshop ? (
