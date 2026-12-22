@@ -105,6 +105,8 @@
     "app/workshop/world/useWorld.ts#partial": [["key",1,"record_edits keys, ODM's own world: prefix"]],
     "app/workshop/world/SessionProposalsView.tsx#fallback": [["key",2,"a proposal's own fields shown when the GM has not edited them"]],
     "app/workshop/world/SessionProposalsView.tsx#partial": [["key",1,"the reading's own source code (partly)"]],
+    "app/campaigns/[campaignId]/RulesPanel.tsx#whole-single": [["key",1,"the house rules' text as the server last gave it, compared whole to tell whether a bring-in changed it; no record is named by it"]],
+    "app/campaigns/[campaignId]/RulesPanel.tsx#keyed": [["key",1,"a variant rule's switch read by the rule's own key in the settings; no record is named by a person's text"]],
     "app/admin/AdminWorldsPanel.tsx#whole-single": [["key",1,"ids, codes and fixed choices of the workshop's tables, starters, registry and MCP authoring code; no record is named by a person's text"]],
     "app/api/campaigns/[campaignId]/dm/roll-tables/[tableId]/roll/route.ts#whole": [["key",1,"ids, codes and fixed choices of the workshop's tables, starters, registry and MCP authoring code; no record is named by a person's text"]],
     "app/api/starters/route.ts#whole": [["key",1,"ids, codes and fixed choices of the workshop's tables, starters, registry and MCP authoring code; no record is named by a person's text"]],

@@ -437,6 +437,9 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
           versions={versions}
           onHelp={() => setHelpOpen(true)}
           onRulesApplied={() => void load()}
+          // No stream carries a workshop's settings, so the Rules tool hands
+          // back what the server kept and Homebrew reads the same rules.
+          onSettingsChanged={(gameSettings) => setWorkshop((current) => (current ? { ...current, gameSettings } : current))}
           onHomebrewChanged={() => void loadHomebrew()}
           onPregensChanged={() => void loadPregens()}
           onThemesChanged={() => void load()}

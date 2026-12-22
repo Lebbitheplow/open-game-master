@@ -12,7 +12,9 @@
 //
 // Issue 1543, first: the strip of tools over an open tool shows every tool
 // (Rules, Plugin and Share sat past its right edge, on a strip that scrolls
-// sideways with no scrollbar).
+// sideways with no scrollbar), and a variant rule's switch shows its new
+// state where it was pressed, keeps the one pressed before it, and goes back
+// with the server's reason when the change is refused.
 import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
 
 const TOOLS = ["world", "storyboard", "party", "maps", "region", "encounters", "cast", "factions", "bestiary", "homebrew", "lore", "tables", "themes", "rules", "plugin", "share"];
@@ -56,6 +58,36 @@ export default {
       check(hidden.length === 0, `no tool sits past the strip's edge (${hidden.join(", ")})`);
     }
     await t.shot("tool-strip");
+
+    // ---- issue 1543: a variant rule's switch answers where it is pressed ----
+    await t.open(`/workshop/${id}?system=rules`);
+    const rule = (name) => page.getByRole("switch", { name, exact: true }).locator("visible=true").first();
+    const isOn = async (name) => (await rule(name).getAttribute("aria-checked")) === "true";
+    await eventually(() => rule("Flanking").isVisible(), { timeoutMs: 30_000, label: "the variant rules" });
+    check(!(await isOn("Flanking")) && !(await isOn("Encumbrance")), "a new workshop starts with both rules off");
+    await t.tap(rule("Flanking"));
+    await eventually(() => isOn("Flanking"), { timeoutMs: 5_000, label: "Flanking switched on where it was pressed" });
+    await t.tap(rule("Encumbrance"));
+    await eventually(() => isOn("Encumbrance"), { timeoutMs: 5_000, label: "Encumbrance switched on where it was pressed" });
+    // The second change carried the first: both are kept, not only the last.
+    await eventually(async () => {
+      const kept = (await (await api.get(`${base}/api/workshops/${id}`)).json()).workshop?.gameSettings?.variantRules;
+      return Boolean(kept?.flanking && kept?.encumbrance);
+    }, { timeoutMs: 10_000, label: "both rules kept by the server" });
+    check(await isOn("Flanking"), "Flanking is still on after the second rule");
+    // A refused change goes back, and says why in the server's words.
+    const settingsRoute = /\/api\/campaigns\/[^/]+\/settings$/;
+    await page.route(settingsRoute, (route) =>
+      route.request().method() === "PATCH"
+        ? route.fulfill({ status: 400, contentType: "application/json", body: JSON.stringify({ error: "The check refused that rule." }) })
+        : route.continue(),
+    );
+    await t.tap(rule("Flanking"));
+    const refused = page.getByRole("alert").filter({ hasText: "The check refused that rule." }).locator("visible=true").first();
+    await eventually(() => refused.isVisible(), { timeoutMs: 10_000, label: "the refusal, said as an alert" });
+    await eventually(() => isOn("Flanking"), { timeoutMs: 5_000, label: "the refused switch back on" });
+    await page.unroute(settingsRoute);
+    await t.shot("variant-rules");
 
     // ---- the empty wiki ----
     await t.open(`/workshop/${id}?system=world`);
