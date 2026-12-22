@@ -440,6 +440,73 @@ for (const table of TABLES) {
     assert.ok(spare >= 1_500, `with the notes the call is ${noted.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
   });
 }
+// Morale in the game state (issue 1501, step 1): the same busiest table, in a
+// fight where every enemy has broken, which is the most the rule ever says:
+// one word on each enemy's line and the one line that tells the GM the fight
+// is over to end. A fight where nobody breaks is the plain table: it carries
+// neither, so the rule costs it nothing.
+{
+  const window = windowFlag(48_000);
+  process.env.OPENAI_COMPAT_CONTEXT = String(window);
+  const { listEnemies, setEnemyBroken } = await import("../src/lib/db/encounters.ts");
+  const { ALL_BROKEN_LINE } = await import("../src/lib/dm/morale-logic.ts");
+  const busiest = TABLES.find((table) => table.id === "fight-four-heroes");
+  const WORD = " | broken";
+  const inJson = (text) => JSON.stringify(text).slice(1, -1);
+  const measure = async (broken) => {
+    const tableWorld = await openWorld({ gameSettings: { ttsEnabled: false, ...everythingOn({ gameSettings: {} }).gameSettings } });
+    const heroes = busiest.party.map((hero, index) => tableWorld.addHero({ name: `Hero ${index + 1}`, ...hero }));
+    model.pointAt(tableWorld);
+    await tableWorld.beginFight(busiest.fight, { heroFaces: { [heroes[0].id]: 20 } });
+    const fielded = listEnemies(tableWorld.encounter().id);
+    if (broken) {
+      // As the damage code marks them (src/lib/dm/morale.ts).
+      for (const enemy of fielded) {
+        setEnemyBroken(enemy.id, true);
+      }
+    }
+    model.script([reply({ text: "The moment holds. What do you do?" })]);
+    await model.turn(tableWorld, busiest.line, heroes[0].id, heroes[0].userId);
+    const first = model.requests.find((body) => Array.isArray(body.tools));
+    const turn = getDmTurn(getLatestDmTurnId(tableWorld.campaignId));
+    const sent = first ? JSON.stringify(first.messages) : "";
+    const measured = {
+      profile: turn?.contextTrace?.profile?.name,
+      error: String(turn?.error ?? "").slice(0, 200),
+      need: first ? requestTokens(first.messages, first.tools) : null,
+      offered: first ? names(first.tools) : [],
+      enemies: fielded.length,
+      words: sent.split(inJson(WORD)).length - 1,
+      carriesLine: sent.includes(inJson(ALL_BROKEN_LINE)),
+      // The same call with the rule's words taken out, read off one table
+      // (two tables' fights differ by chance: the prepared-fight-notes row).
+      needWithout: first ? requestTokens(JSON.parse(sent.split(inJson(ALL_BROKEN_LINE)).join("").split(inJson(WORD)).join("")), first.tools) : null,
+    };
+    tableWorld.close();
+    return measured;
+  };
+  const plain = await measure(false);
+  const routed = await measure(true);
+  const added = routed.need === null || routed.needWithout === null ? null : routed.need - routed.needWithout;
+  const said = estimateTokens(ALL_BROKEN_LINE) + routed.enemies * estimateTokens(WORD);
+  const spare = routed.need === null ? null : window - REPLY_FLOOR - routed.need;
+  budgetLines.push(
+    `48K trimmed, four heroes in a fight where all ${routed.enemies} enemies have broken: call ${routed.need} tokens (${plain.need} with nobody broken, ${added} added; the words themselves are ${said}), ${spare} spare of ${window - REPLY_FLOOR}`,
+  );
+  budgetRows += 1;
+  await budgetRow("budget:lean-48k:engine-morale", () => {
+    assert.equal(plain.profile, "lean", `a ${window} window plays on the trimmed profile: ${plain.error}`);
+    assert.equal(routed.profile, "lean", `a ${window} window plays on the trimmed profile: ${routed.error}`);
+    assert.ok(plain.need !== null && routed.need !== null, `a turn was refused for room: ${plain.error} ${routed.error}`);
+    assert.equal(plain.words, 0, "a fight where nobody broke says nothing of morale");
+    assert.equal(plain.carriesLine, false, "a fight where nobody broke says nothing of morale");
+    assert.equal(routed.words, routed.enemies, "each broken enemy's line carries the one word");
+    assert.equal(routed.carriesLine, true, "with every enemy broken the state tells the GM to end the fight");
+    assert.deepEqual(routed.offered, plain.offered, "morale cost the call a tool");
+    assert.ok(added <= said + 16, `morale added ${added} tokens to the call; its words are ${said}`);
+    assert.ok(spare >= 1_500, `with every enemy broken the call is ${routed.need} tokens: ${spare} spare of the ${window - REPLY_FLOOR} a ${window} window leaves`);
+  });
+}
 model.close();
 process.env.OPENAI_COMPAT_CONTEXT = "16384";
 

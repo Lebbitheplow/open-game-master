@@ -463,6 +463,8 @@ const LATER_SAVES = {
   stay_on: "{ability} save to stay on {source}",
   fortitude: "Undead Fortitude ({ability} save)",
   swallowed: "holding down what it swallowed ({ability} save)",
+  // A creature's nerve, tested when its side is losing (src/lib/dm/morale.ts).
+  morale: "holding its nerve ({ability} save)",
   death: "death save",
 } as const;
 

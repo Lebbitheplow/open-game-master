@@ -79,7 +79,11 @@ export function intentSentence(intent: TokenIntent, actorName: string, targetNam
     : intent.source === "likely"
       ? "{name} will likely {attack}"
       : "{name} plans to {attack}";
-  return t(key, { name: actorName, attack: intent.verb, who: targetName ?? "" });
+  // The engine's own guess that a creature runs (src/lib/dm/intent.ts: its
+  // nerve broke) is the one likely intent that is a move, and its verb is
+  // the engine's word, not a stat block's: said in the reader's language.
+  const verb = intent.source === "likely" && intent.verbKind === "move" ? t("Flee") : intent.verb;
+  return t(key, { name: actorName, attack: verb, who: targetName ?? "" });
 }
 
 export type ArcScale = { x: number; y: number; size: number; tone: string; delay: number };

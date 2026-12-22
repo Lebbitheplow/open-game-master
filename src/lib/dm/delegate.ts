@@ -8,6 +8,7 @@ import {
 } from "@/lib/db/encounters";
 import { approachTurn, runAway } from "@/lib/dm/enemy-flight";
 import { fleeHold, holdsCalm } from "@/lib/dm/flee-logic";
+import { brokenTurn } from "@/lib/dm/morale-turn";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { getTokenByRef } from "@/lib/db/battle-maps";
 import type { BattleToken } from "@/lib/battlemap/types";
@@ -227,6 +228,13 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
         if (fleeHold(fresh.conditions)) {
           const everyone = listSheets(campaign.id);
           notes.push(runAway(campaign, turn, fresh, everyone, new Map(everyone.map((sheet) => [sheet.id, sheet])), fleeHold(fresh.conditions) ?? "fleeing"));
+          continue;
+        }
+        // Nor is a broken nerve (issue 1501, morale-turn.ts): it gets away or yields.
+        const table = listSheets(campaign.id);
+        const broke = brokenTurn(campaign, turn, fresh, table, new Map(table.map((sheet) => [sheet.id, sheet])));
+        if (broke) {
+          notes.push(broke);
           continue;
         }
         if (holdsCalm(fresh.conditions)) {

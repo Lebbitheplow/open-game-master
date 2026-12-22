@@ -77,6 +77,19 @@ function escapeSquare(enemy: EncounterEnemy, source: XY, extraTiles: number): XY
   return farthestFrom(token, source, squares);
 }
 
+// Whether a creature that would run is cornered: on the board, with someone
+// to run from and movement to spend, and no square within a Dash farther
+// from them than where it stands. What runAway reads before it Dashes, for a
+// caller that plays the cornered creature its own way (morale-turn.ts).
+export function nowhereToRun(campaignId: string, enemy: EncounterEnemy): boolean {
+  const encounter = getActiveEncounter(campaignId);
+  const map = encounter ? getBattleMapForEncounter(encounter.id) : null;
+  const token = map ? getTokenByRef(map.id, enemy.id) : null;
+  const source = map && token ? runFrom(campaignId, enemy, map.id, token) : null;
+  const speed = encounter && token ? enemyMoveBudget(encounter, enemy, token).speedTiles : 0;
+  return Boolean(map && token && source && speed > 0 && !escapeSquare(enemy, source, speed));
+}
+
 function outcome(result: Record<string, unknown>): string {
   return typeof result.error === "string" ? result.error : "";
 }

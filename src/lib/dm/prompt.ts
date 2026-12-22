@@ -109,6 +109,7 @@ import { owedFeatureLines } from "@/lib/dm/owed-feature-lines";
 import { dmSystemText, encounterRulesText, tracksAmmunition, type RuleContext } from "@/lib/dm/prompt-rules";
 import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
+import { ALL_BROKEN_LINE } from "@/lib/dm/morale-logic";
 import { rollerName } from "@/lib/roll-labels";
 import { tableHazards } from "@/lib/srd/table-hazards";
 import { tableWorkLine } from "@/lib/dm/recipe-craft";
@@ -265,7 +266,11 @@ export type DmEncounterState = {
     disguise?: string;
     // The phase its block is in, by the author's name (phase-logic.ts).
     phase?: string;
+    // Its nerve broke (issue 1501, src/lib/dm/morale.ts): it runs or yields.
+    broken?: true;
   }>;
+  // Every enemy still standing has broken: the GM is told to end the fight.
+  allBroken?: true;
   // Combatants fighting on the side their kind does not (issue 503): a
   // character turned against the party, a creature the party dominates.
   sides?: Array<{ id: string; name: string; kind: "sheet" | "enemy"; side: "party" | "foe" }>;
@@ -1397,6 +1402,11 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
       if (enemy.phase) {
         parts.push(`phase: ${enemy.phase}`);
       }
+      // One word, and only for a creature that broke: what it means was said
+      // in the result of the blow that broke it (morale-logic.ts moraleReport).
+      if (enemy.broken) {
+        parts.push("broken");
+      }
       if (enemy.disguise) {
         parts.push(enemy.disguise);
         disguised = true;
@@ -1412,6 +1422,9 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     const roster = fightRosterLine(encounter.enemies);
     if (roster) {
       lines.push(roster);
+    }
+    if (encounter.allBroken) {
+      lines.push(ALL_BROKEN_LINE);
     }
     if (encounter.sides?.length) {
       lines.push(

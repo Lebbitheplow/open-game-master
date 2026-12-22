@@ -472,6 +472,7 @@ export function handleAoeDamage(
       spell: args.spell,
       targetIds: pcTargets.map((sheet) => sheet.id),
       sent: { save: args.saveAbility, dc: args.dc, damage: typeof args.damage === "string" ? args.damage : undefined },
+      turn,
     });
     if ("error" in prepared) {
       return prepared;

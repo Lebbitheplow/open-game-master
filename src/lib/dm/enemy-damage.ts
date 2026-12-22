@@ -72,6 +72,7 @@ import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
+import { moraleAfterBlow } from "@/lib/dm/morale";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -775,6 +776,15 @@ export function applyEnemyDamage(
       publishBattleMapUpdate(campaign.id);
     }
     Object.assign(base, options?.holdVictory ? {} : autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
+  }
+  // The blow may test the nerve of those still standing (issue 1501,
+  // morale.ts): the leader down, half the side down, or the last one badly
+  // hurt. Last of all, so its saves are rolled after every die the blow
+  // itself throws, and not for a fight the blow has ended.
+  const morale = base.encounterOver ? null : moraleAfterBlow(campaign, turn, encounter, enemy);
+  if (morale) {
+    base.morale = morale;
+    publishEncounter(campaign.id);
   }
   return base;
 }

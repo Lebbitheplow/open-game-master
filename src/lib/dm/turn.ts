@@ -310,6 +310,7 @@ import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
 import { currentPhase } from "@/lib/bestiary/phase-logic";
+import { everyFoeBroken } from "@/lib/dm/morale";
 import { settleRegionalMarks } from "@/lib/dm/regional-marks";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
@@ -691,7 +692,11 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       // Only once its block has switched (phase-logic.ts): a fight without
       // phases costs the prompt nothing.
       ...(currentPhase(enemy.stats) ? { phase: currentPhase(enemy.stats)!.name } : {}),
+      // Only once its nerve has broken (morale.ts): a fight where nobody
+      // breaks costs the prompt nothing.
+      ...(enemy.broken && enemy.status === "alive" ? { broken: true as const } : {}),
     })),
+    ...(everyFoeBroken(encounter) ? { allBroken: true as const } : {}),
     ...sidesForState(encounter),
     map: buildMapText(encounter.id, sheets),
   };
