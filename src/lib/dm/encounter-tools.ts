@@ -120,6 +120,7 @@ import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
+import { playStandInSpecial } from "@/lib/dm/enemy-special";
 import { characterCallUnasked, playerEndsTurnInWords, sentMeanwhile } from "@/lib/dm/player-word";
 import {
   applyExtraEncounterCall,
@@ -2462,6 +2463,17 @@ function playSkippedEnemyNow(
           };
         }),
       );
+  // Its breath, or another limited action of its block, when one is ready
+  // and worth the turn (src/lib/dm/enemy-special.ts): before this the turn
+  // the server played only ever swung an attack, so a dragon the storyteller
+  // skipped never breathed. Not for a creature lashing out in Confusion or
+  // under a Dominate spell's order, which says whom it attacks.
+  const special = forced ? null : playStandInSpecial(campaign, turn, enemy.id, ranked, name, sheets, sheetsById);
+  if (special) {
+    // The recharge it spent shows on the GM's Hand and the tracker at once.
+    publishEncounter(campaign.id);
+    return [...lines, ...special];
+  }
   // A target it cannot attack (Sanctuary turned it away, it is charmed by
   // them, they are on another plane) sends it to the next: SRD 5.1, it
   // "must choose a new target". Bounded by the foes there are.
