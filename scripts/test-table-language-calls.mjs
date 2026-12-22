@@ -297,7 +297,6 @@ const CLASSIFIED = {
   "src/lib/dm/overworld-describe.ts": { prose: 1, machine: 0 },
   "src/lib/dm/recap.ts": { prose: 1, machine: 0 },
   // The Discord session recap: the players read it in their channel.
-  "src/lib/discord/session-recap.ts": { prose: 1, machine: 0 },
   // The session recap (its parts, the party's recap and each player's own),
   // read by the table in its own language.
   "src/lib/dm/session-recap.ts": { prose: 1, machine: 0 },
