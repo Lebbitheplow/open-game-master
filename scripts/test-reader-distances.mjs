@@ -82,6 +82,28 @@ test("no French, German or Spanish line with a distance still says feet: a figur
   }
 });
 
+test("every workshop number field that holds feet is read in the reader's unit: its label names feet, so it carries `distance`", () => {
+  // A field added without it shows a French reader "Taille en mètres: 15"
+  // for a 15 ft area, the label translated and the figure not.
+  const roots = ["../src/app/workshop", "../src/app/campaigns/[campaignId]"];
+  const files = roots.flatMap((root) => fs.readdirSync(new URL(root, import.meta.url), { recursive: true }).filter((name) => String(name).endsWith(".tsx")).map((name) => new URL(`${root}/${name}`, import.meta.url)));
+  const feetLabel = /label=\{t\("(?:[^"]*\((?:ft|feet)\)|[^"]* in feet[^"]*|Feet)"/;
+  const missing = [];
+  let seen = 0;
+  for (const file of files) {
+    const source = fs.readFileSync(file, "utf8");
+    for (const match of source.matchAll(/<(NumberField|NumberStepper|OptionalStepper|EffectStepper)\b/g)) {
+      const end = source.indexOf("/>", match.index);
+      const element = source.slice(match.index, end < 0 ? match.index + 600 : end);
+      if (!feetLabel.test(element)) continue;
+      seen += 1;
+      if (!/\bdistance\b/.test(element.replace(feetLabel, ""))) missing.push(`${String(file).split("/src/")[1]}: ${feetLabel.exec(element)[0]}`);
+    }
+  }
+  assert.ok(seen >= 12, `the scan found only ${seen} feet fields: its pattern no longer matches the editors`);
+  assert.deepEqual(missing, []);
+});
+
 test("the board's ruler and the Hand's area words read in the reader's unit", () => {
   const fr = (key, vars) => translate("fr", key, vars);
   assert.equal(spellTargetWords({ area: { blast: { self: true, shape: "sphere", feet: 20 } } }, fr), "6 m autour de toi");

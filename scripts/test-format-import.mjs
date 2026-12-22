@@ -123,7 +123,7 @@ await test("A 5etools copy is resolved inside the file, its changes applied in o
 
 const mire = await readImportFile("Ada Fenwick; Tales of the Mire.json", fixture("fivetools-mire.json"), noPause);
 
-await test("A 5etools file credits its sources (authors, who converted it, version, address, release) and says what kinds it holds that the workshop does not take.", () => {
+await test("A 5etools file credits its sources (authors, who converted it, version, address, release) and says what kinds it holds that the workshop does not take.", async () => {
   assert.equal(mire.format, "5etools");
   assert.equal(mire.title, "Tales of the Mire");
   assert.deepEqual(mire.credits[0], {
@@ -135,7 +135,10 @@ await test("A 5etools file credits its sources (authors, who converted it, versi
     url: "https://example.com/tales-of-the-mire",
     released: "2024-03-01",
   });
-  assert.ok(mire.notes.some((note) => /1 gods/.test(note)));
+  // One of a kind is said as one, several as several.
+  assert.ok(mire.notes.some((note) => /^It also holds 1 god, which/.test(note)), mire.notes.join(" | "));
+  const several = await readImportFile("many.json", JSON.stringify({ ...JSON.parse(fixture("fivetools-mire.json")), deity: [{ name: "A" }, { name: "B" }], status: [{ name: "C" }], vehicle: [{ name: "D" }] }), noPause);
+  assert.ok(several.notes.some((note) => /holds 2 gods,/.test(note)) && several.notes.some((note) => /holds 1 status,/.test(note)) && several.notes.some((note) => /holds 1 vehicle,/.test(note)), several.notes.join(" | "));
   const kinds = mire.entries.reduce((count, entry) => ({ ...count, [entry.kind]: (count[entry.kind] ?? 0) + 1 }), {});
   assert.deepEqual(kinds, { monster: 5, spell: 2, item: 4, feat: 2, background: 1, race: 2, class: 1, archetype: 2, table: 1, option_pool: 3 });
 });

@@ -122,10 +122,14 @@ export function ChoiceOptionList({
                 setDragging(null);
                 setOver(null);
               }}
-              className={cn("live-in flex items-start gap-1 rounded-lg transition-shadow", dragging === index && "opacity-60", over === index && dragging !== index && "ring-1 ring-amber-400/60")}
+              // At phone width an open row's fields take the whole line and
+              // its move and delete buttons drop under them: beside it they
+              // took a third of the screen for the row's whole height, and an
+              // action's builder was left 186px to work in.
+              className={cn("group/row live-in flex items-start gap-1 rounded-lg transition-shadow max-sm:has-[[aria-expanded=true]]:flex-wrap max-sm:has-[[aria-expanded=true]]:justify-end", dragging === index && "opacity-60", over === index && dragging !== index && "ring-1 ring-amber-400/60")}
               {...rowAttr(String(option.id ?? ""))}
             >
-              <div className="min-w-0 grow">
+              <div className="min-w-0 grow max-sm:group-has-[[aria-expanded=true]]/row:basis-full">
                 <MechGroup title={optionName} summary={summary(option)} open={fresh === option.id}>
                   {renderFields(option, (next) => putOptions(options.map((entry, at) => (at === index ? next : entry))))}
                 </MechGroup>

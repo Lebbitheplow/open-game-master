@@ -256,6 +256,14 @@ export function ClockForm({
             if (typeof data.attachId === "string") setAttachId(data.attachId);
             if (typeof data.fills === "string") setFills(data.fills);
             if (data.pace === "day" || data.pace === "week" || data.pace === "manual") setPace(data.pace);
+            // The place it changed then, or that it changed none: a version
+            // kept before versions held it leaves the form's as it is.
+            if ("placeEffect" in data) {
+              const effect = (data.placeEffect ?? null) as { place?: unknown; state?: unknown; faction?: unknown } | null;
+              setPlaceName(typeof effect?.place === "string" ? effect.place : "");
+              setPlaceState((PLACE_STATES as readonly string[]).includes(String(effect?.state)) ? (effect?.state as PlaceStateKind) : "held");
+              setPlaceFaction(typeof effect?.faction === "string" ? effect.faction : "");
+            }
           }}
         />
       ) : null}

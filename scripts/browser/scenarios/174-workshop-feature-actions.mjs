@@ -75,6 +75,14 @@ const scenario = {
       await t.tap(cold);
       await eventually(async () => /Deals 2d6 cold damage/.test(await preview.innerText()), { timeoutMs: 10_000, label: "the preview follows the type" });
       check(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "the block does not push the page sideways");
+      // The open action has most of the list to work in (its buttons sit
+      // beside it on a wide screen, under it on a phone): at phone
+      // width its move and delete buttons sat beside it and left it 186px.
+      const room = await block.locator("[data-action-list]").evaluate((list) => {
+        const fields = list.querySelector("[data-action-fields]");
+        return { list: Math.round(list.getBoundingClientRect().width), fields: Math.round(fields?.getBoundingClientRect().width ?? 0) };
+      });
+      check(room.fields >= room.list * 0.7, `the open action has most of the list to work in (${room.fields} of ${room.list} px)`);
       await untilStill(page);
       await themed(t, "[data-feature-actions]", "action-builder");
       // A second action, a strike with the weapon in hand.

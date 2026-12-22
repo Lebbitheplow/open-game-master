@@ -220,7 +220,7 @@ export function ActionStepFields({ step, put, remove, slotCost, hasSave, wielded
         {kind === "move" ? (
           <>
             <SelectField label={t("Moves the target")} value={step.direction === "pull" ? "pull" : "push"} options={[{ value: "push", label: t("Away from its user (a push)") }, { value: "pull", label: t("Toward its user (a pull)") }]} onChange={(direction) => field("direction", direction)} />
-            <NumberField label={t("Feet")} value={Number(step.feet ?? 10)} min={5} max={ACTION_LIMITS.moveFeet} step={5} onChange={(feet) => field("feet", feet === "" ? 10 : feet)} />
+            <NumberField distance label={t("{name} in feet", { name: t("Distance") })} value={Number(step.feet ?? 10)} min={5} max={ACTION_LIMITS.moveFeet} step={5} onChange={(feet) => field("feet", feet === "" ? 10 : feet)} />
           </>
         ) : null}
         {kind === "summon" ? (

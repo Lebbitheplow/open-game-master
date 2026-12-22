@@ -591,14 +591,20 @@ export function HomebrewPanel({
                   <button type="button" disabled={busy} onClick={() => void restore(entry)} className={cn(ui.btnSmall, "motion-press")}>
                     {t("Bring back")}
                   </button>
-                  <button
-                    type="button"
-                    disabled={busy}
-                    onClick={() => void purge(entry)}
-                    className={cn(ui.btnSmall, "motion-press hover:border-red-500/50 hover:text-red-300")}
-                  >
-                    {t("Delete for good")}
-                  </button>
+                  {share?.access === "coauthor" ? (
+                    // The server refuses a co-author's purge (the shelf is
+                    // the owner's own), so the row says who can instead.
+                    <span className="text-[11px] text-stone-500">{t("Only the workshop's owner can delete it for good")}</span>
+                  ) : (
+                    <button
+                      type="button"
+                      disabled={busy}
+                      onClick={() => void purge(entry)}
+                      className={cn(ui.btnSmall, "motion-press hover:border-red-500/50 hover:text-red-300")}
+                    >
+                      {t("Delete for good")}
+                    </button>
+                  )}
                 </li>
               ))}
             </ul>

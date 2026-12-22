@@ -27,7 +27,7 @@
 import { getCampaignById } from "@/lib/db/campaigns";
 import { getLoreEntry, listLoreEntries } from "@/lib/db/lore";
 import { worldView } from "@/lib/db/world-forge";
-import { isPublishedGearName, listHomebrew } from "@/lib/db/homebrew";
+import { getHomebrew, isPublishedGearName, listHomebrew } from "@/lib/db/homebrew";
 import { getNpcByName } from "@/lib/db/npcs";
 import { listRollTables } from "@/lib/db/roll-tables";
 import { resolveMonster } from "@/lib/bestiary";
@@ -172,6 +172,18 @@ function answers(kind: DraftKind | ((args: Args) => DraftKind), updating: (args:
 
 const HOMEBREW_KINDS = ["spell", "item", "feat"] as const;
 
+// An update names its entry by id alone, and the shelf's route saves
+// whatever kind that id holds: a creature's id sent as a spell would write
+// spell fields over its stat block, past the bestiary's check, and answer
+// "spell saved". So the id must be an entry of the kind the call names.
+function kindMismatch(grant: ConnectionGrant, args: Args, workshopId: string): string | null {
+  if (typeof args.id !== "string") return null;
+  const held = getHomebrew(shelfOwnerFor(workshopId, grant.userId), args.id);
+  if (!held || held.kind === args.kind) return null;
+  const say = held.kind === "monster" ? "a creature: update it with odm_draft_monster (monsterId)" : `a ${held.kind}, not a ${String(args.kind)}: this tool updates spells, items and feats, each as its own kind`;
+  return JSON.stringify({ error: `That id is ${say}. Read the shelf again with odm_workshop_drafts.`, retry: true, saved: null });
+}
+
 export const AUTHORING_TOOLS: WorkbenchTool[] = [
   {
     name: "odm_workshop_drafts",
@@ -245,7 +257,8 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     method: (a) => (a.id ? "PATCH" : "POST"),
     guard: guardedUpdate(
       (a) => (typeof a.id === "string" ? { kind: "homebrew", recordId: a.id } : null),
-      (grant, a, workshopId) => (a.kind === "spell" ? spellCatalogProblem(a.data, SPELL_SCHOOLS, spellClasses(shelfOwnerFor(workshopId, grant.userId))) : null),
+      (grant, a, workshopId) =>
+        kindMismatch(grant, a, workshopId) ?? (a.kind === "spell" ? spellCatalogProblem(a.data, SPELL_SCHOOLS, spellClasses(shelfOwnerFor(workshopId, grant.userId))) : null),
     ),
     check: (a) =>
       (HOMEBREW_KINDS as readonly string[]).includes(String(a.kind))

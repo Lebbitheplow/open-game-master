@@ -114,6 +114,28 @@ try {
     assert.equal(calls.length, before, "no route was reached");
   });
 
+  await test("a connection that may only read and play cannot draft, even naming a tool it was never offered", async () => {
+    const player = createConnectionGrant({ userId: gm.id, name: "player agent", scopes: ["read", "play", "characters"] }).grant;
+    const offered = workbenchTools(player).map((tool) => tool.name);
+    const before = calls.length;
+    const rows = getDatabase().prepare(`SELECT COUNT(*) AS n FROM homebrew_entries`).get().n;
+    const attempts = {
+      odm_draft_monster: { draft: { name: "Sneak", ac: 10, maxHp: 5, cr: 0 } },
+      odm_draft_homebrew: { kind: "feat", name: "Sneak", data: { desc: "x" } },
+      odm_draft_roll_table: { name: "Sneak", rows: "1. x" },
+      odm_draft_lore: { title: "Sneak", body: "x" },
+      odm_draft_world_entry: { name: "Sneak" },
+    };
+    for (const [name, args] of Object.entries(attempts)) {
+      assert.ok(!offered.includes(name), `${name} is offered without the campaigns scope`);
+      const out = await run(name, { workshopId: workshop.id, ...args }, player);
+      assert.equal(out.isError, true, `${name}: ${out.text}`);
+      assert.match(out.text, /Unknown tool/);
+    }
+    assert.equal(calls.length, before, "no route was reached");
+    assert.equal(getDatabase().prepare(`SELECT COUNT(*) AS n FROM homebrew_entries`).get().n, rows, "something was saved");
+  });
+
   let spellId = "";
   await test("a spell is saved through the homebrew route, marked as an AI draft", async () => {
     const out = await run("odm_draft_homebrew", { workshopId: workshop.id, kind: "spell", name: "Brine Lash", data: { desc: "A whip of seawater.", level: 1, school: "evocation", classes: ["wizard"] } });
@@ -167,6 +189,23 @@ try {
     assert.equal(bad.isError, true);
     assert.equal(bad.json.retry, true);
     assert.match(bad.json.error, /not a dice expression/);
+  });
+
+  await test("an update's id must be an entry of the kind named: a creature is never rewritten as a spell, past the bestiary's check", async () => {
+    const beast = await run("odm_draft_monster", { workshopId: workshop.id, draft: { name: "Reef Stalker", ac: 14, maxHp: 30, cr: 2, attacks: [{ name: "Claw", toHit: 5, damage: "1d8+3", type: "slashing" }] } });
+    assert.equal(beast.isError, false, beast.text);
+    const stored = JSON.stringify(getHomebrew(gm.id, beast.json.saved.id).data);
+    const before = calls.length;
+    const asSpell = await run("odm_draft_homebrew", { workshopId: workshop.id, kind: "spell", id: beast.json.saved.id, name: "Reef Stalker", data: { desc: "x", level: 1, school: "evocation", classes: ["wizard"], draft: { name: "Reef Stalker", attacks: [{ name: "Claw", damage: "banana" }] } } });
+    assert.equal(asSpell.isError, true, asSpell.text);
+    assert.equal(asSpell.json.retry, true);
+    assert.match(asSpell.json.error, /a creature: update it with odm_draft_monster/);
+    const asItem = await run("odm_draft_homebrew", { workshopId: workshop.id, kind: "item", id: spellId, name: "Brine Lash", data: { desc: "x", itemKind: "gear" } });
+    assert.equal(asItem.isError, true, asItem.text);
+    assert.match(asItem.json.error, /a spell, not a item|a spell, not an item/);
+    assert.equal(calls.length, before, "neither reached a route");
+    assert.equal(JSON.stringify(getHomebrew(gm.id, beast.json.saved.id).data), stored, "the creature's stat block was written over");
+    assert.equal(getHomebrew(gm.id, spellId).kind, "spell");
   });
 
   await test("a roll table is checked for loops and marked", async () => {
@@ -415,6 +454,30 @@ try {
     assert.equal(staleTable.isError, true, staleTable.text);
     assert.equal(staleTable.json.retry, true);
     assert.equal(getRollTable(tableId).entries.length, 3, "the owner's rows stand");
+
+    // A co-author's connection reaches the shared workshop alone: not the
+    // owner's other workshops, to read or to write.
+    const beforeOther = calls.length;
+    for (const [name, args] of [["odm_workshop_drafts", { what: "spells" }], ["odm_workshop_drafts", { what: "world" }], ["odm_draft_lore", { title: "x", body: "y" }], ["odm_draft_homebrew", { kind: "spell", id, base: fresh.savedAt, name: "Tide Call", data: { desc: "From the wrong door." } }]]) {
+      const elsewhere = await run(name, { workshopId: workshop.id, ...args }, coGrant);
+      assert.equal(elsewhere.isError, true, `${name}: ${elsewhere.text}`);
+      assert.equal(elsewhere.json.refused, "rules");
+    }
+    assert.equal(calls.length, beforeOther, "a co-author's call reached a route of a workshop they do not co-author");
+
+    // An invite not yet answered grants nothing, and a co-author the owner
+    // removed loses the workshop at once, on the connection they already had.
+    const invitee = createUser("author-invitee", "x");
+    assert.ok(!("error" in inviteCoauthor(sharedPrep.id, gm.id, "author-invitee")));
+    const waiting = createConnectionGrant({ userId: invitee.id, name: "waiting agent", scopes: ["read", "campaigns"] }).grant;
+    assert.equal((await run("odm_workshop_drafts", { workshopId: sharedPrep.id, what: "spells" }, waiting)).json.refused, "rules");
+    const { removeCoauthor } = await import("../src/lib/db/workshop-coauthors.ts");
+    assert.ok(removeCoauthor(sharedPrep.id, coauthor.id));
+    const afterRemoval = await run("odm_draft_homebrew", { workshopId: sharedPrep.id, kind: "spell", id, base: fresh.savedAt, name: "Tide Call", data: { desc: "After I was removed." } }, coGrant);
+    assert.equal(afterRemoval.isError, true, afterRemoval.text);
+    assert.equal(afterRemoval.json.refused, "rules");
+    assert.equal((await run("odm_workshop_drafts", { workshopId: sharedPrep.id, what: "spells" }, coGrant)).json.refused, "rules");
+    assert.equal(getHomebrew(gm.id, id).data.desc, "Both our words.");
 
     // Someone who neither owns nor co-authors it is still refused.
     const strangerGrant = createConnectionGrant({ userId: stranger.id, name: "their agent", scopes: ["read", "campaigns"] }).grant;

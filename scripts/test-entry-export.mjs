@@ -24,6 +24,7 @@ const { tagRolls } = await import("../src/lib/entry-export/fivetools-export-logi
 const { toYaml } = await import("../src/lib/entry-export/yaml-write-logic.ts");
 const { crc32 } = await import("../src/lib/entry-export/zip-write-logic.ts");
 const { exportEntriesOf, entryStatus } = await import("../src/lib/entry-export/shelf-entries-logic.ts");
+const { statBlockOf } = await import("../src/lib/book/book-statblock-logic.ts");
 const { draftToData } = await import("../src/lib/bestiary/monster-draft.ts");
 
 let passed = 0;
@@ -437,6 +438,44 @@ test("The shelf as the dialog lists it: creatures rebuilt from their stored bloc
   assert.equal(entryStatus(listed[1], "5etools").state, "refused");
   assert.equal(entryStatus(listed[2], "fantasy-statblocks").state, "elsewhere");
   assert.deepEqual(entryStatus(listed[3], "foundry"), { state: "ready", ai: true, srd: false });
+});
+
+test("A boss's phases and regional effects leave in every format, as traits in words, and are in the block a card prints.", () => {
+  const boss = checkMonsterDraft({
+    name: "Ember Wyrm",
+    ac: 17,
+    maxHp: 200,
+    dexMod: 0,
+    saveMods: {},
+    speed: "40",
+    cr: 10,
+    attacks: [{ name: "Claw", toHit: 8, damage: "2d8+4", type: "slashing" }],
+    phases: [
+      { name: "Molten Fury", at: 50, ac: 19, attacks: [{ name: "Lava Spit", toHit: 8, damage: "3d10", type: "fire" }], legendaryActions: 5, resist: "cold", line: "Its scales crack and fire pours out." },
+      { name: "Last Ember", at: 0, freshHp: 60, traits: ["Death Throes. When it dies it explodes."] },
+    ],
+    regional: { effects: ["Springs within a mile run hot."], fadeDays: "1d10" },
+  });
+  assert.ok(!("error" in boss), JSON.stringify(boss));
+  const block = statBlockOf("Ember Wyrm", boss.draft.stats);
+  const phases = block.sections.find((section) => section.title === "Phases");
+  assert.deepEqual(phases.entries.map((entry) => entry.name), ["Molten Fury", "Last Ember"]);
+  assert.match(phases.entries[0].text, /^Its scales crack and fire pours out\. When it has 50% of its hit points or fewer, its AC becomes 19; it takes 5 legendary actions a round; it resists cold; it attacks as written below, in place of its other attacks\. Lava Spit\. Melee Weapon Attack: \+8 to hit/);
+  assert.match(phases.entries[1].text, /^When it drops to 0 hit points, it rises with 60 hit points\. Death Throes\. When it dies it explodes\.$/);
+  const regional = block.sections.find((section) => section.title === "Regional Effects");
+  assert.deepEqual(regional.entries.map((entry) => entry.text), ["Springs within a mile run hot."]);
+  assert.equal(regional.intro, "When it dies, these effects fade over 1d10 days.");
+  // A creature with neither prints neither.
+  assert.ok(!statBlockOf("Ember Hound", hound.stats).sections.some((section) => section.title === "Phases" || section.title === "Regional Effects"));
+  const entry = { id: "m9", kind: "monster", name: "Ember Wyrm", data: { desc: "A wyrm of embers.", provenance: { origin: "made" } }, monster: boss.draft };
+  for (const format of ["5etools", "foundry", "improved-initiative", "fantasy-statblocks", "homebrewery"]) {
+    const result = runExport(format, [entry], context);
+    assert.deepEqual(result.included, ["Ember Wyrm"], format);
+    const text = result.files.map((file) => file.text ?? "").join("\n");
+    for (const words of ["Phase: Molten Fury", "Phase: Last Ember", "Lava Spit", "Regional Effects", "Springs within a mile run hot.", "fade over 1d10 days"]) {
+      assert.ok(text.includes(words), `${format} left out "${words}"`);
+    }
+  }
 });
 
 console.log(`test-entry-export: ${passed} passed`);

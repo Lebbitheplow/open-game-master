@@ -136,7 +136,13 @@ export function creatureOf(name: string, stats: EnemyStats, lore = ""): ExportCr
     cr: stats.cr,
     crText: crLabel(stats.cr),
     xp: stats.xp,
-    traits: block.sections.find((entry) => entry.title === "")?.entries ?? [],
+    // No other tool has a place for a phase or a regional effect, so each
+    // goes out as a trait in words: carried, not run.
+    traits: [
+      ...(block.sections.find((entry) => entry.title === "")?.entries ?? []),
+      ...(section("Phases")?.entries ?? []).map((entry) => ({ name: `Phase: ${entry.name}`, text: entry.text })),
+      ...(section("Regional Effects") ? [{ name: "Regional Effects", text: [...section("Regional Effects")!.entries.map((entry) => entry.text), section("Regional Effects")!.intro].join(" ") }] : []),
+    ],
     actions: section("Actions")?.entries ?? [],
     bonus: section("Bonus Actions")?.entries ?? [],
     reactions: section("Reactions")?.entries ?? [],
