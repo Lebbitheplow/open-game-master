@@ -65,6 +65,9 @@ export function blankDraft(kind: EditorKind): HomebrewDraft {
       return { kind, name: "", data: blankClassData() };
     case "option_pool":
       return { kind, name: "", data: blankOptionPoolData() };
+    case "enhancement":
+      // A rune for a melee weapon, a day's work: every field stays editable.
+      return { kind, name: "", data: { desc: "", noun: "rune", appliesTo: ["melee"], effects: [] } };
     case "archetype":
       return { kind, name: "", data: { desc: "", classSlug: "fighter", levels: {} } };
     case "hazard":
@@ -461,6 +464,8 @@ export function draftFromCatalog(
       };
     case "option_pool":
       // A pool starts from a published list in its own editor (src/lib/workshop/pool-starters.ts).
+      return base;
+    case "enhancement":
       return base;
     case "archetype":
       return {

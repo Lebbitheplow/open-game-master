@@ -123,11 +123,38 @@ function levelsWithActions(raw: Raw, data: Raw): Outcome {
 }
 
 // Every action an entry's data holds, for the name check and the readers.
+// A growing item's stages, each with its actions checked whole.
+function stagesWithActions(source: Raw, data: Raw): Outcome {
+  const growth = data.growth as { stages?: Raw[] } | undefined;
+  if (!growth?.stages?.length) return { data };
+  const sent = rowsOf((source.growth as Raw | undefined)?.stages);
+  let charged = Boolean(data.charges);
+  const stages: Raw[] = [];
+  for (const stage of growth.stages) {
+    const from = sent.find((entry) => Number(entry.at) === Number(stage.at));
+    const where = `The stage at ${String(stage.at)}`;
+    charged ||= Number(stage.charges) > 0;
+    const result = checked(from?.actions, where);
+    if ("error" in result) return result;
+    const noUses = usesProblem(result.actions, charged, `the item by its stage at ${String(stage.at)}`, true);
+    if (noUses) return { error: noUses };
+    const rest: Raw = { ...stage };
+    delete rest.actions;
+    stages.push(result.actions.length ? { ...rest, actions: result.actions } : rest);
+  }
+  return { data: { ...data, growth: { ...growth, stages } } };
+}
+
 export function entryActions(kind: HomebrewKind, data: Raw): FeatureAction[] {
   switch (kind) {
     case "feat":
-    case "item":
+    case "enhancement":
       return (data.actions as FeatureAction[] | undefined) ?? [];
+    case "item":
+      return [
+        ...((data.actions as FeatureAction[] | undefined) ?? []),
+        ...rowsOf((data.growth as Raw | undefined)?.stages).flatMap((stage) => (stage.actions as FeatureAction[] | undefined) ?? []),
+      ];
     case "background":
       return (data.featureActions as FeatureAction[] | undefined) ?? [];
     case "race":
@@ -155,6 +182,23 @@ export function withFeatureActions(kind: HomebrewKind, raw: unknown, data: Raw):
       if ("error" in result) return result;
       const noUses = usesProblem(result.actions, Boolean(kind === "feat" ? data.uses : data.charges), kind === "feat" ? "the feat" : "the item", kind === "item");
       if (noUses) return { error: noUses };
+      out = { data: result.actions.length ? { ...data, actions: result.actions } : data };
+      // A growing item's stages carry actions of their own
+      // (src/lib/homebrew/item-growth.ts), checked as the item's are; one
+      // that spends a charge needs charges by its stage.
+      if (kind === "item" && "data" in out) {
+        const staged = stagesWithActions(source, out.data);
+        if ("error" in staged) return staged;
+        out = staged;
+      }
+      break;
+    }
+    case "enhancement": {
+      const result = checked(source.actions, "The enhancement");
+      if ("error" in result) return result;
+      // An enhancement has no uses or charges of its own to spend.
+      const spender = result.actions.find((action) => action.cost.kind === "use");
+      if (spender) return { error: `${spender.name} spends a use, and an enhancement has none: pick another cost.` };
       out = { data: result.actions.length ? { ...data, actions: result.actions } : data };
       break;
     }
@@ -227,6 +271,7 @@ export function entryFeatureActions(kind: HomebrewKind, name: string, data: Raw)
   switch (kind) {
     case "feat":
     case "item":
+    case "enhancement":
       return take(name, data.actions);
     case "background":
       return take(data.feature, data.featureActions);

@@ -41,7 +41,9 @@ export const FEATURE_EFFECT_KINDS = [
 // species' or a background's "homebrew:<entry id>".
 // A workshop option pool's option (src/lib/srd/workshop-pools.ts) is held by
 // its pick on the sheet, whoever taught it: `ref` is the pool's entry id.
-export type EffectOwner = { kind: "feat" } | { kind: "class" | "subclass" | "race" | "background" | "pool"; ref: string };
+// An enhancement laid on the body (src/lib/homebrew/enhancement-data.ts) is
+// held as a feature of its name, as a pool's pick is.
+export type EffectOwner = { kind: "feat" } | { kind: "mark" } | { kind: "class" | "subclass" | "race" | "background" | "pool"; ref: string };
 export type FeatureEffectEntry = { owner: EffectOwner; effects: MagicItemEffect[] };
 // By the feature's name key (textKey).
 export type FeatureEffectTable = ReadonlyMap<string, readonly FeatureEffectEntry[]>;
@@ -68,7 +70,7 @@ function ownerHeld(owner: EffectOwner, holder: EffectHolder, asFeat: boolean): b
   if (owner.kind === "feat") {
     return asFeat;
   }
-  if (owner.kind === "pool") {
+  if (owner.kind === "pool" || owner.kind === "mark") {
     return !asFeat;
   }
   if (owner.kind === "class") {

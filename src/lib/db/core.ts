@@ -244,7 +244,7 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE TABLE IF NOT EXISTS homebrew_entries (
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-      kind TEXT NOT NULL CHECK (kind IN ('spell','feat','item','race','background','archetype','monster','hazard','class','option_pool')),
+      kind TEXT NOT NULL CHECK (kind IN ('spell','feat','item','race','background','archetype','monster','hazard','class','option_pool','enhancement')),
       slug TEXT NOT NULL,
       name TEXT NOT NULL,
       data_json TEXT NOT NULL,
@@ -3747,7 +3747,9 @@ function ensureSchema(db: SqliteDatabase) {
 // the guard above makes a half-finished run safe to repeat instead.
 // Widens homebrew_entries.kind to take 'hazard', then 'class' (a class
 // made in the workshop), then 'option_pool' (a list of options a class
-// teaches, src/lib/srd/workshop-pools.ts). An older server reads a pool's
+// teaches, src/lib/srd/workshop-pools.ts), then 'enhancement' (a rune or an
+// enchantment laid on an owned item, src/lib/homebrew/enhancement-data.ts).
+// An older server reads a pool's
 // row as a kind it does not list and passes over it. The new table is the stored DDL with the kind list
 // widened, so every column the table has gained arrives as it is; detected
 // from that DDL, so it runs once and is idempotent if interrupted.
@@ -3755,15 +3757,16 @@ function rebuildHomebrewKinds(db: SqliteDatabase) {
   const ddl = db
     .prepare(`SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'homebrew_entries'`)
     .get() as { sql: string } | undefined;
-  if (!ddl || ddl.sql.includes("'option_pool'")) {
+  if (!ddl || ddl.sql.includes("'enhancement'")) {
     return;
   }
   const widened = ddl.sql
     .replace(/CREATE TABLE\s+(?:IF NOT EXISTS\s+)?"?homebrew_entries"?/i, "CREATE TABLE homebrew_entries_rebuilt")
     .replace("'archetype','monster')", "'archetype','monster','hazard')")
     .replace("'monster','hazard')", "'monster','hazard','class')")
-    .replace("'hazard','class')", "'hazard','class','option_pool')");
-  if (!widened.includes("'option_pool'")) {
+    .replace("'hazard','class')", "'hazard','class','option_pool')")
+    .replace("'class','option_pool')", "'class','option_pool','enhancement')");
+  if (!widened.includes("'enhancement'")) {
     return;
   }
   db.pragma("foreign_keys = OFF");

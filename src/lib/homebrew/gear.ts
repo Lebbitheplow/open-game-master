@@ -9,7 +9,10 @@ import { clamp, num, text, type Raw } from "@/lib/homebrew/coerce";
 import { normalizeRaceData } from "@/lib/homebrew/race-data";
 import { normalizeBackgroundData } from "@/lib/homebrew/background-data";
 import { normalizeHazardData } from "@/lib/homebrew/hazard-data";
-import { GEAR_LIMITS, normalizeItemData, type HomebrewData, type Outcome } from "@/lib/homebrew/item-data";
+import { GEAR_LIMITS, normalizeEffects, normalizeItemData, type HomebrewData, type Outcome } from "@/lib/homebrew/item-data";
+import { describeEnhancement, normalizeEnhancementData, readEnhancement } from "@/lib/homebrew/enhancement-data";
+import { describeGrowth, type ItemGrowth } from "@/lib/homebrew/item-growth";
+import { describeCraftCost, type CraftCost } from "@/lib/homebrew/craft-cost";
 import { checkSpellMech } from "@/lib/homebrew/spell-mech-schema";
 import { checkSubclassChoices } from "@/lib/homebrew/subclass-choice-check";
 import { checkOptionPool, checkPoolGrants } from "@/lib/homebrew/option-pool-data";
@@ -374,6 +377,12 @@ function normalizeHomebrewKind(
       const checked = checkOptionPool(raw);
       return "error" in checked ? checked : { data: checked.data as unknown as HomebrewData };
     }
+    case "enhancement": {
+      // A rune or an enchantment laid on an owned item, or on the body
+      // (src/lib/homebrew/enhancement-data.ts).
+      const checked = normalizeEnhancementData(raw, normalizeEffects);
+      return "error" in checked ? checked : { data: checked.data as HomebrewData };
+    }
     case "archetype": {
       // A subclass may be refused: what its player chooses (a bloodline,
       // an element) is held to its limits by name (issue #833,
@@ -406,6 +415,9 @@ export function describeHomebrew(kind: HomebrewKind, data: Raw): string {
     const options = Array.isArray(data.options) ? data.options.length : 0;
     // The noun as its author wrote it: "12 options of Trick to learn".
     return `${options} option${options === 1 ? "" : "s"} of ${text(data.noun, 40) || "the pool"} to learn`;
+  }
+  if (kind === "enhancement") {
+    return describeEnhancement(readEnhancement(data), describeEffect).slice(0, 200);
   }
   if (kind === "hazard") {
     const block = (data[String(data.hazardKind)] ?? {}) as { summary?: string };
@@ -448,6 +460,12 @@ export function describeHomebrew(kind: HomebrewKind, data: Raw): string {
     }
     if (!weapon && !armor && isWornPlace(data.wornOn)) {
       parts.push(`worn on the ${WORN_PLACE_WORDS[data.wornOn]}`);
+    }
+    if (data.growth) {
+      parts.push(describeGrowth(data.growth as ItemGrowth));
+    }
+    if (data.recipe) {
+      parts.push(`made by downtime: ${describeCraftCost(data.recipe as CraftCost)}`);
     }
     if (data.requiresAttunement) {
       parts.push("attunement");

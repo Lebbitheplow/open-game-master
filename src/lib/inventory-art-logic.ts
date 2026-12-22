@@ -66,12 +66,19 @@ function magicPainting(name: string, known = false): string | null {
   return form ? GEAR_NAMES[form] ?? `magic-${form}` : null;
 }
 
+// The looks a growing item's stage may take (src/lib/homebrew/item-growth.ts):
+// every painted wondrous form, by its painting's key.
+export const MAGIC_LOOKS: readonly string[] = [...PAINTINGS].filter((key) => key.startsWith("magic-")).sort();
+
 export function inventoryItemIcon(item: CategoryItem): IconRef {
   // Neither a canonical name nor a hidden homebrew block may identify loot.
   if (item.identified === false) return itemCategoryIcon("gear");
   const category = itemCategory(item);
   const family = `item-${category === "armor" ? "armor" : category === "melee" || category === "ranged" ? "weapon" : category === "magic" ? "magic_item" : "gear"}`;
   const painting = (key: string | null): IconRef | null => key && PAINTINGS.has(key) ? { kind: "inventory", key, family } : null;
+  // A grown item's new form shows the look its author picked for it.
+  const looks = painting(typeof item.gear?.looks === "string" ? item.gear.looks : null);
+  if (looks) return looks;
   const name = withoutBonus(rowName(item));
   const magic = matchMagicItem(item);
   // Magic staves may also be quarterstaffs mechanically, but the focus is

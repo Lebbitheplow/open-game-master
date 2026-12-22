@@ -309,7 +309,9 @@ function builderEdit(initial, level, overrides = {}) {
     effectiveLevel: level,
     activeAsiChoices: [],
     ac: initial.ac,
-    fullEquipment: (initial.equipment ?? []).map(({ name, qty }) => ({ name, qty })),
+    // As the builder's own state holds the stored pack (useBuilderState.ts):
+    // name, count and the slug that ties a renamed item to its entry.
+    fullEquipment: (initial.equipment ?? []).map(({ name, qty, slug }) => ({ name, qty, ...(slug ? { slug } : {}) })),
     styleSlots: 0,
   };
   return buildBuilderResult({
@@ -414,6 +416,38 @@ await test("a lobby edit keeps what play granted and what play set on the gear",
   }
   assert.equal(stored.copper, 31);
   assert.equal(stored.notes, PLAYED.notes);
+});
+
+// An item that grew in play (src/lib/dm/item-growth.ts) goes by its new
+// form's name with its entry's slug; an enhancement rides on the row, a body
+// one is a story feature (src/lib/dm/enhance-item.ts).
+const GROWN = {
+  ...PLAYED,
+  equipment: [
+    { name: "Soulreaver Awakened", slug: "homebrew:soulreaver", qty: 1, equipped: true, attuned: true, growth: { count: 4, stage: 1 } },
+    { name: "Longsword", qty: 1, equipped: true, enhancements: [{ id: "ember-rune", name: "Ember Rune" }] },
+    ...PLAYED.equipment.slice(1),
+  ],
+  features: [...PLAYED.features, { name: "Tide Mark", source: "story" }],
+};
+
+await test("a lobby edit keeps an item's growth and the enhancements laid on it and on the body, at the library's level and at another", async () => {
+  for (const startingLevel of [8, 3]) {
+    const { library, campaignId } = await joinWith(GROWN, 8, startingLevel);
+    const result = builderEdit(getCharacter(library.id).sheet, startingLevel);
+    succeeded(await call(sheetRoute, "PUT", { editLibraryCharacterId: library.id, sheet: result.sheet }, { campaignId }));
+    const sheets = startingLevel === 8 ? [getCharacter(library.id).sheet, getSheetForUser(campaignId, player.id)] : [getSheetForUser(campaignId, player.id)];
+    for (const sheet of sheets) {
+      const blade = sheet.equipment.find((item) => item.name === "Soulreaver Awakened");
+      assert.ok(blade, `the grown blade is gone at level ${startingLevel}: ${sheet.equipment.map((item) => item.name)}`);
+      assert.deepEqual(blade.growth, { count: 4, stage: 1 }, `its count at level ${startingLevel}`);
+      assert.equal(blade.slug, "homebrew:soulreaver");
+      assert.equal(blade.attuned, true);
+      const sword = sheet.equipment.find((item) => item.name === "Longsword");
+      assert.deepEqual(sword.enhancements, [{ id: "ember-rune", name: "Ember Rune" }], `the rune at level ${startingLevel}`);
+      assert.ok(sheet.features.some((feature) => feature.name === "Tide Mark"), `the body's mark at level ${startingLevel}`);
+    }
+  }
 });
 
 await test("a lobby edit lets go of what the edit itself removed", async () => {

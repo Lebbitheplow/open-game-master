@@ -23,6 +23,7 @@ export const KIND_GLYPHS: Record<EditorKind, string> = {
   archetype: "rest-level-up",
   hazard: "cue-dread",
   option_pool: "rest-inspiration",
+  enhancement: "cue-wonder",
 };
 
 // A hazard by what it is.

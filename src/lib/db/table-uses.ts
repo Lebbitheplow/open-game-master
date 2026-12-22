@@ -51,6 +51,12 @@ function ownerOf(row: Row): EffectOwner | null {
     // A pool's option is held by its pick on the sheet, "<noun>: <option>".
     case "option_pool":
       return { kind: "pool", ref: row.id };
+    // An enhancement laid on the body (a tattoo, an inscription on the
+    // skin) is held as a feature of its name, which the server writes when
+    // it is laid (src/lib/dm/enhance-item.ts). One laid on an item is read
+    // off the item's row instead (hydrateHomebrewGear).
+    case "enhancement":
+      return /"appliesTo":\["body"\]/.test(row.data_json) ? { kind: "mark" } : null;
     default:
       return null;
   }
@@ -150,6 +156,8 @@ function effectsOfEntry(row: Row): Array<[string, FeatureEffectEntry]> {
       );
     case "option_pool":
       return poolRows(row, data).flatMap(({ name, option }) => entry(name, option.effects));
+    case "enhancement":
+      return entry(row.name, data.effects);
     default:
       return [];
   }
@@ -186,6 +194,7 @@ function actionsOfEntry(row: Row): Array<[string, FeatureAction[]]> {
       return poolRows(row, data).flatMap(({ name, option }) => entry(name, stored.get(option.id)?.actions));
     }
     case "item":
+    case "enhancement":
       return entry(row.name, data.actions);
     default:
       return [];
@@ -232,7 +241,7 @@ function tableFeaturesFrom(db: SqliteDatabase, campaignId: string) {
     const authors = [...new Set([campaign.owner_user_id, campaign.human_dm_user_id, campaign.assistant_dm_user_id].filter(Boolean))] as string[];
     for (const author of authors) {
       const rows = db
-        .prepare(`SELECT id, kind, name, data_json FROM homebrew_entries WHERE user_id = ? AND kind IN ('feat', 'background', 'race', 'class', 'archetype', 'option_pool')`)
+        .prepare(`SELECT id, kind, name, data_json FROM homebrew_entries WHERE user_id = ? AND kind IN ('feat', 'background', 'race', 'class', 'archetype', 'option_pool', 'enhancement')`)
         .all(author) as Row[];
       for (const row of rows) {
         const owner = ownerOf(row);

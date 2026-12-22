@@ -1,7 +1,9 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { getContentDb } from "@/lib/content/db";
 import { repairedWeight } from "@/lib/content/item-weights";
-import { gearFromHomebrewData } from "@/lib/homebrew/gear";
+import { gearFromHomebrewData, itemGrowthOf } from "@/lib/homebrew/gear";
+import { grownGear } from "@/lib/homebrew/item-growth";
+import { enhancedSnapshot, readEnhancement } from "@/lib/homebrew/enhancement-data";
 import { workshopClassFrom, type WorkshopClass } from "@/lib/homebrew/class-data";
 import { workshopClassName } from "@/lib/classes/workshop-registry";
 import { registerWorkshopClassesFrom } from "@/lib/db/workshop-class-sync";
@@ -340,6 +342,34 @@ export function tableItemEntry(campaignId: string, name: string): HomebrewEntry 
   return null;
 }
 
+// The workshop item entry a carried row is at this table, as
+// hydrateHomebrewGear finds it: by its `homebrew:` slug, else by its name.
+export function tableRowEntry(campaignId: string, row: Pick<EquipmentItem, "name" | "slug">): HomebrewEntry | null {
+  const slugId = row.slug?.startsWith("homebrew:") ? row.slug.slice("homebrew:".length) : null;
+  if (!slugId) {
+    return tableItemEntry(campaignId, row.name);
+  }
+  for (const author of tableAuthors(campaignId)) {
+    const entry = listHomebrew(author, "item", { archived: true }).find((candidate) => candidate.id === slugId);
+    if (entry) {
+      return entry;
+    }
+  }
+  return null;
+}
+
+// The table's enhancement entry of that id, or by name, the live one first.
+export function tableEnhancement(campaignId: string, idOrName: string): HomebrewEntry | null {
+  const wanted = textKey(idOrName);
+  for (const author of tableAuthors(campaignId)) {
+    const entry = listHomebrew(author, "enhancement").find((candidate) => candidate.id === idOrName || textKey(candidate.name) === wanted);
+    if (entry) {
+      return entry;
+    }
+  }
+  return null;
+}
+
 // Whose workshop counts at a table: whoever runs it. The owner made the
 // campaign and the DM seats referee it; a player's own entries are theirs to
 // write and the table's to admit, which a DM does by keeping the entry.
@@ -445,12 +475,12 @@ export function hydrateHomebrewGear(
     return equipment;
   }
   let items: HomebrewEntry[] | null = null;
+  let enhancements: HomebrewEntry[] | null = null;
+  const authors = () => (table.campaignId ? tableAuthors(table.campaignId) : [userId]);
   // Forgotten entries too: a sheet that carries one keeps its rules
   // (archiveHomebrew), the live one of a name first.
-  const load = () =>
-    (items ??= (table.campaignId ? tableAuthors(table.campaignId) : [userId]).flatMap((author) =>
-      listHomebrew(author, "item", { archived: true }),
-    ));
+  const load = () => (items ??= authors().flatMap((author) => listHomebrew(author, "item", { archived: true })));
+  const loadEnhancements = () => (enhancements ??= authors().flatMap((author) => listHomebrew(author, "enhancement", { archived: true })));
   return equipment.map((item) => {
     const slugId = item.slug?.startsWith("homebrew:") ? item.slug.slice("homebrew:".length) : null;
     const wanted = textKey(item.name);
@@ -459,14 +489,24 @@ export function hydrateHomebrewGear(
       : isPublishedGearName(item.name)
         ? undefined
         : load().find((candidate) => textKey(candidate.name) === wanted);
-    const gear = entry ? gearFromHomebrewData(entry.name, entry.data) : null;
+    const made = entry ? gearFromHomebrewData(entry.name, entry.data) : null;
+    // A growing item's reached stages folded in (src/lib/homebrew/item-growth.ts).
+    const growth = entry ? itemGrowthOf(entry.data) : null;
+    const gear = made && growth ? grownGear(made, growth, item.growth?.count ?? 0, entry?.data.requiresAttunement === true) : made;
+    // Its enhancements, each found by its entry (enhancement-data.ts); one
+    // since deleted gives nothing, and the row keeps its name.
+    const laid = item.enhancements?.length
+      ? item.enhancements.flatMap((held) => {
+          const found = loadEnhancements().find((candidate) => candidate.id === held.id);
+          return found ? [{ name: found.name, def: readEnhancement(found.data) }] : [];
+        })
+      : [];
+    const enhanced = enhancedSnapshot(laid);
+    const bare = { ...item };
+    delete bare.gear;
+    delete bare.enhanced;
     if (!gear) {
-      if (item.gear === undefined) {
-        return item;
-      }
-      const bare = { ...item };
-      delete bare.gear;
-      return bare;
+      return enhanced ? { ...bare, enhanced } : item.gear === undefined && item.enhanced === undefined ? item : bare;
     }
     // The line took the entry's weight when it was first carried; a copy's
     // old-pack weight (issue #205) is replaced by the entry's repaired one.
@@ -476,8 +516,9 @@ export function hydrateHomebrewGear(
       typeof copied === "string" &&
       repairedWeight(copied, item.weight) !== item.weight;
     return {
-      ...item,
+      ...bare,
       gear,
+      ...(enhanced ? { enhanced } : {}),
       ...((item.weight === undefined || stale) && gear.weight !== undefined ? { weight: gear.weight } : {}),
     };
   });

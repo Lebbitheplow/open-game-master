@@ -7,6 +7,7 @@
 // companion's (src/lib/dm/mutations.ts award_xp). Returns a line for each
 // companion whose numbers moved.
 
+import { feedItemGrowth } from "@/lib/dm/item-growth";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getSheetById } from "@/lib/db/sheets";
@@ -20,6 +21,10 @@ export function afterLevelUp(campaign: Campaign, sheetId: string): string[] {
     return [];
   }
   const lines = rescaleStandingSummons(campaign, sheet);
+  // A growing item fed by its holder's levels (src/lib/dm/item-growth.ts).
+  for (const grown of feedItemGrowth(campaign, sheet.id, { on: "level", levels: 1 })) {
+    if (grown.reached) lines.push(`${grown.reached} grows.`);
+  }
   if (classLevelOf(sheet, "artificer") > 0) {
     refreshInfusionLevels(campaign, sheet);
     // A level may trade an infusion the artificer knew for another: the one

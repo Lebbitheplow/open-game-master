@@ -1,4 +1,5 @@
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
+import { feedItemGrowth } from "@/lib/dm/item-growth";
 import { advanceClock, getClock, recordLongRests, recordRestEnds } from "@/lib/db/clock";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { insertSheetAudit } from "@/lib/db/sheet-audit";
@@ -165,6 +166,8 @@ export function grantLongRest(
   tranquilityAfterLongRest(campaign, resting);
   // Death's Friend: a soul trinket in hand when none is carried (mt-mr-trinkets.ts).
   soulTrinketAtRestEnd(campaign, resting);
+  // A growing item fed by rest counts a night slept attuned (item-growth.ts).
+  for (const id of out.restedIds) feedItemGrowth(campaign, id, { on: "rest" });
   return out;
 }
 

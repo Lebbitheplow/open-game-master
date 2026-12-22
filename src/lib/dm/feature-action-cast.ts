@@ -20,7 +20,7 @@ import type { SpellFacts } from "@/lib/srd/spell-facts";
 import type { HeldAction } from "@/lib/srd/workshop-actions";
 import { actionPrice, actionPriceShort } from "@/lib/srd/action-cost";
 import { chargeRuleOf } from "@/lib/srd/item-charge-rules";
-import { spendChargesMath } from "@/lib/dm/item-charges";
+import { feedSpentCharges, spendChargesMath } from "@/lib/dm/item-charges";
 import { slotPlan, type SlotPlan } from "@/lib/dm/cast-rules";
 import { prepareActionCharge } from "@/lib/dm/resource-turn";
 import { canAct } from "@/lib/dm/can-act";
@@ -28,6 +28,7 @@ import { toolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { heldActionNumbers } from "@/lib/srd";
 import { textKey } from "@/lib/language/text-logic";
 import { answeringReaction } from "@/lib/dm/feature-action-answering";
+import { noteStriker } from "@/lib/dm/acting-party";
 
 export type ActionCastInput = { level?: number; dryRun?: boolean; via?: string };
 export type ActionCastHooks = {
@@ -109,8 +110,13 @@ export function castFeatureAction(
     patchSheet(sheet.id, patch);
     hooks.record({ action: action.name, feature: held.source, cost: paid }, patch);
     hooks.publish();
+    // A charge an item's action spent feeds the item if it grows by them.
+    if (patch.equipment) feedSpentCharges(sheet.campaignId, sheet, patch.equipment);
   }
   const turn = charge.commit();
+  // A kill the action makes in the rest of this call is the item's, or no
+  // item's for a feature's action (src/lib/dm/item-growth.ts).
+  noteStriker({ sheetId: sheet.id, item: held.item ? held.source : null });
   return {
     ok: true,
     spell: action.name,

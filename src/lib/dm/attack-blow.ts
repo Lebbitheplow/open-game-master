@@ -40,6 +40,8 @@ import { apexAttack, kineticShove } from "@/lib/dm/genre-a-cyberpunk-hits";
 import { landNaturalOnHit } from "@/lib/dm/natural-onhit";
 import { partyChargeAfterHit } from "@/lib/dm/party-charge";
 import { landBlow } from "@/lib/dm/pc-attack-damage";
+import { withStriker, type Striker } from "@/lib/dm/acting-party";
+import { heldFeatureActions } from "@/lib/srd/workshop-actions";
 import { applyRiderCondition, gainTempHp, riderBarred, stunningStrikeSave } from "@/lib/dm/pc-attack-riders";
 import { getFoe } from "@/lib/dm/sheet-foe";
 import { markSpellDamage } from "@/lib/dm/spell-damage-mark";
@@ -57,6 +59,32 @@ import { conditionDamageFloor } from "@/lib/srd/condition-effect-queries";
 // `toHit` is the d20 the blow followed (null for a roll parked by an older
 // build). Returns what the answer carries.
 export function landSwingBlow(
+  scene: SwingScene,
+  record: AttackRecord,
+  ask: DamageAsk,
+  roll: StoredRoll,
+  toHit: RollResult | null,
+  visibility: RollVisibility,
+  notes: string[],
+): Record<string, unknown> {
+  // What struck, for a kill's growth: real dice land here in a later request
+  // than the attack's, so it is read from the record, not the call.
+  return withStriker(strikerOfRecord(scene.sheet, record), () => landSwing(scene, record, ask, roll, toHit, visibility, notes));
+}
+
+// The weapon or item that struck, or null where the record does not say (a
+// spell from the character's own magic).
+function strikerOfRecord(sheet: SwingScene["sheet"], record: AttackRecord): Striker | null {
+  if (record.featureAction) {
+    const held = heldFeatureActions(sheet).find((entry) => textKey(entry.action.name) === textKey(record.featureAction ?? ""));
+    return held ? { sheetId: sheet.id, item: held.item ? held.source : null } : null;
+  }
+  if (record.spell) return null;
+  if (record.unarmed || record.kind === "natural") return { sheetId: sheet.id, item: null };
+  return record.weapon ? { sheetId: sheet.id, item: record.weapon } : null;
+}
+
+function landSwing(
   scene: SwingScene,
   record: AttackRecord,
   ask: DamageAsk,

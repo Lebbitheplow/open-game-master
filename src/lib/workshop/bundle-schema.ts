@@ -387,7 +387,7 @@ const monsterSchema = z.object({
 // hand the engine a weapon it cannot roll. A character file carries the
 // entries its sheet depends on in the same shape (src/lib/character-bundle.ts).
 export const homebrewSchema = z.object({
-  kind: z.enum(["spell", "feat", "item", "race", "background", "archetype", "hazard", "class", "option_pool"]),
+  kind: z.enum(["spell", "feat", "item", "race", "background", "archetype", "hazard", "class", "option_pool", "enhancement"]),
   name: z.string().trim().min(1).max(80),
   data: z.record(z.string(), z.unknown()).default({}),
 });

@@ -111,6 +111,7 @@ import { healthState } from "@/lib/bestiary/health";
 import { fightRosterLine } from "@/lib/dm/foe-carry-logic";
 import { rollerName } from "@/lib/roll-labels";
 import { tableHazards } from "@/lib/srd/table-hazards";
+import { tableWorkLine } from "@/lib/dm/recipe-craft";
 import { waypointProperty } from "@/lib/dm/waypoint-logic";
 import { languageDirective } from "@/lib/dm/table-language-logic";
 import { OFFER_NOTE_PREFIX, renderOffersBlock, type OfferLine } from "@/lib/dm/proposal-logic";
@@ -1678,6 +1679,13 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
   const hazards = tableHazardLine(campaign.id);
   if (hazards) {
     sections.push(hazards);
+  }
+  // The table's own recipes and enhancements, which the downtime tool makes
+  // by name (src/lib/dm/recipe-craft.ts): only between fights, and only
+  // when the workshop has some.
+  const work = state.encounter ? "" : tableWorkLine(campaign.id);
+  if (work) {
+    sections.push(work);
   }
   return [...sections, THIS_MOMENT_HEADING, ...moment, "=== END GAME STATE ==="].join("\n\n");
 }
