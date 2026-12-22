@@ -78,12 +78,27 @@ export default {
       await page.keyboard.press("Escape");
       await eventually(() => dialog.count().then((count) => count === 0), { label: "the dialog closing" });
     };
+    // A link followed in place: the browser's own history on the website,
+    // which Next reads; in the apps the shell's router (window.odmShell,
+    // src/lib/shell-host.ts), which is what the share sheet itself pushes
+    // and the only address the apps' screens read. A pushState there moved
+    // the window's address and no screen, so the dialog never opened.
+    const follow = (way) =>
+      page.evaluate(
+        ({ id, way }) => {
+          const to = `/campaigns/${id}?addSession=${way}`;
+          const navigation = window.odmShell?.navigation;
+          if (navigation?.push) navigation.push(to);
+          else window.history.pushState(null, "", to);
+        },
+        { id: table.id, way },
+      );
     try {
       // A link that names the way in, followed once the table is up: the
       // harness's settle() closes whatever dialog greets a fresh page.
       await t.open(`/campaigns/${table.id}`);
       await eventually(() => page.locator(`${root}[data-first-session]`).locator("visible=true").count(), { timeoutMs: 60_000, label: "the table" });
-      await page.evaluate((id) => window.history.pushState(null, "", `/campaigns/${id}?addSession=upload`), table.id);
+      await follow("upload");
       await eventually(() => dialog.count(), { timeoutMs: 30_000, label: "the dialog from ?addSession=upload" });
       await eventually(async () => /Choose a recording/.test(await dialog.textContent()), { label: "the upload way in" });
       check(!/addSession/.test(page.url()), `the address lets the word go once read (${page.url()})`);
@@ -107,9 +122,7 @@ export default {
       // Each piece held a moment, so the upload is seen going up.
       const slow = (route) => setTimeout(() => void route.continue().catch(() => undefined), 1200);
       await page.route("**/session-uploads/*/pieces*", slow);
-      await page.evaluate((id) => {
-        window.history.pushState(null, "", `/campaigns/${id}?addSession=shared`);
-      }, table.id);
+      await follow("shared");
       await eventually(() => dialog.count(), { timeoutMs: 20_000, label: "the dialog from the share sheet" });
       const listed = page.locator(`${root}[data-upload-files]`).locator("visible=true").first();
       await eventually(() => listed.count(), { label: "the shared tracks listed" });
