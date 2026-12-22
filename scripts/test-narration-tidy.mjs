@@ -20,6 +20,7 @@ import {
   withoutOrphanClosers,
   withoutRepeatedSentences,
   withoutToolTalk,
+  withoutTableSelfTalk,
   withoutPlayerEchoes,
 } from "../src/lib/dm/narration-tidy-logic.ts";
 
@@ -621,6 +622,21 @@ check("the Party list's companion label copied into the story goes, and the sent
   const story = "Ember [softly] says nothing. The companion is under your control (as ever).";
   assert.equal(withoutCompanionLabel(story), story, "a story's own brackets stay");
   assert.deepEqual(tableNarrationParts(["Rhazul Kaldrex [AI companion under your control] nickt."], [], "german"), ["Rhazul Kaldrex nickt."]);
+});
+
+// Play test 2026-12-20 (J#10): Qwen3.6-35B planned its reply in German, with
+// no tag around it, and the table read it as the story.
+check("the narrator planning its reply in the table's language goes; the story and anyone speaking of a player stay", () => {
+  const leaked =
+    "Der Spieler hat versucht, Grima auf den Goblin zulaufen zu lassen. Ich muss dem Spieler erklären, dass der Weg versperrt ist. Grima knurrt und bleibt an der Mauer stehen.";
+  assert.equal(withoutTableSelfTalk(leaked, "german"), "Grima knurrt und bleibt an der Mauer stehen.");
+  assert.equal(withoutTableSelfTalk("Ich muss jetzt die Szene beschreiben. Der Nebel lichtet sich.", "german"), "Der Nebel lichtet sich.");
+  const story = "Der Spieler am Kartentisch grinst. „Der Spieler hat gewonnen!“, ruft der Wirt. Ich muss gehen, sagt Grima.";
+  assert.equal(withoutTableSelfTalk(story, "german"), story);
+  assert.equal(withoutTableSelfTalk("Le joueur a essayé de courir. Le gobelin rit.", "french"), "Le gobelin rit.");
+  assert.equal(withoutTableSelfTalk("Debo explicarle al jugador que no llega. El goblin ríe.", "spanish"), "El goblin ríe.");
+  assert.equal(withoutTableSelfTalk("Der Spieler hat versucht zu laufen.", "italian"), "Der Spieler hat versucht zu laufen.");
+  assert.deepEqual(tableNarrationParts([leaked], [], "german"), ["Grima knurrt und bleibt an der Mauer stehen."]);
 });
 
 console.log(`narration tidy: ${passed} checks passed`);
