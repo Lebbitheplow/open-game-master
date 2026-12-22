@@ -4233,6 +4233,30 @@ const codexTables = {};
   }
 }
 
+// A campaign a person runs that plays at a kitchen table or on Discord and
+// keeps its sessions here (the session-upload scenario): the owner holds the
+// GM seat, one player has a hero, and nothing has been played in the page,
+// so the chronicle offers the first session. One per viewport.
+const elsewhere = {};
+for (const viewport of ["desktop", "phone"]) {
+  const table = campaigns.createCampaign(world.owner.id, {
+    title: `The Kitchen Table (${viewport})`,
+    description: "A campaign played around a kitchen table on Fridays.",
+    theme: "high-fantasy",
+    maxPlayers: 4,
+    startingLevel: 1,
+    difficulty: "normal",
+    gameSettings: { ttsEnabled: false, dmMode: "human" },
+  });
+  const joinedElsewhere = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+  if ("error" in joinedElsewhere) {
+    throw new Error(`could not seat the player at the kitchen table: ${joinedElsewhere.error}`);
+  }
+  campaigns.setCampaignStatus(table.id, "active");
+  sheets.createSheet(table.id, player.id, 1, heroInput({ name: "Mara Quill", class: "rogue", level: 1 }));
+  elsewhere[viewport] = { id: table.id, title: `The Kitchen Table (${viewport})` };
+}
+
 // A table that plays one character each, in play, where the lead's level 4
 // hero has died (the fallen-hero scenario): the lead keeps the table and is
 // offered a new hero at level 4 while the other player's hero plays on. One
@@ -5662,6 +5686,7 @@ const ids = {
   weekly,
   transcriptTables,
   codexTables,
+  elsewhere,
   multiclassTableId: multiclassTable.id,
   singleClassTableId: singleClassTable.id,
   qualityTurnIds,
@@ -5815,6 +5840,7 @@ const ids = {
     ...Object.fromEntries(Object.values(weekly).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(transcriptTables).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.values(codexTables).map((table) => [table.id, table.title])),
+    ...Object.fromEntries(Object.values(elsewhere).map((table) => [table.id, table.title])),
     ...Object.fromEntries(Object.entries(fallenTables).map(([viewport, id]) => [id, `The Fallen Watch (${viewport})`])),
     [storySoFarTable.id]: STORY_SO_FAR_TITLE,
     ...Object.fromEntries(Object.entries(lentTables).map(([viewport, table]) => [table.id, `${LENT_TITLE} (${viewport})`])),

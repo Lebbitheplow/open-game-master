@@ -13,6 +13,7 @@ import { ItemProposalBar } from "@/app/campaigns/[campaignId]/ItemProposalBar";
 import { RulingBar } from "@/app/campaigns/[campaignId]/RulingBar";
 import { DisputeDialog } from "@/app/campaigns/[campaignId]/DisputeDialog";
 import { UtilityCallStrip } from "@/app/campaigns/[campaignId]/UtilityCallStrip";
+import { FirstSessionCard, SessionUploadStrip } from "@/app/campaigns/[campaignId]/SessionUploadSurfaces";
 import { FightSummaryCard } from "@/app/campaigns/[campaignId]/FightSummaryCard";
 import { AskDock } from "@/app/campaigns/[campaignId]/AskPanel";
 import { DmCoverNotice } from "@/app/campaigns/[campaignId]/DmDelegationPanel";
@@ -50,6 +51,7 @@ export function SessionChatColumn({
   stage,
   keepTranscript = false,
   showTranscript = false,
+  sessionUploads,
   children,
 }: {
   state: CampaignState;
@@ -83,6 +85,10 @@ export function SessionChatColumn({
   stage?: ReactNode;
   keepTranscript?: boolean;
   showTranscript?: boolean;
+  // Sessions brought in from elsewhere (src/lib/session-upload): whether
+  // this seat may add one, and whether the chronicle is still waiting for
+  // its first ("add" for the GM, "wait" for the players).
+  sessionUploads?: { mayAdd: boolean; firstSession: "add" | "wait" | null };
   children: ReactNode;
 }) {
   const { campaign, messages, rolls, sheets, locations, dmStatus, utilityCalls } = state;
@@ -128,6 +134,7 @@ export function SessionChatColumn({
       {!stage || keepTranscript ? (
       <MessageList
         hidden={Boolean(stage) && !showTranscript}
+        empty={sessionUploads?.firstSession ? <FirstSessionCard mayAdd={sessionUploads.firstSession === "add"} /> : undefined}
         messages={messages}
         campaignId={campaignId}
         canRetryTurn={steersStory}
@@ -401,6 +408,7 @@ export function SessionChatColumn({
       {state.fightSummary && state.fightSummary !== dismissedSummary ? (
         <FightSummaryCard summary={state.fightSummary} onDismiss={() => setDismissedSummary(state.fightSummary)} className="mx-3 mb-2" />
       ) : null}
+      {sessionUploads?.mayAdd ? <SessionUploadStrip campaignId={campaignId} /> : null}
       <UtilityCallStrip calls={visibleUtilityCalls} />
 
       {/* Assisted mode: the DM stepped away and the AI is answering for

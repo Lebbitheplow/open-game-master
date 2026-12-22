@@ -176,6 +176,9 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   side_activity: TABLE,
   ask_activity: TABLE,
   transcript_updated: TABLE,
+  // A session being brought in moved on (src/lib/session-upload/job.ts):
+  // its id, status and stage, no words of it; the GM's list reads the rest.
+  session_upload: TABLE,
   // The director's arm is published already redacted.
   director_armed: TABLE,
   // Members and seats.

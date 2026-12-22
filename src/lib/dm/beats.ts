@@ -41,6 +41,10 @@ export function recordBeat(
   campaign: Campaign,
   authorUserId: string,
   input: { body: string; kind: BeatKind; source: BeatSource },
+  // "caller": a session brought in afterwards writes many beats in a row
+  // and runs the chapter upkeep after each itself, in order, before the
+  // session ends and the queue is held (src/lib/session-upload/commit.ts).
+  options: { upkeep?: "queue" | "caller" } = {},
 ): { beat: DmBeat; messageId: string } {
   const body = normalizeBeatBody(input.body);
   const seq = allocateSeq(campaign.id);
@@ -79,10 +83,12 @@ export function recordBeat(
   // signal the chapter engine spends a model call guessing at when the AI
   // runs the game (chapter-close.ts judgeBeatCompleted). Take them at their
   // word. Upkeep runs on the campaign queue so the DM never waits on it.
-  enqueueDmJob(campaign.id, async () => {
-    await maybeCloseChapter(campaign.id, { beatCompleted: true });
-    compactHistoryInBackground(campaign.id);
-  });
+  if (options.upkeep !== "caller") {
+    enqueueDmJob(campaign.id, async () => {
+      await maybeCloseChapter(campaign.id, { beatCompleted: true });
+      compactHistoryInBackground(campaign.id);
+    });
+  }
 
   return { beat, messageId: message.id };
 }

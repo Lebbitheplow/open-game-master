@@ -40,6 +40,7 @@ const root = path.join(import.meta.dirname, "..");
 const PINNED = new Map([
   ["kokoro", "Kokoro-FastAPI's model name, the narration server ODM sets up (src/lib/tts-backend.ts)"],
   ["onnx-community/whisper-base", "the built-in speech engine's Whisper (src/lib/stt-builtin.ts)"],
+  ["onnx-community/whisper-small", "the built-in engine's larger Whisper for whole sessions, an Admin > Speech download (src/lib/stt-builtin.ts)"],
   ["onnx/encoder_model_quantized.onnx", "the built-in Whisper's encoder file"],
   ["onnx/decoder_model_merged_quantized.onnx", "the built-in Whisper's decoder file"],
   ["Xenova/all-MiniLM-L6-v2", "the CPU embedding model retrieval runs on (src/lib/embeddings.ts)"],

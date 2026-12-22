@@ -2202,6 +2202,48 @@ function ensureSchema(db: SqliteDatabase) {
       created_at TEXT NOT NULL
     );
     CREATE INDEX IF NOT EXISTS idx_voice_transcript_campaign ON voice_transcript(campaign_id, started_at);
+
+    -- A session played somewhere else and brought in (src/lib/session-upload):
+    -- recorded in the page, uploaded as audio, or pasted as text. The row is
+    -- the job's whole state, so a restart picks it up where it stood. Older
+    -- servers ignore the table, so it needs no schema revision.
+    CREATE TABLE IF NOT EXISTS session_uploads (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      created_by TEXT NOT NULL,
+      kind TEXT NOT NULL,
+      status TEXT NOT NULL,
+      stage TEXT NOT NULL DEFAULT '',
+      done_seconds REAL NOT NULL DEFAULT 0,
+      total_seconds REAL NOT NULL DEFAULT 0,
+      stage_started_at TEXT,
+      engine TEXT NOT NULL DEFAULT '',
+      error TEXT NOT NULL DEFAULT '',
+      played_at TEXT NOT NULL,
+      attendees_json TEXT NOT NULL DEFAULT '[]',
+      files_json TEXT NOT NULL DEFAULT '[]',
+      speakers_json TEXT NOT NULL DEFAULT '{}',
+      text TEXT NOT NULL DEFAULT '',
+      keep_audio INTEGER NOT NULL DEFAULT 0,
+      progress_json TEXT NOT NULL DEFAULT '{}',
+      session_number INTEGER,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      finished_at TEXT
+    );
+    CREATE INDEX IF NOT EXISTS idx_session_uploads_campaign ON session_uploads(campaign_id, created_at);
+    CREATE INDEX IF NOT EXISTS idx_session_uploads_status ON session_uploads(status);
+
+    -- Who a name on a recording's track is at this table ("Alice" on a
+    -- Discord bot's track is the player of Mara), kept so the next upload
+    -- asks nothing it was told before.
+    CREATE TABLE IF NOT EXISTS session_speaker_names (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      name_key TEXT NOT NULL,
+      speaker_json TEXT NOT NULL,
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, name_key)
+    );
   `);
   // The transcript view (src/lib/voice/transcript-view-logic.ts): a line the
   // GM corrected says so, and a session uploaded afterwards names its own
@@ -2213,6 +2255,22 @@ function ensureSchema(db: SqliteDatabase) {
   if (!transcriptColumns.some((column) => column.name === "edited_at")) {
     db.exec(`ALTER TABLE voice_transcript ADD COLUMN edited_at TEXT`);
   }
+  // Lines of an uploaded session carry the upload and, once it is in the
+  // story, its session number, so a transcript is read per session even
+  // when the session was played weeks before it was brought in. Older
+  // servers ignore the columns. Each is added only when missing, since the
+  // transcript view adds session_number too and either may run first.
+  const uploadColumns = new Set((db.prepare(`PRAGMA table_info(voice_transcript)`).all() as Array<{ name: string }>).map((column) => column.name));
+  const uploadAdds: Array<[string, string]> = [
+    ["upload_id", "TEXT"],
+    ["session_number", "INTEGER"],
+    ["ended_at", "TEXT"],
+    ["track", "TEXT NOT NULL DEFAULT ''"],
+  ];
+  for (const [name, type] of uploadAdds) {
+    if (!uploadColumns.has(name)) db.exec(`ALTER TABLE voice_transcript ADD COLUMN ${name} ${type}`);
+  }
+  db.exec(`CREATE INDEX IF NOT EXISTS idx_voice_transcript_upload ON voice_transcript(upload_id, started_at)`);
 
   // Read-aloud voices for speakers who are not NPCs (issue 97): a character
   // at the table ("pc:<sheet id>") or a kind of monster ("monster:<name>").

@@ -24,6 +24,8 @@ import { SafetyPause } from "@/app/campaigns/[campaignId]/SafetyPause";
 import { TableBreakBanner, type TableBreakControl } from "@/app/campaigns/[campaignId]/TableBreakBanner";
 import { RealmArrival } from "@/app/campaigns/[campaignId]/RealmArrival";
 import { SessionHoldBanner, type SessionControl } from "@/app/campaigns/[campaignId]/SessionHoldBanner";
+import { AddSessionHost } from "@/app/campaigns/[campaignId]/SessionUploadSurfaces";
+import { openAddSession } from "@/app/campaigns/[campaignId]/session-upload-client";
 import { maySteerSessions } from "@/lib/dm/session-hold-logic";
 import { appConfirmWithCheck } from "@/components/ui/ConfirmDialog";
 import { mayResumeBreak } from "@/lib/dm/table-break-logic";
@@ -928,6 +930,14 @@ export function SessionView({
     // Only once the host has said it has sessions: an older one has no route.
     capabilities !== null &&
     hostOffers(capabilities, "sessions");
+  // Add a session played elsewhere (src/lib/session-upload): whoever keeps
+  // the story's record, the GM, or the lead where the AI runs the story.
+  const mayAddSession =
+    campaign?.status === "active" &&
+    !state.testFight &&
+    (caps.role === "dm" || caps.steersStory) &&
+    capabilities !== null &&
+    hostOffers(capabilities, "sessionUpload");
   const sessionControl = useMemo<SessionControl | undefined>(
     () =>
       offersSessions
@@ -936,10 +946,22 @@ export function SessionView({
             next: (sessionHold?.number ?? 0) + 1,
             onEnd: () => void endSession(),
             onStart: () => void startSession(),
+            ...(mayAddSession ? { onAdd: () => openAddSession() } : {}),
           }
         : undefined,
-    [offersSessions, sessionHold, endSession, startSession],
+    [offersSessions, sessionHold, endSession, startSession, mayAddSession],
   );
+  // A campaign a person runs that has not played here yet: its chronicle
+  // offers the first session instead of a page waiting for input.
+  const firstSession: "add" | "wait" | null =
+    capabilities !== null &&
+    hostOffers(capabilities, "sessionUpload") &&
+    (campaign?.gameSettings?.dmMode === "human" || campaign?.gameSettings?.dmMode === "assisted") &&
+    !state.messages.some((message) => message.authorType !== "system")
+      ? mayAddSession
+        ? "add"
+        : "wait"
+      : null;
   // What a move reads between sessions: only table talk goes through.
   const heldPlaceholder =
     sessionHold && kind !== "ooc" ? t("Session {number} is over: use OOC for table talk until the next one starts.", { number: sessionHold.number }) : null;
@@ -1600,6 +1622,7 @@ export function SessionView({
                 onPinned={bumpPins}
                 onConfirm={confirm}
                 onTakenBack={setInput}
+                sessionUploads={{ mayAdd: Boolean(mayAddSession), firstSession }}
               >
                 {needsCharacter ? (
                   <Suspense fallback={<PanelLoading />}>
@@ -1770,7 +1793,9 @@ export function SessionView({
         scheduleVersion={state.scheduleVersion}
         mayStart={Boolean(sessionControl?.held)}
         onStart={startSession}
+        onAddSession={mayAddSession ? () => openAddSession() : undefined}
       />
+      {mayAddSession ? <AddSessionHost campaignId={campaign.id} /> : null}
       <SafetyPause campaignId={campaign.id} paused={state.safetyPause !== null} steersStory={steersStory} />
       <HandoutStage
         campaignId={campaign.id}

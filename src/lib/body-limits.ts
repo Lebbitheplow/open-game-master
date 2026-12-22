@@ -62,6 +62,16 @@ export const BODY_LIMIT_RULES: Rule[] = [
     why: "a 6 MB ring of call audio as a form",
   },
   {
+    pattern: new RegExp(`^/api/campaigns/${SEGMENT}/session-uploads/${SEGMENT}/pieces/?$`),
+    limit: 9 * MIB,
+    why: "an 8 MB piece of a session recording",
+  },
+  {
+    pattern: new RegExp(`^/api/campaigns/${SEGMENT}/session-uploads/?$`),
+    limit: 1 * MIB,
+    why: "a pasted transcript of a long session (400,000 characters)",
+  },
+  {
     pattern: new RegExp(`^/api/campaigns/${SEGMENT}/voice/mesh/signal/?$`),
     limit: 64 * KIB,
     why: "a WebRTC offer or answer",

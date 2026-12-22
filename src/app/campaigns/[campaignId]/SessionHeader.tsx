@@ -386,6 +386,7 @@ export const SessionHeader = memo(function SessionHeader({
           hints={hintsOffered}
         />
         </div>
+        {session?.onAdd ? <AddSessionButton onAdd={session.onAdd} /> : null}
         {session ? <SessionButton control={session} /> : null}
         {prep ? <PrepButton control={prep} /> : null}
         <Tooltip content={exitLabel} side="bottom">
@@ -458,6 +459,28 @@ function SessionButton({ control }: { control: SessionControl }) {
       >
         <HeaderGlyph glyph={control.held ? "tab-session" : "rest-long"} />
         <span key={label} className="live-in hidden md:inline">{label}</span>
+      </button>
+    </Tooltip>
+  );
+}
+
+// Add a session played elsewhere (src/lib/session-upload), beside End
+// session from sm up: the two are how a table's evening reaches the story.
+// A phone has it in its table menu.
+function AddSessionButton({ onAdd }: { onAdd: () => void }) {
+  const t = useT();
+  const label = t("Add a session");
+  return (
+    <Tooltip content={t("Bring in a session played somewhere else: record it here, upload a recording, or paste a transcript or notes.")} side="bottom">
+      <button
+        type="button"
+        onClick={onAdd}
+        aria-label={label}
+        data-session-add=""
+        className={cn(ui.btnSmall, "hidden h-9 gap-1.5 py-0 pl-1 sm:inline-flex")}
+      >
+        <HeaderGlyph glyph="tab-journal" />
+        <span className="hidden lg:inline">{label}</span>
       </button>
     </Tooltip>
   );
