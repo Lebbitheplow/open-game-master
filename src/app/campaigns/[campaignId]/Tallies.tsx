@@ -7,6 +7,8 @@ import { CountPop } from "@/components/ui/Reveal";
 import { SheetBlock } from "@/components/sheet/SheetParts";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { cn } from "@/lib/cn";
+// The reader's Motion choice as well as the device's: Still stops the count too.
+import { prefersReducedMotion } from "@/lib/effects-mode";
 import { useT, useTp } from "@/lib/locale";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { tallyLabel, type TallyCounts, type TallyKey } from "@/lib/tallies-logic";
@@ -64,14 +66,10 @@ function useTallies(campaignId: string, changed: string): TalliesView | null {
   return offered ? view : null;
 }
 
-function prefersReducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches === true;
-}
-
 // A number that counts up from where it was to where it is, eased, and lands
 // with a pop. Reduced motion shows the number at once.
 function CountUp({ value, className }: { value: number; className?: string }) {
-  const [shown, setShown] = useState(prefersReducedMotion() ? value : 0);
+  const [shown, setShown] = useState(() => (typeof window !== "undefined" && prefersReducedMotion() ? value : 0));
   const from = useRef(shown);
   useEffect(() => {
     const start = performance.now();
