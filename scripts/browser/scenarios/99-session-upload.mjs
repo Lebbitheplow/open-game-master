@@ -3,12 +3,15 @@
 // instead of a page waiting for input. The GM pastes a transcript and it
 // becomes session 1 in the chronicle; then uploads a Discord bot's zip of
 // one track per person, read by a stand-in speech service, says who one
-// track is, and session 2 lands with its lines labelled. Phone and desktop,
+// track is, and session 2 lands with its lines labelled. Story > Transcript
+// then holds each session's lines under that session, the newest first,
+// speakers as the GM named them, though both were stored long after they
+// were played (the I1 wiring of X1's transcript and N1's uploads). Phone and desktop,
 // day and night, axe on the dialog. The stand-in is set as the server's
 // Whisper service for the run and the setting put back after.
 import { createServer } from "node:http";
 import JSZip from "jszip";
-import { axeViolations, check, eventually, untilStill } from "../lib.mjs";
+import { axeViolations, check, eventually, openPanelTab, untilStill } from "../lib.mjs";
 
 function wav(seconds, bursts) {
   const rate = 16_000;
@@ -128,6 +131,30 @@ export default {
       const listed = await (await api.get(`${base}/api/campaigns/${table.id}/session-uploads`)).json();
       const second = listed.uploads.find((entry) => entry.sessionNumber === 2);
       check(second && second.tracks["uncle ned"]?.kind === "guest", "the GM's answer for the track is kept");
+
+      // Story > Transcript: session 2 opens first, its tracks' lines under
+      // it as the GM named them; session 1's pasted lines are under session 1.
+      await page.keyboard.press("Escape");
+      await eventually(() => dialog.count().then((count) => count === 0), { label: "the dialog closing before the transcript" });
+      await openPanelTab(t, "story");
+      const subtab = page.locator(`${root}button.session-subtab`).filter({ hasText: /^\s*Transcript\s*$/ }).locator("visible=true").first();
+      await eventually(() => subtab.count(), { timeoutMs: 30_000, label: "Story > Transcript" });
+      await t.tap(subtab);
+      const sessionLines = (number) => page.locator(`${root}ol[aria-label="Session ${number}"]`).locator("visible=true").first();
+      await eventually(async () => /cellar door|ledger/.test((await sessionLines(2).textContent().catch(() => "")) ?? ""), { timeoutMs: 30_000, label: "session 2's uploaded lines" });
+      const secondText = (await sessionLines(2).textContent()) ?? "";
+      check(!/old mill/.test(secondText), "session 1's pasted lines are not under session 2");
+      const speakers = (await sessionLines(2).locator("..").textContent()) ?? "";
+      check(/Guest|uncle ned/i.test(speakers), `the guest track's lines carry the GM's answer: ${speakers.slice(0, 200)}`);
+      await untilStill(page);
+      await t.shot("transcript-session-2");
+      await t.tap(page.locator(`${root}button[aria-label="Which session"]`).locator("visible=true").first());
+      await t.tap(page.getByRole("menuitemradio", { name: /Session 1/ }).first());
+      await eventually(async () => /old mill at dusk/.test((await sessionLines(1).textContent().catch(() => "")) ?? ""), { label: "session 1's pasted lines under session 1" });
+      const firstText = (await sessionLines(1).textContent()) ?? "";
+      check(/Mara/.test(firstText) && /cellar door/.test(firstText) && !/ledger/.test(firstText), `session 1 holds its own lines only: ${firstText.slice(0, 200)}`);
+      await untilStill(page);
+      await t.shot("transcript-session-1");
     } finally {
       await api.patch(`${base}/api/admin/settings`, { data: { speech: { sttUrl: before.sttUrl ?? "", sttModel: before.sttModel ?? "" } } }).catch(() => undefined);
       whisper.close();
