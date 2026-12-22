@@ -25,6 +25,7 @@ const GROUP_WORDS: Record<RenameGroup, [string, string]> = {
   facts: ["Facts", "The facts the story has recorded."],
   quests: ["Quests", "Quest titles and objectives."],
   chapters: ["Chapters", "Chapter titles, summaries and highlights."],
+  recaps: ["Recaps", "Each session's recap: the party's, every player's own, and your track."],
   story: ["The story text", "What the GM and the system wrote. What players wrote stays as they wrote it."],
 };
 

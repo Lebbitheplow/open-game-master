@@ -28,7 +28,7 @@ import {
 // back from the undo log names its table and column, and only these are
 // ever written to.
 const WRITABLE: Record<string, readonly string[]> = {
-  npcs: ["name", "aliases_json", "trait", "location", "goals_json", "relations_json"],
+  npcs: ["name", "aliases_json", "face_seed", "trait", "location", "goals_json", "relations_json"],
   locations: ["name", "aliases_json", "layout_description", "connections_json", "parent_name"],
   relationships: ["subject_name", "memories_json"],
   factions: ["blurb", "goal"],
@@ -41,14 +41,47 @@ const WRITABLE: Record<string, readonly string[]> = {
   campaign_messages: ["content", "speech_json", "speaker_json", "variants_json"],
   dm_beats: ["body"],
   scene_chunks: ["text"],
+  session_recaps: ["party_json", "gm_json"],
+  session_recap_seats: ["seat_json"],
 };
 
-type Subject = { kind: CodexKind; id: string; name: string; aliases: string[] };
+// The session recaps (notes wave R1) are kept by campaign and session
+// number (and seat), not by an id of their own: a change names their row
+// by those columns, as a JSON list, in the column order here.
+const KEYS: Record<string, readonly string[]> = {
+  session_recaps: ["campaign_id", "number"],
+  session_recap_seats: ["campaign_id", "number", "user_id"],
+};
+
+function rowKey(...parts: Array<string | number>): string {
+  return JSON.stringify(parts);
+}
+
+// The WHERE clause and its values for a change's row.
+function whereRow(table: string, id: string): { sql: string; args: unknown[] } | null {
+  const columns = KEYS[table];
+  if (!columns) {
+    return { sql: "id = ?", args: [id] };
+  }
+  let parts: unknown;
+  try {
+    parts = JSON.parse(id);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(parts) || parts.length !== columns.length) {
+    return null;
+  }
+  return { sql: columns.map((column) => `${column} = ?`).join(" AND "), args: parts };
+}
+
+// A person's faceSeed: the name their stand-in face was first drawn from.
+type Subject = { kind: CodexKind; id: string; name: string; aliases: string[]; faceSeed?: string };
 
 function subjectOf(campaignId: string, kind: CodexKind, id: string): Subject | null {
   if (kind === "person") {
     const npc = getNpcById(id);
-    return npc && npc.campaignId === campaignId ? { kind, id, name: npc.name, aliases: npc.aliases } : null;
+    return npc && npc.campaignId === campaignId ? { kind, id, name: npc.name, aliases: npc.aliases, faceSeed: npc.faceSeed } : null;
   }
   const place = getLocation(id);
   return place && place.campaignId === campaignId ? { kind, id, name: place.name, aliases: place.aliases } : null;
@@ -152,8 +185,30 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
     // The index's copy of lines already shown above: changed, never sampled twice.
     cells.push({ group: "story", table: "scene_chunks", id: row.id, column: "text", value: row.text, label: "", quiet: true });
   }
-  // The session recaps (notes wave R1) join here, as a "chapters" group
-  // table, with their columns added to WRITABLE.
+  // The session recaps (notes wave R1): the party's, every seat's own, and
+  // the GM's track, so a recap read after the rename says the new name. The
+  // GM's track holds the storyteller's secrets: changed for everyone, quoted
+  // only to a seat that may read them, as the facts are.
+  for (const row of rows<{ number: number; party_json: string; gm_json: string }>(
+    `SELECT number, party_json, gm_json FROM session_recaps WHERE campaign_id = ? ORDER BY number`,
+    campaignId,
+  )) {
+    const label = `Session ${row.number}`;
+    const id = rowKey(campaignId, row.number);
+    if (row.party_json) {
+      cells.push({ group: "recaps", table: "session_recaps", id, column: "party_json", value: row.party_json, label, json: true, readable: true });
+    }
+    if (row.gm_json) {
+      cells.push({ group: "recaps", table: "session_recaps", id, column: "gm_json", value: row.gm_json, label, json: true, readable: true, ...(viewer.storyteller ? {} : { quiet: true }) });
+    }
+  }
+  for (const row of rows<{ number: number; user_id: string; character_name: string; seat_json: string }>(
+    `SELECT number, user_id, character_name, seat_json FROM session_recap_seats WHERE campaign_id = ? AND seat_json != '' ORDER BY number, character_name`,
+    campaignId,
+  )) {
+    const label = row.character_name ? `Session ${row.number}, ${row.character_name}` : `Session ${row.number}`;
+    cells.push({ group: "recaps", table: "session_recap_seats", id: rowKey(campaignId, row.number, row.user_id), column: "seat_json", value: row.seat_json, label, json: true, readable: true });
+  }
   return cells;
 }
 
@@ -170,6 +225,12 @@ function ownChanges(subject: Subject, to: string): RenameChange[] {
   const after = JSON.stringify(aliases);
   if (before !== after) {
     changes.push({ group: "entries", table, id: subject.id, column: "aliases_json", before, after, count: 0 });
+  }
+  // A person with no portrait draws a stand-in face picked from their name
+  // (src/lib/placeholders.ts npcFaceSeed). The name it was picked from is
+  // kept, so the table goes on seeing the face it knows.
+  if (subject.kind === "person" && !subject.faceSeed) {
+    changes.push({ group: "entries", table, id: subject.id, column: "face_seed", before: "", after: subject.name, count: 0 });
   }
   return changes;
 }
@@ -210,7 +271,11 @@ function writeChange(change: RenameChange, value: string) {
   if (!columns?.includes(change.column)) {
     throw new Error(`A rename may not write ${change.table}.${change.column}.`);
   }
-  getDatabase().prepare(`UPDATE ${change.table} SET ${change.column} = ? WHERE id = ?`).run(value, change.id);
+  const where = whereRow(change.table, change.id);
+  if (!where) {
+    throw new Error(`A rename may not write ${change.table} row ${change.id}.`);
+  }
+  getDatabase().prepare(`UPDATE ${change.table} SET ${change.column} = ? WHERE ${where.sql}`).run(value, ...where.args);
 }
 
 function readCell(change: RenameChange): string | null {
@@ -218,13 +283,39 @@ function readCell(change: RenameChange): string | null {
   if (!columns?.includes(change.column)) {
     return null;
   }
-  const row = getDatabase().prepare(`SELECT ${change.column} AS value FROM ${change.table} WHERE id = ?`).get(change.id) as { value: string | null } | undefined;
+  const where = whereRow(change.table, change.id);
+  if (!where) {
+    return null;
+  }
+  const row = getDatabase().prepare(`SELECT ${change.column} AS value FROM ${change.table} WHERE ${where.sql}`).get(...where.args) as { value: string | null } | undefined;
   return row ? (row.value ?? "") : null;
+}
+
+// A party recap the rename wrote counts as changed (its updated_at), so a
+// recap already posted to Discord offers "Update the post" to its GM. It is
+// never posted again on its own: only a recap being written fires the
+// Discord post (src/lib/discord/recap-post.ts recapReady), and a rename
+// writes none.
+function touchRecaps(changes: readonly RenameChange[]): number[] {
+  const numbers = new Set<number>();
+  for (const change of changes) {
+    if (change.table === "session_recaps" && change.column === "party_json") {
+      const where = whereRow(change.table, change.id);
+      if (where) {
+        getDatabase().prepare(`UPDATE session_recaps SET updated_at = ? WHERE ${where.sql}`).run(nowIso(), ...where.args);
+        numbers.add(Number(where.args[1]));
+      }
+    } else if (change.table === "session_recaps" || change.table === "session_recap_seats") {
+      const where = whereRow(change.table, change.id);
+      if (where) numbers.add(Number(where.args[1]));
+    }
+  }
+  return [...numbers];
 }
 
 // Every seat hears that the record changed: the snapshot is read again, and
 // the panels that read their own lists read them again.
-function announce(campaignId: string) {
+function announce(campaignId: string, recaps: readonly number[] = []) {
   forgetCodexScan(campaignId);
   touchCast(campaignId);
   publishEphemeral(campaignId, "names_rewritten", {});
@@ -233,6 +324,9 @@ function announce(campaignId: string) {
   publishEphemeral(campaignId, "quests_updated", {});
   publishEphemeral(campaignId, "relationships_updated", {});
   publishEphemeral(campaignId, "codex_updated", {});
+  for (const number of recaps) {
+    publishEphemeral(campaignId, "session_recap_updated", { number, status: "ready" });
+  }
 }
 
 // A changed lore entry is indexed again, so search finds it by its new words.
@@ -278,11 +372,13 @@ export function applyRename(input: {
   const changes = [...ownChanges(subject, to), ...plan.changes];
   const total = plan.total + 1;
   let rename: CodexRename;
+  let recaps: number[] = [];
   try {
     rename = getDatabase().transaction(() => {
       for (const change of changes) {
         writeChange(change, change.after);
       }
+      recaps = touchRecaps(changes);
       if (subject.kind === "place") {
         getDatabase().prepare(`UPDATE locations SET updated_at = ? WHERE id = ?`).run(nowIso(), subject.id);
       }
@@ -293,7 +389,7 @@ export function applyRename(input: {
     return { error: "The rename could not be written, and nothing was changed. Try again." };
   }
   reindex(input.campaignId, changes);
-  announce(input.campaignId);
+  announce(input.campaignId, recaps);
   return { rename: { id: rename.id, from: rename.from, to: rename.to, total: rename.total }, groups: plan.groups };
 }
 
@@ -317,11 +413,13 @@ export function undoRename(campaignId: string, renameId: string): { restored: nu
     return { error: `${rename.from} is now somebody or somewhere else, so the rename cannot be undone.` };
   }
   const { restore, kept } = planUndo(changes, readCell);
+  let recaps: number[] = [];
   try {
     getDatabase().transaction(() => {
       for (const change of restore) {
         writeChange(change, change.before);
       }
+      recaps = touchRecaps(restore);
       markRenameUndone(renameId);
     })();
   } catch (error) {
@@ -329,6 +427,6 @@ export function undoRename(campaignId: string, renameId: string): { restored: nu
     return { error: "The undo could not be written, and nothing was changed. Try again." };
   }
   reindex(campaignId, restore);
-  announce(campaignId);
+  announce(campaignId, recaps);
   return { restored: restore.length, kept, from: rename.from, to: rename.to };
 }

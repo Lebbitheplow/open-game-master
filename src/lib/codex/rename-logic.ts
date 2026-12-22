@@ -89,7 +89,7 @@ export function replaceInJson(raw: string, from: string, to: string): Replaced {
 // ---- the preview ----
 
 // Where a change lands, in the order the preview lists them.
-export const RENAME_GROUPS = ["entries", "lore", "notes", "facts", "quests", "chapters", "story"] as const;
+export const RENAME_GROUPS = ["entries", "lore", "notes", "facts", "quests", "chapters", "recaps", "story"] as const;
 export type RenameGroup = (typeof RENAME_GROUPS)[number];
 
 // One stored text the rename may touch: which row and column, and whether
@@ -109,9 +109,13 @@ export type RenameCell = {
   // A pointer rather than prose (a fact's subject, a bond's name): changed,
   // never chosen as the sample line when the record has prose that changed.
   pointer?: boolean;
+  // JSON whose strings are prose the GM reads (a session recap's
+  // paragraphs): its first changed string is the sample line. Other JSON
+  // (a quest's objectives, the GM's story plan) is counted, never quoted.
+  readable?: boolean;
 };
 
-export type RenameChange = Omit<RenameCell, "value" | "label" | "quiet" | "pointer"> & { before: string; after: string; count: number };
+export type RenameChange = Omit<RenameCell, "value" | "label" | "quiet" | "pointer" | "readable"> & { before: string; after: string; count: number };
 
 export type RenameSample = { label: string; before: string; after: string };
 
@@ -146,6 +150,32 @@ export function sampleLine(before: string, after: string, from: string): { befor
   return { before: clip(before, at + span), after: clip(after, at + span + Math.max(0, grown)) };
 }
 
+// The first string inside a stored JSON value that the rename changes, as
+// it reads before and after: the sample line of a readable JSON cell.
+export function firstChangedString(raw: string, from: string, to: string): { before: string; after: string } | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  const stack: unknown[] = [parsed];
+  while (stack.length) {
+    const value = stack.shift();
+    if (typeof value === "string") {
+      const replaced = replaceName(value, from, to);
+      if (replaced.count) {
+        return { before: value, after: replaced.text };
+      }
+    } else if (Array.isArray(value)) {
+      stack.unshift(...value);
+    } else if (value && typeof value === "object") {
+      stack.unshift(...Object.values(value as Record<string, unknown>));
+    }
+  }
+  return null;
+}
+
 // Every change the rename would make, and the grouped preview the GM reads.
 export function planRename(
   cells: readonly RenameCell[],
@@ -178,9 +208,10 @@ export function planRename(
     records.set(cell.group, seen);
     const record = `${cell.table}:${cell.id}`;
     const pointerOnly = cell.pointer && prose.has(record);
-    if (!cell.quiet && !cell.json && !pointerOnly && !sampled.has(record) && preview.samples.length < SAMPLES_PER_GROUP) {
+    const line = cell.json ? (cell.readable ? firstChangedString(cell.value, from, to) : null) : { before: cell.value, after: replaced.text };
+    if (line && !cell.quiet && !pointerOnly && !sampled.has(record) && preview.samples.length < SAMPLES_PER_GROUP) {
       sampled.add(record);
-      preview.samples.push({ label: cell.label, ...sampleLine(cell.value, replaced.text, from) });
+      preview.samples.push({ label: cell.label, ...sampleLine(line.before, line.after, from) });
     }
     groups.set(cell.group, preview);
   }

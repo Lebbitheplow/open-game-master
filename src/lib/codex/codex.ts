@@ -12,7 +12,7 @@ import { bondTruthFor } from "@/lib/dm/scheme-logic";
 import { isSecretFact } from "@/lib/dm/fact-logic";
 import { loreLinkNames, loreVisibleTo, stripSecretBlocks, type LoreStyle } from "@/lib/dm/world-lore-logic";
 import { textKey } from "@/lib/language/text-logic";
-import { mapPlaceholder, npcPlaceholder } from "@/lib/placeholders";
+import { mapPlaceholder, npcFaceSeed, npcPlaceholder } from "@/lib/placeholders";
 import {
   appearances,
   chapterSpans,
@@ -218,7 +218,7 @@ function personEntry(world: World, npc: Npc, bonds: ReturnType<typeof bondsFor>)
     kind: "person",
     id: npc.id,
     name: npc.name,
-    picture: npc.portraitUrl || npcPlaceholder(npc.role, npc.name, { race: npc.race, gender: npc.gender }),
+    picture: npc.portraitUrl || npcPlaceholder(npc.role, npcFaceSeed(npc), { race: npc.race, gender: npc.gender }),
     // What they do can be the story's secret (an assassin's trade): the
     // cast a player is sent has no role, and neither has this.
     subtitle: world.viewer.steersStory ? npc.role : "",
