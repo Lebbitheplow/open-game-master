@@ -6352,7 +6352,59 @@ remember(sanctuaryHound, "fought", "seed-fight", "", world.campaignId);
 remember(sanctuaryHound, "felled", "seed-fight:goblin", "Goblin", world.campaignId);
 settleResident({ userId: world.owner.id, campaignId: world.campaignId, characterId: "sanctuary-seed", characterName: "Kell Brand", source: "mount", kind: "mount", name: "Juniper", form: "Riding horse" });
 
+// The tables for the intent sentence (171-intent-sentence): a goblin in the
+// open with Kara beside it, and the lead's Vex on their own turn, which is
+// when the turn's pips hang down the board's right side. The player runs
+// the table, so their seat is the one that reads the sentence off its turn.
+const intentTables = {};
+{
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(player.id, {
+      title: `Thornfield (${viewport})`,
+      description: "A goblin in a field of thorns.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const friend = world.addUser(`thornfield-${viewport}`);
+    for (const user of [world.owner, friend]) {
+      const seated = campaigns.joinByInviteCode(user.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) throw new Error(`could not seat a player at the thornfield: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const vex = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Vex", class: "rogue", level: 3, abilities: { str: 10, dex: 16, con: 12, int: 10, wis: 10, cha: 10 } }));
+    const kara = sheets.createSheet(table.id, friend.id, 3, heroInput({ name: "Kara", class: "fighter", level: 3 }));
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    if (!started.ok) throw new Error(`the thornfield's fight did not start: ${started.error}`);
+    await keepOpeningRolls(table.id);
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    if (board.width < 11 || board.height < 7) throw new Error(`the thornfield's board is too small: ${board.width}x${board.height}`);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    const [goblin] = encounterRows.listEnemies(encounter.id);
+    // Kara the nearer, so the goblin's likely mark is hers.
+    const at = { [goblin.id]: [6, 5], [vex.id]: [3, 3], [kara.id]: [8, 5] };
+    for (const token of maps.listTokens(board.id)) {
+      const [x, y] = at[token.refId] ?? [0, 0];
+      maps.moveToken(token.id, x, y, 0);
+    }
+    const place = encounter.order.findIndex((entry) => entry.characterId === vex.id);
+    if (place < 0) throw new Error("the thornfield's rogue has no place in the order");
+    encounterRows.saveEncounter({ ...encounterRows.getActiveEncounter(table.id), orderReady: true, round: Math.max(1, encounter.round), turnIndex: place, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    intentTables[viewport] = { id: table.id, goblin: goblin.id, kara: kara.id };
+  }
+}
+
 const ids = {
+  intentTables,
   canyonTables,
   creatorAudit,
   fallenTables,

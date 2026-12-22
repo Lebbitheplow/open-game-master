@@ -230,7 +230,9 @@ export const BOARD_ADJUDICATIONS: CatalogEntry[] = [
     needsEncounter: true,
     fields: [
       { name: "actor", label: "Enemy", kind: "enemy", required: true },
-      { name: "verb", label: "Plans to", kind: "text", required: true, placeholder: "Longsword" },
+      // The board words the sentence around this by its kind (intent.ts
+      // intentSentence), so it is a name, and only a move is a verb.
+      { name: "verb", label: "Plan", kind: "text", required: true, placeholder: "Longsword", help: "The name of an attack, spell or ability. A move is written as a verb: Retreat." },
       {
         name: "kind",
         label: "Kind",
@@ -242,7 +244,7 @@ export const BOARD_ADJUDICATIONS: CatalogEntry[] = [
           { value: "move", label: "A move" },
           { value: "other", label: "Something else" },
         ],
-        help: "When the plan is not one of its attacks; picks the badge.",
+        help: "When the plan is not one of its attacks; picks the badge and how the board words the plan.",
       },
       { name: "target", label: "Mark", kind: "character", help: "Leave empty when there is no single mark." },
       { name: "expected", label: "Expected damage", kind: "number", min: 0, max: 9999, help: "Empty uses the named attack's average. Only seats that see enemy numbers are shown it." },

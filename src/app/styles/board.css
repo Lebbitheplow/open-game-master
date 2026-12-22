@@ -542,6 +542,16 @@ html[data-theme="light"] .board-panel .board-order-above .board-eyebrow { color:
 .intent-toast {
   animation: intent-toast-in var(--dur-quick) var(--ease-snap) both;
 }
+/* In the board's frame (BoardIntent.tsx FramedSentence) the sentence is centred
+   by its margins and may wrap, so its entrance only falls: the map's own
+   toast is centred by the transform its entrance ends on. */
+@keyframes intent-toast-framed-in {
+  0% { opacity: 0; transform: translateY(-8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.intent-toast-framed {
+  animation-name: intent-toast-framed-in;
+}
 
 /* ---- 5.4 the skill-check card ---- */
 

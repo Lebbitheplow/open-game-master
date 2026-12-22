@@ -1707,7 +1707,7 @@ export function BattleMapPanel({
         // The GM's timer, top centre of the board: the turn's time left,
         // where every seat is already looking. The GM's own tracker rings
         // its bell, so the GM's board stays quiet.
-        <div className="pointer-events-none absolute left-1/2 top-2 z-10 -translate-x-1/2 @md:top-3.5">
+        <div className="board-timer pointer-events-none absolute left-1/2 top-2 z-10 -translate-x-1/2 @md:top-3.5">
           <TableTimerBadge timer={tableTimer} encounter={encounter} quiet={canDirect} />
         </div>
       ) : null}
