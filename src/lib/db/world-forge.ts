@@ -298,6 +298,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         power: faction.power,
         goal: faction.goal,
         ...(faction.kind === "deity" ? { god: true } : {}),
+        ...(faction.hidden ? { unheard: true } : {}),
         ...(faction.ranks.length ? { ranks: faction.ranks.map((rank) => rank.name).join(", ") } : {}),
       },
     });

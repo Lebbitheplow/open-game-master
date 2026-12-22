@@ -132,8 +132,11 @@ export function emptyParty(): PartyState {
 // a standing last moved are not: favour is told through the factions route,
 // which knows whose character the reader plays (faction-view.ts). The books
 // go out empty rather than missing, so an app that reads them finds none.
-export function publicParty(party: PartyState): PartyState {
-  return { ...party, favour: {}, rankGifts: [], rankEffects: [], reputationMovedAt: {}, factionReview: null };
+// `hidden`: the factions the party has not heard of (db/factions.ts), whose
+// standing would say that something is there.
+export function publicParty(party: PartyState, hidden: ReadonlySet<string>): PartyState {
+  const reputation = Object.fromEntries(Object.entries(party.reputation ?? {}).filter(([id]) => !hidden.has(id)));
+  return { ...party, reputation, favour: {}, rankGifts: [], rankEffects: [], reputationMovedAt: {}, factionReview: null };
 }
 
 // Anything unreadable reads as an empty party rather than throwing: a corrupt

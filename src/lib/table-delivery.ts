@@ -54,6 +54,7 @@ import { redactRoll, rollAccessFor, type RollView } from "@/lib/dm/viewer";
 import { audienceOf, type SeatRight } from "@/lib/event-audience";
 import { offerVisibleTo, publicItemProposal, readProposal } from "@/lib/dm/proposal-view";
 import { knownCast } from "@/lib/dm/cast-logic";
+import { hiddenFactionIds } from "@/lib/db/factions";
 import { publicParty, type PartyState } from "@/lib/dm/party-logic";
 import { listEffects } from "@/lib/db/active-effects";
 import { getBattleMapForEncounter, getTokenByRef, listHiddenRefIds } from "@/lib/db/battle-maps";
@@ -188,8 +189,9 @@ export function isSeatOnly(type: string, payload: unknown): boolean {
 }
 
 // The payload as the whole table may hold it, which is what the log stores
-// and what the fast path sends every seat.
-export function tablePayload(type: string, payload: unknown): unknown {
+// and what the fast path sends every seat. `campaignId`: whose factions the
+// party has not heard of are kept out of its record.
+export function tablePayload(type: string, payload: unknown, campaignId?: string): unknown {
   const offer = ownerOnlyOfferOf(type, payload);
   if (offer) {
     return { proposal: { id: offer.id, ownerOnly: true } };
@@ -214,7 +216,7 @@ export function tablePayload(type: string, payload: unknown): unknown {
   }
   if (type === "party_updated") {
     const party = asPayload(asPayload(payload)?.party);
-    return party ? { ...(payload as Payload), party: publicParty(party as unknown as PartyState) } : payload;
+    return party ? { ...(payload as Payload), party: publicParty(party as unknown as PartyState, campaignId ? hiddenFactionIds(campaignId) : new Set()) } : payload;
   }
   const cast = castOf(type, payload);
   if (cast) {
@@ -313,7 +315,7 @@ export function hiddenFromSeat<T>(campaignId: string, fullMap: boolean, value: T
 // a campaign is stored and sent through this (src/lib/events.ts).
 const NAMES_HIDDEN = new WeakSet<object>();
 export function tablePayloadFor(campaignId: string, type: string, payload: unknown): unknown {
-  const stored = tablePayload(type, payload);
+  const stored = tablePayload(type, payload, campaignId);
   if (!NAMING_TYPES.has(type) || !stored || typeof stored !== "object") {
     return stored;
   }
@@ -381,7 +383,7 @@ export function payloadForViewer(
   if (audience.kind === "table") {
     // A party logged before its favour was kept out of the log is filtered
     // on the way out as well.
-    return type === "party_updated" ? tablePayload(type, stored) : stored;
+    return type === "party_updated" ? tablePayload(type, stored, viewer?.campaign()?.id) : stored;
   }
 
   if (type === "location_updated" || type === "location_map_ready") {

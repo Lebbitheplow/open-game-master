@@ -1,6 +1,6 @@
 import { getCampaignById, setStoryArc, type Campaign } from "@/lib/db/campaigns";
 import { deleteEffect, insertEffect, listEffects } from "@/lib/db/active-effects";
-import { listFactions } from "@/lib/db/factions";
+import { getFaction, listFactions } from "@/lib/db/factions";
 import { insertItemProposal } from "@/lib/db/item-proposals";
 import { getParty, setParty } from "@/lib/db/party";
 import { upsertPrepCards } from "@/lib/db/prep-cards";
@@ -61,7 +61,8 @@ function holders(campaignId: string, faction: Faction, sheetId?: string): Charac
 // taken out) is lifted. Idempotent, so every move can simply call it.
 export function reconcileRankEffects(campaignId: string): boolean {
   const party = getParty(campaignId);
-  const factions = listFactions(campaignId).filter((faction) => faction.ranks.some((rank) => rank.blessing));
+  // Nothing is laid by one the party has not heard of (settleRanks).
+  const factions = listFactions(campaignId).filter((faction) => !faction.hidden && faction.ranks.some((rank) => rank.blessing));
   const sheets = listSheets(campaignId).filter((sheet) => !sheet.isCompanion);
   const holdings = factions.flatMap((faction) =>
     sheets.map((sheet) => ({
@@ -199,11 +200,16 @@ export type StandingMoved = { faction: Faction; before: number; after: number; w
 
 // What a move from `before` to `after` does with the ranks: the table's line
 // for each rank reached or lost, the gifts, hooks and effects. Returns the
-// storyteller's words for it.
+// storyteller's words for it. With a faction or god the party has not heard
+// of, the number alone moves: a rank named, a gift or a blessing would tell
+// them of it, so what it earns waits until they hear (settleShown).
 export function settleRanks(campaign: Campaign, faction: Faction, before: number, after: number, sheetId?: string): { gained: FactionRank[]; lost: FactionRank[]; notes: string[] } {
   const { gained, lost } = rankChange(faction.ranks, before, after);
   if (!gained.length && !lost.length) {
     return { gained, lost, notes: [] };
+  }
+  if (faction.hidden) {
+    return { gained: [], lost: [], notes: [`The party has not heard of ${faction.name}, so nobody is told: what the standing earns comes once they have.`] };
   }
   const deity = faction.kind === "deity";
   const takers = holders(campaign.id, faction, sheetId);
@@ -270,6 +276,21 @@ export function setStanding(campaign: Campaign, faction: Faction, value: number,
   });
   const who = deity ? (sheetId ? getSheetById(sheetId)?.name ?? "A worshipper" : "A worshipper") : "The party";
   return { faction, before, after, who, ...settled };
+}
+
+// The table has just heard of these (src/lib/dm/factions-heard.ts): what the
+// party's standing, or each character's favour, had already earned with them.
+export function settleShown(campaignId: string, factionIds: readonly string[]): void {
+  const campaign = getCampaignById(campaignId);
+  if (!campaign || campaign.kind === "workshop") return;
+  for (const id of factionIds) {
+    const faction = getFaction(id);
+    if (!faction || faction.hidden) continue;
+    const holding = faction.kind === "deity" ? listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => sheet.id) : [undefined];
+    for (const sheetId of holding) {
+      settleRanks(campaign, faction, 0, standingWith(campaignId, faction, sheetId), sheetId);
+    }
+  }
 }
 
 function reviewWithout(review: { ids: string[]; at: string }, factionId: string): { ids: string[]; at: string } | null {

@@ -28,6 +28,10 @@ export type Faction = {
   ranks: FactionRank[];
   // The deeds its people (or a god's worshippers) are judged by.
   values: FactionValues;
+  // The party has not heard of it yet: no player is sent it, by name or
+  // otherwise, until the story names it (src/lib/dm/factions-heard.ts) or
+  // whoever steers the story shows it.
+  hidden: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -265,7 +269,7 @@ export function renderFactionsForPrompt(
       return `${base}${faction.blurb ? `: ${faction.blurb}` : ""}`;
     }
     const named = attention.named.get(faction.id) ?? 0;
-    const mark = named >= NAMED_MARK_AT ? ` | named in ${named} recent lines since its standing last moved` : "";
+    const mark = `${faction.hidden ? " | the party has not heard of it" : ""}${named >= NAMED_MARK_AT ? ` | named in ${named} recent lines since its standing last moved` : ""}`;
     return `${base}: ${faction.blurb}${faction.goal ? ` | GOAL (GM-only): ${faction.goal}` : ""} | power ${faction.power}/5${mark}`;
   });
   if (!dmView) {

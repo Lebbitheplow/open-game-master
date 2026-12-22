@@ -35,8 +35,13 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const deityId = parsed.data.deityId;
   if (deityId) {
     const deity = getFaction(deityId);
-    if (!deity || deity.campaignId !== campaignId || deity.kind !== "deity") {
+    // One the party has not heard of is refused in the same words to a
+    // player, who is not to learn that it is there.
+    if (!deity || deity.campaignId !== campaignId || deity.kind !== "deity" || (deity.hidden && !steersStory(context))) {
       return Response.json({ error: "That is not one of this world's gods." }, { status: 400 });
+    }
+    if (deity.hidden) {
+      return Response.json({ error: `The party has not heard of ${deity.name} yet. Show it to them in Factions first.` }, { status: 409 });
     }
   }
   const party = getParty(campaignId);

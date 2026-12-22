@@ -1,5 +1,5 @@
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
-import { listFactions } from "@/lib/db/factions";
+import { hiddenFactionIds, listFactions } from "@/lib/db/factions";
 import { listLocations } from "@/lib/db/locations";
 import { listLoreEntries } from "@/lib/db/lore";
 import { listNpcs } from "@/lib/db/npcs";
@@ -24,7 +24,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ cam
   }
   // A secret worked out in play is one the party knows, as everywhere else.
   const doc = withPlayLearned(campaignId, getWorldDoc(campaignId));
-  const heard = new Map(listPlaceRecords(campaignId).map((record) => [record.locationId, placeStateForSeat(record.state, record.history, false).state]));
+  const hidden = hiddenFactionIds(campaignId);
+  const heard = new Map(listPlaceRecords(campaignId).map((record) => [record.locationId, placeStateForSeat(record.state, record.history, false, hidden).state]));
   return Response.json(
     playerWorld({
       lore: listLoreEntries(campaignId),

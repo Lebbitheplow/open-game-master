@@ -67,5 +67,5 @@ export function factionView(faction: Faction, context: { party: PartyState; npcs
     faithful: deity ? context.sheets.filter((sheet) => party.patrons[sheet.id] === faction.id).map((sheet) => ({ id: sheet.id, name: sheet.name })) : [],
     members,
   };
-  return dm ? { ...base, goal: faction.goal, power: faction.power, values: faction.values } : base;
+  return dm ? { ...base, goal: faction.goal, power: faction.power, values: faction.values, hidden: faction.hidden } : base;
 }

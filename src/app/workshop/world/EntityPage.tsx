@@ -64,13 +64,15 @@ const TABLE_WORDS: Record<string, string> = {
   ranks: "Ranks",
   // A place the GM keeps off the players' map until they reach it.
   hidden: "Hidden until reached",
+  // A faction or a god no player reads of yet, marked in Factions.
+  unheard: "The party has not heard of it",
   category: "Lore shelf",
   visibility: "Read by",
   pinned: "Pinned: included in every GM turn",
 };
 
 // Facts whose label says it all: "A god", not "A god yes".
-const LABEL_ALONE = new Set(["god", "hidden"]);
+const LABEL_ALONE = new Set(["god", "hidden", "unheard"]);
 
 function tableValue(key: string, value: string | number | boolean, t: (k: string) => string): string {
   if (typeof value === "boolean") return value ? (LABEL_ALONE.has(key) ? " " : t("yes")) : "";

@@ -6,6 +6,7 @@ import type { GeneratedImage, ImageRequest } from "@/lib/types";
 import { parseMessageIntent, type MessageIntent } from "@/lib/dm/intent-logic";
 import { isSystemGlyph, type SystemGlyph } from "@/lib/system-glyphs";
 import { noteNamesHeard } from "@/lib/dm/cast";
+import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { isHaltedTurnNotice } from "@/lib/campaign-types";
 
 export type CampaignMessage = {
@@ -190,12 +191,14 @@ export function insertCampaignMessage(
 }
 
 // The names a GM or system message says to the table, as it now reads,
-// are known from here on (src/lib/dm/cast.ts noteNamesHeard, issue 650).
+// are known from here on (src/lib/dm/cast.ts noteNamesHeard, issue 650), a
+// faction's or a god's among them (src/lib/dm/factions-heard.ts).
 // The speakers counted are those of the lines this text still holds: a
 // reroll's speech covers every take, and a take not shown said nothing.
 function namesHeardIn(message: CampaignMessage | null) {
   if (message && message.authorType !== "player") {
     noteNamesHeard(message.campaignId, message.content, message.speech.filter((spoken) => message.content.includes(spoken.line)));
+    noteFactionsHeard(message.campaignId, message.content);
   }
 }
 

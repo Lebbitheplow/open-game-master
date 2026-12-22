@@ -63,7 +63,9 @@ export function shopPerks(campaignId: string, shop: Pick<Shop, "keeperNpcId" | "
   const own = keeper?.factionId ? getFaction(keeper.factionId) : null;
   const holder = touchesCounter(own, campaignId) ? null : holderOfShopPlace(campaignId, shop);
   const faction = touchesCounter(own, campaignId) ? own : holder ? getFaction(holder) : null;
-  if (!touchesCounter(faction, campaignId)) {
+  // One the party has not heard of must not show itself in a price, or by
+  // name beside it.
+  if (!touchesCounter(faction, campaignId) || faction.hidden) {
     return null;
   }
   const standing = standingWith(campaignId, faction, buyerId);
