@@ -56,7 +56,9 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ ca
   // The clock's own fields as they stood are kept as an earlier version
   // first, with who wrote them (src/lib/db/record-versions.ts); its ticks
   // are play, kept in its own history.
-  const fields = (draft: ClockDraft) => ({ name: draft.name, segments: draft.segments, attachKind: draft.attachKind, attachId: draft.attachId, fills: draft.fills, pace: draft.pace });
+  // The place it changes when it fills is one of those fields: a save that
+  // only changes it keeps a version too, and opening one brings it back.
+  const fields = (draft: ClockDraft) => ({ name: draft.name, segments: draft.segments, attachKind: draft.attachKind, attachId: draft.attachId, fills: draft.fills, pace: draft.pace, placeEffect: draft.placeEffect ?? null });
   keepRecordVersion("clock", campaignId, clockId, { name: current.name, data: fields(current), savedAt: current.updatedAt }, { name: clock.name, data: fields(clock) });
   const updated = updateStoryClockDraft(campaignId, clockId, clock);
   noteEdit(campaignId, `clock:${clockId}`, context.user.id);

@@ -204,4 +204,31 @@ await test("A turn carries the lore its keys name: an alias the GM kept in World
   assert.equal(included["Weather lore"], undefined);
 });
 
+await test("A clock's earlier version holds the place it changed: a save that only changes the place keeps one, and the version gives the place back.", async () => {
+  const { insertStoryClock, getStoryClock } = await import("../src/lib/db/story-clocks.ts");
+  const shop = createWorkshop(owner, { title: "Clock versions" }).id;
+  const siege = { place: "Millbrook", state: "besieged", faction: "" };
+  const clock = insertStoryClock(shop, { name: "The siege", segments: 4, attachKind: "threat", attachId: "", fills: "The town falls.", pace: "day", placeEffect: siege });
+  const route = await world.route("campaigns/[campaignId]/dm/clocks/[clockId]");
+  world.signIn(world.owner);
+  const save = async (body) => {
+    const response = await route.PATCH(new Request("http://test/", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }), { params: Promise.resolve({ campaignId: shop, clockId: clock.id }) });
+    assert.equal(response.status, 200, await response.clone().text());
+  };
+  // Only the place changes: razed in place of besieged.
+  await save({ placeEffect: { place: "Millbrook", state: "razed", faction: "" } });
+  assert.equal(getStoryClock(shop, clock.id).placeEffect.state, "razed");
+  let versions = listRecordVersions("clock", shop, clock.id);
+  assert.equal(versions.length, 1, "a save that changed only the place kept no version");
+  assert.deepEqual(versions[0].data.placeEffect, siege);
+  // The place change taken off: the version before says what it was.
+  await save({ placeEffect: null });
+  versions = listRecordVersions("clock", shop, clock.id);
+  assert.equal(versions.length, 2);
+  assert.equal(versions[0].data.placeEffect.state, "razed");
+  // A save that changes nothing still keeps none.
+  await save({ name: "The siege" });
+  assert.equal(listRecordVersions("clock", shop, clock.id).length, 2);
+});
+
 finish();
