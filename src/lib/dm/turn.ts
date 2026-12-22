@@ -2069,9 +2069,9 @@ export function dmTurnTools(
 // (relationship_beat, add_companion) goes in its shape out of a fight, the
 // larger one; its handler holds a fight to the smaller.
 function steadyTurnTools(campaign: Campaign, imageEnabled: boolean): unknown[] {
-  const outside = turnToolDefinitions(campaign, false, imageEnabled, false);
+  const outside = turnToolDefinitions(campaign, false, imageEnabled, false, true);
   const named = new Set(outside.map((tool) => tool.function.name));
-  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false).filter((tool) => !named.has(tool.function.name));
+  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false, true).filter((tool) => !named.has(tool.function.name));
   return shareSceneChoices([...outside, ...fightOnly]);
 }
 
@@ -2080,6 +2080,7 @@ function turnToolDefinitions(
   inEncounter: boolean,
   imageEnabled: boolean,
   leanTools: boolean,
+  steady = false,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
   // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
@@ -2141,7 +2142,7 @@ function turnToolDefinitions(
     ...(inEncounter ? exploreTools.filter((tool) => tool.function.name !== "downtime") : exploreTools),
     // Handouts and the quest log are read at the table's pace, not mid-round.
     ...(inEncounter ? [] : binderTools),
-    ...(inEncounter ? [] : factionToolsFor(campaign.id)),
+    ...(inEncounter ? [] : factionToolsFor(campaign.id, steady)),
     ...(inEncounter ? [] : shopTools),
     ...(inEncounter || !campaign.gameSettings.worldSimulation ? [] : settlementTools),
     // The party's shared pack and common purse. Out of combat only, like
