@@ -21542,7 +21542,7 @@
     "a spell a creature has just cast at them": "заклинание, только что направленное существом на персонажа",
     "a saving throw a creature has just forced on them": "спасбросок, который существо только что навязало персонажу",
     "a creature dying within 30 feet of them": "существо, умирающее в пределах 30 футов от персонажа",
-    "an attack that has just hit one of the strikers": "атаку, только что попавшую по одному из ударников",
+    "an attack that has just hit one of the strikers": "атаку, только что попавшую по одному из атакующих из группы",
     "an attack roll or a saving throw made within 30 feet of them": "бросок атаки или спасбросок в пределах 30 футов от персонажа",
     "a roll made with advantage or disadvantage within 60 feet of them": "бросок с преимуществом или помехой в пределах 60 футов от персонажа",
     "a weapon attack that hit, made by a creature within 60 feet of them": "попавшую атаку оружием, совершённую существом в пределах 60 футов от персонажа",
