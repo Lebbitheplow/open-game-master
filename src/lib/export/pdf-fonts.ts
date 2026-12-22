@@ -238,8 +238,10 @@ let bookCoverage: Promise<Set<number>> | null = null;
 
 // The letters the book's own faces set: the serif and its bold, which every
 // other face falls back to (src/lib/book/book-type.ts).
-function bookLetters(): Promise<Set<number>> {
-  bookCoverage ??= loadBookFonts().then((fonts) => new Set([...fontkit.create(fonts.serif).characterSet, ...fontkit.create(fonts.bold).characterSet]));
+const lettersOf = (fonts: BookFonts) => new Set([...fontkit.create(fonts.serif).characterSet, ...fontkit.create(fonts.bold).characterSet]);
+function bookLetters(fonts?: BookFonts): Promise<Set<number>> {
+  if (fonts) return Promise.resolve(lettersOf(fonts));
+  bookCoverage ??= loadBookFonts().then(lettersOf);
   return bookCoverage;
 }
 
@@ -261,10 +263,13 @@ export type FallbackOptions = {
   // download alone).
   host?: boolean;
   folder?: string;
+  // The book's faces, when the caller has them already (a test that runs
+  // away from the server's folder).
+  book?: BookFonts;
 };
 
 export async function fallbackFontsFor(text: string, options: FallbackOptions = {}): Promise<FallbackFonts> {
-  const book = await bookLetters();
+  const book = await bookLetters(options.book);
   const letters = lettersBeyond(text, (codePoint) => book.has(codePoint)).filter(isSettable);
   const none: FallbackFonts = { fonts: [], families: [], unfound: [] };
   if (!letters.length) return none;

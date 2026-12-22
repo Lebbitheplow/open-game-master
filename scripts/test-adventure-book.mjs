@@ -235,6 +235,29 @@ await test("lines break at spaces, Chinese breaks anywhere, and each character f
   assert.deepEqual(proseBlocks("Intro **bold** here\n- one\n2. two\n# Head").map((block) => [block.kind, block.bullet]), [["p", ""], ["li", "•"], ["li", "2."], ["h", ""]]);
 });
 
+await test("a fallback face sets what the book's faces lack, Thai breaks between words, and right-to-left words read right to left", () => {
+  const latin = (cp) => cp < 0x2e80 && !(cp >= 0x0590 && cp <= 0x0e7f);
+  const faces = {
+    serif: { widthOf: (text, size) => [...text].length * size * 0.5, covers: latin },
+    bold: { widthOf: (text, size) => [...text].length * size * 0.55, covers: latin },
+    italic: { widthOf: (text, size) => [...text].length * size * 0.5, covers: latin },
+    display: { widthOf: (text, size) => [...text].length * size * 0.6, covers: (cp) => cp < 0x400 },
+    displayBold: { widthOf: (text, size) => [...text].length * size * 0.6, covers: (cp) => cp < 0x400 },
+    fallback1: { widthOf: (text, size) => [...text].length * size * 0.5, covers: (cp) => (cp >= 0x0590 && cp <= 0x0e7f) || cp >= 0x2e80 },
+    cjk: { widthOf: (text, size) => [...text].length * size, covers: () => true },
+  };
+  const span = (text, font = "serif") => ({ text, font, size: 10, color: [0, 0, 0] });
+  assert.deepEqual(splitByCoverage(faces, span("Lamp 灯", "display")).map((part) => [part.font, part.text]), [["display", "Lamp "], ["fallback1", "灯"]], "a real face before the browser's picture of the words, Latin kept in the book's face");
+  const thai = "ผู้ใหญ่กำลังเดินทางไปที่นี่";
+  const lines = breakLines(faces, [span(thai)], { width: 40 });
+  assert.ok(lines.length > 1);
+  assert.equal(lines.map((line) => line.pieces.map((piece) => piece.text).join("")).join(""), thai);
+  assert.ok(lines.every((line) => !/^[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/u.test(line.pieces[0].text)), "no line starts with a vowel or tone mark torn from its letter");
+  assert.ok(lines.every((line) => ["ผู้ใหญ่", "กำลัง", "เดิน", "ทาง", "ไป", "ที่", "นี่"].some((word) => line.pieces[0].text.startsWith(word))), "each line starts on a word");
+  const hebrew = breakLines(faces, [span("Mira: שלום עולם.")], { width: 400, align: "justify" });
+  assert.deepEqual(hebrew[0].pieces.map((piece) => piece.text), ["Mira: .", "עולם", "שלום"], "the Hebrew words turn round, the full stop lands at their left");
+});
+
 const font = (name) => new Uint8Array(readFileSync(new URL(`../public/assets/fonts/book/${name}.ttf`, import.meta.url)));
 const fonts = { serif: font("book-serif"), bold: font("book-serif-bold"), italic: font("book-serif-italic"), display: font("book-display"), displayBold: font("book-display-bold") };
 const images = new Map([cover, map, face].map((picture) => [picture.url, { bytes: picture.bytes, format: "png" }]));
