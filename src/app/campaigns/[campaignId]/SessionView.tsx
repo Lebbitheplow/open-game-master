@@ -1882,7 +1882,7 @@ export function SessionView({
           dmSeat: caps.adjudicates,
           steersStory: caps.steersStory,
           aiTable: campaign.gameSettings?.dmMode === "ai" || campaign.gameSettings?.dmMode === "steered",
-        })}
+        }, t)}
       />
       ) : null}
 

@@ -132,7 +132,7 @@ export function actionCard(sheet: CharacterSheet, turn: HandTurn, held: HeldActi
   // Two or more creatures from one use, shared out in the Hand.
   const shared = area ? null : spellShares(mech, level, slot?.level ?? null, sheet.level);
   if (shared) card.shares = shared;
-  const words = spellTargetWords(card);
+  const words = spellTargetWords(card, t);
   if (words) card.targetWords = words;
   const inFight = inFightOf(turn);
   const priceGate: Gate =

@@ -1896,7 +1896,7 @@
     "lib/dice-script-logic.ts#whole": [["identity",1,"a forced face aimed at one creature, by textKey on both sides of its name on the table"]],
     "lib/dice.ts#first": [["key",1,"a d20's kept die"]],
     "lib/dice.ts#number": [["key",10,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
-    "lib/dice.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",2,"a dice term's sign; a d20 term's count and kept die (rolledAdvantage)"]],
+    "lib/dice.ts#partial": [["key",1,"a placeholder of the engine's own English line, filled in"],["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",2,"a dice term's sign; a d20 term's count and kept die (rolledAdvantage)"]],
     "lib/dice.ts#whole-single": [["key",1,"dice terms rejoined"]],
     "lib/dice/dice-box-lifecycle.ts#whole": [["key",1,"event types"]],
     "lib/dice/dice-look.ts#number": [["key",2,"a hex colour's channels and the size that starts a canvas font string, never a record's name"]],
@@ -4076,6 +4076,7 @@
     ],
     "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."],["parse",1,"a cast variant after a spell effect's name (fire shield (cold), magic weapon +1): the name read through the spells table, the damage type through its own words"]],
     "lib/battlemap/cast-refusal-words.ts#partial": [["parse",2,"the cast guard's refusal sentences read by their whole pattern, to show them in the reader's words; a sentence no pattern reads keeps the engine's English"]],
+    "lib/battlemap/enemy-refusal-words.ts#partial": [["pattern",1,"a fixed pattern over the engine's own refusal, a sentence that is shown and reads no record's name"]],
     "lib/battlemap/hand-display.ts#keyed": [
       [
         "key",

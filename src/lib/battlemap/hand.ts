@@ -125,7 +125,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
   const derived = computeSheetDerived(sheet);
   const profs = sheet.proficiencies.weapons;
   const allowed = Math.max(1 + riders.extraAttacks, turn.attacksAllowed ?? 0);
-  const standing = standingGate(sheet, turn, "attack");
+  const standing = standingGate(sheet, turn, "attack", t);
   // Martial Arts only with no armor and no shield (the engine's own gate).
   const martialArts = martialArtsApplies(sheet);
   // A shield on the arm keeps a versatile weapon in one hand, whatever is
@@ -220,7 +220,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
     // Which weapon is out, on the card itself (held-default.ts): a player
     // could not tell, and asked for one they thought was drawn.
     const wield = natural ? undefined : wieldOf(sheet, name);
-    if (wield === "stowed") notes.push(guessDrawNote(sheet, name) ?? t("Packed away: the attack draws it with your free object interaction."));
+    if (wield === "stowed") notes.push(guessDrawNote(sheet, name, t) ?? t("Packed away: the attack draws it with your free object interaction."));
     if (!offHand && allowed > 1) notes.push(tp("Extra Attack: {count} swings on this action.", "Extra Attack: {count} swings on this action.", { count: allowed }));
     if (riders.sneakAttackDice > 0 && profile.sneakEligible) {
       notes.push(t("Sneak Attack +{dice}d6 once a turn when it applies.", { dice: riders.sneakAttackDice }));
@@ -233,7 +233,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       ? attackDamageLine({ sheet, turn, profile, riders, kind: "weapon", atRange: true }, t).damage
       : null;
     const thrownDamage = thrown && thrown !== damage ? thrown : null;
-    if (thrownDamage) notes.push(`Thrown at range: ${thrownDamage}, without the melee bonuses.`);
+    if (thrownDamage) notes.push(t("Thrown at range: {damage}, without the melee bonuses.", { damage: thrownDamage }));
     if (shillelagh) notes.push(`${shillelagh.note}.`);
     notes.push(...profile.riderNotes.map((note) => `${note}.`));
     if (!profile.proficient) notes.push(t("Not proficient."));
@@ -243,7 +243,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       notes.push(profile.thrown ? t("Versatile: say two hands in melee for the bigger die.") : t("Versatile: say two hands for the bigger die."));
     }
     const ammoKind = srd?.properties?.includes("ammunition") ? ammoKindForWeapon(srd.name) : null;
-    const ammoPick = ammoKind && !offHand && options.magicAmmo !== false ? ammoChoice(sheet.equipment, srd?.name) : null;
+    const ammoPick = ammoKind && !offHand && options.magicAmmo !== false ? ammoChoice(sheet.equipment, srd?.name, t) : null;
     const ammo = ammoKind ? findAmmo(sheet.equipment, ammoKind) : null;
     const empty = ammoKind !== null && ammo === null;
     const ammoLabel = ammoKind ? t(AMMO_KEY[ammoKind]) : "";
@@ -307,7 +307,7 @@ function attackCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders
       const opened: Gate = rule
         ? { reason: offHandProblemReason(rule.error, name, sheet.name, shieldName, dualWielder, t), spent: false }
         : null;
-      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t), opened, undrawnGate(sheet, turn, name, t));
+      return gated(card, standing, costGate("bonus", turn, sheet, `an off-hand attack with ${name}`, t, t("an off-hand attack with {weapon}", { weapon: name })), opened, undrawnGate(sheet, turn, name, t));
     }
     // The Auto-Loader Harness's extra firearm attack keeps its card open
     // (src/lib/srd/genre-b-steampunk-attacks.ts, as pc_attack spends it).
@@ -551,7 +551,7 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
   const prone = sheet.conditions.some((entry) => entry.trim().toLowerCase() === "prone");
   // A spell's hold (Web, Maze, Irresistible Dance): take_action escape breaks
   // it when no grapple does (src/lib/dm/spell-escape.ts).
-  const hold = grappled ? null : spellHoldOf(sheet);
+  const hold = grappled ? null : spellHoldOf(sheet, t);
   const cards: HandCard[] = [];
   const athletics = derived.skills.athletics ?? derived.abilityMods.str;
   const make = (basic: (typeof BASICS)[number], route: BonusRoute | null): HandCard => {
@@ -627,8 +627,8 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
     // (src/lib/dm/ar-ws-squeeze.ts): 5 feet of movement, so the card costs
     // no action and rolls nothing.
     if (basic.id === "escape" && squeezeSlips(sheet)) {
-      const slip: HandCard = { ...make(basic, null), cost: "free", dice: "", roll: "no roll", condition: "", rules: `${slipFeatureOf(sheet)?.name ?? "Your slip"}: you slip free for 5 feet of movement. No action, no roll.` };
-      cards.push(gated(slip, standingGate(sheet, turn, "move")));
+      const slip: HandCard = { ...make(basic, null), cost: "free", dice: "", roll: t("no roll", { context: "table.hand.roll.none" }), condition: "", rules: t("{feature}: you slip free for 5 feet of movement. No action, no roll.", { feature: slipFeatureOf(sheet)?.name ?? t("Your slip") }) };
+      cards.push(gated(slip, standingGate(sheet, turn, "move", t)));
       continue;
     }
     // Escape is only there to take while something holds you.
@@ -740,15 +740,15 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
     ...attacks,
     ...riderCards(sheet, turn, riders, t),
     ...spells,
-    ...ringSpellCards(sheet, turn, riders, options).map(swung),
-    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t).map(swung)),
+    ...ringSpellCards(sheet, turn, riders, options, t, locale).map(swung),
+    ...(options.items === false ? [] : itemSpellCards(sheet, turn, riders, options, t, locale).map(swung)),
     ...features,
     // A workshop feature's actions (hand-actions.ts).
     ...actionCards(sheet, turn, options, t, locale).map(swung),
     ...optionCards(sheet, turn, t),
     ...intimidatingPresenceCards(sheet, turn, t),
     ...subclassSpendCards(sheet, turn, taken, options.board, t),
-    ...featureDoorCards(sheet, turn, spells),
+    ...featureDoorCards(sheet, turn, spells, t),
     ...kiCards(sheet, turn, t),
     ...basicCards(sheet, turn, riders, options.board, t).map((card) => (card.id === "basic:ready" ? withReadySpells(card, spells, t) : card)),
     ...gearCards(sheet, turn, options.gear, options.board?.walled, t),

@@ -180,9 +180,11 @@ export function attackOptionsFor(
   if ((holds(sheet, "reckless attack") || glory) && melee) {
     options.push({
       id: "reckless",
-      label: glory ? "Death or Glory" : t("Reckless"),
+      label: glory ? t("Death or Glory") : t("Reckless"),
       note: glory
-        ? `Advantage on your melee attacks this turn${holds(sheet, "ride eternal") ? "" : "; attacks against you have advantage until your next turn"}.`
+        ? holds(sheet, "ride eternal")
+          ? t("Advantage on your melee attacks this turn.")
+          : t("Advantage on your melee attacks this turn; attacks against you have advantage until your next turn.")
         : t("Advantage on your Strength melee attacks this turn; attacks against you have advantage until your next turn."),
       disabled: optionRefusal(sheet, turn, profile, derived, { reckless: true }),
     });
@@ -419,7 +421,7 @@ export function fastHandsCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT
     compose: true,
     intent: { card: "basic", action: "use-object", bonus: true },
   };
-  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t))];
+  return [gated(card, standingGate(sheet, turn, "bonus", t), costGate("bonus", turn, sheet, "Fast Hands (Use an Object)", t, t("Fast Hands: Use an object", { context: "table.hand.action" })))];
 }
 
 // Flurry of Blows: 1 ki and the bonus action, after the Attack action, for

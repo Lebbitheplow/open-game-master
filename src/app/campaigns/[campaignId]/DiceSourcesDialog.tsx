@@ -74,12 +74,12 @@ export function DiceSourcesPanel() {
       // A user cancelling the chooser throws too; only surface real failures.
       const message = err instanceof Error ? err.message : "";
       if (message && !/cancel|user gesture|no devices/i.test(message)) {
-        setError(message);
+        setError(t(message));
       }
     } finally {
       setConnecting(false);
     }
-  }, []);
+  }, [t]);
 
   return (
     <div className="space-y-4 text-sm">

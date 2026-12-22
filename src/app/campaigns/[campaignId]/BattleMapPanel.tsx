@@ -1265,7 +1265,7 @@ export function BattleMapPanel({
         setPairAskId(null);
         setTargeting(mode);
       },
-      mySheet && !scene ? boardHudGates(mySheet, encounter ?? null, { myTurn, currentName: view.currentTurnName }) : undefined,
+      mySheet && !scene ? boardHudGates(mySheet, encounter ?? null, { myTurn, currentName: view.currentTurnName }, t) : undefined,
       (reason) => setError(reason),
     );
     return [...(nativeHudSupported ? actions.map(action => action.disabled ? action : { ...action, onPick: () => {

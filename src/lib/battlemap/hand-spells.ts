@@ -29,6 +29,7 @@ import { affinityCastType } from "@/lib/srd/dragon-ancestor";
 import { heldAtWill, rechargeOf, resourceLevel, type ResourceDef, resourceName, sheetResourceDef } from "@/lib/srd/class-resources";
 import { resourceDisplayName, resourceGuidance } from "@/lib/srd/class-resources-fr";
 import { conditionWord } from "@/lib/battlemap/hand-display";
+import { contentName } from "@/lib/content/names";
 import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { psionicOptions } from "@/lib/dm/option-costs";
 import { ACTION_SURGED, WEAPON_HIT } from "@/lib/dm/action-budget";
@@ -590,7 +591,7 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
   // here it was refused in every state, out of a fight too. A ring's own gates
   // already say so (hand-ring.ts waitsForTrigger).
   const waits: Gate = cost === "reaction" ? waitsForTrigger(name, false, t, fact.runsAs) : null;
-  if (stored) return gated(card, ...stored.gates, noNumbers ? { reason: `${stored.ring} casts ${name} with its user's own spell numbers, and ${sheet.name} has none.`, spent: false } : null);
+  if (stored) return gated(card, ...stored.gates, noNumbers ? { reason: t("{item} casts {spell} with its user's own spell numbers, and {name} has none.", { item: stored.ring, spell: contentName("spells", name, locale), name: sheet.name }), spent: false } : null);
   return gated(
     card,
     standingGate(sheet, turn, cost === "reaction" ? "reaction" : "cast", t),
@@ -895,7 +896,7 @@ export function featureCards(sheet: CharacterSheet, turn: HandTurn, t: T = enT, 
           ? { reason: t("Action Surge is used once a turn; the other use waits for a later turn."), spent: true }
           : null,
         costGate(cost, turn, sheet, name, t),
-        id === "indomitable" ? failedSaveGate(def.displayName, turn) : null,
+        id === "indomitable" ? failedSaveGate(def.displayName, turn, t) : null,
         // What the counter's own row asks first (counter-rules.ts): Rage while
         // raging, Unearthly Recovery above half, a minute's work in a fight.
         gateOf(counterGate(def, sheet, inFightOf(turn))),
