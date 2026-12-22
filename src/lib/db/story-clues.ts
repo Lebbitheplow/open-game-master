@@ -202,14 +202,17 @@ export function setRevelationLearned(campaignId: string, revelation: Pick<Revela
 export function copyStoryClues(
   fromCampaignId: string,
   toCampaignId: string,
-  options: { keepState: boolean; target: (clue: Clue) => Clue["target"]; only?: (clue: Clue) => boolean },
+  options: { keepState: boolean; target: (clue: Clue) => Clue["target"]; only?: (clue: Clue) => boolean; revelation?: (clue: Clue) => string },
 ): number {
   const keyOf = (clue: Clue) => `${clue.revelationId}\u0000${textKey(clue.text)}`;
   const existing = new Map(listStoryClues(toCampaignId).map((clue) => [keyOf(clue), clue.id]));
   let copied = 0;
-  for (const clue of listStoryClues(fromCampaignId)) {
+  for (const source of listStoryClues(fromCampaignId)) {
+    if (options.only && !options.only(source)) continue;
+    // What the clue reveals as the copy knows it: its own id, unless the
+    // caller says the secret arrived under another.
+    const clue = options.revelation ? { ...source, revelationId: options.revelation(source) } : source;
     const key = keyOf(clue);
-    if (options.only && !options.only(clue)) continue;
     const already = existing.get(key);
     if (already) {
       // A clone's import brought the prep first; the clone then carries

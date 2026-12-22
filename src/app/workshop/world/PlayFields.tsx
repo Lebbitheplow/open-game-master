@@ -7,19 +7,24 @@ import { type PlayCandidate, type PlayField } from "@/lib/worldforge/play-fields
 import type { WorldEntity } from "@/lib/db/world-forge";
 import { useT } from "@/lib/locale";
 
-// "In play": a Cast member's faction and home, as play reads them, beside
-// the World links that say something about them (audit finding WF-12). A
-// link changes play only when the author applies it here; a false belief
-// is never offered, and a hidden truth only as the truth.
+// "In play": a Cast member's faction and home, and the bigger place a place
+// is part of, as play reads them, beside the World links that say something
+// about them (audit finding WF-12). A link changes play only when the author
+// applies it here; a false belief is never offered, and a hidden truth only
+// as the truth.
 
-const TITLE_KEYS: Record<PlayField, string> = { faction: "Faction in play", home: "Home in play" };
-const EFFECT_KEYS: Record<PlayField, string> = { faction: "The party's standing with this faction makes social checks with them easier or harder.", home: "The narrator places them here, and lists them among the people at this place." };
+const TITLE_KEYS: Record<PlayField, string> = { faction: "Faction in play", home: "Home in play", parent: "Part of, in play" };
+const EFFECT_KEYS: Record<PlayField, string> = {
+  faction: "The party's standing with this faction makes social checks with them easier or harder.",
+  home: "The narrator places them here, and lists them among the people at this place.",
+  parent: "The region map files this place under the bigger one, and the Codex and the storyteller read it as part of it. It is the same answer as Part of on the region map.",
+};
 
 export function PlayFields({ campaignId, entity, onChanged }: { campaignId: string; entity: WorldEntity; onChanged: () => void }) {
   const t = useT();
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  if (entity.shelf !== "npc" || !entity.inPlay.length) return null;
+  if (!entity.inPlay?.length) return null;
 
   async function apply(field: PlayField, candidate: PlayCandidate) {
     setBusy(candidate.linkId);

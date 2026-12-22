@@ -32,6 +32,8 @@ import { PlayerWorldView } from "./PlayerWorldView";
 import type { SceneLoss } from "@/lib/worldforge/scenes";
 import { SceneLosses } from "./SceneLosses";
 import { useT } from "@/lib/locale";
+import { ExportHeld, exportHolds, type ExportCheck } from "./ExportHeld";
+import { worldPlaceKey, type CodexAsk } from "./table-place";
 
 // WorldForge in the workshop, and at the play table as the World tab.
 // WorldForge is Smoebo's world-building app, built in with their blessing:
@@ -89,9 +91,6 @@ type ImportReport = {
 // A file that would not come in whole, waiting for the author's yes.
 type Held = { text: string; losses: string[]; scenes: SceneLoss[]; notes: string[] };
 
-// What a WorldForge file of this world could not carry, named before the
-// download (audit WF-19).
-type ExportCheck = { scenes: SceneLoss[]; notes: string[] };
 
 // The tool a record lives in, and optionally the record itself with the
 // World entry to come back to (src/lib/workshop/links.ts).
@@ -101,10 +100,9 @@ export type OpenSystem = (system: string, record?: { id: string; from: string })
 // campaign page has no address for it, and the tab's panel is drawn again
 // each time it is opened. A browser with no storage starts on the wiki.
 type Place = { view: View; entry: string | null };
-const placeKey = (campaignId: string) => `odm:world-place:${campaignId}`;
 function readPlace(campaignId: string): Place {
   try {
-    const raw = JSON.parse(sessionStorage.getItem(placeKey(campaignId)) ?? "null") as Partial<Place> | null;
+    const raw = JSON.parse(sessionStorage.getItem(worldPlaceKey(campaignId)) ?? "null") as Partial<Place> | null;
     const view = VIEWS.some((entry) => entry.value === raw?.view) ? (raw!.view as View) : "wiki";
     return { view, entry: typeof raw?.entry === "string" ? raw.entry : null };
   } catch {
@@ -113,7 +111,7 @@ function readPlace(campaignId: string): Place {
 }
 function keepPlace(campaignId: string, place: Place) {
   try {
-    sessionStorage.setItem(placeKey(campaignId), JSON.stringify(place));
+    sessionStorage.setItem(worldPlaceKey(campaignId), JSON.stringify(place));
   } catch {
     // The place is a convenience; without storage the tab opens on the wiki.
   }
@@ -126,6 +124,8 @@ export function WorldForgePanel({
   onOpenSystem,
   onCreate,
   refreshKey = 0,
+  livingKey = 0,
+  onOpenCodex,
 }: {
   campaignId: string;
   // The workshop, whose address holds the view and entry and which brings
@@ -142,6 +142,10 @@ export function WorldForgePanel({
   onCreate?: () => void;
   // Bumped when any record changed elsewhere (useWorkshopVersions).
   refreshKey?: number;
+  // At a table: bumped when a place's state or the news changed, and the
+  // door to a person's or place's Codex entry (the Story tab).
+  livingKey?: number;
+  onOpenCodex?: (ask: CodexAsk) => void;
 }) {
   const api = useWorld(campaignId);
   const t = useT();
@@ -268,7 +272,7 @@ export function WorldForgePanel({
       const response = await fetch(`${exportHref}?check=1`);
       const check = response.ok ? ((await response.json()) as ExportCheck) : null;
       if (!check) setExportError(t("The file could not be checked. Try again."));
-      else if (check.scenes.length) setExportHeld(check);
+      else if (exportHolds(check)) setExportHeld(check);
       else download();
     } catch {
       setExportError(t("The file could not be checked. Try again."));
@@ -318,29 +322,7 @@ export function WorldForgePanel({
       </div>
       )}
       {exportError ? <PanelError>{exportError}</PanelError> : null}
-      {exportHeld ? (
-        <div className="motion-pop flex flex-col gap-2 rounded-lg border border-amber-700/50 bg-amber-950/30 px-3 py-2 text-xs text-amber-100" role="alert" data-testid="world-export-losses">
-          <span>{t("A WorldForge file holds scenes in a line, so it cannot carry all of this storyboard. Nothing has been saved yet.")}</span>
-          <SceneLosses scenes={exportHeld.scenes} label={t("What each storyboard card would lose")} />
-          {exportHeld.notes.map((note) => (
-            <span key={note} className="text-stone-300">{note}</span>
-          ))}
-          <span className="text-stone-300">{t("A workshop bundle carries the whole adventure: every card, arrow and route, and what each card picked.")}</span>
-          <span className="flex flex-wrap gap-2">
-            <a href={exportHref} download onClick={() => setExportHeld(null)} className="pk-tap inline-flex items-center gap-1.5 rounded-lg border border-stone-600/60 bg-stone-900/50 px-2.5 py-1 text-xs text-stone-300 hover:border-amber-500/40 hover:text-amber-100 motion-press">
-              <Download className="size-3.5" /> {t("Save the file anyway")}
-            </a>
-            {onOpenSystem ? (
-              <KitButton tone="small" onClick={() => onOpenSystem("share")}>
-                {t("Share as a bundle instead")}
-              </KitButton>
-            ) : null}
-            <KitButton tone="small" onClick={() => setExportHeld(null)}>
-              {t("Cancel")}
-            </KitButton>
-          </span>
-        </div>
-      ) : null}
+      {exportHeld ? <ExportHeld check={exportHeld} href={exportHref} onClose={() => setExportHeld(null)} onShare={onOpenSystem ? () => onOpenSystem("share") : undefined} /> : null}
       {held ? (
         <div className="motion-pop flex flex-col gap-2 rounded-lg border border-amber-700/50 bg-amber-950/30 px-3 py-2 text-xs text-amber-100" role="alert" data-testid="world-import-losses">
           <span>{t("This file would not come in whole. Nothing has been brought in yet.")}</span>
@@ -427,7 +409,7 @@ export function WorldForgePanel({
         {world ? (
           // Keyed by view so the incoming one rises in instead of cutting.
           <div key={view} className="motion-tab">
-            {view === "wiki" ? <WikiView campaignId={campaignId} api={api} world={world} focus={focus} onFocus={setFocus} onOpenSystem={onOpenSystem} onOpenPrep={openPrep} onCreate={onCreate} onDraftWorld={canWrite && !atTable ? () => setView("outline") : undefined} atTable={atTable} canWrite={canWrite} canPaint={canPaint} canShowHandouts={canShowHandouts} /> : null}
+            {view === "wiki" ? <WikiView campaignId={campaignId} api={api} world={world} focus={focus} onFocus={setFocus} onOpenSystem={onOpenSystem} onOpenPrep={openPrep} onCreate={onCreate} onDraftWorld={canWrite && !atTable ? () => setView("outline") : undefined} atTable={atTable} canWrite={canWrite} canPaint={canPaint} canShowHandouts={canShowHandouts} livingKey={livingKey} onOpenCodex={onOpenCodex} /> : null}
             {view === "outline" ? <OutlineView api={api} world={world} onOpen={open} onOpenSystem={onOpenSystem} /> : null}
             {view === "forge" ? <ForgeView api={api} world={world} onOpen={open} /> : null}
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}

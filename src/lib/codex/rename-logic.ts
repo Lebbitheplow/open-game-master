@@ -89,7 +89,9 @@ export function replaceInJson(raw: string, from: string, to: string): Replaced {
 // ---- the preview ----
 
 // Where a change lands, in the order the preview lists them.
-export const RENAME_GROUPS = ["entries", "lore", "notes", "facts", "quests", "chapters", "recaps", "story"] as const;
+// "world" is the WorldForge document's own words (articles, hidden truths,
+// secrets, events, stubs, pins: src/lib/worldforge/rename-texts.ts).
+export const RENAME_GROUPS = ["entries", "world", "lore", "notes", "facts", "quests", "chapters", "recaps", "story"] as const;
 export type RenameGroup = (typeof RENAME_GROUPS)[number];
 
 // One stored text the rename may touch: which row and column, and whether
@@ -113,9 +115,12 @@ export type RenameCell = {
   // paragraphs): its first changed string is the sample line. Other JSON
   // (a quest's objectives, the GM's story plan) is counted, never quoted.
   readable?: boolean;
+  // The longest the stored field may be. A rename that would outgrow it
+  // leaves the text as written: the field's reader would cut the end off.
+  max?: number;
 };
 
-export type RenameChange = Omit<RenameCell, "value" | "label" | "quiet" | "pointer" | "readable"> & { before: string; after: string; count: number };
+export type RenameChange = Omit<RenameCell, "value" | "label" | "quiet" | "pointer" | "readable" | "max"> & { before: string; after: string; count: number };
 
 export type RenameSample = { label: string; before: string; after: string };
 
@@ -191,7 +196,7 @@ export function planRename(
   const prose = new Set(cells.filter((cell) => !cell.pointer && !cell.json && !cell.quiet && replaceName(cell.value, from, to).count).map((cell) => `${cell.table}:${cell.id}`));
   for (const cell of cells) {
     const replaced = cell.json ? replaceInJson(cell.value, from, to) : replaceName(cell.value, from, to);
-    if (!replaced.count) {
+    if (!replaced.count || (cell.max && replaced.text.length > cell.max)) {
       continue;
     }
     changes.push({ group: cell.group, table: cell.table, id: cell.id, column: cell.column, json: cell.json, before: cell.value, after: replaced.text, count: replaced.count });

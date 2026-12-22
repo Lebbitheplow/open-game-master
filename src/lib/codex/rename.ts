@@ -9,6 +9,10 @@ import { mergeAliases } from "@/lib/dm/entity-logic";
 import { textKey } from "@/lib/language/text-logic";
 import { isStorytellerFact, parseKnownBy } from "@/lib/dm/fact-logic";
 import { forgetCodexScan } from "@/lib/codex/codex";
+import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
+import { refOf } from "@/lib/worldforge/model";
+import { docTexts } from "@/lib/worldforge/rename-texts";
+import { WORLD, worldSession, type WorldSession } from "@/lib/codex/rename-world";
 import type { CodexKind } from "@/lib/codex/codex-logic";
 import {
   planRename,
@@ -94,7 +98,10 @@ function rows<T>(sql: string, ...args: unknown[]): T[] {
 // Who asked: their own notes are theirs to change, and the storyteller's own
 // secret facts are changed for everyone but quoted only to a seat that may
 // read them (an AI table's lead may not, src/lib/dm/viewer.ts).
-export type RenameViewer = { userId: string; storyteller: boolean };
+// `worldGroup` says the reader's dialog lists WorldForge's texts as their own
+// group. An app built before that group existed has no words for it, so for
+// such a reader those texts are counted with the entries they describe.
+export type RenameViewer = { userId: string; storyteller: boolean; worldGroup?: boolean };
 
 // Every stored text the rename reads, for the GM who asked. Notes are the
 // ones that GM may read: another player's private notes are their own words,
@@ -106,18 +113,22 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
       cells.push({ group, table, id, column, value, label, ...(json ? { json } : {}) });
     }
   };
+  // Each record's name by its WorldForge ref, for the document's texts below.
+  const names = new Map<string, string>();
   // The person or place themselves is changed structurally (below); every
   // other person and place that mentions them is a text like any other.
   for (const row of rows<{ id: string; name: string; trait: string; location: string; goals_json: string; relations_json: string }>(
     `SELECT id, name, trait, location, goals_json, relations_json FROM npcs WHERE campaign_id = ?`,
     campaignId,
   )) {
+    names.set(refOf("npc", row.id), row.name);
     add("entries", "npcs", row.id, "trait", row.trait, row.name);
     add("entries", "npcs", row.id, "location", row.location, row.name);
     add("entries", "npcs", row.id, "goals_json", row.goals_json, row.name, true);
     add("entries", "npcs", row.id, "relations_json", row.relations_json, row.name, true);
   }
   for (const place of listLocations(campaignId)) {
+    names.set(refOf("location", place.id), place.name);
     if (subject.kind === "place" && place.id === subject.id) {
       add("entries", "locations", place.id, "layout_description", place.layoutDescription, place.name);
       continue;
@@ -131,6 +142,7 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
     add("entries", "relationships", row.id, "memories_json", row.memories_json, row.character_name, true);
   }
   for (const row of rows<{ id: string; name: string; blurb: string; goal: string }>(`SELECT id, name, blurb, goal FROM factions WHERE campaign_id = ?`, campaignId)) {
+    names.set(refOf("faction", row.id), row.name);
     add("entries", "factions", row.id, "blurb", row.blurb, row.name);
     add("entries", "factions", row.id, "goal", row.goal, row.name);
   }
@@ -138,8 +150,21 @@ function cellsFor(campaignId: string, subject: Subject, viewer: RenameViewer): R
     add("entries", "campaigns", row.id, "story_arc_json", row.story_arc_json, "", true);
   }
   for (const row of rows<{ id: string; title: string; body: string }>(`SELECT id, title, body FROM lore_entries WHERE campaign_id = ?`, campaignId)) {
+    names.set(refOf("lore", row.id), row.title);
     add("lore", "lore_entries", row.id, "title", row.title, row.title);
     add("lore", "lore_entries", row.id, "body", row.body, row.title);
+  }
+  // WorldForge's own words about the same people and places: each entry's
+  // article, hidden truth, notes and written fields, the secrets, the dated
+  // events, the stubs and the names on the atlas. The storyteller's world
+  // block quotes them, so they follow the name. What is the GM's alone there
+  // is changed for everyone and quoted only to a seat that may read it, as
+  // the storyteller's facts are.
+  if (hasWorldDoc(campaignId)) {
+    const group: RenameGroup = viewer.worldGroup ? "world" : "entries";
+    for (const text of docTexts(getWorldDoc(campaignId), names)) {
+      cells.push({ group, table: WORLD, id: text.id, column: text.column, value: text.value, label: text.label, max: text.max, ...(text.secret && !viewer.storyteller ? { quiet: true } : {}) });
+    }
   }
   for (const note of listNotesVisibleTo(campaignId, viewer.userId, true)) {
     add("notes", "campaign_notes", note.id, "title", note.title, note.title || "");
@@ -266,7 +291,11 @@ export function previewRename(campaignId: string, kind: CodexKind, id: string, t
   return { from: subject.name, to: to.trim(), groups, total: plan.total + 1 };
 }
 
-function writeChange(change: RenameChange, value: string) {
+function writeChange(change: RenameChange, value: string, world: WorldSession) {
+  if (change.table === WORLD) {
+    world.write(change, value);
+    return;
+  }
   const columns = WRITABLE[change.table];
   if (!columns?.includes(change.column)) {
     throw new Error(`A rename may not write ${change.table}.${change.column}.`);
@@ -278,7 +307,10 @@ function writeChange(change: RenameChange, value: string) {
   getDatabase().prepare(`UPDATE ${change.table} SET ${change.column} = ? WHERE ${where.sql}`).run(value, ...where.args);
 }
 
-function readCell(change: RenameChange): string | null {
+function readCell(change: RenameChange, world: WorldSession): string | null {
+  if (change.table === WORLD) {
+    return world.read(change);
+  }
   const columns = WRITABLE[change.table];
   if (!columns?.includes(change.column)) {
     return null;
@@ -315,8 +347,12 @@ function touchRecaps(changes: readonly RenameChange[]): number[] {
 
 // Every seat hears that the record changed: the snapshot is read again, and
 // the panels that read their own lists read them again.
-function announce(campaignId: string, recaps: readonly number[] = []) {
+function announce(campaignId: string, recaps: readonly number[] = [], world = false) {
   forgetCodexScan(campaignId);
+  // An open World tab or WorldForge reads its document again.
+  if (world) {
+    publishEphemeral(campaignId, "world_updated", { at: Date.now() });
+  }
   touchCast(campaignId);
   publishEphemeral(campaignId, "names_rewritten", {});
   publishEphemeral(campaignId, "lore_updated", {});
@@ -353,6 +389,7 @@ export function applyRename(input: {
   skip: RenameGroup[];
   userId: string;
   storyteller: boolean;
+  worldGroup?: boolean;
 }): RenameResult | { error: string } {
   const subject = subjectOf(input.campaignId, input.kind, input.id);
   if (!subject) {
@@ -365,7 +402,7 @@ export function applyRename(input: {
   const to = input.to.trim();
   const skip = new Set<RenameGroup>(input.skip.filter((group) => group !== "entries"));
   const plan = planRename(
-    cellsFor(input.campaignId, subject, { userId: input.userId, storyteller: input.storyteller }).filter((cell) => !skip.has(cell.group)),
+    cellsFor(input.campaignId, subject, { userId: input.userId, storyteller: input.storyteller, worldGroup: input.worldGroup }).filter((cell) => !skip.has(cell.group)),
     subject.name,
     to,
   );
@@ -373,11 +410,14 @@ export function applyRename(input: {
   const total = plan.total + 1;
   let rename: CodexRename;
   let recaps: number[] = [];
+  let worldChanged = false;
   try {
     rename = getDatabase().transaction(() => {
+      const world = worldSession(input.campaignId);
       for (const change of changes) {
-        writeChange(change, change.after);
+        writeChange(change, change.after, world);
       }
+      worldChanged = world.save();
       recaps = touchRecaps(changes);
       if (subject.kind === "place") {
         getDatabase().prepare(`UPDATE locations SET updated_at = ? WHERE id = ?`).run(nowIso(), subject.id);
@@ -389,7 +429,7 @@ export function applyRename(input: {
     return { error: "The rename could not be written, and nothing was changed. Try again." };
   }
   reindex(input.campaignId, changes);
-  announce(input.campaignId, recaps);
+  announce(input.campaignId, recaps, worldChanged);
   return { rename: { id: rename.id, from: rename.from, to: rename.to, total: rename.total }, groups: plan.groups };
 }
 
@@ -412,13 +452,17 @@ export function undoRename(campaignId: string, renameId: string): { restored: nu
   if (renameRefusal(subject.name, rename.from, takenNames(campaignId, subject)) && subject.name !== rename.from) {
     return { error: `${rename.from} is now somebody or somewhere else, so the rename cannot be undone.` };
   }
-  const { restore, kept } = planUndo(changes, readCell);
+  const reading = worldSession(campaignId);
+  const { restore, kept } = planUndo(changes, (change) => readCell(change, reading));
   let recaps: number[] = [];
+  let worldChanged = false;
   try {
     getDatabase().transaction(() => {
+      const world = worldSession(campaignId);
       for (const change of restore) {
-        writeChange(change, change.before);
+        writeChange(change, change.before, world);
       }
+      worldChanged = world.save();
       recaps = touchRecaps(restore);
       markRenameUndone(renameId);
     })();
@@ -427,6 +471,6 @@ export function undoRename(campaignId: string, renameId: string): { restored: nu
     return { error: "The undo could not be written, and nothing was changed. Try again." };
   }
   reindex(campaignId, restore);
-  announce(campaignId, recaps);
+  announce(campaignId, recaps, worldChanged);
   return { restored: restore.length, kept, from: rename.from, to: rename.to };
 }

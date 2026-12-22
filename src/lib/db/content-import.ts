@@ -7,7 +7,7 @@ import { rosterMonsters } from "@/lib/db/workshop-bundle-shelf";
 import { getCampaignById, updateGameSettings, type Campaign } from "@/lib/db/campaigns";
 import { embedPendingLore, listLoreEntriesWithAttachments } from "@/lib/db/lore";
 import { getBeat, listBeats } from "@/lib/db/workshop-beats";
-import { importStoryPrep } from "@/lib/db/story-import";
+import { arrivedSecrets, importStoryPrep } from "@/lib/db/story-import";
 import { compileBoard, summarizeCompile, type CompiledBoard } from "@/lib/workshop/board-compile";
 import {
   writeStoryboardColumns,
@@ -687,6 +687,7 @@ export function runContentImport(input: {
     sourceId,
     campaignId,
     storyboard: Boolean(storyboard),
+    secrets: travelled ? arrivedSecrets(sourceId, campaignId) : undefined,
     resolve: (kind, id) => main.resolve(kind, id) ?? shared?.resolve(kind, id) ?? null,
   });
   const unresolved = unresolvedMonsters(campaignId);

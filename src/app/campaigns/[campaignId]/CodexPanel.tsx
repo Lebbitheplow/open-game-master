@@ -10,6 +10,7 @@ import { useT } from "@/lib/locale";
 import { filterEntries, type CodexEntry, type CodexFilter, type CodexKind, type CodexUnit } from "@/lib/codex/codex-logic";
 import { TIER_KEY, TIER_STYLES } from "./BondsPanel";
 import { CodexEntrySheet } from "./CodexEntrySheet";
+import { takeCodexAsk } from "@/app/workshop/world/table-place";
 import { useSpanWords, type RenameDone } from "./codex-words";
 import { KitButton, LoadFailed, PanelLoading } from "./PanelKit";
 
@@ -27,9 +28,12 @@ export function CodexPanel({
   steersStory,
   refreshKey = 0,
   picturesOn = false,
+  onOpenWorld,
 }: {
   campaignId: string;
   steersStory: boolean;
+  // See CodexEntrySheet.
+  onOpenWorld?: (ref: string) => void;
   refreshKey?: number | string;
   picturesOn?: boolean;
 }) {
@@ -41,7 +45,9 @@ export function CodexPanel({
   const [unit, setUnit] = useState<CodexUnit>("chapter");
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<CodexFilter>("all");
-  const [open, setOpen] = useState<{ kind: CodexKind; id: string } | null>(null);
+  // An entry the World tab asked for opens as the Codex is drawn
+  // (src/app/workshop/world/table-place.ts).
+  const [open, setOpen] = useState<{ kind: CodexKind; id: string } | null>(() => takeCodexAsk(campaignId));
   // The rename just made, offered for an undo until the GM dismisses it.
   const [done, setDone] = useState<RenameDone | null>(null);
   const [undoing, setUndoing] = useState(false);
@@ -179,6 +185,7 @@ export function CodexPanel({
         campaignId={campaignId}
         steersStory={steersStory}
         picturesOn={picturesOn}
+        onOpenWorld={onOpenWorld}
         open={open}
         onOpen={setOpen}
         refreshKey={`${refreshKey}:${reload}`}

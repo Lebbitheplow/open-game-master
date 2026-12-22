@@ -2,6 +2,8 @@ import { listQuests } from "@/lib/db/quests";
 import { copyStoryClocks } from "@/lib/db/story-clocks";
 import { copyLearned, copyStoryClues, repointClues } from "@/lib/db/story-clues";
 import { listBeats } from "@/lib/db/workshop-beats";
+import { getWorldDoc } from "@/lib/db/world-forge";
+import { originFrom, originKey } from "@/lib/worldforge/import-merge";
 import { textKey } from "@/lib/language/text-logic";
 
 // A workshop's clues and clocks arriving in a campaign, beside the board and
@@ -9,9 +11,11 @@ import { textKey } from "@/lib/language/text-logic";
 // the rows they point at have been copied and the board compiled).
 //
 // Nothing here needs a control of its own on the import screen: clues are
-// part of the Storyboard, so they come with it; a clock comes with what it
-// belongs to (a faction's with that faction, a quest's and a threat's with
-// the Storyboard, since that is where its quest and its story are).
+// part of the Storyboard, so they come with it; a clue hung on a WorldForge
+// secret comes with that secret, so it also arrives when only the World is
+// brought in; a clock comes with what it belongs to (a faction's with that
+// faction, a quest's and a threat's with the Storyboard, since that is where
+// its quest and its story are).
 //
 // A clue keeps its revelation's card id: the import keeps every card as a
 // prep card under that same id (src/lib/db/workshop-storyboard.ts), so the
@@ -25,13 +29,23 @@ export function importStoryPrep(input: {
   sourceId: string;
   campaignId: string;
   storyboard: boolean;
+  // The WorldForge secrets that arrived with this import (arrivedSecrets).
+  // Absent when the World was not brought in.
+  secrets?: ReadonlyMap<string, string>;
   resolve: Resolve;
 }): number {
   const { sourceId, campaignId, storyboard, resolve } = input;
+  const secrets = input.secrets ?? new Map<string, string>();
   let copied = 0;
-  if (storyboard) {
+  if (storyboard || secrets.size) {
     copied += copyStoryClues(sourceId, campaignId, {
       keepState: false,
+      // Without the Storyboard only a secret's own clues travel: a clue on a
+      // board card would arrive pointing at a card that stayed behind.
+      ...(storyboard ? {} : { only: (clue) => secrets.has(clue.revelationId) }),
+      // A secret given another id here (its own was taken) takes its clues
+      // along under the new one.
+      revelation: (clue) => secrets.get(clue.revelationId) ?? clue.revelationId,
       target: (clue) => {
         if (!clue.target) return null;
         if (clue.target.kind === "item") return clue.target;
@@ -117,4 +131,20 @@ export function cloneStoryPrep(input: {
     return null;
   });
   return copied;
+}
+
+// The source's WorldForge secrets that the campaign's world now holds, each
+// by its id there and its id here. The copy records where every row came
+// from (src/lib/worldforge/import-merge.ts), and gives a row another id when
+// the campaign already had one under the same, so the ids are read from that
+// record rather than assumed equal.
+export function arrivedSecrets(sourceId: string, campaignId: string): Map<string, string> {
+  const out = new Map<string, string>();
+  const doc = getWorldDoc(campaignId);
+  const from = new Map(getWorldDoc(sourceId).secrets.map((secret) => [originFrom(`campaign:${sourceId}`, "secrets", secret.id), secret.id]));
+  for (const secret of doc.secrets) {
+    const there = from.get(doc.origins?.[originKey("secrets", secret.id)]?.from ?? "");
+    if (there) out.set(there, secret.id);
+  }
+  return out;
 }

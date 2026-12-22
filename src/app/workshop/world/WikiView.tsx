@@ -11,6 +11,7 @@ import { LORE_CATEGORY_LABELS, SHELF_LABELS, newId } from "@/lib/worldforge/mode
 import { folderAndBelow, folderTree, removeFolder } from "@/lib/worldforge/tree";
 import type { WorldApi, WorldState } from "./useWorld";
 import { EntityPage } from "./EntityPage";
+import type { CodexAsk } from "./table-place";
 import { tint, typeName, typeOf } from "./world-ui";
 import { EntryList } from "./EntryList";
 import { searchEntries, searchIndex } from "@/lib/worldforge/search";
@@ -40,6 +41,8 @@ export function WikiView({
   canPaint,
   campaignId,
   canShowHandouts = false,
+  livingKey = 0,
+  onOpenCodex,
 }: {
   api: WorldApi;
   world: WorldState;
@@ -57,6 +60,9 @@ export function WikiView({
   atTable?: boolean;
   // Whoever may put a handout in front of the players at this table.
   canShowHandouts?: boolean;
+  // At a table: see WorldForgePanel.
+  livingKey?: number;
+  onOpenCodex?: (ask: CodexAsk) => void;
   // Whether there is a text model to draft with and an image backend to
   // paint with (src/lib/use-capabilities.ts).
   canWrite: boolean;
@@ -262,7 +268,7 @@ export function WikiView({
 
       <div className={cn("min-w-0", !open && "hidden @2xl:block")}>
         {open ? (
-          <EntityPage key={open.ref} campaignId={campaignId} api={api} world={world} entity={open} onFocus={onFocus} onBack={() => onFocus(null)} onOpenSystem={onOpenSystem} onOpenPrep={onOpenPrep} canWrite={canWrite} canPaint={canPaint} canShowHandouts={atTable && canShowHandouts} />
+          <EntityPage key={open.ref} campaignId={campaignId} api={api} world={world} entity={open} onFocus={onFocus} onBack={() => onFocus(null)} onOpenSystem={onOpenSystem} onOpenPrep={onOpenPrep} canWrite={canWrite} canPaint={canPaint} canShowHandouts={atTable && canShowHandouts} atTable={atTable} livingKey={livingKey} onOpenCodex={onOpenCodex} />
         ) : (
           <div className="panel flex min-h-48 flex-col items-center justify-center gap-2 rounded-xl p-6 text-center animate-fade-up">
             <p className="font-display text-lg text-amber-100">{t("The world, entry by entry")}</p>

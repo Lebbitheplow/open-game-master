@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, ChevronRight, Eye, EyeOff, Lock, Pencil, Pin, PinOff, Undo2 } from "lucide-react";
+import { ChevronDown, ChevronRight, Eye, EyeOff, Lock, Orbit, Pencil, Pin, PinOff, Undo2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Sheet } from "@/components/ui/Sheet";
 import { cn } from "@/lib/cn";
@@ -58,9 +58,13 @@ export function CodexEntrySheet({
   refreshKey,
   onChanged,
   onRenamed,
+  onOpenWorld,
 }: {
   campaignId: string;
   steersStory: boolean;
+  // The story's seat, where the table has a World tab: opens this person's
+  // or place's World page (its article, links, hidden truth and notes).
+  onOpenWorld?: (ref: string) => void;
   picturesOn?: boolean;
   open: { kind: CodexKind; id: string } | null;
   onOpen: (next: { kind: CodexKind; id: string } | null) => void;
@@ -329,6 +333,17 @@ export function CodexEntrySheet({
                   <KitButton className="min-h-10" onClick={() => setRenaming(true)} disabled={busy !== ""}>
                     <Pencil className="size-3.5" aria-hidden="true" /> {t("Rename everywhere")}
                   </KitButton>
+                  {onOpenWorld ? (
+                    <KitButton
+                      className="min-h-10"
+                      onClick={() => onOpenWorld(`${shown.kind === "person" ? "npc" : "location"}:${shown.id}`)}
+                      disabled={busy !== ""}
+                      title={t("Open their page in the World tab: the article, links, hidden truth and your notes")}
+                      data-testid="codex-open-world"
+                    >
+                      <Orbit className="size-3.5" aria-hidden="true" /> {t("Open in World")}
+                    </KitButton>
+                  ) : null}
                 </div>
                 {actionError ? <PanelError>{actionError}</PanelError> : null}
                 {paintable && !shown.gm.ownPicture ? (

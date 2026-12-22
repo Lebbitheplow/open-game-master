@@ -14,6 +14,10 @@ const bodySchema = z.object({
   apply: z.boolean().default(false),
   // The groups the GM unticked in the preview.
   skip: z.array(z.enum(RENAME_GROUPS)).max(RENAME_GROUPS.length).default([]),
+  // Sent by a dialog that lists WorldForge's own texts as a group of their
+  // own. Without it (an app built before that group) they are changed and
+  // counted with the entries, which that dialog has words for.
+  worldGroup: z.boolean().default(false),
 });
 
 // Rename everywhere: the preview first, then the change in one transaction.
@@ -29,11 +33,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   if (!parsed.success) {
     return Response.json({ error: "Say who or what to rename, and the new name." }, { status: 400 });
   }
-  const { kind, id, to, apply, skip } = parsed.data;
+  const { kind, id, to, apply, skip, worldGroup } = parsed.data;
   const storyteller = seesStorytellerSecrets(context);
   const result = apply
-    ? applyRename({ campaignId, kind, id, to, skip, userId: context.user.id, storyteller })
-    : previewRename(campaignId, kind, id, to, { userId: context.user.id, storyteller });
+    ? applyRename({ campaignId, kind, id, to, skip, userId: context.user.id, storyteller, worldGroup })
+    : previewRename(campaignId, kind, id, to, { userId: context.user.id, storyteller, worldGroup });
   if ("error" in result) {
     return Response.json({ error: result.error }, { status: 400 });
   }
