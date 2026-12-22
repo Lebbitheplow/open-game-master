@@ -387,4 +387,12 @@ for (const [name, catalog] of [["es.json", esCatalog], ["de.json", deCatalog], [
   assert.equal(healthStateLabel((key) => translate("en", key), "near death"), "near death");
 }
 
+// Story's Log and Transcript tabs sit side by side (SidePanelRouter.tsx): in
+// no language may they read the same. German read "Protokoll" on both.
+for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
+  const log = translate(locale, "Log");
+  const transcript = translate(locale, "Transcript", { context: "table.side.transcript" });
+  assert.notEqual(transcript, log, `${locale} names Story's Log and Transcript tabs alike: ${log}`);
+}
+
 console.log("test-i18n-gettext: all assertions and catalog placeholder checks passed");
