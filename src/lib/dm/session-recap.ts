@@ -40,7 +40,9 @@ import {
   recordRecap,
   recordSeatRecap,
   seatRecapSystem,
+  sessionTallySentence,
   sessionSpans,
+  withTallyLine,
   type PartyRecap,
   type RecapProgress,
   type SeatRecap,
@@ -52,6 +54,9 @@ import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { arcTextTimeoutMs, utilityContextTokens } from "@/lib/model-client";
 import { extractStoryText, stripReasoningArtifacts } from "@/lib/story-prompt";
 import { estimateTokens } from "@/lib/dm/context-budget";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import { pluralOf, translate } from "@/lib/messages-logic";
+import { sessionTallies } from "@/lib/tallies";
 
 // Session recaps: when a session ends, its recap is
 // written at once in the background, beside the table and never on the GM's
@@ -270,9 +275,16 @@ async function runJob(job: Job): Promise<void> {
       .filter((seat) => seat.characterId)
       .map((seat) => [seat.userId, { own: seatMaterial(campaign.id, seat, span, material.lines), facts: ownFactsIn(material.facts, seat.characterId, span) }]),
   );
+  // Each character's tallies for the session, worded in the table's
+  // language by code: a character who only fought (rolled damage, took a
+  // blow) still has something of their own to read.
+  const locale = localeOfTableLanguage(campaign.gameSettings.tableLanguage);
+  const tallies = new Map(
+    sessionTallies(campaign.id, job.number).map((row) => [row.id, sessionTallySentence((key, vars) => translate(locale, key, vars), pluralOf({ locale }), row.counts)]),
+  );
   const writers = material.seats.filter((seat) => {
     const entry = owned.get(seat.userId);
-    return entry && (entry.own.own.length || entry.own.deeds.length || entry.own.rolls.length || entry.own.whispers.length || entry.facts.length);
+    return entry && (entry.own.own.length || entry.own.deeds.length || entry.own.rolls.length || entry.own.whispers.length || entry.facts.length || tallies.get(seat.characterId));
   });
   const attendees = [...material.attendees];
   for (const seat of writers) {
@@ -323,7 +335,7 @@ async function runJob(job: Job): Promise<void> {
     if (!recap || !recap.did.length) {
       recap = recordSeatRecap({ deeds: own.deeds, rolls: own.rolls, facts, partyInShort: party.inShort });
     }
-    seatRecaps.set(seat.userId, recap);
+    seatRecaps.set(seat.userId, withTallyLine(recap, tallies.get(seat.characterId) ?? ""));
   }
   if (!stillWanted(job)) return;
 

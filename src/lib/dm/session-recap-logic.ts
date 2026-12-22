@@ -8,6 +8,7 @@
 import { clipLine, estimateTokens } from "./context-budget.ts";
 import { SAID_IS_NOT_SHOWN, factVisibleTo, type FactKnownBy } from "./fact-logic.ts";
 import { phraseOffsets } from "../language/text-logic.ts";
+import { tallyLine, type TallyCounts } from "../tallies-logic.ts";
 
 // ---- the shape ----
 
@@ -355,6 +356,24 @@ export function recordSeatRecap(input: { deeds: string[]; rolls: string[]; facts
     did: [...input.deeds, ...input.rolls, ...input.facts.map((fact) => `You learned: ${fact}`)],
     rest: input.partyInShort.slice(0, 4),
   });
+}
+
+type Tr = (key: string, vars?: Record<string, string | number>) => string;
+type Tp = (one: string, many: string, vars: Record<string, string | number> & { count: number }) => string;
+
+// "This session: 42 damage, 2 foes down", from the character's tallies
+// (src/lib/tallies.ts), or "" when the record counted nothing for them.
+export function sessionTallySentence(t: Tr, tp: Tp, counts: TallyCounts): string {
+  const line = tallyLine(tp, counts);
+  return line ? t("This session: {tallies}", { tallies: line }) : "";
+}
+
+// The tallies close what the character did, model-written or from the
+// record alike: counted by code, never asked of a model, so the numbers are
+// the sheet's own. Room is kept for the line, so a full list never drops it.
+export function withTallyLine(recap: SeatRecap, sentence: string): SeatRecap {
+  if (!sentence) return recap;
+  return { did: [...recap.did.slice(0, MAX_BULLETS - 1), sentence], rest: recap.rest };
 }
 
 // ---- what each seat may be told ----
