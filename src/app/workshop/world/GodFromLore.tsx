@@ -73,7 +73,7 @@ export function GodFromLore({ campaignId, entity, onMade }: { campaignId: string
             setMove(null);
             setError("");
           }}
-          title={move.joins ? t("Join the two {name}s?", { name: move.joins.name }) : t("Make {name} a god?", { name: move.name })}
+          title={move.joins ? t("Join this lore to {name}?", { name: move.joins.name }) : t("Make {name} a god?", { name: move.name })}
         >
           <ul className="stagger list-disc space-y-1.5 pl-4 text-sm leading-6 text-stone-300" data-testid="god-move">
             <li>
