@@ -236,7 +236,10 @@ await test("On a companion, a bonus the engine can read is applied as it holds, 
   assert.equal(world.sheet(pal.id).isCompanion, true);
   let [enemy] = await stage(pal);
   kit.setEnemy(enemy.id, { conditions: ["prone"], ac: 30 });
-  const prone = await kit.swing(pal.id, enemy.id, [2], { weapon: "Longsword" });
+  // Both dice of the advantage a prone target gives are set: left to chance,
+  // a second die of 19 came within the full moon's +3 of AC 30, the roll
+  // waited on the GM instead, and this check found no roll (one run in ten).
+  const prone = await kit.swing(pal.id, enemy.id, [2, 2], { weapon: "Longsword" });
   assert.match(prone.toHit?.expression ?? "", /\+8\b|\+8$/, `the prone +2 was not added: ${prone.toHit?.expression}`);
   // Standing, the full moon's +3 could turn a miss by 2: the roll waits on
   // the table's GM, who settles it with one tap.
@@ -289,6 +292,11 @@ await test("A creature takes a feature's actions as its own attack and save acti
   assert.equal(fought.ok, true, fought.error);
   const foe = world.enemies().find((enemy) => /Cinder Brute/.test(enemy.displayName));
   assert.ok(foe, "the creature did not take the field");
+  // A fight started by the tool is laid on a generated board: its walls and
+  // cover are cleared and everybody parked, as kit.fight does, so the cone
+  // is judged on open ground.
+  kit.openField();
+  kit.scatter();
   kit.place(foe.id, 5, 5);
   kit.place(buddy.id, 5, 6);
   world.dice(2, 3, 3, 3);
