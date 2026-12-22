@@ -6,6 +6,7 @@
 // started and ended through the session hold with its beats in the story
 // and its lines in the transcript; a job picked up after a restart without
 // writing a line twice; a cancel that keeps nothing; and who may do it.
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { register } from "node:module";
@@ -30,7 +31,7 @@ const whisper = createServer((req, res) => {
 await new Promise((resolve) => whisper.listen(0, "127.0.0.1", resolve));
 process.env.STT_URL = `http://127.0.0.1:${whisper.address().port}`;
 process.env.STT_MODEL = "stand-in-whisper";
-process.env.SESSION_AUDIO_DECODERS = new URL("../node_modules/", import.meta.url).pathname;
+process.env.SESSION_AUDIO_DECODERS = fileURLToPath(new URL("../node_modules/", import.meta.url));
 
 const { test, finish } = suite("test-session-upload");
 

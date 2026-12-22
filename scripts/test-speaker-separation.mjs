@@ -6,6 +6,7 @@
 // folder holding the two downloaded models, it also runs the real
 // separator on a recorded meeting excerpt (scripts/fixtures/audio, AMI
 // corpus, CC BY 4.0) and checks it hears its people apart.
+import { fileURLToPath } from "node:url";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { register } from "node:module";
@@ -317,9 +318,9 @@ await test("Admin > Speech says the voice models are missing until both files ar
 // ---------------------------------------------------------------- the real models (opt-in)
 
 const models = process.env.SPEAKER_SEPARATION_MODELS;
-const fixture = new URL("./fixtures/audio/table-voices.flac", import.meta.url).pathname;
+const fixture = fileURLToPath(new URL("./fixtures/audio/table-voices.flac", import.meta.url));
 if (models && existsSync(path.join(models, "voiceprint.onnx")) && existsSync(fixture)) {
-  process.env.SESSION_AUDIO_DECODERS ??= new URL("../node_modules/", import.meta.url).pathname;
+  process.env.SESSION_AUDIO_DECODERS ??= fileURLToPath(new URL("../node_modules/", import.meta.url));
   await test("the real separator hears the people of a recorded meeting apart, and each line lands on the right one", async () => {
     const { builtinSeparator } = await import("../src/lib/speaker-separation/separator.ts");
     const { probeRecording } = await import("../src/lib/session-upload/decode.ts");
