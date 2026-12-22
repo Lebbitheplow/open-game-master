@@ -249,6 +249,9 @@ const mapSchema = z.object({
   // How deep the map's chasm is, in feet (src/lib/battlemap/drop-logic.ts);
   // absent in a bundle written before chasms, which is the default depth.
   dropFeet: z.number().int().min(0).max(10_000).nullable().default(null),
+  // The squares that change in play (src/lib/battlemap/moving-parts.ts),
+  // normalised on import like the rest of the scene.
+  movingParts: z.array(z.unknown()).max(100).default([]),
   labels: z.array(z.unknown()).max(400).default([]),
   props: z.array(z.unknown()).max(400).default([]),
   doors: z.record(z.string(), z.unknown()).default({}),

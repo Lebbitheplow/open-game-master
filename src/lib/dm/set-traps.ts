@@ -23,11 +23,12 @@
 
 import type { Campaign } from "@/lib/db/campaigns";
 import type { DmTurn } from "@/lib/db/dm-turns";
-import { getBattleMapForEncounter, getTokenByRef, listTokens, type BattleMap } from "@/lib/db/battle-maps";
+import { forgetExplored, getBattleMap, getBattleMapForEncounter, getTokenByRef, listTokens, setBattleMapTerrain, type BattleMap } from "@/lib/db/battle-maps";
 import { getActiveBoard, getEnemy, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { MAX_ZONES, type SpellZone } from "@/lib/battlemap/zones";
-import type { XY } from "@/lib/battlemap/types";
+import { TERRAIN, type XY } from "@/lib/battlemap/types";
+import { insideBorder } from "@/lib/dm/fight-ground-logic";
 import { zoneKey } from "@/lib/battlemap/zones-spells";
 import { SET_TRAP } from "@/lib/battlemap/zones-gear";
 import { liveZones, publishZones, saveZones } from "@/lib/dm/zone-store";
@@ -121,6 +122,19 @@ export function setCarriedTrap(campaign: Campaign, turn: DmTurn, sheet: Characte
   return { ok: true, action: "Use an Object", applied: `${sheet.name} sets the ${found.name}. ${set.line}` };
 }
 
+// The square turned to a pit on the board, floor or rough ground only: a trap
+// set on a bridge or in a doorway leaves them standing.
+function openPit(map: BattleMap, at: XY): boolean {
+  const now = getBattleMap(map.id) ?? map;
+  const cell = cellOf(now, at);
+  if (![TERRAIN.floor, TERRAIN.difficult].includes(now.drawnTerrain[cell] as "." | ",") || !insideBorder(at.x, at.y, now)) {
+    return false;
+  }
+  setBattleMapTerrain(now.id, `${now.drawnTerrain.slice(0, cell)}${TERRAIN.pit}${now.drawnTerrain.slice(cell + 1)}`);
+  forgetExplored(now.id, [cell]);
+  return true;
+}
+
 type Mover = { kind: "pc" | "enemy"; id: string };
 
 // The first creature to step on the trap's square (zone-triggers.ts): a
@@ -175,8 +189,12 @@ export function enterSetTrap(
   const held = sheet
     ? effectiveSpeed((getSheetById(sheet.id) ?? sheet).conditions, sheet.speed) === 0
     : Boolean(enemy && enemySpeedTiles(getEnemy(enemy.id) ?? enemy) === 0);
+  // A pit that opened stays open, with whoever fell in it: ground the table
+  // can see, walk round and push the next one into. A lid that snaps shut
+  // again (Locking Pit) leaves the floor as it was.
+  const opened = Boolean(found.trap.fallFeet) && !found.trap.conditionsAlways?.length && openPit(map, zone.origin);
   const note = typeof outcome.note === "string" && outcome.note ? ` ${outcome.note}` : "";
-  return { lines: [`${name} steps on the ${found.name} at (${zone.origin.x},${zone.origin.y}) and springs it.${note}`], stopAt: held ? steps[at] : null };
+  return { lines: [`${name} steps on the ${found.name} at (${zone.origin.x},${zone.origin.y}) and springs it.${note}`], stopAt: held || opened ? steps[at] : null };
 }
 
 // A Search that meets a hidden set trap's DC with the skill its text names

@@ -72,6 +72,7 @@ import { windStepOn } from "@/lib/dm/jump-reach";
 import { undoableMove, undoOffer } from "@/lib/battlemap/move-undo";
 import { knownTerrain, shownTerrain } from "@/lib/battlemap/unseen";
 import { partyFinds } from "@/lib/battlemap/view-unseen";
+import { viewParts } from "@/lib/battlemap/view-parts";
 import type { AuraTone, PlayerMapView } from "@/lib/battlemap/view-types";
 import { ENEMY_TURN_NAME, turnOwner } from "@/lib/dm/turn-owner";
 import { holdsFeature } from "@/lib/srd/feature-names";
@@ -689,6 +690,14 @@ export function buildPlayerMapView(
   // The viewer's last walk, while it can still be taken back.
   const undoMove = sheet && myToken && encounter.kind !== "scene" ? undoOffer(undoableMove(encounter, map.id, sheet.id)) : undefined;
 
+  // The board's moving parts as this viewer knows them (view-parts.ts).
+  const moving = viewParts({
+    parts: map.movingParts,
+    board: { drawn: map.drawnTerrain, ground: map.terrain, width: map.width, height: map.height, doors: map.doors },
+    explored,
+    mine: myToken,
+  });
+
   const view: PlayerMapView = {
     mapId: map.id,
     width: map.width,
@@ -713,6 +722,7 @@ export function buildPlayerMapView(
     ...(moves ? { moves } : {}),
     budgetLeft,
     ...(undoMove ? { undoMove } : {}),
+    ...(moving ? { moving } : {}),
     myTokenId: myToken?.id ?? null,
     round: encounter.round,
     currentTurnName: enemiesFirst ? ENEMY_TURN_NAME : (currentEntry?.name ?? ""),
@@ -780,6 +790,7 @@ export function buildPlayerMapView(
       ? {
           doors: map.doors,
           zones: map.zones,
+          ...(map.movingParts.length ? { movingParts: map.movingParts } : {}),
           ...(map.overlayPath ? { overlayPath: map.overlayPath } : {}),
           tokenHp: Object.fromEntries(
             shownTokens.flatMap((token) => {

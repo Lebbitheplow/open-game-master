@@ -9,6 +9,7 @@ import {
   hasPaint,
   hasScene,
   lightsRequestSchema,
+  movingPartsSchema,
   paintRequestSchema,
   sceneRequestSchema,
 } from "@/lib/schemas/map-paint";
@@ -82,6 +83,8 @@ const patchSchema = paintRequestSchema
     })
     .optional(),
   skin: skinSchema.optional(),
+  // The squares that change while it is played, whole (moving-parts.ts).
+  movingParts: movingPartsSchema.optional(),
 });
 
 const postSchema = z.object({
@@ -189,6 +192,7 @@ export async function PATCH(
     theme: body.theme as Parameters<typeof updatePreparedMap>[2]["theme"],
     ambient: body.ambient,
     dropFeet: body.dropFeet,
+    movingParts: body.movingParts,
   });
   if (updated) recordSaved(campaignId, "map", mapId, context.user.id);
   return updated

@@ -17,6 +17,7 @@
 
 import { feelForUnseen } from "@/lib/dm/unseen-search";
 import { revealSetTraps } from "@/lib/dm/set-traps";
+import { findParts } from "@/lib/dm/moving-parts";
 import { usedAsName } from "@/lib/srd/item-row";
 import { coatsAsBonusAction, drinksAsBonusAction } from "@/lib/srd/feat-combat";
 import { isBasicPoison } from "@/lib/dm/attack-onhit";
@@ -270,6 +271,8 @@ export function searchAction(
   );
   // A hidden trap set on the board that the check meets (set-traps.ts).
   const traps = revealSetTraps(campaign, sheet, skill, check.total);
+  // And the board's hidden moving parts, each by its own DC (moving-parts.ts).
+  const parts = findParts(campaign, [sheet.id], check.total);
   // Unseen platforms and walls within reach are felt, with no roll
   // (unseen-search.ts).
   const felt = feelForUnseen(campaign, sheet);
@@ -278,7 +281,7 @@ export function searchAction(
     action: "Search",
     skill,
     total: check.total,
-    ...(traps ? { found: traps } : {}),
+    ...(traps || parts.length ? { found: [traps, ...parts].filter(Boolean).join(" ") } : {}),
     ...(felt ? { felt } : {}),
     ...(check.notes.length ? { notes: check.notes } : {}),
     note: `${sheet.name} searches: ${skill} ${check.total}. Compare it with what is there to find: a hidden creature's Stealth must be beaten (a tie keeps it hidden), a trap's or a clue's DC only met.`,

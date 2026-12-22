@@ -622,7 +622,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
           { value: "frigid_water", label: "Frigid water", host: "frigidWater" },
         ],
       },
-      { name: "characterIds", label: "Caught in it", kind: "characters", requiredUnless: ["rank", "enemyIds", "place"] },
+      { name: "characterIds", label: "Caught in it", kind: "characters", requiredUnless: ["rank", "enemyIds", "place", "trap"] },
       { name: "enemyIds", label: "Enemies caught in it", kind: "enemies", help: "A trap, a fall or a hazard of your own: the server rolls each enemy's save from its stat block.", host: { feature: "enemyHazards" } },
       {
         name: "rank",

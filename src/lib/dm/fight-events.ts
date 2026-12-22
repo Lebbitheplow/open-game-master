@@ -1,11 +1,6 @@
 import { allocateSeq, type Campaign } from "@/lib/db/campaigns";
 import { hiddenNow } from "@/lib/dm/board-hidden";
-import {
-  getBattleMapForEncounter,
-  getTokenByRef,
-  listTokens,
-  placeToken,
-} from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter, getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import {
@@ -21,11 +16,6 @@ import { insertCampaignMessage } from "@/lib/db/messages";
 import { insertNote } from "@/lib/db/notes";
 import { listSheets } from "@/lib/db/sheets";
 import { publishWithSeq } from "@/lib/events";
-import { nearestOpenTile } from "@/lib/battlemap/paint";
-import { tileIndex } from "@/lib/battlemap/types";
-import { occupiedTiles } from "@/lib/battlemap/view";
-import { enemyFootprint, footprintTiles } from "@/lib/battlemap/footprint";
-import { tokenFootprint } from "@/lib/dm/board-reach";
 import { setTokenVisibility } from "@/lib/dm/board";
 import { applyExtraEncounterCall } from "@/lib/dm/encounter-tools-extra";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
@@ -42,13 +32,14 @@ import {
   type FightAction,
   type FightMoment,
 } from "@/lib/dm/fight-event-logic";
+import { tickMovingParts } from "@/lib/dm/moving-parts";
+import { placeArrivals } from "@/lib/dm/place-arrivals";
 import { changeGround, preparedBoard } from "@/lib/dm/fight-ground";
 import { recordFightEvent } from "@/lib/dm/fight-event-undo";
 import { liveTurnChangeOf } from "@/lib/db/turn-changes";
 import { dissolveTurn, holdPrune, releasePrune } from "@/lib/db/turn-rows";
 import { currentTurnId, runInTurnScope } from "@/lib/dm/job-control";
 import { isDefeated } from "@/lib/dm/knockout";
-import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
@@ -98,37 +89,6 @@ function momentOf(round: number, slots: Record<number, string>): FightMoment {
     }
   }
   return { round, slots: states };
-}
-
-// Where a wave comes in is the plan's, as the deploy places the fight's own
-// creatures (template-apply.ts): set down, not walked, since a move_token
-// would spend movement and draw opportunity attacks the newcomer never had a
-// turn to risk. With no anchor the engine's own spot stands.
-function placeArrivals(campaign: Campaign, encounterId: string, arrivals: EncounterEnemy[], anchor: { x: number; y: number } | null) {
-  const map = getBattleMapForEncounter(encounterId);
-  if (!map || !anchor) {
-    return;
-  }
-  const tokens = listTokens(map.id);
-  // Whole spaces, the arrivals' own as well: by single squares a wave's ogre
-  // was set down overlapping whoever stood beside the entry.
-  const taken = occupiedTiles(map, tokens, null, tokenFootprint);
-  for (const enemy of arrivals) {
-    const token = tokens.find((entry) => entry.refId === enemy.id);
-    if (!token) {
-      continue;
-    }
-    const size = enemyFootprint(getEnemy(enemy.id) ?? enemy);
-    for (const square of footprintTiles(token, size)) {
-      taken.delete(tileIndex(map.width, square.x, square.y));
-    }
-    const spot = nearestOpenTile(map.terrain, map.width, map.height, anchor, taken, size);
-    for (const square of footprintTiles(spot, size)) {
-      taken.add(tileIndex(map.width, square.x, square.y));
-    }
-    placeToken(token.id, spot.x, spot.y);
-  }
-  publishBattleMapUpdate(campaign.id);
 }
 
 function anchorFor(encounterId: string, armed: ArmedFightEvent, action: Extract<FightAction, { kind: "reinforce" }>) {
@@ -321,7 +281,14 @@ export function asEventTurn<T>(campaignId: string, move: () => T): T {
 // Runs every event the fight has come to, each once, and returns what the
 // table was told. An event's actions may bring on another (a wound that
 // bloodies the captain); a few passes settle it, and none fires twice.
+//
+// The board's moving parts keep the same time (moving-parts.ts): water that
+// rises as the round begins has risen before an event reads the fight.
 export function fireFightEvents(campaign: Campaign): string[] {
+  return [...tickMovingParts(campaign), ...firePlannedEvents(campaign)];
+}
+
+function firePlannedEvents(campaign: Campaign): string[] {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter || firing.has(campaign.id) || !hasArmedFightEvents(encounter.id)) {
     return [];
@@ -389,7 +356,7 @@ export function armTemplateEvents(
     entry: template.extras.entry,
     board,
   });
-  return fireFightEvents(campaign);
+  return firePlannedEvents(campaign);
 }
 
 // The slot each roster creature became, matched in roster order.
