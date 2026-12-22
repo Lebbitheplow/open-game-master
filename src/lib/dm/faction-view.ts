@@ -7,8 +7,11 @@ import type { PartyState } from "@/lib/dm/party-logic";
 // stance, the standing and the ranks with what each pays. The goal, power, a
 // rank's hook and what the faction values are the GM's: a hook is prep, and
 // a player who reads the values plays to the ladder instead of the world.
+// Of its members a player reads those the party has met or heard named, as
+// the Cast and the Codex decide it (src/lib/dm/cast-logic.ts): a spy in the
+// court, or someone who changed sides out of sight, is not named by the list.
 
-type Member = { id: string; name: string; portraitUrl: string; factionId: string };
+type Member = { id: string; name: string; portraitUrl: string; factionId: string; metAt: string; heardAt: string };
 type Sheet = { id: string; name: string };
 
 export type RankView = Omit<FactionRank, "hook"> & { hook?: string };
@@ -20,7 +23,7 @@ function rankView(rank: FactionRank, dm: boolean): RankView {
 export function factionView(faction: Faction, context: { party: PartyState; npcs: Member[]; sheets: Sheet[]; dm: boolean }) {
   const { party, dm } = context;
   const standing = party.reputation[faction.id] ?? 0;
-  const members = context.npcs.filter((npc) => npc.factionId === faction.id).map((npc) => ({ id: npc.id, name: npc.name, portraitUrl: npc.portraitUrl }));
+  const members = context.npcs.filter((npc) => npc.factionId === faction.id && (dm || npc.metAt || npc.heardAt)).map((npc) => ({ id: npc.id, name: npc.name, portraitUrl: npc.portraitUrl }));
   const deity = faction.kind === "deity";
   // A god's favour, worshipper by worshipper: the ones who name it as
   // patron, and anyone else whose favour with it has moved.

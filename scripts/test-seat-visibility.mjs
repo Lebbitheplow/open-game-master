@@ -94,7 +94,69 @@ const court = insertFaction(id, {
   goal: "ZQgoal drown the harbour",
   ranks: [{ id: "r1", at: 3, name: "Sworn", title: "", priceShift: 0, stock: [], gift: null, hook: "ZQhook ask them to burn the ledgers" }],
 });
-void court;
+// A member the party has never met or heard named, and one it has: the
+// Factions panel names only the second (src/lib/dm/faction-view.ts).
+npcs.setNpcPlace(quell.id, { factionId: court.id });
+npcs.setNpcPlace(tamsin.id, { factionId: court.id });
+
+// An item whose nature the party does not know yet, granted under the name
+// its workshop entry goes by: the sheet carries the row and none of what the
+// entry holds, its growth least of all (src/lib/db/homebrew.ts).
+const homebrewRoute = await world.route("homebrew");
+world.signIn(gm);
+const brewed = await homebrewRoute.POST(new Request("http://test/x", {
+  method: "POST",
+  body: JSON.stringify({
+    kind: "item",
+    name: "The Drowned Blade",
+    data: {
+      desc: "ZQitemdesc it remembers the crown it was cast from.",
+      itemKind: "magic_item",
+      rarity: "rare",
+      requiresAttunement: false,
+      weapon: { category: "martial", kind: "melee", damage: "1d8 slashing", base: "Longsword" },
+      effects: [],
+      growth: { counter: "tides", feeds: [{ on: "slay", amount: 1 }], stages: [{ at: 2, name: "ZQstage the Crownbreaker", desc: "ZQstagedesc it sings." }] },
+    },
+  }),
+}));
+assert.equal(brewed.status, 201, await brewed.clone().text());
+world.patch(brann.id, { equipment: [...world.sheet(brann.id).equipment, { name: "The Drowned Blade", qty: 1, identified: false }] });
+
+// A creature with phases ahead of it, in a fight under way: the tracker, the
+// board and the TV read the block as it stands, never what it will become
+// (src/lib/bestiary/phase-logic.ts).
+// The table's lead writes it and opens the fight, as the storyteller's own
+// tool does; the GM takes the seat back with the fight under way.
+const bestiaryRoute = await world.route("campaigns/[campaignId]/dm/bestiary");
+campaigns.setDmMode(id, "ai", gm.id);
+campaigns.setDmMode(id, "human", lead.id);
+world.signIn(lead);
+const boss = await bestiaryRoute.POST(
+  new Request("http://test/x", {
+    method: "POST",
+    body: JSON.stringify({
+      from: "draft",
+      desc: "",
+      draft: {
+        name: "Tide Wyrm", ac: 15, maxHp: 100, dexMod: 0, saveMods: {}, speed: "40", cr: 1, size: "Large", type: "dragon",
+        attacks: [{ name: "Claw", toHit: 5, damage: "1d6+3", type: "slashing" }], attacksPerTurn: 1, traits: [],
+        resist: "", immune: "", vulnerable: "", conditionImmune: "",
+        phases: [
+          { name: "ZQphase Drowned Fury", at: 50, ac: 19, line: "ZQphaseline the tide turns black.", resist: "ZQphaseresist cold", attacks: [{ name: "ZQphaseattack Brine Spit", toHit: 6, damage: "2d8", type: "cold" }], traits: ["ZQphasetrait Undertow. It drags."] },
+          { name: "ZQphaserise Last Tide", at: 0, freshHp: 77 },
+        ],
+      },
+    }),
+  }),
+  { params: Promise.resolve({ campaignId: id }) },
+);
+assert.equal(boss.status, 201, await boss.clone().text());
+const bossId = (await boss.json()).monster.id;
+campaigns.setDmMode(id, "ai", lead.id);
+await world.beginFight([{ monster: `homebrew:${bossId}`, count: 1 }]);
+assert.equal(campaigns.setDmMode(id, "human", gm.id)?.dmUserId, gm.id, "the GM takes the seat back");
+assert.deepEqual(world.enemies()[0]?.stats.phases?.map((phase) => phase.at), [50, 0], "the creature in the fight has both phases ahead of it");
 
 insertStoryClue(id, { revelationId: "", text: "ZQclue a torn page in the ledger", target: null });
 const clock = JSON.parse((await asGm("POST", "campaigns/[campaignId]/dm/clocks", { body: { name: "ZQclock the tide rises", segments: 4, attachKind: "threat", fills: "ZQfills the harbour drowns", pace: "manual" } })).text).clock;
@@ -165,6 +227,9 @@ const MEMBER_READS = [
   ["campaigns/[campaignId]/export", "?format=md&copy=gm"],
   ["campaigns/[campaignId]/export", "?format=md&session=1"],
   ["campaigns/[campaignId]/sheet/item-magic", `?characterId=${brann.id}`],
+  ["campaigns/[campaignId]/sheet", ""],
+  ["campaigns/[campaignId]/encounter", ""],
+  ["campaigns/[campaignId]/battle-map", ""],
 ];
 
 // The marks a seat may read: its own.
@@ -219,11 +284,11 @@ await test("the GM reads every marked secret through the same routes and the sto
   const seen = new Set();
   const read = async (name, options) => marks((await call(gm, "GET", name, options)).text).forEach((mark) => seen.add(mark));
   for (const [name, query] of MEMBER_READS) await read(name, { query: query.replace("as=player", "as=gm").replace("format=md", "format=md&copy=gm") });
-  for (const name of ["campaigns/[campaignId]/dm/clues", "campaigns/[campaignId]/dm/clocks", "campaigns/[campaignId]/dm/next-session", "campaigns/[campaignId]/facts"]) await read(name, {});
+  for (const name of ["campaigns/[campaignId]/dm/clues", "campaigns/[campaignId]/dm/clocks", "campaigns/[campaignId]/dm/next-session", "campaigns/[campaignId]/facts", "homebrew"]) await read(name, {});
   await read("campaigns/[campaignId]/session-recaps/[number]", { params: { number: "1" } });
   await read("campaigns/[campaignId]/codex/[kind]/[entryId]", { params: { kind: "person", entryId: quell.id } });
   await read("campaigns/[campaignId]/codex/[kind]/[entryId]", { params: { kind: "place", entryId: lair.id } });
-  const planted = ["ZQlair", "ZQlairdesc", "ZQcellar", "ZQwhywatch", "ZQwhylair", "ZQdmfact", "ZQstfact", "ZQnews", "ZQnpc", "ZQtrait", "ZQloresecret", "ZQloredm", "ZQalias", "ZQgoal", "ZQhook", "ZQclue", "ZQclock", "ZQfills", "ZQgmrecap", "ZQgmarc"];
+  const planted = ["ZQlair", "ZQlairdesc", "ZQcellar", "ZQwhywatch", "ZQwhylair", "ZQdmfact", "ZQstfact", "ZQnews", "ZQnpc", "ZQtrait", "ZQloresecret", "ZQloredm", "ZQalias", "ZQgoal", "ZQhook", "ZQclue", "ZQclock", "ZQfills", "ZQgmrecap", "ZQgmarc", "ZQitemdesc", "ZQstage", "ZQstagedesc"];
   assert.deepEqual(planted.filter((mark) => !seen.has(mark)), []);
 });
 
