@@ -661,7 +661,7 @@
     "app/campaigns/[campaignId]/event-log-logic.ts#str-case": [["key",13,"audit row kinds the server writes, and fields its rows store"]],
     "app/campaigns/[campaignId]/event-log-logic.ts#str-eq": [["key",5,"audit row kinds the server writes, and fields its rows store"]],
     "app/campaigns/[campaignId]/FactionsPanel.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
-    "app/campaigns/[campaignId]/FactionsPanel.tsx#str-list": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/FactionsPanel.tsx#str-list": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/GameSettingsPanel.tsx#toLowerCase": [
       [
         "display",
@@ -1601,7 +1601,7 @@
     "lib/db/core.ts#re-word": [["key",4,"SQL column names, types, DDL, provider ids and NODE_ENV values"]],
     "lib/db/core.ts#str-eq": [["key",3,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"the stored dmMode values and seat user ids (companion command backfill)"],["key",1,"the columns a migration looks for (pdf_import_pages.runs)"]],
     "lib/db/core.ts#str-includes": [["key",3,"SQL column names, types, DDL, provider ids and NODE_ENV values"]],
-    "lib/db/core.ts#str-list": [["key",31,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"SQL column names for the NPC and enemy race and gender columns"],["key",1,"the SQL column for Cosmic Omen's omen"]],
+    "lib/db/core.ts#str-list": [["key",31,"SQL column names, types, DDL, provider ids and NODE_ENV values"],["key",3,"SQL column names for the NPC and enemy race and gender columns"],["key",1,"the SQL column for Cosmic Omen's omen"],["key",1,"the SQL columns for a faction's kind, ranks and values"]],
     "lib/db/core.ts#toLowerCase": [["key",1,"class slug"]],
     "lib/db/creation-rolls.ts#LIKE": [["key",1,"class id, roll scope"]],
     "lib/db/creation-rolls.ts#toLowerCase": [["key",1,"class id, roll scope"]],
@@ -2036,7 +2036,10 @@
     "lib/dm/pc-speech-logic.ts#str-list": [["key",1,"the word before a name against a fixed list of prepositions, so a name after one is never read as a speaker"]],
     "lib/dm/pc-speech-logic.ts#toLowerCase": [["key",1,"the word before a name against a fixed list of prepositions, so a name after one is never read as a speaker"]],
     "lib/dm/fact-logic.ts#toLowerCase": [["key",1,"fact category enum"]],
+    "lib/dm/faction-ranks-logic.ts#str-eq": [["key",1,"a faction's kind and an effect's mode against the engine vocabulary"]],
+    "lib/dm/faction-ranks-logic.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/faction-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/faction-tools.ts#str-eq": [["key",1,"a tool's name against the engine vocabulary (adjust_reputation)"]],
     "lib/dm/faction-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/feat-reactions.ts#str-includes": [["key",5,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/feat-reactions.ts#toLowerCase": [["key",2,"condition label (engine vocabulary)"]],
@@ -4594,6 +4597,9 @@
     "lib/format-import/fivetools-pools-logic.ts#toUpperCase": [["display",1,"an option's name in title case, shown"]],
     "lib/format-import/fivetools-pools-logic.ts#str-eq": [["english-source",4,"5etools optional feature lists, prerequisite keys (level, spell, pact, patron) and printed names, English by source, read into option pools"]],
     "lib/format-import/fivetools-pools-logic.ts#re-affix": [["english-source",1,"5etools optional feature lists, prerequisite keys (level, spell, pact, patron) and printed names, English by source, read into option pools"]],
-    "lib/format-import/fivetools-pools-logic.ts#str-key": [["key",1,"5etools optional feature lists, prerequisite keys (level, spell, pact, patron) and printed names, English by source, read into option pools"]]
+    "lib/format-import/fivetools-pools-logic.ts#str-key": [["key",1,"5etools optional feature lists, prerequisite keys (level, spell, pact, patron) and printed names, English by source, read into option pools"]],
+    "app/campaigns/[campaignId]/SheetFaith.tsx#str-eq": [["key",1,"a faction's kind (deity) and the picker's own no-patron value"]],
+    "app/campaigns/[campaignId]/FactionRanksEditor.tsx#str-list": [["key",1,"the two lists of deed kinds (honours, abhors), engine vocabulary"]],
+    "lib/dm/faction-view.ts#str-eq": [["key",1,"a faction's kind (deity), engine vocabulary"]]
   }
 }

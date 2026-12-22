@@ -1,5 +1,6 @@
 "use client";
 
+import { SheetFaith } from "./SheetFaith";
 import { owedChoices } from "@/lib/srd/owed-choices";
 import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -785,6 +786,8 @@ export function CharacterSheetDialog({
               <p className="whitespace-pre-wrap font-serif text-sm leading-relaxed text-stone-300">{sheet.backstory}</p>
             </SheetBlock>
           ) : null}
+
+          <SheetFaith sheet={sheet} mine={mine} steersStory={steersStory} />
 
           <SheetPersonality sheet={sheet} mine={mine} />
 

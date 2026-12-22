@@ -2061,7 +2061,7 @@
     "lib/dm/claims.ts#keyed": [["key",1,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/dm/claims.ts#partial": [["identity",3,"speakers by whole name"],["key",1,"the party's fighters listed beside the creatures under their creature key, one entry a key (issue 931)"],["key",1,"tool names (request_roll, group_check) by the name the exchange ran under"],["parse",1,"Classify narration language, explicit handoff refusals, and possible combat results without resolving records"]],
     "lib/dm/claims.ts#whole": [["identity",1,"a walker by id or whole name"]],
-    "lib/dm/claims.ts#first": [["search",1,"the acting character's first name (words of the sheet's name) beside the whole name, looked for in their player's English words that end the turn (\"Vyrrath is done.\", readTurnEndInWords); no record is chosen by it, and a miss only leaves the turn to the reader"]],
+    "lib/dm/claims.ts#first": [["search",1,"the acting character's first name (words of the sheet's name) beside the whole name, looked for in their player's English words that end the turn (\"Vyrrath is done.\", readTurnEndInWords); no record is chosen by it, and a miss only leaves the turn to the reader"],["key",1,"the one party character whose player wrote this exchange, by sheet id, as the deed read's \"you\" (readMissedDeeds); no name is matched"]],
     "lib/dm/combat-actions.ts#partial": [["key",1,"the SRD row's English condition-immunity line"]],
     "lib/dm/combat-actions.ts#fallback": [["key",1,"the enemy's current row by its id, else the row in hand: the grapple's spikes hurt the creature just grappled"]],
     "lib/dm/combat-features.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
@@ -2253,6 +2253,9 @@
     "lib/dm/fact-consolidation.ts#helper": [["search",1,"lexical scoring of retrieved passages"]],
     "lib/dm/fact-logic.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["search",1,"content tokens"]],
     "lib/dm/faction-attention.ts#partial": [["key",1,"the (ooc) table-talk prefix the chat writes, left out of the lines read for faction names"]],
+    "lib/dm/faction-ranks-logic.ts#bypass": [["authoring",4,"a rank's goods and gift keep the name the author or the catalog pick gave them, and a rank's line names them; srdName names the row a purchase or a grant is"]],
+    "lib/dm/faction-ranks-logic.ts#keyed": [["key",3,"deed kinds, effect fields and modes, and character and god ids as keys (engine vocabulary and ids, no name)"]],
+    "lib/dm/faction-ranks-logic.ts#whole": [["authoring",2,"a rank's goods kept once each by whole name (textKey on both sides): as the author lists them, and as a member's shelf gathers them from the ranks held"],["key",1,"a rank's id kept unique among one faction's ranks (ids, no name)"]],
     "lib/dm/faction-logic.ts#helper": [["search",3,"factions named in a text: an arc's name or driver, and recent play or a closed chapter read for a faction's or a member's name (issue 870); no record is chosen by it, and a miss only leaves a faction unmarked"]],
     "lib/dm/feat-reactions.ts#whole": [["identity",1,"a feat by whole name"]],
     "lib/dm/action-parts-logic.ts#keyed": [["key",12,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
@@ -2723,8 +2726,9 @@
     "lib/dm/story-moves-logic.ts#keyed": [["key",3,"the reader's refs, by the ref the request listed"]],
     "lib/dm/story-moves-logic.ts#partial": [["search",3,"the tracked people a passage names, quoted lines included, read as namedSpeakers reads them"]],
     "lib/dm/story-moves-logic.ts#whole-single": [["key",1,"a bond's two refs, as the request listed them"]],
+    "lib/dm/story-moves-settle.ts#first": [["key",1,"the words a deed's doer's own player wrote this exchange, by sheet id: no record a person named"]],
     "lib/dm/story-moves-settle.ts#helper": [["search",1,"a player's words naming the other person of a move, which only says the move was declared"]],
-    "lib/dm/story-moves-settle.ts#partial": [["search",2,"a kindness told in the same words as a deed (quotes compared folded)"],["key",2,"pairs by characterId and the subject's textKey"]],
+    "lib/dm/story-moves-settle.ts#partial": [["search",2,"a kindness told in the same words as a deed (quotes compared folded)"],["key",2,"pairs by characterId and the subject's textKey"],["key",1,"a deed by characterId and its kind, as deed-claims.ts recordedDeeds keys them"]],
     "lib/dm/story-moves-settle.ts#whole": [["key",1,"relationship tool names"],["identity",1,"a pending NPC move's subject by whole name"]],
     "lib/dm/story-moves-settle.ts#whole-single": [["identity",1,"a recorded call's subject by whole name"]],
     "lib/dm/story-moves.ts#helper": [["search",1,"a companion's name in the passage"],["key",2,"the note subjects ODM writes itself"]],
@@ -4518,6 +4522,12 @@
     "lib/format-import/fivetools-pools-logic.ts#keyed": [["key",2,"5etools optional features read into option pools by the featureType code and list name the file gives them, and a progression's picks by level; names no record"]],
     "lib/format-import/fivetools-pools-logic.ts#whole": [["key",2,"5etools optional features read into option pools by the featureType code and list name the file gives them, and a progression's picks by level; names no record"]],
     "lib/format-import/fivetools-pools-logic.ts#number": [["parse",1,"5etools optional features read into option pools by the featureType code and list name the file gives them, and a progression's picks by level; names no record"]],
-    "lib/format-import/fight-club-logic.ts#whole": [["key",2,"a Fight Club 5e class's picks kept once each by name, and each option pool named once in the file"]]
+    "lib/format-import/fight-club-logic.ts#whole": [["key",2,"a Fight Club 5e class's picks kept once each by name, and each option pool named once in the file"]],
+    "app/campaigns/[campaignId]/FactionRanksEditor.tsx#number": [["authoring",1,"a rank's ladder step, picked from the editor's own list of steps"]],
+    "app/campaigns/[campaignId]/FactionRanksEditor.tsx#whole": [["authoring",1,"a catalog pick already among a rank's goods is not added twice (the catalog's own name for it)"]],
+    "lib/dm/faction-ranks.ts#first": [["key",1,"a god's holder: the one worshipper whose sheet id the move named, reading no name"]],
+    "lib/dm/faction-ranks.ts#partial": [["key",2,"a rank gift's key and a live effect's id among those kept (ids, no name)"]],
+    "lib/dm/faction-ranks.ts#whole": [["key",2,"sheets and gods by id (ids, no name)"]],
+    "lib/dm/faction-standing.ts#partial": [["authoring",1,"a rank's goods left off a member's shelf view when the shop already shelves them, by whole name (textKey on both sides)"]]
   }
 }

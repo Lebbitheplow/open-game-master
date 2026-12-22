@@ -252,7 +252,7 @@ import { agendaLinesForPrompt } from "@/lib/dm/companion-agenda";
 import { pactLinesForPrompt } from "@/lib/dm/pacts";
 import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
-import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
+import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
@@ -399,17 +399,14 @@ import { worldTools, WORLD_TOOL_NAMES } from "@/lib/dm/world-tools";
 import { exploreTools, EXPLORE_TOOL_NAMES } from "@/lib/dm/explore-tools";
 import { betweenLinesBySheet } from "@/lib/dm/between-lines";
 import { BINDER_TOOL_NAMES, binderTools } from "@/lib/dm/binder-tools";
-import { FACTION_TOOL_NAMES, factionTools } from "@/lib/dm/faction-tools";
+import { FACTION_TOOL_NAMES, factionToolsFor } from "@/lib/dm/faction-tools";
 import { actionTools } from "@/lib/dm/action-tools";
 import { SHOP_TOOL_NAMES, shopTools, shopsBlock } from "@/lib/dm/shop-tools";
 import { preparedEncounterTools, preparedFightsBlock, runPreparedEncounterTool } from "@/lib/dm/prepared-encounter-tool";
 import { fireFightEvents, firedEventsNote } from "@/lib/dm/fight-events";
 import { SETTLEMENT_TOOL_NAMES, settlementTools } from "@/lib/dm/settlement-tools";
 import { placeIsWritten, populateSettlement } from "@/lib/dm/settlement";
-import { listFactions } from "@/lib/db/factions";
-import { factionAttention, factionsInPlay } from "@/lib/dm/faction-attention";
-import { getParty } from "@/lib/db/party";
-import { renderFactionsForPrompt } from "@/lib/dm/faction-logic";
+import { factionsBlockFor, factionsInPlay } from "@/lib/dm/faction-attention";
 import {
   applyCompanionCall,
   COMPANION_TOOL_NAMES,
@@ -1194,7 +1191,7 @@ async function openTurn(
       loreBlock: retrieval.loreBlock,
       loreTrace: retrieval.loreTrace,
       rulesTrace: retrieval.rulesTrace,
-      factionsBlock: renderFactionsForPrompt(listFactions(campaign.id), getParty(campaign.id).reputation, true, factionAttention(campaign.id)),
+      factionsBlock: factionsBlockFor(campaign.id),
       worldBlock: world.block,
       shopsBlock: shopsBlock(campaign),
       preparedFightsBlock: preparedFightsBlock(campaign),
@@ -2121,7 +2118,7 @@ function turnToolDefinitions(
     ...(inEncounter ? exploreTools.filter((tool) => tool.function.name !== "downtime") : exploreTools),
     // Handouts and the quest log are read at the table's pace, not mid-round.
     ...(inEncounter ? [] : binderTools),
-    ...(inEncounter ? [] : factionTools),
+    ...(inEncounter ? [] : factionToolsFor(campaign.id)),
     ...(inEncounter ? [] : shopTools),
     ...(inEncounter || !campaign.gameSettings.worldSimulation ? [] : settlementTools),
     // The party's shared pack and common purse. Out of combat only, like
@@ -4348,6 +4345,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     // A deed the narration showed that no relationship_beat recorded is
     // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).
+    // One the player declared, naming who it touched, the server records
+    // first (src/lib/dm/story-moves-settle.ts recordDeclaredDeeds).
+    recordDeclaredDeeds(campaign, { turn, sheets, deeds: guarded.deeds });
     noteUnrecordedDeeds(campaign, turn.conversation, guarded.deeds);
     // A romantic move or a kindness the story showed and no call recorded:
     // the engine records a declared one, or the GM reads a note next turn

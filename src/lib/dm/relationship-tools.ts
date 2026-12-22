@@ -47,6 +47,7 @@ import {
 } from "@/lib/dm/relationship-subject";
 import { refusedLeavesNothing } from "@/lib/dm/refusal-rollback";
 import { handleNpcAdvance } from "@/lib/dm/npc-advance";
+import { standingFromDeed } from "@/lib/dm/faction-deeds";
 import { conscienceNotes, landBeat, landBystanders, landOnVictim, settleUnrecordedDeeds, type DeedOptions, type Landing } from "@/lib/dm/beat-landing";
 import { DEED_KINDS, DEED_SEVERITIES, deedSeverity, doneToDelta, isDeedKind, valueLabel, type DeedKind } from "@/lib/dm/companion-values-logic";
 import { MAX_DEADLINE_HOURS } from "@/lib/dm/conscience-logic";
@@ -424,6 +425,14 @@ export function handleRelationshipBeat(
   if (deedKind) {
     settleUnrecordedDeeds(campaign.id, sheet);
   }
+  // The factions whose people it touched move by code (faction-deeds.ts).
+  const factionNotes = deedKind
+    ? standingFromDeed(campaign, sheet, beat as DeedKind, deed!.severity, {
+        named: args.faction ?? "",
+        victimFactions: [...(harmed?.landed ?? []), ...(subjectHarmed ? [subjectHarmed] : [])].map((entry) => entry.subject.npc?.factionId ?? "").filter(Boolean),
+        witnessFactions: [...(others?.landed ?? []), ...(landing && !subjectHarmed ? [landing] : [])].map((entry) => entry.subject.npc?.factionId ?? "").filter(Boolean),
+      })
+    : [];
   settleMoveNotes(campaign.id, sheet.name, subject.name);
   publishRelationshipsUpdated(campaign.id);
   // A composed companion the deed left uneasy keeps it in, and the party
@@ -443,6 +452,7 @@ export function handleRelationshipBeat(
     ...shares,
     ...(objectors.length ? [`${objectors.map((entry) => entry.name).join(" and ")} spoke against it and bear none of it.`] : []),
     ...conscienceNotes(landings),
+    ...factionNotes,
     ...(others?.unknown.length || harmed?.unknown.length
       ? [`Not tracked, so they keep no memory of it: ${[...(others?.unknown ?? []), ...(harmed?.unknown ?? [])].join(", ")}. Register someone who matters with set_npc first.`]
       : []),

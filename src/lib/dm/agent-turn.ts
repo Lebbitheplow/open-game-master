@@ -16,7 +16,8 @@ import { createDmTurn, getDmTurn, saveDmTurn, type DmTurn } from "@/lib/db/dm-tu
 import { listSheets } from "@/lib/db/sheets";
 import type { Campaign } from "@/lib/db/campaigns";
 import { guardOutcomes, ruleClaims } from "@/lib/dm/engine-boundary";
-import { liveStateFor, readClaims } from "@/lib/dm/claims";
+import { liveStateFor, readClaims, readMissedDeeds } from "@/lib/dm/claims";
+import type { ClaimKind } from "@/lib/dm/claims-logic";
 import { castUntold, guardKinds } from "@/lib/dm/narration-guard";
 import { castDeclared } from "@/lib/dm/slotless-cast-logic";
 import { AGENT_MARK } from "@/lib/dm/agent-mark";
@@ -117,14 +118,11 @@ export async function readAgentNarration(
   const sheets = listSheets(campaign.id);
   const outcomes = guardOutcomes(turn?.conversation ?? [], liveStateFor(campaign.id), campaign.gameSettings.tableLanguage);
   const guarded = guardKinds(campaign, outcomes, sheets);
-  const claims = await readClaims(campaign, {
-    label: `agent turn ${turn?.id ?? "(none yet)"}`,
-    text: narration,
-    kinds: hasQuotedLine(narration) ? [...guarded, "speaker"] : guarded,
-    outcomes,
-    sheets,
-    words: exchangeWords(campaign.id, sheets),
-  });
+  const kinds: ClaimKind[] = hasQuotedLine(narration) ? [...guarded, "speaker"] : guarded;
+  const words = exchangeWords(campaign.id, sheets);
+  const label = `agent turn ${turn?.id ?? "(none yet)"}`;
+  const claims = await readClaims(campaign, { label, text: narration, kinds, outcomes, sheets, words });
+  claims.push(...(await readMissedDeeds(campaign, sheets, { label, text: narration, kinds, claims, outcomes, words })));
   const lines = modelTextLines(
     campaign,
     narration,

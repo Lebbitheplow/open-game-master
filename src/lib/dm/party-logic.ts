@@ -1,4 +1,5 @@
 import { normalizeReputation } from "@/lib/dm/faction-logic";
+import { normalizeFavour, normalizePatrons, normalizeRankEffects, type FavourBook, type RankEffect } from "@/lib/dm/faction-ranks-logic";
 import { describeFormation, normalizeFormationChange, type FormationChange } from "@/lib/dm/formation-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
@@ -46,6 +47,16 @@ export type PartyState = {
   // The factions a closed chapter dealt with whose standing did not move,
   // for the next GM turn to settle once; `at` is when the chapter closed.
   factionReview: { ids: string[]; at: string } | null;
+  // Each character's favour with each god (a faction of kind deity), minus
+  // five to five, and the god each names as patron (faction-ranks-logic.ts).
+  // A god's favour is a worshipper's own, never the party's.
+  favour: FavourBook;
+  patrons: Record<string, string>;
+  // The rank gifts already given (giftKey), so a rank lost and won back
+  // gives nothing twice.
+  rankGifts: string[];
+  // The blessings and curses ranks laid, so each is lifted with its rank.
+  rankEffects: RankEffect[];
   // The common purse, in copper (src/lib/srd/currency.ts). Separate from
   // every character's own money: what the party banked together is not
   // anyone's to spend alone.
@@ -95,6 +106,10 @@ export function emptyParty(): PartyState {
     reputation: {},
     reputationMovedAt: {},
     factionReview: null,
+    favour: {},
+    patrons: {},
+    rankGifts: [],
+    rankEffects: [],
     copper: 0,
     inventory: [],
     bankedXp: 0,
@@ -123,6 +138,10 @@ export function normalizeParty(raw: unknown): PartyState {
     reputation: normalizeReputation(record.reputation),
     reputationMovedAt: normalizeMovedAt(record.reputationMovedAt),
     factionReview: normalizeFactionReview(record.factionReview),
+    favour: normalizeFavour(record.favour),
+    patrons: normalizePatrons(record.patrons),
+    rankGifts: Array.isArray(record.rankGifts) ? [...new Set(record.rankGifts.filter((key): key is string => typeof key === "string" && key.length <= 260))].slice(-400) : [],
+    rankEffects: normalizeRankEffects(record.rankEffects),
     copper: Math.max(0, Math.round(Number(record.copper) || 0)),
     inventory: Array.isArray(record.inventory)
       ? (record.inventory as Array<Record<string, unknown>>)

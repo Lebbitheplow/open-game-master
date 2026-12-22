@@ -228,7 +228,15 @@ async function budgetRow(id, fn) {
     const lore = insertLoreEntry({ campaignId: plain.id, category: "other", title: "The weir", body: "Where the ritual waits.", tags: [] });
     setLoreAliases(plain.id, lore.id, ["the old dam", "Millbrook weir"]);
   };
-  for (const [label, campaign, image, before] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true], ["every-family-scares-story", scary, true, storyPrep], ["every-workshop-feature", scary, true, everything]]) {
+  // And with ranked factions and a god (src/lib/dm/faction-ranks-logic.ts):
+  // adjust_reputation names whose favour only on a table with a god, so the
+  // row gives the table one before it is measured.
+  const gods = async () => {
+    const { insertFaction } = await import("../src/lib/db/factions.ts");
+    insertFaction(plain.id, { name: "The Reed Court", ranks: [{ at: 2, name: "Friend", priceShift: -10 }, { at: 4, name: "Sworn Blade", gift: { name: "Reed signet" } }] });
+    insertFaction(plain.id, { name: "The Morning Lord", kind: "deity", values: { honours: ["laid_to_rest"], abhors: ["necromancy"] }, ranks: [{ at: 2, name: "Devout", blessing: { name: "Dawn's Grace", modifiers: [{ field: "save", mode: "add", value: 1 }] } }] });
+  };
+  for (const [label, campaign, image, before] of [["default", plain, false], ["every-family", every, true], ["every-family-scares", scary, true], ["every-family-scares-story", scary, true, storyPrep], ["every-workshop-feature", scary, true, everything], ["every-family-scares-story-gods", scary, true, gods]]) {
     if (before) await before();
     const leanTokens = larger(campaign, image, true);
     const fullTokens = larger(campaign, image, false);

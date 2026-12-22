@@ -9,11 +9,12 @@ export const FACTION_ADJUDICATIONS: CatalogEntry[] = [
     name: "adjust_reputation",
     label: "Adjust standing with a faction",
     category: "social",
-    summary: "Move the party's reputation with a faction a step or two, minus five to five. Their members' social checks lean on it.",
+    summary: "Move the party's reputation with a faction a step or two, minus five to five, or a worshipper's favour with a god. Their members' social checks lean on it, and a rank reached pays what it promises.",
     fields: [
       { name: "faction", label: "Faction", kind: "text", required: true, placeholder: "The Reed Court" },
       { name: "delta", label: "Change", kind: "number", required: true, min: -2, max: 2 },
       { name: "reason", label: "Why", kind: "text", required: true, placeholder: "They returned the abbot's seal" },
+      { name: "character", label: "Whose favour", kind: "character", help: "A god only: the worshipper whose favour moves. Left empty, every worshipper's does." },
     ],
   },
   {

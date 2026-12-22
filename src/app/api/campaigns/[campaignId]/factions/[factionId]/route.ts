@@ -1,7 +1,8 @@
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { deleteFaction, getFaction, updateFaction } from "@/lib/db/factions";
-import { getParty, setParty } from "@/lib/db/party";
-import { clampReputation, normalizeFactionAttitude } from "@/lib/dm/faction-logic";
+import { getSheetById } from "@/lib/db/sheets";
+import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
+import { reconcileRankEffects, setStanding } from "@/lib/dm/faction-ranks";
 import { publishEphemeral } from "@/lib/events";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -50,6 +51,12 @@ export async function PATCH(
   if (typeof raw.standing === "number" && found.campaign.kind === "workshop") {
     return Response.json({ error: "A workshop has no party to stand with a faction. Set its attitude instead." }, { status: 400 });
   }
+  // A god's favour is each worshipper's own: the ladder names whose.
+  const kind = raw.kind ?? found.faction.kind;
+  const worshipper = raw.characterId ? getSheetById(raw.characterId) : null;
+  if (typeof raw.standing === "number" && kind === "deity" && (!worshipper || worshipper.campaignId !== campaignId)) {
+    return Response.json({ error: "A god's favour belongs to one character: say whose." }, { status: 400 });
+  }
   const updated = updateFaction(factionId, {
     ...(typeof raw.name === "string" && raw.name.trim() ? { name: raw.name } : {}),
     ...(typeof raw.blurb === "string" ? { blurb: raw.blurb } : {}),
@@ -58,11 +65,19 @@ export async function PATCH(
     ...(typeof raw.power === "number" ? { power: raw.power } : {}),
     ...(Array.isArray(raw.tags) ? { tags: raw.tags.filter((tag): tag is string => typeof tag === "string") } : {}),
     ...(raw.portraitPath !== undefined ? { portraitPath: typeof raw.portraitPath === "string" ? raw.portraitPath : "" } : {}),
+    ...(raw.kind ? { kind: raw.kind } : {}),
+    ...(raw.ranks ? { ranks: raw.ranks } : {}),
+    ...(raw.values ? { values: raw.values } : {}),
   });
   // The DM may set standing directly; the tools move it a step at a time.
-  if (typeof raw.standing === "number") {
-    const party = getParty(campaignId);
-    setParty(campaignId, { ...party, reputation: { ...party.reputation, [factionId]: clampReputation(raw.standing) } });
+  // Either way a rank reached or lost settles the same way.
+  if (typeof raw.standing === "number" && updated) {
+    const moved = setStanding(found.campaign, updated, raw.standing, kind === "deity" ? worshipper?.id : undefined);
+    return Response.json({ faction: updated, ranks: moved.notes });
+  }
+  // A rank's blessing edited, added or taken out reaches whoever holds it now.
+  if (raw.ranks && found.campaign.kind !== "workshop") {
+    reconcileRankEffects(campaignId);
   }
   recordSaved(campaignId, "world", refOf("faction", factionId), found.user.id);
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
@@ -79,6 +94,8 @@ export async function DELETE(
     return faction;
   }
   deleteFaction(factionId);
+  // Its blessings and curses go with it.
+  reconcileRankEffects(campaignId);
   publishEphemeral(campaignId, "factions_updated", { at: Date.now() });
   return Response.json({ ok: true });
 }

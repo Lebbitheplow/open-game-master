@@ -643,6 +643,12 @@ export const SERVER_FEATURES = {
   // The plugin browser's tags, kinds, licences, sizes and detail view, from
   // the optional fields a registry index may carry (docs/worlds.md).
   registryDetails: true,
+  // Faction ranks and gods (src/lib/dm/faction-ranks-logic.ts): a faction's
+  // kind, ranks and values on the faction routes, a god's per-worshipper
+  // favour, /api/campaigns/[id]/factions/patron, and a shop's rankStock. An
+  // older host stores none of them, so the ranks editor, the god pick, the
+  // sheet's Faith row and the Market's rank goods stay hidden there.
+  factionRanks: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 
