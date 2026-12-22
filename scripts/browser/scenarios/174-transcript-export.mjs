@@ -60,8 +60,11 @@ export default {
       const moment = line(/silver blade/).locator('div[aria-label="The story at this moment"]');
       await eventually(() => moment.count(), { label: "the story at this moment" });
       await eventually(async () => /rope cut clean/.test((await moment.textContent()) ?? ""), { label: "the narration told before the line" });
-      const moving = await moment.evaluate((element) => element.getAnimations().length);
-      check(moving > 0, "the story at this moment animates in");
+      // Its entrance may have run by the time its words are found (the app's
+      // screens on a busy machine): what it is drawn with says it moves in,
+      // as session-recaps reads its card.
+      const moving = await moment.evaluate((element) => element.getAnimations().length > 0 || getComputedStyle(element).animationName !== "none");
+      check(moving, "the story at this moment animates in");
       await t.shot("story-moment");
 
       // A search reaches the session before; its line opens that session.
