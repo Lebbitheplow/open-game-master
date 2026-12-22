@@ -3,15 +3,16 @@
 import { Copy, Loader2, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useLocale, useT } from "@/lib/locale";
 import { CampaignCover } from "@/components/CampaignCover";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
-import { ExportMenu } from "@/app/campaigns/[campaignId]/ExportMenu";
-import { ExportDialog } from "@/app/campaigns/[campaignId]/ExportDialog";
+// ExportDialog here is the on-demand one ExportMenu exports, so the dialog
+// stays out of the home page's first load.
+import { ExportDialog, ExportMenu } from "@/app/campaigns/[campaignId]/ExportMenu";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { slotLine, statusLabel, steersStory, type HomeCampaign } from "@/app/home/types";
 
@@ -203,7 +204,11 @@ function SaveSlot({
           ) : null}
         </span>
       </div>
-      {exporting ? <ExportDialog open onOpenChange={setExporting} campaignId={campaign.id} steersStory={steersStory(campaign, userId)} /> : null}
+      {exporting ? (
+        <Suspense fallback={null}>
+          <ExportDialog open onOpenChange={setExporting} campaignId={campaign.id} steersStory={steersStory(campaign, userId)} />
+        </Suspense>
+      ) : null}
     </ContextMenu>
   );
 }
