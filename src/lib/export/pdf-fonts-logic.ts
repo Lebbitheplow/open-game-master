@@ -234,14 +234,17 @@ export const FONT_DOWNLOADS: FontDownload[] = [
     sha256: "a9aacca0bb0723459982b4d91af89a09a8845772f9d6cf149d86de7107fecb8a",
     url: `${GSTATIC}notoserifhebrew/v30/k3k0o9MMPvpLmixYH7euCwmkS9DohjX1-kRyiqyBqIxnoLbp93i9IKrXKF_qVAwSAG8.ttf`,
   },
+  // Not Noto here: Noto's Arabic faces set a letter's dots as marks of
+  // their own, placed by the offsets pdf-lib drops (ARABIC_PROBE below).
+  // Vazirmatn draws each dotted letter whole. Also OFL 1.1.
   {
-    id: "noto-naskh-arabic",
-    family: "Noto Naskh Arabic",
+    id: "vazirmatn",
+    family: "Vazirmatn",
     scripts: ["arabic"],
-    file: "NotoNaskhArabic-Regular.ttf",
-    bytes: 197420,
-    sha256: "e62e84cf72fe9e8953a21c3337c68155a116d4bbdcd9522d860d46686b28c6e0",
-    url: `${GSTATIC}notonaskharabic/v44/RrQ5bpV-9Dd1b1OAGA6M9PkyDuVBePeKNaxcsss0Y7bwvc5krA.ttf`,
+    file: "Vazirmatn-Regular.ttf",
+    bytes: 104640,
+    sha256: "7f3c44f0a0b45cd748519b2ad5729f8af5f7bf58dd48767c956d79f46611a3fb",
+    url: `${GSTATIC}vazirmatn/v16/Dxx78j6PP2D_kU2muijPEe1n2vVbfJRklWgzORc.ttf`,
   },
 ];
 
@@ -258,8 +261,18 @@ export function downloadsFor(scripts: Iterable<Script | UnsetScript>, skip: Read
   if (wanted.has("hangul")) ids.push("noto-serif-kr");
   if (wanted.has("thai")) ids.push("noto-serif-thai");
   if (wanted.has("hebrew")) ids.push("noto-serif-hebrew");
-  if (wanted.has("arabic")) ids.push("noto-naskh-arabic");
+  if (wanted.has("arabic")) ids.push("vazirmatn");
   return [...new Set(ids)].filter((id) => !skip.has(id)).map((id) => byId.get(id)!);
+}
+
+// Dotted Arabic letters, one glyph each in a face that draws them whole. A
+// face that shapes them into more glyphs than letters sets the dots as
+// marks, which print in the wrong place without the offsets pdf-lib drops:
+// such a face is not asked to set Arabic.
+export const ARABIC_PROBE = "بتثجخذزشضظغفقنية";
+
+export function setsArabicWhole(glyphCount: number): boolean {
+  return glyphCount <= [...ARABIC_PROBE].length;
 }
 
 // Where each face of a font file starts: one for a plain .ttf, several for

@@ -8,6 +8,7 @@ import { FALLBACK_FACES } from "@/lib/book/book-type";
 import { hostPlatform } from "@/lib/host-platform";
 import { downloadKokoroAsset } from "@/lib/kokoro-install";
 import {
+  ARABIC_PROBE,
   downloadsFor,
   embeddingAllowed,
   faceFromCollection,
@@ -16,7 +17,9 @@ import {
   isSettable,
   lettersBeyond,
   pickFallbacks,
+  scriptOf,
   scriptsOf,
+  setsArabicWhole,
   tableTags,
   type FontDownload,
   type Script,
@@ -201,8 +204,17 @@ async function hostFaces(font: HostFont): Promise<Face[]> {
     if (!memo.has(key)) {
       try {
         bytes ??= new Uint8Array(await readFile(font.file));
-        const parsed = fontkit.create(faceBytes(bytes, offset, collection)) as unknown as { familyName: string; characterSet: number[]; "OS/2"?: { fsType?: number } };
-        memo.set(key, embeddingAllowed(parsed["OS/2"]?.fsType) ? { id, family: parsed.familyName, covers: new Set(parsed.characterSet.filter(isSettable)) } : null);
+        const parsed = fontkit.create(faceBytes(bytes, offset, collection)) as unknown as {
+          familyName: string;
+          characterSet: number[];
+          "OS/2"?: { fsType?: number };
+          layout(text: string): { glyphs: unknown[] };
+        };
+        const covers = new Set(parsed.characterSet.filter(isSettable));
+        if (covers.has(ARABIC_PROBE.codePointAt(0)!) && !setsArabicWhole(parsed.layout(ARABIC_PROBE).glyphs.length)) {
+          for (const codePoint of [...covers]) if (scriptOf(codePoint) === "arabic") covers.delete(codePoint);
+        }
+        memo.set(key, embeddingAllowed(parsed["OS/2"]?.fsType) && covers.size ? { id, family: parsed.familyName, covers } : null);
       } catch {
         memo.set(key, null);
       }
