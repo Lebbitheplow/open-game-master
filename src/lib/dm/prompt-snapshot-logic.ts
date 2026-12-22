@@ -17,18 +17,33 @@ export type SnapshotEntry = {
   key: string;
   // When it was last written or restored.
   at: number;
+  // Written while the server could still go back to the first message: after
+  // a warm-up or a turn's first call, not at the end of a turn.
+  clean?: boolean;
+  // The fight's rules it holds after the first message (a hash), if any.
+  fight?: string;
 };
 
 // The slot a table's turns are pinned to. A server's last slot is left to
 // everything else sent to it (the claims reader, summaries, another table's
 // helper calls) when it has more than one: a helper call that took the turn's
-// slot threw its prompt away. On four slots or more the turns keep two and
-// the helpers have the rest (helperSlotFor). The tables share the turns'
-// slots in the order they arrived.
+// slot threw its prompt away. On four slots or more the turns keep two, on
+// fewer one, and the helpers have the rest (helperSlotFor). The tables share
+// the turns' slots in the order they arrived; one that finds another's prompt
+// there has its own put back in a second or two.
+function turnSlots(total: number): number {
+  return total >= 4 ? 2 : 1;
+}
+
 export function turnSlotFor(totalSlots: number, ordinal: number): number {
-  const total = Math.floor(totalSlots);
-  const turnSlots = total >= 4 ? 2 : Math.max(1, total - 1);
-  return Math.abs(Math.floor(ordinal)) % turnSlots;
+  return Math.abs(Math.floor(ordinal)) % turnSlots(Math.floor(totalSlots));
+}
+
+// Whether a snapshot can stand in for what a server forgot: one written while
+// it could still go back to the first message, with this fight's rules when
+// one is on (a snapshot of a fight serves out of one as well).
+export function snapshotServes(entry: SnapshotEntry | undefined, fight: string | undefined): boolean {
+  return Boolean(entry?.clean) && (!fight || entry?.fight === fight);
 }
 
 // What each helper slot was last sent as a first message, and when.
@@ -49,10 +64,11 @@ export function helperSlotFor(totalSlots: number, first?: { key: string; chars: 
   if (total < 2) {
     return null;
   }
-  if (total < 4 || !first || first.chars < LONG_HELPER_CHARS) {
+  if (total < 3 || !first || first.chars < LONG_HELPER_CHARS) {
     return total - 1;
   }
-  const slots = Array.from({ length: total - 3 }, (_, index) => index + 2);
+  const own = turnSlots(total);
+  const slots = Array.from({ length: total - 1 - own }, (_, index) => index + own);
   return (
     slots.find((slot) => holds?.get(slot)?.key === first.key) ??
     slots.find((slot) => !holds?.has(slot)) ??

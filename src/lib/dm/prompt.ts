@@ -456,6 +456,11 @@ export type DmGameState = {
   // Set for a compact call (src/lib/dm/tool-profiles.ts): the rules carry
   // only the lines its tools, party and moment need.
   ruleContext?: RuleContext | null;
+  // The window has room for one tool list in and out of a fight
+  // (model-tuning-logic.ts steadyTools), and so for the rules of what the
+  // table may yet meet: they are said from the first scene, since a line
+  // added to the first message later has it all read again.
+  steadyRules?: boolean;
   // Excerpts the table pinned; injected unconditionally, no relevance filter.
   pins?: Array<{ text: string }>;
   // The newest lines, for which tracked NPCs the roster lists first when it
@@ -554,10 +559,12 @@ export function relationshipRules(romance: boolean, leaving: SouredLeaving = "dm
 
 // How deeds are recorded and, with a lasting companion along, how its
 // conscience is played (issue 503, src/lib/dm/conscience-logic.ts).
-export function tableConscienceRules(campaign: Campaign, sheets: readonly CharacterSheet[]): string {
+// With `steady` they are said before there is one: the first companion to
+// join had a local narrator read 57K tokens again, 130 seconds (2026-12-22).
+export function tableConscienceRules(campaign: Campaign, sheets: readonly CharacterSheet[], steady = false): string {
   return `Deeds and conscience:\n${conscienceRules(
     conscienceSetting(campaign),
-    consciousCompanions(sheets).length > 0,
+    consciousCompanions(sheets).length > 0 || (steady && companionMode(campaign) !== "off"),
     DEED_KINDS,
   )}`;
 }
@@ -2116,7 +2123,7 @@ export const updateLocationTool = {
 // sent and what got cut.
 // What a turn's rules are made of: the DM's rules with this table's settings
 // rules, and the fight's own while one runs.
-type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter" | "setting">;
+type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter" | "setting" | "steadyRules">;
 
 function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: string } {
   // The settings-only rules: what the table's owner set, which a player
@@ -2138,7 +2145,7 @@ function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: st
   ) {
     settingsRules.push(
       relationshipRules(state.campaign.gameSettings.romance !== "off", souredLeaving(state.campaign)),
-      tableConscienceRules(state.campaign, state.sheets),
+      tableConscienceRules(state.campaign, state.sheets, state.steadyRules === true),
     );
   }
   const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null, state.setting);

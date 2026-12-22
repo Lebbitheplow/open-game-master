@@ -1,4 +1,4 @@
-import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
+import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -1191,6 +1191,7 @@ async function openTurn(
       campaign,
       factCue,
       ruleContext,
+      steadyRules: tuning.steadyTools,
       // The window the prompt is actually being built against; without this
       // every budget silently fell back to the default rather than the
       // campaign's configured model. Less the tool definitions and the reply
@@ -2860,11 +2861,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // table's turn or a restart. The compact set's first message follows the
     // players' words, so it is never the same twice and is left alone.
     let slot: number | undefined;
+    let opening: { key: string; fight?: string } | undefined;
     if (!resolvesCard && firstMessage?.role === "system" && typeof firstMessage.content === "string") {
       const head = turnHeadKey(campaign.settings, firstMessage.content, tools);
       await settleTurnWarmup(campaignId, head);
       if (rulesFollowTools && !toolsClosed) {
-        slot = await readyTurnHead(campaign.settings, campaignId, head, turn.callIndex === 0);
+        // A card the engine resolved stood in for the first reply: the call
+        // after it is the turn's first to the narrator.
+        const opens = turn.callIndex === (direct.length > 0 ? 1 : 0);
+        slot = await readyTurnHead(campaign.settings, campaignId, head, opens);
+        const second = turn.conversation[1]?.content;
+        opening = opens ? { key: head, ...(typeof second === "string" && second.startsWith(THIS_FIGHT_HEADING) ? { fight: second } : {}) } : undefined;
       }
       noteTurnHead(campaignId, head);
     }
@@ -2915,7 +2922,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     const { message, error, finishReason } = reply;
     if (slot !== undefined && !error) {
-      noteTurnReuse(campaign.settings, campaignId, reply.usage?.cachedInputTokens);
+      noteTurnReuse(campaign.settings, campaignId, reply.usage?.cachedInputTokens, opening);
     }
     // A call the server answered with its tools taken off is kept on the
     // turn's trace and shown on the admin text-model panel (tool-call-health.ts).
@@ -6165,6 +6172,7 @@ function warmNextTurnFor(campaignId: string) {
       tools: dmTurnTools(after, Boolean(getActiveEncounter(campaignId)), after.settings.imageGenerationEnabled && after.settings.autoImages, tuning.leanTools, tuning.steadyTools),
       thinking: tuning.thinking,
       wordsDecide: tuning.toolProfile === "compact" || tuning.briefRules,
+      steadyRules: tuning.steadyTools,
     });
   }
 }
