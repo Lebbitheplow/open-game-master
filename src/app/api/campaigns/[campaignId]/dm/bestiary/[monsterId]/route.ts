@@ -105,7 +105,13 @@ export async function DELETE(
     return context;
   }
   const purge = new URL(request.url).searchParams.get("purge") === "1";
-  return deleteHomebrewMonster(shelfOwnerFor(campaignId, context.user.id), monsterId, { purge })
+  const shelf = shelfOwnerFor(campaignId, context.user.id);
+  // The shelf is its owner's own Bestiary: a co-author forgets a monster
+  // (the owner brings it back) and never deletes one for good.
+  if (purge && shelf !== context.user.id) {
+    return Response.json({ error: "Only the workshop's owner can delete a monster for good. You can forget it, and bring it back." }, { status: 403 });
+  }
+  return deleteHomebrewMonster(shelf, monsterId, { purge })
     ? Response.json({ ok: true })
     : Response.json({ error: "No such monster." }, { status: 404 });
 }

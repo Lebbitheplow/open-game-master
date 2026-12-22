@@ -211,6 +211,45 @@ await test("a co-author's Homebrew and Bestiary in the workshop are the owner's 
   assert.equal(hound.updatedByName, editor.username);
 });
 
+await test("a co-author forgets and brings back an entry of the owner's shelf, and only the owner deletes it for good", async () => {
+  const workshop = await shared("The Salt Vault");
+  const q = `?workshop=${workshop.id}`;
+  const made = await call(owner, "homebrew", "POST", { kind: "feat", name: "Saltblooded", data: { desc: "Brine does not sting you." } });
+  assert.equal(made.status, 201, JSON.stringify(made.json));
+  const id = made.json.entry.id;
+  const onShelf = async () => (await call(owner, "homebrew", "GET")).json.entries.some((entry) => entry.id === id);
+  const forgotten = async () => (await call(owner, "homebrew", "GET", undefined, {}, "?archived=1")).json.entries.some((entry) => entry.id === id);
+  // Live or forgotten, the co-author's purge is refused and nothing goes.
+  const early = await call(editor, "homebrew/[id]", "DELETE", undefined, { id }, `?purge=1&workshop=${workshop.id}`);
+  assert.equal(early.status, 403, JSON.stringify(early.json));
+  assert.match(early.json.error, /owner/);
+  assert.ok(await onShelf(), "a refused purge took the entry off the owner's shelf");
+  const forgot = await call(editor, "homebrew/[id]", "DELETE", undefined, { id }, q);
+  assert.equal(forgot.status, 200, JSON.stringify(forgot.json));
+  assert.ok(await forgotten(), "the co-author's forget did not archive it");
+  const refused = await call(editor, "homebrew/[id]", "DELETE", undefined, { id }, `?purge=1&workshop=${workshop.id}`);
+  assert.equal(refused.status, 403, JSON.stringify(refused.json));
+  assert.ok(await forgotten(), "a co-author deleted the owner's entry for good");
+  const back = await call(editor, "homebrew/[id]", "POST", { restore: true }, { id }, q);
+  assert.equal(back.status, 200, JSON.stringify(back.json));
+  assert.ok(await onShelf(), "the co-author could not bring it back");
+  // The Bestiary keeps the same rule.
+  const beast = await call(owner, "campaigns/[campaignId]/dm/bestiary", "POST", { from: "cr", name: "Salt Wight", cr: 2 }, { campaignId: workshop.id });
+  assert.equal(beast.status, 201, JSON.stringify(beast.json));
+  const monsterId = beast.json.monster.id;
+  const params = { campaignId: workshop.id, monsterId };
+  const beastRefused = await call(editor, "campaigns/[campaignId]/dm/bestiary/[monsterId]", "DELETE", undefined, params, "?purge=1");
+  assert.equal(beastRefused.status, 403, JSON.stringify(beastRefused.json));
+  assert.equal((await call(owner, "campaigns/[campaignId]/dm/bestiary/[monsterId]", "GET", undefined, params)).status, 200, "a co-author deleted the owner's monster for good");
+  assert.equal((await call(editor, "campaigns/[campaignId]/dm/bestiary/[monsterId]", "DELETE", undefined, params)).status, 200, "a co-author can still forget a monster");
+  // The owner, in their own workshop or their library, still deletes for good.
+  assert.equal((await call(owner, "campaigns/[campaignId]/dm/bestiary/[monsterId]", "DELETE", undefined, params, "?purge=1")).status, 200);
+  await call(owner, "homebrew/[id]", "DELETE", undefined, { id });
+  const gone = await call(owner, "homebrew/[id]", "DELETE", undefined, { id }, `?purge=1&workshop=${workshop.id}`);
+  assert.equal(gone.status, 200, JSON.stringify(gone.json));
+  assert.ok(!(await forgotten()) && !(await onShelf()), "the owner's purge left the entry");
+});
+
 await test("a save over another author's newer save is refused with their version; keeping mine saves over it knowingly", async () => {
   const workshop = await shared();
   const q = `?workshop=${workshop.id}`;

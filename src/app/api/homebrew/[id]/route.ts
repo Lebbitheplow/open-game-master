@@ -29,6 +29,8 @@ const shelfOf = (request: Request, userId: string) => shelfOwnerFor(new URL(requ
 // editor can lay the two side by side (src/lib/workshop/save-conflict-logic.ts).
 const patchBodySchema = patchHomebrewSchema.extend({ base: z.string().max(40).optional() });
 
+const OWNER_ONLY_PURGE = "Only the workshop's owner can delete an entry for good. You can forget it, and bring it back.";
+
 function editorName(userId: string | null | undefined): string {
   return (userId && getUserById(userId)?.username) || "Someone";
 }
@@ -147,6 +149,12 @@ export async function DELETE(
   const { id } = await params;
   const purge = new URL(request.url).searchParams.get("purge") === "1";
   const shelf = shelfOf(request, user.id);
+  // A co-author works on the owner's whole shelf, and a purge cannot be
+  // taken back: forgetting stays theirs (the owner brings it back), deleting
+  // for good is the owner's alone.
+  if (purge && shelf !== user.id) {
+    return Response.json({ error: OWNER_ONLY_PURGE }, { status: 403 });
+  }
   const done = purge ? deleteHomebrew(shelf, id) : archiveHomebrew(shelf, id) || Boolean(getHomebrew(shelf, id)?.archivedAt);
   if (!done) {
     return Response.json({ error: "Not found." }, { status: 404 });
