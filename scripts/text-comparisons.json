@@ -1079,6 +1079,7 @@
     "app/workshop/world/AtlasView.tsx#str-key": [["key",1,"KeyboardEvent key names"]],
     "app/workshop/world/EntityEditor.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/EntityPage.tsx#str-eq": [["key",5,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/workshop/world/EntityPage.tsx#str-list": [["key",1,"the table facts whose label needs no value, by their own field names"]],
     "app/workshop/world/EntityPage.tsx#str-key": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/PaintJobs.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/workshop/world/LinkEditor.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],

@@ -60,8 +60,11 @@ const TABLE_WORDS: Record<string, string> = {
   pinned: "Pinned: included in every GM turn",
 };
 
+// Facts whose label says it all: "A god", not "A god yes".
+const LABEL_ALONE = new Set(["god", "hidden"]);
+
 function tableValue(key: string, value: string | number | boolean, t: (k: string) => string): string {
-  if (typeof value === "boolean") return value ? (key === "god" || key === "hidden" ? " " : t("yes")) : "";
+  if (typeof value === "boolean") return value ? (LABEL_ALONE.has(key) ? " " : t("yes")) : "";
   if (key === "visibility") return value === "dm" ? t("the GM only") : t("the party");
   return String(value);
 }
