@@ -181,14 +181,20 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   world_proposals_ready: { kind: "dm", right: "secretStory" },
   pins_updated: TABLE,
   npc_updated: TABLE,
-  location_updated: TABLE,
+  // A place's row. Every seat is sent the places the players' map shows; one
+  // the GM keeps hidden until the party gets there, and its parts, go to the
+  // seats holding the story's secrets alone (table-delivery.ts keptPlaceOf).
+  // A dozen sites publish a place, and the lair used to reach every player's
+  // device by name from any of them that did not ask.
+  location_updated: SEAT,
   // The living world (src/lib/world/place-changes.ts, news.ts): contentless
   // pings. Each seat refetches its own scoped view, so a place razed in
   // secret or news the party has not heard never rides the stream.
   places_updated: TABLE,
   news_updated: TABLE,
   location_removed: TABLE,
-  location_map_ready: TABLE,
+  // The map painted for a place: kept with the place while it is hidden.
+  location_map_ready: SEAT,
   calendar_updated: TABLE,
   schedule_updated: TABLE,
   clock_changed: TABLE,
