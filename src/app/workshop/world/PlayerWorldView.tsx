@@ -6,6 +6,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { LoreBody } from "@/app/workshop/lore/LoreFields";
 import type { PlayerWorld } from "@/lib/worldforge/player-view-logic";
 import { useT, useTp } from "@/lib/locale";
+import { placeStateLabel } from "@/app/campaigns/[campaignId]/PlaceStateChip";
 
 // "View as a player" in WorldForge: the world as an ordinary player of this
 // table receives it, built on the server from the players' own projections
@@ -96,7 +97,7 @@ export function PlayerWorldView({ campaignId, refreshKey }: { campaignId: string
       </Section>
 
       <Section title={t("Places on their map")} glyph="system-region" count={world.places.length}>
-        <Names names={world.places.map((place) => ({ id: place.id, name: place.name, note: place.here ? t("the party is here") : place.visited ? t("visited") : "" }))} empty={t("No places on their map yet.")} />
+        <Names names={world.places.map((place) => ({ id: place.id, name: place.name, note: [place.here ? t("the party is here") : place.visited ? t("visited") : "", place.state ? placeStateLabel(t, place.state) : ""].filter(Boolean).join(" · ") }))} empty={t("No places on their map yet.")} />
         {left(world.hiddenPlaces, tp("{n} place is hidden until the party gets there.", "{n} places are hidden until the party gets there.", { count: world.hiddenPlaces, n: world.hiddenPlaces }))}
       </Section>
 
