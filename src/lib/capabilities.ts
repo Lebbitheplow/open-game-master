@@ -75,6 +75,10 @@ export const SERVER_FEATURES = {
   codex: true,
   // Themes players make in a workshop (src/lib/db/custom-themes.ts).
   customThemes: true,
+  // Extra feats (issue 1542): `gifts` on PATCH /sheets/[id], which an older
+  // host drops unread, and /api/characters/[id]/feats, which it answers with a
+  // 404. There the lead's editor writes bare feat names as it always did.
+  extraFeats: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
   // `?realm=` and `realmId` on /overworld, and the realm fields of its
   // answer. An older host has one region map, so the realm switcher and the

@@ -119,6 +119,7 @@ import { applyDamageTool, clearConditionTool, setConditionTool } from "@/lib/dm/
 import { searchSpells, spellFactsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { featFactsFor } from "@/lib/characters/catalog";
+import { withGifts } from "@/lib/characters/extra-feats";
 import { heldFeatSpellNames } from "@/lib/srd/feat-spells";
 import { suggestedSpellCount } from "@/lib/content/mechanics";
 import { abilityMod } from "@/lib/srd";
@@ -2512,7 +2513,14 @@ function dmMutation(
       // A Constitution, Tough or a hill dwarf's blood changed by the story
       // moves the maximum for every level held, and a level the GM sets
       // brings its hit points by the table's method (update-sheet-hp-logic.ts).
-      Object.assign(patch, storyEditHp(sheet, patch, { hpMethod: campaign.gameSettings.hpMethod, rollDie: defaultRng }) ?? {});
+      // A feat the story gives is a gift beyond what the level earned (issue
+      // 1542): it comes with what it fixes (training, Tough's hit points) and
+      // says it is extra, so the next improvement is still the player's. The
+      // hit points a feat moves are counted there, not here.
+      Object.assign(patch, storyEditHp(sheet, { ...patch, feats: undefined }, { hpMethod: campaign.gameSettings.hpMethod, rollDie: defaultRng }) ?? {});
+      const named = patch.maxHp !== undefined && changed.includes("maxHp") ? patch.maxHp : null;
+      const gifted = withGifts(sheet, patch, undefined, { by: "", campaignId: campaign.id });
+      Object.assign(patch, gifted.ok ? gifted.patch : {}, named === null ? {} : { maxHp: named });
       patchSheet(sheet.id, patch);
       audit(
         campaign,

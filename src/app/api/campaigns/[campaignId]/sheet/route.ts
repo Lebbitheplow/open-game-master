@@ -9,6 +9,7 @@ import {
 } from "@/lib/campaign-api";
 import { seatAddedSheet } from "@/lib/character-seat";
 import { admitSheet, refusal } from "@/lib/characters/admit";
+import { seatExtraFeats } from "@/lib/characters/extra-feats";
 import { olderBuilderOf } from "@/lib/srd/legality/older-builder";
 import { admitLibraryForSeat } from "@/lib/characters/seat-preview";
 import { hasSeatPicks, seatPicksSchema, type SeatPicks } from "@/lib/characters/seat-picks";
@@ -76,10 +77,13 @@ function picksOf(raw: unknown, t: (key: string, vars?: Record<string, string | n
 
 // The library door with the picks made: the hero is adapted and admitted
 // as ever, then the picks are applied and judged (seat-preview.ts).
-function admitWith(campaign: MemberContext["campaign"], picks: SeatPicks | null) {
-  return hasSeatPicks(picks)
+// `decided`: the extra feats on the seat it replaces, when it is the same
+// hero sitting down again, so what whoever runs the story said about them
+// stands (src/lib/characters/extra-feats.ts).
+function admitWith(campaign: MemberContext["campaign"], picks: SeatPicks | null, decided?: CharacterSheet["extraFeats"]) {
+  return hasSeatPicks(picks) || decided?.length
     ? (character: Parameters<typeof admitLibraryForSeat>[0], _campaign: unknown, userId: string, level: number) =>
-        admitLibraryForSeat(character, campaign, userId, level, picks)
+        admitLibraryForSeat(character, campaign, userId, level, picks, decided)
     : undefined;
 }
 
@@ -341,8 +345,9 @@ export async function PUT(
     }
     // Picks that are not within the rules are refused before the old sheet
     // goes too: the switch is judged first, then made.
+    const decided = existing.libraryCharacterId === character.id ? existing.extraFeats : undefined;
     if (hasSeatPicks(picked.picks)) {
-      const judged = admitLibraryForSeat(character, context.campaign, context.user.id, Math.max(1, Math.min(20, context.campaign.startingLevel)), picked.picks);
+      const judged = admitLibraryForSeat(character, context.campaign, context.user.id, Math.max(1, Math.min(20, context.campaign.startingLevel)), picked.picks, decided);
       if (!judged.ok) {
         return refusal(judged.problems);
       }
@@ -359,7 +364,7 @@ export async function PUT(
       campaignId,
       context.user.id,
       context.campaign.startingLevel,
-      admitWith(context.campaign, picked.picks),
+      admitWith(context.campaign, picked.picks, decided),
     );
     if ("error" in result) {
       // The old sheet is already gone; the lobby falls back to its
@@ -434,7 +439,14 @@ export async function PUT(
         campaignId,
         context.user.id,
         context.campaign.startingLevel,
-        edit.data.sheet,
+        // Its extra feats sit down as they had, not as the library holds them.
+        seatExtraFeats(edit.data.sheet, context.campaign.startingLevel, {
+          campaign: context.campaign,
+          authors: tableAuthors(campaignId),
+          ownerId: context.user.id,
+          userId: context.user.id,
+          held: replaced.extraFeats,
+        }),
         character.id,
       );
       recordPregenSeat(campaignId, character, context.user.id, sheet.id);
@@ -462,7 +474,7 @@ export async function PUT(
       campaignId,
       context.user.id,
       context.campaign.startingLevel,
-      (entry, table, user, level) => admitLibraryCharacter(entry, table, user, level, replaced.classes ?? []),
+      (entry, table, user, level) => admitLibraryCharacter(entry, table, user, level, replaced.classes ?? [], replaced.extraFeats),
     );
     if ("error" in result) {
       publishPersisted(campaignId, "sheet_deleted", {

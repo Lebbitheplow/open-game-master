@@ -1916,6 +1916,9 @@ function ensureSchema(db: SqliteDatabase) {
     // character goes home, to a file and to the builder with them (issue
     // #430). NULL on sheets stored before the column: nothing recorded.
     ["feat_choices_json", `TEXT`],
+    // The feats beyond what the level earned, with who gave each and what it
+    // added (issue 1542, extraFeatSchema). NULL: none.
+    ["extra_feats_json", `TEXT`],
     // Class features, racial traits, and story-granted abilities; the DM
     // prompt treats this as the complete list of what a character can do.
     ["features_json", `TEXT`],
