@@ -21286,7 +21286,73 @@
     "Reliquary": "Реликварий",
     "Sprig of mistletoe or totem": "Веточка омелы или тотем",
     "Wooden staff": "Деревянный посох",
-    "Yew wand": "Тисовая палочка"
+    "Yew wand": "Тисовая палочка",
+    "Nothing in your hand can be played right now.": "Сейчас ни одну карту в вашей руке нельзя сыграть.",
+    "Nothing else in your hand is worth playing now.": "Больше в вашей руке нет карт, которые стоит сыграть сейчас.",
+    "One of the moves suggested for this turn.": "Одно из действий, рекомендуемых на этот ход.",
+    "Gold marks the suggestions.": "Рекомендации отмечены золотом.",
+    "Suggested for this turn: {moves}.": "Рекомендуется на этот ход: {moves}.",
+    "{card} on {target}": "{card} на {target}",
+    "Holds suggested move {rank}": "Содержит рекомендуемое действие {rank}",
+    "Suggested: {why}": "Рекомендуется: {why}",
+    "Suggested move {rank}: {why}": "Рекомендуемое действие {rank}: {why}",
+    "Suggested move {rank}": "Рекомендуемое действие {rank}",
+    "Nothing more is suggested for this turn. Shows you End turn, and why.": "На этот ход больше нечего рекомендовать. Показывает «Завершить ход» и причину.",
+    "Raises the first suggestion for you to finish: {move}.": "Поднимает первую рекомендацию, чтобы вы её завершили: {move}.",
+    "Plays the first suggestion now: {move}.": "Сразу разыгрывает первую рекомендацию: {move}.",
+    "Do it for me": "Сделать за меня",
+    "Not sure what to play? Marks up to three good cards in your hand for this turn.": "Не знаете, что сыграть? Отмечает до трёх подходящих карт в вашей руке на этот ход.",
+    "Thinking…": "Думаем…",
+    "Hints": "Подсказки",
+    "A Suggest button on your turn and by the message box": "Кнопка «Предложить» в ваш ход и рядом с полем сообщения",
+    "Built-in Kokoro reads English aloud on this host. The passage stays here.": "Встроенный Kokoro озвучивает английский текст на этом сервере. Фрагмент остаётся здесь.",
+    "An admin needs to download built-in Kokoro in Admin > Speech first.": "Сначала администратор должен загрузить встроенный Kokoro в разделе «Администрирование > Речь».",
+    "The bigger place it is part of": "Более крупное место, частью которого оно является",
+    "Nothing: its own place on the map": "Нет: отдельное место на карте",
+    "Show the map of {name}": "Показать карту «{name}»",
+    "Show its map": "Показать карту места",
+    "Where is {name}?": "Где находится «{name}»?",
+    "The parts of {name}": "Части «{name}»",
+    "Could not file it there.": "Не удалось разместить его там.",
+    "This server is too old to file places. Updating it adds this.": "Этот сервер слишком старый, чтобы упорядочивать места. Обновление добавит эту возможность.",
+    "Its own place on the region map": "Отдельное место на карте региона",
+    "A part of a bigger place (a vault's entrance, a village's hall) shares that place's dot on the region map and is listed under it among the charted areas.": "Часть более крупного места (вход в склеп, зал в деревне) использует точку этого места на карте региона и указывается под ним среди изученных областей.",
+    "Where {name} belongs": "Куда относится «{name}»",
+    "A bigger place not listed yet can be added first, from Shape the region under the region map.": "Более крупное место, которого ещё нет в списке, можно сначала добавить через «Изменить ландшафт области» под картой региона.",
+    "Not sure what to do? See three things your character could try. They are drafts: nothing is sent until you send it.": "Не знаете, что делать? Посмотрите три варианта, которые может попробовать ваш персонаж. Это черновики: ничего не отправится, пока вы сами не отправите.",
+    "Ideas for your character": "Идеи для вашего персонажа",
+    "Things you could try": "Что можно попробовать",
+    "Press one to put it in the box. Change it as you like.": "Нажмите на вариант, чтобы поместить его в поле. Изменяйте его как хотите.",
+    "Hide the ideas": "Скрыть идеи",
+    "Hints are on: a Suggest button on your turn and by the message box. Press to turn them off.": "Подсказки включены: кнопка «Предложить» в ваш ход и рядом с полем сообщения. Нажмите, чтобы выключить.",
+    "Hints are off. Press to bring back the Suggest buttons.": "Подсказки выключены. Нажмите, чтобы вернуть кнопки «Предложить».",
+    "fully restored": "полное восстановление",
+    "rested": "отдых окончен",
+    "{hp}/{max} hit points": "{hp}/{max} хитов",
+    "Select anywhere, or press Esc, to return to the table": "Нажмите в любом месте или клавишу Esc, чтобы вернуться к игровому столу",
+    "Send the number of hit dice to spend, 1 or more, and with faces one whole number for each die rolled.": "Укажите, сколько костей хитов потратить, 1 или больше, а для значений граней по одному целому числу на каждую брошенную кость.",
+    "Hit dice are spent at the end of a short rest, and a fight is going on.": "Кости хитов тратятся в конце короткого отдыха, а сейчас идёт бой.",
+    "Hit dice are spent at the end of a short rest. {name} is not resting now; ask the GM for a short rest and spend them when it ends.": "Кости хитов тратятся в конце короткого отдыха. {name} сейчас не отдыхает; попросите Мастера о коротком отдыхе и потратьте их, когда он закончится.",
+    "These hit dice are rolled by the server: typed dice count only for a player rolling real dice at a table that allows them. Spend the hit die without them.": "Эти кости хитов бросает сервер: введённые значения учитываются только для игрока, который бросает настоящие кости за столом, где это разрешено. Потратьте кость хитов без них.",
+    "Die {n} is a d{sides}: enter a whole number from 1 to {sides}. No hit die was spent.": "Кость {n} — это d{sides}: введите целое число от 1 до {sides}. Ни одна кость хитов не потрачена.",
+    "{name} is raging and cannot cast spells or concentrate on them. They can cast once the rage ends.": "{name} в ярости и не может накладывать заклинания или концентрироваться на них. Накладывать заклинания можно, когда ярость закончится.",
+    "{name} is wearing armor they are not trained in ({armor}) and cannot cast spells in it. They cast again once it is off.": "{name} носит доспех, которым не владеет ({armor}), и не может в нём накладывать заклинания. Без доспеха это снова возможно.",
+    "their armor": "свой доспех",
+    "{spell} has a verbal component and {name} is {condition}: they cannot speak the words. A spell with no verbal component could still be cast.": "У заклинания {spell} есть вербальный компонент, а {name}: {condition}, и не может произнести слова. Заклинание без вербального компонента всё ещё можно наложить.",
+    "{spell} needs a free hand for its gestures, and both of {name}'s hands are full. They must put a weapon away or lower the shield first (unequip it on the sheet).": "Заклинанию {spell} нужна свободная рука для жестов, а обе руки {name} заняты. Сначала нужно убрать оружие или опустить щит (снять его в листе персонажа).",
+    "{spell} needs a free hand for its material component, and both of {name}'s hands are full. They must put a weapon away or lower the shield first (unequip it on the sheet).": "Заклинанию {spell} нужна свободная рука для материального компонента, а обе руки {name} заняты. Сначала нужно убрать оружие или опустить щит (снять его в листе персонажа).",
+    "{spell} needs a free hand for its material component (the same hand makes the gestures), and both of {name}'s hands are full. They must put a weapon away or lower the shield first (unequip it on the sheet).": "Заклинанию {spell} нужна свободная рука для материального компонента (та же рука делает жесты), а обе руки {name} заняты. Сначала нужно убрать оружие или опустить щит (снять его в листе персонажа).",
+    "{spell} needs a free hand for its material component, and both of {name}'s hands are full; War Caster frees the gestures, not the material. They must put a weapon away or lower the shield first (unequip it on the sheet).": "Заклинанию {spell} нужна свободная рука для материального компонента, а обе руки {name} заняты; Боевой заклинатель освобождает жесты, но не материал. Сначала нужно убрать оружие или опустить щит (снять его в листе персонажа).",
+    "{spell} needs a free hand for its material component (the same hand makes the gestures), and both of {name}'s hands are full; War Caster frees the gestures, not the material. They must put a weapon away or lower the shield first (unequip it on the sheet).": "Заклинанию {spell} нужна свободная рука для материального компонента (та же рука делает жесты), а обе руки {name} заняты; Боевой заклинатель освобождает жесты, но не материал. Сначала нужно убрать оружие или опустить щит (снять его в листе персонажа).",
+    "{name} stands inside {caster}'s Silence, where no sound is made: {spell} has a verbal component and cannot be cast there. Step out of the silence first, or cast a spell with no verbal component. Nothing was spent.": "{name} стоит внутри Тишины, созданной {caster}, где не раздаётся ни звука: у заклинания {spell} есть вербальный компонент, и его нельзя наложить там. Сначала выйдите из тишины или наложите заклинание без вербального компонента. Ничего не потрачено.",
+    "{name} stands inside Silence, where no sound is made: {spell} has a verbal component and cannot be cast there. Step out of the silence first, or cast a spell with no verbal component. Nothing was spent.": "{name} стоит внутри Тишины, где не раздаётся ни звука: у заклинания {spell} есть вербальный компонент, и его нельзя наложить там. Сначала выйдите из тишины или наложите заклинание без вербального компонента. Ничего не потрачено.",
+    "{name} has no spell slot of level {level} or higher left for {spell}; spent slots come back on a long rest (a Pact Magic slot on a short one).": "У {name} не осталось ячеек заклинаний {level} уровня или выше для заклинания {spell}; потраченные ячейки восстанавливаются после продолжительного отдыха (ячейка Магии договора после короткого).",
+    "{name} has already used their reaction; it comes back at the start of their next turn. {spell} is not cast.": "{name} уже использует реакцию; она вернётся в начале следующего хода. {spell} не наложено.",
+    "{name} has already cast a levelled spell this turn, so {spell} cannot be cast with the bonus action: beside a bonus action spell the only other spell of the turn is a cantrip.": "{name} уже накладывает в этот ход заклинание 1 уровня или выше, поэтому {spell} нельзя наложить бонусным действием: рядом с заклинанием бонусным действием единственное другое заклинание хода это заговор.",
+    "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast is a cantrip with a casting time of one action. {spell} waits for another turn.": "{name} наложил заклинание бонусным действием в этот ход, поэтому единственное другое доступное заклинание это заговор со временем накладывания в одно действие. {spell} ждёт другого хода.",
+    "{name} has cast a spell with their bonus action this turn, so the only other spell they can cast on it is a cantrip with a casting time of one action; {spell} on their own turn is not one.": "{name} наложил заклинание бонусным действием в этот ход, поэтому единственное другое заклинание в этот ход это заговор со временем накладывания в одно действие; {spell} в свой собственный ход таким не является.",
+    "{name} has already used their bonus action this turn; casting {spell} needs one.": "{name} уже использует бонусное действие в этот ход; для заклинания {spell} оно нужно.",
+    "{name} has already used their action this turn; casting {spell} needs one. Extra Attack gives more weapon attacks, not a second casting.": "{name} уже использует действие в этот ход; для заклинания {spell} оно нужно. Дополнительная атака даёт больше атак оружием, а не второе заклинание."
   },
   "contexts": {
     "Home": {
@@ -24919,7 +24985,8 @@
       "spell.metadata.material": "магнитный железняк и железные опилки"
     },
     "A long rest": {
-      "workshop.option": "Продолжительного отдыха"
+      "workshop.option": "Продолжительного отдыха",
+      "table.moment.rest": "Продолжительный отдых"
     },
     "A magnifying glass.": {
       "spell.metadata.material": "увеличительное стекло"
@@ -31748,6 +31815,18 @@
     },
     "level {level}": {
       "builder.spell-slot": "уровень {level}"
+    },
+    "Hidden from players: {state}": {
+      "board.state.no": "Скрыто от игроков: {state}"
+    },
+    "Connected": {
+      "table.settings.discord.connected": "Подключено"
+    },
+    "Inside:": {
+      "region.parts": "Внутри:"
+    },
+    "A short rest": {
+      "table.moment.rest": "Короткий отдых"
     }
   },
   "plurals": {
@@ -33478,6 +33557,12 @@
       "few": "Против отряда: {name} × {count}",
       "many": "Против отряда: {name} × {count}",
       "other": "Против отряда: {name} × {count}"
+    },
+    "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": {
+      "one": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кость, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
+      "few": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кости, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
+      "many": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} костей, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
+      "other": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кости, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист."
     }
   }
 }

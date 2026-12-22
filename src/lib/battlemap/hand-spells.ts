@@ -386,8 +386,9 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
       : (typed && struck?.onHit ? t("{dice} {onHit}", { dice: typed, onHit: struck.onHit.replace(/^\+/, "+ ") }) : typed) ||
         (mech.buff
           ? // A buff with an aura that hurts (Spirit Guardians) names the
-            // engine's dice beside it; the card itself aims at no enemy.
-            `${mech.buff.condition}${mech.resolution === "buff" && rolled ? `, ${typedDice(rolled.dice, mech, null, t, locale)}` : ""}`
+            // engine's dice beside it; the card itself aims at no enemy. The
+            // effect reads in the reader's word, as a feature card's does.
+            `${conditionWord(mech.buff.condition, t, locale, name)}${mech.resolution === "buff" && rolled ? `, ${typedDice(rolled.dice, mech, null, t, locale)}` : ""}`
           : "");
   const roll =
     struck
@@ -403,8 +404,10 @@ export function spellCard(sheet: CharacterSheet, turn: HandTurn, riders: CombatR
     notes.push(t("Ends your concentration on {spell}.", { spell: sheet.concentratingOn }));
   }
   // A note the model reads too: its tool directions are not the player's
-  // (src/lib/language/player-text.ts).
-  const note = mech.note ? forPlayers(mech.note) : "";
+  // (src/lib/language/player-text.ts). The player's part goes through t() so
+  // a catalog can carry it; none does yet, so it reads in English until a
+  // translation pass covers the spell notes (issue #1499).
+  const note = mech.note ? t(forPlayers(mech.note)) : "";
   if (note) notes.push(note);
   if (slot && slot.level > fact.level) notes.push(t("Cast with a level {level} slot.", { level: slot.level }));
   if (free?.free && free.note) notes.push(free.note);

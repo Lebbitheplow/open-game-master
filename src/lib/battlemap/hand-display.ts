@@ -12,6 +12,7 @@ import { nameTables } from "@/lib/i18n/fr-tables";
 import { hasContext } from "@/lib/i18n/translate";
 import type { HandCard } from "@/lib/battlemap/hand-core";
 import { contentName } from "@/lib/content/names";
+import { damageTypeWord } from "@/lib/dm/damage-logic";
 import { frTables } from "@/lib/i18n/fr-tables";
 import { matchResource } from "@/lib/srd/class-resources";
 import { resourceDisplayName } from "@/lib/srd/class-resources-fr";
@@ -71,10 +72,13 @@ const CONDITION_WORD: Record<string, string> = {
 
 // A condition word as the reader reads it: the keyed engine words first,
 // then a "head (note)" rides its bracket on the head's word, then the SRD's
-// official print through the conditions table, then the word as stored. The
+// official print through the conditions table, then a spell's own effect
+// through the spells table (spellEffectWord), then the word as stored. The
 // basics' own conditions (Dodging, Grappled…) are keyed by their builders
 // already and fall through untouched, as does a card's own Concentration.
-export function conditionWord(condition: string, t: T = enT, locale: Locale = "en"): string {
+// `spell` is the spell that lays the word, when the caller knows it (a buff
+// card's own spell).
+export function conditionWord(condition: string, t: T = enT, locale: Locale = "en", spell?: string): string {
   const raw = condition.trim();
   if (!raw) return raw;
   const tides = /^tides of chaos \((attack|check|save)\)$/.exec(raw);
@@ -86,8 +90,53 @@ export function conditionWord(condition: string, t: T = enT, locale: Locale = "e
     const head = CONDITION_WORD[bracketed[1].trim()];
     if (head) return `${t(head)} (${bracketed[2]})`;
   }
-  return contentName("conditions", raw, locale);
+  const official = contentName("conditions", raw, locale);
+  if (official !== raw || locale === "en") return official;
+  return spellEffectWord(raw, spell, locale) ?? raw;
 }
+
+// A spell's own effect ("shield of faith", "blessed") is neither an SRD
+// condition nor a keyed engine word, so the conditions table misses it
+// (issue #1499). It reads as the spell that lays it: the word itself when it
+// is the spell's name ("shield of faith", "mage armor"), the spell an effect
+// word stands for (EFFECT_SPELL), a spell's name with its variant ("fire
+// shield (cold)", "magic weapon +1"), else the spell the caller names. The
+// spell mechanics rows are not read here: this module ships to the table
+// page, and the rows would weigh on its first load.
+function spellEffectWord(word: string, spell: string | undefined, locale: Locale): string | null {
+  const named = (name: string | undefined) => {
+    if (!name) return null;
+    const print = contentName("spells", name, locale);
+    return print !== name ? print : null;
+  };
+  const whole = named(word) ?? named(EFFECT_SPELL[word]);
+  if (whole) return whole;
+  // The variant a sheet keeps (the damage type Protection from Energy or
+  // Fire Shield was cast for, Magic Weapon's bonus) rides after the name.
+  const variant = /^(.*\S)\s*(?:\(([^()]*)\)|(\+\d+))$/.exec(word);
+  const head = variant ? named(variant[1]) : null;
+  if (variant && head) return variant[3] ? `${head} ${variant[3]}` : `${head} (${damageTypeWord(variant[2], locale)})`;
+  return named(spell);
+}
+
+// The effect words a spell lays under another word than its name (the spell
+// mechanics rows' buff.condition). A sheet keeps the word as cast
+// (cast-buff.ts), so the party panel reads it with no spell at hand.
+// scripts/test-hand-cast-refusals.mjs checks every row's word against this.
+const EFFECT_SPELL: Record<string, string> = {
+  aided: "Aid",
+  blessed: "Bless",
+  blurred: "Blur",
+  enlarged: "Enlarge/Reduce",
+  ethereal: "Etherealness",
+  hasted: "Haste",
+  hexing: "Hex",
+  jumping: "Jump",
+  polymorphed: "Polymorph",
+  "protected from evil and good": "Protection from Evil and Good",
+  "protected from poison": "Protection from Poison",
+  "resistance (spell)": "Resistance",
+};
 
 // ---- feature and spell chip names ----
 

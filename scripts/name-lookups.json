@@ -235,7 +235,7 @@
     "app/workshop/homebrew/fields.tsx#partial": [["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
     "components/usePublishedReading.ts#first": [["key",1,"Canonical source kind/name/document/slug guards; the sole row is taken only after exactly one complete source match; no author edit or mechanical input replaced."]],
     "lib/battlemap/hand-subclass.ts#whole-single": [["key",1,"Russian localization: fixed UI labels, codes, source-prose formats and exact read witnesses; existing mechanics and authored values are unchanged."]],
-    "lib/content/names.ts#whole": [["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
+    "lib/content/names.ts#whole": [["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."],["key",1,"a slug's other word order dropped when it is the same slug (a one-word or palindromic key): slugs compared as stored"]],
     "lib/dm/calendar-words.ts#partial": [["key",2,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
     "lib/dm/calendar-words.ts#whole": [["key",6,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
     "lib/dm/calendar-words.ts#whole-single": [["key",2,"Canonical calendar preset ids and exact saved field witnesses; fixed date syntax for read-only history, custom calendar names preserved."]],
@@ -3924,7 +3924,7 @@
     ],
     "lib/content/names.ts#normalizer": [["key",4,"official SRD name table key normalizers (gearKey, slugKey, canonicalKey) for FR_NAMES_BY_TABLE lookup"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
     "lib/content/names.ts#keyed": [["key",7,"French SRD name tables use canonical content keys"],["key",1,"installed language name tables use the same content keys"],["key",2,"the exact Open5e aliases for spells and crossbows refer to the same content row"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
-    "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."]],
+    "lib/content/names.ts#partial": [["key",3,"parenthetical and measurement suffix stripping for speciesTraitName and backgroundFeatureName"],["key",1,"Installed name-table keys, including complete known species/class pairs and exact built-in trait aliases; only presentation changes, unknown pairs stay literal."],["key",1,"a table slug split on its hyphens to try its other word orders (dwarf-mountain, mountain-dwarf) after the stored order missed: the same slug's words, never a word of it alone"]],
     "lib/content/names.ts#whole-single": [["key",1,"a catalog miss recognized by its unchanged English key, so a language the catalog does not name keeps its stored text (trainingLanguageLabel)"],["key",1,"an unchanged background feature keeps its complete stored label"]],
     "lib/content/names.ts#fallback": [["key",1,"another language's spell table read by Open5e's slashless slug, else by the hyphenated key the same spell holds there (antipathysympathy, antipathy-sympathy): the same row's other key, never another record"]],
     "lib/dm/charge-logic.ts#partial": [["pattern",12,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"the attacks a Charge or Pounce line names, split on its \"or\""]],
@@ -4056,12 +4056,18 @@
         "roll label lookup by roll kind/key"
       ]
     ],
-    "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."]],
+    "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."],["parse",1,"a cast variant after a spell effect's name (fire shield (cold), magic weapon +1): the name read through the spells table, the damage type through its own words"]],
+    "lib/battlemap/cast-refusal-words.ts#partial": [["parse",2,"the cast guard's refusal sentences read by their whole pattern, to show them in the reader's words; a sentence no pattern reads keeps the engine's English"]],
     "lib/battlemap/hand-display.ts#keyed": [
       [
         "key",
         2,
         "hand display label/icon table lookups by key"
+      ],
+      [
+        "key",
+        1,
+        "a spell effect word a sheet keeps (blessed, hasted), keyed to the spell that lays it (EFFECT_SPELL)"
       ]
     ],
     "lib/battlemap/hand-display.ts#whole-single": [
@@ -4069,6 +4075,11 @@
         "key",
         1,
         "hand display kind comparison"
+      ],
+      [
+        "key",
+        1,
+        "whether the spells table gave a name back for a spell effect word, its stand-in spell or its variant's head: contentName returns the word itself on a miss (spellEffectWord)"
       ]
     ],
     "lib/battlemap/hand-react.ts#fallback": [

@@ -730,7 +730,7 @@ export function deriveHand(sheet: CharacterSheet, turn: HandTurn = FRESH_TURN, o
   const attacks = attackCards(sheet, turn, riders, options, t);
   // A spell cast through a weapon shows that weapon's swing (hand-weapon-spell.ts).
   const swung = (card: HandCard) => throughWeapon(card, sheet, attacks, t);
-  const spells = spellCards(sheet, turn, riders, options, t).map(swung);
+  const spells = spellCards(sheet, turn, riders, options, t, locale).map(swung);
   // Arcane Abeyance's and Master Scrivener's counters are the door cards'
   // (hand-feature-doors.ts), which name the spell their engines need.
   const features = featureCards(sheet, turn, t, locale).filter((card) => !card.pool || !DOOR_COUNTERS.includes(card.pool)).map((card) => darkBound(card, options.board));
