@@ -4292,8 +4292,9 @@
     "lib/session-upload/stream-info-logic.ts#str-eq": [["key",1,"an Ogg stream's codec tag"]],
     "lib/session-upload/wav-logic.ts#str-eq": [["key",4,"WAV chunk ids (RIFF, WAVE, fmt, data): binary format protocol"]],
     "lib/session-upload/service.ts#str-list": [["key",2,"the stored kinds of a speaker choice (member, gm, guest)"]],
+    "lib/speaker-separation/voices.ts#str-eq": [["key",3,"the stored kinds of a speaker choice (member, gm) and an upload's stored status"]],
     "app/campaigns/[campaignId]/SessionRecordPane.tsx#str-eq": [["key",1,"the recorder's own failure code for pieces still unsent"]],
-    "app/campaigns/[campaignId]/SessionUploadProgress.tsx#str-eq": [["key",2,"the placeholder label the server stores on a line nobody has named yet (Speaker)"]],
+    "app/campaigns/[campaignId]/SessionUploadProgress.tsx#re-word": [["key",2,"the placeholder labels the server stores on a line nobody has named yet (Speaker, or Speaker 1, Speaker 2 for told-apart voices)"]],
     "app/campaigns/[campaignId]/AddSessionDialog.tsx#str-list": [["key",1,"the stored statuses of an upload still being worked on"]]
   }
 }
