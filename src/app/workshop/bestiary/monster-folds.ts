@@ -11,7 +11,7 @@ import { translate, type Locale } from "@/lib/messages-logic";
 type T = (key: string, vars?: Record<string, string | number>) => string;
 const enT: T = (key, vars) => translate("en", key, vars);
 
-export type MonsterFold = "actions" | "spellcasting" | "regeneration" | "senses";
+export type MonsterFold = "actions" | "spellcasting" | "regeneration" | "senses" | "phases" | "regional";
 
 const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
 
@@ -69,6 +69,16 @@ export function monsterFoldSummary(fold: MonsterFold, draft: MonsterDraft, t: T 
           ? t(", stopped by {list}", { list: regen.stoppedBy.map((entry) => damageWords(entry, locale)).join(t(" or ")) })
           : "",
       });
+    }
+    case "phases": {
+      const phases = stats.phases ?? [];
+      if (!phases.length) return t("None: it fights with one block from first blow to last");
+      return phases.map((phase) => (phase.at === 0 ? t("{name} at 0 hit points", { name: phase.name }) : t("{name} at {share}%", { name: phase.name, share: phase.at }))).join(" · ");
+    }
+    case "regional": {
+      const effects = stats.regional?.effects ?? [];
+      if (!effects.length) return t("None: it leaves the land around its home alone");
+      return [plural(effects.length, t("effect"), t("effects")), stats.regional?.fadeDays === "0" ? t("end when it dies") : t("fade over {dice} days", { dice: stats.regional?.fadeDays ?? "1d10" })].join(" · ");
     }
     case "senses": {
       const senses = stats.senses ?? {};

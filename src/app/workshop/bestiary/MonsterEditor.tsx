@@ -38,6 +38,7 @@ import { changesFrom, type MonsterChange } from "@/lib/bestiary/origin-logic";
 import { useLocale, useT } from "@/lib/locale";
 import { ProvenanceLine } from "@/app/workshop/ProvenanceLine";
 import type { Provenance } from "@/lib/provenance/provenance-logic";
+import { PhasesEditor, RegionalEditor } from "@/app/workshop/bestiary/PhaseFields";
 import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 
 const CR_OPTIONS = CR_CHOICES.map((cr) => ({ value: String(cr), label: crLabel(cr) }));
@@ -176,6 +177,12 @@ export function MonsterEditor({
       <LanguagesAndHabitat draft={draft} onChange={onDraft} />
     </>,
   );
+
+  // Phases and regional effects: only where the host keeps them, since an
+  // older one's block check drops both unread (capabilities.ts bossPhases).
+  const phased = hostOffers(useCapabilities(), "bossPhases");
+  const phasesFold = phased ? fold("phases", t("Phases"), "cue-battle", <PhasesEditor draft={draft} onChange={onDraft} />) : null;
+  const regionalFold = phased ? fold("regional", t("Regional effects"), "tab-map", <RegionalEditor draft={draft} onChange={onDraft} />) : null;
 
   const coreStats = (
     <div
@@ -326,6 +333,7 @@ export function MonsterEditor({
             <SaveEditor draft={draft} onChange={onDraft} />
             {actionsFold}
             {spellcastingFold}
+            {phasesFold}
             {printedBlock}
           </div>
           <div className="flex flex-col gap-3">
@@ -335,6 +343,7 @@ export function MonsterEditor({
             <SizeAndDefences draft={draft} onChange={onDraft} />
             {regenerationFold}
             {sensesFold}
+            {regionalFold}
             {extraDamage}
             {description}
           </div>
@@ -361,6 +370,8 @@ export function MonsterEditor({
       {spellcastingFold}
       {regenerationFold}
       {sensesFold}
+      {phasesFold}
+      {regionalFold}
       {printedBlock}
       {extraDamage}
       {description}

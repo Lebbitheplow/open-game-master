@@ -74,13 +74,16 @@ const LABELS = [
   "challenge",
   "proficiency bonus",
 ] as const;
-const LISTS: Record<string, "actions" | "bonus_actions" | "reactions" | "legendary_actions" | "lair"> = {
+type ListKey = "actions" | "bonus_actions" | "reactions" | "legendary_actions" | "lair" | "regional";
+const LISTS: Record<string, ListKey> = {
   actions: "actions",
   "bonus actions": "bonus_actions",
   reactions: "reactions",
   "legendary actions": "legendary_actions",
   "lair actions": "lair",
-  "regional effects": "lair",
+  // Their own section: what the creature does to the land while it lives is
+  // not something its lair does on initiative 20 (regional-logic.ts).
+  "regional effects": "regional",
   "mythic actions": "legendary_actions",
 };
 
@@ -219,8 +222,8 @@ export function readStatBlock(blocks: Block[], start: number, options: { typed?:
   };
   const used: Block[] = typed ? [nameBlock, typeBlock] : [nameBlock];
   const boxed = typeBlock.kind === "boxed";
-  let list: "special_abilities" | "actions" | "bonus_actions" | "reactions" | "legendary_actions" | "lair" = "special_abilities";
-  let lair: string[] = [];
+  let list: "special_abilities" | ListKey = "special_abilities";
+  const lore: Record<"lair" | "regional", string[]> = { lair: [], regional: [] };
   let seenChallenge = false;
   let unlabeledRun = 0;
   let index = start + (typed ? 2 : 1);
@@ -261,7 +264,7 @@ export function readStatBlock(blocks: Block[], start: number, options: { typed?:
     const entry = entryOf(text);
     if (entry) {
       unlabeledRun = 0;
-      if (list === "lair") lair.push(`${entry.name}. ${entry.desc}`);
+      if (list === "lair" || list === "regional") lore[list].push(`- ${entry.name}. ${entry.desc}`);
       else monster[list].push(entry);
       used.push(block);
       continue;
@@ -277,8 +280,8 @@ export function readStatBlock(blocks: Block[], start: number, options: { typed?:
       used.push(block);
       continue;
     }
-    if (list === "lair") {
-      lair.push(plain(text));
+    if (list === "lair" || list === "regional") {
+      lore[list].push(plain(text).replace(/^[\u2022*]\s*/, "- "));
       used.push(block);
       continue;
     }
@@ -288,14 +291,27 @@ export function readStatBlock(blocks: Block[], start: number, options: { typed?:
     last.desc = `${last.desc}\n${plain(text)}`;
     used.push(block);
   }
-  if (lair.length) monster.desc = lair.join("\n");
-  lair = [];
+  monster.desc = loreOf(lore);
   return {
     monster,
     blocks: used,
     page: nameBlock.page,
     printed: used.map((block) => plain(block.text)).join("\n").slice(0, 8_000),
   };
+}
+
+// The lair's actions and the regional effects under headings of their own,
+// in the lore's markdown the bestiary's readers take (block-fields.ts
+// lairOptionsOf, regional-logic.ts regionalEffectsOf). Joined into one run
+// of lines before, the two read as one lair list and the regional effects
+// were offered as lair actions.
+function loreOf(lore: Record<"lair" | "regional", string[]>): string {
+  return [
+    lore.lair.length ? `### Lair Actions\n${lore.lair.join("\n")}` : "",
+    lore.regional.length ? `### Regional Effects\n${lore.regional.join("\n")}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 function readLabel(monster: PrintedMonster, label: (typeof LABELS)[number], rest: string): void {

@@ -661,6 +661,10 @@ export const SERVER_FEATURES = {
   // older host stores none of them, so the ranks editor, the god pick, the
   // sheet's Faith row and the Market's rank goods stay hidden there.
   factionRanks: true,
+  // A bestiary block's phases and regional effects (src/lib/bestiary/
+  // phase-logic.ts, regional-logic.ts): an older host's block check drops
+  // both fields unread, so the monster editor leaves their groups out there.
+  bossPhases: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

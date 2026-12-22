@@ -309,6 +309,8 @@ import { measureToolTokens, measuredToolTokens } from "@/lib/dm/tool-cost";
 import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
+import { currentPhase } from "@/lib/bestiary/phase-logic";
+import { settleRegionalMarks } from "@/lib/dm/regional-marks";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
 import { countPrepCards } from "@/lib/db/prep-cards";
@@ -425,6 +427,7 @@ import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { serializeMapForPrompt } from "@/lib/battlemap/serialize";
 import { suggestEnemies } from "@/lib/bestiary";
 import { extraBlockLines } from "@/lib/bestiary/block-sections";
+import { unprintedAbilityLines } from "@/lib/dm/enemy-actions-view";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { heroFell } from "@/lib/characters/fallen-logic";
 import { wakeDm } from "@/lib/dm/wake";
@@ -673,7 +676,7 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       attacks: enemy.stats.attacks,
       // The trait lines, then the printed half of the block (scores,
       // skills, senses, languages, spells) for blocks that carry one.
-      traits: [...enemy.stats.traits, ...extraBlockLines(enemy.stats)],
+      traits: [...enemy.stats.traits, ...unprintedAbilityLines(encounter, enemy), ...extraBlockLines(enemy.stats)],
       // What the engine does not resolve on this block: the DM's to apply
       // (src/lib/dm/monster-traits.ts).
       ...(manualTraits(enemy.stats).length ? { byHand: manualTraits(enemy.stats) } : {}),
@@ -685,6 +688,9 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       ...(enemy.ridesEnemyId ? {} : enemyMoving(encounter, enemy, board)),
       ...pairNote(enemies, enemy),
       ...(genre ? disguiseNote({ genre }, enemy) : {}),
+      // Only once its block has switched (phase-logic.ts): a fight without
+      // phases costs the prompt nothing.
+      ...(currentPhase(enemy.stats) ? { phase: currentPhase(enemy.stats)!.name } : {}),
     })),
     ...sidesForState(encounter),
     map: buildMapText(encounter.id, sheets),
@@ -1022,6 +1028,10 @@ async function openTurn(
   }
   const { summary, coveredCount } = getCampaignSummaryState(campaignId);
   const currentLocation = getCurrentLocation(campaignId);
+  // A Cast creature's regional effects, settled on the clock and the party's
+  // place (regional-marks.ts): the facts of a region the party is not in
+  // stay out of this prompt.
+  const regionalAway = settleRegionalMarks(campaign);
   const knownPlaces = listLocations(campaignId);
   // The bigger place the party's area is part of, said or read from its
   // name, so the model files the next room of the same vault under the
@@ -1284,7 +1294,7 @@ async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject))
+        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,

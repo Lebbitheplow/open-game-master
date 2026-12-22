@@ -252,6 +252,35 @@ function abilityNumbers(ability: MonsterAbility): Omit<PublicEnemyAbility, "reso
   };
 }
 
+// GAME STATE's line for each special the engine runs that no printed line
+// of the block names: a workshop block's "Actions the engine runs", and a
+// phase's own breath once its old line is gone (phase-logic.ts enterPhase).
+// A book's block prints its breath as a trait line already, so it costs
+// nothing new. Without this the storyteller was never told the creature had
+// a breath weapon, and played only its attacks.
+export function unprintedAbilityLines(encounter: ActingEncounter, enemy: EncounterEnemy): string[] {
+  const specials = enemy.stats.specials ?? [];
+  if (!specials.length) {
+    return [];
+  }
+  const printed = new Set((enemy.stats.traits ?? []).map((line) => abilityFromLine(line)?.name).filter(Boolean).map((name) => textKey(name as string)));
+  const ledger = encounter.legendary.abilities?.[enemy.id];
+  return specials
+    .filter((ability) => ability.save && ability.dc && !ability.legendaryCost && !printed.has(textKey(ability.name)))
+    .map((ability) => {
+      const resource = abilityResource(ability);
+      const spent = resource && abilityRefusal(enemy.displayName, ability, ledger, { turn: turnKey(encounter), round: encounter.round });
+      const limits = resource ? ` (${resource}, ${spent ? "not ready" : "ready"})` : "";
+      const effect = [
+        `${String(ability.save).toUpperCase()} save DC ${ability.dc}`,
+        ability.damage ? `${ability.damage}${ability.damageType ? ` ${ability.damageType}` : ""}` : "",
+        ability.damage && ability.halfOnSave ? "half on a save" : "",
+        ability.condition ? `${ability.condition} on a fail` : "",
+      ].filter(Boolean);
+      return `${ability.name}${limits}: ${effect.join(", ")}`;
+    });
+}
+
 // The options a legendary creature may take now, read by the same rules
 // legendary_action holds the call to (legendary-logic.ts legendaryOpening,
 // spendLegendaryAction), or null when it may take none: the console's form
