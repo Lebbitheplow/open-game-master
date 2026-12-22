@@ -37,9 +37,11 @@ export default {
     await t.tap(cora);
     check((await cora.getAttribute("aria-pressed")) === "true", "Cora picked");
     await cora.focus();
-    const box = await cora.boundingBox();
-    console.log(`  fight-away ${viewport}: chip height ${box?.height}px`);
-    check(Boolean(box) && box.height >= (viewport === "phone" ? 40 : 36), `a chip a finger can press (${box?.height}px)`);
+    // Its laid-out height: a chip pressed a moment ago is still easing back,
+    // and its rectangle read then is scaled (39.3px of 40 in the app shell).
+    const height = await cora.evaluate((node) => node.offsetHeight);
+    console.log(`  fight-away ${viewport}: chip height ${height}px`);
+    check(height >= (viewport === "phone" ? 40 : 36), `a chip a finger can press (${height}px)`);
     await away.scrollIntoViewIfNeeded();
     await untilStill(page);
     await t.shot("picked");
