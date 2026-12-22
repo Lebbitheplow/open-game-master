@@ -329,7 +329,7 @@ assert.equal(translate("es", "Save"), "Guardar");
 assert.equal(translate("es", "Save", { context: "workshop.bestiary.attack.save" }), "Salvación");
 assert.equal(translate("es", "Cover"), "Portada", "a campaign's cover");
 assert.equal(translate("es", "Cover", { context: "rulebook.quick" }), "Cobertura", "cover from an arrow");
-assert.equal(translate("fr", "Cover", { context: "rulebook.quick" }), "Couverture", "French says both with one word");
+assert.equal(translate("fr", "Cover", { context: "rulebook.quick" }), "Abri", "the French book's own heading, where a campaign's cover is Couverture");
 assert.equal(translate("es", "Conditions"), "Estados", "the official word, as the Spanish book's appendix has it");
 assert.equal(translate("de", "Save"), "Speichern");
 assert.equal(translate("de", "Save", { context: "workshop.bestiary.attack.save" }), "Rettungswurf");

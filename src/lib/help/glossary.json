@@ -332,8 +332,8 @@
       "short": "Something between you and an attacker makes you harder to hit.",
       "shortFr": "Quelque chose entre toi et un attaquant te rend plus difficile à toucher.",
       "long": "Half cover gives +2 AC and +2 on Dexterity saves, three-quarters cover gives +5, and total cover means you cannot be targeted directly at all.",
-      "longFr": "Un demi-couvert donne +2 CA et +2 aux jets de sauvegarde de Dextérité, les trois quarts du couvert donnent +5, et un couvert total veut dire qu'on ne peut tout simplement pas te cibler directement.",
-      "fr": "Couvert"
+      "longFr": "Un abri partiel donne +2 CA et +2 aux jets de sauvegarde de Dextérité, un abri supérieur donne +5, et un abri total veut dire qu'on ne peut tout simplement pas te cibler directement.",
+      "fr": "Abri"
     },
     {
       "id": "opportunity_attack",

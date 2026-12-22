@@ -3618,8 +3618,8 @@
     "knocked out": "inconscient",
     "down, dies at its turn": "à terre, meurt à son tour",
     "down, regenerates at its turn": "à terre, se régénère à son tour",
-    "half cover": "demi-abri",
-    "3/4 cover": "abri aux trois quarts",
+    "half cover": "abri partiel",
+    "3/4 cover": "abri supérieur",
     "flanked": "en tenaille",
     "{hp}/{max} hp": "{hp}/{max} PV",
     " · AC {ac}": " · CA {ac}",
@@ -4111,8 +4111,8 @@
     "To hit": "Toucher",
     "{bonus} vs AC {ac} · {odds}{mark}": "{bonus} contre CA {ac} · {odds}{mark}",
     "no line to it (total cover)": "aucune ligne de vue (abri total)",
-    "half +{cover} AC": "demi-abri : +{cover} CA",
-    "three-quarters +{cover} AC": "abri aux trois quarts : +{cover} CA",
+    "half +{cover} AC": "abri partiel : +{cover} CA",
+    "three-quarters +{cover} AC": "abri supérieur : +{cover} CA",
     "Flanking": "Prise en tenaille",
     "an ally opposite: advantage": "un allié à l’opposé : avantage",
     "Applies": "S’applique",
@@ -7969,7 +7969,7 @@
     "REACTION": "RÉACTION",
     "{name} · your orders": "{name} · à tes ordres",
     "{name} · your turn": "{name} · ton tour",
-    "Three-quarters cover (+{ac} AC)": "Abri aux trois quarts (+{ac} CA)",
+    "Three-quarters cover (+{ac} AC)": "Abri supérieur (+{ac} CA)",
     "{name}: details": "{name} : détails",
     "{rider} on {mount}: details": "{rider} sur {mount} : détails",
     "{name}: conditions": "{name} : états",
@@ -7978,7 +7978,7 @@
     "Next conditions": "États suivants",
     "Page {page} of {pages}": "Page {page} sur {pages}",
     "+{count} more: ": "+{count} de plus : ",
-    "Half cover (+{ac} AC)": "Demi-abri (+{ac} CA)",
+    "Half cover (+{ac} AC)": "Abri partiel (+{ac} CA)",
     "Enemy beside you: ranged at disadvantage": "Un ennemi à ton contact : attaque à distance avec désavantage",
     "Nobody here to aim at.": "Personne à viser ici.",
     "{rider} or {mount}?": "{rider} ou {mount} ?",
@@ -9648,7 +9648,7 @@
     "Blocks movement and sight, and grants cover behind it.": "Bloque le déplacement et la vue, et accorde un abri derrière.",
     "Costs double to cross.": "Coûte double à traverser.",
     "Walk through it; it does not block sight.": "Traversable ; n’obstrue pas la vue.",
-    "A fence or ledge: blocks walking (not flying), not sight, and gives half cover behind it.": "Une clôture ou une corniche : bloque le déplacement au sol (pas le vol), n’obstrue pas la vue et accorde un demi-abri.",
+    "A fence or ledge: blocks walking (not flying), not sight, and gives half cover behind it.": "Une clôture ou une corniche : bloque le déplacement au sol (pas le vol), n’obstrue pas la vue et accorde un abri partiel.",
     "A ladder, rope or rough wall: costs double to climb, unless the mover has a climbing speed or Second-Story Work.": "Une échelle, une corde ou un mur rugueux : coûte double à escalader, sauf pour qui a une vitesse d’escalade ou Monte-en-l’air.",
     "Floor": "Sol",
     "Sphere": "Sphère",
@@ -13490,7 +13490,7 @@
     "Cover": {
       "table.hand.preview.cover": "Abri",
       "rulebook.quick.cover": "Abri",
-      "rulebook.quick": "Couverture"
+      "rulebook.quick": "Abri"
     },
     "Species": {
       "workshop.plugin.reskin.speciesTitle": "Espèces"
