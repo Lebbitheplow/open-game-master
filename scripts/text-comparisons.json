@@ -3386,6 +3386,8 @@
     "lib/worldforge/model.ts#toLowerCase": [["key",1,"link label, ids, upload paths"]],
     "lib/worldforge/ops.ts#re-affix": [["key",1,"slice ids made singular for a label"]],
     "lib/worldforge/play-fields.ts#str-list": [["key",1,"link labels (fixed choice)"]],
+    "lib/worldforge/rename-texts.ts#str-eq": [["key",5,"the slice names in a text's address inside the WorldForge document (entries, maps, regions: fixed choice)"]],
+    "lib/worldforge/rename-texts.ts#str-key": [["key",1,"the slice and field names in a text's address inside the WorldForge document (fixed choice)"]],
     "lib/worldforge/text.ts#re-affix": [["table-language",1,"reference lookup: an English possessive \"'s\" taken off the capitalised runs found in an author's text before they are counted as names to write"]],
     "lib/worldforge/time.ts#localeCompare": [["key",1,"event ids, after compareNames on titles"]],
     "lib/worldforge/web.ts#localeCompare": [["key",1,"link labels, entry refs"]],
