@@ -3,8 +3,12 @@
 // hears; the GM changes it again from the place's menu and the card plays its
 // entrance; the News section shows the untold news and lets the GM tell the
 // party, after which the player's own reads hold it (and nothing still
-// untold); a clock's form offers the place a filled clock will change.
-// Checked with axe by night and by day.
+// untold); a clock's form offers the place a filled clock will change. Then
+// who did it: the GM picks the party as the one that freed a held town, the
+// party's standing with the faction that lost it moves by itself and its rank
+// lands, the player's seat reads the party's own doing and no other cause;
+// and the GM spends that faction's power, says the party brought it down, and
+// the standing moves again. Checked with axe by night and by day.
 //
 // The table is the seed's Living World Table, one per viewport, run by the
 // owner as a human GM with one player seated.
@@ -135,6 +139,83 @@ export default {
     } finally {
       await playerApi.dispose();
     }
+
+    // ---- who did it: the party frees a held town ----
+    const factionsUrl = `${base}/api/campaigns/${table.id}/factions`;
+    const ironHand = async () => (await (await api.get(factionsUrl)).json()).factions.find((faction) => faction.id === table.ironHand);
+    check((await api.put(`${places}/${table.fairhaven}`, { data: { kind: "held", factionId: table.ironHand, why: "The Iron Hand marched back in." } })).ok(), "the Iron Hand holds Fairhaven again");
+    const standingBefore = (await ironHand()).standing;
+    await t.open(`/campaigns/${table.id}`);
+    await openPanelTab(t, "map");
+    const fairhavenRow = page.locator(`${root}button`, { hasText: /^Fairhaven/ }).locator("visible=true").first();
+    await eventually(() => fairhavenRow.count(), { timeoutMs: 45_000, label: "Fairhaven in the Map tab" });
+    await fairhavenRow.scrollIntoViewIfNeeded();
+    await t.tap(fairhavenRow);
+    await t.tap(page.getByRole("button", { name: "Actions for Fairhaven" }).locator("visible=true").first());
+    await t.tap(page.getByRole("menuitem", { name: "What has happened here" }).first());
+    const freeing = page.locator("[data-testid='place-state-dialog']").first();
+    await eventually(() => freeing.count(), { label: "the What has happened dialog, again" });
+    await t.tap(freeing.getByRole("radio", { name: /^At peace/ }).first());
+    const cause = freeing.locator("[data-testid='place-cause']").first();
+    const pick = cause.getByRole("button", { name: "Who did it" });
+    check((await pick.count()) === 1, "the dialog asks who did it, with a pick");
+    check(/The world on its own/.test((await pick.textContent()) ?? ""), `the world is the answer already picked (${await pick.textContent()})`);
+    const target = await pick.boundingBox();
+    check(Boolean(target) && target.height >= 40, `the pick is a finger-sized target (${Math.round(target?.height ?? 0)}px)`);
+    await pick.focus();
+    await page.keyboard.press("Enter");
+    const party = page.getByRole("menuitemradio", { name: "The party" }).first();
+    await eventually(() => party.count(), { label: "the pick opens by keyboard and offers the party" });
+    await watchEntrances(page, "[data-testid='place-cause'] p");
+    await t.tap(party);
+    await eventually(() => cause.getByText(/The party knows of it at once/).count(), { label: "the hint says what picking the party does" });
+    const hinted = await entrances(page, "[data-testid='place-cause'] p");
+    check(hinted.some((count) => count > 0), `the hint's change plays its entrance (${hinted.join(", ")} animations)`);
+    // The dialog was checked with axe above, the pick in it; a second pass
+    // here, straight after the list closed, never came to rest on a phone.
+    await t.shot("place-cause-party");
+    await t.tap(freeing.getByRole("button", { name: "Save what happened" }));
+    await eventually(async () => (await freeing.count()) === 0, { label: "the dialog closed once saved" });
+    await eventually(async () => (await ironHand()).standing === standingBefore - 2, { timeoutMs: 20_000, label: "the party's standing with the faction that lost the town fell two steps" });
+    check((await ironHand()).rankId === "wanted", `the rank of grievance landed (${(await ironHand()).rankId})`);
+    const said = page.getByText(/Word spreads of what the party did at Fairhaven/).first();
+    await eventually(() => said.count(), { timeoutMs: 20_000, label: "the table's line that the party's doing is known" });
+    const playerSeat = await request.newContext();
+    try {
+      check((await playerSeat.post(`${base}/api/auth/login`, { data: { username: ids.player, password: ids.password } })).ok(), "the player signs in again");
+      const seen = await (await playerSeat.get(places)).json();
+      const history = seen.places.find((place) => place.locationId === table.fairhaven)?.history ?? [];
+      check(history[history.length - 1]?.cause?.kind === "party", "the player's seat reads the freeing as the party's own doing");
+      check(history.every((entry) => !entry.cause || entry.cause.kind === "party" || entry.cause.kind === "characters"), "no other cause reaches the player's seat");
+      check(!("characters" in seen) || seen.characters.length === 0, "a player is not sent the characters to pick from");
+    } finally {
+      await playerSeat.dispose();
+    }
+
+    // ---- who brought it down: the faction's power spent to nothing ----
+    await t.open(`/campaigns/${table.id}?panel=party&section=factions`);
+    const hand = page.locator(`${root}li, ${root}article, ${root}div`).filter({ has: page.getByRole("button", { name: /Edit/ }) }).filter({ hasText: "The Iron Hand" }).last();
+    await eventually(() => hand.count(), { timeoutMs: 45_000, label: "the Iron Hand's card" });
+    await t.tap(hand.getByRole("button", { name: /Edit/ }).first());
+    const power = page.getByRole("slider", { name: "Power" }).locator("visible=true").first();
+    await eventually(() => power.count(), { label: "the faction's editor" });
+    check((await page.locator("[data-testid='faction-fell-by']").count()) === 0, "nothing is asked while the faction still has power");
+    await power.fill("0");
+    const fell = page.locator("[data-testid='faction-fell-by']").locator("visible=true").first();
+    await eventually(() => fell.count(), { label: "with no power left, the editor asks who brought it down" });
+    await fell.scrollIntoViewIfNeeded();
+    await axeBothThemes(t, "[data-testid='faction-fell-by']", "the who brought it down pick");
+    const fellPick = fell.getByRole("button", { name: "Who brought it down" });
+    const fellTarget = await fellPick.boundingBox();
+    check(Boolean(fellTarget) && fellTarget.height >= 40, `that pick is a finger-sized target (${Math.round(fellTarget?.height ?? 0)}px)`);
+    await t.tap(fellPick);
+    await t.tap(page.getByRole("menuitemradio", { name: "The party" }).first());
+    await eventually(() => fell.getByText(/down with what is left of them/).count(), { label: "the hint says what the party's doing moves" });
+    await t.shot("faction-fell-by");
+    const standingFallen = (await ironHand()).standing;
+    await t.tap(page.getByRole("button", { name: /^Save/ }).locator("visible=true").first());
+    await eventually(async () => (await ironHand()).power === 0, { timeoutMs: 20_000, label: "the faction has fallen" });
+    await eventually(async () => (await ironHand()).standing === Math.max(-5, standingFallen - 2), { timeoutMs: 20_000, label: "what is left of it holds the fall against the party" });
 
     // ---- a clock that changes a place when it fills ----
     await t.open(`/campaigns/${table.id}?panel=story&section=clocks`);

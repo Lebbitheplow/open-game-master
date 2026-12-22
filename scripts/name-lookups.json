@@ -4675,6 +4675,8 @@
     "app/campaigns/[campaignId]/SessionRecapReader.tsx#partial": [["parse",4,"the recap editor's text cut on the line breaks and blank lines the GM typed; formats, never a name"]],
     "lib/i18n/distance.ts#partial": [["pattern",3,"a fixed pattern over the interface's English catalog keys (the placeholder before ft, feet or -foot), which reads no record's name"]],
     "lib/i18n/distance.ts#keyed": [["key",2,"the metres languages' codes and a cache by catalog key, ODM's own English keys, never a record's name"]],
-    "lib/i18n/distance.ts#number": [["parse",1,"a placeholder's value tested for a plain figure before it is converted to metres; never a record's name"]]
+    "lib/i18n/distance.ts#number": [["parse",1,"a placeholder's value tested for a plain figure before it is converted to metres; never a record's name"]],
+    "lib/dm/faction-tools.ts#whole": [["identity",1,"a place by its whole name (getLocationByName, textKey), a faction by its whole name (findFactionByName) and a character by id or whole name (resolveSheetRef); a miss is refused with the names there are"]],
+    "lib/world/place-credit-logic.ts#partial": [["key",1,"the fixed place states and faction ids, compared and kept in sets as stored"]]
   }
 }

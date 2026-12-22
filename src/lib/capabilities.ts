@@ -719,6 +719,11 @@ export const SERVER_FEATURES = {
   // An older host has none of these, so the upload screen, the table's
   // settings and the admin card leave them out there.
   speakerSeparation: true,
+  // Who did it (src/lib/world/place-credit-logic.ts): `cause` on the place
+  // route, `fellBy` on the faction route, the characters /places lists for
+  // the pick, and faction_note's place fields in the console. An older host
+  // reads none of them, so the "Who did it" picks stay hidden there.
+  placeCredit: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

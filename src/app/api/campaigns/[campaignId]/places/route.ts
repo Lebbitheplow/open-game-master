@@ -1,6 +1,7 @@
 import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
 import { listFactions } from "@/lib/db/factions";
 import { listPlaceRecords } from "@/lib/db/place-states";
+import { listSheets } from "@/lib/db/sheets";
 import { factionHue, placeStateForSeat } from "@/lib/world/place-state-logic";
 
 export const runtime = "nodejs";
@@ -26,6 +27,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     // The factions a state may name, with the colour the map gives each.
     // Only whoever may change a place is sent the whole list to pick from.
     factions: secrets ? listFactions(campaignId).map((faction) => ({ id: faction.id, name: faction.name, hue: factionHue(faction.id) })) : [],
+    // The characters "who did it" may name, for the same seat.
+    characters: secrets
+      ? listSheets(campaignId)
+          .filter((sheet) => !sheet.isCompanion)
+          .map((sheet) => ({ id: sheet.id, name: sheet.name }))
+      : [],
     canChange: secrets,
   });
 }

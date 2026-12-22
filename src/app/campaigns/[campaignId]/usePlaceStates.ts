@@ -12,7 +12,10 @@ import type { PlaceHistoryEntry, PlaceState } from "@/lib/world/place-state-logi
 
 export type SeatPlace = { locationId: string; name: string; state: PlaceState | null; history: PlaceHistoryEntry[] };
 export type SeatFaction = { id: string; name: string; hue: number };
-export type PlaceStates = { places: SeatPlace[]; factions: SeatFaction[]; canChange: boolean };
+// The characters "who did it" may name: sent to whoever may change a place,
+// by a host that keeps causes (capabilities placeCredit).
+export type SeatCharacter = { id: string; name: string };
+export type PlaceStates = { places: SeatPlace[]; factions: SeatFaction[]; characters?: SeatCharacter[]; canChange: boolean };
 
 export function usePlaceStates(campaignId: string, refreshKey: number): PlaceStates | null {
   const offered = hostOffers(useCapabilities(), "livingWorld");

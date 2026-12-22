@@ -7,10 +7,11 @@ import { Select } from "@/components/ui/Select";
 import { cn } from "@/lib/cn";
 import { readWrite } from "@/lib/load-state";
 import { useT } from "@/lib/locale";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { PLACE_STATES, PLACE_WHY_MAX, type PlaceStateKind } from "@/lib/world/place-state-logic";
 import { KitButton, PanelError, panelField } from "./PanelKit";
 import { PLACE_STATE_ICONS, PlaceHistory, PlaceStateChip, placeStateLabel } from "./PlaceStateChip";
-import type { SeatFaction, SeatPlace } from "./usePlaceStates";
+import type { SeatCharacter, SeatFaction, SeatPlace } from "./usePlaceStates";
 
 // The GM says what has happened to a place (src/lib/world/place-changes.ts):
 // one of six states or at peace, the faction behind it picked from the
@@ -19,12 +20,26 @@ import type { SeatFaction, SeatPlace } from "./usePlaceStates";
 // the news and the region map follow. Whether the party knows is not asked:
 // it knows when it stands there, and otherwise when word reaches it or the
 // GM lets it hear from the News.
+//
+// Who did it is asked, with the world as the answer already picked: when the
+// GM picks the party (or one character of it), the party's standing moves by
+// itself with the factions that had a stake in the place
+// (src/lib/world/place-credit-logic.ts), and the party knows of the change at
+// once, since it was their doing. A pick, never a text box: the party and its
+// characters are the table's own.
+
+// The pick's values: the world (or the faction named above), the whole
+// party, or one character by id.
+const BY_WORLD = "world";
+const BY_PARTY = "party";
+const byCharacter = (id: string) => `character:${id}`;
 
 export function PlaceStateDialog({
   campaignId,
   place,
   record,
   factions,
+  characters,
   open,
   onOpenChange,
 }: {
@@ -32,6 +47,7 @@ export function PlaceStateDialog({
   place: { id: string; name: string };
   record: SeatPlace | null;
   factions: SeatFaction[];
+  characters: SeatCharacter[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
@@ -40,6 +56,9 @@ export function PlaceStateDialog({
   const [kind, setKind] = useState<PlaceStateKind | null>(current?.kind ?? null);
   const [factionId, setFactionId] = useState(current?.factionId ?? factions[0]?.id ?? "");
   const [why, setWhy] = useState("");
+  const [who, setWho] = useState(BY_WORLD);
+  // An older host keeps no cause: the pick is not shown there.
+  const creditOffered = hostOffers(useCapabilities(), "placeCredit");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   // A faction can stand behind a hold, a siege or a razing; a ruin, a plague
@@ -56,7 +75,14 @@ export function PlaceStateDialog({
         fetch(`/api/campaigns/${campaignId}/places/${place.id}`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ kind, factionId: wantsFaction ? factionId : "", why }),
+          body: JSON.stringify({
+            kind,
+            factionId: wantsFaction ? factionId : "",
+            why,
+            ...(creditOffered
+              ? { cause: who === BY_PARTY ? { kind: "party" } : who === BY_WORLD ? { kind: "world" } : { kind: "characters", ids: [who.slice("character:".length)] } }
+              : {}),
+          }),
         }),
         t("That change could not be saved."),
       );
@@ -69,6 +95,15 @@ export function PlaceStateDialog({
       setBusy(false);
     }
   }
+
+  // Without the party, it was the faction named above when there is one.
+  const behind = wantsFaction ? factions.find((faction) => faction.id === factionId)?.name ?? "" : "";
+  const whoOptions = [
+    { value: BY_WORLD, label: behind ? t("{faction}, without the party", { faction: behind }) : t("The world on its own") },
+    { value: BY_PARTY, label: t("The party") },
+    // One hero is the party: naming them alone says nothing more.
+    ...(characters.length > 1 ? characters.map((character) => ({ value: byCharacter(character.id), label: t("{name} alone", { name: character.name }) })) : []),
+  ];
 
   const options: Array<{ value: PlaceStateKind | null; label: string }> = [
     { value: null, label: t("At peace") },
@@ -128,6 +163,19 @@ export function PlaceStateDialog({
             className={panelField}
           />
         </label>
+        {creditOffered ? (
+          <div className="flex flex-col gap-0.5 text-[11px] text-stone-400" data-testid="place-cause">
+            <label className="flex flex-col gap-0.5">
+              {t("Who did it")}
+              <Select value={who} label={t("Who did it")} onChange={setWho} options={whoOptions} />
+            </label>
+            <p key={who === BY_WORLD ? "world" : "party"} className="reveal text-stone-500">
+              {who === BY_WORLD
+                ? t("Pick the party when it was their doing: their standing with the factions involved then moves by itself.")
+                : t("The party knows of it at once, and its standing moves with the factions that had a stake in {name}.", { name: place.name })}
+            </p>
+          </div>
+        ) : null}
         {error ? <PanelError className="reveal text-[11px]">{error}</PanelError> : null}
         <KitButton
           tone="primary"

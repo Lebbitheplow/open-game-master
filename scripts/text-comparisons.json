@@ -2084,8 +2084,8 @@
     "lib/dm/faction-ranks-logic.ts#str-eq": [["key",1,"a faction's kind and an effect's mode against the engine vocabulary"]],
     "lib/dm/faction-ranks-logic.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/faction-logic.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/faction-tools.ts#str-eq": [["key",1,"a tool's name against the engine vocabulary (adjust_reputation)"]],
-    "lib/dm/faction-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
+    "lib/dm/faction-tools.ts#str-eq": [["key",1,"a tool's name against the engine vocabulary (adjust_reputation)"],["key",7,"the tool's own fixed words for who did it (party, world) and its own tool names"]],
+    "lib/dm/faction-tools.ts#str-list": [["key",2,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["english-extra",2,"the plain words a call may use for a place's return to peace (at peace, freed, restored) beside the schema's own value normal, which serves every language: a miss is refused with the seven values"]],
     "lib/dm/feat-reactions.ts#str-includes": [["key",5,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/feat-reactions.ts#toLowerCase": [["key",2,"condition label (engine vocabulary)"]],
     "lib/dm/feature-bonus-attacks.ts#re-word": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",2,"the weapon the tool's argument names (\"hooves\", \"fangs\"), told back in the error"]],
@@ -4686,7 +4686,7 @@
     "lib/world/news-logic.ts#re-word": [["english-source",1,"the world's own \"Off-screen, \" prefix on the facts ODM writes, cut before the party reads them"]],
     "lib/world/news-logic.ts#str-eq": [["key",9,"stored known_by values (party, dm), fact categories (location, npc) and news status values"]],
     "lib/world/place-state-logic.ts#str-list": [["key",1,"the six fixed place states"]],
-    "lib/world/place-state-logic.ts#str-eq": [["key",2,"the stored change source (arc, clock) a row was written by"]],
+    "lib/world/place-state-logic.ts#str-eq": [["key",2,"the stored change source (arc, clock) a row was written by"],["key",4,"a stored cause's kind (party, characters, faction, world)"]],
     "lib/world/place-state-logic.ts#str-key": [["key",1,"a faction id hashed into the hue the map draws it in"]],
     "lib/db/facts.ts#str-eq": [["key",1,"the stored known_by value \"party\""]],
     "lib/world/news.ts#str-eq": [["key",1,"the fact category \"location\""]],
@@ -4717,6 +4717,8 @@
     "lib/i18n/distance.ts#\\w": [["key",3,"the interface's own English catalog keys (developer-written source lines) and the metres languages' codes, read to find a line's distance placeholders; never a record's name or words a person wrote"]],
     "lib/i18n/distance.ts#re-word": [["key",1,"the unit words ft, feet and foot in the English catalog keys, which every line is keyed by: a distance placeholder is the one before them"]],
     "lib/i18n/distance.ts#str-key": [["key",1,"the metres languages' codes (fr, es, de), a fixed table, never a record's name"]],
-    "lib/battlemap/spell-glyph-logic.ts#str-key": [["key",1,"an area's engine shape (cone, cube, line, sphere, cylinder) read to its catalog word, the engine's own vocabulary"]]
+    "lib/battlemap/spell-glyph-logic.ts#str-key": [["key",1,"an area's engine shape (cone, cube, line, sphere, cylinder) read to its catalog word, the engine's own vocabulary"]],
+    "lib/world/place-credit.ts#str-eq": [["key",1,"a faction's stored kind (deity) and a cause's kind"]],
+    "lib/world/place-credit-logic.ts#str-list": [["key",1,"the fixed place states and a deed's fixed kinds"]]
   }
 }
