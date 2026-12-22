@@ -313,4 +313,19 @@ await test("a boss made in Adjust swings its legendary actions in the simulator,
   assert.equal(plain.legendaryUses, 0);
 });
 
+await test("a creature with phases is played through them: a second form with a fresh pool fights on with the phase's block", () => {
+  const rat = synthesizeStats(0);
+  const titan = synthesizeStats(15);
+  const plain = simulateFights({ heroes, foes: [foeKit("f0", "Rat", rat)], runs: 60, rng: mulberry32(5) });
+  assert.equal(plain.won, 60);
+  const second = { name: "Second Form", at: 0, freshHp: titan.maxHp, ac: titan.ac, attacks: titan.attacks, attacksPerTurn: titan.attacksPerTurn };
+  const risen = simulateFights({ heroes, foes: [foeKit("f0", "Rat", { ...rat, phases: [second] })], runs: 60, rng: mulberry32(5) });
+  assert.ok(risen.lost > 50, `the form it rises in is the titan's: ${JSON.stringify(risen)}`);
+  // A phase at half its hit points changes the block and gives no new pool.
+  const hard = { name: "Stone Skin", at: 50, ac: 30, immune: "bludgeoning, piercing, slashing, fire, cold, lightning, thunder, acid, poison, necrotic, radiant, force, psychic" };
+  const walled = simulateFights({ heroes, foes: [foeKit("f0", "Rat", { ...rat, maxHp: 40, phases: [hard] })], runs: 20, rng: mulberry32(5) });
+  // Only a blow that takes it from over half to nothing at once wins.
+  assert.ok(walled.stalemates >= 15, `past the line nothing hurts it: ${JSON.stringify(walled)}`);
+});
+
 finish();
