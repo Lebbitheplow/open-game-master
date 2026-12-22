@@ -206,6 +206,9 @@ export default {
 
       // By day.
       await setTheme("light");
+      // The app does not mount again a route it is already on, so its Region
+      // tool would still show the Ashlands: leave it first.
+      if (t.app) await t.open("/");
       await t.open(`/workshop/${id}?system=region`);
       await eventually(async () => (await title.textContent().catch(() => "")) === "Home", { timeoutMs: 30_000, label: "the map by day" });
       // Home is empty now: the Ashlands' map, the way an Atlas pin opens it.
