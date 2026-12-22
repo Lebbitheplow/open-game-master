@@ -54,9 +54,11 @@ export type BuildBookOptions = {
 const color = ([r, g, b]: RGB) => rgb(r, g, b);
 
 // Shared with the story export (src/lib/export/pdf.ts), which sets its
-// pages with the same flow, type and paper.
-export function faceOf(font: PDFFont): Face {
-  const covered = new Set(font.getCharacterSet());
+// pages with the same flow, type and paper. `settable` narrows what a face
+// is asked to set: a host's font may hold writing the PDF's shaper cannot
+// lay out (src/lib/export/pdf-fonts-logic.ts).
+export function faceOf(font: PDFFont, settable: (codePoint: number) => boolean = () => true): Face {
+  const covered = new Set(font.getCharacterSet().filter(settable));
   const widths = new Map<string, number>();
   return {
     widthOf(text, size) {

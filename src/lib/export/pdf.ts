@@ -3,11 +3,12 @@ import { PDFDocument, type PDFFont, type PDFImage } from "pdf-lib";
 import { drawOp, faceOf, furniture, type BookFonts, type Fonts } from "@/lib/book/book-pdf";
 import { Flow, geometryFor } from "@/lib/book/book-flow";
 import { GOLD, INK, LEADING, MUTED, RED, heading, pageOf, prose, sidebar, span, type Writer } from "@/lib/book/book-style";
-import type { Faces } from "@/lib/book/book-type";
+import { FALLBACK_FACES, type Faces } from "@/lib/book/book-type";
 import { addPdfCredit } from "@/lib/pdf/credit";
 import { translate, type Locale } from "@/lib/messages-logic";
 import { anchorOf, ENGLISH_LABELS, type ExportItem, type ExportLabels, type ExportSection } from "@/lib/export/export-model";
 import { documentSections, type StoryDocument } from "@/lib/export/story-document";
+import { evenGlyphs, isSettable, lettersBeyond } from "@/lib/export/pdf-fonts-logic";
 
 // The story as a PDF, set with the adventure book's flow, typefaces and
 // warm paper (src/lib/book): real text that can be searched and copied, a
@@ -17,6 +18,9 @@ import { documentSections, type StoryDocument } from "@/lib/export/story-documen
 
 export type StoryPdfOptions = {
   fonts: BookFonts;
+  // Faces for writing the book's lack (Chinese, Thai, Hebrew), in the order
+  // the page tries them: src/lib/export/pdf-fonts.ts finds or fetches them.
+  fallbacks?: Uint8Array[];
   // "letter" for English, A4 elsewhere, unless the caller says.
   pageSize?: "letter" | "a4";
   onProgress?: (done: number, total: number) => void;
@@ -25,10 +29,25 @@ export type StoryPdfOptions = {
 
 export type StoryPdf = {
   bytes: Uint8Array;
-  // Writing none of the book's typefaces covers (Chinese, Thai) was left
-  // out: the server has no system fonts to draw it with.
+  // Letters no face here could set, each once: they print as the book's
+  // empty box, and the export says which writing they belong to.
+  missing: number[];
   missingLetters: boolean;
 };
+
+// Every word the PDF prints, for choosing the faces that can set it.
+export function storyPdfText(doc: StoryDocument): string {
+  const labels = doc.labels ?? ENGLISH_LABELS;
+  const parts: string[] = [doc.title, doc.premise, doc.scopeLabel ?? "", doc.meta.theme, doc.meta.difficulty, labels.contents, labels.secret, labels.gmCopy];
+  for (const section of documentSections(doc)) {
+    parts.push(section.title, section.intro ?? "");
+    for (const item of section.items) {
+      parts.push(item.heading ?? "", item.meta ?? "", item.body ?? "", item.linesHeading ?? "", ...(item.bullets ?? []));
+      for (const line of item.lines ?? []) parts.push(line.time ?? "", line.speaker, line.text);
+    }
+  }
+  return parts.join("\n");
+}
 
 const tick = () => new Promise((resolve) => setImmediate(resolve));
 const PAUSE_EVERY = 120;
@@ -130,6 +149,15 @@ export async function renderStoryPdf(doc: StoryDocument, options: StoryPdfOption
     fonts[name] = await pdf.embedFont(options.fonts[name], { subset: true });
   }
   const faces = Object.fromEntries(Object.entries(fonts).map(([name, font]) => [name, faceOf(font as PDFFont)])) as Faces;
+  // Each fallback is asked only for writing its shaper can lay out, and
+  // only after the book's faces, so Latin in a Japanese line keeps the
+  // book's serif.
+  for (const [index, bytes] of (options.fallbacks ?? []).slice(0, FALLBACK_FACES.length).entries()) {
+    const name = FALLBACK_FACES[index];
+    fonts[name] = await pdf.embedFont(evenGlyphs(bytes), { subset: true });
+    faces[name] = faceOf(fonts[name], isSettable);
+  }
+  const missing = lettersBeyond(storyPdfText(doc), (codePoint) => Object.values(faces).some((face) => face?.covers(codePoint)));
   const sections = documentSections(doc);
 
   // Laid out twice: the first pass learns where each section starts, the
@@ -141,15 +169,10 @@ export async function renderStoryPdf(doc: StoryDocument, options: StoryPdfOption
 
   const geometry = w.flow.geometry;
   const images = new Map<string, PDFImage>();
-  let missingLetters = false;
   for (const [index, sheet] of w.flow.pages.entries()) {
     const page = pdf.addPage([geometry.width, geometry.height]);
     furniture(page, { ...sheet, kind: index === 0 ? "plate" : sheet.kind }, index + 1, fonts, geometry.width, geometry.height, index % 2 === 1);
     for (const op of [...sheet.under, ...sheet.ops]) {
-      if (op.k === "text" && op.font === "cjk") {
-        missingLetters = true;
-        continue;
-      }
       drawOp(page, op, fonts, images);
     }
     if (index % 40 === 39) {
@@ -162,5 +185,5 @@ export async function renderStoryPdf(doc: StoryDocument, options: StoryPdfOption
   if (doc.premise) pdf.setSubject(doc.premise.slice(0, 500));
   addPdfCredit(pdf, fonts.serif!);
   pdf.setLanguage(doc.locale ?? "en");
-  return { bytes: await pdf.save(), missingLetters };
+  return { bytes: await pdf.save(), missing, missingLetters: missing.length > 0 };
 }
