@@ -239,6 +239,16 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
   // What play holds for each Cast member, as records where it can.
   const held = new Map<string, Partial<Record<PlayField, { ref: string; name: string } | null>>>();
   const placeByName = new Map(places.map((place) => [textKey(place.name), place]));
+  // The places filed under each place, found once: asking every place for
+  // its parts by reading the whole list was a place squared in a big world.
+  const partsOf = new Map<string, string[]>();
+  for (const place of places) {
+    if (!place.parentName) continue;
+    const key = textKey(place.parentName);
+    const list = partsOf.get(key);
+    if (list) list.push(place.name);
+    else partsOf.set(key, [place.name]);
+  }
   for (const npc of listNpcs(campaignId)) {
     const ref = refOf("npc", npc.id);
     const own = entry(ref);
@@ -265,7 +275,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
         connections: place.connections.join(", "),
         ...(place.hidden ? { hidden: true } : {}),
         partOf: place.parentName ?? "",
-        parts: places.filter((other) => other.id !== place.id && other.parentName && textKey(other.parentName) === textKey(place.name)).map((other) => other.name).join(", "),
+        parts: (partsOf.get(textKey(place.name)) ?? []).join(", "),
       },
     });
     const parent = place.parentName ? placeByName.get(textKey(place.parentName)) : undefined;
