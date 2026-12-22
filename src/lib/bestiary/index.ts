@@ -1,5 +1,6 @@
 import type { Genre } from "@/lib/schemas/game-settings";
 import { packFor, type SettingRef } from "@/lib/worlds/preset";
+import type { MonsterSounds } from "@/lib/worlds/types";
 import { packArtKey, packArtUrl } from "@/lib/worlds/art";
 import { getEntryDetail, searchMonsters } from "@/lib/content";
 import { parseMonster, type EnemyStats } from "@/lib/bestiary/statblock";
@@ -33,6 +34,9 @@ export type BestiaryEntry = {
   // thumbnail plate it draws (monsterThumbnail in src/lib/ui.tsx).
   type: string;
   blurb: string;
+  // A reskin owns its own voice. A pack replacing a dragon with a machine
+  // should never inherit the dragon's roar, even when it supplies no cues.
+  sounds?: MonsterSounds;
   // The selected world pack's own picture for this entry, when it carries
   // one; absent, the tile draws the type's placeholder plate.
   art?: string;
