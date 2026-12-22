@@ -1,18 +1,46 @@
 {
-  "messages": {
-    "Darkvision 60 ft": "Vision dans le noir 18 m",
-    "Superior Darkvision 120 ft": "Vision dans le noir supérieure 36 m",
-    "Fleet of Foot (35 ft speed)": "Pied léger (vitesse 10,5 m)",
-    "30 ft swim speed": "Vitesse de nage 9 m",
-    "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)": "Griffes du chat (escalade 6 m, attaque à mains nues 1d4 tranchant)",
-    "Long-Limbed (5 extra feet of reach on melee attacks on your turn)": "Membres allongés (+1,5 m d’allonge aux attaques de mêlée pendant ton tour)",
-    "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)": "Ramper et supplier (action : jusqu’à la fin du prochain tour, les alliés ont l’avantage sur les ennemis à 3 m de toi, 1/repos court)",
-    "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)": "Tactique de meute (avantage à l’attaque contre une créature à 1,5 m d’un allié)",
-    "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)": "Vol (vitesse de vol 15 m, sans armure intermédiaire ni lourde)",
-    "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)": "Sauver la face (1/repos court, après un échec, +1 au jet par allié visible à 9 m, max +5)",
-    "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)": "Bonds joyeux (lance 1d8 et ajoute 0,3 m par point à chaque saut en longueur ou en hauteur)",
-    "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)": "Charge (après une course de 9 m en ligne droite et une touche en mêlée, une attaque de Sabots en action bonus)",
-    "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)": "Morphologie équine (compte comme une taille au-dessus pour porter/pousser/traîner, chaque mètre d’escalade coûte 4 m de plus)",
-    "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)": "Bond du lapin (saut en action bonus de 1,5 m × bonus de maîtrise, utilisations par repos long égales au bonus de maîtrise)"
+  "contexts": {
+    "Darkvision 60 ft": {
+      "builder.lineage.trait": "Vision dans le noir 18 m"
+    },
+    "Superior Darkvision 120 ft": {
+      "builder.lineage.trait": "Vision dans le noir supérieure 36 m"
+    },
+    "Fleet of Foot (35 ft speed)": {
+      "builder.lineage.trait": "Pied léger (vitesse 10,5 m)"
+    },
+    "30 ft swim speed": {
+      "builder.lineage.trait": "Vitesse de nage 9 m"
+    },
+    "Cat's Claws (20 ft climb speed, 1d4 slashing unarmed strike)": {
+      "builder.lineage.trait": "Griffes du chat (escalade 6 m, attaque à mains nues 1d4 tranchant)"
+    },
+    "Long-Limbed (5 extra feet of reach on melee attacks on your turn)": {
+      "builder.lineage.trait": "Membres allongés (+1,5 m d’allonge aux attaques de mêlée pendant ton tour)"
+    },
+    "Grovel, Cower, and Beg (an action: until the end of your next turn, allies' attacks on foes within 10 ft of you have advantage, 1/short rest)": {
+      "builder.lineage.trait": "Ramper et supplier (action : jusqu’à la fin du prochain tour, les alliés ont l’avantage sur les ennemis à 3 m de toi, 1/repos court)"
+    },
+    "Pack Tactics (advantage on an attack against a creature an ally stands within 5 feet of)": {
+      "builder.lineage.trait": "Tactique de meute (avantage à l’attaque contre une créature à 1,5 m d’un allié)"
+    },
+    "Flight (flying speed of 50 ft, not while wearing medium or heavy armor)": {
+      "builder.lineage.trait": "Vol (vitesse de vol 15 m, sans armure intermédiaire ni lourde)"
+    },
+    "Saving Face (once a short rest, after a miss or a failed check or save, +1 to the roll for each ally you see within 30 feet, up to +5)": {
+      "builder.lineage.trait": "Sauver la face (1/repos court, après un échec, +1 au jet par allié visible à 9 m, max +5)"
+    },
+    "Mirthful Leaps (roll a d8 and add that many feet to each long or high jump)": {
+      "builder.lineage.trait": "Bonds joyeux (lance 1d8 et ajoute 0,3 m par point à chaque saut en longueur ou en hauteur)"
+    },
+    "Charge (after a 30-foot run straight at a creature and a melee weapon hit on it, a Hooves attack on it as a bonus action)": {
+      "builder.lineage.trait": "Charge (après une course de 9 m en ligne droite et une touche en mêlée, une attaque de Sabots en action bonus)"
+    },
+    "Equine Build (count as one size larger for carrying and for the weight you can push or drag, and each foot of climbing costs 4 extra feet)": {
+      "builder.lineage.trait": "Morphologie équine (compte comme une taille au-dessus pour porter/pousser/traîner, chaque mètre d’escalade coûte 4 m de plus)"
+    },
+    "Rabbit Hop (a bonus-action leap of 5 feet times your proficiency bonus, as many times a long rest as your proficiency bonus)": {
+      "builder.lineage.trait": "Bond du lapin (saut en action bonus de 1,5 m × bonus de maîtrise, utilisations par repos long égales au bonus de maîtrise)"
+    }
   }
 }
