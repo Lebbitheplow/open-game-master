@@ -318,7 +318,11 @@ async function runJob(job: Job): Promise<void> {
       done += 1;
     }
     if (!recap || !recap.did.length) {
-      recap = recordSeatRecap({ deeds: own.deeds, rolls: own.rolls, facts, partyInShort: party.inShort });
+      const others = writers
+        .filter((other) => other.userId !== seat.userId)
+        .map((other) => ({ name: other.characterName, lines: owned.get(other.userId)?.own.own ?? [] }))
+        .filter((other) => other.lines.length);
+      recap = recordSeatRecap({ lines: own.own, deeds: own.deeds, rolls: own.rolls, facts, others, partyInShort: party.inShort });
     }
     seatRecaps.set(seat.userId, recap);
   }
