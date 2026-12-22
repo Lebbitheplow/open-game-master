@@ -11,6 +11,7 @@ import { DmInitiativePanel } from "@/app/campaigns/[campaignId]/DmInitiativePane
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { enemyFace } from "@/lib/enemy-face-logic";
+import { enemyStanding } from "@/lib/dm/gm-tracker-logic";
 import { orderFaceLookup } from "@/app/campaigns/[campaignId]/order-faces";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -138,7 +139,8 @@ export function EncounterPanel({
       </header>
       <ul className="space-y-1.5">
         {groups.flatMap((group) => {
-          const standing = group.members.filter((member) => member.status === "alive");
+          // On their feet, not merely alive: one knocked out is neither.
+          const standing = group.members.filter(enemyStanding);
           // One of a kind, or a mob the DM has opened up: show the members.
           if (group.members.length === 1 || openGroups.includes(group.key)) {
             const header =

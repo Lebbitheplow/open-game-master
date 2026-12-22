@@ -106,6 +106,7 @@
     "lib/story/clocks-logic.ts#re-word": [["english-extra",1,"strips a leading \"when it fills\" an author wrote before the sentence, so the clock's line does not say it twice; a miss in another language only repeats the author's words"]],
     "lib/story/clues-logic.ts#str-list": [["key",2,"a clue's stored holder kinds and the board's own card kinds"]],
     "lib/db/story-clues.ts#str-eq": [["key",1,"a board card's and a prep card's stored kind"]],
+    "lib/dm/gm-tracker-logic.ts#str-eq": [["key",1,"an enemy row's status, a stored enum (engine vocabulary)"]],
     "lib/dm/story-tool.ts#str-eq": [["key",5,"read_card's own refs for the GM's lists (clues, clue, secrets, clocks, clock), the tool's vocabulary"]],
     "lib/dm/prep-card-tool.ts#str-eq": [["key",1,"a prep card's stored kind"]],
     "lib/db/next-session.ts#str-eq": [["key",1,"a waypoint's stored kind"]],
