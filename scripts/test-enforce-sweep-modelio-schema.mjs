@@ -412,13 +412,18 @@ for (const table of TABLES) {
       need: first ? requestTokens(first.messages, first.tools) : null,
       offered: first ? names(first.tools) : [],
       carries: first ? JSON.stringify(first.messages).includes(JSON.stringify(line).slice(1, -1)) : false,
+      // The same call with the note's line taken out: what the note costs is
+      // read off one table. Two tables' fights differ by chance (the board
+      // generated, who rolled what for initiative), which moved the count
+      // between them by up to 25 tokens and failed this row one run in five.
+      needWithoutNote: first ? requestTokens(JSON.parse(JSON.stringify(first.messages).split(JSON.stringify(line).slice(1, -1)).join("")), first.tools) : null,
     };
     tableWorld.close();
     return measured;
   };
   const plain = await measure(false);
   const noted = await measure(true);
-  const added = plain.need === null || noted.need === null ? null : noted.need - plain.need;
+  const added = noted.need === null || noted.needWithoutNote === null ? null : noted.need - noted.needWithoutNote;
   const spare = noted.need === null ? null : window - REPLY_FLOOR - noted.need;
   budgetLines.push(
     `48K trimmed, four heroes in a prepared fight with ${notes.length} characters of notes: call ${noted.need} tokens (${plain.need} without the notes, ${added} added; the line itself is ${estimateTokens(line)}), ${spare} spare of ${window - REPLY_FLOOR}`,

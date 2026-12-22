@@ -94,6 +94,10 @@ const scenario = {
     await t.open(`/workshop/${workshopId}?system=bestiary&open=${monster.id}`);
     const group = (id) => page.locator(`${root}[data-group="monster-${id}"], [role="dialog"] [data-group="monster-${id}"]`).locator("visible=true").first();
     const phases = group("phases");
+    // The link opens the editor by itself a moment after the list is drawn:
+    // read at once, the group was not there yet, the row was pressed, and by
+    // then the editor the link had opened lay over it (the desktop app shell).
+    await eventually(() => phases.isVisible(), { timeoutMs: 8_000, label: "the editor the link opens" }).catch(() => undefined);
     if (!(await phases.isVisible().catch(() => false))) {
       const row = page.locator(`${root}li button`, { hasText: name }).locator("visible=true").first();
       await eventually(() => row.isVisible(), { timeoutMs: 30_000, label: "the creature's row" });
