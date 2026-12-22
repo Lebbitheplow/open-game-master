@@ -23,6 +23,9 @@ export function TypesView({ api, world }: { api: WorldApi; world: WorldState }) 
   const tp = useTp();
   const { doc, entities } = world;
   const [editing, setEditing] = useState<WorldType | null>(null);
+  // A shelf keeps one type its entries fall back to, and Factions one for its
+  // powers and one for its gods.
+  const alone = (type: WorldType) => doc.types.filter((other) => other.shelf === type.shelf && Boolean(other.god) === Boolean(type.god)).length < 2;
   const used = (type: WorldType) => entities.filter((entity) => typeOf(doc, entity).id === type.id).length;
 
   async function save(type: WorldType) {
@@ -56,15 +59,15 @@ export function TypesView({ api, world }: { api: WorldApi; world: WorldState }) 
               <div className="flex items-center gap-2">
                 <span className="size-3 rounded-full" style={{ background: type.color }} />
                 <span className="font-display text-sm" style={{ color: type.color }}>{t(type.name)}</span>
-                <span className="text-[11px] text-stone-500">{t(SHELF_LABELS[type.shelf])}{type.shelf === "lore" ? `, ${t(LORE_CATEGORY_LABELS[type.loreCategory])}` : ""}, {tp("{count} entry", "{count} entries", { count: used(type) })}</span>
+                <span className="text-[11px] text-stone-500">{t(SHELF_LABELS[type.shelf])}{type.shelf === "lore" ? `, ${t(LORE_CATEGORY_LABELS[type.loreCategory])}` : type.god ? `, ${t("gods characters can worship")}` : ""}, {tp("{count} entry", "{count} entries", { count: used(type) })}</span>
                 <span className="ml-auto flex gap-1">
                   <KitButton tone="small" onClick={() => setEditing(type)}>{t("Edit")}</KitButton>
                   <KitButton
                     tone="iconDanger"
                     always
                     aria-label={t("Remove the type {name}", { name: type.name })}
-                    title={used(type) ? t("Entries still use it") : doc.types.filter((other) => other.shelf === type.shelf).length < 2 ? t("Each shelf keeps one type") : t("Remove", { context: "workshop.world.types.removeTitle" })}
-                    disabled={used(type) > 0 || doc.types.filter((other) => other.shelf === type.shelf).length < 2}
+                    title={used(type) ? t("Entries still use it") : alone(type) ? (type.god ? t("Factions keeps one type for its gods") : t("Each shelf keeps one type")) : t("Remove", { context: "workshop.world.types.removeTitle" })}
+                    disabled={used(type) > 0 || alone(type)}
                     onClick={() => api.patch({ types: doc.types.filter((other) => other.id !== type.id) })}
                   >
                     <Trash2 className="size-3.5" />
@@ -116,7 +119,7 @@ function TypeForm({ type, isNew, onSave, onCancel }: { type: WorldType; isNew: b
             </button>
           ))
         ) : (
-          <span className="text-xs text-stone-300">{t("{shelf} (its entries are rows there)", { shelf: t(SHELF_LABELS[draft.shelf]) })}</span>
+          <span className="text-xs text-stone-300">{draft.god ? t("Factions, as gods characters can worship") : t("{shelf} (its entries are rows there)", { shelf: t(SHELF_LABELS[draft.shelf]) })}</span>
         )}
         {draft.shelf === "lore" ? (
           <Select label={t("Lore shelf")} size="sm" value={draft.loreCategory} onChange={(loreCategory) => setDraft({ ...draft, loreCategory })} options={LORE_CATEGORIES.map((category) => ({ value: category, label: t(LORE_CATEGORY_LABELS[category]) }))} />

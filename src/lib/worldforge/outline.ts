@@ -41,7 +41,9 @@ export function nearestCr(value: unknown): number {
 }
 
 export function outlineMessages(input: { idea: string; worldName: string; types: WorldType[]; known: string[]; hint: string }) {
-  const lore = input.types.filter((type) => type.shelf === "lore").map((type) => type.name);
+  // A god is asked for beside the lore, where a model expects one, and lands
+  // on the shelf its type names (readOutlineReply).
+  const lore = input.types.filter((type) => type.shelf === "lore" || type.god).map((type) => type.name);
   return [
     {
       role: "system" as const,
@@ -102,10 +104,10 @@ export function readOutlineReply(reply: Raw | null, doc: Pick<WorldDoc, "types">
     for (const row of rows.slice(0, OUTLINE_CAPS[shelf as keyof typeof OUTLINE_CAPS])) {
       const name = str(row.name, 80);
       if (!fresh(name)) continue;
-      const lore = shelf === "lore" ? doc.types.find((type) => type.shelf === "lore" && textKey(type.name) === textKey(str(row.type, 40))) : undefined;
+      const lore = shelf === "lore" ? doc.types.find((type) => (type.shelf === "lore" || type.god) && textKey(type.name) === textKey(str(row.type, 40))) : undefined;
       entries.push({
         key: `o:e${entries.length}`,
-        shelf,
+        shelf: lore?.shelf ?? shelf,
         name,
         typeId: (lore ?? typeFor(doc, shelf, "")).id,
         summary: str(row.summary, 2_000),

@@ -137,7 +137,7 @@ await test("A creature is drafted from an idea with a model, and rolled from the
 await test("An untyped lore entry reads as the plain Other type, not as an Artifact.", () => {
   const types = defaultTypes();
   assert.equal(typeFor({ types }, "lore", "").name, "Other");
-  assert.equal(typeFor({ types }, "lore", "t_deity").name, "Deity", "a typed entry lost its type");
+  assert.equal(typeFor({ types }, "lore", "t_artifact").name, "Artifact", "a typed entry lost its type");
   assert.equal(typeFor({ types }, "npc", "").name, "Character");
   // A world whose author removed Other falls back to a lore type it has.
   assert.equal(typeFor({ types: types.filter((type) => type.id !== "t_other") }, "lore", "").shelf, "lore");

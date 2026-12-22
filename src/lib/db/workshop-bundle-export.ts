@@ -208,7 +208,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     },
   },
   factions: {
-    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json"],
+    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json", "hidden"],
     left: { ...IDENTITY },
   },
   campaign_themes: {
