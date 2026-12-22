@@ -797,3 +797,10 @@ html[data-effects="low"] .dice-tray-result-fresh[data-crit="nat1"] { animation: 
   padding-top: calc(0.75rem + var(--session-hold-clear, 0px));
   transition: padding-top var(--dur-move, 260ms) var(--ease-settle, ease-out);
 }
+/* The chronicle starts below it too: its pane takes the room as padding,
+   which MessageList.tsx reads as a change of size, so a reader at the end
+   stays at the end. */
+.session-transcript {
+  padding-top: var(--session-hold-clear-story, 0px);
+  transition: padding-top var(--dur-move, 260ms) var(--ease-settle, ease-out);
+}
