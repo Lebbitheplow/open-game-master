@@ -1,34 +1,47 @@
-// Telling voices apart in a one-microphone recording: the step between
-// transcription and the story where a separator may say who said each line.
+// Telling voices apart in a one-microphone recording: the step before
+// transcription where a separator listens to the whole recording and says
+// how many people spoke and when each did (src/lib/speaker-separation).
+// It runs first so the transcriber can cut its stretches where the talker
+// changes, every line comes out as one voice ("Speaker 1", "Speaker 2", or
+// someone the table's voice prints recognise), and the GM can say who each
+// voice is while the long transcription is still under way.
 //
-// This is a seam, not a separator. When a session's transcript is stored
-// and before its story is written, the job calls separateSpeakers with the
-// recording still on disk; with nothing registered (today) the lines keep
-// the label "Speaker" and the GM can name them by hand. A separator (speaker
-// separation, workstream N2) registers itself here and answers with a
-// speaker for each line it can place: "Speaker 1", "Speaker 2", or a
-// member it recognises. The job then relabels the stored lines, remembers
-// nothing on its own, and only afterwards deletes the audio. Recordings
-// with one track per person never come here: their tracks already say who.
+// The built-in separator runs when its two model files are installed
+// (Admin > Speech); without them a recording comes in unlabelled, as
+// "Speaker", and the GM can name lines by hand. A test registers a stand-in.
+// Recordings with one track per person never come here: their tracks
+// already say who.
 
-import type { UploadLine } from "@/lib/db/voice-transcript";
+import type { RecordingInfo } from "./decode.ts";
 
 export type SeparationInput = {
-  campaignId: string;
-  uploadId: string;
-  // The recording's one track, on disk until this step returns.
+  // The recording's one track, on disk until transcription is done.
   audioPath: string;
-  // How it decodes (src/lib/session-upload/decode.ts takes these two).
-  format: string;
-  lines: UploadLine[];
+  info: RecordingInfo;
+  // How many people were at the table (0 when nobody said): at most this
+  // many voices are told apart.
+  people: number;
   signal: AbortSignal;
-  // How far along, 0 to 1, for the progress line.
-  onProgress?: (fraction: number) => void;
+  // Seconds of the recording listened to so far.
+  onProgress?: (seconds: number) => void;
 };
 
-// For each line id it could place: who said it. A line left out keeps its
-// label. userId is a member's account when the separator knows the voice.
-export type SeparationResult = Map<string, { label: string; userId?: string }>;
+export type FoundVoice = {
+  // The voice's print: numbers, never sound.
+  print: Float32Array;
+  // How long it spoke.
+  seconds: number;
+  // A few seconds of it alone, 16 kHz, for the GM to hear; null if none.
+  sample: Float32Array | null;
+};
+
+export type SeparationResult = {
+  // In the order each voice is first heard.
+  voices: FoundVoice[];
+  // Who speaks in each 270-sample frame (16.875 ms): a voice's index, or
+  // -1 for nobody.
+  frameVoice: Int16Array;
+};
 
 export type SpeakerSeparator = {
   // Whether it can run on this server now (its model files are there).
@@ -44,12 +57,17 @@ export function registerSpeakerSeparator(separator: SpeakerSeparator | undefined
   globalThis.__odmSpeakerSeparator = separator;
 }
 
-// Who said each line, where a registered and ready separator can tell; an
-// empty answer otherwise.
-export async function separateSpeakers(input: SeparationInput): Promise<SeparationResult> {
-  const separator = globalThis.__odmSpeakerSeparator;
-  if (!separator || !separator.ready()) {
-    return new Map();
-  }
-  return separator.separate(input);
+async function separator(): Promise<SpeakerSeparator> {
+  return globalThis.__odmSpeakerSeparator ?? (await import("@/lib/speaker-separation/separator")).builtinSeparator;
+}
+
+export async function separatorReady(): Promise<boolean> {
+  return (await separator()).ready();
+}
+
+// Who spoke when, where a separator is ready; null otherwise.
+export async function separateSpeakers(input: SeparationInput): Promise<SeparationResult | null> {
+  const chosen = await separator();
+  if (!chosen.ready()) return null;
+  return chosen.separate(input);
 }

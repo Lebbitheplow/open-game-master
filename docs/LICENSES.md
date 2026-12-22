@@ -338,6 +338,29 @@ They are copyleft, so they are fetched by the host rather than shipped:
 nothing Open Game Master distributes includes them. The repository lists
 them as development dependencies only, so its tests can run offline.
 
+## Telling voices apart in session recordings
+
+A session recorded with one microphone has its voices told apart by Open
+Game Master's own code (`src/lib/speaker-separation`), which runs two
+small models on the ONNX runtime the server already ships. Neither ships
+with the application: an admin downloads them from Admin > Speech, from
+Hugging Face at pinned commits, each checked against its SHA-256 digest
+(`src/lib/speaker-separation/models.ts`), into `models/speech/voices-1`:
+
+- [pyannote segmentation 3.0](https://huggingface.co/pyannote/segmentation-3.0)
+  (MIT, CNRS), in the ONNX export published by the
+  [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) project;
+- [3D-Speaker](https://github.com/modelscope/3D-Speaker) CAM++ trained on
+  VoxCeleb (Apache-2.0, Alibaba DAMO Academy), in the same project's ONNX
+  export.
+
+The test excerpt `scripts/fixtures/audio/table-voices.flac` (30 seconds of
+meeting ES2004a, headset mix) and the measurements in the pull request come
+from the [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/)
+(CC BY 4.0), with speaker references from
+[pyannote/AMI-diarization-setup](https://github.com/pyannote/AMI-diarization-setup)
+(MIT).
+
 ## pdf.js (the adventure PDF reader)
 
 The adventure PDF import reads books in the page with Mozilla's

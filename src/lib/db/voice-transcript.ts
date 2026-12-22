@@ -166,20 +166,22 @@ function uploadLine(row: UploadRow): UploadLine {
   };
 }
 
+// `voice` is the voice a one-microphone recording's separator heard say
+// the line (src/lib/speaker-separation), so naming that voice names it.
 export function insertUploadLines(
   campaignId: string,
   uploadId: string,
-  lines: Array<Omit<UploadLine, "id" | "sessionNumber">>,
+  lines: Array<Omit<UploadLine, "id" | "sessionNumber"> & { voice?: number | null }>,
 ): void {
   const db = getDatabase();
   const now = nowIso();
   const insert = db.prepare(
-    `INSERT INTO voice_transcript (id, campaign_id, user_id, speaker, text, clock_label, track, started_at, ended_at, upload_id, created_at)
-     VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?)`,
+    `INSERT INTO voice_transcript (id, campaign_id, user_id, speaker, text, clock_label, track, started_at, ended_at, upload_id, voice, created_at)
+     VALUES (?, ?, ?, ?, ?, '', ?, ?, ?, ?, ?, ?)`,
   );
   db.transaction(() => {
     for (const line of lines) {
-      insert.run(crypto.randomUUID(), campaignId, line.userId, line.speaker.slice(0, 80), line.text.slice(0, 1200), line.track.slice(0, 160), line.startedAt, line.endedAt, uploadId, now);
+      insert.run(crypto.randomUUID(), campaignId, line.userId, line.speaker.slice(0, 80), line.text.slice(0, 1200), line.track.slice(0, 160), line.startedAt, line.endedAt, uploadId, line.voice ?? null, now);
     }
   })();
 }
@@ -224,7 +226,8 @@ export function updateUploadLine(uploadId: string, lineId: string, change: { spe
     return false;
   }
   if (change.speaker) {
-    db.prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ? WHERE id = ?`).run(change.speaker.label.slice(0, 80), change.speaker.userId, lineId);
+    // Placed by hand: naming its voice later leaves it where the GM put it.
+    db.prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ?, voice = NULL WHERE id = ?`).run(change.speaker.label.slice(0, 80), change.speaker.userId, lineId);
   }
   if (change.text !== undefined) {
     db.prepare(`UPDATE voice_transcript SET text = ? WHERE id = ?`).run(change.text.slice(0, 1200), lineId);

@@ -50,6 +50,7 @@ const PINNED = new Map([
 // Folders whose names are all such dependencies.
 const PINNED_PATHS = new Map([
   ["src/lib/image-models/", "the curated ComfyUI catalog: the files ODM downloads into ComfyUI and paints with on this machine"],
+  ["src/lib/speaker-separation", "telling voices apart: the two pinned model files (pyannote segmentation, CAM++ voice prints) ODM downloads into models/speech/voices-1 and runs itself (src/lib/speaker-separation/models.ts)"],
   ["src/lib/kokoro", "built-in Kokoro: the pinned model and voice files ODM downloads into models/speech/kokoro and runs itself (src/lib/kokoro-assets.ts, src/lib/kokoro.ts)"],
 ]);
 

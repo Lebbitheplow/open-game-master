@@ -5,6 +5,7 @@ import { listMembers, type Campaign } from "@/lib/db/campaigns";
 import { countUploadLines } from "@/lib/db/voice-transcript";
 import { rememberedSpeakers, uploadsAhead, type SessionUpload } from "@/lib/db/session-uploads";
 import { listSheets } from "@/lib/db/sheets";
+import { voiceViews, type VoiceView } from "@/lib/speaker-separation/voices";
 import { guessSpeaker, speakerKey, type SpeakerCandidate, type SpeakerChoice, type UploadStatus } from "./upload-logic.ts";
 
 // The people a voice can be: each member (by their character's name when
@@ -85,12 +86,18 @@ export type UploadView = {
   bytes: number;
   files: Array<{ name: string; track: string; seconds: number | null }>;
   tracks: Record<string, SpeakerChoice | null>;
+  // The voices a one-microphone recording was told apart into (servers
+  // with speakerSeparation), how many, and how many nobody has named.
+  voices: VoiceView[];
+  voiceCount: number;
+  unnamed: number;
   lines: number;
   createdAt: string;
   finishedAt: string | null;
 };
 
 export function uploadView(campaign: Campaign, upload: SessionUpload): UploadView {
+  const voices = voiceViews(upload);
   return {
     id: upload.id,
     kind: upload.kind,
@@ -113,6 +120,9 @@ export function uploadView(campaign: Campaign, upload: SessionUpload): UploadVie
     bytes: upload.files.reduce((sum, file) => sum + file.bytes, 0),
     files: upload.files.map((file) => ({ name: file.name, track: file.track, seconds: file.seconds })),
     tracks: trackSpeakers(campaign, upload),
+    voices,
+    voiceCount: voices.length,
+    unnamed: voices.filter((voice) => !voice.choice && !voice.guess).length,
     lines: countUploadLines(upload.id),
     createdAt: upload.createdAt,
     finishedAt: upload.finishedAt,

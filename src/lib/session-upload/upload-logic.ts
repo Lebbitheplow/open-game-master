@@ -9,8 +9,9 @@ export type UploadKind = (typeof UPLOAD_KINDS)[number];
 
 // receiving: pieces still arriving. queued: waiting its turn (one job runs
 // at a time on a server). working: being transcribed or written up.
-export type UploadStatus = "receiving" | "queued" | "working" | "done" | "failed" | "cancelled";
-export type UploadStage = "" | "reading" | "transcribing" | "writing" | "finishing";
+// waiting: written down, and waiting for the GM to say who some voices are.
+export type UploadStatus = "receiving" | "queued" | "working" | "waiting" | "done" | "failed" | "cancelled";
+export type UploadStage = "" | "reading" | "separating" | "transcribing" | "writing" | "finishing";
 
 // One file of an upload. A zip from a Discord recording bot is unpacked
 // into one of these per person; a single recording is one.
@@ -73,6 +74,10 @@ export type ProgressView = {
   parts?: number;
   // Queued behind other uploads on the server.
   ahead?: number;
+  // How many voices a one-microphone recording was told apart into, and
+  // how many of them nobody has named yet.
+  voiceCount?: number;
+  unnamed?: number;
 };
 
 // How long is left at this stage's pace, in seconds; null until there is
@@ -105,9 +110,18 @@ export function progressWords(view: ProgressView, now: number, t: T = plain): st
       return view.error || t("This one could not be finished.");
     case "cancelled":
       return t("Cancelled.");
+    case "waiting":
+      return view.unnamed === 1
+        ? t("Written down. Say who one voice is and the story gets written.")
+        : t("Written down. Say who {count} voices are and the story gets written.", { count: view.unnamed ?? 0 });
   }
   if (view.stage === "reading") {
     return t("Reading the recording.");
+  }
+  if (view.stage === "separating") {
+    return view.totalSeconds > 0
+      ? t("Telling the voices apart: {done} of {total}.", { done: durationWords(Math.min(view.doneSeconds, view.totalSeconds)), total: durationWords(view.totalSeconds) })
+      : t("Telling the voices apart.");
   }
   if (view.stage === "writing") {
     return view.part && view.parts
@@ -133,9 +147,15 @@ export function progressWords(view: ProgressView, now: number, t: T = plain): st
 // the rest share the last tenth.
 export function progressFraction(view: ProgressView): number {
   if (view.status === "done") return 1;
+  if (view.status === "waiting") return 0.9;
   if (view.status !== "working") return 0;
+  // Telling voices apart takes a few minutes an hour: the first tenth.
+  if (view.stage === "separating") {
+    return view.totalSeconds > 0 ? Math.min(0.1, (0.1 * view.doneSeconds) / view.totalSeconds) : 0.02;
+  }
   if (view.stage === "transcribing" || view.stage === "reading") {
-    return view.totalSeconds > 0 ? Math.min(0.9, (0.9 * view.doneSeconds) / view.totalSeconds) : 0.02;
+    const from = view.voiceCount ? 0.1 : 0;
+    return view.totalSeconds > 0 ? Math.min(0.9, from + ((0.9 - from) * view.doneSeconds) / view.totalSeconds) : 0.02;
   }
   if (view.stage === "writing") {
     return 0.9 + (view.parts ? (0.08 * (view.part ?? 0)) / view.parts : 0);

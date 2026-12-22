@@ -18,6 +18,12 @@ export type UploadProgress = {
   // Writing the session into the story: whether it was started, and how
   // many of its beats are in (src/lib/session-upload/commit.ts).
   commit?: { started: boolean; written: number };
+  // Every word is written down (the audio may be gone): a job picked up
+  // again goes on from naming voices and writing the story.
+  heard?: boolean;
+  // The GM was asked once to name the voices, or chose to go on without.
+  askedNames?: boolean;
+  skipNames?: boolean;
 };
 
 export type SessionUpload = {

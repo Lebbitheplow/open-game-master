@@ -161,7 +161,7 @@ function AddSessionContent({
 
   // Earlier ones worth a word: under way, failed, or cut off mid-way.
   const earlier = uploads.filter(
-    (upload) => upload.id !== current && upload.id !== recording?.uploadId && (ACTIVE.has(upload.status) || upload.status === "failed"),
+    (upload) => upload.id !== current && upload.id !== recording?.uploadId && (ACTIVE.has(upload.status) || upload.status === "failed" || upload.status === "waiting"),
   );
   const cutOffFile = uploads.find((upload) => upload.kind === "upload" && upload.status === "receiving" && upload.received > 0) ?? null;
   const canHear = info?.canTranscribe ?? true;
