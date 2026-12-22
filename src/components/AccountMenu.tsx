@@ -183,7 +183,7 @@ export function AccountMenu({
               )}
               <span className="min-w-0">
                 <span className="gold-title block truncate font-display text-sm tracking-wide">{user.username}</span>
-                <span className="eyebrow block text-[9px] text-stone-500">{user.isAdmin ? t("Keeper of this server") : t("Adventurer")}</span>
+                <span className="eyebrow block text-(length:--text-caps) text-stone-500">{user.isAdmin ? t("Keeper of this server") : t("Adventurer")}</span>
               </span>
             </div>
             {pathname !== "/" ? (

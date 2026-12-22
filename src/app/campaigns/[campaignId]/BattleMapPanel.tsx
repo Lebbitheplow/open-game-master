@@ -130,6 +130,10 @@ const NOOP = () => {};
 // it. A finger's height on a narrow board, the old size where there is room.
 const TURN_BUTTON =
   "motion-press min-h-10 rounded-lg border border-[rgba(107,99,148,0.5)] bg-[rgba(13,11,28,0.9)] px-3 py-1.5 text-[#e9e6f4] shadow-elev-1 hover:border-[rgba(212,171,58,0.6)] hover:text-[#f9ecc8] disabled:opacity-50 @md:min-h-0";
+// End turn is the one gold button on a board: it is what a turn comes to, and
+// no card or banner beside the board repeats it (SessionView.tsx boardEndsTurn).
+const END_TURN_BUTTON =
+  "board-endturn-key motion-press theme-key theme-key-primary min-h-10 rounded-lg border px-4 py-1.5 shadow-elev-2 disabled:opacity-50";
 
 // `refId` and `name` only when the token is a mounted pair's and the one
 // the dial is working on is the mount under its rider.
@@ -171,6 +175,7 @@ export function BattleMapPanel({
   turnBudget = null,
   fieldRoll = null,
   visible = true,
+  handDock,
   meUserId = "",
   activeSheetId = "",
   multiCharacter = "off",
@@ -230,6 +235,9 @@ export function BattleMapPanel({
   fieldRoll?: { label: string } | null;
   // Whether the panel is on screen; the sky's weather rests while it is not.
   visible?: boolean;
+  // Takes the element the Hand is dealt into, right under the board: a
+  // phone's Battle tab, where the desk is on another screen (SessionView.tsx).
+  handDock?: (element: HTMLDivElement | null) => void;
 }) {
   const t = useT();
   // A face for every token: the character's plate by lineage and class (an
@@ -1783,9 +1791,9 @@ export function BattleMapPanel({
             onClick={() => void endTurn()}
             disabled={endingTurn || Boolean(turnHeld)}
             aria-busy={turnHeld ? true : undefined}
-            className={TURN_BUTTON}
+            className={END_TURN_BUTTON}
           >
-            <span className="block font-display text-[10px] font-semibold uppercase tracking-[0.16em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
+            <span className="block font-display text-xs font-semibold uppercase tracking-[0.12em]">{turnHeld ? t("Ending turn…") : t("End turn")}</span>
           </button>
           {turnHeld ? <TurnHoldNote held={turnHeld} mine className="max-w-56 rounded bg-black/60 px-2 py-1" /> : null}
         </div>
@@ -2009,6 +2017,7 @@ export function BattleMapPanel({
       ) : null}
       {orderInRow ? null : orderAboveBoard}
       {gridWith(enlarged ? null : painted)}
+      {handDock ? <div ref={handDock} className="board-hand-dock" /> : null}
       {canDirect && tool === "place" && !nativeBattlefieldActive ? (
         <PlaceTokenForm
           kind={placeKind}

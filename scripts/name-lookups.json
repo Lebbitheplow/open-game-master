@@ -9,6 +9,7 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dice/dice-sound.ts#number": [["key",1,"the Sound panel's stored volume, a number the app wrote itself"]],
     "lib/srd/target-dice-logic.ts#whole": [["key",1,"digits a regex already captured (a die's size and count in a spell's text)"]],
     "lib/srd/target-dice-logic.ts#number": [["key",2,"digits a regex already captured (a die's size and count in a spell's text)"]],
     "lib/srd/target-dice-logic.ts#partial": [["pattern",6,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],

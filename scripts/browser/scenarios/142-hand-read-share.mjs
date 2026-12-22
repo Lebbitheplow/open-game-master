@@ -6,7 +6,7 @@
 // with End turn over the board's top edge.
 //
 // On a laptop the panel and the reason said under it lie over the cards'
-// feet in the height the Hand has: the Hand is no taller than at rest, the
+// feet in the Hand's share of the board: the Hand is never taller than that, the
 // turn's plate shows above it, the panel's heading and Close stay in view
 // when its text is scrolled, the cards are in no box that scrolls, and
 // Escape closes the panel and hands the keyboard back to its card.
@@ -42,7 +42,6 @@ export default {
       await untilStill(page);
     }
     const held = heldCards().first();
-    const resting = await rect(".cine-fight-hand");
     const board = await rect(".cine-fight-board .board-view");
     const short = await page.evaluate((sel) => document.querySelector(sel)?.hasAttribute("data-hand-share") ?? false, `${root}.cine-fight-board`);
     check(short, `the board under the held card (${px(board.height)}px) is short`);
@@ -54,7 +53,10 @@ export default {
     await eventually(() => panel.count(), { label: "the read panel of the held card" });
     await untilStill(page);
     const reading = await rect(".cine-fight-hand");
-    check(reading.height <= resting.height + 4, `with a held card read the Hand is ${px(reading.height)}px, no taller than at rest (${px(resting.height)}px) on a ${px(board.height)}px board`);
+    // The cards at rest show their tops alone (useBoardCamera.ts); while one
+    // is read the Hand may take its whole share, and no more.
+    const share = await page.evaluate((sel) => parseFloat(document.querySelector(sel).style.getPropertyValue("--hand-share")), `${root}.cine-fight-board`);
+    check(reading.height <= share + 1, `with a held card read the Hand is ${px(reading.height)}px, inside its share (${px(share)}px of ${px(board.height)}px)`);
     const plate = await rect(".board-view .board-glass.rounded-lg");
     check(plate && apart(reading, plate) && plate.bottom <= reading.top, `the turn's plate shows above the Hand (${px(plate?.bottom)} over ${px(reading.top)})`);
     const sheet = await rect(".cine-fight-hand .hand-read");
@@ -85,7 +87,7 @@ export default {
       await eventually(() => panel.first().locator(".hand-full-text-body").isVisible(), { label: "the held card's full text" });
       await untilStill(page);
       const open = await rect(".cine-fight-hand");
-      check(open.height <= resting.height + 4, `with the full text open the Hand is ${px(open.height)}px, still no taller than at rest (${px(resting.height)}px)`);
+      check(open.height <= share + 1, `with the full text open the Hand is ${px(open.height)}px, still inside its share (${px(share)}px)`);
       const under = await panel.first().evaluate((node) => {
         node.scrollTo(0, node.scrollHeight);
         return node.scrollHeight - node.clientHeight;

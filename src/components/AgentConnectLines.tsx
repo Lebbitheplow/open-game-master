@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { CopyLine } from "@/components/CopyLine";
+import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { SegmentedControl, type SegmentedOption } from "@/components/ui/SegmentedControl";
 import { useT } from "@/lib/locale";
 
@@ -123,7 +124,7 @@ export function AgentConnectLines({
 
   return (
     <div className="space-y-3">
-      <div className="-mx-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 pb-1 [scrollbar-width:none]">
+      <ScrollStrip className="-mx-1 px-1 pb-1">
         <SegmentedControl
           options={PROGRAMS.map((option) => ({ ...option, label: option.value === "other" ? t("Other", { context: "agents.program.other" }) : option.label }))}
           value={program}
@@ -131,7 +132,7 @@ export function AgentConnectLines({
           label={t("Your agent program")}
           className="w-max"
         />
-      </div>
+      </ScrollStrip>
       <ol className="su-steps space-y-2 text-sm text-stone-300">
         <li>
           <span className="su-step-n">1</span>

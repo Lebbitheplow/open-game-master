@@ -112,9 +112,11 @@ export default {
         // So the hover goes to a point of this card nothing lies over.
         const spot = await card.evaluate((node) => {
           const box = node.getBoundingClientRect();
+          // On a staged board only the cards' tops show.
+          const y = node.closest(".cine-fight-hand") ? 24 : box.height / 2;
           for (let x = 4; x < box.width; x += 4) {
-            const hit = document.elementFromPoint(box.left + x, box.top + box.height / 2);
-            if (hit && node.contains(hit)) return { x, y: box.height / 2 };
+            const hit = document.elementFromPoint(box.left + x, box.top + y);
+            if (hit && node.contains(hit)) return { x, y };
           }
           return null;
         });

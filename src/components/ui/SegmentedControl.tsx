@@ -3,6 +3,7 @@
 import type { LucideIcon } from "lucide-react";
 import { useLayoutEffect, useRef, type KeyboardEvent, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { useScrollEdges } from "@/lib/use-scroll-edges";
 
 // Segmented control: a row of options where the active one wears the gold
 // foil of the primary button. Behaves as a radio group, so arrow keys move
@@ -43,6 +44,7 @@ export function SegmentedControl<T extends string>({
 }) {
   const group = useRef<HTMLDivElement | null>(null);
   const pill = useRef<HTMLSpanElement | null>(null);
+  useScrollEdges(group);
   useLayoutEffect(() => {
     const root = group.current;
     const mark = pill.current;

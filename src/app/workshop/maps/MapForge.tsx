@@ -105,7 +105,7 @@ function FactChip({ name, children, claim }: { name: string; children: ReactNode
   return (
     // Keyed by its value so the chip claims afresh when the value changes.
     <span key={claim} className="map-chip-claim flex items-baseline gap-1.5 rounded-md border border-stone-700/80 bg-stone-950/60 px-2 py-1">
-      <span className="font-display text-[8px] uppercase tracking-[0.16em] text-stone-500">{name}</span>
+      <span className="font-display text-(length:--text-caps) uppercase tracking-[0.16em] text-stone-500">{name}</span>
       <span className="font-mono text-[10px] text-amber-100">{children}</span>
     </span>
   );
@@ -222,7 +222,7 @@ export function MapForge({
           ) : null}
           {library ? (
             <label className="block space-y-1">
-              <span className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Name it")}</span>
+              <span className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">{t("Name it")}</span>
               <input
                 value={name}
                 maxLength={80}
@@ -234,7 +234,7 @@ export function MapForge({
           ) : null}
           <div className="block space-y-1">
             <span className="flex items-baseline justify-between">
-              <span className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Kind of place")}</span>
+              <span className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">{t("Kind of place")}</span>
               <span className="font-mono text-[9px] text-stone-600">{t("steers the generator")}</span>
             </span>
             <Select<string>
@@ -253,7 +253,7 @@ export function MapForge({
               settings.scene ? "border-amber-500/35 bg-amber-400/[0.06]" : "border-stone-700/60 bg-stone-950/40",
             )}
           >
-            <p className="font-display text-[9px] uppercase tracking-[0.14em] text-amber-400/80">{t("What it decided")}</p>
+            <p className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-amber-400/80">{t("What it decided")}</p>
             <div className="flex flex-wrap gap-1.5">
               <FactChip name={t("Theme")} claim={theme}>
                 {themeWord(theme, t)}
@@ -266,7 +266,7 @@ export function MapForge({
           </div>
 
           <div className="space-y-1.5">
-            <p className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Or say outright")}</p>
+            <p className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">{t("Or say outright")}</p>
             <div data-pill-group="" className="grid grid-cols-3 gap-1.5">
               {MAP_THEMES.map((option) => (
                 <button data-on={settings.theme === option ? "" : undefined}
@@ -300,7 +300,7 @@ export function MapForge({
           </div>
 
           <div className="space-y-1">
-            <p className="flex items-baseline justify-between font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">
+            <p className="flex items-baseline justify-between font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">
               {t("Size")}
               <span className="font-mono normal-case tracking-normal text-stone-400">
                 {sizeNow.width * TILE_FEET} × {sizeNow.height * TILE_FEET} ft
@@ -336,7 +336,7 @@ export function MapForge({
 
           {library ? (
             <label className="block space-y-1">
-              <span className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Painted as")}</span>
+              <span className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">{t("Painted as")}</span>
               <Select<string>
                 value={skin.id}
                 label={t("Skin")}

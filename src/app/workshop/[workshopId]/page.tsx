@@ -1,8 +1,7 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { LostPage } from "@/components/LostPage";
 import { PageSkeleton } from "@/components/PageSkeleton";
-import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, lazy, use, useCallback, useEffect, useMemo, useState } from "react";
 import { SystemCards } from "@/app/workshop/[workshopId]/SystemCards";
@@ -325,15 +324,11 @@ function WorkshopPageInner({ workshopId }: { workshopId: string }) {
 
   if (!workshop) {
     return (
-      <main className="mx-auto w-full max-w-3xl flex-1 p-6">
-        <Link
-          href="/workshop"
-          className="mb-4 inline-flex items-center gap-1.5 text-sm text-stone-500 hover:text-amber-200"
-        >
-          <ArrowLeft className="size-4" /> {t("Workshop")}
-        </Link>
-        <p className="text-stone-400">{t("That workshop does not exist, or is not yours.")}</p>
-      </main>
+      <LostPage
+        art="scrolls"
+        title={t("That workshop does not exist, or is not yours.")}
+        back={{ href: "/workshop", label: t("Workshop") }}
+      />
     );
   }
 

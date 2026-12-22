@@ -222,6 +222,8 @@ export type SidePanelRouterProps = {
   // the chat, so the panels with animation loops (the region map's pulse,
   // the board's weather) rest on this rather than on document.hidden alone.
   visible?: boolean;
+  // Where a phone's Battle tab holds the Hand, under the board (SessionView.tsx).
+  handDock?: (element: HTMLDivElement | null) => void;
   // Switches the side panel to another tab (SidePanel's rail), for a panel
   // that points somewhere else: the Party panel's way to the Setup tab.
   onOpenTab?: (tab: PanelTab) => void;
@@ -309,6 +311,7 @@ export function SidePanelRouter({
   livingVersion = 0,
   relationshipsEnabled,
   visible = true,
+  handDock,
   onOpenTab,
   adjudicates,
   canEndCampaign = false,
@@ -693,6 +696,7 @@ export function SidePanelRouter({
         refreshBattleMap={refreshBattleMap}
         chronicle={tabletopChronicle}
         visible={visible}
+        handDock={handDock}
       />
       </Suspense>
       </div>

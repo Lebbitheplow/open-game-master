@@ -125,7 +125,7 @@ export function LobbyRoomCode({
         >
           <div className="flex flex-col items-center gap-1">
             <InviteQr url={shareLinks.appUrl} />
-            <p className="eyebrow text-[9px] text-stone-500">{t("Scan to join")}</p>
+            <p className="eyebrow text-(length:--text-caps) text-stone-500">{t("Scan to join")}</p>
           </div>
           <div className="flex min-w-0 flex-1 flex-col items-center gap-3 min-[420px]:items-start">
             {showCode ? <RoomCodeSigils code={inviteCode} /> : null}

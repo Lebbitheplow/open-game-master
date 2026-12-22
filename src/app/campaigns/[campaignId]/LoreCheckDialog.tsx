@@ -194,7 +194,7 @@ export function LoreCheckDialog({
                       key={index}
                       className="panel rounded-md p-2 text-[11px] leading-4 text-stone-400"
                     >
-                      <span className="eyebrow mr-1 rounded bg-stone-800 px-1 text-[9px] text-amber-300/80">
+                      <span className="eyebrow mr-1 rounded bg-stone-800 px-1 text-(length:--text-caps) text-amber-300/80">
                         {citation.kind}
                         {citation.ref ? ` ${citation.ref}` : ""}
                       </span>

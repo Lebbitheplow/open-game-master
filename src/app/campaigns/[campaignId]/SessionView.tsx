@@ -1405,6 +1405,15 @@ export function SessionView({
   // the desk under it is the message box alone. An addon's own stage lays
   // its session out itself, and a short window keeps the Hand's rail.
   const handOnBoard = boardStaged && !sessionLayout && handRoom;
+  // On a phone the board is a tab of its own and the desk another, so a
+  // player chose a card on one screen and its target on the next. While the
+  // Battle tab is open the Hand is dealt under its board instead.
+  const handInPanel = !docked && mobileView === "panel" && panelTab === "battle" && state.battleMap?.board === "fight";
+  // Where the board and the Hand are on one screen, the board's own End turn
+  // is the one End turn: the Hand's card and the banner's button said it a
+  // second and a third time.
+  const boardEndsTurn =
+    (handOnBoard || handInPanel) && state.battleMap?.board === "fight" && Boolean(state.battleMap.turn && state.battleMap.myTokenId && state.battleMap.turn.tokenId === state.battleMap.myTokenId);
 
   // Everything a side-panel tab's content needs, shared by the side panel
   // and by any tab with a pane of its own (TabPane).
@@ -1701,7 +1710,8 @@ export function SessionView({
                     <CoordinationPanel campaignId={campaign.id} phase={state.coordination} meUserId={me.id} steersStory={steersStory} />
                   ) : null}
                   <Composer
-                    handSlot={handOnBoard ? handSlot : null}
+                    handSlot={handOnBoard || handInPanel ? handSlot : null}
+                    boardEndsTurn={boardEndsTurn}
                     sceneStamp={messages[messages.length - 1]?.id ?? ""}
                     campaignId={campaign.id}
                     genre={campaign.gameSettings?.genre ?? null}
@@ -1780,6 +1790,7 @@ export function SessionView({
                 pendingCount={pendingNoteCount}
                 chatUnread={chatUnreadTotal}
                 mobileVisible={mobileView === "panel"}
+                handDock={handInPanel ? setHandSlot : undefined}
                 storyDue={storyDue}
                 glance={questGlance}
               />
@@ -1819,7 +1830,7 @@ export function SessionView({
 
       {prep && (prepOpen || prepLeaving) ? <PrepLayer leaving={!prepOpen}>{prep.screen}</PrepLayer> : null}
 
-      <DiceOverlay rolls={state.recentRolls} enabled={dice3d} onStage={setStagedRoll} />
+      <DiceOverlay rolls={state.recentRolls} enabled={dice3d} sounds={Boolean(campaign.gameSettings?.ambienceEnabled)} onStage={setStagedRoll} />
       <SceneTitle card={state.titleCard} onShown={markTitleCardShown} />
       <RealmArrival campaignId={campaign.id} locations={state.locations} realmsVersion={state.realmsVersion} />
       <ScareFlash scare={state.scare} onDone={markScareDone} onSting={playSting} blocked={state.safetyPause !== null} />

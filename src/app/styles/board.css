@@ -342,13 +342,22 @@ html[data-effects="low"] .board-view:focus > .board-keys-strip { animation-name:
    tall the board is: a column of camera buttons taller than the board lies
    down along the bottom edge, and End turn steps up out of its way. */
 .board-corner { position: absolute; inset: 0; z-index: 10; pointer-events: none; container: board-corner / size; }
-/* The board keeps its own size whatever the reader's Text size (Settings >
-   Appearance): its squares are drawn in pixels, so what stands on it (the
-   turn's labels, the camera buttons, End turn) is drawn at the default size
-   too. Grown with the text, at 150% they outgrew a phone's board and stood
-   on one another. */
+/* What stands on the board (the turn's labels, the camera buttons, End turn)
+   follows the reader's Text size (Settings > Appearance) where the board has
+   the room. A phone's or a laptop's has not: at 150% they outgrew it and
+   stood on one another, so there they are drawn at the default size, like
+   the squares, which are pixels. */
+.board-view { --board-zoom: calc(1 / var(--ui-scale, 1)); }
+@media (min-width: 100rem) and (min-height: 56rem) {
+  .board-view { --board-zoom: 1; }
+}
+/* Large text leaves even that board less height than the camera column and
+   the turn's plate need between them, so they stop growing at 120%. */
+@media (min-width: 100rem) and (max-width: 159.99rem) and (min-height: 56rem) {
+  html[data-text-size="large"] .board-view { --board-zoom: calc(1.2 / var(--ui-scale, 1)); }
+}
 .board-view .board-turn-hud,
-.board-view .board-corner { zoom: calc(1 / var(--ui-scale, 1)); }
+.board-view .board-corner { zoom: var(--board-zoom); }
 .board-corner > * { pointer-events: auto; }
 @container board-corner (max-height: 11.5rem) {
   .board-cam { flex-direction: row-reverse; }
@@ -395,7 +404,7 @@ html[data-effects="low"] .board-view:focus > .board-keys-strip { animation-name:
   font-family: var(--font-display), Georgia, serif;
   text-transform: uppercase;
   letter-spacing: 0.14em;
-  font-size: 9px;
+  font-size: var(--text-caps);
   font-weight: 600;
   color: rgba(212, 171, 58, 0.85);
   text-shadow: 0 1px 3px rgba(4, 2, 12, 0.9);

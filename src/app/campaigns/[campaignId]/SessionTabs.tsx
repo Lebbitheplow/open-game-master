@@ -158,7 +158,7 @@ export function tabAccentClass(tab: PanelTab, active: boolean): string {
 // matches the ember accent above.
 export function tabBadgeClass(tab: PanelTab): string {
   return cn(
-    "absolute right-1.5 top-1 rounded-full bg-gradient-to-b px-1 text-[9px] font-semibold",
+    "absolute right-1.5 top-1 rounded-full bg-gradient-to-b px-1 text-(length:--text-mark) font-semibold",
     tab === "lead"
       ? "from-ember-300 to-ember-500 text-stone-950 shadow-glow-ember"
       : "from-amber-300 to-amber-500 text-amber-950 shadow-glow-gold",
@@ -252,7 +252,7 @@ export function useSessionTabs({
 // 1px sides and 0.06em tracking leave "Battle", the widest, whole on a 320px
 // phone. This is the bar's one rule for it (session.css sets none).
 const BAR_CELL = "min-w-0 shrink-0 grow basis-0 px-px";
-const BAR_LABEL = "eyebrow w-full truncate text-center text-[9px] leading-tight tracking-[0.06em]";
+const BAR_LABEL = "eyebrow w-full truncate text-center text-[min(var(--text-caps),2.9vw)] leading-tight tracking-[0.02em]";
 
 function BottomTabBarInner({
   tabs,

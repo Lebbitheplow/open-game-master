@@ -491,7 +491,7 @@ export function TabletopOrder({
             <span className="cine-order-name">
               {entry.name}
               {entry.hidden ? ` ${t("(hidden)", { context: "cine.hidden" })}` : ""}
-              {entry.reflex ? <sup className="motion-pop ml-0.5 text-[9px] text-amber-300" title={extraTurnTag(entry)?.title}>{extraTurnTag(entry)?.short}</sup> : null}
+              {entry.reflex ? <sup className="motion-pop ml-0.5 text-(length:--text-mark) text-amber-300" title={extraTurnTag(entry)?.title}>{extraTurnTag(entry)?.short}</sup> : null}
             </span>
             {typeof entry.initiative === "number" ? <span className="cine-order-init">{entry.initiative}</span> : null}
           </li>

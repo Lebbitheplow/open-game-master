@@ -114,7 +114,7 @@ export function EncounterPanel({
         embedded ? "p-3" : "p-4",
       )}
     >
-      <header className="mb-2 flex items-center justify-between">
+      <header className="mb-2 flex flex-wrap items-center justify-between gap-x-2">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-red-300">
           <Swords className="size-4" />
           {t("Combat")}
@@ -130,7 +130,7 @@ export function EncounterPanel({
             type="button"
             onClick={canEditOrder ? endFight : forceEnd}
             disabled={ending}
-            className="text-xs text-stone-500 hover:text-red-300 disabled:opacity-50 motion-press"
+            className="whitespace-nowrap text-xs text-stone-500 hover:text-red-300 disabled:opacity-50 motion-press"
             title={canEditOrder ? t("End the fight: XP and the after-the-fight card") : t("Force-end the encounter (lead only)")}
           >
             {t("End encounter")}

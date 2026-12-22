@@ -89,7 +89,7 @@ export function MapDetailsPanel({ words, knownTags, children }: { words: MapWord
       <PanelHead>{t("Details")}</PanelHead>
       {children}
       <div className="space-y-1">
-        <span className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Tags")}</span>
+        <span className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">{t("Tags")}</span>
         <input
           value={words.tagText}
           aria-label={t("Tags")}
@@ -105,7 +105,7 @@ export function MapDetailsPanel({ words, knownTags, children }: { words: MapWord
         />
       </div>
       <div className="space-y-1">
-        <span className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Notes")}</span>
+        <span className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">{t("Notes")}</span>
         <DictateField label={t("Map notes")} onTranscript={(text) => words.setNotes(appendDictation(words.words.notes, text, 4000))}>
           <textarea
             value={words.words.notes}
