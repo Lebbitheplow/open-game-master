@@ -60,6 +60,9 @@ export type WorldEntity = {
   // What the table plays with, shown beside the article and edited in the
   // record's own tool.
   table: Record<string, string | number | boolean>;
+  // A place's realm (issue 1352): "" for the home realm. Places only, so the
+  // entry can say where it lies and offer to move it (issue 1536).
+  realmId?: string;
   // The playable records the entry links to, resolved for this table
   // (src/lib/db/world-bindings.ts). Empty for an entry with no links.
   bound: BoundRecord[];
@@ -186,6 +189,7 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     out.push({
       ref, shelf: "location", id: place.id, name: place.name, tagline: "", text: place.layoutDescription, aliases: own.aliases, tags: own.tags, portrait: own.image, entry: own, createdAt: place.createdAt,
       table: { visited: place.visited, here: place.isCurrent, connections: place.connections.join(", "), ...(place.hidden ? { hidden: true } : {}) },
+      realmId: place.realmId ?? "",
     });
   }
   for (const faction of listFactions(campaignId)) {

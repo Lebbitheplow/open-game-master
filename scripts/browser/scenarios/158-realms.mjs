@@ -33,6 +33,7 @@ export default {
     };
     const browser = page.context().browser();
     const playerContext = await newContext(browser, viewport, { app: false });
+    let quayBack = null;
     try {
       await t.open(`/campaigns/${table.id}`);
       await openPanelTab(t, "map");
@@ -123,6 +124,9 @@ export default {
       // The party's place moves to the Ashlands: the card says so.
       const moved = await api.patch(`${campaign}/realms/${table.ashlands}`, { data: { movePlace: table.quay } });
       check(moved.ok(), `the quay moved to the Ashlands (${moved.status()})`);
+      // What the move changed (issue 1536: the ship stops naming the quay),
+      // for putting the table back as it was.
+      quayBack = (await moved.json()).moved ?? null;
       const card = visible(page.locator(`${root}[data-testid="realm-arrival"]`));
       await eventually(async () => /You arrive in\s*The Ashlands/.test((await card.textContent().catch(() => "")) ?? ""), { timeoutMs: 20_000, label: "the arrival card" });
       await eventually(() => playerPage.locator('[data-testid="realm-arrival"]').locator("visible=true").count(), { timeoutMs: 20_000, label: "the arrival card at the player's seat" });
@@ -137,7 +141,8 @@ export default {
       await eventually(async () => (await title.textContent()) === "The Ashlands", { label: "the map follows the party to the Ashlands" });
     } finally {
       await setTheme("dark").catch(() => {});
-      await api.patch(`${campaign}/realms/home`, { data: { movePlace: table.quay } }).catch(() => {});
+      const putBack = quayBack ? { ...(quayBack.anchor ? { anchor: quayBack.anchor } : {}), ...(quayBack.ways?.length ? { ways: quayBack.ways } : {}) } : undefined;
+      await api.patch(`${campaign}/realms/home`, { data: { movePlace: table.quay, ...(putBack ? { putBack } : {}) } }).catch(() => {});
       await api.patch(`${campaign}/realms/${table.ashlands}`, { data: { danger: 150 } }).catch(() => {});
       await playerContext.close().catch(() => {});
     }
