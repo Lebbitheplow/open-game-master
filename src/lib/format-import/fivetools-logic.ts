@@ -86,6 +86,38 @@ const KIND_WORDS: Record<string, string> = {
   magicvariant: "magic item variants",
 };
 
+// The same kinds when a file holds one of them: "1 god", not "1 gods".
+const KIND_WORD_ONE: Record<string, string> = {
+  deity: "god",
+  vehicle: "vehicle",
+  object: "object",
+  trap: "trap",
+  hazard: "hazard",
+  reward: "reward",
+  variantrule: "variant rule",
+  adventure: "adventure",
+  adventureData: "adventure text",
+  book: "book",
+  bookData: "book text",
+  condition: "condition",
+  disease: "disease",
+  status: "status",
+  language: "language",
+  psionic: "psionic",
+  cult: "cult",
+  boon: "boon",
+  deck: "card deck",
+  card: "card",
+  recipe: "recipe",
+  charoption: "character option",
+  encounter: "encounter",
+  name: "name table",
+  trapFluff: "trap note",
+  makebrewCreatureTrait: "creature trait",
+  makebrewCreatureAction: "creature action",
+  magicvariant: "magic item variant",
+};
+
 export async function readFiveTools(fileName: string, text: string, pause: Pause = nextTask): Promise<FileRead> {
   let json: unknown;
   try {
@@ -105,12 +137,10 @@ export async function readFiveTools(fileName: string, text: string, pause: Pause
   const notes: string[] = [];
   for (const [key, value] of Object.entries(root)) {
     if (!Array.isArray(value) || !value.length || PART_KINDS.has(key) || (READ_KINDS as readonly string[]).includes(key)) continue;
-    // One of a kind is said as one: "1 god", not "1 gods". Every word in
-    // KIND_WORDS is a plain plural but "statuses"; a kind with no word is the
-    // file's own key, kept as written.
-    const words = KIND_WORDS[key];
-    const one = words === "statuses" ? "status" : words?.replace(/s$/, "");
-    notes.push(`It also holds ${value.length} ${value.length === 1 ? (one ?? key) : (words ?? key)}, which the workshop does not import.`);
+    // One of a kind is said as one: "1 god", not "1 gods". A kind with no
+    // word is the file's own key, kept as written.
+    const words = (value.length === 1 ? KIND_WORD_ONE[key] : KIND_WORDS[key]) ?? key;
+    notes.push(`It also holds ${value.length} ${words}, which the workshop does not import.`);
   }
   // Lair groups, by name and source and by name alone, which the creatures
   // that point at them take into their lore.

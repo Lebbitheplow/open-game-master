@@ -4526,7 +4526,7 @@
     "lib/format-import/fivetools-logic.ts#normalizer": [["parse",1,"a 5etools file's arrays, sources and edition marks read as the file stores them; a file of one source credits every entry to it"]],
     "lib/format-import/fivetools-logic.ts#whole": [["key",3,"a 5etools file's arrays, sources and edition marks read as the file stores them; a file of one source credits every entry to it"]],
     "lib/format-import/fivetools-logic.ts#first": [["parse",2,"a 5etools file's arrays, sources and edition marks read as the file stores them; a file of one source credits every entry to it"]],
-    "lib/format-import/fivetools-logic.ts#keyed": [["key",1,"a 5etools file's arrays, sources and edition marks read as the file stores them; a file of one source credits every entry to it"]],
+    "lib/format-import/fivetools-logic.ts#keyed": [["key",2,"a 5etools file's arrays, sources and edition marks read as the file stores them; a file of one source credits every entry to it"]],
     "lib/format-import/improved-initiative-logic.ts#partial": [["parse",5,"an Improved Initiative export's fields read into the PDF reader's block; names no record"]],
     "lib/format-import/improved-initiative-logic.ts#keyed": [["key",2,"an Improved Initiative export's fields read into the PDF reader's block; names no record"]],
     "lib/format-import/improved-initiative-logic.ts#first": [["parse",1,"an Improved Initiative export's fields read into the PDF reader's block; names no record"]],
