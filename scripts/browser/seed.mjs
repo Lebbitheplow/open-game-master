@@ -4181,9 +4181,12 @@ const transcriptTables = {};
 // reached, an archive only rumoured, a party fact and a GM secret, lore that
 // [[links]] the fence, and a bond. The lead steers this AI-run table; the
 // player reads the codex as a player. One per viewport, since the scenario
-// renames the fence.
+// renames the fence. Pictures are on, so the lead is offered Paint on an
+// entry with no picture, and session 1 has a recap naming the fence, so the
+// rename's preview lists it under Recaps.
 const codexTables = {};
 {
+  const codexRecaps = await import("../../src/lib/db/session-recaps.ts");
   const npcs = await import("../../src/lib/db/npcs.ts");
   const bonds = await import("../../src/lib/db/relationships.ts");
   const places = await import("../../src/lib/db/locations.ts");
@@ -4229,6 +4232,18 @@ const codexTables = {};
       .run(crypto.randomUUID(), table.id, "The Lantern Coast", "Smugglers' coves line the coast. [[Marla Venn]] knows most of them.", new Date().toISOString(), new Date().toISOString());
     const bond = bonds.ensureRelationship({ campaignId: table.id, characterId: tamsin.id, characterName: tamsin.name, subjectKind: "npc", subjectName: "Marla Venn" });
     bonds.patchRelationship(bond.id, { approval: 30 });
+    campaigns.updateStorySettings(table.id, { imageGenerationEnabled: true });
+    codexRecaps.upsertRecapJob({ campaignId: table.id, number: 1, fromSeq: 1, toSeq: 2, startedAt: "", endedAt: new Date().toISOString(), boot: "seed" });
+    codexRecaps.saveRecapText(table.id, 1, {
+      party: {
+        leftOff: "Marla Venn slid a sealed letter across the table at the Gilded Goose, and nobody has opened it yet.",
+        inShort: ["You sheltered from the rain at the Gilded Goose.", "Marla Venn found you before you found her."],
+        story: ["Rain drove you into the Gilded Goose, where Marla Venn was waiting with a letter."],
+      },
+      gm: { secrets: ["Marla Venn reports to the Hooded Factor."], arcs: [], quests: [] },
+      source: "record",
+      attendees: [],
+    });
     codexTables[viewport] = { id: table.id, title: `The Lantern Coast (${viewport})`, marla: marla.id, inn: inn.id };
   }
 }
