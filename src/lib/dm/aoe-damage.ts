@@ -10,6 +10,7 @@ import { echoAreaSave } from "@/lib/dm/mt-fb-echo";
 import { beguilingBroken } from "@/lib/dm/mt-fb-arrow-riders";
 import { magicImmunityNote } from "@/lib/dm/monster-traits";
 import { abilityAreaShape, areaProblem, spellAreaShape } from "@/lib/dm/aoe-shape";
+import { aimAtHero, aimsAtNamed } from "@/lib/dm/enemy-found";
 import { spellFactsFor } from "@/lib/content";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { elementalAdeptApplies, flamesOfPhlegethosApplies, floorDamageDice, rerollOnesDice } from "@/lib/srd/feat-combat";
@@ -505,6 +506,21 @@ export function handleAoeDamage(
     // One breath, one cone: everyone caught fits one placement of the shape
     // the block prints (src/lib/dm/aoe-shape.ts).
     const area = args.enemyAbility ? abilityAreaShape(prepared.enemy.stats, args.enemyAbility) : args.spell ? spellAreaShape(args.spell, spellAuthorsFor(campaign)) : null;
+    // With no area on its block it names its targets, the same act as
+    // cast_at_player by another door: not at a hero the caster's side has
+    // not found (issue 1501, enemy-found.ts). A block that lists nothing
+    // keeps the caller's own area, and an area catches whoever stands in it.
+    if (!area && prepared.fromBlock && aimsAtNamed(campaign, prepared.enemy, { ability: args.spell ? undefined : prepared.name, spell: args.spell })) {
+      for (const sheet of pcTargets) {
+        const aim = aimAtHero(campaign, turn, encounter, prepared.enemy, sheet);
+        if (aim && "refused" in aim) {
+          return aim.refused;
+        }
+        if (aim) {
+          corrections.push(aim.sighted);
+        }
+      }
+    }
     if (area) {
       const problem = areaProblem({
         encounterId: encounter.id,

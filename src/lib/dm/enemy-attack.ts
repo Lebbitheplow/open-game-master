@@ -50,6 +50,7 @@ import { enemyStrikesBody } from "@/lib/dm/spirit-projection";
 import { hasteActionOpen, slowedOut } from "@/lib/dm/enemy-actions";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
 import { brokenRefusal } from "@/lib/dm/morale";
+import { aimAtHero } from "@/lib/dm/enemy-found";
 import { enemyTurnEntry, rangedBackstop, recordEnemyTurn, routineAttacksLeft } from "@/lib/dm/enemy-turn-logic";
 import { attackHold, spellAttackHold } from "@/lib/dm/spell-planes";
 import { reachThroughProblem } from "@/lib/dm/zone-rules";
@@ -372,10 +373,21 @@ export function handleEnemyAttack(
       sheetsById,
     });
   }
-  const target = getSheetById(aimed.id);
-  if (!target) {
+  const aimedSheet = getSheetById(aimed.id);
+  if (!aimedSheet) {
     return unknownSheetRef("targetCharacterId", args.targetCharacterId, sheets);
   }
+  // A hero its side has not found is no target (issue 1501, enemy-found.ts):
+  // asked before anything is walked, rolled or spent, Sanctuary's save
+  // included, and of the mount or pet in that hero's square too. Not of
+  // Confusion's lash-out: its d10 picked that creature, not the storyteller.
+  const aim = engine.anySide || lash ? null : aimAtHero(campaign, turn, encounter, found, aimedSheet);
+  if (aim && "refused" in aim) {
+    return aim.refused;
+  }
+  // Read again: the creature's clear view may just have ended their hiding,
+  // and the swing must not roll at the disadvantage a hidden target gives.
+  const target = aim ? (getSheetById(aimed.id) ?? aimedSheet) : aimedSheet;
   // Refused before anything is spent: no mount, or one with no numbers.
   const unmounted = args.targetMount ? mountTargetProblem(campaign.id, target) : null;
   if (unmounted) {
@@ -570,7 +582,7 @@ export function handleEnemyAttack(
   // A spell a character left on the creature (Bane's d4 off, Bless's d4 on)
   // counts on every swing, as it would on a character's attack.
   let riders = conditionRollRiders(standing.conditions, "attack");
-  const notes: string[] = riderTakes ? [riderTakes] : [];
+  const notes: string[] = [...(aim && "sighted" in aim ? [aim.sighted] : []), ...(riderTakes ? [riderTakes] : [])];
   if (stood) {
     notes.push(`${enemy.displayName} stands up (half its speed)`);
   }

@@ -59,6 +59,8 @@ import { itemSpeeds } from "@/lib/srd/magic-items";
 import { drawingsFor, labelsFor } from "@/lib/battlemap/scene";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { projectIntents } from "@/lib/dm/intent";
+import { findingFor } from "@/lib/dm/enemy-found";
+import { isHiding } from "@/lib/dm/enemy-found-logic";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
 import { enemyActedThisRound } from "@/lib/dm/can-act";
 import { namesLookup } from "@/lib/battlemap/condition-notes";
@@ -246,6 +248,16 @@ export function pcMoveBudget(
     : fullTiles;
   // Carried on an independent mount, no square is theirs to walk to.
   return { speed, tiles: carried ? 0 : Math.max(0, tiles), fullTiles };
+}
+
+// Whether the enemies' side has not found this hero. Read only for a hero
+// holding the hidden condition, so a board where nobody hides pays nothing.
+function unfoundByFoes(campaignId: string, encounter: Encounter, sheet: CharacterSheet | undefined): boolean {
+  if (!sheet || !isHiding(sheet.conditions)) {
+    return false;
+  }
+  const campaign = getCampaignById(campaignId);
+  return campaign ? findingFor(campaign, encounter, "foe", sheet).state === "unfound" : false;
 }
 
 // The squares an enemy's next walk allows, for the board's guess at what it
@@ -680,7 +692,10 @@ export function buildPlayerMapView(
             refId: token.refId,
             x: token.x,
             y: token.y,
-            hidden: token.hidden,
+            // A hero the enemies have not found is nobody's likely mark
+            // (issue 1501, src/lib/dm/enemy-found.ts): the engine would not
+            // aim there, and the badge must not say it will.
+            hidden: token.hidden || unfoundByFoes(campaignId, encounter, sheetsById.get(token.refId)),
             down: (sheetsById.get(token.refId)?.currentHp ?? 1) <= 0,
           })),
         shownTokenIds: shownIds,
