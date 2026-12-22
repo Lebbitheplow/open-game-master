@@ -15,7 +15,7 @@ const { castRefusalLine } = await import("../src/lib/battlemap/cast-refusal-word
 const { enemyRefusalLine } = await import("../src/lib/battlemap/enemy-refusal-words.ts");
 const { addToHand, HAND_SEATS } = await import("../src/lib/battlemap/hand-layout.ts");
 const { costGate, failedSaveGate } = await import("../src/lib/battlemap/hand-core.ts");
-const { FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
+const { deriveHand, FRESH_TURN } = await import("../src/lib/battlemap/hand.ts");
 const { spellTargetWords } = await import("../src/lib/battlemap/spell-glyph-logic.ts");
 const { mrCardGate } = await import("../src/lib/battlemap/mt-mr-hand.ts");
 const { ringBarrier } = await import("../src/lib/srd/spell-storing.ts");
@@ -47,6 +47,10 @@ function expected(locale, key, vars = {}) {
   assert.ok(line, `${locale} carries "${key}"`);
   return line.replace(/\{(\w+)\}/g, (_, name) => String(vars[name]));
 }
+
+// A whole fighter's sheet, and the same one wearing a ring that holds a spell.
+const hero = { id: "s1", name: "Mira", equipment: [], conditions: [], feats: [], attacks: [], saves: [], skills: [], spells: [], acOverride: true, ac: 12, initiative: 0, speed: 30, race: "", subclass: "", classes: [{ id: "fighter", class: "fighter", name: "fighter", level: 5, subclass: "" }], features: [], maxHp: 40, currentHp: 40, proficiencies: { saves: [], skills: [], weapons: [], armor: [], tools: [] }, class: "fighter", level: 5, abilities: { str: 16, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }, resources: {}, spellcasting: null };
+const ringHolder = { ...hero, equipment: [{ name: "Ring of Spell Storing", qty: 1, equipped: true, attuned: true, storedSpells: [{ spell: "Hold Person", level: 2, saveDc: 15, attackBonus: 7, abilityMod: 4, by: "Mage" }] }] };
 
 let passed = 0;
 function test(name, fn) {
@@ -126,11 +130,25 @@ test("a cost names what it pays for in the reader's words, and the engine still 
   assert.ok(english, "the spent action shuts the card");
 });
 
+test("a hasted hero's Dash, Disengage and Hide stay open in every language once the action is spent", () => {
+  // SRD 5.1, Haste: the extra action takes the Attack (one weapon attack only),
+  // Dash, Disengage, Hide, or Use an Object action.
+  const spent = { ...FRESH_TURN, myTurn: true, actionUsed: true };
+  const card = (turn, id, locale) => deriveHand(hero, turn, {}, tFor(locale), locale).find((entry) => entry.id === `basic:${id}`);
+  for (const locale of ["en", ...LOCALES]) {
+    for (const id of ["dash", "disengage", "hide"]) {
+      assert.equal(card({ ...spent, extraActions: 1 }, id, locale).disabled, null, `${locale} ${id}`);
+      assert.ok(card(spent, id, locale).disabled, `${locale} ${id} is shut with no Haste`);
+    }
+    const dodge = card({ ...spent, extraActions: 1 }, "dodge", locale).disabled;
+    assert.ok(dodge.includes(translate(locale, "Dodge")), `${locale}: Haste does not pay for a Dodge, and the reason names it as the reader does: ${dodge}`);
+  }
+});
+
 test("a spell cast from a ring is a card in the reader's language", () => {
-  const holder = { ...sheet, saves: [], skills: [], spells: [], acOverride: true, ac: 12, initiative: 0, speed: 30, race: "", subclass: "", classes: [{ id: "fighter", class: "fighter", name: "fighter", level: 5, subclass: "" }], features: [], maxHp: 40, currentHp: 40, proficiencies: { saves: [], skills: [], weapons: [], armor: [], tools: [] }, class: "fighter", level: 5, abilities: { str: 16, dex: 10, con: 10, int: 10, wis: 10, cha: 10 }, resources: {}, spellcasting: null, equipment: [{ name: "Ring of Spell Storing", qty: 1, equipped: true, attuned: true, storedSpells: [{ spell: "Hold Person", level: 2, saveDc: 15, attackBonus: 7, abilityMod: 4, by: "Mage" }] }] };
   const spells = { "hold person": { level: 2, school: "", castingTime: "1 action", range: "60 feet", desc: "", higherLevel: "", concentration: true } };
   for (const locale of LOCALES) {
-    const [card] = ringSpellCards(holder, { ...FRESH_TURN, myTurn: true }, combatRiders(holder), { spells }, tFor(locale), locale);
+    const [card] = ringSpellCards(ringHolder, { ...FRESH_TURN, myTurn: true }, combatRiders(ringHolder), { spells }, tFor(locale), locale);
     assert.equal(card.fromItem.note, expected(locale, "Holds {count}", { count: 1 }));
     assert.equal(card.targetWords, expected(locale, "1 creature"));
   }
