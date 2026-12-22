@@ -9,6 +9,8 @@
     "authoring": "the workshop's and WorldForge's authoring tools, which read what an author writes as they go"
   },
   "sites": {
+    "lib/dm/faction-tools.ts#whole": [["identity", 1, "a place by its whole name (getLocationByName, textKey), a faction by its whole name (findFactionByName) and a character by id or whole name (resolveSheetRef); a miss is refused with the names there are"]],
+    "lib/world/place-credit-logic.ts#partial": [["key", 1, "the fixed place states and faction ids, compared and kept in sets as stored"]],
     "lib/world/place-state-logic.ts#keyed": [["parse", 1, "a state word from an arc's JSON or a form read into one of six fixed states (held, besieged...) through textKey; an unknown word is no state"]],
     "lib/world/place-state-logic.ts#whole-single": [["identity", 1, "the faction a place is held by, by its whole name (textKey on both sides) when no id was kept"]],
     "lib/world/place-state-logic.ts#whole": [["identity", 2, "the places a GAME STATE line is written for: the current place, its bigger place and its routes, each found among the places with a state by its whole name (textKey)"]],

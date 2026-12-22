@@ -28,6 +28,9 @@ type ToolDef = {
 
 export const FACTION_TOOL_NAMES = ["adjust_reputation", "faction_note"] as const;
 
+// What the storyteller may call a place's return to peace.
+const PLACE_NORMAL = "normal";
+
 export const factionTools: ToolDef[] = [
   {
     type: "function",
@@ -52,49 +55,47 @@ export const factionTools: ToolDef[] = [
     type: "function",
     function: {
       name: "faction_note",
-      description: "Record something established about a faction (a move they made, a place they hold) as a world fact the table keeps.",
+      description: "Record a fact about a faction, or a place's new state (place, state, by).",
       parameters: {
         type: "object",
         additionalProperties: false,
         properties: {
-          faction: { type: "string", description: "The faction's name or id from GAME STATE." },
-          note: { type: "string", description: "The fact, in one line." },
-          secret: { type: "boolean", description: "True when only the GM should know it yet." },
+          faction: { type: "string", description: "Its name; for a place, its holder or attacker." },
+          note: { type: "string", description: "The fact or why." },
+          secret: { type: "boolean", description: "GM-only." },
+          place: { type: "string" },
+          state: { type: "string", enum: [...PLACE_STATES, PLACE_NORMAL] },
+          by: { type: "string", enum: ["party", "world"] },
         },
-        required: ["faction", "note"],
+        required: ["note"],
       },
     },
   },
 ];
 
-// What the storyteller may call a place's return to peace.
-export const PLACE_NORMAL = "normal";
-
-// faction_note as a table where places can change is offered it: the same
-// note, and with place and state what has become of a place and who did it
+// faction_note as a table where no place's state can matter is offered it:
+// the note alone, as it was. Where one can, the tool above carries place,
+// state and by as well: what has become of a place and who did it
 // (src/lib/world/place-changes.ts). A new tool would have cost the 48K window
 // more than it had (scripts/test-enforce-sweep-modelio-schema.mjs), and a
 // place a faction holds was this tool's own example of a note. The standing
 // tool's two sentences the factions block already says on every such table
 // (faction-logic.ts FACTION_RULE: the ladder's ends, and to call it before
 // narrating) are left off there to pay for the fields.
-const PLACE_NOTE: ToolDef = {
+const PLAIN_NOTE: ToolDef = {
   type: "function",
   function: {
     name: "faction_note",
-    description: "Record a fact about a faction, or a place's new state (place, state, by).",
+    description: "Record something established about a faction (a move they made, a place they hold) as a world fact the table keeps.",
     parameters: {
       type: "object",
       additionalProperties: false,
       properties: {
-        faction: { type: "string", description: "Its name; for a place, its holder or attacker." },
-        note: { type: "string", description: "The fact or why." },
-        secret: { type: "boolean", description: "GM-only." },
-        place: { type: "string" },
-        state: { type: "string", enum: [...PLACE_STATES, PLACE_NORMAL] },
-        by: { type: "string", enum: ["party", "world"] },
+        faction: { type: "string", description: "The faction's name or id from GAME STATE." },
+        note: { type: "string", description: "The fact, in one line." },
+        secret: { type: "boolean", description: "True when only the GM should know it yet." },
       },
-      required: ["note"],
+      required: ["faction", "note"],
     },
   },
 };
@@ -114,12 +115,11 @@ export function factionToolsFor(campaignId: string): ToolDef[] {
   const god = listFactions(campaignId).some((faction) => faction.kind === "deity");
   const places = placesCanChange(campaignId);
   return factionTools.map((tool) => {
-    if (tool.function.name === "faction_note") return places ? PLACE_NOTE : tool;
+    if (tool.function.name === "faction_note") return places ? tool : PLAIN_NOTE;
     const parameters = tool.function.parameters as { properties: Record<string, unknown> };
     const offered = god ? parameters.properties : Object.fromEntries(Object.entries(parameters.properties).filter(([key]) => key !== "character"));
     const properties = places ? { ...offered, faction: { type: "string", description: "Its name or id from GAME STATE." } } : offered;
     const description = places ? tool.function.description.replace(" The server clamps it to -5..5. Call it before narrating their reaction.", "") : tool.function.description;
-    if (description === tool.function.description && places) throw new Error("adjust_reputation's description changed: the sentences the place fields are paid with are gone");
     return { ...tool, function: { ...tool.function, description, parameters: { ...tool.function.parameters, properties } } };
   });
 }

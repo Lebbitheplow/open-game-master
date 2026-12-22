@@ -140,6 +140,16 @@ await test("where a place's state can matter, faction_note carries place, state 
   assert.deepEqual(note.function.parameters.required, ["note"]);
 });
 
+await test("an agent program running the story over MCP is handed the same place fields", async () => {
+  const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+  const { toMcpTools } = await import("../src/lib/harness/render.ts");
+  for (const lean of [true, false]) {
+    const note = toMcpTools(dmTurnToolCatalogue(world.campaign(), false, lean)).find((tool) => tool.name === "faction_note");
+    assert.deepEqual(note.inputSchema.properties.state.enum, ["held", "besieged", "razed", "ruined", "plagued", "abandoned", "normal"], `lean ${lean}`);
+    assert.deepEqual(note.inputSchema.properties.by.enum, ["party", "world"]);
+  }
+});
+
 const placeRoute = await world.route("campaigns/[campaignId]/places/[locationId]");
 const placesRoute = await world.route("campaigns/[campaignId]/places");
 const newsRoute = await world.route("campaigns/[campaignId]/news");

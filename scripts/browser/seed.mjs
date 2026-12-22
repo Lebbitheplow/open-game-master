@@ -1462,7 +1462,8 @@ const livingWorld = {};
     setLocationLinks(millbrook.id, { ambience: { bed: "town", music: "" } });
     const fairhaven = insertKnownLocation({ campaignId: table.id, name: "Fairhaven", connections: ["Millbrook"] });
     setLocationLinks(fairhaven.id, { ambience: { bed: "town", music: "" } });
-    const ironHand = insertFaction(table.id, { name: "The Iron Hand", goal: "Take the river valley" });
+    // A rank of grievance, so the party's doing lands one (who did it).
+    const ironHand = insertFaction(table.id, { name: "The Iron Hand", goal: "Take the river valley", power: 3, ranks: [{ id: "wanted", at: -2, name: "Wanted" }] });
     livingWorld[viewport] = { id: table.id, millbrook: millbrook.id, fairhaven: fairhaven.id, ironHand: ironHand.id };
   }
 }

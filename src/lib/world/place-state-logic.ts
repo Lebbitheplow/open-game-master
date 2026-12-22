@@ -275,7 +275,7 @@ export function placeCauseWords(cause: PlaceCause | null | undefined): string {
   if (cause.kind === "party") return "the party";
   if (cause.kind === "faction") return cause.name;
   const names = cause.names.filter(Boolean);
-  return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0] ?? "the party";
+  return names.length ? new Intl.ListFormat("en", { style: "long", type: "conjunction" }).format(names) : "the party";
 }
 
 // Marks the current state and every history entry as heard.
