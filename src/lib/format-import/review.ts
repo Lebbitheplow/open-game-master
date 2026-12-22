@@ -108,7 +108,7 @@ function freeOfPublished(kind: string, name: string, notes: string[]): string {
   return renamed;
 }
 
-function homebrewReview(entry: ForeignEntry, kind: Exclude<HomebrewKind, "monster" | "hazard">, data: Record<string, unknown>, notes: string[], summary: string, found?: string): EntryReview {
+function homebrewReview(entry: ForeignEntry, kind: NonNullable<EntryReview["homebrew"]>["kind"], data: Record<string, unknown>, notes: string[], summary: string, found?: string): EntryReview {
   const name = freeOfPublished(kind, entry.name.slice(0, 80), notes);
   // The books' own name, found in SRD 5.1 or by the published names a save
   // refuses: a 2024 printing of it is the books' entry again.
