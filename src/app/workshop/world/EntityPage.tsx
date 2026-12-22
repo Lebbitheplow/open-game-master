@@ -49,13 +49,19 @@ const TABLE_WORDS: Record<string, string> = {
   connections: "Roads to",
   power: "Power",
   goal: "Goal",
+  // A god the characters can worship, and the ranks a faction or a god
+  // keeps: both are edited in Factions.
+  god: "A god",
+  ranks: "Ranks",
+  // A place the GM keeps off the players' map until they reach it.
+  hidden: "Hidden until reached",
   category: "Lore shelf",
   visibility: "Read by",
   pinned: "Pinned: included in every GM turn",
 };
 
 function tableValue(key: string, value: string | number | boolean, t: (k: string) => string): string {
-  if (typeof value === "boolean") return value ? t("yes") : "";
+  if (typeof value === "boolean") return value ? (key === "god" || key === "hidden" ? " " : t("yes")) : "";
   if (key === "visibility") return value === "dm" ? t("the GM only") : t("the party");
   return String(value);
 }

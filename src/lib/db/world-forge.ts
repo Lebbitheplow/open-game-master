@@ -263,7 +263,16 @@ export function worldEntities(campaignId: string, doc: WorldDoc = getWorldDoc(ca
     const own = entry(ref);
     out.push({
       ref, shelf: "faction", id: faction.id, name: faction.name, tagline: faction.blurb, text: "", aliases: own.aliases, tags: faction.tags, portrait: faction.portraitPath, entry: own, createdAt: faction.createdAt,
-      table: { attitude: faction.attitude, power: faction.power, goal: faction.goal },
+      // A god (a faction of kind "deity", src/lib/dm/faction-ranks-logic.ts)
+      // and the ranks either keeps are edited in Factions; the entry says
+      // they are there, so the world's own page of a god reads as one.
+      table: {
+        attitude: faction.attitude,
+        power: faction.power,
+        goal: faction.goal,
+        ...(faction.kind === "deity" ? { god: true } : {}),
+        ...(faction.ranks.length ? { ranks: faction.ranks.map((rank) => rank.name).join(", ") } : {}),
+      },
     });
   }
   for (const lore of listLoreEntries(campaignId)) {

@@ -146,4 +146,16 @@ await test("a clue on a secret travels with its workshop in a bundle", async () 
   assert.deepEqual(listStoryClues(arrived).map((clue) => clue.revelationId), ["sec_codes"], "and its clue still points at it");
 });
 
+await test("a god made in Factions reads as a god, with its ranks, on its WorldForge entry", async () => {
+  const { insertFaction } = await import("../src/lib/db/factions.ts");
+  const god = insertFaction(id, { name: "The Drowned Queen", blurb: "She keeps what the sea takes.", kind: "deity", ranks: [{ id: "r1", at: 2, name: "Tide-sworn" }, { id: "r2", at: 4, name: "Voice of the Deep" }] });
+  const guild = insertFaction(id, { name: "The Chandlers", blurb: "Rope and tallow." });
+  const entities = worldView(id).entities;
+  const table = (factionId) => entities.find((entity) => entity.ref === `faction:${factionId}`).table;
+  assert.equal(table(god.id).god, true);
+  assert.equal(table(god.id).ranks, "Tide-sworn, Voice of the Deep");
+  assert.equal("god" in table(guild.id), false, "a faction is not a god");
+  assert.equal("ranks" in table(guild.id), false);
+});
+
 await finish();
