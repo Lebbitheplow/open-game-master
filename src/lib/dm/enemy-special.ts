@@ -349,7 +349,7 @@ export function playStandInSpecial(
     }
   }
   const lines: string[] = [];
-  const use = (ability: string) =>
+  const play = (ability: string) =>
     handleAoeDamage(
       campaign,
       turn,
@@ -374,7 +374,7 @@ export function playStandInSpecial(
       rows: Array.isArray(result.results) ? (result.results as SaveRow[]) : [],
       ...(walked ? { movedTo: walked } : {}),
     });
-  const result = use(chosen.ability.name);
+  const result = play(chosen.ability.name);
   if (result.error) {
     return null;
   }
@@ -384,7 +384,7 @@ export function playStandInSpecial(
   const key = abilityKey(chosen.ability.name);
   const second = (enemy.stats.specials ?? []).find((entry) => entry.partOf && abilityKey(entry.partOf) === key);
   if (second && getActiveEncounter(campaign.id)) {
-    const more = use(second.name);
+    const more = play(second.name);
     if (!more.error) {
       lines.push(said(second, more));
     }

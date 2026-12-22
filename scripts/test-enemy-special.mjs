@@ -61,6 +61,9 @@ test("The area is the one the block's words give: the line's own, its part of a 
   // A workshop block's special carries numbers and no words.
   assert.deepEqual(specialArea({ size: "Large", traits: [] }, { ...breath, name: "Cinder Breath" }), { shape: "cone", feet: 30, self: true });
   assert.deepEqual([undefined, "Small", "Medium", "Large", "Huge", "Gargantuan"].map((size) => breathConeFor(size).feet), [15, 15, 15, 30, 60, 90]);
+  // Half on a save is what makes it a blast, whatever it is called.
+  assert.deepEqual(specialArea({ size: "Huge", traits: [] }, { ...breath, name: "Souffle de cendres" }), { shape: "cone", feet: 60, self: true });
+  assert.equal(specialArea({ size: "Huge", traits: [] }, { name: "Venom Breath", recharge: 5, save: "con", dc: 13, damage: "4d6", damageType: "poison" }), null);
   const gaze = { name: "Hex Gaze", recharge: 6, save: "wis", dc: 12, condition: "frightened" };
   assert.equal(specialArea({ traits: [] }, gaze), null);
   assert.equal(specialReachFeet({ traits: [] }, gaze), 30);

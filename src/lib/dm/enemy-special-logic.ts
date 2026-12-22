@@ -79,9 +79,8 @@ export function printedTextOf(stats: Block, ability: MonsterAbility): string | n
 // "Each creature within 30 feet of it", "All other creatures within 30 feet
 // of her": a burst around the creature that the text gives no shape word.
 const AROUND = /\b(?:each|every|all|any)(?: other)? creatures?\b[^.]{0,60}?\bwithin (\d+) feet of (?:it|him|her|them|the \w+)\b/i;
-const BREATH = /\b(?:breath|breathes?|exhales?)\b/i;
 
-// A breath whose block gives no area is laid as the cone the SRD's dragons
+// A blast whose block gives no area is laid as the cone the SRD's dragons
 // breathe at that size: 15 feet for a wyrmling (Medium), 30 for a young
 // dragon (Large), 60 for an adult (Huge), 90 for an ancient (Gargantuan). A
 // workshop block's special carries its numbers and no words, so without this
@@ -93,8 +92,12 @@ export function breathConeFor(size: string | undefined): AreaShape {
 
 // The area a special fills, beyond what its own line's shape words give the
 // engine's check (aoe-shape.ts abilityAreaShape): the words of its part of a
-// shared entry, a burst the text counts in feet, and a breath's cone by size.
-// Null for a special aimed at one creature.
+// shared entry, a burst the text counts in feet, and for one whose block
+// gives no area, a cone by size when its damage is halved on a save. Half on
+// a save is the mark of a blast in the SRD's blocks (every breath weapon),
+// where an action aimed at one creature is all or nothing; it is read from
+// the special's own fields, so a block written in any language is aimed the
+// same. Null for a special aimed at one creature.
 export function specialArea(stats: Block, ability: MonsterAbility): AreaShape | null {
   const text = printedTextOf(stats, ability);
   const worded = text ? areaShapeFromText(text) : null;
@@ -105,7 +108,7 @@ export function specialArea(stats: Block, ability: MonsterAbility): AreaShape | 
   if (around) {
     return { shape: "sphere", feet: Number(around[1]), self: true };
   }
-  return BREATH.test(`${ability.name} ${text ?? ""}`) ? breathConeFor(stats.size) : null;
+  return ability.damage && ability.halfOnSave ? breathConeFor(stats.size) : null;
 }
 
 // How far a special aimed at one creature reaches: the feet its text prints
