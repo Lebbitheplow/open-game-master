@@ -1799,7 +1799,18 @@ export function SessionView({
       />
       {mayAddSession ? <AddSessionHost campaignId={campaign.id} /> : null}
       {mayAddSession ? <AddSessionLink /> : null}
-      {hostOffers(capabilities, "sessionRecaps") ? <SessionRecapHost campaignId={campaign.id} steersStory={steersStory} /> : null}
+      {hostOffers(capabilities, "sessionRecaps") ? (
+        <SessionRecapHost
+          campaignId={campaign.id}
+          steersStory={steersStory}
+          onOpenDiscordSettings={() => {
+            selectPanelView("settings");
+            // The row appears once the settings have asked the server about
+            // the channel, which can take longer than another row's 2 s.
+            revealSettingsRow("discord", 160);
+          }}
+        />
+      ) : null}
       <SafetyPause campaignId={campaign.id} paused={state.safetyPause !== null} steersStory={steersStory} />
       <HandoutStage
         campaignId={campaign.id}

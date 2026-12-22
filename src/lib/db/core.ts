@@ -784,6 +784,27 @@ function ensureSchema(db: SqliteDatabase) {
     );
     CREATE INDEX IF NOT EXISTS idx_session_recap_seats_user ON session_recap_seats (user_id, read_at);
 
+    -- A session's recap in the campaign's Discord channel
+    -- (src/lib/discord/recap-post.ts): where its post stands (review,
+    -- queued, posted, failed, skipped), the message to edit when the recap
+    -- changes and the webhook it was posted through, the recap's version it
+    -- carries (recap_at, its updated_at then), and when to try again after
+    -- Discord asked to wait. Never the webhook's address.
+    CREATE TABLE IF NOT EXISTS session_discord_posts (
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      number INTEGER NOT NULL,
+      state TEXT NOT NULL,
+      message_id TEXT NOT NULL DEFAULT '',
+      webhook_id TEXT NOT NULL DEFAULT '',
+      posted_at TEXT,
+      recap_at TEXT NOT NULL DEFAULT '',
+      attempts INTEGER NOT NULL DEFAULT 0,
+      retry_at TEXT,
+      error TEXT NOT NULL DEFAULT '',
+      updated_at TEXT NOT NULL,
+      PRIMARY KEY (campaign_id, number)
+    );
+
     CREATE TABLE IF NOT EXISTS battle_tokens (
       id TEXT PRIMARY KEY,
       map_id TEXT NOT NULL REFERENCES battle_maps(id) ON DELETE CASCADE,

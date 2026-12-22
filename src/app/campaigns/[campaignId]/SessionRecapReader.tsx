@@ -11,6 +11,7 @@ import { replaceAddress } from "@/lib/navigation";
 import { sessionLength } from "@/lib/dm/session-recap-logic";
 import { splitByLinks, type RecapLink } from "@/lib/dm/session-recap-links-logic";
 import { textKey } from "@/lib/language/text-logic";
+import { DiscordRecapPost } from "./DiscordRecapPost";
 import { KitButton, panelField } from "./PanelKit";
 import { OPEN_RECAP_EVENT, RECAPS_CHANGED_EVENT, markRecapRead, recapAction, sessionDate, type RecapView } from "./session-recaps-client";
 
@@ -21,7 +22,16 @@ import { OPEN_RECAP_EVENT, RECAPS_CHANGED_EVENT, markRecapRead, recapAction, ses
 // in full; whoever steers the story also reads the GM's track and each
 // player's own recap, and can edit, write again or delete.
 
-export function SessionRecapHost({ campaignId, steersStory }: { campaignId: string; steersStory: boolean }) {
+export function SessionRecapHost({
+  campaignId,
+  steersStory,
+  onOpenDiscordSettings,
+}: {
+  campaignId: string;
+  steersStory: boolean;
+  // Opens the campaign's settings at its Discord row (the recap's post box).
+  onOpenDiscordSettings?: () => void;
+}) {
   const query = useSearchParams();
   const asked = Number(query.get("recap"));
   const [open, setOpen] = useState<number | null>(null);
@@ -49,10 +59,28 @@ export function SessionRecapHost({ campaignId, steersStory }: { campaignId: stri
     }
   }, []);
   if (open === null) return null;
-  return <SessionRecapReader key={open} campaignId={campaignId} number={open} steersStory={steersStory} onClose={close} />;
+  const openDiscordSettings = onOpenDiscordSettings
+    ? () => {
+        close();
+        onOpenDiscordSettings();
+      }
+    : undefined;
+  return <SessionRecapReader key={open} campaignId={campaignId} number={open} steersStory={steersStory} onClose={close} onOpenDiscordSettings={openDiscordSettings} />;
 }
 
-function SessionRecapReader({ campaignId, number, steersStory, onClose }: { campaignId: string; number: number; steersStory: boolean; onClose: () => void }) {
+function SessionRecapReader({
+  campaignId,
+  number,
+  steersStory,
+  onClose,
+  onOpenDiscordSettings,
+}: {
+  campaignId: string;
+  number: number;
+  steersStory: boolean;
+  onClose: () => void;
+  onOpenDiscordSettings?: () => void;
+}) {
   const t = useT();
   const locale = useLocale();
   const [recap, setRecap] = useState<RecapView | null>(null);
@@ -244,6 +272,10 @@ function SessionRecapReader({ campaignId, number, steersStory, onClose }: { camp
             {recap.source === "record" ? t("Written from the record: no storyteller model was available.") : ""}
             {recap.editedAt ? ` ${t("Edited by the GM.")}` : ""}
           </p>
+
+          {steersStory && recap.party && editing === null && !writing ? (
+            <DiscordRecapPost campaignId={campaignId} number={number} onOpenSettings={onOpenDiscordSettings} />
+          ) : null}
 
           {steersStory && recap.party && editing === null ? (
             <div className="flex flex-wrap gap-1.5 border-t border-stone-800 pt-3">

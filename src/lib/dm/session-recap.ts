@@ -79,7 +79,10 @@ export type SessionSummary = {
 };
 
 type Job = { campaignId: string; number: number; quiet: boolean };
-type ReadyListener = (event: { campaignId: string; number: number; recap: PartyRecap }) => void | Promise<void>;
+// `quiet` is a recap written without news (an earlier session's backfill, or
+// one written again): a listener that tells people about it, as the Discord
+// post does, leaves it be.
+type ReadyListener = (event: { campaignId: string; number: number; recap: PartyRecap; quiet: boolean }) => void | Promise<void>;
 
 declare global {
   var __odmSessionRecaps: { boot: string; queue: Job[]; running: Promise<void> | null; listeners: Set<ReadyListener> } | undefined;
@@ -353,7 +356,7 @@ async function runJob(job: Job): Promise<void> {
   }
   for (const listener of runner().listeners) {
     try {
-      await listener({ campaignId: campaign.id, number: job.number, recap: party });
+      await listener({ campaignId: campaign.id, number: job.number, recap: party, quiet: job.quiet });
     } catch (error) {
       console.error("[recap] a listener failed", error);
     }

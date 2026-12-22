@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 // a double press or two of them at once never ends or starts twice.
 
 // discordRecap: false ends the session without posting its recap to the
-// campaign's Discord channel this once (the end-session confirm's checkbox).
+// campaign's Discord channel this once.
 const bodySchema = z.object({ action: z.enum(["end", "start"]), discordRecap: z.boolean().optional() });
 
 export async function POST(

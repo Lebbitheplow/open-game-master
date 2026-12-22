@@ -1,5 +1,5 @@
 import type { Campaign } from "@/lib/db/campaigns";
-import { queueSessionRecap } from "@/lib/discord/session-recap";
+import { ensureDiscordRecapPosts, skipRecapPost } from "@/lib/discord/recap-post";
 import { returnLentCharacters } from "@/lib/dm/lend-character";
 import type { SessionHold } from "@/lib/dm/session-hold-logic";
 import { resumeTable, tableBreakOn } from "@/lib/dm/table-break";
@@ -28,9 +28,12 @@ export function afterSessionEnded(
   }
   // A table waiting for everyone stops its clock until the next session.
   settleTableWait(campaign.id);
-  // The channel hears how the session went (docs/sharing.md), once: a
-  // repeat press that changed nothing posts nothing.
-  if (!options.already && options.discordRecap !== false) {
-    queueSessionRecap(campaign.id, hold.number);
+  // The channel hears how the session went once its recap is written
+  // (src/lib/discord/recap-post.ts), unless asked not to this time. Marked
+  // here, with no await since endSession: the post is decided a tick
+  // after the recap is ready, so this always lands first.
+  ensureDiscordRecapPosts();
+  if (!options.already && options.discordRecap === false) {
+    skipRecapPost(campaign.id, hold.number);
   }
 }

@@ -143,6 +143,13 @@ export const SERVER_FEATURES = {
   // server posts when a session ends. An older host has no channel to post to,
   // so the share dialog's "Send to our Discord" and the settings row hide.
   discordPosts: true,
+  // A session's recap in the campaign's Discord channel, from the session
+  // recaps (src/lib/discord/recap-post.ts): GET/POST
+  // /api/campaigns/[id]/session-recaps/[number]/discord, the post box in the
+  // GM's recap ("Post to Discord", "Update the post"), and the webhook's
+  // name, mask and "gone" in GET /discord. An older host posts its own
+  // recap at the session's end and shows no post box.
+  discordRecaps: true,
   // An enemy's Dash, Disengage and Dodge (issue #621): take_action with
   // enemyId for any of them, the Monster Hand's cards for them, and
   // `movement` on an enemy's actions in the GM's view of the fight. An older

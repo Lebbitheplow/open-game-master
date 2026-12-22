@@ -1391,6 +1391,8 @@ const EPHEMERAL_EVENTS = [
   "whisper_activity",
   // How far along a session recap is, in words.
   "session_recap_progress",
+  // A session recap's Discord post moved (the GM's post box).
+  "session_recap_discord",
   "ask_activity",
   "facts_updated",
   "relationships_updated",
@@ -1926,7 +1928,7 @@ export function useCampaignStream(campaignId: string, options: { tableView?: boo
           }
           // The recap reader, the Sessions list and the between-sessions
           // card hear their own events (session-recaps-client.ts).
-          if (eventType === "session_recap_updated" || eventType === "session_recap_progress") {
+          if (eventType === "session_recap_updated" || eventType === "session_recap_progress" || eventType === "session_recap_discord") {
             announceRecapEvent(campaignId, eventType, payload);
             if (eventType === "session_recap_updated") void refreshNotes();
           }
