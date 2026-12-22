@@ -180,7 +180,7 @@ function GivenFeat({ entry, going, onMark }: { entry: ExtraFeat; going: boolean;
       <GameIcon icon={{ kind: "feat", key: entry.feat }} size="size-7" className="shrink-0" />
       <span className="min-w-0 grow">
         <span className={cn("block text-sm transition-colors duration-200", going ? "text-stone-400 line-through" : "text-stone-100")}>{name}</span>
-        <span key={String(going)} className="live-in block text-[11px] text-stone-400">
+        <span key={String(going)} className="live-in block text-xs text-stone-400">
           {going ? t("Goes when you save, with everything it gave.") : giftWords(entry, t)}
         </span>
       </span>

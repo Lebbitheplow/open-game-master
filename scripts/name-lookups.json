@@ -3154,7 +3154,6 @@
     "lib/lore-picture-logic.ts#partial": [["parse",1,"where a :::secret fence left open starts in a lore body, so the picture is painted only from the words before it; no record is named"]],
     "lib/tallies-logic.ts#partial": [["key",1,"one casting's slot spend and rolls kept together by the caster's id and the spell's textKey (Scorching Ray's three rays count as one spell cast); a count, no record is chosen by it"]],
     "lib/sheet-undo.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"],["key",1,"the empty form of a field, by its field name"]],
-    "lib/sheet-undo.ts#fallback": [["key",1,"a field the sheet had none of before the change, put back as an empty one: no record is named"]],
     "lib/sheet-undo.ts#whole": [["key",1,"patch keys"]],
     "lib/shell-host.ts#whole": [["key",1,"room codes"]],
     "lib/srd/ability-rerolls.ts#normalizer": [["key",1,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],

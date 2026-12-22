@@ -68,7 +68,7 @@ await test("Q4: a chip's remove cross reaches 44 px", async () => {
   assert.match(button, /after:content-\[&#x27;&#x27;\]/, "the ring is drawn");
 });
 
-await test("Q4: the lobby's Remove stands apart from Switch, every action 44 px tall", () => {
+await test("Q4: the lobby's Remove stands apart from Switch, every action (Adjust among them) 44 px tall", () => {
   const source = read("src/app/campaigns/[campaignId]/LobbyActions.tsx");
   const block = source.slice(source.indexOf("function CharacterActions"), source.indexOf("// Opening the adventure."));
   // The three labels are translated (table.lobby.edit, table.lobby.switch,
@@ -77,7 +77,7 @@ await test("Q4: the lobby's Remove stands apart from Switch, every action 44 px 
   const swap = block.indexOf('t("Switch")');
   const remove = block.indexOf('t("Remove", { context: "action.remove" })');
   assert.ok(edit !== -1 && swap > edit && remove > swap, "Edit, Switch, then Remove last");
-  assert.equal((block.match(/min-h-11/g) ?? []).length, 3, "each of the three is 44 px tall");
+  assert.equal((block.match(/min-h-11/g) ?? []).length, 4, "each of the four is 44 px tall");
   const removeButton = block.slice(block.lastIndexOf("<button", remove), remove);
   assert.match(removeButton, /\bml-6\b/, "Remove keeps a gap from Switch beyond the row's own");
 });

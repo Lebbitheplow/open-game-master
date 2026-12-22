@@ -33,7 +33,8 @@ export type UndoBy = { userId: string; kind: "sheet_undo" | "turn_revert" };
 
 // A field the sheet only carries once it holds something: before the change
 // there was none, which is put back as an empty one. Left out, it kept what
-// the change had written.
+// the change had written. A field that was null (no death saves, nothing
+// concentrated on) is put back as null like any other value.
 const NONE_BEFORE: Record<string, unknown> = { extraFeats: [], featChoices: {} };
 
 // Newer live changes on the same character that wrote any of the same
@@ -67,7 +68,8 @@ export function revertAuditEntry(campaign: Campaign, entry: SheetAuditEntry, by?
 
   const restoreRaw: Record<string, unknown> = {};
   for (const key of Object.keys(preImage.patch)) {
-    restoreRaw[key] = preImage.before[key as keyof CharacterSheet] ?? NONE_BEFORE[key];
+    const before = preImage.before[key as keyof CharacterSheet];
+    restoreRaw[key] = before === undefined ? NONE_BEFORE[key] : before;
   }
   const parsed = fullPatchSheetSchema.safeParse(restoreRaw);
   if (!parsed.success) {

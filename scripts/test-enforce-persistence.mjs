@@ -575,5 +575,23 @@ await test("an undone grant is taken back once, and an undone spend is returned 
   assert.ok(getAuditEntry(grant.id).revertedAt, "the undo is remembered across a restart");
 });
 
+await test("undoing a change to what was empty before empties it again", async () => {
+  const world = await openWorld();
+  const { revertAuditEntry } = await import("../src/lib/sheet-undo.ts");
+  const { insertSheetAudit } = await import("../src/lib/db/sheet-audit.ts");
+  const { patchSheet } = await import("../src/lib/db/sheets.ts");
+  const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
+  const hero = world.addHero({ name: "Blank", currentHp: 9 });
+  const before = world.sheet(hero.id);
+  assert.deepEqual([before.concentratingOn, before.deathSaves], [null, null], "nothing there to begin with");
+  const patch = { concentratingOn: "Bless", deathSaves: { successes: 0, failures: 3, dead: true, stable: false } };
+  patchSheet(hero.id, patch);
+  assert.equal(world.sheet(hero.id).concentratingOn, "Bless");
+  const entry = insertSheetAudit({ campaignId: world.campaignId, characterId: hero.id, turnId: null, actor: "dm", kind: "update_sheet", delta: patch, reason: "", seq: allocateSeq(world.campaignId), before, patch });
+  assert.equal(revertAuditEntry(world.campaign(), entry).ok, true);
+  const back = world.sheet(hero.id);
+  assert.deepEqual([back.concentratingOn, back.deathSaves], [null, null]);
+});
+
 (await openWorld()).close();
 finish();
