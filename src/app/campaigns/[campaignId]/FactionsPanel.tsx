@@ -213,7 +213,7 @@ export function FactionsPanel({
           );
           return;
         }
-        setError(sent.unanswered ? `${sent.error} The list was read again; check it before saving again.` : sent.error);
+        setError(sent.unanswered ? t("{error} The list was read again; check it before saving again.", { error: sent.error }) : sent.error);
         if (sent.unanswered) setReload((current) => current + 1);
         return;
       }
@@ -408,10 +408,10 @@ export function FactionsPanel({
                     <span className="min-w-0 truncate">{faction.name}</span>
                     {faction.kind === "deity" ? <GlyphChip glyph="cue-heal">{t("God")}</GlyphChip> : null}
                     <GlyphChip glyph={attitudeGlyph(faction.attitude)} className="capitalize">{attitudeLabel(t, faction.attitude)}</GlyphChip>
-                    {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300">power {faction.power}</span> : null}
+                    {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300">{t("power {power}", { power: faction.power })}</span> : null}
                   </p>
                   {faction.blurb ? <p className="reveal text-xs leading-5 text-stone-400">{faction.blurb}</p> : null}
-                  {faction.goal ? <p className="reveal text-xs italic leading-5 text-violet-300/80">Goal: {faction.goal}</p> : null}
+                  {faction.goal ? <p className="reveal text-xs italic leading-5 text-violet-300/80">{t("Goal: {goal}", { goal: faction.goal })}</p> : null}
                   {showsStanding && faction.kind === "deity" ? (
                     <WorshipperFavour
                       worshippers={faction.worshippers ?? []}
@@ -435,7 +435,7 @@ export function FactionsPanel({
                     nextRankId={showsStanding && faction.kind !== "deity" ? faction.nextRankId ?? null : null}
                   />
                   {faction.members.length ? (
-                    <p className="reveal mt-1 text-[11px] text-stone-500">Members: {faction.members.map((member) => member.name).join(", ")}</p>
+                    <p className="reveal mt-1 text-[11px] text-stone-500">{t("Members: {list}", { list: faction.members.map((member) => member.name).join(", ") })}</p>
                   ) : null}
                   {clocks ? (
                     <AttachedClocks
@@ -452,9 +452,9 @@ export function FactionsPanel({
                 {steersStory ? (
                   <span className="flex shrink-0 flex-col items-center gap-0.5">
                     <KitButton onClick={() => startEdit(faction)}>
-                      <Pencil className="size-3" /> Edit
+                      <Pencil className="size-3" /> {t("Edit")}
                     </KitButton>
-                    <KitButton tone="iconDanger" always onClick={() => void remove(faction)} aria-label={`Remove ${faction.name}`}>
+                    <KitButton tone="iconDanger" always onClick={() => void remove(faction)} aria-label={t("Remove {name}", { name: faction.name })}>
                       <Trash2 className="size-3.5" />
                     </KitButton>
                   </span>
