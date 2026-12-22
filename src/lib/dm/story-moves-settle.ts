@@ -2,20 +2,24 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { saveDmTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getActiveEncounter } from "@/lib/db/encounters";
 import { insertFact } from "@/lib/db/facts";
+import { listCastNpcs } from "@/lib/db/npcs";
 import { getRelationship } from "@/lib/db/relationships";
 import { listPendingAdvances } from "@/lib/db/advances";
 import type { NarrationClaim } from "@/lib/dm/claims-logic";
+import { recordedDeeds } from "@/lib/dm/deed-claims";
 import { collectExchanges, type GuardMessage } from "@/lib/dm/engine-boundary";
 import { handleRelationshipBeat } from "@/lib/dm/relationship-tools";
 import { resolveActor, resolveSubject, type Subject } from "@/lib/dm/relationship-subject";
 import { mergedCallText } from "@/lib/dm/tool-merge-logic";
 import { publishEphemeral } from "@/lib/events";
+import type { Speaker } from "@/lib/dm/speech";
 import { containsPhrase, textKey } from "@/lib/language/text-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { exchangeWords, expireMoveNotes, holdFightStep, romanceReadable, type ExchangeWords } from "@/lib/dm/story-moves";
 import {
   MOVE_NOTES_PER_EXCHANGE,
   moveNoteSubject,
+  namedPeople,
   pairKey,
   pairOf,
   recordedNote,
@@ -183,6 +187,59 @@ export function settleStoryMoves(
   return { recorded, noted: byPair.size };
 }
 
+// A deed the claims reader found in the narration that the doer's own
+// player declared, naming the tracked people it was done to: the engine
+// records it through relationship_beat as a model's call would, with those
+// people as its victims, so a faction whose people they are and a god the
+// doer worships move by code (faction-deeds.ts). The default local model
+// freed two captive members of a ranked faction, told it well and never
+// called relationship_beat, and the next turn did not either, so standing
+// stayed where it was (live run 2026-12-21). A deed only the narration
+// shows, or one whose player's words name nobody tracked, stays the DM's
+// note (deed-claims.ts): nothing then says who it touched. Returns how many
+// it recorded; each joins the turn's conversation, so the note that follows
+// sees it recorded.
+export function recordDeclaredDeeds(
+  campaign: Campaign,
+  input: { turn: DmTurn | null; sheets: readonly CharacterSheet[]; deeds: readonly NarrationClaim[] },
+): number {
+  const { turn } = input;
+  const deeds = input.deeds.flatMap((claim) => (claim.kind === "deed" ? [claim] : []));
+  if (!turn || !deeds.length || campaign.gameSettings.relationships === "off") {
+    return 0;
+  }
+  const sheets = [...input.sheets];
+  const sheetsById = new Map(sheets.map((sheet) => [sheet.id, sheet]));
+  const words = exchangeWords(campaign.id, sheets, turn.createdAt);
+  const cast = new Map<string, Speaker>(
+    listCastNpcs(campaign.id)
+      .filter((npc) => !npc.archived)
+      .map((npc, index) => [`n${index + 1}`, { kind: "npc", id: npc.id, name: npc.name, aliases: npc.aliases }]),
+  );
+  const done = recordedDeeds(turn.conversation);
+  let recorded = 0;
+  for (const deed of deeds) {
+    const key = `${deed.character}|${deed.deed}`;
+    const sheet = sheetsById.get(deed.character);
+    const theirs = words.find((entry) => entry.characterId === deed.character)?.text ?? "";
+    if (done.has(key) || !sheet || sheet.isCompanion || !theirs.trim()) {
+      continue;
+    }
+    const victims = [...namedPeople(theirs, cast).values()].map((person) => person.name).slice(0, 6);
+    if (!victims.length) {
+      continue;
+    }
+    done.add(key);
+    if (recordFromStory(campaign, turn, sheets, sheetsById, { characterId: sheet.id, subject: victims[0], beat: deed.deed, victims, note: deed.quote.slice(0, 160) })) {
+      recorded += 1;
+    }
+  }
+  if (recorded) {
+    console.warn(`[story-moves] turn ${turn.id}: the server recorded ${recorded} deed(s) the story showed and the player declared`);
+  }
+  return recorded;
+}
+
 // One beat recorded from the story, through relationship_beat with every
 // rule it keeps (the roll a flirt makes, repeats counting for less, a
 // finished bond refused), as a model's call would be and beside them in the
@@ -193,7 +250,7 @@ function recordFromStory(
   turn: DmTurn,
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
-  args: { characterId: string; subject: string; beat: string; note: string },
+  args: { characterId: string; subject: string; beat: string; note: string; victims?: string[] },
 ): Record<string, unknown> | null {
   const id = `story_${turn.conversation.length}`;
   const rawArguments = JSON.stringify(args);

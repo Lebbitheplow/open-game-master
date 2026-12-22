@@ -252,7 +252,7 @@ import { agendaLinesForPrompt } from "@/lib/dm/companion-agenda";
 import { pactLinesForPrompt } from "@/lib/dm/pacts";
 import { returnDirectorNotes } from "@/lib/dm/companion-revenge";
 import { noteUnrecordedDeeds } from "@/lib/dm/deed-claims";
-import { settleStoryMoves } from "@/lib/dm/story-moves-settle";
+import { recordDeclaredDeeds, settleStoryMoves } from "@/lib/dm/story-moves-settle";
 import { itemsReadable, openItems, readItemMoves, settleItemClaims, standingClaims } from "@/lib/dm/item-claims";
 import { coinBesidePurchases, handOffsBesideRolls, rollingBeat, unrecordedItemsPrompt, type EngineItemCall } from "@/lib/dm/item-claims-logic";
 import { callsAfterRoll, heldForRoll, waitsForRoll } from "@/lib/dm/roll-order-logic";
@@ -4350,6 +4350,9 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     }
     // A deed the narration showed that no relationship_beat recorded is
     // noted for the DM (issue 503, src/lib/dm/deed-claims.ts).
+    // One the player declared, naming who it touched, the server records
+    // first (src/lib/dm/story-moves-settle.ts recordDeclaredDeeds).
+    recordDeclaredDeeds(campaign, { turn, sheets, deeds: guarded.deeds });
     noteUnrecordedDeeds(campaign, turn.conversation, guarded.deeds);
     // A romantic move or a kindness the story showed and no call recorded:
     // the engine records a declared one, or the GM reads a note next turn
