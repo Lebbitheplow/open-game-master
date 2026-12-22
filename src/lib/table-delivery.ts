@@ -36,7 +36,12 @@
 //   a creature the GM keeps off the board is "someone unseen" in every
 //   roll, sheet change, message and tracker the table is sent
 //   (src/lib/hidden-names-logic.ts); the seats that see the whole map are
-//   sent its name, live.
+//   sent its name, live;
+//   a place the GM keeps off the players' map until the party gets there
+//   (src/lib/overworld/place-visibility.ts), or any part of one, is sent to
+//   the seats that hold the story's secrets and to nobody else, whoever
+//   published it: a World tab save, a move to another realm, a map painted
+//   for it.
 import { campaignSeats, capsFor, getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { getRoll } from "@/lib/db/rolls";
 import { getAuditEntry } from "@/lib/db/sheet-audit";
@@ -51,6 +56,8 @@ import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { hideNames, namesToHide } from "@/lib/hidden-names-logic";
 import { seatSentences } from "@/lib/roll-words";
+import { getLocation, listLocations } from "@/lib/db/locations";
+import { placeHiddenFromPlayers, placesShownToPlayers } from "@/lib/overworld/place-visibility";
 
 type Payload = Record<string, unknown>;
 type SheetLike = { id: string; userId: string; notes?: string; hopes?: string; openToAdvances?: boolean; openToPacts?: boolean };
@@ -136,10 +143,36 @@ function ownerOnlyOfferOf(type: string, payload: unknown): { id: string; userId?
     : null;
 }
 
+// A place's event (its row, or its map arriving) for a place the players may
+// not see yet. Asked of the places as they stand now, so a part of a hidden
+// place is as hidden as the place, and an old event replays to a player once
+// the party has got there. A place no longer on record is judged by the row
+// the event carries.
+function keptPlaceOf(type: string, payload: unknown): boolean {
+  if (type !== "location_updated" && type !== "location_map_ready") {
+    return false;
+  }
+  const body = asPayload(payload);
+  const row = asPayload(body?.location);
+  const id = typeof row?.id === "string" ? row.id : typeof body?.locationId === "string" ? body.locationId : "";
+  if (!id) {
+    return false;
+  }
+  const campaignId = typeof row?.campaignId === "string" ? row.campaignId : getLocation(id)?.campaignId;
+  const places = campaignId ? listLocations(campaignId) : [];
+  if (places.some((place) => place.id === id)) {
+    return !placesShownToPlayers(places).some((place) => place.id === id);
+  }
+  return Boolean(row) && placeHiddenFromPlayers({ hidden: row!.hidden === true, visited: row!.visited === true, isCurrent: row!.isCurrent === true });
+}
+
 // True for an event no seat is sent unless it may read it.
 export function isSeatOnly(type: string, payload: unknown): boolean {
   const audience = audienceOf(type);
   if (!audience || audience.kind === "dm") {
+    return true;
+  }
+  if (keptPlaceOf(type, payload)) {
     return true;
   }
   if (ownerOnlyOfferOf(type, payload)) {
@@ -338,6 +371,10 @@ export function payloadForViewer(
   }
   if (audience.kind === "table") {
     return stored;
+  }
+
+  if (type === "location_updated" || type === "location_map_ready") {
+    return keptPlaceOf(type, stored) && !holds(viewer, "secretStory") ? null : stored;
   }
 
   const offer = ownerOnlyOfferOf(type, stored);
