@@ -1,6 +1,6 @@
 import { getDatabase, nowIso } from "@/lib/db/core";
 import type { TranscriptLine } from "@/lib/voice/transcript";
-import { sessionSpans, type SessionMark, type SessionSpan, type ViewLine } from "@/lib/voice/transcript-view-logic";
+import { IN_TRANSCRIPT_SQL, sessionSpans, type SessionMark, type SessionSpan, type ViewLine } from "@/lib/voice/transcript-view-logic";
 
 // Transcript lines (docs/vtt-parity-implementation-plan.md 13.3): what
 // was said at the table, by whom, and when on both clocks. Never fed to
@@ -23,6 +23,7 @@ type Row = {
   created_at: string;
   session_number: number | null;
   edited_at: string | null;
+  upload_id: string | null;
 };
 
 // `session`: the session an upload belongs to (the session-upload work
@@ -60,38 +61,54 @@ function viewLine(row: Row): ViewLine {
     clockLabel: row.clock_label,
     sessionNumber: row.session_number,
     editedAt: row.edited_at,
+    uploadId: row.upload_id,
   };
 }
 
 // Every line of a campaign, in the order it was said. A long campaign's
 // transcript is tens of thousands of short rows, which SQLite hands back in
 // well under a second; the view filters them by session in code, since a
-// line's session is worked out from the session events.
+// line's session is worked out from the session events. An upload's lines
+// join it only once the upload is in the story (IN_TRANSCRIPT_SQL).
 export function listAllTranscriptLines(campaignId: string): ViewLine[] {
   const rows = getDatabase()
-    .prepare(`SELECT * FROM voice_transcript WHERE campaign_id = ? ORDER BY started_at ASC, created_at ASC`)
+    .prepare(`SELECT * FROM voice_transcript WHERE campaign_id = ? AND ${IN_TRANSCRIPT_SQL} ORDER BY started_at ASC, created_at ASC`)
     .all(campaignId) as Row[];
   return rows.map(viewLine);
 }
 
+// A line of an upload still being brought in is not in the transcript yet:
+// the transcript's routes neither show, correct nor remove it.
 export function getTranscriptLine(campaignId: string, lineId: string): ViewLine | null {
-  const row = getDatabase().prepare(`SELECT * FROM voice_transcript WHERE campaign_id = ? AND id = ?`).get(campaignId, lineId) as Row | undefined;
+  const row = getDatabase().prepare(`SELECT * FROM voice_transcript WHERE campaign_id = ? AND id = ? AND ${IN_TRANSCRIPT_SQL}`).get(campaignId, lineId) as Row | undefined;
   return row ? viewLine(row) : null;
 }
 
+// A new speaker set by hand clears the line's voice (as the upload review's
+// own correction does), so naming that voice later leaves the line where the
+// GM put it.
 export function updateTranscriptLine(campaignId: string, lineId: string, change: { speaker?: string; text?: string; userId?: string }): ViewLine | null {
   const current = getTranscriptLine(campaignId, lineId);
   if (!current) {
     return null;
   }
-  getDatabase()
-    .prepare(`UPDATE voice_transcript SET speaker = ?, text = ?, user_id = ?, edited_at = ? WHERE campaign_id = ? AND id = ?`)
-    .run(change.speaker ?? current.speaker, change.text ?? current.text, change.userId ?? current.userId, nowIso(), campaignId, lineId);
+  const db = getDatabase();
+  db.prepare(`UPDATE voice_transcript SET speaker = ?, text = ?, user_id = ?, edited_at = ? WHERE campaign_id = ? AND id = ?`).run(
+    change.speaker ?? current.speaker,
+    change.text ?? current.text,
+    change.userId ?? current.userId,
+    nowIso(),
+    campaignId,
+    lineId,
+  );
+  if (change.speaker !== undefined && change.speaker !== current.speaker) {
+    db.prepare(`UPDATE voice_transcript SET voice = NULL WHERE campaign_id = ? AND id = ?`).run(campaignId, lineId);
+  }
   return getTranscriptLine(campaignId, lineId);
 }
 
 export function deleteTranscriptLine(campaignId: string, lineId: string): boolean {
-  return getDatabase().prepare(`DELETE FROM voice_transcript WHERE campaign_id = ? AND id = ?`).run(campaignId, lineId).changes > 0;
+  return getDatabase().prepare(`DELETE FROM voice_transcript WHERE campaign_id = ? AND id = ? AND ${IN_TRANSCRIPT_SQL}`).run(campaignId, lineId).changes > 0;
 }
 
 // One speaker renamed on many lines at once (the lines of one session the
@@ -99,9 +116,10 @@ export function deleteTranscriptLine(campaignId: string, lineId: string): boolea
 export function renameTranscriptSpeaker(campaignId: string, lineIds: readonly string[], speaker: string, userId: string | null): number {
   const db = getDatabase();
   const now = nowIso();
+  // Renamed by hand, like one line corrected: off its voice (see above).
   const update = userId
-    ? db.prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ?, edited_at = ? WHERE campaign_id = ? AND id = ?`)
-    : db.prepare(`UPDATE voice_transcript SET speaker = ?, edited_at = ? WHERE campaign_id = ? AND id = ?`);
+    ? db.prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ?, edited_at = ?, voice = NULL WHERE campaign_id = ? AND id = ? AND ${IN_TRANSCRIPT_SQL}`)
+    : db.prepare(`UPDATE voice_transcript SET speaker = ?, edited_at = ?, voice = NULL WHERE campaign_id = ? AND id = ? AND ${IN_TRANSCRIPT_SQL}`);
   let changed = 0;
   db.transaction(() => {
     for (const id of lineIds) {
@@ -212,25 +230,31 @@ export function setUploadSessionNumber(uploadId: string, sessionNumber: number):
 }
 
 // Every line from one track takes a speaker: the GM said who "2-Alice" is.
+// Marked edited as a correction in Story > Transcript is: a person, not the
+// recording, said who spoke. Lines already under that name stay as they were.
 export function relabelUploadTrack(uploadId: string, track: string, speaker: { userId: string; label: string }): number {
+  const label = speaker.label.slice(0, 80);
   return getDatabase()
-    .prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ? WHERE upload_id = ? AND track = ?`)
-    .run(speaker.label.slice(0, 80), speaker.userId, uploadId, track).changes;
+    .prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ?, edited_at = ? WHERE upload_id = ? AND track = ? AND (speaker != ? OR user_id != ?)`)
+    .run(label, speaker.userId, nowIso(), uploadId, track, label, speaker.userId).changes;
 }
 
-// One line said by someone else, or heard wrong.
+// One line said by someone else, or heard wrong: the same correction as
+// Story > Transcript's (src/app/api/campaigns/[campaignId]/transcript), so
+// it is marked edited there too.
 export function updateUploadLine(uploadId: string, lineId: string, change: { speaker?: { userId: string; label: string }; text?: string }): boolean {
   const db = getDatabase();
   const line = db.prepare(`SELECT id FROM voice_transcript WHERE id = ? AND upload_id = ?`).get(lineId, uploadId);
   if (!line) {
     return false;
   }
+  const now = nowIso();
   if (change.speaker) {
     // Placed by hand: naming its voice later leaves it where the GM put it.
-    db.prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ?, voice = NULL WHERE id = ?`).run(change.speaker.label.slice(0, 80), change.speaker.userId, lineId);
+    db.prepare(`UPDATE voice_transcript SET speaker = ?, user_id = ?, voice = NULL, edited_at = ? WHERE id = ?`).run(change.speaker.label.slice(0, 80), change.speaker.userId, now, lineId);
   }
   if (change.text !== undefined) {
-    db.prepare(`UPDATE voice_transcript SET text = ? WHERE id = ?`).run(change.text.slice(0, 1200), lineId);
+    db.prepare(`UPDATE voice_transcript SET text = ?, edited_at = ? WHERE id = ?`).run(change.text.slice(0, 1200), now, lineId);
   }
   return true;
 }

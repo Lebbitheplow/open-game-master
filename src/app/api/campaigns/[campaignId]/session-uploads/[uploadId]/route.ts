@@ -3,6 +3,7 @@ import { isErrorResponse, requirePrepAuthority } from "@/lib/campaign-api";
 import { listMembers } from "@/lib/db/campaigns";
 import { deleteUploadRow, getCampaignUpload, rememberSpeaker, updateUpload } from "@/lib/db/session-uploads";
 import { deleteUploadLines, relabelUploadTrack } from "@/lib/db/voice-transcript";
+import { announceTranscriptChange } from "@/lib/voice/transcript-view";
 import { kickUploadJobs, stopUploadJob, uploadJobRunning } from "@/lib/session-upload/job";
 import { speakerOptions, trackSpeakers, uploadView } from "@/lib/session-upload/service";
 import { deleteUploadFiles, storedBytes } from "@/lib/session-upload/storage";
@@ -158,6 +159,8 @@ export async function PATCH(request: Request, { params }: Params) {
       kickUploadJobs();
     }
   }
+  // Named speakers show in Story > Transcript once the session is in it.
+  if (body.tracks || body.voices) announceTranscriptChange(campaign.id);
   upload =
     updateUpload(upload.id, {
       playedAt: body.playedAt,

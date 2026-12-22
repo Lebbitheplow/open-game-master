@@ -214,6 +214,8 @@ async function process(start: SessionUpload, campaign: Campaign, signal: AbortSi
     },
   );
   setUploadSessionNumber(upload.id, number);
+  // Its lines join Story > Transcript under that session now.
+  publishEphemeral(campaign.id, "transcript_updated", { at: Date.now() });
   if (!upload.keepAudio) await deleteUploadFiles(upload.id);
   upload = save(upload, { status: "done", stage: "", sessionNumber: number, finishedAt: new Date().toISOString() });
   notifyUsers([upload.createdBy], {

@@ -53,6 +53,12 @@ await test("a session runs to its end, and what is said after it belongs to the 
   assert.equal(logic.sessionOfLine(spans, { createdAt: "2026-12-20T10:00:00.000Z", sessionNumber: 1 }), 1);
 });
 
+await test("an upload's lines join the transcript only once the upload names their session", () => {
+  assert.ok(logic.inTranscript({ uploadId: null, sessionNumber: null }), "a line heard live");
+  assert.ok(!logic.inTranscript({ uploadId: "u1", sessionNumber: null }), "an upload still in its review");
+  assert.ok(logic.inTranscript({ uploadId: "u1", sessionNumber: 4 }), "an upload in the story");
+});
+
 await test("a search finds every word anywhere, accents and case aside", () => {
   const words = logic.searchWords("  MIRA  cle ");
   assert.ok(logic.lineMatches({ speaker: "Mira", text: "The clé is under the bell." }, words));
