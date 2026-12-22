@@ -779,13 +779,13 @@ export function budgetOf(turn: HandTurn, sheet: Pick<CharacterSheet, "id">, allo
 //   the bonus action gone → table.hand.gate.bonusSpent
 //   the reaction gone     → table.hand.gate.reactionSpent
 //   slowed, both halves spent → table.hand.gate.slowedBoth
-function spendActionReason(budget: TurnBudget, kind: "action" | "bonus" | "reaction", what: string, who: string, error: string, t: T): string {
+function spendActionReason(budget: TurnBudget, kind: "action" | "bonus" | "reaction", what: string, who: string, error: string, t: T, shown: string): string {
   const other = kind === "bonus" ? "action" : "bonus action";
   if (error === `${who} is slowed: an action or a bonus action this turn, not both, and the ${other} is already spent. ${what} does not happen.`) {
     return t("{name} is slowed: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.", {
       name: who,
       other: (other === "action" ? t("action", { context: "table.hand.gate.word.action" }) : t("bonus action", { context: "table.hand.gate.word.bonus" })),
-      what,
+      what: shown,
     });
   }
   if (kind === "action") {
@@ -799,7 +799,7 @@ function spendActionReason(budget: TurnBudget, kind: "action" | "bonus" | "react
     ) {
       return t("{name} has already used their action this turn; {what} needs one.{haste} They can still move{bonus}, or end their turn.", {
         name: who,
-        what,
+        what: shown,
         haste: hasted ? t(" The extra action from Haste is only for one weapon attack, Dash, Disengage, Hide or Use an Object.") : "",
         bonus: bonusLeft ? t(" or take a bonus action") : "",
       });
@@ -807,20 +807,21 @@ function spendActionReason(budget: TurnBudget, kind: "action" | "bonus" | "react
   }
   if (kind === "bonus") {
     if (error === `${who} has already used their bonus action this turn; ${what} needs one.`) {
-      return t("{name} has already used their bonus action this turn; {what} needs one.", { name: who, what });
+      return t("{name} has already used their bonus action this turn; {what} needs one.", { name: who, what: shown });
     }
   }
   if (kind === "reaction") {
     if (error === `${who} has already used their reaction; it comes back at the start of their next turn. ${what} does not happen.`) {
-      return t("{name} has already used their reaction; it comes back at the start of their next turn. {what} does not happen.", { name: who, what });
+      return t("{name} has already used their reaction; it comes back at the start of their next turn. {what} does not happen.", { name: who, what: shown });
     }
   }
   return error;
 }
 
 // `what` is the card's name as the engine would name the spend ("Dash",
-// "Longsword"): Haste's extra action pays only for the ones it allows.
-export function costGate(cost: HandCost, turn: HandTurn, sheet: CharacterSheet, what = "that", t: T = enT): Gate {
+// "Longsword"): Haste's extra action pays only for the ones it allows, so it
+// stays English. `shown` is the same name as the reader reads it.
+export function costGate(cost: HandCost, turn: HandTurn, sheet: CharacterSheet, what = "that", t: T = enT, shown = what): Gate {
   if (cost === "reaction") {
     const blocked = conditionBlocksReactions(sheet.conditions);
     if (blocked) {
@@ -831,12 +832,12 @@ export function costGate(cost: HandCost, turn: HandTurn, sheet: CharacterSheet, 
     }
     const budget = budgetOf(turn, sheet);
     const result = spendAction(budget, "reaction", what, sheet.name);
-    return result.ok ? null : { reason: spendActionReason(budget, "reaction", what, sheet.name, result.error, t), spent: true };
+    return result.ok ? null : { reason: spendActionReason(budget, "reaction", what, sheet.name, result.error, t, shown), spent: true };
   }
   if (cost === "action" || cost === "bonus") {
     const budget = budgetOf(turn, sheet);
     const result = spendAction(budget, cost, what, sheet.name);
-    return result.ok ? null : { reason: spendActionReason(budget, cost, what, sheet.name, result.error, t), spent: true };
+    return result.ok ? null : { reason: spendActionReason(budget, cost, what, sheet.name, result.error, t, shown), spent: true };
   }
   return null;
 }
