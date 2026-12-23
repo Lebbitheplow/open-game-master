@@ -1,3 +1,4 @@
+import { fieldsByName } from "@/lib/dm/cast-foes";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { checkParts, checkSaid, dieParts, dieSaid, npcTarget, saidCheckParts, sheetTarget } from "@/lib/roll-parts";
 import { z } from "zod";
@@ -659,6 +660,7 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
   aliases: string[];
   witnessNote: string;
   statBlock: string;
+  fitted: boolean;
   identity: string;
   state: string;
   inView: boolean;
@@ -688,6 +690,9 @@ export function npcRosterForPrompt(campaignId: string, options: { romance?: bool
     witnessNote: renderWitnessNote(npc.name, facts),
     // The stat block they fight with (start_encounter takes their name).
     statBlock: npc.statBlock,
+    // Hostile with none: start_encounter takes their name all the same and
+    // fits a block to the party (src/lib/dm/cast-foes.ts, issue 1567).
+    fitted: !npc.statBlock && npc.attitude === "hostile" && fieldsByName(npc),
     // Their gender and their people, and at a romance table who they are
     // drawn to (issue 501), so romance follows who people are and the
     // narration does not call the elf whose face the board draws a human.

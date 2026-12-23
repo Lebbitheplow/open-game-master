@@ -60,7 +60,11 @@ import { endTurnToolLine, endTurnWaitsLine, attackRollWithPlayer } from "@/lib/d
 import { rollExpression } from "@/lib/dice";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { computeSheetDerived } from "@/lib/srd";
-import { fightingParty, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
+import { fitStandIns, fittedLine, hostilesNotIn, unknownMonsterRefusal } from "@/lib/dm/cast-foes";
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
+import { notInFightLine } from "@/lib/dm/cast-foes-logic";
+import { repeatedWave } from "@/lib/dm/repeated-wave";
+import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
 import { carriedIndexes, enemyRequestSchema, enterHidden, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
@@ -328,6 +332,9 @@ function handleStartEncounter(
   // character it rolls for); a person's fight is asked for its rolls by the
   // console's façade (src/lib/dm/initiative-ask.ts), on the person's turn.
   actor: DmTurn["actor"] = "human_dm",
+  // A fight a person prepared (prepared-encounter-tool.ts): its roster is
+  // theirs, and is never taken for the last wave come again.
+  prepared = false,
 ): ToolResult {
   const parsed = parseStartArgs(rawArguments);
   if (!("args" in parsed)) {
@@ -365,10 +372,7 @@ function handleStartEncounter(
   // Resolve every requested enemy before creating anything.
   const outcome = resolveEnemyRequests(campaign.gameSettings, args.enemies, spellAuthorsFor(campaign), campaign.id);
   if ("unknownMonster" in outcome) {
-    return {
-      error: `Unknown monster "${outcome.unknownMonster}". Use a real monster slug or name, or pass cr for an invented enemy. Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
-      retry: true,
-    };
+    return unknownMonsterRefusal(campaign.id, outcome.unknownMonster, args.enemies.length, `Good picks for this world: ${suggestionLines(campaign, sheets)}.`);
   }
   if ("unknownReturning" in outcome) {
     return unknownReturning(campaign.id, outcome.unknownReturning);
@@ -377,6 +381,12 @@ function handleStartEncounter(
     return { error: `${outcome.badMount} No fight was started.`, refused: "rules" };
   }
   const resolved = outcome.resolved;
+  // The AI's alone to be sent back: a person who runs another two rats at
+  // the party means to (issue 1567).
+  const again = actor === "ai" && !prepared ? repeatedWave(campaign, resolved, args.summary ?? "") : null;
+  if (again && "refused" in again) {
+    return again.refused;
+  }
   // A character named as a foe fights as its own sheet (issue 503,
   // src/lib/dm/sheet-foes.ts): no enemy row, and not one of the party.
   const rows = resolved.filter((entry) => !entry.sheetFoe);
@@ -429,10 +439,11 @@ function handleStartEncounter(
   // measured against the characters who fight it (src/lib/dm/party-budget.ts):
   // the dead and a player's benched characters do not.
   const partyLevels = fightingParty(campaign, sheets).map((sheet) => sheet.level);
+  fitStandIns(campaign, partyLevels, standingRoster);
   const { evaluation, ceiling, stagedXp, tooDeadly } = rosterBudget(campaign, partyLevels, standingRoster);
   if (tooDeadly) {
     return {
-      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies. Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
+      error: `Too deadly for this party: adjusted XP ${stagedXp} vs an allowed ceiling of ${ceiling} (difficulty ${campaign.difficulty}). Use fewer or weaker enemies.${keepThePeople(campaign, partyLevels, standingRoster)} Good picks for this world: ${suggestionLines(campaign, sheets)}.`,
       retry: true,
     };
   }
@@ -599,6 +610,7 @@ function handleStartEncounter(
   const rollList = asked
     .map((sheet) => `${sheet.name} (characterId=${sheet.id})`)
     .join(", ");
+  const outside = actor === "ai" ? hostilesNotIn(campaign, encounter).map((npc) => npc.name) : [];
   const surprisedNames = [
     ...sheets.filter((sheet) => encounter.surprisedIds.includes(sheet.id)).map((sheet) => sheet.name),
     ...enemies.filter((enemy) => encounter.surprisedIds.includes(enemy.id)).map((enemy) => enemy.displayName),
@@ -613,7 +625,7 @@ function handleStartEncounter(
         name: enemy.displayName,
         ac: enemy.ac,
         hp: `${enemy.currentHp}/${enemy.maxHp}`,
-        ...(carry ? { returning: carry.line } : {}),
+        ...(carry ? { returning: carry.line } : fittedLine(rows[index])),
         ...(rows[index]?.hidden ? { hidden: UNSEEN_SPAWN_NOTE } : {}),
         ...pairLine(enemies, enemy),
       };
@@ -631,6 +643,10 @@ function handleStartEncounter(
           alliesNote: `${allies.map((ally) => ally.displayName).join(", ")} travel with the party and stand on its side of the board, with initiative and a token: foes may strike them, and on their turns you play them with the enemy tools against the foes (a prisoner in bonds does nothing). Each chooses for themselves whether and whom to strike, as you judge them, heeding orders like a call to hold. A turn you leave unplayed, they hold; the server never swings for them. If one falls, their record follows when the fight ends. One the story left behind earlier is not here: send npc_state withParty false for them (for a prisoner, heldBy whoever holds them now) so no later fight fields them.`,
         }
       : {}),
+    ...(again && "note" in again ? { again: again.note } : {}),
+    // Hostile, here, and left out of the roster: said while the opening is
+    // still to be told (issue 1567).
+    ...(outside.length ? { notInThisFight: notInFightLine(outside) } : {}),
     difficulty: `${evaluation.verdict} for this party`,
     ...(evaluation.verdict === "deadly" || evaluation.verdict === "beyond_deadly"
       ? { warning: "This fight can kill characters. Telegraph the danger." }
@@ -1087,7 +1103,7 @@ function handleDamageEnemy(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter. Call start_encounter first.", rawArguments);
   }
   let args: z.infer<typeof damageArgsSchema>;
   try {
@@ -1584,7 +1600,7 @@ export function applyEncounterCall(
   sheetsById: Map<string, CharacterSheet>,
   // pc_attack only: physical-dice roster and the call id its parked to-hit
   // roll answers on resume.
-  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null },
+  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null; prepared?: boolean },
 ): { result: ToolResult } {
   // Whose call it is, for what its damage counts toward (acting-party.ts).
   const { result } = withActor(actorOfCall(toolName, rawArguments, (ref) => resolveSheetRef(ref, sheets, sheetsById)?.id), () => encounterCall(campaign, turn, toolName, rawArguments, sheets, sheetsById, callContext));
@@ -1598,7 +1614,7 @@ function encounterCall(
   rawArguments: string,
   sheets: CharacterSheet[],
   sheetsById: Map<string, CharacterSheet>,
-  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null },
+  callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null; prepared?: boolean },
 ): { result: ToolResult } {
   // A companion's unpaid share refuses its attack (issue 503,
   // src/lib/dm/party-conduct.ts).
@@ -1608,7 +1624,7 @@ function encounterCall(
   }
   switch (toolName) {
     case "start_encounter": {
-      const started = handleStartEncounter(campaign, rawArguments, sheets, turn.actor);
+      const started = handleStartEncounter(campaign, rawArguments, sheets, turn.actor, callContext?.prepared);
       // Entering combat is great stress for cackle fever (afflictions.ts).
       const stress = "error" in started ? [] : afflictionsAtCombatStart(campaign, turn.id);
       return { result: stress.length ? { ...started, afflictions: stress } : started };
@@ -1618,7 +1634,7 @@ function encounterCall(
       // person prepared.
       return {
         result: runPreparedEncounter(campaign, rawArguments, (startArguments) =>
-          applyEncounterCall(campaign, turn, "start_encounter", startArguments, sheets, sheetsById, callContext).result,
+          applyEncounterCall(campaign, turn, "start_encounter", startArguments, sheets, sheetsById, { realDiceUserIds: new Set(), toolCallId: null, ...callContext, prepared: true }).result,
         ),
       };
     case "pc_attack": {

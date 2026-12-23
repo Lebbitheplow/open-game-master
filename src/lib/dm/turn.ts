@@ -28,6 +28,7 @@ import { tokenFootprint } from "@/lib/dm/board-reach";
 import { emptyTurnLine, type EmptyTurnPlayer } from "@/lib/dm/empty-turn";
 import { noteToolCallHealth } from "@/lib/tool-call-health";
 import { foesAboutBlock, lastFightBlock } from "@/lib/dm/foe-return";
+import { hostilesNotInBlock } from "@/lib/dm/cast-foes-scene";
 import { legendaryLairLines } from "@/lib/dm/legendary-tools";
 import { owedBondLines } from "@/lib/dm/pet-build";
 import { defaultSide } from "@/lib/dm/combat-sides-logic";
@@ -1218,7 +1219,8 @@ async function openTurn(
       // Who the last fight left about, so the next fight brings them back as
       // they were rather than fresh (issue #667).
       // And who fell in it, so the aftermath counts no one twice (issue #1094).
-      foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow))].filter(Boolean).join("\n"),
+      // And who is hostile and here but in no fight of it (issue 1567).
+      foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow)), hostilesNotInBlock(campaign)].filter(Boolean).join("\n"),
       boardSecrets: encounterNow ? "" : sceneSecretsLine(campaignId),
       // A storyteller-secret roll (a pact's, issue 503) stays out of the
       // part of the prompt the lead of an AI table reads in the Context tab.

@@ -368,7 +368,7 @@ export function numberDuplicates(names: string[]): string[] {
 
 // "Hunter 2" is a Hunter: the name without the number the engine (or the
 // model, or a DM) put on the end of it.
-function unnumbered(name: string): { base: string; number: number | null } {
+export function unnumbered(name: string): { base: string; number: number | null } {
   const match = /^(.*\S)\s+#?(\d{1,3})$/.exec(name.trim());
   return match ? { base: match[1], number: Number(match[2]) } : { base: name.trim(), number: null };
 }
