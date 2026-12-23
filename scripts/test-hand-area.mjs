@@ -303,7 +303,12 @@ test("a troll down at 0 reads as regenerating on the board, and as dying at its 
 
 test("the note after a jump is the route's answer", () => {
   assert.deepEqual(moveNotesFrom({ jump: { feet: 15, highJumpFeet: 6, landed: "prone (Acrobatics 7 against DC 10 in difficult terrain)" } }), [
-    { text: "Jumped 15 feet and landed prone (Acrobatics 7 against DC 10 in difficult terrain). A high jump reaches 6 feet.", tone: "move" },
+    {
+      text: "Jumped 15 feet and landed prone (Acrobatics 7 against DC 10 in difficult terrain). A high jump reaches 6 feet.",
+      tone: "move",
+      // The facts the board words in the reader's language (move-note-words.ts).
+      jump: { feet: 15, highJumpFeet: 6, landed: "prone (Acrobatics 7 against DC 10 in difficult terrain)" },
+    },
   ]);
 });
 

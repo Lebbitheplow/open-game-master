@@ -20,10 +20,11 @@ import { useLocale, useT } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
 import { CharacterPortrait, ui } from "@/lib/ui";
-import { offersImages, useCapabilities } from "@/lib/use-capabilities";
+import { hostOffers, offersImages, useCapabilities } from "@/lib/use-capabilities";
 import { OfferCopies } from "@/components/MakeItYours";
 import { SheetSections, StorySoFar, type CharacterEvent } from "./SheetSections";
 import { currentQuery, navigateTo, workshopReturnPath } from "@/lib/navigation";
+import { ExtraFeatsDialog } from "./ExtraFeatsDialog";
 import { UseInCampaignDialog } from "./UseInCampaignDialog";
 import { slugOf } from "@/lib/language/text-logic";
 import { registerWorkshopClasses, workshopClassName } from "@/lib/classes/workshop-registry";
@@ -100,10 +101,13 @@ export default function CharacterDetailPage({
   const [exportNote, setExportNote] = useState("");
   const [cropping, setCropping] = useState(false);
   const [seating, setSeating] = useState(false);
+  const [gifting, setGifting] = useState(false);
   const [painting, setPainting] = useState(false);
   const [portraitError, setPortraitError] = useState("");
   // "Paint one" only where the server has an image model to paint with.
-  const canPaint = offersImages(useCapabilities());
+  const capabilities = useCapabilities();
+  const canPaint = offersImages(capabilities);
+  const givesFeats = hostOffers(capabilities, "extraFeats");
   const pollCount = useRef(0);
   const { share, dialog: shareDialog } = useShare();
 
@@ -570,7 +574,7 @@ export default function CharacterDetailPage({
       </ContextMenu>
 
       <OfferCopies>
-        <SheetSections sheet={sheet} level={character.level} />
+        <SheetSections sheet={sheet} level={character.level} onExtraFeats={givesFeats ? () => setGifting(true) : undefined} />
       </OfferCopies>
       <div className="mt-4">
         <StorySoFar events={events} />
@@ -584,6 +588,16 @@ export default function CharacterDetailPage({
           role={character.role}
           seatedIn={(character.campaigns ?? []).map((assignment) => assignment.campaignId)}
           onClose={() => setSeating(false)}
+        />
+      ) : null}
+
+      {gifting ? (
+        <ExtraFeatsDialog<LibraryCharacter>
+          characterId={characterId}
+          sheet={sheet}
+          level={character.level}
+          onSaved={setCharacter}
+          onClose={() => setGifting(false)}
         />
       ) : null}
 

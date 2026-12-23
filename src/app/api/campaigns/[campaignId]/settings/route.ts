@@ -6,7 +6,8 @@ import { isCustomThemeChoice } from "@/lib/custom-themes/client";
 import { campaignThemeLook } from "@/lib/db/custom-themes";
 import { gameSettingsSchema } from "@/lib/schemas/game-settings";
 import { layOver } from "@/lib/schemas/parse-keeping-valid";
-import { publishPersisted } from "@/lib/events";
+import { onlineUserIds, publishPersisted } from "@/lib/events";
+import { storyLanguages, translateRecent } from "@/lib/dm/story-translation";
 import { requestDmTurn, wakeForWaitingPlayers } from "@/lib/dm/loop";
 import { settleTableWait } from "@/lib/dm/table-wait";
 import { ttsBackend } from "@/lib/tts-backend";
@@ -99,6 +100,12 @@ export async function PATCH(
     gameSettings,
     ...(sent.has("appearanceTheme") ? { customTheme: campaignThemeLook({ id: campaignId, gameSettings }) } : {}),
   });
+  // Said yes to translating the story on a paid model: those at the table who
+  // read another language are owed the scene they are in, not only what is
+  // told next (src/lib/dm/story-translation.ts).
+  if (sent.has("storyTranslation") && gameSettings.storyTranslation && !context.campaign.gameSettings.storyTranslation) {
+    translateRecent(campaignId, storyLanguages(campaignId, gameSettings.tableLanguage, onlineUserIds(campaignId)));
+  }
   // Wait for the table switched off or its time shortened: posts it held
   // are answered now rather than at the next post, and every seat is told.
   if (sent.has("waitForTable") || sent.has("waitForTableSeconds")) {

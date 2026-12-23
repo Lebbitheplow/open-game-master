@@ -166,6 +166,59 @@ export function keyedFeatChoices<T>(choices: Record<string, T> | undefined): Rec
 }
 export const featChoicesSchema = z.record(z.string().trim().min(1).max(80), featPicksSchema).transform(keyedFeatChoices);
 
+// A feat beyond what the character's level or race earned (issue 1542): the
+// GM's gift at a table, or one the owner gave their own hero in the library.
+// The feat itself also stands in `feats`, where every engine reads it like
+// any other; this entry says it is extra, who gave it, and what it added, so
+// it never spends an improvement and can be taken back whole
+// (src/lib/srd/extra-feats.ts).
+export const EXTRA_FEATS_MAX = 10;
+const gaveList = z.array(z.string().trim().min(1).max(120)).max(TRAINING_LIST_MAX).optional();
+export const extraFeatSchema = z.object({
+  feat: z.string().trim().min(1).max(80),
+  // The score it raises, where the feat leaves that open.
+  ability: z.enum(ABILITIES).optional(),
+  // Its own picks, in the shape featChoices keeps them.
+  picks: featPicksSchema.optional(),
+  // Who gave it, as the table knows them; blank reads as "the GM". Written
+  // by the server, never taken from a request.
+  by: z.string().trim().max(60).default(""),
+  // The table whose GM gave it. It comes along to that table again without
+  // asking. Absent on one the owner gave in the library.
+  campaignId: z.string().trim().max(80).optional(),
+  // The tables whose GM let the hero bring it along, so it comes back to
+  // them without asking again.
+  allowedAt: z.array(z.string().trim().min(1).max(80)).max(20).optional(),
+  // Brought from a library to a table its player does not run: "waiting" for
+  // whoever runs the story, or "out", left out by them. Neither is on the
+  // sheet. Absent: the character has it.
+  state: z.enum(["waiting", "out"]).optional(),
+  // What taking it added to this sheet and nothing else had given, so taking
+  // it back takes exactly that. Absent while the feat is not applied.
+  gave: z
+    .object({
+      points: z.number().int().min(0).max(2).optional(),
+      saves: z.array(z.enum(ABILITIES)).max(6).optional(),
+      languages: gaveList,
+      skills: gaveList,
+      expertise: gaveList,
+      weapons: gaveList,
+      tools: gaveList,
+      armor: gaveList,
+      cantrips: gaveList,
+      spells: gaveList,
+      rituals: gaveList,
+      features: gaveList,
+      // The character had no spell lists before this feat taught a spell.
+      block: z.literal(true).optional(),
+      // The picks in featChoices under the feat's name are this feat's.
+      choice: z.literal(true).optional(),
+    })
+    .optional(),
+});
+export type ExtraFeat = z.infer<typeof extraFeatSchema>;
+export const extraFeatsSchema = z.array(extraFeatSchema).max(EXTRA_FEATS_MAX);
+
 // Expertise doubles a proficiency the character holds, so the list is
 // bounded by those: every skill and thieves' tools. It stopped at six, which
 // refused a rogue 6 / bard 10, whom SRD 5.1 gives eight (Rogue at 1st and
@@ -643,6 +696,9 @@ export const createSheetSchema = z.object({
   // Expert's skill and expertise, Weapon Master's four weapons), keyed by
   // the feat's name; src/lib/srd/feat-grants.ts applies them.
   featChoices: featChoicesSchema.optional(),
+  // The feats beyond what was earned (extraFeatSchema). Optional: a sheet
+  // written before the field, or by an app built before it, has none.
+  extraFeats: extraFeatsSchema.optional(),
   // The same for a background: the skills a content-pack background offers
   // as a pick ("Persuasion, and either Insight or History").
   backgroundChoices: z
@@ -930,6 +986,9 @@ export const fullPatchSheetSchema = patchSheetSchema.extend({
   // (class/subclass = first entry, level = summed) in patchSheet.
   classes: z.array(classEntrySchema).max(3).optional(),
   hitDicePools: z.array(hitDicePoolSchema).max(3).optional(),
+  // The feats beyond what was earned. Here for the undo's pre-images; a
+  // route never takes them as sent (src/lib/characters/extra-feats.ts).
+  extraFeats: extraFeatsSchema.optional(),
 });
 export type FullPatchSheetInput = z.infer<typeof fullPatchSheetSchema>;
 
@@ -1057,6 +1116,9 @@ export type CharacterSheet = {
   // The picks its feats and subclass grants were made with, by name (the
   // library copy's own field). Absent on a sheet that records none.
   featChoices?: CreateSheetInput["featChoices"];
+  // The feats it holds beyond what was earned, and the ones it brought that
+  // wait for whoever runs the story (extraFeatSchema). Absent when none.
+  extraFeats?: ExtraFeat[];
   createdAt: string;
   updatedAt: string;
 };

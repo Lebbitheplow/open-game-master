@@ -1,0 +1,2628 @@
+{
+  "note": "English a reader sees that did not go through t() or requestT() when scripts/test-untranslated-text.mjs was written (issue #1499), by file; {…} stands for a value, and a text written twice in a file is listed twice. This list only shrinks: `node scripts/shrink-untranslated-text.mjs` strikes off what is translated, and a new text goes through t() instead of in here. After a merge conflict, keep either side and run that command.",
+  "texts": {
+    "app/admin/AddonParts.tsx": [
+      "Changes:",
+      "Download {…}",
+      "Each part downloads on its own: pick the ones your tables play. You can change this later on its card.",
+      "Its page",
+      "None of its {…} parts chosen.",
+      "Parts to download",
+      "about",
+      "by",
+      "by",
+      "up to",
+      "up to",
+      "{…} of {…} chosen, {…}{…}.",
+      "· parts from"
+    ],
+    "app/admin/AdminAddonCard.tsx": [
+      "Keep as it was",
+      "Remove",
+      "Save parts",
+      "{…} on or off"
+    ],
+    "app/admin/AdminAddonsPanel.tsx": [
+      "Reading:",
+      "off"
+    ],
+    "app/admin/AdminWorldsPanel.tsx": [
+      "off",
+      "{…} of {…}",
+      "{…} of {…}",
+      "{…} of {…}"
+    ],
+    "app/admin/ToolsDroppedLine.tsx": [
+      ") ran without its tools: the model server refused them, so nothing was rolled, moved or applied. Turn on tool calling on that server (for llama.cpp's llama-server, start it with --jinja).",
+      "The GM's last turn ("
+    ],
+    "app/api/addons/[addonId]/assets/[...path]/route.ts": [
+      "Not found."
+    ],
+    "app/api/addons/[addonId]/ui/[...path]/route.ts": [
+      "Not found."
+    ],
+    "app/api/addons/tasks/[taskId]/route.ts": [
+      "That run is not here any more.",
+      "That run is not here any more."
+    ],
+    "app/api/addons/tasks/route.ts": [
+      "That is not a run this server knows how to start.",
+      "That upload is not open. Send the file again."
+    ],
+    "app/api/addons/uploads/[uploadId]/route.ts": [
+      "Name the offset this piece starts at.",
+      "Send pieces of up to {…} bytes, with their size.",
+      "That piece did not arrive whole.",
+      "That upload is not open."
+    ],
+    "app/api/addons/uploads/route.ts": [
+      "Send the file's name, type and size (up to 2 GB)."
+    ],
+    "app/api/admin/addons/[addonId]/route.ts": [
+      "Accept the permissions it asks for to switch it on.",
+      "Invalid change.",
+      "Its manifest does not read, so its parts cannot be checked.",
+      "Its manifest does not read, so its settings cannot be checked.",
+      "Send do: test, stop, setup, cancel-setup or update.",
+      "That addon cannot run here.",
+      "That addon is not installed.",
+      "That addon is not installed.",
+      "Updating from GitHub needs \"Install addons from files and links\" switched on.",
+      "{…} cannot run beside {…}: {…} Switch {…} off first."
+    ],
+    "app/api/admin/addons/route.ts": [
+      "A catalog address starts with https://, or is off.",
+      "Installing addons from links is switched off. Switch on \"Install addons from files and links\" first.",
+      "Send do: install, do: install-github or do: config.",
+      "The catalog does not list that addon.",
+      "This server has its addon catalog turned off.",
+      "{…} has no part \"{…}\"."
+    ],
+    "app/api/admin/addons/upload/route.ts": [
+      "An addon archive installed from a file may be up to 64 MB.",
+      "Installing addons from files is switched off. Switch on \"Install addons from files and links\" under Addons first.",
+      "Send the archive with its size.",
+      "The archive did not arrive whole. Try again."
+    ],
+    "app/api/admin/ambience/route.ts": [
+      "Give a pack URL or leave it out for the release pack.",
+      "The pack URL has to be http or https."
+    ],
+    "app/api/admin/backend-probe/route.ts": [
+      "Invalid probe request.",
+      "No story model is set.",
+      "No utility model is set; utility calls run on the story model. Set a model or probe the story backend.",
+      "Probe failed."
+    ],
+    "app/api/admin/backup/[name]/route.ts": [
+      "No such backup archive.",
+      "No such backup archive."
+    ],
+    "app/api/admin/backup/route.ts": [
+      "Backup failed.",
+      "Send includeModels as true or false."
+    ],
+    "app/api/admin/invites/[code]/route.ts": [
+      "No such invite code."
+    ],
+    "app/api/admin/invites/route.ts": [
+      "Invalid input."
+    ],
+    "app/api/admin/models/route.ts": [
+      "Unknown request."
+    ],
+    "app/api/admin/player-webhooks/route.ts": [
+      "Invalid input.",
+      "Invalid input."
+    ],
+    "app/api/admin/report-bundle/route.ts": [
+      "Say which parts to include, each yes or no."
+    ],
+    "app/api/admin/reports/[reportId]/route.ts": [
+      "Invalid request.",
+      "Report not found."
+    ],
+    "app/api/admin/restore/route.ts": [
+      "Invalid request.",
+      "Restore failed."
+    ],
+    "app/api/admin/settings/route.ts": [
+      "Invalid settings."
+    ],
+    "app/api/admin/setup/route.ts": [
+      "Unknown action.",
+      "Unknown setup state."
+    ],
+    "app/api/admin/speech/route.ts": [
+      "Say which model to install: dictation, sessions or voices."
+    ],
+    "app/api/admin/storage/route.ts": [
+      "Storage action failed.",
+      "Unknown action.",
+      "Unknown action."
+    ],
+    "app/api/admin/users/[userId]/reset-password/route.ts": [
+      "User not found.",
+      "You can't reset your own password: it would sign you out of your own world.",
+      "You can't reset your own password: it would sign you out. Change it in Settings."
+    ],
+    "app/api/admin/users/[userId]/route.ts": [
+      "Invalid input.",
+      "There must be at least one admin.",
+      "User not found.",
+      "User not found.",
+      "You can't delete your own account.",
+      "You can't demote yourself."
+    ],
+    "app/api/admin/world/route.ts": [
+      "Not found.",
+      "The world transfer failed.",
+      "Unknown action.",
+      "Unknown action."
+    ],
+    "app/api/auth/change-password/route.ts": [
+      "Current password is wrong.",
+      "Invalid input."
+    ],
+    "app/api/auth/discord/start/route.ts": [
+      "Discord sign-in is not configured."
+    ],
+    "app/api/auth/recover-owner/route.ts": [
+      "Invalid input.",
+      "Not found.",
+      "Only the app that hosts this world can do that.",
+      "This world has no owner yet."
+    ],
+    "app/api/auth/register/route.ts": [
+      "Ask the host for the table's room code; that is the way into this world.",
+      "Invalid input.",
+      "Signups are disabled.",
+      "That invite code is not valid (or has been used up).",
+      "That room code does not match a campaign on this server.",
+      "That setup code is not right. Copy it from the server log.",
+      "That username is taken.",
+      "The app that hosts this world makes its first account. Open the app and choose Enter my world.",
+      "This server has just been set up. Log in instead.",
+      "This server has just been set up. Log in instead.",
+      "This server has no accounts yet. Enter the setup code from the server log to create the admin account.",
+      "This server needs an invite code to create an account.",
+      "Too many attempts. Try again in {…}s."
+    ],
+    "app/api/auth/token/route.ts": [
+      "Invalid input.",
+      "Too many attempts. Try again in {…}s.",
+      "Wrong username or password."
+    ],
+    "app/api/campaigns/[campaignId]/actions/route.ts": [
+      "No hit is open for {…} to answer now. Send it as the hero whose turn it is, or as table talk.",
+      "that character",
+      "{…} acts on their own turn; between turns only their reaction cards are played.",
+      "{…} has already used their reaction; it comes back at the start of their next turn.",
+      "{…} is not under your command; the GM plays them."
+    ],
+    "app/api/campaigns/[campaignId]/ambience/route.ts": [
+      "Name a bed, a music cue or a sound.",
+      "Name a bed, a music cue or a sound."
+    ],
+    "app/api/campaigns/[campaignId]/audit/[entryId]/undo/route.ts": [
+      "Audit entry not found.",
+      "Send confirm as true or false.",
+      "That change predates undo support.",
+      "That change was already undone."
+    ],
+    "app/api/campaigns/[campaignId]/battle-map/draw/route.ts": [
+      "Drawing on the board is off at this table.",
+      "Nothing of yours to erase.",
+      "Say which drawing.",
+      "That is not a drawing.",
+      "That is not a drawing.",
+      "There is no board to draw on.",
+      "There is no board."
+    ],
+    "app/api/campaigns/[campaignId]/battle-map/move/route.ts": [
+      "Dragging a grappled creature halves {…}'s speed: that move costs {…} feet and {…} are left this turn.",
+      "It is {…}'s turn to move.",
+      "Moving carefully at half speed doubles every square: that move costs {…} feet and {…} are left this turn.",
+      "The door there is locked.",
+      "There is no room beside ({…},{…}) to set down the creature {…} drags. Choose another square.",
+      "You are prone: standing costs half your speed and every foot crawled costs one extra. You cannot reach that tile this turn.",
+      "You cannot move while {…} holds you (speed 0).",
+      "You cannot reach that tile this turn.",
+      "another combatant",
+      "exhaustion level {…}",
+      "{…} is not grappling anyone on the board, so there is nothing to drag. Move without dragging.",
+      "{…} is prone; they stand up before dragging anyone."
+    ],
+    "app/api/campaigns/[campaignId]/battle-map/ping/route.ts": [
+      "Invalid ping.",
+      "There is no board to point at."
+    ],
+    "app/api/campaigns/[campaignId]/calendar/events/[eventId]/route.ts": [
+      "No such event."
+    ],
+    "app/api/campaigns/[campaignId]/calendar/events/route.ts": [
+      "An event needs a title and a day."
+    ],
+    "app/api/campaigns/[campaignId]/chapters/[chapterId]/route.ts": [
+      "Chapter not found.",
+      "Invalid chapter update."
+    ],
+    "app/api/campaigns/[campaignId]/chapters/rollback/route.ts": [
+      "Invalid rewind request.",
+      "No rewind point exists for that chapter.",
+      "The rewind failed."
+    ],
+    "app/api/campaigns/[campaignId]/clone/route.ts": [
+      "Invalid clone.",
+      "Set a new password to continue."
+    ],
+    "app/api/campaigns/[campaignId]/codex/[kind]/[entryId]/route.ts": [
+      "Say whether to pin or hide the entry.",
+      "There is no such entry.",
+      "There is no such entry.",
+      "There is no such entry."
+    ],
+    "app/api/campaigns/[campaignId]/codex/rename/route.ts": [
+      "Say who or what to rename, and the new name."
+    ],
+    "app/api/campaigns/[campaignId]/companions/[characterId]/keep/route.ts": [
+      "That is not a companion at this table."
+    ],
+    "app/api/campaigns/[campaignId]/companions/[characterId]/portrait/route.ts": [
+      "That is not a companion at this table."
+    ],
+    "app/api/campaigns/[campaignId]/companions/[characterId]/route.ts": [
+      "Could not change who commands them.",
+      "Only a player at the table can command a companion.",
+      "Say who commands them in fights: a player, or nobody for the GM.",
+      "That is not a companion at this table.",
+      "{…} will not take orders while what the party did stands between them. Their conscience has to climb back first."
+    ],
+    "app/api/campaigns/[campaignId]/companions/adopt/route.ts": [
+      "{…} cannot be handed to the GM yet. {…} {…}",
+      "{…} is a player's character. Only a character whose library entry is an ally the GM plays can be handed to the GM.",
+      "{…} is already an ally the GM plays."
+    ],
+    "app/api/campaigns/[campaignId]/companions/create/route.ts": [
+      "A companion cannot join the party here yet. {…} {…}",
+      "Invalid companion sheet.",
+      "That companion is not in your library.",
+      "{…} has left this party. Only the story can bring them back to this table.",
+      "{…} is already at this table."
+    ],
+    "app/api/campaigns/[campaignId]/companions/request/route.ts": [
+      "Companions are disabled for this campaign.",
+      "The campaign is not active.",
+      "The party already has its full number of companions.",
+      "This table has its own Game Master. Build the companion instead."
+    ],
+    "app/api/campaigns/[campaignId]/coordination/route.ts": [
+      "Invalid request.",
+      "Only the lead resolves the plan early.",
+      "Only the lead sets the plan aside.",
+      "The party is not coordinating right now.",
+      "Whoever steers the story opens a coordinated plan.",
+      "Whoever steers the story sets the plan's order."
+    ],
+    "app/api/campaigns/[campaignId]/corrections/route.ts": [
+      "Name the fixes and one reason."
+    ],
+    "app/api/campaigns/[campaignId]/cover/route.ts": [
+      "Could not save the cover.",
+      "The cover must be an image uploaded to this server.",
+      "This server has no image backend, so it cannot paint a cover. Upload one instead."
+    ],
+    "app/api/campaigns/[campaignId]/discord/route.ts": [
+      "Only a campaign posts to Discord, not a workshop or a test fight.",
+      "Only a person at the table can change the campaign's Discord channel.",
+      "Only a person at the table can post to the campaign's Discord.",
+      "Paste the channel's webhook address, or nothing to remove it.",
+      "The only thing to do here is send a test post.",
+      "This campaign has no Discord channel yet. Paste its webhook first."
+    ],
+    "app/api/campaigns/[campaignId]/discord/share/route.ts": [
+      "Only a campaign posts to Discord, not a workshop or a test fight.",
+      "Only a person at the table can post to the campaign's Discord.",
+      "Only a picture card (PNG) or a PDF can be sent to Discord.",
+      "Send the picture or the PDF as a file.",
+      "That is too large to post to Discord: 8 MB at most.",
+      "That is too large to post to Discord: 8 MB at most.",
+      "The caption is too long.",
+      "This campaign has no Discord channel. Whoever runs the game can add one in the campaign's settings.",
+      "You have sent a lot to Discord just now. Try again in {…} seconds."
+    ],
+    "app/api/campaigns/[campaignId]/disputes/[disputeId]/route.ts": [
+      "Already settled."
+    ],
+    "app/api/campaigns/[campaignId]/disputes/route.ts": [
+      "Say which passage, in a few words."
+    ],
+    "app/api/campaigns/[campaignId]/dm-turn/retry/route.ts": [
+      "Invalid retry request."
+    ],
+    "app/api/campaigns/[campaignId]/dm-turn/stop/route.ts": [
+      "Invalid stop request.",
+      "The GM already finished that."
+    ],
+    "app/api/campaigns/[campaignId]/dm/assist/statblock/route.ts": [
+      "Invalid lookup.",
+      "No monster by that name."
+    ],
+    "app/api/campaigns/[campaignId]/dm/assist/suggest/route.ts": [
+      "Say what the player is trying to do."
+    ],
+    "app/api/campaigns/[campaignId]/dm/attributes/route.ts": [
+      "Say what to set, and on what."
+    ],
+    "app/api/campaigns/[campaignId]/dm/beats/draft/route.ts": [
+      "The adventure has not started yet."
+    ],
+    "app/api/campaigns/[campaignId]/dm/beats/route.ts": [
+      "The adventure has not started yet.",
+      "Write a sentence or two first."
+    ],
+    "app/api/campaigns/[campaignId]/dm/bestiary/[monsterId]/route.ts": [
+      "No such monster.",
+      "No such monster.",
+      "No such monster.",
+      "Only the workshop's owner can delete a monster for good. You can forget it, and bring it back.",
+      "That is not a stat block."
+    ],
+    "app/api/campaigns/[campaignId]/dm/bestiary/route.ts": [
+      "That is not a monster this can start from.",
+      "That monster is not in the content pack."
+    ],
+    "app/api/campaigns/[campaignId]/dm/board/route.ts": [
+      "Name the token or the combatant to hide.",
+      "That is not something the board can do.",
+      "There is no board on the table."
+    ],
+    "app/api/campaigns/[campaignId]/dm/bundle/book/route.ts": [
+      "Send the book's name, blurb and credits as a manifest."
+    ],
+    "app/api/campaigns/[campaignId]/dm/clock/route.ts": [
+      "Pick a preset or write a calendar.",
+      "Say how to move the clock."
+    ],
+    "app/api/campaigns/[campaignId]/dm/clocks/[clockId]/route.ts": [
+      "Say how many segments to move it, forward or back.",
+      "That clock could not be read.",
+      "That clock is already gone.",
+      "That clock is gone. Read the list again.",
+      "What that clock belongs to is not in this campaign. Pick again."
+    ],
+    "app/api/campaigns/[campaignId]/dm/clocks/route.ts": [
+      "That clock could not be read.",
+      "What that clock belongs to is not in this campaign. Pick again."
+    ],
+    "app/api/campaigns/[campaignId]/dm/clues/[clueId]/route.ts": [
+      "A workshop is prep: clues are given to a party in a campaign.",
+      "That clue could not be read.",
+      "That clue is already gone.",
+      "That clue is gone. Read the list again."
+    ],
+    "app/api/campaigns/[campaignId]/dm/clues/learned/route.ts": [
+      "A workshop is prep: a party learns secrets in a campaign.",
+      "Say which secret, and whether the party knows it."
+    ],
+    "app/api/campaigns/[campaignId]/dm/clues/route.ts": [
+      "That clue could not be read."
+    ],
+    "app/api/campaigns/[campaignId]/dm/cover/route.ts": [
+      "Covering is off; turn it on in Table settings, under AI storytelling and allies.",
+      "Say how many answers to hand over, up to {…}."
+    ],
+    "app/api/campaigns/[campaignId]/dm/curtain/route.ts": [
+      "Say whether the standby screen goes down or up."
+    ],
+    "app/api/campaigns/[campaignId]/dm/describe-change/route.ts": [
+      "Say what should change."
+    ],
+    "app/api/campaigns/[campaignId]/dm/effects/route.ts": [
+      "Only the Game Master can lift an effect.",
+      "Say which effect.",
+      "That effect is already gone."
+    ],
+    "app/api/campaigns/[campaignId]/dm/encounter-templates/[templateId]/deploy/route.ts": [
+      "A workshop has no table to deploy to. Test this fight with Test fight, on the website or in an updated app, or bring it into a campaign and deploy it there.",
+      "No such prepared encounter.",
+      "Nothing in this world is called \"{…}\". Fix the roster before the storyteller can run it.",
+      "That fight has nobody in it yet. Give it a roster before the storyteller can run it.",
+      "That fight is beyond the party as it stands, even cut down to its strongest creature. Change its roster, or cue it when they are stronger.",
+      "The fight's opening could not be read: {…} {…}.",
+      "is not valid",
+      "the request"
+    ],
+    "app/api/campaigns/[campaignId]/dm/encounter-templates/[templateId]/fit/route.ts": [
+      "No such prepared encounter.",
+      "Say how many heroes, their level and how hard the fight should be."
+    ],
+    "app/api/campaigns/[campaignId]/dm/enemy-hp/route.ts": [
+      "Name the enemy and the hit points it now has.",
+      "That enemy is not in the fight running now."
+    ],
+    "app/api/campaigns/[campaignId]/dm/initiative/route.ts": [
+      "That is not an edit the order takes."
+    ],
+    "app/api/campaigns/[campaignId]/dm/invoke/route.ts": [
+      "Pick an action to run.",
+      "The adventure has not started yet."
+    ],
+    "app/api/campaigns/[campaignId]/dm/map-studio/paint/route.ts": [
+      "Invalid brush strokes.",
+      "That is not a shape this map knows.",
+      "That is not a shape this map knows."
+    ],
+    "app/api/campaigns/[campaignId]/dm/map-studio/route.ts": [
+      "Invalid map settings."
+    ],
+    "app/api/campaigns/[campaignId]/dm/maps/[mapId]/route.ts": [
+      "A workshop has no table to put a map on. Draw a prepared fight on it, then test that fight from Encounters.",
+      "Invalid map edit.",
+      "Invalid request.",
+      "That is not a shape this map knows.",
+      "That is not a shape this map knows.",
+      "That map is not in this library.",
+      "That map is not in this library.",
+      "That map is not in this library."
+    ],
+    "app/api/campaigns/[campaignId]/dm/maps/route.ts": [
+      "Invalid map."
+    ],
+    "app/api/campaigns/[campaignId]/dm/messages/[messageId]/image/route.ts": [
+      "Only a GM passage can carry a picture.",
+      "That is not an uploaded image.",
+      "That passage is no longer there.",
+      "That passage is no longer there."
+    ],
+    "app/api/campaigns/[campaignId]/dm/monsters/route.ts": [
+      "The adventure has not started yet.",
+      "The monsters are yours to run; turn on AI monsters in Table settings, under AI storytelling and allies."
+    ],
+    "app/api/campaigns/[campaignId]/dm/next-session/route.ts": [
+      "A workshop has no next session yet: bring it into a campaign first."
+    ],
+    "app/api/campaigns/[campaignId]/dm/npcs/[npcId]/route.ts": [
+      "Invalid NPC.",
+      "That NPC is not at this table.",
+      "That NPC is not at this table.",
+      "That NPC is not at this table.",
+      "{…} is already someone else at this table."
+    ],
+    "app/api/campaigns/[campaignId]/dm/npcs/generate/route.ts": [
+      "Invalid request."
+    ],
+    "app/api/campaigns/[campaignId]/dm/npcs/route.ts": [
+      "Invalid NPC.",
+      "{…} is already someone at this table."
+    ],
+    "app/api/campaigns/[campaignId]/dm/party/route.ts": [
+      "Say what to change about the party."
+    ],
+    "app/api/campaigns/[campaignId]/dm/resolve-card/route.ts": [
+      "Ask about up to {…} waiting actions at a time."
+    ],
+    "app/api/campaigns/[campaignId]/dm/roll-tables/[tableId]/roll/route.ts": [
+      "Every result on that table has been drawn. Reset it to deal again.",
+      "No such table.",
+      "That table has no rows to roll on."
+    ],
+    "app/api/campaigns/[campaignId]/dm/roll-tables/[tableId]/route.ts": [
+      "Another table here is already called {…}. Give this one a name of its own, so a row that says \"@table: {…}\" knows which to roll.",
+      "Invalid edit.",
+      "No rows found in that.",
+      "No such table.",
+      "No such table."
+    ],
+    "app/api/campaigns/[campaignId]/dm/roll-tables/generate/route.ts": [
+      "Say what the table should be about."
+    ],
+    "app/api/campaigns/[campaignId]/dm/roll-tables/route.ts": [
+      "A table needs a name and some rows.",
+      "No rows found in that."
+    ],
+    "app/api/campaigns/[campaignId]/dm/seat/route.ts": [
+      "A human-run game needs someone in the GM seat. Switch to the AI instead.",
+      "Could not move that seat.",
+      "Only the Game Master can hand out the GM seats.",
+      "Say which seat, and who fills it.",
+      "That player is not at this table.",
+      "The AI runs this game; there is no GM seat to fill.",
+      "They already run the game; a co-GM has to be someone else."
+    ],
+    "app/api/campaigns/[campaignId]/dm/storyboard/[beatId]/route.ts": [
+      "No such card.",
+      "No such card.",
+      "That card could not be read."
+    ],
+    "app/api/campaigns/[campaignId]/dm/storyboard/route.ts": [
+      "That card could not be read."
+    ],
+    "app/api/campaigns/[campaignId]/dm/timer/route.ts": [
+      "That is not something the timer does. A timer runs from {…} seconds to an hour."
+    ],
+    "app/api/campaigns/[campaignId]/dm/workbench/route.ts": [
+      "A roster needs at least one monster.",
+      "Nothing in the bestiary answers to \"{…}\"."
+    ],
+    "app/api/campaigns/[campaignId]/encounter/route.ts": [
+      "No active encounter."
+    ],
+    "app/api/campaigns/[campaignId]/events/route.ts": [
+      "The server is holding too many live connections. Retrying shortly."
+    ],
+    "app/api/campaigns/[campaignId]/factions/[factionId]/route.ts": [
+      "A god's favour belongs to one character: say whose.",
+      "A workshop has no party to stand with a faction. Set its attitude instead.",
+      "Faction not found.",
+      "Invalid faction.",
+      "Not an uploaded file.",
+      "Whoever brought it down is not a character of this campaign. Pick again."
+    ],
+    "app/api/campaigns/[campaignId]/factions/patron/route.ts": [
+      "Character not found.",
+      "Say which character and which god.",
+      "That is not one of this world's gods."
+    ],
+    "app/api/campaigns/[campaignId]/factions/route.ts": [
+      "A faction needs a name.",
+      "Invalid faction.",
+      "Not an uploaded file."
+    ],
+    "app/api/campaigns/[campaignId]/facts/route.ts": [
+      "Fact not found.",
+      "Fact not found.",
+      "Invalid patch."
+    ],
+    "app/api/campaigns/[campaignId]/floor/route.ts": [
+      "Pick at least one living player character to give the floor to.",
+      "That floor request could not be read.",
+      "The initiative order owns the floor while a fight is running."
+    ],
+    "app/api/campaigns/[campaignId]/import/route.ts": [
+      "Choose what to bring in.",
+      "Invalid import.",
+      "Invalid preview.",
+      "Only the person steering the story can import prep.",
+      "Only the person steering the story reads this.",
+      "Source not found.",
+      "Source not found.",
+      "The campaign has ended."
+    ],
+    "app/api/campaigns/[campaignId]/invite/route.ts": [
+      "Could not regenerate the invite code."
+    ],
+    "app/api/campaigns/[campaignId]/item-proposals/[proposalId]/route.ts": [
+      "Choose an answer: join, play_along, report or refuse.",
+      "Invalid action.",
+      "Only that character's player can answer this.",
+      "Only that character's player can answer this.",
+      "Only the lead can withdraw an advance.",
+      "Only the offer's player or the lead can do that.",
+      "Only the other side, the offerer or the lead can do that.",
+      "Only whoever runs the story can withdraw this.",
+      "Romance is off at this table now, so the advance was withdrawn.",
+      "The offer could not be applied: {…}",
+      "The offer was already resolved.",
+      "The offer was already resolved.",
+      "The offer was already resolved.",
+      "The offer was already resolved.",
+      "The trade could not go through: {…}"
+    ],
+    "app/api/campaigns/[campaignId]/item-proposals/route.ts": [
+      "Offer something, or ask for something.",
+      "Pick another character at this table.",
+      "That offer could not be read.",
+      "You have no character to trade with."
+    ],
+    "app/api/campaigns/[campaignId]/lead-note/route.ts": [
+      "That direction could not be read.",
+      "The campaign is not active.",
+      "Write the direction first."
+    ],
+    "app/api/campaigns/[campaignId]/lead/route.ts": [
+      "That user is not in this campaign.",
+      "That user is not in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/locations/[locationId]/map/route.ts": [
+      "Location not found.",
+      "Location not found.",
+      "Location not found.",
+      "That is not an uploaded image.",
+      "This server has no image model to draw with. Upload a map instead."
+    ],
+    "app/api/campaigns/[campaignId]/locations/[locationId]/populate/route.ts": [
+      "No such place."
+    ],
+    "app/api/campaigns/[campaignId]/lore-check/route.ts": [
+      "Could not update the message.",
+      "Invalid accept request.",
+      "Invalid lore-check request.",
+      "Message not found.",
+      "Only GM narration can be rewritten."
+    ],
+    "app/api/campaigns/[campaignId]/lore/[entryId]/attachment-text/route.ts": [
+      "That PDF is not one of this server's uploads.",
+      "That lore entry has no PDF.",
+      "That text could not be read."
+    ],
+    "app/api/campaigns/[campaignId]/lore/[entryId]/roll/route.ts": [
+      "A workshop keeps no rolls. Roll it at a table.",
+      "No such lore entry.",
+      "Say which die to roll.",
+      "That entry has no die there to roll."
+    ],
+    "app/api/campaigns/[campaignId]/lore/[entryId]/route.ts": [
+      "Invalid lore entry.",
+      "Lore entry not found.",
+      "Not an uploaded PDF.",
+      "Not an uploaded file."
+    ],
+    "app/api/campaigns/[campaignId]/lore/preview/route.ts": [
+      "Pick a turn, or write a line the players might say.",
+      "That turn is no longer in the recent transcript. Pick another."
+    ],
+    "app/api/campaigns/[campaignId]/lore/route.ts": [
+      "Invalid lore entry.",
+      "Invalid lore entry.",
+      "Not an uploaded PDF.",
+      "Not an uploaded file."
+    ],
+    "app/api/campaigns/[campaignId]/members/me/route.ts": [
+      "Invalid member update.",
+      "This campaign does not allow physical dice."
+    ],
+    "app/api/campaigns/[campaignId]/messages/[messageId]/continue/route.ts": [
+      "Only the GM's most recent message can be continued.",
+      "The GM is mid-turn; try again after."
+    ],
+    "app/api/campaigns/[campaignId]/messages/[messageId]/edit/route.ts": [
+      "Could not save the edit.",
+      "Invalid edit.",
+      "Message not found.",
+      "Only GM narration can be edited."
+    ],
+    "app/api/campaigns/[campaignId]/messages/[messageId]/narrate/route.ts": [
+      "Message not found.",
+      "Narration failed. Check that the speech service is reachable.",
+      "Narration failed. {…}",
+      "Narration is switched off on this server (Admin > Speech).",
+      "Only the GM's narration can be voiced."
+    ],
+    "app/api/campaigns/[campaignId]/messages/[messageId]/renarrate/route.ts": [
+      "Invalid reroll request.",
+      "Invalid select request.",
+      "Only the GM's most recent message can be rerolled.",
+      "The GM is mid-turn; try again after."
+    ],
+    "app/api/campaigns/[campaignId]/messages/[messageId]/take-back/route.ts": [
+      "Invalid take-back request."
+    ],
+    "app/api/campaigns/[campaignId]/messages/route.ts": [
+      "before must be a message seq and limit a whole number from 1 to {…}."
+    ],
+    "app/api/campaigns/[campaignId]/mute/route.ts": [
+      "Invalid request.",
+      "That user is not in this campaign.",
+      "The owner of the campaign cannot be muted.",
+      "You cannot mute yourself."
+    ],
+    "app/api/campaigns/[campaignId]/notes/[noteId]/route.ts": [
+      "Invalid note update.",
+      "Note not found.",
+      "Note not found.",
+      "Note not found.",
+      "Note not found."
+    ],
+    "app/api/campaigns/[campaignId]/notes/route.ts": [
+      "Character not found.",
+      "Invalid note."
+    ],
+    "app/api/campaigns/[campaignId]/npcs/review/route.ts": [
+      "Another NPC is already called \"{…}\". Merge them instead.",
+      "Invalid request.",
+      "NPC not found.",
+      "NPC not found.",
+      "Those two could not be merged."
+    ],
+    "app/api/campaigns/[campaignId]/overworld/describe/route.ts": [
+      "Describe the region first.",
+      "There is no such realm in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/overworld/import/route.ts": [
+      "Hand over one or more GeoJSON files.",
+      "There is no such realm in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/overworld/preview/route.ts": [
+      "Invalid preview request.",
+      "There is no such realm in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/overworld/route.ts": [
+      "A workshop has no party to place. The party is placed at the table, as it travels.",
+      "Invalid overworld update.",
+      "That is not an uploaded image.",
+      "That name is already taken here.",
+      "That place is not in this campaign.",
+      "There is no such realm in this campaign.",
+      "There is no such realm on this table's map."
+    ],
+    "app/api/campaigns/[campaignId]/party/backstory/route.ts": [
+      "A workshop has no party to write a backstory for.",
+      "Keep the party backstory under {…} characters.",
+      "Nobody has a character yet; there is no party to draft from.",
+      "Say whether to save or draft the party backstory."
+    ],
+    "app/api/campaigns/[campaignId]/party/formation/route.ts": [
+      "Say what to change about the formation.",
+      "That is not one of your characters."
+    ],
+    "app/api/campaigns/[campaignId]/pass/route.ts": [
+      "That pass could not be read.",
+      "That pass could not be read."
+    ],
+    "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/before-roll/route.ts": [
+      "Only the character's own player uses their {…}.",
+      "The dice have already landed, and {…} is used before the roll.",
+      "{…} is not on offer for this roll: it is spent, the reaction is, or the roll has nothing for it to change."
+    ],
+    "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/opportunity/route.ts": [
+      "No smite was offered on this attack: answer Strike or Let it go.",
+      "Only this character's player decides whether to take the opportunity attack.",
+      "Opportunity attack not found.",
+      "Say strike: true or strike: false.",
+      "That is not one of the creatures this attack can be aimed at.",
+      "That opportunity attack was already decided.",
+      "That opportunity attack was already decided."
+    ],
+    "app/api/campaigns/[campaignId]/pending-rolls/[pendingRollId]/route.ts": [
+      "That roll was already resolved."
+    ],
+    "app/api/campaigns/[campaignId]/pins/route.ts": [
+      "Invalid pin.",
+      "Invalid unpin.",
+      "Message not found.",
+      "That pin is not yours to remove."
+    ],
+    "app/api/campaigns/[campaignId]/places/[locationId]/route.ts": [
+      "That change could not be read.",
+      "That faction is not in this campaign. Pick again."
+    ],
+    "app/api/campaigns/[campaignId]/quests/[questId]/route.ts": [
+      "Invalid quest.",
+      "Quest not found.",
+      "This quest comes from the story. Mark it done or failed instead."
+    ],
+    "app/api/campaigns/[campaignId]/quests/route.ts": [
+      "A quest needs a title.",
+      "Invalid quest."
+    ],
+    "app/api/campaigns/[campaignId]/ready/route.ts": [
+      "Invalid input."
+    ],
+    "app/api/campaigns/[campaignId]/realms/[realmId]/route.ts": [
+      "Invalid realm update.",
+      "That realm is not in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/realms/crossings/[crossingId]/route.ts": [
+      "Invalid crossing update.",
+      "That crossing is not in this campaign.",
+      "That crossing is not in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/realms/crossings/route.ts": [
+      "A crossing needs a kind and the two realms it joins.",
+      "Both ends of a crossing must be realms of this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/realms/place-move/route.ts": [
+      "That place is not in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/realms/route.ts": [
+      "A realm needs a name and one of the kinds of land."
+    ],
+    "app/api/campaigns/[campaignId]/report-bundle/route.ts": [
+      "Only the server's admin can save a report.",
+      "Say which parts to include, each yes or no."
+    ],
+    "app/api/campaigns/[campaignId]/reports/route.ts": [
+      "Invalid report.",
+      "Report a message or a player.",
+      "That message is not in this campaign.",
+      "That player no longer exists.",
+      "You already reported that message.",
+      "You cannot report yourself."
+    ],
+    "app/api/campaigns/[campaignId]/rolls/route.ts": [
+      "Bad dice expression.",
+      "Create a character before rolling checks.",
+      "Missing ability.",
+      "Unknown skill.",
+      "{…} automatically fails: {…}.",
+      "{…} is dead and makes no rolls."
+    ],
+    "app/api/campaigns/[campaignId]/route.ts": [
+      "Campaign has already started.",
+      "Invalid update.",
+      "Invalid update.",
+      "Max players cannot drop below the current party size.",
+      "Only the campaign owner can delete it.",
+      "Only the campaign owner or the GM can do that.",
+      "The campaign has ended."
+    ],
+    "app/api/campaigns/[campaignId]/rules/route.ts": [
+      "Invalid chunk update.",
+      "Invalid house rules.",
+      "Rule chunk not found."
+    ],
+    "app/api/campaigns/[campaignId]/safety/resume/route.ts": [
+      "Invalid action."
+    ],
+    "app/api/campaigns/[campaignId]/safety/x-card/route.ts": [
+      "This table does not use the X-card."
+    ],
+    "app/api/campaigns/[campaignId]/schedule/[sessionId]/route.ts": [
+      "Invalid input.",
+      "No such session (or it was cancelled).",
+      "No such session."
+    ],
+    "app/api/campaigns/[campaignId]/schedule/[sessionId]/rsvp/route.ts": [
+      "Invalid input.",
+      "No such session (or it was cancelled)."
+    ],
+    "app/api/campaigns/[campaignId]/schedule/route.ts": [
+      "Invalid input.",
+      "That time is in the past."
+    ],
+    "app/api/campaigns/[campaignId]/session-recaps/[number]/discord/route.ts": [
+      "Discord says the channel's webhook no longer exists. Paste a new one in the campaign's settings, under Discord.",
+      "No such session.",
+      "Only a campaign posts to Discord, not a workshop or a test fight.",
+      "Only a person at the table can post to the campaign's Discord.",
+      "Say which session's recap to post.",
+      "This campaign has no Discord channel yet. Paste its webhook in the campaign's settings, under Discord.",
+      "This recap is already on its way to Discord.",
+      "This recap is already on its way to Discord.",
+      "This session has no recap to post yet."
+    ],
+    "app/api/campaigns/[campaignId]/session-recaps/[number]/route.ts": [
+      "A recap needs at least a line. To remove it, delete it instead.",
+      "No recap has been written for this session yet.",
+      "No such session.",
+      "No such session.",
+      "No such session.",
+      "Only a campaign has sessions.",
+      "Only whoever runs the story can delete a recap.",
+      "Only whoever runs the story can edit the party's recap.",
+      "Only whoever runs the story can write or stop a recap.",
+      "Say which session and what to do with its recap.",
+      "That recap edit could not be read.",
+      "That session has not ended.",
+      "This session has no recap to edit yet.",
+      "You have no recap of your own for this session."
+    ],
+    "app/api/campaigns/[campaignId]/session-recaps/route.ts": [
+      "Only a campaign has sessions.",
+      "Only whoever runs the story can write recaps for earlier sessions.",
+      "Say what to do with the earlier sessions."
+    ],
+    "app/api/campaigns/[campaignId]/session-uploads/[uploadId]/lines/route.ts": [
+      "Fix one line's words at a time.",
+      "Say which lines to delete.",
+      "Say who said the line, or what it should read.",
+      "That person is not at this table.",
+      "That upload is gone."
+    ],
+    "app/api/campaigns/[campaignId]/session-uploads/[uploadId]/pieces/route.ts": [
+      "A piece is missing.",
+      "A piece must hold between 1 byte and 8 MB.",
+      "Say where the piece goes (?offset=).",
+      "That piece runs past the end of the file.",
+      "That upload is already complete.",
+      "That upload is gone."
+    ],
+    "app/api/campaigns/[campaignId]/session-uploads/[uploadId]/route.ts": [
+      "Nothing was recorded. Check the microphone and try again.",
+      "Say finish, cancel, retry or write.",
+      "Some of the file has not arrived yet.",
+      "That change could not be read.",
+      "That person is not at this table.",
+      "That person is not at this table.",
+      "That session is already going into the story. Edit or delete its beats in the chronicle instead.",
+      "That upload is gone."
+    ],
+    "app/api/campaigns/[campaignId]/session-uploads/[uploadId]/voices/[voice]/route.ts": [
+      "That voice is gone.",
+      "That voice's sample is gone: every voice was named, or it was too short to keep."
+    ],
+    "app/api/campaigns/[campaignId]/session-uploads/route.ts": [
+      "Only a campaign has sessions.",
+      "Only a person at the table can add a session.",
+      "Say whether you are recording, uploading a file, or pasting text, and send what it needs.",
+      "Send an MP3, M4A, WAV, OGG, OPUS, WEBM or FLAC file, or a zip of them.",
+      "Start the adventure first, then add its sessions.",
+      "That file is over 2 GB. Save the recording as MP3 or FLAC (a 4-hour session is about 150 MB as MP3), or split it.",
+      "The campaign has ended.",
+      "The server's disk does not have room for that recording right now.",
+      "There is nothing to add in that text.",
+      "This server cannot turn speech into text yet. An admin can install the built-in engine under Admin > Speech. You can still paste a transcript or write notes."
+    ],
+    "app/api/campaigns/[campaignId]/session/route.ts": [
+      "Only a campaign has sessions.",
+      "Only a person at the table can end or start a session.",
+      "Only whoever runs the story or the party lead can end or start a session.",
+      "Say whether to end the session or start the next one.",
+      "The adventure has not begun yet.",
+      "The campaign has ended.",
+      "The story is still being told. End the session once this turn lands, or press Stop first."
+    ],
+    "app/api/campaigns/[campaignId]/settings/route.ts": [
+      "Campaign not found.",
+      "Campaign not found.",
+      "Invalid game settings.",
+      "Only the Game Master can hand the game to someone else or to the AI.",
+      "That theme is not one of this campaign's."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/hand/route.ts": [
+      "Could not save the hand.",
+      "Say which cards stay in the hand.",
+      "That is not one of your characters."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/level-up/route.ts": [
+      "That character id is not valid.",
+      "That class id is too long.",
+      "That is not one of your characters at this table.",
+      "That subclass name is too long.",
+      "You have no character in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/pacts/route.ts": [
+      "Could not save that.",
+      "Pacts never approach a player at this table.",
+      "Say which character, and open or not.",
+      "That is not one of your characters.",
+      "{…} has fallen."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/romance/route.ts": [
+      "Could not save that.",
+      "Romance is off at this table.",
+      "Say which character, and open or not.",
+      "That is not one of your characters.",
+      "{…} has fallen."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/route.ts": [
+      "A level-up names the next level, {…}.",
+      "No character passes level 20.",
+      "Only a companion's portrait can be changed from here.",
+      "Only portrait, notes, backstory, personality, and hopes for the story can be changed here outside of a level-up. Ask the party lead to adjust other stats.",
+      "{…} is already level {…}. {…}"
+    ],
+    "app/api/campaigns/[campaignId]/sheet/spells/route.ts": [
+      "Character not found.",
+      "Invalid spell change.",
+      "The server failed to change that spell: {…}",
+      "You have no character in this campaign.",
+      "{…} does not cast spells.",
+      "{…} has no such caster class."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/switch/route.ts": [
+      "Say which character.",
+      "That is not one of your characters.",
+      "This table plays one character each.",
+      "Wait until the fight ends to change your fielded character.",
+      "{…} has fallen; play on with your living hero."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/sync/route.ts": [
+      "Could not sync to your library.",
+      "Name the character by its id.",
+      "That is not one of your characters.",
+      "This character is not linked to your library.",
+      "You have no character in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/sheet/usage/route.ts": [
+      "Armor takes minutes to put on or take off, so {…} cannot change during a fight. A shield takes one action, and a weapon the free object interaction.",
+      "Ask the GM or the party lead if the count needs correcting.",
+      "Attuning to an item, or ending it, takes a short rest, so {…} cannot change during a fight.",
+      "Character not found.",
+      "Character not found.",
+      "Drawing, stowing or putting something on happens on {…}'s own turn.",
+      "Hit dice are spent at the end of a short rest, which the GM runs; ask the GM for a short rest and {…} spends them there.",
+      "Invalid adjustment.",
+      "None of those counters exist on this character.",
+      "Putting on or taking off a shield takes an action, so {…} can do it on their own turn.",
+      "Spell slots, hit dice and class features come back at rests, so a player can only mark them spent. {…}",
+      "You have no character in this campaign.",
+      "{…} does not carry one of those items.",
+      "{…} has no spell slots.",
+      "{…} is dead and cannot change what they wear or are attuned to.",
+      "{…} is dead and spends nothing. {…}"
+    ],
+    "app/api/campaigns/[campaignId]/shops/[shopId]/route.ts": [
+      "No such shop.",
+      "No such shop.",
+      "That is not a change a shop can take."
+    ],
+    "app/api/campaigns/[campaignId]/shops/[shopId]/trade/route.ts": [
+      "No such shop.",
+      "Say what you are doing at the counter.",
+      "The shopkeeper will name a price.",
+      "You have no character to trade with."
+    ],
+    "app/api/campaigns/[campaignId]/shops/route.ts": [
+      "A shop needs a name."
+    ],
+    "app/api/campaigns/[campaignId]/side-chat/[threadId]/members/route.ts": [
+      "Direct chats can't be left.",
+      "Direct chats can't gain members.",
+      "Invalid input.",
+      "Not found.",
+      "Not found.",
+      "They aren't in this campaign."
+    ],
+    "app/api/campaigns/[campaignId]/side-chat/[threadId]/messages/route.ts": [
+      "Message can't be empty.",
+      "Not found.",
+      "Not found.",
+      "One of you has blocked the other."
+    ],
+    "app/api/campaigns/[campaignId]/side-chat/[threadId]/read/route.ts": [
+      "Invalid input.",
+      "Not found."
+    ],
+    "app/api/campaigns/[campaignId]/side-chat/route.ts": [
+      "A direct chat has exactly one other member.",
+      "Everyone in a chat must be in the campaign.",
+      "Invalid input.",
+      "Pick at least one other member.",
+      "You cannot open a chat with a player one of you has blocked."
+    ],
+    "app/api/campaigns/[campaignId]/story-settings/route.ts": [
+      "Campaign not found.",
+      "Invalid story settings.",
+      "The server's agent has not been cleared to make pictures yet.",
+      "The server's agent is not available."
+    ],
+    "app/api/campaigns/[campaignId]/table-break/route.ts": [
+      "Only a person at the table can pause or resume it.",
+      "The adventure is not running, so there is nothing to pause.",
+      "{…} paused the table. Only they, the party lead or the GM can resume it."
+    ],
+    "app/api/campaigns/[campaignId]/theme/route.ts": [
+      "Campaign not found."
+    ],
+    "app/api/campaigns/[campaignId]/versions/route.ts": [
+      "Name the record whose earlier versions to read.",
+      "Not found."
+    ],
+    "app/api/campaigns/[campaignId]/voice-print/route.ts": [
+      "Only the Game Master can forget another person's voice print.",
+      "Say whose voice print to forget.",
+      "That person is not at this table."
+    ],
+    "app/api/campaigns/[campaignId]/voice/channels/route.ts": [
+      "Malformed channel request.",
+      "Name the room.",
+      "No such room.",
+      "Nobody is on the call.",
+      "That is enough side rooms.",
+      "That room cannot be renamed.",
+      "The table cannot be closed.",
+      "They are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/connect/route.ts": [
+      "Malformed transport connect.",
+      "Unknown transport.",
+      "You are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/consume/route.ts": [
+      "Malformed consume request.",
+      "You are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/hand/route.ts": [
+      "Malformed hand request.",
+      "You are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/ice-restart/route.ts": [
+      "Malformed ICE restart.",
+      "Unknown transport.",
+      "You are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/join/route.ts": [
+      "Voice chat could not start on this server."
+    ],
+    "app/api/campaigns/[campaignId]/voice/mesh/heartbeat/route.ts": [
+      "Not on the call anymore."
+    ],
+    "app/api/campaigns/[campaignId]/voice/mesh/join/route.ts": [
+      "The party lead has muted you at this table."
+    ],
+    "app/api/campaigns/[campaignId]/voice/mesh/signal/route.ts": [
+      "Invalid input.",
+      "Invalid input.",
+      "Signal too large.",
+      "That peer is not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/mesh/state/route.ts": [
+      "Invalid input.",
+      "Not on the call anymore."
+    ],
+    "app/api/campaigns/[campaignId]/voice/produce/route.ts": [
+      "Malformed produce request.",
+      "Unknown transport.",
+      "You are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/resume/route.ts": [
+      "Malformed resume request.",
+      "You are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/state/route.ts": [
+      "Malformed state change.",
+      "You are not on the call."
+    ],
+    "app/api/campaigns/[campaignId]/voice/transcript/route.ts": [
+      "No audio in the ring.",
+      "That ring is too large.",
+      "The party lead has muted you at this table.",
+      "This server has no transcription service configured.",
+      "This table is not being transcribed."
+    ],
+    "app/api/campaigns/[campaignId]/voices/route.ts": [
+      "No one by that name at this table.",
+      "No one by that name at this table.",
+      "Only the Game Master can cast the table.",
+      "Only the Game Master can choose that voice.",
+      "Pick a voice."
+    ],
+    "app/api/campaigns/[campaignId]/world/ai/route.ts": [
+      "Only a person or a place in the Codex is painted from it.",
+      "That request is not one WorldForge knows."
+    ],
+    "app/api/campaigns/[campaignId]/world/atlas/delete/route.ts": [
+      "Name the map, pin or region.",
+      "Name the map, pin or region."
+    ],
+    "app/api/campaigns/[campaignId]/world/atlas/frame/route.ts": [
+      "Name the map, how its picture fits and the box's shape.",
+      "Name the map, how its picture fits and the box's shape."
+    ],
+    "app/api/campaigns/[campaignId]/world/atlas/party/route.ts": [
+      "A workshop has no party to show a map to. Show it from a campaign's World tab.",
+      "Name the map.",
+      "Name the map.",
+      "Name the map."
+    ],
+    "app/api/campaigns/[campaignId]/world/atlas/restore/route.ts": [
+      "Name the delete to undo.",
+      "Name the delete to undo."
+    ],
+    "app/api/campaigns/[campaignId]/world/bindings/route.ts": [
+      "Name a kind and a record.",
+      "Name a kind and a record.",
+      "Name a kind and a record."
+    ],
+    "app/api/campaigns/[campaignId]/world/entities/[ref]/battle-maps/route.ts": [
+      "No monster by that name at this table.",
+      "No such place in this world.",
+      "Only a place has battle maps and encounters.",
+      "That battle map is not one of this place's."
+    ],
+    "app/api/campaigns/[campaignId]/world/entities/[ref]/encounter/route.ts": [
+      "No such encounter here.",
+      "No such entry or monster.",
+      "That stat block is not linked to this entry."
+    ],
+    "app/api/campaigns/[campaignId]/world/entities/[ref]/kept/route.ts": [
+      "No such entry.",
+      "Say which value and what to do with it."
+    ],
+    "app/api/campaigns/[campaignId]/world/entities/[ref]/paint/route.ts": [
+      "No such entry.",
+      "No such entry.",
+      "No such picture for this entry.",
+      "That is not something Paint can do."
+    ],
+    "app/api/campaigns/[campaignId]/world/entities/[ref]/play/route.ts": [
+      "Name a faction or a home, and the link to use.",
+      "Name a faction or a home, and the link to use."
+    ],
+    "app/api/campaigns/[campaignId]/world/entities/[ref]/route.ts": [
+      "Expected the entry's fields to change.",
+      "No such entry.",
+      "No such entry."
+    ],
+    "app/api/campaigns/[campaignId]/world/entities/route.ts": [
+      "Expected the new entry's fields."
+    ],
+    "app/api/campaigns/[campaignId]/world/import/route.ts": [
+      "That file is empty or too large.",
+      "That file is not JSON."
+    ],
+    "app/api/campaigns/[campaignId]/world/outline/route.ts": [
+      "A world is drafted from an idea in its workshop, not at the table.",
+      "That is not a step of drafting a world."
+    ],
+    "app/api/campaigns/[campaignId]/world/proposals/route.ts": [
+      "Only a campaign has sessions to read.",
+      "Say which session, and whether to read it, apply proposals or set them aside.",
+      "That session has not been read.",
+      "That session has not ended yet."
+    ],
+    "app/api/campaigns/[campaignId]/world/region/backdrop/route.ts": [
+      "Name the map.",
+      "Name the map."
+    ],
+    "app/api/campaigns/[campaignId]/world/region/places/route.ts": [
+      "Name the pins by their ids.",
+      "Name the pins by their ids."
+    ],
+    "app/api/campaigns/[campaignId]/world/route.ts": [
+      "Expected the slices to change."
+    ],
+    "app/api/campaigns/[campaignId]/world/secrets/[secretId]/reveal/route.ts": [
+      "A workshop has no party to tell. Reveal it from a campaign's World tab.",
+      "Only the Game Master can put a handout on every screen.",
+      "Write what the party learns: a title and the words they will read.",
+      "Write what the party learns: a title and the words they will read."
+    ],
+    "app/api/campaigns/join/cover/[code]/route.ts": [
+      "Invalid invite code.",
+      "No table answers to that code.",
+      "Not found.",
+      "Too many attempts. Try again in {…}s."
+    ],
+    "app/api/campaigns/join/preview/route.ts": [
+      "Invalid invite code.",
+      "No table answers to that code.",
+      "Too many attempts. Try again in {…}s."
+    ],
+    "app/api/campaigns/join/route.ts": [
+      "Invalid invite code.",
+      "Set a new password to continue.",
+      "Too many attempts. Try again in {…}s."
+    ],
+    "app/api/characters/[characterId]/clone/route.ts": [
+      "Character not found."
+    ],
+    "app/api/characters/[characterId]/export/route.ts": [
+      "Character not found."
+    ],
+    "app/api/characters/[characterId]/portrait/route.ts": [
+      "Character not found.",
+      "Character not found.",
+      "This server has no image model to paint with. Upload a portrait instead."
+    ],
+    "app/api/characters/[characterId]/route.ts": [
+      "Character not found.",
+      "Character not found.",
+      "Character not found.",
+      "Character not found.",
+      "Character not found.",
+      "Invalid portrait update.",
+      "{…} already has a copy at {…}, so who plays them stays as it is. Duplicate them to file a copy the other way."
+    ],
+    "app/api/characters/import/route.ts": [
+      "Character file is larger than 12MB.",
+      "Character file is not valid JSON."
+    ],
+    "app/api/characters/rolls/route.ts": [
+      "Say which dice to roll: the ability scores, or a class's starting wealth at a table.",
+      "That campaign is not one of yours.",
+      "That campaign is not one of yours.",
+      "This table starts characters with their class's equipment and their background's coin; starting wealth is not rolled here."
+    ],
+    "app/api/comfy/route.ts": [
+      "Invalid request."
+    ],
+    "app/api/content/[kind]/[slug]/route.ts": [
+      "Not found.",
+      "Not found.",
+      "Unknown content kind."
+    ],
+    "app/api/content/[kind]/route.ts": [
+      "Unknown content kind."
+    ],
+    "app/api/friends/invite/route.ts": [
+      "Campaign not found.",
+      "Invalid request.",
+      "Set a new password to continue.",
+      "You can only invite friends."
+    ],
+    "app/api/friends/respond/route.ts": [
+      "Invalid request.",
+      "No pending request from that user.",
+      "Set a new password to continue."
+    ],
+    "app/api/friends/route.ts": [
+      "Enter a username.",
+      "Invalid request.",
+      "Set a new password to continue.",
+      "Set a new password to continue.",
+      "Too many requests. Try again in {…}s."
+    ],
+    "app/api/homebrew/[id]/face/route.ts": [
+      "Ask for a look (feminine, masculine or neutral), a class, a genre and a width of 256 or 1024."
+    ],
+    "app/api/homebrew/[id]/pictures/route.ts": [
+      "That is not one of your species.",
+      "That is not one of your species."
+    ],
+    "app/api/homebrew/[id]/route.ts": [
+      "Expected {restore: true}.",
+      "Invalid homebrew patch.",
+      "Not found.",
+      "Not found.",
+      "Not found.",
+      "Not found.",
+      "Not found.",
+      "Only the workshop's owner can delete an entry for good. You can forget it, and bring it back."
+    ],
+    "app/api/homebrew/[id]/versions/route.ts": [
+      "Not found."
+    ],
+    "app/api/homebrew/paste/route.ts": [
+      "Paste up to {…} characters of one creature, spell or item."
+    ],
+    "app/api/homebrew/route.ts": [
+      "Invalid homebrew entry."
+    ],
+    "app/api/media/[...path]/route.ts": [
+      "Not found."
+    ],
+    "app/api/models/route.ts": [
+      "Name the model."
+    ],
+    "app/api/notifications/route.ts": [
+      "Invalid input.",
+      "Not signed in.",
+      "Not signed in."
+    ],
+    "app/api/notifications/stream/route.ts": [
+      "Not signed in.",
+      "Too many live connections."
+    ],
+    "app/api/oauth/requests/[requestId]/route.ts": [
+      "Answer from this server's own page.",
+      "Invalid request.",
+      "This sign-in has expired. Start it again from the app."
+    ],
+    "app/api/pdf-imports/[importId]/pictures/[pictureId]/route.ts": [
+      "Not found."
+    ],
+    "app/api/pdf-imports/[importId]/pictures/route.ts": [
+      "An import keeps up to {…} pictures; the rest of this book's are left out."
+    ],
+    "app/api/personalities/route.ts": [
+      "Invalid personality."
+    ],
+    "app/api/profile/agents/[grantId]/poll-link/route.ts": [
+      "Connection not found.",
+      "Could not make a poll link.",
+      "Limit the connection to one campaign to make a poll link for it.",
+      "Play a character at that table first.",
+      "Set a new password to continue.",
+      "This connection has expired. Connect the agent again."
+    ],
+    "app/api/profile/agents/[grantId]/route.ts": [
+      "Connection not found."
+    ],
+    "app/api/profile/agents/receiver-check/route.ts": [
+      "Give a receiver address.",
+      "Give a receiver address.",
+      "Set a new password to continue."
+    ],
+    "app/api/profile/agents/route.ts": [
+      "Campaign not found.",
+      "Invalid request.",
+      "Set a new password to continue."
+    ],
+    "app/api/profile/blocks/route.ts": [
+      "Invalid request.",
+      "Invalid request.",
+      "That player no longer exists.",
+      "You cannot block yourself."
+    ],
+    "app/api/profile/route.ts": [
+      "Invalid profile update.",
+      "Invalid request.",
+      "Password is required.",
+      "Password is wrong."
+    ],
+    "app/api/profile/tours/route.ts": [
+      "Invalid request."
+    ],
+    "app/api/reference/ask/route.ts": [
+      "Ask a question first."
+    ],
+    "app/api/reference/compare/route.ts": [
+      "Nothing on file for \"{…}\".",
+      "Pick between 2 and {…} things of one kind."
+    ],
+    "app/api/rulebook/pages/[id]/route.ts": [
+      "No such page in the rulebook."
+    ],
+    "app/api/rulesets/[rulesetId]/route.ts": [
+      "Campaign not found.",
+      "Campaign not found.",
+      "Invalid apply.",
+      "Invalid change.",
+      "Only the person running the table can do that.",
+      "Ruleset not found."
+    ],
+    "app/api/rulesets/route.ts": [
+      "Campaign not found.",
+      "Could not capture those rules.",
+      "Invalid ruleset.",
+      "Set a new password to continue."
+    ],
+    "app/api/sanctuary/[residentId]/care/route.ts": [
+      "Send an action: pet, treat, groom or play.",
+      "That creature is not in this sanctuary.",
+      "That creature is not in this sanctuary.",
+      "That creature is not in this sanctuary."
+    ],
+    "app/api/sanctuary/[residentId]/portrait/route.ts": [
+      "That creature is not in this sanctuary.",
+      "This server has no image model to paint with. Upload a picture instead."
+    ],
+    "app/api/sanctuary/[residentId]/route.ts": [
+      "Send favorite, released or portraitUrl.",
+      "That creature is not in this sanctuary.",
+      "That picture is not one of your uploads."
+    ],
+    "app/api/sanctuary/route.ts": [
+      "Only a friend's sanctuary can be visited.",
+      "Only a friend's sanctuary can be visited."
+    ],
+    "app/api/starters/[starterId]/route.ts": [
+      "A starter's name is 1 to 80 letters.",
+      "No such starter of yours.",
+      "No such starter of yours."
+    ],
+    "app/api/starters/route.ts": [
+      "A starter needs a kind, a name of up to 80 letters, and what it holds."
+    ],
+    "app/api/stt/route.ts": [
+      "Could not reach OpenAI for transcription.",
+      "OpenAI could not transcribe that.",
+      "OpenAI refused the key for transcription.",
+      "Recording too long.",
+      "Send audio as multipart field 'audio'.",
+      "Speech service unreachable. Is odm-stt running on this server?",
+      "The built-in speech engine could not transcribe that.",
+      "The speech service could not transcribe that.",
+      "This server has no speech-to-text. An admin can install it under Admin > Speech.",
+      "This server wants 16 kHz WAV for dictation. Reload the page and try again."
+    ],
+    "app/api/workshops/[workshopId]/coauthors/[userId]/route.ts": [
+      "They are not a co-author of this workshop.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/coauthors/route.ts": [
+      "Pick a friend, or enter the name they sign in with.",
+      "Pick someone from your friends, or enter the name they sign in with.",
+      "Too many invites by name. Try again in {…}s.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/editing/route.ts": [
+      "Say which entry, and whether you open, keep, close or take it.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/fight-sim/route.ts": [
+      "Pick a fight and who fights it.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/plugin/export/route.ts": [
+      "Only an admin can install a world on this server. Download the file and hand it to one.",
+      "The draft was changed somewhere else after this page saved it. Reload it, check it, and export again.",
+      "The pack is not finished.",
+      "The pack is not finished.",
+      "The pack names things the content pack does not have."
+    ],
+    "app/api/workshops/[workshopId]/plugin/route.ts": [
+      "A world pack caps at {…} MB. Remove some pictures.",
+      "That draft was refused: {…}.",
+      "That is not a draft.",
+      "unknown problem"
+    ],
+    "app/api/workshops/[workshopId]/pregens/draft/route.ts": [
+      "Draft between 1 and {…} pregens.",
+      "The AI GM is already drafting pregens for this workshop.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/pregens/route.ts": [
+      "Pick a character.",
+      "Pick a character.",
+      "Pick a pregen and whether to offer it.",
+      "That character is not in your library.",
+      "That character is not on this roster.",
+      "That character is not on this roster.",
+      "Workshop not found.",
+      "{…} is an ally the GM plays, so players cannot take them."
+    ],
+    "app/api/workshops/[workshopId]/route.ts": [
+      "Invalid change.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/snapshots/[snapshotId]/route.ts": [
+      "Say what to do with the safety copy.",
+      "That safety copy is no longer kept. Pick another.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/snapshots/route.ts": [
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/test-fight/route.ts": [
+      "Pick a fight and who fights it.",
+      "Workshop not found."
+    ],
+    "app/api/workshops/[workshopId]/themes/[themeId]/route.ts": [
+      "Theme not found."
+    ],
+    "app/api/workshops/import-file/route.ts": [
+      "Those entries could not be read. Pick the file again."
+    ],
+    "app/api/workshops/import/route.ts": [
+      "That addon run has no workshop waiting. Run the import again.",
+      "That file is empty or too large.",
+      "That file is empty or too large."
+    ],
+    "app/api/workshops/invites/[workshopId]/route.ts": [
+      "Say whether you accept the invite.",
+      "Set a new password to continue.",
+      "There is no invite to that workshop waiting for you."
+    ],
+    "app/api/workshops/route.ts": [
+      "Invalid workshop.",
+      "Set a new password to continue."
+    ],
+    "app/api/worlds/[packId]/art/[key]/route.ts": [
+      "No such picture."
+    ],
+    "app/api/worlds/[packId]/route.ts": [
+      "Unknown world pack."
+    ],
+    "app/api/worlds/install/route.ts": [
+      "Send either a packId or a pack manifest.",
+      "That prepared world is not in the registry.",
+      "The registry does not list that world.",
+      "This server has its world registry turned off."
+    ],
+    "app/api/worlds/registry/thumbnail/[kind]/[id]/route.ts": [
+      "No such picture.",
+      "No such picture."
+    ],
+    "app/campaigns/[campaignId]/AddonBoardView.tsx": [
+      "{…} board view, from {…}"
+    ],
+    "app/campaigns/[campaignId]/AddonViewSwitch.tsx": [
+      ". They change how the board is drawn here, nothing else.",
+      "For this device only,",
+      "Options",
+      "by",
+      "by",
+      "{…} options",
+      "{…} options",
+      "{…} options",
+      "{…}, from {…}"
+    ],
+    "app/campaigns/[campaignId]/BattleMapGrid.tsx": [
+      "Battle map"
+    ],
+    "app/campaigns/[campaignId]/BattleMapPanel.tsx": [
+      "esc"
+    ],
+    "app/campaigns/[campaignId]/BoardFx.tsx": [
+      "a door",
+      "slain",
+      "{…} ends"
+    ],
+    "app/campaigns/[campaignId]/BoardStageLayers.tsx": [
+      ", dropped by {…}",
+      ": within reach",
+      "{…} on the ground{…}{…}"
+    ],
+    "app/campaigns/[campaignId]/CampaignPrep.tsx": [
+      "Campaign prep"
+    ],
+    "app/campaigns/[campaignId]/CharacterSheetDialog.tsx": [
+      "AC",
+      "Foretold rolls:",
+      "worn",
+      "· DC {…}",
+      "· {…} to hit"
+    ],
+    "app/campaigns/[campaignId]/ConsoleOutcomeBanner.tsx": [
+      "Dismiss the result"
+    ],
+    "app/campaigns/[campaignId]/CoordinationPanel.tsx": [
+      "AI companion · acts as they see fit",
+      "AI companion · asked by {…}",
+      "After step {…}",
+      "All at once",
+      "Ask",
+      "Ask {…} to",
+      "Ask {…} to... (optional)",
+      "Cancel",
+      "Change",
+      "Change the order",
+      "Checking the new order",
+      "Coordinated plan",
+      "Could not reach the table.",
+      "First",
+      "Hand the plan to the GM now",
+      "Pass",
+      "Put the characters in the order they act. Drag a name onto a step to act with it, or between steps for a step of its own; the arrows do the same. A player who is already Ready and whose place changes is asked to look again.",
+      "Ready",
+      "Resolve now",
+      "Resolve now ({…} pass)",
+      "Save the order",
+      "Save: all at once",
+      "Say what each character does in the same moment, with any \"while\", \"after\" or \"if\". Nothing happens until every player is ready; then the GM resolves the plan as one moment.",
+      "Set an order",
+      "Set aside",
+      "Share draft",
+      "The lead has set the order: each step happens after the one before it, and characters in one step act at the same time. Write what your character does at their step. Nothing happens until every player is ready; then the GM resolves the plan as one scene, step by step.",
+      "The order changed after {…} {…} ready; they mark it Ready again first",
+      "The order the characters act in",
+      "The party acts together",
+      "The plan did not change.",
+      "The plan's order",
+      "Waiting for",
+      "What does {…} do at this step?",
+      "What does {…} do? (\"While Brann talks to the guard, I slip past to the gate.\")",
+      "Withdraw",
+      "it",
+      "passed before this step; the GM will not count on",
+      "the party",
+      "them",
+      "to look at the new order and mark it Ready again.",
+      "{…} will pass",
+      "{…}'s part in the plan",
+      "· at the same time"
+    ],
+    "app/campaigns/[campaignId]/DeployOpeningDialog.tsx": [
+      "Cancel",
+      "Deploy",
+      "Deploy {…}",
+      "How the fight opens. Leave a field empty and it opens as you prepared it."
+    ],
+    "app/campaigns/[campaignId]/DirectorPanel.tsx": [
+      "Disarm"
+    ],
+    "app/campaigns/[campaignId]/DmBeatComposer.tsx": [
+      "Anything you narrated out loud. A sentence or two is enough, and it is what the chapter summaries, the recap and the export are built from.",
+      "Could not reach the server.",
+      "Could not reach the server.",
+      "Could not record that.",
+      "Could not write a draft.",
+      "Draft it for me",
+      "Kind of beat",
+      "Reads what the players typed, what the dice did and what changed on the sheets, then writes a draft for you to edit.",
+      "Record it",
+      "Recording...",
+      "Say it aloud",
+      "Say it aloud",
+      "The AI says your line to the table as full prose. Your own words stay as the first take, one click away on the message.",
+      "They talked the reeve out of the toll and learned the mill burned last winter.",
+      "What happened",
+      "What happened",
+      "Write down what happened"
+    ],
+    "app/campaigns/[campaignId]/DmBestiaryPanel.tsx": [
+      "{…} is not in the content pack on this server, so there is no block to copy."
+    ],
+    "app/campaigns/[campaignId]/DmConsoleParts.tsx": [
+      "Clear {…}",
+      "Clear: {…}",
+      "Close"
+    ],
+    "app/campaigns/[campaignId]/DmDelegationPanel.tsx": [
+      "Brief for the AI while you are away",
+      "Could not hand it over.",
+      "Could not reach the server.",
+      "Could not reach the server.",
+      "Every living enemy takes one action, chosen by the AI and resolved by the rules engine. It does not move the initiative pointer; that stays yours.",
+      "Hand it over",
+      "How many answers to hand over",
+      "I am back",
+      "Nothing to do.",
+      "Step away",
+      "Take the monsters' turn",
+      "Taking it back...",
+      "The AI answered the last stretch you handed over.",
+      "The monsters could not act.",
+      "They are haggling in the market; keep it light and do not let them leave town.",
+      "monster",
+      "monsters",
+      "{…} {…} acted. See the log."
+    ],
+    "app/campaigns/[campaignId]/DmEnemyHpCard.tsx": [
+      "A regeneration, a healer, a slip on the tray. A drop to 0 goes through Damage an enemy.",
+      "Correct an enemy's hit points",
+      "Correct an enemy's hit points",
+      "Could not reach the server.",
+      "Enemy",
+      "Enemy",
+      "Hit points for {…}",
+      "Pick an enemy",
+      "Set",
+      "The engine refused that.",
+      "and wakes",
+      "{…} now has {…} hit points{…}."
+    ],
+    "app/campaigns/[campaignId]/DmInboxPanel.tsx": [
+      "Answered",
+      "Could not reach the table.",
+      "No whispers yet.",
+      "Private messages from the players. Only you and the sender see them; a player can have two waiting on you at a time.",
+      "Reply",
+      "Reply privately to {…}",
+      "Send the reply to {…}",
+      "The whisper did not go through.",
+      "Waiting on you",
+      "Whisper to {…}...",
+      "Whispers to you"
+    ],
+    "app/campaigns/[campaignId]/DmMapStudioPanel.tsx": [
+      ". Nobody else can see this yet.",
+      "A fight is on the table, with {…} {…}.",
+      "An exploration scene is on the table. The party can walk it freely.",
+      "Close the scene",
+      "Go to the forge",
+      "Nothing is on the table yet",
+      "Open it as a scene",
+      "Put it on the table",
+      "Put the party on this map with nobody to fight",
+      "Replace the board's ground with this map",
+      "Seed",
+      "Seed",
+      "Something is already on the table",
+      "That did not work.",
+      "The board",
+      "The board on the table",
+      "The forge above rolls a new board where nobody else can see it. Put it on the table when you like it; everyone is stood somewhere legal on the new ground.",
+      "The scene on the table",
+      "enemies",
+      "enemy"
+    ],
+    "app/campaigns/[campaignId]/DmNpcForgePanel.tsx": [
+      "Bring back",
+      "Calling the cast...",
+      "Calling the cast...",
+      "Duplicate",
+      "Duplicate {…}",
+      "Forget them",
+      "Hide who knows whom",
+      "Keep them, but take them out of the GM's prompt",
+      "Paint one",
+      "Put them back in the GM's prompt",
+      "Save them",
+      "Set aside",
+      "That image would not upload.",
+      "That image would not upload.",
+      "The model had nothing to say.",
+      "Use placeholder",
+      "Who knows whom",
+      "{…} The cast was read again; check it before you try again."
+    ],
+    "app/campaigns/[campaignId]/DmSquarePick.tsx": [
+      "Open the battle map to pick, or type the numbers.",
+      "Pick on the board",
+      "Stop",
+      "Tap the square on the map."
+    ],
+    "app/campaigns/[campaignId]/DmWorkbenchPanel.tsx": [
+      "goblin x4 hobgoblin"
+    ],
+    "app/campaigns/[campaignId]/EditCampaignDialog.tsx": [
+      "Could not change the cover.",
+      "Could not reach the server.",
+      "Could not reach the server.",
+      "Could not save the campaign settings.",
+      "Cover art",
+      "Difficulty",
+      "Edit campaign",
+      "Paint one",
+      "Painting",
+      "Players",
+      "Premise",
+      "Remove",
+      "Save changes",
+      "Start level",
+      "That image would not upload.",
+      "That image would not upload.",
+      "The cover did not paint. Try again, or upload one.",
+      "The story",
+      "The table",
+      "Title",
+      "Upload",
+      "World or theme notes"
+    ],
+    "app/campaigns/[campaignId]/InlineMessageEditor.tsx": [
+      "Cancel",
+      "Enter saves, Shift+Enter for a new line, Escape cancels. Keep the dice markers.",
+      "Narration",
+      "Save"
+    ],
+    "app/campaigns/[campaignId]/ItemProposalBar.tsx": [
+      "Accept",
+      "Decline",
+      "Withdraw",
+      "Withdraw",
+      "a character",
+      "waiting on"
+    ],
+    "app/campaigns/[campaignId]/LabelSheet.tsx": [
+      "Opening the entry...",
+      "That entry is not one you can read, or it has been removed."
+    ],
+    "app/campaigns/[campaignId]/LevelUpChangePick.tsx": [
+      "Change {…}",
+      "Give up {…}",
+      "Keep all",
+      "Keep {…}",
+      "Keep {…}",
+      "{…}: keep them all, or give one up for another",
+      "{…}: keep {…}, or change it with this level",
+      "{…}: keep {…}, or give it up for another"
+    ],
+    "app/campaigns/[campaignId]/LevelUpDialog.tsx": [
+      ": choose one level",
+      "Close",
+      "HP",
+      "HP",
+      "You cast it once without a spell slot, then again after a long rest. It does not count against your spells known.",
+      "a tool",
+      "grants",
+      "it",
+      "of your choice. Pick",
+      "them",
+      "warlock spell.",
+      "{…} is already chosen from the {…} list above. Untick it there to choose it here.",
+      "{…} tool proficiency",
+      "{…} tools"
+    ],
+    "app/campaigns/[campaignId]/MapInspector.tsx": [
+      "Everyone who has been there",
+      "Holding",
+      "Inspector",
+      "Move over the canvas to read a tile, or take up Select and tap a placed thing to work on it.",
+      "Nothing placed",
+      "Only you",
+      "Tile",
+      "{…} things selected"
+    ],
+    "app/campaigns/[campaignId]/MapLayersPanel.tsx": [
+      "GM"
+    ],
+    "app/campaigns/[campaignId]/MapOptions.tsx": [
+      "Drag to move. Pinch or scroll to zoom; the corner buttons do the same.",
+      "Pick a tool from the rail and draw on the map.",
+      "Pick a tool. Keys 1 to 6 pick a brush, Escape puts the tool down, Ctrl+Z takes back the last edit.",
+      "Tap a tile to pick up whatever brush painted it.",
+      "Tools",
+      "What you select shows in the inspector, with everything that can be done to it."
+    ],
+    "app/campaigns/[campaignId]/MapRail.tsx": [
+      "Every key (?)",
+      "Keys",
+      "Keys",
+      "Map tools"
+    ],
+    "app/campaigns/[campaignId]/MapSceneTools.tsx": [
+      "Barrel",
+      "Innkeeper"
+    ],
+    "app/campaigns/[campaignId]/MapTilesetPanel.tsx": [
+      "Back to the skin's own materials",
+      "Find a material",
+      "Find a material: granite, moss, lava",
+      "Flat",
+      "Nothing in the tile set matches that.",
+      "Painted",
+      "Painted by the renderer the table plays on.",
+      "The old flat diagram. A choice for this device, not the map.",
+      "Tileset",
+      "skin",
+      "· yours"
+    ],
+    "app/campaigns/[campaignId]/MessageContent.tsx": [
+      "Illustration failed; the story carries on.",
+      "Waiting for the render queue..."
+    ],
+    "app/campaigns/[campaignId]/NameMenu.tsx": [
+      "Enter",
+      "Esc",
+      "Tab"
+    ],
+    "app/campaigns/[campaignId]/NewAdventurerBanner.tsx": [
+      "A new adventurer",
+      "Dismiss",
+      "Dismiss",
+      "Let the GM do it",
+      "Write intro"
+    ],
+    "app/campaigns/[campaignId]/NpcFields.tsx": [
+      "How they stand with {…}",
+      "These drift on their own as the party treats them well or badly. Neither is a real answer, and most people are unremarkable on most of it.",
+      "nobody by that name yet",
+      "one-sided",
+      "they say"
+    ],
+    "app/campaigns/[campaignId]/OwedPicksFields.tsx": [
+      "'s skills to double their proficiency bonus in",
+      "(due at",
+      ": two points, or a feat, each.",
+      "An Ability Score Improvement",
+      "Class skills: pick",
+      "Expertise: pick",
+      "level",
+      "of",
+      "subclass",
+      "{…} Ability Score Improvements"
+    ],
+    "app/campaigns/[campaignId]/PendingRollCard.tsx": [
+      "Before you roll",
+      "Before you roll:",
+      "Could not reach the server.",
+      "Could not use that."
+    ],
+    "app/campaigns/[campaignId]/PushToTalk.tsx": [
+      "Hold to talk",
+      "Hold to talk, or hold {…}",
+      "{…}. The words wait in the box until you send them."
+    ],
+    "app/campaigns/[campaignId]/RenarrateDialog.tsx": [
+      "Cancel",
+      "Close",
+      "Could not reach the server.",
+      "Guidance for this take (optional)",
+      "Guidance for this take (optional)",
+      "How far this take may drift from the last",
+      "Reroll",
+      "Reroll the narration",
+      "That is every take; browse them and pick one.",
+      "The GM says the same moment in different words. Nothing else moves: the same rolls, the same damage, the same outcome. Take",
+      "The reroll failed; try again.",
+      "Variation",
+      "Writing...",
+      "darker, more dialogue, shorter...",
+      "of"
+    ],
+    "app/campaigns/[campaignId]/ReportDialog.tsx": [
+      "'s table messages from you on this server, and stops either of you from opening a private chat or sending a friend request. You can undo it any time from Account settings.",
+      "Also block",
+      "Anything the admins should know (optional)",
+      "Block",
+      "Block {…}",
+      "Blocking hides",
+      "Cancel",
+      "Cancel",
+      "Could not block that player.",
+      "Could not send the report.",
+      "Done",
+      "Reason",
+      "Report {…}",
+      "Reported, and {…} is blocked. The admins of this server will review it.",
+      "Reported. The admins of this server will review it.",
+      "Send report",
+      "This flags the message to the admins of this server, who can act on it. The player is not told who reported them.",
+      "This flags the passage to the admins of this server. Generated narration is only as good as the model behind it, and this is how the operator finds out when it crosses a line.",
+      "{…} is blocked. Their messages are hidden from you, and neither of you can message or friend the other."
+    ],
+    "app/campaigns/[campaignId]/RollCard.tsx": [
+      "DC",
+      "failure",
+      "success"
+    ],
+    "app/campaigns/[campaignId]/SequenceEditor.tsx": [
+      ", with {…} more",
+      "A step of their own",
+      "At the same time as the step above",
+      "Earlier",
+      "Later",
+      "Move {…} earlier",
+      "Move {…} later",
+      "Step",
+      "companion",
+      "{…} acts at the same time as step {…}",
+      "{…} takes a step of their own",
+      "{…}: step {…} of {…}{…}.",
+      "· after step {…}",
+      "· at the same time",
+      "· first"
+    ],
+    "app/campaigns/[campaignId]/StampPicker.tsx": [
+      "Drawn as",
+      "Find an object",
+      "Find an object: barrel, altar, tavern",
+      "Nothing in the object set matches that.",
+      "plain marker",
+      "this map"
+    ],
+    "app/campaigns/[campaignId]/StoryAiPanel.tsx": [
+      "Photorealistic, cinematic light",
+      "Realistic terrain from above, clear paths"
+    ],
+    "app/campaigns/[campaignId]/StoryNudge.tsx": [
+      "Later",
+      "The chapter summaries and the recap are built from it.",
+      "The story is waiting",
+      "Write it down"
+    ],
+    "app/campaigns/[campaignId]/SubclassChoicePick.tsx": [
+      "/1 chosen"
+    ],
+    "app/campaigns/[campaignId]/side-panel-loaders.tsx": [
+      "Loading"
+    ],
+    "app/campaigns/[campaignId]/useMapSelection.tsx": [
+      "Apply",
+      "Bright radius, in feet",
+      "Change the label",
+      "Rename the prop"
+    ],
+    "app/characters/[characterId]/SheetSections.tsx": [
+      "Armor class",
+      "Hit points",
+      "Initiative",
+      "Passive perception",
+      "Skills"
+    ],
+    "app/characters/[characterId]/edit/page.tsx": [
+      "Could not reach the server.",
+      "Deleting...",
+      "Discard this copy",
+      "{…} was not deleted. Check the connection and try again."
+    ],
+    "app/characters/[characterId]/ready/page.tsx": [
+      "Portrait of {…}",
+      "{…}, placeholder portrait"
+    ],
+    "app/characters/builder/BackgroundKitSection.tsx": [
+      "{…} kit choice {…}"
+    ],
+    "app/characters/builder/CatalogBrowser.tsx": [
+      ". Search by name above for the rest.",
+      "Showing the first"
+    ],
+    "app/characters/builder/ContentPicker.tsx": [
+      "Could not reach the server to search. Type again to retry.",
+      "The content pack is not installed on this server, so there is nothing to search or browse. Whoever runs it can install it with: node scripts/import-open5e.mjs"
+    ],
+    "app/characters/builder/EquipmentSection.tsx": [
+      "Roll starting wealth ("
+    ],
+    "app/characters/builder/LevelUpSheet.tsx": [
+      "to"
+    ],
+    "app/characters/builder/RacialCantripPicker.tsx": [
+      "cantrip",
+      "cantrips"
+    ],
+    "app/characters/builder/RacialChoicesSection.tsx": [
+      "Ability",
+      "Ability increase {…} (+{…})",
+      "Choose a skill or tool...",
+      "Choose a skill or tool...",
+      "Choose a weapon...",
+      "Expertise",
+      "Expertise: a skill or tool you are proficient in, its proficiency bonus doubled",
+      "Skill",
+      "Skill",
+      "Skill or tool proficiency {…}",
+      "Weapon proficiencies (",
+      "Weapon proficiency {…}",
+      "increases ({…} to {…})",
+      "of your choice)",
+      "of your choice, in any mix)",
+      "or tool proficiencies (",
+      "{…} abilities of your choice"
+    ],
+    "app/characters/builder/steps/BackgroundPanel.tsx": [
+      "Skill"
+    ],
+    "app/characters/builder/steps/ClassChoices.tsx": [
+      "Tap the info button on any one to read the spell.",
+      "asks for this. Each option gives your character what its card says.",
+      "{…} (pick 1)"
+    ],
+    "app/characters/builder/steps/IdentityStep.tsx": [
+      "Thornwick Ashvale"
+    ],
+    "app/characters/builder/steps/SpellsGearStep.tsx": [
+      "Swapped {…} out for {…}.",
+      "Your subclass's Spellcasting teaches {…}: choose it as one of your cantrips, then {…} if there is room.",
+      "{…} teaches one spell of level {…}, and {…} is yours. Remove it to choose {…}."
+    ],
+    "app/characters/new/page.tsx": [
+      "Could not reach the server."
+    ],
+    "app/create-campaign/ExperienceStep.tsx": [
+      "{…} **Rest lengths**: {…}."
+    ],
+    "app/privacy/page.tsx": [
+      "Cloudflare"
+    ],
+    "app/reference/CalculatorsPanel.tsx": [
+      "Calculator"
+    ],
+    "app/reference/ComparePanel.tsx": [
+      "Building the table",
+      "Clear",
+      "Only one kind at a time.",
+      "Only what differs",
+      "Only what differs (",
+      "Pick two or more spells or monsters in Browse to compare them.",
+      "Remove {…}",
+      "That comparison could not be built.",
+      "That comparison could not be built.",
+      "These agree on every row the table checks.",
+      "of",
+      "rows)"
+    ],
+    "app/settings/DeleteAccountDialog.tsx": [
+      "Cancel",
+      "Messages you wrote in other people's campaigns stay in those transcripts without your name on them. Once the account is erased it cannot be brought back."
+    ],
+    "app/settings/page.tsx": [
+      "App home"
+    ],
+    "app/workshop/bestiary/BlockActionFields.tsx": [
+      "Fire Breath"
+    ],
+    "app/workshop/bestiary/MonsterBuildControls.tsx": [
+      "Bone Tyrant"
+    ],
+    "app/workshop/bestiary/StatBlockFields.tsx": [
+      "Common, Goblin",
+      "Fire Bolt, Shield, Misty Step",
+      "Fire Breath (Recharge 5-6): DC 15 Dex save, 6d6 fire, half on a success"
+    ],
+    "app/workshop/encounters/OpenTestFight.tsx": [
+      "End it",
+      "Return to it",
+      "is open. Only you can see its table."
+    ],
+    "app/workshop/homebrew/ArchetypeFields.tsx": [
+      "Marsh terrain costs no extra movement.",
+      "Reed Walker"
+    ],
+    "app/workshop/homebrew/BackgroundFields.tsx": [
+      "Salt Lore"
+    ],
+    "app/workshop/homebrew/ClassFields.tsx": [
+      "Arcane Strike",
+      "Once a turn, a weapon hit deals an extra 1d8 force damage."
+    ],
+    "app/workshop/homebrew/HazardFields.tsx": [
+      "DC {…} {…}, symptoms in {…} {…}",
+      "a pressure plate under the third flagstone",
+      "marsh fever"
+    ],
+    "app/workshop/homebrew/ItemFields.tsx": [
+      "Category",
+      "Category",
+      "Slay every dragon it meets"
+    ],
+    "app/workshop/homebrew/ItemMagicFields.tsx": [
+      "A Dexterity check to pick a lock, with thieves' tools or without.",
+      "Quarterstaff",
+      "picking locks",
+      "turn resistance into immunity for 10 minutes"
+    ],
+    "app/workshop/homebrew/OptionFields.tsx": [
+      "Strength 13 or higher"
+    ],
+    "app/workshop/homebrew/SpeciesChoiceFields.tsx": [
+      "Draconic ancestry, Bloodline"
+    ],
+    "app/workshop/homebrew/SpeciesFields.tsx": [
+      "Darkvision 60 ft"
+    ],
+    "app/workshop/homebrew/SpellFields.tsx": [
+      "The damage increases by 1d6 for each slot level above 1st.",
+      "diamonds worth 300 gp, which the spell consumes"
+    ],
+    "app/workshop/homebrew/SpellMechFields.tsx": [
+      "Up to three targets."
+    ],
+    "app/workshop/homebrew/SpellMechMore.tsx": [
+      "{…} ft, {…} {…}"
+    ],
+    "app/workshop/lore/LoreEditorForm.tsx": [
+      "What is established about it... # Headings, **bold**, - lists, [[The Mill]] to link, [[1d6]] to roll, and :::secret ... ::: for what only you read."
+    ],
+    "app/workshop/lore/LoreEntryActions.tsx": [
+      "Delete",
+      "Duplicate",
+      "Duplicate {…}",
+      "Edit",
+      "Pin",
+      "Pin: included in every GM turn",
+      "Pinned",
+      "Unpin: retrieved only when relevant"
+    ],
+    "app/workshop/lore/LoreEntryRow.tsx": [
+      "Mentioned in",
+      "Show this now"
+    ],
+    "app/workshop/maps/AddonMapGenerator.tsx": [
+      "A flooded crypt with two ways in"
+    ],
+    "app/workshop/maps/ForgePreview.tsx": [
+      "The rolled map"
+    ],
+    "app/workshop/maps/MapForge.tsx": [
+      "ft"
+    ],
+    "app/workshop/plugin/ArtSection.tsx": [
+      ", {…} KB"
+    ],
+    "app/workshop/plugin/IdentityFields.tsx": [
+      "A drowned dwarven kingdom and the tide-cults that kept living in it.",
+      "An original world, or the setting this is a homage to",
+      "Defaults to the name",
+      "Dwarven names with tide-words; surnames are the ship they were born on",
+      "Empty for a single-era world",
+      "Inked nautical charts, kelp-green wash",
+      "Leave empty if this is your own world",
+      "Most people are dwarves or sea-elves; humans are traders from upriver",
+      "Painted, weathered, brine-stained leathers",
+      "Salt-washed illustration, grey overcast light",
+      "Salvage, faith and the things under the water",
+      "The Sunken Coast",
+      "Tone, what magic feels like, what the stakes are, what the narrator must never do.",
+      "Where a new campaign in this world starts, in a paragraph."
+    ],
+    "app/workshop/plugin/PublishSection.tsx": [
+      "The draft on screen is not saved, so nothing was built from the older copy on the server. Your changes are kept here. Try again."
+    ],
+    "app/workshop/plugin/SettingSection.tsx": [
+      "A tide-priest offers to pay for a relic nobody else will touch."
+    ],
+    "app/workshop/plugin/fields.tsx": [
+      "Remove this line",
+      "Remove {…}",
+      "this row"
+    ],
+    "app/workshop/tables/RefPicker.tsx": [
+      "Potion of Healing"
+    ],
+    "app/workshop/world/AskView.tsx": [
+      "Ask about one of them by name to read it.",
+      "GM only",
+      "Source {…}",
+      "Sources",
+      "Sources",
+      "The answer cites no passage. Check it against the world before you use it.",
+      "other passage",
+      "read, not cited"
+    ],
+    "app/workshop/world/AtlasEdit.tsx": [
+      "), as numbers",
+      "Across",
+      "Add a corner",
+      "Box height",
+      "Box width",
+      "Cancel",
+      "Cancel",
+      "Change it",
+      "Close the settings",
+      "Corner",
+      "Corner {…}",
+      "Corners (",
+      "Delete",
+      "Delete",
+      "Delete {…} {…}?",
+      "Down",
+      "How the picture fills the box",
+      "How the picture sits",
+      "Map name",
+      "Map settings",
+      "No pin or corner moves in the box.",
+      "Not saved.",
+      "Pins and regions stay on the same spots of the picture",
+      "Review the change",
+      "Save name and picture",
+      "Settings for {…}",
+      "Take away corner {…}",
+      "The Region keeps showing the old picture until you use this map as the Region backdrop again.",
+      "The box's shape",
+      "The picture's own shape",
+      "They stay where they are in the box",
+      "Try again",
+      "What the pins do",
+      "Wide, 16:10",
+      "Width to height",
+      "You can undo it straight after.",
+      "are still here.",
+      "pin or corner moves",
+      "pins and corners move",
+      "the map",
+      "the pin",
+      "the region",
+      "{…} of them fall outside the new box and wait at its nearest edge.",
+      "{…} {…} in the box to stay on the picture.",
+      "{…}: {…} (percent)"
+    ],
+    "app/workshop/world/AtlasView.tsx": [
+      ", moves with its place on the Region",
+      "Click the map to set each corner.",
+      "Click where the pin goes. Or",
+      "Close the shape (",
+      "Delete the map {…}",
+      "Or",
+      "Pin",
+      "Settings for the map {…}",
+      "add one in the middle",
+      "and move it with the arrow keys or by numbers.",
+      "and type where each goes.",
+      "corners)",
+      "start with three corners in the middle",
+      "{…} more to make a shape."
+    ],
+    "app/workshop/world/BoundRecords.tsx": [
+      "Goblin, Owlbear...",
+      "Lantern, Rope..."
+    ],
+    "app/workshop/world/EntityEditor.tsx": [
+      "{…}, calendar",
+      "{…}, year"
+    ],
+    "app/workshop/world/ForgeView.tsx": [
+      ": tick what to keep",
+      "Add the ticked",
+      "Found",
+      "Hidden truth:",
+      "Keep the unticked names in To write",
+      "Keep {…}",
+      "Keep {…} {…} {…}",
+      "Links",
+      "Name",
+      "Throw it away",
+      "Type",
+      "What the forge found",
+      "already in the world",
+      "{…}, summary"
+    ],
+    "app/workshop/world/SceneLosses.tsx": [
+      "loses"
+    ],
+    "app/workshop/world/TimelineView.tsx": [
+      "Abbreviation",
+      "Add",
+      "Calendar",
+      "Calendar name",
+      "Cancel",
+      "Cancel",
+      "Canon",
+      "Delete {…}",
+      "Edit {…}",
+      "Era",
+      "Era (Second Tide)",
+      "No calendar: the year stands alone.",
+      "RT",
+      "Reckoning of Tides",
+      "Save",
+      "Save event",
+      "Take {…} off",
+      "The Wall Breaks",
+      "The last box places this calendar's year 0 on the shared line: give the first calendar 0, and a later reckoning that began 1240 years after it 1240.",
+      "Undated",
+      "What happened",
+      "What happened, in a few lines",
+      "What happened, in full",
+      "Where its year 0 falls",
+      "Who and where",
+      "Year",
+      "Year",
+      "who or where"
+    ],
+    "app/workshop/world/WebView.tsx": [
+      "(false belief)",
+      "(hidden truth)",
+      ", within",
+      "Around",
+      "Arranging",
+      "Center here",
+      "Open in the wiki",
+      "The",
+      "entries…",
+      "linked entries. Choose one to see the web around it.",
+      "links",
+      "most linked of",
+      "whole world",
+      "{…} of the world"
+    ],
+    "components/AboutDialog.tsx": [
+      ". This server runs",
+      "About",
+      "Asking the server...",
+      "Build",
+      "Built",
+      "Check again",
+      "Checked for updates",
+      "Commit",
+      "Copied",
+      "Copy details for a bug report",
+      "Copy these details",
+      "Could not ask this server what it is running.",
+      "Could not reach GitHub to look for a newer release.",
+      "Newer than the latest {…} ({…}).",
+      "Release notes",
+      "Report a problem",
+      "Something not working? Tell whoever runs this server.",
+      "This is the server you are connected to. The app's own version is in App settings.",
+      "This server does not look for new releases (ODM_UPDATE_CHECK is off).",
+      "This world runs inside the app, so it is updated by updating the app (App settings).",
+      "Up to date: {…} is the latest {…}.",
+      "Updating is done by whoever runs this server.",
+      "What is new in",
+      "beta",
+      "is out",
+      "on",
+      "release",
+      "stable release"
+    ],
+    "components/AssistantLink.tsx": [
+      "ChatGPT, Claude, Grok or Meta Muse (add as a custom connector, no sign-in)",
+      "It keeps working when this world is shared again at a new address, and answers whenever it is shared.",
+      "assistant link"
+    ],
+    "components/CampaignCover.tsx": [
+      "Painting the cover"
+    ],
+    "components/CommandPalette.tsx": [
+      "Close",
+      "Enter",
+      "Esc",
+      "Nothing here answers to that.",
+      "move",
+      "of",
+      "run"
+    ],
+    "components/CopyLine.tsx": [
+      "Copy {…}"
+    ],
+    "components/CorrectionReasonChips.tsx": [
+      "Close, no reason",
+      "Fix saved. You can say why with the chips at the top, or ignore them.",
+      "Noted, thank you.",
+      "Reason noted.",
+      "Why the fix",
+      "Why the fix? Optional:"
+    ],
+    "components/DictateField.tsx": [
+      "Discard",
+      "Dismiss",
+      "Finish dictating: {…}",
+      "Listening. Tap the square when you are done.",
+      "Speak instead of typing. Tap to start, tap again to finish.",
+      "Stops itself at {…}",
+      "Tap to finish. The words land in the field.",
+      "Waiting for the microphone...",
+      "Writing down what you said (part {…} of {…})...",
+      "Writing down what you said...",
+      "{…}: speak instead of typing"
+    ],
+    "components/HandoutStage.tsx": [
+      "Download",
+      "Fold away",
+      "Found",
+      "From the GM",
+      "Open the pages",
+      "Take it down"
+    ],
+    "components/HelpParts.tsx": [
+      "Help contents"
+    ],
+    "components/PageSkeleton.tsx": [
+      "Loading",
+      "Loading the table"
+    ],
+    "components/UnofficialPackNotice.tsx": [
+      "This campaign is a fan-created work and is not affiliated with, sponsored by, or endorsed by {…}.",
+      "This campaign is community-created content and does not ship with Open Game Master.",
+      "Unofficial community campaign",
+      "Unofficial community campaign."
+    ],
+    "components/VoicePicker.tsx": [
+      "{…}: custom voice"
+    ],
+    "components/WorldPackGallery.tsx": [
+      "Factions",
+      "Places"
+    ],
+    "components/addons/AddonByline.tsx": [
+      "Where {…} keeps {…}",
+      "by"
+    ],
+    "components/addons/AddonFields.tsx": [
+      "(required)",
+      "Blank looks for it on this computer",
+      "Not set",
+      "Saved. Leave blank to keep it."
+    ],
+    "components/dice/FaceEntry.tsx": [
+      "d{…}, rolled by the server",
+      "· server"
+    ],
+    "components/rulebook/RulebookContents.tsx": [
+      "(“SRD 5.1”) by Wizards of the Coast LLC, licensed under",
+      "CC-BY-4.0",
+      "This work includes material taken from the"
+    ],
+    "components/sheet/LoadBreakdown.tsx": [
+      "{…}{…} lb"
+    ],
+    "components/sheet/SheetGearRow.tsx": [
+      "Drawing or stowing a weapon happens on your own turn; it is not your turn.",
+      "Drawing or stowing a weapon takes your free object interaction, on your own turn.",
+      "Nobody has said which weapon is out yet, so the first change is free.",
+      "Putting something on or taking it off happens on your own turn; it is not your turn.",
+      "Putting something on or taking it off takes your free object interaction, on your own turn."
+    ],
+    "components/sheet/SheetParts.tsx": [
+      "Hit points"
+    ],
+    "components/sheet/SheetState.tsx": [
+      "Enter the bare die number{…}; your Constitution's {…} is added for you.",
+      "Roll {…} at your table and enter {…} below.",
+      "Roll {…}. Your assigned dice fill in on their own.",
+      "Your hit die roll",
+      "each die",
+      "it"
+    ],
+    "components/sheet/SpellBook.tsx": [
+      "Narrated",
+      "Partly by hand"
+    ],
+    "components/ui/Book.tsx": [
+      "Close the book",
+      "Earlier",
+      "Empty",
+      "Later",
+      "Nothing is written here yet.",
+      "{…} of {…}"
+    ],
+    "components/ui/ContentPick.tsx": [
+      "\". Try fewer letters.",
+      "Could not reach the server to search. Type again to retry.",
+      "Nothing matched \""
+    ],
+    "components/ui/DateTimePicker.tsx": [
+      "Hour"
+    ],
+    "components/ui/Dialog.tsx": [
+      "Close"
+    ],
+    "components/ui/DiamondStepper.tsx": [
+      "Steps"
+    ],
+    "components/ui/HotkeyOverlay.tsx": [
+      "Every key has a button on screen; on a phone the buttons are the way in."
+    ],
+    "components/ui/ImageLightbox.tsx": [
+      "Close image",
+      "Download image",
+      "Enlarge image: {…}"
+    ],
+    "components/ui/Markdown.tsx": [
+      "Nothing by this name yet",
+      "Only the GM reads this",
+      "Roll {…}",
+      "Roll {…}",
+      "{…} came to {…}. Roll it again",
+      "{…} came to {…}. Roll it again"
+    ],
+    "components/ui/PromptDialog.tsx": [
+      "Cancel"
+    ],
+    "components/ui/SelectionBar.tsx": [
+      "Clear selection",
+      "Selected: {…}",
+      "{…} selected"
+    ],
+    "components/ui/Sheet.tsx": [
+      "Close"
+    ]
+  }
+}

@@ -3,7 +3,9 @@ import { z } from "zod";
 import { capsFor, isErrorResponse, isLead, requireMember } from "@/lib/campaign-api";
 import { ADVENTURE_BEGINS_NOTE, CAMPAIGN_DESCRIPTION_MAX, CAMPAIGN_DIFFICULTIES } from "@/lib/campaign-types";
 import { deleteCampaignWithFiles } from "@/lib/campaign-deletion";
-import { requestT } from "@/lib/request-locale";
+import { requestT, storyReaderOf } from "@/lib/request-locale";
+import { storyLocaleFor } from "@/lib/story-language-logic";
+import { noteStoryReader, storyLanguages, storyTranslationOf, translateRecent, translationsUnderWay, withTranslations } from "@/lib/dm/story-translation";
 import {
   allocateSeq,
   campaignSeats,
@@ -107,7 +109,7 @@ function safetyPauseOnTable(campaignId: string): { at: number; reason: "x_card" 
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
@@ -127,7 +129,21 @@ export async function GET(
   // whose row says companion came in through the wrong door (issue 192),
   // and the party panel offers whoever runs the story the repair for it.
   const libraryRoles = libraryRolesFor(sheets.map((sheet) => sheet.libraryCharacterId ?? ""));
-  const messages = listRecentMessages(campaignId, 100);
+  // The language this seat reads the story in, as the request itself says
+  // it; remembered for the member, so what is told next is translated for
+  // them as it comes (src/lib/dm/story-translation.ts). A request that says
+  // nothing of it (a connected agent's) reads the table's words and leaves
+  // what the player's own screen said alone.
+  const reader = storyReaderOf(request);
+  if (reader) {
+    noteStoryReader(campaign, user.id, reader);
+  }
+  const storyLocale = storyLocaleFor(reader, campaign.gameSettings.tableLanguage);
+  const translation = storyTranslationOf(campaign);
+  if (storyLocale && translation.active) {
+    translateRecent(campaignId, [storyLocale], user.id);
+  }
+  const messages = withTranslations(listRecentMessages(campaignId, 100), storyLocale);
   // The table's record: the lists the stream sends an event at a time, in
   // which a creature the GM keeps off the board is "someone unseen"
   // (src/lib/table-delivery.ts NAMING_TYPES). They take the same replacement
@@ -206,6 +222,15 @@ export async function GET(
     // The character this user is playing when they have several (11.3).
     activeSheetId: getSheetForUser(campaignId, user.id)?.id ?? "",
     messages: record.messages,
+    // What the transcript needs to show each message in this reader's
+    // language, and, for whoever steers the story, the other languages read
+    // at the table: what their switch for a paid model is shown for.
+    storyLanguage: {
+      reader,
+      cost: translation.cost,
+      underWay: translation.active ? translationsUnderWay(campaignId, storyLocale) : [],
+      languages: caps.steersStory ? storyLanguages(campaignId, campaign.gameSettings.tableLanguage) : [],
+    },
     rolls: record.rolls,
     pendingRolls: record.pendingRolls,
     auditLog: record.auditLog,

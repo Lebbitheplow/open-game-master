@@ -2,6 +2,7 @@ import { z } from "zod";
 import { capsFor, isErrorResponse, requireMember } from "@/lib/campaign-api";
 import { refuseDuringBreak } from "@/lib/dm/table-break";
 import { deleteEffect, effectsUpdate, listEffects } from "@/lib/db/active-effects";
+import { listSheetsForUser } from "@/lib/db/sheets";
 import { visibleEffects } from "@/lib/dm/effects-logic";
 import { publishEffects } from "@/lib/dm/effect-tools";
 
@@ -35,7 +36,7 @@ export async function GET(
   const { effects, hiddenTargets } = effectsUpdate(campaignId);
   const hidden = new Set(secrets ? [] : hiddenTargets);
   return Response.json({
-    effects: visibleEffects(effects, secrets).filter((effect) => !hidden.has(effect.targetId)),
+    effects: visibleEffects(effects, secrets, listSheetsForUser(campaignId, context.user.id).map((sheet) => sheet.id)).filter((effect) => !hidden.has(effect.targetId)),
   });
 }
 

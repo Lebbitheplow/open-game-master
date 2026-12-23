@@ -49,7 +49,9 @@ import { enemyAcWithEffects } from "@/lib/dm/ac-effects";
 import { coverFor } from "@/lib/dm/attack-spatial";
 import { isPactWeapon } from "@/lib/srd/pact-weapon";
 import { textKey } from "@/lib/language/text-logic";
-import { withStriker } from "@/lib/dm/acting-party";
+import { withActor, withMeleeBlow, withStriker } from "@/lib/dm/acting-party";
+import { fallLines } from "@/lib/dm/foe-falls";
+import { reducedToZero } from "@/lib/dm/knockout";
 import { attackSenses, attackSight, characterSenses, enemySenses, fearAsRolled, lightOnAttack } from "@/lib/dm/attack-light";
 import { adjudicateHit, weaponAttackProfile, type AttackProfile, type ResolvedWeapon } from "@/lib/dm/attack-logic";
 import { landNaturalOnHit } from "@/lib/dm/natural-onhit";
@@ -424,7 +426,8 @@ export function pcOpportunitySwing(input: {
   const swing = withOpportunityTurn(campaign.id, (turn) => {
     const sheets = listSheets(campaign.id);
     // What struck, for a kill's growth (src/lib/dm/item-growth.ts).
-    const applied = withStriker({ sheetId: sheet.id, item: kind === "natural" || textKey(profile.weapon) === "unarmed strike" ? null : profile.weapon }, () =>
+    // And who, for what a fall sets off: the call running is the walker's.
+    const applied = withActor({ kind: "sheet", ref: sheet.id }, () => withMeleeBlow(true, () => withStriker({ sheetId: sheet.id, item: kind === "natural" || textKey(profile.weapon) === "unarmed strike" ? null : profile.weapon }, () =>
       landBlow({
         campaign,
         turn,
@@ -441,7 +444,7 @@ export function pcOpportunitySwing(input: {
         magical: strikesAsMagic({ kind, profile, riders, sheet }),
         holdVictory: true,
       }),
-    );
+    )));
     if (!("error" in applied)) {
       markRollApplied(damageRoll.id, enemy.id);
     }
@@ -463,7 +466,9 @@ export function pcOpportunitySwing(input: {
     });
     closeLog();
     const struck = getFoe(enemy.id);
-    const dropped = Boolean(applied.dead) || struck?.status === "dead";
+    // Down at 0 walks no further, dead or not (a troll that will rise).
+    const dropped = reducedToZero(enemy, applied) || struck?.status === "dead";
+    notes.push(...fallLines(applied));
     // What a natural attack's hit carries (a wolf's bite: a Strength save or
     // prone), as the turn's swing lands it (attack-blow.ts).
     // A Sword of Wounding's wound, once per turn (sword-wounding.ts).

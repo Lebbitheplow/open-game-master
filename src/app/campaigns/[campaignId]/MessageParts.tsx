@@ -21,9 +21,11 @@ import { useFaceChain } from "@/app/campaigns/[campaignId]/useFaceChain";
 import { useFaceSize } from "@/app/campaigns/[campaignId]/useFaceSize";
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/lib/cn";
+import { playedSentenceWords } from "@/lib/battlemap/played-sentence-words";
 import { TURN_CHANGE_WORDS } from "@/lib/dm/turn-rows-logic";
 import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
+import { translateMoveLine } from "@/lib/battlemap/move-note-words";
 import {
   ADVENTURE_BEGINS_NOTE,
   haltedTurnPrefix,
@@ -48,13 +50,15 @@ import { translateHaltedReason } from "@/lib/halted-reason-logic";
 import { kitButtonClass } from "@/app/campaigns/[campaignId]/PanelKit";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
 import { variantUrl } from "@/lib/image-variant-url";
+import { TranslationNote, useShownWords } from "@/app/campaigns/[campaignId]/translated-words";
 
 // The transcript's smaller voices: the table's own notices and what the
 // players say. The DM's passage, the hero of the screen, is MessageItem.tsx.
 
 type T = ((key: string, vars?: Record<string, string | number>) => string) & { locale?: Locale };
 
-export function copyAction(t: T, message: CampaignMessage): MessageAction {
+// `text`: the words the reader has in front of them, a translation included.
+export function copyAction(t: T, message: CampaignMessage, text = message.content): MessageAction {
   return {
     id: "copy",
     name: t("Copy text"),
@@ -63,7 +67,7 @@ export function copyAction(t: T, message: CampaignMessage): MessageAction {
     glyph: "ui-duplicate",
     icon: <Copy className="size-3.5" />,
     onSelect: () => {
-      void copyText(message.content);
+      void copyText(text);
     },
   };
 }
@@ -209,6 +213,10 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   if (halted) {
     return t("The GM ran into a problem: {reason}", { reason: translateHaltedReason(t, raw.slice(halted.length)) });
   }
+  // An opportunity attack on a walk: the board's own note, posted here too
+  // (src/lib/dm/opportunity.ts tableNote), read the same way.
+  const moved = translateMoveLine(t, raw);
+  if (moved !== raw) return moved;
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {
     return t("Every character is down and none can rise on their own.");
@@ -491,6 +499,14 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   return out;
 }
 
+// A player's line as it is shown: the sentence a played card wrote reads in
+// the reader's language (played-sentence-words.ts); table talk and anything
+// the player typed stay theirs.
+export function playerLineWords(t: T, locale: Locale, message: Pick<CampaignMessage, "content" | "intent">): string {
+  if (message.content.startsWith("(ooc)")) return message.content;
+  return playedSentenceWords(t, locale, message.content, message.intent) ?? translatePlayerAction(t, locale, message.content);
+}
+
 // Translates engine-bound English sentences emitted by `composeSentence` at
 // display time so the campaign chat log renders in the user's locale without
 // changing the stored English action prose that the DM engine parses.
@@ -567,6 +583,9 @@ function translateActionTail(t: T, locale: Locale, tail: string): string {
     "If it misses, I use Stroke of Luck.",
     "If it hits, I use Hurl Through Hell.",
     "I trade its advantage for Rapid Strike.",
+    "I trade accuracy for damage on it.",
+    "I spend a luck point on it.",
+    "If it is a critical hit, I stun them instead of doubling the damage.",
     "If it hits, Open Hand Technique knocks them prone.",
     "If it hits, Open Hand Technique pushes them away.",
     "If it hits, Open Hand Technique takes their reactions.",
@@ -697,6 +716,11 @@ export function PlayerMessage({
   const { share, dialog: shareDialog } = useShare();
   const where = useShareCampaign();
   const fallbackName = t("Player");
+  const shown = useShownWords(message);
+  const ooc = message.content.startsWith("(ooc)");
+  // The table's own words are put into the reader's language by rule
+  // (playerLineWords); a line the server already translated is shown as it is.
+  const body = ooc || !shown.isTable ? shown.text : playerLineWords(t, locale, message);
   const sheet: TranscriptSheet | undefined = message.characterId
     ? sheetsById.get(message.characterId)
     : message.userId
@@ -718,7 +742,7 @@ export function PlayerMessage({
         campaignId: where?.campaignId,
       });
     }),
-    copyAction(t, message),
+    copyAction(t, message, body),
   ];
   if (onReport && !mine && message.userId) {
     actions.push(reportAction(t, message, onReport, false));
@@ -740,8 +764,6 @@ export function PlayerMessage({
   // megabytes each, the moment it opened.
   // eslint-disable-next-line @next/next/no-img-element
   const face = portraitUrl ? <img src={variantUrl(portraitUrl, 256)} alt="" onError={onFaceError} /> : null;
-  const ooc = message.content.startsWith("(ooc)");
-  const body = ooc ? message.content : translatePlayerAction(t, locale, message.content);
   // The portrait as tall as the name and bubble beside it (useFaceSize).
   const [faceStyle, textColumn] = useFaceSize<HTMLDivElement>();
   return (
@@ -770,6 +792,7 @@ export function PlayerMessage({
         <div className={cn("session-bubble", ooc && "session-bubble-ooc")}>
           <p className="whitespace-pre-wrap text-pretty">{body}</p>
         </div>
+        <TranslationNote message={message} shown={shown} className="justify-end" />
         {message.cardReturned ? <CardReturnedNote message={message} mine={mine} name={sheet?.name ?? t("the player")} /> : null}
       </div>
     </ContextMenu>

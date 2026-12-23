@@ -5,6 +5,9 @@
 import { check, eventually, settle } from "../lib.mjs";
 
 const SLIDER = (root) => `${root}input[aria-label="Narration volume"]`;
+// The slider opens under its button while the button is pointed at.
+const unfold = (page, root) =>
+  page.locator(`${root}.session-sound:has(input[aria-label="Narration volume"]) > .session-hbtn`).locator("visible=true").first().hover({ timeout: 2_000 }).catch(() => undefined);
 
 export default {
   name: "narration-volume",
@@ -25,7 +28,7 @@ export default {
     if (t.app) await page.evaluate(plant);
     await t.open(`/campaigns/${ids.campaignId}`);
     const slider = page.locator(SLIDER(root)).locator("visible=true").first();
-    await eventually(() => slider.count(), { timeoutMs: 30_000, label: "the narration volume slider in the table's header" });
+    await eventually(async () => (await unfold(page, root), slider.count()), { timeoutMs: 30_000, label: "the narration volume slider in the table's header" });
     check((await slider.inputValue()) === "0", `a saved narration level of 0 opens at 0 (slider reads ${await slider.inputValue()})`);
     // A level set here is what the next page opens at.
     await slider.fill("0.35");
@@ -38,7 +41,7 @@ export default {
     // autoplay rule); a key press is one.
     await settle(page);
     const again = page.locator(SLIDER(root)).locator("visible=true").first();
-    await eventually(() => again.count(), { timeoutMs: 30_000, label: "the slider after a reload" });
+    await eventually(async () => (await unfold(page, root), again.count()), { timeoutMs: 30_000, label: "the slider after a reload" });
     check((await again.inputValue()) === "0.35", `the level set on the slider survives a reload (reads ${await again.inputValue()})`);
   },
 };

@@ -167,7 +167,7 @@ export function HeaderPhoneMenu({
                     }}
                     data-session-add-row=""
                   >
-                    <HeaderGlyph glyph="tab-journal" />
+                    <HeaderGlyph glyph="ui-upload" />
                     <span>
                       {t("Add a session")}
                       {hint(t("One played elsewhere: record, upload or paste it"))}

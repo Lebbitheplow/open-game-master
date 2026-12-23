@@ -15,6 +15,7 @@
 // after the dice land (src/lib/dm/after-roll.ts) whether they are physical or
 // digital, an initiative roll feeds the encounter, and a damage roll aimed at
 // an enemy applies itself.
+import { hostilesNotInBlock } from "@/lib/dm/cast-foes-scene";
 import { seatHolds } from "@/lib/dice/held-rolls";
 import { recordRoll } from "@/lib/dm/roll-record";
 import { cardRoller } from "@/lib/dm/roll-card";
@@ -266,8 +267,12 @@ export function handleRequestRoll(
   // narrated a hit on a goblin already dead. A person at the console rolls
   // what they rule.
   if (args.kind === "attack" && sheet && model && !getActiveEncounter(campaignId)) {
+    // Not so of a boss that fight never had (issue 1567).
+    const standing = hostilesNotInBlock(campaign);
     return {
-      error: "No fight is running, so there is nobody to attack: every enemy of the last fight is down or gone. If the character attacks someone who stands, start the fight with start_encounter and resolve the swing with pc_attack; otherwise narrate what they do instead.",
+      error: standing
+        ? `No fight is running, so the roll hits nobody. ${standing} Then resolve the swing with pc_attack.`
+        : "No fight is running, so there is nobody to attack: every enemy of the last fight is down or gone. If the character attacks someone who stands, start the fight with start_encounter and resolve the swing with pc_attack; otherwise narrate what they do instead.",
       refused: "rules",
     };
   }

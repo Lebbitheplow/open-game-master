@@ -1,5 +1,5 @@
 import { findNamed, namesHolding } from "../language/text-logic.ts";
-import { boardGraph, type Beat, type BoardNode } from "../workshop/board.ts";
+import { boardGraph, revelationIdOf, type Beat, type BoardNode } from "../workshop/board.ts";
 
 // Secrets and clues: what the players need to learn, and the clues that can
 // teach it, with no scene attached to any clue. The method is the one most
@@ -12,7 +12,8 @@ import { boardGraph, type Beat, type BoardNode } from "../workshop/board.ts";
 // the board's arrows already say what depends on it: an arrow OUT of a hidden
 // card to something that happens means the story goes on from what the party
 // learns. Arrows INTO it are scenes that reveal it, and count as ways in, as
-// a clue does.
+// a clue does. A card that uses a WorldForge secret is that secret: the clues
+// on it are the card's, and it is counted once (board.ts revelationIdOf).
 //
 // The check is the Three Clue Rule: anything the story needs the party to
 // learn should have at least three ways in, because players miss clues,
@@ -81,6 +82,8 @@ export function checkClue(raw: unknown): ClueCheck {
 
 export type RevelationCheck = {
   cardId: string;
+  // What its clues point at: the card, or the world secret it uses.
+  revelationId: string;
   title: string;
   // Clues written for it.
   clues: number;
@@ -95,9 +98,11 @@ export type RevelationCheck = {
 const STORY_KINDS = new Set(["event", "hook", "encounter", "npc_moment"]);
 
 function revelationOf(node: BoardNode, byId: Map<string, BoardNode>, clues: Clue[]): RevelationCheck {
-  const own = clues.filter((clue) => clue.revelationId === node.id);
+  const revelationId = revelationIdOf(node);
+  const own = clues.filter((clue) => clue.revelationId === revelationId);
   return {
     cardId: node.id,
+    revelationId,
     title: node.title,
     clues: own.length,
     delivered: own.filter((clue) => clue.deliveredAt).length,
@@ -147,7 +152,7 @@ export function clueWarnings(beats: Beat[], clues: Clue[]): ClueWarning[] {
       });
     }
   }
-  const secretIds = new Set(revelations.map((revelation) => revelation.cardId));
+  const secretIds = new Set(revelations.map((revelation) => revelation.revelationId));
   for (const clue of clues) {
     if (!secretIds.has(clue.revelationId)) {
       warnings.push({

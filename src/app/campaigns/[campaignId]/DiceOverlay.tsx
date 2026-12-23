@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef } from "react";
 import { rollToDiceBoxNotation } from "@/lib/dice-notation";
 import { DICE_TRAY_LIGHT, diceLookKey, diceLookTheme } from "@/lib/dice/dice-look";
+import { playDieHit } from "@/lib/dice/dice-sound";
 import { thickenNumberOutlines } from "@/lib/dice/dice-number-outline";
 import {
   captureListeners,
@@ -27,7 +28,16 @@ import { prefersReducedMotion } from "@/lib/effects-mode";
 // real dice, reduced motion, a hidden tab, no WebGL) goes to the toast in its
 // turn, for a short beat. The RollCard chips in chat remain the durable record.
 
+// A body in the tray's physics: a die has mass, the felt and the walls none.
+type DiceBody = { mass: number; velocity: { length: () => number } };
+
 type DiceBoxInstance = {
+  // What the tray is doing: "simulate" while it works a throw out ahead of
+  // drawing it, when nothing on screen has landed yet.
+  animstate?: string;
+  // Called for every touch between two bodies of the tray. The library's own
+  // plays a sound file; ours is dice-sound.ts, from the same moment.
+  eventCollide?: (touch: { body?: DiceBody; target?: DiceBody }) => void;
   initialize: () => Promise<void>;
   roll: (notation: string) => Promise<unknown>;
   clearDice: () => void;
@@ -133,6 +143,7 @@ const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export function DiceOverlay({
   rolls,
   enabled,
+  sounds = false,
   onStage,
 }: {
   // The last few rolls the stream heard, oldest first. A list rather than
@@ -141,6 +152,9 @@ export function DiceOverlay({
   rolls: readonly OverlayRoll[];
   // Whether rolls are thrown in 3D. Off, the stage still paces the toast.
   enabled: boolean;
+  // Whether this table has sound (ambienceEnabled): the dice click as they
+  // land, at the listener's own sound level (dice-sound.ts).
+  sounds?: boolean;
   // The roll the toast shows now: called as each roll's dice land, or in
   // its turn when it is not thrown.
   onStage: (roll: OverlayRoll) => void;
@@ -159,6 +173,10 @@ export function DiceOverlay({
   useEffect(() => {
     onStageRef.current = onStage;
   }, [onStage]);
+  const soundsRef = useRef(sounds);
+  useEffect(() => {
+    soundsRef.current = sounds;
+  }, [sounds]);
   const animatingRef = useRef(false);
   // Only rolls that arrive after mount animate; the snapshot backlog and
   // reconnect replays stay silent. The watermark starts at whatever the
@@ -355,6 +373,11 @@ export function DiceOverlay({
           ...diceLookTheme(lookRef.current),
         }) as unknown as DiceBoxInstance;
         thickenNumberOutlines(box);
+        // Set before the first throw: each die binds it as it is made.
+        box.eventCollide = ({ body, target }) => {
+          if (!soundsRef.current || box.animstate === "simulate" || !body || !target) return;
+          playDieHit(body.mass > 0 ? { speed: body.velocity.length(), against: "die" } : { speed: target.velocity.length(), against: "table" });
+        };
         themedRef.current = diceLookKey(lookRef.current);
         // The resize listener is added before initialize()'s first await,
         // so the capture only spans that synchronous stretch.

@@ -19,10 +19,10 @@ import { OUTLINE_ITEM_KINDS, type OutlineItemKind } from "./outline.ts";
 
 export type DraftKind = "person" | "place" | "faction" | "creature" | "item" | "deity" | "history" | "culture" | "lore";
 
-export function draftKind(shelf: Shelf, type: Pick<WorldType, "id" | "loreCategory">, bound: ReadonlyArray<{ kind: BindingKind }>): DraftKind {
+export function draftKind(shelf: Shelf, type: Pick<WorldType, "id" | "loreCategory" | "god">, bound: ReadonlyArray<{ kind: BindingKind }>): DraftKind {
   if (shelf === "npc") return "person";
   if (shelf === "location") return "place";
-  if (shelf === "faction") return "faction";
+  if (shelf === "faction") return type.god ? "deity" : "faction";
   if (bound.some((record) => record.kind === "monster")) return "creature";
   if (bound.some((record) => record.kind === "item") || type.id === "t_artifact") return "item";
   switch (type.loreCategory) {

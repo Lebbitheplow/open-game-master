@@ -6,6 +6,12 @@
 import type { ResolvedSpellMech } from "@/lib/content";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
+// Where healing or a buff goes when who it lands on has no sheet and is no
+// enemy of a fight: a villager, a dog met on the road (issue 1568). heal and
+// cast_buff write to a sheet, and use_spell_slot sent both back to them, so
+// no call could cast the spell and it was told with nothing spent.
+export const NPC_CAST = "If it lands on someone with no sheet (a villager, an animal met on the road), cast it with use_spell_slot and onNpc naming them.";
+
 // The redirect a mis-aimed cast gets when the content pack knows how the
 // spell actually resolves. Null = this tool is the right one.
 export function castRedirect(
@@ -42,8 +48,9 @@ export function castRedirect(
 // nobody, and the heal sent after it spent a second slot. A buff the server
 // holds no effect of stays, since cast_buff itself sends it here; so do a
 // utility spell and a summoning, which the cast guard answers, and an attack
-// or a save spell (below).
-export function slotRedirect(resolved: ResolvedSpellMech | null): ToolError | null {
+// or a save spell (below). `stranger`: who it lands on has no sheet
+// (use_spell_slot's onNpc), so no other tool can carry it.
+export function slotRedirect(resolved: ResolvedSpellMech | null, stranger = false): ToolError | null {
   if (!resolved) {
     return null;
   }
@@ -53,6 +60,8 @@ export function slotRedirect(resolved: ResolvedSpellMech | null): ToolError | nu
   // server does for Charm Person on an innkeeper or Fire Bolt at a rope.
   // Sending those on would leave them no door but starting a fight.
   const elsewhere = mech.resolution === "heal" || (mech.resolution === "buff" && Boolean(mech.buff || mech.cures || mech.dispel));
-  const redirect = elsewhere ? castRedirect(resolved, "slot") : null;
-  return redirect ? { error: `${redirect.error} Nothing was spent.`, retry: true } : null;
+  // A buff that is its caster's alone reaches nobody else, sheet or none.
+  const othersToo = mech.resolution === "heal" || mech.buff?.target !== "self";
+  const redirect = elsewhere && !(stranger && othersToo) ? castRedirect(resolved, "slot") : null;
+  return redirect ? { error: `${redirect.error} Nothing was spent.${othersToo ? ` ${NPC_CAST}` : ""}`, retry: true } : null;
 }

@@ -47,7 +47,7 @@ const CHAR_TO_BRUSH = Object.fromEntries(Object.entries(TERRAIN).map(([brush, ch
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-2 text-[11px]">
-      <dt className="font-display text-[9px] uppercase tracking-[0.16em] text-stone-500">{name}</dt>
+      <dt className="font-display text-(length:--text-caps) uppercase tracking-[0.16em] text-stone-500">{name}</dt>
       <dd className="min-w-0 truncate text-right text-stone-200">{children}</dd>
     </div>
   );
@@ -146,7 +146,7 @@ export function MapStatusLine({
   const brush = hover && hover.x < width && hover.y < height ? CHAR_TO_BRUSH[tileAt(terrain, width, hover.x, hover.y)] : undefined;
   const cell = (name: string, value: ReactNode) => (
     <span className="flex shrink-0 items-baseline gap-1.5">
-      <span className="font-display text-[8px] uppercase tracking-[0.16em] text-stone-600">{name}</span>
+      <span className="font-display text-(length:--text-caps) uppercase tracking-[0.16em] text-stone-600">{name}</span>
       <span className="font-mono text-[10px] text-stone-300">{value}</span>
     </span>
   );

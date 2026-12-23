@@ -2,7 +2,7 @@
 
 import { isOocAnswer } from "@/lib/dm/ooc-question";
 import { CardReturnedNote } from "@/app/campaigns/[campaignId]/CardReturnedNote";
-import type { translateSystemNote as TranslateSystemNote } from "@/app/campaigns/[campaignId]/MessageParts";
+import type { playerLineWords as PlayerLineWords, translateSystemNote as TranslateSystemNote } from "@/app/campaigns/[campaignId]/MessageParts";
 import { extraTurnTag, litOrderRows, pointerOrderIndex } from "@/lib/battlemap/initiative-rows";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { EyeOff } from "lucide-react";
@@ -491,7 +491,7 @@ export function TabletopOrder({
             <span className="cine-order-name">
               {entry.name}
               {entry.hidden ? ` ${t("(hidden)", { context: "cine.hidden" })}` : ""}
-              {entry.reflex ? <sup className="motion-pop ml-0.5 text-[9px] text-amber-300" title={extraTurnTag(entry)?.title}>{extraTurnTag(entry)?.short}</sup> : null}
+              {entry.reflex ? <sup className="motion-pop ml-0.5 text-(length:--text-mark) text-amber-300" title={extraTurnTag(entry)?.title}>{extraTurnTag(entry)?.short}</sup> : null}
             </span>
             {typeof entry.initiative === "number" ? <span className="cine-order-init">{entry.initiative}</span> : null}
           </li>
@@ -625,11 +625,14 @@ export function TabletopChronicle({
   // Lazy-load MessageParts so its transcript dependencies stay out of the
   // table route's first-load JS bundle (scripts/bundle-budget.json).
   const [translateNote, setTranslateNote] = useState<typeof TranslateSystemNote | null>(null);
+  const [playerWords, setPlayerWords] = useState<typeof PlayerLineWords | null>(null);
   useEffect(() => {
     if (locale === "en") return;
     let cancelled = false;
     void import("@/app/campaigns/[campaignId]/MessageParts").then((mod) => {
-      if (!cancelled) setTranslateNote(() => mod.translateSystemNote);
+      if (cancelled) return;
+      setTranslateNote(() => mod.translateSystemNote);
+      setPlayerWords(() => mod.playerLineWords);
     });
     return () => {
       cancelled = true;
@@ -705,7 +708,7 @@ export function TabletopChronicle({
             if (message.authorType === "player") {
               const line = (
                 <p key={message.id} className="cine-chronicle-line">
-                  {t("{name}: “{content}”", { name: nameOf(message), content: message.content.trim() })}
+                  {t("{name}: “{content}”", { name: nameOf(message), content: (playerWords ? playerWords(t, locale, message) : message.content).trim() })}
                 </p>
               );
               // A card the GM never carried out says so here too (issue 570).

@@ -108,7 +108,7 @@ export function AvatarCropDialog({
       onUploaded(data as UploadedImage);
       onClose();
     } catch {
-      setError("Could not process the image.");
+      setError(t("Could not process the image."));
     } finally {
       setBusy(false);
     }
@@ -125,7 +125,7 @@ export function AvatarCropDialog({
         >
           <div className="mb-3 flex items-center justify-between">
             <Dialog.Title className="gold-title font-display text-lg tracking-wide">{title}</Dialog.Title>
-            <Dialog.Close aria-label="Close" className="rounded-md p-1.5 text-stone-500 hover:bg-stone-800 hover:text-stone-300">
+            <Dialog.Close aria-label={t("Close")} className="rounded-md p-1.5 text-stone-500 hover:bg-stone-800 hover:text-stone-300">
               <X className="size-4" />
             </Dialog.Close>
           </div>
@@ -153,17 +153,17 @@ export function AvatarCropDialog({
                   onCropComplete={onCropComplete}
                   // The crop area takes focus and moves with the arrow keys;
                   // nothing said so, and it had no name to be found by.
-                  cropperProps={{ "aria-label": "Portrait framing", "aria-describedby": hintId }}
+                  cropperProps={{ "aria-label": t("Portrait framing"), "aria-describedby": hintId }}
                   mediaProps={{ alt: "" }}
                 />
               </div>
               <p id={hintId} className="mt-2 text-xs text-stone-400">
-                Drag the picture, or focus it and use the arrow keys. The slider zooms.
+                {t("Drag the picture, or focus it and use the arrow keys. The slider zooms.")}
               </p>
               <div className="mt-2 flex items-center gap-2">
                 <ZoomIn className="size-4 text-stone-500" aria-hidden="true" />
                 <Slider
-                  label="Zoom"
+                  label={t("Zoom")}
                   min={1}
                   max={4}
                   step={0.05}
@@ -180,7 +180,7 @@ export function AvatarCropDialog({
                   }}
                   className={ui.btnSmall}
                 >
-                  Center and fit
+                  {t("Center and fit")}
                 </button>
               </div>
             </>
@@ -191,7 +191,7 @@ export function AvatarCropDialog({
               className="motion-press flex h-40 w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-amber-500/30 bg-stone-950/40 text-sm text-stone-400 hover:border-amber-500/60 hover:text-amber-100"
             >
               <Upload className="size-5" aria-hidden="true" />
-              Choose an image
+              {t("Choose an image")}
             </button>
           )}
 
@@ -208,14 +208,14 @@ export function AvatarCropDialog({
                 onClick={() => fileInput.current?.click()}
                 className={ui.btnSmall}
               >
-                Different image
+                {t("Different image")}
               </button>
             ) : (
               <span />
             )}
             <div className="flex gap-2">
               <button type="button" onClick={onClose} className={ui.btnSmall}>
-                Cancel
+                {t("Cancel")}
               </button>
               <button
                 type="button"
@@ -223,7 +223,7 @@ export function AvatarCropDialog({
                 disabled={busy || !source}
                 className={ui.btnPrimary}
               >
-                {busy ? <Loader2 className="size-4 animate-spin" /> : null} Save
+                {busy ? <Loader2 className="size-4 animate-spin" /> : null} {t("Save")}
               </button>
             </div>
           </div>

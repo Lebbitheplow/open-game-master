@@ -1,3 +1,4 @@
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { seatHolds } from "@/lib/dice/held-rolls";
 import { swearOath } from "@/lib/dm/oathbow";
 import { getFoe } from "@/lib/dm/sheet-foe";
@@ -344,7 +345,7 @@ export function handlePcAttack(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter. Call start_encounter first.", rawArguments);
   }
   // A condition that rode a rage now over goes before the riders are read
   // (rage-bound.ts: Call the Hunt's d6).
@@ -450,7 +451,7 @@ function attackFrom(
   // The walk may have changed the fight: read it again.
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter. Call start_encounter first.", args);
   }
   // ---- refusals: everything that can stop this attack, before any spend ----
   // Asked in one place, in order, by planPcAttack (src/lib/dm/pc-attack-plan.ts).

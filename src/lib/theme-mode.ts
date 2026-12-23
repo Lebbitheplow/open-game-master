@@ -27,6 +27,10 @@ const LOOK_KEY = "odm.appearance-look";
 // has the browser's zoom or the phone's own text size, which stack on this.
 export const UI_SCALE_MIN = 0.9;
 export const UI_SCALE_MAX = 1.5;
+// From here the text is large enough that a wide window has the room of a
+// narrower one. A media query cannot read the scale, so <html> says it
+// (data-text-size) and the table's header gives way (world.css).
+export const LARGE_TEXT = 1.2;
 // Book: Cinzel's engraved capitals on titles and the book serif in the
 // story. Plain: the interface's own face everywhere, for a reader who finds
 // capitals-only titles or a long serif page hard going.
@@ -340,6 +344,9 @@ function settle(play: boolean) {
   const scale = readUiScale();
   root.style.setProperty("--ui-scale", String(scale));
   root.style.fontSize = scale === 1 ? "" : `${scale * 100}%`;
+  if (scale >= LARGE_TEXT) {
+    if (root.dataset.textSize !== "large") root.dataset.textSize = "large";
+  } else if (root.dataset.textSize !== undefined) delete root.dataset.textSize;
   if (readLettering() === "plain") {
     if (root.dataset.lettering !== "plain") root.dataset.lettering = "plain";
   } else if (root.dataset.lettering !== undefined) delete root.dataset.lettering;

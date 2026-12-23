@@ -41,12 +41,15 @@ export function sheetRefNames(sheet: unknown): { archetype: Array<{ classId: str
   const spell = [
     ...lists.flatMap((list) => SPELL_LISTS.flatMap((field) => strings(list[field]))),
     ...choices.flatMap((picks) => [...strings(picks.spells), ...strings(picks.cantrips)]),
+    ...(Array.isArray(record.extraFeats) ? record.extraFeats : [])
+      .flatMap((extra) => (isRec(extra) && isRec(extra.picks) ? [...strings(extra.picks.spells), ...strings(extra.picks.cantrips)] : [])),
     ...(isRec(record.racialChoices) && typeof record.racialChoices.cantrip === "string" ? [record.racialChoices.cantrip] : []),
     ...(isRec(record.racialChoices) ? strings(record.racialChoices.cantrips) : []),
     ...equipment.flatMap((item) => (typeof item.spell === "string" ? [item.spell] : [])),
   ].filter((name) => name.trim());
   const asi = Array.isArray(record.asiChoices) ? record.asiChoices.filter(isRec) : [];
-  const feat = [...strings(record.feats), ...asi.flatMap((choice) => (choice.mode === "feat" && typeof choice.feat === "string" ? [choice.feat] : []))];
+  const extras = Array.isArray(record.extraFeats) ? record.extraFeats.filter(isRec) : [];
+  const feat = [...strings(record.feats), ...extras.flatMap((extra) => (typeof extra.feat === "string" ? [extra.feat] : [])), ...asi.flatMap((choice) => (choice.mode === "feat" && typeof choice.feat === "string" ? [choice.feat] : []))];
   const item = equipment.flatMap((item) => (typeof item.name === "string" && item.identified !== false ? [item.name] : []));
   return { archetype, spell: [...new Set(spell)], feat: [...new Set(feat)], item: [...new Set(item)] };
 }
@@ -134,8 +137,9 @@ export function renameSheetRefs<T>(sheet: T, rename: SheetRenamer): { sheet: T; 
       return next;
     });
   }
-  // A feat is held in four places: the list, the improvement it was taken
-  // with, its picks (keyed by its name) and the feature it wrote.
+  // A feat is held in five places: the list, the improvement it was taken
+  // with, its picks (keyed by its name), the feature it wrote, and the entry
+  // that says it is extra (with the spells that entry picked and added).
   const renamedFeats = new Map<string, string>();
   const feat = (name: string) => {
     const next = to("feat", name);
@@ -148,6 +152,20 @@ export function renameSheetRefs<T>(sheet: T, rename: SheetRenamer): { sheet: T; 
   if (Array.isArray(record.asiChoices)) {
     record.asiChoices = record.asiChoices.map((choice) =>
       isRec(choice) && choice.mode === "feat" && typeof choice.feat === "string" ? { ...choice, feat: feat(choice.feat) } : choice,
+    );
+  }
+  if (Array.isArray(record.extraFeats)) {
+    const spellsOf = (value: unknown, fields: string[]) =>
+      isRec(value) ? { ...value, ...Object.fromEntries(fields.filter((field) => field in value).map((field) => [field, list("spell", value[field])])) } : value;
+    record.extraFeats = record.extraFeats.map((extra) =>
+      isRec(extra) && typeof extra.feat === "string"
+        ? {
+            ...extra,
+            feat: feat(extra.feat),
+            ...(extra.picks ? { picks: spellsOf(extra.picks, ["spells", "cantrips"]) } : {}),
+            ...(extra.gave ? { gave: spellsOf(extra.gave, ["spells", "cantrips", "rituals"]) } : {}),
+          }
+        : extra,
     );
   }
   if (isRec(record.featChoices)) {

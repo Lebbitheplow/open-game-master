@@ -5,6 +5,7 @@ import { PersonaLines } from "@/app/characters/builder/PersonalityFields";
 import { personaOrNothing } from "@/lib/backgrounds/persona-logic";
 import { BookOpen } from "lucide-react";
 import type { ReactNode } from "react";
+import { GameIcon } from "@/components/ui/GameIcon";
 import { GameTerm } from "@/components/ui/GameTerm";
 import {
   AbilityTiles,
@@ -67,7 +68,16 @@ function SheetPanel({
 // The six scores, the vitals line, and the lists a library sheet carries:
 // spells, equipment, features, feats, backstory. Read-only; editing happens
 // through the builder in a campaign lobby.
-export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; level?: number }) {
+export function SheetSections({
+  sheet,
+  level = 1,
+  onExtraFeats,
+}: {
+  sheet: CreateSheetInput;
+  level?: number;
+  // Opens the extra feats (issue 1542); absent on a host that has none.
+  onExtraFeats?: () => void;
+}) {
   const t = useT();
   const locale = useLocale();
   // The same working the session sheet shows, from the same function, so a
@@ -164,9 +174,19 @@ export function SheetSections({ sheet, level = 1 }: { sheet: CreateSheetInput; l
         </SheetPanel>
       ) : null}
 
-      {sheet.feats.length ? (
+      {sheet.feats.length || onExtraFeats ? (
         <SheetPanel title={t("Feats")}>
-          <FeatChips feats={sheet.feats} classId={sheet.class} subclass={sheet.subclass} />
+          {sheet.feats.length ? (
+            <FeatChips feats={sheet.feats} extraFeats={sheet.extraFeats} classId={sheet.class} subclass={sheet.subclass} />
+          ) : (
+            <p className="text-xs text-stone-500">{t("No feats yet. A level's improvement can be one.")}</p>
+          )}
+          {onExtraFeats ? (
+            <button type="button" onClick={onExtraFeats} className={cn(ui.btnSmall, "mt-3 min-h-10")}>
+              <GameIcon icon={{ kind: "glyph", key: "rest-level-up" }} size="size-5" />
+              {sheet.extraFeats?.length ? t("Change extra feats") : t("Give an extra feat")}
+            </button>
+          ) : null}
         </SheetPanel>
       ) : null}
 

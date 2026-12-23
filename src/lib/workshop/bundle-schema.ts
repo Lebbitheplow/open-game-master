@@ -185,6 +185,9 @@ const factionSchema = z.object({
   kind: z.enum(["faction", "deity"]).default("faction"),
   ranks: z.array(z.unknown()).max(16).default([]),
   values: z.unknown().optional(),
+  // The party has not heard of it yet. Absent in earlier bundles, whose
+  // factions were all known.
+  hidden: z.boolean().default(false),
 });
 
 const encounterSchema = z.object({
@@ -249,6 +252,9 @@ const mapSchema = z.object({
   // How deep the map's chasm is, in feet (src/lib/battlemap/drop-logic.ts);
   // absent in a bundle written before chasms, which is the default depth.
   dropFeet: z.number().int().min(0).max(10_000).nullable().default(null),
+  // The squares that change in play (src/lib/battlemap/moving-parts.ts),
+  // normalised on import like the rest of the scene.
+  movingParts: z.array(z.unknown()).max(100).default([]),
   labels: z.array(z.unknown()).max(400).default([]),
   props: z.array(z.unknown()).max(400).default([]),
   doors: z.record(z.string(), z.unknown()).default({}),
@@ -311,9 +317,10 @@ const beatSchema = z.object({
     .max(8)
     .default([]),
   // What the card picked (#155), as indexes into npcs, maps, encounters and
-  // locations.
+  // locations. The WorldForge secret it uses travels by its id, as a clue's
+  // does: the bundle's World keeps those.
   links: z
-    .object({ npc: indexSchema, map: indexSchema, encounter: indexSchema, location: indexSchema })
+    .object({ npc: indexSchema, map: indexSchema, encounter: indexSchema, location: indexSchema, secret: z.string().max(64) })
     .partial()
     .default({}),
   x: z.number().default(0),

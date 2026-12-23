@@ -400,6 +400,25 @@ await test("On a window that holds both sides, a fight's start and end mid-turn 
     assert.deepEqual(swing.tools, opening.tools);
     assert.deepEqual(after.tools, opening.tools, "the tools changed with the fight's end");
     assert.equal(head(after), head(opening), "the rules changed with the fight's end");
+    // Nor does the first faction the world names, mortal or god: the tools
+    // about them are offered whole from the start.
+    const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+    const { insertFaction } = await import("../src/lib/db/factions.ts");
+    const steady = () => JSON.stringify(dmTurnTools(world.campaign(), false, false, false, true));
+    const before = steady();
+    insertFaction(world.campaignId, { name: "The Rafter Knives" });
+    insertFaction(world.campaignId, { name: "Old Beam", kind: "deity" });
+    assert.equal(steady(), before, "the one list changed with the first faction");
+    // Nor do the rules with the first companion to join.
+    const { tableConscienceRules } = await import("../src/lib/dm/prompt.ts");
+    const rules = (sheets) => tableConscienceRules(world.campaign(), sheets, true);
+    const { listSheets } = await import("../src/lib/db/sheets.ts");
+    const joined = await world.invoke("add_companion", { name: "Wren", class: "fighter", race: "human", level: 1, kind: "party", gender: "Female", personality: "Wary." });
+    assert.ok(joined.ok, joined.error);
+    const sheets = listSheets(world.campaignId);
+    assert.ok(sheets.some((sheet) => sheet.isCompanion), "no companion joined");
+    assert.match(rules(sheets), /Companion conscience/);
+    assert.equal(rules(sheets), rules(sheets.filter((sheet) => !sheet.isCompanion)), "the rules changed with the first companion");
   } finally {
     world.clearDice();
     await kit.endFight();

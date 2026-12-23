@@ -236,10 +236,15 @@ export function placeStateForSeat(
   state: PlaceState | null,
   history: PlaceHistoryEntry[],
   secrets: boolean,
+  // The factions the party has not heard of: a place one of them holds is
+  // held, and by whom is not said.
+  hidden: ReadonlySet<string> = new Set(),
 ): { state: PlaceState | null; history: PlaceHistoryEntry[] } {
   if (secrets) return { state, history };
-  const heardHistory = history.filter((entry) => entry.heard).map(withoutSecretCause);
-  if (!state || state.heard) return { state: state ? withoutSecretCause(state) : null, history: heardHistory };
+  const told = <Entry extends { cause?: PlaceCause; factionId: string; factionName: string }>(entry: Entry): Entry =>
+    withoutSecretCause(entry.factionId && hidden.has(entry.factionId) ? { ...entry, factionId: "", factionName: "" } : entry);
+  const heardHistory = history.filter((entry) => entry.heard).map(told);
+  if (!state || state.heard) return { state: state ? told(state) : null, history: heardHistory };
   const last = heardHistory[heardHistory.length - 1];
   return {
     state: last && last.kind ? (last as PlaceState) : null,

@@ -61,13 +61,18 @@ export function baseHealingDice(desc: string): string | null {
 // Cantrip tiers: "This spell's damage increases by 1d10 when you reach 5th
 // level (2d10), 11th level (3d10), and 17th level (4d10)." The parenthesised
 // expressions are the whole answer, so they are read directly rather than
-// recomputed.
+// recomputed. A pack may print two sums there, "(2d4 + 2d4)" for a cantrip of
+// two damage types, or two dice, "(2d8 or 2d12)" for one whose die follows
+// its target: the first is the plain one (target-dice-logic.ts swaps it).
+// Deep Magic prints the dice before the level instead: "increases to 2d6
+// when you reach 5th level", "2d8 at 5th level".
 export function cantripTiers(higherLevel: string): string[] | null {
   if (!/when you reach/i.test(higherLevel)) {
     return null;
   }
-  const tiers = [...higherLevel.matchAll(/\((\d+d\d+)\)/g)].map((match) => match[1]);
-  return tiers.length >= 2 ? tiers : null;
+  const printed = [...higherLevel.matchAll(/\((\d+d\d+(?:\s*\+\s*\d+d\d+)*)(?:\s+or\s+\d+d\d+)?\)/g)];
+  const tiers = printed.length ? printed : [...higherLevel.matchAll(/(\d+d\d+)\s+(?:when\s+you\s+reach|at)\s+(?:5|11|17)th\s+level/gi)];
+  return tiers.length >= 2 ? tiers.map((match) => match[1].replace(/\s+/g, "")) : null;
 }
 
 // A cantrip's damage at a character level: the base until 5th, then each
@@ -77,8 +82,11 @@ export function cantripDamage(
   higherLevel: string,
   casterLevel: number,
 ): { dice: string; note: string } | null {
-  const base = baseDamageDice(desc);
-  const tiers = cantripTiers(higherLevel);
+  // Some packs print the tiers in the description and leave the
+  // higher-level line empty (Grave Call, Black Ice): they rolled no dice.
+  const tiers = cantripTiers(higherLevel) ?? cantripTiers(desc);
+  // A tier that is a sum belongs to a cantrip whose first dice are one too.
+  const base = tiers?.some((tier) => tier.includes("+")) ? baseDamageExpression(desc) : baseDamageDice(desc);
   if (!base || !tiers) {
     return null;
   }

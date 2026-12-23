@@ -43,6 +43,9 @@ export type BoardResolver = {
   compiled: (kind: "board-lore" | "board-fight" | "board-note", cardId: string) => string | null;
   // Records which card a compiled row came from.
   record: (kind: "board-lore" | "board-fight" | "board-note", rowId: string, cardId: string) => void;
+  // Whether the WorldForge secret a card uses comes with this import or is
+  // here already.
+  secretHere: (id: string) => boolean;
 };
 
 // The fight each fight card became, by id. The waypoints that name it read
@@ -223,7 +226,8 @@ export function writeStoryboardRows(
   // Secrets become DM-only notes. campaign_notes carries a visibility column
   // and a "dm" author kind, which is exactly the shape for something the
   // party must not read, and the one thing a secret must never compile into
-  // is anything they can.
+  // is anything they can. One whose WorldForge secret is here is that secret:
+  // a note beside it would be a second copy of its words that no edit reaches.
   let seq =
     (
       db
@@ -231,7 +235,7 @@ export function writeStoryboardRows(
         .get(campaignId) as { seq: number } | undefined
     )?.seq ?? 0;
   for (const entry of compiled.notes) {
-    if (resolver.compiled("board-note", entry.cardId)) {
+    if (resolver.compiled("board-note", entry.cardId) || (entry.secretId && resolver.secretHere(entry.secretId))) {
       continue;
     }
     seq += 1;

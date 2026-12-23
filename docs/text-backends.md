@@ -14,8 +14,8 @@ model runs it with the model field left blank, and with several the admin
 picks one (the guided setup, or Admin > Text model defaults). The model these
 settings are tuned for is base Qwen3.6-35B-A3B Q8 with a 64K context and
 Qwen's recommended non-thinking samplers; it needs about 28 GB of graphics
-memory at Q4, and a 16 GB card runs gpt-oss-20b instead
-([Hardware for a local model](#hardware-for-a-local-model)). A short default context silently
+memory at Q4, and a 16 GB card runs Qwen4-35B-A3B at UD-IQ2_XXS instead, or
+gpt-oss-20b ([Hardware for a local model](#hardware-for-a-local-model)). A short default context silently
 truncates the long GM prompt (party sheets, scene, story summary), which
 makes the model loop; the 64K window is what fixes that. Direct llama-server
 run:
@@ -166,7 +166,7 @@ A server that keeps what it has read does not read it again at all:
   to spare.
 - **Snapshots on disk** (`--slot-save-path /some/folder/`, with the trailing
   slash), for a machine whose memory is all spoken for. The app notices the
-  flag and drives it: each prompt start is saved when the turn that read it
+  flag and drives it (on a `--models-preset` router too): each prompt start is saved when the turn that read it
   ends, and restored before the call that needs it, at a fight's start and
   end, after the server restarts, and when another table has had the slot.
   Measured on the BC-250 with gpt-oss-20b: 0.6 seconds to save, 0.6 to 0.8 to
@@ -176,6 +176,16 @@ A server that keeps what it has read does not read it again at all:
   the app also sends a table's turns to one slot and its helper calls to
   another, so a helper call never takes the turn's prompt (it did, about once a
   session, and that turn read everything again).
+
+A hybrid model (Qwen3.5, 3.6 and 4) can only go back to a checkpoint made while the
+prompt was read, and llama-server throws a slot's oldest away first: the one at the
+end of the rules. Its default keeps enough of them. A machine short of memory that
+keeps few (`--ctx-checkpoints`; 63 MB each on Qwen4 35B) loses that one in a turn of
+several calls, and the next turn reads everything again. The app notices, once, and
+from then on puts the rules back from a snapshot after each turn, so such a server
+wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS is
+[the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
+ran it out of memory.
 
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
 
@@ -215,7 +225,8 @@ The storyteller runs on the GPU, and the GPU's memory decides which model plays:
 | about 38 GB | Qwen3.6-35B-A3B at Q6 | 31.9 GB |
 | about 28 GB (a 32 GB card) | Qwen3.6-35B-A3B at Q4_K_M | 22.2 GB |
 | about 22 GB (a 24 GB card) | Qwen3.6-35B-A3B at UD-Q3_K_XL | 16.9 GB |
-| 16 GB, the minimum | gpt-oss-20b, MXFP4 | 12.1 GB |
+| 16 GB, the minimum | Qwen4-35B-A3B at UD-IQ2_XXS, recommended ([below](#the-16-gb-tier-qwen4-35b-a3b)) | 11.9 GB, and an 11.5 GB Engram file left on disk |
+| 16 GB, the alternative | gpt-oss-20b, MXFP4 | 12.1 GB |
 | under 16 GB | not supported | |
 
 Graphics memory is a card's own memory or, on a machine whose CPU and GPU share
@@ -226,15 +237,109 @@ wait in system memory (llama-server's `--n-cpu-moe`), and the app still lets a
 bigger tier be picked that way, but every turn then reads its 35 to 40K token
 prompt through system memory: a 16 GB card with 64 GB of system memory was once
 recommended the 35B at Q8 like that, and its fights crawled (issue 954).
-gpt-oss-20b fits a 16 GB card whole.
+Qwen4-35B-A3B at UD-IQ2_XXS fits a 16 GB card whole, its Engram table read from
+disk, and so does gpt-oss-20b. Qwen4 was measured only at 16 GB: a 24 GB card
+and up keep the Qwen3.6-35B quantizations in the table, since Qwen4's larger
+quantizations were not tested in Open Game Master.
 
 Below the minimum is not supported, and problems there are not treated as bugs. A
 smaller model may limp through a scene on the short rules (below), but it skips
 rolls, attacks out of turn and narrates past the dice often enough that the table
 stops trusting it. Use an API key, an agent program or a human Game Master on a
-smaller machine instead.
+smaller machine instead. A card under 16 GB can still start Qwen4-35B-A3B with its
+experts in system memory (llama-server's `--cpu-moe` or `--n-cpu-moe`), but every
+prompt then goes through system memory and turns get slow: it is not recommended.
 
-### The 16 GB minimum: gpt-oss-20b
+### The 16 GB tier: Qwen4-35B-A3B
+
+Qwen4-35B-A3B is a mixture of experts with about 3 billion parameters active, so
+even at a 2-bit quantization it plays the full rules with richer narration than
+gpt-oss-20b. It needs a llama.cpp with Qwen4 support (ggml-org/llama.cpp pull
+request 33626, architecture `qwen4exp`): use the latest llama.cpp release.
+
+Each quantization comes as two files in a folder named after it, from
+[unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF):
+`Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf` (11.9 GB, the model) and
+`Qwen4-35B-A3B-UD-IQ2_XXS-00002-of-00002.gguf` (11.5 GB, the "Engram" n-gram
+embedding table). Put both in the same folder and point `-m` at the 00001 file;
+llama.cpp loads the second itself. The Engram can stay on disk, which is what
+`--load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU` does:
+
+```bash
+llama-server -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --alias qwen4-35b \
+  -c 98304 -np 3 --kv-unified \
+  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 \
+  --ctx-checkpoints 7 -cms 5632 --slot-save-path /home/you/llama-slots/ \
+  --jinja --reasoning off \
+  --temp 0.7 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 \
+  --port 8001
+```
+
+- **`-c 98304`, with no cap per slot**: a window of about 70K tokens or more holds
+  one tool list for in and out of a fight, so nothing at the prompt's start changes
+  through a campaign and the server keeps what it read. Open Game Master reads the
+  96K from `/props`; there is nothing to set in the app.
+- **`-np 3 --kv-unified`**: three slots share that window. The app sends a table's
+  turns to the first, the readers' long instructions to the second and short helper
+  calls to the third, so none takes the story's prompt.
+- **`--slot-save-path`**: a folder that exists, with about 3 GB free. Qwen4 can only
+  go back to a checkpoint, and a turn of several calls loses the one at the end of
+  the rules; the app puts the rules back from this folder while the table reads
+  (see The prompt cache). Without it such a turn is followed by a full read, 105 to
+  148 seconds on the BC-250.
+- **`--ctx-checkpoints 7 -cms 5632`**: how many checkpoints a slot keeps (63 MB each)
+  and how far apart. A machine with memory to spare can leave both out.
+- **`--cache-ram 0` on unified memory** (Apple silicon, AMD Ryzen AI Max, small
+  boards like the BC-250): llama-server's default 8 GB prompt cache in host
+  memory comes out of the same memory the GPU uses, and it got a 12B model
+  killed for lack of memory. On a discrete card leave it at the default.
+- The app still sends `presence_penalty: 0` with every request (see
+  presence_penalty above), which overrides the `--presence-penalty 1.5` here.
+
+Which llama.cpp build to download, by machine (the same flags work on each):
+
+| Machine | llama.cpp build |
+|---|---|
+| NVIDIA card, Windows or Linux | the CUDA build |
+| AMD card, Windows or Linux | the Vulkan build (the one measured); ROCm (HIP) builds also work on supported cards |
+| Intel Arc | the Vulkan build |
+| Apple silicon | the macOS (Metal) build, with `--cache-ram 0` |
+
+On Windows the same flags work, `mmap` included. A Mac shares its memory with
+macOS, so a 16 GB Mac leaves too little for this tier: give the 16 GB tier a Mac
+with 24 GB or more of unified memory.
+
+The smaller UD-IQ1_M quantization (11.3 GB) reads prompts only about 25% faster
+and costs accuracy, so it is not recommended.
+
+Measured with `scripts/smoke-local.mjs` on the BC-250 (Vulkan, llama.cpp build
+13623, commit 471dec17a), the full rules. Seconds a turn with these flags, leaving
+out each scenario's first turn, which reads the rules once (28 turns over the
+skirmish, the town, refusals and questions):
+
+| | 0.48.1, four slots capped at 64K | 0.49.0 and the flags above |
+|---|---|---|
+| Median | 43 | 30 |
+| Mean | 71 | 40 |
+| Slowest | 272 | 67, and two of about 150 where the app learned that this server forgets |
+
+The app and the flags belong together: 0.48.1 with these flags was slower than
+before (349 seconds at worst).
+
+How well each plays was counted on 0.48.1 (32 turns). A missed turn lacks the tool
+call it needs; a refused call is one the engine turned down.
+
+| Model | Missed turns | Refused calls | Seconds a turn: median, mean, worst | Notes |
+|---|---|---|---|---|
+| Qwen4-35B-A3B UD-IQ2_XXS | 2 of 32 | 5 | 52, 79, 272 | 0 errors, no planning leaked; 13.4 GB in use; richer narration |
+| gpt-oss-20b MXFP4, `-c 65536 -np 2 --kv-unified` | 4 of 32 | 24 | 38, 54, 139 | leaked its planning into the narration twice |
+
+Qwen4's slips in that run: it called Detect Magic a cantrip, and said Second
+Wind works at 0 hit points. gpt-oss-20b (below) stays the alternative for 16 GB:
+for a llama.cpp build too old for Qwen4, or for its shorter turns.
+
+### The 16 GB alternative: gpt-oss-20b
 
 OpenAI's gpt-oss-20b has 21 billion parameters with 3.6 billion active, so it plays
 the full rules and the full tool set at the speed of a much smaller model. The file
@@ -296,10 +401,11 @@ fight.
 Measured before those changes: the 35B at Q2 on the BC-250 played a fight about
 as well as gpt-oss-20b (two skirmish runs: 1 missed, 3 slips), slower (130 to 190
 seconds a turn), and with more slips around the town; gpt-oss-20b on the
-Framework Desktop ran 110 to 190 seconds a turn. gpt-oss-20b is the minimum for
-its speed and its memory: it leaves room for a picture model beside it on a
-bigger machine. Run it on a llama.cpp release build: a fork built for another
-model's speculative decoding ended its streams early and showed its reasoning.
+Framework Desktop ran 110 to 190 seconds a turn. gpt-oss-20b was the 16 GB pick
+for its speed and its memory until Qwen4-35B-A3B (above), and it still leaves room
+for a picture model beside it on a bigger machine. Run it on a llama.cpp release
+build: a fork built for another model's speculative decoding ended its streams
+early and showed its reasoning.
 
 ### Below the minimum: short rules
 
@@ -344,9 +450,25 @@ The BC-250 is the 16 GB box the minimum was measured on.
   `amdgpu.gttsize=14750 ttm.pages_limit=3776000`.
 - Build llama.cpp for Vulkan: `cmake -B build -DGGML_VULKAN=ON && cmake --build build -j`
   (on Fedora the build also needs `spirv-headers-devel`). The HIP build failed for
-  this GPU (gfx1013) at llama.cpp ff5a233.
+  this GPU (gfx1013) at llama.cpp ff5a233. Qwen4 was measured on build 13623
+  (commit 471dec17a).
 - Run one model server at a time. A second one, or a service left enabled, runs the
   box out of memory and the kernel kills one of them.
+
+Qwen4-35B-A3B there is the 16 GB command above with `--cache-ram 0` added:
+
+```bash
+llama-server -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --alias qwen4-35b \
+  -c 98304 -np 3 --kv-unified \
+  --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
+  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 \
+  --ctx-checkpoints 7 -cms 5632 --slot-save-path /home/you/llama-slots/ \
+  --jinja --reasoning off \
+  --temp 0.7 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 \
+  --cache-ram 0 --port 8001
+```
+
+It used 13.4 GB of the board's memory. gpt-oss-20b there, as it was measured:
 
 ```bash
 llama-server -m gpt-oss-20b-MXFP4.gguf --alias gpt-oss-20b \
@@ -357,13 +479,15 @@ llama-server -m gpt-oss-20b-MXFP4.gguf --alias gpt-oss-20b \
   --port 8001
 ```
 
-- With `--kv-unified` the `-c` is shared by both slots, while `/props` reports it
-  whole for each: a GM turn and the app's helper call running at once must fit in
-  it together. A fight on the full rules runs to about 52K tokens.
+- With `--kv-unified` the `-c` is shared by all the slots. Without
+  `--kv-unified-per-slot`, `/props` reports it whole for each: a GM turn and the
+  app's helper calls running at once must fit in it together. A fight on the full
+  rules runs to about 52K tokens.
 - `--cache-ram 0` keeps llama-server from holding extra prompt cache in system
   memory, which on this box is the memory the model needs.
 - `--slot-save-path` gives it the disk instead (see The prompt cache): the folder
-  must exist, and the path ends with a slash. Allow about 3 GB.
+  must exist, and the path ends with a slash. Allow about 3 GB. With it the app
+  names the slot of every call, so a helper call never takes the story's.
 
 ## Local models (legacy "Local" provider, Ollama)
 

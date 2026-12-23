@@ -157,7 +157,8 @@ export function scenesWithoutRoom(campaignId: string, source: string, scenes: Im
   return Math.max(0, fresh.size - (MAX_BEATS - live.length));
 }
 
-const NAME_TABLES: Record<keyof BeatLinks, string> = {
+// A card that uses a WorldForge secret has the secret's own name.
+const NAME_TABLES: Record<Exclude<keyof BeatLinks, "secretId">, string> = {
   npcId: "npcs",
   locationId: "locations",
   mapId: "prepared_maps",
@@ -172,6 +173,6 @@ export function planBoardExport(campaignId: string, inWorld: Set<string>): Scene
   return planSceneExport(
     listBeats(campaignId),
     (field, id) => inWorld.has(refOf(field === "npcId" ? "npc" : "location", id)),
-    (field, id) => (db.prepare(`SELECT name FROM ${NAME_TABLES[field]} WHERE id = ?`).get(id) as { name?: string } | undefined)?.name,
+    (field, id) => field === "secretId" ? undefined : (db.prepare(`SELECT name FROM ${NAME_TABLES[field]} WHERE id = ?`).get(id) as { name?: string } | undefined)?.name,
   );
 }

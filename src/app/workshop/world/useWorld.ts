@@ -233,10 +233,10 @@ export function useWorld(campaignId: string) {
     [base, send, refresh],
   );
 
-  // WorldForge's AI tools (src/lib/dm/world-ai.ts): forge, ask, draft,
-  // paint, and apply for a forge preview's ticked rows.
+  // WorldForge's AI tools (src/lib/dm/world-ai.ts): forge, its interview,
+  // ask, draft, paint, and apply for a forge preview's ticked rows.
   const ai = useCallback(
-    async (tool: "forge" | "ask" | "draft" | "paint" | "apply", body: Record<string, unknown>) => {
+    async (tool: "forge" | "interview" | "forge_interview" | "ask" | "draft" | "paint" | "apply", body: Record<string, unknown>) => {
       const payload = await send(`${base}/ai`, { method: "POST", body: JSON.stringify({ tool, ...body }) });
       if (payload && tool === "apply") refresh();
       return payload;

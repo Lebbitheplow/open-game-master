@@ -22,6 +22,9 @@ import {
   readRememberedWindows,
   rememberWindow,
   REMEMBERED_WINDOWS_MAX,
+  singleToken,
+  THINKING_HEAD_MARK,
+  thinkingLeadsPrompt,
 } from "../src/lib/dm/context-probe-logic.ts";
 import { removeTempDir } from "./lib/remove-temp-dir.mjs";
 
@@ -176,6 +179,16 @@ check("only a server that is not up counts as unreachable", () => {
   assert.equal(probeMissUnreachable({ status: 404 }), false, "a server that is not llama.cpp answered");
   assert.equal(probeMissUnreachable({ status: 0 }), false, "a body that would not parse");
   assert.equal(probeMissUnreachable({ error: new DOMException("slow", "TimeoutError") }), false, "too slow is not down");
+});
+
+check("a template that opens the prompt with the thinking switch is told from one that ends with it", () => {
+  const m = THINKING_HEAD_MARK;
+  assert.equal(thinkingLeadsPrompt(`Reasoning effort is set to high.\n${m}`, `Reasoning effort is set to off.\n${m}`), true);
+  assert.equal(thinkingLeadsPrompt(`system\n${m}\n<think>`, `system\n${m}\n<think></think>`), false);
+  assert.equal(thinkingLeadsPrompt("high", "off"), false, "a rendering without the message says nothing");
+  assert.equal(thinkingLeadsPrompt(undefined, `off ${m}`), false, "nor does a server that will not render");
+  assert.equal(singleToken([248058]), 248058);
+  for (const tokens of [[], [27, 62], undefined, ["<tool_call>"]]) assert.equal(singleToken(tokens), null);
 });
 
 // The probe itself, against a server on this machine, with the database a

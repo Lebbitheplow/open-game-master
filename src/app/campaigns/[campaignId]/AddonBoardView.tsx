@@ -37,6 +37,7 @@ import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
 import { offeredStyle } from "@/lib/addons/pc-style-logic";
 import { attachNativeBoard, nativeFileUrls, postNativeBoard, NATIVE_IMAGE_MAX_BYTES } from "@/lib/addons/native-board-client";
 import { useThemePrefs } from "@/lib/theme-mode";
+import { usePartName } from "@/app/campaigns/[campaignId]/usePartName";
 
 // An addon's board view: its own page in a sandboxed frame where the grid
 // would be, fed the board this viewer may see and the moments on it
@@ -234,6 +235,7 @@ export function AddonBoardView({
     return () => window.clearTimeout(timeout);
   }, [src, readyAt, hasFailureHandler]);
 
+  const partName = usePartName();
   useEffect(() => {
     if (readyAt || nativeActive) {
       // Native startup must not wait for a cached iframe's one-time ready event.
@@ -257,10 +259,11 @@ export function AddonBoardView({
           parts: boardView.parts,
           boardView: styles,
           viewOptions: { fields: boardView.options, values: viewOptions },
+          partName,
         }),
       });
     }
-  }, [readyAt, view, canDirect, genre, appearance, styles, boardView.addonId, boardView.options, boardView.sessionLayout, boardView.parts, looks, intents, moveAim, assetsUrl, viewOptions, nativeActive, scenery]);
+  }, [readyAt, view, canDirect, genre, appearance, styles, boardView.addonId, boardView.options, boardView.sessionLayout, boardView.parts, looks, intents, moveAim, assetsUrl, viewOptions, nativeActive, scenery, partName]);
 
 
 

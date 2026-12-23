@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { applyForge } from "@/lib/db/world-forge-io";
-import { askTheWorld, draftEntry, forgeFromNotes, paintEntry } from "@/lib/dm/world-ai";
+import { askTheWorld, draftEntry, forgeFromInterview, forgeFromNotes, interviewQuestion, paintEntry } from "@/lib/dm/world-ai";
+import { INTERVIEW_CHARS, INTERVIEW_TOPIC_MAX, INTERVIEW_TURN_MAX, INTERVIEW_TURNS, interviewLength } from "@/lib/worldforge/interview";
 import { codexPictureWords } from "@/lib/codex/codex";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
 
@@ -11,13 +13,21 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // WorldForge's AI tools (src/lib/dm/world-ai.ts), the DM's alone. The forge,
-// ask and draft only answer; nothing is written until the DM keeps it
+// its interview, ask and draft only answer; nothing is written until the DM keeps it
 // ("apply" writes a forge preview's ticked rows). Paint queues a picture on
 // the media queue and answers at once with its job, which the entry's
 // paint route (world/entities/[ref]/paint) reads and decides; a refusal
 // answers with the failed job and its reason.
 const ref = z.string().max(100).refine((value) => parseRef(value) !== null);
+// The forge's interview so far (src/lib/worldforge/interview.ts), sent whole
+// with each request: the server keeps none of it.
+const talk = {
+  topic: z.string().trim().max(INTERVIEW_TOPIC_MAX).default(""),
+  turns: z.array(z.object({ role: z.enum(["asks", "answers"]), text: z.string().trim().min(1).max(INTERVIEW_TURN_MAX) })).max(INTERVIEW_TURNS).default([]),
+};
 const bodySchema = z.discriminatedUnion("tool", [
+  z.object({ tool: z.literal("interview"), ...talk }),
+  z.object({ tool: z.literal("forge_interview"), ...talk, hint: z.string().trim().max(300).default("") }),
   z.object({ tool: z.literal("forge"), text: z.string().trim().min(1).max(20_000), hint: z.string().trim().max(300).default("") }),
   z.object({ tool: z.literal("ask"), question: z.string().trim().min(1).max(1_000) }),
   z.object({ tool: z.literal("draft"), ref, hint: z.string().trim().max(300).default("") }),
@@ -39,7 +49,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   }
   const body = parsed.data;
   const answer = (result: object) => ("error" in result ? Response.json(result, { status: 502 }) : Response.json(result));
+  if ((body.tool === "interview" || body.tool === "forge_interview") && interviewLength(body.topic, body.turns) > INTERVIEW_CHARS) {
+    return Response.json({ error: requestT(request)("This interview is too long to read whole. Forge what was said, then start another.") }, { status: 400 });
+  }
   switch (body.tool) {
+    case "interview":
+      return answer(await interviewQuestion(context.campaign, body.topic, body.turns));
+    case "forge_interview":
+      return answer(await forgeFromInterview(context.campaign, body.topic, body.turns, body.hint));
     case "forge":
       return answer(await forgeFromNotes(context.campaign, body.text, body.hint));
     case "ask":

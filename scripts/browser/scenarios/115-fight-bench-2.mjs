@@ -186,12 +186,14 @@ export default {
       return found;
     };
     // A card in a fan lies partly under its neighbours: it is pressed where
-    // it shows, as a person presses it.
+    // it shows, as a person presses it, once the fan has been dealt: on a
+    // board only its top shows, and on the way in not even that.
     const tapCard = async (locator) => {
       await locator.scrollIntoViewIfNeeded();
+      await untilStill(page).catch(() => undefined);
       const at = await locator.evaluate((card) => {
         const box = card.getBoundingClientRect();
-        for (const fy of [0.35, 0.55, 0.2, 0.75]) {
+        for (const fy of [0.35, 0.55, 0.2, 0.75, 0.1]) {
           for (const fx of [0.5, 0.3, 0.7, 0.15, 0.85]) {
             const [x, y] = [box.left + box.width * fx, box.top + box.height * fy];
             const top = document.elementFromPoint(x, y);

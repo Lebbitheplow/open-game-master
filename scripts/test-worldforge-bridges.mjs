@@ -300,9 +300,9 @@ await test("the pure view carries a state through and leaves a peaceful place ba
 
 await test("the export check counts what a WorldForge file cannot hold", async () => {
   const bare = createWorkshop(seat.dm.id, { title: "Bare workshop" });
-  assert.deepEqual(outsideWorldFile(bare.id), { ranks: 0, gods: 0, clocks: 0, clues: 0, loreKeys: 0 }, "a plain world is told nothing");
+  assert.deepEqual(outsideWorldFile(bare.id), { ranks: 0, values: 0, clocks: 0, clues: 0, loreKeys: 0 }, "a plain world is told nothing");
   const workshop = createWorkshop(seat.dm.id, { title: "Temple workshop" });
-  factions.insertFaction(workshop.id, { name: "The Dawn Mother", blurb: "", kind: "deity", ranks: [{ id: "r1", name: "Acolyte", at: 1 }, { id: "r2", name: "Dawnbringer", at: 2 }] });
+  factions.insertFaction(workshop.id, { name: "The Dawn Mother", blurb: "", kind: "deity", values: { honours: ["mercy"], abhors: [] }, ranks: [{ id: "r1", name: "Acolyte", at: 1 }, { id: "r2", name: "Dawnbringer", at: 2 }] });
   const clock = insertStoryClock(workshop.id, { name: "The flood rises", segments: 4, attachKind: "threat", attachId: "", fills: "", pace: "manual", placeEffect: null });
   assert.ok(!("error" in clock), clock.error);
   insertStoryClue(workshop.id, { revelationId: "any", text: "A wet footprint", target: null });
@@ -311,7 +311,7 @@ await test("the export check counts what a WorldForge file cannot hold", async (
     .run(`lore-${workshop.id}`, workshop.id, new Date().toISOString(), new Date().toISOString());
   const check = await call(exportRoute, "GET", undefined, { campaignId: workshop.id }, "http://test/?check=1");
   assert.equal(check.status, 200, JSON.stringify(check.json));
-  assert.deepEqual(check.json.outside, { ranks: 2, gods: 1, clocks: 1, clues: 1, loreKeys: 1 }, JSON.stringify(check.json.outside));
+  assert.deepEqual(check.json.outside, { ranks: 2, values: 1, clocks: 1, clues: 1, loreKeys: 1 }, JSON.stringify(check.json.outside));
   assert.ok(Array.isArray(check.json.scenes), "the storyboard's own losses are still listed");
 });
 

@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import type { CampaignMessage } from "@/lib/db/messages";
 import { JUMP_PAGE, JUMP_REACH, jumpWhere, mergeOlder, type JumpTarget } from "@/lib/chronicle-jump-logic";
 import { readLoad } from "@/lib/load-state";
-import { useT } from "@/lib/locale";
+import { odmLocaleHeaders, useT } from "@/lib/locale";
 
 // "Jump to message" on a pinned memory and "Jump to the story" on a line of
 // the voice transcript both land in the chronicle (MessageList). The panels
@@ -67,7 +67,7 @@ export function useChronicleJumper({
         }
         const outcome = await readLoad<{ messages: CampaignMessage[]; olderBefore: number | null }>(
           t,
-          fetch(`/api/campaigns/${campaignId}/messages?limit=${JUMP_PAGE}${before !== null ? `&before=${before}` : ""}`),
+          fetch(`/api/campaigns/${campaignId}/messages?limit=${JUMP_PAGE}${before !== null ? `&before=${before}` : ""}`, { headers: odmLocaleHeaders() }),
           t("The earlier story"),
         );
         if (!outcome.payload) {

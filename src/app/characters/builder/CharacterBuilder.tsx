@@ -11,6 +11,7 @@ import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { textKey } from "@/lib/language/text-logic";
 import { subclassName, contentName } from "@/lib/content/names";
+import { ExtraFeatsStay, useBareInitial } from "./bareInitial";
 import { CardText } from "./CardText";
 import { prefersStillMotion, useEffectsRoot } from "@/lib/effects-mode";
 import type { Genre } from "@/lib/schemas/game-settings";
@@ -205,9 +206,11 @@ function droppedMessage(t: (key: string, vars?: Record<string, string | number>)
 // (src/lib/content-scope.tsx): its DMs' workshop species, feats, spells and
 // subclasses are offered, the same ones the server admits.
 export default function CharacterBuilder(props: Parameters<typeof CharacterBuilderForm>[0]) {
+  const bare = useBareInitial({ initial: props.initial, level: props.initialLevel, campaignId: props.campaignId, onSubmit: props.onSubmit });
   return (
     <ContentScopeProvider campaignId={props.campaignId}>
-      <CharacterBuilderForm {...props} />
+      <ExtraFeatsStay sheet={props.initial} />
+      <CharacterBuilderForm {...props} {...bare} />
     </ContentScopeProvider>
   );
 }

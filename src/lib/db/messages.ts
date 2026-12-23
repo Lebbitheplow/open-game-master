@@ -6,7 +6,10 @@ import type { GeneratedImage, ImageRequest } from "@/lib/types";
 import { parseMessageIntent, type MessageIntent } from "@/lib/dm/intent-logic";
 import { isSystemGlyph, type SystemGlyph } from "@/lib/system-glyphs";
 import { noteNamesHeard } from "@/lib/dm/cast";
+import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { isHaltedTurnNotice } from "@/lib/campaign-types";
+import { isLocale, type Locale } from "@/lib/i18n/translate";
+import type { MessageTranslation } from "@/lib/story-language-logic";
 
 export type CampaignMessage = {
   id: string;
@@ -16,6 +19,12 @@ export type CampaignMessage = {
   userId: string | null;
   characterId: string | null;
   content: string;
+  // A player's own words, when they wrote in another language than the
+  // table's; content is what the table's engine and GM read of them.
+  original?: { content: string; locale: Locale };
+  // The message in the language its reader reads the story in. Set by the
+  // routes that send a seat its transcript, never stored on the message.
+  translation?: MessageTranslation;
   imageRequest?: ImageRequest;
   generatedImage?: GeneratedImage;
   // Set on DM messages that moved the party somewhere new; the chat renders
@@ -73,6 +82,8 @@ type MessageRow = {
   user_id: string | null;
   character_id: string | null;
   content: string;
+  original_content?: string | null;
+  original_locale?: string | null;
   image_request_json: string | null;
   generated_image_json: string | null;
   location_id: string | null;
@@ -108,6 +119,7 @@ function mapMessage(row: MessageRow): CampaignMessage {
     userId: row.user_id,
     characterId: row.character_id,
     content: row.content,
+    ...(row.original_content && isLocale(row.original_locale) ? { original: { content: row.original_content, locale: row.original_locale } } : {}),
     imageRequest: parseJson<ImageRequest | undefined>(row.image_request_json, undefined),
     generatedImage: parseJson<GeneratedImage | undefined>(row.generated_image_json, undefined),
     locationId: row.location_id ?? undefined,
@@ -143,7 +155,7 @@ export function insertCampaignMessage(
     // A system line always carries its icon (src/lib/system-glyphs.ts), and a
     // DM message who speaks its quoted lines (src/lib/dm/speech.ts).
   } & (
-    | { authorType: "player"; glyph?: never; speech?: never }
+    | { authorType: "player"; glyph?: never; speech?: never; original?: { content: string; locale: Locale } | null }
     | { authorType: "dm"; glyph?: never; speech: readonly SpokenLine[]; ritualOutcomes?: readonly RitualOutcome[] }
     | { authorType: "system"; glyph: SystemGlyph; speech?: never; shopId?: string; rollIds?: readonly string[] }
   ),
@@ -154,9 +166,9 @@ export function insertCampaignMessage(
       `
         INSERT INTO campaign_messages (
           id, campaign_id, seq, author_type, user_id, character_id, content,
-          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, created_at
+          image_request_json, location_id, dm_turn_id, speaker_json, intent_json, glyph, speech_json, shop_id, roll_ids_json, ritual_outcomes_json, original_content, original_locale, created_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `,
     )
     .run(
@@ -177,6 +189,8 @@ export function insertCampaignMessage(
       (input.authorType === "system" && input.shopId) || null,
       input.authorType === "system" && input.rollIds?.length ? JSON.stringify(input.rollIds) : null,
       input.authorType === "dm" && input.ritualOutcomes?.length ? JSON.stringify(input.ritualOutcomes) : null,
+      (input.authorType === "player" && input.original?.content) || null,
+      (input.authorType === "player" && input.original?.locale) || null,
       nowIso(),
     );
   touchCampaign(input.campaignId);
@@ -190,12 +204,14 @@ export function insertCampaignMessage(
 }
 
 // The names a GM or system message says to the table, as it now reads,
-// are known from here on (src/lib/dm/cast.ts noteNamesHeard, issue 650).
+// are known from here on (src/lib/dm/cast.ts noteNamesHeard, issue 650), a
+// faction's or a god's among them (src/lib/dm/factions-heard.ts).
 // The speakers counted are those of the lines this text still holds: a
 // reroll's speech covers every take, and a take not shown said nothing.
 function namesHeardIn(message: CampaignMessage | null) {
   if (message && message.authorType !== "player") {
     noteNamesHeard(message.campaignId, message.content, message.speech.filter((spoken) => message.content.includes(spoken.line)));
+    noteFactionsHeard(message.campaignId, message.content);
   }
 }
 

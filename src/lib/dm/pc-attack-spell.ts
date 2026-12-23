@@ -14,6 +14,7 @@ import { applyDmMutation } from "@/lib/dm/mutations";
 import type { PcAttackArgs } from "@/lib/dm/pc-attack";
 import type { AttackPlan } from "@/lib/dm/pc-attack-plan";
 import type { AttackKind } from "@/lib/dm/pc-attack-profile";
+import type { DiceTarget } from "@/lib/srd/target-dice-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { toolError, type ToolError } from "@/lib/dm/tool-errors";
 
@@ -29,6 +30,8 @@ export function checkAttackSpell(input: {
   args: PcAttackArgs;
   kind: AttackKind;
   profile: AttackProfile;
+  // Who it is aimed at.
+  creature: DiceTarget;
   sheets: CharacterSheet[];
   sheetsById: Map<string, CharacterSheet>;
 }):
@@ -71,7 +74,7 @@ export function checkAttackSpell(input: {
   const target = live && args.targetEnemyId ? resolveTargetFoe(campaign.id, live, args.targetEnemyId) : null;
   const noEffect = target ? magicImmunityNote(target, args.spell ?? "the spell", spellSlotLevel ?? 0) : null;
   if (kind === "spell") {
-    profile = spellAttackReach(campaign, sheet, args.spell ?? "", profile, spellSlotLevel);
+    profile = spellAttackReach(campaign, sheet, args.spell ?? "", profile, spellSlotLevel, input.creature);
   }
   return { castsSpell, spellSlotLevel, profile, noEffect };
 }

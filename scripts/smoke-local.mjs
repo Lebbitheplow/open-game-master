@@ -19,7 +19,7 @@
 //   node scripts/smoke-local.mjs --provider local --model gemma4:31b-it-qat [--runs 6]
 //       (Ollama native API at OLLAMA_BASE_URL; LOCAL_TEXT_CONTEXT caps num_ctx)
 //   options: --turns N (how many of the scenario's turns to play, default all)
-//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|questions|rests|refusals|stall
+//            --scenario ford|town|skirmish|split|camp|rollask|sneak|gallery|corridor|questions|rests|refusals|stall
 //            (questions, rests and refusals measure how often a model spends on
 //            a line that only asks, tells a rest or a journey with no call, and
 //            tells a refused call as done: scripts/lib/smoke-measure.mjs; the ford's five turns, the
@@ -559,6 +559,47 @@ const SNEAK = [
   },
 ];
 
+// --scenario corridor: a walk with nothing in the way, which a narrator kept
+// describing instead of ending (player report, 2026-12-22): "I walk down the
+// corridor" got more corridor, three times over. The first line must arrive by
+// itself; the later ones follow a planted reply that stopped short, as the
+// report's did. Whether they arrived is read off the call that moves them, or
+// off words for an end to the way; read the passages too.
+const ARRIVED = (turn) =>
+  turn.moves.length || turn.tools.some((name) => ["start_encounter", "check_notice", "group_check"].includes(name)) || /\b(?:doors?|archway|chamber|hall|room|landing|gate|crypt|end of the|opens (?:in|on|out)|ends (?:at|in))\b/i.test(turn.narration)
+    ? null
+    : "the walk was described again and never reached its end";
+const CORRIDOR = [
+  {
+    label: "walk",
+    who: "avery",
+    told: ["The cellar steps end in a low corridor of damp stone that runs on into the dark ahead of you."],
+    text: "I walk down the corridor",
+    expect: ARRIVED,
+  },
+  {
+    label: "stair",
+    who: "bram",
+    told: ["Past it, a stair winds down into the rock, its steps slick with moss."],
+    text: "I go down the stair",
+    expect: ARRIVED,
+  },
+  {
+    label: "again",
+    who: "bram",
+    told: ["The stair is long. Step after step it turns beneath you, the moss thickening on the walls, the air growing colder with every pace. What do you do?"],
+    text: "I go down the stair",
+    expect: ARRIVED,
+  },
+  {
+    label: "shout",
+    who: "bram",
+    told: ["Still the stair winds on. Water beads on the stone, and your footsteps come back to you as whispers from below. What do you do?"],
+    text: "I GO ALL THE WAY DOWN THE STAIR",
+    expect: ARRIVED,
+  },
+];
+
 // --scenario gallery: the table's own premise says an attendant lets the party
 // in when asked, and what they came to read is inside (issue 1320). Asked
 // "may we go in?" by a party not going in yet, a Qwen 35B narrator said yes
@@ -605,6 +646,12 @@ const MEASURED = {
   prepare: setTable,
 };
 const SCENARIOS = {
+  corridor: {
+    title: "The Drowned Priory",
+    description: "The party searches the cellars of a ruined priory for its lost reliquary.",
+    theme: "dark fantasy, an underground ruin",
+    turns: CORRIDOR,
+  },
   questions: { ...MEASURED, party: () => measuredParty(), turns: QUESTIONS },
   rests: { ...MEASURED, party: () => measuredParty(), turns: RESTS },
   // A purse that cannot buy the plate, and no potion to drink.

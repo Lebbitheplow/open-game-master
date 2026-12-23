@@ -71,6 +71,9 @@ await test("A search finds the passage inside a long message, not only its start
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const tavi = world.addHero({ name: "Tavi", class: "rogue", level: 3 });
 const { runAsk } = await import("../src/lib/dm/ask.ts");
+const { createNpcFromDraft, markNpcsHeard } = await import("../src/lib/db/npcs.ts");
+const { insertKnownLocation, setLocationHidden } = await import("../src/lib/db/locations.ts");
+const { blankDraft } = await import("../src/lib/npcs/forge.ts");
 
 await test("Ask's model reads the dog at the end of the narration the player just read.", async () => {
   world.say("player", "I follow the hoofprints toward the cave.", tavi);
@@ -105,6 +108,29 @@ await test("The search hop reads the exchange in progress, whole.", async () => 
   assert.ok(tool, "the search never ran");
   assert.ok(tool.content.includes("grey dog slips out from behind the rocks"), "the search did not find the passage in the transcript");
   model.close();
+});
+
+await test("A player's Ask is not given people nobody met or places the GM hides; whoever keeps the story's secrets is.", async () => {
+  const bo = world.addHero({ name: "Bo", user: world.addUser("Bo") });
+  createNpcFromDraft(world.campaignId, { ...blankDraft(), name: "Osric Vane", location: "Vexmoor Vault, lower cell" });
+  markNpcsHeard(world.campaignId, " osric vane ");
+  createNpcFromDraft(world.campaignId, { ...blankDraft(), name: "Zorqmask", trait: "the hidden cult's leader" });
+  insertKnownLocation({ campaignId: world.campaignId, name: "Gullhaven" });
+  setLocationHidden(world.campaignId, insertKnownLocation({ campaignId: world.campaignId, name: "Vexmoor Vault" }).id, true);
+  const evidenceFor = async (userId, more = {}) => {
+    const model = await fakeModel();
+    model.pointAt(world);
+    model.script([reply({ text: '{"answer":"Nobody.","scope":"story","citations":[]}' })]);
+    await runAsk({ campaignId: world.campaignId, userId, question: "Who leads the cult?", scope: "story", ...more });
+    model.close();
+    return model.requests[0].messages.at(-1).content;
+  };
+  const player = await evidenceFor(bo.userId);
+  assert.match(player, /Osric Vane/);
+  assert.match(player, /Gullhaven/);
+  assert.doesNotMatch(player, /Zorqmask|hidden cult|Vexmoor/);
+  assert.match(await evidenceFor(world.owner.id), /Zorqmask[\s\S]*Vexmoor Vault/);
+  assert.doesNotMatch(await evidenceFor(world.owner.id, { forTable: true }), /Zorqmask|Vexmoor/, "an answer the whole table reads");
 });
 
 world.close();

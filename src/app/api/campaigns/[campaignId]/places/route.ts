@@ -1,5 +1,5 @@
 import { isErrorResponse, requireMember, steersStory } from "@/lib/campaign-api";
-import { listFactions } from "@/lib/db/factions";
+import { hiddenFactionIds, listFactions } from "@/lib/db/factions";
 import { listPlaceRecords } from "@/lib/db/place-states";
 import { listSheets } from "@/lib/db/sheets";
 import { factionHue, placeStateForSeat } from "@/lib/world/place-state-logic";
@@ -18,8 +18,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ camp
     return context;
   }
   const secrets = steersStory(context);
+  const hidden = secrets ? undefined : hiddenFactionIds(campaignId);
   const places = listPlaceRecords(campaignId).flatMap((record) => {
-    const seen = placeStateForSeat(record.state, record.history, secrets);
+    const seen = placeStateForSeat(record.state, record.history, secrets, hidden);
     return seen.state || seen.history.length ? [{ locationId: record.locationId, name: record.name, state: seen.state, history: seen.history }] : [];
   });
   return Response.json({

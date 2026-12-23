@@ -1,6 +1,6 @@
 // What a creature dropping to 0 by a mystery or post-apocalyptic character's
-// hand sets off (WAVE2 D5), asked by src/lib/dm/authored-hooks.ts
-// authoredOnKill as the creature falls:
+// hand sets off (WAVE2 D5), asked by src/lib/dm/foe-falls.ts as the
+// creature falls, dead or not:
 //
 //   Message Sent (enforcer)      "After you drop a creature, its allies save
 //                                (WIS) or are frightened of you until your next
@@ -22,6 +22,8 @@ import { withinFeet } from "@/lib/dm/authored-saves";
 import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { layEnemyConditionInstance } from "@/lib/dm/enemy-condition-lay";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
+import { isDefeated } from "@/lib/dm/knockout";
+import { isRegeneratingDown } from "@/lib/dm/regeneration";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { computeSheetDerived } from "@/lib/srd";
@@ -42,7 +44,7 @@ export function genreBOnKill(campaign: Campaign, encounter: Encounter, fallen: E
   for (const row of ROWS.filter((entry) => holdsGenreFeature(killer, entry.classId, entry.feature))) {
     const derived = computeSheetDerived(killer);
     const dc = counterSaveDc(undefined, derived, Math.max(...Object.values(derived.abilityMods)));
-    const caught = listEnemies(encounter.id).filter((enemy) => enemy.id !== fallen.id && enemy.status === "alive" && (!row.feet || withinFeet(encounter.id, killer.id, enemy.id, row.feet)));
+    const caught = listEnemies(encounter.id).filter((enemy) => enemy.id !== fallen.id && !isDefeated(enemy) && !isRegeneratingDown(enemy) && (!row.feet || withinFeet(encounter.id, killer.id, enemy.id, row.feet)));
     for (const enemy of caught) {
       const save = rollEnemySave(campaign.id, enemy, "wis", dc, {
         resist: bindsWorthResisting(["frightened"]),

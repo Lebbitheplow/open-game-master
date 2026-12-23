@@ -11,7 +11,8 @@
 //     secrets, src/lib/db/overworld.ts), so a place hidden until the party
 //     goes there is left out until it is visited;
 //   - Atlas maps through partyAtlas (src/lib/worldforge/party-atlas.ts);
-//   - factions as the Factions panel answers a player (no goal, no power);
+//   - factions as the Factions panel answers a player (no goal, no power, and
+//     none the party has not heard of);
 //   - the people the party has met or heard named;
 //   - the WorldForge secrets the party has learned, and only those.
 // What never reaches a player is not here at all: hidden truths, the
@@ -64,6 +65,7 @@ export type PlayerWorld = {
   places: PlayerPlace[];
   hiddenPlaces: number;
   factions: PlayerFaction[];
+  hiddenFactions: number;
   people: PlayerPerson[];
   unknownPeople: number;
   secrets: PlayerSecret[];
@@ -75,7 +77,7 @@ export type PlayerWorld = {
 export function playerWorld(input: {
   lore: WorldLoreEntry[];
   places: Array<{ id: string; name: string; visited: boolean; isCurrent: boolean; hidden?: boolean; state?: PlayerPlaceState | null }>;
-  factions: Array<{ id: string; name: string; blurb: string; attitude: string }>;
+  factions: Array<{ id: string; name: string; blurb: string; attitude: string; hidden?: boolean }>;
   npcs: Array<{ id: string; name: string; metAt: string; heardAt: string; archived?: boolean }>;
   secrets: Secret[];
   atlas: PartyAtlas;
@@ -96,7 +98,8 @@ export function playerWorld(input: {
       ...(place.state ? { state: { kind: place.state.kind, factionName: place.state.factionName } } : {}),
     })),
     hiddenPlaces: input.places.length - places.length,
-    factions: input.factions.map((faction) => ({ id: faction.id, name: faction.name, blurb: faction.blurb, attitude: faction.attitude })),
+    hiddenFactions: input.factions.filter((faction) => faction.hidden).length,
+    factions: input.factions.filter((faction) => !faction.hidden).map((faction) => ({ id: faction.id, name: faction.name, blurb: faction.blurb, attitude: faction.attitude })),
     people: people.map((npc) => ({ id: npc.id, name: npc.name })),
     unknownPeople: input.npcs.filter((npc) => !npc.archived).length - people.length,
     // Where the players read it, when the reveal wrote it into lore they may

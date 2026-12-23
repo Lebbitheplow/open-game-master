@@ -528,7 +528,7 @@ export function SpellBook({
 
 // The marks after a spell's name: a ringed letter, named for a screen reader.
 const RING_MARK =
-  "ml-1 inline-flex size-3.5 translate-y-[-1px] items-center justify-center rounded-full border align-middle text-[8px] font-bold leading-none";
+  "ml-1 inline-flex size-3.5 translate-y-[-1px] items-center justify-center rounded-full border align-middle text-(length:--text-mark) font-bold leading-none";
 
 // The concentration mark: a ringed C.
 function ConcentrationMark() {

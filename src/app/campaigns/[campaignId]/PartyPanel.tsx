@@ -45,6 +45,7 @@ import { hostOffers, offersImages, useCapabilities } from "@/lib/use-capabilitie
 import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { MyDiceButton } from "@/app/campaigns/[campaignId]/MyDiceDialog";
 import { DiceLookButton } from "@/components/DiceLookEditor";
+import { ExtraFeatAsk } from "@/app/campaigns/[campaignId]/ExtraFeatAsk";
 import { LeadEditDialog } from "@/app/campaigns/[campaignId]/LeadEditDialog";
 import type { CampaignMember } from "@/lib/campaign-types";
 import type { Note } from "@/lib/db/notes";
@@ -565,7 +566,7 @@ export function PartyPanel({
                   {lights[sheet.id] ? <LightBar light={lights[sheet.id]} /> : null}
                   {mine && myOwn.length > 1 && switchesHeroes(myOwn, multiCharacter) && (multiCharacter !== "off" || !heroFell(sheet)) ? (
                     mySheet?.id === sheet.id ? (
-                      <span className="eyebrow rounded-sm border border-amber-500/50 bg-amber-400/10 px-1 text-[9px] text-amber-300">{t("playing")}</span>
+                      <span className="eyebrow rounded-sm border border-amber-500/50 bg-amber-400/10 px-1 text-(length:--text-caps) text-amber-300">{t("playing")}</span>
                     ) : (
                       <span
                         role="button"
@@ -583,7 +584,7 @@ export function PartyPanel({
                           event.stopPropagation();
                           if (switching !== sheet.id) void playAs(sheet.id);
                         }}
-                        className="eyebrow inline-flex cursor-pointer items-center rounded-sm border border-stone-600 px-1 text-[9px] text-stone-300 transition-colors duration-[var(--dur-quick,150ms)] hover:border-amber-500/60 hover:text-amber-200 aria-disabled:opacity-50 motion-press"
+                        className="eyebrow inline-flex cursor-pointer items-center rounded-sm border border-stone-600 px-1 text-(length:--text-caps) text-stone-300 transition-colors duration-[var(--dur-quick,150ms)] hover:border-amber-500/60 hover:text-amber-200 aria-disabled:opacity-50 motion-press"
                       >
                         {t("Play as")}
                       </span>
@@ -670,6 +671,7 @@ export function PartyPanel({
               />
             </div>
 
+            {campaignId ? <ExtraFeatAsk campaignId={campaignId} sheet={sheet} steersStory={steersStory} className="mt-2" /> : null}
             {romanceNotes ? <RomanceNote sheet={sheet} /> : null}
             {sheet.isCompanion ? <CompanionBondLine name={sheet.name} bonds={bonds} /> : null}
 
@@ -853,7 +855,7 @@ export function PartyPanel({
                     statLabel === "AC" ? (acView(sheet, t).note ?? undefined) : undefined
                   }
                 >
-                  <span className="eyebrow text-[9px] text-stone-500">{({ "AC": t("AC"), "PP": t("PP"), "Init": t("Init") } as Record<string, string>)[statLabel] ?? String(statLabel)}</span>
+                  <span className="eyebrow text-(length:--text-caps) text-stone-500">{({ "AC": t("AC"), "PP": t("PP"), "Init": t("Init") } as Record<string, string>)[statLabel] ?? String(statLabel)}</span>
                   <span className={cn("font-mono text-[13px]", shape && statLabel === "AC" ? "text-lime-300" : "text-stone-100")}>{statValue}</span>
                 </span>
               ))}

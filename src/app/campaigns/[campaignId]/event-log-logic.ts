@@ -2,7 +2,7 @@ import type { AuditEntry } from "@/app/campaigns/[campaignId]/useCampaignStream"
 import type { CharacterEvent } from "@/lib/db/character-events";
 import type { ClockTurn } from "@/lib/db/clock-moves";
 import type { TurnChangeView } from "@/lib/db/turn-changes";
-import { quietTick } from "@/lib/sheet-audit-logic";
+import { fieldWords, quietTick } from "@/lib/sheet-audit-logic";
 import { contentName } from "@/lib/content/names";
 import { pluralOf, translate, type Locale } from "@/lib/messages-logic";
 import { COPPER_PER_GOLD, formatPrice } from "@/lib/srd/currency";
@@ -450,7 +450,7 @@ function knownEntryText(t: Say, entry: { kind: string; delta: Delta }, name: str
       return t("Party lead undid a change to {name}", { name });
     case "lead_edit": {
       const changed = Object.keys(delta).filter((key) => key !== "reason");
-      return t("Party lead corrected {name}{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: changed.join(", ") }) : "" });
+      return t("Party lead corrected {name}{fields}", { name, fields: changed.length ? t(" ({fields})", { fields: [...new Set(changed.map(fieldWords))].join(", ") }) : "" });
     }
     case "player_adjust": {
       const changed = Object.keys(delta);

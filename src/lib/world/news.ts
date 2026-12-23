@@ -5,6 +5,7 @@ import { listLocations, type CampaignLocation } from "@/lib/db/locations";
 import { listNpcs } from "@/lib/db/npcs";
 import { textKey } from "@/lib/language/text-logic";
 import { tableNote } from "@/lib/dm/between-io";
+import { heardKey, namesHeard } from "@/lib/dm/cast-logic";
 import { publishEphemeral } from "@/lib/events";
 import { placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement } from "@/lib/overworld/settlement";
@@ -69,7 +70,14 @@ export function hearNewsOnArrival(campaign: Campaign, location: CampaignLocation
   const parts = tree.descendantsOf(top.id).flatMap((id) => places.find((place) => place.id === id) ?? []);
   const here = [top.name, ...parts.map((part) => part.name)];
   const settled = sceneHoldsSettlement(location.ambience?.bed ?? top.ambience?.bed);
-  const facts = listNewsFacts(campaign.id).map(asNews);
+  // What the simulation moved off-screen does not tell the party of a faction
+  // or a god kept from them: a die would give the author's secret away, not
+  // the story. The GM reads it, and may let them hear it. Who holds a place is
+  // for anyone who comes there to see.
+  const unheard = listFactions(campaign.id).filter((faction) => faction.hidden);
+  const facts = listNewsFacts(campaign.id)
+    .map(asNews)
+    .filter((fact) => fact.category === "location" || !namesHeard(unheard, [heardKey(`${fact.subject}\n${fact.fact}`)]).length);
   const ids = newsHeardOnArrival(facts, { name: top.name, parentName: null, partNames: parts.map((part) => part.name) }, settled ? NEWS_FROM_ELSEWHERE : 0);
   const heard = markNewsHeard(campaign.id, ids);
   // The places this news was about are known now too, as is the one they

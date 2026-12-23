@@ -28,6 +28,8 @@ import type { ToolError } from "@/lib/dm/tool-errors";
 import { getSheetById } from "@/lib/db/sheets";
 import { featureSpellReachFeet } from "@/lib/dm/ar-wbf-bard-casting-logic";
 import { castFromElsewhere } from "@/lib/dm/cast-origin";
+import { splitDamageExpression } from "@/lib/dm/aoe-parts";
+import type { DiceTarget } from "@/lib/srd/target-dice-logic";
 
 const FEET_PER_TILE = 5;
 
@@ -129,6 +131,8 @@ export function spellAttackReach(
   spell: string,
   profile: AttackProfile,
   slotLevel: number | null,
+  // Who it is aimed at, for a spell whose dice follow its target.
+  creature?: DiceTarget,
 ): AttackProfile {
   const authors = spellAuthorsFor(campaign);
   // Distant Spell paid for this cast doubles the range, and gives a touch
@@ -143,8 +147,14 @@ export function spellAttackReach(
   const rangeTiles = feet !== null ? Math.max(1, Math.floor((feet * factor) / FEET_PER_TILE)) : profile.rangeTiles * factor;
   let damageExpression = profile.damageExpression;
   if (facts && slotLevel && slotLevel > facts.level) {
-    const base = spellDamageFor({ spell, userIds: authors, casterLevel: sheet.level, slotLevel: facts.level })?.dice;
-    const upcast = spellDamageFor({ spell, userIds: authors, casterLevel: sheet.level, slotLevel })?.dice;
+    // The spell's own type alone: dice the target adds under another type ride
+    // the profile apart (pc-attack-profile.ts).
+    const diceAt = (level: number) => {
+      const rolled = spellDamageFor({ spell, userIds: authors, casterLevel: sheet.level, slotLevel: level, target: creature });
+      return splitDamageExpression(rolled?.dice ?? "", rolled?.secondType)?.[0] ?? rolled?.dice;
+    };
+    const base = diceAt(facts.level);
+    const upcast = diceAt(slotLevel);
     if (base && upcast && damageExpression.startsWith(base)) {
       damageExpression = `${upcast}${damageExpression.slice(base.length)}`;
     }

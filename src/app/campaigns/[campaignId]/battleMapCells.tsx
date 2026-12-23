@@ -1,6 +1,8 @@
 import type { MapTheme } from "@/lib/battlemap/generate";
 import type { PlayerMapView } from "@/lib/battlemap/view";
 import { BrinkHit, CanyonDefs, canyonArtTile, canyonLooks, canyonTile } from "@/app/campaigns/[campaignId]/battleMapCanyon";
+import { BoardPits } from "@/app/campaigns/[campaignId]/battleMapPit";
+import { pitSquares, type PitLook } from "@/app/campaigns/[campaignId]/usePitPicture";
 
 // The terrain layer of the battle map: palettes, textures, wall decoration
 // and the three stacked passes that make a row-major string of tile
@@ -252,7 +254,7 @@ function FloorTile({ x, y, px, py, palette }: { x: number; y: number; px: number
 
 // `revealed`: the squares found since this board last drew, which shimmer in
 // (BattleMapGrid.tsx tracks them from one terrain string to the next).
-export function buildCells(view: PlayerMapView, palette: Palette, painted = false, revealed: ReadonlySet<number> = new Set()) {
+export function buildCells(view: PlayerMapView, palette: Palette, painted = false, revealed: ReadonlySet<number> = new Set(), pits: PitLook = null) {
   const { width, height } = view;
   // Either kind of picture turns the terrain layer into markings. A painted
   // board is drawn from this very terrain, so it needs no markings at all.
@@ -288,6 +290,9 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
 
     if (!isExplored) {
       base.push(<rect key={idx} x={px} y={py} width={TILE} height={TILE} fill="#050505" />);
+    } else if (ch === "&") {
+      // A pit is drawn whole over any picture: the hole a floor opened is
+      // new to the picture, painted or the GM's own. They come together, below.
     } else if (look && art) {
       // The drop, the mirrors and the found glass over a picture
       // (battleMapCanyon.tsx).
@@ -435,7 +440,7 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
     // second set of shadows on top of it reads as smudging. A mirror wall is
     // a wall and casts one too.
     const castsShadow = (c: string) => c === "#" || c === "%";
-    if (isExplored && !art && !castsShadow(ch)) {
+    if (isExplored && !art && !castsShadow(ch) && ch !== "&") {
       if (castsShadow(charAt(x, y - 1)))
         base.push(<rect key={`sn-${idx}`} x={px} y={py} width={TILE} height={TILE * 0.55} fill="url(#castN)" pointerEvents="none" />);
       if (castsShadow(charAt(x - 1, y)))
@@ -477,6 +482,7 @@ export function buildCells(view: PlayerMapView, palette: Palette, painted = fals
     <>
       {canyon.has ? <CanyonDefs pool={canyon.pool} /> : null}
       {base}
+      {terrain.includes("&") ? <BoardPits look={pits} pits={pitSquares(terrain).filter((index) => explored.has(index))} terrain={terrain} width={width} side={TILE} /> : null}
       {art ? null : (
         <rect
           x={0}

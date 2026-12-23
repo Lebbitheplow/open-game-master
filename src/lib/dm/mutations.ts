@@ -77,6 +77,7 @@ import { castSpell } from "@/lib/dm/cast-guard";
 import { characterCallUnasked } from "@/lib/dm/player-word";
 import { ZONE_ARGS, zoneArgsSchema, zonePlacement } from "@/lib/dm/zone-args";
 import { castHealingSpell } from "@/lib/dm/heal-spell";
+import { NPC_CAST } from "@/lib/dm/cast-redirect";
 import { healPet } from "@/lib/dm/pet-heal";
 import { spendWardDice } from "@/lib/dm/ar-ws-bastion";
 import { listedCalls, listRefusal, oneCasting, PART_LISTS, partsResult, type OneCasting } from "@/lib/dm/action-parts-logic";
@@ -119,6 +120,7 @@ import { applyDamageTool, clearConditionTool, setConditionTool } from "@/lib/dm/
 import { searchSpells, spellFactsFor, spellNameMatches, spellSchoolFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { featFactsFor } from "@/lib/characters/catalog";
+import { withGifts } from "@/lib/characters/extra-feats";
 import { heldFeatSpellNames } from "@/lib/srd/feat-spells";
 import { suggestedSpellCount } from "@/lib/content/mechanics";
 import { abilityMod } from "@/lib/srd";
@@ -138,7 +140,7 @@ import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
 import { ITEM_TAGS } from "@/lib/schemas/item-tags";
 import { holdsFeature, isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
-import { unknownSheetRef } from "@/lib/dm/rolls";
+import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { swallowCoverError } from "@/lib/dm/swallow";
 import { classWords } from "@/lib/sheet-words";
 import { healCeiling } from "@/lib/dm/afflictions";
@@ -361,7 +363,7 @@ export const mutationTools: ToolDef[] = [
   ...resourceTools,
   setConditionTool,
   clearConditionTool,
-  tool("use_spell_slot", "Cast a spell that no other tool resolves (a utility spell, a summoning, a ritual): the server spends the slot and tracks concentration. It checks the caster can cast it now and spends the slot, the casting time and any costly material; a new concentration spell ends the previous one. A spell that leaves an area on the battle map with nobody caught in it yet (Fog Cloud, Darkness, Silence, Spike Growth, Web, a Wall of Stone or Fire) is laid there (atX), and the server applies the area from then on until it ends.", {
+  tool("use_spell_slot", "Cast a spell that no other tool resolves (a utility spell, a summoning, a ritual, healing or a buff on someone with no sheet: onNpc): the server spends the slot and tracks concentration. It checks the caster can cast it now and spends the slot, the casting time and any costly material; a new concentration spell ends the previous one. A spell that leaves an area on the battle map with nobody caught in it yet (Fog Cloud, Darkness, Silence, Spike Growth, Web, a Wall of Stone or Fire) is laid there (atX), and the server applies the area from then on until it ends.", {
     level: { type: "integer", minimum: 1, maximum: 9, description: "The slot level it is cast from, for a higher one; omit for the spell's own (a warlock's pact slot)." },
     spell: { type: "string", description: "Exact name of the spell being cast, from the character's spell list." },
     ritual: {
@@ -383,6 +385,10 @@ export const mutationTools: ToolDef[] = [
       description: "A Ring of Spell Storing, to cast the spell into it, with no effect until the wearer casts it.",
     },
     storeInCharacterId: { type: "string", description: "Who carries that ring, if not the caster." },
+    onNpc: {
+      type: "string",
+      description: "Someone with no sheet a healing spell or a buff is cast on (a villager, a stray dog), by name.",
+    },
     storedBy: {
       type: "string",
       description: "An NPC caster's name, for a ring found full too. characterId then only carries the ring.",
@@ -490,6 +496,9 @@ const argsSchema = z.object({
   storeIn: z.string().max(80).optional(),
   storeInCharacterId: z.string().max(80).optional(),
   storedBy: z.string().max(80).optional(),
+  // use_spell_slot: who a healing spell or a buff lands on when they have no
+  // sheet for heal or cast_buff to write to (issue 1568).
+  onNpc: z.string().max(80).optional(),
   // use_spell_slot, internal: which cast tool is calling, and a check that
   // writes nothing (src/lib/dm/cast-guard.ts). Not in the tool schema.
   via: z.enum(["slot", "enemy", "buff", "aoe", "attack", "heal", "reaction"]).optional(),
@@ -723,7 +732,7 @@ export function applyDmMutation(
   turn?: DmTurn,
   casting?: OneCasting,
 ): MutationOutcome {
-  return withActor(actorOfCall(toolName, rawArguments), () => dmMutation(campaign, turnId, toolName, rawArguments, sheets, sheetsById, turn, casting));
+  return withActor(actorOfCall(toolName, rawArguments, (ref) => resolveSheetRef(ref, sheets, sheetsById)?.id), () => dmMutation(campaign, turnId, toolName, rawArguments, sheets, sheetsById, turn, casting));
 }
 
 // Every creature one casting of a healing spell reaches, inside the one call
@@ -1000,7 +1009,8 @@ function dmMutation(
 
   const sheet = resolve(args.characterId);
   if (!sheet) {
-    return { result: unknownSheetRef("characterId", args.characterId, sheets) };
+    const spellOnStranger = toolName === "heal" && Boolean(args.spell?.trim());
+    return { result: unknownSheetRef("characterId", args.characterId, sheets, spellOnStranger ? NPC_CAST : "") };
   }
 
   switch (toolName) {
@@ -2046,8 +2056,8 @@ function dmMutation(
       // Everything else is a cast, and every cast goes through the one guard
       // (src/lib/dm/cast-guard.ts): who may cast, what they hold, what it
       // costs of the slots, the purse and the turn.
-      return {
-        result: castSpell(
+      const onNpc = (args.onNpc ?? "").trim();
+      const cast = castSpell(
           campaign,
           turnId,
           sheet,
@@ -2063,14 +2073,19 @@ function dmMutation(
             ...(args.units ? { units: args.units } : {}),
             ...(args.swapType ? { swapType: args.swapType } : {}),
             ...(args.revives ? { revives: args.revives } : {}),
-            ...(reason ? { reason } : {}),
+            ...(reason || onNpc ? { reason: reason || `${spell} on ${onNpc}` } : {}),
             ...zonePlacement(args),
           },
           {
-            record: (delta, patch) => audit(campaign, turnId, sheet, "use_spell_slot", delta, reason, patch),
+            record: (delta, patch) => audit(campaign, turnId, sheet, "use_spell_slot", onNpc ? { ...delta, target: onNpc } : delta, reason, patch),
             publish: () => publishSheet(campaign, sheet.id),
           },
-        ),
+        );
+      return {
+        result:
+          onNpc && typeof cast.error !== "string"
+            ? { ...cast, target: onNpc, onTarget: `${onNpc} has no sheet, so the server keeps no hit points or conditions of theirs: the spell is cast and paid, and you tell what it does for them, with no figure.` }
+            : cast,
       };
     }
     case "learn_spell": {
@@ -2512,7 +2527,17 @@ function dmMutation(
       // A Constitution, Tough or a hill dwarf's blood changed by the story
       // moves the maximum for every level held, and a level the GM sets
       // brings its hit points by the table's method (update-sheet-hp-logic.ts).
-      Object.assign(patch, storyEditHp(sheet, patch, { hpMethod: campaign.gameSettings.hpMethod, rollDie: defaultRng }) ?? {});
+      // A feat the story gives is a gift beyond what the level earned (issue
+      // 1542): it comes with what it fixes (training, Tough's hit points) and
+      // says it is extra, so the next improvement is still the player's. The
+      // hit points a feat moves are counted there, not here.
+      Object.assign(patch, storyEditHp(sheet, { ...patch, feats: undefined }, { hpMethod: campaign.gameSettings.hpMethod, rollDie: defaultRng }) ?? {});
+      const named = patch.maxHp !== undefined && changed.includes("maxHp") ? patch.maxHp : null;
+      const gifted = withGifts(sheet, patch, undefined, { by: "", campaignId: campaign.id });
+      // What the gift made of the list is what is written, never the list as
+      // it was sent: a name sent twice would sit on the sheet twice.
+      if (gifted.ok) delete patch.feats;
+      Object.assign(patch, gifted.ok ? gifted.patch : {}, named === null ? {} : { maxHp: named });
       patchSheet(sheet.id, patch);
       audit(
         campaign,

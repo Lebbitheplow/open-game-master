@@ -24,6 +24,7 @@ export function FloorBanners({
   steersStory,
   meUserId = "",
   onRelease,
+  boardEndsTurn = false,
 }: {
   campaignId: string;
   floor: Floor;
@@ -33,6 +34,9 @@ export function FloorBanners({
   steersStory: boolean;
   meUserId?: string;
   onRelease: () => void;
+  // The board on this screen has the turn's End turn button, and on your own
+  // turn skipping it is the same thing, so the banner holds neither.
+  boardEndsTurn?: boolean;
 }) {
   const [endingTurn, setEndingTurn] = useState(false);
   const t = useT();
@@ -73,7 +77,7 @@ export function FloorBanners({
           tone="blood"
           title={<>{t("Round {round}", { round: floor.round })}</>}
           actions={
-            myInitiativeTurn || steersStory ? (
+            !boardEndsTurn && (myInitiativeTurn || steersStory) ? (
               <>
                 {myInitiativeTurn ? (
                   <button

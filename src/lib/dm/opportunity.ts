@@ -603,7 +603,8 @@ export function resolvePcOpportunityWalk(
   // Whether the walk can go no further: dropped, or its speed at 0.
   const walkEnds = () => {
     const foe = getFoe(enemyId);
-    if (!foe || foe.status !== "alive" || (isSheetFoe(foe) && foe.currentHp <= 0)) {
+    // Down at 0 is as far as it goes, a troll that will rise included.
+    if (!foe || foe.status !== "alive" || foe.currentHp <= 0) {
       return true;
     }
     return !isSheetFoe(foe) && enemySpeedTiles(foe) === 0;
@@ -697,7 +698,7 @@ export function resolvePcOpportunityWalk(
     }
     const { moverAt, resolved, natural } = reach;
     const enemy = getFoe(enemyId);
-    if (!enemy || enemy.status !== "alive" || (isSheetFoe(enemy) && enemy.currentHp <= 0)) {
+    if (!enemy || enemy.status !== "alive" || enemy.currentHp <= 0) {
       break;
     }
     if (unseenBy(encounter.id, { ...sheet, senses: characterSenses(sheet) }, enemy, moverAt)) {

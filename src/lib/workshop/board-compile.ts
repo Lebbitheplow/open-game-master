@@ -44,7 +44,9 @@ export type CompiledEncounter = {
   mapId?: string;
   inArc: boolean;
 };
-export type CompiledNote = { cardId: string; title: string; body: string };
+// `secretId`: the WorldForge secret the card uses. The note is written only
+// where that secret does not come along (src/lib/db/workshop-storyboard.ts).
+export type CompiledNote = { cardId: string; title: string; body: string; secretId?: string };
 // A beat the party plays: its line, and the card's links, which the rim
 // turns into waypoints the server ticks (src/lib/dm/waypoint-logic.ts).
 export type CompiledBeat = { cardId: string; kind: BeatKind; text: string; links: BeatLinks };
@@ -276,7 +278,7 @@ export function compileBoard(beats: Beat[], clues: Clue[] = [], elsewhere: Reado
         // A secret is the one kind that must NOT become anything the party
         // can read. campaign_notes carries a visibility column and a DM
         // author kind, which is exactly the shape for it.
-        compiled.notes.push({ cardId: node.id, title: node.title, body: node.body });
+        compiled.notes.push({ cardId: node.id, title: node.title, body: node.body, ...(node.links.secretId ? { secretId: node.links.secretId } : {}) });
         break;
     }
   }
@@ -335,8 +337,15 @@ export function summarizeCompile(
       `${compiled.encounters.length} prepared encounter${compiled.encounters.length === 1 ? "" : "s"}`,
     );
   }
-  if (compiled.notes.length) {
-    lines.push(`${compiled.notes.length} GM-only note${compiled.notes.length === 1 ? "" : "s"}`);
+  // A card that uses a WorldForge secret arrives as that secret with the
+  // World, and as a note of its own without it.
+  const worldSecrets = compiled.notes.filter((note) => note.secretId).length;
+  const notes = compiled.notes.length - worldSecrets;
+  if (notes) {
+    lines.push(`${notes} GM-only note${notes === 1 ? "" : "s"}`);
+  }
+  if (worldSecrets) {
+    lines.push(`${worldSecrets} hidden card${worldSecrets === 1 ? "" : "s"} the GM reads in WorldForge's secrets`);
   }
   if (compiled.moments.length) {
     lines.push(

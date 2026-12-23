@@ -431,8 +431,8 @@ export function SoundControl({ ambience, steering }: { ambience: AmbienceAudio; 
   const { quiet, playing, tip } = soundSummary(t, ambience);
   return (
     <>
-      <div className="flex items-center">
-        <Tooltip content={tip} side="bottom">
+      <div className="session-sound relative flex items-center">
+        <Tooltip content={tip} side="left">
           <button
             type="button"
             onClick={() => setOpen(true)}

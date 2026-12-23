@@ -18,6 +18,7 @@ import { ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { contentName } from "@/lib/content/names";
 import { applyClassReskins, applyIdReskins } from "@/lib/worlds/reskin-logic";
+import { ExtraFeatsStay, useBareInitial } from "./bareInitial";
 import AsiFeatEditor from "./AsiFeatEditor";
 import FeatChoicesFields, { knownTraining } from "./FeatChoicesFields";
 import { builderFeatJudge, FeatJudgeContext, unmetFeatMessage } from "./featPrereqs";
@@ -74,9 +75,11 @@ function offeredRows<T extends { id: string }>(rows: T[], groups: PickerGroup[])
 // Single-class only: a multiclass split levels at a table, where the class
 // taking the level is chosen, and the library offers it no Level up.
 export default function LevelUpSheet(props: Parameters<typeof LevelUpSheetForm>[0]) {
+  const bare = useBareInitial({ initial: props.initial, level: props.initialLevel, onSubmit: props.onSubmit });
   return (
     <ContentScopeProvider campaignId={null}>
-      <LevelUpSheetForm {...props} />
+      <ExtraFeatsStay sheet={props.initial} />
+      <LevelUpSheetForm {...props} initial={bare.initial ?? props.initial} onSubmit={bare.onSubmit} />
     </ContentScopeProvider>
   );
 }

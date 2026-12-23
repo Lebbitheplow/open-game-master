@@ -388,7 +388,7 @@ function Linked({ text, links }: { text: string; links: RecapLink[] }) {
       })}
       {shown ? (
         <span role="note" className="reveal mt-1.5 block rounded-lg border border-stone-600/60 bg-stone-900/70 p-2.5 text-left font-sans text-xs leading-5 text-stone-200">
-          <span className="eyebrow block text-[9px] text-amber-300/80">{shown.kind === "person" ? t("Person") : t("Place")}</span>
+          <span className="eyebrow block text-(length:--text-caps) text-amber-300/80">{shown.kind === "person" ? t("Person") : t("Place")}</span>
           <span className="block font-semibold text-stone-100">{shown.name}</span>
           {shown.facts.length ? (
             <span className="mt-1 block space-y-0.5">

@@ -51,12 +51,6 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`Horror Sound Library/Wav/Ambience_MurderofCrows_00.wav`](https://opengameart.org/content/horror-sound-effects-library) by Little Robot Sound Factory · www.littlerobotsoundfactory.com · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
 - [`wind%20background%20noise%202.wav`](https://opengameart.org/content/mild-wind-background-noise) by Bashar3A · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 
-## beast_growl
-
-[beast_growl.opus](../public/ambience/beast_growl.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
-
-- [`Dog Growling`](https://freesound.org/people/DaniloSFX/sounds/672736/) by DaniloSFX · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
-
 ## beast_roar
 
 [beast_roar.opus](../public/ambience/beast_roar.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
@@ -623,3 +617,447 @@ For the complete library including music, see [the source catalogue](../src/lib/
 - [`wood_breaking_01.ogg`](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) by rubberduck · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`Twigs snapping 2`](https://freesound.org/people/giddster/sounds/437354/) by giddster · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - [`stones_01.ogg`](https://opengameart.org/content/80-cc0-rpg-sfx) by rubberduck · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## arena_roar
+
+[arena_roar.opus](../public/ambience/arena_roar.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`CRWDReac-SOCCER_Millerntor Stadium Crowd Reaction Excited 01_PHILIPP FEIT_FCSP 29.546_Sound Of Sankt Pauli`](https://freesound.org/people/itmightgetloud/sounds/829453/) by itmightgetloud · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`RoaringCrowd.wav`](https://freesound.org/people/benfree/sounds/130568/) by benfree · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## drone_pass
+
+[drone_pass.opus](../public/ambience/drone_pass.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Quadcopter Flyby (Multiple).mp3`](https://freesound.org/people/5deMayo/sounds/524331/) by 5deMayo · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## heavy_drone
+
+[heavy_drone.opus](../public/ambience/heavy_drone.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Quadcopter Flyby (Multiple).mp3`](https://freesound.org/people/5deMayo/sounds/524331/) by 5deMayo · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Jet Flyby 02`](https://freesound.org/people/mrspivey/sounds/805169/) by mrspivey · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## boots_walking
+
+[boots_walking.opus](../public/ambience/boots_walking.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Footsteps_Wood_Walk_Mono.wav`](https://freesound.org/people/Nox_Sound/sounds/543685/) by Nox_Sound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## paws_running
+
+[paws_running.opus](../public/ambience/paws_running.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Dog Running Past`](https://freesound.org/people/qubodup/sounds/827320/) by qubodup · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## shambling_steps
+
+[shambling_steps.opus](../public/ambience/shambling_steps.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Shuffling 3 Front.wav`](https://freesound.org/people/Starvolt/sounds/189230/) by Starvolt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Footsteps_Wood_Walk_Mono.wav`](https://freesound.org/people/Nox_Sound/sounds/543685/) by Nox_Sound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## servo_move
+
+[servo_move.opus](../public/ambience/servo_move.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Servo motor working`](https://freesound.org/people/D31V228/sounds/723999/) by D31V228 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Steel Levers and Cranks Steampunk/Dieselpunk`](https://freesound.org/people/SoundsofTheMachine/sounds/843093/) by SoundsofTheMachine · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## boots_running
+
+[boots_running.opus](../public/ambience/boots_running.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Running_Boots_medium_speed.wav`](https://freesound.org/people/jcdecha/sounds/235470/) by jcdecha · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## rat_squeak
+
+[rat_squeak.opus](../public/ambience/rat_squeak.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Rodents - Brown Rats; Several Babies Squeaking, Close Perspective`](https://freesound.org/people/TheKingOfGeeks360/sounds/841571/) by TheKingOfGeeks360 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## electric_arc
+
+[electric_arc.opus](../public/ambience/electric_arc.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Welding_Electric Sparks.wav`](https://freesound.org/people/weaveofkev/sounds/396240/) by weaveofkev · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Jacobs Ladder Climbing Arc`](https://freesound.org/people/Qvantor/sounds/881280/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## armor_steps
+
+[armor_steps.opus](../public/ambience/armor_steps.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Footsteps_Wood_Walk_Mono.wav`](https://freesound.org/people/Nox_Sound/sounds/543685/) by Nox_Sound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Heavy Armor Moving`](https://freesound.org/people/CAT-FOX_ALEX/sounds/887408/) by CAT-FOX_ALEX · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Bag of chainmail chunks`](https://freesound.org/people/kermite607/sounds/361798/) by kermite607 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## footsteps_soft
+
+[footsteps_soft.opus](../public/ambience/footsteps_soft.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Footsteps_Wood_Walk_Mono.wav`](https://freesound.org/people/Nox_Sound/sounds/543685/) by Nox_Sound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## legs_skitter
+
+[legs_skitter.opus](../public/ambience/legs_skitter.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`bug legs tapping`](https://freesound.org/people/c64cosmin/sounds/828623/) by c64cosmin · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## shallow_wading
+
+[shallow_wading.opus](../public/ambience/shallow_wading.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Splashing Footsteps Shallow Water`](https://freesound.org/people/ChristopherJngs/sounds/861369/) by ChristopherJngs · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Wading in Shallow Water.wav`](https://freesound.org/people/ryansitz/sounds/342932/) by ryansitz · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## heavy_tread
+
+[heavy_tread.opus](../public/ambience/heavy_tread.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Footsteps_Wood_Walk_Mono.wav`](https://freesound.org/people/Nox_Sound/sounds/543685/) by Nox_Sound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wings_small
+
+[wings_small.opus](../public/ambience/wings_small.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`wings flapping.wav`](https://freesound.org/people/tommy_mooney/sounds/386706/) by tommy_mooney · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Cloth Rustle 3.wav`](https://freesound.org/people/zazz.sound.design/sounds/435289/) by zazz.sound.design · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wings_insect
+
+[wings_insect.opus](../public/ambience/wings_insect.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`moth1.wav`](https://freesound.org/people/HYPERBLOODHELL/sounds/693457/) by HYPERBLOODHELL · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Insect wings`](https://freesound.org/people/onehugeeye/sounds/511326/) by onehugeeye · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## steam_vent
+
+[steam_vent.opus](../public/ambience/steam_vent.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Steel Levers and Cranks Steampunk/Dieselpunk`](https://freesound.org/people/SoundsofTheMachine/sounds/843093/) by SoundsofTheMachine · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Steam.wav`](https://freesound.org/people/SukritSen/sounds/398077/) by SukritSen · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## clockwork_turn
+
+[clockwork_turn.opus](../public/ambience/clockwork_turn.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Steel Levers and Cranks Steampunk/Dieselpunk`](https://freesound.org/people/SoundsofTheMachine/sounds/843093/) by SoundsofTheMachine · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Clockwork motor`](https://freesound.org/people/robindouglasjohnson/sounds/698991/) by robindouglasjohnson · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## digital_glitch
+
+[digital_glitch.opus](../public/ambience/digital_glitch.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Odd glitch .wav`](https://freesound.org/people/JacksonMiller0/sounds/371603/) by JacksonMiller0 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`DSGNRythm_Glitch, One-shot, Stutter, Pitched, Hard, Digital_13_JW Audio`](https://freesound.org/people/JW_Audio/sounds/834162/) by JW_Audio · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hydraulic_step
+
+[hydraulic_step.opus](../public/ambience/hydraulic_step.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Sci-Fi Mechanical Door`](https://freesound.org/people/CheatinSloth/sounds/739197/) by CheatinSloth · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Heavy Robot Footsteps`](https://freesound.org/people/Artem_Zaitsev/sounds/837389/) by Artem_Zaitsev · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Steel Levers and Cranks Steampunk/Dieselpunk`](https://freesound.org/people/SoundsofTheMachine/sounds/843093/) by SoundsofTheMachine · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## slime_slide
+
+[slime_slide.opus](../public/ambience/slime_slide.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`squishing gel between hands`](https://freesound.org/people/breadparticles/sounds/575333/) by breadparticles · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Slime 27.wav`](https://freesound.org/people/Archos/sounds/433840/) by Archos · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`RowingInWater.wav`](https://freesound.org/people/gbnelso/sounds/684450/) by gbnelso · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## many_heads
+
+[many_heads.opus](../public/ambience/many_heads.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Scary Monster Roar #2`](https://freesound.org/people/NicknameLarry/sounds/489901/) by NicknameLarry · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Monster Short Roar.wav`](https://freesound.org/people/ecfike/sounds/132874/) by ecfike · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Monster_growl_03.m4a`](https://freesound.org/people/up2067433/sounds/686722/) by up2067433 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## many_hisses
+
+[many_hisses.opus](../public/ambience/many_hisses.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Steam.wav`](https://freesound.org/people/SukritSen/sounds/398077/) by SukritSen · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Monster_growl_03.m4a`](https://freesound.org/people/up2067433/sounds/686722/) by up2067433 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## water_surge
+
+[water_surge.opus](../public/ambience/water_surge.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`water waves`](https://freesound.org/people/nincamindza07/sounds/852609/) by nincamindza07 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`RowingInWater.wav`](https://freesound.org/people/gbnelso/sounds/684450/) by gbnelso · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## mandibles_click
+
+[mandibles_click.opus](../public/ambience/mandibles_click.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`insectoid monster clicking`](https://freesound.org/people/LucasDuff/sounds/467700/) by LucasDuff · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Dog Teeth Clattering Clicking`](https://freesound.org/people/qubodup/sounds/841350/) by qubodup · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wrappings_drag
+
+[wrappings_drag.opus](../public/ambience/wrappings_drag.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Cloth Rustle 3.wav`](https://freesound.org/people/zazz.sound.design/sounds/435289/) by zazz.sound.design · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Shuffling 3 Front.wav`](https://freesound.org/people/Starvolt/sounds/189230/) by Starvolt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## roots_creak
+
+[roots_creak.opus](../public/ambience/roots_creak.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`2022-02-06 wood creak 3.wav`](https://freesound.org/people/sit_walk/sounds/618083/) by sit_walk · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Leather Creak / Stretching`](https://freesound.org/people/IENBA/sounds/536187/) by IENBA · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Wood Creak Single V10`](https://freesound.org/people/Rudmer_Rotteveel/sounds/506665/) by Rudmer_Rotteveel · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## burrow_pass
+
+[burrow_pass.opus](../public/ambience/burrow_pass.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Footsteps on gravel.wav`](https://freesound.org/people/BonginkosiMakhubu190225/sounds/542681/) by BonginkosiMakhubu190225 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Footsteps_Boots_Gritty_Ground_(Gravel).wav`](https://freesound.org/people/Nox_Sound/sounds/530589/) by Nox_Sound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Jet Flyby 02`](https://freesound.org/people/mrspivey/sounds/805169/) by mrspivey · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## small_chatter
+
+[small_chatter.opus](../public/ambience/small_chatter.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Screeching Creature 1_4`](https://freesound.org/people/Joao_Janz/sounds/482364/) by Joao_Janz · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## siren_song
+
+[siren_song.opus](../public/ambience/siren_song.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`ooh-aha.wav`](https://freesound.org/people/ellenmentor/sounds/419161/) by ellenmentor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## maw_snap
+
+[maw_snap.opus](../public/ambience/maw_snap.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Slime 27.wav`](https://freesound.org/people/Archos/sounds/433840/) by Archos · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Jaw or teeth bite at air`](https://freesound.org/people/Wigglesworth/sounds/830093/) by Wigglesworth · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Steel Levers and Cranks Steampunk/Dieselpunk`](https://freesound.org/people/SoundsofTheMachine/sounds/843093/) by SoundsofTheMachine · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## hound_bark
+
+[hound_bark.opus](../public/ambience/hound_bark.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Animal Dog Bark And Growl 01.wav`](https://freesound.org/people/abhisheky948/sounds/625501/) by abhisheky948 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## radio_static
+
+[radio_static.opus](../public/ambience/radio_static.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Static Tele or Radio`](https://freesound.org/people/AnusProductions/sounds/447405/) by AnusProductions · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Odd glitch .wav`](https://freesound.org/people/JacksonMiller0/sounds/371603/) by JacksonMiller0 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wind_howl
+
+[wind_howl.opus](../public/ambience/wind_howl.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Wind Howling, Synthesized`](https://freesound.org/people/Qvantor/sounds/877970/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## solo_yell
+
+[solo_yell.opus](../public/ambience/solo_yell.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Studio roar`](https://freesound.org/people/AugustSandberg/sounds/265554/) by AugustSandberg · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## bull_snort
+
+[bull_snort.opus](../public/ambience/bull_snort.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Bovines - American Bison; Nasal Huffs, Close Perspective`](https://freesound.org/people/TheKingOfGeeks360/sounds/867549/) by TheKingOfGeeks360 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Swine - Pig; Dinosaur-like Grunt`](https://freesound.org/people/TheKingOfGeeks360/sounds/842313/) by TheKingOfGeeks360 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## cloth_flap
+
+[cloth_flap.opus](../public/ambience/cloth_flap.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Cloth Rustle 3.wav`](https://freesound.org/people/zazz.sound.design/sounds/435289/) by zazz.sound.design · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`cloth flap`](https://freesound.org/people/ssierra1202/sounds/391945/) by ssierra1202 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## kit_shift
+
+[kit_shift.opus](../public/ambience/kit_shift.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Leather Creak / Stretching`](https://freesound.org/people/IENBA/sounds/536187/) by IENBA · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`EQUIPTact_Leather Revolver Holster Open and Close_HvD_OwSFX`](https://freesound.org/people/Hano_van_Dalen/sounds/767309/) by Hano_van_Dalen · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Single Spur Step`](https://freesound.org/people/wjb_88/sounds/828863/) by wjb_88 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## mechanical_growl
+
+[mechanical_growl.opus](../public/ambience/mechanical_growl.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`dog_growling 1.wav`](https://freesound.org/people/15GPanskaBokstefflova_Nicola/sounds/461519/) by 15GPanskaBokstefflova_Nicola · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Servo motor working`](https://freesound.org/people/D31V228/sounds/723999/) by D31V228 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Odd glitch .wav`](https://freesound.org/people/JacksonMiller0/sounds/371603/) by JacksonMiller0 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## jackal_yelp
+
+[jackal_yelp.opus](../public/ambience/jackal_yelp.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Coyote_03`](https://freesound.org/people/darcydunes/sounds/833773/) by darcydunes · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## injector_hiss
+
+[injector_hiss.opus](../public/ambience/injector_hiss.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Syringe plunger multiple pop.m4a`](https://freesound.org/people/Coniela/sounds/458424/) by Coniela · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Syringe with Air`](https://freesound.org/people/RICHERlandTV/sounds/856236/) by RICHERlandTV · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`EQUIPTact_Leather Revolver Holster Open and Close_HvD_OwSFX`](https://freesound.org/people/Hano_van_Dalen/sounds/767309/) by Hano_van_Dalen · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## turbine_flyby
+
+[turbine_flyby.opus](../public/ambience/turbine_flyby.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Jet Flyby 02`](https://freesound.org/people/mrspivey/sounds/805169/) by mrspivey · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Sapsan high-speed train Moscow to Saint-Petersburg passing small train station, Moscow area OMNI mics.wav`](https://freesound.org/people/gladkiy/sounds/333364/) by gladkiy · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## cloak_shift
+
+[cloak_shift.opus](../public/ambience/cloak_shift.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Odd glitch .wav`](https://freesound.org/people/JacksonMiller0/sounds/371603/) by JacksonMiller0 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Sci-Fi Mechanical Door`](https://freesound.org/people/CheatinSloth/sounds/739197/) by CheatinSloth · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## living_flame
+
+[living_flame.opus](../public/ambience/living_flame.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Flame Burst`](https://freesound.org/people/magnuswaker/sounds/592572/) by magnuswaker · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Welding_Electric Sparks.wav`](https://freesound.org/people/weaveofkev/sounds/396240/) by weaveofkev · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## colossal_call
+
+[colossal_call.opus](../public/ambience/colossal_call.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Scary Monster Roar #2`](https://freesound.org/people/NicknameLarry/sounds/489901/) by NicknameLarry · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Swine - Pig; Dinosaur-like Grunt`](https://freesound.org/people/TheKingOfGeeks360/sounds/842313/) by TheKingOfGeeks360 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Monster Short Roar.wav`](https://freesound.org/people/ecfike/sounds/132874/) by ecfike · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## watch_whistle
+
+[watch_whistle.opus](../public/ambience/watch_whistle.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`metal whistle.wav`](https://freesound.org/people/strongbot/sounds/568995/) by strongbot · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## charge_up
+
+[charge_up.opus](../public/ambience/charge_up.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Sci-Fi Charge Up.wav`](https://freesound.org/people/Hemplock/sounds/558679/) by Hemplock · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Jacobs Ladder Climbing Arc`](https://freesound.org/people/Qvantor/sounds/881280/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## rail_pass
+
+[rail_pass.opus](../public/ambience/rail_pass.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Sapsan high-speed train Moscow to Saint-Petersburg passing small train station, Moscow area OMNI mics.wav`](https://freesound.org/people/gladkiy/sounds/333364/) by gladkiy · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## loom_cycle
+
+[loom_cycle.opus](../public/ambience/loom_cycle.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`navette de métier à tisser.wav`](https://freesound.org/people/Naïma/sounds/510266/) by Naïma · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Steel Levers and Cranks Steampunk/Dieselpunk`](https://freesound.org/people/SoundsofTheMachine/sounds/843093/) by SoundsofTheMachine · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## ritual_murmur
+
+[ritual_murmur.opus](../public/ambience/ritual_murmur.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`male_hum.wav`](https://freesound.org/people/mahakush/sounds/368817/) by mahakush · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## heavy_engine
+
+[heavy_engine.opus](../public/ambience/heavy_engine.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Truck-Diesel 10dodge rev.mp3`](https://freesound.org/people/canucklovingbrit/sounds/478134/) by canucklovingbrit · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## raptor_cry
+
+[raptor_cry.opus](../public/ambience/raptor_cry.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Bird - Red-shouldered hawk`](https://freesound.org/people/Vrymaa/sounds/770032/) by Vrymaa · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## owl_bellow
+
+[owl_bellow.opus](../public/ambience/owl_bellow.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`owl_hooting_000102_0145S3 002-070 000-002 068-074.wav`](https://freesound.org/people/Gerent/sounds/558396/) by Gerent · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Scary Monster Roar #2`](https://freesound.org/people/NicknameLarry/sounds/489901/) by NicknameLarry · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## wyrmling_call
+
+[wyrmling_call.opus](../public/ambience/wyrmling_call.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Monster_growl_03.m4a`](https://freesound.org/people/up2067433/sounds/686722/) by up2067433 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## boar_grunt
+
+[boar_grunt.opus](../public/ambience/boar_grunt.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Swine - Pig; Dinosaur-like Grunt`](https://freesound.org/people/TheKingOfGeeks360/sounds/842313/) by TheKingOfGeeks360 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## vial_clink
+
+[vial_clink.opus](../public/ambience/vial_clink.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`EQUIPTact_Leather Revolver Holster Open and Close_HvD_OwSFX`](https://freesound.org/people/Hano_van_Dalen/sounds/767309/) by Hano_van_Dalen · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`glass bottles.wav`](https://freesound.org/people/jaeger2801/sounds/559282/) by jaeger2801 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## ad_chime
+
+[ad_chime.opus](../public/ambience/ad_chime.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Three Stars Rating`](https://freesound.org/people/Qvantor/sounds/878607/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Odd glitch .wav`](https://freesound.org/people/JacksonMiller0/sounds/371603/) by JacksonMiller0 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## microbots_unfold
+
+[microbots_unfold.opus](../public/ambience/microbots_unfold.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Servo motor working`](https://freesound.org/people/D31V228/sounds/723999/) by D31V228 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Steel Levers and Cranks Steampunk/Dieselpunk`](https://freesound.org/people/SoundsofTheMachine/sounds/843093/) by SoundsofTheMachine · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## foghorn_call
+
+[foghorn_call.opus](../public/ambience/foghorn_call.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Great echoing foghorn.aiff`](https://freesound.org/people/Danjocross/sounds/507472/) by Danjocross · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## shutter_click
+
+[shutter_click.opus](../public/ambience/shutter_click.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Contarex camera shutter.wav`](https://freesound.org/people/Tonik1105/sounds/520684/) by Tonik1105 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## watch_tick
+
+[watch_tick.opus](../public/ambience/watch_tick.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`ticking of the clock 01.wav`](https://freesound.org/people/blukotek/sounds/412751/) by blukotek · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## oar_stroke
+
+[oar_stroke.opus](../public/ambience/oar_stroke.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Paddles rowing on a calm water stream`](https://freesound.org/people/brunoboselli/sounds/249707/) by brunoboselli · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`RowingInWater.wav`](https://freesound.org/people/gbnelso/sounds/684450/) by gbnelso · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## beast_growl
+
+[beast_growl.opus](../public/ambience/beast_growl.opus) · excerpt · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`dog_growling 1.wav`](https://freesound.org/people/15GPanskaBokstefflova_Nicola/sounds/461519/) by 15GPanskaBokstefflova_Nicola · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+## heavy_electric_arc
+
+[heavy_electric_arc.opus](../public/ambience/heavy_electric_arc.opus) · mix · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+
+- [`Electric Zap Light`](https://freesound.org/people/Wakerone/sounds/393823/) by Wakerone · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`EMP Blast`](https://freesound.org/people/Qvantor/sounds/881278/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Closeup Thunder Strike 01`](https://freesound.org/people/loganzsound/sounds/840628/) by loganzsound · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Electric Sparks.wav`](https://freesound.org/people/kev_durr/sounds/396470/) by kev_durr · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- [`Jacobs Ladder Climbing Arc`](https://freesound.org/people/Qvantor/sounds/881280/) by Qvantor · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)

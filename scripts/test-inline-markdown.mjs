@@ -51,6 +51,20 @@ test("a lone asterisk that is not emphasis stays", () => {
   assert.deepEqual(parseInlineMarkdown("a footnote*"), [plain("a footnote*")]);
 });
 
+test("underscores mark emphasis too, and never inside a word", () => {
+  assert.deepEqual(parseInlineMarkdown("_What_ do you do?"), [
+    { text: "What", bold: false, italic: true },
+    plain(" do you do?"),
+  ]);
+  assert.deepEqual(parseInlineMarkdown("__Halt__, says he."), [
+    { text: "Halt", bold: true, italic: false },
+    plain(", says he."),
+  ]);
+  assert.deepEqual(parseInlineMarkdown("**_Now_**"), [{ text: "Now", bold: true, italic: true }]);
+  assert.deepEqual(parseInlineMarkdown("the old_mill_map file"), [plain("the old_mill_map file")]);
+  assert.deepEqual(parseInlineMarkdown("a blank: ____"), [plain("a blank: ____")]);
+});
+
 test("no output ever contains a double asterisk", () => {
   for (const sample of ["**a** **b", "****", "**a***", "x ** y ** z", "*a **b** c*"]) {
     for (const span of parseInlineMarkdown(sample)) {

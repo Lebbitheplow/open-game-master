@@ -1,5 +1,6 @@
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { normalizeDropFeet } from "@/lib/battlemap/drop-logic";
+import { normalizeMovingParts, type MovingPart } from "@/lib/battlemap/moving-parts";
 import { normalizeBackdrop, type Backdrop, type BackdropTransform } from "@/lib/battlemap/backdrop";
 import type { AmbientLight, MapLight } from "@/lib/battlemap/types";
 import type { MapTheme } from "@/lib/battlemap/generate";
@@ -77,6 +78,9 @@ export type PreparedMap = {
   // How deep its chasm is, in feet; null is the default depth
   // (src/lib/battlemap/drop-logic.ts). Carried onto the board it deploys to.
   dropFeet: number | null;
+  // The squares that change in play (src/lib/battlemap/moving-parts.ts), as
+  // drawn: nothing on a map in the library has gone off.
+  movingParts: MovingPart[];
   updatedAt: string;
 };
 
@@ -106,6 +110,7 @@ type Row = {
   skin_json: string | null;
   addon_view_json: string | null;
   drop_feet?: number | null;
+  moving_parts_json?: string | null;
   updated_at: string;
 };
 
@@ -139,6 +144,7 @@ function mapRow(row: Row): PreparedMap {
     skin: normalizeMapSkin(parseJson<unknown>(row.skin_json ?? "{}", {})),
     addonView: parseMapAddonView(row.addon_view_json),
     dropFeet: normalizeDropFeet(row.drop_feet),
+    movingParts: normalizeMovingParts(parseJson<unknown>(row.moving_parts_json ?? "[]", []), row.width, row.height),
     updatedAt: row.updated_at,
   };
 }
@@ -185,6 +191,7 @@ export type PreparedMapInput = {
   skin?: MapSkin | null;
   addonView?: MapAddonView | null;
   dropFeet?: number | null;
+  movingParts?: MovingPart[];
 };
 
 // Every scene column written through one normalizer, so a prepared map can
@@ -265,6 +272,9 @@ export function createPreparedMap(input: PreparedMapInput): PreparedMap {
   if (input.dropFeet !== undefined && input.dropFeet !== null) {
     setPreparedMapDropFeet(id, input.dropFeet);
   }
+  if (input.movingParts?.length) {
+    setPreparedMapMovingParts(id, input.movingParts, input.width, input.height);
+  }
   if (scene.drawings !== "[]") {
     setPreparedMapDrawings(id, scene.drawings);
   }
@@ -313,6 +323,9 @@ export type PreparedMapPatch = {
   skin?: MapSkin;
   // Null returns the chasm to the default depth.
   dropFeet?: number | null;
+  // Replaces the whole list (src/lib/battlemap/moving-parts.ts).
+  // Cleaned against the map as it is written.
+  movingParts?: unknown;
 };
 
 function setPreparedMapOutdoors(mapId: string, outdoors: boolean | null) {
@@ -323,6 +336,12 @@ function setPreparedMapOutdoors(mapId: string, outdoors: boolean | null) {
 
 function setPreparedMapDropFeet(mapId: string, feet: number | null) {
   getDatabase().prepare(`UPDATE prepared_maps SET drop_feet = ? WHERE id = ?`).run(normalizeDropFeet(feet), mapId);
+}
+
+function setPreparedMapMovingParts(mapId: string, parts: unknown, width: number, height: number) {
+  getDatabase()
+    .prepare(`UPDATE prepared_maps SET moving_parts_json = ? WHERE id = ?`)
+    .run(JSON.stringify(normalizeMovingParts(parts, width, height)), mapId);
 }
 
 export function updatePreparedMap(
@@ -414,6 +433,9 @@ export function updatePreparedMap(
   if (patch.dropFeet !== undefined) {
     setPreparedMapDropFeet(mapId, patch.dropFeet);
   }
+  if (patch.movingParts !== undefined) {
+    setPreparedMapMovingParts(mapId, patch.movingParts, existing.width, existing.height);
+  }
   if (patch.scene?.drawings !== undefined) {
     setPreparedMapDrawings(mapId, scene.drawings);
   }
@@ -484,6 +506,9 @@ export function copyPreparedMaps(fromCampaignId: string, toCampaignId: string): 
       }
       if (map.dropFeet !== null) {
         setPreparedMapDropFeet(copyId, map.dropFeet);
+      }
+      if (map.movingParts.length) {
+        setPreparedMapMovingParts(copyId, map.movingParts, map.width, map.height);
       }
       if (map.drawings.length) {
         setPreparedMapDrawings(copyId, JSON.stringify(map.drawings));

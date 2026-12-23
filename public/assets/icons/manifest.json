@@ -13800,7 +13800,7 @@
       "key": "skill-acrobatics",
       "label": "Acrobatics",
       "src": "/assets/icons/glyph/skill-acrobatics.webp",
-      "bytes": 1880,
+      "bytes": 4344,
       "seed": 463512987
     },
     {
@@ -13809,7 +13809,7 @@
       "key": "skill-animal_handling",
       "label": "Animal Handling",
       "src": "/assets/icons/glyph/skill-animal-handling.webp",
-      "bytes": 2524,
+      "bytes": 2772,
       "seed": 824908498
     },
     {
@@ -13818,7 +13818,7 @@
       "key": "skill-arcana",
       "label": "Arcana",
       "src": "/assets/icons/glyph/skill-arcana.webp",
-      "bytes": 4568,
+      "bytes": 5500,
       "seed": 1358814250
     },
     {
@@ -13827,7 +13827,7 @@
       "key": "skill-athletics",
       "label": "Athletics",
       "src": "/assets/icons/glyph/skill-athletics.webp",
-      "bytes": 2172,
+      "bytes": 3682,
       "seed": 1797770674
     },
     {
@@ -13836,7 +13836,7 @@
       "key": "skill-deception",
       "label": "Deception",
       "src": "/assets/icons/glyph/skill-deception.webp",
-      "bytes": 2210,
+      "bytes": 6534,
       "seed": 1808153632
     },
     {
@@ -13854,7 +13854,7 @@
       "key": "skill-insight",
       "label": "Insight",
       "src": "/assets/icons/glyph/skill-insight.webp",
-      "bytes": 1672,
+      "bytes": 3914,
       "seed": 1911915004
     },
     {
@@ -13863,7 +13863,7 @@
       "key": "skill-intimidation",
       "label": "Intimidation",
       "src": "/assets/icons/glyph/skill-intimidation.webp",
-      "bytes": 920,
+      "bytes": 3086,
       "seed": 465030044
     },
     {
@@ -13872,7 +13872,7 @@
       "key": "skill-investigation",
       "label": "Investigation",
       "src": "/assets/icons/glyph/skill-investigation.webp",
-      "bytes": 1964,
+      "bytes": 4530,
       "seed": 252917203
     },
     {
@@ -13881,7 +13881,7 @@
       "key": "skill-medicine",
       "label": "Medicine",
       "src": "/assets/icons/glyph/skill-medicine.webp",
-      "bytes": 1876,
+      "bytes": 4314,
       "seed": 1799297129
     },
     {
@@ -13899,7 +13899,7 @@
       "key": "skill-perception",
       "label": "Perception",
       "src": "/assets/icons/glyph/skill-perception.webp",
-      "bytes": 4140,
+      "bytes": 9700,
       "seed": 1181183283
     },
     {
@@ -13908,7 +13908,7 @@
       "key": "skill-performance",
       "label": "Performance",
       "src": "/assets/icons/glyph/skill-performance.webp",
-      "bytes": 2974,
+      "bytes": 4782,
       "seed": 2117184191
     },
     {
@@ -13917,7 +13917,7 @@
       "key": "skill-persuasion",
       "label": "Persuasion",
       "src": "/assets/icons/glyph/skill-persuasion.webp",
-      "bytes": 1702,
+      "bytes": 4300,
       "seed": 1013138686
     },
     {
@@ -13926,7 +13926,7 @@
       "key": "skill-religion",
       "label": "Religion",
       "src": "/assets/icons/glyph/skill-religion.webp",
-      "bytes": 2896,
+      "bytes": 5488,
       "seed": 1776098307
     },
     {
@@ -13935,7 +13935,7 @@
       "key": "skill-sleight_of_hand",
       "label": "Sleight of Hand",
       "src": "/assets/icons/glyph/skill-sleight-of-hand.webp",
-      "bytes": 1290,
+      "bytes": 4354,
       "seed": 309264815
     },
     {
@@ -13944,7 +13944,7 @@
       "key": "skill-stealth",
       "label": "Stealth",
       "src": "/assets/icons/glyph/skill-stealth.webp",
-      "bytes": 840,
+      "bytes": 4306,
       "seed": 658958727
     },
     {
@@ -13953,7 +13953,7 @@
       "key": "skill-survival",
       "label": "Survival",
       "src": "/assets/icons/glyph/skill-survival.webp",
-      "bytes": 2824,
+      "bytes": 6170,
       "seed": 742242382
     },
     {
@@ -13962,7 +13962,7 @@
       "key": "ability-str",
       "label": "Strength",
       "src": "/assets/icons/glyph/ability-str.webp",
-      "bytes": 1596,
+      "bytes": 4056,
       "seed": 1763015332
     },
     {
@@ -13989,7 +13989,7 @@
       "key": "ability-int",
       "label": "Intelligence",
       "src": "/assets/icons/glyph/ability-int.webp",
-      "bytes": 2702,
+      "bytes": 6340,
       "seed": 1959918027
     },
     {
@@ -13998,7 +13998,7 @@
       "key": "ability-wis",
       "label": "Wisdom",
       "src": "/assets/icons/glyph/ability-wis.webp",
-      "bytes": 3284,
+      "bytes": 6560,
       "seed": 376406750
     },
     {
@@ -14007,7 +14007,7 @@
       "key": "ability-cha",
       "label": "Charisma",
       "src": "/assets/icons/glyph/ability-cha.webp",
-      "bytes": 4862,
+      "bytes": 7902,
       "seed": 870039209
     },
     {
@@ -14061,7 +14061,7 @@
       "key": "coin-purse",
       "label": "Purse",
       "src": "/assets/icons/glyph/coin-purse.webp",
-      "bytes": 2568,
+      "bytes": 4730,
       "seed": 355961764
     },
     {
@@ -14133,7 +14133,7 @@
       "key": "rest-short",
       "label": "Short rest",
       "src": "/assets/icons/glyph/rest-short.webp",
-      "bytes": 2392,
+      "bytes": 5228,
       "seed": 2144573023
     },
     {
@@ -14142,7 +14142,7 @@
       "key": "rest-long",
       "label": "Long rest",
       "src": "/assets/icons/glyph/rest-long.webp",
-      "bytes": 2140,
+      "bytes": 3610,
       "seed": 172918336
     },
     {
@@ -14151,7 +14151,7 @@
       "key": "rest-exhaustion",
       "label": "Exhaustion",
       "src": "/assets/icons/glyph/rest-exhaustion.webp",
-      "bytes": 1578,
+      "bytes": 3812,
       "seed": 2125853026
     },
     {
@@ -14169,7 +14169,7 @@
       "key": "rest-death-save",
       "label": "Death save",
       "src": "/assets/icons/glyph/rest-death-save.webp",
-      "bytes": 2638,
+      "bytes": 2748,
       "seed": 1054511786
     },
     {
@@ -14187,7 +14187,7 @@
       "key": "rest-hp",
       "label": "Hit points",
       "src": "/assets/icons/glyph/rest-hp.webp",
-      "bytes": 1702,
+      "bytes": 3244,
       "seed": 475743601
     },
     {
@@ -14205,7 +14205,7 @@
       "key": "rest-ac",
       "label": "Armour class",
       "src": "/assets/icons/glyph/rest-ac.webp",
-      "bytes": 2396,
+      "bytes": 4218,
       "seed": 423880553
     },
     {
@@ -14214,7 +14214,7 @@
       "key": "rest-speed",
       "label": "Speed",
       "src": "/assets/icons/glyph/rest-speed.webp",
-      "bytes": 3426,
+      "bytes": 5040,
       "seed": 706618829
     },
     {
@@ -14223,7 +14223,7 @@
       "key": "rest-initiative",
       "label": "Initiative",
       "src": "/assets/icons/glyph/rest-initiative.webp",
-      "bytes": 1376,
+      "bytes": 2146,
       "seed": 692588835
     },
     {
@@ -14250,7 +14250,7 @@
       "key": "rest-concentration-break",
       "label": "Concentration broken",
       "src": "/assets/icons/glyph/rest-concentration-break.webp",
-      "bytes": 4780,
+      "bytes": 8914,
       "seed": 17766553
     },
     {
@@ -14259,7 +14259,7 @@
       "key": "rest-proficiency",
       "label": "Proficiency",
       "src": "/assets/icons/glyph/rest-proficiency.webp",
-      "bytes": 2610,
+      "bytes": 4508,
       "seed": 445939179
     },
     {
@@ -14295,7 +14295,7 @@
       "key": "sky-fog",
       "label": "Fog",
       "src": "/assets/icons/glyph/sky-fog.webp",
-      "bytes": 2254,
+      "bytes": 2550,
       "seed": 752183720
     },
     {
@@ -14304,7 +14304,7 @@
       "key": "sky-rain",
       "label": "Rain",
       "src": "/assets/icons/glyph/sky-rain.webp",
-      "bytes": 3526,
+      "bytes": 7184,
       "seed": 2054756567
     },
     {
@@ -14313,7 +14313,7 @@
       "key": "sky-storm",
       "label": "Storm",
       "src": "/assets/icons/glyph/sky-storm.webp",
-      "bytes": 2448,
+      "bytes": 6614,
       "seed": 329500194
     },
     {
@@ -14331,7 +14331,7 @@
       "key": "sky-wind",
       "label": "Wind",
       "src": "/assets/icons/glyph/sky-wind.webp",
-      "bytes": 3514,
+      "bytes": 7662,
       "seed": 1910106246
     },
     {
@@ -14358,7 +14358,7 @@
       "key": "daypart-night",
       "label": "Night",
       "src": "/assets/icons/glyph/daypart-night.webp",
-      "bytes": 2078,
+      "bytes": 6644,
       "seed": 270930653
     },
     {
@@ -14403,7 +14403,7 @@
       "key": "daypart-evening",
       "label": "Evening",
       "src": "/assets/icons/glyph/daypart-evening.webp",
-      "bytes": 904,
+      "bytes": 3632,
       "seed": 1630396379
     },
     {
@@ -14439,7 +14439,7 @@
       "key": "climate-tropical",
       "label": "Tropical",
       "src": "/assets/icons/glyph/climate-tropical.webp",
-      "bytes": 5940,
+      "bytes": 8342,
       "seed": 200328874
     },
     {
@@ -14457,7 +14457,7 @@
       "key": "mount-riding-horse",
       "label": "Riding horse",
       "src": "/assets/icons/glyph/mount-riding-horse.webp",
-      "bytes": 2714,
+      "bytes": 6984,
       "seed": 1769314301
     },
     {
@@ -14466,7 +14466,7 @@
       "key": "mount-warhorse",
       "label": "Warhorse",
       "src": "/assets/icons/glyph/mount-warhorse.webp",
-      "bytes": 4452,
+      "bytes": 7282,
       "seed": 901603232
     },
     {
@@ -14475,7 +14475,7 @@
       "key": "mount-pony",
       "label": "Pony",
       "src": "/assets/icons/glyph/mount-pony.webp",
-      "bytes": 3216,
+      "bytes": 6492,
       "seed": 1706526696
     },
     {
@@ -14484,7 +14484,7 @@
       "key": "mount-draft-horse",
       "label": "Draft horse",
       "src": "/assets/icons/glyph/mount-draft-horse.webp",
-      "bytes": 1410,
+      "bytes": 4598,
       "seed": 1043142816
     },
     {
@@ -14493,7 +14493,7 @@
       "key": "mount-camel",
       "label": "Camel",
       "src": "/assets/icons/glyph/mount-camel.webp",
-      "bytes": 2018,
+      "bytes": 3728,
       "seed": 852402223
     },
     {
@@ -14502,7 +14502,7 @@
       "key": "mount-mastiff",
       "label": "Mastiff",
       "src": "/assets/icons/glyph/mount-mastiff.webp",
-      "bytes": 3292,
+      "bytes": 7502,
       "seed": 1927389177
     },
     {
@@ -14511,7 +14511,7 @@
       "key": "mount-elk",
       "label": "Elk",
       "src": "/assets/icons/glyph/mount-elk.webp",
-      "bytes": 2398,
+      "bytes": 5000,
       "seed": 418657838
     },
     {
@@ -14520,7 +14520,7 @@
       "key": "mount-griffon",
       "label": "Griffon",
       "src": "/assets/icons/glyph/mount-griffon.webp",
-      "bytes": 4452,
+      "bytes": 7468,
       "seed": 78764241
     },
     {
@@ -14538,7 +14538,7 @@
       "key": "mount-boat",
       "label": "Boat",
       "src": "/assets/icons/glyph/mount-boat.webp",
-      "bytes": 1440,
+      "bytes": 3448,
       "seed": 467401287
     },
     {
@@ -14547,7 +14547,7 @@
       "key": "sense-darkvision",
       "label": "Darkvision",
       "src": "/assets/icons/glyph/sense-darkvision.webp",
-      "bytes": 1176,
+      "bytes": 3758,
       "seed": 1293390909
     },
     {
@@ -14556,7 +14556,7 @@
       "key": "sense-blindsight",
       "label": "Blindsight",
       "src": "/assets/icons/glyph/sense-blindsight.webp",
-      "bytes": 2510,
+      "bytes": 6808,
       "seed": 1984395345
     },
     {
@@ -14565,7 +14565,7 @@
       "key": "sense-tremorsense",
       "label": "Tremorsense",
       "src": "/assets/icons/glyph/sense-tremorsense.webp",
-      "bytes": 2164,
+      "bytes": 4054,
       "seed": 1032694695
     },
     {
@@ -14583,7 +14583,7 @@
       "key": "sense-passive-perception",
       "label": "Passive perception",
       "src": "/assets/icons/glyph/sense-passive-perception.webp",
-      "bytes": 1402,
+      "bytes": 5854,
       "seed": 288659418
     },
     {
@@ -14592,7 +14592,7 @@
       "key": "pace-slow",
       "label": "Slow pace",
       "src": "/assets/icons/glyph/pace-slow.webp",
-      "bytes": 2294,
+      "bytes": 5048,
       "seed": 1826421144
     },
     {
@@ -14601,7 +14601,7 @@
       "key": "pace-normal",
       "label": "Normal pace",
       "src": "/assets/icons/glyph/pace-normal.webp",
-      "bytes": 1986,
+      "bytes": 5156,
       "seed": 33573725
     },
     {
@@ -14655,7 +14655,7 @@
       "key": "attitude-hostile",
       "label": "Hostile",
       "src": "/assets/icons/glyph/attitude-hostile.webp",
-      "bytes": 2952,
+      "bytes": 3898,
       "seed": 1430357794
     },
     {
@@ -14664,7 +14664,7 @@
       "key": "attitude-wary",
       "label": "Wary",
       "src": "/assets/icons/glyph/attitude-wary.webp",
-      "bytes": 1626,
+      "bytes": 4866,
       "seed": 266887497
     },
     {
@@ -14673,7 +14673,7 @@
       "key": "attitude-neutral",
       "label": "Neutral",
       "src": "/assets/icons/glyph/attitude-neutral.webp",
-      "bytes": 3408,
+      "bytes": 5538,
       "seed": 1094547412
     },
     {
@@ -14682,7 +14682,7 @@
       "key": "attitude-friendly",
       "label": "Friendly",
       "src": "/assets/icons/glyph/attitude-friendly.webp",
-      "bytes": 2736,
+      "bytes": 5352,
       "seed": 773372067
     },
     {
@@ -14691,7 +14691,7 @@
       "key": "attitude-allied",
       "label": "Allied",
       "src": "/assets/icons/glyph/attitude-allied.webp",
-      "bytes": 1976,
+      "bytes": 5634,
       "seed": 1013174131
     },
     {
@@ -14808,7 +14808,7 @@
       "key": "tab-context",
       "label": "Context",
       "src": "/assets/icons/glyph/tab-context.webp",
-      "bytes": 3412,
+      "bytes": 4844,
       "seed": 328715370
     },
     {
@@ -14826,7 +14826,7 @@
       "key": "tab-bonds",
       "label": "Bonds",
       "src": "/assets/icons/glyph/tab-bonds.webp",
-      "bytes": 3532,
+      "bytes": 5434,
       "seed": 1101667993
     },
     {
@@ -14952,7 +14952,7 @@
       "key": "tab-dice",
       "label": "Dice",
       "src": "/assets/icons/glyph/tab-dice.webp",
-      "bytes": 3716,
+      "bytes": 5324,
       "seed": 1391793301
     },
     {
@@ -14961,7 +14961,7 @@
       "key": "tab-admin",
       "label": "Admin",
       "src": "/assets/icons/glyph/tab-admin.webp",
-      "bytes": 3190,
+      "bytes": 4336,
       "seed": 1447658397
     },
     {
@@ -15024,7 +15024,7 @@
       "key": "system-factions",
       "label": "Factions",
       "src": "/assets/icons/glyph/system-factions.webp",
-      "bytes": 3094,
+      "bytes": 4326,
       "seed": 1296447637
     },
     {
@@ -15069,7 +15069,7 @@
       "key": "system-rules",
       "label": "Rules",
       "src": "/assets/icons/glyph/system-rules.webp",
-      "bytes": 2554,
+      "bytes": 3584,
       "seed": 1198824324
     },
     {
@@ -15096,7 +15096,7 @@
       "key": "system-rulesets",
       "label": "Rulesets",
       "src": "/assets/icons/glyph/system-rulesets.webp",
-      "bytes": 3932,
+      "bytes": 5002,
       "seed": 77604148
     },
     {
@@ -15105,7 +15105,7 @@
       "key": "system-world",
       "label": "WorldForge",
       "src": "/assets/icons/glyph/system-world.webp",
-      "bytes": 3320,
+      "bytes": 4650,
       "seed": 2045905513
     },
     {
@@ -15114,7 +15114,7 @@
       "key": "ui-delete",
       "label": "Delete",
       "src": "/assets/icons/glyph/ui-delete.webp",
-      "bytes": 3398,
+      "bytes": 4022,
       "seed": 1597696507
     },
     {
@@ -15159,7 +15159,7 @@
       "key": "ui-pin",
       "label": "Pin",
       "src": "/assets/icons/glyph/ui-pin.webp",
-      "bytes": 2444,
+      "bytes": 3776,
       "seed": 1726060132
     },
     {
@@ -15258,7 +15258,7 @@
       "key": "ui-solo",
       "label": "Solo",
       "src": "/assets/icons/glyph/ui-solo.webp",
-      "bytes": 3516,
+      "bytes": 5524,
       "seed": 611425082
     },
     {
@@ -15285,7 +15285,7 @@
       "key": "ui-key",
       "label": "Key",
       "src": "/assets/icons/glyph/ui-key.webp",
-      "bytes": 3124,
+      "bytes": 4152,
       "seed": 489316348
     },
     {
@@ -15330,7 +15330,7 @@
       "key": "ui-speech",
       "label": "Speech",
       "src": "/assets/icons/glyph/ui-speech.webp",
-      "bytes": 3178,
+      "bytes": 5456,
       "seed": 1643093096
     },
     {
@@ -15393,7 +15393,7 @@
       "key": "cue-dungeon",
       "label": "Dungeon",
       "src": "/assets/icons/glyph/cue-dungeon.webp",
-      "bytes": 1466,
+      "bytes": 3736,
       "seed": 898990065
     },
     {
@@ -15402,7 +15402,7 @@
       "key": "cue-cave",
       "label": "Cave",
       "src": "/assets/icons/glyph/cue-cave.webp",
-      "bytes": 3396,
+      "bytes": 6828,
       "seed": 1402075295
     },
     {
@@ -15411,7 +15411,7 @@
       "key": "cue-crypt",
       "label": "Crypt",
       "src": "/assets/icons/glyph/cue-crypt.webp",
-      "bytes": 2136,
+      "bytes": 5460,
       "seed": 799181050
     },
     {
@@ -15420,7 +15420,7 @@
       "key": "cue-sewer",
       "label": "Sewer",
       "src": "/assets/icons/glyph/cue-sewer.webp",
-      "bytes": 2668,
+      "bytes": 5030,
       "seed": 1026468085
     },
     {
@@ -15429,7 +15429,7 @@
       "key": "cue-mine",
       "label": "Mine",
       "src": "/assets/icons/glyph/cue-mine.webp",
-      "bytes": 4690,
+      "bytes": 2988,
       "seed": 1044859913
     },
     {
@@ -15447,7 +15447,7 @@
       "key": "cue-temple",
       "label": "Temple",
       "src": "/assets/icons/glyph/cue-temple.webp",
-      "bytes": 1842,
+      "bytes": 4096,
       "seed": 484990748
     },
     {
@@ -15456,7 +15456,7 @@
       "key": "cue-forest",
       "label": "Forest",
       "src": "/assets/icons/glyph/cue-forest.webp",
-      "bytes": 4220,
+      "bytes": 3398,
       "seed": 1606150892
     },
     {
@@ -15465,7 +15465,7 @@
       "key": "cue-deep-forest",
       "label": "Night forest",
       "src": "/assets/icons/glyph/cue-deep-forest.webp",
-      "bytes": 5766,
+      "bytes": 10090,
       "seed": 1494820003
     },
     {
@@ -15474,7 +15474,7 @@
       "key": "cue-jungle",
       "label": "Jungle",
       "src": "/assets/icons/glyph/cue-jungle.webp",
-      "bytes": 3598,
+      "bytes": 9908,
       "seed": 2062268951
     },
     {
@@ -15483,7 +15483,7 @@
       "key": "cue-swamp",
       "label": "Swamp",
       "src": "/assets/icons/glyph/cue-swamp.webp",
-      "bytes": 4102,
+      "bytes": 8614,
       "seed": 1659487115
     },
     {
@@ -15501,7 +15501,7 @@
       "key": "cue-mountain",
       "label": "Mountains",
       "src": "/assets/icons/glyph/cue-mountain.webp",
-      "bytes": 1574,
+      "bytes": 3212,
       "seed": 1759851450
     },
     {
@@ -15519,7 +15519,7 @@
       "key": "cue-plains",
       "label": "Open country",
       "src": "/assets/icons/glyph/cue-plains.webp",
-      "bytes": 2220,
+      "bytes": 2544,
       "seed": 1637649376
     },
     {
@@ -15546,7 +15546,7 @@
       "key": "cue-coast",
       "label": "Coast",
       "src": "/assets/icons/glyph/cue-coast.webp",
-      "bytes": 1848,
+      "bytes": 4824,
       "seed": 2109498785
     },
     {
@@ -15564,7 +15564,7 @@
       "key": "cue-underwater",
       "label": "Underwater",
       "src": "/assets/icons/glyph/cue-underwater.webp",
-      "bytes": 1966,
+      "bytes": 4722,
       "seed": 966354148
     },
     {
@@ -15591,7 +15591,7 @@
       "key": "cue-market",
       "label": "Market",
       "src": "/assets/icons/glyph/cue-market.webp",
-      "bytes": 2394,
+      "bytes": 6628,
       "seed": 621110538
     },
     {
@@ -15600,7 +15600,7 @@
       "key": "cue-crowd",
       "label": "Crowd",
       "src": "/assets/icons/glyph/cue-crowd.webp",
-      "bytes": 3430,
+      "bytes": 4852,
       "seed": 1677509096
     },
     {
@@ -15609,7 +15609,7 @@
       "key": "cue-tavern",
       "label": "Tavern",
       "src": "/assets/icons/glyph/cue-tavern.webp",
-      "bytes": 2662,
+      "bytes": 5212,
       "seed": 759683900
     },
     {
@@ -15618,7 +15618,7 @@
       "key": "cue-camp",
       "label": "Camp",
       "src": "/assets/icons/glyph/cue-camp.webp",
-      "bytes": 1546,
+      "bytes": 4972,
       "seed": 1624568579
     },
     {
@@ -15627,7 +15627,7 @@
       "key": "cue-keep",
       "label": "Great hall",
       "src": "/assets/icons/glyph/cue-keep.webp",
-      "bytes": 2164,
+      "bytes": 4020,
       "seed": 1112099224
     },
     {
@@ -15645,7 +15645,7 @@
       "key": "cue-forge",
       "label": "Forge",
       "src": "/assets/icons/glyph/cue-forge.webp",
-      "bytes": 1864,
+      "bytes": 4866,
       "seed": 224784357
     },
     {
@@ -15654,7 +15654,7 @@
       "key": "cue-graveyard",
       "label": "Graveyard",
       "src": "/assets/icons/glyph/cue-graveyard.webp",
-      "bytes": 4124,
+      "bytes": 4820,
       "seed": 1891229955
     },
     {
@@ -15672,7 +15672,7 @@
       "key": "cue-wind",
       "label": "Bare wind",
       "src": "/assets/icons/glyph/cue-wind.webp",
-      "bytes": 1908,
+      "bytes": 5056,
       "seed": 377588625
     },
     {
@@ -15690,7 +15690,7 @@
       "key": "cue-storm",
       "label": "Storm",
       "src": "/assets/icons/glyph/cue-storm.webp",
-      "bytes": 5316,
+      "bytes": 7054,
       "seed": 964606907
     },
     {
@@ -15699,7 +15699,7 @@
       "key": "cue-night",
       "label": "Night",
       "src": "/assets/icons/glyph/cue-night.webp",
-      "bytes": 1758,
+      "bytes": 4646,
       "seed": 951212756
     },
     {
@@ -15717,7 +15717,7 @@
       "key": "cue-wonder",
       "label": "Wonder",
       "src": "/assets/icons/glyph/cue-wonder.webp",
-      "bytes": 3936,
+      "bytes": 6604,
       "seed": 1258133214
     },
     {
@@ -15771,7 +15771,7 @@
       "key": "cue-chase",
       "label": "Chase",
       "src": "/assets/icons/glyph/cue-chase.webp",
-      "bytes": 2692,
+      "bytes": 4436,
       "seed": 1792054372
     },
     {
@@ -15780,7 +15780,7 @@
       "key": "cue-triumph",
       "label": "Triumph",
       "src": "/assets/icons/glyph/cue-triumph.webp",
-      "bytes": 1632,
+      "bytes": 3970,
       "seed": 323796325
     },
     {
@@ -15789,7 +15789,7 @@
       "key": "cue-sorrow",
       "label": "Sorrow",
       "src": "/assets/icons/glyph/cue-sorrow.webp",
-      "bytes": 2708,
+      "bytes": 3222,
       "seed": 418065742
     },
     {
@@ -15798,7 +15798,7 @@
       "key": "cue-travel",
       "label": "On the road",
       "src": "/assets/icons/glyph/cue-travel.webp",
-      "bytes": 1304,
+      "bytes": 3460,
       "seed": 1490663479
     },
     {
@@ -15807,7 +15807,7 @@
       "key": "cue-festive",
       "label": "Festival",
       "src": "/assets/icons/glyph/cue-festive.webp",
-      "bytes": 2166,
+      "bytes": 5624,
       "seed": 1419701587
     },
     {
@@ -15816,7 +15816,7 @@
       "key": "cue-thunder",
       "label": "Thunderclap",
       "src": "/assets/icons/glyph/cue-thunder.webp",
-      "bytes": 1924,
+      "bytes": 5934,
       "seed": 434523272
     },
     {
@@ -15825,7 +15825,7 @@
       "key": "cue-door-slam",
       "label": "Door slams",
       "src": "/assets/icons/glyph/cue-door-slam.webp",
-      "bytes": 1622,
+      "bytes": 3502,
       "seed": 1963878392
     },
     {
@@ -15843,7 +15843,7 @@
       "key": "cue-roar",
       "label": "Monster roar",
       "src": "/assets/icons/glyph/cue-roar.webp",
-      "bytes": 1580,
+      "bytes": 5484,
       "seed": 1702728035
     },
     {
@@ -15861,7 +15861,7 @@
       "key": "cue-horn",
       "label": "War horn",
       "src": "/assets/icons/glyph/cue-horn.webp",
-      "bytes": 1406,
+      "bytes": 3936,
       "seed": 358481688
     },
     {
@@ -15870,7 +15870,7 @@
       "key": "cue-bell",
       "label": "Bell",
       "src": "/assets/icons/glyph/cue-bell.webp",
-      "bytes": 1404,
+      "bytes": 5810,
       "seed": 803671039
     },
     {
@@ -15888,7 +15888,7 @@
       "key": "cue-scream",
       "label": "Scream",
       "src": "/assets/icons/glyph/cue-scream.webp",
-      "bytes": 1030,
+      "bytes": 3852,
       "seed": 1500551471
     },
     {
@@ -15908,7 +15908,7 @@
       "key": "cue-sword-clash",
       "label": "Steel on steel",
       "src": "/assets/icons/glyph/cue-sword-clash.webp",
-      "bytes": 2880,
+      "bytes": 4960,
       "seed": 1553667756
     },
     {
@@ -15935,7 +15935,7 @@
       "key": "cue-crow",
       "label": "Crows",
       "src": "/assets/icons/glyph/cue-crow.webp",
-      "bytes": 2658,
+      "bytes": 5058,
       "seed": 693027513
     },
     {
@@ -15944,7 +15944,7 @@
       "key": "cue-heartbeat",
       "label": "Heartbeat",
       "src": "/assets/icons/glyph/cue-heartbeat.webp",
-      "bytes": 1532,
+      "bytes": 3216,
       "seed": 2013849694
     },
     {
@@ -15953,7 +15953,7 @@
       "key": "cue-chain",
       "label": "Chains",
       "src": "/assets/icons/glyph/cue-chain.webp",
-      "bytes": 1656,
+      "bytes": 3752,
       "seed": 1706592159
     },
     {
@@ -15962,7 +15962,7 @@
       "key": "cue-splash",
       "label": "Splash",
       "src": "/assets/icons/glyph/cue-splash.webp",
-      "bytes": 2984,
+      "bytes": 5960,
       "seed": 1728824473
     },
     {
@@ -15971,7 +15971,7 @@
       "key": "cue-hit-melee",
       "label": "Blade lands",
       "src": "/assets/icons/glyph/cue-hit-melee.webp",
-      "bytes": 2542,
+      "bytes": 5832,
       "seed": 1305171507
     },
     {
@@ -15980,7 +15980,7 @@
       "key": "cue-hit-ranged",
       "label": "Arrow strikes",
       "src": "/assets/icons/glyph/cue-hit-ranged.webp",
-      "bytes": 1736,
+      "bytes": 5894,
       "seed": 2044557433
     },
     {
@@ -15998,7 +15998,7 @@
       "key": "cue-swing-miss",
       "label": "Swing and a miss",
       "src": "/assets/icons/glyph/cue-swing-miss.webp",
-      "bytes": 3098,
+      "bytes": 4920,
       "seed": 1782634232
     },
     {
@@ -16007,7 +16007,7 @@
       "key": "cue-spell-fire",
       "label": "Fire spell",
       "src": "/assets/icons/glyph/cue-spell-fire.webp",
-      "bytes": 1284,
+      "bytes": 4278,
       "seed": 986178735
     },
     {
@@ -16025,7 +16025,7 @@
       "key": "cue-spell-thunder",
       "label": "Lightning spell",
       "src": "/assets/icons/glyph/cue-spell-thunder.webp",
-      "bytes": 3760,
+      "bytes": 7268,
       "seed": 1768322100
     },
     {
@@ -16034,7 +16034,7 @@
       "key": "cue-spell-radiant",
       "label": "Radiant spell",
       "src": "/assets/icons/glyph/cue-spell-radiant.webp",
-      "bytes": 4756,
+      "bytes": 8692,
       "seed": 570265678
     },
     {
@@ -16043,7 +16043,7 @@
       "key": "cue-spell-dark",
       "label": "Dark spell",
       "src": "/assets/icons/glyph/cue-spell-dark.webp",
-      "bytes": 2630,
+      "bytes": 4636,
       "seed": 698586948
     },
     {
@@ -16061,7 +16061,7 @@
       "key": "cue-death",
       "label": "A death",
       "src": "/assets/icons/glyph/cue-death.webp",
-      "bytes": 2480,
+      "bytes": 4254,
       "seed": 299754801
     },
     {
@@ -16070,7 +16070,7 @@
       "key": "cue-door-locked",
       "label": "Locked door",
       "src": "/assets/icons/glyph/cue-door-locked.webp",
-      "bytes": 1190,
+      "bytes": 3482,
       "seed": 2124177095
     },
     {
@@ -16079,7 +16079,7 @@
       "key": "cue-door-secret",
       "label": "Secret door",
       "src": "/assets/icons/glyph/cue-door-secret.webp",
-      "bytes": 1420,
+      "bytes": 3152,
       "seed": 1155340589
     },
     {
@@ -16088,7 +16088,7 @@
       "key": "cue-thud",
       "label": "Thud",
       "src": "/assets/icons/glyph/cue-thud.webp",
-      "bytes": 2816,
+      "bytes": 7258,
       "seed": 554016361
     },
     {

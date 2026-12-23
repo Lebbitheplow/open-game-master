@@ -11,7 +11,7 @@ export const storyboardBeatBodySchema = z.object({
   title: z.string().optional(),
   body: z.string().optional(),
   links: z
-    .object({ npcId: linkId, mapId: linkId, encounterId: linkId, locationId: linkId })
+    .object({ npcId: linkId, mapId: linkId, encounterId: linkId, locationId: linkId, secretId: linkId })
     .optional(),
   edges: z.array(z.string()).optional(),
   routes: z

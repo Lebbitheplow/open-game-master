@@ -381,6 +381,12 @@ export function handleCastBuff(
       }
     }
     if (!targetSheets.length && !targetRows.length) {
+      // Everyone named is dead: the spell used to land on its caster instead,
+      // slot and all.
+      const dead = sheetRefs.flatMap((ref) => resolveSheetRef(ref, sheets, sheetsById)?.name ?? []);
+      if (dead.length) {
+        return { error: `${[...new Set(dead)].join(" and ")} ${new Set(dead).size === 1 ? "is" : "are"} DEAD, and ${resolvedMech.name} does nothing for the dead. Nothing was spent.`, refused: "rules" };
+      }
       targetSheets.push(sheet);
     }
   }

@@ -1,4 +1,5 @@
 import { getDatabase, parseJson } from "@/lib/db/core";
+import { secretsIn } from "@/lib/db/card-secrets";
 import { copyPrivateSource } from "@/lib/db/private-sources";
 import { byName, textKey } from "@/lib/language/text-logic";
 import { resolveMonster } from "@/lib/bestiary";
@@ -525,6 +526,10 @@ export function runContentImport(input: {
       (shared ? shared.resolve(kind, id) ?? copyOneRow(shared, kind, id, takenFor(kind)) : null),
     compiled: (kind, cardId) => (again === "skip" ? earlier.get(`${kind}:${cardId}`) ?? null : null),
     record: (kind, rowId, cardId) => recordOrigin(campaignId, kind, rowId, sourceId, cardId),
+    secretHere: (id) =>
+      (selected.has("world") && secretsIn(sourceId).has(id)) ||
+      arrivedSecrets(sourceId, campaignId).has(id) ||
+      (common !== null && arrivedSecrets(common.id, campaignId).has(id)),
   };
   let fights: ReturnType<typeof writeStoryboardRows>["fights"] = new Map();
 
@@ -687,7 +692,7 @@ export function runContentImport(input: {
     sourceId,
     campaignId,
     storyboard: Boolean(storyboard),
-    secrets: travelled ? arrivedSecrets(sourceId, campaignId) : undefined,
+    world: travelled,
     resolve: (kind, id) => main.resolve(kind, id) ?? shared?.resolve(kind, id) ?? null,
   });
   const unresolved = unresolvedMonsters(campaignId);

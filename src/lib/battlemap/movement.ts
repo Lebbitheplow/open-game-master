@@ -3,8 +3,8 @@ import {
   blocksMoveFor,
   crawlExtra,
   isDrop,
-  moveCost,
   passableOf,
+  stepCost,
   tileAt,
   tileIndex,
   type MoveTraits,
@@ -121,7 +121,7 @@ function spaceStepCost(terrain: string, width: number, height: number, at: XY, f
   const idx = tileIndex(width, at.x, at.y);
   const step = zoneStepOf(traits);
   if (footprint === 1) {
-    return step(fromIdx, idx, moveCost(tileAt(terrain, width, at.x, at.y), traits));
+    return step(fromIdx, idx, stepCost(terrain[fromIdx] ?? null, tileAt(terrain, width, at.x, at.y), traits));
   }
   let cost = 1;
   for (const tile of footprintTiles(at, footprint)) {
@@ -129,7 +129,8 @@ function spaceStepCost(terrain: string, width: number, height: number, at: XY, f
       continue;
     }
     const here = tileIndex(width, tile.x, tile.y);
-    cost = Math.max(cost, step(fromIdx < 0 ? -1 : fromIdx + (here - idx), here, moveCost(tileAt(terrain, width, tile.x, tile.y), traits)));
+    const under = fromIdx < 0 ? -1 : fromIdx + (here - idx);
+    cost = Math.max(cost, step(under, here, stepCost(terrain[under] ?? null, tileAt(terrain, width, tile.x, tile.y), traits)));
   }
   return cost;
 }

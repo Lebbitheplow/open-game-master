@@ -144,7 +144,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { campaign_id: "the new workshop", updated_at: "now" },
   },
   prepared_maps: {
-    carried: ["name", "notes", "tags_json", "width", "height", "terrain", "ambient", "theme", "lights_json", "seed", "backdrop_path", "backdrop_transform_json", "outdoors", "drop_feet", "drawings_json", "skin_json", "labels_json", "props_json", "doors_json", "zones_json", "overlay_path", "ambience_json", "addon_view_json"],
+    carried: ["name", "notes", "tags_json", "width", "height", "terrain", "ambient", "theme", "lights_json", "seed", "backdrop_path", "backdrop_transform_json", "outdoors", "drop_feet", "moving_parts_json", "drawings_json", "skin_json", "labels_json", "props_json", "doors_json", "zones_json", "overlay_path", "ambience_json", "addon_view_json"],
     left: { ...IDENTITY },
   },
   encounter_templates: {
@@ -208,7 +208,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     },
   },
   factions: {
-    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json"],
+    carried: ["name", "blurb", "goal", "attitude_to_party", "power", "tags_json", "portrait_path", "realm_ids_json", "kind", "ranks_json", "values_json", "hidden"],
     left: { ...IDENTITY },
   },
   campaign_themes: {
@@ -355,7 +355,7 @@ export function exportWorkshopBundle(
     workshopId,
   );
   const factionRows = allRows(
-    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json FROM factions WHERE campaign_id = ?`,
+    `SELECT id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json, hidden FROM factions WHERE campaign_id = ?`,
     workshopId,
   ).sort(rowsByName);
   const ownIds = (rows: Array<Row & { home?: string }>) => rows.map((row) => (row.home === undefined || row.home === workshopId ? str(row.id) : ""));
@@ -489,6 +489,7 @@ export function exportWorkshopBundle(
       kind: normalizeFactionKind(row.kind),
       ranks: normalizeRanks(parseJson<unknown>(str(row.ranks_json, "[]"), [])),
       values: normalizeValues(parseJson<unknown>(str(row.values_json, "{}"), {})),
+      hidden: Boolean(row.hidden),
     })),
     encounters: encounterRows.map((row) => {
       const map = parseJson<Record<string, unknown>>(str(row.map_json, "{}"), {});
@@ -549,6 +550,8 @@ export function exportWorkshopBundle(
         outdoors: row.outdoors === null || row.outdoors === undefined ? null : Number(row.outdoors) === 1,
         // How deep its chasm is; null is the default (drop-logic.ts).
         dropFeet: row.drop_feet === null || row.drop_feet === undefined ? null : Number(row.drop_feet),
+        // What moves on it (moving-parts.ts); a way to another map also names it.
+        movingParts: parseJson<unknown[]>(str(row.moving_parts_json, "[]"), []),
         // A pin opens the row at its place in this bundle (workshop-bundle-refs.ts).
         labels: portableLabels(mapLabels[mapIndexAt], { lore: indexOf(loreRows), npc: npcIndex, table: indexOf(tableRows) }),
         props: parseJson<unknown[]>(str(row.props_json, "[]"), []),
@@ -678,9 +681,10 @@ export function exportWorkshopBundle(
       routes: Object.entries(routes)
         .map(([to, route]) => ({ to: indexById.get(to) ?? -1, kind: route.kind, label: route.label }))
         .filter((route) => route.to >= 0),
-      links: Object.fromEntries(
-        Object.entries(picks).filter(([, index]) => typeof index === "number"),
-      ) as WorkshopBundle["storyboard"][number]["links"],
+      links: {
+        ...Object.fromEntries(Object.entries(picks).filter(([, index]) => typeof index === "number")),
+        ...(typeof links.secretId === "string" ? { secret: links.secretId } : {}),
+      } as WorkshopBundle["storyboard"][number]["links"],
       x: Number(row.x) || 0,
       y: Number(row.y) || 0,
       ref: refFor(workshopId, "beats", str(row.id)),
@@ -688,10 +692,13 @@ export function exportWorkshopBundle(
   });
   // The clues and clocks after the board, since they point into it.
   const factionIndex = indexOf(factionRows);
+  // A clue on a secret a card uses names both: the card is what a server
+  // from before the link finds it by.
+  const cardOfSecret = new Map(bundle.storyboard.flatMap((beat, index): Array<[string, number]> => (beat.links.secret ? [[beat.links.secret, index]] : [])));
   Object.assign(
     bundle,
     storyForBundle(workshopId, {
-      beat: (id) => indexById.get(id) ?? null,
+      beat: (id) => indexById.get(id) ?? cardOfSecret.get(id) ?? null,
       npc: (id) => at(npcIndex, id),
       location: (id) => at(locationIndex, id),
       faction: (id) => at(factionIndex, id),

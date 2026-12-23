@@ -120,7 +120,9 @@ function pastEveryReach(map: { width: number; height: number }, from: { x: numbe
   return { x: from.x, y: from.y - (map.width + map.height) };
 }
 
-function handleEnemyFlees(
+// Exported for the turn the engine plays for a creature whose nerve broke
+// (morale-turn.ts): it leaves through this door, as the GM's call does.
+export function handleEnemyFlees(
   campaign: Campaign,
   turn: DmTurn,
   rawArguments: string,

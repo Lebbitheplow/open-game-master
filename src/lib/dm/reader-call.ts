@@ -15,6 +15,33 @@ import type { StorySettings } from "@/lib/types";
 // a reply that holds a JSON object is an answer.
 const holdsJsonObject = (text: string) => replyJsonObject(stripReasoningArtifacts(text)) !== null;
 
+// The claims reader's instructions as each campaign's last read sent them.
+// They come in several lengths, by what the passage could hold (claims-logic.ts
+// readerSystem), and a local server keeps a prompt it has read by its opening
+// words: the item read (item-claims.ts), which rides them, opens with these
+// rather than the shortest, or each of the two reads threw the other's away
+// and both were read whole on every turn (14 seconds of a 24-second turn on a
+// BC-250, 2026-12-22). Only a matter of speed: with none known, a read opens
+// with the shortest.
+const OPENINGS_KEPT = 64;
+
+declare global {
+  var __odmReaderOpenings: Map<string, string> | undefined;
+}
+
+export function noteReaderOpening(campaignId: string, system: string): void {
+  const kept = (globalThis.__odmReaderOpenings ??= new Map());
+  kept.delete(campaignId);
+  kept.set(campaignId, system);
+  if (kept.size > OPENINGS_KEPT) {
+    kept.delete(kept.keys().next().value as string);
+  }
+}
+
+export function lastReaderOpening(campaignId: string): string | null {
+  return globalThis.__odmReaderOpenings?.get(campaignId) ?? null;
+}
+
 // The reader's reply as text, or null when the call failed. `readable` says
 // whether a text holds the reader's answer; the reply returned is the text
 // that does, or the reply as it came when none did, which the reader then

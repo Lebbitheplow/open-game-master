@@ -90,6 +90,23 @@ try {
     assert.deepEqual(transcript().map((message) => message.id), before);
   });
 
+  await test("a line written in another language comes back in it to its author, and in the table's to anyone else", async () => {
+    const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
+    const { allocateSeq } = await import("../src/lib/db/campaigns.ts");
+    const line = (userId) =>
+      insertCampaignMessage({
+        campaignId: world.campaignId,
+        seq: allocateSeq(world.campaignId),
+        authorType: "player",
+        userId,
+        characterId: hero.id,
+        content: "I open the gate.",
+        original: { content: "我打开大门。", locale: "zh" },
+      }).id;
+    assert.equal((await takeBack(line(world.owner.id))).json.text, "我打开大门。");
+    assert.equal((await takeBack(line(world.addUser("reader").id))).json.text, "I open the gate.");
+  });
+
   await test("only the newest player move, never the GM's line, and a refusal changes nothing", async () => {
     model.script([reply({ text: "The wind picks up." })]);
     const answer = await model.turn(world, "I wait.", hero.id);

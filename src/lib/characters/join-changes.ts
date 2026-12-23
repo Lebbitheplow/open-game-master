@@ -4,6 +4,8 @@ import type { OwedContext } from "@/lib/srd/owed-picks-logic";
 import { textKey } from "@/lib/language/text-logic";
 import type { OwedPicks } from "@/lib/characters/seat-picks";
 import { classDisplayNameFor, classLevelWords } from "@/lib/characters/class-words";
+import { contentName } from "@/lib/content/names";
+import { appliedExtras, findExtra, leftOutExtras, waitingExtras } from "@/lib/srd/extra-feats";
 import { classWords } from "@/lib/sheet-words";
 import type { Locale } from "@/lib/messages-logic";
 import { translate } from "@/lib/messages-logic";
@@ -57,7 +59,7 @@ type Sheet = Pick<
   CreateSheetInput,
   "class" | "subclass" | "classes" | "maxHp" | "asiChoices" | "feats" | "features" | "proficiencies" | "spellcasting"
 > &
-  Partial<Pick<CreateSheetInput, "featChoices" | "race">>;
+  Partial<Pick<CreateSheetInput, "featChoices" | "race" | "extraFeats">>;
 
 const ORDINAL = ["", "1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th", "9th"];
 
@@ -150,6 +152,22 @@ export function joinChanges(
         ? tp("Gives back {count} Ability Score Improvement this level has not earned, with {feats}.", "Gives back {count} Ability Score Improvements this level has not earned, with {feats}.", { count: givenBack, feats: feats.join(", ") })
         : tp("Gives back {count} Ability Score Improvement this level has not earned.", "Gives back {count} Ability Score Improvements this level has not earned.", { count: givenBack }),
     );
+  }
+
+  // What it brings beyond what it earned (issue 1542), said before the seat
+  // is taken: at a table its player does not run, the GM is asked.
+  const listed = (entries: ReadonlyArray<{ feat: string }>) => [...new Set(entries.map((entry) => contentName("feats", entry.feat, locale)))].join(", ");
+  const brings = (stored.extraFeats ?? []).length ? appliedExtras(seated).filter((entry) => findExtra(stored.extraFeats, entry)) : [];
+  const waits = waitingExtras(seated);
+  const out = leftOutExtras(seated);
+  if (brings.length) {
+    changes.push(tp("Extra feat: {feats} comes along.", "Extra feats: {feats} come along.", { count: brings.length, feats: listed(brings) }));
+  }
+  if (waits.length) {
+    changes.push(tp("Extra feat: {feats} waits until whoever runs the story allows it here. It stays on the character in your library.", "Extra feats: {feats} wait until whoever runs the story allows them here. They stay on the character in your library.", { count: waits.length, feats: listed(waits) }));
+  }
+  if (out.length) {
+    changes.push(tp("Extra feat: {feats} was left out of this table by whoever runs the story.", "Extra feats: {feats} were left out of this table by whoever runs the story.", { count: out.length, feats: listed(out) }));
   }
 
   const seatedSpells = new Set(spellsOf(seated).map(textKey));

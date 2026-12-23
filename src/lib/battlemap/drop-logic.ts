@@ -41,6 +41,27 @@ export function hasDrop(terrain: string): boolean {
 // or more of its space is open air. A Large creature with two feet on the rim
 // hangs on; one pushed three squares out does not.
 export function overDrop(terrain: string, width: number, height: number, at: XY, footprint: Footprint = 1): boolean {
+  return mostlyOver(terrain, width, height, at, footprint, isDrop);
+}
+
+// The same measure over a pit.
+export function inPit(terrain: string, width: number, height: number, at: XY, footprint: Footprint = 1): boolean {
+  return mostlyOver(terrain, width, height, at, footprint, (ch) => ch === TERRAIN.pit);
+}
+
+// What the next square of a push does to a creature: it goes no farther once
+// it is out over the drop or in a pit it was not in, and one already down a
+// pit is only shoved along its floor, held by the wall.
+export function pushedOnto(terrain: string, width: number, height: number, at: XY, next: XY, footprint: Footprint): "wall" | "falls" | "on" {
+  const down = inPit(terrain, width, height, at, footprint);
+  const below = inPit(terrain, width, height, next, footprint);
+  if (down) {
+    return below ? "on" : "wall";
+  }
+  return below || overDrop(terrain, width, height, next, footprint) ? "falls" : "on";
+}
+
+function mostlyOver(terrain: string, width: number, height: number, at: XY, footprint: Footprint, is: (ch: string) => boolean): boolean {
   let squares = 0;
   let open = 0;
   for (const tile of footprintTiles(at, footprint)) {
@@ -48,7 +69,7 @@ export function overDrop(terrain: string, width: number, height: number, at: XY,
       continue;
     }
     squares += 1;
-    if (isDrop(terrain[tileIndex(width, tile.x, tile.y)] ?? "")) {
+    if (is(terrain[tileIndex(width, tile.x, tile.y)] ?? "")) {
       open += 1;
     }
   }

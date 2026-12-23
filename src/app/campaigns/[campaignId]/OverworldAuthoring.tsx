@@ -4,7 +4,7 @@ import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { useState } from "react";
 import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useT } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import {
@@ -63,6 +63,7 @@ export function OverworldAuthoring({
   onRealmMade?: (realmId: string) => void;
 }) {
   const t = useT();
+  const tp = useTp();
   const [open, setOpen] = useState(false);
   const [description, setDescription] = useState("");
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -107,7 +108,7 @@ export function OverworldAuthoring({
       }
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError((payload as { error?: string }).error ?? "That did not work.");
+        setError((payload as { error?: string }).error ?? t("That did not work."));
         return null;
       }
       onData(payload as OverworldData);
@@ -153,7 +154,7 @@ export function OverworldAuthoring({
       });
       const payload = await response.json().catch(() => ({}));
       if (!response.ok) {
-        setError((payload as { error?: string }).error ?? "The model had nothing for that.");
+        setError((payload as { error?: string }).error ?? t("The model had nothing for that."));
         return;
       }
       const described = (payload as { plan: Plan }).plan;
@@ -186,7 +187,7 @@ export function OverworldAuthoring({
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 rows={2}
-                placeholder="A chain of islands off a storm coast, pine forest inland."
+                placeholder={t("A chain of islands off a storm coast, pine forest inland.")}
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
               <button
@@ -196,11 +197,11 @@ export function OverworldAuthoring({
                 className="flex items-center gap-1 rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-300 hover:bg-stone-900 disabled:opacity-40"
               >
                 {busy ? <Loader2 className="size-3 animate-spin" /> : <Sparkles className="size-3" />}
-                Read it into the dials
+                {t("Read it into the dials")}
               </button>
               {plan ? (
                 <p className="reveal text-[11px] text-stone-500">
-                  {plan.note || "Dials set."} Reroll below until the coastline falls where you want it.
+                  {plan.note || t("Dials set.")} {t("Reroll below until the coastline falls where you want it.")}
                 </p>
               ) : null}
             </>
@@ -226,14 +227,14 @@ export function OverworldAuthoring({
               type="button"
               disabled={busy} aria-busy={busy}
               onClick={() => void patch({ regenerate: true, params, ...size })}
-              title="Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay."
+              title={t("Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay.")}
               className="rounded-md border border-amber-700 bg-amber-950/50 px-2 py-1 text-xs text-amber-100 disabled:opacity-40"
             >
-              Roll a world
+              {t("Roll a world")}
             </button>
             <Select
               value={sizeId as string}
-              label="Size of the next roll"
+              label={t("Size of the next roll")}
               size="sm"
               onChange={(next) => {
                 const preset = OVERWORLD_SIZES.find((entry) => entry.id === next);
@@ -259,7 +260,7 @@ export function OverworldAuthoring({
                   "hover:bg-stone-900 disabled:opacity-40",
                 )}
               >
-                Add {plan.places.length} place{plan.places.length === 1 ? "" : "s"}
+                {tp("Add {count} place", "Add {count} places", { count: plan.places.length })}
               </button>
             ) : null}
           </div>
@@ -275,7 +276,7 @@ export function OverworldAuthoring({
           ) : null}
 
           <div className="space-y-1">
-            <span className="text-[11px] uppercase tracking-wide text-stone-500">Add a place</span>
+            <span className="text-[11px] uppercase tracking-wide text-stone-500">{t("Add a place")}</span>
             <StarterPicker
               key={data.locations.length}
               kind="place"
@@ -293,15 +294,15 @@ export function OverworldAuthoring({
               value={placeName}
               maxLength={80}
               onChange={(event) => setPlaceName(event.target.value)}
-              placeholder="The Salt Wharf"
+              placeholder={t("The Salt Wharf")}
               className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
             />
-            <DictateField single label="What a traveller would say" onTranscript={(text) => setPlaceBlurb((current) => appendDictation(current, text, 300))}>
+            <DictateField single label={t("What a traveller would say")} onTranscript={(text) => setPlaceBlurb((current) => appendDictation(current, text, 300))}>
               <input
                 value={placeBlurb}
                 maxLength={300}
                 onChange={(event) => setPlaceBlurb(event.target.value)}
-                placeholder="What a traveller would say about it (optional)"
+                placeholder={t("What a traveller would say about it (optional)")}
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
             </DictateField>
@@ -326,18 +327,18 @@ export function OverworldAuthoring({
               onClick={() => void addPlace()}
               className="rounded-md border border-stone-700 px-2 py-1 text-xs text-stone-300 hover:bg-stone-900 disabled:opacity-40"
             >
-              Put it on the map
+              {t("Put it on the map")}
             </button>
           </div>
 
           <div>
             <label htmlFor="region-notes" className="text-[11px] uppercase tracking-wide text-stone-500">
-              Notes on the region
+              {t("Notes on the region")}
             </label>
             {/* Typed notes save when the field lets go of focus; spoken ones
                 save as they land, since no blur follows them. */}
             <DictateField
-              label="Notes on the region"
+              label={t("Notes on the region")}
               className="mt-0.5"
               onTranscript={(text) => {
                 const next = appendDictation(notes, text);
@@ -355,11 +356,11 @@ export function OverworldAuthoring({
                   }
                 }}
                 rows={2}
-                placeholder="What lies past the edge. Which roads are watched."
+                placeholder={t("What lies past the edge. Which roads are watched.")}
                 className="w-full rounded-md border border-stone-700 bg-stone-950 px-2 py-1 text-sm text-stone-200"
               />
             </DictateField>
-            <span className="text-[10px] text-stone-600">Yours alone; players never see this.</span>
+            <span className="text-[10px] text-stone-600">{t("Yours alone; players never see this.")}</span>
           </div>
 
           {offersRealms && onRealmMade ? <NewRealm campaignId={campaignId} onMade={onRealmMade} /> : null}

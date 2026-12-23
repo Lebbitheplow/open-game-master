@@ -8,6 +8,7 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { heldActionNumbers } from "@/lib/srd";
 import { saveSaid } from "@/lib/roll-parts";
@@ -36,6 +37,7 @@ import { isValidExpression } from "@/lib/dice";
 import { spellSaveDcFor, castsSpells } from "@/lib/srd";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { castRedirect } from "@/lib/dm/cast-redirect";
+import { castInStorm } from "@/lib/dm/cast-storm";
 import { beamHeld, beamProblem, noteBeamAction } from "@/lib/dm/witch-bolt";
 
 export { castRedirect };
@@ -118,7 +120,7 @@ export function handleCastAtEnemy(
   const via = options.asReaction ? "reaction" : "enemy";
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: cast_at_enemy aims at an enemy in a fight. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter: cast_at_enemy aims at an enemy in a fight. Call start_encounter first.", rawArguments);
   }
   let args: z.infer<typeof castArgsSchema>;
   try {
@@ -286,7 +288,8 @@ export function handleCastAtEnemy(
         casterLevel: sheet.level,
         slotLevel: args.level,
         ...(args.darts ? { darts: args.darts } : {}),
-        // Toll the Dead's d12 at a creature missing hit points (issue 1539).
+        // Toll the Dead's d12 at a creature missing hit points (issue 1539),
+        // Divine Retribution's extra d8 at a fiend.
         target: enemy,
       });
   // An action's damage adds the ability its author picked.
@@ -447,8 +450,10 @@ export function handleCastAtEnemy(
   const slotLevel = typeof cast.slotLevel === "number" ? cast.slotLevel : undefined;
   // The darts this call throws: what the casting still held, in a fight.
   const darts = mech?.darts && typeof cast.uses === "number" ? cast.uses : args.darts;
+  // A bolt of Call Lightning called in a storm, or a later one of its casting.
+  const storm = Boolean(mech?.stormDice) && castInStorm(campaign.id, sheet, spellName, Boolean(cast.repeat));
   const scaled =
-    beam || (slotLevel === args.level && darts === args.darts)
+    beam || (slotLevel === args.level && darts === args.darts && !storm)
       ? named
       : spellDamageFor({
           spell: args.spell,
@@ -457,6 +462,7 @@ export function handleCastAtEnemy(
           slotLevel,
           ...(darts ? { darts } : {}),
           target: enemy,
+          storm,
         });
   const base: Record<string, unknown> = {
     spell: spellName,
@@ -591,11 +597,12 @@ export function handleCastAtEnemy(
   // The dice, the riders, the save's share and the kill (cast-at-enemy-damage.ts).
   // A later creature of one area casting takes its one roll.
   const openShare = cast.continuing ? openAreaCast(getActiveEncounter(campaign.id) ?? encounter, sheet.id, spellName) : null;
-  // A spell whose die follows its target (Toll the Dead twinned at a wounded
-  // creature and a whole one) rolls each creature its own dice: the first
-  // one's roll may be of another die.
-  const sharedRoll = scaled?.wounded ? undefined : openShare?.roll;
-  const sharedSecond = scaled?.wounded ? undefined : openShare?.rollSecond;
+  // A spell whose dice follow its target (Toll the Dead twinned at a wounded
+  // creature and a whole one) rolls each creature its own: the first one's
+  // roll may be of another die, or hold dice this one does not take.
+  const ownDice = Boolean(scaled?.wounded || scaled?.bonus);
+  const sharedRoll = ownDice ? undefined : openShare?.roll;
+  const sharedSecond = ownDice ? undefined : openShare?.rollSecond;
   const landed = damageExpression
     ? landSpellDamage({
         campaign,
@@ -606,7 +613,9 @@ export function handleCastAtEnemy(
         spell: args.spell,
         spellName,
         authors,
-        mech,
+        // Dice this creature adds, of a type of their own (Salt Lash's
+        // necrotic at a plant), land as a two-type spell's second part.
+        mech: mech && scaled?.secondType ? { ...mech, secondType: scaled.secondType } : mech,
         facts,
         scaled,
         damageExpression,

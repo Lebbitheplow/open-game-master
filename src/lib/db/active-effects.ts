@@ -44,6 +44,7 @@ type Row = {
   aura_json: string | null;
   anchor_id: string | null;
   anchor_rounds: number | null;
+  owner_only: number | null;
 };
 
 function mapRow(row: Row): ActiveEffect {
@@ -62,6 +63,7 @@ function mapRow(row: Row): ActiveEffect {
     saveAbility: row.save_ability,
     saveDc: row.save_dc,
     visible: row.visible === 1,
+    ...(row.owner_only === 1 ? { ownerOnly: true } : {}),
     createdAt: row.created_at,
     anchorId: row.anchor_id ?? null,
     anchorRounds: row.anchor_rounds ?? 0,
@@ -171,6 +173,7 @@ type EffectInput = {
   saveAbility: string;
   saveDc: number;
   visible: boolean;
+  ownerOnly?: boolean;
   aura?: ActiveEffect["aura"];
 };
 
@@ -187,8 +190,8 @@ function writeEffect(input: EffectInput, id: string, now: string) {
     .prepare(
       `INSERT INTO active_effects
         (id, campaign_id, target_kind, target_id, name, source, modifiers_json,
-         duration, remaining, save_ability, save_dc, visible, created_at, aura_json, anchor_id)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+         duration, remaining, save_ability, save_dc, visible, created_at, aura_json, anchor_id, owner_only)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     )
     .run(
       id,
@@ -206,6 +209,7 @@ function writeEffect(input: EffectInput, id: string, now: string) {
       now,
       input.aura ? JSON.stringify(input.aura) : null,
       turnAnchor(input.campaignId),
+      input.ownerOnly ? 1 : 0,
     );
   // An effect a GM turn started ends with the turn's revert (issue 685).
   keepNew("active_effects", id, input.campaignId);

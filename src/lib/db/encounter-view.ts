@@ -36,6 +36,7 @@ import {
   type EncounterStatus,
   type EnemyStatus,
 } from "@/lib/db/encounters";
+import { listRemovals } from "@/lib/db/fight-removals";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
 
 // What a client is allowed to know about a fight. Split out of
@@ -65,6 +66,11 @@ export type PublicEncounter = {
   enemyTurns?: boolean;
   // DM view only: an AI companion is up, and nobody at the table holds it.
   companionTurn?: { id: string; name: string };
+  // The creatures taken out of this fight that can still be put back
+  // (src/lib/dm/fight-return.ts). One the table never saw is in the view of
+  // whoever runs the fight alone. Absent when there are none, and from an
+  // older server.
+  takenOut?: Array<{ id: string; name: string }>;
   order: Array<{
     kind: "pc" | "enemy" | "npc";
     id: string;
@@ -430,6 +436,13 @@ function movementView(encounter: Encounter, enemy: EncounterEnemy, map: BattleMa
   return { speedFeet: budget.speedTiles * 5, leftFeet: budget.tilesLeft * 5, dashes: budget.dashes, disengaged: budget.disengaged };
 }
 
+function takenOutView(encounterId: string, showNumbers: boolean): Pick<PublicEncounter, "takenOut"> {
+  const takenOut = listRemovals(encounterId)
+    .filter((removal) => showNumbers || !removal.hidden)
+    .map((removal) => ({ id: removal.enemyId, name: removal.name }));
+  return takenOut.length ? { takenOut } : {};
+}
+
 export function publicEncounter(
   encounter: Encounter,
   enemies: EncounterEnemy[],
@@ -565,6 +578,7 @@ export function publicEncounter(
       ? { lastHits: options.lastHits.map((record) => lastHitView(record, hidden, showNumbers)) }
       : {}),
     ...sidesView(encounter, enemies, hidden, showNumbers),
+    ...takenOutView(encounter.id, showNumbers),
     ...savesView(options.lastSaves, hidden, showNumbers),
   };
 }

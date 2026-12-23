@@ -13,7 +13,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { TILES } from "./tile-set.mjs";
 import { OBJECT_LIST } from "./prop-set.mjs";
-import { DECAL_LIST } from "./decal-set.mjs";
+import { DECAL_LIST, MARK_LIST } from "./decal-set.mjs";
 import { SKINS, DEFAULT_SKIN_BY_THEME, defaultSkinFor, GENRES } from "../src/lib/battlemap/skins.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -54,6 +54,11 @@ test("every catalogued object and decal is in the prop manifest with a file on d
   assert.equal(missingDecals.length, 0, `decals missing: ${missingDecals.join(", ")}`);
   for (const e of [...props.objects, ...props.decals]) {
     assert.ok(existsSync(path.join(PUBLIC, e.src)), `${e.id}: ${e.src} is not on disk`);
+  }
+  // A mark is the board's own: painted with the set, never scattered or stamped.
+  for (const { id } of MARK_LIST) {
+    assert.ok(existsSync(path.join(PUBLIC, "assets", "props", "marks", `${id}.webp`)), `${id}: the mark is not on disk`);
+    assert.ok(!objectById.has(id) && !decalById.has(id), `${id}: a mark is in the manifest`);
   }
 });
 

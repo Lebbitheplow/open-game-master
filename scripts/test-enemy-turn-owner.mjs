@@ -186,4 +186,19 @@ await test("The trackers find the seat in a player's order, which leaves a hidde
   assert.deepEqual(litOrderRows(order, 3, { name: ENEMY_TURN_NAME }, []), [], "only hidden enemies playing light no seat");
 });
 
+// The board of a Chinese player said "THE ENEMY的回合": the server's own words
+// for the enemy side went in as if they were a character's name.
+await test("whose turn it is reads in the player's language when it is the enemy's", async () => {
+  const { turnAndRoundWords, turnWords } = await import("../src/lib/battlemap/turn-words.ts");
+  const { translate } = await import("../src/lib/i18n/translate.ts");
+  for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
+    await import(`../src/lib/i18n/${locale}-catalog.ts`);
+    const t = (key, vars) => translate(locale, key, vars);
+    for (const line of [turnWords(t, ENEMY_TURN_NAME), turnAndRoundWords(t, ENEMY_TURN_NAME, 2), t("The enemy's turn.")]) {
+      assert.doesNotMatch(line, /enemy/i, `${locale}: ${line}`);
+    }
+    assert.match(turnWords(t, "Ilse Marr"), /Ilse Marr/);
+  }
+});
+
 await finish();

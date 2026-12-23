@@ -79,7 +79,7 @@ function HandGroupFaceInner({
   const open = group.costs.filter((entry) => entry.open).map((entry) => t(costWordKey[entry.cost]));
   const label = `${group.name}: ${groupSummary(group)}.${open.length ? t(" Has {costs} cards ready.", { costs: open.join(", ") }) : ""} ${t("Open", { context: "table.hand.group.open" })}`;
   return (
-    <div className="hand-slot" style={slotStyle(index, offset, step)}>
+    <div className="hand-slot" data-side={offset > 0 ? "end" : "start"} style={slotStyle(index, offset, step)}>
       <button
         type="button"
         className="hand-card hand-group-card motion-card"
@@ -120,6 +120,7 @@ function HandGroupFaceInner({
             </span>
             {fresh ? <span className="hand-group-new">{t("New", { context: "table.hand.card.new" })}</span> : <span className="hand-range">{t("Open", { context: "table.hand.group.open" })}</span>}
           </span>
+          <span className="hand-name">{group.name}</span>
           <span className="hand-art hand-group-art" aria-hidden="true">
             {group.icons.map((icon, at) => {
               const artwork = cardArtwork(icon, genre);
@@ -130,7 +131,6 @@ function HandGroupFaceInner({
               );
             })}
           </span>
-          <span className="hand-name">{group.name}</span>
           <span className="hand-numbers">
             <span className="hand-roll">{sectionLine(group) || names.slice(0, 3).join(" · ")}</span>
           </span>

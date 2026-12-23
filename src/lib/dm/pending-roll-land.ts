@@ -44,6 +44,8 @@ import { postPersonsRecord, startPersonsRecord } from "@/lib/dm/persons-record";
 import { claimHeldPending, runHeldAgain } from "@/lib/dm/held-call";
 import { backstopTurn } from "@/lib/dm/backstop-calls";
 import { resumeBackstop } from "@/lib/dm/backstop-resume";
+import { cardIsAbout } from "@/lib/dm/fight-removal-logic";
+import { answerWatch } from "@/lib/dm/foresight-release";
 import { holdDeliveries, publishPersisted } from "@/lib/events";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getActiveEncounter } from "@/lib/db/encounters";
@@ -435,6 +437,42 @@ export function withdrawRollsOf(campaign: Campaign, characterIds: readonly strin
     publishPersisted(campaign.id, "roll_pending", { pendingRoll: publicPendingRoll(taken) });
     if (!listPendingForTurn(pending.turnId).some((entry) => entry.status === "pending") && !resumeHumanTurn(pending.turnId)) {
       enqueueDmJob(campaign.id, () => closeStaleDmTurn(campaign.id, pending.turnId), { kind: "turn" });
+    }
+  }
+  return withdrawn;
+}
+
+// Every card still out about a creature a person took out of the fight
+// (src/lib/dm/fight-removal.ts): a swing at it, damage for it, a save it
+// forced, the ask before an opportunity attack on it. Nothing is rolled and
+// nothing lands. A watcher's stop is let go unanswered, and what it held
+// finds the creature gone. The turn a card was parked on goes on as it does
+// once dice land, the storyteller told by the note the removal leaves it.
+export function withdrawRollsAbout(campaign: Campaign, enemy: { id: string; name: string }, note: string): number {
+  let withdrawn = 0;
+  for (const pending of listOpenPendingRolls(campaign.id)) {
+    if (!cardIsAbout(pending, enemy.id, enemy.name)) {
+      continue;
+    }
+    if (pending.parkedFor === "watch") {
+      withdrawn += answerWatch(pending.id, null) ? 1 : 0;
+      continue;
+    }
+    const taken = withdrawPendingRoll(pending.id);
+    if (!taken) {
+      continue;
+    }
+    withdrawn += 1;
+    setPendingCombatNote(pending.id, note);
+    publishPersisted(campaign.id, "roll_pending", { pendingRoll: publicPendingRoll(taken) });
+    const pendings = listPendingForTurn(pending.turnId);
+    if (pendings.some((entry) => entry.status === "pending")) {
+      continue;
+    }
+    if (backstopTurn(pendings)) {
+      enqueueDmJob(campaign.id, () => resumeBackstop(campaign.id, pending.turnId), { kind: "turn" });
+    } else if (!resumeHumanTurn(pending.turnId)) {
+      enqueueDmJob(campaign.id, () => resumeDmTurn(campaign.id, pending.turnId), { kind: "turn" });
     }
   }
   return withdrawn;

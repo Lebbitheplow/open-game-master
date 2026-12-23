@@ -307,6 +307,9 @@ export function SpeciesFields({ data, set }: Props) {
           label={t("Vision")}
           value={String(data.vision ?? "")}
           onChange={(vision) => set({ vision })}
+          // An example of what to type, and the board reads the word in English
+          // (los.ts darkvisionTilesFromText): a translated one would show an
+          // author words that give their species no darkvision.
           placeholder="Darkvision 60 ft"
           maxLength={120}
           suggestions={VISION_SUGGESTIONS}
@@ -338,7 +341,7 @@ export function SpeciesFields({ data, set }: Props) {
           label={t("Traits")}
           value={String(data.traits ?? "")} readingPath="traits"
           onChange={(traits) => set({ traits })}
-          placeholder={"**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass."}
+          placeholder={t("**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass.")}
           rows={6}
           maxLength={6000}
           hint={t("One trait per paragraph, its name in bold with a full stop: **Marsh Stride.** or **_Marsh Stride._** The traits the table reads are listed below. A trait picked above, or named like a published one (Draconic Ancestry, Dwarven Toughness, Lucky, Infernal Legacy), is run by the engine at the table.")}

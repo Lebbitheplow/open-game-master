@@ -50,7 +50,7 @@
     border: 1px solid rgba(212, 171, 58, 0.4);
     background: rgba(212, 171, 58, 0.1);
     padding: 0.05rem 0.5rem;
-    font-size: 10px;
+    font-size: var(--text-caps);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-amber-300, #f4d37a);
@@ -314,6 +314,13 @@
     padding: 0.35rem;
   }
   .contents-rail::-webkit-scrollbar { display: none; }
+  /* From a tablet up there is room for every stop, so the rail folds onto a
+     second row and scrolls nowhere: a mouse has no way to scroll it. */
+  @media (min-width: 640px) {
+    .contents-rail { flex-wrap: wrap; overflow: visible; }
+    /* Three rows of stops held over the page would cover a third of a laptop's. */
+    .contents-rail:has(> :nth-child(11)) { position: static; }
+  }
   .contents-rail > a,
   .contents-rail > button {
     display: inline-flex;

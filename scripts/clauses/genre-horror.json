@@ -1732,7 +1732,7 @@
     },
     "is": "held",
     "probe": "scripts/test-enforce-sweep-clauses-genre-a-horror.mjs: slayer::Quarry#3",
-    "by": "src/lib/dm/genre-a-horror-marks.ts endHorrorMarks, called by src/lib/dm/authored-hooks.ts authoredOnKill: every Quarry mark on the dead creature ends"
+    "by": "src/lib/dm/genre-a-horror-marks.ts endHorrorMarks, called by src/lib/dm/foe-falls.ts foeFell: every Quarry mark on the dead creature ends"
    }
   ]
  },

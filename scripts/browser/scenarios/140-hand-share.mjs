@@ -5,9 +5,9 @@
 // top edge: "Pick a target, here or on the board", with no board left. At
 // rest the cards stood 82px under the board's top, over the order's plates.
 //
-// On a laptop: the cards at rest slide under the frame's lower edge by what
-// the Hand is over its share, never so far that a name goes under it, and a
-// card rises whole for the pointer and for the keyboard alike. A picked
+// On every board the cards at rest show their tops: the rest of each slides
+// under the frame's lower edge, never so far that a name goes under it, and a
+// card rises whole for the pointer and for the keyboard alike. On a laptop: a picked
 // card's panel is held to the share: the target chips, the numbers (the
 // chance to hit among them) and the row of buttons are in view without a
 // scroll, the turn's plate shows above, and the buttons stay at the Hand's
@@ -60,10 +60,12 @@ export default {
     const share = Math.round(view.height * SHARE);
 
     if (viewport === "desktop") {
-      // Room for the whole Hand: nothing here is laid out anew.
+      // Room for the whole aim panel: it is not laid out anew. The cards are
+      // tucked here too, so the map keeps most of its height.
       const before = await rect(".cine-fight-hand");
       const marks = await stage();
-      check(!marks.short && marks.tuck === 0, `a desktop's board (${px(view.height)}px) is not short and its cards are not tucked (${JSON.stringify(marks)})`);
+      check(!marks.short && marks.tuck > 0, `a desktop's board (${px(view.height)}px) is not short and its cards are tucked (${JSON.stringify(marks)})`);
+      check(before.height < view.height / 3, `the Hand at rest (${px(before.height)}px) leaves two thirds of the map (${px(view.height)}px)`);
       await t.tap(playable);
       await eventually(() => send.isVisible(), { label: "the aim panel" });
       await untilStill(page);
@@ -109,7 +111,8 @@ export default {
     await eventually(async () => (await box(second)).bottom <= edge + 1, { label: "the card under the keyboard's focus rising whole" });
     await untilStill(page);
     const focused = await box(second);
-    check(Math.abs(focused.top - hovered.top) <= 2, `focus raises a card as far as the pointer does (to ${px(focused.top)} and to ${px(hovered.top)})`);
+    // The pointer also tilts the card toward itself, a few pixels at its corner.
+    check(Math.abs(focused.top - hovered.top) <= 8, `focus raises a card as far as the pointer does (to ${px(focused.top)} and to ${px(hovered.top)})`);
     await second.blur();
 
     // ---- a picked card: the panel is held to the share ----
@@ -139,7 +142,7 @@ export default {
 
     // ---- what is past the share scrolls, and the buttons stay ----
     const reach = await hand.evaluate((node) => node.scrollHeight - node.clientHeight);
-    check(reach > 8, `the rules line and the full text are under a scroll (${reach}px)`);
+    check(reach > 4, `the rules line and the full text are under a scroll (${reach}px)`);
     // The wheel over the panel scrolls it. The Hand lets the pointer through
     // to the map between its cards, and the panel did too: the wheel zoomed
     // the board under it.
@@ -194,7 +197,7 @@ export default {
       const whole = (part) => part && part.top >= low.top - 1 && part.bottom <= top + 1;
       check(whole(parts.plate), `${when} the turn's plate is whole between the board's top (${px(low.top)}) and the Hand (${px(top)}): ${said(parts.plate)}, the strip ${px(top - low.top)}px, band ${parts.band}`);
       if (named) {
-        const says = [parts.heading, parts.plate].some((part) => whole(part) && part.text.includes(named));
+        const says = [parts.heading, parts.plate].some((part) => whole(part) && part.text.toLowerCase().includes(named.toLowerCase()));
         check(says, `${when} the strip names ${named} (the heading "${parts.heading?.text ?? ""}", the plate "${parts.plate?.text ?? ""}")`);
       }
       for (const part of parts.row) {

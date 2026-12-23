@@ -2,9 +2,9 @@
 
 import { ui } from "@/lib/ui";
 import { PdfImportButton } from "@/app/workshop/pdf-import/PdfImportButton";
-import { BookOpenText, Download, Hourglass, Lock, Map as MapIcon, MessageCircleQuestion, Network, PenLine, ScrollText, Shapes, Sparkles, Upload, Wand2 } from "lucide-react";
+import { BookOpenText, Download, HeartPulse, Hourglass, Lock, Map as MapIcon, MessageCircleQuestion, Network, PenLine, ScrollText, Shapes, Sparkles, Upload, Wand2 } from "lucide-react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { workshopHref } from "@/lib/workshop/links";
 import { mayLeaveDrafts } from "@/app/workshop/unsaved";
@@ -18,6 +18,8 @@ import { TimelineView } from "./TimelineView";
 import { AtlasView } from "./AtlasView";
 import { SecretsView } from "./SecretsView";
 import { StubsView } from "./StubsView";
+import { HealthView } from "./HealthView";
+import { worldHealth } from "@/lib/worldforge/health";
 import { TypesView } from "./TypesView";
 import { ForgeView } from "./ForgeView";
 import { AskView } from "./AskView";
@@ -43,7 +45,7 @@ import { worldPlaceKey, type CodexAsk } from "./table-place";
 // with (src/lib/worldforge/model.ts), so what is written here is what the
 // Cast, the Region, Factions and Lore hold and what the AI DM is told.
 
-type View = "wiki" | "web" | "timeline" | "atlas" | "secrets" | "stubs" | "types" | "outline" | "forge" | "ask" | "play";
+type View = "wiki" | "web" | "timeline" | "atlas" | "secrets" | "stubs" | "health" | "types" | "outline" | "forge" | "ask" | "play";
 
 // Outline, Forge and Ask need a text model; the rail leaves them out on a
 // server that has none, and everything else works the same. Outline drafts
@@ -66,6 +68,10 @@ const VIEWS: Array<{ value: View; label: string; icon: IconRailItem["icon"] }> =
   { value: "atlas", label: "Atlas", icon: MapIcon },
   { value: "secrets", label: "Secrets", icon: Lock },
   { value: "stubs", label: "To write", icon: PenLine },
+  // World Health (HealthView.tsx): found by code, so it is here with or
+  // without a text model, and at the table too, where the world is the
+  // campaign's own copy and a problem can only be fixed in that copy.
+  { value: "health", label: "World health", icon: HeartPulse },
   { value: "types", label: "Types", icon: Shapes },
 ];
 
@@ -281,6 +287,9 @@ export function WorldForgePanel({
     }
   }
 
+  // Read once for each change to the world, for the rail's badge and the
+  // view alike: every check is one pass over the entries and links.
+  const health = useMemo(() => (world ? worldHealth(world.doc, world.entities) : null), [world]);
   const counts: Partial<Record<View, number>> = world
     ? {
         wiki: world.entities.length,
@@ -289,6 +298,9 @@ export function WorldForgePanel({
         atlas: world.doc.maps.length,
         secrets: world.doc.secrets.filter((secret) => !secret.partyKnows).length,
         stubs: world.doc.stubs.filter((stub) => stub.status === "open").length,
+        // Contradictions only: a loose end is not a mistake, and a new
+        // world would wear a number that never goes away.
+        health: health?.counts.contradictions,
       }
     : {};
 
@@ -419,6 +431,7 @@ export function WorldForgePanel({
             {view === "atlas" ? <AtlasView campaignId={campaignId} api={api} world={world} onOpen={open} onOpenPrep={openPrep} atTable={atTable} /> : null}
             {view === "secrets" ? <SecretsView campaignId={campaignId} api={api} world={world} onOpen={open} atTable={atTable} canShowHandouts={canShowHandouts} /> : null}
             {view === "stubs" ? <StubsView api={api} world={world} onOpen={open} /> : null}
+            {view === "health" && health ? <HealthView health={health} world={world} onOpen={open} onOpenSecrets={() => setView("secrets")} /> : null}
             {view === "types" ? <TypesView api={api} world={world} /> : null}
             {api.error && !["wiki", "forge", "ask"].includes(view) ? <PanelError className="mt-2">{api.error}</PanelError> : null}
           </div>

@@ -80,7 +80,7 @@ export async function POST(
 
   const question = clampQuestion(parsed.data.question);
 
-  const result = await runAsk({ campaignId, userId: user.id, question, scope: parsed.data.scope });
+  const result = await runAsk({ campaignId, userId: user.id, question, scope: parsed.data.scope, forTable: !plan && parsed.data.visibility === "table" });
   const sheet = getSheetForUser(campaignId, user.id);
   const failed = "error" in result;
   const visibility = plan ? "private" : parsed.data.visibility;

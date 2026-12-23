@@ -69,6 +69,7 @@ export function planSceneExport(
     if (next && !node.out.includes(next)) lost.push(`its place in the line: it comes back leading to ${titleOf(next)}, which it does not lead to here`);
     if (node.links.mapId) lost.push(picked("its battle map", "mapId", node.links.mapId));
     if (node.links.encounterId) lost.push(picked("its prepared fight", "encounterId", node.links.encounterId));
+    if (node.links.secretId) lost.push("its link to the WorldForge secret it uses (its words stay)");
     if (node.links.npcId && !inWorld("npcId", node.links.npcId)) lost.push(`${picked("its Who", "npcId", node.links.npcId)}, who is not in this world`);
     if (node.links.locationId && !inWorld("locationId", node.links.locationId)) lost.push(`${picked("its Where", "locationId", node.links.locationId)}, which is not in this world`);
     if (lost.length) scenes.push({ scene: node.title, lost });

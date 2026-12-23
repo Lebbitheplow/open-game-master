@@ -61,7 +61,7 @@ Deliberate deviations from SRD 5.1, each pinned as test() with the declaring com
 | A kill by a character's opportunity attack leaves the fight open | n/a | docs/rules-coverage.md, Deliberate omissions |
 | An attack-roll spell reaches 120 feet whatever the spell | per spell | attack-logic.ts spellAttackProfile |
 | Powerful Critical and Critical Damage Modifiers variants, inert when off | DMG variants | schemas/game-settings.ts |
-| Deadly ceiling by campaign difficulty (1.0, 1.25, 1.5, 2.0); fled or truce pays half XP | n/a | srd/encounter-math.ts, enemy-damage.ts |
+| Deadly ceiling by campaign difficulty (1.0, 1.25, 1.5, 2.0); foes who fled or made a truce pay half XP, the ones already beaten all of it | n/a | srd/encounter-math.ts, enemy-damage.ts |
 | The maneuver is named with the attack; rider conditions other than prone last one round | declared on hit | pc-attack.ts |
 | The per-turn caps bind the model and never a person | n/a | invoke.ts header |
 

@@ -66,6 +66,8 @@ export const factionBodySchema = z.object({
   kind: z.enum(FACTION_KINDS).optional(),
   ranks: z.array(rankSchema).max(MAX_RANKS).optional(),
   values: valuesSchema.optional(),
+  // The party has not heard of it yet.
+  hidden: z.boolean().optional(),
   standing: z.number().optional(),
   characterId: z.string().trim().max(80).optional(),
   // With power 0: who brought the faction down (the party, characters of it

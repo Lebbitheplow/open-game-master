@@ -4,9 +4,11 @@
 // with every derived value written by the server, or the list of what is
 // wrong with it. The rules are src/lib/srd/sheet-legality.ts; the rows they
 // are judged against are looked up by src/lib/characters/catalog.ts.
-import { abilityPlaceFor, legalityContextsFor, type ContextInput } from "@/lib/characters/catalog";
+import { abilityPlaceFor, legalityAuthors, legalityContextsFor, type ContextInput } from "@/lib/characters/catalog";
+import { armorClassOnShelf, extraFeatContextFor, extrasAtDoor } from "@/lib/characters/extra-feats";
 import { spendAbilityPool, spendWealthRolls } from "@/lib/db/creation-rolls";
 import type { CreateSheetInput } from "@/lib/schemas/sheet";
+import { withExtraFeats } from "@/lib/srd/extra-feats";
 import { legalizeSheet } from "@/lib/srd/sheet-legality";
 
 export type Admitted =
@@ -24,8 +26,16 @@ export type Admitted =
   | { ok: false; problems: string[] };
 
 export function admitSheet(
-  input: Omit<ContextInput, "sheet"> & { sheet: CreateSheetInput },
+  asked: Omit<ContextInput, "sheet"> & { sheet: CreateSheetInput },
 ): Admitted {
+  // The character is judged without its extra feats (issue 1542), so a gift
+  // never counts against the improvements its level earned, and they go back
+  // on what passes.
+  const door = extrasAtDoor(asked);
+  if (door.problems.length) {
+    return { ok: false, problems: door.problems };
+  }
+  const input = { ...asked, sheet: door.sheet, baseline: door.baseline };
   // A race id can name more than one row (src/lib/characters/catalog.ts
   // raceCandidatesFor): the sheet passes when it is legal under one of them,
   // and is otherwise told what is wrong under the first.
@@ -39,6 +49,13 @@ export function admitSheet(
     return { ok: false, problems: verdicts[0].judged.problems };
   }
   const { context, judged } = passed;
+  const given = door.extras.length
+    ? withExtraFeats(judged.sheet, input.level, door.extras, extraFeatContextFor(legalityAuthors(input)), door.mode)
+    : { ok: true as const, sheet: judged.sheet, owed: [] };
+  if (!given.ok) {
+    return given;
+  }
+  const owed = [...(judged.owed ?? []), ...given.owed];
   // Whether the scores needed the pool the server rolled: they did when the
   // same sheet does not pass without it.
   const usedPool =
@@ -46,9 +63,9 @@ export function admitSheet(
     legalizeSheet(input.sheet, { ...context, abilityPool: null, rollDie: () => 1 }).problems.length > 0;
   return {
     ok: true,
-    sheet: judged.sheet,
+    sheet: door.extras.length && !input.campaign ? armorClassOnShelf(given.sheet, input.level, input.userId) : given.sheet,
     ...(judged.rolled?.hp ? { rolledHp: judged.rolled.hp } : {}),
-    ...(judged.owed?.length ? { owed: judged.owed } : {}),
+    ...(owed.length ? { owed } : {}),
     settle: () => {
       if (usedPool) {
         spendAbilityPool(input.userId, abilityPlaceFor(input));

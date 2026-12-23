@@ -14,7 +14,7 @@ import { isConditionNamed } from "@/lib/srd/feature-names";
 import { playerWord, sentMeanwhile, wordsThisTurn } from "@/lib/dm/player-word";
 import type { DmTurn } from "@/lib/db/dm-turns";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
-import { askReader } from "@/lib/dm/reader-call";
+import { askReader, noteReaderOpening } from "@/lib/dm/reader-call";
 import { stripReasoningArtifacts } from "@/lib/story-prompt";
 import { SRD_SKILLS } from "@/lib/srd";
 import spellManifest from "@/lib/srd/manifest/spells.json";
@@ -482,6 +482,7 @@ export async function readClaims(
     .digest("hex");
   let reply = rememberedReading(key);
   if (reply === null) {
+    noteReaderOpening(campaign.id, reading[0].content);
     reply = await askReader(campaign.settings, reading, { task: "claims" }, (text) => parseReaderReply(stripReasoningArtifacts(text)) !== null);
     if (reply === null) {
       console.error(`[claims] ${input.label}: the reader call failed; the passage counts as claiming nothing`);

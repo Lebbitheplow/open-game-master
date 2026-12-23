@@ -70,11 +70,19 @@ export const EVENT_AUDIENCE: Readonly<Record<string, Audience>> = {
   // the number rides it, for the post box in the recap of whoever runs the
   // story, the seats that may post (src/lib/discord/recap-post.ts).
   session_recap_discord: { kind: "dm", right: "secretStory" },
+  // Which other languages the table's players read, for the host's switch
+  // (Table settings, Language): their menus' language is nobody else's news.
+  story_languages: { kind: "dm", right: "secretStory" },
 
   // ---- the whole table ----
   // Narration and the transcript.
   message_added: TABLE,
   message_updated: TABLE,
+  // A table message in one of the languages its players read, made from the
+  // words the whole table is sent (src/lib/dm/story-translation.ts), and
+  // whether one is on its way. Whispers and side chat are never translated.
+  message_translated: TABLE,
+  message_translating: TABLE,
   dm_delta: TABLE,
   dm_draft_reset: TABLE,
   dm_draft_seq: TABLE,

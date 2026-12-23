@@ -75,6 +75,9 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     // (src/lib/dm/encounter-spawn.ts fieldedStats): a scenario reads the
     // numbers a fight shows.
     ENEMY_HIT_POINTS: "average",
+    // And of steady nerve (src/lib/dm/morale.ts): a scenario scripts what each
+    // enemy does next, which a creature that broke and ran would not do.
+    ENEMY_MORALE: "steady",
     // Nor this machine's .env.server (its models, utility models and keys):
     // an empty value above falls back to that file, so OPENAI_API_KEY ""
     // could not keep a key out. The server reads no file at all.
@@ -331,7 +334,16 @@ export function pageHarness({ page, base, ids, app, viewport, outDir, tag, api }
     // The lead's own API session (a cookie), apart from the page's: the
     // app's screens carry a bearer token the page's request client lacks.
     api,
-    tap: (locator) => (touch && app ? locator.tap() : locator.click()),
+    // A card in the Hand on a staged board lies with its middle under the
+    // frame's edge, and rises when it is pointed at: it is pressed where it
+    // shows, at its top. One already raised is held by the place it rose
+    // from, so the pointer comes to it afresh.
+    tap: async (locator) => {
+      const card = await locator.evaluate((node) => Boolean(node.matches(".cine-fight-hand .hand-card"))).catch(() => false);
+      if (card && !touch) await page.mouse.move(8, 8);
+      const at = card ? { position: { x: 24, y: 24 } } : {};
+      return touch && app ? locator.tap(at) : locator.click(at);
+    },
     shot: (name, { animations = "allow" } = {}) =>
       page.screenshot({ path: path.join(outDir, `${tag}-${name}.png`), fullPage: false, animations }).catch(() => {}),
     // Where a shot of that name goes, for a clipped screenshot of one part.

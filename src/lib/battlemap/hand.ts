@@ -674,7 +674,8 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
         standingGate(sheet, turn, contest ? "attack" : "action", t),
         contest
           ? attackGate(turn, allowed, sheet, { hasteOk: false }, t)
-          : costGate("action", turn, sheet, t(BASIC_NAME_KEYS[basic.id]), t),
+          : // The rules match Haste's extra action on the English name.
+            costGate("action", turn, sheet, BASIC_NAME_KEYS[basic.id], t, t(BASIC_NAME_KEYS[basic.id])),
         still,
         ruled(basic.id),
       ),

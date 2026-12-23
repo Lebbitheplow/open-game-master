@@ -473,6 +473,9 @@ export type FeatSpellSheet = {
   featChoices?: Record<string, FeatSpellPicks | undefined> | null;
   asiChoices?: ReadonlyArray<{ mode: string; feat?: string; ability?: Ability }>;
   racialChoices?: { featAbility?: Ability } | null;
+  // A feat beyond what was earned keeps the score it raised on its own entry
+  // (src/lib/srd/extra-feats.ts).
+  extraFeats?: ReadonlyArray<{ feat: string; ability?: Ability; state?: string }>;
 };
 
 // The ability a spell a feat teaches is cast with, read from the sheet's
@@ -507,8 +510,9 @@ export function featSpellAbility(sheet: FeatSpellSheet, spell: string): CastingA
     // nothing is no reason to read the race's: a variant human's racial Fey
     // Touched (+Charisma) left a later Magic Initiate (cleric) on Charisma.
     const entry = sheet.asiChoices?.find((choice) => choice.mode === "feat" && textKey(choice.feat ?? "") === textKey(feat));
-    const racialFeat = !entry && (sheet.feats ?? []).some((name) => textKey(name) === textKey(feat));
-    const raised = entry ? entry.ability : racialFeat ? sheet.racialChoices?.featAbility : undefined;
+    const extra = entry ? undefined : sheet.extraFeats?.find((given) => !given.state && textKey(given.feat) === textKey(feat));
+    const racialFeat = !entry && !extra && (sheet.feats ?? []).some((name) => textKey(name) === textKey(feat));
+    const raised = entry ? entry.ability : extra ? extra.ability : racialFeat ? sheet.racialChoices?.featAbility : undefined;
     // A class list the player chose answers first (Magic Initiate: "Charisma
     // for bard, sorcerer, or warlock; Wisdom for cleric or druid").
     const ability = (picks?.list ? listAbility(picks.list) : null) ?? castingAbility(raised) ?? castingAbility(picks?.ability);

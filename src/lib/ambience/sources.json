@@ -772,12 +772,12 @@
     "sha256": "26469dfbcf00250b9a03673d4a33b25bfc64ee502f08b75a32956fc0493d46c6"
   },
   "beast_growl.opus": {
-    "title": "Dog Growling (excerpt)",
-    "author": "DaniloSFX",
+    "title": "Beast growl (excerpt)",
+    "author": "15GPanskaBokstefflova_Nicola",
     "license": "Public domain (CC0)",
-    "source": "https://freesound.org/people/DaniloSFX/sounds/672736/",
-    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/beast_growl.opus#sha256=4daba2f1162b536694412d7e51c48be32ce13cd7c7aa006a20c0f1f823fff99d",
-    "sha256": "4daba2f1162b536694412d7e51c48be32ce13cd7c7aa006a20c0f1f823fff99d"
+    "source": "https://freesound.org/people/15GPanskaBokstefflova_Nicola/sounds/461519/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/beast_growl.opus#sha256=195f7852fbb5a2ad7e2188df091ab1828b185908f9f6e793380573199f5609b7",
+    "sha256": "195f7852fbb5a2ad7e2188df091ab1828b185908f9f6e793380573199f5609b7"
   },
   "beast_roar.opus": {
     "title": "Lions screaming during the night (excerpt)",
@@ -1346,5 +1346,517 @@
     "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wood_break",
     "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wood_break.opus#sha256=3f27d58ade82c1587c59d77e1e88324d92ee3ec5dc269b45c373cd6178ab699c",
     "sha256": "3f27d58ade82c1587c59d77e1e88324d92ee3ec5dc269b45c373cd6178ab699c"
+  },
+  "arena_roar.opus": {
+    "title": "Arena roar (mix)",
+    "author": "itmightgetloud, benfree",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#arena_roar",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/arena_roar.opus#sha256=e462df599b6e155ae4727a347772a2626248931a3fcb19aeb64d191f4c94b311",
+    "sha256": "e462df599b6e155ae4727a347772a2626248931a3fcb19aeb64d191f4c94b311"
+  },
+  "drone_pass.opus": {
+    "title": "Small drone pass (excerpt)",
+    "author": "5deMayo",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/5deMayo/sounds/524331/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/drone_pass.opus#sha256=0336589ce370de4cad001c72a5f9e8c26a8134b52cee04defba930556661396e",
+    "sha256": "0336589ce370de4cad001c72a5f9e8c26a8134b52cee04defba930556661396e"
+  },
+  "heavy_drone.opus": {
+    "title": "Heavy drone flyby (mix)",
+    "author": "5deMayo, mrspivey",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#heavy_drone",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/heavy_drone.opus#sha256=62f9656f3134039b40271d1b8ff41dd4b20abc122ff74b0ced0b6be2f3281e25",
+    "sha256": "62f9656f3134039b40271d1b8ff41dd4b20abc122ff74b0ced0b6be2f3281e25"
+  },
+  "boots_walking.opus": {
+    "title": "Walking boots (excerpt)",
+    "author": "Nox_Sound",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Nox_Sound/sounds/543685/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/boots_walking.opus#sha256=48c3d50bbed9bc3be1ed1f1614b614de6e21e5973b9b880bb23c50c0de7b3de3",
+    "sha256": "48c3d50bbed9bc3be1ed1f1614b614de6e21e5973b9b880bb23c50c0de7b3de3"
+  },
+  "paws_running.opus": {
+    "title": "Running paws (excerpt)",
+    "author": "qubodup",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/qubodup/sounds/827320/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/paws_running.opus#sha256=f7153728336e6c95e2e262ee95d4c39b39956b5faba24cf7b37a1b96d63a0c3d",
+    "sha256": "f7153728336e6c95e2e262ee95d4c39b39956b5faba24cf7b37a1b96d63a0c3d"
+  },
+  "shambling_steps.opus": {
+    "title": "Shambling steps (mix)",
+    "author": "Starvolt, Nox_Sound",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#shambling_steps",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/shambling_steps.opus#sha256=01ddc4e7d4994e4fd9cacc03efe84598fe46c87250c7c0b18f7cf712a3f2d8b2",
+    "sha256": "01ddc4e7d4994e4fd9cacc03efe84598fe46c87250c7c0b18f7cf712a3f2d8b2"
+  },
+  "servo_move.opus": {
+    "title": "Servo movement (mix)",
+    "author": "D31V228, SoundsofTheMachine",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#servo_move",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/servo_move.opus#sha256=8ea22348ae85906a1a17004dff6a8b51888b6d8907bcb913a710f928273c492e",
+    "sha256": "8ea22348ae85906a1a17004dff6a8b51888b6d8907bcb913a710f928273c492e"
+  },
+  "boots_running.opus": {
+    "title": "Running boots (excerpt)",
+    "author": "jcdecha",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/jcdecha/sounds/235470/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/boots_running.opus#sha256=79331f122f7ac18658556371831fd778ffe2cee27d43f516731e8ea85b78969c",
+    "sha256": "79331f122f7ac18658556371831fd778ffe2cee27d43f516731e8ea85b78969c"
+  },
+  "rat_squeak.opus": {
+    "title": "Rat squeaks (excerpt)",
+    "author": "TheKingOfGeeks360",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/TheKingOfGeeks360/sounds/841571/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/rat_squeak.opus#sha256=1d2183cac786aa18078456a68f9d4ee66af23f2a62a070ad8772f5cffbb74ee3",
+    "sha256": "1d2183cac786aa18078456a68f9d4ee66af23f2a62a070ad8772f5cffbb74ee3"
+  },
+  "electric_arc.opus": {
+    "title": "Electrical arc (mix)",
+    "author": "weaveofkev, Qvantor",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#electric_arc",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/electric_arc.opus#sha256=a762da7420b507a76a25d5291472cc23f2685a0c5f910085713bf36e2c2b3646",
+    "sha256": "a762da7420b507a76a25d5291472cc23f2685a0c5f910085713bf36e2c2b3646"
+  },
+  "armor_steps.opus": {
+    "title": "Armored steps (mix)",
+    "author": "Nox_Sound, CAT-FOX_ALEX, kermite607",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#armor_steps",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/armor_steps.opus#sha256=e8a5def40d85f3f00e97c20a334a4cec07748e46055b34ca53080961875b0a4f",
+    "sha256": "e8a5def40d85f3f00e97c20a334a4cec07748e46055b34ca53080961875b0a4f"
+  },
+  "footsteps_soft.opus": {
+    "title": "Quiet footsteps (excerpt)",
+    "author": "Nox_Sound",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Nox_Sound/sounds/543685/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/footsteps_soft.opus#sha256=5bd076a4e3b378281ccf3504b44d9a14d860cb43d2d23b9c84527ca3bb8b249a",
+    "sha256": "5bd076a4e3b378281ccf3504b44d9a14d860cb43d2d23b9c84527ca3bb8b249a"
+  },
+  "legs_skitter.opus": {
+    "title": "Skittering legs (mix)",
+    "author": "c64cosmin",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/c64cosmin/sounds/828623/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/legs_skitter.opus#sha256=09abc5144430f4ab496c91a3a079d090a8b7663c6ff5fcbfc46a29be615b8956",
+    "sha256": "09abc5144430f4ab496c91a3a079d090a8b7663c6ff5fcbfc46a29be615b8956"
+  },
+  "shallow_wading.opus": {
+    "title": "Shallow wading (mix)",
+    "author": "ChristopherJngs, ryansitz",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#shallow_wading",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/shallow_wading.opus#sha256=b315d9c2ca7062754552b1c5cd2c579c8e36fe464d021b02da0eb7a3fd75ddc5",
+    "sha256": "b315d9c2ca7062754552b1c5cd2c579c8e36fe464d021b02da0eb7a3fd75ddc5"
+  },
+  "heavy_tread.opus": {
+    "title": "Heavy tread (mix)",
+    "author": "Nox_Sound",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Nox_Sound/sounds/543685/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/heavy_tread.opus#sha256=b2da6c6e9546be698ae42e20e8231df7a0d36bdf721bc956ca2df89b1e91aef9",
+    "sha256": "b2da6c6e9546be698ae42e20e8231df7a0d36bdf721bc956ca2df89b1e91aef9"
+  },
+  "wings_small.opus": {
+    "title": "Small wings (mix)",
+    "author": "tommy_mooney, zazz.sound.design",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wings_small",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wings_small.opus#sha256=46751ba3b58e848eb60f8201238d6e6b6bc070147a9d5b952326892c5f13e028",
+    "sha256": "46751ba3b58e848eb60f8201238d6e6b6bc070147a9d5b952326892c5f13e028"
+  },
+  "wings_insect.opus": {
+    "title": "Insect wings (mix)",
+    "author": "HYPERBLOODHELL, onehugeeye",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wings_insect",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wings_insect.opus#sha256=7680b4121c923c68ccba81983779d45d55372715fcd8c7eb3eb47ede25f6043a",
+    "sha256": "7680b4121c923c68ccba81983779d45d55372715fcd8c7eb3eb47ede25f6043a"
+  },
+  "steam_vent.opus": {
+    "title": "Steam vent (mix)",
+    "author": "SoundsofTheMachine, SukritSen",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#steam_vent",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/steam_vent.opus#sha256=b0ad97ba79bc3c08b2a7e7f6c69beab9333e853349ac1678f52db66a9ce4a7f7",
+    "sha256": "b0ad97ba79bc3c08b2a7e7f6c69beab9333e853349ac1678f52db66a9ce4a7f7"
+  },
+  "clockwork_turn.opus": {
+    "title": "Clockwork winding (mix)",
+    "author": "SoundsofTheMachine, robindouglasjohnson",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#clockwork_turn",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/clockwork_turn.opus#sha256=8b880c1484a183f8d9ae30f6b769137097ec55d5c5cc505cb25ef8feac4cafc9",
+    "sha256": "8b880c1484a183f8d9ae30f6b769137097ec55d5c5cc505cb25ef8feac4cafc9"
+  },
+  "digital_glitch.opus": {
+    "title": "Digital glitch (mix)",
+    "author": "JacksonMiller0, JW_Audio",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#digital_glitch",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/digital_glitch.opus#sha256=c70c9565c08cee0538d1f0be0be38bbd2089a42dd48eb5f472215abce36f7533",
+    "sha256": "c70c9565c08cee0538d1f0be0be38bbd2089a42dd48eb5f472215abce36f7533"
+  },
+  "hydraulic_step.opus": {
+    "title": "Hydraulic step (mix)",
+    "author": "CheatinSloth, Artem_Zaitsev, SoundsofTheMachine",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hydraulic_step",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hydraulic_step.opus#sha256=f24f93eb2694c1c91f3380d88e50cd3d24065313754f13959f76f840ab0b4a06",
+    "sha256": "f24f93eb2694c1c91f3380d88e50cd3d24065313754f13959f76f840ab0b4a06"
+  },
+  "slime_slide.opus": {
+    "title": "Slime sliding (mix)",
+    "author": "breadparticles, Archos, gbnelso",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#slime_slide",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/slime_slide.opus#sha256=8b8f23c4789d83c25dfb659dc76856e2ebbf80baaefb203c2ac66cbdaf42a402",
+    "sha256": "8b8f23c4789d83c25dfb659dc76856e2ebbf80baaefb203c2ac66cbdaf42a402"
+  },
+  "many_heads.opus": {
+    "title": "Overlapping growls (mix)",
+    "author": "NicknameLarry, ecfike, up2067433",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#many_heads",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/many_heads.opus#sha256=2faa840d7996047f882513133a74f32ef0d9be4ff49d6f46161c9402775372e2",
+    "sha256": "2faa840d7996047f882513133a74f32ef0d9be4ff49d6f46161c9402775372e2"
+  },
+  "many_hisses.opus": {
+    "title": "Overlapping hisses (mix)",
+    "author": "SukritSen, up2067433",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#many_hisses",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/many_hisses.opus#sha256=dee46b515d75433e45acd501e9e7d4275349826c4715c9020eae4f9ece06510a",
+    "sha256": "dee46b515d75433e45acd501e9e7d4275349826c4715c9020eae4f9ece06510a"
+  },
+  "water_surge.opus": {
+    "title": "Surging water (mix)",
+    "author": "nincamindza07, gbnelso",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#water_surge",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/water_surge.opus#sha256=b960cca8697a1d4cd417df294aa4794631dd407e4cf6582c23c51ee89ade7ff7",
+    "sha256": "b960cca8697a1d4cd417df294aa4794631dd407e4cf6582c23c51ee89ade7ff7"
+  },
+  "mandibles_click.opus": {
+    "title": "Clicking mandibles (mix)",
+    "author": "LucasDuff, qubodup",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#mandibles_click",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/mandibles_click.opus#sha256=fcb7e716b8689b6b7f35c385e1e32bc21fdf5f7ff555c0f79d7366e7675fd5d6",
+    "sha256": "fcb7e716b8689b6b7f35c385e1e32bc21fdf5f7ff555c0f79d7366e7675fd5d6"
+  },
+  "wrappings_drag.opus": {
+    "title": "Dragging wrappings (mix)",
+    "author": "zazz.sound.design, Starvolt",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wrappings_drag",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wrappings_drag.opus#sha256=d61e73db1ddd665e45808d94d64a5f25a5c053a89f8b7ebf975d006eda5461d1",
+    "sha256": "d61e73db1ddd665e45808d94d64a5f25a5c053a89f8b7ebf975d006eda5461d1"
+  },
+  "roots_creak.opus": {
+    "title": "Creaking roots (mix)",
+    "author": "sit_walk, IENBA, Rudmer_Rotteveel",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#roots_creak",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/roots_creak.opus#sha256=b386e792a6e72e200b2e60c52133e57d496534c17dfd6dadfece8d55b93df865",
+    "sha256": "b386e792a6e72e200b2e60c52133e57d496534c17dfd6dadfece8d55b93df865"
+  },
+  "burrow_pass.opus": {
+    "title": "Burrowing (mix)",
+    "author": "BonginkosiMakhubu190225, Nox_Sound, mrspivey",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#burrow_pass",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/burrow_pass.opus#sha256=60209a59752c694b04cf2ec92869926714f517f3d3e1170f7b3a3de6a69e7ca5",
+    "sha256": "60209a59752c694b04cf2ec92869926714f517f3d3e1170f7b3a3de6a69e7ca5"
+  },
+  "small_chatter.opus": {
+    "title": "Creature chatter (mix)",
+    "author": "Joao_Janz",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Joao_Janz/sounds/482364/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/small_chatter.opus#sha256=05a279fb6fa9958e6aa823fc034c5078e73068062142f9a2e057ef37e67ead3a",
+    "sha256": "05a279fb6fa9958e6aa823fc034c5078e73068062142f9a2e057ef37e67ead3a"
+  },
+  "siren_song.opus": {
+    "title": "Siren song (excerpt)",
+    "author": "ellenmentor",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/ellenmentor/sounds/419161/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/siren_song.opus#sha256=6859ad2637ee8d54090e5262f77c474919cbd9f1d6e063fab963cef9e79b8871",
+    "sha256": "6859ad2637ee8d54090e5262f77c474919cbd9f1d6e063fab963cef9e79b8871"
+  },
+  "maw_snap.opus": {
+    "title": "Snapping jaws (mix)",
+    "author": "Archos, Wigglesworth, SoundsofTheMachine",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#maw_snap",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/maw_snap.opus#sha256=fa07a2766ad70954f6eb8d7a3be3595bb6d7614760316aa52227ee1d32132892",
+    "sha256": "fa07a2766ad70954f6eb8d7a3be3595bb6d7614760316aa52227ee1d32132892"
+  },
+  "hound_bark.opus": {
+    "title": "Hound bark (excerpt)",
+    "author": "abhisheky948",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/abhisheky948/sounds/625501/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/hound_bark.opus#sha256=3db729cc44c720ff1674516ebb3c7e61676ddb48d57e4a2ab311f189d68dda60",
+    "sha256": "3db729cc44c720ff1674516ebb3c7e61676ddb48d57e4a2ab311f189d68dda60"
+  },
+  "radio_static.opus": {
+    "title": "Radio static (mix)",
+    "author": "AnusProductions, JacksonMiller0",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#radio_static",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/radio_static.opus#sha256=aa40a86c5ef37f7c8bb03ba9916330853355d327b1fe2900f63934b2179c8929",
+    "sha256": "aa40a86c5ef37f7c8bb03ba9916330853355d327b1fe2900f63934b2179c8929"
+  },
+  "wind_howl.opus": {
+    "title": "Howling gust (excerpt)",
+    "author": "Qvantor",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Qvantor/sounds/877970/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wind_howl.opus#sha256=1e54dcb66811613226a66d1870c4af614beabe74d7f10c4b8301e4f4ed87d36b",
+    "sha256": "1e54dcb66811613226a66d1870c4af614beabe74d7f10c4b8301e4f4ed87d36b"
+  },
+  "solo_yell.opus": {
+    "title": "Lone battle yell (excerpt)",
+    "author": "AugustSandberg",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/AugustSandberg/sounds/265554/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/solo_yell.opus#sha256=9c9bf83bc4fd899a98f84a442c864832a6ef8f2808e7455601a97ce38bd54fd1",
+    "sha256": "9c9bf83bc4fd899a98f84a442c864832a6ef8f2808e7455601a97ce38bd54fd1"
+  },
+  "bull_snort.opus": {
+    "title": "Bull snort (mix)",
+    "author": "TheKingOfGeeks360",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#bull_snort",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/bull_snort.opus#sha256=5bf734671908220666212f5b782cda11890b6712a3b2cfdcaa3278e15fa85cb8",
+    "sha256": "5bf734671908220666212f5b782cda11890b6712a3b2cfdcaa3278e15fa85cb8"
+  },
+  "cloth_flap.opus": {
+    "title": "Heavy cloth (mix)",
+    "author": "zazz.sound.design, ssierra1202",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#cloth_flap",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/cloth_flap.opus#sha256=5949a8448858e21952eba23bcfad37f590c6f13528eb1e36c7d43f920ec2e62f",
+    "sha256": "5949a8448858e21952eba23bcfad37f590c6f13528eb1e36c7d43f920ec2e62f"
+  },
+  "kit_shift.opus": {
+    "title": "Shifting gear (mix)",
+    "author": "IENBA, Hano_van_Dalen, wjb_88",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#kit_shift",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/kit_shift.opus#sha256=e12baa0a5a587681699577b5fd8fa1380e7a641bb97bd5cbb0afbf45b1fa9192",
+    "sha256": "e12baa0a5a587681699577b5fd8fa1380e7a641bb97bd5cbb0afbf45b1fa9192"
+  },
+  "mechanical_growl.opus": {
+    "title": "Mechanical growl (mix)",
+    "author": "15GPanskaBokstefflova_Nicola, D31V228, JacksonMiller0",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#mechanical_growl",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/mechanical_growl.opus#sha256=f41c064e52f994d850311e869d8ba3294e5d983021969d87c89a989559569d00",
+    "sha256": "f41c064e52f994d850311e869d8ba3294e5d983021969d87c89a989559569d00"
+  },
+  "jackal_yelp.opus": {
+    "title": "Wild canine yelp (excerpt)",
+    "author": "darcydunes",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/darcydunes/sounds/833773/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/jackal_yelp.opus#sha256=6cc7c1d4c64367297f89c3f46ba287200ecfcaf83c3bed0886a91862d2c0db91",
+    "sha256": "6cc7c1d4c64367297f89c3f46ba287200ecfcaf83c3bed0886a91862d2c0db91"
+  },
+  "injector_hiss.opus": {
+    "title": "Injector hiss (mix)",
+    "author": "Coniela, RICHERlandTV, Hano_van_Dalen",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#injector_hiss",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/injector_hiss.opus#sha256=845ae2b1284f0d49fe701b16c5494f3943ee3ac3226ab0f8b9e4b1448f826b8f",
+    "sha256": "845ae2b1284f0d49fe701b16c5494f3943ee3ac3226ab0f8b9e4b1448f826b8f"
+  },
+  "turbine_flyby.opus": {
+    "title": "Turbine flyby (mix)",
+    "author": "mrspivey, gladkiy",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#turbine_flyby",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/turbine_flyby.opus#sha256=cf3e514280bb32408f6e60d5c84b7c083103e6a0432cebf1259a7dff5a0ef66c",
+    "sha256": "cf3e514280bb32408f6e60d5c84b7c083103e6a0432cebf1259a7dff5a0ef66c"
+  },
+  "cloak_shift.opus": {
+    "title": "Cloaking field (mix)",
+    "author": "JacksonMiller0, CheatinSloth",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#cloak_shift",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/cloak_shift.opus#sha256=846aee3ff385d971ebb7e64d31c67ddc830ee560b26c22944a0b9c4b42b2e9dd",
+    "sha256": "846aee3ff385d971ebb7e64d31c67ddc830ee560b26c22944a0b9c4b42b2e9dd"
+  },
+  "living_flame.opus": {
+    "title": "Living flame (mix)",
+    "author": "magnuswaker, weaveofkev",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#living_flame",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/living_flame.opus#sha256=6ce152e69bf9039332db575fb5201fc8b27679b20666927e9971c15d7b1cfd29",
+    "sha256": "6ce152e69bf9039332db575fb5201fc8b27679b20666927e9971c15d7b1cfd29"
+  },
+  "colossal_call.opus": {
+    "title": "Colossal bellow (mix)",
+    "author": "NicknameLarry, TheKingOfGeeks360, ecfike",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#colossal_call",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/colossal_call.opus#sha256=ad546d78355e39815b4e432c407e9115f5da84964e29df5748c59e25bf9f502a",
+    "sha256": "ad546d78355e39815b4e432c407e9115f5da84964e29df5748c59e25bf9f502a"
+  },
+  "rail_pass.opus": {
+    "title": "Rail pass (excerpt)",
+    "author": "gladkiy",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/gladkiy/sounds/333364/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/rail_pass.opus#sha256=15c839430dec28ca9a87e0d86d5ca3ceed2096fc155dd9f595ea1aab5323345c",
+    "sha256": "15c839430dec28ca9a87e0d86d5ca3ceed2096fc155dd9f595ea1aab5323345c"
+  },
+  "loom_cycle.opus": {
+    "title": "Loom shuttle (mix)",
+    "author": "Naïma, SoundsofTheMachine",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#loom_cycle",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/loom_cycle.opus#sha256=ac0d729d6954c4e46c0ce7d35c6b4da01975dd5c5ad0bf81b53b8a1e86d4068f",
+    "sha256": "ac0d729d6954c4e46c0ce7d35c6b4da01975dd5c5ad0bf81b53b8a1e86d4068f"
+  },
+  "ritual_murmur.opus": {
+    "title": "Ritual humming (mix)",
+    "author": "mahakush",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/mahakush/sounds/368817/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/ritual_murmur.opus#sha256=2352bf4754afd7d4a087824445cd6ff46586916ece77361868c700ee78d425cc",
+    "sha256": "2352bf4754afd7d4a087824445cd6ff46586916ece77361868c700ee78d425cc"
+  },
+  "heavy_engine.opus": {
+    "title": "Heavy engine (excerpt)",
+    "author": "canucklovingbrit",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/canucklovingbrit/sounds/478134/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/heavy_engine.opus#sha256=e1c1a8796ad2dcaef6a5ee12eb4a00d36fdbd74058ba06f96d14e08d3e0da7aa",
+    "sha256": "e1c1a8796ad2dcaef6a5ee12eb4a00d36fdbd74058ba06f96d14e08d3e0da7aa"
+  },
+  "raptor_cry.opus": {
+    "title": "Hawk cry (excerpt)",
+    "author": "Vrymaa",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Vrymaa/sounds/770032/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/raptor_cry.opus#sha256=91b5ad7096a40e4a4da287b429a6103cfd24703efc96bb335042a3bfef36b02a",
+    "sha256": "91b5ad7096a40e4a4da287b429a6103cfd24703efc96bb335042a3bfef36b02a"
+  },
+  "owl_bellow.opus": {
+    "title": "Owl bellow (mix)",
+    "author": "Gerent, NicknameLarry",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#owl_bellow",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/owl_bellow.opus#sha256=c016312dcffa81e226ca2f9544c8fe6dbe7efc7b512aefe04dd61e98f399da76",
+    "sha256": "c016312dcffa81e226ca2f9544c8fe6dbe7efc7b512aefe04dd61e98f399da76"
+  },
+  "wyrmling_call.opus": {
+    "title": "Wyrmling call (excerpt)",
+    "author": "up2067433",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/up2067433/sounds/686722/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/wyrmling_call.opus#sha256=1632c0c2cae23d08033a018b30f1740a1567aec2ffd2a9def2a65744b0142887",
+    "sha256": "1632c0c2cae23d08033a018b30f1740a1567aec2ffd2a9def2a65744b0142887"
+  },
+  "boar_grunt.opus": {
+    "title": "Boar grunt (excerpt)",
+    "author": "TheKingOfGeeks360",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/TheKingOfGeeks360/sounds/842313/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/boar_grunt.opus#sha256=a91d233396c6ecf3120e5874d38d866528725f033d2e22074372e4aff8617502",
+    "sha256": "a91d233396c6ecf3120e5874d38d866528725f033d2e22074372e4aff8617502"
+  },
+  "vial_clink.opus": {
+    "title": "Vial clink (mix)",
+    "author": "Hano_van_Dalen, jaeger2801",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#vial_clink",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/vial_clink.opus#sha256=a0d5e5f3614190afe74f16283ef08e399037c4555bbd695c4e04bd3312946dc3",
+    "sha256": "a0d5e5f3614190afe74f16283ef08e399037c4555bbd695c4e04bd3312946dc3"
+  },
+  "microbots_unfold.opus": {
+    "title": "Microbots unfolding (mix)",
+    "author": "D31V228, SoundsofTheMachine",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#microbots_unfold",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/microbots_unfold.opus#sha256=5831a50a13ae95e9c05b8c6482862e90a4db8bbffc27549512f05c3cde314024",
+    "sha256": "5831a50a13ae95e9c05b8c6482862e90a4db8bbffc27549512f05c3cde314024"
+  },
+  "foghorn_call.opus": {
+    "title": "Foghorn (excerpt)",
+    "author": "Danjocross",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Danjocross/sounds/507472/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/foghorn_call.opus#sha256=998305243f191b053f6739bc8c6df26e96b08f8f862f0fae16e88e341092a5d0",
+    "sha256": "998305243f191b053f6739bc8c6df26e96b08f8f862f0fae16e88e341092a5d0"
+  },
+  "shutter_click.opus": {
+    "title": "Camera shutter (excerpt)",
+    "author": "Tonik1105",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/Tonik1105/sounds/520684/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/shutter_click.opus#sha256=740f19a0528e592cdc031bd68837995d7dd48eb221746b1cc6bdb20ca58ada03",
+    "sha256": "740f19a0528e592cdc031bd68837995d7dd48eb221746b1cc6bdb20ca58ada03"
+  },
+  "watch_tick.opus": {
+    "title": "Watch ticking (excerpt)",
+    "author": "blukotek",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/blukotek/sounds/412751/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/watch_tick.opus#sha256=0e4b0469af30d690f07474c5e57d518ea80dea6f617a6648b7619ce43fd3ec9e",
+    "sha256": "0e4b0469af30d690f07474c5e57d518ea80dea6f617a6648b7619ce43fd3ec9e"
+  },
+  "oar_stroke.opus": {
+    "title": "Oar stroke (mix)",
+    "author": "brunoboselli, gbnelso",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#oar_stroke",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/oar_stroke.opus#sha256=dc2b27dfc9b186b03cd314460b3a6dda105a4b8756627f6e5eb9b7d8340d10e7",
+    "sha256": "dc2b27dfc9b186b03cd314460b3a6dda105a4b8756627f6e5eb9b7d8340d10e7"
+  },
+  "watch_whistle.opus": {
+    "title": "Watch whistle (excerpt)",
+    "author": "strongbot",
+    "license": "Public domain (CC0)",
+    "source": "https://freesound.org/people/strongbot/sounds/568995/",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/watch_whistle.opus#sha256=89bd5aa56124c693258d1add6a35f22390e2321b7b2f845aec0ddb05d5a70972",
+    "sha256": "89bd5aa56124c693258d1add6a35f22390e2321b7b2f845aec0ddb05d5a70972"
+  },
+  "charge_up.opus": {
+    "title": "Weapon charging (mix)",
+    "author": "Hemplock, Qvantor",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#charge_up",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/charge_up.opus#sha256=698495727a79757939861587235c1241bc165abca11613fbde3d367a50326ced",
+    "sha256": "698495727a79757939861587235c1241bc165abca11613fbde3d367a50326ced"
+  },
+  "ad_chime.opus": {
+    "title": "Advertising chime (mix)",
+    "author": "Qvantor, JacksonMiller0",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#ad_chime",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/ad_chime.opus#sha256=5bc824bb94de0013d6950dff55e43002d9e791546a2b55c8f00f2a161f8b08cd",
+    "sha256": "5bc824bb94de0013d6950dff55e43002d9e791546a2b55c8f00f2a161f8b08cd"
+  },
+  "heavy_electric_arc.opus": {
+    "title": "Heavy electrical arc (mix)",
+    "author": "Wakerone, Qvantor, loganzsound, kev_durr, Qvantor",
+    "license": "Public domain (CC0)",
+    "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#heavy_electric_arc",
+    "url": "https://raw.githubusercontent.com/Lebbitheplow/open-game-master/main/public/ambience/heavy_electric_arc.opus#sha256=a52e1853c5884af999b94087e6275dcbc8d1d7a3207dbdfd390231ec7e9c12ea",
+    "sha256": "a52e1853c5884af999b94087e6275dcbc8d1d7a3207dbdfd390231ec7e9c12ea"
   }
 }

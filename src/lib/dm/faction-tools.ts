@@ -7,6 +7,7 @@ import { getParty } from "@/lib/db/party";
 import { listPlaceRecords } from "@/lib/db/place-states";
 import { listSheets } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
+import type { FactKnownBy } from "@/lib/dm/fact-logic";
 import { clampReputation, reputationWord, type Faction } from "@/lib/dm/faction-logic";
 import { setStanding, worshippersOf } from "@/lib/dm/faction-ranks";
 import { standingWith } from "@/lib/dm/faction-standing";
@@ -110,8 +111,15 @@ export function placesCanChange(campaignId: string): boolean {
 // own, so on a table with a god adjust_reputation may name whose; a table
 // without one is not offered the field and pays nothing for it. A table
 // where a place's state can matter is offered the place fields of
-// faction_note; any other keeps the plain note.
-export function factionToolsFor(campaignId: string): ToolDef[] {
+// faction_note; any other keeps the plain note. A list that is held steady
+// (turn.ts steadyTurnTools) has room for every field and is offered them from
+// the first scene: the world named its first faction mid-fight, both tools
+// changed shape at the prompt's start, and a local narrator read 65K tokens
+// again, 148 seconds on a BC-250 (2026-12-22).
+export function factionToolsFor(campaignId: string, steady = false): ToolDef[] {
+  if (steady) {
+    return factionTools;
+  }
   const god = listFactions(campaignId).some((faction) => faction.kind === "deity");
   const places = placesCanChange(campaignId);
   return factionTools.map((tool) => {
@@ -170,7 +178,7 @@ export function handleAdjustReputation(campaign: Campaign, rawArguments: string)
   };
 }
 
-function recordMove(campaign: Campaign, faction: Faction, delta: number, reason: string, whose: string) {
+function recordMove(campaign: Campaign, faction: Faction, delta: number, reason: string, whose: string, knownBy: FactKnownBy = "party") {
   if (!reason) {
     return;
   }
@@ -179,7 +187,8 @@ function recordMove(campaign: Campaign, faction: Faction, delta: number, reason:
     category: "world",
     subject: faction.name,
     fact: `${whose} with ${faction.name} ${delta > 0 ? "rose" : "fell"}: ${reason}`,
-    knownBy: "party",
+    // Standing with one the party has not heard of is the GM's to know.
+    knownBy: faction.hidden ? "dm" : knownBy,
     source: "manual",
   });
   publishEphemeral(campaign.id, "facts_updated", {});
@@ -203,7 +212,7 @@ function adjustFavour(campaign: Campaign, faction: Faction, delta: number, reaso
   const moves = targets.map((sheet) => {
     const before = standingWith(campaign.id, faction, sheet.id);
     const moved = setStanding(campaign, faction, before + delta, sheet.id);
-    recordMove(campaign, faction, delta, reason, `${sheet.name}'s favour`);
+    recordMove(campaign, faction, delta, reason, `${sheet.name}'s favour`, [sheet.id]);
     return { character: sheet.name, before, after: moved.after, standing: reputationWord(moved.after), ...(moved.notes.length ? { ranks: moved.notes } : {}) };
   });
   return { ok: true, faction: faction.name, favour: moves };
@@ -307,7 +316,9 @@ export function handleFactionNote(campaign: Campaign, rawArguments: string): Too
     category: "world",
     subject: faction.name,
     fact: args.note,
-    knownBy: args.secret ? "dm" : "party",
+    // A note does not name to the party a faction the author kept from them:
+    // that is for the story to do, or for whoever steers it.
+    knownBy: args.secret || faction.hidden ? "dm" : "party",
     source: "manual",
   });
   publishEphemeral(campaign.id, "facts_updated", {});

@@ -146,6 +146,12 @@ export function campaignPayload(draft: CampaignDraft, { solo, aiNarrates }: Pick
       // default, nothing is decided by it before the first scene, and it
       // matters only once a lasting companion travels with the party, so it
       // lives in the campaign's Bonds settings (AGENTS.md settings rule 2).
+      //
+      // `storyTranslation`: whether a paid model may put the story into each
+      // player's own language. A free one does so by itself; on a paid one it
+      // starts off, since it spends the host's money, and it matters only once
+      // someone at the table reads another language, which nobody knows before
+      // they sit down. It is in the settings panel's World group.
     },
   };
 }

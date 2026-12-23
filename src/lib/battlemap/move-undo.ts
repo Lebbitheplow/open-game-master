@@ -11,7 +11,7 @@
 // In memory, on globalThis so dev-mode HMR cannot fork the map: a restart
 // forgets what could be taken back, and every move simply stands.
 
-import { listTokens, moveToken } from "@/lib/db/battle-maps";
+import { getBattleMap, listTokens, moveToken } from "@/lib/db/battle-maps";
 import { listEnemies, type Encounter } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
@@ -50,7 +50,9 @@ const byId = (a: { id: string }, b: { id: string }) => (a.id < b.id ? -1 : a.id 
 
 // Everything that changes when anything else happens in the fight: whose turn
 // and what it has spent, where every figure stands and how far it has moved,
-// every enemy's hit points and conditions, and the mover's own. Explored
+// every enemy's hit points and conditions, the mover's own, and the ground:
+// a floor that opened or a wall that rose since (moving-parts.ts) may be the
+// very square a step back would set them on. Explored
 // squares are not part of it: a walk that uncovers any is never kept
 // (revealedSince), so what is kept saw nothing new.
 export function boardState(encounter: Pick<Encounter, "id" | "round" | "turnIndex" | "turnBudget">, mapId: string, sheetId: string): string {
@@ -59,6 +61,7 @@ export function boardState(encounter: Pick<Encounter, "id" | "round" | "turnInde
     round: encounter.round,
     turnIndex: encounter.turnIndex,
     budget: encounter.turnBudget,
+    ground: getBattleMap(mapId)?.terrain ?? null,
     tokens: listTokens(mapId)
       .sort(byId)
       .map((token) => [token.id, token.x, token.y, token.movedThisRound]),

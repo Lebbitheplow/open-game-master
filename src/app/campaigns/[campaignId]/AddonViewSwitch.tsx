@@ -150,7 +150,7 @@ export function AddonViewSwitch({
   const more = pointer && canInstall === true;
   if (!views.length && !more) return null;
   const active = views.find((view) => boardViewKey(view) === value) ?? null;
-  const options = [{ key: "", label: "Board", hint: "The built-in board" }, ...views.map((view) => ({ key: boardViewKey(view), label: view.title, hint: `${view.description || view.title}, from ${addonByText(view)}` }))];
+  const options = [{ key: "", label: t("Board"), hint: t("The built-in board") }, ...views.map((view) => ({ key: boardViewKey(view), label: view.title, hint: `${view.description || view.title}, from ${addonByText(view)}` }))];
   // Shaped like the Move pills beside it (BoardMoveModes.tsx), in the board
   // chrome's fixed colours: the board stays dark in the day theme, where the
   // amber scale turns dark brown and would vanish here.
@@ -171,8 +171,8 @@ export function AddonViewSwitch({
   if (!views.length) return <div className="flex flex-wrap items-center gap-1.5">{moreLink}</div>;
   return (
     <div className="flex flex-wrap items-center gap-1.5">
-      <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="How the board is drawn" data-pill-group="">
-        <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a86a6]">View</span>
+      <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label={t("How the board is drawn")} data-pill-group="">
+        <span className="text-[10px] uppercase tracking-[0.14em] text-[#8a86a6]">{t("View")}</span>
       {options.map((option, index) => {
         const on = value === option.key;
         return (

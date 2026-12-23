@@ -1,5 +1,10 @@
 {
-  "_note": "Objects and decals rejected on the contact sheets. The value is a seed salt: a rejected asset re-renders with it, and the same salt always gives the same re-roll. Reviewed 2026-09-16 (first Flux run).",
+  "_note": "Objects and decals rejected on the contact sheets. The value is a seed salt: a rejected asset re-renders with it, and the same salt always gives the same re-roll. Reviewed 2026-09-16 (first Flux run). `picked` holds the seed of an asset chosen from several candidates on a review sheet (2026-12-22: the lever, the pressure plate and the cracks of the moving parts).",
+  "picked": {
+    "lever": 1492598066,
+    "pressure-plate": 536457611,
+    "cracked-ground": 1143850149
+  },
   "rejected": {
     "altar": "b",
     "anthill": "b",

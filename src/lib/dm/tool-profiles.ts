@@ -181,7 +181,7 @@ export const TOOL_GROUPS: Record<ToolGroupId, { summary: string; tools: readonly
   picture: { summary: "a picture of the scene", tools: ["generate_image"] },
   // Opened by itself while the board keeps something from the players
   // (ProfileSignals.boardSecrets); one call away to hide something first.
-  secrets: { summary: "hiding or showing a creature, marker or secret door on the map", tools: ["hide_or_reveal"] },
+  secrets: { summary: "hiding or showing a creature, marker or secret door on the map, changing its ground", tools: ["hide_or_reveal", "shift_ground"] },
   // The cores, last so a tool another group names opens that group first
   // (groupOfTool). Every compact call offers them whole but the narrowest,
   // the essentials step of compactToolsThatFit (src/lib/dm/turn.ts), where

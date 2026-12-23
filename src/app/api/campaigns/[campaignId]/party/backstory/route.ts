@@ -3,6 +3,8 @@ import { isErrorResponse, isLead, requireVoice, type MemberContext } from "@/lib
 import { updateParty } from "@/lib/db/party";
 import { listSheets } from "@/lib/db/sheets";
 import { draftPartyBackstory } from "@/lib/dm/party-draft";
+import { hiddenFactionIds } from "@/lib/db/factions";
+import { publicParty } from "@/lib/dm/party-logic";
 import { mayWritePartyBackstory, PARTY_BACKSTORY_MAX, PARTY_BACKSTORY_REFUSAL } from "@/lib/dm/party-story";
 import { publishPersisted } from "@/lib/events";
 import { isWorkshop } from "@/lib/workshop/kind";
@@ -73,7 +75,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
       backstoryAt: text ? new Date().toISOString() : "",
     }));
     publishPersisted(campaignId, "party_updated", { party });
-    return Response.json({ party });
+    return Response.json({ party: publicParty(party, hiddenFactionIds(campaignId)) });
   }
 
   const characters = partyCharacters(campaignId);

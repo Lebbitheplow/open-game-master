@@ -107,7 +107,9 @@ import { badArguments, toolError, type ToolError, type ToolResult } from "@/lib/
 import { echoStrikeFrom, moveEcho } from "@/lib/dm/mt-fb-echo";
 import { moveMind } from "@/lib/dm/scribe-mind";
 import { findNamed, textKey } from "@/lib/language/text-logic";
+import { pushedOnto } from "@/lib/battlemap/drop-logic";
 import { settleDrops } from "@/lib/dm/drops";
+import { landPush } from "@/lib/dm/push-landing";
 
 export { landTheFlightless } from "@/lib/dm/token-state";
 
@@ -790,7 +792,7 @@ export function handleMoveToken(
       publishBattleMapUpdate(campaign.id);
       releaseGrapplesOutOfReach(campaign);
       // Out over the drop, the rider falls (drops.ts).
-      const zoneEffects = [...(together ? [] : zonesAfterMove(campaign, encounter.id, { kind: "enemy", refId: rider.id }, from, walkedPart(way, out.at), {})), ...settleDrops(campaign)];
+      const zoneEffects = [...(together ? [] : zonesAfterMove(campaign, encounter.id, { kind: "enemy", refId: rider.id }, from, walkedPart(way, out.at), { forced: true })), ...settleDrops(campaign)];
       return {
         ok: true,
         name: moverName,
@@ -825,7 +827,7 @@ export function handleMoveToken(
       publishBattleMapUpdate(campaign.id);
       releaseGrapplesOutOfReach(campaign);
       const leashesEnded = afterMoveLeashes(campaign);
-      const zoneEffects = [...zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: rider.id }, from, walkedPart(way, out.at), {}), ...settleDrops(campaign)];
+      const zoneEffects = [...zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: rider.id }, from, walkedPart(way, out.at), { forced: true }), ...settleDrops(campaign)];
       return {
         ok: true,
         name: moverName,
@@ -843,7 +845,7 @@ export function handleMoveToken(
   // an enemy walking on its own keeps to the ground.
   const traits =
     resolved.kind === "enemy" && !args.forced
-      ? enemyMoveTraits(map.width, tokens, resolved.token, encounter.id)
+      ? enemyMoveTraits(map.width, tokens, allowance?.fly ? { ...resolved.token, movement: "fly" } : resolved.token, encounter.id)
       : withBrink(false);
   // A frightened or turned enemy takes a way that never comes nearer what
   // it fears, when there is one: the cheapest path stepped closer first, and
@@ -1058,7 +1060,7 @@ export function handleMoveToken(
   }
   // The spell areas walked (or pushed) into: their saves and damage (zone-triggers.ts).
   // The creature walking is the one that walked in: a mount under its rider, not the rider whose token it moves.
-  const zoneEffects = zonesAfterMove(campaign, encounter.id, { kind: resolved.token.kind, refId: moverId }, origin, walked, { careful });
+  const zoneEffects = zonesAfterMove(campaign, encounter.id, { kind: resolved.token.kind, refId: moverId }, origin, walked, { careful, forced: Boolean(args.forced) });
   // Who it came near, on record for what answers a creature moving up (move-near.ts).
   recordMovesNear(campaign.id, tokens, resolved.token, origin, walked);
   // An enemy entering an aura that asks once (Avenging Angel's aura of
@@ -1072,12 +1074,16 @@ export function handleMoveToken(
     addFound(map.id, walked.map((step) => tileIndex(map.width, step.x, step.y)));
   }
   zoneEffects.push(...settleDrops(campaign));
+  // Where it stands now: a web, a trap or a floor that opened may have ended
+  // the walk short of where it was going, and the storyteller plays on from
+  // the square named here. Off the board (down the drop), where it went over.
+  const stands = getTokenByRef(map.id, moverId) ?? landing;
   return {
     ok: true,
     name: moverName,
-    at: `(${landing.x},${landing.y})`,
+    at: `(${stands.x},${stands.y})`,
     ...(setDown.length ? { dragged: draggedWords(setDown) } : {}),
-    ...distancesFrom(tokens, resolved.token, landing),
+    ...distancesFrom(tokens, resolved.token, stands),
     ...(zoneEffects.length ? { zoneEffects } : {}),
     ...(leashesEnded.length ? { released: leashesEnded.join(" ") } : {}),
     ...(opportunity.length
@@ -1197,11 +1203,11 @@ function leavesSaddle(campaign: Campaign, rider: EncounterEnemy, at: { x: number
 // A creature a push or a pull carried out over the drop falls (drops.ts);
 // the lines ride on the result for the door that made the push to tell.
 type ForcedMove = { moved: true; at: { x: number; y: number }; fell?: string[] } | { moved: false; reason: string };
-function overTheEdge(campaign: Campaign, outcome: ForcedMove): ForcedMove {
+function overTheEdge(campaign: Campaign, outcome: ForcedMove, refId: string, from: { x: number; y: number }): ForcedMove {
   if (!outcome.moved) {
     return outcome;
   }
-  const fell = settleDrops(campaign);
+  const fell = landPush(campaign, refId, from);
   return fell.length ? { ...outcome, fell } : outcome;
 }
 
@@ -1250,8 +1256,11 @@ export function pushTokenAway(
   if (refused === "taken") {
     return { moved: false, reason: "someone stands behind it" };
   }
+  if (pushedOnto(map.terrain, map.width, map.height, target, at, saddle ? 1 : tokenFootprint(target)) === "wall") {
+    return { moved: false, reason: "it is down in the pit, and the pit's wall is behind it" };
+  }
   if (saddle) {
-    return overTheEdge(campaign, "rider" in saddle ? leavesSaddle(campaign, saddle.rider, at) : characterLeavesSaddle(campaign, map, saddle.riderId, at));
+    return overTheEdge(campaign, "rider" in saddle ? leavesSaddle(campaign, saddle.rider, at) : characterLeavesSaddle(campaign, map, saddle.riderId, at), targetRef, { x: target.x, y: target.y });
   }
   moveToken(target.id, at.x, at.y, target.movedThisRound);
   // The pair's token pushed with the pair on it (the mount was named) is a mount moved against its will (mount-moved.ts),
@@ -1270,7 +1279,7 @@ export function pushTokenAway(
   // holding them 5 feet back stayed grappled.
   releaseGrapplesOutOfReach(campaign);
   publishBattleMapUpdate(campaign.id);
-  return overTheEdge(campaign, { moved: true, at });
+  return overTheEdge(campaign, { moved: true, at }, targetRef, { x: target.x, y: target.y });
 }
 
 // A pull: the target goes one square straight toward whoever pulls it, and
@@ -1309,7 +1318,7 @@ export function pullTokenToward(
     return { moved: false, reason: "someone stands in the way" };
   }
   if (saddle) {
-    return overTheEdge(campaign, "rider" in saddle ? leavesSaddle(campaign, saddle.rider, at) : characterLeavesSaddle(campaign, map, saddle.riderId, at));
+    return overTheEdge(campaign, "rider" in saddle ? leavesSaddle(campaign, saddle.rider, at) : characterLeavesSaddle(campaign, map, saddle.riderId, at), targetRef, { x: target.x, y: target.y });
   }
   moveToken(target.id, at.x, at.y, target.movedThisRound);
   // The pair's token pulled with the pair on it is a mount moved against its
@@ -1326,7 +1335,7 @@ export function pullTokenToward(
   // holding them 5 feet back stayed grappled.
   releaseGrapplesOutOfReach(campaign);
   publishBattleMapUpdate(campaign.id);
-  return overTheEdge(campaign, { moved: true, at });
+  return overTheEdge(campaign, { moved: true, at }, targetRef, { x: target.x, y: target.y });
 }
 
 // ---- spatial checks for pc_attack ----

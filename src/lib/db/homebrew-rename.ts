@@ -128,6 +128,7 @@ function carrySheets(campaignId: string, rename: SheetRenamer, entry: HomebrewEn
       features: json("features_json", []),
       equipment: json("equipment_json", []),
       featChoices: json("feat_choices_json", undefined),
+      extraFeats: json("extra_feats_json", undefined),
       concentratingOn: typeof row.concentrating_on === "string" ? row.concentrating_on : null,
     };
     const out = renameSheetRefs(sheet, rename);
@@ -139,7 +140,7 @@ function carrySheets(campaignId: string, rename: SheetRenamer, entry: HomebrewEn
     const next = out.sheet;
     db.prepare(
       `UPDATE character_sheets SET subclass = ?, classes_json = ?, spellcasting_json = ?, feats_json = ?, features_json = ?,
-         equipment_json = ?, feat_choices_json = ?, concentrating_on = ?, updated_at = ? WHERE id = ?`,
+         equipment_json = ?, feat_choices_json = ?, extra_feats_json = ?, concentrating_on = ?, updated_at = ? WHERE id = ?`,
     ).run(
       next.subclass,
       row.classes_json === null || row.classes_json === undefined ? null : JSON.stringify(next.classes),
@@ -148,6 +149,7 @@ function carrySheets(campaignId: string, rename: SheetRenamer, entry: HomebrewEn
       JSON.stringify(next.features),
       JSON.stringify(next.equipment),
       row.feat_choices_json === null || row.feat_choices_json === undefined ? null : JSON.stringify(next.featChoices ?? {}),
+      Array.isArray(next.extraFeats) && next.extraFeats.length ? JSON.stringify(next.extraFeats) : null,
       next.concentratingOn,
       nowIso(),
       String(row.id),

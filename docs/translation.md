@@ -55,8 +55,9 @@ table, and your name joins it with your first translation.
 | Content pack readings | `src/lib/content/reading-<code>/` | Optional: the pack's spells, items, classes and the rest, each pinned to a print of its English source (`node scripts/reading-prints.mjs` makes the prints). Russian has one today; its README says how a record matches. |
 | The apps' own screens | `src/renderer/shell-language.ts` in [open-game-master-client](https://github.com/Lebbitheplow/open-game-master-client) | The few lines the desktop and phone apps draw before a server answers. |
 
-The story itself is not translated: the AI GM writes it in the table's
-language (see [Playing in your language](#playing-in-your-language)).
+The story itself has no catalog: the AI GM writes it in the table's language,
+and the table's model translates it for players who read another (see
+[Playing in your language](#playing-in-your-language)).
 
 ## How the interface catalog works
 
@@ -231,6 +232,25 @@ The interface language and the table language are two settings:
   model for its long-story memory; see [the engines](engines.md) and
   [storage](storage.md).
 
+Players at one table can read different languages. A player whose menus are
+in another language than the table's reads what the GM narrates and what the
+other players say in their own, with the original one tap away, and may write
+in it: their line is put into the table's language for the GM and the engine.
+
+- The table's language stays the only one the story is kept in. A translation
+  is a view, made once per language and message by the table's utility model
+  (or its storyteller), and never read by the GM, the memory or the rules.
+- Names of characters, people and places stay as the table writes them, so
+  they match the sheets and the map. Spells take their name in the reader's
+  menus.
+- It happens by itself on a model that costs the host nothing. On a paid
+  model the host turns it on under **Table settings > World**, where the
+  switch appears once someone at the table reads another language.
+- Read-aloud, whispers, side chat, recaps, quests, handouts and the journal
+  stay in the table's language.
+- Chinese works for reading and writing this way, although no table can have
+  it as its own language yet.
+
 The GM's own instructions to the model stay in English, whatever the table
 plays in: models follow English instructions best, and are told which
 language to write. Nothing about a translation changes them.
@@ -287,3 +307,8 @@ Every contributor writes English; nobody has to translate their own feature.
   is what most pull requests here do), or to none, and they read English
   until a translation pass fills them. A line in `fr.json` that another
   catalog lacks fails the tests.
+- `scripts/test-untranslated-text.mjs` fails when a screen or a route's
+  error shows English outside `t()`. What was already untranslated is
+  listed in `scripts/untranslated-text.json`, which only shrinks: when you
+  translate one of those lines, run
+  `node scripts/shrink-untranslated-text.mjs` and commit the shorter list.
