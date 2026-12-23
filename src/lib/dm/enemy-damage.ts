@@ -14,7 +14,6 @@ import { getFloor, setFloor, type Campaign } from "@/lib/db/campaigns";
 import { burnWebUnder } from "@/lib/dm/zone-cast";
 import { lightOil } from "@/lib/dm/gear-zones";
 import { endEncounter, getActiveEncounter, getEncounter, getEnemy, listEnemies, patchEnemyHp, saveEncounter, setEnemyConcentration, type Encounter, type EncounterEnemy, patchEnemyConditions } from "@/lib/db/encounters";
-import { listRemovals } from "@/lib/db/fight-removals";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { settleDying } from "@/lib/dm/death";
@@ -58,7 +57,7 @@ import { turncoatsAfterTheFight } from "@/lib/dm/departure";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { unknownRef, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
-import { findNamed, textKey } from "@/lib/language/text-logic";
+import { textKey } from "@/lib/language/text-logic";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { sheetSide, standingOn } from "@/lib/dm/combatant";
 import { applySheetFoeDamage, type SheetFoeBlow } from "@/lib/dm/sheet-foe-damage";
@@ -73,7 +72,7 @@ import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
-import { hostilesNotIn, outsiderRefusal } from "@/lib/dm/cast-foes";
+import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
 import { neverFoughtLine } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
@@ -121,10 +120,7 @@ export function unknownEnemyRef(encounterId: string, field: string, ref: string 
     return outsider;
   }
   const living = listEnemies(encounterId).filter((enemy) => enemy.status === "alive");
-  // A name the storyteller read before a person took the creature out of the
-  // fight (fight-removal.ts): told so, or it looks for the typo.
-  const gone = findNamed(listRemovals(encounterId), ref ?? "", (removal) => [removal.name, removal.enemyId]);
-  const words = gone ? [`${gone.name} was taken out of this fight and is not in it: go on without it.`, tail].filter(Boolean).join(" ") : tail;
+  const words = [encounter ? takenOutLine(encounter, ref) : null, tail].filter(Boolean).join(" ");
   return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), words);
 }
 

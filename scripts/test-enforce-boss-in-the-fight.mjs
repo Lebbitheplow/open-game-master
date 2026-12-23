@@ -30,6 +30,7 @@ const { handleAoeDamage } = await import("../src/lib/dm/aoe-damage.ts");
 const { hostilesNotInBlock } = await import("../src/lib/dm/cast-foes-scene.ts");
 const { personIsHere, repeatsTheFallen, standInCr } = await import("../src/lib/dm/cast-foes-logic.ts");
 const { evaluateEncounter } = await import("../src/lib/srd/encounter-math.ts");
+const { takeOutOfFight } = await import("../src/lib/dm/fight-removal.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { getNpcByName, setNpcState } = await import("../src/lib/db/npcs.ts");
 const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
@@ -189,6 +190,28 @@ await test("The rats fall and she never fought: the end says so, the state says 
   }
   const right = ai("start_encounter", { enemies: [{ monster: boss }, RATS] });
   assert.equal(right.ok, true, right.error);
+});
+
+await test("Taken out of the fight by hand, she is not asked straight back in, while it runs or once it is won", async () => {
+  const boss = await newBoss();
+  assert.equal(ai("start_encounter", { enemies: [{ monster: boss }, RATS] }).ok, true);
+  const hers = world.enemies().find((enemy) => enemy.displayName === boss);
+  assert.ok(takeOutOfFight(world.campaign(), hers.id));
+  assert.equal(hostilesNotInBlock(world.campaign()), "", "GAME STATE asks for her with add_enemies");
+  for (const refused of [
+    ai("enemy_attack", { enemyId: boss, targetCharacterId: hero.id }),
+    await world.invoke("pc_attack", { characterId: hero.id, targetEnemyId: boss, weapon: "Longsword" }),
+    ai("aoe_damage", { enemyIds: [boss], damage: "2d6", damageType: "fire", saveAbility: "dex", dc: 12, reason: "a trap" }),
+  ]) {
+    assert.match(refused.error, new RegExp(`${boss} was taken out of this fight and is not in it: go on without it`));
+    assert.doesNotMatch(refused.error, /add_enemies/);
+  }
+  const end = fell();
+  assert.equal(end.outcome, "victory");
+  assert.equal(end.stillStanding, undefined);
+  assert.equal(hostilesNotInBlock(world.campaign()), "");
+  // The lead can still have her come back.
+  assert.equal(ai("start_encounter", { enemies: [{ monster: boss }] }).ok, true);
 });
 
 await test("What the repeat guard leaves alone: other creatures, a person's own call, a prepared fight, a boss sent elsewhere, an hour later", async () => {

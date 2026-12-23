@@ -2,7 +2,7 @@
 // spell planned by aoe-spell.ts, an enemy's breath or spell by enemy-casting.ts,
 // a trap). Split out of encounter-tools-extra.ts; never imports encounter-tools.
 
-import { outsiderRefusal } from "@/lib/dm/cast-foes";
+import { outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
 import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { proofUnresisted } from "@/lib/dm/genre-gh-proof";
@@ -358,7 +358,7 @@ export function handleAoeDamage(
       return unknownRef("target", unmatched.join(", "), [
         ...living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })),
         ...sheets.map((sheet) => ({ id: sheet.id, name: sheet.name })),
-      ]);
+      ], unmatched.map((ref) => takenOutLine(encounter, ref)).filter(Boolean).join(" "));
     }
     return {
       error:
