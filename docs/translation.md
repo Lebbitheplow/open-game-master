@@ -307,3 +307,8 @@ Every contributor writes English; nobody has to translate their own feature.
   is what most pull requests here do), or to none, and they read English
   until a translation pass fills them. A line in `fr.json` that another
   catalog lacks fails the tests.
+- `scripts/test-untranslated-text.mjs` fails when a screen or a route's
+  error shows English outside `t()`. What was already untranslated is
+  listed in `scripts/untranslated-text.json`, which only shrinks: when you
+  translate one of those lines, run
+  `node scripts/shrink-untranslated-text.mjs` and commit the shorter list.
