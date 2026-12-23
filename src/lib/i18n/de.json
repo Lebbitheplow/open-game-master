@@ -15353,7 +15353,9 @@
     "Camera shutter": "Kameraverschluss",
     "Watch ticking": "Tickende Uhr",
     "Oar stroke": "Ruderschlag",
-    "Name the part and what to do with it.": "Nenne den Teil und was mit ihm geschehen soll."
+    "Name the part and what to do with it.": "Nenne den Teil und was mit ihm geschehen soll.",
+    "Moving part": "Beweglicher Teil",
+    "Floors that open, gates on levers, rising water: ground that changes in play.": "Böden, die sich öffnen, Gitter an Hebeln, steigendes Wasser: Gelände, das sich im Spiel verändert."
   },
   "contexts": {
     "Transcript": {

@@ -15353,7 +15353,9 @@
     "Camera shutter": "Déclencheur d’appareil photo",
     "Watch ticking": "Tic-tac de montre",
     "Oar stroke": "Coup de rame",
-    "Name the part and what to do with it.": "Indique l’élément et ce qu’il faut en faire."
+    "Name the part and what to do with it.": "Indique l’élément et ce qu’il faut en faire.",
+    "Moving part": "Élément mobile",
+    "Floors that open, gates on levers, rising water: ground that changes in play.": "Sols qui s’ouvrent, herses à levier, eau qui monte : un terrain qui change en cours de partie."
   },
   "contexts": {
     "Surface": {

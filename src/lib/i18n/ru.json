@@ -23312,7 +23312,9 @@
     "Camera shutter": "Затвор камеры",
     "Watch ticking": "Тиканье часов",
     "Oar stroke": "Взмах весла",
-    "Name the part and what to do with it.": "Укажите часть и что с ней сделать."
+    "Name the part and what to do with it.": "Укажите часть и что с ней сделать.",
+    "Moving part": "Подвижная часть",
+    "Floors that open, gates on levers, rising water: ground that changes in play.": "Раскрывающиеся полы, решётки на рычагах, прибывающая вода: местность, которая меняется по ходу игры."
   },
   "contexts": {
     "Home": {

@@ -15353,7 +15353,9 @@
     "Camera shutter": "Obturador de cámara",
     "Watch ticking": "Tictac de reloj",
     "Oar stroke": "Golpe de remo",
-    "Name the part and what to do with it.": "Indica la parte y qué hacer con ella."
+    "Name the part and what to do with it.": "Indica la parte y qué hacer con ella.",
+    "Moving part": "Parte móvil",
+    "Floors that open, gates on levers, rising water: ground that changes in play.": "Suelos que se abren, rejas con palanca, agua que sube: terreno que cambia durante la partida."
   },
   "contexts": {
     "Surface": {

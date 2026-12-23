@@ -15353,7 +15353,9 @@
     "Camera shutter": "相机快门",
     "Watch ticking": "怀表滴答声",
     "Oar stroke": "划桨声",
-    "Name the part and what to do with it.": "请指明机关以及要对它做什么。"
+    "Name the part and what to do with it.": "请指明机关以及要对它做什么。",
+    "Moving part": "活动机关",
+    "Floors that open, gates on levers, rising water: ground that changes in play.": "会打开的地板、由拉杆控制的闸门、上涨的水：在游戏中变化的地形。"
   },
   "contexts": {
     "Surface": {

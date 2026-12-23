@@ -15353,7 +15353,9 @@
     "Camera shutter": "Kamera deklanşörü",
     "Watch ticking": "Saat tik takı",
     "Oar stroke": "Kürek çekişi",
-    "Name the part and what to do with it.": "Parçayı ve ona ne yapılacağını belirtin."
+    "Name the part and what to do with it.": "Parçayı ve ona ne yapılacağını belirtin.",
+    "Moving part": "Hareketli parça",
+    "Floors that open, gates on levers, rising water: ground that changes in play.": "Açılan zeminler, kollu kapılar, yükselen su: oyun sırasında değişen zemin."
   },
   "contexts": {
     "Surface": {
