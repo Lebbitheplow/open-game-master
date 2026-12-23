@@ -1428,7 +1428,7 @@
     "sha256": "a762da7420b507a76a25d5291472cc23f2685a0c5f910085713bf36e2c2b3646"
   },
   "armor_steps.opus": {
-    "title": "Armoured steps (mix)",
+    "title": "Armored steps (mix)",
     "author": "Nox_Sound, CAT-FOX_ALEX, kermite607",
     "license": "Public domain (CC0)",
     "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#armor_steps",

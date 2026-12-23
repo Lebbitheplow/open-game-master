@@ -725,7 +725,7 @@ const CREATURE_STINGS: AmbienceCue[] = [
   sound("sting", "rat_squeak", "Rat squeaks", "sewer", "Several sharp little squeaks in quick succession.", 0.44),
   sound("sting", "electric_arc", "Electrical arc", "thunder", "A brief electrical buzz breaks into sharp snapping sparks.", 0.5),
   sound("sting", "heavy_electric_arc", "Heavy electrical arc", "thunder", "A rising electrical buzz breaks into a thunderous crack and trailing sparks.", 0.375),
-  sound("sting", "armor_steps", "Armoured steps", "sword_clash", "Measured boots accompanied by the clink of mail and shifting plates.", 0.54),
+  sound("sting", "armor_steps", "Armored steps", "sword_clash", "Measured boots accompanied by the clink of mail and shifting plates.", 0.54),
   sound("sting", "footsteps_soft", "Quiet footsteps", "dungeon", "Three light shoe contacts with very little echo.", 0.44),
   sound("sting", "legs_skitter", "Skittering legs", "cave", "Many tiny rapid taps move past and stop.", 0.5),
   sound("sting", "shallow_wading", "Shallow wading", "splash", "Feet push through a puddle with small splashes and trailing drips.", 0.54),
