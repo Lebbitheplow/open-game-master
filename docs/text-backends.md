@@ -166,7 +166,7 @@ A server that keeps what it has read does not read it again at all:
   to spare.
 - **Snapshots on disk** (`--slot-save-path /some/folder/`, with the trailing
   slash), for a machine whose memory is all spoken for. The app notices the
-  flag and drives it: each prompt start is saved when the turn that read it
+  flag and drives it (on a `--models-preset` router too): each prompt start is saved when the turn that read it
   ends, and restored before the call that needs it, at a fight's start and
   end, after the server restarts, and when another table has had the slot.
   Measured on the BC-250 with gpt-oss-20b: 0.6 seconds to save, 0.6 to 0.8 to
@@ -183,9 +183,9 @@ end of the rules. Its default keeps enough of them. A machine short of memory th
 keeps few (`--ctx-checkpoints`; 63 MB each on Qwen4 35B) loses that one in a turn of
 several calls, and the next turn reads everything again. The app notices, once, and
 from then on puts the rules back from a snapshot after each turn, so such a server
-wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS and a
-96K window: `-np 3 --ctx-checkpoints 7 -cms 5632` with the snapshots on. More slots
-or more checkpoints ran it out of memory.
+wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS is
+[the 16 GB command](#the-16-gb-tier-qwen4-35b-a3b); more slots or more checkpoints
+ran it out of memory.
 
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
 
@@ -267,24 +267,29 @@ llama.cpp loads the second itself. The Engram can stay on disk, which is what
 
 ```bash
 llama-server -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --alias qwen4-35b \
-  -c 98304 -np 4 --kv-unified --kv-unified-per-slot 65536 \
+  -c 98304 -np 3 --kv-unified \
   --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
-  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 --ctx-checkpoints 8 \
+  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 \
+  --ctx-checkpoints 7 -cms 5632 --slot-save-path /home/you/llama-slots/ \
   --jinja --reasoning off \
   --temp 0.7 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 \
   --port 8001
 ```
 
-- **`-np 4 --kv-unified`** is the setting that made it fast. With `-np 2`,
-  llama-server's choice of the slot used longest ago handed a small helper call
-  the story's slot, which wiped the cached prompt of about 48K tokens and forced a
-  full read again (about 2 minutes on the BC-250). Four slots sharing one cache
-  keep it.
-- **`-c 98304` with `--kv-unified-per-slot 65536`**: the four slots share one
-  96K cache and each is capped at 64K, so `/props` reports a 64K window and Open
-  Game Master packs its prompt against 64K on its own, leaving the helper calls
-  room beside the story. Without the cap the prompt is packed against the whole
-  96K. The flag is in every llama.cpp build since b10662.
+- **`-c 98304`, with no cap per slot**: a window of about 70K tokens or more holds
+  one tool list for in and out of a fight, so nothing at the prompt's start changes
+  through a campaign and the server keeps what it read. Open Game Master reads the
+  96K from `/props`; there is nothing to set in the app.
+- **`-np 3 --kv-unified`**: three slots share that window. The app sends a table's
+  turns to the first, the readers' long instructions to the second and short helper
+  calls to the third, so none takes the story's prompt.
+- **`--slot-save-path`**: a folder that exists, with about 3 GB free. Qwen4 can only
+  go back to a checkpoint, and a turn of several calls loses the one at the end of
+  the rules; the app puts the rules back from this folder while the table reads
+  (see The prompt cache). Without it such a turn is followed by a full read, 105 to
+  148 seconds on the BC-250.
+- **`--ctx-checkpoints 7 -cms 5632`**: how many checkpoints a slot keeps (63 MB each)
+  and how far apart. A machine with memory to spare can leave both out.
 - **`--cache-ram 0` on unified memory** (Apple silicon, AMD Ryzen AI Max, small
   boards like the BC-250): llama-server's default 8 GB prompt cache in host
   memory comes out of the same memory the GPU uses, and it got a 12B model
@@ -308,15 +313,26 @@ with 24 GB or more of unified memory.
 The smaller UD-IQ1_M quantization (11.3 GB) reads prompts only about 25% faster
 and costs accuracy, so it is not recommended.
 
-Measured with `scripts/smoke-local.mjs` (Open Game Master 0.48.1, the full rules,
-the prompt packed at 64K) on the BC-250 (Vulkan, llama.cpp build 13623, commit
-471dec17a): four scenarios, the skirmish (9 turns), the town (8), refusals (5) and
-questions (10), 32 turns in all. A missed turn lacks the tool call it needs; a
-refused call is one the engine turned down.
+Measured with `scripts/smoke-local.mjs` on the BC-250 (Vulkan, llama.cpp build
+13623, commit 471dec17a), the full rules. Seconds a turn with these flags, leaving
+out each scenario's first turn, which reads the rules once (28 turns over the
+skirmish, the town, refusals and questions):
+
+| | 0.48.1, four slots capped at 64K | 0.49.0 and the flags above |
+|---|---|---|
+| Median | 43 | 30 |
+| Mean | 71 | 40 |
+| Slowest | 272 | 67, and two of about 150 where the app learned that this server forgets |
+
+The app and the flags belong together: 0.48.1 with these flags was slower than
+before (349 seconds at worst).
+
+How well each plays was counted on 0.48.1 (32 turns). A missed turn lacks the tool
+call it needs; a refused call is one the engine turned down.
 
 | Model | Missed turns | Refused calls | Seconds a turn: median, mean, worst | Notes |
 |---|---|---|---|---|
-| Qwen4-35B-A3B UD-IQ2_XXS, `-c 98304 -np 4 --kv-unified` | 2 of 32 | 5 | 52, 79, 272 | 0 errors, no planning leaked; 13.4 GB in use; richer narration |
+| Qwen4-35B-A3B UD-IQ2_XXS | 2 of 32 | 5 | 52, 79, 272 | 0 errors, no planning leaked; 13.4 GB in use; richer narration |
 | gpt-oss-20b MXFP4, `-c 65536 -np 2 --kv-unified` | 4 of 32 | 24 | 38, 54, 139 | leaked its planning into the narration twice |
 
 Qwen4's slips in that run: it called Detect Magic a cantrip, and said Second
@@ -443,9 +459,10 @@ Qwen4-35B-A3B there is the 16 GB command above with `--cache-ram 0` added:
 
 ```bash
 llama-server -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --alias qwen4-35b \
-  -c 98304 -np 4 --kv-unified --kv-unified-per-slot 65536 \
+  -c 98304 -np 3 --kv-unified \
   --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU \
-  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 --ctx-checkpoints 8 \
+  -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 \
+  --ctx-checkpoints 7 -cms 5632 --slot-save-path /home/you/llama-slots/ \
   --jinja --reasoning off \
   --temp 0.7 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 \
   --cache-ram 0 --port 8001
@@ -465,12 +482,12 @@ llama-server -m gpt-oss-20b-MXFP4.gguf --alias gpt-oss-20b \
 - With `--kv-unified` the `-c` is shared by all the slots. Without
   `--kv-unified-per-slot`, `/props` reports it whole for each: a GM turn and the
   app's helper calls running at once must fit in it together. A fight on the full
-  rules runs to about 52K tokens. With two slots a helper call could take the
-  story's slot and its cached prompt; Qwen4's four slots (above) keep it.
+  rules runs to about 52K tokens.
 - `--cache-ram 0` keeps llama-server from holding extra prompt cache in system
   memory, which on this box is the memory the model needs.
 - `--slot-save-path` gives it the disk instead (see The prompt cache): the folder
-  must exist, and the path ends with a slash. Allow about 3 GB.
+  must exist, and the path ends with a slash. Allow about 3 GB. With it the app
+  names the slot of every call, so a helper call never takes the story's.
 
 ## Local models (legacy "Local" provider, Ollama)
 

@@ -68,6 +68,11 @@ const REUSED_AT_LEAST_TOKENS = 1_000;
 type Narrator = {
   id: string;
   base: string;
+  // Named in every request about the slots: a llama-server that hosts several
+  // models (router mode, which the desktop app's own AI engine runs in) hands
+  // it to the one that owns them, and refuses one that names none. A server
+  // with one model ignores it.
+  model: string;
   auth: string;
   // The names of this narrator's files on its disk.
   prefix: string;
@@ -158,6 +163,8 @@ async function getJson(narrator: Pick<Narrator, "base" | "auth">, path: string):
   }
 }
 
+const modelQuery = (narrator: Pick<Narrator, "model">) => `model=${encodeURIComponent(narrator.model)}`;
+
 // Asks the server whether it saves slots, and how many it has. An action it
 // does not know is refused by name only when slot actions are on, and touches
 // no slot (a restore of a file that is not there would clear one).
@@ -169,6 +176,7 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
   const narrator: Narrator = known ?? {
     id,
     base,
+    model: address.model.trim(),
     auth,
     prefix: `ogm-${createHash("sha1").update(id).digest("hex").slice(0, 8)}`,
     offered: false,
@@ -185,12 +193,12 @@ async function probe(address: NarratorAddress): Promise<Narrator | null> {
   };
   narrator.auth = auth;
   try {
-    const answer = await post(narrator, "/slots/0?action=probe", {}, PROBE_TIMEOUT_MS);
+    const answer = await post(narrator, "/slots/0?action=probe", { model: narrator.model }, PROBE_TIMEOUT_MS);
     narrator.offered = slotActionsOffered(answer.status, answer.text);
     if (narrator.offered) {
       // How many slots: /props says, and the slots themselves when it does not.
-      const props = (await getJson(narrator, `/props?model=${encodeURIComponent(address.model)}`)) as { total_slots?: unknown } | null;
-      const slots = Number(props?.total_slots) >= 1 ? null : await getJson(narrator, "/slots");
+      const props = (await getJson(narrator, `/props?${modelQuery(narrator)}`)) as { total_slots?: unknown } | null;
+      const slots = Number(props?.total_slots) >= 1 ? null : await getJson(narrator, `/slots?${modelQuery(narrator)}`);
       const total = Number(props?.total_slots) >= 1 ? Number(props?.total_slots) : Array.isArray(slots) ? slots.length : 1;
       narrator.totalSlots = Math.max(1, Math.floor(total));
     }
@@ -279,7 +287,7 @@ function noteForgets(narrator: Narrator): void {
 async function slotAction(narrator: Narrator, slot: number, action: "save" | "restore", file: string): Promise<boolean> {
   const started = Date.now();
   try {
-    const answer = await post(narrator, `/slots/${slot}?action=${action}`, { filename: file }, SNAPSHOT_ACTION_TIMEOUT_MS);
+    const answer = await post(narrator, `/slots/${slot}?action=${action}`, { model: narrator.model, filename: file }, SNAPSHOT_ACTION_TIMEOUT_MS);
     if (answer.status !== 200) {
       console.warn(`[dm] the narrator could not ${action} a prompt snapshot (${answer.status}): ${answer.text.slice(0, 200)}`);
       return false;
@@ -303,7 +311,7 @@ function tableSlot(narrator: Narrator, campaignId: string): number {
 }
 
 async function restartedSince(narrator: Narrator, slot: number): Promise<boolean> {
-  return slotIsEmpty(await getJson(narrator, "/slots"), slot);
+  return slotIsEmpty(await getJson(narrator, `/slots?${modelQuery(narrator)}`), slot);
 }
 
 // Before a table's call whose first message is `key`: the slot the call goes

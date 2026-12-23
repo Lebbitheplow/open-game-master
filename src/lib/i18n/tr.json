@@ -6626,6 +6626,7 @@
     "llama-server command": "llama-server komutu",
     "llama-server command for a 16 GB card": "16 GB'lık kart için llama-server komutu",
     "On a Mac, a Ryzen AI Max or any machine whose graphics share system memory, add --cache-ram 0.": "Bir Mac'te, bir Ryzen AI Max'te ya da grafiği sistem belleğini paylaşan herhangi bir makinede --cache-ram 0 ekleyin.",
+    "Make a folder named slots where you run it, with about 3 GB free: the rules are kept there, so a turn does not read them all again.": "Komutu çalıştırdığınız yerde slots adında, yaklaşık 3 GB boş alanı olan bir klasör oluşturun: kurallar orada saklanır, böylece bir tur hepsini yeniden okumaz.",
     "Or gpt-oss-20b on a 16 GB card, for an older llama.cpp or shorter turns:": "Ya da daha eski bir llama.cpp veya daha kısa turlar için 16 GB'lık bir kartta gpt-oss-20b:",
     "llama-server command for gpt-oss-20b": "gpt-oss-20b için llama-server komutu",
     "Use the latest llama.cpp release: the CUDA build for an NVIDIA card, the Vulkan build for AMD (ROCm also works on supported cards) and Intel Arc, the macOS build on Apple silicon. The same flags work on Windows, Linux and macOS.": "En son llama.cpp sürümünü kullanın: NVIDIA kartı için CUDA derlemesi, AMD (desteklenen kartlarda ROCm de çalışır) ve Intel Arc için Vulkan derlemesi, Apple silicon'da macOS derlemesi. Aynı seçenekler Windows, Linux ve macOS'ta çalışır.",

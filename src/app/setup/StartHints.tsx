@@ -58,17 +58,21 @@ export function StartHints({ inContainer, machine }: { inContainer: boolean; mac
         </div>
         <div>
           <span className="mb-1 block">{t("llama.cpp on a 16 GB card (Qwen4-35B-A3B at UD-IQ2_XXS, both of its files in one folder):")}</span>
-          {/* Four slots sharing one cache: with two, llama-server handed a
-              helper call the story's slot and read the whole ~48K prompt
-              again (about 2 minutes on a BC-250). The cache is 96K and each
-              slot is capped at 64K, so /props reports 64K and the prompt is
-              packed for it. */}
+          {/* The flags of the 16 GB section of docs/text-backends.md: a slot
+              for the turn, one for the readers' long instructions and one for
+              short calls, on one 96K window, which holds one tool list in and
+              out of a fight. The rules are kept in the slots folder and put
+              back from it, where losing them had the whole prompt read again
+              (about 2 minutes on a BC-250). */}
           <CopyLine
-            text={`llama-server -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --alias qwen4-35b -c 98304 -np 4 --kv-unified --kv-unified-per-slot 65536 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 --ctx-checkpoints 8 --jinja --reasoning off --temp 0.7 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --port 8001${inContainer ? " --host 0.0.0.0" : ""}`}
+            text={`llama-server -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --alias qwen4-35b -c 98304 -np 3 --kv-unified --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 --ctx-checkpoints 7 -cms 5632 --slot-save-path slots --jinja --reasoning off --temp 0.7 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --port 8001${inContainer ? " --host 0.0.0.0" : ""}`}
             label={t("llama-server command for a 16 GB card")}
           />
           <span className="mt-1 block">
             {t("On a Mac, a Ryzen AI Max or any machine whose graphics share system memory, add --cache-ram 0.")}
+          </span>
+          <span className="mt-1 block">
+            {t("Make a folder named slots where you run it, with about 3 GB free: the rules are kept there, so a turn does not read them all again.")}
           </span>
         </div>
         <div>
