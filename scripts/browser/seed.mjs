@@ -1553,6 +1553,54 @@ const factionRanks = {};
   }
 }
 
+// A god two of the party name as patron, on a table of its own per viewport
+// (scenario god-favour-private): the player's Wren stands at +2 and holds its
+// first rank, another player's Tamsin at +1. The lead runs the table.
+const godFavour = {};
+{
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  const other = world.addUser("faithful");
+  setUserPassword(other.id, await hashPassword(PASSWORD), false);
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `God Favour Table (${viewport})`,
+      description: "A table where two characters follow one god.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    for (const user of [player, other]) {
+      const seated = campaigns.joinByInviteCode(user.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) {
+        throw new Error(`could not seat a player at the god favour table: ${seated.error}`);
+      }
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "cleric", level: 2 }));
+    const tamsin = sheets.createSheet(table.id, other.id, 2, heroInput({ name: "Tamsin Vole", class: "paladin", level: 2 }));
+    const god = insertFaction(table.id, {
+      name: "The Morning Lord",
+      blurb: "The sun that rises over the fens.",
+      kind: "deity",
+      values: { honours: ["laid_to_rest", "mercy"], abhors: ["necromancy"] },
+      ranks: [
+        { id: "devout", at: 2, name: "Devout", title: "Dawnsworn", blessing: { name: "Dawn's Grace", modifiers: [{ field: "save", mode: "add", value: 1 }] } },
+        { id: "herald", at: 4, name: "Herald of Dawn", gift: { name: "Sunlit censer", priceCp: 500 } },
+        { id: "chosen", at: 5, name: "Chosen of Morning" },
+      ],
+    });
+    setParty(table.id, {
+      ...getParty(table.id),
+      patrons: { [wren.id]: god.id, [tamsin.id]: god.id },
+      favour: { [wren.id]: { [god.id]: 2 }, [tamsin.id]: { [god.id]: 1 } },
+    });
+    godFavour[viewport] = { id: table.id, god: god.id, wren: wren.id, tamsin: tamsin.id, other: other.username };
+  }
+}
+
 // A fight opened from farther off than any board holds, per viewport (issue
 // 741): it threw after the map was written and left a black board.
 const longOpening = {};
@@ -6474,6 +6522,7 @@ const ids = {
   storyPrep,
   livingWorld,
   factionRanks,
+  godFavour,
   longOpening,
   fightInBuilding,
   enemyTurns,
@@ -6612,6 +6661,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(storyPrep).map(([viewport, table]) => [table.id, `Story Prep Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(livingWorld).map(([viewport, table]) => [table.id, `Living World Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(godFavour).map(([viewport, table]) => [table.id, `God Favour Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(factionRanks).map(([viewport, table]) => [table.id, `Faction Ranks Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),

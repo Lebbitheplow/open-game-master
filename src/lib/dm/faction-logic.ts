@@ -212,13 +212,19 @@ export const FACTION_RULE =
   "Standing (-5 to +5) moves through adjust_reputation, and a member's social checks lean on it; a deed recorded with relationship_beat moves it by itself. Call it for the rest a faction's people see or hear of: a bargain kept or broken, a job finished or failed for them, work for or against their goal. +1 or -1, +2 or -2 for one they will remember, before narrating their reaction; ordinary talk moves nothing.";
 
 // Said only on a table with a god: its favour is each worshipper's own.
-const GOD_RULE = " A god's favour is each worshipper's own: adjust_reputation names the character.";
+// The rest of the table knows whom they worship and nothing more, so the
+// narration must not give it away (faction-ranks.ts).
+const GOD_RULE = " A god's favour is each worshipper's own and private: adjust_reputation names the character, and only that player learns of it.";
 
 // Each god's worshippers, for a god's line: who names it patron, and anyone
 // whose favour with it has moved.
-export type GodsView = { favour: FavourBook; patrons: Readonly<Record<string, string>>; characters: ReadonlyArray<{ id: string; name: string }> };
+export type GodsView = { favour: FavourBook; patrons: Readonly<Record<string, string>>; characters: ReadonlyArray<{ id: string; name: string }>; namesOnly?: boolean };
 
 function godLine(faction: Faction, gods: GodsView): string {
+  if (gods.namesOnly) {
+    const names = gods.characters.filter((character) => gods.patrons[character.id] === faction.id).map((character) => character.name);
+    return `- ${faction.name} (a god; worshipped by ${names.length ? names.join(", ") : "nobody yet"})`;
+  }
   const faithful = gods.characters
     .filter((character) => gods.patrons[character.id] === faction.id || favourOf(gods.favour, character.id, faction.id) !== 0)
     .map((character) => {
@@ -253,7 +259,7 @@ export function renderFactionsForPrompt(
     const rank = faction.kind === "deity" ? "" : rankForPrompt(faction.ranks ?? [], standing);
     const base =
       faction.kind === "deity"
-        ? godLine(faction, gods)
+        ? godLine(faction, dmView ? gods : { ...gods, namesOnly: true })
         : `- ${faction.name} (${faction.attitude} to the party; the party is ${standingWord(standing)} to them, ${standing >= 0 ? "+" : ""}${standing}${rank ? `; ${rank}` : ""})`;
     if (!dmView) {
       return `${base}${faction.blurb ? `: ${faction.blurb}` : ""}`;

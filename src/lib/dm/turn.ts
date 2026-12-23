@@ -1203,7 +1203,7 @@ async function openTurn(
       loreBlock: retrieval.loreBlock,
       loreTrace: retrieval.loreTrace,
       rulesTrace: retrieval.rulesTrace,
-      factionsBlock: factionsBlockFor(campaign.id),
+      factionsBlock: factionsBlockFor(campaign.id, { forTable: oocOnly }),
       worldBlock: world.block,
       shopsBlock: shopsBlock(campaign),
       preparedFightsBlock: preparedFightsBlock(campaign),
@@ -1294,7 +1294,7 @@ async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
+        .filter((fact) => (!oocOnly || (!isStorytellerFact(fact.knownBy) && !Array.isArray(fact.knownBy))) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,
@@ -1344,7 +1344,7 @@ async function openTurn(
               // Who is spoken for, and exclusive (issue 642): only while anyone is.
               ...(romanceEnabled(campaign) ? exclusiveLinesForPrompt(campaignId) : []),
             ],
-      recentWhispers: listRecentWhispersForPrompt(campaignId, 10),
+      recentWhispers: oocOnly ? [] : listRecentWhispersForPrompt(campaignId, 10),
       pendingPlayerWhispers: pendingWhispers.map((whisper) => ({
         from: whisper.characterName,
         content: whisper.content,

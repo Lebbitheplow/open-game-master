@@ -2,6 +2,7 @@ import { openDatabase, type SqliteDatabase } from "./driver.ts";
 import { fileSubAreasByName } from "./place-parents-backfill.ts";
 import { fileAnsweredHeldCards, fileAnsweredRollCards } from "./answered-cards-backfill.ts";
 import { backfillNpcHeard } from "./npc-heard-backfill.ts";
+import { backfillPrivateFavour } from "./private-favour-backfill.ts";
 import { repairSkewedPersonalities } from "./npc-personality-repair.ts";
 import { repairFeatSpellMisreadings } from "./feat-spell-repair.ts";
 import { createHash } from "node:crypto";
@@ -2574,6 +2575,9 @@ function ensureSchema(db: SqliteDatabase) {
     // toward its next minute (src/lib/dm/effects-logic.ts tickRound).
     ["anchor_id", `TEXT`],
     ["anchor_rounds", `INTEGER NOT NULL DEFAULT 0`],
+    // A god's blessing or curse: its own player and the GM read it, the rest
+    // of the table does not (src/lib/dm/effects-logic.ts ownerOnly).
+    ["owner_only", `INTEGER NOT NULL DEFAULT 0`],
   ]);
 
   addColumns("encounters", [
@@ -3914,6 +3918,16 @@ function ensureSchema(db: SqliteDatabase) {
   if (!npcColumns.some((column) => column.name === "heard_at")) {
     addColumns("npcs", [["heard_at", `TEXT NOT NULL DEFAULT ''`]]);
     backfillNpcHeard(db);
+  }
+  // A god's favour is its worshipper's own business
+  // (src/lib/db/private-favour-backfill.ts). One pass, guarded by an
+  // app_settings marker.
+  const favourMarker = db.prepare(`SELECT key FROM app_settings WHERE key = 'private_favour_backfill_done'`).get();
+  if (!favourMarker) {
+    db.transaction(() => {
+      backfillPrivateFavour(db);
+      db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)`).run("private_favour_backfill_done", "true", new Date().toISOString());
+    })();
   }
   // Personalities saved from the skewed name hash move onto the corrected
   // spread, keeping what play drifted (issue 732,

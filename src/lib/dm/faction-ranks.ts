@@ -9,6 +9,7 @@ import { allocateSeq } from "@/lib/db/campaigns";
 import { nowIso } from "@/lib/db/core";
 import { addPlannedEvents } from "@/lib/dm/arc-logic";
 import { tableNote } from "@/lib/dm/between-io";
+import { privateNote } from "@/lib/dm/private-note";
 import { publishEffects } from "@/lib/dm/effect-tools";
 import type { Faction } from "@/lib/dm/faction-logic";
 import {
@@ -39,6 +40,11 @@ import { standingWith } from "@/lib/dm/faction-standing";
 // reads; a rank lost takes its perks back and keeps the gift. Shop prices and
 // rank goods are read at the counter from where the party stands now, so
 // they need no bookkeeping of their own.
+//
+// A god's side of it is between the worshipper and whoever runs the story:
+// the line goes to them as a private note (private-note.ts), the gift is an
+// offer only they see, the blessing is on their own list of effects alone.
+// Whom they worship is all the rest of the table is ever told.
 
 export const RANK_CARD_PREFIX = "rank:";
 
@@ -102,7 +108,8 @@ export function reconcileRankEffects(campaignId: string): boolean {
       remaining: 0,
       saveAbility: "",
       saveDc: 0,
-      visible: true,
+      visible: faction.kind !== "deity",
+      ownerOnly: faction.kind === "deity",
     });
     kept.push({ effectId: effect.id, sheetId: entry.sheetId, factionId: entry.factionId, rankId: entry.rank.id });
     changed = true;
@@ -123,7 +130,11 @@ function giveGift(campaign: Campaign, faction: Faction, rank: FactionRank, sheet
     return null;
   }
   setParty(campaign.id, { ...party, rankGifts: [...party.rankGifts, key] });
-  const reason = `${faction.name}: ${rank.name}`;
+  // The reason lands in the sheet's public history, so a god's says nothing
+  // of the god: the item is in the pack for all to see, where it came from is
+  // not.
+  const deity = faction.kind === "deity";
+  const reason = deity ? "A gift" : `${faction.name}: ${rank.name}`;
   const args = { characterId: sheet.id, item: gift.name, qty: 1, ...(gift.srdName ? { srdName: gift.srdName } : {}), reason };
   const turnId = currentTurnId();
   if (shouldProposeItemChange(campaign.gameSettings.inventoryApprovals, "grant_item", sheet)) {
@@ -137,6 +148,7 @@ function giveGift(campaign: Campaign, faction: Faction, rank: FactionRank, sheet
       summary: `Give ${gift.name} to ${sheet.name}`,
       reason,
       seq: allocateSeq(campaign.id),
+      ownerOnly: deity,
     });
     publishPersisted(campaign.id, "item_proposal_added", { proposal: publicItemProposal(proposal) });
     return `${gift.name} is offered to ${sheet.name} as ${rank.name}'s gift; their player accepts it on their screen.`;
@@ -197,26 +209,37 @@ export function settleRanks(campaign: Campaign, faction: Faction, before: number
   const takers = holders(campaign.id, faction, sheetId);
   const who = deity ? takers[0]?.name ?? "A worshipper" : "The party";
   const notes: string[] = [];
+  // Whom a line is for: the table, or the one worshipper and the GM.
+  const tell = (line: string) => {
+    if (!deity) tableNote(campaign, line, "system-party");
+    else if (takers[0]) privateNote(campaign, takers[0], line);
+  };
   for (const rank of lost) {
     const line = rankNote({ faction: faction.name, deity, who, rank, gained: false });
-    tableNote(campaign, line, "system-party");
+    tell(line);
     notes.push(line);
   }
   for (const rank of gained) {
     const line = rankNote({ faction: faction.name, deity, who, rank, gained: true });
     const said = `${line}${rankPerks(rank) ? ` It brings: ${rankPerks(rank)}.` : ""}`;
-    tableNote(campaign, said, "system-party");
+    tell(said);
     notes.push(said);
     if (rank.gift && campaign.kind !== "workshop") {
       for (const sheet of takers) {
         const given = giveGift(campaign, faction, rank, sheet, rank.gift);
-        if (given) notes.push(given);
+        if (given) {
+          notes.push(given);
+          if (deity) tell(given);
+        }
       }
     }
     if (rank.hook) {
       raiseHook(campaign, faction, rank, who);
       notes.push(`A hook opens (a prep card): ${rank.hook}`);
     }
+  }
+  if (deity) {
+    notes.push(`Only ${who}'s player and the GM are told this: say nothing of it where the others can hear.`);
   }
   reconcileRankEffects(campaign.id);
   if ([...gained, ...lost].some((rank) => rank.priceShift || rank.stock.length)) {
@@ -241,7 +264,9 @@ export function setStanding(campaign: Campaign, faction: Faction, value: number,
   const settled = before === after ? { gained: [], lost: [], notes: [] } : settleRanks(campaign, faction, before, after, sheetId);
   publishEphemeral(campaign.id, "factions_updated", {
     at: Date.now(),
-    ...(settled.gained.length || settled.lost.length ? { rank: { factionId: faction.id, gained: settled.gained.map((rank) => rank.id), lost: settled.lost.map((rank) => rank.id) } } : {}),
+    // Every seat hears this ping, so it names a faction's rank and never a
+    // god's.
+    ...(!deity && (settled.gained.length || settled.lost.length) ? { rank: { factionId: faction.id, gained: settled.gained.map((rank) => rank.id), lost: settled.lost.map((rank) => rank.id) } } : {}),
   });
   const who = deity ? (sheetId ? getSheetById(sheetId)?.name ?? "A worshipper" : "A worshipper") : "The party";
   return { faction, before, after, who, ...settled };

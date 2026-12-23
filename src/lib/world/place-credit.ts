@@ -82,7 +82,8 @@ function favourFor(campaign: Campaign, cause: PlaceCause, before: PlaceState | n
       category: "world",
       subject: god.name,
       fact: `${sheet.name}'s favour with ${god.name} ${delta > 0 ? "rose" : "fell"} for what was done at ${place}: ${DEED_WORDS[deed.beat]}.`,
-      knownBy: "party",
+      // The worshipper's to know, not the party's (faction-ranks.ts).
+      knownBy: [sheet.id],
       source: "simulation",
     });
     notes.push(`${sheet.name}'s favour with ${god.name} moves to ${signed(moved.after)} (${reputationWord(moved.after)}) for it, by the server.`, ...moved.notes);

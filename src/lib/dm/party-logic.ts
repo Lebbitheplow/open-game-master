@@ -127,6 +127,15 @@ export function emptyParty(): PartyState {
   };
 }
 
+// The party as the whole table may read it. Whom each character worships is
+// open; how a god regards them, the gifts and blessings a rank laid and when
+// a standing last moved are not: favour is told through the factions route,
+// which knows whose character the reader plays (faction-view.ts). The books
+// go out empty rather than missing, so an app that reads them finds none.
+export function publicParty(party: PartyState): PartyState {
+  return { ...party, favour: {}, rankGifts: [], rankEffects: [], reputationMovedAt: {}, factionReview: null };
+}
+
 // Anything unreadable reads as an empty party rather than throwing: a corrupt
 // pack should cost the party its rope, not the session.
 export function normalizeParty(raw: unknown): PartyState {

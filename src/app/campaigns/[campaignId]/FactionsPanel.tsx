@@ -67,6 +67,8 @@ export type FactionView = {
   rankId?: string | null;
   nextRankId?: string | null;
   worshippers?: Worshipper[];
+  // Who names this god as patron, by name (capabilities privateFavour).
+  faithful?: Array<{ id: string; name: string }>;
   values?: FactionValues;
 };
 
@@ -105,6 +107,7 @@ export function FactionsPanel({
   const t = useT();
   const showsStanding = !workshop;
   const ranksOffered = hostOffers(useCapabilities(), "factionRanks");
+  const favourPrivate = hostOffers(useCapabilities(), "privateFavour");
   const creditOffered = hostOffers(useCapabilities(), "placeCredit");
   // Asked only as a faction's power is spent to nothing: who brought it down.
   const [fellBy, setFellBy] = useState<"world" | "party">("world");
@@ -248,6 +251,7 @@ export function FactionsPanel({
     setReload((current) => current + 1);
   }
 
+  const ownRank = (faction: FactionView) => (!steersStory && faction.worshippers?.length === 1 ? faction.worshippers[0] : null);
   if (factions === null) {
     return loadError ? <LoadFailed error={loadError} onRetry={() => setReload((current) => current + 1)} /> : <PanelLoading label={t("Reading the banners...")} />;
   }
@@ -415,6 +419,8 @@ export function FactionsPanel({
                   {showsStanding && faction.kind === "deity" ? (
                     <WorshipperFavour
                       worshippers={faction.worshippers ?? []}
+                      faithful={faction.faithful}
+                      keptPrivate={favourPrivate}
                       ranks={faction.ranks ?? []}
                       steersStory={steersStory}
                       onSet={(characterId, step) => void setStanding(faction, step, characterId)}
@@ -428,11 +434,13 @@ export function FactionsPanel({
                       onSet={(step) => void setStanding(faction, step)}
                     />
                   ) : null}
-                  {/* A god's rank is each worshipper's, shown on their row. */}
+                  {/* A god's rank is each worshipper's: marked here for a player
+                      with one character of their own under it, and on each
+                      row for whoever reads them all. */}
                   <FactionRankLadder
                     ranks={faction.ranks ?? []}
-                    rankId={showsStanding && faction.kind !== "deity" ? faction.rankId ?? null : null}
-                    nextRankId={showsStanding && faction.kind !== "deity" ? faction.nextRankId ?? null : null}
+                    rankId={showsStanding ? (faction.kind === "deity" ? ownRank(faction)?.rankId : faction.rankId) ?? null : null}
+                    nextRankId={showsStanding ? (faction.kind === "deity" ? ownRank(faction)?.nextRankId : faction.nextRankId) ?? null : null}
                   />
                   {faction.members.length ? (
                     <p className="reveal mt-1 text-[11px] text-stone-500">Members: {faction.members.map((member) => member.name).join(", ")}</p>

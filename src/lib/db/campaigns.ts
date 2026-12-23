@@ -25,7 +25,7 @@ import { seedPackRealms } from "@/lib/db/pack-realms";
 import { closeStreamsForCampaign } from "@/lib/live-streams";
 import { dropDmQueue } from "@/lib/dm/queue";
 import { forgetDiceTable } from "@/lib/db/dice-scripts";
-import type { PartyState } from "@/lib/dm/party-logic";
+import { publicParty, type PartyState } from "@/lib/dm/party-logic";
 import { partyFromJson } from "@/lib/db/party";
 import { activeCoauthorIds } from "@/lib/db/workshop-coauthors";
 import type { CustomThemeLook } from "@/lib/custom-themes/look";
@@ -1200,6 +1200,9 @@ export function publicCampaign(campaign: Campaign): Omit<Campaign, "dmOutline" |
   // glance read the quest log still reads this field: a stale copy kept a
   // finished quest on its screen for good (issue 581).
   rest.questLog = questLogLines(listQuests(campaign.id));
+  // The party carries every character's favour with every god: one player's
+  // own business, sent to them by the factions route and to nobody else.
+  rest.party = publicParty(campaign.party);
   return rest as Omit<Campaign, "dmOutline" | "storyArc">;
 }
 

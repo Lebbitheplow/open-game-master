@@ -7,6 +7,7 @@ import { getParty } from "@/lib/db/party";
 import { listPlaceRecords } from "@/lib/db/place-states";
 import { listSheets } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
+import type { FactKnownBy } from "@/lib/dm/fact-logic";
 import { clampReputation, reputationWord, type Faction } from "@/lib/dm/faction-logic";
 import { setStanding, worshippersOf } from "@/lib/dm/faction-ranks";
 import { standingWith } from "@/lib/dm/faction-standing";
@@ -170,7 +171,7 @@ export function handleAdjustReputation(campaign: Campaign, rawArguments: string)
   };
 }
 
-function recordMove(campaign: Campaign, faction: Faction, delta: number, reason: string, whose: string) {
+function recordMove(campaign: Campaign, faction: Faction, delta: number, reason: string, whose: string, knownBy: FactKnownBy = "party") {
   if (!reason) {
     return;
   }
@@ -179,7 +180,7 @@ function recordMove(campaign: Campaign, faction: Faction, delta: number, reason:
     category: "world",
     subject: faction.name,
     fact: `${whose} with ${faction.name} ${delta > 0 ? "rose" : "fell"}: ${reason}`,
-    knownBy: "party",
+    knownBy,
     source: "manual",
   });
   publishEphemeral(campaign.id, "facts_updated", {});
@@ -203,7 +204,7 @@ function adjustFavour(campaign: Campaign, faction: Faction, delta: number, reaso
   const moves = targets.map((sheet) => {
     const before = standingWith(campaign.id, faction, sheet.id);
     const moved = setStanding(campaign, faction, before + delta, sheet.id);
-    recordMove(campaign, faction, delta, reason, `${sheet.name}'s favour`);
+    recordMove(campaign, faction, delta, reason, `${sheet.name}'s favour`, [sheet.id]);
     return { character: sheet.name, before, after: moved.after, standing: reputationWord(moved.after), ...(moved.notes.length ? { ranks: moved.notes } : {}) };
   });
   return { ok: true, faction: faction.name, favour: moves };

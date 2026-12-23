@@ -20,6 +20,9 @@ type God = {
   name: string;
   kind?: string;
   ranks?: Array<{ id: string; name: string }>;
+  // Everyone who names it as patron, by name; the favour is in worshippers,
+  // sent for the reader's own characters alone (capabilities privateFavour).
+  faithful?: Array<{ id: string }>;
   worshippers?: Array<{ id: string; favour: number; patron: boolean; rankId: string | null }>;
 };
 
@@ -27,7 +30,9 @@ const NONE = "none";
 
 export function SheetFaith({ sheet, mine, steersStory }: { sheet: CharacterSheet; mine: boolean; steersStory: boolean }) {
   const t = useT();
-  const offered = hostOffers(useCapabilities(), "factionRanks");
+  const capabilities = useCapabilities();
+  const offered = hostOffers(capabilities, "factionRanks");
+  const keptPrivate = hostOffers(capabilities, "privateFavour");
   const [gods, setGods] = useState<God[] | null>(null);
   const [reload, setReload] = useState(0);
   const [error, setError] = useState("");
@@ -48,7 +53,7 @@ export function SheetFaith({ sheet, mine, steersStory }: { sheet: CharacterSheet
     return null;
   }
   const own = (god: God) => god.worshippers?.find((entry) => entry.id === sheet.id);
-  const patron = gods.find((god) => own(god)?.patron) ?? null;
+  const patron = gods.find((god) => own(god)?.patron || god.faithful?.some((entry) => entry.id === sheet.id)) ?? null;
   const standing = patron ? own(patron) : null;
   const rank = patron && standing?.rankId ? patron.ranks?.find((entry) => entry.id === standing.rankId) : null;
   const editable = mine || steersStory;
@@ -92,6 +97,7 @@ export function SheetFaith({ sheet, mine, steersStory }: { sheet: CharacterSheet
       </div>
       <p className="mt-1 text-[11px] text-stone-500">
         {t("The god watches what its worshipper does: deeds it holds dear raise their favour, deeds it abhors lower it.")}
+        {patron && standing && keptPrivate ? <span data-favour-private=""> {mine ? t("Only you and whoever runs the story see this favour.") : t("Only their player and whoever runs the story see this favour.")}</span> : null}
       </p>
       {error ? <p role="alert" className="live-in motion-shake text-xs text-red-300">{error}</p> : null}
     </SheetBlock>
