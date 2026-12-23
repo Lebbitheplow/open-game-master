@@ -75,6 +75,9 @@ export async function startServer({ tree, dbPath, key, port, log }) {
     // (src/lib/dm/encounter-spawn.ts fieldedStats): a scenario reads the
     // numbers a fight shows.
     ENEMY_HIT_POINTS: "average",
+    // And of steady nerve (src/lib/dm/morale.ts): a scenario scripts what each
+    // enemy does next, which a creature that broke and ran would not do.
+    ENEMY_MORALE: "steady",
     // Nor this machine's .env.server (its models, utility models and keys):
     // an empty value above falls back to that file, so OPENAI_API_KEY ""
     // could not keep a key out. The server reads no file at all.

@@ -124,6 +124,7 @@ import { enemyFalls } from "@/lib/dm/enemy-fall";
 import { enemyCallOutOfTurn } from "@/lib/dm/enemy-turn-order";
 import { forgetEnemyTurns } from "@/lib/dm/enemy-turn-logic";
 import { approachTurn, fleeTurn } from "@/lib/dm/enemy-flight";
+import { brokenTurn } from "@/lib/dm/morale-turn";
 import { playStandInSpecial } from "@/lib/dm/enemy-special";
 import { characterCallUnasked, playerEndsTurnInWords, sentMeanwhile } from "@/lib/dm/player-word";
 import {
@@ -2476,6 +2477,12 @@ function playSkippedEnemyNow(
   const fled = fleeTurn(campaign, turn, enemy, sheets, sheetsById);
   if (fled) {
     return [fled];
+  }
+  // One whose nerve broke gets away or yields (issue 1501, morale-turn.ts):
+  // the attack played here would be refused, and it would stand still.
+  const broke = brokenTurn(campaign, turn, enemy, sheets, sheetsById);
+  if (broke) {
+    return [broke];
   }
   const lines: string[] = [];
   // Command's Approach walks it to its caster; within 5 feet its turn ends.

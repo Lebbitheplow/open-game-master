@@ -2793,6 +2793,11 @@ function ensureSchema(db: SqliteDatabase) {
     // which takes no turn of its own (issue 1055, ruling 2). '+' once that
     // rider is off it and its place in the order is still to be made.
     ["led_by_enemy_id", `TEXT NOT NULL DEFAULT ''`],
+    // 1 once its nerve has broken in this fight (issue 1501,
+    // src/lib/dm/morale.ts): it runs or yields from then on. A column of its
+    // own, written alone, so a handler holding the fight or the creature as
+    // it read them before the blow cannot write the old answer back.
+    ["broken", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);

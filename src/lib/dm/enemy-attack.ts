@@ -49,6 +49,7 @@ import { enemyStrikesEcho } from "@/lib/dm/mt-fb-echo";
 import { enemyStrikesBody } from "@/lib/dm/spirit-projection";
 import { hasteActionOpen, slowedOut } from "@/lib/dm/enemy-actions";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
+import { brokenRefusal } from "@/lib/dm/morale";
 import { enemyTurnEntry, rangedBackstop, recordEnemyTurn, routineAttacksLeft } from "@/lib/dm/enemy-turn-logic";
 import { attackHold, spellAttackHold } from "@/lib/dm/spell-planes";
 import { reachThroughProblem } from "@/lib/dm/zone-rules";
@@ -268,6 +269,13 @@ export function handleEnemyAttack(
   const commanded = heldTurnRefusal(found, "attack");
   if (commanded) {
     return { error: commanded, refused: "rules", stop: "commanded" };
+  }
+  // A creature whose nerve broke runs or yields: no attack (issue 1501,
+  // morale.ts). A legendary strike is spent on another creature's turn and
+  // is held to it all the same.
+  const nerve = brokenRefusal(found, turn, "attack");
+  if (nerve) {
+    return nerve;
   }
   // An Echo Knight's echo, named as the board names it, is no combatant: the
   // swing is rolled against its own armor class (mt-fb-echo.ts).

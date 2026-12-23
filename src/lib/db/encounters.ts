@@ -204,6 +204,11 @@ export type EncounterEnemy = {
   // That mount's size, which is the space the pair's one token fills (ruling
   // 1): read with the row, so every measure from the token finds it.
   pairSize?: string;
+  // Its nerve broke in this fight (issue 1501, src/lib/dm/morale.ts): it
+  // makes no attack and spends its turns getting away, or yields. Kept on
+  // the row of this fight only: a foe that comes back to a later one arrives
+  // on a new row with its nerve whole.
+  broken?: true;
   createdAt: string;
   updatedAt: string;
 };
@@ -261,6 +266,7 @@ type EnemyRow = {
   revealed?: number | null;
   rides_enemy_id?: string | null;
   led_by_enemy_id?: string | null;
+  broken?: number | null;
   created_at: string;
   updated_at: string;
 };
@@ -384,6 +390,7 @@ function mapEnemy(row: EnemyRow): EncounterEnemy {
     ...(row.revealed ? { revealed: true as const } : {}),
     ...(row.rides_enemy_id ? { ridesEnemyId: row.rides_enemy_id, ...pairSizeOf(row.rides_enemy_id) } : {}),
     ...(row.led_by_enemy_id === SLOT_OWED ? { slotOwed: true as const } : row.led_by_enemy_id ? { ledBy: row.led_by_enemy_id } : {}),
+    ...(row.broken ? { broken: true as const } : {}),
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };
@@ -912,6 +919,16 @@ export function setEnemyLook(enemyId: string, look: { gender?: Gender; race?: st
   getDatabase()
     .prepare(`UPDATE encounter_enemies SET gender = COALESCE(?, gender), race = COALESCE(?, race), updated_at = ? WHERE id = ?`)
     .run(look.gender ?? null, look.race ?? null, nowIso(), enemyId);
+}
+
+// Whether a creature's nerve has broken in this fight (src/lib/dm/morale.ts).
+// The one writer of the mark, apart from every other patch of the row for
+// the reason setEncounterSides is apart from saveEncounter.
+export function setEnemyBroken(enemyId: string, broken: boolean) {
+  keepRow("encounter_enemies", enemyId);
+  getDatabase()
+    .prepare(`UPDATE encounter_enemies SET broken = ?, updated_at = ? WHERE id = ?`)
+    .run(broken ? 1 : 0, nowIso(), enemyId);
 }
 
 // Whether the table has seen what a disguised creature really is
