@@ -512,9 +512,7 @@ export async function POST(
   // that is not taken back with the walk.
   const riders = new Set([...enemiesById.values()].filter((enemy) => enemy.ridesEnemyId).map((enemy) => enemy.id));
   const unsaddled = carried.some((entry) => riders.has(entry.token.refId));
-  if (campaign) {
-    setDownDragged(campaign, map, carried, sheet.name);
-  }
+  const dragged = campaign ? setDownDragged(campaign, map, carried, sheet.name).flatMap((entry) => entry.fell ?? []) : [];
   // Walking away from a grapple ends it (src/lib/dm/grapple.ts), and away
   // from a creature the walker leashes ends the leash (condition-leash.ts).
   const letGo = campaign ? releaseGrapplesOutOfReach(campaign) : [];
@@ -570,7 +568,7 @@ export async function POST(
     }
   }
   const fell = campaign ? settleDrops(campaign) : [];
-  zoneEffects.push(...fell);
+  zoneEffects.push(...dragged, ...fell);
   // Fresh self view in the response saves the mover a follow-up fetch.
   const view = buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers });
   settle(view, unsaddled || opportunity.notes.length > 0 || zoneEffects.length > 0 || letGo.length > 0 || Boolean(opportunity.downedAt) || Boolean(truth?.felt.length), {

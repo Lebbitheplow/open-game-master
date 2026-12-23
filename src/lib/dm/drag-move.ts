@@ -32,6 +32,7 @@ import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { dragCostFactor, dragPlacements, grappledBy } from "@/lib/dm/drag";
 import { draggedFromSaddle } from "@/lib/dm/enemy-rider-falls";
 import { pushedFromSaddle } from "@/lib/dm/pc-rider-push";
+import { landPush } from "@/lib/dm/push-landing";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
 export type EnemyDrag = { factor: 1 | 2; held: BattleToken[] };
@@ -122,23 +123,29 @@ export function dragLandings(input: {
 // Sets each dragged creature down where dragLandings put it, once the
 // grappler has moved. A rider leaves the saddle and its mount stays; anyone
 // else is moved as they stand. `by` is the grappler's name. Returns where
-// each one ended, and whether it left a saddle to get there.
-export function setDownDragged(campaign: Campaign, map: BattleMap, carried: Array<{ token: BattleToken; at: XY }>, by: string): Array<{ token: BattleToken; at: XY; unsaddled?: true }> {
+// each one ended, whether it left a saddle to get there, and what the ground
+// did to it: dragged over the edge of a pit it falls in, as if pushed.
+export type SetDown = { token: BattleToken; at: XY; unsaddled?: true; fell?: string[] };
+export function setDownDragged(campaign: Campaign, map: BattleMap, carried: Array<{ token: BattleToken; at: XY }>, by: string): SetDown[] {
   return carried.map((entry) => {
     const { token } = entry;
+    const landed = (down: SetDown): SetDown => {
+      const fell = landPush(campaign, token.refId, { x: token.x, y: token.y });
+      return fell.length ? { ...down, fell } : down;
+    };
     if (ridesMount(map, token)) {
       const rider = token.kind === "enemy" ? getEnemy(token.refId) : null;
       const out = rider ? draggedFromSaddle(campaign, rider, entry.at, by) : pushedFromSaddle(campaign, map, token.refId, entry.at, { draggedBy: by });
       if (out) {
-        return { token, at: out.at, unsaddled: true };
+        return landed({ token, at: out.at, unsaddled: true });
       }
     }
     moveToken(token.id, entry.at.x, entry.at.y, token.movedThisRound);
-    return entry;
+    return landed(entry);
   });
 }
 
 // The dragged, as a move's result names them.
-export function draggedWords(setDown: Array<{ token: BattleToken; at: XY; unsaddled?: true }>): string {
-  return setDown.map((entry) => `${entry.token.name} to (${entry.at.x},${entry.at.y})${entry.unsaddled ? ", out of the saddle (its mount stays where the pair stood; no save to stay on)" : ""}`).join("; ");
+export function draggedWords(setDown: SetDown[]): string {
+  return setDown.map((entry) => `${entry.token.name} to (${entry.at.x},${entry.at.y})${entry.unsaddled ? ", out of the saddle (its mount stays where the pair stood; no save to stay on)" : ""}${entry.fell ? `: ${entry.fell.join(" ")}` : ""}`).join("; ");
 }

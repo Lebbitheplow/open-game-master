@@ -119,6 +119,29 @@ await test("A throw onto a trapdoor opens it.", async () => {
   assert.ok(thrown.fell?.length);
 });
 
+await test("A grappled creature dragged over the edge of a pit falls in, and the walk cannot be taken back.", async () => {
+  const rows = HALL.map((row, y) => (y > 0 && y < 5 ? `${row.slice(0, 5)}&${row.slice(6)}` : row));
+  const { world, hero, foe } = await fight([], { hero: { x: 7, y: 2 }, foe: { x: 6, y: 2 } }, rows);
+  getDatabase().prepare(`UPDATE encounter_enemies SET conditions_json = ?, condition_meta_json = ? WHERE id = ?`).run(JSON.stringify(["grappled"]), JSON.stringify({ grappled: { source: hero.id } }), foe.id);
+  const { setDownDragged } = await import("../src/lib/dm/drag-move.ts");
+  world.dice(4);
+  const [down] = setDownDragged(world.campaign(), boardOf(world), [{ token: tokenOf(world, foe.id), at: { x: 5, y: 2 } }], "Hero");
+  world.clearDice();
+  assert.ok(down.fell?.length, JSON.stringify(down));
+  assert.equal(lost(world, foe.id), 4);
+  assert.ok(world.enemies()[0].conditions.includes("prone"));
+});
+
+await test("A reaction's walk springs a trapdoor as any walk does.", async () => {
+  const { reactionMove } = await import("../src/lib/dm/authored-reactions-more.ts");
+  const { world, hero } = await fight([on("trapdoor", { tiles: [{ x: 4, y: 2 }], set: { leap: null, spot: null } })]);
+  const moved = reactionMove({ campaign: world.campaign(), encounter: world.encounter(), sheet: world.sheet(hero.id), args: { x: 5, y: 2 } }, "Vanish Below", "opened", "full");
+  assert.ok(!moved.error, JSON.stringify(moved));
+  assert.equal(charAt(world, 4, 2), TERRAIN.pit);
+  assert.deepEqual(spotOf(world, hero.id), { x: 4, y: 2 });
+  assert.match(moved.applied, /\(4,2\)/);
+});
+
 // ---- walks cut short ----
 
 await test("A walk cut short rests on the last square nobody else holds.", () => {
