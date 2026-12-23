@@ -19,8 +19,33 @@ import { getCurrentLocation } from "@/lib/db/locations";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { skyMomentAt, skyMomentOf } from "@/lib/dm/sun-logic";
 import { shedLight } from "@/lib/dm/light-timers";
-import { lightSeenBy, offBoardLight, type Light } from "@/lib/dm/notice-logic";
+import { lightSeenBy, offBoardLight, placeKindOf, type Light, type PlaceRead } from "@/lib/dm/notice-logic";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
+
+// Where the party is, as the light and the weather read it.
+function currentPlace(campaignId: string): PlaceRead | null {
+  const place = getCurrentLocation(campaignId);
+  return place
+    ? {
+        scene: place.ambience?.bed || null,
+        outdoors: place.preparedMapId ? getPreparedMap(campaignId, place.preparedMapId)?.outdoors ?? null : null,
+        name: place.name,
+        description: place.layoutDescription,
+      }
+    : null;
+}
+
+// Whether the party stands under the open sky: the board's own word, or off
+// it the place's. A place nothing settles counts as outdoors, as the weather
+// on a Perception check reads it (check-tools.ts).
+export function underOpenSky(campaignId: string): boolean {
+  const map = getActiveBattleMap(campaignId);
+  if (map) {
+    return map.outdoors;
+  }
+  const kind = placeKindOf(currentPlace(campaignId), campaignLanguage(campaignId));
+  return kind === "outdoors" || kind === null;
+}
 
 // The light of the place off the board: the one the DM names, else the
 // current location's by its scene (an unlit cave is dark at noon, a lit inn
@@ -33,18 +58,10 @@ export function offBoardAmbient(campaignId: string, named: Light | null = null, 
     return null;
   }
   const clock = getClock(campaignId);
-  const place = getCurrentLocation(campaignId);
   return offBoardLight({
     sky: skyMomentAt(clock.calendar, hourAt ?? clock.instant),
     named,
-    place: place
-      ? {
-          scene: place.ambience?.bed || null,
-          outdoors: place.preparedMapId ? getPreparedMap(campaignId, place.preparedMapId)?.outdoors ?? null : null,
-          name: place.name,
-          description: place.layoutDescription,
-        }
-      : null,
+    place: currentPlace(campaignId),
     language: campaignLanguage(campaignId),
   });
 }

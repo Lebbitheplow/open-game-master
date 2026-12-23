@@ -25,7 +25,7 @@ import {
   spellFlagsOf,
   type SpellFacts,
 } from "@/lib/srd/spell-facts";
-import { mechSpellDamage } from "@/lib/srd/spell-dice";
+import { mechSpellDamage, type RolledSpellDice } from "@/lib/srd/spell-dice";
 import type { DiceTarget } from "@/lib/srd/target-dice-logic";
 import { bakedSpellMech } from "@/lib/content/baked-spells";
 import { weaponSpellReach } from "@/lib/srd/weapon-spell";
@@ -871,7 +871,9 @@ export function spellDamageFor(input: {
   // The creature the dice are rolled at: a spell whose die follows its
   // target's hit points reads them here (src/lib/srd/target-dice-logic.ts).
   target?: DiceTarget | null;
-}): { dice: string; note: string; spellLevel: number; wounded?: string } | null {
+  // Cast outdoors in a storm (src/lib/dm/cast-storm.ts).
+  storm?: boolean;
+}): (RolledSpellDice & { spellLevel: number }) | null {
   const entry = findSpellByName(input.spell, input.userIds ?? input.userId);
   const authored = entry ? null : authoredSpell(input.spell);
   const spellLevel = entry?.level ?? authored?.level ?? bundledSpellFacts(input.spell)?.level ?? null;
@@ -898,6 +900,7 @@ export function spellDamageFor(input: {
     desc: String(entry?.data.desc ?? authored?.desc ?? ""),
     higherLevel: String(entry?.data.higher_level ?? authored?.higher_level ?? ""),
     target: input.target,
+    storm: input.storm,
   });
   return rolled ? { ...rolled, spellLevel } : null;
 }

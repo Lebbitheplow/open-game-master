@@ -187,6 +187,12 @@ export function heldBySpell(
 // trail every cast writes (cast-guard.ts records the spell and the level).
 // Null when the trail holds no such cast, or the spell was a cantrip.
 export function lastCastSlot(characterId: string, spell: string): number | null {
+  const level = lastCastOf(characterId, spell)?.level;
+  return typeof level === "number" ? level : null;
+}
+
+// What that trail wrote of the casting, or null.
+export function lastCastOf(characterId: string, spell: string): Record<string, unknown> | null {
   const rows = getDatabase()
     .prepare(
       `SELECT delta_json FROM sheet_audit WHERE character_id = ? AND kind = 'use_spell_slot' ORDER BY seq DESC LIMIT 60`,
@@ -196,7 +202,7 @@ export function lastCastSlot(characterId: string, spell: string): number | null 
   for (const row of rows) {
     const delta = parseJson<Record<string, unknown>>(row.delta_json, {});
     if (typeof delta.spell === "string" && textKey(delta.spell) === wanted) {
-      return typeof delta.level === "number" ? delta.level : null;
+      return delta;
     }
   }
   return null;

@@ -12,6 +12,8 @@ import { noneNamed, type ToolError } from "@/lib/dm/tool-errors";
 import { naturalAttackProfile, pickNaturalAttack } from "@/lib/dm/natural-attack";
 import { attackSummary, enemyAttackOf } from "@/lib/srd/creature-attacks";
 import { creatureTypeForRace } from "@/lib/srd";
+import { effectiveMaxHp } from "@/lib/dm/condition-logic";
+import type { DiceTarget } from "@/lib/srd/target-dice-logic";
 
 export const SUMMONED = "summoned";
 
@@ -75,6 +77,12 @@ export function sheetCreatureType(sheet: Pick<CharacterSheet, "summon" | "wildSh
     return sheet.wildShape.type || "beast";
   }
   return sheet.summon?.creatureType || (sheet.race ? creatureTypeForRace(sheet.race) : "humanoid");
+}
+
+// A character as the target a spell's dice are rolled at
+// (src/lib/srd/target-dice-logic.ts).
+export function sheetDiceTarget(sheet: CharacterSheet): DiceTarget {
+  return { currentHp: sheet.currentHp, maxHp: effectiveMaxHp(sheet), stats: { type: sheetCreatureType(sheet) } };
 }
 
 // The record a stat block becomes when a spell makes it.
