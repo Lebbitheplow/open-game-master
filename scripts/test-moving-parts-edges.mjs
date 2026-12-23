@@ -182,6 +182,25 @@ await test("Climbing out of a pit costs as much as climbing in, and walking alon
   assert.equal(walkPathWithBudget(row, 6, path, 4, false, { x: 1, y: 0 }).at.x, 3);
 });
 
+await test("A creature kept off the board takes no part of another's name with it.", async () => {
+  const { world, hero, foe } = await fight([on("custom", { tiles: [{ x: 4, y: 2 }], set: { leap: null } })], { hero: { x: 4, y: 2 } });
+  const rename = (table, id, column, name) => getDatabase().prepare(`UPDATE ${table} SET ${column} = ? WHERE id = ?`).run(name, id);
+  rename("encounter_enemies", foe.id, "display_name", "Mira");
+  rename("character_sheets", hero.id, "name", "Mirabel");
+  maps.setTokenHidden(tokenOf(world, foe.id).id, true);
+  assert.ok(!("error" in go(world, "custom")));
+  assert.match(chat(world), /Mirabel/);
+});
+
+await test("A rider works a lever beside any square of the mount.", async () => {
+  const { world, hero } = await fight([{ ...on("lever", { tiles: [{ x: 8, y: 1 }], pads: [{ x: 5, y: 3 }] }), id: "gate", does: water }], { hero: { x: 3, y: 2 } });
+  setMount(world.campaignId, hero.id, { ref: "warhorse", name: "Warhorse", speed: 60, controlled: true, size: "Large" });
+  assert.equal(viewOf(world, hero).moving.parts[0].reach, true);
+  const pulled = await work(world, hero, "gate");
+  assert.equal(pulled.status, 200, JSON.stringify(pulled.body));
+  assert.equal(charAt(world, 8, 1), "~");
+});
+
 // ---- set off twice, put back ----
 
 await test("A platform or an object already changed is not set off again, and comes back as it was.", async () => {

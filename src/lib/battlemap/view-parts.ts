@@ -1,7 +1,8 @@
 import { partTargets, turningBlock } from "@/lib/battlemap/moving-parts-plan";
 import { padsOf, type MovingPart, type PartStyle } from "@/lib/battlemap/moving-parts";
 import { goesBySquare, partKnown, partUsable } from "@/lib/battlemap/part-state";
-import { TERRAIN, chebyshev, tileIndex, type XY } from "@/lib/battlemap/types";
+import { footprintDistance, type Footprint } from "@/lib/battlemap/footprint";
+import { TERRAIN, tileIndex, type XY } from "@/lib/battlemap/types";
 import type { DoorStates } from "@/lib/battlemap/scene";
 
 // What a board's moving parts look like to one viewer (the parts themselves:
@@ -64,7 +65,8 @@ export function viewParts(input: {
   parts: readonly MovingPart[];
   board: { drawn: string; ground: string; width: number; height: number; doors: DoorStates };
   explored: ReadonlySet<number>;
-  mine: XY | null;
+  // The viewer's own character, with the mount's space while they ride.
+  mine: (XY & { footprint?: Footprint }) | null;
 }): ViewParts | null {
   const { parts, board, explored, mine } = input;
   const seen = (at: XY) => explored.has(tileIndex(board.width, at.x, at.y));
@@ -79,7 +81,7 @@ export function viewParts(input: {
           mark: part.does.kind === "map" ? "way" : !part.pads.length ? "ground" : part.on.kind === "use" ? "lever" : "plate",
           pads,
           use: partUsable(part),
-          reach: Boolean(mine && pads.some((pad) => chebyshev(pad.x, pad.y, mine.x, mine.y) <= 1)),
+          reach: Boolean(mine && pads.some((pad) => footprintDistance(pad, 1, mine, mine.footprint ?? 1) <= 1)),
           on: part.state.on,
         }]
       : [];
