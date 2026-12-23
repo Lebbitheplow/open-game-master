@@ -172,3 +172,37 @@ export function speechRequests(plan: SpeechPlan): SpeechRequest[] {
   }
   return requests;
 }
+
+// The plan as the requests a progressive server gets (src/lib/tts-render.ts
+// hands its pieces to the table as they are generated). The ramp that keeps
+// a buffered passage's first request short has nothing to protect here: the
+// table hears a request's first words while the rest is still being made,
+// so time to first audio is the time the server needs for its first
+// sentences, whichever request they arrive in. What stays is the sentence
+// cut at CHUNK_CHARS — one request's whole life is still bounded by the
+// speech timeout (src/lib/tts-backend.ts) — and one merge the buffered path
+// does not need: adjacent parts in one voice are one reading, and cutting
+// them apart costs a round trip the table would hear as a breath in the
+// wrong place. Lines the narrator reads in the narrator's own voice are
+// already part of the run planSpeech merged; what is left to merge is a
+// speaker's own consecutive lines, or two speakers sharing a voice.
+export function speechRequestsStreaming(plan: SpeechPlan): SpeechRequest[] {
+  const merged: SpeechPlan = [];
+  for (const part of plan) {
+    const previous = merged[merged.length - 1];
+    if (previous && previous.voice === part.voice && previous.speed === part.speed) {
+      previous.text = `${previous.text} ${part.text}`;
+    } else {
+      merged.push({ ...part });
+    }
+  }
+  const requests: SpeechRequest[] = [];
+  for (const part of merged) {
+    for (const text of chunkSentences(part.text, CHUNK_CHARS)) {
+      if (words(text).length) {
+        requests.push({ text, voice: part.voice, speed: part.speed });
+      }
+    }
+  }
+  return requests;
+}

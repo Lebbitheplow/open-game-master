@@ -7,11 +7,11 @@ import path from "node:path";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { publishMediaStatus } from "@/lib/dm/images";
 import { enqueueMediaJob } from "@/lib/media-queue";
-import { describeSpeechFailure, speechVoice, synthesizeSpeech, ttsBackend, withNarrationModel, type TtsBackend } from "@/lib/tts-backend";
+import { describeSpeechFailure, speechVoice, synthesizeSpeech, synthesizeSpeechStream, ttsBackend, withNarrationModel, type TtsBackend } from "@/lib/tts-backend";
 import type { Speaker, SpokenLine } from "@/lib/dm/speech";
 import { closeLiveNarration, openLiveNarration, pushLiveNarration, renderSpeech } from "@/lib/tts-render";
 import { castUnvoiced, voiceRoster, type RosterEntry } from "@/lib/tts-roster";
-import { baseCreatureName, planSpeech, speechRequests, speechText, type CastVoice } from "@/lib/tts-segments";
+import { baseCreatureName, planSpeech, speechRequests, speechRequestsStreaming, speechText, type CastVoice } from "@/lib/tts-segments";
 import { textKey } from "@/lib/language/text-logic";
 
 // Narration TTS on the server's speech backend (src/lib/tts-backend.ts: the
@@ -19,7 +19,7 @@ import { textKey } from "@/lib/language/text-logic";
 // Audio is rendered on the media queue's narration lanes after a DM message
 // persists, so narration never waits behind a ComfyUI render: prose in the
 // narrator's voice, each speaker's lines in their own (issue 97). The
-// passage is offered to the table as a stream the moment its first clip
+// passage is offered to the table as a stream the moment its first audio
 // exists (tts_stream), saved under public/generated-audio when the last one
 // does, and announced with a tts_ready event; clients autoplay it
 // (latest-only) with per-user mute. A render that fails says so to the
@@ -168,16 +168,44 @@ export function enqueueNarrationAudio(
           speaker,
           lines,
         });
-        clips = await renderSpeech(speechRequests(plan), backend, (audio, index) => {
-          pushLiveNarration(live, audio);
-          if (index === 0) {
-            // The first words exist: the table may start listening now.
-            // "live" tells a client that fetches its audio whole (the apps,
-            // which send a token no audio element can) to read this one as
-            // it arrives instead.
-            publishEphemeral(campaignId, "tts_stream", { messageId, url: `${url}&live=1` });
+        // A server that answers progressively hands its audio over piece by
+        // piece while it generates: the table hears the first words while
+        // the rest of the passage is still being made, and every piece is a
+        // chunk of the same MP3 the saved file will hold.
+        const streaming = backend.streaming === true;
+        let announced = false;
+        const announceStream = () => {
+          if (announced) {
+            return;
           }
-        });
+          announced = true;
+          // "live" tells a client that fetches its audio whole (the apps,
+          // which send a token no audio element can) to read this one as
+          // it arrives instead.
+          publishEphemeral(campaignId, "tts_stream", { messageId, url: `${url}&live=1` });
+        };
+        clips = await renderSpeech(
+          streaming ? speechRequestsStreaming(plan) : speechRequests(plan),
+          backend,
+          streaming
+            ? undefined
+            : (audio, index) => {
+                pushLiveNarration(live, audio);
+                if (index === 0) {
+                  // The first words exist: the table may start listening now.
+                  announceStream();
+                }
+              },
+          streaming
+            ? {
+                synthesizeStream: (text, voice, speed, server) => synthesizeSpeechStream(text, voice, speed, server),
+                onChunk: (chunk) => {
+                  pushLiveNarration(live, chunk);
+                  announceStream();
+                },
+              }
+            : {},
+        );
       } catch (error) {
         closeLiveNarration(messageId, live, "failed");
         const reason = error instanceof PaidAiRefusedError ? error.message : describeSpeechFailure(error, backend);

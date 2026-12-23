@@ -91,7 +91,9 @@ export function AdminSpeechSection({
 
   // What "Auto" means on this server right now.
   const envProvider: Exclude<Provider, ""> =
-    env.ttsProvider === "builtin" || env.ttsProvider === "openai" || env.ttsProvider === "off" ? env.ttsProvider : "kokoro";
+    env.ttsProvider === "builtin" || env.ttsProvider === "openai" || env.ttsProvider === "s2pro" || env.ttsProvider === "off"
+      ? env.ttsProvider
+      : "kokoro";
   const provider = speech.ttsProvider || envProvider;
   const set = (patch: Partial<Speech>) => {
     setResult(null);
@@ -99,6 +101,7 @@ export function AdminSpeechSection({
   };
 
   const kokoroAt = speech.kokoroUrl.trim() || env.kokoroUrl;
+  const s2proAt = speech.s2proUrl.trim() || env.s2proUrl;
   const openaiAt = speech.ttsBaseUrl.trim() || env.ttsBaseUrl || "https://api.openai.com/v1";
   const official = host(openaiAt) === "api.openai.com";
   const whisperAt = speech.sttUrl.trim() || env.sttUrl;
@@ -125,6 +128,7 @@ export function AdminSpeechSection({
         body: JSON.stringify({
           provider,
           kokoroUrl: speech.kokoroUrl,
+          s2proUrl: speech.s2proUrl,
           baseUrl: speech.ttsBaseUrl,
           model: speech.ttsModel,
           apiKey: apiKey === SECRET_KEPT ? "" : apiKey,
@@ -161,15 +165,18 @@ export function AdminSpeechSection({
               value: "",
               label: t("Auto ({kind})", {
                 kind: envProvider === "builtin" ? t("Built-in Kokoro") :
-                  envProvider === "openai"
-                    ? t("OpenAI-compatible")
-                    : envProvider === "off"
-                      ? t("off", { context: "admin.speech.auto.off" })
-                      : t("Kokoro"),
+                  envProvider === "s2pro"
+                    ? t("S2-Pro native")
+                    : envProvider === "openai"
+                      ? t("OpenAI-compatible")
+                      : envProvider === "off"
+                        ? t("off", { context: "admin.speech.auto.off" })
+                        : t("Kokoro"),
               }),
             },
             ...(offersBuiltin || speech.ttsProvider === "builtin" ? [{ value: "builtin" as const, label: t("Built-in Kokoro (English)") }] : []),
             { value: "kokoro", label: t("Kokoro-FastAPI (local)") },
+            { value: "s2pro", label: t("Fish Audio S2-Pro (native)") },
             { value: "openai", label: t("OpenAI-compatible server") },
             { value: "off", label: t("Off: no narration on this server") },
           ]}
@@ -183,6 +190,28 @@ export function AdminSpeechSection({
               placeholder={env.kokoroUrl}
             />
           </Field>
+        ) : null}
+        {provider === "s2pro" ? (
+          <>
+            <Field label={t("S2-Pro server URL")} hint={inheritedHint(t, speech.s2proUrl, env.s2proUrl)}>
+              <input
+                className={ui.input}
+                value={speech.s2proUrl}
+                onChange={(event) => set({ s2proUrl: event.target.value })}
+                placeholder={env.s2proUrl}
+              />
+            </Field>
+            <SecretField
+              label={t("API key", { context: "admin.speech.apiKey" })}
+              isSet={speech.hasTtsApiKey}
+              value={apiKey}
+              onChange={(value) => {
+                setResult(null);
+                onApiKey(value);
+              }}
+              hint={t("Only a server started with a token asks for one; most local servers need none.")}
+            />
+          </>
         ) : null}
         {provider === "openai" ? (
           <>
@@ -237,9 +266,11 @@ export function AdminSpeechSection({
             label={t("Default voice")}
             hint={
               provider === "builtin" ? t("An English Kokoro voice or blend. Unknown voices use Heart.") :
-              provider === "openai"
-                ? t("Used for the test, and whenever a campaign asks for a voice this server does not have. Blank = {blank}.", { blank: official ? t("alloy") : t("the first voice the server lists") })
-                : t("Used for the test. Blank = af_heart. Campaigns pick their own from the server's list, or type one.")
+              provider === "s2pro"
+                ? t("A voice from the S2-Pro server's registry, or blank and it generates one from the text itself.")
+                : provider === "openai"
+                  ? t("Used for the test, and whenever a campaign asks for a voice this server does not have. Blank = {blank}.", { blank: official ? t("alloy") : t("the first voice the server lists") })
+                  : t("Used for the test. Blank = af_heart. Campaigns pick their own from the server's list, or type one.")
             }
           >
             <input
@@ -247,7 +278,7 @@ export function AdminSpeechSection({
               value={speech.ttsVoice}
               maxLength={120}
               onChange={(event) => set({ ttsVoice: event.target.value })}
-              placeholder={provider === "openai" ? (official ? "alloy" : "") : "af_heart"}
+              placeholder={provider === "openai" ? (official ? "alloy" : "") : provider === "s2pro" ? "" : "af_heart"}
             />
           </Field>
         )}
@@ -264,7 +295,9 @@ export function AdminSpeechSection({
           : provider === "builtin" ? t("Narration runs on this host's CPU. No passage text is sent to a speech service.")
           : provider === "kokoro"
             ? t("Each passage is sent as text to the Kokoro server at {host} and comes back as audio. It is not sent to the text model's server or anywhere else.", { host: host(kokoroAt) })
-            : t("Each passage is sent as text to {host} and comes back as audio{billed}. It is not sent to the text model's server or anywhere else.", { host: host(openaiAt), billed: official ? t(", billed to the API key") : "" })}
+            : provider === "s2pro"
+              ? t("Each passage is sent as text to the S2-Pro server at {host}, which reads it aloud as it generates and streams the audio back. It is not sent to the text model's server or anywhere else.", { host: host(s2proAt) })
+              : t("Each passage is sent as text to {host} and comes back as audio{billed}. It is not sent to the text model's server or anywhere else.", { host: host(openaiAt), billed: official ? t(", billed to the API key") : "" })}
       </p>
       {provider === "off" ? null : (
         <div className="mt-3">

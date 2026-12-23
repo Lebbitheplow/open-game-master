@@ -3,6 +3,7 @@
 import { ImageOff, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { stripToolText } from "@/lib/dm/tool-text";
+import { withoutVoiceTags } from "@/lib/dm/quote-logic";
 import { cardsOf, segmentsOf, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import type { CastMember } from "@/lib/dm/cast";
 import { speakerFaces } from "@/lib/speaker-faces";
@@ -114,8 +115,10 @@ export function DmContent({ content, rollsById, sheetsById, cast = [], lines, sp
   speaker?: Speaker;
 }) {
   // Older messages may still carry leaked "[request_roll ...]" tool text;
-  // never render it.
-  const cleaned = stripToolText(content);
+  // never render it. Delivery tags the narrator wrote for a voice that acts
+  // on them (src/lib/dm/quote-logic.ts VOICE_TAG) are direction, not story:
+  // the transcript never shows them, and the gap a tag leaves closes.
+  const cleaned = withoutVoiceTags(stripToolText(content)).replace(/ {2,}/g, " ");
   const parts: Array<{ kind: "text"; text: string } | { kind: "roll"; roll: StoredRoll }> = [];
   let lastIndex = 0;
   for (const match of cleaned.matchAll(ROLL_MARKER)) {

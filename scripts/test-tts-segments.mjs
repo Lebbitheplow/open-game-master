@@ -6,7 +6,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { baseCreatureName, chunkSentences, clampSpeed, planSpeech, speechRequests, speechText, FIRST_CHUNK_CHARS, CHUNK_CHARS } = await import("../src/lib/tts-segments.ts");
+const { baseCreatureName, chunkSentences, clampSpeed, planSpeech, speechRequests, speechRequestsStreaming, speechText, FIRST_CHUNK_CHARS, CHUNK_CHARS } = await import("../src/lib/tts-segments.ts");
 const { attributeSpeech, linesOf, segmentsOf } = await import("../src/lib/dm/speech.ts");
 
 // A passage voiced with the lines the server stores for it: here, a
@@ -198,6 +198,42 @@ test("the transcript still draws a line with markdown in it as its speaker's", (
   const text = 'She leans in. "It *replaces* it."';
   const segments = segmentsOf(text, [{ line: "It *replaces* it.", speaker: marla }]);
   assert.deepEqual(segments.map((segment) => [segment.kind, segment.text]), [["prose", "She leans in. "], ["speech", "It *replaces* it."]]);
+});
+
+test("a streaming passage keeps every voice cut the plan drew", () => {
+  const plan = voiced('The door opens. "You came back," says Marla. She sits. "Sit," says Old Pike.', { narratorVoice: "af_heart", cast });
+  assert.deepEqual(
+    speechRequestsStreaming(plan).map((request) => [request.voice, request.text]),
+    [
+      ["af_heart", "The door opens."],
+      ["bf_emma", "You came back,"],
+      ["af_heart", "says Marla. She sits."],
+      ["am_fenrir", "Sit,"],
+      ["af_heart", "says Old Pike."],
+    ],
+  );
+});
+
+test("a streaming passage asks in voice-sized runs: merged, unramped, cut at CHUNK_CHARS", () => {
+  const longRun = Array.from({ length: 20 }, (_, i) => `Sentence ${i + 1} ${"x".repeat(90)}.`).join(" ");
+  const plan = [
+    { text: longRun, voice: "am_fenrir", speed: 0.9, speaker: "Old Pike" },
+    { text: "First merge.", voice: "af_heart", speed: 1, speaker: null },
+    { text: "Second merge.", voice: "af_heart", speed: 1, speaker: null },
+    { text: "Marla's line.", voice: "bf_emma", speed: 1.1, speaker: "Marla" },
+  ];
+  const requests = speechRequestsStreaming(plan);
+  // The two narrator runs are one reading: merged, no breath between them.
+  // A voice cut is a request boundary no merge crosses.
+  assert.equal(requests.filter((request) => request.text === "First merge. Second merge.").length, 1);
+  assert.equal(requests.at(-1).voice, "bf_emma");
+  assert.equal(requests.at(-1).text, "Marla's line.");
+  // No ramp on the first request — the table hears it while it generates —
+  // and no request crosses CHUNK_CHARS when a sentence end allows.
+  assert.ok(requests[0].text.length > FIRST_CHUNK_CHARS);
+  assert.ok(requests.every((request) => request.text.length <= CHUNK_CHARS));
+  // The buffered path's first request is the short one; this is not.
+  assert.ok(speechRequests(plan)[0].text.length < requests[0].text.length);
 });
 
 console.log(`test-tts-segments: ${passed} passed`);

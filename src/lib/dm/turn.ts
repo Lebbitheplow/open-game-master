@@ -1,4 +1,5 @@
 import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
+import { ttsBackend } from "@/lib/tts-backend";
 import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -1203,6 +1204,9 @@ async function openTurn(
       factCue,
       ruleContext,
       steadyRules: tuning.steadyTools,
+      // Delivery tags are asked of the narrator only while the configured
+      // speech server acts on them (prompt.ts voiceTagRules).
+      voiceTags: ttsBackend().voiceTags === true,
       // The window the prompt is actually being built against; without this
       // every budget silently fell back to the default rather than the
       // campaign's configured model. Less the tool definitions and the reply

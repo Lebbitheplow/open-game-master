@@ -134,8 +134,12 @@ export const globalConfigSchema = z.object({
       // has its own address, so switching kinds never points one kind's
       // requests at the other's server. The key is masked on the way to the
       // admin UI like every other secret here.
-      ttsProvider: z.enum(["", "kokoro", "builtin", "openai", "off"]).default(""),
+      ttsProvider: z.enum(["", "kokoro", "builtin", "openai", "s2pro", "off"]).default(""),
       kokoroUrl: z.string().trim().max(500).default(""),
+      // The native S2-Pro server's address (src/lib/s2pro-stream.ts). Like the
+      // other kinds, it has its own address so switching never points one
+      // kind's requests at another's server.
+      s2proUrl: z.string().trim().max(500).default(""),
       ttsBaseUrl: z.string().trim().max(500).default(""),
       ttsModel: z.string().trim().max(200).default(""),
       ttsApiKey: z.string().trim().max(400).default(""),

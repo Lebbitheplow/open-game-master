@@ -87,15 +87,7 @@ function renderClip(request: SpeechRequest, backend: TtsBackend, limit: number, 
   }
   const render = withSlot(limit, () => synthesize(request.text, request.voice, request.speed, backend))
     .then((audio) => {
-      clips.byKey.set(key, audio);
-      clips.bytes += audio.length;
-      for (const [oldest, buffer] of clips.byKey) {
-        if (clips.bytes <= CLIP_CACHE_BYTES || oldest === key) {
-          break;
-        }
-        clips.byKey.delete(oldest);
-        clips.bytes -= buffer.length;
-      }
+      rememberClip(key, audio);
       return audio;
     })
     .finally(() => {
@@ -105,15 +97,45 @@ function renderClip(request: SpeechRequest, backend: TtsBackend, limit: number, 
   return render;
 }
 
+// The clip joins the cache, and the cache stays within its bytes: the
+// oldest clips go first, the one just rendered never does.
+function rememberClip(key: string, audio: Buffer): void {
+  const clips = (globalThis.__odmSpeechClips ??= { bytes: 0, byKey: new Map(), inFlight: new Map() });
+  clips.byKey.set(key, audio);
+  clips.bytes += audio.length;
+  for (const [oldest, buffer] of clips.byKey) {
+    if (clips.bytes <= CLIP_CACHE_BYTES || oldest === key) {
+      break;
+    }
+    clips.byKey.delete(oldest);
+    clips.bytes -= buffer.length;
+  }
+}
+
+// A server that answers progressively: the clip's audio as pieces, in order,
+// while it is generated (src/lib/tts-backend.ts synthesizeSpeechStream).
+export type SynthesizeStream = (text: string, voice: string, speed: number, backend: TtsBackend) => AsyncGenerator<Buffer>;
+
 // Every request's audio, in order. `onClip` is called with each clip as soon
 // as it and all the clips before it exist. The first failure stops the
 // passage: nothing new is started, and the error is the caller's.
+//
+// With `synthesizeStream`, the server answers progressively and the clips are
+// handed over piece by piece instead: `onChunk` receives each piece in the
+// order the requests are heard, `onClip` is not called, and the return value
+// is the same — every request's complete audio, in order, for the passage's
+// file. The first failure stops the passage the same way; pieces already
+// handed over stay handed over.
 export async function renderSpeech(
   requests: SpeechRequest[],
   backend: TtsBackend,
   onClip: (audio: Buffer, index: number) => void = () => undefined,
-  options: { concurrency?: number; synthesize?: Synthesize } = {},
+  options: { concurrency?: number; synthesize?: Synthesize; synthesizeStream?: SynthesizeStream; onChunk?: (audio: Buffer) => void } = {},
 ): Promise<Buffer[]> {
+  if (options.synthesizeStream) {
+    const synthesizeStream = options.synthesizeStream;
+    return renderSpeechStreaming(requests, backend, { ...options, synthesizeStream });
+  }
   const limit = options.concurrency ?? speechConcurrency();
   const synthesize = options.synthesize ?? synthesizeSpeech;
   const settled = requests.map(() => {
@@ -152,6 +174,124 @@ export async function renderSpeech(
     onClip(audio, index);
   }
   return clips;
+}
+
+// The same order and cache for a server that answers progressively. Each
+// request's pieces are handed to onChunk in the order the requests are
+// heard: a piece that arrives while an earlier request is still being read
+// out waits in its request's queue, so the table never hears the second
+// line before the first. A clip the cache already holds — or one another
+// request with the same words is rendering right now — is handed over
+// whole: its audio exists (or is arriving at another seat of the passage)
+// and there is nothing left to stream.
+async function renderSpeechStreaming(
+  requests: SpeechRequest[],
+  backend: TtsBackend,
+  options: { concurrency?: number; synthesizeStream: SynthesizeStream; onChunk?: (audio: Buffer) => void },
+): Promise<Buffer[]> {
+  const limit = options.concurrency ?? speechConcurrency();
+  const synthesizeStream = options.synthesizeStream;
+  const onChunk = options.onChunk ?? (() => undefined);
+  type Seat = { chunks: Buffer[]; audio: Buffer | null; error: unknown; waking: Set<() => void> };
+  const seats: Seat[] = requests.map(() => ({ chunks: [], audio: null, error: null, waking: new Set() }));
+  const wake = (seat: Seat) => {
+    for (const resume of [...seat.waking]) {
+      resume();
+    }
+    seat.waking.clear();
+  };
+  // One seat per request, rendered a few at a time exactly as the buffered
+  // path renders them: the slot queue is the passage's order, and a seat
+  // reading its pieces out holds no longer than a seat waiting for a whole
+  // clip would have.
+  let failed = false;
+  let next = 0;
+  const worker = async () => {
+    while (!failed && next < requests.length) {
+      const index = next;
+      next += 1;
+      const seat = seats[index];
+      const deliver = (chunk: Buffer) => {
+        seat.chunks.push(chunk);
+        wake(seat);
+      };
+      try {
+        seat.audio = await streamClip(requests[index], backend, limit, deliver, synthesizeStream);
+      } catch (error) {
+        failed = true;
+        seat.error = error;
+      }
+      wake(seat);
+    }
+  };
+  for (let count = 0; count < Math.min(limit, requests.length); count += 1) {
+    void worker();
+  }
+  const clips: Buffer[] = [];
+  for (const seat of seats) {
+    for (;;) {
+      while (seat.chunks.length) {
+        onChunk(seat.chunks.shift()!);
+      }
+      if (seat.audio) {
+        break;
+      }
+      if (seat.error) {
+        throw seat.error;
+      }
+      await new Promise<void>((resolve) => seat.waking.add(resolve));
+    }
+    clips.push(seat.audio!);
+  }
+  return clips;
+}
+
+// One request's audio, streamed into its seat as the server generates it and
+// cached whole for the next passage that asks the same words. A seat whose
+// words another seat is already rendering waits for that render and takes the
+// whole of it: the server is asked once, and the second seat's place in the
+// passage still hears the line.
+function streamClip(
+  request: SpeechRequest,
+  backend: TtsBackend,
+  limit: number,
+  deliver: (chunk: Buffer) => void,
+  synthesizeStream: SynthesizeStream,
+): Promise<Buffer> {
+  const clips: Clips = (globalThis.__odmSpeechClips ??= { bytes: 0, byKey: new Map(), inFlight: new Map() });
+  const key = clipKey(request, backend);
+  const kept = clips.byKey.get(key);
+  if (kept) {
+    // Read again, so it is the last to be dropped.
+    clips.byKey.delete(key);
+    clips.byKey.set(key, kept);
+    deliver(kept);
+    return Promise.resolve(kept);
+  }
+  const running = clips.inFlight.get(key);
+  if (running) {
+    return running.then((audio) => {
+      deliver(audio);
+      return audio;
+    });
+  }
+  const render = withSlot(limit, async () => {
+    const parts: Buffer[] = [];
+    for await (const chunk of synthesizeStream(request.text, request.voice, request.speed, backend)) {
+      parts.push(chunk);
+      deliver(chunk);
+    }
+    return Buffer.concat(parts);
+  })
+    .then((audio) => {
+      rememberClip(key, audio);
+      return audio;
+    })
+    .finally(() => {
+      clips.inFlight.delete(key);
+    });
+  clips.inFlight.set(key, render);
+  return render;
 }
 
 // Narration still being rendered, by message id. The audio route answers a

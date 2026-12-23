@@ -32,6 +32,28 @@ export function quotedText(match: RegExpMatchArray): string {
 // block quotes and code.
 export const UNSPOKEN_MARKS = /[*_#>`]/g;
 
+// Voice-direction tags: inline square-bracket instructions a narration server
+// with fine-grained control reads as delivery rather than words — Fish Audio
+// S2-Pro's [tag] syntax, where [whisper], [laughing], [sigh] or a whole
+// phrase like [with strong accent] steer prosody at the word level. The
+// narrator is told to write them only where the configured server understands
+// them, and the transcript never shows them: they are direction for the
+// voice, not part of the story.
+//
+// Deliberately narrow, so ordinary prose in brackets is never eaten: a tag
+// opens with a lowercase letter and holds only letters, digits, spaces,
+// hyphens and apostrophes. The server's own bracket lines never match (they
+// open uppercase or carry a colon, and are cut before this is reached), and
+// the lookahead leaves a markdown link's [text](url) alone.
+export const VOICE_TAG = /\[[a-z][a-z0-9'’\- ]{0,79}\](?!\()/g;
+
+// The passage without its voice tags: what a server that does not read them
+// as direction is sent instead, so "[whisper]" never becomes the spoken word
+// "whisper". What a server that does read them is sent keeps every tag.
+export function withoutVoiceTags(text: string): string {
+  return text.replace(VOICE_TAG, " ");
+}
+
 // A passage as a speech server is sent it (issue 1541): every language's
 // quotation marks as the keyboard's two, and the characters nobody sees
 // (soft hyphen, zero-width space, word joiner, byte order mark) gone. A

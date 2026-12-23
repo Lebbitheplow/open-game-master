@@ -469,6 +469,12 @@ export type DmGameState = {
   // table may yet meet: they are said from the first scene, since a line
   // added to the first message later has it all read again.
   steadyRules?: boolean;
+  // The configured speech server acts on delivery tags (src/lib/tts-backend.ts
+  // voiceTags): the narrator is told to write them (voiceTagRules below), and
+  // the transcript hides them (quote-logic's VOICE_TAG). Absent or false: no
+  // tags are asked for, and any the model writes anyway are stripped before
+  // the words reach a server that would speak them.
+  voiceTags?: boolean;
   // Excerpts the table pinned; injected unconditionally, no relevance filter.
   pins?: Array<{ text: string }>;
   // The newest lines, for which tracked NPCs the roster lists first when it
@@ -498,6 +504,16 @@ export type DmGameState = {
 
 // Appended to the system prompt when companions are enabled for the
 // campaign; the party-mode sentence adapts to the resolved mode.
+// Delivery tags for a speech server that acts on them (src/lib/tts-backend.ts
+// voiceTags; quote-logic's VOICE_TAG is what the transcript hides and the
+// request keeps). Said only while the configured server reads them as
+// direction: elsewhere a tag is stripped before speech and hidden from the
+// table, and telling the model to write tags no voice will act on would only
+// teach it noise.
+export function voiceTagRules(): string {
+  return "Your narration is read aloud by a speech engine that acts on delivery directions. Where a line should be delivered differently, write the direction in square brackets in the prose — [whisper], [laughs], [with strong accent] — a few lowercase words, placed where the voice should change. The players' transcript hides them; the voice acts on them. They are direction, never story: write no game term, roll or emphasis in brackets, and no other square-bracketed text at all.";
+}
+
 export function companionRules(campaign: Campaign, mode: "full" | "guests"): string {
   const preset = presetFor(campaign.gameSettings);
   // A world pack names the callings that exist in it, and that list is
@@ -2141,7 +2157,7 @@ export const updateLocationTool = {
 // sent and what got cut.
 // What a turn's rules are made of: the DM's rules with this table's settings
 // rules, and the fight's own while one runs.
-type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter" | "setting" | "steadyRules">;
+type TurnRuleState = Pick<DmGameState, "campaign" | "sheets" | "relationships" | "ruleContext" | "encounter" | "setting" | "steadyRules" | "voiceTags">;
 
 function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: string } {
   // The settings-only rules: what the table's owner set, which a player
@@ -2165,6 +2181,11 @@ function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: st
       relationshipRules(state.campaign.gameSettings.romance !== "off", souredLeaving(state.campaign)),
       tableConscienceRules(state.campaign, state.sheets, state.steadyRules === true),
     );
+  }
+  // The speech server's own manners: delivery tags are asked for only while
+  // the configured server acts on them (voiceTagRules).
+  if (state.voiceTags === true) {
+    settingsRules.push(voiceTagRules());
   }
   const dmSystem = buildDmSystem(state.campaign, settingsRules, state.ruleContext ?? null, state.setting);
   const fightRules = state.encounter ? fightRulesText(state.campaign, state.ruleContext ?? null) : "";

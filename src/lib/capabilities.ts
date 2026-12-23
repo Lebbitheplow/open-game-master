@@ -911,13 +911,21 @@ export function ttsProbeUrl(kokoroBaseUrl: string): string {
 }
 
 // Where a liveness GET goes for the narration backend. Kokoro-FastAPI has
-// /health beside its /v1; an OpenAI-kind server is asked for its model list,
-// which every one of them serves. OpenAI itself is key-gated and not probed.
+// /health beside its /v1; the native S2-Pro server keeps /healthz at its root,
+// beside the /v1 it serves speech from; an OpenAI-kind server is asked for its
+// model list, which every one of them serves. OpenAI itself is key-gated and
+// not probed.
 export function speechProbeUrl(backend: Pick<TtsBackend, "provider" | "v1" | "builtin">): string {
   if (backend.builtin || backend.provider === "off" || isOpenAiHost(backend.v1)) {
     return "";
   }
-  return backend.provider === "kokoro" ? ttsProbeUrl(backend.v1.replace(/\/v\d+$/, "")) : `${backend.v1}/models`;
+  if (backend.provider === "kokoro") {
+    return ttsProbeUrl(backend.v1.replace(/\/v\d+$/, ""));
+  }
+  if (backend.provider === "s2pro") {
+    return `${backend.v1.replace(/\/v\d+$/, "")}/healthz`;
+  }
+  return `${backend.v1}/models`;
 }
 
 // "local" for this machine and private networks, else the host's name.
@@ -1244,7 +1252,9 @@ export async function capabilitiesSnapshot(): Promise<Capabilities> {
             : speechConfigured(
                 speech.provider === "openai"
                   ? configValue(cfg.speech.ttsBaseUrl, "TTS_BASE_URL")
-                  : configValue(cfg.speech.kokoroUrl, "KOKORO_URL"),
+                  : speech.provider === "s2pro"
+                    ? configValue(cfg.speech.s2proUrl, "S2PRO_URL")
+                    : configValue(cfg.speech.kokoroUrl, "KOKORO_URL"),
                 ttsReachable,
               ),
       reachable: speech.provider !== "off" && (isOpenAiHost(speech.v1) ? speech.apiKey !== "" : ttsReachable),

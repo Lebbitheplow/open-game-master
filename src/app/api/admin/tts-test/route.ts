@@ -8,8 +8,9 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const bodySchema = z.object({
-  provider: z.enum(["", "kokoro", "builtin", "openai", "off"]).default(""),
+  provider: z.enum(["", "kokoro", "builtin", "openai", "s2pro", "off"]).default(""),
   kokoroUrl: z.string().trim().max(500).default(""),
+  s2proUrl: z.string().trim().max(500).default(""),
   baseUrl: z.string().trim().max(500).default(""),
   model: z.string().trim().max(200).default(""),
   // Only a freshly typed key; blank falls back to the saved one.
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
     ttsBackend({
       provider: form.provider || undefined,
       kokoroUrl: form.kokoroUrl,
+      s2proUrl: form.s2proUrl,
       openaiUrl: form.baseUrl,
       model: form.model,
       apiKey: form.apiKey,
@@ -53,8 +55,10 @@ export async function POST(request: Request) {
   }
   const { ids, listed } = await serverVoices(backend, true);
   // The effective voice: a Realtime model maps a voice it lacks to the default.
+  // The native S2-Pro server generates with no voice at all, so a registry
+  // with nothing in it is not a refusal there.
   const voice = backend.builtin ? backend.defaultVoice : speechVoice(form.voice || backend.defaultVoice || ids[0] || "", backend);
-  if (!voice) {
+  if (!voice && backend.provider !== "s2pro") {
     return Response.json({
       ok: false,
       endpoint,
@@ -67,7 +71,8 @@ export async function POST(request: Request) {
     return Response.json({
       ok: true,
       endpoint,
-      model: backend.model,
+      // The native server serves the one model it runs; the line names it.
+      model: backend.model || (backend.provider === "s2pro" ? "S2-Pro" : ""),
       voice,
       voices: listed ? ids.length : 0,
       audio: `data:audio/mpeg;base64,${audio.toString("base64")}`,

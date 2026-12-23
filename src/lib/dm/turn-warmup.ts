@@ -23,6 +23,7 @@ import { MODEL_STAGE_GRACE_MS } from "@/lib/dm/job-stage-logic";
 import { interactiveInFlight } from "@/lib/dm/inference-gate";
 import { requestDmMessage, storyRouteKey } from "@/lib/dm/model";
 import { turnRulesMessage } from "@/lib/dm/prompt";
+import { ttsBackend } from "@/lib/tts-backend";
 import { SNAPSHOT_ACTION_TIMEOUT_MS, keepPromptHead, keepsPromptSnapshots, notePromptReuse, promptHeadKey, readyPromptHead, type NarratorAddress } from "@/lib/dm/prompt-snapshot";
 import { relationshipRosterForPrompt } from "@/lib/dm/relationship-tools";
 import { endpointKind } from "@/lib/dm/sampling-logic";
@@ -216,6 +217,9 @@ function rulesNow(campaignId: string, steadyRules: boolean): string | null {
     relationships: campaign.gameSettings.relationships === "off" ? [] : relationshipRosterForPrompt(campaignId),
     ruleContext: null,
     steadyRules,
+    // As the turn reads it, so the warmed rules agree with the turn's to the
+    // letter (prompt.ts voiceTagRules).
+    voiceTags: ttsBackend().voiceTags === true,
     // The realm's own setting, as the turn reads it (issue 1352).
     setting: settingHere(campaign),
   });

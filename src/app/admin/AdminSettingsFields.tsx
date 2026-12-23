@@ -43,8 +43,9 @@ export type MaskedConfig = {
     hasOpenaiApiKey: boolean;
   };
   speech: {
-    ttsProvider: "" | "builtin" | "kokoro" | "openai" | "off";
+    ttsProvider: "" | "builtin" | "kokoro" | "openai" | "s2pro" | "off";
     kokoroUrl: string;
+    s2proUrl: string;
     ttsBaseUrl: string;
     ttsModel: string;
     hasTtsApiKey: boolean;
@@ -79,6 +80,7 @@ export type EnvDefaults = {
   openaiImageModel: string;
   openaiImageBaseUrl: string;
   kokoroUrl: string;
+  s2proUrl: string;
   ttsProvider: string;
   ttsBaseUrl: string;
   ttsModel: string;

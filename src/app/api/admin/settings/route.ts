@@ -60,6 +60,7 @@ function maskedConfig(config: GlobalConfig) {
     speech: {
       ttsProvider: config.speech.ttsProvider,
       kokoroUrl: config.speech.kokoroUrl,
+      s2proUrl: config.speech.s2proUrl,
       ttsBaseUrl: config.speech.ttsBaseUrl,
       ttsModel: config.speech.ttsModel,
       hasTtsApiKey: config.speech.ttsApiKey !== "",
@@ -98,6 +99,7 @@ function envDefaults() {
     openaiImageModel: serverEnv("OPENAI_IMAGE_MODEL"),
     openaiImageBaseUrl: serverEnv("OPENAI_IMAGE_BASE_URL"),
     kokoroUrl: serverEnv("KOKORO_URL", "http://127.0.0.1:8880"),
+    s2proUrl: serverEnv("S2PRO_URL", "http://127.0.0.1:8010"),
     ttsProvider: serverEnv("TTS_PROVIDER"),
     ttsBaseUrl: serverEnv("TTS_BASE_URL"),
     ttsModel: serverEnv("TTS_MODEL"),
@@ -200,8 +202,9 @@ const patchSchema = z.object({
     .optional(),
   speech: z
     .object({
-      ttsProvider: z.enum(["", "kokoro", "builtin", "openai", "off"]).optional(),
+      ttsProvider: z.enum(["", "kokoro", "builtin", "openai", "s2pro", "off"]).optional(),
       kokoroUrl: z.string().trim().max(500).optional(),
+      s2proUrl: z.string().trim().max(500).optional(),
       ttsBaseUrl: z.string().trim().max(500).optional(),
       ttsModel: z.string().trim().max(200).optional(),
       ttsApiKey: z.string().trim().max(400).optional(),

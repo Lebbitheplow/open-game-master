@@ -1,5 +1,5 @@
 import { configValue, getGlobalConfig } from "@/lib/app-config";
-import { barestSpeechText, plainSpeechMarks } from "@/lib/dm/quote-logic";
+import { barestSpeechText, plainSpeechMarks, withoutVoiceTags } from "@/lib/dm/quote-logic";
 import { isRealtimeNarrationModel } from "@/lib/model-registry/catalog-logic";
 import { soleListedModel } from "@/lib/model-registry/discovery";
 import { openAiSpeechConfig } from "@/lib/openai-images";
@@ -9,6 +9,13 @@ import { kokoroInstalled } from "@/lib/kokoro-install";
 import { speakKokoro } from "@/lib/kokoro";
 import { TTS_VOICES } from "@/lib/tts-voices";
 import { REALTIME_ENDPOINT, REALTIME_VOICES, RealtimeSpeechError, realtimeSpeech, realtimeVoice } from "@/lib/tts-realtime";
+import { s2proSpeech } from "@/lib/s2pro-stream";
+import { SpeechEmptyError, SpeechEncodingError, SpeechHttpError, SpeechModelMissingError, upstreamDetail } from "@/lib/speech-errors";
+
+// Re-exported so every door to a speech server keeps one set of failures:
+// they live in src/lib/speech-errors.ts because the streaming S2-Pro door
+// throws them without importing this module back.
+export { SpeechEmptyError, SpeechHttpError, SpeechModelMissingError, upstreamDetail };
 
 // Where narration is rendered (issue 89). One setting names the kind of
 // speech server, the way the text model's does, and everything else follows
@@ -19,6 +26,10 @@ import { REALTIME_ENDPOINT, REALTIME_VOICES, RealtimeSpeechError, realtimeSpeech
 //   openai  any server that speaks OpenAI's /v1/audio/speech: OpenAI itself,
 //           or a local one (Kokoro-FastAPI, Speaches, openedai-speech, ...)
 //           with its own address, model and key.
+//   s2pro   a native Fish Audio S2-Pro server (src/lib/s2pro-stream.ts): its own
+//           /v1/tts that streams PCM while the engine generates, its named
+//           voice registry, and inline [voice tags] read as direction. The
+//           table hears a passage as it is spoken, not a sentence at a time.
 //   off     no narration on this server.
 //
 // Only a Realtime model explicitly picked on OpenAI itself uses a socket.
@@ -26,11 +37,12 @@ import { REALTIME_ENDPOINT, REALTIME_VOICES, RealtimeSpeechError, realtimeSpeech
 // An "openai" server's model has no default: it is the admin's pick from
 // what the server lists. With none picked, a server of the host's own that
 // lists exactly one model runs that one (narrationModel below); otherwise
-// nothing is sent.
+// nothing is sent. An S2-Pro server has no models to pick: it serves the one
+// it runs.
 // The decision logic is pure and exported so scripts/test-tts-backend.mjs can
 // drive it without a network.
 
-export type TtsProvider = "kokoro" | "openai" | "off";
+export type TtsProvider = "kokoro" | "openai" | "s2pro" | "off";
 
 export type TtsBackend = {
   provider: TtsProvider;
@@ -41,10 +53,20 @@ export type TtsBackend = {
   apiKey: string;
   // The voice used when a campaign names one this server does not have.
   defaultVoice: string;
+  // The server delivers a clip's audio progressively while it generates, so
+  // the first words reach the table before the last sentence exists
+  // (src/lib/s2pro-stream.ts). A buffered server's clip is the one chunk that
+  // completes it: the live path reads the same shape either way.
+  streaming?: boolean;
+  // The server reads inline [voice tags] as delivery rather than words
+  // (src/lib/dm/quote-logic.ts VOICE_TAG). Elsewhere the tags are taken out
+  // before the request, so they are never spoken as the words they spell.
+  voiceTags?: boolean;
 };
 
 export const KOKORO_DEFAULT_URL = "http://127.0.0.1:8880";
 export const OPENAI_DEFAULT_URL = "https://api.openai.com/v1";
+export const S2PRO_DEFAULT_URL = "http://127.0.0.1:8010";
 
 type SpeechTarget = Pick<TtsBackend, "v1" | "model"> & Partial<Pick<TtsBackend, "provider" | "defaultVoice">>;
 
@@ -58,8 +80,10 @@ export function speechVoice(voice: string, backend: SpeechTarget): string {
   return usesRealtime(backend) ? realtimeVoice(voice, backend.defaultVoice ?? "") : voice;
 }
 
-export function speechEndpoint(backend: TtsBackend): string {
-  return usesRealtime(backend) ? REALTIME_ENDPOINT : `${backend.v1}/audio/speech`;
+export function speechEndpoint(backend: Pick<TtsBackend, "provider" | "v1" | "model">): string {
+  if (usesRealtime(backend)) return REALTIME_ENDPOINT;
+  // The native S2-Pro server answers its own /v1/tts, not OpenAI's door.
+  return backend.provider === "s2pro" ? `${backend.v1}/tts` : `${backend.v1}/audio/speech`;
 }
 
 // OpenAI publishes no voice list endpoint; these are the documented voices.
@@ -97,6 +121,7 @@ export type TtsBackendInput = {
   // Admin value, then env, for each kind of server.
   kokoroUrl: string;
   openaiUrl: string;
+  s2proUrl: string;
   model: string;
   apiKey: string;
   voice: string;
@@ -116,7 +141,20 @@ export function resolveTtsBackend(input: TtsBackendInput): TtsBackend {
       defaultVoice: builtinVoice(input.voice.trim()),
     };
   }
-  const provider: TtsProvider = input.provider === "openai" || input.provider === "off" ? input.provider : "kokoro";
+  const provider: TtsProvider =
+    input.provider === "openai" || input.provider === "off" || input.provider === "s2pro" ? input.provider : "kokoro";
+  if (provider === "s2pro") {
+    return {
+      provider,
+      v1: v1Root(input.s2proUrl.trim() || S2PRO_DEFAULT_URL),
+      // No models to pick: the native server serves the one it runs.
+      model: "",
+      apiKey: input.apiKey.trim(),
+      defaultVoice: input.voice.trim(),
+      streaming: true,
+      voiceTags: true,
+    };
+  }
   if (provider === "openai") {
     const base = input.openaiUrl.trim() || OPENAI_DEFAULT_URL;
     const official = isOpenAiHost(base);
@@ -141,13 +179,14 @@ export function resolveTtsBackend(input: TtsBackendInput): TtsBackend {
 
 // The server's saved narration backend. `override` carries the admin form's
 // unsaved values so "Test" tries what is typed, not what was last saved.
-export function ttsBackend(override: Partial<Pick<TtsBackendInput, "provider" | "kokoroUrl" | "openaiUrl" | "model" | "voice">> & { apiKey?: string } = {}): TtsBackend {
+export function ttsBackend(override: Partial<Pick<TtsBackendInput, "provider" | "kokoroUrl" | "openaiUrl" | "s2proUrl" | "model" | "voice">> & { apiKey?: string } = {}): TtsBackend {
   const speech = getGlobalConfig().speech;
   const provider = override.provider ?? configValue(speech.ttsProvider, "TTS_PROVIDER");
   return resolveTtsBackend({
     provider,
     kokoroUrl: override.kokoroUrl?.trim() || configValue(speech.kokoroUrl, "KOKORO_URL"),
     openaiUrl: override.openaiUrl?.trim() || configValue(speech.ttsBaseUrl, "TTS_BASE_URL"),
+    s2proUrl: override.s2proUrl?.trim() || configValue(speech.s2proUrl, "S2PRO_URL"),
     model: override.model?.trim() || configValue(speech.ttsModel, "TTS_MODEL"),
     apiKey: override.apiKey?.trim() || configValue(speech.ttsApiKey, "TTS_API_KEY"),
     voice: override.voice?.trim() || configValue(speech.ttsVoice, "TTS_VOICE"),
@@ -219,20 +258,22 @@ export function effectiveVoice(voice: string, backend: Pick<TtsBackend, "provide
 
 // Why a render failed, in words for the table (issue 88). Never the key, and
 // never more of an upstream body than a sentence.
-export function describeSpeechFailure(error: unknown, backend: Pick<TtsBackend, "provider" | "v1" | "builtin">): string {
+export function describeSpeechFailure(error: unknown, backend: Pick<TtsBackend, "provider" | "v1" | "builtin" | "model">): string {
   if (backend.builtin) {
     return kokoroInstalled()
       ? "Built-in Kokoro could not read this passage."
       : "Download built-in Kokoro in Admin > Speech first.";
   }
   if (error instanceof RealtimeSpeechError) return error.message;
-  const where = backend.provider === "kokoro" ? "The Kokoro speech server" : "The speech server";
+  if (error instanceof SpeechEncodingError) return error.message;
+  const where =
+    backend.provider === "kokoro" ? "The Kokoro speech server" : backend.provider === "s2pro" ? "The S2-Pro speech server" : "The speech server";
   if (error instanceof SpeechHttpError) {
     if (error.status === 401 || error.status === 403) {
       return `${where} refused the API key (HTTP ${error.status}).`;
     }
     if (error.status === 404) {
-      return `${where} has no speech endpoint at ${backend.v1}/audio/speech (HTTP 404).`;
+      return `${where} has no speech endpoint at ${speechEndpoint(backend)} (HTTP 404).`;
     }
     const detail = error.detail ? `: ${error.detail}` : "";
     return `${where} answered HTTP ${error.status}${detail}`.replace(/\.?$/, ".");
@@ -255,61 +296,6 @@ function hostOf(url: string): string {
   } catch {
     return url;
   }
-}
-
-// Plain fields, not parameter properties: the test scripts load this file
-// through Node's type stripping, which has no such syntax.
-export class SpeechHttpError extends Error {
-  status: number;
-  detail: string;
-  constructor(status: number, detail: string) {
-    super(`Speech request failed: HTTP ${status}${detail ? ` ${detail}` : ""}`);
-    this.name = "SpeechHttpError";
-    this.status = status;
-    this.detail = detail;
-  }
-}
-
-export class SpeechEmptyError extends Error {
-  constructor() {
-    super("Speech request returned no audio.");
-    this.name = "SpeechEmptyError";
-  }
-}
-
-// An OpenAI-compatible server with no model picked: refused before any
-// request, in words that say where to pick one.
-export class SpeechModelMissingError extends Error {
-  constructor() {
-    super("No narration model is picked for this server. Choose one from its list in Admin > Speech.");
-    this.name = "SpeechModelMissingError";
-  }
-}
-
-// The one sentence of an upstream error body worth repeating.
-export function upstreamDetail(body: string): string {
-  let text = body;
-  try {
-    const parsed = JSON.parse(body) as { error?: { message?: unknown } | string; detail?: unknown; message?: unknown };
-    const found =
-      (typeof parsed.error === "object" && parsed.error ? parsed.error.message : parsed.error) ?? parsed.detail ?? parsed.message;
-    // FastAPI servers answer { detail: { code, message, ... } }: the message
-    // is the sentence, the rest is the server's own bookkeeping.
-    const inner = found && typeof found === "object" ? (found as { message?: unknown }).message : undefined;
-    if (typeof found === "string") {
-      text = found;
-    } else if (typeof inner === "string") {
-      text = inner;
-    } else if (found !== undefined) {
-      text = JSON.stringify(found);
-    }
-  } catch {
-    // Not JSON: an HTML error page says nothing a table can use.
-    if (/<\s*(html|!doctype)/i.test(body)) {
-      return "";
-    }
-  }
-  return text.replace(/\s+/g, " ").trim().slice(0, 160);
 }
 
 // How long one speech request may take before it is given up on. A stalled
@@ -411,11 +397,33 @@ export async function withNarrationModel(backend: TtsBackend): Promise<TtsBacken
   return model === backend.model ? backend : { ...backend, model };
 }
 
+// The words a request carries: marks as every engine reads them, and the
+// voice tags kept only where the server reads them as direction — elsewhere
+// a tag would be spoken as the words it spells (quote-logic's VOICE_TAG).
+function speechInput(text: string, configured: TtsBackend): string {
+  const plain = plainSpeechMarks(text);
+  return configured.voiceTags ? plain : withoutVoiceTags(plain);
+}
+
 // One clip of speech from the configured server. Every kind of server is
 // handed the words with plain quotation marks (plainSpeechMarks): this is
 // the one door narration, previews and the admin's test all go through.
 export async function synthesizeSpeech(text: string, voice: string, speed = 1, configured: TtsBackend = ttsBackend(), options: SpeechRequestOptions = {}): Promise<Buffer> {
-  const input = plainSpeechMarks(text);
+  if (configured.provider === "s2pro") {
+    // The native server's clip, collected from its stream: previews, the
+    // admin's test and every buffered caller hear the same audio the live
+    // path streams.
+    const chunks: Buffer[] = [];
+    for await (const chunk of synthesizeSpeechStream(text, voice, speed, configured, options)) {
+      chunks.push(chunk);
+    }
+    const audio = Buffer.concat(chunks);
+    if (!audio.length) {
+      throw new SpeechEmptyError();
+    }
+    return audio;
+  }
+  const input = speechInput(text, configured);
   if (configured.builtin) {
     return speakKokoro(input, builtinVoice(voice.trim(), configured.defaultVoice), speed);
   }
@@ -445,6 +453,105 @@ export async function synthesizeSpeech(text: string, voice: string, speed = 1, c
   return requestSpeech(backend, input, effectiveVoice(voice, { ...backend, defaultVoice }, voices), speed, options);
 }
 
+export type SpeechStream = AsyncGenerator<Buffer>;
+
+// One clip of speech as it is generated: the same door synthesizeSpeech is,
+// for the servers that answer progressively. A buffered server's clip arrives
+// as the one chunk that completes it, so the live narration path reads the
+// same shape from every backend and nothing downstream has to know which
+// kind of server answered.
+export async function* synthesizeSpeechStream(
+  text: string,
+  voice: string,
+  speed = 1,
+  configured: TtsBackend = ttsBackend(),
+  options: SpeechRequestOptions = {},
+): SpeechStream {
+  if (configured.provider === "s2pro") {
+    yield* s2proClip(text, voice, configured, options);
+    return;
+  }
+  const input = speechInput(text, configured);
+  if (configured.builtin) {
+    yield await speakKokoro(input, builtinVoice(voice.trim(), configured.defaultVoice), speed);
+    return;
+  }
+  if (configured.provider === "off") {
+    throw new Error("Narration is switched off on this server.");
+  }
+  const backend = await withNarrationModel(configured);
+  if (!backend.model) {
+    throw new SpeechModelMissingError();
+  }
+  if (usesRealtime(backend)) {
+    // A timed-out generation may already be billed. Never retry it or
+    // silently switch providers.
+    yield await realtimeSpeech({
+      model: backend.model,
+      apiKey: backend.apiKey,
+      text: input,
+      voice: speechVoice(voice, backend),
+      speed,
+      timeoutMs: options.timeoutMs ?? Math.min(240_000, 30_000 + input.length * 120),
+    });
+    return;
+  }
+  const voices = backend.provider === "openai" ? await serverVoiceIds(backend) : [];
+  const defaultVoice = backend.defaultVoice || voices[0] || "";
+  yield await requestSpeech(backend, input, effectiveVoice(voice, { ...backend, defaultVoice }, voices), speed, options);
+}
+
+// The voice an S2-Pro server is asked for: the campaign's pick when its
+// registry lists it, else the admin's default, else the first voice listed.
+// A name the registry does not know would fail every passage. With nothing
+// listed the pick goes as written, and no voice at all generates zero-shot,
+// which is what the server does with an empty one.
+async function s2proVoice(voice: string, backend: TtsBackend): Promise<string> {
+  const listed = (await serverVoices(backend)).ids;
+  const asked = (voice.trim() || backend.defaultVoice.trim()).trim();
+  if (!listed.length || !asked || listed.includes(asked)) {
+    return asked;
+  }
+  const fallback = backend.defaultVoice.trim();
+  return listed.includes(fallback) ? fallback : listed[0];
+}
+
+// One S2-Pro clip, streamed while the engine generates. The same manners as
+// the buffered door — a stalled request is asked once more, a passage refused
+// for one character is asked once more in plain characters — with one of its
+// own: a retry may only happen while nothing has reached the table, because
+// audio already heard must never be read a second time. The server has no
+// pace control of its own, so `speed` is not the server's to honour.
+async function* s2proClip(text: string, voice: string, configured: TtsBackend, options: SpeechRequestOptions): SpeechStream {
+  const input = speechInput(text, configured);
+  const timeoutMs = options.timeoutMs ?? speechTimeoutMs(input.length);
+  const resolved = await s2proVoice(voice, configured);
+  const ask = (passage: string) =>
+    s2proSpeech({ v1: configured.v1, apiKey: configured.apiKey, text: passage, voice: resolved, timeoutMs });
+  let emitted = false;
+  try {
+    for await (const chunk of ask(input)) {
+      emitted = true;
+      yield chunk;
+    }
+  } catch (error) {
+    if (emitted) {
+      throw error;
+    }
+    if (isSpeechTimeout(error)) {
+      console.warn(`[tts] speech request timed out after ${timeoutMs} ms; asking once more`);
+      yield* ask(input);
+      return;
+    }
+    const barest = error instanceof SpeechHttpError && REFUSED_CONTENT.has(error.status) ? barestSpeechText(input) : "";
+    if (!barest || barest === input) {
+      throw error;
+    }
+    console.warn(`[tts] the speech server refused a passage (HTTP ${(error as SpeechHttpError).status}); asking once more in plain characters`);
+    yield* ask(barest);
+  }
+}
+
 type VoiceCacheEntry = { at: number; ids: string[]; listed: boolean };
 
 declare global {
@@ -471,9 +578,11 @@ export async function serverVoices(backend: TtsBackend = ttsBackend(), fresh = f
   let ids: string[] = [];
   let listed = false;
   // OpenAI itself has no such endpoint; asking only spends a round trip.
+  // The native S2-Pro server keeps its registry at /v1/voices, not the
+  // OpenAI-shaped /v1/audio/voices.
   if (!isOpenAiHost(backend.v1)) {
     try {
-      const response = await fetch(`${backend.v1}/audio/voices`, {
+      const response = await fetch(`${backend.v1}${backend.provider === "s2pro" ? "/voices" : "/audio/voices"}`, {
         cache: "no-store",
         headers: backend.apiKey ? { Authorization: `Bearer ${backend.apiKey}` } : {},
         signal: AbortSignal.timeout(4_000),
