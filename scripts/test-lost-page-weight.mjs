@@ -42,7 +42,9 @@ function reach(entry) {
 
 for (const entry of ["app/not-found.tsx", "app/error.tsx"]) {
   const { files, packages } = reach(entry);
-  assert.ok(files.includes("components/LostPage.tsx"), `${entry}: the walk follows its imports`);
+  // error.tsx carries the screen, for a page that broke because a file could
+  // not be fetched; not-found.tsx fetches it, or every page pays for it twice.
+  assert.equal(files.includes("components/LostPage.tsx"), entry === "app/error.tsx", `${entry}: the screen itself`);
   const heavy = files.filter((file) => /^(components\/AccountMenu|lib\/(dm|srd|characters?)\/|app\/campaigns\/)/.test(file));
   assert.deepEqual(heavy, [], `${entry} ships with every page and must stay light`);
   assert.deepEqual(packages.filter((name) => name.startsWith("@radix-ui/")), [], `${entry} brings no widget library of its own`);
