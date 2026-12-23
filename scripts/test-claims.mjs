@@ -552,6 +552,11 @@ await test("A speaker claim acts only on a quoted line, a known ref, and a perso
     "a word of a name only names someone written as a name",
   );
   assert.deepEqual(checkClaims([{ kind: "speaker", ref: "n1", quote: "Sei tornato" }], context(text, ["hit"])), [], "not asked");
+  const how = (value) => checkClaims([{ kind: "speaker", ref: "n1", quote: "Sei tornato", how: value }], ctx).map((claim) => claim.how);
+  assert.deepEqual(how("whisper"), ["whisper"], "how the line is said is kept beside who says it");
+  for (const odd of ["plain", "sarcastic", "", null, 3, "[whisper]"]) {
+    assert.deepEqual(how(odd), [undefined], "a plain line, or a manner no voice knows, keeps its speaker and no manner");
+  }
 });
 
 await test("A reply is read once at the boundary: fences and stray prose are tolerated, anything else is unreadable.", () => {

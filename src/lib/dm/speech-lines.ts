@@ -14,7 +14,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { guardOutcomes } from "@/lib/dm/engine-boundary";
 import { liveStateFor, readClaims, speakerRoster } from "@/lib/dm/claims";
 import { commonWords, textKey } from "@/lib/language/text-logic";
-import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, storedSpeaker, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
+import { attributeSpeech, confirmedNewcomer, hasQuotedLine, linesOf, mergeLines, spokenClaim, storedSpeaker, unlistedSpeakerLines, type Speaker, type SpokenLine } from "@/lib/dm/speech";
 import { keyOf } from "@/lib/dm/speech-prose";
 
 // How many of the latest messages commonWords reads: a fixed window, so its
@@ -102,7 +102,7 @@ export async function modelLines(campaign: Campaign, text: string, label: string
   return modelTextLines(
     campaign,
     text,
-    claims.flatMap((claim) => (claim.kind === "speaker" ? [{ line: claim.line, speaker: claim.speaker }] : [])),
+    claims.flatMap((claim) => (claim.kind === "speaker" ? [spokenClaim(claim)] : [])),
   );
 }
 
@@ -173,13 +173,19 @@ export function modelTextLines(campaign: Table, text: string, read: readonly Spo
     reading && newcomers.length
       ? linesOf(attributeSpeech(text, [...reading.speakers, ...newcomers], reading.options)).filter((entry) => newcomers.some((newcomer) => textKey(newcomer.name) === textKey(entry.speaker.name)))
       : [];
-  return seated(
+  const stored = seated(
     campaign,
     mergeLines(
       mergeLines(resolved, theirs.map((entry) => ({ line: entry.line, speaker: { ...entry.speaker, proposed: true } }))),
       fromWords.filter((entry) => entry.speaker.kind !== "pc"),
     ),
   );
+  // How the reader heard each line said, whoever the checks above gave it to.
+  const told = new Map(read.map((entry) => [entry.line, entry.how]));
+  return stored.map((entry) => {
+    const how = told.get(entry.line);
+    return how ? { ...entry, how } : entry;
+  });
 }
 
 // The lines of a passage the human DM or an agent program narrates: none

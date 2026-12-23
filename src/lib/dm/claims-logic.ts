@@ -9,6 +9,7 @@
 
 import { z } from "zod";
 import { replyJsonObject } from "../reply-json-logic.ts";
+import { DELIVERIES, type Delivery } from "./delivery-logic.ts";
 import type { Speaker } from "./speech.ts";
 import { QUOTE, QUOTE_OPEN, quotedText, speakerMatchers } from "./speech-prose.ts";
 import { namesPattern, textKey, WORD_CHAR, words } from "../language/text-logic.ts";
@@ -55,7 +56,7 @@ export type NarrationClaim =
       quote: string;
     }
   | { kind: "aside"; quote: string }
-  | { kind: "speaker"; line: string; speaker: Speaker }
+  | { kind: "speaker"; line: string; speaker: Speaker; how?: Delivery }
   | { kind: "turn_over"; quote: string }
   // A deed a party character commits now (issue 503): who, by id and name.
   | { kind: "deed"; character: string; name: string; deed: DeedKind; quote: string }
@@ -257,7 +258,7 @@ const KIND_LINES: Record<Exclude<ClaimKind, "bond">, string> = {
     '{"kind":"turn_over","quote":Q}: the narration says the acting character\'s own turn is over now, or hands the turn to whoever acts next ("Your turn ends.", "It is now Bram\'s turn.", "The goblins act next."); in a player\'s words, that they end their turn ("...then I end my turn.", "That\'s my turn."). Never for: a question, whether about what they do next or about ending the turn ("Do you use your last step or end your turn here?"); an offer of what they could still do; a turn that ends only later or not yet ("Don\'t end my turn yet.", "Before I end my turn I cast Web."); an action or a bonus action taken on its own, such as an attack, a spell, Second Wind, a Dash or a Dodge, since movement and the rest of the turn can still follow it.',
   deed: `{"kind":"deed","actor":PARTY_REF,"deed":DEED,"quote":Q}: a party character commits one of these deeds now. DEED is one of: murder_helpless (kills someone who cannot fight back: a prisoner, the bound, the surrendered, the sleeping), torture, theft_from_poor, necromancy (raises or commands the dead), desecration (of graves, the dead or a holy place), slaving (takes, sells or keeps slaves), cruelty, betrayal (of an ally), broke_word, mercy (spares a beaten foe who could be killed), laid_to_rest (buries or gives rites to the dead), freed_captives (sets prisoners, slaves or hostages free), upheld_law (hands a wrongdoer to the law instead of killing, freeing or selling them). Never for a threat, a plan, a deed someone else does, or killing an enemy who is still fighting.`,
   speaker:
-    '{"kind":"speaker","ref":SPEAKER_REF,"quote":Q}: the one claim about quoted dialogue, saying only who speaks a line of it; quote is copied from inside that line\'s quotation marks. Only when the words around the line tie it to one listed person: a tag that names them or one of their other names, the person the narration is about just before or after it, or a word like "she" that points back to them. Leave the line out when its tag names nobody ("a guard calls", "you say"), when it answers the line before with no tag of its own, or when you would be guessing: a line left out stays the narrator\'s, and a line given to the wrong person is a mistake. One claim per quoted line. When those words name the speaker outright, with a name written with a capital, and that person has no speaker ref, give their name instead of a ref, copied as the narration writes it: {"kind":"speaker","name":NAME,"quote":Q} ("...," says Tomas; Tomas the smith looks up. "..."). Never a name for someone the narration only describes ("a guard", "the cook", "the hooded figure").',
+    '{"kind":"speaker","ref":SPEAKER_REF,"quote":Q,"how":HOW}: the one claim about quoted dialogue, saying only who speaks a line of it; quote is copied from inside that line\'s quotation marks. Only when the words around the line tie it to one listed person: a tag that names them or one of their other names, the person the narration is about just before or after it, or a word like "she" that points back to them. Leave the line out when its tag names nobody ("a guard calls", "you say"), when it answers the line before with no tag of its own, or when you would be guessing: a line left out stays the narrator\'s, and a line given to the wrong person is a mistake. One claim per quoted line. When those words name the speaker outright, with a name written with a capital, and that person has no speaker ref, give their name instead of a ref, copied as the narration writes it: {"kind":"speaker","name":NAME,"quote":Q,"how":HOW} ("...," says Tomas; Tomas the smith looks up. "..."). Never a name for someone the narration only describes ("a guard", "the cook", "the hooded figure"). HOW is exactly one of these eight words: plain, whisper, soft, shout, laugh, cry, angry, afraid. It is how the speaker sounds or feels as they say the line, by its tag or the sentence just before or after it, never by the line\'s own words. Most lines are plain: says, asks, says dryly, or nothing told about it. A line yelled is shout, one said chuckling is laugh, one murmured is soft, one said in tears or with a breaking voice is cry, one said shaking or pale is afraid, one said in fury is angry.',
 };
 
 // The plain English ways a player ends their turn, read only at an English
@@ -534,9 +535,10 @@ const claimSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("aside"), quote: quoteField }),
   z.object({ kind: z.literal("turn_over"), quote: quoteField }),
   // A ref for a listed person, or a name for someone the table does not list
-  // yet (issue 1027).
+  // yet (issue 1027). "plain", which the reader answers for most lines, and any
+  // word that is no delivery cost the line its manner, never its speaker.
   z
-    .object({ kind: z.literal("speaker"), ref: z.string().min(1).max(120).optional(), name: z.string().trim().min(1).max(60).optional(), quote: quoteField })
+    .object({ kind: z.literal("speaker"), ref: z.string().min(1).max(120).optional(), name: z.string().trim().min(1).max(60).optional(), quote: quoteField, how: z.enum(DELIVERIES).optional().catch(undefined) })
     .refine((claim) => Boolean(claim.ref || claim.name)),
   z.object({ kind: z.literal("deed"), actor: z.string().min(1).max(120), deed: z.enum(DEED_KINDS), quote: quoteField }),
   z.object({ kind: z.literal("bond"), move: z.enum(BOND_MOVES), by: z.string().min(1).max(120), to: z.string().min(1).max(120), quote: quoteField }),
@@ -806,7 +808,7 @@ export function checkClaims(raw: readonly unknown[], context: ClaimContext): Nar
         const proposed: Speaker | undefined = !speaker && claim.name && !claim.ref ? { kind: "npc", id: "", name: claim.name, proposed: true } : undefined;
         const line = speaker || proposed ? speakerLine(context.text, claim.quote) : null;
         if (line && (speaker || proposed)) {
-          kept.push({ kind: "speaker", line, speaker: (speaker ?? proposed) as Speaker });
+          kept.push({ kind: "speaker", line, speaker: (speaker ?? proposed) as Speaker, ...(claim.how ? { how: claim.how } : {}) });
         }
         break;
       }

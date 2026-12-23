@@ -22,6 +22,7 @@
 
 import { genderMark, type Gender, type GenderMark } from "@/lib/gender";
 import { commonWords, textKey, words } from "@/lib/language/text-logic";
+import { normalizeDelivery, type Delivery } from "@/lib/dm/delivery-logic";
 import { UNSPOKEN_MARKS } from "@/lib/dm/quote-logic";
 import {
   aboutSubject,
@@ -63,8 +64,9 @@ export type Speaker = {
 export type SpeechSegment = { kind: "prose"; text: string } | { kind: "speech"; text: string; speaker: Speaker };
 
 // One attributed line of a message, by its words: the key a variant or an
-// edit keeps for every line it leaves unchanged.
-export type SpokenLine = { line: string; speaker: Speaker };
+// edit keeps for every line it leaves unchanged. `how` is how it is said
+// (delivery-logic.ts), for the narration voices, when the claims reader told.
+export type SpokenLine = { line: string; speaker: Speaker; how?: Delivery };
 
 // How far a tag may run between the two halves of one split line.
 export const SPEECH_WINDOW_WORDS = 8;
@@ -386,6 +388,11 @@ export function linesOf(segments: SpeechSegment[]): SpokenLine[] {
   return segments.flatMap((segment) => (segment.kind === "speech" ? [{ line: segment.text, speaker: storedSpeaker(segment.speaker) }] : []));
 }
 
+// A claims reader's speaker claim as the line it stores.
+export function spokenClaim(claim: SpokenLine): SpokenLine {
+  return { line: claim.line, speaker: claim.speaker, ...(claim.how ? { how: claim.how } : {}) };
+}
+
 // Whether a passage holds a quoted line at all: nothing to attribute
 // otherwise.
 export function hasQuotedLine(text: string): boolean {
@@ -409,26 +416,33 @@ export function spokenKey(line: string): string {
 // matched as it is heard: "It *replaces* it." kept its speaker's face in the
 // transcript but went to the narrator's voice (issue 1235).
 export function segmentsOf(text: string, lines: readonly SpokenLine[]): SpeechSegment[] {
-  const byWords = new Map(lines.map((entry) => [entry.line, entry.speaker]));
-  const bySound = new Map(lines.map((entry) => [spokenKey(entry.line), entry.speaker]));
   const out: SpeechSegment[] = [];
   let last = 0;
-  for (const match of text.matchAll(QUOTE)) {
-    const words = quotedText(match);
-    const speaker = byWords.get(words) ?? bySound.get(spokenKey(words));
-    if (!speaker) {
+  for (const { start, end, words, spoken } of quotedLines(text, lines)) {
+    if (!spoken) {
       continue;
     }
-    if (match.index > last) {
-      out.push({ kind: "prose", text: text.slice(last, match.index) });
+    if (start > last) {
+      out.push({ kind: "prose", text: text.slice(last, start) });
     }
-    out.push({ kind: "speech", text: words, speaker });
-    last = match.index + match[0].length;
+    out.push({ kind: "speech", text: words, speaker: spoken.speaker });
+    last = end;
   }
   if (last < text.length) {
     out.push({ kind: "prose", text: text.slice(last) });
   }
   return out.filter((segment) => segment.text.trim().length > 0);
+}
+
+// Every quoted line of a passage where it stands, marks included, with the
+// stored line whose words it holds, if any.
+export function quotedLines(text: string, lines: readonly SpokenLine[]): Array<{ start: number; end: number; words: string; spoken: SpokenLine | undefined }> {
+  const byWords = new Map(lines.map((entry) => [entry.line, entry]));
+  const bySound = new Map(lines.map((entry) => [spokenKey(entry.line), entry]));
+  return [...text.matchAll(QUOTE)].map((match) => {
+    const words = quotedText(match);
+    return { start: match.index, end: match.index + match[0].length, words, spoken: byWords.get(words) ?? bySound.get(spokenKey(words)) };
+  });
 }
 
 // One card of the transcript: a speaker's line, or the prose between lines.
@@ -556,6 +570,7 @@ export function normalizeSpokenLines(raw: unknown): SpokenLine[] {
     if (typeof record.line !== "string" || !record.line || !kind || !name) {
       return [];
     }
-    return [{ line: record.line.slice(0, 600), speaker: { kind, id: typeof speaker.id === "string" ? speaker.id.slice(0, 64) : "", name } }];
+    const how = normalizeDelivery(record.how);
+    return [{ line: record.line.slice(0, 600), ...(how ? { how } : {}), speaker: { kind, id: typeof speaker.id === "string" ? speaker.id.slice(0, 64) : "", name } }];
   });
 }

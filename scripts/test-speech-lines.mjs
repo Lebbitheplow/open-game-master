@@ -55,6 +55,24 @@ await test("A turn stores who the reader says speaks each line, and never a pers
   assert.deepEqual(hidden.speech, [], "the hooded figure stays nobody's, whoever the reader guesses");
 });
 
+await test("How a line is said is stored beside its speaker, never in its words, and an edit keeps it.", async () => {
+  const text = "Marla si china verso di te. «Non fidarti di lui.» Poi si raddrizza. «Un'altra birra?»";
+  model.script([reply({ text })]);
+  model.claims([[
+    { kind: "speaker", ref: marla.id, quote: "Non fidarti di lui", how: "whisper" },
+    { kind: "speaker", ref: marla.id, quote: "Un'altra birra", how: "growly" },
+  ]]);
+  const told = await model.turn(world, "Chi è quello?", kara.id);
+  assert.equal(told.content, text, "the story reads as the storyteller wrote it");
+  assert.deepEqual(told.speech.map((entry) => [entry.line, entry.speaker.name, entry.how]), [
+    ["Non fidarti di lui.", "Marla Venn", "whisper"],
+    ["Un'altra birra?", "Marla Venn", undefined],
+  ]);
+  const edited = text.replace("Poi si raddrizza.", "Poi ride.");
+  const kept = messages.updateMessageContent(told.id, edited, mergeLines(told.speech, personLines(world.campaign(), edited)));
+  assert.equal(kept.speech.find((entry) => entry.line === "Non fidarti di lui.").how, "whisper");
+});
+
 await test("A line the reader leaves out gets the structural reading, so a split line and an unread reply still find their speaker.", async () => {
   model.script([reply({ text: "«Partiamo all'alba», disse Marla, «e non un momento dopo.»" })]);
   model.claims([[{ kind: "speaker", ref: marla.id, quote: "Partiamo all'alba" }]]);
