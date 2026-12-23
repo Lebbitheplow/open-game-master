@@ -14,7 +14,7 @@ const { handleNpcState, npcStateTools } = await import("../src/lib/dm/npc-state-
 const { rankNpcsForPrompt } = await import("../src/lib/dm/npc-rank-logic.ts");
 const { upsertNpc, getNpcByName, listNpcs } = await import("../src/lib/db/npcs.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
-const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
 
 const world = await openWorld({ gameSettings: { ttsEnabled: false } });
 const model = await fakeModel();

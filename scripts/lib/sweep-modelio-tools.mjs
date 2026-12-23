@@ -10,7 +10,7 @@
 //   universe.mcp           [{ id, tools: [{ name, description, inputSchema }] }]
 //
 // Nothing here is a list of tool names: each set is what the turn's own
-// builders return (src/lib/dm/turn.ts dmTurnTools, compactTurnTools,
+// builders return (src/lib/dm/turn-tools.ts dmTurnTools, compactTurnTools,
 // dmTurnToolCatalogue; src/lib/harness/render.ts toMcpTools;
 // src/lib/agents/workbench.ts workbenchTools), with every gate a table can
 // open switched on, so a tool added next month is walked the day it lands.
@@ -33,7 +33,7 @@ export function everythingOn(campaign) {
 }
 
 export async function toolUniverse(world) {
-  const turn = await import("../../src/lib/dm/turn.ts");
+  const turn = await import("../../src/lib/dm/turn-tools.ts");
   const profiles = await import("../../src/lib/dm/tool-profiles.ts");
   const prompt = await import("../../src/lib/dm/prompt.ts");
   const { readCardTool } = await import("../../src/lib/dm/prep-card-tool.ts");

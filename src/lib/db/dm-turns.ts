@@ -47,7 +47,7 @@ export type DmTurn = {
   // pointer only advances past a PC on this list (or with a landed roll).
   resolvedCharacterIds: string[];
   // The roll cards whose answer this turn's conversation has been handed, by
-  // card (src/lib/dm/turn.ts answerLandedCards, which a resume and a retry
+  // card (src/lib/dm/turn-roll-answers.ts answerLandedCards, which a resume and a retry
   // both run): a turn that waits on dice more than once answers each card
   // once. A card's roll joins the turn's cards as it lands
   // (src/lib/dm/pending-roll-land.ts), so being on `rollIds` does not say it

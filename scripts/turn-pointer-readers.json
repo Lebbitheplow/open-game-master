@@ -189,8 +189,12 @@
       "count": 1,
       "why": "returns the pointer's entry with the enemies due beside it"
     },
-    "lib/dm/turn.ts": {
-      "count": 3,
+    "lib/dm/turn-encounter-state.ts": {
+      "count": 2,
+      "why": "the AI turn's prompt and its pointer step: the pointer's own mechanics: advancing it, splicing the order, the turn's key"
+    },
+    "lib/dm/turn-tools.ts": {
+      "count": 1,
       "why": "the AI turn's prompt and its pointer step: the pointer's own mechanics: advancing it, splicing the order, the turn's key"
     }
   }

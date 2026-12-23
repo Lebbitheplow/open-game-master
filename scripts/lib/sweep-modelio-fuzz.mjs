@@ -26,7 +26,7 @@ export async function modelDoor(world) {
   const { routeToolCall } = await import("../../src/lib/dm/tool-merge.ts");
   const { listedCalls, listRefusal, partsResult, PART_LISTS } = await import("../../src/lib/dm/action-parts-logic.ts");
   const { gateAiCall } = await import("../../src/lib/dm/ai-gate.ts");
-  const { modelCallArguments } = await import("../../src/lib/dm/turn.ts");
+  const { modelCallArguments } = await import("../../src/lib/dm/turn-tools.ts");
   const { seedDice, clearDice, diceLog } = await import("./enforce-world.mjs");
   const db = getDatabase();
   const encounterNames = new Set(ENCOUNTER_TOOL_NAMES);
@@ -40,7 +40,7 @@ export async function modelDoor(world) {
       enemies: world.enemies(),
     });
 
-  // One call as the turn loop resolves it (src/lib/dm/turn.ts
+  // One call as the turn loop resolves it (src/lib/dm/turn-resolve.ts
   // resolveModelCall): its arguments through the door, a list of parts split and run in order, "false" sent
   // as a string read as false, a merged or retired name routed, an encounter
   // tool past the AI's gate and run by the encounter engine, the rest

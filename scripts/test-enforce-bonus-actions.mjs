@@ -271,7 +271,7 @@ await test("a ki route with no ki left is refused and spends nothing", async () 
 await test("GAME STATE's action economy names no reaction once the hero spent theirs on their own turn", async () => {
   const enemy = await stage(fighter);
   assert.equal((await swing(fighter, enemy)).ok, true);
-  const { buildEncounterState } = await import("../src/lib/dm/turn.ts");
+  const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
   const { markReactionUsed } = await import("../src/lib/dm/turn-budget.ts");
   assert.match(buildEncounterState(world.campaignId, world.sheets()).turnBudget, /reaction/);
   markReactionUsed(world.encounter(), fighter.id);

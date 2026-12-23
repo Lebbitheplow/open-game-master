@@ -42,7 +42,8 @@ const { createSheet, getSheetById } = await import("../src/lib/db/sheets.ts");
 const { createSheetSchema } = await import("../src/lib/schemas/sheet.ts");
 const { insertCampaignMessage, listRecentMessages } = await import("../src/lib/db/messages.ts");
 const { getDmTurn } = await import("../src/lib/db/dm-turns.ts");
-const { startDmTurn, dmTurnToolCatalogue, MAX_MODEL_CALLS } = await import("../src/lib/dm/turn.ts");
+const { startDmTurn, MAX_MODEL_CALLS } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
 
 const NARRATION = "Bram's shortsword is still too far away; the ragged bandit stands well beyond reach.";
 const PASSAGE = "The Archmage's eyes flare, a spark of humor dancing in the blue light. It is a place of many doors. Choose yours wisely, Master Flamefinger. Even a scholar must know when to put down the book and pick up a glass of wine.";

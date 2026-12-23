@@ -49,7 +49,8 @@ const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 const { insertLoreEntry, embedPendingLore } = await import("../src/lib/db/lore.ts");
 const { getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
-const { startDmTurn, dmTurnToolTokens } = await import("../src/lib/dm/turn.ts");
+const { startDmTurn } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolTokens } = await import("../src/lib/dm/turn-tools.ts");
 const { computeBudgets, promptWindowTokens } = await import("../src/lib/dm/context-budget.ts");
 const { loreBudgetChars } = await import("../src/lib/dm/lore-selection.ts");
 

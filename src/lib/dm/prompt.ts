@@ -285,7 +285,7 @@ export type DmGameState = {
   // (src/lib/dm/fact-question.ts factQuestionCue); empty when none applies.
   factCue?: string;
   // The player messages whose cards the engine resolves before the model is
-  // asked (src/lib/dm/turn.ts directCards): their card lines say so.
+  // asked (src/lib/dm/turn-cards.ts directCards): their card lines say so.
   engineCardIds?: ReadonlySet<string>;
   campaign: Campaign;
   members: CampaignMember[];
@@ -2151,7 +2151,7 @@ function turnRuleParts(state: TurnRuleState): { dmSystem: string; fightRules: st
   // A compact call carries the companion and relationship rules only when
   // they bear on the table now (a companion at the table, bonds on record,
   // the group opened); more_tools hands them over with their tools otherwise
-  // (src/lib/dm/turn.ts handleMoreTools).
+  // (src/lib/dm/turn-tools.ts handleMoreTools).
   const compactRules = state.ruleContext ?? null;
   const mode = companionMode(state.campaign);
   if (mode !== "off" && (!compactRules || compactRules.groups.has("companions") || state.sheets.some((sheet) => sheet.isCompanion))) {

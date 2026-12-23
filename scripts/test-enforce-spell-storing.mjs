@@ -487,7 +487,7 @@ await test("GAME STATE says what the ring holds and what is free, and a mystery 
 await test("A spell the ring holds and the narration cast unpaid is sent to the ring first, never straight to a slot", () => {
   const prompt = unpaidCastPrompt({ caster: "Brute", casterId: "c1", spell: "Fireball", quote: "fire blooms" }, storedCastHint(ring(), "Fireball", "aoe_damage"));
   assert.match(prompt, /use_item with item "Ring of Spell Storing" and spell "Fireball"/);
-  const turn = readFileSync(new URL("../src/lib/dm/turn.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n");
+  const turn = readFileSync(new URL("../src/lib/dm/turn-casts.ts", import.meta.url), "utf8").replace(/\r\n/g, "\n");
   assert.match(turn, /if \(storerHolding\(sheet\.equipment, cast\.spell\)\) \{\n\s+return null;/, "the server does not cast it from a slot by itself");
 });
 

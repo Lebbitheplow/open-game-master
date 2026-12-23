@@ -141,7 +141,7 @@ const BASES = {
 
 // A tool that is not walked, with the reason.
 const SKIP = {
-  more_tools: "answered by the turn loop itself (src/lib/dm/turn.ts handleMoreTools), not a handler; scripts/test-tool-profiles.mjs reads it",
+  more_tools: "answered by the turn loop itself (src/lib/dm/turn-tools.ts handleMoreTools), not a handler; scripts/test-tool-profiles.mjs reads it",
 };
 
 // ---- what fails today -------------------------------------------------------

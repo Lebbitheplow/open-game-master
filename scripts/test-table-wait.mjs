@@ -428,7 +428,7 @@ await test("the routes hold open-floor posts, offer Pass, and re-arm after a res
   assert.match(pass, /export async function POST/);
   assert.match(pass, /requireVoice/);
   assert.match(read("lib/dm/loop.ts"), /tableWaitTurnStarted\(campaignId, latestSeq\(campaignId\)\);\s*await startDmTurn/);
-  assert.match(read("lib/dm/turn.ts"), /if \(settleTableWait\(campaignId\)\) \{\s*wakeDm\(campaignId\);/);
+  assert.match(read("lib/dm/turn-finalize.ts"), /if \(settleTableWait\(campaignId\)\) \{\s*wakeDm\(campaignId\);/);
   assert.match(read("instrumentation.ts"), /rearmTableWaits\(\)/);
   assert.match(read("app/api/campaigns/[campaignId]/route.ts"), /tableWait: currentTableWait\(campaignId\)/);
   assert.match(read("lib/agents/workbench.ts"), /name: "odm_pass"/);

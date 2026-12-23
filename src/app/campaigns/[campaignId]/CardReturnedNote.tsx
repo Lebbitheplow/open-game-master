@@ -10,7 +10,7 @@ import type { CampaignMessage } from "@/lib/db/messages";
 import type { ConcentrationSwap } from "@/lib/dm/concentration-confirm-logic";
 
 // A card the GM never carried out went back to its player (issue 570,
-// src/lib/dm/turn.ts giveCardsBack): its line says so, with why, instead of
+// src/lib/dm/turn-cards.ts giveCardsBack): its line says so, with why, instead of
 // the story telling it as done. Nothing was spent, so the Hand deals the
 // card again; its player can also play it again from here in one press,
 // with the same sentence and the same choices.
