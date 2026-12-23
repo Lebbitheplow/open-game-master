@@ -48,7 +48,7 @@ const FRAME_YIELDING = ".board-turn-hud > .board-eyebrow";
 // camera, so a sentence drawn on it ran under the turn's pips and off the
 // frame's edge. Here it wraps to the frame's width and takes a band the
 // chrome leaves free (intent.ts intentToastTop), measured as it is lit and
-// again whenever the frame, the chrome or its own words change size. It
+// again whenever the frame, the chrome or its own words change size or settle. It
 // carries no faces: the lit badge and its arc show who and whom, and two
 // faces cost a phone a line of the sentence.
 function FramedSentence({ frame, children }: { frame: HTMLElement; children: ReactNode }) {
@@ -63,9 +63,13 @@ function FramedSentence({ frame, children }: { frame: HTMLElement; children: Rea
     const yielding = [...frame.querySelectorAll<HTMLElement>(FRAME_YIELDING)];
     const place = () => {
       const edge = frame.getBoundingClientRect();
+      // The enlarged board grows open, and what is measured meanwhile is
+      // that much smaller than what it is laid out as: read in the frame's
+      // own pixels, the sentence lands clear of the plate and not on it.
+      const scale = edge.width / frame.offsetWidth || 1;
       const within = (node: HTMLElement): FrameBox => {
         const box = node.getBoundingClientRect();
-        return { left: box.left - edge.left, top: box.top - edge.top, right: box.right - edge.left, bottom: box.bottom - edge.top };
+        return { left: (box.left - edge.left) / scale, top: (box.top - edge.top) / scale, right: (box.right - edge.left) / scale, bottom: (box.bottom - edge.top) / scale };
       };
       const drawn = (box: FrameBox) => box.right > box.left && box.bottom > box.top;
       const own = within(toast);
@@ -73,7 +77,7 @@ function FramedSentence({ frame, children }: { frame: HTMLElement; children: Rea
         intentToastTop(
           { left: own.left, right: own.right, height: own.bottom - own.top },
           chrome.map(within).filter(drawn),
-          edge.height,
+          edge.height / scale,
           yielding.map(within).filter(drawn),
         ),
       );
@@ -83,7 +87,15 @@ function FramedSentence({ frame, children }: { frame: HTMLElement; children: Rea
     for (const node of [frame, toast, ...chrome, ...yielding]) {
       watch.observe(node);
     }
-    return () => watch.disconnect();
+    // A plate still sliding in changes place and not size, so its arrival is
+    // heard of here.
+    frame.addEventListener("animationend", place);
+    frame.addEventListener("transitionend", place);
+    return () => {
+      watch.disconnect();
+      frame.removeEventListener("animationend", place);
+      frame.removeEventListener("transitionend", place);
+    };
   }, [frame]);
   return createPortal(
     <div
