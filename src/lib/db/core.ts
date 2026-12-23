@@ -2723,6 +2723,9 @@ function ensureSchema(db: SqliteDatabase) {
   // The shared workshop a chapter workshop draws its recurring cast, places,
   // maps and fights from (src/lib/db/workshop-common.ts, #159). '' for none.
   addColumns("campaigns", [["common_workshop_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // The secret of this campaign's own WorldForge a hidden prep card uses, as
+  // its board card did (src/lib/db/card-secrets.ts). '' for a card of its own.
+  addColumns("campaign_prep_cards", [["secret_id", `TEXT NOT NULL DEFAULT ''`]]);
 
   addColumns("encounter_enemies", [
     // Server-tracked enemy conditions (prone, poisoned, ...), applied via

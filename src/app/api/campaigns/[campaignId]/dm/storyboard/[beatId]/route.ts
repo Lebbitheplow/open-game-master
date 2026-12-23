@@ -2,6 +2,7 @@ import { isErrorResponse, requireDm } from "@/lib/campaign-api";
 import { storyboardBeatBodySchema } from "@/lib/schemas/storyboard-beat";
 import { deleteBeat, getBeatIn, updateBeat } from "@/lib/db/workshop-beats";
 import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
+import { sharedSecretRefusal, worldSecretSaved } from "@/lib/workshop/card-secret-guard";
 import { checkBeat, linksWithin } from "@/lib/workshop/board";
 import { storyboardInventory } from "@/lib/db/workshop-common";
 
@@ -37,14 +38,18 @@ export async function PATCH(
   // A link is kept only when it names a row this board may point at: its
   // own, or its shared workshop's (#159). Anything else is dropped here
   // rather than stored as sent.
-  const { inventory } = storyboardInventory(context.campaign);
+  const { inventory } = storyboardInventory(context.campaign, context.user.id);
+  const links = linksWithin(checked.beat.links, inventory);
+  const refused = sharedSecretRefusal(context.campaign, context.user.id, { ...checked.beat, links });
+  if (refused) return refused;
   // updateBeat is scoped to the campaign, so a card id from another
   // workshop reads as missing rather than as editable.
   const beat = updateBeat(campaignId, beatId, {
     ...checked.beat,
-    links: linksWithin(checked.beat.links, inventory),
+    links,
   });
   if (beat) recordSaved(campaignId, "story", beatId, context.user.id);
+  if (beat?.links.secretId) worldSecretSaved(campaignId, beat.links.secretId);
   return beat
     ? Response.json({ beat })
     : Response.json({ error: "No such card." }, { status: 404 });

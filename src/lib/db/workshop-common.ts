@@ -1,4 +1,6 @@
+import { cardsUsing, secretsIn, settleCardSecrets } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso } from "@/lib/db/core";
+import { roleInWorkshop } from "@/lib/db/workshop-coauthors";
 import { byName, compareNames } from "@/lib/language/text-logic";
 import { getWorkshopForUser, listWorkshopsForUser } from "@/lib/db/workshops";
 import type { Campaign } from "@/lib/db/campaigns";
@@ -87,6 +89,8 @@ export function setCommonWorkshop(
   getDatabase()
     .prepare(`UPDATE campaigns SET common_workshop_id = ?, updated_at = ? WHERE id = ? AND kind = 'workshop'`)
     .run(commonId, nowIso(), workshop.id);
+  // A card that uses a secret of the workshop just attached reads as it does.
+  settleCardSecrets(workshop.id);
   return { ok: true };
 }
 
@@ -121,11 +125,31 @@ export function boardInventoryFor(campaignId: string, common: Pick<Campaign, "id
 
 // What a card in this campaign or workshop may link to, and the shared
 // workshop that widens it. A campaign's own storyboard (the DM console's)
-// has no shared workshop; only a workshop draws on one.
-export function storyboardInventory(campaign: Pick<Campaign, "id" | "ownerUserId" | "kind">): {
+// has no shared workshop; only a workshop draws on one. With `userId`, the
+// WorldForge secrets that person's hidden cards may use as well.
+export function storyboardInventory(
+  campaign: Pick<Campaign, "id" | "ownerUserId" | "kind">,
+  userId?: string,
+): {
   inventory: BoardInventory;
   common: Campaign | null;
 } {
   const common = campaign.kind === "workshop" ? getCommonWorkshop(campaign) : null;
-  return { inventory: boardInventoryFor(campaign.id, common), common };
+  const inventory = boardInventoryFor(campaign.id, common);
+  return { inventory: userId ? { ...inventory, secrets: secretChoices(campaign.id, common, userId) } : inventory, common };
+}
+
+// This world's secrets, then the shared workshop's. A chapter's co-author
+// who has no part in the shared workshop is shown only the ones this board's
+// cards already use, whose words those cards say anyway.
+function secretChoices(campaignId: string, common: Pick<Campaign, "id" | "title"> | null, userId: string): BoardInventory["secrets"] {
+  const read = (id: string, from?: string) =>
+    [...secretsIn(id).values()]
+      .map((secret) => ({ id: secret.id, name: secret.title, body: secret.notes, ...(from ? { from } : {}) }))
+      .sort(byName);
+  const shared = common ? read(common.id, common.title) : [];
+  return [
+    ...read(campaignId),
+    ...(common && !roleInWorkshop(common.id, userId) ? shared.filter((secret) => cardsUsing(campaignId, [secret.id]).some((card) => card.campaignId === campaignId)) : shared),
+  ];
 }

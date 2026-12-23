@@ -22,6 +22,9 @@ export type PrepCard = {
   cues: string;
   trigger: string;
   role: PrepRole;
+  // The WorldForge secret a hidden card uses (src/lib/db/card-secrets.ts);
+  // "" for a card with words and clues of its own.
+  secretId: string;
   createdAt: string;
   updatedAt: string;
 };

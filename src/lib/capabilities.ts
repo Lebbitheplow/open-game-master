@@ -743,6 +743,11 @@ export const SERVER_FEATURES = {
   // the fight's `takenOut`. An older host has no such route, so its entries
   // in the tracker and on the tokens are left out there.
   takeOutOfFight: true,
+  // A "Something hidden" Storyboard card that uses a WorldForge secret
+  // (src/lib/db/card-secrets.ts): `secrets` in the board's inventory and
+  // `secretId` in a card's links. An older host sends no secrets and drops
+  // the link, so the card's editor leaves the pick out there.
+  cardSecrets: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

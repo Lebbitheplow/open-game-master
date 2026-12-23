@@ -1,6 +1,7 @@
+import { secretsIn } from "@/lib/db/card-secrets";
 import { insertStoryClock, listStoryClocks } from "@/lib/db/story-clocks";
 import { insertStoryClue, listStoryClues } from "@/lib/db/story-clues";
-import { getWorldDoc, hasWorldDoc } from "@/lib/db/world-forge";
+import { listBeats } from "@/lib/db/workshop-beats";
 import { normalizeClock } from "@/lib/story/clocks-logic";
 import type { WorkshopBundle } from "@/lib/workshop/bundle-schema";
 
@@ -21,7 +22,7 @@ export function storyForBundle(
   workshopId: string,
   index: { beat: IndexOf; npc: IndexOf; location: IndexOf; faction: IndexOf },
 ): Pick<WorkshopBundle, "clues" | "clocks"> {
-  const secrets = new Set(hasWorldDoc(workshopId) ? getWorldDoc(workshopId).secrets.map((secret) => secret.id) : []);
+  const secrets = new Set([...secretsIn(workshopId).keys(), ...listBeats(workshopId).map((beat) => beat.links.secretId)]);
   const clues = listStoryClues(workshopId).map((clue) => ({
     revelation: clue.revelationId ? index.beat(clue.revelationId) : null,
     ...(secrets.has(clue.revelationId) ? { secret: clue.revelationId } : {}),
@@ -59,8 +60,9 @@ export function writeBundleStory(
   workshopId: string,
   bundle: Pick<WorkshopBundle, "clues" | "clocks">,
   ids: { beats: string[]; npcs: string[]; locations: string[]; factions: string[] },
-  // The ids of the secrets the bundle's WorldForge document carries: a clue
-  // on one of them keeps pointing at it.
+  // The ids of the secrets the bundle's WorldForge document carries, and of
+  // any its cards found in the shared workshop: a clue on one of them keeps
+  // pointing at it, whether or not a card uses it too.
   secrets: ReadonlySet<string> = new Set(),
 ): number {
   const at = (list: string[], index: number | null) => (index === null ? "" : list[index] ?? "");
@@ -77,7 +79,7 @@ export function writeBundleStory(
             return id ? { kind: clue.target.kind, id, name: clue.target.name } : null;
           })()
       : null;
-    const revelationId = at(ids.beats, clue.revelation) || (clue.secret && secrets.has(clue.secret) ? clue.secret : "");
+    const revelationId = clue.secret && secrets.has(clue.secret) ? clue.secret : at(ids.beats, clue.revelation);
     const made = insertStoryClue(workshopId, { revelationId, text: clue.text, target });
     if (!("error" in made)) written += 1;
   }
