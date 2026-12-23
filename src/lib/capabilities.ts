@@ -64,6 +64,10 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // The story in each player's language (src/lib/dm/story-translation.ts):
+  // POST /messages/[id]/translate and the `storyTranslation` setting. An
+  // older host has neither, so "Translate" and the host's switch hide there.
+  storyTranslation: true,
   // The sanctuary (src/app/sanctuary, /api/sanctuary): the creatures a
   // player's characters gathered, kept across campaigns. An older host has
   // no such page, so the home menu, the account menu and the friends list

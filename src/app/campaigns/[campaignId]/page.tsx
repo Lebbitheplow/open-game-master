@@ -10,6 +10,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, lazy, use, useCallback, useEffect, type ComponentProps } from "react";
 import { useCampaignStream, type CampaignState } from "@/app/campaigns/[campaignId]/useCampaignStream";
 import { ContentScopeProvider } from "@/lib/content-scope";
+import { StoryLanguageProvider } from "@/app/campaigns/[campaignId]/story-language";
 import { CalendarReadingProvider } from "@/lib/dm/calendar-reading";
 import { useCoversBackdrop } from "@/lib/backdrop-cover";
 import { pushView, replaceView } from "@/lib/navigation";
@@ -123,7 +124,7 @@ export default function CampaignPage({
   // Every content request made at this table is its own (src/lib/content-scope.tsx).
   return (
     <ContentScopeProvider campaignId={campaignId}>
-      <CalendarReadingProvider calendar={state.campaign?.clock.calendar}>
+      <CalendarReadingProvider calendar={state.campaign?.clock.calendar}><StoryLanguageProvider state={state}>
       {state.clockNotices.length ? (
         <Suspense fallback={null}>
           <ClockNotices campaignId={campaignId} notices={state.clockNotices} onDismiss={dismissClockNotice} />
@@ -149,7 +150,7 @@ export default function CampaignPage({
           }}
         />
       </Suspense>
-      </CalendarReadingProvider></ContentScopeProvider>
+      </StoryLanguageProvider></CalendarReadingProvider></ContentScopeProvider>
   );
 }
 

@@ -204,6 +204,20 @@ function ensureSchema(db: SqliteDatabase) {
     CREATE INDEX IF NOT EXISTS idx_campaign_messages_picture
       ON campaign_messages(campaign_id, seq) WHERE generated_image_json IS NOT NULL;
 
+    -- A message's words in another language a player at the table reads
+    -- (src/lib/dm/story-translation.ts): one row per language, never per
+    -- player. A view of the message, never read by the engine or the GM.
+    -- source_hash is the words it was made from, so an edit or a reroll
+    -- leaves it unfound, and an earlier take picked again finds its own.
+    CREATE TABLE IF NOT EXISTS message_translations (
+      message_id TEXT NOT NULL REFERENCES campaign_messages(id) ON DELETE CASCADE,
+      locale TEXT NOT NULL,
+      source_hash TEXT NOT NULL,
+      content TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (message_id, locale, source_hash)
+    );
+
     CREATE TABLE IF NOT EXISTS rolls (
       id TEXT PRIMARY KEY,
       campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
@@ -1707,6 +1721,10 @@ function ensureSchema(db: SqliteDatabase) {
   ]);
 
   addColumns("campaign_members", [
+    // The language this member's menus are in and their browser asks for
+    // (src/lib/story-language-logic.ts StoryReader), as their last page load
+    // said: what tells which languages the story is translated into.
+    ["reader_json", `TEXT`],
     // This member's own order for the Party panel's cards (issue 240): a
     // JSON list of sheet ids, first card first. Empty means the campaign's
     // own order. Display only; initiative and formation never read it.
@@ -2045,6 +2063,12 @@ function ensureSchema(db: SqliteDatabase) {
   }
 
   addColumns("campaign_messages", [
+    // A player's own words and their language, when they wrote in another
+    // than the table's (src/lib/dm/story-translation.ts). content then holds
+    // them in the table's, which is what the engine, the GM and every reader
+    // of the transcript go by. Null when they wrote in the table's.
+    ["original_content", `TEXT`],
+    ["original_locale", `TEXT`],
     // Who a DM message is spoken as (docs/vtt-parity-implementation-plan.md
     // 8.1). NULL is the narrator.
     ["speaker_json", `TEXT`],

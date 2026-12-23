@@ -316,6 +316,10 @@ const CLASSIFIED = {
   "src/lib/dm/waypoint-tick.ts": { prose: 0, machine: 1 },
   // The image rewrite: English for an image model, never the table's language.
   "src/lib/image-english.ts": { prose: 0, machine: 1 },
+  // A story message put into one player's language, or a player's line put
+  // into the table's: its prompt names the language itself, which the
+  // directive (write in the table's) would contradict.
+  "src/lib/dm/story-translation.ts": { prose: 0, machine: 1 },
   // The rules desk has no campaign, so no table language.
   "src/lib/reference/desk.ts": { prose: 0, machine: 1 },
   // An addon's sampling request: the addon writes the whole prompt and reads

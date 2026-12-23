@@ -96,6 +96,7 @@ export const OUTSIDE_TABLES: Readonly<Record<string, string>> = {
   world_paint_jobs: "art queued for a world",
   world_pack_drafts: "the world pack editor",
   world_forge: "the WorldForge editor",
+  message_translations: "a view of a message, found by its words and gone with it",
   rule_chunks: "the rules search index, rebuilt from the rules",
   scene_chunks: "the transcript search index, rebuilt from the transcript",
   campaign_workshops: "which workshops a campaign reads",

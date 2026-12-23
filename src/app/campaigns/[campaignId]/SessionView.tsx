@@ -1,6 +1,7 @@
 "use client";
 
 import { ShareCampaignProvider } from "@/components/share/share-context";
+import { useShownMessages } from "@/app/campaigns/[campaignId]/translated-words";
 import { romanceCueAllowed } from "@/lib/dm/director-logic";
 import { readStored, writeStored } from "@/lib/safe-storage";
 import { heldDraft, holdDraft } from "@/app/campaigns/[campaignId]/composer-draft";
@@ -1359,10 +1360,11 @@ export function SessionView({
   const chronicleLimit = composerLimit(kind, leadPrivate);
   const stateRolls = state.rolls;
   const stateMembers = state.members;
+  const shownMessages = useShownMessages(messages);
   const [chronicle, chronicleDesk] = useMemo(() => {
     const chronicleFor = (composer: boolean) => needsCharacter ? null : (
       <TabletopChronicle
-        messages={messages}
+        messages={shownMessages}
         rolls={stateRolls}
         sheets={sheets}
         members={stateMembers}
@@ -1385,7 +1387,7 @@ export function SessionView({
       />
     );
     return [chronicleFor(false), chronicleFor(true)] as const;
-  }, [needsCharacter, messages, stateRolls, sheets, stateMembers, isDm, steersStory, kind, input, sending, chronicleBlocked, chroniclePlaceholder, submit, chronicleLimit, toggleStage, meId]);
+  }, [needsCharacter, shownMessages, stateRolls, sheets, stateMembers, isDm, steersStory, kind, input, sending, chronicleBlocked, chroniclePlaceholder, submit, chronicleLimit, toggleStage, meId]);
 
   // Every share card at this table names the campaign it came from. Kept
   // while the campaign is the same one: every passage in the chronicle reads

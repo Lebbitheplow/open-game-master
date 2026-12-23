@@ -3,8 +3,9 @@
 // SSR requests carry the user's choice), then Accept-Language. Routes answer
 // their refusals in this language, falling back to English.
 import { getGlobalConfig } from "@/lib/db/app-settings";
-import { localeOfServerLanguage, resolveRequestLocale } from "@/lib/i18n/locale";
+import { localeOfServerLanguage, resolveRequestLocale, savedLocaleOf } from "@/lib/i18n/locale";
 import { isLocale, translate, type Locale, type TranslateVars } from "@/lib/i18n/translate";
+import { readerFrom, type StoryReader } from "@/lib/story-language-logic";
 // Routes answer in French, Spanish or German with the catalog installed
 // (translate.ts).
 import "@/lib/i18n/fr-catalog";
@@ -29,3 +30,13 @@ export function requestT(request: Request): ((english: string, vars?: TranslateV
   return Object.assign((english: string, vars?: TranslateVars) => translate(locale, english, vars), { locale });
 }
 
+// What the request shows of the language its reader reads
+// (src/lib/story-language-logic.ts), or null when it shows none.
+export function storyReaderOf(request: Request): StoryReader | null {
+  const header = request.headers.get("x-odm-locale");
+  return readerFrom({
+    chosen: isLocale(header) ? header : savedLocaleOf(request.headers.get("cookie")),
+    resolved: bookLocaleOf(request),
+    acceptLanguage: request.headers.get("accept-language"),
+  });
+}

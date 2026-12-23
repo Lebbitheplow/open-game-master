@@ -248,7 +248,7 @@ export function tablePayload(type: string, payload: unknown, campaignId?: string
 // state; its stream (dm_delta, a token at a time) is left out of this.
 // A roll card waiting on its dice says whom its roll is against, as the
 // roll will (issue #1064): its words, its reason and its targets.
-const NAMING_TYPES: ReadonlySet<string> = new Set(["roll_result", "roll_pending", "sheet_audit", "message_added", "encounter_updated", "fx"]);
+const NAMING_TYPES: ReadonlySet<string> = new Set(["roll_result", "roll_pending", "sheet_audit", "message_added", "message_translated", "encounter_updated", "fx"]);
 
 // The creatures of a campaign's fight its table has not seen, by encounter:
 // one whose token the GM hides, kept as it leaves the board (a creature that

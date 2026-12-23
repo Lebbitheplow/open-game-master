@@ -46,7 +46,15 @@ export async function takeBackMove(
   // On the GM queue, ahead of anything waiting there, so no turn can start
   // between the reverts and the lines leaving the transcript.
   await enqueueDmJobFirst(campaignId, async () => {
-    result = takeBackNow(context, message.seq, message.createdAt, message.content, options.confirm === true);
+    result = takeBackNow(
+      context,
+      message.seq,
+      message.createdAt,
+      // Back to the composer of whoever wrote it, in the words they typed; to
+      // anyone else in the table's (src/lib/dm/story-translation.ts).
+      message.userId === context.user.id ? (message.original?.content ?? message.content) : message.content,
+      options.confirm === true,
+    );
   });
   return result;
 }
