@@ -22,6 +22,8 @@ const { commanderOf, defaultCommander, turnUserId } = await import("../src/lib/d
 const { finalizeNewCompanion } = await import("../src/lib/dm/companion-tools.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const { characterAwaitingPlayer, characterCallUnasked } = await import("../src/lib/dm/player-word.ts");
+// Loaded first: the loop registers the real waker as it loads, over this one.
+await import("../src/lib/dm/loop.ts");
 const { registerDmWaker } = await import("../src/lib/dm/wake.ts");
 const { activePublicEncounter } = await import("../src/lib/db/encounter-view.ts");
 const { initiativeCharacter, ownedCharacters, resolveActionCharacter } = await import("../src/lib/player-characters.ts");

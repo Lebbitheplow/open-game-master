@@ -39,6 +39,8 @@ const { turnFromEncounter } = await import("../src/lib/battlemap/hand-table.ts")
 const { companionReactors, typedReactors } = await import("../src/lib/player-characters.ts");
 const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
 const { buildGameStateBlock } = await import("../src/lib/dm/prompt.ts");
+// Loaded first: the loop registers the real waker as it loads, over this one.
+await import("../src/lib/dm/loop.ts");
 const { registerDmWaker } = await import("../src/lib/dm/wake.ts");
 const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
 const { patchEnemyConditions } = await import("../src/lib/db/encounters.ts");

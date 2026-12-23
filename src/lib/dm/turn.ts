@@ -199,7 +199,7 @@ import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { turnAllSpent } from "@/lib/dm/turn-spent";
 import { answerLandedCards } from "@/lib/dm/turn-roll-answers";
 import { answerModelCall, CARDS_OUT, PARKED, resolveModelCall, WATCH_HELD } from "@/lib/dm/turn-resolve";
-import { argsObject, calledToolNames, companionQuestionTurn, ENCOUNTER_NAMES, linesOf, loadContext, MUTATION_NAMES, playerLinesSinceDm, proseOnlyTools, recentGmNarrations, recentRollsShown, toolsSentByTurn, turnCalls, type TurnContext, turnLines, turnRolls } from "@/lib/dm/turn-context";
+import { argsObject, calledToolNames, companionQuestionTurn, ENCOUNTER_NAMES, linesOf, loadContext, MUTATION_NAMES, playerLinesSinceDm, proseOnlyTools, recentGmNarrations, recentRollsShown, rememberToolsSent, turnCalls, type TurnContext, turnLines, turnRolls } from "@/lib/dm/turn-context";
 import { bindTurn, type CarriedTurn, haltOpeningTurn, type OpeningTurn, openTurn } from "@/lib/dm/turn-open";
 import { buildMapText } from "@/lib/dm/turn-encounter-state";
 import { cardReply, cardsPlayed, cardsToSettle, directCardKey, directCards, giveCardsBack } from "@/lib/dm/turn-cards";
@@ -1010,7 +1010,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     const tools = toolsClosed ? [] : fitted.tools;
     if (!toolsClosed) {
       sentTools = { tools, noFight: keptTools && sentBefore ? sentBefore.noFight : !inEncounter };
-      toolsSentByTurn.set(turn.id, tools);
+      rememberToolsSent(turn.id, tools);
     }
     const resolvesCard = direct.length > 0 && turn.callIndex === 0;
     const callTask = resolvesCard ? "card" : toolsClosed ? "turn_without_tools" : "turn";

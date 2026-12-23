@@ -157,7 +157,13 @@ export function linesOf(context: TurnContext, turn: DmTurn, characterId: string)
 // a BC-250, 2026-10-25: 38 s for the rescue and 97 s for the turn after it,
 // with the list kept in both cases 0.5 s). The model is still told not to
 // call anything, and a call it makes anyway is dropped as before.
-export const toolsSentByTurn = new Map<string, unknown[]>();
+const toolsSentByTurn = new Map<string, unknown[]>();
+export function rememberToolsSent(turnId: string, tools: unknown[]): void {
+  toolsSentByTurn.set(turnId, tools);
+}
+export function forgetToolsSent(turnId: string): void {
+  toolsSentByTurn.delete(turnId);
+}
 export function proseOnlyTools(turnId: string): unknown[] {
   return toolsSentByTurn.get(turnId) ?? [];
 }

@@ -58,7 +58,7 @@ import { settleTableWait } from "@/lib/dm/table-wait";
 import { wakeDm } from "@/lib/dm/wake";
 import { dmTurnTools, dmTurnTuning } from "@/lib/dm/turn-tools";
 import { handleLocationCall } from "@/lib/dm/turn-location";
-import { playerLinesSinceDm, recentGmNarrations, toolsSentByTurn, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
+import { forgetToolsSent, playerLinesSinceDm, recentGmNarrations, turnCalls, type TurnContext } from "@/lib/dm/turn-context";
 
 // Whether a reply is owed to a group the scene is not with, once this one is
 // written: the turn that follows cuts to them.
@@ -353,7 +353,7 @@ export function finalize(context: TurnContext, turn: DmTurn, failed: string, spo
   if (backstopHeld) {
     setDmStatus(campaignId, "awaiting_rolls");
   }
-  toolsSentByTurn.delete(turn.id);
+  forgetToolsSent(turn.id);
   // A fight begun or ended, or a companion who joined, changes the next
   // turn's first message: the narrator reads it now, while the table reads.
   warmNextTurnFor(campaignId);
