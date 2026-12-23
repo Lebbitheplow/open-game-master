@@ -30,6 +30,7 @@ const { handleAoeDamage } = await import("../src/lib/dm/aoe-damage.ts");
 const { hostilesNotInBlock } = await import("../src/lib/dm/cast-foes-scene.ts");
 const { personIsHere, repeatsTheFallen, standInCr } = await import("../src/lib/dm/cast-foes-logic.ts");
 const { evaluateEncounter } = await import("../src/lib/srd/encounter-math.ts");
+const { takeOutOfFight } = await import("../src/lib/dm/fight-removal.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");
 const { getNpcByName, setNpcState } = await import("../src/lib/db/npcs.ts");
 const { upsertCurrentLocation } = await import("../src/lib/db/locations.ts");
@@ -135,8 +136,8 @@ await test("Someone who is not hostile is not made a boss of: the refusal says h
   assert.match(out.error, /Old Marta is in the Cast with no stat block: send \{"monster":"<the nearest creature.*"name":"Old Marta"\}/);
   assert.match(out.error, /send the whole list again/);
   assert.equal(world.encounter(), null);
-  const partial = ai("start_encounter", { enemies: [{ monster: "Weaver" }] });
-  assert.match(partial.error, /Named with "Weaver": .*Weaver of Rot/);
+  const partial = ai("start_encounter", { enemies: [{ monster: "Weaver of" }] });
+  assert.match(partial.error, /Named with "Weaver of": .*Weaver of Rot/);
   assert.doesNotMatch(partial.error, /whole list/);
 });
 
@@ -184,11 +185,54 @@ await test("The rats fall and she never fought: the end says so, the state says 
   for (const roster of [[RATS], [{ monster: "giant rat", name: "Rotten Rat", count: 3 }]]) {
     const again = ai("start_encounter", { enemies: roster });
     assert.equal(again.retry, true, "the wave that just fell came back without her");
-    assert.match(again.error, new RegExp(`Giant Rat 1 and Giant Rat 2 fell.*${boss}`));
+    assert.match(again.error, new RegExp(`Giant Rat 1 and Giant Rat 2 fell to the party, and.*${boss}`));
     assert.equal(world.encounter(), null);
   }
   const right = ai("start_encounter", { enemies: [{ monster: boss }, RATS] });
   assert.equal(right.ok, true, right.error);
+});
+
+await test("A fight whose last foe ran is a fight won: she is still named, and neither the fallen nor the fled come again without her (morale ends most fights so)", async () => {
+  const boss = await newBoss();
+  assert.equal(ai("start_encounter", { enemies: [RATS] }).ok, true);
+  const [first, second] = world.enemies();
+  kit.setEnemy(first.id, { currentHp: 1 });
+  assert.equal(ai("damage_enemy", { enemyId: first.id, amount: 40, source: "hazard", reason: "the ceiling falls" }).ok, true);
+  const end = ai("end_encounter", { outcome: "enemies_fled" });
+  assert.match(end.stillStanding ?? "", new RegExp(`Still standing.*${boss}`), JSON.stringify(end));
+  assert.match(hostilesNotInBlock(world.campaign()), new RegExp(`${boss}.*never in the fight`));
+  const again = ai("start_encounter", { enemies: [RATS] });
+  assert.equal(again.retry, true, "the same rats came back without her");
+  assert.match(again.error, new RegExp(`Giant Rat 1 fell to the party and Giant Rat 2 ran from it, and ${boss}.*returning=<enemyId>`));
+  assert.equal(world.encounter(), null);
+  // The one that ran may turn back as itself.
+  assert.equal(ai("start_encounter", { enemies: [{ monster: "giant-rat", returning: second.id }] }).ok, true);
+});
+
+await test("Taken out of the fight by hand, she is not asked straight back in, while it runs or once it is won", async () => {
+  const boss = await newBoss();
+  // Her initiative, the rats' one, then the heroes': hero 1 is on their turn.
+  world.clearDice();
+  world.dice(1, 1, 20, 10, 9);
+  assert.equal(ai("start_encounter", { enemies: [{ monster: boss }, RATS] }).ok, true);
+  world.clearDice();
+  const hers = world.enemies().find((enemy) => enemy.displayName === boss);
+  assert.ok(takeOutOfFight(world.campaign(), hers.id));
+  assert.equal(hostilesNotInBlock(world.campaign()), "", "GAME STATE asks for her with add_enemies");
+  for (const refused of [
+    ai("enemy_attack", { enemyId: boss, targetCharacterId: hero.id }),
+    await world.invoke("pc_attack", { characterId: hero.id, targetEnemyId: boss, weapon: "Longsword" }),
+    ai("aoe_damage", { enemyIds: [boss], damage: "2d6", damageType: "fire", saveAbility: "dex", dc: 12, reason: "a trap" }),
+  ]) {
+    assert.match(refused.error, new RegExp(`${boss} was taken out of this fight and is not in it: go on without it`));
+    assert.doesNotMatch(refused.error, /add_enemies/);
+  }
+  const end = fell();
+  assert.equal(end.outcome, "victory");
+  assert.equal(end.stillStanding, undefined);
+  assert.equal(hostilesNotInBlock(world.campaign()), "");
+  // The lead can still have her come back.
+  assert.equal(ai("start_encounter", { enemies: [{ monster: boss }] }).ok, true);
 });
 
 await test("What the repeat guard leaves alone: other creatures, a person's own call, a prepared fight, a boss sent elsewhere, an hour later", async () => {

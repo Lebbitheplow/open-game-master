@@ -14,7 +14,6 @@ import { getFloor, setFloor, type Campaign } from "@/lib/db/campaigns";
 import { burnWebUnder } from "@/lib/dm/zone-cast";
 import { lightOil } from "@/lib/dm/gear-zones";
 import { endEncounter, getActiveEncounter, getEncounter, getEnemy, listEnemies, patchEnemyHp, saveEncounter, setEnemyConcentration, type Encounter, type EncounterEnemy, patchEnemyConditions } from "@/lib/db/encounters";
-import { listRemovals } from "@/lib/db/fight-removals";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { settleDying } from "@/lib/dm/death";
@@ -58,14 +57,14 @@ import { turncoatsAfterTheFight } from "@/lib/dm/departure";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { unknownRef, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
-import { findNamed, textKey } from "@/lib/language/text-logic";
+import { textKey } from "@/lib/language/text-logic";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { sheetSide, standingOn } from "@/lib/dm/combatant";
 import { applySheetFoeDamage, type SheetFoeBlow } from "@/lib/dm/sheet-foe-damage";
 import { fallenFoeSheetsXp } from "@/lib/dm/sheet-foe";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { getClock } from "@/lib/db/clock";
-import { outcomeShare, wakeHoursOf } from "@/lib/dm/foe-carry-logic";
+import { paidShare, wakeHoursOf } from "@/lib/dm/foe-carry-logic";
 import { releaseHeldSteps } from "@/lib/dm/romance-held";
 import { finishCastingsAtFightEnd } from "@/lib/dm/long-casting";
 import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/swallow";
@@ -73,8 +72,8 @@ import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
-import { hostilesNotIn, outsiderRefusal } from "@/lib/dm/cast-foes";
-import { neverFoughtLine } from "@/lib/dm/cast-foes-logic";
+import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
+import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
 
@@ -121,10 +120,7 @@ export function unknownEnemyRef(encounterId: string, field: string, ref: string 
     return outsider;
   }
   const living = listEnemies(encounterId).filter((enemy) => enemy.status === "alive");
-  // A name the storyteller read before a person took the creature out of the
-  // fight (fight-removal.ts): told so, or it looks for the typo.
-  const gone = findNamed(listRemovals(encounterId), ref ?? "", (removal) => [removal.name, removal.enemyId]);
-  const words = gone ? [`${gone.name} was taken out of this fight and is not in it: go on without it.`, tail].filter(Boolean).join(" ") : tail;
+  const words = [encounter ? takenOutLine(encounter, ref) : null, tail].filter(Boolean).join(" ");
   return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), words);
 }
 
@@ -203,16 +199,19 @@ export function finishEncounter(
   // What the fight was worth: every enemy row (a creature the party turned
   // with a Dominate spell was overcome all the same), and every character
   // who fell fighting on the foes' side (sheet-foe.ts).
-  const totalXp = enemies.reduce((sum, enemy) => sum + enemy.xp, 0) + fallenFoeSheetsXp(campaign.id, encounter);
+  // Those the party beat pay in full, those who got away or made terms half
+  // (foe-carry-logic.ts paidShare).
+  const worth =
+    enemies.reduce((sum, enemy) => sum + enemy.xp * paidShare(outcome, enemy.status === "dead" || isKnockedOut(enemy)), 0) +
+    fallenFoeSheetsXp(campaign.id, encounter) * paidShare(outcome, true);
   // A foe come back from an earlier fight carries only the XP that fight
   // left unpaid (foe-carry-logic.ts owedXp), so its row's xp is already net.
-  const share = outcomeShare(outcome);
   // The dead take no share: what the fight was worth is split among those
   // who lived through it. Only the party's side earns it: a character who
   // fought against the party has no share in beating itself.
   // Nor does a character who never came (issue 740).
   const earners = atTheFight(encounter, sheets).filter((sheet) => !(getSheetById(sheet.id) ?? sheet).deathSaves?.dead && sheetSide(encounter, sheet.id) === "party");
-  const xpEach = earners.length ? Math.floor((totalXp * share) / earners.length) : 0;
+  const xpEach = earners.length ? Math.floor(worth / earners.length) : 0;
   let xpResult: Record<string, unknown> = {};
   if (xpEach > 0) {
     xpResult = applyDmMutation(
@@ -251,7 +250,7 @@ export function finishEncounter(
   // Won, with somebody hostile here who was never in it: the storyteller
   // hears it as the fight ends, not after it has brought the fallen back
   // (issue 1567).
-  const neverFought = outcome === "victory" ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
+  const neverFought = partyPrevailed(outcome) ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
 
   return {
     encounterOver: true,
@@ -446,6 +445,9 @@ export function applyEnemyDamage(
     // has no DM turn, so the end and its XP wait for the next one (ODM's
     // rule, test-enforce-movement).
     holdVictory?: boolean;
+    // One of several creatures the same area or split strikes: the caller
+    // tests the side's nerve once, when all of it has landed (morale.ts).
+    holdMorale?: boolean;
     // A critical hit, which Undead Fortitude cannot save against.
     crit?: boolean;
     // Radiant damage riding a blow of several types (a sword's slashing and
@@ -812,7 +814,7 @@ export function applyEnemyDamage(
   // morale.ts): the leader down, half the side down, or the last one badly
   // hurt. Last of all, so its saves are rolled after every die the blow
   // itself throws, and not for a fight the blow has ended.
-  const morale = base.encounterOver ? null : moraleAfterBlow(campaign, turn, encounter, enemy);
+  const morale = base.encounterOver || options?.holdMorale ? null : moraleAfterBlow(campaign, turn, encounter, [enemy]);
   if (morale) {
     base.morale = morale;
     publishEncounter(campaign.id);

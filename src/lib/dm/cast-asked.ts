@@ -16,15 +16,17 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { castAskedMessages, parseCastAsked, type CastAsked } from "@/lib/dm/cast-asked-logic";
 import { onlyAsksOrListens } from "@/lib/dm/player-word-logic";
 import { askReader } from "@/lib/dm/reader-call";
-import { castDeclared, type PlayerLine } from "@/lib/dm/slotless-cast-logic";
+import { castCarded, castDeclared, type PlayerLine } from "@/lib/dm/slotless-cast-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { localeOfTableLanguage } from "@/lib/i18n/locale";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
+import { foreignLanguageOf } from "@/lib/story-translation-logic";
 
 // What a spell is called at this table: its English name first, the names the
 // books also print it under, and the table language's.
-export function spellNamesAt(campaign: Campaign, spell: string): string[] {
+export function spellNamesAt(campaign: Campaign, spell: string, language: TableLanguage = campaign.gameSettings.tableLanguage): string[] {
   const facts = spellFactsFor(spell, spellAuthorsFor(campaign));
-  const local = contentName("spells", facts?.name ?? spell, localeOfTableLanguage(campaign.gameSettings.tableLanguage));
+  const local = contentName("spells", facts?.name ?? spell, localeOfTableLanguage(language));
   return [...new Set([spell, ...(facts ? [facts.name, ...facts.aliases] : []), local])];
 }
 
@@ -36,8 +38,8 @@ const READINGS_KEPT = 64;
 // The utility model's reading of the words, or null when there is nothing to
 // read or the call failed: then nobody asked, as before.
 export async function readCastAsked(campaign: Campaign, cast: { caster: string; spell: string }, lines: readonly PlayerLine[], others: readonly string[]): Promise<CastAsked | null> {
-  const english = campaign.gameSettings.tableLanguage === "english";
-  const said = lines.map((line) => line.content.trim()).filter((line) => line && !onlyAsksOrListens(line, english));
+  const { tableLanguage } = campaign.gameSettings;
+  const said = lines.map((line) => line.content.trim()).filter((line) => line && !onlyAsksOrListens(line, (foreignLanguageOf(line, tableLanguage) ?? tableLanguage) === "english"));
   if (!said.length) {
     return null;
   }
@@ -61,12 +63,17 @@ export async function readCastAsked(campaign: Campaign, cast: { caster: string; 
   return reading;
 }
 
-// Whether the player asked for the cast this turn. At an English table the
-// names decide alone, as they did.
+// Whether the player asked for the cast this turn. Each line is read in the
+// language it is written in, which is not always the table's: a table left on
+// English whose player writes "Lanzo Bendición" was the reported fault over
+// again, and "Ich wirke Bless nicht" there had it cast. A line in English is
+// decided by the names alone, as it was.
 export async function castAsked(campaign: Campaign, cast: { caster: string; spell: string }, lines: readonly PlayerLine[], others: readonly string[]): Promise<boolean> {
-  const language = campaign.gameSettings.tableLanguage;
-  if (castDeclared(spellNamesAt(campaign, cast.spell), lines, language)) {
+  const { tableLanguage } = campaign.gameSettings;
+  const spoken = lines.map((line) => ({ line, language: foreignLanguageOf(line.content, tableLanguage) ?? tableLanguage }));
+  // Words in a script no list here knows are the reader's alone, but for a card.
+  if (spoken.some(({ line, language }) => (language === "other" ? castCarded(cast.spell, [line]) : castDeclared(spellNamesAt(campaign, cast.spell, language), [line], language)))) {
     return true;
   }
-  return language !== "english" && Boolean((await readCastAsked(campaign, cast, lines, others))?.casts);
+  return spoken.some(({ language }) => language !== "english") && Boolean((await readCastAsked(campaign, cast, lines, others))?.casts);
 }

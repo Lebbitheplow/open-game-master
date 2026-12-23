@@ -344,6 +344,13 @@ await test("A creature the party cannot see goes without a word, and an AI table
   assert.equal(said(world).length, lines, `the table was told: ${said(world).slice(lines)}`);
 });
 
+await test("With another foe lying knocked out, the last one on its feet taken out leaves nobody to fight: the lead is asked whether the fight is over.", async () => {
+  const { world, foes } = await goblins({ count: 2 });
+  const { knockOut } = await import("./lib/enforce-combat.mjs");
+  await knockOut(foes[0].id);
+  assert.equal((await takeOut(world, foes[1].id)).lastFoe, true);
+});
+
 await test("Only whoever steers the story may do it.", async () => {
   const { world, bram, foes } = await goblins({ human: false });
   const { getUserById } = await import("../src/lib/db/users.ts");

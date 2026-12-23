@@ -8,7 +8,7 @@ import { stopWordsFor } from "./language/language.ts";
 import { languageFromLocale } from "./language/server-language.ts";
 import { containsPhrase, tableLowerCase, words } from "./language/text-logic.ts";
 import type { Locale } from "./i18n/translate.ts";
-import type { TableLanguage } from "./schemas/game-settings-options.ts";
+import { TABLE_LANGUAGES, type TableLanguage } from "./schemas/game-settings-options.ts";
 import { OOC_PREFIX, ROLL_MARKERS } from "./story-language-logic.ts";
 
 // What a stored translation is filed under: an edit, a reroll or "continue"
@@ -88,6 +88,25 @@ export function wroteIn(text: string, reader: Locale, tableLanguage: TableLangua
     return "table";
   }
   return readerHits >= 2 && readerHits >= tableHits * 2 ? "reader" : "unsure";
+}
+
+// The language a line at a table is in when it is plainly not the table's own:
+// a supported one, "other" for a script no table plays in (Chinese, Arabic),
+// or null when it reads as the table's or is too short to tell. For a reader
+// of a player's own words where nothing translated them first: a player who
+// writes Spanish at a table left on English still says "no lanzo", and one
+// who writes English at a Russian table still says "I won't".
+export function foreignLanguageOf(text: string, tableLanguage: TableLanguage): TableLanguage | "other" | null {
+  const script = scriptOf(text);
+  if (!script || script === "han") {
+    return /\p{L}/u.test(text) ? "other" : null;
+  }
+  const hits = (language: TableLanguage) => words(text).filter((word) => stopWordsFor(language).has(tableLowerCase(word, language))).length;
+  const own = script === scriptOfLanguage(tableLanguage) ? hits(tableLanguage) : 0;
+  const [best] = TABLE_LANGUAGES.filter((language) => language !== tableLanguage && scriptOfLanguage(language) === script)
+    .map((language) => ({ language, count: hits(language) }))
+    .sort((a, b) => b.count - a.count);
+  return best && best.count > 0 && (own === 0 || (best.count >= 2 && best.count >= own * 2)) ? best.language : null;
 }
 
 // ---- the request ----

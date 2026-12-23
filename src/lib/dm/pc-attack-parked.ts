@@ -17,7 +17,7 @@ import { landSwingBlow } from "@/lib/dm/attack-blow";
 import { damageDiceNote, diceSteps } from "@/lib/dm/attack-damage-dice";
 import { hitSwing, judgeSwing, missSwing, type SwingScene } from "@/lib/dm/attack-swing";
 import type { HeldMote } from "@/lib/dm/authored-mote";
-import { applyPendingDamageRoll } from "@/lib/dm/enemy-blow";
+import { applyPendingDamageRoll, sideLines } from "@/lib/dm/enemy-blow";
 import type { AttackPlan } from "@/lib/dm/pc-attack-plan";
 import { serverBlow, shiftedThrow, type Strike } from "@/lib/dm/pc-attack-resolve";
 import { allyChoicesFor, reactionFreeFor, rollsCanWait } from "@/lib/dm/after-roll";
@@ -281,7 +281,7 @@ function blowSentences(scene: SwingScene, ask: DamageAsk, out: Record<string, un
   if (out.encounterOver) {
     parts.push(`The encounter ended: ${String(out.outcome)}. XP was awarded automatically.`);
   }
-  parts.push(...notes.map((note) => `${note}.`), ...outcomeLines(out));
+  parts.push(...notes.map((note) => `${note}.`), ...outcomeLines(out), ...sideLines(out));
   parts.push(`Do NOT call apply_damage for this ${ask.half ? "miss" : "hit"}; narrate from this state, in words: no hit points and no damage figure.`);
   return parts;
 }

@@ -10,7 +10,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getEncounter, getEnemy, listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { latestAppearance, survivorsOfLastFight } from "@/lib/db/foe-history";
-import { carriedState, foesAboutLine, lastFightLine, namesSurvivor, owedXp } from "@/lib/dm/foe-carry-logic";
+import { carriedState, foesAboutLine, lastFightLine, lyingKnockedOut, namesSurvivor, owedXp } from "@/lib/dm/foe-carry-logic";
 import type { AbilityLedger } from "@/lib/dm/monster-abilities";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { resolveMonster } from "@/lib/bestiary";
@@ -126,7 +126,7 @@ export function arrivalsFor(
     }
     // A creature that left this same fight and comes back to it was paid
     // for on its first row already.
-    const xp = sameFight ? 0 : owedXp(prev.xp, fight.outcome);
+    const xp = sameFight ? 0 : owedXp(prev.xp, fight.outcome, lyingKnockedOut(prev));
     const pool = fight.legendary.pools[prev.id];
     const ledger = fight.legendary.abilities?.[prev.id];
     const keep = !carried.rested && (pool || ledger);

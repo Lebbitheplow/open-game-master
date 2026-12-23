@@ -22,7 +22,7 @@
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
-import { combatKit, TRAINED } from "./lib/enforce-combat.mjs";
+import { combatKit, knockOut, TRAINED } from "./lib/enforce-combat.mjs";
 
 const { test, finish } = suite("test-enforce-enemies");
 const world = await openWorld();
@@ -250,6 +250,17 @@ await test("enemies that flee or make terms pay half, a rout of the party nothin
     assert.equal(out.ok, true, out.error);
     assert.equal(world.encounter(), null);
     assert.equal(world.sheet(tank.id).xp, Math.floor((100 * share) / 2), outcome);
+  }
+});
+
+await test("the ones the party had beaten pay in full when the rest run or make terms", async () => {
+  for (const outcome of ["enemies_fled", "truce"]) {
+    const [slain, felled] = await stage(3);
+    assert.equal((await world.invoke("damage_enemy", { enemyId: slain.id, amount: 100 })).ok, true);
+    await knockOut(felled.id);
+    assert.equal((await world.invoke("end_encounter", { outcome })).ok, true);
+    // 50 each: two paid whole, the one who left paid half, shared by two.
+    assert.equal(world.sheet(tank.id).xp, Math.floor((50 + 50 + 25) / 2), outcome);
   }
 });
 

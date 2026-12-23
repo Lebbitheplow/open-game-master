@@ -91,40 +91,45 @@ export function leaderOf(side: ReadonlyArray<Pick<MoraleCreature, "id" | "cr">>)
   return leader;
 }
 
+// One creature a blow landed on, as it stood before.
+export type Struck = { id: string; hpBefore: number; stoodBefore: boolean };
+
 // Whether a blow tests the side's nerve, and who rolls.
 //
 // `side`: every enemy fighting on that side as the blow left it, fallen ones
-// included. `struck`: the one the blow landed on, and how it stood before.
+// included. `struck`: whoever it landed on: one creature, or all those one
+// area caught, whose falls are one moment and test the side once.
 // Each cause is read off the blow that brings it about, so nothing has to
 // remember that it happened:
 //   - the leader went from standing to down (the harder save);
-//   - this fall is the one that takes the fallen to half the side;
+//   - these falls are what takes the fallen to half the side;
 //   - the only one left standing crossed the badly-hurt line.
 // Null when nothing tested them, or nobody is left who could break.
 export function moraleTest(
   side: readonly MoraleCreature[],
-  struck: { id: string; hpBefore: number; stoodBefore: boolean },
+  struck: readonly Struck[],
 ): MoraleTest | null {
-  const after = side.find((creature) => creature.id === struck.id);
-  if (!after) {
-    return null;
-  }
   const standing = side.filter((creature) => creature.standing);
   if (!standing.length) {
     return null;
   }
-  const fell = struck.stoodBefore && !after.standing;
+  const before = new Map(struck.map((entry) => [entry.id, entry]));
+  const fell = side.filter((creature) => !creature.standing && before.get(creature.id)?.stoodBefore === true);
+  const leader = leaderOf(side);
   let cause: MoraleTest["cause"] | null = null;
-  if (fell && leaderOf(side) === after.id) {
+  if (fell.some((creature) => creature.id === leader)) {
     cause = "leader";
-  } else if (fell && side.length >= 2) {
+  } else if (fell.length && side.length >= 2) {
     const down = side.length - standing.length;
-    if (down * 2 >= side.length && (down - 1) * 2 < side.length) {
+    if (down * 2 >= side.length && (down - fell.length) * 2 < side.length) {
       cause = "half";
     }
-  } else if (!fell && after.standing && standing.length === 1) {
-    const line = Math.max(1, after.maxHp) * BADLY_HURT;
-    if (struck.hpBefore > line && after.currentHp <= line) {
+  }
+  const [last] = standing;
+  const lastBefore = before.get(last.id);
+  if (!cause && standing.length === 1 && lastBefore) {
+    const line = Math.max(1, last.maxHp) * BADLY_HURT;
+    if (lastBefore.hpBefore > line && last.currentHp <= line) {
       cause = "lone";
     }
   }

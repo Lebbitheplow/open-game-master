@@ -9,13 +9,14 @@
 import type { Campaign } from "@/lib/db/campaigns";
 import { listEnemies, type Encounter } from "@/lib/db/encounters";
 import { lastAppearanceOfNpc } from "@/lib/db/foe-history";
+import { listRemovals } from "@/lib/db/fight-removals";
 import { getCurrentLocation } from "@/lib/db/locations";
 import { listNpcs, type Npc } from "@/lib/db/npcs";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { personIsHere, standInCr } from "@/lib/dm/cast-foes-logic";
 import type { ResolvedEnemyRequest } from "@/lib/dm/encounter-spawn";
 import { holdingHint, type ToolError } from "@/lib/dm/tool-errors";
-import { namesHolding, textKey } from "@/lib/language/text-logic";
+import { findNamed, namesHolding, textKey } from "@/lib/language/text-logic";
 
 // The Cast member an enemy's name is, or null. A person put away (archived)
 // is not brought back by a name alone, a companion's own row fights as its
@@ -67,15 +68,36 @@ export function fittedLine(entry: Pick<ResolvedEnemyRequest, "fitted" | "stats">
   return entry?.fitted ? { fitted: `No stat block of their own: they fight at challenge ${entry.stats.cr}, fitted to this party.` } : {};
 }
 
+// The people of the Cast somebody took out of this fight by hand
+// (fight-removal.ts), as if they had never been fielded. Their row is gone, so
+// they read as hostile, here and missing, and the storyteller was asked to
+// bring straight back in whoever the lead had just taken out.
+function takenOut(encounter: Encounter): Set<string> {
+  return new Set(
+    listRemovals(encounter.id).flatMap((removal) =>
+      removal.snapshot.rows.flatMap((row) => (row.table === "encounter_enemies" && row.rowId === removal.enemyId && typeof row.before?.npc_id === "string" ? [row.before.npc_id] : [])),
+    ),
+  );
+}
+
+// What a refused target is told when it was taken out of the fight by hand,
+// or null: a name the storyteller read before then, which is no typo and is
+// nobody to bring back in.
+export function takenOutLine(encounter: Encounter, ref: string | undefined): string | null {
+  const gone = findNamed(listRemovals(encounter.id), ref ?? "", (removal) => [removal.name, removal.enemyId]);
+  return gone ? `${gone.name} was taken out of this fight and is not in it: go on without it.` : null;
+}
+
 // A camp of named bandits is told by its first few, not all twenty.
 const MOST_NAMED = 4;
 
 // The free, living, hostile people at the party's place who are not in this
 // fight. One an earlier fight saw fall, flee or make peace is not among
-// them: that fight's own survivors are listed apart (foe-return.ts).
+// them: that fight's own survivors are listed apart (foe-return.ts). Nor is
+// one taken out of this one by hand.
 export function hostilesNotIn(campaign: Pick<Campaign, "id">, encounter: Encounter | null, told = ""): Npc[] {
   const rows = encounter ? listEnemies(encounter.id) : [];
-  const present = new Set(rows.flatMap((row) => (row.npcId ? [row.npcId] : [])));
+  const present = new Set([...rows.flatMap((row) => (row.npcId ? [row.npcId] : [])), ...(encounter ? takenOut(encounter) : [])]);
   const shown = new Set(rows.map((row) => textKey(row.displayName)));
   const place = getCurrentLocation(campaign.id)?.name ?? "";
   const about = [told, encounter?.summary ?? ""].filter(Boolean).join("\n");
@@ -114,7 +136,7 @@ export function outsider(campaignId: string, encounter: Encounter | null, ref: s
 // them in. Listing the enemies there are ("Use one of: Giant Rat 1, Giant
 // Rat 2") sent the blow meant for the boss into a servant.
 export function outsiderRefusal(campaignId: string, encounter: Encounter | null, ref: string | undefined, tail = ""): ToolError | null {
-  const npc = encounter && ref?.trim() ? outsider(campaignId, encounter, ref) : null;
+  const npc = encounter && ref?.trim() && !takenOutLine(encounter, ref) ? outsider(campaignId, encounter, ref) : null;
   if (!npc) {
     return null;
   }
