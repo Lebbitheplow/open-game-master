@@ -27,6 +27,8 @@ export default {
       return Boolean(hit && (hit === node || node.contains(hit)));
     });
     const found = [];
+    // A page of the site first: there is no storage to write to before one.
+    await t.open("/characters");
     try {
       for (const scale of ["", "1.5"]) {
         await page.evaluate((value) => (value ? localStorage.setItem("odm.ui-scale", value) : localStorage.removeItem("odm.ui-scale")), scale);
