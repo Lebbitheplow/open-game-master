@@ -64,7 +64,7 @@ import { applySheetFoeDamage, type SheetFoeBlow } from "@/lib/dm/sheet-foe-damag
 import { fallenFoeSheetsXp } from "@/lib/dm/sheet-foe";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { getClock } from "@/lib/db/clock";
-import { outcomeShare, wakeHoursOf } from "@/lib/dm/foe-carry-logic";
+import { paidShare, wakeHoursOf } from "@/lib/dm/foe-carry-logic";
 import { releaseHeldSteps } from "@/lib/dm/romance-held";
 import { finishCastingsAtFightEnd } from "@/lib/dm/long-casting";
 import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/swallow";
@@ -199,16 +199,19 @@ export function finishEncounter(
   // What the fight was worth: every enemy row (a creature the party turned
   // with a Dominate spell was overcome all the same), and every character
   // who fell fighting on the foes' side (sheet-foe.ts).
-  const totalXp = enemies.reduce((sum, enemy) => sum + enemy.xp, 0) + fallenFoeSheetsXp(campaign.id, encounter);
+  // Those the party beat pay in full, those who got away or made terms half
+  // (foe-carry-logic.ts paidShare).
+  const worth =
+    enemies.reduce((sum, enemy) => sum + enemy.xp * paidShare(outcome, enemy.status === "dead" || isKnockedOut(enemy)), 0) +
+    fallenFoeSheetsXp(campaign.id, encounter) * paidShare(outcome, true);
   // A foe come back from an earlier fight carries only the XP that fight
   // left unpaid (foe-carry-logic.ts owedXp), so its row's xp is already net.
-  const share = outcomeShare(outcome);
   // The dead take no share: what the fight was worth is split among those
   // who lived through it. Only the party's side earns it: a character who
   // fought against the party has no share in beating itself.
   // Nor does a character who never came (issue 740).
   const earners = atTheFight(encounter, sheets).filter((sheet) => !(getSheetById(sheet.id) ?? sheet).deathSaves?.dead && sheetSide(encounter, sheet.id) === "party");
-  const xpEach = earners.length ? Math.floor((totalXp * share) / earners.length) : 0;
+  const xpEach = earners.length ? Math.floor(worth / earners.length) : 0;
   let xpResult: Record<string, unknown> = {};
   if (xpEach > 0) {
     xpResult = applyDmMutation(
