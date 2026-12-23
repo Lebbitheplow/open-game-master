@@ -275,6 +275,11 @@ export const SERVER_FEATURES = {
   // heal's `petName` (the console's "Their pet"): the pet is healed. An
   // older host strips it unread and heals the owner, so it stays hidden there.
   petHealing: true,
+  // use_spell_slot's `onNpc` (the console's "Cast on someone with no
+  // sheet"): a healing spell or a buff lands on a villager or a stray dog.
+  // An older host strips it unread and answers that the spell needs another
+  // tool, so it stays hidden there.
+  castOnNpc: true,
   // take_action's `petName` (the console's "Their familiar helps"): the
   // familiar takes the Help action. An older host strips it unread and the
   // character helps with their own action, so it stays hidden there.

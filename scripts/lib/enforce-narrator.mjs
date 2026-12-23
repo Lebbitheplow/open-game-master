@@ -43,6 +43,10 @@ const SCARE_PROMPT_START = "You read one passage a horror tabletop game's narrat
 // partyRecapSystem, seatRecapSystem), spelled here as the others are. A
 // session ending starts them in the background, so they are answered apart
 // from a test's script.
+// The read of a player's words for whether they cast a spell the story told
+// with nothing behind it (src/lib/dm/cast-asked-logic.ts
+// CAST_ASKED_PROMPT_START), spelled here as the others are.
+const CAST_ASKED_PROMPT_START = "You read what a tabletop RPG player wrote for their own character and tell whether they cast one spell";
 const RECAP_PART_START = "You condense one part of a tabletop RPG session";
 const RECAP_PARTY_START = "Write the recap of session ";
 const RECAP_SEAT_PATTERN = /^Write .+'s own recap of a tabletop RPG session/;
@@ -171,6 +175,8 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
   let wordScript = [];
   const wordRequests = [];
   const proposalRequests = [];
+  let castAskedScript = [];
+  const castAskedRequests = [];
   let scareScript = [];
   const scareRequests = [];
   let recapScript = [];
@@ -348,6 +354,14 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
         res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(wordScript.shift()) } }] }));
         return;
       }
+      // The read of a player's words for a cast nothing paid for: not asked
+      // for, unless the test says with model.castAsked([...]).
+      if (String(body.messages?.[0]?.content ?? "").startsWith(CAST_ASKED_PROMPT_START)) {
+        castAskedRequests.push(body);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [{ index: 0, finish_reason: "stop", message: { role: "assistant", content: JSON.stringify(castAskedScript.shift() ?? { casts: false, on: null }) } }] }));
+        return;
+      }
       // The read of a turn for a pop scare: no scare, unless the test says
       // what the reader saw with model.scares([...]).
       if (String(body.messages?.[0]?.content ?? "").startsWith(SCARE_PROMPT_START)) {
@@ -497,6 +511,13 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
     // line it wants read afresh differently.
     wordRequests,
     // What the pop scare read of each turn answers, in order.
+    // What the read of a player's words says of a cast nothing paid for:
+    // { casts, on } for each read, in order.
+    castAsked: (entries) => {
+      castAskedScript = [...entries];
+      castAskedRequests.length = 0;
+    },
+    castAskedRequests,
     scares: (entries) => {
       scareScript = [...entries];
       scareRequests.length = 0;

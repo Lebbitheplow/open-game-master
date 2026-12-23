@@ -228,9 +228,12 @@ import {
 } from "@/lib/dm/turn-warmup";
 import { directContextFor } from "@/lib/dm/direct-context";
 import { askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } from "@/lib/dm/asked-check-logic";
-import { castCarded, castDeclared, castRolled, castToolHint, companionRitualRequest, namedCreature, slotlessCastCall, storedCastHint, unpaidCastPrompt, type CastCreature } from "@/lib/dm/slotless-cast-logic";
+import { castCarded, castRolled, castToolHint, companionRitualRequest, namedCreature, slotlessCastCall, storedCastHint, unpaidCastPrompt, type CastCreature } from "@/lib/dm/slotless-cast-logic";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import type { SlotlessCast } from "@/lib/dm/narration-guard";
+import { castAsked, readCastAsked } from "@/lib/dm/cast-asked";
+import { NPC_CAST } from "@/lib/dm/cast-redirect";
+import { aimedAt } from "@/lib/dm/cast-asked-logic";
 import { takeBackItemCast } from "@/lib/dm/item-use";
 import { DIRECT_CALL_ID_PREFIX, directCardCalls, drawStopsCast, intentAnswered, intentCorrection, intentNeedsTool, isStoredCast, returnedCardNote, returnReason, unresolvedCards, type MessageIntent, type PlayedCard, type TurnCall } from "@/lib/dm/intent-logic";
 import { cardStillDue } from "@/lib/dm/direct-card-logic";
@@ -2529,6 +2532,7 @@ export function modelCallArguments(
     sheets,
     alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args),
     whoseTurn: actor ? `It is ${actor.name}'s turn.` : "",
+    unlisted: name === "cast_buff" ? NPC_CAST : "",
   });
 }
 
@@ -3837,7 +3841,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         !finalCall && toolsLeft && !castNudged && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
           ? unpaidCast(claims, read.outcomes)
           : null;
-      const owed = unpaid && castDeclared(unpaid.spell, linesOf(context, turn, unpaid.casterId), campaign.gameSettings.tableLanguage === "english") ? unpaid : null;
+      const owed = unpaid && (await castAsked(campaign, unpaid, linesOf(context, turn, unpaid.casterId), castListed(context, unpaid.casterId).names)) ? unpaid : null;
       if (owed) {
         castNudged = true;
         holdBack();
@@ -4915,6 +4919,19 @@ function castFillsArea(campaign: Campaign, spell: string, mech: SpellMech | null
   return Boolean(mech?.area) || ((mech?.resolution === "save" || mech?.resolution === "auto") && Boolean(spellAreaShape(spell, spellAuthorsFor(campaign))));
 }
 
+// Everyone a cast may be aimed at who the server keeps numbers for: the
+// foes standing in the fight and the rest of the party, with the party's pets
+// by name, whose hit points are on their owner's sheet.
+function castListed(context: TurnContext, casterId: string): { creatures: CastCreature[]; pets: string[]; names: string[] } {
+  const encounter = getActiveEncounter(context.campaign.id);
+  const creatures: CastCreature[] = [
+    ...(encounter ? listEnemies(encounter.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName, kind: "enemy" as const })) : []),
+    ...context.sheets.filter((entry) => entry.id !== casterId).map((entry) => ({ id: entry.id, name: entry.name, kind: "ally" as const })),
+  ];
+  const pets = context.sheets.flatMap((entry) => (entry.pets ?? []).map((pet) => pet.name));
+  return { creatures, pets, names: [...creatures.map((creature) => creature.name), ...pets] };
+}
+
 function soleRitualRequest(context: TurnContext, turn: DmTurn): CampaignMessage | null {
   const began = Date.parse(turn.createdAt);
   const lines = playerLinesSinceDm(context.campaign.id).filter((line) => Date.parse(line.createdAt) <= began);
@@ -4986,7 +5003,8 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
     const ritual = sheet.isCompanion && !encounter && !sheet.summon && (!mech || mech.resolution === "utility")
       ? namedSlotlessRitual(context, turn, sheet, cast.spell, authors, soleRitualRequest(context, turn))
       : null;
-    if (!ritual && (!castDeclared(cast.spell, lines, context.campaign.gameSettings.tableLanguage === "english") || castCarded(cast.spell, lines))) {
+    const { creatures, pets, names } = castListed(context, sheet.id);
+    if (!ritual && (castCarded(cast.spell, lines) || !(await castAsked(context.campaign, cast, lines, names)))) {
       return null;
     }
     // Held in a ring they carry, the server cannot tell the ring from their
@@ -4996,15 +5014,18 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
       return null;
     }
     done.add(key);
-    const creatures: CastCreature[] = [
-      ...(encounter ? listEnemies(encounter.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName, kind: "enemy" as const })) : []),
-      ...context.sheets.filter((entry) => entry.id !== sheet.id).map((entry) => ({ id: entry.id, name: entry.name, kind: "ally" as const })),
-    ];
+    // Healing or a buff that names nobody the server keeps, out of a fight, is
+    // often for someone of the story (issue 1568: a dog with the rot): who, the
+    // words are read for once. In a fight the target stays the model's.
+    const named = namedCreature(lines, creatures, context.campaign.gameSettings.tableLanguage);
+    const aimless = !ritual && !named && !encounter && (mech?.resolution === "heal" || (mech?.resolution === "buff" && mech.buff?.target !== "self"));
+    const reading = aimless ? await readCastAsked(context.campaign, cast, lines, names) : null;
+    const target = named ?? (reading?.casts ? aimedAt(reading.on, sheet, creatures, pets, context.campaign.gameSettings.tableLanguage) : null);
     const call = ritual
       ? { name: "use_spell_slot", args: { characterId: sheet.id, spell: ritual, ritual: true } }
-      : slotlessCastCall(mech, sheet.id, cast.spell, namedCreature(lines, creatures), castFillsArea(context.campaign, cast.spell, mech));
+      : slotlessCastCall(mech, sheet.id, cast.spell, target, castFillsArea(context.campaign, cast.spell, mech));
     if (!call || (castRolled(call.name) && call.name !== "cast_at_enemy" && sheet.userId && context.realDiceUserIds.has(sheet.userId))) {
-      return null;
+      return { owed: true };
     }
     const id = `slotless_${turn.conversation.length}`;
     const rawArguments = JSON.stringify(call.args);
@@ -5013,7 +5034,7 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
     turn.conversation.push({ role: "tool", tool_call_id: id, content: JSON.stringify(outcome) });
     saveDmTurn(turn);
     if (typeof outcome.error === "string") {
-      return "refused" in outcome && outcome.refused ? { refused: outcome.error } : null;
+      return "refused" in outcome && outcome.refused ? { refused: outcome.error } : { owed: true };
     }
     return { rolled: castRolled(call.name), ...(ritual ? { ritual: true } : {}) };
   };

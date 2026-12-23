@@ -448,7 +448,7 @@ export function engineItemCall(
   // their words name the line outright, in a line that does more than ask
   // about it and not to keep it (player-word-logic.ts declaringWords: "What
   // does this healing potion do?" drinks nothing).
-  if (!claim.carried || !(claim.said || wordsName(declaringWords(said.split("\n"), input.language === "english"), claim.item, input.language))) {
+  if (!claim.carried || !(claim.said || wordsName(declaringWords(said.split("\n"), input.language), claim.item, input.language))) {
     return null;
   }
   const qty = claim.qty && claim.qty > 1 ? { qty: claim.qty } : {};
