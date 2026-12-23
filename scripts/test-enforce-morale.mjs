@@ -256,6 +256,25 @@ await test("the AI's attack with a broken creature is refused, and a person at t
   clearDice();
 });
 
+await test("a broken creature turned to the party's side fights for its new master, and a companion on the foes' side keeps the fight from being over", async () => {
+  const [turned, other] = await stage(2);
+  encounters.setEnemyBroken(turned.id, true);
+  encounters.setEnemyBroken(other.id, true);
+  assert.equal(everyFoeBroken(world.encounter()), true);
+  encounters.setEncounterSides(world.encounter().id, { ...world.encounter().sides, [turned.id]: "party" });
+  kit.place(other.id, 9, 7);
+  kit.place(turned.id, 8, 7);
+  dice(10, 3);
+  const swung = await ai(aiTurn(turned), "enemy_attack", { enemyId: turned.id, targetCharacterId: other.id });
+  clearDice();
+  assert.ok(!/is broken/.test(String(swung.error ?? "")), String(swung.error));
+  assert.ok(!/is broken/.test(backstop(turned)), "it ran from its own side");
+  assert.equal(everyFoeBroken(world.encounter()), true, "the one left against the party has broken");
+  // A character on the foes' side has no nerve the engine tests.
+  encounters.setEncounterSides(world.encounter().id, { ...world.encounter().sides, [friend.id]: "foe" });
+  assert.equal(everyFoeBroken(world.encounter()), false, "the GM is told to end a fight Orin is still in");
+});
+
 await test("the board's likely intent for a broken creature is to flee, with no mark", async () => {
   const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
   const [runner, steady] = await stage(2);

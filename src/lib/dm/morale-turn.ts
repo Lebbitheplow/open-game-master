@@ -19,6 +19,7 @@ import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
 import { footprintLookup } from "@/lib/battlemap/view";
 import { handleEnemyFlees } from "@/lib/dm/encounter-tools-extra";
 import { nowhereToRun, runAway } from "@/lib/dm/enemy-flight";
+import { nerveBroken } from "@/lib/dm/morale";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 
 // The line for the table, or null for a creature whose nerve holds.
@@ -31,7 +32,7 @@ export function brokenTurn(
 ): string | null {
   const enemy = getEnemy(stale.id) ?? stale;
   const encounter = getActiveEncounter(campaign.id);
-  if (!enemy.broken || !encounter) {
+  if (!encounter || !nerveBroken(encounter, enemy)) {
     return null;
   }
   const name = enemy.displayName;
