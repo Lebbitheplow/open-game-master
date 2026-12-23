@@ -102,8 +102,10 @@ export async function PATCH(
     const cause: PlaceCause = raw.fellBy.kind === "characters" ? { kind: "characters", ids: sheets.map((sheet) => sheet.id), names: sheets.map((sheet) => sheet.name) } : { kind: raw.fellBy.kind };
     fall = factionFell(found.campaign, updated, cause);
   }
-  // A rank's blessing edited, added or taken out reaches whoever holds it now.
-  if (raw.ranks && found.campaign.kind !== "workshop") {
+  // A rank's blessing edited, added or taken out reaches whoever holds it now,
+  // and one from a faction just hidden is lifted: it names the faction on the
+  // hero's sheet, for the whole table to read.
+  if ((raw.ranks || (raw.hidden && !found.faction.hidden)) && found.campaign.kind !== "workshop") {
     reconcileRankEffects(campaignId);
   }
   recordSaved(campaignId, "world", refOf("faction", factionId), found.user.id);
