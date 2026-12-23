@@ -106,6 +106,8 @@ import { createAnchorStore, type AnchorStore, type Anchor, type BoardActionMenu,
 import { healthLabel } from "@/lib/battlemap/health-words";
 import { copyText } from "@/lib/clipboard";
 import { HAND_AIM_EVENT, HAND_TARGET_EVENT, HAND_BOARD_ACTION_EVENT, HAND_BOARD_STATUS_EVENT, HAND_BOARD_CONTROL_EVENT, HAND_BOARD_SURFACE_EVENT, type HandAimDetail, type HandBoardAction, type HandBoardStatus } from "@/lib/battlemap/hand-play";
+import { turnAndRoundWords, turnWords } from "@/lib/battlemap/turn-words";
+import { ENEMY_TURN_NAME } from "@/lib/dm/turn-owner";
 
 // The buttons of a map's moving parts, fetched by a board that has some.
 const BoardPartsBar = lazy(() => import("@/app/campaigns/[campaignId]/BoardPartsBar").then((module) => ({ default: module.BoardPartsBar })));
@@ -1377,7 +1379,7 @@ export function BattleMapPanel({
           return [edge.blocked ? t("No line of sight") : edge.cover ? t("Cover: +{ac} AC", { ac: edge.cover }) : "", edge.flanking ? t("Flanked: advantage in melee") : "", edge.hostileBeside && !edge.adjacent ? t("Ranged at disadvantage: enemy beside you") : ""];
         })() : [])].filter(Boolean),
     } : null,
-    turn: view.currentTurnName ? t("{name}'s turn · Round {round}", { name: view.currentTurnName, round: view.round }) : "",
+    turn: view.currentTurnName ? turnAndRoundWords(t, view.currentTurnName, view.round) : "",
     stats: [myTurn ? t("{feet} ft left", { feet: view.budgetLeft * TILE_FEET }) : "", mySheet ? t("HP {hp}/{max} · AC {ac}", { hp: mySheet.currentHp, max: effectiveMaxHp(mySheet), ac: mySheet.ac }) : "",
       myTurn && turnBudget ? t("Action {action} · Bonus {bonus} · Reaction {reaction}", { action: turnBudget.action ? t("ready", { context: "board.hud.budget.actionReady" }) : t("spent", { context: "board.hud.budget.actionSpent" }), bonus: turnBudget.bonus ? t("ready", { context: "board.hud.budget.bonusReady" }) : t("spent", { context: "board.hud.budget.bonusSpent" }), reaction: turnBudget.reaction ? t("ready", { context: "board.hud.budget.reactionReady" }) : t("spent", { context: "board.hud.budget.reactionSpent" }) }) : "",
       encounter?.orderReady ? t("Order: {names}", { names: encounter.order.map(entry => entry.name).join(" → ") }) : ""].filter(Boolean),
@@ -1800,7 +1802,7 @@ export function BattleMapPanel({
         />
       ) : null}
       {!scene && bannerKey ? (
-        <TurnBanner key={bannerKey} text={commanding ? t("{name}: your orders", { name: view.currentTurnName }) : myTurn ? t("Your turn") : view.currentTurnName} mine={myTurn} />
+        <TurnBanner key={bannerKey} text={commanding ? t("{name}: your orders", { name: view.currentTurnName }) : myTurn ? t("Your turn") : view.currentTurnName === ENEMY_TURN_NAME ? t("The enemy's turn") : view.currentTurnName} mine={myTurn} />
       ) : null}
       {fieldRoll ? <FieldDie label={fieldRoll.label} /> : null}
       <BoardMoveNotes notes={moveNotes.notes} />
@@ -1884,7 +1886,7 @@ export function BattleMapPanel({
       ) : null}
       </> : null}
       <span className="sr-only" aria-live="polite">
-        {!scene && view.currentTurnName ? (commanding ? t("{name}'s turn: your orders.", { name: view.currentTurnName }) : myTurn ? t("Your turn.") : t("{name}'s turn.", { name: view.currentTurnName })) : ""}
+        {!scene && view.currentTurnName ? (commanding ? t("{name}'s turn: your orders.", { name: view.currentTurnName }) : myTurn ? t("Your turn.") : view.currentTurnName === ENEMY_TURN_NAME ? t("The enemy's turn.") : t("{name}'s turn.", { name: view.currentTurnName })) : ""}
       </span>
     </div>
   );
@@ -2036,7 +2038,7 @@ export function BattleMapPanel({
               {t("Round {round}", { round: view.round })}
               {view.currentTurnName ? (
                 <span className="text-xs font-normal text-stone-400">
-                  {t("{name}'s turn", { name: view.currentTurnName })}
+                  {turnWords(t, view.currentTurnName)}
                 </span>
               ) : null}
             </>
