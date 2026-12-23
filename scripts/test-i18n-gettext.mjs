@@ -47,6 +47,17 @@ await import("../src/lib/i18n/tr-catalog.ts");
 assert.equal(catalogInstalled("tr"), true);
 await import("../src/lib/i18n/ru-catalog.ts");
 assert.equal(catalogInstalled("ru"), true);
+// The moving parts' names and hints come out of tables, so no t("...") in the
+// source shows a translator what is missing: the panel read English in every
+// language until these had their lines.
+{
+  const { PRESET_HINTS, PRESET_LABELS } = await import("../src/lib/battlemap/moving-parts-presets.ts");
+  for (const locale of ["fr", "es", "de", "zh", "tr", "ru"]) {
+    for (const text of [...Object.values(PRESET_LABELS), ...Object.values(PRESET_HINTS)]) {
+      assert.notEqual(translate(locale, text), text, `${locale} carries "${text}"`);
+    }
+  }
+}
 const { localeFromAcceptLanguage, localeOfServerLanguage, localeOfTableLanguage, resolveLocale, resolveRequestLocale } = await import("../src/lib/i18n/locale.ts");
 const { localeTag } = await import("../src/lib/messages-logic.ts");
 const { formatCount } = await import("../src/lib/text-limits.ts");
