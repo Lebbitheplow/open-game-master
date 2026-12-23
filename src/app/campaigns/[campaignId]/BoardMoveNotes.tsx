@@ -4,13 +4,16 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from "re
 import { Flame, Footprints, Swords } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { MoveNote } from "@/lib/battlemap/board-move";
+import { jumpNoteLine, translateMoveLine } from "@/lib/battlemap/move-note-words";
+import { useT } from "@/lib/locale";
 
 // What a walk met on the way, as the move route reported it
 // (src/lib/battlemap/board-move.ts moveNotesFrom): an enemy's opportunity
 // attack, Spike Growth's spikes, a web's hold. The engine's own lines, never
-// rewritten. They rise over the board one after another, hold long enough to
-// read, and leave on their own; the timer removes them, so they still go
-// where the animation is switched off.
+// rewritten: they show in the reader's language where their wording is known
+// (move-note-words.ts), else as written. They rise over the board one after
+// another, hold long enough to read, and leave on their own; the timer
+// removes them, so they still go where the animation is switched off.
 
 const HOLD_MS = 5600;
 const STACK = 4;
@@ -46,6 +49,7 @@ export function useMoveNotes() {
 }
 
 export function BoardMoveNotes({ notes }: { notes: Shown[] }) {
+  const t = useT();
   if (!notes.length) return null;
   return (
     <div
@@ -73,7 +77,7 @@ export function BoardMoveNotes({ notes }: { notes: Shown[] }) {
           ) : (
             <Flame className="mt-0.5 size-3.5 shrink-0" />
           )}
-          {note.text}
+          {note.jump ? jumpNoteLine(t, note.jump) : translateMoveLine(t, note.text)}
         </p>
       ))}
     </div>

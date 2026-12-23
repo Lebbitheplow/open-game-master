@@ -1,6 +1,15 @@
 {
-  "generatedAt": "2026-12-15T05:42:52.316Z",
+  "generatedAt": "2026-12-22T23:19:55.848Z",
   "tracks": {
+    "ad_chime": [
+      {
+        "file": "ad_chime.opus",
+        "title": "Advertising chime (mix)",
+        "author": "Qvantor, JacksonMiller0",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#ad_chime",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "arcane": [
       {
         "file": "arcane.opus",
@@ -10,12 +19,30 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "arena_roar": [
+      {
+        "file": "arena_roar.opus",
+        "title": "Arena roar (mix)",
+        "author": "itmightgetloud, benfree",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#arena_roar",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "armor_clatter": [
       {
         "file": "armor_clatter.opus",
         "title": "metal_falling_01.ogg (excerpt)",
         "author": "rubberduck",
         "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "armor_steps": [
+      {
+        "file": "armor_steps.opus",
+        "title": "Armoured steps (mix)",
+        "author": "Nox_Sound, CAT-FOX_ALEX, kermite607",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#armor_steps",
         "license": "Public domain (CC0)"
       }
     ],
@@ -83,9 +110,9 @@
     "beast_growl": [
       {
         "file": "beast_growl.opus",
-        "title": "Dog Growling (excerpt)",
-        "author": "DaniloSFX",
-        "source": "https://freesound.org/people/DaniloSFX/sounds/672736/",
+        "title": "Beast growl (excerpt)",
+        "author": "15GPanskaBokstefflova_Nicola",
+        "source": "https://freesound.org/people/15GPanskaBokstefflova_Nicola/sounds/461519/",
         "license": "Public domain (CC0)"
       }
     ],
@@ -116,6 +143,15 @@
         "license": "Public domain (CC0)"
       }
     ],
+    "boar_grunt": [
+      {
+        "file": "boar_grunt.opus",
+        "title": "Boar grunt (excerpt)",
+        "author": "TheKingOfGeeks360",
+        "source": "https://freesound.org/people/TheKingOfGeeks360/sounds/842313/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "body_fall": [
       {
         "file": "body_fall.opus",
@@ -131,6 +167,24 @@
         "title": "Rattling Bones.wav (excerpt)",
         "author": "spookymodem",
         "source": "https://freesound.org/people/spookymodem/sounds/202102/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "boots_running": [
+      {
+        "file": "boots_running.opus",
+        "title": "Running boots (excerpt)",
+        "author": "jcdecha",
+        "source": "https://freesound.org/people/jcdecha/sounds/235470/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "boots_walking": [
+      {
+        "file": "boots_walking.opus",
+        "title": "Walking boots (excerpt)",
+        "author": "Nox_Sound",
+        "source": "https://freesound.org/people/Nox_Sound/sounds/543685/",
         "license": "Public domain (CC0)"
       }
     ],
@@ -174,6 +228,24 @@
         "title": "Wood Creak.wav (excerpt)",
         "author": "claretcanelon",
         "source": "https://freesound.org/people/claretcanelon/sounds/346140/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "bull_snort": [
+      {
+        "file": "bull_snort.opus",
+        "title": "Bull snort (mix)",
+        "author": "TheKingOfGeeks360",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#bull_snort",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "burrow_pass": [
+      {
+        "file": "burrow_pass.opus",
+        "title": "Burrowing (mix)",
+        "author": "BonginkosiMakhubu190225, Nox_Sound, mrspivey",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#burrow_pass",
         "license": "Public domain (CC0)"
       }
     ],
@@ -247,6 +319,15 @@
         "license": "CC BY 4.0"
       }
     ],
+    "charge_up": [
+      {
+        "file": "charge_up.opus",
+        "title": "Weapon charging (mix)",
+        "author": "Hemplock, Qvantor",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#charge_up",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "chase": [
       {
         "file": "chase.opus",
@@ -281,6 +362,33 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "cloak_shift": [
+      {
+        "file": "cloak_shift.opus",
+        "title": "Cloaking field (mix)",
+        "author": "JacksonMiller0, CheatinSloth",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#cloak_shift",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "clockwork_turn": [
+      {
+        "file": "clockwork_turn.opus",
+        "title": "Clockwork winding (mix)",
+        "author": "SoundsofTheMachine, robindouglasjohnson",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#clockwork_turn",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "cloth_flap": [
+      {
+        "file": "cloth_flap.opus",
+        "title": "Heavy cloth (mix)",
+        "author": "zazz.sound.design, ssierra1202",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#cloth_flap",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "coast": [
       {
         "file": "coast.opus",
@@ -297,6 +405,15 @@
         "author": "NenadSimic",
         "source": "https://opengameart.org/content/picked-coin-echo-2",
         "license": "CC BY (attribution required)"
+      }
+    ],
+    "colossal_call": [
+      {
+        "file": "colossal_call.opus",
+        "title": "Colossal bellow (mix)",
+        "author": "NicknameLarry, TheKingOfGeeks360, ecfike",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#colossal_call",
+        "license": "Public domain (CC0)"
       }
     ],
     "crow": [
@@ -398,6 +515,15 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "digital_glitch": [
+      {
+        "file": "digital_glitch.opus",
+        "title": "Digital glitch (mix)",
+        "author": "JacksonMiller0, JW_Audio",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#digital_glitch",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "divine_presence": [
       {
         "file": "divine_presence.opus",
@@ -477,6 +603,15 @@
         "license": "CC BY 4.0 (attribution required)"
       }
     ],
+    "drone_pass": [
+      {
+        "file": "drone_pass.opus",
+        "title": "Small drone pass (excerpt)",
+        "author": "5deMayo",
+        "source": "https://freesound.org/people/5deMayo/sounds/524331/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "dungeon": [
       {
         "file": "dungeon.opus",
@@ -501,6 +636,15 @@
         "title": "sfx100v2_loop_ambient_02.ogg (loop)",
         "author": "rubberduck",
         "source": "https://opengameart.org/content/100-cc0-sfx-2",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "electric_arc": [
+      {
+        "file": "electric_arc.opus",
+        "title": "Electrical arc (mix)",
+        "author": "weaveofkev, Qvantor",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#electric_arc",
         "license": "Public domain (CC0)"
       }
     ],
@@ -547,6 +691,15 @@
         "license": "CC BY 4.0 (attribution required)"
       }
     ],
+    "foghorn_call": [
+      {
+        "file": "foghorn_call.opus",
+        "title": "Foghorn (excerpt)",
+        "author": "Danjocross",
+        "source": "https://freesound.org/people/Danjocross/sounds/507472/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "footsteps_approaching": [
       {
         "file": "footsteps_approaching.opus",
@@ -562,6 +715,15 @@
         "title": "running on wet grass (excerpt)",
         "author": "saangosu",
         "source": "https://freesound.org/people/saangosu/sounds/781080/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "footsteps_soft": [
+      {
+        "file": "footsteps_soft.opus",
+        "title": "Quiet footsteps (excerpt)",
+        "author": "Nox_Sound",
+        "source": "https://freesound.org/people/Nox_Sound/sounds/543685/",
         "license": "Public domain (CC0)"
       }
     ],
@@ -664,12 +826,48 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "heavy_drone": [
+      {
+        "file": "heavy_drone.opus",
+        "title": "Heavy drone flyby (mix)",
+        "author": "5deMayo, mrspivey",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#heavy_drone",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "heavy_electric_arc": [
+      {
+        "file": "heavy_electric_arc.opus",
+        "title": "Heavy electrical arc (mix)",
+        "author": "Wakerone, Qvantor, loganzsound, kev_durr, Qvantor",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#heavy_electric_arc",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "heavy_engine": [
+      {
+        "file": "heavy_engine.opus",
+        "title": "Heavy engine (excerpt)",
+        "author": "canucklovingbrit",
+        "source": "https://freesound.org/people/canucklovingbrit/sounds/478134/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "heavy_impact": [
       {
         "file": "heavy_impact.opus",
         "title": "chainmail2.wav (excerpt)",
         "author": "artisticdude",
         "source": "https://opengameart.org/content/rpg-sound-pack",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "heavy_tread": [
+      {
+        "file": "heavy_tread.opus",
+        "title": "Heavy tread (mix)",
+        "author": "Nox_Sound",
+        "source": "https://freesound.org/people/Nox_Sound/sounds/543685/",
         "license": "Public domain (CC0)"
       }
     ],
@@ -727,12 +925,30 @@
         "license": "CC BY 4.0"
       }
     ],
+    "hound_bark": [
+      {
+        "file": "hound_bark.opus",
+        "title": "Hound bark (excerpt)",
+        "author": "abhisheky948",
+        "source": "https://freesound.org/people/abhisheky948/sounds/625501/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "human_gasp": [
       {
         "file": "human_gasp.opus",
         "title": "human_02.ogg (excerpt)",
         "author": "rubberduck",
         "source": "https://opengameart.org/content/80-cc0-creture-sfx-2",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "hydraulic_step": [
+      {
+        "file": "hydraulic_step.opus",
+        "title": "Hydraulic step (mix)",
+        "author": "CheatinSloth, Artem_Zaitsev, SoundsofTheMachine",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#hydraulic_step",
         "license": "Public domain (CC0)"
       }
     ],
@@ -745,12 +961,30 @@
         "license": "CC BY 3.0"
       }
     ],
+    "injector_hiss": [
+      {
+        "file": "injector_hiss.opus",
+        "title": "Injector hiss (mix)",
+        "author": "Coniela, RICHERlandTV, Hano_van_Dalen",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#injector_hiss",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "insect_swarm": [
       {
         "file": "insect_swarm.opus",
         "title": "Swarm of bees (excerpt)",
         "author": "Globofonia",
         "source": "https://freesound.org/people/Globofonia/sounds/553728/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "jackal_yelp": [
+      {
+        "file": "jackal_yelp.opus",
+        "title": "Wild canine yelp (excerpt)",
+        "author": "darcydunes",
+        "source": "https://freesound.org/people/darcydunes/sounds/833773/",
         "license": "Public domain (CC0)"
       }
     ],
@@ -772,6 +1006,15 @@
         "license": "Public domain (CC0)"
       }
     ],
+    "kit_shift": [
+      {
+        "file": "kit_shift.opus",
+        "title": "Shifting gear (mix)",
+        "author": "IENBA, Hano_van_Dalen, wjb_88",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#kit_shift",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "laughter_creepy": [
       {
         "file": "laughter_creepy.opus",
@@ -779,6 +1022,15 @@
         "author": "Little Robot Sound Factory · www.littlerobotsoundfactory.com",
         "source": "https://opengameart.org/content/horror-sound-effects-library",
         "license": "CC BY 3.0"
+      }
+    ],
+    "legs_skitter": [
+      {
+        "file": "legs_skitter.opus",
+        "title": "Skittering legs (mix)",
+        "author": "c64cosmin",
+        "source": "https://freesound.org/people/c64cosmin/sounds/828623/",
+        "license": "Public domain (CC0)"
       }
     ],
     "library": [
@@ -790,12 +1042,30 @@
         "license": "Public domain (CC0 or PD Mark)"
       }
     ],
+    "living_flame": [
+      {
+        "file": "living_flame.opus",
+        "title": "Living flame (mix)",
+        "author": "magnuswaker, weaveofkev",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#living_flame",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "lock_unlock": [
       {
         "file": "lock_unlock.opus",
         "title": "Lock opens (mix)",
         "author": "Solar01",
         "source": "https://freesound.org/people/Solar01/sounds/662888/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "loom_cycle": [
+      {
+        "file": "loom_cycle.opus",
+        "title": "Loom shuttle (mix)",
+        "author": "Naïma, SoundsofTheMachine",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#loom_cycle",
         "license": "Public domain (CC0)"
       }
     ],
@@ -817,6 +1087,33 @@
         "license": "CC BY 4.0"
       }
     ],
+    "mandibles_click": [
+      {
+        "file": "mandibles_click.opus",
+        "title": "Clicking mandibles (mix)",
+        "author": "LucasDuff, qubodup",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#mandibles_click",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "many_heads": [
+      {
+        "file": "many_heads.opus",
+        "title": "Overlapping growls (mix)",
+        "author": "NicknameLarry, ecfike, up2067433",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#many_heads",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "many_hisses": [
+      {
+        "file": "many_hisses.opus",
+        "title": "Overlapping hisses (mix)",
+        "author": "SukritSen, up2067433",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#many_hisses",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "market": [
       {
         "file": "market.opus",
@@ -824,6 +1121,33 @@
         "author": "Emeka Ogboh",
         "source": "https://commons.wikimedia.org/wiki/File%3AIdumota%20Market%20(Emeka%20Ogboh).ogg",
         "license": "CC BY-SA (attribution and share-alike required)"
+      }
+    ],
+    "maw_snap": [
+      {
+        "file": "maw_snap.opus",
+        "title": "Snapping jaws (mix)",
+        "author": "Archos, Wigglesworth, SoundsofTheMachine",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#maw_snap",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "mechanical_growl": [
+      {
+        "file": "mechanical_growl.opus",
+        "title": "Mechanical growl (mix)",
+        "author": "15GPanskaBokstefflova_Nicola, D31V228, JacksonMiller0",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#mechanical_growl",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "microbots_unfold": [
+      {
+        "file": "microbots_unfold.opus",
+        "title": "Microbots unfolding (mix)",
+        "author": "D31V228, SoundsofTheMachine",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#microbots_unfold",
+        "license": "Public domain (CC0)"
       }
     ],
     "mine": [
@@ -887,12 +1211,30 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "oar_stroke": [
+      {
+        "file": "oar_stroke.opus",
+        "title": "Oar stroke (mix)",
+        "author": "brunoboselli, gbnelso",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#oar_stroke",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "ominous_boom": [
       {
         "file": "ominous_boom.opus",
         "title": "Cinematic Boom, Deep Synth Hit Stab (excerpt)",
         "author": "DanJFilms",
         "source": "https://freesound.org/people/DanJFilms/sounds/845165/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "owl_bellow": [
+      {
+        "file": "owl_bellow.opus",
+        "title": "Owl bellow (mix)",
+        "author": "Gerent, NicknameLarry",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#owl_bellow",
         "license": "Public domain (CC0)"
       }
     ],
@@ -903,6 +1245,15 @@
         "author": "Antoinemax, rubberduck, dklon",
         "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#parchment_unroll",
         "license": "CC BY 4.0"
+      }
+    ],
+    "paws_running": [
+      {
+        "file": "paws_running.opus",
+        "title": "Running paws (excerpt)",
+        "author": "qubodup",
+        "source": "https://freesound.org/people/qubodup/sounds/827320/",
+        "license": "Public domain (CC0)"
       }
     ],
     "plains": [
@@ -941,6 +1292,24 @@
         "license": "CC BY 3.0"
       }
     ],
+    "radio_static": [
+      {
+        "file": "radio_static.opus",
+        "title": "Radio static (mix)",
+        "author": "AnusProductions, JacksonMiller0",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#radio_static",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "rail_pass": [
+      {
+        "file": "rail_pass.opus",
+        "title": "Rail pass (excerpt)",
+        "author": "gladkiy",
+        "source": "https://freesound.org/people/gladkiy/sounds/333364/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "rain": [
       {
         "file": "rain.opus",
@@ -948,6 +1317,33 @@
         "author": "Ogrebane",
         "source": "https://opengameart.org/content/rain-gutter-loop",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "raptor_cry": [
+      {
+        "file": "raptor_cry.opus",
+        "title": "Hawk cry (excerpt)",
+        "author": "Vrymaa",
+        "source": "https://freesound.org/people/Vrymaa/sounds/770032/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "rat_squeak": [
+      {
+        "file": "rat_squeak.opus",
+        "title": "Rat squeaks (excerpt)",
+        "author": "TheKingOfGeeks360",
+        "source": "https://freesound.org/people/TheKingOfGeeks360/sounds/841571/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "ritual_murmur": [
+      {
+        "file": "ritual_murmur.opus",
+        "title": "Ritual humming (mix)",
+        "author": "mahakush",
+        "source": "https://freesound.org/people/mahakush/sounds/368817/",
+        "license": "Public domain (CC0)"
       }
     ],
     "river": [
@@ -966,6 +1362,15 @@
         "author": "trazzz123",
         "source": "https://opengameart.org/content/cc0-deep-monster-roar",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "roots_creak": [
+      {
+        "file": "roots_creak.opus",
+        "title": "Creaking roots (mix)",
+        "author": "sit_walk, IENBA, Rudmer_Rotteveel",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#roots_creak",
+        "license": "Public domain (CC0)"
       }
     ],
     "ruins": [
@@ -1022,6 +1427,15 @@
         "license": "Public domain (CC0)"
       }
     ],
+    "servo_move": [
+      {
+        "file": "servo_move.opus",
+        "title": "Servo movement (mix)",
+        "author": "D31V228, SoundsofTheMachine",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#servo_move",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "sewer": [
       {
         "file": "sewer.opus",
@@ -1029,6 +1443,24 @@
         "author": "clif_creates",
         "source": "https://freesound.org/people/clif_creates/sounds/381418/",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "shallow_wading": [
+      {
+        "file": "shallow_wading.opus",
+        "title": "Shallow wading (mix)",
+        "author": "ChristopherJngs, ryansitz",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#shallow_wading",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "shambling_steps": [
+      {
+        "file": "shambling_steps.opus",
+        "title": "Shambling steps (mix)",
+        "author": "Starvolt, Nox_Sound",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#shambling_steps",
+        "license": "Public domain (CC0)"
       }
     ],
     "shield_block": [
@@ -1049,6 +1481,42 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "shutter_click": [
+      {
+        "file": "shutter_click.opus",
+        "title": "Camera shutter (excerpt)",
+        "author": "Tonik1105",
+        "source": "https://freesound.org/people/Tonik1105/sounds/520684/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "siren_song": [
+      {
+        "file": "siren_song.opus",
+        "title": "Siren song (excerpt)",
+        "author": "ellenmentor",
+        "source": "https://freesound.org/people/ellenmentor/sounds/419161/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "slime_slide": [
+      {
+        "file": "slime_slide.opus",
+        "title": "Slime sliding (mix)",
+        "author": "breadparticles, Archos, gbnelso",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#slime_slide",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "small_chatter": [
+      {
+        "file": "small_chatter.opus",
+        "title": "Creature chatter (mix)",
+        "author": "Joao_Janz",
+        "source": "https://freesound.org/people/Joao_Janz/sounds/482364/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "snowstorm": [
       {
         "file": "snowstorm.opus",
@@ -1056,6 +1524,15 @@
         "author": "Bashar3A, Blender Foundation, rubberduck",
         "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#snowstorm",
         "license": "CC BY 3.0"
+      }
+    ],
+    "solo_yell": [
+      {
+        "file": "solo_yell.opus",
+        "title": "Lone battle yell (excerpt)",
+        "author": "AugustSandberg",
+        "source": "https://freesound.org/people/AugustSandberg/sounds/265554/",
+        "license": "Public domain (CC0)"
       }
     ],
     "sorrow": [
@@ -1189,6 +1666,15 @@
         "author": "Peludo",
         "source": "https://opengameart.org/content/water-splash-and-sand-footsteps",
         "license": "Public domain (CC0 or PD Mark)"
+      }
+    ],
+    "steam_vent": [
+      {
+        "file": "steam_vent.opus",
+        "title": "Steam vent (mix)",
+        "author": "SoundsofTheMachine, SukritSen",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#steam_vent",
+        "license": "Public domain (CC0)"
       }
     ],
     "stone_collapse": [
@@ -1365,6 +1851,15 @@
         "license": "CC BY-SA (attribution and share-alike required)"
       }
     ],
+    "turbine_flyby": [
+      {
+        "file": "turbine_flyby.opus",
+        "title": "Turbine flyby (mix)",
+        "author": "mrspivey, gladkiy",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#turbine_flyby",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "turn": [
       {
         "file": "turn.opus",
@@ -1392,6 +1887,15 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "vial_clink": [
+      {
+        "file": "vial_clink.opus",
+        "title": "Vial clink (mix)",
+        "author": "Hano_van_Dalen, jaeger2801",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#vial_clink",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "volcano": [
       {
         "file": "volcano.opus",
@@ -1401,12 +1905,39 @@
         "license": "Public domain (CC0)"
       }
     ],
+    "watch_tick": [
+      {
+        "file": "watch_tick.opus",
+        "title": "Watch ticking (excerpt)",
+        "author": "blukotek",
+        "source": "https://freesound.org/people/blukotek/sounds/412751/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "watch_whistle": [
+      {
+        "file": "watch_whistle.opus",
+        "title": "Watch whistle (excerpt)",
+        "author": "strongbot",
+        "source": "https://freesound.org/people/strongbot/sounds/568995/",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "water_drip": [
       {
         "file": "water_drip.opus",
         "title": "Water Dripping in Cave.wav (excerpt)",
         "author": "Sclolex",
         "source": "https://freesound.org/people/Sclolex/sounds/177958/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "water_surge": [
+      {
+        "file": "water_surge.opus",
+        "title": "Surging water (mix)",
+        "author": "nincamindza07, gbnelso",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#water_surge",
         "license": "Public domain (CC0)"
       }
     ],
@@ -1446,12 +1977,39 @@
         "license": "CC BY (attribution required)"
       }
     ],
+    "wind_howl": [
+      {
+        "file": "wind_howl.opus",
+        "title": "Howling gust (excerpt)",
+        "author": "Qvantor",
+        "source": "https://freesound.org/people/Qvantor/sounds/877970/",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "wings_insect": [
+      {
+        "file": "wings_insect.opus",
+        "title": "Insect wings (mix)",
+        "author": "HYPERBLOODHELL, onehugeeye",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wings_insect",
+        "license": "Public domain (CC0)"
+      }
+    ],
     "wings_large": [
       {
         "file": "wings_large.opus",
         "title": "Large wings (mix)",
         "author": "Cultureshock007, artisticdude",
         "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wings_large",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "wings_small": [
+      {
+        "file": "wings_small.opus",
+        "title": "Small wings (mix)",
+        "author": "tommy_mooney, zazz.sound.design",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wings_small",
         "license": "Public domain (CC0)"
       }
     ],
@@ -1486,6 +2044,24 @@
         "title": "Wood break (mix)",
         "author": "rubberduck, giddster",
         "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wood_break",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "wrappings_drag": [
+      {
+        "file": "wrappings_drag.opus",
+        "title": "Dragging wrappings (mix)",
+        "author": "zazz.sound.design, Starvolt",
+        "source": "https://github.com/Lebbitheplow/open-game-master/blob/main/docs/audio-credits.md#wrappings_drag",
+        "license": "Public domain (CC0)"
+      }
+    ],
+    "wyrmling_call": [
+      {
+        "file": "wyrmling_call.opus",
+        "title": "Wyrmling call (excerpt)",
+        "author": "up2067433",
+        "source": "https://freesound.org/people/up2067433/sounds/686722/",
         "license": "Public domain (CC0)"
       }
     ]

@@ -68,18 +68,98 @@ export function visibleIntents(
   return out;
 }
 
-// "Hobgoblin Warlord plans to Longsword Ysolde", hedged when it is a guess.
-// The frame is keyed (table.hand.intent.*): the monster's and the attack's
-// names ride verbatim, as the aria reads them to the table.
+// One way of saying a plan: the frame with a mark and the one without, and
+// the placeholder the planned thing's name fills.
+type IntentFrame = { slot: "attack" | "spell" | "ability" | "move"; marked: string; alone: string };
+
+// The planned thing is a NAME ("Scimitar", "Fire Breath"), which one frame
+// for every act set where a verb belongs: "Goblin will likely Scimitar
+// Kara". So the kind of act picks the frame, in the words the GM's own hand
+// uses for the same acts (monster-hand.ts monsterSentence). Only a move is
+// said as written, being a verb already ("Retreat").
+function intentFrame(intent: TokenIntent): IntentFrame {
+  const likely = intent.source === "likely";
+  if (intent.verbKind === "move") {
+    return likely
+      ? { slot: "move", marked: "{name} will likely {move}, targeting {who}", alone: "{name} will likely {move}" }
+      : { slot: "move", marked: "{name} plans to {move}, targeting {who}", alone: "{name} plans to {move}" };
+  }
+  // Any other guess of the engine's is one of the block's own attacks
+  // (src/lib/dm/intent.ts likelyIntent), a spell attack included: a
+  // specter's Life Drain is an attack it makes, not a spell it casts.
+  if (likely) {
+    return {
+      slot: "attack",
+      marked: "{name} will likely attack {who} with its {attack}",
+      alone: "{name} will likely attack with its {attack}",
+    };
+  }
+  if (intent.verbKind === "spell") {
+    return { slot: "spell", marked: "{name} plans to cast {spell} on {who}", alone: "{name} plans to cast {spell}" };
+  }
+  // What is none of its attacks and no spell or move is an ability by name:
+  // a breath, a howl, a web.
+  if (intent.verbKind === "other") {
+    return { slot: "ability", marked: "{name} plans to use {ability} on {who}", alone: "{name} plans to use {ability}" };
+  }
+  // A melee or ranged attack, and an intent that names no kind, which the
+  // badge draws as a melee attack too (BoardIntent.tsx).
+  return {
+    slot: "attack",
+    marked: "{name} plans to attack {who} with its {attack}",
+    alone: "{name} plans to attack with its {attack}",
+  };
+}
+
+// "Hobgoblin Warlord plans to attack Ysolde with its Longsword", hedged when
+// it is a guess. The frames are dictionary keys: the monster's, the mark's
+// and the planned thing's names ride verbatim, as the aria reads them to the
+// table.
 export function intentSentence(intent: TokenIntent, actorName: string, targetName?: string | null, t: Translator = enT): string {
-  const key = targetName
-    ? intent.source === "likely"
-      ? "{name} will likely {attack} {who}"
-      : "{name} plans to {attack} {who}"
-    : intent.source === "likely"
-      ? "{name} will likely {attack}"
-      : "{name} plans to {attack}";
-  return t(key, { name: actorName, attack: intent.verb, who: targetName ?? "" });
+  const frame = intentFrame(intent);
+  // The engine's own guess that a creature runs (src/lib/dm/intent.ts: its
+  // nerve broke) is the one likely intent that is a move, and its verb is
+  // the engine's word, not a stat block's: said in the reader's language.
+  const act = intent.source === "likely" && intent.verbKind === "move" ? t("Flee") : intent.verb;
+  return t(targetName ? frame.marked : frame.alone, {
+    name: actorName,
+    who: targetName ?? "",
+    [frame.slot]: act,
+  });
+}
+
+// A box in the board frame's own pixels.
+export type FrameBox = { left: number; top: number; right: number; bottom: number };
+
+export const INTENT_TOAST_MARGIN = 12;
+const INTENT_TOAST_GAP = 6;
+
+// How far down the frame the sentence stands on a narrow board. The frame's
+// own chrome is fixed there (the turn's heading, pips and plate down the
+// right, End turn and the camera's buttons in the corner), and on a phone
+// the sentence ran under the pips: "Goblin will likely Scimitar Kar". It
+// takes the highest band that touches none of it. Where no band is free,
+// `yielding` gives way: the turn's heading, which the order beside the board
+// says too. A frame with no room even then keeps it at the top, over the
+// pips and never over the corner's buttons.
+export function intentToastTop(
+  toast: { left: number; right: number; height: number },
+  chrome: FrameBox[],
+  frameHeight: number,
+  yielding: FrameBox[] = [],
+): number {
+  const free = (top: number, boxes: FrameBox[]) =>
+    top + toast.height <= frameHeight - INTENT_TOAST_MARGIN &&
+    !boxes.some((box) => box.right > toast.left && box.left < toast.right && box.bottom > top && box.top < top + toast.height);
+  for (const boxes of [[...chrome, ...yielding], chrome]) {
+    // A free band starts at the top or just under one of the boxes.
+    const tops = [INTENT_TOAST_MARGIN, ...boxes.map((box) => box.bottom + INTENT_TOAST_GAP)].sort((a, b) => a - b);
+    const top = tops.find((candidate) => candidate >= INTENT_TOAST_MARGIN && free(candidate, boxes));
+    if (top !== undefined) {
+      return top;
+    }
+  }
+  return INTENT_TOAST_MARGIN;
 }
 
 export type ArcScale = { x: number; y: number; size: number; tone: string; delay: number };

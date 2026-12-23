@@ -28,7 +28,7 @@ export function HandPips({
           data-cost={pip.cost}
           data-used={pip.used ? "true" : undefined}
           // The strike through a spent pip is drawn by hand-motion.css, which eases it in.
-          className="hand-pip rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider"
+          className="hand-pip rounded-full border px-2 py-0.5 font-mono text-(length:--text-caps) uppercase tracking-wider"
         >
           <span className="sr-only">{t(pip.used ? "{label} spent" : "{label} available", { label: costShort(t, pip.cost) })}</span>
           {/* The engine's pip labels are data ("Reaction"); the reader's word
@@ -39,7 +39,7 @@ export function HandPips({
       {flurryStrikes ? (
         <span
           key={`flurry-${flurryStrikes}`}
-          className="hand-pip motion-pop rounded-full border border-amber-500/45 bg-amber-500/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-amber-200"
+          className="hand-pip motion-pop rounded-full border border-amber-500/45 bg-amber-500/10 px-2 py-0.5 font-mono text-(length:--text-caps) uppercase tracking-wider text-amber-200"
         >
           <span className="sr-only">{tp("{count} Flurry of Blows strike left", "{count} Flurry of Blows strikes left", { count: flurryStrikes })}</span>
           <span aria-hidden="true">{t("Flurry {count}", { count: flurryStrikes })}</span>

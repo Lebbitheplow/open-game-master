@@ -7,6 +7,8 @@ import { MonsterTile, ui } from "@/lib/ui";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { useT } from "@/lib/locale";
+import { cueById } from "@/lib/ambience/catalog";
+import type { MonsterSounds } from "@/lib/worlds/types";
 
 // Monster lookup: the campaign's own genre catalog, then the exact numbers
 // start_encounter would spawn. A CR with no match falls back to the DMG's
@@ -73,6 +75,15 @@ export function StatblockFinder({
   const stats = detail?.stats as
     | { ac: number; maxHp: number; cr: number; speed: string; attacks: Array<{ name: string; toHit: number; damage: string }> }
     | undefined;
+  const sounds = detail?.sounds as MonsterSounds | undefined;
+  const suggestions = ([
+    [t("On arrival"), sounds?.appearance],
+    [t("Hostile"), sounds?.threat],
+    [t("Movement"), sounds?.movement],
+  ] as const).flatMap(([moment, id]) => {
+    const cue = id && cueById(id);
+    return cue ? [`${moment}: ${t(cue.label)}`] : [];
+  });
 
   const controls = (
     <>
@@ -137,6 +148,12 @@ export function StatblockFinder({
               {t("{name}: +{toHit} to hit, {damage}", { name: attack.name, toHit: attack.toHit, damage: attack.damage })}
             </p>
           ))}
+          {suggestions.length ? (
+            <div className="mt-2">
+              <p className="font-medium text-stone-200">{t("Sounds")}</p>
+              {suggestions.map((line) => <p key={line}>{line}</p>)}
+            </div>
+          ) : null}
         </div>
       ) : null}
     </>

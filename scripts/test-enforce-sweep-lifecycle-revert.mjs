@@ -137,6 +137,7 @@ const RECIPES = {
     { variant: "a creature", stage: "fight", args: (c) => ({ target: c.e1.id, hidden: true }) },
     { variant: "a new marker", stage: "fight", args: () => ({ target: "Loose flagstone", x: 4, y: 4, hidden: true }) },
   ],
+  shift_ground: one("fight", () => ({ to: "water", x: 4, y: 4, name: "Cracked cistern" })),
   set_movement: one("fight", (c) => ({ token: c.hero.id, movement: "fly" })),
   apply_damage: [
     { variant: "hero", stage: "fight", args: (c) => ({ characterId: c.hero.id, amount: 7, type: "fire" }) },

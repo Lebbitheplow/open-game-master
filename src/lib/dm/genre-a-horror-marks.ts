@@ -1,6 +1,6 @@
 // The slayer's Quarry as its text plays it (WAVE2 D5):
 //   Quarry (7): "mark a creature; your attacks against it deal +1d6 damage
-//     until it dies": the mark ends with its creature (authoredOnKill calls
+//     until it dies": the mark ends with its creature (foe-falls.ts calls
 //     endHorrorMarks), it does not wait to be moved;
 //   Improved Quarry (11): "rises to +2d6": a second d6 on hits against the
 //     marked creature only (a hit_rider with vsMark, genre-a-strikes.ts);
@@ -63,7 +63,7 @@ export function horrorMarkCondition(sheet: CharacterSheet, condition: string, en
 }
 
 // Quarry lasts "until it dies": every Quarry mark on the fallen creature ends.
-// Called by authoredOnKill (src/lib/dm/authored-hooks.ts) for each holder.
+// Called as it dies (src/lib/dm/foe-falls.ts) for each holder.
 export function endHorrorMarks(campaign: Campaign, holders: CharacterSheet[], enemy: Pick<EncounterEnemy, "id" | "displayName">): string[] {
   const lines: string[] = [];
   for (const holder of holders) {

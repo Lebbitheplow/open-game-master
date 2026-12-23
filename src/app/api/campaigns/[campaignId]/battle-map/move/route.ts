@@ -45,6 +45,7 @@ import { releaseGrapplesOutOfReach } from "@/lib/dm/grapple";
 import { afterMoveLeashes } from "@/lib/dm/condition-leash";
 import { withZoneSteps } from "@/lib/dm/zone-rules";
 import { zonesAfterMove } from "@/lib/dm/zone-triggers";
+import { isSetTrap } from "@/lib/dm/set-traps";
 import { standUpTiles } from "@/lib/srd/authored-effects-more";
 import { dragCostFactor, grappledBy, walkCostFactor } from "@/lib/dm/drag";
 import { dragLandings, setDownDragged } from "@/lib/dm/drag-move";
@@ -196,7 +197,7 @@ export async function POST(
       );
     }
   } else if (floor.mode !== "open") {
-    return Response.json({ error: "You cannot move right now." }, { status: 409 });
+    return Response.json({ error: t("You cannot move right now.") }, { status: 409 });
   }
   if (!readied) {
     beginHeldTurnOf(encounter, sheet.id);
@@ -205,7 +206,7 @@ export async function POST(
   const raw = await request.json().catch(() => ({}));
   const parsed = moveSchema.safeParse(raw);
   if (!parsed.success || parsed.data.x >= map.width || parsed.data.y >= map.height) {
-    return Response.json({ error: "Invalid destination." }, { status: 400 });
+    return Response.json({ error: t("Invalid destination.") }, { status: 400 });
   }
   // Where the walk is headed; an unseen wall on the way stops it short.
   let { x, y } = parsed.data;
@@ -293,11 +294,11 @@ export async function POST(
   const feared = scene ? [] : fearSourcesAt(map.id, sheet.conditions, sheet.conditionMeta as Record<string, ConditionMeta>);
   if (parsed.data.jump && campaign) {
     if (readied) {
-      return Response.json({ error: "A readied move is a walk up to your speed; jump on your own turn." }, { status: 409 });
+      return Response.json({ error: t("A readied move is a walk up to your speed; jump on your own turn.") }, { status: 409 });
     }
     const line = jumpLine(token, { x, y });
     if (awayFromFear(token, line, feared).length < line.length) {
-      return Response.json({ error: "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground." }, { status: 409 });
+      return Response.json({ error: t("You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.") }, { status: 409 });
     }
     const leap = jumpMove({ campaign, encounter, map, sheet, token, to: { x, y }, budgetTiles: budget, scene, disengaged: turnState?.disengaged ?? false });
     if ("error" in leap) {
@@ -406,7 +407,10 @@ export async function POST(
   // The walk itself, square by square, so an enemy passed on the way gets
   // its opportunity attack (src/lib/dm/opportunity.ts).
   const walkTraits = withBrink(charged && !charged.stands ? crawlTraits : traits);
-  const planned = scene && !hasUnseen(map.drawnTerrain)
+  // On a scene only a board that answers a walk (an unseen wall, a trapdoor,
+  // a set trap) needs to know its way.
+  const springs = map.movingParts.length > 0 || map.spellZones.some(isSetTrap);
+  const planned = scene && !springs && !hasUnseen(map.drawnTerrain)
     ? null
     : findPath(
         knownGround,
@@ -441,12 +445,13 @@ export async function POST(
     y = stop.y;
     bumpCost = walkPathWithBudget(knownGround, map.width, truth.walked, Number.MAX_SAFE_INTEGER, walkTraits, from).spent * walkCostFactor(1, careful) + (stands ? standCost : 0);
   }
-  const path = scene ? null : (truth ? truth.walked : planned);
+  const way = truth ? truth.walked : planned;
+  const path = scene ? null : way;
   // Frightened: no square of the walk may be closer to the source of the
   // fear than where it began (SRD 5.1, Frightened).
   if (path && awayFromFear(token, path, feared).length < path.length) {
     return Response.json(
-      { error: "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground." },
+      { error: t("You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.") },
       { status: 409 },
     );
   }
@@ -507,9 +512,7 @@ export async function POST(
   // that is not taken back with the walk.
   const riders = new Set([...enemiesById.values()].filter((enemy) => enemy.ridesEnemyId).map((enemy) => enemy.id));
   const unsaddled = carried.some((entry) => riders.has(entry.token.refId));
-  if (campaign) {
-    setDownDragged(campaign, map, carried, sheet.name);
-  }
+  const dragged = campaign ? setDownDragged(campaign, map, carried, sheet.name).flatMap((entry) => entry.fell ?? []) : [];
   // Walking away from a grapple ends it (src/lib/dm/grapple.ts), and away
   // from a creature the walker leashes ends the leash (condition-leash.ts).
   const letGo = campaign ? releaseGrapplesOutOfReach(campaign) : [];
@@ -545,8 +548,9 @@ export async function POST(
           path ?? undefined,
         )
       : { notes: [], downed: false };
-  // The spell areas walked into: Spike Growth's spikes, a web's hold.
-  const zoneEffects = campaign && !scene && path && !opportunity.downedAt ? zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: sheet.id }, from, path, { careful }) : [];
+  // What the walk went into: Spike Growth's spikes, a web's hold, a floor
+  // that opens (moving-parts.ts), on a scene too.
+  const zoneEffects = campaign && way && !opportunity.downedAt ? zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: sheet.id }, from, way, { careful }) : [];
   // Struck down on the way: they fall where they were hit, not where they
   // were going.
   if (opportunity.downedAt) {
@@ -564,7 +568,7 @@ export async function POST(
     }
   }
   const fell = campaign ? settleDrops(campaign) : [];
-  zoneEffects.push(...fell);
+  zoneEffects.push(...dragged, ...fell);
   // Fresh self view in the response saves the mover a follow-up fetch.
   const view = buildPlayerMapView(campaignId, user.id, { enemyNumbers: capsFor(context).enemyNumbers });
   settle(view, unsaddled || opportunity.notes.length > 0 || zoneEffects.length > 0 || letGo.length > 0 || Boolean(opportunity.downedAt) || Boolean(truth?.felt.length), {

@@ -1,3 +1,4 @@
+import { travellingExtras } from "@/lib/srd/extra-feats";
 import { getDatabase } from "@/lib/db/core";
 import { isWorkshopClassId, workshopClassId } from "@/lib/homebrew/class-data";
 import { renameSheetRefs, sheetRefNames, type SheetRenamer } from "@/lib/homebrew/sheet-refs";
@@ -143,7 +144,7 @@ export function portableSheet(sheet: CreateSheetInput, byId: Map<string, Homebre
     ? (record.classes as Array<Record<string, unknown>>).map((entry) => ({ ...entry, id: portableClassRef(String(entry.id ?? ""), byId) }))
     : undefined;
   return {
-    ...sheet,
+    ...travellingExtras(sheet),
     class: portableClassRef(sheet.class, byId),
     ...(classes ? { classes } : {}),
     race: portable(sheet.race) ?? sheet.race,
@@ -529,7 +530,7 @@ export function landedSheet(sheet: CreateSheetInput, arrival: { entryFor: (kind:
     ? (record.equipment as Array<Record<string, unknown>>).map((item) => (typeof item.slug === "string" ? { ...item, slug: local(item.slug) } : item))
     : record.equipment;
   const ids = {
-    ...sheet,
+    ...travellingExtras(sheet),
     class: localClass(sheet.class),
     ...(Array.isArray(record.classes)
       ? { classes: (record.classes as Array<Record<string, unknown>>).map((entry) => ({ ...entry, id: localClass(String(entry.id ?? "")) })) }

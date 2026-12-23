@@ -275,19 +275,27 @@ export type CharacterLook = {
   genre?: string | null;
 };
 
-// The species whose plate shows a head no human face can stand in for: a
-// bull's, a cat's, a bird's, a hare's, a reptile's, a goblin's, a mushroom's,
-// a machine's. The class plates are all painted human, so a minotaur fighter
-// drew a human fighter (0.31.1 playtest). An elf, a dwarf, a tiefling, a satyr
-// or a triton still reads true enough in the class's gear, and keeps it.
+// The species whose plate shows a face no human one can stand in for: a
+// bull's, a cat's, a bird's, a reptile's, a goblin's, a machine's head, and
+// skin, tusks, horns or fins no human has. The class plates are all painted
+// human, so a minotaur fighter drew a human fighter (0.31.1 playtest), and an
+// orc, a tiefling or a triton in any class drew one too. A species that
+// passes for human in the class's gear (an elf, a dwarf, a halfling, a
+// gnome, an aasimar) keeps the class plate, as does one whose own plate
+// shows little of its face (a centaur, a fairy).
 const OWN_FACE_FAMILIES = new Set([
-  "aarakocra", "acid-cap", "bhain-kwai", "boghaid", "bugbear", "catfolk",
-  "darakhul-dragonborn", "darakhul-kobold", "darakhul-ravenfolk",
-  "dragonborn", "erina", "favored", "gearforged", "gearforged-dwarf",
-  "gearforged-gnome", "gearforged-kobold", "goblin", "hobgoblin", "kenku",
-  "kobold", "lizardfolk", "malkin", "minotaur", "morel", "mushroomfolk",
-  "owlfolk", "pantheran", "rabbitfolk", "satarre", "serpentfolk",
-  "tabaxi", "tortle", "warforged",
+  "aarakocra", "acid-cap", "alseid", "bhain-kwai", "boghaid", "bugbear",
+  "catfolk", "darakhul-derro", "darakhul-dragonborn", "darakhul-drow",
+  "darakhul-dwarf", "darakhul-elf", "darakhul-gnome", "darakhul-halfling",
+  "darakhul-human", "darakhul-kobold", "darakhul-ravenfolk",
+  "darakhul-tiefling", "darakhul-trollkin", "derro", "dragonborn", "drow",
+  "erina", "favored", "firbolg", "gearforged", "gearforged-dwarf",
+  "gearforged-gnome", "gearforged-kobold", "genasi", "genasi-air",
+  "genasi-earth", "genasi-fire", "genasi-water", "goblin", "goliath",
+  "half-orc", "hobgoblin", "kenku", "kobold", "lizardfolk", "malkin",
+  "minotaur", "morel", "mushroomfolk", "orc", "owlfolk", "pantheran",
+  "rabbitfolk", "satarre", "satyr", "serpentfolk", "shade", "tabaxi",
+  "tiefling", "tortle", "triton", "warforged",
 ]);
 
 // Whether a species' own plate beats the class's (OWN_FACE_FAMILIES).

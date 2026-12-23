@@ -515,6 +515,7 @@ export const PARTY_ADJUDICATIONS: CatalogEntry[] = [
       { name: "storeIn", label: "Store in", kind: "text", help: "A Ring of Spell Storing's name, to cast the spell into it instead of casting it now." },
       { name: "storeInCharacterId", label: "Ring carried by", kind: "character", help: "When someone other than the caster carries the ring." },
       { name: "storedBy", label: "Stored by someone else", kind: "text", help: "An NPC's name, or who filled a ring the party found. The character above then carries the ring, and spends nothing." },
+      { name: "onNpc", label: "Cast on someone with no sheet", kind: "text", help: "Who a healing spell or a buff lands on: a villager, a stray dog. The slot is spent, and you tell what it does for them.", host: { feature: "castOnNpc" } },
       ...AREA_PLACEMENT_FIELDS,
     ],
   },

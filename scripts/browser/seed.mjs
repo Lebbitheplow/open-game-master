@@ -1553,6 +1553,54 @@ const factionRanks = {};
   }
 }
 
+// A god two of the party name as patron, on a table of its own per viewport
+// (scenario god-favour-private): the player's Wren stands at +2 and holds its
+// first rank, another player's Tamsin at +1. The lead runs the table.
+const godFavour = {};
+{
+  const { insertFaction } = await import("../../src/lib/db/factions.ts");
+  const { getParty, setParty } = await import("../../src/lib/db/party.ts");
+  const other = world.addUser("faithful");
+  setUserPassword(other.id, await hashPassword(PASSWORD), false);
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `God Favour Table (${viewport})`,
+      description: "A table where two characters follow one god.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 2,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    for (const user of [player, other]) {
+      const seated = campaigns.joinByInviteCode(user.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) {
+        throw new Error(`could not seat a player at the god favour table: ${seated.error}`);
+      }
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const wren = sheets.createSheet(table.id, player.id, 2, heroInput({ name: "Wren Ashby", class: "cleric", level: 2 }));
+    const tamsin = sheets.createSheet(table.id, other.id, 2, heroInput({ name: "Tamsin Vole", class: "paladin", level: 2 }));
+    const god = insertFaction(table.id, {
+      name: "The Morning Lord",
+      blurb: "The sun that rises over the fens.",
+      kind: "deity",
+      values: { honours: ["laid_to_rest", "mercy"], abhors: ["necromancy"] },
+      ranks: [
+        { id: "devout", at: 2, name: "Devout", title: "Dawnsworn", blessing: { name: "Dawn's Grace", modifiers: [{ field: "save", mode: "add", value: 1 }] } },
+        { id: "herald", at: 4, name: "Herald of Dawn", gift: { name: "Sunlit censer", priceCp: 500 } },
+        { id: "chosen", at: 5, name: "Chosen of Morning" },
+      ],
+    });
+    setParty(table.id, {
+      ...getParty(table.id),
+      patrons: { [wren.id]: god.id, [tamsin.id]: god.id },
+      favour: { [wren.id]: { [god.id]: 2 }, [tamsin.id]: { [god.id]: 1 } },
+    });
+    godFavour[viewport] = { id: table.id, god: god.id, wren: wren.id, tamsin: tamsin.id, other: other.username };
+  }
+}
+
 // A fight opened from farther off than any board holds, per viewport (issue
 // 741): it threw after the map was written and left a black board.
 const longOpening = {};
@@ -1582,6 +1630,71 @@ const longOpening = {};
       throw new Error(`the long opening table's fight did not start: ${started.error}`);
     }
     longOpening[viewport] = table.id;
+  }
+}
+
+// One table in two languages, per viewport: the lead reads English and the
+// player Chinese, on a paid model the lead has not yet let translate
+// (src/lib/dm/story-translation.ts). One passage and one of the player's own
+// lines are already in both languages; the older passage is not. The model's
+// address is a name that can never resolve, so nothing leaves the machine.
+const storyLanguages = {};
+{
+  const { saveTranslation, setStoryReader } = await import("../../src/lib/db/message-translations.ts");
+  const { contentHash } = await import("../../src/lib/story-translation-logic.ts");
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  // "board" is the same table in a fight, where the chronicle beside the
+  // board is what is read in place of the transcript.
+  for (const viewport of ["desktop", "phone", "board"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `Two Languages (${viewport})`,
+      description: "A gate, a cold hall, and two languages at the table.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the two languages table: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const orla = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Orla Fenn", class: "ranger", level: 3 }));
+    const wei = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Li Wei", class: "fighter", level: 3 }));
+    const { settings_json: stored } = getDatabase().prepare(`SELECT settings_json FROM campaigns WHERE id = ?`).get(table.id);
+    getDatabase()
+      .prepare(`UPDATE campaigns SET settings_json = ? WHERE id = ?`)
+      .run(JSON.stringify({ ...JSON.parse(stored), textProvider: "custom", customBaseUrl: "https://models.invalid/v1", customApiKey: "none" }), table.id);
+    setStoryReader(table.id, player.id, { locale: "zh", chosen: true, browser: ["zh"] });
+    const tell = (content, extra) => messages.insertCampaignMessage({ campaignId: table.id, seq: campaigns.allocateSeq(table.id), content, ...extra });
+    tell("Rain has fallen on the pass since noon.", { authorType: "dm", speech: [] });
+    const passage = tell("The gate groans open. Beyond it lies a cold hall.", { authorType: "dm", speech: [] });
+    saveTranslation(passage.id, "zh", contentHash(passage.content), "大门吱呀一声打开了，门后是一座寒冷的大厅。");
+    tell("I raise my lantern and step inside.", {
+      authorType: "player",
+      userId: player.id,
+      characterId: wei.id,
+      original: { content: "我举起提灯，走了进去。", locale: "zh" },
+    });
+    if (viewport === "board") {
+      const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+        name: "start_encounter",
+        args: { enemies: [{ monster: "goblin", count: 1 }] },
+      });
+      if (!started.ok) {
+        throw new Error(`the two languages fight did not start: ${started.error}`);
+      }
+    }
+    // A card the lead played: the Hand's own English, which no model
+    // translates and each screen puts into its reader's words.
+    tell("I cast Cure Wounds on Li Wei using a level 1 slot.", {
+      authorType: "player",
+      userId: world.owner.id,
+      characterId: orla.id,
+      intent: { card: "spell", spell: "Cure Wounds", slotLevel: 1, targetKind: "ally", targetId: wei.id, targetName: "Li Wei" },
+    });
+    storyLanguages[viewport] = { id: table.id };
   }
 }
 
@@ -1670,6 +1783,59 @@ const enemyTurns = {};
     }
     maps.setTokenHidden(maps.getTokenByRef(board.id, unseen.id).id, true);
     enemyTurns[viewport] = { id: table.id, hero: hero.id, heroName: hero.name, seen: seen.displayName, unseen: unseen.displayName };
+  }
+}
+
+// Fights with creatures that should not be in them, per viewport (scenario
+// take-out-of-fight): a person's table with three goblins, the third already
+// hurt, and a table the AI runs for the lead to fix, with two. The scenario
+// ends the lead's fight, so the app has one of its own.
+const takeOut = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { dice, clearDice } = await import("../lib/enforce-world.mjs");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const fielded = async (title, { human, count }) => {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title,
+      description: "A table with one creature too many in its fight.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, ...(human ? { dmMode: "human" } : {}) },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Wren Hale", class: "fighter", level: 3 }));
+    // The goblins' initiative, then the hero's, who acts first.
+    clearDice();
+    dice(4, 4, 4, 20);
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "goblin", count }] },
+    });
+    clearDice();
+    if (!started.ok) {
+      throw new Error(`the fight of ${title} did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    const foes = encounterRows.listEnemies(encounter.id);
+    maps.moveToken(maps.getTokenByRef(board.id, hero.id).id, 3, 9, 0);
+    foes.forEach((foe, index) => maps.moveToken(maps.getTokenByRef(board.id, foe.id).id, 6 + index * 3, 6, 0));
+    return { id: table.id, foes: foes.map((foe) => ({ id: foe.id, name: foe.displayName, maxHp: foe.maxHp })) };
+  };
+  for (const viewport of ["desktop", "phone"]) {
+    const gm = await fielded(`Take Out Table (${viewport})`, { human: true, count: 3 });
+    encounterRows.patchEnemyHp(gm.foes[2].id, gm.foes[2].maxHp - 2, "alive");
+    takeOut[viewport] = {
+      gm,
+      lead: await fielded(`Take Out Lead Table (${viewport})`, { human: false, count: 2 }),
+      leadApp: await fielded(`Take Out Lead Table (${viewport}, app)`, { human: false, count: 2 }),
+    };
   }
 }
 
@@ -4329,6 +4495,45 @@ for (const viewport of ["desktop", "phone"]) {
   voiceBuilderTables[viewport] = table.id;
 }
 
+// Issue 1542 (scenario extra-feats), one set per viewport, because the
+// scenario gives and takes: a lobby whose lead is asked about the feat the
+// player's hero brings from their library, and a hero in the lead's own
+// library to give one to.
+const EXTRA_FEATS_TITLE = "Gift Table";
+const extraFeatTables = {};
+{
+  const { changeExtraFeats } = await import("../../src/lib/srd/extra-feats.ts");
+  const { extraFeatContextFor } = await import("../../src/lib/characters/extra-feats.ts");
+  const { instantiateIntoCampaign } = await import("../../src/lib/db/characters.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${EXTRA_FEATS_TITLE} (${viewport})`,
+      description: "A table where the old king leaves everyone something.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const seated = campaigns.joinByInviteCode(player.id, table.inviteCode);
+    if ("error" in seated) {
+      throw new Error(`could not seat the player at the gift table: ${seated.error}`);
+    }
+    const plain = { ...brann.sheet, name: "Orla Venn", portrait: null };
+    const given = changeExtraFeats(plain, 3, { give: [{ feat: "Tough" }] }, { by: player.username, campaignId: null }, extraFeatContextFor([player.id]));
+    if (!given.ok) {
+      throw new Error(`could not give Orla her feat: ${given.problems.join(" ")}`);
+    }
+    const orla = createCharacter(player.id, 3, given.sheet);
+    const sheet = instantiateIntoCampaign(orla.id, table.id, player.id, 3);
+    if ("error" in sheet) {
+      throw new Error(`could not seat Orla at the gift table: ${sheet.error}`);
+    }
+    const mine = createCharacter(world.owner.id, 3, { ...brann.sheet, name: `Hask Emberlow (${viewport})`, portrait: null });
+    extraFeatTables[viewport] = { id: table.id, hero: sheet.id, heroName: sheet.name, maxHp: sheet.maxHp, library: mine.id, libraryName: mine.name };
+  }
+}
+
 // Audit 2026-10-26 K01: a quiet table whose music, takes and stings are
 // heard one after another (scenario ambience-takes).
 const SOUND_TITLE = "Sound Table";
@@ -6343,6 +6548,70 @@ const canyonTables = {};
   }
 }
 
+// A hall whose ground moves (scenario 169-moving-parts), as an exploration
+// scene each: the lead plays a fighter in the player's hall, and runs the
+// other one for the player's fighter. The fighter stands beside the lever of a
+// drawbridge over a moat, one step from a flipping floor nobody has found; the
+// far side holds plates and a gate, a crumbling walk, a mimic and thin ice.
+const partsTables = {};
+{
+  const { createPreparedMap } = await import("../../src/lib/db/prepared-maps.ts");
+  const { openSceneOnPreparedMap } = await import("../../src/lib/dm/map-library.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { partFromPreset } = await import("../../src/lib/battlemap/moving-parts-presets.ts");
+  const HALL = [
+    "####################",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~...####",
+    "#..........~~...#..#",
+    "#..........~~...#..#",
+    "#..........~~......#",
+    "####################",
+  ];
+  const [width, height] = [HALL[0].length, HALL.length];
+  const box = (x0, y0, x1, y1) => Array.from({ length: (x1 - x0 + 1) * (y1 - y0 + 1) }, (_, k) => ({ x: x0 + (k % (x1 - x0 + 1)), y: y0 + Math.floor(k / (x1 - x0 + 1)) }));
+  const part = (preset, id, name, tiles, more = {}) => partFromPreset(preset, { id, name, tiles, ...more }, width, height);
+  const hall = () => [
+    part("lever", "drawbridge", "Drawbridge", box(11, 5, 12, 6), { pads: [{ x: 3, y: 4 }] }),
+    part("flipping", "flip", "False floor", box(6, 5, 7, 6), { set: { spot: 30, leap: 25 } }),
+    part("plates", "vault", "Vault gate", [{ x: 16, y: 8 }, { x: 16, y: 9 }], { pads: [{ x: 14, y: 8 }, { x: 14, y: 10 }] }),
+    part("crumbling", "ledge", "Rotten boards", box(14, 1, 17, 6)),
+    part("ice", "ice", "Thin ice", box(2, 9, 5, 10)),
+    part("mimic", "chest", "Old chest", [{ x: 9, y: 2 }]),
+  ];
+  for (const viewport of ["desktop", "phone"]) {
+    partsTables[viewport] = {};
+    for (const [key, owner, guest, title] of [["player", player.id, world.owner.id, "Moving Hall"], ["gm", world.owner.id, player.id, "Moving Hall GM"]]) {
+      const table = campaigns.createCampaign(owner, {
+        title: `${title} (${viewport})`,
+        description: "A hall whose floor cannot be trusted.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: 5,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, dmMode: "human" },
+      });
+      const joined = campaigns.joinByInviteCode(guest, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in joined) throw new Error(`could not seat the guest at ${title}: ${joined.error}`);
+      campaigns.setCampaignStatus(table.id, "active");
+      const hero = sheets.createSheet(table.id, guest, 5, heroInput({ name: "Kael Drummond", class: "fighter", level: 5, maxHp: 44, abilities: { str: 16, dex: 14, con: 14, int: 10, wis: 12, cha: 10 } }));
+      const prepared = createPreparedMap({ campaignId: table.id, name: "The moving hall", width, height, terrain: HALL.join(""), ambient: "bright", theme: "dungeon", seed: 7, movingParts: hall(), scene: { props: [{ x: 9, y: 2, name: "Old chest", kind: "prop", stamp: "chest" }] } });
+      const opened = openSceneOnPreparedMap(campaigns.getCampaignById(table.id), prepared.id, "The moving hall");
+      if ("error" in opened) throw new Error(`${title}'s scene did not open: ${opened.error}`);
+      const board = maps.getBattleMapForEncounter(encounterRows.getActiveBoard(table.id).id);
+      maps.placeToken(maps.getTokenByRef(board.id, hero.id).id, 4, 5);
+      campaigns.setFloor(table.id, { mode: "open" });
+      partsTables[viewport][key] = { id: table.id, hero: hero.id, width, height };
+    }
+  }
+}
+
 // The lead's sanctuary (scenario 168-sanctuary): a hound and a horse kept
 // for them, written straight to the sanctuary so no table or campaign list
 // another scenario reads changes.
@@ -6352,8 +6621,61 @@ remember(sanctuaryHound, "fought", "seed-fight", "", world.campaignId);
 remember(sanctuaryHound, "felled", "seed-fight:goblin", "Goblin", world.campaignId);
 settleResident({ userId: world.owner.id, campaignId: world.campaignId, characterId: "sanctuary-seed", characterName: "Kell Brand", source: "mount", kind: "mount", name: "Juniper", form: "Riding horse" });
 
+// The tables for the intent sentence (171-intent-sentence): a goblin in the
+// open with Kara beside it, and the lead's Vex on their own turn, which is
+// when the turn's pips hang down the board's right side. The player runs
+// the table, so their seat is the one that reads the sentence off its turn.
+const intentTables = {};
+{
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { initiativeFloorFor } = await import("../../src/lib/dm/encounter-tools.ts");
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(player.id, {
+      title: `Thornfield (${viewport})`,
+      description: "A goblin in a field of thorns.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, dmMode: "human" },
+    });
+    const friend = world.addUser(`thornfield-${viewport}`);
+    for (const user of [world.owner, friend]) {
+      const seated = campaigns.joinByInviteCode(user.id, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in seated) throw new Error(`could not seat a player at the thornfield: ${seated.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    const vex = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Vex", class: "rogue", level: 3, abilities: { str: 10, dex: 16, con: 12, int: 10, wis: 10, cha: 10 } }));
+    const kara = sheets.createSheet(table.id, friend.id, 3, heroInput({ name: "Kara", class: "fighter", level: 3 }));
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: player.id }, { name: "start_encounter", args: { enemies: [{ monster: "goblin", count: 1 }] } });
+    if (!started.ok) throw new Error(`the thornfield's fight did not start: ${started.error}`);
+    await keepOpeningRolls(table.id);
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    if (board.width < 11 || board.height < 7) throw new Error(`the thornfield's board is too small: ${board.width}x${board.height}`);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    const [goblin] = encounterRows.listEnemies(encounter.id);
+    // Kara the nearer, so the goblin's likely mark is hers.
+    const at = { [goblin.id]: [6, 5], [vex.id]: [3, 3], [kara.id]: [8, 5] };
+    for (const token of maps.listTokens(board.id)) {
+      const [x, y] = at[token.refId] ?? [0, 0];
+      maps.moveToken(token.id, x, y, 0);
+    }
+    const place = encounter.order.findIndex((entry) => entry.characterId === vex.id);
+    if (place < 0) throw new Error("the thornfield's rogue has no place in the order");
+    encounterRows.saveEncounter({ ...encounterRows.getActiveEncounter(table.id), orderReady: true, round: Math.max(1, encounter.round), turnIndex: place, turnBudget: null, legendary: { ...encounter.legendary, due: [] } });
+    campaigns.setFloor(table.id, initiativeFloorFor(table.id) ?? { mode: "open" });
+    intentTables[viewport] = { id: table.id, goblin: goblin.id, kara: kara.id };
+  }
+}
+
 const ids = {
+  intentTables,
   canyonTables,
+  partsTables,
   creatorAudit,
   fallenTables,
   storySoFarTableId: storySoFarTable.id,
@@ -6436,6 +6758,7 @@ const ids = {
   lobbyTitle: LOBBY_TITLE,
   campaignId: world.campaignId,
   lobbyId: lobby.id,
+  extraFeats: extraFeatTables,
   tavi: tavi.id,
   bree: bree.id,
   goblin: goblin.id,
@@ -6474,9 +6797,12 @@ const ids = {
   storyPrep,
   livingWorld,
   factionRanks,
+  godFavour,
   longOpening,
+  storyLanguages,
   fightInBuilding,
   enemyTurns,
+  takeOut,
   revealTables,
   castPortraitTables,
   formTables,
@@ -6584,10 +6910,12 @@ const ids = {
     ...Object.fromEntries(Object.entries(healingDiceTables).map(([viewport, table]) => [table.id, `${HEALING_DICE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(hitDiceTables).map(([viewport, table]) => [table.id, `${HIT_DICE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(recapTables).map(([viewport, id]) => [id, `${RECAP_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(storyLanguages).map(([viewport, table]) => [table.id, `Two Languages (${viewport})`])),
     ...Object.fromEntries(Object.entries(splitLineTables).map(([viewport, id]) => [id, `${SPLIT_LINE_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(prepReturn).map(([viewport, id]) => [id, `${PREP_RETURN_TITLE} (${viewport})`])),
     [world.campaignId]: TITLE,
     [lobby.id]: LOBBY_TITLE,
+    ...Object.fromEntries(Object.entries(extraFeatTables).map(([viewport, table]) => [table.id, `${EXTRA_FEATS_TITLE} (${viewport})`])),
     [quiet.id]: QUIET_TITLE,
     [marketTable.id]: MARKET_TITLE,
     ...Object.fromEntries(Object.entries(regionTables).map(([viewport, id]) => [id, `${REGION_TITLE} (${viewport})`])),
@@ -6610,10 +6938,15 @@ const ids = {
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(partsTables).flatMap(([viewport, table]) => [[table.player.id, `Moving Hall (${viewport})`], [table.gm.id, `Moving Hall GM (${viewport})`]])),
     ...Object.fromEntries(Object.entries(storyPrep).map(([viewport, table]) => [table.id, `Story Prep Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(livingWorld).map(([viewport, table]) => [table.id, `Living World Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(godFavour).map(([viewport, table]) => [table.id, `God Favour Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(factionRanks).map(([viewport, table]) => [table.id, `Faction Ranks Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
+    ...Object.fromEntries(
+      Object.entries(takeOut).flatMap(([viewport, { gm, lead, leadApp }]) => [[gm.id, `Take Out Table (${viewport})`], [lead.id, `Take Out Lead Table (${viewport})`], [leadApp.id, `Take Out Lead Table (${viewport}, app)`]]),
+    ),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),

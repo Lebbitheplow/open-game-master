@@ -19,6 +19,7 @@
 // a fresh call would. The turn waits for the rolls, and the resumed turn
 // answers the call with every part (src/lib/dm/turn.ts).
 
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { sunBoltStrike } from "@/lib/dm/mt-mr-turn";
 import { z } from "zod";
 import { listMembers, type Campaign } from "@/lib/db/campaigns";
@@ -354,7 +355,7 @@ const FEATURE_NAMES = `An attack's feature names what it is made with: ${ATTACK_
 function refusedBeforeBuying(campaign: Campaign, sheet: CharacterSheet, args: Record<string, unknown>): ToolResult | null {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter. Call start_encounter first.", args);
   }
   const parsed = pcAttackArgsSchema.safeParse(args);
   if (!parsed.success) {

@@ -9,6 +9,9 @@ process.env.DM_TURN_WARMUP ??= "0";
 // Enemies at their block's own hit points unless a suite asks for the dice
 // (src/lib/dm/encounter-spawn.ts fieldedStats), for the same reason.
 process.env.ENEMY_HIT_POINTS ??= "average";
+// Nor a morale save when a side is losing (src/lib/dm/morale.ts), for the
+// same reason: its dice, and the attack a creature that ran no longer makes.
+process.env.ENEMY_MORALE ??= "steady";
 
 const root = process.env.ODM_TEST_RUN_ROOT;
 if (root) {

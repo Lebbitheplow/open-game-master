@@ -27,7 +27,7 @@ import { onPaintedMapsChange, paintedMapsOn, writePaintedMaps } from "@/lib/pain
 // "x,y" squares whose prop the renderer drew, so the overlay skips its marker.
 export type PaintedGround = { key: string; canvas: HTMLCanvasElement; terrain: string; stamped: Set<string> };
 
-export type GroundInput = Omit<PaintRequest, "quality" | "stamps"> & { props?: MapProp[] };
+export type GroundInput = Omit<PaintRequest, "quality" | "stamps" | "pits"> & { props?: MapProp[] };
 
 export function stampsOf(props: MapProp[] | undefined): PaintStamp[] {
   return (props ?? []).flatMap((prop) => (prop.stamp ? [{ x: prop.x, y: prop.y, id: prop.stamp }] : []));
@@ -60,6 +60,7 @@ export function usePaintedGround(input: GroundInput | null): PaintedGround | nul
           skin: input.skin,
           dressing: input.dressing,
           cell: input.cell,
+          pits: true,
           quality: "full",
           stamps,
         }

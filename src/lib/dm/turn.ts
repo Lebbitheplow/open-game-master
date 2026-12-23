@@ -1,4 +1,4 @@
-import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
+import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -28,6 +28,7 @@ import { tokenFootprint } from "@/lib/dm/board-reach";
 import { emptyTurnLine, type EmptyTurnPlayer } from "@/lib/dm/empty-turn";
 import { noteToolCallHealth } from "@/lib/tool-call-health";
 import { foesAboutBlock, lastFightBlock } from "@/lib/dm/foe-return";
+import { hostilesNotInBlock } from "@/lib/dm/cast-foes-scene";
 import { legendaryLairLines } from "@/lib/dm/legendary-tools";
 import { owedBondLines } from "@/lib/dm/pet-build";
 import { defaultSide } from "@/lib/dm/combat-sides-logic";
@@ -228,9 +229,12 @@ import {
 } from "@/lib/dm/turn-warmup";
 import { directContextFor } from "@/lib/dm/direct-context";
 import { askedCheckPrompt, askedCheckRolls, checksAskedUnrolled } from "@/lib/dm/asked-check-logic";
-import { castCarded, castDeclared, castRolled, castToolHint, companionRitualRequest, namedCreature, slotlessCastCall, storedCastHint, unpaidCastPrompt, type CastCreature } from "@/lib/dm/slotless-cast-logic";
+import { castCarded, castRolled, castToolHint, companionRitualRequest, namedCreature, slotlessCastCall, storedCastHint, unpaidCastPrompt, type CastCreature } from "@/lib/dm/slotless-cast-logic";
 import { storerHolding } from "@/lib/srd/spell-storing";
 import type { SlotlessCast } from "@/lib/dm/narration-guard";
+import { castAsked, readCastAsked } from "@/lib/dm/cast-asked";
+import { NPC_CAST } from "@/lib/dm/cast-redirect";
+import { aimedAt } from "@/lib/dm/cast-asked-logic";
 import { takeBackItemCast } from "@/lib/dm/item-use";
 import { DIRECT_CALL_ID_PREFIX, directCardCalls, drawStopsCast, intentAnswered, intentCorrection, intentNeedsTool, isStoredCast, returnedCardNote, returnReason, unresolvedCards, type MessageIntent, type PlayedCard, type TurnCall } from "@/lib/dm/intent-logic";
 import { cardStillDue } from "@/lib/dm/direct-card-logic";
@@ -310,6 +314,7 @@ import { restoreMentionedNpcs } from "@/lib/dm/npc-archive";
 import { handleRecallStory } from "@/lib/dm/recall";
 import { disguiseNote } from "@/lib/dm/reveal-tools";
 import { currentPhase } from "@/lib/bestiary/phase-logic";
+import { everyFoeBroken, nerveBroken } from "@/lib/dm/morale";
 import { settleRegionalMarks } from "@/lib/dm/regional-marks";
 import { handleSearchLore, searchLoreTool } from "@/lib/dm/lore-search";
 import { handleReadCard, readCardTool } from "@/lib/dm/prep-card-tool";
@@ -398,6 +403,7 @@ import { AMBIENCE_TOOL_NAMES, ambienceTools, followSceneAmbience } from "@/lib/d
 import { MOUNT_TOOL_NAMES, mountTools } from "@/lib/dm/mount-tools";
 import { describeGround, GEAR_TOOL_NAMES, handleItemTool } from "@/lib/dm/gear-tool";
 import { BOARD_SECRET_TOOL_NAMES, boardSecretsNow, hideOrRevealTool, sceneSecretsLine } from "@/lib/dm/board-secrets";
+import { SHIFT_GROUND_TOOL_NAMES, shiftGroundTool } from "@/lib/dm/shift-ground";
 import { effectTools, EFFECT_TOOL_NAMES } from "@/lib/dm/effect-tools";
 import { worldTools, WORLD_TOOL_NAMES } from "@/lib/dm/world-tools";
 import { exploreTools, EXPLORE_TOOL_NAMES } from "@/lib/dm/explore-tools";
@@ -445,6 +451,7 @@ const WORLD_RUN_NAMES = new Set<string>([
   ...MOUNT_TOOL_NAMES,
   ...GEAR_TOOL_NAMES,
   ...BOARD_SECRET_TOOL_NAMES,
+  ...SHIFT_GROUND_TOOL_NAMES,
   ...AMBIENCE_TOOL_NAMES,
   ...BINDER_TOOL_NAMES,
   ...FACTION_TOOL_NAMES,
@@ -691,7 +698,11 @@ export function buildEncounterState(campaignId: string, sheets: CharacterSheet[]
       // Only once its block has switched (phase-logic.ts): a fight without
       // phases costs the prompt nothing.
       ...(currentPhase(enemy.stats) ? { phase: currentPhase(enemy.stats)!.name } : {}),
+      // Only once its nerve has broken (morale.ts): a fight where nobody
+      // breaks costs the prompt nothing.
+      ...(enemy.status === "alive" && nerveBroken(encounter, enemy) ? { broken: true as const } : {}),
     })),
+    ...(everyFoeBroken(encounter) ? { allBroken: true as const } : {}),
     ...sidesForState(encounter),
     map: buildMapText(encounter.id, sheets),
   };
@@ -1191,6 +1202,7 @@ async function openTurn(
       campaign,
       factCue,
       ruleContext,
+      steadyRules: tuning.steadyTools,
       // The window the prompt is actually being built against; without this
       // every budget silently fell back to the default rather than the
       // campaign's configured model. Less the tool definitions and the reply
@@ -1203,7 +1215,7 @@ async function openTurn(
       loreBlock: retrieval.loreBlock,
       loreTrace: retrieval.loreTrace,
       rulesTrace: retrieval.rulesTrace,
-      factionsBlock: factionsBlockFor(campaign.id),
+      factionsBlock: factionsBlockFor(campaign.id, { forTable: oocOnly }),
       worldBlock: world.block,
       shopsBlock: shopsBlock(campaign),
       preparedFightsBlock: preparedFightsBlock(campaign),
@@ -1218,7 +1230,8 @@ async function openTurn(
       // Who the last fight left about, so the next fight brings them back as
       // they were rather than fresh (issue #667).
       // And who fell in it, so the aftermath counts no one twice (issue #1094).
-      foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow))].filter(Boolean).join("\n"),
+      // And who is hostile and here but in no fight of it (issue 1567).
+      foesAbout: [lastFightBlock(campaign, Boolean(encounterNow)), foesAboutBlock(campaign, Boolean(encounterNow)), hostilesNotInBlock(campaign)].filter(Boolean).join("\n"),
       boardSecrets: encounterNow ? "" : sceneSecretsLine(campaignId),
       // A storyteller-secret roll (a pact's, issue 503) stays out of the
       // part of the prompt the lead of an AI table reads in the Context tab.
@@ -1294,7 +1307,7 @@ async function openTurn(
       // An out-of-character answer goes to the whole table, so its prompt
       // carries none of the storyteller's own secrets (src/lib/dm/viewer.ts).
       facts: listActiveFacts(campaignId)
-        .filter((fact) => (!oocOnly || !isStorytellerFact(fact.knownBy)) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
+        .filter((fact) => (!oocOnly || (!isStorytellerFact(fact.knownBy) && !Array.isArray(fact.knownBy))) && inRealm(fact.realmId, scope) && !fightNoteAnswered(campaignId, fact.subject) && !regionalAway.has(fact.id))
         .map((fact) => ({
           category: fact.category,
           subject: fact.subject,
@@ -1344,7 +1357,7 @@ async function openTurn(
               // Who is spoken for, and exclusive (issue 642): only while anyone is.
               ...(romanceEnabled(campaign) ? exclusiveLinesForPrompt(campaignId) : []),
             ],
-      recentWhispers: listRecentWhispersForPrompt(campaignId, 10),
+      recentWhispers: oocOnly ? [] : listRecentWhispersForPrompt(campaignId, 10),
       pendingPlayerWhispers: pendingWhispers.map((whisper) => ({
         from: whisper.characterName,
         content: whisper.content,
@@ -1988,10 +2001,18 @@ async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question:
     : party
     ? `Answer the player's request for advice in ${language}, using only these companions' own spoken opinions, in this order: ${JSON.stringify(advisers)}. Use each voice as a personality cue, never as evidence about this scene. The companions can weigh different priorities and disagree. A previousReply is only there to avoid repeating an earlier line, not as evidence. When the player gives alternatives, choose or compare them before adding a reason. Give a new, specific reason rather than repeating the same priority. If the question presumes clues but gives none, say you do not know which and suggest one way to find out. Every line is advice in terms of what the party could or should do, not an announcement of what the speaker starts doing. One short line per companion, speaking directly in the first person, as in a conversation. Do not write names or report what a companion might say. Suggestions or possibilities only. Use only what the player's line says, do not claim new facts or what already happened, and admit uncertainty. If a clue, object, or risk was not specified, suggest how to check instead of claiming it exists or what it means. Do not speak for any other character or the Game Master. Do not perform or narrate any action, check, spell, or movement. Return only a JSON array of strings. The question: ${JSON.stringify(question.question)}`
     : `Answer this as ${JSON.stringify(question.speaker.name)} in the table language, speech only. This is a question, not an action. Do not narrate a player character doing, thinking, or saying anything. No checks, saving throws, actions, spells, or movement. Say what this NPC already knows and admit uncertainty. Return only {"answer":"the NPC’s words"}, with no attribution line or other narration. The question: ${JSON.stringify(question.question)}`;
+  // An answer from the turn's whole prompt keeps the tools its narrator read
+  // it with, none of which it may call (proseOnlyTools): without them a local
+  // narrator reads the prompt again, here and on the next turn.
+  const tuning = dmTurnTuning(campaign);
+  const heldTools =
+    !party && narratorKeepsPromptStart(campaign.settings) && tuning.toolProfile !== "compact"
+      ? dmTurnTools(campaign, false, campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools)
+      : [];
   const reply = await requestDmMessage(campaign.settings, [...(party ? [] : turn.conversation), {
     role: "user", content: prompt,
-  }], { ...turnCallOptions(campaign, turn, "turn"), tools: [], toolChoice: "none", thinking: false });
-  noteTurnCall(turn, "turn", [], reply);
+  }], { ...turnCallOptions(campaign, turn, "turn"), tools: heldTools, toolChoice: "none", thinking: false });
+  noteTurnCall(turn, "turn", heldTools, reply);
   assertJobLive();
   turn.callIndex += 1;
   const raw = typeof reply.message?.content === "string" && !reply.error ? stripReasoningArtifacts(reply.message.content) : "";
@@ -2061,9 +2082,9 @@ export function dmTurnTools(
 // (relationship_beat, add_companion) goes in its shape out of a fight, the
 // larger one; its handler holds a fight to the smaller.
 function steadyTurnTools(campaign: Campaign, imageEnabled: boolean): unknown[] {
-  const outside = turnToolDefinitions(campaign, false, imageEnabled, false);
+  const outside = turnToolDefinitions(campaign, false, imageEnabled, false, true);
   const named = new Set(outside.map((tool) => tool.function.name));
-  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false).filter((tool) => !named.has(tool.function.name));
+  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false, true).filter((tool) => !named.has(tool.function.name));
   return shareSceneChoices([...outside, ...fightOnly]);
 }
 
@@ -2072,6 +2093,7 @@ function turnToolDefinitions(
   inEncounter: boolean,
   imageEnabled: boolean,
   leanTools: boolean,
+  steady = false,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
   // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
@@ -2116,6 +2138,12 @@ function turnToolDefinitions(
     ...(campaign.storyArc && !(leanTools && inEncounter) ? [completeBeatTool] : []),
     ...checkTools,
     ...hazardTools,
+    // The map itself changing, while one is up (shift-ground.ts). The trimmed
+    // set has no room for it: there a part of the map is worked by its name
+    // through apply_hazard, and a named pit trap opens a pit. The one list for
+    // both sides of a fight always has it: a fight brings its map with it, and
+    // the list would change with that. Off a map it refuses itself.
+    ...(leanTools || !(steady || getActiveBoard(campaign.id)) ? [] : [shiftGroundTool]),
     ...petTools,
     ...socialTools,
     // What has happened to an NPC's body (src/lib/dm/npc-state-tools.ts).
@@ -2133,7 +2161,7 @@ function turnToolDefinitions(
     ...(inEncounter ? exploreTools.filter((tool) => tool.function.name !== "downtime") : exploreTools),
     // Handouts and the quest log are read at the table's pace, not mid-round.
     ...(inEncounter ? [] : binderTools),
-    ...(inEncounter ? [] : factionToolsFor(campaign.id)),
+    ...(inEncounter ? [] : factionToolsFor(campaign.id, steady)),
     ...(inEncounter ? [] : shopTools),
     ...(inEncounter || !campaign.gameSettings.worldSimulation ? [] : settlementTools),
     // The party's shared pack and common purse. Out of combat only, like
@@ -2496,7 +2524,7 @@ function toolDefinitions(campaign: Campaign, imageEnabled: boolean, leanTools: b
 const toolFieldsByName = new Map<string, { properties: Record<string, DoorField>; required: readonly string[] }>();
 function toolFields(campaign: Campaign, name: string): { properties: Record<string, DoorField>; required: readonly string[] } {
   if (!toolFieldsByName.has(name)) {
-    const offered = [...toolDefinitions(campaign, true, false), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
+    const offered = [...toolDefinitions(campaign, true, false), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool, shiftGroundTool] as ToolDefLike[];
     for (const tool of offered) {
       const { properties, required } = (tool.function.parameters as { properties?: Record<string, DoorField>; required?: readonly string[] } | undefined) ?? {};
       if (properties && !toolFieldsByName.has(tool.function.name)) {
@@ -2529,6 +2557,7 @@ export function modelCallArguments(
     sheets,
     alsoNames: (key, ref, args) => sideAllyInList(campaign.id, name, key, ref, args),
     whoseTurn: actor ? `It is ${actor.name}'s turn.` : "",
+    unlisted: name === "cast_buff" ? NPC_CAST : "",
   });
 }
 
@@ -2851,11 +2880,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // table's turn or a restart. The compact set's first message follows the
     // players' words, so it is never the same twice and is left alone.
     let slot: number | undefined;
+    let opening: { key: string; fight?: string } | undefined;
     if (!resolvesCard && firstMessage?.role === "system" && typeof firstMessage.content === "string") {
       const head = turnHeadKey(campaign.settings, firstMessage.content, tools);
       await settleTurnWarmup(campaignId, head);
       if (rulesFollowTools && !toolsClosed) {
-        slot = await readyTurnHead(campaign.settings, campaignId, head, turn.callIndex === 0);
+        // A card the engine resolved stood in for the first reply: the call
+        // after it is the turn's first to the narrator.
+        const opens = turn.callIndex === (direct.length > 0 ? 1 : 0);
+        slot = await readyTurnHead(campaign.settings, campaignId, head, opens);
+        const second = turn.conversation[1]?.content;
+        opening = opens ? { key: head, ...(typeof second === "string" && second.startsWith(THIS_FIGHT_HEADING) ? { fight: second } : {}) } : undefined;
       }
       noteTurnHead(campaignId, head);
     }
@@ -2906,7 +2941,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     const { message, error, finishReason } = reply;
     if (slot !== undefined && !error) {
-      noteTurnReuse(campaign.settings, campaignId, reply.usage?.cachedInputTokens);
+      noteTurnReuse(campaign.settings, campaignId, reply.usage?.cachedInputTokens, opening);
     }
     // A call the server answered with its tools taken off is kept on the
     // turn's trace and shown on the admin text-model panel (tool-call-health.ts).
@@ -3837,7 +3872,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
         !finalCall && toolsLeft && !castNudged && read && narration && turn.narrationParts[turn.narrationParts.length - 1] === narration
           ? unpaidCast(claims, read.outcomes)
           : null;
-      const owed = unpaid && castDeclared(unpaid.spell, linesOf(context, turn, unpaid.casterId), campaign.gameSettings.tableLanguage === "english") ? unpaid : null;
+      const owed = unpaid && (await castAsked(campaign, unpaid, linesOf(context, turn, unpaid.casterId), castListed(context, unpaid.casterId).names)) ? unpaid : null;
       if (owed) {
         castNudged = true;
         holdBack();
@@ -4915,6 +4950,19 @@ function castFillsArea(campaign: Campaign, spell: string, mech: SpellMech | null
   return Boolean(mech?.area) || ((mech?.resolution === "save" || mech?.resolution === "auto") && Boolean(spellAreaShape(spell, spellAuthorsFor(campaign))));
 }
 
+// Everyone a cast may be aimed at who the server keeps numbers for: the
+// foes standing in the fight and the rest of the party, with the party's pets
+// by name, whose hit points are on their owner's sheet.
+function castListed(context: TurnContext, casterId: string): { creatures: CastCreature[]; pets: string[]; names: string[] } {
+  const encounter = getActiveEncounter(context.campaign.id);
+  const creatures: CastCreature[] = [
+    ...(encounter ? listEnemies(encounter.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName, kind: "enemy" as const })) : []),
+    ...context.sheets.filter((entry) => entry.id !== casterId).map((entry) => ({ id: entry.id, name: entry.name, kind: "ally" as const })),
+  ];
+  const pets = context.sheets.flatMap((entry) => (entry.pets ?? []).map((pet) => pet.name));
+  return { creatures, pets, names: [...creatures.map((creature) => creature.name), ...pets] };
+}
+
 function soleRitualRequest(context: TurnContext, turn: DmTurn): CampaignMessage | null {
   const began = Date.parse(turn.createdAt);
   const lines = playerLinesSinceDm(context.campaign.id).filter((line) => Date.parse(line.createdAt) <= began);
@@ -4986,7 +5034,8 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
     const ritual = sheet.isCompanion && !encounter && !sheet.summon && (!mech || mech.resolution === "utility")
       ? namedSlotlessRitual(context, turn, sheet, cast.spell, authors, soleRitualRequest(context, turn))
       : null;
-    if (!ritual && (!castDeclared(cast.spell, lines, context.campaign.gameSettings.tableLanguage === "english") || castCarded(cast.spell, lines))) {
+    const { creatures, pets, names } = castListed(context, sheet.id);
+    if (!ritual && (castCarded(cast.spell, lines) || !(await castAsked(context.campaign, cast, lines, names)))) {
       return null;
     }
     // Held in a ring they carry, the server cannot tell the ring from their
@@ -4996,15 +5045,18 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
       return null;
     }
     done.add(key);
-    const creatures: CastCreature[] = [
-      ...(encounter ? listEnemies(encounter.id).filter((enemy) => enemy.status === "alive").map((enemy) => ({ id: enemy.id, name: enemy.displayName, kind: "enemy" as const })) : []),
-      ...context.sheets.filter((entry) => entry.id !== sheet.id).map((entry) => ({ id: entry.id, name: entry.name, kind: "ally" as const })),
-    ];
+    // Healing or a buff that names nobody the server keeps, out of a fight, is
+    // often for someone of the story (issue 1568: a dog with the rot): who, the
+    // words are read for once. In a fight the target stays the model's.
+    const named = namedCreature(lines, creatures, context.campaign.gameSettings.tableLanguage);
+    const aimless = !ritual && !named && !encounter && (mech?.resolution === "heal" || (mech?.resolution === "buff" && mech.buff?.target !== "self"));
+    const reading = aimless ? await readCastAsked(context.campaign, cast, lines, names) : null;
+    const target = named ?? (reading?.casts ? aimedAt(reading.on, sheet, creatures, pets, context.campaign.gameSettings.tableLanguage) : null);
     const call = ritual
       ? { name: "use_spell_slot", args: { characterId: sheet.id, spell: ritual, ritual: true } }
-      : slotlessCastCall(mech, sheet.id, cast.spell, namedCreature(lines, creatures), castFillsArea(context.campaign, cast.spell, mech));
+      : slotlessCastCall(mech, sheet.id, cast.spell, target, castFillsArea(context.campaign, cast.spell, mech));
     if (!call || (castRolled(call.name) && call.name !== "cast_at_enemy" && sheet.userId && context.realDiceUserIds.has(sheet.userId))) {
-      return null;
+      return { owed: true };
     }
     const id = `slotless_${turn.conversation.length}`;
     const rawArguments = JSON.stringify(call.args);
@@ -5013,7 +5065,7 @@ function castSlotlessFor(context: TurnContext, turn: DmTurn): (cast: { casterId:
     turn.conversation.push({ role: "tool", tool_call_id: id, content: JSON.stringify(outcome) });
     saveDmTurn(turn);
     if (typeof outcome.error === "string") {
-      return "refused" in outcome && outcome.refused ? { refused: outcome.error } : null;
+      return "refused" in outcome && outcome.refused ? { refused: outcome.error } : { owed: true };
     }
     return { rolled: castRolled(call.name), ...(ritual ? { ritual: true } : {}) };
   };
@@ -5330,6 +5382,8 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
   const owed = unanswered()
     .map((whisper) => `- ${whisper.characterName}: "${whisper.content}"`)
     .join("\n");
+  const turnTools = narratorKeepsPromptStart(campaign.settings) ? proseOnlyTools(turn.id) : [];
+  const whisperTools = turnTools.length ? turnTools : [sendWhisperTool];
   const backstop = await requestDmMessage(
     campaign.settings,
     [
@@ -5340,7 +5394,10 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
       },
     ],
     {
-      tools: [sendWhisperTool],
+      // Only a whisper is read out of the reply, below; the turn's own list
+      // goes along where the narrator holds it (proseOnlyTools), since one
+      // tool in its place has the whole prompt read again.
+      tools: whisperTools,
       toolChoice: "auto",
       thinking: true,
       // The program that ran the turn answers it, and one started here is
@@ -5349,7 +5406,7 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
       ...turnCallOptions(campaign, turn, "whisper_backstop"),
     },
   );
-  noteTurnCall(turn, "whisper_backstop", [sendWhisperTool], backstop);
+  noteTurnCall(turn, "whisper_backstop", whisperTools, backstop);
   const { message } = backstop;
   const xmlSalvage = salvageXmlToolCalls(extractReplyText(message?.content));
   const writtenSalvage = salvageWrittenCalls(xmlSalvage.text, [sendWhisperTool]);
@@ -6151,6 +6208,7 @@ function warmNextTurnFor(campaignId: string) {
       tools: dmTurnTools(after, Boolean(getActiveEncounter(campaignId)), after.settings.imageGenerationEnabled && after.settings.autoImages, tuning.leanTools, tuning.steadyTools),
       thinking: tuning.thinking,
       wordsDecide: tuning.toolProfile === "compact" || tuning.briefRules,
+      steadyRules: tuning.steadyTools,
     });
   }
 }

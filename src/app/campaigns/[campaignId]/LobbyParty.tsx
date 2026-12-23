@@ -1,7 +1,7 @@
 "use client";
 
 import { diceChoiceLabel } from "@/lib/dice/dice-choice-words";
-import { Bot, Check, Crown, LogOut, Trash2, UserPlus, UserX, Users, Volume2, VolumeX } from "lucide-react";
+import { Bot, Check, Crown, LogOut, Trash2, UserPlus, UserX, Users, Volume2, VolumeX, Wrench } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -9,6 +9,7 @@ import { LobbyIcon } from "@/components/ui/LobbyIcon";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { UserAvatar, ui } from "@/lib/ui";
 import { useLocale, useT, useTp } from "@/lib/locale";
+import { ExtraFeatAsk } from "@/app/campaigns/[campaignId]/ExtraFeatAsk";
 import type { CampaignMember } from "@/lib/campaign-types";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { classDisplayNameFor, classLevelWords, speciesAndClassWords } from "@/lib/characters/class-words";
@@ -73,6 +74,9 @@ export function LobbyParty({
   canBuildCompanion,
   onBuildCompanion,
   onDismissCompanion,
+  campaignId,
+  steersStory,
+  onAdjust,
   className,
   style,
   companionsClassName,
@@ -120,6 +124,11 @@ export function LobbyParty({
   canBuildCompanion: boolean;
   onBuildCompanion: () => void;
   onDismissCompanion: (characterId: string) => void;
+  campaignId: string;
+  steersStory: boolean;
+  // Whoever runs the story corrects a hero's sheet before play, and gives it
+  // an extra feat (issue 1542): the party panel's own Adjust dialog.
+  onAdjust?: (sheetId: string) => void;
   // The lobby's layout hooks (order on the phone, entrance stagger). The
   // companions section takes the party's unless it is given its own.
   className?: string;
@@ -226,11 +235,21 @@ export function LobbyParty({
                   const maySeat = humanDmTable && canAssignSeats && member.userId !== campaign.dmUserId;
                   const mayMute = canMute && member.userId !== campaign.leadUserId && member.role !== "owner";
                   const mayGo = Boolean(onLeave && mayLeave?.(member.userId));
-                  if (!mayLead && !maySeat && !mayMute && !mayGo) {
+                  const adjusts = onAdjust ? owned : [];
+                  if (!mayLead && !maySeat && !mayMute && !mayGo && !adjusts.length) {
                     return null;
                   }
                   return (
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-stone-700/40 pt-2.5">
+                      {adjusts.map((hero) => (
+                        <SeatAction
+                          key={hero.id}
+                          tip={t("Change {name}'s scores, items, spells and feats, or give an extra feat", { name: hero.name })}
+                          onClick={() => onAdjust?.(hero.id)}
+                        >
+                          <Wrench className="size-3" /> {adjusts.length > 1 ? t("adjust {name}", { name: hero.name }) : t("adjust hero")}
+                        </SeatAction>
+                      ))}
                       {mayLead ? (
                         <SeatAction
                           tip={t("Hand the party lead to this player")}
@@ -307,6 +326,9 @@ export function LobbyParty({
                     </div>
                   );
                 })()}
+                {owned.map((hero) => (
+                  <ExtraFeatAsk key={hero.id} campaignId={campaignId} sheet={hero} steersStory={steersStory} className="mt-2.5" />
+                ))}
                 {owned.length > 1 ? (
                   <p className="mt-2 text-xs text-stone-400">
                     {t("Characters: {names}", { names: owned.map((entry) => entry.name).join(", ") })}

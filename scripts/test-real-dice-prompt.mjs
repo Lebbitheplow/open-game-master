@@ -250,4 +250,18 @@ test("replies that keep ending on the same question get a variety note after the
   history[2] = line(3, "dm", 'Elder Wren turns. "You came," he says, and leans on his staff.');
   assert.equal(buildDmMessages(state, history).some((message) => message.content.includes("[Variety]")), false);
 });
+test("a player who declares the same walk again gets it finished: the note follows the transcript, and a fight has none", () => {
+  const state = { ...makeState(), momentAfterHistory: true, stateAfterRules: true };
+  const line = (seq, authorType, content) => ({ id: `m${seq}`, seq, authorType, content, characterId: authorType === "player" ? "sheet-1" : null });
+  const history = [
+    line(1, "dm", "A corridor runs on before you."),
+    line(2, "player", "I walk down the corridor"),
+    line(3, "dm", "The corridor is long, its flagstones worn smooth."),
+    line(4, "player", "I WALK ALL THE WAY DOWN THE CORRIDOR"),
+  ];
+  const messages = buildDmMessages(state, history);
+  assert.match(messages.at(-1).content, /\[Declared again\] Testa \("I WALK ALL THE WAY DOWN THE CORRIDOR"\)/);
+  assert.equal(messages.filter((message) => message.content.includes("[Declared again]")).length, 1);
+  assert.equal(buildDmMessages(state, history.slice(0, 2)).some((message) => message.content.includes("[Declared again]")), false);
+});
 console.log(`test-real-dice-prompt: ${passed} tests passed.`);

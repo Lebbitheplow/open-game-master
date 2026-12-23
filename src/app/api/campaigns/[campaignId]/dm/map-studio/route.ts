@@ -11,13 +11,17 @@ import {
   previewStudioMap,
   setStudioBackdrop,
   setStudioDropFeet,
+  setStudioMovingParts,
   studioState,
 } from "@/lib/dm/map-studio";
+import { workPartAsGm } from "@/lib/dm/moving-parts-worked";
+import { movingPartsSchema } from "@/lib/schemas/map-paint";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// The map studio. GET says what board is on the table; POST does one of four
+// The map studio. GET says what board is on the table; POST does one of these
 // things to it, named by `do`. All of it is DM-only prep, so nothing here is
 // an adjudication and nothing reaches the AI DM's tool list.
 
@@ -32,7 +36,12 @@ const settingsSchema = z.object({
 });
 
 const bodySchema = settingsSchema.extend({
-  do: z.enum(["preview", "apply", "open-scene", "close-scene", "backdrop", "drop"]),
+  do: z.enum(["preview", "apply", "open-scene", "close-scene", "backdrop", "drop", "parts", "part"]),
+  // The board's moving parts, whole, for "parts"; one of them and what is
+  // done with it, for "part" (src/lib/battlemap/moving-parts.ts).
+  movingParts: movingPartsSchema.optional(),
+  partId: z.string().min(1).max(40).optional(),
+  deed: z.enum(["go", "back", "off", "on"]).optional(),
   // How deep the board's chasm is, for "drop" (src/lib/battlemap/drop-logic.ts).
   dropFeet: z.number().int().min(MIN_DROP_FEET).max(MAX_DROP_FEET).nullable().optional(),
   // The picture under the grid. "" takes it away; anything else has to be a
@@ -77,7 +86,7 @@ export async function POST(
   if (!parsed.success) {
     return Response.json({ error: "Invalid map settings." }, { status: 400 });
   }
-  const { do: action, backdropPath, backdropTransform, dropFeet, ...raw } = parsed.data;
+  const { do: action, backdropPath, backdropTransform, dropFeet, movingParts, partId, deed, ...raw } = parsed.data;
   // zod has already narrowed these to the generator's own unions; the cast
   // is only because z.enum over a readonly array widens back to string.
   const settings = raw as Parameters<typeof previewStudioMap>[1] & { summary?: string };
@@ -103,6 +112,21 @@ export async function POST(
     return "error" in outcome
       ? Response.json({ error: outcome.error }, { status: 409 })
       : Response.json({ ok: true, ...studioState(context.campaign) });
+  }
+  if (action === "parts") {
+    const outcome = setStudioMovingParts(context.campaign, movingParts ?? []);
+    return "error" in outcome
+      ? Response.json({ error: outcome.error }, { status: 409 })
+      : Response.json({ ok: true, ...studioState(context.campaign) });
+  }
+  if (action === "part") {
+    if (!partId || !deed) {
+      return Response.json({ error: requestT(request)("Name the part and what to do with it.") }, { status: 400 });
+    }
+    const outcome = workPartAsGm(context.campaign, partId, deed);
+    return "error" in outcome
+      ? Response.json({ error: outcome.error }, { status: 409 })
+      : Response.json({ ...studioState(context.campaign), ok: true, note: outcome.full });
   }
   if (action === "close-scene") {
     const outcome = closeScene(context.campaign);

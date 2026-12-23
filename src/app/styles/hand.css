@@ -13,9 +13,12 @@
    and every animation has a reduced-motion rest state. */
 
 .hand {
-  --card-w: 156px;
-  --card-h: 234px;
-  --slot-w: 136px;
+  /* Every card size is written as --card-*: its size at 100%, times the
+     reader's Text size, so the words on a card and the card grow together. */
+  --card-w: calc(156px * var(--ui-scale, 1));
+  --card-h: calc(244px * var(--ui-scale, 1));
+  --slot-w: calc(136px * var(--ui-scale, 1));
+  --ribbon-h: 1.25rem;
   --hand-face: linear-gradient(180deg, rgba(48, 40, 83, 0.58), rgba(13, 11, 28, 0.95)),
     radial-gradient(ellipse 120% 60% at 50% -20%, rgba(107, 99, 148, 0.18), transparent 60%), #0d0b1c;
   --hand-edge: rgba(107, 99, 148, 0.32);
@@ -167,7 +170,7 @@
   left: 0;
   right: 0;
   top: 0;
-  height: 18px;
+  height: var(--ribbon-h);
   border-radius: 14px 14px 0 0;
   background: var(--ribbon-bg);
   border-bottom: 1px solid var(--ribbon-edge);
@@ -176,20 +179,20 @@
   justify-content: center;
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  font-size: var(--text-caps);
   font-weight: 600;
   line-height: 1;
   color: var(--ribbon-ink);
   transition: filter var(--dur-beat) var(--ease-snap);
 }
 .hand-card-corner { position: absolute; width: 15px; height: 15px; pointer-events: none; transition: opacity var(--dur-beat) var(--ease-snap); }
-.hand-card-corner[data-at="tl"] { top: 24px; left: 7px; border-top: 1px solid var(--hand-corner); border-left: 1px solid var(--hand-corner); }
+.hand-card-corner[data-at="tl"] { top: calc(var(--ribbon-h) + 6px); left: 7px; border-top: 1px solid var(--hand-corner); border-left: 1px solid var(--hand-corner); }
 .hand-card-corner[data-at="br"] { bottom: 7px; right: 7px; border-bottom: 1px solid var(--hand-corner); border-right: 1px solid var(--hand-corner); }
 
 .hand-card-body {
   position: absolute;
-  inset: 18px 0 0;
+  inset: var(--ribbon-h) 0 0;
   display: flex;
   flex-direction: column;
   gap: 5px;
@@ -198,12 +201,12 @@
 }
 .hand-card-top { display: flex; flex: none; align-items: center; justify-content: space-between; gap: 6px; }
 /* The cost tag's colours and shapes are hand-costs.css's (issue 529). */
-.hand-range { font-family: var(--font-mono); font-size: 9px; color: var(--hand-ink-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hand-range { font-family: var(--font-mono); font-size: var(--text-caps); color: var(--hand-ink-mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 .hand-art {
   position: relative;
   display: flex;
-  flex: 0 0 58px;
+  flex: 0 0 calc(58px * var(--ui-scale, 1));
   align-items: center;
   justify-content: center;
   border-radius: 8px;
@@ -224,7 +227,7 @@
    from the well each card size and layout gives it (the fan, the phone,
    the staged board's three sizes, the stage row's narrow column): the
    glyph as tall as the well allows, the words as large as their longest
-   line and line count let them, between a readable 9px and 22px. */
+   line and line count let them, between a readable 11px and 22px. */
 .hand-art[data-glyph] {
   --glyph-size: min(calc(100cqh - 6px), calc(100cqw - 6px), 56px);
   container-type: size;
@@ -256,9 +259,9 @@
   /* It runs about 0.46em a character at this weight (measured on the
      cards), 0.5 to keep a margin. */
   font-size: clamp(
-    9px,
+    var(--text-caps),
     min(calc((100cqh - 10px) / (var(--target-lines) * 1.08)), calc((100cqw - var(--glyph-size) - 6px) / (var(--target-chars) * 0.5))),
-    22px
+    1.375rem
   );
   line-height: 1.04;
   color: var(--hand-gold);
@@ -274,21 +277,21 @@
 }
 .hand-art[data-glyph] .hand-glyph:only-child { margin-inline: auto; }
 
-/* Which weapon is out (held-default.ts), on the well's left where a fan
-   still shows it: green in hand, quiet when packed, and it settles in when
+/* Which weapon is out (held-default.ts), in the well's top left corner,
+   where a fan and a card at rest on the board still show it: green in hand, quiet when packed, and it settles in when
    a draw or a stow changes it. */
 .hand-wield {
   position: absolute;
   left: 4px;
-  bottom: 4px;
+  top: 4px;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.45);
   background: rgba(15, 23, 42, 0.72);
   padding: 0 5px;
   font-family: var(--font-mono);
-  font-size: 8.5px;
-  line-height: 14px;
-  letter-spacing: 0.08em;
+  font-size: var(--text-caps);
+  line-height: 1rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #cbd5e1;
   pointer-events: none;
@@ -336,8 +339,8 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   color: var(--hand-ink-soft);
 }
 .hand-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 4px; min-width: 0; }
-.hand-resource { font-family: var(--font-mono); font-size: 9px; color: var(--hand-gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.hand-cond { font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em; color: #ff9d5c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hand-resource { font-family: var(--font-mono); font-size: var(--text-caps); color: var(--hand-gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hand-cond { font-family: var(--font-mono); font-size: var(--text-caps); text-transform: uppercase; letter-spacing: 0.06em; color: #ff9d5c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* A legendary card's cost and what is left, stacked at the left edge. */
 .hand-resource[data-lines] { display: flex; flex-direction: column; line-height: 1.25; overflow: visible; }
 /* Its slot is wide enough that the next card leaves those lines showing,
@@ -395,8 +398,8 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   position: absolute;
   left: 50%;
   bottom: 62px;
-  width: 226px;
-  margin-left: -113px;
+  width: calc(240px * var(--ui-scale, 1));
+  margin-left: calc(-120px * var(--ui-scale, 1));
   padding: 11px 12px;
   border: 1px solid rgba(212, 171, 58, 0.45);
   border-radius: 11px;
@@ -421,7 +424,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
 .hand-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 3px 0; border-top: 1px solid var(--hand-panel-rule); }
 .hand-row:first-child { border-top: 0; }
 .hand-rows-box { border-radius: 8px; border: 1px solid var(--hand-panel-rule); background: var(--hand-panel); padding: 4px 10px; }
-.hand-row-key { flex: none; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.12em; font-size: 8px; font-weight: 600; color: var(--hand-panel-mute); }
+.hand-row-key { flex: none; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; font-size: var(--text-caps); font-weight: 600; color: var(--hand-panel-mute); }
 .hand-row-value { min-width: 0; text-align: right; font-family: var(--font-mono); font-size: 10px; line-height: 1.4; color: var(--hand-panel-ink); }
 .hand-row-value[data-tone="damage"] { color: #ffbe8f; }
 .hand-row-value[data-tone="heal"] { color: #7ed6a4; }
@@ -440,15 +443,14 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   padding: 1px 5px;
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-size: 8px;
+  letter-spacing: 0.1em;
+  font-size: var(--text-caps);
   font-weight: 600;
   line-height: 1.2;
   color: var(--chip-tone, #f4d47a);
 }
 .hand-preview-name { min-width: 0; font-family: var(--font-display); font-size: 12.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--hand-panel-ink); }
-/* The card's rules line in full: on the card it has 0 to 3 lines at 9 to
-   10px, cut off without a mark. */
+/* The card's rules line in full: on the card it has a line or three, cut off without a mark. */
 .hand-preview-rules {
   display: block;
   margin-top: 6px;
@@ -473,8 +475,8 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   background: linear-gradient(180deg, rgba(48, 40, 83, 0.7), rgba(13, 11, 28, 0.95));
   color: #ecd287;
   font-family: var(--font-display);
-  font-size: 9px;
-  letter-spacing: 0.14em;
+  font-size: var(--text-caps);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   writing-mode: vertical-rl;
   cursor: pointer;
@@ -507,7 +509,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
    Smaller cards first; then, while the first-fight tutorial is open, the fan
    waits behind it, as it already does on a phone. */
 @media (min-width: 640px) and (max-height: 960px) {
-  .hand { --card-w: 136px; --card-h: 204px; }
+  .hand { --card-w: calc(142px * var(--ui-scale, 1)); --card-h: calc(218px * var(--ui-scale, 1)); }
 }
 @media (min-width: 640px) and (max-height: 900px) {
   .hand[data-tutorial="true"] .hand-fan { display: none; }
@@ -519,7 +521,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
    the message box under the tab bar. */
 
 @media (max-width: 639px), (max-height: 719px) {
-  .hand { --card-w: 132px; --card-h: 186px; }
+  .hand { --card-w: calc(136px * var(--ui-scale, 1)); --card-h: calc(204px * var(--ui-scale, 1)); --ribbon-h: 1.125rem; }
   /* The rail stays inside the hand. It used to bleed 12px past each side
      (a negative margin), but the hand scrolls here (overflow-y below), and
      a box that scrolls one way scrolls the other too: the bleed gave the
@@ -563,15 +565,11 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .hand-card.motion-card[data-picked="true"],
   .hand-card.motion-card[data-picked="true"]:is(:hover, :focus-visible) { --lift: -6px; --grow: 1; }
   .hand-card-frame, .hand-card-foil, .hand-card-sheen { border-radius: 12px; }
-  .hand-card-ribbon { height: 16px; border-radius: 12px 12px 0 0; font-size: 7px; }
-  .hand-card-corner[data-at="tl"] { top: 21px; }
-  .hand-card-body { inset: 16px 0 0; gap: 4px; padding: 7px 9px 8px; }
-  .hand-cost, .hand-range { font-size: 8px; }
-  .hand-art { flex-basis: 40px; border-radius: 7px; }
-  .hand-name { font-size: 11.5px; line-height: 1.15; }
-  .hand-dice, .hand-roll { font-size: 8.5px; }
-  .hand-rules { font-size: 9px; line-height: 1.28; }
-  .hand-resource, .hand-cond { font-size: 8px; }
+  .hand-card-ribbon { border-radius: 12px 12px 0 0; }
+  .hand-card-body { gap: 4px; padding: 7px 9px 8px; }
+  .hand-art { flex-basis: calc(40px * var(--ui-scale, 1)); border-radius: 7px; }
+  .hand-name { font-size: 12.5px; line-height: 1.15; }
+  .hand-rules { line-height: 1.28; }
   .hand-preview { display: none; }
   .hand-fan[data-more="true"] { padding-right: 0; }
   .hand-more {
@@ -638,6 +636,7 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
      they were ever there. */
   .session-desk:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { min-height: 1.25rem; }
   /* The newest line sits on the bottom edge, not 2rem above it. */
+  .cine-chat:has(.hand) > .session-transcript > div { padding-bottom: 0.5rem; }
   .cine-chat:has(.hand) > .session-transcript > div > :nth-last-child(2) { margin-bottom: 0; }
   .cine-chat:has(.hand) .test-fight-say { display: none; }
 }
@@ -661,6 +660,56 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner::-webkit-scrollbar { display: none; }
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > *,
   .cine-chat:has(.hand):has([data-react-as]) .test-fight-banner > .session-banner-actions > * { flex-shrink: 0; white-space: nowrap; }
+}
+/* With a phone's keyboard up in a fight (data-keyboard, useSoftKeyboard.ts)
+   there was no room left: at 412 by 892 the box, Send and the X-card lay
+   under the tab bar, and at 360 by 740 the chronicle was 0 px tall, since the
+   floor above stops under 560 px. The tab bar, the Ask dock, the header and
+   the strips over the box stand down; the round and the modes stay over the
+   box, the Hand goes down to its name, and the chronicle has the room.
+   Direct adds a row of its own, and nothing less makes room for it. */
+@media (max-width: 639px), (max-width: 63.98rem) and (max-height: 500px) {
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) :is(.cine-bottombar, .session-controls, [data-ask-dock]) { display: none; }
+  .theme-table.cine-stage:has(.session-desk[data-keyboard] .hand) :is(.cine-header, .session-compose-support) { display: none; }
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-transcript > div { padding-bottom: 0.5rem; }
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-transcript > div > :nth-last-child(2) { margin-bottom: 0; }
+  .session-desk[data-keyboard]:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { max-height: 1.25rem; }
+}
+/* With no fight there is room for the title and the strips over the box until
+   the keyboard leaves 500 px or less. */
+@media (max-width: 63.98rem) and (max-height: 500px) {
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .cine-header,
+  .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-compose-support { display: none; }
+}
+/* Where the Hand at its name is not enough (a 360 by 640 phone with an offer
+   over the box, or any phone with large text), the box still never goes under
+   the tab bar, where Send and the X-card could not be pressed: the round and
+   the other notices over the Hand scroll in what is left. The desk keeps room
+   for the modes and the box, and a column too short even for that scrolls. */
+@media (max-width: 639px) {
+  .cine-chat:has(.session-desk .hand) { overflow-x: hidden; overflow-y: auto; }
+  .session-desk:has(.hand) { min-height: 9.75rem; }
+  .session-desk:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { flex-shrink: 1000; }
+  .session-desk:has(.hand) > div > .session-compose-notices:not(:empty) { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  /* With large text the modes scroll sideways on one line: their second row
+     was the box's. The chronicle's floor is about two of its larger lines. */
+  html[data-text-size="large"] .session-desk:has(.hand) [data-tour="composer-modes"] { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  html[data-text-size="large"] .session-desk:has(.hand) [data-tour="composer-modes"] > * { flex-shrink: 0; }
+  /* The Hand's heading: its name and its buttons on one line, the pips on the
+     next. In one run the last button fell to a third line of its own, which
+     pushed the cards under the tab bar on a 360 by 640 phone. */
+  .hand-head { column-gap: 0.25rem; }
+  .hand-head::after { content: ""; order: 2; flex-basis: 100%; }
+  .hand-head > .hand-head-side { display: contents; }
+  .hand-head-side > * { order: 1; margin-block: -0.625rem; }
+  .hand-head-side > :first-child:not(.hand-pip), .hand-head-side > .hand-pip + :not(.hand-pip) { margin-left: auto; }
+  .hand-head-side > .hand-pip { order: 3; margin-block: 0; }
+}
+/* On a short phone the round and its buttons share a line, the order cut
+   short: a row of their own hid End turn under the Hand's name. */
+@media (max-width: 480px) and (max-height: 719px) {
+  html:not([data-text-size="large"]) .cine-chat:has(.hand) .session-banner[data-tone="blood"]:not(.test-fight-banner) { flex-wrap: nowrap; }
+  html:not([data-text-size="large"]) .cine-chat:has(.hand) .session-banner[data-tone="blood"]:not(.test-fight-banner) .session-banner-actions { flex-wrap: nowrap; width: auto; }
 }
 @keyframes hand-rail-in {
   from { opacity: 0; transform: translateX(28px); }

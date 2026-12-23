@@ -64,6 +64,10 @@ export type Capabilities = {
 // only ever says this server's code has the thing.
 export const SERVER_FEATURES = {
   appearanceThemes: true,
+  // The story in each player's language (src/lib/dm/story-translation.ts):
+  // POST /messages/[id]/translate and the `storyTranslation` setting. An
+  // older host has neither, so "Translate" and the host's switch hide there.
+  storyTranslation: true,
   // The sanctuary (src/app/sanctuary, /api/sanctuary): the creatures a
   // player's characters gathered, kept across campaigns. An older host has
   // no such page, so the home menu, the account menu and the friends list
@@ -75,6 +79,10 @@ export const SERVER_FEATURES = {
   codex: true,
   // Themes players make in a workshop (src/lib/db/custom-themes.ts).
   customThemes: true,
+  // Extra feats (issue 1542): `gifts` on PATCH /sheets/[id], which an older
+  // host drops unread, and /api/characters/[id]/feats, which it answers with a
+  // 404. There the lead's editor writes bare feat names as it always did.
+  extraFeats: true,
   // Several realms in one campaign (issue 1352): /api/campaigns/[id]/realms,
   // `?realm=` and `realmId` on /overworld, and the realm fields of its
   // answer. An older host has one region map, so the realm switcher and the
@@ -275,6 +283,11 @@ export const SERVER_FEATURES = {
   // heal's `petName` (the console's "Their pet"): the pet is healed. An
   // older host strips it unread and heals the owner, so it stays hidden there.
   petHealing: true,
+  // use_spell_slot's `onNpc` (the console's "Cast on someone with no
+  // sheet"): a healing spell or a buff lands on a villager or a stray dog.
+  // An older host strips it unread and answers that the spell needs another
+  // tool, so it stays hidden there.
+  castOnNpc: true,
   // take_action's `petName` (the console's "Their familiar helps"): the
   // familiar takes the Help action. An older host strips it unread and the
   // character helps with their own action, so it stays hidden there.
@@ -585,6 +598,11 @@ export const SERVER_FEATURES = {
   // brush at all, and a map's drop depth it drops unread, so neither is
   // drawn there.
   chasmTerrain: true,
+  // The pit, and a map's moving parts (src/lib/battlemap/moving-parts.ts):
+  // the maps route's and the map studio's `movingParts`, its `part` deeds and
+  // POST /api/campaigns/[id]/battle-map/part. An older host refuses the brush
+  // and the deeds and drops the list unread, so none of it is drawn there.
+  movingParts: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions
@@ -724,6 +742,34 @@ export const SERVER_FEATURES = {
   // the pick, and faction_note's place fields in the console. An older host
   // reads none of them, so the "Who did it" picks stay hidden there.
   placeCredit: true,
+  // A god's favour, rank and gifts are sent to its worshipper's own player
+  // and the GM alone, and `faithful` on /factions names who worships whom.
+  // An older host shows them to the whole table, so the line that says only
+  // you see this stays off there.
+  privateFavour: true,
+  // A faction or god the party has not heard of yet (src/lib/dm/
+  // factions-heard.ts): `hidden` on the faction routes. An older host drops
+  // the field and shows every row to every player, so the mark is not
+  // offered there.
+  hiddenFactions: true,
+  // A lore entry about a god made the god itself (world/entities/[ref]/god,
+  // src/lib/db/lore-god.ts). An older host has no such route, so the button
+  // is not shown there.
+  godFromLore: true,
+  // Take out of the fight and its Undo (/encounter/take-out,
+  // src/lib/dm/fight-removal.ts), with the creatures that can be put back in
+  // the fight's `takenOut`. An older host has no such route, so its entries
+  // in the tracker and on the tokens are left out there.
+  takeOutOfFight: true,
+  // A "Something hidden" Storyboard card that uses a WorldForge secret
+  // (src/lib/db/card-secrets.ts): `secrets` in the board's inventory and
+  // `secretId` in a card's links. An older host sends no secrets and drops
+  // the link, so the card's editor leaves the pick out there.
+  cardSecrets: true,
+  // The forge's interview (src/lib/worldforge/interview.ts): the `interview`
+  // and `forge_interview` tools of /world/ai. An older host answers them
+  // with a 400, so the forge shows only its notes box there.
+  forgeInterview: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

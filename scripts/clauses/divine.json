@@ -1252,7 +1252,7 @@
    {
     "c": "you or one creature of your choice within 60 feet",
     "is": "held",
-    "by": "src/lib/dm/authored-hooks.ts death_heal (the most hurt fielded creature within 60 feet of the cleric, one of them)",
+    "by": "src/lib/dm/foe-falls.ts death_heal (the most hurt fielded creature within 60 feet of the cleric, one of them)",
     "probe": "scripts/test-enforce-sweep-clauses-divine-cleric-b.mjs :: ro::cleric::Keeper of Souls#choice"
    },
    {

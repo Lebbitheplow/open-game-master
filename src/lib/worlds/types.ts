@@ -40,6 +40,15 @@ import { PACK_REALMS_MAX, packClimateSchema, packRealmSchema } from "@/lib/world
 // client-safe, so the editor that writes a pack can measure against it.
 export const MAX_MANIFEST_BYTES = 16 * 1024 * 1024;
 
+// The one-shots a creature of the pack is heard by, as cue ids. Held to their
+// shape alone here: the character builder and the campaign page load this
+// module, and checking the ids would hand both the whole sound catalog. The
+// ones this server knows are kept where they are read (bestiary/index.ts), so
+// a pack from a newer host still plays with one of its sounds unknown.
+const sting = z.string().trim().regex(/^[a-z][a-z0-9_]{0,39}$/).optional().catch(undefined);
+export const monsterSoundsSchema = z.object({ appearance: sting, threat: sting, movement: sting });
+export type MonsterSounds = z.infer<typeof monsterSoundsSchema>;
+
 // A reskin of something addressed by id (races, classes, backgrounds). The id
 // is canonical and never rewritten; only `name` changes what is displayed.
 const idReskin = z.object({
@@ -124,6 +133,7 @@ export const worldPackSchema = z.object({
         // type at overlay time when this is left empty.
         type: z.string().max(20).default(""),
         blurb: z.string().max(200).default(""),
+        sounds: monsterSoundsSchema.optional(),
       }),
     )
     .default([]),

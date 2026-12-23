@@ -279,8 +279,8 @@
    {
     "c": "On a critical hit or when you drop a creature to 0 hit points with a melee weapon, you can make one melee weapon attack as a bonus action.",
     "is": "held",
-    "by": "the bonus attack on a crit or a kill",
-    "probe": "scripts/test-enforce-feat-combat.mjs: a melee critical hit opens Great Weapon Master's bonus-action attack; without one it is refused"
+    "by": "the bonus attack on a crit or a creature reduced to 0 hit points, dead or not (src/lib/dm/knockout.ts reducedToZero)",
+    "probe": "scripts/test-enforce-reduced-to-zero.mjs: Great Weapon Master: a noncritical knockout opens the bonus attack, and it lands on another creature"
    },
    {
     "c": "Before attacking with a heavy weapon you are proficient with, you can take a -5 penalty to the attack roll in exchange for +10 damage on a hit.",

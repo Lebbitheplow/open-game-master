@@ -52,7 +52,10 @@ export function replyJson(raw: string): Raw | null {
 
 // ---- forge ----
 
-export function forgeMessages(text: string, types: WorldType[], known: string[], hint: string) {
+// `interview`: the text is a talk between the forge's interviewer and the
+// game master (interview.ts), not notes. Only the answers are the world: a
+// possibility a question raised and no answer took up was never decided.
+export function forgeMessages(text: string, types: WorldType[], known: string[], hint: string, interview = false) {
   return [
     {
       role: "system" as const,
@@ -65,14 +68,19 @@ export function forgeMessages(text: string, types: WorldType[], known: string[],
         '"hiddenTruth" only for what the notes say is secret, false or unknown to the world; otherwise "".',
         '"from" and "to" are names from your entities or from the names the world already has.',
         "List each thing once. Do not invent things the notes do not mention.",
-      ].join("\n"),
+        interview
+          ? "These notes are an interview with the game master. Only what the game master answers is the world: something a question suggested is in the world only when an answer takes it up."
+          : "",
+      ]
+        .filter(Boolean)
+        .join("\n"),
     },
     {
       role: "user" as const,
       content: [
         known.length ? `The world already has: ${known.slice(0, 200).join(", ")}.` : "",
         hint ? `The game master asks: ${hint}` : "",
-        "The notes:",
+        interview ? "The interview:" : "The notes:",
         text,
       ]
         .filter(Boolean)

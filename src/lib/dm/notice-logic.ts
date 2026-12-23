@@ -99,6 +99,21 @@ export function englishPlaceKind(text: string): PlaceKind | null {
   return null;
 }
 
+// The place off the board, as its scene, its prepared map and (at an English
+// table) its words settle it. No location recorded: the party is taken to be
+// under the sky. Null where nothing settles it.
+export type PlaceRead = { scene: string | null; outdoors?: boolean | null; name?: string; description?: string };
+
+export function placeKindOf(place: PlaceRead | null | undefined, language?: TableLanguage): PlaceKind | null {
+  if (!place || place.outdoors === true) {
+    return "outdoors";
+  }
+  // A bed that is no scene (a sound picked for the place, "wind", "night")
+  // has no row, and settles nothing.
+  const words = language === "english" ? (englishPlaceKind(place.name ?? "") ?? englishPlaceKind(place.description ?? "")) : null;
+  return (place.scene ? PLACE_KIND_OF_SCENE[place.scene] : null) ?? words ?? (place.outdoors === false ? "indoors" : null);
+}
+
 // The light off the board. A light the DM names wins; then the place: an
 // unlit underground place is dark, a building is lit, the open sky follows
 // the hour and the season's sun (sun-logic.ts). With no location recorded the party is taken to be under the
@@ -108,23 +123,13 @@ export function englishPlaceKind(text: string): PlaceKind | null {
 export function offBoardLight(input: {
   sky: SkyMoment;
   named?: Light | null;
-  place?: { scene: string | null; outdoors?: boolean | null; name?: string; description?: string } | null;
+  place?: PlaceRead | null;
   language?: TableLanguage;
 }): Light | null {
   if (input.named) {
     return input.named;
   }
-  if (!input.place) {
-    return sunLight(input.sky);
-  }
-  if (input.place.outdoors === true) {
-    return sunLight(input.sky);
-  }
-  // A bed that is no scene (a sound picked for the place, "wind", "night")
-  // has no row, and settles nothing.
-  const words =
-    input.language === "english" ? (englishPlaceKind(input.place.name ?? "") ?? englishPlaceKind(input.place.description ?? "")) : null;
-  const kind = (input.place.scene ? PLACE_KIND_OF_SCENE[input.place.scene] : null) ?? words ?? (input.place.outdoors === false ? "indoors" : null);
+  const kind = placeKindOf(input.place, input.language);
   if (kind === "underground") {
     return "dark";
   }

@@ -30,6 +30,8 @@
 import { englishEndsTurn } from "@/lib/dm/claims-logic";
 import { containsPhrase, phraseOffsets, textKey } from "@/lib/language/text-logic";
 import { asksForCheck } from "@/lib/dm/asked-check-logic";
+import { withoutRefused } from "@/lib/dm/turned-down-logic";
+import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 
 export type WordLine = {
   content: string;
@@ -478,17 +480,17 @@ const TURNED_DOWN =
   /\b(?:don['’]?t|do not|doesn['’]?t|does not|didn['’]?t|won['’]?t|will not|wouldn['’]?t|would not|can['’]?t|cannot|not|never|no|without|instead of|rather than)\b(?:\s+(?!(?:i|you|he|she|it|we|they|when|whenever|if|unless|until|because|let|lets|that|and|but|then|so|instead|while)\b)[\p{L}\p{N}'’-]+)*/giu;
 
 // What of a player's lines can declare a thing by naming it: the lines that
-// do more than ask or listen, in any language, and at an English table
-// without what a "not" turns down. Audit 2026-12-06 (B2): the words naming a
+// do more than ask or listen, without what a "not" turns down, in the table's
+// language (turned-down-logic.ts for every one but English). Audit 2026-12-06 (B2): the words naming a
 // spell or a carried thing counted as asking for it, so "Would Detect Magic
 // show anything in here?" and "I don't want to waste Detect Magic here" had
 // the server cast it once the narrator told it cast, "What does this healing
 // potion do?" drank the potion, and a Say line offering a dagger gave it
 // away.
-export function declaringWords(lines: readonly string[], english: boolean): string {
+export function declaringWords(lines: readonly string[], language: TableLanguage): string {
   return lines
-    .filter((line) => !onlyAsksOrListens(line, english))
-    .map((line) => (english ? line.replace(TURNED_DOWN, " ") : line))
+    .filter((line) => !onlyAsksOrListens(line, language === "english"))
+    .map((line) => (language === "english" ? line.replace(TURNED_DOWN, " ") : withoutRefused(line, language)))
     .join("\n");
 }
 

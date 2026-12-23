@@ -79,6 +79,7 @@ if (base) {
       ODM_ENV_FILE: noEnvFile(path.join(outDir, "world.sqlite")),
       // The seed's fights, as the server's (lib.mjs startServer).
       ENEMY_HIT_POINTS: "average",
+      ENEMY_MORALE: "steady",
     },
   });
   if (seeded.status !== 0) {

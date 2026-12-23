@@ -411,6 +411,7 @@ export function enemyMoveTraits(width: number, tokens: BattleToken[], mover: Bat
   return zoneStepsFor({
     swims: swimsFrom(speed),
     climbs: climbsFrom(speed),
+    ...(mover.movement === "fly" ? { flies: true } : {}),
     passable: passableTiles({ width, tokens, mover, footprintOf, sizeOf, sideOf: tokenSides(getEncounter(encounterId)) }),
     squeeze: footprintOf(mover) > 1,
   }, encounterId, "enemy", walker?.id ?? mover.refId);

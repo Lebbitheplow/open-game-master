@@ -2,7 +2,7 @@
 
 import { HeroRoutes } from "@/app/campaigns/[campaignId]/HeroRoutes";
 import { CharacterViewLink } from "@/app/campaigns/[campaignId]/CharacterViewLink";
-import { Check, Loader2, Pencil, Play, Trash2, UserRound } from "lucide-react";
+import { Check, Loader2, Pencil, Play, Trash2, UserRound, Wrench } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { useT } from "@/lib/locale";
@@ -18,11 +18,16 @@ function CharacterActions({
   sheet,
   busy,
   onRemove,
+  onAdjust,
 }: {
   campaignId: string;
   sheet: CharacterSheet;
   busy: boolean;
   onRemove: () => void;
+  // The one player of a table they run themselves: the sheet's corrections
+  // and an extra feat (issue 1542). With others at the table it is on the
+  // party list, for every hero.
+  onAdjust?: (sheetId: string) => void;
 }) {
   const t = useT();
   // Edit and Switch sit together; Remove stands apart at the far end, so
@@ -36,6 +41,16 @@ function CharacterActions({
       <CharacterViewLink campaignId={campaignId} mode="replace" className={cn(ui.btnSmall, "min-h-11")}>
         <UserRound className="size-3" /> {t("Switch")}
       </CharacterViewLink>
+      {onAdjust ? (
+        <button
+          type="button"
+          onClick={() => onAdjust(sheet.id)}
+          title={t("Change {name}'s scores, items, spells and feats, or give an extra feat", { name: sheet.name })}
+          className={cn(ui.btnSmall, "min-h-11")}
+        >
+          <Wrench className="size-3" /> {t("Adjust")}
+        </button>
+      ) : null}
       <button
         type="button"
         onClick={onRemove}
@@ -112,6 +127,7 @@ export function LobbyActions({
   onStart,
   onBeginSolo,
   onRemoveCharacter,
+  onAdjust,
   onDelete,
 }: {
   // What happens next for this viewer (src/lib/dm/lobby-next.ts).
@@ -131,6 +147,7 @@ export function LobbyActions({
   onStart: () => void;
   onBeginSolo: () => void;
   onRemoveCharacter: () => void;
+  onAdjust?: (sheetId: string) => void;
   onDelete: () => void;
 }) {
   const t = useT();
@@ -173,6 +190,7 @@ export function LobbyActions({
               sheet={mySheet}
               busy={busy}
               onRemove={onRemoveCharacter}
+              onAdjust={onAdjust}
             />
             {(campaign.gameSettings?.multiCharacter ?? "off") !== "off" ? (
               <CharacterViewLink campaignId={campaign.id} className="block text-center text-xs text-amber-300/80 hover:text-amber-200">

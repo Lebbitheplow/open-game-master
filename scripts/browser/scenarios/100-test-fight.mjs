@@ -156,7 +156,11 @@ export default {
         check(up?.kind === "pc", `a hero is up (${JSON.stringify(up)})`);
         await eventually(() => yours.isVisible(), { timeoutMs: 30_000, label: `the party's hand on ${up.name}'s turn` });
         check(!(await theirs.count()), "the monsters' hand is put away on a hero's turn");
-        check(await yours.getByRole("button", { name: /^End turn,/ }).count(), "the hero's End turn card is dealt");
+        // Once on screen: the board's button beside the Hand, or the card where
+        // no board is.
+        const boardEnds = await page.locator(`${root}.board-endturn`).locator("visible=true").count();
+        const cardEnds = await yours.getByRole("button", { name: /^End turn,/ }).count();
+        check(boardEnds + cardEnds === 1, `End turn is offered once (board ${boardEnds}, card ${cardEnds})`);
         if (!sawYours) await t.shot("person-hero-turn");
         sawYours = true;
         if (sawTheirs) break;

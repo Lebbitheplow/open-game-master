@@ -74,7 +74,7 @@ export function applyInitiativeRefills(campaign: Campaign, sheetId: string): str
 // Dark One's Blessing (Fiend warlock 1): reducing a hostile creature to 0
 // hit points gives the warlock temporary hit points equal to their Charisma
 // modifier plus their warlock level (minimum 1). Temporary hit points never
-// stack; the larger stands. The attack and spell paths call this on a kill.
+// stack; the larger stands. Asked as a creature falls (foe-falls.ts).
 export function darkOnesBlessing(campaign: Campaign, sheetId: string): string | null {
   const sheet = getSheetById(sheetId);
   if (!sheet || sheet.deathSaves?.dead || !holdsFeature(sheet, "dark one's blessing")) {
@@ -88,7 +88,7 @@ export function darkOnesBlessing(campaign: Campaign, sheetId: string): string | 
     return null;
   }
   patchSheet(sheet.id, { tempHp: amount });
-  audit(campaign, "", sheet, { tempHp: amount, by: "Dark One's Blessing" }, "a kill", { tempHp: amount });
+  audit(campaign, "", sheet, { tempHp: amount, by: "Dark One's Blessing" }, "a creature reduced to 0 hit points", { tempHp: amount });
   publishSheet(campaign, sheet.id);
   return `Dark One's Blessing: ${sheet.name} gains ${amount} temporary hit points.`;
 }

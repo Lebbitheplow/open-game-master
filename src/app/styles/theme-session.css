@@ -71,6 +71,12 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .session-controls {
   flex-wrap: wrap;
 }
 html[data-theme-ornaments="true"][data-theme] .theme-table .cine-ribbon-slot { order: 3; }
+/* With large text a second row came out of a laptop's board, so there the
+   title is cut short instead. */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  html[data-theme-ornaments="true"][data-theme][data-text-size="large"] .theme-table header.cine-header { flex-wrap: nowrap; }
+  html[data-theme-ornaments="true"][data-theme][data-text-size="large"] .theme-table .session-heading { min-width: 0; flex-basis: 0; }
+}
 @media (max-width: 1439px) {
   /* At laptop width the duplicate initiative ribbon made a third header row
      and took the board's space. The board and turn banner retain the order. */
@@ -88,7 +94,8 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .cine-header .session
 }
 html[data-theme-ornaments="true"][data-theme] .theme-table .cine-header .session-hbtn {
   background: var(--material-inset);
-  border: 1px solid var(--material-edge);
+  /* Quiet like the keys (theme-materials.css); lit and pointed at, metal. */
+  border: 1px solid color-mix(in srgb, var(--material-edge) 42%, var(--color-stone-700));
   border-radius: var(--material-fitting-radius);
   color: var(--material-metal);
   box-shadow: inset 0 1px 0 #dce5cf30, 0 2px 5px #0003;
@@ -102,8 +109,10 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .cine-header .session
     border-radius: var(--material-fitting-wide-radius, 9999px);
   }
 }
+html[data-theme-ornaments="true"][data-theme] .theme-table .cine-header .session-hbtn:hover { border-color: var(--color-amber-400); }
 html[data-theme-ornaments="true"][data-theme] .theme-table .cine-header .session-hbtn-lit {
   background: var(--appearance-wash);
+  border-color: var(--material-edge);
   box-shadow: inset 0 2px 5px #0004;
 }
 html[data-theme-ornaments="true"][data-theme] .theme-table :is(.cine-chat, .cine-panel) {
@@ -170,7 +179,7 @@ html[data-theme-ornaments="true"][data-theme] .theme-table .session-well:focus-w
   box-shadow: 0 0 0 2px var(--appearance-rule), inset 0 2px 8px #0003;
 }
 html[data-theme-ornaments="true"][data-theme] .theme-table .cine-desk .session-mode {
-  border: 1px solid var(--material-edge);
+  border: 1px solid color-mix(in srgb, var(--material-edge) 42%, var(--color-stone-700));
   border-radius: var(--material-control-radius);
   background: var(--material-paper);
   color: var(--color-stone-200);

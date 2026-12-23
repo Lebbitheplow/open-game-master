@@ -62,6 +62,7 @@ const VALUE_WORDS: Record<string, string> = {
   color: "colour",
   source: "origin",
   dmOnly: "setting for whether only the GM sees it",
+  god: "setting for whether characters can worship it",
 };
 // What a value is called in a report. A type field by its name when known.
 export const valueWords = (key: string, fieldName?: (id: string) => string | undefined) =>

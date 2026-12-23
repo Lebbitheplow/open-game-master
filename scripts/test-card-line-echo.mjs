@@ -80,6 +80,7 @@ const { recapParagraphs, clipRecap } = await import("../src/lib/recap.ts");
 const { intentCorrection } = await import("../src/lib/dm/intent-logic.ts");
 const { unpaidCastPrompt } = await import("../src/lib/dm/slotless-cast-logic.ts");
 const { REPEATED_NARRATION_PROMPT, closingVarietyNote } = await import("../src/lib/dm/narration-tidy-logic.ts");
+const { declaredAgainNote } = await import("../src/lib/dm/declared-again-logic.ts");
 const { RENARRATE_DIRECTIVE } = await import("../src/lib/dm/renarrate-logic.ts");
 const { buildPinnedMemoriesBlock } = await import("../src/lib/dm/pin-logic.ts");
 const { ADVENTURE_BEGINS_NOTE, OPENING_SCENE_CUE } = await import("../src/lib/campaign-types.ts");
@@ -132,6 +133,7 @@ const SERVER_LINES = [
   REPEATED_NARRATION_PROMPT,
   RENARRATE_DIRECTIVE,
   closingVarietyNote("What do you do?"),
+  declaredAgainNote([{ name: "Kara", line: "I walk down the corridor" }]),
   buildPinnedMemoriesBlock([{ text: "The ferryman owes Kara a favour." }]).split("\n")[0],
   "[System] Tools are closed for this turn: nothing you call now will run. Narrate the moment to the table in prose, from what has already resolved, and do not describe the outcome of anything that did not.",
   intentCorrection(swing, HERO, "Kara"),

@@ -67,6 +67,7 @@ export function Select<T extends string>({
   // press, and keys work as before.
   const [open, setOpen] = useState(false);
   const pointer = useRef("mouse");
+  const trigger = useRef<HTMLButtonElement>(null);
   return (
     <DropdownMenu.Root open={open} onOpenChange={setOpen}>
       <DropdownMenu.Trigger
@@ -81,7 +82,7 @@ export function Select<T extends string>({
           pointer.current = "mouse";
         }}
       >
-        <button type="button" aria-label={label} disabled={disabled} className={cn("kit-select", size === "sm" && "kit-select-sm", className)}>
+        <button ref={trigger} type="button" aria-label={label} disabled={disabled} className={cn("kit-select", size === "sm" && "kit-select-sm", className)}>
           {chosen?.icon ? <GameIcon icon={chosen.icon} size={size === "sm" ? "size-4" : "size-5"} /> : chosen?.leading ?? null}
           <span className={cn("min-w-0 grow truncate text-left", !chosen && "text-stone-500")}>{chosen ? chosen.label : placeholder}</span>
           <ChevronDown className="kit-select-chevron size-3.5 shrink-0" aria-hidden="true" />
@@ -98,10 +99,12 @@ export function Select<T extends string>({
           // it has already gone on: the list stays for its closing frames, and
           // a field focused in that gap (the next one tapped, or reached by a
           // quick hand) lost its focus, and the keys typed into it, to this
-          // trigger.
+          // trigger. A focus on something around the trigger went nowhere: a
+          // dialog takes it to itself as the list closes over it, and a
+          // keyboard was left at the top of the dialog after every choice.
           onCloseAutoFocus={(event) => {
             const now = document.activeElement;
-            if (now instanceof HTMLElement && now !== document.body && now.isConnected && !now.closest('[role="menu"]')) event.preventDefault();
+            if (now instanceof HTMLElement && !now.contains(trigger.current) && now.isConnected && !now.closest('[role="menu"]')) event.preventDefault();
           }}
         >
           <DropdownMenu.RadioGroup value={value} onValueChange={(next) => onChange(next as T)}>

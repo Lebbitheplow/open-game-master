@@ -162,10 +162,10 @@ await test("a batched foreground call shares one budget across its batches", asy
   });
   configureEmbedTimeouts({ foregroundMs: 100 });
   try {
-    const started = Date.now();
     await assert.rejects(embed(Array.from({ length: 3 * EMBED_BATCH }, (_, index) => `piece ${index}`)), EmbedTimeout);
-    assert.ok(Date.now() - started < 180, "gave up at the call's budget, not a budget per batch");
-    assert.deepEqual(sizes, [EMBED_BATCH, EMBED_BATCH], "the batch past the budget was never started");
+    // Counted, not timed: a budget per batch would have run all three, and a
+    // clock read here failed on a slow Windows runner.
+    assert.deepEqual(sizes, [EMBED_BATCH, EMBED_BATCH], "gave up at the call's budget: the batch past it was never started");
   } finally {
     configureEmbedTimeouts({ foregroundMs: 20_000 });
     globalThis.__odmEmbedderPromise = stub();

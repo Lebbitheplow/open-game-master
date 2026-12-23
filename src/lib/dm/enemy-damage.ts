@@ -1,5 +1,6 @@
 import { noteMarkFell } from "@/lib/dm/attack-marks";
 import { feedItemGrowth } from "@/lib/dm/item-growth";
+import { foeFell } from "@/lib/dm/foe-falls";
 import { settleDroppedOnFightEnd } from "@/lib/db/dropped-items";
 import { gatherFallenGear } from "@/lib/dm/fallen-gear";
 import { layFlamesOnDeath } from "@/lib/dm/cauterizing-flames";
@@ -63,7 +64,7 @@ import { applySheetFoeDamage, type SheetFoeBlow } from "@/lib/dm/sheet-foe-damag
 import { fallenFoeSheetsXp } from "@/lib/dm/sheet-foe";
 import { wordedDmRoll } from "@/lib/dm/roll-card";
 import { getClock } from "@/lib/db/clock";
-import { outcomeShare, wakeHoursOf } from "@/lib/dm/foe-carry-logic";
+import { paidShare, wakeHoursOf } from "@/lib/dm/foe-carry-logic";
 import { releaseHeldSteps } from "@/lib/dm/romance-held";
 import { finishCastingsAtFightEnd } from "@/lib/dm/long-casting";
 import { freeFromCorpse, noteBlowFromInside, swallowFightEnd } from "@/lib/dm/swallow";
@@ -71,7 +72,10 @@ import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
+import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
+import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
+import { moraleAfterBlow } from "@/lib/dm/morale";
 
 // The single server-side path for damage landing on an enemy. Used by the
 // damage_enemy tool AND by damage rolls carrying targetEnemyId, which the
@@ -108,8 +112,16 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
 // The refusal of an enemy ref resolveEnemyRef found nothing for, listing the
 // enemies still standing in the fight.
 export function unknownEnemyRef(encounterId: string, field: string, ref: string | undefined, tail = ""): ToolError {
+  // Somebody of the story who is not in the fight is told apart from a
+  // wrong id (cast-foes.ts).
+  const encounter = getEncounter(encounterId);
+  const outsider = encounter ? outsiderRefusal(encounter.campaignId, encounter, ref, tail) : null;
+  if (outsider) {
+    return outsider;
+  }
   const living = listEnemies(encounterId).filter((enemy) => enemy.status === "alive");
-  return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), tail);
+  const words = [encounter ? takenOutLine(encounter, ref) : null, tail].filter(Boolean).join(" ");
+  return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), words);
 }
 
 // The one line that says a fight is over, and names who is still dying
@@ -187,16 +199,19 @@ export function finishEncounter(
   // What the fight was worth: every enemy row (a creature the party turned
   // with a Dominate spell was overcome all the same), and every character
   // who fell fighting on the foes' side (sheet-foe.ts).
-  const totalXp = enemies.reduce((sum, enemy) => sum + enemy.xp, 0) + fallenFoeSheetsXp(campaign.id, encounter);
+  // Those the party beat pay in full, those who got away or made terms half
+  // (foe-carry-logic.ts paidShare).
+  const worth =
+    enemies.reduce((sum, enemy) => sum + enemy.xp * paidShare(outcome, enemy.status === "dead" || isKnockedOut(enemy)), 0) +
+    fallenFoeSheetsXp(campaign.id, encounter) * paidShare(outcome, true);
   // A foe come back from an earlier fight carries only the XP that fight
   // left unpaid (foe-carry-logic.ts owedXp), so its row's xp is already net.
-  const share = outcomeShare(outcome);
   // The dead take no share: what the fight was worth is split among those
   // who lived through it. Only the party's side earns it: a character who
   // fought against the party has no share in beating itself.
   // Nor does a character who never came (issue 740).
   const earners = atTheFight(encounter, sheets).filter((sheet) => !(getSheetById(sheet.id) ?? sheet).deathSaves?.dead && sheetSide(encounter, sheet.id) === "party");
-  const xpEach = earners.length ? Math.floor((totalXp * share) / earners.length) : 0;
+  const xpEach = earners.length ? Math.floor(worth / earners.length) : 0;
   let xpResult: Record<string, unknown> = {};
   if (xpEach > 0) {
     xpResult = applyDmMutation(
@@ -232,8 +247,14 @@ export function finishEncounter(
   const allies = new Set(partyNpcRows(encounter, listEnemies(encounter.id)).map((row) => row.id));
   const spared = listEnemies(encounter.id).filter((enemy) => isKnockedOut(enemy) && !allies.has(enemy.id));
 
+  // Won, with somebody hostile here who was never in it: the storyteller
+  // hears it as the fight ends, not after it has brought the fallen back
+  // (issue 1567).
+  const neverFought = partyPrevailed(outcome) ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
+
   return {
     encounterOver: true,
+    ...(neverFought ? { stillStanding: neverFought } : {}),
     ...(deathSaves.length ? { deathSaves } : {}),
     ...(stillDying.length
       ? {
@@ -391,6 +412,10 @@ export function applySheetFoeBlow(
   if (vows.length) {
     landed.vowEnded = vows;
   }
+  const fell = foeFell(campaign, encounter, view, landed);
+  if (fell.length) {
+    landed.subclassFeatures = fell;
+  }
   if ((landed.down || landed.dead) && !holdVictory) {
     Object.assign(landed, autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
   }
@@ -420,6 +445,9 @@ export function applyEnemyDamage(
     // has no DM turn, so the end and its XP wait for the next one (ODM's
     // rule, test-enforce-movement).
     holdVictory?: boolean;
+    // One of several creatures the same area or split strikes: the caller
+    // tests the side's nerve once, when all of it has landed (morale.ts).
+    holdMorale?: boolean;
     // A critical hit, which Undead Fortitude cannot save against.
     crit?: boolean;
     // Radiant damage riding a blow of several types (a sword's slashing and
@@ -728,6 +756,12 @@ export function applyEnemyDamage(
   if (spellEffects.length) {
     base.spellEffects = spellEffects;
   }
+  // What its fall sets off for the party, while its token still says where it
+  // stood and before the fight's end is settled (foe-falls.ts).
+  const fell = math.dropped ? foeFell(campaign, encounter, enemy, { dead: !knockout && !regenerating, down: regenerating, knockedOut: knockout }) : [];
+  if (fell.length) {
+    base.subclassFeatures = fell;
+  }
   // Down but on the board: a rider lies beside its mount, a mount under its
   // rider's feet (issue 1055, enemy-riders.ts). The rider of a mount that
   // went down lands on its feet with its reaction, or falls prone
@@ -775,6 +809,15 @@ export function applyEnemyDamage(
       publishBattleMapUpdate(campaign.id);
     }
     Object.assign(base, options?.holdVictory ? {} : autoEndOnVictory(campaign, turn, encounter, sheets, sheetsById));
+  }
+  // The blow may test the nerve of those still standing (issue 1501,
+  // morale.ts): the leader down, half the side down, or the last one badly
+  // hurt. Last of all, so its saves are rolled after every die the blow
+  // itself throws, and not for a fight the blow has ended.
+  const morale = base.encounterOver || options?.holdMorale ? null : moraleAfterBlow(campaign, turn, encounter, [enemy]);
+  if (morale) {
+    base.morale = morale;
+    publishEncounter(campaign.id);
   }
   return base;
 }

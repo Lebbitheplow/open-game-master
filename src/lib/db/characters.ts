@@ -7,6 +7,9 @@ import { heroDoorOpen } from "@/lib/characters/fallen-logic";
 import { adaptSheetToLevel } from "@/lib/characters/adapt";
 import { multiclassEntryProblem } from "@/lib/srd/sheet-legality";
 import { admitSheet } from "@/lib/characters/admit";
+import { extraFeatContextFor, seatExtraFeats } from "@/lib/characters/extra-feats";
+import { appliedExtras, findExtra, giveExtraFeat, homeExtras } from "@/lib/srd/extra-feats";
+import { tableAuthors } from "@/lib/db/homebrew";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
 import { XP_THRESHOLDS, levelForXp } from "@/lib/srd";
 import { subclassExtrasFor } from "@/lib/db/subclass-extras";
@@ -17,7 +20,7 @@ import { repairedWeight } from "@/lib/content/item-weights";
 import { dedupeName } from "@/lib/workshop/import";
 import { normalizeCampaignKind, type CampaignKind } from "@/lib/workshop/kind";
 import type { CampaignStatus } from "@/lib/campaign-types";
-import { keyedFeatChoices, type CharacterSheet, type CreateSheetInput, type SheetAttachment } from "@/lib/schemas/sheet";
+import { keyedFeatChoices, type CharacterSheet, type CreateSheetInput, type ExtraFeat, type SheetAttachment } from "@/lib/schemas/sheet";
 import { rowName } from "@/lib/srd/item-row";
 
 // The per-user character library (table library_characters). Campaign play
@@ -175,6 +178,9 @@ export function createCharacter(
   const stored: CreateSheetInput = {
     ...input,
     features: libraryFeatures(input, level, userId),
+    // One that waited at a table, or was left out there, is no feat of this
+    // copy's (a GM's pregen taken into the player's library).
+    ...(input.extraFeats ? { extraFeats: appliedExtras(input) } : {}),
   };
   db.prepare(
     `
@@ -470,6 +476,9 @@ export function admitLibraryCharacter(
   // The classes the seat this character replaces holds: its own edit at a
   // table that turned multiclassing off after it sat down.
   held?: ReadonlyArray<{ id: string }>,
+  // The extra feats on that seat: what whoever runs the story decided about
+  // them there stands (src/lib/characters/extra-feats.ts).
+  decided?: readonly ExtraFeat[],
 ): { ok: true; sheet: CreateSheetInput } | { ok: false; error: string; problems: string[] } {
   // The adaptation itself lives in src/lib/characters/adapt.ts, pure, so a
   // companion coming out of this same library gets exactly the work done to
@@ -498,7 +507,12 @@ export function admitLibraryCharacter(
       problems: admitted.problems,
     };
   }
-  return { ok: true, sheet: admitted.sheet };
+  // The feats it brings beyond what it earned come along, or wait for
+  // whoever runs the story (issue 1542).
+  const sheet = campaign
+    ? seatExtraFeats(admitted.sheet, level, { campaign, authors: tableAuthors(campaign.id), ownerId: character.userId, userId, held: decided })
+    : admitted.sheet;
+  return { ok: true, sheet };
 }
 
 // An ally the DM plays is not a seat a player takes. The companion door
@@ -534,6 +548,15 @@ export function keepsLibraryLevel(sheetLevel: number, libraryLevel: number): boo
   return sheetLevel < libraryLevel;
 }
 
+// The library's own entries with the tables that let each in, as the sheet
+// coming home knows them.
+function withDecisions(own: ExtraFeat[], seated: ExtraFeat[] | undefined): ExtraFeat[] {
+  return own.map((entry) => {
+    const there = findExtra(seated, entry);
+    return there ? { ...entry, allowedAt: there.allowedAt } : entry;
+  });
+}
+
 // Write durable progression (never HP/conditions) from a campaign sheet
 // back to its linked library character.
 //
@@ -561,6 +584,8 @@ export function syncProgressToLibrary(sheetId: string): LibraryCharacter | null 
   if (keepsLibraryLevel(sheet.level, character.level)) {
     const kept: CreateSheetInput = {
       ...character.sheet,
+      // Which tables let its extra feats in comes home; the feats are its own.
+      ...(character.sheet.extraFeats ? { extraFeats: withDecisions(character.sheet.extraFeats, sheet.extraFeats) } : {}),
       equipment: sheet.equipment,
       gold: sheet.gold,
       copper: sheet.copper,
@@ -575,7 +600,7 @@ export function syncProgressToLibrary(sheetId: string): LibraryCharacter | null 
       .run(JSON.stringify(kept), nowIso(), character.id);
     return getCharacter(character.id);
   }
-  const merged: CreateSheetInput = {
+  let merged: CreateSheetInput = {
     ...character.sheet,
     subclass: sheet.subclass,
     // Multiclass progression survives the round-trip (pools rest fresh).
@@ -609,6 +634,8 @@ export function syncProgressToLibrary(sheetId: string): LibraryCharacter | null 
           ),
         }
       : sheet.spellcasting,
+    // The extra feats it has there, and what each added (issue 1542).
+    extraFeats: appliedExtras(sheet).length ? appliedExtras(sheet) : undefined,
     maxHp: sheet.maxHp,
     hitDice: { ...sheet.hitDice, spent: 0 },
     ac: sheet.ac,
@@ -617,6 +644,16 @@ export function syncProgressToLibrary(sheetId: string): LibraryCharacter | null 
     backstory: sheet.backstory,
     ...(sheet.persona ? { persona: sheet.persona } : {}),
   };
+  // One of the hero's own that waited there, or was left out, is still the
+  // hero's at home.
+  const own = homeExtras(character.sheet.extraFeats, sheet, sheet.campaignId);
+  if (own.length) {
+    const context = extraFeatContextFor([character.userId]);
+    for (const entry of own) {
+      const given = giveExtraFeat(merged, sheet.level, entry, context, "lenient");
+      merged = given.ok ? given.sheet : merged;
+    }
+  }
   getDatabase()
     .prepare(
       `

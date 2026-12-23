@@ -165,6 +165,10 @@ export const CATEGORY_LABELS: Record<FactCategory, string> = {
 export const RENDER_CHAR_BUDGET = 2000;
 export const PER_CATEGORY_CAP = 6;
 
+// After a fact only some of the characters know, for the storyteller: it is
+// canon, and not the table's to be told.
+export const CHARACTER_FACT_MARK = " (private: only their player knows this)";
+
 // Renders the fact sheet for GAME STATE: pinned facts always survive, the
 // rest fill per-category slots newest-first until the character budget runs
 // out. DM-only facts come back as a separate block so the prompt can flag
@@ -181,7 +185,7 @@ export function renderFactsForPrompt(facts: FactLike[]): {
   const push = (fact: FactLike) => {
     const line = `- [${CATEGORY_LABELS[fact.category]}] ${
       fact.subject ? `${fact.subject}: ` : ""
-    }${fact.fact}`;
+    }${fact.fact}${Array.isArray(fact.knownBy) ? CHARACTER_FACT_MARK : ""}`;
     if (!fact.pinned) {
       const used = perCategory.get(fact.category) ?? 0;
       if (used >= PER_CATEGORY_CAP || line.length > budget) {

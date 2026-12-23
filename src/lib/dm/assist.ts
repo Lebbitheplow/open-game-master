@@ -1,7 +1,8 @@
 import { withLanguage } from "@/lib/dm/table-language-logic";
 import type { Campaign } from "@/lib/db/campaigns";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
-import { bestiaryFor, resolveMonster, suggestEnemies } from "@/lib/bestiary";
+import { bestiaryFor, reskinFor, resolveMonster, suggestEnemies } from "@/lib/bestiary";
+import type { MonsterSounds } from "@/lib/worlds/types";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { listSheets } from "@/lib/db/sheets";
@@ -210,6 +211,7 @@ export function searchStatblocks(campaign: Campaign, query: string): StatblockMa
 
 export type StatblockResult = {
   name: string;
+  sounds?: MonsterSounds;
   // The catalog's reskin name when the setting renames the base monster.
   reskinName: string | null;
   stats: EnemyStats;
@@ -232,8 +234,12 @@ export function quickStatblock(
       userIds: spellAuthorsFor(campaign),
     });
     if (resolved) {
+      const sounds = campaign.gameSettings.ambienceEnabled
+        ? reskinFor(campaign.gameSettings, resolved.slug)?.sounds
+        : undefined;
       return {
         name: resolved.reskinName ?? resolved.baseName,
+        ...(sounds && Object.values(sounds).some(Boolean) ? { sounds } : {}),
         reskinName: resolved.reskinName,
         stats: resolved.stats,
         synthesized: false,

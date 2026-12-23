@@ -231,7 +231,7 @@ export function planPcAttack(input: {
   }
   const { enemy, giantKiller } = gate;
 
-  const built = buildAttackProfile(campaign.id, sheet, args, { apart: tilesBetween(encounter.id, sheet.id, enemy.id), ownTurn: ownTurnOf(encounter, sheet.id) });
+  const built = buildAttackProfile(campaign.id, sheet, args, { apart: tilesBetween(encounter.id, sheet.id, enemy.id), ownTurn: ownTurnOf(encounter, sheet.id), creature: enemy });
   if ("error" in built) {
     return { refused: built };
   }
@@ -250,6 +250,7 @@ export function planPcAttack(input: {
     args,
     kind,
     profile: built.profile,
+    creature: enemy,
     sheets,
     sheetsById,
   });
@@ -264,7 +265,7 @@ export function planPcAttack(input: {
   // Bolt, and the narrator read it.
   const upcastNote =
     kind === "spell" && args.spell && built.scalingNote && spell.spellSlotLevel
-      ? spellDamageFor({ spell: args.spell, userIds: spellAuthorsFor(campaign), casterLevel: sheet.level, slotLevel: spell.spellSlotLevel })?.note ?? null
+      ? spellDamageFor({ spell: args.spell, userIds: spellAuthorsFor(campaign), casterLevel: sheet.level, slotLevel: spell.spellSlotLevel, target: enemy })?.note ?? null
       : null;
 
   // Ammunition, when the table asked for it: an empty quiver is a refused

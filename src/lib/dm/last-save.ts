@@ -128,6 +128,16 @@ function writeRow(campaignId: string, saves: LastSave[]) {
     .run(campaignId, JSON.stringify(saves), nowIso());
 }
 
+// What a creature taken out of the fight had set off goes with it
+// (src/lib/dm/fight-removal.ts), as its hits do (last-hit.ts forgetHitsOf).
+export function forgetTriggersOf(campaignId: string, forcerId: string) {
+  const records = readRow(campaignId);
+  const kept = records.filter((record) => record.forcer?.id !== forcerId);
+  if (kept.length !== records.length) {
+    writeRow(campaignId, kept);
+  }
+}
+
 // Whether the creature whose turn it is has done anything with it yet: an
 // attack, a cast, an action card, or a step on the board. A turn's end stays
 // open to a reaction until then (last-hit.ts reads the same for a hit).

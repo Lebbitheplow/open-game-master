@@ -2,6 +2,7 @@ import { openDatabase, type SqliteDatabase } from "./driver.ts";
 import { fileSubAreasByName } from "./place-parents-backfill.ts";
 import { fileAnsweredHeldCards, fileAnsweredRollCards } from "./answered-cards-backfill.ts";
 import { backfillNpcHeard } from "./npc-heard-backfill.ts";
+import { backfillPrivateFavour } from "./private-favour-backfill.ts";
 import { repairSkewedPersonalities } from "./npc-personality-repair.ts";
 import { repairFeatSpellMisreadings } from "./feat-spell-repair.ts";
 import { createHash } from "node:crypto";
@@ -202,6 +203,20 @@ function ensureSchema(db: SqliteDatabase) {
     -- that paints none. Only the rows with a picture are in it.
     CREATE INDEX IF NOT EXISTS idx_campaign_messages_picture
       ON campaign_messages(campaign_id, seq) WHERE generated_image_json IS NOT NULL;
+
+    -- A message's words in another language a player at the table reads
+    -- (src/lib/dm/story-translation.ts): one row per language, never per
+    -- player. A view of the message, never read by the engine or the GM.
+    -- source_hash is the words it was made from, so an edit or a reroll
+    -- leaves it unfound, and an earlier take picked again finds its own.
+    CREATE TABLE IF NOT EXISTS message_translations (
+      message_id TEXT NOT NULL REFERENCES campaign_messages(id) ON DELETE CASCADE,
+      locale TEXT NOT NULL,
+      source_hash TEXT NOT NULL,
+      content TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      PRIMARY KEY (message_id, locale, source_hash)
+    );
 
     CREATE TABLE IF NOT EXISTS rolls (
       id TEXT PRIMARY KEY,
@@ -1706,6 +1721,10 @@ function ensureSchema(db: SqliteDatabase) {
   ]);
 
   addColumns("campaign_members", [
+    // The language this member's menus are in and their browser asks for
+    // (src/lib/story-language-logic.ts StoryReader), as their last page load
+    // said: what tells which languages the story is translated into.
+    ["reader_json", `TEXT`],
     // This member's own order for the Party panel's cards (issue 240): a
     // JSON list of sheet ids, first card first. Empty means the campaign's
     // own order. Display only; initiative and formation never read it.
@@ -1916,6 +1935,9 @@ function ensureSchema(db: SqliteDatabase) {
     // character goes home, to a file and to the builder with them (issue
     // #430). NULL on sheets stored before the column: nothing recorded.
     ["feat_choices_json", `TEXT`],
+    // The feats beyond what the level earned, with who gave each and what it
+    // added (issue 1542, extraFeatSchema). NULL: none.
+    ["extra_feats_json", `TEXT`],
     // Class features, racial traits, and story-granted abilities; the DM
     // prompt treats this as the complete list of what a character can do.
     ["features_json", `TEXT`],
@@ -2041,6 +2063,12 @@ function ensureSchema(db: SqliteDatabase) {
   }
 
   addColumns("campaign_messages", [
+    // A player's own words and their language, when they wrote in another
+    // than the table's (src/lib/dm/story-translation.ts). content then holds
+    // them in the table's, which is what the engine, the GM and every reader
+    // of the transcript go by. Null when they wrote in the table's.
+    ["original_content", `TEXT`],
+    ["original_locale", `TEXT`],
     // Who a DM message is spoken as (docs/vtt-parity-implementation-plan.md
     // 8.1). NULL is the narrator.
     ["speaker_json", `TEXT`],
@@ -2200,6 +2228,11 @@ function ensureSchema(db: SqliteDatabase) {
   // The unseen platforms and walls the party has found on a live board
   // (src/lib/battlemap/unseen.ts): square indexes, shared by the party.
   addColumns("battle_maps", [["found_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  // The squares that change while the map is played, and what sets each off
+  // (src/lib/battlemap/moving-parts.ts). On both tables; a live board's also
+  // carry what they have done.
+  addColumns("prepared_maps", [["moving_parts_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  addColumns("battle_maps", [["moving_parts_json", `TEXT NOT NULL DEFAULT '[]'`]]);
 
   const placesHadParents = (db.prepare(`PRAGMA table_info(locations)`).all() as Array<{ name: string }>).some(
     (column) => column.name === "parent_name",
@@ -2574,6 +2607,9 @@ function ensureSchema(db: SqliteDatabase) {
     // toward its next minute (src/lib/dm/effects-logic.ts tickRound).
     ["anchor_id", `TEXT`],
     ["anchor_rounds", `INTEGER NOT NULL DEFAULT 0`],
+    // A god's blessing or curse: its own player and the GM read it, the rest
+    // of the table does not (src/lib/dm/effects-logic.ts ownerOnly).
+    ["owner_only", `INTEGER NOT NULL DEFAULT 0`],
   ]);
 
   addColumns("encounters", [
@@ -2719,6 +2755,9 @@ function ensureSchema(db: SqliteDatabase) {
   // The shared workshop a chapter workshop draws its recurring cast, places,
   // maps and fights from (src/lib/db/workshop-common.ts, #159). '' for none.
   addColumns("campaigns", [["common_workshop_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // The secret of this campaign's own WorldForge a hidden prep card uses, as
+  // its board card did (src/lib/db/card-secrets.ts). '' for a card of its own.
+  addColumns("campaign_prep_cards", [["secret_id", `TEXT NOT NULL DEFAULT ''`]]);
 
   addColumns("encounter_enemies", [
     // Server-tracked enemy conditions (prone, poisoned, ...), applied via
@@ -2759,6 +2798,11 @@ function ensureSchema(db: SqliteDatabase) {
     // which takes no turn of its own (issue 1055, ruling 2). '+' once that
     // rider is off it and its place in the order is still to be made.
     ["led_by_enemy_id", `TEXT NOT NULL DEFAULT ''`],
+    // 1 once its nerve has broken in this fight (issue 1501,
+    // src/lib/dm/morale.ts): it runs or yields from then on. A column of its
+    // own, written alone, so a handler holding the fight or the creature as
+    // it read them before the blow cannot write the old answer back.
+    ["broken", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_encounter_enemies_npc ON encounter_enemies(campaign_id, npc_id);
@@ -2942,6 +2986,8 @@ function ensureSchema(db: SqliteDatabase) {
     ["kind", `TEXT NOT NULL DEFAULT 'faction'`],
     ["ranks_json", `TEXT NOT NULL DEFAULT '[]'`],
     ["values_json", `TEXT NOT NULL DEFAULT '{}'`],
+    // The party has not heard of it yet (src/lib/dm/factions-heard.ts).
+    ["hidden", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
 
@@ -3712,6 +3758,22 @@ function ensureSchema(db: SqliteDatabase) {
 
     CREATE INDEX IF NOT EXISTS idx_fight_events_encounter ON fight_events(encounter_id, position);
 
+    -- A creature a person took out of a running fight, as if it had never been
+    -- fielded, with what its going took away, for the Undo
+    -- (src/lib/db/fight-removals.ts). Older servers ignore it, so it needs no
+    -- schema revision.
+    CREATE TABLE IF NOT EXISTS fight_removals (
+      id TEXT PRIMARY KEY,
+      campaign_id TEXT NOT NULL REFERENCES campaigns(id) ON DELETE CASCADE,
+      encounter_id TEXT NOT NULL REFERENCES encounters(id) ON DELETE CASCADE,
+      enemy_id TEXT NOT NULL,
+      name TEXT NOT NULL,
+      hidden INTEGER NOT NULL DEFAULT 0,
+      snapshot_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      UNIQUE (encounter_id, enemy_id)
+    );
+
     -- What a turn changed beyond the sheets and the clock, kept so "Revert
     -- this turn" takes it back with them (issue 685,
     -- src/lib/db/turn-changes.ts): a prepared fight's event that fired, a test
@@ -3914,6 +3976,16 @@ function ensureSchema(db: SqliteDatabase) {
   if (!npcColumns.some((column) => column.name === "heard_at")) {
     addColumns("npcs", [["heard_at", `TEXT NOT NULL DEFAULT ''`]]);
     backfillNpcHeard(db);
+  }
+  // A god's favour is its worshipper's own business
+  // (src/lib/db/private-favour-backfill.ts). One pass, guarded by an
+  // app_settings marker.
+  const favourMarker = db.prepare(`SELECT key FROM app_settings WHERE key = 'private_favour_backfill_done'`).get();
+  if (!favourMarker) {
+    db.transaction(() => {
+      backfillPrivateFavour(db);
+      db.prepare(`INSERT INTO app_settings (key, value_json, updated_at) VALUES (?, ?, ?)`).run("private_favour_backfill_done", "true", new Date().toISOString());
+    })();
   }
   // Personalities saved from the skewed name hash move onto the corrected
   // spread, keeping what play drifted (issue 732,

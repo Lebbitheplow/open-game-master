@@ -96,6 +96,15 @@ export async function register() {
         console.error("[dm] could not re-arm the tables waiting for everyone", error);
       }
 
+      // A message told is translated for the players who read another
+      // language (src/lib/dm/story-translation.ts), also at a table whose
+      // screens stayed open over the restart and ask for no page.
+      try {
+        await import("@/lib/dm/story-translation");
+      } catch (error) {
+        console.error("[translation] the story will not be translated", error);
+      }
+
       // Agent run folders an earlier server left in the temp folder, with
       // their links to the admin's Codex sign-in (src/lib/harness/run-dir.ts).
       // A failure must not stop the server.

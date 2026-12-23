@@ -27,7 +27,7 @@ export const LONG_REST_MINUTES = 8 * 60;
 // One long rest in 24 hours (SRD 5.1, Resting).
 const DAY_MINUTES = 24 * 60;
 
-// The share of a fight's XP the party was paid when it ended: a fight won
+// The share of a fight's XP its survivors pay when it ends: a fight won
 // pays in full, one the foes fled or settled by truce pays half, one the
 // party fled pays nothing (the same split finishEncounter pays out).
 export function outcomeShare(outcome: string): number {
@@ -37,10 +37,19 @@ export function outcomeShare(outcome: string): number {
   return outcome === "enemies_fled" || outcome === "truce" ? 0.5 : 0;
 }
 
+// What one foe of it pays. Half is for those who got away or made terms: the
+// ones the party had already killed or knocked out were beaten, however the
+// rest of them left. A side whose nerve can break (morale.ts) ends most
+// fights in a rout, and three goblins slain paid half because the fourth ran.
+export function paidShare(outcome: string, fell: boolean): number {
+  const share = outcomeShare(outcome);
+  return share > 0 && fell ? 1 : share;
+}
+
 // What a foe who comes back is still worth: the part of its XP the last
 // fight did not pay, so beating one raider twice pays for one raider.
-export function owedXp(xp: number, previousOutcome: string): number {
-  return Math.max(0, Math.round(xp * (1 - outcomeShare(previousOutcome))));
+export function owedXp(xp: number, previousOutcome: string, fell = false): number {
+  return Math.max(0, Math.round(xp * (1 - paidShare(previousOutcome, fell))));
 }
 
 export type CarrySource = {

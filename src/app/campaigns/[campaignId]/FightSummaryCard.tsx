@@ -20,7 +20,7 @@ function Tile({ label, value, index }: { label: string; value: number | string; 
       style={{ animationDelay: `${index * 70}ms` }}
     >
       <p className="font-display text-lg text-amber-100">{value}</p>
-      <p className="eyebrow text-[9px] text-stone-500">{label}</p>
+      <p className="eyebrow text-(length:--text-caps) text-stone-500">{label}</p>
     </div>
   );
 }

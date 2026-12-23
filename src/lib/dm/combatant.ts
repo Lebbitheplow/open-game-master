@@ -24,6 +24,7 @@ import {
   type CombatSide,
   type CombatantKind,
 } from "@/lib/dm/combat-sides-logic";
+import { outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
 import { isDefeated } from "@/lib/dm/knockout";
 import { unknownRef, type ToolError } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
@@ -181,7 +182,8 @@ export function sheetsOnSide(campaignId: string, encounter: Encounter, side: Com
 // The refusal of a target nothing matched, listing who could be meant: the
 // enemies standing and, when any fight on the foes' side, those sheets too.
 export function unknownCombatantRef(campaignId: string, encounter: Encounter | null, field: string, ref: string | undefined, tail = ""): ToolError {
-  return unknownRef(field, ref, encounter ? foesStanding(campaignId, encounter) : [], tail);
+  const words = [encounter ? takenOutLine(encounter, ref) : null, tail].filter(Boolean).join(" ");
+  return outsiderRefusal(campaignId, encounter, ref, tail) ?? unknownRef(field, ref, encounter ? foesStanding(campaignId, encounter) : [], words);
 }
 
 function foesStanding(campaignId: string, encounter: Encounter): { id: string; name: string }[] {

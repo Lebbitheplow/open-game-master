@@ -102,21 +102,32 @@ await test("the story is read only for a given name, sentence by sentence", () =
   assert.equal(logic.storyLinesAbout("Bo", ["Bo runs."]).length, 0, "too short a name to search for");
 });
 
-await test("residents stand inside their own corner of the painting", () => {
-  const residents = Array.from({ length: 12 }, (_, index) => ({ id: `r${index}`, zone: logic.ZONES[index % logic.ZONES.length] }));
-  const placed = logic.placeResidents(residents);
-  for (const resident of residents) {
-    const spot = placed.get(resident.id);
-    const box = logic.ZONE_BOXES[resident.zone];
-    assert.ok(spot.x >= box.x0 && spot.x <= box.x1 && spot.y >= box.y0 && spot.y <= box.y1, `${resident.id} in ${resident.zone}`);
+await test("residents stand clear of each other, in their own corner while it has room", () => {
+  const within = (spot, box) => spot.x >= box.x0 && spot.x <= box.x1 && spot.y >= box.y0 && spot.y <= box.y1;
+  const hidden = (placed) => {
+    const spots = [...placed.values()];
+    return spots.flatMap((a, at) => spots.slice(at + 1).map((b) => logic.overlapOf(a, b))).filter((share) => share > 0).length;
+  };
+  const one = logic.ZONES.map((zone, index) => ({ id: `r${index}`, zone }));
+  const spread = logic.placeResidents(one);
+  assert.ok(within(spread.get("r0"), logic.ZONE_BOXES[logic.ZONES[0]]), "the first keeps its own corner");
+  assert.deepEqual(logic.placeResidents(one), spread, "the same place on every load");
+  for (const { id, zone } of one) {
+    const spot = spread.get(id);
+    assert.ok(within(spot, logic.ZONE_BOXES[zone]) || within(spot, logic.OPEN_GRASS), `${id} in ${zone} or on the open grass`);
   }
-  assert.deepEqual(logic.placeResidents(residents), placed, "the same place on every load");
-  // Two in one corner stand apart, and one wandering keeps clear of the other.
-  const pair = logic.placeResidents([{ id: "wolf", zone: "woods" }, { id: "badger", zone: "woods" }]);
-  assert.ok(Math.abs(pair.get("wolf").x - pair.get("badger").x) >= 4 || Math.abs(pair.get("wolf").y - pair.get("badger").y) >= 3, "not stacked");
+  // Four mounts and two drakes, each kind in one small corner: a face lay
+  // over another's name.
+  const herd = ["a", "b", "c", "d"].map((id) => ({ id, zone: "meadow" }));
+  const drakes = ["e", "f"].map((id) => ({ id, zone: "hollow" }));
+  for (let vale = 0; vale < 30; vale += 1) {
+    const placed = logic.placeResidents([...herd, ...drakes].map((entry) => ({ ...entry, id: `${entry.id}${vale}` })));
+    assert.equal(hidden(placed), 0, `vale ${vale}: every face and name in the clear`);
+  }
+  // One wandering keeps clear of the others.
+  const placed = logic.placeResidents([{ id: "wolf", zone: "woods" }, { id: "badger", zone: "woods" }]);
   for (let walk = 1; walk < 20; walk += 1) {
-    const spot = logic.clearSpot("woods", `wolf:walk:${walk}`, [pair.get("badger")]);
-    assert.ok(Math.hypot(spot.x - pair.get("badger").x, (spot.y - pair.get("badger").y) * 2.2) >= 8, `walk ${walk} keeps clear`);
+    assert.equal(logic.overlapOf(logic.clearSpot("woods", `wolf:walk:${walk}`, [placed.get("badger")]), placed.get("badger")), 0, `walk ${walk} keeps clear`);
   }
   assert.ok(logic.depthScale(90) > logic.depthScale(40), "nearer is larger");
 });

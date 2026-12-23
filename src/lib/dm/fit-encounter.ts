@@ -50,7 +50,7 @@ function readRoster(campaign: Campaign, enemies: TemplateEnemy[]): Read[] | { er
     const found = outcome.resolved[0];
     const invented = request.cr !== undefined;
     const dressed = Boolean(request.name || request.mount || request.race || request.gender);
-    const person = Boolean(found.sheetFoe) || found.slug === "sheet";
+    const person = Boolean(found.sheetFoe || found.fitted) || found.slug === "sheet";
     reads.push({
       row,
       name: found.name,

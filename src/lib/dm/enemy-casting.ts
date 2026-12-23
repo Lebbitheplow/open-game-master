@@ -8,13 +8,16 @@ import type { SaveEffect, TurnTie } from "@/lib/dm/save-effect";
 import { spellDamageFor, spellFactsFor, spellMechanicsFor } from "@/lib/content";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { getSheetById } from "@/lib/db/sheets";
-import { effectiveMaxHp } from "@/lib/dm/condition-logic";
-import { missingHitPoints, type DiceTarget } from "@/lib/srd/target-dice-logic";
+import { stormOverhead } from "@/lib/dm/cast-storm";
+import { sheetDiceTarget } from "@/lib/dm/summon-rules";
+import { type DiceTarget } from "@/lib/srd/target-dice-logic";
 import { canEnemyAct, markEnemyBonus } from "@/lib/dm/can-act";
 import { spendEnemyAction } from "@/lib/dm/enemy-approach";
 import { enemyTurnEntry, recordEnemyTurn, routineUseLeft } from "@/lib/dm/enemy-turn-logic";
 import { castingHold } from "@/lib/dm/spell-planes";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
+import { brokenRefusal } from "@/lib/dm/morale";
+import type { DmTurn } from "@/lib/db/dm-turns";
 import { antimagicProblem } from "@/lib/dm/zone-rules";
 import { resolveEnemyRef, unknownEnemyRef } from "@/lib/dm/enemy-damage";
 import { charmedBy } from "@/lib/dm/enemy-profile";
@@ -118,24 +121,33 @@ type Input = {
   targetIds: string[];
   // What the caller sent, compared with the block for the corrections line.
   sent: { save?: string; dc?: number; damage?: string };
+  // The turn the call is made in, for a rule the engine holds only the AI to
+  // (morale.ts brokenRefusal); a caller with none is held to no such rule.
+  turn?: Pick<DmTurn, "actor">;
 };
 
 // The creature a one-target spell's dice are rolled at. One roll serves every
-// target of a use, so several count as missing hit points only when each is.
-function woundedTarget(targetIds: string[]): DiceTarget | null {
+// target of a use, so the least hurt of several stands for them: they count
+// as wounded only when each is. Dice against one kind of creature need one
+// target.
+function diceTargetOf(targetIds: string[]): DiceTarget | null {
   const targets = targetIds.map((id): DiceTarget | null => {
     const sheet = getSheetById(id);
     if (sheet) {
-      return { currentHp: sheet.currentHp, maxHp: effectiveMaxHp(sheet) };
+      return sheetDiceTarget(sheet);
     }
-    const foe = getEnemy(id);
-    return foe ? { currentHp: foe.currentHp, maxHp: foe.maxHp } : null;
+    return getEnemy(id);
   });
-  if (!targets.length || targets.some((target) => !missingHitPoints(target))) {
+  if (targets.length === 1) {
+    return targets[0];
+  }
+  const share = (target: DiceTarget) => target.currentHp / Math.max(1, target.maxHp);
+  const known = targets.filter((target): target is DiceTarget => target !== null);
+  if (!known.length || known.length < targets.length) {
     return null;
   }
-  // Each has lost hit points, so any of them stands for the one roll.
-  return targets[targets.length - 1];
+  const { currentHp, maxHp } = known.reduce((best, target) => (share(target) > share(best) ? target : best));
+  return { currentHp, maxHp };
 }
 
 function describe(enemy: EncounterEnemy): string {
@@ -252,10 +264,14 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
       casterLevel: casting?.casterLevel ?? Math.max(1, Math.ceil(enemy.cr)),
       ...(slot ? { slotLevel: slot } : {}),
       // A lich's Toll the Dead at a wounded hero rolls d12s (issue 1539).
-      target: woundedTarget(input.targetIds),
+      target: diceTargetOf(input.targetIds),
+      storm: stormOverhead(campaign.id),
     });
     if (dice) {
       use.damage = dice.dice;
+      if (dice.secondType) {
+        use.secondType = dice.secondType;
+      }
     }
     if (casting?.dc) {
       use.dc = casting.dc;
@@ -338,6 +354,11 @@ export function prepareEnemyUse(campaign: Campaign, input: Input): EnemyUse | To
   const commanded = legendary || partOf ? null : heldTurnRefusal(enemy, "use");
   if (commanded) {
     return { error: commanded, refused: "rules" };
+  }
+  // Nor has the turn of a creature whose nerve broke (issue 1501, morale.ts).
+  const nerve = legendary || partOf || !input.turn ? null : brokenRefusal(enemy, input.turn, "spell or ability");
+  if (nerve) {
+    return nerve;
   }
   // Feeblemind, Maze, Fear's flight stop a creature's spells (spell-planes.ts).
   const unable = input.spell ? (castingHold({ name: enemy.displayName, conditions: enemy.conditions }) ?? antimagicProblem(campaign.id, enemy.id, enemy.displayName)) : null;

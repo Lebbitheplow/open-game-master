@@ -35,7 +35,7 @@ export default {
     await openPanelTab(t, "battle");
 
     // ---- the DM's screen, while the goblins have the turn ----
-    await eventually(async () => /the enemy's turn\./.test(await spoken(page)), { timeoutMs: 30_000, label: "the board saying it is the enemy's turn" });
+    await eventually(async () => /The enemy's turn\./.test(await spoken(page)), { timeoutMs: 30_000, label: "the board saying it is the enemy's turn" });
     check(!(await spoken(page)).includes(`${table.heroName}'s turn`), `the DM's board names ${table.heroName} while the goblins act`);
     const lit = await litSeats(page, root);
     check(lit.length > 0 && !lit.some((seat) => seat.includes(table.heroName)), `the turn order lights ${lit.join(", ") || "nobody"}, not the goblins`);
@@ -52,7 +52,7 @@ export default {
       await playerPage.goto(`${base}/campaigns/${table.id}`, { waitUntil: "networkidle", timeout: 120_000 });
       await hydrated(playerPage);
       await openPanelTab(player, "battle");
-      await eventually(async () => /the enemy's turn\./.test(await spoken(playerPage)), { timeoutMs: 30_000, label: "the player's board saying it is the enemy's turn" });
+      await eventually(async () => /The enemy's turn\./.test(await spoken(playerPage)), { timeoutMs: 30_000, label: "the player's board saying it is the enemy's turn" });
       check(!/Your turn/.test(await spoken(playerPage)), "the player's board says it is their turn while the goblins act");
       check((await playerPage.locator(".board-endturn").locator("visible=true").count()) === 0, "the player is offered End turn while the goblins act");
       const seats = await ribbonNames(playerPage, "");

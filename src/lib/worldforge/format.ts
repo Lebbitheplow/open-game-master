@@ -2,7 +2,7 @@ import {
   CANON_STATES,
   LIMITS,
   LORE_CATEGORIES,
-  defaultTypes,
+  defaultTypes, loreDeityType,
   readDoc,
   readEntry,
   refOf,
@@ -80,9 +80,12 @@ export type ImportedRecord = {
   text: string;
   loreCategory: LoreCategory;
   tags: string[];
-  // ODM's own extension: a lore entry its author kept to the DM. A
-  // WorldForge file from elsewhere never sets it.
+  // ODM's own extension: a lore entry its author kept to the DM, or a
+  // faction or god the party has not heard of. A WorldForge file from
+  // elsewhere never sets it.
   dmOnly?: boolean;
+  // A god characters can worship (a faction of kind "deity").
+  god?: boolean;
   portrait: string;
   entry: Entry;
 };
@@ -154,7 +157,10 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       losses.push(`The ${str(type.name, 40) || "unnamed"} type keeps only its first ${LIMITS.fieldsPerType} of ${type.fields.length} fields.`);
     }
   }
-  const types: WorldType[] = (fileTypes.length ? fileTypes : defaultTypes()).map((type) => {
+  // Never our own type for gods: a file's plain Deity is lore until its author
+  // says characters can worship it.
+  const seeds = defaultTypes().filter((type) => !type.god);
+  const types: WorldType[] = (fileTypes.length ? fileTypes : seeds).map((type) => {
     const name = str(type.name, 40) || "Other";
     // A file this workshop wrote says where each type lives; WorldForge's
     // own files do not, so the name decides.
@@ -165,10 +171,12 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       color: typeof type.color === "string" ? type.color : "#7a6e54",
       shelf,
       loreCategory: LORE_CATEGORIES.includes(type.loreCategory as LoreCategory) ? type.loreCategory : loreCategoryForTypeName(name),
+      ...(shelf === "faction" && type.god === true ? { god: true as const } : {}),
       fields: list(type.fields, LIMITS.fieldsPerType).map(rec).map((field) => ({ ...field, id: wfKey(field.id) })),
     } as WorldType;
   });
   const typeByName = new Map(types.map((type) => [textKey(type.name), type]));
+  const typeById = new Map(types.map((type) => [type.id, type]));
   // An entity can name a type the file's list does not carry (WorldForge
   // seeds its five defaults without writing them out): the type is made
   // from its name, coloured like WorldForge's default of that name if any.
@@ -176,7 +184,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
     const name = str(raw, 40) || "Other";
     const known = typeByName.get(textKey(name));
     if (known) return known;
-    const seed = defaultTypes().find((type) => textKey(type.name) === textKey(name));
+    const seed = [...seeds, loreDeityType()].find((type) => textKey(type.name) === textKey(name));
     const made: WorldType = {
       id: `t_${wfKey(name).toLowerCase()}`,
       name,
@@ -198,7 +206,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
   const refById = new Map<string, string>();
   const records: ImportedRecord[] = [];
   for (const entity of entities) {
-    const type = typeNamed(entity.type);
+    const type = typeById.get(wfKey(entity.odmType)) ?? typeNamed(entity.type);
     const id = wfKey(entity.id);
     if (refById.has(id)) {
       repeated += 1;
@@ -248,7 +256,8 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
       tags: list(entity.tags, 8).map((tag) => str(tag, 40)).filter(Boolean),
       portrait: picture(images[id]),
       entry,
-      ...(type.shelf === "lore" && entity.odmVisibility === "dm" ? { dmOnly: true } : {}),
+      ...((type.shelf === "lore" || type.shelf === "faction") && entity.odmVisibility === "dm" ? { dmOnly: true } : {}),
+      ...(type.shelf === "faction" && (type.god || entity.odmGod === true) ? { god: true } : {}),
     });
   }
   if (repeated) losses.push(`${plural(repeated, "entry repeats", "entries repeat")} another's id, and ${repeated === 1 ? "is" : "are"} left out.`);
@@ -346,7 +355,7 @@ export function readWorldForge(raw: unknown): WorldImport | { error: string } {
 
 // ---- out ----
 
-export type ExportRecord = { ref: string; shelf: Shelf; name: string; tagline: string; text: string; tags: string[]; portrait: string; entry: Entry; createdAt: string; dmOnly?: boolean };
+export type ExportRecord = { ref: string; shelf: Shelf; name: string; tagline: string; text: string; tags: string[]; portrait: string; entry: Entry; createdAt: string; dmOnly?: boolean; god?: boolean };
 export type ExportBeat = { id: string; title: string; body: string; pov: string; place: string };
 
 export function writeWorldForge(input: {
@@ -371,7 +380,12 @@ export function writeWorldForge(input: {
   };
   // An entry with no type of its own is named as the wiki names it: an
   // untyped lore entry went out as the first lore type, Artifact (WF-08).
-  const typeName = (record: ExportRecord) => typeFor(doc, record.shelf, record.entry.typeId).name;
+  const typeOf = (record: ExportRecord) => typeFor(doc, record.shelf, record.entry.typeId);
+  const typeName = (record: ExportRecord) => typeOf(record).name;
+  // The format names an entry's type, and two shelves may each have one of
+  // that name (a lore Faction beside the factions), so such an entry also
+  // says which.
+  const namedTwice = new Set(doc.types.map((type) => textKey(type.name)).filter((name, index, all) => all.indexOf(name) !== index));
   const entityImages: Record<string, string> = {};
   for (const record of input.records) if (record.portrait) entityImages[idOf(record.ref)] = record.portrait;
   const storyId = "st_odm_board";
@@ -387,6 +401,10 @@ export function writeWorldForge(input: {
       id: idOf(record.ref),
       name: record.name,
       type: typeName(record),
+      ...(namedTwice.has(textKey(typeName(record))) ? { odmType: typeOf(record).id } : {}),
+      // Said on the entry as well as its type: a god keeps being one where
+      // its author has filed it under a type of their own.
+      ...(record.god ? { odmGod: true } : {}),
       ...(record.entry.folderId ? { categoryId: record.entry.folderId } : {}),
       aliases: record.entry.aliases,
       summary: accountOf(record) || record.tagline,
@@ -400,7 +418,8 @@ export function writeWorldForge(input: {
       tags: record.tags,
       canon: record.entry.canon,
       // ODM's extension, written only when it says something: a lore entry
-      // kept to the DM comes back kept to the DM. Other readers ignore it.
+      // kept to the DM comes back kept to the DM, and a god the party has not
+      // heard of comes back unheard of. Other readers ignore it.
       ...(record.dmOnly ? { odmVisibility: "dm" } : {}),
       createdAt: record.createdAt,
       fields: record.entry.fields,
@@ -416,7 +435,7 @@ export function writeWorldForge(input: {
     })),
     // `shelf` and `loreCategory` are this workshop's, for a round trip;
     // WorldForge reads past keys it does not know.
-    types: doc.types.map((type) => ({ id: type.id, name: type.name, color: type.color, fields: type.fields, shelf: type.shelf, loreCategory: type.loreCategory })),
+    types: doc.types.map((type) => ({ id: type.id, name: type.name, color: type.color, fields: type.fields, shelf: type.shelf, loreCategory: type.loreCategory, ...(type.god ? { god: true } : {}) })),
     categories: doc.folders.map((folder) => ({ id: folder.id, name: folder.name, parentId: folder.parentId || null })),
     calendars: doc.calendars,
     events: doc.events.map((event) => ({

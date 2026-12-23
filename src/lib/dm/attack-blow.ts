@@ -29,9 +29,10 @@ import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { critOnlyWhileUnconscious } from "@/lib/dm/condition-logic";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { ordinaryOfCritical } from "@/lib/dm/encounter-logic";
-import { darkOnesBlessing } from "@/lib/dm/feature-hooks";
 import { deathStrikeDoubles } from "@/lib/dm/death-strike";
-import { killingSpell } from "@/lib/dm/ar-ws-harvest";
+import { spellKill } from "@/lib/dm/ar-ws-harvest";
+import { fallLines } from "@/lib/dm/foe-falls";
+import { reducedToZero } from "@/lib/dm/knockout";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { openLastHit } from "@/lib/dm/last-hit";
 import { pushTokenAway } from "@/lib/dm/map-tools";
@@ -40,7 +41,7 @@ import { apexAttack, kineticShove } from "@/lib/dm/genre-a-cyberpunk-hits";
 import { landNaturalOnHit } from "@/lib/dm/natural-onhit";
 import { partyChargeAfterHit } from "@/lib/dm/party-charge";
 import { landBlow } from "@/lib/dm/pc-attack-damage";
-import { withStriker, type Striker } from "@/lib/dm/acting-party";
+import { withActor, withMeleeBlow, withStriker, type Striker } from "@/lib/dm/acting-party";
 import { heldFeatureActions } from "@/lib/srd/workshop-actions";
 import { applyRiderCondition, gainTempHp, riderBarred, stunningStrikeSave } from "@/lib/dm/pc-attack-riders";
 import { getFoe } from "@/lib/dm/sheet-foe";
@@ -69,7 +70,12 @@ export function landSwingBlow(
 ): Record<string, unknown> {
   // What struck, for a kill's growth: real dice land here in a later request
   // than the attack's, so it is read from the record, not the call.
-  return withStriker(strikerOfRecord(scene.sheet, record), () => landSwing(scene, record, ask, roll, toHit, visibility, notes));
+  // And who struck: the request that brings real dice is no tool call of theirs.
+  return withActor({ kind: "sheet", ref: scene.sheet.id }, () =>
+    withStriker(strikerOfRecord(scene.sheet, record), () =>
+      withMeleeBlow(record.ranged === false || record.melee === true, () => landSwing(scene, record, ask, roll, toHit, visibility, notes)),
+    ),
+  );
 }
 
 // The weapon or item that struck, or null where the record does not say (a
@@ -177,11 +183,13 @@ function landSwing(
     return applied;
   }
   const dead = Boolean(applied.dead);
+  // Reduced to 0 hit points, dead or not: what the feats that say so answer.
+  const dropped = reducedToZero(enemy, applied);
   const over = Boolean(applied.encounterOver);
   const out: Record<string, unknown> = { ...applied, damage: dealt };
   if (!over) {
-    notes.push(...bonusActionsOpened(scene, record, crit, dead));
-    const apex = apexAttack(scene, record, dead);
+    notes.push(...bonusActionsOpened(scene, record, crit, dropped, dead));
+    const apex = apexAttack(scene, record, dropped);
     if (apex) {
       notes.push(apex);
     }
@@ -240,17 +248,12 @@ function landSwing(
     out.stunningStrike = stunningStrikeSave(campaign, enemy.encounterId, enemy.id, sheet.id, ask.stunDc);
   }
   Object.assign(out, hitExtras(scene, record, dead, over, Number(applied.damageApplied ?? dealt) || 0));
-  // Dark One's Blessing: a kill gives a Fiend warlock temporary hit points.
-  const blessing = dead ? darkOnesBlessing(campaign, sheet.id) : null;
-  if (blessing) {
-    out.darkOnesBlessing = blessing;
-  }
-  // Authored subclass features on a hit and on a kill (authored-hooks.ts). A
-  // kill that ended the fight still pays out (Touch of Death): the fight as
-  // the blow found it.
+  // Authored subclass features on a hit (authored-hooks.ts), in the fight as
+  // the blow found it if it ended there. What a fall sets off came with the
+  // damage (foe-falls.ts); a spell's harvest is asked here.
   const live = getActiveEncounter(campaign.id) ?? encounter;
   const authored = live
-    ? authoredOnHit(campaign, { encounter: live, sheet, enemy, ...(record.ranged !== undefined ? { melee: !record.ranged } : {}), weapon: record.weaponAttack ?? !record.spell, weaponName: record.weapon, dead, ...(dead && record.spell ? { spell: killingSpell(campaign, { spell: record.spell, slotLevel: record.spellSlot }) } : {}) })
+    ? authoredOnHit(campaign, { encounter: live, sheet, enemy, ...(record.ranged !== undefined ? { melee: !record.ranged } : {}), weapon: record.weaponAttack ?? !record.spell, weaponName: record.weapon, dead })
     : [];
   // Mortal Bulwark: a hit that dealt damage asks an aberration, celestial,
   // elemental, fey or fiend for a Charisma save or banishes it
@@ -262,8 +265,10 @@ function landSwing(
   // The horror classes' hits (Called Shot, Piercing the Heart, Ectoplasmic
   // Sample: src/lib/dm/genre-a-horror-hits.ts).
   const horror = over ? [] : horrorOnHit(campaign, { sheet, enemy, crit, dead, weapon: record.weaponAttack ?? !record.spell });
-  if (authored.length || horror.length) {
-    out.subclassFeatures = [...authored, ...horror];
+  const harvest = dead && live && record.spell ? spellKill(campaign, live, enemy, sheet.id, { spell: record.spell, slotLevel: record.spellSlot }) : [];
+  const answered = [...authored, ...fallLines(applied), ...harvest, ...horror];
+  if (answered.length) {
+    out.subclassFeatures = answered;
   }
   // The genre casters' riders on a spell attack that struck (genre-b-spell-hits.ts).
   if (record.spell && live && !over) {
@@ -285,19 +290,22 @@ function landSwing(
   return out;
 }
 
-// Great Weapon Master: a melee weapon crit or kill opens a bonus-action melee
-// attack this turn (pc-attack-options.ts reads the key). Tavern Brawler: a hit
+// Great Weapon Master: a melee weapon crit, or a creature reduced to 0 hit
+// points with one (a knockout and a troll that will rise included, issue
+// 1548), opens a bonus-action melee attack this turn (pc-attack-options.ts
+// reads the key). Tavern Brawler: a hit
 // with an unarmed strike or an improvised weapon opens a bonus-action grapple.
-function bonusActionsOpened(scene: SwingScene, record: AttackRecord, crit: boolean, dead: boolean): string[] {
-  const { campaign, sheet } = scene;
+function bonusActionsOpened(scene: SwingScene, record: AttackRecord, crit: boolean, dropped: boolean, dead: boolean): string[] {
+  const { campaign, sheet, enemy } = scene;
   const notes: string[] = [];
   const meleeWeapon = record.weaponAttack === true && record.ranged !== true && record.melee === true;
   // A critical opened it already at the to-hit stage (attack-swing.ts hitSwing).
   // Said only while that turn still runs: a damage roll entered later opens
   // nothing on the turn it lands in.
   const openedAtHit = (record as AttackRecord & { gwmOpened?: boolean }).gwmOpened === true && attackTurn(campaign.id, record) !== null;
-  if (meleeWeapon && (crit || dead) && holdsFeat(sheet, "Great Weapon Master") && (openedAtHit || markAttackTurn(campaign.id, record, GREAT_WEAPON_MASTER_READY))) {
-    notes.push(`Great Weapon Master: ${crit ? "the critical hit" : "the kill"} opens a bonus-action melee attack this turn (an entry with feature "Great Weapon Master")`);
+  if (meleeWeapon && (crit || dropped) && holdsFeat(sheet, "Great Weapon Master") && (openedAtHit || markAttackTurn(campaign.id, record, GREAT_WEAPON_MASTER_READY))) {
+    const earned = crit ? "the critical hit" : dead ? "the kill" : record.nonlethal ? "the knockout" : `${enemy.displayName} falling to 0 hit points`;
+    notes.push(`Great Weapon Master: ${earned} opens a bonus-action melee attack this turn (an entry with feature "Great Weapon Master")`);
   }
   if ((record.unarmed || record.improvised) && record.ranged !== true && brawlerUnarmed(sheet) && markAttackTurn(campaign.id, record, TAVERN_GRAPPLE_READY)) {
     notes.push("Tavern Brawler: the hit opens a bonus-action grapple this turn (take_action grapple)");

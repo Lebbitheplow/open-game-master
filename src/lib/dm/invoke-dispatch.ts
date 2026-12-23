@@ -44,6 +44,7 @@ import { takeStartleSting } from "@/lib/dm/scare";
 import { handleDismount, handleMountUp } from "@/lib/dm/mount-tools";
 import { handleItemCall } from "@/lib/dm/gear-tool";
 import { handleHideOrReveal } from "@/lib/dm/board-secrets";
+import { handleShiftGround } from "@/lib/dm/shift-ground";
 import {
   handleDamageObject,
   handlePassTime,
@@ -378,6 +379,8 @@ function engineCall(
       return handleItemCall(campaign, rawArguments, sheets, sheetsById, turn);
     case "hide_or_reveal":
       return handleHideOrReveal(campaign, rawArguments);
+    case "shift_ground":
+      return handleShiftGround(campaign, turn, rawArguments);
     case "damage_object":
       return handleDamageObject(rawArguments, campaign, turn);
     case "add_companion":

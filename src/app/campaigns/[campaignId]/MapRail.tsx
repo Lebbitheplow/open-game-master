@@ -55,9 +55,9 @@ function RailCell({
       />
       <Icon className={strip ? "size-[18px]" : "size-4"} />
       {strip ? (
-        <span className="font-mono text-[8px] uppercase tracking-wide">{entry.label}</span>
+        <span className="font-mono text-(length:--text-caps) uppercase tracking-wide">{entry.label}</span>
       ) : (
-        <span aria-hidden="true" className="absolute bottom-[3px] right-[4px] font-mono text-[7px] leading-none text-stone-600">
+        <span aria-hidden="true" className="absolute bottom-[3px] right-[4px] font-mono text-(length:--text-mark) leading-none text-stone-600">
           {entry.key}
         </span>
       )}
@@ -134,7 +134,7 @@ export function MapRail({
           )}
         >
           <Keyboard className={strip ? "size-[18px]" : "size-4"} />
-          {strip ? <span className="font-mono text-[8px] uppercase tracking-wide">Keys</span> : null}
+          {strip ? <span className="font-mono text-(length:--text-caps) uppercase tracking-wide">Keys</span> : null}
         </button>
       ) : null}
     </nav>

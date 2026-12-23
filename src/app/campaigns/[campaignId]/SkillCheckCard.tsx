@@ -159,7 +159,7 @@ export function CheckDie({
             {modLabel}
           </span>
           {modCaption ? (
-            <span className="font-mono text-[7px] uppercase tracking-[0.1em]" style={{ color: "var(--check-pass)" }}>
+            <span className="font-mono text-(length:--text-mark) uppercase tracking-[0.1em]" style={{ color: "var(--check-pass)" }}>
               {modCaption}
             </span>
           ) : null}

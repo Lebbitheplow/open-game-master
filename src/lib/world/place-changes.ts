@@ -6,6 +6,7 @@ import { getCurrentLocation, getLocation, getLocationByName, insertKnownLocation
 import { getPlaceRecord, listPlaceRecords, savePlaceRecord, type PlaceRecord } from "@/lib/db/place-states";
 import { listSheets } from "@/lib/db/sheets";
 import { formatDate } from "@/lib/dm/calendar";
+import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { textKey } from "@/lib/language/text-logic";
 import { placeTree } from "@/lib/overworld/places";
@@ -188,6 +189,8 @@ export function hearPlaces(campaignId: string, names: readonly string[]): boolea
     const heard = hearPlaceState(record.state, record.history);
     if (heard.changed) {
       savePlaceRecord(campaignId, record.locationId, heard.state, heard.history);
+      // Who holds it, or held it, is part of what they hear.
+      noteFactionsHeard(campaignId, [heard.state, ...heard.history].map((entry) => entry?.factionName ?? "").join("\n"));
       changed = true;
     }
   }

@@ -20,7 +20,8 @@ import { requestHarnessMessage } from "@/lib/harness/bridge";
 import { harnessConfig, harnessContextTokens } from "@/lib/harness/status";
 import { raceJobStop, withJobStage } from "@/lib/dm/job-control";
 import { MODEL_STAGE_GRACE_MS } from "@/lib/dm/job-stage-logic";
-import { paidAiAllowedNow, paidAiRefusalResponse } from "@/lib/shared-host";
+import { paidAiAllowedForCampaign, paidAiAllowedNow, paidAiRefusalResponse } from "@/lib/shared-host";
+import { storyConfigured } from "@/lib/capabilities";
 import { recordUsage } from "@/lib/usage/ledger";
 import { recordModelCall, type ModelCallOutcome } from "@/lib/usage/model-calls";
 import { fitRequest, requestTokens, toolDefinitionTokens, type FitMessage } from "@/lib/dm/request-fit";
@@ -62,6 +63,10 @@ export type DmCallOptions = ChatRequestOptions & {
   fit?: { history?: { start: number; end: number }; protectFrom?: number; dropped?: number; headroomTokens?: number };
   // Upkeep that waits while a table's turn is calling the same backend.
   background?: boolean;
+  // A helper call that never falls back to a paid storyteller: work a table
+  // gets by itself on its own machine must not move to the host's bill when
+  // that machine's helper stops answering (src/lib/dm/story-translation.ts).
+  freeOnly?: boolean;
   // The next turn's own first call, sent ahead (src/lib/dm/turn-warmup.ts):
   // upkeep to another table's turn, but to a picture it is the turn, which
   // may be waiting on it. It does not wait for a picture, and a picture on a
@@ -231,6 +236,35 @@ export async function helperSharesLocalNarrator(settings: StorySettings): Promis
   const helper = await utilityRoute(settings);
   const shared = !helper || (helper.provider === story.provider && helper.baseUrl === story.baseUrl);
   return shared && (story.provider === "local" || endpointKind(story.baseUrl) === "local");
+}
+
+// What a table's helper calls cost its host: nothing on a server of their own
+// (this machine, the LAN, an address that takes no key), money on a keyed
+// public one or on the agent program, which runs on the admin's plan. "none"
+// when nothing would answer: no model is set up, or the host keeps the paid
+// ones from this table (src/lib/shared-host.ts).
+export type HelperCost = "none" | "free" | "paid";
+
+function routeIsPaid(route: Pick<Route, "provider" | "baseUrl" | "apiKey">): boolean {
+  return route.provider === "harness" || (route.provider === "custom" && customBackendIsPaid(route.baseUrl, route.apiKey));
+}
+
+// Read without a pause, from the settings alone (utilityRoute also asks the
+// model's window of its server): a page load reads the table around it.
+export function helperCost(campaignId: string, settings: StorySettings): HelperCost {
+  const own = Boolean((settings.utilityModel ?? "").trim());
+  if (!own && !utilityOnAgentProgram(settings) && !storyConfigured(settings)) {
+    return "none";
+  }
+  const paid = utilityOnAgentProgram(settings)
+    ? true
+    : own
+      ? routeIsPaid({ provider: settings.utilityProvider === "local" ? "local" : "custom", ...utilityEndpoint(settings) })
+      : routeIsPaid(storyRoute(settings));
+  if (!paid) {
+    return "free";
+  }
+  return paidAiAllowedForCampaign(campaignId) ? "paid" : "none";
 }
 
 function capacityResponse(route: Route, reason: string): Response {
@@ -640,7 +674,7 @@ function breakers(): Map<string, BreakerState> {
 export async function requestUtilityMessage(
   settings: StorySettings,
   messages: ChatMessage[],
-  options: DmCallOptions,
+  { freeOnly, ...options }: DmCallOptions,
 ): Promise<DmCallResult> {
   const route = await utilityRoute(settings);
   const story = storyRoute(settings);
@@ -648,6 +682,9 @@ export async function requestUtilityMessage(
     return attempt(story, "utility", messages, options, null);
   }
   if (route.provider === "harness") {
+    return attempt(route, "utility", messages, options, null);
+  }
+  if (freeOnly && routeIsPaid(story)) {
     return attempt(route, "utility", messages, options, null);
   }
   const state = breakers().get(route.key) ?? CLOSED;

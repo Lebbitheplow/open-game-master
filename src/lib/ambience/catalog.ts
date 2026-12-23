@@ -415,7 +415,7 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Thunderclap",
     blurb: "Close enough to feel.",
-    gain: 0.7,
+    gain: 0.28,
   },
   {
     id: "door_slam",
@@ -436,7 +436,7 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Eldritch moan",
     blurb: "An alien, otherworldly call from something in the dark.",
-    gain: 0.7,
+    gain: 0.4,
     startle: true,
   },
   {
@@ -505,7 +505,7 @@ const STINGS: AmbienceCue[] = [
     layer: "sting",
     label: "Coin",
     blurb: "Payment, bribe, or a purse hitting a table.",
-    gain: 0.7,
+    gain: 0.4,
   },
   {
     id: "crow",
@@ -646,7 +646,7 @@ const STINGS: AmbienceCue[] = [
   },
   sound("sting", "beast_roar", "Beast roar", "roar", "A low grunt swells into a full, throaty animal roar.", 0.65, true),
   sound("sting", "dragon_roar", "Dragon roar", "roar", "A hiss gives way to a short, rasping reptilian roar.", 0.65, true),
-  sound("sting", "beast_growl", "Beast growl", "wolf_howl", "A dog growls and pants, then sneezes.", 0.65),
+  sound("sting", "beast_growl", "Beast growl", "wolf_howl", "A low dog growl builds and cuts off cleanly.", 0.58),
   sound("sting", "monster_snarl", "Monster snarl", "roar", "A wet snarl ends in a rasp.", 0.65, true),
   sound("sting", "undead_groan", "Undead groan", "death", "A pained moaning bellow.", 0.65),
   sound("sting", "wings_large", "Large wings", "wind", "Three deep, regular air beats.", 0.65),
@@ -657,8 +657,8 @@ const STINGS: AmbienceCue[] = [
   sound("sting", "giant_footsteps", "Giant footsteps", "thud", "Two distant booms leave a long rumbling echo.", 0.65),
   sound("sting", "bones_rattle", "Bones rattle", "crypt", "Dry clattering heap of hard objects scraping and tumbling.", 0.65),
   sound("sting", "evil_laugh", "Evil laugh", "dread", "A low, wheezing chuckle.", 0.65),
-  sound("sting", "footsteps_approaching", "Approaching footsteps", "dungeon", "Slow weighty steps with a cavernous echo, growing louder.", 0.65),
-  sound("sting", "footsteps_running", "Running footsteps", "chase", "Quick crunchy footfalls.", 0.65),
+  sound("sting", "footsteps_approaching", "Heels in a hallway", "dungeon", "Sharp heel clicks echo down a corridor, getting closer.", 0.65),
+  sound("sting", "footsteps_running", "Light running steps", "chase", "Quick, light footfalls on wet grass, suited to a small runner.", 0.65),
   sound("sting", "door_knock", "Door knock", "door_slam", "Three hollow evenly spaced knocks.", 0.65),
   sound("sting", "lock_unlock", "Lock opens", "door_locked", "Latch turns, rattles and engages.", 0.65),
   sound("sting", "chest_open", "Chest open", "coin", "Heavy mechanism clicks in two stages.", 0.65),
@@ -709,11 +709,82 @@ const STINGS: AmbienceCue[] = [
   sound("sting", "human_gasp", "Human gasp", "scream", "One long, breathy gasp.", 0.65),
 ];
 
-export const AMBIENCE_CUES: AmbienceCue[] = [...BEDS, ...MUSIC, ...STINGS];
+// Creature voices, movement and encounter cues. Apart from the rest because
+// the GM's tool does not list them (ambience-tools.ts): a fight hands the
+// storyteller the ones its creatures call for, and sixty-four more ids in
+// every call took a 48K local model's window below what the game needs.
+const CREATURE_STINGS: AmbienceCue[] = [
+  sound("sting", "arena_roar", "Arena roar", "crowd", "A stadium erupts in a single wave of cheering.", 0.49),
+  sound("sting", "drone_pass", "Small drone pass", "chase", "A small quadcopter darts past with a brief rising whine.", 0.46),
+  sound("sting", "heavy_drone", "Heavy drone flyby", "battle", "A deep rotor pulse swells beneath a passing jet.", 0.56),
+  sound("sting", "boots_walking", "Walking boots", "dungeon", "Three measured boot steps with a firm heel and a scuff.", 0.55),
+  sound("sting", "paws_running", "Running paws", "wolf_howl", "A dog bounds past over grass, close and fast.", 0.56),
+  sound("sting", "shambling_steps", "Shambling steps", "crypt", "Uneven footfalls with a dragging scrape between them.", 0.54),
+  sound("sting", "servo_move", "Servo movement", "forge", "A motor whirs and stops against a mechanical catch.", 0.47),
+  sound("sting", "boots_running", "Running boots", "chase", "A short burst of adult running strides on a hard surface.", 0.55),
+  sound("sting", "rat_squeak", "Rat squeaks", "sewer", "Several sharp little squeaks in quick succession.", 0.44),
+  sound("sting", "electric_arc", "Electrical arc", "thunder", "A brief electrical buzz breaks into sharp snapping sparks.", 0.5),
+  sound("sting", "heavy_electric_arc", "Heavy electrical arc", "thunder", "A rising electrical buzz breaks into a thunderous crack and trailing sparks.", 0.375),
+  sound("sting", "armor_steps", "Armored steps", "sword_clash", "Measured boots accompanied by the clink of mail and shifting plates.", 0.54),
+  sound("sting", "footsteps_soft", "Quiet footsteps", "dungeon", "Three light shoe contacts with very little echo.", 0.44),
+  sound("sting", "legs_skitter", "Skittering legs", "cave", "Many tiny rapid taps move past and stop.", 0.5),
+  sound("sting", "shallow_wading", "Shallow wading", "splash", "Feet push through a puddle with small splashes and trailing drips.", 0.54),
+  sound("sting", "heavy_tread", "Heavy tread", "thud", "Three slow, close footfalls with weight behind them.", 0.59),
+  sound("sting", "wings_small", "Small wings", "forest", "A short flutter of individual wingbeats.", 0.54),
+  sound("sting", "wings_insect", "Insect wings", "swamp", "A single set of wings buzzes and flutters past.", 0.45),
+  sound("sting", "steam_vent", "Steam vent", "forge", "A mechanical click gives way to a short rush of steam.", 0.48),
+  sound("sting", "clockwork_turn", "Clockwork winding", "forge", "A lever turns, gears chatter and the catch engages.", 0.52),
+  sound("sting", "digital_glitch", "Digital glitch", "arcane", "An electronic signal skips, distorts and cuts out.", 0.45),
+  sound("sting", "hydraulic_step", "Hydraulic step", "forge", "A piston extends with a whine and a heavy joint locks into place.", 0.54),
+  sound("sting", "slime_slide", "Slime sliding", "sewer", "A wet mass stretches and peels away with a sticky pop.", 0.53),
+  sound("sting", "many_heads", "Overlapping growls", "roar", "Three different throats growl over one another.", 0.58),
+  sound("sting", "many_hisses", "Overlapping hisses", "swamp", "A succession of hisses rises over a low rasp.", 0.49),
+  sound("sting", "water_surge", "Surging water", "splash", "Water churns, swells and washes away.", 0.54),
+  sound("sting", "mandibles_click", "Clicking mandibles", "swamp", "A hard, irregular series of insect-like clicks.", 0.49),
+  sound("sting", "wrappings_drag", "Dragging wrappings", "crypt", "Several dry folds of cloth scrape and drag.", 0.46),
+  sound("sting", "roots_creak", "Creaking roots", "forest", "Wood strains, fibres crackle and a branch groans.", 0.53),
+  sound("sting", "burrow_pass", "Burrowing", "cave", "Displaced gravel rolls over a deep moving rumble.", 0.55),
+  sound("sting", "small_chatter", "Creature chatter", "cave", "A short, throaty chattering call with a higher reply.", 0.51),
+  sound("sting", "siren_song", "Siren song", "arcane", "A soft, wordless vocal chord hangs in the air.", 0.51),
+  sound("sting", "maw_snap", "Snapping jaws", "thud", "A wet intake ends in a sharp chomp.", 0.53),
+  sound("sting", "hound_bark", "Hound bark", "wolf_howl", "A close warning bark trails off into a growl.", 0.55),
+  sound("sting", "radio_static", "Radio static", "arcane", "A radio signal breaks through a burst of interference.", 0.42),
+  sound("sting", "wind_howl", "Howling gust", "wind", "A high gust builds to a hollow howl and fades.", 0.45),
+  sound("sting", "solo_yell", "Lone battle yell", "battle", "One fighter bellows without words.", 0.52),
+  sound("sting", "bull_snort", "Bull snort", "roar", "Forceful nasal snorts with a deeper grunt underneath.", 0.57),
+  sound("sting", "cloth_flap", "Heavy cloth", "chase", "A sheet of fabric unfurls with a low snap.", 0.51),
+  sound("sting", "kit_shift", "Shifting gear", "chain", "Leather flexes and small metal fittings clink.", 0.49),
+  sound("sting", "mechanical_growl", "Mechanical growl", "wolf_howl", "A canine warning growl with a motor turning underneath.", 0.54),
+  sound("sting", "jackal_yelp", "Wild canine yelp", "wolf_howl", "A high, laughing series of wild canine barks.", 0.47),
+  sound("sting", "injector_hiss", "Injector hiss", "heal", "A plunger clicks and releases a short puff of air.", 0.5),
+  sound("sting", "turbine_flyby", "Turbine flyby", "battle", "A large aircraft roars overhead and recedes.", 0.55),
+  sound("sting", "cloak_shift", "Cloaking field", "arcane", "A rising electronic sweep breaks up and disappears.", 0.48),
+  sound("sting", "living_flame", "Living flame", "spell_fire", "A broad rush of fire settles into crackling sparks.", 0.53),
+  sound("sting", "colossal_call", "Colossal bellow", "roar", "A deep bellow rolls into a long, rough roar.", 0.58),
+  sound("sting", "watch_whistle", "Watch whistle", "horn", "Two sharp signals from a metal whistle.", 0.39),
+  sound("sting", "charge_up", "Weapon charging", "spell_thunder", "A rising electronic note vibrates with electrical energy.", 0.48),
+  sound("sting", "rail_pass", "Rail pass", "forge", "A distant metallic warning and a rush of passing steel.", 0.51),
+  sound("sting", "loom_cycle", "Loom shuttle", "forge", "A wooden shuttle slides and knocks against the frame.", 0.5),
+  sound("sting", "ritual_murmur", "Ritual humming", "temple", "A deep, wordless hum rises and falls in pitch.", 0.49),
+  sound("sting", "heavy_engine", "Heavy engine", "forge", "A diesel engine revs once under load.", 0.57),
+  sound("sting", "raptor_cry", "Hawk cry", "crow", "A hawk calls twice with a short echo.", 0.45),
+  sound("sting", "owl_bellow", "Owl bellow", "forest", "A low hoot breaks into a coarse, rising bellow.", 0.55),
+  sound("sting", "wyrmling_call", "Wyrmling call", "roar", "A short, high rasp with a growling tail.", 0.55),
+  sound("sting", "boar_grunt", "Boar grunt", "forest", "Two short, guttural pig grunts.", 0.54),
+  sound("sting", "vial_clink", "Vial clink", "heal", "A stopper pops and small glass bottles knock together.", 0.48),
+  sound("sting", "ad_chime", "Advertising chime", "bell", "Three bright rising notes with a hint of distortion.", 0.42),
+  sound("sting", "microbots_unfold", "Microbots unfolding", "forge", "Several tiny motors open and click into place.", 0.49),
+  sound("sting", "foghorn_call", "Foghorn", "horn", "A low maritime horn hangs over the water.", 0.53),
+  sound("sting", "shutter_click", "Camera shutter", "door_locked", "A mechanical shutter trips with a crisp double click.", 0.52),
+  sound("sting", "watch_tick", "Watch ticking", "turn", "Three short, isolated ticks.", 0.44),
+  sound("sting", "oar_stroke", "Oar stroke", "splash", "An oar dips, pulls and clears the water.", 0.53),
+];
+
+export const AMBIENCE_CUES: AmbienceCue[] = [...BEDS, ...MUSIC, ...STINGS, ...CREATURE_STINGS];
 
 export const BED_CUES = BEDS;
 export const MUSIC_CUES = MUSIC;
-export const STING_CUES = STINGS;
+export const STING_CUES = [...STINGS, ...CREATURE_STINGS];
 
 const BY_ID = new Map(AMBIENCE_CUES.map((cue) => [cue.id, cue]));
 
@@ -728,6 +799,12 @@ export function cuesForLayer(layer: AmbienceLayer): AmbienceCue[] {
 // Ids only, for a zod enum or a tool's `enum` list.
 export function cueIds(layer: AmbienceLayer): string[] {
   return cuesForLayer(layer).map((cue) => cue.id);
+}
+
+// The one-shots a storyteller picks from at any moment, without the creature
+// cues a fight suggests by name.
+export function sceneStingIds(): string[] {
+  return STINGS.map((cue) => cue.id);
 }
 
 // `{ value, label }` options for a console select. The empty option is the

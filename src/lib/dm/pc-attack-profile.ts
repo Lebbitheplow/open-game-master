@@ -19,6 +19,7 @@ import { isValidExpression } from "@/lib/dice";
 import { acBreakdownFor, computeSheetDerived, spellAbilityFor, spellAttackFor, type SheetDerived, castsSpells } from "@/lib/srd";
 import { spellDamageFor, spellEngineName, spellFactsFor, spellMechanicsFor, spellSchoolFor, storedSpellAttack } from "@/lib/content";
 import { splitDamageExpression } from "@/lib/dm/aoe-parts";
+import type { DiceTarget } from "@/lib/srd/target-dice-logic";
 import { spellDamageRiders } from "@/lib/srd/spell-damage-riders";
 import { isMeleeSpellAttack } from "@/lib/dm/spell-attack-riders";
 import type { ConditionMetaMap } from "@/lib/dm/condition-logic";
@@ -114,7 +115,9 @@ export function buildAttackProfile(
   // How many tiles lie between the attacker and the target, when the board
   // knows (a thrown weapon past its reach is a ranged attack).
   // `ownTurn`: the swing is made on the attacker's own turn (Long-Limbed).
-  target: { apart: number | null; ownTurn?: boolean } = { apart: null },
+  // `creature`: who it is aimed at, for a spell whose dice follow its target
+  // (src/lib/srd/target-dice-logic.ts).
+  target: { apart: number | null; ownTurn?: boolean; creature?: DiceTarget } = { apart: null },
 ): BuiltAttack | ToolError {
   const derived = computeSheetDerived(sheet);
   const riders = combatRiders(sheet);
@@ -276,6 +279,7 @@ export function buildAttackProfile(
       spell: spellName,
       userIds: sheetSpellAuthors(sheet),
       casterLevel: sheet.level,
+      target: target.creature,
     });
     // A spell attack that deals no damage (Ray of Enfeeblement) rolls none.
     const damageArg = scaled?.dice ?? ((args.damage ?? "").trim() || (resolvedMech?.mech.noDamage ? "0" : ""));
@@ -295,7 +299,7 @@ export function buildAttackProfile(
     // last dice ride the blow under their own type, as a magic weapon's do,
     // so each meets its own resistance and a critical doubles both. The whole
     // sum used to land as the first type.
-    const secondType = resolvedMech?.mech.secondType;
+    const secondType = resolvedMech?.mech.secondType ?? scaled?.secondType;
     const [firstDice, secondDice] = splitDamageExpression(damageArg, secondType) ?? [];
     const spellRiders = spellDamageRiders(sheet, { school: spellSchoolFor(spellName, sheetSpellAuthors(sheet)), damageType: mechDamageType || args.damageType, secondType, level: facts?.level ?? 0, classes: facts?.classes });
     // A rider's die is written beside the dice of the type that earned it:

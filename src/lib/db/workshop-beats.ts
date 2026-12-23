@@ -1,7 +1,9 @@
 import { forgetRecordVersions, keepRecordVersion } from "@/lib/db/record-versions";
+import { cardSaved, cardToSave } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import {
   MAX_BEATS,
+  cardVersionData,
   normalizeBeatKind,
   normalizeLinks,
   normalizeRoutes,
@@ -85,13 +87,17 @@ export function countBeats(campaignId: string): number {
 
 export function insertBeat(
   campaignId: string,
-  beat: Omit<Beat, "id">,
+  sent: Omit<Beat, "id">,
 ): Beat | { error: string } {
   // A board is a thinking space, not a database: past a certain size it has
   // stopped being one board and the DM wants a second workshop.
   if (countBeats(campaignId) >= MAX_BEATS) {
     return { error: `A board holds ${MAX_BEATS} cards. Split this into a second workshop.` };
   }
+  return getDatabase().transaction(() => addBeat(campaignId, cardToSave(campaignId, null, sent)))();
+}
+
+function addBeat(campaignId: string, beat: Omit<Beat, "id">): Beat {
   const id = crypto.randomUUID();
   const now = nowIso();
   getDatabase()
@@ -114,18 +120,26 @@ export function insertBeat(
       now,
       now,
     );
-  return getBeat(id) as Beat;
+  const made = getBeat(id) as Beat;
+  // A card that uses a WorldForge secret is one with it from the start.
+  cardSaved(campaignId, null, made);
+  return made;
 }
 
 export function updateBeat(
   campaignId: string,
   beatId: string,
-  beat: Omit<Beat, "id">,
+  sent: Omit<Beat, "id">,
 ): Beat | null {
   const before = getBeatIn(campaignId, beatId);
   if (!before) {
     return null;
   }
+  return getDatabase().transaction(() => writeBeat(campaignId, before, cardToSave(campaignId, before, sent)))();
+}
+
+function writeBeat(campaignId: string, before: Beat, beat: Omit<Beat, "id">): Beat {
+  const beatId = before.id;
   // The card as it was, for "Earlier versions" (src/lib/db/record-versions.ts).
   // Where it sits on the board is not part of it: dragging a card is not an
   // edit worth a version.
@@ -148,7 +162,9 @@ export function updateBeat(
       nowIso(),
       beatId,
     );
-  return getBeat(beatId);
+  // A card that uses a WorldForge secret writes the secret too.
+  cardSaved(campaignId, before, getBeat(beatId) as Beat);
+  return getBeat(beatId) as Beat;
 }
 
 // Deleting a card also removes every arrow pointing at it, and the route
@@ -156,12 +172,6 @@ export function updateBeat(
 // edges to missing cards), but leaving them would mean the brokenEdges count
 // grew every time a DM changed their mind, and a warning that fires
 // constantly is a warning nobody reads.
-// What a saved version of a card holds: its words, its kind, what it picks
-// and where its arrows go.
-export function cardVersionData(beat: Omit<Beat, "id">): Record<string, unknown> {
-  return { kind: beat.kind, title: beat.title, body: beat.body, links: beat.links, edges: beat.edges, routes: beat.routes ?? {} };
-}
-
 export function deleteBeat(campaignId: string, beatId: string): boolean {
   const db = getDatabase();
   forgetRecordVersions("card", campaignId, beatId);
@@ -208,6 +218,7 @@ const BEAT_LINK_KINDS = {
   mapId: "maps",
   encounterId: "encounters",
   locationId: "locations",
+  secretId: "secrets",
 } as const;
 
 export function copyBeats(

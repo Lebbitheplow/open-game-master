@@ -178,10 +178,10 @@ await test("A workshop bundle shared with another DM carries its WorldForge, ref
 await test("Entries are made and edited in WorldForge as the records they are; a pick must be one of its options.", () => {
   const { doc } = view();
   const deity = doc.types.find((type) => type.name === "Deity");
-  const made = createWorldEntity(workshopId, { typeId: deity.id, name: "The Tidemother", text: "Goddess of the drowned." });
+  const made = createWorldEntity(workshopId, { typeId: deity.id, name: "The Tidemother", tagline: "Goddess of the drowned." });
   assert.ok(made.entity, made.error);
-  const [lore] = rows(`SELECT category, body FROM lore_entries WHERE id = ?`, made.entity.id);
-  assert.equal(lore.category, "religion");
+  const [god] = rows(`SELECT kind, blurb FROM factions WHERE id = ?`, made.entity.id);
+  assert.deepEqual([god.kind, god.blurb], ["deity", "Goddess of the drowned."], "a Deity is a god characters can worship");
   const alignment = deity.fields.find((field) => field.name === "Alignment");
   const refused = updateWorldEntity(workshopId, made.entity.ref, { fields: { [alignment.id]: "very good" } });
   assert.equal(refused.entity.entry.fields[alignment.id], undefined);

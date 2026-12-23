@@ -26,6 +26,7 @@ import {
 import { tokenFootprint } from "@/lib/dm/board-reach";
 import { holdsHidden } from "@/lib/dm/board-secrets-logic";
 import { footprintTiles } from "@/lib/battlemap/footprint";
+import { padsAfterPlacing } from "@/lib/dm/moving-parts";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
@@ -108,6 +109,8 @@ export function moveTokenFreely(
     }
   }
   placeToken(token.id, x, y);
+  // Set down by hand it springs nothing, but a plate it covers is covered.
+  padsAfterPlacing(campaign);
   publishBattleMapUpdate(campaign.id);
   const note = `The GM moved ${token.name} to ${x + 1}, ${y + 1}.`;
   recordBoardAction(campaign, note);
@@ -152,6 +155,7 @@ export function addAdhocToken(
     y: input.y,
     hidden: input.hidden === true,
   });
+  padsAfterPlacing(campaign);
   publishBattleMapUpdate(campaign.id);
   const note = `The GM placed ${named.name} on the board.`;
   recordBoardAction(campaign, note);

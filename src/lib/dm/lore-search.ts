@@ -173,6 +173,11 @@ export async function handleSearchLore(
     const arc = getCampaignById(campaignId)?.storyArc ?? null;
     for (const card of listPrepCards(campaignId)) {
       const placement = placementOf(arc, card.cardId);
+      // Found below as the WorldForge secret it uses, with who keeps it. One
+      // the arc holds is listed for its place in it.
+      if (card.secretId && category === "any" && !placement) {
+        continue;
+      }
       const standing =
         placement?.kind === "beat"
           ? `beat ${placement.number}, ${placement.status}`

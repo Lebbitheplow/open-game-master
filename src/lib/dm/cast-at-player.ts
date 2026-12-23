@@ -401,6 +401,7 @@ export function handleCastAtPlayer(
       source: args.source,
       targetIds: [sheet.id],
       sent: { save: args.saveAbility, dc: args.dc, damage: args.damage },
+      turn,
     });
     if ("error" in prepared) {
       return prepared;

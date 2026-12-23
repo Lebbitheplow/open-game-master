@@ -8,6 +8,7 @@
 // on the other side (a creature the party dominates) is struck stat block
 // against stat block (src/lib/dm/enemy-strike.ts).
 
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
 import { paBlowResists } from "@/lib/dm/genre-b-post-apocalyptic-blows";
@@ -48,6 +49,7 @@ import { enemyStrikesEcho } from "@/lib/dm/mt-fb-echo";
 import { enemyStrikesBody } from "@/lib/dm/spirit-projection";
 import { hasteActionOpen, slowedOut } from "@/lib/dm/enemy-actions";
 import { heldTurnRefusal } from "@/lib/dm/flee-logic";
+import { brokenRefusal } from "@/lib/dm/morale";
 import { enemyTurnEntry, rangedBackstop, recordEnemyTurn, routineAttacksLeft } from "@/lib/dm/enemy-turn-logic";
 import { attackHold, spellAttackHold } from "@/lib/dm/spell-planes";
 import { reachThroughProblem } from "@/lib/dm/zone-rules";
@@ -197,7 +199,7 @@ export function handleEnemyAttack(
   landWaits(campaign, turn, { tell: true });
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: enemy_attack works only in a fight. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter: enemy_attack works only in a fight. Call start_encounter first.", rawArguments);
   }
   // A mark that rode a rage now over goes before the odds are read
   // (rage-bound.ts: Ancestral Protectors).
@@ -267,6 +269,13 @@ export function handleEnemyAttack(
   const commanded = heldTurnRefusal(found, "attack");
   if (commanded) {
     return { error: commanded, refused: "rules", stop: "commanded" };
+  }
+  // A creature whose nerve broke runs or yields: no attack (issue 1501,
+  // morale.ts). A legendary strike is spent on another creature's turn and
+  // is held to it all the same.
+  const nerve = brokenRefusal(found, turn, "attack");
+  if (nerve) {
+    return nerve;
   }
   // An Echo Knight's echo, named as the board names it, is no combatant: the
   // swing is rolled against its own armor class (mt-fb-echo.ts).

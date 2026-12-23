@@ -65,6 +65,17 @@ export function footprintIndexes(width: number, at: XY, footprint: Footprint): n
   return footprintTiles(at, footprint).map((tile) => tileIndex(width, tile.x, tile.y));
 }
 
+// How many of these squares a walk cut short may keep: up to the last one
+// where its whole space is free, since passing through a friend's square is
+// allowed and stopping in it is not. Zero: it stays where it set out.
+export function stepsToRest(width: number, walked: readonly XY[], footprint: Footprint, taken: ReadonlySet<number>): number {
+  let steps = walked.length;
+  while (steps > 0 && footprintIndexes(width, walked[steps - 1], footprint).some((index) => taken.has(index))) {
+    steps -= 1;
+  }
+  return steps;
+}
+
 // Whether every tile of the footprint is inside the map.
 export function footprintFits(
   width: number,

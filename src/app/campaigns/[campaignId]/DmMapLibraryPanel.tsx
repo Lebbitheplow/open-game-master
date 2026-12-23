@@ -423,6 +423,7 @@ export function DmMapLibraryPanel({
       remove={remove}
       npcNames={npcNames}
       toasts={toasts}
+      refuse={push}
       inSheet={gallery}
     />
       </fieldset>

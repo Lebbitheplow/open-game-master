@@ -78,8 +78,8 @@
   background: rgba(52, 211, 153, 0.12);
   padding: 0 5px;
   font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.08em;
+  font-size: var(--text-caps);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #a7f3d0;
 }
@@ -213,7 +213,7 @@ html[data-theme="light"] .hand-group-clear { color: #6b4f0e; border-color: rgba(
 }
 .hand-back:is(:hover, :focus-visible) { translate: 0 -3px; border-color: rgba(244, 224, 166, 0.9); outline: none; }
 .hand-back-arrow { width: 14px; height: 14px; flex: none; }
-.hand-back-word { writing-mode: vertical-rl; font-family: var(--font-display); font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; }
+.hand-back-word { writing-mode: vertical-rl; font-family: var(--font-display); font-size: var(--text-caps); letter-spacing: 0.14em; text-transform: uppercase; }
 @keyframes hand-back-in {
   from { opacity: 0; translate: -14px 0; }
   to { opacity: 1; translate: 0 0; }

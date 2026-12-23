@@ -1,9 +1,10 @@
 "use client";
 
-import { memo, useState } from "react";
+import { memo, useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { TILE } from "@/app/campaigns/[campaignId]/battleMapCells";
+import { useLeaving } from "@/app/campaigns/[campaignId]/useLeaving";
 import {
   CONDITION_GLYPHS,
   GLYPH_TONE_COLOR,
@@ -27,7 +28,7 @@ import type { PlayerMapView } from "@/lib/battlemap/view";
 //
 // Tokens are positioned by a CSS transform on their group and keyed by id,
 // so a move is a transition (`.token-move`, --dur-move with --ease-settle)
-// rather than a redraw, and a token that leaves the board simply unmounts.
+// rather than a redraw, and a token that leaves the board fades off it (LeavingFigures).
 
 export type StageToken = PlayerMapView["tokens"][number];
 
@@ -209,6 +210,38 @@ const FILL_BY_KIND: Record<string, string> = {
   npc: "#0c1a24",
   prop: "#221d18",
 };
+
+// How long a figure that left the board takes to lift off it (--dur-move).
+const FIGURE_LEAVES_MS = 260;
+
+const figureKey = ({ token }: { token: StageToken }) => token.id;
+
+// The figures that have just left the board, each as it last stood, fading:
+// one taken out of the fight, taken off by the GM, or gone out of sight. The
+// view that no longer lists a figure no longer has its size or its health
+// either, so what is drawn is kept from the one before.
+export const LeavingFigures = memo(function LeavingFigures({ view, portraits }: { view: PlayerMapView; portraits: ReadonlyMap<string, string> }) {
+  const figures = useMemo(
+    () =>
+      view.tokens.map((token) => ({
+        token,
+        portrait: token.stamp ? `/assets/props/objects/${token.stamp}.webp` : portraits.get(token.refId),
+        footprint: view.tokenFootprint[token.id] ?? 1,
+        health: view.tokenHealth[token.id],
+      })),
+    [view, portraits],
+  );
+  const gone = useLeaving(figures, figureKey, FIGURE_LEAVES_MS, view.mapId).filter((entry) => entry.leaving);
+  return gone.length ? (
+    <g data-layer="leaving" pointerEvents="none" aria-hidden="true">
+      {gone.map(({ row, key }) => (
+        <g key={key} className="token-out" data-token-leaving={key}>
+          <TokenFigure {...row} isCurrent={false} held={false} clickable={false} showsNumbers={false} />
+        </g>
+      ))}
+    </g>
+  ) : null;
+});
 
 export type TokenFigureProps = {
   token: StageToken;

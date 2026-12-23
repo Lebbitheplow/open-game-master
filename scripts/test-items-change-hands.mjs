@@ -492,7 +492,14 @@ await test("A thing only held out, which the second look says nobody took, sends
   assert.equal(looks.length, 2);
   assert.match(looks[0], /^Ask: taken\n[\s\S]*Thing: brass lantern\nCharacter: Jason\n\nPlayer's words:\n<<<\nJason: What does he want for the lantern\?\n>>>/);
   assert.match(looks[1], /^Ask: paid\n[\s\S]*Money: 2 sp\nCharacter: Jason/);
-  assert.equal(String(model.lookRequests[0].messages[0].content), readerSystem((await import("../src/lib/srd/index.ts")).SRD_SKILLS.map((skill) => skill.id), false), "on the claims reader's own system prompt");
+  // Both ride the claims reader's own system prompt, as the read of this very
+  // passage sent it: a server that keeps a prompt by its opening words has
+  // read it already. The shortest one is not it at every table (2026-12-22).
+  const opening = (body) => String(body.messages[0].content);
+  const claimsRead = opening(model.readerRequests.at(-1));
+  assert.ok(claimsRead.length > readerSystem((await import("../src/lib/srd/index.ts")).SRD_SKILLS.map((skill) => skill.id), false).length, "this passage's claims read is one of the longer ones");
+  assert.equal(opening(model.itemRequests[0]), claimsRead);
+  assert.equal(opening(model.lookRequests[0]), claimsRead);
   // The same passage with a look that says he took it: sent back, as ever.
   fresh();
   // (Told in words of its own: a passage that repeats an earlier one is sent

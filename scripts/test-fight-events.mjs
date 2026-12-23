@@ -458,6 +458,28 @@ await test("a board swapped for another map mid-fight is left alone, and the GM 
   await person.invoke("end_encounter", { outcome: "truce" });
 });
 
+await test("ground scripted to open into a pit drops who stands there, and leaves alone who was already down one", async () => {
+  // The south half of the bridge is a pit before the fight begins.
+  const halfPit = createPreparedMap({ campaignId: person.campaignId, name: "The dug gorge", width: WIDTH, height: HEIGHT, terrain: gorge((x, y) => (x !== 6 || y === 4 ? "." : y === 5 ? "&" : "|")), ambient: "bright", theme: "field", seed: 99 });
+  const events = [{ trigger: { kind: "falls", slot: 0 }, actions: [{ kind: "ground", tiles: BRIDGE_SQUARES, terrain: "pit" }] }];
+  await deployGorge(person, "Gorge, dug", { ...GORGE, hidden: [1], events }, { ...MAP, mapId: halfPit.id });
+  const slots = slotsOf(person);
+  await person.invoke("damage_enemy", { enemyId: slots[0], amount: 100 });
+  const board = boardOf(person);
+  assert.equal(at(board.drawnTerrain, 6, 4), "&");
+  const above = getEnemy(slots[1]);
+  const below = getEnemy(slots[2]);
+  const token = getTokenByRef(board.id, slots[1]);
+  assert.deepEqual([token.x, token.y], [6, 4], "it was set on the pit's edge instead of falling in");
+  assert.ok(above.currentHp < above.maxHp, "the floor opened under it and it took no fall");
+  assert.ok(above.conditions.some((entry) => /prone/i.test(JSON.stringify(entry))), "it landed on its feet");
+  assert.equal(below.currentHp, below.maxHp, "the one already on the pit's floor fell again");
+  const line = tableLines(person).find((entry) => /The floor drops open onto a pit\./.test(entry));
+  assert.match(line ?? "", /Someone unseen falls 10 feet into the pit/);
+  assert.equal(line.includes(above.displayName), false, "the goblin the GM keeps hidden was named as it fell");
+  await person.invoke("end_encounter", { outcome: "truce" });
+});
+
 // ---- a table the AI runs ----
 
 const ai = await openWorld({ gameSettings: { dmMode: "ai" } });

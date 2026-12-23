@@ -180,8 +180,9 @@ function cutHandOff(turn: DmTurn, quotes: readonly string[]): void {
 
 // What the server did with a spell the prose cast for nothing (castSlotless):
 // cast it, rolling something the narration must now follow or not, or
-// refused it with the rules' reason.
-export type SlotlessCast = { rolled: boolean; ritual?: boolean } | { refused: string };
+// refused it with the rules' reason. `owed`: the player asked for it and the
+// server could not tell how to cast it (at whom), so the story must not have it.
+export type SlotlessCast = { rolled: boolean; ritual?: boolean } | { refused: string } | { owed: true };
 
 // What the guard leaves the turn: who speaks the narration's lines, and
 // the deeds it shows a party character commit (issue 503), which the
@@ -279,7 +280,7 @@ export async function enforceEngineBoundary(
       console.warn(`[engine-boundary] turn ${turn.id}: a cast read in words of no casting, left standing (${entry.detail})`);
       continue;
     }
-    if (!cast || !entry.cast) {
+    if (!cast || !entry.cast || "owed" in cast) {
       contradictions.push(entry);
       continue;
     }

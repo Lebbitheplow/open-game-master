@@ -23,7 +23,7 @@ import {
   PACK_ART_KEY,
   packArtSlots,
 } from "@/lib/worlds/art";
-import { worldPackSchema, type WorldPack } from "@/lib/worlds/types";
+import { monsterSoundsSchema, worldPackSchema, type WorldPack } from "@/lib/worlds/types";
 import { packIdFrom } from "@/lib/workshop/to-pack";
 import { textKey } from "@/lib/language/text-logic";
 import { CLIMATES } from "@/lib/srd/weather";
@@ -111,6 +111,7 @@ export const worldPackDraftSchema = z.object({
         cr: z.number().min(0).default(0),
         type: z.string().max(20).default(""),
         blurb: z.string().max(200).default(""),
+        sounds: monsterSoundsSchema.optional(),
       }),
     )
     .max(DRAFT_LIST_MAX)

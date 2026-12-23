@@ -184,6 +184,7 @@ export const spellMechSchema = z.object({
   // Witch Bolt's beam on later turns: unnamed here, the parse dropped it, and
   // a workshop copy's later turns dealt nothing.
   repeatDice: dice.optional(),
+  stormDice: dice.optional(),
   targetTypes: words(14).optional(),
   immuneTypes: words(14).optional(),
   sparesIntAtMost: int(1, 30).optional(),

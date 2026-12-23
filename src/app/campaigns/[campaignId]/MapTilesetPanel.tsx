@@ -74,7 +74,7 @@ export function MapTilesetPanel({
 
       {onSkin ? (
         <label className="block space-y-1">
-          <span className="font-display text-[9px] uppercase tracking-[0.14em] text-stone-500">{t("Skin")}</span>
+          <span className="font-display text-(length:--text-caps) uppercase tracking-[0.14em] text-stone-500">{t("Skin")}</span>
           <Select
             value={skin.id as string}
             label={t("Skin")}

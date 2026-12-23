@@ -8,7 +8,7 @@ import type { DmTurn } from "@/lib/db/dm-turns";
 import type { Encounter } from "@/lib/db/encounters";
 import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
-import { listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
+import { getTokenByRef, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import { publishEphemeral, publishPersisted } from "@/lib/events";
 import { spellFactsFor } from "@/lib/content";
 import { withZoneSteps } from "@/lib/dm/zone-rules";
@@ -364,14 +364,19 @@ export function walkCharacter(
   // The walk was made, so the readied move is released, struck down or not.
   const released = readied ? readied.release() : {};
   const zoneEffects = opportunity.downedAt ? [] : zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: sheet.id }, origin, walked, { careful: options.careful });
+  // A web, a trap or a floor that opened may have ended the walk short, with
+  // the squares never walked given back (zone-triggers.ts, moving-parts.ts).
+  const now = getTokenByRef(map.id, sheet.id);
+  const stands = now ?? landed;
+  const paid = now && !readied ? Math.max(0, now.movedThisRound - token.movedThisRound) : spent;
   return {
     ok: true,
     name: token.name,
-    at: `(${landed.x},${landed.y})`,
-    movementSpent: `${spent * 5} ft`,
-    movementLeft: readied ? "their own turn's movement, untouched by the readied move" : `${(fullTiles - spent) * 5} ft`,
+    at: `(${stands.x},${stands.y})`,
+    movementSpent: `${paid * 5} ft`,
+    movementLeft: readied ? "their own turn's movement, untouched by the readied move" : `${(fullTiles - paid) * 5} ft`,
     ...released,
-    ...distancesFrom(listTokens(map.id), token, landed),
+    ...distancesFrom(listTokens(map.id), token, stands),
     ...(prone ? { stood: `stood up for ${standCost * 5} ft of movement` } : {}),
     ...(setDown.length ? { dragged: draggedWords(setDown) } : {}),
     ...(opportunity.notes.length

@@ -70,6 +70,7 @@ import { releaseGrapplesOutOfReach } from "@/lib/dm/grapple";
 import { publishBattleMapUpdate } from "@/lib/dm/map-tools";
 import { creditFeatureTeleport } from "@/lib/dm/feature-teleport";
 import { orcishFurySpend } from "@/lib/dm/orcish-fury";
+import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 
 // `x`, `y`: the square a leap lands on (Rabbit Hop).
 export type SpeciesSpendArgs = { variant?: string; x?: number; y?: number };
@@ -475,6 +476,8 @@ function rabbitHop(campaign: Campaign, sheet: CharacterSheet, args: SpeciesSpend
   // The leap draws no opportunity attack, and is not the turn's movement.
   moveToken(token.id, args.x, args.y, token.movedThisRound);
   releaseGrapplesOutOfReach(campaign);
+  // What it lands on: a web, a plate, a rotten floor.
+  const met = zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: sheet.id }, { x: token.x, y: token.y }, [{ x: args.x, y: args.y }]);
   publishBattleMapUpdate(campaign.id);
   publishSheet(campaign, sheet.id);
   return {
@@ -483,7 +486,7 @@ function rabbitHop(campaign: Campaign, sheet: CharacterSheet, args: SpeciesSpend
     cost: "their bonus action",
     left: `${state.max - state.used - 1}/${state.max}`,
     refills: "on a long rest",
-    applied: [`${sheet.name} leaps ${plan.feet} feet to (${args.x},${args.y}), drawing no opportunity attacks.`],
+    applied: [`${sheet.name} leaps ${plan.feet} feet to (${args.x},${args.y}), drawing no opportunity attacks.`, ...met],
   };
 }
 

@@ -2,6 +2,7 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getTemplateSetup, listEncounterTemplates, setTemplateCued, type EncounterTemplate } from "@/lib/db/encounter-templates";
 import { layFightSetup } from "@/lib/workshop/fight-setup";
 import { getActiveEncounter, getEncounterNote } from "@/lib/db/encounters";
+import { listRemovals } from "@/lib/db/fight-removals";
 import { getPreparedMap } from "@/lib/db/prepared-maps";
 import { describeExtras, fightNoteLine, formatRoster, rosterSummary, savedMapNote } from "@/lib/dm/encounter-template-logic";
 import { preparedFit } from "@/lib/dm/prepared-fit";
@@ -118,12 +119,14 @@ export const runPreparedEncounterTool: ToolDef = {
 // 1500: the tactics an author wrote were a line of the list above, cut to
 // 120 characters, and gone from the prompt once the fight they were written
 // for had begun), and what its prepared events have done
-// (src/lib/dm/fight-events.ts). Empty for a fight with neither.
+// (src/lib/dm/fight-events.ts), and whom a person has taken out of it
+// (fight-removal.ts), whom the transcript above still names. Empty for a
+// fight with none of them.
 export function preparedFightsBlock(campaign: Campaign): string {
   const encounter = getActiveEncounter(campaign.id);
   if (encounter) {
     const note = getEncounterNote(encounter.id);
-    return [note ? fightNoteLine(note) : "", firedEventsBlock(campaign.id)].filter(Boolean).join("\n\n");
+    return [note ? fightNoteLine(note) : "", firedEventsBlock(campaign.id), takenOutLine(encounter.id)].filter(Boolean).join("\n\n");
   }
   const ready = readyTemplates(campaign.id);
   if (!ready.length) {
@@ -139,6 +142,13 @@ export function preparedFightsBlock(campaign: Campaign): string {
   });
   const more = ready.length > LISTED ? `\n(${ready.length - LISTED} more are prepared; run any by its exact name.)` : "";
   return `Prepared fights (secret; the table's prep. When the story reaches one, start it with ${RUN_PREPARED_ENCOUNTER} rather than inventing a roster):\n${lines.join("\n")}${more}`;
+}
+
+function takenOutLine(encounterId: string): string {
+  const names = listRemovals(encounterId).map((removal) => removal.name);
+  return names.length
+    ? `Taken out of this fight by hand, as if never in it: ${names.join(", ")}. Do not narrate ${names.length === 1 ? "it" : "them"} here, nor a leaving or a death.`
+    : "";
 }
 
 // The sheets an `absent` names with what goes with them, read as

@@ -46,9 +46,12 @@ export const LINK_GLYPH: Record<keyof BeatLinks, string> = {
   mapId: "system-maps",
   encounterId: "system-encounters",
   locationId: "system-region",
+  secretId: "quest-hidden",
 };
 
-export const LINK_FIELDS: Array<[keyof BeatLinks, keyof BoardInventory, string, string]> = [
+// The secret a hidden card uses is no field here: it is what the card is,
+// not something the card points at (SecretPick.tsx).
+export const LINK_FIELDS: Array<[Exclude<keyof BeatLinks, "secretId">, Exclude<keyof BoardInventory, "secrets">, string, string]> = [
   ["npcId", "npcs", "Who", "who"],
   ["mapId", "maps", "On which map", "map"],
   ["encounterId", "encounters", "Which prepared fight", "fight"],

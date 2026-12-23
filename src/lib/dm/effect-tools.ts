@@ -28,6 +28,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, unknownRef, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
 import { textKey } from "@/lib/language/text-logic";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
+import { privateNote } from "@/lib/dm/private-note";
 
 // Applying and lifting active effects, and the one helper every engine that
 // wants a modified number calls.
@@ -331,6 +332,9 @@ export function handleClearEffect(
   publishEffects(campaign.id, target.kind === "enemy" && lifting.some((effect) => maxHpShift(effect.modifiers) !== 0));
   if (known) {
     tableNote(campaign, `${args.name} lifts from ${tableName(campaign.id, target)}.`);
+  } else if (lifting.some((effect) => effect.ownerOnly)) {
+    const sheet = getSheetById(target.id);
+    if (sheet) privateNote(campaign, sheet, `${args.name} lifts from ${target.name}.`);
   }
   return { ok: true, cleared: args.name, from: target.name };
 }

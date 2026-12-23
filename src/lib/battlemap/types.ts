@@ -23,6 +23,11 @@ export const TERRAIN = {
   // crosses it, and a creature that is not flying when it ends up over it
   // falls the map's drop depth and leaves the board (src/lib/dm/drops.ts).
   chasm: "_",
+  // A hole ten feet deep (PIT_FEET): a floor that opened, a dug trap. A
+  // creature climbs down into it and out again at a climb's price, and one
+  // that is dropped or pushed into it falls the ten feet and lies there,
+  // still in the fight (src/lib/dm/drops.ts).
+  pit: "&",
   // The three below are what a GM paints and players do not see. The
   // engine never meets them: effectiveTerrain (scene.ts) hands it the ground
   // each one is, as it hands it a wall for a locked door, and the players'
@@ -65,6 +70,15 @@ export function isMirror(ch: string): boolean {
 // drop (it holds whoever steps on it), whatever it looks like.
 export function isDrop(ch: string): boolean {
   return ch === TERRAIN.chasm;
+}
+
+// The depth of every pit (SRD 5.1, Traps: a simple pit is 10 feet deep, 1d6
+// falling damage). Deeper than that is a chasm.
+export const PIT_FEET = 10;
+
+// Ground that opens under whoever stands on it.
+export function isOpening(ch: string): boolean {
+  return ch === TERRAIN.chasm || ch === TERRAIN.pit;
 }
 
 export type AmbientLight = "bright" | "dim" | "dark";
@@ -220,6 +234,8 @@ export type MoveTraits =
       // extra: Mobile on a turn its holder Dashed (src/lib/srd/feat-moves.ts).
       anyGround?: boolean;
       climbs?: boolean;
+      // In the air: the ground below costs nothing extra, whatever it is.
+      flies?: boolean;
       // A centaur's Equine Build: each foot climbed costs 4 more, so a climb
       // square costs 5 (a climbing speed still makes it 1).
       hardClimb?: boolean;
@@ -257,15 +273,28 @@ export function crawlExtra(traits: MoveTraits): number {
 }
 
 export function moveCost(ch: string, traits: MoveTraits = false): number {
+  if (typeof traits === "object" && traits.flies) {
+    return 1;
+  }
   const swims = typeof traits === "boolean" ? traits : Boolean(traits.swims);
   if (ch === TERRAIN.water || ch === TERRAIN.mirrorpool) {
     return swims ? 1 : 2;
   }
-  if (ch === TERRAIN.climb) {
+  if (ch === TERRAIN.climb || ch === TERRAIN.pit) {
     return typeof traits === "object" && traits.climbs ? 1 : typeof traits === "object" && traits.hardClimb ? 5 : 2;
   }
   const stride = typeof traits === "object" && Boolean(traits.landStride || traits.anyGround);
   return ch === TERRAIN.difficult && !stride ? 2 : 1;
+}
+
+// The same for a step whose start is known. A pit is climbed at its rim, down
+// and up alike; along its floor nobody climbs. `from` null: not known, and
+// the square stepped onto speaks for itself.
+export function stepCost(from: string | null, to: string, traits: MoveTraits = false): number {
+  if (from !== TERRAIN.pit) {
+    return moveCost(to, traits);
+  }
+  return to === TERRAIN.pit ? 1 : Math.max(moveCost(to, traits), moveCost(TERRAIN.pit, traits));
 }
 
 // A character's walking traits from their features: a swimming speed, Land's

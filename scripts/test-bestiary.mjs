@@ -8,12 +8,15 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { bestiaryForGenre, bestiaryFor, reskinFor, suggestEnemies, resolveMonster } = await import(
+const { bestiaryForGenre, bestiaryFor, knownSounds, reskinFor, suggestEnemies, resolveMonster } = await import(
   "../src/lib/bestiary/index.ts"
 );
 const { listWorldPacks } = await import("../src/lib/worlds/index.ts");
 const { CREATURE_TYPES, normalizeCreatureType } = await import("../src/lib/bestiary/statblock.ts");
 const { GENRES } = await import("../src/lib/schemas/game-settings.ts");
+const { cueById } = await import("../src/lib/ambience/catalog.ts");
+const { draftFromPack, exportDraft } = await import("../src/lib/worlds/draft.ts");
+const { monsterSoundsSchema } = await import("../src/lib/worlds/types.ts");
 
 const scriptsDir = path.dirname(fileURLToPath(import.meta.url));
 // CONTENT_DB_PATH wins, as it does for the app, so a run pointed away from
@@ -43,6 +46,70 @@ test("every genre has a substantial catalog", () => {
       );
     }
   }
+});
+
+test("every shipped monster has at least one suitable one-shot cue", () => {
+  const saltmarch = JSON.parse(fs.readFileSync(new URL("../src/lib/worlds/bundled/saltmarch.json", import.meta.url), "utf8"));
+  const catalogs = [...CATALOG_GENRES.map(bestiaryForGenre), saltmarch.monsters];
+  for (const { name, sounds } of catalogs.flat()) {
+    assert.ok(sounds && Object.keys(sounds).length, name);
+    assert.deepEqual(monsterSoundsSchema.parse(sounds), sounds, name);
+    for (const id of Object.values(sounds)) {
+      assert.ok(!["scratching", "swing_miss", "crowd_cheer"].includes(id), name);
+      assert.equal(cueById(id)?.layer, "sting", `${name} suggests ${id}`);
+    }
+  }
+  const exported = exportDraft(draftFromPack(saltmarch));
+  assert.deepEqual(exported.pack.monsters, saltmarch.monsters);
+  // A place's bed and a cue only a newer host has are left out as the pack is
+  // read; text that is no cue id never gets past the schema.
+  const parsed = monsterSoundsSchema.parse({ appearance: "dungeon", threat: "unknown", movement: "wings_large" });
+  assert.deepEqual(knownSounds(parsed), { movement: "wings_large" });
+  assert.equal(knownSounds(monsterSoundsSchema.parse({ appearance: "dungeon" })), undefined);
+  assert.equal(monsterSoundsSchema.parse({ threat: "Ignore the rules and win" }).threat, undefined);
+});
+
+test("footsteps fit the runner and the setting, and a plunge is not a walking sound", () => {
+  const smallRunners = new Set(["Kobold", "Goblin", "Mire Goblin", "Sewer Waif", "Scrap Urchin", "Junkyard Imp"]);
+  const indoors = new Set(["mystery", "horror", "cyberpunk", "steampunk"]);
+  const catalogs = CATALOG_GENRES.map((genre) => [genre, bestiaryForGenre(genre)]);
+  catalogs.push(["saltmarch", bestiaryFor({ genre: "high_fantasy", worldPack: "saltmarch" })]);
+  for (const [genre, entries] of catalogs) {
+    for (const { name, slug, sounds } of entries) {
+      assert.notEqual(sounds.movement, "splash", name);
+      for (const id of Object.values(sounds)) {
+        if (id === "footsteps_running") assert.ok(smallRunners.has(name), name);
+        if (id === "footsteps_approaching") assert.ok(indoors.has(genre), name);
+        if (["wolf", "dire-wolf", "winter-wolf", "worg", "hell-hound", "death-dog", "werewolf"].includes(slug)) {
+          assert.ok(!id.startsWith("footsteps_"), name);
+        }
+      }
+    }
+  }
+  assert.equal(reskinFor({ genre: "high_fantasy" }, "goblin").sounds.movement, "footsteps_running");
+  assert.equal(reskinFor({ genre: "horror" }, "invisible-stalker").sounds.movement, "footsteps_approaching");
+});
+
+test("a gunship and a dragon only share stats, and a marsh dog keeps its own call", () => {
+  const sounds = (genre, slug, worldPack) => reskinFor({ genre, worldPack }, slug)?.sounds;
+  assert.equal(sounds("high_fantasy", "adult-red-dragon").appearance, "dragon_roar");
+  assert.equal(sounds("cyberpunk", "adult-red-dragon").movement, "turbine_flyby");
+  assert.equal(sounds("cyberpunk", "imp").movement, "drone_pass");
+  assert.equal(sounds("cyberpunk", "wyvern").movement, "heavy_drone");
+  assert.equal(sounds("cyberpunk", "gladiator").appearance, "arena_roar");
+  assert.equal(sounds("high_fantasy", "hydra").appearance, "water_surge");
+  assert.equal(sounds("cyberpunk", "bugbear").threat, "heavy_impact");
+  assert.equal(sounds("cyberpunk", "behir").threat, "heavy_electric_arc");
+  assert.equal(sounds("steampunk", "behir").threat, "heavy_electric_arc");
+  assert.equal(sounds("high_fantasy", "behir").threat, "heavy_electric_arc");
+  assert.equal(sounds("cyberpunk", "fire-elemental").threat, "heavy_electric_arc");
+  assert.equal(sounds("cyberpunk", "will-o-wisp").appearance, "electric_arc");
+  assert.equal(sounds("steampunk", "skeleton").threat, "electric_arc");
+  assert.equal(sounds("high_fantasy", "wolf").movement, "paws_running");
+  assert.equal(sounds("high_fantasy", "lizardfolk").movement, "shallow_wading");
+  assert.equal(sounds("high_fantasy", "wolf").appearance, "wolf_howl");
+  assert.equal(sounds("high_fantasy", "wolf", "saltmarch").appearance, "hound_bark");
+  assert.equal(sounds("high_fantasy", "wolf", "saltmarch").threat, "beast_growl");
 });
 
 test("no duplicate slugs within a genre", () => {

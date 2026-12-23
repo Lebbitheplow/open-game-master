@@ -309,7 +309,7 @@ export function contest(
     let pushed = pushTokenAway(campaign, encounter.id, sheet.id, enemy.id);
     let feet = 5;
     // Each further square on the same line, until something is in the way.
-    for (let more = 0; pushed.moved && more < pushFurther; more += 1) {
+    for (let more = 0; pushed.moved && !pushed.fell && more < pushFurther; more += 1) {
       const next = pushTokenAway(campaign, encounter.id, sheet.id, enemy.id);
       if (!next.moved) {
         break;

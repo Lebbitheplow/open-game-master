@@ -12,6 +12,8 @@ import { offSide, SideBadge } from "@/app/campaigns/[campaignId]/SideBadge";
 import { ConditionChip, type FaceLookup } from "@/app/campaigns/[campaignId]/BoardChrome";
 import { enemyFace } from "@/lib/enemy-face-logic";
 import { enemyStanding } from "@/lib/dm/gm-tracker-logic";
+import { TakenOutStrip, TakeOutButton, useTakeOut } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
+import { useLeaving } from "@/app/campaigns/[campaignId]/useLeaving";
 import { orderFaceLookup } from "@/app/campaigns/[campaignId]/order-faces";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
@@ -23,6 +25,11 @@ function crLabel(cr: number): string {
   if (cr === 0.5) return "1/2";
   return String(cr);
 }
+
+// How long a creature that left the roster takes to fold away (--dur-quick).
+const ROW_LEAVES_MS = 200;
+
+const rowKey = (enemy: PublicEncounter["enemies"][number]) => enemy.id;
 
 // Live enemy roster during combat. Deliberately vague: players see health
 // states, never numbers; exact HP stays on the server.
@@ -64,6 +71,16 @@ export function EncounterPanel({
     }
     return [...byKey.entries()].map(([key, members]) => ({ key, members }));
   }, [encounter.enemies]);
+  // Only a removal takes a row off the roster: the dead and the fled stay.
+  const leaving = useLeaving(encounter.enemies, rowKey, ROW_LEAVES_MS, encounter.id).filter((entry) => entry.leaving);
+
+  // Whoever steers the story can take out a creature that should not be here.
+  // The GM's tracker below has it in each row's quick actions, so the roster
+  // offers it there only for one with no row in the order: a mount its rider
+  // steers, or anybody before initiative is in.
+  const takeOut = useTakeOut(campaignId);
+  const inOrder = useMemo(() => new Set(encounter.orderReady ? encounter.order.map((entry) => entry.id) : []), [encounter.orderReady, encounter.order]);
+  const offersTakeOut = (enemyId: string) => steersStory && takeOut.offered && !(canEditOrder && inOrder.has(enemyId));
 
   // Faces for the order (order-faces.ts), shared with the TV's ribbon.
   const faceOf = useMemo<FaceLookup>(() => orderFaceLookup(sheets, encounter.enemies, genre), [sheets, encounter.enemies, genre]);
@@ -114,7 +131,7 @@ export function EncounterPanel({
         embedded ? "p-3" : "p-4",
       )}
     >
-      <header className="mb-2 flex items-center justify-between">
+      <header className="mb-2 flex flex-wrap items-center justify-between gap-x-2">
         <h2 className="flex items-center gap-1.5 text-sm font-semibold text-red-300">
           <Swords className="size-4" />
           {t("Combat")}
@@ -130,7 +147,7 @@ export function EncounterPanel({
             type="button"
             onClick={canEditOrder ? endFight : forceEnd}
             disabled={ending}
-            className="text-xs text-stone-500 hover:text-red-300 disabled:opacity-50 motion-press"
+            className="whitespace-nowrap text-xs text-stone-500 hover:text-red-300 disabled:opacity-50 motion-press"
             title={canEditOrder ? t("End the fight: XP and the after-the-fight card") : t("Force-end the encounter (lead only)")}
           >
             {t("End encounter")}
@@ -202,7 +219,16 @@ export function EncounterPanel({
             </li>,
           ];
         })}
+        {leaving.map(({ row: enemy, key }) => (
+          <li key={`gone-${key}`} aria-hidden="true" data-leaving="" className="reveal-height">
+            <div>
+              <p className="truncate rounded-md border border-stone-800 px-2.5 py-3 text-sm text-stone-500">{enemy.name}</p>
+            </div>
+          </li>
+        ))}
       </ul>
+      {/* The GM's tracker keeps its own list of them, with its own way back. */}
+      {steersStory ? <TakenOutStrip className="mt-2" creatures={canEditOrder ? undefined : encounter.takenOut} takeOut={takeOut} /> : null}
       {canEditOrder ? (
         <DmInitiativePanel campaignId={campaignId} encounter={encounter} faceOf={faceOf} />
       ) : null}
@@ -311,6 +337,9 @@ export function EncounterPanel({
                   <span className="ml-1.5 shrink-0 rounded-full border border-amber-900/60 bg-amber-950/30 px-2 py-0.5 font-mono text-[10px] text-amber-200/90">
                     {enemy.currentHp}/{enemy.maxHp}{enemy.ac !== undefined ? ` ${t("AC {ac}", { ac: enemy.ac })}` : ""}
                   </span>
+                ) : null}
+                {offersTakeOut(enemy.id) ? (
+                  <TakeOutButton creature={enemy} takeOut={takeOut} className="-my-1 ml-1 text-stone-500 hover:text-ember-300" />
                 ) : null}
               </div>
               {/* A creature the party dominates (issue 503, SideBadge.tsx). */}

@@ -130,7 +130,8 @@ export function doorArgs(
     sheets = [],
     alsoNames,
     whoseTurn = "",
-  }: { properties?: Record<string, DoorField>; required?: readonly string[]; sheets?: readonly DoorRecord[]; alsoNames?: DoorAlsoNames; whoseTurn?: string },
+    unlisted = "",
+  }: { properties?: Record<string, DoorField>; required?: readonly string[]; sheets?: readonly DoorRecord[]; alsoNames?: DoorAlsoNames; whoseTurn?: string; unlisted?: string },
 ): { rawArguments: string } | { refusal: ToolError } {
   let parsed: unknown;
   try {
@@ -188,7 +189,7 @@ export function doorArgs(
         const listed = [...new Set(sheets.map((sheet) => `${sheet.name} (${sheet.id})`))];
         // Said as the handlers it stands in front of said it (travel's "names
         // nobody at this table ... Nothing moved"), for every list.
-        return { refusal: { error: `Unknown ${key} "${ref}": it names nobody at this table. Use one of: ${listed.join(", ")}. Nothing moved and nothing was spent: nothing was done for anyone in the list.`, retry: true } };
+        return { refusal: { error: `Unknown ${key} "${ref}": it names nobody at this table. Use one of: ${listed.join(", ")}. Nothing moved and nothing was spent: nothing was done for anyone in the list.${unlisted ? ` ${unlisted}` : ""}`, retry: true } };
       }
       ids.push(id);
     }

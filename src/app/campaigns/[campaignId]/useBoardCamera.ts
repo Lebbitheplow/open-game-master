@@ -72,13 +72,16 @@ const BAND_TIGHT = 96;
 // panel covered the board to its top edge (issue 992). The share is said on
 // the stage (--hand-share), where the stylesheet caps the aim panel to it
 // and scrolls the rest. Under SHARE_SHORT the full panel cannot fit, so the
-// stylesheet lays it out in fewer rows (data-hand-share) and the cards at
-// rest slide under the frame's lower edge by what the Hand is over
-// (--hand-tuck), never so far that a card's name goes under it. A board
-// with room for the whole Hand is left as it was.
+// stylesheet lays it out in fewer rows (data-hand-share).
+//
+// At rest the cards show their tops alone, on every board: the rest of them
+// is under the frame's lower edge (--hand-tuck), down to the lowest name and
+// the head of the art below it. Whole, they covered half of a laptop's map
+// and a third of a desktop's for text nobody reads until they point at a
+// card, and a card pointed at rises whole.
 const SHARE_SHORT = 304;
-// Room kept under the lowest name.
-const NAME_CLEAR = 4;
+// How much of the art's head shows under the lowest name.
+const ART_PEEK = 20;
 // The fan's cards lean about a point this far under their top (hand.css).
 const FAN_PIVOT = 470;
 
@@ -100,7 +103,7 @@ function nameLine(fan: HTMLElement): number {
     const droop = parseFloat(slot.style.getPropertyValue("--ty")) || 0;
     line = Math.max(line, end + droop + (FAN_PIVOT - end) * (1 - Math.cos(lean)) + (card.offsetWidth / 2) * Math.sin(lean));
   }
-  return parseFloat(getComputedStyle(fan).paddingTop) + line + NAME_CLEAR;
+  return parseFloat(getComputedStyle(fan).paddingTop) + line + ART_PEEK;
 }
 
 function clearHandMarks(stage: HTMLElement): void {
@@ -120,16 +123,25 @@ function markFootBand(frame: HTMLElement): void {
   const short = share < SHARE_SHORT;
   stage.style.setProperty("--hand-share", `${share}px`);
   stage.toggleAttribute("data-hand-share", short);
-  // The Hand as it would stand untucked, against its share. The tuck in
-  // force lowers it only while the fan is shown: a picked card folds the
-  // fan away behind the aim panel.
+  // The Hand as it would stand untucked. The tuck in force lowers it only
+  // while the fan is shown: a picked card folds the fan away behind the aim
+  // panel.
   const fan = foot.querySelector<HTMLElement>(".hand-fan");
   const shown = fan?.offsetHeight ? fan : null;
   const whole = foot.offsetHeight + (shown ? parseFloat(stage.style.getPropertyValue("--hand-tuck")) || 0 : 0);
-  const tuck = short && shown ? Math.round(Math.max(0, Math.min(whole - share, shown.offsetHeight - nameLine(shown)))) : 0;
-  if (tuck) stage.style.setProperty("--hand-tuck", `${tuck}px`);
-  else stage.style.removeProperty("--hand-tuck");
-  stage.toggleAttribute("data-hand-tuck", tuck > 0);
+  // A held card's read panel lies over the cards on a short board, and needs
+  // their height: while it is open they come up as far as the share allows.
+  const under = shown ? shown.offsetHeight - nameLine(shown) : 0;
+  const reading = Boolean(foot.querySelector(".hand[data-read]"));
+  const tuck = Math.round(Math.max(0, reading ? Math.min(under, short ? whole - share : 0) : under));
+  // A fan folded away behind the aim panel keeps the tuck it had. Cleared, the
+  // cards came back whole for a frame, under a pointer resting on the Hand's
+  // heading, and the one it met stayed raised over the heading's buttons.
+  if (!fan || shown) {
+    if (tuck) stage.style.setProperty("--hand-tuck", `${tuck}px`);
+    else stage.style.removeProperty("--hand-tuck");
+    stage.toggleAttribute("data-hand-tuck", tuck > 0);
+  }
   // From the Hand's foot, which does not move, so the strip is right before
   // the cards have come down by a change in the tuck.
   const band = foot.getBoundingClientRect().bottom - frame.getBoundingClientRect().top - (whole - tuck);
@@ -513,6 +525,7 @@ export function useBoardCamera(
       if (foot && !watched.has(foot)) {
         watched.add(foot);
         observer.observe(foot);
+        reads.observe(foot, { subtree: true, attributes: true, attributeFilter: ["data-read"] });
       }
       // The turn's heading changes width with whose turn it is, and the row
       // with Undo move, which comes after a walk.
@@ -524,6 +537,8 @@ export function useBoardCamera(
       }
       markFootBand(frameEl);
     };
+    // On a short board the read panel opens over the cards and changes no size.
+    const reads = new MutationObserver(() => markFootBand(frameEl));
     const observer = new ResizeObserver(() => {
       watchFoot();
       if (!enabledRef.current) return;
@@ -559,6 +574,7 @@ export function useBoardCamera(
     return () => {
       observer.disconnect();
       mounted.disconnect();
+      reads.disconnect();
       const stage = frameEl.closest<HTMLElement>(STAGE_SELECTOR);
       if (stage) clearHandMarks(stage);
     };

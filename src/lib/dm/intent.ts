@@ -56,7 +56,9 @@ export function expectedDamage(expression: string | null | undefined): number | 
 // `moveTiles`: the squares its walk allows, as the board counts them
 // (src/lib/dm/enemy-speed.ts enemyMoveBudget: its flying speed aloft, its
 // Dashes). Without it, its printed speed through its conditions.
-export type IntentActor = { stats: Pick<EnemyStats, "attacks" | "speed">; conditions: string[]; moveTiles?: number };
+// `broken`: its nerve failed (issue 1501, src/lib/dm/morale.ts), so what it
+// looks likely to do is get away.
+export type IntentActor = { stats: Pick<EnemyStats, "attacks" | "speed">; conditions: string[]; moveTiles?: number; broken?: boolean };
 export type IntentPosition = { id: string; x: number; y: number };
 // A player character's token as the guess sees it. `down` is a PC at 0 HP:
 // on the board, but not something a monster spends its turn on.
@@ -83,6 +85,10 @@ function nearestMark(from: IntentPosition, marks: IntentMark[]): { mark: IntentM
   return best ? { mark: best.mark, tiles: best.tiles } : null;
 }
 
+// What a broken creature looks likely to do, in the words a seat with no
+// dictionary reads (an addon's board view): the dictionaries key it.
+export const FLEE_VERB = "Flee";
+
 // The likely intent: the monster's primary attack against the nearest living
 // player character it could be after. The primary attack is the first the
 // block lists, unless the mark is further than a move could close and the
@@ -93,6 +99,12 @@ export function likelyIntent(
   enemyToken: IntentPosition,
   pcTokens: IntentMark[],
 ): TokenIntent | null {
+  // A broken creature runs: a move with no mark, the only likely intent that
+  // is no attack. The board says the verb in the reader's own language
+  // (BoardIntent.tsx reads the pair "likely" and "move" as this).
+  if (enemy.broken) {
+    return { actorTokenId: enemyToken.id, verb: FLEE_VERB, verbKind: "move", targetTokenId: null, source: "likely" };
+  }
   const attacks = enemy.stats.attacks ?? [];
   if (!attacks.length) {
     return null;

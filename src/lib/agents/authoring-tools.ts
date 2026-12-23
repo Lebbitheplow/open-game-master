@@ -332,7 +332,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
     name: "odm_draft_world_entry",
     scope: "campaigns",
     description:
-      "Create or update a WorldForge entry in the workshop (a person, a place, a faction, a lore page, or any type the world has), as WorldForge saves it. typeId is one of the world's types (odm_workshop_drafts what: world); article is the entry's prose; fields are its type's fields by id; hiddenTruth is what only the GM knows. Every entry this tool writes is saved as a draft (canon: draft, so the storyteller does not treat it as established until the GM makes it canon) with the ai-draft tag.",
+      "Create or update a WorldForge entry in the workshop (a person, a place, a faction, a lore page, or any type the world has), as WorldForge saves it. typeId is one of the world's types (odm_workshop_drafts what: world); article is the entry's prose; fields are its type's fields by id; hiddenTruth is what only the GM knows. An entry of a type marked god is a god characters can worship; unheard: true makes a new faction or god one the party has not heard of yet. Every entry this tool writes is saved as a draft (canon: draft, so the storyteller does not treat it as established until the GM makes it canon) with the ai-draft tag.",
     properties: {
       ...workshopIdProp,
       ref: { type: "string", description: "Update this entry (its ref from odm_workshop_drafts, like \"npc:...\"). Left out, a new one is made." },
@@ -343,6 +343,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       tags: { type: "array", items: { type: "string" } },
       fields: OPEN_OBJECT,
       hiddenTruth: { type: "string" },
+      unheard: { type: "boolean", description: "A new faction or god only: the party has not heard of it yet, so no player sees it until the story names it or the GM shows it in Factions." },
       base: { ...OPEN_OBJECT, description: "With ref, in a shared workshop: the entry's fields as odm_workshop_drafts showed them (name, article, aliases, tags, fields, hiddenTruth). A field another author changed since is kept, and a field you both changed is refused with theirs." },
     },
     required: ["workshopId", "name"],
@@ -361,6 +362,7 @@ export const AUTHORING_TOOLS: WorkbenchTool[] = [
       return {
         ...pick(a, ["typeId", "name", "article", "aliases", "fields", "hiddenTruth", ...(a.ref ? ["base"] : [])]),
         tags: withAiTag(sent ?? existing?.tags ?? []),
+        ...(a.unheard === true && !a.ref ? { hidden: true } : {}),
         canon: "draft",
       };
     },

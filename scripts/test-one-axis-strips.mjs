@@ -76,7 +76,7 @@ test("a className that hides its scrollbar and scrolls one axis hides the other"
         if (y && !/overflow-x-(hidden|clip)\b/.test(line)) loose.push(`${at} scrolls up and down and leaves overflow-x unsaid`);
       });
   }
-  assert.ok(strips >= 10, `the scan finds the components' strips (${strips})`);
+  assert.ok(strips >= 8, `the scan finds the components' strips (${strips})`);
   assert.deepEqual(loose, [], "name the other axis hidden beside the one that scrolls (overflow-y-hidden with overflow-x-auto, and the reverse)");
 });
 

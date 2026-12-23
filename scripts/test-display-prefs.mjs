@@ -10,7 +10,7 @@ import { register } from "node:module";
 import postcss from "postcss";
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { pixelsToRem, sheetFontsToRem } = await import("./lib/font-rem.mjs");
+const { readableRem, sheetFontsToRem } = await import("./lib/font-rem.mjs");
 const { default: fontRem } = await import("./postcss-font-rem.mjs");
 const { stillMediaText } = await import("../src/lib/motion-still.ts");
 
@@ -22,28 +22,38 @@ async function test(name, fn) {
 }
 
 await test("a pixel font size or line height is the same rem at the default root", () => {
-  assert.equal(pixelsToRem("11px"), "0.6875rem");
-  assert.equal(pixelsToRem("16px"), "1rem");
-  assert.equal(pixelsToRem("12.5px"), "0.7813rem");
-  assert.equal(pixelsToRem(" 10px !important"), "0.625rem !important");
-  for (const kept of ["1.2", "1.5em", "calc(11px + 1vw)", "clamp(12px, 2vw, 16px)", "inherit", "120%", "var(--x)"]) {
-    assert.equal(pixelsToRem(kept), kept, `${kept} already says what it means`);
+  assert.equal(readableRem("font-size", "13px"), "0.8125rem");
+  assert.equal(readableRem("font-size", "16px"), "1rem");
+  assert.equal(readableRem("font-size", "12.5px"), "0.7813rem");
+  assert.equal(readableRem("line-height", " 20px !important"), "1.25rem !important");
+  for (const kept of ["1.2", "1.5em", "calc(11px + 1vw)", "clamp(12px, 2vw, 16px)", "inherit", "120%", "var(--text-mark)", "0.9rem"]) {
+    assert.equal(readableRem("font-size", kept), kept, `${kept} already says what it means`);
   }
 });
 
+await test("no text is set under 12px, whichever unit says it", () => {
+  for (const small of ["11px", "9px", "7.5px", "0.6875rem", ".57rem"]) {
+    assert.equal(readableRem("font-size", small), "0.75rem", small);
+  }
+  assert.equal(readableRem("font-size", "8px !important"), "0.75rem !important");
+  assert.equal(readableRem("line-height", "11px"), "0.875rem", "a line has room for the letters it now holds");
+  assert.equal(readableRem("font-size", "0"), "0");
+  assert.equal(readableRem("font-size", "0px"), "0rem", "text hidden by its size stays hidden");
+});
+
 await test("a whole sheet: only font-size and line-height, never a variable or another property", () => {
-  const sheet = ".a{font-size:11px;padding:11px}.b{line-height:14px}.c{--gap:11px;font-size:var(--gap)}.d{border-width:2px;font-size:9px!important}";
+  const sheet = ".a{font-size:13px;padding:11px}.b{line-height:20px}.c{--gap:11px;font-size:var(--gap)}.d{border-width:2px;font-size:9px!important}";
   assert.equal(
     sheetFontsToRem(sheet),
-    ".a{font-size:0.6875rem;padding:11px}.b{line-height:0.875rem}.c{--gap:11px;font-size:var(--gap)}.d{border-width:2px;font-size:0.5625rem !important}",
+    ".a{font-size:0.8125rem;padding:11px}.b{line-height:1.25rem}.c{--gap:11px;font-size:var(--gap)}.d{border-width:2px;font-size:0.75rem !important}",
   );
   assert.equal(sheetFontsToRem("@media (max-width: 640px) { .e { font-size: 13px } }"), "@media (max-width: 640px) { .e { font-size: 0.8125rem } }");
 });
 
-await test("the PostCSS plugin turns what Tailwind writes for text-[11px] and leaves the rest", async () => {
-  const input = ".text-\\[11px\\]{font-size:11px}.leading-\\[14px\\]{line-height:14px}.x{font-size:12px !important;width:12px}.y{font-size:1rem}";
+await test("the PostCSS plugin turns what Tailwind writes for text-[13px] and leaves the rest", async () => {
+  const input = ".text-\\[13px\\]{font-size:13px}.leading-\\[14px\\]{line-height:14px}.x{font-size:12px !important;width:12px}.y{font-size:1rem}";
   const { css } = await postcss([fontRem()]).process(input, { from: undefined });
-  assert.equal(css, ".text-\\[11px\\]{font-size:0.6875rem}.leading-\\[14px\\]{line-height:0.875rem}.x{font-size:0.75rem !important;width:12px}.y{font-size:1rem}");
+  assert.equal(css, ".text-\\[13px\\]{font-size:0.8125rem}.leading-\\[14px\\]{line-height:0.875rem}.x{font-size:0.75rem !important;width:12px}.y{font-size:1rem}");
 });
 
 await test("the PostCSS plugin is the one postcss.config.mjs runs, after Tailwind", async () => {

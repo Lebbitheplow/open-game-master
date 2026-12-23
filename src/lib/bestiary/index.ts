@@ -1,5 +1,7 @@
 import type { Genre } from "@/lib/schemas/game-settings";
 import { packFor, type SettingRef } from "@/lib/worlds/preset";
+import { cueById } from "@/lib/ambience/catalog";
+import type { MonsterSounds } from "@/lib/worlds/types";
 import { packArtKey, packArtUrl } from "@/lib/worlds/art";
 import { getEntryDetail, searchMonsters } from "@/lib/content";
 import { parseMonster, type EnemyStats } from "@/lib/bestiary/statblock";
@@ -33,6 +35,9 @@ export type BestiaryEntry = {
   // thumbnail plate it draws (monsterThumbnail in src/lib/ui.tsx).
   type: string;
   blurb: string;
+  // A reskin owns its own voice. A pack replacing a dragon with a machine
+  // should never inherit the dragon's roar, even when it supplies no cues.
+  sounds?: MonsterSounds;
   // The selected world pack's own picture for this entry, when it carries
   // one; absent, the tile draws the type's placeholder plate.
   art?: string;
@@ -50,6 +55,13 @@ const CATALOGS: Partial<Record<Genre, CatalogFile>> = {
   steampunk: steampunkJson,
 };
 
+// A pack's sounds as this server can play them: only a one-shot it knows may
+// enter a GM tool result.
+export function knownSounds(sounds: MonsterSounds | undefined): MonsterSounds | undefined {
+  const known = Object.fromEntries(Object.entries(sounds ?? {}).filter(([, id]) => id && cueById(id)?.layer === "sting"));
+  return Object.keys(known).length ? known : undefined;
+}
+
 export function bestiaryForGenre(genre: Genre): BestiaryEntry[] {
   return (CATALOGS[genre] ?? CATALOGS.high_fantasy!).entries;
 }
@@ -64,11 +76,15 @@ export function bestiaryFor(setting: SettingRef): BestiaryEntry[] {
   if (!pack?.monsters.length) {
     return base;
   }
-  const withArt = (entry: (typeof pack.monsters)[number]): BestiaryEntry => {
-    const key = packArtKey("monster", entry.slug);
-    return pack.artKeys.includes(key)
-      ? { ...entry, art: packArtUrl(pack.id, key, pack.version) }
-      : { ...entry };
+  const withArt = (listed: (typeof pack.monsters)[number]): BestiaryEntry => {
+    const key = packArtKey("monster", listed.slug);
+    const { sounds, ...entry } = listed;
+    const known = knownSounds(sounds);
+    return {
+      ...entry,
+      ...(known ? { sounds: known } : {}),
+      ...(pack.artKeys.includes(key) ? { art: packArtUrl(pack.id, key, pack.version) } : {}),
+    };
   };
   const overrides = new Map(pack.monsters.map((entry) => [entry.slug, withArt(entry)]));
   // A pack that says nothing about type inherits the genre's answer for the

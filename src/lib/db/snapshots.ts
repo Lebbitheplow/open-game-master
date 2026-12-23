@@ -1,4 +1,6 @@
+import { settleCardSecrets } from "@/lib/db/card-secrets";
 import { backfillNpcHeard } from "@/lib/db/npc-heard-backfill";
+import { backfillPrivateFavour } from "@/lib/db/private-favour-backfill";
 import { repairSkewedPersonalities } from "@/lib/db/npc-personality-repair";
 import { repairFeatSpellMisreadings } from "@/lib/db/feat-spell-repair";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
@@ -261,8 +263,15 @@ export function restoreSnapshot(campaignId: string, payload: SnapshotPayload) {
   // (issue 650): a snapshot taken before npcs had heard_at brings every NPC
   // back unheard, and the players would lose names and faces they were shown.
   backfillNpcHeard(db, campaignId);
+  // One taken before a god's favour was its worshipper's own brings back the
+  // facts and blessings the whole table read.
+  backfillPrivateFavour(db, campaignId);
   // A snapshot taken before issue 732 brings back personalities saved from
   // the skewed name hash; they move onto the corrected spread again.
   repairSkewedPersonalities(db, campaignId);
   repairFeatSpellMisreadings(db, campaignId);
+  // Clues and marks from before a hidden card was linked to its WorldForge
+  // secret come back on the card; the board and the world are not rewound,
+  // so the two are still one.
+  settleCardSecrets(campaignId);
 }

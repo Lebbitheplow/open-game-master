@@ -139,8 +139,8 @@ const OBJECTS = [
   ["stocks", "wooden stocks with holes for hands and head, seen from above", "prison market", 0.9, "feature", true],
   ["straw-pallet", "a thin pallet of dirty straw with a ragged blanket", "prison dungeon", 0.9, "wall", true],
   ["iron-maiden", "a closed iron maiden seen from above, spiked lid", "prison dungeon", 0.6, "wall", false],
-  ["lever", "an iron floor lever on a stone base", "dungeon mine", 0.3, "scatter", false],
-  ["pressure-plate", "a square stone pressure plate slightly sunken into the floor with a worn edge", "dungeon", 0.5, "feature", false],
+  ["lever", "a floor lever, a thick rectangular black iron base plate with four rivets and a long dark slot, a long stout wooden lever handle with a round brass knob lying along the slot, big and bold, dark ink outlines", "dungeon mine", 0.3, "scatter", false],
+  ["pressure-plate", "a square pressure plate trap, a clean square flagstone slab with a simple carved ring in the middle, sunk inside a slightly bigger square stone surround with a deep black gap between them, dark ink outlines", "dungeon", 0.5, "feature", false],
   ["trapdoor-open", "an open wooden trapdoor in a floor showing a dark hole with the top of a ladder", "dungeon tavern", 0.6, "feature", false],
   ["portcullis-lever", "a heavy iron winch with a chain, seen from above", "dungeon prison", 0.6, "wall", false],
 

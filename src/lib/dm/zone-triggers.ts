@@ -23,15 +23,17 @@ import { forcedEnemyMove } from "@/lib/dm/enemy-rider-falls";
 import { maskKeepsOut } from "@/lib/dm/genre-cc-a-drones";
 import { bindsWorthResisting } from "@/lib/dm/legendary-logic";
 import { getCampaignById, type Campaign } from "@/lib/db/campaigns";
-import { overDrop } from "@/lib/battlemap/drop-logic";
-import { settleDrops } from "@/lib/dm/drops";
+import { pushedOnto } from "@/lib/battlemap/drop-logic";
+import { pushedIntoPit } from "@/lib/dm/drops";
+import { partsAfterMove } from "@/lib/dm/moving-parts";
+import { landPush } from "@/lib/dm/push-landing";
 import { closeStandInTurn, openStandInTurn, type DmTurn } from "@/lib/db/dm-turns";
 import { getBattleMap, getBattleMapForEncounter, getTokenByRef, listHiddenRefIds, listStandings, listTokens, moveToken, type BattleMap } from "@/lib/db/battle-maps";
 import type { RollAttacker } from "@/lib/db/rolls";
 import { wordedCard } from "@/lib/dm/roll-card";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
 import { castParts, foeTarget, saveSaid, sheetTarget, zoneUsed } from "@/lib/roll-parts";
-import { getActiveEncounter, getEnemy, patchEnemyConditions, setEnemyConcentration, turnKey, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
+import { getActiveBoard, getActiveEncounter, getEnemy, patchEnemyConditions, setEnemyConcentration, turnKey, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { patchSheetAudited } from "@/lib/dm/audited-patch";
 import { spellSaveDcFor } from "@/lib/srd";
@@ -133,26 +135,29 @@ function pushAlong(map: BattleMap, zone: SpellZone, token: BattleToken, feet: nu
   const taken = occupiedTiles(map, listTokens(map.id), token, tokenFootprint);
   const wide = saddle || (enemy?.ridesEnemyId && token.refId === enemy.id) ? 1 : tokenFootprint(token);
   let at: XY = { x: token.x, y: token.y };
+  const path: XY[] = [];
   for (let step = 0; step < Math.floor(feet / 5); step += 1) {
     const next = { x: at.x + ux, y: at.y + uy };
-    if (spaceRefusal(map, taken, next, wide, true)) {
+    const onto = pushedOnto(map.terrain, map.width, map.height, at, next, wide);
+    if (spaceRefusal(map, taken, next, wide, true) || onto === "wall") {
       break;
     }
     at = next;
-    // Pushed out over the drop, it goes no farther: it falls there, once
-    // the push is done (drops.ts settleDrops, asked by every area's strike).
-    if (overDrop(map.terrain, map.width, map.height, at, wide)) {
+    path.push(at);
+    // Pushed out over the drop or into a pit, it goes no farther: it falls
+    // there, once the push is done (push-landing.ts).
+    if (onto === "falls") {
       break;
     }
   }
   if (at.x === token.x && at.y === token.y) {
     return null;
   }
+  const from = { x: token.x, y: token.y };
   const moved = pushedTo(map, token, at, enemy, saddle);
-  // Pushed out over the drop, it falls there (drops.ts).
   const campaign = moved ? getCampaignById(map.campaignId) : null;
   if (campaign) {
-    settleDrops(campaign);
+    landPush(campaign, enemy?.id ?? token.refId, from, path);
   }
   return moved;
 }
@@ -503,12 +508,17 @@ export function zonesAfterMove(
   mover: { kind: string; refId: string },
   start: XY,
   walked: XY[],
-  options: { careful?: boolean } = {},
+  options: { careful?: boolean; forced?: boolean } = {},
 ): string[] {
   // What clings to the mover tears as it moves, area or none (Grasping
   // Arrow's brambles: mt-fb-arrow-riders.ts). Every walk and push comes here.
   const torn = mover.kind === "enemy" && walked.length ? bramblesAfterMove(campaign, encounterId, mover.refId) : [];
-  return [...torn, ...areasAfterMove(campaign, encounterId, mover, start, walked, options)];
+  // Pushed into a pit, it falls in; walking, it climbs down. Before the
+  // areas: a pit trap that springs under it there has done its own fall.
+  const pit = options.forced ? pushedIntoPit(campaign, mover.refId, start) : [];
+  const areas = areasAfterMove(campaign, encounterId, mover, start, walked, options);
+  // The board's moving parts it stepped on, as far as the areas let it walk.
+  return [...torn, ...pit, ...areas, ...partsAfterMove(campaign, mover, start, walked, { forced: options.forced })];
 }
 
 function areasAfterMove(
@@ -519,14 +529,16 @@ function areasAfterMove(
   walked: XY[],
   options: { careful?: boolean } = {},
 ): string[] {
-  const encounter = getActiveEncounter(campaign.id);
+  // On a scene only the traps lying on its squares: a spell's area runs on a
+  // fight's turns.
+  const encounter = getActiveBoard(campaign.id);
   const map = getBattleMapForEncounter(encounterId);
   const victim = mover.kind === "pc" || mover.kind === "enemy" ? { kind: mover.kind, id: mover.refId } as Victim : null;
   if (!encounter || encounter.id !== encounterId || !map || !victim || !walked.length) {
     return [];
   }
   const zones = liveZones(map, encounter);
-  const armed = zones.filter((zone) => zoneRowFor(zone)?.trigger?.on.some((moment) => moment === "enter" || moment === "each5"));
+  const armed = zones.filter((zone) => (encounter.kind !== "scene" || isSetTrap(zone)) && zoneRowFor(zone)?.trigger?.on.some((moment) => moment === "enter" || moment === "each5"));
   if (!armed.length) {
     return [];
   }

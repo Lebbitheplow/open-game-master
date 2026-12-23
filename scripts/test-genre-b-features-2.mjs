@@ -10,7 +10,7 @@
 //                Hardened's cut, both in src/lib/dm/pc-damage.ts
 //   cures        src/lib/dm/genre-b-cure.ts (the "cure" spend kind)
 //   slotless     src/lib/dm/genre-b-free-cast.ts marks, read by the cast guard
-//   kills        src/lib/dm/genre-b-kills.ts, from authored-hooks.ts authoredOnKill
+//   kills        src/lib/dm/genre-b-kills.ts, from foe-falls.ts foeFell
 //   falls        src/lib/srd/genre-b-combat.ts genreFall, read by hazard-tools.ts
 //   passives     rows of src/lib/srd/authored-effects-genre-b.ts on the
 //                engine's own readers: darkvision, a turn's heal, acid that

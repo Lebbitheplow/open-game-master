@@ -19,7 +19,7 @@ import { getActiveEncounter, getEnemy, listEnemies } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
 import { publishPersisted } from "@/lib/events";
 import { footprintLookup, occupiedTiles, pcMoveBudget } from "@/lib/battlemap/view";
-import { reachableTiles, speedToTiles } from "@/lib/battlemap/movement";
+import { findPath, reachableTiles, speedToTiles } from "@/lib/battlemap/movement";
 import { pcMoveTraits } from "@/lib/battlemap/passage";
 import { tileIndex } from "@/lib/battlemap/types";
 import { heldAuthored, heldReaction, type AuthoredReaction, type HeldAuthored } from "@/lib/srd/authored-effects";
@@ -37,6 +37,7 @@ import { actionParts, foeTarget, namedAfter } from "@/lib/roll-parts";
 import type { ToolResult } from "@/lib/dm/tool-errors";
 import { swallowCoverError } from "@/lib/dm/swallow";
 import { textKey } from "@/lib/language/text-logic";
+import { zonesAfterMove } from "@/lib/dm/zone-triggers";
 
 // The mark a character's opportunity attack that hit leaves until their next
 // turn: what Relentless Avenger's move answers.
@@ -133,12 +134,14 @@ export function reactionMove(ctx: Ctx, name: string, trigger: "enemy_adjacent" |
     enemySize: (refId) => enemiesById.get(refId)?.stats.size,
     sideOf: tokenSides(getActiveEncounter(ctx.campaign.id)),
   });
-  const reach = reachableTiles(map.terrain, map.width, map.height, occupiedTiles(map, tokens, token, footprintOf), token, half, footprintOf(token), token.movement === "fly", traits);
+  const taken = occupiedTiles(map, tokens, token, footprintOf);
+  const reach = reachableTiles(map.terrain, map.width, map.height, taken, token, half, footprintOf(token), token.movement === "fly", traits);
   if (!reach.has(tileIndex(map.width, x, y))) {
     return { error: `${ctx.sheet.name} cannot reach (${x},${y}) with ${allowed} (${half * 5} feet). Nothing was spent.`, retry: true };
   }
   // A reaction's move draws no opportunity attack, and it is not the turn's
   // own movement, so the round's count stands.
+  const way = findPath(map.terrain, map.width, map.height, taken, token, { x, y }, footprintOf(token), token.movement === "fly", traits) ?? [{ x, y }];
   moveToken(token.id, x, y, token.movedThisRound);
   if (trigger === "oa_hit") {
     const now = getSheetById(ctx.sheet.id) ?? ctx.sheet;
@@ -149,8 +152,12 @@ export function reactionMove(ctx: Ctx, name: string, trigger: "enemy_adjacent" |
     }
   }
   releaseGrapplesOutOfReach(campaign);
+  // On their own feet still: a web holds them and a trapdoor opens under
+  // them as on any walk.
+  const met = zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: ctx.sheet.id }, { x: token.x, y: token.y }, way);
+  const stands = getTokenByRef(map.id, ctx.sheet.id) ?? { x, y };
   publishBattleMapUpdate(campaign.id);
-  return { applied: `${ctx.sheet.name} moves to (${x},${y}), up to ${allowed}, without drawing opportunity attacks.` };
+  return { applied: [`${ctx.sheet.name} moves to (${stands.x},${stands.y}), up to ${allowed}, without drawing opportunity attacks.`, ...met].join(" ") };
 }
 
 // ---- Tipsy Sway ----

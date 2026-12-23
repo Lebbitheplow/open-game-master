@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { LARGE_TEXT, useThemePrefs } from "@/lib/theme-mode";
 
 // Its own file because BattleMapPanel, on the table page's first load, asks
 // this too: from SidePanel.tsx it would bring the whole panel router along.
@@ -40,6 +41,22 @@ function subscribeHandOnBoard(callback: () => void) {
 
 export function useHandOnBoardRoom(): boolean {
   return useSyncExternalStore(subscribeHandOnBoard, () => window.matchMedia(HAND_ON_BOARD_QUERY).matches, () => false);
+}
+
+// Large text in a laptop's window: the Hand's cards, grown with the text,
+// cover the whole of the board they lie on.
+const LOW_WINDOW_QUERY = "(min-width: 64rem) and (max-height: 55.99rem)";
+
+function subscribeLowWindow(callback: () => void) {
+  const media = window.matchMedia(LOW_WINDOW_QUERY);
+  media.addEventListener("change", callback);
+  return () => media.removeEventListener("change", callback);
+}
+
+export function useHandCoversBoard(): boolean {
+  const { scale } = useThemePrefs();
+  const low = useSyncExternalStore(subscribeLowWindow, () => window.matchMedia(LOW_WINDOW_QUERY).matches, () => false);
+  return low && scale >= LARGE_TEXT;
 }
 
 // A phone on its side: too short to give the board's order a row of its own.

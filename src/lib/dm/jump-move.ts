@@ -152,7 +152,7 @@ export function jumpMove(input: {
   const opportunity = scene
     ? { notes: [], downed: false }
     : resolveOpportunityAttacks(campaign, sheet.id, from, landing, input.disengaged, plan.path);
-  const zoneEffects = scene || opportunity.downedAt ? [] : zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: sheet.id }, from, [landing]);
+  const zoneEffects = opportunity.downedAt ? [] : zonesAfterMove(campaign, encounter.id, { kind: "pc", refId: sheet.id }, from, [landing]);
   if (opportunity.downedAt) {
     const moved = getTokenByRef(map.id, sheet.id);
     moveToken(token.id, opportunity.downedAt.x, opportunity.downedAt.y, moved?.movedThisRound ?? token.movedThisRound);

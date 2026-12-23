@@ -10,6 +10,7 @@ import { localeTag } from "@/lib/messages-logic";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { DiceLookSummary } from "@/components/DiceLookEditor";
 import { PageLoading, PageNotice, PageSection, PageShell } from "@/components/PageShell";
+import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { GameIcon } from "@/components/ui/GameIcon";
 import { ImageLightbox } from "@/components/ui/ImageLightbox";
 import { DeleteAccountDialog } from "@/app/settings/DeleteAccountDialog";
@@ -259,7 +260,7 @@ export default function SettingsPage() {
     >
       {/* The page's parts, one tap away, with who each one belongs to: an
           account setting follows you to any device, a device one stays here. */}
-      <nav aria-label={t("Account settings")} className="contents-rail panel">
+      <ScrollStrip as="nav" aria-label={t("Account settings")} className="contents-rail panel">
         {[
           { id: "settings-profile", label: t("Profile"), glyph: "tab-characters" },
           { id: "settings-dice", label: t("Dice"), glyph: "die-d20" },
@@ -283,7 +284,7 @@ export default function SettingsPage() {
             <GameIcon icon={{ kind: "glyph", key: stop.glyph }} size="size-7" /> {stop.label}
           </button>
         ))}
-      </nav>
+      </ScrollStrip>
 
       <PageSection id="settings-profile" heading={t("Profile picture")} glyph="tab-characters">
         {/* Wraps under the picture on a phone at a large Text size, where

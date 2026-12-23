@@ -49,9 +49,9 @@ export function kineticShove(scene: SwingScene, record: AttackRecord): string | 
 
 const APEX = "kill_attack";
 
-export function apexAttack(scene: SwingScene, record: AttackRecord, dead: boolean): string | null {
+export function apexAttack(scene: SwingScene, record: AttackRecord, dropped: boolean): string | null {
   const row = activeAuthored(scene.sheet, "kill_attack")[0];
-  if (!row || !dead || record.weaponAttack !== true) {
+  if (!row || !dropped || record.weaponAttack !== true) {
     return null;
   }
   const turn = attackTurn(scene.campaign.id, record);
@@ -59,5 +59,5 @@ export function apexAttack(scene: SwingScene, record: AttackRecord, dead: boolea
     return null;
   }
   storeBudget(turn.encounter, { ...turn.budget, attacksAllowed: turn.budget.attacksAllowed + 1, oncePerTurn: [...turn.budget.oncePerTurn, APEX] });
-  return `${row.held.feature}: the kill grants one more weapon attack this turn`;
+  return `${row.held.feature}: dropping ${scene.enemy.displayName} grants one more weapon attack this turn`;
 }

@@ -56,13 +56,6 @@ const FRESH_CASTING: MonsterSpellcasting = { dc: 13, attack: 5, ability: "int", 
 
 type Phases = MonsterPhase[];
 
-const STARTS: Array<{ value: string; label: string }> = [
-  { value: "75", label: "When it falls to three quarters of its hit points" },
-  { value: "50", label: "When it is bloodied (half its hit points)" },
-  { value: "25", label: "When it falls to a quarter of its hit points" },
-  { value: "0", label: "When it drops to 0 hit points (it rises again)" },
-];
-
 const FADES = ["1d10", "1d4", "2d6", "3d10", "7", "0"] as const;
 
 function fadeLabel(dice: string, t: (key: string, vars?: Record<string, string | number>) => string): string {
@@ -139,9 +132,15 @@ function PhaseCard({
   const t = useT();
   const stats = draft.stats;
   const type = creatureTypeOf(stats);
+  const presetStarts = [
+    { value: "75", label: t("When it falls to three quarters of its hit points") },
+    { value: "50", label: t("When it is bloodied (half its hit points)") },
+    { value: "25", label: t("When it falls to a quarter of its hit points") },
+    { value: "0", label: t("When it drops to 0 hit points (it rises again)") },
+  ];
   const startOptions = [
-    ...STARTS.map((start) => ({ value: start.value, label: t(start.label) })),
-    ...(STARTS.some((start) => Number(start.value) === phase.at) ? [] : [{ value: String(phase.at), label: t("When it falls to {share}% of its hit points", { share: phase.at }) }]),
+    ...presetStarts,
+    ...(presetStarts.some((start) => Number(start.value) === phase.at) ? [] : [{ value: String(phase.at), label: t("When it falls to {share}% of its hit points", { share: phase.at }) }]),
   ];
   // The attack editor works on a block, so it is handed one whose attacks
   // are the phase's.

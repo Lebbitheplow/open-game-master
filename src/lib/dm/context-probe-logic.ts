@@ -44,6 +44,30 @@ export function readReasoningKnob(props: PropsShape | null | undefined): "effort
   return template.includes("reasoning_effort") ? "effort" : null;
 }
 
+// Whether a chat template writes the thinking switch ahead of the prompt's
+// first message, from the same short prompt rendered with it on and off
+// (llama-server's /apply-template). Qwen's templates up to 3.6 only change
+// how the reply opens; Qwen4's opens the prompt itself with "Reasoning effort
+// is set to high." or "off.", so a turn whose calls differ in it has its
+// whole prompt read again at each change (100 to 124 seconds of 55K tokens on
+// a BC-250, twice in one turn, 2026-12-22).
+export const THINKING_HEAD_MARK = "ogm-first-message";
+export function thinkingLeadsPrompt(on: unknown, off: unknown): boolean {
+  if (typeof on !== "string" || typeof off !== "string") {
+    return false;
+  }
+  const [atOn, atOff] = [on.indexOf(THINKING_HEAD_MARK), off.indexOf(THINKING_HEAD_MARK)];
+  return atOn >= 0 && atOff >= 0 && on.slice(0, atOn) !== off.slice(0, atOff);
+}
+
+// How Qwen's and the Hermes-style templates open a tool call.
+export const CALL_OPENING_TAG = "<tool_call>";
+
+// The one token a /tokenize reply holds, null for none, several or no answer.
+export function singleToken(tokens: unknown): number | null {
+  return Array.isArray(tokens) && tokens.length === 1 && Number.isInteger(tokens[0]) ? (tokens[0] as number) : null;
+}
+
 // Newer llama.cpp exposes n_ctx at the top level; older builds and the router
 // nest it under default_generation_settings. Zero means "the server did not
 // really answer for a model", so it is treated as absent rather than as a

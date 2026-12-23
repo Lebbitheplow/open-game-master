@@ -38,6 +38,9 @@ export default {
       await eventually(() => menu.count(), { label: "the goblin's menu" });
       await t.tap(menu.getByLabel(action, { exact: true }));
     };
+    // The dial comes back behind the prompt until what was asked is done, and
+    // closes then: a pick before that would press a dial on its way out.
+    const dialClosed = () => eventually(async () => (await menu.count()) === 0, { label: "the dial closed behind the prompt" });
 
     // Damage: apply_damage with the enemy's id.
     const before = await enemy();
@@ -54,6 +57,7 @@ export default {
       timeoutMs: 15_000,
       label: `the goblin down 3 from ${hpBefore}`,
     });
+    await dialClosed();
 
     // A condition: set_condition with the enemy's id. The app's run meets
     // the same table after the website's, so it lays another.
@@ -67,6 +71,7 @@ export default {
       timeoutMs: 15_000,
       label: `the goblin ${wanted}`,
     });
+    await dialClosed();
 
     // A teleport: move_token with teleport, to the tile two to the left.
     const from = await token();

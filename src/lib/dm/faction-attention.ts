@@ -58,9 +58,11 @@ export function recordFactionReview(campaignId: string, transcript: string, chap
 
 // The GM's factions block for a turn: every faction with the party's standing
 // and rank, each god with its worshippers' favour, and what play has dealt
-// with lately.
-export function factionsBlockFor(campaignId: string): string {
-  const factions = listFactions(campaignId);
+// with lately. `forTable`: the reply is read by every player (an answer out
+// of character), so it is given who worships whom, nobody's favour, and none
+// the party has not heard of.
+export function factionsBlockFor(campaignId: string, options: { forTable?: boolean } = {}): string {
+  const factions = listFactions(campaignId).filter((faction) => !options.forTable || !faction.hidden);
   if (!factions.length) {
     return "";
   }
@@ -68,5 +70,5 @@ export function factionsBlockFor(campaignId: string): string {
   const characters = factions.some((faction) => faction.kind === "deity")
     ? listSheets(campaignId).filter((sheet) => !sheet.isCompanion).map((sheet) => ({ id: sheet.id, name: sheet.name }))
     : [];
-  return renderFactionsForPrompt(factions, party.reputation, true, factionAttention(campaignId), { favour: party.favour, patrons: party.patrons, characters });
+  return renderFactionsForPrompt(factions, party.reputation, true, factionAttention(campaignId), { favour: options.forTable ? {} : party.favour, patrons: party.patrons, characters, namesOnly: options.forTable });
 }

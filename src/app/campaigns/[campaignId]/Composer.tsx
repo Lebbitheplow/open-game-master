@@ -11,6 +11,7 @@ import { GameIcon } from "@/components/ui/GameIcon";
 import { Switch } from "@/components/ui/Switch";
 import { MODE_GLYPHS } from "@/app/campaigns/[campaignId]/sessionGlyphs";
 import { useLingeringEncounter } from "@/app/campaigns/[campaignId]/useLingeringEncounter";
+import { useSoftKeyboard } from "@/app/campaigns/[campaignId]/useSoftKeyboard";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { FloorBanners } from "@/app/campaigns/[campaignId]/FloorBanners";
 import { SideNotice } from "@/app/campaigns/[campaignId]/SideBadge";
@@ -118,6 +119,7 @@ function ComposerInner({
   sight,
   genre,
   handSlot,
+  boardEndsTurn = false,
   sceneStamp = "",
   highlight = false,
   directorArm,
@@ -209,6 +211,9 @@ function ComposerInner({
   // staged board's lower edge (SessionView.tsx), so in a fight the cards lie
   // on the map and the desk is the message box alone.
   handSlot?: HTMLElement | null;
+  // The board beside the Hand has the turn's End turn button, so the Hand
+  // and the round's banner leave it to the board.
+  boardEndsTurn?: boolean;
   // A gold pulse on the frame: the board says it is this player's turn.
   highlight?: boolean;
   directorArm: CampaignState["directorArm"];
@@ -375,8 +380,9 @@ function ComposerInner({
   const storyVoice = kind === "narrate" || kind === "lead";
   const choices = useMemo(() => nameChoices({ sheets, cast, places, storyVoice }), [sheets, cast, places, storyVoice]);
   const names = useNameMenu({ text: input, setText: setInput, field: composerRef, choices });
+  const keyboardUp = useSoftKeyboard(composerRef);
   return (
-    <form onSubmit={onSubmit} className="glass session-desk cine-desk border-t border-stone-700/40 px-3 pb-3 pt-2.5">
+    <form onSubmit={onSubmit} data-keyboard={keyboardUp ? "" : undefined} className="glass session-desk cine-desk border-t border-stone-700/40 px-3 pb-3 pt-2.5">
       <div className="session-desk-body mx-auto max-w-3xl sm:px-3">
         <div className="session-compose-notices">
         {encounter && watchingSheet && aiTurns && hostOffers(capabilities, "portentWatch") ? (
@@ -441,6 +447,7 @@ function ComposerInner({
           steersStory={steersStory}
           meUserId={meUserId}
           onRelease={onReleaseFloor}
+          boardEndsTurn={boardEndsTurn}
         />
         <SideNotice encounter={encounter ?? null} sheets={sheets} meUserId={meUserId} />
         <ElsewhereNotice party={party} sheets={sheets} meUserId={meUserId} />
@@ -495,6 +502,7 @@ function ComposerInner({
             reactionsSent={reactionsSent}
             onReactionSent={onReactionSent}
             reactionsOnly={!partyHand}
+            boardEndsTurn={boardEndsTurn}
             runsTable={gmCompanions}
             runsDominated={gmDominated}
             multiCharacter={multiCharacter}

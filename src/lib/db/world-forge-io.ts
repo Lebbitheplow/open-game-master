@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { getDatabase } from "@/lib/db/core";
 import { getCampaignById } from "@/lib/db/campaigns";
+import { updateFaction } from "@/lib/db/factions";
 import { landScenes, planBoardExport } from "@/lib/db/world-forge-scenes";
 import { sceneLossLines, type SceneLoss } from "@/lib/worldforge/scenes";
 import { aspectOfBytes, importBridge } from "@/lib/db/atlas-region";
@@ -12,7 +13,7 @@ import { isUploadedImagePath } from "@/lib/uploads";
 import { createRecord, getWorldDoc, nextEntry, saveWorldDoc, worldEntities, worldView, writeRecord, type WorldEntity } from "@/lib/db/world-forge";
 import type { ForgeApplied } from "@/lib/worldforge/forge";
 import { firstSentence, readWorldForge, writeWorldForge, type ExportRecord, type WorldImport } from "@/lib/worldforge/format";
-import { LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
+import { GOD_TYPE_ID, LIMITS, LINK_LABELS, isPlaceBinding, newId, parseRef, readEntry, refOf, remapDoc, settleGodName, type Binding, type Entry, type PlaceBindingKind, type WorldDoc, type WorldType } from "@/lib/worldforge/model";
 import {
   IMPORT_SLICES,
   firstReadings,
@@ -87,12 +88,15 @@ function mergeTypes(doc: WorldDoc, incoming: WorldType[]) {
   const types = new Map<string, string>();
   const fields = new Map<string, Map<string, string>>();
   for (const type of incoming) {
-    let target = doc.types.find((own) => own.shelf === type.shelf && textKey(own.name) === textKey(type.name));
+    // The type the app made for gods is one type under either of its names.
+    let target =
+      doc.types.find((own) => own.shelf === type.shelf && Boolean(own.god) === Boolean(type.god) && textKey(own.name) === textKey(type.name)) ??
+      (type.id === GOD_TYPE_ID && type.god ? doc.types.find((own) => own.id === GOD_TYPE_ID && own.god) : undefined);
     if (!target && doc.types.length < LIMITS.types) {
       target = { ...type, id: doc.types.some((own) => own.id === type.id) ? newId("t") : type.id, fields: [] };
       doc.types.push(target);
     }
-    target ??= doc.types.find((own) => own.shelf === type.shelf) ?? doc.types[0];
+    target ??= doc.types.find((own) => own.shelf === type.shelf && Boolean(own.god) === Boolean(type.god)) ?? doc.types.find((own) => own.shelf === type.shelf) ?? doc.types[0];
     const map = new Map<string, string>();
     for (const field of type.fields) {
       let own = target.fields.find((entry) => entry.kind === field.kind && textKey(entry.name) === textKey(field.name));
@@ -105,6 +109,7 @@ function mergeTypes(doc: WorldDoc, incoming: WorldType[]) {
     types.set(type.id, target.id);
     fields.set(type.id, map);
   }
+  doc.types = settleGodName(doc.types);
   return { types, fields };
 }
 
@@ -151,6 +156,7 @@ function recordValues(entity: WorldEntity): Values {
     notes: entity.entry.notes,
     ...fieldValues(entity.entry.fields),
     ...(entity.shelf === "lore" ? { dmOnly: entity.table.visibility === "dm" } : {}),
+    ...(entity.shelf === "faction" ? { dmOnly: entity.table.unheard === true, god: entity.table.god === true } : {}),
   };
 }
 
@@ -259,6 +265,14 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
         const from = originFrom(source, "entries", record.entry.wfId || record.ref);
         const ownedRef = owned.get(from)?.slice("entries/".length);
         let ref = ownedRef && byRef.has(ownedRef) ? ownedRef : "";
+        // The file's lore about a god its author has since made one
+        // characters can worship (src/lib/db/lore-god.ts): the god stands as
+        // it is here, and the file's links and dates still find it.
+        if (ref && parseRef(ref)?.shelf !== record.shelf) {
+          skipped.push(`${record.name}: it is a god in Factions here now, so the file's lore entry was left out.`);
+          refMap.set(record.ref, ref);
+          return;
+        }
         ref ||= byWfId.get(`${record.shelf}|${record.entry.wfId}`) ?? "";
         if (!ref) {
           // The same name here, the author's own or another world's: one
@@ -286,7 +300,8 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           hiddenTruth: entry.hiddenTruth,
           notes: entry.notes,
           ...fieldValues(entry.fields),
-          ...(record.shelf === "lore" ? { dmOnly: Boolean(record.dmOnly) } : {}),
+          ...(record.shelf === "lore" || record.shelf === "faction" ? { dmOnly: Boolean(record.dmOnly) } : {}),
+          ...(record.shelf === "faction" ? { god: Boolean(record.god) } : {}),
         };
         let take: Values;
         if (ref) {
@@ -301,7 +316,7 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
           merged.pending.forEach((item) => pending.push({ origin: key, ...item }));
           for (const words of new Set(merged.clashes.map((key) => valueWords(key, fieldName(doc))))) conflicts.push(`${record.name}: kept your ${words} over the file's.`);
         } else {
-          const made = createRecord(campaignId, type, record);
+          const made = createRecord(campaignId, type, { ...record, hidden: record.shelf === "faction" && record.dmOnly === true });
           if ("error" in made) {
             skipped.push(`${record.name}: ${made.error}`);
             return;
@@ -337,9 +352,12 @@ export function applyWorldImport(campaignId: string, account: UploadAccount, par
         // One that is not canon yet is held back from players by its canon
         // alone (src/lib/db/world-publication.ts), so its audience is left
         // as the author set it and publishing it later needs no second step.
-        const lore = parseRef(ref);
-        if (lore?.shelf === "lore" && "dmOnly" in take) {
-          getDatabase().prepare(`UPDATE lore_entries SET visibility = ? WHERE id = ?`).run(take.dmOnly ? "dm" : "party", lore.id);
+        const row = parseRef(ref);
+        if (row?.shelf === "lore" && "dmOnly" in take) {
+          getDatabase().prepare(`UPDATE lore_entries SET visibility = ? WHERE id = ?`).run(take.dmOnly ? "dm" : "party", row.id);
+        }
+        if (row?.shelf === "faction" && !fresh.has(ref)) {
+          updateFaction(row.id, { ...("dmOnly" in take ? { hidden: take.dmOnly === true } : {}), ...("god" in take ? { kind: take.god ? "deity" : "faction" } : {}) });
         }
       });
       const after = new Map(worldEntities(campaignId, doc).map((entity) => [entity.ref, recordValues(entity)]));
@@ -434,7 +452,8 @@ export function exportWorldForge(campaignId: string): Record<string, unknown> {
     portrait: inline(entity.portrait, entity.name),
     entry: { ...entity.entry, aliases: entity.aliases },
     createdAt: entity.createdAt,
-    ...(entity.shelf === "lore" && entity.table.visibility === "dm" ? { dmOnly: true } : {}),
+    ...(entity.table.visibility === "dm" || entity.table.unheard === true ? { dmOnly: true } : {}),
+    ...(entity.table.god === true ? { god: true } : {}),
   }));
   const mapImages: Record<string, string> = {};
   for (const atlas of doc.maps) {

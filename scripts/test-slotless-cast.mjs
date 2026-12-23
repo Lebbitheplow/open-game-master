@@ -24,9 +24,9 @@ const logic = await import("../src/lib/dm/slotless-cast-logic.ts");
 
 await test("A spell counts as asked for when the player's words or card name it, and the one creature their words name is its target.", () => {
   const lines = [{ content: "I cast Bless on Kara and keep my shield up." }];
-  assert.equal(logic.castDeclared("Bless", lines), true);
-  assert.equal(logic.castDeclared("Shield of Faith", lines), false);
-  assert.equal(logic.castDeclared("Hold Person", [{ content: "Go!", intent: { card: "spell", spell: "Hold Person" } }]), true);
+  assert.equal(logic.castDeclared(["Bless"], lines), true);
+  assert.equal(logic.castDeclared(["Shield of Faith"], lines), false);
+  assert.equal(logic.castDeclared(["Hold Person"], [{ content: "Go!", intent: { card: "spell", spell: "Hold Person" } }]), true);
   assert.equal(logic.castCarded("Hold Person", [{ content: "Go!", intent: { card: "spell", spell: "Hold Person" } }]), true);
   const kara = { id: "k", name: "Kara", kind: "ally" };
   const rook = { id: "r", name: "Rook", kind: "ally" };
@@ -37,26 +37,109 @@ await test("A spell counts as asked for when the player's words or card name it,
 await test("Words that name a spell only to ask about it, or to turn it down, ask for no cast (audit 2026-12-06, B2).", () => {
   const says = (content) => [{ content }];
   // A question, at any table.
-  assert.equal(logic.castDeclared("Detect Magic", says("Would Detect Magic show anything in here, or is that a waste of a slot?"), true), false);
-  assert.equal(logic.castDeclared("Detect Magic", says("What does Detect Magic do?"), true), false);
-  assert.equal(logic.castDeclared("Magie entdecken", says("Würde Magie entdecken hier etwas zeigen?"), false), false);
-  assert.equal(logic.castDeclared("Détection de la magie", says("« Détection de la magie montrerait quelque chose ici ? »"), false), false);
-  assert.equal(logic.castDeclared("Detectar magia", says("¿Detectar magia mostraría algo aquí?"), false), false);
+  assert.equal(logic.castDeclared(["Detect Magic"], says("Would Detect Magic show anything in here, or is that a waste of a slot?")), false);
+  assert.equal(logic.castDeclared(["Detect Magic"], says("What does Detect Magic do?")), false);
+  assert.equal(logic.castDeclared(["Magie entdecken"], says("Würde Magie entdecken hier etwas zeigen?"), "german"), false);
+  assert.equal(logic.castDeclared(["Détection de la magie"], says("« Détection de la magie montrerait quelque chose ici ? »"), "french"), false);
+  assert.equal(logic.castDeclared(["Detectar magia"], says("¿Detectar magia mostraría algo aquí?"), "spanish"), false);
   // Turned down, in English.
-  assert.equal(logic.castDeclared("Detect Magic", says("I don't want to waste Detect Magic here. I just look around."), true), false);
-  assert.equal(logic.castDeclared("Fireball", says("No Fireball this time, they are too close."), true), false);
-  assert.equal(logic.castDeclared("Bless", says("I won't cast Bless yet."), true), false);
+  assert.equal(logic.castDeclared(["Detect Magic"], says("I don't want to waste Detect Magic here. I just look around.")), false);
+  assert.equal(logic.castDeclared(["Fireball"], says("No Fireball this time, they are too close.")), false);
+  assert.equal(logic.castDeclared(["Bless"], says("I won't cast Bless yet.")), false);
   // Asked for: the words still declare it.
-  assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara."), true), true);
-  assert.equal(logic.castDeclared("Bless", says("Would Bless help her? I cast it on Kara."), true), true, "a question and then the cast");
-  assert.equal(logic.castDeclared("Fire Bolt", says("I can't reach him, so I cast Fire Bolt."), true), true, "a not about something else");
-  assert.equal(logic.castDeclared("Bless", says("I don't wait: I cast Bless on Kara."), true), true);
-  assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara, not on Rook."), true), true);
-  assert.equal(logic.castDeclared("Bless", says("I cast Bless on Kara, ok?"), true), true, "a cast said with a tag question");
-  assert.equal(logic.castDeclared("Bless", [{ content: "What does Bless do?" }, { content: "Bless on Kara." }], true), true, "a later line asks for it");
-  assert.equal(logic.castDeclared("Magie entdecken", says("Ich wirke Magie entdecken."), false), true);
+  assert.equal(logic.castDeclared(["Bless"], says("I cast Bless on Kara.")), true);
+  assert.equal(logic.castDeclared(["Bless"], says("Would Bless help her? I cast it on Kara.")), true, "a question and then the cast");
+  assert.equal(logic.castDeclared(["Fire Bolt"], says("I can't reach him, so I cast Fire Bolt.")), true, "a not about something else");
+  assert.equal(logic.castDeclared(["Bless"], says("I don't wait: I cast Bless on Kara.")), true);
+  assert.equal(logic.castDeclared(["Bless"], says("I cast Bless on Kara, not on Rook.")), true);
+  assert.equal(logic.castDeclared(["Bless"], says("I cast Bless on Kara, ok?")), true, "a cast said with a tag question");
+  assert.equal(logic.castDeclared(["Bless"], [{ content: "What does Bless do?" }, { content: "Bless on Kara." }]), true, "a later line asks for it");
+  assert.equal(logic.castDeclared(["Magie entdecken"], says("Ich wirke Magie entdecken."), "german"), true);
   // A card is an ask whatever the line beside it says.
-  assert.equal(logic.castDeclared("Hold Person", [{ content: "Will this work?", intent: { card: "spell", spell: "Hold Person" } }], true), true);
+  assert.equal(logic.castDeclared(["Hold Person"], [{ content: "Will this work?", intent: { card: "spell", spell: "Hold Person" } }]), true);
+});
+
+await test("A spell named as the table's language prints it, in any of its cases, is asked for; refused in that language, it is not (issue 1568).", () => {
+  const says = (content) => [{ content }];
+  const asked = (names, line, language) => logic.castDeclared(names, says(line), language);
+  assert.equal(asked(["Cure Wounds", "Лечение ран"], "Я прячу сердце в рюкзак и пытаюсь исцелить пса от гнили, применяя заклинание Лечение ран.", "russian"), true, "the reported line");
+  assert.equal(asked(["Cure Wounds"], "применяя заклинание Лечение ран", "russian"), false, "what the English name alone read");
+  assert.equal(asked(["Magic Missile", "Волшебная стрела"], "Кастую Волшебную стрелу в гоблина.", "russian"), true);
+  assert.equal(asked(["Protection from Evil and Good", "Защита от добра и зла"], "Накладываю Защиту от добра и зла на Кару.", "russian"), true, "an 'and' inside the name");
+  assert.equal(asked(["Bless", "Segen"], "Ich wirke Segen auf Kara.", "german"), true);
+  assert.equal(asked(["Bless", "Kutsa"], "Kara'ya Kutsa büyüsünü yapıyorum.", "turkish"), true);
+  for (const [name, line, language] of [
+    ["Лечение ран", "Я не буду применять Лечение ран.", "russian"],
+    ["Лечение ран", "Обойдусь без Лечения ран.", "russian"],
+    ["Segen", "Ich wirke Segen nicht.", "german"],
+    ["Segen", "Ich will keinen Segen verschwenden.", "german"],
+    ["Bénédiction", "Je ne lance pas Bénédiction.", "french"],
+    ["Bendición", "No lanzo Bendición todavía.", "spanish"],
+    ["Kutsa", "Kutsa büyüsünü kullanmayacağım.", "turkish"],
+    // The words of refusing a player uses beside the plain "not".
+    ["Bénédiction", "Ni Bénédiction ni attaque.", "french"],
+    ["Bénédiction", "J'attaque plutôt que de lancer Bénédiction.", "french"],
+    ["Segen", "Ich verzichte auf Segen.", "german"],
+    ["Bendición", "Tampoco lanzo Bendición.", "spanish"],
+    ["Bendición", "En vez de Bendición, ataco.", "spanish"],
+    ["Benedizione", "Neanche Benedizione serve.", "italian"],
+    ["Bênção", "Nem Bênção nem ataque.", "portuguese"],
+    ["Zegen", "In plaats van Zegen val ik aan.", "dutch"],
+    ["Välsignelse", "Inga fler Välsignelse nu.", "swedish"],
+    ["Velsignelse", "Eg kastar ikkje Velsignelse.", "norwegian"],
+    ["Áldás", "Semmi Áldás.", "hungarian"],
+    ["Berkat", "Aku nggak pakai Berkat.", "indonesian"],
+    ["Berkat", "Gak usah Berkat.", "indonesian"],
+    ["Kutsa", "Kutsa gerekmez.", "turkish"],
+    ["Kutsa", "Biz Kutsa kullanmayalım.", "turkish"],
+  ]) {
+    assert.equal(asked([name], line, language), false, line);
+  }
+  // A name that holds a "not" of its own turns nothing down.
+  assert.equal(asked(["Pass Without Trace"], "I cast Pass Without Trace on us all.", "english"), true);
+  assert.equal(asked(["Pass Without Trace"], "I don't cast Pass Without Trace yet.", "english"), false);
+  assert.equal(asked(["Pass Without Trace", "Passage sans trace"], "Je lance Passage sans trace sur le groupe.", "french"), true);
+  assert.equal(asked(["Pass Without Trace", "Passage sans trace"], "Je ne lance pas Passage sans trace.", "french"), false);
+  assert.equal(asked(["Invisibility", "Görünmezlik"], "Kara'ya Görünmezlik büyüsünü yapıyorum.", "turkish"), true);
+  // Turkish hides its "not" in the verb, and healing holds the same letters.
+  assert.equal(asked(["Yaraları İyileştirme"], "Kara'ya Yaraları İyileştirme yapıyorum.", "turkish"), true);
+  // A refusal of something else, in its own clause, turns no spell down.
+  assert.equal(asked(["Лечение ран"], "Я не жду, применяю Лечение ран.", "russian"), true);
+  assert.equal(asked(["Segen"], "Ich warte nicht und wirke Segen auf Kara.", "german"), true);
+  const kara = { id: "k", name: "Кара", kind: "ally" };
+  assert.deepEqual(logic.namedCreature(says("Лечу Кару."), [kara], "russian"), kara);
+});
+
+await test("A line is read in the language it is written in, which is not always the table's.", async () => {
+  const { foreignLanguageOf } = await import("../src/lib/story-translation-logic.ts");
+  for (const [line, table, language] of [
+    ["I cast Bless on Kara.", "english", null],
+    ["Bless Kara!", "english", null],
+    ["Lanzo Bendición sobre Kara y levanto mi símbolo.", "english", "spanish"],
+    ["Ich wirke Bless heute nicht.", "english", "german"],
+    ["Я не буду применять Лечение ран.", "english", "russian"],
+    ["我对卡拉施放祝福术", "english", "other"],
+    ["I won't cast Bless on her.", "russian", "english"],
+    ["Кастую Bless на Кару.", "russian", null],
+    ["Ich wirke Segen auf Kara.", "german", null],
+  ]) {
+    assert.equal(foreignLanguageOf(line, table), language, line);
+  }
+});
+
+await test("What the reader says of the player's aim is the caster, a creature the server keeps, or a stranger; a pet or nobody is left to the narrator.", async () => {
+  const { aimedAt, parseCastAsked } = await import("../src/lib/dm/cast-asked-logic.ts");
+  const caster = { id: "s1", name: "Sefa" };
+  const kara = { id: "k", name: "Kara", kind: "ally" };
+  assert.equal(aimedAt("self", caster, [kara], [], "russian").kind, "self");
+  assert.equal(aimedAt("kara", caster, [kara], [], "russian"), kara);
+  assert.deepEqual(aimedAt("пёс", caster, [kara], ["Fang"], "russian"), { id: "", name: "пёс", kind: "stranger" });
+  assert.equal(aimedAt("Fang", caster, [kara], ["Fang"], "russian"), null);
+  assert.equal(aimedAt(null, caster, [kara], [], "russian"), null);
+  assert.equal(aimedAt("him", caster, [kara], [], "russian"), null, "a pronoun names nobody");
+  assert.equal(aimedAt("него", caster, [kara], [], "russian"), null);
+  assert.deepEqual(parseCastAsked('```json\n{"casts":true,"on":"dog"}\n```'), { casts: true, on: "dog" });
+  assert.equal(parseCastAsked("I think so."), null);
 });
 
 await test("The call casts what the words fix: a utility spell spends its slot, a buff on its caster casts, a spell at a creature needs that creature, an area is the model's.", () => {
@@ -66,6 +149,10 @@ await test("The call casts what the words fix: a utility spell spends its slot, 
   assert.equal(logic.slotlessCastCall({ resolution: "save" }, "s1", "Hold Person", null, false), null, "no creature named");
   assert.deepEqual(logic.slotlessCastCall({ resolution: "save" }, "s1", "Hold Person", goblin, false), { name: "cast_at_enemy", args: { characterId: "s1", targetEnemyId: "g1", spell: "Hold Person" } });
   assert.equal(logic.slotlessCastCall({ resolution: "save", area: true }, "s1", "Fireball", goblin, true), null);
+  const dog = { id: "", name: "the dog", kind: "stranger" };
+  assert.deepEqual(logic.slotlessCastCall({ resolution: "heal" }, "s1", "Cure Wounds", dog, false), { name: "use_spell_slot", args: { characterId: "s1", spell: "Cure Wounds", onNpc: "the dog" } });
+  assert.equal(logic.slotlessCastCall({ resolution: "heal" }, "s1", "Cure Wounds", null, false), null, "nobody named");
+  assert.equal(logic.slotlessCastCall({ resolution: "save" }, "s1", "Hold Person", dog, false), null, "a save needs a stat block");
   assert.match(logic.unpaidCastPrompt({ caster: "Sefa", casterId: "s1", spell: "Bless", quote: "a blessing settles" }, "cast_buff"), /Sefa's player asked for it: cast it now with cast_buff for characterId=s1/);
 });
 
@@ -99,6 +186,10 @@ const WAYS = [
   "draws the warding sign in the air",
   "bows her head over the reliquary",
   "breathes the name of her goddess",
+  "opens her hands toward the reeds",
+  "traces a circle of salt on the stones",
+  "lights the last of the temple candles",
+  "holds the silver sun against her brow",
 ];
 const prose = (n) => `Sefa ${WAYS[n % WAYS.length]}, and a blessing settles over Kara like warm light.${LONG}`;
 const QUOTE = "a blessing settles over Kara like warm light";
@@ -128,6 +219,21 @@ await test("A cast still unpaid when the turn ends is cast by the server from th
   assert.equal(slots(), 1, "the server cast Bless and spent the slot");
   assert.ok(!asked().some((text) => /contradicts what the dice and tools actually resolved/.test(text)), "no rewrite: the cast rolled nothing");
   assert.match(message?.content ?? "", /blessing settles over Kara/);
+});
+
+await test("At a table left on English, a cast asked for in the player's own language is cast, and one refused in it is not (issue 1568).", async () => {
+  const cast = async (line, reading, n) => {
+    fresh();
+    world.patch(sefa.id, { concentratingOn: null });
+    world.patch(kara.id, { conditions: [], conditionMeta: {} });
+    model.script([reply({ text: prose(n) }), reply({ text: prose(n + 1) }), reply({ text: "Sefa keeps her place by the ford." + LONG })]);
+    model.claims([[castClaim], [castClaim], [castClaim], [castClaim]]);
+    model.castAsked([reading, reading]);
+    await model.turn(world, line, sefa.id, sefa.userId);
+    return slots();
+  };
+  assert.equal(await cast("Lanzo Bendición sobre Kara y levanto mi símbolo.", { casts: true, on: "Kara" }, 10), 1, "asked for in Spanish, and written out of the story");
+  assert.equal(await cast("Ich wirke Bless heute nicht, ich halte nur Wache.", { casts: false, on: null }, 12), 0, "turned down in German, and cast");
 });
 
 await test("A spell the player never asked for is still written out of the story: the model does not act for a player.", async () => {

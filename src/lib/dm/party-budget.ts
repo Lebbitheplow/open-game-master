@@ -61,6 +61,23 @@ export type RosterBudget = {
   tooDeadly: boolean;
 };
 
+// Who a roster refused as too deadly must not lose (issue 1567): "use fewer
+// enemies" was answered by leaving out the boss and keeping the servants.
+// "" when it names nobody of the Cast, or they alone are past the party.
+// `standing`: others are in the fight already, whom no call can leave out.
+export function keepThePeople(campaign: Pick<Campaign, "difficulty" | "gameSettings">, partyLevels: number[], resolved: readonly ResolvedEnemyRequest[], standing = false): string {
+  const people = resolved.filter((entry) => entry.npcId);
+  if (!people.length || rosterBudget(campaign, partyLevels, people).tooDeadly) {
+    return "";
+  }
+  const names = people.map((entry) => entry.name).join(" and ");
+  return people.length < resolved.length
+    ? ` Keep ${names} in it: the ones to leave out are the others.`
+    : standing
+      ? ` ${names} can join once some of those standing have fallen: hold them back in the story, and send this again then.`
+      : "";
+}
+
 // start_encounter's two rails for a resolved roster against these levels:
 // no more than MAX_COMBATANTS, and no more adjusted XP than the table's
 // difficulty allows. The fight itself, the prep readout and a prepared

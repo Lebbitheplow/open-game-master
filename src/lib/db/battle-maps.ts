@@ -34,6 +34,7 @@ import { isEmptyMapSkin, normalizeMapSkin, type MapSkin } from "@/lib/battlemap/
 import { normalizeSpellZones, withZoneWalls, type SpellZone } from "@/lib/battlemap/zones";
 import { normalizeFound } from "@/lib/battlemap/unseen";
 import { normalizeDropFeet } from "@/lib/battlemap/drop-logic";
+import { normalizeMovingParts, type MovingPart } from "@/lib/battlemap/moving-parts";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { parseMapAddonView, type MapAddonView } from "@/lib/addons/map-view";
 import { writeMapAddonView } from "@/lib/db/map-addon-view";
@@ -87,6 +88,9 @@ export type BattleMap = {
   // The unseen platforms and walls the party has found, as square indexes
   // (src/lib/battlemap/unseen.ts), still unseen ones on the drawing.
   found: number[];
+  // The squares that change in play, with what each has done on this board
+  // (src/lib/battlemap/moving-parts.ts).
+  movingParts: MovingPart[];
 };
 
 type MapRow = {
@@ -114,6 +118,7 @@ type MapRow = {
   addon_view_json?: string | null;
   drop_feet?: number | null;
   found_json?: string | null;
+  moving_parts_json?: string | null;
 };
 
 export type SceneExtras = {
@@ -179,6 +184,7 @@ function mapRow(row: MapRow): BattleMap {
     addonView: parseMapAddonView(row.addon_view_json),
     dropFeet: normalizeDropFeet(row.drop_feet),
     found: normalizeFound(parseJson<unknown>(row.found_json ?? "[]", []), row.terrain),
+    movingParts: normalizeMovingParts(parseJson<unknown>(row.moving_parts_json ?? "[]", []), row.width, row.height, { live: true }),
   };
 }
 
@@ -234,6 +240,8 @@ export function createBattleMap(input: {
   addonView?: MapAddonView | null;
   // How deep its chasm is (a prepared map's own); absent is the default.
   dropFeet?: number | null;
+  // What moves on it, as the prepared map was drawn.
+  movingParts?: MovingPart[];
 }): BattleMap {
   const id = crypto.randomUUID();
   const now = nowIso();
@@ -281,7 +289,19 @@ export function createBattleMap(input: {
   if (input.dropFeet !== undefined && input.dropFeet !== null) {
     setBattleMapDropFeet(id, input.dropFeet);
   }
+  if (input.movingParts?.length) {
+    setBattleMapMovingParts(id, input.movingParts);
+  }
   return getBattleMap(id) as BattleMap;
+}
+
+// What moves on a board, and what each part has done. Read back through the
+// normalizer, so a part whose squares are off the board is not kept.
+export function setBattleMapMovingParts(mapId: string, parts: MovingPart[]) {
+  keepRow("battle_maps", mapId);
+  getDatabase()
+    .prepare(`UPDATE battle_maps SET moving_parts_json = ?, updated_at = ? WHERE id = ?`)
+    .run(JSON.stringify(parts), nowIso(), mapId);
 }
 
 // How deep a board's chasm is; null goes back to the default.
@@ -383,6 +403,9 @@ export function replaceBattleMapTerrain(
     // The new ground's drop; absent keeps the board's. What the party found
     // on the old ground is forgotten with it.
     dropFeet?: number | null;
+    // What moves on the new ground; absent means nothing does, as the old
+    // ground's parts named squares that are gone.
+    movingParts?: MovingPart[];
   },
 ) {
   keepRow("battle_maps", mapId);
@@ -412,6 +435,7 @@ export function replaceBattleMapTerrain(
     setBattleMapDropFeet(mapId, input.dropFeet);
   }
   setBattleMapSkin(mapId, input.skin ?? null);
+  setBattleMapMovingParts(mapId, input.movingParts ?? []);
   writeMapAddonView("battle_maps", mapId, input.addonView ?? null);
 }
 
@@ -460,6 +484,38 @@ export function setBattleMapTerrain(mapId: string, terrain: string) {
 // walls that were never there.
 export function clearExplored(mapId: string) {
   getDatabase().prepare(`DELETE FROM battle_explored WHERE map_id = ?`).run(mapId);
+}
+
+// What each character remembers of one board, carried to another of the same
+// ground (a fight that breaks out on the scene's own board).
+export function copyExplored(fromMapId: string, toMapId: string) {
+  clearExplored(toMapId);
+  getDatabase()
+    .prepare(`INSERT INTO battle_explored (map_id, character_id, tiles_hex, updated_at) SELECT ?, character_id, tiles_hex, ? FROM battle_explored WHERE map_id = ?`)
+    .run(toMapId, nowIso(), fromMapId);
+}
+
+// The board's standing lights, for a room that turned with its braziers in it.
+export function setBattleMapLights(mapId: string, lights: MapLight[]) {
+  keepRow("battle_maps", mapId);
+  getDatabase().prepare(`UPDATE battle_maps SET lights_json = ?, updated_at = ? WHERE id = ?`).run(JSON.stringify(lights), nowIso(), mapId);
+}
+
+// The same for the squares that changed and no others: a floor that opened is
+// not the floor anyone remembers, and the rest of the map still is.
+export function forgetExplored(mapId: string, squares: readonly number[]) {
+  const map = getBattleMap(mapId);
+  if (!map || !squares.length) {
+    return;
+  }
+  const area = map.width * map.height;
+  const rows = getDatabase().prepare(`SELECT character_id, tiles_hex AS tiles FROM battle_explored WHERE map_id = ?`).all(mapId) as Array<{ character_id: string; tiles: string }>;
+  for (const row of rows) {
+    const known = decodeExplored(row.tiles, area);
+    if (squares.filter((index) => known.delete(index)).length) {
+      getDatabase().prepare(`UPDATE battle_explored SET tiles_hex = ? WHERE map_id = ? AND character_id = ?`).run(encodeExplored(known, area), mapId, row.character_id);
+    }
+  }
 }
 
 export function insertToken(input: {
@@ -695,6 +751,15 @@ export function setTokenHidden(tokenId: string, hidden: boolean) {
 
 // A token's label follows its combatant's name, so a prepared encounter that
 // calls one goblin "Snik" shows Snik on the board too.
+// The object a prop is drawn as, and its name: a chest that opens, a rug
+// pulled off the hatch it hid.
+export function setTokenLook(tokenId: string, look: { name: string; stamp: string }) {
+  keepRow("battle_tokens", tokenId);
+  getDatabase()
+    .prepare(`UPDATE battle_tokens SET name = ?, stamp = ? WHERE id = ?`)
+    .run(look.name.slice(0, 60), isStampId(look.stamp) ? look.stamp : "", tokenId);
+}
+
 export function renameTokenByRef(mapId: string, refId: string, name: string) {
   keepRowsWhere("battle_tokens", "map_id = ? AND ref_id = ?", [mapId, refId]);
   getDatabase()

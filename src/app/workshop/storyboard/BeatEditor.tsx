@@ -25,6 +25,7 @@ import {
   type RouteKind,
 } from "@/lib/workshop/board";
 import { KIND_GLYPH, LINK_FIELDS, LINK_GLYPH } from "@/app/workshop/storyboard/beat-fields";
+import { SecretPick } from "@/app/workshop/storyboard/SecretPick";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { checkProseT, overflowLineT } from "@/lib/workshop/prose-check";
@@ -125,6 +126,7 @@ export function BeatEditor({
           className={cn(ui.input, "min-w-40 flex-1")}
         />
       </div>
+      <SecretPick edit={edit} onChange={onChange} secrets={inventory.secrets} others={others} />
       <DictateField label={t("What happens")} onTranscript={(text) => onChange({ ...edit, body: appendDictation(edit.body, text) })}>
         <textarea
           value={edit.body}
@@ -292,7 +294,7 @@ export function BeatEditor({
   );
 }
 
-// A saved card as it was (src/lib/db/workshop-beats.ts cardVersionData),
+// A saved card as it was (src/lib/workshop/board.ts cardVersionData),
 // where it now sits on the board.
 function cardFromVersion(data: Record<string, unknown>, current: Beat): Beat {
   const text = (value: unknown, fallback: string) => (typeof value === "string" ? value : fallback);

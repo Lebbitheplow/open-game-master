@@ -1,3 +1,4 @@
+import { placesUsing, settleCardSecrets } from "@/lib/db/card-secrets";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { reviveRow, type SnapshotRow } from "@/lib/dm/rollback-logic";
 import { embedPendingLore } from "@/lib/db/lore";
@@ -167,6 +168,10 @@ export function restoreWorkshopSnapshot(campaignId: string, snapshotId: string):
         );
       }
     }
+    // A card may use a secret of the shared workshop, which this copy does
+    // not hold and which has gone on being edited; and the chapters' cards
+    // use this one's.
+    for (const place of placesUsing(campaignId)) settleCardSecrets(place);
   })();
   // A row restored without its vector is searched by words until it has one.
   void embedPendingLore(campaignId).catch(() => {});

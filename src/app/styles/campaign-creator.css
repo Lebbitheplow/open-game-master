@@ -77,7 +77,7 @@
     font-family: var(--font-display), Georgia, serif;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    font-size: 9px;
+    font-size: var(--text-caps);
     font-weight: 600;
     color: color-mix(in srgb, var(--color-amber-500) 80%, transparent);
   }
@@ -284,7 +284,7 @@
   }
   .cc-cta {
     font-family: var(--font-mono), monospace;
-    font-size: 8px;
+    font-size: var(--text-caps);
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-stone-500);
@@ -306,7 +306,7 @@
     font-family: var(--font-display), Georgia, serif;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    font-size: 8px;
+    font-size: var(--text-caps);
     font-weight: 700;
     white-space: nowrap;
     color: #2b2008;
@@ -376,7 +376,7 @@
     font-family: var(--font-display), Georgia, serif;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    font-size: 8px;
+    font-size: var(--text-caps);
     font-weight: 600;
     color: var(--color-stone-500);
   }
@@ -561,7 +561,7 @@
     font-family: var(--font-display), Georgia, serif;
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    font-size: 8px;
+    font-size: var(--text-caps);
     font-weight: 600;
     color: rgba(227, 193, 92, 0.85);
   }
@@ -580,8 +580,8 @@
     top: -12px;
     z-index: 2;
     display: flex;
-    width: 62px;
-    height: 62px;
+    width: 4.125rem;
+    height: 4.125rem;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -596,11 +596,11 @@
     font-family: var(--font-display), Georgia, serif;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    font-size: 7.5px;
+    font-size: var(--text-mark);
     font-weight: 700;
     color: #ffd0ad;
   }
-  .cc-stamp-sub { font-family: var(--font-mono), monospace; font-size: 8px; color: #ffbe8f; }
+  .cc-stamp-sub { font-family: var(--font-mono), monospace; font-size: var(--text-mark); color: #ffbe8f; }
   .cc-readback {
     overflow: hidden;
     border: 1px solid color-mix(in srgb, var(--color-stone-700) 70%, transparent);
@@ -622,7 +622,7 @@
     font-family: var(--font-display), Georgia, serif;
     text-transform: uppercase;
     letter-spacing: 0.16em;
-    font-size: 8.5px;
+    font-size: var(--text-caps);
     font-weight: 600;
     color: var(--color-stone-500);
   }

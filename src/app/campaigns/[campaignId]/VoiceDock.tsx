@@ -124,11 +124,11 @@ export function VoiceDock() {
           )}
         >
           <HeaderGlyph glyph="ui-voice" className={cn(onCall && someoneSpeaking && "animate-pulse")} />
-          <span className="hidden text-sm md:inline">{t("Voice", { context: "voice.voice" })}</span>
+          <span className="session-hword hidden text-sm md:inline">{t("Voice", { context: "voice.voice" })}</span>
           {count ? (
             <span
               key={count}
-              className="count-pop absolute -right-1 -top-1 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 px-1 text-[9px] font-semibold leading-3 text-amber-950 shadow-glow-gold md:static md:ml-0.5 md:px-1.5 md:text-[10px] md:leading-4"
+              className="count-pop absolute -right-1 -top-1 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 px-1 text-(length:--text-mark) font-semibold leading-3 text-amber-950 shadow-glow-gold md:static md:ml-0.5 md:px-1.5 md:text-[10px] md:leading-4"
             >
               <span className="sr-only">{t("{count} on the call", { count })}</span>
               <span aria-hidden="true">{count}</span>
