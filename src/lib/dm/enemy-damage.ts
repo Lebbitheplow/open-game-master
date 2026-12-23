@@ -73,7 +73,7 @@ import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
 import { hostilesNotIn, outsiderRefusal, takenOutLine } from "@/lib/dm/cast-foes";
-import { neverFoughtLine } from "@/lib/dm/cast-foes-logic";
+import { neverFoughtLine, partyPrevailed } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 import { moraleAfterBlow } from "@/lib/dm/morale";
 
@@ -247,7 +247,7 @@ export function finishEncounter(
   // Won, with somebody hostile here who was never in it: the storyteller
   // hears it as the fight ends, not after it has brought the fallen back
   // (issue 1567).
-  const neverFought = outcome === "victory" ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
+  const neverFought = partyPrevailed(outcome) ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
 
   return {
     encounterOver: true,

@@ -62,7 +62,26 @@ export function repeatsTheFallen(asked: readonly { kind: string; known: boolean 
   return asked.length > 0 && asked.every((entry) => !entry.known && kinds.has(entry.kind));
 }
 
+// How a fight the party came out of on top may have ended: its foes fell, or
+// what was left of them ran. A side whose nerve broke (morale.ts) ends most
+// fights the second way, and the boss who was never in it stands there all
+// the same.
+export function partyPrevailed(outcome: string): boolean {
+  return outcome === "victory" || outcome === "enemies_fled";
+}
+
+// The foes of the fight just over: who fell in it, and who ran from it.
+export type Beaten = { fallen: readonly string[]; fled: readonly string[] };
+
 const listed = (names: readonly string[]) => names.join(" and ");
+
+function beatenLine({ fallen, fled }: Beaten): string {
+  return [...(fallen.length ? [`${listed(fallen)} fell to the party`] : []), ...(fled.length ? [`${listed(fled)} ran from it`] : [])].join(" and ");
+}
+
+// One who ran may turn back, as itself and not as a fresh creature: the row
+// it left with is asked for by its id (GAME STATE lists them, foe-return.ts).
+const mayReturn = ({ fled }: Beaten) => (fled.length ? ` One who ran comes back only with returning=<enemyId>.` : "");
 const entries = (names: readonly string[]) => names.map((name) => JSON.stringify({ monster: name })).join(",");
 
 // GAME STATE's and a result's line on who is hostile, here and out of the
@@ -81,10 +100,10 @@ export function neverFoughtLine(names: readonly string[]): string {
   return `Still standing (GM only): ${listed(names)}, hostile and at this place, never in the fight just won. If the party and ${listed(names)} fight, call start_encounter with {"enemies":[${entries(names)}]}; those who fell stay down.`;
 }
 
-export function repeatedWaveRefusal(fallen: readonly string[], names: readonly string[]): string {
-  return `${listed(fallen)} fell to the party moments ago, and ${listed(names)}, hostile and at this place, was never in that fight. Start this one with ${listed(names)} in it: {"enemies":[${entries(names)}]}, and others beside them only if new ones truly arrive. If ${listed(names)} left, send set_npc with the location they are at, then this again. No fight was started.`;
+export function repeatedWaveRefusal(beaten: Beaten, names: readonly string[]): string {
+  return `Moments ago ${beatenLine(beaten)}, and ${listed(names)}, hostile and at this place, was never in that fight. Start this one with ${listed(names)} in it: {"enemies":[${entries(names)}]}, and others beside them only if new ones truly arrive. If ${listed(names)} left, send set_npc with the location they are at, then this again.${mayReturn(beaten)} No fight was started.`;
 }
 
-export function repeatedWaveNote(fallen: readonly string[]): string {
-  return `${listed(fallen)} fell in the fight just won and stay down: these are others, so tell where they came from. If the party is really fighting someone the story shows who is not listed here, bring them in now with add_enemies (monster: the nearest creature, name: theirs).`;
+export function repeatedWaveNote(beaten: Beaten): string {
+  return `In the fight just over ${beatenLine(beaten)}: these are others, so tell where they came from.${mayReturn(beaten)} If the party is really fighting someone the story shows who is not listed here, bring them in now with add_enemies (monster: the nearest creature, name: theirs).`;
 }

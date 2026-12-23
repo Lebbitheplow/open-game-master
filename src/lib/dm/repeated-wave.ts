@@ -35,11 +35,11 @@ export function repeatedWave(campaign: Campaign, resolved: readonly ResolvedEnem
     return null;
   }
   const asked = resolved.map((entry) => ({ kind: kindOf(entry.slug, entry.name), known: Boolean(entry.npcId || entry.returning || entry.sheetFoe) }));
-  if (!repeatsTheFallen(asked, won.fallen.map((enemy) => kindOf(enemy.slug, enemy.displayName)))) {
+  if (!repeatsTheFallen(asked, [...won.fallen, ...won.fled].map((enemy) => kindOf(enemy.slug, enemy.displayName)))) {
     return null;
   }
-  const fallen = won.fallen.map((enemy) => enemy.displayName);
+  const beaten = { fallen: won.fallen.map((enemy) => enemy.displayName), fled: won.fled.map((enemy) => enemy.displayName) };
   const levels = fightingParty(campaign).map((sheet) => sheet.level);
   const left = hostilesNotIn(campaign, won.encounter, summary).map((npc) => npc.name).filter((name) => couldFight(campaign, name, levels));
-  return left.length ? { refused: { error: repeatedWaveRefusal(fallen, left), retry: true } } : { note: repeatedWaveNote(fallen) };
+  return left.length ? { refused: { error: repeatedWaveRefusal(beaten, left), retry: true } } : { note: repeatedWaveNote(beaten) };
 }

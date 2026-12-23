@@ -6,18 +6,19 @@ import type { Campaign } from "@/lib/db/campaigns";
 import { getClock } from "@/lib/db/clock";
 import { getActiveEncounter, getLatestEndedEncounter, listEnemies, type Encounter, type EncounterEnemy } from "@/lib/db/encounters";
 import { hostilesNotIn, outsider, rosterEntry } from "@/lib/dm/cast-foes";
-import { neverFoughtLine, notInFightLine, SAME_SCENE_MINUTES } from "@/lib/dm/cast-foes-logic";
+import { neverFoughtLine, notInFightLine, partyPrevailed, SAME_SCENE_MINUTES } from "@/lib/dm/cast-foes-logic";
 import type { ToolError } from "@/lib/dm/tool-errors";
 
 // The fight the party won in this scene, if it is the last one there was,
-// with the foes who fell in it.
-export function fightJustWon(campaign: Pick<Campaign, "id">): { encounter: Encounter; fallen: EncounterEnemy[] } | null {
+// with the foes who fell in it and the ones who ran.
+export function fightJustWon(campaign: Pick<Campaign, "id">): { encounter: Encounter; fallen: EncounterEnemy[]; fled: EncounterEnemy[] } | null {
   const last = getLatestEndedEncounter(campaign.id);
-  if (!last || last.outcome !== "victory" || last.endedInstant === null || getClock(campaign.id).instant - last.endedInstant > SAME_SCENE_MINUTES) {
+  if (!last || !partyPrevailed(last.outcome) || last.endedInstant === null || getClock(campaign.id).instant - last.endedInstant > SAME_SCENE_MINUTES) {
     return null;
   }
-  const fallen = listEnemies(last.id).filter((enemy) => last.sides[enemy.id] !== "party" && (enemy.status === "dead" || enemy.currentHp <= 0));
-  return { encounter: last, fallen };
+  const foes = listEnemies(last.id).filter((enemy) => last.sides[enemy.id] !== "party");
+  const fell = (enemy: EncounterEnemy) => enemy.status === "dead" || enemy.currentHp <= 0;
+  return { encounter: last, fallen: foes.filter(fell), fled: foes.filter((enemy) => !fell(enemy)) };
 }
 
 // GAME STATE's line on them: out of the fight that is running, or never in
