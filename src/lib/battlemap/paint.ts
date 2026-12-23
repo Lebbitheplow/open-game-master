@@ -10,7 +10,7 @@ import { TERRAIN, blocksMove, inBounds, isDrop, sealsPassage, tileIndex, type XY
 // Pure by design: no DB and no "@/" imports beyond the shared tile
 // primitives, so scripts/test-map-paint.mjs can drive it directly.
 
-export const BRUSHES = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "chasm", "platform", "unseenwall", "mirrorwall", "mirrorpool"] as const;
+export const BRUSHES = ["floor", "wall", "water", "difficult", "door", "lowwall", "climb", "chasm", "platform", "pit", "unseenwall", "mirrorwall", "mirrorpool"] as const;
 export type Brush = (typeof BRUSHES)[number];
 
 // The brushes of the mirror canyon (types.ts TERRAIN.chasm onward): a
@@ -29,6 +29,7 @@ export const BRUSH_LABEL_KEYS: Record<Brush, string> = {
   door: "Door",
   lowwall: "Low wall",
   climb: "Climb",
+  pit: "Pit",
   chasm: "Chasm",
   platform: "Unseen platform",
   unseenwall: "Unseen wall",
@@ -52,6 +53,7 @@ export const BRUSH_EFFECT_KEYS: Record<Brush, string> = {
   door: "Walk through it; it does not block sight.",
   lowwall: "A fence or ledge: blocks walking (not flying), not sight, and gives half cover behind it.",
   climb: "A ladder, rope or rough wall: costs double to climb, unless the mover has a climbing speed or Second-Story Work.",
+  pit: "A hole 10 feet deep: climbing in or out costs double, and anyone dropped or pushed in falls and lands there.",
   chasm: "A drop too deep to climb: flyers cross it, and anyone else who steps, is pushed or lands there falls the map's drop depth.",
   platform: "Solid footing over a chasm that players see as the drop until they find it in a mirror, feel it or search for it.",
   unseenwall: "Blocks movement, flying and attacks but not sight; players see the ground around it until they bump into it or find it.",
@@ -63,7 +65,7 @@ export function brushEffect(t: T, brush: Brush): string {
   return t(BRUSH_EFFECT_KEYS[brush] ?? "Normal movement, and nothing blocks sight.");
 }
 
-const BRUSH_CHARS: Record<Brush, string> = {
+export const BRUSH_CHARS: Record<Brush, string> = {
   floor: TERRAIN.floor,
   wall: TERRAIN.wall,
   water: TERRAIN.water,
@@ -71,6 +73,7 @@ const BRUSH_CHARS: Record<Brush, string> = {
   door: TERRAIN.door,
   lowwall: TERRAIN.lowwall,
   climb: TERRAIN.climb,
+  pit: TERRAIN.pit,
   chasm: TERRAIN.chasm,
   platform: TERRAIN.platform,
   unseenwall: TERRAIN.unseenwall,

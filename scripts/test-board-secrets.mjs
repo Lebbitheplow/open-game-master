@@ -85,7 +85,7 @@ await test("the board keeps a secret while a creature, a marker or a door is hid
   assert.equal(logic.boardHoldsSecrets(board({ doors: { "5,1": "locked" }, labels: [], tokens: [] })), false);
   assert.ok(autoGroups({ inEncounter: true, boardSecrets: true }).has("secrets"));
   assert.ok(!autoGroups({ inEncounter: true }).has("secrets"));
-  assert.deepEqual([...TOOL_GROUPS.secrets.tools], ["hide_or_reveal"]);
+  assert.deepEqual([...TOOL_GROUPS.secrets.tools], ["hide_or_reveal", "shift_ground"]);
 });
 
 await test("a console line ending in hidden fields its foes unseen; a name holding the word keeps it", () => {

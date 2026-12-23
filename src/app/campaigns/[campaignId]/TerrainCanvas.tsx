@@ -23,6 +23,7 @@ import {
   type HiddenLayers,
 } from "@/app/campaigns/[campaignId]/terrainDraw";
 import type { PaintedGround } from "@/app/campaigns/[campaignId]/useMapPaint";
+import { drawParts, type PartMark } from "@/app/campaigns/[campaignId]/partsDraw";
 import {
   FIT,
   ZOOM,
@@ -64,6 +65,7 @@ export type CanvasTool =
   | { kind: "prop" }
   | { kind: "door" }
   | { kind: "zone"; ambient: AmbientLight; zoneKind?: ZoneKind }
+  | { kind: "part" }
   | { kind: "select" }
   | { kind: "backdrop" }
   | { kind: "pick" }
@@ -94,6 +96,8 @@ export function TerrainCanvas({
   onProp,
   onDoor,
   onZone,
+  onPart,
+  parts,
   onPick,
   onSelect,
   selected,
@@ -129,6 +133,10 @@ export function TerrainCanvas({
   // A shape or a zone: pressed on one tile, released on another.
   onShape?: (from: XY, to: XY) => void;
   onZone?: (from: XY, to: XY) => void;
+  // The moving-part tool's drag, and the parts to draw while it is in hand
+  // or the map is being read (partsDraw.ts).
+  onPart?: (from: XY, to: XY) => void;
+  parts?: readonly PartMark[];
   // One tap each: a stamp, a light, a label, a prop, a door state, or the
   // eyedropper.
   onStamp?: (x: number, y: number) => void;
@@ -240,6 +248,9 @@ export function TerrainCanvas({
     if (tool?.kind === "backdrop" && backdrop) {
       drawBackdropHandles(context, backdropRect(backdrop.transform, width, height, tile), width);
     }
+    if (dmView) {
+      drawParts(context, parts ?? [], tile);
+    }
     drawSelection(context, selected ?? [], tile);
     if (showGrid) {
       drawGrid(context, width, height, tile);
@@ -248,7 +259,7 @@ export function TerrainCanvas({
       drawBorderGuard(context, width, height, tile);
     }
     drawToolPreview(context, { tool, hover, drag, painting, terrain, width, height, tile });
-  }, [terrain, width, height, backdrop, image, lights, labels, props, doors, zones, overlay, tool, hover, drag, painting, selected, ground, hidden, showGrid, dmView, guard]);
+  }, [terrain, width, height, backdrop, image, lights, labels, props, doors, zones, parts, overlay, tool, hover, drag, painting, selected, ground, hidden, showGrid, dmView, guard]);
 
   // The observer subscribes once; the draw it calls is whichever is current.
   // Keeping the two apart means a hover does not re-subscribe to resizes.
@@ -422,6 +433,8 @@ export function TerrainCanvas({
     }
     if (tool?.kind === "zone") {
       onZone?.(from, at ?? from);
+    } else if (tool?.kind === "part") {
+      onPart?.(from, at ?? from);
     } else {
       onShape?.(from, at ?? from);
     }
@@ -491,7 +504,7 @@ export function TerrainCanvas({
         if (!at) {
           return;
         }
-        if (tool.kind !== "select" && tool.kind !== "zone" && !(tool.kind === "shape" && tool.tool !== "fill")) {
+        if (tool.kind !== "select" && tool.kind !== "zone" && tool.kind !== "part" && !(tool.kind === "shape" && tool.tool !== "fill")) {
           answer(at, tool.kind === "brush" ? tool.radius : 0);
         }
         switch (tool.kind) {
@@ -509,6 +522,7 @@ export function TerrainCanvas({
             }
             break;
           case "zone":
+          case "part":
             anchorRef.current = at;
             setDrag({ from: at, to: at });
             break;

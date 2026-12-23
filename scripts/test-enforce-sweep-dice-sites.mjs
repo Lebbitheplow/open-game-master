@@ -990,6 +990,7 @@ const NO_ROW = {
   legendary_action: "a creature's action", declare_intent: "a creature's intent",
   reveal_enemy: "marks an enemy's token as the creature it is; no die",
   hide_or_reveal: "keeps a figure, marker or door off the players' board or shows it; no die",
+  shift_ground: "the ground opens or closes; the leap clear and the fall are the board's own dice (moving-parts-run.ts)",
   legendary_resist: "a creature's resistance", lair_action: "the lair's action", set_movement: "the board's movement budget",
   end_encounter: "ends the fight",
   // Player spells and features whose d20, if any, is the creature's save.

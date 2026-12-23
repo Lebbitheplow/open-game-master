@@ -6528,6 +6528,70 @@ const canyonTables = {};
   }
 }
 
+// A hall whose ground moves (scenario 169-moving-parts), as an exploration
+// scene each: the lead plays a fighter in the player's hall, and runs the
+// other one for the player's fighter. The fighter stands beside the lever of a
+// drawbridge over a moat, one step from a flipping floor nobody has found; the
+// far side holds plates and a gate, a crumbling walk, a mimic and thin ice.
+const partsTables = {};
+{
+  const { createPreparedMap } = await import("../../src/lib/db/prepared-maps.ts");
+  const { openSceneOnPreparedMap } = await import("../../src/lib/dm/map-library.ts");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const { partFromPreset } = await import("../../src/lib/battlemap/moving-parts-presets.ts");
+  const HALL = [
+    "####################",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~......#",
+    "#..........~~...####",
+    "#..........~~...#..#",
+    "#..........~~...#..#",
+    "#..........~~......#",
+    "####################",
+  ];
+  const [width, height] = [HALL[0].length, HALL.length];
+  const box = (x0, y0, x1, y1) => Array.from({ length: (x1 - x0 + 1) * (y1 - y0 + 1) }, (_, k) => ({ x: x0 + (k % (x1 - x0 + 1)), y: y0 + Math.floor(k / (x1 - x0 + 1)) }));
+  const part = (preset, id, name, tiles, more = {}) => partFromPreset(preset, { id, name, tiles, ...more }, width, height);
+  const hall = () => [
+    part("lever", "drawbridge", "Drawbridge", box(11, 5, 12, 6), { pads: [{ x: 3, y: 4 }] }),
+    part("flipping", "flip", "False floor", box(6, 5, 7, 6), { set: { spot: 30, leap: 25 } }),
+    part("plates", "vault", "Vault gate", [{ x: 16, y: 8 }, { x: 16, y: 9 }], { pads: [{ x: 14, y: 8 }, { x: 14, y: 10 }] }),
+    part("crumbling", "ledge", "Rotten boards", box(14, 1, 17, 6)),
+    part("ice", "ice", "Thin ice", box(2, 9, 5, 10)),
+    part("mimic", "chest", "Old chest", [{ x: 9, y: 2 }]),
+  ];
+  for (const viewport of ["desktop", "phone"]) {
+    partsTables[viewport] = {};
+    for (const [key, owner, guest, title] of [["player", player.id, world.owner.id, "Moving Hall"], ["gm", world.owner.id, player.id, "Moving Hall GM"]]) {
+      const table = campaigns.createCampaign(owner, {
+        title: `${title} (${viewport})`,
+        description: "A hall whose floor cannot be trusted.",
+        theme: "high-fantasy",
+        maxPlayers: 6,
+        startingLevel: 5,
+        difficulty: "normal",
+        gameSettings: { ttsEnabled: false, dmMode: "human" },
+      });
+      const joined = campaigns.joinByInviteCode(guest, campaigns.getCampaignById(table.id).inviteCode);
+      if ("error" in joined) throw new Error(`could not seat the guest at ${title}: ${joined.error}`);
+      campaigns.setCampaignStatus(table.id, "active");
+      const hero = sheets.createSheet(table.id, guest, 5, heroInput({ name: "Kael Drummond", class: "fighter", level: 5, maxHp: 44, abilities: { str: 16, dex: 14, con: 14, int: 10, wis: 12, cha: 10 } }));
+      const prepared = createPreparedMap({ campaignId: table.id, name: "The moving hall", width, height, terrain: HALL.join(""), ambient: "bright", theme: "dungeon", seed: 7, movingParts: hall(), scene: { props: [{ x: 9, y: 2, name: "Old chest", kind: "prop", stamp: "chest" }] } });
+      const opened = openSceneOnPreparedMap(campaigns.getCampaignById(table.id), prepared.id, "The moving hall");
+      if ("error" in opened) throw new Error(`${title}'s scene did not open: ${opened.error}`);
+      const board = maps.getBattleMapForEncounter(encounterRows.getActiveBoard(table.id).id);
+      maps.placeToken(maps.getTokenByRef(board.id, hero.id).id, 4, 5);
+      campaigns.setFloor(table.id, { mode: "open" });
+      partsTables[viewport][key] = { id: table.id, hero: hero.id, width, height };
+    }
+  }
+}
+
 // The lead's sanctuary (scenario 168-sanctuary): a hound and a horse kept
 // for them, written straight to the sanctuary so no table or campaign list
 // another scenario reads changes.
@@ -6591,6 +6655,7 @@ const intentTables = {};
 const ids = {
   intentTables,
   canyonTables,
+  partsTables,
   creatorAudit,
   fallenTables,
   storySoFarTableId: storySoFarTable.id,
@@ -6853,6 +6918,7 @@ const ids = {
     ...Object.fromEntries(Object.entries(spotlightTables).map(([viewport, id]) => [id, `${SPOTLIGHT_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(directed).map(([viewport, table]) => [table.id, `Directed Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(gmTools).map(([viewport, table]) => [table.id, `GM Tools Table (${viewport})`])),
+    ...Object.fromEntries(Object.entries(partsTables).flatMap(([viewport, table]) => [[table.player.id, `Moving Hall (${viewport})`], [table.gm.id, `Moving Hall GM (${viewport})`]])),
     ...Object.fromEntries(Object.entries(storyPrep).map(([viewport, table]) => [table.id, `Story Prep Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(livingWorld).map(([viewport, table]) => [table.id, `Living World Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(godFavour).map(([viewport, table]) => [table.id, `God Favour Table (${viewport})`])),

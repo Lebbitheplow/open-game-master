@@ -23,6 +23,11 @@ export const TERRAIN = {
   // crosses it, and a creature that is not flying when it ends up over it
   // falls the map's drop depth and leaves the board (src/lib/dm/drops.ts).
   chasm: "_",
+  // A hole ten feet deep (PIT_FEET): a floor that opened, a dug trap. A
+  // creature climbs down into it and out again at a climb's price, and one
+  // that is dropped or pushed into it falls the ten feet and lies there,
+  // still in the fight (src/lib/dm/drops.ts).
+  pit: "&",
   // The three below are what a GM paints and players do not see. The
   // engine never meets them: effectiveTerrain (scene.ts) hands it the ground
   // each one is, as it hands it a wall for a locked door, and the players'
@@ -65,6 +70,15 @@ export function isMirror(ch: string): boolean {
 // drop (it holds whoever steps on it), whatever it looks like.
 export function isDrop(ch: string): boolean {
   return ch === TERRAIN.chasm;
+}
+
+// The depth of every pit (SRD 5.1, Traps: a simple pit is 10 feet deep, 1d6
+// falling damage). Deeper than that is a chasm.
+export const PIT_FEET = 10;
+
+// Ground that opens under whoever stands on it.
+export function isOpening(ch: string): boolean {
+  return ch === TERRAIN.chasm || ch === TERRAIN.pit;
 }
 
 export type AmbientLight = "bright" | "dim" | "dark";
@@ -261,7 +275,7 @@ export function moveCost(ch: string, traits: MoveTraits = false): number {
   if (ch === TERRAIN.water || ch === TERRAIN.mirrorpool) {
     return swims ? 1 : 2;
   }
-  if (ch === TERRAIN.climb) {
+  if (ch === TERRAIN.climb || ch === TERRAIN.pit) {
     return typeof traits === "object" && traits.climbs ? 1 : typeof traits === "object" && traits.hardClimb ? 5 : 2;
   }
   const stride = typeof traits === "object" && Boolean(traits.landStride || traits.anyGround);

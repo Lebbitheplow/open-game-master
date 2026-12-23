@@ -2228,6 +2228,11 @@ function ensureSchema(db: SqliteDatabase) {
   // The unseen platforms and walls the party has found on a live board
   // (src/lib/battlemap/unseen.ts): square indexes, shared by the party.
   addColumns("battle_maps", [["found_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  // The squares that change while the map is played, and what sets each off
+  // (src/lib/battlemap/moving-parts.ts). On both tables; a live board's also
+  // carry what they have done.
+  addColumns("prepared_maps", [["moving_parts_json", `TEXT NOT NULL DEFAULT '[]'`]]);
+  addColumns("battle_maps", [["moving_parts_json", `TEXT NOT NULL DEFAULT '[]'`]]);
 
   const placesHadParents = (db.prepare(`PRAGMA table_info(locations)`).all() as Array<{ name: string }>).some(
     (column) => column.name === "parent_name",

@@ -78,6 +78,7 @@ const REGISTRY = {
   "context-retrieval.ts:__odmIdfCache": { kind: PLUMBING, what: "a cache" },
   "embedding-reindex.ts:__odmEmbeddingCatchUp": { kind: PLUMBING, what: "a catch-up in flight" },
   "fight-events.ts:firing": { kind: PLUMBING, what: "a lock while events fire" },
+  "moving-parts.ts:running": { kind: PLUMBING, what: "a lock while a map's moving part goes off" },
   "fusion-logic.ts:tokenMemo": { kind: PLUMBING, what: "a memo" },
   "inference-gate.ts:__odmInferenceGate": { kind: PLUMBING, what: "a gate on model calls" },
   "job-control.ts:__odmDmJobStorage": { kind: PLUMBING, what: "async context" },

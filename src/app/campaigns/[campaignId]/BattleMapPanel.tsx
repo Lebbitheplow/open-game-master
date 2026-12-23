@@ -24,7 +24,7 @@ import {
   Undo2,
   X,
 } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { BattleMapGrid, type MapOverlay } from "@/app/campaigns/[campaignId]/BattleMapGrid";
 import {
   BoardToolRail,
@@ -80,6 +80,7 @@ import { characterPlaceholder, monsterPlaceholder, npcPlaceholder } from "@/lib/
 import { enemyFace } from "@/lib/enemy-face-logic";
 import { sheetFormFace } from "@/lib/form-face-logic";
 import { usePaintedMap } from "@/app/campaigns/[campaignId]/usePaintedMap";
+import { usePitPicture } from "@/app/campaigns/[campaignId]/usePitPicture";
 import { useDocked, useShortWindow } from "@/app/campaigns/[campaignId]/useDocked";
 import {
   FieldDie,
@@ -105,6 +106,9 @@ import { createAnchorStore, type AnchorStore, type Anchor, type BoardActionMenu,
 import { healthLabel } from "@/lib/battlemap/health-words";
 import { copyText } from "@/lib/clipboard";
 import { HAND_AIM_EVENT, HAND_TARGET_EVENT, HAND_BOARD_ACTION_EVENT, HAND_BOARD_STATUS_EVENT, HAND_BOARD_CONTROL_EVENT, HAND_BOARD_SURFACE_EVENT, type HandAimDetail, type HandBoardAction, type HandBoardStatus } from "@/lib/battlemap/hand-play";
+
+// The buttons of a map's moving parts, fetched by a board that has some.
+const BoardPartsBar = lazy(() => import("@/app/campaigns/[campaignId]/BoardPartsBar").then((module) => ({ default: module.BoardPartsBar })));
 
 // The tactical battle map tab.
 //
@@ -483,6 +487,7 @@ export function BattleMapPanel({
   const covered = Boolean(addonView) && (!drawActive || nativeBattlefieldActive);
   // The board's picture, painted on this device from the terrain it was sent.
   const painted = usePaintedMap(view, genre, covered);
+  const pits = usePitPicture(view, genre, covered);
   // Share the map as a picture: painted afresh from what this player has
   // explored (mapShare.ts); a map on an imported backdrop is not offered.
   const { share, dialog: shareDialog } = useShare();
@@ -637,6 +642,16 @@ export function BattleMapPanel({
       setHover(null);
       const feet = (done.undone as { feet?: unknown } | undefined)?.feet;
       moveNotes.push([{ text: typeof feet === "number" ? t("Back where you stood: {feet} feet of movement returned.", { feet }) : t("Back where you stood."), tone: "move" }]);
+    }
+    await refreshBattleMap();
+  }
+
+  // A lever or a way beside the character, worked by its player; or any part
+  // of the map, worked by the GM (src/lib/dm/moving-parts.ts).
+  async function workPart(partId: string, deed: "go" | "back" | null) {
+    const done = await (deed ? post("/dm/map-studio", { do: "part", partId, deed }) : post("/battle-map/part", { partId }));
+    if (done && typeof done.note === "string" && done.note) {
+      moveNotes.push([{ text: done.note, tone: "move" }]);
     }
     await refreshBattleMap();
   }
@@ -1553,6 +1568,8 @@ export function BattleMapPanel({
           view={gridView}
           sheets={sheets}
           painted={picture}
+          pits={pits}
+          genre={genre}
           faces={faces}
           onTileClick={canDirect || canMove || pointing || areaAim.active ? handleTile : undefined}
           onTileHover={
@@ -1853,7 +1870,7 @@ export function BattleMapPanel({
       {cam.locked ? null : <BoardKeyStrip />}
       {/* What the canyon's ground means, on a board that has any (BoardMapKey.tsx).
           An addon's own view draws its board its own way, so it has no key here. */}
-      {addonView ? null : <BoardMapKey terrain={gridView.terrain} gm={view.fullVision} theme={view.theme} raised={cam.locked} />}
+      {addonView ? null : <BoardMapKey terrain={gridView.terrain} gm={view.fullVision} theme={view.theme} genre={genre} skin={view.skin} raised={cam.locked} />}
       {cam.locked ? (
         <div className="board-foot-note absolute bottom-2 left-2 z-10 flex items-center gap-2 rounded-md border border-amber-800/60 bg-stone-950/90 px-2 py-1 text-[11px] text-amber-200 shadow-elev-1">
           <Lock className="size-3" />
@@ -1916,6 +1933,17 @@ export function BattleMapPanel({
           })}
         </p>
       </div>
+      {(canDirect ? view.movingParts : view.moving?.parts)?.length ? (
+        <Suspense fallback={null}>
+          <BoardPartsBar
+            inReach={canDirect ? [] : (view.moving?.parts.filter((part) => part.use && part.reach) ?? [])}
+            all={canDirect ? (view.movingParts ?? null) : null}
+            busy={busy}
+            onUse={(partId) => void workPart(partId, null)}
+            onDeed={(partId, deed) => void workPart(partId, deed)}
+          />
+        </Suspense>
+      ) : null}
       {error ? <p className="text-[11px] text-red-400">{error}</p> : null}
       {offersTakeOut ? <TakenOutStrip creatures={lastTaken && lastTaken.id !== passedId ? [lastTaken] : undefined} takeOut={takeOut} /> : null}
       {pairAsk ? (

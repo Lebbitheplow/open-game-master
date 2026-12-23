@@ -1,0 +1,122 @@
+/* The ground of a battle map changing (BoardShift.tsx, BoardPartMarks.tsx).
+   Each square is a 32 unit box of its own, so every turn is about 16px 16px.
+   Every leaving look ends invisible and every arriving one is thinned out once
+   the board's own square is there, so nothing is left to clean up. None of it
+   is drawn at all under reduced motion or low effects (BoardShift.tsx). */
+
+.board-shift-flip, .board-shift-flip-shut, .board-shift-back, .board-shift-back-shut,
+.board-shift-shard, .board-shift-rise, .board-shift-well {
+  transform-box: view-box;
+  transform-origin: 16px 16px;
+}
+
+
+/* A flag turning on a pin through its middle: the face goes edge on, the
+   underside comes round and drops away. Shutting runs it the other way. */
+@keyframes board-shift-flip {
+  0% { transform: scaleY(1); }
+  12% { transform: scaleY(1.04); }
+  100% { transform: scaleY(0); }
+}
+.board-shift-flip { animation: board-shift-flip 300ms cubic-bezier(0.5, 0, 0.9, 0.6) both; animation-delay: var(--shift-wait, 0ms); }
+@keyframes board-shift-back {
+  0%, 38% { transform: scaleY(0); opacity: 1; }
+  72% { transform: scaleY(0.94); opacity: 1; }
+  100% { transform: scaleY(0.7) scaleX(0.86); opacity: 0; }
+}
+.board-shift-back { animation: board-shift-back 780ms ease-out both; animation-delay: var(--shift-wait, 0ms); }
+@keyframes board-shift-back-shut {
+  0% { transform: scaleY(0.7) scaleX(0.86); opacity: 0; }
+  28% { transform: scaleY(0.94); opacity: 1; }
+  55%, 100% { transform: scaleY(0); opacity: 1; }
+}
+.board-shift-back-shut { animation: board-shift-back-shut 700ms ease-in both; animation-delay: var(--shift-wait, 0ms); }
+@keyframes board-shift-flip-shut {
+  0%, 55% { transform: scaleY(0); opacity: 1; }
+  84% { transform: scaleY(1.03); opacity: 1; }
+  92% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(1); opacity: 0; }
+}
+.board-shift-flip-shut { animation: board-shift-flip-shut 900ms ease-out both; animation-delay: var(--shift-wait, 0ms); }
+
+/* Broken floor: it shivers, then each piece tumbles into the dark. */
+@keyframes board-shift-shard {
+  0% { transform: none; opacity: 1; }
+  10% { transform: translate(0.8px, -0.6px); }
+  18% { transform: translate(-0.8px, 0.6px); }
+  26% { transform: none; opacity: 1; }
+  100% { transform: translate(var(--shard-x), 5px) rotate(var(--shard-turn)) scale(0.18); opacity: 0; }
+}
+.board-shift-shard { animation: board-shift-shard 760ms cubic-bezier(0.5, 0, 0.8, 0.5) both; animation-delay: calc(var(--shift-wait, 0ms) + var(--shard-late, 0ms)); }
+
+@keyframes board-shift-slide {
+  0% { transform: none; opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translate(var(--slide-x), var(--slide-y, 0px)); opacity: 0; }
+}
+.board-shift-slide { animation: board-shift-slide 720ms cubic-bezier(0.6, 0, 0.3, 1) both; }
+@keyframes board-shift-slide-shut {
+  0% { transform: translate(var(--slide-x), var(--slide-y, 0px)); opacity: 1; }
+  80% { transform: none; opacity: 1; }
+  100% { transform: none; opacity: 0; }
+}
+.board-shift-slide-shut { animation: board-shift-slide-shut 900ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+
+@keyframes board-shift-fade { from { opacity: 1; } to { opacity: 0; } }
+.board-shift-fade { animation: board-shift-fade 700ms ease-in-out both; animation-delay: var(--shift-wait, 0ms); }
+@keyframes board-shift-fade-shut { 0% { opacity: 0; } 55%, 75% { opacity: 1; } 100% { opacity: 0; } }
+.board-shift-fade-shut { animation: board-shift-fade-shut 1000ms ease-in-out both; animation-delay: var(--shift-wait, 0ms); }
+
+@keyframes board-shift-well {
+  0% { transform: scale(0); opacity: 0.85; }
+  60% { transform: scale(1.3); opacity: 0.55; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+.board-shift-well { animation: board-shift-well 820ms ease-out both; animation-delay: var(--shift-wait, 0ms); }
+
+@keyframes board-shift-rise {
+  0% { transform: scale(0.5); opacity: 0; }
+  45% { transform: scale(1.1); opacity: 1; }
+  65%, 82% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+.board-shift-rise { animation: board-shift-rise 860ms ease-out both; animation-delay: var(--shift-wait, 0ms); }
+
+/* The new ground, borrowed from a neighbour until its own picture is painted. */
+@keyframes board-shift-under { 0%, 75% { opacity: 1; } 100% { opacity: 0; } }
+.board-shift-under { animation: board-shift-under 1400ms linear both; }
+
+/* A platform on its way. Its landing keeps its old look until it is there. */
+@keyframes board-shift-ride {
+  0% { transform: none; opacity: 1; }
+  80% { transform: translate(var(--ride-x), var(--ride-y)); opacity: 1; }
+  100% { transform: translate(var(--ride-x), var(--ride-y)); opacity: 0; }
+}
+.board-shift-ride { animation: board-shift-ride 1300ms cubic-bezier(0.45, 0, 0.3, 1) both; }
+@keyframes board-shift-turn {
+  0% { transform: none; opacity: 1; }
+  80% { transform: rotate(var(--ride-turn)); opacity: 1; }
+  100% { transform: rotate(var(--ride-turn)); opacity: 0; }
+}
+.board-shift-turn { transform-box: view-box; animation: board-shift-turn 1300ms cubic-bezier(0.45, 0, 0.3, 1) both; }
+@keyframes board-shift-wait { 0%, 72% { opacity: 1; } 80%, 100% { opacity: 0; } }
+.board-shift-wait { animation: board-shift-wait 1300ms linear both; }
+
+/* A square about to give way trembles; a lever in reach breathes. */
+@keyframes board-part-crack {
+  0%, 82%, 100% { transform: none; }
+  86% { transform: translate(0.7px, -0.4px); }
+  90% { transform: translate(-0.7px, 0.4px); }
+  94% { transform: translate(0.5px, 0.3px); }
+}
+.board-part-crack { animation: board-part-crack 1.5s linear infinite; }
+@keyframes board-part-ready { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.board-part-ready { animation: board-part-ready 1.8s var(--ease-drift) infinite; }
+/* A bridge that has just come down draws in as its slide ends. */
+@keyframes board-part-deck { from { opacity: 0; } to { opacity: 1; } }
+.board-part-deck { animation: board-part-deck 260ms ease-out both; }
+svg:has([data-board-shift="slide"]) .board-part-deck { animation-delay: 460ms; }
+[data-effects="low"] .board-part-deck, [data-effects="low"] .board-part-crack, [data-effects="low"] .board-part-ready { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .board-part-deck, .board-part-crack, .board-part-ready { animation: none; }
+}

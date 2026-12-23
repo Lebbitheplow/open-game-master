@@ -14,6 +14,7 @@
 @import "./styles/hand.css";
 @import "./styles/maps.css";
 @import "./styles/board.css";
+@import "./styles/board-parts.css";
 @import "./styles/board-refusal.css";
 @import "./styles/zones.css";
 @import "./styles/zones-aim.css";

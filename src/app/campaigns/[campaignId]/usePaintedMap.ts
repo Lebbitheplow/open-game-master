@@ -12,6 +12,11 @@ function qualityNow(): PaintQuality | null {
   return low ? "low" : "full";
 }
 
+// How long a new picture takes to rise over what was there, and how long the
+// old one is kept at the most when nobody is there to see it rise.
+const RISES_MS = 420;
+const KEPT_MS = 5000;
+
 type Picture = { mapId: string; canvas: HTMLCanvasElement };
 
 // The painted picture for a board, as the canvas it was painted on, or null
@@ -60,7 +65,9 @@ export function usePaintedMap(view: PlayerMapView | null, genre: string | null |
         next.style.display = "block";
         next.style.width = "100%";
         next.style.height = "100%";
-        next.style.animation = "overlay-in 420ms ease-out both";
+        // One cell for the old picture and the new (BattleMapGrid.tsx).
+        next.style.gridArea = "1 / 1";
+        next.style.animation = `overlay-in ${RISES_MS}ms ease-out both`;
         // Named, so the picture can be told from the sky's particle canvas
         // (scripts/browser/scenarios/02-board-enlarged.mjs looks for it).
         next.dataset.paintedMap = "";
@@ -68,8 +75,15 @@ export function usePaintedMap(view: PlayerMapView | null, genre: string | null |
         shown.current = { key, canvas: next };
         setPicture({ mapId: view.mapId, canvas: next });
         if (previous) {
-          // After the swap has painted, so the old picture is never torn down mid-frame.
-          window.setTimeout(() => releaseCanvas(previous.canvas), 1000);
+          // The old picture lies under the new one (BattleMapGrid.tsx) until
+          // that has risen: by the animation's own end, since on a busy
+          // machine it starts late and a clock would bare the board between.
+          const drop = () => {
+            previous.canvas.remove();
+            releaseCanvas(previous.canvas);
+          };
+          next.addEventListener("animationend", drop, { once: true });
+          window.setTimeout(drop, KEPT_MS);
         }
       });
     }, 120);

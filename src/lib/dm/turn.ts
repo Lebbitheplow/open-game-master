@@ -403,6 +403,7 @@ import { AMBIENCE_TOOL_NAMES, ambienceTools, followSceneAmbience } from "@/lib/d
 import { MOUNT_TOOL_NAMES, mountTools } from "@/lib/dm/mount-tools";
 import { describeGround, GEAR_TOOL_NAMES, handleItemTool } from "@/lib/dm/gear-tool";
 import { BOARD_SECRET_TOOL_NAMES, boardSecretsNow, hideOrRevealTool, sceneSecretsLine } from "@/lib/dm/board-secrets";
+import { SHIFT_GROUND_TOOL_NAMES, shiftGroundTool } from "@/lib/dm/shift-ground";
 import { effectTools, EFFECT_TOOL_NAMES } from "@/lib/dm/effect-tools";
 import { worldTools, WORLD_TOOL_NAMES } from "@/lib/dm/world-tools";
 import { exploreTools, EXPLORE_TOOL_NAMES } from "@/lib/dm/explore-tools";
@@ -450,6 +451,7 @@ const WORLD_RUN_NAMES = new Set<string>([
   ...MOUNT_TOOL_NAMES,
   ...GEAR_TOOL_NAMES,
   ...BOARD_SECRET_TOOL_NAMES,
+  ...SHIFT_GROUND_TOOL_NAMES,
   ...AMBIENCE_TOOL_NAMES,
   ...BINDER_TOOL_NAMES,
   ...FACTION_TOOL_NAMES,
@@ -2071,9 +2073,9 @@ export function dmTurnTools(
 // (relationship_beat, add_companion) goes in its shape out of a fight, the
 // larger one; its handler holds a fight to the smaller.
 function steadyTurnTools(campaign: Campaign, imageEnabled: boolean): unknown[] {
-  const outside = turnToolDefinitions(campaign, false, imageEnabled, false);
+  const outside = turnToolDefinitions(campaign, false, imageEnabled, false, true);
   const named = new Set(outside.map((tool) => tool.function.name));
-  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false).filter((tool) => !named.has(tool.function.name));
+  const fightOnly = turnToolDefinitions(campaign, true, imageEnabled, false, true).filter((tool) => !named.has(tool.function.name));
   return shareSceneChoices([...outside, ...fightOnly]);
 }
 
@@ -2082,6 +2084,7 @@ function turnToolDefinitions(
   inEncounter: boolean,
   imageEnabled: boolean,
   leanTools: boolean,
+  steady = false,
 ): ToolDefLike[] {
   const sheets = listSheets(campaign.id);
   // The GM's clues, secrets and clocks (src/lib/dm/story-tool.ts): marked
@@ -2126,6 +2129,12 @@ function turnToolDefinitions(
     ...(campaign.storyArc && !(leanTools && inEncounter) ? [completeBeatTool] : []),
     ...checkTools,
     ...hazardTools,
+    // The map itself changing, while one is up (shift-ground.ts). The trimmed
+    // set has no room for it: there a part of the map is worked by its name
+    // through apply_hazard, and a named pit trap opens a pit. The one list for
+    // both sides of a fight always has it: a fight brings its map with it, and
+    // the list would change with that. Off a map it refuses itself.
+    ...(leanTools || !(steady || getActiveBoard(campaign.id)) ? [] : [shiftGroundTool]),
     ...petTools,
     ...socialTools,
     // What has happened to an NPC's body (src/lib/dm/npc-state-tools.ts).
@@ -2506,7 +2515,7 @@ function toolDefinitions(campaign: Campaign, imageEnabled: boolean, leanTools: b
 const toolFieldsByName = new Map<string, { properties: Record<string, DoorField>; required: readonly string[] }>();
 function toolFields(campaign: Campaign, name: string): { properties: Record<string, DoorField>; required: readonly string[] } {
   if (!toolFieldsByName.has(name)) {
-    const offered = [...toolDefinitions(campaign, true, false), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool] as ToolDefLike[];
+    const offered = [...toolDefinitions(campaign, true, false), readCardTool, runPreparedEncounterTool, completeBeatTool, recallStoryTool, shiftGroundTool] as ToolDefLike[];
     for (const tool of offered) {
       const { properties, required } = (tool.function.parameters as { properties?: Record<string, DoorField>; required?: readonly string[] } | undefined) ?? {};
       if (properties && !toolFieldsByName.has(tool.function.name)) {

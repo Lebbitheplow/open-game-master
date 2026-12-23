@@ -26,6 +26,7 @@ import { slowedSpeed } from "@/lib/dm/vitals-logic";
 import { characterEscape } from "@/lib/dm/grapple";
 import { callsManacles, foesManacles, manaclesUse } from "@/lib/dm/manacles";
 import { setCarriedTrap } from "@/lib/dm/set-traps";
+import { workNamedPart } from "@/lib/dm/moving-parts-worked";
 import { squeezeSlip } from "@/lib/dm/ar-ws-squeeze";
 import { handleEnemyTakeAction } from "@/lib/dm/enemy-actions";
 import { pin } from "@/lib/dm/grappler-pin";
@@ -591,9 +592,11 @@ export function handleTakeAction(
       return searchAction(campaign, turn, sheet, skill, { spend: () => spend() });
     }
     case "use_object":
-      // Manacles put on, opened or picked (manacles.ts), a carried trap set
-      // on the board (set-traps.ts); else the plain use.
-      return manaclesUse(campaign, turn, sheet, args, () => spend()) ?? setCarriedTrap(campaign, turn, sheet, args.item, () => spend()) ?? objectAction(
+      // Manacles put on, opened or picked (manacles.ts), a lever or a wheel of
+      // the board they stand beside (moving-parts.ts, which spends the turn's
+      // object interaction itself), a carried trap set on the board
+      // (set-traps.ts); else the plain use.
+      return manaclesUse(campaign, turn, sheet, args, () => spend()) ?? workNamedPart(campaign, sheet, `${args.item ?? ""} ${args.reason ?? ""}`, turn) ?? setCarriedTrap(campaign, turn, sheet, args.item, () => spend()) ?? objectAction(
         campaign,
         turn,
         sheet,

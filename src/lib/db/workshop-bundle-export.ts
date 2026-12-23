@@ -144,7 +144,7 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { campaign_id: "the new workshop", updated_at: "now" },
   },
   prepared_maps: {
-    carried: ["name", "notes", "tags_json", "width", "height", "terrain", "ambient", "theme", "lights_json", "seed", "backdrop_path", "backdrop_transform_json", "outdoors", "drop_feet", "drawings_json", "skin_json", "labels_json", "props_json", "doors_json", "zones_json", "overlay_path", "ambience_json", "addon_view_json"],
+    carried: ["name", "notes", "tags_json", "width", "height", "terrain", "ambient", "theme", "lights_json", "seed", "backdrop_path", "backdrop_transform_json", "outdoors", "drop_feet", "moving_parts_json", "drawings_json", "skin_json", "labels_json", "props_json", "doors_json", "zones_json", "overlay_path", "ambience_json", "addon_view_json"],
     left: { ...IDENTITY },
   },
   encounter_templates: {
@@ -550,6 +550,8 @@ export function exportWorkshopBundle(
         outdoors: row.outdoors === null || row.outdoors === undefined ? null : Number(row.outdoors) === 1,
         // How deep its chasm is; null is the default (drop-logic.ts).
         dropFeet: row.drop_feet === null || row.drop_feet === undefined ? null : Number(row.drop_feet),
+        // What moves on it (moving-parts.ts); a way to another map also names it.
+        movingParts: parseJson<unknown[]>(str(row.moving_parts_json, "[]"), []),
         // A pin opens the row at its place in this bundle (workshop-bundle-refs.ts).
         labels: portableLabels(mapLabels[mapIndexAt], { lore: indexOf(loreRows), npc: npcIndex, table: indexOf(tableRows) }),
         props: parseJson<unknown[]>(str(row.props_json, "[]"), []),

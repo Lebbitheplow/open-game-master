@@ -1,3 +1,4 @@
+import { asDrawn } from "@/lib/battlemap/moving-parts-plan";
 import { seatMountedParty } from "@/lib/dm/mount-space";
 import { isOnePageDungeon, parseOnePageDungeon } from "@/lib/battlemap/watabou";
 import { getParty } from "@/lib/db/party";
@@ -380,6 +381,8 @@ export function captureBoardIntoLibrary(
   if (!name.trim()) {
     return { error: "Give the map a name you will recognise in three weeks." };
   }
+  // As it was drawn: a floor that fell in during the fight is whole again.
+  const drawn = asDrawn(map.movingParts, { drawn: map.drawnTerrain, ground: map.terrain, width: map.width, height: map.height, doors: map.doors }, map.lights);
   return {
     ok: true,
     map: createPreparedMap({
@@ -389,15 +392,17 @@ export function captureBoardIntoLibrary(
       height: map.height,
       // The drawn terrain, doors and all: a locked door on the table is
       // still a door in the drawer.
-      terrain: map.drawnTerrain,
+      terrain: drawn.terrain,
       ambient: map.ambient,
       theme: map.theme,
-      lights: map.lights,
+      lights: drawn.lights,
       seed: map.seed,
       backdrop: map.backdrop,
-      scene: { doors: map.doors, labels: map.labels, zones: map.zones, overlayPath: map.overlayPath },
+      scene: { doors: drawn.doors, labels: map.labels, zones: map.zones, overlayPath: map.overlayPath },
       skin: map.skin,
       addonView: map.addonView,
+      dropFeet: map.dropFeet,
+      movingParts: drawn.parts,
     }),
   };
 }
@@ -454,6 +459,7 @@ export function deployPreparedMap(campaign: Campaign, mapId: string): LibraryOut
     skin: prepared.skin,
     addonView: prepared.addonView,
     dropFeet: prepared.dropFeet,
+    movingParts: prepared.movingParts,
   });
   setBattleMapBackdrop(live.id, prepared.backdrop?.path ?? "", prepared.backdrop?.transform ?? null);
   restandOnPrepared(live.id, prepared);
@@ -543,6 +549,7 @@ export function openSceneOnPreparedMap(
     skin: prepared.skin,
     addonView: prepared.addonView,
     dropFeet: prepared.dropFeet,
+    movingParts: prepared.movingParts,
   });
   const spawns = partySpawnTiles(prepared.terrain, prepared.width, prepared.height, sheets.length);
   const fallback: XY = spawns[0] ?? { x: 1, y: 1 };

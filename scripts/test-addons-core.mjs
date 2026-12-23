@@ -674,6 +674,30 @@ await test("every addon sees the projected walk and side; reduced motion omits t
   assert.equal(snapshot("another-addon", true).walkPath, undefined);
 });
 
+await test("a snapshot names the levers and plates this viewer knows, and the hidden ones for the GM alone", () => {
+  const appearance = { theme: "night", reducedMotion: false };
+  const known = (id, mark, name, pads) => ({ id, mark, name, pads, use: true, reach: false, on: false });
+  const moving = {
+    parts: [
+      known("p1", "lever", "Rusty lever", [{ x: 0, y: 0 }]),
+      known("p2", "plate", "", [{ x: 1, y: 0 }, { x: 2, y: 0 }, { x: 1, y: 1 }]),
+      known("p3", "ground", "Loose planks", [{ x: 0, y: 1 }]),
+    ],
+    cracks: [],
+    decks: [],
+    shift: null,
+  };
+  const partName = (part) => part.name || "the mechanism";
+  const labels = (over, options) => boardSnapshot({ ...view, labels: [], moving, ...over }, "hello-dungeon", { canDirect: false, appearance, ...options }).labels;
+  assert.deepEqual(labels({}, { partName }), [
+    { x: 0, y: 0, text: "Rusty lever", dmOnly: false },
+    { x: 1, y: 0, text: "the mechanism", dmOnly: false },
+  ], "one label for squares side by side, none for ground that only moves");
+  assert.deepEqual(labels({ moving: undefined }, { partName }), []);
+  const secret = { id: "p4", name: "Pit trap", shown: false, pads: [{ x: 2, y: 1 }], state: { seen: false, found: false } };
+  assert.deepEqual(labels({ moving: undefined, movingParts: [secret] }, { canDirect: true, partName }), [{ x: 2, y: 1, text: "Pit trap", dmOnly: true }]);
+});
+
 await test("a snapshot carries the flat board's layers, only about figures this viewer sees", () => {
   const appearance = { theme: "night", reducedMotion: false };
   const fuller = {

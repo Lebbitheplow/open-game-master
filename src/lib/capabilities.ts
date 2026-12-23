@@ -598,6 +598,11 @@ export const SERVER_FEATURES = {
   // brush at all, and a map's drop depth it drops unread, so neither is
   // drawn there.
   chasmTerrain: true,
+  // The pit, and a map's moving parts (src/lib/battlemap/moving-parts.ts):
+  // the maps route's and the map studio's `movingParts`, its `part` deeds and
+  // POST /api/campaigns/[id]/battle-map/part. An older host refuses the brush
+  // and the deeds and drops the list unread, so none of it is drawn there.
+  movingParts: true,
   // The creators' tools: Adjust on an item or a spell (its data's `adjust`
   // and `adjustBase`, which an older host's save drops unread, so the picks
   // could not be taken off again), an entry's earlier versions
