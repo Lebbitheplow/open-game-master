@@ -845,7 +845,7 @@ export function handleMoveToken(
   // an enemy walking on its own keeps to the ground.
   const traits =
     resolved.kind === "enemy" && !args.forced
-      ? enemyMoveTraits(map.width, tokens, resolved.token, encounter.id)
+      ? enemyMoveTraits(map.width, tokens, allowance?.fly ? { ...resolved.token, movement: "fly" } : resolved.token, encounter.id)
       : withBrink(false);
   // A frightened or turned enemy takes a way that never comes nearer what
   // it fears, when there is one: the cheapest path stepped closer first, and

@@ -154,6 +154,7 @@ export function pcMoveTraits(input: {
     ...(typeof traits === "object" ? traits : { swims: traits }),
     ...earthen,
     ...equine,
+    ...(input.mover.movement === "fly" ? { flies: true } : {}),
     ...(input.anyGround || stride.anyGround ? { anyGround: true } : {}),
     passable: everything && input.drawnTerrain ? new Set([...spaces, ...objectTiles(input.drawnTerrain)]) : spaces,
   };

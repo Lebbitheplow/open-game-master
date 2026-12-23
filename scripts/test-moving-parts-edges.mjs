@@ -168,6 +168,20 @@ await test("A step back is not offered onto ground that changed after the walk."
   assert.deepEqual(spotOf(world, hero.id), { x: 3, y: 2 });
 });
 
+await test("Climbing out of a pit costs as much as climbing in, and walking along its floor does not.", () => {
+  const { findPath, reachableTiles, walkPathWithBudget } = movement;
+  const row = "..&&..";
+  const reach = (from, traits = false) => reachableTiles(row, 6, 1, new Set(), { x: from, y: 0 }, 20, 1, false, traits);
+  assert.deepEqual([reach(1).get(2), reach(1).get(3), reach(1).get(4)], [2, 3, 5]);
+  assert.deepEqual([reach(2).get(1), reach(3).get(4)], [2, 2]);
+  assert.equal(reach(1, { climbs: true }).get(4), 3);
+  // In the air there is nothing to climb, and rubble or water below is only below.
+  assert.equal(reachableTiles("..&~,.", 6, 1, new Set(), { x: 1, y: 0 }, 20, 1, true, { flies: true }).get(5), 4);
+  const path = findPath(row, 6, 1, new Set(), { x: 1, y: 0 }, { x: 4, y: 0 });
+  assert.equal(walkPathWithBudget(row, 6, path, 20, false, { x: 1, y: 0 }).spent, 5);
+  assert.equal(walkPathWithBudget(row, 6, path, 4, false, { x: 1, y: 0 }).at.x, 3);
+});
+
 // ---- set off twice, put back ----
 
 await test("A platform or an object already changed is not set off again, and comes back as it was.", async () => {
