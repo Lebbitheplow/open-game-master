@@ -5,6 +5,7 @@ import { askTheWorld, draftEntry, forgeFromInterview, forgeFromNotes, interviewQ
 import { INTERVIEW_CHARS, INTERVIEW_TOPIC_MAX, INTERVIEW_TURN_MAX, INTERVIEW_TURNS, interviewLength } from "@/lib/worldforge/interview";
 import { codexPictureWords } from "@/lib/codex/codex";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
 import { requestT } from "@/lib/request-locale";

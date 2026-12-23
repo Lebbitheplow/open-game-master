@@ -27,6 +27,7 @@ import { answerApproach, canResolveApproach, runsTable } from "@/lib/dm/pact-pla
 import { advancesAllowed } from "@/lib/dm/advance-tick";
 import { announceAdvanceSettled, canResolveAdvance, settleNpcAdvance } from "@/lib/dm/npc-advance";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import type { SystemGlyph } from "@/lib/system-glyphs";
 import { requestT } from "@/lib/request-locale";
 

@@ -5089,7 +5089,6 @@
     "Turning room": "Drehender Raum",
     "Way to another map": "Weg zu einer anderen Karte",
     "Name the part and what to do with it.": "Nenne das Teil und was damit geschehen soll.",
-    "{names} worships {god}, so the party has heard of it. Change their patron first.": "{names} verehrt {god}, also hat die Gruppe schon davon gehört. Ändere zuerst die Schutzgottheit.",
     "The party has not heard of {god} yet. Show it to them in Factions first.": "Die Gruppe hat noch nicht von {god} gehört. Zeige ihr die Gottheit zuerst unter Fraktionen.",
     "Offer not found.": "Angebot nicht gefunden.",
     "Message not found.": "Nachricht nicht gefunden.",
@@ -15348,7 +15347,133 @@
     "When it falls to three quarters of its hit points": "When it falls to three quarters of its hit points",
     "When it is bloodied (half its hit points)": "When it is bloodied (half its hit points)",
     "When it falls to a quarter of its hit points": "When it falls to a quarter of its hit points",
-    "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)"
+    "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)",
+    "Only you and whoever runs the story see this favour.": "Nur du und wer die Geschichte leitet sehen diese Gunst.",
+    "Worshipped by {names}": "Verehrt von {names}",
+    "{error} The list was read again; check it before saving again.": "{error} Die Liste wurde neu gelesen; prüfe sie, bevor du erneut speicherst.",
+    "The party has not heard of it yet": "Die Gruppe hat noch nicht davon gehört",
+    "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "Die Spieler sehen sie nirgends: nicht bei ihren Fraktionen, nicht unter den Göttern, die ein Charakter verehren kann. Sie wird von selbst bekannt, wenn die Geschichte dem Tisch ihren Namen nennt oder wenn du dies ausschaltest.",
+    "Show it to the party": "Der Gruppe zeigen",
+    "Keep it from the party": "Vor der Gruppe verbergen",
+    "The party has not heard of it": "Die Gruppe hat nicht davon gehört",
+    "power {power}": "Macht {power}",
+    "Goal: {goal}": "Ziel: {goal}",
+    "Members: {list}": "Mitglieder: {list}",
+    "Only their player and whoever runs the story see this favour.": "Nur wer den Charakter spielt und wer die Geschichte leitet sehen diese Gunst.",
+    "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "Sie bleiben unverändert in dieser Werkstatt. Ein in der Datei gespeicherter Gott kommt als Gott zurück, aber ohne diese Angaben.",
+    "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "Ein Werkstattpaket enthält alles davon: Ränge, was Fraktionen und Götter schätzen, Uhren, Hinweise und Lore-Schlüssel.",
+    "What this would change": "Was sich dadurch ändern würde",
+    "What this would change could not be read.": "Was sich dadurch ändern würde, konnte nicht gelesen werden.",
+    "This could not be made a god.": "Daraus konnte kein Gott gemacht werden.",
+    "Worship": "Verehrung",
+    "This is lore about a god. A character can pick one as their patron only when it is a god in Factions.": "Das ist Überlieferung über einen Gott. Ein Charakter kann ihn nur als Schutzgott wählen, wenn er unter Fraktionen als Gott geführt wird.",
+    "Make this a god characters can worship": "Zu einem Gott machen, den Charaktere verehren können",
+    "Join this lore to {name}?": "Diese Überlieferung mit {name} zusammenführen?",
+    "Make {name} a god?": "{name} zu einem Gott machen?",
+    "Factions already has a god called {name}. This entry's text goes under that god's own, and its blanks are filled from here; what it already says stands.": "Unter Fraktionen gibt es schon einen Gott namens {name}. Der Text dieses Eintrags kommt unter den des Gottes, und dessen leere Felder werden von hier gefüllt; was dort schon steht, bleibt.",
+    "It moves from Lore to Factions with its text, fields, folder, other names, picture, hidden truth and notes. There you can give it ranks and say which deeds it holds dear.": "Der Eintrag zieht mit Text, Feldern, Ordner, weiteren Namen, Bild, verborgener Wahrheit und Notizen von Überlieferung zu Fraktionen um. Dort kannst du Ränge vergeben und festlegen, welche Taten der Gott schätzt.",
+    "What points at it follows: {list}.": "Was darauf verweist, zieht mit: {list}.",
+    "The party has not heard of {name}, and still will not have.": "Die Gruppe hat noch nicht von {name} gehört, und das bleibt so.",
+    "The party knows of {name}. This entry's text was not theirs to read, so it goes to the article only you read.": "Die Gruppe kennt {name}. Den Text dieses Eintrags durfte sie nicht lesen, daher kommt er in den Artikel, den nur du liest.",
+    "The party knows of {name} already.": "Die Gruppe kennt {name} bereits.",
+    "Not every player could read this, so it becomes a god the party has not heard of yet. No player sees it until the story names it or you show it in Factions.": "Nicht alle Spieler konnten dies lesen, daher wird daraus ein Gott, von dem die Gruppe noch nicht gehört hat. Kein Spieler sieht ihn, bis die Geschichte ihn nennt oder du ihn unter Fraktionen zeigst.",
+    "The players will see its name in Factions and in the patron god pick, with the start of its text as the line they read. The full text becomes the article, which only you read.": "Die Spieler sehen den Namen unter Fraktionen und bei der Wahl des Schutzgottes, dazu den Anfang des Textes als Beschreibung. Der ganze Text wird zum Artikel, den nur du liest.",
+    "The lore entry itself is gone afterwards: there is one {name}, not two. This cannot be undone.": "Der Überlieferungseintrag selbst ist danach weg: Es gibt ein {name}, nicht zwei. Das lässt sich nicht rückgängig machen.",
+    "Its picture does not come along: the players would see it. Save it first if you want to keep it.": "Das Bild kommt nicht mit: Die Spieler würden es sehen. Speichere es vorher, wenn du es behalten willst.",
+    "Its picture does not come along: that god has one. Save it first if you want to keep it.": "Das Bild kommt nicht mit: Der Gott hat schon eines. Speichere es vorher, wenn du es behalten willst.",
+    "Its tags do not come along: the players would see them.": "Die Schlagwörter kommen nicht mit: Die Spieler würden sie sehen.",
+    "Its attached PDF does not come along. Save the file first if you want to keep it.": "Das angehängte PDF kommt nicht mit. Speichere die Datei vorher, wenn du sie behalten willst.",
+    "Leave it as lore": "Als Überlieferung belassen",
+    "Join them": "Zusammenführen",
+    "Make it a god": "Zu einem Gott machen",
+    "gods characters can worship": "Götter, die Charaktere verehren können",
+    "Factions keeps one type for its gods": "Fraktionen führt einen Typ für seine Götter",
+    "Factions, as gods characters can worship": "Fraktionen, als Götter, die Charaktere verehren können",
+    "Use a secret from your world": "Ein Geheimnis aus deiner Welt verwenden",
+    "None: this card has its own words": "Keines: Diese Karte hat ihren eigenen Text",
+    "The secret this card used is gone. The card keeps its words and clues.": "Das Geheimnis dieser Karte gibt es nicht mehr. Die Karte behält ihren Text und ihre Hinweise.",
+    "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "Nach dem Speichern sind Karte und Geheimnis eins: derselbe Text, dieselben Hinweise. Was vorher auf der Karte stand, bleibt in ihren früheren Versionen.",
+    "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "Diese Karte und das Geheimnis in WorldForge sind eins. Ändere den Text an einer der beiden Stellen, und beide sagen dasselbe.",
+    "Those feats could not be read.": "Diese Talente konnten nicht gelesen werden.",
+    "Could not save the answer.": "Die Antwort konnte nicht gespeichert werden.",
+    "{name} brings an extra feat: {feat}": "{name} bringt ein zusätzliches Talent mit: {feat}",
+    "{name}'s extra feat {feat} waits for whoever runs the story.": "Das zusätzliche Talent {feat} von {name} wartet auf die Person, die die Geschichte leitet.",
+    "Allow {feat} for {name}": "{feat} für {name} erlauben",
+    "Leave {feat} out for {name}": "{feat} für {name} weglassen",
+    "Leave out": "Weglassen",
+    "A feat you give here is extra: it spends no improvement, and everyone can see it is a gift.": "Ein Talent, das du hier vergibst, ist zusätzlich: Es verbraucht keine Verbesserung, und alle sehen, dass es ein Geschenk ist.",
+    "Change {name}'s scores, items, spells and feats, or give an extra feat": "Werte, Gegenstände, Zauber und Talente von {name} ändern oder ein zusätzliches Talent vergeben",
+    "adjust {name}": "{name} anpassen",
+    "adjust hero": "Held anpassen",
+    "Could not save the feats.": "Die Talente konnten nicht gespeichert werden.",
+    "Extra feats for {name}": "Zusätzliche Talente für {name}",
+    "A feat beyond what their level earned. It spends no improvement. At a table you do not run, whoever runs the story is asked before it counts.": "Ein Talent über das hinaus, was die Stufe hergibt. Es verbraucht keine Verbesserung. An einem Tisch, den du nicht leitest, wird erst gefragt, wer die Geschichte leitet, bevor es zählt.",
+    "No feats yet. A level's improvement can be one.": "Noch keine Talente. Die Verbesserung einer Stufe kann eines sein.",
+    "Change extra feats": "Zusätzliche Talente ändern",
+    "Give an extra feat": "Zusätzliches Talent vergeben",
+    "Close the feat list": "Talentliste schließen",
+    "Give another feat": "Weiteres Talent vergeben",
+    "A sheet holds {count} extra feats at most.": "Ein Bogen fasst höchstens {count} zusätzliche Talente.",
+    "Goes when you save, with everything it gave.": "Verschwindet beim Speichern, mit allem, was es gegeben hat.",
+    "Take back {name}": "{name} zurücknehmen",
+    "{name}'s extra feat {feat} is left out of this table.": "Das zusätzliche Talent {feat} von {name} ist an diesem Tisch weggelassen.",
+    "Max HP {from} → {to}": "Max. TP {from} → {to}",
+    "Requirement not met: {note}. You can still give it.": "Voraussetzung nicht erfüllt: {note}. Du kannst es trotzdem vergeben.",
+    "Requires: {note}": "Voraussetzung: {note}",
+    "Extra feats are not part of the build: {list} comes back with everything it gives when you save.": "Zusätzliche Talente gehören nicht zum Aufbau: {list} kommt beim Speichern mit allem zurück, was es gibt.",
+    "Gift from the GM": "Geschenk der Spielleitung",
+    "Gift from {name}": "Geschenk von {name}",
+    "Extra feat from {name}": "Zusätzliches Talent von {name}",
+    "What do you want to work out? The smugglers of Gullhaven, say. Leave it empty to be asked.": "Was möchtest du ausarbeiten? Zum Beispiel die Schmuggler von Gullhaven. Lass es leer, um gefragt zu werden.",
+    "What to work out (optional)": "Was ausgearbeitet werden soll (optional)",
+    "Ask me a question": "Stell mir eine Frage",
+    "Working out: {topic}": "Wird ausgearbeitet: {topic}",
+    "The interview so far": "Das bisherige Interview",
+    "Question:": "Frage:",
+    "Your answer:": "Deine Antwort:",
+    "This interview is as long as the forge can read whole. Forge what you said, then start another.": "Länger kann die Schmiede ein Interview nicht ganz lesen. Schmiede, was du gesagt hast, und beginne dann ein neues.",
+    "Your answer. Say you do not know yet to be asked something else.": "Deine Antwort. Sag, dass du es noch nicht weißt, um etwas anderes gefragt zu werden.",
+    "Your answer": "Deine Antwort",
+    "Answer": "Antworten",
+    "Thinking of a question": "Überlegt sich eine Frage",
+    "Ask the next question": "Nächste Frage stellen lassen",
+    "Start over": "Neu beginnen",
+    "Forge what I said": "Schmieden, was ich gesagt habe",
+    "How to tell the forge about the world": "Wie du der Schmiede von der Welt erzählst",
+    "Paste notes": "Notizen einfügen",
+    "Be interviewed": "Interviewt werden",
+    "No notes yet? The forge asks you about the world one question at a time. When you have said enough, it lists what deserves an entry and you choose what to keep.": "Noch keine Notizen? Die Schmiede fragt dich Frage für Frage über die Welt aus. Wenn du genug gesagt hast, listet sie auf, was einen Eintrag verdient, und du wählst, was bleibt.",
+    "Dies before being born": "Stirbt vor der Geburt",
+    "In an event outside their life": "In einem Ereignis außerhalb der Lebenszeit",
+    "Born before a parent": "Vor einem Elternteil geboren",
+    "Places with nobody in them": "Orte ohne Bewohner",
+    "Factions with no members": "Fraktionen ohne Mitglieder",
+    "Secrets nobody keeps": "Geheimnisse, die niemand hütet",
+    "Entries with every field empty": "Einträge mit lauter leeren Feldern",
+    "Found by reading the world's own dates, links and fields, with no AI. Nothing here changes the world: open an entry to fix it, and it leaves this list.": "Gefunden durch Lesen der Daten, Verknüpfungen und Felder der Welt, ohne KI. Nichts hier ändert die Welt: Öffne einen Eintrag, um ihn zu berichtigen, und er verschwindet aus dieser Liste.",
+    "The world is clean: no contradictions and no loose ends.": "Die Welt ist stimmig: keine Widersprüche und keine losen Enden.",
+    "Contradictions": "Widersprüche",
+    "Dates that cannot all be true. One of them is a mistake, or a story worth writing down.": "Daten, die nicht alle stimmen können. Eines davon ist ein Fehler oder eine Geschichte, die es wert ist, aufgeschrieben zu werden.",
+    "No contradictions.": "Keine Widersprüche.",
+    "Loose ends": "Lose Enden",
+    "Corners nobody has filled in yet. None of these is wrong: fix the ones your table will reach.": "Ecken, die noch niemand gefüllt hat. Nichts davon ist falsch: Kümmere dich um die, die dein Tisch erreichen wird.",
+    "No loose ends.": "Keine losen Enden.",
+    "Nobody lives here and nothing is located here.": "Hier lebt niemand, und nichts befindet sich hier.",
+    "Nobody is a member.": "Niemand ist Mitglied.",
+    "Nobody keeps the secret \"{title}\", which is about them.": "Niemand hütet das Geheimnis „{title}“, das davon handelt.",
+    "Nobody keeps the secret \"{title}\".": "Niemand hütet das Geheimnis „{title}“.",
+    "Nothing filled in yet: {fields}.": "Noch nichts ausgefüllt: {fields}.",
+    "That event is a draft.": "Dieses Ereignis ist ein Entwurf.",
+    "That event is an alternate telling.": "Dieses Ereignis ist eine alternative Fassung.",
+    "That parent is a draft.": "Dieses Elternteil ist ein Entwurf.",
+    "That parent is an alternate telling.": "Dieses Elternteil ist eine alternative Fassung.",
+    "Open Secrets": "Geheimnisse öffnen",
+    "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} ist der Schutzgott von {names}, also hat die Gruppe schon davon gehört. Ändere zuerst ihren Schutzgott.",
+    "The party has not heard of {god} yet. Show it to them in Factions first.": "Die Gruppe hat noch nicht von {god} gehört. Zeig ihr den Gott zuerst unter Fraktionen.",
+    "This interview is too long to read whole. Forge what was said, then start another.": "Dieses Interview ist zu lang, um es ganz zu lesen. Schmiede, was gesagt wurde, und beginne dann ein neues.",
+    "Say which god it joins, or none.": "Gib an, mit welchem Gott er zusammengeführt wird, oder keinen.",
+    "World health": "Weltprüfung",
+    "Offer not found.": "Angebot nicht gefunden."
   },
   "contexts": {
     "Transcript": {
@@ -18097,6 +18222,9 @@
     },
     "Realm": {
       "workshop.world.place.realm": "Realm"
+    },
+    "Take back": {
+      "feat.takeBack": "Zurücknehmen"
     }
   },
   "plurals": {
@@ -19279,6 +19407,62 @@
     "{count} natural 1\u0000{count} natural 1s": [
       "{count} natural 1",
       "{count} natural 1s"
+    ],
+    "what {count} faction or god holds dear and abhors\u0000what {count} factions and gods hold dear and abhor": [
+      "was {count} Fraktion oder Gott schätzt und verabscheut",
+      "was {count} Fraktionen und Götter schätzen und verabscheuen"
+    ],
+    "{n} link\u0000{n} links": [
+      "{n} Verknüpfung",
+      "{n} Verknüpfungen"
+    ],
+    "{n} date on the timeline\u0000{n} dates on the timeline": [
+      "{n} Datum auf der Zeitleiste",
+      "{n} Daten auf der Zeitleiste"
+    ],
+    "{n} secret\u0000{n} secrets": [
+      "{n} Geheimnis",
+      "{n} Geheimnisse"
+    ],
+    "{n} mark on the Atlas\u0000{n} marks on the Atlas": [
+      "{n} Markierung im Atlas",
+      "{n} Markierungen im Atlas"
+    ],
+    "{n} label on a prepared battle map opens this entry. It keeps its words and stops opening anything.\u0000{n} labels on prepared battle maps open this entry. They keep their words and stop opening anything.": [
+      "{n} Beschriftung auf einer vorbereiteten Kampfkarte öffnet diesen Eintrag. Sie behält ihren Text und öffnet nichts mehr.",
+      "{n} Beschriftungen auf vorbereiteten Kampfkarten öffnen diesen Eintrag. Sie behalten ihren Text und öffnen nichts mehr."
+    ],
+    "{n} of them the party has not heard of yet.\u0000{n} of them the party has not heard of yet.": [
+      "Von {n} davon hat die Gruppe noch nicht gehört.",
+      "Von {n} davon hat die Gruppe noch nicht gehört."
+    ],
+    "Extra feat: {feats} comes along.\u0000Extra feats: {feats} come along.": [
+      "Zusätzliches Talent: {feats} kommt mit.",
+      "Zusätzliche Talente: {feats} kommen mit."
+    ],
+    "Extra feat: {feats} waits until whoever runs the story allows it here. It stays on the character in your library.\u0000Extra feats: {feats} wait until whoever runs the story allows them here. They stay on the character in your library.": [
+      "Zusätzliches Talent: {feats} wartet, bis es hier von der Person erlaubt wird, die die Geschichte leitet. Es bleibt beim Charakter in deiner Bibliothek.",
+      "Zusätzliche Talente: {feats} warten, bis sie hier von der Person erlaubt werden, die die Geschichte leitet. Sie bleiben beim Charakter in deiner Bibliothek."
+    ],
+    "Extra feat: {feats} was left out of this table by whoever runs the story.\u0000Extra feats: {feats} were left out of this table by whoever runs the story.": [
+      "Zusätzliches Talent: {feats} wurde an diesem Tisch von der Person weggelassen, die die Geschichte leitet.",
+      "Zusätzliche Talente: {feats} wurden an diesem Tisch von der Person weggelassen, die die Geschichte leitet."
+    ],
+    "Dies {count} year before being born.\u0000Dies {count} years before being born.": [
+      "Stirbt {count} Jahr vor der Geburt.",
+      "Stirbt {count} Jahre vor der Geburt."
+    ],
+    "Takes part in \"{event}\" {count} year before being born.\u0000Takes part in \"{event}\" {count} years before being born.": [
+      "Nimmt {count} Jahr vor der Geburt an „{event}“ teil.",
+      "Nimmt {count} Jahre vor der Geburt an „{event}“ teil."
+    ],
+    "Takes part in \"{event}\" {count} year after dying.\u0000Takes part in \"{event}\" {count} years after dying.": [
+      "Nimmt {count} Jahr nach dem Tod an „{event}“ teil.",
+      "Nimmt {count} Jahre nach dem Tod an „{event}“ teil."
+    ],
+    "Born {count} year before their parent, {parent}.\u0000Born {count} years before their parent, {parent}.": [
+      "{count} Jahr vor dem Elternteil {parent} geboren.",
+      "{count} Jahre vor dem Elternteil {parent} geboren."
     ]
   }
 }

@@ -165,7 +165,7 @@ function HealthRow({ finding, entries, onOpen, onOpenSecrets }: { finding: Healt
           ? t("Nobody keeps the secret \"{title}\", which is about them.", { title: finding.secret?.title ?? "" })
           : t("Nobody keeps the secret \"{title}\".", { title: finding.secret?.title ?? "" });
       case "blank-fields":
-        return t("Nothing filled in yet: {fields}.", { fields: (finding.fields ?? []).join(", ") });
+        return t("Nothing filled in yet: {fields}.", { fields: (finding.fields ?? []).map((name) => t(name)).join(", ") });
     }
   };
   return (

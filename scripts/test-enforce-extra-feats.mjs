@@ -288,6 +288,11 @@ await test("undoing a gift from the log puts the sheet back, the record included
   const boon = await t.world.invoke("update_sheet", { characterId: before.id, feats: ["Tough"], reason: "a boon" });
   assert.equal(boon.ok, true, boon.error);
   assert.deepEqual([t.sheetOf().maxHp, appliedExtras(t.sheetOf()).map((extra) => [extra.feat, extra.by])], [before.maxHp + 2, [["Tough", ""]]]);
+  // The same list again, a name in it twice, adds nothing and doubles nothing.
+  const held = t.sheetOf();
+  const again = await t.world.invoke("update_sheet", { characterId: before.id, feats: ["Tough", "tough"], reason: "the boon, said again" });
+  assert.equal(again.ok, true, again.error);
+  assert.deepEqual([t.sheetOf().maxHp, t.sheetOf().feats], [held.maxHp, held.feats]);
 });
 
 await test("the storyteller reads a gift like any other feat, and nothing of one that waits.", async () => {

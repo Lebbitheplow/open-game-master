@@ -1,5 +1,6 @@
 import { effectiveMaxHp } from "@/lib/dm/condition-logic";
 import { withLanguage } from "@/lib/dm/table-language-logic";
+import { placesShownToPlayers } from "@/lib/overworld/place-visibility";
 import { campaignLanguage, capsFor, getCampaignById, getCampaignSummaryState } from "@/lib/db/campaigns";
 import { listRecentAsksForThread } from "@/lib/db/asks";
 import { listChapters } from "@/lib/db/chapters";
@@ -302,12 +303,14 @@ async function retrieveArchive(campaignId: string, query: string, chapterBudget:
 // Assembles what the asker is allowed to know. Every list here is either
 // public to the party or owned by the asker; `planEvidence` is what
 // ask-plan.ts read for a seat runAsk allowed the plan scope (what that seat
-// reads in the Story panel), and is empty for every other ask.
+// reads in the Story panel), and is empty for every other ask. `everyone`: the
+// asker reads the whole cast and every place in their own panels.
 async function assembleEvidence(
   request: AskRequest,
   ownedCharacterIds: string[],
   recentBudget: number,
   planEvidence: string[],
+  everyone: boolean,
 ): Promise<string[]> {
   const { campaignId, question } = request;
   // A planning ask gathers what a story question does, and the plan first.
@@ -376,13 +379,18 @@ async function assembleEvidence(
       );
     }
 
-    const npcs = listNpcs(campaignId);
+    // The people and places the asker's seat is sent, by the rules the table's
+    // own payloads use (cast.ts, place-visibility.ts): someone a module
+    // prepared and nobody has met, or a place the GM hides, would otherwise be
+    // told in the answer. Whoever keeps the story's secrets reads them all,
+    // but not in an answer the whole table will see.
+    const npcs = listNpcs(campaignId).filter((npc) => everyone || npc.metAt || npc.heardAt);
     if (npcs.length) {
       // Name, attitude, location and trait only. The agency internals
       // (goals, ambitions, pressure) are the DM's to play, not the party's
       // to read.
       evidence.push(
-        `People the party has dealt with:\n${npcs
+        `${everyone ? "People of the story, met or not" : "People the party has dealt with"}:\n${npcs
           .slice(0, 25)
           .map(
             (npc) =>
@@ -392,10 +400,11 @@ async function assembleEvidence(
       );
     }
 
-    const locations = listLocations(campaignId);
+    const places = listLocations(campaignId);
+    const locations = everyone ? places : placesShownToPlayers(places);
     if (locations.length) {
       evidence.push(
-        `Places the party knows:\n${locations
+        `${everyone ? "Places of the story, known or not" : "Places the party knows"}:\n${locations
           .slice(0, 20)
           .map((place) => `[place:${place.name}] ${place.name}: ${place.layoutDescription.slice(0, 200)}`)
           .join("\n")}`,
@@ -487,7 +496,7 @@ export async function runAsk(
   const recentBudget = Math.round(recentBudgetChars(contextTokens) * (plan ? PLAN_RECENT_SHARE : 1));
   const owned = sheet ? [sheet.id] : [];
   const planning = plan ? planReading(request.campaignId, caps, owned) : null;
-  const evidence = await assembleEvidence({ ...request, question }, owned, recentBudget, planning?.evidence ?? []);
+  const evidence = await assembleEvidence({ ...request, question }, owned, recentBudget, planning?.evidence ?? [], plan || (caps.steersStory && !request.forTable));
 
   const messages: ChatMessage[] = [
     { role: "system", content: withLanguage(plan ? PLAN_SYSTEM : ASK_SYSTEM, campaign.gameSettings.tableLanguage) },

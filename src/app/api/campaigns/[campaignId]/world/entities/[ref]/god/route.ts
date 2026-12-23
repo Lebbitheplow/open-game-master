@@ -5,6 +5,7 @@ import { forgetPaintJobs } from "@/lib/db/world-paint-jobs";
 import { dropLoreAttachment } from "@/lib/dm/lore-attachments";
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged, worldEntryChanged } from "@/lib/workshop/record-events";
+import { requestT } from "@/lib/request-locale";
 import { parseRef } from "@/lib/worldforge/model";
 import { z } from "zod";
 import { requestT } from "@/lib/request-locale";

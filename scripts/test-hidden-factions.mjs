@@ -25,6 +25,7 @@ const { getDatabase } = await import("../src/lib/db/core.ts");
 const { createNpcFromDraft } = await import("../src/lib/db/npcs.ts");
 const { blankDraft } = await import("../src/lib/npcs/forge.ts");
 const { setStanding } = await import("../src/lib/dm/faction-ranks.ts");
+const { listEffects } = await import("../src/lib/db/active-effects.ts");
 const { shopPerks } = await import("../src/lib/dm/faction-standing.ts");
 const { factionsBlockFor } = await import("../src/lib/dm/faction-attention.ts");
 const { shiftFactionPower } = await import("../src/lib/dm/faction-tools.ts");
@@ -208,9 +209,20 @@ await test("the GM marks one, shows it, and is refused where someone worships it
   setParty(world.campaignId, { ...getParty(world.campaignId), patrons: { [bo.id]: god.id } });
   const refused = await patch(god.id, { hidden: true });
   assert.equal(refused.status, 409);
-  assert.match(refused.body.error, /Bo worships Zorqualia/);
+  assert.match(refused.body.error, /Zorqualia is the patron god of Bo/);
   const made = await call("factions", "POST", lead, { campaignId: world.campaignId }, { name: "Ashen Circle" });
   assert.equal(made.body.faction.hidden, false, "a new one is known");
+});
+
+await test("a faction hidden again takes back the blessing that names it on a hero's sheet", async () => {
+  const { world, lead, bo, known, stop } = await table({ human: true });
+  stop();
+  updateFaction(known.id, { ranks: RANKS });
+  setStanding(world.campaign(), getFaction(known.id), 2);
+  const named = () => listEffects(world.campaignId, { kind: "character", id: bo.id }).filter((effect) => effect.source.includes("Reed Court"));
+  assert.equal(named().length, 1, "the rank's blessing is on the hero");
+  await call("factions/[factionId]", "PATCH", lead, { campaignId: world.campaignId, factionId: known.id }, { hidden: true });
+  assert.deepEqual(named(), []);
 });
 
 await test("the storyteller reads which are hidden, and a table with none reads nothing new", async () => {

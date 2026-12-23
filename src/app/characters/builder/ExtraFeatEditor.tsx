@@ -191,7 +191,7 @@ function GivenFeat({ entry, going, onMark }: { entry: ExtraFeat; going: boolean;
         aria-label={going ? t("Keep {name}", { name }) : t("Take back {name}", { name })}
         className={cn(ui.btnSmall, "min-h-10 px-2.5 py-1 text-xs")}
       >
-        {going ? t("Keep") : t("Take back")}
+        {going ? t("Keep") : t("Take back", { context: "feat.takeBack" })}
       </button>
     </li>
   );
