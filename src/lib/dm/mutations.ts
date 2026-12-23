@@ -138,7 +138,7 @@ import { freeSlotsLine, spentSlotRefusal } from "@/lib/dm/cast-rules";
 import { textKey } from "@/lib/language/text-logic";
 import { ITEM_TAGS } from "@/lib/schemas/item-tags";
 import { holdsFeature, isConditionNamed, isNamed, nameChoice } from "@/lib/srd/feature-names";
-import { unknownSheetRef } from "@/lib/dm/rolls";
+import { resolveSheetRef, unknownSheetRef } from "@/lib/dm/rolls";
 import { swallowCoverError } from "@/lib/dm/swallow";
 import { classWords } from "@/lib/sheet-words";
 import { healCeiling } from "@/lib/dm/afflictions";
@@ -723,7 +723,7 @@ export function applyDmMutation(
   turn?: DmTurn,
   casting?: OneCasting,
 ): MutationOutcome {
-  return withActor(actorOfCall(toolName, rawArguments), () => dmMutation(campaign, turnId, toolName, rawArguments, sheets, sheetsById, turn, casting));
+  return withActor(actorOfCall(toolName, rawArguments, (ref) => resolveSheetRef(ref, sheets, sheetsById)?.id), () => dmMutation(campaign, turnId, toolName, rawArguments, sheets, sheetsById, turn, casting));
 }
 
 // Every creature one casting of a healing spell reaches, inside the one call

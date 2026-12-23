@@ -26,6 +26,7 @@ import { publishPersisted } from "@/lib/events";
 import { spellMechanicsFor } from "@/lib/content";
 import { applyEnemyDamage, publishEncounter } from "@/lib/dm/enemy-damage";
 import { spellKill } from "@/lib/dm/ar-ws-harvest";
+import { fallLines } from "@/lib/dm/foe-falls";
 import { applyDmMutation } from "@/lib/dm/mutations";
 import { handleSetCondition } from "@/lib/dm/set-condition";
 import { rollCharacterSave, rollEnemySave } from "@/lib/dm/forced-save";
@@ -126,12 +127,16 @@ export function castPrismaticSpray(input: PrismaticCast): Array<Record<string, u
         const applied = applyEnemyDamage(campaign, turn, encounter, now, amount, input.sheets, input.sheetsById, type, { magical: true, spell: true });
         notes.push(`${color}: ${amount} ${type}`);
         row.health = applied.health;
+        // What its fall set off (foe-falls.ts).
+        if (fallLines(applied).length) {
+          row.subclassFeatures = fallLines(applied);
+        }
         if (applied.dead) {
           row.dead = true;
-          // Grim Harvest and the features that answer a kill (ar-ws-harvest.ts).
+          // Grim Harvest (ar-ws-harvest.ts).
           const onKill = spellKill(campaign, encounter, now, caster.id, { spell: "Prismatic Spray", slotLevel: input.slotLevel });
           if (onKill.length) {
-            row.subclassFeatures = onKill;
+            row.subclassFeatures = [...fallLines(row), ...onKill];
           }
         }
       } else if (!save.success && color === "indigo") {

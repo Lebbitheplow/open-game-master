@@ -152,9 +152,9 @@ await test(
       ],
     });
     const { world, mage, e1 } = ctx;
-    const hooks = await import("../src/lib/dm/authored-hooks.ts");
+    const hooks = await import("../src/lib/dm/ar-ws-harvest.ts");
     world.patch(mage.id, { currentHp: 10 });
-    const kill = (module) => module.authoredOnKill(world.campaign(), world.encounter(), e1, mage.id, false, { level: 1, school: "necromancy" });
+    const kill = (module) => module.grimHarvest(world.campaign(), world.encounter(), e1, mage.id, { level: 1, school: "necromancy" });
     const first = kill(hooks);
     // Staging that fails is the suite breaking, not the gap: plain errors.
     if (!first.some((line) => /regains/.test(line))) {
@@ -165,7 +165,7 @@ await test(
       throw new Error("setup: a second kill in the same turn heals again in the running server");
     }
     world.patch(mage.id, { currentHp: 10 });
-    const fresh = await restarted("lib/dm/authored-hooks.ts");
+    const fresh = await restarted("lib/dm/ar-ws-harvest.ts");
     assert.deepEqual(kill(fresh).filter((line) => /regains/.test(line)), [], "after a restart, a second kill in the same turn heals again: the once-a-turn mark was in memory only");
   },
 );

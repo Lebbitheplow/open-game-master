@@ -1587,7 +1587,7 @@ export function applyEncounterCall(
   callContext?: { realDiceUserIds: Set<string>; toolCallId: string | null },
 ): { result: ToolResult } {
   // Whose call it is, for what its damage counts toward (acting-party.ts).
-  const { result } = withActor(actorOfCall(toolName, rawArguments), () => encounterCall(campaign, turn, toolName, rawArguments, sheets, sheetsById, callContext));
+  const { result } = withActor(actorOfCall(toolName, rawArguments, (ref) => resolveSheetRef(ref, sheets, sheetsById)?.id), () => encounterCall(campaign, turn, toolName, rawArguments, sheets, sheetsById, callContext));
   return { result: settleLegendaryFollowUp(campaign, toolName, rawArguments, result) };
 }
 

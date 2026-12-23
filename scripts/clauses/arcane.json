@@ -584,14 +584,14 @@
    {
     "c": "Once per turn",
     "is": "held",
-    "by": "src/lib/dm/authored-hooks.ts (HARVEST_USED)",
+    "by": "src/lib/dm/ar-ws-harvest.ts grimHarvest (harvestKey)",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-wizard.mjs :: harvest-once"
    },
    {
     "c": "killing a creature with a spell of 1st level or higher",
     "is": "held",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-wizard.mjs :: harvest-paths",
-    "by": "src/lib/dm/ar-ws-harvest.ts spellKill and killingSpell: every path a character's spell kills by names the spell to authored-hooks.ts authoredOnKill (cast-at-enemy-damage.ts, aoe-damage.ts, and attack-blow.ts through authoredOnHit for pc_attack's spell attacks)"
+    "by": "src/lib/dm/ar-ws-harvest.ts spellKill and killingSpell: every path a character's spell kills by names the spell to grimHarvest (cast-at-enemy-damage.ts, aoe-damage.ts, prismatic.ts, and attack-blow.ts for pc_attack's spell attacks)"
    },
    {
     "c": "restores twice the spell's level in hit points",
@@ -602,7 +602,7 @@
    {
     "c": "three times for necromancy spells",
     "is": "held",
-    "by": "src/lib/dm/authored-hooks.ts authoredOnKill",
+    "by": "src/lib/dm/ar-ws-harvest.ts grimHarvest",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-wizard.mjs :: harvest-necromancy"
    }
   ]
@@ -2645,7 +2645,7 @@
    {
     "c": "or until it or you die",
     "is": "held",
-    "by": "the cursed creature's death ends the curse (src/lib/dm/authored-hooks.ts); the warlock's fall to 0 hit points, dead or dying, ends it with every mark held only while its holder can act (src/lib/dm/ar-wbf-warlock-marks.ts endIncapacitationHeld, called by src/lib/dm/pc-damage.ts applyPcDamage and set_condition)",
+    "by": "the cursed creature's death ends the curse (src/lib/dm/foe-falls.ts); the warlock's fall to 0 hit points, dead or dying, ends it with every mark held only while its holder can act (src/lib/dm/ar-wbf-warlock-marks.ts endIncapacitationHeld, called by src/lib/dm/pc-damage.ts applyPcDamage and set_condition)",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-warlock.mjs :: curse-death"
    },
    {
@@ -2669,7 +2669,7 @@
    {
     "c": "and when it dies you regain hit points equal to your warlock level + your Charisma modifier (minimum 1)",
     "is": "held",
-    "by": "src/lib/dm/authored-hooks.ts (the curse's death)",
+    "by": "src/lib/dm/foe-falls.ts (the curse's death)",
     "probe": "scripts/test-enforce-sweep-clauses-arcane-warlock.mjs :: curse-heal"
    },
    {

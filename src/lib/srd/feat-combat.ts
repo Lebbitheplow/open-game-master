@@ -17,7 +17,7 @@ import { featChoice } from "@/lib/schemas/sheet";
 type FeatHolder = { feats?: string[]; features?: Array<{ name: string }> };
 type ChoiceHolder = FeatHolder & { featChoices?: Record<string, { damageType?: string } | undefined> | null };
 
-// The once-per-turn key a melee crit or kill leaves on the budget, which
+// The once-per-turn key a melee crit or a creature brought to 0 hit points leaves on the budget, which
 // lets Great Weapon Master's bonus-action attack through (pc-attack-options.ts).
 export const GREAT_WEAPON_MASTER_READY = "great weapon master";
 
@@ -196,7 +196,7 @@ export const FEAT_BONUS_ATTACK_RULES: Record<"Polearm Master" | "Crossbow Expert
   "Polearm Master": "Polearm Master's butt-end strike follows an Attack action with a glaive, halberd, pike, quarterstaff or spear.",
   "Crossbow Expert": "Crossbow Expert's hand crossbow shot follows an Attack action with a one-handed weapon, with a hand crossbow in hand.",
   Charger: "Charger's bonus attack follows a Dash this turn.",
-  "Great Weapon Master": "Great Weapon Master's bonus attack follows a melee critical hit or a kill on this turn.",
+  "Great Weapon Master": "Great Weapon Master's bonus attack follows a melee critical hit, or dropping a creature to 0 hit points with a melee weapon, on this turn.",
 };
 
 // What a sheet with one of these feats can be told when its bonus attack
@@ -209,7 +209,7 @@ export function featBonusAttackHint(sheet: FeatHolder): string {
 }
 
 // Whether a name is one of the feats whose bonus-action attack the turn must
-// first earn (the hints above, and Great Weapon Master's crit or kill): sent
+// first earn (the hints above, and Great Weapon Master's crit or creature brought to 0): sent
 // before it is earned, the attack is refused with its hint and never made as
 // a plain swing in its place.
 export function earnsBonusAttack(name: string): boolean {
