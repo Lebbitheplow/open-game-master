@@ -15270,7 +15270,11 @@
     "That event is an alternate telling.": "Cet événement est une version alternative.",
     "That parent is a draft.": "Ce parent est une ébauche.",
     "That parent is an alternate telling.": "Ce parent est une version alternative.",
-    "Open Secrets": "Ouvrir Secrets"
+    "Open Secrets": "Ouvrir Secrets",
+    "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} est le dieu protecteur de {names} : le groupe en a donc entendu parler. Changez d’abord leur dieu protecteur.",
+    "The party has not heard of {god} yet. Show it to them in Factions first.": "Le groupe n’a pas encore entendu parler de {god}. Montrez-lui d’abord ce dieu dans Factions.",
+    "This interview is too long to read whole. Forge what was said, then start another.": "Cet entretien est trop long pour être lu en entier. Forgez ce qui a été dit, puis commencez-en un autre.",
+    "Say which god it joins, or none.": "Indiquez à quel dieu la rattacher, ou aucun."
   },
   "contexts": {
     "Surface": {

@@ -5,6 +5,7 @@ import { forgetPaintJobs } from "@/lib/db/world-paint-jobs";
 import { dropLoreAttachment } from "@/lib/dm/lore-attachments";
 import { publishEphemeral } from "@/lib/events";
 import { recordsChanged, worldEntryChanged } from "@/lib/workshop/record-events";
+import { requestT } from "@/lib/request-locale";
 import { parseRef } from "@/lib/worldforge/model";
 import { z } from "zod";
 
@@ -33,7 +34,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) return context;
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
-  if (!parsed.success) return Response.json({ error: "Say which god it joins, or none." }, { status: 400 });
+  if (!parsed.success) return Response.json({ error: requestT(request)("Say which god it joins, or none.") }, { status: 400 });
   const ref = refIn(raw);
   const result = godFromLore(campaignId, ref, parsed.data.join ?? "");
   if ("error" in result) return Response.json({ error: result.error }, { status: result.status ?? 400 });

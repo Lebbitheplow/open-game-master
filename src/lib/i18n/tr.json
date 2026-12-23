@@ -15270,7 +15270,11 @@
     "That event is an alternate telling.": "Bu olay alternatif bir anlatım.",
     "That parent is a draft.": "Bu ebeveyn bir taslak.",
     "That parent is an alternate telling.": "Bu ebeveyn alternatif bir anlatım.",
-    "Open Secrets": "Sırları aç"
+    "Open Secrets": "Sırları aç",
+    "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god}, şu karakterlerin koruyucu tanrısı: {names}. Yani grup onu zaten duydu. Önce koruyucu tanrılarını değiştir.",
+    "The party has not heard of {god} yet. Show it to them in Factions first.": "Grup {god} adını henüz duymadı. Önce onu Hizipler bölümünde gruba göster.",
+    "This interview is too long to read whole. Forge what was said, then start another.": "Bu görüşme bütünüyle okunamayacak kadar uzun. Söylenenleri işle, sonra yenisini başlat.",
+    "Say which god it joins, or none.": "Hangi tanrıyla birleşeceğini belirt ya da hiçbirini seçme."
   },
   "contexts": {
     "Surface": {

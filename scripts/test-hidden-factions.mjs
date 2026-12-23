@@ -209,7 +209,7 @@ await test("the GM marks one, shows it, and is refused where someone worships it
   setParty(world.campaignId, { ...getParty(world.campaignId), patrons: { [bo.id]: god.id } });
   const refused = await patch(god.id, { hidden: true });
   assert.equal(refused.status, 409);
-  assert.match(refused.body.error, /Bo worships Zorqualia/);
+  assert.match(refused.body.error, /Zorqualia is the patron god of Bo/);
   const made = await call("factions", "POST", lead, { campaignId: world.campaignId }, { name: "Ashen Circle" });
   assert.equal(made.body.faction.hidden, false, "a new one is known");
 });

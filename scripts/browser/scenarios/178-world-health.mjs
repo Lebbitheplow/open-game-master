@@ -107,12 +107,18 @@ export default {
       }
       await inTheme(page, "dark");
       // In another language a built-in type's fields read in it too.
-      await page.evaluate(() => (document.cookie = "odm_locale=de; path=/"));
+      await page.evaluate(() => {
+        window.localStorage.setItem("odm.locale", "de");
+        document.cookie = "odm_locale=de; path=/; max-age=3600; SameSite=Lax";
+      });
       await t.open(`/workshop/${id}?system=world&view=health`);
       await eventually(async () => /Noch nichts ausgefüllt: /.test(await rowText("blank-fields")), { timeoutMs: 30_000, label: "the list in German" });
       check(!/Made by/.test(await rowText("blank-fields")), `the field's name is in German: ${await rowText("blank-fields")}`);
       await t.shot("list-german");
-      await page.evaluate(() => (document.cookie = "odm_locale=en; path=/"));
+      await page.evaluate(() => {
+        window.localStorage.removeItem("odm.locale");
+        document.cookie = "odm_locale=; path=/; max-age=0; SameSite=Lax";
+      });
       await t.open(`/workshop/${id}?system=world&view=health`);
       await view.waitFor({ timeout: 30_000 });
       const marenButton = kind("dies-before-born").getByRole("button", { name: `Maren ${stamp}` });

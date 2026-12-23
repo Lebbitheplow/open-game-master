@@ -5,6 +5,7 @@ import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
 import { reconcileRankEffects, setStanding, worshippersOf } from "@/lib/dm/faction-ranks";
 import { factionsShown } from "@/lib/dm/factions-heard";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
 import { recordClash, recordSaved, takeBase } from "@/lib/workshop/record-guard";
@@ -65,7 +66,7 @@ export async function PATCH(
   if (raw.hidden && !found.faction.hidden) {
     const faithful = worshippersOf(campaignId, factionId);
     if (faithful.length) {
-      return Response.json({ error: `${faithful.map((sheet) => sheet.name).join(", ")} worships ${found.faction.name}, so the party has heard of it. Change their patron first.` }, { status: 409 });
+      return Response.json({ error: requestT(request)("{god} is the patron god of {names}, so the party has heard of it. Change their patron first.", { god: found.faction.name, names: faithful.map((sheet) => sheet.name).join(", ") }) }, { status: 409 });
     }
   }
   const updated = updateFaction(factionId, {
