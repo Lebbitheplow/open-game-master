@@ -65,7 +65,8 @@ import { textKey } from "@/lib/language/text-logic";
 import { spellAuthorsFor } from "@/lib/dm/spell-authors";
 import { spellReachProblem, spellWardOn } from "@/lib/dm/cast-reach";
 import { partsTaken, partsTotal, splitDamageExpression, type DamagePart } from "@/lib/dm/aoe-parts";
-import { landTypedParts } from "@/lib/dm/enemy-blow";
+import { endingOf, landTypedParts } from "@/lib/dm/enemy-blow";
+import { moraleAfterBlow } from "@/lib/dm/morale";
 import { castingHold, outOfReach } from "@/lib/dm/spell-planes";
 import { castPrismaticSpray, isPrismaticSpray } from "@/lib/dm/prismatic";
 import { badArguments, unknownRef, type ToolResult } from "@/lib/dm/tool-errors";
@@ -448,8 +449,8 @@ export function handleAoeDamage(
     plan = planned;
     // Prismatic Spray rolls a ray for each creature (prismatic.ts).
     if (isPrismaticSpray(planned.runsAs ?? planned.spell)) {
-      const results = castPrismaticSpray({ campaign, turn, caster: planned.caster, dc: planned.dc, slotLevel: planned.slotLevel, enemies: enemyTargets, characters: pcTargets.filter((sheet) => !planned.sculpted.includes(sheet.id)), sheets, sheetsById });
-      return { ok: true, spell: planned.spell, caster: planned.caster.name, dc: planned.dc, saveAbility: "dex", results, ...(planned.corrections.length ? { corrected: planned.corrections } : {}), ...(skippedDead.length ? { skippedDead } : {}) };
+      const { results, after } = castPrismaticSpray({ campaign, turn, caster: planned.caster, dc: planned.dc, slotLevel: planned.slotLevel, enemies: enemyTargets, characters: pcTargets.filter((sheet) => !planned.sculpted.includes(sheet.id)), sheets, sheetsById });
+      return { ok: true, spell: planned.spell, caster: planned.caster.name, dc: planned.dc, saveAbility: "dex", results, ...(planned.corrections.length ? { corrected: planned.corrections } : {}), ...(skippedDead.length ? { skippedDead } : {}), ...after };
     }
     // Limited Magic Immunity (the rakshasa): the area washes over it.
     const level = args.level ?? spellFactsFor(planned.spell)?.level ?? 0;
@@ -656,6 +657,8 @@ export function handleAoeDamage(
 
   const results: Array<Record<string, unknown>> = [];
   let encounterOver: Record<string, unknown> = {};
+  // Each enemy the blast hurt, as it stood when the blast reached it.
+  const blasted: EncounterEnemy[] = [];
 
   // Cover between a creature and the area's origin (its point, or the
   // caster for a cone, a line or an area sent with no point) counts on a
@@ -789,13 +792,7 @@ export function handleAoeDamage(
       if (fallLines(applied).length) {
         row.subclassFeatures = fallLines(applied);
       }
-      if (applied.encounterOver) {
-        encounterOver = {
-          encounterOver: true,
-          outcome: applied.outcome,
-          ...(applied.xpAwarded ? { xpAwarded: applied.xpAwarded } : {}),
-        };
-      }
+      encounterOver = { ...encounterOver, ...endingOf(applied) };
     };
     const landing = taken.filter((entry) => entry.amount > 0);
     const [firstPart, secondPart] = landing;
@@ -805,6 +802,9 @@ export function handleAoeDamage(
       markSpellDamage(campaign.id, plan.caster.id, enemy.id, plan.spell);
     }
     const now = getEnemy(enemy.id) ?? enemy;
+    if (firstPart) {
+      blasted.push(now);
+    }
     if (firstPart && secondPart && now.status === "alive") {
       // Two types are one wound, each meeting its own resistance. Landed one
       // at a time, an enemy concentrating saved twice at the lower DCs.
@@ -820,6 +820,7 @@ export function handleAoeDamage(
           weapon: { magical: true, ...(plan && elementalAdeptApplies(plan.caster, firstPart.type) ? { ignoreResistanceBy: "Elemental Adept" } : {}) },
           ...(plan && secondPart.type && elementalAdeptApplies(plan.caster, secondPart.type) ? { ignoreTypes: { types: [secondPart.type], by: "Elemental Adept" } } : {}),
           spell: true,
+          holdMorale: true,
         }),
       );
     } else if (firstPart && now.status === "alive") {
@@ -834,7 +835,7 @@ export function handleAoeDamage(
           sheetsById,
           firstPart.type,
           // An enemy's spell is a spell's damage too (casterEnemyId).
-          plan || args.spell ? { magical: true, spell: true, ...(plan && elementalAdeptApplies(plan.caster, firstPart.type) ? { ignoreResistance: true } : {}) } : undefined,
+          { holdMorale: true, ...(plan || args.spell ? { magical: true, spell: true, ...(plan && elementalAdeptApplies(plan.caster, firstPart.type) ? { ignoreResistance: true } : {}) } : {}) },
         ),
       );
     }
@@ -882,6 +883,12 @@ export function handleAoeDamage(
       row.note = untouched;
     }
     results.push(row);
+  }
+
+  // The nerve of those the blast left standing (morale.ts), tested once.
+  const morale = encounterOver.encounterOver ? null : moraleAfterBlow(campaign, turn, encounter, blasted);
+  if (morale) {
+    publishEncounter(campaign.id);
   }
 
   // Character saves use real sheet modifiers and publish dice cards; the
@@ -1024,6 +1031,7 @@ export function handleAoeDamage(
     ...(enemyUse?.followUp
       ? { next: `${enemyUse.name} also forces a second save on the creatures its text names: resolve it with aoe_damage or cast_at_player, casterEnemyId ${enemyUse.enemy.id} and enemyAbility "${enemyUse.followUp}".` }
       : {}),
+    ...(morale ? { morale } : {}),
     ...encounterOver,
   };
 }

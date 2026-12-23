@@ -170,6 +170,67 @@ await test("ENEMY_MORALE=steady tests nobody's nerve", async () => {
   }
 });
 
+// An area on them all: the first `failing` fail the save and take it whole.
+const blast = async (enemies, damage, saves) => {
+  dice(...saves);
+  const out = await world.invoke("aoe_damage", { enemyIds: enemies.map((enemy) => enemy.id), damage, damageType: "fire", saveAbility: "dex", dc: 12, halfOnSave: false, reason: "the oil goes up" });
+  assert.equal(out.ok, true, out.error);
+  return out.result;
+};
+
+await test("an area tests the side once, after it has landed on everyone, and its result says who broke", async () => {
+  const [a, b, c, d] = await stage(4);
+  // Four Dexterity saves, then the nerve of the two left.
+  const out = await blast([a, b, c, d], 100, [2, 2, 19, 19, 3, 15]);
+  assert.equal(clearDice(), 0, "four saves and two tests of nerve");
+  assert.match(out.morale ?? "", new RegExp(`half of them are down.*${c.displayName} \\(WIS save 3\\) breaks.*${d.displayName} \\(WIS save 15\\) holds`), JSON.stringify(out));
+  assert.equal(fresh(c).broken, true);
+  // Three of four in one blast: nobody it is about to kill is tested first.
+  const [e, f, g, h] = await stage(4);
+  const again = await blast([e, f, g, h], 100, [2, 2, 2, 19, 4]);
+  assert.equal(clearDice(), 0, "four saves and one test");
+  assert.doesNotMatch(again.morale ?? "", new RegExp(`${g.displayName} `), again.morale);
+  assert.match(again.morale ?? "", new RegExp(`${h.displayName} \\(WIS save 4\\) breaks`), JSON.stringify(again));
+});
+
+await test("one amount split among several tests the side once, and says so", async () => {
+  const [a, b, c] = await stage(3);
+  dice(3);
+  const out = await world.invoke("apply_damage", { targets: [{ enemyId: a.id }, { enemyId: b.id }], amount: 100, source: "hazard", reason: "the roof falls" });
+  assert.equal(out.ok, true, out.error);
+  assert.match(out.result.morale ?? "", new RegExp(`${c.displayName} \\(WIS save 3\\) breaks`), JSON.stringify(out.result));
+  assert.equal(clearDice(), 0);
+});
+
+await test("a player's own dice break a nerve as the server's do, and the GM is told of it", async () => {
+  const { handlePcAttack, resolvePendingPcAttack, resolvePendingPcDamage, PC_ATTACK_PARKED } = await import("../src/lib/dm/pc-attack.ts").then(async (attack) => ({ ...attack, ...(await import("../src/lib/dm/pc-attack-parked.ts")) }));
+  const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
+  const { insertRoll } = await import("../src/lib/db/rolls.ts");
+  const { rollExpression } = await import("../src/lib/dice.ts");
+  const [a, b] = await stage(2);
+  kit.setEnemy(a.id, { currentHp: 3 });
+  kit.place(hero.id, 7, 7);
+  kit.giveTurn(hero.id);
+  const sheets = listSheets(world.campaignId);
+  const parked = handlePcAttack(world.campaign(), createDmTurn(world.campaignId, [], "ai"), JSON.stringify({ characterId: hero.id, targetEnemyId: a.id, weapon: "Longsword" }), sheets, new Map(sheets.map((sheet) => [sheet.id, sheet])), new Set([hero.userId]), null);
+  assert.equal(parked[PC_ATTACK_PARKED], true, JSON.stringify(parked));
+  const land = (kind, resolve, ...faces) => {
+    const pending = listOpenPendingRolls(world.campaignId).filter((entry) => entry.kind === kind).at(-1);
+    dice(...faces);
+    const roll = insertRoll({ campaignId: world.campaignId, characterId: hero.id, requestedBy: "dm", kind, detail: pending.detail, result: rollExpression(pending.expression) });
+    clearDice();
+    // The next die is the other one's test of nerve.
+    dice(2);
+    const note = resolve(pending, roll);
+    clearDice();
+    return note;
+  };
+  land("attack", resolvePendingPcAttack, 18);
+  const note = land("damage", resolvePendingPcDamage, 6);
+  assert.equal(fresh(b).broken, true);
+  assert.match(note ?? "", new RegExp(`${b.displayName} \\(WIS save 2\\) breaks`), note);
+});
+
 await test("the AI's attack with a broken creature is refused, and a person at the console keeps a free hand", async () => {
   const [runner, steady] = await stage(2);
   encounters.setEnemyBroken(runner.id, true);

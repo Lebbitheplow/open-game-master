@@ -59,15 +59,18 @@ export function moraleSide(encounter: Pick<Encounter, "id" | "sides">): Encounte
   return listEnemies(encounter.id).filter((enemy) => !enemy.ledBy && sideOf(encounter, "enemy", enemy.id, enemy) === "foe");
 }
 
-// After a blow has landed on `before` (the creature as it stood before the
-// blow): the saves it forces, rolled and kept, and the sentence the damage
-// call's result carries. Null when the blow tested nobody.
-export function moraleAfterBlow(campaign: Campaign, turn: DmTurn, encounter: Pick<Encounter, "id" | "sides">, before: EncounterEnemy): string | null {
-  if (!moraleOn()) {
+// After a blow has landed on `struck` (each creature as it stood before): the
+// saves it forces, rolled and kept, and the sentence the damage call's result
+// carries. Null when the blow tested nobody. An area hands in everyone it
+// caught once it has landed on them all (applyEnemyDamage holdMorale):
+// tested creature by creature, a fireball rolled the nerve of goblins it was
+// about to kill, and told the GM they held and fought on.
+export function moraleAfterBlow(campaign: Campaign, turn: DmTurn, encounter: Pick<Encounter, "id" | "sides">, struck: readonly EncounterEnemy[]): string | null {
+  if (!moraleOn() || !struck.length) {
     return null;
   }
   const rows = moraleSide(encounter);
-  const test = moraleTest(rows.map(asCreature), { id: before.id, hpBefore: before.currentHp, stoodBefore: !isDefeated(before) });
+  const test = moraleTest(rows.map(asCreature), struck.map((before) => ({ id: before.id, hpBefore: before.currentHp, stoodBefore: !isDefeated(before) })));
   if (!test) {
     return null;
   }

@@ -117,6 +117,7 @@ export function landTypedParts(input: {
   spell?: boolean;
   nonlethal?: boolean;
   holdVictory?: boolean;
+  holdMorale?: boolean;
   crit?: boolean;
   concentrationDisadvantage?: boolean;
 }): Record<string, unknown> {
@@ -160,6 +161,7 @@ export function landTypedParts(input: {
           magical: true,
           ...(input.nonlethal ? { nonlethal: true } : {}),
           ...(input.holdVictory ? { holdVictory: true } : {}),
+          ...(input.holdMorale ? { holdMorale: true } : {}),
           ...(input.crit ? { crit: true } : {}),
           // The total lands untyped, so a radiant part says so itself
           // (Undead Fortitude: "unless the damage is radiant").
@@ -294,6 +296,27 @@ export function autoApplyDamageRoll(
   return result;
 }
 
+// What a blow did beyond the creature it struck, for a door that puts its
+// result into sentences for the GM: whose nerve it broke (morale.ts), and who
+// is still there once the fight is won (cast-foes.ts). A player's own dice
+// told neither, so the GM swung with creatures that had broken.
+export function sideLines(applied: Record<string, unknown>): string[] {
+  return [applied.morale, applied.stillStanding].filter((line): line is string => typeof line === "string" && line.length > 0);
+}
+
+// What a call that strikes several creatures says of the fight one of them
+// ended by falling, for its own result.
+export function endingOf(applied: Record<string, unknown>): Record<string, unknown> {
+  return applied.encounterOver
+    ? {
+        encounterOver: true,
+        outcome: applied.outcome,
+        ...(applied.xpAwarded ? { xpAwarded: applied.xpAwarded } : {}),
+        ...(applied.stillStanding ? { stillStanding: applied.stillStanding } : {}),
+      }
+    : {};
+}
+
 // Physical-dice variant, called from the pending-rolls route when a player
 // submits a targeted damage roll. Returns the summary the resumed turn
 // surfaces to the model (stored in pending_rolls.combat_note).
@@ -345,6 +368,7 @@ export function applyPendingDamageRoll(pending: PendingRoll, roll: StoredRoll): 
   if (applied.encounterOver) {
     parts.push(`The encounter ended: ${String(applied.outcome)}. XP was awarded automatically.`);
   }
+  parts.push(...sideLines(applied));
   parts.push("Do NOT call apply_damage for this hit; narrate from this state, in words: no hit points and no damage figure.");
   return parts.join(" ");
 }

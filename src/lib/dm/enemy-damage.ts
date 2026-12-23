@@ -446,6 +446,9 @@ export function applyEnemyDamage(
     // has no DM turn, so the end and its XP wait for the next one (ODM's
     // rule, test-enforce-movement).
     holdVictory?: boolean;
+    // One of several creatures the same area or split strikes: the caller
+    // tests the side's nerve once, when all of it has landed (morale.ts).
+    holdMorale?: boolean;
     // A critical hit, which Undead Fortitude cannot save against.
     crit?: boolean;
     // Radiant damage riding a blow of several types (a sword's slashing and
@@ -812,7 +815,7 @@ export function applyEnemyDamage(
   // morale.ts): the leader down, half the side down, or the last one badly
   // hurt. Last of all, so its saves are rolled after every die the blow
   // itself throws, and not for a fight the blow has ended.
-  const morale = base.encounterOver ? null : moraleAfterBlow(campaign, turn, encounter, enemy);
+  const morale = base.encounterOver || options?.holdMorale ? null : moraleAfterBlow(campaign, turn, encounter, [enemy]);
   if (morale) {
     base.morale = morale;
     publishEncounter(campaign.id);
