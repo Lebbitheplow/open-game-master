@@ -1074,12 +1074,16 @@ export function handleMoveToken(
     addFound(map.id, walked.map((step) => tileIndex(map.width, step.x, step.y)));
   }
   zoneEffects.push(...settleDrops(campaign));
+  // Where it stands now: a web, a trap or a floor that opened may have ended
+  // the walk short of where it was going, and the storyteller plays on from
+  // the square named here. Off the board (down the drop), where it went over.
+  const stands = getTokenByRef(map.id, moverId) ?? landing;
   return {
     ok: true,
     name: moverName,
-    at: `(${landing.x},${landing.y})`,
+    at: `(${stands.x},${stands.y})`,
     ...(setDown.length ? { dragged: draggedWords(setDown) } : {}),
-    ...distancesFrom(tokens, resolved.token, landing),
+    ...distancesFrom(tokens, resolved.token, stands),
     ...(zoneEffects.length ? { zoneEffects } : {}),
     ...(leashesEnded.length ? { released: leashesEnded.join(" ") } : {}),
     ...(opportunity.length

@@ -139,6 +139,20 @@ await test("Noticing a trapdoor past a friend's square does not leave two in one
   assert.deepEqual(spotOf(world, friend.id), { x: 4, y: 1 });
 });
 
+await test("The storyteller is told where a walk a trapdoor cut short really ended, a creature's and a character's.", async () => {
+  const pit = { set: { leap: null, spot: null, on: { kind: "step", who: "any", all: false } } };
+  const { world, hero, foe } = await fight([on("trapdoor", { tiles: [{ x: 5, y: 2 }], ...pit }), { ...on("trapdoor", { tiles: [{ x: 8, y: 4 }], ...pit }), id: "second", name: "Second" }]);
+  const ran = await onTurnOf(world, foe.id, () => world.invoke("move_token", { token: foe.id, x: 6, y: 4 }));
+  assert.ok(ran.ok, JSON.stringify(ran));
+  assert.deepEqual(spotOf(world, foe.id), { x: 8, y: 4 });
+  assert.equal(ran.result.at, "(8,4)");
+  // The walk a companion or a typed move makes (map-tools.ts hands it on).
+  const walked = await onTurnOf(world, hero.id, () => walkCharacter(world.campaign(), world.encounter(), boardOf(world), world.sheet(hero.id), tokenOf(world, hero.id), { x: 7, y: 2 }));
+  assert.ok(walked.ok, JSON.stringify(walked));
+  assert.deepEqual(spotOf(world, hero.id), { x: 5, y: 2 });
+  assert.deepEqual([walked.at, walked.movementSpent, walked.movementLeft], ["(5,2)", "15 ft", "15 ft"]);
+});
+
 await test("A step back is not offered onto ground that changed after the walk.", async () => {
   const { world, hero } = await fight([], { hero: { x: 2, y: 2 } });
   viewOf(world, hero);
