@@ -14,7 +14,7 @@ import type { FeatureActionEntry } from "@/lib/srd/workshop-actions";
 // feature's lower-case name, each with the entry it belongs to
 // (src/lib/srd/workshop-uses.ts): its authors' species traits, class and
 // subclass features, feats and background features, the authors
-// src/lib/db/table-feats.ts reads. src/lib/db/core.ts
+// src/lib/db/table-feats.ts reads. src/lib/db/sheet-resync.ts
 // registers this as the uses reader; it reads the database it is handed so
 // the boot resync can use it before any other module loads.
 //

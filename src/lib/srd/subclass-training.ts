@@ -619,7 +619,7 @@ export function autoSubclassPicks(grants: SubclassGrant[], held: Proficiencies, 
 // A stored sheet's training with what its subclasses grant added: the fixed
 // grants, and the picks its featChoices already records. Only ever adds;
 // null when nothing was missing. The boot resync repairs sheets made before
-// the grants were applied with it (src/lib/db/core.ts), so a Life Domain
+// the grants were applied with it (src/lib/db/sheet-resync.ts), so a Life Domain
 // cleric in play gains the heavy armor its feature names without being
 // rebuilt or losing anything it holds.
 export function repairedTraining(

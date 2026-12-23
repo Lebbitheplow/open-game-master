@@ -66,7 +66,7 @@ which is the same operation `instantiateIntoCampaign` performs on a sheet.
 migration, and the guards are enumerable:
 
 - `campaigns.kind TEXT NOT NULL DEFAULT 'campaign' CHECK (kind IN ('campaign','workshop'))`,
-  added through the `addColumns` helper in `src/lib/db/core.ts`.
+  added through the `addColumns` helper in `src/lib/db/schema/columns.ts`.
 - `listCampaignsForUser` filters `c.kind = 'campaign'`. The workshop still gets
   an owner row in `campaign_members` so `requireDm` and `requireMember` keep
   working untouched.
@@ -256,7 +256,7 @@ The loop closes here.
 
 ### What phases 1 to 3 actually shipped, and where they differed
 
-The spine is in. `campaigns.kind` (`src/lib/db/core.ts`), the pure guards in
+The spine is in. `campaigns.kind` (`src/lib/db/schema`), the pure guards in
 `src/lib/workshop/kind.ts`, `/workshop` and `/workshop/[id]` running the six
 existing DM panels unchanged, `library_rulesets` with
 `src/lib/rulesets/logic.ts`, and the import planner in

@@ -6,7 +6,7 @@ import { heardKey, namesHeard } from "@/lib/dm/cast-logic";
 // whose words, or the speakers its quoted lines were shown under, say the
 // name (src/lib/dm/cast-logic.ts). A player's words do not count, as they do
 // not in play (src/lib/dm/cast.ts noteNamesHeard). Run by the migration that
-// adds the column (src/lib/db/core.ts), so an upgraded table's players keep
+// adds the column (src/lib/db/schema), so an upgraded table's players keep
 // every face and name they have already been shown. Takes the handle rather
 // than opening one, since the migration runs while the database is still
 // being opened. Read a campaign at a time, and only the campaigns that hold

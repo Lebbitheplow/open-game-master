@@ -24,7 +24,7 @@ tool family and the human DM's adjudication catalog
 
 ### 0.1 Schema changes
 
-Tables are created in `src/lib/db/core.ts`; new columns on existing tables
+Tables are created in `src/lib/db/schema`; new columns on existing tables
 go through the column-ensure loop near line 1160 (the `PRAGMA table_info`
 check), which is how `lore_entries.visibility` and `image_path` arrived.
 New tables get a `CREATE TABLE IF NOT EXISTS` block beside their siblings.

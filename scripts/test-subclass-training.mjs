@@ -256,7 +256,8 @@ await test("A sheet stored before the fix gains its earned training, and keeps e
 await test("The boot resync repairs a Life Domain cleric already in play, and a library character.", async () => {
   const world = creation.world;
   const hero = world.addHero({ name: "Old Cleric", class: "cleric", subclass: "Life Domain", level: 2 });
-  const { getDatabase, resyncSheets } = await import("../src/lib/db/core.ts");
+  const { getDatabase } = await import("../src/lib/db/core.ts");
+  const { resyncSheets } = await import("../src/lib/db/sheet-resync.ts");
   const before = { saves: ["wis", "cha"], skills: [], expertise: [], languages: ["Common"], tools: [], armor: ["light", "medium", "shields"], weapons: ["simple"] };
   // A sheet from before the fix, as the database holds it.
   getDatabase().prepare(`UPDATE character_sheets SET proficiencies_json = ? WHERE id = ?`).run(JSON.stringify(before), hero.id);

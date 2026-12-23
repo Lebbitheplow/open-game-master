@@ -7,7 +7,7 @@ import type { SqliteDatabase } from "./driver.ts";
 // event log, which any member can replay. A chronicle line the table has
 // already read stays where it is: taking it out would rewrite the story.
 //
-// Run by the migration (src/lib/db/core.ts), and for one campaign after a
+// Run by the migration (src/lib/db/schema), and for one campaign after a
 // rewind (src/lib/db/snapshots.ts), since a snapshot taken before brings the
 // old rows back. Takes the handle rather than opening one: the migration runs
 // while the database is still being opened.

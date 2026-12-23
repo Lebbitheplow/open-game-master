@@ -12,7 +12,7 @@ Compendium Packs, Adventure Documents, Cards, Macros), fetched today, plus
 the dnd5e system's item and actor types. ODM's side comes from reading the
 workshop pages, the DM console panels they reuse, the engine modules under
 `src/lib/battlemap`, `src/lib/overworld`, `src/lib/bestiary`,
-`src/lib/npcs`, `src/lib/workshop`, and the schema in `src/lib/db/core.ts`.
+`src/lib/npcs`, `src/lib/workshop`, and the schema in `src/lib/db/schema`.
 
 ---
 

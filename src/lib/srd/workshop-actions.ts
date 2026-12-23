@@ -9,7 +9,7 @@ import { featureActionTableOf, gearActions } from "@/lib/srd/workshop-actions-re
 // each held only through the entry it belongs to (workshop-effects.ts
 // heldEntries), and a workshop magic item's, held while it is equipped and,
 // when it asks for one, attuned. The server reads the table's authors'
-// entries (src/lib/db/table-uses.ts, registered by src/lib/db/core.ts); the
+// entries (src/lib/db/table-uses.ts, registered by src/lib/db/sheet-resync.ts); the
 // browser is handed the same in the campaign snapshot (`featureActions`).
 // Pure and client-safe.
 

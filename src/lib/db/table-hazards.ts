@@ -3,7 +3,7 @@ import type { WorkshopHazard } from "@/lib/srd/table-hazards";
 import { textKey } from "@/lib/language/text-logic";
 
 // The traps, poisons and diseases a table plays with: its owner's and its
-// DMs' workshop hazards, by lower-case name. src/lib/db/core.ts registers
+// DMs' workshop hazards, by lower-case name. src/lib/db/sheet-resync.ts registers
 // this as src/lib/srd/table-hazards.ts's reader. Kept for a minute per
 // table; a workshop save clears it.
 

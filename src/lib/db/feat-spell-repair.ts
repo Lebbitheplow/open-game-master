@@ -5,7 +5,7 @@ import { mendedFeatSpells, type SpellLists } from "@/lib/srd/feat-spells";
 // misread two of ODM's own feats (src/lib/srd/feat-spells.ts
 // mendedFeatSpells): a Magic Initiate's cantrip "It" comes off, and a
 // Telepathic character gains the free cast of detect thoughts its feat
-// gives. Run once by the migration (src/lib/db/core.ts), whose boot resync
+// gives. Run once by the migration (src/lib/db/schema), whose boot resync
 // gives the free cast its counter, and for its one campaign by a rewind
 // (src/lib/db/snapshots.ts) and a module's import
 // (src/lib/db/workshop-bundle.ts), whose sheets may predate the fix. Only

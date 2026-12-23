@@ -411,7 +411,7 @@ await test("A halfling's Lucky trait holds no luck points, and a stored counter 
   assert.ok(sheet.features.some((feature) => feature.source === "race" && /^lucky/i.test(feature.name)), "the trait is on the sheet");
   assert.equal(sheet.resources.luck_points, undefined, "no points from the trait: this was the bug");
   // A row written before the fix keeps its counter until the boot resync,
-  // which drops it (src/lib/db/core.ts reads populateResources).
+  // which drops it (src/lib/db/sheet-resync.ts reads populateResources).
   const resynced = populateResources(sheet.features, 5, {}, { ...sheet.resources, luck_points: { max: 3, used: 1 } }, undefined, []);
   assert.equal(resynced.luck_points, undefined);
   assert.equal(populateResources(sheet.features, 5, {}, {}, undefined, ["Lucky"]).luck_points?.max, 3, "the feat still holds three");
