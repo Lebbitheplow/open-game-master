@@ -4904,6 +4904,19 @@
     "Paint {name}'s portrait again": "Das Porträt von {name} erneut malen",
     "{name}'s portrait is ready": "Das Porträt von {name} ist fertig",
     "Character not found.": "Charakter nicht gefunden.",
+    "Name the part and what to do with it.": "Nenne das Teil und was damit geschehen soll.",
+    "{names} worships {god}, so the party has heard of it. Change their patron first.": "{names} verehrt {god}, also hat die Gruppe schon davon gehört. Ändere zuerst die Schutzgottheit.",
+    "The party has not heard of {god} yet. Show it to them in Factions first.": "Die Gruppe hat noch nicht von {god} gehört. Zeige ihr die Gottheit zuerst unter Fraktionen.",
+    "Offer not found.": "Angebot nicht gefunden.",
+    "Message not found.": "Nachricht nicht gefunden.",
+    "This interview is too long to read whole. Forge what was said, then start another.": "Dieses Interview ist zu lang, um es ganz zu lesen. Schmiede, was gesagt wurde, und beginne dann ein neues.",
+    "Say which god it joins, or none.": "Gib an, mit welcher Gottheit es zusammengeführt wird, oder keine.",
+    "Those feats could not be read.": "Diese Talente konnten nicht gelesen werden.",
+    "{error} The list was read again; check it before saving again.": "{error} Die Liste wurde neu geladen; prüfe sie, bevor du noch einmal speicherst.",
+    "power {power}": "Macht {power}",
+    "Goal: {goal}": "Ziel: {goal}",
+    "Members: {list}": "Mitglieder: {list}",
+    "**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass.": "**_Sumpfschritt._** Schwieriges Gelände in Feuchtgebieten kostet dich keine zusätzliche Bewegung.\n\n**_Schilfblick._** Du hast Vorteil bei Würfen auf Wahrnehmung in hohem Gras.",
     "Back to your characters": "Zurück zu deinen Charakteren",
     "Export": "Exportieren",
     "Exporting...": "Wird exportiert...",
@@ -17905,6 +17918,18 @@
     "{count} theme\u0000{count} themes": [
       "{count} Design",
       "{count} Designs"
+    ],
+    "{count} pin\u0000{count} pins": [
+      "{count} Markierung",
+      "{count} Markierungen"
+    ],
+    "{count} region\u0000{count} regions": [
+      "{count} Region",
+      "{count} Regionen"
+    ],
+    "Add {count} place\u0000Add {count} places": [
+      "{count} Ort hinzufügen",
+      "{count} Orte hinzufügen"
     ],
     "{count} place\u0000{count} places": [
       "{count} Ort",

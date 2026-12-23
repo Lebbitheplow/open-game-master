@@ -4904,6 +4904,19 @@
     "Paint {name}'s portrait again": "重新绘制 {name} 的肖像",
     "{name}'s portrait is ready": "{name} 的肖像已就绪",
     "Character not found.": "未找到角色。",
+    "Name the part and what to do with it.": "请指明是哪个部件，以及要对它做什么。",
+    "{names} worships {god}, so the party has heard of it. Change their patron first.": "{names} 信奉 {god}，所以队伍已经听说过这位神。请先更换其守护神。",
+    "The party has not heard of {god} yet. Show it to them in Factions first.": "队伍还没有听说过 {god}。请先在“派系”中向他们展示。",
+    "Offer not found.": "未找到该提议。",
+    "Message not found.": "未找到该消息。",
+    "This interview is too long to read whole. Forge what was said, then start another.": "这次访谈太长，无法完整读取。请先用已说的内容进行锻造，再开始新的访谈。",
+    "Say which god it joins, or none.": "请指明要并入哪位神，或都不并入。",
+    "Those feats could not be read.": "无法读取这些专长。",
+    "{error} The list was read again; check it before saving again.": "{error} 列表已重新读取；再次保存前请先检查。",
+    "power {power}": "实力 {power}",
+    "Goal: {goal}": "目标：{goal}",
+    "Members: {list}": "成员：{list}",
+    "**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass.": "**_沼泽步伐。_** 湿地中的困难地形不会耗费你额外的移动力。\n\n**_芦苇视野。_** 你在高草丛中进行察觉检定时具有优势。",
     "Back to your characters": "返回你的角色",
     "Export": "导出",
     "Exporting...": "正在导出...",
@@ -17902,6 +17915,18 @@
     "{count} theme\u0000{count} themes": [
       "{count} 个主题",
       "{count} 个主题"
+    ],
+    "{count} pin\u0000{count} pins": [
+      "{count} 个图钉",
+      "{count} 个图钉"
+    ],
+    "{count} region\u0000{count} regions": [
+      "{count} 个区域",
+      "{count} 个区域"
+    ],
+    "Add {count} place\u0000Add {count} places": [
+      "添加 {count} 个地点",
+      "添加 {count} 个地点"
     ],
     "{count} place\u0000{count} places": [
       "{count} 个地点",

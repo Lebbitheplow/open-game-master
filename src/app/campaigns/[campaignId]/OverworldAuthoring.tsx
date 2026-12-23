@@ -4,7 +4,7 @@ import { StarterPicker } from "@/app/workshop/StarterPicker";
 import { useState } from "react";
 import { Loader2, Sparkles, Wand2 } from "lucide-react";
 import { cn } from "@/lib/cn";
-import { useT } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 import { Select } from "@/components/ui/Select";
 import { Slider } from "@/components/ui/Slider";
 import {
@@ -63,6 +63,7 @@ export function OverworldAuthoring({
   onRealmMade?: (realmId: string) => void;
 }) {
   const t = useT();
+  const tp = useTp();
   const [open, setOpen] = useState(false);
   const [description, setDescription] = useState("");
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -259,7 +260,7 @@ export function OverworldAuthoring({
                   "hover:bg-stone-900 disabled:opacity-40",
                 )}
               >
-                {plan.places.length === 1 ? t("Add 1 place") : t("Add {count} places", { count: plan.places.length })}
+                {tp("Add {count} place", "Add {count} places", { count: plan.places.length })}
               </button>
             ) : null}
           </div>

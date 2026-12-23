@@ -21,19 +21,19 @@ export async function POST(
   request: Request,
   { params }: { params: Promise<{ campaignId: string; messageId: string }> },
 ) {
+  const t = requestT(request);
   const parsed = paramsSchema.safeParse(await params);
   if (!parsed.success) {
-    return Response.json({ error: "Message not found." }, { status: 404 });
+    return Response.json({ error: t("Message not found.") }, { status: 404 });
   }
   const { campaignId, messageId } = parsed.data;
   const context = await requireMember(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
-  const t = requestT(request);
   const message = getCampaignMessage(messageId);
   if (!message || message.campaignId !== campaignId || !isStoryText(message)) {
-    return Response.json({ error: "Message not found." }, { status: 404 });
+    return Response.json({ error: t("Message not found.") }, { status: 404 });
   }
   const locale = storyLocaleFor(storyReaderOf(request), context.campaign.gameSettings.tableLanguage);
   if (!locale || message.original?.locale === locale) {

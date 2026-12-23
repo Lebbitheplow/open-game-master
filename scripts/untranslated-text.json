@@ -221,17 +221,12 @@
       "There is no board."
     ],
     "app/api/campaigns/[campaignId]/battle-map/move/route.ts": [
-      "A readied move is a walk up to your speed; jump on your own turn.",
       "Dragging a grappled creature halves {…}'s speed: that move costs {…} feet and {…} are left this turn.",
-      "Invalid destination.",
       "It is {…}'s turn to move.",
       "Moving carefully at half speed doubles every square: that move costs {…} feet and {…} are left this turn.",
       "The door there is locked.",
       "There is no room beside ({…},{…}) to set down the creature {…} drags. Choose another square.",
-      "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.",
-      "You are frightened and cannot move closer to what you fear. Move away from it, or hold your ground.",
       "You are prone: standing costs half your speed and every foot crawled costs one extra. You cannot reach that tile this turn.",
-      "You cannot move right now.",
       "You cannot move while {…} holds you (speed 0).",
       "You cannot reach that tile this turn.",
       "another combatant",
@@ -601,8 +596,6 @@
     "app/api/campaigns/[campaignId]/item-proposals/[proposalId]/route.ts": [
       "Choose an answer: join, play_along, report or refuse.",
       "Invalid action.",
-      "Offer not found.",
-      "Offer not found.",
       "Only that character's player can answer this.",
       "Only that character's player can answer this.",
       "Only the lead can withdraw an advance.",
@@ -1601,9 +1594,7 @@
     "app/campaigns/[campaignId]/AddonViewSwitch.tsx": [
       ". They change how the board is drawn here, nothing else.",
       "For this device only,",
-      "How the board is drawn",
       "Options",
-      "View",
       "by",
       "by",
       "{…} options",
@@ -1804,7 +1795,6 @@
       "Put them back in the GM's prompt",
       "Save them",
       "Set aside",
-      "Suggest",
       "That image would not upload.",
       "That image would not upload.",
       "The model had nothing to say.",
@@ -1844,14 +1834,6 @@
       "Title",
       "Upload",
       "World or theme notes"
-    ],
-    "app/campaigns/[campaignId]/FactionsPanel.tsx": [
-      "Edit",
-      "Goal:",
-      "Members:",
-      "Remove {…}",
-      "power",
-      "{…} The list was read again; check it before saving again."
     ],
     "app/campaigns/[campaignId]/InlineMessageEditor.tsx": [
       "Cancel",
@@ -1963,28 +1945,6 @@
       "nobody by that name yet",
       "one-sided",
       "they say"
-    ],
-    "app/campaigns/[campaignId]/OverworldAuthoring.tsx": [
-      "A chain of islands off a storm coast, pine forest inland.",
-      "Add",
-      "Add a place",
-      "Dials set.",
-      "Notes on the region",
-      "Notes on the region",
-      "Put it on the map",
-      "Read it into the dials",
-      "Reroll below until the coastline falls where you want it.",
-      "Reroll the terrain under these dials, at this size. Places, pins, lines and notes stay.",
-      "Roll a world",
-      "Size of the next roll",
-      "That did not work.",
-      "The Salt Wharf",
-      "The model had nothing for that.",
-      "What a traveller would say",
-      "What a traveller would say about it (optional)",
-      "What lies past the edge. Which roads are watched.",
-      "Yours alone; players never see this.",
-      "place"
     ],
     "app/campaigns/[campaignId]/OwedPicksFields.tsx": [
       "'s skills to double their proficiency bonus in",
@@ -2198,17 +2158,6 @@
       "of",
       "rows)"
     ],
-    "app/settings/AvatarCropDialog.tsx": [
-      "Cancel",
-      "Center and fit",
-      "Choose an image",
-      "Close",
-      "Could not process the image.",
-      "Different image",
-      "Drag the picture, or focus it and use the arrow keys. The slider zooms.",
-      "Save",
-      "Zoom"
-    ],
     "app/settings/DeleteAccountDialog.tsx": [
       "Cancel",
       "Messages you wrote in other people's campaigns stay in those transcripts without your name on them. Once the account is erased it cannot be brought back."
@@ -2266,7 +2215,6 @@
       "Draconic ancestry, Bloodline"
     ],
     "app/workshop/homebrew/SpeciesFields.tsx": [
-      "**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement. **_Reed Sight._** You have advantage on Perception checks in tall grass.",
       "Darkvision 60 ft"
     ],
     "app/workshop/homebrew/SpellFields.tsx": [
@@ -2395,67 +2343,20 @@
       "{…} {…} in the box to stay on the picture.",
       "{…}: {…} (percent)"
     ],
-    "app/workshop/world/AtlasParty.tsx": [
-      "Atlas",
-      "Back to",
-      "Cancel",
-      "Cancel",
-      "Hide from the party",
-      "Maps",
-      "Players will see",
-      "Review",
-      "Show",
-      "Show it",
-      "Show to the party",
-      "Show {…} to the party?",
-      "Shown to the party",
-      "Staying hidden:",
-      "The party's Atlas",
-      "To hide one first, cancel, open the pin or region, and tick Hidden from the party.",
-      "a pin with no name",
-      "and",
-      "one pin",
-      "one region",
-      "to the party?",
-      "{…} pins",
-      "{…} regions",
-      "{…}: open its map"
-    ],
     "app/workshop/world/AtlasView.tsx": [
       ", moves with its place on the Region",
-      "Battle maps and encounters belong to places.",
-      "Cancel",
       "Click the map to set each corner.",
       "Click where the pin goes. Or",
       "Close the shape (",
       "Delete the map {…}",
-      "Give",
-      "Inside",
-      "Inside {…}",
-      "Make the map",
-      "Map name",
-      "Maps",
-      "Maps",
-      "New map",
-      "No picture yet: pins still work.",
-      "Open battle map",
-      "Open encounter",
       "Or",
-      "Pick the place this pin stands for to make or link its battle map.",
       "Pin",
       "Settings for the map {…}",
-      "The Saltmarch",
-      "The name and picture",
-      "This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.",
-      "What a click does",
-      "Where in the atlas",
-      "a battle map",
       "add one in the middle",
       "and move it with the arrow keys or by numbers.",
       "and type where each goes.",
       "corners)",
       "start with three corners in the middle",
-      "this pin",
       "{…} more to make a shape."
     ],
     "app/workshop/world/BoundRecords.tsx": [

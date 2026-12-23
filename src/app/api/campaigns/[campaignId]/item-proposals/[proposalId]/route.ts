@@ -28,6 +28,7 @@ import { advancesAllowed } from "@/lib/dm/advance-tick";
 import { announceAdvanceSettled, canResolveAdvance, settleNpcAdvance } from "@/lib/dm/npc-advance";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import type { SystemGlyph } from "@/lib/system-glyphs";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -99,7 +100,7 @@ export async function POST(
 
   const proposal = getItemProposal(proposalId);
   if (!proposal || proposal.campaignId !== campaignId) {
-    return Response.json({ error: "Offer not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Offer not found.") }, { status: 404 });
   }
   if (proposal.status !== "pending") {
     return Response.json({ error: "The offer was already resolved." }, { status: 400 });
@@ -112,7 +113,7 @@ export async function POST(
   if (proposal.toolName === APPROACH_TOOL) {
     const runs = runsTable(context.campaign, context.user.id);
     if (!actorIsOwner && !runs) {
-      return Response.json({ error: "Offer not found." }, { status: 404 });
+      return Response.json({ error: requestT(request)("Offer not found.") }, { status: 404 });
     }
     if (!canResolveApproach(action, actorIsOwner, runs)) {
       return Response.json({ error: action === "cancel" ? "Only whoever runs the story can withdraw this." : "Only that character's player can answer this." }, { status: 403 });
@@ -158,7 +159,7 @@ export async function POST(
   }
   // Any other offer made to one player alone does not exist for the rest.
   if (!offerVisibleTo(proposal, context.user.id, capsFor(context))) {
-    return Response.json({ error: "Offer not found." }, { status: 404 });
+    return Response.json({ error: requestT(request)("Offer not found.") }, { status: 404 });
   }
   const isTrade = proposal.toolName === "trade";
   // Whose offer it is to answer: the counterparty of a trade, else the

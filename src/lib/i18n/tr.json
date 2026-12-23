@@ -5626,6 +5626,19 @@
     "Paint {name}'s portrait again": "{name} portresini yeniden çiz",
     "{name}'s portrait is ready": "{name} portresi hazır",
     "Character not found.": "Karakter bulunamadı.",
+    "Name the part and what to do with it.": "Parçayı ve onunla ne yapılacağını belirtin.",
+    "{names} worships {god}, so the party has heard of it. Change their patron first.": "{names}, {god} tanrısına tapıyor; bu yüzden grup onu duydu. Önce koruyucu tanrıyı değiştirin.",
+    "The party has not heard of {god} yet. Show it to them in Factions first.": "Grup {god} adını henüz duymadı. Önce Hizipler bölümünde gruba gösterin.",
+    "Offer not found.": "Teklif bulunamadı.",
+    "Message not found.": "Mesaj bulunamadı.",
+    "This interview is too long to read whole. Forge what was said, then start another.": "Bu görüşme bütünüyle okunamayacak kadar uzun. Söylenenleri dövün, sonra yenisini başlatın.",
+    "Say which god it joins, or none.": "Hangi tanrıya katılacağını ya da hiçbirine katılmayacağını belirtin.",
+    "Those feats could not be read.": "Bu marifetler okunamadı.",
+    "{error} The list was read again; check it before saving again.": "{error} Liste yeniden okundu; tekrar kaydetmeden önce kontrol edin.",
+    "power {power}": "güç {power}",
+    "Goal: {goal}": "Hedef: {goal}",
+    "Members: {list}": "Üyeler: {list}",
+    "**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass.": "**_Bataklık Adımı._** Sulak alanlardaki zorlu arazi size ek hareket harcatmaz.\n\n**_Saz Bakışı._** Yüksek otların içinde Algı kontrollerinde avantajınız olur.",
     "Could not reach the server. Check your connection and try again.": "Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.",
     "The server did not answer as it should. It may be restarting. Try again in a moment.": "Sunucu beklenen yanıtı vermedi. Yeniden başlıyor olabilir. Biraz sonra tekrar deneyin.",
     "Live connection interrupted": "Canlı bağlantı kesildi",
@@ -17950,6 +17963,18 @@
     "{over} over the limit: shorten it to send.\u0000{over} over the limit: shorten it to send.": [
       "Sınırı {over} karakter aştınız. Göndermek için kısaltın.",
       "Sınırı {over} karakter aştınız. Göndermek için kısaltın."
+    ],
+    "{count} pin\u0000{count} pins": [
+      "{count} işaret",
+      "{count} işaret"
+    ],
+    "{count} region\u0000{count} regions": [
+      "{count} bölge",
+      "{count} bölge"
+    ],
+    "Add {count} place\u0000Add {count} places": [
+      "{count} yer ekle",
+      "{count} yer ekle"
     ],
     "{count} place\u0000{count} places": [
       "{count} yer",

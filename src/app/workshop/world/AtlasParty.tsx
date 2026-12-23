@@ -11,7 +11,7 @@ import { OPEN_REALM_MAP_EVENT, type OpenRealmMapDetail, type PartyAtlas, type Pa
 import type { AtlasMap } from "@/lib/worldforge/model";
 import type { AtlasRegion } from "./AtlasRegion";
 import type { WorldApi } from "./useWorld";
-import { useT } from "@/lib/locale";
+import { useT, useTp } from "@/lib/locale";
 
 // The party's Atlas (src/lib/worldforge/party-atlas.ts holds the policy):
 // on the DM's side, showing a map to the party after seeing exactly what the
@@ -24,6 +24,7 @@ import { useT } from "@/lib/locale";
 
 export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMap; region: AtlasRegion }) {
   const t = useT();
+  const tp = useTp();
   const [plan, setPlan] = useState<ShowPlan | null>(null);
   const [busy, setBusy] = useState(false);
   const shown = atlas.party === "shown";
@@ -82,8 +83,8 @@ export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMa
           </div>
           <p>
             {t("Players will see {pins} and {regions}:", {
-              pins: plan.seen.pins.length === 1 ? t("one pin") : t("{count} pins", { count: plan.seen.pins.length }),
-              regions: plan.seen.regions.length === 1 ? t("one region") : t("{count} regions", { count: plan.seen.regions.length }),
+              pins: tp("{count} pin", "{count} pins", { count: plan.seen.pins.length }),
+              regions: tp("{count} region", "{count} regions", { count: plan.seen.regions.length }),
             })}
           </p>
           {plan.seen.pins.length || plan.seen.regions.length ? (
@@ -106,15 +107,15 @@ export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMa
             <p>
               {plan.hiddenPins && plan.hiddenRegions
                 ? t("Staying hidden: {pins} and {regions}.", {
-                    pins: plan.hiddenPins === 1 ? t("1 pin") : t("{count} pins", { count: plan.hiddenPins }),
-                    regions: plan.hiddenRegions === 1 ? t("1 region") : t("{count} regions", { count: plan.hiddenRegions }),
+                    pins: tp("{count} pin", "{count} pins", { count: plan.hiddenPins }),
+                    regions: tp("{count} region", "{count} regions", { count: plan.hiddenRegions }),
                   })
                 : plan.hiddenPins
                   ? t("Staying hidden: {what}.", {
-                      what: plan.hiddenPins === 1 ? t("1 pin") : t("{count} pins", { count: plan.hiddenPins }),
+                      what: tp("{count} pin", "{count} pins", { count: plan.hiddenPins }),
                     })
                   : t("Staying hidden: {what}.", {
-                      what: plan.hiddenRegions === 1 ? t("1 region") : t("{count} regions", { count: plan.hiddenRegions }),
+                      what: tp("{count} region", "{count} regions", { count: plan.hiddenRegions }),
                     })}
             </p>
           ) : null}

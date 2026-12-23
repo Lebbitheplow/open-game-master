@@ -4869,6 +4869,19 @@
     "Paint {name}'s portrait again": "Volver a pintar el retrato de {name}",
     "{name}'s portrait is ready": "El retrato de {name} está listo",
     "Character not found.": "Personaje no encontrado.",
+    "Name the part and what to do with it.": "Indica la pieza y qué hacer con ella.",
+    "{names} worships {god}, so the party has heard of it. Change their patron first.": "{names} venera a {god}, así que el grupo ya ha oído hablar de esa deidad. Cambia primero su deidad patrona.",
+    "The party has not heard of {god} yet. Show it to them in Factions first.": "El grupo aún no ha oído hablar de {god}. Muéstrale primero esa deidad en Facciones.",
+    "Offer not found.": "Oferta no encontrada.",
+    "Message not found.": "Mensaje no encontrado.",
+    "This interview is too long to read whole. Forge what was said, then start another.": "Esta entrevista es demasiado larga para leerla entera. Forja lo que se ha dicho y empieza otra.",
+    "Say which god it joins, or none.": "Indica a qué deidad se une, o ninguna.",
+    "Those feats could not be read.": "No se pudieron leer esas dotes.",
+    "{error} The list was read again; check it before saving again.": "{error} La lista se ha vuelto a leer; revísala antes de guardar otra vez.",
+    "power {power}": "poder {power}",
+    "Goal: {goal}": "Objetivo: {goal}",
+    "Members: {list}": "Miembros: {list}",
+    "**_Marsh Stride._** Difficult terrain in wetlands costs you no extra movement.\n\n**_Reed Sight._** You have advantage on Perception checks in tall grass.": "**_Paso del pantano._** El terreno difícil de los humedales no te cuesta movimiento adicional.\n\n**_Mirada del juncal._** Tienes ventaja en las pruebas de Percepción entre la hierba alta.",
     "Could not reach the server. Check your connection and try again.": "No se pudo conectar con el servidor. Comprueba tu conexión y vuelve a intentarlo.",
     "The server did not answer as it should. It may be restarting. Try again in a moment.": "El servidor no respondió como debía. Puede que se esté reiniciando. Vuelve a intentarlo en un momento.",
     "Live connection interrupted": "Conexión en directo interrumpida",
@@ -17902,6 +17915,18 @@
     "{count} theme\u0000{count} themes": [
       "{count} tema",
       "{count} temas"
+    ],
+    "{count} pin\u0000{count} pins": [
+      "{count} chincheta",
+      "{count} chinchetas"
+    ],
+    "{count} region\u0000{count} regions": [
+      "{count} región",
+      "{count} regiones"
+    ],
+    "Add {count} place\u0000Add {count} places": [
+      "Añadir {count} lugar",
+      "Añadir {count} lugares"
     ],
     "{count} place\u0000{count} places": [
       "{count} lugar",
