@@ -22,6 +22,11 @@ const { createPreparedMap } = await import("../src/lib/db/prepared-maps.ts");
 const { fireFightEvents } = await import("../src/lib/dm/fight-events.ts");
 const { pushTokenAway } = await import("../src/lib/dm/map-tools.ts");
 const { pushFoe, throwFoe } = await import("../src/lib/dm/mt-fb-spend.ts");
+const { walkCharacter } = await import("../src/lib/dm/token-rules.ts");
+const movement = await import("../src/lib/battlemap/movement.ts");
+const { setMount } = await import("../src/lib/db/mounts.ts");
+const moveRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/move/route.ts");
+const undoRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/undo/route.ts");
 const { boardAfterBreaking, workPartAsGm } = await import("../src/lib/dm/moving-parts-worked.ts");
 
 // Two rooms, a wall between them from top to bottom.
@@ -132,6 +137,21 @@ await test("Noticing a trapdoor past a friend's square does not leave two in one
   assert.equal(walked.status, 200, JSON.stringify(walked.body));
   assert.deepEqual(spotOf(world, hero.id), { x: 3, y: 1 });
   assert.deepEqual(spotOf(world, friend.id), { x: 4, y: 1 });
+});
+
+await test("A step back is not offered onto ground that changed after the walk.", async () => {
+  const { world, hero } = await fight([], { hero: { x: 2, y: 2 } });
+  viewOf(world, hero);
+  const seat = world.sheet(hero.id).userId;
+  await onTurnOf(world, hero.id, async () => {
+    const walked = await post(world, seat, moveRoute, "battle-map/move", { x: 3, y: 2 });
+    assert.equal(walked.body.view?.undoMove?.feet, 5, JSON.stringify(walked.body).slice(0, 300));
+    maps.setBattleMapMovingParts(boardOf(world).id, [on("custom", { tiles: [{ x: 2, y: 2 }] })]);
+    assert.ok(!("error" in go(world, "custom")));
+    assert.equal(viewOf(world, hero).undoMove, undefined);
+    assert.equal((await post(world, seat, undoRoute, "battle-map/undo", {})).status, 409);
+  });
+  assert.deepEqual(spotOf(world, hero.id), { x: 3, y: 2 });
 });
 
 // ---- set off twice, put back ----
