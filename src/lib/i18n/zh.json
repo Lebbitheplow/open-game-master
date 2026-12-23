@@ -5957,6 +5957,7 @@
     "llama-server command": "llama-server 命令",
     "llama-server command for a 16 GB card": "适用于 16 GB 显卡的 llama-server 命令",
     "On a Mac, a Ryzen AI Max or any machine whose graphics share system memory, add --cache-ram 0.": "在 Mac、Ryzen AI Max 或任何显卡与系统共享内存的机器上，请加上 --cache-ram 0。",
+    "Make a folder named slots where you run it, with about 3 GB free: the rules are kept there, so a turn does not read them all again.": "在运行命令的位置新建名为 slots 的文件夹，并留出约 3 GB 空间：规则会保存在其中，这样每个回合就不必重新读取全部规则。",
     "Or gpt-oss-20b on a 16 GB card, for an older llama.cpp or shorter turns:": "或在 16 GB 显卡上运行 gpt-oss-20b，适合较旧的 llama.cpp 或更短的回合：",
     "llama-server command for gpt-oss-20b": "适用于 gpt-oss-20b 的 llama-server 命令",
     "Use the latest llama.cpp release: the CUDA build for an NVIDIA card, the Vulkan build for AMD (ROCm also works on supported cards) and Intel Arc, the macOS build on Apple silicon. The same flags work on Windows, Linux and macOS.": "请使用最新的 llama.cpp 版本：NVIDIA 显卡用 CUDA 版，AMD（受支持的显卡也可用 ROCm）和 Intel Arc 用 Vulkan 版，Apple silicon 用 macOS 版。同样的参数在 Windows、Linux 和 macOS 上都适用。",

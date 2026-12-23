@@ -5929,6 +5929,7 @@
     "llama-server command": "commande llama-server",
     "llama-server command for a 16 GB card": "commande llama-server pour une carte de 16 Go",
     "On a Mac, a Ryzen AI Max or any machine whose graphics share system memory, add --cache-ram 0.": "Sur un Mac, un Ryzen AI Max ou toute machine dont la carte graphique partage la mémoire du système, ajoutez --cache-ram 0.",
+    "Make a folder named slots where you run it, with about 3 GB free: the rules are kept there, so a turn does not read them all again.": "Crée un dossier nommé slots là où tu la lances, avec environ 3 Go libres : les règles y sont conservées, pour qu’un tour ne les relise pas en entier.",
     "Or gpt-oss-20b on a 16 GB card, for an older llama.cpp or shorter turns:": "Ou gpt-oss-20b sur une carte de 16 Go, pour un llama.cpp plus ancien ou des tours plus courts :",
     "llama-server command for gpt-oss-20b": "commande llama-server pour gpt-oss-20b",
     "Use the latest llama.cpp release: the CUDA build for an NVIDIA card, the Vulkan build for AMD (ROCm also works on supported cards) and Intel Arc, the macOS build on Apple silicon. The same flags work on Windows, Linux and macOS.": "Utilisez la dernière version de llama.cpp : la version CUDA pour une carte NVIDIA, la version Vulkan pour AMD (ROCm fonctionne aussi sur les cartes prises en charge) et Intel Arc, la version macOS sur Apple silicon. Les mêmes options fonctionnent sous Windows, Linux et macOS.",

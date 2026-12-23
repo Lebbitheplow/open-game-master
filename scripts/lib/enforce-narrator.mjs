@@ -231,6 +231,12 @@ export async function fakeModel({ slots = 0, counts = null, strict = true } = {}
       res.writeHead(status, { "Content-Type": "application/json" });
       res.end(JSON.stringify(value));
     };
+    // As a llama-server that hosts several models does (router mode, which
+    // the desktop app's AI engine runs in): a request that names no model has
+    // no slots to go to.
+    if (!(req.method === "GET" ? url.searchParams.get("model") : body?.model)) {
+      return json(400, { error: { code: 400, message: "model name is missing from the request", type: "invalid_request_error" } });
+    }
     if (req.method === "GET" && url.pathname === "/props") {
       return json(200, { total_slots: slots, n_ctx: 65536 });
     }
