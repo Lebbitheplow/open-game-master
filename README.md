@@ -82,7 +82,7 @@ and companions, following a secret story arc it regenerates as the campaign move
 <td width="50%" valign="top" align="center">
 <img src="public/assets/icons/glyph/ui-ai.webp" width="56"><br>
 <b>Your AI Game Master, your choice</b><br>
-<sub>A local model (llama.cpp, Ollama, LM Studio, vLLM; gpt-oss-20b on a 16 GB gaming card), an API key (OpenAI, OpenRouter, any OpenAI-compatible endpoint with tool calling), or a CLI agent subscription you already have: Codex or Grok Build, which also paint the pictures, Claude Code, opencode or Pi. Whichever narrates, it makes the creative calls and never states a roll or edits its own numbers.</sub>
+<sub>A local model (llama.cpp, Ollama, LM Studio, vLLM; Qwen4-35B-A3B on a 16 GB gaming card), an API key (OpenAI, OpenRouter, any OpenAI-compatible endpoint with tool calling), or a CLI agent subscription you already have: Codex or Grok Build, which also paint the pictures, Claude Code, opencode or Pi. Whichever narrates, it makes the creative calls and never states a roll or edits its own numbers.</sub>
 </td>
 </tr>
 <tr>
@@ -161,14 +161,19 @@ optional.
 The two simplest storytellers: a **ChatGPT Plus** or **SuperGrok** plan, whose Codex
 or Grok Build agent narrates and paints the pictures on one subscription, signed in
 on the server's computer; or a **gaming PC with a 16 GB graphics card** running
-gpt-oss-20b, free and private.
+Qwen4-35B-A3B, free and private.
 
 A local model needs **at least 16 GB of graphics memory**. A 16 GB card (a GeForce
 RTX 4060 Ti 16 GB, 4070 Ti Super, 4080, 5060 Ti 16 GB, 5070 Ti or 5080, or a Radeon
-RX 7600 XT, 7800 XT, 9060 XT 16 GB or 9070) runs **gpt-oss-20b** whole on the card,
-the pick for that card, and about 28 GB runs the recommended Qwen3.6-35B-A3B
+RX 7600 XT, 7800 XT, 9060 XT 16 GB or 9070) runs **Qwen4-35B-A3B** at UD-IQ2_XXS
+whole on the card, the pick for that card (gpt-oss-20b also works there), and about
+28 GB runs the recommended Qwen3.6-35B-A3B
 ([what each size of card runs](docs/text-backends.md#hardware-for-a-local-model),
 and the [system requirements](https://opengamemaster.com/guide/start/system-requirements/)).
+On a Mac, the 16 GB tier wants 24 GB or more of unified memory, since macOS shares it.
+Use the latest llama.cpp release: the CUDA build for NVIDIA, the Vulkan build for
+AMD (ROCm also works on supported cards) and Intel Arc, the macOS build on Apple
+silicon ([the 16 GB command](docs/text-backends.md#the-16-gb-tier-qwen4-35b-a3b)).
 Below 16 GB a local model is not supported; use an API key, an agent program or
 a human Game Master. Run it on llama.cpp. **The storyteller needs a context
 window of at least 64K tokens to play the full rules; smaller windows are not
@@ -232,7 +237,7 @@ The documents below are the server's own reference.
   - [Backups and moving to another server](docs/backup-restore.md)
   - [Releases and update channels](docs/releases.md): stable, the nightly betas, and how a beta is promoted
 - **The storyteller**
-  - [Text backends](docs/text-backends.md): the recommended GM model and its settings, the hardware each model needs (16 GB and gpt-oss-20b at the least, the BC-250), Ollama, choosing a model (the models.dev catalog, no model named in code), OpenAI and other APIs, long-story memory
+  - [Text backends](docs/text-backends.md): the recommended GM model and its settings, the hardware each model needs (16 GB and Qwen4-35B-A3B or gpt-oss-20b at the least, the BC-250), Ollama, choosing a model (the models.dev catalog, no model named in code), OpenAI and other APIs, long-story memory
   - [Agent programs as the GM](docs/agent-harness.md): Claude Code, Codex, opencode, Grok Build and Pi on their own sign-in
 - **Pictures, voice and sound**
   - [Setting up pictures, narration and dictation](docs/media-setup.md): ComfyUI, an OpenAI key, Kokoro, Whisper

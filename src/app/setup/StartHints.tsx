@@ -22,7 +22,7 @@ function machineLine(
         ? `This machine (${machine.summary}) holds the default storyteller whole at ${machine.quant}: the first command below, with its ${machine.quant} file in place of Q8_0.`
         : `This machine (${machine.summary}) holds the default storyteller whole: the first command below.`;
     case "minimum":
-      return t("This machine ({summary}) has room for the 16 GB minimum, the gpt-oss-20b command below.", { summary: machine.summary });
+      return t("This machine ({summary}) has room for the 16 GB tier: the Qwen4-35B-A3B command below, or the gpt-oss-20b one.", { summary: machine.summary });
     case "below":
       return t("This machine ({summary}) has less than the 16 GB of graphics memory a local storyteller needs. Use an API key or an agent program, or run the model on a bigger computer and give its address under Somewhere else.", { summary: machine.summary });
     default:
@@ -57,12 +57,30 @@ export function StartHints({ inContainer, machine }: { inContainer: boolean; mac
           />
         </div>
         <div>
-          <span className="mb-1 block">{t("llama.cpp on a 16 GB card, the minimum (gpt-oss-20b):")}</span>
+          <span className="mb-1 block">{t("llama.cpp on a 16 GB card (Qwen4-35B-A3B at UD-IQ2_XXS, both of its files in one folder):")}</span>
+          {/* Four slots sharing one cache: with two, llama-server handed a
+              helper call the story's slot and read the whole ~48K prompt
+              again (about 2 minutes on a BC-250). The cache is 96K and each
+              slot is capped at 64K, so /props reports 64K and the prompt is
+              packed for it. */}
           <CopyLine
-            text={`llama-server -m gpt-oss-20b-MXFP4.gguf -c 65536 --jinja --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --reasoning-budget 1024 --port 8001 --alias gpt-oss-20b${inContainer ? " --host 0.0.0.0" : ""}`}
+            text={`llama-server -m Qwen4-35B-A3B-UD-IQ2_XXS-00001-of-00002.gguf --alias qwen4-35b -c 98304 -np 4 --kv-unified --kv-unified-per-slot 65536 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU -ngl 99 -fa on -ctk q8_0 -ctv q8_0 -b 2048 -ub 1024 --ctx-checkpoints 8 --jinja --reasoning off --temp 0.7 --top-p 0.95 --top-k 20 --min-p 0.01 --presence-penalty 1.5 --port 8001${inContainer ? " --host 0.0.0.0" : ""}`}
             label={t("llama-server command for a 16 GB card")}
           />
+          <span className="mt-1 block">
+            {t("On a Mac, a Ryzen AI Max or any machine whose graphics share system memory, add --cache-ram 0.")}
+          </span>
         </div>
+        <div>
+          <span className="mb-1 block">{t("Or gpt-oss-20b on a 16 GB card, for an older llama.cpp or shorter turns:")}</span>
+          <CopyLine
+            text={`llama-server -m gpt-oss-20b-MXFP4.gguf -c 65536 --jinja --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --reasoning-budget 1024 --port 8001 --alias gpt-oss-20b${inContainer ? " --host 0.0.0.0" : ""}`}
+            label={t("llama-server command for gpt-oss-20b")}
+          />
+        </div>
+        <p>
+          {t("Use the latest llama.cpp release: the CUDA build for an NVIDIA card, the Vulkan build for AMD (ROCm also works on supported cards) and Intel Arc, the macOS build on Apple silicon. The same flags work on Windows, Linux and macOS.")}
+        </p>
         <p>
           {t("A local model needs at least 16 GB of graphics memory; below that, use an API key or an agent program. ")}
           <a href={HARDWARE_GUIDE} target="_blank" rel="noreferrer" className="text-amber-200 underline">

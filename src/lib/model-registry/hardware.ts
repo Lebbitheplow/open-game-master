@@ -24,8 +24,9 @@ export type Machine = {
   checkedAt: number;
 };
 
-// The least graphics memory a local storyteller is supported on: gpt-oss-20b
-// on a 16 GB card. The desktop app holds the same line (its
+// The least graphics memory a local storyteller is supported on: a 16 GB
+// card, which runs Qwen4-35B-A3B at UD-IQ2_XXS (its Engram table left on
+// disk) or gpt-oss-20b. The desktop app holds the same line (its
 // LOCAL_AI_MINIMUM_GB), and docs/text-backends.md explains it.
 export const LOCAL_STORYTELLER_MINIMUM_GB = 16;
 // The recommended storyteller's quantizations, largest first, by the
@@ -136,8 +137,10 @@ export function fitsMachine(sizeGb: number, machine: Pick<Machine, "ramGb" | "gp
 }
 
 // Which local storyteller this machine runs whole on its graphics, by the
-// docs' table: below the 16 GB minimum, the minimum (gpt-oss-20b), or the
-// recommended model. A "16 GB" card reports a little under 16 once its
+// docs' table: below the 16 GB minimum, the 16 GB tier ("minimum":
+// Qwen4-35B-A3B, or gpt-oss-20b for an older llama.cpp), or the recommended
+// model. Qwen4 was measured only at 16 GB, so a bigger card keeps the
+// recommended model's quantizations above. A "16 GB" card reports a little under 16 once its
 // driver takes a share, and a 24 GB one a little under 24.
 export type StorytellerFit = "unknown" | "below" | "minimum" | "recommended";
 
