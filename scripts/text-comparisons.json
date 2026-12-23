@@ -286,7 +286,7 @@
     "lib/dm/hit-dice-words-logic.ts#str-alt": [["english-extra",20,"the number words, the hit-die names and the words of spending and of keeping (\"spend\", \"left\", \"gebe\", \"übrig\", \"dépense\", \"reste\", \"gasto\", \"quedan\") of English, German, French and Spanish in a player's own words inside the short rest just taken (hitDiceInWords), read when the GM spent no hit dice for them; a miss leaves the spend to the GM or the player's sheet, as before"]],
     "lib/dm/hit-dice-words-logic.ts#str-key": [["key",1,"a fixed table-language id picks that language's words of a hit-dice spend (WORDS)"]],
     "lib/dm/cast-words-logic.ts#toLocaleLowerCase": [["english-extra",2,"stems of casting in German, French, Spanish and English, read beside the reader's cast claim that serves every language (castInWords): a passage holding none of them casts nothing, a passage holding one leaves the claim to the reader"]],
-    "lib/dm/cast-words-logic.ts#str-list": [["english-extra",4,"stems of casting in German, French, Spanish and English (castInWords), read beside the reader's cast claim that serves every language; a passage holding one leaves the claim to the reader"]],
+    "lib/dm/cast-words-logic.ts#str-list": [["english-extra",6,"stems of casting in German, French, Spanish, Russian, Turkish and English (castInWords), read beside the reader's cast claim that serves every language; a passage holding one leaves the claim to the reader"]],
     "lib/dm/cast-words-logic.ts#str-eq": [["key",1,"a fixed table-language id (english) that has no list of its own beside the English stems (castInWords)"]],
     "lib/dm/cast-words-logic.ts#str-key": [["key",1,"a fixed table-language id picks that language's stems of casting (STEMS)"]],
     "lib/dm/turn-end-words-logic.ts#RegExp i": [["english-extra",5,"the plain German, French and Spanish ways a player ends their own combat turn, and the negations, conditions and question marks that keep it open (turnEndInWords), read beside the reader's reading of the same words that serves every language (player-word-read.ts ends, claims.ts readTurnEndInWords): a miss costs what any other phrasing pays, the reader's reading or the End turn button (PR 1292)"]],
@@ -2225,7 +2225,7 @@
     "lib/dm/mount-tools.ts#str-list": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/mutation-math.ts#toUpperCase": [["display",1,"ability abbreviation shown"]],
     "lib/dm/mutations.ts#str-case": [["key",3,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
-    "lib/dm/mutations.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"tool names: heal and use_item ask a companion's conduct first (issue 503 Phase 4)"],["key",1,"tool names: a heal list is one casting, resolved inside its call (healList, issue 902)"],["key",1,"tool names: an offer is held to what grant_item or a purchase would refuse of the item it names (offerArgsRefusal, issue 1317)"]],
+    "lib/dm/mutations.ts#str-eq": [["key",1,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"],["key",1,"tool names: heal and use_item ask a companion's conduct first (issue 503 Phase 4)"],["key",1,"tool names: a heal list is one casting, resolved inside its call (healList, issue 902)"],["key",1,"tool names: an offer is held to what grant_item or a purchase would refuse of the item it names (offerArgsRefusal, issue 1317)"],["key",1,"the tool's own name (heal), for the refusal that says where a spell on someone with no sheet goes"]],
     "lib/dm/mutations.ts#str-list": [["key",6,"tool schema enums and field names, statuses, condition labels and ids (engine vocabulary)"]],
     "lib/dm/mutations.ts#str-includes": [["key",1,"sheet field names the story's edit changed"]],
     "lib/dm/mutations.ts#toLowerCase": [["key",6,"condition labels (engine vocabulary, tool argument); class ids"]],
@@ -4740,6 +4740,10 @@
     "lib/world/place-credit.ts#str-eq": [["key",1,"a faction's stored kind (deity) and a cause's kind"]],
     "lib/world/place-credit-logic.ts#str-list": [["key",1,"the fixed place states and a deed's fixed kinds"]],
     "lib/dm/fight-removal-logic.ts#str-eq": [["key",1,"a stored row column (active_effects target_kind) compared with its own fixed word"]],
-    "lib/dm/fight-removal-logic.ts#str-list": [["key",1,"creature ids and table names looked up in the fight's own lists; never a person's words"]]
+    "lib/dm/fight-removal-logic.ts#str-list": [["key",1,"creature ids and table names looked up in the fight's own lists; never a person's words"]],
+    "lib/dm/cast-asked-logic.ts#re-word": [["key",1,"the reader's own reply: the word null or none sent as text for no name"]],
+    "lib/dm/cast-asked-logic.ts#str-eq": [["key",1,"the reader's own protocol word for the caster (self)"]],
+    "lib/dm/turned-down-logic.ts#RegExp i": [["english-extra",2,"refusing and joining words of the fifteen table languages beside English (withoutRefused), read over a player's own words beside the utility model's reading of them that serves every language (cast-asked.ts, and the item reader's said): a miss leaves the request to that reading"]],
+    "lib/dm/turned-down-logic.ts#str-alt": [["english-extra",24,"refusing and joining words of the fifteen table languages beside English (withoutRefused), read over a player's own words beside the utility model's reading of them that serves every language (cast-asked.ts, and the item reader's said): a miss leaves the request to that reading"]]
   }
 }

@@ -89,6 +89,8 @@ const REGISTRY = {
   "loop.ts:__odmTurnOwedAfterDice": { kind: PLUMBING, what: "a turn owed once the narration parked on dice is told, owed again at boot when the parked turn's row says a person posted while it waited (test-real-dice-restart)" },
   "model.ts:__odmUtilityBreakers": { kind: PLUMBING, what: "circuit breakers" },
   "narration-slot.ts:__odmNarrationSlots": { kind: PLUMBING, what: "narration in flight; the place a parked turn's narration holds is kept on its row and its slot opened again at boot (test-real-dice-restart)" },
+  "cast-asked.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of whether a player asked for a cast; read again when empty" },
+  "turned-down-logic.ts:patterns": { kind: PLUMBING, what: "a cache of each language's refusal patterns, built again from the word lists when empty" },
   "player-word-read.ts:readings": { kind: PLUMBING, what: "a cache of a model's reading of a player's words; read again when empty" },
   "prompt-snapshot.ts:__odmSnapshotNarrators": { kind: PLUMBING, what: "prompt snapshots: what each narrator's slots hold, restored from the saved files when forgotten" },
   "prompt-snapshot.ts:__odmSnapshotProbes": { kind: PLUMBING, what: "prompt snapshots: a narrator being asked whether it keeps them" },

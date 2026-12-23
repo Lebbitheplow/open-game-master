@@ -9,10 +9,12 @@
 //   a paladin with a slot;
 //   the GM console's Player attacks "Ammunition" (magicAmmo), Action's "Shake
 //   a sleeper awake" (shakeAwake) and "Their familiar helps" (familiarHelp),
-//   and Heal's "Their pet" (petHealing).
+//   and Heal's "Their pet" (petHealing);
+//   and, from issue 1568, Spend a slot's "Cast on someone with no sheet"
+//   (castOnNpc).
 // Each is named for a screen reader, a finger's height on a phone, clean
 // under axe, and shot in the night and the day themes. Answered as a host
-// from before them (its features without these five), each is left out;
+// from before them (its features without these six), each is left out;
 // that pass runs on the website only, since the app keeps its capabilities
 // for 30 seconds.
 // Nothing is played: the GM's teleports and the goblin's walks change the
@@ -91,7 +93,7 @@ async function pickCard(t, name) {
 }
 
 // The flags these controls came with: a host without them is one from before.
-const FLAGS = ["shakeAwake", "opportunitySmite", "magicAmmo", "petHealing", "familiarHelp"];
+const FLAGS = ["shakeAwake", "opportunitySmite", "magicAmmo", "petHealing", "familiarHelp", "castOnNpc"];
 
 const scenario = {
   name: "audit-1116-controls",
@@ -288,6 +290,7 @@ const scenario = {
       const PLAYER_ATTACKS = /^Player attacks\b/;
       const ACTION = /^Action\b(?! Surge)/;
       const HEAL = /^Heal\b/;
+      const SPEND_SLOT = /^Spend a slot\b/;
       const WAKE_OPTION = "Shake a sleeper awake (Sleep, Hypnotic Pattern)";
 
       await openTable(owl.id);
@@ -313,6 +316,10 @@ const scenario = {
       await emptyText("Their pet");
       await bothThemes("console-pet-heal", formScope);
 
+      await openForm("party", SPEND_SLOT, { role: "button", label: "Character" });
+      await emptyText("Cast on someone with no sheet");
+      await bothThemes("console-cast-on-npc", formScope);
+
       if (t.app) return;
 
       // ---- a host from before these controls ----
@@ -335,6 +342,8 @@ const scenario = {
       await page.keyboard.press("Escape");
       await openForm("party", HEAL, { role: "button", label: "Character" });
       check(!(await field("textbox", "Their pet").count()), "an older host's Heal asks Their pet");
+      await openForm("party", SPEND_SLOT, { role: "button", label: "Character" });
+      check(!(await field("textbox", "Cast on someone with no sheet").count()), "an older host's Spend a slot asks who has no sheet");
 
       await openTable(lantern.id);
       await openHand();

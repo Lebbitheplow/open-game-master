@@ -46,6 +46,18 @@ const STEMS: Partial<Record<string, readonly string[]>> = {
     "pensamiento", "invoca", "murmura", "gesto", "foco", "símbolo", "amuleto", "bastón", "ilusión", "invisible", "telepat", "visión",
     "fuego", "relámpago", "trueno", "escarcha", "pergamino",
   ],
+  russian: [
+    "закл", "колд", "чар", "маги", "волшеб", "ритуал", "молит", "молюсь", "благослов", "божеств", "тайн", "аркан", "рун", "формул",
+    "прокля", "исцел", "лечен", "лечит", "лечи", "сил", "энерги", "аур", "свет", "свеч", "сия", "мерца", "луч", "искр", "плам", "дух",
+    "мысл", "разум", "призыв", "призва", "шепч", "шёпот", "шепот", "жест", "фокус", "символ", "амулет", "посох", "жезл", "иллюз",
+    "невидим", "телепат", "виден", "чувств", "слов", "огн", "огон", "молни", "гром", "мороз", "иней", "свит", "затяг", "заруб", "зажив",
+  ],
+  turkish: [
+    "büyü", "sihir", "sihr", "efsun", "ritüel", "dua", "kutsa", "kutsal", "ilahi", "tanrı", "gizem", "rün", "formül", "lanet", "şifa",
+    "iyileş", "güç", "gücü", "enerji", "aura", "ışı", "parıl", "parla", "kıvılcım", "alev", "ruh", "düşünce", "zihin", "zihn", "çağır",
+    "fısılda", "mırılda", "jest", "odak", "sembol", "simge", "muska", "asa", "illüzyon", "yanılsama", "görünmez", "telepat", "sezgi",
+    "hisse", "ateş", "şimşek", "yıldırım", "gök gürültü", "don", "buz", "parşömen", "tılsım",
+  ],
 };
 
 const ENGLISH_STEMS = [

@@ -29,6 +29,8 @@ import { sceneCallRefusal } from "@/lib/dm/party-split";
 import { lentGearHeld, spendUnasked } from "@/lib/dm/player-word";
 import { isValidExpression } from "@/lib/dice";
 import { spellFactsFor, spellMechanicsFor } from "@/lib/content";
+import { contentName } from "@/lib/content/names";
+import { localeOfTableLanguage } from "@/lib/i18n/locale";
 import { slotRedirect } from "@/lib/dm/cast-redirect";
 import { castSpell } from "@/lib/dm/cast-guard";
 import { spellHeldProblem } from "@/lib/dm/cast-rules";
@@ -58,6 +60,7 @@ import { gearFromHomebrewData } from "@/lib/homebrew/item-data";
 import { unrevealedLine } from "@/lib/dm/mutation-math";
 import { enemyHoldsItem } from "@/lib/dm/gear-ground";
 import { listAuditSince } from "@/lib/db/sheet-audit";
+import { textKey } from "@/lib/language/text-logic";
 import { conditionUsed, effectUsed, foeTarget, healingOnParts, keptTarget, namedUsed, rollAbility, rollSkill, saveSaid, sheetTarget, thrownSaid, unnamedTarget, unseenTarget, type RollTarget } from "@/lib/roll-parts";
 
 export type GateContext = {
@@ -220,7 +223,15 @@ function healNamedElsewhere(ctx: GateContext, args: Record<string, unknown>): To
   const healer = ctx.sheetsById.get(String((typeof args.casterId === "string" ? args.casterId : args.healerId) ?? ""));
   const sheets = [...new Set([...(healer ? [healer] : []), target, ...ctx.sheetsById.values()])];
   const authors = spellAuthorsFor(ctx.campaign);
-  const source = healSourceNamed(said, sheets, (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal");
+  // The words are the table's language's, and the sheet's names English: a
+  // heal whose reason was "Лечение ран" healed with no slot spent (issue 1568).
+  const locale = localeOfTableLanguage(ctx.campaign.gameSettings.tableLanguage);
+  const source = healSourceNamed(
+    said,
+    sheets,
+    (spell) => spellMechanicsFor({ spell, userIds: authors })?.mech.resolution === "heal",
+    (kind, name) => contentName(kind, name, locale),
+  );
   return source ? healElsewhere(source, target, Number(args.amount) >= 1 ? Number(args.amount) : undefined) : null;
 }
 
@@ -319,7 +330,10 @@ function coinShort(ctx: GateContext, args: Record<string, unknown>): ToolError |
 // out of one no turn holds the casting open, and the second call paid again.
 // A spell cast into a ring is stored, not resolved. Only a cast that would
 // have been paid is sent on: one the caster cannot make (no such spell held,
-// no slot left) keeps the guard's own refusal, which says why.
+// no slot left) keeps the guard's own refusal, which says why. One cast on
+// someone with no sheet (onNpc) is paid here, since no other tool can carry
+// it; a party character or a pet named there has hit points of their own, and
+// goes on to the tool that writes them.
 function slotCast(ctx: GateContext, args: Record<string, unknown>, rawArguments: string): GateOutcome {
   const spell = typeof args.spell === "string" ? args.spell.trim() : "";
   const storing = typeof args.storeIn === "string" && Boolean(args.storeIn.trim());
@@ -328,8 +342,11 @@ function slotCast(ctx: GateContext, args: Record<string, unknown>, rawArguments:
   if (!spell || storing || fighting) {
     return { args: rawArguments };
   }
-  const redirect = slotRedirect(spellMechanicsFor({ spell, userIds: spellAuthorsFor(ctx.campaign) }));
-  const sheet = redirect ? resolveSheetRef(String(args.characterId ?? ""), [...ctx.sheetsById.values()], ctx.sheetsById) : null;
+  const onNpc = typeof args.onNpc === "string" ? args.onNpc.trim() : "";
+  const sheets = [...ctx.sheetsById.values()];
+  const kept = Boolean(resolveSheetRef(onNpc, sheets, ctx.sheetsById)) || sheets.some((entry) => (entry.pets ?? []).some((pet) => textKey(pet.name) === textKey(onNpc)));
+  const redirect = slotRedirect(spellMechanicsFor({ spell, userIds: spellAuthorsFor(ctx.campaign) }), Boolean(onNpc) && !kept);
+  const sheet = redirect ? resolveSheetRef(String(args.characterId ?? ""), sheets, ctx.sheetsById) : null;
   if (!redirect || !sheet) {
     return { args: rawArguments };
   }
