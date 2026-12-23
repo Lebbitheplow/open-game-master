@@ -121,6 +121,7 @@ import { CHECK_KEY_PROPERTIES, NONE, SAVE_AGAINST } from "@/lib/dm/roll-about";
 import { stopWordsFor } from "@/lib/language/language";
 import { separateQuestLogTail, textKey } from "@/lib/language/text-logic";
 import { conversationNote, type Conversation } from "@/lib/dm/conversation-logic";
+import { declaredAgain, declaredAgainNote } from "@/lib/dm/declared-again-logic";
 import { ADVANTAGE_SOURCES } from "@/lib/dm/pc-attack-options";
 import { PLACE_DIRECTIONS, PLACE_DISTANCES } from "@/lib/overworld/places";
 import { heroFell } from "@/lib/characters/fallen-logic";
@@ -2448,7 +2449,16 @@ export function buildDmMessages(
   // And a line someone keeps saying aloud, with the same note's place: an
   // out-of-character answer is no passage of the story.
   const saidAgain = repeatedSpeech(history.filter(isNarration).map((message) => message.content));
-  const variety = [sameClosing ? closingVarietyNote(sameClosing) : "", saidAgain ? speechVarietyNote(saidAgain) : ""].filter(Boolean).join("\n\n");
+  // And a player who had to declare the same thing again. Not in a fight,
+  // where the same attack each round is the game.
+  const again = state.encounter ? [] : declaredAgain(history, (id) => sheetsById.get(id)?.name);
+  const variety = [
+    sameClosing ? closingVarietyNote(sameClosing) : "",
+    saidAgain ? speechVarietyNote(saidAgain) : "",
+    again.length ? declaredAgainNote(again) : "",
+  ]
+    .filter(Boolean)
+    .join("\n\n");
   const historyStart = 1 + (fight ? 1 : 0) + (table ? 1 : 0) + (gapNote ? 1 : 0);
   const messages: ChatMessage[] = [
     { role: "system", content: rules },

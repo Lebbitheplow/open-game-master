@@ -3462,6 +3462,8 @@
     "lib/content/species-variants.ts#str-list": [["key",2,"the field names an option holds"]],
     "lib/content/species-variants.ts#toLowerCase": [["key",4,"damage types and skill ids an option names"]],
     "lib/content/species-variants.ts#toUpperCase": [["display",2,"ability abbreviations, capitalised words"]],
+    "lib/dm/declared-again-logic.ts#re-word": [["key",1,"the server's own dice card marker ([roll:<id>]) at the head of a stored passage: a protocol token, the same in every language"]],
+    "lib/dm/declared-again-logic.ts#str-eq": [["key",2,"a message's author type (a stored enum)"]],
     "lib/dm/conversation-logic.ts#str-eq": [["key",5,"a message's author type and an attributed speaker's kind (stored enums)"]],
     "lib/srd/legality/species-variant.ts#toLowerCase": [["display",1,"a species choice's label in a sentence"]],
     "lib/srd/legality/spells.ts#str-startsWith": [["key",1,"the workshop class id's own prefix"]],

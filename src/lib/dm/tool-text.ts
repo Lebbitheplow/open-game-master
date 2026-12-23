@@ -107,7 +107,7 @@ export function withoutCardLines(text: string): string {
 // attempt]" line, a table note, the lead's direction, a settled offer), the
 // state the turn adds ("[GAME STATE UPDATE]", pinned memories), and the
 // corrections it sends ("[System] Tools are closed...", a closing "[Variety]"
-// note). Each runs to the end of its line, as the server wrote it. A
+// or "[Declared again]" note). Each runs to the end of its line, as the server wrote it. A
 // "[System]" line goes only by the openings of the server's own, so a story's
 // "[System] You have gained a level" stays. The tags are the server's words,
 // the same at every table, whatever language the narration is in.
@@ -141,6 +141,7 @@ const SERVER_TAGS = [
   "PINNED MEMORIES\\]",
   "SCENE CONTINUE - the party lead pressed Continue",
   "Variety\\]",
+  "Declared again\\]",
   // An agent program's transcript (src/lib/harness/render.ts renderTurn).
   "engine\\] ",
   `System\\] (?:${SYSTEM_OPENINGS.join("|")})`,
