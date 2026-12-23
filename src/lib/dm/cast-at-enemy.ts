@@ -8,6 +8,7 @@
 // of cast-tools.ts, which re-exports it; this module imports mutations (for
 // the slot spend) and must never be imported by it.
 
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { heldActionNamed } from "@/lib/srd/workshop-actions";
 import { heldActionNumbers } from "@/lib/srd";
 import { saveSaid } from "@/lib/roll-parts";
@@ -118,7 +119,7 @@ export function handleCastAtEnemy(
   const via = options.asReaction ? "reaction" : "enemy";
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: cast_at_enemy aims at an enemy in a fight. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter: cast_at_enemy aims at an enemy in a fight. Call start_encounter first.", rawArguments);
   }
   let args: z.infer<typeof castArgsSchema>;
   try {

@@ -8,6 +8,7 @@
 // on the other side (a creature the party dominates) is struck stat block
 // against stat block (src/lib/dm/enemy-strike.ts).
 
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { parleyHolds } from "@/lib/dm/genre-cc-a-fixer";
 import { endRageBound } from "@/lib/dm/rage-bound";
 import { paBlowResists } from "@/lib/dm/genre-b-post-apocalyptic-blows";
@@ -197,7 +198,7 @@ export function handleEnemyAttack(
   landWaits(campaign, turn, { tell: true });
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: enemy_attack works only in a fight. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter: enemy_attack works only in a fight. Call start_encounter first.", rawArguments);
   }
   // A mark that rode a rage now over goes before the odds are read
   // (rage-bound.ts: Ancestral Protectors).

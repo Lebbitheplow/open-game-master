@@ -71,6 +71,8 @@ import { landWaits } from "@/lib/dm/retort-wait";
 import { projectionDreadHeal } from "@/lib/dm/spirit-projection";
 import { partyNpcRows, settleFoeNpcs, settlePartyNpcs } from "@/lib/dm/party-npcs-fight";
 import { shiftEnemyPhase } from "@/lib/dm/enemy-phase";
+import { hostilesNotIn, outsiderRefusal } from "@/lib/dm/cast-foes";
+import { neverFoughtLine } from "@/lib/dm/cast-foes-logic";
 import { idWithBlockDropped } from "@/lib/dm/id-copy-logic";
 
 // The single server-side path for damage landing on an enemy. Used by the
@@ -108,6 +110,13 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
 // The refusal of an enemy ref resolveEnemyRef found nothing for, listing the
 // enemies still standing in the fight.
 export function unknownEnemyRef(encounterId: string, field: string, ref: string | undefined, tail = ""): ToolError {
+  // Somebody of the story who is not in the fight is told apart from a
+  // wrong id (cast-foes.ts).
+  const encounter = getEncounter(encounterId);
+  const outsider = encounter ? outsiderRefusal(encounter.campaignId, encounter, ref, tail) : null;
+  if (outsider) {
+    return outsider;
+  }
   const living = listEnemies(encounterId).filter((enemy) => enemy.status === "alive");
   return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), tail);
 }
@@ -232,8 +241,14 @@ export function finishEncounter(
   const allies = new Set(partyNpcRows(encounter, listEnemies(encounter.id)).map((row) => row.id));
   const spared = listEnemies(encounter.id).filter((enemy) => isKnockedOut(enemy) && !allies.has(enemy.id));
 
+  // Won, with somebody hostile here who was never in it: the storyteller
+  // hears it as the fight ends, not after it has brought the fallen back
+  // (issue 1567).
+  const neverFought = outcome === "victory" ? neverFoughtLine(hostilesNotIn(campaign, encounter).map((npc) => npc.name)) : "";
+
   return {
     encounterOver: true,
+    ...(neverFought ? { stillStanding: neverFought } : {}),
     ...(deathSaves.length ? { deathSaves } : {}),
     ...(stillDying.length
       ? {

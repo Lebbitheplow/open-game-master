@@ -2,6 +2,8 @@
 // spell planned by aoe-spell.ts, an enemy's breath or spell by enemy-casting.ts,
 // a trap). Split out of encounter-tools-extra.ts; never imports encounter-tools.
 
+import { outsiderRefusal } from "@/lib/dm/cast-foes";
+import { noFightRefusal } from "@/lib/dm/cast-foes-scene";
 import { sheetIntelligence, sparedByIntelligence } from "@/lib/dm/spell-spares-logic";
 import { proofUnresisted } from "@/lib/dm/genre-gh-proof";
 import { echoAreaSave } from "@/lib/dm/mt-fb-echo";
@@ -111,7 +113,7 @@ export function handleAoeDamage(
 ): ToolResult {
   const encounter = getActiveEncounter(campaign.id);
   if (!encounter) {
-    return { error: "No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.", retry: true };
+    return noFightRefusal(campaign.id, "No active encounter: aoe_damage hits creatures in a fight. Call start_encounter first.", rawArguments);
   }
   let args: z.infer<typeof aoeArgsSchema>;
   try {
@@ -345,6 +347,10 @@ export function handleAoeDamage(
     // Only ids that named nobody: refused with the creatures there are, as
     // every other id is (tool-errors.ts unknownRef).
     if (unmatched.length) {
+      const outside = unmatched.map((ref) => outsiderRefusal(campaign.id, encounter, ref)).find(Boolean);
+      if (outside) {
+        return outside;
+      }
       const living = listEnemies(encounter.id).filter((enemy) => enemy.status === "alive");
       return unknownRef("target", unmatched.join(", "), [
         ...living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })),
