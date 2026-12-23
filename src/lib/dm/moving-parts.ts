@@ -11,13 +11,13 @@ import {
 import { getActiveBoard, listEnemies, type Encounter } from "@/lib/db/encounters";
 import { insertCampaignMessage } from "@/lib/db/messages";
 import { getSheetById } from "@/lib/db/sheets";
-import { stepsToRest, type Footprint } from "@/lib/battlemap/footprint";
+import { footprintDistance, stepsToRest, type Footprint } from "@/lib/battlemap/footprint";
 import { padsOf, partsDue, tickWalk, whoCounts, type MovingPart } from "@/lib/battlemap/moving-parts";
 import { canGoOff, goesBySquare, partKnown } from "@/lib/battlemap/part-state";
 import { landsUnder, padsCovered, treads } from "@/lib/battlemap/moving-parts-plan";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { partSquares } from "@/lib/battlemap/view-parts";
-import { chebyshev, moveCost, tileIndex, type XY } from "@/lib/battlemap/types";
+import { stepCost, tileIndex, type BattleToken, type XY } from "@/lib/battlemap/types";
 import { hiddenNow } from "@/lib/dm/board-hidden";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 import { passiveScore } from "@/lib/dm/check-tools";
@@ -29,6 +29,7 @@ import { firePart, restorePart, savePart, standingOn, type Cause, type Ran } fro
 import { partySight } from "@/lib/dm/party-sight";
 import { wakeDm } from "@/lib/dm/wake";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
+import { namesPattern } from "@/lib/language/text-logic";
 
 // What sets a board's moving parts off (the parts themselves:
 // src/lib/battlemap/moving-parts.ts; what they do then: moving-parts-run.ts).
@@ -90,12 +91,16 @@ function keptNames(campaign: Campaign): string[] {
 // (board-secrets.ts). `heard`: a character set it off and saw nothing come of
 // it, and the table is told that much.
 export function tell(campaign: Campaign, lines: Line[], heard = false): Told {
-  const all = lines.filter((line) => line.text);
+  // Said once, however many squares of the same floor crack under one walk.
+  const all = lines.filter((line, index) => line.text && lines.findIndex((other) => other.text === line.text && other.open === line.open) === index);
   if (!all.length) {
     return NOTHING;
   }
   const names = [...new Set([...(running.get(campaign.id) ?? []), ...keptNames(campaign)])];
-  const seen = all.filter((line) => line.open).map((line) => names.reduce((text, name) => text.replaceAll(name, UNSEEN), line.text));
+  // Whole names only: with "Goblin 1" kept off the board, a "Goblin 12"
+  // everyone sees keeps its own.
+  const kept = names.length ? namesPattern(names, "giu") : null;
+  const seen = all.filter((line) => line.open).map((line) => (kept ? line.text.replace(kept, UNSEEN) : line.text));
   const unseen = all.filter((line) => !line.open).map((line) => line.text);
   const table = heard && unseen.length ? [...seen, "Something heavy moves, out of sight."] : seen;
   if (table.length) {
@@ -207,8 +212,9 @@ function stepped(campaign: Campaign, encounterId: string, mover: Mover, start: X
     const taken = occupiedTiles(board.map, listTokens(board.map.id), token, tokenFootprint);
     const kept = stepsToRest(board.map.width, walked.slice(0, steps), footprint, taken);
     const at = kept > 0 ? walked[kept - 1] : start;
+    const ground = (at: XY) => board.map.terrain[tileIndex(board.map.width, at.x, at.y)];
     const unwalked = forced ? [] : walked.slice(kept);
-    const saved = unwalked.reduce((sum, step) => sum + moveCost(board.map.terrain[tileIndex(board.map.width, step.x, step.y)], false), 0);
+    const saved = unwalked.reduce((sum, step, index) => sum + stepCost(ground(index ? unwalked[index - 1] : at), ground(step)), 0);
     moveToken(token.id, at.x, at.y, Math.max(0, token.movedThisRound - saved));
   };
   for (const tread of treads({ parts: board.map.movingParts, width: board.map.width, footprint, start, walked, sets, padsOf: pads })) {
@@ -316,7 +322,9 @@ function foundPart(campaign: Campaign, board: Board, part: MovingPart): Line[] {
 }
 
 const whereIs = (part: MovingPart): string => `(${padsOf(part)[0].x},${padsOf(part)[0].y})`;
-export const near = (part: MovingPart, at: XY, tiles: number) => padsOf(part).some((pad) => chebyshev(pad.x, pad.y, at.x, at.y) <= tiles);
+// From any square of whoever is asking: a rider has the mount's whole space.
+const toPad = (pad: XY, token: BattleToken) => footprintDistance(pad, 1, token, tokenFootprint(token));
+export const near = (part: MovingPart, token: BattleToken, tiles: number) => padsOf(part).some((pad) => toPad(pad, token) <= tiles);
 
 // Hidden parts turned up within thirty feet of whoever looked. `total`: a
 // Search's roll, against each part's own DC; without one a check the GM has
@@ -327,7 +335,7 @@ export function findParts(campaign: Campaign, finderIds: readonly string[], tota
     return [];
   }
   const at = finderIds.flatMap((id) => getTokenByRef(up.map.id, id) ?? []);
-  const reach = (part: MovingPart) => Math.min(...at.flatMap((token) => padsOf(part).map((pad) => chebyshev(pad.x, pad.y, token.x, token.y))));
+  const reach = (part: MovingPart) => Math.min(...at.flatMap((token) => padsOf(part).map((pad) => toPad(pad, token))));
   const hidden = up.map.movingParts.filter((part) => !partKnown(part) && !part.state.off && part.spot !== null && at.some((token) => near(part, token, SEARCH_TILES)));
   const found = total === null ? hidden.sort((a, b) => reach(a) - reach(b)).slice(0, 1) : hidden.filter((part) => total >= (part.spot ?? 0));
   if (!found.length) {

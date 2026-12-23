@@ -170,7 +170,8 @@ function fall(
   if (dice === "0") {
     return `${sheet.name} drops into the ${into} at ${where}, unhurt${pitFeet ? "" : ", and is off the board until the GM places them back"}.`;
   }
-  const rolled = sourceDamage(campaign, turn, fallSource(), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("fall_into", dice, { type: "bludgeoning", at: feet }));
+  // "fall", not "fall_into": that sentence names a trap, and here there is none.
+  const rolled = sourceDamage(campaign, turn, fallSource(), { characterId: sheet.id, targets: [sheetTarget(sheet)] }, thrownSaid("fall", dice, { type: "bludgeoning", at: feet }));
   const watch = openFall(campaign.id, sheet.id);
   applyPcDamage(campaign, turn.id, getSheetById(sheet.id) ?? sheet, { noCreature: true, amount: rolled.total, type: "bludgeoning", knocksProne: true, reason: `the ${into}` });
   watch.close(rolled.total);

@@ -695,7 +695,7 @@ export function buildPlayerMapView(
     parts: map.movingParts,
     board: { drawn: map.drawnTerrain, ground: map.terrain, width: map.width, height: map.height, doors: map.doors },
     explored,
-    mine: myToken,
+    mine: myToken ? { x: myToken.x, y: myToken.y, footprint: footprintLookup(enemiesById)(myToken) } : null,
   });
 
   const view: PlayerMapView = {

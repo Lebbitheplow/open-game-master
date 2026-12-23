@@ -82,7 +82,7 @@ export function StatblockFinder({
     [t("Movement"), sounds?.movement],
   ] as const).flatMap(([moment, id]) => {
     const cue = id && cueById(id);
-    return cue ? [`${moment} — ${t(cue.label)}`] : [];
+    return cue ? [`${moment}: ${t(cue.label)}`] : [];
   });
 
   const controls = (

@@ -234,6 +234,8 @@ export type MoveTraits =
       // extra: Mobile on a turn its holder Dashed (src/lib/srd/feat-moves.ts).
       anyGround?: boolean;
       climbs?: boolean;
+      // In the air: the ground below costs nothing extra, whatever it is.
+      flies?: boolean;
       // A centaur's Equine Build: each foot climbed costs 4 more, so a climb
       // square costs 5 (a climbing speed still makes it 1).
       hardClimb?: boolean;
@@ -271,6 +273,9 @@ export function crawlExtra(traits: MoveTraits): number {
 }
 
 export function moveCost(ch: string, traits: MoveTraits = false): number {
+  if (typeof traits === "object" && traits.flies) {
+    return 1;
+  }
   const swims = typeof traits === "boolean" ? traits : Boolean(traits.swims);
   if (ch === TERRAIN.water || ch === TERRAIN.mirrorpool) {
     return swims ? 1 : 2;
@@ -280,6 +285,16 @@ export function moveCost(ch: string, traits: MoveTraits = false): number {
   }
   const stride = typeof traits === "object" && Boolean(traits.landStride || traits.anyGround);
   return ch === TERRAIN.difficult && !stride ? 2 : 1;
+}
+
+// The same for a step whose start is known. A pit is climbed at its rim, down
+// and up alike; along its floor nobody climbs. `from` null: not known, and
+// the square stepped onto speaks for itself.
+export function stepCost(from: string | null, to: string, traits: MoveTraits = false): number {
+  if (from !== TERRAIN.pit) {
+    return moveCost(to, traits);
+  }
+  return to === TERRAIN.pit ? 1 : Math.max(moveCost(to, traits), moveCost(TERRAIN.pit, traits));
 }
 
 // A character's walking traits from their features: a swimming speed, Land's

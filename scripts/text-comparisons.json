@@ -3452,7 +3452,7 @@
     "lib/worlds/plugin-filter.ts#toUpperCase": [["display",1,"genre id title-cased"]],
     "lib/worlds/registry-thumbnails.ts#str-eq": [["key",2,"image file signatures"]],
     "lib/worlds/summary.ts#str-includes": [["key",1,"art kinds"]],
-    "lib/worlds/types.ts#[a-z]": [["key",6,"world pack id format"]],
+    "lib/worlds/types.ts#[a-z]": [["key",6,"world pack id format"],["key",2,"a sound cue's id format"]],
     "lib/worlds/types.ts#toLowerCase": [["key",1,"a registry index's tags, stored in lower case as filter keys"]],
     "proxy.ts#str-eq": [["key",1,"HTTP method"]],
     "app/characters/builder/useBuilderOptions.ts#str-list": [["key",1,"the option lists the builder asks for, by route kind"]],

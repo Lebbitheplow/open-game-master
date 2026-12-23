@@ -22,6 +22,11 @@ const { createPreparedMap } = await import("../src/lib/db/prepared-maps.ts");
 const { fireFightEvents } = await import("../src/lib/dm/fight-events.ts");
 const { pushTokenAway } = await import("../src/lib/dm/map-tools.ts");
 const { pushFoe, throwFoe } = await import("../src/lib/dm/mt-fb-spend.ts");
+const { walkCharacter } = await import("../src/lib/dm/token-rules.ts");
+const movement = await import("../src/lib/battlemap/movement.ts");
+const { setMount } = await import("../src/lib/db/mounts.ts");
+const moveRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/move/route.ts");
+const undoRoute = await import("../src/app/api/campaigns/[campaignId]/battle-map/undo/route.ts");
 const { boardAfterBreaking, workPartAsGm } = await import("../src/lib/dm/moving-parts-worked.ts");
 
 // Two rooms, a wall between them from top to bottom.
@@ -114,6 +119,29 @@ await test("A throw onto a trapdoor opens it.", async () => {
   assert.ok(thrown.fell?.length);
 });
 
+await test("A grappled creature dragged over the edge of a pit falls in, and the walk cannot be taken back.", async () => {
+  const rows = HALL.map((row, y) => (y > 0 && y < 5 ? `${row.slice(0, 5)}&${row.slice(6)}` : row));
+  const { world, hero, foe } = await fight([], { hero: { x: 7, y: 2 }, foe: { x: 6, y: 2 } }, rows);
+  getDatabase().prepare(`UPDATE encounter_enemies SET conditions_json = ?, condition_meta_json = ? WHERE id = ?`).run(JSON.stringify(["grappled"]), JSON.stringify({ grappled: { source: hero.id } }), foe.id);
+  const { setDownDragged } = await import("../src/lib/dm/drag-move.ts");
+  world.dice(4);
+  const [down] = setDownDragged(world.campaign(), boardOf(world), [{ token: tokenOf(world, foe.id), at: { x: 5, y: 2 } }], "Hero");
+  world.clearDice();
+  assert.ok(down.fell?.length, JSON.stringify(down));
+  assert.equal(lost(world, foe.id), 4);
+  assert.ok(world.enemies()[0].conditions.includes("prone"));
+});
+
+await test("A reaction's walk springs a trapdoor as any walk does.", async () => {
+  const { reactionMove } = await import("../src/lib/dm/authored-reactions-more.ts");
+  const { world, hero } = await fight([on("trapdoor", { tiles: [{ x: 4, y: 2 }], set: { leap: null, spot: null } })]);
+  const moved = reactionMove({ campaign: world.campaign(), encounter: world.encounter(), sheet: world.sheet(hero.id), args: { x: 5, y: 2 } }, "Vanish Below", "opened", "full");
+  assert.ok(!moved.error, JSON.stringify(moved));
+  assert.equal(charAt(world, 4, 2), TERRAIN.pit);
+  assert.deepEqual(spotOf(world, hero.id), { x: 4, y: 2 });
+  assert.match(moved.applied, /\(4,2\)/);
+});
+
 // ---- walks cut short ----
 
 await test("A walk cut short rests on the last square nobody else holds.", () => {
@@ -132,6 +160,79 @@ await test("Noticing a trapdoor past a friend's square does not leave two in one
   assert.equal(walked.status, 200, JSON.stringify(walked.body));
   assert.deepEqual(spotOf(world, hero.id), { x: 3, y: 1 });
   assert.deepEqual(spotOf(world, friend.id), { x: 4, y: 1 });
+});
+
+await test("The storyteller is told where a walk a trapdoor cut short really ended, a creature's and a character's.", async () => {
+  const pit = { set: { leap: null, spot: null, on: { kind: "step", who: "any", all: false } } };
+  const { world, hero, foe } = await fight([on("trapdoor", { tiles: [{ x: 5, y: 2 }], ...pit }), { ...on("trapdoor", { tiles: [{ x: 8, y: 4 }], ...pit }), id: "second", name: "Second" }]);
+  const ran = await onTurnOf(world, foe.id, () => world.invoke("move_token", { token: foe.id, x: 6, y: 4 }));
+  assert.ok(ran.ok, JSON.stringify(ran));
+  assert.deepEqual(spotOf(world, foe.id), { x: 8, y: 4 });
+  assert.equal(ran.result.at, "(8,4)");
+  // The walk a companion or a typed move makes (map-tools.ts hands it on).
+  const walked = await onTurnOf(world, hero.id, () => walkCharacter(world.campaign(), world.encounter(), boardOf(world), world.sheet(hero.id), tokenOf(world, hero.id), { x: 7, y: 2 }));
+  assert.ok(walked.ok, JSON.stringify(walked));
+  assert.deepEqual(spotOf(world, hero.id), { x: 5, y: 2 });
+  assert.deepEqual([walked.at, walked.movementSpent, walked.movementLeft], ["(5,2)", "15 ft", "15 ft"]);
+});
+
+await test("Four cracked squares of one floor are told of once, and the roll of a fall into a pit names no trap.", async () => {
+  const cracked = await scene([{ ...on("crumbling", { tiles: [{ x: 3, y: 2 }, { x: 4, y: 2 }, { x: 5, y: 2 }] }), id: "boards", name: "Rotten boards" }]);
+  await walk(cracked.world, cracked.hero, { x: 6, y: 2 });
+  assert.ok(partNow(cracked.world, "boards").state.waiting.length > 1, "the walk crossed one square only");
+  assert.equal(chat(cracked.world).split("it cracks underfoot").length, 2, chat(cracked.world));
+  const { world, hero } = await scene([{ ...on("trapdoor", { tiles: [{ x: 3, y: 2 }] }), id: "trap" }]);
+  await walk(world, hero, { x: 3, y: 2 });
+  const details = getDatabase().prepare(`SELECT detail FROM rolls WHERE campaign_id = ?`).all(world.campaignId).map((row) => row.detail);
+  assert.ok(details.some((detail) => /10 ft, 1d6 bludgeoning/.test(detail)), details.join(" | "));
+});
+
+await test("A step back is not offered onto ground that changed after the walk.", async () => {
+  const { world, hero } = await fight([], { hero: { x: 2, y: 2 } });
+  viewOf(world, hero);
+  const seat = world.sheet(hero.id).userId;
+  await onTurnOf(world, hero.id, async () => {
+    const walked = await post(world, seat, moveRoute, "battle-map/move", { x: 3, y: 2 });
+    assert.equal(walked.body.view?.undoMove?.feet, 5, JSON.stringify(walked.body).slice(0, 300));
+    maps.setBattleMapMovingParts(boardOf(world).id, [on("custom", { tiles: [{ x: 2, y: 2 }] })]);
+    assert.ok(!("error" in go(world, "custom")));
+    assert.equal(viewOf(world, hero).undoMove, undefined);
+    assert.equal((await post(world, seat, undoRoute, "battle-map/undo", {})).status, 409);
+  });
+  assert.deepEqual(spotOf(world, hero.id), { x: 3, y: 2 });
+});
+
+await test("Climbing out of a pit costs as much as climbing in, and walking along its floor does not.", () => {
+  const { findPath, reachableTiles, walkPathWithBudget } = movement;
+  const row = "..&&..";
+  const reach = (from, traits = false) => reachableTiles(row, 6, 1, new Set(), { x: from, y: 0 }, 20, 1, false, traits);
+  assert.deepEqual([reach(1).get(2), reach(1).get(3), reach(1).get(4)], [2, 3, 5]);
+  assert.deepEqual([reach(2).get(1), reach(3).get(4)], [2, 2]);
+  assert.equal(reach(1, { climbs: true }).get(4), 3);
+  // In the air there is nothing to climb, and rubble or water below is only below.
+  assert.equal(reachableTiles("..&~,.", 6, 1, new Set(), { x: 1, y: 0 }, 20, 1, true, { flies: true }).get(5), 4);
+  const path = findPath(row, 6, 1, new Set(), { x: 1, y: 0 }, { x: 4, y: 0 });
+  assert.equal(walkPathWithBudget(row, 6, path, 20, false, { x: 1, y: 0 }).spent, 5);
+  assert.equal(walkPathWithBudget(row, 6, path, 4, false, { x: 1, y: 0 }).at.x, 3);
+});
+
+await test("A creature kept off the board takes no part of another's name with it.", async () => {
+  const { world, hero, foe } = await fight([on("custom", { tiles: [{ x: 4, y: 2 }], set: { leap: null } })], { hero: { x: 4, y: 2 } });
+  const rename = (table, id, column, name) => getDatabase().prepare(`UPDATE ${table} SET ${column} = ? WHERE id = ?`).run(name, id);
+  rename("encounter_enemies", foe.id, "display_name", "Mira");
+  rename("character_sheets", hero.id, "name", "Mirabel");
+  maps.setTokenHidden(tokenOf(world, foe.id).id, true);
+  assert.ok(!("error" in go(world, "custom")));
+  assert.match(chat(world), /Mirabel/);
+});
+
+await test("A rider works a lever beside any square of the mount.", async () => {
+  const { world, hero } = await fight([{ ...on("lever", { tiles: [{ x: 8, y: 1 }], pads: [{ x: 5, y: 3 }] }), id: "gate", does: water }], { hero: { x: 3, y: 2 } });
+  setMount(world.campaignId, hero.id, { ref: "warhorse", name: "Warhorse", speed: 60, controlled: true, size: "Large" });
+  assert.equal(viewOf(world, hero).moving.parts[0].reach, true);
+  const pulled = await work(world, hero, "gate");
+  assert.equal(pulled.status, 200, JSON.stringify(pulled.body));
+  assert.equal(charAt(world, 8, 1), "~");
 });
 
 // ---- set off twice, put back ----

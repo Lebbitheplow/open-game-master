@@ -27,7 +27,7 @@ The 64 additions and the revised beast growl use edited and layered recordings. 
 | [Running paws](../public/ambience/paws_running.opus) | 1.97 | 34 | Wolf, Worg, Dire Wolf |
 | [Shallow wading](../public/ambience/shallow_wading.opus) | 2.68 | 13 | Lizardfolk, Mire Goblin, Fen Crone |
 | [Beast growl](../public/ambience/beast_growl.opus) | 2.32 | 24 | Wolf, Worg, Dire Wolf |
-| [Armoured steps](../public/ambience/armor_steps.opus) | 3.11 | 14 | Guard, Hobgoblin, Knight |
+| [Armored steps](../public/ambience/armor_steps.opus) | 3.11 | 14 | Guard, Hobgoblin, Knight |
 | [Running boots](../public/ambience/boots_running.opus) | 2.36 | 16 | Bandit, Orc, Gnoll |
 | [Walking boots](../public/ambience/boots_walking.opus) | 2.90 | 36 | Thug, Bandit Captain, Veteran |
 | [Advertising chime](../public/ambience/ad_chime.opus) | 2.30 | 1 | Siren Ad-Drone |

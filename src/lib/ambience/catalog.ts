@@ -707,8 +707,13 @@ const STINGS: AmbienceCue[] = [
   sound("sting", "crowd_cheer", "Crowd cheer", "festive", "Clear audience applause with loud cheers and whistles.", 0.65),
   sound("sting", "crowd_panic", "Crowd panic", "crowd", "Distant shrieks in a wash of raised voices.", 0.65),
   sound("sting", "human_gasp", "Human gasp", "scream", "One long, breathy gasp.", 0.65),
+];
 
-  // Creature voices, movement and encounter cues.
+// Creature voices, movement and encounter cues. Apart from the rest because
+// the GM's tool does not list them (ambience-tools.ts): a fight hands the
+// storyteller the ones its creatures call for, and sixty-four more ids in
+// every call took a 48K local model's window below what the game needs.
+const CREATURE_STINGS: AmbienceCue[] = [
   sound("sting", "arena_roar", "Arena roar", "crowd", "A stadium erupts in a single wave of cheering.", 0.49),
   sound("sting", "drone_pass", "Small drone pass", "chase", "A small quadcopter darts past with a brief rising whine.", 0.46),
   sound("sting", "heavy_drone", "Heavy drone flyby", "battle", "A deep rotor pulse swells beneath a passing jet.", 0.56),
@@ -720,7 +725,7 @@ const STINGS: AmbienceCue[] = [
   sound("sting", "rat_squeak", "Rat squeaks", "sewer", "Several sharp little squeaks in quick succession.", 0.44),
   sound("sting", "electric_arc", "Electrical arc", "thunder", "A brief electrical buzz breaks into sharp snapping sparks.", 0.5),
   sound("sting", "heavy_electric_arc", "Heavy electrical arc", "thunder", "A rising electrical buzz breaks into a thunderous crack and trailing sparks.", 0.375),
-  sound("sting", "armor_steps", "Armoured steps", "sword_clash", "Measured boots accompanied by the clink of mail and shifting plates.", 0.54),
+  sound("sting", "armor_steps", "Armored steps", "sword_clash", "Measured boots accompanied by the clink of mail and shifting plates.", 0.54),
   sound("sting", "footsteps_soft", "Quiet footsteps", "dungeon", "Three light shoe contacts with very little echo.", 0.44),
   sound("sting", "legs_skitter", "Skittering legs", "cave", "Many tiny rapid taps move past and stop.", 0.5),
   sound("sting", "shallow_wading", "Shallow wading", "splash", "Feet push through a puddle with small splashes and trailing drips.", 0.54),
@@ -775,11 +780,11 @@ const STINGS: AmbienceCue[] = [
   sound("sting", "oar_stroke", "Oar stroke", "splash", "An oar dips, pulls and clears the water.", 0.53),
 ];
 
-export const AMBIENCE_CUES: AmbienceCue[] = [...BEDS, ...MUSIC, ...STINGS];
+export const AMBIENCE_CUES: AmbienceCue[] = [...BEDS, ...MUSIC, ...STINGS, ...CREATURE_STINGS];
 
 export const BED_CUES = BEDS;
 export const MUSIC_CUES = MUSIC;
-export const STING_CUES = STINGS;
+export const STING_CUES = [...STINGS, ...CREATURE_STINGS];
 
 const BY_ID = new Map(AMBIENCE_CUES.map((cue) => [cue.id, cue]));
 
@@ -794,6 +799,12 @@ export function cuesForLayer(layer: AmbienceLayer): AmbienceCue[] {
 // Ids only, for a zod enum or a tool's `enum` list.
 export function cueIds(layer: AmbienceLayer): string[] {
   return cuesForLayer(layer).map((cue) => cue.id);
+}
+
+// The one-shots a storyteller picks from at any moment, without the creature
+// cues a fight suggests by name.
+export function sceneStingIds(): string[] {
+  return STINGS.map((cue) => cue.id);
 }
 
 // `{ value, label }` options for a console select. The empty option is the
