@@ -2946,6 +2946,8 @@ function ensureSchema(db: SqliteDatabase) {
     ["kind", `TEXT NOT NULL DEFAULT 'faction'`],
     ["ranks_json", `TEXT NOT NULL DEFAULT '[]'`],
     ["values_json", `TEXT NOT NULL DEFAULT '{}'`],
+    // The party has not heard of it yet (src/lib/dm/factions-heard.ts).
+    ["hidden", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
 

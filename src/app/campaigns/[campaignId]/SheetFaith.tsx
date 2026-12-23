@@ -19,6 +19,9 @@ type God = {
   id: string;
   name: string;
   kind?: string;
+  // The party has not heard of it yet: only whoever steers the story is sent
+  // one, and it is shown in Factions before anyone can worship it.
+  hidden?: boolean;
   ranks?: Array<{ id: string; name: string }>;
   // Everyone who names it as patron, by name; the favour is in worshippers,
   // sent for the reader's own characters alone (capabilities privateFavour).
@@ -42,7 +45,7 @@ export function SheetFaith({ sheet, mine, steersStory }: { sheet: CharacterSheet
     if (!offered || sheet.isCompanion) return;
     let cancelled = false;
     readLoad<{ factions?: God[] }>(t, fetch(`/api/campaigns/${sheet.campaignId}/factions`), t("The gods")).then((outcome) => {
-      if (!cancelled && outcome.payload) setGods((outcome.payload.factions ?? []).filter((faction) => faction.kind === "deity"));
+      if (!cancelled && outcome.payload) setGods((outcome.payload.factions ?? []).filter((faction) => faction.kind === "deity" && !faction.hidden));
     });
     return () => {
       cancelled = true;

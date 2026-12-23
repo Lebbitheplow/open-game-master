@@ -455,8 +455,8 @@ function writeBundleRows(
     for (const [index, faction] of bundle.factions.entries()) {
       const factionId = crypto.randomUUID();
       db.prepare(
-        `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO factions (id, campaign_id, name, blurb, goal, attitude_to_party, power, tags_json, portrait_path, realm_ids_json, kind, ranks_json, values_json, hidden, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         factionId,
         workshop.id,
@@ -472,6 +472,7 @@ function writeBundleRows(
         normalizeFactionKind(faction.kind),
         JSON.stringify(normalizeRanks(faction.ranks)),
         JSON.stringify(normalizeValues(faction.values)),
+        faction.hidden ? 1 : 0,
         now,
         now,
       );

@@ -180,7 +180,8 @@ function recordMove(campaign: Campaign, faction: Faction, delta: number, reason:
     category: "world",
     subject: faction.name,
     fact: `${whose} with ${faction.name} ${delta > 0 ? "rose" : "fell"}: ${reason}`,
-    knownBy,
+    // Standing with one the party has not heard of is the GM's to know.
+    knownBy: faction.hidden ? "dm" : knownBy,
     source: "manual",
   });
   publishEphemeral(campaign.id, "facts_updated", {});
@@ -308,7 +309,9 @@ export function handleFactionNote(campaign: Campaign, rawArguments: string): Too
     category: "world",
     subject: faction.name,
     fact: args.note,
-    knownBy: args.secret ? "dm" : "party",
+    // A note does not name to the party a faction the author kept from them:
+    // that is for the story to do, or for whoever steers it.
+    knownBy: args.secret || faction.hidden ? "dm" : "party",
     source: "manual",
   });
   publishEphemeral(campaign.id, "facts_updated", {});

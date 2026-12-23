@@ -1,6 +1,7 @@
 import { latestSeq } from "@/lib/db/campaigns";
 import { parseWitnesses, serializeWitnesses } from "@/lib/dm/witness-logic";
 import { getDatabase, nowIso } from "@/lib/db/core";
+import { noteFactionsHeard } from "@/lib/dm/factions-heard";
 import { realmTagFor } from "@/lib/realms/realm-here";
 import {
   classifyCandidate,
@@ -172,7 +173,16 @@ export function markNewsHeard(campaignId: string, ids: readonly string[]): strin
      WHERE campaign_id = ? AND id = ? AND news = 1 AND known_by = 'dm'`,
   );
   const now = nowIso();
-  return db.transaction(() => ids.filter((id) => hear.run(now, now, campaignId, id).changes > 0))();
+  const heard = db.transaction(() => ids.filter((id) => hear.run(now, now, campaignId, id).changes > 0))();
+  for (const id of heard) partyReads(getFactById(id));
+  return heard;
+}
+
+// What the party holds as a fact the party has read: a faction or a god it
+// names is one they have heard of (src/lib/dm/factions-heard.ts).
+function partyReads(fact: WorldFact | null): WorldFact | null {
+  if (fact && serializeKnownBy(fact.knownBy) === "party") noteFactionsHeard(fact.campaignId, `${fact.subject}\n${fact.fact}`);
+  return fact;
 }
 
 export function insertFact(input: {
@@ -221,7 +231,7 @@ export function insertFact(input: {
       now,
       now,
     );
-  return getFactById(id)!;
+  return partyReads(getFactById(id))!;
 }
 
 export function setFactPinned(factId: string, pinned: boolean): WorldFact | null {
@@ -244,7 +254,7 @@ export function setFactKnownBy(factId: string, knownBy: FactKnownBy): WorldFact 
   getDatabase()
     .prepare(`UPDATE world_facts SET known_by = ?, updated_at = ? WHERE id = ?`)
     .run(serializeKnownBy(knownBy), nowIso(), factId);
-  return getFactById(factId);
+  return partyReads(getFactById(factId));
 }
 
 export function updateFactText(
@@ -266,7 +276,7 @@ export function updateFactText(
       nowIso(),
       factId,
     );
-  return getFactById(factId);
+  return partyReads(getFactById(factId));
 }
 
 // Retires every active fact sharing the candidate's category+subject; used

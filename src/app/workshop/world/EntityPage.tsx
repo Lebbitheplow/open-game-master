@@ -5,7 +5,9 @@ import { useMemo, useState } from "react";
 import { cn } from "@/lib/cn";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { KitButton } from "@/app/campaigns/[campaignId]/PanelKit";
-import { SHELF_LABELS, type WorldLink } from "@/lib/worldforge/model";
+import { DEED_WORDS } from "@/lib/dm/faction-ranks-logic";
+import type { DeedKind } from "@/lib/dm/companion-values-logic";
+import { SHELF_LABELS, isLoreDeity, type WorldLink } from "@/lib/worldforge/model";
 import { mentionSegments } from "@/lib/worldforge/text";
 import { accountOf, olderText } from "@/lib/worldforge/account";
 import { absoluteYear, fieldLines, formatLifespan, formatYear, lifespan, lifespanIssue, sortEvents } from "@/lib/worldforge/time";
@@ -14,6 +16,7 @@ import { entryLinks } from "@/lib/worldforge/web";
 import type { WorldEntity } from "@/lib/db/world-forge";
 import type { WorldApi, WorldState } from "./useWorld";
 import { ImportKept } from "./ImportKept";
+import { GodFromLore } from "./GodFromLore";
 import { EntityEditor } from "./EntityEditor";
 import { BoundRecords } from "./BoundRecords";
 import { PlaceBattleMaps, type OpenPrep } from "./PlaceBattleMaps";
@@ -62,19 +65,24 @@ const TABLE_WORDS: Record<string, string> = {
   // keeps: both are edited in Factions.
   god: "A god",
   ranks: "Ranks",
+  honours: "Holds dear",
+  abhors: "Abhors",
   // A place the GM keeps off the players' map until they reach it.
   hidden: "Hidden until reached",
+  // A faction or a god no player reads of yet, marked in Factions.
+  unheard: "The party has not heard of it",
   category: "Lore shelf",
   visibility: "Read by",
   pinned: "Pinned: included in every GM turn",
 };
 
 // Facts whose label says it all: "A god", not "A god yes".
-const LABEL_ALONE = new Set(["god", "hidden"]);
+const LABEL_ALONE = new Set(["god", "hidden", "unheard"]);
 
 function tableValue(key: string, value: string | number | boolean, t: (k: string) => string): string {
   if (typeof value === "boolean") return value ? (LABEL_ALONE.has(key) ? " " : t("yes")) : "";
   if (key === "visibility") return value === "dm" ? t("the GM only") : t("the party");
+  if (key === "honours" || key === "abhors") return String(value).split(", ").map((deed) => t(DEED_WORDS[deed as DeedKind] ?? deed)).join(", ");
   return String(value);
 }
 
@@ -139,6 +147,7 @@ export function EntityPage({
   // A place says which realm it lies in and offers to move it (issue 1536),
   // only where there is a second realm, and only on a host that says which
   // realm a place is in.
+  const offersGod = hostOffers(useCapabilities(), "godFromLore");
   const offersPlaceMove = hostOffers(useCapabilities(), "placeRealmMove");
   const [movingRealm, setMovingRealm] = useState(false);
   const realms = useMemo<RealmEntry[]>(
@@ -178,7 +187,8 @@ export function EntityPage({
   const older = olderText(entity);
   const folders = folderPath(doc.folders, entity.entry.folderId);
   const home = SHELF_SYSTEMS[entity.shelf];
-  const facts = Object.entries(entity.table).filter(([, value]) => tableValue("", value, t) !== "");
+  // Its type already says it is a god.
+  const facts = Object.entries(entity.table).filter(([key, value]) => tableValue("", value, t) !== "" && !(key === "god" && type.god));
 
   async function saveLinks(links: WorldLink[]) {
     await api.patch({ links });
@@ -372,6 +382,17 @@ export function EntityPage({
         </div>
       ) : null}
 
+      {offersGod && isLoreDeity(type) ? (
+        <GodFromLore
+          key={entity.ref}
+          campaignId={campaignId}
+          entity={entity}
+          onMade={(ref) => {
+            api.refresh();
+            onFocus(ref);
+          }}
+        />
+      ) : null}
       {placeRealm !== null ? (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-sm" data-testid="world-place-realm">
           <span className="text-stone-500">{t("Realm", { context: "workshop.world.place.realm" })}</span>

@@ -729,6 +729,15 @@ export const SERVER_FEATURES = {
   // An older host shows them to the whole table, so the line that says only
   // you see this stays off there.
   privateFavour: true,
+  // A faction or god the party has not heard of yet (src/lib/dm/
+  // factions-heard.ts): `hidden` on the faction routes. An older host drops
+  // the field and shows every row to every player, so the mark is not
+  // offered there.
+  hiddenFactions: true,
+  // A lore entry about a god made the god itself (world/entities/[ref]/god,
+  // src/lib/db/lore-god.ts). An older host has no such route, so the button
+  // is not shown there.
+  godFromLore: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

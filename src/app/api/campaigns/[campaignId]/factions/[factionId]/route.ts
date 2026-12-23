@@ -2,7 +2,8 @@ import { isErrorResponse, requireStoryAuthority } from "@/lib/campaign-api";
 import { deleteFaction, getFaction, updateFaction } from "@/lib/db/factions";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { normalizeFactionAttitude } from "@/lib/dm/faction-logic";
-import { reconcileRankEffects, setStanding } from "@/lib/dm/faction-ranks";
+import { reconcileRankEffects, setStanding, worshippersOf } from "@/lib/dm/faction-ranks";
+import { factionsShown } from "@/lib/dm/factions-heard";
 import { publishEphemeral } from "@/lib/events";
 import { factionBodySchema } from "@/lib/schemas/faction";
 import { isUploadedImagePath } from "@/lib/uploads";
@@ -60,6 +61,13 @@ export async function PATCH(
   if (typeof raw.standing === "number" && kind === "deity" && (!worshipper || worshipper.campaignId !== campaignId)) {
     return Response.json({ error: "A god's favour belongs to one character: say whose." }, { status: 400 });
   }
+  // A god someone at the table worships is one the table has heard of.
+  if (raw.hidden && !found.faction.hidden) {
+    const faithful = worshippersOf(campaignId, factionId);
+    if (faithful.length) {
+      return Response.json({ error: `${faithful.map((sheet) => sheet.name).join(", ")} worships ${found.faction.name}, so the party has heard of it. Change their patron first.` }, { status: 409 });
+    }
+  }
   const updated = updateFaction(factionId, {
     ...(typeof raw.name === "string" && raw.name.trim() ? { name: raw.name } : {}),
     ...(typeof raw.blurb === "string" ? { blurb: raw.blurb } : {}),
@@ -71,7 +79,11 @@ export async function PATCH(
     ...(raw.kind ? { kind: raw.kind } : {}),
     ...(raw.ranks ? { ranks: raw.ranks } : {}),
     ...(raw.values ? { values: raw.values } : {}),
+    ...(raw.hidden !== undefined ? { hidden: raw.hidden } : {}),
   });
+  if (updated && found.faction.hidden && !updated.hidden && found.campaign.kind !== "workshop") {
+    factionsShown(campaignId, [updated]);
+  }
   // The DM may set standing directly; the tools move it a step at a time.
   // Either way a rank reached or lost settles the same way.
   if (typeof raw.standing === "number" && updated) {

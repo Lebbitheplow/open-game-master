@@ -26,6 +26,7 @@ import { closeStreamsForCampaign } from "@/lib/live-streams";
 import { dropDmQueue } from "@/lib/dm/queue";
 import { forgetDiceTable } from "@/lib/db/dice-scripts";
 import { publicParty, type PartyState } from "@/lib/dm/party-logic";
+import { hiddenFactionIds } from "@/lib/db/factions";
 import { partyFromJson } from "@/lib/db/party";
 import { activeCoauthorIds } from "@/lib/db/workshop-coauthors";
 import type { CustomThemeLook } from "@/lib/custom-themes/look";
@@ -1202,7 +1203,7 @@ export function publicCampaign(campaign: Campaign): Omit<Campaign, "dmOutline" |
   rest.questLog = questLogLines(listQuests(campaign.id));
   // The party carries every character's favour with every god: one player's
   // own business, sent to them by the factions route and to nobody else.
-  rest.party = publicParty(campaign.party);
+  rest.party = publicParty(campaign.party, Object.keys(campaign.party.reputation).length ? hiddenFactionIds(campaign.id) : new Set());
   return rest as Omit<Campaign, "dmOutline" | "storyArc">;
 }
 

@@ -5,6 +5,8 @@ import { EmptyState } from "@/components/EmptyState";
 import { Pencil, Plus, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import { InfoButton } from "@/components/ui/InfoDialog";
+import { Switch } from "@/components/ui/Switch";
 import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { ContextMenu, type ContextMenuItem } from "@/components/ui/ContextMenu";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -33,6 +35,7 @@ function draftOf(faction: FactionView): Draft {
     kind: faction.kind ?? "faction",
     ranks: (faction.ranks ?? []).map((rank) => ({ ...rank, hook: rank.hook ?? "" })),
     values: faction.values ?? { honours: [], abhors: [] },
+    hidden: faction.hidden === true,
   };
 }
 import { findLostCreate, readLoad, readWrite, useLoadStatus } from "@/lib/load-state";
@@ -70,11 +73,14 @@ export type FactionView = {
   // Who names this god as patron, by name (capabilities privateFavour).
   faithful?: Array<{ id: string; name: string }>;
   values?: FactionValues;
+  // The party has not heard of it yet (capabilities hiddenFactions): sent to
+  // whoever steers the story alone.
+  hidden?: boolean;
 };
 
-type Draft = { name: string; blurb: string; goal: string; attitude: FactionAttitude; power: number; tags: string; portraitPath: string; kind: FactionKind; ranks: FactionRank[]; values: FactionValues };
+type Draft = { name: string; blurb: string; goal: string; attitude: FactionAttitude; power: number; tags: string; portraitPath: string; kind: FactionKind; ranks: FactionRank[]; values: FactionValues; hidden: boolean };
 
-const blank = (): Draft => ({ name: "", blurb: "", goal: "", attitude: "neutral", power: 1, tags: "", portraitPath: "", kind: "faction", ranks: [], values: { honours: [], abhors: [] } });
+const blank = (): Draft => ({ name: "", blurb: "", goal: "", attitude: "neutral", power: 1, tags: "", portraitPath: "", kind: "faction", ranks: [], values: { honours: [], abhors: [] }, hidden: false });
 
 // The attitude ladder has five painted faces; anything a pack adds beyond
 // them reads as neutral rather than as a broken image.
@@ -109,6 +115,7 @@ export function FactionsPanel({
   const ranksOffered = hostOffers(useCapabilities(), "factionRanks");
   const favourPrivate = hostOffers(useCapabilities(), "privateFavour");
   const creditOffered = hostOffers(useCapabilities(), "placeCredit");
+  const hidingOffered = hostOffers(useCapabilities(), "hiddenFactions");
   // Asked only as a faction's power is spent to nothing: who brought it down.
   const [fellBy, setFellBy] = useState<"world" | "party">("world");
   const [factions, setFactions] = useState<FactionView[] | null>(null);
@@ -178,7 +185,7 @@ export function FactionsPanel({
     setBusy(true);
     setError("");
     try {
-      const { kind, ranks, values, ...rest } = draft;
+      const { kind, ranks, values, hidden, ...rest } = draft;
       const creating = editing === "new";
       // An older host stores no ranks; a rank left unnamed is not kept.
       const body = {
@@ -187,6 +194,7 @@ export function FactionsPanel({
         ...(ranksOffered ? { kind, ranks: ranks.filter((rank) => rank.name.trim()).map((rank) => ({ ...rank, blessing: rank.blessing?.name.trim() ? rank.blessing : null })), values } : {}),
         ...(creating ? {} : shared.baseFields(over)),
         ...(falls ? { fellBy: { kind: fellBy } } : {}),
+        ...(hidingOffered && hidden !== (openFaction?.hidden === true) ? { hidden } : {}),
       };
       const request = fetch(creating ? `/api/campaigns/${campaignId}/factions` : `/api/campaigns/${campaignId}/factions/${editing}`, {
         method: creating ? "POST" : "PATCH",
@@ -246,6 +254,20 @@ export function FactionsPanel({
         body: JSON.stringify({ standing, ...(characterId ? { characterId } : {}) }),
       }),
       t("The standing could not be changed."),
+    );
+    setError(sent.error ?? "");
+    setReload((current) => current + 1);
+  }
+
+  async function setHidden(faction: FactionView, hidden: boolean) {
+    setError("");
+    const sent = await readWrite(t,
+      fetch(`/api/campaigns/${campaignId}/factions/${faction.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ hidden }),
+      }),
+      t("That faction could not be saved."),
     );
     setError(sent.error ?? "");
     setReload((current) => current + 1);
@@ -344,6 +366,16 @@ export function FactionsPanel({
             </div>
           ) : null}
           <input value={draft.tags} onChange={(event) => setDraft({ ...draft, tags: event.target.value })} placeholder={t("Tags, comma separated")} aria-label={t("Tags, comma separated")} className={panelField} />
+          {hidingOffered ? (
+            <span className="flex min-h-10 items-center gap-1.5 text-xs" data-testid="faction-hidden">
+              <Switch on={draft.hidden} onChange={(hidden) => setDraft({ ...draft, hidden })} label={t("The party has not heard of it yet")} />
+              <span className="text-stone-300">{t("The party has not heard of it yet")}</span>
+              <InfoButton
+                label={t("The party has not heard of it yet")}
+                text={t("The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.")}
+              />
+            </span>
+          ) : null}
           <LoreImageField imagePath={draft.portraitPath} onChange={(portraitPath) => setDraft({ ...draft, portraitPath })} />
           {ranksOffered ? (
             <>
@@ -385,6 +417,7 @@ export function FactionsPanel({
           const items: ContextMenuItem[] = steersStory
             ? [
                 { id: "edit", label: t("Edit"), glyph: "ui-edit", onSelect: () => startEdit(faction) },
+                ...(hidingOffered ? [{ id: "hidden", label: faction.hidden ? t("Show it to the party") : t("Keep it from the party"), glyph: faction.hidden ? "sense-truesight" : "quest-hidden", onSelect: () => void setHidden(faction, !faction.hidden) }] : []),
                 ...(showsStanding && faction.kind !== "deity" ? Array.from({ length: REPUTATION_MAX - REPUTATION_MIN + 1 }, (_, index) => REPUTATION_MIN + index) : []).map((step, index) => ({
                   id: `standing-${step}`,
                   label: t("Standing {step}: {word}", { step: `${step > 0 ? "+" : ""}${step}`, word: reputationLabel(t, step) }),
@@ -412,6 +445,7 @@ export function FactionsPanel({
                     <span className="min-w-0 truncate">{faction.name}</span>
                     {faction.kind === "deity" ? <GlyphChip glyph="cue-heal">{t("God")}</GlyphChip> : null}
                     <GlyphChip glyph={attitudeGlyph(faction.attitude)} className="capitalize">{attitudeLabel(t, faction.attitude)}</GlyphChip>
+                    {faction.hidden ? <GlyphChip glyph="quest-hidden" className="live-in">{t("The party has not heard of it")}</GlyphChip> : null}
                     {faction.power !== undefined ? <span className="text-[11px] font-normal text-violet-300">power {faction.power}</span> : null}
                   </p>
                   {faction.blurb ? <p className="reveal text-xs leading-5 text-stone-400">{faction.blurb}</p> : null}

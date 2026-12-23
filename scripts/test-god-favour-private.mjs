@@ -9,12 +9,10 @@
 // it in Factions and in the private note, and a character's private facts stay
 // their player's, whoever asks.
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { pathToFileURL } from "node:url";
 import "./lib/enforce-campaign.mjs";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
+import { read, routes } from "./lib/table-reader.mjs";
 
 const { test, finish } = suite("test-god-favour-private");
 
@@ -56,32 +54,6 @@ const leakIn = (value) => {
   return at < 0 ? null : text.slice(Math.max(0, at - 120), at + 160);
 };
 const clean = (value, what) => assert.equal(leakIn(value), null, `${what} gives a god's favour away`);
-
-// Everything a table can be read by: the campaign's own GET routes that need
-// no more than the campaign's id, found on disk so a new one is read too.
-const base = path.join(import.meta.dirname, "..", "src", "app", "api", "campaigns", "[campaignId]");
-const routes = fs
-  .readdirSync(base, { recursive: true })
-  .map(String)
-  .filter((file) => path.basename(file) === "route.ts" && !file.includes("["))
-  .filter((file) => /export async function GET\b/.test(fs.readFileSync(path.join(base, file), "utf8")))
-  .map((file) => path.dirname(file).split(path.sep).join("/"))
-  // The stream never ends; it is read below, live and replayed.
-  .filter((route) => route !== "events")
-  .sort();
-const handlers = new Map();
-for (const route of routes) {
-  handlers.set(route, (await import(pathToFileURL(path.join(base, route, "route.ts")).href)).GET);
-}
-
-async function read(world, userId, route, query = "") {
-  globalThis.__odmTestToken = mintSession(userId).token;
-  const url = `http://localhost/api/campaigns/${world.campaignId}${route === "." ? "" : `/${route}`}${query}`;
-  const request = new Request(url, { headers: { authorization: `Bearer ${globalThis.__odmTestToken}` } });
-  Object.defineProperty(request, "nextUrl", { value: new URL(url) });
-  const response = await handlers.get(route)(request, { params: Promise.resolve({ campaignId: world.campaignId }) });
-  return { status: response.status, text: await response.text() };
-}
 
 const QUERIES = { facts: ["", "?secrets=1"], export: ["", "?format=md", "?format=md&copy=gm"], timeline: ["", "?secrets=1"], factions: [""], codex: [""] };
 

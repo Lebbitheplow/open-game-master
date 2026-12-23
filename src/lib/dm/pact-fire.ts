@@ -154,7 +154,7 @@ export function firePact(campaign: Campaign, turnId: string, stale: Pact, where:
   // Then the plan itself: a strike in a fight at a Turn table turns its
   // members on the party where they stand; anything else leaves.
   const striking = pact.plan === "strike" && where === "fight" && setting === "turn" && Boolean(getActiveEncounter(campaign.id));
-  const reportTo = pact.plan === "sabotage" && pact.tactic === "denounce" && reason === "plan" ? ([...listFactions(campaign.id)].sort((a, b) => b.power - a.power)[0] ?? null) : null;
+  const reportTo = pact.plan === "sabotage" && pact.tactic === "denounce" && reason === "plan" ? (listFactions(campaign.id).filter((faction) => !faction.hidden).sort((a, b) => b.power - a.power)[0] ?? null) : null;
   for (const sheet of companions) {
     if (striking) {
       const moved = moveToSide(live, sheet.id, "foe", { reason: "The pact strikes.", quiet: true });

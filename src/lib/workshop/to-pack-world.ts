@@ -43,7 +43,7 @@ export function readBundleWorld(bundle: WorkshopBundle): BundleWorld {
   const rows: Record<Shelf, WorldRow[]> = {
     npc: bundle.npcs.map((npc, index) => row("npc", index, npc.name, npc.trait)),
     location: bundle.locations.map((place, index) => row("location", index, place.name, place.layoutDescription)),
-    faction: bundle.factions.map((faction, index) => row("faction", index, faction.name, faction.blurb)),
+    faction: bundle.factions.map((faction, index) => row("faction", index, faction.name, faction.blurb, faction.hidden)),
     lore: bundle.lore.map((lore, index) => row("lore", index, lore.title, lore.body, lore.visibility === "dm")),
   };
   const byRef = new Map(Object.values(rows).flat().map((entry) => [entry.ref, entry]));

@@ -49,10 +49,12 @@ function settle(campaign: Campaign, stakes: readonly Stake[], cause: PlaceCause,
       category: "world",
       subject: faction.name,
       fact: `The party's standing with ${faction.name} ${stake.delta > 0 ? "rose" : "fell"}: ${who} ${stake.why}.`,
-      knownBy: "party",
+      knownBy: faction.hidden ? "dm" : "party",
       source: "simulation",
     });
     notes.push(`The party's standing with ${faction.name} moves to ${signed(moved.after)} (${reputationWord(moved.after)}): ${who} ${stake.why}. By the server: do not also call adjust_reputation for it.`, ...moved.notes);
+    // The word that spreads does not name one the party has not heard of.
+    if (faction.hidden) continue;
     const word = reputationWord(moved.after);
     said.push(`${word} ${word === "unknown" ? "to" : "by"} ${faction.name}`);
   }

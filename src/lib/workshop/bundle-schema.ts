@@ -185,6 +185,9 @@ const factionSchema = z.object({
   kind: z.enum(["faction", "deity"]).default("faction"),
   ranks: z.array(z.unknown()).max(16).default([]),
   values: z.unknown().optional(),
+  // The party has not heard of it yet. Absent in earlier bundles, whose
+  // factions were all known.
+  hidden: z.boolean().default(false),
 });
 
 const encounterSchema = z.object({
