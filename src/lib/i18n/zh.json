@@ -4585,7 +4585,7 @@
     "Initiative": "先攻",
     "Passive perception": "被动察觉",
     "Proficiency": "熟练",
-    "{gold} gp": "{gold} gp",
+    "{gold} gp": "{gold} 金币",
     "Hit dice": "生命骰",
     "Their walking speed.": "他们的步行速度。",
     "Past their carrying capacity of {capacity} lb: they can only drag this load, at a speed of 5 feet, and nothing more can be given to them.": "已超过他们 {capacity} 磅的负重上限：他们只能拖着这些负载，速度为 5 尺，并且不能再给他们任何东西。",
@@ -6923,7 +6923,7 @@
     "The test request failed without an answer.": "测试请求失败，没有收到回应。",
     "Tried {endpoint}": "已尝试 {endpoint}",
     "Dictation (speech to text)": "听写（语音转文字）",
-    "Whisper STT URL": "Whisper STT URL",
+    "Whisper STT URL": "Whisper 语音识别 URL",
     "Type off when this server has no Whisper service.": "如果此服务器没有 Whisper 服务，请输入 off。",
     "What push-to-talk and the voice-chat transcript ask the Whisper service for.": "按键说话和语音聊天转录向 Whisper 服务请求的模型。",
     "OpenAI transcription (paid, when nothing free listens)": "OpenAI 转录（付费，在没有免费方案可用时）",
@@ -12331,177 +12331,177 @@
     "Pick from the {background}'s suggestions or write your own.": "你可以从「{background}」背景的建议中选择，也可以自己写。",
     "Pick from the suggestions or write your own.": "你可以选用建议，也可以自己写。",
     "Leave any of them blank. The party can read these, and you can change them later from your character sheet.": "任意一项均可留空。队伍成员可以查看这些内容，之后你也可以在角色卡上修改。",
-    "Invalid test request.": "Invalid test request.",
-    "Narration is switched off, so there is nothing to test.": "Narration is switched off, so there is nothing to test.",
-    "This server did not list any voices. Type a default voice it knows, then test again.": "This server did not list any voices. Type a default voice it knows, then test again.",
-    "Invalid upload.": "Invalid upload.",
-    "PDF is empty or larger than 25MB.": "PDF is empty or larger than 25MB.",
-    "That is not a PDF.": "That is not a PDF.",
-    "That PDF is password protected.": "That PDF is password protected.",
-    "Image is empty or larger than 8MB.": "Image is empty or larger than 8MB.",
-    "That picture is too large. Keep it under 64 megapixels (8,000 by 8,000).": "That picture is too large. Keep it under 64 megapixels (8,000 by 8,000).",
-    "More: limits, follow-ups and immunity": "More: limits, follow-ups and immunity",
-    "Limit": "Limit",
-    "How often it can be used": "How often it can be used",
-    "No limit": "No limit",
-    "Once a turn": "Once a turn",
-    "Once a round": "Once a round",
-    "Shares its uses with": "Shares its uses with",
-    "An ability whose recharge or uses this one shares": "An ability whose recharge or uses this one shares",
-    "A second save of": "A second save of",
-    "The ability this save comes with, on the same use": "The ability this save comes with, on the same use",
-    "Immune after a success": "Immune after a success",
-    "How long a creature that saves is immune": "How long a creature that saves is immune",
-    "Fails by": "Fails by",
-    "A save failed by this much or more lays a worse condition": "A save failed by this much or more lays a worse condition",
-    "Then also": "Then also",
-    "The condition a save failed by that much lays": "The condition a save failed by that much lays",
-    "Also lays": "Also lays",
-    "Damage ends it": "Damage ends it",
-    "The condition ends when the target takes damage": "The condition ends when the target takes damage",
-    "It uses this as its bonus action, beside its action": "It uses this as its bonus action, beside its action",
-    "Regenerates only while it has half its hit points or fewer": "Regenerates only while it has half its hit points or fewer",
-    "Only while it has half its hit points or fewer": "Only while it has half its hit points or fewer",
-    "A number of rounds": "A number of rounds",
-    "Until the start of its next turn": "Until the start of its next turn",
-    "Until the end of its next turn": "Until the end of its next turn",
-    "Until the start of the target's next turn": "Until the start of the target's next turn",
-    "Until the end of the target's next turn": "Until the end of the target's next turn",
-    "Until the target finishes a long rest": "Until the target finishes a long rest",
-    "Lasts": "Lasts",
-    "How long the condition lasts": "How long the condition lasts",
-    "Event {event}: nothing in this world is called \"{name}\", so nobody arrives.": "Event {event}: nothing in this world is called \"{name}\", so nobody arrives.",
-    "Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.": "Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.",
-    "Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.": "Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.",
-    "Always on": "Always on",
-    "none: words for the GM": "none: words for the GM",
-    "The engine applies these while the character has this feature, from the level it is gained. No attunement.": "The engine applies these while the character has this feature, from the level it is gained. No attunement.",
-    "A short or long rest": "A short or long rest",
-    "A long rest": "A long rest",
-    "An action": "An action",
-    "A bonus action": "A bonus action",
-    "A reaction": "A reaction",
-    "No action": "No action",
-    "The GM reads its words": "The GM reads its words",
-    "Heals its user": "Heals its user",
-    "Heals a creature it touches": "Heals a creature it touches",
-    "Damage, a save for half": "Damage, a save for half",
-    "A condition on a failed save": "A condition on a failed save",
-    "{count} a {rest} rest": "{count} a {rest} rest",
-    "Limited use": "Limited use",
-    "Has limited uses": "Has limited uses",
-    "A card in a fight, its uses counted and given back on a rest.": "A card in a fight, its uses counted and given back on a rest.",
-    "Comes back after": "Comes back after",
-    "Takes": "Takes",
-    "Effect when used": "Effect when used",
-    "Counted and dealt as a card; the GM resolves it from the feature's words.": "Counted and dealt as a card; the GM resolves it from the feature's words.",
-    "Die": "Die",
-    "For a minute.": "For a minute.",
-    "For the GM's narration: the GM springs it when this happens.": "For the GM's narration: the GM springs it when this happens.",
-    "A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.": "A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.",
-    "A note for the GM, who asks for the check: the table rolls no disarm by itself.": "A note for the GM, who asks for the check: the table rolls no disarm by itself.",
-    "Damage nobody saves against holds four kinds: remove one before taking the save away.": "Damage nobody saves against holds four kinds: remove one before taking the save away.",
-    "Everyone it catches already has four conditions: remove one before taking the save away.": "Everyone it catches already has four conditions: remove one before taking the save away.",
-    "What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.": "What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.",
-    "10 rounds a minute; empty until they break free.": "10 rounds a minute; empty until they break free.",
-    "10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.": "10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.",
-    "A note for the GM: no shop stocks it and nothing charges it.": "A note for the GM: no shop stocks it and nothing charges it.",
-    "Shots past the range and up to this are at disadvantage. Empty: twice the range.": "Shots past the range and up to this are at disadvantage. Empty: twice the range.",
-    "Save on a hit, or a condition": "Save on a hit, or a condition",
-    "Remove this save": "Remove this save",
-    "Save on a hit": "Save on a hit",
-    "DC {dc} or {condition}": "DC {dc} or {condition}",
-    "Used up when cast": "Used up when cast",
-    "Cast as a bonus action": "Cast as a bonus action",
-    "These take effect only when the item requires attunement: tick \"Requires attunement\" above.": "These take effect only when the item requires attunement: tick \"Requires attunement\" above.",
-    "Heals when used": "Heals when used",
-    "A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.": "A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.",
-    "The spell it holds": "The spell it holds",
-    "Find the spell the scroll holds": "Find the spell the scroll holds",
-    "Pick the spell it holds...": "Pick the spell it holds...",
-    "Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.": "Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.",
-    "Find the published item it runs as": "Find the published item it runs as",
-    "Pick a published item...": "Pick a published item...",
-    "The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.": "The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.",
-    "{count} weapons of the player's choice, from {list}": "{count} weapons of the player's choice, from {list}",
-    "{count} skills or tools of the player's choice": "{count} skills or tools of the player's choice",
-    "Expertise in {count} of its skills, the player's choice": "Expertise in {count} of its skills, the player's choice",
-    "A living origin: the player picks the people it was in life": "A living origin: the player picks the people it was in life",
-    "Also asks the player, from the species it was copied from": "Also asks the player, from the species it was copied from",
-    "flies": "flies",
-    "swims": "swims",
-    "climbs": "climbs",
-    "Moves at the table: walks, and {list}.": "Moves at the table: walks, and {list}.",
-    "Only walks at the table.": "Only walks at the table.",
-    "Add a speed": "Add a speed",
-    "Flying": "Flying",
-    "Swimming": "Swimming",
-    "Climbing": "Climbing",
-    "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.": "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.",
-    "Area shape": "Area shape",
-    "from the description": "from the description",
+    "Invalid test request.": "测试请求无效。",
+    "Narration is switched off, so there is nothing to test.": "旁白已关闭，因此没有可测试的内容。",
+    "This server did not list any voices. Type a default voice it knows, then test again.": "此服务器没有列出任何声音。请输入一个它认识的默认声音，然后重新测试。",
+    "Invalid upload.": "上传内容无效。",
+    "PDF is empty or larger than 25MB.": "PDF 为空或超过 25 MB。",
+    "That is not a PDF.": "这不是 PDF 文件。",
+    "That PDF is password protected.": "该 PDF 受密码保护。",
+    "Image is empty or larger than 8MB.": "图片为空或超过 8 MB。",
+    "That picture is too large. Keep it under 64 megapixels (8,000 by 8,000).": "图片过大。请控制在 6400 万像素以内（8000 × 8000）。",
+    "More: limits, follow-ups and immunity": "更多：限制、后续效果与免疫",
+    "Limit": "限制",
+    "How often it can be used": "可以使用的频率",
+    "No limit": "无限制",
+    "Once a turn": "每回合一次",
+    "Once a round": "每轮一次",
+    "Shares its uses with": "与以下能力共用次数",
+    "An ability whose recharge or uses this one shares": "此能力共用其充能或次数的能力",
+    "A second save of": "第二次豁免，属于",
+    "The ability this save comes with, on the same use": "此豁免所附属的能力，在同一次使用中生效",
+    "Immune after a success": "成功后免疫",
+    "How long a creature that saves is immune": "豁免成功的生物免疫多久",
+    "Fails by": "失败差值",
+    "A save failed by this much or more lays a worse condition": "豁免失败的差值达到或超过此数时，施加更严重的状态",
+    "Then also": "则额外施加",
+    "The condition a save failed by that much lays": "豁免失败达到该差值时施加的状态",
+    "Also lays": "同时施加",
+    "Damage ends it": "受到伤害即结束",
+    "The condition ends when the target takes damage": "目标受到伤害时，该状态结束",
+    "It uses this as its bonus action, beside its action": "它以附赠动作使用此能力，与其动作并行",
+    "Regenerates only while it has half its hit points or fewer": "仅在生命值不高于一半时再生",
+    "Only while it has half its hit points or fewer": "仅在生命值不高于一半时",
+    "A number of rounds": "若干轮",
+    "Until the start of its next turn": "直到其下个回合开始",
+    "Until the end of its next turn": "直到其下个回合结束",
+    "Until the start of the target's next turn": "直到目标的下个回合开始",
+    "Until the end of the target's next turn": "直到目标的下个回合结束",
+    "Until the target finishes a long rest": "直到目标完成一次长休",
+    "Lasts": "持续",
+    "How long the condition lasts": "该状态持续多久",
+    "Event {event}: nothing in this world is called \"{name}\", so nobody arrives.": "事件 {event}：这个世界里没有名为“{name}”的内容，因此无人到来。",
+    "Event {event}: with everyone still standing that is {count} creatures, and a fight takes 8; nobody arrives.": "事件 {event}：加上所有仍站着的生物共 {count} 个，而一场战斗最多容纳 8 个；无人到来。",
+    "Event {event}: with everyone still standing that is {xp} XP against a {ceiling} ceiling; nobody arrives.": "事件 {event}：加上所有仍站着的生物共 {xp} XP，超出 {ceiling} 的上限；无人到来。",
+    "Always on": "始终生效",
+    "none: words for the GM": "无：供 GM 参考的文字",
+    "The engine applies these while the character has this feature, from the level it is gained. No attunement.": "从获得该特性的等级起，只要角色拥有此特性，引擎就会应用这些效果。无需同调。",
+    "A short or long rest": "一次短休或长休",
+    "A long rest": "一次长休",
+    "An action": "一个动作",
+    "A bonus action": "一个附赠动作",
+    "A reaction": "一个反应",
+    "No action": "无需动作",
+    "The GM reads its words": "由 GM 阅读其文字",
+    "Heals its user": "治疗使用者",
+    "Heals a creature it touches": "治疗其触碰的一个生物",
+    "Damage, a save for half": "伤害，豁免成功则减半",
+    "A condition on a failed save": "豁免失败时施加状态",
+    "{count} a {rest} rest": "每次{rest} {count} 次",
+    "Limited use": "有限次数",
+    "Has limited uses": "使用次数有限",
+    "A card in a fight, its uses counted and given back on a rest.": "战斗中的一张卡牌，记录使用次数，并在休息时恢复。",
+    "Comes back after": "恢复时机",
+    "Takes": "耗用",
+    "Effect when used": "使用时的效果",
+    "Counted and dealt as a card; the GM resolves it from the feature's words.": "记录次数并作为卡牌发出；由 GM 根据特性的文字裁定。",
+    "Die": "骰子",
+    "For a minute.": "持续一分钟。",
+    "For the GM's narration: the GM springs it when this happens.": "供 GM 叙述：发生此情况时由 GM 触发。",
+    "A note for the GM: the table finds a trap by Perception or Investigation only, so an Arcana check is the GM's to call.": "给 GM 的说明：跑团桌只会以察觉或调查发现陷阱，因此奥秘检定由 GM 决定。",
+    "A note for the GM, who asks for the check: the table rolls no disarm by itself.": "给要求检定的 GM 的说明：跑团桌不会自行进行解除陷阱的检定。",
+    "Damage nobody saves against holds four kinds: remove one before taking the save away.": "无豁免的伤害最多容纳四种：请先移除一种，再取消豁免。",
+    "Everyone it catches already has four conditions: remove one before taking the save away.": "它影响的所有生物已有四种状态：请先移除一种，再取消豁免。",
+    "What a creature it holds rolls to break free on its turn; a falling net is DC 10 STR.": "被束缚的生物在其回合为挣脱而进行的检定；落网为 DC 10 力量。",
+    "10 rounds a minute; empty until they break free.": "每分钟 10 轮；留空则直到其挣脱。",
+    "10 rounds a minute; a failure's condition lasts 1 minute unless you set another time.": "每分钟 10 轮；除非你另设时间，失败造成的状态持续 1 分钟。",
+    "A note for the GM: no shop stocks it and nothing charges it.": "给 GM 的说明：没有商店出售它，也不会收取费用。",
+    "Shots past the range and up to this are at disadvantage. Empty: twice the range.": "超出射程、直至此距离的射击具有劣势。留空：射程的两倍。",
+    "Save on a hit, or a condition": "命中时豁免，或施加状态",
+    "Remove this save": "移除此豁免",
+    "Save on a hit": "命中时豁免",
+    "DC {dc} or {condition}": "DC {dc} 或{condition}",
+    "Used up when cast": "施放时消耗",
+    "Cast as a bonus action": "以附赠动作施放",
+    "These take effect only when the item requires attunement: tick \"Requires attunement\" above.": "仅当物品需要同调时这些效果才会生效：请勾选上方的“需要同调”。",
+    "Heals when used": "使用时治疗",
+    "A number or dice. Eaten, drunk or used, it is used up and heals that much; in a fight it is a card in the Hand. Leave empty if it heals nothing.": "一个数字或骰子。食用、饮用或使用后即消耗，并治疗相应数值；在战斗中它是手牌里的一张卡牌。若不治疗则留空。",
+    "The spell it holds": "它所载的法术",
+    "Find the spell the scroll holds": "查找卷轴所载的法术",
+    "Pick the spell it holds...": "选择它所载的法术……",
+    "Read as a spell scroll: only a class with the spell on its list can read it, and one above the reader's level needs a check.": "作为法术卷轴阅读：只有法术列表中含有该法术的职业才能阅读，若高于阅读者的环阶则需要检定。",
+    "Find the published item it runs as": "查找它沿用规则的已发布物品",
+    "Pick a published item...": "选择一个已发布的物品……",
+    "The engine uses that item's rules for this one, under this item's name: what a potion does when drunk, a flask when thrown, a poison when it coats a blade. Leave empty for an item of its own.": "引擎会以此物品的名称沿用那件物品的规则：药水饮用时的效果、瓶罐投掷时的效果、毒药涂抹在刃上时的效果。若是独立的物品则留空。",
+    "{count} weapons of the player's choice, from {list}": "玩家从 {list} 中自选 {count} 种武器",
+    "{count} skills or tools of the player's choice": "玩家自选 {count} 项技能或工具",
+    "Expertise in {count} of its skills, the player's choice": "玩家自选其 {count} 项技能获得专精",
+    "A living origin: the player picks the people it was in life": "生前出身：由玩家选择其生前所属的族群",
+    "Also asks the player, from the species it was copied from": "也会询问玩家，内容来自其所复制的种族",
+    "flies": "飞行",
+    "swims": "游泳",
+    "climbs": "攀爬",
+    "Moves at the table: walks, and {list}.": "在跑团桌上的移动方式：步行，以及{list}。",
+    "Only walks at the table.": "在跑团桌上只能步行。",
+    "Add a speed": "添加一种速度",
+    "Flying": "飞行",
+    "Swimming": "游泳",
+    "Climbing": "攀爬",
+    "A trait with limited uses is a card in a fight; the rest are words for the GM and the rules the table reads.": "使用次数有限的特质在战斗中是一张卡牌；其余的是供 GM 参考的文字，以及跑团桌会读取的规则。",
+    "Area shape": "区域形状",
+    "from the description": "依据描述",
     "sphere": "球形",
     "cube": "立方体",
-    "cone, from the caster": "cone, from the caster",
-    "line, from the caster": "line, from the caster",
+    "cone, from the caster": "锥形，自施法者起",
+    "line, from the caster": "直线，自施法者起",
     "cylinder": "圆柱形",
-    "With the size, lays the area on the board and on the card.": "With the size, lays the area on the board and on the card.",
-    "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.": "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.",
-    "Temp HP per slot level": "Temp HP per slot level",
-    "Added for each slot level above the spell's own.": "Added for each slot level above the spell's own.",
-    "What it ends": "What it ends",
-    "When used": "When used",
-    "Nothing the rules run": "Nothing the rules run",
-    "What drinking, eating or using it does, as the potions do. It is used up.": "What drinking, eating or using it does, as the potions do. It is used up.",
-    "Lasts (minutes)": "Lasts (minutes)",
-    "Strength score": "Strength score",
-    "A hill giant's is 21, a storm giant's 29.": "A hill giant's is 21, a storm giant's 29.",
-    "Use a healing item": "Use a healing item",
-    "An action, for you or an ally within reach: it is used up, and heals what it says.": "An action, for you or an ally within reach: it is used up, and heals what it says.",
+    "With the size, lays the area on the board and on the card.": "与尺寸一起，在棋盘和卡牌上画出区域。",
+    "Leave empty to read them from the description. A cantrip rolls them twice at 5th level, three times at 11th and four times at 17th, as Fire Bolt's 1d10 becomes 2d10, 3d10 and 4d10.": "留空则从描述中读取。戏法在 5 级时掷两次，11 级时三次，17 级时四次，例如火焰箭的 1d10 会变为 2d10、3d10 和 4d10。",
+    "Temp HP per slot level": "每法术位环阶的临时生命值",
+    "Added for each slot level above the spell's own.": "法术位每高出该法术自身环阶一环，就增加此数值。",
+    "What it ends": "它会结束什么",
+    "When used": "使用时",
+    "Nothing the rules run": "没有由规则执行的效果",
+    "What drinking, eating or using it does, as the potions do. It is used up.": "饮用、食用或使用时的效果，与药水相同。使用后即消耗。",
+    "Lasts (minutes)": "持续（分钟）",
+    "Strength score": "力量值",
+    "A hill giant's is 21, a storm giant's 29.": "丘陵巨人为 21，风暴巨人为 29。",
+    "Use a healing item": "使用治疗物品",
+    "An action, for you or an ally within reach: it is used up, and heals what it says.": "一个动作，对你自己或触及范围内的一名盟友使用：使用后即消耗，并按其说明治疗。",
     "I use my {item} on {who}.": "我对 {who} 使用我的{item}。",
     "I use my {item}.": "我使用我的{item}。",
-    "The line arrived, but the browser would not play sound yet. Click anywhere on the page, then test again.": "The line arrived, but the browser would not play sound yet. Click anywhere on the page, then test again.",
-    "The line arrived, but it could not be played here: this device cannot play the audio the speech server sent.": "The line arrived, but it could not be played here: this device cannot play the audio the speech server sent.",
-    "thieves' tools": "thieves' tools",
-    "5 or 2d4+2": "5 or 2d4+2",
-    "Cast through a melee weapon, and you carry none.": "Cast through a melee weapon, and you carry none.",
-    "Cast through a ranged weapon, and you carry none.": "Cast through a ranged weapon, and you carry none.",
-    "Cast through your {weapon}.": "Cast through your {weapon}.",
-    "No active battle map.": "No active battle map.",
-    "You have no token on this map.": "You have no token on this map.",
-    "That move stands: something has happened since it was made, so it cannot be taken back.": "That move stands: something has happened since it was made, so it cannot be taken back.",
-    "This server has no image model to paint with. Upload a portrait instead.": "This server has no image model to paint with. Upload a portrait instead.",
-    "Invalid roll request.": "Invalid roll request.",
-    "remove": "remove",
-    "Leaves the party": "Leaves the party",
-    "Still cares for": "Still cares for",
-    "Invalid question.": "Invalid question.",
-    "Invalid proposal.": "Invalid proposal.",
-    "Proposal not found.": "Proposal not found.",
-    "That is not a companion at this table.": "That is not a companion at this table.",
-    "Say which character.": "Say which character.",
-    "Romance is off at this table, so there is no Romance cue.": "Romance is off at this table, so there is no Romance cue.",
-    "Already settled.": "Already settled.",
-    "That dispute is already settled.": "That dispute is already settled.",
-    "Only whoever raised it can withdraw it.": "Only whoever raised it can withdraw it.",
-    "There is no vote open on that dispute.": "There is no vote open on that dispute.",
-    "Say uphold or overrule.": "Say uphold or overrule.",
-    "You have no vote on this one.": "You have no vote on this one.",
-    "Only whoever steers the story can rule on that.": "Only whoever steers the story can rule on that.",
-    "There is no vote to count.": "There is no vote to count.",
-    "Invalid fact.": "Invalid fact.",
-    "Unknown table language.": "Unknown table language.",
-    "Pack it away": "Pack it away",
-    "Take it in hand": "Take it in hand",
-    "Take it off your mount": "Take it off your mount",
-    "Put it on your mount": "Put it on your mount",
-    "Nothing to arm.": "Nothing to arm.",
-    "Dispute not found.": "Dispute not found.",
-    "The vote is already open.": "The vote is already open.",
-    "Invalid message.": "Invalid message.",
-    "That is not one of your characters at this table.": "That is not one of your characters at this table.",
-    "You need a character to whisper to the GM.": "You need a character to whisper to the GM.",
-    "The GM has not answered your last private messages yet.": "The GM has not answered your last private messages yet.",
+    "The line arrived, but the browser would not play sound yet. Click anywhere on the page, then test again.": "语音已送达，但浏览器暂时不允许播放声音。请点击页面任意位置，然后重新测试。",
+    "The line arrived, but it could not be played here: this device cannot play the audio the speech server sent.": "语音已送达，但无法在此播放：此设备无法播放语音服务器发送的音频。",
+    "thieves' tools": "盗贼工具",
+    "5 or 2d4+2": "5 或 2d4+2",
+    "Cast through a melee weapon, and you carry none.": "需通过近战武器施放，而你没有携带。",
+    "Cast through a ranged weapon, and you carry none.": "需通过远程武器施放，而你没有携带。",
+    "Cast through your {weapon}.": "通过你的{weapon}施放。",
+    "No active battle map.": "没有正在使用的战斗地图。",
+    "You have no token on this map.": "你在这张地图上没有棋子。",
+    "That move stands: something has happened since it was made, so it cannot be taken back.": "该移动已成定局：移动之后又发生了其他事情，因此无法撤回。",
+    "This server has no image model to paint with. Upload a portrait instead.": "此服务器没有可用于绘制的图像模型。请改为上传肖像。",
+    "Invalid roll request.": "掷骰请求无效。",
+    "remove": "移除",
+    "Leaves the party": "离开队伍",
+    "Still cares for": "仍然在意",
+    "Invalid question.": "问题无效。",
+    "Invalid proposal.": "提案无效。",
+    "Proposal not found.": "未找到提案。",
+    "That is not a companion at this table.": "这不是这张跑团桌上的同伴。",
+    "Say which character.": "请说明是哪个角色。",
+    "Romance is off at this table, so there is no Romance cue.": "这张跑团桌关闭了恋爱内容，因此没有恋爱提示。",
+    "Already settled.": "已经解决。",
+    "That dispute is already settled.": "该异议已经解决。",
+    "Only whoever raised it can withdraw it.": "只有提出者才能撤回。",
+    "There is no vote open on that dispute.": "该异议没有正在进行的投票。",
+    "Say uphold or overrule.": "请选择维持裁决或推翻。",
+    "You have no vote on this one.": "你在此事上没有投票权。",
+    "Only whoever steers the story can rule on that.": "只有主导故事的人才能对此作出裁定。",
+    "There is no vote to count.": "没有可统计的投票。",
+    "Invalid fact.": "事实无效。",
+    "Unknown table language.": "未知的跑团桌语言。",
+    "Pack it away": "收进背包",
+    "Take it in hand": "拿在手中",
+    "Take it off your mount": "从坐骑上取下",
+    "Put it on your mount": "装备到坐骑上",
+    "Nothing to arm.": "没有可启用的内容。",
+    "Dispute not found.": "未找到异议。",
+    "The vote is already open.": "投票已经开始。",
+    "Invalid message.": "消息无效。",
+    "That is not one of your characters at this table.": "这不是你在这张跑团桌上的角色。",
+    "You need a character to whisper to the GM.": "你需要一个角色才能向 GM 低语。",
+    "The GM has not answered your last private messages yet.": "GM 尚未回复你最近的私密消息。",
     "Kept on this device: the theme, text size, motion and reading font.": "保存在此设备上：主题、文字大小、动效和阅读字体。",
     "Text size": "文字大小",
     "Everything grows with the text, the cards in a fight too. Maps keep their own size.": "所有内容都随文字一起放大，战斗中的手牌也是如此。地图保持各自的大小。",
@@ -19303,164 +19303,164 @@
       "{count} 道光束"
     ],
     "{count} message\u0000{count} messages": [
-      "{count} message",
-      "{count} messages"
+      "{count} 条消息",
+      "{count} 条消息"
     ],
     "{count} spell\u0000{count} spells": [
-      "{count} spell",
-      "{count} spells"
+      "{count} 个法术",
+      "{count} 个法术"
     ],
     "{count} more on the list\u0000{count} more on the list": [
-      "{count} more on the list",
-      "{count} more on the list"
+      "列表中还有 {count} 项",
+      "列表中还有 {count} 项"
     ],
     "{count} on the list\u0000{count} on the list": [
-      "{count} on the list",
-      "{count} on the list"
+      "列表中有 {count} 项",
+      "列表中有 {count} 项"
     ],
     "{count} {name} against the party\u0000{count} of {name} against the party": [
-      "{count} {name} against the party",
-      "{count} of {name} against the party"
+      "{count} 个 {name} 与队伍为敌",
+      "{count} 个 {name} 与队伍为敌"
     ],
     "{count} standing effect\u0000{count} standing effects": [
-      "{count} standing effect",
-      "{count} standing effects"
+      "{count} 个持续效果",
+      "{count} 个持续效果"
     ],
     "Rename ({count} change)\u0000Rename ({count} changes)": [
-      "Rename ({count} change)",
-      "Rename ({count} changes)"
+      "重命名（{count} 处更改）",
+      "重命名（{count} 处更改）"
     ],
     "{count} change\u0000{count} changes": [
-      "{count} change",
-      "{count} changes"
+      "{count} 处更改",
+      "{count} 处更改"
     ],
     "and {count} more record\u0000and {count} more records": [
-      "and {count} more record",
-      "and {count} more records"
+      "以及另外 {count} 条记录",
+      "以及另外 {count} 条记录"
     ],
     "Moves with it: {names}, the place inside it.\u0000Moves with it: {names}, the places inside it.": [
-      "Moves with it: {names}, the place inside it.",
-      "Moves with it: {names}, the places inside it."
+      "随之移动：{names}，即其中的地点。",
+      "随之移动：{names}，即其中的地点。"
     ],
     "{n} way between realms starts or ends here. It stays between its two realms and stops naming this place.\u0000{n} ways between realms start or end here. They stay between their realms and stop naming this place.": [
-      "{n} way between realms starts or ends here. It stays between its two realms and stops naming this place.",
-      "{n} ways between realms start or end here. They stay between their realms and stop naming this place."
+      "有 {n} 条界域间的通路在此开始或结束。通路仍连接其两个界域，但不再指名此地点。",
+      "有 {n} 条界域间的通路在此开始或结束。通路仍连接其两个界域，但不再指名此地点。"
     ],
     "{name} is now in {realm}, with the place inside it.\u0000{name} is now in {realm}, with the {n} places inside it.": [
-      "{name} is now in {realm}, with the place inside it.",
-      "{name} is now in {realm}, with the {n} places inside it."
+      "{name} 现位于 {realm}，其中的地点一同移动。",
+      "{name} 现位于 {realm}，其中的地点（{n} 个）一同移动。"
     ],
     "The whole campaign, {count} session so far. A trophy marks the party's best.\u0000The whole campaign, {count} sessions so far. A trophy marks the party's best.": [
-      "The whole campaign, {count} session so far. A trophy marks the party's best.",
-      "The whole campaign, {count} sessions so far. A trophy marks the party's best."
+      "整个战役，迄今 {count} 次聚会。奖杯标记队伍中的最佳成绩。",
+      "整个战役，迄今 {count} 次聚会。奖杯标记队伍中的最佳成绩。"
     ],
     "{count} session\u0000{count} sessions": [
-      "{count} session",
-      "{count} sessions"
+      "{count} 次聚会",
+      "{count} 次聚会"
     ],
     "{count} chapter\u0000{count} chapters": [
-      "{count} chapter",
-      "{count} chapters"
+      "{count} 个章节",
+      "{count} 个章节"
     ],
     "{count} entry, as a zip of {files} files.\u0000{count} entries, as a zip of {files} files.": [
-      "{count} entry, as a zip of {files} files.",
-      "{count} entries, as a zip of {files} files."
+      "{count} 个条目，打包为含 {files} 个文件的 zip。",
+      "{count} 个条目，打包为含 {files} 个文件的 zip。"
     ],
     "{count} entry, as one {format} file.\u0000{count} entries, as one {format} file.": [
-      "{count} entry, as one {format} file.",
-      "{count} entries, as one {format} file."
+      "{count} 个条目，存为一个 {format} 文件。",
+      "{count} 个条目，存为一个 {format} 文件。"
     ],
     "{count} ticked entry is not in this format: {names}.\u0000{count} ticked entries are not in this format: {names}.": [
-      "{count} ticked entry is not in this format: {names}.",
-      "{count} ticked entries are not in this format: {names}."
+      "{count} 个已勾选的条目不在此格式中：{names}。",
+      "{count} 个已勾选的条目不在此格式中：{names}。"
     ],
     "What this format has no place for, in {count} entry\u0000What this format has no place for, in {count} entries": [
-      "What this format has no place for, in {count} entry",
-      "What this format has no place for, in {count} entries"
+      "此格式无法容纳的内容，涉及 {count} 个条目",
+      "此格式无法容纳的内容，涉及 {count} 个条目"
     ],
     "Review {count} entry\u0000Review {count} entries": [
-      "Review {count} entry",
-      "Review {count} entries"
+      "审阅 {count} 个条目",
+      "审阅 {count} 个条目"
     ],
     "{counter}: {count} stage\u0000{counter}: {count} stages": [
-      "{counter}: {count} stage",
-      "{counter}: {count} stages"
+      "{counter}：{count} 个阶段",
+      "{counter}：{count} 个阶段"
     ],
     "{count} row, rolled on a d{sides}.\u0000{count} rows, rolled on a d{sides}.": [
-      "{count} row, rolled on a d{sides}.",
-      "{count} rows, rolled on a d{sides}."
+      "{count} 行，用 d{sides} 掷出。",
+      "{count} 行，用 d{sides} 掷出。"
     ],
     "and {count} more\u0000and {count} more": [
-      "and {count} more",
-      "and {count} more"
+      "以及另外 {count} 项",
+      "以及另外 {count} 项"
     ],
     "{count} faction rank\u0000{count} faction ranks": [
-      "{count} faction rank",
-      "{count} faction ranks"
+      "{count} 个派系阶级",
+      "{count} 个派系阶级"
     ],
     "{count} god, with the favour it gives\u0000{count} gods, with the favour they give": [
-      "{count} god, with the favour it gives",
-      "{count} gods, with the favour they give"
+      "{count} 位神祇，及其赐予的恩宠",
+      "{count} 位神祇，及其赐予的恩宠"
     ],
     "{count} clock\u0000{count} clocks": [
-      "{count} clock",
-      "{count} clocks"
+      "{count} 个时钟",
+      "{count} 个时钟"
     ],
     "{count} clue\u0000{count} clues": [
-      "{count} clue",
-      "{count} clues"
+      "{count} 条线索",
+      "{count} 条线索"
     ],
     "{count} lore entry's priority\u0000{count} lore entries' priority": [
-      "{count} lore entry's priority",
-      "{count} lore entries' priority"
+      "{count} 个设定条目的优先级",
+      "{count} 个设定条目的优先级"
     ],
     "{n} entry is yours alone.\u0000{n} entries are yours alone.": [
-      "{n} entry is yours alone.",
-      "{n} entries are yours alone."
+      "{n} 个条目仅你可见。",
+      "{n} 个条目仅你可见。"
     ],
     "{n} entry is written for named players only.\u0000{n} entries are written for named players only.": [
-      "{n} entry is written for named players only.",
-      "{n} entries are written for named players only."
+      "{n} 个条目只写给指定的玩家。",
+      "{n} 个条目只写给指定的玩家。"
     ],
     "{n} secret is still hidden from them.\u0000{n} secrets are still hidden from them.": [
-      "{n} secret is still hidden from them.",
-      "{n} secrets are still hidden from them."
+      "{n} 个秘密仍对他们隐藏。",
+      "{n} 个秘密仍对他们隐藏。"
     ],
     "{n} place is hidden until the party gets there.\u0000{n} places are hidden until the party gets there.": [
-      "{n} place is hidden until the party gets there.",
-      "{n} places are hidden until the party gets there."
+      "{n} 个地点在队伍抵达前保持隐藏。",
+      "{n} 个地点在队伍抵达前保持隐藏。"
     ],
     "{n} person is still unknown to them.\u0000{n} people are still unknown to them.": [
-      "{n} person is still unknown to them.",
-      "{n} people are still unknown to them."
+      "{n} 个人物他们仍不认识。",
+      "{n} 个人物他们仍不认识。"
     ],
     "{n} map is yours alone.\u0000{n} maps are yours alone.": [
-      "{n} map is yours alone.",
-      "{n} maps are yours alone."
+      "{n} 张地图仅你可见。",
+      "{n} 张地图仅你可见。"
     ],
     "{count} foe down\u0000{count} foes down": [
-      "{count} foe down",
-      "{count} foes down"
+      "击倒 {count} 名敌人",
+      "击倒 {count} 名敌人"
     ],
     "{count} hit point healed\u0000{count} hit points healed": [
-      "{count} hit point healed",
-      "{count} hit points healed"
+      "治疗 {count} 点生命值",
+      "治疗 {count} 点生命值"
     ],
     "{count} critical hit\u0000{count} critical hits": [
-      "{count} critical hit",
-      "{count} critical hits"
+      "{count} 次重击",
+      "{count} 次重击"
     ],
     "{count} spell cast\u0000{count} spells cast": [
-      "{count} spell cast",
-      "{count} spells cast"
+      "施放 {count} 次法术",
+      "施放 {count} 次法术"
     ],
     "{count} damage taken\u0000{count} damage taken": [
-      "{count} damage taken",
-      "{count} damage taken"
+      "承受 {count} 点伤害",
+      "承受 {count} 点伤害"
     ],
     "{count} natural 1\u0000{count} natural 1s": [
-      "{count} natural 1",
-      "{count} natural 1s"
+      "{count} 次天然 1",
+      "{count} 次天然 1"
     ],
     "what {count} faction or god holds dear and abhors\u0000what {count} factions and gods hold dear and abhor": [
       "{count} 个派系或神祇的珍视与憎恶",
