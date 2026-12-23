@@ -13,7 +13,6 @@ import { setThemePanelOpen } from "@/lib/theme-mode";
 import { Tooltip } from "@/components/ui/Tooltip";
 import { headerButtonClass } from "@/app/campaigns/[campaignId]/headerButton";
 import { GameIcon } from "@/components/ui/GameIcon";
-import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { readWrite } from "@/lib/load-state";
 import { appNotice } from "@/components/ui/ConfirmDialog";

@@ -17,6 +17,7 @@ function resolve(from, spec) {
 // What a file loads up front: a type and a lazy import() cost nothing here.
 function reach(entry) {
   const seen = new Set();
+  const packages = new Set();
   const queue = [path.join(src, entry)];
   while (queue.length) {
     const file = queue.pop();
@@ -31,16 +32,19 @@ function reach(entry) {
       const next = resolve(file, spec);
       if (next) {
         queue.push(next);
+      } else {
+        packages.add(spec);
       }
     }
   }
-  return [...seen].map((file) => path.relative(src, file).replaceAll("\\", "/"));
+  return { files: [...seen].map((file) => path.relative(src, file).replaceAll("\\", "/")), packages: [...packages] };
 }
 
 for (const entry of ["app/not-found.tsx", "app/error.tsx"]) {
-  const files = reach(entry);
+  const { files, packages } = reach(entry);
   assert.ok(files.includes("components/LostPage.tsx"), `${entry}: the walk follows its imports`);
   const heavy = files.filter((file) => /^(components\/AccountMenu|lib\/(dm|srd|characters?)\/|app\/campaigns\/)/.test(file));
   assert.deepEqual(heavy, [], `${entry} ships with every page and must stay light`);
+  assert.deepEqual(packages.filter((name) => name.startsWith("@radix-ui/")), [], `${entry} brings no widget library of its own`);
   console.log(`ok - ${entry} loads ${files.length} files, none of the app's own weight`);
 }

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useSyncExternalStore, type ReactNode } from "react";
-import { Tooltip } from "@/components/ui/Tooltip";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { shellHost, type ShellHost } from "@/lib/shell-host";
@@ -10,7 +9,8 @@ import { shellHost, type ShellHost } from "@/lib/shell-host";
 // Its own file, apart from the account menu: the lost pages (LostPage.tsx)
 // wear the mark too, and the root layout ships not-found.tsx and error.tsx
 // with every route. From AccountMenu.tsx they brought the help and about
-// dialogs and the feat tables along, 25 to 90 KiB of gzip on every page.
+// dialogs and the feat tables along, 25 to 90 KiB of gzip on every page. Its
+// hint is a plain title for the same reason: the Tooltip is 16 KiB more.
 
 // window.odmShell is set once before any page script runs and never changes.
 const subscribeNever = () => () => {};
@@ -36,11 +36,9 @@ export function AppBrand({
   );
   if (shell) {
     return (
-      <Tooltip content={t("Back to the app's home screen")} side="bottom">
-        <button type="button" onClick={() => shell.showServers()} aria-label={t("App home")} className={classes}>
-          {children}
-        </button>
-      </Tooltip>
+      <button type="button" onClick={() => shell.showServers()} title={t("Back to the app's home screen")} aria-label={t("App home")} className={classes}>
+        {children}
+      </button>
     );
   }
   return (
