@@ -204,6 +204,7 @@ check("portrait renders are gated on imagesAvailable", () => {
 check("the DM's maps and scene pictures are gated on imagesAvailable", () => {
   const turn = readFileSync(path.join(root, "src/lib/dm/turn.ts"), "utf8");
   const location = readFileSync(path.join(root, "src/lib/dm/turn-location.ts"), "utf8");
+  const ending = readFileSync(path.join(root, "src/lib/dm/turn-finalize.ts"), "utf8");
   const dispatch = readFileSync(path.join(root, "src/lib/dm/invoke-dispatch.ts"), "utf8");
   const images = readFileSync(path.join(root, "src/lib/dm/images.ts"), "utf8");
   // Maps: the synchronous location handler takes the answer from its callers.
@@ -217,8 +218,8 @@ check("the DM's maps and scene pictures are gated on imagesAvailable", () => {
   assert.match(dispatch, /handleLocationCall\(campaign, name, rawArguments, pictures[,)]/);
   // Scene pictures: the turn's own picture goes through the gated door, and a
   // dropped one is marked not needed so its placeholder does not outlive it.
-  assert.match(turn, /void fulfillAutoImage\(campaignId, message\.id, message\.imageRequest/);
-  assert.doesNotMatch(turn, /fulfillMessageImage\(/);
+  assert.match(ending, /void fulfillAutoImage\(campaignId, message\.id, message\.imageRequest/);
+  assert.doesNotMatch(turn + location + ending, /fulfillMessageImage\(/);
   assert.match(images, /if \(await imagesAvailable\(settings\)\) \{\s*return fulfillMessageImage\(/);
   assert.match(images, /setMessageImageRequest\(messageId, \{ \.\.\.request, needed: false \}\)/);
   // A campaign's ComfyUI address counts while the admin still names it, and
