@@ -85,7 +85,10 @@ export function ForgeInterview({
 
   function answer() {
     const said = reply.trim();
-    if (!said) return;
+    // Enter reaches here with the button disabled: an answer sent while the
+    // forge reads the talk, or keeps its rows, would be left out of what it
+    // read and bring the talk back once the rows were kept.
+    if (!said || asking || busy) return;
     const next = tidyTurns([...turns, { role: "answers", text: said }]);
     onTalk({ topic, turns: next });
     setReply("");

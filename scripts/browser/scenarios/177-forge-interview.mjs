@@ -21,12 +21,14 @@ const SECOND = "What does the crew want from the town?";
 
 // The stand-in: asks the first question, then the second once an answer is
 // in the talk, and forges one new crew and the town the world already has.
+// `gate.held`: a promise the forge's own reading waits on.
 function interviewingModel(port, town) {
   const seen = [];
+  const gate = { held: null };
   const server = http.createServer((req, res) => {
     const chunks = [];
     req.on("data", (chunk) => chunks.push(chunk));
-    req.on("end", () => {
+    req.on("end", async () => {
       if (!req.url?.endsWith("/chat/completions")) {
         res.writeHead(404).end();
         return;
@@ -35,6 +37,7 @@ function interviewingModel(port, town) {
       const system = String(body.messages?.[0]?.content ?? "");
       const sent = String(body.messages?.at(-1)?.content ?? "");
       seen.push({ system, sent });
+      if (system.includes("deserves an encyclopedia entry")) await gate.held;
       const content = system.includes("deserves an encyclopedia entry")
         ? JSON.stringify({
             entities: [
@@ -57,7 +60,7 @@ function interviewingModel(port, town) {
       res.end(JSON.stringify({ choices: [{ index: 0, message: { role: "assistant", content }, finish_reason: "stop" }] }));
     });
   });
-  return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve({ server, seen })));
+  return new Promise((resolve) => server.listen(port, "127.0.0.1", () => resolve({ server, seen, gate })));
 }
 
 export default {
@@ -137,8 +140,17 @@ export default {
       await eventually(async () => ((await talk.textContent().catch(() => "")) ?? "").includes(SECOND), { timeoutMs: 30_000, label: "the talk kept across a reload" });
       check(await ways.getByRole("radio", { name: "Be interviewed" }).isChecked(), "the forge opens on the talk it was left in");
 
-      // The forge reads the talk into its own list.
+      // The forge reads the talk into its own list. Enter while it reads
+      // sends no answer: the forge would not have read it.
+      let release;
+      model.gate.held = new Promise((resolve) => (release = resolve));
+      await answer.fill("They want the sluice codes.");
       await forgeIt.click();
+      await eventually(() => forgeIt.isDisabled(), { label: "the forge reading" });
+      await answer.press("Enter");
+      check((await answer.inputValue()) === "They want the sluice codes.", "an answer typed while the forge reads stays in its box");
+      check((await talk.locator("ol > li").count()) === 3, "Enter while the forge reads adds nothing to the talk");
+      release();
       const found = page.getByRole("region", { name: "What the forge found" }).locator("visible=true");
       await found.waitFor({ timeout: 30_000 });
       const forged = model.seen.at(-1);
