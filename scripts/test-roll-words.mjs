@@ -4327,14 +4327,14 @@ test("a roll nobody made is the tenth version of the words, which no earlier rea
   }
   // A build that does not know the version shows the roll by its stored
   // sentence, as a French table read it before these moved: in English, but
-  // for the one word the stored sentences' reader puts into French
+  // for the one word the stored sentences' reader puts into the reader's language
   // (roll-labels.ts localizeDetail), with its source in front in the
   // reader's language.
   const fall = sourcedSite("hazard-tools.ts, a character's fall");
   assert.equal(makesWords({ ...fall[2], worded: GM_DICE_VERSION + 1 }), false);
   assert.equal(fall[1], "20 ft, 2d6 bludgeoning on Aria");
   assert.equal(rollCardLabel(fr, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: GM_DICE_VERSION + 1 } }, "Aria"), `${translate("fr", "The fall")} · ${translate("fr", "Damage")} (20 ft, 2d6 bludgeoning sur Aria)`);
-  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: GM_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (${fall[1]})`);
+  assert.equal(rollCardLabel(es, { kind: "damage", detail: fall[1], attacker: fall[3], parts: { ...fall[2], worded: GM_DICE_VERSION + 1 } }, "Aria"), `${translate("es", "The fall")} · ${translate("es", "Damage")} (20 ft, 2d6 bludgeoning sobre Aria)`);
   // A sentence's id this build does not know (a row a newer server stored)
   // is said as what was thrown and on whom.
   assert.equal(rollWords(en, { thrown: { say: "a_later_one", dice: "3d6", type: "fire", at: 4 }, targets: [ARIA_STRUCK], aim: "on", worded: THROWN_WORDS_VERSION }), "3d6 fire on Aria");
