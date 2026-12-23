@@ -7,6 +7,7 @@ import { codexPictureWords } from "@/lib/codex/codex";
 import { publishEphemeral } from "@/lib/events";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -49,7 +50,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const body = parsed.data;
   const answer = (result: object) => ("error" in result ? Response.json(result, { status: 502 }) : Response.json(result));
   if ((body.tool === "interview" || body.tool === "forge_interview") && interviewLength(body.topic, body.turns) > INTERVIEW_CHARS) {
-    return Response.json({ error: "This interview is too long to read whole. Forge what was said, then start another." }, { status: 400 });
+    return Response.json({ error: requestT(request)("This interview is too long to read whole. Forge what was said, then start another.") }, { status: 400 });
   }
   switch (body.tool) {
     case "interview":

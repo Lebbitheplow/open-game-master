@@ -4,6 +4,7 @@ import { getFaction } from "@/lib/db/factions";
 import { getParty, setParty } from "@/lib/db/party";
 import { getSheetById } from "@/lib/db/sheets";
 import { publishEphemeral } from "@/lib/events";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,7 +42,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
       return Response.json({ error: "That is not one of this world's gods." }, { status: 400 });
     }
     if (deity.hidden) {
-      return Response.json({ error: `The party has not heard of ${deity.name} yet. Show it to them in Factions first.` }, { status: 409 });
+      return Response.json({ error: requestT(request)("The party has not heard of {god} yet. Show it to them in Factions first.", { god: deity.name }) }, { status: 409 });
     }
   }
   const party = getParty(campaignId);

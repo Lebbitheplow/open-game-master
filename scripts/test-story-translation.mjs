@@ -319,6 +319,42 @@ await test("a message taken out of the story takes its translations with it", as
   assert.equal(getDatabase().prepare(`SELECT COUNT(*) AS n FROM message_translations WHERE message_id = ?`).get(message.id).n, 0);
 });
 
+// A page load is how a seat asks for the scene it is in, and a phone loads
+// again each time it wakes: on a paid model each load used to pay twice more
+// for every message that would not translate, and to reach ten further back.
+await test("a reload asks again for nothing that just failed, and never reaches past the newest ten", async () => {
+  const FR = { cookie: "odm_locale=fr", "accept-language": "fr-FR,fr;q=0.9" };
+  model.translator((text) => `Le groupe avance prudemment dans la nuit, sans un mot. ${text}`);
+  for (let n = 1; n <= 14; n += 1) narrate(`Milestone ${n} stands by the road.`);
+  const idle = () => until("the lanes are empty", () => ![...(globalThis.__odmTranslationLanes?.values() ?? [])].some((lane) => lane.running || lane.waiting.length));
+  await quiet();
+  await idle();
+  const frenchAsked = () => model.translationRequests.filter((body) => / into French\./.test(body.messages[0].content)).length;
+  const third = world.addUser("third");
+  world.addHero({ name: "Mireille", user: third });
+  const asked = [];
+  for (let load = 0; load < 3; load += 1) {
+    const before = frenchAsked();
+    await page(third, FR);
+    await idle();
+    asked.push(frenchAsked() - before);
+  }
+  assert.deepEqual(asked, [10, 0, 0], "ten the first time, and nothing further back after");
+
+  getDatabase().prepare(`DELETE FROM message_translations WHERE locale = 'fr'`).run();
+  model.translator(() => failure(500));
+  await page(third, FR);
+  await idle();
+  assert.equal(frenchAsked(), 20, "two tries each");
+  await page(third, FR);
+  await idle();
+  assert.equal(frenchAsked(), 20, "and no more by themselves");
+  model.translator((text) => `Le groupe avance prudemment dans la nuit, sans un mot. ${text}`);
+  const newest = listRecentMessages(world.campaignId).at(-1);
+  const byHand = await as(third, FR, translateRoute.POST, { method: "POST", extra: { messageId: newest.id } });
+  assert.equal(byHand.status, 200, "the reader's own press still asks");
+});
+
 model.close();
 world.close();
 finish();

@@ -1642,7 +1642,10 @@ const storyLanguages = {};
 {
   const { saveTranslation, setStoryReader } = await import("../../src/lib/db/message-translations.ts");
   const { contentHash } = await import("../../src/lib/story-translation-logic.ts");
-  for (const viewport of ["desktop", "phone"]) {
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  // "board" is the same table in a fight, where the chronicle beside the
+  // board is what is read in place of the transcript.
+  for (const viewport of ["desktop", "phone", "board"]) {
     const table = campaigns.createCampaign(world.owner.id, {
       title: `Two Languages (${viewport})`,
       description: "A gate, a cold hall, and two languages at the table.",
@@ -1657,7 +1660,7 @@ const storyLanguages = {};
       throw new Error(`could not seat the player at the two languages table: ${seated.error}`);
     }
     campaigns.setCampaignStatus(table.id, "active");
-    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Orla Fenn", class: "ranger", level: 3 }));
+    const orla = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Orla Fenn", class: "ranger", level: 3 }));
     const wei = sheets.createSheet(table.id, player.id, 3, heroInput({ name: "Li Wei", class: "fighter", level: 3 }));
     const { settings_json: stored } = getDatabase().prepare(`SELECT settings_json FROM campaigns WHERE id = ?`).get(table.id);
     getDatabase()
@@ -1673,6 +1676,23 @@ const storyLanguages = {};
       userId: player.id,
       characterId: wei.id,
       original: { content: "我举起提灯，走了进去。", locale: "zh" },
+    });
+    if (viewport === "board") {
+      const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+        name: "start_encounter",
+        args: { enemies: [{ monster: "goblin", count: 1 }] },
+      });
+      if (!started.ok) {
+        throw new Error(`the two languages fight did not start: ${started.error}`);
+      }
+    }
+    // A card the lead played: the Hand's own English, which no model
+    // translates and each screen puts into its reader's words.
+    tell("I cast Cure Wounds on Li Wei using a level 1 slot.", {
+      authorType: "player",
+      userId: world.owner.id,
+      characterId: orla.id,
+      intent: { card: "spell", spell: "Cure Wounds", slotLevel: 1, targetKind: "ally", targetId: wei.id, targetName: "Li Wei" },
     });
     storyLanguages[viewport] = { id: table.id };
   }

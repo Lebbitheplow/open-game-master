@@ -16,6 +16,7 @@ import {
 } from "@/lib/dm/map-studio";
 import { workPartAsGm } from "@/lib/dm/moving-parts-worked";
 import { movingPartsSchema } from "@/lib/schemas/map-paint";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -120,7 +121,7 @@ export async function POST(
   }
   if (action === "part") {
     if (!partId || !deed) {
-      return Response.json({ error: "Name the part and what to do with it." }, { status: 400 });
+      return Response.json({ error: requestT(request)("Name the part and what to do with it.") }, { status: 400 });
     }
     const outcome = workPartAsGm(context.campaign, partId, deed);
     return "error" in outcome

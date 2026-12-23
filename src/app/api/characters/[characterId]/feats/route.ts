@@ -32,7 +32,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cha
   }
   const stored = getCharacterForUser(user.id, characterId);
   if (!stored) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: t("Character not found.") }, { status: 404 });
   }
   const changed = changeExtraFeats(
     stored.sheet,
@@ -46,7 +46,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cha
   }
   const character = updateCharacter(user.id, characterId, stored.level, armorClassOnShelf(changed.sheet, stored.level, user.id));
   if (!character) {
-    return Response.json({ error: "Character not found." }, { status: 404 });
+    return Response.json({ error: t("Character not found.") }, { status: 404 });
   }
   return Response.json({
     character: {

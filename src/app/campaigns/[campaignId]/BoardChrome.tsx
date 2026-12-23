@@ -17,6 +17,7 @@ import type { TargetEdge } from "@/lib/battlemap/view-tactics";
 import { contentName } from "@/lib/content/names";
 import { useLocale, useT, useTp } from "@/lib/locale";
 import { variantUrl, type VariantWidth } from "@/lib/image-variant-url";
+import { turnWords } from "@/lib/battlemap/turn-words";
 
 // The chrome on the board as a stage (docs/visual-overhaul-plan.md 5.1): the
 // initiative rail, the turn HUD, the turn banner, the hover plate and the
@@ -263,7 +264,7 @@ export function TurnHud({
   ].filter(Boolean);
   return (
     <div className="board-turn-hud pointer-events-none absolute right-2 top-2 z-10 flex max-w-[58%] flex-col items-end gap-1 @md:right-3.5 @md:top-3.5 @md:gap-[7px]">
-      <span className="board-eyebrow block max-w-full truncate text-right">{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : t("{name}'s turn", { name: actorName })}</span>
+      <span className="board-eyebrow block max-w-full truncate text-right">{mine ? (commanded ? t("{name} · your orders", { name: actorName }) : t("{name} · your turn", { name: actorName })) : turnWords(t, actorName)}</span>
       {mine && budget ? (
         // On a narrow board the pips and the stats sit under the rail's
         // plates instead of beside them, where there is no room.

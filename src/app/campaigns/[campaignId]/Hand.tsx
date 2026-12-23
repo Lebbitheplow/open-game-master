@@ -76,6 +76,7 @@ import type { PublicEncounter } from "@/lib/db/encounter-view";
 import { turnHeldLine, useTurnHeld } from "@/app/campaigns/[campaignId]/TurnHoldNote";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { prefersReducedMotion } from "@/lib/effects-mode";
+import { turnWords } from "@/lib/battlemap/turn-words";
 
 // The Hand: on your turn in a fight, your options as cards above the message
 // box (docs/visual-overhaul-plan.md 5.2, 5.3, 5.7). It adds to the composer
@@ -1142,7 +1143,7 @@ function HandInner({
           key={myTurn ? "mine" : (currentName ?? "other")}
           className="hand-label min-w-0 break-words font-display text-[11px] uppercase tracking-[0.14em] text-amber-200/90"
         >
-          {reactionsOnly ? (sheet.isCompanion ? t("Companions' reactions") : t("Your heroes' reactions")) : myTurn ? t("Your hand") : t("{name}'s turn", { name: currentName ?? t("Another hero") })}
+          {reactionsOnly ? (sheet.isCompanion ? t("Companions' reactions") : t("Your heroes' reactions")) : myTurn ? t("Your hand") : turnWords(t, currentName ?? t("Another hero"))}
         </span>
         <span className="hand-hint hidden text-[11px] text-stone-500 sm:inline">
           {reactionsOnly ? (sheet.isCompanion ? t("A companion you play was hit: answer it now or let it pass.") : t("A hero of yours was hit: answer it now or let it pass.")) : myTurn ? (marks.size ? t("Gold marks the suggestions.") : t("Play a card, or type your move below.")) : t("Look your cards over while you wait.")}

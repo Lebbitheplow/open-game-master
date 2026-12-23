@@ -12,6 +12,7 @@ import { refOf } from "@/lib/worldforge/model";
 import { factionFell } from "@/lib/world/place-credit";
 import { hasFallen } from "@/lib/world/place-credit-logic";
 import type { PlaceCause } from "@/lib/world/place-state-logic";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -65,7 +66,7 @@ export async function PATCH(
   if (raw.hidden && !found.faction.hidden) {
     const faithful = worshippersOf(campaignId, factionId);
     if (faithful.length) {
-      return Response.json({ error: `${faithful.map((sheet) => sheet.name).join(", ")} worships ${found.faction.name}, so the party has heard of it. Change their patron first.` }, { status: 409 });
+      return Response.json({ error: requestT(request)("{names} worships {god}, so the party has heard of it. Change their patron first.", { names: faithful.map((sheet) => sheet.name).join(", "), god: found.faction.name }) }, { status: 409 });
     }
   }
   const updated = updateFaction(factionId, {

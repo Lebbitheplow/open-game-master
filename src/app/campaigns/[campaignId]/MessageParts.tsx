@@ -717,6 +717,10 @@ export function PlayerMessage({
   const where = useShareCampaign();
   const fallbackName = t("Player");
   const shown = useShownWords(message);
+  const ooc = message.content.startsWith("(ooc)");
+  // The table's own words are put into the reader's language by rule
+  // (playerLineWords); a line the server already translated is shown as it is.
+  const body = ooc || !shown.isTable ? shown.text : playerLineWords(t, locale, message);
   const sheet: TranscriptSheet | undefined = message.characterId
     ? sheetsById.get(message.characterId)
     : message.userId
@@ -738,7 +742,7 @@ export function PlayerMessage({
         campaignId: where?.campaignId,
       });
     }),
-    copyAction(t, message, shown.text),
+    copyAction(t, message, body),
   ];
   if (onReport && !mine && message.userId) {
     actions.push(reportAction(t, message, onReport, false));
@@ -760,10 +764,6 @@ export function PlayerMessage({
   // megabytes each, the moment it opened.
   // eslint-disable-next-line @next/next/no-img-element
   const face = portraitUrl ? <img src={variantUrl(portraitUrl, 256)} alt="" onError={onFaceError} /> : null;
-  const ooc = message.content.startsWith("(ooc)");
-  // The table's own words are put into the reader's language by rule
-  // (playerLineWords); a line the server already translated is shown as it is.
-  const body = ooc || !shown.isTable ? shown.text : playerLineWords(t, locale, message);
   // The portrait as tall as the name and bubble beside it (useFaceSize).
   const [faceStyle, textColumn] = useFaceSize<HTMLDivElement>();
   return (

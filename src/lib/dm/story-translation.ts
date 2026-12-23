@@ -55,6 +55,10 @@ const LINE_TIMEOUT_MS = 30_000;
 const ATTEMPTS = 2;
 // How much of the story so far is translated for someone who sits down.
 const BACKLOG = 10;
+// How long a page load leaves a message alone whose translation just failed.
+// Every load used to ask for it again, two calls a message, on a model the
+// host may be paying for; the reader's own "Try again" is never held back.
+const FAILED_REST_MS = 10 * 60_000;
 
 type Job = { messageId: string; live: boolean };
 type Lane = { waiting: Job[]; at: string | null; running: boolean };
@@ -70,6 +74,8 @@ declare global {
   // Translations being made, so one asked for by hand while it is already on
   // its way is waited for rather than paid for twice.
   var __odmTranslationsMaking: Map<string, Promise<void>> | undefined;
+  // When a message's words last failed in a language (FAILED_REST_MS).
+  var __odmTranslationsFailed: Map<string, number> | undefined;
   // A player's line just translated: a post refused for the floor is sent
   // again word for word a moment later.
   var __odmTranslatedLines: Map<string, { content: string; original: CampaignMessage["original"] | null }> | undefined;
@@ -77,6 +83,7 @@ declare global {
 const making = (): Map<string, Promise<void>> => (globalThis.__odmTranslationsMaking ??= new Map());
 const lanes = (): Map<string, Lane> => (globalThis.__odmTranslationLanes ??= new Map());
 const sent = (): Map<string, string> => (globalThis.__odmTranslationsSent ??= new Map());
+const failed = (): Map<string, number> => (globalThis.__odmTranslationsFailed ??= new Map());
 const translatedLines = (): NonNullable<typeof globalThis.__odmTranslatedLines> => (globalThis.__odmTranslatedLines ??= new Map());
 
 function remember<V>(map: Map<string, V>, key: string, value: V, most: number) {
@@ -246,10 +253,13 @@ async function makeTranslation(campaign: Campaign, message: CampaignMessage, loc
   if (!now || contentHash(sourceOf(now)) !== hash) {
     return;
   }
+  const key = `${messageId}|${locale}|${hash}`;
   if (translated === null) {
+    remember(failed(), key, Date.now(), 2_000);
     publishEphemeral(campaign.id, "message_translating", { messageId, locale, state: "failed" });
     return;
   }
+  failed().delete(key);
   saveTranslation(messageId, locale, hash, translated);
   publishTranslation(campaign.id, messageId, locale, hash, translated);
 }
@@ -347,15 +357,22 @@ export function withTranslations(messages: readonly CampaignMessage[], locale: L
   });
 }
 
+function failedLately(message: CampaignMessage, locale: Locale): boolean {
+  const at = failed().get(`${message.id}|${locale}|${contentHash(sourceOf(message))}`);
+  return at !== undefined && Date.now() - at < FAILED_REST_MS;
+}
+
 // The newest of the story so far, for someone who sits down or a language
 // the host has just said yes to. Newest first: it is what they read first.
 // `reader` is one person's page: their own lines are left out of it.
 export function translateRecent(campaignId: string, locales: readonly Locale[], reader?: string): void {
   const recent = locales.length ? listRecentMessages(campaignId, 40).filter((message) => !reader || message.userId !== reader) : [];
   for (const locale of locales) {
-    const missing = withTranslations(recent, locale)
-      .filter((message) => owed(message, locale) && !message.translation)
-      .slice(-BACKLOG)
+    // The newest ones first, and only then which of them are missing: taken
+    // the other way round, each reload reached ten further back.
+    const newest = recent.filter((message) => owed(message, locale)).slice(-BACKLOG);
+    const missing = withTranslations(newest, locale)
+      .filter((message) => !message.translation && !failedLately(message, locale))
       .reverse();
     if (missing.length) {
       queue(campaignId, locale, missing.map((message) => ({ messageId: message.id, live: false })));
