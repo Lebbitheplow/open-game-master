@@ -22,6 +22,7 @@ import { HealthView } from "./HealthView";
 import { worldHealth } from "@/lib/worldforge/health";
 import { TypesView } from "./TypesView";
 import { ForgeView } from "./ForgeView";
+import { useForge } from "./useForge";
 import { AskView } from "./AskView";
 import { OutlineView } from "./OutlineView";
 import { SessionProposalsView } from "./SessionProposalsView";
@@ -157,6 +158,7 @@ export function WorldForgePanel({
   const t = useT();
   const capabilities = useCapabilities();
   const canWrite = offersStoryModel(capabilities);
+  const forge = useForge(api, hostOffers(capabilities, "forgeReading"));
   const canPaint = offersImages(capabilities);
   // The view and the open entry live in the URL, so refresh and Back land
   // where the author was and an entry can be linked to (audit WF-11).
@@ -423,7 +425,7 @@ export function WorldForgePanel({
           <div key={view} className="motion-tab">
             {view === "wiki" ? <WikiView campaignId={campaignId} api={api} world={world} focus={focus} onFocus={setFocus} onOpenSystem={onOpenSystem} onOpenPrep={openPrep} onCreate={onCreate} onDraftWorld={canWrite && !atTable ? () => setView("outline") : undefined} atTable={atTable} canWrite={canWrite} canPaint={canPaint} canShowHandouts={canShowHandouts} livingKey={livingKey} onOpenCodex={onOpenCodex} /> : null}
             {view === "outline" ? <OutlineView api={api} world={world} onOpen={open} onOpenSystem={onOpenSystem} /> : null}
-            {view === "forge" ? <ForgeView api={api} world={world} onOpen={open} /> : null}
+            {view === "forge" ? <ForgeView api={api} forge={forge} world={world} onOpen={open} /> : null}
             {view === "ask" ? <AskView api={api} world={world} onOpen={open} /> : null}
             {view === "play" ? <SessionProposalsView campaignId={campaignId} api={api} world={world} onOpen={open} /> : null}
             {view === "web" ? <WebView world={world} focus={focus} onOpen={open} /> : null}

@@ -770,6 +770,11 @@ export const SERVER_FEATURES = {
   // and `forge_interview` tools of /world/ai. An older host answers them
   // with a 400, so the forge shows only its notes box there.
   forgeInterview: true,
+  // A long text read a part at a time, and notes on entries the world has
+  // (src/lib/worldforge/forge-reading.ts): `reading` on the forge's tools and
+  // `notes` on its apply. An older host drops both, so the page sends it one
+  // text of at most 20,000 characters, as it always did.
+  forgeReading: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

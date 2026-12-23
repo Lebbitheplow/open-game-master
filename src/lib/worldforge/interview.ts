@@ -70,6 +70,26 @@ export function interviewNotes(topic: string, turns: InterviewTurn[]): string {
 
 export const hasAnswer = (turns: InterviewTurn[]) => turns.some((turn) => turn.role === "answers" && turn.text.trim());
 
+const labelIn = (doc: Pick<WorldDoc, "types">) => (entity: DigestEntity) =>
+  `${entity.name} (${typeFor(doc, entity.shelf, entity.entry.typeId).name})${canonTag(entity.entry.canon)}`;
+
+// The entries a text names, the first of them with what is written of each.
+// `every` is all it names, in the order it names them.
+export function entriesNamed(doc: Pick<WorldDoc, "types">, open: DigestEntity[], said: string): { every: string[]; refs: Set<string>; lines: string[] } {
+  const named = open.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
+  const every = [...new Set(mentionSegments(said, named).filter((segment) => segment.ref).map((segment) => segment.ref!))];
+  const talkedOf = every.slice(0, NAMED_ENTRIES);
+  const byRef = new Map(open.map((entity) => [entity.ref, entity]));
+  const label = labelIn(doc);
+  const lines = talkedOf.map((ref) => {
+    const entity = byRef.get(ref)!;
+    const account = flat(accountOf(entity)).slice(0, NAMED_CLIP);
+    const hidden = flat(entity.entry.hiddenTruth).slice(0, NAMED_CLIP);
+    return [`${label(entity)}:`, flat(entity.tagline), account === flat(entity.tagline) ? "" : account, hidden ? `Hidden truth: ${hidden}` : ""].filter(Boolean).join(" ");
+  });
+  return { every, refs: new Set(talkedOf), lines };
+}
+
 // What the world already has, for the interviewer: the entries the talk has
 // named so far with what is written of them, then the other names, then the
 // names kept to write. It follows the canon policy every model path shares
@@ -77,17 +97,8 @@ export const hasAnswer = (turns: InterviewTurn[]) => turns.some((turn) => turn.r
 // tagged. Hidden truths are told, since it is the game master who is asked.
 export function interviewKnown(doc: Pick<WorldDoc, "types" | "stubs">, entities: DigestEntity[], said: string): string[] {
   const open = entities.filter((entity) => canonAdmits(entity.entry.canon, "play"));
-  const named = open.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
-  const talkedOf = [...new Set(mentionSegments(said, named).filter((segment) => segment.ref).map((segment) => segment.ref!))].slice(0, NAMED_ENTRIES);
-  const byRef = new Map(open.map((entity) => [entity.ref, entity]));
-  const label = (entity: DigestEntity) => `${entity.name} (${typeFor(doc, entity.shelf, entity.entry.typeId).name})${canonTag(entity.entry.canon)}`;
-  const close = talkedOf.map((ref) => {
-    const entity = byRef.get(ref)!;
-    const account = flat(accountOf(entity)).slice(0, NAMED_CLIP);
-    const hidden = flat(entity.entry.hiddenTruth).slice(0, NAMED_CLIP);
-    return [`${label(entity)}:`, flat(entity.tagline), account === flat(entity.tagline) ? "" : account, hidden ? `Hidden truth: ${hidden}` : ""].filter(Boolean).join(" ");
-  });
-  const closeRefs = new Set(talkedOf);
+  const label = labelIn(doc);
+  const { refs: closeRefs, lines: close } = entriesNamed(doc, open, said);
   const others = open.filter((entity) => !closeRefs.has(entity.ref)).slice(0, KNOWN_NAMES).map(label);
   const toWrite = doc.stubs.filter((stub) => stub.status === "open").slice(0, TO_WRITE).map((stub) => stub.name);
   return [

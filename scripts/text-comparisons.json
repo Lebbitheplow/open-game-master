@@ -140,6 +140,7 @@
     "lib/worldforge/session-proposals-logic.ts#str-eq": [["key",5,"fixed choices the helper model is told to answer with (up, down), the catch-all type's id and name, and an empty answer"]],
     "lib/worldforge/session-proposals-logic.ts#str-list": [["english-extra",1,"capitalised words never offered as a name on their own when no model reads the session (sentence openers, weekdays, titles): a miss only offers one more name for the GM to set aside"]],
     "lib/worldforge/session-proposals-logic.ts#re-affix": [["english-extra",1,"a possessive 's cut off a name the session said, when no model reads it: a miss leaves the 's on a name the GM can edit"]],
+    "app/api/campaigns/[campaignId]/world/ai/route.ts#re-word": [["key",1,"the page's own row key, new:3"]],
     "app/api/campaigns/[campaignId]/world/entities/[ref]/route.ts#re-word": [["key",1,"ODM's own clash message, whose first words are replaced by the other author's name"]],
     "lib/workshop/editing-claims-logic.ts#str-list": [["key",1,"the kinds of record a hold names, a fixed list"]],
     "app/workshop/coauthors/SharedRecord.tsx#str-list": [["key",1,"a record row's own bookkeeping columns (id, campaignId, createdAt, updatedAt), left out of the side-by-side compare"]],
