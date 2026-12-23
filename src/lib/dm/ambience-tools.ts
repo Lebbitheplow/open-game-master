@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { toneBedBias } from "@/lib/dm/safety-logic";
-import { cueById, cueIds } from "@/lib/ambience/catalog";
+import { cueById, cueIds, sceneStingIds } from "@/lib/ambience/catalog";
 import {
   applyAuto,
   arrivalBed,
@@ -85,9 +85,10 @@ export const ambienceTools: ToolDef[] = [
         properties: {
           cue: {
             type: "string",
-            enum: cueIds("sting"),
-            description:
-              "Prefer a fitting optionalStings cue for a monster. Use beast_roar for a large animal, dragon_roar for dragons and roar for an eldritch moan. footsteps_approaching is hallway heels. footsteps_running fits small bipeds. Use paws_running for wolves, shallow_wading for lizardfolk and splash for a plunge. Use drone_pass for small drones, heavy_drone for Strike Drone Heavy and arena_roar for champions. Use electric_arc for sparks and heavy_electric_arc for large discharges.",
+            // Listed and not an enum: a cue a fight suggests is no part of the
+            // list, and a backend that holds arguments to an enum could never
+            // send one. handlePlaySting checks the id either way.
+            description: `An optionalStings cue, or: ${sceneStingIds().join(", ")}. roar is an eldritch moan.`,
           },
         },
         required: ["cue"],
@@ -202,7 +203,7 @@ export function handlePlaySting(
   }
   const cue = cueById(args.cue);
   if (!cue || cue.layer !== "sting") {
-    return { error: `"${args.cue}" is not a sting. Use one from the list.`, retry: true };
+    return { error: `"${args.cue}" is not a sting. Use one from the tool's list, or a cue optionalStings named.`, retry: true };
   }
   if (takenByScare?.(cue.id)) {
     return { ok: true, played: cue.label };
