@@ -22,7 +22,7 @@
 // The character builder imports it directly. The loader that reads the pack
 // files off disk lives in ./index.ts, which is server-only.
 import { z } from "zod";
-import { cueIds } from "@/lib/ambience/catalog";
+import { STING_IDS } from "@/lib/ambience/sting-ids";
 import { calendarDefinitionSchema } from "@/lib/dm/calendar-schema";
 import { GENRES } from "@/lib/schemas/game-settings";
 import {
@@ -43,7 +43,7 @@ export const MAX_MANIFEST_BYTES = 16 * 1024 * 1024;
 
 // Only a known one-shot can enter a GM tool result. A pack from a newer
 // host can still be played if one of its sound suggestions is unknown here.
-const sting = z.enum(cueIds("sting")).optional().catch(undefined);
+const sting = z.enum(STING_IDS).optional().catch(undefined);
 export const monsterSoundsSchema = z.object({ appearance: sting, threat: sting, movement: sting });
 export type MonsterSounds = z.infer<typeof monsterSoundsSchema>;
 

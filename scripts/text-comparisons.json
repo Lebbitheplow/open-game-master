@@ -1353,6 +1353,7 @@
     "lib/ambience/pack.ts#toLowerCase": [["key",1,"licence id"]],
     "lib/ambience/player.ts#str-key": [["key",1,"older-pack fallbacks keyed by fixed cue id"]],
     "lib/ambience/player.ts#str-eq": [["key",1,"the snowstorm cue id for older sound packs (the spell and creature stings fall back through a table)"]],
+    "lib/ambience/sting-ids.ts#str-list": [["key",1,"ambience sting ids"]],
     "lib/app-cors.ts#str-eq": [["key",1,"HTTP header and method names (protocol)"]],
     "lib/app-cors.ts#str-list": [["key",1,"HTTP header and method names (protocol)"]],
     "lib/app-cors.ts#toUpperCase": [["key",1,"HTTP method"]],

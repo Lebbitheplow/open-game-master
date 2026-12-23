@@ -25,11 +25,20 @@ const {
   underSky,
 } = await import("../src/lib/ambience/logic.ts");
 
+const { STING_IDS } = await import("../src/lib/ambience/sting-ids.ts");
+
 let passed = 0;
 function test(name, fn) {
   fn();
   passed += 1;
 }
+
+test("the light list of sting ids is the catalog's", () => {
+  assert.deepEqual(STING_IDS, cueIds("sting"));
+  // Every workshop page loads the pack schema, so it stays off the catalog.
+  const schema = readFileSync(new URL("../src/lib/worlds/types.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(schema, /from "@\/lib\/ambience\/catalog"/);
+});
 
 test("every cue is complete and uniquely named", () => {
   const ids = AMBIENCE_CUES.map((cue) => cue.id);
