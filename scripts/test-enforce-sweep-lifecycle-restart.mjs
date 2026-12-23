@@ -72,6 +72,7 @@ const REGISTRY = {
   "chapter-close.ts:__odmChapterPacing": { kind: PLUMBING, what: "chapter pacing counters, rebuilt from the transcript" },
   "chronal-shift.ts:__odmArmedShifts": { kind: PLUMBING, what: "armed only while one call runs" },
   "claims.ts:__odmReaderReplies": { kind: PLUMBING, what: "a cache of reader replies" },
+  "reader-call.ts:__odmReaderOpenings": { kind: PLUMBING, what: "which instructions a table's last read opened with, for the server's prompt cache" },
   "item-claims.ts:__odmItemReadings": { kind: PLUMBING, what: "a cache of the hand-off read's replies: empty, a passage is read again" },
   "item-claims.ts:__odmItemLooks": { kind: PLUMBING, what: "a cache of the second look's answers: empty, a gain or a payment is asked about again" },
   "compaction.ts:__odmCompaction": { kind: PLUMBING, what: "compaction in flight" },

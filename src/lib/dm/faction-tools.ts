@@ -111,8 +111,15 @@ export function placesCanChange(campaignId: string): boolean {
 // own, so on a table with a god adjust_reputation may name whose; a table
 // without one is not offered the field and pays nothing for it. A table
 // where a place's state can matter is offered the place fields of
-// faction_note; any other keeps the plain note.
-export function factionToolsFor(campaignId: string): ToolDef[] {
+// faction_note; any other keeps the plain note. A list that is held steady
+// (turn.ts steadyTurnTools) has room for every field and is offered them from
+// the first scene: the world named its first faction mid-fight, both tools
+// changed shape at the prompt's start, and a local narrator read 65K tokens
+// again, 148 seconds on a BC-250 (2026-12-22).
+export function factionToolsFor(campaignId: string, steady = false): ToolDef[] {
+  if (steady) {
+    return factionTools;
+  }
   const god = listFactions(campaignId).some((faction) => faction.kind === "deity");
   const places = placesCanChange(campaignId);
   return factionTools.map((tool) => {

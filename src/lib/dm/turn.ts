@@ -1,4 +1,4 @@
-import { FIGHT_BEGUN_NOTE } from "@/lib/prompt-boundary";
+import { FIGHT_BEGUN_NOTE, THIS_FIGHT_HEADING } from "@/lib/prompt-boundary";
 import { dialogueAnswer, dialogueFallback, directQuestion, partyDialogueAnswers, type DirectQuestion } from "@/lib/dm/direct-npc-question";
 import { readWords } from "@/lib/dm/player-word-read";
 import { fightingParty } from "@/lib/dm/party-budget";
@@ -1202,6 +1202,7 @@ async function openTurn(
       campaign,
       factCue,
       ruleContext,
+      steadyRules: tuning.steadyTools,
       // The window the prompt is actually being built against; without this
       // every budget silently fell back to the default rather than the
       // campaign's configured model. Less the tool definitions and the reply
@@ -2000,10 +2001,18 @@ async function runDialogueQuestion(context: TurnContext, turn: DmTurn, question:
     : party
     ? `Answer the player's request for advice in ${language}, using only these companions' own spoken opinions, in this order: ${JSON.stringify(advisers)}. Use each voice as a personality cue, never as evidence about this scene. The companions can weigh different priorities and disagree. A previousReply is only there to avoid repeating an earlier line, not as evidence. When the player gives alternatives, choose or compare them before adding a reason. Give a new, specific reason rather than repeating the same priority. If the question presumes clues but gives none, say you do not know which and suggest one way to find out. Every line is advice in terms of what the party could or should do, not an announcement of what the speaker starts doing. One short line per companion, speaking directly in the first person, as in a conversation. Do not write names or report what a companion might say. Suggestions or possibilities only. Use only what the player's line says, do not claim new facts or what already happened, and admit uncertainty. If a clue, object, or risk was not specified, suggest how to check instead of claiming it exists or what it means. Do not speak for any other character or the Game Master. Do not perform or narrate any action, check, spell, or movement. Return only a JSON array of strings. The question: ${JSON.stringify(question.question)}`
     : `Answer this as ${JSON.stringify(question.speaker.name)} in the table language, speech only. This is a question, not an action. Do not narrate a player character doing, thinking, or saying anything. No checks, saving throws, actions, spells, or movement. Say what this NPC already knows and admit uncertainty. Return only {"answer":"the NPC’s words"}, with no attribution line or other narration. The question: ${JSON.stringify(question.question)}`;
+  // An answer from the turn's whole prompt keeps the tools its narrator read
+  // it with, none of which it may call (proseOnlyTools): without them a local
+  // narrator reads the prompt again, here and on the next turn.
+  const tuning = dmTurnTuning(campaign);
+  const heldTools =
+    !party && narratorKeepsPromptStart(campaign.settings) && tuning.toolProfile !== "compact"
+      ? dmTurnTools(campaign, false, campaign.settings.imageGenerationEnabled && campaign.settings.autoImages, tuning.leanTools, tuning.steadyTools)
+      : [];
   const reply = await requestDmMessage(campaign.settings, [...(party ? [] : turn.conversation), {
     role: "user", content: prompt,
-  }], { ...turnCallOptions(campaign, turn, "turn"), tools: [], toolChoice: "none", thinking: false });
-  noteTurnCall(turn, "turn", [], reply);
+  }], { ...turnCallOptions(campaign, turn, "turn"), tools: heldTools, toolChoice: "none", thinking: false });
+  noteTurnCall(turn, "turn", heldTools, reply);
   assertJobLive();
   turn.callIndex += 1;
   const raw = typeof reply.message?.content === "string" && !reply.error ? stripReasoningArtifacts(reply.message.content) : "";
@@ -2152,7 +2161,7 @@ function turnToolDefinitions(
     ...(inEncounter ? exploreTools.filter((tool) => tool.function.name !== "downtime") : exploreTools),
     // Handouts and the quest log are read at the table's pace, not mid-round.
     ...(inEncounter ? [] : binderTools),
-    ...(inEncounter ? [] : factionToolsFor(campaign.id)),
+    ...(inEncounter ? [] : factionToolsFor(campaign.id, steady)),
     ...(inEncounter ? [] : shopTools),
     ...(inEncounter || !campaign.gameSettings.worldSimulation ? [] : settlementTools),
     // The party's shared pack and common purse. Out of combat only, like
@@ -2871,11 +2880,17 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
     // table's turn or a restart. The compact set's first message follows the
     // players' words, so it is never the same twice and is left alone.
     let slot: number | undefined;
+    let opening: { key: string; fight?: string } | undefined;
     if (!resolvesCard && firstMessage?.role === "system" && typeof firstMessage.content === "string") {
       const head = turnHeadKey(campaign.settings, firstMessage.content, tools);
       await settleTurnWarmup(campaignId, head);
       if (rulesFollowTools && !toolsClosed) {
-        slot = await readyTurnHead(campaign.settings, campaignId, head, turn.callIndex === 0);
+        // A card the engine resolved stood in for the first reply: the call
+        // after it is the turn's first to the narrator.
+        const opens = turn.callIndex === (direct.length > 0 ? 1 : 0);
+        slot = await readyTurnHead(campaign.settings, campaignId, head, opens);
+        const second = turn.conversation[1]?.content;
+        opening = opens ? { key: head, ...(typeof second === "string" && second.startsWith(THIS_FIGHT_HEADING) ? { fight: second } : {}) } : undefined;
       }
       noteTurnHead(campaignId, head);
     }
@@ -2926,7 +2941,7 @@ async function runAdvance(context: TurnContext, turn: DmTurn) {
 
     const { message, error, finishReason } = reply;
     if (slot !== undefined && !error) {
-      noteTurnReuse(campaign.settings, campaignId, reply.usage?.cachedInputTokens);
+      noteTurnReuse(campaign.settings, campaignId, reply.usage?.cachedInputTokens, opening);
     }
     // A call the server answered with its tools taken off is kept on the
     // turn's trace and shown on the admin text-model panel (tool-call-health.ts).
@@ -5367,6 +5382,8 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
   const owed = unanswered()
     .map((whisper) => `- ${whisper.characterName}: "${whisper.content}"`)
     .join("\n");
+  const turnTools = narratorKeepsPromptStart(campaign.settings) ? proseOnlyTools(turn.id) : [];
+  const whisperTools = turnTools.length ? turnTools : [sendWhisperTool];
   const backstop = await requestDmMessage(
     campaign.settings,
     [
@@ -5377,7 +5394,10 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
       },
     ],
     {
-      tools: [sendWhisperTool],
+      // Only a whisper is read out of the reply, below; the turn's own list
+      // goes along where the narrator holds it (proseOnlyTools), since one
+      // tool in its place has the whole prompt read again.
+      tools: whisperTools,
       toolChoice: "auto",
       thinking: true,
       // The program that ran the turn answers it, and one started here is
@@ -5386,7 +5406,7 @@ async function ensureWhisperReplies(context: TurnContext, turn: DmTurn) {
       ...turnCallOptions(campaign, turn, "whisper_backstop"),
     },
   );
-  noteTurnCall(turn, "whisper_backstop", [sendWhisperTool], backstop);
+  noteTurnCall(turn, "whisper_backstop", whisperTools, backstop);
   const { message } = backstop;
   const xmlSalvage = salvageXmlToolCalls(extractReplyText(message?.content));
   const writtenSalvage = salvageWrittenCalls(xmlSalvage.text, [sendWhisperTool]);
@@ -6188,6 +6208,7 @@ function warmNextTurnFor(campaignId: string) {
       tools: dmTurnTools(after, Boolean(getActiveEncounter(campaignId)), after.settings.imageGenerationEnabled && after.settings.autoImages, tuning.leanTools, tuning.steadyTools),
       thinking: tuning.thinking,
       wordsDecide: tuning.toolProfile === "compact" || tuning.briefRules,
+      steadyRules: tuning.steadyTools,
     });
   }
 }

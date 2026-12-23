@@ -14,7 +14,9 @@
 //     the call that needs it: a fight's end, the next fight's start, a server
 //     restart;
 //   - a snapshot the server lost, or one that turned out not to be reused,
-//     is written again.
+//     is written again;
+//   - a server that forgets a first message its slot still held has it saved
+//     after a turn's first call and put back after every turn.
 import assert from "node:assert/strict";
 import { openWorld } from "./lib/enforce-world.mjs";
 import { suite } from "./lib/enforce-harness.mjs";
@@ -35,7 +37,24 @@ await test("A table's turns take one slot and everything else the server's last;
   assert.equal(turnSlotFor(1, 0), 0);
   assert.equal(helperSlotFor(1), null);
   assert.deepEqual([turnSlotFor(2, 0), turnSlotFor(2, 1), helperSlotFor(2)], [0, 0, 1]);
-  assert.deepEqual([turnSlotFor(4, 0), turnSlotFor(4, 1), turnSlotFor(4, 2), turnSlotFor(4, 3), helperSlotFor(4)], [0, 1, 2, 0, 3]);
+  assert.deepEqual([turnSlotFor(3, 0), turnSlotFor(3, 1), turnSlotFor(3, 2), helperSlotFor(3)], [0, 0, 0, 2]);
+  assert.deepEqual([turnSlotFor(4, 0), turnSlotFor(4, 1), turnSlotFor(4, 2), helperSlotFor(4)], [0, 1, 0, 3]);
+});
+
+await test("With slots to spare each reader's instructions keep a slot of their own, and a short call takes the last.", () => {
+  const long = (key) => ({ key, chars: 9_000 });
+  const holds = new Map();
+  assert.equal(helperSlotFor(6, long("claims"), holds), 2);
+  holds.set(2, { key: "claims", at: 1 });
+  assert.equal(helperSlotFor(6, long("items"), holds), 3, "the item reader took the claims reader's slot");
+  holds.set(3, { key: "items", at: 2 });
+  assert.equal(helperSlotFor(6, long("speakers"), holds), 4);
+  holds.set(4, { key: "speakers", at: 3 });
+  assert.equal(helperSlotFor(6, long("claims"), holds), 2, "a reader is sent back to the slot that holds its instructions");
+  assert.equal(helperSlotFor(6, { key: "parting", chars: 1_500 }, holds), 5, "a short call takes the last slot");
+  assert.equal(helperSlotFor(6, long("fourth"), holds), 2, "with every slot held, the one used longest ago");
+  assert.equal(helperSlotFor(2, long("claims"), new Map()), 1);
+  assert.deepEqual([helperSlotFor(3, long("claims"), new Map()), helperSlotFor(3, { key: "parting", chars: 1_500 }, new Map())], [1, 2], "on three slots the readers have one and the short calls the last");
 });
 
 await test("A first message is saved to the file that holds it, else an unused name, else the one used longest ago; one entry per file and per first message.", () => {
@@ -275,6 +294,36 @@ await test("A snapshot the server lost, or one a call did not reuse, is written 
   model.slots.cached = 20_000;
   await quiet();
   assert.deepEqual(actions(), ["restore:0:0", "save:0:1"], "a snapshot no call reused was kept");
+});
+
+// A recurrent model's server goes back only to a checkpoint, and a turn's
+// later calls push the one at the first message's end out (2026-12-22).
+await test("A server that forgets a first message it held has it saved after the turn's first call, and put back between turns from then on.", async () => {
+  fresh();
+  model.slots.cached = 0;
+  model.script([reply({ text: "The lane is quiet again." })]);
+  await model.turn(world, "I wait a while longer.", alden.id, alden.userId);
+  model.slots.cached = 20_000;
+  await quiet();
+  assert.deepEqual(actions(), ["save:0:1", "restore:0:1"], "the forgotten first message was not saved and put back");
+  const file = model.slotLog[0].file;
+
+  // Put back already: the next turn waits on nothing, and it is done again
+  // once that turn has used the slot.
+  fresh();
+  model.script([reply({ text: "A dog barks, far off." })]);
+  await model.turn(world, "I listen for the dog.", alden.id, alden.userId);
+  await quiet();
+  assert.deepEqual(actions(), ["restore:0:1"], "the turn restored what the slot had been put back to, or its end did not put it back");
+  assert.equal(model.slotLog[0].file, file);
+
+  // Restarted while the table read: put back before the first call.
+  fresh();
+  model.slots.restart();
+  model.script([reply({ text: "Nothing moves in the yard." })]);
+  await model.turn(world, "I look into the yard.", alden.id, alden.userId);
+  await quiet();
+  assert.deepEqual(actions(), ["restore:0:0", "restore:0:1"]);
 });
 
 process.env.DM_TURN_WARMUP = "0";

@@ -177,6 +177,16 @@ A server that keeps what it has read does not read it again at all:
   another, so a helper call never takes the turn's prompt (it did, about once a
   session, and that turn read everything again).
 
+A hybrid model (Qwen3.5, 3.6 and 4) can only go back to a checkpoint made while the
+prompt was read, and llama-server throws a slot's oldest away first: the one at the
+end of the rules. Its default keeps enough of them. A machine short of memory that
+keeps few (`--ctx-checkpoints`; 63 MB each on Qwen4 35B) loses that one in a turn of
+several calls, and the next turn reads everything again. The app notices, once, and
+from then on puts the rules back from a snapshot after each turn, so such a server
+wants `--slot-save-path` too. What held on the BC-250 with Qwen4 35B at IQ2_XXS and a
+96K window: `-np 3 --ctx-checkpoints 7 -cms 5632` with the snapshots on. More slots
+or more checkpoints ran it out of memory.
+
 `DM_PROMPT_SNAPSHOTS=0` leaves the flag unused.
 
 Measured on the BC-250 with gpt-oss-20b (`scripts/smoke-local.mjs`, 2026-11-14,
