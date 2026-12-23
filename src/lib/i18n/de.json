@@ -12942,7 +12942,20 @@
     "I shove {who}{bonus}.": "Ich schubse {who}{bonus}.",
     "as a ritual": "als Ritual",
     "I begin casting {spell}{slot}.": "Ich beginne, {spell}{slot} zu wirken.",
-    "I finish casting {spell}{picked}.": "Ich wirke {spell}{picked} zu Ende."
+    "I finish casting {spell}{picked}.": "Ich wirke {spell}{picked} zu Ende.",
+    "{attacker} takes an opportunity attack as {walker} pulls away and misses ({roll} vs AC {ac}).": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich entfernt, und verfehlt ({roll} gegen RK {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich mit {owner} entfernt, und verfehlt ({roll} gegen RK {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: a critical hit for {damage} damage.": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich mit {owner} entfernt: kritischer Treffer, {damage} Schaden.",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: hit for {damage} damage.": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich mit {owner} entfernt: Treffer, {damage} Schaden.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage ({detail}).": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich entfernt: kritischer Treffer, {damage} Schaden ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage ({detail}).": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich entfernt: Treffer, {damage} Schaden ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage.": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich entfernt: kritischer Treffer, {damage} Schaden.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage.": "{attacker} führt einen Gelegenheitsangriff aus, als {walker} sich entfernt: Treffer, {damage} Schaden.",
+    "Jumped {feet} feet and landed on their feet.": "Sprang {feet} m weit und landete auf den Füßen.",
+    "Jumped {feet} feet and landed on their feet (Acrobatics {roll} against DC 10).": "Sprang {feet} m weit und landete auf den Füßen (Akrobatik {roll} gegen SG 10).",
+    "Jumped {feet} feet and landed prone (Acrobatics {roll} against DC 10 in difficult terrain).": "Sprang {feet} m weit und landete liegend (Akrobatik {roll} gegen SG 10 in schwierigem Gelände).",
+    "A high jump reaches {feet} feet.": "Ein Hochsprung erreicht {feet} m.",
+    "A high jump reaches {feet} feet, plus 1d{die} for a high jump of its own.": "Ein Hochsprung erreicht {feet} m, plus 1d{die} × 0,3 m für einen eigenen Hochsprung."
   },
   "contexts": {
     "Transcript": {

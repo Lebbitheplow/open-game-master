@@ -21394,7 +21394,20 @@
     "If it hits, Open Hand Technique takes their reactions.": "При попадании Техники открытой ладони лишают цель реакций.",
     "as a ritual": "ритуалом",
     "I begin casting {spell}{slot}.": "Я начинаю накладывать заклинание {spell}{slot}.",
-    "I finish casting {spell}{picked}.": "Я заканчиваю накладывать заклинание {spell}{picked}."
+    "I finish casting {spell}{picked}.": "Я заканчиваю накладывать заклинание {spell}{picked}.",
+    "{attacker} takes an opportunity attack as {walker} pulls away and misses ({roll} vs AC {ac}).": "{attacker} совершает провоцированную атаку, когда {walker} отходит, и промахивается ({roll} против КД {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner} and misses ({roll} vs AC {ac}).": "{attacker} совершает провоцированную атаку, когда {walker} отходит вместе с {owner}, и промахивается ({roll} против КД {ac}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: a critical hit for {damage} damage.": "{attacker} совершает провоцированную атаку, когда {walker} отходит вместе с {owner}: критическое попадание, урон {damage}.",
+    "{attacker} takes an opportunity attack as {walker} pulls away with {owner}: hit for {damage} damage.": "{attacker} совершает провоцированную атаку, когда {walker} отходит вместе с {owner}: попадание, урон {damage}.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage ({detail}).": "{attacker} совершает провоцированную атаку, когда {walker} отходит: критическое попадание, урон {damage} ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage ({detail}).": "{attacker} совершает провоцированную атаку, когда {walker} отходит: попадание, урон {damage} ({detail}).",
+    "{attacker} takes an opportunity attack as {walker} pulls away: a critical hit for {damage} damage.": "{attacker} совершает провоцированную атаку, когда {walker} отходит: критическое попадание, урон {damage}.",
+    "{attacker} takes an opportunity attack as {walker} pulls away: hit for {damage} damage.": "{attacker} совершает провоцированную атаку, когда {walker} отходит: попадание, урон {damage}.",
+    "Jumped {feet} feet and landed on their feet.": "Прыжок на {feet} футов, приземление на ноги.",
+    "Jumped {feet} feet and landed on their feet (Acrobatics {roll} against DC 10).": "Прыжок на {feet} футов, приземление на ноги (Акробатика {roll} против Сл 10).",
+    "Jumped {feet} feet and landed prone (Acrobatics {roll} against DC 10 in difficult terrain).": "Прыжок на {feet} футов, приземление ничком (Акробатика {roll} против Сл 10 на труднопроходимой местности).",
+    "A high jump reaches {feet} feet.": "Прыжок в высоту достигает {feet} футов.",
+    "A high jump reaches {feet} feet, plus 1d{die} for a high jump of its own.": "Прыжок в высоту достигает {feet} футов, плюс 1d{die} для отдельного прыжка в высоту."
   },
   "contexts": {
     "Home": {

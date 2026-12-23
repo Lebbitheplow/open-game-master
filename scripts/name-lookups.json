@@ -1557,6 +1557,7 @@
     "lib/battlemap/monster-hand-legendary.ts#partial": [["key",1,"attack counts and types"],["parse",2,"a lair line's opening words for its card's name"]],
     "lib/battlemap/monster-hand-parts.ts#normalizer": [["key",2,"slugs, hosts, file names, ids, env values, display text, throttle keys, model ids (src/: every site read)"]],
     "lib/battlemap/monster-hand.ts#partial": [["key",2,"attack counts and types"]],
+    "lib/battlemap/move-note-words.ts#partial": [["pattern",3,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/battlemap/movement.ts#first": [["key",2,"a path search's next node"]],
     "lib/battlemap/movement.ts#number": [["key",1,"digits a regex already captured, ids, headers, stored and form numbers (number inputs), dice parts, the pack's English text (\"1,000 feet\", a purse); src/: every site read"]],
     "lib/battlemap/movement.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],

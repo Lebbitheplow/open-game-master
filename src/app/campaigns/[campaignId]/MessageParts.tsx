@@ -25,6 +25,7 @@ import { playedSentenceWords } from "@/lib/battlemap/played-sentence-words";
 import { TURN_CHANGE_WORDS } from "@/lib/dm/turn-rows-logic";
 import { contentName, partyIdentityName } from "@/lib/content/names";
 import { playerFaces } from "@/lib/speaker-faces";
+import { translateMoveLine } from "@/lib/battlemap/move-note-words";
 import {
   ADVENTURE_BEGINS_NOTE,
   haltedTurnPrefix,
@@ -212,6 +213,10 @@ export function translateSystemNote(t: T, raw: string, calendar?: CalendarDefini
   if (halted) {
     return t("The GM ran into a problem: {reason}", { reason: translateHaltedReason(t, raw.slice(halted.length)) });
   }
+  // An opportunity attack on a walk: the board's own note, posted here too
+  // (src/lib/dm/opportunity.ts tableNote), read the same way.
+  const moved = translateMoveLine(t, raw);
+  if (moved !== raw) return moved;
   if (raw === "The fight is over.") return t("The fight is over.");
   if (raw === "Every character is down and none can rise on their own.") {
     return t("Every character is down and none can rise on their own.");
