@@ -275,6 +275,16 @@ await test("a broken creature turned to the party's side fights for its new mast
   assert.equal(everyFoeBroken(world.encounter()), false, "the GM is told to end a fight Orin is still in");
 });
 
+await test("a broken creature that ran and is brought back into the same fight has its nerve again", async () => {
+  const [runner] = await stage(2);
+  encounters.setEnemyBroken(runner.id, true);
+  kit.enemyTurn(runner.id);
+  assert.equal((await world.invoke("enemy_flees", { enemyId: runner.id })).ok, true);
+  assert.equal((await world.invoke("add_enemies", { enemies: [{ monster: "x", returning: runner.id }] })).ok, true);
+  assert.equal(fresh(runner).status, "alive");
+  assert.equal(fresh(runner).broken, undefined, "brought back and refused every attack");
+});
+
 await test("the board's likely intent for a broken creature is to flee, with no mark", async () => {
   const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
   const [runner, steady] = await stage(2);

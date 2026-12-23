@@ -8,6 +8,7 @@ import {
   listEnemies,
   patchEnemyConditions,
   patchEnemyHp,
+  setEnemyBroken,
   renameEnemy,
   saveEncounter,
   type EncounterEnemy,
@@ -651,6 +652,9 @@ export function handleAddEnemies(
   // fled on is not among these, so its mount arrives beside it, unridden.
   const inserted = linkPairs(made, carriedIndexes(arriving.map((arrival) => arrival.entry)), arriving.map((arrival) => arrival.entry.led));
   const back = rejoining.flatMap(({ id, carry }) => {
+    // Turned back to fight, so its nerve is whole again, as it is for one who
+    // comes back to a later fight on a new row (morale.ts).
+    setEnemyBroken(id, false);
     const row = patchEnemyHp(id, carry.arrives.currentHp, "alive");
     return row ? [row] : [];
   });
