@@ -15150,7 +15150,127 @@
     "When it falls to three quarters of its hit points": "When it falls to three quarters of its hit points",
     "When it is bloodied (half its hit points)": "When it is bloodied (half its hit points)",
     "When it falls to a quarter of its hit points": "When it falls to a quarter of its hit points",
-    "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)"
+    "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)",
+    "Only you and whoever runs the story see this favour.": "Bu lütfu yalnızca siz ve hikâyeyi yöneten kişi görür.",
+    "Worshipped by {names}": "Ona tapanlar: {names}",
+    "{error} The list was read again; check it before saving again.": "{error} Liste yeniden okundu; tekrar kaydetmeden önce kontrol edin.",
+    "The party has not heard of it yet": "Grup bunu henüz duymadı",
+    "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "Oyuncular bunu hiçbir yerde görmez: ne hiziplerinde ne de bir karakterin tapabileceği tanrılar arasında. Hikâye masaya adını söylediğinde veya siz bunu kapattığınızda kendiliğinden bilinir hale gelir.",
+    "Show it to the party": "Gruba göster",
+    "Keep it from the party": "Gruptan gizle",
+    "The party has not heard of it": "Grup bunu duymadı",
+    "power {power}": "güç {power}",
+    "Goal: {goal}": "Hedef: {goal}",
+    "Members: {list}": "Üyeler: {list}",
+    "Only their player and whoever runs the story see this favour.": "Bu lütfu yalnızca karakterin oyuncusu ve hikâyeyi yöneten kişi görür.",
+    "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "Bunlar bu atölyede olduğu gibi kalır. Dosyaya kaydedilen bir tanrı, bunlar olmadan yine tanrı olarak geri gelir.",
+    "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "Bir atölye paketi bunların hepsini taşır: rütbeler, hiziplerin ve tanrıların değer verdikleri, saatler, ipuçları ve dünya bilgisi anahtarları.",
+    "What this would change": "Bunun değiştireceği şeyler",
+    "What this would change could not be read.": "Bunun neyi değiştireceği okunamadı.",
+    "This could not be made a god.": "Bu bir tanrıya dönüştürülemedi.",
+    "Worship": "Tapınma",
+    "This is lore about a god. A character can pick one as their patron only when it is a god in Factions.": "Bu, bir tanrı hakkında dünya bilgisi. Bir karakter onu ancak Hizipler'de bir tanrı ise koruyucu tanrısı olarak seçebilir.",
+    "Make this a god characters can worship": "Bunu karakterlerin tapabileceği bir tanrı yap",
+    "Join this lore to {name}?": "Bu dünya bilgisi {name} ile birleştirilsin mi?",
+    "Make {name} a god?": "{name} bir tanrı yapılsın mı?",
+    "Factions already has a god called {name}. This entry's text goes under that god's own, and its blanks are filled from here; what it already says stands.": "Hizipler'de {name} adında bir tanrı zaten var. Bu kaydın metni o tanrının metninin altına eklenir ve boş alanları buradan doldurulur; zaten yazılı olanlar kalır.",
+    "It moves from Lore to Factions with its text, fields, folder, other names, picture, hidden truth and notes. There you can give it ranks and say which deeds it holds dear.": "Metni, alanları, klasörü, diğer adları, görseli, gizli gerçeği ve notlarıyla birlikte Dünya bilgisi'nden Hizipler'e taşınır. Orada ona rütbeler verebilir ve hangi eylemlere değer verdiğini söyleyebilirsiniz.",
+    "What points at it follows: {list}.": "Ona işaret edenler de taşınır: {list}.",
+    "The party has not heard of {name}, and still will not have.": "Grup {name} adını duymadı ve bu böyle kalacak.",
+    "The party knows of {name}. This entry's text was not theirs to read, so it goes to the article only you read.": "Grup {name} hakkında bilgi sahibi. Bu kaydın metnini okuyamıyordu, bu yüzden metin yalnızca sizin okuduğunuz makaleye gider.",
+    "The party knows of {name} already.": "Grup {name} adını zaten biliyor.",
+    "Not every player could read this, so it becomes a god the party has not heard of yet. No player sees it until the story names it or you show it in Factions.": "Bunu her oyuncu okuyamıyordu, bu yüzden grubun henüz duymadığı bir tanrı olur. Hikâye adını anana veya siz onu Hizipler'de gösterene kadar hiçbir oyuncu görmez.",
+    "The players will see its name in Factions and in the patron god pick, with the start of its text as the line they read. The full text becomes the article, which only you read.": "Oyuncular adını Hizipler'de ve koruyucu tanrı seçiminde, metninin başını da açıklaması olarak görür. Metnin tamamı yalnızca sizin okuduğunuz makale olur.",
+    "The lore entry itself is gone afterwards: there is one {name}, not two. This cannot be undone.": "Dünya bilgisi kaydının kendisi sonra silinir: iki değil, tek bir {name} kalır. Bu geri alınamaz.",
+    "Its picture does not come along: the players would see it. Save it first if you want to keep it.": "Görseli taşınmaz: oyuncular onu görürdü. Saklamak istiyorsanız önce kaydedin.",
+    "Its picture does not come along: that god has one. Save it first if you want to keep it.": "Görseli taşınmaz: o tanrının zaten bir görseli var. Saklamak istiyorsanız önce kaydedin.",
+    "Its tags do not come along: the players would see them.": "Etiketleri taşınmaz: oyuncular onları görürdü.",
+    "Its attached PDF does not come along. Save the file first if you want to keep it.": "Ekli PDF'i taşınmaz. Saklamak istiyorsanız önce dosyayı kaydedin.",
+    "Leave it as lore": "Dünya bilgisi olarak bırak",
+    "Join them": "Birleştir",
+    "Make it a god": "Tanrı yap",
+    "gods characters can worship": "karakterlerin tapabileceği tanrılar",
+    "Factions keeps one type for its gods": "Hizipler, tanrıları için bir tür tutar",
+    "Factions, as gods characters can worship": "Hizipler, karakterlerin tapabileceği tanrılar olarak",
+    "Use a secret from your world": "Dünyanızdan bir sır kullanın",
+    "None: this card has its own words": "Yok: bu kartın kendi sözleri var",
+    "The secret this card used is gone. The card keeps its words and clues.": "Bu kartın kullandığı sır artık yok. Kart sözlerini ve ipuçlarını korur.",
+    "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "Kaydedildiğinde kart ve sır tek olur: aynı sözler, aynı ipuçları. Kartın önceki sözleri eski sürümlerinde kalır.",
+    "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "Bu kart ve WorldForge'daki sır tektir. Sözleri iki yerden birinde değiştirin, ikisi de aynısını söyler.",
+    "Those feats could not be read.": "Bu maharetler okunamadı.",
+    "Could not save the answer.": "Yanıt kaydedilemedi.",
+    "{name} brings an extra feat: {feat}": "{name} ek bir maharet getiriyor: {feat}",
+    "{name}'s extra feat {feat} waits for whoever runs the story.": "{name} karakterinin ek mahareti {feat}, hikâyeyi yöneten kişiyi bekliyor.",
+    "Allow {feat} for {name}": "{name} için {feat} maharetine izin ver",
+    "Leave {feat} out for {name}": "{name} için {feat} maharetini dışarıda bırak",
+    "Leave out": "Dışarıda bırak",
+    "A feat you give here is extra: it spends no improvement, and everyone can see it is a gift.": "Burada verdiğiniz maharet ektir: hiçbir artışı harcamaz ve herkes onun bir hediye olduğunu görür.",
+    "Change {name}'s scores, items, spells and feats, or give an extra feat": "{name} karakterinin puanlarını, eşyalarını, büyülerini ve maharetlerini değiştirin veya ek bir maharet verin",
+    "adjust {name}": "{name} karakterini ayarla",
+    "adjust hero": "kahramanı ayarla",
+    "Could not save the feats.": "Maharetler kaydedilemedi.",
+    "Extra feats for {name}": "{name} için ek maharetler",
+    "A feat beyond what their level earned. It spends no improvement. At a table you do not run, whoever runs the story is asked before it counts.": "Seviyesinin kazandırdığının ötesinde bir maharet. Hiçbir artışı harcamaz. Yönetmediğiniz bir masada, sayılmadan önce hikâyeyi yöneten kişiye sorulur.",
+    "No feats yet. A level's improvement can be one.": "Henüz maharet yok. Bir seviyenin artışı maharet olabilir.",
+    "Change extra feats": "Ek maharetleri değiştir",
+    "Give an extra feat": "Ek bir maharet ver",
+    "Close the feat list": "Maharet listesini kapat",
+    "Give another feat": "Başka bir maharet ver",
+    "A sheet holds {count} extra feats at most.": "Bir karakter kâğıdı en fazla {count} ek maharet taşır.",
+    "Goes when you save, with everything it gave.": "Kaydettiğinizde, verdiği her şeyle birlikte gider.",
+    "Take back {name}": "{name} maharetini geri al",
+    "{name}'s extra feat {feat} is left out of this table.": "{name} karakterinin ek mahareti {feat} bu masada dışarıda bırakıldı.",
+    "Max HP {from} → {to}": "Azami can {from} → {to}",
+    "Requirement not met: {note}. You can still give it.": "Ön koşul karşılanmıyor: {note}. Yine de verebilirsiniz.",
+    "Requires: {note}": "Ön koşul: {note}",
+    "Extra feats are not part of the build: {list} comes back with everything it gives when you save.": "Ek maharetler oluşturmanın parçası değildir: {list}, kaydettiğinizde verdiği her şeyle geri gelir.",
+    "Gift from the GM": "Oyun Yöneticisi'nin hediyesi",
+    "Gift from {name}": "{name} hediyesi",
+    "Extra feat from {name}": "{name} tarafından verilen ek maharet",
+    "What do you want to work out? The smugglers of Gullhaven, say. Leave it empty to be asked.": "Neyi geliştirmek istiyorsunuz? Örneğin Gullhaven kaçakçıları. Size sorulması için boş bırakın.",
+    "What to work out (optional)": "Neyin geliştirileceği (isteğe bağlı)",
+    "Ask me a question": "Bana bir soru sor",
+    "Working out: {topic}": "Geliştiriliyor: {topic}",
+    "The interview so far": "Şu ana kadarki görüşme",
+    "Question:": "Soru:",
+    "Your answer:": "Yanıtınız:",
+    "This interview is as long as the forge can read whole. Forge what you said, then start another.": "Bu görüşme, ocağın bütünüyle okuyabileceği uzunluğa ulaştı. Söylediklerinizi işleyin, sonra yenisini başlatın.",
+    "Your answer. Say you do not know yet to be asked something else.": "Yanıtınız. Başka bir şey sorulması için henüz bilmediğinizi söyleyin.",
+    "Your answer": "Yanıtınız",
+    "Answer": "Yanıtla",
+    "Thinking of a question": "Bir soru düşünüyor",
+    "Ask the next question": "Sonraki soruyu sor",
+    "Start over": "Baştan başla",
+    "Forge what I said": "Söylediklerimi işle",
+    "How to tell the forge about the world": "Ocağa dünyayı nasıl anlatacağınız",
+    "Paste notes": "Notları yapıştır",
+    "Be interviewed": "Görüşme yap",
+    "No notes yet? The forge asks you about the world one question at a time. When you have said enough, it lists what deserves an entry and you choose what to keep.": "Henüz notunuz yok mu? Ocak size dünya hakkında her seferinde bir soru sorar. Yeterince anlattığınızda neyin kayıt hak ettiğini listeler, neyin kalacağını siz seçersiniz.",
+    "Dies before being born": "Doğmadan ölüyor",
+    "In an event outside their life": "Yaşamı dışındaki bir olayda",
+    "Born before a parent": "Ebeveyninden önce doğmuş",
+    "Places with nobody in them": "İçinde kimse olmayan yerler",
+    "Factions with no members": "Üyesi olmayan hizipler",
+    "Secrets nobody keeps": "Kimsenin saklamadığı sırlar",
+    "Entries with every field empty": "Tüm alanları boş kayıtlar",
+    "Found by reading the world's own dates, links and fields, with no AI. Nothing here changes the world: open an entry to fix it, and it leaves this list.": "Dünyanın kendi tarihleri, bağlantıları ve alanları okunarak, yapay zekâ olmadan bulundu. Buradaki hiçbir şey dünyayı değiştirmez: düzeltmek için bir kaydı açın, listeden çıkar.",
+    "The world is clean: no contradictions and no loose ends.": "Dünya düzgün: çelişki de yarım kalan iş de yok.",
+    "Contradictions": "Çelişkiler",
+    "Dates that cannot all be true. One of them is a mistake, or a story worth writing down.": "Hepsi birden doğru olamayacak tarihler. Biri ya hatadır ya da yazılmaya değer bir hikâyedir.",
+    "No contradictions.": "Çelişki yok.",
+    "Loose ends": "Yarım kalanlar",
+    "Corners nobody has filled in yet. None of these is wrong: fix the ones your table will reach.": "Henüz kimsenin doldurmadığı köşeler. Hiçbiri yanlış değil: masanızın ulaşacaklarını tamamlayın.",
+    "No loose ends.": "Yarım kalan yok.",
+    "Nobody lives here and nothing is located here.": "Burada kimse yaşamıyor ve hiçbir şey bulunmuyor.",
+    "Nobody is a member.": "Kimse üye değil.",
+    "Nobody keeps the secret \"{title}\", which is about them.": "Bu kayıtla ilgili \"{title}\" sırrını kimse saklamıyor.",
+    "Nobody keeps the secret \"{title}\".": "\"{title}\" sırrını kimse saklamıyor.",
+    "Nothing filled in yet: {fields}.": "Henüz hiçbiri doldurulmadı: {fields}.",
+    "That event is a draft.": "Bu olay bir taslak.",
+    "That event is an alternate telling.": "Bu olay alternatif bir anlatım.",
+    "That parent is a draft.": "Bu ebeveyn bir taslak.",
+    "That parent is an alternate telling.": "Bu ebeveyn alternatif bir anlatım.",
+    "Open Secrets": "Sırları aç"
   },
   "contexts": {
     "Surface": {
@@ -17896,6 +18016,9 @@
     },
     "Realm": {
       "workshop.world.place.realm": "Realm"
+    },
+    "Take back": {
+      "feat.takeBack": "Geri al"
     }
   },
   "plurals": {
@@ -19066,6 +19189,62 @@
     "{count} natural 1\u0000{count} natural 1s": [
       "{count} natural 1",
       "{count} natural 1s"
+    ],
+    "what {count} faction or god holds dear and abhors\u0000what {count} factions and gods hold dear and abhor": [
+      "{count} hizbin veya tanrının değer verdiği ve tiksindiği şeyler",
+      "{count} hizbin ve tanrının değer verdiği ve tiksindiği şeyler"
+    ],
+    "{n} link\u0000{n} links": [
+      "{n} bağlantı",
+      "{n} bağlantı"
+    ],
+    "{n} date on the timeline\u0000{n} dates on the timeline": [
+      "zaman çizelgesinde {n} tarih",
+      "zaman çizelgesinde {n} tarih"
+    ],
+    "{n} secret\u0000{n} secrets": [
+      "{n} sır",
+      "{n} sır"
+    ],
+    "{n} mark on the Atlas\u0000{n} marks on the Atlas": [
+      "Atlas'ta {n} işaret",
+      "Atlas'ta {n} işaret"
+    ],
+    "{n} label on a prepared battle map opens this entry. It keeps its words and stops opening anything.\u0000{n} labels on prepared battle maps open this entry. They keep their words and stop opening anything.": [
+      "Hazırlanmış bir savaş haritasındaki {n} etiket bu kaydı açıyor. Yazısı kalır, artık bir şey açmaz.",
+      "Hazırlanmış savaş haritalarındaki {n} etiket bu kaydı açıyor. Yazıları kalır, artık bir şey açmazlar."
+    ],
+    "{n} of them the party has not heard of yet.\u0000{n} of them the party has not heard of yet.": [
+      "Grup bunlardan {n} tanesini henüz duymadı.",
+      "Grup bunlardan {n} tanesini henüz duymadı."
+    ],
+    "Extra feat: {feats} comes along.\u0000Extra feats: {feats} come along.": [
+      "Ek maharet: {feats} birlikte gelir.",
+      "Ek maharetler: {feats} birlikte gelir."
+    ],
+    "Extra feat: {feats} waits until whoever runs the story allows it here. It stays on the character in your library.\u0000Extra feats: {feats} wait until whoever runs the story allows them here. They stay on the character in your library.": [
+      "Ek maharet: {feats}, hikâyeyi yöneten kişi burada izin verene kadar bekler. Kütüphanenizdeki karakterde kalır.",
+      "Ek maharetler: {feats}, hikâyeyi yöneten kişi burada izin verene kadar bekler. Kütüphanenizdeki karakterde kalırlar."
+    ],
+    "Extra feat: {feats} was left out of this table by whoever runs the story.\u0000Extra feats: {feats} were left out of this table by whoever runs the story.": [
+      "Ek maharet: {feats}, hikâyeyi yöneten kişi tarafından bu masanın dışında bırakıldı.",
+      "Ek maharetler: {feats}, hikâyeyi yöneten kişi tarafından bu masanın dışında bırakıldı."
+    ],
+    "Dies {count} year before being born.\u0000Dies {count} years before being born.": [
+      "Doğmadan {count} yıl önce ölüyor.",
+      "Doğmadan {count} yıl önce ölüyor."
+    ],
+    "Takes part in \"{event}\" {count} year before being born.\u0000Takes part in \"{event}\" {count} years before being born.": [
+      "Doğmadan {count} yıl önce \"{event}\" olayında yer alıyor.",
+      "Doğmadan {count} yıl önce \"{event}\" olayında yer alıyor."
+    ],
+    "Takes part in \"{event}\" {count} year after dying.\u0000Takes part in \"{event}\" {count} years after dying.": [
+      "Öldükten {count} yıl sonra \"{event}\" olayında yer alıyor.",
+      "Öldükten {count} yıl sonra \"{event}\" olayında yer alıyor."
+    ],
+    "Born {count} year before their parent, {parent}.\u0000Born {count} years before their parent, {parent}.": [
+      "Ebeveyni {parent} doğmadan {count} yıl önce doğmuş.",
+      "Ebeveyni {parent} doğmadan {count} yıl önce doğmuş."
     ]
   }
 }

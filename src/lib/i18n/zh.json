@@ -15150,7 +15150,127 @@
     "When it falls to three quarters of its hit points": "When it falls to three quarters of its hit points",
     "When it is bloodied (half its hit points)": "When it is bloodied (half its hit points)",
     "When it falls to a quarter of its hit points": "When it falls to a quarter of its hit points",
-    "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)"
+    "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)",
+    "Only you and whoever runs the story see this favour.": "只有你和主持故事的人能看到这份眷顾。",
+    "Worshipped by {names}": "信奉者：{names}",
+    "{error} The list was read again; check it before saving again.": "{error} 列表已重新读取，请检查后再保存。",
+    "The party has not heard of it yet": "队伍尚未听说过它",
+    "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "玩家在任何地方都看不到它：既不在他们的派系中，也不在角色可以信奉的神祇中。当故事向全桌说出它的名字，或你关闭此项时，它会自动变为已知。",
+    "Show it to the party": "向队伍公开",
+    "Keep it from the party": "对队伍隐藏",
+    "The party has not heard of it": "队伍没有听说过它",
+    "power {power}": "势力 {power}",
+    "Goal: {goal}": "目标：{goal}",
+    "Members: {list}": "成员：{list}",
+    "Only their player and whoever runs the story see this favour.": "只有该角色的玩家和主持故事的人能看到这份眷顾。",
+    "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "它们会原样留在这个工作坊中。保存到文件里的神祇重新导入后仍是神祇，但不带这些内容。",
+    "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "工作坊包会包含全部内容：等级、派系与神祇所珍视的事物、进度钟、线索和设定关键词。",
+    "What this would change": "这将带来的更改",
+    "What this would change could not be read.": "无法读取这将带来的更改。",
+    "This could not be made a god.": "无法将其设为神祇。",
+    "Worship": "信奉",
+    "This is lore about a god. A character can pick one as their patron only when it is a god in Factions.": "这是关于一位神祇的设定。只有当它在“派系”中是神祇时，角色才能选择它作为守护神。",
+    "Make this a god characters can worship": "将其设为角色可以信奉的神祇",
+    "Join this lore to {name}?": "将此设定并入 {name}？",
+    "Make {name} a god?": "将 {name} 设为神祇？",
+    "Factions already has a god called {name}. This entry's text goes under that god's own, and its blanks are filled from here; what it already says stands.": "“派系”中已有名为 {name} 的神祇。此条目的文字会接在该神祇原有文字之后，空白字段由此处填充；已有内容保持不变。",
+    "It moves from Lore to Factions with its text, fields, folder, other names, picture, hidden truth and notes. There you can give it ranks and say which deeds it holds dear.": "它会带着文字、字段、文件夹、别名、图片、隐藏真相和备注，从“设定”移到“派系”。你可以在那里为它设置等级，并说明它珍视哪些行为。",
+    "What points at it follows: {list}.": "指向它的内容会随之更新：{list}。",
+    "The party has not heard of {name}, and still will not have.": "队伍没有听说过 {name}，之后也仍然如此。",
+    "The party knows of {name}. This entry's text was not theirs to read, so it goes to the article only you read.": "队伍知道 {name}。但他们无权阅读此条目的文字，因此它会放入只有你能阅读的文章中。",
+    "The party knows of {name} already.": "队伍已经知道 {name}。",
+    "Not every player could read this, so it becomes a god the party has not heard of yet. No player sees it until the story names it or you show it in Factions.": "并非每位玩家都能阅读此内容，因此它会成为队伍尚未听说的神祇。在故事提到它或你在“派系”中公开它之前，任何玩家都看不到。",
+    "The players will see its name in Factions and in the patron god pick, with the start of its text as the line they read. The full text becomes the article, which only you read.": "玩家会在“派系”和守护神选择中看到它的名字，并看到文字开头作为简介。完整文字会成为只有你能阅读的文章。",
+    "The lore entry itself is gone afterwards: there is one {name}, not two. This cannot be undone.": "设定条目本身随后会消失：只保留一个 {name}，而不是两个。此操作无法撤销。",
+    "Its picture does not come along: the players would see it. Save it first if you want to keep it.": "它的图片不会随之移动，否则玩家会看到。如需保留，请先保存。",
+    "Its picture does not come along: that god has one. Save it first if you want to keep it.": "它的图片不会随之移动，因为该神祇已有图片。如需保留，请先保存。",
+    "Its tags do not come along: the players would see them.": "它的标签不会随之移动，否则玩家会看到。",
+    "Its attached PDF does not come along. Save the file first if you want to keep it.": "它附带的 PDF 不会随之移动。如需保留，请先保存文件。",
+    "Leave it as lore": "保留为设定",
+    "Join them": "合并",
+    "Make it a god": "设为神祇",
+    "gods characters can worship": "角色可以信奉的神祇",
+    "Factions keeps one type for its gods": "“派系”为神祇保留一个类型",
+    "Factions, as gods characters can worship": "派系，作为角色可以信奉的神祇",
+    "Use a secret from your world": "使用你世界中的秘密",
+    "None: this card has its own words": "无：此卡片使用自己的文字",
+    "The secret this card used is gone. The card keeps its words and clues.": "此卡片使用的秘密已不存在。卡片会保留其文字和线索。",
+    "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "保存后，卡片与秘密合为一体：文字相同，线索相同。卡片之前的文字保留在其早期版本中。",
+    "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "此卡片与 WorldForge 中的秘密是同一个。在任一处修改文字，两处都会一致。",
+    "Those feats could not be read.": "无法读取这些专长。",
+    "Could not save the answer.": "无法保存答复。",
+    "{name} brings an extra feat: {feat}": "{name} 带来一项额外专长：{feat}",
+    "{name}'s extra feat {feat} waits for whoever runs the story.": "{name} 的额外专长 {feat} 正等待主持故事的人决定。",
+    "Allow {feat} for {name}": "允许 {name} 使用 {feat}",
+    "Leave {feat} out for {name}": "不采用 {name} 的 {feat}",
+    "Leave out": "不采用",
+    "A feat you give here is extra: it spends no improvement, and everyone can see it is a gift.": "你在这里给予的专长是额外的：不消耗属性值提升，且所有人都能看到它是赠礼。",
+    "Change {name}'s scores, items, spells and feats, or give an extra feat": "更改 {name} 的属性值、物品、法术和专长，或给予额外专长",
+    "adjust {name}": "调整 {name}",
+    "adjust hero": "调整英雄",
+    "Could not save the feats.": "无法保存专长。",
+    "Extra feats for {name}": "{name} 的额外专长",
+    "A feat beyond what their level earned. It spends no improvement. At a table you do not run, whoever runs the story is asked before it counts.": "超出其等级所得的专长。它不消耗属性值提升。在并非由你主持的跑团桌上，需先征得主持故事的人同意才会生效。",
+    "No feats yet. A level's improvement can be one.": "还没有专长。升级时的属性值提升可以换成专长。",
+    "Change extra feats": "更改额外专长",
+    "Give an extra feat": "给予额外专长",
+    "Close the feat list": "关闭专长列表",
+    "Give another feat": "再给予一项专长",
+    "A sheet holds {count} extra feats at most.": "一张角色卡最多容纳 {count} 项额外专长。",
+    "Goes when you save, with everything it gave.": "保存后会移除，连同它给予的一切。",
+    "Take back {name}": "收回 {name}",
+    "{name}'s extra feat {feat} is left out of this table.": "{name} 的额外专长 {feat} 未被此桌采用。",
+    "Max HP {from} → {to}": "最大生命值 {from} → {to}",
+    "Requirement not met: {note}. You can still give it.": "未满足先决条件：{note}。你仍可以给予。",
+    "Requires: {note}": "先决条件：{note}",
+    "Extra feats are not part of the build: {list} comes back with everything it gives when you save.": "额外专长不属于构建内容：保存时 {list} 会连同它给予的一切一起恢复。",
+    "Gift from the GM": "GM 的赠礼",
+    "Gift from {name}": "{name} 的赠礼",
+    "Extra feat from {name}": "{name} 给予的额外专长",
+    "What do you want to work out? The smugglers of Gullhaven, say. Leave it empty to be asked.": "你想构思什么？例如古尔港的走私者。留空则由锻造来提问。",
+    "What to work out (optional)": "要构思的内容（可选）",
+    "Ask me a question": "向我提问",
+    "Working out: {topic}": "正在构思：{topic}",
+    "The interview so far": "到目前为止的访谈",
+    "Question:": "问题：",
+    "Your answer:": "你的回答：",
+    "This interview is as long as the forge can read whole. Forge what you said, then start another.": "此访谈已达到锻造能完整读取的长度。先锻造你说过的内容，再开始新的访谈。",
+    "Your answer. Say you do not know yet to be asked something else.": "你的回答。如果说还不知道，就会换个问题。",
+    "Your answer": "你的回答",
+    "Answer": "回答",
+    "Thinking of a question": "正在想问题",
+    "Ask the next question": "提出下一个问题",
+    "Start over": "重新开始",
+    "Forge what I said": "锻造我说的内容",
+    "How to tell the forge about the world": "如何向锻造讲述这个世界",
+    "Paste notes": "粘贴笔记",
+    "Be interviewed": "接受访谈",
+    "No notes yet? The forge asks you about the world one question at a time. When you have said enough, it lists what deserves an entry and you choose what to keep.": "还没有笔记？锻造会一次一个问题地询问你的世界。当你说得足够多时，它会列出值得建立条目的内容，由你选择保留哪些。",
+    "Dies before being born": "在出生前死亡",
+    "In an event outside their life": "出现在其生平之外的事件中",
+    "Born before a parent": "比父母更早出生",
+    "Places with nobody in them": "空无一人的地点",
+    "Factions with no members": "没有成员的派系",
+    "Secrets nobody keeps": "无人保守的秘密",
+    "Entries with every field empty": "所有字段均为空的条目",
+    "Found by reading the world's own dates, links and fields, with no AI. Nothing here changes the world: open an entry to fix it, and it leaves this list.": "通过读取世界自身的日期、链接和字段找出，未使用 AI。这里的内容不会更改世界：打开条目修正后，它就会从列表中消失。",
+    "The world is clean: no contradictions and no loose ends.": "世界一切正常：没有矛盾，也没有未完成之处。",
+    "Contradictions": "矛盾",
+    "Dates that cannot all be true. One of them is a mistake, or a story worth writing down.": "这些日期不可能全部成立。其中一个是错误，或是一段值得写下的故事。",
+    "No contradictions.": "没有矛盾。",
+    "Loose ends": "未完成之处",
+    "Corners nobody has filled in yet. None of these is wrong: fix the ones your table will reach.": "尚未有人填写的角落。它们都不算错误：处理你们会玩到的那些即可。",
+    "No loose ends.": "没有未完成之处。",
+    "Nobody lives here and nothing is located here.": "这里无人居住，也没有任何东西位于此处。",
+    "Nobody is a member.": "没有成员。",
+    "Nobody keeps the secret \"{title}\", which is about them.": "没有人保守与此条目有关的秘密“{title}”。",
+    "Nobody keeps the secret \"{title}\".": "没有人保守秘密“{title}”。",
+    "Nothing filled in yet: {fields}.": "尚未填写任何内容：{fields}。",
+    "That event is a draft.": "该事件是草稿。",
+    "That event is an alternate telling.": "该事件是另一种说法。",
+    "That parent is a draft.": "该父母条目是草稿。",
+    "That parent is an alternate telling.": "该父母条目是另一种说法。",
+    "Open Secrets": "打开秘密"
   },
   "contexts": {
     "Surface": {
@@ -17896,6 +18016,9 @@
     },
     "Realm": {
       "workshop.world.place.realm": "Realm"
+    },
+    "Take back": {
+      "feat.takeBack": "收回"
     }
   },
   "plurals": {
@@ -19066,6 +19189,62 @@
     "{count} natural 1\u0000{count} natural 1s": [
       "{count} natural 1",
       "{count} natural 1s"
+    ],
+    "what {count} faction or god holds dear and abhors\u0000what {count} factions and gods hold dear and abhor": [
+      "{count} 个派系或神祇的珍视与憎恶",
+      "{count} 个派系和神祇的珍视与憎恶"
+    ],
+    "{n} link\u0000{n} links": [
+      "{n} 个链接",
+      "{n} 个链接"
+    ],
+    "{n} date on the timeline\u0000{n} dates on the timeline": [
+      "时间线上的 {n} 个日期",
+      "时间线上的 {n} 个日期"
+    ],
+    "{n} secret\u0000{n} secrets": [
+      "{n} 个秘密",
+      "{n} 个秘密"
+    ],
+    "{n} mark on the Atlas\u0000{n} marks on the Atlas": [
+      "地图集上的 {n} 个标记",
+      "地图集上的 {n} 个标记"
+    ],
+    "{n} label on a prepared battle map opens this entry. It keeps its words and stops opening anything.\u0000{n} labels on prepared battle maps open this entry. They keep their words and stop opening anything.": [
+      "预备战斗地图上有 {n} 个标签会打开此条目。它会保留文字，但不再打开任何内容。",
+      "预备战斗地图上有 {n} 个标签会打开此条目。它们会保留文字，但不再打开任何内容。"
+    ],
+    "{n} of them the party has not heard of yet.\u0000{n} of them the party has not heard of yet.": [
+      "其中 {n} 个队伍尚未听说过。",
+      "其中 {n} 个队伍尚未听说过。"
+    ],
+    "Extra feat: {feats} comes along.\u0000Extra feats: {feats} come along.": [
+      "额外专长：{feats} 会一同带入。",
+      "额外专长：{feats} 会一同带入。"
+    ],
+    "Extra feat: {feats} waits until whoever runs the story allows it here. It stays on the character in your library.\u0000Extra feats: {feats} wait until whoever runs the story allows them here. They stay on the character in your library.": [
+      "额外专长：{feats} 需等待主持故事的人在此允许。它会保留在你角色库中的角色上。",
+      "额外专长：{feats} 需等待主持故事的人在此允许。它们会保留在你角色库中的角色上。"
+    ],
+    "Extra feat: {feats} was left out of this table by whoever runs the story.\u0000Extra feats: {feats} were left out of this table by whoever runs the story.": [
+      "额外专长：{feats} 未被主持故事的人在此桌采用。",
+      "额外专长：{feats} 未被主持故事的人在此桌采用。"
+    ],
+    "Dies {count} year before being born.\u0000Dies {count} years before being born.": [
+      "在出生前 {count} 年死亡。",
+      "在出生前 {count} 年死亡。"
+    ],
+    "Takes part in \"{event}\" {count} year before being born.\u0000Takes part in \"{event}\" {count} years before being born.": [
+      "在出生前 {count} 年参与“{event}”。",
+      "在出生前 {count} 年参与“{event}”。"
+    ],
+    "Takes part in \"{event}\" {count} year after dying.\u0000Takes part in \"{event}\" {count} years after dying.": [
+      "在死后 {count} 年参与“{event}”。",
+      "在死后 {count} 年参与“{event}”。"
+    ],
+    "Born {count} year before their parent, {parent}.\u0000Born {count} years before their parent, {parent}.": [
+      "比父母 {parent} 早出生 {count} 年。",
+      "比父母 {parent} 早出生 {count} 年。"
     ]
   }
 }
