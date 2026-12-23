@@ -21,6 +21,7 @@ import { listSheets } from "@/lib/db/sheets";
 import { dissolveTurn, holdPrune, listKeptRows, releasePrune } from "@/lib/db/turn-rows";
 import { publishWithSeq } from "@/lib/events";
 import { hiddenNow } from "@/lib/dm/board-hidden";
+import { standingOn } from "@/lib/dm/combatant";
 import { openTurnHeldForNobody, settleTurn, turnHolder } from "@/lib/dm/encounter-tools";
 import { publishEncounter } from "@/lib/dm/enemy-damage";
 import { partPair } from "@/lib/dm/enemy-riders";
@@ -185,7 +186,11 @@ export function takeOutOfFight(campaign: Campaign, enemyId: string): TakenOut | 
   return { name: enemy.displayName, hidden, lastFoe: Boolean(after) && !foeStanding(campaign.id) };
 }
 
+// Whether anyone still fights the party, as the fight's own end reads it: a
+// foe lying knocked out does not, and a character turned on the party does.
+// Read off the rows' status, the lead who took out the last goblin on its
+// feet was not asked whether the fight was over while another lay senseless.
 export function foeStanding(campaignId: string): boolean {
   const fight = getActiveEncounter(campaignId);
-  return Boolean(fight && listEnemies(fight.id).some((enemy) => enemy.status === "alive" && fight.sides[enemy.id] !== "party"));
+  return Boolean(fight && standingOn(campaignId, fight, "foe").length);
 }
