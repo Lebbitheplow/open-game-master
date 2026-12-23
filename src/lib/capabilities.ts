@@ -199,6 +199,11 @@ export const SERVER_FEATURES = {
   // shaken out of Sleep or Hypnotic Pattern. The Hand's Wake card and the
   // console's "Shake awake" ask for it; an older host refuses the action.
   shakeAwake: true,
+  // take_action's rally (issue 1501, step 3): an enemy spends its action to
+  // call the broken on its side back, and the server rolls their saves. The
+  // console's "Rally the broken" asks for it; an older host refuses the
+  // action.
+  enemyRally: true,
   // The Hand's Mount card (hand-mount-logic.ts): the "mount" action of a
   // basic card and the creature it names. An older host's actions route
   // refuses the message, so the card is not dealt there.

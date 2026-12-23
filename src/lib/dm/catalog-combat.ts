@@ -449,6 +449,9 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
           { value: "improvise", label: "Improvise", host: IMPROVISED },
           // An older host refuses it (capabilities.ts shakeAwake).
           { value: "wake", label: "Shake a sleeper awake (Sleep, Hypnotic Pattern)", host: "shakeAwake" },
+          // An enemy's alone, with Enemy acting (issue 1501, rally.ts). An
+          // older host refuses it (capabilities.ts enemyRally).
+          { value: "rally", label: "Rally the broken (an enemy calls its side back)", host: "enemyRally" },
         ],
       },
       { name: "bonus", label: "As a bonus action", kind: "boolean", help: "Cunning Action, Step of the Wind, Patient Defense." },
@@ -537,7 +540,7 @@ export const COMBAT_ADJUDICATIONS: CatalogEntry[] = [
         name: "enemyId",
         label: "Enemy acting",
         kind: "enemy",
-        help: "Instead of a character: an enemy taking Dash, Disengage, Dodge, Escape from a grapple or a spell's hold (Web, Entangle, Maze, Irresistible Dance), Wake for an ally beside it, or Use an Object with Manacles on an Ally. It spends the enemy's action; move it afterward with Move a token.",
+        help: "Instead of a character: an enemy taking Dash, Disengage, Dodge, Escape from a grapple or a spell's hold (Web, Entangle, Maze, Irresistible Dance), Wake for an ally beside it, Rally for the broken on its side, or Use an Object with Manacles on an Ally. It spends the enemy's action; move it afterward with Move a token.",
         // Sent under the name that server reads: it knows escapingEnemyId,
         // and dropped enemyId, so an escape from the console failed there.
         host: {

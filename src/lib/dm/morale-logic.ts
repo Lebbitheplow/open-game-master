@@ -161,10 +161,14 @@ const CAUSE_WORDS: Record<MoraleTest["cause"], string> = {
 // What the damage call's result says of a test, for the GM alone: who broke,
 // who held, and what a broken creature does. Said once, here, when it
 // happens; the fight state afterwards carries one word.
+// `rallier`: the side's leader, standing with its nerve whole (rally-logic.ts
+// rallyLeader). Named here, the one time it matters, so the GM learns of the
+// rally from the blow that made one possible and from nowhere else.
 export function moraleReport(
   test: Pick<MoraleTest, "cause" | "dc">,
   rolled: ReadonlyArray<{ name: string; total: number | null; broke: boolean }>,
   everyoneBroken: boolean,
+  rallier: string | null = null,
 ): string {
   const said = (entry: { name: string; total: number | null }) => `${entry.name} (WIS save ${entry.total ?? "failed"})`;
   const broke = rolled.filter((entry) => entry.broke);
@@ -178,6 +182,9 @@ export function moraleReport(
   }
   if (everyoneBroken) {
     parts.push(ALL_BROKEN_LINE);
+  }
+  if (rallier && broke.length) {
+    parts.push(`${rallier} can rally ${broke.length === 1 ? "it" : "them"} with its action (take_action rally).`);
   }
   return parts.join(" ");
 }

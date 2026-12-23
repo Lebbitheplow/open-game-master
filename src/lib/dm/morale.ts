@@ -22,6 +22,7 @@ import { immuneToCondition } from "@/lib/dm/damage-logic";
 import { rollEnemySave } from "@/lib/dm/forced-save";
 import { isDefeated } from "@/lib/dm/knockout";
 import { moraleReport, moraleTest, sideBroken, type MoraleCreature } from "@/lib/dm/morale-logic";
+import { rallyLeader } from "@/lib/dm/rally-logic";
 import { saveSaid } from "@/lib/roll-parts";
 import { serverEnv } from "@/lib/server-env";
 import { isConditionNamed } from "@/lib/srd/feature-names";
@@ -88,7 +89,12 @@ export function moraleAfterBlow(campaign: Campaign, turn: DmTurn, encounter: Enc
     }
     return [{ name: enemy.displayName, total: save.total, broke: !save.success }];
   });
-  return moraleReport(test, rolled, everyFoeBroken(encounter));
+  // Read again: the leader may be one of those who just rolled. One asleep
+  // calls nobody back, so it is not named.
+  const side = moraleSide(encounter).map(asCreature);
+  const leaderId = rallyLeader(side);
+  const rallier = side.find((creature) => creature.id === leaderId && !creature.asleep);
+  return moraleReport(test, rolled, everyFoeBroken(encounter), rallier?.name ?? null);
 }
 
 // Whether every enemy still standing against the party has broken. Not while

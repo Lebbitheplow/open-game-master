@@ -269,6 +269,16 @@ const ENEMY_ACTION = {
     },
     args: (t) => ({ targetEnemyId: far(t) }),
   },
+  // The second goblin's nerve has failed and the first is their captain: the
+  // AI's rally is the side's leader's alone (src/lib/dm/rally.ts).
+  rally: {
+    prelude: async (t) => {
+      const { setEnemyBroken } = await import("../../src/lib/db/encounters.ts");
+      t.kit.setEnemy(adj(t), { stats: { cr: 1 } });
+      setEnemyBroken(far(t), true);
+    },
+    args: () => ({}),
+  },
 };
 
 export function enemyRows(catalog) {
