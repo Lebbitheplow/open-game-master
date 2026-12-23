@@ -13204,7 +13204,25 @@
     "Forests": "Ormanlar",
     "Aridity": "Kuraklık",
     "Coastline": "Kıyı şeridi",
-    "Cold": "Soğuk"
+    "Cold": "Soğuk",
+    "I attack recklessly.": "Pervasızca saldırıyorum.",
+    "If it hits, I use Stunning Strike.": "İsabet ederse Sersemletici Vuruş kullanıyorum.",
+    "I strike to knock them out, not to kill.": "Öldürmek için değil, bayıltmak için vuruyorum.",
+    "I spend my Inspiration on it.": "İlhamımı bu saldırıda harcıyorum.",
+    "If it misses, I use Stroke of Luck.": "Iskalarsa Şans Darbesi kullanıyorum.",
+    "If it hits, I use Hurl Through Hell.": "İsabet ederse Cehennemden Fırlat kullanıyorum.",
+    "I trade its advantage for Rapid Strike.": "Bu saldırının avantajını Hızlı Darbe ile takas ediyorum.",
+    "I trade accuracy for damage on it.": "Bu saldırıda isabetten feragat edip hasarı artırıyorum.",
+    "I spend a luck point on it.": "Bu saldırıda bir şans puanı harcıyorum.",
+    "If it is a critical hit, I stun them instead of doubling the damage.": "Kritik isabet olursa hasarı ikiye katlamak yerine hedefi sersemletiyorum.",
+    "If it hits, Open Hand Technique knocks them prone.": "İsabet ederse Açık El Tekniği hedefi yere düşürür.",
+    "If it hits, Open Hand Technique pushes them away.": "İsabet ederse Açık El Tekniği hedefi uzağa iter.",
+    "If it hits, Open Hand Technique takes their reactions.": "İsabet ederse Açık El Tekniği hedefin tepkilerini elinden alır.",
+    "I try to grapple {who}{bonus}.": "{who} hedefini{bonus} yakalamaya çalışıyorum.",
+    "I shove {who}{bonus}.": "{who} hedefini{bonus} itiyorum.",
+    "as a ritual": "ritüel olarak",
+    "I begin casting {spell}{slot}.": "{spell}{slot} büyüsünü yapmaya başlıyorum.",
+    "I finish casting {spell}{picked}.": "{spell}{picked} büyüsünü tamamlıyorum."
   },
   "contexts": {
     "Surface": {
@@ -16923,6 +16941,18 @@
     "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
       "Siz atarken bu can zarının zarları değişti: şimdi {expression}, {count} zar, ve {sent} geldi. Hiç can zarı harcanmadı; karakter sayfasının şimdi gösterdiğini atın.",
       "Siz atarken bu can zarının zarları değişti: şimdi {expression}, {count} zar, ve {sent} geldi. Hiç can zarı harcanmadı; karakter sayfasının şimdi gösterdiğini atın."
+    ],
+    "{count} dart\u0000{count} darts": [
+      "{count} ok",
+      "{count} ok"
+    ],
+    "{count} ray\u0000{count} rays": [
+      "{count} ışın",
+      "{count} ışın"
+    ],
+    "{count} beam\u0000{count} beams": [
+      "{count} demet",
+      "{count} demet"
     ]
   }
 }

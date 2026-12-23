@@ -12930,7 +12930,25 @@
     "Forests": "森林",
     "Aridity": "干旱度",
     "Coastline": "海岸线",
-    "Cold": "寒冷"
+    "Cold": "寒冷",
+    "I attack recklessly.": "我鲁莽攻击。",
+    "If it hits, I use Stunning Strike.": "如果命中，我使用震慑拳。",
+    "I strike to knock them out, not to kill.": "我出手是为了击昏目标，而不是杀死目标。",
+    "I spend my Inspiration on it.": "我把激励用在这次攻击上。",
+    "If it misses, I use Stroke of Luck.": "如果失手，我使用幸运一击。",
+    "If it hits, I use Hurl Through Hell.": "如果命中，我使用投入地狱。",
+    "I trade its advantage for Rapid Strike.": "我放弃这次攻击的优势，换取迅捷打击。",
+    "I trade accuracy for damage on it.": "我在这次攻击上牺牲准头换取伤害。",
+    "I spend a luck point on it.": "我在这次攻击上花费一个幸运点。",
+    "If it is a critical hit, I stun them instead of doubling the damage.": "如果是重击，我震慑目标，而不让伤害翻倍。",
+    "If it hits, Open Hand Technique knocks them prone.": "如果命中，散打技艺会将目标击倒在地。",
+    "If it hits, Open Hand Technique pushes them away.": "如果命中，散打技艺会将目标推开。",
+    "If it hits, Open Hand Technique takes their reactions.": "如果命中，散打技艺会使目标无法使用反应。",
+    "I try to grapple {who}{bonus}.": "我试图擒抱 {who}{bonus}。",
+    "I shove {who}{bonus}.": "我推撞 {who}{bonus}。",
+    "as a ritual": "作为仪式",
+    "I begin casting {spell}{slot}.": "我开始施展 {spell}{slot}。",
+    "I finish casting {spell}{picked}.": "我完成施展 {spell}{picked}。"
   },
   "contexts": {
     "Surface": {
@@ -16641,6 +16659,18 @@
     "The dice for this hit die changed while you rolled: it is {expression} now, {count} die, and {sent} came in. No hit die was spent; roll what the sheet shows now.\u0000The dice for this hit die changed while you rolled: it is {expression} now, {count} dice, and {sent} came in. No hit die was spent; roll what the sheet shows now.": [
       "你投掷时这个生命骰的骰子变了：现在是 {expression}，共 {count} 个骰子，而收到了 {sent} 个。没有消耗生命骰；请按角色卡现在显示的内容投掷。",
       "你投掷时这个生命骰的骰子变了：现在是 {expression}，共 {count} 个骰子，而收到了 {sent} 个。没有消耗生命骰；请按角色卡现在显示的内容投掷。"
+    ],
+    "{count} dart\u0000{count} darts": [
+      "{count} 支飞弹",
+      "{count} 支飞弹"
+    ],
+    "{count} ray\u0000{count} rays": [
+      "{count} 道射线",
+      "{count} 道射线"
+    ],
+    "{count} beam\u0000{count} beams": [
+      "{count} 道光束",
+      "{count} 道光束"
     ]
   }
 }

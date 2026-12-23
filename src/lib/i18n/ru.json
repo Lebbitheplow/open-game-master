@@ -21381,7 +21381,20 @@
     "Forests": "Леса",
     "Aridity": "Засушливость",
     "Coastline": "Береговая линия",
-    "Cold": "Холод"
+    "Cold": "Холод",
+    "I attack recklessly.": "Я атакую безрассудно.",
+    "If it hits, I use Stunning Strike.": "При попадании я применяю Ошеломляющий удар.",
+    "I strike to knock them out, not to kill.": "Я бью, чтобы вырубить, а не убить.",
+    "I spend my Inspiration on it.": "Я трачу на эту атаку своё Вдохновение.",
+    "If it misses, I use Stroke of Luck.": "При промахе я применяю Удачу.",
+    "If it hits, I use Hurl Through Hell.": "При попадании я применяю Бросок сквозь ад.",
+    "I trade its advantage for Rapid Strike.": "Я меняю преимущество этой атаки на Стремительный удар.",
+    "If it hits, Open Hand Technique knocks them prone.": "При попадании Техники открытой ладони сбивают цель с ног.",
+    "If it hits, Open Hand Technique pushes them away.": "При попадании Техники открытой ладони отталкивают цель.",
+    "If it hits, Open Hand Technique takes their reactions.": "При попадании Техники открытой ладони лишают цель реакций.",
+    "as a ritual": "ритуалом",
+    "I begin casting {spell}{slot}.": "Я начинаю накладывать заклинание {spell}{slot}.",
+    "I finish casting {spell}{picked}.": "Я заканчиваю накладывать заклинание {spell}{picked}."
   },
   "contexts": {
     "Home": {
@@ -33592,6 +33605,24 @@
       "few": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кости, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
       "many": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} костей, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист.",
       "other": "Пока вы бросали, кости для этой кости хитов изменились: теперь это {expression}, {count} кости, а пришло {sent}. Ни одна кость хитов не потрачена; бросьте то, что сейчас показывает лист."
+    },
+    "{count} dart\u0000{count} darts": {
+      "one": "{count} дротик",
+      "few": "{count} дротика",
+      "many": "{count} дротиков",
+      "other": "{count} дротика"
+    },
+    "{count} ray\u0000{count} rays": {
+      "one": "{count} луч",
+      "few": "{count} луча",
+      "many": "{count} лучей",
+      "other": "{count} луча"
+    },
+    "{count} beam\u0000{count} beams": {
+      "one": "{count} луч",
+      "few": "{count} луча",
+      "many": "{count} лучей",
+      "other": "{count} луча"
     }
   }
 }
