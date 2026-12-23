@@ -72,6 +72,13 @@ something else.
 
 - **Names.** Files are kebab-case, React components PascalCase, events and
   DM tool names snake_case.
+- **Names in the data layer** (`src/lib/db/`). A function's first word says
+  what it does to the row: `get` reads one (null when it is not there), `list`
+  reads several, `insert` adds a row, `update` changes the fields it is
+  given, `set` writes one value or state, `delete` removes the row, and
+  `save` writes a whole record whether or not it was there. Older functions
+  also say `create`, `patch`, `upsert`, `remove` or `forget`; leave them as
+  they are and name new ones from this list.
 - **Pure logic in `*-logic.ts`.** Rules, parsing and decisions live in
   modules with no database, network or model call, so a test imports them
   directly. The file that reads the database or calls the model sits beside
@@ -106,6 +113,9 @@ artwork, the addon framework, settings and controls, releases.
    kind (above). It refuses in the order
    [tool-errors.ts](../src/lib/dm/tool-errors.ts) describes:
    `scripts/test-check-order.mjs` holds every family to it.
+   Every field in the definition is one the handler's schema names:
+   `scripts/test-tool-fields-read.mjs` sends each and fails on one nothing
+   reads.
 2. Add it to the adjudication catalog (`src/lib/dm/catalog-*.ts`) so a human
    GM can do from the console what the AI GM does with the tool.
    `scripts/test-invoke-catalog.mjs` fails until you do.
