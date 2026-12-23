@@ -88,7 +88,9 @@ export const ambienceTools: ToolDef[] = [
             // Listed and not an enum: a cue a fight suggests is no part of the
             // list, and a backend that holds arguments to an enum could never
             // send one. handlePlaySting checks the id either way.
-            description: `An optionalStings cue, or: ${sceneStingIds().join(", ")}. roar is an eldritch moan.`,
+            // Two sentences: a small window's compact set keeps the first
+            // (tool-profiles.ts firstSentence), which has to hold cues it can use.
+            description: `An optionalStings cue, or: ${sceneStingIds().slice(0, 8).join(", ")}. Or: ${sceneStingIds().slice(8).join(", ")}. roar is an eldritch moan.`,
           },
         },
         required: ["cue"],
@@ -203,7 +205,7 @@ export function handlePlaySting(
   }
   const cue = cueById(args.cue);
   if (!cue || cue.layer !== "sting") {
-    return { error: `"${args.cue}" is not a sting. Use one from the tool's list, or a cue optionalStings named.`, retry: true };
+    return { error: `"${args.cue}" is not a sting. Use one of ${sceneStingIds().join(", ")}, or a cue optionalStings named.`, retry: true };
   }
   if (takenByScare?.(cue.id)) {
     return { ok: true, played: cue.label };

@@ -122,6 +122,7 @@ const REGISTRY = {
   "story-translation.ts:__odmTranslationLanes": { kind: PLUMBING, what: "translations waiting their turn: empty, the next page load asks for the newest again and an older one has its Translate button" },
   "story-translation.ts:__odmTranslationsSent": { kind: PLUMBING, what: "the words each message was last sent in: empty, a stored translation is sent once more" },
   "story-translation.ts:__odmTranslationsMaking": { kind: PLUMBING, what: "translations under way right now, so two askers wait for one call" },
+  "story-translation.ts:__odmTranslationsFailed": { kind: PLUMBING, what: "when a message last failed to translate, so it is let rest: empty, it is tried once more" },
   "story-translation.ts:__odmTranslatedLines": { kind: PLUMBING, what: "lines just translated: empty, a post sent again is translated once more" },
   "suggest.ts:__odmSuggestSeats": { kind: PLUMBING, what: "Suggest: each player's last answer, the ask under way and their recent asks; a restart costs one repeated ask" },
   "turn-warmup.ts:__odmTurnHeads": { kind: PLUMBING, what: "prompt warm-ups" },
