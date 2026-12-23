@@ -18,14 +18,14 @@ import { d20Expression, rollExpression } from "@/lib/dice";
 import { hitDiceOf, hitDiceText, hitPointsFromRoll } from "@/lib/bestiary/hit-points-logic";
 import type { EnemyStats } from "@/lib/bestiary/statblock";
 import { serverEnv } from "@/lib/server-env";
-import { resolveMonster } from "@/lib/bestiary";
+import { bestiaryFor, resolveMonster } from "@/lib/bestiary";
 import { listNpcs, type Npc } from "@/lib/db/npcs";
 import { storedRace } from "@/lib/npc-race";
 import { GENDERS, type Gender } from "@/lib/gender";
 import { pickedGender } from "@/lib/actor-sex-logic";
 import { synthesizeStats } from "@/lib/bestiary/synthesize";
 import { encounterCeiling, evaluateEncounter } from "@/lib/srd/encounter-math";
-import { nameArrivals, spliceIntoOrder } from "@/lib/dm/encounter-logic";
+import { nameArrivals, spliceIntoOrder, unnumbered } from "@/lib/dm/encounter-logic";
 import { findSpawnTiles } from "@/lib/battlemap/tactics";
 import { occupiedTiles } from "@/lib/battlemap/view";
 import { enemyFootprint } from "@/lib/battlemap/footprint";
@@ -82,6 +82,21 @@ export const enemyRequestSchema = z.object({
   hidden: z.preprocess((value) => (value === true || value === "true" ? true : undefined), z.boolean().optional()),
 });
 export type EnemyRequest = z.infer<typeof enemyRequestSchema>;
+
+// Offer the GM one choice per kind of arrival, once, even for a whole
+// pack. A named NPC or a custom reskin may only share the monster's stats.
+export function arrivalSounds(campaign: Campaign, arrivals: EncounterEnemy[]) {
+  if (!campaign.gameSettings.ambienceEnabled) return {};
+  const bySlug = new Map(bestiaryFor(campaign.gameSettings).map((entry) => [entry.slug, entry]));
+  const suggestions = arrivals.flatMap(({ slug, displayName }) => {
+    const entry = bySlug.get(slug);
+    if (!entry?.sounds || !Object.values(entry.sounds).some(Boolean)) return [];
+    if (displayName !== entry.name && unnumbered(displayName).base !== entry.name) return [];
+    bySlug.delete(slug);
+    return [{ name: entry.name, ...entry.sounds }];
+  });
+  return suggestions.length ? { optionalStings: suggestions } : {};
+}
 
 export type ResolvedEnemyRequest = {
   slug: string;
@@ -718,6 +733,7 @@ export function handleAddEnemies(
 
   return {
     ok: true,
+    ...arrivalSounds(campaign, [...inserted, ...back].filter((enemy) => !unseenIds.has(enemy.id))),
     added: [
       ...[...inserted, ...back].map((enemy) => {
         const carry = arriving.find((_, index) => inserted[index]?.id === enemy.id)?.carry ?? rejoining.find((entry) => entry.id === enemy.id)?.carry;

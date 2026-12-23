@@ -67,7 +67,7 @@ import { repeatedWave } from "@/lib/dm/repeated-wave";
 import { fightingParty, keepThePeople, MAX_COMBATANTS, rosterBudget } from "@/lib/dm/party-budget";
 import { suggestEnemies } from "@/lib/bestiary";
 import { paintFightingCast } from "@/lib/dm/fight-portraits";
-import { carriedIndexes, enemyRequestSchema, enterHidden, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
+import { arrivalSounds, carriedIndexes, enemyRequestSchema, enterHidden, fieldedStats, groupInitiatives, ledIndexes, pairLine, resolveEnemyRequests, UNSEEN_SPAWN_NOTE } from "@/lib/dm/encounter-spawn";
 import { linkPairs, onOwnToken, seatFreedMounts, takingOwnTurn, unseatLedMounts } from "@/lib/dm/enemy-riders";
 import { arrivalsFor, unknownReturning } from "@/lib/dm/foe-return";
 import { fieldPartyNpcs, partyNpcRows } from "@/lib/dm/party-npcs-fight";
@@ -619,6 +619,7 @@ function handleStartEncounter(
   return {
     ok: true,
     encounterId: encounter.id,
+    ...arrivalSounds(campaign, enemies.filter((_, index) => !rows[index]?.hidden)),
     enemies: enemies.map((enemy, index) => {
       const carry = arrivals.carries[index];
       return {

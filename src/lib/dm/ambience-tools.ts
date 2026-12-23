@@ -87,7 +87,7 @@ export const ambienceTools: ToolDef[] = [
             type: "string",
             enum: cueIds("sting"),
             description:
-              "Use beast_roar for animals, dragon_roar for dragons and roar only for an eldritch moan.",
+              "Prefer a fitting optionalStings cue for a monster. Use beast_roar for a large animal, dragon_roar for dragons and roar for an eldritch moan. footsteps_approaching is hallway heels. footsteps_running fits small bipeds. Use paws_running for wolves, shallow_wading for lizardfolk and splash for a plunge. Use drone_pass for small drones, heavy_drone for Strike Drone Heavy and arena_roar for champions. Use electric_arc for sparks and heavy_electric_arc for large discharges.",
           },
         },
         required: ["cue"],
