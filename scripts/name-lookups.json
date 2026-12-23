@@ -4131,6 +4131,11 @@
       ]
     ],
     "lib/battlemap/hand-display.ts#partial": [["parse",12,"display formatting and parsing of action/hand strings"],["key",1,"Card type prefix in the display reader."],["parse",1,"a cast variant after a spell effect's name (fire shield (cold), magic weapon +1): the name read through the spells table, the damage type through its own words"]],
+    "lib/i18n/engine-lines.ts#partial": [["parse",6,"the engine's own refusal sentences read by their whole pattern, to show them in the reader's words; a sentence no pattern reads keeps the engine's English, and no record is read by a name in it"]],
+    "lib/i18n/engine-lines.ts#number": [["parse",1,"a count the engine wrote with its thousands marked, checked by its pattern, to write it the reader's way"]],
+    "lib/ambience/top-up.ts#partial": [["key",2,"the shipped library's own file names, whole, and the .part ending this module gives a file it is writing"]],
+    "lib/ambience/top-up.ts#whole": [["key",3,"where a track came from (pack), and how a file is stored in a zip"]],
+    "lib/ambience/top-up.ts#keyed": [["key",2,"the project's pins by the shipped file's whole name"]],
     "lib/battlemap/cast-refusal-words.ts#partial": [["parse",2,"the cast guard's refusal sentences read by their whole pattern, to show them in the reader's words; a sentence no pattern reads keeps the engine's English"]],
     "lib/battlemap/hand-display.ts#keyed": [
       [

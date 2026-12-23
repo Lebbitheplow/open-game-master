@@ -23,6 +23,8 @@ import { recordsChanged } from "@/lib/workshop/record-events";
 import { normalizeLoreAliases, normalizeLorePriority } from "@/lib/dm/lore-keys-logic";
 import { loreAliasesOf, setLoreAliases } from "@/lib/db/world-forge";
 import { playerLore } from "@/lib/worldforge/player-view-logic";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -80,31 +82,32 @@ export async function POST(
   { params }: { params: Promise<{ campaignId: string }> },
 ) {
   const { campaignId } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId, request);
   if (isErrorResponse(context)) {
     return context;
   }
   const parsed = loreEntryBodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Invalid lore entry." }, { status: 400 });
+    return Response.json({ error: t("Invalid lore entry.") }, { status: 400 });
   }
   const raw = parsed.data;
   // Over the cap is refused with what would be lost, never cut (issue #302).
   const overflow = loreBodyOverflow(raw.body);
   if (overflow) {
-    return Response.json({ error: overflow }, { status: 400 });
+    return Response.json({ error: engineLine(overflow, t) }, { status: 400 });
   }
   const input = normalizeLoreInput(raw);
   if (!input) {
-    return Response.json({ error: "Invalid lore entry." }, { status: 400 });
+    return Response.json({ error: t("Invalid lore entry.") }, { status: 400 });
   }
   // The picture went through /api/upload first; only a path this app wrote
   // is accepted, and anything else is refused rather than sanitized.
   if (raw.imagePath !== undefined && raw.imagePath !== "" && !isUploadedImagePath(raw.imagePath)) {
-    return Response.json({ error: "Not an uploaded file." }, { status: 400 });
+    return Response.json({ error: t("Not an uploaded file.") }, { status: 400 });
   }
   if (raw.attachmentPath !== undefined && raw.attachmentPath !== "" && !isUploadedPdfPath(raw.attachmentPath)) {
-    return Response.json({ error: "Not an uploaded PDF." }, { status: 400 });
+    return Response.json({ error: t("Not an uploaded PDF.") }, { status: 400 });
   }
   const entry = insertLoreEntry({
     campaignId,

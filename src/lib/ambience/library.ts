@@ -123,7 +123,7 @@ function shippedCredits(): AmbienceLock {
   }
 }
 
-function shippedPins(): Record<string, TrackCredit & { sha256?: string }> {
+export function shippedPins(): Record<string, TrackCredit & { sha256?: string }> {
   return shippedSources as Record<string, TrackCredit & { sha256?: string }>;
 }
 
@@ -158,17 +158,19 @@ function shippedFileHere(file: string, entry: TrackCredit): boolean {
   return fileSha256(file) === pin.sha256;
 }
 
-export function readLock(): AmbienceLock {
+// What the lock file itself holds, or null when there is none: every track
+// this server was given, without the shipped credits readLock adds.
+export function readLockFile(): AmbienceLock | null {
   let parsed: unknown;
   try {
     parsed = JSON.parse(readFileSync(lockPath(), "utf8"));
   } catch {
-    return shippedCredits();
+    return null;
   }
   if (!parsed || typeof parsed !== "object") {
-    return shippedCredits();
+    return null;
   }
-  const lock: AmbienceLock = shippedCredits();
+  const lock: AmbienceLock = {};
   for (const [key, value] of Object.entries(parsed as Record<string, unknown>)) {
     if (!value || typeof value !== "object") {
       continue;
@@ -177,7 +179,7 @@ export function readLock(): AmbienceLock {
     // The first lock was keyed by cue id with the file inside the entry;
     // one file per cue, so that key and this one name the same thing.
     const file = parseTrackFile(key) ? key : text(entry.file);
-    if (!file || !parseTrackFile(file) || shippedFileHere(file, entry)) {
+    if (!file || !parseTrackFile(file)) {
       continue;
     }
     lock[file] = {
@@ -189,6 +191,16 @@ export function readLock(): AmbienceLock {
       ...(text(entry.url) ? { url: text(entry.url) } : {}),
       ...(entry.cut ? { cut: entry.cut } : {}),
     };
+  }
+  return lock;
+}
+
+export function readLock(): AmbienceLock {
+  const lock: AmbienceLock = shippedCredits();
+  for (const [file, entry] of Object.entries(readLockFile() ?? {})) {
+    if (!shippedFileHere(file, entry)) {
+      lock[file] = entry;
+    }
   }
   return lock;
 }

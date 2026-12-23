@@ -4,7 +4,7 @@ import { type LastSave } from "@/lib/dm/last-save";
 import { triggerRecords } from "@/lib/dm/reaction-triggers";
 import type { TriggerRecordView } from "@/lib/srd/trigger-table";
 import { defaultSide, type CombatSide } from "@/lib/dm/combat-sides-logic";
-import { sideOf } from "@/lib/dm/combatant";
+import { nerveBroken, sideOf } from "@/lib/dm/combatant";
 import { lairChoices, legendaryProfile } from "@/lib/dm/legendary-logic";
 import { enemyActionsView, type PublicEnemyActions, type PublicEnemyMovement } from "@/lib/dm/enemy-actions-view";
 import { enemyMoveBudget } from "@/lib/dm/enemy-speed";
@@ -168,6 +168,11 @@ export type PublicEncounter = {
     maxHp?: number;
     ac?: number;
     initiative?: number | null;
+    // DM view only: its nerve failed a morale save (src/lib/dm/morale.ts), so
+    // it runs or yields until the person running the fight steadies it
+    // (/dm/steady). Absent while it holds, and from an older server, so a
+    // screen that sees it always has the route behind it.
+    broken?: true;
     // DM view only: legendary actions left this round and resistances
     // left this fight (docs/vtt-parity-implementation-plan.md 4.1).
     legendary?: { actions: number; actionsMax: number; resistances: number; resistancesMax: number };
@@ -558,6 +563,7 @@ export function publicEncounter(
             // What its attackers roll against, as GAME STATE says it.
             ac: enemyAcWithEffects(encounter.campaignId, enemy),
             initiative: enemy.initiative,
+            ...(enemy.status === "alive" && nerveBroken(encounter, enemy) ? { broken: true as const } : {}),
             ...legendaryView(encounter, enemy),
             actions: enemyActionsView(encounter, enemy, movementView(encounter, enemy, board), lair ?? undefined),
           }

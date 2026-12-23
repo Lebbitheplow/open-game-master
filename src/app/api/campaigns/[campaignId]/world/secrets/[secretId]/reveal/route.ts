@@ -6,6 +6,8 @@ import { publishEphemeral } from "@/lib/events";
 import { z } from "zod";
 import { loreEntryBodySchema } from "@/lib/schemas/lore-entry";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -24,35 +26,36 @@ const revealSchema = loreEntryBodySchema.pick({ category: true, title: true, bod
 // its secret as it was.
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; secretId: string }> }) {
   const { campaignId, secretId } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
   }
   if (context.campaign.kind === "workshop") {
-    return Response.json({ error: "A workshop has no party to tell. Reveal it from a campaign's World tab." }, { status: 400 });
+    return Response.json({ error: t("A workshop has no party to tell. Reveal it from a campaign's World tab.") }, { status: 400 });
   }
   const parsed = revealSchema.safeParse(await request.json().catch(() => ({})));
   if (!parsed.success) {
-    return Response.json({ error: "Write what the party learns: a title and the words they will read." }, { status: 400 });
+    return Response.json({ error: t("Write what the party learns: a title and the words they will read.") }, { status: 400 });
   }
   const raw = parsed.data;
   // Over the cap is refused with what would be lost, never cut (issue #302).
   const overflow = loreBodyOverflow(raw.body);
   if (overflow) {
-    return Response.json({ error: overflow }, { status: 400 });
+    return Response.json({ error: engineLine(overflow, t) }, { status: 400 });
   }
   const told = normalizeLoreInput({ category: raw.category ?? "other", title: raw.title, body: raw.body });
   if (!told) {
-    return Response.json({ error: "Write what the party learns: a title and the words they will read." }, { status: 400 });
+    return Response.json({ error: t("Write what the party learns: a title and the words they will read.") }, { status: 400 });
   }
   // A handout is the DM seat's to put up, as "Show this now" is (dm/invoke).
   const show = raw.show === true;
   if (show && !isDm(context)) {
-    return Response.json({ error: "Only the Game Master can put a handout on every screen." }, { status: 403 });
+    return Response.json({ error: t("Only the Game Master can put a handout on every screen.") }, { status: 403 });
   }
   const outcome = revealSecret(campaignId, secretId, told);
   if ("error" in outcome) {
-    return Response.json({ error: outcome.error }, { status: outcome.status ?? 400 });
+    return Response.json({ error: engineLine(outcome.error, t) }, { status: outcome.status ?? 400 });
   }
   const { entry } = outcome;
   if (show) {

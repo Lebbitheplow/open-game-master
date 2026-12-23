@@ -4,7 +4,7 @@ import { visibleWalk } from "@/lib/battlemap/confirmed-walk";
 import { speedCannotBeReduced } from "@/lib/srd/genre-b-post-apocalyptic";
 import { readiedReleaseFor } from "@/lib/dm/readied-release";
 import { ambushRound } from "@/lib/dm/turn-extra-attacks-logic";
-import { tokenSides } from "@/lib/dm/combatant";
+import { nerveBroken, tokenSides } from "@/lib/dm/combatant";
 import { getCampaignById, getFloor } from "@/lib/db/campaigns";
 import { actingSheetFor } from "@/lib/character-seat";
 import { getClock } from "@/lib/db/clock";
@@ -70,7 +70,7 @@ import { viewZones } from "@/lib/dm/zone-view";
 import { addSilenceChips, movesProne, viewerMoves } from "@/lib/battlemap/view-moves";
 import { windStepOn } from "@/lib/dm/jump-reach";
 import { undoableMove, undoOffer } from "@/lib/battlemap/move-undo";
-import { knownTerrain, shownTerrain } from "@/lib/battlemap/unseen";
+import { knownTerrain, shownTerrain, stepsInto } from "@/lib/battlemap/unseen";
 import { partyFinds } from "@/lib/battlemap/view-unseen";
 import { viewParts } from "@/lib/battlemap/view-parts";
 import type { AuraTone, PlayerMapView } from "@/lib/battlemap/view-types";
@@ -503,14 +503,15 @@ export function buildPlayerMapView(
       // The same passage the move route allows (src/lib/battlemap/passage.ts).
       const traits = withZoneSteps(pcMoveTraits({ width: map.width, theme: map.theme, drawnTerrain: map.drawnTerrain, tokens, mover: myToken, sheet, footprintOf: footprintLookup(enemiesById), enemySize: (refId) => enemiesById.get(refId)?.stats.size, sideOf: tokenSides(encounter), anyGround: crossesAnyGround(encounter, sheet) }), map, "pc");
       // Lit on the ground the party knows, with one step off the edge onto
-      // what looks like the drop, as the move route takes the walk.
+      // what looks like the drop, as the move route takes the walk, and one
+      // step into what this character has not explored (unseen.ts stepsInto).
       const reach = (limit: number, moveTraits: typeof traits) =>
         [...reachableTiles(knownGround, map.width, map.height, occupied, myToken, limit, characterFootprint(sheet.id), myToken.movement === "fly", withBrink(moveTraits)).entries()];
-      const costs = reach(budgetLeft, traits);
+      const costs = stepsInto(explored, map.width, map.height, reach(budgetLeft, traits));
       // A prone character's crawl, every square one extra, priced on the
       // movement in hand as the move route prices it (SRD 5.1, Being Prone).
       const scene = encounter.kind === "scene";
-      const crawlCosts = movesProne(sheet, scene) ? reach(budget.fullTiles, crawlingTraits(traits)) : undefined;
+      const crawlCosts = movesProne(sheet, scene) ? stepsInto(explored, map.width, map.height, reach(budget.fullTiles, crawlingTraits(traits))) : undefined;
       // What the move route will charge for each square, and what the move
       // may carry this turn (src/lib/battlemap/view-moves.ts).
       ({ reachable, reachableCost, moves } = viewerMoves({
@@ -670,7 +671,7 @@ export function buildPlayerMapView(
         enemies: tokens.flatMap((token) => {
           const enemy = token.kind === "enemy" ? enemiesById.get(token.refId) : undefined;
           return enemy && enemy.status === "alive"
-            ? [{ id: enemy.id, stats: enemy.stats, conditions: enemy.conditions, token, moveTiles: intentMoveTiles(encounter, enemy, token), broken: enemy.broken === true }]
+            ? [{ id: enemy.id, stats: enemy.stats, conditions: enemy.conditions, token, moveTiles: intentMoveTiles(encounter, enemy, token), broken: nerveBroken(encounter, enemy) }]
             : [];
         }),
         pcTokens: tokens

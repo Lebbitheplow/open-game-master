@@ -81,16 +81,26 @@ export const LORE_TITLE_MAX = 120;
 export const LORE_BODY_MAX = 20_000;
 export const LORE_TAGS_MAX = 8;
 
-// What saving a body over the cap would cut, as a sentence for the editor
-// and the route, or "" when it fits. The routes refuse rather than slice.
-export function loreBodyOverflow(body: unknown): string {
+// What saving a body over the cap would cut, for the editor's own sentence,
+// or null when it fits.
+export function loreBodyOver(body: unknown): { length: number; max: number; over: number; lost: string } | null {
   const text = typeof body === "string" ? body.trim() : "";
   if (text.length <= LORE_BODY_MAX) {
-    return "";
+    return null;
   }
   const lost = text.slice(LORE_BODY_MAX).trim();
-  const shown = lost.length > 60 ? `${lost.slice(0, 60).trimEnd()}...` : lost;
-  return `This entry is ${text.length.toLocaleString("en-US")} characters; the limit is ${LORE_BODY_MAX.toLocaleString("en-US")}. The last ${(text.length - LORE_BODY_MAX).toLocaleString("en-US")} would be lost${shown ? `: "${shown}"` : ""}.`;
+  return { length: text.length, max: LORE_BODY_MAX, over: text.length - LORE_BODY_MAX, lost: lost.length > 60 ? `${lost.slice(0, 60).trimEnd()}...` : lost };
+}
+
+// The same as the routes' refusal, or "" when it fits: they refuse rather
+// than slice, and read it in the asker's language (src/lib/i18n/engine-lines.ts).
+export function loreBodyOverflow(body: unknown): string {
+  const cut = loreBodyOver(body);
+  if (!cut) {
+    return "";
+  }
+  const { length, max, over, lost } = cut;
+  return `This entry is ${length.toLocaleString("en-US")} characters; the limit is ${max.toLocaleString("en-US")}. The last ${over.toLocaleString("en-US")} would be lost: "${lost}".`;
 }
 
 export function normalizeLoreInput(input: {

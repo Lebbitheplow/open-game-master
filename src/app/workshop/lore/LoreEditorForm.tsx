@@ -10,7 +10,7 @@ import { Select } from "@/components/ui/Select";
 import { appendTerm, insertAt } from "@/lib/workshop/pickers";
 import { AddFromList } from "@/components/ui/AddFromList";
 import { Markdown } from "@/components/ui/Markdown";
-import { LORE_BODY_MAX, LORE_STYLES, WORLD_LORE_CATEGORIES, loreBodyOverflow, type LoreLinkTarget, type LoreStyle, type WorldLoreCategory } from "@/lib/dm/world-lore-logic";
+import { LORE_BODY_MAX, LORE_STYLES, WORLD_LORE_CATEGORIES, loreBodyOver, type LoreLinkTarget, type LoreStyle, type WorldLoreCategory } from "@/lib/dm/world-lore-logic";
 import { checkProseT } from "@/lib/workshop/prose-check";
 import { LoreImageField, VisibilitySelect } from "@/app/workshop/lore/LoreFields";
 import { LoreKeyFields } from "@/app/workshop/lore/LoreKeyFields";
@@ -18,7 +18,8 @@ import { CATEGORY_LABELS, type LoreDraft } from "@/app/workshop/lore/types";
 import { DictateField } from "@/components/DictateField";
 import { appendDictation } from "@/lib/dictation";
 import { searchNamed } from "@/lib/language/text-logic";
-import { useT } from "@/lib/locale";
+import { useLocale, useT } from "@/lib/locale";
+import { formatNumber } from "@/lib/i18n/distance";
 import { readBookText } from "@/lib/pdf-import/book-text";
 
 // The binder's author form (docs/vtt-parity-implementation-plan.md
@@ -67,6 +68,7 @@ export function LoreEditorForm({
   const [pdfError, setPdfError] = useState("");
   const pdfRef = useRef<HTMLInputElement>(null);
   const t = useT();
+  const locale = useLocale();
   const [rereading, setRereading] = useState(false);
   // A rules PDF read only by the server's old reader (glyph codes for most
   // published books) is read once more by pdf.js the first time its entry
@@ -96,7 +98,7 @@ export function LoreEditorForm({
   // The cap, said beside the text with what would be lost (issue #302);
   // the routes refuse the same way. The readability note is a heuristic
   // the author may dismiss.
-  const overflow = loreBodyOverflow(draft.body);
+  const overflow = loreBodyOver(draft.body);
   const prose = checkProseT(t, draft.body);
   const proseKey = prose.map((warning) => warning.kind).join(",");
   const [dismissed, setDismissed] = useState("");
@@ -203,7 +205,8 @@ export function LoreEditorForm({
         </span>
         {overflow ? (
           <span className="motion-shake w-full text-red-400" role="alert">
-            {overflow} {t("Shorten it to save.")}
+            {t("This entry is {length} characters; the limit is {max}. The last {over} would be lost: \"{lost}\".", { length: formatNumber(locale, overflow.length), max: formatNumber(locale, overflow.max), over: formatNumber(locale, overflow.over), lost: overflow.lost })}{" "}
+            {t("Shorten it to save.")}
           </span>
         ) : null}
         {prose.length && dismissed !== proseKey ? (

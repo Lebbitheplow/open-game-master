@@ -285,6 +285,55 @@ await test("a broken creature that ran and is brought back into the same fight h
   assert.equal(fresh(runner).broken, undefined, "brought back and refused every attack");
 });
 
+await test("a broken creature swings at nobody who walks away from it, and one whose nerve held does", async () => {
+  const { resolveOpportunityAttacks } = await import("../src/lib/dm/opportunity.ts");
+  const walkAway = (enemy) => {
+    kit.place(enemy.id, 6, 5);
+    kit.place(hero.id, 5, 5);
+    const out = resolveOpportunityAttacks(world.campaign(), hero.id, { x: 5, y: 5 }, { x: 3, y: 5 }, false, [{ x: 4, y: 5 }, { x: 3, y: 5 }]);
+    clearDice();
+    return out.lines ?? out.notes ?? out;
+  };
+  const [steady, other] = await stage(2);
+  dice(10, 3);
+  assert.match(JSON.stringify(walkAway(steady)), /opportunity attack/);
+  kit.place(steady.id, 15, 1);
+  encounters.setEnemyBroken(other.id, true);
+  dice(10, 3);
+  assert.doesNotMatch(JSON.stringify(walkAway(other)), /opportunity attack/);
+});
+
+await test("the GM's view says whose nerve broke, a player's does not, and only the GM seat steadies it", async () => {
+  const { publicEncounter } = await import("../src/lib/db/encounter-view.ts");
+  const [runner, steady] = await stage(2);
+  encounters.setEnemyBroken(runner.id, true);
+  const seen = (enemyNumbers, enemy) => publicEncounter(world.encounter(), world.enemies(), { enemyNumbers }).enemies.find((entry) => entry.id === enemy.id);
+  assert.equal(seen(true, runner).broken, true);
+  assert.equal(seen(true, steady).broken, undefined);
+  assert.ok(!("broken" in seen(false, runner)), "a player reads it from the story");
+
+  const route = await world.route("campaigns/[campaignId]/dm/steady");
+  const ask = (user, enemyId, locale = "en") => {
+    world.signIn(user);
+    return route.POST(new Request("http://localhost/api", { method: "POST", headers: { "Content-Type": "application/json", "X-Odm-Locale": locale }, body: JSON.stringify({ enemyId }) }), { params: Promise.resolve({ campaignId: world.campaignId }) });
+  };
+  // A table a person runs: the owner in the GM's seat, Orin's player in theirs.
+  const { setDmMode } = await import("../src/lib/db/campaigns.ts");
+  assert.equal((await ask(world.owner, runner.id)).status, 403, "at the AI's table the dice decide");
+  setDmMode(world.campaignId, "human", world.owner.id);
+  assert.equal((await ask({ id: friend.userId }, runner.id)).status, 403);
+  assert.equal(fresh(runner).broken, true, "a player cannot");
+  const missing = await ask(world.owner, "nobody", "fr");
+  assert.equal(missing.status, 404);
+  assert.equal((await missing.json()).error, "Cette créature ne participe pas au combat en cours.");
+  const done = await ask(world.owner, runner.id);
+  assert.equal(done.status, 200, JSON.stringify(await done.clone().json()));
+  assert.equal(fresh(runner).broken, undefined);
+  assert.equal(seen(true, runner).broken, undefined);
+  assert.equal((await ask(world.owner, runner.id)).status, 200, "steadying the steady changes nothing");
+  setDmMode(world.campaignId, "ai", null);
+});
+
 await test("the board's likely intent for a broken creature is to flee, with no mark", async () => {
   const { buildPlayerMapView } = await import("../src/lib/battlemap/view.ts");
   const [runner, steady] = await stage(2);

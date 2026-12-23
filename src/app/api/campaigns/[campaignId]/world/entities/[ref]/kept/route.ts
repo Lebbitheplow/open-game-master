@@ -4,6 +4,8 @@ import { settleKept } from "@/lib/db/world-forge";
 import { publishEphemeral } from "@/lib/events";
 import { parseRef } from "@/lib/worldforge/model";
 import { recordsChanged } from "@/lib/workshop/record-events";
+import { engineLine } from "@/lib/i18n/engine-lines";
+import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,6 +28,7 @@ const bodySchema = z.object({
 
 export async function POST(request: Request, { params }: { params: Promise<{ campaignId: string; ref: string }> }) {
   const { campaignId, ref: rawRef } = await params;
+  const t = requestT(request);
   const context = await requireStoryAuthority(campaignId);
   if (isErrorResponse(context)) {
     return context;
@@ -33,11 +36,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
   const ref = rawRef.includes("%") ? decodeURIComponent(rawRef) : rawRef;
   const parsed = bodySchema.safeParse(await request.json().catch(() => ({})));
   if (!parseRef(ref) || !parsed.success) {
-    return Response.json({ error: parsed.success ? "No such entry." : "Say which value and what to do with it." }, { status: parsed.success ? 404 : 400 });
+    return Response.json({ error: t(parsed.success ? "No such entry." : "Say which value and what to do with it.") }, { status: parsed.success ? 404 : 400 });
   }
   const result = settleKept(campaignId, ref, parsed.data.key, parsed.data.choice);
   if ("error" in result) {
-    return Response.json({ error: result.error }, { status: result.status ?? 400 });
+    return Response.json({ error: engineLine(result.error, t) }, { status: result.status ?? 400 });
   }
   publishEphemeral(campaignId, result.entity.shelf === "faction" ? "factions_updated" : "world_updated", { at: Date.now() });
   recordsChanged(campaignId, result.entity.shelf, "world");

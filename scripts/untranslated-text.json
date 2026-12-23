@@ -438,37 +438,12 @@
       "No such prepared encounter.",
       "Say how many heroes, their level and how hard the fight should be."
     ],
-    "app/api/campaigns/[campaignId]/dm/enemy-hp/route.ts": [
-      "Name the enemy and the hit points it now has.",
-      "That enemy is not in the fight running now."
-    ],
     "app/api/campaigns/[campaignId]/dm/initiative/route.ts": [
       "That is not an edit the order takes."
     ],
     "app/api/campaigns/[campaignId]/dm/invoke/route.ts": [
       "Pick an action to run.",
       "The adventure has not started yet."
-    ],
-    "app/api/campaigns/[campaignId]/dm/map-studio/paint/route.ts": [
-      "Invalid brush strokes.",
-      "That is not a shape this map knows.",
-      "That is not a shape this map knows."
-    ],
-    "app/api/campaigns/[campaignId]/dm/map-studio/route.ts": [
-      "Invalid map settings."
-    ],
-    "app/api/campaigns/[campaignId]/dm/maps/[mapId]/route.ts": [
-      "A workshop has no table to put a map on. Draw a prepared fight on it, then test that fight from Encounters.",
-      "Invalid map edit.",
-      "Invalid request.",
-      "That is not a shape this map knows.",
-      "That is not a shape this map knows.",
-      "That map is not in this library.",
-      "That map is not in this library.",
-      "That map is not in this library."
-    ],
-    "app/api/campaigns/[campaignId]/dm/maps/route.ts": [
-      "Invalid map."
     ],
     "app/api/campaigns/[campaignId]/dm/messages/[messageId]/image/route.ts": [
       "Only a GM passage can carry a picture.",
@@ -653,21 +628,9 @@
       "Say which die to roll.",
       "That entry has no die there to roll."
     ],
-    "app/api/campaigns/[campaignId]/lore/[entryId]/route.ts": [
-      "Invalid lore entry.",
-      "Lore entry not found.",
-      "Not an uploaded PDF.",
-      "Not an uploaded file."
-    ],
     "app/api/campaigns/[campaignId]/lore/preview/route.ts": [
       "Pick a turn, or write a line the players might say.",
       "That turn is no longer in the recent transcript. Pick another."
-    ],
-    "app/api/campaigns/[campaignId]/lore/route.ts": [
-      "Invalid lore entry.",
-      "Invalid lore entry.",
-      "Not an uploaded PDF.",
-      "Not an uploaded file."
     ],
     "app/api/campaigns/[campaignId]/members/me/route.ts": [
       "Invalid member update.",
@@ -1170,10 +1133,6 @@
       "Only the Game Master can choose that voice.",
       "Pick a voice."
     ],
-    "app/api/campaigns/[campaignId]/world/ai/route.ts": [
-      "Only a person or a place in the Codex is painted from it.",
-      "That request is not one WorldForge knows."
-    ],
     "app/api/campaigns/[campaignId]/world/atlas/delete/route.ts": [
       "Name the map, pin or region.",
       "Name the map, pin or region."
@@ -1192,43 +1151,10 @@
       "Name the delete to undo.",
       "Name the delete to undo."
     ],
-    "app/api/campaigns/[campaignId]/world/bindings/route.ts": [
-      "Name a kind and a record.",
-      "Name a kind and a record.",
-      "Name a kind and a record."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/battle-maps/route.ts": [
-      "No monster by that name at this table.",
-      "No such place in this world.",
-      "Only a place has battle maps and encounters.",
-      "That battle map is not one of this place's."
-    ],
     "app/api/campaigns/[campaignId]/world/entities/[ref]/encounter/route.ts": [
       "No such encounter here.",
       "No such entry or monster.",
       "That stat block is not linked to this entry."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/kept/route.ts": [
-      "No such entry.",
-      "Say which value and what to do with it."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/paint/route.ts": [
-      "No such entry.",
-      "No such entry.",
-      "No such picture for this entry.",
-      "That is not something Paint can do."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/play/route.ts": [
-      "Name a faction or a home, and the link to use.",
-      "Name a faction or a home, and the link to use."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/[ref]/route.ts": [
-      "Expected the entry's fields to change.",
-      "No such entry.",
-      "No such entry."
-    ],
-    "app/api/campaigns/[campaignId]/world/entities/route.ts": [
-      "Expected the new entry's fields."
     ],
     "app/api/campaigns/[campaignId]/world/import/route.ts": [
       "That file is empty or too large.",
@@ -1254,12 +1180,6 @@
     ],
     "app/api/campaigns/[campaignId]/world/route.ts": [
       "Expected the slices to change."
-    ],
-    "app/api/campaigns/[campaignId]/world/secrets/[secretId]/reveal/route.ts": [
-      "A workshop has no party to tell. Reveal it from a campaign's World tab.",
-      "Only the Game Master can put a handout on every screen.",
-      "Write what the party learns: a title and the words they will read.",
-      "Write what the party learns: a title and the words they will read."
     ],
     "app/api/campaigns/join/cover/[code]/route.ts": [
       "Invalid invite code.",
