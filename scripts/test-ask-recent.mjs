@@ -112,7 +112,7 @@ await test("The search hop reads the exchange in progress, whole.", async () => 
 
 await test("A player's Ask is not given people nobody met or places the GM hides; whoever keeps the story's secrets is.", async () => {
   const bo = world.addHero({ name: "Bo", user: world.addUser("Bo") });
-  createNpcFromDraft(world.campaignId, { ...blankDraft(), name: "Osric Vane" });
+  createNpcFromDraft(world.campaignId, { ...blankDraft(), name: "Osric Vane", location: "Vexmoor Vault, lower cell" });
   markNpcsHeard(world.campaignId, " osric vane ");
   createNpcFromDraft(world.campaignId, { ...blankDraft(), name: "Zorqmask", trait: "the hidden cult's leader" });
   insertKnownLocation({ campaignId: world.campaignId, name: "Gullhaven" });

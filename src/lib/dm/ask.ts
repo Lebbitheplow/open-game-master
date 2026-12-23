@@ -19,6 +19,7 @@ import { enqueueDmJob } from "@/lib/dm/queue";
 import { releaseHarnessConversation } from "@/lib/harness/bridge";
 import { computeIdf, lexicalScore } from "@/lib/dm/fusion-logic";
 import { stopWordsFor } from "@/lib/language/language";
+import { containsPhrase } from "@/lib/language/text-logic";
 import { extractToolCalls } from "@/lib/dm/rolls";
 import { searchScenes } from "@/lib/dm/memory-index";
 import { scoreChaptersByKeywords } from "@/lib/dm/recall-logic";
@@ -385,6 +386,13 @@ async function assembleEvidence(
     // told in the answer. Whoever keeps the story's secrets reads them all,
     // but not in an answer the whole table will see.
     const npcs = listNpcs(campaignId).filter((npc) => everyone || npc.metAt || npc.heardAt);
+    const places = listLocations(campaignId);
+    const locations = everyone ? places : placesShownToPlayers(places);
+    // Someone they know may be at a place they do not: where is left out.
+    const known = new Set(locations.map((place) => place.id));
+    const unsaid = places.filter((place) => !known.has(place.id)).map((place) => place.name);
+    const whereabouts = (npc: (typeof npcs)[number]) =>
+      npc.location && !unsaid.some((name) => containsPhrase(npc.location, name)) ? `, at ${npc.location}` : "";
     if (npcs.length) {
       // Name, attitude, location and trait only. The agency internals
       // (goals, ambitions, pressure) are the DM's to play, not the party's
@@ -394,14 +402,12 @@ async function assembleEvidence(
           .slice(0, 25)
           .map(
             (npc) =>
-              `[npc:${npc.name}] ${npc.name} — ${npc.attitude}${npc.location ? `, at ${npc.location}` : ""}${npc.trait ? ` (${npc.trait.slice(0, 120)})` : ""}${npc.aliases.length ? ` [also called: ${npc.aliases.join(", ")}]` : ""}`,
+              `[npc:${npc.name}] ${npc.name} — ${npc.attitude}${whereabouts(npc)}${npc.trait ? ` (${npc.trait.slice(0, 120)})` : ""}${npc.aliases.length ? ` [also called: ${npc.aliases.join(", ")}]` : ""}`,
           )
           .join("\n")}`,
       );
     }
 
-    const places = listLocations(campaignId);
-    const locations = everyone ? places : placesShownToPlayers(places);
     if (locations.length) {
       evidence.push(
         `${everyone ? "Places of the story, known or not" : "Places the party knows"}:\n${locations
