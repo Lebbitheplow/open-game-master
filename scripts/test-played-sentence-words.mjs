@@ -161,4 +161,22 @@ test("the summoning door's lines name the spell and its creatures", () => {
   }
 });
 
+// The GM's "Waiting on you" row is the same line the chat shows: it said the
+// Hand's English under Chinese menus. "What should I press?" still sends the
+// table's own words, which is what the assist reads.
+{
+  const { createElement } = await import("react");
+  const { renderToReadableStream } = await import("react-dom/server");
+  const { LocaleProvider } = await import("../src/lib/locale.tsx");
+  const { QueuedAction } = await import("../src/app/campaigns/[campaignId]/DmQueuedAction.tsx");
+  const message = { id: "m1", authorType: "player", userId: "u1", characterId: "c0", speech: [], ...posted([spell("Cure Wounds"), kara]) };
+  for (const locale of LOCALES) {
+    const row = createElement(QueuedAction, { campaignId: "c", name: "Mira", message, resolvable: false, onAsk: () => {} });
+    const html = await new Response(await renderToReadableStream(createElement(LocaleProvider, { initialLocale: locale }, row))).text();
+    assert.ok(!html.includes("I cast"), `${locale}: ${html}`);
+    assert.ok(html.includes(playerLineWords(tFor(locale), locale, message)), `${locale}: ${html}`);
+  }
+  passed += 1;
+}
+
 console.log(`played-sentence-words: ${passed} passed`);
