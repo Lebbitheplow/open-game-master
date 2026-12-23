@@ -181,22 +181,27 @@ lists, or type a custom one.
 ### Whispers, shouts and other deliveries
 
 A line is said the way the story says it is. "Behind you," she whispers, is
-whispered; a shout is shouted; a line spoken through tears, in anger or in fear
-is read that way too. There is nothing to switch on and nothing to type into the
-story: the server works it out from the words around the line and keeps it beside
-the line, so no stage direction ever shows in the transcript, the chronicle or an
-export.
+whispered, and a shout is shouted. There is nothing to switch on and nothing to
+type into the story: the server works it out from the words around the line and
+keeps it beside the line, so no stage direction ever shows in the transcript, the
+chronicle or an export.
 
-- **Kokoro, built in or its own server**, has one manner of speaking, so the host
-  turns its voice into a whisper or a shout itself. It uses the 260 KB MP3 encoder
-  that comes with built-in Kokoro, fetched once on first use. A host that cannot
-  fetch it reads the line at the right pace in the ordinary voice.
-- **An OpenAI-compatible server** is told in the request's `instructions` field.
-  A server that refuses the field is asked again without it.
-- **Realtime** is told in its reading instructions.
+What you hear depends on the voice engine:
+
+- **Kokoro, built in or its own server**, cannot act. The host makes its whispers
+  and shouts from its ordinary voice: a whisper has the voice taken out of it, a
+  shout is raised in pitch as well as loudness. They are an effect, not a
+  performance, and other moods are read in the ordinary voice. This uses the
+  260 KB MP3 encoder that comes with built-in Kokoro, fetched once on first use. A
+  host that cannot fetch it reads the line in the ordinary voice.
+- **An OpenAI-compatible server** is told how to say the line in the request's
+  `instructions` field: whispered, soft, shouted, laughing, in tears, angry or
+  afraid. How well it does so is up to the engine. A server that refuses the field
+  is asked again without it.
+- **Realtime** is told the same in its reading instructions.
 
 Whispers and shouts are found in every table language, in a human GM's narration
-as much as the AI's. The other deliveries need the AI that reads the narration.
+as much as the AI's. The other moods need the AI that reads the narration.
 
 ### When the voice starts
 

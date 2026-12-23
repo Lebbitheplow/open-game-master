@@ -19,10 +19,11 @@ process.chdir(dir);
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { deliveryInTag, DELIVERIES } = await import("../src/lib/dm/delivery-logic.ts");
+const { deliveryInTag } = await import("../src/lib/dm/delivery-logic.ts");
 const { planSpeech, speechRequests } = await import("../src/lib/tts-segments.ts");
-const { encodeSpeech, DELIVERY_PACE } = await import("../src/lib/speech-shape.ts");
+const { encodeSpeech, shapedPace } = await import("../src/lib/speech-shape.ts");
 const { resolveTtsBackend, synthesizeSpeech } = await import("../src/lib/tts-backend.ts");
+const { hushedVoice } = await import("../src/lib/kokoro-logic.ts");
 const { kokoroDirectory } = await import("../src/lib/kokoro-install.ts");
 const { TABLE_LANGUAGES } = await import("../src/lib/schemas/game-settings-options.ts");
 
@@ -164,43 +165,86 @@ function voicing(x) {
   return same / all;
 }
 
-await test("a whisper has the words' length and no voice in it; a shout is the voice, louder", async () => {
-  const pcm = vowel();
+// The pitch the sound repeats at, in Hz.
+function pitch(x) {
+  let best = [0, 0];
+  for (let lag = Math.floor(RATE / 400); lag <= RATE / 70; lag += 1) {
+    let same = 0;
+    for (let i = lag; i < x.length; i += 1) same += x[i] * x[i - lag];
+    if (same > best[0]) best = [same, lag];
+  }
+  return RATE / best[1];
+}
+// Hiss, as an "s" makes it.
+function hiss(seconds) {
+  const pcm = Buffer.alloc(RATE * seconds * 2);
+  for (let i = 0, seed = 7; i < pcm.length / 2; i += 1) {
+    seed = (Math.imul(seed, 1103515245) + 12345) >>> 0;
+    pcm.writeInt16LE(Math.round((seed / 2 ** 31 - 1) * 1_500), i * 2);
+  }
+  return pcm;
+}
+
+await test("a whisper has the words' length and no voice in it, and keeps the consonants as they were spoken", async () => {
+  const s = hiss(1);
+  const pcm = Buffer.concat([vowel(), s]);
   const plain = samples(await encodeSpeech(encoder, pcm, RATE));
   assert.deepEqual(plain, samples(pcm), "with no delivery the samples are only encoded");
-  assert.ok(voicing(plain) > 0.9, `the vowel is voiced (${voicing(plain)})`);
-  assert.ok(loudness(plain) > 0.02);
-
   const whisper = samples(await encodeSpeech(encoder, pcm, RATE, "whisper"));
   assert.equal(whisper.length, plain.length);
-  assert.ok(Math.abs(voicing(whisper)) < 0.2, `the whisper is not (${voicing(whisper)})`);
-  assert.ok(loudness(whisper) > loudness(plain) * 0.4, "and it can still be heard");
-
-  const shout = samples(await encodeSpeech(encoder, pcm, RATE, "shout"));
-  assert.ok(voicing(shout) > 0.8, `a shout is still a voice (${voicing(shout)})`);
-  assert.ok(loudness(shout) > loudness(plain) * 1.5);
+  const vowels = whisper.subarray(2_400, RATE - 2_400);
+  assert.ok(voicing(plain.subarray(2_400, RATE - 2_400)) > 0.9);
+  assert.ok(Math.abs(voicing(vowels)) < 0.2, `no voice is left in the vowel (${voicing(vowels)})`);
+  const before = samples(s).subarray(2_400, RATE - 2_400);
+  const after = whisper.subarray(RATE + 2_400, 2 * RATE - 2_400);
+  const dot = before.reduce((sum, v, i) => sum + v * after[i], 0);
+  assert.ok(dot / (loudness(before) * loudness(after) * before.length) > 0.8, "the hiss is the one that was spoken, not new noise");
+  assert.ok(loudness(whisper) > loudness(plain) * 0.4, "and the whole can still be heard");
 });
 
-await test("every delivery makes sound out of a clip, silence and all, and the same clip twice", async () => {
-  const pcm = Buffer.concat([Buffer.alloc(RATE), vowel(), Buffer.alloc(RATE)]);
-  for (const how of DELIVERIES) {
-    assert.ok(DELIVERY_PACE[how] > 0.8 && DELIVERY_PACE[how] < 1.2, how);
-    const [one, two] = await Promise.all([encodeSpeech(encoder, pcm, RATE, how), encodeSpeech(encoder, pcm, RATE, how)]);
-    assert.equal(one.length, pcm.length, how);
-    assert.ok(loudness(samples(one)) > 0.01, how);
-    assert.ok(one.equals(two), `${how} is the same take every time`);
+await test("a shout is the voice raised in pitch, not only in loudness", async () => {
+  const plain = samples(vowel());
+  const shout = samples(await encodeSpeech(encoder, vowel(), RATE, "shout"));
+  assert.ok(Math.abs(pitch(plain) - 120) < 3);
+  assert.ok(pitch(shout) > 120 * 1.3 && pitch(shout) < 120 * 1.8, `it climbs by a third or more (${pitch(shout)} Hz)`);
+  assert.ok(loudness(shout) > loudness(plain) * 1.3);
+  assert.ok(Math.max(...shout) < 1, "and is not cut off square");
+});
+
+await test("a clip with silence, or nothing voiced in it, is shaped without harm, the same way twice", async () => {
+  for (const pcm of [Buffer.concat([Buffer.alloc(RATE), vowel(), Buffer.alloc(RATE)]), hiss(1), Buffer.alloc(RATE), Buffer.alloc(20)]) {
+    for (const how of ["whisper", "shout"]) {
+      const [one, two] = await Promise.all([encodeSpeech(encoder, pcm, RATE, how), encodeSpeech(encoder, pcm, RATE, how)]);
+      assert.equal(one.length, pcm.length, how);
+      assert.ok(one.equals(two), `${how} is the same take every time`);
+      assert.ok(loudness(samples(one)) >= loudness(samples(pcm)) * 0.3);
+    }
   }
-  await assert.rejects(encodeSpeech(path.join(dir, "missing.mjs"), pcm, RATE, "whisper"));
+  await assert.rejects(encodeSpeech(path.join(dir, "missing.mjs"), vowel(), RATE, "whisper"));
+});
+
+await test("a whisper starts from the speaker's own voice under its breath", () => {
+  assert.equal(hushedVoice("af_heart"), "af_heart(50)+af_nicole(50)");
+  assert.equal(hushedVoice("am_onyx"), "am_onyx(60)+af_nicole(40)");
+  assert.equal(hushedVoice("bf_emma(30)+bm_fable(70)"), "bf_emma(15)+bm_fable(35)+af_nicole(50)");
+  for (const left of ["af_nicole", "af_nicole(60)+am_onyx(40)", "ff_siwis", "some voice", ""]) {
+    assert.equal(hushedVoice(left), left);
+  }
 });
 
 // ---- what each kind of server is asked ----
 
 const asked = [];
 let answer;
+let listed = ["af_heart", "af_nicole", "narrator"];
 const server = http.createServer((request, response) => {
   let body = "";
   request.on("data", (chunk) => (body += chunk));
   request.on("end", () => {
+    if (request.url === "/v1/audio/voices") {
+      response.writeHead(200, { "Content-Type": "application/json" }).end(JSON.stringify({ voices: listed }));
+      return;
+    }
     if (request.url !== "/v1/audio/speech") {
       response.writeHead(404).end();
       return;
@@ -230,10 +274,33 @@ await test("Kokoro, which takes no direction, is asked for the samples and shape
     assert.equal(asked.length, 1);
     assert.equal(asked[0].input, "Behind you.");
     assert.equal(asked[0].response_format, "pcm");
-    assert.equal(asked[0].speed, DELIVERY_PACE.whisper);
+    assert.equal(asked[0].voice, "af_heart(50)+af_nicole(50)");
+    assert.equal(shapedPace("whisper"), 1);
     assert.equal(asked[0].instructions, undefined);
     assert.ok(Math.abs(voicing(samples(audio))) < 0.2);
   }
+});
+
+await test("a delivery Kokoro cannot act is read in its ordinary voice, as early as any line", async () => {
+  answer = speak;
+  for (const how of ["soft", "laugh", "cry", "angry", "afraid"]) {
+    asked.length = 0;
+    const heard = [];
+    await synthesizeSpeech("Behind you.", "af_heart", 1.2, kokoro, { how, onAudio: (part) => heard.push(part.toString()) });
+    assert.deepEqual(asked, [{ model: "kokoro", voice: "af_heart", input: "Behind you.", response_format: "mp3", speed: 1.2 }]);
+    assert.deepEqual(heard, ["mp3"]);
+  }
+  asked.length = 0;
+  await synthesizeSpeech("Behind you.", "af_heart", 1, kokoro, { how: "shout" });
+  assert.deepEqual([asked[0].voice, asked[0].speed], ["af_heart", shapedPace("shout")], "a shout is the speaker's own voice");
+});
+
+await test("a server without the hushed voice whispers with the speaker's own", async () => {
+  listed = ["af_heart"];
+  globalThis.__odmTtsVoices = undefined;
+  asked.length = 0;
+  await synthesizeSpeech("Behind you.", "af_heart", 1, kokoro, { how: "whisper" });
+  assert.equal(asked[0].voice, "af_heart");
 });
 
 await test("a line that cannot be shaped is still read", async () => {

@@ -6,10 +6,10 @@ import { isKokoroModelId, isRealtimeNarrationModel } from "@/lib/model-registry/
 import { soleListedModel } from "@/lib/model-registry/discovery";
 import { openAiSpeechConfig } from "@/lib/openai-images";
 import { VOICES } from "@/lib/kokoro-assets";
-import { builtinVoice } from "@/lib/kokoro-logic";
+import { builtinVoice, HUSHED_VOICE, hushedVoice } from "@/lib/kokoro-logic";
 import { kokoroInstalled } from "@/lib/kokoro-install";
 import { KOKORO_RATE, speakKokoro } from "@/lib/kokoro";
-import { DELIVERY_PACE, encodeSpeech, speechEncoder } from "@/lib/speech-shape";
+import { encodeSpeech, shapedPace, speechEncoder } from "@/lib/speech-shape";
 import { TTS_VOICES } from "@/lib/tts-voices";
 import { REALTIME_ENDPOINT, REALTIME_VOICES, RealtimeSpeechError, realtimeSpeech, realtimeVoice } from "@/lib/tts-realtime";
 
@@ -454,10 +454,10 @@ async function requestSpeech(ask: SpeechAsk): Promise<Buffer> {
   }
 }
 
-// A line for a Kokoro voice, which takes no direction: read at the
-// delivery's pace and shaped to it here (src/lib/speech-shape.ts). Null when
-// it could not be shaped (no encoder on an offline host, a server that sends
-// no raw samples), and the line is then read at that pace, unshaped.
+// A whisper or a shout for a Kokoro voice, which takes no direction: its raw
+// samples, shaped here (src/lib/speech-shape.ts). Null when it could not be
+// shaped (no encoder on an offline host, a server that sends no raw samples),
+// and the line is then read in the ordinary voice.
 const ENCODER_WAIT_MS = 3_000;
 
 async function shapedSpeech(how: Delivery, raw: () => Promise<Buffer>): Promise<Buffer | null> {
@@ -511,17 +511,16 @@ export async function withNarrationModel(backend: TtsBackend): Promise<TtsBacken
 // A line said in some manner of its own (options.how) is said that way by
 // every kind of server, each in the one way it has: a Realtime model and an
 // OpenAI-compatible server are told in words, and a Kokoro voice, which takes
-// no direction, is shaped here.
+// no direction, has its whispers and shouts made here. Kokoro cannot act the
+// rest, and a poor imitation is worse than the line in its ordinary voice.
 export async function synthesizeSpeech(text: string, voice: string, speed = 1, configured: TtsBackend = ttsBackend(), options: SpeechRequestOptions = {}): Promise<Buffer> {
   const input = plainSpeechMarks(text);
   const { how, onAudio } = options;
   if (configured.builtin) {
     const speaker = builtinVoice(voice.trim(), configured.defaultVoice);
-    if (!how) {
-      return speakKokoro(input, speaker, speed);
-    }
-    const pace = speed * DELIVERY_PACE[how];
-    return (await shapedSpeech(how, () => speakKokoro(input, speaker, pace, true))) ?? speakKokoro(input, speaker, pace);
+    const pace = shapedPace(how);
+    const shaped = how && pace ? await shapedSpeech(how, () => speakKokoro(input, how === "whisper" ? hushedVoice(speaker) : speaker, speed * pace, true)) : null;
+    return shaped ?? speakKokoro(input, speaker, speed);
   }
   if (configured.provider === "off") {
     throw new Error("Narration is switched off on this server.");
@@ -561,8 +560,13 @@ export async function synthesizeSpeech(text: string, voice: string, speed = 1, c
   }
   // Kokoro behind the OpenAI kind is the same voice.
   if (backend.provider === "kokoro" || isKokoroModelId(backend.model)) {
-    const paced = { ...ask, speed: Math.round(speed * DELIVERY_PACE[how] * 100) / 100 };
-    return (await shapedSpeech(how, () => requestSpeech({ ...paced, format: "pcm", onAudio: undefined }))) ?? requestSpeech(paced);
+    const pace = shapedPace(how);
+    if (!pace) {
+      return requestSpeech(ask);
+    }
+    const hushed = how === "whisper" && (await serverVoiceIds(backend)).includes(HUSHED_VOICE);
+    const raw: SpeechAsk = { ...ask, voice: hushed ? hushedVoice(ask.voice) : ask.voice, speed: Math.round(speed * pace * 100) / 100, format: "pcm", onAudio: undefined };
+    return (await shapedSpeech(how, () => requestSpeech(raw))) ?? requestSpeech(ask);
   }
   return requestSpeech({ ...ask, instructions: `Read this line ${DELIVERY_DIRECTIONS[how]}.` });
 }

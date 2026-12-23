@@ -3540,6 +3540,7 @@
     "lib/tts-cast.ts#partial": [["pattern",6,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],
     "lib/tts-render.ts#keyed": [["key",2,"ids, refs, slugs, tool names, field names, env names, event kinds, UI keys, caches, door and map keys; a sheet's conditionMeta by the condition key it was written under; the usage route's gear map by the sheet's own stored item names (src/: every site read)"]],
     "lib/tts-roster.ts#partial": [["key",7,"ODM's own roster keys"]],
+    "lib/kokoro-logic.ts#first": [["key",1,"the first voice of a Kokoro mix, by its id: whose range a whisper is kept in"]],
     "lib/tts-segments.ts#keyed": [["identity",2,"a voice by textKey of the speaker's name or its base creature"]],
     "lib/tts-segments.ts#partial": [["pattern",2,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"],["parse",1,"segments located in the text they were cut from"]],
     "lib/tts-voices.ts#partial": [["pattern",1,"a fixed pattern over text that reads no record's name: its English words are scripts/text-comparisons.json's to classify"]],

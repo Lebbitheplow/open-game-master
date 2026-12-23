@@ -3343,6 +3343,8 @@
     "lib/tts-cast.ts#localeCompare": [["key",1,"voice ids"]],
     "lib/tts-cast.ts#re-word": [["key",1,"TTS voice ids"]],
     "lib/tts-cast.ts#str-key": [["key",1,"TTS voice ids"]],
+    "lib/kokoro-logic.ts#str-eq": [["key",1,"the letter of a Kokoro voice id that says whether the voice is a man's"]],
+    "lib/speech-shape.ts#str-key": [["key",1,"the deliveries shaped on the host (engine vocabulary)"]],
     "lib/tts-segments.ts#[a-z]": [["key",1,"the engine's designator letter (\"Goblin B\")"]],
     "lib/voice-mixer-logic.ts#[a-z]": [["key",5,"Kokoro voice ids in mixer formulas and labels"]],
     "lib/voice-mixer-logic.ts#toUpperCase": [["key",1,"display initial for a Kokoro voice id"]],
