@@ -761,6 +761,10 @@ export const SERVER_FEATURES = {
   // `secretId` in a card's links. An older host sends no secrets and drops
   // the link, so the card's editor leaves the pick out there.
   cardSecrets: true,
+  // The forge's interview (src/lib/worldforge/interview.ts): the `interview`
+  // and `forge_interview` tools of /world/ai. An older host answers them
+  // with a 400, so the forge shows only its notes box there.
+  forgeInterview: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

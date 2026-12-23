@@ -2,6 +2,9 @@
 
 import { Check, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { SegmentedControl } from "@/components/ui/SegmentedControl";
+import { hostOffers, useCapabilities } from "@/lib/use-capabilities";
+import { ForgeInterview, NO_TALK, keepTalk, keptTalk, type Talk } from "./ForgeInterview";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
 import { Select } from "@/components/ui/Select";
@@ -21,6 +24,11 @@ import { useT } from "@/lib/locale";
 // and was not applied (audit WF-08): every entry, link and name left out,
 // with why. Drafting a world from an idea is a different operation, in the
 // Outline view (OutlineView.tsx); the forge keeps to what the notes say.
+//
+// There are two ways in. Notes, above, for a game master who has them. An
+// interview (ForgeInterview.tsx) for one who has an idea and nothing
+// written: the model asks, they answer, and the forge reads the talk into
+// the same list to tick. A host older than the interview has only the notes.
 
 type Row = ForgeEntity & { keep: boolean };
 type LinkRow = ForgeLink & { keep: boolean };
@@ -28,7 +36,20 @@ type LinkRow = ForgeLink & { keep: boolean };
 export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldState; onOpen: (ref: string) => void }) {
   const t = useT();
   const { doc, entities } = world;
+  const interviews = hostOffers(useCapabilities(), "forgeInterview");
+  // A talk kept from before opens the forge on it, so a game master who
+  // looked something up in the wiki comes back to their interview.
+  const [talk, setTalkState] = useState<Talk>(() => (typeof window === "undefined" ? NO_TALK : keptTalk(api.campaignId)));
+  const [way, setWay] = useState<"notes" | "interview">(() => (talk.turns.length ? "interview" : "notes"));
+  const interview = interviews && way === "interview";
+  const setTalk = (next: Talk) => {
+    setTalkState(next);
+    keepTalk(api.campaignId, next);
+  };
   const [text, setText] = useState("");
+  // Which way in the list on screen was forged from, so keeping its rows
+  // clears that one and not whichever is showing by then.
+  const [forgedFrom, setForgedFrom] = useState<"notes" | "interview">("notes");
   const [hint, setHint] = useState("");
   const [busy, setBusy] = useState(false);
   const [rows, setRows] = useState<Row[] | null>(null);
@@ -40,10 +61,11 @@ export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldS
   async function forge() {
     setBusy(true);
     setReport(null);
-    const payload = await api.ai("forge", { text, hint });
+    const payload = interview ? await api.ai("forge_interview", { topic: talk.topic, turns: talk.turns }) : await api.ai("forge", { text, hint });
     setBusy(false);
     const preview = payload?.preview as ForgePreview | undefined;
     if (!preview) return;
+    setForgedFrom(interview ? "interview" : "notes");
     setRows(preview.entities.map((entity) => ({ ...entity, keep: !entity.existing })));
     setLinks(preview.links.map((link) => ({ ...link, keep: true })));
   }
@@ -64,21 +86,47 @@ export function ForgeView({ api, world, onOpen }: { api: WorldApi; world: WorldS
     setReport(forgeReport(result as unknown as ForgeApplied));
     setRows(null);
     setLinks([]);
-    setText("");
+    // What was forged is done with: the notes, or the talk they came from.
+    if (forgedFrom === "interview") setTalk(NO_TALK);
+    else setText("");
   }
 
   const set = (key: string, patch: Partial<Row>) => setRows((current) => current?.map((row) => (row.key === key ? { ...row, ...patch } : row)) ?? null);
 
   return (
-    <div className="flex flex-col gap-3">
-      <p className="text-sm text-stone-400">{t("Paste notes about the world and the forge lists what deserves an entry, and how those things stand with each other. You choose what to keep.")}</p>
-      <textarea className={cn(ui.input, "min-h-36")} placeholder={t("The warden Ivo keeps the sea wall at Gullhaven. Nobody knows he sold the sluice codes to the Grey Lantern smugglers...")} aria-label={t("Notes to forge")} maxLength={20_000} value={text} onChange={(event) => setText(event.target.value)} />
-      <div className="flex flex-wrap items-center gap-2">
-        <input className={cn(ui.input, "max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): only the people, say")} aria-label={t("Steer the forge")} maxLength={300} value={hint} onChange={(event) => setHint(event.target.value)} />
-        <KitButton tone="primary" busy={busy && !rows} disabled={busy || !text.trim()} onClick={forge} data-tour="world-forge">
-          {busy && !rows ? null : <Sparkles className="size-3.5" />} {t("Forge")}
-        </KitButton>
-      </div>
+    <div className="flex flex-col gap-3" data-testid="forge">
+      {interviews ? (
+        <SegmentedControl
+          size="sm"
+          className="self-start"
+          optionClassName="h-10 sm:h-7"
+          label={t("How to tell the forge about the world")}
+          value={way}
+          onChange={setWay}
+          options={[
+            { value: "notes", label: t("Paste notes") },
+            { value: "interview", label: t("Be interviewed") },
+          ]}
+        />
+      ) : null}
+      <p className="text-sm text-stone-400">
+        {interview
+          ? t("No notes yet? The forge asks you about the world one question at a time. When you have said enough, it lists what deserves an entry and you choose what to keep.")
+          : t("Paste notes about the world and the forge lists what deserves an entry, and how those things stand with each other. You choose what to keep.")}
+      </p>
+      {interview ? (
+        <ForgeInterview api={api} talk={talk} onTalk={setTalk} busy={busy} onForge={forge} />
+      ) : (
+        <>
+          <textarea className={cn(ui.input, "min-h-36")} placeholder={t("The warden Ivo keeps the sea wall at Gullhaven. Nobody knows he sold the sluice codes to the Grey Lantern smugglers...")} aria-label={t("Notes to forge")} maxLength={20_000} value={text} onChange={(event) => setText(event.target.value)} />
+          <div className="flex flex-wrap items-center gap-2">
+            <input className={cn(ui.input, "max-w-md flex-1 text-xs")} placeholder={t("Steer it (optional): only the people, say")} aria-label={t("Steer the forge")} maxLength={300} value={hint} onChange={(event) => setHint(event.target.value)} />
+            <KitButton tone="primary" busy={busy && !rows} disabled={busy || !text.trim()} onClick={forge} data-tour="world-forge">
+              {busy && !rows ? null : <Sparkles className="size-3.5" />} {t("Forge")}
+            </KitButton>
+          </div>
+        </>
+      )}
       {api.error ? <PanelError>{api.error}</PanelError> : null}
       {report ? (
         <div className={cn("motion-pop flex flex-col gap-0.5 rounded-lg border px-3 py-2 text-xs text-stone-200", report.partial ? "border-amber-600/50 bg-amber-900/15" : "border-emerald-700/40 bg-emerald-900/15")} role="status" data-testid="forge-report">

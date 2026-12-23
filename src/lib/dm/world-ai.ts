@@ -13,6 +13,7 @@ import { imagesAvailable } from "@/lib/capabilities";
 import { pictureFailureReason } from "@/lib/dm/images";
 import { worldView } from "@/lib/db/world-forge";
 import { draftKnown, draftMessages, forgeMessages, paintPrompt, readForgeReply, replyJson, type ForgePreview } from "@/lib/worldforge/forge";
+import { hasAnswer, interviewKnown, interviewMessages, interviewNotes, readQuestion, type InterviewTurn } from "@/lib/worldforge/interview";
 import { askMessages, askPassages, citedPassages, type AskOmitted, type AskPassage } from "@/lib/worldforge/ask";
 import { mentionSegments } from "@/lib/worldforge/text";
 import { parseRef, typeFor } from "@/lib/worldforge/model";
@@ -56,13 +57,31 @@ export async function ask(campaign: Campaign, [system, ...rest]: Array<{ role: "
   return text || { error: "The model returned nothing usable." };
 }
 
-export async function forgeFromNotes(campaign: Campaign, text: string, hint: string): Promise<{ preview: ForgePreview } | Failure> {
+export async function forgeFromNotes(campaign: Campaign, text: string, hint: string, interview = false): Promise<{ preview: ForgePreview } | Failure> {
   const { doc, entities } = worldView(campaign.id);
   const named = entities.map((entity) => ({ ref: entity.ref, name: entity.name, aliases: entity.aliases }));
-  const reply = await ask(campaign, forgeMessages(text, doc.types, entities.map((entity) => entity.name), hint));
+  const reply = await ask(campaign, forgeMessages(text, doc.types, entities.map((entity) => entity.name), hint, interview));
   if (typeof reply !== "string") return reply;
   const preview = readForgeReply(replyJson(reply), doc, named);
   return preview.entities.length || preview.links.length ? { preview } : { error: "The model found nothing it could turn into entries." };
+}
+
+// The forge's interview (src/lib/worldforge/interview.ts): the next question
+// for a game master who has an idea and no notes. It reads the world and the
+// talk so far and writes nothing; the talk itself is kept by the screen.
+export async function interviewQuestion(campaign: Campaign, topic: string, turns: InterviewTurn[]): Promise<{ question: string } | Failure> {
+  const { doc, entities } = worldView(campaign.id);
+  const said = [topic, ...turns.map((turn) => turn.text)].join("\n");
+  const reply = await ask(campaign, interviewMessages({ worldName: campaign.title, known: interviewKnown(doc, entities, said), topic, turns }));
+  if (typeof reply !== "string") return reply;
+  const question = readQuestion(reply);
+  return question ? { question } : { error: "The model returned nothing usable." };
+}
+
+// The talk read as the forge reads notes, into the same preview.
+export async function forgeFromInterview(campaign: Campaign, topic: string, turns: InterviewTurn[], hint: string): Promise<{ preview: ForgePreview } | Failure> {
+  if (!hasAnswer(turns)) return { error: "Answer a question first, so there is something to forge." };
+  return forgeFromNotes(campaign, interviewNotes(topic, turns), hint, true);
 }
 
 // Ask (src/lib/worldforge/ask.ts, audit WF-15): the passages that match the
