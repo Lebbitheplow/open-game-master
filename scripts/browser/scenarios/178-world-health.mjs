@@ -106,6 +106,15 @@ export default {
         await t.shot(`list-${theme}`);
       }
       await inTheme(page, "dark");
+      // In another language a built-in type's fields read in it too.
+      await page.evaluate(() => (document.cookie = "odm_locale=de; path=/"));
+      await t.open(`/workshop/${id}?system=world&view=health`);
+      await eventually(async () => /Noch nichts ausgefüllt: /.test(await rowText("blank-fields")), { timeoutMs: 30_000, label: "the list in German" });
+      check(!/Made by/.test(await rowText("blank-fields")), `the field's name is in German: ${await rowText("blank-fields")}`);
+      await t.shot("list-german");
+      await page.evaluate(() => (document.cookie = "odm_locale=en; path=/"));
+      await t.open(`/workshop/${id}?system=world&view=health`);
+      await view.waitFor({ timeout: 30_000 });
       const marenButton = kind("dies-before-born").getByRole("button", { name: `Maren ${stamp}` });
       if (t.viewport === "phone") {
         const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
