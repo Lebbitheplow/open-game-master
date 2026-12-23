@@ -175,12 +175,12 @@ export function AtlasView({
     making ? (
       <form className="panel motion-pop flex flex-col gap-2 rounded-lg p-3" onSubmit={(event) => { event.preventDefault(); void makeMap(parentPin); }}>
         {/* eslint-disable-next-line jsx-a11y/no-autofocus -- the form opens because the author just asked for a new map */}
-        <input className={ui.input} placeholder={parentPin ? `Inside ${parentPin.name || "this pin"}` : "The Saltmarch"} aria-label="Map name" maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
+        <input className={ui.input} placeholder={parentPin ? t("Inside {name}", { name: parentPin.name || t("this pin") }) : t("The Saltmarch")} aria-label={t("Map name")} maxLength={80} value={making.name} onChange={(event) => setMaking({ ...making, name: event.target.value })} autoFocus />
         <LoreImageField imagePath={making.image} onChange={(image) => setMaking({ ...making, image })} />
-        {makeFailed ? <NotSaved onRetry={() => void makeMap(parentPin)} what="The name and picture" /> : null}
+        {makeFailed ? <NotSaved onRetry={() => void makeMap(parentPin)} what={t("The name and picture")} /> : null}
         <div className="flex justify-end gap-1.5">
-          <KitButton tone="small" onClick={() => { setMaking(null); setMakeFailed(false); }}><X className="size-3.5" /> Cancel</KitButton>
-          <KitButton tone="primary" type="submit" disabled={!making.name.trim()}>Make the map</KitButton>
+          <KitButton tone="small" onClick={() => { setMaking(null); setMakeFailed(false); }}><X className="size-3.5" /> {t("Cancel")}</KitButton>
+          <KitButton tone="primary" type="submit" disabled={!making.name.trim()}>{t("Make the map")}</KitButton>
         </div>
       </form>
     ) : null;
@@ -210,8 +210,8 @@ export function AtlasView({
 
   return (
     <div className="grid gap-4 @4xl:grid-cols-[14rem_minmax(0,1fr)]">
-      <aside className="flex flex-col gap-1" aria-label="Maps">
-        <span className="eyebrow text-[10px] text-stone-500">Maps</span>
+      <aside className="flex flex-col gap-1" aria-label={t("Maps")}>
+        <span className="eyebrow text-[10px] text-stone-500">{t("Maps")}</span>
         {mapTree(doc.maps, doc.pins).map(({ map: entry, depth }) => (
           <button key={entry.id} type="button" onClick={() => { setMapId(entry.id); setSelected(null); setDrawing([]); }} className={cn("flex items-center gap-1.5 rounded-md px-1.5 py-1 text-left text-xs motion-press", entry.id === atlas.id ? "bg-amber-400/10 text-amber-100" : "text-stone-400 hover:text-stone-200")} style={{ paddingLeft: `${0.375 + depth * 0.75}rem` }}>
             <MapIcon className="size-3.5 shrink-0" /> {entry.name}
@@ -223,12 +223,12 @@ export function AtlasView({
             ) : null}
           </button>
         ))}
-        {making && !selectedPin ? newMapForm() : <KitButton tone="link" onClick={() => setMaking({ name: "", image: "" })}><Plus className="size-3.5" /> New map</KitButton>}
+        {making && !selectedPin ? newMapForm() : <KitButton tone="link" onClick={() => setMaking({ name: "", image: "" })}><Plus className="size-3.5" /> {t("New map")}</KitButton>}
       </aside>
 
       <div className="flex min-w-0 flex-col gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <nav className="flex items-center gap-1 text-sm" aria-label="Where in the atlas">
+          <nav className="flex items-center gap-1 text-sm" aria-label={t("Where in the atlas")}>
             {trail.map((entry, index) => (
               <span key={entry.id} className="flex items-center gap-1">
                 {index ? <ChevronRight className="size-3.5 text-stone-600" /> : null}
@@ -236,7 +236,7 @@ export function AtlasView({
               </span>
             ))}
           </nav>
-          <div className="ml-auto flex gap-1" role="radiogroup" aria-label="What a click does">
+          <div className="ml-auto flex gap-1" role="radiogroup" aria-label={t("What a click does")}>
             {([["look", MousePointer2, t("Look", { context: "atlas.mode.look" })], ["pin", MapPin, t("Place a pin")], ["region", Hexagon, t("Draw a region")]] as const).map(([value, Icon, label]) => (
               <button key={value} type="button" role="radio" aria-checked={mode === value} onClick={() => { setMode(value); setDrawing([]); }} className={cn(ui.btnSmall, "px-2 py-1 text-xs", mode === value && "border-amber-500/60 bg-amber-400/10 text-amber-100")}>
                 <Icon className="size-3.5" /> {label}
@@ -309,7 +309,7 @@ export function AtlasView({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={atlas.image} alt="" className={cn("absolute inset-0 size-full", frame.fit === "contain" ? "object-contain" : "object-cover")} draggable={false} />
           ) : (
-            <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_center,rgba(212,171,58,0.08),transparent_70%)] text-xs text-stone-600">No picture yet: pins still work.</div>
+            <div className="absolute inset-0 grid place-items-center bg-[radial-gradient(circle_at_center,rgba(212,171,58,0.08),transparent_70%)] text-xs text-stone-600">{t("No picture yet: pins still work.")}</div>
           )}
           <svg viewBox="0 0 1 1" preserveAspectRatio="none" className="absolute inset-0 size-full">
             {atlas.regions.map((region, index) => (
@@ -381,7 +381,7 @@ export function AtlasView({
                   <PlaceBattleMaps campaignId={campaignId} entity={pinEntity} api={api} onOpenPrep={onOpenPrep} compact />
                 ) : (
                   <p className="text-[11px] text-stone-500" data-testid="pin-battle-maps-hint">
-                    {pinEntity ? "Battle maps and encounters belong to places." : "Pick the place this pin stands for to make or link its battle map."}
+                    {pinEntity ? t("Battle maps and encounters belong to places.") : t("Pick the place this pin stands for to make or link its battle map.")}
                   </p>
                 )
               ) : null
@@ -408,11 +408,12 @@ export function AtlasView({
 // Over a map drawn inside a place's pin: that place's battle maps and
 // encounters, one press away, and a plain word that this picture is not one.
 function InsidePlace({ place, onOpen, onOpenPrep }: { place: WorldEntity; onOpen: (ref: string) => void; onOpenPrep: OpenPrep }) {
+  const t = useT();
   const records = place.bound.filter((record) => (record.kind === "map" || record.kind === "encounter") && record.found);
   return (
     <div className="flex flex-wrap items-center gap-1.5 rounded-lg border border-stone-700/60 px-2 py-1.5 text-xs text-stone-300" data-testid="atlas-inside-place">
       <span>
-        Inside{" "}
+        {t("Inside")}{" "}
         <button type="button" onClick={() => onOpen(place.ref)} className="text-amber-200 underline underline-offset-2">
           {place.name}
         </button>
@@ -420,15 +421,15 @@ function InsidePlace({ place, onOpen, onOpenPrep }: { place: WorldEntity; onOpen
       </span>
       {records.map((record) => (
         <KitButton key={`${record.kind}|${record.ref}`} tone="small" onClick={() => onOpenPrep(record.kind as "map" | "encounter", record.ownId, place.ref)}>
-          {record.kind === "map" ? <Grid3x3 className="size-3.5" /> : <Swords className="size-3.5" />} {record.kind === "map" ? "Open battle map" : "Open encounter"}: {record.name}
+          {record.kind === "map" ? <Grid3x3 className="size-3.5" /> : <Swords className="size-3.5" />} {record.kind === "map" ? t("Open battle map") : t("Open encounter")}: {record.name}
         </KitButton>
       ))}
       {records.length ? null : (
         <KitButton tone="small" onClick={() => onOpen(place.ref)}>
-          <BookOpenText className="size-3.5" /> Give {place.name} a battle map
+          <BookOpenText className="size-3.5" /> {t("Give {name} a battle map", { name: place.name })}
         </KitButton>
       )}
-      <span className="w-full text-[11px] text-stone-500">This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.</span>
+      <span className="w-full text-[11px] text-stone-500">{t("This picture is for finding your way. Walls, doors and light are drawn on a battle map, never read from a picture.")}</span>
     </div>
   );
 }

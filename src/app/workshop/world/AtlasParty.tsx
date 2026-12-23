@@ -23,6 +23,7 @@ import { useT } from "@/lib/locale";
 // ---- the DM's side ----
 
 export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMap; region: AtlasRegion }) {
+  const t = useT();
   const [plan, setPlan] = useState<ShowPlan | null>(null);
   const [busy, setBusy] = useState(false);
   const shown = atlas.party === "shown";
@@ -58,36 +59,39 @@ export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMa
         {shown ? (
           <>
             <span className="pk-chip text-[11px] text-sky-200" data-testid="atlas-party-shown">
-              <Eye className="size-3.5" /> Shown to the party
+              <Eye className="size-3.5" /> {t("Shown to the party")}
             </span>
             <KitButton tone="link" disabled={busy} onClick={() => void hide()} data-testid="atlas-party-hide">
-              <EyeOff className="size-3.5" /> Hide from the party
+              <EyeOff className="size-3.5" /> {t("Hide from the party")}
             </KitButton>
           </>
         ) : plan ? null : (
           <KitButton tone="small" busy={busy} disabled={busy} onClick={() => void review()} data-testid="atlas-party-show">
-            {busy ? null : <Eye className="size-3.5" />} Show to the party
+            {busy ? null : <Eye className="size-3.5" />} {t("Show to the party")}
           </KitButton>
         )}
       </div>
       {plan ? (
-        <div className="panel motion-pop flex flex-col gap-2 rounded-lg p-3 text-xs text-stone-300" role="dialog" aria-label={`Show ${plan.map.name} to the party?`} data-testid="atlas-party-review">
+        <div className="panel motion-pop flex flex-col gap-2 rounded-lg p-3 text-xs text-stone-300" role="dialog" aria-label={t("Show {name} to the party?", { name: plan.map.name })} data-testid="atlas-party-review">
           <div className="flex items-center gap-2">
-            <span className="eyebrow text-[10px] text-amber-400/80">Review</span>
-            <span className="text-sm text-amber-100">Show {plan.map.name} to the party?</span>
-            <KitButton tone="icon" always className="ml-auto" aria-label="Cancel" onClick={() => setPlan(null)}>
+            <span className="eyebrow text-[10px] text-amber-400/80">{t("Review")}</span>
+            <span className="text-sm text-amber-100">{t("Show {name} to the party?", { name: plan.map.name })}</span>
+            <KitButton tone="icon" always className="ml-auto" aria-label={t("Cancel")} onClick={() => setPlan(null)}>
               <X className="size-4" />
             </KitButton>
           </div>
           <p>
-            Players will see {plan.seen.pins.length === 1 ? "one pin" : `${plan.seen.pins.length} pins`} and {plan.seen.regions.length === 1 ? "one region" : `${plan.seen.regions.length} regions`}:
+            {t("Players will see {pins} and {regions}:", {
+              pins: plan.seen.pins.length === 1 ? t("one pin") : t("{count} pins", { count: plan.seen.pins.length }),
+              regions: plan.seen.regions.length === 1 ? t("one region") : t("{count} regions", { count: plan.seen.regions.length }),
+            })}
           </p>
           {plan.seen.pins.length || plan.seen.regions.length ? (
             <ul className="flex flex-col gap-0.5" data-testid="atlas-party-seen">
               {plan.seen.pins.map((pin) => (
                 <li key={pin.id}>
                   <MapPin className="mr-1 inline size-3 text-red-300" />
-                  {pin.label || <span className="text-stone-500">a pin with no name</span>}
+                  {pin.label || <span className="text-stone-500">{t("a pin with no name")}</span>}
                 </li>
               ))}
               {plan.seen.regions.map((entry) => (
@@ -100,17 +104,28 @@ export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMa
           ) : null}
           {plan.hiddenPins || plan.hiddenRegions ? (
             <p>
-              Staying hidden: {[plan.hiddenPins ? `${plan.hiddenPins} ${plan.hiddenPins === 1 ? "pin" : "pins"}` : "", plan.hiddenRegions ? `${plan.hiddenRegions} ${plan.hiddenRegions === 1 ? "region" : "regions"}` : ""].filter(Boolean).join(" and ")}.
+              {plan.hiddenPins && plan.hiddenRegions
+                ? t("Staying hidden: {pins} and {regions}.", {
+                    pins: plan.hiddenPins === 1 ? t("1 pin") : t("{count} pins", { count: plan.hiddenPins }),
+                    regions: plan.hiddenRegions === 1 ? t("1 region") : t("{count} regions", { count: plan.hiddenRegions }),
+                  })
+                : plan.hiddenPins
+                  ? t("Staying hidden: {what}.", {
+                      what: plan.hiddenPins === 1 ? t("1 pin") : t("{count} pins", { count: plan.hiddenPins }),
+                    })
+                  : t("Staying hidden: {what}.", {
+                      what: plan.hiddenRegions === 1 ? t("1 region") : t("{count} regions", { count: plan.hiddenRegions }),
+                    })}
             </p>
           ) : null}
-          <p className="text-stone-400">To hide one first, cancel, open the pin or region, and tick Hidden from the party.</p>
+          <p className="text-stone-400">{t("To hide one first, cancel, open the pin or region, and tick Hidden from the party.")}</p>
           {plan.notes.map((note) => (
             <p key={note} className="text-stone-400">{note}</p>
           ))}
           <span className="flex justify-end gap-1.5">
-            <KitButton tone="small" onClick={() => setPlan(null)}>Cancel</KitButton>
+            <KitButton tone="small" onClick={() => setPlan(null)}>{t("Cancel")}</KitButton>
             <KitButton tone="primary" busy={busy} disabled={busy} onClick={() => void show()} data-testid="atlas-party-apply">
-              {busy ? null : <Eye className="size-3.5" />} Show it
+              {busy ? null : <Eye className="size-3.5" />} {t("Show it")}
             </KitButton>
           </span>
         </div>
@@ -123,6 +138,7 @@ export function PartyBar({ api, atlas, region }: { api: WorldApi; atlas: AtlasMa
 
 // The maps the DM has shown, read-only. Draws nothing while there are none.
 export function PartyAtlasPanel({ campaignId, refreshKey = 0 }: { campaignId: string; refreshKey?: number }) {
+  const t = useT();
   const [atlas, setAtlas] = useState<PartyAtlas | null>(null);
   const [mapId, setMapId] = useState("");
   useEffect(() => {
@@ -141,10 +157,10 @@ export function PartyAtlasPanel({ campaignId, refreshKey = 0 }: { campaignId: st
   const current = atlas.maps.find((entry) => entry.id === mapId) ?? atlas.maps.find((entry) => !entry.parentPinId) ?? atlas.maps[0];
   const parent = current.parentPinId ? atlas.maps.find((entry) => entry.pins.some((pin) => pin.id === current.parentPinId)) : undefined;
   return (
-    <section className="panel flex flex-col gap-2 rounded-xl p-3" aria-label="The party's Atlas" data-testid="party-atlas">
-      <SectionHead title="Atlas" />
+    <section className="panel flex flex-col gap-2 rounded-xl p-3" aria-label={t("The party's Atlas")} data-testid="party-atlas">
+      <SectionHead title={t("Atlas")} />
       {atlas.maps.length > 1 ? (
-        <div className="flex flex-wrap gap-1" role="tablist" aria-label="Maps">
+        <div className="flex flex-wrap gap-1" role="tablist" aria-label={t("Maps")}>
           {atlas.maps.map((entry) => (
             <button key={entry.id} type="button" role="tab" aria-selected={entry.id === current.id} onClick={() => setMapId(entry.id)} className={cn("pk-chip text-[11px]", entry.id === current.id && "border-amber-500/60 text-amber-100")}>
               <MapIcon className="size-3" /> {entry.name}
@@ -156,7 +172,7 @@ export function PartyAtlasPanel({ campaignId, refreshKey = 0 }: { campaignId: st
       )}
       {parent ? (
         <KitButton tone="link" onClick={() => setMapId(parent.id)}>
-          <ChevronLeft className="size-3.5" /> Back to {parent.name}
+          <ChevronLeft className="size-3.5" /> {t("Back to {name}", { name: parent.name })}
         </KitButton>
       ) : null}
       <PartySurface map={current} onOpen={setMapId} onOpenRealm={(realmId) => openRealmMap(campaignId, realmId)} />
@@ -188,6 +204,7 @@ function RealmDoors({ pins, onOpenRealm }: { pins: PartyPin[]; onOpenRealm: (rea
 }
 
 function PartySurface({ map, onOpen, onOpenRealm }: { map: PartyMap; onOpen: (id: string) => void; onOpenRealm: (realmId: string) => void }) {
+  const t = useT();
   return (
     <div className="relative w-full overflow-hidden rounded-lg border border-stone-800" style={{ aspectRatio: String(map.frame.surface) }} data-testid="party-atlas-surface">
       {map.image ? (
@@ -218,7 +235,7 @@ function PartySurface({ map, onOpen, onOpenRealm }: { map: PartyMap; onOpen: (id
         );
         const style = { left: `${pin.x * 100}%`, top: `${pin.y * 100}%` };
         return pin.opens ? (
-          <button key={pin.id} type="button" className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={style} onClick={() => onOpen(pin.opens!)} aria-label={`${pin.label || "A pin"}: open its map`}>
+          <button key={pin.id} type="button" className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={style} onClick={() => onOpen(pin.opens!)} aria-label={t("{label}: open its map", { label: pin.label || t("A pin") })}>
             {marker}
           </button>
         ) : pin.opensRealm ? (
@@ -228,7 +245,7 @@ function PartySurface({ map, onOpen, onOpenRealm }: { map: PartyMap; onOpen: (id
             {marker}
           </button>
         ) : (
-          <span key={pin.id} className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={style} role="img" aria-label={pin.label || "A pin"}>
+          <span key={pin.id} className="absolute flex -translate-x-1/2 -translate-y-full flex-col items-center" style={style} role="img" aria-label={pin.label || t("A pin")}>
             {marker}
           </span>
         );
