@@ -12,7 +12,8 @@
 // ration and its ledger every time, and every passage where nothing moved
 // (a thing offered, a bribe refused, a gift cut short, a meal) as nothing.
 //
-// It rides the claims reader's own system prompt, word for word, and puts
+// It rides the claims reader's own system prompt, word for word and as the
+// claims reader last sent it (reader-call.ts lastReaderOpening), and puts
 // everything of its own in the message. A local server keeps a prompt it has
 // read by its opening words, and the two reads share a helper slot: a prompt
 // of its own would be read whole on every turn, and the claims reader's read
