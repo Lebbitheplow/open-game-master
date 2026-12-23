@@ -307,7 +307,10 @@ export function SpeciesFields({ data, set }: Props) {
           label={t("Vision")}
           value={String(data.vision ?? "")}
           onChange={(vision) => set({ vision })}
-          placeholder={t("Darkvision 60 ft")}
+          // An example of what to type, and the board reads the word in English
+          // (los.ts darkvisionTilesFromText): a translated one would show an
+          // author words that give their species no darkvision.
+          placeholder="Darkvision 60 ft"
           maxLength={120}
           suggestions={VISION_SUGGESTIONS}
         />
