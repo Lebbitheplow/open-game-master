@@ -76,14 +76,55 @@ await test("A spell named as the table's language prints it, in any of its cases
     ["Bénédiction", "Je ne lance pas Bénédiction.", "french"],
     ["Bendición", "No lanzo Bendición todavía.", "spanish"],
     ["Kutsa", "Kutsa büyüsünü kullanmayacağım.", "turkish"],
+    // The words of refusing a player uses beside the plain "not".
+    ["Bénédiction", "Ni Bénédiction ni attaque.", "french"],
+    ["Bénédiction", "J'attaque plutôt que de lancer Bénédiction.", "french"],
+    ["Segen", "Ich verzichte auf Segen.", "german"],
+    ["Bendición", "Tampoco lanzo Bendición.", "spanish"],
+    ["Bendición", "En vez de Bendición, ataco.", "spanish"],
+    ["Benedizione", "Neanche Benedizione serve.", "italian"],
+    ["Bênção", "Nem Bênção nem ataque.", "portuguese"],
+    ["Zegen", "In plaats van Zegen val ik aan.", "dutch"],
+    ["Välsignelse", "Inga fler Välsignelse nu.", "swedish"],
+    ["Velsignelse", "Eg kastar ikkje Velsignelse.", "norwegian"],
+    ["Áldás", "Semmi Áldás.", "hungarian"],
+    ["Berkat", "Aku nggak pakai Berkat.", "indonesian"],
+    ["Berkat", "Gak usah Berkat.", "indonesian"],
+    ["Kutsa", "Kutsa gerekmez.", "turkish"],
+    ["Kutsa", "Biz Kutsa kullanmayalım.", "turkish"],
   ]) {
     assert.equal(asked([name], line, language), false, line);
   }
+  // A name that holds a "not" of its own turns nothing down.
+  assert.equal(asked(["Pass Without Trace"], "I cast Pass Without Trace on us all.", "english"), true);
+  assert.equal(asked(["Pass Without Trace"], "I don't cast Pass Without Trace yet.", "english"), false);
+  assert.equal(asked(["Pass Without Trace", "Passage sans trace"], "Je lance Passage sans trace sur le groupe.", "french"), true);
+  assert.equal(asked(["Pass Without Trace", "Passage sans trace"], "Je ne lance pas Passage sans trace.", "french"), false);
+  assert.equal(asked(["Invisibility", "Görünmezlik"], "Kara'ya Görünmezlik büyüsünü yapıyorum.", "turkish"), true);
+  // Turkish hides its "not" in the verb, and healing holds the same letters.
+  assert.equal(asked(["Yaraları İyileştirme"], "Kara'ya Yaraları İyileştirme yapıyorum.", "turkish"), true);
   // A refusal of something else, in its own clause, turns no spell down.
   assert.equal(asked(["Лечение ран"], "Я не жду, применяю Лечение ран.", "russian"), true);
   assert.equal(asked(["Segen"], "Ich warte nicht und wirke Segen auf Kara.", "german"), true);
   const kara = { id: "k", name: "Кара", kind: "ally" };
   assert.deepEqual(logic.namedCreature(says("Лечу Кару."), [kara], "russian"), kara);
+});
+
+await test("A line is read in the language it is written in, which is not always the table's.", async () => {
+  const { foreignLanguageOf } = await import("../src/lib/story-translation-logic.ts");
+  for (const [line, table, language] of [
+    ["I cast Bless on Kara.", "english", null],
+    ["Bless Kara!", "english", null],
+    ["Lanzo Bendición sobre Kara y levanto mi símbolo.", "english", "spanish"],
+    ["Ich wirke Bless heute nicht.", "english", "german"],
+    ["Я не буду применять Лечение ран.", "english", "russian"],
+    ["我对卡拉施放祝福术", "english", "other"],
+    ["I won't cast Bless on her.", "russian", "english"],
+    ["Кастую Bless на Кару.", "russian", null],
+    ["Ich wirke Segen auf Kara.", "german", null],
+  ]) {
+    assert.equal(foreignLanguageOf(line, table), language, line);
+  }
 });
 
 await test("What the reader says of the player's aim is the caster, a creature the server keeps, or a stranger; a pet or nobody is left to the narrator.", async () => {
@@ -145,6 +186,10 @@ const WAYS = [
   "draws the warding sign in the air",
   "bows her head over the reliquary",
   "breathes the name of her goddess",
+  "opens her hands toward the reeds",
+  "traces a circle of salt on the stones",
+  "lights the last of the temple candles",
+  "holds the silver sun against her brow",
 ];
 const prose = (n) => `Sefa ${WAYS[n % WAYS.length]}, and a blessing settles over Kara like warm light.${LONG}`;
 const QUOTE = "a blessing settles over Kara like warm light";
@@ -174,6 +219,21 @@ await test("A cast still unpaid when the turn ends is cast by the server from th
   assert.equal(slots(), 1, "the server cast Bless and spent the slot");
   assert.ok(!asked().some((text) => /contradicts what the dice and tools actually resolved/.test(text)), "no rewrite: the cast rolled nothing");
   assert.match(message?.content ?? "", /blessing settles over Kara/);
+});
+
+await test("At a table left on English, a cast asked for in the player's own language is cast, and one refused in it is not (issue 1568).", async () => {
+  const cast = async (line, reading, n) => {
+    fresh();
+    world.patch(sefa.id, { concentratingOn: null });
+    world.patch(kara.id, { conditions: [], conditionMeta: {} });
+    model.script([reply({ text: prose(n) }), reply({ text: prose(n + 1) }), reply({ text: "Sefa keeps her place by the ford." + LONG })]);
+    model.claims([[castClaim], [castClaim], [castClaim], [castClaim]]);
+    model.castAsked([reading, reading]);
+    await model.turn(world, line, sefa.id, sefa.userId);
+    return slots();
+  };
+  assert.equal(await cast("Lanzo Bendición sobre Kara y levanto mi símbolo.", { casts: true, on: "Kara" }, 10), 1, "asked for in Spanish, and written out of the story");
+  assert.equal(await cast("Ich wirke Bless heute nicht, ich halte nur Wache.", { casts: false, on: null }, 12), 0, "turned down in German, and cast");
 });
 
 await test("A spell the player never asked for is still written out of the story: the model does not act for a player.", async () => {

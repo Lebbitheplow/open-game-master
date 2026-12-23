@@ -11,7 +11,7 @@
 // Pure: the claims, the player's lines and the spell's mechanics in, the
 // call and the prompt out.
 import { stems } from "@/lib/language/language";
-import { containsPhrase, textKey } from "@/lib/language/text-logic";
+import { containsPhrase, namesPattern, textKey } from "@/lib/language/text-logic";
 import type { TableLanguage } from "@/lib/schemas/game-settings-options";
 import type { SpellMech } from "@/lib/srd/spell-mech-types";
 import type { DirectCall, MessageIntent } from "@/lib/dm/intent-logic";
@@ -41,6 +41,10 @@ export function saysName(text: string, name: string, language: TableLanguage): b
   return wanted.length > 0 && said.some((_, at) => wanted.every((stem, step) => said[at + step] === stem));
 }
 
+// What a spell's own name stands as while its line is read for a refusal: a
+// word no language has.
+const NAMED = "xspellx";
+
 // Whether the caster's player asked for the spell this turn: a card with
 // it, or their own words naming it in a line that does more than ask about
 // it, and not to turn it down (player-word-logic.ts declaringWords: "Would
@@ -52,7 +56,13 @@ export function saysName(text: string, name: string, language: TableLanguage): b
 // 1568). `language`: the table's, as the other readers of a player's words
 // take it.
 export function castDeclared(names: readonly string[], lines: readonly PlayerLine[], language: TableLanguage = "english"): boolean {
-  return names.some((name) => castCarded(name, lines) || lines.some((line) => saysName(declaringWords([line.content], language), name, language)));
+  return names.some((name) => castCarded(name, lines) || lines.some((line) => {
+    // The name itself is no refusal: "Pass Without Trace" and "Görünmezlik"
+    // (Invisibility) hold a "not", and read with the rest of the line they
+    // turned themselves down. It stands as one plain word meanwhile.
+    const told = line.content.replace(namesPattern([name], "giu"), NAMED);
+    return saysName(declaringWords([told], language), told === line.content ? name : NAMED, language);
+  }));
 }
 
 // Only a single, addressed imperative gives the guard enough information
