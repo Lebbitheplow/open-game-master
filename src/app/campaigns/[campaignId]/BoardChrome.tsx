@@ -2,7 +2,7 @@
 
 import { ChevronLeft, ChevronRight, EyeOff, X } from "lucide-react";
 import { litOrderRows, pointerOrderIndex } from "@/lib/battlemap/initiative-rows";
-import { Fragment, useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import { GameIcon } from "@/components/ui/GameIcon";
@@ -440,6 +440,7 @@ export function TokenPlate({
   anchor,
   pinned = false,
   onClose,
+  foot,
 }: {
   token: StageToken;
   boardWidth: number;
@@ -457,6 +458,8 @@ export function TokenPlate({
   // closes by its own button, Escape, a tap on the board or anywhere else.
   pinned?: boolean;
   onClose?: () => void;
+  // Controls along the foot of a plate held open.
+  foot?: ReactNode;
 }) {
   const t = useT();
   const pin = useRef<HTMLSpanElement>(null);
@@ -568,6 +571,7 @@ export function TokenPlate({
       className={cn(
         "z-[70] flex items-start gap-2 rounded-lg border bg-[rgba(8,6,18,0.94)] p-1.5 text-[#e9e6f4] shadow-elev-2 outline-none",
         pinned ? "pointer-events-auto border-[rgba(227,193,92,0.45)] pr-12 sm:pr-10" : "pointer-events-none border-[rgba(107,99,148,0.4)]",
+        pinned && foot && "flex-wrap",
         // Measured where it will sit, before it is shown.
         spot ? "fixed animate-fade-up" : "invisible fixed left-0 top-0",
         crowded
@@ -661,6 +665,8 @@ export function TokenPlate({
           ) : null}
         </div>
       ) : null}
+      {/* Below the close button, so it takes back the room kept beside it. */}
+      {pinned && foot ? <div className="-mr-10 w-[calc(100%+2.5rem)] border-t border-[rgba(107,99,148,0.4)] pt-1 sm:-mr-8 sm:w-[calc(100%+2rem)]">{foot}</div> : null}
     </div>
   );
   return (

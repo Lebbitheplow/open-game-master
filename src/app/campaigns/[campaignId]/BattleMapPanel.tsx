@@ -95,6 +95,7 @@ import { IntentLayer } from "@/app/campaigns/[campaignId]/BoardIntent";
 import { BoardMapKey } from "@/app/campaigns/[campaignId]/BoardMapKey";
 import { BoardCameraControls, BoardKeyStrip, BoardOrderDialog, BoardOrderStrip, boardHintText, PlayAsStrip } from "@/app/campaigns/[campaignId]/BoardPanelParts";
 import type { StageToken } from "@/app/campaigns/[campaignId]/BoardStage";
+import { TakenOutStrip, TakeOutButton, useTakeOut, type Combatant } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
 import type { TokenIntent } from "@/lib/battlemap/intent";
 import { familyIconPath } from "@/lib/icons";
 import { TabletopOrder } from "@/app/campaigns/[campaignId]/CinematicParts";
@@ -139,6 +140,9 @@ type Prompt = {
   refId?: string;
   name?: string;
 };
+// What the dial asks of a token: the three above open a field, and the last
+// is done as it stands (TakeOutOfFight.tsx).
+type DialAsk = Omit<Prompt, "kind"> & { kind: Prompt["kind"] | "take-out" };
 
 // The plate and the action ring sit on the figure an addon's view drew. The
 // anchor is read here, not in the panel, so a camera sweep in the view
@@ -291,7 +295,16 @@ export function BattleMapPanel({
   const [pairAskId, setPairAskId] = useState<string | null>(null);
   // The GM's dial on a pair's token, its Damage or Condition waiting on the
   // same choice: the dial used to reach the rider alone.
-  const [dialAsk, setDialAsk] = useState<Prompt | null>(null);
+  const [dialAsk, setDialAsk] = useState<DialAsk | null>(null);
+  // Take out of the fight, for whoever steers the story: on the GM's dial, or
+  // on a figure's plate for the lead of a table the AI runs, who has no dial
+  // on anybody else's figure. Whoever was taken out last stays under the
+  // board with the way back, read off the fight so it outlives this panel (a
+  // phone's tab, a resync), until another figure is tapped.
+  const takeOut = useTakeOut(campaignId);
+  const offersTakeOut = takeOut.offered && Boolean(encounter) && (canDirect || canFocusPing);
+  const lastTaken = encounter?.takenOut?.at(-1);
+  const [passedId, setPassedId] = useState<string | null>(null);
   // An addon's way of drawing the board (AddonBoardView.tsx), when this
   // device chose one: offered for every board, or only on the maps that
   // addon's generator made when it needs their data.
@@ -1105,6 +1118,7 @@ export function BattleMapPanel({
       return;
     }
     setNativeSelection({ mapId: view.mapId, tokenId });
+    setPassedId(lastTaken?.id ?? null);
     // Aiming an area: a figure is the square it stands on.
     if (areaAim.tap(token.x, token.y)) {
       return;
@@ -1199,14 +1213,24 @@ export function BattleMapPanel({
   const commanding = myTurn && Boolean(mySheet?.isCompanion);
   // The dial's Damage or Condition: on a mounted pair's token it asks which
   // of the two first, in the words a player's tap is asked in.
-  const dialOn = (asked: Prompt) => {
+  const dialOn = (asked: DialAsk) => {
     const token = tokensById.get(asked.tokenId);
     if (token?.kind === "enemy" && mountOfRider.has(token.refId)) {
       setDialAsk(asked);
       setHudTokenId(null);
       return;
     }
-    setPrompt(asked);
+    answerDial(asked, token);
+  };
+  const answerDial = ({ kind, ...asked }: DialAsk, token: Combatant | StageToken | undefined) => {
+    if (kind !== "take-out") {
+      setPrompt({ kind, ...asked });
+      return;
+    }
+    setHudTokenId(null);
+    if (token) {
+      void takeOut.takeOut({ id: "refId" in token ? token.refId : token.id, name: token.name });
+    }
   };
   const hudActions: HudAction[] = useMemo(() => {
     if (!hudToken) {
@@ -1249,6 +1273,7 @@ export function BattleMapPanel({
           void board({ do: "remove", tokenId: hudToken.id });
           setHudTokenId(null);
         },
+        ...(offersTakeOut ? { takeOut: () => dialOn({ kind: "take-out", tokenId: hudToken.id }) } : {}),
       }), ...details];
     }
     // The same engine questions the Hand asks (src/lib/battlemap/hand-hud.ts),
@@ -1274,7 +1299,7 @@ export function BattleMapPanel({
     } }) : actions), ...details];
     // `board` is a closure over state; the actions are rebuilt per token.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hudToken, canDirect, onCompose, mySheet, encounter, myTurn, view.currentTurnName, scene, nativeHudSupported, nativeHudActive, nativeBattlefieldActive, campaignId, t]);
+  }, [hudToken, canDirect, onCompose, mySheet, encounter, myTurn, view.currentTurnName, scene, nativeHudSupported, nativeHudActive, nativeBattlefieldActive, campaignId, offersTakeOut, t]);
 
   const closeHud = useCallback(() => {
     setNativeSelection(null); setPlateTokenId(null); setPlatePinned(false);
@@ -1285,8 +1310,8 @@ export function BattleMapPanel({
   const nativeActionMenu = useMemo<BoardActionMenu | null>(() => hudToken && !prompt ? {
     tokenId: hudToken.id,
     hint: hudHint,
-    actions: [...(targeting ? [] : hudActions).map(action => ({ id: action.id, label: action.label, disabled: busy || endingTurn || handStatus?.sending ? t("Please wait for the current request.") : action.disabled ?? null })), { id: "close", label: t("Close", { context: "board.close" }), disabled: null }],
-  } : null, [hudToken, hudActions, targeting, hudHint, prompt, busy, endingTurn, handStatus?.sending, t]);
+    actions: [...(targeting ? [] : hudActions).map(action => ({ id: action.id, label: action.name ?? action.label, disabled: busy || takeOut.busy || endingTurn || handStatus?.sending ? t("Please wait for the current request.") : action.disabled ?? null })), { id: "close", label: t("Close", { context: "board.close" }), disabled: null }],
+  } : null, [hudToken, hudActions, targeting, hudHint, prompt, busy, takeOut.busy, endingTurn, handStatus?.sending, t]);
 
   const closePanel: BoardControl = { id: "panel-close", label: t("Close", { context: "board.close" }), disabled: null };
   const choose = (id: BoardControlId, label: string, value: string, options: Array<{ value: string; label: string; disabled: string | null }>): BoardControl => ({ id, label, value, disabled: null, options });
@@ -1695,6 +1720,22 @@ export function BattleMapPanel({
                 edge={plateToken.kind === "enemy" ? view.edges?.[plateToken.refId] : undefined}
                 pinned={platePinned}
                 onClose={closePlate}
+                foot={
+                  offersTakeOut && !canDirect && plateToken.kind === "enemy"
+                    ? [{ id: plateToken.refId, name: plateToken.name }, mountOfRider.get(plateToken.refId)].flatMap((creature) =>
+                        creature ? (
+                          <TakeOutButton
+                            key={creature.id}
+                            words
+                            creature={creature}
+                            takeOut={takeOut}
+                            onTaken={closePlate}
+                            className="w-full justify-start px-1.5 text-[11px] text-[#d8d3ea] hover:text-[#ffbe8f]"
+                          />
+                        ) : [],
+                      )
+                    : undefined
+                }
               />
             )}
           </Anchored>
@@ -1868,6 +1909,7 @@ export function BattleMapPanel({
         </p>
       </div>
       {error ? <p className="text-[11px] text-red-400">{error}</p> : null}
+      {offersTakeOut ? <TakenOutStrip creatures={lastTaken && lastTaken.id !== passedId ? [lastTaken] : undefined} takeOut={takeOut} /> : null}
       {pairAsk ? (
         <TargetChips
           label={t("{rider} or {mount}?", { rider: pairAsk.token.name, mount: pairAsk.mount.name })}
@@ -1881,7 +1923,7 @@ export function BattleMapPanel({
               return;
             }
             const mount = refId === pairAsk.mount.id ? pairAsk.mount : null;
-            setPrompt({ ...dialAsk, ...(mount ? { refId: mount.id, name: mount.name } : {}) });
+            answerDial({ ...dialAsk, ...(mount ? { refId: mount.id, name: mount.name } : {}) }, mount ?? pairAsk.token);
             setDialAsk(null);
           }}
         />

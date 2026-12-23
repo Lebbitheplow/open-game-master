@@ -181,7 +181,7 @@ import { heldMoveLine, holdMoveForWatch } from "@/lib/dm/turn-hold";
 import { sweepSummons } from "@/lib/dm/summon-store";
 import { endConcentrationOnFadedSummons } from "@/lib/dm/concentration-upkeep";
 import { afflictionsAtCombatStart } from "@/lib/dm/afflictions";
-import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostTurns, settleDue } from "@/lib/dm/enemies-due";
+import { ENEMY_TURNS_CUE, enemiesDue, enemiesOwedTurn, holdForEnemies, noteLostTurns, personRunsTable, settleDue } from "@/lib/dm/enemies-due";
 import { closeHitsAtTurnEnd } from "@/lib/dm/last-hit";
 import { recordEnemyTurnEnds } from "@/lib/dm/last-save";
 import { approachForCompanion } from "@/lib/dm/companion-approach";
@@ -3433,18 +3433,36 @@ export function handOnEnemyTurns(campaign: Campaign, turn: DmTurn, play: boolean
   if (due.length) {
     recordEnemyTurnEnds(campaign.id, encounter, due);
   }
+  openTurnUpNext(campaign, due.length > 0);
+  return null;
+}
+
+// The enemies before the character up next have had their turns: the hold
+// lifts and theirs begins (src/lib/dm/held-turn.ts), with what the pass left
+// for after them, the round turning over and the dying's saves (issue 713).
+function openTurnUpNext(campaign: Campaign, enemiesPlayed: boolean) {
   releaseEnemyHold(campaign);
-  // The enemies before the character up next have had their turns: theirs
-  // begins (src/lib/dm/held-turn.ts).
   beginHeldTurn(campaign, true);
-  // What the pass left for after them: the round turning over, the dying's
-  // saves (issue 713).
   finishPass(campaign);
-  if (due.length) {
+  if (enemiesPlayed) {
     deathSaveAsTurnBegins(campaign);
   }
   publishEncounter(campaign.id);
-  return null;
+}
+
+// The last enemy the turn up next was held for has left the fight without
+// taking its turn (src/lib/dm/fight-removal.ts): nobody is left to hand the
+// turn on, so it opens now, and a table the AI runs is woken for a turn it
+// plays, as after any other pass.
+export function openTurnHeldForNobody(campaign: Campaign) {
+  const encounter = getActiveEncounter(campaign.id);
+  if (!encounter?.orderReady || enemiesDue(encounter).length) {
+    return;
+  }
+  openTurnUpNext(campaign, true);
+  if (!personRunsTable(campaign)) {
+    wakeForNextTurn(campaign);
+  }
 }
 
 // The floor held for the enemies' turns opens into the fight's floor.

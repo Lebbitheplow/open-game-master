@@ -12,6 +12,7 @@ export const CORRECTION_KINDS = [
   "sheet_edit",
   "enemy_hp",
   "initiative",
+  "taken_out",
   "narration_edit",
   "renarrate",
   "retry",

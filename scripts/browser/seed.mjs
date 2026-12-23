@@ -1721,6 +1721,59 @@ const enemyTurns = {};
   }
 }
 
+// Fights with creatures that should not be in them, per viewport (scenario
+// take-out-of-fight): a person's table with three goblins, the third already
+// hurt, and a table the AI runs for the lead to fix, with two. The scenario
+// ends the lead's fight, so the app has one of its own.
+const takeOut = {};
+{
+  const { invokeEngine } = await import("../../src/lib/dm/invoke.ts");
+  const { dice, clearDice } = await import("../lib/enforce-world.mjs");
+  const maps = await import("../../src/lib/db/battle-maps.ts");
+  const encounterRows = await import("../../src/lib/db/encounters.ts");
+  const fielded = async (title, { human, count }) => {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title,
+      description: "A table with one creature too many in its fight.",
+      theme: "high-fantasy",
+      maxPlayers: 6,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false, ...(human ? { dmMode: "human" } : {}) },
+    });
+    campaigns.setCampaignStatus(table.id, "active");
+    const hero = sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Wren Hale", class: "fighter", level: 3 }));
+    // The goblins' initiative, then the hero's, who acts first.
+    clearDice();
+    dice(4, 4, 4, 20);
+    const started = await invokeEngine(campaigns.getCampaignById(table.id), { kind: "human", userId: world.owner.id }, {
+      name: "start_encounter",
+      args: { enemies: [{ monster: "goblin", count }] },
+    });
+    clearDice();
+    if (!started.ok) {
+      throw new Error(`the fight of ${title} did not start: ${started.error}`);
+    }
+    const encounter = encounterRows.getActiveEncounter(table.id);
+    const board = maps.getBattleMapForEncounter(encounter.id);
+    maps.setBattleMapTerrain(board.id, ".".repeat(board.width * board.height));
+    getDatabase().prepare("UPDATE battle_maps SET doors_json = '{}' WHERE id = ?").run(board.id);
+    const foes = encounterRows.listEnemies(encounter.id);
+    maps.moveToken(maps.getTokenByRef(board.id, hero.id).id, 3, 9, 0);
+    foes.forEach((foe, index) => maps.moveToken(maps.getTokenByRef(board.id, foe.id).id, 6 + index * 3, 6, 0));
+    return { id: table.id, foes: foes.map((foe) => ({ id: foe.id, name: foe.displayName, maxHp: foe.maxHp })) };
+  };
+  for (const viewport of ["desktop", "phone"]) {
+    const gm = await fielded(`Take Out Table (${viewport})`, { human: true, count: 3 });
+    encounterRows.patchEnemyHp(gm.foes[2].id, gm.foes[2].maxHp - 2, "alive");
+    takeOut[viewport] = {
+      gm,
+      lead: await fielded(`Take Out Lead Table (${viewport})`, { human: false, count: 2 }),
+      leadApp: await fielded(`Take Out Lead Table (${viewport}, app)`, { human: false, count: 2 }),
+    };
+  }
+}
+
 // A person's horror table in a fight with a monster the genre presents as a
 // person, per viewport: The Good Doctor fights as a werewolf and his token is
 // a person until the GM reveals him (reveal_enemy).
@@ -6526,6 +6579,7 @@ const ids = {
   longOpening,
   fightInBuilding,
   enemyTurns,
+  takeOut,
   revealTables,
   castPortraitTables,
   formTables,
@@ -6664,6 +6718,9 @@ const ids = {
     ...Object.fromEntries(Object.entries(godFavour).map(([viewport, table]) => [table.id, `God Favour Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(factionRanks).map(([viewport, table]) => [table.id, `Faction Ranks Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(enemyTurns).map(([viewport, table]) => [table.id, `Enemy Turn Table (${viewport})`])),
+    ...Object.fromEntries(
+      Object.entries(takeOut).flatMap(([viewport, { gm, lead, leadApp }]) => [[gm.id, `Take Out Table (${viewport})`], [lead.id, `Take Out Lead Table (${viewport})`], [leadApp.id, `Take Out Lead Table (${viewport}, app)`]]),
+    ),
     ...Object.fromEntries(Object.entries(revealTables).map(([viewport, table]) => [table.id, `Reveal Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(castPortraitTables).map(([viewport, table]) => [table.id, `Cast Portrait Table (${viewport})`])),
     ...Object.fromEntries(Object.entries(formTables).map(([viewport, table]) => [table.id, `Form Table (${viewport})`])),

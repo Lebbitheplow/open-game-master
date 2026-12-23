@@ -13,6 +13,7 @@ import { BrinkStep } from "@/app/campaigns/[campaignId]/battleMapCanyon";
 import {
   AuraLayer,
   DrawingLayer,
+  LeavingFigures,
   StageDefs,
   TargetLines,
   TokenFigure,
@@ -567,6 +568,7 @@ export const BattleMapGrid = memo(
             />
           );
         })}
+        <LeavingFigures view={view} portraits={portraitsByRef} />
         {/* Things dropped on the board (issue #424), over the figures. */}
         {view.drops?.length ? <DropLayer drops={view.drops} /> : null}
         <TargetLines tokens={view.tokens} targets={view.targets} footprints={view.tokenFootprint} />

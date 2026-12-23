@@ -4730,6 +4730,8 @@
     "lib/i18n/distance.ts#str-key": [["key",1,"the metres languages' codes (fr, es, de), a fixed table, never a record's name"]],
     "lib/battlemap/spell-glyph-logic.ts#str-key": [["key",1,"an area's engine shape (cone, cube, line, sphere, cylinder) read to its catalog word, the engine's own vocabulary"]],
     "lib/world/place-credit.ts#str-eq": [["key",1,"a faction's stored kind (deity) and a cause's kind"]],
-    "lib/world/place-credit-logic.ts#str-list": [["key",1,"the fixed place states and a deed's fixed kinds"]]
+    "lib/world/place-credit-logic.ts#str-list": [["key",1,"the fixed place states and a deed's fixed kinds"]],
+    "lib/dm/fight-removal-logic.ts#str-eq": [["key",1,"a stored row column (active_effects target_kind) compared with its own fixed word"]],
+    "lib/dm/fight-removal-logic.ts#str-list": [["key",1,"creature ids and table names looked up in the fight's own lists; never a person's words"]]
   }
 }

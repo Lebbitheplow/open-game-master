@@ -111,6 +111,7 @@ export const OUTSIDE_TABLES: Readonly<Record<string, string>> = {
   chapters: "a chapter's close is taken back by the chapter rewind, from its snapshot",
   sanctuary_care: "a player's care for a creature in their sanctuary",
   sanctuary_visits: "a friend's visit to a player's sanctuary",
+  fight_removals: "a creature a person took out of the fight: a correction beside the turns, with an Undo of its own",
 };
 
 // Columns no row image keeps, and whose writes alone keep nothing: the

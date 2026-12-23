@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Eye, EyeOff, Hand, Heart, Plus, Sword, Zap } from "lucide-react";
+import { Eye, EyeOff, Hand, Heart, Plus, Sword, UserMinus, Zap } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { useT } from "@/lib/locale";
 import { Select } from "@/components/ui/Select";
@@ -14,6 +14,7 @@ import { conditionCall, damageCall, healCall, readyForm, releaseForm, type Conso
 import type { PublicEncounter } from "@/lib/db/encounter-view";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { DmActionForm } from "@/app/campaigns/[campaignId]/DmActionForm";
+import type { TakeOut } from "@/app/campaigns/[campaignId]/TakeOutOfFight";
 
 // The quick buttons under a row of the GM's fight tracker. Each sends one of
 // the console's adjudications with its arguments filled in (gm-tracker-
@@ -34,6 +35,7 @@ export function GmQuickActions({
   sheets,
   variantRules,
   onBoard,
+  takeOut,
 }: {
   campaignId: string;
   row: TrackerRow;
@@ -43,6 +45,9 @@ export function GmQuickActions({
   sheets: CharacterSheet[];
   variantRules: { supplies?: boolean; popScares?: boolean };
   onBoard: boolean;
+  // The tracker's own (TakeOutOfFight.tsx): this row goes with the creature,
+  // and what follows (the offer to call the fight off) must outlive it.
+  takeOut: TakeOut;
 }) {
   const t = useT();
   const [amount, setAmount] = useState("");
@@ -192,7 +197,7 @@ export function GmQuickActions({
           </button>
         </div>
       ) : null}
-      {ready || release || (onBoard && row.entry.kind !== "pc") ? (
+      {ready || release || (onBoard && row.entry.kind !== "pc") || (row.enemyId && takeOut.offered) ? (
         <div className="flex flex-wrap items-center gap-1.5">
           {ready ? (
             <button type="button" aria-expanded={form?.name === ready.name} onClick={() => setForm((open) => (open ? null : ready))} className={cn(PILL, "border-sky-800 bg-sky-950/40 text-sky-100")}>
@@ -217,6 +222,19 @@ export function GmQuickActions({
             >
               {row.entry.hidden ? <Eye className="size-3.5" /> : <EyeOff className="size-3.5" />}
               {row.entry.hidden ? t("Reveal to the table") : t("Hide from the table")}
+            </button>
+          ) : null}
+          {row.enemyId && takeOut.offered ? (
+            <button
+              type="button"
+              data-take-out={row.enemyId}
+              disabled={busy || takeOut.busy}
+              onClick={() => void takeOut.takeOut({ id: row.enemyId!, name: row.entry.name })}
+              title={t("For a creature that should not be in this fight: off the board and out of the order, with no XP and no mark on its record")}
+              className={cn(PILL, "border-stone-700 text-stone-300 hover:border-ember-500/60 hover:text-stone-100")}
+            >
+              <UserMinus className="size-3.5" />
+              {t("Take out of the fight")}
             </button>
           ) : null}
         </div>

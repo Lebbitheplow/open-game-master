@@ -14,6 +14,7 @@ import { getFloor, setFloor, type Campaign } from "@/lib/db/campaigns";
 import { burnWebUnder } from "@/lib/dm/zone-cast";
 import { lightOil } from "@/lib/dm/gear-zones";
 import { endEncounter, getActiveEncounter, getEncounter, getEnemy, listEnemies, patchEnemyHp, saveEncounter, setEnemyConcentration, type Encounter, type EncounterEnemy, patchEnemyConditions } from "@/lib/db/encounters";
+import { listRemovals } from "@/lib/db/fight-removals";
 import { activePublicEncounter } from "@/lib/db/encounter-view";
 import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { settleDying } from "@/lib/dm/death";
@@ -57,7 +58,7 @@ import { turncoatsAfterTheFight } from "@/lib/dm/departure";
 import { followCombatAmbience } from "@/lib/dm/ambience-tools";
 import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { unknownRef, type ToolError, type ToolResult } from "@/lib/dm/tool-errors";
-import { textKey } from "@/lib/language/text-logic";
+import { findNamed, textKey } from "@/lib/language/text-logic";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { sheetSide, standingOn } from "@/lib/dm/combatant";
 import { applySheetFoeDamage, type SheetFoeBlow } from "@/lib/dm/sheet-foe-damage";
@@ -110,7 +111,11 @@ export function resolveEnemyRef(encounterId: string, ref: string): EncounterEnem
 // enemies still standing in the fight.
 export function unknownEnemyRef(encounterId: string, field: string, ref: string | undefined, tail = ""): ToolError {
   const living = listEnemies(encounterId).filter((enemy) => enemy.status === "alive");
-  return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), tail);
+  // A name the storyteller read before a person took the creature out of the
+  // fight (fight-removal.ts): told so, or it looks for the typo.
+  const gone = findNamed(listRemovals(encounterId), ref ?? "", (removal) => [removal.name, removal.enemyId]);
+  const words = gone ? [`${gone.name} was taken out of this fight and is not in it: go on without it.`, tail].filter(Boolean).join(" ") : tail;
+  return unknownRef(field, ref, living.map((enemy) => ({ id: enemy.id, name: enemy.displayName })), words);
 }
 
 // The one line that says a fight is over, and names who is still dying

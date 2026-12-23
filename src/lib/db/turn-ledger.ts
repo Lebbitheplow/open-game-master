@@ -228,12 +228,12 @@ function latestAiTurnSince(campaignId: string, sinceIso: string): { id: string; 
 }
 
 // A person's fix to the fight the AI is running (an enemy's hit points, the
-// turn order), tied to the fight's latest AI turn and marked inferred. The
+// turn order, a creature taken out of it), tied to the fight's latest AI turn and marked inferred. The
 // tool is the last call of that turn that named the enemy or slot, if any.
 export function recordFightCorrection(input: {
   campaignId: string;
   fightStartedAt: string;
-  kind: "enemy_hp" | "initiative";
+  kind: "enemy_hp" | "initiative" | "taken_out";
   userId: string;
   refId?: string | null;
 }): string | null {
