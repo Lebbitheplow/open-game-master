@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
 import { ui } from "@/lib/ui";
 import { PageLoading, PageNotice, PageShell } from "@/components/PageShell";
+import { ScrollStrip } from "@/components/ui/ScrollStrip";
 import { SegmentedControl, type SegmentedOption } from "@/components/ui/SegmentedControl";
 import { AdminReportsPanel } from "@/app/admin/AdminReportsPanel";
 import { AdminSettingsPanel } from "@/app/admin/AdminSettingsPanel";
@@ -169,7 +170,7 @@ function AdminPageInner() {
       </div>
       )}
 
-      <div className="-mx-1 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 pb-1 [scrollbar-width:none]">
+      <ScrollStrip className="-mx-1 px-1 pb-1">
         <SegmentedControl
           // The Android app does not offer addons yet (src/lib/addons/use-addons.ts).
           options={(addonsOfferedHere() ? TABS : TABS.filter((option) => option.value !== "addons")).map((option) => ({
@@ -193,7 +194,7 @@ function AdminPageInner() {
           label={t("Admin section")}
           className="w-max"
         />
-      </div>
+      </ScrollStrip>
 
       <div key={tab} className="motion-tab space-y-4">
         {tab === "settings" ? (

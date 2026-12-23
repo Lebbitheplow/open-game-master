@@ -4745,6 +4745,7 @@
     "lib/dm/cast-asked-logic.ts#whole": [["identity",3,"who the utility model says a player aimed a spell at, against the caster, the listed creatures and the party's pets by their whole names, textKey on both sides (issue 1568); two of one name are none"]],
     "lib/dm/cast-asked-logic.ts#whole-single": [["key",1,"a spell's other names for the reader's message, its English one left out: nothing is looked up by it"]],
     "lib/dm/cast-asked.ts#keyed": [["key",1,"the kept readings, by a hash of the model route and the question"]],
-    "lib/dm/turned-down-logic.ts#partial": [["pattern",2,"a table language's words of refusing and of joining clauses (withoutRefused), fixed lists: which clause of a player's line to leave out, no record's name"]]
+    "lib/dm/turned-down-logic.ts#partial": [["pattern",2,"a table language's words of refusing and of joining clauses (withoutRefused), fixed lists: which clause of a player's line to leave out, no record's name"]],
+    "lib/dice/dice-sound.ts#number": [["key",1,"the Sound panel's stored volume, a number the app wrote itself"]]
   }
 }

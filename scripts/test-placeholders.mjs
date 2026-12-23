@@ -159,16 +159,24 @@ for (const gender of GENDER_INPUTS) {
     ["dragonborn", "wizard", "character-race/dragonborn-"],
     ["tortle", "monk", "character-race/tortle-"],
     // The 2026-11-13 lineages: a beast's, a bird's, a reptile's or a
-    // goblin's head keeps its own plate; a satyr, a triton, a fairy, a
-    // centaur or a shifter reads true in the class's gear.
+    // goblin's head keeps its own plate; a fairy, a centaur or a shifter
+    // reads true in the class's gear.
     ["aarakocra", "monk", "character-race/aarakocra-"],
     ["owlfolk", "wizard", "character-race/owlfolk-"],
     ["rabbitfolk", "rogue", "character-race/rabbitfolk-"],
     ["kobold", "sorcerer", "character-race/kobold-"],
     ["serpentfolk", "warlock", "character-race/serpentfolk-"],
     ["hobgoblin", "fighter", "character-race/hobgoblin-"],
-    ["satyr", "bard", "character-class/bard-"],
-    ["triton", "paladin", "character-class/paladin-"],
+    ["satyr", "bard", "character-race/satyr-"],
+    ["triton", "paladin", "character-race/triton-"],
+    // Skin, tusks and horns no human has.
+    ["orc", "fighter", "character-race/orc-"],
+    ["half_orc", "barbarian", "character-race/half-orc-"],
+    ["tiefling", "warlock", "character-race/tiefling-"],
+    ["goliath", "fighter", "character-race/goliath-"],
+    ["fire_genasi", "sorcerer", "character-race/genasi-fire-"],
+    ["dwarf", "cleric", "character-class/cleric-"],
+    ["high_elf", "wizard", "character-class/wizard-"],
     ["fairy", "druid", "character-class/druid-"],
     ["centaur", "ranger", "character-class/ranger-"],
     ["shifter", "barbarian", "character-class/barbarian-"],

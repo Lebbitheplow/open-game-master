@@ -118,6 +118,7 @@ function ComposerInner({
   sight,
   genre,
   handSlot,
+  boardEndsTurn = false,
   sceneStamp = "",
   highlight = false,
   directorArm,
@@ -209,6 +210,9 @@ function ComposerInner({
   // staged board's lower edge (SessionView.tsx), so in a fight the cards lie
   // on the map and the desk is the message box alone.
   handSlot?: HTMLElement | null;
+  // The board beside the Hand has the turn's End turn button, so the Hand
+  // and the round's banner leave it to the board.
+  boardEndsTurn?: boolean;
   // A gold pulse on the frame: the board says it is this player's turn.
   highlight?: boolean;
   directorArm: CampaignState["directorArm"];
@@ -441,6 +445,7 @@ function ComposerInner({
           steersStory={steersStory}
           meUserId={meUserId}
           onRelease={onReleaseFloor}
+          boardEndsTurn={boardEndsTurn}
         />
         <SideNotice encounter={encounter ?? null} sheets={sheets} meUserId={meUserId} />
         <ElsewhereNotice party={party} sheets={sheets} meUserId={meUserId} />
@@ -495,6 +500,7 @@ function ComposerInner({
             reactionsSent={reactionsSent}
             onReactionSent={onReactionSent}
             reactionsOnly={!partyHand}
+            boardEndsTurn={boardEndsTurn}
             runsTable={gmCompanions}
             runsDominated={gmDominated}
             multiCharacter={multiCharacter}

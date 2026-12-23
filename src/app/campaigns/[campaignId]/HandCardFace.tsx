@@ -243,6 +243,9 @@ function HandCardFaceInner({
           </span>
           {fresh ? <span className="hand-group-new">{t("New", { context: "table.hand.card.new" })}</span> : <span className="hand-range">{card.range}</span>}
         </span>
+        {/* Over the art: on the board the cards rest with their feet under the
+            frame's edge (useBoardCamera.ts), and what shows is the top. */}
+        <span className="hand-name">{name}</span>
         <span className="hand-art" data-glyph={card.glyph ? (card.targetWords ? "words" : "alone") : undefined}>
           {card.glyph ? (
             <SpellGlyphArt glyph={card.glyph} words={card.targetWords} />
@@ -261,7 +264,6 @@ function HandCardFaceInner({
             </span>
           ) : null}
         </span>
-        <span className="hand-name">{name}</span>
         <span className="hand-numbers">
           {card.dice ? (
             <span className="hand-dice" data-heals={card.heals ? "true" : undefined} data-two-types={card.secondType ? "true" : undefined}>
@@ -290,7 +292,7 @@ function HandCardFaceInner({
     </button>
   );
   return (
-    <div className="hand-slot" style={slotStyle}>
+    <div className="hand-slot" data-side={offset > 0 ? "end" : "start"} style={slotStyle}>
       {/* The shared Tooltip's markup, with nothing to show while the card is
           playable. Wrapping only a disabled card would swap the button for a
           new node the moment it is spent, and a new node cannot ease into

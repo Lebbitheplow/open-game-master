@@ -316,7 +316,7 @@ export function TokenHud({
               data-native-board-occluder
               key={`label-${action.id}`}
               // Each name arrives with its sigil, on the same stagger.
-              className="fx-pop pointer-events-none absolute whitespace-nowrap font-display text-[9px] font-semibold uppercase tracking-[0.14em] text-[#dedbec] drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]"
+              className="fx-pop pointer-events-none absolute whitespace-nowrap font-display text-(length:--text-caps) font-semibold uppercase tracking-[0.14em] text-[#dedbec] max-sm:text-(length:--text-mark) drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]"
               style={{
                 left: x,
                 top: y,

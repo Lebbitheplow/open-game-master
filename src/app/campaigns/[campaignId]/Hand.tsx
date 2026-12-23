@@ -26,6 +26,7 @@ import { HandSuggestContext } from "@/app/campaigns/[campaignId]/HandSuggestMark
 import { useHints } from "@/lib/hints-pref";
 import { useSuggest } from "@/app/campaigns/[campaignId]/useSuggest";
 import { deadAllyTargets, handTargets } from "@/app/campaigns/[campaignId]/handTargets";
+import { useHandCoversBoard } from "@/app/campaigns/[campaignId]/useDocked";
 import { holdPendingCards, useHandChoices, useHandPending } from "@/app/campaigns/[campaignId]/useHandChoices";
 import { deriveHand, waitingHand, type HandCard, type HandGearContext } from "@/lib/battlemap/hand";
 import { cardDisplayName } from "@/lib/battlemap/hand-display";
@@ -114,11 +115,12 @@ function subscribeStore(callback: () => void) {
   };
 }
 
-function readFlag(key: string): boolean {
+function readFlag(key: string, unset = false): boolean {
   try {
-    return window.localStorage.getItem(key) === "1";
+    const stored = window.localStorage.getItem(key);
+    return stored === null ? unset : stored === "1";
   } catch {
-    return false;
+    return unset;
   }
 }
 
@@ -197,6 +199,7 @@ function HandInner({
   runsTable = false,
   runsDominated = false,
   reactionsOnly = false,
+  boardEndsTurn = false,
   onComposeAs,
   reactionsSent = NO_REACTIONS_SENT,
   onReactionSent,
@@ -249,6 +252,8 @@ function HandInner({
   // on a turn that is not one of theirs, under the monsters' hand. Nothing
   // shows while none is offered.
   reactionsOnly?: boolean;
+  // The board beside the Hand has the End turn button (SessionView.tsx).
+  boardEndsTurn?: boolean;
   // A card's sentence handed to the message box ("Edit in chat"), with the
   // hero it speaks for: another hero's reaction card hands that hero, so the
   // words are sent as theirs (the composer's Speaking as), not as the hero
@@ -460,7 +465,10 @@ function HandInner({
   const notice = liveNotice(noticeEntry, noticeKey);
   const noticeRef = useRef<HTMLParagraphElement>(null);
 
-  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(COLLAPSED_KEY), () => false);
+  // Put away until the reader says otherwise where the open cards would leave
+  // them no board; once they have shown or hidden the Hand, that choice holds.
+  const covers = useHandCoversBoard();
+  const collapsed = useSyncExternalStore(subscribeStore, () => readFlag(COLLAPSED_KEY, covers), () => false);
   // Once per account, like the tours (issue #306): only a definite "not
   // finished" from the account shows it unasked.
   const tutorialFinished = useTourFinished(HAND_TUTORIAL_ID);
@@ -1050,7 +1058,12 @@ function HandInner({
   // A card chosen from behind the spine, or raised inside a group, takes a
   // seat for the moment: a free one, else the last before End turn. The
   // arrangement is not changed by it.
-  const shown = seatPicked(fan, picked && !fan.includes(picked) ? picked : null);
+  // The board's End turn is the one End turn where the two are side by side:
+  // the card is dealt only while Suggest points at it, to say why.
+  // Open over a low board the cards lie on the board's own End turn too, so
+  // there the Hand keeps its card.
+  const seated = boardEndsTurn && !covers ? fan.filter((unit) => unit.id !== END_TURN_ID || marks.has(unit.id) || unit === picked) : fan;
+  const shown = seatPicked(seated, picked && !seated.includes(picked) ? picked : null);
   const middle = (shown.length - 1) / 2;
   // The mockup's 4.4 degrees between neighbours, eased off as the hand fills
   // so nine cards lean no further than five did.
@@ -1152,7 +1165,7 @@ function HandInner({
         <span role="status" className="sr-only">
           {marks.size ? t("Suggested for this turn: {moves}.", { moves: suggested.map((entry) => (entry.target && entry.target.kind !== "self" ? t("{card} on {target}", { card: entry.card.name, target: entry.target.name }) : entry.card.name)).join("; ") }) : ""}
         </span>
-        <span className="ml-auto flex items-center gap-1">
+        <span className="ml-auto flex flex-wrap items-center justify-end gap-1">
           {reactionsOnly ? null : <HandPips pips={pips} flurryStrikes={turn.flurryStrikes} />}
           <Tooltip content={t("How the hand works")}>
             <button

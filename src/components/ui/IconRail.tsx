@@ -4,6 +4,7 @@ import type { LucideIcon } from "lucide-react";
 import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { ui } from "@/lib/ui";
+import { useScrollEdges } from "@/lib/use-scroll-edges";
 import { Tooltip } from "@/components/ui/Tooltip";
 
 // Icon rail: a column (or a sideways-scrolling row) of icon-over-label cells.
@@ -21,7 +22,8 @@ import { Tooltip } from "@/components/ui/Tooltip";
 // the edge the rail sits on; it defaults to right for a vertical rail and
 // bottom for a horizontal one.
 //
-// A sideways rail scrolls with no scrollbar, which a finger finds and a mouse
+// A sideways rail scrolls with no scrollbar and fades at the edge more of it
+// lies past (use-scroll-edges.ts). A finger scrolls it and a mouse
 // does not: `wrap` folds it onto further rows from the sm width up, so a rail
 // with more cells than fit shows every one (the workshop's tools, issue
 // 1543). Below that it still scrolls, and any sideways rail brings its active
@@ -64,6 +66,7 @@ export function IconRail<T extends string>({
   // change costs no extra render.
   const navRef = useRef<HTMLElement | null>(null);
   const markRef = useRef<HTMLSpanElement | null>(null);
+  useScrollEdges(navRef);
   useLayoutEffect(() => {
     const nav = navRef.current;
     const mark = markRef.current;
@@ -132,7 +135,7 @@ export function IconRail<T extends string>({
             )}
           >
             <Icon className="size-4" aria-hidden="true" />
-            <span className={cn("eyebrow text-[9px]", vertical ? "w-full whitespace-normal text-center leading-[1.15]" : "whitespace-nowrap leading-none")}>{item.label}</span>
+            <span className={cn("eyebrow text-(length:--text-caps)", vertical ? "w-full whitespace-normal tracking-[0.02em] text-center leading-[1.15]" : "whitespace-nowrap leading-none")}>{item.label}</span>
             {item.dot ? (
               <span
                 className={cn(
@@ -147,7 +150,7 @@ export function IconRail<T extends string>({
                 // Keyed by the count so a new number lands with a pop.
                 key={item.badge}
                 className={cn(
-                  "count-pop absolute right-1.5 top-1 rounded-full px-1 text-[9px] font-semibold",
+                  "count-pop absolute right-1.5 top-1 rounded-full px-1 text-(length:--text-mark) font-semibold",
                   ember
                     ? "bg-gradient-to-b from-ember-300 to-ember-500 text-stone-950 shadow-glow-ember"
                     : "bg-gradient-to-b from-amber-300 to-amber-500 text-amber-950 shadow-glow-gold",

@@ -209,7 +209,7 @@ export function IntentLayer({
             >
               <Icon className="size-2.5" strokeWidth={2.4} style={{ color: isLit ? "#fff" : "#fca5a5" }} />
             </span>
-            <span className="font-mono text-[9px] leading-none" style={{ color: isLit ? "#fecaca" : "#f87171" }}>
+            <span className="font-mono text-(length:--text-mark) leading-none" style={{ color: isLit ? "#fecaca" : "#f87171" }}>
               {typeof intent.expected === "number" ? intent.expected : likely ? "?" : "!"}
             </span>
           </button>

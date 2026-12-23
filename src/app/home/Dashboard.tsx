@@ -18,6 +18,7 @@ const CreateCampaignDialog = lazy(() =>
 import { AccountMenu, AppBrand, AppHomeButton } from "@/components/AccountMenu";
 import { CommunityIcons } from "@/components/CommunityLinks";
 import { DeletionBanner } from "@/components/DeletionBanner";
+import { D20Mark } from "@/components/D20Mark";
 import { NotificationBell } from "@/components/NotificationBell";
 import { HowToPlayDialog } from "@/components/HowToPlayDialog";
 import { Tooltip } from "@/components/ui/Tooltip";
@@ -234,8 +235,7 @@ export function Dashboard({ user, onLogout }: { user: SessionUser; onLogout: () 
               stays on screen instead of being pushed past the right edge. */}
           <header className="ts-header animate-fade-up">
             <AppBrand className="ts-brand">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/ui/d20-mark.svg" alt="" className="ts-brand-book" />
+              <D20Mark className="ts-brand-book" />
               <span className="ts-wordmark">Open Game Master</span>
             </AppBrand>
             <div className="ts-cluster">

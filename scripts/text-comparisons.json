@@ -659,7 +659,7 @@
         "model finish reasons (protocol)"
       ]
     ],
-    "app/campaigns/[campaignId]/DiceOverlay.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
+    "app/campaigns/[campaignId]/DiceOverlay.tsx#str-eq": [["key",2,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DiceSourcesDialog.tsx#re-word": [["english-source",1,"the browser's own English Bluetooth error message"]],
     "app/campaigns/[campaignId]/DiceTrayDialog.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
     "app/campaigns/[campaignId]/DmActionFields.tsx#str-eq": [["key",1,"UI: ids, fixed choices, DOM and keyboard names, stored values"]],
@@ -3306,7 +3306,7 @@
     "lib/text-models.ts#toLowerCase": [["key",4,"model ids"]],
     "lib/theme-arrival/arrivals.ts#str-key": [["key",1,"arrival ids, read by the id each theme names (fixed choice)"]],
     "lib/theme-arrival/run.ts#str-eq": [["key",1,"the CSS transform none sentinel in a computed style"]],
-    "lib/theme-mode.ts#str-eq": [["key",8,"stored theme and reading-font values and CSS artwork none sentinels; these are fixed display tokens, never human-written text"]],
+    "lib/theme-mode.ts#str-eq": [["key",9,"stored theme, text-size and reading-font values and CSS artwork none sentinels; these are fixed display tokens, never human-written text"]],
     "app/workshop/themes/ThemeEditor.tsx#toLowerCase": [["key",2,"hex colour"]],
     "app/workshop/themes/ThemeSample.tsx#str-eq": [["key",2,"the CSS artwork none sentinel"]],
     "app/workshop/themes/ThemesPanel.tsx#str-eq": [["key",1,"the name of the tour's own open-theme-chooser command"]],

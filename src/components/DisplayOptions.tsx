@@ -75,7 +75,7 @@ export function DisplayOptions() {
           />
           <span className="display-size-glyph display-size-glyph-large" aria-hidden="true">A</span>
         </div>
-        <p className="appearance-note">{t("The page grows with the text. Maps and the board keep their own size.")}</p>
+        <p className="appearance-note">{t("Everything grows with the text, the cards in a fight too. Maps keep their own size.")}</p>
       </div>
 
       <div className="display-option">

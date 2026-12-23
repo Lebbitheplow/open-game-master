@@ -64,6 +64,27 @@
 @media (min-width: 768px) {
   .session-hbtn-wide { padding: 0 0.8rem 0 0.3125rem; }
 }
+/* The places the header leads to (prep, a session's end, all campaigns) say
+   their names where one row holds them all. On a laptop they made a second
+   row that the board paid for, so there each is its painting, round like the
+   controls beside it, with its name in its tooltip and for a screen reader. */
+.session-hlabel { display: none; }
+.session-hplace { justify-content: center; min-width: 2.25rem; padding: 0 0.2rem; border-radius: var(--material-fitting-radius, 0.6rem) !important; }
+@media (min-width: 1700px) {
+  .session-hlabel { display: inline; }
+  .session-hplace { padding: 0 0.75rem 0 0.25rem; border-radius: 0.5rem !important; }
+}
+/* A laptop's header with large text keeps to one row (theme-session.css), for
+   which Voice gives up its word: its button and tooltip still say it. */
+@media (min-width: 1280px) and (max-width: 1599px) {
+  html[data-text-size="large"] .session-hword { display: none; }
+  html[data-text-size="large"] .session-hbtn-wide { padding: 0 0.2rem; }
+}
+/* With large text the names need a wider window still. */
+@media (max-width: 2549px) {
+  html[data-text-size="large"] .session-hlabel { display: none; }
+  html[data-text-size="large"] .session-hplace { padding: 0 0.2rem; border-radius: var(--material-fitting-radius, 0.6rem) !important; }
+}
 .session-hbtn:hover { background: rgba(212, 171, 58, 0.1); color: var(--color-amber-100); }
 .session-hbtn:focus-visible { outline: none; border-color: rgba(212, 171, 58, 0.7); }
 .session-hbtn-lit {

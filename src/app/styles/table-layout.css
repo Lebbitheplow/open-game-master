@@ -136,7 +136,7 @@
   .cine-row[data-presentation="stage"] .session-compose-notices { grid-area: 4 / 1; }
   .cine-row[data-presentation="stage"] .session-compose-hand { grid-area: 5 / 2; }
   /* The native cards use a straight rail here, leaving the fan's room to the map. */
-  .cine-row[data-presentation="stage"] .hand { --card-w: 148px; --card-h: 140px; margin-bottom: 0; }
+  .cine-row[data-presentation="stage"] .hand { --card-w: calc(156px * var(--ui-scale, 1)); --card-h: calc(160px * var(--ui-scale, 1)); margin-bottom: 0; }
   .cine-row[data-presentation="stage"] .hand-fan {
     justify-content: flex-start;
     gap: 8px;
@@ -495,7 +495,7 @@ html[data-theme="light"] .tlay-pane { background: rgba(241, 235, 222, 0.96); }
 .tlay-arrange-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .tlay-arrange-label {
   font-family: var(--font-display);
-  font-size: 10px;
+  font-size: var(--text-caps);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;

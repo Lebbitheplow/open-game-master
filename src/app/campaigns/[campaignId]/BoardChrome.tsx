@@ -187,7 +187,7 @@ export function InitiativeRail({
                 className={cn("absolute inset-0 size-full", entry.hidden && "opacity-50")}
               />
               {entry.initiative !== undefined ? (
-                <span className="absolute inset-x-0 bottom-0 bg-[rgba(8,6,18,0.85)] text-center font-mono text-[8px] leading-[11px] text-[#aeaac6] @md:text-[9px] @md:leading-3">
+                <span className="absolute inset-x-0 bottom-0 bg-[rgba(8,6,18,0.85)] text-center font-mono text-(length:--text-mark) leading-3 text-[#aeaac6] @md:text-(length:--text-caps) @md:leading-[14px]">
                   {entry.initiative}
                 </span>
               ) : null}
@@ -202,12 +202,12 @@ export function InitiativeRail({
           );
         })}
         {order.length > NARROW ? (
-          <span className="board-glass flex h-[38px] items-center rounded-[6px] px-1 font-mono text-[9px] @md:hidden">
+          <span className="board-glass flex h-[38px] items-center rounded-[6px] px-1 font-mono text-(length:--text-mark) @md:hidden">
             +{order.length - NARROW}
           </span>
         ) : null}
         {more > 0 ? (
-          <span className="board-glass hidden h-14 items-center rounded-[6px] px-1 font-mono text-[9px] @md:flex">
+          <span className="board-glass hidden h-14 items-center rounded-[6px] px-1 font-mono text-(length:--text-caps) @md:flex">
             +{more}
           </span>
         ) : null}
