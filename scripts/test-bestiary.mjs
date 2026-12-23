@@ -8,7 +8,7 @@ import { register } from "node:module";
 
 register("./lib/register-alias.mjs", import.meta.url);
 
-const { bestiaryForGenre, bestiaryFor, reskinFor, suggestEnemies, resolveMonster } = await import(
+const { bestiaryForGenre, bestiaryFor, knownSounds, reskinFor, suggestEnemies, resolveMonster } = await import(
   "../src/lib/bestiary/index.ts"
 );
 const { listWorldPacks } = await import("../src/lib/worlds/index.ts");
@@ -61,10 +61,12 @@ test("every shipped monster has at least one suitable one-shot cue", () => {
   }
   const exported = exportDraft(draftFromPack(saltmarch));
   assert.deepEqual(exported.pack.monsters, saltmarch.monsters);
+  // A place's bed and a cue only a newer host has are left out as the pack is
+  // read; text that is no cue id never gets past the schema.
   const parsed = monsterSoundsSchema.parse({ appearance: "dungeon", threat: "unknown", movement: "wings_large" });
-  assert.equal(parsed.appearance, undefined);
-  assert.equal(parsed.threat, undefined);
-  assert.equal(parsed.movement, "wings_large");
+  assert.deepEqual(knownSounds(parsed), { movement: "wings_large" });
+  assert.equal(knownSounds(monsterSoundsSchema.parse({ appearance: "dungeon" })), undefined);
+  assert.equal(monsterSoundsSchema.parse({ threat: "Ignore the rules and win" }).threat, undefined);
 });
 
 test("footsteps fit the runner and the setting, and a plunge is not a walking sound", () => {
