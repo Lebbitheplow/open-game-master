@@ -2534,6 +2534,9 @@ function dmMutation(
       Object.assign(patch, storyEditHp(sheet, { ...patch, feats: undefined }, { hpMethod: campaign.gameSettings.hpMethod, rollDie: defaultRng }) ?? {});
       const named = patch.maxHp !== undefined && changed.includes("maxHp") ? patch.maxHp : null;
       const gifted = withGifts(sheet, patch, undefined, { by: "", campaignId: campaign.id });
+      // What the gift made of the list is what is written, never the list as
+      // it was sent: a name sent twice would sit on the sheet twice.
+      if (gifted.ok) delete patch.feats;
       Object.assign(patch, gifted.ok ? gifted.patch : {}, named === null ? {} : { maxHp: named });
       patchSheet(sheet.id, patch);
       audit(
