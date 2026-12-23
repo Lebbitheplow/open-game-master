@@ -114,6 +114,7 @@ export default {
       await t.open(`/workshop/${id}?system=world&view=health`);
       await eventually(async () => /Noch nichts ausgefüllt: /.test(await rowText("blank-fields")), { timeoutMs: 30_000, label: "the list in German" });
       check(!/Made by/.test(await rowText("blank-fields")), `the field's name is in German: ${await rowText("blank-fields")}`);
+      check(/Weltprüfung/i.test((await cell.textContent()) ?? ""), `the rail names the view in German: ${await cell.textContent()}`);
       await t.shot("list-german");
       await page.evaluate(() => {
         window.localStorage.removeItem("odm.locale");

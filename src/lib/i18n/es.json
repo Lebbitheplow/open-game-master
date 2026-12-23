@@ -15274,7 +15274,9 @@
     "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} es el dios patrón de {names}, así que el grupo ya ha oído hablar de él. Cambia antes su dios patrón.",
     "The party has not heard of {god} yet. Show it to them in Factions first.": "El grupo aún no ha oído hablar de {god}. Muéstraselo antes en Facciones.",
     "This interview is too long to read whole. Forge what was said, then start another.": "Esta entrevista es demasiado larga para leerla entera. Forja lo dicho y empieza otra.",
-    "Say which god it joins, or none.": "Indica a qué dios se une, o ninguno."
+    "Say which god it joins, or none.": "Indica a qué dios se une, o ninguno.",
+    "World health": "Salud del mundo",
+    "Offer not found.": "Oferta no encontrada."
   },
   "contexts": {
     "Surface": {

@@ -15274,7 +15274,9 @@
     "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} 是 {names} 的守护神，因此队伍已经听说过它。请先更换他们的守护神。",
     "The party has not heard of {god} yet. Show it to them in Factions first.": "队伍尚未听说过 {god}。请先在派系中向他们展示。",
     "This interview is too long to read whole. Forge what was said, then start another.": "这次访谈太长，无法完整读取。请先锻造已说的内容，再开始新的访谈。",
-    "Say which god it joins, or none.": "请指明它并入哪位神祇，或不并入。"
+    "Say which god it joins, or none.": "请指明它并入哪位神祇，或不并入。",
+    "World health": "世界检查",
+    "Offer not found.": "未找到该提议。"
   },
   "contexts": {
     "Surface": {
