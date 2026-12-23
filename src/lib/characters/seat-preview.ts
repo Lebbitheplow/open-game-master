@@ -139,8 +139,9 @@ export function admitLibraryForSeat(
   userId: string,
   level: number,
   picks?: SeatPicks | null,
+  decided?: CreateSheetInput["extraFeats"],
 ): { ok: true; sheet: CreateSheetInput; rolledHp?: number[]; settle?: () => void } | { ok: false; error: string; problems: string[] } {
-  const admitted = admitLibraryCharacter(character, campaign, userId, level);
+  const admitted = admitLibraryCharacter(character, campaign, userId, level, undefined, decided);
   if (!admitted.ok) {
     return admitted;
   }

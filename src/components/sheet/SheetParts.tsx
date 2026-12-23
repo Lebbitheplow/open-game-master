@@ -11,7 +11,10 @@ import { conditionIconKey } from "@/lib/battlemap/condition-glyphs";
 import { describeConditionDuration } from "@/lib/dm/condition-logic";
 import { backgroundFeatureReference, contentSlug, describeFeature, speciesTraitReference } from "@/lib/help";
 import { useClassFeatureText } from "@/lib/classes/use-feature-text";
-import { ABILITIES } from "@/lib/schemas/sheet";
+import { ABILITIES, type ExtraFeat } from "@/lib/schemas/sheet";
+import { appliedExtras } from "@/lib/srd/extra-feats";
+import { textKey } from "@/lib/language/text-logic";
+import { giftWords } from "./extra-feat-words";
 import { formatModifier, skillLabel, SRD_SKILLS } from "@/lib/srd";
 import { useLocale, useT } from "@/lib/locale";
 import { wearingIsExplicit } from "@/lib/srd/armor";
@@ -457,15 +460,38 @@ export function FeatureChips({
   );
 }
 
-export function FeatChips({ feats, classId, subclass }: { feats: string[]; classId: string; subclass?: string | null }) {
+export function FeatChips({
+  feats,
+  extraFeats,
+  classId,
+  subclass,
+}: {
+  feats: string[];
+  // The ones beyond what the character earned (issue 1542): each says on its
+  // chip who gave it.
+  extraFeats?: ExtraFeat[];
+  classId: string;
+  subclass?: string | null;
+}) {
+  const t = useT();
   const locale = useLocale();
+  const extras = [...appliedExtras({ extraFeats })];
+  // An extra stands after an earned feat of the same name (extra-feats.ts).
+  const giftOf = feats
+    .map((_, index) => {
+      const at = extras.findLastIndex((entry) => textKey(entry.feat) === textKey(feats[feats.length - 1 - index]));
+      return at < 0 ? null : extras.splice(at, 1)[0];
+    })
+    .reverse();
   return (
     <InfoChipList
-      items={feats.map((feat) => ({
+      items={feats.map((feat, index) => ({
         // The stored English name reads in the reader's language (the
         // official maps); the reference lookup stays the stored name.
         name: contentName("feats", feat, locale),
         icon: { kind: "feat" as const, key: feat },
+        note: giftOf[index] ? `(${giftWords(giftOf[index], t)})` : undefined,
+        meta: giftOf[index] ? giftWords(giftOf[index], t) : undefined,
         text: describeFeature(classId, subclass ?? "", feat, locale) ?? undefined,
         reference: { kind: "feats", slug: contentSlug(feat), name: feat },
       }))}

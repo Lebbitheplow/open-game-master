@@ -9421,7 +9421,7 @@
     "tool training": "maîtrise des outils",
     "{count} picks in any combination": "{count} choix en toute combinaison",
     "the damage type": "le type de dégâts",
-    "its combat rules {tag}": "ses règles de combat {tag}",
+    "its combat rules": "ses règles de combat",
     "Your subclass grants this training; it goes on the sheet with the character.": "Ta sous-classe accorde cette maîtrise ; elle figure sur la fiche de personnage.",
     "The table applies {applied}; the GM runs the rest from the feat's text.": "La table applique {applied} ; le MJ gère le reste d’après le texte du don.",
     "Nothing of this feat is applied by the table itself; the GM runs it from its text.": "Rien de ce don n’est appliqué par la table elle-même ; le MJ le gère d’après son texte.",

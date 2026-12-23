@@ -10,10 +10,13 @@ import { holdsFeat } from "@/lib/srd/feat-effects";
 
 type Holder = { name?: string; feats?: string[]; features?: Array<{ name: string }> };
 
+// The feat whose text lets it be taken again.
+export const repeatableFeat = (feat: string): boolean => holdsFeat({ feats: [feat], features: [] }, "Elemental Adept");
+
 // Why this feat cannot be taken a second time, or null when it can.
 export function featRepeatRefusal(sheet: Holder, feat: string, picks: { damageType?: string } | null | undefined): string | null {
   const who = sheet.name ?? "This character";
-  if (!holdsFeat({ feats: [feat], features: [] }, "Elemental Adept")) {
+  if (!repeatableFeat(feat)) {
     return `${who} already has ${feat}; a feat is taken once.`;
   }
   const picked = textKey(picks?.damageType ?? "");

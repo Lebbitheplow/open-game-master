@@ -9450,7 +9450,7 @@
     "tool training": "工具训练",
     "{count} picks in any combination": "任意组合共 {count} 项",
     "the damage type": "伤害类型",
-    "its combat rules {tag}": "其战斗规则 {tag}",
+    "its combat rules": "其战斗规则",
     "Your subclass grants this training; it goes on the sheet with the character.": "你的子职业赋予这项训练；它会随角色记录在角色卡上。",
     "The table applies {applied}; the GM runs the rest from the feat's text.": "桌面会应用 {applied}；其余部分由 GM 根据专长文本裁定。",
     "Nothing of this feat is applied by the table itself; the GM runs it from its text.": "桌面本身不会应用这项专长的任何效果；由 GM 根据其文本裁定。",

@@ -166,7 +166,7 @@ export default function FeatChoicesFields({
     ...(spec.any ? [t("{count} picks in any combination", { count: spec.any })] : []),
     ...(teaches || taught.fixedSpells.length || taught.fixedCantrips.length ? [t("spells")] : []),
     ...(spec.damageTypes.length ? [t("the damage type")] : []),
-    ...(engineTag ? [t("its combat rules {tag}", { tag: engineTag })] : []),
+    ...(engineTag ? [t("its combat rules")] : []),
   ];
   const coverage =
     source === "subclass"
