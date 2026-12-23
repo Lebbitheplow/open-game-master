@@ -13,7 +13,6 @@ import { refOf } from "@/lib/worldforge/model";
 import { factionFell } from "@/lib/world/place-credit";
 import { hasFallen } from "@/lib/world/place-credit-logic";
 import type { PlaceCause } from "@/lib/world/place-state-logic";
-import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

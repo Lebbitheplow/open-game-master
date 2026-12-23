@@ -29,7 +29,6 @@ import { announceAdvanceSettled, canResolveAdvance, settleNpcAdvance } from "@/l
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { requestT } from "@/lib/request-locale";
 import type { SystemGlyph } from "@/lib/system-glyphs";
-import { requestT } from "@/lib/request-locale";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";

@@ -23308,15 +23308,11 @@
     "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)",
     "Only you and whoever runs the story see this favour.": "Эту благосклонность видите только вы и тот, кто ведёт сюжет.",
     "Worshipped by {names}": "Почитают: {names}",
-    "{error} The list was read again; check it before saving again.": "{error} Список перечитан; проверьте его, прежде чем сохранять снова.",
     "The party has not heard of it yet": "Отряд ещё не слышал об этом",
     "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "Игроки нигде этого не видят: ни среди своих фракций, ни среди богов, которых может почитать персонаж. Это станет известно само, когда в истории за столом прозвучит название или когда вы отключите этот пункт.",
     "Show it to the party": "Показать отряду",
     "Keep it from the party": "Скрыть от отряда",
     "The party has not heard of it": "Отряд об этом не слышал",
-    "power {power}": "влияние {power}",
-    "Goal: {goal}": "Цель: {goal}",
-    "Members: {list}": "Участники: {list}",
     "Only their player and whoever runs the story see this favour.": "Эту благосклонность видят только игрок персонажа и тот, кто ведёт сюжет.",
     "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "Они остаются в этой мастерской без изменений. Бог, сохранённый в файле, вернётся богом, но без этих данных.",
     "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "Набор мастерской содержит всё это: ранги, то, что ценят фракции и боги, часы, улики и ключи сведений о мире.",
@@ -23352,7 +23348,6 @@
     "The secret this card used is gone. The card keeps its words and clues.": "Секрета, который использовала эта карточка, больше нет. Текст и улики остаются на карточке.",
     "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "После сохранения карточка и секрет станут одним целым: один текст, одни улики. То, что было на карточке раньше, останется в её прежних версиях.",
     "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "Эта карточка и секрет в WorldForge: одно целое. Измените текст в любом из мест, и он изменится в обоих.",
-    "Those feats could not be read.": "Не удалось прочитать эти черты.",
     "Could not save the answer.": "Не удалось сохранить ответ.",
     "{name} brings an extra feat: {feat}": "{name} приносит дополнительную черту: {feat}",
     "{name}'s extra feat {feat} waits for whoever runs the story.": "Дополнительная черта {feat} персонажа {name} ждёт решения того, кто ведёт сюжет.",
@@ -23427,11 +23422,7 @@
     "That parent is an alternate telling.": "Это альтернативная версия родителя.",
     "Open Secrets": "Открыть секреты",
     "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} — бог-покровитель этих персонажей: {names}. Значит, отряд о нём уже слышал. Сначала смените им покровителя.",
-    "The party has not heard of {god} yet. Show it to them in Factions first.": "Отряд ещё не слышал о божестве {god}. Сначала покажите его в разделе «Фракции».",
-    "This interview is too long to read whole. Forge what was said, then start another.": "Это интервью слишком длинное, чтобы прочитать его целиком. Создайте записи из сказанного и начните новое.",
-    "Say which god it joins, or none.": "Укажите, с каким богом объединить запись, или ни с каким.",
-    "World health": "Проверка мира",
-    "Offer not found.": "Предложение не найдено."
+    "World health": "Проверка мира"
   },
   "contexts": {
     "Home": {

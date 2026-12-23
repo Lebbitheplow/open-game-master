@@ -15350,15 +15350,11 @@
     "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)",
     "Only you and whoever runs the story see this favour.": "Solo tú y quien dirige la historia veis este favor.",
     "Worshipped by {names}": "Venerado por {names}",
-    "{error} The list was read again; check it before saving again.": "{error} La lista se ha vuelto a leer; revísala antes de guardar otra vez.",
     "The party has not heard of it yet": "El grupo aún no ha oído hablar de ella",
     "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "Los jugadores no la ven en ninguna parte: ni entre sus facciones ni entre los dioses que un personaje puede venerar. Se da a conocer sola cuando la historia dice su nombre a la mesa, o cuando desactivas esto.",
     "Show it to the party": "Mostrar al grupo",
     "Keep it from the party": "Ocultar al grupo",
     "The party has not heard of it": "El grupo no ha oído hablar de ella",
-    "power {power}": "poder {power}",
-    "Goal: {goal}": "Objetivo: {goal}",
-    "Members: {list}": "Miembros: {list}",
     "Only their player and whoever runs the story see this favour.": "Solo su jugador y quien dirige la historia ven este favor.",
     "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "Se quedan en este taller tal como están. Un dios guardado en el archivo vuelve como dios, sin estos datos.",
     "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "Un paquete de taller lo lleva todo: rangos, lo que aprecian facciones y dioses, relojes, pistas y claves de lore.",
@@ -15394,7 +15390,6 @@
     "The secret this card used is gone. The card keeps its words and clues.": "El secreto que usaba esta tarjeta ya no existe. La tarjeta conserva su texto y sus pistas.",
     "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "Una vez guardados, la tarjeta y el secreto son uno: el mismo texto, las mismas pistas. Lo que la tarjeta decía antes queda en sus versiones anteriores.",
     "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "Esta tarjeta y el secreto de WorldForge son uno. Cambia el texto en cualquiera de los dos sitios y ambos dirán lo mismo.",
-    "Those feats could not be read.": "No se pudieron leer esas dotes.",
     "Could not save the answer.": "No se pudo guardar la respuesta.",
     "{name} brings an extra feat: {feat}": "{name} trae una dote adicional: {feat}",
     "{name}'s extra feat {feat} waits for whoever runs the story.": "La dote adicional {feat} de {name} espera a quien dirige la historia.",
@@ -15469,11 +15464,7 @@
     "That parent is an alternate telling.": "Ese progenitor es una versión alternativa.",
     "Open Secrets": "Abrir Secretos",
     "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} es el dios patrón de {names}, así que el grupo ya ha oído hablar de él. Cambia antes su dios patrón.",
-    "The party has not heard of {god} yet. Show it to them in Factions first.": "El grupo aún no ha oído hablar de {god}. Muéstraselo antes en Facciones.",
-    "This interview is too long to read whole. Forge what was said, then start another.": "Esta entrevista es demasiado larga para leerla entera. Forja lo dicho y empieza otra.",
-    "Say which god it joins, or none.": "Indica a qué dios se une, o ninguno.",
-    "World health": "Salud del mundo",
-    "Offer not found.": "Oferta no encontrada."
+    "World health": "Salud del mundo"
   },
   "contexts": {
     "Surface": {

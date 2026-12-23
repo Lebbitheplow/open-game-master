@@ -15350,15 +15350,11 @@
     "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)",
     "Only you and whoever runs the story see this favour.": "Bu lütfu yalnızca siz ve hikâyeyi yöneten kişi görür.",
     "Worshipped by {names}": "Ona tapanlar: {names}",
-    "{error} The list was read again; check it before saving again.": "{error} Liste yeniden okundu; tekrar kaydetmeden önce kontrol edin.",
     "The party has not heard of it yet": "Grup bunu henüz duymadı",
     "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "Oyuncular bunu hiçbir yerde görmez: ne hiziplerinde ne de bir karakterin tapabileceği tanrılar arasında. Hikâye masaya adını söylediğinde veya siz bunu kapattığınızda kendiliğinden bilinir hale gelir.",
     "Show it to the party": "Gruba göster",
     "Keep it from the party": "Gruptan gizle",
     "The party has not heard of it": "Grup bunu duymadı",
-    "power {power}": "güç {power}",
-    "Goal: {goal}": "Hedef: {goal}",
-    "Members: {list}": "Üyeler: {list}",
     "Only their player and whoever runs the story see this favour.": "Bu lütfu yalnızca karakterin oyuncusu ve hikâyeyi yöneten kişi görür.",
     "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "Bunlar bu atölyede olduğu gibi kalır. Dosyaya kaydedilen bir tanrı, bunlar olmadan yine tanrı olarak geri gelir.",
     "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "Bir atölye paketi bunların hepsini taşır: rütbeler, hiziplerin ve tanrıların değer verdikleri, saatler, ipuçları ve dünya bilgisi anahtarları.",
@@ -15394,7 +15390,6 @@
     "The secret this card used is gone. The card keeps its words and clues.": "Bu kartın kullandığı sır artık yok. Kart sözlerini ve ipuçlarını korur.",
     "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "Kaydedildiğinde kart ve sır tek olur: aynı sözler, aynı ipuçları. Kartın önceki sözleri eski sürümlerinde kalır.",
     "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "Bu kart ve WorldForge'daki sır tektir. Sözleri iki yerden birinde değiştirin, ikisi de aynısını söyler.",
-    "Those feats could not be read.": "Bu maharetler okunamadı.",
     "Could not save the answer.": "Yanıt kaydedilemedi.",
     "{name} brings an extra feat: {feat}": "{name} ek bir maharet getiriyor: {feat}",
     "{name}'s extra feat {feat} waits for whoever runs the story.": "{name} karakterinin ek mahareti {feat}, hikâyeyi yöneten kişiyi bekliyor.",
@@ -15469,11 +15464,7 @@
     "That parent is an alternate telling.": "Bu ebeveyn alternatif bir anlatım.",
     "Open Secrets": "Sırları aç",
     "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god}, şu karakterlerin koruyucu tanrısı: {names}. Yani grup onu zaten duydu. Önce koruyucu tanrılarını değiştir.",
-    "The party has not heard of {god} yet. Show it to them in Factions first.": "Grup {god} adını henüz duymadı. Önce onu Hizipler bölümünde gruba göster.",
-    "This interview is too long to read whole. Forge what was said, then start another.": "Bu görüşme bütünüyle okunamayacak kadar uzun. Söylenenleri işle, sonra yenisini başlat.",
-    "Say which god it joins, or none.": "Hangi tanrıyla birleşeceğini belirt ya da hiçbirini seçme.",
-    "World health": "Dünya kontrolü",
-    "Offer not found.": "Teklif bulunamadı."
+    "World health": "Dünya kontrolü"
   },
   "contexts": {
     "Surface": {

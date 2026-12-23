@@ -15350,15 +15350,11 @@
     "When it drops to 0 hit points (it rises again)": "Lorsqu’elle tombe à 0 point de vie (elle se relève)",
     "Only you and whoever runs the story see this favour.": "Seuls toi et la personne qui mène l’histoire voyez cette faveur.",
     "Worshipped by {names}": "Vénéré par {names}",
-    "{error} The list was read again; check it before saving again.": "{error} La liste a été relue ; vérifie-la avant d’enregistrer à nouveau.",
     "The party has not heard of it yet": "Le groupe n’en a pas encore entendu parler",
     "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "Les joueurs ne la voient nulle part : ni dans leurs factions, ni parmi les dieux qu’un personnage peut vénérer. Elle devient connue d’elle-même quand l’histoire donne son nom à la table, ou quand tu désactives cette option.",
     "Show it to the party": "Montrer au groupe",
     "Keep it from the party": "Cacher au groupe",
     "The party has not heard of it": "Le groupe n’en a pas entendu parler",
-    "power {power}": "puissance {power}",
-    "Goal: {goal}": "Objectif : {goal}",
-    "Members: {list}": "Membres : {list}",
     "Only their player and whoever runs the story see this favour.": "Seuls son joueur et la personne qui mène l’histoire voient cette faveur.",
     "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "Ils restent tels quels dans cet atelier. Un dieu enregistré dans le fichier revient en tant que dieu, sans ces éléments.",
     "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "Un lot d’atelier contient tout : les rangs, ce que chérissent factions et dieux, les horloges, les indices et les clés de lore.",
@@ -15394,7 +15390,6 @@
     "The secret this card used is gone. The card keeps its words and clues.": "Le secret utilisé par cette carte n’existe plus. La carte garde son texte et ses indices.",
     "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "Une fois enregistrés, la carte et le secret ne font qu’un : même texte, mêmes indices. Ce que disait la carte reste dans ses versions antérieures.",
     "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "Cette carte et le secret dans WorldForge ne font qu’un. Modifie le texte à l’un ou l’autre endroit et les deux diront la même chose.",
-    "Those feats could not be read.": "Impossible de lire ces dons.",
     "Could not save the answer.": "Impossible d’enregistrer la réponse.",
     "{name} brings an extra feat: {feat}": "{name} apporte un don supplémentaire : {feat}",
     "{name}'s extra feat {feat} waits for whoever runs the story.": "Le don supplémentaire {feat} de {name} attend la personne qui mène l’histoire.",
@@ -15469,11 +15464,7 @@
     "That parent is an alternate telling.": "Ce parent est une version alternative.",
     "Open Secrets": "Ouvrir Secrets",
     "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} est le dieu protecteur de {names} : le groupe en a donc entendu parler. Changez d’abord leur dieu protecteur.",
-    "The party has not heard of {god} yet. Show it to them in Factions first.": "Le groupe n’a pas encore entendu parler de {god}. Montrez-lui d’abord ce dieu dans Factions.",
-    "This interview is too long to read whole. Forge what was said, then start another.": "Cet entretien est trop long pour être lu en entier. Forgez ce qui a été dit, puis commencez-en un autre.",
-    "Say which god it joins, or none.": "Indiquez à quel dieu la rattacher, ou aucun.",
-    "World health": "Santé du monde",
-    "Offer not found.": "Offre introuvable."
+    "World health": "Santé du monde"
   },
   "contexts": {
     "Surface": {

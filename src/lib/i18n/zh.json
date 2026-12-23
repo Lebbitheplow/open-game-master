@@ -15350,15 +15350,11 @@
     "When it drops to 0 hit points (it rises again)": "When it drops to 0 hit points (it rises again)",
     "Only you and whoever runs the story see this favour.": "只有你和主持故事的人能看到这份眷顾。",
     "Worshipped by {names}": "信奉者：{names}",
-    "{error} The list was read again; check it before saving again.": "{error} 列表已重新读取，请检查后再保存。",
     "The party has not heard of it yet": "队伍尚未听说过它",
     "The players see it nowhere: not in their factions, not among the gods a character can worship. It becomes known by itself when the story tells the table its name, or when you turn this off.": "玩家在任何地方都看不到它：既不在他们的派系中，也不在角色可以信奉的神祇中。当故事向全桌说出它的名字，或你关闭此项时，它会自动变为已知。",
     "Show it to the party": "向队伍公开",
     "Keep it from the party": "对队伍隐藏",
     "The party has not heard of it": "队伍没有听说过它",
-    "power {power}": "势力 {power}",
-    "Goal: {goal}": "目标：{goal}",
-    "Members: {list}": "成员：{list}",
     "Only their player and whoever runs the story see this favour.": "只有该角色的玩家和主持故事的人能看到这份眷顾。",
     "They stay in this workshop as they are. A god saved in the file comes back a god, without these.": "它们会原样留在这个工作坊中。保存到文件里的神祇重新导入后仍是神祇，但不带这些内容。",
     "A workshop bundle carries all of it: ranks, what factions and gods hold dear, clocks, clues and lore keys.": "工作坊包会包含全部内容：等级、派系与神祇所珍视的事物、进度钟、线索和设定关键词。",
@@ -15394,7 +15390,6 @@
     "The secret this card used is gone. The card keeps its words and clues.": "此卡片使用的秘密已不存在。卡片会保留其文字和线索。",
     "Once saved, the card and the secret are one: the same words, the same clues. What the card said before stays in its earlier versions.": "保存后，卡片与秘密合为一体：文字相同，线索相同。卡片之前的文字保留在其早期版本中。",
     "This card and the secret in WorldForge are one. Change the words in either place and both say the same.": "此卡片与 WorldForge 中的秘密是同一个。在任一处修改文字，两处都会一致。",
-    "Those feats could not be read.": "无法读取这些专长。",
     "Could not save the answer.": "无法保存答复。",
     "{name} brings an extra feat: {feat}": "{name} 带来一项额外专长：{feat}",
     "{name}'s extra feat {feat} waits for whoever runs the story.": "{name} 的额外专长 {feat} 正等待主持故事的人决定。",
@@ -15469,11 +15464,7 @@
     "That parent is an alternate telling.": "该父母条目是另一种说法。",
     "Open Secrets": "打开秘密",
     "{god} is the patron god of {names}, so the party has heard of it. Change their patron first.": "{god} 是 {names} 的守护神，因此队伍已经听说过它。请先更换他们的守护神。",
-    "The party has not heard of {god} yet. Show it to them in Factions first.": "队伍尚未听说过 {god}。请先在派系中向他们展示。",
-    "This interview is too long to read whole. Forge what was said, then start another.": "这次访谈太长，无法完整读取。请先锻造已说的内容，再开始新的访谈。",
-    "Say which god it joins, or none.": "请指明它并入哪位神祇，或不并入。",
-    "World health": "世界检查",
-    "Offer not found.": "未找到该提议。"
+    "World health": "世界检查"
   },
   "contexts": {
     "Surface": {
