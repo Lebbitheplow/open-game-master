@@ -91,7 +91,8 @@ function keptNames(campaign: Campaign): string[] {
 // (board-secrets.ts). `heard`: a character set it off and saw nothing come of
 // it, and the table is told that much.
 export function tell(campaign: Campaign, lines: Line[], heard = false): Told {
-  const all = lines.filter((line) => line.text);
+  // Said once, however many squares of the same floor crack under one walk.
+  const all = lines.filter((line, index) => line.text && lines.findIndex((other) => other.text === line.text && other.open === line.open) === index);
   if (!all.length) {
     return NOTHING;
   }

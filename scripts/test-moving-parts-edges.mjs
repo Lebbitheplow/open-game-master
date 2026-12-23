@@ -176,6 +176,17 @@ await test("The storyteller is told where a walk a trapdoor cut short really end
   assert.deepEqual([walked.at, walked.movementSpent, walked.movementLeft], ["(5,2)", "15 ft", "15 ft"]);
 });
 
+await test("Four cracked squares of one floor are told of once, and the roll of a fall into a pit names no trap.", async () => {
+  const cracked = await scene([{ ...on("crumbling", { tiles: [{ x: 3, y: 2 }, { x: 4, y: 2 }, { x: 5, y: 2 }] }), id: "boards", name: "Rotten boards" }]);
+  await walk(cracked.world, cracked.hero, { x: 6, y: 2 });
+  assert.ok(partNow(cracked.world, "boards").state.waiting.length > 1, "the walk crossed one square only");
+  assert.equal(chat(cracked.world).split("it cracks underfoot").length, 2, chat(cracked.world));
+  const { world, hero } = await scene([{ ...on("trapdoor", { tiles: [{ x: 3, y: 2 }] }), id: "trap" }]);
+  await walk(world, hero, { x: 3, y: 2 });
+  const details = getDatabase().prepare(`SELECT detail FROM rolls WHERE campaign_id = ?`).all(world.campaignId).map((row) => row.detail);
+  assert.ok(details.some((detail) => /10 ft, 1d6 bludgeoning/.test(detail)), details.join(" | "));
+});
+
 await test("A step back is not offered onto ground that changed after the walk.", async () => {
   const { world, hero } = await fight([], { hero: { x: 2, y: 2 } });
   viewOf(world, hero);

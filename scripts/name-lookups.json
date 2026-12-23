@@ -4752,6 +4752,7 @@
     "lib/dm/moving-parts-worked.ts#helper": [["search",6,"a part of the map in the words of a sentence, after its whole name (findNamed) missed: only when exactly one part's name is held, so a doubt works none; and an object smashed by the name of the prop or the part it is"]],
     "lib/dm/moving-parts-worked.ts#fallback": [["key",1,"a board that is not up holds no parts"]],
     "lib/dm/moving-parts.ts#partial": [["key",1,"a part of a map by its id"]],
+    "lib/dm/fight-ground.ts#partial": [["key",1,"the enemies the GM keeps off the board, by id, so a line does not name them"]],
     "app/campaigns/[campaignId]/battleMapCells.tsx#partial": [["key",1,"terrain codes: one character per square of a board (src/lib/battlemap/types.ts TERRAIN), never a record's name"]],
     "lib/battlemap/shift-play.ts#first": [["key",3,"a square or token taken by its place in a list of squares, never a record a text names"]],
     "app/campaigns/[campaignId]/BoardShift.tsx#fallback": [["key",1,"a square's ground before the change, else the board's own"]],
