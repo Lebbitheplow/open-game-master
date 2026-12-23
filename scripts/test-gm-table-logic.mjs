@@ -13,7 +13,7 @@ const timers = await import("../src/lib/dm/table-timer-logic.ts");
 const { readTimer, editTimer, timerFrom, timerShown, timerFace, formatTimer, timerTurnOf, DONE_SHOWN_MS } = timers;
 const tracker = await import("../src/lib/dm/gm-tracker-logic.ts");
 const { trackerRows, damageCall, healCall, conditionCall, readyForm, releaseForm, hpTone } = tracker;
-const { tableEncounter, tableTokens } = await import("../src/lib/battlemap/tv-projection.ts");
+const { tableEncounter, tableFx, tableTokens } = await import("../src/lib/battlemap/tv-projection.ts");
 
 let failed = 0;
 function test(name, run) {
@@ -250,6 +250,24 @@ test("the TV shows the table's view of a GM's encounter: no hidden creature, no 
   assert.equal(tv.enemiesDue, undefined);
   assert.equal(tableEncounter(null), null);
   assert.deepEqual(tableTokens([{ id: "a", hidden: true }, { id: "b", hidden: false }]).map((token) => token.id), ["b"]);
+});
+
+test("the TV leaves out of an area effect whoever the GM hides, and keeps its lists in step", () => {
+  const area = {
+    id: "fx1", kind: "template", numbers: "dm", at: 1, spell: "Lightning Bolt",
+    from: { x: 1, y: 1 }, fromTokenId: "witch",
+    to: [{ x: 2, y: 1 }, { x: 3, y: 1 }, { x: 4, y: 1 }], toTokenId: ["ann", "lurker", "bo"],
+    outcomes: ["fail", "save", "half"], amounts: [9, 0, 4], landings: [true, false, true],
+  };
+  const [lurker] = tableFx([{ ...area, tableHides: ["lurker"] }]);
+  assert.deepEqual([lurker.toTokenId, lurker.outcomes, lurker.amounts, lurker.landings], [["ann", "bo"], ["fail", "half"], [9, 4], [true, true]]);
+  assert.deepEqual(lurker.to, [{ x: 2, y: 1 }, { x: 4, y: 1 }]);
+  assert.equal(lurker.spell, "Lightning Bolt", "a caster in sight keeps its spell");
+  assert.ok(!JSON.stringify(lurker).includes("lurker"));
+  const [witch] = tableFx([{ ...area, tableHides: ["witch"] }]);
+  assert.deepEqual([witch.from, witch.fromTokenId, witch.spell], [undefined, undefined, undefined]);
+  assert.equal(witch.to.length, 3);
+  assert.equal(tableFx([area])[0], area, "nothing hidden: the event itself");
 });
 
 // Issue 1544: the roster counted everyone alive as standing, and a creature

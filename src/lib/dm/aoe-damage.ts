@@ -669,6 +669,7 @@ export function handleAoeDamage(
   // The results below retain enemy and character order, before echo rows.
   const areaFx = args.spell && originRef && !repeating
     ? captureAreaFx({
+        campaign,
         encounterId: encounter.id,
         casterId: originRef,
         spell: args.spell,

@@ -681,6 +681,36 @@ html[data-theme="light"] .hand-wield[data-wield="in-hand"] { background: rgba(20
   .theme-table.cine-stage:has(.session-desk[data-keyboard]) .cine-header,
   .theme-table.cine-stage:has(.session-desk[data-keyboard]) .session-compose-support { display: none; }
 }
+/* Where the Hand at its name is not enough (a 360 by 640 phone with an offer
+   over the box, or any phone with large text), the box still never goes under
+   the tab bar, where Send and the X-card could not be pressed: the round and
+   the other notices over the Hand scroll in what is left. The desk keeps room
+   for the modes and the box, and a column too short even for that scrolls. */
+@media (max-width: 639px) {
+  .cine-chat:has(.session-desk .hand) { overflow-x: hidden; overflow-y: auto; }
+  .session-desk:has(.hand) { min-height: 9.75rem; }
+  .session-desk:has(.hand) > div > .session-compose-hand > .session-hand-host > .hand { flex-shrink: 1000; }
+  .session-desk:has(.hand) > div > .session-compose-notices:not(:empty) { display: flex; flex: 0 1 auto; flex-direction: column; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  /* With large text the modes scroll sideways on one line: their second row
+     was the box's. The chronicle's floor is about two of its larger lines. */
+  html[data-text-size="large"] .session-desk:has(.hand) [data-tour="composer-modes"] { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  html[data-text-size="large"] .session-desk:has(.hand) [data-tour="composer-modes"] > * { flex-shrink: 0; }
+  /* The Hand's heading: its name and its buttons on one line, the pips on the
+     next. In one run the last button fell to a third line of its own, which
+     pushed the cards under the tab bar on a 360 by 640 phone. */
+  .hand-head { column-gap: 0.25rem; }
+  .hand-head::after { content: ""; order: 2; flex-basis: 100%; }
+  .hand-head > .hand-head-side { display: contents; }
+  .hand-head-side > * { order: 1; margin-block: -0.625rem; }
+  .hand-head-side > :first-child:not(.hand-pip), .hand-head-side > .hand-pip + :not(.hand-pip) { margin-left: auto; }
+  .hand-head-side > .hand-pip { order: 3; margin-block: 0; }
+}
+/* On a short phone the round and its buttons share a line, the order cut
+   short: a row of their own hid End turn under the Hand's name. */
+@media (max-width: 480px) and (max-height: 719px) {
+  html:not([data-text-size="large"]) .cine-chat:has(.hand) .session-banner[data-tone="blood"]:not(.test-fight-banner) { flex-wrap: nowrap; }
+  html:not([data-text-size="large"]) .cine-chat:has(.hand) .session-banner[data-tone="blood"]:not(.test-fight-banner) .session-banner-actions { flex-wrap: nowrap; width: auto; }
+}
 @keyframes hand-rail-in {
   from { opacity: 0; transform: translateX(28px); }
   to { opacity: 1; transform: none; }

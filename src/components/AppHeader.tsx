@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
-import { AccountMenu, AppBrand, AppHomeButton, type AccountMenuUser } from "@/components/AccountMenu";
+import { AccountMenu, AppHomeButton, type AccountMenuUser } from "@/components/AccountMenu";
+import { AppBrand } from "@/components/AppBrand";
 import { D20Mark } from "@/components/D20Mark";
 import { DeletionBanner } from "@/components/DeletionBanner";
 import { NotificationBell } from "@/components/NotificationBell";

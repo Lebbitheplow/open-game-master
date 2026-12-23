@@ -53,6 +53,10 @@ export type FxEvent = {
   amounts?: Array<number | null>;
   landings?: boolean[];
   damageType?: string;
+  // Tokens in this area only the GM sees. Sent to the seats that see the
+  // whole map, so a TV opened from the GM's seat can leave them out
+  // (tv-projection.ts tableFx).
+  tableHides?: string[];
   // Melee or ranged decides arc versus bolt.
   ranged?: boolean;
   // Shown as a floating number. Omitted when the viewer may not see real

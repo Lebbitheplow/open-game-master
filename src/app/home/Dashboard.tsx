@@ -15,7 +15,8 @@ import { StarterDialog } from "@/app/home/StarterDialog";
 const CreateCampaignDialog = lazy(() =>
   import("@/app/CreateCampaignDialog").then((module) => ({ default: module.CreateCampaignDialog })),
 );
-import { AccountMenu, AppBrand, AppHomeButton } from "@/components/AccountMenu";
+import { AccountMenu, AppHomeButton } from "@/components/AccountMenu";
+import { AppBrand } from "@/components/AppBrand";
 import { CommunityIcons } from "@/components/CommunityLinks";
 import { DeletionBanner } from "@/components/DeletionBanner";
 import { D20Mark } from "@/components/D20Mark";

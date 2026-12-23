@@ -62,9 +62,7 @@ import { getActiveEncounter, listEnemies } from "@/lib/db/encounters";
 import { listSheets } from "@/lib/db/sheets";
 import { hideNames, namesToHide } from "@/lib/hidden-names-logic";
 import { seatSentences } from "@/lib/roll-words";
-import type { FxEvent } from "@/lib/battlemap/fx-plan";
-import { projectAreaFx } from "@/lib/battlemap/area-fx-view";
-import { buildPlayerMapView } from "@/lib/battlemap/view";
+import { projectAreaFx, type ResolvedAreaFx } from "@/lib/battlemap/area-fx-view";
 import { getLocation, listLocations } from "@/lib/db/locations";
 import { placeHiddenFromPlayers, placesShownToPlayers } from "@/lib/overworld/place-visibility";
 
@@ -378,10 +376,10 @@ export function payloadForViewer(
     const campaign = viewer?.campaign();
     if (!viewer || !campaign) return null;
     const caps = capsFor(campaign, viewer.userId);
-    const view = buildPlayerMapView(campaign.id, viewer.userId, {
-      fullVision: caps.fullMap, enemyNumbers: caps.enemyNumbers, readOnly: true,
-    });
-    return projectAreaFx(original as FxEvent, view, caps.enemyNumbers);
+    // Projected from what this seat saw as the area was cast, not from the
+    // board as the blast left it (area-fx-view.ts).
+    const resolved = original as ResolvedAreaFx;
+    return projectAreaFx(resolved, resolved.seen?.[viewer.userId], caps.enemyNumbers);
   }
   const audience = audienceOf(type);
   if (!audience) {

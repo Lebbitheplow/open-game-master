@@ -206,11 +206,77 @@ await test("real Entangle reaches the board through persistent zone and conditio
   assert.ok(!enemyOf(world,enemies[2].id).conditions.includes("restrained"));
  }finally{dm.off();player.off();}
 });
+const downTo=async(enemies,hp)=>{
+ const {getDatabase}=await import("../src/lib/db/core.ts");
+ for(const enemy of enemies)getDatabase().prepare("UPDATE encounter_enemies SET current_hp = ? WHERE id = ?").run(hp,enemy.id);
+};
+// The blast alone: a creature that falls publishes a death of its own.
+const blasts=(seat)=>seat.got.filter(fx=>fx.kind==="template");
+await test("a creature the blast kills is still in the effect every seat that saw it is sent",async()=>{
+ const {world,mage,enemies,map,hidden,dm,player}=await setup();
+ try{
+  await downTo([enemies[0],enemies[4]],1);
+  const killed=getTokenByRef(map.id,enemies[0].id).id;
+  world.dice(...new Array(8).fill(4),1,20,1,20);
+  const cast=await world.invoke("aoe_damage",{casterCharacterId:mage.id,spell:"Fireball",level:3,atX:31,atY:5});
+  world.clearDice();
+  assert.equal(cast.ok,true,cast.error);
+  assert.equal(enemyOf(world,enemies[0].id).status,"dead");
+  const at=blasts(player)[0].toTokenId.indexOf(killed);
+  assert.ok(at>=0,"the player saw it burn");
+  assert.deepEqual(blasts(player)[0].to[at],{x:31,y:5});
+  assert.equal(blasts(player)[0].to.length,blasts(player)[0].outcomes.length);
+  assert.ok(blasts(dm)[0].toTokenId.includes(killed));
+  assert.ok(!JSON.stringify(player.got).includes(hidden.id),"one that died hidden stays unseen");
+  assert.deepEqual(blasts(dm)[0].tableHides,[hidden.id],"the GM's seat is told which the table cannot see");
+ }finally{dm.off();player.off();}
+});
+await test("the blast that ends the fight is still shown",async()=>{
+ const {world,mage,enemies,map,dm,player}=await setup();
+ try{
+  for(const [i,e] of enemies.entries())moveToken(getTokenByRef(map.id,e.id).id,30+i,5,0);
+  await downTo(enemies,1);
+  world.dice(...new Array(8).fill(6));
+  const cast=await world.invoke("aoe_damage",{casterCharacterId:mage.id,spell:"Fireball",level:3,atX:31,atY:5});
+  world.clearDice();
+  assert.equal(cast.ok,true,cast.error);
+  assert.equal(world.encounter(),null,"the fight is over");
+  assert.equal(blasts(dm).length,1);
+  assert.equal(blasts(player).length,1);
+  assert.equal(blasts(player)[0].toTokenId.length,4,"the four the player could see");
+ }finally{dm.off();player.off();}
+});
+await test("a hidden caster's square, name and spell reach no player, and nothing internal reaches anyone",async()=>{
+ const {world,mage,guest,enemies,map,dm,player}=await setup();
+ try{
+  const token=getTokenByRef(map.id,mage.id);
+  setTokenHidden(token.id,true);
+  moveToken(getTokenByRef(map.id,enemies[0].id).id,10,5,0);
+  world.dice(...new Array(8).fill(3),1);
+  const cast=await world.invoke("aoe_damage",{casterCharacterId:mage.id,spell:"Lightning Bolt",level:3,towardX:21,towardY:5});
+  world.clearDice();
+  assert.equal(cast.ok,true,cast.error);
+  assert.deepEqual(dm.got[0].from,{x:1,y:5});
+  assert.equal(dm.got[0].fromTokenId,token.id);
+  assert.equal(player.got.length,1,"the bolt itself is seen");
+  assert.equal(player.got[0].from,undefined,"the caster's square");
+  assert.equal(player.got[0].fromTokenId,undefined);
+  assert.equal(player.got[0].spell,undefined);
+  assert.ok(!JSON.stringify(player.got).includes(token.id));
+  assert.equal(player.got[0].tableHides,undefined,"not even that somebody is hidden");
+  for(const fx of [...dm.got,...player.got]){
+   assert.equal(fx.seen,undefined,"what other seats saw is not on the wire");
+   assert.equal(fx.fromCaster,undefined);
+  }
+  assert.equal(boardFx(dm.got)[0].tableHides,undefined,"nor in a board view's effects");
+  assert.ok(!listEventsSince(world.campaignId,0).some(e=>e.type==="fx"));
+ }finally{dm.off();player.off();}
+});
 if(process.env.ODM_MORE_SPELL_RECEIPT)fs.writeFileSync(process.env.ODM_MORE_SPELL_RECEIPT,JSON.stringify(additional,null,2));
 await test("do not publish a guessed template that excludes a resolved named target",async()=>{
  const {world,mage,enemies,map,dm,player}=await setup();
  try{
-  const captured=captureAreaFx({encounterId:map.encounterId,casterId:mage.id,spell:"Fireball",authors:[],placement:{at:{x:31,y:5}},refs:[enemies[0].id,enemies[3].id]});
+  const captured=captureAreaFx({campaign:world.campaign(),encounterId:map.encounterId,casterId:mage.id,spell:"Fireball",authors:[],placement:{at:{x:31,y:5}},refs:[enemies[0].id,enemies[3].id]});
   assert.equal(captured,null,"target outside the picked template makes geometry ambiguous");
  }finally{dm.off();player.off();}
 });

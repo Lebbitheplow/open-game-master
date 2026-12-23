@@ -1136,9 +1136,9 @@ function HandInner({
         }
       }}
     >
-      {/* The label keeps its whole words: on a phone the pips wrap under it
-          rather than squeeze it to "YOUR HAN...". */}
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      {/* The label keeps its whole words: on a phone the pips have the line
+          under it, and the hand's own buttons stand beside it (hand.css). */}
+      <div className="hand-head flex flex-wrap items-center gap-x-2 gap-y-1">
         <span
           key={myTurn ? "mine" : (currentName ?? "other")}
           className="hand-label min-w-0 break-words font-display text-[11px] uppercase tracking-[0.14em] text-amber-200/90"
@@ -1166,7 +1166,7 @@ function HandInner({
         <span role="status" className="sr-only">
           {marks.size ? t("Suggested for this turn: {moves}.", { moves: suggested.map((entry) => (entry.target && entry.target.kind !== "self" ? t("{card} on {target}", { card: entry.card.name, target: entry.target.name }) : entry.card.name)).join("; ") }) : ""}
         </span>
-        <span className="ml-auto flex flex-wrap items-center justify-end gap-1">
+        <span className="hand-head-side ml-auto flex flex-wrap items-center justify-end gap-1">
           {reactionsOnly ? null : <HandPips pips={pips} flurryStrikes={turn.flurryStrikes} />}
           <Tooltip content={t("How the hand works")}>
             <button

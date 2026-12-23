@@ -81,16 +81,24 @@ test("a declared spell is cast, an ability used, and a move said as written", ()
   const runner = { actorTokenId: "t-goblin", verb: "Retreat", verbKind: "move", source: "declared" };
   assert.equal(intentSentence(runner, "Goblin"), "Goblin plans to Retreat");
   assert.equal(intentSentence({ ...runner, verb: "Charge" }, "Goblin", "Kara"), "Goblin plans to Charge, targeting Kara");
-  assert.equal(intentSentence({ ...runner, source: "likely" }, "Goblin"), "Goblin will likely Retreat");
-  assert.equal(intentSentence({ ...runner, source: "likely" }, "Goblin", "Kara"), "Goblin will likely Retreat, targeting Kara");
+});
+
+test("a creature the engine guesses will run flees in the reader's own language", () => {
+  // The one likely move there is (src/lib/dm/intent.ts FLEE_VERB): the
+  // engine's word, so it is translated where a stat block's name is not.
+  const broken = { actorTokenId: "t-goblin", verb: "Flee", verbKind: "move", targetTokenId: null, source: "likely" };
+  assert.equal(intentSentence(broken, "Goblin"), "Goblin will likely Flee");
+  const shout = (key, vars) => (vars ? key.replace(/\{(\w+)\}/g, (_, name) => vars[name]) : key.toUpperCase());
+  assert.equal(intentSentence(broken, "Goblin", null, shout), "Goblin will likely FLEE");
 });
 
 // Every frame the sentence can pick, read off the function itself.
+// "Flee" is translated beside its frame and is none itself.
 const frames = new Set();
 for (const source of ["likely", "declared"]) {
   for (const verbKind of [undefined, ...INTENT_VERB_KINDS]) {
     for (const who of ["Kara", null]) {
-      intentSentence({ actorTokenId: "t", verb: "x", verbKind, source }, "Goblin", who, (key) => (frames.add(key), key));
+      intentSentence({ actorTokenId: "t", verb: "x", verbKind, source }, "Goblin", who, (key) => (key.includes("{") && frames.add(key), key));
     }
   }
 }

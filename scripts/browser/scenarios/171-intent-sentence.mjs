@@ -104,13 +104,14 @@ export default {
       return;
     }
 
-    // Vex's own turn: the pips and the plate hang down the frame's right,
+    // Vex's own turn: the plate hangs down the frame's right (and the pips on
+    // the enlarged board; on the tab the Hand under the board shows them),
     // End turn and the camera's buttons stand under them. The sentence
     // shares space with none of them. On the small panel board at 320 it
     // takes two lines and no band is that tall, so the turn's heading, which
     // the order above the board repeats, gives way to it.
     const heading = /^the turn's heading/;
-    await eventually(() => panel.locator(".turn-hud-pips").isVisible(), { timeoutMs: 30_000, label: "the turn's pips on Vex's own turn" });
+    await eventually(() => panel.locator(".board-endturn").isVisible(), { timeoutMs: 30_000, label: "End turn on Vex's own turn" });
     for (const width of [375, 320]) {
       await page.setViewportSize({ width, height: 812 });
       await light(page, panel, `the panel at ${width}`);

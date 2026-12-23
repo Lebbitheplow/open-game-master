@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { AppBrand } from "@/components/AccountMenu";
+import { AppBrand } from "@/components/AppBrand";
 import { D20Mark } from "@/components/D20Mark";
 import { EmptyState, type EmptyArt } from "@/components/EmptyState";
 import { useT } from "@/lib/locale";

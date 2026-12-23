@@ -283,13 +283,14 @@ export function boardSnapshot(
 // An effect as a board view gets it: what happened, where, to whom, and the
 // number when this viewer may see it (the projection already took it out
 // when not). The sound cue stays with the page, which plays it.
-export type BoardFx = Omit<FxEvent, "sting" | "numbers">;
+export type BoardFx = Omit<FxEvent, "sting" | "numbers" | "tableHides">;
 
 export function boardFx(events: FxEvent[]): BoardFx[] {
   return events.map((event) => {
     const rest: Partial<FxEvent> = { ...event };
     delete rest.sting;
     delete rest.numbers;
+    delete rest.tableHides;
     return rest as BoardFx;
   });
 }
