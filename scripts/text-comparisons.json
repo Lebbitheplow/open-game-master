@@ -3423,6 +3423,7 @@
     "lib/worldforge/model.ts#str-list": [["english-extra",1,"the names an author gives a lore type about gods, which offers to make its entries gods; the app's own Deity type is known by its id in every language, and any other type is changed to it in the entry's own editor"],["key",12,"shelves, categories, field kinds, canon states, binding kinds, link labels, alignments, limits and the entry values a reimport records (fixed choice)"]],
     "lib/worldforge/model.ts#toLowerCase": [["key",1,"link label, ids, upload paths"]],
     "lib/worldforge/ops.ts#re-affix": [["key",1,"slice ids made singular for a label"]],
+    "lib/worldforge/health.ts#str-list": [["key",2,"the kinds of finding (a fixed choice)"]],
     "lib/worldforge/play-fields.ts#str-list": [["key",1,"link labels (fixed choice)"]],
     "lib/worldforge/rename-texts.ts#str-eq": [["key",5,"the slice names in a text's address inside the WorldForge document (entries, maps, regions: fixed choice)"]],
     "lib/worldforge/rename-texts.ts#str-key": [["key",1,"the slice and field names in a text's address inside the WorldForge document (fixed choice)"]],
