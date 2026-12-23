@@ -414,6 +414,18 @@ area (`{ kind: "sphere" | "cone" | "line" | "cube", sizeFeet, tiles }`);
 the sound. Draw the swing, the bolt, the burst; the snapshot that follows has
 the result.
 
+Resolved area spell events may include optional `mapId`, `spell`, `amounts`
+and `landings`. When present, `from` is the impact origin and `fromTokenId`
+identifies the visible caster separately. The `to`, `toTokenId`, `outcomes`,
+`amounts` and `landings` arrays are aligned after viewer visibility filtering.
+`amounts` is omitted for viewers without permission to see damage numbers;
+a null entry means no known number. A false landing indicates no resolved
+damage or applied effect. The host may omit the origin, caster or spell
+identity and clip shape tiles to the visible region. Do not reconstruct hidden
+positions or invent damage. This notification is live-only; reconnecting
+does not replay past casts. Named casts without a definite placement and
+special-case or repeating spell handlers may not emit this notification.
+
 From your page to the table:
 
 ```js

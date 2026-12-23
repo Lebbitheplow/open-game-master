@@ -3301,7 +3301,7 @@
     "lib/stt-logic.ts#str-eq": [["key",1,"environment switch value"]],
     "lib/stt-logic.ts#toLowerCase": [["key",1,"setting value"]],
     "lib/system-glyphs.ts#str-list": [["key",1,"glyph ids"]],
-    "lib/table-delivery.ts#str-eq": [["key",2,"delivery and fx kinds"]],
+    "lib/table-delivery.ts#str-eq": [["key",6,"delivery and fx kinds, including viewer-scoped area template protocol tokens"]],
     "lib/table-layout.ts#str-eq": [["key",3,"stored layout values"]],
     "lib/text-models.ts#toLowerCase": [["key",4,"model ids"]],
     "lib/theme-arrival/arrivals.ts#str-key": [["key",1,"arrival ids, read by the id each theme names (fixed choice)"]],
