@@ -1,12 +1,15 @@
 // Capture the exact cast placement and stable token IDs before saves/damage
 // can remove or move them. Emit only after the engine has resolved the cast.
-import { getBattleMapForEncounter, getTokenByRef } from "@/lib/db/battle-maps";
+import { getBattleMapForEncounter, getTokenByRef, listTokens } from "@/lib/db/battle-maps";
 import { blastTemplate } from "@/lib/battlemap/area-shape";
 import { spellAreaShape } from "@/lib/dm/aoe-shape";
 import { templateTiles } from "@/lib/battlemap/template";
 import { footprintTiles } from "@/lib/battlemap/footprint";
 import { tokenFootprint } from "@/lib/dm/board-reach";
 import { planAreaFx, type AreaTarget, type FxShape } from "@/lib/battlemap/fx-plan";
+import type { AreaSight, ResolvedAreaFx } from "@/lib/battlemap/area-fx-view";
+import { buildPlayerMapView } from "@/lib/battlemap/view";
+import { capsFor, listMembers, type Campaign } from "@/lib/db/campaigns";
 import { publishFx } from "@/lib/dm/fx";
 import type { XY } from "@/lib/battlemap/types";
 
@@ -17,9 +20,33 @@ type CapturedArea = {
   spell: string;
   shape: FxShape;
   targets: Array<{ index: number; at: XY; tokenId: string }>;
+  fromCaster: boolean;
+  tableHides: string[];
+  seen: Record<string, AreaSight>;
 };
 
+// What each seat sees of the board now. Read only: looking on behalf of an
+// effect is not a visit to the board, and adds to nobody's fog memory.
+function sightBySeat(campaign: Campaign): Record<string, AreaSight> {
+  const seen: Record<string, AreaSight> = {};
+  for (const { userId } of listMembers(campaign.id)) {
+    const caps = capsFor(campaign, userId);
+    const view = buildPlayerMapView(campaign.id, userId, { fullVision: caps.fullMap, enemyNumbers: caps.enemyNumbers, readOnly: true });
+    if (view) {
+      seen[userId] = {
+        mapId: view.mapId,
+        width: view.width,
+        height: view.height,
+        visible: view.visible,
+        tokens: view.tokens.map(({ id, x, y }) => ({ id, x, y })),
+      };
+    }
+  }
+  return seen;
+}
+
 export function captureAreaFx(input: {
+  campaign: Campaign;
   encounterId: string;
   casterId: string;
   spell: string;
@@ -59,9 +86,13 @@ export function captureAreaFx(input: {
     used.add(token.id);
     return [{ index, tokenId: token.id, at: { x: token.x, y: token.y } }];
   });
+  const placed = Boolean(input.placement.at && !area.self);
   return {
     mapId: map.id,
-    origin: input.placement.at && !area.self ? { x: input.placement.at.x, y: input.placement.at.y } : { x: spec.origin.x, y: spec.origin.y },
+    fromCaster: !placed,
+    tableHides: listTokens(map.id).filter((token) => token.hidden && (token.id === caster.id || used.has(token.id))).map((token) => token.id),
+    seen: sightBySeat(input.campaign),
+    origin: placed && input.placement.at ? { x: input.placement.at.x, y: input.placement.at.y } : { x: spec.origin.x, y: spec.origin.y },
     casterTokenId: caster.id,
     spell: input.spell,
     shape: { kind: spec.shape, sizeFeet: spec.sizeFeet, tiles },
@@ -85,7 +116,7 @@ export function publishResolvedAreaFx(
     const landed = (damage ?? 0) > 0 || Boolean(row.conditionApplied) || (Array.isArray(row.effects) && row.effects.length > 0);
     return [{ at, tokenId, saved: row.success, damage, landed }];
   });
-  publishFx(campaignId, planAreaFx({
+  const planned = planAreaFx({
     mapId: captured.mapId,
     origin: captured.origin,
     casterTokenId: captured.casterTokenId,
@@ -97,5 +128,8 @@ export function publishResolvedAreaFx(
     // Even a mixed PC/enemy area is conservatively redacted as a whole on
     // seats without permission to see actual enemy damage.
     secretNumbers: true,
-  }));
+  });
+  if (!planned) return;
+  const resolved: ResolvedAreaFx = { ...planned, seen: captured.seen, fromCaster: captured.fromCaster, tableHides: captured.tableHides };
+  publishFx(campaignId, resolved);
 }
