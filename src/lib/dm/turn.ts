@@ -5271,7 +5271,7 @@ export const WRITTEN_ROLL_CORRECTION =
 async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated = false) {
   const { campaign, sheets } = context;
   const campaignId = campaign.id;
-  const filter = createStreamingArtifactFilter();
+  let filter = createStreamingArtifactFilter();
   const closers = createOrphanCloserFilter();
   let shown = "";
   const shownFrom = turn.narrationParts.length;
@@ -5295,13 +5295,19 @@ async function narrateAfterToolLeak(context: TurnContext, turn: DmTurn, repeated
       },
     });
   // The turn's tools stay in the prompt (proseOnlyTools). A model that
-  // calls one anyway with nothing said is asked once more with none.
+  // calls one anyway with nothing said is asked once more with none, whether
+  // the server read the call or passed it on as text (issue 1581).
   let tools = proseOnlyTools(turn.id);
   let rescue = await ask(tools);
-  if (tools.length && !rescue.error && extractToolCalls(rescue.message?.tool_calls).length && !extractStoryText(rescue.message?.content).trim()) {
+  const calledInstead = ({ message }: typeof rescue) =>
+    (extractToolCalls(message?.tool_calls).length > 0 || salvageXmlToolCalls(extractReplyText(message?.content)).calls.length > 0) &&
+    !stripToolText(extractStoryText(message?.content)).trim();
+  if (tools.length && !rescue.error && calledInstead(rescue)) {
     noteTurnCall(turn, "tools_closed_rescue", tools, rescue);
     turn.callIndex += 1;
     tools = [];
+    // A filter that met a call shows nothing after it.
+    filter = createStreamingArtifactFilter();
     rescue = await ask(tools);
   }
   const { message, error } = rescue;

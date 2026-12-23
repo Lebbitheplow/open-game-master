@@ -27,7 +27,9 @@ import {
 import { strengthCheckFloor } from "@/lib/srd/trait-rules";
 import { rollFeatureRiders } from "@/lib/dm/roll-feature-riders";
 import type { RollArgs } from "@/lib/dm/roll-args";
-import { DM_TOOL_NAME_PATTERN, invokeToolCallRegex, toolTextRegex, withoutIdArguments, withoutServerLines, xmlToolCallRegex } from "@/lib/dm/tool-text";
+import { DM_TOOL_NAME_PATTERN, invokeToolCallRegex, toolTextRegex, withoutIdArguments, withoutServerLines, withoutTokenCalls, xmlToolCallRegex } from "@/lib/dm/tool-text";
+import { findTokenCalls } from "@/lib/dm/token-calls";
+import { MORE_TOOLS } from "@/lib/dm/tool-profiles";
 import { acBreakdownFor, computeSheetDerived, findSkill, SRD_SKILLS } from "@/lib/srd";
 import { CALCULATED_ANSWER, calculatedAnswer } from "@/lib/dm/genre-gb-calculated";
 import { squash, withoutSentences, type NarrationClaim } from "@/lib/dm/claims-logic";
@@ -145,17 +147,23 @@ const INVOKE_TEXT_TOOLS: ReadonlySet<string> = new Set(["request_player_input"])
 // are stripped but never dispatched. A JSON body inside <tool_call>
 // ({"name":...,"arguments":{...}}, the older Qwen dialect) is also accepted.
 // The Anthropic-style dialect is parsed here too, under INVOKE_TEXT_TOOLS.
-export function salvageXmlToolCalls(text: string): {
+// So is a call in control tokens (token-calls.ts, issue 1581), Gemma's own
+// format as this one is Qwen's, so any known tool runs from it.
+export function salvageXmlToolCalls(reply: string): {
   text: string;
   calls: ParsedToolCall[];
 } {
-  if (!text || (!/<\/?(?:tool_call|function[=>]|parameter=)/i.test(text) && !invokeToolCallRegex().test(text))) {
+  const tokenCalls = reply ? findTokenCalls(reply) : [];
+  const text = reply ? withoutTokenCalls(reply) : reply;
+  if (text === reply && (!text || (!/<\/?(?:tool_call|function[=>]|parameter=)/i.test(text) && !invokeToolCallRegex().test(text)))) {
     return { text, calls: [] };
   }
   const calls: ParsedToolCall[] = [];
 
   const addCall = (name: string, args: Record<string, unknown>) => {
-    if (!KNOWN_TOOL_NAMES.has(name)) {
+    // more_tools opens the rest of a small window's tools. It is no tool of
+    // the game's, so the names a story is searched for do not hold it.
+    if (!KNOWN_TOOL_NAMES.has(name) && name !== MORE_TOOLS) {
       return;
     }
     calls.push({
@@ -164,6 +172,12 @@ export function salvageXmlToolCalls(text: string): {
       rawArguments: JSON.stringify(args),
     });
   };
+
+  for (const call of tokenCalls) {
+    if (call.args) {
+      addCall(call.tool, call.args);
+    }
+  }
 
   const parseFunctionBlocks = (block: string) => {
     const functionRe = /<function=([^>\s]+)>([\s\S]*?)(?:<\/function>|$)/gi;
