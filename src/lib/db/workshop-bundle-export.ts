@@ -229,13 +229,13 @@ export const BUNDLE_COLUMNS: Record<string, { carried: string[]; left: Record<st
     left: { ...IDENTITY, carry: "days toward a weekly tick are the source's own calendar", filled_at: "the moment of import, for a clock that arrives full", sort: "the order they arrive in" },
   },
   overworld_maps: {
-    carried: ["seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
+    carried: ["seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "kingdoms_json", "backdrop_path"],
     left: { campaign_id: "the new workshop", created_at: "now", updated_at: "now", party_xy_json: "where the party stood is play" },
   },
   // Every land but home, with its own region map (issue 1352,
   // src/lib/db/workshop-bundle-realms.ts). The id travels as the realm's ref.
   realms: {
-    carried: ["id", "name", "kind", "parent_id", "climate", "danger", "flavor", "discovered", "seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "backdrop_path"],
+    carried: ["id", "name", "kind", "parent_id", "climate", "danger", "flavor", "discovered", "seed", "width", "height", "terrain", "anchors_json", "pins_json", "params_json", "notes", "paths_json", "labels_json", "kingdoms_json", "backdrop_path"],
     left: {
       campaign_id: "the new workshop",
       created_at: "now",

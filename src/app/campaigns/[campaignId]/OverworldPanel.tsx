@@ -21,6 +21,9 @@ import {
   type OverworldSize,
   type PathKind,
 } from "@/lib/overworld/features";
+import { kingdomAt, NO_KINGDOM, type Kingdom } from "@/lib/overworld/kingdoms";
+import { KingdomKey, KingdomTools } from "@/app/campaigns/[campaignId]/KingdomTools";
+import { appConfirm } from "@/components/ui/ConfirmDialog";
 import { PromptDialog } from "@/components/ui/PromptDialog";
 import { Switch } from "@/components/ui/Switch";
 import { OverworldAuthoring } from "@/app/campaigns/[campaignId]/OverworldAuthoring";
@@ -164,6 +167,10 @@ function RegionMap({
   const [mode, setMode] = useState<OverworldMode>("look");
   const [brush, setBrush] = useState<OverworldBrush>("plains");
   const [brushRadius, setBrushRadius] = useState(1);
+  // The kingdom the brush claims land for (KingdomTools.tsx); its own brush
+  // size, since a border is drawn wider than a coast is mended.
+  const [chosenKingdom, setChosenKingdom] = useState(NO_KINGDOM);
+  const [kingdomRadius, setKingdomRadius] = useState(3);
   // Named after the paint, not after the failure: these are places the DM
   // just put under water or under a peak. The server reports them and moves
   // nothing, because a lighthouse on a reef is a decision.
@@ -197,6 +204,7 @@ function RegionMap({
   const offersHiddenPins = hostOffers(capabilities, "mapSecrets");
   const offersPlayerView = hostOffers(capabilities, "playerView");
   const offersPlaceMove = hostOffers(capabilities, "placeRealmMove");
+  const offersKingdoms = hostOffers(capabilities, "kingdoms");
   // The place "Move to another realm" was opened for (issue 1536), held whole:
   // once it has moved it is no longer among this map's places, and the dialog
   // stays open on what it did, with its Undo.
@@ -214,7 +222,7 @@ function RegionMap({
   const { view, fit, down, move, up, zoomBy } = useOverworldView(canvasRef, !loading);
   // A paint drag in flight: the tiles it has touched, sent as one request
   // on release (docs/vtt-parity-implementation-plan.md section 10.5).
-  const strokeRef = useRef<{ tiles: Map<string, XY> } | null>(null);
+  const strokeRef = useRef<{ tiles: Map<string, XY>; sea: boolean } | null>(null);
   const [strokeCount, setStrokeCount] = useState(0);
   // Painted terrain before each paint, so undo can put it back as strokes.
   // Each realm's map keeps its own ring: an undo after switching realms must
@@ -227,12 +235,23 @@ function RegionMap({
         return null;
       }
       const strokes = terrainDiffStrokes(data.map.terrain, previous, data.map.width);
-      if (!strokes.length) {
-        return previous;
+      // A wide brush covers more tiles than one request may carry, and an
+      // undo names each tile: sent whole, a big stroke's undo was refused.
+      let terrain = previous;
+      for (let from = 0; from < strokes.length; from += MAX_STROKES) {
+        const payload = await patch({ strokes: strokes.slice(from, from + MAX_STROKES) });
+        if (!payload) {
+          return null;
+        }
+        terrain = payload.map.terrain;
       }
-      const payload = await patch({ strokes });
-      return payload ? payload.map.terrain : null;
+      return terrain;
     },
+  });
+  // The kingdoms' land has a ring of its own, put back whole.
+  const kingdomUndo = useUndoRing<string>(`${campaignId}:kingdoms:${shownRealm ?? ""}`, {
+    hotkeys: mode === "kingdom",
+    replace: async (previous) => (await patch({ kingdomGrid: previous }))?.map.kingdoms?.grid ?? null,
   });
 
   // Loaded on open, and again whenever the table's places change under it;
@@ -622,9 +641,20 @@ function RegionMap({
         await patch({ partyXy: at });
         setMode("look");
         return;
+      case "kingdom":
+        // Nothing to paint with until a kingdom is named.
+        if (!data.map.kingdoms?.list.length) {
+          setAsking({ kind: "kingdom" });
+          return;
+        }
+      // falls through: claiming land is a paint stroke like any other
       case "paint":
-        // A paint press starts a stroke; the tiles land on release.
-        strokeRef.current = { tiles: new Map([[`${at.x},${at.y}`, at]]) };
+        // A paint press starts a stroke; the tiles land on release. Over a
+        // picture the tiles underneath are no coast anyone sees.
+        strokeRef.current = {
+          tiles: new Map([[`${at.x},${at.y}`, at]]),
+          sea: Boolean(data.map.backdropPath) || data.map.terrain[at.y * data.map.width + at.x] === "w",
+        };
         setStrokeCount(1);
         return;
       case "place":
@@ -674,6 +704,17 @@ function RegionMap({
     if (!stroke || !data) {
       return;
     }
+    if (mode === "kingdom") {
+      const land = data.map.kingdoms?.grid ?? "";
+      const claimed = await patch({
+        kingdomStrokes: [...stroke.tiles.values()].map((at) => ({ x: at.x, y: at.y, kingdom: chosenKingdom, radius: kingdomRadius })),
+        kingdomSea: stroke.sea,
+      });
+      if (claimed) {
+        kingdomUndo.remember(land);
+      }
+      return;
+    }
     const before = data.map.terrain;
     const payload = await patch({
       strokes: [...stroke.tiles.values()].map((at) => ({ x: at.x, y: at.y, brush, radius: brushRadius })),
@@ -697,7 +738,21 @@ function RegionMap({
     }
   }
 
+  // Off the map with its land, after a word: an undo puts land back, not a
+  // kingdom.
+  async function dropKingdom(kingdom: Kingdom) {
+    if (!(await appConfirm(t("Take {name} off the map? Its land becomes unclaimed.", { name: kingdom.name }), { actionLabel: t("Take it off") }))) {
+      return;
+    }
+    if (await patch({ dropKingdom: kingdom.id })) {
+      setChosenKingdom(NO_KINGDOM);
+    }
+  }
+
   function changeMode(next: OverworldMode) {
+    if (next === "kingdom" && !data?.map.kingdoms?.list.some((kingdom) => kingdom.id === chosenKingdom)) {
+      setChosenKingdom(data?.map.kingdoms?.list[0]?.id ?? NO_KINGDOM);
+    }
     setMode(next);
     setHeld(null);
     setFocused(null);
@@ -720,6 +775,15 @@ function RegionMap({
           : [...data.map.pins, { id: "", x: ask.at.x, y: ask.at.y, label: value.slice(0, 60), ...hidden }],
       });
       setMode("look");
+      return;
+    }
+    if (ask.kind === "kingdom") {
+      const saved = await patch({ kingdom: { ...(ask.id ? { id: ask.id } : {}), name: value.trim() } });
+      const made = saved?.map.kingdoms?.list.at(-1);
+      // The new one is ready to paint.
+      if (made && !ask.id) {
+        setChosenKingdom(made.id);
+      }
       return;
     }
     if (ask.kind === "label") {
@@ -765,7 +829,7 @@ function RegionMap({
     setImportNote("");
     setError("");
     try {
-      const result = await importAzgaarFiles<OverworldData>(t, campaignId, files, size, shownRealm);
+      const result = await importAzgaarFiles<OverworldData>(t, tp, campaignId, files, size, shownRealm);
       if ("error" in result) {
         setError(result.error);
         return;
@@ -778,6 +842,11 @@ function RegionMap({
   }
 
   paintUndo.track(data?.map.terrain ?? "");
+  kingdomUndo.track(data?.map.kingdoms?.grid ?? "");
+  const kingdoms = data?.map.kingdoms;
+  const kingdomOf = (at: XY | null | undefined) => (data ? kingdomAt(kingdoms, data.map.width, at ?? null) : null);
+  // Where the party stands: the marker the GM put down, else its place.
+  const partyKingdom = kingdomOf(data?.map.partyXy ?? places.find((place) => place.isCurrent)?.anchor);
   const focusedPlace = places.find((place) => place.id === focused) ?? null;
   const focusedParts = focusedPlace
     ? tree.descendantsOf(focusedPlace.id).flatMap((id) => {
@@ -814,7 +883,7 @@ function RegionMap({
             className={cn("block w-full touch-none", mode === "look" ? "cursor-grab" : "cursor-crosshair")}
             onPointerDown={(event) => {
               if (mode !== "look") {
-                if (mode === "paint") {
+                if (mode === "paint" || mode === "kingdom") {
                   (event.target as HTMLElement).setPointerCapture(event.pointerId);
                 }
                 void handleClick(event.clientX, event.clientY, event.pointerType);
@@ -880,6 +949,7 @@ function RegionMap({
               : focusedPlace.visited
                 ? t("visited")
                 : t("not reached yet")}
+            {kingdomOf(focusedPlace.anchor) ? ` · ${kingdomOf(focusedPlace.anchor)!.name}` : ""}
             {steersStory && focusedHidden ? ` · ${t("hidden from the players")}` : ""}
             {focusedPlace.parts.length ? (
               <span className="block text-stone-400">{t("Inside: {names}", { names: focusedPlace.parts.join(", ") })}</span>
@@ -1005,17 +1075,19 @@ function RegionMap({
       ) : null}
       {shareDialog}
       {skin && !backdropImage ? <TileLegend skin={skin} /> : null}
+      {kingdoms ? <KingdomKey kingdoms={kingdoms} partyIn={workshop ? null : (partyKingdom?.id ?? null)} /> : null}
       {exits.length && data?.exits ? (
         <RealmExits exits={data.exits} realms={data.realms ?? []} chosen={chosenExit} onChoose={setChosenExit} onView={(id) => viewRealm(id === data.partyRealm && !workshop ? null : id)} />
       ) : null}
       {steersStory && data ? (
         <>
           {shared.hold.state !== "solo" ? <SharedMapNotices shared={shared} /> : null}
-          <fieldset disabled={shared.locked} className="contents">
+          <fieldset disabled={shared.locked} className="min-w-0 space-y-2">
           <ModeBar
             mode={mode}
             onMode={changeMode}
             partyTool={!workshop}
+            kingdomTool={offersKingdoms}
             partyPlaced={!workshop && Boolean(data.map.partyXy)}
             onPartyTransit={() => void patch({ partyXy: null })}
             pinsCount={data.map.pins.length}
@@ -1062,6 +1134,25 @@ function RegionMap({
                 canRedo: paintUndo.canRedo,
                 onUndo: () => void paintUndo.undo(data.map.terrain),
                 onRedo: () => void paintUndo.redo(data.map.terrain),
+              }}
+            />
+          ) : null}
+          {mode === "kingdom" && kingdoms ? (
+            <KingdomTools
+              kingdoms={kingdoms}
+              chosen={chosenKingdom}
+              onChoose={setChosenKingdom}
+              onNew={() => setAsking({ kind: "kingdom" })}
+              onRename={(kingdom) => setAsking({ kind: "kingdom", id: kingdom.id, name: kingdom.name })}
+              onDrop={(kingdom) => void dropKingdom(kingdom)}
+              radius={kingdomRadius}
+              onRadius={setKingdomRadius}
+              overPicture={Boolean(backdropPath)}
+              undo={{
+                canUndo: kingdomUndo.canUndo,
+                canRedo: kingdomUndo.canRedo,
+                onUndo: () => void kingdomUndo.undo(kingdoms.grid),
+                onRedo: () => void kingdomUndo.redo(kingdoms.grid),
               }}
             />
           ) : null}

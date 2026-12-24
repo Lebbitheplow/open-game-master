@@ -770,6 +770,11 @@ export const SERVER_FEATURES = {
   // and `forge_interview` tools of /world/ai. An older host answers them
   // with a 400, so the forge shows only its notes box there.
   forgeInterview: true,
+  // Kingdoms on the region map (src/lib/overworld/kingdoms.ts, issue 1590):
+  // `kingdom`, `dropKingdom`, `kingdomStrokes` and `kingdomGrid` on the
+  // overworld route. An older host drops them unread, so the tool is not
+  // offered there.
+  kingdoms: true,
 } as const;
 export type ServerFeatures = { [K in keyof typeof SERVER_FEATURES]: boolean };
 

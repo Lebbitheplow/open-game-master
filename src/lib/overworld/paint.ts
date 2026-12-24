@@ -116,11 +116,35 @@ export type PaintOverworldResult =
     }
   | { error: string };
 
-function clampRadius(radius: number | undefined): number {
-  if (!Number.isFinite(radius as number)) {
-    return 0;
+// Every tile one brush press covers, by its index in the grid. Shared with the
+// kingdoms' brush (kingdoms.ts), so both cover the same ground.
+export function brushTiles(
+  stroke: { x: number; y: number; radius?: number },
+  width: number,
+  height: number,
+  visit: (index: number) => void,
+) {
+  const asked = Number.isFinite(stroke.radius as number) ? Math.round(stroke.radius as number) : 0;
+  const radius = Math.min(MAX_BRUSH_RADIUS, Math.max(0, asked));
+  const centerX = Math.round(stroke.x);
+  const centerY = Math.round(stroke.y);
+  for (let dy = -radius; dy <= radius; dy += 1) {
+    for (let dx = -radius; dx <= radius; dx += 1) {
+      // A filled circle rather than a square: a square brush leaves
+      // unmistakably rectangular coastlines.
+      if (dx * dx + dy * dy > radius * radius + radius) {
+        continue;
+      }
+      const x = centerX + dx;
+      const y = centerY + dy;
+      // Out of bounds is skipped rather than refused, so painting up to
+      // the edge does not require staying inside it.
+      if (x < 0 || y < 0 || x >= width || y >= height) {
+        continue;
+      }
+      visit(y * width + x);
+    }
   }
-  return Math.min(MAX_BRUSH_RADIUS, Math.max(0, Math.round(radius as number)));
 }
 
 export function paintOverworld(
@@ -159,30 +183,12 @@ export function paintOverworld(
     if (!Number.isFinite(stroke.x) || !Number.isFinite(stroke.y)) {
       return { error: t("A stroke landed nowhere.") };
     }
-    const radius = clampRadius(stroke.radius);
-    const centerX = Math.round(stroke.x);
-    const centerY = Math.round(stroke.y);
-    for (let dy = -radius; dy <= radius; dy += 1) {
-      for (let dx = -radius; dx <= radius; dx += 1) {
-        // A filled circle rather than a square: a square brush leaves
-        // unmistakably rectangular coastlines.
-        if (dx * dx + dy * dy > radius * radius + radius) {
-          continue;
-        }
-        const x = centerX + dx;
-        const y = centerY + dy;
-        // Out of bounds is skipped rather than refused, so painting up to
-        // the edge does not require staying inside it.
-        if (x < 0 || y < 0 || x >= width || y >= height) {
-          continue;
-        }
-        const index = y * width + x;
-        if (tiles[index] !== brush) {
-          tiles[index] = brush;
-          changed += 1;
-        }
+    brushTiles(stroke, width, height, (index) => {
+      if (tiles[index] !== brush) {
+        tiles[index] = brush;
+        changed += 1;
       }
-    }
+    });
   }
 
   if (!changed) {

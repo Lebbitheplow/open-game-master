@@ -342,6 +342,7 @@ import {
   withNewNames,
 } from "@/lib/db/locations";
 import { placeArrival } from "@/lib/db/overworld-arrival";
+import { regionLinesFor, settleArrival } from "@/lib/db/overworld-here";
 import { filePlace } from "@/lib/dm/place-filing";
 import { normalizeDirection, normalizeDistance, placeTree } from "@/lib/overworld/places";
 import { sceneHoldsSettlement, villageTerrainOf } from "@/lib/overworld/settlement";
@@ -1263,6 +1264,7 @@ async function openTurn(
             connections: currentLocation.connections,
             partOf: currentPartOf,
             ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
+            regionLines: regionLinesFor(campaignId),
             // What has happened here and where the routes lead (the living
             // world): only places that have a state, so most tables send none.
             placeLines: placeStateLinesFor(campaignId),
@@ -5794,6 +5796,11 @@ export function handleLocationCall(
   if (madeIds.length) {
     placeArrival(campaign.id, { locationId: location.id, fromId: setOutFrom, newIds: madeIds, direction, distance });
   }
+  // After the place has its spot. A scene cut to the rest of a split party
+  // walked nobody over a border, and a step below decks leaves the ship where
+  // the GM put it.
+  const arrived = movedToNewLocation && !cutTo && args.aboard !== true;
+  const borderNote = arrived ? settleArrival(campaign.id, { fromId: setOutFrom, toId: location.id }) : "";
 
   // The kind of place is its sound: stored as the place's bed, so the
   // battle map and the stand-in picture read the same value.
@@ -5836,6 +5843,7 @@ export function handleLocationCall(
           ? `Recorded. ${peopled} Continue the scene.`
           : "Recorded. Continue the scene.") +
       filedNote +
+      borderNote +
       (carried ? ` ${carried} thing(s) lying aboard came along and lie here now.` : "") +
       (split ? ` ${split}` : "") +
       (heardNews.length ? ` Word the party hears here, to tell in the scene: ${heardNews.join(" ")}` : "") +

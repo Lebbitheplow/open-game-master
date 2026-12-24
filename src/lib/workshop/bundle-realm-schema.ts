@@ -24,6 +24,9 @@ export const overworldSchema = z.object({
   pins: z.array(z.unknown()).max(40).default([]),
   paths: z.array(z.unknown()).max(400).default([]),
   labels: z.array(z.unknown()).max(400).default([]),
+  // Whose land is whose (src/lib/overworld/kingdoms.ts). Null from a map with
+  // none, and from a bundle older than kingdoms.
+  kingdoms: z.object({ list: z.array(z.unknown()).max(200), grid: z.string().max(160_000).default("") }).nullable().default(null),
   anchors: z
     .array(z.object({ location: z.number().int().min(0), x: z.number().int(), y: z.number().int() }))
     .max(300)

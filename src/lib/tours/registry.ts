@@ -66,6 +66,8 @@ const EDITED: Readonly<Record<string, number>> = {
   // Then the Dice step: who rolls your dice (server, digital or physical).
   "table-player": 3,
   "table-dm": 2,
+  // Kingdoms among the Region map's modes (issue 1590).
+  "workshop-region": 2,
 };
 
 export function tourEdition(tourId: string): number {

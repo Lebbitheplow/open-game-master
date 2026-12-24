@@ -7340,7 +7340,24 @@
     "Grid size for the imported map": "导入地图的网格大小",
     "Save as PNG": "另存为 PNG",
     "Read an Azgaar map": "读取 Azgaar 地图",
-    "Fantasy Map Generator: export Cells as GeoJSON, plus Burgs, Rivers and Routes if you like.": "Fantasy Map Generator：将 Cells 导出为 GeoJSON，如有需要还可加上 Burgs、Rivers 和 Routes。",
+    "In Fantasy Map Generator, export the map to JSON with all its data: the land, towns, roads, rivers and kingdoms come in one file. Its Cells, Rivers and Routes GeoJSON files are read too.": "在 Fantasy Map Generator 中将地图连同全部数据导出为 JSON：地形、城镇、道路、河流和王国都在一个文件里。它的 Cells、Rivers 和 Routes GeoJSON 文件也能读取。",
+    "Kingdoms": "王国",
+    "New kingdom": "新王国",
+    "Name the kingdom": "为王国命名",
+    "Rename this kingdom": "重命名这个王国",
+    "What is this land called?": "这片土地叫什么？",
+    "Whose land to paint": "绘制谁的领土",
+    "Unclaimed land": "无主之地",
+    "Press and drag over land no kingdom holds.": "在不属于任何王国的土地上按住并拖动。",
+    "Press and drag over the land it holds; it is claimed when you let go.": "在它拥有的土地上按住并拖动；松手后即归它所有。",
+    "Press and drag over the land it holds; it is claimed when you let go. The sea is left out unless you start on it.": "在它拥有的土地上按住并拖动；松手后即归它所有。除非从海上开始，否则不包括海洋。",
+    "Name a kingdom, a duchy or any other land with a border, then paint what it holds. Everyone sees it, and the GM is told whose land the party is on.": "为王国、公国或任何有边界的土地命名，然后绘制它拥有的范围。所有人都能看到，GM 也会知道队伍身处谁的领土。",
+    "Take {name} off the map": "将{name}从地图上移除",
+    "Take it off the map": "从地图上移除",
+    "Take {name} off the map? Its land becomes unclaimed.": "要将{name}从地图上移除吗？它的土地将成为无主之地。",
+    "That kingdom is no longer on this map.": "这个王国已不在这张地图上。",
+    "That file does not name them: read the full JSON export for their names, or rename them under Kingdoms.": "该文件没有它们的名称：请读取完整的 JSON 导出文件，或在“王国”中重命名。",
+    "Hand over one or more map files.": "请提供一个或多个地图文件。",
     "Shape the region": "塑造区域",
     "Sea and lakes": "海洋和湖泊",
     "Open country": "开阔地",
@@ -19517,6 +19534,10 @@
     "Born {count} year before their parent, {parent}.\u0000Born {count} years before their parent, {parent}.": [
       "比父母 {parent} 早出生 {count} 年。",
       "比父母 {parent} 早出生 {count} 年。"
+    ],
+    "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
+      "随之而来的有 {count} 个王国。",
+      "随之而来的有 {count} 个王国。"
     ]
   }
 }
