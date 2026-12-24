@@ -80,6 +80,7 @@ export async function GET(
     // (mechanics=1) see the entries a 5.1 table is not offered for play,
     // labeled with what they need; every picker that puts one into play
     // does not (issue #570, src/lib/content/levelup-logic.ts).
+    levelUp: scope.levelUp,
     unoffered: url.searchParams.get("all") === "1" || mechanics,
     ...(Number.isFinite(limitRaw) ? { limit: limitRaw } : {}),
     ...(Number.isFinite(offsetRaw) ? { offset: offsetRaw } : {}),

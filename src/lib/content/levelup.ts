@@ -5,7 +5,7 @@
 
 import { getContentDb } from "@/lib/content/db";
 import { storedNeeds, packReadingsCurrent } from "@/lib/content/pack-readings";
-import { mechanicsNeeded, type Need } from "@/lib/content/needs-logic";
+import { LEVEL_UP_DOCUMENTS, mechanicsNeeded, type Need } from "@/lib/content/needs-logic";
 import { isLevelUpTwin, offeredInPlay, SRD_DOCUMENTS } from "@/lib/content/levelup-logic";
 import { PLAYED_DOCUMENTS_SQL } from "@/lib/content/edition";
 import { textKey } from "@/lib/language/text-logic";
@@ -96,9 +96,23 @@ export function servedSlug(table: string, slug: string): string {
   return setsFor(table)?.twins.get(slug) ?? slug;
 }
 
-// Whether a pack row may be offered for play at a 5.1 table.
-export function offeredSlug(table: string, slug: string): boolean {
-  return !(setsFor(table)?.unoffered.has(slug) ?? false);
+// Whether a pack row may be offered for play at a 5.1 table, or at one that
+// plays the Level Up add-on.
+export function offeredSlug(table: string, slug: string, levelUp = false): boolean {
+  const sets = setsFor(table);
+  return !sets?.unoffered.has(slug) || (levelUp && offeredInPlay(sets.needs.get(slug) ?? [], true));
+}
+
+// Whether the installed pack holds a Level Up book at all: without one the
+// add-on's switch has nothing to bring (src/app/api/campaigns/[campaignId]/rules).
+export function levelUpInstalled(): boolean {
+  const books = [...LEVEL_UP_DOCUMENTS];
+  const asked = books.map(() => "?").join(", ");
+  return Boolean(
+    getContentDb()
+      ?.prepare(`SELECT 1 FROM monsters WHERE document_slug IN (${asked}) UNION ALL SELECT 1 FROM spells WHERE document_slug IN (${asked}) LIMIT 1`)
+      .get(...books, ...books),
+  );
 }
 
 // What a pack row needs that the engine lacks (empty for most).

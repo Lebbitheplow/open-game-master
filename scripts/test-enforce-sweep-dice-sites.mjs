@@ -1070,6 +1070,7 @@ const SITES = {
   "lib/dm/encounter-spawn.ts#fieldedStats": "F a creature's hit dice, rolled for its hit points as it enters a fight (test-enforce-rolled-hit-points.mjs)",
   "lib/dm/advance-tick.ts#tickAdvances": "F d100",
   "lib/dm/regeneration-ring.ts#ringHeals": "F a Ring of Regeneration's d6 for every ten minutes the clock moves (test-audit1115-rests.mjs R06): the item's healing dice, not a throw of the wearer",
+  "lib/dm/level-up-tracks.ts#doomMeta": "F the 2d12 hours a Level Up doom takes (test-level-up-addon.mjs): the clock's dice, not a throw of the doomed",
   "lib/dm/mummy-rot.ts#mummyRotClock": "F the curse's daily 3d6 off the hit point maximum (test-enforce-mummy-rot.mjs): the disease's dice, not a throw of the cursed",
   "lib/dm/after-roll.ts#rerollD20s": "H an extra d20 on the after-the-roll card (Lucky, Chronal Shift)",
   "lib/dm/after-roll.ts#spendAfterRoll": "H the die or d20 a choice on the after-the-roll card adds",

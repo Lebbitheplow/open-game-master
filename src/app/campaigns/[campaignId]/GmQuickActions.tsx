@@ -8,7 +8,7 @@ import { Select } from "@/components/ui/Select";
 import { NumberStepper } from "@/components/ui/NumberStepper";
 import { ADJUDICATIONS } from "@/lib/dm/invoke-catalog";
 import { findAdjudication } from "@/lib/dm/catalog-types";
-import { CONDITION_OPTIONS, DAMAGE_TYPE_OPTIONS } from "@/lib/dm/catalog-vocab";
+import { conditionOptions, DAMAGE_TYPE_OPTIONS } from "@/lib/dm/catalog-vocab";
 import { describeAdjudicationResult, type ResultLine } from "@/lib/dm/catalog-result";
 import { conditionCall, damageCall, healCall, readyForm, releaseForm, type ConsoleCall, type TrackerRow } from "@/lib/dm/gm-tracker-logic";
 import type { PublicEncounter } from "@/lib/db/encounter-view";
@@ -43,7 +43,7 @@ export function GmQuickActions({
   current: boolean;
   encounter: PublicEncounter;
   sheets: CharacterSheet[];
-  variantRules: { supplies?: boolean; popScares?: boolean };
+  variantRules: { supplies?: boolean; popScares?: boolean; levelUp?: boolean };
   onBoard: boolean;
   // The tracker's own (TakeOutOfFight.tsx): this row goes with the creature,
   // and what follows (the offer to call the fight off) must outlive it.
@@ -186,7 +186,7 @@ export function GmQuickActions({
             placeholder={t("Add a condition")}
             value={condition}
             onChange={setCondition}
-            options={CONDITION_OPTIONS.map((option) => ({ value: option.value, label: t(option.label) }))}
+            options={conditionOptions(variantRules.levelUp).map((option) => ({ value: option.value, label: t(option.label) }))}
           />
           {condition ? (
             <NumberStepper value={rounds} min={0} max={100} onChange={setRounds} label={t("Rounds (0 until cleared)")} size="sm" suffix={t("rd")} />

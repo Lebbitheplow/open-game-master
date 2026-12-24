@@ -103,6 +103,9 @@ type SearchOptions = {
   // reference, the rules desk and the workshop read them, labeled; the
   // builder, the Hand, shops and the roster never get them.
   unoffered?: boolean;
+  // The table plays the Level Up add-on (gameSettings.levelUp), so what it
+  // brings is offered with the rest.
+  levelUp?: boolean;
 };
 
 const DEFAULT_LIMIT = 50;
@@ -137,7 +140,7 @@ function foundSlugs(
   return searchNamed(rows, options.q ?? "", (row) => [row.name])
     // Level Up's version of an SRD entry never reaches a 5.1 table: the SRD
     // row answers the name (issue #570).
-    .filter((row) => !isTwinSlug(table, row.slug) && (options.unoffered || offeredSlug(table, row.slug)))
+    .filter((row) => !isTwinSlug(table, row.slug) && (options.unoffered || offeredSlug(table, row.slug, options.levelUp)))
     .slice(offset, offset + clampLimit(options.limit))
     .map((row) => row.slug);
 }
@@ -318,7 +321,7 @@ export function searchSpells(
         (options.level === undefined || (options.exactLevel ? row.level === options.level : row.level <= options.level)) &&
         (!schools.length || schools.includes(row.school.toLowerCase())) &&
         (!options.attack || /\bspell attack\b/i.test(String(row.data.desc ?? ""))) &&
-        (options.unoffered || offeredInPlay(spellNeeds(row))),
+        (options.unoffered || offeredInPlay(spellNeeds(row), options.levelUp)),
     );
   // A published name is the published spell's: a homebrew row that takes the
   // name of one is not offered in its place, so nobody rewrites Revivify into

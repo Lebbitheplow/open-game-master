@@ -173,7 +173,7 @@ export async function openTurn(
   setJobStage("searching_lore");
   const retrieval = isStageEnabled(stages, "retrieval")
     ? await buildTurnRetrieval(campaign, history, toolTokens)
-    : { variantRulesBlock: renderVariantRules(campaign.gameSettings.variantRules), houseRulesBlock: "", loreBlock: "" };
+    : { variantRulesBlock: renderVariantRules(campaign.gameSettings.variantRules, campaign.gameSettings.levelUp), houseRulesBlock: "", loreBlock: "" };
   opening.stage = "setting_scene";
   setJobStage("setting_scene");
   history = sceneHistory(campaign, listRecentMessages(campaignId, 400));

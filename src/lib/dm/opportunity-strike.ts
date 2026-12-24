@@ -253,7 +253,7 @@ export function pcOpportunitySwing(input: {
     targetSeesAttacker: sight?.targetSees !== false,
   });
   const light = lightOnAttack(sight, { attacker: sheet.name, target: enemy.displayName });
-  const attackRiders = conditionRollRiders(sheet.conditions, "attack");
+  const attackRiders = conditionRollRiders(sheet.conditions, "attack", profile.ability);
   // The attacker's own body and gear, as the turn's swing reads them
   // (pc-attack-situation.ts): untrained armor, a heavy weapon in Small hands
   // and a heavy load (load-rules.ts) are each disadvantage, skipped here once.

@@ -70,6 +70,7 @@ import { grantedAttackCards } from "@/lib/battlemap/hand-granted";
 import { textKey } from "@/lib/language/text-logic";
 import { magicItemRiders } from "@/lib/srd/magic-items";
 import { autoLoaderOpen } from "@/lib/srd/genre-b-steampunk-attacks";
+import { conditionBlocksDash } from "@/lib/srd/condition-effect-queries";
 
 export * from "@/lib/battlemap/hand-core";
 
@@ -667,7 +668,9 @@ function basicCards(sheet: CharacterSheet, turn: HandTurn, riders: CombatRiders,
     const still: Gate =
       basic.id === "dash" && slowedSpeed(sheet) === 0
         ? { reason: t("Your speed is 0, so a Dash goes nowhere."), spent: false }
-        : null;
+        : basic.id === "dash" && conditionBlocksDash(sheet.conditions)
+          ? { reason: t("You are too fatigued to Dash."), spent: false }
+          : null;
     cards.push(
       gated(
         card,

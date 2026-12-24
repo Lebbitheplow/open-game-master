@@ -122,6 +122,9 @@ export type CatalogField = {
   // (DmActionForm.tsx). "popScares" is the table's pop scare switch, read
   // the same way: a scare asked for at a table that plays none is refused.
   variant?: "supplies" | "popScares";
+  // A pick of conditions: a table with the Level Up add-on is offered its
+  // four as well (DmActionForm.tsx).
+  conditions?: boolean;
   // An empty input here is an answer, not a field left blank: the facade
   // passes "" on to the handler instead of dropping it (src/lib/dm/invoke.ts
   // normalizeArgs), and the handler decides what an empty answer means. A

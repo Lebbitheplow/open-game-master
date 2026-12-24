@@ -23718,7 +23718,23 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "Каждая заметка добавляется после того, что уже есть в записи. Ничего из написанного не заменяется.",
     "Keep the note on {name}": "Сохранить заметку: {name}",
     "Goes to its hidden truth": "Попадёт в скрытую истину",
-    "The note on {name}": "Заметка: {name}"
+    "The note on {name}": "Заметка: {name}",
+    "Level Up add-on": "Дополнение Level Up",
+    "Adds Level Up's fatigue and strife, two tracks of seven levels beside exhaustion, with rattled and doomed, and the creatures and items that use them.": "Добавляет усталость и смятение из Level Up — две шкалы по семь степеней наряду с истощением, а также состояния «выбит из колеи» и «обречён» и использующих их существ и предметы.",
+    "Also in the campaigns I make next": "Также в моих следующих кампаниях",
+    "Switch the Level Up add-on off?": "Выключить дополнение Level Up?",
+    "Switch it off": "Выключить",
+    "These stop applying now: {list}.": "Сейчас перестанет действовать: {list}.",
+    "Fatigue, strife, rattled and doomed stop applying and no longer show on any sheet. Level Up's own creatures and items are not offered any more. Nothing is deleted: switch it on again and every level is back as it was.": "Усталость, смятение, «выбит из колеи» и «обречён» перестанут действовать и исчезнут со всех листов. Собственные существа и предметы Level Up больше не будут предлагаться. Ничего не удаляется: включите дополнение снова, и все степени вернутся такими, какими были.",
+    "Your defaults could not be saved.": "Не удалось сохранить ваши настройки по умолчанию.",
+    "{name} is worn down by strife: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.": "Смятение сковывает {name}: в этом ходу можно совершить действие либо бонусное действие, но не оба, а {other} уже потрачено. {what} не произойдёт.",
+    "Strife this deep leaves {name} only cantrips.": "При таком смятении {name} доступны только заговоры.",
+    "You are too fatigued to Dash.": "Усталость не даёт вам совершить Рывок.",
+    "{name} is too fatigued to Dash.": "{name}: усталость не даёт совершить Рывок.",
+    "fatigue {level}": "усталость {level}",
+    "strife {level}": "смятение {level}",
+    "rattled (no reactions)": "выбит из колеи (без реакций)",
+    "doomed (to die)": "обречён (на смерть)"
   },
   "contexts": {
     "Home": {

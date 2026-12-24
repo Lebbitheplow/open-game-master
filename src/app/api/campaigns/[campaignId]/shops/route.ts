@@ -92,7 +92,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ cam
     keeperNpcId: body.keeperNpcId,
     buys: body.buys,
     restockDays: body.restockDays,
-    stock: written ?? stockFromPool(stockPool(body.kind), size),
+    stock: written ?? stockFromPool(stockPool(body.kind, context.campaign.gameSettings.levelUp), size),
     preparedStock: written,
     markup: body.markup ?? SIZE_MARKUP[size],
     restockedAt: getClock(campaignId).instant,

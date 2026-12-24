@@ -8,7 +8,7 @@ import { foeCheckParts, namedCheck, type CheckSaid } from "@/lib/roll-parts";
 import type { RollTag } from "@/lib/dice-script-logic";
 import { isSheetFoe } from "@/lib/dm/combat-sides-logic";
 import { rollCharacterCheck } from "@/lib/dm/contest-roll";
-import { enemyExhaustion } from "@/lib/dm/monster-abilities";
+import { wornOnChecks } from "@/lib/dm/monster-abilities";
 import type { Campaign } from "@/lib/db/campaigns";
 import type { EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById, patchSheet } from "@/lib/db/sheets";
@@ -98,7 +98,7 @@ export function rollEnemyContest(
     const checked = rollCharacterCheck(campaign, asSheet, { skill, ...(hindered ? { advantage: "disadvantage" as const } : {}) }, namedCheck(said), turn);
     return checked.autoFailed ? 0 : checked.total;
   }
-  const worn = enemyExhaustion(enemy.conditions) >= 1;
+  const worn = wornOnChecks(enemy.conditions, which === "either" ? "dex" : "str");
   const advantage = mergeAdvantage([...rollDerivation(enemy.conditions, "skill_check", "str").sources, ...(worn || hindered ? ["disadvantage" as const] : [])]);
   // Tagged as the creature's check, so a foretold number a watch stop armed
   // for its side of the contest lands on its d20 (foresight-saves.ts).

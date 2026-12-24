@@ -43,6 +43,7 @@ import type { CharacterSheet } from "@/lib/schemas/sheet";
 import { badArguments, type ToolResult } from "@/lib/dm/tool-errors";
 import { tableNoteSeq } from "@/lib/dm/narration-slot";
 import { fittedText } from "@/lib/dm/fitted-text";
+import { conditionPaceCap } from "@/lib/srd/condition-effect-queries";
 
 // The remaining DM-utility engines: CR-scaled treasure the server actually
 // moves into purses, object durability read from the DMG table, and forced-
@@ -946,6 +947,25 @@ function forcedHourSaves(
   return { saves, hours: legHours, halted: false };
 }
 
+const PACES = ["none", "slow", "normal", "fast"] as const;
+
+function paceBeyond(asked: TravelPace, most: (typeof PACES)[number]): boolean {
+  return PACES.indexOf(asked) > PACES.indexOf(most);
+}
+
+// The traveller whose condition holds the party slowest, or null. One at 0
+// hit points is carried, as on a forced march.
+function slowestOf(travellers: CharacterSheet[]) {
+  let held: { name: string; condition: string; pace: "none" | "slow" | "normal" } | null = null;
+  for (const sheet of travellers) {
+    const cap = sheet.currentHp > 0 ? conditionPaceCap(sheet.conditions) : null;
+    if (cap && (!held || PACES.indexOf(cap.pace) < PACES.indexOf(held.pace))) {
+      held = { name: sheet.name, ...cap };
+    }
+  }
+  return held;
+}
+
 // One stretch of marching: the hours or miles of one leg.
 function travelStretch(
   campaign: Campaign,
@@ -960,7 +980,18 @@ function travelStretch(
   // normal one's effects, and no ground or Elk changes it. A wagon or a
   // carriage chooses a pace as normal and crosses the ground as walkers do.
   const mph = vesselMph(args.aboard);
-  const pace: TravelPace = mph ? "normal" : (args.pace ?? "normal");
+  // The worn hold the march to what they can keep (fatigue 3, 4 and 6). A
+  // conveyance carries them, and a leg with no pace named takes theirs.
+  const lagging = args.aboard ? null : slowestOf(travellers);
+  if (lagging && (lagging.pace === "none" || (args.pace && paceBeyond(args.pace, lagging.pace)))) {
+    return {
+      error: lagging.pace === "none"
+        ? `${lagging.name} is at ${lagging.condition} and cannot keep even a slow pace on foot. They rest, ride aboard a conveyance (aboard), or stay behind (characterIds). Nothing has moved.`
+        : `${lagging.name} is at ${lagging.condition} and cannot keep a ${args.pace} pace; the party travels at a ${lagging.pace} pace with them. Nothing has moved.`,
+      refused: "rules",
+    };
+  }
+  const pace: TravelPace = mph ? "normal" : (args.pace ?? (lagging?.pace === "slow" ? "slow" : "normal"));
   const effect = paceEffect(pace);
   let terrain = mph ? "normal" : (args.terrain ?? "normal");
   // Miles or hours: whichever is given sets the other (SRD 5.1, Travel

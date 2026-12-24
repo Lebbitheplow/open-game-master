@@ -148,6 +148,8 @@ import { spreadGear } from "@/lib/dm/gear-zones";
 import { actorOfCall, calledOnItsOwn, withActor } from "@/lib/dm/acting-party";
 import { openEffect } from "@/lib/dm/last-hit";
 import { harmSource, UNNAMED_HARM } from "@/lib/roll-sources";
+import { easeTrack, tracksPlayed } from "@/lib/dm/level-up-tracks";
+import { namedTrack } from "@/lib/srd/level-up-logic";
 
 
 // DM stat authority: the model changes sheets ONLY through these tools.
@@ -1897,6 +1899,11 @@ function dmMutation(
             cleared: nextLevel === 0 ? "exhaustion (fully recovered)" : `one level (now ${describeExhaustion(nextLevel)})`,
           },
         };
+      }
+      // Fatigue and strife ease one level at a time too (level-up-tracks.ts).
+      const track = tracksPlayed(campaign) ? namedTrack(rawCondition)?.track : undefined;
+      if (track) {
+        return { result: easeTrack(campaign, turnId, sheet, track, reason) };
       }
       // The condition by its whole name, with or without a bracket note:
       // "aided" clears "aided (+10)"; a miss lists what the sheet holds.

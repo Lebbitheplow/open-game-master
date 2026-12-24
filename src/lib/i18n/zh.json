@@ -15764,7 +15764,23 @@
     "Each goes after what its entry already says. Nothing written there is replaced.": "每条补充都接在条目已有内容之后，不会替换已写的任何文字。",
     "Keep the note on {name}": "保留关于{name}的补充",
     "Goes to its hidden truth": "归入其隐藏的真相",
-    "The note on {name}": "关于{name}的补充"
+    "The note on {name}": "关于{name}的补充",
+    "Level Up add-on": "Level Up 扩展",
+    "Adds Level Up's fatigue and strife, two tracks of seven levels beside exhaustion, with rattled and doomed, and the creatures and items that use them.": "加入 Level Up 的疲劳与心劫：与力竭并列的两条七级进度，并带来“慌乱”和“厄运”状态，以及使用它们的生物和物品。",
+    "Also in the campaigns I make next": "我之后创建的战役也启用",
+    "Switch the Level Up add-on off?": "要关闭 Level Up 扩展吗？",
+    "Switch it off": "关闭",
+    "These stop applying now: {list}.": "以下内容现在起不再生效：{list}。",
+    "Fatigue, strife, rattled and doomed stop applying and no longer show on any sheet. Level Up's own creatures and items are not offered any more. Nothing is deleted: switch it on again and every level is back as it was.": "疲劳、心劫、“慌乱”和“厄运”不再生效，也不再显示在任何角色卡上。Level Up 自有的生物和物品不再提供。不会删除任何内容：重新开启后，每一级都会恢复原样。",
+    "Your defaults could not be saved.": "无法保存你的默认设置。",
+    "{name} is worn down by strife: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.": "{name}受心劫所困：本回合只能采取动作或附赠动作之一，不能两者兼得，而{other}已经用掉。{what}没有发生。",
+    "Strife this deep leaves {name} only cantrips.": "如此深重的心劫使{name}只能施展戏法。",
+    "You are too fatigued to Dash.": "你太疲劳，无法疾走。",
+    "{name} is too fatigued to Dash.": "{name}太疲劳，无法疾走。",
+    "fatigue {level}": "疲劳 {level}",
+    "strife {level}": "心劫 {level}",
+    "rattled (no reactions)": "慌乱（无反应）",
+    "doomed (to die)": "厄运（将死）"
   },
   "contexts": {
     "Surface": {

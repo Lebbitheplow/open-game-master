@@ -350,6 +350,8 @@ export type HandTurn = {
   flurryStrikes?: number;
   // Slow: an action or a bonus action, one attack, no reaction.
   slowed?: boolean;
+  // Strife: an action or a bonus action, attacks and reactions untouched.
+  either?: boolean;
   // This turn's action went on an attack-roll spell, so Extra Attack is gone.
   castThisAction?: boolean;
   // What the Attack action was made with, for the off-hand swing (issue
@@ -766,6 +768,7 @@ export function budgetOf(turn: HandTurn, sheet: Pick<CharacterSheet, "id">, allo
     ...(turn.grantedActions ? { grantedActions: turn.grantedActions } : {}),
     ...(turn.flurryStrikes ? { flurryStrikes: turn.flurryStrikes } : {}),
     ...(turn.slowed ? { slowed: true } : {}),
+    ...(turn.either ? { either: true } : {}),
     ...(turn.castThisAction ? { castThisAction: true } : {}),
     ...(turn.lightMeleeAttack ? { lightMeleeAttack: true } : {}),
     ...(turn.oneHandMeleeAttack ? { oneHandMeleeAttack: true } : {}),
@@ -783,6 +786,13 @@ function spendActionReason(budget: TurnBudget, kind: "action" | "bonus" | "react
   const other = kind === "bonus" ? "action" : "bonus action";
   if (error === `${who} is slowed: an action or a bonus action this turn, not both, and the ${other} is already spent. ${what} does not happen.`) {
     return t("{name} is slowed: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.", {
+      name: who,
+      other: (other === "action" ? t("action", { context: "table.hand.gate.word.action" }) : t("bonus action", { context: "table.hand.gate.word.bonus" })),
+      what: shown,
+    });
+  }
+  if (error === `${who} is worn down by strife: an action or a bonus action this turn, not both, and the ${other} is already spent. ${what} does not happen.`) {
+    return t("{name} is worn down by strife: an action or a bonus action this turn, not both, and the {other} is already spent. {what} does not happen.", {
       name: who,
       other: (other === "action" ? t("action", { context: "table.hand.gate.word.action" }) : t("bonus action", { context: "table.hand.gate.word.bonus" })),
       what: shown,

@@ -105,7 +105,8 @@ export type ConditionEffectRow = {
   // Advantage / disadvantage on the holder's saves or checks, optionally
   // per-ability (haste: advantage on DEX saves; enlarged: advantage on STR).
   advantageOn?: Array<{ kind: "save" | "check"; ability?: SaveAbilityId }>;
-  disadvantageOn?: Array<{ kind: "save" | "check"; ability?: SaveAbilityId }>;
+  // An "attack" grant counts on an attack roll made with that ability.
+  disadvantageOn?: Array<{ kind: "save" | "check" | "attack"; ability?: SaveAbilityId }>;
   // Attack rolls AGAINST the holder are made at disadvantage (blur,
   // protected) or advantage (faerie fire).
   attacksAgainstDisadvantage?: boolean;
@@ -133,6 +134,21 @@ export type ConditionEffectRow = {
   // An action or a bonus action on its turn, not both, and one attack at
   // most (slow): the turn budget holds it (src/lib/dm/action-budget.ts).
   actionOrBonus?: boolean;
+  // An action or a bonus action, not both, with no cap on attacks and
+  // reactions left alone (strife 3, src/lib/srd/level-up-conditions.ts).
+  eitherAction?: boolean;
+  // The holder cannot take the Dash action (fatigue 1).
+  noDash?: boolean;
+  // The fastest the holder can march ("none": not on foot at all). Fatigue 3.
+  paceCap?: "normal" | "slow" | "none";
+  // The holder's speed can be no more than this, whatever raises it (fatigue 6).
+  speedCap?: number;
+  // Half the holder's hit dice, rounded down, cannot be spent (fatigue 5).
+  halvedHitDice?: boolean;
+  // Saves to keep concentration are made at disadvantage (strife 2).
+  concentrationDisadvantage?: boolean;
+  // The holder casts cantrips and no other spell (strife 6).
+  cantripsOnly?: boolean;
   // The holder's action on each of its turns is spent before the turn
   // begins (a spell of a minute or more being cast:
   // src/lib/dm/long-casting-logic.ts).

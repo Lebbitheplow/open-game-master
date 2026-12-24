@@ -77,6 +77,7 @@ import { spellKill } from "@/lib/dm/ar-ws-harvest";
 import { fallLines } from "@/lib/dm/foe-falls";
 import { spellBombardment } from "@/lib/dm/ar-ws-bombardment";
 import { captureAreaFx, publishResolvedAreaFx } from "@/lib/dm/resolved-area-fx";
+import { tracksPlayed } from "@/lib/dm/level-up-tracks";
 
 export { aoeDamageTool } from "@/lib/dm/aoe-damage-tool";
 const aoeArgsSchema = z.object({
@@ -500,7 +501,7 @@ export function handleAoeDamage(
     if (!prepared.hitPointPool && (!args.saveAbility || !args.dc) && (enemyTargets.length || pcTargets.length)) {
       return { error: `${prepared.enemy.displayName}'s block gives ${prepared.name} no save and DC; send saveAbility and dc with it. Nothing was spent.`, retry: true };
     }
-    if (args.damage === undefined && !prepared.condition && !prepared.hitPointPool && !zoneRowFor(prepared.name)) {
+    if (args.damage === undefined && !prepared.condition && !(prepared.strain && tracksPlayed(campaign)) && !prepared.hitPointPool && !zoneRowFor(prepared.name)) {
       return { error: `${prepared.name} forces no save with damage or a condition on ${prepared.enemy.displayName}'s block; narrate what it does, or use its attacks.`, retry: true };
     }
     // One breath, one cone: everyone caught fits one placement of the shape
@@ -548,7 +549,7 @@ export function handleAoeDamage(
   if (plan?.mech?.hitPointPool) {
     return aoePool(campaign, encounter.id, plan, enemyTargets, corrections);
   }
-  if (args.damage === undefined && !plan?.conditions.length && !plan?.mech?.riders && !enemyUse?.condition && !laysCondition && !areaOnly) {
+  if (args.damage === undefined && !plan?.conditions.length && !plan?.mech?.riders && !enemyUse?.condition && !(enemyUse?.strain && tracksPlayed(campaign)) && !laysCondition && !areaOnly) {
     return { error: "aoe_damage needs damage (dice or a number), a condition, or a known spell that lays one.", retry: true };
   }
 
@@ -961,7 +962,7 @@ export function handleAoeDamage(
   // with it; a repeatable save re-rolls each round.
   // The conditions listed with it and one a failure by a margin adds land
   // the same way (cast-at-player.ts layFailedSaveExtras).
-  if (enemyUse?.condition || enemyUse?.failBy) {
+  if (enemyUse?.condition || enemyUse?.failBy || enemyUse?.strain) {
     for (const sheet of pcTargets) {
       const row = results.find((entry) => entry.target === sheet.name);
       const standing = getSheetById(sheet.id);

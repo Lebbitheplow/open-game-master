@@ -5,6 +5,7 @@ import { rollExpression } from "@/lib/dice";
 import { getDatabase, nowIso, parseJson } from "@/lib/db/core";
 import { touchCampaign } from "@/lib/db/campaigns";
 import { awaySheet } from "@/lib/db/departures";
+import { shownFromRow, withDormant } from "@/lib/db/level-up-switch";
 import { effectiveMaxHp, endedByRegain, maxHpRiders, removeConditions, tempHpClaims, withoutTempHpClaims, type ConditionMetaMap } from "@/lib/dm/condition-logic";
 import { settlePact, vanishStrays } from "@/lib/dm/mt-srd-pact";
 import { endedByFallingUnconscious, endedByLosingWeapon, fellUnconscious, proneAsItFalls, rageSuspension } from "@/lib/dm/mt-srd-unconscious";
@@ -143,6 +144,7 @@ function mapSheet(row: SheetRow): CharacterSheet {
   // builder's ("Minotaur (Bhain Kwai)"); a bundled id reads as its words.
   const raceLabel = homebrewRaceLabel(row.user_id, row.race, row.campaign_id) ?? serverSpeciesName(row.race) ?? undefined;
   const backgroundLabel = homebrewLabel(row.user_id, row.background, "background", row.campaign_id);
+  const held = shownFromRow(row.campaign_id, row.conditions_json, row.condition_meta_json);
   return {
     id: row.id,
     campaignId: row.campaign_id,
@@ -191,8 +193,8 @@ function mapSheet(row: SheetRow): CharacterSheet {
     feats: parseJson(row.feats_json, []),
     features: parseJson(row.features_json, []),
     spellcasting,
-    conditions: parseJson(row.conditions_json, []),
-    conditionMeta: parseJson<CharacterSheet["conditionMeta"]>(row.condition_meta_json, {}),
+    conditions: held.conditions,
+    conditionMeta: held.meta as CharacterSheet["conditionMeta"],
     resources: parseJson<CharacterSheet["resources"]>(row.resources_json, {}),
     wildShape: parseJson<CharacterSheet["wildShape"]>(row.wild_shape_json, null),
     // A familiar stored with an attack the creature table has since put
@@ -1283,6 +1285,7 @@ export function patchSheet(
     });
   }
 
+  const kept = withDormant("character_sheets", sheetId, { conditions: next.conditions, meta: next.conditionMeta as ConditionMetaMap });
   getDatabase()
     .prepare(
       `
@@ -1318,8 +1321,8 @@ export function patchSheet(
       next.level,
       next.gold,
       next.copper,
-      JSON.stringify(next.conditions),
-      JSON.stringify(next.conditionMeta),
+      JSON.stringify(kept.conditions),
+      JSON.stringify(kept.meta),
       JSON.stringify(next.resources),
       JSON.stringify(next.equipment),
       JSON.stringify(next.hitDice),

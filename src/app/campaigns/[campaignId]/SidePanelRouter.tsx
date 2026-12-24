@@ -470,6 +470,7 @@ export function SidePanelRouter({
           powerfulCritical: campaign?.gameSettings?.variantRules?.powerfulCritical ?? false,
           criticalDamageMods: campaign?.gameSettings?.variantRules?.criticalDamageMods ?? false,
           supplies: campaign?.gameSettings?.variantRules?.supplies ?? false,
+          levelUp: campaign?.gameSettings?.levelUp ?? false,
           // Not a variant rule, but read like one by the console's forms: the
           // Illustrate form's scare fields only where a scare can land.
           popScares: campaign?.settings ? scaresOn(campaign.settings, campaign.gameSettings?.safety?.boundaries) : false,
