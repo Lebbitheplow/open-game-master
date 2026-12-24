@@ -5,7 +5,7 @@
 // question" and gets a ruling at once; this is that.
 //
 // The AI answers out of character and nothing else: no tools, no time
-// passing, no story moving (answerOutOfCharacter in src/lib/dm/turn.ts). The
+// passing, no story moving (answerOutOfCharacter in src/lib/dm/turn-open.ts). The
 // question and the answer stay in the transcript, so the ruling is in front
 // of the DM on every later turn and is not contradicted.
 //

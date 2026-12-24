@@ -294,7 +294,7 @@ const { getPreparedMap, copyPreparedMaps, listPreparedMaps } = await import("../
 const { captureBoardIntoLibrary } = await import("../src/lib/dm/map-library.ts");
 const { zonesAfterMove } = await import("../src/lib/dm/zone-triggers.ts");
 const { fireFightEvents } = await import("../src/lib/dm/fight-events.ts");
-const { compactTurnTools, dmTurnTools, profileSignals } = await import("../src/lib/dm/turn.ts");
+const { compactTurnTools, dmTurnTools, profileSignals } = await import("../src/lib/dm/turn-tools.ts");
 const { sceneSecretsLine } = await import("../src/lib/dm/board-secrets.ts");
 
 await test("A character who steps on a hidden trapdoor falls ten feet, prone, and stays down there; the players' board never hinted at it.", async () => {

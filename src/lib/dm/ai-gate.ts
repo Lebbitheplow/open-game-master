@@ -13,7 +13,7 @@
 //   - an advantage claimed with its reason names where it comes from.
 //
 // Only the model's calls pass through here: those the AI's turn runs itself
-// (resolveModelCall in src/lib/dm/turn.ts) and the rest through
+// (resolveModelCall in src/lib/dm/turn-resolve.ts) and the rest through
 // dispatchAdjudication. The engine's own paths call the handlers directly,
 // and the console and the party lead keep their free hand.
 

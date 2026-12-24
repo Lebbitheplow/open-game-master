@@ -354,7 +354,7 @@ await test("On a window that holds both sides, a fight's start and end mid-turn 
   const window = process.env.OPENAI_COMPAT_CONTEXT;
   process.env.OPENAI_COMPAT_CONTEXT = "131072";
   try {
-    const { dmTurnTuning } = await import("../src/lib/dm/turn.ts");
+    const { dmTurnTuning } = await import("../src/lib/dm/turn-tools.ts");
     assert.equal(dmTurnTuning(world.campaign()).steadyTools, true, "a 128K window was given a list per side");
     const attack = held(reply());
     world.dice(20, 1);
@@ -402,7 +402,7 @@ await test("On a window that holds both sides, a fight's start and end mid-turn 
     assert.equal(head(after), head(opening), "the rules changed with the fight's end");
     // Nor does the first faction the world names, mortal or god: the tools
     // about them are offered whole from the start.
-    const { dmTurnTools } = await import("../src/lib/dm/turn.ts");
+    const { dmTurnTools } = await import("../src/lib/dm/turn-tools.ts");
     const { insertFaction } = await import("../src/lib/db/factions.ts");
     const steady = () => JSON.stringify(dmTurnTools(world.campaign(), false, false, false, true));
     const before = steady();
@@ -455,7 +455,7 @@ await test("Mid-fight, no scene's clock opens beside initiative; out of a fight 
 // table had a place, and the first move_party of a campaign changed the list
 // mid-turn: the opening turn read the prompt twice).
 await test("A table with no place yet is offered the same move_party as any other, and its first move reads no split into who is named.", async () => {
-  const { dmTurnTools, compactTurnTools, profileSignals } = await import("../src/lib/dm/turn.ts");
+  const { dmTurnTools, compactTurnTools, profileSignals } = await import("../src/lib/dm/turn-tools.ts");
   const fresh = await openWorld({ gameSettings: { ttsEnabled: false } });
   const one = fresh.addHero({ name: "Ilse", class: "fighter" });
   fresh.addHero({ name: "Corin", class: "rogue" });

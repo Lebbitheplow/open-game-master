@@ -235,7 +235,7 @@ export async function enforceEngineBoundary(
   // What each kept reply was read for, by its persisted text.
   partReads: ReadonlyMap<string, PartRead>,
   // The tools the turn's calls were sent, kept in the rewrite's prompt so a
-  // local narrator's cache holds (src/lib/dm/turn.ts proseOnlyTools).
+  // local narrator's cache holds (src/lib/dm/turn-context.ts proseOnlyTools).
   tools: readonly unknown[] = [],
   // The cards from the Hand no call carried out, which go back to their
   // players (issue 570, intent-logic.ts returnedCardNote): the story must not

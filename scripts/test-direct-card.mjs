@@ -1,5 +1,5 @@
 // A complete card from the Hand is resolved by the engine before the
-// narrator is asked (src/lib/dm/turn.ts directCards, intent-logic.ts
+// narrator is asked (src/lib/dm/turn-cards.ts directCards, intent-logic.ts
 // directCardCall): the turn's first step runs the cards' own tool calls, and
 // the model's first (and usually only) call narrates from the results. A
 // card the model still has to judge (no fixed target, an area laid on the

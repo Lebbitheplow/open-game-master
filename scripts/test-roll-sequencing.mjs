@@ -31,7 +31,8 @@ const { subscribe } = await import("../src/lib/events.ts");
 const { setMemberRealDice } = await import("../src/lib/db/campaigns.ts");
 const { listOpenPendingRolls } = await import("../src/lib/db/dm-turns.ts");
 const { listRecentMessages } = await import("../src/lib/db/messages.ts");
-const { ROLL_RESULT_NOTE, WRITTEN_ROLL_CORRECTION } = await import("../src/lib/dm/turn.ts");
+const { ROLL_RESULT_NOTE } = await import("../src/lib/dm/turn-roll-answers.ts");
+const { WRITTEN_ROLL_CORRECTION } = await import("../src/lib/dm/turn.ts");
 const { withoutRollMarkers } = await import("../src/lib/dm/tool-text.ts");
 const { createStreamingArtifactFilter } = await import("../src/lib/story-prompt.ts");
 

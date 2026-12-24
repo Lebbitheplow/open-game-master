@@ -365,7 +365,7 @@ const { unshownWords } = await import("../src/lib/dm/improvise-logic.ts");
 const { allocateSeq, latestSeq } = await import("../src/lib/db/campaigns.ts");
 const { insertCampaignMessage } = await import("../src/lib/db/messages.ts");
 const { claimNarrationSeq, narrationShown, takeNarrationSlot } = await import("../src/lib/dm/narration-slot.ts");
-const { handleLocationCall } = await import("../src/lib/dm/turn.ts");
+const { handleLocationCall } = await import("../src/lib/dm/turn-location.ts");
 const { listEventsSince } = await import("../src/lib/events.ts");
 const aiAct = (sheet, args) =>
   invokeEngine(world.campaign(), { kind: "ai", turnId: createDmTurn(world.campaignId, []).id }, { name: "take_action", args: { characterId: sheet.id, action: "improvise", ...args } });

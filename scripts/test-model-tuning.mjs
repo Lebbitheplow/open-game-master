@@ -15,7 +15,7 @@ process.env.ODM_MODEL_CATALOG = "off";
 const { test, finish } = suite("test-model-tuning");
 
 const { tuneForModel, MIN_STORY_ROOM_TOKENS, SMALL_MODEL_PARAMS } = await import("../src/lib/dm/model-tuning-logic.ts");
-const { dmTurnTuning, dmTurnToolTokens } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTuning, dmTurnToolTokens } = await import("../src/lib/dm/turn-tools.ts");
 const { updateStorySettings, getCampaignById } = await import("../src/lib/db/campaigns.ts");
 const { maxOutputTokensFor, configuredMaxOutputTokens } = await import("../src/lib/model-client.ts");
 const { modelCatalog } = await import("../src/lib/model-registry/catalog.ts");

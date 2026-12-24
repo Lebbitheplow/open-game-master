@@ -36,7 +36,7 @@ const { probeRecord } = await import("../src/lib/model-registry/probes.ts");
 const { DEFAULT_STORY_SETTINGS } = await import("../src/lib/defaults.ts");
 const { createUser } = await import("../src/lib/db/users.ts");
 const { createCampaign, getCampaignById, setCampaignStatus, updateStorySettings } = await import("../src/lib/db/campaigns.ts");
-const { compactTurnTools, dmTurnTools, dmTurnTuning, profileSignals } = await import("../src/lib/dm/turn.ts");
+const { compactTurnTools, dmTurnTools, dmTurnTuning, profileSignals } = await import("../src/lib/dm/turn-tools.ts");
 const { TOOLS_CLOSED_NOTE, requestDmMessage } = await import("../src/lib/dm/model.ts");
 
 let passed = 0;

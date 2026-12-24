@@ -21,7 +21,7 @@ const { forgetToolCosts, measuredToolTokens } = await import("../src/lib/dm/tool
 const { forgetContextWindows } = await import("../src/lib/model-client.ts");
 const { toolDefinitionTokens } = await import("../src/lib/dm/request-fit.ts");
 const { promptWindowTokens } = await import("../src/lib/dm/context-budget.ts");
-const { dmTurnTools, dmTurnToolTokens, dmTurnTuning } = await import("../src/lib/dm/turn.ts");
+const { dmTurnTools, dmTurnToolTokens, dmTurnTuning } = await import("../src/lib/dm/turn-tools.ts");
 const { getDatabase } = await import("../src/lib/db/core.ts");
 
 const tool = (name) => ({ type: "function", function: { name, description: "Does a thing at the table.", parameters: { type: "object", properties: {} } } });

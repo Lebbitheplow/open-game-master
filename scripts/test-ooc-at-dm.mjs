@@ -1,6 +1,6 @@
 // Table talk put to the GM ("@GM can I jump that gap?", or the older "@DM") is answered at once,
 // out of character, instead of waiting for the next move anyone makes
-// (src/lib/dm/ooc-question.ts, answerOutOfCharacter in src/lib/dm/turn.ts).
+// (src/lib/dm/ooc-question.ts, answerOutOfCharacter in src/lib/dm/turn-open.ts).
 // Table talk naming neither still wakes nothing, and the answer spends
 // nothing a turn would: no tools, no turn row, no pointer moved in a fight.
 import assert from "node:assert/strict";
@@ -130,7 +130,7 @@ await test("@GM gets an out-of-character answer at once: one call that may call 
   assert.equal(model.served(), 1, "the question did not wake the DM");
   const request = model.requests[0];
   // The turn's tools stay in the prompt so a local narrator's cache holds
-  // (src/lib/dm/turn.ts proseOnlyTools); the answer may call none of them.
+  // (src/lib/dm/turn-context.ts proseOnlyTools); the answer may call none of them.
   assert.ok(request.tools?.length, "the answer's prompt lost the turn's tools");
   assert.equal(request.tool_choice, "none", "the answer could call a tool");
   assert.equal(request.messages.at(-1).content, OOC_ANSWER_INSTRUCTION);

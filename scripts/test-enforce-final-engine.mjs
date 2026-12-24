@@ -114,7 +114,7 @@ await test("An enemy's save against a running spell as its turn starts (Spirit G
 
 const { buildDmMessages, requestRollTool, describeSheet } = await import("../src/lib/dm/prompt.ts");
 const { listMembers } = await import("../src/lib/db/campaigns.ts");
-const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn.ts");
+const { dmTurnToolCatalogue } = await import("../src/lib/dm/turn-tools.ts");
 
 function systemText() {
   const encounter = {

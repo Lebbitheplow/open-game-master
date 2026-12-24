@@ -175,7 +175,7 @@ for (const set of universe.mcp) {
 
 const { estimateTokens } = await import("../src/lib/dm/context-budget.ts");
 const { MIN_LEAN_ROOM_TOKENS, MIN_STORY_ROOM_TOKENS } = await import("../src/lib/dm/model-tuning-logic.ts");
-const turnModule = await import("../src/lib/dm/turn.ts");
+const turnModule = await import("../src/lib/dm/turn-tools.ts");
 const { requestTokens } = await import("../src/lib/dm/request-fit.ts");
 const { getDmTurn, getLatestDmTurnId } = await import("../src/lib/db/dm-turns.ts");
 const { listSheets } = await import("../src/lib/db/sheets.ts");

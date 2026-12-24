@@ -77,7 +77,7 @@ export function fileAnsweredRollCards(db: SqliteDatabase) {
 // Until then a card that held its whole call (src/lib/dm/held-call.ts) was
 // on no list: the turn took it for answered when its conversation held a tool
 // answer of the call's id. The turn now reads its list alone
-// (src/lib/dm/turn.ts answerLandedCards), so a turn open across the upgrade
+// (src/lib/dm/turn-roll-answers.ts answerLandedCards), so a turn open across the upgrade
 // is read the old way one last time, and a held card it had answered is
 // marked. Left unmarked, the turn's next resume or retry handed the model a
 // second answer to the same call.

@@ -20,6 +20,8 @@ const { setDmMode } = await import("../src/lib/db/campaigns.ts");
 const { listRecentRolls } = await import("../src/lib/db/rolls.ts");
 const tools = await import("../src/lib/dm/encounter-tools.ts");
 const { rollDeathSave } = await import("../src/lib/dm/death.ts");
+// Loaded first: the loop registers the real waker as it loads, over this one.
+await import("../src/lib/dm/loop.ts");
 const { registerDmWaker } = await import("../src/lib/dm/wake.ts");
 await import("../src/lib/dm/loop.ts");
 

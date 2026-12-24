@@ -65,7 +65,7 @@ const WHOLE = [
   ["dm/job-stage-logic.ts", REWOUND_REASON],
   ["dm/turn-halt.ts", "the turn stopped answering."],
   ["model-client.ts", "the turn was stopped."],
-  ["dm/turn.ts", "the narrator's server is not answering yet (it may still be loading). Press Retry once it is up."],
+  ["dm/turn-open.ts", "the narrator's server is not answering yet (it may still be loading). Press Retry once it is up."],
   ["dm/turn.ts", "The Game Master hit an internal error and had to stop this turn."],
   ["dm/turn.ts", "The Game Master could not reach the model backend."],
   ["dm/turn.ts", "The Game Master repeated an earlier passage instead of narrating this turn, so it was stopped. Retry the turn."],

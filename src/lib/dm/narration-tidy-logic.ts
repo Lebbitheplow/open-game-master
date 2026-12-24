@@ -1,5 +1,5 @@
 // What the table reads of a turn the model narrated over several calls
-// (src/lib/dm/turn.ts finalize): the fight's bookkeeping taken out of the
+// (src/lib/dm/turn-finalize.ts finalize): the fight's bookkeeping taken out of the
 // story, and a sentence the turn already said not said again.
 //
 // Dependency-free so scripts/test-narration-tidy.mjs can import it directly.

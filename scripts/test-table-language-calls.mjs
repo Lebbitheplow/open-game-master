@@ -258,7 +258,9 @@ const CLASSIFIED = {
   // prompt is buildDmSystem's, which carries the directive.
   // Direct NPC dialogue is prose in the inherited table-language context,
   // as is the one tool-free correction of narration that slipped into English.
-  "src/lib/dm/turn.ts": { prose: 6, machine: 0 },
+  "src/lib/dm/turn.ts": { prose: 5, machine: 0 },
+  // The answer to a question put to the GM out of character.
+  "src/lib/dm/turn-open.ts": { prose: 1, machine: 0 },
   // The per-turn readers' one call and its second ask (askReader), JSON the
   // server parses every time: the claims reader's claim list (claims.ts),
   // the read of an exchange for things and money changing hands (issue 1097,

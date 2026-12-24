@@ -36,7 +36,7 @@ const { enemyActedThisRound } = await import("../src/lib/dm/can-act.ts");
 const { invokeEngine } = await import("../src/lib/dm/invoke.ts");
 const { mountTools } = await import("../src/lib/dm/mount-tools.ts");
 const { compactTool, COMPACT_OMITS } = await import("../src/lib/dm/tool-profiles.ts");
-const { buildEncounterState } = await import("../src/lib/dm/turn.ts");
+const { buildEncounterState } = await import("../src/lib/dm/turn-encounter-state.ts");
 const { leavesReachAt } = await import("../src/lib/dm/opportunity-reach-logic.ts");
 
 const HERO = (name) => ({ ...caster("paladin", "cha", [], [], 5, { speed: 30 }), ...(name ? { name } : {}) });

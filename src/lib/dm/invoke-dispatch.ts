@@ -64,13 +64,9 @@ import { handleAdjustReputation, handleFactionNote } from "@/lib/dm/faction-tool
 import { handleStoryMark } from "@/lib/dm/story-tool";
 import { handleBuyItem, handleHaggle, handleOpenShop, handleSellItem } from "@/lib/dm/shop-tools";
 import { handleGenerateSettlement } from "@/lib/dm/settlement-tools";
-import {
-  handleLocationCall,
-  handleRecordEvent,
-  handleRequestPlayerInput,
-  modelCallArguments,
-  oneCastingCall,
-} from "@/lib/dm/turn";
+import { handleLocationCall } from "@/lib/dm/turn-location";
+import { handleRecordEvent, handleRequestPlayerInput } from "@/lib/dm/turn-player-tools";
+import { modelCallArguments, oneCastingCall } from "@/lib/dm/turn-tools";
 import { imagesAvailable } from "@/lib/capabilities";
 import { imageProducerReady } from "@/lib/image-generate";
 import { handleGenerateImage } from "@/lib/dm/images";

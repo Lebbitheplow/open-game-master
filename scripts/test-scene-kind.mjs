@@ -32,7 +32,7 @@ await test("A scene that is not a bed is refused with the list of beds.", async 
 // left a table's narration in a village the map never reached. The kind of
 // place is only its sound, so a wrong one costs the sound, never the move.
 await test("The model's move_party with a scene off the list still moves the party, keeps the sound, and names the beds.", async () => {
-  const { handleLocationCall } = await import("../src/lib/dm/turn.ts");
+  const { handleLocationCall } = await import("../src/lib/dm/turn-location.ts");
   const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
   const moved = handleLocationCall(
     getCampaignById(world.campaignId),
@@ -226,7 +226,7 @@ await test("A new place of a wild or underground kind is not peopled as a town; 
   assert.ok(people("Harrow's Rest") > 0, "a place with no kind is no longer peopled");
 
   // A kind off the list is no kind: the place is peopled as one without.
-  const { handleLocationCall } = await import("../src/lib/dm/turn.ts");
+  const { handleLocationCall } = await import("../src/lib/dm/turn-location.ts");
   const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
   const odd = handleLocationCall(getCampaignById(world.campaignId), "move_party", JSON.stringify({ name: "Stonebridge", scene: "village" }), false);
   assert.equal(odd.error, undefined, String(odd.error));
@@ -242,7 +242,7 @@ await test("A new place of a wild or underground kind is not peopled as a town; 
 await test("Where some of the party go while the others stay is a spot in the scene, never peopled as a settlement, and nor is the stand-in for a place with no name.", async () => {
   const { listNpcs } = await import("../src/lib/db/npcs.ts");
   const { getDatabase } = await import("../src/lib/db/core.ts");
-  const { handleLocationCall } = await import("../src/lib/dm/turn.ts");
+  const { handleLocationCall } = await import("../src/lib/dm/turn-location.ts");
   const { getCampaignById } = await import("../src/lib/db/campaigns.ts");
   const table = await openWorld({ gameSettings: { worldSimulation: true } });
   const kara = table.addHero({ name: "Kara", class: "fighter", level: 1 });

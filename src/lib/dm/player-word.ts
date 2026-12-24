@@ -391,7 +391,7 @@ export function playerEndsTurnInWords(campaign: Campaign, sheet: Pick<CharacterS
 
 // The character whose own turn waits on their player: a player's character
 // (not a companion) who could act, and whose player has not spoken since the
-// DM last did. GAME STATE says so (src/lib/dm/turn.ts buildEncounterState),
+// DM last did. GAME STATE says so (src/lib/dm/turn-encounter-state.ts buildEncounterState),
 // and the refusal below holds the AI to it. A character who cannot act
 // (down, stunned, surprised) has no turn to play: passing it plays nothing
 // for them, and a spend is refused by its own handler with the reason.

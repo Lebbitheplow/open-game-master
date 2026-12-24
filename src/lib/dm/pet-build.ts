@@ -76,7 +76,7 @@ function hasDrakeFeature(sheet: CharacterSheet): boolean {
 // that existed: a ranger made at 3rd level, or one who took the subclass at
 // a level-up, went without the subclass's whole feature until a player
 // thought to ask, and the command cards were refused for want of a beast.
-// The line also opens the pets tools on a compact call (src/lib/dm/turn.ts
+// The line also opens the pets tools on a compact call (src/lib/dm/turn-tools.ts
 // profileSignals), which before opened only once a pet existed.
 // Pact of the Chain is the same: the boon's familiar, its chain-only forms
 // and its attack, and the Voice and Investment of the Chain Master
