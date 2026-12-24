@@ -210,7 +210,7 @@ function drawRoutes(
 
 // The words already on the map that a place's name must not cover: the
 // DM's own labels and the names of their roads and rivers.
-function wordBoxes(context: CanvasRenderingContext2D, data: OverworldData): Box[] {
+export function wordBoxes(context: CanvasRenderingContext2D, data: OverworldData): Box[] {
   const tile = OVERWORLD_TILE;
   const boxes: Box[] = [];
   for (const label of data.map.labels ?? []) {
@@ -232,6 +232,18 @@ function wordBoxes(context: CanvasRenderingContext2D, data: OverworldData): Box[
   return boxes;
 }
 
+// The dots alone, for a kingdom's name to keep off, each with the ring that
+// pulses round the party's.
+export function dotBoxes(places: RegionPlace[], px: number): Box[] {
+  const radius = (DOT + 5) * px;
+  return places.map(({ anchor }) => ({
+    x: anchor.x * OVERWORLD_TILE + OVERWORLD_TILE / 2 - radius,
+    y: anchor.y * OVERWORLD_TILE + OVERWORLD_TILE / 2 - radius,
+    width: radius * 2,
+    height: radius * 2,
+  }));
+}
+
 // Every place's name and every pin's label, laid out so none covers another
 // (src/lib/overworld/label-layout.ts): where the party is first, then
 // visited places, pins, and places not yet reached. The place pointed at,
@@ -240,7 +252,7 @@ export function drawNames(
   context: CanvasRenderingContext2D,
   data: OverworldData,
   places: RegionPlace[],
-  look: { lit: Set<string>; px: number; party: XY | null; options: DrawOptions },
+  look: { lit: Set<string>; px: number; party: XY | null; words: Box[]; options: DrawOptions },
 ): DrawnNames {
   const tile = OVERWORLD_TILE;
   const { px, options } = look;
@@ -261,7 +273,7 @@ export function drawNames(
   const onScreen = (at: XY) =>
     at.x >= bounds.x && at.y >= bounds.y && at.x <= bounds.x + bounds.width && at.y <= bounds.y + bounds.height;
   const obstacles: Array<Box & { owner?: string }> = [
-    ...wordBoxes(context, data),
+    ...look.words,
     ...places.map((place) => {
       const at = centre(place.anchor);
       const radius = (place.parts.length ? DOT + 3 : DOT + 1) * px;

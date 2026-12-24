@@ -612,10 +612,6 @@ in the preview, and house rules are one of them.
 - Monster portraits: behind the thumbnails work in flight for the same
   reason.
 - Duplicate on storyboard beats and tag filters on every list: not done.
-- Azgaar state borders: the cells export carries state ids but no
-  boundaries, so borders are drawn by hand after an import.
-- The DM prompt does not yet read the region's lines and labels;
-  `describeFeatures` in `src/lib/overworld/features.ts` is written for it.
 - Pregens travel without portraits.
 
 ### Tests added

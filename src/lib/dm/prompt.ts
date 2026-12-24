@@ -328,6 +328,9 @@ export type DmGameState = {
     // On a table of several realms only (issue 1352): the realm the party
     // is in and the ways out of it (src/lib/realms/realm-scope-logic.ts).
     realmLine?: string;
+    // Whose land this is and what the region map draws close by (issue 1590,
+    // src/lib/db/overworld-here.ts); none while nobody has drawn on it.
+    regionLines?: string[];
     // What has happened to this place and the places its routes lead to
     // (src/lib/world/place-changes.ts placeStateLinesFor); none on most tables.
     placeLines?: string[];
@@ -1271,6 +1274,7 @@ export function buildGameStateBlock(state: DmGameState, playerText = ""): string
     if (location.realmLine) {
       lines.push(location.realmLine);
     }
+    lines.push(...(location.regionLines ?? []));
     if (location.layoutDescription) {
       lines.push(`Layout: ${location.layoutDescription}`);
     }

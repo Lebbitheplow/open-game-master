@@ -694,7 +694,6 @@
       "There is no such realm in this campaign."
     ],
     "app/api/campaigns/[campaignId]/overworld/import/route.ts": [
-      "Hand over one or more GeoJSON files.",
       "There is no such realm in this campaign."
     ],
     "app/api/campaigns/[campaignId]/overworld/preview/route.ts": [

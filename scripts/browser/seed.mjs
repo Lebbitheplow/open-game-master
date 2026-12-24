@@ -1077,6 +1077,39 @@ const realmTables = {};
   }
 }
 
+// Issue 1590: a table with two towns on one map for the kingdoms scenario to
+// draw borders round, and a seated player to read them. One per viewport: the
+// scenario ends by reading an Azgaar map over the region.
+const KINGDOMS_TITLE = "Kingdoms Table";
+const kingdomTables = {};
+{
+  const { upsertCurrentLocation, insertKnownLocation, getLocationByName } = await import("../../src/lib/db/locations.ts");
+  const { regenerateOverworld, setOverworldAnchor } = await import("../../src/lib/db/overworld.ts");
+  for (const viewport of ["desktop", "phone"]) {
+    const table = campaigns.createCampaign(world.owner.id, {
+      title: `${KINGDOMS_TITLE} (${viewport})`,
+      description: "Two towns and a border between them.",
+      theme: "high-fantasy",
+      maxPlayers: 4,
+      startingLevel: 3,
+      difficulty: "normal",
+      gameSettings: { ttsEnabled: false },
+    });
+    const joined = campaigns.joinByInviteCode(player.id, campaigns.getCampaignById(table.id).inviteCode);
+    if ("error" in joined) {
+      throw new Error(`could not seat the player at ${KINGDOMS_TITLE}: ${joined.error}`);
+    }
+    campaigns.setCampaignStatus(table.id, "active");
+    sheets.createSheet(table.id, world.owner.id, 3, heroInput({ name: "Orla Fenn", class: "ranger", level: 3 }));
+    insertKnownLocation({ campaignId: table.id, name: "Redfort", layoutDescription: "A border keep.", realmId: "" });
+    upsertCurrentLocation({ campaignId: table.id, name: "Harrowgate", layoutDescription: "A market town.", connections: ["Redfort"], realmId: "" });
+    regenerateOverworld(table.id, { seed: 1590, realmId: "" });
+    setOverworldAnchor(table.id, getLocationByName(table.id, "Harrowgate").id, { x: 40, y: 34 });
+    setOverworldAnchor(table.id, getLocationByName(table.id, "Redfort").id, { x: 56, y: 34 });
+    kingdomTables[viewport] = table.id;
+  }
+}
+
 // A table of three whose third player is away (scenario lent-character,
 // issue 997): the lead's Ilse, the player's Kara, and Dunmore, whose own
 // player never signs in. The lead hands Dunmore to somebody for the night.
@@ -6836,6 +6869,8 @@ const ids = {
   pip: pip.id,
   // Issue 548's made-up world, one table per viewport.
   regionTables,
+  // Issue 1590's two towns, one table per viewport.
+  kingdomTables,
   // Issue 1352's three realms, one table per viewport.
   realmTables,
   // Issue 643's courting companion with a scene due, one per viewport.
@@ -6921,6 +6956,7 @@ const ids = {
     [quiet.id]: QUIET_TITLE,
     [marketTable.id]: MARKET_TITLE,
     ...Object.fromEntries(Object.entries(regionTables).map(([viewport, id]) => [id, `${REGION_TITLE} (${viewport})`])),
+    ...Object.fromEntries(Object.entries(kingdomTables).map(([viewport, id]) => [id, `${KINGDOMS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(realmTables).map(([viewport, table]) => [table.id, `${REALMS_TITLE} (${viewport})`])),
     ...Object.fromEntries(Object.entries(romancePace).map(([viewport, table]) => [table.id, `${ROMANCE_PACE_TITLE} (${viewport})`])),
     [prepared.id]: PREP_TITLE,

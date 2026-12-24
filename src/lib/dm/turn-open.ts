@@ -83,6 +83,7 @@ import { eventsForPrompt } from "@/lib/db/character-events";
 import { getCurrentLocation, listLocations } from "@/lib/db/locations";
 import { placeTree } from "@/lib/overworld/places";
 import { placeStateLinesFor } from "@/lib/world/place-changes";
+import { regionLinesFor } from "@/lib/db/overworld-here";
 import { ensureInitiativeProgress } from "@/lib/dm/encounter-tools";
 import { askForInitiative } from "@/lib/dm/initiative-ask";
 import { npcRosterForPrompt } from "@/lib/dm/social-tools";
@@ -432,6 +433,7 @@ export async function openTurn(
             connections: currentLocation.connections,
             partOf: currentPartOf,
             ...(scope !== null ? { realmLine: realmLineFor(campaignId, scope) } : {}),
+            regionLines: regionLinesFor(campaignId),
             // What has happened here and where the routes lead (the living
             // world): only places that have a state, so most tables send none.
             placeLines: placeStateLinesFor(campaignId),

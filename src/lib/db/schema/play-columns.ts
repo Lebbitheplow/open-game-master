@@ -368,6 +368,9 @@ export function addPlayColumns(db: SqliteDatabase) {
     // every member sees them.
     ["paths_json", `TEXT NOT NULL DEFAULT '[]'`],
     ["labels_json", `TEXT NOT NULL DEFAULT '[]'`],
+    // Whose land is whose: the kingdoms and one character per tile
+    // (src/lib/overworld/kingdoms.ts, issue 1590). Empty for a map with none.
+    ["kingdoms_json", `TEXT NOT NULL DEFAULT ''`],
     // A picture the DM drew or imported, shown in place of the tiles. The
     // tiles stay underneath it and still decide where a place may land.
     ["backdrop_path", `TEXT NOT NULL DEFAULT ''`],
@@ -399,6 +402,8 @@ export function addPlayColumns(db: SqliteDatabase) {
     ["hidden", `INTEGER NOT NULL DEFAULT 0`],
   ]);
   addColumns("realms", [["pack_id", `TEXT NOT NULL DEFAULT ''`]]);
+  // Every realm's own map mirrors overworld_maps above.
+  addColumns("realms", [["kingdoms_json", `TEXT NOT NULL DEFAULT ''`]]);
 
   // The living world (src/lib/world/place-state-logic.ts): what has happened
   // to a place (held by a faction, besieged, razed, ruined, plagued,

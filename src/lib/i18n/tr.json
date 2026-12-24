@@ -7923,7 +7923,24 @@
     "Grid size for the imported map": "İçe aktarılan harita için kare boyutu",
     "Save as PNG": "PNG olarak kaydet",
     "Read an Azgaar map": "Azgaar haritası oku",
-    "Fantasy Map Generator: export Cells as GeoJSON, plus Burgs, Rivers and Routes if you like.": "Fantasy Map Generator: Hücreleri GeoJSON olarak dışa aktarın; isterseniz Burgs, Rivers ve Routes da ekleyin.",
+    "In Fantasy Map Generator, export the map to JSON with all its data: the land, towns, roads, rivers and kingdoms come in one file. Its Cells, Rivers and Routes GeoJSON files are read too.": "Fantasy Map Generator'da haritayı tüm verileriyle JSON olarak dışa aktarın: arazi, şehirler, yollar, nehirler ve krallıklar tek dosyada gelir. Cells, Rivers ve Routes GeoJSON dosyaları da okunur.",
+    "Kingdoms": "Krallıklar",
+    "New kingdom": "Yeni krallık",
+    "Name the kingdom": "Krallığa ad ver",
+    "Rename this kingdom": "Bu krallığı yeniden adlandır",
+    "What is this land called?": "Bu toprakların adı ne?",
+    "Whose land to paint": "Kimin toprağı boyanacak",
+    "Unclaimed land": "Sahipsiz toprak",
+    "Press and drag over land no kingdom holds.": "Hiçbir krallığa ait olmayan toprakların üzerinde basıp sürükleyin.",
+    "Press and drag over the land it holds; it is claimed when you let go.": "Sahip olduğu toprakların üzerinde basıp sürükleyin; bıraktığınızda onun olur.",
+    "Press and drag over the land it holds; it is claimed when you let go. The sea is left out unless you start on it.": "Sahip olduğu toprakların üzerinde basıp sürükleyin; bıraktığınızda onun olur. Denizden başlamadıkça deniz dışarıda kalır.",
+    "Name a kingdom, a duchy or any other land with a border, then paint what it holds. Everyone sees it, and the GM is told whose land the party is on.": "Bir krallığa, düklüğe ya da sınırı olan başka bir ülkeye ad verin, sonra sahip olduğu yerleri boyayın. Herkes görür ve GM grubun kimin toprağında olduğunu bilir.",
+    "Take {name} off the map": "{name} adını haritadan kaldır",
+    "Take it off the map": "Haritadan kaldır",
+    "Take {name} off the map? Its land becomes unclaimed.": "{name} haritadan kaldırılsın mı? Toprakları sahipsiz kalır.",
+    "That kingdom is no longer on this map.": "Bu krallık artık bu haritada değil.",
+    "That file does not name them: read the full JSON export for their names, or rename them under Kingdoms.": "Bu dosyada adları yok: adları için tam JSON dışa aktarımını okuyun ya da Krallıklar altında yeniden adlandırın.",
+    "Hand over one or more map files.": "Bir veya daha fazla harita dosyası verin.",
     "Shape the region": "Bölgeyi şekillendir",
     "Sea and lakes": "Deniz ve göller",
     "Open country": "Açık arazi",
@@ -19678,6 +19695,10 @@
     "Born {count} year before their parent, {parent}.\u0000Born {count} years before their parent, {parent}.": [
       "Ebeveyni {parent} doğmadan {count} yıl önce doğmuş.",
       "Ebeveyni {parent} doğmadan {count} yıl önce doğmuş."
+    ],
+    "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
+      "Onunla birlikte {count} krallık geldi.",
+      "Onunla birlikte {count} krallık geldi."
     ]
   }
 }

@@ -7340,7 +7340,24 @@
     "Grid size for the imported map": "Rastergröße für die importierte Karte",
     "Save as PNG": "Als PNG speichern",
     "Read an Azgaar map": "Eine Azgaar-Karte einlesen",
-    "Fantasy Map Generator: export Cells as GeoJSON, plus Burgs, Rivers and Routes if you like.": "Fantasy Map Generator: Exportiere Cells als GeoJSON, dazu auf Wunsch Burgs, Rivers und Routes.",
+    "In Fantasy Map Generator, export the map to JSON with all its data: the land, towns, roads, rivers and kingdoms come in one file. Its Cells, Rivers and Routes GeoJSON files are read too.": "Exportiere die Karte im Fantasy Map Generator als JSON mit allen Daten: Land, Städte, Straßen, Flüsse und Königreiche kommen in einer Datei. Seine GeoJSON-Dateien Cells, Rivers und Routes werden auch gelesen.",
+    "Kingdoms": "Königreiche",
+    "New kingdom": "Neues Königreich",
+    "Name the kingdom": "Das Königreich benennen",
+    "Rename this kingdom": "Dieses Königreich umbenennen",
+    "What is this land called?": "Wie heißt dieses Land?",
+    "Whose land to paint": "Wessen Land gemalt wird",
+    "Unclaimed land": "Niemandsland",
+    "Press and drag over land no kingdom holds.": "Drücke und ziehe über Land, das keinem Königreich gehört.",
+    "Press and drag over the land it holds; it is claimed when you let go.": "Drücke und ziehe über das Land, das ihm gehört; es wird beansprucht, wenn du loslässt.",
+    "Press and drag over the land it holds; it is claimed when you let go. The sea is left out unless you start on it.": "Drücke und ziehe über das Land, das ihm gehört; es wird beansprucht, wenn du loslässt. Das Meer bleibt frei, außer du beginnst dort.",
+    "Name a kingdom, a duchy or any other land with a border, then paint what it holds. Everyone sees it, and the GM is told whose land the party is on.": "Benenne ein Königreich, ein Herzogtum oder ein anderes Land mit einer Grenze und male dann, was ihm gehört. Alle sehen es, und der GM erfährt, auf wessen Land die Gruppe steht.",
+    "Take {name} off the map": "{name} von der Karte nehmen",
+    "Take it off the map": "Von der Karte nehmen",
+    "Take {name} off the map? Its land becomes unclaimed.": "{name} von der Karte nehmen? Sein Land gehört dann niemandem.",
+    "That kingdom is no longer on this map.": "Dieses Königreich ist nicht mehr auf dieser Karte.",
+    "That file does not name them: read the full JSON export for their names, or rename them under Kingdoms.": "Diese Datei nennt ihre Namen nicht: Lies den vollständigen JSON-Export ein, oder benenne sie unter Königreiche um.",
+    "Hand over one or more map files.": "Übergib eine oder mehrere Kartendateien.",
     "Shape the region": "Die Region gestalten",
     "Sea and lakes": "Meer und Seen",
     "Open country": "Offenes Land",
@@ -19681,6 +19698,10 @@
     "Born {count} year before their parent, {parent}.\u0000Born {count} years before their parent, {parent}.": [
       "{count} Jahr vor dem Elternteil {parent} geboren.",
       "{count} Jahre vor dem Elternteil {parent} geboren."
+    ],
+    "{count} kingdom came with it.\u0000{count} kingdoms came with it.": [
+      "{count} Königreich kam mit.",
+      "{count} Königreiche kamen mit."
     ]
   }
 }
