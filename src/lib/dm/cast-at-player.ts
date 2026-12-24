@@ -24,6 +24,7 @@ import { durationArgsFor, type ConditionMetaMap } from "@/lib/dm/condition-logic
 import { normalizeAbility } from "@/lib/dm/arg-coerce";
 import { resolveEnemyRef } from "@/lib/dm/enemy-damage";
 import { prepareEnemyUse, type EnemyUse } from "@/lib/dm/enemy-casting";
+import { aimAtHero, aimsAtNamed } from "@/lib/dm/enemy-found";
 import { rollCharacterSave, type SaveOrigin } from "@/lib/dm/forced-save";
 import { noteSaveDamage, recordTrigger } from "@/lib/dm/last-save";
 import { openEffect } from "@/lib/dm/last-hit";
@@ -340,6 +341,23 @@ export function handleCastAtPlayer(
   // back from the call's words.
   by?: RollSource,
 ): ToolResult {
+  // The caster's clear view of a hidden hero ends the hiding on the way
+  // (enemy-found.ts): said in whichever result the cast comes back with, so
+  // the storyteller reads why a hero the state called hidden was aimed at.
+  const learned: { sighted?: string } = {};
+  const out = castAtPlayer(campaign, turn, rawArguments, sheets, sheetsById, by, learned);
+  return learned.sighted && !out.error ? { ...out, found: learned.sighted } : out;
+}
+
+function castAtPlayer(
+  campaign: Campaign,
+  turn: DmTurn,
+  rawArguments: string,
+  sheets: CharacterSheet[],
+  sheetsById: Map<string, CharacterSheet>,
+  by: RollSource | undefined,
+  learned: { sighted?: string },
+): ToolResult {
   let args: z.infer<typeof castAtPlayerSchema>;
   try {
     args = castAtPlayerSchema.parse(JSON.parse(rawArguments || "{}"));
@@ -405,6 +423,18 @@ export function handleCastAtPlayer(
     });
     if ("error" in prepared) {
       return prepared;
+    }
+    // A spell or an ability aimed at one hero is held as an attack is: not
+    // at a hero the caster's side has not found (issue 1501, enemy-found.ts).
+    // An area resolved on one character catches whoever stands in it. Asked
+    // once the use itself is allowed and before any save is rolled.
+    const fight = getActiveEncounter(campaign.id);
+    const aim = fight && aimsAtNamed(campaign, prepared.enemy, { ability: args.spell ? undefined : prepared.name, spell: args.spell }) ? aimAtHero(campaign, turn, fight, prepared.enemy, sheet) : null;
+    if (aim && "refused" in aim) {
+      return aim.refused;
+    }
+    if (aim) {
+      learned.sighted = aim.sighted;
     }
     // Withstood before, and immune to it for the while its block says
     // (save-immunity.ts): no save is asked, and the creature keeps its action.

@@ -9,13 +9,15 @@ import {
 import { approachTurn, runAway } from "@/lib/dm/enemy-flight";
 import { fleeHold, holdsCalm } from "@/lib/dm/flee-logic";
 import { brokenTurn } from "@/lib/dm/morale-turn";
+import { settleFinding } from "@/lib/dm/enemy-found";
+import { sightedLine } from "@/lib/dm/enemy-found-logic";
 import { getBattleMapForEncounter } from "@/lib/db/battle-maps";
 import { getTokenByRef } from "@/lib/db/battle-maps";
 import type { BattleToken } from "@/lib/battlemap/types";
 import { tilesApart } from "@/lib/dm/board-reach";
 
 import { getCampaignMessage, insertCampaignMessage, setMessageVariants } from "@/lib/db/messages";
-import { listSheets } from "@/lib/db/sheets";
+import { getSheetById, listSheets } from "@/lib/db/sheets";
 import { effectiveAcFor } from "@/lib/srd";
 import { publishPersisted, publishWithSeq } from "@/lib/events";
 import { arcTextTimeoutMs } from "@/lib/model-client";
@@ -249,10 +251,25 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
             continue;
           }
         }
+        // "The party it can see": a hero its side has not found is left out
+        // of what the monster's model is shown and of the fallback's nearest
+        // target (issue 1501, enemy-found.ts), so its choice is not one the
+        // engine then refuses. One in its side's plain view is found here.
+        const inSight = sheets.flatMap((sheet) => {
+          const settled = settleFinding(campaign, encounter, fresh, sheet);
+          if (settled.note) {
+            notes.push(sightedLine(sheet.name));
+          }
+          return settled.found ? [getSheetById(sheet.id) ?? sheet] : [];
+        });
+        if (!inSight.length) {
+          notes.push(standStillLine(enemy.displayName, { why: "no_target" }));
+          continue;
+        }
         const decision = await decideMonsterTurn(
           campaign,
           enemy,
-          describeParty(sheets, distances),
+          describeParty(inSight, distances),
         );
         // Falling back is a run from the party that keeps it in the fight:
         // a Dash and the walk away (enemy-flight.ts).
@@ -267,7 +284,7 @@ export async function playMonsterTurns(campaign: Campaign): Promise<MonsterTurnO
           ? monsterAdjudication(enemy.id, decision)
           : {
               name: "enemy_attack",
-              args: { enemyId: enemy.id, targetCharacterId: nearest(sheets, distances) },
+              args: { enemyId: enemy.id, targetCharacterId: nearest(inSight, distances) },
             };
         if (!call) {
           notes.push(`${enemy.displayName} holds.`);

@@ -15,7 +15,7 @@ import { zoneHidesFrom } from "@/lib/dm/zone-rules";
 import { attackSight, characterSenses, enemySenses } from "@/lib/dm/attack-light";
 import type { Campaign } from "@/lib/db/campaigns";
 import { getBattleMapForEncounter, getTokenByRef, listStandings } from "@/lib/db/battle-maps";
-import { listEnemies } from "@/lib/db/encounters";
+import { listEnemies, type EncounterEnemy } from "@/lib/db/encounters";
 import { getSheetById } from "@/lib/db/sheets";
 import { coverBetween, hasLineOfSight } from "@/lib/battlemap/los";
 import { blockedLines } from "@/lib/battlemap/sight-lines";
@@ -66,10 +66,13 @@ export function hideRefusal(campaign: Campaign, encounterId: string, sheet: Char
 
 // The name of a watcher who sees this character clearly and whom no trait
 // of theirs answers, or null when nobody does.
+// `watching`: only these enemies' views count (one side's, for whether that
+// side has found a hidden hero: src/lib/dm/enemy-found.ts).
 export function seenClearlyDespiteTraits(
   campaign: Campaign,
   encounterId: string,
   sheet: CharacterSheet,
+  watching: (enemy: EncounterEnemy) => boolean = () => true,
 ): string | null {
   const map = getBattleMapForEncounter(encounterId);
   const hider = map ? getTokenByRef(map.id, sheet.id) : null;
@@ -108,7 +111,7 @@ export function seenClearlyDespiteTraits(
   // Invisibility, truesight) or needs no sight (blindsight) in range sees it.
   const invisible = sheet.conditions.some((name) => isConditionNamed(name, "invisible"));
   for (const enemy of listEnemies(encounterId)) {
-    if (enemy.status !== "alive" || enemy.conditions.some((name) => name.toLowerCase() === "blinded")) {
+    if (enemy.status !== "alive" || !watching(enemy) || enemy.conditions.some((name) => name.toLowerCase() === "blinded")) {
       continue;
     }
     const token = getTokenByRef(map.id, enemy.id);
